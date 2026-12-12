@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: pedidos-service
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  datasource:
+    url: jdbc:postgresql://localhost:5433/pedidos
+    username: pedidos
+    password: local-only
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
+          jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+  ssl:
+    bundle:
+      pem:
+        pedidos-mtls:
+          keystore:
+            certificate: ${PEDIDOS_MTLS_CERTIFICATE:file:../certs/pedidos.crt}
+            private-key: ${PEDIDOS_MTLS_PRIVATE_KEY:file:../certs/pedidos.key}
+          truststore:
+            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
+
+server:
+  port: 8081
+
+reparto:
+  conductores-url: ${REPARTO_CONDUCTORES_URL:https://localhost:8082}
+
+farologistica:
+  aws:
+    endpoint: ${FAROLOGISTICA_AWS_ENDPOINT:http://127.0.0.1:4566}
+    region: ${FAROLOGISTICA_AWS_REGION:us-east-1}
+    access-key: ${FAROLOGISTICA_AWS_ACCESS_KEY:test}
+    secret-key: ${FAROLOGISTICA_AWS_SECRET_KEY:test}
+    evidence-bucket: ${FAROLOGISTICA_EVIDENCE_BUCKET:farologistica-evidencias}
+    evidence-queue: ${FAROLOGISTICA_EVIDENCE_QUEUE:farologistica-procesamiento-evidencias}
+    max-evidence-bytes: ${FAROLOGISTICA_MAX_EVIDENCE_BYTES:10485760}
+  worker:
+    poll-delay: ${FAROLOGISTICA_WORKER_POLL_DELAY:5000}

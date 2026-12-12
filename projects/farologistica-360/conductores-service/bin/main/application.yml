@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: conductores-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
+          jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+  ssl:
+    bundle:
+      pem:
+        conductores-mtls:
+          reload-on-update: true
+          keystore:
+            certificate: ${CONDUCTORES_MTLS_CERTIFICATE:file:../certs/conductores.crt}
+            private-key: ${CONDUCTORES_MTLS_PRIVATE_KEY:file:../certs/conductores.key}
+          truststore:
+            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
+
+server:
+  port: 8082
+  ssl:
+    bundle: conductores-mtls
+    client-auth: need
