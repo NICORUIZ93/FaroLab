@@ -1,46 +1,100 @@
 # Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS
 
-**Objetivo:** aplicar seguridad Zero-Trust en `aurora-spring-ms` validando JWT con JWKS en cada servicio, impidiendo fugas de datos entre clientes (BOLA), propagando identidad con Token Relay y cifrando tráfico interno con mTLS recargable.
+**Objetivo:** blindar `reparto-ms` (`pedidos-service` y `conductores-service`) con arquitectura **Zero-Trust** en **Spring Boot 4.2** y **Java 25**: cada microservicio valida su propio JWT con JWKS, bloquea lecturas cruzadas entre usuarios (BOLA), propaga el token con Token Relay en `RestClient` y cifra el tráfico interno con mTLS recargable en caliente.
 
 ## Aprende construyendo
 
-### Tema 1: Zero-Trust: cada microservicio valida su propio JWT con JWKS · Integración · 50 min
+### Tema 1: Dónde estamos · Integración · 20 min
 
 #### Explicación
 
-Confiar únicamente en el API Gateway («perímetro duro, interior blando») deja expuesta toda la red privada ante un fallo SSRF o un contenedor comprometido. **Zero-Trust** significa que cada microservicio (`catalogo-service`, `pedidos-service`, `pagos-service`) actúa como su propio **OAuth2 Resource Server** y verifica la firma del JWT.
+En los capítulos 5 y 6 pusimos `gateway-service` como puerta de entrada y protegimos las llamadas con Resilience4j. Si dejas la seguridad únicamente en el Gateway («perímetro duro, interior blando»), cualquier fallo SSRF o un contenedor comprometido dentro de la red Docker puede llamar directo a `pedidos-service:8082` sin autenticarse.
 
-La validación asimétrica (RS256/ES256) ocurre localmente en microsegundos usando la clave pública cacheada desde `jwk-set-uri` (**JWKS**), sin hacer llamadas extra al servidor de identidad por cada petición. Además aplicamos **deny-by-default**: toda ruta exige autenticación salvo `/actuator/health/**` para probes de salud.
-
-Nunca aceptes cabeceras planas sin firma como `X-User-Id: admin` suponiendo que solo el Gateway las envía.
+**Zero-Trust** parte de una regla simple: la red interna nunca es de confianza. En este capítulo convertimos `pedidos-service` en un **OAuth2 Resource Server** autónomo y verificamos cada defensa con pruebas automatizadas de Spring Security (`MockMvc` + `jwt()`).
 
 #### Ejemplos
 
-**Recorrido interactivo — del error típico con cabeceras planas a Resource Server con JWKS:**
+**Recorrido interactivo — por qué el Gateway solo no basta y dependencias de `reparto-ms`:**
+
+```animacion
+ms07-donde-estamos
+```
+
+**Entiende cada dependencia antes de compilar:**
+
+| Dependencia | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `spring-boot-starter-security-oauth2-resource-server` | Activa el filtro `BearerTokenAuthenticationFilter` y la verificación JWT/JWKS | Los endpoints quedan abiertos al público |
+| `spring-boot-starter-security-oauth2-resource-server-test` | Aporta `SecurityMockMvcRequestPostProcessors.jwt()` para probar tokens en JUnit | No puedes simular claims (`sub`, `scope`) sin levantar Keycloak |
+| `spring-boot-starter-restclient` | Permite adjuntar un `ClientHttpRequestInterceptor` para Token Relay | Las llamadas a `conductores-service` salen sin cabecera `Authorization` |
+
+**Archivo — `pedidos-service/build.gradle.kts`**
+
+```kotlin
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-restclient")
+    implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+    implementation("org.springframework.boot:spring-boot-starter-jackson")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+```
+
+```bash
+./gradlew :pedidos-service:compileJava
+```
+
+```salida
+> Task :compileJava
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Agrega las dependencias de Resource Server y su starter de pruebas en `pedidos-service/build.gradle.kts`. **Debes ver:** `BUILD SUCCESSFUL` al compilar.
+2. Verifica que tu proyecto usa el paquete `co.reparto.pedidos` y **Spring Boot 4.2** sobre **Java 25**.
+3. **Si no ves eso:** revisa que `spring-boot-starter-security-oauth2-resource-server-test` está en `testImplementation` y no en `implementation`.
+
+---
+
+### Tema 2: OAuth2 Resource Server y JWKS en `pedidos-service` · Integración · 35 min
+
+#### Explicación
+
+En un **OAuth2 Resource Server**, el microservicio recibe un JWT firmado con clave asimétrica (RS256/ES256) y lo verifica **localmente en microsegundos** usando la clave pública publicada en `jwk-set-uri` (**JWKS**). Spring cachea esas claves públicas y solo vuelve a consultarlas si llega un `kid` nuevo tras una rotación.
+
+Configuramos `SessionCreationPolicy.STATELESS` (cero sesiones en RAM para escalar horizontalmente) y política **deny-by-default**: solo `/actuator/health/**` queda abierto para probes, `POST /pedidos` exige `SCOPE_pedidos:write` y `GET /pedidos/**` exige `SCOPE_pedidos:read`.
+
+#### Ejemplos
+
+**Recorrido interactivo — Resource Server con scopes granulares y JWKS:**
 
 ```animacion
 ms07-zero-trust
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `oauth2ResourceServer(jwt)` por servicio | Verifica la firma criptográfica localmente con JWKS | Un atacante en red interna falsifica cabeceras como `X-User-Id` |
-| `hasAuthority("SCOPE_pedidos:write")` | Exige permisos granulares por ruta y verbo HTTP | Un token de solo lectura podría crear o modificar pedidos |
-| `SessionCreationPolicy.STATELESS` | Evita sesiones en memoria que rompen el escalado horizontal | El servicio consume RAM por usuario y falla detrás de un balanceador |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
   GW["gateway-service (:8080)"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service (:8082) valida JWKS + scopes"]
-  Ped -->|"Propaga token / mTLS"| Cat["catalogo-service (:8081) valida JWKS"]
+  Ped -->|"Token Relay + mTLS"| Cond["conductores-service (:8081) valida JWKS"]
 ```
 
-**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/PedidosSecurityConfig.java`**
+**Entiende cada pieza de `PedidosSecurityConfig`:**
+
+| Regla | Por qué existe | Qué pasa si la quitas |
+|---|---|---|
+| `SessionCreationPolicy.STATELESS` | Impide crear `JSESSIONID` en memoria | El servicio consume RAM por usuario y falla detrás de varias réplicas |
+| `hasAuthority("SCOPE_pedidos:write")` | Separa permisos de escritura y lectura por verbo HTTP | Un token de solo lectura podría crear pedidos |
+| `.anyRequest().authenticated()` | Regla *deny-by-default* para cualquier ruta futura | Un nuevo endpoint olvidado quedaría expuesto sin querer |
+
+**Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/PedidosSecurityConfig.java`**
 
 ```java
-package com.aurora.pedidos;
+package co.reparto.pedidos;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -58,54 +112,63 @@ public class PedidosSecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
-            .csrf(csrf -> csrf.disable())
-            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/actuator/health/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasAuthority("SCOPE_pedidos:write")
-                .anyRequest().authenticated()
-            )
-            .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
-            .build();
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/health/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/pedidos").hasAuthority("SCOPE_pedidos:write")
+                        .requestMatchers(HttpMethod.GET, "/pedidos/**").hasAuthority("SCOPE_pedidos:read")
+                        .anyRequest().authenticated())
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+                .build();
     }
 }
 ```
 
+**Archivo — `pedidos-service/src/main/resources/application.yml`**
+
+```yaml
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8180/realms/reparto/protocol/openid-connect/certs
+```
+
 ```bash
-cd ~/labs/spring-microservices/aurora-spring-ms
-./gradlew :pedidos-service:compileJava
-curl -i -X POST http://localhost:8082/api/v1/pedidos
+./gradlew test --tests co.reparto.pedidos.PedidosSecurityTest
 ```
 
 ```salida
-> Task :pedidos-service:compileJava
-BUILD SUCCESSFUL
+> Task :test
 
-HTTP/1.1 401 Unauthorized
-WWW-Authenticate: Bearer
+PedidosSecurityTest > sinTokenResponde401() PASSED
+PedidosSecurityTest > conScopeSoloLecturaResponde403AlCrear() PASSED
+PedidosSecurityTest > usuarioBNoPuedeLeerPedidoDeUsuarioA() PASSED
+
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Envía `POST http://localhost:8082/api/v1/pedidos` sin cabecera `Authorization`. **Debes ver:** `HTTP/1.1 401 Unauthorized`.
-2. Envía la misma petición con un JWT válido que solo tenga el scope `pedidos:read`. **Debes ver:** `HTTP/1.1 403 Forbidden`.
-3. **Si no ves eso:** inspecciona el claim `scope` del JWT y recuerda que Spring Security añade automáticamente el prefijo `SCOPE_` al convertir scopes en `GrantedAuthority`.
+1. Ejecuta `PedidosSecurityTest` y confirma que `sinTokenResponde401()` y `conScopeSoloLecturaResponde403AlCrear()` pasan en verde. **Debes ver:** `PASSED` y `BUILD SUCCESSFUL`.
+2. Recuerda que Spring Security convierte cada entrada del claim `scope` añadiendo el prefijo `SCOPE_` automáticamente.
+3. **Si no ves eso:** revisa que `PedidosSecurityConfig` está anotada con `@Configuration` y que el test usa `jwt().authorities(new SimpleGrantedAuthority("SCOPE_pedidos:read"))`.
 
 ---
 
-### Tema 2: Propagación de identidad y control de propiedad BOLA en consultas distribuidas · Integración · 45 min
+### Tema 3: Control de propiedad BOLA con `jwt.getSubject()` · Integración · 35 min
 
 #### Explicación
 
-Validar que el JWT sea auténtico no basta: si un usuario consulta `GET /api/v1/pedidos/{otroId}` y el servicio no verifica que el pedido le pertenece, ocurre una vulnerabilidad **BOLA** (*Broken Object Level Authorization*, OWASP API1:2023).
+Que un JWT sea auténtico y tenga `SCOPE_pedidos:read` **no** significa que el usuario pueda ver cualquier pedido del sistema. Si `user-b` pide `GET /pedidos/101` y obtiene el pedido de `user-a`, tienes una vulnerabilidad **BOLA** (*Broken Object Level Authorization*, el puesto #1 en OWASP API Security).
 
-La regla es directa: el claim `sub` (`jwt.getSubject()`) es la identidad inmutable del dueño. Al crear un pedido estampas `clienteId = jwt.getSubject()`, y en toda consulta o cambio posterior filtras por `(id, clienteId)` devolviendo `404 Not Found` cuando no coincide para no revelar si el ID pertenece a otra persona.
-
-Cuando `pedidos-service` llama a `catalogo-service`, un `ClientHttpRequestInterceptor` en `RestClient` propaga el token `Bearer` (**Token Relay**) manteniendo la trazabilidad del usuario real.
+La solución es inyectar `@AuthenticationPrincipal Jwt jwt` en el controlador: al crear estampas `clienteId = jwt.getSubject()`, y al consultar comparas siempre contra `jwt.getSubject()`. Si no coincide, devuelves **`404 Not Found`** (nunca `200` y preferiblemente no `403`, para no confirmar a un atacante que ese ID existe).
 
 #### Ejemplos
 
-**Recorrido interactivo — del fallo BOLA al filtro por `sub` y Token Relay:**
+**Recorrido interactivo — del fallo BOLA a la verificación por `sub`:**
 
 ```animacion
 ms07-bola
@@ -114,19 +177,136 @@ ms07-bola
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cli["Usuario B (sub=user-b)"] -->|"GET /pedidos/99"| Ped["pedidos-service"]
-  Ped -->|"findByIdAndClienteId(99, user-b)"| DB[(PostgreSQL)]
-  DB -->|"0 filas"| R404["404 Not Found (sin fuga BOLA)"]
+  UserB["Usuario B (sub=user-b)"] -->|"GET /pedidos/101"| Ped["pedidos-service"]
+  Ped -->|"clienteId == user-b?"| Check{"¿Es dueño?"}
+  Check -->|"No (dueño = user-a)"| R404["404 Not Found (sin fuga BOLA)"]
 ```
 
-**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/TokenRelayConfig.java`**
+**Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/PedidoSeguroController.java`**
 
 ```java
-package com.aurora.pedidos;
+package co.reparto.pedidos;
+
+import java.net.URI;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/pedidos")
+public class PedidoSeguroController {
+
+    private final AtomicLong secuencia = new AtomicLong(100);
+    private final Map<Long, PedidoSeguro> almacen = new ConcurrentHashMap<>();
+
+    @PostMapping
+    public ResponseEntity<PedidoSeguro> crear(
+            @RequestBody CrearPedidoEntrada entrada,
+            @AuthenticationPrincipal Jwt jwt) {
+        long id = secuencia.incrementAndGet();
+        PedidoSeguro pedido = new PedidoSeguro(id, jwt.getSubject(), entrada.direccion(), entrada.valor(), "CREADO");
+        almacen.put(id, pedido);
+        return ResponseEntity.created(URI.create("/pedidos/" + id)).body(pedido);
+    }
+
+    @GetMapping("/{id}")
+    public PedidoSeguro buscar(
+            @PathVariable long id,
+            @AuthenticationPrincipal Jwt jwt) {
+        PedidoSeguro pedido = almacen.get(id);
+        if (pedido == null || !pedido.clienteId().equals(jwt.getSubject())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
+        }
+        return pedido;
+    }
+
+    public record CrearPedidoEntrada(String direccion, int valor) {
+    }
+
+    public record PedidoSeguro(long id, String clienteId, String direccion, int valor, String estado) {
+    }
+}
+```
+
+**Prueba real BOLA — fragmento de `PedidosSecurityTest.java`**
+
+```java
+@Test
+void usuarioBNoPuedeLeerPedidoDeUsuarioA() throws Exception {
+    String cuerpo = mockMvc.perform(post("/pedidos")
+                    .with(jwt().jwt(j -> j.subject("user-a"))
+                            .authorities(new SimpleGrantedAuthority("SCOPE_pedidos:write")))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"direccion\":\"Calle 80 # 15-20\",\"valor\":18000}"))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.clienteId").value("user-a"))
+            .andReturn().getResponse().getContentAsString();
+
+    long idCreado = objectMapper.readTree(cuerpo).get("id").asLong();
+
+    mockMvc.perform(get("/pedidos/" + idCreado)
+                    .with(jwt().jwt(j -> j.subject("user-b"))
+                            .authorities(new SimpleGrantedAuthority("SCOPE_pedidos:read"))))
+            .andExpect(status().isNotFound());
+}
+```
+
+```bash
+./gradlew test --tests "*usuarioBNoPuedeLeerPedidoDeUsuarioA"
+```
+
+```salida
+> Task :test
+
+PedidosSecurityTest > usuarioBNoPuedeLeerPedidoDeUsuarioA() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta la prueba `usuarioBNoPuedeLeerPedidoDeUsuarioA`. **Debes ver:** `user-a` recibe `201 Created` y `200 OK`, mientras `user-b` recibe `404 Not Found`.
+2. Cuando uses Spring Data JPA en PostgreSQL, lleva esta misma regla directo a la consulta: `findByIdAndClienteId(id, jwt.getSubject())`.
+3. **Si no ves eso:** revisa que nunca tomas `clienteId` del JSON enviado por el cliente; siempre debe salir de `jwt.getSubject()`.
+
+---
+
+### Tema 4: Token Relay en `RestClient` hacia `conductores-service` · Integración · 30 min
+
+#### Explicación
+
+Cuando `pedidos-service` consulta a `conductores-service` para asignar un repartidor, `conductores-service` también es un Resource Server Zero-Trust y exigirá un token válido. Si usas un `RestClient` sin interceptor, la cabecera `Authorization` se pierde y la llamada falla con `401 Unauthorized`.
+
+Con **Token Relay** registramos un `ClientHttpRequestInterceptor` que lee el `JwtAuthenticationToken` activo del `SecurityContextHolder` y adjunta `Authorization: Bearer <token>` en cada petición saliente, preservando la identidad y trazabilidad del usuario real de extremo a extremo.
+
+#### Ejemplos
+
+**Recorrido interactivo — propagar el Bearer JWT con `ClientHttpRequestInterceptor`:**
+
+```animacion
+ms07-token-relay
+```
+
+**Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/TokenRelayConfig.java`**
+
+```java
+package co.reparto.pedidos;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -136,49 +316,112 @@ import org.springframework.web.client.RestClient;
 public class TokenRelayConfig {
 
     @Bean
-    RestClient catalogoClient(
+    ClientHttpRequestInterceptor tokenRelayInterceptor() {
+        return (request, body, execution) -> {
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth instanceof JwtAuthenticationToken jwtAuth) {
+                request.getHeaders().setBearerAuth(jwtAuth.getToken().getTokenValue());
+            }
+            return execution.execute(request, body);
+        };
+    }
+
+    @Bean
+    RestClient conductoresClient(
             RestClient.Builder builder,
-            @Value("${aurora.catalogo.url:http://localhost:8081}") String baseUrl) {
-        return builder.baseUrl(baseUrl)
-            .requestInterceptor((request, body, execution) -> {
-                Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-                if (auth instanceof JwtAuthenticationToken jwtAuth) {
-                    request.getHeaders().setBearerAuth(jwtAuth.getToken().getTokenValue());
-                }
-                return execution.execute(request, body);
-            })
-            .build();
+            ClientHttpRequestInterceptor tokenRelayInterceptor,
+            @Value("${reparto.conductores.url:http://localhost:8081}") String baseUrl) {
+        return builder
+                .baseUrl(baseUrl)
+                .requestInterceptor(tokenRelayInterceptor)
+                .build();
+    }
+}
+```
+
+**Prueba unitaria — `pedidos-service/src/test/java/co/reparto/pedidos/TokenRelayInterceptorTest.java`**
+
+```java
+package co.reparto.pedidos;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.net.URI;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.mock.http.client.MockClientHttpRequest;
+import org.springframework.mock.http.client.MockClientHttpResponse;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+
+class TokenRelayInterceptorTest {
+
+    @AfterEach
+    void limpiarContexto() {
+        SecurityContextHolder.clearContext();
+    }
+
+    @Test
+    void propagaElBearerJwtEnLaLlamadaSaliente() throws Exception {
+        Jwt jwt = new Jwt(
+                "eyJhbGciOiJSUzI1NiJ9.token-real-de-prueba.firma",
+                Instant.now(),
+                Instant.now().plusSeconds(300),
+                Map.of("alg", "RS256"),
+                Map.of("sub", "user-a", "scope", "pedidos:read"));
+        SecurityContextHolder.getContext().setAuthentication(new JwtAuthenticationToken(jwt, List.of()));
+
+        ClientHttpRequestInterceptor interceptor = new TokenRelayConfig().tokenRelayInterceptor();
+        MockClientHttpRequest saliente = new MockClientHttpRequest(
+                HttpMethod.GET, URI.create("http://localhost:8081/conductores/1"));
+
+        interceptor.intercept(saliente, new byte[0],
+                (req, body) -> new MockClientHttpResponse(new byte[0], HttpStatus.OK));
+
+        assertThat(saliente.getHeaders().getFirst("Authorization"))
+                .isEqualTo("Bearer eyJhbGciOiJSUzI1NiJ9.token-real-de-prueba.firma");
     }
 }
 ```
 
 ```bash
-curl -i -H "Authorization: Bearer $JWT_USER_B" http://localhost:8082/api/v1/pedidos/99
+./gradlew test --tests co.reparto.pedidos.TokenRelayInterceptorTest
 ```
 
 ```salida
-HTTP/1.1 404 Not Found
+> Task :test
+
+TokenRelayInterceptorTest > propagaElBearerJwtEnLaLlamadaSaliente() PASSED
+
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Crea un pedido autenticado como `user-a` y anota su `id`. **Debes ver:** `HTTP/1.1 201 Created`.
-2. Consulta ese mismo `id` usando el JWT de `user-b`. **Debes ver:** `HTTP/1.1 404 Not Found` (nunca `200 OK` con datos de `user-a`).
-3. **Si no ves eso:** revisa que tu repositorio usa `findByIdAndClienteId(id, jwt.getSubject())` y no `findById(id)` sin filtro de dueño.
+1. Ejecuta `./gradlew test --tests co.reparto.pedidos.TokenRelayInterceptorTest`. **Debes ver:** `propagaElBearerJwtEnLaLlamadaSaliente() PASSED`.
+2. Observa `@AfterEach void limpiarContexto()`: limpiar `SecurityContextHolder` en pruebas unitarias evita que el usuario de un test contamine al siguiente.
+3. **Si no ves eso:** verifica que la llamada saliente se ejecuta en el mismo hilo de la petición HTTP (si usas `@Async`, propaga el contexto con `DelegatingSecurityContextExecutor`).
 
 ---
 
-### Tema 3: Cifrado en tránsito y autenticación mutua de servicios (mTLS) · Integración · 50 min
+### Tema 5: mTLS entre servicios con `SslBundles` y `reload-on-update` · Integración · 35 min
 
 #### Explicación
 
-En una red de microservicios, **TLS** cifra el tráfico y autentica al servidor; **mTLS** (*mutual TLS*) da un paso más y obliga al cliente (`pedidos-service`) a presentar también su propio certificado firmado por la autoridad certificadora (**CA**) del sistema.
+JWT autentica al **usuario**, pero **mTLS** (*mutual TLS*) autentica a los **servicios** y cifra el canal interno. Con TLS normal solo el servidor demuestra su identidad; con `client-auth: need` en mTLS, `conductores-service` exige que `pedidos-service` presente también un certificado firmado por la autoridad certificadora (**CA**) interna de `reparto-ms`.
 
-Si un atacante o proceso no autorizado intenta abrir conexión contra `catalogo-service` sin un certificado válido, el handshake TLS se corta antes siquiera de que Spring MVC procese la petición HTTP. Con **Spring Boot SSL Bundles** (`spring.ssl.bundle.pem.*`) y `reload-on-update: true`, puedes rotar certificados en caliente sin reiniciar los contenedores.
+Si un contenedor no autorizado intenta conectarse sin certificado válido, el *handshake* TLS se corta antes siquiera de llegar a Spring MVC. Además, con **Spring Boot SSL Bundles** (`reload-on-update: true`), cuando rotas los archivos `.crt` y `.key` en disco, Spring recarga el contexto SSL en caliente sin reiniciar los pods.
 
 #### Ejemplos
 
-**Recorrido interactivo — activar mTLS con SslBundles y recarga en caliente:**
+**Recorrido interactivo — activar mTLS recargable en `conductores-service`:**
 
 ```animacion
 ms07-mtls
@@ -187,11 +430,11 @@ ms07-mtls
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Ped["pedidos-service (pedidos.crt + pedidos.key)"] -->|"Handshake mTLS (CA compartida)"| Cat["catalogo-service (client-auth: need)"]
+  Ped["pedidos-service (pedidos.crt + pedidos.key)"] -->|"Handshake mTLS (CA compartida)"| Cond["conductores-service (client-auth: need)"]
   Ext["Cliente sin certificado"] -->|"Rechazado en capa TLS"| Err["SSL alert: certificate_required"]
 ```
 
-**Archivo — `catalogo-service/src/main/resources/application-mtls.yml`**
+**Archivo — `conductores-service/src/main/resources/application-mtls.yml`**
 
 ```yaml
 server:
@@ -207,8 +450,8 @@ spring:
         interno-mtls:
           reload-on-update: true
           keystore:
-            certificate: file:/app/certs/catalogo.crt
-            private-key: file:/app/certs/catalogo.key
+            certificate: file:/app/certs/conductores.crt
+            private-key: file:/app/certs/conductores.key
           truststore:
             certificate: file:/app/certs/ca.crt
 ```
@@ -224,11 +467,52 @@ curl -s --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
 
 #### Comprueba que funciona
 
-1. Llama a `https://localhost:8081/actuator/health` pasando `--cacert`, `--cert` y `--key`. **Debes ver:** `{"status":"UP"}`.
-2. Comprueba que `reload-on-update: true` permite reemplazar `catalogo.crt` sin reiniciar el proceso Java.
-3. **Si no ves eso:** revisa los permisos de `certs/*.key` (`chmod 644` para la llave del servicio dentro de Docker no-root, manteniendo `chmod 600` en `ca.key`).
+1. Activa el perfil `mtls` en `conductores-service` con tus certificados generados y ejecuta `curl` pasando `--cacert`, `--cert` y `--key`. **Debes ver:** `{"status":"UP"}`.
+2. Reemplaza el par `conductores.crt` / `conductores.key` con el servicio corriendo y observa en los logs que `SslBundles` recarga el bundle sin caída.
+3. **Si no ves eso:** revisa que el certificado del servidor incluye `SAN=DNS:conductores-service,DNS:localhost` para que la verificación de hostname pase.
+
+---
+
+### Tema 6: El error más común: confiar en `X-User-Id` o permisos de llave en Docker · Integración · 25 min
+
+#### Explicación
+
+Hay dos errores clásicos al llevar Zero-Trust a contenedores. El primero es leer una cabecera HTTP plana como `@RequestHeader("X-User-Id")` pensando que solo el Gateway puede enviarla: si existe cualquier ruta interna expuesta o un SSRF, un atacante envía `X-User-Id: admin` y toma control total sin necesidad de romper ninguna firma criptográfica.
+
+El segundo error ocurre al montar certificados mTLS en Docker con usuario no-root (`USER app`): si dejas `conductores.key` con `chmod 600` propiedad de `root`, Java falla al arrancar con `Permission denied`. La regla segura es mantener `ca.key` estrictamente en `chmod 600` **fuera** del contenedor, y montar la llave del servicio como secreto de solo lectura legible por el usuario de la aplicación (`chmod 640` / `644`).
+
+#### Ejemplos
+
+**Recorrido interactivo — los dos fallos típicos y su solución en producción:**
+
+```animacion
+ms07-error-cabecera-llave
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+> Task :test
+
+PedidosSecurityTest > conScopeSoloLecturaResponde403AlCrear() PASSED
+PedidosSecurityTest > usuarioBNoPuedeLeerPedidoDeUsuarioA() PASSED
+PedidosSecurityTest > sinTokenResponde401() PASSED
+TokenRelayInterceptorTest > propagaElBearerJwtEnLaLlamadaSaliente() PASSED
+
+BUILD SUCCESSFUL in 8s
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta la suite completa (`./gradlew test`) y verifica las 4 pruebas de seguridad en verde (`401`, `403`, BOLA `404` y Token Relay). **Debes ver:** `BUILD SUCCESSFUL`.
+2. Confirma que ningún controlador de `reparto-ms` lee `X-User-Id` ni `clienteId` desde cabeceras o cuerpos sin validar contra `jwt.getSubject()`.
+3. **Si no ves eso:** revisa si algún test falla por `403` inesperado; en pruebas `MockMvc` con `POST`, recuerda que `csrf.disable()` es necesario para APIs `STATELESS` con Bearer JWT.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si ejecutas `curl -k https://localhost:8081/actuator/health` **sin** pasar `--cert` ni `--key`, ¿devolverá `401 Unauthorized` de Spring o fallará antes en el handshake SSL?
-2. **Comprueba:** ejecuta el comando y observa que `client-auth: need` corta la conexión en la capa TLS (`certificate_required`) antes de llegar a HTTP.
+1. **Predice:** si en `PedidoSeguroController.buscar(...)` quitas la condición `!pedido.clienteId().equals(jwt.getSubject())` y ejecutas `./gradlew test`, ¿qué código HTTP devolverá a `user-b` y qué prueba fallará?
+2. **Comprueba:** `usuarioBNoPuedeLeerPedidoDeUsuarioA()` fallará esperando `404` porque el endpoint devolvió `200 OK` filtrando los datos de `user-a`; restaura la comprobación y verifica verde de nuevo.
+
+**Para ir más allá:** consulta la guía oficial de [Spring Security OAuth2 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) y [Spring Boot SSL Bundles](https://docs.spring.io/spring-boot/reference/features/ssl.html).

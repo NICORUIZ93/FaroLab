@@ -6542,16 +6542,28 @@
     ],
     "7": [
       {
-        "title": "Zero-Trust: cada microservicio valida su propio JWT con JWKS",
-        "fragment": "tema-1-zero-trust-cada-microservicio-valida-su-propio-jwt-con-jwks"
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Propagación de identidad y control de propiedad BOLA en consultas distribuidas",
-        "fragment": "tema-2-propagacion-de-identidad-y-control-de-propiedad-bola-en-consultas-distribuidas"
+        "title": "OAuth2 Resource Server y JWKS en `pedidos-service`",
+        "fragment": "tema-2-oauth2-resource-server-y-jwks-en-pedidos-service"
       },
       {
-        "title": "Cifrado en tránsito y autenticación mutua de servicios (mTLS)",
-        "fragment": "tema-3-cifrado-en-transito-y-autenticacion-mutua-de-servicios-mtls"
+        "title": "Control de propiedad BOLA con `jwt.getSubject()`",
+        "fragment": "tema-3-control-de-propiedad-bola-con-jwt-getsubject"
+      },
+      {
+        "title": "Token Relay en `RestClient` hacia `conductores-service`",
+        "fragment": "tema-4-token-relay-en-restclient-hacia-conductores-service"
+      },
+      {
+        "title": "mTLS entre servicios con `SslBundles` y `reload-on-update`",
+        "fragment": "tema-5-mtls-entre-servicios-con-sslbundles-y-reload-on-update"
+      },
+      {
+        "title": "El error más común: confiar en `X-User-Id` o permisos de llave en Docker",
+        "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id-o-permisos-de-llave-en-docker"
       }
     ],
     "8": [
