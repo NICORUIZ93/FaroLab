@@ -98,6 +98,7 @@ import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microserv
 import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
+import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -738,4 +739,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl05-floci-outbox': { title: ANIMATION_TITLES['fl05-floci-outbox'], component: CodigoVivoComponent, inputs: { config: FL05_FLOCI_OUTBOX } },
   'fl06-pruebas-ci': { title: ANIMATION_TITLES['fl06-pruebas-ci'], component: CodigoVivoComponent, inputs: { config: FL06_PRUEBAS_CI } },
   'fl07-compose-runbook': { title: ANIMATION_TITLES['fl07-compose-runbook'], component: CodigoVivoComponent, inputs: { config: FL07_COMPOSE_RUNBOOK } },
+  'j00-primer-saludo': { title: ANIMATION_TITLES['j00-primer-saludo'], component: CodigoVivoComponent, inputs: { config: J00_PRIMER_SALUDO } },
+  'j00-variables': { title: ANIMATION_TITLES['j00-variables'], component: CodigoVivoComponent, inputs: { config: J00_VARIABLES } },
+  'j00-centavos-texto': { title: ANIMATION_TITLES['j00-centavos-texto'], component: CodigoVivoComponent, inputs: { config: J00_CENTAVOS_TEXTO } },
+  'j00-decisiones': { title: ANIMATION_TITLES['j00-decisiones'], component: CodigoVivoComponent, inputs: { config: J00_DECISIONES } },
+  'j00-bucles-metodos': { title: ANIMATION_TITLES['j00-bucles-metodos'], component: CodigoVivoComponent, inputs: { config: J00_BUCLES_METODOS } },
+  'j00-arreglos': { title: ANIMATION_TITLES['j00-arreglos'], component: CodigoVivoComponent, inputs: { config: J00_ARREGLOS } },
 };

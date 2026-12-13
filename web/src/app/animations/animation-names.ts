@@ -631,4 +631,10 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl05-floci-outbox': 'FaroLogística 360: evidencias S3, Outbox y worker SQS en Floci',
   'fl06-pruebas-ci': 'FaroLogística 360: PedidoAccessTest y CI en GitHub Actions',
   'fl07-compose-runbook': 'FaroLogística 360: Docker Compose, usuario no-root y DLQ',
+  'j00-primer-saludo': 'Java 25: tu primer programa Hola.java y el error de nombre',
+  'j00-variables': 'Java 25: variables tipadas (String, int, long, boolean)',
+  'j00-centavos-texto': 'Java 25: dinero en centavos exactos y String.equals()',
+  'j00-decisiones': 'Java 25: if/else y switch expresión sin fall-through',
+  'j00-bucles-metodos': 'Java 25: bucles for-each y métodos reutilizables',
+  'j00-arreglos': 'Java 25: índices seguros y copia defensiva con Arrays.copyOf',
 };
