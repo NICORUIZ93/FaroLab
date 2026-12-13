@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { AuthService } from './auth.service';
+import { PORTAL_CONFIG } from './portal-config';
 
 export type EstadoPedido = 'CREADO' | 'ASIGNADO' | 'EN_RUTA' | 'ENTREGADO' | 'INCIDENCIA';
 
@@ -23,7 +24,7 @@ export interface EvidenciaRespuesta {
 @Injectable({ providedIn: 'root' })
 export class PedidosApiService {
   private readonly auth = inject(AuthService);
-  private readonly baseUrl = 'http://localhost:8081';
+  private readonly baseUrl = PORTAL_CONFIG.apiBaseUrl;
 
   listar(): Promise<Pedido[]> {
     return this.request('/pedidos');

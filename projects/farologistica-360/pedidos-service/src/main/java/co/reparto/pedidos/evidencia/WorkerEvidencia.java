@@ -69,7 +69,7 @@ public class WorkerEvidencia {
                 return;
             } catch (IllegalStateException exception) {
                 log.error("El mensaje apunta a una evidencia inexistente; se conserva para diagnóstico.", exception);
-                return;
+                continue;
             }
         }
     }

@@ -12,8 +12,9 @@ export interface OfflineStatus {
 
 const STORAGE_KEY = 'farolab.offline-tracks';
 const LEGACY_STORAGE_KEYS = ['imperial-book.offline-tracks'];
-/** Rutas de imágenes y figuras que una lección referencia desde su Markdown. */
+/** Rutas de imágenes, figuras y bloques anatomy que una lección referencia desde su Markdown. */
 const ASSET_PATTERN = /(?:\(|src=["'])((?:\/)?(?:content|visuals|figures)\/[^)"'\s#?]+)/g;
+const ANATOMY_PATTERN = /```anatomy\s*\n([a-z0-9-]+)\s*\n```/gi;
 
 /**
  * Descarga un curso completo para leerlo sin conexión.
@@ -44,8 +45,18 @@ export class OfflineLibraryService {
       for (const url of lessonUrls) {
         const response = await fetch(url, { cache: 'no-cache' });
         if (!response.ok) throw new Error(`${url} respondió ${response.status}`);
-        for (const match of (await response.text()).matchAll(ASSET_PATTERN)) {
-          assets.add(this.url(match[1].replace(/^\//, '')));
+        const markdown = await response.text();
+        for (const match of markdown.matchAll(ASSET_PATTERN)) {
+          const clean = match[1].replace(/^\//, '');
+          assets.add(this.url(clean));
+          if (/figures\/animados\/[^/]+\.svg$/i.test(clean) && !clean.endsWith('-light.svg')) {
+            assets.add(this.url(clean.replace(/\.svg$/i, '-light.svg')));
+          }
+        }
+        for (const match of markdown.matchAll(ANATOMY_PATTERN)) {
+          const slug = match[1].trim();
+          assets.add(this.url(`content/figures/${slug}/figure.html`));
+          assets.add(this.url(`content/figures/${slug}/figure-light.html`));
         }
         done++;
         this.update(trackId, { state: 'saving', done, total: lessonUrls.length + assets.size });

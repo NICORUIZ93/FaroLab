@@ -36,18 +36,6 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource/inter/latin-400.css",
-              "node_modules/@fontsource/inter/latin-500.css",
-              "node_modules/@fontsource/inter/latin-600.css",
-              "node_modules/@fontsource/inter/latin-700.css",
-              "node_modules/@fontsource/inter/latin-800.css",
-              "node_modules/@fontsource/source-serif-4/latin-400.css",
-              "node_modules/@fontsource/source-serif-4/latin-400-italic.css",
-              "node_modules/@fontsource/source-serif-4/latin-600.css",
-              "node_modules/@fontsource/source-serif-4/latin-700.css",
-              "node_modules/@fontsource/fira-mono/latin-400.css",
-              "node_modules/@fontsource/fira-mono/latin-500.css",
-              "node_modules/@fontsource/fira-mono/latin-700.css",
               "src/styles.scss"
             ],
             "allowedCommonJsDependencies": [

@@ -28,15 +28,19 @@ class PedidosApiService implements PedidosRepository {
   PedidosApiService({required this.auth, http.Client? client})
     : _client = client ?? http.Client();
 
+  static const _timeout = Duration(seconds: 15);
+
   final AuthRepository auth;
   final http.Client _client;
 
   @override
   Future<List<Pedido>> listar() async {
-    final response = await _client.get(
-      Uri.parse('${AppConfig.apiBaseUrl}/pedidos/asignados'),
-      headers: await _headers(),
-    );
+    final response = await _client
+        .get(
+          Uri.parse('${AppConfig.apiBaseUrl}/pedidos/asignados'),
+          headers: await _headers(),
+        )
+        .timeout(_timeout);
     _ensureSuccessful(response);
     final body = jsonDecode(response.body);
     if (body is! List<dynamic>) {
@@ -55,15 +59,17 @@ class PedidosApiService implements PedidosRepository {
     required EstadoPedido estado,
     required String idempotencyKey,
   }) async {
-    final response = await _client.patch(
-      Uri.parse('${AppConfig.apiBaseUrl}/pedidos/$pedidoId/estado'),
-      headers: {
-        ...await _headers(),
-        'Content-Type': 'application/json',
-        'Idempotency-Key': idempotencyKey,
-      },
-      body: jsonEncode({'estado': estado.wireValue}),
-    );
+    final response = await _client
+        .patch(
+          Uri.parse('${AppConfig.apiBaseUrl}/pedidos/$pedidoId/estado'),
+          headers: {
+            ...await _headers(),
+            'Content-Type': 'application/json',
+            'Idempotency-Key': idempotencyKey,
+          },
+          body: jsonEncode({'estado': estado.wireValue}),
+        )
+        .timeout(_timeout);
     _ensureSuccessful(response);
   }
 
@@ -90,7 +96,7 @@ class PedidosApiService implements PedidosRepository {
             ),
           );
     final response = await http.Response.fromStream(
-      await _client.send(request),
+      await _client.send(request).timeout(_timeout),
     );
     _ensureSuccessful(response);
   }

@@ -323,6 +323,24 @@ h3 {
   gap: 8px;
 }
 
+.driver-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #43536b;
+}
+
+.driver-field input {
+  width: 68px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid #d7dfe9;
+  border-radius: 8px;
+  font: inherit;
+}
+
 .upload-control {
   display: inline-flex;
   min-height: 38px;

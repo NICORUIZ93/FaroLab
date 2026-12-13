@@ -181,6 +181,12 @@ class _OperationsScreenState extends State<OperationsScreen> {
           }
           await widget.offlineStore.remove(operation);
           completed++;
+        } on HttpException catch (error) {
+          failure = error.message;
+          if (RegExp(r'^HTTP 4\d\d\b').hasMatch(error.message)) {
+            continue;
+          }
+          break;
         } on Exception catch (error) {
           failure = error.toString();
           break;

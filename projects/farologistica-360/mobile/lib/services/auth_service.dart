@@ -48,7 +48,7 @@ class AuthService implements AuthRepository {
         AppConfig.redirectUrl,
         issuer: AppConfig.issuer,
         scopes: AppConfig.scopes,
-        allowInsecureConnections: true,
+        allowInsecureConnections: AppConfig.issuer.startsWith('http://'),
       ),
     );
     final token = response.accessToken;
@@ -98,7 +98,7 @@ class AuthService implements AuthRepository {
         issuer: AppConfig.issuer,
         scopes: AppConfig.scopes,
         refreshToken: refreshToken,
-        allowInsecureConnections: true,
+        allowInsecureConnections: AppConfig.issuer.startsWith('http://'),
       ),
     );
     final refreshedToken = response.accessToken;

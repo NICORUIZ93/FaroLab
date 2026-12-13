@@ -19,6 +19,7 @@ export class OperationsDashboardComponent implements OnInit {
   readonly cliente = signal('');
   readonly direccion = signal('');
   readonly valor = signal(0);
+  readonly conductorId = signal(1);
   readonly error = signal('');
   readonly aviso = signal('');
 
@@ -80,7 +81,12 @@ export class OperationsDashboardComponent implements OnInit {
   }
 
   async asignar(pedido: Pedido): Promise<void> {
-    await this.actualizarPedido(() => this.api.asignar(pedido.id, 1));
+    const id = Math.floor(this.conductorId());
+    if (!Number.isFinite(id) || id < 1) {
+      this.error.set('Indica un ID de conductor válido (>= 1).');
+      return;
+    }
+    await this.actualizarPedido(() => this.api.asignar(pedido.id, id));
   }
 
   async cambiarEstado(pedido: Pedido, estado: EstadoPedido): Promise<void> {
@@ -127,6 +133,10 @@ export class OperationsDashboardComponent implements OnInit {
 
   actualizarValor(event: Event): void {
     this.valor.set(Number((event.target as HTMLInputElement).value));
+  }
+
+  actualizarConductorId(event: Event): void {
+    this.conductorId.set(Number((event.target as HTMLInputElement).value));
   }
 
   private async actualizarPedido(accion: () => Promise<Pedido>): Promise<void> {

@@ -16,6 +16,7 @@ import { projectFor } from '../learning-activities';
 import { glossaryFor } from '../technical-glossary';
 import { TopicIndexService, type IndexedTopic } from '../topic-index.service';
 import { BookModeService } from './book-mode.service';
+import { officialSourceFor } from '../official-learning-paths';
 import { TopicTitle } from '../topic-title';
 import { escapeHtml, highlightCodeLine } from './code-highlight';
 import { animateFlowDiagrams, enhanceSolutionCards, numberBookExhibits, prepareAnatomyFigures, prepareAnimatedFigures, prepareArchifyVisuals, prepareLazyVideos, prepareLivePreviews, prepareMermaidDiagrams } from './lesson-diagrams';
@@ -25,73 +26,6 @@ import { enhanceSteps, enhanceVideos } from './lesson-blocks';
 import { ANIMATIONS } from '../animations/animations';
 import { clipSentence, isExactMatchExercise, normalizeExerciseAnswer, pageFromParam, scrollBehaviorFor, cleanTopicTitle, slugify, slugSource, splitExerciseAnswers, TOPIC_META, type BookPageKind } from './lesson-text';
 
-
-const TRACK_OFFICIAL_SOURCES: Record<string, { label: string; url: string }> = {
-  foundations: { label: 'Currículo oficial de MDN', url: 'https://developer.mozilla.org/en-US/curriculum/' },
-  javascript: { label: 'JavaScript en MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide' },
-  node: { label: 'Documentación de Node.js', url: 'https://nodejs.org/en/learn' },
-  angular: { label: 'Tutoriales de Angular', url: 'https://angular.dev/tutorials' },
-  react: { label: 'Aprende React', url: 'https://react.dev/learn' },
-  java: { label: 'Aprende Java', url: 'https://dev.java/learn/' },
-  'spring-boot': { label: 'Guías de Spring', url: 'https://spring.io/guides' },
-  'kotlin-multiplatform': { label: 'Kotlin Multiplatform', url: 'https://kotlinlang.org/docs/multiplatform/get-started.html' },
-  android: { label: 'Android con Compose', url: 'https://developer.android.com/courses/android-basics-compose/course' },
-  ios: { label: 'Tutoriales de Apple', url: 'https://developer.apple.com/tutorials/app-dev-training' },
-  flutter: { label: 'Aprende Flutter', url: 'https://docs.flutter.dev/learn' },
-  git: { label: 'Pro Git (git-scm.com)', url: 'https://git-scm.com/book/es/v2' },
-  linux: { label: 'The Linux Command Line y documentación de Ubuntu', url: 'https://ubuntu.com/tutorials/command-line-for-beginners' },
-  sql: { label: 'Documentación de PostgreSQL', url: 'https://www.postgresql.org/docs/current/tutorial.html' },
-  arquitectura: { label: 'Microsoft Azure Architecture Center', url: 'https://learn.microsoft.com/es-es/azure/architecture/' },
-  seguridad: { label: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' },
-  ciberseguridad: { label: 'MITRE ATT&CK y NIST CSF 2.0', url: 'https://attack.mitre.org/' },
-  typescript: { label: 'Manual de TypeScript', url: 'https://www.typescriptlang.org/docs/handbook/intro.html' },
-  kotlin: { label: 'Kotlin docs', url: 'https://kotlinlang.org/docs/getting-started.html' },
-  docker: { label: 'Documentación de Docker', url: 'https://docs.docker.com/get-started/' },
-  kubernetes: { label: 'Tutoriales de Kubernetes', url: 'https://kubernetes.io/docs/tutorials/' },
-  cicd: { label: 'Documentación de GitHub Actions', url: 'https://docs.github.com/actions' },
-  iac: { label: 'Tutoriales de Terraform', url: 'https://developer.hashicorp.com/terraform/tutorials' },
-  observabilidad: { label: 'Documentación de OpenTelemetry', url: 'https://opentelemetry.io/docs/' },
-  mensajeria: { label: 'Documentación de Apache Kafka', url: 'https://kafka.apache.org/documentation/' },
-  'spring-microservices': { label: 'Spring Cloud', url: 'https://spring.io/projects/spring-cloud' },
-  'node-microservices': { label: 'Documentación de Node.js', url: 'https://nodejs.org/en/learn' },
-  cloud: { label: 'Documentación oficial de AWS', url: 'https://docs.aws.amazon.com/' },
-  'matematicas-base': { label: 'OpenStax Precalculus 2e', url: 'https://openstax.org/details/books/precalculus-2e' },
-  calculo: { label: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1' },
-  'circuitos-i': { label: 'MIT OCW — Circuits & Electronics', url: 'https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/' },
-  'senales-sistemas': { label: 'MIT OCW — Signals & Systems', url: 'https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/' },
-  'control-1': { label: 'Control Tutorials (Universidad de Michigan)', url: 'https://ctms.engin.umich.edu/CTMS/index.php?aux=Home' },
-};
-
-const CLOUD_MODULE_SOURCES: Record<number, { label: string; url: string }> = {
-  2: { label: 'Amazon S3', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html' },
-  3: { label: 'Amazon SQS', url: 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html' },
-  4: { label: 'Amazon DynamoDB', url: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html' },
-  5: { label: 'AWS Lambda', url: 'https://docs.aws.amazon.com/lambda/latest/dg/welcome.html' },
-  6: { label: 'Amazon API Gateway', url: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html' },
-  7: { label: 'AWS IAM', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html' },
-  10: { label: 'AWS Secrets Manager', url: 'https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html' },
-  11: { label: 'Amazon EventBridge', url: 'https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html' },
-  12: { label: 'Amazon CloudWatch', url: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html' },
-  13: { label: 'Amazon RDS', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html' },
-  14: { label: 'Amazon ECS', url: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html' },
-  15: { label: 'AWS CloudFormation', url: 'https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html' },
-  16: { label: 'AWS Step Functions', url: 'https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html' },
-  17: { label: 'Amazon Kinesis', url: 'https://docs.aws.amazon.com/streams/latest/dev/introduction.html' },
-  18: { label: 'Amazon Cognito', url: 'https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html' },
-  19: { label: 'Amazon Athena', url: 'https://docs.aws.amazon.com/athena/latest/ug/what-is.html' },
-  20: { label: 'Amazon Bedrock', url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html' },
-  21: { label: 'Amazon EC2', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html' },
-  22: { label: 'Elastic Load Balancing', url: 'https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html' },
-  23: { label: 'Amazon ElastiCache', url: 'https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html' },
-  24: { label: 'AWS CodeBuild', url: 'https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html' },
-  25: { label: 'AWS Config', url: 'https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html' },
-  26: { label: 'Amazon Data Firehose', url: 'https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html' },
-  27: { label: 'AWS AppSync', url: 'https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html' },
-  28: { label: 'Amazon Neptune', url: 'https://docs.aws.amazon.com/neptune/latest/userguide/intro.html' },
-  29: { label: 'AWS Cost Explorer', url: 'https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html' },
-  30: { label: 'AWS Transfer Family', url: 'https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html' },
-  34: { label: 'Floci AWS oficial', url: 'https://floci.io/aws/' },
-};
 
 // El objetivo puede abrir el párrafo o seguir a los prerrequisitos dentro del
 // mismo párrafo; en ambos casos empieza una oración después de un punto.
@@ -171,14 +105,7 @@ export class LessonViewerComponent implements OnDestroy {
 
   readonly track = computed(() => findTrack(this.trackId()));
   readonly module = computed(() => this.track()?.modules.find(m => m.id === this.moduleId()));
-  readonly officialSource = computed(() => {
-    if (this.trackId() === 'control-1' && this.moduleId() === 29) {
-      return { label: 'MIT: circuitos y electrónica', url: 'https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/' };
-    }
-    return this.trackId() === 'cloud'
-      ? (CLOUD_MODULE_SOURCES[this.moduleId()] ?? TRACK_OFFICIAL_SOURCES['cloud'])
-      : TRACK_OFFICIAL_SOURCES[this.trackId()];
-  });
+  readonly officialSource = computed(() => officialSourceFor(this.trackId(), this.moduleId()));
   readonly courseGuide = computed(() => TRACK_GUIDES[this.trackId()]);
   readonly trackProject = computed(() => projectFor(this.trackId()));
   readonly projectStep = computed(() => {
@@ -481,13 +408,16 @@ export class LessonViewerComponent implements OnDestroy {
     const container = this.lessonContent()?.nativeElement;
     if (!container) return;
 
+    const request = this.lessonRequest;
     this.diagramError.set(null);
     const theme = this.themeService.theme();
     const isDark = theme === 'dark';
     this.lastRenderedTheme = theme;
     await this.renderMermaidDiagrams(container, theme, false);
+    if (request !== this.lessonRequest) return;
 
     await renderMathInContainer(container);
+    if (request !== this.lessonRequest) return;
     prepareAnatomyFigures(container, isDark);
     prepareAnimatedFigures(container, isDark);
     prepareArchifyVisuals(container, window.location.origin, theme);
@@ -543,7 +473,7 @@ export class LessonViewerComponent implements OnDestroy {
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        fontFamily: '"Plus Jakarta Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif',
+        fontFamily: '"Figtree", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif',
         flowchart: { htmlLabels: true, curve: 'basis', padding: 16, nodeSpacing: 32, rankSpacing: 40, wrappingWidth: 260 },
         sequence: { diagramMarginX: 24, diagramMarginY: 18, actorMargin: 48 },
         theme: 'base',

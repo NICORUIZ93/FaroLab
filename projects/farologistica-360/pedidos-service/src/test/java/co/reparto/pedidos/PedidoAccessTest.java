@@ -20,7 +20,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -242,6 +244,28 @@ class PedidoAccessTest {
                         .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write")))
                         .header("Idempotency-Key", "evidencia-3"))
                 .andExpect(status().isUnsupportedMediaType());
+    }
+
+    @Test
+    void devuelve409AlReasignarY404SiConductorNoExiste() throws Exception {
+        Long pedidoId = crearPedido("ana");
+        org.mockito.BDDMockito.given(conductores.buscar(1))
+                .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
+
+        mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                .andExpect(status().isOk());
+        mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                .andExpect(status().isConflict());
+
+        Long segundoPedidoId = crearPedido("ana");
+        org.mockito.BDDMockito.given(conductores.buscar(999))
+                .willThrow(new RestClientResponseException(
+                        "Not Found", HttpStatus.NOT_FOUND, "Not Found", null, null, null));
+        mvc.perform(put("/pedidos/{id}/conductor/999", segundoPedidoId)
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                .andExpect(status().isNotFound());
     }
 
     private Long crearPedido(String propietario) throws Exception {

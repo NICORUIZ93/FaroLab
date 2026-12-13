@@ -1,12 +1,13 @@
 import { Injectable, signal } from '@angular/core';
 import Keycloak from 'keycloak-js';
+import { PORTAL_CONFIG } from './portal-config';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly client = new Keycloak({
-    url: 'http://localhost:8180',
-    realm: 'reparto',
-    clientId: 'farologistica-web',
+    url: PORTAL_CONFIG.keycloakUrl,
+    realm: PORTAL_CONFIG.keycloakRealm,
+    clientId: PORTAL_CONFIG.keycloakClientId,
   });
   private initPromise?: Promise<boolean>;
 
@@ -27,7 +28,7 @@ export class AuthService {
         return authenticated;
       }).catch(error => {
         this.initPromise = undefined;
-        this.error.set('No se pudo conectar con Keycloak local en http://localhost:8180.');
+        this.error.set(`No se pudo conectar con Keycloak en ${PORTAL_CONFIG.keycloakUrl}.`);
         throw error;
       });
     }

@@ -103,6 +103,10 @@
                 </div>
                 <div class="order-actions">
                   @if (pedido.estado === 'CREADO') {
+                    <label class="driver-field">
+                      <span>Conductor #</span>
+                      <input type="number" min="1" step="1" [value]="conductorId()" (input)="actualizarConductorId($event)">
+                    </label>
                     <button class="button button-secondary" type="button" (click)="asignar(pedido)">Asignar conductor</button>
                   }
                   @for (siguiente of transiciones(pedido.estado); track siguiente) {

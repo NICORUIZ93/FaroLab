@@ -28,6 +28,30 @@ describe('OfflineLibraryService', () => {
     expect(JSON.parse(localStorage.getItem('farolab.offline-tracks') ?? '[]')).toEqual(['java']);
   });
 
+  it('incluye figuras anatomy y variantes claras de figuras animadas', async () => {
+    const requested: string[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(input => {
+      const url = String(input);
+      requested.push(url);
+      if (url.endsWith('.md')) {
+        return Promise.resolve(new Response(
+          '![loop](/content/figures/animados/loop.svg)\n\n```anatomy\noutbox-transaccional\n```',
+          { status: 200 },
+        ));
+      }
+      return Promise.resolve(new Response('ok', { status: 200 }));
+    });
+
+    const service = TestBed.inject(OfflineLibraryService);
+    await service.saveTrack('java', [{ id: 0 } as CourseModule]);
+
+    expect(service.status('java').state).toBe('saved');
+    expect(service.status('java').done).toBe(5);
+    expect(requested.some(u => u.endsWith('/content/figures/animados/loop-light.svg'))).toBe(true);
+    expect(requested.some(u => u.endsWith('/content/figures/outbox-transaccional/figure.html'))).toBe(true);
+    expect(requested.some(u => u.endsWith('/content/figures/outbox-transaccional/figure-light.html'))).toBe(true);
+  });
+
   it('restaura los cursos descargados con la clave anterior y la migra', () => {
     localStorage.setItem('imperial-book.offline-tracks', '["java"]');
 

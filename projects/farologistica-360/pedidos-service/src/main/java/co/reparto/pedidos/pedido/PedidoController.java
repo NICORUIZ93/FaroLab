@@ -34,16 +34,19 @@ public class PedidoController {
     private final EventoPedidoRepository eventos;
     private final ConductoresClient conductores;
     private final EvidenciaService evidencia;
+    private final PedidoAsignacionService asignaciones;
 
     public PedidoController(
             PedidoRepository pedidos,
             EventoPedidoRepository eventos,
             ConductoresClient conductores,
-            EvidenciaService evidencia) {
+            EvidenciaService evidencia,
+            PedidoAsignacionService asignaciones) {
         this.pedidos = pedidos;
         this.eventos = eventos;
         this.conductores = conductores;
         this.evidencia = evidencia;
+        this.asignaciones = asignaciones;
     }
 
     @PostMapping
@@ -84,16 +87,13 @@ public class PedidoController {
     }
 
     @PutMapping("/{id}/conductor/{conductorId}")
-    @Transactional
     public PedidoRespuesta asignar(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @PathVariable long conductorId) {
-        Pedido pedido = buscarPropio(id, jwt.getSubject());
+        buscarPropio(id, jwt.getSubject());
         Conductor conductor = conductores.buscar(conductorId);
-        pedido.asignar(conductor.id(), conductor.nombre());
-        eventos.save(new EventoPedido(pedido, jwt.getSubject(), pedido.getEstado(), null));
-        return PedidoRespuesta.desde(pedido);
+        return asignaciones.registrarAsignacion(id, jwt.getSubject(), conductor);
     }
 
     @PatchMapping("/{id}/estado")
@@ -117,11 +117,7 @@ public class PedidoController {
             return PedidoRespuesta.desde(pedido);
         }
 
-        try {
-            pedido.cambiarEstado(request.estado());
-        } catch (TransicionPedidoInvalidaException exception) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage(), exception);
-        }
+        pedido.cambiarEstado(request.estado());
         eventos.save(new EventoPedido(pedido, jwt.getSubject(), request.estado(), idempotencyKey));
         return PedidoRespuesta.desde(pedido);
     }

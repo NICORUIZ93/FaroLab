@@ -40,10 +40,19 @@ public class EventoOutboxPublisher {
     @Transactional
     public void publicarPendientes() {
         List<EventoOutbox> pendientes = eventos.findTop20ByPublicadoEnIsNullOrderByIdAsc();
+        if (pendientes.isEmpty()) {
+            return;
+        }
+        String queueUrl;
+        try {
+            queueUrl = sqs.getQueueUrl(GetQueueUrlRequest.builder().queueName(queueName).build()).queueUrl();
+        } catch (SdkException exception) {
+            log.warn("No se pudo resolver la cola local de evidencias. Se reintentará.", exception);
+            return;
+        }
         for (EventoOutbox evento : pendientes) {
             try {
                 String cuerpo = objectMapper.writeValueAsString(new MensajeEvidencia(evento.getEvidenciaId()));
-                String queueUrl = sqs.getQueueUrl(GetQueueUrlRequest.builder().queueName(queueName).build()).queueUrl();
                 sqs.sendMessage(SendMessageRequest.builder()
                         .queueUrl(queueUrl)
                         .messageBody(cuerpo)
