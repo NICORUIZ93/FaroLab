@@ -50,19 +50,18 @@ services:
     profiles: ["app"]
     restart: unless-stopped
     depends_on:
-      postgres:
-        condition: service_healthy
       keycloak:
         condition: service_started
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pedidos
       REPARTO_JWT_ISSUER_URI: http://localhost:8180/realms/reparto
       REPARTO_JWK_SET_URI: http://keycloak:8080/realms/reparto/protocol/openid-connect/certs
       REPARTO_MTLS_CA_CERTIFICATE: file:/app/certs/ca.crt
       CONDUCTORES_MTLS_CERTIFICATE: file:/app/certs/conductores.crt
       CONDUCTORES_MTLS_PRIVATE_KEY: file:/app/certs/conductores.key
     volumes:
-      - ./certs:/app/certs:ro
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/conductores.crt:/app/certs/conductores.crt:ro
+      - ./certs/conductores.key:/app/certs/conductores.key:ro
     ports:
       - "8082:8082"
 
@@ -92,7 +91,9 @@ services:
       REPARTO_CONDUCTORES_URL: https://conductores-service:8082
       FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
     volumes:
-      - ./certs:/app/certs:ro
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/pedidos.crt:/app/certs/pedidos.crt:ro
+      - ./certs/pedidos.key:/app/certs/pedidos.key:ro
     ports:
       - "8081:8081"
 
@@ -120,7 +121,9 @@ services:
       REPARTO_CONDUCTORES_URL: https://conductores-service:8082
       FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
     volumes:
-      - ./certs:/app/certs:ro
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/pedidos.crt:/app/certs/pedidos.crt:ro
+      - ./certs/pedidos.key:/app/certs/pedidos.key:ro
 
 volumes:
   postgres-data:

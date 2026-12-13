@@ -32,4 +32,8 @@ openssl x509 -req -in certs/pedidos.csr \
   -out certs/pedidos.crt -days 365 -sha256 \
   -extfile scripts/pedidos-cert.ext
 
+chmod 600 certs/ca.key
+# Llaves efímeras de laboratorio local montadas en solo lectura para el usuario no-root `app` en Docker.
+chmod 644 certs/conductores.key certs/pedidos.key
+
 echo "Certificados de laboratorio creados en certs/."

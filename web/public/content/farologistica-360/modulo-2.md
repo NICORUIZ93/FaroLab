@@ -1,107 +1,926 @@
 # Módulo 2: Backend seguro con Spring Boot y PostgreSQL
 
-El backend ejecutable está en `projects/farologistica-360`; ambos servicios comparten el Compose local de PostgreSQL y validan tokens emitidos por Keycloak.
+> **Avance del proyecto: 25 % → 45 %** — Construyes los archivos `build.gradle.kts`, las clases principales, `PedidoController`, la configuración completa de Keycloak (`reparto-realm.json`), la seguridad por scopes y la comunicación mTLS entre servicios hasta ver responder las APIs en vivo.
 
 ### Tema 1: Límites de servicio y persistencia · Aplicación · 45 min
 
 #### Explicación
 
-`pedidos-service` es dueño de pedidos, eventos, evidencias y outbox. `conductores-service` publica el dato mínimo para asignar el conductor. El esquema se crea en PostgreSQL local.
+Ahora conectamos la capa web y la persistencia. Un error clásico de rendimiento es anotar `@Transactional` en un método de controlador que hace llamadas HTTP externas: si `conductores-service` tarda, el hilo retiene una conexión del pool JDBC de PostgreSQL sin hacer trabajo en base de datos.
 
-#### Ejemplos
-
-```mermaid
-flowchart LR
-    Pedidos[Pedidos service] --> DB[(PostgreSQL)]
-    Conductores[Conductores service] --> DB
-    Pedidos -->|consulta asignación| Conductores
-```
-
-Desde la raíz del repositorio:
-
-```bash
-cd projects/farologistica-360
-./gradlew test
-```
-
-```salida
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-El resultado esperado es `BUILD SUCCESSFUL`. En `PedidoAccessTest` identifica las pruebas de propietario, driver asignado, transición y evidencia.
-
-### Tema 2: Inicio de sesión con OIDC · Aplicación · 45 min
-
-#### Explicación
-
-Keycloak firma los tokens. La API valida emisor y firma, y exige scopes distintos para leer y escribir. El usuario local `bruno` tiene el claim firmado `conductor_id=1`; `ana` es la cuenta de operaciones.
+Por eso `PedidoController.asignar(...)` primero valida en lectura rápida que el pedido pertenece al usuario (`buscarPropio`), luego consulta a `ConductoresClient` fuera de transacción y finalmente delega la escritura a `PedidoAsignacionService.registrarAsignacion(...)` dentro de una transacción corta.
 
 #### Ejemplos
 
 ```mermaid
 sequenceDiagram
-    participant App as App o portal
-    participant KC as Keycloak
-    participant API as Pedidos API
-    App->>KC: Inicio de sesión OIDC
-    KC-->>App: Token firmado
-    App->>API: Petición con Bearer token
-    API->>KC: Obtiene claves públicas
-    API-->>App: Respuesta autorizada
+    participant Ctrl as PedidoController
+    participant Cond as ConductoresClient (mTLS)
+    participant Tx as PedidoAsignacionService
+    participant DB as PostgreSQL
+    Ctrl->>DB: 1. buscarPropio(id, sub)
+    Ctrl->>Cond: 2. buscar(conductorId) sin transacción
+    Ctrl->>Tx: 3. registrarAsignacion() (@Transactional)
+    Tx->>DB: 4. Guarda ASIGNADO + EventoPedido
 ```
 
-Desde la raíz del repositorio, prepara e inicia el entorno local:
+**Paso 1 — Archivos Gradle y clases `@SpringBootApplication` de ambos servicios**
 
-```bash
-cd projects/farologistica-360
-./scripts/generate-certs.sh
-docker compose --profile cloud up -d floci
-bash scripts/bootstrap-cloud-local.sh
-docker compose --profile app --profile cloud up -d --build
-curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration
+```kotlin
+// conductores-service/build.gradle.kts
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+	id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "co.reparto"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<Test> {
+	useJUnitPlatform()
+}
+```
+
+```kotlin
+// pedidos-service/build.gradle.kts
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+	id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "co.reparto"
+version = "0.0.1-SNAPSHOT"
+
+val awsSdkVersion = "2.60.4"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation(platform("software.amazon.awssdk:bom:$awsSdkVersion"))
+	implementation("software.amazon.awssdk:s3")
+	implementation("software.amazon.awssdk:sqs")
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	implementation("org.springframework.boot:spring-boot-starter-jackson")
+	implementation("org.springframework.boot:spring-boot-starter-restclient")
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+	implementation("org.springframework.boot:spring-boot-starter-validation")
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	runtimeOnly("org.postgresql:postgresql")
+	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testRuntimeOnly("com.h2database:h2")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<Test> {
+	useJUnitPlatform()
+}
+```
+
+```java
+// conductores-service/src/main/java/co/reparto/conductores/ConductoresServiceApplication.java
+package co.reparto.conductores;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ConductoresServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ConductoresServiceApplication.class, args);
+	}
+}
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/PedidosServiceApplication.java
+package co.reparto.pedidos;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class PedidosServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(PedidosServiceApplication.class, args);
+	}
+}
+```
+
+**Paso 2 — Crear `pedidos-service/src/main/resources/application.yml` y `PedidoAsignacionService.java`**
+
+```yaml
+# pedidos-service/src/main/resources/application.yml
+spring:
+  application:
+    name: pedidos-service
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  datasource:
+    url: jdbc:postgresql://localhost:5433/pedidos
+    username: pedidos
+    password: local-only
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
+          jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+  ssl:
+    bundle:
+      pem:
+        pedidos-mtls:
+          keystore:
+            certificate: ${PEDIDOS_MTLS_CERTIFICATE:file:../certs/pedidos.crt}
+            private-key: ${PEDIDOS_MTLS_PRIVATE_KEY:file:../certs/pedidos.key}
+          truststore:
+            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
+
+server:
+  port: 8081
+
+reparto:
+  conductores-url: ${REPARTO_CONDUCTORES_URL:https://localhost:8082}
+
+farologistica:
+  aws:
+    endpoint: ${FAROLOGISTICA_AWS_ENDPOINT:http://127.0.0.1:4566}
+    region: ${FAROLOGISTICA_AWS_REGION:us-east-1}
+    access-key: ${FAROLOGISTICA_AWS_ACCESS_KEY:test}
+    secret-key: ${FAROLOGISTICA_AWS_SECRET_KEY:test}
+    evidence-bucket: ${FAROLOGISTICA_EVIDENCE_BUCKET:farologistica-evidencias}
+    evidence-queue: ${FAROLOGISTICA_EVIDENCE_QUEUE:farologistica-procesamiento-evidencias}
+    max-evidence-bytes: ${FAROLOGISTICA_MAX_EVIDENCE_BYTES:10485760}
+  worker:
+    poll-delay: ${FAROLOGISTICA_WORKER_POLL_DELAY:5000}
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoAsignacionService.java
+package co.reparto.pedidos.pedido;
+
+import co.reparto.pedidos.conductor.Conductor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+/**
+ * Persiste la asignación de conductor en una transacción corta sin retener conexiones JDBC durante llamadas HTTP.
+ */
+@Service
+public class PedidoAsignacionService {
+
+    private final PedidoRepository pedidos;
+    private final EventoPedidoRepository eventos;
+
+    public PedidoAsignacionService(PedidoRepository pedidos, EventoPedidoRepository eventos) {
+        this.pedidos = pedidos;
+        this.eventos = eventos;
+    }
+
+    @Transactional
+    public PedidoRespuesta registrarAsignacion(Long id, String clienteId, Conductor conductor) {
+        Pedido pedido = pedidos.findByIdAndClienteId(id, clienteId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        pedido.asignar(conductor.id(), conductor.nombre());
+        eventos.save(new EventoPedido(pedido, clienteId, pedido.getEstado(), null));
+        return PedidoRespuesta.desde(pedido);
+    }
+}
+```
+
+**Paso 3 — Crear `PedidoController.java` completo**
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoController.java
+package co.reparto.pedidos.pedido;
+
+import co.reparto.pedidos.conductor.Conductor;
+import co.reparto.pedidos.conductor.ConductoresClient;
+import co.reparto.pedidos.evidencia.EvidenciaRespuesta;
+import co.reparto.pedidos.evidencia.EvidenciaService;
+import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/pedidos")
+public class PedidoController {
+
+    private final PedidoRepository pedidos;
+    private final EventoPedidoRepository eventos;
+    private final ConductoresClient conductores;
+    private final EvidenciaService evidencia;
+    private final PedidoAsignacionService asignaciones;
+
+    public PedidoController(
+            PedidoRepository pedidos,
+            EventoPedidoRepository eventos,
+            ConductoresClient conductores,
+            EvidenciaService evidencia,
+            PedidoAsignacionService asignaciones) {
+        this.pedidos = pedidos;
+        this.eventos = eventos;
+        this.conductores = conductores;
+        this.evidencia = evidencia;
+        this.asignaciones = asignaciones;
+    }
+
+    @PostMapping
+    @Transactional
+    public ResponseEntity<PedidoRespuesta> crear(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody CrearPedidoRequest request) {
+        Pedido pedido = pedidos.save(new Pedido(
+                jwt.getSubject(),
+                request.cliente(),
+                request.direccion(),
+                request.valor()));
+        eventos.save(new EventoPedido(pedido, jwt.getSubject(), EstadoPedido.CREADO, null));
+        return ResponseEntity.created(URI.create("/pedidos/" + pedido.getId()))
+                .body(PedidoRespuesta.desde(pedido));
+    }
+
+    @GetMapping
+    public List<PedidoRespuesta> listar(@AuthenticationPrincipal Jwt jwt) {
+        return pedidos.findAllByClienteIdOrderById(jwt.getSubject())
+                .stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
+    }
+
+    @GetMapping("/asignados")
+    public List<PedidoRespuesta> listarAsignados(@AuthenticationPrincipal Jwt jwt) {
+        long conductorId = conductorId(jwt);
+        return pedidos.findAllByConductorIdOrderById(conductorId)
+                .stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public PedidoRespuesta buscar(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        return PedidoRespuesta.desde(buscarAccesible(id, jwt));
+    }
+
+    @PutMapping("/{id}/conductor/{conductorId}")
+    public PedidoRespuesta asignar(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id,
+            @PathVariable long conductorId) {
+        buscarPropio(id, jwt.getSubject());
+        Conductor conductor = conductores.buscar(conductorId);
+        return asignaciones.registrarAsignacion(id, jwt.getSubject(), conductor);
+    }
+
+    @PatchMapping("/{id}/estado")
+    @Transactional
+    public PedidoRespuesta cambiarEstado(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id,
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @Valid @RequestBody CambiarEstadoRequest request) {
+        if (idempotencyKey.isBlank() || idempotencyKey.length() > 120) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Idempotency-Key debe tener entre 1 y 120 caracteres.");
+        }
+
+        Pedido pedido = buscarAccesible(id, jwt);
+        var eventoPrevio = eventos.findByPedidoIdAndIdempotencyKey(id, idempotencyKey);
+        if (eventoPrevio.isPresent()) {
+            EventoPedido evento = eventoPrevio.get();
+            if (!evento.getActorId().equals(jwt.getSubject()) || evento.getEstado() != request.estado()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Idempotency-Key ya fue usada para otra operación.");
+            }
+            return PedidoRespuesta.desde(pedido);
+        }
+
+        pedido.cambiarEstado(request.estado());
+        eventos.save(new EventoPedido(pedido, jwt.getSubject(), request.estado(), idempotencyKey));
+        return PedidoRespuesta.desde(pedido);
+    }
+
+    @GetMapping("/{id}/eventos")
+    public List<EventoPedidoRespuesta> eventos(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id) {
+        buscarAccesible(id, jwt);
+        return eventos.findAllByPedidoIdOrderByCreadoEnAsc(id)
+                .stream()
+                .map(EventoPedidoRespuesta::desde)
+                .toList();
+    }
+
+    @PostMapping(path = "/{id}/evidencias", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Transactional
+    public ResponseEntity<EvidenciaRespuesta> cargarEvidencia(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id,
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @RequestParam("file") MultipartFile archivo) {
+        Pedido pedido = buscarAccesible(id, jwt);
+        EvidenciaRespuesta respuesta = evidencia.registrar(pedido, jwt.getSubject(), idempotencyKey, archivo);
+        return ResponseEntity.accepted().body(respuesta);
+    }
+
+    private Pedido buscarPropio(Long id, String clienteId) {
+        return pedidos.findByIdAndClienteId(id, clienteId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+    }
+
+    private Pedido buscarAccesible(Long id, Jwt jwt) {
+        Pedido pedido = pedidos.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        String conductorClaim = jwt.getClaimAsString("conductor_id");
+        boolean esPropietario = pedido.getClienteId().equals(jwt.getSubject());
+        boolean esConductorAsignado = conductorClaim != null
+                && pedido.getConductorId() != null
+                && conductorClaim.equals(pedido.getConductorId().toString());
+        if (!esPropietario && !esConductorAsignado) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id);
+        }
+        return pedido;
+    }
+
+    private long conductorId(Jwt jwt) {
+        String claim = jwt.getClaimAsString("conductor_id");
+        if (claim == null || claim.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "El usuario no tiene un conductor asignado.");
+        }
+        try {
+            return Long.parseLong(claim);
+        } catch (NumberFormatException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La identidad de conductor no es válida.", exception);
+        }
+    }
+}
 ```
 
 ```salida
-El documento OIDC incluye issuer, authorization_endpoint, token_endpoint y jwks_uri.
+Gradle multi-proyecto listo:
+- :conductores-service (web + actuator + oauth2-resource-server)
+- :pedidos-service (web + data-jpa + postgres + restclient + s3/sqs)
+- PedidoController + PedidoAsignacionService implementados completos
 ```
-
-Para acceder a recursos locales, `pedidos-service` usa las claves públicas de Keycloak por la red de Compose. No se guardan secretos productivos en el repositorio.
 
 #### Comprueba que funciona
 
-Ejecuta `bash scripts/verify-live.sh`. Confirma `401` sin token, `403` sin scope, `404` para otro usuario y el acceso mTLS al servicio de conductores.
+1. Observa en `PedidoController`: `cargarEvidencia` delega en `EvidenciaService` (que construirás en el Módulo 5; si quieres compilar antes del Módulo 5, crea las interfaces mínimas o implementa todo el backend en secuencia hasta el Módulo 5).
+2. Confirma que `PedidoController.asignar(...)` no lleva `@Transactional`, manteniendo libre la conexión JDBC mientras llama a `conductores.buscar(conductorId)`.
+3. Si cambias el puerto de PostgreSQL local (`5433` en Compose para no chocar con instalaciones previas en `5432`), mantén el mismo puerto en `application.yml`.
+
+### Tema 2: Inicio de sesión con OIDC · Aplicación · 45 min
+
+#### Explicación
+
+Para no reinventar autenticación ni almacenar contraseñas propias en PostgreSQL, configuramos **Keycloak** con el realm `reparto`. Importamos tres clientes públicos: `reparto-cli` (para pruebas de consola), `farologistica-web` (`PKCE S256` hacia `localhost:4200`) y `farologistica-mobile` (`PKCE S256` hacia `co.farolab.farologistica:/oauthredirect`).
+
+Mediante un **Protocol Mapper** dentro del scope `basic`, Keycloak inyecta el atributo `conductor_id` en el access token JWT únicamente para usuarios conductores (`bruno` recibe `"1"`). En los dos microservicios Spring Security valida el JWT y exige `SCOPE_pedidos:read` o `SCOPE_pedidos:write`.
+
+#### Ejemplos
+
+```mermaid
+sequenceDiagram
+    participant App as Cliente (Web / Móvil / CLI)
+    participant KC as Keycloak (:8180)
+    participant API as Pedidos API (:8081)
+    App->>KC: Login OIDC (PKCE S256)
+    KC-->>App: Access Token JWT (sub + scope + conductor_id)
+    App->>API: Petición con Authorization: Bearer JWT
+    API->>KC: Obtiene claves JWKS (red Docker)
+    API-->>App: 200 OK / 401 / 403
+```
+
+**Archivo completo — `keycloak/reparto-realm.json`**
+
+<details>
+<summary>Archivo completo: keycloak/reparto-realm.json (realm reparto, 3 clientes, scopes y usuarios ana/bruno)</summary>
+
+```json
+{
+  "realm": "reparto",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "reparto-cli",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "pedidos:read",
+        "pedidos:write"
+      ]
+    },
+    {
+      "clientId": "farologistica-web",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "pedidos:read",
+        "pedidos:write"
+      ]
+    },
+    {
+      "clientId": "farologistica-mobile",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "co.farolab.farologistica:/oauthredirect"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "pedidos:read",
+        "pedidos:write"
+      ]
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "basic",
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "consentRequired": false,
+          "config": {
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "conductor_id",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "conductor_id",
+            "claim.name": "conductor_id",
+            "jsonType.label": "String",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pedidos:read",
+      "protocol": "openid-connect"
+    },
+    {
+      "name": "pedidos:write",
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "ana",
+      "firstName": "Ana",
+      "lastName": "Rojas",
+      "email": "ana@example.test",
+      "enabled": true,
+      "emailVerified": true,
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ana-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "bruno",
+      "firstName": "Bruno",
+      "lastName": "Díaz",
+      "email": "bruno@example.test",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "conductor_id": ["1"]
+      },
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "bruno-local-only",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+</details>
+
+**Archivos completos — Seguridad Spring en ambos servicios**
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/seguridad/PedidosSecurityConfig.java
+package co.reparto.pedidos.seguridad;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+
+import jakarta.servlet.DispatcherType;
+import java.util.List;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+@Configuration
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
+public class PedidosSecurityConfig {
+
+    @Bean
+    SecurityFilterChain pedidosFilterChain(HttpSecurity http) throws Exception {
+        return http
+                .csrf(csrf -> csrf.disable())
+                .cors(withDefaults())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(authorize -> authorize
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/actuator/health/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/pedidos").hasAuthority("SCOPE_pedidos:write")
+                        .requestMatchers(HttpMethod.POST, "/pedidos/*/evidencias")
+                        .hasAuthority("SCOPE_pedidos:write")
+                        .requestMatchers(HttpMethod.GET, "/pedidos", "/pedidos/*")
+                        .hasAuthority("SCOPE_pedidos:read")
+                        .requestMatchers(HttpMethod.PUT, "/pedidos/*/conductor/*")
+                        .hasAuthority("SCOPE_pedidos:write")
+                        .requestMatchers(HttpMethod.PATCH, "/pedidos/*/estado")
+                        .hasAuthority("SCOPE_pedidos:write")
+                        .requestMatchers(HttpMethod.GET, "/pedidos/*/eventos")
+                        .hasAuthority("SCOPE_pedidos:read")
+                        .anyRequest().denyAll())
+                .oauth2ResourceServer(resourceServer -> resourceServer.jwt(withDefaults()))
+                .build();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration cors = new CorsConfiguration();
+        cors.setAllowedOrigins(List.of("http://localhost:4200", "http://127.0.0.1:4200"));
+        cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "OPTIONS"));
+        cors.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key"));
+        cors.setExposedHeaders(List.of("Location"));
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", cors);
+        return source;
+    }
+}
+```
+
+```java
+// conductores-service/src/main/java/co/reparto/conductores/seguridad/ConductoresSecurityConfig.java
+package co.reparto.conductores.seguridad;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class ConductoresSecurityConfig {
+
+    @Bean
+    SecurityFilterChain conductoresFilterChain(HttpSecurity http) throws Exception {
+        return http
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/actuator/health/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/conductores/**")
+                        .hasAuthority("SCOPE_pedidos:read")
+                        .anyRequest().denyAll())
+                .oauth2ResourceServer(resourceServer -> resourceServer.jwt(withDefaults()))
+                .build();
+    }
+}
+```
+
+```bash
+curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration | jq '{issuer, jwks_uri}'
+```
+
+```salida
+{
+  "issuer": "http://localhost:8180/realms/reparto",
+  "jwks_uri": "http://localhost:8180/realms/reparto/protocol/openid-connect/certs"
+}
+```
+
+#### Comprueba que funciona
+
+1. Observa en `PedidosSecurityConfig` la anotación `@ConditionalOnWebApplication(SERVLET)`: así el futuro `evidence-worker` (que corre sin servidor web) reutiliza el mismo JAR sin intentar crear filtros HTTP.
+2. Verifica que `.anyRequest().denyAll()` cierra cualquier ruta no listada explícitamente.
+3. Si Keycloak dentro de Docker emite tokens con `iss = http://localhost:8180/realms/reparto`, los contenedores deben validar `REPARTO_JWT_ISSUER_URI=http://localhost:8180/realms/reparto` mientras descargan llaves desde `REPARTO_JWK_SET_URI=http://keycloak:8080/...`.
 
 ### Tema 3: Autorización por recurso y comunicación segura · Aplicación · 50 min
 
 #### Explicación
 
-Un conductor solo lee o modifica un pedido si su claim coincide con el conductor asignado. Entre los servicios, pedidos reenvía el JWT y presenta un certificado cliente mTLS.
+Para asegurar la comunicación interna entre `pedidos-service` y `conductores-service` combinamos dos defensas. Primero, **mTLS mutuo**: `conductores-service` exige un certificado cliente firmado por nuestra CA local (`client-auth: need`), rechazando cualquier conexión HTTPS anónima en el handshake TLS.
+
+Segundo, **JWT Relay**: `TokenRelayInterceptor` copia la cabecera `Authorization: Bearer ...` de la petición actual hacia la llamada interna, para que `conductores-service` también valide scopes y emisor.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Conductor -->|JWT + scope| Pedidos[Pedidos API]
-    Pedidos -->|valida conductor_id y asignación| Pedido
-    Pedidos -->|mTLS + JWT reenviado| Conductores[Conductores service]
+    P[pedidos-service] -->|SSL Bundle pedidos-mtls + Bearer JWT| C[conductores-service :8082]
+    C -->|Valida cert cliente contra ca.crt| TLS[Handshake mTLS OK]
+    Anon[Cliente sin cert cliente] -. rechazado en TLS .-> C
 ```
 
-Con el entorno iniciado desde `projects/farologistica-360`:
+**Paso 1 — Extensiones X.509 y script `scripts/generate-certs.sh` completo**
+
+```ini
+# scripts/conductores-cert.ext
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:localhost,DNS:conductores-service,IP:127.0.0.1
+```
+
+```ini
+# scripts/pedidos-cert.ext
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=clientAuth
+```
 
 ```bash
-docker compose --profile app --profile cloud up -d --build
-bash scripts/verify-live.sh
+# scripts/generate-certs.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p certs
+if [[ -e certs/ca.key || -e certs/conductores.key || -e certs/pedidos.key ]]; then
+  echo "Ya hay certificados. No se sobrescribieron; inspecciona certs/ antes de regenerarlos." >&2
+  exit 1
+fi
+
+openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 365 \
+  -keyout certs/ca.key \
+  -out certs/ca.crt \
+  -subj "/CN=reparto-local-ca" \
+  -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
+  -addext "keyUsage=critical,keyCertSign,cRLSign"
+
+openssl req -new -newkey rsa:2048 -nodes \
+  -keyout certs/conductores.key \
+  -out certs/conductores.csr \
+  -subj "/CN=localhost"
+openssl x509 -req -in certs/conductores.csr \
+  -CA certs/ca.crt -CAkey certs/ca.key -CAcreateserial \
+  -out certs/conductores.crt -days 365 -sha256 \
+  -extfile scripts/conductores-cert.ext
+
+openssl req -new -newkey rsa:2048 -nodes \
+  -keyout certs/pedidos.key \
+  -out certs/pedidos.csr \
+  -subj "/CN=pedidos-service"
+openssl x509 -req -in certs/pedidos.csr \
+  -CA certs/ca.crt -CAkey certs/ca.key -CAserial certs/ca.srl \
+  -out certs/pedidos.crt -days 365 -sha256 \
+  -extfile scripts/pedidos-cert.ext
+
+chmod 600 certs/ca.key
+# Llaves efímeras de laboratorio local montadas en solo lectura para el usuario no-root `app` en Docker.
+chmod 644 certs/conductores.key certs/pedidos.key
+
+echo "Certificados de laboratorio creados en certs/."
+```
+
+**Paso 2 — Configurar `conductores-service/src/main/resources/application.yml` y el cliente mTLS en `pedidos-service`**
+
+```yaml
+# conductores-service/src/main/resources/application.yml
+spring:
+  application:
+    name: conductores-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
+          jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+  ssl:
+    bundle:
+      pem:
+        conductores-mtls:
+          reload-on-update: true
+          keystore:
+            certificate: ${CONDUCTORES_MTLS_CERTIFICATE:file:../certs/conductores.crt}
+            private-key: ${CONDUCTORES_MTLS_PRIVATE_KEY:file:../certs/conductores.key}
+          truststore:
+            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
+
+server:
+  port: 8082
+  ssl:
+    bundle: conductores-mtls
+    client-auth: need
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/seguridad/TokenRelayInterceptor.java
+package co.reparto.pedidos.seguridad;
+
+import java.io.IOException;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+
+public class TokenRelayInterceptor implements ClientHttpRequestInterceptor {
+
+    @Override
+    public ClientHttpResponse intercept(
+            HttpRequest request,
+            byte[] body,
+            ClientHttpRequestExecution execution) throws IOException {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (!(authentication instanceof JwtAuthenticationToken jwtAuthentication)) {
+            throw new IllegalStateException("La llamada interna requiere una autenticación JWT.");
+        }
+        request.getHeaders().set(HttpHeaders.AUTHORIZATION, "Bearer " + jwtAuthentication.getToken().getTokenValue());
+        return execution.execute(request, body);
+    }
+}
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/config/ConductoresHttpConfig.java
+package co.reparto.pedidos.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.restclient.autoconfigure.RestClientSsl;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
+import co.reparto.pedidos.seguridad.TokenRelayInterceptor;
+
+@Configuration(proxyBeanMethods = false)
+public class ConductoresHttpConfig {
+
+    @Bean
+    RestClient conductoresRestClient(
+            RestClient.Builder builder,
+            RestClientSsl ssl,
+            @Value("${reparto.conductores-url}") String conductoresUrl) {
+        return builder
+                .baseUrl(conductoresUrl)
+                .apply(ssl.fromBundle("pedidos-mtls"))
+                .requestInterceptor(new TokenRelayInterceptor())
+                .build();
+    }
+}
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresClient.java
+package co.reparto.pedidos.conductor;
+
+import java.util.Objects;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class ConductoresClient {
+
+    private final RestClient conductores;
+
+    public ConductoresClient(RestClient conductoresRestClient) {
+        this.conductores = conductoresRestClient;
+    }
+
+    public Conductor buscar(long id) {
+        Conductor conductor = conductores.get()
+                .uri("/conductores/{id}", id)
+                .retrieve()
+                .body(Conductor.class);
+        return Objects.requireNonNull(conductor, "conductores-service devolvió una respuesta vacía.");
+    }
+}
+```
+
+```bash
+chmod +x scripts/generate-certs.sh && ./scripts/generate-certs.sh
+curl -sS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
+  -H "Authorization: Bearer $TOKEN" https://localhost:8082/conductores/1
 ```
 
 ```salida
-OK: el conductor solo recibe pedidos asociados a su identidad
-OK: conductores-service rechaza conexiones sin certificado cliente
+{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}
+(Sin --cert y --key, la conexión es rechazada en el handshake TLS)
 ```
-
-El certificado de `conductores-service` incluye `DNS:conductores-service`; los archivos privados de `certs/` están ignorados por Git.
 
 #### Comprueba que funciona
 
-En la salida de `verify-live.sh`, confirma el `404` para otro usuario, el acceso a la ruta del conductor y el rechazo de la conexión mTLS sin certificado cliente.
+1. **Hito 45 % completado:** tienes completos ambos microservicios (`conductores-service` y `pedidos-service`), Keycloak (`reparto-realm.json`) y la infraestructura mTLS (`generate-certs.sh`).
+2. Comprueba que `certs/` contiene `ca.crt`, `ca.key` (`600`), `conductores.{crt,key}` y `pedidos.{crt,key}` (`644` para contenedores no-root) y exclúyelo siempre de Git.
+3. **Siguiente paso (Módulo 3 · 45 % → 60 %):** crearás el portal web de operaciones en Angular desde cero, conectarás Keycloak PKCE `S256` y gestionarás pedidos en pantalla.

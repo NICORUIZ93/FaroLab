@@ -91,3 +91,53 @@ jobs:
 
       - name: Run mobile tests
         run: flutter test
+
+  farologistica-live:
+    runs-on: ubuntu-24.04
+    needs: [farologistica-backend]
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: projects/farologistica-360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate local mTLS certificates
+        run: ./scripts/generate-certs.sh
+
+      - name: Start Floci and bootstrap local cloud resources
+        run: |
+          docker compose --profile cloud up -d floci
+          bash scripts/bootstrap-cloud-local.sh
+
+      - name: Start FaroLogistica 360 stack
+        run: docker compose --profile app --profile cloud up -d --build
+
+      - name: Wait for Keycloak and backend services
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration >/dev/null \
+              && curl -fsS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key https://localhost:8082/actuator/health >/dev/null \
+              && curl -fsS http://localhost:8081/actuator/health >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Los servicios no respondieron a tiempo." >&2
+          exit 1
+
+      - name: Run live API, mTLS, and evidence acceptance checks
+        run: |
+          bash scripts/verify-live.sh
+          bash scripts/verify-cloud-local.sh
+
+      - name: Dump stack logs on failure
+        if: failure()
+        run: |
+          docker compose --profile app --profile cloud ps
+          docker compose --profile app --profile cloud logs --no-color --tail=100
+
+      - name: Tear down local stack
+        if: always()
+        run: docker compose --profile app --profile cloud down -v

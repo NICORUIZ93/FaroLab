@@ -1,75 +1,192 @@
 # Módulo 0: Producto, operación y alcance
 
-Este curso termina en un capstone local ejecutable. No requiere completar otros cursos de FaroLab y no despliega recursos AWS.
+> **Avance del proyecto: 0 % → 10 %** — Partes de una carpeta vacía, preparas todas las herramientas en tu equipo, creas el espacio de trabajo Gradle y dejas lista la máquina de estados del pedido (`EstadoPedido`).
 
 ### Tema 1: Personas usuarias y límites de acceso · Fundamentos · 25 min
 
 #### Explicación
 
-Operaciones crea y asigna pedidos. El conductor consulta solo los pedidos asociados a su identidad. La API valida cada petición; ocultar un botón en la interfaz no sustituye autorización.
+En **FaroLogística 360** conviven dos perfiles con permisos incompatibles entre sí. **Operaciones** (`ana`) crea pedidos nuevos, consulta únicamente los propios y asigna un conductor disponible. El **conductor** (`bruno`) consulta solo su ruta asignada, registra cambios de estado en ruta y sube evidencias fotográficas.
+
+Nunca dependas de ocultar botones en Angular o Flutter para proteger acciones. En una arquitectura segura, **cada petición HTTP se autoriza en el servidor** verificando firma JWT, scopes y pertenencia del recurso.
+
+Por eso el identificador del conductor jamás se envía como parámetro editable (`?conductorId=1`). El backend lo extrae únicamente del claim firmado `conductor_id` dentro del token emitido por Keycloak.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Ops[Operaciones] -->|crea y asigna| API[Pedidos API]
-    Driver[Conductor] -->|consulta asignaciones| API
-    API -->|verifica dueño o conductor asignado| DB[(PostgreSQL)]
+    Ops[Operaciones: ana] -->|POST /pedidos y PUT conductor| API[Pedidos API :8081]
+    Driver[Conductor: bruno] -->|GET /pedidos/asignados| API
+    API -->|valida JWT, scope y dueño/claim| DB[(PostgreSQL)]
+    API -->|mTLS + JWT relay| Conductores[Conductores API :8082]
+```
+
+**Paso 1 — Crear desde cero la carpeta raíz y subcarpetas del proyecto**
+
+Empieza en un directorio vacío y crea la jerarquía completa de paquetes Java (`pedidos-service` y `conductores-service`), identidad, scripts y clientes:
+
+```bash
+mkdir -p farologistica-360/pedidos-service/src/{main/{java/co/reparto/pedidos/{conductor,config,evidencia,pedido,seguridad},resources},test/{java/co/reparto/pedidos,resources}}
+mkdir -p farologistica-360/conductores-service/src/{main/{java/co/reparto/conductores/{conductor,seguridad},resources},test/java/co/reparto/conductores}
+mkdir -p farologistica-360/{keycloak,scripts,mobile}
+cd farologistica-360
+```
+
+**Paso 2 — Crear `settings.gradle.kts`, `build.gradle.kts` y el Wrapper de Gradle**
+
+En la raíz de `farologistica-360/` declara ambos microservicios dentro del mismo build multi-proyecto y fija Spring Boot `4.2.0`:
+
+```kotlin
+// settings.gradle.kts
+rootProject.name = "reparto-ms"
+
+include("pedidos-service", "conductores-service")
+```
+
+```kotlin
+// build.gradle.kts
+plugins {
+    id("org.springframework.boot") version "4.2.0" apply false
+    id("io.spring.dependency-management") version "1.1.7" apply false
+}
+```
+
+Genera el wrapper con Gradle (`9.9.4`) para que cualquier estudiante compile con `./gradlew` sin depender de instalaciones globales:
+
+```bash
+gradle wrapper --gradle-version 9.9.4
 ```
 
 ![Flujo de una entrega de última milla](./figures/flujo-ultimo-km.svg)
 
+```salida
+farologistica-360/
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradlew
+├── gradlew.bat
+├── gradle/wrapper/gradle-wrapper.properties
+├── pedidos-service/
+├── conductores-service/
+├── keycloak/
+├── scripts/
+└── mobile/
+```
+
 #### Comprueba que funciona
 
-En el repositorio, localiza `PedidoController` y confirma que la ruta del conductor usa un claim firmado `conductor_id`. La identidad no se recibe como parámetro del navegador.
+1. Ejecuta `ls -la` en `farologistica-360/` y confirma la presencia de `settings.gradle.kts`, `build.gradle.kts`, `gradlew` y las subcarpetas de ambos servicios.
+2. Verifica que tienes clara la frontera de identidad: `ana` es dueña de los pedidos que crea; `bruno` lleva `conductor_id=1` firmado en su JWT.
+3. Si `gradle wrapper` no está instalado globalmente, puedes crear `gradle/wrapper/` instalando Gradle una vez con Homebrew, SDKMAN o Chocolatey y luego usar siempre `./gradlew`.
 
 ### Tema 2: Ciclo de vida de un pedido · Fundamentos · 25 min
 
 #### Explicación
 
-El backend es la fuente de verdad y acepta solo transiciones válidas. Las acciones del móvil se pueden reintentar sin duplicar el historial.
+Un pedido recorre cinco estados posibles: `CREADO`, `ASIGNADO`, `EN_RUTA`, `ENTREGADO` e `INCIDENCIA`. Sin una máquina de estados estricta, un cliente con fallos de red o una petición manipulada podría marcar un pedido `CREADO` como `ENTREGADO` sin asignar conductor ni registrar salida.
+
+El estado inicial al crearse es `CREADO`. La asignación de conductor realiza la única transición `CREADO → ASIGNADO`. A partir de `ASIGNADO`, el método `permite(...)` autoriza solo `ASIGNADO → EN_RUTA`, `EN_RUTA → ENTREGADO | INCIDENCIA` e `INCIDENCIA → EN_RUTA`.
+
+Tanto Angular como Flutter replican estas transiciones para ofrecer únicamente botones válidos, pero el backend conserva la autoridad absoluta.
 
 #### Ejemplos
 
 ```mermaid
 stateDiagram-v2
     [*] --> CREADO
-    CREADO --> ASIGNADO
-    ASIGNADO --> EN_RUTA
-    EN_RUTA --> ENTREGADO
-    EN_RUTA --> INCIDENCIA
-    INCIDENCIA --> EN_RUTA
+    CREADO --> ASIGNADO: asignar conductor
+    ASIGNADO --> EN_RUTA: iniciar ruta
+    EN_RUTA --> ENTREGADO: cerrar entrega
+    EN_RUTA --> INCIDENCIA: reportar novedad
+    INCIDENCIA --> EN_RUTA: reanudar ruta
     ENTREGADO --> [*]
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EstadoPedido.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+public enum EstadoPedido {
+    CREADO,
+    ASIGNADO,
+    EN_RUTA,
+    ENTREGADO,
+    INCIDENCIA;
+
+    public boolean permite(EstadoPedido siguiente) {
+        return switch (this) {
+            case ASIGNADO -> siguiente == EN_RUTA;
+            case EN_RUTA -> siguiente == ENTREGADO || siguiente == INCIDENCIA;
+            case INCIDENCIA -> siguiente == EN_RUTA;
+            case CREADO, ENTREGADO -> false;
+        };
+    }
+}
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/TransicionPedidoInvalidaException.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+public class TransicionPedidoInvalidaException extends RuntimeException {
+
+    public TransicionPedidoInvalidaException(EstadoPedido actual, EstadoPedido siguiente) {
+        super("Transición no permitida: " + actual + " -> " + siguiente);
+    }
+}
+```
+
+```salida
+CREADO.permite(ENTREGADO)     -> false
+ASIGNADO.permite(EN_RUTA)     -> true
+EN_RUTA.permite(INCIDENCIA)   -> true
+INCIDENCIA.permite(EN_RUTA)   -> true
+ENTREGADO.permite(INCIDENCIA) -> false
 ```
 
 #### Comprueba que funciona
 
-En `projects/farologistica-360/mobile`, ejecuta `flutter test`. La prueba del modelo compara la máquina de estados móvil con las transiciones del servidor.
+1. Confirma que ambos archivos están exactamente bajo `pedidos-service/src/main/java/co/reparto/pedidos/pedido/` con el paquete `package co.reparto.pedidos.pedido;`.
+2. Traza qué ocurre si un conductor intenta volver de `ENTREGADO` a `EN_RUTA`: `permite(...)` retorna `false` y la entidad lanzará `TransicionPedidoInvalidaException`.
+3. Si tu IDE marca error de sintaxis en `switch`, revisa que el SDK del proyecto sea **Java 25** (el `switch` con flechas está disponible desde Java 14+).
 
 ### Tema 3: Alcance y criterios de aceptación · Fundamentos · 30 min
 
 #### Explicación
 
-El flujo de aceptación incluye portal, dos servicios, Keycloak, PostgreSQL, app móvil y evidencia asíncrona en Floci. La app no registra GPS; esa función requiere una decisión de privacidad aparte.
+Todo el proyecto corre **100 % en tu máquina** usando Docker Compose y **Floci** (`127.0.0.1:4566`) como emulador de S3 y SQS, sin cuenta ni costos en AWS. Así cualquier estudiante reproduce el flujo completo de inicio a fin con resultados idénticos.
+
+También fijamos dos límites de producto claros: la aplicación móvil solicita permiso de cámara únicamente al tomar evidencia (sin seguimiento **GPS**) y el catálogo de conductores vive en un microservicio independiente por mTLS.
+
+Al finalizar cada módulo verás el porcentaje acumulado del sistema, los archivos exactos que debes tener creados y cómo comprobar que compilan o responden antes de avanzar.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Prerequisitos --> Floci --> Bootstrap --> Compose --> Aceptacion
+    M0[0-10%: Base + Estados] --> M1[10-25%: Dominio + DTOs]
+    M1 --> M2[25-45%: APIs + Keycloak + mTLS]
+    M2 --> M3[45-60%: Portal Angular]
+    M3 --> M4[60-75%: App Flutter + AES-GCM]
+    M4 --> M5[75-85%: S3 + Outbox + SQS]
+    M5 --> M6[85-93%: Tests + CI]
+    M6 --> M7[93-100%: Docker + Runbook]
 ```
 
-Se requiere Docker Compose, Java 25, Node 22+, Flutter 3.50+, OpenSSL, AWS CLI, `curl`, `jq` y Python 3.
+**Paso 1 — Instalar las herramientas obligatorias por sistema operativo**
 
-**Instalación desde cero por sistema operativo**
-
-| Sistema | Pasos antes de clonar el proyecto |
+| Sistema | Pasos antes de empezar a programar |
 |---|---|
 | **Windows 10/11** | Instala Docker Desktop con WSL2, Temurin JDK 25, Node.js 22 LTS, Flutter 3.50+, AWS CLI v2 y Python 3. Instala Git for Windows y `jq`; agrega `flutter/bin` y `jq.exe` al `PATH`. |
-| **macOS** | Instala Docker Desktop, JDK 25, Node.js 22, Flutter 3.50+, AWS CLI v2, `jq` y Python 3. `curl` y OpenSSL están disponibles en Command Line Tools; agrega `flutter/bin` al `PATH`. |
-| **Linux** | Instala Docker Engine con el plugin Compose, JDK 25, Node.js 22, Flutter 3.50+, AWS CLI v2, `curl`, `jq`, OpenSSL y Python 3. Agrega `flutter/bin` al `PATH` y permite a tu usuario ejecutar Docker. |
+| **macOS** | Instala Docker Desktop, JDK 25, Node.js 22, Flutter 3.50+, AWS CLI v2, `jq` y Python 3. `curl` y OpenSSL vienen con Command Line Tools; agrega `flutter/bin` al `PATH`. |
+| **Linux** | Instala Docker Engine con el plugin Compose, JDK 25, Node.js 22, Flutter 3.50+, AWS CLI v2, `curl`, `jq`, OpenSSL y Python 3. Agrega `flutter/bin` al `PATH` y añade tu usuario al grupo `docker`. |
 
-**Comprueba las herramientas** desde una terminal nueva. En Windows usa `py --version` en lugar de `python3 --version`.
+**Paso 2 — Verificar las versiones instaladas en una terminal nueva**
+
+En Windows usa `py --version` en lugar de `python3 --version`:
 
 ```bash
 docker compose version
@@ -78,15 +195,25 @@ node --version
 flutter --version
 aws --version
 jq --version
+openssl version
 python3 --version
 ```
 
 ```salida
-Compose v2, Java 25, Node 22, Flutter 3.50+, AWS CLI v2, jq y Python 3.
+Docker Compose version v2.x
+openjdk version "25..."
+v22.x
+Flutter 3.50+
+aws-cli/2.x
+jq-1.7+
+OpenSSL 3.x
+Python 3.x
 ```
 
-**Para ir más allá:** [Docker Desktop](https://docs.docker.com/desktop/), [Temurin](https://adoptium.net/temurin/releases/), [Node.js](https://nodejs.org/en/download), [Flutter](https://docs.flutter.dev/get-started/install), [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) y [jq](https://jqlang.org/download/).
+**Para ir más allá:** [Docker Desktop](https://docs.docker.com/desktop/), [Temurin JDK 25](https://adoptium.net/temurin/releases/), [Node.js](https://nodejs.org/en/download), [Flutter](https://docs.flutter.dev/get-started/install), [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) y [jq](https://jqlang.org/download/).
 
 #### Comprueba que funciona
 
-Confirma que cada comando responde y revisa `projects/farologistica-360/README.md`. Todos los recursos de AWS en esta ruta deben apuntar a Floci local.
+1. **Hito 10 % completado:** confirmas los 8 comandos sin errores de versión (`java` en 25, `node` en 22+, `docker compose` v2) y tienes el esqueleto `farologistica-360/` creado.
+2. Verifica que el demonio de Docker está encendido ejecutando `docker ps`.
+3. **Siguiente paso (Módulo 1 · 10 % → 25 %):** construirás las entidades JPA (`Pedido`, `EventoPedido`), los repositorios, el manejador global de errores HTTP y los DTOs del contrato REST.

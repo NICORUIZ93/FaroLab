@@ -1,89 +1,486 @@
 # Módulo 1: Dominio y contrato de la API
 
-El portal y el móvil comparten el mismo modelo de pedido; la API aplica reglas y permisos aunque un cliente envíe una petición manualmente.
+> **Avance del proyecto: 10 % → 25 %** — Implementas el dominio completo en JPA, las tablas de auditoría e idempotencia, el microservicio mínimo de conductores, los DTOs REST y la traducción centralizada de errores HTTP.
 
 ### Tema 1: Modelo de dominio y propiedad de datos · Fundamentos · 35 min
 
 #### Explicación
 
-`pedidos-service` es dueño del pedido, su historial y las referencias de evidencia. `conductores-service` responde por el conductor; no se consulta directamente una base ajena.
+En microservicios cada servicio es dueño exclusivo de sus datos. `pedidos-service` persiste `pedidos`, `pedido_eventos`, `pedido_evidencias` y `outbox_eventos` en PostgreSQL; `conductores-service` responde por los conductores vía HTTP mTLS sin tocar la misma base de datos.
+
+La entidad `Pedido` guarda `cliente_id` (el `sub` del dueño en Keycloak) para aislar cada consulta por usuario, además de `@Version` para activar bloqueo optimista en PostgreSQL si dos peticiones compiten sobre el mismo pedido.
+
+Ningún controlador modifica el estado directamente: siempre invoca `pedido.asignar(...)` o `pedido.cambiarEstado(...)`, protegiendo las reglas del negocio dentro del modelo.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Portal --> Pedidos[Pedidos service]
-    Movil --> Pedidos
-    Pedidos --> DB[(PostgreSQL)]
-    Pedidos --> Conductores[Conductores service]
+    Portal[Portal Angular] --> Pedidos[pedidos-service]
+    Movil[App Flutter] --> Pedidos
+    Pedidos --> DB[(PostgreSQL: pedidos)]
+    Pedidos -->|mTLS + JWT| Conductores[conductores-service]
 ```
 
-| Operación | Ruta | Acceso |
-|---|---|---|
-| Crear y listar pedidos de operaciones | `POST/GET /pedidos` | `pedidos:write` / `pedidos:read` |
-| Listar ruta del conductor | `GET /pedidos/asignados` | `pedidos:read` + claim `conductor_id` |
-| Asignar conductor | `PUT /pedidos/{id}/conductor/{conductorId}` | Dueño + `pedidos:write` |
-| Cambiar estado | `PATCH /pedidos/{id}/estado` | Dueño o conductor asignado |
-| Historial | `GET /pedidos/{id}/eventos` | Dueño o conductor asignado |
-| Adjuntar archivo | `POST /pedidos/{id}/evidencias` | Dueño o conductor asignado |
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+
+@Entity
+@Table(name = "pedidos")
+public class Pedido {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "cliente_id", nullable = false)
+    private String clienteId;
+
+    @Column(nullable = false)
+    private String cliente;
+
+    @Column(nullable = false)
+    private String direccion;
+
+    @Column(nullable = false)
+    private long valor;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoPedido estado = EstadoPedido.CREADO;
+
+    private Long conductorId;
+
+    private String conductor;
+
+    @Version
+    private long version;
+
+    protected Pedido() {
+    }
+
+    public Pedido(String clienteId, String cliente, String direccion, long valor) {
+        this.clienteId = clienteId;
+        this.cliente = cliente;
+        this.direccion = direccion;
+        this.valor = valor;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getClienteId() {
+        return clienteId;
+    }
+
+    public String getCliente() {
+        return cliente;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public long getValor() {
+        return valor;
+    }
+
+    public EstadoPedido getEstado() {
+        return estado;
+    }
+
+    public Long getConductorId() {
+        return conductorId;
+    }
+
+    public String getConductor() {
+        return conductor;
+    }
+
+    public void asignar(long idConductor, String nombreConductor) {
+        if (estado != EstadoPedido.CREADO) {
+            throw new TransicionPedidoInvalidaException(estado, EstadoPedido.ASIGNADO);
+        }
+        this.conductorId = idConductor;
+        this.conductor = nombreConductor;
+        this.estado = EstadoPedido.ASIGNADO;
+    }
+
+    public void cambiarEstado(EstadoPedido siguiente) {
+        if (!estado.permite(siguiente)) {
+            throw new TransicionPedidoInvalidaException(estado, siguiente);
+        }
+        this.estado = siguiente;
+    }
+}
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoRepository.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PedidoRepository extends JpaRepository<Pedido, Long> {
+
+    List<Pedido> findAllByClienteIdOrderById(String clienteId);
+
+    Optional<Pedido> findByIdAndClienteId(Long id, String clienteId);
+
+    List<Pedido> findAllByConductorIdOrderById(Long conductorId);
+}
+```
+
+**Archivos completos del dominio de conductores (ambos servicios)**
+
+Crea el record `Conductor` en `pedidos-service` (`pedidos-service/src/main/java/co/reparto/pedidos/conductor/Conductor.java`) y el catálogo mínimo en `conductores-service` (mantenido en memoria para aislar el ejemplo de mTLS sin acoplarlo a otra base de datos):
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/conductor/Conductor.java
+package co.reparto.pedidos.conductor;
+
+public record Conductor(long id, String nombre, String placa) {
+}
+```
+
+```java
+// conductores-service/src/main/java/co/reparto/conductores/conductor/Conductor.java
+package co.reparto.conductores.conductor;
+
+public record Conductor(long id, String nombre, String placa) {
+}
+```
+
+```java
+// conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorController.java
+package co.reparto.conductores.conductor;
+
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/conductores")
+public class ConductorController {
+
+    private static final Map<Long, Conductor> CONDUCTORES = Map.of(
+            1L, new Conductor(1, "Carlos Ruiz", "ABC123"));
+
+    @GetMapping("/{id}")
+    public Conductor buscar(@PathVariable Long id) {
+        Conductor conductor = CONDUCTORES.get(id);
+        if (conductor == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el conductor " + id);
+        }
+        return conductor;
+    }
+}
+```
+
+```salida
+Archivos creados:
+- Pedido.java (@Entity "pedidos" con @Version)
+- PedidoRepository.java (filtros por clienteId y conductorId)
+- Conductor.java (en ambos microservicios)
+- ConductorController.java (catálogo en memoria: conductor 1 = Carlos Ruiz)
+```
 
 #### Comprueba que funciona
 
-Lee `PedidoController` y `PedidosSecurityConfig`. Cada ruta debe exigir scope y validar propiedad/asignación en el controlador.
+1. Verifica que `Pedido` no expone métodos `setEstado`, `setConductorId` ni `setClienteId`; toda mutación pasa por el constructor, `asignar(...)` o `cambiarEstado(...)`.
+2. Comprueba que `ConductorController` devuelve `HttpStatus.NOT_FOUND` (`404`) si consultas un identificador distinto de `1`, por ejemplo `999`.
+3. Si más adelante agregas un segundo conductor de prueba, añádelo tanto al mapa de `ConductorController` como al claim `conductor_id` del nuevo usuario en Keycloak.
 
 ### Tema 2: Estados, idempotencia y auditoría · Fundamentos · 35 min
 
 #### Explicación
 
-Las transiciones válidas son `ASIGNADO → EN_RUTA`, `EN_RUTA → ENTREGADO|INCIDENCIA` e `INCIDENCIA → EN_RUTA`. El cliente envía `Idempotency-Key`; el historial guarda actor y estado.
+En redes móviles reales un cliente puede enviar `PATCH /pedidos/42/estado`, aplicarse el cambio en PostgreSQL y cortarse la respuesta antes de llegar al teléfono. Cuando el móvil reintenta, el backend no debe registrar el evento dos veces ni responder un falso error `409` de transición inválida.
 
-#### Ejemplos
+Por eso exigimos la cabecera **`Idempotency-Key`** y la guardamos en `EventoPedido` junto con una restricción única sobre `(pedido_id, idempotency_key)`. Si el controlador encuentra la misma clave, mismo actor y mismo estado destino, retorna `200 OK` sin mutar el pedido.
 
-```mermaid
-stateDiagram-v2
-    ASIGNADO --> EN_RUTA
-    EN_RUTA --> ENTREGADO
-    EN_RUTA --> INCIDENCIA
-    INCIDENCIA --> EN_RUTA
-```
-
-```bash
-curl -X PATCH http://localhost:8081/pedidos/42/estado \
-  -H "Authorization: Bearer $TOKEN" \
-  -H 'Idempotency-Key: demo-ruta-42' \
-  -H 'Content-Type: application/json' \
-  -d '{"estado":"EN_RUTA"}'
-```
-
-```salida
-HTTP 200
-{"id":42,"estado":"EN_RUTA"}
-```
-
-Una transición válida responde `200`. Repetirla con la misma clave devuelve el resultado; reutilizar esa clave para otro estado responde `409`.
-
-#### Comprueba que funciona
-
-Ejecuta `bash scripts/verify-live.sh` desde `projects/farologistica-360` y comprueba el rechazo sin token (`401`), sin scope (`403`) y entre usuarios (`404`).
-
-### Tema 3: Contrato REST para los clientes · Fundamentos · 40 min
-
-#### Explicación
-
-Los pedidos contienen identificador, cliente, dirección, valor, estado y, si están asignados, conductor. La API no devuelve claves internas de S3.
+Si un usuario reutiliza esa clave para un estado distinto o si dos hilos chocan por la clave única o `@Version`, `PedidoExceptionHandler` traduce todo a **`409 Conflict`** con formato `ProblemDetail`.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Cliente -->|HTTP + JWT| API[Pedidos API]
-    API -->|valida scope y acceso| Pedido
-    Pedido -->|DTO sin claves S3| Cliente
+    Req[PATCH estado + Idempotency-Key] --> Check{¿Existe en pedido_eventos?}
+    Check -->|No| Save[Valida transición y guarda evento]
+    Check -->|Sí, mismo actor y estado| Ok[200 OK idempotente]
+    Check -->|Sí, distinto actor o estado| Conflict[409 Conflict]
+    Save -->|Race condition DB| Handler[PedidoExceptionHandler -> 409]
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedido.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
+
+@Entity
+@Table(
+        name = "pedido_eventos",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_pedido_evento_idempotencia",
+                columnNames = {"pedido_id", "idempotency_key"}))
+public class EventoPedido {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private Pedido pedido;
+
+    @Column(name = "actor_id", nullable = false)
+    private String actorId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoPedido estado;
+
+    @Column(name = "idempotency_key", length = 120)
+    private String idempotencyKey;
+
+    @Column(name = "creado_en", nullable = false)
+    private Instant creadoEn = Instant.now();
+
+    protected EventoPedido() {
+    }
+
+    public EventoPedido(Pedido pedido, String actorId, EstadoPedido estado, String idempotencyKey) {
+        this.pedido = pedido;
+        this.actorId = actorId;
+        this.estado = estado;
+        this.idempotencyKey = idempotencyKey;
+    }
+
+    public String getActorId() {
+        return actorId;
+    }
+
+    public EstadoPedido getEstado() {
+        return estado;
+    }
+
+    public Instant getCreadoEn() {
+        return creadoEn;
+    }
+}
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedidoRepository.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EventoPedidoRepository extends JpaRepository<EventoPedido, Long> {
+
+    List<EventoPedido> findAllByPedidoIdOrderByCreadoEnAsc(Long pedidoId);
+
+    Optional<EventoPedido> findByPedidoIdAndIdempotencyKey(Long pedidoId, String idempotencyKey);
+}
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoExceptionHandler.java`**
+
+```java
+package co.reparto.pedidos.pedido;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientResponseException;
+
+/**
+ * Traduce fallos de dominio, concurrencia y dependencias HTTP a respuestas HTTP explícitas.
+ */
+@RestControllerAdvice
+public class PedidoExceptionHandler {
+
+    @ExceptionHandler(TransicionPedidoInvalidaException.class)
+    ProblemDetail handleTransicionInvalida(TransicionPedidoInvalidaException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler({DataIntegrityViolationException.class, OptimisticLockingFailureException.class})
+    ProblemDetail handleConcurrencia(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                "Conflicto de concurrencia o idempotencia al actualizar el pedido.");
+    }
+
+    @ExceptionHandler(RestClientResponseException.class)
+    ProblemDetail handleConductoresHttp(RestClientResponseException exception) {
+        if (exception.getStatusCode().value() == HttpStatus.NOT_FOUND.value()) {
+            return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "No existe el conductor solicitado.");
+        }
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_GATEWAY,
+                "Error al consultar el servicio de conductores.");
+    }
+
+    @ExceptionHandler(ResourceAccessException.class)
+    ProblemDetail handleConductoresNoDisponible(ResourceAccessException exception) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "El servicio de conductores no está disponible.");
+    }
+}
+```
+
+```salida
+TransicionPedidoInvalidaException   -> HTTP 409 Conflict (ProblemDetail)
+DataIntegrityViolationException     -> HTTP 409 Conflict (ProblemDetail)
+Conductor 999 en conductores-service -> HTTP 404 Not Found
+conductores-service caído           -> HTTP 503 Service Unavailable
+```
+
+#### Comprueba que funciona
+
+1. Revisa por qué `idempotencyKey` en `EventoPedido` permite `null` en los eventos `CREADO` y `ASIGNADO`, y se exige obligatoria únicamente en `PATCH /estado` y `POST /evidencias`.
+2. Confirma que `PedidoExceptionHandler` distingue `RestClientResponseException` (`404`/`502` cuando `conductores-service` respondió error) de `ResourceAccessException` (`503` cuando está caído o inaccesible por mTLS).
+3. Si alguna transición inválida devolviera `500` en lugar de `409`, revisa que `PedidoExceptionHandler` esté en el paquete `co.reparto.pedidos.pedido` (escaneado por `@SpringBootApplication`).
+
+### Tema 3: Contrato REST para los clientes · Fundamentos · 40 min
+
+#### Explicación
+
+Exponer entidades JPA directamente en un controlador acopla los clientes al esquema de PostgreSQL y puede filtrar campos internos como `clienteId` o la clave S3 `objectKey`. Por eso todo intercambio JSON usa **`record` de Java** inmutables.
+
+Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank`, `@Positive`, `@NotNull`). De esta forma, Angular y Flutter comparten un contrato fijo sobre siete rutas REST:
+
+| Operación | Ruta | Scope y regla de acceso | Código |
+|---|---|---|---|
+| Crear pedido | `POST /pedidos` | `pedidos:write` (dueño = `jwt.sub`) | `201 Created` |
+| Listar mis pedidos | `GET /pedidos` | `pedidos:read` (solo dueño) | `200 OK` |
+| Ver ruta del conductor | `GET /pedidos/asignados` | `pedidos:read` + claim `conductor_id` | `200 OK` o `403` |
+| Consultar detalle | `GET /pedidos/{id}` | `pedidos:read` + dueño o asignado | `200 OK` o `404` |
+| Asignar conductor | `PUT /pedidos/{id}/conductor/{conductorId}` | `pedidos:write` + dueño | `200 OK` o `409` |
+| Cambiar estado | `PATCH /pedidos/{id}/estado` | `pedidos:write` + dueño/asignado + `Idempotency-Key` | `200 OK` o `409` |
+| Historial / Evidencia | `GET .../eventos`, `POST .../evidencias` | Dueño o asignado (`write` en `POST`) | `200 OK` / `202` |
+
+#### Ejemplos
+
+```mermaid
+flowchart LR
+    Cliente -->|JSON o Multipart + JWT| Ctrl[PedidoController]
+    Ctrl -->|@Valid + Scope + Acceso| Entidad[Pedido + EventoPedido]
+    Entidad -->|PedidoRespuesta / EventoPedidoRespuesta| Cliente
+```
+
+**Archivos completos — los cuatro `record` DTO en `pedidos-service/src/main/java/co/reparto/pedidos/pedido/`**
+
+```java
+// CrearPedidoRequest.java
+package co.reparto.pedidos.pedido;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
+public record CrearPedidoRequest(
+        @NotBlank String cliente,
+        @NotBlank String direccion,
+        @Positive long valor) {
+}
+```
+
+```java
+// CambiarEstadoRequest.java
+package co.reparto.pedidos.pedido;
+
+import jakarta.validation.constraints.NotNull;
+
+public record CambiarEstadoRequest(@NotNull EstadoPedido estado) {
+}
+```
+
+```java
+// PedidoRespuesta.java
+package co.reparto.pedidos.pedido;
+
+public record PedidoRespuesta(
+        Long id,
+        String cliente,
+        String direccion,
+        long valor,
+        String estado,
+        Long conductorId,
+        String conductor) {
+
+    public static PedidoRespuesta desde(Pedido pedido) {
+        return new PedidoRespuesta(
+                pedido.getId(),
+                pedido.getCliente(),
+                pedido.getDireccion(),
+                pedido.getValor(),
+                pedido.getEstado().name(),
+                pedido.getConductorId(),
+                pedido.getConductor());
+    }
+}
+```
+
+```java
+// EventoPedidoRespuesta.java
+package co.reparto.pedidos.pedido;
+
+import java.time.Instant;
+
+public record EventoPedidoRespuesta(String estado, Instant creadoEn) {
+
+    public static EventoPedidoRespuesta desde(EventoPedido evento) {
+        return new EventoPedidoRespuesta(evento.getEstado().name(), evento.getCreadoEn());
+    }
+}
 ```
 
 ```json
 {
-  "id": 42,
+  "id": 1,
   "cliente": "Ana",
   "direccion": "Calle 1",
   "valor": 10000,
@@ -94,10 +491,12 @@ flowchart LR
 ```
 
 ```salida
-HTTP 200 OK
-Pedido con id, estado y conductor asignado; sin claves internas de S3.
+HTTP/1.1 200 OK
+Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 ```
 
 #### Comprueba que funciona
 
-En `PedidoAccessTest`, busca casos para dueño, conductor asignado, conductor distinto, transición repetida y archivo rechazado. Cada caso debe comprobar el estado HTTP y no solo el cuerpo.
+1. **Hito 25 % completado:** ya tienes creadas las entidades JPA (`Pedido`, `EventoPedido`), ambos repositorios, `ConductorController`, `PedidoExceptionHandler` y los 4 DTOs de entrada/salida.
+2. Verifica que `PedidoRespuesta` expone los siete campos exactos (`id`, `cliente`, `direccion`, `valor`, `estado`, `conductorId`, `conductor`) que esperarán Angular y Flutter.
+3. **Siguiente paso (Módulo 2 · 25 % → 45 %):** conectarás Spring Boot con PostgreSQL, levantarás Keycloak (`reparto-realm.json`), escribirás los controladores y configurarás mTLS entre microservicios para probar el backend en vivo.

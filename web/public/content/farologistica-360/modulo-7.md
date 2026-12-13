@@ -1,89 +1,292 @@
 # Módulo 7: Operación y entrega responsable
 
-El criterio de cierre es levantar el sistema local, completar la ruta del conductor y observar la evidencia procesada, sin desplegar AWS.
+> **Avance del proyecto: 93 % → 100 %** — Cierras el sistema completo con el `Dockerfile` no-root, el archivo `docker-compose.yml` completo, la secuencia completa de arranque, un runbook seguro de datos y los controles obligatorios antes de evaluar AWS.
 
 ### Tema 1: Arquitectura local con Floci · Experto · 40 min
 
 #### Explicación
 
-El proyecto separa perfiles de Compose: `cloud` añade Floci y `app` añade las APIs y el worker. PostgreSQL y Floci conservan sus volúmenes durante una parada normal.
+Empaquetamos ambos microservicios con un único `Dockerfile` multi-etapa (`ARG MODULE`): compila en `eclipse-temurin:25-jdk` y ejecuta el JAR resultante en `eclipse-temurin:25-jre` bajo un usuario sin privilegios (`USER app`).
+
+En `docker-compose.yml` organizamos la pila en perfiles: `postgres` y `keycloak` arrancan siempre; `--profile cloud` suma `floci` y `evidence-worker`; `--profile app` suma `conductores-service` y `pedidos-service`. Cada servicio monta únicamente los archivos `.crt`/`.key` necesarios en solo lectura (nunca `ca.key`).
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Cloud[Perfil cloud] --> Floci
-    App[Perfil app] --> APIs[Servicios y worker]
-    APIs --> DB[(PostgreSQL)]
-    APIs --> Floci
+    Base[Base: postgres + keycloak] --> App[Perfil app: conductores + pedidos]
+    Base --> Cloud[Perfil cloud: floci + evidence-worker]
+    App -->|mTLS + JWT| App
+    App -->|S3 + DB| Cloud
+    Cloud -->|SQS + HeadObject| Floci[(Floci :4566)]
+```
+
+**Archivos completos — `projects/farologistica-360/Dockerfile`, `.dockerignore` y `docker-compose.yml`**
+
+```dockerfile
+# projects/farologistica-360/Dockerfile
+FROM eclipse-temurin:25-jdk AS build
+
+WORKDIR /workspace
+ARG MODULE
+COPY gradlew gradlew.bat settings.gradle.kts build.gradle.kts ./
+COPY gradle ./gradle
+COPY conductores-service/build.gradle.kts ./conductores-service/
+COPY pedidos-service/build.gradle.kts ./pedidos-service/
+COPY . .
+RUN chmod +x ./gradlew && ./gradlew ":${MODULE}:bootJar" --no-daemon
+
+FROM eclipse-temurin:25-jre
+
+WORKDIR /app
+ARG MODULE
+RUN groupadd --system app && useradd --system --gid app app
+COPY --from=build --chown=app:app "/workspace/${MODULE}/build/libs/${MODULE}-0.0.1-SNAPSHOT.jar" /app/app.jar
+USER app
+EXPOSE 8081 8082
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+```
+
+```yaml
+# projects/farologistica-360/docker-compose.yml
+name: farologistica-360
+
+services:
+  postgres:
+    image: postgres:17.6
+    environment:
+      POSTGRES_DB: pedidos
+      POSTGRES_USER: pedidos
+      POSTGRES_PASSWORD: local-only
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pedidos -d pedidos"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8
+    command: ["start-dev", "--import-realm", "--hostname=http://localhost:8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: local-only
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/reparto-realm.json:/opt/keycloak/data/import/reparto-realm.json:ro
+
+  floci:
+    image: floci/floci:2.6.0
+    profiles: ["cloud"]
+    restart: unless-stopped
+    environment:
+      FLOCI_STORAGE_MODE: hybrid
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_SERVICES_UI_ENABLED: "false"
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - floci-data:/app/data
+
+  conductores-service:
+    build:
+      context: .
+      args:
+        MODULE: conductores-service
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      keycloak:
+        condition: service_started
+    environment:
+      REPARTO_JWT_ISSUER_URI: http://localhost:8180/realms/reparto
+      REPARTO_JWK_SET_URI: http://keycloak:8080/realms/reparto/protocol/openid-connect/certs
+      REPARTO_MTLS_CA_CERTIFICATE: file:/app/certs/ca.crt
+      CONDUCTORES_MTLS_CERTIFICATE: file:/app/certs/conductores.crt
+      CONDUCTORES_MTLS_PRIVATE_KEY: file:/app/certs/conductores.key
+    volumes:
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/conductores.crt:/app/certs/conductores.crt:ro
+      - ./certs/conductores.key:/app/certs/conductores.key:ro
+    ports:
+      - "8082:8082"
+
+  pedidos-service:
+    build:
+      context: .
+      args:
+        MODULE: pedidos-service
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      conductores-service:
+        condition: service_started
+      floci:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pedidos
+      REPARTO_JWT_ISSUER_URI: http://localhost:8180/realms/reparto
+      REPARTO_JWK_SET_URI: http://keycloak:8080/realms/reparto/protocol/openid-connect/certs
+      REPARTO_MTLS_CA_CERTIFICATE: file:/app/certs/ca.crt
+      PEDIDOS_MTLS_CERTIFICATE: file:/app/certs/pedidos.crt
+      PEDIDOS_MTLS_PRIVATE_KEY: file:/app/certs/pedidos.key
+      REPARTO_CONDUCTORES_URL: https://conductores-service:8082
+      FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
+    volumes:
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/pedidos.crt:/app/certs/pedidos.crt:ro
+      - ./certs/pedidos.key:/app/certs/pedidos.key:ro
+    ports:
+      - "8081:8081"
+
+  evidence-worker:
+    build:
+      context: .
+      args:
+        MODULE: pedidos-service
+    profiles: ["cloud"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      floci:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pedidos
+      SPRING_PROFILES_ACTIVE: worker
+      SPRING_MAIN_WEB_APPLICATION_TYPE: none
+      REPARTO_JWT_ISSUER_URI: http://localhost:8180/realms/reparto
+      REPARTO_JWK_SET_URI: http://keycloak:8080/realms/reparto/protocol/openid-connect/certs
+      REPARTO_MTLS_CA_CERTIFICATE: file:/app/certs/ca.crt
+      PEDIDOS_MTLS_CERTIFICATE: file:/app/certs/pedidos.crt
+      PEDIDOS_MTLS_PRIVATE_KEY: file:/app/certs/pedidos.key
+      REPARTO_CONDUCTORES_URL: https://conductores-service:8082
+      FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
+    volumes:
+      - ./certs/ca.crt:/app/certs/ca.crt:ro
+      - ./certs/pedidos.crt:/app/certs/pedidos.crt:ro
+      - ./certs/pedidos.key:/app/certs/pedidos.key:ro
+
+volumes:
+  postgres-data:
+  floci-data:
 ```
 
 ```bash
 cd projects/farologistica-360
-docker compose --profile app --profile cloud ps
-docker compose --profile app --profile cloud logs --tail=80
-bash scripts/verify-live.sh
-bash scripts/verify-cloud-local.sh
+./scripts/generate-certs.sh
+docker compose --profile cloud up -d floci
+bash scripts/bootstrap-cloud-local.sh
+docker compose --profile app --profile cloud up -d --build
+bash scripts/verify-live.sh && bash scripts/verify-cloud-local.sh
 ```
 
 ```salida
-Servicios Up y saludables
-Verificaciones verify-live y verify-cloud-local: OK
+Servicios Up: postgres (healthy), keycloak, floci, conductores-service, pedidos-service, evidence-worker
+verify-live.sh y verify-cloud-local.sh: OK
 ```
 
 #### Comprueba que funciona
 
-Los servicios deben estar `Up`, PostgreSQL `healthy`, Floci `healthy` y ambas pruebas de aceptación deben terminar con `OK`.
+1. Ejecuta la secuencia completa de arranque en `projects/farologistica-360` y verifica con `docker compose exec pedidos-service id` que el proceso corre como usuario `app`.
+2. Confirma que `evidence-worker` reutiliza el mismo artefacto de `pedidos-service` desactivando el servidor web con `SPRING_MAIN_WEB_APPLICATION_TYPE=none`.
+3. Verifica que `conductores-service` no recibe credenciales de PostgreSQL ni la llave privada de `pedidos-service`.
 
 ### Tema 2: Logs, métricas y recuperación · Experto · 40 min
 
 #### Explicación
 
-El worker reintenta mensajes y usa la DLQ. Los logs sirven para diagnóstico y no deben incluir tokens ni imágenes. Los datos del curso son locales y de prueba.
+En operación diaria los registros ayudan a diagnosticar fallos sin filtrar secretos. Ni `EventoOutboxPublisher` ni `WorkerEvidencia` registran tokens `Bearer`, contraseñas ni contenido binario de evidencias; únicamente escriben identificadores numéricos y motivos técnicos.
+
+Para apagar tu equipo sin perder pedidos creados ni objetos en Floci S3, detén los contenedores con `stop` (que conserva los volúmenes `postgres-data` y `floci-data`). Reserva `down -v` únicamente cuando quieras reiniciar el laboratorio desde cero.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    SQS --> Worker
-    Worker -->|fallo temporal| Reintento
-    Reintento --> Worker
-    Worker -->|reintentos agotados| DLQ
-    Worker -->|diagnóstico| Logs
+    Stop[docker compose stop] -->|Conserva volúmenes| Vol[(postgres-data + floci-data)]
+    Vol -->|up -d| Resume[Datos restaurados]
+    Worker[evidence-worker] -->|5 fallos| DLQ[Inspección en DLQ]
 ```
 
-Para detener el entorno sin borrar datos locales:
+**Runbook diario — detener, reanudar y auditar la cola DLQ**
 
 ```bash
+cd projects/farologistica-360
+
+# Parada segura sin borrar base de datos ni objetos S3:
 docker compose --profile app --profile cloud stop
+
+# Reanudar conservando estado:
+docker compose --profile app --profile cloud up -d
+
+# Verificar mensajes en la DLQ de Floci:
+AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 \
+  aws --endpoint-url http://localhost:4566 sqs get-queue-attributes \
+  --queue-url http://localhost:4566/000000000000/farologistica-procesamiento-evidencias-dlq \
+  --attribute-names ApproximateNumberOfMessages
 ```
 
 ```salida
-Los contenedores quedan detenidos; los volúmenes locales permanecen.
+{
+  "Attributes": {
+    "ApproximateNumberOfMessages": "0"
+  }
+}
 ```
 
 #### Comprueba que funciona
 
-Inicia los servicios de nuevo y repite las verificaciones. No borres volúmenes si quieres conservar pedidos y objetos creados durante el curso.
+1. Crea un pedido en el portal Angular, detén la pila con `docker compose --profile app --profile cloud stop`, vuelve a levantarla con `up -d` y comprueba que el pedido reaparece intacto.
+2. Verifica que `ApproximateNumberOfMessages` en la DLQ local permanece en `"0"` tras completar pruebas normales.
+3. Si alguna vez limpias todo con `down -v`, vuelve a ejecutar `bash scripts/bootstrap-cloud-local.sh` porque el volumen nuevo de Floci arranca vacío.
 
 ### Tema 3: AWS opcional con presupuesto y reversión · Experto · 45 min
 
 #### Explicación
 
-Floci no prueba IAM, costos, cuotas ni paridad total con AWS. La infraestructura productiva no forma parte del capstone terminado y no se modifica desde los ejercicios.
+Aunque Floci permite programar contra el AWS SDK oficial en local, **no replica** evaluación real de políticas IAM, aislamiento de red VPC, cuotas de servicio ni facturación por peticiones o almacenamiento.
+
+Por ello el proyecto termina en local. Cualquier paso futuro a AWS debe ejecutarse en una fase separada con aprobación humana explícita, roles IAM mínimos por servicio (`s3:PutObject` para API; `s3:HeadObject` + `sqs:ReceiveMessage`/`DeleteMessage` para worker), alertas de presupuesto y un plan probado de eliminación.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Revisión[Revisión humana] -->|aprueba plan, costos y rollback| Decisión{¿Aprobación explícita?}
-    Decisión -->|no| Local[Continuar en entorno local]
-    Decisión -->|sí| Plan[Preparar una fase separada]
-    Plan -.->|no ejecutar en este curso| Apply[terraform apply]
+    Local[Capstone 100% funcional en local] --> Plan[Revisión de IAM, red y costos]
+    Plan --> Gate{¿Aprobación humana y presupuesto?}
+    Gate -->|No| Keep[Continuar en local con Floci sin costo]
+    Gate -->|Sí| AWS[Despliegue separado con rollback probado]
 ```
 
-Antes de una futura práctica AWS, el equipo debe revisar plan, región, permisos mínimos, presupuesto y reversión. Un humano aprueba explícitamente el despliegue.
+**Lista de control previa antes de aprobar una fase AWS**
+
+| Dimensión | Estado actual en FaroLogística 360 | Requisito antes de pasar a AWS |
+|---|---|---|
+| Identidad y secretos | Keycloak local + `test`/`test` en `127.0.0.1:4566` | Roles IAM dedicados + Secrets Manager (cero llaves estáticas) |
+| Transporte | mTLS local (`certs/`) + loopback | TLS obligatorio con ACM en balanceadores e internos |
+| Presupuesto y limpieza | Costo `$0` en Docker | AWS Budgets con alerta + ciclo de vida S3 para expiración |
+| Reversión | `docker compose --profile app --profile cloud down -v` | Procedimiento documentado de vaciado S3 y borrado de recursos |
+
+```bash
+grep "FAROLOGISTICA_AWS_ENDPOINT" projects/farologistica-360/docker-compose.yml
+```
+
+```salida
+FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
+```
 
 #### Comprueba que funciona
 
-Entrega una lista de riesgos y un plan de costos, pero no ejecutes `terraform apply` ni crees recursos reales.
+1. **Hito 100 % completado:** tienes construido de principio a fin **FaroLogística 360** (dos microservicios mTLS + PostgreSQL + Keycloak PKCE + portal Angular + app Flutter cifrada + Floci S3/SQS/DLQ + pruebas + CI + Docker Compose).
+2. Verifica en `docker-compose.yml` y `application.yml` que ninguna configuración apunta a `amazonaws.com` ni crea infraestructura en la nube.
+3. Si decides preparar una fase AWS opcional en tu portafolio, redacta primero tu estimación mensual y guía de rollback antes de ejecutar cualquier herramienta de infraestructura.

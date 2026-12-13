@@ -1,24 +1,144 @@
 # Módulo 5: Evidencias y procesamiento con S3, SQS y Floci
 
-El API local almacena imágenes en Floci S3 y usa una outbox transaccional para publicarlas en SQS. La DLQ conserva mensajes que agotan los reintentos.
+> **Avance del proyecto: 75 % → 85 %** — Implementas el aprovisionamiento completo de Floci (`bootstrap-cloud-local.sh`), `AwsLocalConfiguration`, el modelo Outbox (`EvidenciaPedido` + `EventoOutbox`), `EvidenciaService` con validación binaria real y el worker idempotente SQS.
 
 ### Tema 1: Carga autorizada de evidencia en S3 · Integración · 45 min
 
 #### Explicación
 
-Floci se enlaza solo a `127.0.0.1:4566`. El bootstrap fuerza credenciales ficticias y crea el bucket `farologistica-evidencias`, la cola principal y su DLQ.
+Para ejecutar APIs S3 y SQS en local sin cuenta AWS ni riesgos de facturación, usamos **Floci (`floci/floci:2.6.0`)** en `127.0.0.1:4566`. Antes de levantar la API, ejecutamos `bootstrap-cloud-local.sh` para limpiar perfiles AWS reales del shell, fijar credenciales ficticias y crear bucket, cola principal y cola de fallos (**DLQ**) con `maxReceiveCount: "5"`.
+
+En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAccessEnabled(true)`, indispensable para dirigir llamadas SDK v2 hacia `http://localhost:4566` o `http://floci:4566`.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    Bootstrap --> Floci
-    Floci --> Bucket[S3 local]
-    Floci --> Queue[SQS local]
-    Queue --> DLQ[Cola de fallos]
+    Bootstrap[bootstrap-cloud-local.sh] -->|Crea bucket y colas| Floci[Floci :4566]
+    Floci --> Bucket[S3: farologistica-evidencias]
+    Floci --> SQS[SQS: farologistica-procesamiento-evidencias]
+    SQS -->|maxReceiveCount = 5| DLQ[SQS DLQ]
 ```
 
-Desde `projects/farologistica-360`:
+**Archivo completo — `scripts/bootstrap-cloud-local.sh`**
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v aws >/dev/null 2>&1; then
+  echo "Se requiere AWS CLI para aprovisionar los recursos locales." >&2
+  exit 1
+fi
+
+endpoint='http://localhost:4566'
+bucket='farologistica-evidencias'
+queue='farologistica-procesamiento-evidencias'
+dead_letter_queue='farologistica-procesamiento-evidencias-dlq'
+
+unset AWS_PROFILE AWS_DEFAULT_PROFILE
+export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_EC2_METADATA_DISABLED=true
+export AWS_ENDPOINT_URL="$endpoint"
+
+aws_cli=(aws --endpoint-url "$endpoint")
+
+ready=false
+for attempt in {1..30}; do
+  if "${aws_cli[@]}" s3api list-buckets --output json >/dev/null 2>&1; then
+    ready=true
+    break
+  fi
+  sleep 1
+done
+
+if [[ "$ready" != true ]]; then
+  echo "Floci no respondió en $endpoint. Revisa docker compose --profile cloud logs floci." >&2
+  exit 1
+fi
+
+buckets=$("${aws_cli[@]}" s3api list-buckets --query 'Buckets[].Name' --output text)
+if [[ " $buckets " != *" $bucket "* ]]; then
+  "${aws_cli[@]}" s3api create-bucket --bucket "$bucket" >/dev/null
+fi
+
+queues=$("${aws_cli[@]}" sqs list-queues --query 'QueueUrls[]' --output text)
+if [[ " $queues " != *"/$dead_letter_queue"* ]]; then
+  "${aws_cli[@]}" sqs create-queue --queue-name "$dead_letter_queue" >/dev/null
+fi
+if [[ " $queues " != *"/$queue"* ]]; then
+  "${aws_cli[@]}" sqs create-queue --queue-name "$queue" >/dev/null
+fi
+
+"${aws_cli[@]}" s3api head-bucket --bucket "$bucket"
+queue_url=$("${aws_cli[@]}" sqs get-queue-url --queue-name "$queue" --query QueueUrl --output text)
+dead_letter_url=$("${aws_cli[@]}" sqs get-queue-url --queue-name "$dead_letter_queue" --query QueueUrl --output text)
+dead_letter_arn=$("${aws_cli[@]}" sqs get-queue-attributes \
+  --queue-url "$dead_letter_url" \
+  --attribute-names QueueArn \
+  --query 'Attributes.QueueArn' \
+  --output text)
+queue_attributes=$(jq -cn --arg arn "$dead_letter_arn" \
+  '{VisibilityTimeout:"60",RedrivePolicy:({deadLetterTargetArn:$arn,maxReceiveCount:"5"}|tojson)}')
+"${aws_cli[@]}" sqs set-queue-attributes \
+  --queue-url "$queue_url" \
+  --attributes "$queue_attributes" >/dev/null
+
+printf 'Floci local verificado: %s\nS3 bucket: %s\nSQS queue: %s\nSQS DLQ: %s\n' \
+  "$endpoint" "$bucket" "$queue_url" "$dead_letter_url"
+```
+
+**Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/config/AwsLocalConfiguration.java`**
+
+```java
+package co.reparto.pedidos.config;
+
+import java.net.URI;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.sqs.SqsClient;
+
+@Configuration
+public class AwsLocalConfiguration {
+
+    @Bean
+    S3Client evidenciaS3Client(
+            @Value("${farologistica.aws.endpoint}") URI endpoint,
+            @Value("${farologistica.aws.region}") String region,
+            @Value("${farologistica.aws.access-key}") String accessKey,
+            @Value("${farologistica.aws.secret-key}") String secretKey) {
+        return S3Client.builder()
+                .endpointOverride(endpoint)
+                .region(Region.of(region))
+                .credentialsProvider(StaticCredentialsProvider.create(
+                        AwsBasicCredentials.create(accessKey, secretKey)))
+                .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(true).build())
+                .build();
+    }
+
+    @Bean
+    SqsClient evidenciaSqsClient(
+            @Value("${farologistica.aws.endpoint}") URI endpoint,
+            @Value("${farologistica.aws.region}") String region,
+            @Value("${farologistica.aws.access-key}") String accessKey,
+            @Value("${farologistica.aws.secret-key}") String secretKey) {
+        return SqsClient.builder()
+                .endpointOverride(endpoint)
+                .region(Region.of(region))
+                .credentialsProvider(StaticCredentialsProvider.create(
+                        AwsBasicCredentials.create(accessKey, secretKey)))
+                .build();
+    }
+}
+```
 
 ```bash
 docker compose --profile cloud up -d floci
@@ -28,65 +148,637 @@ bash scripts/bootstrap-cloud-local.sh
 ```salida
 Floci local verificado: http://localhost:4566
 S3 bucket: farologistica-evidencias
-SQS queue: farologistica-procesamiento-evidencias
-SQS DLQ: farologistica-procesamiento-evidencias-dlq
+SQS queue: http://localhost:4566/000000000000/farologistica-procesamiento-evidencias
+SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidencias-dlq
 ```
 
 #### Comprueba que funciona
 
-El script imprime las URLs locales de S3/SQS. Si el emulador no responde, verifica `docker compose --profile cloud logs floci`.
+1. Comprueba que `bootstrap-cloud-local.sh` es idempotente: puedes ejecutarlo dos veces seguidas sobre Floci encendido sin error de bucket/cola duplicada.
+2. Verifica que `AWS_EC2_METADATA_DISABLED=true` acelera las llamadas locales evitando que el SDK espere timeouts de metadatos EC2.
+3. Si olvidaste configurar `.pathStyleAccessEnabled(true)`, el SDK intentará conectar a `farologistica-evidencias.floci` y fallará la resolución DNS.
 
 ### Tema 2: Mensajes mínimos en SQS · Integración · 35 min
 
 #### Explicación
 
-La API autoriza al propietario o al conductor asignado, valida firma y MIME JPEG/PNG y guarda la referencia del objeto en PostgreSQL. La foto no se incluye en el mensaje SQS.
+Guardar una imagen en S3 y enviar un mensaje SQS directamente desde el controlador rompe atomicidad si S3 falla o la transacción hace rollback después de encolar. Usamos el **patrón Outbox transaccional**: `EvidenciaService` sube el binario validado a S3 y guarda en una única transacción `EvidenciaPedido` (`RECIBIDA`) + `EventoOutbox`.
+
+Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) toma lotes de hasta 20 eventos sin publicar, envía por SQS un JSON mínimo `{"evidenciaId": N}` —sin la imagen ni el `objectKey`— y marca `publicadoEn`.
 
 #### Ejemplos
 
 ```mermaid
 sequenceDiagram
-    participant App as App móvil
-    participant API as Pedidos API
-    participant DB as PostgreSQL
+    participant App as Cliente
+    participant Svc as EvidenciaService
     participant S3 as Floci S3
-    App->>API: Evidencia + JWT + idempotency key
-    API->>S3: Guarda imagen
-    API->>DB: Guarda referencia y evento outbox
+    participant DB as PostgreSQL (Outbox)
+    participant Pub as EventoOutboxPublisher
+    participant SQS as Floci SQS
+    App->>Svc: POST /evidencias (PNG/JPEG + Idempotency-Key)
+    Svc->>S3: PutObject (metadato sha256)
+    Svc->>DB: Guarda EvidenciaPedido + EventoOutbox
+    Svc-->>App: 202 Accepted
+    Pub->>DB: findTop20ByPublicadoEnIsNullOrderByIdAsc()
+    Pub->>SQS: Envía {"evidenciaId": 1}
+    Pub->>DB: evento.marcarPublicado()
 ```
 
-```bash
-docker compose --profile app --profile cloud up -d --build
-bash scripts/verify-cloud-local.sh
+**Archivos completos del paquete `co.reparto.pedidos.evidencia` (modelo, repositorios, DTOs y servicio)**
+
+<details>
+<summary>Archivos completos: EstadoEvidencia, EvidenciaPedido, EventoOutbox, repositorios, EvidenciaRespuesta y MensajeEvidencia</summary>
+
+```java
+// EstadoEvidencia.java
+package co.reparto.pedidos.evidencia;
+
+public enum EstadoEvidencia {
+    RECIBIDA,
+    PROCESADA
+}
+```
+
+```java
+// MensajeEvidencia.java
+package co.reparto.pedidos.evidencia;
+
+public record MensajeEvidencia(Long evidenciaId) {
+}
+```
+
+```java
+// EvidenciaRespuesta.java
+package co.reparto.pedidos.evidencia;
+
+public record EvidenciaRespuesta(Long id, String estado, String tipoContenido, long bytes) {
+
+    public static EvidenciaRespuesta desde(EvidenciaPedido evidencia, String tipoContenido, long bytes) {
+        return new EvidenciaRespuesta(evidencia.getId(), evidencia.getEstado().name(), tipoContenido, bytes);
+    }
+}
+```
+
+```java
+// EvidenciaPedido.java
+package co.reparto.pedidos.evidencia;
+
+import co.reparto.pedidos.pedido.Pedido;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
+
+@Entity
+@Table(
+        name = "pedido_evidencias",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_evidencia_pedido_actor_idempotencia",
+                columnNames = {"pedido_id", "actor_id", "idempotency_key"}))
+public class EvidenciaPedido {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private Pedido pedido;
+
+    @Column(name = "actor_id", nullable = false)
+    private String actorId;
+
+    @Column(name = "idempotency_key", nullable = false, length = 120)
+    private String idempotencyKey;
+
+    @Column(name = "object_key", nullable = false, unique = true)
+    private String objectKey;
+
+    @Column(name = "content_type", nullable = false)
+    private String contentType;
+
+    @Column(name = "content_sha256", nullable = false, length = 64)
+    private String contentSha256;
+
+    @Column(name = "size_bytes", nullable = false)
+    private long sizeBytes;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoEvidencia estado = EstadoEvidencia.RECIBIDA;
+
+    @Column(name = "creado_en", nullable = false)
+    private Instant creadoEn = Instant.now();
+
+    protected EvidenciaPedido() {
+    }
+
+    public EvidenciaPedido(
+            Pedido pedido,
+            String actorId,
+            String idempotencyKey,
+            String objectKey,
+            String contentType,
+            String contentSha256,
+            long sizeBytes) {
+        this.pedido = pedido;
+        this.actorId = actorId;
+        this.idempotencyKey = idempotencyKey;
+        this.objectKey = objectKey;
+        this.contentType = contentType;
+        this.contentSha256 = contentSha256;
+        this.sizeBytes = sizeBytes;
+    }
+
+    public Long getId() { return id; }
+    public String getActorId() { return actorId; }
+    public String getIdempotencyKey() { return idempotencyKey; }
+    public String getObjectKey() { return objectKey; }
+    public String getContentSha256() { return contentSha256; }
+    public EstadoEvidencia getEstado() { return estado; }
+    public void marcarProcesada() { estado = EstadoEvidencia.PROCESADA; }
+}
+```
+
+```java
+// EventoOutbox.java
+package co.reparto.pedidos.evidencia;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.Instant;
+
+@Entity
+@Table(name = "outbox_eventos")
+public class EventoOutbox {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "evidencia_id", nullable = false, unique = true)
+    private Long evidenciaId;
+
+    @Column(name = "creado_en", nullable = false)
+    private Instant creadoEn = Instant.now();
+
+    @Column(name = "publicado_en")
+    private Instant publicadoEn;
+
+    protected EventoOutbox() {
+    }
+
+    public EventoOutbox(Long evidenciaId) {
+        this.evidenciaId = evidenciaId;
+    }
+
+    public Long getId() { return id; }
+    public Long getEvidenciaId() { return evidenciaId; }
+    public void marcarPublicado() { publicadoEn = Instant.now(); }
+    public boolean estaPublicado() { return publicadoEn != null; }
+}
+```
+
+```java
+// EvidenciaPedidoRepository.java
+package co.reparto.pedidos.evidencia;
+
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EvidenciaPedidoRepository extends JpaRepository<EvidenciaPedido, Long> {
+
+    Optional<EvidenciaPedido> findByPedidoIdAndActorIdAndIdempotencyKey(
+            Long pedidoId,
+            String actorId,
+            String idempotencyKey);
+}
+```
+
+```java
+// EventoOutboxRepository.java
+package co.reparto.pedidos.evidencia;
+
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EventoOutboxRepository extends JpaRepository<EventoOutbox, Long> {
+
+    List<EventoOutbox> findTop20ByPublicadoEnIsNullOrderByIdAsc();
+}
+```
+
+</details>
+
+**Archivos completos — `EvidenciaService.java` y `EventoOutboxPublisher.java`**
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EvidenciaService.java
+package co.reparto.pedidos.evidencia;
+
+import co.reparto.pedidos.pedido.Pedido;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+import java.util.Optional;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+import software.amazon.awssdk.core.exception.SdkException;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+
+@Service
+public class EvidenciaService {
+
+    private static final String JPEG = "image/jpeg";
+    private static final String PNG = "image/png";
+    private final EvidenciaPedidoRepository evidencias;
+    private final EventoOutboxRepository outbox;
+    private final S3Client s3;
+    private final String bucket;
+    private final long maxBytes;
+
+    public EvidenciaService(
+            EvidenciaPedidoRepository evidencias,
+            EventoOutboxRepository outbox,
+            S3Client s3,
+            @Value("${farologistica.aws.evidence-bucket}") String bucket,
+            @Value("${farologistica.aws.max-evidence-bytes:10485760}") long maxBytes) {
+        this.evidencias = evidencias;
+        this.outbox = outbox;
+        this.s3 = s3;
+        this.bucket = bucket;
+        this.maxBytes = maxBytes;
+    }
+
+    @Transactional
+    public EvidenciaRespuesta registrar(
+            Pedido pedido,
+            String actorId,
+            String idempotencyKey,
+            MultipartFile archivo) {
+        validar(idempotencyKey, archivo);
+        byte[] bytes = leer(archivo);
+        String contentType = validarTipoReal(archivo, bytes);
+        String sha256 = sha256(bytes);
+        Optional<EvidenciaPedido> existente = evidencias.findByPedidoIdAndActorIdAndIdempotencyKey(
+                pedido.getId(), actorId, idempotencyKey);
+        if (existente.isPresent()) {
+            EvidenciaPedido evidencia = existente.get();
+            if (!evidencia.getContentSha256().equals(sha256)) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Idempotency-Key ya fue usada con otro archivo.");
+            }
+            return new EvidenciaRespuesta(evidencia.getId(), evidencia.getEstado().name(), contentType, bytes.length);
+        }
+
+        String extension = PNG.equals(contentType) ? "png" : "jpg";
+        String objectKey = "pedidos/%d/evidencias/%s.%s".formatted(
+                pedido.getId(), sha256(actorId + "|" + idempotencyKey), extension);
+        try {
+            s3.putObject(
+                    PutObjectRequest.builder()
+                            .bucket(bucket)
+                            .key(objectKey)
+                            .contentType(contentType)
+                            .metadata(java.util.Map.of("sha256", sha256))
+                            .build(),
+                    RequestBody.fromBytes(bytes));
+        } catch (SdkException exception) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "No fue posible guardar la evidencia local.", exception);
+        }
+
+        EvidenciaPedido evidencia = evidencias.save(new EvidenciaPedido(
+                pedido, actorId, idempotencyKey, objectKey, contentType, sha256, bytes.length));
+        outbox.save(new EventoOutbox(evidencia.getId()));
+        return EvidenciaRespuesta.desde(evidencia, contentType, bytes.length);
+    }
+
+    private void validar(String idempotencyKey, MultipartFile archivo) {
+        if (idempotencyKey == null || idempotencyKey.isBlank() || idempotencyKey.length() > 120) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Idempotency-Key debe tener entre 1 y 120 caracteres.");
+        }
+        if (archivo.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La evidencia no puede estar vacía.");
+        }
+        if (archivo.getSize() > maxBytes) {
+            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "La evidencia supera el límite permitido.");
+        }
+        if (!JPEG.equals(archivo.getContentType()) && !PNG.equals(archivo.getContentType())) {
+            throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Solo se aceptan imágenes JPEG o PNG.");
+        }
+    }
+
+    private String validarTipoReal(MultipartFile archivo, byte[] bytes) {
+        boolean png = bytes.length >= 8
+                && (bytes[0] & 0xff) == 0x89 && bytes[1] == 'P' && bytes[2] == 'N' && bytes[3] == 'G'
+                && bytes[4] == 0x0d && bytes[5] == 0x0a && bytes[6] == 0x1a && bytes[7] == 0x0a;
+        boolean jpeg = bytes.length >= 3
+                && (bytes[0] & 0xff) == 0xff && (bytes[1] & 0xff) == 0xd8 && (bytes[2] & 0xff) == 0xff;
+        String contentType = png ? PNG : jpeg ? JPEG : null;
+        if (contentType == null || !contentType.equals(archivo.getContentType())) {
+            throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "El contenido no coincide con JPEG o PNG.");
+        }
+        return contentType;
+    }
+
+    private byte[] leer(MultipartFile archivo) {
+        try {
+            return archivo.getBytes();
+        } catch (IOException exception) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No fue posible leer la evidencia enviada.", exception);
+        }
+    }
+
+    private String sha256(String value) {
+        return sha256(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    private String sha256(byte[] value) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value));
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("SHA-256 debe estar disponible en el runtime.", exception);
+        }
+    }
+}
+```
+
+```java
+// pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EventoOutboxPublisher.java
+package co.reparto.pedidos.evidencia;
+
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import software.amazon.awssdk.core.exception.SdkException;
+import software.amazon.awssdk.services.sqs.SqsClient;
+import software.amazon.awssdk.services.sqs.model.GetQueueUrlRequest;
+import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
+@Component
+@Profile("worker")
+public class EventoOutboxPublisher {
+
+    private static final Logger log = LoggerFactory.getLogger(EventoOutboxPublisher.class);
+    private final EventoOutboxRepository eventos;
+    private final SqsClient sqs;
+    private final ObjectMapper objectMapper;
+    private final String queueName;
+
+    public EventoOutboxPublisher(
+            EventoOutboxRepository eventos,
+            SqsClient sqs,
+            ObjectMapper objectMapper,
+            @Value("${farologistica.aws.evidence-queue}") String queueName) {
+        this.eventos = eventos;
+        this.sqs = sqs;
+        this.objectMapper = objectMapper;
+        this.queueName = queueName;
+    }
+
+    @Scheduled(fixedDelayString = "${farologistica.worker.poll-delay:5000}")
+    @Transactional
+    public void publicarPendientes() {
+        List<EventoOutbox> pendientes = eventos.findTop20ByPublicadoEnIsNullOrderByIdAsc();
+        if (pendientes.isEmpty()) {
+            return;
+        }
+        String queueUrl;
+        try {
+            queueUrl = sqs.getQueueUrl(GetQueueUrlRequest.builder().queueName(queueName).build()).queueUrl();
+        } catch (SdkException exception) {
+            log.warn("No se pudo resolver la cola local de evidencias. Se reintentará.", exception);
+            return;
+        }
+        for (EventoOutbox evento : pendientes) {
+            try {
+                String cuerpo = objectMapper.writeValueAsString(new MensajeEvidencia(evento.getEvidenciaId()));
+                sqs.sendMessage(SendMessageRequest.builder()
+                        .queueUrl(queueUrl)
+                        .messageBody(cuerpo)
+                        .build());
+                evento.marcarPublicado();
+            } catch (SdkException exception) {
+                log.warn("No se pudo publicar el evento de evidencia {}. Se reintentará.", evento.getId(), exception);
+                return;
+            } catch (JacksonException exception) {
+                throw new IllegalStateException("No se pudo serializar el mensaje de evidencia.", exception);
+            }
+        }
+    }
+}
 ```
 
 ```salida
-OK: evidencia aceptada por la API
-OK: worker marcó evidencia PROCESADA
+HTTP/1.1 202 Accepted -> {"id":1,"estado":"RECIBIDA","tipoContenido":"image/png","bytes":70}
+Mensaje SQS publicado: {"evidenciaId":1}
 ```
 
 #### Comprueba que funciona
 
-El script crea un pedido, asigna conductor, cambia a `EN_RUTA`, carga una imagen PNG y comprueba un `202 Accepted`.
+1. Observa cómo `objectKey` se calcula determinísticamente con `sha256(actorId + "|" + idempotencyKey)`: incluso si la primera transacción fallara en PostgreSQL tras subir a S3, un reintento idempotente sobrescribe la misma clave S3 sin dejar archivos huérfanos.
+2. Verifica que `EventoOutboxPublisher` retorna inmediatamente si `pendientes.isEmpty()` antes de consultar SQS.
+3. Si subes un archivo `.svg` disfrazado con `Content-Type: image/png`, `validarTipoReal()` lo rechaza con `415 Unsupported Media Type`.
 
 ### Tema 3: Worker idempotente, reintentos y cola de fallos · Integración · 45 min
 
 #### Explicación
 
-El worker toma el identificador de evidencia, verifica que el objeto S3 existe y marca la evidencia `PROCESADA`. La misma entrega puede repetirse sin duplicar el resultado.
+`WorkerConfiguration` activa `@EnableScheduling` únicamente cuando está activo el perfil `worker`. Cada 5 segundos `WorkerEvidencia` lee hasta 10 mensajes de SQS (`visibilityTimeout(60)`), invoca `ProcesadorEvidencia.procesar(evidenciaId)` y elimina el mensaje solo si tuvo éxito.
+
+En `ProcesadorEvidencia`, si la evidencia ya figura `PROCESADA` (entrega duplicada de SQS), retorna sin error; en caso contrario valida su existencia en Floci S3 mediante `s3.headObject(...)` y actualiza el estado en PostgreSQL. Si una evidencia no existe (`IllegalStateException`), el worker registra el error y hace `continue;` para seguir procesando mensajes válidos mientras SQS envía el defectuoso a la DLQ.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-    SQS --> Worker
-    Worker -->|comprueba objeto| S3[(Floci S3)]
-    Worker -->|éxito| Procesada[PROCESADA]
-    Worker -->|reintentos agotados| DLQ[DLQ]
+    SQS[Floci SQS] -->|receiveMessage| W[WorkerEvidencia]
+    W --> P[ProcesadorEvidencia]
+    P -->|headObject| S3[(Floci S3)]
+    S3 -->|Existe| OK[Estado = PROCESADA + deleteMessage]
+    P -->|IllegalStateException| Cont[continue al siguiente mensaje -> DLQ]
+    P -->|SdkException| Stop[break -> reintento en siguiente ciclo]
 ```
 
-`verify-cloud-local.sh` vuelve a cargar la misma evidencia con la misma clave, espera al worker y consulta el objeto por su clave S3.
+**Archivos completos — `WorkerConfiguration.java`, `ProcesadorEvidencia.java` y `WorkerEvidencia.java`**
+
+```java
+// WorkerConfiguration.java
+package co.reparto.pedidos.evidencia;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+@Configuration
+@Profile("worker")
+@EnableScheduling
+public class WorkerConfiguration {
+}
+```
+
+```java
+// ProcesadorEvidencia.java
+package co.reparto.pedidos.evidencia;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
+
+@Service
+public class ProcesadorEvidencia {
+
+    private final EvidenciaPedidoRepository evidencias;
+    private final S3Client s3;
+    private final String bucket;
+
+    public ProcesadorEvidencia(
+            EvidenciaPedidoRepository evidencias,
+            S3Client s3,
+            @Value("${farologistica.aws.evidence-bucket}") String bucket) {
+        this.evidencias = evidencias;
+        this.s3 = s3;
+        this.bucket = bucket;
+    }
+
+    @Transactional
+    public void procesar(Long evidenciaId) {
+        EvidenciaPedido evidencia = evidencias.findById(evidenciaId)
+                .orElseThrow(() -> new IllegalStateException("No existe la evidencia " + evidenciaId));
+        if (evidencia.getEstado() == EstadoEvidencia.PROCESADA) {
+            return;
+        }
+        s3.headObject(HeadObjectRequest.builder()
+                .bucket(bucket)
+                .key(evidencia.getObjectKey())
+                .build());
+        evidencia.marcarProcesada();
+    }
+}
+```
+
+```java
+// WorkerEvidencia.java
+package co.reparto.pedidos.evidencia;
+
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+import software.amazon.awssdk.core.exception.SdkException;
+import software.amazon.awssdk.services.sqs.SqsClient;
+import software.amazon.awssdk.services.sqs.model.DeleteMessageRequest;
+import software.amazon.awssdk.services.sqs.model.GetQueueUrlRequest;
+import software.amazon.awssdk.services.sqs.model.Message;
+import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
+@Component
+@Profile("worker")
+public class WorkerEvidencia {
+
+    private static final Logger log = LoggerFactory.getLogger(WorkerEvidencia.class);
+    private final SqsClient sqs;
+    private final ObjectMapper objectMapper;
+    private final ProcesadorEvidencia procesador;
+    private final String queueName;
+
+    public WorkerEvidencia(
+            SqsClient sqs,
+            ObjectMapper objectMapper,
+            ProcesadorEvidencia procesador,
+            @Value("${farologistica.aws.evidence-queue}") String queueName) {
+        this.sqs = sqs;
+        this.objectMapper = objectMapper;
+        this.procesador = procesador;
+        this.queueName = queueName;
+    }
+
+    @Scheduled(fixedDelayString = "${farologistica.worker.poll-delay:5000}")
+    public void procesarMensajes() {
+        String queueUrl;
+        List<Message> mensajes;
+        try {
+            queueUrl = sqs.getQueueUrl(GetQueueUrlRequest.builder().queueName(queueName).build()).queueUrl();
+            mensajes = sqs.receiveMessage(ReceiveMessageRequest.builder()
+                    .queueUrl(queueUrl)
+                    .maxNumberOfMessages(10)
+                    .waitTimeSeconds(2)
+                    .visibilityTimeout(60)
+                    .build()).messages();
+        } catch (SdkException exception) {
+            log.warn("No se pudo consultar la cola local de evidencias. Se reintentará.", exception);
+            return;
+        }
+
+        for (Message mensaje : mensajes) {
+            try {
+                MensajeEvidencia contenido = objectMapper.readValue(mensaje.body(), MensajeEvidencia.class);
+                procesador.procesar(contenido.evidenciaId());
+                sqs.deleteMessage(DeleteMessageRequest.builder()
+                        .queueUrl(queueUrl)
+                        .receiptHandle(mensaje.receiptHandle())
+                        .build());
+            } catch (JacksonException exception) {
+                log.error("Mensaje de evidencia inválido; SQS lo enviará a la DLQ tras los reintentos.", exception);
+            } catch (SdkException exception) {
+                log.warn("Falló el procesamiento de evidencia; SQS la reintentará.", exception);
+                return;
+            } catch (IllegalStateException exception) {
+                log.error("El mensaje apunta a una evidencia inexistente; se conserva para diagnóstico.", exception);
+                continue;
+            }
+        }
+    }
+}
+```
+
+```bash
+cd projects/farologistica-360
+./gradlew test
+```
+
+```salida
+> Task :conductores-service:test
+> Task :pedidos-service:test
+BUILD SUCCESSFUL
+```
 
 #### Comprueba que funciona
 
-La salida debe incluir `reintento con la misma clave no duplicó la evidencia` y `worker marcó evidencia PROCESADA`. No se necesita ni se utiliza una cuenta AWS.
+1. **Hito 85 % completado:** todo el backend Java (ambos microservicios, seguridad, outbox y worker) está completo y compila con `./gradlew test`.
+2. Comprueba en `WorkerEvidencia` que `sqs.deleteMessage(...)` está justo después de `procesador.procesar(...)`: si `headObject` falla, el mensaje permanece en SQS para reintentarse tras expirar `visibilityTimeout(60)`.
+3. **Siguiente paso (Módulo 6 · 85 % → 93 %):** escribirás todas las pruebas automatizadas (`PedidoAccessTest`, `widget_test.dart`, scripts de aceptación `verify-*.sh`) y el pipeline `.github/workflows/ci.yml`.
