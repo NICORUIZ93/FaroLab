@@ -121,10 +121,10 @@
 .shell-sidebar {
   position: sticky;
   top: $th;
-  width: $sw;
+  width: clamp(276px, 21vw, 308px);
   height: calc(100vh - #{$th});
   flex-shrink: 0;
-  padding: 18px 14px 36px;
+  padding: 20px 16px 40px;
   border-right: 1px solid $bd;
   background: $wh;
   overflow-y: auto;

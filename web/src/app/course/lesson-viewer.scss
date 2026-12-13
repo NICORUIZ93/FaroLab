@@ -1522,7 +1522,7 @@
 
 .reading-progress span { background: var(--accent-strong); }
 
-.lesson-layout { grid-template-columns: minmax(0, 800px); max-width: 960px; }
+.lesson-layout { grid-template-columns: minmax(0, 980px); max-width: 1080px; }
 .lesson {
   padding: 8px 0 0;
   border: 0;
@@ -1537,42 +1537,99 @@
   background: $wh;
 }
 
-.lesson-hero { margin: 0 0 32px; padding-bottom: 24px; }
-.lesson-eyebrow {
-  margin-bottom: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: $mu;
-  font: 500 15px/1.4 $sans;
-  letter-spacing: 0;
-  text-transform: none;
+.lesson-hero {
+  margin: 0 0 28px;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3.2vw, 38px);
+  border: 1px solid $bd;
+  border-top: 4px solid var(--accent-strong);
+  border-radius: 20px;
+  background: $wh;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
 }
-.lesson h1 { max-width: 28ch; font: 800 clamp(28px, 3.4vw, 36px)/1.15 $sans; letter-spacing: -0.01em; }
-.lesson-description { font: 400 18px/1.6 $sans; }
+.lesson-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 28%, var(--border));
+  border-radius: $rpill;
+  background: $pl;
+  color: $p;
+  font: 700 12.5px/1.2 $sans;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.lesson h1 { max-width: 32ch; font: 800 clamp(28px, 3.4vw, 38px)/1.14 $sans; letter-spacing: -0.02em; }
+.lesson-description { max-width: 72ch; font: 400 17.5px/1.62 $sans; color: $i3; }
 .lesson-meta { font: 500 14px/1.4 $sans; }
 .reading-toolbar { gap: 10px; }
 .reading-chip, .focus-toggle { font-size: 14px; }
 
-.lesson-markdown { max-width: none; font: 400 var(--lesson-font-size, 17px)/1.7 $sans; }
+.lesson-markdown { max-width: none; font: 400 var(--lesson-font-size, 17px)/1.72 $sans; }
 
-// Cada tema: una tarjeta blanca con aire alrededor.
+// Cada tema: una tarjeta elevada con jerarquía visual clara y aire alrededor.
 .lesson-markdown ::ng-deep .topic-card {
-  margin: 0 0 24px;
-  padding: clamp(20px, 3vw, 32px);
+  margin: 0 0 28px;
+  padding: clamp(22px, 3.2vw, 36px);
   border: 1px solid $bd;
-  border-radius: 16px;
+  border-radius: 20px;
   background: $wh;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
 }
 .lesson-markdown ::ng-deep .topic-card:last-child > .topic-body { border-bottom: 0; }
-.lesson-markdown ::ng-deep h3.topic-heading { margin: 0 0 20px; padding: 0; border: 0; font: 800 24px/1.25 $sans; }
-.lesson-markdown ::ng-deep .section-number { margin-bottom: 6px; color: $mu; font: 500 14px/1 $sans; }
+.lesson-markdown ::ng-deep h3.topic-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 22px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid $bd;
+  font: 800 24px/1.25 $sans;
+  letter-spacing: -0.015em;
+}
+.lesson-markdown ::ng-deep .section-number {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: $rpill;
+  background: $bg2;
+  color: $p;
+  font: 700 12.5px/1.2 $sans;
+}
 .lesson-markdown ::ng-deep h2 { margin: 40px 0 16px; padding: 0; border: 0; font: 800 24px/1.3 $sans; }
 .lesson-markdown ::ng-deep h2::before { display: none; }
 .lesson-markdown ::ng-deep h3 { margin: 32px 0 12px; font: 700 20px/1.35 $sans; }
-.lesson-markdown ::ng-deep h4 { margin: 24px 0 8px; font: 700 17px/1.4 $sans; letter-spacing: 0; text-transform: none; }
-.lesson-markdown ::ng-deep p { margin: 0 0 16px; }
-.lesson-markdown ::ng-deep li::marker { color: $mu; }
+.lesson-markdown ::ng-deep h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0 14px;
+  padding: 5px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 22%, var(--border));
+  border-radius: $rpill;
+  background: color-mix(in srgb, var(--accent-strong) 7%, var(--bg-subtle));
+  color: $ink;
+  font: 700 13.5px/1.25 $sans;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lesson-markdown ::ng-deep p { max-width: 74ch; margin: 0 0 16px; }
+.lesson-markdown ::ng-deep details {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border: 1px solid $bd;
+  border-radius: 14px;
+  background: $bg2;
+}
+.lesson-markdown ::ng-deep details > summary {
+  cursor: pointer;
+  color: $ink;
+  font: 600 15px/1.4 $sans;
+}
+.lesson-markdown ::ng-deep details[open] > summary { margin-bottom: 12px; color: $p; }
+.lesson-markdown ::ng-deep li::marker { color: $p; }
 .lesson-markdown ::ng-deep .callout-label,
 .lesson-markdown ::ng-deep .callout-problem .callout-label,
 .lesson-markdown ::ng-deep .callout-mental .callout-label,

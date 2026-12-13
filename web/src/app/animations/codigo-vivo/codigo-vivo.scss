@@ -12,16 +12,17 @@
 .cv {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: 16px;
+  padding: 18px;
   border: 1px solid var(--cv-line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--bg-elevated, #fff);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
   color: var(--cv-ink);
   font-family: var(--font-sans, system-ui, sans-serif);
 }
 
-.cv-panes { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
+.cv-panes { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 14px; }
 
 // Editor
 .cv-editor { display: flex; flex-direction: column; min-height: 230px; border-radius: 12px; background: var(--cv-code-bg); overflow: hidden; }
