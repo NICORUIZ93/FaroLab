@@ -705,37 +705,70 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Transactional Outbox en pedidos-service: atomicidad local sin 2PC",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-transactional-outbox-en-pedidos-service-atomicidad-local-sin-2pc"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Debezium CDC Outbox Router y protección del disco WAL",
+     "title": "Diseñar la tabla y entidad `OutboxEvent` en `pedidos-service`",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-debezium-cdc-outbox-router-y-proteccion-del-disco-wal"
+      "fragment": "tema-2-disenar-la-tabla-y-entidad-outboxevent-en-pedidos-service"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El mito del exactly-once e idempotencia real en pagos-service",
+     "title": "Atomicidad local con `@Transactional` en `CrearPedidoOutboxService`",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-el-mito-del-exactly-once-e-idempotencia-real-en-pagos-service"
+      "fragment": "tema-3-atomicidad-local-con-transactional-en-crearpedidooutboxservice"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: `./gradlew bootRun` + `POST /pedidos` y verificación de `/outbox`",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-post-pedidos-y-verificacion-de-outbox"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Debezium CDC Outbox EventRouter sobre el WAL de PostgreSQL",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 5,
+      "fragment": "tema-5-debezium-cdc-outbox-eventrouter-sobre-el-wal-de-postgresql"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: disco lleno por un slot WAL huérfano",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-disco-lleno-por-un-slot-wal-huerfano"
      },
      "sources": [],
      "courseSources": []
@@ -746,37 +779,70 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Sagas: orquestación vs coreografía y diseño de compensaciones",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-sagas-orquestacion-vs-coreografia-y-diseno-de-compensaciones"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evolución de contratos sin caídas: Expand & Contract en HTTP y eventos",
+     "title": "Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY`",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-evolucion-de-contratos-sin-caidas-expand-contract-en-http-y-eventos"
+      "fragment": "tema-2-disenar-la-tabla-eventos-procesados-y-restriccion-primary-key"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Reproceso seguro (Replay) desde DLT y prevención de efectos duplicados",
+     "title": "Deduplicación y efecto de negocio en la misma transacción `@Transactional`",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 3,
-      "fragment": "tema-3-reproceso-seguro-replay-desde-dlt-y-prevencion-de-efectos-duplicados"
+      "fragment": "tema-3-deduplicacion-y-efecto-de-negocio-en-la-misma-transaccion-transactional"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: `./gradlew bootRun` y doble entrega real con `curl`",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-doble-entrega-real-con-curl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-claves-de-idempotencia-idempotency-key-hacia-pasarelas-externas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: usar `SELECT` antes de `INSERT` o limpieza sin ventana",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-usar-select-antes-de-insert-o-limpieza-sin-ventana"
      },
      "sources": [],
      "courseSources": []
@@ -801,56 +867,56 @@
      "courseSources": []
     },
     {
-     "title": "Una imagen por servicio: el Dockerfile por capas",
+     "title": "Coreografía vs Orquestación: cuándo usar cada una",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-una-imagen-por-servicio-el-dockerfile-por-capas"
+      "fragment": "tema-2-coreografia-vs-orquestacion-cuando-usar-cada-una"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Docker Compose con todo el sistema",
+     "title": "Implementar `PedidoSagaOrquestador` en `pedidos-service`",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 3,
-      "fragment": "tema-3-docker-compose-con-todo-el-sistema"
+      "fragment": "tema-3-implementar-pedidosagaorquestador-en-pedidos-service"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Variables de entorno por servicio",
+     "title": "Prueba en caliente: `./gradlew bootRun` + `COMPLETADA` vs `COMPENSADA` con `curl`",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 4,
-      "fragment": "tema-4-variables-de-entorno-por-servicio"
+      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-completada-vs-compensada-con-curl"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Healthchecks y depends_on",
+     "title": "Aislamiento semántico (estados intermedios visibles)",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 5,
-      "fragment": "tema-5-healthchecks-y-depends-on"
+      "fragment": "tema-5-aislamiento-semantico-estados-intermedios-visibles"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: el servicio arranca antes que su base de datos",
+     "title": "El error más común: confundir un timeout de red con un rechazo de negocio",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-el-servicio-arranca-antes-que-su-base-de-datos"
+      "fragment": "tema-6-el-error-mas-comun-confundir-un-timeout-de-red-con-un-rechazo-de-negocio"
      },
      "sources": [],
      "courseSources": []
@@ -861,37 +927,70 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Documentación viva: ADRs inmutables y diagramas C4 en Git",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-documentacion-viva-adrs-inmutables-y-diagramas-c4-en-git"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Fitness Functions automatizadas en CI con ArchUnit",
+     "title": "Implementar la fase Expand y Tolerant Reader en Jackson 3",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-fitness-functions-automatizadas-en-ci-con-archunit"
+      "fragment": "tema-2-implementar-la-fase-expand-y-tolerant-reader-en-jackson-3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "FinOps para microservicios: Right-Sizing y Observability Tax",
+     "title": "Prueba en caliente: `./gradlew bootRun` y compatibilidad v1/v2 con `curl`",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-finops-para-microservicios-right-sizing-y-observability-tax"
+      "fragment": "tema-3-prueba-en-caliente-gradlew-bootrun-y-compatibilidad-v1-v2-con-curl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Dead Letter Topic (DLT): aislar mensajes venenosos sin detener la cola",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-dead-letter-topic-dlt-aislar-mensajes-venenosos-sin-detener-la-cola"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Protocolo seguro de Replay (Redrive) canario desde la DLT",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 5,
+      "fragment": "tema-5-protocolo-seguro-de-replay-redrive-canario-desde-la-dlt"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: lanzar un redrive masivo antes de desplegar el fix",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-lanzar-un-redrive-masivo-antes-de-desplegar-el-fix"
      },
      "sources": [],
      "courseSources": []
@@ -902,37 +1001,70 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Detectar el monolito distribuido, la BD compartida y los nano-servicios",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-detectar-el-monolito-distribuido-la-bd-compartida-y-los-nano-servicios"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Migración sin riesgo con el patrón Strangler Fig",
+     "title": "Una imagen por servicio: el Dockerfile por capas",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-migracion-sin-riesgo-con-el-patron-strangler-fig"
+      "fragment": "tema-2-una-imagen-por-servicio-el-dockerfile-por-capas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Coexistencia segura de datos durante una extracción (CDC y sincronización)",
+     "title": "Docker Compose con todo el sistema",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
-      "fragment": "tema-3-coexistencia-segura-de-datos-durante-una-extraccion-cdc-y-sincronizacion"
+      "fragment": "tema-3-docker-compose-con-todo-el-sistema"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Variables de entorno por servicio",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-variables-de-entorno-por-servicio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Healthchecks y depends_on",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 5,
+      "fragment": "tema-5-healthchecks-y-depends-on"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: el servicio arranca antes que su base de datos",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-el-servicio-arranca-antes-que-su-base-de-datos"
      },
      "sources": [],
      "courseSources": []
@@ -943,37 +1075,366 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka)",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 1,
-      "fragment": "tema-1-orquestacion-completa-de-aurora-ms-4-microservicios-postgresql-redis-kafka"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba de caos controlada: apagar catalogo-service y verificar resiliencia + idempotencia",
+     "title": "Anatomía de un ADR y regla de inmutabilidad",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 2,
-      "fragment": "tema-2-prueba-de-caos-controlada-apagar-catalogo-service-y-verificar-resiliencia-idempotencia"
+      "fragment": "tema-2-anatomia-de-un-adr-y-regla-de-inmutabilidad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría final de la Ruta Spring y cierre de portafolio",
+     "title": "Reemplazar una decisión: ADR-0002 y estado Superseded",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 3,
-      "fragment": "tema-3-auditoria-final-de-la-ruta-spring-y-cierre-de-portafolio"
+      "fragment": "tema-3-reemplazar-una-decision-adr-0002-y-estado-superseded"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagramas C4 como código con Mermaid",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-diagramas-c4-como-codigo-con-mermaid"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: `git log` y verificación de la carpeta `docs/adr`",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-prueba-en-caliente-git-log-y-verificacion-de-la-carpeta-docs-adr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: editar ADRs aceptados o mantener diagramas fuera de Git",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-editar-adrs-aceptados-o-mantener-diagramas-fuera-de-git"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de `reparto-ms`",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-configurar-archunit-1-4-1-en-java-25-y-paquetes-de-reparto-ms"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Regla 1: el dominio no depende de la capa web",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-regla-1-el-dominio-no-depende-de-la-capa-web"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Regla 2: los controladores no saltan al repositorio JPA",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-regla-2-los-controladores-no-saltan-al-repositorio-jpa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: provocar una violación real con `Infractora.java`",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 5,
+      "fragment": "tema-5-prueba-en-caliente-provocar-una-violacion-real-con-infractora-java"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (`major version 69`)",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-usar-archunit-1-4-0-en-java-25-major-version-69"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Medir memoria real de la JVM en caliente con Actuator",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 2,
+      "fragment": "tema-2-medir-memoria-real-de-la-jvm-en-caliente-con-actuator"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Right-Sizing en contenedores: `-XX:MaxRAMPercentage` y requests p95",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 3,
+      "fragment": "tema-3-right-sizing-en-contenedores-xx-maxrampercentage-y-requests-p95"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El Observability Tax: por qué `probability: 1.0` arruina la factura",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 4,
+      "fragment": "tema-4-el-observability-tax-por-que-probability-1-0-arruina-la-factura"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tail Sampling en OpenTelemetry Collector (100 % errores, 5 % sanos)",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 5,
+      "fragment": "tema-5-tail-sampling-en-opentelemetry-collector-100-errores-5-sanos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: no alinear trazas al mismo Collector en Tail Sampling",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-no-alinear-trazas-al-mismo-collector-en-tail-sampling"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Detectar monolito distribuido, BD compartida y nano-servicios",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 2,
+      "fragment": "tema-2-detectar-monolito-distribuido-bd-compartida-y-nano-servicios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Patrón Strangler Fig con Spring Cloud Gateway (`Weight`)",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 3,
+      "fragment": "tema-3-patron-strangler-fig-con-spring-cloud-gateway-weight"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con `curl`",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-prueba-en-caliente-reparto-10-90-y-rollback-0-100-en-vivo-con-curl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Coexistencia segura de datos con un único dueño de escritura y CDC",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 5,
+      "fragment": "tema-5-coexistencia-segura-de-datos-con-un-unico-dueno-de-escritura-y-cdc"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: dual-master o grupos `Weight` con nombres distintos",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-dual-master-o-grupos-weight-con-nombres-distintos"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Orquestación segura de `reparto-ms` en `compose.yaml` (solo Gateway público)",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 2,
+      "fragment": "tema-2-orquestacion-segura-de-reparto-ms-en-compose-yaml-solo-gateway-publico"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Flujo completo en caliente: Outbox, Idempotencia, Saga y Expand",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 3,
+      "fragment": "tema-3-flujo-completo-en-caliente-outbox-idempotencia-saga-y-expand"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de caos en vivo: detener servicio y comprobar recuperación",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-prueba-de-caos-en-vivo-detener-servicio-y-comprobar-recuperacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Auditoría final de portafolio: ArchUnit, ADRs, observabilidad y CI",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 5,
+      "fragment": "tema-5-auditoria-final-de-portafolio-archunit-adrs-observabilidad-y-ci"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: exponer puertos internos saltándose el API Gateway",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-exponer-puertos-internos-saltandose-el-api-gateway"
      },
      "sources": [],
      "courseSources": []

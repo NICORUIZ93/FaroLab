@@ -1,35 +1,35 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
 export const MS11_SAGAS: LiveCodeConfig = {
-  title: 'Sagas y compensaciones: revertir stock cuando falla el cobro',
+  title: 'Sagas en reparto-ms: liberar al conductor reservado cuando falla el cobro',
   steps: [
     {
-      caption: 'Error típico: reservar stock y cobrar en pasos separados sin compensación deja inventario bloqueado si el pago falla.',
+      caption: 'Error típico: reservar un conductor en conductores-service y cobrar después sin compensación deja al conductor bloqueado si la tarjeta falla.',
       files: [{
         name: 'SagaIncompleta.java',
-        code: '// MAL: si cobrar() lanza excepción, el stock reservado queda colgado\nstockClient.reservar(pedido.sku(), pedido.cantidad());\npagoClient.cobrar(pedido.id(), pedido.total());',
+        code: '// MAL: si cobrar() lanza excepción, el conductor cond-8 queda ocupado para siempre\nconductoresClient.reservar(pedido.id(), conductorId);\npagosClient.cobrar(pedido.id(), pedido.valorCentavos());',
       }],
       active: 'SagaIncompleta.java',
       output: {
         cmd: 'Fallo en pasarela de pagos',
         lines: [
-          'catalogo-service: stock -2 unidades (RESERVADO)',
-          '✘ pagos-service: Tarjeta rechazada -> stock nunca se liberó',
+          'conductores-service: cond-8 marcado RESERVADO',
+          '✘ pagos-service: Pago rechazado -> cond-8 nunca volvió a estar disponible',
         ],
       },
     },
     {
-      caption: 'Solución: máquina de estados explícita en PedidoSagaOrquestador que dispara liberarStock() idempotente al fallar el pago.',
+      caption: 'Solución en caliente: PedidoSagaOrquestador ejecuta la acción compensatoria liberarConductor() cuando el pago es rechazado.',
       files: [{
         name: 'PedidoSagaOrquestador.java',
-        code: 'public EstadoSaga ejecutar(Pedido pedido) {\n    stockClient.reservar(pedido.id(), pedido.sku());\n    try {\n        pagoClient.cobrar(pedido.id(), pedido.total());\n        return EstadoSaga.COMPLETADA;\n    } catch (PagoRechazadoException ex) {\n        stockClient.liberarReserva(pedido.id(), pedido.sku()); // compensación\n        return EstadoSaga.COMPENSADA;\n    }\n}',
+        code: 'conductoresReservados.add(conductorId);\nif (valorCentavos > 500_000) {\n    conductoresReservados.remove(conductorId); // acción compensatoria\n    return Map.of("pedidoId", pedidoId, "estadoSaga", "COMPENSADA",\n            "conductorReservado", false, "motivo", "Pago rechazado: conductor liberado automáticamente");\n}\nreturn Map.of("pedidoId", pedidoId, "estadoSaga", "COMPLETADA", "conductorReservado", true);',
       }],
       active: 'PedidoSagaOrquestador.java',
       output: {
-        cmd: 'Traza de compensación Saga',
+        cmd: 'curl POST /sagas/pedidos (18000 vs 999000 centavos)',
         lines: [
-          'RESERVANDO_STOCK -> COBRANDO -> PAGO_RECHAZADO -> LIBERANDO_STOCK',
-          'Estado final: COMPENSADA (inventario restaurado)',
+          '18000  -> {"pedidoId":101,"estadoSaga":"COMPLETADA","conductorReservado":true}',
+          '999000 -> {"estadoSaga":"COMPENSADA","pedidoId":102,"conductorReservado":false}',
         ],
       },
     },
@@ -37,69 +37,60 @@ export const MS11_SAGAS: LiveCodeConfig = {
 };
 
 export const MS11_EXPAND_CONTRACT: LiveCodeConfig = {
-  title: 'Expand & Contract: evolucionar contratos JSON sin romper clientes',
+  title: 'Expand & Contract en reparto-ms: evolucionar contratos sin caídas',
   steps: [
     {
-      caption: 'Error típico: renombrar monto a precioCentavos en un solo despliegue rompe todos los consumidores antiguos al instante.',
+      caption: 'Error típico: renombrar monto a valorCentavos en un solo despliegue rompe todos los consumidores antiguos al instante.',
       files: [{
         name: 'PedidoEventRoto.java',
-        code: '// MAL: cambio destructivo (breaking change) en producción\npublic record PedidoCreadoEvent(Long id, int precioCentavos) {}\n// Los consumidores viejos leen "monto" y reciben null/0',
+        code: '// MAL: cambio destructivo (breaking change) en producción\npublic record PedidoCreadoEvent(Long pedidoId, int valorCentavos) {}\n// Los consumidores v1 buscan "monto" y fallan',
       }],
       active: 'PedidoEventRoto.java',
       output: {
         cmd: 'Despliegue sin compatibilidad hacia atrás',
-        lines: ['✘ NullPointerException en facturacion-service: campo "monto" ausente'],
+        lines: ['✘ Error en facturacion-service: campo "monto" ausente'],
       },
     },
     {
-      caption: 'Solución: Fase Expand (publicar ambos campos), migrar consumidores y solo al final Fase Contract (retirar el viejo).',
+      caption: 'Solución en caliente: Fase Expand publica ambos campos (monto y valorCentavos) hasta que todos los consumidores migran a v2.',
       files: [{
         name: 'PedidoCreadoEvent.java',
-        code: '// FASE EXPAND: ambos campos conviven durante la transición\npublic record PedidoCreadoEvent(\n    Long id,\n    @Deprecated int monto,\n    int precioCentavos\n) {}',
+        code: '@JsonIgnoreProperties(ignoreUnknown = true)\npublic record PedidoCreadoEvent(\n    Long pedidoId,\n    @Deprecated int monto,\n    int valorCentavos\n) {}',
       }],
       active: 'PedidoCreadoEvent.java',
       output: {
-        cmd: 'Despliegue con cero caídas',
-        lines: [
-          'Consumidores v1 leen "monto" -> OK',
-          'Consumidores v2 leen "precioCentavos" -> OK (luego se retira monto)',
-        ],
+        cmd: 'curl -s http://localhost:8082/pedidos/expand/101',
+        lines: ['{"monto":18000,"pedidoId":101,"valorCentavos":18000}'],
       },
     },
   ],
 };
 
 export const MS11_DLT_REPLAY: LiveCodeConfig = {
-  title: 'Reproceso seguro (Replay) desde DLT sin duplicar efectos',
+  title: 'Reproceso seguro (Replay) desde DLT en reparto-ms',
   steps: [
     {
       caption: 'Error típico: reenviar mensajes de la Dead Letter Topic (DLT) antes de desplegar la corrección del bug los devuelve a la DLT.',
       files: [{
         name: 'Terminal',
-        code: '# MAL: redrive con el mismo bug aún desplegado en producción\n$ ./scripts/redrive-dlt.sh pagos.dlt pagos.events',
+        code: '# MAL: redrive con el mismo bug aún activo en producción\n$ ./scripts/redrive-dlt.sh pagos.dlt Pedido.events',
       }],
       active: 'Terminal',
       output: {
         cmd: 'Bucle infinito de fallos',
-        lines: [
-          '✘ 120 mensajes reenviados -> 120 fallan otra vez con el mismo bug',
-          '✘ Log inundado y alertas disparadas nuevamente',
-        ],
+        lines: ['✘ 120 mensajes reenviados -> 120 fallan otra vez con la misma excepción'],
       },
     },
     {
-      caption: 'Solución: 1) desplegar el fix, 2) confirmar idempotencia por eventId, 3) probar 1 mensaje canario y 4) lanzar el replay controlado.',
+      caption: 'Solución: 1) desplegar el fix, 2) verificar deduplicación por eventId, 3) probar lote canario (--limit 10) y 4) vaciar DLT.',
       files: [{
         name: 'runbook-replay-dlt.sh',
-        code: '# 1. Confirmar versión corregida desplegada\ncurl -fsS http://localhost:8083/actuator/info\n# 2. Reprocesar lote controlado (consumidor filtra por eventId)\n./scripts/redrive-dlt.sh --from pagos.dlt --to pagos.events --limit 10',
+        code: 'curl -fsS http://localhost:8083/actuator/health >/dev/null\n./scripts/redrive-dlt.sh --from pagos.dlt --to Pedido.events --limit 10',
       }],
       active: 'runbook-replay-dlt.sh',
       output: {
-        cmd: 'Replay controlado',
-        lines: [
-          '10/10 mensajes procesados sin duplicar cobros',
-          'pagos.dlt lag = 0',
-        ],
+        cmd: 'Replay canario verificado',
+        lines: ['10/10 mensajes reprocesados sin cobros duplicados | pagos.dlt lag = 0'],
       },
     },
   ],

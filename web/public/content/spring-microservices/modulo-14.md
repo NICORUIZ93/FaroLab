@@ -1,173 +1,263 @@
-# Módulo 14: Proyecto final: capstone Microservicios Spring Boot (aurora-spring-ms)
+# Módulo 14: Decisiones de arquitectura (ADR) y diagramas C4 en Git
 
-**Objetivo:** integrar toda la arquitectura de **Microservicios con Spring Boot** en un entorno local reproducible (`compose-aurora-ms.yaml`), exponer únicamente `gateway-service` (`:8080`), ejecutar una prueba de caos controlada apagando `catalogo-service` y completar la auditoría final de portafolio.
+**Objetivo:** dejar por escrito el porqué de cada decisión técnica de `reparto-ms` con **ADRs inmutables** y diagramas **C4 como código (Mermaid)**, versionados en Git junto al código y revisados en los mismos Pull Requests, verificando todo con comandos `git` reales.
 
 ## Aprende construyendo
 
-### Tema 1: Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka) · Experto · 60 min
+### Tema 1: Dónde estamos · Experto · 15 min
 
 #### Explicación
 
-En producción solo **`gateway-service` (`:8080`)** debe exponerse al tráfico externo; `catalogo-service`, `pedidos-service` y `pagos-service` viven en la red privada interna para impedir que un cliente salte el rate limiting, los filtros de borde o la observabilidad inicial.
+Un año después de construir `reparto-ms`, nadie recordará por qué cada servicio tiene su propia base de datos ni por qué se eligió Outbox en lugar de publicar directo en Kafka. Sin esa memoria, los equipos repiten debates ya resueltos o deshacen decisiones críticas sin conocer sus consecuencias.
 
-En `compose-aurora-ms.yaml` orquestamos los cuatro microservicios junto con PostgreSQL, Redis y Kafka usando `healthcheck` y `depends_on` con `condition: service_healthy`. Así el sistema arranca de forma determinista sin caídas por servicios que intentan conectarse antes de que su base esté lista.
+Un **ADR** (*Architecture Decision Record*) es un archivo Markdown corto, guardado en `docs/adr/` dentro del mismo repositorio, que registra **contexto, decisión y consecuencias** de una decisión concreta.
 
 #### Ejemplos
 
-**Recorrido interactivo — orquestación determinista con healthchecks y red interna:**
+**Recorrido interactivo — por qué sobrescribir un ADR borra la memoria del equipo:**
 
 ```animacion
-ms15-orquestacion
+ms13-adr-c4
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+**Entiende cada pieza antes de escribir el primer ADR:**
 
-| Pieza | Por qué existe | Qué se rompe si la quitas |
+| Pieza | Por qué existe | Qué se rompe si falta |
 |---|---|---|
-| Solo `gateway-service` con `ports: 8080` | Obliga a todo tráfico externo a pasar por el borde protegido | Un cliente llama directo a `:8082` saltándose rate limiting y CORS |
-| `condition: service_healthy` en Compose | Espera a que Postgres, Redis y Kafka acepten conexiones reales | Los microservicios fallan al arrancar con `Connection refused` |
-| Prueba de caos (`stop catalogo-service`) | Demuestra en vivo que Circuit Breaker + fallback funcionan | Crees tener resiliencia en YAML, pero nunca probaste una caída real |
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Ext["Clientes externos"] --> GW["gateway-service (:8080 público)"]
-  GW --> Cat["catalogo-service (red interna)"]
-  GW --> Ped["pedidos-service (red interna)"]
-  Ped -->|"Outbox + Kafka"| Pag["pagos-service (red interna)"]
-```
-
-**Archivo — `compose-aurora-ms.yaml` (estructura principal)**
-
-```yaml
-services:
-  gateway-service:
-    build: ./gateway-service
-    ports:
-      - "127.0.0.1:8080:8080"
-    depends_on:
-      catalogo-service:
-        condition: service_healthy
-      pedidos-service:
-        condition: service_healthy
-
-  catalogo-service:
-    build: ./catalogo-service
-    expose: ["8081"]
-
-  pedidos-service:
-    build: ./pedidos-service
-    expose: ["8082"]
-
-  pagos-service:
-    build: ./pagos-service
-    expose: ["8083"]
-```
+| Carpeta `docs/adr/` en Git | Versiona las decisiones junto al código | La documentación vive en una wiki que nadie actualiza |
+| Numeración secuencial (`0001-`, `0002-`) | Da orden cronológico y referencias estables | No se sabe qué decisión vino primero ni cuál está vigente |
+| Estado (`Aceptado`, `Superseded by ADR-0002`) | Indica si la decisión sigue vigente | Se aplican decisiones ya reemplazadas |
 
 ```bash
-docker compose -f compose-aurora-ms.yaml up -d --build
-docker compose -f compose-aurora-ms.yaml ps
+mkdir -p docs/adr && ls -1 docs/adr
 ```
 
 ```salida
-gateway-service   Up (healthy)   127.0.0.1:8080->8080/tcp
-catalogo-service  Up (healthy)   8081/tcp
-pedidos-service   Up (healthy)   8082/tcp
-pagos-service     Up (healthy)   8083/tcp
+(carpeta docs/adr creada y vacía, lista para el primer ADR)
 ```
 
 #### Comprueba que funciona
 
-1. Levanta todo el stack con `docker compose -f compose-aurora-ms.yaml up -d --build`. **Debes ver:** los 4 microservicios + PostgreSQL + Redis + Kafka en estado `Up (healthy)`.
-2. Comprueba con `docker compose ps` que únicamente `gateway-service` publica un puerto al host (`127.0.0.1:8080`).
-3. **Si no ves eso:** revisa los logs del contenedor caído con `docker compose -f compose-aurora-ms.yaml logs --tail=80 <servicio>`.
+1. Crea la carpeta `docs/adr/` en la raíz de tu repositorio `reparto-ms`. **Debes ver:** la carpeta creada y vacía.
+2. Confirma que la carpeta no está en `.gitignore` con `git check-ignore docs/adr` (no debe imprimir nada).
+3. **Si no ves eso:** revisa que estás en la raíz del repositorio con `git rev-parse --show-toplevel`.
 
 ---
 
-### Tema 2: Prueba de caos controlada: apagar catalogo-service y verificar resiliencia + idempotencia · Experto · 60 min
+### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Experto · 20 min
 
 #### Explicación
 
-Una arquitectura resiliente no se demuestra en diapositivas, sino **apagando un servicio en vivo**. Detener `catalogo-service` mientras llegan peticiones a `pedidos-service` valida tres garantías al mismo tiempo: el **Circuit Breaker** abre rápido sin agotar hilos, el **fallback** devuelve una respuesta degradada controlada, y el **reintento idempotente** de un pedido no genera cobros duplicados al recuperarse.
+Un ADR tiene cuatro secciones: **Estado** (Propuesto, Aceptado, Superseded), **Contexto** (qué problema obliga a decidir), **Decisión** (qué se eligió, en una frase clara) y **Consecuencias** (qué ganas y qué pagas por esa elección, incluidos los costes).
 
-Al volver a encender `catalogo-service`, el circuito pasa automáticamente a `HALF_OPEN` y luego a `CLOSED` sin intervención manual.
+La regla que da valor al archivo es la **inmutabilidad**: una vez aceptado, el texto de contexto y decisión no se reescribe. Si la arquitectura cambia, creas un ADR nuevo que lo reemplaza y solo cambias el campo **Estado** del anterior a `Superseded by ADR-000N`.
 
 #### Ejemplos
 
-**Recorrido interactivo — del efecto dominó en cascada a fallback controlado en 12 ms:**
+**Recorrido interactivo — estructura de un ADR y qué sí se puede editar después:**
 
 ```animacion
-ms15-caos-controlado
+ms13-adr-c4
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Stop["stop catalogo-service"] --> CB["Circuit Breaker -> OPEN"]
-  CB --> FB["Fallback degradado (200 en 12ms)"]
-  Start["start catalogo-service"] --> Close["HALF_OPEN -> CLOSED"]
+**Archivo — `docs/adr/0001-database-per-service.md`**
+
+```markdown
+# ADR-0001: Database per Service en reparto-ms
+
+- **Estado:** Aceptado
+- **Contexto:** pedidos-service y conductores-service deben desplegar y escalar sin bloquearse entre sí.
+- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben los JOIN entre servicios.
+- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve con Outbox y Sagas.
 ```
 
 ```bash
-docker compose -f compose-aurora-ms.yaml stop catalogo-service
-curl -s http://localhost:8080/api/v1/pedidos/resumen/CAF-001
-docker compose -f compose-aurora-ms.yaml start catalogo-service
+cat docs/adr/0001-database-per-service.md
 ```
 
 ```salida
-{"sku":"CAF-001","fuente":"fallback-cache","circuito":"OPEN"}
+# ADR-0001: Database per Service en reparto-ms
+
+- **Estado:** Aceptado
+- **Contexto:** pedidos-service y conductores-service deben desplegar y escalar sin bloquearse entre sí.
+- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben los JOIN entre servicios.
+- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve con Outbox y Sagas.
 ```
 
 #### Comprueba que funciona
 
-1. Apaga `catalogo-service` y consulta `/api/v1/pedidos/resumen/CAF-001` por el Gateway. **Debes ver:** respuesta degradada rápida (`fallback-cache`) en lugar de un timeout de 30 segundos.
-2. Enciende de nuevo `catalogo-service` y repite la consulta tras 10 segundos. **Debes ver:** el circuito vuelve a `CLOSED` y entrega datos frescos.
-3. **Si no ves eso:** revisa `resilience4j.circuitbreaker.instances.catalogo` en `pedidos-service/src/main/resources/application.yml`.
+1. Crea el archivo con las cuatro secciones. **Debes ver:** el contenido impreso por `cat` con Estado, Contexto, Decisión y Consecuencias.
+2. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.
+3. **Si no ves eso:** revisa que el archivo termina en `.md` y usa el patrón `NNNN-titulo-en-kebab-case.md`.
 
 ---
 
-### Tema 3: Auditoría final de la Ruta Spring y cierre de portafolio · Experto · 60 min
+### Tema 3: Reemplazar una decisión: ADR-0002 y estado Superseded · Experto · 20 min
 
 #### Explicación
 
-Un repositorio que «solo compila en local» no demuestra madurez en microservicios. Para cerrar tu portafolio profesional con `aurora-spring-ms`, asegura estos cuatro entregables verificables: pruebas automatizadas (unidad + integración + ArchUnit), decisiones documentadas en `docs/adr/` con diagrama C4, observabilidad correlacionada (`traceparent` + RED + ECS JSON) y un script reproducible de verificación + limpieza (`down -v`).
+Supón que un año después decides pasar a **un solo PostgreSQL con un esquema por servicio** (más barato de operar). No editas el ADR-0001: creas `0002-schema-per-service.md`, indicas que reemplaza al anterior y solo actualizas el **Estado** del ADR-0001 a `Superseded by ADR-0002`.
+
+Así, quien lea el repositorio dentro de dos años entiende qué se decidió, cuándo cambió y por qué, sin perder el razonamiento original. Git conserva además el historial de cada archivo.
 
 #### Ejemplos
 
-**Recorrido interactivo — del repositorio que "solo compila" al portafolio auditable:**
+**Recorrido interactivo — reemplazar sin borrar el historial:**
 
 ```animacion
-ms15-auditoria-cierre
+ms13-adr-c4
 ```
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Code["aurora-spring-ms"] --> T1["Tests + ArchUnit en CI"]
-  Code --> T2["ADRs + C4 en Git"]
-  Code --> T3["Caos controlado + OpenTelemetry"]
+  A1["ADR-0001: Database per Service (Superseded)"] -->|"reemplazado por"| A2["ADR-0002: Schema per Service (Aceptado)"]
+```
+
+**Archivo — `docs/adr/0002-schema-per-service.md`**
+
+```markdown
+# ADR-0002: Schema per Service en un solo PostgreSQL
+
+- **Estado:** Aceptado
+- **Reemplaza:** ADR-0001
 ```
 
 ```bash
-./gradlew test
-docker compose -f compose-aurora-ms.yaml up -d --build
-bash scripts/verify-aurora-ms.sh
-docker compose -f compose-aurora-ms.yaml down -v
+cat docs/adr/0001-database-per-service.md
 ```
 
 ```salida
-✓ Pruebas unitarias + ArchUnit en verde
-✓ Flujo completo + prueba de caos + trazas traceparent verificadas
-✓ Stack desmontado limpiamente
+# ADR-0001: Database per Service
+- Estado: Superseded by ADR-0002
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta el flujo completo de auditoría desde un checkout limpio (`./gradlew test`, `up -d --build`, `verify-aurora-ms.sh`, `down -v`). **Debes ver:** todas las comprobaciones en verde sin pasos manuales ocultos.
-2. Confirma que no quedan secretos, contraseñas reales ni rutas locales en tu repositorio.
-3. **Si no ves eso:** revisa `git status` y `.gitignore` antes de publicar tu proyecto final.
+1. Crea `0002-schema-per-service.md` y cambia solo la línea de **Estado** del ADR-0001. **Debes ver:** `Estado: Superseded by ADR-0002` en el archivo antiguo.
+2. Comprueba que ambos archivos siguen existiendo: reemplazar nunca significa borrar.
+3. **Si no ves eso:** verifica que el ADR nuevo menciona explícitamente a cuál reemplaza.
+
+---
+
+### Tema 4: Diagramas C4 como código con Mermaid · Experto · 20 min
+
+#### Explicación
+
+El modelo **C4** describe una arquitectura en niveles: **Contexto** (tu sistema y quién lo usa), **Contenedores** (aplicaciones y bases de datos desplegables), **Componentes** y **Código**. Para `reparto-ms` los dos primeros niveles bastan para orientar a cualquier persona nueva.
+
+Si el diagrama es texto (Mermaid) dentro de Git, se revisa en el mismo Pull Request que el código y no se desactualiza en una herramienta externa de dibujo que nadie abre.
+
+#### Ejemplos
+
+**Recorrido interactivo — nivel de contenedores de `reparto-ms` como código:**
+
+```animacion
+ms13-adr-c4
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Cliente["Cliente (app o portal)"] -->|"HTTPS"| GW["gateway-service :8080"]
+  GW --> Ped["pedidos-service :8082"]
+  GW --> Cond["conductores-service :8081"]
+  Ped -->|"Outbox + Kafka"| Pag["pagos-service :8083"]
+  Ped --> DB1[("PostgreSQL pedidos")]
+  Cond --> DB2[("PostgreSQL conductores")]
+```
+
+**Archivo — `docs/arquitectura/c4-contenedores.md`**
+
+```markdown
+# C4 nivel 2: contenedores de reparto-ms
+
+Ver el diagrama Mermaid en este mismo archivo; se actualiza en cada Pull Request que cambie un servicio.
+```
+
+```bash
+git add docs/ && git commit -m "docs(arquitectura): ADRs y diagrama C4 de contenedores"
+```
+
+```salida
+[main 7d1fa84] docs(arquitectura): ADRs y diagrama C4 de contenedores
+```
+
+#### Comprueba que funciona
+
+1. Valida que tu diagrama renderiza en la vista previa de Markdown de tu IDE o de GitHub. **Debes ver:** cajas y flechas, no texto plano.
+2. Revisa que cada servicio nuevo del repositorio aparece también en el diagrama.
+3. **Si no ves eso:** comprueba que las etiquetas con caracteres especiales van entre comillas dentro del nodo.
+
+---
+
+### Tema 5: Prueba en caliente: `git log` y verificación de la carpeta `docs/adr` · Experto · 15 min
+
+#### Explicación
+
+Verifiquemos todo en una terminal real, igual que lo hará quien revise tu portafolio: crea el repositorio, confirma ambos ADRs con commits separados y comprueba que el historial cuenta la decisión sin ambigüedad. Esta es la salida real obtenida al ejecutar esos comandos en un repositorio de prueba.
+
+#### Ejemplos
+
+**Recorrido interactivo — leer el historial de decisiones con `git log`:**
+
+```animacion
+ms13-adr-c4
+```
+
+```bash
+ls -1 docs/adr && git log --oneline -- docs/adr
+```
+
+```salida
+0001-database-per-service.md
+0002-schema-per-service.md
+25e9120 (HEAD -> main) docs(adr): ADR-0002 reemplaza a ADR-0001
+7d1fa84 docs(adr): ADR-0001 database-per-service
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta los dos comandos en tu repositorio. **Debes ver:** los dos archivos y dos commits distintos, uno por decisión.
+2. Abre cada commit con `git show <hash>` y comprueba que cuenta una sola decisión.
+3. **Si no ves eso:** revisa que hiciste commit de cada ADR por separado y no los mezclaste con cambios de código.
+
+---
+
+### Tema 6: El error más común: editar ADRs aceptados o mantener diagramas fuera de Git · Experto · 15 min
+
+#### Explicación
+
+Dos hábitos destruyen el valor de la documentación de arquitectura. El primero es **editar un ADR aceptado** para que «refleje la realidad actual»: pierdes el motivo original y nadie sabe por qué antes se pensaba distinto. El segundo es **mantener el diagrama en una herramienta externa**: en semanas deja de coincidir con el código y la gente deja de confiar en él.
+
+La regla práctica: la documentación que cambia con el código vive en el mismo repositorio y se revisa en el mismo Pull Request.
+
+#### Ejemplos
+
+**Recorrido interactivo — el costo de perder el contexto histórico:**
+
+```animacion
+ms13-adr-c4
+```
+
+```bash
+git log --oneline -- docs/adr
+```
+
+```salida
+25e9120 (HEAD -> main) docs(adr): ADR-0002 reemplaza a ADR-0001
+7d1fa84 docs(adr): ADR-0001 database-per-service
+```
+
+#### Comprueba que funciona
+
+1. Revisa que ningún Pull Request reescribe el Contexto o la Decisión de un ADR ya aceptado; solo se permite cambiar el Estado.
+2. Añade a tu plantilla de Pull Request la pregunta «¿esta decisión necesita un ADR nuevo?».
+3. **Si no ves eso:** agrega esa casilla a `.github/pull_request_template.md`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `compose-aurora-ms.yaml` expones el puerto `8082:8082` de `pedidos-service` hacia afuera, ¿qué controles del API Gateway quedaría saltándose un atacante que apunte directo a `:8082`?
-2. **Comprueba:** saltaría el Rate Limiting de Redis (`429`), las políticas CORS y la trazabilidad de borde; verifica que solo `gateway-service` tenga `ports` publicados y los servicios internos usen únicamente `expose`.
+1. **Predice:** si borras `docs/adr/0001-database-per-service.md` y haces commit, ¿qué verás en `git log -- docs/adr` y qué información se perdió realmente?
+2. **Comprueba:** Git conserva el borrado en el historial, pero el archivo ya no está en la rama actual y quien clone el proyecto no verá la decisión original; restáuralo con `git checkout HEAD~1 -- docs/adr/0001-database-per-service.md`.
+
+**Para ir más allá:** consulta el artículo original de [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).

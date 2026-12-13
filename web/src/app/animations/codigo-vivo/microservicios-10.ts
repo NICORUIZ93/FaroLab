@@ -1,33 +1,35 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
 export const MS10_OUTBOX: LiveCodeConfig = {
-  title: 'Transactional Outbox: eliminar escrituras duales entre PostgreSQL y Kafka',
+  title: 'Transactional Outbox en reparto-ms: eliminar escrituras duales',
   steps: [
     {
       caption: 'Error típico: guardar en PostgreSQL y publicar directo en Kafka (dual write) deja pedidos sin evento si Kafka falla.',
       files: [{
         name: 'PedidoServiceMalo.java',
-        code: '// MAL: si Kafka cae tras el commit, pagos-service nunca se entera\n@Transactional\npublic Pedido crear(CrearPedidoCmd cmd) {\n    Pedido p = pedidoRepo.save(Pedido.nuevo(cmd));\n    kafkaTemplate.send("pedidos.creados", p.getId().toString(), p);\n    return p;\n}',
+        code: '// MAL: si Kafka cae tras el commit, pagos-service nunca recibe el evento\n@Transactional\npublic PedidoEntidad crear(String cliente, int valorCentavos) {\n    PedidoEntidad p = pedidoRepo.save(new PedidoEntidad(cliente, valorCentavos));\n    kafkaTemplate.send("Pedido.events", p.getId().toString(), p);\n    return p;\n}',
       }],
       active: 'PedidoServiceMalo.java',
       output: {
         cmd: 'Fallo parcial en producción',
         lines: [
-          'PostgreSQL: pedido 501 COMMITTED',
+          'PostgreSQL: pedido 1 COMMITTED',
           '✘ KafkaException: Broker not available -> evento perdido para siempre',
         ],
       },
     },
     {
-      caption: 'Solución: insertar pedido + fila en outbox_events dentro de la MISMA transacción local (sin 2PC/XA).',
+      caption: 'Solución: insertar PedidoEntidad + OutboxEvent dentro de la MISMA transacción local (@Transactional) sin 2PC/XA.',
       files: [{
         name: 'CrearPedidoOutboxService.java',
-        code: '@Transactional\npublic Pedido crear(CrearPedidoCmd cmd) {\n    Pedido p = pedidoRepo.save(Pedido.nuevo(cmd));\n    outboxRepo.save(OutboxEvent.de(\n        "Pedido", p.getId().toString(), "PedidoCreado", toJson(p)));\n    return p; // commit atómico: o se guardan ambos o ninguno\n}',
+        code: '@Transactional\npublic PedidoEntidad crearConOutbox(String cliente, int valorCentavos) {\n    PedidoEntidad guardado = pedidoRepo.save(new PedidoEntidad(cliente, valorCentavos));\n    String json = "{\\"pedidoId\\":" + guardado.getId() + ",\\"cliente\\":\\"" + cliente + "\\",\\"valorCentavos\\":" + valorCentavos + "}";\n    outboxRepo.save(OutboxEvent.de("Pedido", guardado.getId().toString(), "PedidoCreado", json));\n    return guardado;\n}',
       }],
       active: 'CrearPedidoOutboxService.java',
       output: {
-        cmd: 'SELECT id, aggregate_type, event_type FROM outbox_events;',
-        lines: ['a9f1-42bc | Pedido | PedidoCreado  (atomicidad local garantizada)'],
+        cmd: 'curl -s http://localhost:8082/outbox',
+        lines: [
+          '[{"aggregateId":"1","aggregateType":"Pedido","eventType":"PedidoCreado","payload":"{\\"pedidoId\\":1,\\"cliente\\":\\"Ana Gómez\\",\\"valorCentavos\\":18000}"}]',
+        ],
       },
     },
   ],
@@ -52,10 +54,10 @@ export const MS10_DEBEZIUM_WAL: LiveCodeConfig = {
       },
     },
     {
-      caption: 'Solución: configurar Outbox Event Router en Debezium + max_slot_wal_keep_size y monitoreo de lag en PostgreSQL.',
+      caption: 'Solución: configurar Outbox EventRouter en Debezium + max_slot_wal_keep_size = 2GB en PostgreSQL.',
       files: [{
         name: 'debezium-outbox-connector.json',
-        code: '{\n  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",\n  "table.include.list": "public.outbox_events",\n  "transforms": "outbox",\n  "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",\n  "transforms.outbox.route.topic.replacement": "${routedByValue}.events"\n}',
+        code: '{\n  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",\n  "database.dbname": "reparto_pedidos",\n  "table.include.list": "public.outbox_events",\n  "transforms": "outbox",\n  "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",\n  "transforms.outbox.route.topic.replacement": "${routedByValue}.events"\n}',
       }],
       active: 'debezium-outbox-connector.json',
       output: {
@@ -70,35 +72,35 @@ export const MS10_DEBEZIUM_WAL: LiveCodeConfig = {
 };
 
 export const MS10_IDEMPOTENCIA: LiveCodeConfig = {
-  title: 'Idempotencia real en pagos-service: entrega at-least-once sin cobros dobles',
+  title: 'Idempotencia real en pagos-service (reparto-ms): cero cobros dobles',
   steps: [
     {
-      caption: 'Error típico: asumir que Kafka entrega cada evento una sola vez provoca cobros duplicados ante un rebalanceo.',
+      caption: 'Error típico: asumir que Kafka entrega cada evento una sola vez provoca cobros duplicados tras un rebalanceo.',
       files: [{
         name: 'PagoConsumerMalo.java',
-        code: '// MAL: si el consumer cae antes del commit de offset, cobra dos veces\n@KafkaListener(topics = "Pedido.events")\npublic void alCrearPedido(PedidoCreadoEvent ev) {\n    pasarela.cobrar(ev.pedidoId(), ev.monto());\n}',
+        code: '// MAL: si el consumer cae antes del commit de offset, cobra dos veces\n@KafkaListener(topics = "Pedido.events")\npublic void alCrearPedido(PedidoCreadoEvent ev) {\n    pasarela.cobrar(ev.pedidoId(), ev.valorCentavos());\n}',
       }],
       active: 'PagoConsumerMalo.java',
       output: {
-        cmd: 'Reentrega de Kafka tras rebalanceo',
+        cmd: 'Reentrega del mismo eventId=evt-9001',
         lines: [
-          'Cobro #1: pedido 501 -> $48.500 OK',
-          '✘ Cobro #2: pedido 501 -> $48.500 DUPLICADO',
+          'Cobro #1: pedido 1 -> 18000 centavos OK',
+          '✘ Cobro #2: pedido 1 -> 18000 centavos DUPLICADO',
         ],
       },
     },
     {
-      caption: 'Solución: registrar event_id con PRIMARY KEY en eventos_procesados dentro de la misma transacción del pago.',
+      caption: 'Solución en caliente: registrar eventId con PRIMARY KEY y descartar cualquier reentrega sin incrementar totalCobros.',
       files: [{
-        name: 'PagoIdempotenteConsumer.java',
-        code: '@Transactional\n@KafkaListener(topics = "Pedido.events")\npublic void alCrearPedido(PedidoCreadoEvent ev) {\n    int insertado = eventosProcesados.insertarSiNoExiste(ev.eventId());\n    if (insertado == 0) return; // duplicado ignorado de forma segura\n    pagoRepo.save(Pago.iniciar(ev.pedidoId(), ev.monto()));\n}',
+        name: 'PagoIdempotenteService.java',
+        code: 'public Map<String, Object> procesarCobroIdempotente(String eventId, long pedidoId, int valorCentavos) {\n    boolean nuevo = eventosProcesados.add(eventId); // en SQL: INSERT ... ON CONFLICT DO NOTHING\n    if (!nuevo) {\n        return Map.of("eventId", eventId, "procesado", false, "motivo", "DUPLICADO_IGNORADO", "totalCobros", totalCobros.get());\n    }\n    return Map.of("eventId", eventId, "procesado", true, "pedidoId", pedidoId, "totalCobros", totalCobros.incrementAndGet());\n}',
       }],
-      active: 'PagoIdempotenteConsumer.java',
+      active: 'PagoIdempotenteService.java',
       output: {
-        cmd: 'Reentrega del mismo eventId=a9f1-42bc',
+        cmd: 'curl POST /pagos/eventos (enviado 2 veces con eventId=evt-9001)',
         lines: [
-          'INSERT ... ON CONFLICT DO NOTHING -> 0 filas afectadas',
-          'OK: evento duplicado ignorado, 0 cobros dobles',
+          '1ra vez: {"procesado":true,"pedidoId":1,"totalCobros":1,"eventId":"evt-9001"}',
+          '2da vez: {"procesado":false,"motivo":"DUPLICADO_IGNORADO","totalCobros":1,"eventId":"evt-9001"}',
         ],
       },
     },

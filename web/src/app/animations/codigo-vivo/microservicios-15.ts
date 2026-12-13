@@ -1,32 +1,32 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
 export const MS15_ORQUESTACION: LiveCodeConfig = {
-  title: 'Capstone aurora-spring-ms: levantar toda la arquitectura con un comando',
+  title: 'Capstone reparto-ms: levantar toda la arquitectura con un comando',
   steps: [
     {
-      caption: 'Error típico: arrancar 4 microservicios sin healthchecks ni orden provoca errores de conexión al iniciar antes que Postgres o Kafka.',
+      caption: 'Error típico: arrancar los microservicios sin condition: service_healthy ni aislamiento de puertos internos.',
       files: [{
         name: 'compose-fragil.yaml',
-        code: '# MAL: sin condition: service_healthy\npedidos-service:\n  depends_on:\n    - postgres\n    - kafka',
+        code: '# MAL: expone puertos internos al exterior y no espera a PostgreSQL\npedidos-service:\n  ports: ["8082:8082"]\n  depends_on: [postgres]',
       }],
       active: 'compose-fragil.yaml',
       output: {
         cmd: 'docker compose up',
-        lines: ['✘ pedidos-service exited with code 1 (PostgreSQL aún inicializando)'],
+        lines: ['✘ Connection refused al iniciar + puerto 8082 salta el API Gateway'],
       },
     },
     {
-      caption: 'Solución: compose-aurora-ms.yaml define healthchecks y expone únicamente gateway-service (:8080) hacia fuera.',
+      caption: 'Solución: compose.yaml con healthchecks estrictos y solo gateway-service (:8080) publicado al host.',
       files: [{
-        name: 'compose-aurora-ms.yaml',
-        code: 'services:\n  gateway-service:\n    ports: ["127.0.0.1:8080:8080"]\n    depends_on:\n      catalogo-service: { condition: service_healthy }\n      pedidos-service: { condition: service_healthy }\n  catalogo-service:\n    expose: ["8081"] # solo red interna\n  pedidos-service:\n    expose: ["8082"]\n  pagos-service:\n    expose: ["8083"]',
+        name: 'compose.yaml',
+        code: 'services:\n  gateway-service:\n    ports: ["127.0.0.1:8080:8080"]\n    depends_on:\n      conductores-service: { condition: service_healthy }\n      pedidos-service: { condition: service_healthy }\n  conductores-service:\n    expose: ["8081"]\n  pedidos-service:\n    expose: ["8082"]\n  pagos-service:\n    expose: ["8083"]',
       }],
-      active: 'compose-aurora-ms.yaml',
+      active: 'compose.yaml',
       output: {
-        cmd: 'docker compose -f compose-aurora-ms.yaml ps',
+        cmd: 'docker compose ps',
         lines: [
           'gateway-service (:8080) Up (healthy)',
-          'catalogo, pedidos, pagos, postgres, redis, kafka -> Up (healthy)',
+          'conductores, pedidos, pagos, postgres, redis, kafka -> Up (healthy)',
         ],
       },
     },
@@ -34,32 +34,32 @@ export const MS15_ORQUESTACION: LiveCodeConfig = {
 };
 
 export const MS15_CAOS_CONTROLADO: LiveCodeConfig = {
-  title: 'Prueba de caos controlada: apagar catalogo-service y verificar resiliencia',
+  title: 'Prueba de caos en caliente: apagar conductores-service y verificar resiliencia',
   steps: [
     {
-      caption: 'Error típico: sin Circuit Breaker ni fallback, apagar catalogo-service bloquea todos los hilos de pedidos-service en cascada.',
+      caption: 'Error típico: sin Circuit Breaker ni fallback, apagar conductores-service bloquea pedidos-service en cascada.',
       files: [{
         name: 'Terminal',
-        code: '$ docker compose -f compose-aurora-ms.yaml stop catalogo-service\n$ curl -i http://localhost:8080/api/v1/pedidos',
+        code: '$ docker compose stop conductores-service\n$ curl -i http://localhost:8080/pedidos/101',
       }],
       active: 'Terminal',
       output: {
         cmd: 'Sin resiliencia',
-        lines: ['✘ HTTP/1.1 500 Internal Server Error tras 30s de timeout (efecto dominó)'],
+        lines: ['✘ HTTP/1.1 500 Internal Server Error tras 30s de espera'],
       },
     },
     {
-      caption: 'Solución: Resilience4j abre el circuito en milisegundos, responde fallback degradado y al volver catalogo se cierra solo.',
+      caption: 'Solución en caliente: Resilience4j abre el circuito en milisegundos, responde fallback degradado y al encender conductores se recupera solo.',
       files: [{
         name: 'Terminal',
-        code: '$ docker compose -f compose-aurora-ms.yaml stop catalogo-service\n$ curl -s http://localhost:8080/api/v1/pedidos/resumen/CAF-001\n$ docker compose -f compose-aurora-ms.yaml start catalogo-service',
+        code: '$ docker compose stop conductores-service\n$ curl -s http://localhost:8080/pedidos/101/resumen\n$ docker compose start conductores-service',
       }],
       active: 'Terminal',
       output: {
-        cmd: 'Caos controlado verificado',
+        cmd: 'Caos controlado en vivo',
         lines: [
-          'Con catalogo caído -> HTTP 200 (fallback degradado en 12ms, circuito OPEN)',
-          'Con catalogo arriba -> HALF_OPEN -> CLOSED (recuperación automática)',
+          'Con conductores-service apagado -> HTTP 200 {"conductor":"PENDIENTE_ASIGNACION","circuito":"OPEN"}',
+          'Al encender conductores-service -> HALF_OPEN -> CLOSED automáticamente',
         ],
       },
     },
@@ -67,32 +67,32 @@ export const MS15_CAOS_CONTROLADO: LiveCodeConfig = {
 };
 
 export const MS15_AUDITORIA_CIERRE: LiveCodeConfig = {
-  title: 'Auditoría final de portafolio: pruebas, ADRs, observabilidad y runbook',
+  title: 'Auditoría final de reparto-ms: pruebas, ADRs, caos en vivo y cierre limpio',
   steps: [
     {
-      caption: 'Error típico: subir un repositorio que "solo compila" sin pruebas automáticas, sin ADRs ni instrucciones de verificación.',
+      caption: 'Error típico: entregar un proyecto que "solo compila en el IDE" sin scripts de prueba en vivo ni ADRs.',
       files: [{
-        name: 'README-pobre.md',
-        code: '# Mi proyecto\nCorrer en IntelliJ y ya.',
+        name: 'README-incompleto.md',
+        code: '# Proyecto\nAbrir en el IDE y darle Run.',
       }],
-      active: 'README-pobre.md',
+      active: 'README-incompleto.md',
       output: {
-        cmd: 'Evaluación técnica en entrevista',
-        lines: ['✘ Sin pruebas, sin diagrama C4, sin evidencia de resiliencia ni seguridad'],
+        cmd: 'Revisión técnica',
+        lines: ['✘ Sin pruebas reproducibles, sin ADRs, sin evidencia de operación real'],
       },
     },
     {
-      caption: 'Solución: cerrar con suite verde, ArchUnit, ADRs en Git, script de verificación en vivo y CI automatizado.',
+      caption: 'Solución: suite automatizada + ArchUnit 1.4.1 + verificación en caliente por Gateway + desmontaje limpio.',
       files: [{
-        name: 'checklist-portafolio.sh',
-        code: './gradlew test\ndocker compose -f compose-aurora-ms.yaml up -d --build\nbash scripts/verify-aurora-ms.sh\ndocker compose -f compose-aurora-ms.yaml down -v',
+        name: 'verify-reparto-ms.sh',
+        code: './gradlew test\ndocker compose up -d --build\nbash scripts/verify-reparto-ms.sh\ndocker compose down -v',
       }],
-      active: 'checklist-portafolio.sh',
+      active: 'verify-reparto-ms.sh',
       output: {
-        cmd: 'Auditoría final superada',
+        cmd: 'bash scripts/verify-reparto-ms.sh',
         lines: [
-          '✓ Pruebas unitarias + ArchUnit + contratos en verde',
-          '✓ Flujo punta a punta + prueba de caos + trazas traceparent OK',
+          '✓ Pruebas unitarias + ArchUnit Java 25 en verde',
+          '✓ Outbox + Idempotencia + Saga + Caos en vivo verificados por :8080',
         ],
       },
     },

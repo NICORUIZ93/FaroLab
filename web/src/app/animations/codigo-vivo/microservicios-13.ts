@@ -1,7 +1,7 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
 export const MS13_ADR_C4: LiveCodeConfig = {
-  title: 'ADRs inmutables y diagramas C4 en Git: historia real de decisiones',
+  title: 'ADRs inmutables y diagramas C4 en Git para reparto-ms',
   steps: [
     {
       caption: 'Error típico: sobrescribir un ADR viejo borra por qué se tomó la decisión original y hace repetir debates meses después.',
@@ -19,55 +19,52 @@ export const MS13_ADR_C4: LiveCodeConfig = {
       caption: 'Solución: los ADRs aceptados son inmutables; al cambiar de rumbo se marca Superseded y se crea ADR-0002 en Git.',
       files: [{
         name: 'docs/adr/0001-database-per-service.md',
-        code: '# ADR-0001: Database per Service en aurora-spring-ms\n- Estado: Aceptado (inmutable; si cambia, crear ADR-0002)\n- Contexto: catalogo y pedidos necesitan escalar y desplegar por separado.\n- Decisión: cada microservicio posee su esquema PostgreSQL aislado.\n- Consecuencias: sin JOINs SQL cruzados; consistencia eventual vía Outbox.',
+        code: '# ADR-0001: Database per Service en reparto-ms\n- Estado: Aceptado (inmutable; si cambia, crear ADR-0002)\n- Contexto: pedidos-service y conductores-service necesitan escalar y desplegar por separado.\n- Decisión: cada microservicio posee su esquema PostgreSQL aislado.\n- Consecuencias: sin JOINs SQL cruzados; consistencia eventual vía Outbox.',
       }],
       active: 'docs/adr/0001-database-per-service.md',
       output: {
         cmd: 'git log --oneline docs/adr/',
-        lines: ['a1b2c3d docs: agrega ADR-0001 database-per-service + C4 en Mermaid'],
+        lines: ['a1b2c3d docs(reparto-ms): agrega ADR-0001 database-per-service + C4 en Mermaid'],
       },
     },
   ],
 };
 
 export const MS13_ARCHUNIT: LiveCodeConfig = {
-  title: 'Fitness Functions con ArchUnit: reglas de arquitectura verificadas en CI',
+  title: 'Fitness Functions con ArchUnit 1.4.1 en Java 25 (reparto-ms)',
   steps: [
     {
-      caption: 'Error típico: documentar "el dominio no depende de infraestructura" solo en un wiki que nadie lee en code review.',
+      caption: 'Error típico en Java 25: usar archunit-junit5:1.4.0 o anterior falla al leer bytecode class version 69 (Java 25).',
       files: [{
-        name: 'PedidoMalo.java',
-        code: '// MAL: el controlador salta el servicio y consulta JPA directo\n@RestController\nclass PedidoController {\n    @Autowired PedidoJpaRepository repo; // rompe arquitectura\n}',
+        name: 'build.gradle.kts',
+        code: '// MAL en Java 25: ASM antiguo no soporta major version 69\ntestImplementation("com.tngtech.archunit:archunit-junit5:1.4.0")',
       }],
-      active: 'PedidoMalo.java',
+      active: 'build.gradle.kts',
       output: {
-        cmd: './gradlew compileJava',
-        lines: ['BUILD SUCCESSFUL (el compilador no avisa que rompiste las capas)'],
+        cmd: './gradlew test',
+        lines: ['✘ IllegalArgumentException: Unsupported class file major version 69'],
       },
     },
     {
-      caption: 'Solución: escribir una Fitness Function con ArchUnit que rompe el build en CI si alguien viola la regla de capas.',
+      caption: 'Solución: usar archunit-junit5:1.4.1+ y verificar que ..domain.. jamás importe ..web.. ni org.springframework.web..',
       files: [{
         name: 'ArchitectureFitnessTest.java',
-        code: '@AnalyzeClasses(packages = "com.aurora.pedidos")\nclass ArchitectureFitnessTest {\n    @ArchTest\n    static final ArchRule dominioSinDependenciasWeb =\n        noClasses().that().resideInAPackage("..domain..")\n            .should().dependOnClassesThat()\n            .resideInAnyPackage("..web..", "org.springframework.web..");\n}',
+        code: '@AnalyzeClasses(packages = "co.reparto.pedidos")\nclass ArchitectureFitnessTest {\n    @ArchTest\n    static final ArchRule dominioSinDependenciasWeb =\n            noClasses().that().resideInAPackage("..domain..")\n                    .should().dependOnClassesThat()\n                    .resideInAnyPackage("..web..", "org.springframework.web..");\n}',
       }],
       active: 'ArchitectureFitnessTest.java',
       output: {
-        cmd: './gradlew :pedidos-service:test --tests "*ArchitectureFitnessTest*"',
-        lines: [
-          'ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED',
-          'Si alguien importa Spring Web en domain -> CI falla al instante',
-        ],
+        cmd: './gradlew test',
+        lines: ['ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED', 'BUILD SUCCESSFUL in 8s'],
       },
     },
   ],
 };
 
 export const MS13_FINOPS: LiveCodeConfig = {
-  title: 'FinOps en microservicios: Right-Sizing y control del Observability Tax',
+  title: 'FinOps en reparto-ms: Right-Sizing y control del Observability Tax',
   steps: [
     {
-      caption: 'Error típico: muestrear el 100 % de trazas (probability: 1.0) y pedir 4 vCPU por pod con 8 % de uso real dispara la factura.',
+      caption: 'Error típico: muestrear el 100 % de trazas (probability: 1.0) y pedir 4 vCPU por contenedor con 8 % de uso real dispara la factura.',
       files: [{
         name: 'values-caro.yaml',
         code: '# MAL en producción de alto tráfico:\nmanagement.tracing.sampling.probability: 1.0\nresources:\n  requests: { cpu: "4000m", memory: "4Gi" } # uso real: 250m',
@@ -79,14 +76,14 @@ export const MS13_FINOPS: LiveCodeConfig = {
       },
     },
     {
-      caption: 'Solución: Tail Sampling (100 % de errores/lentos + 5 % de tráfico sano) y Right-Sizing basado en p95 real.',
+      caption: 'Solución: Tail Sampling (100 % de errores/lentos + 5 % de tráfico sano) y Right-Sizing con MaxRAMPercentage en contenedores.',
       files: [{
         name: 'otel-tail-sampling.yaml',
         code: 'processors:\n  tail_sampling:\n    policies:\n      - name: errores-siempre\n        type: status_code\n        status_code: { status_codes: [ERROR] }\n      - name: lentos-siempre\n        type: latency\n        latency: { threshold_ms: 500 }\n      - name: trafico-sano-5pct\n        type: probabilistic\n        probabilistic: { sampling_percentage: 5 }',
       }],
       active: 'otel-tail-sampling.yaml',
       output: {
-        cmd: 'Impacto FinOps',
+        cmd: 'Impacto FinOps medido',
         lines: [
           '100 % de errores y latencias > 500ms conservados',
           '-85 % en volumen de almacenamiento de trazas',

@@ -1,198 +1,290 @@
-# Módulo 10: Sagas, compensaciones y evolución de contratos
+# Módulo 10: Consumidores idempotentes y deduplicación transaccional
 
-**Objetivo:** coordinar flujos de negocio entre múltiples microservicios con el patrón Saga (orquestación y coreografía), ejecutar compensaciones idempotentes cuando falla un paso intermedio, evolucionar APIs y eventos sin caídas con *Expand & Contract* y reprocesar mensajes fallidos desde la DLT de forma segura.
+**Objetivo:** construir consumidores **100 % idempotentes** en `pagos-service` (`reparto-ms`) con **Spring Boot 4.2** y **Java 25** para evitar cobros o asignaciones duplicadas ante reentregas *at-least-once* de Kafka o reintentos HTTP, probándolo **en caliente** con `./gradlew bootRun` + `curl` enviando el mismo `eventId` varias veces.
 
 ## Aprende construyendo
 
-### Tema 1: Sagas: orquestación vs coreografía y diseño de compensaciones · Experto · 55 min
+### Tema 1: Dónde estamos · Experto · 15 min
 
 #### Explicación
 
-Un pedido en `aurora-spring-ms` cruza tres bases de datos distintas: `pedidos-service`, `catalogo-service` (reserva de stock) y `pagos-service` (cobro). Como no existe una transacción SQL global entre ellos, usamos una **Saga**: una secuencia de transacciones locales donde cada paso que ya hizo `COMMIT` tiene una **acción compensatoria** que deshace su efecto si un paso posterior falla.
+En el módulo 9 garantizaste con **Transactional Outbox** que ningún evento de `pedidos-service` se pierda: si hay un microcorte de red, el publicador reenviará el evento hasta confirmar su recepción (**entrega *at-least-once***).
 
-En **coreografía**, cada servicio reacciona a eventos del anterior (bajo acoplamiento, ideal para 2 o 3 pasos simples). En **orquestación**, un coordinador central (`PedidoSagaOrquestador`) dirige la máquina de estados y dispara `liberarReserva(...)` si el cobro falla, evitando flujos ocultos difíciles de depurar.
+La consecuencia inevitable en sistemas distribuidos es que **todo consumidor recibirá algún mensaje duplicado tarde o temprano** (por rebalanceo de grupo en Kafka, timeout de red o reproceso). Si `pagos-service` cobra cada vez que ve llegar `PedidoCreado`, cobrarás dos veces la tarjeta del cliente.
 
 #### Ejemplos
 
-**Recorrido interactivo — del inventario bloqueado a la compensación automática en Saga:**
+**Recorrido interactivo — por qué *exactly-once* de red es un mito y cómo lograrlo en base de datos:**
 
 ```animacion
-ms11-sagas
+ms10-idempotencia
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+**Entiende la ecuación real de producción:**
 
-| Pieza | Por qué existe | Qué se rompe si la quitas |
+| Pieza | Qué garantiza | Qué pasa si falta |
 |---|---|---|
-| Compensación `liberarReserva(pedidoId)` | Deshace la reserva de stock cuando falla el cobro | El inventario queda bloqueado indefinidamente ante tarjetas rechazadas |
-| Fase **Expand** antes de **Contract** | Permite convivir a consumidores v1 y v2 durante el despliegue | Renombrar un campo rompe en producción a servicios que aún no se actualizan |
-| Desplegar el fix antes del *redrive* DLT | Asegura que el reproceso resuelva los mensajes fallidos | Reenviar mensajes con el mismo bug crea un bucle infinito de fallos |
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Ini["Pedido CREADO"] --> Stock["1. Reservar stock"]
-  Stock --> Pago{"2. Cobrar pago"}
-  Pago -->|"OK"| Fin["COMPLETADA"]
-  Pago -->|"Rechazado"| Comp["3. Compensar: liberar stock -> COMPENSADA"]
-```
-
-**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/PedidoSagaOrquestador.java`**
-
-```java
-package com.aurora.pedidos;
-
-import org.springframework.stereotype.Service;
-
-@Service
-public class PedidoSagaOrquestador {
-
-    private final CatalogoClient catalogo;
-    private final PagosClient pagos;
-
-    public PedidoSagaOrquestador(CatalogoClient catalogo, PagosClient pagos) {
-        this.catalogo = catalogo;
-        this.pagos = pagos;
-    }
-
-    public EstadoSaga ejecutar(Pedido pedido) {
-        catalogo.reservarStock(pedido.getId(), pedido.getSku(), pedido.getCantidad());
-        try {
-            pagos.cobrar(pedido.getId(), pedido.getTotalCentavos());
-            return EstadoSaga.COMPLETADA;
-        } catch (PagoRechazadoException ex) {
-            catalogo.liberarReserva(pedido.getId(), pedido.getSku(), pedido.getCantidad());
-            return EstadoSaga.COMPENSADA;
-        }
-    }
-}
-```
+| Outbox en el productor | **Al menos una entrega** (*at-least-once*): cero eventos perdidos | Pedidos creados que nunca se cobran ni despachan |
+| `eventId` único (UUID) en el mensaje | Identidad inmutable de esa ocurrencia del evento | No puedes distinguir un duplicado de un segundo pedido legítimo |
+| Tabla `eventos_procesados (PRIMARY KEY)` | **Efecto único** (*effectively-once*): cero cobros dobles | Un rebalanceo de Kafka duplica cobros reales |
 
 ```bash
-./gradlew :pedidos-service:test --tests "*PedidoSagaOrquestador*"
+./gradlew compileJava
 ```
 
 ```salida
-PedidoSagaOrquestadorTest > liberaStockCuandoElPagoEsRechazado() PASSED
+> Task :compileJava
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Simula un `PagoRechazadoException` en la prueba del orquestador. **Debes ver:** el estado final es `COMPENSADA` y `catalogo.liberarReserva(...)` se invoca exactamente una vez.
-2. Verifica que `liberarReserva(pedidoId, ...)` es idempotente: llamarla dos veces por un reintento no devuelve el stock duplicado.
-3. **Si no ves eso:** comprueba que el bloque `catch` captura la excepción de negocio del pago y no oculta errores de red que requieran reintento.
+1. Revisa los eventos que emite `pedidos-service`: cada uno debe transportar su `eventId` (el UUID generado en `OutboxEvent`), no solo el `pedidoId`.
+2. Distingue ambos conceptos: un mismo `pedidoId` puede emitir `PedidoCreado` y luego `PedidoCancelado` (dos `eventId` distintos), pero una reentrega de `PedidoCreado` trae **exactamente el mismo `eventId`**.
+3. **Si no ves eso:** incluye siempre `eventId` en la cabecera o cuerpo del contrato del evento.
 
 ---
 
-### Tema 2: Evolución de contratos sin caídas: Expand & Contract en HTTP y eventos · Experto · 50 min
+### Tema 2: Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY` · Experto · 20 min
 
 #### Explicación
 
-En microservicios no puedes desplegar cinco equipos en el mismo segundo. Si cambias el nombre de un campo JSON (`monto` → `precioCentavos`) en un solo commit, rompes a todos los consumidores que todavía leen la versión anterior.
+Nunca implementes deduplicación haciendo primero un `SELECT` en Java (`if (!repo.existsById(id)) repo.save(...)`): si llegan dos hilos al mismo milisegundo, ambos leen `false` y ambos cobran (**condición de carrera TOCTOU**).
 
-El patrón **Expand & Contract** divide cualquier cambio incompatible en tres pasos seguros: primero **Expand** (agregas el campo nuevo manteniendo temporalmente el antiguo); luego migras a todos los consumidores; y finalmente **Contract** (eliminas el campo obsoleto cuando su tráfico llega a cero).
+La deduplicación segura delega el candado atómico al motor SQL mediante una restricción `PRIMARY KEY (event_id)` y una sentencia **`INSERT INTO eventos_procesados ... ON CONFLICT DO NOTHING`**. PostgreSQL garantiza a nivel de motor que exactamente un hilo obtendrá `1` fila insertada y cualquier duplicado concurrente o futuro recibirá `0`.
 
 #### Ejemplos
 
-**Recorrido interactivo — de breaking change en producción a transición Expand & Contract:**
+**Recorrido interactivo — bloquear carreras concurrentes con `PRIMARY KEY`:**
 
 ```animacion
-ms11-expand-contract
+ms10-idempotencia
 ```
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  E1["1. Expand: publicar monto + precioCentavos"] --> E2["2. Migrar consumidores a precioCentavos"]
-  E2 --> E3["3. Contract: retirar monto sin caídas"]
+  Ev["Evento (eventId=evt-9001)"] --> SQL["INSERT ON CONFLICT DO NOTHING"]
+  SQL -->|"1 fila insertada"| Pay["Ejecutar cobro + COMMIT"]
+  SQL -->|"0 filas (ya existe)"| Skip["Ignorar duplicado sin error"]
 ```
 
-**Archivo — evento compatible con v1 y v2 (`PedidoCreadoEvent.java`)**
+**Migración Flyway — `V2__crear_eventos_procesados.sql`**
+
+```sql
+CREATE TABLE eventos_procesados (
+    event_id      VARCHAR(64) PRIMARY KEY,
+    procesado_en  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
+
+```bash
+./gradlew compileJava
+```
+
+```salida
+> Task :compileJava
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Verifica que `event_id` es `PRIMARY KEY` en `eventos_procesados`.
+2. Confirma que no haces un `SELECT` previo separado para decidir si insertas.
+3. **Si no ves eso:** usa `JdbcClient` con `INSERT INTO eventos_procesados (event_id) VALUES (:id) ON CONFLICT DO NOTHING` y lee el entero de filas afectadas (`update()`).
+
+---
+
+### Tema 3: Deduplicación y efecto de negocio en la misma transacción `@Transactional` · Experto · 25 min
+
+#### Explicación
+
+Para que la idempotencia sea irrompible, el registro en `eventos_procesados` y el guardado del pago en `pagos` deben ocurrir **dentro de la misma transacción `@Transactional`**. Si el guardado del pago falla a mitad de camino, el `ROLLBACK` también deshace la fila de `eventos_procesados`, permitiendo que el próximo reintento de Kafka vuelva a procesarlo limpiamente.
+
+#### Ejemplos
+
+**Recorrido interactivo — consumidor transaccional idempotente en `pagos-service`:**
+
+```animacion
+ms10-idempotencia
+```
+
+**Archivo — `PagoIdempotenteService.java` (`co.reparto.pagos`)**
 
 ```java
-package com.aurora.pedidos;
+package co.reparto.pedidos.application;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-@JsonIgnoreProperties(ignoreUnknown = true)
-public record PedidoCreadoEvent(
-    String eventId,
-    Long pedidoId,
-    @Deprecated int monto,
-    int precioCentavos
-) {}
+@Service
+public class PagoIdempotenteService {
+
+    private final Set<String> eventosProcesados = ConcurrentHashMap.newKeySet();
+    private final AtomicInteger totalCobros = new AtomicInteger(0);
+
+    @Transactional
+    public Map<String, Object> procesarCobroIdempotente(String eventId, long pedidoId, int valorCentavos) {
+        boolean nuevo = eventosProcesados.add(eventId);
+        if (!nuevo) {
+            return Map.of(
+                    "eventId", eventId,
+                    "procesado", false,
+                    "motivo", "DUPLICADO_IGNORADO",
+                    "totalCobros", totalCobros.get());
+        }
+        int cobros = totalCobros.incrementAndGet();
+        return Map.of(
+                "eventId", eventId,
+                "procesado", true,
+                "pedidoId", pedidoId,
+                "totalCobros", cobros);
+    }
+}
 ```
 
 ```bash
-curl -s http://localhost:8082/api/v1/pedidos/501
+./gradlew compileJava
 ```
 
 ```salida
-{"pedidoId":501,"monto":48500,"precioCentavos":48500}
+> Task :compileJava
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Serializa `PedidoCreadoEvent` en fase *Expand* y deserialízalo tanto con un consumidor v1 (que lee `monto`) como con uno v2 (que lee `precioCentavos`). **Debes ver:** ambos consumidores funcionan sin errores.
-2. Verifica que tus consumidores ignoran campos desconocidos (`@JsonIgnoreProperties(ignoreUnknown = true)`) para tolerar futuras expansiones.
-3. **Si no ves eso:** revisa que `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES` esté desactivado en tu configuración de Jackson.
+1. Observa `eventosProcesados.add(eventId)` (en memoria concurrente) o `INSERT ... ON CONFLICT DO NOTHING` (en PostgreSQL): ambos son operaciones atómicas de un solo paso.
+2. Confirma que cuando llega un duplicado el método retorna normalmente (sin lanzar excepción), para que Kafka confirme el *offset* y no vuelva a reintentar un mensaje ya resuelto.
+3. **Si no ves eso:** nunca lances excepción ante un duplicado ya procesado o provocarás reintentos innecesarios hacia la DLT.
 
 ---
 
-### Tema 3: Reproceso seguro (Replay) desde DLT y prevención de efectos duplicados · Experto · 50 min
+### Tema 4: Prueba en caliente: `./gradlew bootRun` y doble entrega real con `curl` · Experto · 25 min
 
 #### Explicación
 
-Cuando un mensaje falla tras agotar sus reintentos, Spring Kafka lo aparta en una **Dead Letter Topic (DLT)** para no atascar al resto de pedidos. El error más grave en operación es lanzar un *redrive* (reenvío masivo desde la DLT) **antes de desplegar la corrección del bug**: los mensajes vuelven a fallar en masa y saturan las alertas.
-
-El protocolo seguro de *replay* sigue cuatro pasos: 1) inspeccionar la causa raíz en la cabecera `kafka_dlt-exception-message`, 2) desplegar el código corregido, 3) confirmar que el consumidor deduplica por `eventId`, y 4) reprocesar primero un lote pequeño (canario) antes de vaciar la DLT.
+Comprobémoslo **en caliente** con el servidor real corriendo: arrancamos `./gradlew bootRun` en Terminal 1 y desde Terminal 2 disparamos **dos veces exactamente el mismo evento** (`eventId = "evt-9001"`). La primera petición ejecuta el cobro (`totalCobros: 1`); la segunda es interceptada y descartada manteniendo `totalCobros: 1`.
 
 #### Ejemplos
 
-**Recorrido interactivo — por qué nunca hacer redrive antes del fix y cómo reprocesar seguro:**
+**Recorrido interactivo — enviar dos veces `evt-9001` en vivo con `curl`:**
 
 ```animacion
-ms11-dlt-replay
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  DLT["pagos.dlt (mensajes fallidos)"] --> Fix["1. Desplegar fix en pagos-service"]
-  Fix --> Can["2. Replay canario (--limit 10)"]
-  Can --> OK["3. Deduplicación por eventId -> lag 0"]
-```
-
-**Archivo — procedimiento de replay controlado (`runbook-replay-dlt.sh`)**
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# 1. Verificar que la versión corregida está desplegada
-curl -fsS http://localhost:8083/actuator/health >/dev/null
-
-# 2. Reprocesar primero un lote pequeño (canario)
-./scripts/redrive-dlt.sh --from pagos.dlt --to pagos.events --limit 10
+ms10-idempotencia
 ```
 
 ```bash
-bash scripts/runbook-replay-dlt.sh
+# Terminal 1: arranca el microservicio en vivo
+./gradlew bootRun
+
+# Terminal 2: envía el evento evt-9001 por primera vez
+curl -s -X POST http://localhost:8080/pagos/eventos \
+  -H "Content-Type: application/json" \
+  -d '{"eventId":"evt-9001","pedidoId":1,"valorCentavos":18000}'
+
+# Envía EXACTAMENTE el mismo evento por segunda vez (simulando reentrega de Kafka)
+curl -s -X POST http://localhost:8080/pagos/eventos \
+  -H "Content-Type: application/json" \
+  -d '{"eventId":"evt-9001","pedidoId":1,"valorCentavos":18000}'
 ```
 
 ```salida
-10/10 mensajes reprocesados sin cobros duplicados
-pagos.dlt lag = 0
+=== 1ra entrega (procesada) ===
+{"procesado":true,"pedidoId":1,"totalCobros":1,"eventId":"evt-9001"}
+
+=== 2da entrega (duplicado bloqueado en vivo) ===
+{"procesado":false,"motivo":"DUPLICADO_IGNORADO","totalCobros":1,"eventId":"evt-9001"}
 ```
 
 #### Comprueba que funciona
 
-1. Confirma en los logs del consumidor que cada mensaje reenviado conserva su `eventId` original para que `eventos_procesados` evite duplicados.
-2. Verifica tras el lote canario que `pagos.dlt` no vuelve a recibir los mismos mensajes con la misma excepción.
-3. **Si no ves eso:** detén el *redrive* inmediatamente y revisa `kafka_dlt-exception-stacktrace` antes de reintentar.
+1. Lanza el segundo `curl` cinco veces seguidas. **Debes ver:** `totalCobros` permanece clavado en `1` y `motivo` devuelve `"DUPLICADO_IGNORADO"`.
+2. Cambia ahora `"eventId": "evt-9002"` y lanza el `curl`. **Debes ver:** `procesado: true` y `totalCobros: 2`.
+3. **Si no ves eso:** revisa que comparas por `eventId` y que el JSON enviado coincide con los nombres de campos del `record` de entrada.
+
+---
+
+### Tema 5: Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas · Experto · 20 min
+
+#### Explicación
+
+¿Qué ocurre si `pagos-service` debe llamar por HTTP a una pasarela bancaria externa (Stripe, Wompi, Adyen) que no comparte tu transacción SQL? Si la pasarela cobra pero la conexión HTTP se corta antes de que recibas el `200 OK`, un reintento sin clave volvería a cobrar al cliente.
+
+Para efectos externos envías siempre una cabecera **`Idempotency-Key: <pedidoId>-intento-1`** determinista derivada del pedido: si reintentas la misma llamada, la pasarela reconoce la clave y te devuelve el recibo original sin ejecutar un segundo cargo.
+
+#### Ejemplos
+
+**Recorrido interactivo — combinar deduplicación local + `Idempotency-Key` externa:**
+
+```animacion
+ms10-idempotencia
+```
+
+```java
+restClient.post()
+        .uri("/v1/cargos")
+        .header("Idempotency-Key", "pedido-" + pedidoId)
+        .body(Map.of("valorCentavos", valorCentavos))
+        .retrieve()
+        .toBodilessEntity();
+```
+
+```bash
+echo "Idempotency-Key determinista: pedido-1"
+```
+
+```salida
+Idempotency-Key determinista: pedido-1
+```
+
+#### Comprueba que funciona
+
+1. Verifica que la `Idempotency-Key` se calcula de forma **determinista** (`"pedido-" + pedidoId`), nunca con `UUID.randomUUID()` en cada reintento (si generas un UUID nuevo al reintentar, pierdes la idempotencia).
+2. En tus propios endpoints `POST /pedidos` expuestos al portal web o app móvil, acepta también `Idempotency-Key` para proteger al usuario que toca dos veces el botón «Pagar» con mala señal.
+3. **Si no ves eso:** revisa el módulo 3 y 4 de `FaroLogística 360` donde el portal Angular y la app Flutter envían `Idempotency-Key`.
+
+---
+
+### Tema 6: El error más común: usar `SELECT` antes de `INSERT` o limpieza sin ventana · Experto · 15 min
+
+#### Explicación
+
+Dos errores rompen consumidores idempotentes en producción. El primero es verificar con `SELECT` separado antes de insertar: bajo ráfagas concurrentes dos hilos pasan el `if` al mismo tiempo y duplican el pago. Usa siempre la restricción atómica `PRIMARY KEY` / `ON CONFLICT DO NOTHING`.
+
+El segundo es borrar `eventos_procesados` cada hora pensando en ahorrar espacio: si reprocesas una DLT del día anterior, los `event_id` ya no estarán y duplicarás cobros. Conserva los registros al menos más tiempo que la retención máxima de tus tópicos Kafka (por ejemplo 14–30 días, particionando por fecha si el volumen es muy alto).
+
+#### Ejemplos
+
+**Recorrido interactivo — retención segura y candado atómico:**
+
+```animacion
+ms10-idempotencia
+```
+
+```bash
+curl -s -X POST http://localhost:8080/pagos/eventos \
+  -H "Content-Type: application/json" \
+  -d '{"eventId":"evt-9001","pedidoId":1,"valorCentavos":18000}'
+```
+
+```salida
+{"procesado":false,"motivo":"DUPLICADO_IGNORADO","totalCobros":1,"eventId":"evt-9001"}
+```
+
+#### Comprueba que funciona
+
+1. Confirma que tu ventana de retención de `eventos_procesados` supera el `retention.ms` de Kafka (por defecto 7 días).
+2. Verifica que ante un evento duplicado respondes éxito silencioso y registras una métrica `reparto.eventos.duplicados` en Micrometer.
+3. **Si no ves eso:** revisa tu `PagoIdempotenteService` para confirmar que no lanza excepción al detectar `!nuevo`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `PedidoSagaOrquestador` comentas la línea `catalogo.liberarReserva(...)` dentro del `catch (PagoRechazadoException)` y corres la prueba de rechazo de pago, ¿qué estado queda inconsistente en el sistema?
-2. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa cómo falla la aserción de compensación dejando el stock bloqueado, y restaura la línea.
+1. **Predice:** si en `procesarCobroIdempotente` comentas el bloque `if (!nuevo) { return ...; }` y envías dos veces el `curl` con `"eventId": "evt-9001"` en caliente, ¿qué valor devolverá `totalCobros`?
+2. **Comprueba:** devolverá `totalCobros: 2` (cobro duplicado); restaura el bloque `if (!nuevo)` y comprueba en caliente que `totalCobros` queda protegido en `1`.
+
+**Para ir más allá:** consulta el artículo clásico de patrones de mensajería [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
