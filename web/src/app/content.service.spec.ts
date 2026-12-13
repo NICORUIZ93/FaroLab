@@ -22,6 +22,8 @@ describe('ContentService', () => {
       '```',
       '',
       '![Figura](content/figures/java/ejemplo.svg)',
+      '',
+      '![Captura local](./figures/captura.png)',
     ].join('\n');
 
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -36,6 +38,7 @@ describe('ContentService', () => {
     expect(html).toContain('<pre class="mermaid">');
     expect(html).toContain('class="anatomy-figure anatomy-figure--jvm-memoria"');
     expect(html).toContain('src="/content/figures/java/ejemplo.svg"');
+    expect(html).toContain('src="/content/java/figures/captura.png"');
     expect(html).toContain('class="math math-inline"');
     expect(fetchSpy).toHaveBeenCalledTimes(1);
 

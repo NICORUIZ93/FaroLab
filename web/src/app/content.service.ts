@@ -13,6 +13,7 @@ const MERMAID_BLOCK = /<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/
 // Desde rutas como /curso/java/0 el navegador las resolvería mal, así que se
 // normalizan a rutas absolutas servidas desde /public.
 const CONTENT_FIGURE_ATTR = /(<(?:img|source|a)\b[^>]*(?:src|href)=["'])content\/figures\//g;
+const LOCAL_FIGURE_ATTR = /(<(?:img|source|a)\b[^>]*(?:src|href)=["'])\.\/figures\//g;
 
 // ```anatomy\nnombre-de-figura\n``` referencia una figura isométrica interactiva
 // (skill "Anatomy") servida como HTML standalone en content/figures/<nombre>/.
@@ -116,6 +117,7 @@ export class ContentService {
         return `<div class="anatomy-figure ${ANATOMY_SLUG_CLASS_PREFIX}${slug}"></div>`;
       })
       .replace(CONTENT_FIGURE_ATTR, '$1/content/figures/')
+      .replace(LOCAL_FIGURE_ATTR, `$1/content/${trackId}/figures/`)
       .replace(LIBRO_LINK, (match, id: string, page?: string) => {
         const url = urlLibro(id, page ? Number(page) : undefined);
         return url ? `<a class="libro-link" href="${url}">` : match;
