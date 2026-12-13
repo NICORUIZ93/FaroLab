@@ -6,7 +6,16 @@
 
 #### Explicación
 
-En **FaroLogística 360** conviven dos perfiles con permisos incompatibles entre sí. **Operaciones** (`ana`) crea pedidos nuevos, consulta únicamente los propios y asigna un conductor disponible. El **conductor** (`bruno`) consulta solo su ruta asignada, registra cambios de estado en ruta y sube evidencias fotográficas.
+Imagina una empresa real de domicilios con una central de despacho y mensajeros en moto. Si cualquiera pudiera entrar al sistema y cambiar pedidos ajenos, sería un caos. Este proyecto construye ese sistema completo desde cero, paso a paso, incluso si nunca has armado una aplicación entera.
+
+Antes de tocar una sola línea de código, ubica las cuatro piezas básicas que vas a construir a lo largo del curso:
+
+- **Backend (Java + Spring Boot):** el cerebro del sistema que corre en un servidor, guarda datos y decide quién tiene permiso para hacer qué.
+- **Base de datos (PostgreSQL):** el archivador permanente donde se guardan pedidos, cambios de estado y evidencias.
+- **Frontend web (Angular) y app móvil (Flutter):** las pantallas visuales que usan las personas desde el navegador o el celular.
+- **Identidad (Keycloak) y nube local (Floci):** el guardia que verifica usuarios y el simulador gratuito de almacenamiento de fotos y colas.
+
+En **FaroLogística 360** conviven dos perfiles con permisos opuestos. **Operaciones** (`ana`) crea pedidos nuevos, consulta únicamente los propios y asigna un conductor disponible. El **conductor** (`bruno`) consulta solo su ruta asignada, registra cambios de estado en ruta y sube evidencias fotográficas.
 
 Nunca dependas de ocultar botones en Angular o Flutter para proteger acciones. En una arquitectura segura, **cada petición HTTP se autoriza en el servidor** verificando firma JWT, scopes y pertenencia del recurso.
 
@@ -29,6 +38,8 @@ flowchart LR
 ```
 
 **Paso 1 — Crear desde cero la carpeta raíz y subcarpetas del proyecto**
+
+Si es tu primera vez usando la **terminal** (Consola en Windows/WSL, Terminal en macOS/Linux): una terminal es una ventana donde das órdenes escritas a tu computador. `mkdir` significa *make directory* (crear carpeta) y `cd` significa *change directory* (entrar a una carpeta).
 
 Empieza en un directorio vacío y crea la jerarquía completa de paquetes Java (`pedidos-service` y `conductores-service`), identidad, scripts y clientes:
 
@@ -97,9 +108,13 @@ farologistica-360/
 
 #### Explicación
 
-Un pedido recorre cinco estados posibles: `CREADO`, `ASIGNADO`, `EN_RUTA`, `ENTREGADO` e `INCIDENCIA`. Sin una máquina de estados estricta, un cliente con fallos de red o una petición manipulada podría marcar un pedido `CREADO` como `ENTREGADO` sin asignar conductor ni registrar salida.
+Piensa en un juego de mesa con casillas numeradas: no puedes saltar de la salida a la meta sin recorrer el camino. En logística ocurre igual: un pedido recorre cinco estados (`CREADO`, `ASIGNADO`, `EN_RUTA`, `ENTREGADO` e `INCIDENCIA`) siguiendo reglas estrictas.
 
-El estado inicial al crearse es `CREADO`. La asignación de conductor realiza la única transición `CREADO → ASIGNADO`. A partir de `ASIGNADO`, el método `permite(...)` autoriza solo `ASIGNADO → EN_RUTA`, `EN_RUTA → ENTREGADO | INCIDENCIA` e `INCIDENCIA → EN_RUTA`.
+Si un error de red o una persona intentara marcar `ENTREGADO` un pedido que todavía está `CREADO` (sin conductor asignado), el sistema debe bloquearlo de inmediato. Para lograrlo programamos una **máquina de estados finita** dentro de Java.
+
+- `package co.reparto.pedidos.pedido;`: indica en qué carpeta lógica vive el archivo, como la dirección postal de una clase Java.
+- `public enum`: crea una lista cerrada de opciones válidas; así es imposible escribir mal un estado por error de teclado.
+- `public boolean permite(...)`: función que responde `true` (sí se puede) o `false` (prohibido) al comparar el estado actual con el siguiente.
 
 Tanto Angular como Flutter replican estas transiciones para ofrecer únicamente botones válidos, pero el backend conserva la autoridad absoluta.
 
@@ -181,7 +196,9 @@ ENTREGADO.permite(INCIDENCIA) -> false
 
 #### Explicación
 
-Todo el proyecto corre **100 % en tu máquina** usando Docker Compose y **Floci** (`127.0.0.1:4566`) como emulador de S3 y SQS, sin cuenta ni costos en AWS. Así cualquier estudiante reproduce el flujo completo de inicio a fin con resultados idénticos.
+Muchos cursos fallan porque te piden tarjeta de crédito en la nube o asumen herramientas que nunca explican. Aquí todo corre **100 % en tu propio computador** usando **Docker** (cajas aisladas que traen cada programa ya configurado) y **Floci** (`127.0.0.1:4566`, un simulador gratuito de Amazon S3 y SQS).
+
+Si nunca has visto una dirección como `127.0.0.1:4566` o `localhost:8081`, léela así: `127.0.0.1` y `localhost` significan siempre *"este mismo computador"*, y el número después de los dos puntos (`4566`, `8081`, `4200`) es la **puerta (puerto)** donde escucha cada programa para que no choquen entre sí.
 
 También fijamos dos límites de producto claros: la aplicación móvil solicita permiso de cámara únicamente al tomar evidencia (sin seguimiento **GPS**) y el catálogo de conductores vive en un microservicio independiente por mTLS.
 

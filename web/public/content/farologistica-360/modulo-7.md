@@ -6,9 +6,11 @@
 
 #### Explicación
 
-Empaquetamos ambos microservicios con un único `Dockerfile` multi-etapa (`ARG MODULE`): compila en `eclipse-temurin:25-jdk` y ejecuta el JAR resultante en `eclipse-temurin:25-jre` bajo un usuario sin privilegios (`USER app`).
+¿Alguna vez escuchaste *"en mi computador sí funcionaba"*? **Docker** elimina ese problema empaquetando tu programa junto con la versión exacta de Java en una caja sellada (un **contenedor**) que corre idéntico en Windows, macOS, Linux o un servidor.
 
-En `docker-compose.yml` organizamos la pila en perfiles: `postgres` y `keycloak` arrancan siempre; `--profile cloud` suma `floci` y `evidence-worker`; `--profile app` suma `conductores-service` y `pedidos-service`. Cada servicio monta únicamente los archivos `.crt`/`.key` necesarios en solo lectura (nunca `ca.key`).
+Usamos un único `Dockerfile` **multi-etapa** (`ARG MODULE`): la primera etapa usa el kit de desarrollo (`eclipse-temurin:25-jdk`) para compilar el `.jar`, y la etapa final copia únicamente ese `.jar` a una imagen más liviana (`eclipse-temurin:25-jre`) ejecutada como usuario sin privilegios (`USER app`).
+
+**Docker Compose** (`docker-compose.yml`) actúa como director de orquesta para encender los 6 servicios en orden usando perfiles (`--profile cloud` y `--profile app`), montando solo los certificados necesarios en lectura (`:ro`).
 
 **Conceptos nuevos en este tema:**
 

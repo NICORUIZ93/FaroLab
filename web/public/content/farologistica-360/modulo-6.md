@@ -6,9 +6,10 @@
 
 #### Explicación
 
-Para tener confianza real en todo el sistema combinamos **pruebas rápidas sin Docker** y **pruebas de aceptación en vivo**:
-- En Java (`@ActiveProfiles("test")`), sustituimos PostgreSQL por H2 en modo PostgreSQL, Keycloak por un `JwtDecoder` de prueba (`TestJwtConfiguration`) y los bordes remotos (`ConductoresClient` y `S3Client`) por `@MockitoBean`.
-- En vivo (`verify-live.sh` y `verify-cloud-local.sh`), atacamos por HTTP y mTLS los contenedores reales de Keycloak, Postgres, Floci, `pedidos-service`, `conductores-service` y `evidence-worker`.
+Probar un sistema a mano haciendo clic cada vez que cambias una línea es lento y fácil de olvidar. Por eso construimos una red de seguridad en dos niveles: primero un **simulador rápido** (pruebas unitarias) y luego una **prueba de carretera real** (pruebas de aceptación contra Docker).
+
+- **Nivel 1 — Pruebas rápidas sin Docker (`./gradlew test`, `npm run test:farologistica`, `flutter test`):** sustituyen PostgreSQL por una base temporal en memoria (H2) y las llamadas externas por dobles (`@MockitoBean`), validando todas las reglas en pocos segundos.
+- **Nivel 2 — Pruebas en vivo (`verify-live.sh` y `verify-cloud-local.sh`):** atacan por HTTP y mTLS los contenedores reales de Keycloak, Postgres, Floci, `pedidos-service`, `conductores-service` y `evidence-worker`.
 
 **Conceptos nuevos en este tema:**
 - **`MockMvc`:** simula peticiones HTTP completas contra los controladores y filtros de Spring Security sin abrir un puerto TCP real.
@@ -656,7 +657,9 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA
 
 #### Explicación
 
-En `.github/workflows/ci.yml` unimos las cuatro validaciones del proyecto: portal Angular (`web`), backend Java 25 (`farologistica-backend`), móvil (`farologistica-mobile`) y aceptación en vivo (`farologistica-live`). Ningún job usa credenciales de producción ni publica recursos en AWS.
+**CI (Integración Continua)** es un inspector automático en GitHub Actions que, cada vez que haces `git push` o abres un Pull Request, enciende una máquina limpia en la nube, descarga tu código y ejecuta todas las pruebas sin depender de nada instalado en tu computador.
+
+En `.github/workflows/ci.yml` unimos las cuatro validaciones del proyecto: portal Angular (`web`), backend Java 25 (`farologistica-backend`), móvil (`farologistica-mobile`) y aceptación en vivo (`farologistica-live`). Ningún job usa credenciales de producción ni crea recursos en AWS.
 
 `farologistica-live` depende de `farologistica-backend`, genera certificados efímeros, espera hasta 120 segundos a que Keycloak y las dos APIs estén saludables y siempre desmonta los volúmenes con `docker compose --profile app --profile cloud down -v`.
 

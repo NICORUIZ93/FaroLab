@@ -6,7 +6,9 @@
 
 #### Explicación
 
-Para ejecutar APIs S3 y SQS en local sin cuenta AWS ni riesgos de facturación, usamos **Floci (`floci/floci:2.6.0`)** en `127.0.0.1:4566`. Antes de levantar la API, ejecutamos `bootstrap-cloud-local.sh` para limpiar perfiles AWS reales del shell, fijar credenciales ficticias y crear bucket, cola principal y cola de fallos (**DLQ**) con `maxReceiveCount: "5"`.
+¿Por qué no guardamos las fotos de entrega directamente dentro de PostgreSQL? Porque las bases de datos relacionales están pensadas para texto, números y relaciones, no para gigabytes de imágenes pesadas. En sistemas reales las fotos van a una bodega de archivos (**S3**) y las tareas lentas en segundo plano pasan por una fila de tickets (**SQS**).
+
+Para aprender y probar exactamente el mismo código profesional sin abrir cuenta ni pagar en Amazon AWS, levantamos **Floci (`floci/floci:2.6.0`)** en `127.0.0.1:4566`. Antes de arrancar la API, `bootstrap-cloud-local.sh` crea automáticamente la bodega (`farologistica-evidencias`), la fila principal y la caja de fallos (**DLQ**).
 
 En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAccessEnabled(true)`, indispensable para dirigir llamadas SDK v2 hacia `http://localhost:4566` o `http://floci:4566`.
 
@@ -169,9 +171,11 @@ SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidenci
 
 #### Explicación
 
-Guardar una imagen en S3 y enviar un mensaje SQS directamente desde el controlador rompe atomicidad si S3 falla o la transacción hace rollback después de encolar. Usamos el **patrón Outbox transaccional**: `EvidenciaService` sube el binario validado a S3 y guarda en una única transacción `EvidenciaPedido` (`RECIBIDA`) + `EventoOutbox`.
+Imagina que guardas una foto en la bodega (S3), la anotas en tu cuaderno (PostgreSQL) y justo al intentar avisar por teléfono a la cola (SQS) se corta la luz: la foto quedaría olvidada para siempre. El **patrón Outbox** resuelve eso anotando el aviso pendiente (`EventoOutbox`) **en la misma hoja y al mismo tiempo** que guardas `EvidenciaPedido` en PostgreSQL.
 
-Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) toma lotes de hasta 20 eventos sin publicar, envía por SQS un JSON mínimo `{"evidenciaId": N}` —sin la imagen ni el `objectKey`— y marca `publicadoEn`.
+Antes de aceptar el archivo, `EvidenciaService` revisa los primeros bytes binarios reales (**magic bytes**: `89 50 4E 47` para PNG, `FF D8 FF` para JPEG), como abrir una caja para confirmar que realmente contiene una foto y no un script disfrazado.
+
+Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) lee lotes de 20 pendientes, publica en SQS un mensaje mínimo `{"evidenciaId": N}` —sin la foto ni el `objectKey`— y marca `publicadoEn`.
 
 **Conceptos nuevos en este tema:**
 

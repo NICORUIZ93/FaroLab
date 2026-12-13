@@ -6,9 +6,11 @@
 
 #### Explicación
 
-Ahora conectamos la capa web y la persistencia. Un error clásico de rendimiento es anotar `@Transactional` en un método de controlador que hace llamadas HTTP externas: si `conductores-service` tarda, el hilo retiene una conexión del pool JDBC de PostgreSQL sin hacer trabajo en base de datos.
+Piensa en un restaurante: el **controlador (`PedidoController`)** es el mesero que atiende peticiones HTTP en la puerta; el **servicio (`PedidoAsignacionService`)** es el cocinero que ejecuta las reglas; y el **repositorio (`PedidoRepository`)** es el encargado de la despensa (PostgreSQL). Separar estas tres capas mantiene el código ordenado y fácil de probar.
 
-Por eso `PedidoController.asignar(...)` primero valida en lectura rápida que el pedido pertenece al usuario (`buscarPropio`), luego consulta a `ConductoresClient` fuera de transacción y finalmente delega la escritura a `PedidoAsignacionService.registrarAsignacion(...)` dentro de una transacción corta.
+Un error muy común al empezar es dejar `@Transactional` encima de un método que llama por red a otro microservicio: sería como mantener cerrada la despensa entera mientras el mesero sale a la calle a preguntar un dato.
+
+Por eso `PedidoController.asignar(...)` primero verifica rápido que el pedido es tuyo (`buscarPropio`), luego consulta a `ConductoresClient` fuera de transacción y finalmente abre una transacción corta en `PedidoAsignacionService` para guardar el cambio.
 
 **Conceptos nuevos en este tema:**
 - **`@Transactional`:** abre una transacción en PostgreSQL; si ocurre una excepción, revierte automáticamente todos los cambios para no dejar datos a medias.
@@ -450,9 +452,11 @@ Gradle multi-proyecto listo:
 
 #### Explicación
 
-Para no reinventar autenticación ni almacenar contraseñas propias en PostgreSQL, configuramos **Keycloak** con el realm `reparto`. Importamos tres clientes públicos: `reparto-cli` (para pruebas de consola), `farologistica-web` (`PKCE S256` hacia `localhost:4200`) y `farologistica-mobile` (`PKCE S256` hacia `co.farolab.farologistica:/oauthredirect`).
+En lugar de programar contraseñas y pantallas de login a mano (donde es muy fácil cometer fallos de seguridad), delegamos la identidad a **Keycloak**, un servidor especializado que actúa como la oficina de pasaportes del sistema.
 
-Mediante un **Protocol Mapper** dentro del scope `basic`, Keycloak inyecta el atributo `conductor_id` en el access token JWT únicamente para usuarios conductores (`bruno` recibe `"1"`). En los dos microservicios Spring Security valida el JWT y exige `SCOPE_pedidos:read` o `SCOPE_pedidos:write`.
+Cuando `ana` o `bruno` inician sesión, Keycloak les entrega un **JWT** firmado digitalmente (un texto largo dividido en 3 partes por puntos: cabecera, datos y firma). El backend revisa esa firma con la clave pública de Keycloak sin necesidad de conocer la contraseña del usuario.
+
+En el archivo `reparto-realm.json` definimos tres clientes públicos (`reparto-cli`, `farologistica-web` y `farologistica-mobile`), los permisos `pedidos:read` y `pedidos:write`, y un **Protocol Mapper** que pega `"conductor_id": "1"` dentro del token de `bruno`.
 
 **Conceptos nuevos en este tema:**
 - **OIDC + PKCE (`S256`):** flujo estándar de inicio de sesión para apps web y móviles sin contraseña fija ni secreto de cliente en el dispositivo.
@@ -741,9 +745,11 @@ curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration 
 
 #### Explicación
 
-Para asegurar la comunicación interna entre `pedidos-service` y `conductores-service` combinamos dos defensas. Primero, **mTLS mutuo**: `conductores-service` exige un certificado cliente firmado por nuestra CA local (`client-auth: need`), rechazando cualquier conexión HTTPS anónima en el handshake TLS.
+Cuando entras a un banco en internet usas HTTPS: solo el servidor te demuestra quién es mediante un certificado digital. Entre microservicios internos vamos un paso más allá con **mTLS (TLS mutuo)**: es como una puerta blindada donde **ambos lados** deben mostrar una cédula digital firmada por el mismo notario (nuestra **CA local** `ca.crt`).
 
-Segundo, **JWT Relay**: `TokenRelayInterceptor` copia la cabecera `Authorization: Bearer ...` de la petición actual hacia la llamada interna, para que `conductores-service` también valide scopes y emisor.
+Así, si alguien en la red intenta llamar directamente a `https://localhost:8082/conductores/1` sin el certificado cliente `pedidos.crt`, el servidor corta la conexión antes siquiera de leer la petición HTTP.
+
+Además aplicamos **JWT Relay**: `TokenRelayInterceptor` reenvía el token del usuario original dentro de la llamada interna para tener doble capa de seguridad (identidad del servidor + identidad del usuario).
 
 **Conceptos nuevos en este tema:**
 - **CA local (`ca.crt` / `ca.key`):** autoridad certificadora propia del laboratorio que firma los certificados de ambos microservicios.

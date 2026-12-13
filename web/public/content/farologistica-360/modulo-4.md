@@ -6,9 +6,11 @@
 
 #### Explicación
 
-Ahora construimos la app del conductor en campo. Si empiezas desde una carpeta vacía, crea el proyecto Flutter con identificador de organización `co.farolab` y nombre `farologistica360` (`flutter create --org co.farolab farologistica360`), instala las dependencias y configura el esquema `co.farolab.farologistica:/oauthredirect`.
+En la calle el conductor no carga un portátil: necesita una aplicación móvil rápida y clara. Usamos **Flutter** (con el lenguaje **Dart**) porque con un solo código compilas para **Android** e **iOS**, construyendo pantallas mediante piezas visuales encajables llamadas **Widgets**.
 
-La arquitectura móvil separa cinco capas: `app_config.dart` (variables `--dart-define`), `pedido.dart` (modelo y máquina de estados), `auth_service.dart` (PKCE + tokens en `FlutterSecureStorage`), `pedidos_api_service.dart` (timeout de 15 s) y `session_gate.dart` + `main.dart`.
+Si nunca has programado una app móvil, ten presente esta regla de oro: **nunca guardes contraseñas ni secretos fijos dentro de una app**, porque cualquiera puede descomprimir el archivo `.apk`. Por eso usamos **PKCE** (`flutter_appauth`), que abre el navegador seguro del sistema para iniciar sesión en Keycloak y guarda el token resultante en el almacén cifrado del teléfono (`FlutterSecureStorage`).
+
+Organizamos la app en cinco bloques simples: `app_config.dart` (URLs), `pedido.dart` (datos y estados), `auth_service.dart` (sesión PKCE), `pedidos_api_service.dart` (red con timeout de 15 s) y `session_gate.dart` + `main.dart` (pantalla inicial).
 
 Observa cómo `AuthService` calcula `allowInsecureConnections: AppConfig.issuer.startsWith('http://')` para permitir HTTP en laboratorio local sin debilitar nunca HTTPS en producción.
 
@@ -717,9 +719,11 @@ flutter test test/pedido_test.dart
 
 #### Explicación
 
-`OfflineStore` garantiza que ningún dato de un conductor se mezcle con otro usuario ni quede expuesto en disco. Cada usuario guarda su caché de pedidos bajo una clave derivada de su `ownerId` (`farologistica.orders.<base64(sub)>`), y todas las lecturas/escrituras de la cola pendiente se serializan mediante `_withQueueLock`.
+Imagina que el conductor entra a un sótano sin señal y marca un pedido como `EN_RUTA` o toma la foto de entrega. Si la app dependiera siempre de internet, perdería el trabajo. En cambio, aplicamos **Offline-First**: primero anotamos la acción en una libreta local segura (`OfflineStore`) y la enviamos automáticamente en cuanto regresa la señal.
 
-Además, antes de guardar una foto pendiente, generamos una llave simétrica de **256 bits** (`AesGcm.with256bits()`) guardada en `SecureKeyValueStore`, ciframos la imagen a un archivo `.enc` y eliminamos el temporal sin cifrar (`await source.delete()`).
+Cada usuario tiene su propia caché separada por su `ownerId` (`sub` del JWT) y todas las escrituras pasan en fila ordenada (`_withQueueLock`) para evitar que dos toques rápidos sobrescriban la lista.
+
+Además, nunca dejamos fotos de clientes sueltas en la memoria del teléfono: `OfflineStore` cifra cada imagen con **AES-GCM de 256 bits** (como meter la foto en una caja fuerte sellada `.enc`) y borra inmediatamente el archivo temporal original (`await source.delete()`).
 
 **Conceptos nuevos en este tema:**
 - **AES-GCM 256:** cifrado autenticado moderno; cada archivo `.enc` guarda un *nonce* único de 12 bytes, el texto cifrado y un *MAC* de 16 bytes que detecta cualquier alteración.

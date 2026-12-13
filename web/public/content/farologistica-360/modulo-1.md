@@ -6,9 +6,16 @@
 
 #### Explicación
 
-En microservicios cada servicio es dueño exclusivo de sus datos. `pedidos-service` persiste `pedidos`, `pedido_eventos`, `pedido_evidencias` y `outbox_eventos` en PostgreSQL; `conductores-service` responde por los conductores vía HTTP mTLS sin tocar la misma base de datos.
+Piensa en una tabla de Excel llamada `pedidos` donde cada fila es un envío y cada columna guarda un dato (`cliente`, `direccion`, `valor`, `estado`). En Java usamos **JPA** para describir esa tabla con una clase normal (`Pedido.java`), y Spring se encarga de crear la tabla y guardar filas en PostgreSQL automáticamente.
 
-La entidad `Pedido` guarda `cliente_id` (el `sub` del dueño en Keycloak) para aislar cada consulta por usuario, además de `@Version` para activar bloqueo optimista en PostgreSQL si dos peticiones compiten sobre el mismo pedido.
+En microservicios cada servicio es dueño exclusivo de sus datos. `pedidos-service` guarda sus tablas en PostgreSQL; `conductores-service` responde por los conductores vía HTTP sin meterse en la base de datos ajena.
+
+**Cómo leer una clase Java si estás empezando:**
+
+- `private`: protege un dato dentro de la clase para que nadie de afuera lo cambie sin permiso.
+- `@Entity` y `@Table(name = "pedidos")`: etiquetas (anotaciones) que le dicen a Spring *"esta clase representa una tabla en PostgreSQL"*.
+- `public Pedido(...)`: el constructor, es decir, la receta obligatoria para crear un pedido nuevo.
+- `@Version`: funciona como un número de turno; si dos personas editan el mismo pedido al mismo segundo, la segunda recibe error en vez de borrar el trabajo de la primera.
 
 Ningún controlador modifica el estado directamente: siempre invoca `pedido.asignar(...)` o `pedido.cambiarEstado(...)`, protegiendo las reglas del negocio dentro del modelo.
 
@@ -227,9 +234,18 @@ Archivos creados:
 
 #### Explicación
 
-En redes móviles reales un cliente puede enviar `PATCH /pedidos/42/estado`, aplicarse el cambio en PostgreSQL y cortarse la respuesta antes de llegar al teléfono. Cuando el móvil reintenta, el backend no debe registrar el evento dos veces ni responder un falso error `409` de transición inválida.
+Imagina que pagas en una tienda con datáfono, se va el internet justo al final y vuelves a pasar la tarjeta: nadie quiere que le cobren dos veces. En programación evitar ese duplicado se llama **idempotencia**.
 
-Por eso exigimos la cabecera **`Idempotency-Key`** y la guardamos en `EventoPedido` junto con una restricción única sobre `(pedido_id, idempotency_key)`. Si el controlador encuentra la misma clave, mismo actor y mismo estado destino, retorna `200 OK` sin mutar el pedido.
+El cliente genera un código único irrepetible (la cabecera **`Idempotency-Key`**, por ejemplo `"ruta-1"`) y lo envía con su petición `PATCH /pedidos/42/estado`. El servidor guarda ese código en la tabla `pedido_eventos` con una regla única sobre `(pedido_id, idempotency_key)`: si llega repetido con el mismo usuario y estado, responde `200 OK` sin duplicar nada; si cambia el estado, responde **`409 Conflict`**.
+
+**Guía rápida de códigos HTTP que usarás en todo el proyecto:**
+
+- `200 OK` / `201 Created` / `202 Accepted`: todo salió bien (consulta, creación o tarea recibida para procesar en segundo plano).
+- `400 Bad Request`: faltó un dato obligatorio o el formato enviado es inválido.
+- `401 Unauthorized` / `403 Forbidden`: no trajiste token de sesión (`401`) o tu token no tiene permiso/scope (`403`).
+- `404 Not Found`: el pedido o conductor no existe (o pertenece a otra persona y no revelamos su existencia).
+- `409 Conflict`: regla de negocio rota (por ejemplo reasignar un pedido ya asignado o reusar una `Idempotency-Key` con otro estado).
+- `503 Service Unavailable`: otro servicio interno (`conductores-service` o Floci) está apagado o inaccesible.
 
 Si un usuario reutiliza esa clave para un estado distinto o si dos hilos chocan por la clave única o `@Version`, `PedidoExceptionHandler` traduce todo a **`409 Conflict`** con formato `ProblemDetail`.
 
@@ -412,9 +428,11 @@ conductores-service caído           -> HTTP 503 Service Unavailable
 
 #### Explicación
 
-Exponer entidades JPA directamente en un controlador acopla los clientes al esquema de PostgreSQL y puede filtrar campos internos como `clienteId` o la clave S3 `objectKey`. Por eso todo intercambio JSON usa **`record` de Java** inmutables.
+Cuando el navegador o la app móvil hablan con el servidor, intercambian mensajes de texto en formato **JSON** (pares `"clave": valor` entre llaves `{}`) usando **verbos HTTP**: `GET` para leer, `POST` para crear, `PUT` para reemplazar/asignar y `PATCH` para modificar un campo puntual como el estado.
 
-Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank`, `@Positive`, `@NotNull`). De esta forma, Angular y Flutter comparten un contrato fijo sobre siete rutas REST:
+Exponer directamente la tabla interna `Pedido` en las respuestas sería peligroso porque podría filtrar datos privados como `clienteId` o rutas internas de archivos en S3. Por eso creamos sobres cerrados llamados **DTOs** usando **`record` de Java**, que solo incluyen los campos exactos que el cliente necesita.
+
+Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank` impide textos vacíos, `@Positive` exige valor mayor a cero, `@NotNull` impide campos nulos). De esta forma, Angular y Flutter comparten un contrato fijo sobre siete rutas REST:
 
 | Operación | Ruta | Scope y regla de acceso | Código |
 |---|---|---|---|

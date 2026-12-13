@@ -6,12 +6,15 @@
 
 #### Explicación
 
-Ahora construimos el cliente web de operaciones. Si inicias un proyecto Angular desde cero, genera la aplicación con estilos SCSS (`ng new farologistica-portal --style=scss`) o como subproyecto en un workspace Angular, e instala `keycloak-js` (`npm install keycloak-js`).
+Hasta aquí tu backend funciona por consola (`curl`), pero una persona de operaciones necesita botones, formularios y tarjetas visuales en su navegador. Para construir esa interfaz usamos **Angular** con **TypeScript** (JavaScript con tipos estrictos que detectan errores antes de abrir el navegador).
 
-Dividimos el código en cinco piezas claras:
-- `portal-config.ts`: lee sobrescrituras opcionales de `globalThis.__FAROLOGISTICA_CONFIG__` y cae en los valores locales (`:8180` Keycloak, `:8081` API).
-- `auth.service.ts`: encapsula `Keycloak` con `onLoad: 'check-sso'` y `pkceMethod: 'S256'`, renovando el token si expira en menos de 30 segundos.
-- `pedidos-api.service.ts`: envía `Bearer JWT`, genera `crypto.randomUUID()` para `Idempotency-Key` y propaga errores HTTP legibles.
+Si es tu primera app en Angular, entiende estos tres bloques fundamentales que vas a crear:
+
+- **Componente (`OperationsDashboardComponent`):** une tres archivos: lógica (`.ts`), estructura visual (`.html`) y diseño (`.scss`).
+- **Servicios (`AuthService` y `PedidosApiService`):** clases reutilizables dedicadas a hablar con Keycloak y con la API REST sin mezclar red con diseño.
+- **`async` / `await` y `Promise`:** forma limpia de esperar respuestas de internet sin congelar la pantalla mientras llega el resultado.
+
+Dividimos el portal en cinco archivos claros (`portal-config.ts`, `auth.service.ts`, `pedidos-api.service.ts`, `app.ts` y `operations-dashboard.*`) usando **PKCE (`S256`)** para iniciar sesión sin secretos en el navegador.
 
 **Conceptos nuevos en este tema:**
 - **Angular `signal(...)`:** variable reactiva que actualiza automáticamente la pantalla cuando cambia su valor, sin necesidad de suscripciones manuales.
@@ -239,9 +242,11 @@ Estructura creada en src/app/:
 
 #### Explicación
 
-`OperationsDashboardComponent` coordina todo el ciclo de vida del tablero usando **señales de Angular** (`signal`). Nunca asumimos que una falla de red equivale a cero pedidos: mantenemos señales separadas para `cargando`, `guardando`, `error`, `aviso` y `pedidos`.
+Piensa en una pantalla real: a veces está cargando datos, a veces la lista está vacía porque aún no hay pedidos y a veces el servidor está apagado y devuelve error. Mostrar "No hay pedidos" cuando en realidad se cayó internet confunde al usuario.
 
-Al montar (`ngOnInit`), inicializa sesión y, si el usuario ya está autenticado, llama a `recargar()`. También valida en cliente el formulario de creación y el identificador numérico `conductorId` (`>= 1`) antes de enviar peticiones innecesarias, dejando siempre la decisión final al backend.
+En `OperationsDashboardComponent` separamos esos estados con **señales (`signal`)**: piensa en cada señal como una celda de hoja de cálculo (`cargando()`, `error()`, `aviso()`, `pedidos()`) que, al actualizarse con `.set(...)`, redibuja automáticamente solo la parte afectada de la página.
+
+Al abrir la pantalla (`ngOnInit`), el portal pregunta silenciosamente a Keycloak si ya tienes sesión y, solo si estás autenticado, llama a `recargar()`.
 
 #### Ejemplos
 
