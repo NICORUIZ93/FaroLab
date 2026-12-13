@@ -29,7 +29,26 @@ Por eso el identificador del conductor jamás se envía como parámetro editable
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Verificación real del entorno local con Java 25, Node 22, Docker Compose, Flutter y AWS CLI](./figures/00-entorno-verificado.png)
+
+**Recorrido interactivo — prepara y verifica el entorno paso a paso:**
+
+```animacion
+fl00-arranque
+```
+
+```pasos
+titulo: Cómo arranca FaroLogística 360 en 4 pasos claros
+paso: Verifica tus 5 herramientas locales (Java 25, Node 22, Docker Compose, Flutter y AWS CLI) antes de crear carpetas.
+paso: Crea el proyecto multi-módulo Gradle con conductores-service y pedidos-service en settings.gradle.
+paso: Reserva un puerto local único por componente (:4300 Angular, :8081 Pedidos, :8082 Conductores mTLS, :8180 Keycloak y :4566 Floci).
+paso: Mantén el 100 % del laboratorio en Docker local con costo $0; AWS queda solo como guía opcional al final.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Ops[Operaciones: ana] -->|POST /pedidos y PUT conductor| API[Pedidos API :8081]
     Driver[Conductor: bruno] -->|GET /pedidos/asignados| API
@@ -125,6 +144,7 @@ Tanto Angular como Flutter replican estas transiciones para ofrecer únicamente 
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 stateDiagram-v2
     [*] --> CREADO
     CREADO --> ASIGNADO: asignar conductor
@@ -207,6 +227,7 @@ Al finalizar cada módulo verás el porcentaje acumulado del sistema, los archiv
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     M0[0-10%: Base + Estados] --> M1[10-25%: Dominio + DTOs]
     M1 --> M2[25-45%: APIs + Keycloak + mTLS]
@@ -252,8 +273,6 @@ Python 3.x
 ```
 
 **Evidencia real de entorno validado (referencia para comparar tu terminal):**
-
-![Verificación real del entorno local con Java 25, Node 22, Docker Compose, Flutter y AWS CLI](./figures/00-entorno-verificado.png)
 
 ```salida
 docker compose version -> Docker Compose version v5.8.1 (Docker Engine 29.10.1)

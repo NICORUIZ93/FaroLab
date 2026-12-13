@@ -88,6 +88,7 @@ import { MS04_CONFIG_SERVER, MS04_DONDE_ESTAMOS, MS04_EUREKA, MS04_LOADBALANCED,
 import { MS05_BFF, MS05_DONDE_ESTAMOS, MS05_FILTROS, MS05_GATEWAY, MS05_RATE_LIMITING, MS05_RUTAS, MS05_RUTA_NO_COINCIDE } from './codigo-vivo/microservicios-05';
 import { MS06_BULKHEAD, MS06_CIRCUIT_BREAKER, MS06_DONDE_ESTAMOS, MS06_ERROR_REINTENTOS, MS06_FALLBACK, MS06_RETRY, MS06_TIMELIMITER } from './codigo-vivo/microservicios-06';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
+import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -693,4 +694,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms12-variables': { title: ANIMATION_TITLES['ms12-variables'], component: CodigoVivoComponent, inputs: { config: MS12_VARIABLES } },
   'ms12-healthcheck': { title: ANIMATION_TITLES['ms12-healthcheck'], component: CodigoVivoComponent, inputs: { config: MS12_HEALTHCHECK } },
   'ms12-error-base': { title: ANIMATION_TITLES['ms12-error-base'], component: CodigoVivoComponent, inputs: { config: MS12_ERROR_BASE } },
+  'fl00-arranque': { title: ANIMATION_TITLES['fl00-arranque'], component: CodigoVivoComponent, inputs: { config: FL00_ARRANQUE } },
+  'fl01-dominio-api': { title: ANIMATION_TITLES['fl01-dominio-api'], component: CodigoVivoComponent, inputs: { config: FL01_DOMINIO_API } },
+  'fl02-mtls-keycloak': { title: ANIMATION_TITLES['fl02-mtls-keycloak'], component: CodigoVivoComponent, inputs: { config: FL02_MTLS_KEYCLOAK } },
+  'fl03-portal-angular': { title: ANIMATION_TITLES['fl03-portal-angular'], component: CodigoVivoComponent, inputs: { config: FL03_PORTAL_ANGULAR } },
+  'fl04-flutter-offline': { title: ANIMATION_TITLES['fl04-flutter-offline'], component: CodigoVivoComponent, inputs: { config: FL04_FLUTTER_OFFLINE } },
+  'fl05-floci-outbox': { title: ANIMATION_TITLES['fl05-floci-outbox'], component: CodigoVivoComponent, inputs: { config: FL05_FLOCI_OUTBOX } },
+  'fl06-pruebas-ci': { title: ANIMATION_TITLES['fl06-pruebas-ci'], component: CodigoVivoComponent, inputs: { config: FL06_PRUEBAS_CI } },
+  'fl07-compose-runbook': { title: ANIMATION_TITLES['fl07-compose-runbook'], component: CodigoVivoComponent, inputs: { config: FL07_COMPOSE_RUNBOOK } },
 };

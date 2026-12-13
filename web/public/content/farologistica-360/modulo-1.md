@@ -26,7 +26,26 @@ Ningún controlador modifica el estado directamente: siempre invoca `pedido.asig
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Reporte HTML real de Gradle confirmando las 6 pruebas de PedidoAccessTest al 100 % en verde](./figures/01b-gradle-tests-report.png)
+
+**Recorrido interactivo — del dominio JPA al contrato HTTP protegido:**
+
+```animacion
+fl01-dominio-api
+```
+
+```pasos
+titulo: Cómo diseñamos un contrato REST seguro en 4 pasos
+paso: Modela Pedido y EventoPedido en JPA protegiendo las transiciones de estado dentro de la propia entidad.
+paso: Define DTOs record (PedidoRespuesta, CrearPedidoSolicitud) para no exponer jamás campos internos como clienteId u objectKey.
+paso: Traduce errores de dominio a respuestas estándar RFC 9457 (404, 409, 415) en PedidoExceptionHandler.
+paso: Valida todas las reglas de acceso y códigos HTTP en segundos con ./gradlew test (PedidoAccessTest).
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Portal[Portal Angular] --> Pedidos[pedidos-service]
     Movil[App Flutter] --> Pedidos
@@ -35,6 +54,9 @@ flowchart LR
 ```
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
+
+<details>
+<summary>Ver código completo para copiar — java (101 líneas) (101 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -139,6 +161,8 @@ public class Pedido {
     }
 }
 ```
+
+</details>
 
 **Línea por línea — por qué `Pedido.java` está escrito así:**
 
@@ -257,6 +281,7 @@ Si un usuario reutiliza esa clave para un estado distinto o si dos hilos chocan 
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Req[PATCH estado + Idempotency-Key] --> Check{¿Existe en pedido_eventos?}
     Check -->|No| Save[Valida transición y guarda evento]
@@ -266,6 +291,9 @@ flowchart LR
 ```
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedido.java`**
+
+<details>
+<summary>Ver código completo para copiar — java (67 líneas) (67 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -337,6 +365,8 @@ public class EventoPedido {
 }
 ```
 
+</details>
+
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedidoRepository.java`**
 
 ```java
@@ -355,6 +385,9 @@ public interface EventoPedidoRepository extends JpaRepository<EventoPedido, Long
 ```
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoExceptionHandler.java`**
+
+<details>
+<summary>Ver código completo para copiar — java (46 líneas) (46 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -405,6 +438,8 @@ public class PedidoExceptionHandler {
 }
 ```
 
+</details>
+
 **Línea por línea — qué atrapa `PedidoExceptionHandler`:**
 - `TransicionPedidoInvalidaException` → `409 Conflict`: el cliente pidió un salto de estado ilegal (por ejemplo reasignar un pedido ya asignado).
 - `DataIntegrityViolationException` / `OptimisticLockingFailureException` → `409 Conflict`: dos peticiones simultáneas chocaron en la restricción única o en `@Version`.
@@ -447,6 +482,7 @@ Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank` 
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Cliente -->|JSON o Multipart + JWT| Ctrl[PedidoController]
     Ctrl -->|"Valida entrada + Scope + Acceso"| Entidad["Pedido + EventoPedido"]
@@ -537,8 +573,6 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 ```
 
 **Evidencia real del contrato comprobado en pruebas automáticas (`PedidoAccessTest`):**
-
-![Reporte HTML real de Gradle confirmando las 6 pruebas de PedidoAccessTest al 100 % en verde](./figures/01b-gradle-tests-report.png)
 
 - `GET /pedidos` sin token → `401 Unauthorized`
 - `POST /pedidos` con solo `pedidos:read` → `403 Forbidden`

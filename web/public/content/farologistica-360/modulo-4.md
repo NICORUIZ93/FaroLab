@@ -22,7 +22,26 @@ Observa cómo `AuthService` calcula `allowInsecureConnections: AppConfig.issuer.
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Captura real de la app Flutter mostrando la ruta del conductor y la cola offline sincronizable](./figures/07-flutter-ruta-offline.png)
+
+**Recorrido interactivo — cola offline cifrada con AES-GCM y sincronización idempotente:**
+
+```animacion
+fl04-flutter-offline
+```
+
+```pasos
+titulo: Cómo funciona la app móvil del conductor sin señal
+paso: El conductor inicia sesión con PKCE mediante flutter_appauth y sus tokens se guardan en FlutterSecureStorage.
+paso: Si pierde cobertura al entregar un paquete, OfflineStore cifra la acción en disco con AES-256-GCM y su Idempotency-Key.
+paso: Al recuperar conexión, _synchronize() reenvía la cola en orden exacto y borra cada elemento solo tras recibir HTTP 2xx.
+paso: La foto de evidencia se valida y sube con permiso explícito del conductor sin bloquear la interfaz.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
     participant Main as main.dart -> SessionGate
     participant Auth as AuthService (PKCE)
@@ -100,6 +119,9 @@ class AppConfig {
 ```
 
 **Paso 2 — Archivos completos `lib/models/pedido.dart`, `lib/services/auth_service.dart`, `lib/services/pedidos_api_service.dart`, `lib/screens/session_gate.dart` y `lib/main.dart`**
+
+<details>
+<summary>Ver código completo para copiar — mobile/lib/models/pedido.dart (90 líneas)</summary>
 
 ```dart
 // mobile/lib/models/pedido.dart
@@ -193,6 +215,8 @@ class Pedido {
   );
 }
 ```
+
+</details>
 
 <details>
 <summary>Archivo completo: mobile/lib/services/auth_service.dart (PKCE + FlutterSecureStorage + lectura del claim sub)</summary>
@@ -737,6 +761,7 @@ Además, nunca dejamos fotos de clientes sueltas en la memoria del teléfono: `O
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Accion[Tap EN_RUTA / Evidencia] --> Lock[_withQueueLock]
     Lock --> Dupe{¿Ya hay transición pendiente?}
@@ -1225,6 +1250,7 @@ Límite explícito de privacidad: **no solicitamos permisos de ubicación ni env
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     EnRuta[Pedido EN_RUTA] -->|Tomar evidencia| Camera[ImagePicker cámara]
     Camera -->|Cancelado| Exit[Sin cambios en cola]

@@ -18,7 +18,26 @@ Probar un sistema a mano haciendo clic cada vez que cambias una línea es lento 
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Captura real de GitHub Actions CI mostrando los 4 jobs del proyecto en verde](./figures/06b-github-actions-ci.png)
+
+**Recorrido interactivo — de las pruebas locales al pipeline CI de 4 jobs en verde:**
+
+```animacion
+fl06-pruebas-ci
+```
+
+```pasos
+titulo: Estrategia de verificación en 4 niveles
+paso: Pruebas rápidas de backend (./gradlew test) validan seguridad, estados HTTP y Outbox en menos de 10 segundos.
+paso: Pruebas de portal Angular (npm run test:farologistica) y app móvil (flutter analyze && flutter test) blindan el cliente.
+paso: Scripts de aceptación en vivo (verify-live.sh y verify-cloud-local.sh) prueban mTLS, Keycloak, Floci S3 y Worker SQS reales.
+paso: GitHub Actions (.github/workflows/ci.yml) ejecuta los 4 jobs en cada push y desmonta contenedores al terminar.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     U1[PedidoAccessTest + ConductoresTests] --> L1[verify-live.sh: OIDC + mTLS + scopes]
     U2[app.spec.ts: Angular portal] --> L2[verify-cloud-local.sh: S3 + Outbox + Worker]
@@ -672,6 +691,7 @@ En `.github/workflows/ci.yml` unimos las cuatro validaciones del proyecto: porta
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Push[Push / PR a main] --> Web[web: Angular test + build + E2E]
     Push --> Back[farologistica-backend: JDK 25 ./gradlew test]
@@ -680,6 +700,9 @@ flowchart LR
 ```
 
 **Fragmento completo del workflow de aceptación en `.github/workflows/ci.yml`**
+
+<details>
+<summary>Ver código completo para copiar — yaml (49 líneas) (49 líneas)</summary>
 
 ```yaml
   farologistica-live:
@@ -733,6 +756,8 @@ flowchart LR
         run: docker compose --profile app --profile cloud down -v
 ```
 
+</details>
+
 ```bash
 (cd web && npm run test:farologistica && npm run build:farologistica)
 (cd projects/farologistica-360/mobile && flutter analyze && flutter test)
@@ -746,8 +771,6 @@ flowchart LR
 ```
 
 **Evidencia real de ejecución completa en GitHub Actions (los 4 jobs en verde):**
-
-![Captura real de GitHub Actions CI mostrando los 4 jobs del proyecto en verde](./figures/06b-github-actions-ci.png)
 
 | Job de CI | Qué verificó en ejecución real | Resultado |
 |---|---|---|
@@ -775,6 +798,7 @@ Nunca relajes reglas de seguridad para que pase una prueba. Verifica primero `do
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Error[Error en prueba] --> PS[docker compose ps]
     PS --> Health["Salud: /actuator/health :8081 y mTLS :8082"]

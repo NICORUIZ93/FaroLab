@@ -23,7 +23,26 @@ Dividimos el portal en cinco archivos claros (`portal-config.ts`, `auth.service.
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Captura real del portal operativo mostrando el pedido asignado y en ruta](./figures/04-portal-asignado-en-ruta.png)
+
+**Recorrido interactivo — PKCE en memoria, interceptor Bearer y asignación en vivo:**
+
+```animacion
+fl03-portal-angular
+```
+
+```pasos
+titulo: Flujo seguro del portal operativo Angular
+paso: El operador pulsa Iniciar sesión y AuthService genera un par PKCE (verifier + challenge) redirigiendo a Keycloak.
+paso: Al volver del callback, el access_token vive solo en un signal en memoria (nunca en localStorage).
+paso: authInterceptor añade Authorization: Bearer automáticamente a las llamadas hacia /api sin acoplar componentes.
+paso: Cada creación o cambio de estado envía Idempotency-Key para evitar pedidos duplicados ante doble clic o reconexión.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     App[App / OperationsDashboard] --> Auth[AuthService: keycloak-js PKCE]
     App --> API[PedidosApiService: fetch + Bearer]
@@ -68,6 +87,9 @@ export const PORTAL_CONFIG: PortalConfig = {
   apiBaseUrl: overrides?.apiBaseUrl ?? 'http://localhost:8081',
 };
 ```
+
+<details>
+<summary>Ver código completo para copiar — src/app/auth.service.ts (58 líneas)</summary>
 
 ```ts
 // src/app/auth.service.ts
@@ -129,6 +151,11 @@ export class AuthService {
   }
 }
 ```
+
+</details>
+
+<details>
+<summary>Ver código completo para copiar — src/app/pedidos-api.service.ts (77 líneas)</summary>
 
 ```ts
 // src/app/pedidos-api.service.ts
@@ -210,6 +237,8 @@ export class PedidosApiService {
 }
 ```
 
+</details>
+
 ```ts
 // src/app/app.ts (con app.html -> <app-operations-dashboard />)
 import { Component } from '@angular/core';
@@ -255,6 +284,7 @@ Al abrir la pantalla (`ngOnInit`), el portal pregunta silenciosamente a Keycloak
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 stateDiagram-v2
     [*] --> SinSesion
     SinSesion --> Cargando: login exitoso
@@ -265,6 +295,9 @@ stateDiagram-v2
 ```
 
 **Archivo completo — `src/app/operations-dashboard.ts`**
+
+<details>
+<summary>Ver código completo para copiar — ts (157 líneas) (157 líneas)</summary>
 
 ```ts
 import { CommonModule } from '@angular/common';
@@ -426,6 +459,8 @@ export class OperationsDashboardComponent implements OnInit {
 }
 ```
 
+</details>
+
 **Línea por línea — cómo responde el tablero a cada acción del usuario:**
 
 - `ngOnInit()`: intenta restaurar sesión silenciosamente (`check-sso`); solo si el usuario ya está autenticado llama a `recargar()`.
@@ -464,6 +499,7 @@ Al completar `operations-dashboard.scss` y `app.spec.ts`, ya puedes probar y com
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Teclado[Tab / Enter] --> Form[Formulario crear pedido]
     Form --> Grid[Grid responsive: 2 cols -> 1 col]
@@ -472,6 +508,9 @@ flowchart LR
 ```
 
 **Archivo completo — `src/app/operations-dashboard.html`**
+
+<details>
+<summary>Ver código completo para copiar — html (136 líneas) (136 líneas)</summary>
 
 ```html
 <main class="shell">
@@ -611,6 +650,8 @@ flowchart LR
   </footer>
 </main>
 ```
+
+</details>
 
 **Archivos completos — Estilos SCSS y pruebas unitarias `app.spec.ts`**
 

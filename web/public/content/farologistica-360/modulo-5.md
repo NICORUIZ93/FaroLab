@@ -21,7 +21,26 @@ En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAcce
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia real de verify-cloud-local.sh, PostgreSQL con estado PROCESADA y head-object en Floci S3](./figures/05b-floci-worker-procesada.png)
+
+**Recorrido interactivo — validación binaria, S3 en Floci, Outbox y Worker SQS:**
+
+```animacion
+fl05-floci-outbox
+```
+
+```pasos
+titulo: Pipeline asíncrono de evidencias con cero pérdida de mensajes
+paso: EvidenciaService inspecciona los bytes mágicos del archivo y rechaza con 415 cualquier archivo disfrazado.
+paso: Sube la imagen al bucket S3 local de Floci y guarda evidencia + fila Outbox en la misma transacción de PostgreSQL.
+paso: EventoOutboxPublisher publica en SQS los eventos pendientes sin perder ninguno aunque la cola caiga temporalmente.
+paso: WorkerEvidencia valida el objeto con s3.headObject() y actualiza el estado final a PROCESADA (o envía a DLQ tras 5 fallos).
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Bootstrap[bootstrap-cloud-local.sh] -->|Crea bucket y colas| Floci[Floci :4566]
     Floci --> Bucket[S3: farologistica-evidencias]
@@ -30,6 +49,9 @@ flowchart LR
 ```
 
 **Archivo completo — `scripts/bootstrap-cloud-local.sh`**
+
+<details>
+<summary>Ver código completo para copiar — !/usr/bin/env bash (65 líneas)</summary>
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +121,12 @@ printf 'Floci local verificado: %s\nS3 bucket: %s\nSQS queue: %s\nSQS DLQ: %s\n'
   "$endpoint" "$bucket" "$queue_url" "$dead_letter_url"
 ```
 
+</details>
+
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/config/AwsLocalConfiguration.java`**
+
+<details>
+<summary>Ver código completo para copiar — java (45 líneas) (45 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.config;
@@ -149,6 +176,8 @@ public class AwsLocalConfiguration {
 }
 ```
 
+</details>
+
 ```bash
 docker compose --profile cloud up -d floci
 bash scripts/bootstrap-cloud-local.sh
@@ -186,6 +215,7 @@ Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) lee lotes de 20 p
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
     participant App as Cliente
     participant Svc as EvidenciaService
@@ -403,6 +433,9 @@ public interface EventoOutboxRepository extends JpaRepository<EventoOutbox, Long
 
 **Archivos completos — `EvidenciaService.java` y `EventoOutboxPublisher.java`**
 
+<details>
+<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (134 líneas)</summary>
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EvidenciaService.java
 package co.reparto.pedidos.evidencia;
@@ -540,6 +573,11 @@ public class EvidenciaService {
 }
 ```
 
+</details>
+
+<details>
+<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (70 líneas)</summary>
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EventoOutboxPublisher.java
 package co.reparto.pedidos.evidencia;
@@ -613,6 +651,8 @@ public class EventoOutboxPublisher {
 }
 ```
 
+</details>
+
 ```salida
 HTTP/1.1 202 Accepted -> {"id":1,"estado":"RECIBIDA","tipoContenido":"image/png","bytes":70}
 Mensaje SQS publicado: {"evidenciaId":1}
@@ -644,6 +684,7 @@ En `ProcesadorEvidencia`, si la evidencia ya figura `PROCESADA` (entrega duplica
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     SQS[Floci SQS] -->|receiveMessage| W[WorkerEvidencia]
     W --> P[ProcesadorEvidencia]
@@ -711,6 +752,9 @@ public class ProcesadorEvidencia {
     }
 }
 ```
+
+<details>
+<summary>Ver código completo para copiar — WorkerEvidencia.java (77 líneas)</summary>
 
 ```java
 // WorkerEvidencia.java
@@ -792,6 +836,8 @@ public class WorkerEvidencia {
 }
 ```
 
+</details>
+
 ```bash
 cd projects/farologistica-360
 ./gradlew test
@@ -804,8 +850,6 @@ BUILD SUCCESSFUL
 ```
 
 **Evidencia real ejecutada en vivo (`bash scripts/verify-cloud-local.sh`):**
-
-![Evidencia real de verify-cloud-local.sh, PostgreSQL con estado PROCESADA y head-object en Floci S3](./figures/05b-floci-worker-procesada.png)
 
 ```salida
 OK: pedido local creado -> 2

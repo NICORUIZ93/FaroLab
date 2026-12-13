@@ -19,7 +19,26 @@ Por eso `PedidoController.asignar(...)` primero verifica rápido que el pedido e
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Pantalla real de inicio de sesión OAuth 2.0 + PKCE en Keycloak para el realm reparto](./figures/02-keycloak-login.png)
+
+**Recorrido interactivo — JWT con Keycloak y mTLS entre microservicios:**
+
+```animacion
+fl02-mtls-keycloak
+```
+
+```pasos
+titulo: Capas de seguridad real que protege el backend
+paso: Genera una CA local y certificados individuales para pedidos-service y conductores-service con generate-certs.sh.
+paso: Levanta Keycloak con reparto-realm.json para emitir tokens JWT con scopes granulares (pedidos:read, pedidos:write).
+paso: Exige autenticación mTLS (client-auth: need) en conductores-service para que ningún proceso externo pueda consultarlo.
+paso: Comprueba los 11 controles de seguridad y permisos ejecutando bash scripts/verify-live.sh.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
     participant Ctrl as PedidoController
     participant Cond as ConductoresClient (mTLS)
@@ -69,6 +88,9 @@ tasks.withType<Test> {
 }
 ```
 
+<details>
+<summary>Ver código completo para copiar — pedidos-service/build.gradle.kts (45 líneas)</summary>
+
 ```kotlin
 // pedidos-service/build.gradle.kts
 plugins {
@@ -117,6 +139,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 ```java
 // conductores-service/src/main/java/co/reparto/conductores/ConductoresServiceApplication.java
 package co.reparto.conductores;
@@ -150,6 +174,9 @@ public class PedidosServiceApplication {
 ```
 
 **Paso 2 — Crear `pedidos-service/src/main/resources/application.yml` y `PedidoAsignacionService.java`**
+
+<details>
+<summary>Ver código completo para copiar — pedidos-service/src/main/resources/application.yml (55 líneas)</summary>
 
 ```yaml
 # pedidos-service/src/main/resources/application.yml
@@ -209,6 +236,8 @@ spring:
             certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
 ```
 
+</details>
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoAsignacionService.java
 package co.reparto.pedidos.pedido;
@@ -245,6 +274,9 @@ public class PedidoAsignacionService {
 ```
 
 **Paso 3 — Crear `PedidoController.java` completo**
+
+<details>
+<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedi (179 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoController.java
@@ -428,6 +460,8 @@ public class PedidoController {
 }
 ```
 
+</details>
+
 **Línea por línea — cómo trabaja `PedidoController`:**
 
 - `@AuthenticationPrincipal Jwt jwt`: Spring inyecta el token ya verificado; `jwt.getSubject()` da el ID único del usuario autenticado (`ana` o `bruno`).
@@ -475,6 +509,7 @@ En el archivo `reparto-realm.json` definimos tres clientes públicos (`reparto-c
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
     participant App as Cliente (Web / Móvil / CLI)
     participant KC as Keycloak (:8180)
@@ -638,6 +673,9 @@ sequenceDiagram
 
 **Archivos completos — Seguridad Spring en ambos servicios**
 
+<details>
+<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/seguridad/P (60 líneas)</summary>
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/seguridad/PedidosSecurityConfig.java
 package co.reparto.pedidos.seguridad;
@@ -700,6 +738,8 @@ public class PedidosSecurityConfig {
     }
 }
 ```
+
+</details>
 
 ```java
 // conductores-service/src/main/java/co/reparto/conductores/seguridad/ConductoresSecurityConfig.java
@@ -772,6 +812,7 @@ Además aplicamos **JWT Relay**: `TokenRelayInterceptor` reenvía el token del u
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     P[pedidos-service] -->|SSL Bundle pedidos-mtls + Bearer JWT| C[conductores-service :8082]
     C -->|Valida cert cliente contra ca.crt| TLS[Handshake mTLS OK]

@@ -1208,6 +1208,19 @@
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 
+// Evidencias visuales y capturas de proyecto (escritorio y móvil con altura acotada)
+.lesson-markdown ::ng-deep img[src*="/content/farologistica-360/figures/"] {
+  display: block;
+  max-width: 100%;
+  max-height: 520px;
+  width: auto;
+  height: auto;
+  margin: 18px auto;
+  border: 1px solid $bd;
+  border-radius: $rr;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
 // Vista previa visual en vivo (Código + Resultado HTML/CSS/JS)
 .lesson-markdown ::ng-deep .live-preview-widget {
   margin: 20px 0;

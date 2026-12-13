@@ -21,7 +21,26 @@ Usamos un único `Dockerfile` **multi-etapa** (`ARG MODULE`): la primera etapa u
 
 #### Ejemplos
 
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia real del stack Docker Compose con los 6 servicios saludables, usuario no-root app y DLQ en cero](./figures/07b-docker-compose-stack.png)
+
+**Recorrido interactivo — Docker Compose endurecido, usuario no-root y runbook diario:**
+
+```animacion
+fl07-compose-runbook
+```
+
+```pasos
+titulo: Operación diaria segura del stack completo
+paso: Empaqueta ambos servicios en imágenes Docker multi-etapa corriendo siempre como usuario sin privilegios (USER app).
+paso: Monta cada certificado mTLS de forma individual en modo solo lectura (:ro) siguiendo el principio de mínimo privilegio.
+paso: Usa docker compose stop y up -d en tu día a día para conservar intactos PostgreSQL y el bucket S3 de Floci.
+paso: Audita la cola DLQ (ApproximateNumberOfMessages = 0) y deja AWS solo como fase opcional con presupuesto aprobado.
+```
+
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Base[Base: postgres + keycloak] --> App[Perfil app: conductores + pedidos]
     Base --> Cloud[Perfil cloud: floci + evidence-worker]
@@ -55,6 +74,9 @@ USER app
 EXPOSE 8081 8082
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 ```
+
+<details>
+<summary>Ver código completo para copiar — projects/farologistica-360/docker-compose.yml (131 líneas)</summary>
 
 ```yaml
 # projects/farologistica-360/docker-compose.yml
@@ -190,6 +212,8 @@ volumes:
   floci-data:
 ```
 
+</details>
+
 ```bash
 cd projects/farologistica-360
 ./scripts/generate-certs.sh
@@ -205,8 +229,6 @@ verify-live.sh y verify-cloud-local.sh: OK
 ```
 
 **Evidencia real de los 6 contenedores y usuario no-root (`docker compose ps` + `exec pedidos-service id`):**
-
-![Evidencia real del stack Docker Compose con los 6 servicios saludables, usuario no-root app y DLQ en cero](./figures/07b-docker-compose-stack.png)
 
 ```salida
 NAME                                      STATUS
@@ -244,6 +266,7 @@ Para apagar tu equipo sin perder pedidos creados ni objetos en Floci S3, detén 
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Stop[docker compose stop] -->|Conserva volúmenes| Vol[(postgres-data + floci-data)]
     Vol -->|up -d| Resume[Datos restaurados]
@@ -293,6 +316,7 @@ Por ello el proyecto termina en local. Cualquier paso futuro a AWS debe ejecutar
 #### Ejemplos
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
     Local[Capstone 100% funcional en local] --> Plan[Revisión de IAM, red y costos]
     Plan --> Gate{¿Aprobación humana y presupuesto?}

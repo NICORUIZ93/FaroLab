@@ -596,4 +596,12 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ms12-variables': 'Docker Compose: variables de entorno',
   'ms12-healthcheck': 'Docker Compose: healthcheck y depends_on',
   'ms12-error-base': 'Docker Compose: el servicio arranca antes que su base',
+  'fl00-arranque': 'FaroLogística 360: de cero al workspace multi-módulo',
+  'fl01-dominio-api': 'FaroLogística 360: dominio JPA, DTOs y manejo de errores',
+  'fl02-mtls-keycloak': 'FaroLogística 360: JWT con Keycloak y mTLS entre servicios',
+  'fl03-portal-angular': 'FaroLogística 360: portal Angular con PKCE e idempotencia',
+  'fl04-flutter-offline': 'FaroLogística 360: app Flutter con cola offline cifrada',
+  'fl05-floci-outbox': 'FaroLogística 360: evidencias S3, Outbox y worker SQS en Floci',
+  'fl06-pruebas-ci': 'FaroLogística 360: PedidoAccessTest y CI en GitHub Actions',
+  'fl07-compose-runbook': 'FaroLogística 360: Docker Compose, usuario no-root y DLQ',
 };
