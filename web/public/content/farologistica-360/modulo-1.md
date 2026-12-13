@@ -408,7 +408,7 @@ Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank`,
 ```mermaid
 flowchart LR
     Cliente -->|JSON o Multipart + JWT| Ctrl[PedidoController]
-    Ctrl -->|@Valid + Scope + Acceso| Entidad[Pedido + EventoPedido]
+    Ctrl -->|"Valida entrada + Scope + Acceso"| Entidad["Pedido + EventoPedido"]
     Entidad -->|PedidoRespuesta / EventoPedidoRespuesta| Cliente
 ```
 

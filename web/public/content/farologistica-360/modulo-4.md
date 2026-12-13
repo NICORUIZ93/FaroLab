@@ -1197,8 +1197,8 @@ Límite explícito de privacidad: **no solicitamos permisos de ubicación ni env
 flowchart LR
     EnRuta[Pedido EN_RUTA] -->|Tomar evidencia| Camera[ImagePicker cámara]
     Camera -->|Cancelado| Exit[Sin cambios en cola]
-    Camera -->|Foto| AES[enqueueEvidence -> .enc + delete]
-    AES --> Sync[_synchronize(): HTTP 2xx -> remove, HTTP 4xx -> continue, red -> break]
+    Camera -->|Foto| AES["enqueueEvidence: cifra .enc y borra original"]
+    AES --> Sync["synchronize: 2xx borra, 4xx continúa, red pausa"]
 ```
 
 **Archivo completo — `mobile/lib/screens/operations_screen.dart`**

@@ -750,7 +750,7 @@ Nunca relajes reglas de seguridad para que pase una prueba. Verifica primero `do
 ```mermaid
 flowchart LR
     Error[Error en prueba] --> PS[docker compose ps]
-    PS --> Health[/actuator/health :8081 y mTLS :8082]
+    PS --> Health["Salud: /actuator/health :8081 y mTLS :8082"]
     Health --> Logs[docker compose logs --tail=80]
     Logs --> Fix[Corregir causa raíz y re-ejecutar verify]
 ```
