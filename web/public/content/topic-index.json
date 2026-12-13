@@ -6216,6 +6216,34 @@
     ],
     "16": [
       {
+        "title": "WebSockets bidireccionales con STOMP en Spring Boot",
+        "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
+      },
+      {
+        "title": "Server-Sent Events (SSE) con SseEmitter",
+        "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
+      },
+      {
+        "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
+        "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+      }
+    ],
+    "17": [
+      {
+        "title": "gRPC y Protocol Buffers sobre HTTP/2",
+        "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
+      },
+      {
+        "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
+        "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
+      },
+      {
+        "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
+        "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+      }
+    ],
+    "18": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },
@@ -6244,7 +6272,7 @@
         "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
       }
     ],
-    "17": [
+    "19": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6272,34 +6300,6 @@
       {
         "title": "El error más común: un módulo usa una clase interna de otro",
         "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
-      }
-    ],
-    "18": [
-      {
-        "title": "WebSockets bidireccionales con STOMP en Spring Boot",
-        "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
-      },
-      {
-        "title": "Server-Sent Events (SSE) con SseEmitter",
-        "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
-      },
-      {
-        "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
-        "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
-      }
-    ],
-    "19": [
-      {
-        "title": "gRPC y Protocol Buffers sobre HTTP/2",
-        "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
-      },
-      {
-        "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
-        "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
-      },
-      {
-        "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
-        "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
       }
     ],
     "20": [
@@ -6558,20 +6558,6 @@
     ],
     "9": [
       {
-        "title": "Construir gateway-service (:8080) con Spring Cloud Gateway",
-        "fragment": "tema-1-construir-gateway-service-8080-con-spring-cloud-gateway"
-      },
-      {
-        "title": "Rate Limiting distribuido con Token Bucket en Redis (429 Too Many Requests)",
-        "fragment": "tema-2-rate-limiting-distribuido-con-token-bucket-en-redis-429-too-many-requests"
-      },
-      {
-        "title": "Patrón BFF (Backend for Frontend) para web y móvil sin inflar servicios internos",
-        "fragment": "tema-3-patron-bff-backend-for-frontend-para-web-y-movil-sin-inflar-servicios-internos"
-      }
-    ],
-    "10": [
-      {
         "title": "Transactional Outbox en pedidos-service: atomicidad local sin 2PC",
         "fragment": "tema-1-transactional-outbox-en-pedidos-service-atomicidad-local-sin-2pc"
       },
@@ -6584,7 +6570,7 @@
         "fragment": "tema-3-el-mito-del-exactly-once-e-idempotencia-real-en-pagos-service"
       }
     ],
-    "11": [
+    "10": [
       {
         "title": "Sagas: orquestación vs coreografía y diseño de compensaciones",
         "fragment": "tema-1-sagas-orquestacion-vs-coreografia-y-diseno-de-compensaciones"
@@ -6598,7 +6584,7 @@
         "fragment": "tema-3-reproceso-seguro-replay-desde-dlt-y-prevencion-de-efectos-duplicados"
       }
     ],
-    "12": [
+    "11": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6624,7 +6610,7 @@
         "fragment": "tema-6-el-error-mas-comun-el-servicio-arranca-antes-que-su-base-de-datos"
       }
     ],
-    "13": [
+    "12": [
       {
         "title": "Documentación viva: ADRs inmutables y diagramas C4 en Git",
         "fragment": "tema-1-documentacion-viva-adrs-inmutables-y-diagramas-c4-en-git"
@@ -6638,7 +6624,7 @@
         "fragment": "tema-3-finops-para-microservicios-right-sizing-y-observability-tax"
       }
     ],
-    "14": [
+    "13": [
       {
         "title": "Detectar el monolito distribuido, la BD compartida y los nano-servicios",
         "fragment": "tema-1-detectar-el-monolito-distribuido-la-bd-compartida-y-los-nano-servicios"
@@ -6652,7 +6638,7 @@
         "fragment": "tema-3-coexistencia-segura-de-datos-durante-una-extraccion-cdc-y-sincronizacion"
       }
     ],
-    "15": [
+    "14": [
       {
         "title": "Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka)",
         "fragment": "tema-1-orquestacion-completa-de-aurora-ms-4-microservicios-postgresql-redis-kafka"

@@ -1421,81 +1421,37 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "WebSockets bidireccionales con STOMP en Spring Boot",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "OAuth2 y OpenID Connect",
+     "title": "Server-Sent Events (SSE) con SseEmitter",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 2,
-      "fragment": "tema-2-oauth2-y-openid-connect"
+      "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Spring Authorization Server",
+     "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 3,
-      "fragment": "tema-3-spring-authorization-server"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "La API como resource server (OAuth2 Resource Server)",
-     "status": "actual",
-     "current": {
-      "module": "16",
-      "order": 4,
-      "fragment": "tema-4-la-api-como-resource-server-oauth2-resource-server"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "@PreAuthorize y seguridad por método",
-     "status": "actual",
-     "current": {
-      "module": "16",
-      "order": 5,
-      "fragment": "tema-5-preauthorize-y-seguridad-por-metodo"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Secretos fuera del código (variables de entorno)",
-     "status": "actual",
-     "current": {
-      "module": "16",
-      "order": 6,
-      "fragment": "tema-6-secretos-fuera-del-codigo-variables-de-entorno"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común: el issuer-uri no coincide",
-     "status": "actual",
-     "current": {
-      "module": "16",
-      "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
+      "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
      },
      "sources": [],
      "courseSources": []
@@ -1506,81 +1462,37 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "gRPC y Protocol Buffers sobre HTTP/2",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Spring Modulith: módulos por paquete",
+     "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 2,
-      "fragment": "tema-2-spring-modulith-modulos-por-paquete"
+      "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "ApplicationModules.verify()",
+     "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 3,
-      "fragment": "tema-3-applicationmodules-verify"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Eventos entre módulos",
-     "status": "actual",
-     "current": {
-      "module": "17",
-      "order": 4,
-      "fragment": "tema-4-eventos-entre-modulos"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Imagen Docker por capas (java -Djarmode=tools)",
-     "status": "actual",
-     "current": {
-      "module": "17",
-      "order": 5,
-      "fragment": "tema-5-imagen-docker-por-capas-java-djarmode-tools"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Arranque más rápido con CDS",
-     "status": "actual",
-     "current": {
-      "module": "17",
-      "order": 6,
-      "fragment": "tema-6-arranque-mas-rapido-con-cds"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común: un módulo usa una clase interna de otro",
-     "status": "actual",
-     "current": {
-      "module": "17",
-      "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+      "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
      },
      "sources": [],
      "courseSources": []
@@ -1605,10 +1517,180 @@
      "courseSources": []
     },
     {
-     "title": "Entregar un pedido",
+     "title": "OAuth2 y OpenID Connect",
      "status": "actual",
      "current": {
       "module": "18",
+      "order": 2,
+      "fragment": "tema-2-oauth2-y-openid-connect"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Spring Authorization Server",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 3,
+      "fragment": "tema-3-spring-authorization-server"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La API como resource server (OAuth2 Resource Server)",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-la-api-como-resource-server-oauth2-resource-server"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "@PreAuthorize y seguridad por método",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 5,
+      "fragment": "tema-5-preauthorize-y-seguridad-por-metodo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Secretos fuera del código (variables de entorno)",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 6,
+      "fragment": "tema-6-secretos-fuera-del-codigo-variables-de-entorno"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: el issuer-uri no coincide",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 7,
+      "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "kind": "current",
+   "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Spring Modulith: módulos por paquete",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 2,
+      "fragment": "tema-2-spring-modulith-modulos-por-paquete"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "ApplicationModules.verify()",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 3,
+      "fragment": "tema-3-applicationmodules-verify"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Eventos entre módulos",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-eventos-entre-modulos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Imagen Docker por capas (java -Djarmode=tools)",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 5,
+      "fragment": "tema-5-imagen-docker-por-capas-java-djarmode-tools"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Arranque más rápido con CDS",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 6,
+      "fragment": "tema-6-arranque-mas-rapido-con-cds"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: un módulo usa una clase interna de otro",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 7,
+      "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "kind": "current",
+   "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Entregar un pedido",
+     "status": "actual",
+     "current": {
+      "module": "20",
       "order": 2,
       "fragment": "tema-2-entregar-un-pedido"
      },
@@ -1619,7 +1701,7 @@
      "title": "El evento PedidoEntregado",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "20",
       "order": 3,
       "fragment": "tema-3-el-evento-pedidoentregado"
      },
@@ -1630,7 +1712,7 @@
      "title": "La prueba de punta a punta",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "20",
       "order": 4,
       "fragment": "tema-4-la-prueba-de-punta-a-punta"
      },
@@ -1641,7 +1723,7 @@
      "title": "Todo el flujo con bootRun y curl",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "20",
       "order": 5,
       "fragment": "tema-5-todo-el-flujo-con-bootrun-y-curl"
      },
@@ -1652,7 +1734,7 @@
      "title": "La imagen Docker del proyecto",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "20",
       "order": 6,
       "fragment": "tema-6-la-imagen-docker-del-proyecto"
      },
@@ -1663,7 +1745,7 @@
      "title": "El error más común: la aplicación en Docker no encuentra la base de datos",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "20",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-la-aplicacion-en-docker-no-encuentra-la-base-de-datos"
      },

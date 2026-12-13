@@ -642,34 +642,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Construir gateway-service (:8080) con Spring Cloud Gateway",
+     "title": "Transactional Outbox en pedidos-service: atomicidad local sin 2PC",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-construir-gateway-service-8080-con-spring-cloud-gateway"
+      "fragment": "tema-1-transactional-outbox-en-pedidos-service-atomicidad-local-sin-2pc"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Rate Limiting distribuido con Token Bucket en Redis (429 Too Many Requests)",
+     "title": "Debezium CDC Outbox Router y protección del disco WAL",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-rate-limiting-distribuido-con-token-bucket-en-redis-429-too-many-requests"
+      "fragment": "tema-2-debezium-cdc-outbox-router-y-proteccion-del-disco-wal"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Patrón BFF (Backend for Frontend) para web y móvil sin inflar servicios internos",
+     "title": "El mito del exactly-once e idempotencia real en pagos-service",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-patron-bff-backend-for-frontend-para-web-y-movil-sin-inflar-servicios-internos"
+      "fragment": "tema-3-el-mito-del-exactly-once-e-idempotencia-real-en-pagos-service"
      },
      "sources": [],
      "courseSources": []
@@ -683,51 +683,10 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Transactional Outbox en pedidos-service: atomicidad local sin 2PC",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 1,
-      "fragment": "tema-1-transactional-outbox-en-pedidos-service-atomicidad-local-sin-2pc"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Debezium CDC Outbox Router y protección del disco WAL",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 2,
-      "fragment": "tema-2-debezium-cdc-outbox-router-y-proteccion-del-disco-wal"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El mito del exactly-once e idempotencia real en pagos-service",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 3,
-      "fragment": "tema-3-el-mito-del-exactly-once-e-idempotencia-real-en-pagos-service"
-     },
-     "sources": [],
-     "courseSources": []
-    }
-   ]
-  },
-  {
-   "id": "11",
-   "kind": "current",
-   "title": null,
-   "topicCount": 3,
-   "topics": [
-    {
      "title": "Sagas: orquestación vs coreografía y diseño de compensaciones",
      "status": "actual",
      "current": {
-      "module": "11",
+      "module": "10",
       "order": 1,
       "fragment": "tema-1-sagas-orquestacion-vs-coreografia-y-diseno-de-compensaciones"
      },
@@ -738,7 +697,7 @@
      "title": "Evolución de contratos sin caídas: Expand & Contract en HTTP y eventos",
      "status": "actual",
      "current": {
-      "module": "11",
+      "module": "10",
       "order": 2,
       "fragment": "tema-2-evolucion-de-contratos-sin-caidas-expand-contract-en-http-y-eventos"
      },
@@ -749,7 +708,7 @@
      "title": "Reproceso seguro (Replay) desde DLT y prevención de efectos duplicados",
      "status": "actual",
      "current": {
-      "module": "11",
+      "module": "10",
       "order": 3,
       "fragment": "tema-3-reproceso-seguro-replay-desde-dlt-y-prevencion-de-efectos-duplicados"
      },
@@ -759,7 +718,7 @@
    ]
   },
   {
-   "id": "12",
+   "id": "11",
    "kind": "current",
    "title": null,
    "topicCount": 6,
@@ -768,7 +727,7 @@
      "title": "Dónde estamos",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 1,
       "fragment": "tema-1-donde-estamos"
      },
@@ -779,7 +738,7 @@
      "title": "Una imagen por servicio: el Dockerfile por capas",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 2,
       "fragment": "tema-2-una-imagen-por-servicio-el-dockerfile-por-capas"
      },
@@ -790,7 +749,7 @@
      "title": "Docker Compose con todo el sistema",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 3,
       "fragment": "tema-3-docker-compose-con-todo-el-sistema"
      },
@@ -801,7 +760,7 @@
      "title": "Variables de entorno por servicio",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 4,
       "fragment": "tema-4-variables-de-entorno-por-servicio"
      },
@@ -812,7 +771,7 @@
      "title": "Healthchecks y depends_on",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 5,
       "fragment": "tema-5-healthchecks-y-depends-on"
      },
@@ -823,9 +782,50 @@
      "title": "El error más común: el servicio arranca antes que su base de datos",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "11",
       "order": 6,
       "fragment": "tema-6-el-error-mas-comun-el-servicio-arranca-antes-que-su-base-de-datos"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Documentación viva: ADRs inmutables y diagramas C4 en Git",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 1,
+      "fragment": "tema-1-documentacion-viva-adrs-inmutables-y-diagramas-c4-en-git"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Fitness Functions automatizadas en CI con ArchUnit",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 2,
+      "fragment": "tema-2-fitness-functions-automatizadas-en-ci-con-archunit"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "FinOps para microservicios: Right-Sizing y Observability Tax",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 3,
+      "fragment": "tema-3-finops-para-microservicios-right-sizing-y-observability-tax"
      },
      "sources": [],
      "courseSources": []
@@ -839,34 +839,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Documentación viva: ADRs inmutables y diagramas C4 en Git",
+     "title": "Detectar el monolito distribuido, la BD compartida y los nano-servicios",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-documentacion-viva-adrs-inmutables-y-diagramas-c4-en-git"
+      "fragment": "tema-1-detectar-el-monolito-distribuido-la-bd-compartida-y-los-nano-servicios"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Fitness Functions automatizadas en CI con ArchUnit",
+     "title": "Migración sin riesgo con el patrón Strangler Fig",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-fitness-functions-automatizadas-en-ci-con-archunit"
+      "fragment": "tema-2-migracion-sin-riesgo-con-el-patron-strangler-fig"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "FinOps para microservicios: Right-Sizing y Observability Tax",
+     "title": "Coexistencia segura de datos durante una extracción (CDC y sincronización)",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
-      "fragment": "tema-3-finops-para-microservicios-right-sizing-y-observability-tax"
+      "fragment": "tema-3-coexistencia-segura-de-datos-durante-una-extraccion-cdc-y-sincronizacion"
      },
      "sources": [],
      "courseSources": []
@@ -880,51 +880,10 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Detectar el monolito distribuido, la BD compartida y los nano-servicios",
-     "status": "actual",
-     "current": {
-      "module": "14",
-      "order": 1,
-      "fragment": "tema-1-detectar-el-monolito-distribuido-la-bd-compartida-y-los-nano-servicios"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Migración sin riesgo con el patrón Strangler Fig",
-     "status": "actual",
-     "current": {
-      "module": "14",
-      "order": 2,
-      "fragment": "tema-2-migracion-sin-riesgo-con-el-patron-strangler-fig"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Coexistencia segura de datos durante una extracción (CDC y sincronización)",
-     "status": "actual",
-     "current": {
-      "module": "14",
-      "order": 3,
-      "fragment": "tema-3-coexistencia-segura-de-datos-durante-una-extraccion-cdc-y-sincronizacion"
-     },
-     "sources": [],
-     "courseSources": []
-    }
-   ]
-  },
-  {
-   "id": "15",
-   "kind": "current",
-   "title": null,
-   "topicCount": 3,
-   "topics": [
-    {
      "title": "Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka)",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "14",
       "order": 1,
       "fragment": "tema-1-orquestacion-completa-de-aurora-ms-4-microservicios-postgresql-redis-kafka"
      },
@@ -935,7 +894,7 @@
      "title": "Prueba de caos controlada: apagar catalogo-service y verificar resiliencia + idempotencia",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "14",
       "order": 2,
       "fragment": "tema-2-prueba-de-caos-controlada-apagar-catalogo-service-y-verificar-resiliencia-idempotencia"
      },
@@ -946,7 +905,7 @@
      "title": "Auditoría final de la Ruta Spring y cierre de portafolio",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "14",
       "order": 3,
       "fragment": "tema-3-auditoria-final-de-la-ruta-spring-y-cierre-de-portafolio"
      },

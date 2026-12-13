@@ -21,10 +21,6 @@ Usamos un único `Dockerfile` **multi-etapa** (`ARG MODULE`): la primera etapa u
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Evidencia real del stack Docker Compose con los 6 servicios saludables, usuario no-root app y DLQ en cero](./figures/07b-docker-compose-stack.png)
-
 **Recorrido interactivo — Docker Compose endurecido, usuario no-root y runbook diario:**
 
 ```animacion

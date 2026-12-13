@@ -29,10 +29,6 @@ Por eso el identificador del conductor jamás se envía como parámetro editable
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Verificación real del entorno local con Java 25, Node 22, Docker Compose, Flutter y AWS CLI](./figures/00-entorno-verificado.png)
-
 **Recorrido interactivo — prepara y verifica el entorno paso a paso:**
 
 ```animacion

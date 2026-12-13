@@ -21,10 +21,6 @@ En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAcce
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Evidencia real de verify-cloud-local.sh, PostgreSQL con estado PROCESADA y head-object en Floci S3](./figures/05b-floci-worker-procesada.png)
-
 **Recorrido interactivo — validación binaria, S3 en Floci, Outbox y Worker SQS:**
 
 ```animacion

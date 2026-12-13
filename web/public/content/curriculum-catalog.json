@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1518,
+  "currentTopics": 1521,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1518,
+  "provisionalTopics": 1521,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2260,12 +2260,12 @@
    "id": "spring-boot",
    "asset": "content/curriculum-stacks/spring-boot.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 138,
+   "currentTopicCount": 144,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 138,
-   "moduleCount": 19,
+   "topicCount": 144,
+   "moduleCount": 21,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2370,16 +2370,28 @@
      "id": "16",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 3
     },
     {
      "id": "17",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 3
     },
     {
      "id": "18",
+     "kind": "current",
+     "title": null,
+     "topicCount": 7
+    },
+    {
+     "id": "19",
+     "kind": "current",
+     "title": null,
+     "topicCount": 7
+    },
+    {
+     "id": "20",
      "kind": "current",
      "title": null,
      "topicCount": 7
@@ -2390,12 +2402,12 @@
    "id": "spring-microservices",
    "asset": "content/curriculum-stacks/spring-microservices.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 75,
+   "currentTopicCount": 72,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 75,
-   "moduleCount": 16,
+   "topicCount": 72,
+   "moduleCount": 15,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2470,13 +2482,13 @@
      "id": "11",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 6
     },
     {
      "id": "12",
      "kind": "current",
      "title": null,
-     "topicCount": 6
+     "topicCount": 3
     },
     {
      "id": "13",
@@ -2486,12 +2498,6 @@
     },
     {
      "id": "14",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "15",
      "kind": "current",
      "title": null,
      "topicCount": 3

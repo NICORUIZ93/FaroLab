@@ -14,10 +14,6 @@ En un monolito basta leer un archivo de logs; en microservicios una sola compra 
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Evidencia de observabilidad distribuida: traceparent W3C, logs JSON correlacionados y buckets Prometheus](./figures/ms08-observabilidad-red-otel.png)
-
 **Recorrido interactivo — del error típico con `RestClient.create()` a trazas correlacionadas:**
 
 ```animacion

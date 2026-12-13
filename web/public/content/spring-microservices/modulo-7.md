@@ -16,10 +16,6 @@ Nunca aceptes cabeceras planas sin firma como `X-User-Id: admin` suponiendo que 
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Evidencia de seguridad Zero-Trust en aurora-spring-ms: 401 sin JWT, 404 por control BOLA y mTLS activo](./figures/ms07-zero-trust-mtls.png)
-
 **Recorrido interactivo — del error típico con cabeceras planas a Resource Server con JWKS:**
 
 ```animacion

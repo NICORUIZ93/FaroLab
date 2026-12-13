@@ -91,7 +91,6 @@ import { MS05_BFF, MS05_DONDE_ESTAMOS, MS05_FILTROS, MS05_GATEWAY, MS05_RATE_LIM
 import { MS06_BULKHEAD, MS06_CIRCUIT_BREAKER, MS06_DONDE_ESTAMOS, MS06_ERROR_REINTENTOS, MS06_FALLBACK, MS06_RETRY, MS06_TIMELIMITER } from './codigo-vivo/microservicios-06';
 import { MS07_BOLA, MS07_MTLS, MS07_ZERO_TRUST } from './codigo-vivo/microservicios-07';
 import { MS08_LOGS_SLO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
-import { MS09_BFF, MS09_GATEWAY, MS09_RATE_LIMIT } from './codigo-vivo/microservicios-09';
 import { MS10_DEBEZIUM_WAL, MS10_IDEMPOTENCIA, MS10_OUTBOX } from './codigo-vivo/microservicios-10';
 import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_SAGAS } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
@@ -710,9 +709,6 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms08-tracing': { title: ANIMATION_TITLES['ms08-tracing'], component: CodigoVivoComponent, inputs: { config: MS08_TRACING } },
   'ms08-red-metrics': { title: ANIMATION_TITLES['ms08-red-metrics'], component: CodigoVivoComponent, inputs: { config: MS08_RED_METRICS } },
   'ms08-logs-slo': { title: ANIMATION_TITLES['ms08-logs-slo'], component: CodigoVivoComponent, inputs: { config: MS08_LOGS_SLO } },
-  'ms09-gateway': { title: ANIMATION_TITLES['ms09-gateway'], component: CodigoVivoComponent, inputs: { config: MS09_GATEWAY } },
-  'ms09-rate-limit': { title: ANIMATION_TITLES['ms09-rate-limit'], component: CodigoVivoComponent, inputs: { config: MS09_RATE_LIMIT } },
-  'ms09-bff': { title: ANIMATION_TITLES['ms09-bff'], component: CodigoVivoComponent, inputs: { config: MS09_BFF } },
   'ms10-outbox': { title: ANIMATION_TITLES['ms10-outbox'], component: CodigoVivoComponent, inputs: { config: MS10_OUTBOX } },
   'ms10-debezium-wal': { title: ANIMATION_TITLES['ms10-debezium-wal'], component: CodigoVivoComponent, inputs: { config: MS10_DEBEZIUM_WAL } },
   'ms10-idempotencia': { title: ANIMATION_TITLES['ms10-idempotencia'], component: CodigoVivoComponent, inputs: { config: MS10_IDEMPOTENCIA } },

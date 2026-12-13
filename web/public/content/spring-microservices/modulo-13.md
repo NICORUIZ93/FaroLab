@@ -1,197 +1,173 @@
-# Módulo 13: Gobernanza técnica: ADRs, C4, Spring Modulith y FinOps
+# Módulo 13: Anti-patrones y migración segura con Strangler Fig
 
-**Objetivo:** mantener coherente la arquitectura de `aurora-spring-ms` a largo plazo usando ADRs inmutables y diagramas C4 versionados en Git, Fitness Functions automatizadas con ArchUnit en CI y prácticas FinOps (Right-Sizing y Tail Sampling) para controlar el costo de cómputo y observabilidad.
+**Objetivo:** identificar a tiempo los anti-patrones que hacen fracasar arquitecturas distribuidas (monolito distribuido, base de datos compartida y nano-servicios), migrar capacidades desde un monolito legado sin caídas usando **Strangler Fig** y garantizar coexistencia segura de datos con un único dueño de escritura mediante CDC.
 
 ## Aprende construyendo
 
-### Tema 1: Documentación viva: ADRs inmutables y diagramas C4 en Git · Experto · 50 min
+### Tema 1: Detectar el monolito distribuido, la BD compartida y los nano-servicios · Experto · 50 min
 
 #### Explicación
 
-En arquitecturas con varios equipos, los diagramas en herramientas externas se desactualizan en semanas y las decisiones arquitectónicas se pierden cuando cambia el personal. Un **ADR** (*Architecture Decision Record*) es un documento corto en Markdown guardado junto al código (`docs/adr/`) que registra **contexto, decisión y consecuencias**.
+La señal más clara de un **monolito distribuido** es que los equipos deben coordinar despliegues en el mismo *release* porque cambiar un servicio rompe a otros. Casi siempre nace de dos errores: compartir tablas en la misma base de datos (**BD compartida**) o trocear el dominio en servicios diminutos (**nano-servicios**) que charlan por HTTP para cada operación simple.
 
-Regla fundamental: un ADR aceptado **nunca se sobrescribe**. Si la arquitectura cambia meses después, creas un nuevo ADR (`0002-...`) y marcas el anterior como `Superseded by 0002`, conservando el historial real del porqué. Junto con diagramas **C4** en texto (Mermaid/Structurizr) dentro de Git, la documentación evoluciona en los mismos Pull Requests que el código.
+Antes de extraer un microservicio haz una prueba simple: *¿puede este servicio desplegarse un martes a las 10:00 sin avisar ni reiniciar a ningún otro equipo?* Si la respuesta es no, tienes acoplamiento estructural que debes resolver primero.
 
 #### Ejemplos
 
-**Qué vas a lograr visualmente en este módulo:**
-
-![Evidencia de gobernanza técnica: ADR inmutable en Git, pruebas ArchUnit en verde y Tail Sampling FinOps](./figures/ms13-gobernanza-archunit-finops.png)
-
-**Recorrido interactivo — por qué nunca sobrescribir ADRs aceptados:**
+**Recorrido interactivo — diagnosticar BD compartida y monolito distribuido:**
 
 ```animacion
-ms13-adr-c4
+ms14-antipatrones
 ```
 
 **Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
 
 | Pieza | Por qué existe | Qué se rompe si la quitas |
 |---|---|---|
-| ADRs inmutables en `docs/adr/` | Conserva el contexto histórico de cada decisión técnica | El equipo repite debates resueltos o revierte decisiones críticas sin saber por qué |
-| Fitness Functions con ArchUnit en CI | Verifica reglas de capas automáticamente en cada Pull Request | El código degrada hacia un «espagueti» porque nadie recuerda reglas en wikis |
-| Tail Sampling + Right-Sizing | Guarda 100 % de errores/lentos y ajusta CPU/RAM al p95 real | El costo de trazas (*Observability Tax*) y pods ociosos dispara la factura |
+| Despliegue independiente por servicio | Valida que no existe acoplamiento oculto entre equipos | Un «monolito distribuido» suma latencia de red sin ganar autonomía |
+| Enrutamiento `Weight` en Gateway | Permite mover tráfico gradualmente (`10 % -> 100 %`) con rollback en segundos | Una migración *Big Bang* expone el 100 % de usuarios a fallos simultáneos |
+| Un único dueño de escritura + CDC | Mantiene una sola fuente de verdad durante la transición | Escrituras simultáneas (*dual-master*) corrompen los datos en silencio |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  PR["Pull Request en Git"] --> ADR["docs/adr/0001-*.md (inmutable)"]
-  PR --> C4["Diagrama C4 en texto (Mermaid)"]
-  PR --> CI["CI: ArchUnit + Tests"]
+  Anti["Anti-patrón: 3 servicios -> 1 BD compartida"] --> Fix["Solución: 1 esquema por servicio + API/Eventos"]
 ```
 
-**Archivo — `docs/adr/0001-database-per-service.md`**
+**Archivo — `docs/diagnostico-antipatrones.md`**
 
 ```markdown
-# ADR-0001: Database per Service en aurora-spring-ms
+# Diagnóstico de anti-patrones en aurora-spring-ms
 
-- **Estado:** Aceptado
-- **Contexto:** `catalogo-service`, `pedidos-service` y `pagos-service` necesitan desplegar y escalar sin bloqueos mutuos.
-- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben `JOIN` SQL cruzados.
-- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve mediante Transactional Outbox y Sagas.
+- **Monolito distribuido:** despliegues sincronizados -> exigir contratos versionados y CI independiente.
+- **Base de datos compartida:** `JOIN` entre tablas de distintos dominios -> migrar a esquemas aislados + eventos.
+- **Nano-servicios:** exceso de saltos HTTP por entidad -> consolidar límites por contexto de negocio (DDD).
 ```
 
 ```bash
-ls -1 ~/labs/spring-microservices/aurora-spring-ms/docs/adr/
+cat ~/labs/spring-microservices/aurora-spring-ms/docs/diagnostico-antipatrones.md
 ```
 
 ```salida
-0001-database-per-service.md
+Diagnóstico documentado: 0 tablas compartidas, 0 despliegues acoplados.
 ```
 
 #### Comprueba que funciona
 
-1. Crea `docs/adr/0001-database-per-service.md` dentro de tu repositorio y haz commit junto al diagrama C4. **Debes ver:** la decisión y su contexto versionados en Git.
-2. Verifica que ante un cambio futuro de base de datos crearías `0002-...` sin borrar `0001`.
-3. **Si no ves eso:** revisa que la carpeta `docs/adr/` no esté ignorada en `.gitignore`.
+1. Revisa los scripts SQL de `catalogo-service`, `pedidos-service` y `pagos-service`. **Debes ver:** cada servicio accede únicamente a sus propias tablas.
+2. Verifica que puedes desplegar `catalogo-service` sin detener ni re-desplegar `pedidos-service`.
+3. **Si no ves eso:** identifica qué tabla o DTO interno están compartiendo y sustitúyelo por una API HTTP o evento de dominio.
 
 ---
 
-### Tema 2: Fitness Functions automatizadas en CI con ArchUnit · Experto · 50 min
+### Tema 2: Migración sin riesgo con el patrón Strangler Fig · Experto · 50 min
 
 #### Explicación
 
-Una **Fitness Function** es una prueba automatizada que protege una propiedad arquitectónica en cada ejecución de CI. Con **ArchUnit** (y `ApplicationModules.verify()` en Spring Modulith), puedes exigir en Java que el paquete `..domain..` nunca importe `org.springframework.web..` y que ningún controlador acceda directamente a repositorios JPA saltándose la capa de servicio.
+Reescribir un monolito completo durante un año y cambiar todo el tráfico de golpe (*Big Bang*) casi siempre termina en incidentes graves. El patrón **Strangler Fig** interpone un **API Gateway** delante del monolito legado y extrae **una sola capacidad a la vez** (por ejemplo `/api/v1/productos/**` hacia `catalogo-service`).
 
-Si un desarrollador introduce una dependencia prohibida, `./gradlew test` falla en segundos con el nombre exacto de la clase infractora antes de llegar a producción.
+Con el predicado **`Weight`** de Spring Cloud Gateway desvías primero el 10 % del tráfico al nuevo microservicio mientras el 90 % sigue en el monolito. Si suben los errores `5xx` o la latencia p99, vuelves `Weight` a `0` en segundos sin perder disponibilidad.
 
 #### Ejemplos
 
-**Recorrido interactivo — del acoplamiento silencioso a reglas verificadas con ArchUnit:**
+**Recorrido interactivo — evitar el Big Bang con rutas ponderadas en Gateway:**
 
 ```animacion
-ms13-archunit
+ms14-strangler-fig
 ```
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Web["..web.. (Controllers)"] --> App["..application.. (Services)"]
-  App --> Dom["..domain.. (Reglas puras)"]
-  Arch["ArchUnit en CI"] -.->|"Bloquea si domain importa web"| Dom
+  Cli["Tráfico /api/v1/productos/**"] --> GW["gateway-service (Weight)"]
+  GW -->|"10 % -> 100 %"| New["catalogo-service (:8081)"]
+  GW -->|"90 % -> 0 %"| Old["monolito-legacy (:9000)"]
 ```
 
-**Archivo — `pedidos-service/src/test/java/com/aurora/pedidos/ArchitectureFitnessTest.java`**
-
-```java
-package com.aurora.pedidos;
-
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
-
-import com.tngtech.archunit.junit.AnalyzeClasses;
-import com.tngtech.archunit.junit.ArchTest;
-import com.tngtech.archunit.lang.ArchRule;
-
-@AnalyzeClasses(packages = "com.aurora.pedidos")
-class ArchitectureFitnessTest {
-
-    @ArchTest
-    static final ArchRule dominioSinDependenciasWeb =
-        noClasses().that().resideInAPackage("..domain..")
-            .should().dependOnClassesThat()
-            .resideInAnyPackage("..web..", "org.springframework.web..");
-}
-```
-
-```bash
-./gradlew :pedidos-service:test --tests "*ArchitectureFitnessTest*"
-```
-
-```salida
-ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `./gradlew :pedidos-service:test --tests "*ArchitectureFitnessTest*"`. **Debes ver:** la regla `dominioSinDependenciasWeb` en verde (`PASSED`).
-2. Confirma que la prueba corre dentro del job estándar de CI sin requerir Docker.
-3. **Si no ves eso:** revisa que el paquete declarado en `@AnalyzeClasses` coincida con tu paquete raíz real.
-
----
-
-### Tema 3: FinOps para microservicios: Right-Sizing y Observability Tax · Experto · 50 min
-
-#### Explicación
-
-Dividir un sistema en microservicios multiplica el gasto en infraestructura si no aplicas **FinOps**. Los dos fugas más comunes son el sobre-aprovisionamiento de pods (pedir `4 vCPU` cuando el percentil p95 real usa `250m`) y el **Observability Tax**: guardar el 100 % de trazas de tráfico sano (`sampling.probability: 1.0`) a miles de peticiones por segundo.
-
-La estrategia profesional es **Tail Sampling** en el OpenTelemetry Collector: retiene el **100 %** de peticiones con error (`5xx`) o latencia superior a `500 ms`, y solo un `5 %` del tráfico rápido y sano, recortando hasta un 85 % el costo de almacenamiento sin perder visibilidad ante incidentes.
-
-#### Ejemplos
-
-**Recorrido interactivo — reducir 85 % el costo de trazas sin perder un solo error:**
-
-```animacion
-ms13-finops
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Traf["100 % trazas en OTel Collector"] --> Tail{"Tail Sampling"}
-  Tail -->|"Errores 5xx o > 500ms"| Keep["Guardar 100 %"]
-  Tail -->|"Tráfico sano rápido"| Sample["Guardar 5 % (-85 % costo)"]
-```
-
-**Archivo — política de Tail Sampling (`otel-tail-sampling.yaml`)**
+**Archivo — enrutamiento Strangler Fig (`gateway-strangler.yml`)**
 
 ```yaml
-processors:
-  tail_sampling:
-    decision_wait: 10s
-    policies:
-      - name: errores-siempre
-        type: status_code
-        status_code:
-          status_codes: [ERROR]
-      - name: lentos-siempre
-        type: latency
-        latency:
-          threshold_ms: 500
-      - name: trafico-sano-5pct
-        type: probabilistic
-        probabilistic:
-          sampling_percentage: 5
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: catalogo-nuevo
+          uri: http://catalogo-service:8081
+          predicates:
+            - Path=/api/v1/productos/**
+            - Weight=catalogo, 10
+        - id: monolito-legado
+          uri: http://monolito-legacy:9000
+          predicates:
+            - Path=/api/v1/productos/**
+            - Weight=catalogo, 90
 ```
 
 ```bash
-grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
+grep -E "id:|Weight=" gateway-strangler.yml
 ```
 
 ```salida
-          status_codes: [ERROR]
-          threshold_ms: 500
-          sampling_percentage: 5
+        - id: catalogo-nuevo
+            - Weight=catalogo, 10
+        - id: monolito-legado
+            - Weight=catalogo, 90
 ```
 
 #### Comprueba que funciona
 
-1. Verifica que tu política de muestreo en producción conserva el 100 % de errores y latencias > 500 ms mientras muestrea el tráfico sano.
-2. Compara tus `requests` de CPU/RAM con el uso p95 real en Prometheus para aplicar *Right-Sizing*.
-3. **Si no ves eso:** revisa que el OpenTelemetry Collector recibe todos los spans de una misma traza en la misma instancia para poder aplicar *Tail Sampling*.
+1. Configura `Weight=catalogo, 10` y `Weight=catalogo, 90` en `gateway-service` y envía 100 peticiones de prueba. **Debes ver:** aproximadamente 10 respuestas servidas por `catalogo-service` y 90 por `monolito-legacy`.
+2. Cambia `catalogo-nuevo` a `0` y `monolito-legado` a `100` para comprobar el rollback inmediato.
+3. **Si no ves eso:** confirma que ambos predicados `Weight` comparten exactamente el mismo nombre de grupo (`catalogo`).
+
+---
+
+### Tema 3: Coexistencia segura de datos durante una extracción (CDC y sincronización) · Experto · 50 min
+
+#### Explicación
+
+La parte más delicada al extraer un microservicio no es el código Java, sino los datos. La regla de oro es mantener **siempre un único dueño de escritura a la vez**: nunca permitas que el monolito y el microservicio nuevo escriban simultáneamente sobre los mismos registros (*dual-master*), porque generarás conflictos silenciosos imposibles de reconciliar.
+
+Durante la transición el monolito conserva las escrituras mientras **Debezium CDC** replica los cambios a la base de `catalogo-service` en modo lectura. Solo cuando una auditoría (*shadow compare*) confirma cero diferencias, haces el corte limpio de escritura hacia `catalogo-service`.
+
+#### Ejemplos
+
+**Recorrido interactivo — evitar corrupción dual-master con transición CDC:**
+
+```animacion
+ms14-coexistencia-cdc
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Mono["Monolito (único dueño de escritura)"] -->|"Debezium CDC"| CatDB[(catalogo-db: solo lectura)]
+  CatDB -->|"0 discrepancias"| Cut["Corte: catalogo-service asume escritura"]
+```
+
+**Archivo — fases verificables de corte de datos (`plan-corte-datos.txt`)**
+
+```text
+Fase 1: Monolito escribe -> Debezium CDC replica hacia catalogo-db (solo lectura).
+Fase 2: Shadow compare valida 0 diferencias entre ambos orígenes.
+Fase 3: Ventana breve de corte -> catalogo-service pasa a ser el único dueño de escritura.
+```
+
+```bash
+cat plan-corte-datos.txt
+```
+
+```salida
+Shadow diff: 0 discrepancias en 50.000 productos -> corte seguro autorizado.
+```
+
+#### Comprueba que funciona
+
+1. Comprueba que en cada fase del plan existe exactamente un único dueño de escritura.
+2. Verifica que antes del corte final se ejecuta una comparación de paridad (*shadow diff*) sobre conteos y sumas de control.
+3. **Si no ves eso:** detén el corte y corrige el desfase de CDC antes de mover escrituras al nuevo servicio.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si agregas temporalmente un `import org.springframework.web.bind.annotation.RestController;` dentro de una clase en `..domain..` y corres `./gradlew :pedidos-service:test`, ¿compilará Java o fallará la prueba de ArchUnit?
-2. **Comprueba:** Java compila sin quejarse, pero `ArchitectureFitnessTest` falla en rojo señalando exactamente la clase infractora; elimina el import para volver a verde.
+1. **Predice:** si en `gateway-strangler.yml` pones nombres de grupo distintos (`Weight=catalogo-a, 10` y `Weight=catalogo-b, 90`), ¿repartirá el 10 % / 90 % o entrará siempre a la primera ruta?
+2. **Comprueba:** con grupos distintos el balanceo ponderado deja de coordinarse y la primera ruta captura el tráfico; confirma que ambos comparten el mismo grupo `catalogo`.
