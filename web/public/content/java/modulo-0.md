@@ -43,6 +43,8 @@ flowchart LR
   Byte -->|"java Hola"| Out["3. Salida en pantalla"]
 ```
 
+[Laboratorio visual interactivo: Cómo Java compila y ejecuta tu código en la JVM](/visuals/temas/java/modulo-0-jvm-pipeline.html)
+
 **Archivo — `~/labs/java/tienda-aurora/Hola.java`**
 
 ```java

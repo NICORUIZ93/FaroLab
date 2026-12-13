@@ -1421,26 +1421,48 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "WebSockets bidireccionales con STOMP en Spring Boot",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 1,
-      "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Server-Sent Events (SSE) con SseEmitter",
+     "title": "WebSockets y STOMP: configurar el broker (`/ws-reparto`)",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 2,
-      "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
+      "fragment": "tema-2-websockets-y-stomp-configurar-el-broker-ws-reparto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "`@MessageMapping` y `@SendTo`: telemetría GPS en vivo",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 3,
+      "fragment": "tema-3-messagemapping-y-sendto-telemetria-gps-en-vivo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Server-Sent Events (SSE) con `SseEmitter` y publicación en vivo",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 4,
+      "fragment": "tema-4-server-sent-events-sse-con-sseemitter-y-publicacion-en-vivo"
      },
      "sources": [],
      "courseSources": []
@@ -1450,8 +1472,19 @@
      "status": "actual",
      "current": {
       "module": "16",
-      "order": 3,
-      "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+      "order": 5,
+      "fragment": "tema-5-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: fugas de `SseEmitter` y CORS abierto en WebSockets",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-fugas-de-sseemitter-y-cors-abierto-en-websockets"
      },
      "sources": [],
      "courseSources": []

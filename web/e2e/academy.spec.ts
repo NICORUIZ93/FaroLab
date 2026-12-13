@@ -38,9 +38,9 @@ test.beforeEach(async ({ page }) => {
 test('inicio: muestra la biblioteca de cursos', async ({ page }) => {
   await expect(page.locator('.topbar')).toContainText('FaroLab');
   await expect(page.locator('.card').first()).toBeVisible();
-  await expect(page.locator('.today h1')).toHaveText('Tu ruta de estudio');
-  await expect(page.locator('.today-sub')).toContainText(`${Object.keys(topicIndex).length} cursos`);
-  await expect(page.locator('.resume')).toContainText('Para empezar');
+  await expect(page.locator('.bento-hero h1')).toHaveText('Domina ingeniería y software paso a paso');
+  await expect(page.locator('.kpi-grid')).toContainText(`${Object.keys(topicIndex).length}`);
+  await expect(page.locator('.resume-card')).toContainText('Para empezar');
 });
 
 test('catalogo: lista los tracks agrupados sin secciones de marketing', async ({ page }) => {
@@ -50,7 +50,7 @@ test('catalogo: lista los tracks agrupados sin secciones de marketing', async ({
   await expect(page.locator('.group-title').first()).toBeVisible();
   await expect(page.locator('.card')).toHaveCount(Object.keys(topicIndex).length);
   await expect(page.locator('.topic-total')).not.toHaveText('—');
-  await expect(page.getByRole('link', { name: 'Ver el temario completo' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Temario/i }).first()).toBeVisible();
 });
 
 test('temario: solo publica temas con lección real, sin candidatos ni rutas privadas (specs/006 I1)', async ({ page }) => {
@@ -232,7 +232,7 @@ test('accesibilidad y respaldo: exporta y restaura progreso desde controles etiq
   const javaCard = page.locator('.card').filter({ hasText: 'Java: fundamentos y temas avanzados' });
   // El porcentaje se deriva del número real de capítulos del curso, no de una
   // cifra fija que envejezca cuando el curso crece.
-  const meta = await javaCard.locator('.node-meta').innerText();
+  const meta = await javaCard.locator('.node-stat').innerText();
   const totalModules = Number(meta.match(/(\d+) cap/)?.[1]);
   expect(totalModules).toBeGreaterThan(0);
   await expect(javaCard.locator('.node-percent')).toHaveText(`${Math.round(100 / totalModules)} %`);
@@ -351,7 +351,7 @@ test('formación: electrónica incorpora ejemplos sin prompts generados en la le
 test('inicio: se lee sin desbordarse en celular, tableta y escritorio', async ({ page }) => {
   for (const width of [375, 768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
-    await expect(page.locator('.resume')).toBeVisible();
+    await expect(page.locator('.resume-card')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
