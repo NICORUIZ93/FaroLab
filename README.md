@@ -7,7 +7,7 @@ Academia en español para aprender programación de cero a experto. Es una aplic
 lecciones escritas en Markdown, guarda el progreso en el navegador y trae laboratorios que se ejecutan en
 tu computador, incluida una **nube local con Floci** (AWS, Azure y GCP sin cuenta ni costo).
 
-**Estado:** 25 cursos técnicos, 354 módulos de libro y 1.671 temas indexados, organizados en 5 rutas de aprendizaje (DevOps, Backend Java, Backend Node, Frontend y Móvil).
+**Estado:** 26 cursos técnicos, 362 módulos de libro y 1.518 temas indexados, organizados en 5 rutas de aprendizaje (Ingeniería en Automatización y Control, Backend Java y Microservicios Spring, Contenedores y Cloud, Apps web y móviles, y Ciberseguridad), además del curso independiente FaroLogística 360.
 
 ## Empezar
 

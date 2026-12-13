@@ -1,6 +1,6 @@
 <ng-container *ngIf="module() as m; else notFound">
   <div class="reading-progress" aria-hidden="true"><span [style.width.%]="readingProgress()"></span></div>
-  <div class="lesson-layout" [class.focus-mode="focusMode()"] [class.book-reading]="bookActive()">
+  <div class="lesson-layout" [class.focus-mode]="focusMode()" [class.book-reading]="bookActive()">
     <article class="lesson">
       <nav class="book-pagebar" *ngIf="bookActive()" aria-label="Páginas del capítulo">
         <a class="book-home" routerLink="/">Catálogo</a>

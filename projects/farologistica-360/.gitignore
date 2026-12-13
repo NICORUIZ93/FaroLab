@@ -1,5 +1,6 @@
 .gradle/
 **/build/
+**/bin/
 certs/*.key
 certs/*.csr
 certs/*.srl

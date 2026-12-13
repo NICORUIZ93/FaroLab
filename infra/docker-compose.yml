@@ -71,6 +71,10 @@ services:
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=60s
+      - --disable_metrics=advtcp,cpu_topology,disk,hugetlb,memory_numa,process,sched,tcp,udp
     container_name: farolab-cadvisor
     restart: unless-stopped
     privileged: true

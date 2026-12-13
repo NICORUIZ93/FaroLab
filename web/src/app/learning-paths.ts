@@ -86,7 +86,7 @@ export interface LearningRoute {
 }
 
 export const LEARNING_ROUTES: LearningRoute[] = [
-  { id: 'control', title: 'Ingeniería en Automatización y Control', description: 'Secuencia completa: matemáticas, física, circuitos, electrónica, señales y control, cada curso con su libro.', trackIds: ['matematicas-base', 'algebra-lineal', 'calculo', 'fisica-em', 'circuitos-i', 'circuitos-ii', 'electronica-i', 'electronica-potencia', 'senales-sistemas', 'control-1', 'control-2'] },
+  { id: 'control', title: 'Ingeniería en Automatización y Control', description: 'Secuencia completa: matemáticas, física, circuitos, electrónica, señales y control, cada curso con su libro.', trackIds: ['matematicas-base', 'algebra-lineal', 'calculo', 'ecuaciones-diferenciales', 'fisica-em', 'circuitos-i', 'circuitos-ii', 'electronica-i', 'electronica-potencia', 'senales-sistemas', 'control-1', 'control-2'] },
   { id: 'backend-java', title: 'Backend Java y Microservicios Spring', description: 'De Linux, SQL y Java a microservicios Spring Boot en contenedores y nube local.', trackIds: ['linux', 'docker', 'sql', 'java', 'spring-boot', 'clean-code', 'spring-microservices', 'kubernetes', 'cloud'] },
   { id: 'devops', title: 'Contenedores y Cloud', description: 'De la terminal a servicios en Kubernetes y una nube local con Floci.', trackIds: ['linux', 'docker', 'kubernetes', 'cloud'] },
   { id: 'apps', title: 'Apps web y móviles', description: 'Angular para la web; Flutter e iOS para el móvil.', trackIds: ['angular', 'flutter', 'ios'] },
