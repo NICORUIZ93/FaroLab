@@ -1,40 +1,40 @@
-# Módulo 1: Diseño profesional: patrones, APIs públicas y módulos
+# Módulo 8: Bases de datos desde Java: JDBC, transacciones y JPA
 
-Aplicas los patrones que de verdad se usan en Java moderno, diseñas APIs que pueden evolucionar sin romper a nadie y encapsulas con módulos. Cierra con el **Taller 8**: un sistema de reglas de precio extensible con plugins.
+Conectas Java a una base de datos SQL de forma segura, agrupas operaciones en transacciones y conoces JPA/Hibernate y su trampa más común (N+1). Cierra con el **Taller 6**: un DAO de productos sobre H2 con transacciones que hacen rollback.
 
 ## Aprende construyendo
 
-### Tema 1: Builder fluido para configuraciones con múltiples parámetros opcionales · Intermedio · 45 min
+### Tema 1: Conexión JDBC, PreparedStatement y prevención real de SQL Injection · Intermedio · 50 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- reemplazar constructores telescópicos ilegibles de 7 argumentos por un `Builder` con nombres claros
-- validar todas las reglas de consistencia dentro de `.build()` antes de devolver un objeto inmutable
-- saber cuándo un `record` simple basta y cuándo realmente conviene un `Builder`
+- abrir conexiones JDBC cerrándolas siempre con `try-with-resources`
+- ejecutar `INSERT` y `SELECT` usando `PreparedStatement` con marcadores `?`
+- explicar por qué `PreparedStatement` bloquea la inyección SQL frente a `Statement` concatenado
 
-**Problema real:** Alguien llama `new Envio(true, false, 500, 1200, "CO", "BOG")` y confunde el primer `boolean` (`asegurado`) con el segundo (`fragil`).
+**Problema real:** Una consulta construida con `"SELECT * FROM productos WHERE sku = '" + sku + "'"` permite que un atacante envíe `' OR '1'='1` y extraiga toda la base de datos.
 
-**Modelo mental:** Un `Builder` es un formulario por pasos que vas llenando con etiquetas claras (`.asegurado(true).ciudad("BOG")`) y que al pulsar `.build()` revisa todo y te entrega una copia inmutable sellada.
+**Modelo mental:** `PreparedStatement` envía primero el plano de la consulta (`WHERE sku = ?`) al motor SQL y después entrega el parámetro por un canal separado de datos: el motor jamás interpreta el texto del usuario como comandos SQL.
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  B["ConfigEnvio.builder('CAF-001')"] --> S1[".prioritario(true)"]
-  S1 --> S2[".seguroCentavos(400)"]
-  S2 --> Build[".build() -> valida e inmutabiliza"]
+  App["Java PreparedStatement"] -->|"1. SQL fijo: WHERE sku = ?"| DB["Motor SQL (H2/PostgreSQL)"]
+  App -->|"2. Dato puro: 'CAF-001'"| DB
+  DB -->|"ResultSet tipado"| Rec["record ProductoFila"]
 ```
 
-1. **Exigir obligatorios en `builder(sku)`:** Así es imposible construir el objeto sin los campos mínimos requeridos.
-2. **Usar `static class Builder`:** Recuerda el Módulo 1: `static` evita referencias ocultas.
-3. **Validar en `build()`:** Todas las invariantes cruzadas se comprueban en un único punto antes de instanciar el `record`.
+1. **Declarar dependencia H2 en Gradle:** `implementation("com.h2database:h2:2.3.232")` te da una BD SQL embebida en memoria lista sin instalar servidores.
+2. **Usar `?` y `setString`/`setLong`:** Nunca concatenes variables dentro del SQL.
+3. **Cerrar `Connection`, `PreparedStatement` y `ResultSet`:** Todos implementan `AutoCloseable` y deben vivir dentro de `try (...)`.
 
 #### Conceptos clave
-- **Constructor telescópico:** Antipatrón de sobrecargar muchos constructores con largas listas de parámetros difíciles de leer.
-- **Patrón Builder:** Objeto auxiliar fluido que construye paso a paso una instancia compleja e inmutable.
+- **`PreparedStatement`:** Sentencia SQL precompilada que separa la estructura del comando de los valores de entrada, previniendo SQL Injection.
+- **`ResultSet`:** Cursor que recorre fila por fila los resultados devueltos por una consulta `SELECT`.
 
 </details>
 
@@ -43,99 +43,104 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoBuilder.java` en `~/labs/java/tienda-aurora` implementando un Builder limpio sobre un `record`:
+**Paso 1 — Agrega el driver H2 en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("com.h2database:h2:2.3.232")
+```
+
+Y crea la carpeta del paquete JDBC:
+
+```bash
+mkdir -p src/main/java/com/aurora/jdbc
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jdbc/DemoJdbc.java`** dentro de `~/labs/java/tienda-aurora`:
 
 ```java
-record ConfigEnvio(String sku, boolean prioritario, long seguroCentavos, String destino) {
-    static Builder builder(String sku) { return new Builder(sku); }
+package com.aurora.jdbc;
 
-    static final class Builder {
-        private final String sku;
-        private boolean prioritario = false;
-        private long seguroCentavos = 0L;
-        private String destino = "LOCAL";
+import java.sql.*;
 
-        private Builder(String sku) { this.sku = sku; }
-        Builder prioritario(boolean v) { this.prioritario = v; return this; }
-        Builder seguroCentavos(long v) { this.seguroCentavos = v; return this; }
-        Builder destino(String v) { this.destino = v; return this; }
-
-        ConfigEnvio build() {
-            if (sku == null || sku.isBlank()) throw new IllegalArgumentException("SKU obligatorio");
-            if (seguroCentavos < 0) throw new IllegalArgumentException("Seguro inválido");
-            return new ConfigEnvio(sku, prioritario, seguroCentavos, destino);
+public class DemoJdbc {
+    public static void main(String[] args) throws SQLException {
+        String url = "jdbc:h2:mem:aurora;DB_CLOSE_DELAY=-1";
+        try (Connection conn = DriverManager.getConnection(url, "sa", "")) {
+            try (Statement st = conn.createStatement()) {
+                st.execute("CREATE TABLE productos (sku VARCHAR(20) PRIMARY KEY, precio BIGINT NOT NULL)");
+            }
+            try (PreparedStatement ins = conn.prepareStatement("INSERT INTO productos (sku, precio) VALUES (?, ?)")) {
+                ins.setString(1, "CAF-001");
+                ins.setLong(2, 1490L);
+                ins.executeUpdate();
+            }
+            String ataque = "' OR '1'='1";
+            try (PreparedStatement sel = conn.prepareStatement("SELECT sku, precio FROM productos WHERE sku = ?")) {
+                sel.setString(1, ataque);
+                try (ResultSet rs = sel.executeQuery()) {
+                    System.out.println("¿El ataque devolvió filas?: " + rs.next());
+                }
+            }
         }
     }
 }
-
-public class DemoBuilder {
-    public static void main(String[] args) {
-        ConfigEnvio envio = ConfigEnvio.builder("CAF-001")
-            .prioritario(true)
-            .seguroCentavos(450L)
-            .destino("BOGOTA")
-            .build();
-        System.out.println(envio);
-    }
-}
 ```
 
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac DemoBuilder.java && java DemoBuilder
+gradle run -q -PmainClass=com.aurora.jdbc.DemoJdbc
 ```
 
-El código que construye `ConfigEnvio` se lee como una frase, no permite olvidar `sku` ni poner un seguro negativo, y devuelve un `record` inmutable.
+El parámetro `ataque` se trata como texto literal `' OR '1'='1`, no coincide con `"CAF-001"`, y `rs.next()` devuelve `false` demostrando la inmunidad ante SQL Injection.
 
 **Salida esperada:**
 ```text
-ConfigEnvio[sku=CAF-001, prioritario=true, seguroCentavos=450, destino=BOGOTA]
+¿El ataque devolvió filas?: false
 ```
 
-> **Trampa común:** Crear un Builder para un `record` de 2 campos: solo añade código inútil donde `new Dinero(1490, "USD")` ya es cristalino.
+> **Trampa común:** Recordar que en JDBC los índices de parámetros `?` y columnas de `ResultSet` empiezan en **`1`**, no en `0`.
 
 **Si algo falla:**
-- **Campos obligatorios quedaron en `null`:** Muévelos como parámetros del método estático `builder(obligatorio1, obligatorio2)`.
+- **`No suitable driver found for jdbc:h2`:** Agrega `implementation("com.h2database:h2:2.3.232")` a `build.gradle.kts`.
 
 #### Ejercicio verificable 1
-¿Dónde deben ubicarse las validaciones de consistencia entre campos dentro del patrón Builder?
+¿Por qué `PreparedStatement` con `?` impide la inyección SQL incluso si el usuario envía comillas y `OR 1=1`?
 
-**Respuesta esperada:** Dentro del método build() antes de construir y devolver la instancia inmutable
+**Respuesta esperada:** Porque separa la estructura SQL de los datos y el motor trata los parámetros estrictamente como valores literales
 
 </details>
 
-### Tema 2: Strategy y Factory idiomáticos con lambdas y Map · Intermedio · 45 min
+### Tema 2: El patrón DAO: aislar el SQL del resto de tu aplicación · Intermedio · 45 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- implementar el patrón Strategy con interfaces funcionales sin crear decenas de archivos innecesarios
-- seleccionar implementaciones dinámicamente mediante una Factory respaldada por `Map`
-- abrir el diseño a nuevas estrategias sin modificar el despachador central (principio Open/Closed)
+- encapsular todas las consultas SQL de una tabla dentro de una clase DAO (*Data Access Object*)
+- mapear filas de `ResultSet` a `record`s inmutables de dominio
+- recibir un `DataSource` (pool de conexiones) en lugar de llamar a `DriverManager` en cada método
 
-**Problema real:** Un `switch` gigante de 150 líneas decide cómo calcular impuestos para 12 países y se duplica en facturación y cotización.
+**Problema real:** Doce clases distintas tienen copiado el mismo `SELECT sku, precio FROM productos`; cuando renombras una columna, rompes doce archivos.
 
-**Modelo mental:** La Factory es un tablero de fichas: le das la clave `"CO"` o `"MX"` y te entrega la estrategia exacta (`UnaryOperator<Long>`) lista para aplicar.
+**Modelo mental:** Un **DAO** es la ventanilla única de archivos: tu lógica de negocio solo pide `dao.buscarPorSku("CAF-001")` y recibe `Optional<ProductoFila>` sin saber nada de SQL ni `ResultSet`.
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  Key["Código país: 'CO'"] --> Fac["Map<String, ReglaImpuesto> (Factory)"]
-  Fac --> Strat["Estrategia IVA 19%"]
-  Strat --> Out["Total con impuesto"]
+  Svc["Servicio de dominio"] -->|"Optional<ProductoFila>"| Dao["ProductoDao"]
+  Dao -->|"PreparedStatement"| DS["DataSource / BD"]
 ```
 
-1. **Definir la estrategia como `@FunctionalInterface`:** `interface ReglaImpuesto { long calcular(long base); }` acepta lambdas o clases completas.
-2. **Registrar estrategias en un `Map.of(...)`:** Evita `if/else` en cascada y permite consultar en O(1).
-3. **Fallar rápido ante clave desconocida:** Si el país no existe en el mapa, lanza `IllegalArgumentException` clara en vez de devolver `null`.
+1. **Definir el `record` de retorno:** `record ProductoFila(String sku, long precio)` desacopla el dominio del `ResultSet`.
+2. **Inyectar `DataSource`:** En producción un pool como HikariCP implementa `DataSource` y reutiliza conexiones sin abrir TCP en cada consulta.
+3. **Traducir `ResultSet` dentro del DAO:** Nunca devuelvas un `ResultSet` abierto fuera del método DAO porque su conexión se cerrará al salir del `try`.
 
 #### Conceptos clave
-- **Patrón Strategy:** Patrón que encapsula algoritmos intercambiables detrás de una interfaz común para elegirlos en tiempo de ejecución.
-- **Patrón Factory:** Componente encargado de instanciar o devolver la implementación adecuada según un parámetro de entrada.
+- **DAO (Data Access Object):** Objeto que abstrae el acceso SQL a una tabla exponiendo métodos de dominio (`guardar`, `buscarPorSku`).
+- **`DataSource`:** Fábrica estándar de conexiones JDBC respaldada normalmente por un pool de conexiones como HikariCP.
 
 </details>
 
@@ -144,33 +149,43 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `StrategyFactory.java` combinando Strategy funcional y Factory basada en `Map`:
+**Paso 1 — Agrega el driver H2 en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("com.h2database:h2:2.3.232")
+```
+
+Y crea la carpeta del paquete JDBC:
+
+```bash
+mkdir -p src/main/java/com/aurora/jdbc
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jdbc/ProductoDao.java`** dentro de `~/labs/java/tienda-aurora`:
 
 ```java
-import java.util.Map;
+package com.aurora.jdbc;
 
-@FunctionalInterface
-interface ReglaImpuesto {
-    long calcular(long subtotalCentavos);
-}
+import java.sql.*;
+import java.util.Optional;
+import javax.sql.DataSource;
 
-public class StrategyFactory {
-    private static final Map<String, ReglaImpuesto> POR_PAIS = Map.of(
-        "CO", base -> (base * 19) / 100,
-        "MX", base -> (base * 16) / 100,
-        "ES", base -> (base * 21) / 100
-    );
+public class ProductoDao {
+    public record ProductoFila(String sku, long precioCentavos) {}
 
-    static ReglaImpuesto paraPais(String pais) {
-        ReglaImpuesto regla = POR_PAIS.get(pais.toUpperCase());
-        if (regla == null) throw new IllegalArgumentException("País no soportado: " + pais);
-        return regla;
-    }
+    private final DataSource dataSource;
+    public ProductoDao(DataSource dataSource) { this.dataSource = dataSource; }
 
-    public static void main(String[] args) {
-        long base = 10_000L;
-        System.out.println("IVA CO: " + paraPais("CO").calcular(base));
-        System.out.println("IVA MX: " + paraPais("MX").calcular(base));
+    public Optional<ProductoFila> buscarPorSku(String sku) throws SQLException {
+        String sql = "SELECT sku, precio FROM productos WHERE sku = ?";
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, sku);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) return Optional.empty();
+                return Optional.of(new ProductoFila(rs.getString("sku"), rs.getLong("precio")));
+            }
+        }
     }
 }
 ```
@@ -178,59 +193,60 @@ public class StrategyFactory {
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac StrategyFactory.java && java StrategyFactory
+gradle compileJava
 ```
 
-Añadir un país nuevo solo exige una nueva entrada en `POR_PAIS` sin tocar el código cliente que invoca `paraPais(pais).calcular(base)`.
+Si la fila existe, `buscarPorSku` la convierte en `ProductoFila` y cierra `ResultSet`, `PreparedStatement` y `Connection` en orden inverso antes de retornar.
 
 **Salida esperada:**
 ```text
-IVA CO: 1900
-IVA MX: 1600
+BUILD SUCCESSFUL (ProductoDao compilado limpio y listo para pruebas)
 ```
 
-> **Trampa común:** Devolver `null` desde una Factory cuando el código no existe: traslada el fallo lejos con un `NullPointerException` difícil de rastrear.
+> **Trampa común:** Devolver el `ResultSet` directo desde el DAO: provoca `SQLException: ResultSet is closed` o fugas permanentes de conexiones del pool.
 
 **Si algo falla:**
-- **`NullPointerException` en `pais.toUpperCase()`:** Valida `if (pais == null)` antes de normalizar.
+- **Pool agotado bajo carga:** Verifica que TODA llamada `dataSource.getConnection()` esté dentro de un bloque `try (...)`.
 
 #### Ejercicio verificable 2
-¿Qué ventaja tiene usar un `Map<String, ReglaImpuesto>` frente a una cadena larga de `if/else` para despachar estrategias?
+¿Por qué un método DAO debe mapear el `ResultSet` a un `record` antes de salir del bloque `try-with-resources`?
 
-**Respuesta esperada:** Desacopla el registro del uso, busca en O(1) y permite añadir estrategias sin crecer una cadena condicional
+**Respuesta esperada:** Porque al salir del try-with-resources el ResultSet y la conexión se cierran y ya no pueden leerse
 
 </details>
 
-### Tema 3: Decorator componible para auditoría, reintentos y métricas · Intermedio · 45 min
+### Tema 3: Transacciones ACID en JDBC: autoCommit(false), commit y rollback · Avanzado · 50 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- añadir responsabilidades transversales (auditoría, tiempo de ejecución, caché) envolviendo una interfaz existente
-- combinar múltiples decoradores en tiempo de ejecución sin explosión de subclases
-- reconocer este patrón dentro del propio JDK (`BufferedReader`, `Collections.synchronizedList`)
+- desactivar `autoCommit` para agrupar múltiples escrituras en una unidad atómica
+- hacer `commit()` solo si todos los pasos tienen éxito y `rollback()` ante cualquier error
+- entender cómo `READ COMMITTED` protege contra lecturas sucias
 
-**Problema real:** Mezclar `System.nanoTime()` y trazas de auditoría dentro de la lógica de negocio ensucia las reglas y obliga a duplicar el código en cada implementación.
+**Problema real:** Se descuenta el stock de la bodega central, la red falla antes de registrar el pedido y las unidades desaparecen del inventario para siempre.
 
-**Modelo mental:** Un **Decorator** es una capa de abrigo sobre la misma interfaz: por fuera se ve idéntico (`Cotizador`), ejecuta algo antes/después (como medir milisegundos) y delega el trabajo real al objeto envuelto.
+**Modelo mental:** Una transacción es un carrito de supermercado: puedes meter o sacar cambios mientras `autoCommit` está apagado; nada se vuelve visible ni definitivo hasta que pasas por caja (`commit()`), y si cancelas (`rollback()`), todo vuelve intacto a los estantes.
 
 #### Cómo funciona
 
 ```mermaid
-flowchart LR
-  Client["Llamador"] --> Dec["CotizadorConAuditoria (Decorator)"]
-  Dec -->|"delega"| Core["CotizadorBase (regla pura)"]
+flowchart TD
+  Beg["conn.setAutoCommit(false)"] --> U1["1. Descontar stock bodega A"]
+  U1 --> U2["2. Insertar pedido"]
+  U2 -->|"OK"| Com["conn.commit()"]
+  U2 -->|"Error"| Rol["conn.rollback() -> todo intacto"]
 ```
 
-1. **Implementar la misma interfaz:** El decorador implementa `Cotizador` y recibe otro `Cotizador` por constructor.
-2. **Añadir comportamiento alrededor:** Registra entrada/salida o tiempo y delega `interno.cotizar(subtotal)`.
-3. **Apilar capas libremente:** Puedes envolver `new ConAuditoria(new ConDescuento(base))` sin modificar ninguna clase existente.
+1. **Apagar `autoCommit`:** `conn.setAutoCommit(false);` abre la transacción en la misma conexión `conn`.
+2. **Ejecutar todos los pasos sobre la misma `Connection`:** Dos conexiones distintas nunca comparten transacción local.
+3. **Confirmar o revertir siempre:** `conn.commit();` al final del `try` y `conn.rollback();` dentro del `catch`, restaurando `autoCommit(true)` en `finally`.
 
 #### Conceptos clave
-- **Patrón Decorator:** Patrón estructural que envuelve un objeto implementando su misma interfaz para añadirle comportamiento dinámico.
-- **Explosión de subclases:** Multiplicación inmanejable de clases heredadas al combinar características independientes con `extends`.
+- **Atomicidad (A de ACID):** Garantía de que todas las operaciones de una transacción se confirman juntas o ninguna surte efecto.
+- **`rollback()`:** Instrucción que deshace todos los cambios pendientes de la transacción actual ante un fallo.
 
 </details>
 
@@ -239,30 +255,48 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoDecorator.java` envolviendo un cotizador puro con un decorador de auditoría:
+**Paso 1 — Agrega el driver H2 en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("com.h2database:h2:2.3.232")
+```
+
+Y crea la carpeta del paquete JDBC:
+
+```bash
+mkdir -p src/main/java/com/aurora/jdbc
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jdbc/DemoTransaccion.java`** dentro de `~/labs/java/tienda-aurora`:
 
 ```java
-interface Cotizador {
-    long cotizar(long subtotalCentavos);
-}
+package com.aurora.jdbc;
 
-class CotizadorConAuditoria implements Cotizador {
-    private final Cotizador interno;
-    CotizadorConAuditoria(Cotizador interno) { this.interno = interno; }
+import java.sql.*;
 
-    @Override
-    public long cotizar(long subtotalCentavos) {
-        long resultado = interno.cotizar(subtotalCentavos);
-        System.out.println("[AUDIT] entrada=" + subtotalCentavos + " -> salida=" + resultado);
-        return resultado;
-    }
-}
-
-public class DemoDecorator {
-    public static void main(String[] args) {
-        Cotizador base = subtotal -> subtotal + (subtotal * 19) / 100;
-        Cotizador auditado = new CotizadorConAuditoria(base);
-        System.out.println("Resultado final: " + auditado.cotizar(10_000L));
+public class DemoTransaccion {
+    public static void main(String[] args) throws SQLException {
+        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:txdemo", "sa", "")) {
+            try (Statement st = c.createStatement()) {
+                st.execute("CREATE TABLE stock (sku VARCHAR(20) PRIMARY KEY, qty INT CHECK (qty >= 0))");
+                st.execute("INSERT INTO stock VALUES ('CAF-001', 5)");
+            }
+            c.setAutoCommit(false);
+            try (PreparedStatement ps = c.prepareStatement("UPDATE stock SET qty = qty - ? WHERE sku = ?")) {
+                ps.setInt(1, 3); ps.setString(2, "CAF-001"); ps.executeUpdate();
+                // Simulamos un segundo paso que falla por regla de negocio
+                throw new IllegalStateException("Fallo en pasarela de pago");
+            } catch (RuntimeException ex) {
+                c.rollback();
+                System.out.println("Rollback aplicado por: " + ex.getMessage());
+            } finally {
+                c.setAutoCommit(true);
+            }
+            try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery("SELECT qty FROM stock WHERE sku='CAF-001'")) {
+                rs.next();
+                System.out.println("Stock conservado tras rollback: " + rs.getInt(1));
+            }
+        }
     }
 }
 ```
@@ -270,61 +304,63 @@ public class DemoDecorator {
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac DemoDecorator.java && java DemoDecorator
+gradle run -q -PmainClass=com.aurora.jdbc.DemoTransaccion
 ```
 
-`base` permanece 100 % puro y fácil de probar; `CotizadorConAuditoria` agrega trazabilidad sin modificar una sola línea de la fórmula del IVA.
+El primer `UPDATE` descontó 3 unidades dentro de la transacción, pero al fallar el pago `c.rollback()` devolvió el stock exactamente a `5`.
 
 **Salida esperada:**
 ```text
-[AUDIT] entrada=10000 -> salida=11900
-Resultado final: 11900
+Rollback aplicado por: Fallo en pasarela de pago
+Stock conservado tras rollback: 5
 ```
 
-**Trampa común:** Olvidar delegar en `interno` o alterar parámetros de forma inesperada rompiendo el contrato de la interfaz envuelta.
+**Trampa común:** Abrir una segunda `Connection` para el segundo `UPDATE`: cada conexión tiene su propia transacción y el `rollback()` de la primera no deshace lo confirmado en la segunda.
 
 **Si algo falla:**
-- **Orden invertido al apilar decoradores:** El decorador más externo se ejecuta primero a la entrada y último a la salida.
+- **Cambios guardados a pesar del error:** Verifica que llamaste a `conn.setAutoCommit(false)` ANTES del primer `executeUpdate()`.
 
 #### Ejercicio verificable 3
-¿Qué requisito estructural cumple un Decorator para poder sustituir transparentemente al objeto que envuelve?
+¿Qué método de `java.sql.Connection` debes llamar antes de varias escrituras para que no se confirmen individualmente?
 
-**Respuesta esperada:** Implementa la misma interfaz que el objeto envuelto y recibe una instancia de esa interfaz por constructor
+**Respuesta esperada:** setAutoCommit(false)
 
 </details>
 
 #### Detecta el error
-Un endpoint compara tokens con `if (token == "secreto")` y devuelve `false` aunque el texto sea idéntico. ¿Qué compara `==` en objetos Java frente a `.equals()`?
+Un método llama `optionalUsuario.get().getEmail()` sin verificar `isPresent()` ni usar `orElseThrow()`. ¿Qué excepción rompe la petición cuando no existe el registro?
 
-### Tema 4: Minimizar la superficie pública y encapsular paquetes internos · Intermedio · 45 min
+### Tema 4: Entidades JPA, @Id y ciclo de vida del EntityManager · Intermedio · 50 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- mantener clases auxiliares con visibilidad de paquete (sin `public`) por defecto
-- separar API pública estable de clases internas (`internal`)
-- evitar exponer tipos de librerías de terceros en firmas públicas de tus métodos
+- anotar una clase entidad con `@Entity`, `@Table`, `@Id` y `@GeneratedValue`
+- distinguir los 4 estados de una entidad: *transient*, *managed*, *detached* y *removed*
+- entender cómo el *dirty checking* de Hibernate genera `UPDATE` automáticos al hacer commit
 
-**Problema real:** Un método público devuelve `ArrayList<Producto>` en lugar de `List<Producto>`; meses después cambias a una lista inmutable y rompes la compilación de cinco microservicios.
+**Problema real:** Un desarrollador usa `record` para una `@Entity` o confunde cuándo hace falta llamar a `persist()` vs `merge()`, provocando errores de mapeo o actualizaciones perdidas.
 
-**Modelo mental:** La superficie pública es la fachada de una tienda: puedes reorganizar la bodega trasera cada semana sin molestar a nadie siempre que no muevas la puerta principal.
+**Modelo mental:** El `EntityManager` es una libreta de seguimiento: mientras una entidad está en estado *managed* dentro de una transacción, Hibernate compara su estado al inicio y al final y genera automáticamente el `UPDATE` SQL solo para los campos que cambiaron (*dirty checking*).
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  Pub["API pública mínima (interfaces + records)"] --> Int["Clases package-private (libres de refactorizar)"]
+  New["new Pedido() (Transient)"] -->|"persist()"| Man["Managed (en EntityManager)"]
+  Man -->|"commit / close"| Det["Detached (fuera de sesión)"]
+  Man -->|"remove()"| Rem["Removed (DELETE en commit)"]
 ```
 
-1. **Usar visibilidad mínima:** Empieza siempre sin `public` (package-private); solo haz `public` lo que realmente forma parte del contrato.
-2. **Aceptar interfaces, devolver tipos estables:** Recibe `Collection`/`List` y devuelve `List`/`Optional` sin filtrar detalles internos.
-3. **Validar fronteras con `Objects.requireNonNull`:** Documenta y verifica precondiciones al entrar en la API pública.
+1. **Incluir constructor vacío `protected`:** Hibernate instancia entidades mediante reflexión y requiere un constructor sin argumentos.
+2. **Evitar `record` como `@Entity`:** Las entidades tienen identidad mutable y proxies; usa `class` para `@Entity` y `record` para DTOs de lectura.
+3. **Configurar `ddl-auto` seguro:** En pruebas locales sirve `create-drop`, pero en producción usa siempre migraciones (Flyway) con `validate`.
 
 #### Conceptos clave
-- **Superficie pública:** Conjunto de clases, métodos, campos y excepciones accesibles desde fuera del módulo o librería.
-- **Visibilidad package-private:** Visibilidad por defecto en Java (sin modificador) que oculta clases de implementación a otros paquetes.
+- **Dirty checking:** Detección automática de cambios en entidades *managed* al cerrar la transacción para emitir el `UPDATE` sin código manual.
+- **Persistence Context:** Caché de primer nivel dentro de un `EntityManager` que garantiza una sola instancia Java por fila cargada en esa transacción.
 
 </details>
 
@@ -333,91 +369,107 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `ContratoApi.java` en `~/labs/java/tienda-aurora` separando interfaz pública estable de una implementación oculta:
+**Paso 1 — Agrega Jakarta Persistence API en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+```
+
+Y crea la carpeta del paquete JPA:
+
+```bash
+mkdir -p src/main/java/com/aurora/jpa
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jpa/PedidoEntity.java`** dentro de `~/labs/java/tienda-aurora`:
 
 ```java
-import java.util.*;
+package com.aurora.jpa;
 
-interface CatalogoApi {
-    Optional<Long> precioDe(String sku);
-    static CatalogoApi enMemoria(Map<String, Long> datos) {
-        return new CatalogoInterno(Map.copyOf(datos));
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "pedidos")
+public class PedidoEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 32)
+    private String codigo;
+
+    @Column(nullable = false)
+    private long totalCentavos;
+
+    protected PedidoEntity() {} // requerido por JPA
+
+    public PedidoEntity(String codigo, long totalCentavos) {
+        this.codigo = codigo;
+        this.totalCentavos = totalCentavos;
     }
-}
 
-final class CatalogoInterno implements CatalogoApi {
-    private final Map<String, Long> datos;
-    CatalogoInterno(Map<String, Long> datos) { this.datos = datos; }
-
-    @Override
-    public Optional<Long> precioDe(String sku) {
-        return Optional.ofNullable(datos.get(Objects.requireNonNull(sku, "sku obligatorio")));
-    }
-}
-
-public class ContratoApi {
-    public static void main(String[] args) {
-        CatalogoApi api = CatalogoApi.enMemoria(Map.of("CAF-001", 1490L));
-        System.out.println("Precio CAF-001: " + api.precioDe("CAF-001").orElse(0L));
-    }
+    public Long getId() { return id; }
+    public String getCodigo() { return codigo; }
+    public long getTotalCentavos() { return totalCentavos; }
+    public void actualizarTotal(long nuevoTotal) { this.totalCentavos = nuevoTotal; }
 }
 ```
 
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac ContratoApi.java && java ContratoApi
+gradle compileJava
 ```
 
-El cliente solo conoce `CatalogoApi` y el método fábrica estático `CatalogoApi.enMemoria(...)`; puedes cambiar `CatalogoInterno` por completo sin romper a nadie.
+El constructor `protected PedidoEntity()` permite que Hibernate cree proxies sin exponer un constructor sin validar a otros paquetes. `actualizarTotal` disparará un `UPDATE` automático en una transacción activa.
 
 **Salida esperada:**
 ```text
-Precio CAF-001: 1490
+BUILD SUCCESSFUL (PedidoEntity válida para Hibernate 6 / Jakarta Persistence 3.1)
 ```
 
-> **Trampa común:** Devolver `HashMap` o `ArrayList` concretos en la firma de una interfaz pública: congela para siempre tu implementación interna.
+> **Trampa común:** Usar `equals`/`hashCode` basados en el campo `@Id` autogenerado sin cuidado: antes de `persist()`, `id` es `null` y después cambia, rompiendo `HashSet`.
 
 **Si algo falla:**
-- **Un paquete externo no puede instanciar la implementación:** Eso es intencional; expón solo el factory method en la interfaz pública.
+- **`No default constructor for entity`:** Añade `protected PedidoEntity() {}` a tu clase `@Entity`.
 
 #### Ejercicio verificable 1
-¿Por qué conviene declarar las clases de implementación sin `public` (package-private) detrás de una interfaz pública?
+¿Por qué JPA no permite usar un `record` de Java como clase `@Entity`?
 
-**Respuesta esperada:** Para poder refactorizar o reemplazar la implementación interna sin romper a los consumidores de la API
+**Respuesta esperada:** Porque las entidades JPA requieren constructor sin argumentos y campos mutables/proxies para su ciclo de vida
 
 </details>
 
-### Tema 5: Evolucionar interfaces con default methods y @Deprecated(since, forRemoval) · Intermedio · 40 min
+### Tema 5: Relaciones (@ManyToOne / @OneToMany) y FetchType.LAZY por defecto · Intermedio · 45 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- añadir nuevas capacidades a una interfaz existente usando `default` sin romper implementaciones externas
-- anotar reemplazos con `@Deprecated(since = "...", forRemoval = true)` y Javadoc `@deprecated`
-- guiar migraciones limpias con avisos del compilador en lugar de eliminaciones bruscas
+- marcar siempre `@ManyToOne(fetch = FetchType.LAZY)` porque JPA lo deja `EAGER` por defecto
+- mantener sincronizados ambos lados de una relación bidireccional con métodos auxiliares
+- comprender qué causa `LazyInitializationException` y cómo evitarla con diseño limpio
 
-**Problema real:** Tu interfaz `Notificador` necesita soportar notificaciones con prioridad; agregar el método abstracto rompe las 8 implementaciones personalizadas de clientes.
+**Problema real:** Al cargar una lista de 500 líneas de pedido, JPA dispara 500 consultas extra innecesarias a la tabla `pedidos` porque `@ManyToOne` quedó en modo `EAGER`.
 
-**Modelo mental:** Un `default method` en una interfaz es un adaptador preinstalado: las implementaciones viejas siguen funcionando delegando al método original, y quien quiera optimizar el comportamiento nuevo puede sobrescribirlo.
+**Modelo mental:** `LAZY` significa «trae los hijos solo si te los pido explícitamente en esta consulta»; `EAGER` significa «trae siempre todo el árbol relacionado aunque solo quieras contar filas».
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  Int["interface Notificador"] --> M1["enviar(msg) (v1.0)"]
-  Int --> M2["default enviarUrgente(msg) -> enviar('[URG] '+msg) (v1.1)"]
+  Ped["PedidoEntity (1)"] -->|"OneToMany(mappedBy='pedido', LAZY)"| Lin["LineaEntity (N)"]
+  Lin -->|"@ManyToOne(fetch = FetchType.LAZY)"| Ped
 ```
 
-1. **Usar `default` al extender interfaces:** Proporciona un comportamiento razonable en términos de los métodos ya existentes.
-2. **Marcar retiros con `@Deprecated(since, forRemoval)`:** Informa desde qué versión quedó obsoleto y si se borrará en la próxima versión mayor.
-3. **Documentar el reemplazo exacto:** Un `@Deprecated` sin indicar qué usar en su lugar frustra a quien mantiene el código.
+1. **Fijar `FetchType.LAZY` en todo `@ManyToOne`:** Es una regla de oro en cualquier proyecto Hibernate profesional.
+2. **Proyectar a DTO dentro de la transacción:** Mapea las entidades a un `record` DTO antes de cerrar el `EntityManager` para evitar `LazyInitializationException`.
+3. **Evitar `CascadeType.ALL` en `@ManyToOne`:** Borrar una línea jamás debe borrar el pedido padre; `cascade` solo va del padre hacia sus hijos dependientes.
 
 #### Conceptos clave
-- **`default method`:** Método con implementación concreta dentro de una interfaz que permite evolucionar contratos sin romper implementaciones previas.
-- **`@Deprecated(since, forRemoval)`:** Anotación estándar (Java 9+) que marca APIs obsoletas indicando versión y si serán eliminadas.
+- **`FetchType.LAZY`:** Estrategia que retrasa la carga de asociaciones hasta que la consulta o código las solicita explícitamente.
+- **`LazyInitializationException`:** Excepción lanzada cuando accedes a una relación `LAZY` después de que se cerró la sesión/`EntityManager`.
 
 </details>
 
@@ -426,27 +478,147 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `EvolucionInterfaz.java` evolucionando una interfaz con un `default method` y `@Deprecated`:
+**Paso 1 — Agrega Jakarta Persistence API en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+```
+
+Y crea la carpeta del paquete JPA:
+
+```bash
+mkdir -p src/main/java/com/aurora/jpa
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jpa/LineaEntity.java`** dentro de `~/labs/java/tienda-aurora`:
 
 ```java
-interface Notificador {
-    void enviar(String mensaje);
+package com.aurora.jpa;
 
-    default void enviarUrgente(String mensaje) {
-        enviar("[URGENTE] " + mensaje);
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "lineas_pedido")
+public class LineaEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private PedidoEntity pedido;
+
+    @Column(nullable = false, length = 20)
+    private String sku;
+
+    @Column(nullable = false)
+    private int cantidad;
+
+    protected LineaEntity() {}
+
+    public LineaEntity(PedidoEntity pedido, String sku, int cantidad) {
+        this.pedido = pedido;
+        this.sku = sku;
+        this.cantidad = cantidad;
     }
 
-    @Deprecated(since = "1.2", forRemoval = true)
-    default void notificarLegacy(String mensaje) {
-        enviar(mensaje);
-    }
+    public String getSku() { return sku; }
+    public int getCantidad() { return cantidad; }
 }
+```
 
-public class EvolucionInterfaz {
-    public static void main(String[] args) {
-        Notificador consola = msg -> System.out.println("Notificación: " + msg);
-        consola.enviar("Pedido recibido");
-        consola.enviarUrgente("Pago rechazado");
+Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+
+```bash
+gradle compileJava
+```
+
+`@ManyToOne(fetch = FetchType.LAZY, optional = false)` evita consultas ocultas y declara que toda línea pertenece obligatoriamente a un `pedido_id` no nulo.
+
+**Salida esperada:**
+```text
+BUILD SUCCESSFUL (relación ManyToOne configurada en modo LAZY)
+```
+
+> **Trampa común:** Activar `open-in-view=true` para esconder `LazyInitializationException`: mantiene conexiones de base de datos abiertas mientras se renderiza la respuesta HTTP, agotando el pool en producción.
+
+**Si algo falla:**
+- **`LazyInitializationException`:** Carga la asociación explícitamente en la consulta JPQL con `JOIN FETCH` dentro de la transacción.
+
+#### Ejercicio verificable 2
+¿Cuál es el modo de carga (`FetchType`) por defecto de `@ManyToOne` en JPA y a cuál debemos cambiarlo siempre?
+
+**Respuesta esperada:** Por defecto es EAGER y debemos cambiarlo explícitamente a FetchType.LAZY
+
+</details>
+
+### Tema 6: El problema N+1 y su solución con JOIN FETCH y proyecciones DTO · Avanzado · 50 min
+
+<details open>
+<summary><strong>Capa 1 — Lectura</strong></summary>
+
+#### Objetivos
+Al terminar este tema sabrás:
+- identificar el problema N+1 activando el log SQL de Hibernate
+- resolverlo en una sola consulta usando `JOIN FETCH` en JPQL o `@EntityGraph`
+- usar proyecciones directas a `record` DTO (`SELECT new ...`) para listados de solo lectura
+
+**Problema real:** Una pantalla que en tu portátil con 5 pedidos tardaba 12 ms pasa a tardar 4 segundos en producción con 800 pedidos por ejecutar 801 queries secuenciales.
+
+**Modelo mental:** El problema N+1 es ir al supermercado a comprar una lista de 50 ingredientes haciendo 50 viajes en coche de uno en uno; `JOIN FETCH` mete todos los ingredientes en un solo viaje.
+
+#### Cómo funciona
+
+```mermaid
+flowchart LR
+  Bad["Sin JOIN FETCH: 1 query pedidos + 100 queries líneas = 101 viajes"] -.-> Slow["Latencia alta"]
+  Good["Con JOIN FETCH: 1 sola query SQL con JOIN"] --> Fast["Latencia mínima"]
+```
+
+1. **Medir siempre el número de queries:** Habilita estadísticas SQL en tests para detectar regresiones N+1 antes de desplegar.
+2. **Aplicar `JOIN FETCH` para grafos pequeños:** `SELECT DISTINCT p FROM PedidoEntity p JOIN FETCH p.lineas WHERE p.codigo = :cod` carga todo en 1 SQL.
+3. **Usar proyección DTO para listados paginados:** `SELECT new com.aurora.jpa.PedidoResumen(p.codigo, p.totalCentavos) FROM PedidoEntity p` evita cargar entidades pesadas y el *dirty checking*.
+
+#### Conceptos clave
+- **Problema N+1:** Antipatrón ORM donde 1 consulta inicial trae N filas y luego se ejecutan N consultas adicionales para cargar una relación de cada fila.
+- **Proyección DTO (`SELECT new`):** Consulta JPQL que instancia directamente un `record` liviano sin registrar entidades en el Persistence Context.
+
+</details>
+
+<details>
+<summary><strong>Capa 2 — Construcción</strong></summary>
+
+#### Implementación paso a paso
+
+**Paso 1 — Agrega Jakarta Persistence API en `build.gradle.kts`** dentro de `dependencies {}`:
+
+```kotlin
+implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+```
+
+Y crea la carpeta del paquete JPA:
+
+```bash
+mkdir -p src/main/java/com/aurora/jpa
+```
+
+**Paso 2 — Escribe `src/main/java/com/aurora/jpa/ConsultasPedido.java`** dentro de `~/labs/java/tienda-aurora`:
+
+```java
+package com.aurora.jpa;
+
+import jakarta.persistence.EntityManager;
+import java.util.List;
+
+public class ConsultasPedido {
+    public record PedidoResumen(String codigo, long totalCentavos) {}
+
+    public List<PedidoResumen> listarResumenes(EntityManager em, int limite) {
+        return em.createQuery(
+            "SELECT new com.aurora.jpa.ConsultasPedido$PedidoResumen(p.codigo, p.totalCentavos) " +
+            "FROM PedidoEntity p ORDER BY p.id DESC",
+            PedidoResumen.class
+        ).setMaxResults(limite).getResultList();
     }
 }
 ```
@@ -454,481 +626,334 @@ public class EvolucionInterfaz {
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac EvolucionInterfaz.java && java EvolucionInterfaz
+gradle compileJava
 ```
 
-La lambda `consola` solo implementa `enviar(String)`, y aun así hereda automáticamente `enviarUrgente` sin romperse.
+`SELECT new ...` pide a PostgreSQL/H2 únicamente las dos columnas `codigo` y `total_centavos`, saltándose el *dirty checking* de Hibernate y devolviendo `record`s inmutables.
 
 **Salida esperada:**
 ```text
-Notificación: Pedido recibido
-Notificación: [URGENTE] Pago rechazado
+BUILD SUCCESSFUL (proyección JPQL sin N+1 lista)
 ```
 
-**Trampa común:** Abusar de `default methods` para meter estado o lógica compleja dentro de interfaces; úsalos para evolución compatible y métodos convenientes (como `Predicate.and`).
+**Trampa común:** Combinar `JOIN FETCH` sobre una colección `@OneToMany` junto con `.setMaxResults(20)`: Hibernate avisa `HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory` y trae TODA la tabla a RAM.
 
 **Si algo falla:**
-- **Conflicto diamante entre dos interfaces con el mismo `default`:** La clase que implementa ambas debe sobrescribir el método y elegir explícitamente `InterfazA.super.metodo()`.
+- **`Unable to locate appropriate constructor` en `SELECT new`:** Verifica que el nombre completo del `record` (con `$` si es anidado) y el orden exacto de tipos coincidan con la cláusula `SELECT`.
 
 #### Ejercicio verificable 3
-¿Qué palabra clave permite añadir un método nuevo a una interfaz pública sin romper las clases que ya la implementaban?
+Si una consulta carga 50 pedidos y luego un bucle dispara 1 consulta por cada pedido para leer sus líneas, ¿cuántas consultas SQL en total se ejecutaron?
 
-**Respuesta esperada:** default
+**Respuesta esperada:** 51 consultas (1 inicial + 50 adicionales: problema N+1)
 
 </details>
 
 #### Detecta el error
 Mientras recorres una `List<Pedido>` con `for (Pedido p : pedidos)` llamas `pedidos.remove(p)` y salta `ConcurrentModificationException`. ¿Cómo eliminas de forma segura?
 
-### Tema 6: Encapsulación fuerte: module-info.java, exports y requires · Intermedio · 50 min
+## Taller 6: Productos en una base de datos real con JDBC y transacciones
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir un descriptor `module-info.java` con `exports` y `requires`
-- entender la diferencia entre el *classpath* plano tradicional y el *module-path* de JPMS
-- verificar que un paquete no exportado queda inaccesible incluso si sus clases son `public`
-
-**Problema real:** Un equipo importa una clase `public` de `com.aurora.interno.Parser` que pensabas mantener privada; al cambiarla rompes sus builds.
-
-**Modelo mental:** Un módulo JPMS es una aduana: `exports com.aurora.api;` abre solo la ventanilla oficial; el resto de paquetes (`com.aurora.interno`) quedan sellados detrás del muro aunque tengan clases `public`.
-
-#### Cómo funciona
+> **Qué vas a construir:** un `ProductoDao` sobre la base de datos H2 que inserta y busca con `PreparedStatement` (inmune a inyección SQL) y traslada stock entre bodegas dentro de una **transacción**. Lo comprobarás con pruebas automáticas y verás, quitando la transacción, cómo aparecen 50 unidades de la nada.
+> **Tiempo:** 60–75 min · **Probado con:** JDK 21 y 25, Gradle 9.2.1 y H2 2.3.232. Las salidas de este taller son reales.
+> **Requisito:** el proyecto `aurora-java` del Taller 5.
 
 ```mermaid
-flowchart LR
-  App["module com.aurora.app (requires com.aurora.dominio)"] -->|"Solo paquetes exportados"| Exp["exports com.aurora.dominio.api"]
-  App -.->|"BLOQUEADO"| Int["com.aurora.dominio.interno"]
+sequenceDiagram
+  participant D as ProductoDao
+  participant B as H2
+  D->>B: setAutoCommit(false)
+  D->>B: UPDATE BOD-B stock + 50
+  D->>B: UPDATE BOD-A stock - 50
+  B-->>D: ERROR: stock_no_negativo
+  D->>B: rollback()
+  Note over B: BOD-B vuelve a su valor anterior
 ```
 
-1. **Declarar el descriptor:** Creas `module-info.java` en la raíz del código fuente del módulo.
-2. **Exportar únicamente la API:** `exports com.aurora.dominio.api;` oculta automáticamente los demás paquetes.
-3. **Declarar dependencias explícitas:** `requires java.sql;` o `requires com.aurora.dominio;` verifica que nada falte al arrancar la JVM.
+### Paso 0. Añade H2 al proyecto
 
-#### Conceptos clave
-- **JPMS (Java Platform Module System):** Sistema nativo de módulos del JDK (Java 9+) basado en `module-info.java`.
-- **Encapsulación fuerte:** Regla de JPMS que impide acceder a paquetes no exportados incluso a sus clases `public`.
+H2 es una base de datos SQL escrita en Java que corre **dentro** de tu programa: no instalas ningún servidor. En `build.gradle.kts`, cambia el plugin `java` por `application`, agrega la dependencia y el bloque `application` al final:
 
-</details>
+```kotlin
+plugins {
+    application
+}
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+// ... repositories y java { toolchain } quedan igual ...
 
-#### Implementación paso a paso
+dependencies {
+    implementation("com.h2database:h2:2.3.232")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito:mockito-core:5.21.0")
+}
 
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+// ... tasks.test queda igual ...
 
-```bash
-mkdir -p src/com.aurora.dominio
-```
-
-**Paso 2 — Escribe `src/com.aurora.dominio/module-info.java`** dentro de `~/labs/java/tienda-aurora`:
-
-```java
-// src/com.aurora.dominio/module-info.java
-module com.aurora.dominio {
-    exports com.aurora.dominio.api;
+application {
+    mainClass = "com.aurora.datos.DemoDatos"
 }
 ```
 
-**Paso 3 — Escribe `src/com.aurora.dominio/com/aurora/dominio/api/SaludoModulo.java`**:
-
-```java
-// src/com.aurora.dominio/com/aurora/dominio/api/SaludoModulo.java
-package com.aurora.dominio.api;
-
-public class SaludoModulo {
-    public static void main(String[] args) {
-        System.out.println("Ejecutando dentro del módulo: " + SaludoModulo.class.getModule().getName());
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+El plugin `application` incluye todo lo de `java` y añade la tarea `./gradlew run`.
 
 ```bash
-mkdir -p src/com.aurora.dominio/com/aurora/dominio/api out && javac -d out --module-source-path src -m com.aurora.dominio && java --module-path out -m com.aurora.dominio/com.aurora.dominio.api.SaludoModulo
+mkdir -p src/main/java/com/aurora/datos src/test/java/com/aurora/datos
 ```
 
-Al arrancar con `--module-path` y `-m`, `SaludoModulo.class.getModule().getName()` confirma que corre como módulo nombrado `com.aurora.dominio`, no en el módulo anónimo del classpath.
+### Paso 1. La tabla protege la regla
 
-**Salida esperada:**
-```text
-Ejecutando dentro del módulo: com.aurora.dominio
-```
-
-> **Trampa común:** Tener el mismo paquete (`com.aurora.util`) repartido en dos módulos distintos (*split package*): JPMS lo prohíbe y rechaza el arranque.
-
-**Si algo falla:**
-- **`package ... is not visible`:** El paquete no fue listado con `exports` en el `module-info.java` del módulo proveedor.
-
-#### Ejercicio verificable 1
-En JPMS, ¿puede otro módulo importar una clase `public` ubicada en un paquete que NO está declarado en `exports`?
-
-**Respuesta esperada:** No, JPMS bloquea el acceso a paquetes no exportados aunque sus clases sean public
-
-</details>
-
-### Tema 7: Desacoplamiento con ServiceLoader (provides / uses) · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- descubrir implementaciones desacopladas en tiempo de ejecución usando `java.util.ServiceLoader`
-- declarar proveedores y consumidores de servicios con `provides ... with` y `uses`
-- entender cómo JDBC carga drivers automáticamente sin `Class.forName`
-
-**Problema real:** Quieres soportar nuevos proveedores de envío (DHL, FedEx, Local) instalando un JAR adicional sin recompilar ni editar el núcleo de `aurora-java`.
-
-**Modelo mental:** `uses` publica un anuncio de trabajo («necesito implementaciones de `Transportista`»); `provides ... with` entrega la hoja de vida; y `ServiceLoader.load(...)` realiza la conexión automática.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Core["Núcleo (uses Transportista)"] --> SL["ServiceLoader.load(Transportista.class)"]
-  SL --> P1["Plugin A (provides Transportista with EnviosLocal)"]
-  SL --> P2["Plugin B (provides Transportista with EnviosExpress)"]
-```
-
-1. **Definir la interfaz SPI:** Una interfaz pública en el módulo de API (`Transportista`).
-2. **Registrar proveedor en `module-info.java`:** `provides com.aurora.spi.Transportista with com.aurora.local.EnvioLocal;` (o en `META-INF/services/` en classpath).
-3. **Iterar proveedores con `ServiceLoader`:** `ServiceLoader.load(Transportista.class).stream()` carga implementaciones de forma perezosa.
-
-#### Conceptos clave
-- **SPI (Service Provider Interface):** Interfaz diseñada para ser implementada por plugins externos descubiertos en runtime.
-- **`ServiceLoader`:** Utilidad estándar del JDK que localiza e instancia implementaciones de una SPI.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoSpi.java` para comprobar cómo el JDK mismo descubre servicios con `ServiceLoader` (por ejemplo, proveedores de `ToolProvider` como `javac`):
+**Archivo:** `src/main/java/com/aurora/datos/ProductoDao.java`
 
 ```java
-import java.util.ServiceLoader;
-import java.util.spi.ToolProvider;
+package com.aurora.datos;
 
-public class DemoSpi {
-    public static void main(String[] args) {
-        System.out.println("Herramientas descubiertas vía ServiceLoader en este JDK:");
-        ServiceLoader.load(ToolProvider.class).stream()
-            .map(p -> p.get().name())
-            .sorted()
-            .limit(6)
-            .forEach(nombre -> System.out.println(" - " + nombre));
-    }
-}
-```
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Optional;
 
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+public class ProductoDao {
 
-```bash
-javac DemoSpi.java && java DemoSpi
-```
+    public record Producto(String sku, String nombre, int stock) {}
 
-Sin importar clases internas del compilador, `ServiceLoader` descubre dinámicamente herramientas del JDK como `jar`, `javac`, `javadoc` o `javap` registradas como proveedores `ToolProvider`.
+    private final Connection conexion;
 
-**Salida esperada:**
-```text
-Herramientas descubiertas vía ServiceLoader en este JDK:
- - jar
- - javac
- - javadoc
- - javap
- - jdeps
- - jlink
-```
-
-**Trampa común:** Olvidar `uses MiInterfaz;` en el `module-info.java` del consumidor al trabajar en `--module-path`: `ServiceLoader` devuelve cero proveedores silenciosamente.
-
-**Si algo falla:**
-- **Lista vacía en classpath:** Asegúrate de tener el archivo `META-INF/services/<nombre.completo.Interfaz>` con el nombre de la clase proveedora dentro.
-
-#### Ejercicio verificable 3
-¿Qué clase estándar del JDK descubre implementaciones de una interfaz (SPI) registradas en `module-info.java` o `META-INF/services/`?
-
-**Respuesta esperada:** ServiceLoader
-
-</details>
-
-#### Detecta el error
-Un endpoint compara tokens con `if (token == "secreto")` y devuelve `false` aunque el texto sea idéntico. ¿Qué compara `==` en objetos Java frente a `.equals()`?
-
-## Taller 8: Reglas de precio extensibles con plugins
-
-> **Qué vas a construir:** un núcleo de precios (`nucleo.jar`) que combina cuatro patrones: **Strategy** (una regla por nivel de cliente), **Builder** (armar la cotización paso a paso), **Decorator** (auditar cada regla sin tocarla) y **ServiceLoader** (descubrir reglas nuevas que vienen en otro `.jar`). Al final, añadirás un descuento de Black Friday **sin recompilar** el núcleo.
-> **Tiempo:** 75–90 min · **Probado con:** JDK 25 (sirve desde JDK 21). Las salidas de este taller son reales.
-
-```mermaid
-flowchart LR
-  subgraph N["nucleo.jar (no cambia)"]
-    CA["Caja"] --> CO["Cotizacion.Builder"]
-    CO --> RP["ReglaPrecio (interfaz pública)"]
-    RE["Reglas: ORO, PLATA, BASE, IVA"] -.implementa.-> RP
-  end
-  subgraph P["blackfriday.jar (plugin)"]
-    BF["DescuentoBlackFriday"] -.implementa.-> RP
-  end
-  CA -->|"ServiceLoader.load"| BF
-```
-
-### Paso 0. Estructura de carpetas
-
-Aquí no usas Gradle: compilarás a mano para **ver** qué es un `.jar` y cómo se arma un classpath. En `~/labs/java/tienda-aurora`:
-
-```bash
-mkdir -p taller-precios && cd taller-precios
-mkdir -p nucleo/src/aurora/precios plugin/src/aurora/blackfriday plugin/src/META-INF/services
-```
-
-### Paso 1. La única interfaz pública (y un Decorator)
-
-`ReglaPrecio` es el **contrato** entre el núcleo y cualquier plugin. Mantenlo pequeño: cada método público es una promesa que no podrás romper sin afectar a quienes lo usan.
-
-**Archivo:** `nucleo/src/aurora/precios/ReglaPrecio.java`
-
-```java
-package aurora.precios;
-
-public interface ReglaPrecio {
-    String nombre();
-
-    long aplicar(long centavos);
-
-    default ReglaPrecio auditada() {
-        ReglaPrecio original = this;
-        return new ReglaPrecio() {
-            public String nombre() {
-                return original.nombre();
-            }
-
-            public long aplicar(long centavos) {
-                long resultado = original.aplicar(centavos);
-                System.out.printf("  [auditoría] %-14s %8d -> %8d%n", nombre(), centavos, resultado);
-                return resultado;
-            }
-        };
-    }
-}
-```
-
-`auditada()` es un **Decorator**: devuelve otra `ReglaPrecio` que envuelve a la original, hace lo mismo y además imprime el antes y el después. Como es un método `default`, se añadió a la interfaz sin obligar a cambiar ninguna implementación existente: así se evoluciona una API pública.
-
-### Paso 2. Builder para la cotización
-
-**Archivo:** `nucleo/src/aurora/precios/Cotizacion.java`
-
-```java
-package aurora.precios;
-
-import java.util.ArrayList;
-import java.util.List;
-
-public final class Cotizacion {
-    private final long precioBase;
-    private final List<ReglaPrecio> reglas;
-
-    private Cotizacion(Builder b) {
-        this.precioBase = b.precioBase;
-        this.reglas = List.copyOf(b.reglas);
+    public ProductoDao(Connection conexion) {
+        this.conexion = conexion;
     }
 
-    public static Builder builder(long precioBase) {
-        return new Builder(precioBase);
-    }
-
-    public long total() {
-        long valor = precioBase;
-        for (ReglaPrecio regla : reglas) {
-            valor = regla.aplicar(valor);
+    public void crearTabla() throws SQLException {
+        try (Statement st = conexion.createStatement()) {
+            st.execute("""
+                    CREATE TABLE producto (
+                        sku    VARCHAR(8)  PRIMARY KEY,
+                        nombre VARCHAR(80) NOT NULL,
+                        stock  INT NOT NULL CONSTRAINT stock_no_negativo CHECK (stock >= 0)
+                    )""");
         }
-        return valor;
     }
 
-    public static final class Builder {
-        private final long precioBase;
-        private final List<ReglaPrecio> reglas = new ArrayList<>();
+    // Pasos 2 y 3
+}
+```
 
-        private Builder(long precioBase) {
-            if (precioBase <= 0) {
-                throw new IllegalArgumentException("Precio base inválido: " + precioBase);
+`CHECK (stock >= 0)` hace que **la base de datos** rechace cualquier stock negativo, venga de tu código o de otro sistema. Le pones nombre (`stock_no_negativo`) para que el error diga qué regla se violó.
+
+### Paso 2. Insertar y buscar con PreparedStatement
+
+Pega estos métodos en `ProductoDao`:
+
+```java
+    public void insertar(Producto p) throws SQLException {
+        String sql = "INSERT INTO producto (sku, nombre, stock) VALUES (?, ?, ?)";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, p.sku());
+            ps.setString(2, p.nombre());
+            ps.setInt(3, p.stock());
+            ps.executeUpdate();
+        }
+    }
+
+    public Optional<Producto> buscar(String sku) throws SQLException {
+        String sql = "SELECT sku, nombre, stock FROM producto WHERE sku = ?";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, sku);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return Optional.empty();
+                }
+                return Optional.of(new Producto(rs.getString("sku"), rs.getString("nombre"), rs.getInt("stock")));
             }
-            this.precioBase = precioBase;
         }
+    }
+```
 
-        public Builder regla(ReglaPrecio regla) {
-            reglas.add(regla);
-            return this;
+Cada `?` es un hueco que el driver rellena **como dato**, nunca como parte del SQL. Por eso un texto como `BOD-A' OR '1'='1` se busca literalmente y no devuelve todos los productos. Nunca armes SQL concatenando: `"... WHERE sku = '" + sku + "'"` es la puerta de entrada de la inyección SQL.
+
+### Paso 3. Trasladar stock en una transacción
+
+```java
+    public void trasladar(String desde, String hacia, int unidades) throws SQLException {
+        String sql = "UPDATE producto SET stock = stock + ? WHERE sku = ?";
+        boolean autoCommitPrevio = conexion.getAutoCommit();
+        conexion.setAutoCommit(false);
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setInt(1, unidades);
+            ps.setString(2, hacia);
+            ps.executeUpdate();
+
+            ps.setInt(1, -unidades);
+            ps.setString(2, desde);
+            ps.executeUpdate();
+
+            conexion.commit();
+        } catch (SQLException e) {
+            conexion.rollback();
+            throw e;
+        } finally {
+            conexion.setAutoCommit(autoCommitPrevio);
         }
+    }
+```
 
-        public Cotizacion build() {
-            return new Cotizacion(this);
+| Línea | Qué garantiza |
+|---|---|
+| `setAutoCommit(false)` | Los dos `UPDATE` quedan pendientes; nadie más los ve todavía. |
+| `commit()` | Solo si ambos funcionaron, se guardan juntos. |
+| `rollback()` en el `catch` | Si cualquiera falla, se deshacen **los dos**. |
+| `throw e` | Quien llamó se entera del error; tragárselo ocultaría el problema. |
+| `finally` | Deja la conexión como estaba, pase lo que pase. |
+
+### Paso 4. Pruebas automáticas contra una base en memoria
+
+`jdbc:h2:mem:prueba` crea una base nueva en memoria que desaparece al cerrar la conexión: cada prueba empieza limpia.
+
+**Archivo:** `src/test/java/com/aurora/datos/ProductoDaoTest.java`
+
+```java
+package com.aurora.datos;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import com.aurora.datos.ProductoDao.Producto;
+
+class ProductoDaoTest {
+
+    private Connection conexion;
+    private ProductoDao dao;
+
+    @BeforeEach
+    void abrir() throws SQLException {
+        conexion = DriverManager.getConnection("jdbc:h2:mem:prueba;DB_CLOSE_DELAY=0", "sa", "");
+        dao = new ProductoDao(conexion);
+        dao.crearTabla();
+        dao.insertar(new Producto("BOD-A", "Teclado A", 10));
+        dao.insertar(new Producto("BOD-B", "Teclado B", 2));
+    }
+
+    @AfterEach
+    void cerrar() throws SQLException {
+        conexion.close();
+    }
+
+    @Test
+    void trasladoValidoMueveLasUnidades() throws SQLException {
+        dao.trasladar("BOD-A", "BOD-B", 3);
+        assertEquals(7, dao.buscar("BOD-A").orElseThrow().stock());
+        assertEquals(5, dao.buscar("BOD-B").orElseThrow().stock());
+    }
+
+    @Test
+    void trasladoInvalidoNoDejaNadaAMedias() throws SQLException {
+        assertThrows(SQLException.class, () -> dao.trasladar("BOD-A", "BOD-B", 50));
+        assertEquals(10, dao.buscar("BOD-A").orElseThrow().stock());
+        assertEquals(2, dao.buscar("BOD-B").orElseThrow().stock());
+    }
+
+    @Test
+    void laInyeccionSqlNoDevuelveNada() throws SQLException {
+        assertTrue(dao.buscar("BOD-A' OR '1'='1").isEmpty());
+    }
+}
+```
+
+### Paso 5. Un programa para verlo funcionar
+
+**Archivo:** `src/main/java/com/aurora/datos/DemoDatos.java`
+
+```java
+package com.aurora.datos;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+import com.aurora.datos.ProductoDao.Producto;
+
+public class DemoDatos {
+    public static void main(String[] args) throws SQLException {
+        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:aurora", "sa", "")) {
+            ProductoDao dao = new ProductoDao(c);
+            dao.crearTabla();
+            dao.insertar(new Producto("BOD-A", "Teclado (bodega A)", 10));
+            dao.insertar(new Producto("BOD-B", "Teclado (bodega B)", 2));
+
+            dao.trasladar("BOD-A", "BOD-B", 3);
+            System.out.println("Tras trasladar 3: " + dao.buscar("BOD-A").orElseThrow() + " | " + dao.buscar("BOD-B").orElseThrow());
+
+            try {
+                dao.trasladar("BOD-A", "BOD-B", 50);
+            } catch (SQLException e) {
+                System.out.println("Traslado de 50 rechazado: " + e.getMessage().lines().findFirst().orElse(""));
+            }
+            System.out.println("Después del rollback: " + dao.buscar("BOD-A").orElseThrow() + " | " + dao.buscar("BOD-B").orElseThrow());
+
+            String ataque = "BOD-A' OR '1'='1";
+            System.out.println("Búsqueda con inyección SQL: " + dao.buscar(ataque));
         }
     }
 }
 ```
 
-El constructor de `Cotizacion` es `private`: la única forma de crearla es el `Builder`, que valida el precio y acumula reglas. Cada `regla(...)` devuelve `this`, por eso se pueden encadenar llamadas.
-
-### Paso 3. Strategy con lambdas
-
-**Archivo:** `nucleo/src/aurora/precios/Reglas.java`
-
-```java
-package aurora.precios;
-
-import java.util.Map;
-import java.util.function.LongUnaryOperator;
-
-public final class Reglas {
-    private Reglas() {}
-
-    public static ReglaPrecio de(String nombre, LongUnaryOperator calculo) {
-        return new ReglaPrecio() {
-            public String nombre() {
-                return nombre;
-            }
-
-            public long aplicar(long centavos) {
-                return calculo.applyAsLong(centavos);
-            }
-        };
-    }
-
-    public static final Map<String, ReglaPrecio> POR_NIVEL = Map.of(
-            "ORO", de("nivel ORO", c -> c - c * 15 / 100),
-            "PLATA", de("nivel PLATA", c -> c - c * 8 / 100),
-            "BASE", de("nivel BASE", c -> c));
-
-    public static final ReglaPrecio IVA = de("IVA 19 %", c -> c + c * 19 / 100);
-}
+```bash
+./gradlew test run --console=plain
 ```
 
-Antes, una regla nueva era una clase nueva o un `case` más en un `switch`. Con `Reglas.de(nombre, lambda)` una estrategia cabe en una línea, y `POR_NIVEL` elige la correcta por clave sin un solo `if`.
+**Salida real (resumida):**
+```text
+ProductoDaoTest > laInyeccionSqlNoDevuelveNada() PASSED
+ProductoDaoTest > trasladoInvalidoNoDejaNadaAMedias() PASSED
+ProductoDaoTest > trasladoValidoMueveLasUnidades() PASSED
 
-### Paso 4. La caja que descubre plugins
+> Task :run
+Tras trasladar 3: Producto[sku=BOD-A, nombre=Teclado (bodega A), stock=7] | Producto[sku=BOD-B, nombre=Teclado (bodega B), stock=5]
+Traslado de 50 rechazado: Check constraint violation: "STOCK_NO_NEGATIVO: "; SQL statement:
+Después del rollback: Producto[sku=BOD-A, nombre=Teclado (bodega A), stock=7] | Producto[sku=BOD-B, nombre=Teclado (bodega B), stock=5]
+Búsqueda con inyección SQL: Optional.empty
 
-**Archivo:** `nucleo/src/aurora/precios/Caja.java`
-
-```java
-package aurora.precios;
-
-import java.util.ServiceLoader;
-
-public class Caja {
-    public static void main(String[] args) {
-        String nivel = args.length > 0 ? args[0] : "BASE";
-
-        Cotizacion.Builder cotizacion = Cotizacion.builder(98900)
-                .regla(Reglas.POR_NIVEL.get(nivel).auditada());
-
-        for (ReglaPrecio extra : ServiceLoader.load(ReglaPrecio.class)) {
-            System.out.println("Plugin encontrado: " + extra.nombre());
-            cotizacion.regla(extra.auditada());
-        }
-
-        long total = cotizacion.regla(Reglas.IVA.auditada()).build().total();
-        System.out.printf("Total para %s: $%d.%02d%n", nivel, total / 100, total % 100);
-    }
-}
+BUILD SUCCESSFUL in 6s
 ```
 
-`ServiceLoader.load(ReglaPrecio.class)` busca en el classpath archivos `META-INF/services/aurora.precios.ReglaPrecio` y crea las clases que nombran. El núcleo **no sabe** que existe Black Friday.
+### Paso 6. Compruébalo sin transacción
 
-### Paso 5. Compila y ejecuta el núcleo solo
+Para ver por qué existe la transacción, comenta temporalmente tres líneas de `trasladar`: `conexion.setAutoCommit(false);`, `conexion.commit();` y `conexion.rollback();`. Ejecuta de nuevo:
 
 ```bash
-javac -d nucleo/out $(find nucleo/src -name '*.java')
-jar --create --file nucleo.jar -C nucleo/out .
-java -cp nucleo.jar aurora.precios.Caja ORO
+./gradlew test run --console=plain
 ```
 
-En Windows (PowerShell), compila con `javac -d nucleo/out (Get-ChildItem -Recurse nucleo/src -Filter *.java).FullName`.
-
-**Salida real:**
+**Salida real (resumida):**
 ```text
-  [auditoría] nivel ORO         98900 ->    84065
-  [auditoría] IVA 19 %          84065 ->   100037
-Total para ORO: $1000.37
+ProductoDaoTest > trasladoInvalidoNoDejaNadaAMedias() FAILED
+Después del rollback: Producto[sku=BOD-A, nombre=Teclado (bodega A), stock=7] | Producto[sku=BOD-B, nombre=Teclado (bodega B), stock=55]
 ```
 
-### Paso 6. Crea el plugin en otro jar
-
-**Archivo:** `plugin/src/aurora/blackfriday/DescuentoBlackFriday.java`
-
-```java
-package aurora.blackfriday;
-
-import aurora.precios.ReglaPrecio;
-
-public class DescuentoBlackFriday implements ReglaPrecio {
-    @Override
-    public String nombre() {
-        return "Black Friday";
-    }
-
-    @Override
-    public long aplicar(long centavos) {
-        return Math.max(0, centavos - 10000);
-    }
-}
-```
-
-Y el archivo de registro, que es lo que `ServiceLoader` lee. Su **nombre** es el de la interfaz y su **contenido** es la clase que la implementa:
-
-**Archivo:** `plugin/src/META-INF/services/aurora.precios.ReglaPrecio`
-
-```text
-aurora.blackfriday.DescuentoBlackFriday
-```
-
-Compila el plugin contra el núcleo y empaquétalo:
-
-```bash
-javac -cp nucleo.jar -d plugin/out $(find plugin/src -name '*.java')
-cp -r plugin/src/META-INF plugin/out/
-jar --create --file blackfriday.jar -C plugin/out .
-```
-
-### Paso 7. Ejecuta con el plugin
-
-El núcleo es **el mismo** `nucleo.jar` de antes; solo cambia el classpath. En Windows el separador es `;` en lugar de `:`.
-
-```bash
-java -cp nucleo.jar:blackfriday.jar aurora.precios.Caja ORO
-```
-
-**Salida real:**
-```text
-Plugin encontrado: Black Friday
-  [auditoría] nivel ORO         98900 ->    84065
-  [auditoría] Black Friday      84065 ->    74065
-  [auditoría] IVA 19 %          74065 ->    88137
-Total para ORO: $881.37
-```
-
-**Comprueba:** el descuento de $100.00 (10000 centavos) se aplicó entre el nivel y el IVA, en el orden en que el `Builder` recibió las reglas. Quita `blackfriday.jar` del classpath y vuelves a `$1000.37`: activar o desactivar la promoción es desplegar o retirar un archivo.
+La bodega B ganó 50 teclados que nunca salieron de la bodega A: el primer `UPDATE` se guardó solo y el segundo falló. En un sistema real eso es inventario fantasma o dinero duplicado. Quita los comentarios y confirma que las pruebas vuelven a pasar.
 
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| No aparece `Plugin encontrado` | El archivo de `META-INF/services` no quedó dentro del jar, o su nombre tiene un error | Revisa con `jar --list --file blackfriday.jar`; debe aparecer `META-INF/services/aurora.precios.ReglaPrecio`. |
-| `ServiceConfigurationError: ... not a subtype` | La clase del plugin no implementa `ReglaPrecio` | Añade `implements ReglaPrecio`. |
-| `ServiceConfigurationError: ... Provider ... not found` | El nombre de clase del archivo de servicios no coincide con el paquete real | Debe ser el nombre completo: `aurora.blackfriday.DescuentoBlackFriday`. |
-| `package aurora.precios does not exist` al compilar el plugin | Falta `-cp nucleo.jar` | El plugin necesita ver la interfaz para compilar. |
-| `NullPointerException` en `Caja` | Pasaste un nivel que no existe (por ejemplo `oro` en minúscula) | Usa `ORO`, `PLATA` o `BASE`; como reto, valida el argumento. |
+| `No suitable driver found for jdbc:h2:mem:...` | Falta la dependencia de H2 | Revisa `implementation("com.h2database:h2:2.3.232")` y vuelve a ejecutar. |
+| `Table "PRODUCTO" already exists` | Dos pruebas comparten la misma base en memoria | Usa `DB_CLOSE_DELAY=0` y cierra la conexión en `@AfterEach`. |
+| `Task 'run' not found` | Sigues con el plugin `java` | Cambia a `application` y añade el bloque `application { mainClass = ... }`. |
+| `Parameter "#1" is not set` | Un `?` sin su `setString`/`setInt` | Cuenta los `?` del SQL y los `set...` que haces: deben coincidir en número y orden (empiezan en 1). |
+| `unreported exception SQLException` | Falta `throws SQLException` | JDBC declara esa excepción verificada en casi todos sus métodos. |
 
 ### Retos para afianzar
 
-1. Crea un segundo plugin, `EnvioGratis`, en su propio jar, y ejecuta con los dos plugins a la vez.
-2. Añade a `ReglaPrecio` un método `default int prioridad() { return 100; }` y ordena los plugins por prioridad antes de agregarlos. Comprueba que el plugin de Black Friday sigue compilando sin cambios.
-3. Haz que `Caja` responda con un mensaje claro si el nivel no existe, en lugar de lanzar `NullPointerException`.
+1. Añade `List<Producto> conStockBajo(int minimo)` con `WHERE stock < ?` y una prueba.
+2. Haz que `trasladar` lance `IllegalArgumentException` si `desde` y `hacia` son el mismo SKU, **antes** de abrir la transacción.
+3. Cambia la URL a `jdbc:h2:./aurora` (archivo en disco), ejecuta dos veces `./gradlew run` y explica el error que aparece la segunda vez.

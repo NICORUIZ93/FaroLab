@@ -1,40 +1,40 @@
-# Módulo 4: Proyecto final integrador: motor aurora-java de cero a producción
+# Módulo 10: Diseño profesional: patrones, APIs públicas y módulos
 
-Unes todo el curso en un solo proyecto: dominio inmutable y sellado, pruebas, persistencia y empaquetado, listo para pasar a Spring Boot.
+Aplicas los patrones que de verdad se usan en Java moderno, diseñas APIs que pueden evolucionar sin romper a nadie y encapsulas con módulos. Cierra con el **Taller 8**: un sistema de reglas de precio extensible con plugins.
 
 ## Aprende construyendo
 
-### Tema 1: Arquitectura del núcleo de dominio inmutable y sellado · Avanzado · 50 min
+### Tema 1: Builder fluido para configuraciones con múltiples parámetros opcionales · Intermedio · 45 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- integrar `record`, `sealed interface`, `enum`, `BigDecimal`/`long` y reglas encapsuladas en un núcleo sin dependencias externas
-- separar claramente dominio puro de infraestructura (puertos e interfaces)
-- validar todas las invariantes de un pedido desde el constructor
+- reemplazar constructores telescópicos ilegibles de 7 argumentos por un `Builder` con nombres claros
+- validar todas las reglas de consistencia dentro de `.build()` antes de devolver un objeto inmutable
+- saber cuándo un `record` simple basta y cuándo realmente conviene un `Builder`
 
-**Problema real:** Muchos cursos terminan con fragmentos sueltos sin mostrar cómo encajan realmente `record`, `sealed`, `ConcurrentHashMap`, `ExecutorService` y `Optional` en una sola aplicación limpia.
+**Problema real:** Alguien llama `new Envio(true, false, 500, 1200, "CO", "BOG")` y confunde el primer `boolean` (`asegurado`) con el segundo (`fragil`).
 
-**Modelo mental:** El núcleo de dominio es el motor del automóvil: funciona y se prueba en el banco de pruebas sin necesidad de conectar el chasis ni la base de datos.
+**Modelo mental:** Un `Builder` es un formulario por pasos que vas llenando con etiquetas claras (`.asegurado(true).ciudad("BOG")`) y que al pulsar `.build()` revisa todo y te entrega una copia inmutable sellada.
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  Dom["Núcleo puro (record Pedido + sealed ResultadoPedido)"] --> Port["Puerto InventarioPort"]
-  Port -.-> Mem["Adaptador ConcurrentHashMap"]
-  Port -.-> Sql["Adaptador JDBC/H2"]
+  B["ConfigEnvio.builder('CAF-001')"] --> S1[".prioritario(true)"]
+  S1 --> S2[".seguroCentavos(400)"]
+  S2 --> Build[".build() -> valida e inmutabiliza"]
 ```
 
-1. **Definir tipos de dominio sellados:** `sealed interface ResultadoReserva permits Aprobada, Rechazada` elimina estados ambiguos.
-2. **Declarar el puerto de inventario:** Una interfaz pequeña desacopla el motor de si los datos viven en memoria o en PostgreSQL.
-3. **Mantener cero librerías en el dominio:** Solo Java estándar (`java.util`, `java.time`, `java.math`).
+1. **Exigir obligatorios en `builder(sku)`:** Así es imposible construir el objeto sin los campos mínimos requeridos.
+2. **Usar `static class Builder`:** Recuerda el Módulo 1: `static` evita referencias ocultas.
+3. **Validar en `build()`:** Todas las invariantes cruzadas se comprueban en un único punto antes de instanciar el `record`.
 
 #### Conceptos clave
-- **Arquitectura por puertos y adaptadores:** Separación donde el dominio define interfaces (puertos) y la infraestructura las implementa (adaptadores).
-- **Capstone:** Proyecto integrador final que sintetiza y verifica todas las competencias de la ruta.
+- **Constructor telescópico:** Antipatrón de sobrecargar muchos constructores con largas listas de parámetros difíciles de leer.
+- **Patrón Builder:** Objeto auxiliar fluido que construye paso a paso una instancia compleja e inmutable.
 
 </details>
 
@@ -43,76 +43,39 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `MotorAuroraFinal.java` en `~/labs/java/tienda-aurora` combinando dominio sellado, concurrencia con Virtual Threads y verificación en vivo:
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoBuilder.java` en `~/labs/java/tienda-aurora` implementando un Builder limpio sobre un `record`:
 
 ```java
-import java.time.Instant;
-import java.util.*;
-import java.util.concurrent.*;
+record ConfigEnvio(String sku, boolean prioritario, long seguroCentavos, String destino) {
+    static Builder builder(String sku) { return new Builder(sku); }
 
-sealed interface ResultadoReserva permits Aprobada, Rechazada {}
-record Aprobada(String pedidoId, String sku, long totalCentavos, Instant en) implements ResultadoReserva {}
-record Rechazada(String pedidoId, String motivo) implements ResultadoReserva {}
+    static final class Builder {
+        private final String sku;
+        private boolean prioritario = false;
+        private long seguroCentavos = 0L;
+        private String destino = "LOCAL";
 
-interface InventarioPort {
-    boolean reservar(String sku, int cantidad);
-    int stockActual(String sku);
+        private Builder(String sku) { this.sku = sku; }
+        Builder prioritario(boolean v) { this.prioritario = v; return this; }
+        Builder seguroCentavos(long v) { this.seguroCentavos = v; return this; }
+        Builder destino(String v) { this.destino = v; return this; }
+
+        ConfigEnvio build() {
+            if (sku == null || sku.isBlank()) throw new IllegalArgumentException("SKU obligatorio");
+            if (seguroCentavos < 0) throw new IllegalArgumentException("Seguro inválido");
+            return new ConfigEnvio(sku, prioritario, seguroCentavos, destino);
+        }
+    }
 }
 
-final class InventarioEnMemoria implements InventarioPort {
-    private final ConcurrentHashMap<String, Integer> stock = new ConcurrentHashMap<>();
-    InventarioEnMemoria(Map<String, Integer> inicial) { stock.putAll(inicial); }
-
-    @Override
-    public boolean reservar(String sku, int cantidad) {
-        boolean[] ok = {false};
-        stock.compute(sku, (k, disp) -> {
-            if (disp != null && disp >= cantidad) { ok[0] = true; return disp - cantidad; }
-            return disp;
-        });
-        return ok[0];
-    }
-
-    @Override
-    public int stockActual(String sku) { return stock.getOrDefault(sku, 0); }
-}
-
-public class MotorAuroraFinal {
-    private final InventarioPort inventario;
-    private final Map<String, Long> precios;
-
-    MotorAuroraFinal(InventarioPort inventario, Map<String, Long> precios) {
-        this.inventario = inventario;
-        this.precios = Map.copyOf(precios);
-    }
-
-    ResultadoReserva procesar(String pedidoId, String sku, int cantidad) {
-        if (cantidad <= 0) return new Rechazada(pedidoId, "Cantidad inválida");
-        Long precio = precios.get(sku);
-        if (precio == null) return new Rechazada(pedidoId, "SKU inexistente");
-        if (!inventario.reservar(sku, cantidad)) return new Rechazada(pedidoId, "Sin stock");
-        return new Aprobada(pedidoId, sku, precio * cantidad, Instant.now());
-    }
-
-    public static void main(String[] args) throws Exception {
-        InventarioPort inv = new InventarioEnMemoria(Map.of("CAF-001", 3));
-        MotorAuroraFinal motor = new MotorAuroraFinal(inv, Map.of("CAF-001", 1490L));
-
-        List<Future<ResultadoReserva>> futuros = new ArrayList<>();
-        try (ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 1; i <= 5; i++) {
-                String id = "PED-" + i;
-                futuros.add(exec.submit(() -> motor.procesar(id, "CAF-001", 1)));
-            }
-        }
-        long aprobados = 0, rechazados = 0;
-        for (Future<ResultadoReserva> f : futuros) {
-            switch (f.get()) {
-                case Aprobada a -> aprobados++;
-                case Rechazada r -> rechazados++;
-            }
-        }
-        System.out.println("Aprobados=" + aprobados + " | Rechazados=" + rechazados + " | Stock restante=" + inv.stockActual("CAF-001"));
+public class DemoBuilder {
+    public static void main(String[] args) {
+        ConfigEnvio envio = ConfigEnvio.builder("CAF-001")
+            .prioritario(true)
+            .seguroCentavos(450L)
+            .destino("BOGOTA")
+            .build();
+        System.out.println(envio);
     }
 }
 ```
@@ -120,58 +83,59 @@ public class MotorAuroraFinal {
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac MotorAuroraFinal.java && java MotorAuroraFinal
+javac DemoBuilder.java && java DemoBuilder
 ```
 
-Cinco pedidos llegan en paralelo por Virtual Threads por solo 3 unidades de `CAF-001`: exactamente 3 resultan `Aprobada`, 2 `Rechazada("Sin stock")` y el stock termina en `0` sin ninguna condición de carrera.
+El código que construye `ConfigEnvio` se lee como una frase, no permite olvidar `sku` ni poner un seguro negativo, y devuelve un `record` inmutable.
 
 **Salida esperada:**
 ```text
-Aprobados=3 | Rechazados=2 | Stock restante=0
+ConfigEnvio[sku=CAF-001, prioritario=true, seguroCentavos=450, destino=BOGOTA]
 ```
 
-> **Trampa común:** Mezclar `System.out.println` o SQL directo dentro de `procesar(...)`: mantener el método retornando `ResultadoReserva` lo vuelve 100 % testeable.
+> **Trampa común:** Crear un Builder para un `record` de 2 campos: solo añade código inútil donde `new Dinero(1490, "USD")` ya es cristalino.
 
 **Si algo falla:**
-- **Error en `switch (f.get())`:** Asegúrate de compilar con JDK 21+ que soporta *pattern matching for switch*.
+- **Campos obligatorios quedaron en `null`:** Muévelos como parámetros del método estático `builder(obligatorio1, obligatorio2)`.
 
 #### Ejercicio verificable 1
-En `MotorAuroraFinal`, si llegan 5 solicitudes simultáneas de 1 unidad para un stock inicial de 3, ¿cuántas se aprueban y cuánto stock queda?
+¿Dónde deben ubicarse las validaciones de consistencia entre campos dentro del patrón Builder?
 
-**Respuesta esperada:** 3 aprobadas, 2 rechazadas y 0 de stock restante
+**Respuesta esperada:** Dentro del método build() antes de construir y devolver la instancia inmutable
 
 </details>
 
-### Tema 2: Auditoría de calidad: pruebas, cobertura y cierre sin fugas · Avanzado · 45 min
+### Tema 2: Strategy y Factory idiomáticos con lambdas y Map · Intermedio · 45 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- verificar la suite completa del proyecto con un solo comando reproducible (`./gradlew clean check`)
-- comprobar invariantes de concurrencia, validación de bordes y cierre limpio de recursos
-- generar un informe de auditoría listo para portafolio o revisión técnica
+- implementar el patrón Strategy con interfaces funcionales sin crear decenas de archivos innecesarios
+- seleccionar implementaciones dinámicamente mediante una Factory respaldada por `Map`
+- abrir el diseño a nuevas estrategias sin modificar el despachador central (principio Open/Closed)
 
-**Problema real:** Entregas un repositorio donde el `README` no dice qué JDK usar, faltan pruebas de concurrencia y nadie logra reproducir la ejecución en otra máquina.
+**Problema real:** Un `switch` gigante de 150 líneas decide cómo calcular impuestos para 12 países y se duplica en facturación y cotización.
 
-**Modelo mental:** La verificación automatizada es la firma de calidad del ingeniero: convierte «creo que funciona» en «estas pruebas reproducibles demuestran que funciona».
+**Modelo mental:** La Factory es un tablero de fichas: le das la clave `"CO"` o `"MX"` y te entrega la estrategia exacta (`UnaryOperator<Long>`) lista para aplicar.
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  Code["aurora-java"] --> Check["./gradlew clean check"]
-  Check --> Unit["Pruebas unitarias + concurrencia"]
-  Check --> Jfr["Perfil JFR sin fugas"]
+  Key["Código país: 'CO'"] --> Fac["Map<String, ReglaImpuesto> (Factory)"]
+  Fac --> Strat["Estrategia IVA 19%"]
+  Strat --> Out["Total con impuesto"]
 ```
 
-1. **Probar casos límite y concurrencia:** Verifica cantidad `0`, SKU inexistente y 100 hilos compitiendo por stock limitado.
-2. **Documentar en `README.md`:** Incluye versión exacta del JDK (21+), comando de compilación/pruebas y salida esperada.
-3. **Revisar salud con `jfr`:** Graba una corrida rápida confirmando memoria acotada y cero hilos colgados al salir.
+1. **Definir la estrategia como `@FunctionalInterface`:** `interface ReglaImpuesto { long calcular(long base); }` acepta lambdas o clases completas.
+2. **Registrar estrategias en un `Map.of(...)`:** Evita `if/else` en cascada y permite consultar en O(1).
+3. **Fallar rápido ante clave desconocida:** Si el país no existe en el mapa, lanza `IllegalArgumentException` clara en vez de devolver `null`.
 
 #### Conceptos clave
-- **Build reproducible:** Compilación y verificación que produce resultados consistentes en cualquier equipo siguiendo un único comando documentado.
+- **Patrón Strategy:** Patrón que encapsula algoritmos intercambiables detrás de una interfaz común para elegirlos en tiempo de ejecución.
+- **Patrón Factory:** Componente encargado de instanciar o devolver la implementación adecuada según un parámetro de entrada.
 
 </details>
 
@@ -180,26 +144,33 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `VerificarMotor.java` en `~/labs/java/tienda-aurora` como verificación ejecutable rápida de los 3 casos clave de `MotorAuroraFinal`:
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `StrategyFactory.java` combinando Strategy funcional y Factory basada en `Map`:
 
 ```java
 import java.util.Map;
 
-public class VerificarMotor {
-    static void check(boolean condicion, String nombre) {
-        if (!condicion) throw new AssertionError("Falló verificación: " + nombre);
-        System.out.println("[OK] " + nombre);
+@FunctionalInterface
+interface ReglaImpuesto {
+    long calcular(long subtotalCentavos);
+}
+
+public class StrategyFactory {
+    private static final Map<String, ReglaImpuesto> POR_PAIS = Map.of(
+        "CO", base -> (base * 19) / 100,
+        "MX", base -> (base * 16) / 100,
+        "ES", base -> (base * 21) / 100
+    );
+
+    static ReglaImpuesto paraPais(String pais) {
+        ReglaImpuesto regla = POR_PAIS.get(pais.toUpperCase());
+        if (regla == null) throw new IllegalArgumentException("País no soportado: " + pais);
+        return regla;
     }
 
     public static void main(String[] args) {
-        MotorAuroraFinal motor = new MotorAuroraFinal(
-            new InventarioEnMemoria(Map.of("CAF-001", 2)),
-            Map.of("CAF-001", 1490L)
-        );
-        check(motor.procesar("P1", "CAF-001", 0) instanceof Rechazada, "Rechaza cantidad cero");
-        check(motor.procesar("P2", "NO-EXISTE", 1) instanceof Rechazada, "Rechaza SKU inexistente");
-        check(motor.procesar("P3", "CAF-001", 2) instanceof Aprobada a && a.totalCentavos() == 2980L, "Aprueba compra válida con total exacto");
-        check(motor.procesar("P4", "CAF-001", 1) instanceof Rechazada, "Rechaza cuando se agota el stock");
+        long base = 10_000L;
+        System.out.println("IVA CO: " + paraPais("CO").calcular(base));
+        System.out.println("IVA MX: " + paraPais("MX").calcular(base));
     }
 }
 ```
@@ -207,61 +178,59 @@ public class VerificarMotor {
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac MotorAuroraFinal.java VerificarMotor.java && java VerificarMotor
+javac StrategyFactory.java && java StrategyFactory
 ```
 
-Cuatro aserciones cubren bordes (`0`), SKU inexistente, cálculo exacto (`2980` centavos) y agotamiento de stock.
+Añadir un país nuevo solo exige una nueva entrada en `POR_PAIS` sin tocar el código cliente que invoca `paraPais(pais).calcular(base)`.
 
 **Salida esperada:**
 ```text
-[OK] Rechaza cantidad cero
-[OK] Rechaza SKU inexistente
-[OK] Aprueba compra válida con total exacto
-[OK] Rechaza cuando se agota el stock
+IVA CO: 1900
+IVA MX: 1600
 ```
 
-> **Trampa común:** Probar solo el camino feliz: la mayoría de bugs reales viven en entradas inválidas y condiciones límite.
+> **Trampa común:** Devolver `null` desde una Factory cuando el código no existe: traslada el fallo lejos con un `NullPointerException` difícil de rastrear.
 
 **Si algo falla:**
-- **`cannot find symbol: class MotorAuroraFinal`:** Compila ambos archivos juntos (`javac MotorAuroraFinal.java VerificarMotor.java`) dentro de `~/labs/java/tienda-aurora`.
+- **`NullPointerException` en `pais.toUpperCase()`:** Valida `if (pais == null)` antes de normalizar.
 
 #### Ejercicio verificable 2
-¿Qué cuatro escenarios mínimos valida `VerificarMotor` sobre `MotorAuroraFinal`?
+¿Qué ventaja tiene usar un `Map<String, ReglaImpuesto>` frente a una cadena larga de `if/else` para despachar estrategias?
 
-**Respuesta esperada:** Cantidad cero, SKU inexistente, compra válida con total exacto y rechazo por stock agotado
+**Respuesta esperada:** Desacopla el registro del uso, busca en O(1) y permite añadir estrategias sin crecer una cadena condicional
 
 </details>
 
-### Tema 3: Empaquetado final y puente directo hacia Spring Boot · Avanzado · 40 min
+### Tema 3: Decorator componible para auditoría, reintentos y métricas · Intermedio · 45 min
 
 <details open>
 <summary><strong>Capa 1 — Lectura</strong></summary>
 
 #### Objetivos
 Al terminar este tema sabrás:
-- empaquetar tu aplicación `aurora-java` en un JAR ejecutable reproducible
-- identificar qué piezas del núcleo Java se reutilizan tal cual en Spring Boot (`record`, interfaces, `Optional`, `BigDecimal`, JUnit)
-- dar el salto natural al curso de Spring Boot sin lagunas de fundamentos
+- añadir responsabilidades transversales (auditoría, tiempo de ejecución, caché) envolviendo una interfaz existente
+- combinar múltiples decoradores en tiempo de ejecución sin explosión de subclases
+- reconocer este patrón dentro del propio JDK (`BufferedReader`, `Collections.synchronizedList`)
 
-**Problema real:** Muchos desarrolladores saltan a Spring Boot sin dominar Java y ven `@Service`, `@Transactional` o `CompletableFuture` como magia negra incomprensible.
+**Problema real:** Mezclar `System.nanoTime()` y trazas de auditoría dentro de la lógica de negocio ensucia las reglas y obliga a duplicar el código en cada implementación.
 
-**Modelo mental:** Ahora que construiste tu propio motor con inyección por constructor, decoradores, transacciones JDBC y Virtual Threads, Spring Boot simplemente automatiza el cableado repetitivo alrededor de tu dominio Java limpio.
+**Modelo mental:** Un **Decorator** es una capa de abrigo sobre la misma interfaz: por fuera se ve idéntico (`Cotizador`), ejecuta algo antes/después (como medir milisegundos) y delega el trabajo real al objeto envuelto.
 
 #### Cómo funciona
 
 ```mermaid
 flowchart LR
-  J["Dominio puro aurora-java (M00–M22)"] --> SB["Spring Boot: expone REST, inyecta beans y gestiona @Transactional"]
-  SB --> MS["Microservicios Spring: escala por límites de dominio"]
+  Client["Llamador"] --> Dec["CotizadorConAuditoria (Decorator)"]
+  Dec -->|"delega"| Core["CotizadorBase (regla pura)"]
 ```
 
-1. **Generar el JAR ejecutable:** `jar cfe aurora-java.jar MotorAuroraFinal *.class` empaqueta todas las clases compiladas con punto de entrada `Main-Class`.
-2. **Probar el JAR aislado:** `java -jar aurora-java.jar` verifica que arranca limpio con un único comando.
-3. **Continuar hacia Spring Boot:** Tu siguiente paso natural es el curso de [Spring Boot](/curso/spring-boot/0), donde expondrás Tienda Aurora como API REST de producción.
+1. **Implementar la misma interfaz:** El decorador implementa `Cotizador` y recibe otro `Cotizador` por constructor.
+2. **Añadir comportamiento alrededor:** Registra entrada/salida o tiempo y delega `interno.cotizar(subtotal)`.
+3. **Apilar capas libremente:** Puedes envolver `new ConAuditoria(new ConDescuento(base))` sin modificar ninguna clase existente.
 
 #### Conceptos clave
-- **JAR ejecutable:** Archivo comprimido `.jar` cuyo manifiesto (`META-INF/MANIFEST.MF`) declara `Main-Class` para arrancar con `java -jar`.
-- **Núcleo agnóstico a frameworks:** Lógica de negocio escrita en Java puro que puede exponerse por consola, REST o eventos sin reescribirse.
+- **Patrón Decorator:** Patrón estructural que envuelve un objeto implementando su misma interfaz para añadirle comportamiento dinámico.
+- **Explosión de subclases:** Multiplicación inmanejable de clases heredadas al combinar características independientes con `extends`.
 
 </details>
 
@@ -270,265 +239,696 @@ flowchart LR
 
 #### Implementación paso a paso
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Empaqueta y ejecuta `MotorAuroraFinal` como JAR autónomo dentro de `~/labs/java/tienda-aurora`:
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoDecorator.java` envolviendo un cotizador puro con un decorador de auditoría:
 
-```bash
-javac MotorAuroraFinal.java
-jar cfe aurora-java.jar MotorAuroraFinal *.class
-java -jar aurora-java.jar
+```java
+interface Cotizador {
+    long cotizar(long subtotalCentavos);
+}
+
+class CotizadorConAuditoria implements Cotizador {
+    private final Cotizador interno;
+    CotizadorConAuditoria(Cotizador interno) { this.interno = interno; }
+
+    @Override
+    public long cotizar(long subtotalCentavos) {
+        long resultado = interno.cotizar(subtotalCentavos);
+        System.out.println("[AUDIT] entrada=" + subtotalCentavos + " -> salida=" + resultado);
+        return resultado;
+    }
+}
+
+public class DemoDecorator {
+    public static void main(String[] args) {
+        Cotizador base = subtotal -> subtotal + (subtotal * 19) / 100;
+        Cotizador auditado = new CotizadorConAuditoria(base);
+        System.out.println("Resultado final: " + auditado.cotizar(10_000L));
+    }
+}
 ```
 
 Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
 
 ```bash
-javac MotorAuroraFinal.java && jar cfe aurora-java.jar MotorAuroraFinal *.class && java -jar aurora-java.jar
+javac DemoDecorator.java && java DemoDecorator
 ```
 
-`jar cfe` crea el archivo (`c`), fija el nombre (`f`) y escribe automáticamente `Main-Class: MotorAuroraFinal` en el manifiesto (`e`).
+`base` permanece 100 % puro y fácil de probar; `CotizadorConAuditoria` agrega trazabilidad sin modificar una sola línea de la fórmula del IVA.
 
 **Salida esperada:**
 ```text
-Aprobados=3 | Rechazados=2 | Stock restante=0
+[AUDIT] entrada=10000 -> salida=11900
+Resultado final: 11900
 ```
 
-**Trampa común:** Intentar correr un JAR que depende de librerías externas sin incluir el classpath o usar el plugin `shadow`/`bootJar`: lanza `NoClassDefFoundError` al arrancar.
+**Trampa común:** Olvidar delegar en `interno` o alterar parámetros de forma inesperada rompiendo el contrato de la interfaz envuelta.
 
 **Si algo falla:**
-- **`no main manifest attribute`:** Falta la bandera `e` y el nombre de la clase con `main` al invocar `jar cfe`.
+- **Orden invertido al apilar decoradores:** El decorador más externo se ejecuta primero a la entrada y último a la salida.
 
 #### Ejercicio verificable 3
-¿Qué bandera de la herramienta `jar` establece automáticamente la clase principal (`Main-Class`) en el manifiesto?
+¿Qué requisito estructural cumple un Decorator para poder sustituir transparentemente al objeto que envuelve?
 
-**Respuesta esperada:** -e (en jar cfe nombre.jar ClasePrincipal ...)
+**Respuesta esperada:** Implementa la misma interfaz que el objeto envuelto y recibe una instancia de esa interfaz por constructor
 
 </details>
 
 #### Detecta el error
-Un método llama `optionalUsuario.get().getEmail()` sin verificar `isPresent()` ni usar `orElseThrow()`. ¿Qué excepción rompe la petición cuando no existe el registro?
+Un endpoint compara tokens con `if (token == "secreto")` y devuelve `false` aunque el texto sea idéntico. ¿Qué compara `==` en objetos Java frente a `.equals()`?
 
-## Taller 10: Entrega final de aurora-java
+### Tema 4: Minimizar la superficie pública y encapsular paquetes internos · Intermedio · 45 min
 
-> **Qué vas a construir:** la versión entregable del proyecto. Unes el dominio y las pruebas del Taller 5, el DAO del Taller 6 y la validación de archivos del Taller 4 en una aplicación que importa el inventario desde un CSV a la base de datos. Cierras con la lista de verificación que un equipo real exige antes de aceptar código.
-> **Tiempo:** 90 min · **Probado con:** JDK 21 y 25, Gradle 9.2.1 y H2 2.3.232. Las salidas de este taller son reales.
-> **Requisito:** el proyecto `aurora-java` tal como quedó al final del Taller 6.
+<details open>
+<summary><strong>Capa 1 — Lectura</strong></summary>
+
+#### Objetivos
+Al terminar este tema sabrás:
+- mantener clases auxiliares con visibilidad de paquete (sin `public`) por defecto
+- separar API pública estable de clases internas (`internal`)
+- evitar exponer tipos de librerías de terceros en firmas públicas de tus métodos
+
+**Problema real:** Un método público devuelve `ArrayList<Producto>` en lugar de `List<Producto>`; meses después cambias a una lista inmutable y rompes la compilación de cinco microservicios.
+
+**Modelo mental:** La superficie pública es la fachada de una tienda: puedes reorganizar la bodega trasera cada semana sin molestar a nadie siempre que no muevas la puerta principal.
+
+#### Cómo funciona
 
 ```mermaid
 flowchart LR
-  CSV["inventario.csv"] --> IMP["ImportadorInventario<br/>(regex, Taller 4)"]
-  IMP --> DAO["ProductoDao<br/>(JDBC, Taller 6)"] --> H2[("H2")]
-  APP["AuroraApp (main)"] --> IMP
-  T["11 pruebas JUnit"] -.verifican.-> IMP & DAO
+  Pub["API pública mínima (interfaces + records)"] --> Int["Clases package-private (libres de refactorizar)"]
 ```
 
-### Paso 0. El archivo de entrada
+1. **Usar visibilidad mínima:** Empieza siempre sin `public` (package-private); solo haz `public` lo que realmente forma parte del contrato.
+2. **Aceptar interfaces, devolver tipos estables:** Recibe `Collection`/`List` y devuelve `List`/`Optional` sin filtrar detalles internos.
+3. **Validar fronteras con `Objects.requireNonNull`:** Documenta y verifica precondiciones al entrar en la API pública.
 
-En la raíz de `aurora-java`, crea `inventario.csv`. Dos líneas son inválidas a propósito: un SKU en minúscula y un stock negativo.
+#### Conceptos clave
+- **Superficie pública:** Conjunto de clases, métodos, campos y excepciones accesibles desde fuera del módulo o librería.
+- **Visibilidad package-private:** Visibilidad por defecto en Java (sin modificador) que oculta clases de implementación a otros paquetes.
 
-```text
-sku,nombre,stock
-TEC-1042,Teclado mecánico,15
-MOU-0007,Mouse inalámbrico,40
-monitor,Monitor 24,5
-AUD-0420,Audífonos,-1
-MON-3001,Monitor 27,3
-```
+</details>
 
-```bash
-mkdir -p src/main/java/com/aurora/app src/test/java/com/aurora/app
-```
+<details>
+<summary><strong>Capa 2 — Construcción</strong></summary>
 
-### Paso 1. El importador
+#### Implementación paso a paso
 
-**Archivo:** `src/main/java/com/aurora/app/ImportadorInventario.java`
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `ContratoApi.java` en `~/labs/java/tienda-aurora` separando interfaz pública estable de una implementación oculta:
 
 ```java
-package com.aurora.app;
+import java.util.*;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.sql.SQLException;
+interface CatalogoApi {
+    Optional<Long> precioDe(String sku);
+    static CatalogoApi enMemoria(Map<String, Long> datos) {
+        return new CatalogoInterno(Map.copyOf(datos));
+    }
+}
+
+final class CatalogoInterno implements CatalogoApi {
+    private final Map<String, Long> datos;
+    CatalogoInterno(Map<String, Long> datos) { this.datos = datos; }
+
+    @Override
+    public Optional<Long> precioDe(String sku) {
+        return Optional.ofNullable(datos.get(Objects.requireNonNull(sku, "sku obligatorio")));
+    }
+}
+
+public class ContratoApi {
+    public static void main(String[] args) {
+        CatalogoApi api = CatalogoApi.enMemoria(Map.of("CAF-001", 1490L));
+        System.out.println("Precio CAF-001: " + api.precioDe("CAF-001").orElse(0L));
+    }
+}
+```
+
+Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+
+```bash
+javac ContratoApi.java && java ContratoApi
+```
+
+El cliente solo conoce `CatalogoApi` y el método fábrica estático `CatalogoApi.enMemoria(...)`; puedes cambiar `CatalogoInterno` por completo sin romper a nadie.
+
+**Salida esperada:**
+```text
+Precio CAF-001: 1490
+```
+
+> **Trampa común:** Devolver `HashMap` o `ArrayList` concretos en la firma de una interfaz pública: congela para siempre tu implementación interna.
+
+**Si algo falla:**
+- **Un paquete externo no puede instanciar la implementación:** Eso es intencional; expón solo el factory method en la interfaz pública.
+
+#### Ejercicio verificable 1
+¿Por qué conviene declarar las clases de implementación sin `public` (package-private) detrás de una interfaz pública?
+
+**Respuesta esperada:** Para poder refactorizar o reemplazar la implementación interna sin romper a los consumidores de la API
+
+</details>
+
+### Tema 5: Evolucionar interfaces con default methods y @Deprecated(since, forRemoval) · Intermedio · 40 min
+
+<details open>
+<summary><strong>Capa 1 — Lectura</strong></summary>
+
+#### Objetivos
+Al terminar este tema sabrás:
+- añadir nuevas capacidades a una interfaz existente usando `default` sin romper implementaciones externas
+- anotar reemplazos con `@Deprecated(since = "...", forRemoval = true)` y Javadoc `@deprecated`
+- guiar migraciones limpias con avisos del compilador en lugar de eliminaciones bruscas
+
+**Problema real:** Tu interfaz `Notificador` necesita soportar notificaciones con prioridad; agregar el método abstracto rompe las 8 implementaciones personalizadas de clientes.
+
+**Modelo mental:** Un `default method` en una interfaz es un adaptador preinstalado: las implementaciones viejas siguen funcionando delegando al método original, y quien quiera optimizar el comportamiento nuevo puede sobrescribirlo.
+
+#### Cómo funciona
+
+```mermaid
+flowchart LR
+  Int["interface Notificador"] --> M1["enviar(msg) (v1.0)"]
+  Int --> M2["default enviarUrgente(msg) -> enviar('[URG] '+msg) (v1.1)"]
+```
+
+1. **Usar `default` al extender interfaces:** Proporciona un comportamiento razonable en términos de los métodos ya existentes.
+2. **Marcar retiros con `@Deprecated(since, forRemoval)`:** Informa desde qué versión quedó obsoleto y si se borrará en la próxima versión mayor.
+3. **Documentar el reemplazo exacto:** Un `@Deprecated` sin indicar qué usar en su lugar frustra a quien mantiene el código.
+
+#### Conceptos clave
+- **`default method`:** Método con implementación concreta dentro de una interfaz que permite evolucionar contratos sin romper implementaciones previas.
+- **`@Deprecated(since, forRemoval)`:** Anotación estándar (Java 9+) que marca APIs obsoletas indicando versión y si serán eliminadas.
+
+</details>
+
+<details>
+<summary><strong>Capa 2 — Construcción</strong></summary>
+
+#### Implementación paso a paso
+
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `EvolucionInterfaz.java` evolucionando una interfaz con un `default method` y `@Deprecated`:
+
+```java
+interface Notificador {
+    void enviar(String mensaje);
+
+    default void enviarUrgente(String mensaje) {
+        enviar("[URGENTE] " + mensaje);
+    }
+
+    @Deprecated(since = "1.2", forRemoval = true)
+    default void notificarLegacy(String mensaje) {
+        enviar(mensaje);
+    }
+}
+
+public class EvolucionInterfaz {
+    public static void main(String[] args) {
+        Notificador consola = msg -> System.out.println("Notificación: " + msg);
+        consola.enviar("Pedido recibido");
+        consola.enviarUrgente("Pago rechazado");
+    }
+}
+```
+
+Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+
+```bash
+javac EvolucionInterfaz.java && java EvolucionInterfaz
+```
+
+La lambda `consola` solo implementa `enviar(String)`, y aun así hereda automáticamente `enviarUrgente` sin romperse.
+
+**Salida esperada:**
+```text
+Notificación: Pedido recibido
+Notificación: [URGENTE] Pago rechazado
+```
+
+**Trampa común:** Abusar de `default methods` para meter estado o lógica compleja dentro de interfaces; úsalos para evolución compatible y métodos convenientes (como `Predicate.and`).
+
+**Si algo falla:**
+- **Conflicto diamante entre dos interfaces con el mismo `default`:** La clase que implementa ambas debe sobrescribir el método y elegir explícitamente `InterfazA.super.metodo()`.
+
+#### Ejercicio verificable 3
+¿Qué palabra clave permite añadir un método nuevo a una interfaz pública sin romper las clases que ya la implementaban?
+
+**Respuesta esperada:** default
+
+</details>
+
+#### Detecta el error
+Mientras recorres una `List<Pedido>` con `for (Pedido p : pedidos)` llamas `pedidos.remove(p)` y salta `ConcurrentModificationException`. ¿Cómo eliminas de forma segura?
+
+### Tema 6: Encapsulación fuerte: module-info.java, exports y requires · Intermedio · 50 min
+
+<details open>
+<summary><strong>Capa 1 — Lectura</strong></summary>
+
+#### Objetivos
+Al terminar este tema sabrás:
+- escribir un descriptor `module-info.java` con `exports` y `requires`
+- entender la diferencia entre el *classpath* plano tradicional y el *module-path* de JPMS
+- verificar que un paquete no exportado queda inaccesible incluso si sus clases son `public`
+
+**Problema real:** Un equipo importa una clase `public` de `com.aurora.interno.Parser` que pensabas mantener privada; al cambiarla rompes sus builds.
+
+**Modelo mental:** Un módulo JPMS es una aduana: `exports com.aurora.api;` abre solo la ventanilla oficial; el resto de paquetes (`com.aurora.interno`) quedan sellados detrás del muro aunque tengan clases `public`.
+
+#### Cómo funciona
+
+```mermaid
+flowchart LR
+  App["module com.aurora.app (requires com.aurora.dominio)"] -->|"Solo paquetes exportados"| Exp["exports com.aurora.dominio.api"]
+  App -.->|"BLOQUEADO"| Int["com.aurora.dominio.interno"]
+```
+
+1. **Declarar el descriptor:** Creas `module-info.java` en la raíz del código fuente del módulo.
+2. **Exportar únicamente la API:** `exports com.aurora.dominio.api;` oculta automáticamente los demás paquetes.
+3. **Declarar dependencias explícitas:** `requires java.sql;` o `requires com.aurora.dominio;` verifica que nada falte al arrancar la JVM.
+
+#### Conceptos clave
+- **JPMS (Java Platform Module System):** Sistema nativo de módulos del JDK (Java 9+) basado en `module-info.java`.
+- **Encapsulación fuerte:** Regla de JPMS que impide acceder a paquetes no exportados incluso a sus clases `public`.
+
+</details>
+
+<details>
+<summary><strong>Capa 2 — Construcción</strong></summary>
+
+#### Implementación paso a paso
+
+**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+
+```bash
+mkdir -p src/com.aurora.dominio
+```
+
+**Paso 2 — Escribe `src/com.aurora.dominio/module-info.java`** dentro de `~/labs/java/tienda-aurora`:
+
+```java
+// src/com.aurora.dominio/module-info.java
+module com.aurora.dominio {
+    exports com.aurora.dominio.api;
+}
+```
+
+**Paso 3 — Escribe `src/com.aurora.dominio/com/aurora/dominio/api/SaludoModulo.java`**:
+
+```java
+// src/com.aurora.dominio/com/aurora/dominio/api/SaludoModulo.java
+package com.aurora.dominio.api;
+
+public class SaludoModulo {
+    public static void main(String[] args) {
+        System.out.println("Ejecutando dentro del módulo: " + SaludoModulo.class.getModule().getName());
+    }
+}
+```
+
+Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+
+```bash
+mkdir -p src/com.aurora.dominio/com/aurora/dominio/api out && javac -d out --module-source-path src -m com.aurora.dominio && java --module-path out -m com.aurora.dominio/com.aurora.dominio.api.SaludoModulo
+```
+
+Al arrancar con `--module-path` y `-m`, `SaludoModulo.class.getModule().getName()` confirma que corre como módulo nombrado `com.aurora.dominio`, no en el módulo anónimo del classpath.
+
+**Salida esperada:**
+```text
+Ejecutando dentro del módulo: com.aurora.dominio
+```
+
+> **Trampa común:** Tener el mismo paquete (`com.aurora.util`) repartido en dos módulos distintos (*split package*): JPMS lo prohíbe y rechaza el arranque.
+
+**Si algo falla:**
+- **`package ... is not visible`:** El paquete no fue listado con `exports` en el `module-info.java` del módulo proveedor.
+
+#### Ejercicio verificable 1
+En JPMS, ¿puede otro módulo importar una clase `public` ubicada en un paquete que NO está declarado en `exports`?
+
+**Respuesta esperada:** No, JPMS bloquea el acceso a paquetes no exportados aunque sus clases sean public
+
+</details>
+
+### Tema 7: Desacoplamiento con ServiceLoader (provides / uses) · Avanzado · 45 min
+
+<details open>
+<summary><strong>Capa 1 — Lectura</strong></summary>
+
+#### Objetivos
+Al terminar este tema sabrás:
+- descubrir implementaciones desacopladas en tiempo de ejecución usando `java.util.ServiceLoader`
+- declarar proveedores y consumidores de servicios con `provides ... with` y `uses`
+- entender cómo JDBC carga drivers automáticamente sin `Class.forName`
+
+**Problema real:** Quieres soportar nuevos proveedores de envío (DHL, FedEx, Local) instalando un JAR adicional sin recompilar ni editar el núcleo de `aurora-java`.
+
+**Modelo mental:** `uses` publica un anuncio de trabajo («necesito implementaciones de `Transportista`»); `provides ... with` entrega la hoja de vida; y `ServiceLoader.load(...)` realiza la conexión automática.
+
+#### Cómo funciona
+
+```mermaid
+flowchart LR
+  Core["Núcleo (uses Transportista)"] --> SL["ServiceLoader.load(Transportista.class)"]
+  SL --> P1["Plugin A (provides Transportista with EnviosLocal)"]
+  SL --> P2["Plugin B (provides Transportista with EnviosExpress)"]
+```
+
+1. **Definir la interfaz SPI:** Una interfaz pública en el módulo de API (`Transportista`).
+2. **Registrar proveedor en `module-info.java`:** `provides com.aurora.spi.Transportista with com.aurora.local.EnvioLocal;` (o en `META-INF/services/` en classpath).
+3. **Iterar proveedores con `ServiceLoader`:** `ServiceLoader.load(Transportista.class).stream()` carga implementaciones de forma perezosa.
+
+#### Conceptos clave
+- **SPI (Service Provider Interface):** Interfaz diseñada para ser implementada por plugins externos descubiertos en runtime.
+- **`ServiceLoader`:** Utilidad estándar del JDK que localiza e instancia implementaciones de una SPI.
+
+</details>
+
+<details>
+<summary><strong>Capa 2 — Construcción</strong></summary>
+
+#### Implementación paso a paso
+
+Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoSpi.java` para comprobar cómo el JDK mismo descubre servicios con `ServiceLoader` (por ejemplo, proveedores de `ToolProvider` como `javac`):
+
+```java
+import java.util.ServiceLoader;
+import java.util.spi.ToolProvider;
+
+public class DemoSpi {
+    public static void main(String[] args) {
+        System.out.println("Herramientas descubiertas vía ServiceLoader en este JDK:");
+        ServiceLoader.load(ToolProvider.class).stream()
+            .map(p -> p.get().name())
+            .sorted()
+            .limit(6)
+            .forEach(nombre -> System.out.println(" - " + nombre));
+    }
+}
+```
+
+Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+
+```bash
+javac DemoSpi.java && java DemoSpi
+```
+
+Sin importar clases internas del compilador, `ServiceLoader` descubre dinámicamente herramientas del JDK como `jar`, `javac`, `javadoc` o `javap` registradas como proveedores `ToolProvider`.
+
+**Salida esperada:**
+```text
+Herramientas descubiertas vía ServiceLoader en este JDK:
+ - jar
+ - javac
+ - javadoc
+ - javap
+ - jdeps
+ - jlink
+```
+
+**Trampa común:** Olvidar `uses MiInterfaz;` en el `module-info.java` del consumidor al trabajar en `--module-path`: `ServiceLoader` devuelve cero proveedores silenciosamente.
+
+**Si algo falla:**
+- **Lista vacía en classpath:** Asegúrate de tener el archivo `META-INF/services/<nombre.completo.Interfaz>` con el nombre de la clase proveedora dentro.
+
+#### Ejercicio verificable 3
+¿Qué clase estándar del JDK descubre implementaciones de una interfaz (SPI) registradas en `module-info.java` o `META-INF/services/`?
+
+**Respuesta esperada:** ServiceLoader
+
+</details>
+
+#### Detecta el error
+Un endpoint compara tokens con `if (token == "secreto")` y devuelve `false` aunque el texto sea idéntico. ¿Qué compara `==` en objetos Java frente a `.equals()`?
+
+## Taller 8: Reglas de precio extensibles con plugins
+
+> **Qué vas a construir:** un núcleo de precios (`nucleo.jar`) que combina cuatro patrones: **Strategy** (una regla por nivel de cliente), **Builder** (armar la cotización paso a paso), **Decorator** (auditar cada regla sin tocarla) y **ServiceLoader** (descubrir reglas nuevas que vienen en otro `.jar`). Al final, añadirás un descuento de Black Friday **sin recompilar** el núcleo.
+> **Tiempo:** 75–90 min · **Probado con:** JDK 25 (sirve desde JDK 21). Las salidas de este taller son reales.
+
+```mermaid
+flowchart LR
+  subgraph N["nucleo.jar (no cambia)"]
+    CA["Caja"] --> CO["Cotizacion.Builder"]
+    CO --> RP["ReglaPrecio (interfaz pública)"]
+    RE["Reglas: ORO, PLATA, BASE, IVA"] -.implementa.-> RP
+  end
+  subgraph P["blackfriday.jar (plugin)"]
+    BF["DescuentoBlackFriday"] -.implementa.-> RP
+  end
+  CA -->|"ServiceLoader.load"| BF
+```
+
+### Paso 0. Estructura de carpetas
+
+Aquí no usas Gradle: compilarás a mano para **ver** qué es un `.jar` y cómo se arma un classpath. En `~/labs/java/tienda-aurora`:
+
+```bash
+mkdir -p taller-precios && cd taller-precios
+mkdir -p nucleo/src/aurora/precios plugin/src/aurora/blackfriday plugin/src/META-INF/services
+```
+
+### Paso 1. La única interfaz pública (y un Decorator)
+
+`ReglaPrecio` es el **contrato** entre el núcleo y cualquier plugin. Mantenlo pequeño: cada método público es una promesa que no podrás romper sin afectar a quienes lo usan.
+
+**Archivo:** `nucleo/src/aurora/precios/ReglaPrecio.java`
+
+```java
+package aurora.precios;
+
+public interface ReglaPrecio {
+    String nombre();
+
+    long aplicar(long centavos);
+
+    default ReglaPrecio auditada() {
+        ReglaPrecio original = this;
+        return new ReglaPrecio() {
+            public String nombre() {
+                return original.nombre();
+            }
+
+            public long aplicar(long centavos) {
+                long resultado = original.aplicar(centavos);
+                System.out.printf("  [auditoría] %-14s %8d -> %8d%n", nombre(), centavos, resultado);
+                return resultado;
+            }
+        };
+    }
+}
+```
+
+`auditada()` es un **Decorator**: devuelve otra `ReglaPrecio` que envuelve a la original, hace lo mismo y además imprime el antes y el después. Como es un método `default`, se añadió a la interfaz sin obligar a cambiar ninguna implementación existente: así se evoluciona una API pública.
+
+### Paso 2. Builder para la cotización
+
+**Archivo:** `nucleo/src/aurora/precios/Cotizacion.java`
+
+```java
+package aurora.precios;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Pattern;
 
-import com.aurora.datos.ProductoDao;
-import com.aurora.datos.ProductoDao.Producto;
+public final class Cotizacion {
+    private final long precioBase;
+    private final List<ReglaPrecio> reglas;
 
-public class ImportadorInventario {
-
-    public record Resultado(int importados, List<String> rechazados) {}
-
-    private static final Pattern SKU = Pattern.compile("[A-Z]{3}-\\d{4}");
-
-    private final ProductoDao dao;
-
-    public ImportadorInventario(ProductoDao dao) {
-        this.dao = dao;
+    private Cotizacion(Builder b) {
+        this.precioBase = b.precioBase;
+        this.reglas = List.copyOf(b.reglas);
     }
 
-    public Resultado importar(Path csv) throws IOException, SQLException {
-        int importados = 0;
-        List<String> rechazados = new ArrayList<>();
-        List<String> lineas = Files.readAllLines(csv, StandardCharsets.UTF_8);
-        for (String linea : lineas.subList(1, lineas.size())) {
-            String[] c = linea.split(",");
-            if (c.length != 3 || !SKU.matcher(c[0]).matches() || !c[2].matches("\\d+")) {
-                rechazados.add(linea);
-                continue;
+    public static Builder builder(long precioBase) {
+        return new Builder(precioBase);
+    }
+
+    public long total() {
+        long valor = precioBase;
+        for (ReglaPrecio regla : reglas) {
+            valor = regla.aplicar(valor);
+        }
+        return valor;
+    }
+
+    public static final class Builder {
+        private final long precioBase;
+        private final List<ReglaPrecio> reglas = new ArrayList<>();
+
+        private Builder(long precioBase) {
+            if (precioBase <= 0) {
+                throw new IllegalArgumentException("Precio base inválido: " + precioBase);
             }
-            dao.insertar(new Producto(c[0], c[1], Integer.parseInt(c[2])));
-            importados++;
+            this.precioBase = precioBase;
         }
-        return new Resultado(importados, rechazados);
+
+        public Builder regla(ReglaPrecio regla) {
+            reglas.add(regla);
+            return this;
+        }
+
+        public Cotizacion build() {
+            return new Cotizacion(this);
+        }
     }
 }
 ```
 
-El importador **no** sabe de bases de datos: solo conoce `ProductoDao`. Valida cada línea antes de tocar la base y devuelve un `Resultado` con lo que importó y lo que rechazó, para que quien lo use decida qué hacer con los rechazados.
+El constructor de `Cotizacion` es `private`: la única forma de crearla es el `Builder`, que valida el precio y acumula reglas. Cada `regla(...)` devuelve `this`, por eso se pueden encadenar llamadas.
 
-### Paso 2. La prueba antes que el main
+### Paso 3. Strategy con lambdas
 
-`@TempDir` le pide a JUnit una carpeta temporal que se borra al terminar: la prueba crea su propio CSV y no depende de archivos sueltos en tu disco.
-
-**Archivo:** `src/test/java/com/aurora/app/ImportadorInventarioTest.java`
+**Archivo:** `nucleo/src/aurora/precios/Reglas.java`
 
 ```java
-package com.aurora.app;
+package aurora.precios;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.Map;
+import java.util.function.LongUnaryOperator;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.util.List;
+public final class Reglas {
+    private Reglas() {}
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+    public static ReglaPrecio de(String nombre, LongUnaryOperator calculo) {
+        return new ReglaPrecio() {
+            public String nombre() {
+                return nombre;
+            }
 
-import com.aurora.datos.ProductoDao;
-
-class ImportadorInventarioTest {
-
-    @Test
-    void importaLasValidasYReportaLasMalas(@TempDir Path carpeta) throws Exception {
-        Path csv = carpeta.resolve("inv.csv");
-        Files.write(csv, List.of(
-                "sku,nombre,stock",
-                "TEC-1042,Teclado,15",
-                "mouse,Mouse,40",
-                "MON-3001,Monitor,-2",
-                "MON-3002,Monitor 27,3"));
-
-        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:imp;DB_CLOSE_DELAY=0", "sa", "")) {
-            ProductoDao dao = new ProductoDao(c);
-            dao.crearTabla();
-
-            ImportadorInventario.Resultado r = new ImportadorInventario(dao).importar(csv);
-
-            assertEquals(2, r.importados());
-            assertEquals(List.of("mouse,Mouse,40", "MON-3001,Monitor,-2"), r.rechazados());
-            assertEquals(15, dao.buscar("TEC-1042").orElseThrow().stock());
-        }
+            public long aplicar(long centavos) {
+                return calculo.applyAsLong(centavos);
+            }
+        };
     }
+
+    public static final Map<String, ReglaPrecio> POR_NIVEL = Map.of(
+            "ORO", de("nivel ORO", c -> c - c * 15 / 100),
+            "PLATA", de("nivel PLATA", c -> c - c * 8 / 100),
+            "BASE", de("nivel BASE", c -> c));
+
+    public static final ReglaPrecio IVA = de("IVA 19 %", c -> c + c * 19 / 100);
 }
 ```
 
-### Paso 3. El punto de entrada
+Antes, una regla nueva era una clase nueva o un `case` más en un `switch`. Con `Reglas.de(nombre, lambda)` una estrategia cabe en una línea, y `POR_NIVEL` elige la correcta por clave sin un solo `if`.
 
-**Archivo:** `src/main/java/com/aurora/app/AuroraApp.java`
+### Paso 4. La caja que descubre plugins
+
+**Archivo:** `nucleo/src/aurora/precios/Caja.java`
 
 ```java
-package com.aurora.app;
+package aurora.precios;
 
-import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.DriverManager;
+import java.util.ServiceLoader;
 
-import com.aurora.datos.ProductoDao;
+public class Caja {
+    public static void main(String[] args) {
+        String nivel = args.length > 0 ? args[0] : "BASE";
 
-public class AuroraApp {
-    public static void main(String[] args) throws Exception {
-        Path csv = Path.of(args.length > 0 ? args[0] : "inventario.csv");
-        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:aurora", "sa", "")) {
-            ProductoDao dao = new ProductoDao(c);
-            dao.crearTabla();
-            ImportadorInventario.Resultado r = new ImportadorInventario(dao).importar(csv);
-            System.out.println("Importados: " + r.importados());
-            System.out.println("Rechazados: " + r.rechazados());
-            System.out.println("TEC-1042 -> " + dao.buscar("TEC-1042").orElseThrow());
+        Cotizacion.Builder cotizacion = Cotizacion.builder(98900)
+                .regla(Reglas.POR_NIVEL.get(nivel).auditada());
+
+        for (ReglaPrecio extra : ServiceLoader.load(ReglaPrecio.class)) {
+            System.out.println("Plugin encontrado: " + extra.nombre());
+            cotizacion.regla(extra.auditada());
         }
+
+        long total = cotizacion.regla(Reglas.IVA.auditada()).build().total();
+        System.out.printf("Total para %s: $%d.%02d%n", nivel, total / 100, total % 100);
     }
 }
 ```
 
-Y en `build.gradle.kts`, apunta la aplicación a la nueva clase:
+`ServiceLoader.load(ReglaPrecio.class)` busca en el classpath archivos `META-INF/services/aurora.precios.ReglaPrecio` y crea las clases que nombran. El núcleo **no sabe** que existe Black Friday.
 
-```kotlin
-application {
-    mainClass = "com.aurora.app.AuroraApp"
-}
-```
-
-### Paso 4. Construye desde cero y ejecuta
+### Paso 5. Compila y ejecuta el núcleo solo
 
 ```bash
-./gradlew clean build --console=plain
-./gradlew run --args="inventario.csv" -q
+javac -d nucleo/out $(find nucleo/src -name '*.java')
+jar --create --file nucleo.jar -C nucleo/out .
+java -cp nucleo.jar aurora.precios.Caja ORO
 ```
 
-`clean` borra todo lo compilado antes: así compruebas que el proyecto se construye desde cero, como lo haría un servidor de integración continua.
+En Windows (PowerShell), compila con `javac -d nucleo/out (Get-ChildItem -Recurse nucleo/src -Filter *.java).FullName`.
 
-**Salida real (resumida):**
+**Salida real:**
 ```text
-ImportadorInventarioTest > importaLasValidasYReportaLasMalas(Path) PASSED
-ProductoDaoTest > laInyeccionSqlNoDevuelveNada() PASSED
-ProductoDaoTest > trasladoInvalidoNoDejaNadaAMedias() PASSED
-ProductoDaoTest > trasladoValidoMueveLasUnidades() PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 98900 centavos descuenta 14835 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > PLATA sobre 98900 centavos descuenta 7912 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > BASE sobre 98900 centavos descuenta 0 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 1 centavos descuenta 0 PASSED
-ServicioPedidosTest > rechazaCantidadCero() PASSED
-ServicioPedidosTest > confirmaYRetiraDelInventario() PASSED
-ServicioPedidosTest > sinStockNoRetiraNada() PASSED
-BUILD SUCCESSFUL in 8s
-
-Importados: 3
-Rechazados: [monitor,Monitor 24,5, AUD-0420,Audífonos,-1]
-TEC-1042 -> Producto[sku=TEC-1042, nombre=Teclado mecánico, stock=15]
+  [auditoría] nivel ORO         98900 ->    84065
+  [auditoría] IVA 19 %          84065 ->   100037
+Total para ORO: $1000.37
 ```
 
-### Paso 5. Lista de verificación de entrega
+### Paso 6. Crea el plugin en otro jar
 
-Antes de dar el proyecto por terminado, comprueba cada punto. Todos se verifican con un comando o mirando un archivo:
+**Archivo:** `plugin/src/aurora/blackfriday/DescuentoBlackFriday.java`
 
-| # | Criterio | Cómo lo compruebas |
-|---|---|---|
-| 1 | Construye desde cero sin errores | `./gradlew clean build` termina en `BUILD SUCCESSFUL`. |
-| 2 | Todas las pruebas pasan | 11 pruebas `PASSED`, 0 `FAILED`. |
-| 3 | El Wrapper está versionado | `git status` muestra `gradlew`, `gradlew.bat` y `gradle/wrapper/` como archivos del repositorio. |
-| 4 | Nada de SQL concatenado | Buscar `" + ` dentro de cadenas SQL no devuelve nada; todo usa `?`. |
-| 5 | Dinero en centavos o `BigDecimal` | No hay `double` para precios en `src/main`. |
-| 6 | Recursos cerrados | Cada `Connection`, `PreparedStatement`, `ResultSet` y archivo está en un `try (...)`. |
-| 7 | Entradas inválidas rechazadas con mensaje | `inventario.csv` con datos malos produce `Rechazados: [...]`, no una excepción sin explicar. |
-| 8 | El jar existe | `build/libs/aurora-java.jar` está generado. |
+```java
+package aurora.blackfriday;
 
-Con esto el curso de Java está completo. El siguiente paso natural es **Spring Boot**: hará por ti la inyección de dependencias que hiciste a mano en `ServicioPedidos`, la gestión de conexiones y transacciones del Taller 6, y expondrá este mismo dominio como una API HTTP.
+import aurora.precios.ReglaPrecio;
+
+public class DescuentoBlackFriday implements ReglaPrecio {
+    @Override
+    public String nombre() {
+        return "Black Friday";
+    }
+
+    @Override
+    public long aplicar(long centavos) {
+        return Math.max(0, centavos - 10000);
+    }
+}
+```
+
+Y el archivo de registro, que es lo que `ServiceLoader` lee. Su **nombre** es el de la interfaz y su **contenido** es la clase que la implementa:
+
+**Archivo:** `plugin/src/META-INF/services/aurora.precios.ReglaPrecio`
+
+```text
+aurora.blackfriday.DescuentoBlackFriday
+```
+
+Compila el plugin contra el núcleo y empaquétalo:
+
+```bash
+javac -cp nucleo.jar -d plugin/out $(find plugin/src -name '*.java')
+cp -r plugin/src/META-INF plugin/out/
+jar --create --file blackfriday.jar -C plugin/out .
+```
+
+### Paso 7. Ejecuta con el plugin
+
+El núcleo es **el mismo** `nucleo.jar` de antes; solo cambia el classpath. En Windows el separador es `;` en lugar de `:`.
+
+```bash
+java -cp nucleo.jar:blackfriday.jar aurora.precios.Caja ORO
+```
+
+**Salida real:**
+```text
+Plugin encontrado: Black Friday
+  [auditoría] nivel ORO         98900 ->    84065
+  [auditoría] Black Friday      84065 ->    74065
+  [auditoría] IVA 19 %          74065 ->    88137
+Total para ORO: $881.37
+```
+
+**Comprueba:** el descuento de $100.00 (10000 centavos) se aplicó entre el nivel y el IVA, en el orden en que el `Builder` recibió las reglas. Quita `blackfriday.jar` del classpath y vuelves a `$1000.37`: activar o desactivar la promoción es desplegar o retirar un archivo.
 
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `NoSuchFileException: inventario.csv` | `./gradlew run` se ejecuta desde la carpeta del proyecto | El CSV debe estar en la raíz de `aurora-java`, junto a `build.gradle.kts`. |
-| `Unique index or primary key violation` | El CSV tiene un SKU repetido | Es correcto que falle: la clave primaria protege los datos. Como reto, cuéntalo como rechazado. |
-| Las tildes salen mal en la salida de `run` | La consola no está en UTF-8 | En Windows, `chcp 65001` antes de ejecutar. |
-| Solo pasan 8 pruebas | No copiaste las pruebas del Taller 6 | `ProductoDaoTest` debe estar en `src/test/java/com/aurora/datos`. |
+| No aparece `Plugin encontrado` | El archivo de `META-INF/services` no quedó dentro del jar, o su nombre tiene un error | Revisa con `jar --list --file blackfriday.jar`; debe aparecer `META-INF/services/aurora.precios.ReglaPrecio`. |
+| `ServiceConfigurationError: ... not a subtype` | La clase del plugin no implementa `ReglaPrecio` | Añade `implements ReglaPrecio`. |
+| `ServiceConfigurationError: ... Provider ... not found` | El nombre de clase del archivo de servicios no coincide con el paquete real | Debe ser el nombre completo: `aurora.blackfriday.DescuentoBlackFriday`. |
+| `package aurora.precios does not exist` al compilar el plugin | Falta `-cp nucleo.jar` | El plugin necesita ver la interfaz para compilar. |
+| `NullPointerException` en `Caja` | Pasaste un nivel que no existe (por ejemplo `oro` en minúscula) | Usa `ORO`, `PLATA` o `BASE`; como reto, valida el argumento. |
 
 ### Retos para afianzar
 
-1. Haz que el importador trate los SKU duplicados como rechazados en lugar de lanzar la excepción, y escribe la prueba primero.
-2. Genera una distribución instalable con `./gradlew installDist` y ejecútala desde `build/install/aurora-java/bin/`.
-3. Construye un runtime con `jlink` para esta aplicación, como en el Taller 9. Pista: `jdeps --print-module-deps` necesita ver también el jar de H2.
+1. Crea un segundo plugin, `EnvioGratis`, en su propio jar, y ejecuta con los dos plugins a la vez.
+2. Añade a `ReglaPrecio` un método `default int prioridad() { return 100; }` y ordena los plugins por prioridad antes de agregarlos. Comprueba que el plugin de Black Friday sigue compilando sin cambios.
+3. Haz que `Caja` responda con un mensaje claro si el nivel no existe, en lugar de lanzar `NullPointerException`.

@@ -103,6 +103,9 @@ import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTAB
 import { J02_COLECCIONES, J02_EQUALS_HASHCODE, J02_EXCEPCIONES, J02_GENERICOS } from './codigo-vivo/java-02';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
+import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
+import { J06_JUNIT_AAA, J06_JUNIT_ASERCIONES, J06_JUNIT_CICLO_VIDA, J06_JUNIT_NESTED, J06_JUNIT_PARAMETRIZADO } from './codigo-vivo/java-06';
+import { J07_MOCKITO_LIMITES, J07_MOCKITO_SETUP, J07_MOCKITO_STUBBING, J07_MOCKITO_VERIFY } from './codigo-vivo/java-07';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -798,4 +801,18 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j04-java-time': { title: ANIMATION_TITLES['j04-java-time'], component: CodigoVivoComponent, inputs: { config: J04_JAVA_TIME } },
   'j04-bigdecimal': { title: ANIMATION_TITLES['j04-bigdecimal'], component: CodigoVivoComponent, inputs: { config: J04_BIGDECIMAL } },
   'j04-regex': { title: ANIMATION_TITLES['j04-regex'], component: CodigoVivoComponent, inputs: { config: J04_REGEX } },
+  'j05-gradle-estructura': { title: ANIMATION_TITLES['j05-gradle-estructura'], component: CodigoVivoComponent, inputs: { config: J05_GRADLE_ESTRUCTURA } },
+  'j05-gradle-wrapper': { title: ANIMATION_TITLES['j05-gradle-wrapper'], component: CodigoVivoComponent, inputs: { config: J05_GRADLE_WRAPPER } },
+  'j05-gradle-run': { title: ANIMATION_TITLES['j05-gradle-run'], component: CodigoVivoComponent, inputs: { config: J05_GRADLE_RUN } },
+  'j05-gradle-multimodulo': { title: ANIMATION_TITLES['j05-gradle-multimodulo'], component: CodigoVivoComponent, inputs: { config: J05_GRADLE_MULTIMODULO } },
+  'j05-gradle-vs-maven': { title: ANIMATION_TITLES['j05-gradle-vs-maven'], component: CodigoVivoComponent, inputs: { config: J05_GRADLE_VS_MAVEN } },
+  'j06-junit-aaa': { title: ANIMATION_TITLES['j06-junit-aaa'], component: CodigoVivoComponent, inputs: { config: J06_JUNIT_AAA } },
+  'j06-junit-ciclo-vida': { title: ANIMATION_TITLES['j06-junit-ciclo-vida'], component: CodigoVivoComponent, inputs: { config: J06_JUNIT_CICLO_VIDA } },
+  'j06-junit-aserciones': { title: ANIMATION_TITLES['j06-junit-aserciones'], component: CodigoVivoComponent, inputs: { config: J06_JUNIT_ASERCIONES } },
+  'j06-junit-nested': { title: ANIMATION_TITLES['j06-junit-nested'], component: CodigoVivoComponent, inputs: { config: J06_JUNIT_NESTED } },
+  'j06-junit-parametrizado': { title: ANIMATION_TITLES['j06-junit-parametrizado'], component: CodigoVivoComponent, inputs: { config: J06_JUNIT_PARAMETRIZADO } },
+  'j07-mockito-setup': { title: ANIMATION_TITLES['j07-mockito-setup'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_SETUP } },
+  'j07-mockito-stubbing': { title: ANIMATION_TITLES['j07-mockito-stubbing'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_STUBBING } },
+  'j07-mockito-verify': { title: ANIMATION_TITLES['j07-mockito-verify'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_VERIFY } },
+  'j07-mockito-limites': { title: ANIMATION_TITLES['j07-mockito-limites'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_LIMITES } },
 };

@@ -1,865 +1,492 @@
-# Módulo 3: Build y pruebas automáticas: Gradle, JUnit 5 y Mockito
+# Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)
 
-Organizas el código en un proyecto real con Gradle y lo proteges con pruebas automáticas. Cierra con el **Taller 5**: convertir la Tienda Aurora en un proyecto Gradle con su batería de pruebas.
+**Objetivo:** organizar el código de **Tienda Aurora** en un proyecto multi-módulo real con **Gradle 9** (`Kotlin DSL`) y **Java 25**, garantizar compilaciones reproducibles con `./gradlew`, ejecutar la aplicación en caliente desde la terminal y comprender la equivalencia exacta frente a **Maven** (`pom.xml`).
 
 ## Aprende construyendo
 
-### Tema 1: Estructura estándar de proyecto y build.gradle.kts desde cero · Básico · 50 min
+### Tema 1: Estructura estándar de proyecto y build.gradle.kts desde cero · Integración · 60 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- organizar paquetes bajo la convención estándar `src/main/java` y `src/test/java`
-- escribir un `build.gradle.kts` mínimo con `toolchain` Java 21, `repositories` y `dependencies`
-- entender qué resuelve un gestor de builds frente a ejecutar `javac -cp ...` a mano
+En los módulos anteriores compilabas archivos sueltos con `javac MiClase.java`. En un proyecto real con decenas de clases, librerías externas y pruebas automáticas, ese enfoque se vuelve ingobernable: necesitas una herramienta de construcción (*build tool*) que descubra fuentes, resuelva dependencias, compile con la versión exacta del JDK y empaquete entregables reproducibles.
 
-**Problema real:** Un equipo comparte JARs pegados en una carpeta `lib/` dentro de Git; cada desarrollador usa un JDK distinto y el proyecto compila en una máquina pero falla en CI.
+Gradle sigue la convención de directorios estándar de Java: el código de producción vive en `src/main/java` y los recursos (archivos de configuración o plantillas) en `src/main/resources`. Con el archivo **`build.gradle.kts`** (escrito en Kotlin tipado, con autocompletado en tu IDE) declaras el plugin `java-library`, el repositorio `mavenCentral()` y un bloque **`java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }`** para que el proyecto compile siempre con Java 25 aunque el sistema tenga otro JDK predeterminado.
 
-**Modelo mental:** `build.gradle.kts` es la receta declarativa de tu fábrica: declara qué versión de Java usar (`toolchain`), de dónde bajar ingredientes (`mavenCentral()`), qué librerías necesitas (`dependencies`) y cuál es la clase principal (`application`).
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Src["src/main/java + src/test/java"] --> Gr["Gradle build.gradle.kts"]
-  Repo["Maven Central"] --> Gr
-  Gr -->|"./gradlew build"| Out["JAR compilado + reporte tests"]
+```animacion
+j05-gradle-estructura
 ```
 
-1. **Declarar `settings.gradle.kts`:** Fija el nombre raíz del proyecto (`rootProject.name = "aurora-java"`).
-2. **Fijar `java { toolchain }`:** Garantiza que todos compilen contra la misma versión exacta de Java (21).
-3. **Separar scopes de dependencia:** `implementation` entra al runtime de producción; `testImplementation` solo existe al ejecutar pruebas.
+[Laboratorio visual interactivo: Anatomía de Gradle y herramientas de build](/visuals/temas/java/modulo-8-build-tools.html)
 
-#### Conceptos clave
-- **Toolchain de Gradle:** Configuración que fija la versión exacta del JDK usada para compilar y probar sin depender del `JAVA_HOME` casual de cada equipo.
-- **`implementation` vs `testImplementation`:** Configuraciones que separan dependencias necesarias en producción de librerías usadas únicamente en pruebas.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `src/main/java/com/aurora/...` | Convención que Gradle escanea automáticamente para localizar fuentes | `:compileJava` termina en `NO-SOURCE` y genera un JAR vacío |
+| `plugins { \`java-library\` }` | Registra el ciclo `compileJava → classes → jar` y separa dependencias `api` / `implementation` | Gradle no conoce las tareas de compilación Java ni el bloque `java {}` |
+| `java.toolchain(25)` | Garantiza compilar y probar con OpenJDK 25 sin depender del `PATH` local | Código con `record` o `switch` moderno falla en equipos con JDK más antiguo |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p src/main/java/com/aurora src/test/java/com/aurora
-```
-
-**Paso 2 — Escribe `build.gradle.kts`** dentro de `~/labs/java/tienda-aurora`:
+**Archivo — `dominio/build.gradle.kts`:**
 
 ```kotlin
-// build.gradle.kts
+plugins {
+    `java-library`
+}
+
+group = "com.aurora"
+version = "1.0.0"
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.12.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito:mockito-core:5.24.0")
+    testImplementation("org.mockito:mockito-junit-jupiter:5.24.0")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+```
+
+```bash
+gradle :dominio:compileJava
+```
+
+```salida
+> Task :dominio:compileJava
+> Task :dominio:classes
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Crea una carpeta `tienda-aurora/dominio/src/main/java/com/aurora/dominio` y coloca ahí `Producto.java`.
+2. Ejecuta `gradle :dominio:compileJava` y verifica `BUILD SUCCESSFUL`.
+3. **Rompe y comprueba · 2 min:** predice qué ocurrirá si mueves temporalmente `Producto.java` a `dominio/src/Producto.java` (fuera de `src/main/java`). Ejecuta `:dominio:compileJava --rerun-tasks`, comprueba el aviso `> Task :dominio:compileJava NO-SOURCE` y devuélvelo a su carpeta estándar.
+
+---
+
+### Tema 2: Wrapper reproducible (./gradlew), repositorios y dependencias transitivas · Integración · 60 min
+
+#### Explicación
+
+Instalar Gradle a mano en cada computador o servidor de integración continua falla en cuanto cambian las versiones (por ejemplo, Gradle 7 no puede leer bytecode de Java 25). Para eliminarlo, Gradle genera el **Gradle Wrapper**: dos pequeños scripts ejecutables (`gradlew` para macOS/Linux y `gradlew.bat` para Windows) acompañados de `gradle/wrapper/gradle-wrapper.properties`, donde queda fijada la URL exacta de Gradle que el proyecto descargará automáticamente si no existe en caché.
+
+Cuando declaras una librería en `dependencies`, Gradle consulta los repositorios declarados (`mavenCentral()`) y descarga también sus **dependencias transitivas** (las librerías que esa librería necesita internamente), construyendo un grafo unificado sin conflictos de versiones.
+
+#### Ejemplos
+
+```animacion
+j05-gradle-wrapper
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Dev["Equipo o CI ejecuta ./gradlew"] --> Props["Lee gradle-wrapper.properties"]
+  Props --> Cache["Usa o descarga Gradle 9.9.4"]
+  Cache --> Build["Lee settings.gradle.kts y build.gradle.kts"]
+  Build --> Maven["Resuelve dependencias transitivas en mavenCentral()"]
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `./gradlew` + `gradle/wrapper/` | Fija la versión exacta de Gradle dentro del repositorio Git | Cada integrante o pipeline compila con distinta versión y puede fallar |
+| `repositories { mavenCentral() }` | Indica dónde buscar artefactos como JUnit o Mockito | Gradle falla al resolver coordenadas externas (`Could not find ...`) |
+| `:dependencies` | Imprime el árbol real de dependencias directas y transitivas | No ves qué submódulo o librería está trayendo una versión inesperada |
+
+**Generación y verificación real del wrapper (OpenJDK 25 + Gradle 9.9.4):**
+
+```bash
+gradle wrapper
+./gradlew --version
+./gradlew :app:dependencies --configuration runtimeClasspath
+```
+
+Salida verificada en laboratorio:
+
+```salida
+------------------------------------------------------------
+Gradle 9.9.4
+------------------------------------------------------------
+...
+Launcher JVM:  25.0.5.1 (Homebrew 25.0.5.1)
+OS:            Mac OS X 27.2.1 aarch64
+
+> Task :app:dependencies
+
+------------------------------------------------------------
+Project ':app'
+------------------------------------------------------------
+
+runtimeClasspath - Runtime classpath of source set 'main'.
+\--- project ':dominio'
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `gradle wrapper` en la raíz `tienda-aurora/` y comprueba que se crean `gradlew`, `gradlew.bat` y `gradle/wrapper/gradle-wrapper.properties`.
+2. Ejecuta `./gradlew --version` y confirma que `Gradle 9.9.4` coincide con `distributionUrl`.
+3. **Rompe y comprueba · 2 min:** edita `gradle/wrapper/gradle-wrapper.properties` dejando un `distributionUrl` sin red o versión inexistente (`gradle-0.0-bin.zip`), intenta `./gradlew --version` y observa el error controlado de descarga antes de restaurar la URL original.
+
+---
+
+### Tema 3: Plugin application, tareas personalizadas y ejecución en caliente · Integración · 60 min
+
+#### Explicación
+
+El plugin `java-library` compila librerías reutilizables, pero no sabe cuál es la clase con el método `main` para lanzar un programa. En el submódulo ejecutable aplicamos el plugin **`application`** y declaramos `application { mainClass = "com.aurora.app.TiendaAuroraApp" }`. Con eso Gradle habilita automáticamente la tarea `:app:run` para levantar la aplicación en vivo junto con todo su `runtimeClasspath`.
+
+Además, como `build.gradle.kts` es código Kotlin real, puedes registrar tus propias tareas operativas con `tasks.register("nombre")` para imprimir metadatos del proyecto, validar configuraciones o automatizar pasos repetitivos del equipo.
+
+#### Ejemplos
+
+```animacion
+j05-gradle-run
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `plugins { application }` | Registra la tarea `run` y empaqueta scripts de arranque (`installDist`) | `./gradlew :app:run` falla con `Task 'run' not found in project ':app'` |
+| `mainClass = "..."` | Señala el punto de entrada `public static void main` | Gradle no sabe qué clase lanzar al invocar `:app:run` |
+| `tasks.register("resumenProyecto")` | Añade comandos propios al proyecto bajo su propio grupo de ayuda | Tareas repetitivas de diagnóstico quedan fuera del build estándar |
+
+**Archivo — `app/build.gradle.kts` y `TiendaAuroraApp.java`:**
+
+```kotlin
 plugins {
     application
 }
 
+group = "com.aurora"
+version = "1.0.0"
+
 repositories {
     mavenCentral()
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(Runtime.version().feature()) // usa tu JDK 21+ instalado (o fija 21 con foojay-resolver)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 dependencies {
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testImplementation("org.mockito:mockito-core:5.21.0")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation(project(":dominio"))
 }
 
 application {
-    mainClass = providers.gradleProperty("mainClass").orElse("com.aurora.App")
+    mainClass = "com.aurora.app.TiendaAuroraApp"
 }
 
-tasks.test {
-    useJUnitPlatform()
+tasks.register("resumenProyecto") {
+    group = "aurora"
+    description = "Muestra metadata y dependencias del submódulo ejecutable"
+    doLast {
+        println("Subproyecto: ${project.name} (${project.group}:${project.version})")
+        println("Clase principal: ${application.mainClass.get()}")
+        println("Módulos incluidos en settings: ${rootProject.subprojects.map { it.path }}")
+    }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+```java
+package com.aurora.app;
+
+import com.aurora.dominio.CalculadoraPedido;
+import com.aurora.dominio.InventarioMemoria;
+import com.aurora.dominio.LineaPedido;
+import com.aurora.dominio.NotificadorCliente;
+import com.aurora.dominio.PasarelaPago;
+import com.aurora.dominio.ProcesadorPedido;
+import com.aurora.dominio.Producto;
+import com.aurora.dominio.Recibo;
+
+import java.util.List;
+
+public class TiendaAuroraApp {
+    public static void main(String[] args) {
+        Producto cafe = new Producto("CAF-001", "Café de Origen 250g", 1490L);
+        Producto pan = new Producto("PAN-002", "Pan de Masa Madre", 850L);
+
+        InventarioMemoria inventario = new InventarioMemoria();
+        inventario.registrarStock("CAF-001", 10);
+        inventario.registrarStock("PAN-002", 8);
+
+        PasarelaPago pasarelaLocal = (correo, monto) -> "TX-AUR-" + monto;
+        NotificadorCliente notificadorConsola = recibo ->
+                System.out.println("[CORREO SIMULADO -> " + recibo.correoCliente() + "] Ref=" + recibo.referenciaPago());
+
+        ProcesadorPedido procesador = new ProcesadorPedido(
+                inventario,
+                new CalculadoraPedido(),
+                pasarelaLocal,
+                notificadorConsola
+        );
+
+        Recibo recibo = procesador.confirmar(
+                "ana@tienda-aurora.co",
+                List.of(new LineaPedido(cafe, 2), new LineaPedido(pan, 1)),
+                "AURORA10"
+        );
+
+        System.out.println("Recibo emitido: " + recibo);
+        System.out.println("Stock restante CAF-001: " + inventario.consultarStock("CAF-001"));
+        System.out.println("Stock restante PAN-002: " + inventario.consultarStock("PAN-002"));
+    }
+}
+```
+
+**Ejecución en caliente comprobada en OpenJDK 25:**
 
 ```bash
-mkdir -p src/main/java/com/aurora src/test/java/com/aurora && echo 'rootProject.name = "aurora-java"' > settings.gradle.kts && gradle --version
+./gradlew :app:run
 ```
 
-Con este `build.gradle.kts` ya tienes Jackson disponible para JSON y JUnit 5 listo para los temas de pruebas de este mismo capítulo. Observa que `tasks.test { useJUnitPlatform() }` activa JUnit 5.
+```salida
+> Task :dominio:jar
+> Task :app:run
+[CORREO SIMULADO -> ana@tienda-aurora.co] Ref=TX-AUR-4102
+Recibo emitido: Recibo[referenciaPago=TX-AUR-4102, correoCliente=ana@tienda-aurora.co, totalCentavos=4102]
+Stock restante CAF-001: 8
+Stock restante PAN-002: 7
 
-**Salida esperada:**
-```text
-Gradle 8.x / 9.x (o wrapper ./gradlew listo para compilar aurora-java)
+BUILD SUCCESSFUL in 1s
 ```
 
-> **Trampa común:** Olvidar `tasks.test { useJUnitPlatform() }` en Gradle: tus pruebas con `@Test` de JUnit 5 nunca se descubren ni se ejecutan.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`gradle: command not found`:** Instala Gradle con SDKMAN (`sdk install gradle`) o Homebrew (`brew install gradle`), o genera el wrapper una sola vez con `gradle wrapper`.
+1. Ejecuta `./gradlew :app:run` y confirma el cobro `TX-AUR-4102` y la resta de inventario (`CAF-001: 8`, `PAN-002: 7`).
+2. Ejecuta `./gradlew :app:resumenProyecto` y valida que imprime la clase principal y los submódulos `[:app, :dominio]`.
+3. **Rompe y comprueba · 2 min:** cambia temporalmente `mainClass` a una clase inexistente `"com.aurora.app.NoExiste"` y ejecuta `./gradlew :app:run`. Observa el `ClassNotFoundException` y restaura `"com.aurora.app.TiendaAuroraApp"`.
 
-#### Ejercicio verificable 1
-¿Qué bloque en `build.gradle.kts` obliga a que JUnit 5 descubra y ejecute las pruebas?
+---
 
-**Respuesta esperada:** tasks.test { useJUnitPlatform() }
+### Tema 4: Proyectos multi-módulo (:dominio y :app) sin dependencias circulares · Integración · 60 min
 
-</details>
+#### Explicación
 
-### Tema 2: Wrapper reproducible (./gradlew), dependencias transitivas y Maven · Intermedio · 45 min
+Separar el código en submódulos dentro de un mismo repositorio protege las fronteras de arquitectura desde el compilador. En **Tienda Aurora**, el submódulo **`:dominio`** contiene reglas puras (`Producto`, `CalculadoraPedido`, `InventarioMemoria`, `ProcesadorPedido`), mientras que **`:app`** ensambla la aplicación ejecutable e implementa `implementation(project(":dominio"))`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El archivo raíz **`settings.gradle.kts`** declara qué submódulos pertenecen al árbol mediante `include(":dominio", ":app")`. La regla de oro es unidireccional: `:app` puede ver `:dominio`, pero `:dominio` nunca puede depender de `:app`, porque introduciría una dependencia circular y acoplaría el negocio con la interfaz de usuario o el transporte.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `./gradlew` (Gradle Wrapper) para fijar la versión exacta de Gradle en todo el equipo y CI
-- inspeccionar dependencias transitivas y resolver conflictos de versión con `./gradlew dependencies`
-- comparar equivalencias directas entre `build.gradle.kts` y `pom.xml` de Maven
+#### Ejemplos
 
-**Problema real:** Un compañero ejecuta `gradle build` con Gradle 9 y otro con Gradle 7 instalado localmente; el script falla en la mitad del equipo.
-
-**Modelo mental:** El Wrapper (`./gradlew`) es un instalador portátil pegado al repositorio: garantiza que cualquiera —en portátil o en GitHub Actions— corra la misma versión exacta de Gradle sin instalar nada global.
-
-#### Cómo funciona
+```animacion
+j05-gradle-multimodulo
+```
 
 ```mermaid
-flowchart LR
-  Dev["./gradlew build"] --> Prop["gradle-wrapper.properties (versión exacta)"]
-  Prop --> Run["Descarga/usa Gradle exacto"]
-  Run --> Dep["Resuelve grafo transitivo sin conflictos"]
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart TB
+  Settings["settings.gradle.kts (tienda-aurora)"] --> App[":app (plugin application)"]
+  Settings --> Dom[":dominio (plugin java-library)"]
+  App -->|"implementation(project(':dominio'))"| Dom
 ```
 
-1. **Versionar el wrapper en Git:** Committeas `gradlew`, `gradlew.bat` y `gradle/wrapper/*` para builds 100 % reproducibles.
-2. **Auditar el árbol de dependencias:** `./gradlew dependencies --configuration runtimeClasspath` muestra qué librería trajo cada versión.
-3. **Reconocer equivalencias Maven:** En Maven `pom.xml`: `<dependencies>` equivale a `dependencies {}`, `<scope>test</scope>` a `testImplementation` y `./mvnw` a `./gradlew`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Gradle Wrapper (`./gradlew`):** Script incluido en el proyecto que ejecuta la versión exacta de Gradle declarada en `gradle-wrapper.properties`.
-- **Dependencia transitiva:** Librería requerida indirectamente por otra dependencia que declaraste en tu proyecto.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p src/main/java/com/aurora
-```
-
-**Paso 2 — Escribe `src/main/java/com/aurora/App.java`** dentro de `~/labs/java/tienda-aurora`:
-
-```java
-package com.aurora;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-public class App {
-    record Producto(String sku, long precioCentavos) {}
-
-    public static void main(String[] args) throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
-        String json = mapper.writeValueAsString(new Producto("CAF-001", 1490L));
-        System.out.println("JSON generado con Jackson: " + json);
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-gradle run -q
-```
-
-Nota la línea `package com.aurora;` al inicio: coincide con la carpeta `src/main/java/com/aurora/`. Gradle descarga Jackson automáticamente, compila `App.java` y ejecuta `main`.
-
-**Salida esperada:**
-```text
-JSON generado con Jackson: {"sku":"CAF-001","precioCentavos":1490}
-```
-
-> **Trampa común:** Ignorar `gradle/wrapper/gradle-wrapper.jar` en `.gitignore`: rompe `./gradlew` en máquinas nuevas y en CI.
-
-**Si algo falla:**
-- **`Could not resolve com.fasterxml.jackson...`:** Verifica conexión a internet para la primera descarga desde `mavenCentral()`.
-
-#### Ejercicio verificable 2
-¿Qué ventaja aporta ejecutar `./gradlew build` en lugar de `gradle build` en un equipo o pipeline CI?
-
-**Respuesta esperada:** Fija exactamente la versión de Gradle del proyecto sin depender de lo instalado globalmente en cada máquina
-
-</details>
-
-### Tema 3: Proyectos multi-módulo sin dependencias circulares · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- separar un proyecto grande en submódulos (`dominio`, `aplicacion`, `infraestructura`) mediante `include(...)`
-- usar `implementation(project(":dominio"))` manteniendo flechas de dependencia en un solo sentido
-- evitar ciclos (`A -> B -> A`) que rompen la compilación y el diseño
-
-**Problema real:** Un equipo mete dominio, JDBC y consola en un solo paquete; al querer reutilizar las reglas de precios en otro servicio, arrastra el driver entero de base de datos.
-
-**Modelo mental:** Un proyecto multi-módulo es un edificio con pisos independientes: `infraestructura` puede mirar hacia abajo a `dominio`, pero `dominio` jamás puede importar nada de `infraestructura`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  App[":app (consola / HTTP)"] --> Dom[":dominio (reglas puras, cero frameworks)"]
-  Infra[":infraestructura (JDBC / JSON)"] --> Dom
-```
-
-1. **Declarar submódulos en `settings.gradle.kts`:** `include("dominio", "app")` registra los dos subproyectos.
-2. **Conectar con `project(":dominio")`:** En `app/build.gradle.kts` añades `implementation(project(":dominio"))`.
-3. **Respetar el grafo acíclico (DAG):** Si `:dominio` intenta depender de `:app`, Gradle falla inmediatamente protegiendo tu arquitectura.
-
-#### Conceptos clave
-- **Submódulo Gradle:** Subproyecto con su propio `build.gradle.kts` y código fuente compilado de forma independiente.
-- **`api` vs `implementation`:** `implementation` oculta dependencias internas a los consumidores; `api` (plugin `java-library`) las expone en su contrato público.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Nota:** Prueba esta estructura multi-módulo en una carpeta aparte (por ejemplo `~/labs/java/aurora-multimodulo`) para no sobreescribir el `settings.gradle.kts` de `~/labs/java/tienda-aurora` que usarás en los módulos 12–14:
-
-```kotlin
-// settings.gradle.kts
-rootProject.name = "aurora-java"
-include("dominio", "app")
-
-// En app/build.gradle.kts:
-// dependencies {
-//     implementation(project(":dominio"))
-// }
-```
-
-Ejecuta en tu terminal dentro de esa carpeta multi-módulo (tras crear `mkdir -p dominio app`):
-
-```bash
-gradle projects -q
-```
-
-Al separar `:dominio` en su propio submódulo sin dependencias de frameworks ni BD, tus reglas de negocio compilan en milisegundos y se prueban aisladas.
-
-**Salida esperada:**
-```text
-Root project 'aurora-java'
-+--- Project ':app'
-\--- Project ':dominio'
-```
-
-**Trampa común:** Exponer todo con `api(...)` en lugar de `implementation(...)`: hace que cambiar una librería interna obligue a recompilar todos los módulos dependientes.
-
-**Si algo falla:**
-- **`Circular dependency between the following tasks`:** Extrae la interfaz compartida hacia `:dominio` para que ambos módulos apunten hacia abajo.
-
-#### Ejercicio verificable 3
-En un proyecto multi-módulo con `:dominio` y `:infraestructura`, ¿cuál debe depender de cuál para mantener el dominio limpio?
-
-**Respuesta esperada:** :infraestructura debe depender de :dominio, nunca al revés
-
-</details>
-
-#### Detecta el error
-Mientras recorres una `List<Pedido>` con `for (Pedido p : pedidos)` llamas `pedidos.remove(p)` y salta `ConcurrentModificationException`. ¿Cómo eliminas de forma segura?
-
-### Tema 4: Anatomía de un test JUnit 5: Arrange-Act-Assert y ciclo de vida · Básico · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- estructurar pruebas legibles con el patrón AAA (*Arrange-Act-Assert*)
-- verificar resultados y excepciones esperadas con `assertEquals` y `assertThrows`
-- aislar estado entre pruebas usando `@BeforeEach` en lugar de campos `static` compartidos
-
-**Problema real:** Un cambio pequeño en la fórmula de descuentos rompe pedidos con cupón 100 % y nadie se entera hasta que un cliente se queja en producción.
-
-**Modelo mental:** Una prueba unitaria es un inspector automático en la línea de ensamblaje: cada vez que ejecutas `./gradlew test`, verifica en milisegundos que ninguna regla anterior se rompió.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Arr["1. Arrange (preparar datos)"] --> Act["2. Act (invocar método)"]
-  Act --> Ass["3. Assert (assertEquals / assertThrows)"]
-```
-
-1. **Separar en 3 bloques (AAA):** Preparas el escenario, ejecutas exactamente la acción a probar y compruebas el resultado.
-2. **Validar fallos esperados:** `assertThrows(IllegalArgumentException.class, () -> ...)` garantiza que las validaciones realmente se disparen.
-3. **Mantener tests independientes:** JUnit crea una instancia nueva de la clase de test por cada `@Test`; usa `@BeforeEach` para inicializar datos frescos.
-
-#### Conceptos clave
-- **Patrón AAA:** Estructura *Arrange-Act-Assert* que hace que cualquier prueba se lea de un vistazo.
-- **`assertThrows`:** Aserción de JUnit 5 que verifica que una lambda lance el tipo exacto de excepción esperado.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Verifica que `build.gradle.kts` incluya Mockito** (si no lo añadiste en el Tema 1 de este capítulo, agrega `testImplementation("org.mockito:mockito-core:5.21.0")` en `dependencies {}`, compatible con JDK 21–27) y prepara la carpeta:
-
-```bash
-mkdir -p src/test/java/com/aurora
-```
-
-**Paso 2 — Escribe `src/test/java/com/aurora/CotizadorTest.java`** dentro de `~/labs/java/tienda-aurora`:
-
-```java
-package com.aurora;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
-class CotizadorTest {
-    static long aplicarDescuento(long subtotal, int pct) {
-        if (pct < 0 || pct > 100) throw new IllegalArgumentException("Porcentaje inválido");
-        return subtotal - (subtotal * pct) / 100;
-    }
-
-    @Test
-    void aplicaDescuentoValidoCorrectamente() {
-        long subtotal = 10_000L; // Arrange
-        long resultado = aplicarDescuento(subtotal, 15); // Act
-        assertEquals(8_500L, resultado); // Assert
-    }
-
-    @Test
-    void rechazaPorcentajeMayorACien() {
-        assertThrows(IllegalArgumentException.class, () -> aplicarDescuento(10_000L, 120));
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-gradle test --info
-```
-
-El primer test confirma el camino feliz (`10000 - 15% = 8500`); el segundo confirma que pasar `120 %` lanza `IllegalArgumentException`.
-
-**Salida esperada:**
-```text
-CotizadorTest > aplicaDescuentoValidoCorrectamente() PASSED
-CotizadorTest > rechazaPorcentajeMayorACien() PASSED
-```
-
-> **Trampa común:** Escribir pruebas que solo imprimen con `System.out.println` sin ninguna aserción (`assertEquals`): pasan siempre aunque el código esté roto.
-
-**Si algo falla:**
-- **`No tests found for given includes`:** Verifica que el archivo esté en `src/test/java`, termine en `Test.java` y `build.gradle.kts` tenga `useJUnitPlatform()`.
-
-#### Ejercicio verificable 1
-¿Qué aserción de JUnit 5 debes usar para comprobar que una llamada lanza una excepción específica?
-
-**Respuesta esperada:** assertThrows
-
-</details>
-
-### Tema 5: Aislar dependencias externas con Mockito y dobles de prueba · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- inyectar dependencias por constructor para poder sustituirlas en pruebas
-- simular respuestas de pasarelas o repositorios con `Mockito.mock` y `when(...).thenReturn(...)`
-- verificar interacciones críticas con `verify(...)` sin acoplarse a detalles privados
-
-**Problema real:** Un servicio hace `new PasarelaStripe()` dentro del método; es imposible probar qué ocurre cuando la pasarela rechaza un pago sin hacer cobros reales.
-
-**Modelo mental:** Un **mock** es un doble de cine: ocupa el lugar de la pasarela externa durante la grabación del test respondiendo exactamente el escenario que quieres ensayar (aprobado, rechazado o timeout).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Test["PedidoServiceTest"] --> Svc["PedidoService"]
-  Svc -->|"interfaz PasarelaPago"| Mock["Mockito mock(PasarelaPago.class)"]
-```
-
-1. **Inyectar la interfaz por constructor:** `PedidoService(PasarelaPago pasarela)` permite pasar la real en producción y un doble en pruebas.
-2. **Configurar el comportamiento:** `when(pasarela.cobrar("PED-1", 5000L)).thenReturn(true);` define la respuesta controlada.
-3. **Comprobar el efecto:** Verificas el estado retornado y solo usas `verify(...)` para efectos secundarios clave (como enviar un cobro una sola vez).
-
-#### Conceptos clave
-- **Stub / Mock:** Doble de prueba que devuelve respuestas predefinidas (`stub`) o verifica qué invocaciones recibió (`mock`).
-- **Inyección por constructor:** Técnica de recibir colaboradores como parámetros del constructor en lugar de crearlos con `new` adentro.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-mkdir -p src/test/java/com/aurora
-```
-
-**Paso 2 — Escribe `src/test/java/com/aurora/PedidoServiceTest.java`** dentro de `~/labs/java/tienda-aurora`:
-
-```java
-package com.aurora;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
-class PedidoServiceTest {
-    interface PasarelaPago { boolean cobrar(String pedidoId, long monto); }
-
-    static class PedidoService {
-        private final PasarelaPago pasarela;
-        PedidoService(PasarelaPago pasarela) { this.pasarela = pasarela; }
-        String confirmar(String id, long monto) {
-            return pasarela.cobrar(id, monto) ? "PAGADO" : "RECHAZADO";
-        }
-    }
-
-    @Test
-    void marcaPedidoComoPagadoCuandoPasarelaAprueba() {
-        PasarelaPago pasarela = mock(PasarelaPago.class);
-        when(pasarela.cobrar("PED-1", 5000L)).thenReturn(true);
-
-        PedidoService servicio = new PedidoService(pasarela);
-        assertEquals("PAGADO", servicio.confirmar("PED-1", 5000L));
-        verify(pasarela, times(1)).cobrar("PED-1", 5000L);
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-gradle test --tests com.aurora.PedidoServiceTest
-```
-
-Sin tocar red ni bases de datos, comprobamos que `PedidoService` devuelve `"PAGADO"` e invoca `cobrar` exactamente una vez (`times(1)`).
-
-**Salida esperada:**
-```text
-PedidoServiceTest > marcaPedidoComoPagadoCuandoPasarelaAprueba() PASSED
-```
-
-> **Trampa común:** Mockear tu propia clase de dominio o `record`s simples en vez de instanciarlos reales: solo se mockean fronteras externas (red, correo, reloj, pasarelas).
-
-**Si algo falla:**
-- **`Mockito cannot mock this class`:** Asegúrate de mockear una interfaz (`PasarelaPago`) en vez de una clase `final` o `static`.
-
-#### Ejercicio verificable 2
-¿Qué principio de diseño hace posible sustituir `PasarelaPago` por un mock sin modificar `PedidoService`?
-
-**Respuesta esperada:** Inyección de dependencias por constructor contra una interfaz
-
-</details>
-
-### Tema 6: Pruebas parametrizadas (@ParameterizedTest) para cubrir casos borde · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- eliminar tests duplicados usando `@ParameterizedTest` con `@CsvSource` y `@ValueSource`
-- cubrir fronteras críticas (`0`, `1`, límite máximo, entradas vacías) en una sola tabla clara
-- interpretar fallos por fila en el reporte de JUnit
-
-**Problema real:** Solo probaste un descuento del 15 % y nunca probaste `0 %` ni `100 %`; un redondeo mal hecho rompe pedidos gratuitos.
-
-**Modelo mental:** `@ParameterizedTest` ejecuta el mismo método de prueba una vez por cada fila de una tabla de entradas y salidas esperadas (`@CsvSource`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Csv["@CsvSource: (10000,0->10000), (10000,10->9000), (10000,100->0)"] --> Runner["JUnit 5"]
-  Runner --> Rep["3 ejecuciones independientes reportadas"]
-```
-
-1. **Declarar `@ParameterizedTest`:** Reemplaza `@Test` e indica que el método recibe parámetros por fila.
-2. **Listar casos en `@CsvSource`:** Cada cadena `"entrada1, entrada2, esperado"` genera una ejecución aislada.
-3. **Incluir bordes reales:** Siempre prueba `0`, valor mínimo válido, valor típico y valor límite máximo.
-
-#### Conceptos clave
-- **`@ParameterizedTest`:** Anotación de JUnit 5 que ejecuta una prueba múltiples veces con distintos conjuntos de argumentos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-mkdir -p src/test/java/com/aurora
-```
-
-**Paso 2 — Escribe `src/test/java/com/aurora/TramosParametrizadosTest.java`** dentro de `~/labs/java/tienda-aurora`:
-
-```java
-package com.aurora;
-
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-class TramosParametrizadosTest {
-    @ParameterizedTest(name = "subtotal={0}, pct={1}% -> esperado={2}")
-    @CsvSource({
-        "10000, 0,   10000",
-        "10000, 10,  9000",
-        "10000, 25,  7500",
-        "10000, 100, 0"
-    })
-    void calculaTotalPorTramo(long subtotal, int pct, long esperado) {
-        long actual = subtotal - (subtotal * pct) / 100;
-        assertEquals(esperado, actual);
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-gradle test --tests com.aurora.TramosParametrizadosTest
-```
-
-JUnit 5 convierte automáticamente cada columna del CSV a `long`, `int` y `long` y reporta por separado cada fila con el nombre legible configurado en `name = ...`.
-
-**Salida esperada:**
-```text
-calculaTotalPorTramo [1] subtotal=10000, pct=0% -> esperado=10000 PASSED
-calculaTotalPorTramo [2] subtotal=10000, pct=10% -> esperado=9000 PASSED
-calculaTotalPorTramo [3] subtotal=10000, pct=25% -> esperado=7500 PASSED
-calculaTotalPorTramo [4] subtotal=10000, pct=100% -> esperado=0 PASSED
-```
-
-**Trampa común:** Anotar el mismo método con `@Test` Y `@ParameterizedTest` al mismo tiempo: JUnit intenta invocarlo una vez sin argumentos y falla.
-
-**Si algo falla:**
-- **`ParameterResolutionException`:** Quita `@Test` cuando uses `@ParameterizedTest`.
-
-#### Ejercicio verificable 3
-¿Por qué no debes colocar `@Test` junto a `@ParameterizedTest` en el mismo método de JUnit 5?
-
-**Respuesta esperada:** Porque @ParameterizedTest ya reemplaza a @Test y combinarlos provoca un error de resolución de parámetros
-
-</details>
-
-#### Detecta el error
-Un endpoint compara tokens con `if (token == "secreto")` y devuelve `false` aunque el texto sea idéntico. ¿Qué compara `==` en objetos Java frente a `.equals()`?
-
-## Taller 5: La Tienda Aurora como proyecto Gradle con pruebas automáticas
-
-> **Qué vas a construir:** el proyecto `aurora-java` con estructura estándar, Gradle Wrapper, el dominio en un paquete y 7 pruebas automáticas: 4 parametrizadas con JUnit 5 y 3 que aíslan el inventario con Mockito. Al final romperás una regla a propósito para ver cómo te avisan las pruebas.
-> **Tiempo:** 60–90 min · **Probado con:** JDK 21 y 25, Gradle 9.2.1, JUnit 5.11.4 y Mockito 5.21.0. Las salidas de este taller son reales.
-
-```mermaid
-flowchart LR
-  T["ServicioPedidosTest"] -->|"mock()"| I["Inventario (falso)"]
-  T --> S["ServicioPedidos"] --> I
-  S --> N["NivelCliente"]
-  P["NivelClienteTest<br/>@ParameterizedTest"] --> N
-```
-
-### Paso 0. Crea el proyecto y el Wrapper
-
-Necesitas Gradle instalado **una sola vez** para generar el Wrapper; después todo se ejecuta con `./gradlew`, que descarga la versión exacta por su cuenta.
-
-| Sistema | Instalar Gradle |
-|---|---|
-| Windows | `winget install -e --id Gradle.Gradle` |
-| macOS | `brew install gradle` |
-| Linux | `sdk install gradle` (SDKMAN) |
-
-```bash
-mkdir -p ~/labs/java/tienda-aurora/aurora-java
-cd ~/labs/java/tienda-aurora/aurora-java
-echo 'rootProject.name = "aurora-java"' > settings.gradle.kts
-gradle wrapper --gradle-version 9.2.1
-```
-
-Ahora tienes `gradlew`, `gradlew.bat` y la carpeta `gradle/wrapper/`. Esos tres van a Git; así cualquiera compila con la misma versión. En Windows usa `gradlew.bat` donde este taller dice `./gradlew`.
-
-### Paso 1. Declara el build
-
-**Archivo:** `build.gradle.kts`
-
-```kotlin
-plugins {
-    java
-}
-
-repositories {
-    mavenCentral()
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-}
-
-dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("org.mockito:mockito-core:5.21.0")
-}
-
-tasks.test {
-    useJUnitPlatform()
-    testLogging {
-        events("passed", "failed")
-    }
-}
-```
-
-| Bloque | Qué hace |
-|---|---|
-| `toolchain ... of(21)` | Compila para Java 21 aunque tengas otro JDK instalado. Si no encuentra el 21, Gradle te lo indica. |
-| `testImplementation` | Librerías que solo existen en las pruebas: no viajan con tu aplicación. |
-| `useJUnitPlatform()` | Sin esta línea, Gradle no encuentra las pruebas de JUnit 5 y reporta 0 tests. |
-
-### Paso 2. El código de producción
-
-Crea las carpetas con la estructura estándar de Maven/Gradle:
-
-```bash
-mkdir -p src/main/java/com/aurora/pedidos src/test/java/com/aurora/pedidos
-```
-
-**Archivo:** `src/main/java/com/aurora/pedidos/NivelCliente.java`
-
-```java
-package com.aurora.pedidos;
-
-public enum NivelCliente {
-    ORO(15), PLATA(8), BASE(0);
-
-    private final int porcentaje;
-
-    NivelCliente(int porcentaje) {
-        this.porcentaje = porcentaje;
-    }
-
-    public long descuentoSobre(long centavos) {
-        return centavos * porcentaje / 100;
-    }
-}
-```
-
-**Archivo:** `src/main/java/com/aurora/pedidos/Inventario.java`
-
-```java
-package com.aurora.pedidos;
-
-public interface Inventario {
-    int disponible(String sku);
-
-    void retirar(String sku, int unidades);
-}
-```
-
-**Archivo:** `src/main/java/com/aurora/pedidos/ServicioPedidos.java`
-
-```java
-package com.aurora.pedidos;
-
-public class ServicioPedidos {
-    private final Inventario inventario;
-
-    public ServicioPedidos(Inventario inventario) {
-        this.inventario = inventario;
-    }
-
-    public long confirmar(String sku, int unidades, long precioCentavos, NivelCliente nivel) {
-        if (unidades <= 0) {
-            throw new IllegalArgumentException("Cantidad inválida: " + unidades);
-        }
-        if (inventario.disponible(sku) < unidades) {
-            throw new IllegalStateException("Sin stock suficiente de " + sku);
-        }
-        inventario.retirar(sku, unidades);
-        long subtotal = precioCentavos * unidades;
-        return subtotal - nivel.descuentoSobre(subtotal);
-    }
-}
-```
-
-`ServicioPedidos` recibe el `Inventario` por el constructor en lugar de crearlo él mismo. Esa decisión (inyección de dependencias) es lo que permite probarlo con un inventario falso, y es exactamente lo que Spring Boot hará por ti más adelante.
-
-### Paso 3. Una prueba parametrizada
-
-Cuatro casos, un solo método. Cada fila de `@CsvSource` es una ejecución independiente.
-
-**Archivo:** `src/test/java/com/aurora/pedidos/NivelClienteTest.java`
-
-```java
-package com.aurora.pedidos;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-
-class NivelClienteTest {
-
-    @ParameterizedTest(name = "{0} sobre {1} centavos descuenta {2}")
-    @CsvSource({
-            "ORO,   98900, 14835",
-            "PLATA, 98900,  7912",
-            "BASE,  98900,     0",
-            "ORO,       1,     0"
-    })
-    void calculaElDescuento(NivelCliente nivel, long centavos, long esperado) {
-        assertEquals(esperado, nivel.descuentoSobre(centavos));
-    }
-}
-```
-
-La última fila es un **caso borde**: 15 % de 1 centavo es 0,15 y la división entera lo deja en 0. La prueba documenta esa decisión.
-
-### Paso 4. Pruebas con un inventario falso (Mockito)
-
-`mock(Inventario.class)` crea un objeto que implementa la interfaz sin lógica real. Con `when(...).thenReturn(...)` decides qué responde y con `verify` compruebas qué métodos llamó el servicio.
-
-**Archivo:** `src/test/java/com/aurora/pedidos/ServicioPedidosTest.java`
-
-```java
-package com.aurora.pedidos;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-class ServicioPedidosTest {
-
-    private Inventario inventario;
-    private ServicioPedidos servicio;
-
-    @BeforeEach
-    void preparar() {
-        inventario = mock(Inventario.class);
-        servicio = new ServicioPedidos(inventario);
-    }
-
-    @Test
-    void confirmaYRetiraDelInventario() {
-        // Arrange
-        when(inventario.disponible("TEC-1042")).thenReturn(10);
-        // Act
-        long total = servicio.confirmar("TEC-1042", 2, 4500, NivelCliente.ORO);
-        // Assert
-        assertEquals(7650, total);
-        verify(inventario).retirar("TEC-1042", 2);
-    }
-
-    @Test
-    void sinStockNoRetiraNada() {
-        when(inventario.disponible("MON-3001")).thenReturn(0);
-
-        IllegalStateException error = assertThrows(IllegalStateException.class,
-                () -> servicio.confirmar("MON-3001", 1, 89900, NivelCliente.BASE));
-
-        assertEquals("Sin stock suficiente de MON-3001", error.getMessage());
-        verify(inventario, never()).retirar("MON-3001", 1);
-    }
-
-    @Test
-    void rechazaCantidadCero() {
-        assertThrows(IllegalArgumentException.class,
-                () -> servicio.confirmar("TEC-1042", 0, 4500, NivelCliente.BASE));
-    }
-}
-```
-
-`@BeforeEach` crea un mock **nuevo** antes de cada prueba: así ninguna prueba hereda lo que configuró la anterior.
-
-### Paso 5. Ejecuta las pruebas
-
-```bash
-./gradlew test --console=plain
-```
-
-La primera vez tarda 1–3 minutos porque descarga Gradle y las librerías.
-
-**Salida real (resumida):**
-```text
-> Task :test
-
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 98900 centavos descuenta 14835 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > PLATA sobre 98900 centavos descuenta 7912 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > BASE sobre 98900 centavos descuenta 0 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 1 centavos descuenta 0 PASSED
-ServicioPedidosTest > rechazaCantidadCero() PASSED
-ServicioPedidosTest > confirmaYRetiraDelInventario() PASSED
-ServicioPedidosTest > sinStockNoRetiraNada() PASSED
-
-BUILD SUCCESSFUL in 35s
-```
-
-El informe completo, con detalle de cada prueba, queda en `build/reports/tests/test/index.html`; ábrelo en el navegador.
-
-### Paso 6. Rompe una regla a propósito
-
-Cambia `ORO(15)` por `ORO(16)` en `NivelCliente.java` y vuelve a ejecutar:
-
-```bash
-./gradlew test --console=plain
-```
-
-**Salida real (resumida):**
-```text
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 98900 centavos descuenta 14835 FAILED
-    org.opentest4j.AssertionFailedError at NivelClienteTest.java:18
-ServicioPedidosTest > confirmaYRetiraDelInventario() FAILED
-    org.opentest4j.AssertionFailedError at ServicioPedidosTest.java:31
-7 tests completed, 2 failed
-BUILD FAILED in 2s
-```
-
-Un cambio de un carácter rompió **dos** pruebas en dos clases distintas, en 2 segundos y antes de llegar a producción. Para eso sirven. Devuelve el valor a `15` y confirma que todo vuelve a `BUILD SUCCESSFUL`.
-
-### Si algo falla
-
-| Síntoma | Causa | Solución |
+| Pieza | Por qué existe | Qué se rompe si la quitas |
 |---|---|---|
-| `gradle: command not found` | Gradle no está instalado | Instálalo (Paso 0) solo para generar el Wrapper. |
-| `permission denied: ./gradlew` (macOS/Linux) | El script perdió el permiso de ejecución | `chmod +x gradlew`. |
-| `No matching toolchains found for requested specification: {languageVersion=21}` | No tienes JDK 21 | Instala JDK 21 o cambia el toolchain al JDK que tengas (21 o superior). |
-| `0 tests completed` o la tarea `test` no ejecuta nada | Falta `useJUnitPlatform()` | Revisa el bloque `tasks.test` del Paso 1. |
-| Aviso `Sharing is only supported for boot loader classes` o `Mockito is currently self-attaching` | Mockito carga su agente en JDK 21+ | Es solo un aviso; las pruebas son válidas. |
-| `package org.junit.jupiter.api does not exist` | La prueba está en `src/main/java` | Las pruebas van en `src/test/java`. |
+| `settings.gradle.kts` | Define la raíz y registra cada submódulo con `include(...)` | Gradle trata cada carpeta como proyecto aislado y falla `project(":dominio")` |
+| `implementation(project(":dominio"))` | Conecta `:app` al JAR compilado de `:dominio` sin publicarlo | `:app` no encuentra `CalculadoraPedido` ni `ProcesadorPedido` |
+| Grafo acíclico (`:app → :dominio`) | Obliga a que las reglas de negocio vivan libres de infraestructura | Dependencias circulares impiden compilar y prueban que la frontera se rompió |
 
-### Retos para afianzar
+**Archivo — `settings.gradle.kts`:**
 
-1. Añade una prueba que verifique que `confirmar` lanza `IllegalArgumentException` con cantidad negativa, usando `@ParameterizedTest` con `@ValueSource(ints = {0, -1, -50})`.
-2. Ejecuta `./gradlew build` y busca el `.jar` generado en `build/libs/`.
-3. Escribe una prueba que use `verify(inventario).disponible("TEC-1042")` y explica qué garantiza que la prueba original no garantizaba.
+```kotlin
+rootProject.name = "tienda-aurora"
+
+include(":dominio", ":app")
+```
+
+```bash
+./gradlew :app:resumenProyecto
+```
+
+```salida
+> Task :app:resumenProyecto
+Subproyecto: app (com.aurora:1.0.0)
+Clase principal: com.aurora.app.TiendaAuroraApp
+Módulos incluidos en settings: [:app, :dominio]
+
+BUILD SUCCESSFUL in 310ms
+```
+
+<details>
+<summary>Red de seguridad: comparar con el archivo completo — dominio/src/main/java/com/aurora/dominio/ProcesadorPedido.java</summary>
+
+```java
+package com.aurora.dominio;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProcesadorPedido {
+    private final InventarioMemoria inventario;
+    private final CalculadoraPedido calculadora;
+    private final PasarelaPago pasarelaPago;
+    private final NotificadorCliente notificador;
+
+    public ProcesadorPedido(
+            InventarioMemoria inventario,
+            CalculadoraPedido calculadora,
+            PasarelaPago pasarelaPago,
+            NotificadorCliente notificador
+    ) {
+        this.inventario = inventario;
+        this.calculadora = calculadora;
+        this.pasarelaPago = pasarelaPago;
+        this.notificador = notificador;
+    }
+
+    public Recibo confirmar(String correoCliente, List<LineaPedido> lineas, String cupon) {
+        if (correoCliente == null || !correoCliente.contains("@")) {
+            throw new IllegalArgumentException("Correo inválido: " + correoCliente);
+        }
+        long subtotal = calculadora.calcularSubtotal(lineas);
+        long conDescuento = calculadora.aplicarCupon(subtotal, cupon);
+        long totalFinal = calculadora.calcularTotalConIva(conDescuento);
+
+        List<LineaPedido> descontadas = new ArrayList<>();
+        for (LineaPedido linea : lineas) {
+            inventario.descontarStock(linea.producto().sku(), linea.cantidad());
+            descontadas.add(linea);
+        }
+
+        try {
+            String referencia = pasarelaPago.cobrar(correoCliente, totalFinal);
+            Recibo recibo = new Recibo(referencia, correoCliente, totalFinal);
+            notificador.enviarRecibo(recibo);
+            return recibo;
+        } catch (RuntimeException error) {
+            for (LineaPedido linea : descontadas) {
+                inventario.registrarStock(linea.producto().sku(), linea.cantidad());
+            }
+            throw error;
+        }
+    }
+}
+```
+
+</details>
+
+#### Comprueba que funciona
+
+1. Ejecuta `./gradlew :app:resumenProyecto` y confirma la salida:
+   `Subproyecto: app (com.aurora:1.0.0)` / `Módulos incluidos en settings: [:app, :dominio]`.
+2. Ejecuta `./gradlew :dominio:jar` y comprueba que el dominio compila en solitario sin tocar `:app`.
+3. **Rompe y comprueba · 2 min:** añade temporalmente `implementation(project(":app"))` dentro de `dominio/build.gradle.kts`, ejecuta `./gradlew :app:compileJava` y observa cómo Gradle detecta y detiene la dependencia circular antes de revertir la línea.
+
+---
+
+### Tema 5: Contraste práctico con Maven (pom.xml): cuándo elegir cada herramienta · Integración · 60 min
+
+#### Explicación
+
+En equipos empresariales Java verás dos estándares consolidados: **Gradle** y **Apache Maven**. Ambos comparten el mismo ecosistema de paquetes (**Maven Central**), la misma estructura `src/main/java` y los mismos frameworks (`JUnit 5`, `Mockito`, `Spring Boot`). La diferencia radica en cómo se describe y optimiza el build.
+
+**Maven** usa un archivo XML estrictamente declarativo (**`pom.xml`**) con un ciclo de vida fijo (`validate → compile → test → package`). Es muy predecible y difícil de complicar en proyectos estándar. **Gradle** usa un grafo de tareas incremental escrito en **Kotlin DSL** (`build.gradle.kts`), caché local de salidas y un daemon residente que vuelve mucho más rápidas las compilaciones repetidas en proyectos medianos, Android o multi-módulo.
+
+#### Ejemplos
+
+```animacion
+j05-gradle-vs-maven
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | En Gradle (`build.gradle.kts`) | En Maven (`pom.xml`) |
+|---|---|---|
+| Declarar proyecto raíz multi-módulo | `settings.gradle.kts` con `include(":dominio", ":app")` | `<modules><module>dominio</module></modules>` en el POM padre |
+| Añadir librería de pruebas | `testImplementation("org.junit.jupiter:junit-jupiter")` | `<dependency>` con `<scope>test</scope>` |
+| Wrapper reproducible en Git | `./gradlew test` (`gradle/wrapper/`) | `./mvnw test` (`.mvn/wrapper/`) |
+
+**Equivalencia equivalente en `pom.xml` si migras a Maven:**
+
+```xml
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.aurora</groupId>
+    <artifactId>dominio</artifactId>
+    <version>1.0.0</version>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.13.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
+```
+
+```bash
+# Comparación directa de comando de pruebas en el mismo ecosistema
+# Gradle: ./gradlew :dominio:test
+# Maven:  ./mvnw test
+```
+
+```salida
+> Task :dominio:test
+BUILD SUCCESSFUL in 945ms
+```
+
+#### Comprueba que funciona
+
+1. Revisa qué archivos identifican de inmediato la herramienta de un repositorio: `settings.gradle.kts` + `./gradlew` (Gradle) frente a `pom.xml` + `./mvnw` (Maven).
+2. Comprueba en `./gradlew :app:dependencies --configuration runtimeClasspath` que las coordenadas `group:artifact:version` tienen exactamente el mismo origen (`mavenCentral()`) que en Maven.
+3. **Rompe y comprueba · 2 min:** intenta ejecutar `mvn test` dentro de un proyecto solo Gradle y observa cómo Maven falla indicando que falta `pom.xml`, confirmando que nunca se mezclan archivos de arranque de ambas herramientas.
+
+---
+
+## Taller 5: Tienda Aurora como proyecto multi-módulo Gradle en caliente
+
+**Objetivo:** construir desde cero la estructura multi-módulo `tienda-aurora` con `:dominio` y `:app`, generar el Gradle Wrapper y comprobar el funcionamiento en caliente desde la terminal.
+
+1. Crea los archivos `settings.gradle.kts`, `dominio/build.gradle.kts` y `app/build.gradle.kts` con Java 25 toolchain.
+2. Agrega los modelos de `:dominio` (`Producto`, `LineaPedido`, `SinStockException`, `PagoRechazadoException`, `Recibo`, `ValidadorSku`, `CalculadoraPedido`, `InventarioMemoria`, `PasarelaPago`, `NotificadorCliente`, `ProcesadorPedido`) y `TiendaAuroraApp.java` en `:app`.
+3. Genera el wrapper (`gradle wrapper`) y ejecuta en vivo:
+
+```bash
+./gradlew --version
+./gradlew :app:resumenProyecto
+./gradlew :app:run
+```
+
+4. Verifica la salida exacta:
+
+```salida
+> Task :app:run
+[CORREO SIMULADO -> ana@tienda-aurora.co] Ref=TX-AUR-4102
+Recibo emitido: Recibo[referenciaPago=TX-AUR-4102, correoCliente=ana@tienda-aurora.co, totalCentavos=4102]
+Stock restante CAF-001: 8
+Stock restante PAN-002: 7
+
+BUILD SUCCESSFUL in 1s
+```
+
+**Para ir más allá:** consulta la guía oficial de [Gradle Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) y [Building Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html).

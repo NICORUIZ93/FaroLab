@@ -365,7 +365,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Estructura estándar de proyecto y build.gradle.kts desde cero",
@@ -379,56 +379,45 @@
      "courseSources": []
     },
     {
-     "title": "Wrapper reproducible (./gradlew), dependencias transitivas y Maven",
+     "title": "Wrapper reproducible (./gradlew), repositorios y dependencias transitivas",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-wrapper-reproducible-gradlew-dependencias-transitivas-y-maven"
+      "fragment": "tema-2-wrapper-reproducible-gradlew-repositorios-y-dependencias-transitivas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Proyectos multi-módulo sin dependencias circulares",
+     "title": "Plugin application, tareas personalizadas y ejecución en caliente",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-proyectos-multi-modulo-sin-dependencias-circulares"
+      "fragment": "tema-3-plugin-application-tareas-personalizadas-y-ejecucion-en-caliente"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Anatomía de un test JUnit 5: Arrange-Act-Assert y ciclo de vida",
+     "title": "Proyectos multi-módulo (:dominio y :app) sin dependencias circulares",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 4,
-      "fragment": "tema-4-anatomia-de-un-test-junit-5-arrange-act-assert-y-ciclo-de-vida"
+      "fragment": "tema-4-proyectos-multi-modulo-dominio-y-app-sin-dependencias-circulares"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Aislar dependencias externas con Mockito y dobles de prueba",
+     "title": "Contraste práctico con Maven (pom.xml): cuándo elegir cada herramienta",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 5,
-      "fragment": "tema-5-aislar-dependencias-externas-con-mockito-y-dobles-de-prueba"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Pruebas parametrizadas (@ParameterizedTest) para cubrir casos borde",
-     "status": "actual",
-     "current": {
-      "module": "5",
-      "order": 6,
-      "fragment": "tema-6-pruebas-parametrizadas-parameterizedtest-para-cubrir-casos-borde"
+      "fragment": "tema-5-contraste-practico-con-maven-pom-xml-cuando-elegir-cada-herramienta"
      },
      "sources": [],
      "courseSources": []
@@ -439,70 +428,59 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Conexión JDBC, PreparedStatement y prevención real de SQL Injection",
+     "title": "Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-conexion-jdbc-preparedstatement-y-prevencion-real-de-sql-injection"
+      "fragment": "tema-1-anatomia-de-un-test-junit-5-arrange-act-assert-y-usejunitplatform"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El patrón DAO: aislar el SQL del resto de tu aplicación",
+     "title": "Ciclo de vida (@BeforeEach, @AfterEach) y aislamiento sin estado compartido",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-el-patron-dao-aislar-el-sql-del-resto-de-tu-aplicacion"
+      "fragment": "tema-2-ciclo-de-vida-beforeeach-aftereach-y-aislamiento-sin-estado-compartido"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Transacciones ACID en JDBC: autoCommit(false), commit y rollback",
+     "title": "Aserciones expresivas (assertAll) y verificación exacta de excepciones (assertThrows)",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-transacciones-acid-en-jdbc-autocommit-false-commit-y-rollback"
+      "fragment": "tema-3-aserciones-expresivas-assertall-y-verificacion-exacta-de-excepciones-assertthrows"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Entidades JPA, @Id y ciclo de vida del EntityManager",
+     "title": "Organizar especificaciones vivas con @Nested y @DisplayName",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 4,
-      "fragment": "tema-4-entidades-jpa-id-y-ciclo-de-vida-del-entitymanager"
+      "fragment": "tema-4-organizar-especificaciones-vivas-con-nested-y-displayname"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Relaciones (@ManyToOne / @OneToMany) y FetchType.LAZY por defecto",
+     "title": "Pruebas parametrizadas (@ParameterizedTest) con @ValueSource y @CsvSource",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 5,
-      "fragment": "tema-5-relaciones-manytoone-onetomany-y-fetchtype-lazy-por-defecto"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El problema N+1 y su solución con JOIN FETCH y proyecciones DTO",
-     "status": "actual",
-     "current": {
-      "module": "6",
-      "order": 6,
-      "fragment": "tema-6-el-problema-n-1-y-su-solucion-con-join-fetch-y-proyecciones-dto"
+      "fragment": "tema-5-pruebas-parametrizadas-parameterizedtest-con-valuesource-y-csvsource"
      },
      "sources": [],
      "courseSources": []
@@ -513,70 +491,48 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "ExecutorService y cierre ordenado sin fugas de hilos",
+     "title": "Por qué aislar fronteras externas y configurar @ExtendWith(MockitoExtension.class)",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-executorservice-y-cierre-ordenado-sin-fugas-de-hilos"
+      "fragment": "tema-1-por-que-aislar-fronteras-externas-y-configurar-extendwith-mockitoextension-class"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Coordinación asíncrona con CompletableFuture",
+     "title": "Stubbing estricto con when/thenReturn y simulación de fallos con thenThrow",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-coordinacion-asincrona-con-completablefuture"
+      "fragment": "tema-2-stubbing-estricto-con-when-thenreturn-y-simulacion-de-fallos-con-thenthrow"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Virtual Threads (Java 21+): alta concurrencia en E/S con código simple",
+     "title": "Verificar interacciones con verify, times, never y ArgumentCaptor",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-virtual-threads-java-21-alta-concurrencia-en-e-s-con-codigo-simple"
+      "fragment": "tema-3-verificar-interacciones-con-verify-times-never-y-argumentcaptor"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Visibilidad entre hilos: volatile y relación happens-before",
+     "title": "Cuándo NO usar mocks: evitar tests frágiles usando el dominio real",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 4,
-      "fragment": "tema-4-visibilidad-entre-hilos-volatile-y-relacion-happens-before"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Concurrencia sin carreras: Atomic, ConcurrentHashMap y ReentrantLock",
-     "status": "actual",
-     "current": {
-      "module": "7",
-      "order": 5,
-      "fragment": "tema-5-concurrencia-sin-carreras-atomic-concurrenthashmap-y-reentrantlock"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Consumir APIs con java.net.http.HttpClient y timeouts obligatorios",
-     "status": "actual",
-     "current": {
-      "module": "7",
-      "order": 6,
-      "fragment": "tema-6-consumir-apis-con-java-net-http-httpclient-y-timeouts-obligatorios"
+      "fragment": "tema-4-cuando-no-usar-mocks-evitar-tests-fragiles-usando-el-dominio-real"
      },
      "sources": [],
      "courseSources": []
@@ -587,81 +543,70 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
+     "title": "Conexión JDBC, PreparedStatement y prevención real de SQL Injection",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+      "fragment": "tema-1-conexion-jdbc-preparedstatement-y-prevencion-real-de-sql-injection"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Strategy y Factory idiomáticos con lambdas y Map",
+     "title": "El patrón DAO: aislar el SQL del resto de tu aplicación",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+      "fragment": "tema-2-el-patron-dao-aislar-el-sql-del-resto-de-tu-aplicacion"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Decorator componible para auditoría, reintentos y métricas",
+     "title": "Transacciones ACID en JDBC: autoCommit(false), commit y rollback",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+      "fragment": "tema-3-transacciones-acid-en-jdbc-autocommit-false-commit-y-rollback"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Minimizar la superficie pública y encapsular paquetes internos",
+     "title": "Entidades JPA, @Id y ciclo de vida del EntityManager",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 4,
-      "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+      "fragment": "tema-4-entidades-jpa-id-y-ciclo-de-vida-del-entitymanager"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
+     "title": "Relaciones (@ManyToOne / @OneToMany) y FetchType.LAZY por defecto",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 5,
-      "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
+      "fragment": "tema-5-relaciones-manytoone-onetomany-y-fetchtype-lazy-por-defecto"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Encapsulación fuerte: module-info.java, exports y requires",
+     "title": "El problema N+1 y su solución con JOIN FETCH y proyecciones DTO",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 6,
-      "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Desacoplamiento con ServiceLoader (provides / uses)",
-     "status": "actual",
-     "current": {
-      "module": "8",
-      "order": 7,
-      "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+      "fragment": "tema-6-el-problema-n-1-y-su-solucion-con-join-fetch-y-proyecciones-dto"
      },
      "sources": [],
      "courseSources": []
@@ -672,81 +617,70 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
+     "title": "ExecutorService y cierre ordenado sin fugas de hilos",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+      "fragment": "tema-1-executorservice-y-cierre-ordenado-sin-fugas-de-hilos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
+     "title": "Coordinación asíncrona con CompletableFuture",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+      "fragment": "tema-2-coordinacion-asincrona-con-completablefuture"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
+     "title": "Virtual Threads (Java 21+): alta concurrencia en E/S con código simple",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+      "fragment": "tema-3-virtual-threads-java-21-alta-concurrencia-en-e-s-con-codigo-simple"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
+     "title": "Visibilidad entre hilos: volatile y relación happens-before",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 4,
-      "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
+      "fragment": "tema-4-visibilidad-entre-hilos-volatile-y-relacion-happens-before"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
+     "title": "Concurrencia sin carreras: Atomic, ConcurrentHashMap y ReentrantLock",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 5,
-      "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
+      "fragment": "tema-5-concurrencia-sin-carreras-atomic-concurrenthashmap-y-reentrantlock"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
+     "title": "Consumir APIs con java.net.http.HttpClient y timeouts obligatorios",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 6,
-      "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
-     "status": "actual",
-     "current": {
-      "module": "9",
-      "order": 7,
-      "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+      "fragment": "tema-6-consumir-apis-con-java-net-http-httpclient-y-timeouts-obligatorios"
      },
      "sources": [],
      "courseSources": []
@@ -757,13 +691,183 @@
    "id": "10",
    "kind": "current",
    "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 1,
+      "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Strategy y Factory idiomáticos con lambdas y Map",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 2,
+      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Decorator componible para auditoría, reintentos y métricas",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Minimizar la superficie pública y encapsular paquetes internos",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encapsulación fuerte: module-info.java, exports y requires",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Desacoplamiento con ServiceLoader (provides / uses)",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 7,
+      "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "kind": "current",
+   "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 1,
+      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 2,
+      "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 5,
+      "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 6,
+      "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 7,
+      "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Arquitectura del núcleo de dominio inmutable y sellado",
      "status": "actual",
      "current": {
-      "module": "10",
+      "module": "12",
       "order": 1,
       "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"
      },
@@ -774,7 +878,7 @@
      "title": "Auditoría de calidad: pruebas, cobertura y cierre sin fugas",
      "status": "actual",
      "current": {
-      "module": "10",
+      "module": "12",
       "order": 2,
       "fragment": "tema-2-auditoria-de-calidad-pruebas-cobertura-y-cierre-sin-fugas"
      },
@@ -785,7 +889,7 @@
      "title": "Empaquetado final y puente directo hacia Spring Boot",
      "status": "actual",
      "current": {
-      "module": "10",
+      "module": "12",
       "order": 3,
       "fragment": "tema-3-empaquetado-final-y-puente-directo-hacia-spring-boot"
      },

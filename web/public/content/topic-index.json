@@ -4906,27 +4906,63 @@
         "fragment": "tema-1-estructura-estandar-de-proyecto-y-build-gradle-kts-desde-cero"
       },
       {
-        "title": "Wrapper reproducible (./gradlew), dependencias transitivas y Maven",
-        "fragment": "tema-2-wrapper-reproducible-gradlew-dependencias-transitivas-y-maven"
+        "title": "Wrapper reproducible (./gradlew), repositorios y dependencias transitivas",
+        "fragment": "tema-2-wrapper-reproducible-gradlew-repositorios-y-dependencias-transitivas"
       },
       {
-        "title": "Proyectos multi-módulo sin dependencias circulares",
-        "fragment": "tema-3-proyectos-multi-modulo-sin-dependencias-circulares"
+        "title": "Plugin application, tareas personalizadas y ejecución en caliente",
+        "fragment": "tema-3-plugin-application-tareas-personalizadas-y-ejecucion-en-caliente"
       },
       {
-        "title": "Anatomía de un test JUnit 5: Arrange-Act-Assert y ciclo de vida",
-        "fragment": "tema-4-anatomia-de-un-test-junit-5-arrange-act-assert-y-ciclo-de-vida"
+        "title": "Proyectos multi-módulo (:dominio y :app) sin dependencias circulares",
+        "fragment": "tema-4-proyectos-multi-modulo-dominio-y-app-sin-dependencias-circulares"
       },
       {
-        "title": "Aislar dependencias externas con Mockito y dobles de prueba",
-        "fragment": "tema-5-aislar-dependencias-externas-con-mockito-y-dobles-de-prueba"
-      },
-      {
-        "title": "Pruebas parametrizadas (@ParameterizedTest) para cubrir casos borde",
-        "fragment": "tema-6-pruebas-parametrizadas-parameterizedtest-para-cubrir-casos-borde"
+        "title": "Contraste práctico con Maven (pom.xml): cuándo elegir cada herramienta",
+        "fragment": "tema-5-contraste-practico-con-maven-pom-xml-cuando-elegir-cada-herramienta"
       }
     ],
     "6": [
+      {
+        "title": "Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform",
+        "fragment": "tema-1-anatomia-de-un-test-junit-5-arrange-act-assert-y-usejunitplatform"
+      },
+      {
+        "title": "Ciclo de vida (@BeforeEach, @AfterEach) y aislamiento sin estado compartido",
+        "fragment": "tema-2-ciclo-de-vida-beforeeach-aftereach-y-aislamiento-sin-estado-compartido"
+      },
+      {
+        "title": "Aserciones expresivas (assertAll) y verificación exacta de excepciones (assertThrows)",
+        "fragment": "tema-3-aserciones-expresivas-assertall-y-verificacion-exacta-de-excepciones-assertthrows"
+      },
+      {
+        "title": "Organizar especificaciones vivas con @Nested y @DisplayName",
+        "fragment": "tema-4-organizar-especificaciones-vivas-con-nested-y-displayname"
+      },
+      {
+        "title": "Pruebas parametrizadas (@ParameterizedTest) con @ValueSource y @CsvSource",
+        "fragment": "tema-5-pruebas-parametrizadas-parameterizedtest-con-valuesource-y-csvsource"
+      }
+    ],
+    "7": [
+      {
+        "title": "Por qué aislar fronteras externas y configurar @ExtendWith(MockitoExtension.class)",
+        "fragment": "tema-1-por-que-aislar-fronteras-externas-y-configurar-extendwith-mockitoextension-class"
+      },
+      {
+        "title": "Stubbing estricto con when/thenReturn y simulación de fallos con thenThrow",
+        "fragment": "tema-2-stubbing-estricto-con-when-thenreturn-y-simulacion-de-fallos-con-thenthrow"
+      },
+      {
+        "title": "Verificar interacciones con verify, times, never y ArgumentCaptor",
+        "fragment": "tema-3-verificar-interacciones-con-verify-times-never-y-argumentcaptor"
+      },
+      {
+        "title": "Cuándo NO usar mocks: evitar tests frágiles usando el dominio real",
+        "fragment": "tema-4-cuando-no-usar-mocks-evitar-tests-fragiles-usando-el-dominio-real"
+      }
+    ],
+    "8": [
       {
         "title": "Conexión JDBC, PreparedStatement y prevención real de SQL Injection",
         "fragment": "tema-1-conexion-jdbc-preparedstatement-y-prevencion-real-de-sql-injection"
@@ -4952,7 +4988,7 @@
         "fragment": "tema-6-el-problema-n-1-y-su-solucion-con-join-fetch-y-proyecciones-dto"
       }
     ],
-    "7": [
+    "9": [
       {
         "title": "ExecutorService y cierre ordenado sin fugas de hilos",
         "fragment": "tema-1-executorservice-y-cierre-ordenado-sin-fugas-de-hilos"
@@ -4978,7 +5014,7 @@
         "fragment": "tema-6-consumir-apis-con-java-net-http-httpclient-y-timeouts-obligatorios"
       }
     ],
-    "8": [
+    "10": [
       {
         "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
         "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
@@ -5008,7 +5044,7 @@
         "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
       }
     ],
-    "9": [
+    "11": [
       {
         "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
         "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
@@ -5038,7 +5074,7 @@
         "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
       }
     ],
-    "10": [
+    "12": [
       {
         "title": "Arquitectura del núcleo de dominio inmutable y sellado",
         "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"
