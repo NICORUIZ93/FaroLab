@@ -6216,16 +6216,28 @@
     ],
     "16": [
       {
-        "title": "WebSockets bidireccionales con STOMP en Spring Boot",
-        "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Server-Sent Events (SSE) con SseEmitter",
-        "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
+        "title": "WebSockets y STOMP: configurar el broker (`/ws-reparto`)",
+        "fragment": "tema-2-websockets-y-stomp-configurar-el-broker-ws-reparto"
+      },
+      {
+        "title": "`@MessageMapping` y `@SendTo`: telemetría GPS en vivo",
+        "fragment": "tema-3-messagemapping-y-sendto-telemetria-gps-en-vivo"
+      },
+      {
+        "title": "Server-Sent Events (SSE) con `SseEmitter` y publicación en vivo",
+        "fragment": "tema-4-server-sent-events-sse-con-sseemitter-y-publicacion-en-vivo"
       },
       {
         "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
-        "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+        "fragment": "tema-5-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+      },
+      {
+        "title": "El error más común: fugas de `SseEmitter` y CORS abierto en WebSockets",
+        "fragment": "tema-6-el-error-mas-comun-fugas-de-sseemitter-y-cors-abierto-en-websockets"
       }
     ],
     "17": [
