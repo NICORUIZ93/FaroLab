@@ -6246,27 +6246,79 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "gRPC y Protocol Buffers sobre HTTP/2",
-        "fragment": "tema-2-grpc-y-protocol-buffers-sobre-http-2"
+        "title": "Diseñar el contrato `tarifa.proto` y generar stubs con Gradle",
+        "fragment": "tema-2-disenar-el-contrato-tarifa-proto-y-generar-stubs-con-gradle"
       },
       {
-        "title": "Web Services SOAP y WSDL con Spring-WS (y legado EJB)",
-        "fragment": "tema-3-web-services-soap-y-wsdl-con-spring-ws-y-legado-ejb"
+        "title": "Implementar el servicio gRPC unario con `StreamObserver` y `Status`",
+        "fragment": "tema-3-implementar-el-servicio-grpc-unario-con-streamobserver-y-status"
       },
       {
-        "title": "Integración con modelos LLM locales (Ollama) mediante `RestClient`",
-        "fragment": "tema-4-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+        "title": "Server Streaming en gRPC sobre HTTP/2",
+        "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
       },
       {
-        "title": "Fallback determinista y pruebas sin levantar Ollama",
-        "fragment": "tema-5-fallback-determinista-y-pruebas-sin-levantar-ollama"
+        "title": "Pruebas de integración en memoria con `InProcessServerBuilder`",
+        "fragment": "tema-5-pruebas-de-integracion-en-memoria-con-inprocessserverbuilder"
       },
       {
-        "title": "El error más común: reutilizar tags en `.proto` o llamar a un LLM sin timeout",
-        "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-o-llamar-a-un-llm-sin-timeout"
+        "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
+        "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
       }
     ],
     "18": [
+      {
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
+      },
+      {
+        "title": "Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl`",
+        "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
+      },
+      {
+        "title": "`@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings",
+        "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
+      },
+      {
+        "title": "Errores de negocio con `@SoapFault(FaultCode.CLIENT)`",
+        "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
+      },
+      {
+        "title": "Pruebas automatizadas con `MockWebServiceClient` y XPath",
+        "fragment": "tema-5-pruebas-automatizadas-con-mockwebserviceclient-y-xpath"
+      },
+      {
+        "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
+        "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
+      }
+    ],
+    "19": [
+      {
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
+      },
+      {
+        "title": "Configurar `RestClient` hacia Ollama con timeouts explícitos",
+        "fragment": "tema-2-configurar-restclient-hacia-ollama-con-timeouts-explicitos"
+      },
+      {
+        "title": "Salida JSON estructurada y parseo con Jackson 3",
+        "fragment": "tema-3-salida-json-estructurada-y-parseo-con-jackson-3"
+      },
+      {
+        "title": "Fallback determinista y pruebas sin levantar Ollama",
+        "fragment": "tema-4-fallback-determinista-y-pruebas-sin-levantar-ollama"
+      },
+      {
+        "title": "Seguridad con LLMs: prompt injection y validación de salida",
+        "fragment": "tema-5-seguridad-con-llms-prompt-injection-y-validacion-de-salida"
+      },
+      {
+        "title": "El error más común: bloquear hilos de Tomcat o fallar al capturar excepciones",
+        "fragment": "tema-6-el-error-mas-comun-bloquear-hilos-de-tomcat-o-fallar-al-capturar-excepciones"
+      }
+    ],
+    "20": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6296,7 +6348,7 @@
         "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
       }
     ],
-    "19": [
+    "21": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6326,7 +6378,7 @@
         "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
       }
     ],
-    "20": [
+    "22": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"

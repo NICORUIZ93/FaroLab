@@ -1,1141 +1,767 @@
-# Módulo 20: Proyecto final
+# Módulo 20: Spring Security II
 
-**Objetivo:** terminar `reparto-api` con el flujo completo de un domicilio (crear, listar, asignar y entregar pedidos) con seguridad, persistencia en PostgreSQL, un evento al entregar y una prueba de punta a punta; ver `./gradlew test` en verde, recorrer todo el flujo con `bootRun` y `curl`, y correr la aplicación como imagen Docker.
+**Objetivo:** entender OAuth2 y OpenID Connect, levantar un servidor de autorización propio con Spring Authorization Server, proteger `reparto-api` como resource server que valida sus tokens, controlar cada método con `@PreAuthorize`, sacar los secretos del código y reconocer el error de un `issuer-uri` que no coincide.
 
-**Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (la base de datos de desarrollo y las pruebas lo usan). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los comandos desde la carpeta del proyecto.
+**Para practicar:** dos proyectos nuevos, uno al lado del otro: `reparto-auth` (el servidor de autorización) y `reparto-api` (la API, mismo nombre y paquete del curso), generados como dice el tema 1; guarda el `reparto-api` del capítulo 12 en otra carpeta. Usa tres terminales: una por aplicación (`./gradlew bootRun` en cada carpeta) y otra para los `curl`. El token dura 5 minutos: si te sale 401 sin razón, pide otro.
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Básico · 5 min
 
 #### Explicación
 
-Desde el capítulo 6, `reparto-api` guarda pedidos y conductores en PostgreSQL (con Flyway y Docker Compose), protege sus endpoints con usuarios, roles y tokens JWT, y asigna conductores. Los capítulos 7 a 17 te mostraron herramientas para casos especiales (mensajería, lotes, GraphQL, WebFlux…); el proyecto final no las necesita todas. Lo que falta es cerrar el flujo: **entregar** el pedido, avisar con un **evento**, probarlo de punta a punta y empaquetarlo en **Docker**. Lo nuevo va resaltado.
+En el capítulo 6, `reparto-api` firmaba sus propios tokens con una clave compartida. Funciona para una sola aplicación, pero cuando hay varias (la app del cliente, la de los conductores, el panel de la empresa) conviene que un solo servidor entregue los tokens y que cada API solo los verifique. Ese servidor aparte es el **servidor de autorización**; la API pasa a ser un **resource server**.
 
 ```mermaid
 flowchart LR
-    curl["curl con token"] --> ctrl["PedidoController<br/>PUT /entregar (nuevo)"]
-    ctrl --> svc["PedidoService"]
-    svc --> db[("PostgreSQL")]
-    svc -->|"PedidoEntregado (nuevo)"| aviso["AvisoDeEntrega<br/>SMS (nuevo)"]
-    prueba["FlujoCompletoTest (nuevo)"] -.-> ctrl
-    svc --> img["imagen Docker (nuevo)"]
+    app["app-reparto<br/>(cliente)"] -->|"1. client_id + secreto"| auth["reparto-auth :9000<br/>Spring Authorization Server (nuevo)"]
+    auth -->|"2. access_token (JWT)"| app
+    app -->|"3. Authorization: Bearer ..."| api["reparto-api :8080<br/>resource server (nuevo)"]
+    api -.->|"4. llaves públicas (JWKS)"| auth
     classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class ctrl,aviso,prueba,img nuevo
+    class auth,api nuevo
 ```
 
 #### Ejemplos
 
 ```animacion
-sb18-donde-estamos
+sb16-donde-estamos
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · El punto de partida: las pruebas en verde**
+**Ejemplo 1 · Generar el servidor de autorización**
 
-Antes de cambiar nada, ejecuta todas las pruebas del proyecto. Las que usan la base de datos arrancan un PostgreSQL con Testcontainers, así que Docker debe estar encendido.
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 1m 42s
-```
-
-Quince pruebas en verde: el dominio, el controlador con seguridad, el repositorio, el servicio contra PostgreSQL y el cifrado de claves. Es la foto de antes; al final del capítulo serán diecinueve.
-
-**Ejemplo 2 · Lo que ya hace la API**
-
-Arranca con el perfil `dev` (crea dos pedidos de ejemplo) y, en otra terminal, pide un token y lista los pedidos:
+Un proyecto aparte, `reparto-auth` (paquete `co.reparto.auth`), con la dependencia `oauth2-authorization-server`:
 
 ```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:13:58.036-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Started 
-2026-12-09T00:13:58.571-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Healthy 
-2026-12-09T00:14:09.230-05:00  INFO 18645 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 13.641 seconds (process running for 14.085)
+$ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d language=java -d bootVersion=4.2.0 -d groupId=co.reparto -d artifactId=reparto-auth -d name=reparto-auth -d packageName=co.reparto.auth -d javaVersion=25 -d dependencies=oauth2-authorization-server -o reparto-auth.zip && unzip -q reparto-auth.zip -d reparto-auth && cd reparto-auth && find . -type f -not -path "./gradle/*" | sort
+./.gitattributes
+./.gitignore
+./HELP.md
+./build.gradle.kts
+./gradlew
+./gradlew.bat
+./settings.gradle.kts
+./src/main/java/co/reparto/auth/RepartoAuthApplication.java
+./src/main/resources/application.properties
+./src/test/java/co/reparto/auth/RepartoAuthApplicationTests.java
 ```
+
+`reparto-auth/build.gradle.kts`
+
+```kotlin
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+	id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "co.reparto"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<Test> {
+	useJUnitPlatform()
+}
+```
+
+**Ejemplo 2 · Generar la API como resource server**
+
+En otra carpeta, `reparto-api` con `web` y `oauth2-resource-server`:
 
 ```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null}]
+$ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d language=java -d bootVersion=4.2.0 -d groupId=co.reparto -d artifactId=reparto-api -d name=reparto-api -d packageName=co.reparto.api -d javaVersion=25 -d dependencies=web,oauth2-resource-server -o reparto-api.zip && unzip -q reparto-api.zip -d reparto-api && cd reparto-api && ls
+HELP.md
+build.gradle.kts
+gradle
+gradlew
+gradlew.bat
+settings.gradle.kts
+src
 ```
 
-Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las migraciones y arrancó. Los dos pedidos están en estado `CREADO`.
+`reparto-api/build.gradle.kts`
+
+```kotlin
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+	id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "co.reparto"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<Test> {
+	useJUnitPlatform()
+}
+```
+
+En los dos proyectos se borra `application.properties` y se usa `application.yml`, como en el resto del curso.
 
 #### Comprueba que funciona
 
-1. Con Docker encendido, ejecuta `./gradlew test` en la carpeta del proyecto. Debes ver: `BUILD SUCCESSFUL` y 15 líneas que terminan en `PASSED`.
-2. Ejecuta `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: una línea con `Started RepartoApiApplication`.
-3. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
+1. Guarda el `reparto-api` del capítulo 12 en otra carpeta y genera `reparto-auth` con el `curl` del Ejemplo 1. Debes ver: `./src/main/java/co/reparto/auth/RepartoAuthApplication.java`.
+2. Genera el nuevo `reparto-api` con el `curl` del Ejemplo 2, en otra carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
+3. Abre los dos `build.gradle.kts`. Debes ver: `spring-boot-starter-security-oauth2-authorization-server` en `reparto-auth` y `spring-boot-starter-security-oauth2-resource-server` en `reparto-api`, como en los ejemplos.
 
-**Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
+**Si no ves eso:** el paquete de `reparto-auth` sale como `co.reparto.api` → copiaste el `curl` de la API; usa el del Ejemplo 1, con `packageName=co.reparto.auth`. Los dos proyectos quedaron en la misma carpeta y uno pisó al otro → descomprime cada `.zip` en su propia carpeta.
 
-### Tema 2: Entregar un pedido · Intermedio · 20 min
+### Tema 2: OAuth2 y OpenID Connect · Básico · 15 min
 
 #### Explicación
 
-**Qué es:** el domiciliario solo puede marcar «entregado» un paquete que lleva en la moto. Entregar es una **transición de estado** con una regla: un pedido pasa a `ENTREGADO` solo si está `ASIGNADO`. Si no, se rechaza con **409 Conflict**: la petición es válida, pero choca con el estado actual.
+**Qué es:** en un edificio, la recepción revisa tu cédula y te entrega una manilla que dice a qué pisos puedes entrar; los guardias de cada piso solo miran la manilla. **OAuth 2.0** es ese acuerdo: un **servidor de autorización** entrega un **access token** (la manilla) con unos **scopes** (los pisos), y cada API lo revisa. **OpenID Connect** (OIDC) le agrega la identidad de la persona.
 
-**Para qué sirve:** sin la regla, alguien podría «entregar» un pedido que nadie ha recogido, o entregarlo dos veces, y los reportes de Reparto mentirían. Poniéndola dentro de `Pedido`, ningún controlador ni servicio se la puede saltar.
+**Para qué sirve:** las apps de Reparto ya no guardan claves de la API ni cada API maneja usuarios: piden un token a un solo servidor, que puede revocarlos, renovarlos y publicar sus llaves. En este capítulo se usa el flujo **client credentials**: una aplicación (no una persona) se identifica con su `client_id` y su secreto.
 
-**Cómo se hace:** agregas el método `entregar()` a `Pedido` con su prueba, el método del servicio, el endpoint `PUT /pedidos/{id}/entregar` y, en `ManejadorDeErrores`, la traducción de `IllegalStateException` a un `ProblemDetail` con estado 409.
+**Cómo se hace:** configuras el cliente `app-reparto` en `reparto-auth`, lo arrancas en el puerto 9000 y lees su **documento de descubrimiento** (`/.well-known/openid-configuration`): el mapa con todas sus direcciones.
 
 #### Ejemplos
 
 ```animacion
-sb18-entregar
+sb16-oauth2-oidc
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · La regla en el dominio, con su prueba**
+**Ejemplo 1 · El cliente app-reparto y el puerto 9000**
 
-`src/main/java/co/reparto/api/pedido/Pedido.java`
+Spring Boot configura el servidor de autorización con propiedades: un cliente registrado con su id, su secreto, el tipo de permiso y los scopes. `{noop}` significa que el secreto está sin cifrar (solo para practicar; el tema 6 lo saca del archivo).
 
-```java
-package co.reparto.api.pedido;
+`reparto-auth/src/main/resources/application.yml`
 
-import co.reparto.api.conductor.Conductor;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+```yaml
+server:
+  port: 9000
 
-@Entity
-@Table(name = "pedidos")
-public class Pedido {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    private String cliente;
-
-    private String direccion;
-
-    private int valor;
-
-    @Enumerated(EnumType.STRING)
-    private EstadoPedido estado;
-
-    private LocalDateTime creadoEn;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "conductor_id")
-    private Conductor conductor;
-
-    protected Pedido() {
-    }
-
-    public Pedido(String cliente, String direccion, int valor, LocalDateTime creadoEn) {
-        this.cliente = cliente;
-        this.direccion = direccion;
-        this.valor = valor;
-        this.estado = EstadoPedido.CREADO;
-        this.creadoEn = creadoEn;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getCliente() {
-        return cliente;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public int getValor() {
-        return valor;
-    }
-
-    public EstadoPedido getEstado() {
-        return estado;
-    }
-
-    public LocalDateTime getCreadoEn() {
-        return creadoEn;
-    }
-
-    public Conductor getConductor() {
-        return conductor;
-    }
-
-    public void asignar(Conductor conductor) {
-        this.conductor = conductor;
-        this.estado = EstadoPedido.ASIGNADO;
-    }
-
-    public void entregar() {
-        if (estado != EstadoPedido.ASIGNADO) {
-            throw new IllegalStateException("El pedido " + id + " está " + estado + " y solo se entrega si está ASIGNADO");
-        }
-        this.estado = EstadoPedido.ENTREGADO;
-    }
-}
-```
-
-`src/test/java/co/reparto/api/pedido/PedidoTest.java`
-
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.conductor.Conductor;
-import java.time.LocalDateTime;
-import org.junit.jupiter.api.Test;
-
-class PedidoTest {
-
-    private final LocalDateTime ahora = LocalDateTime.of(2026, 12, 8, 12, 30);
-
-    @Test
-    void unPedidoNuevoQuedaCreadoYSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.CREADO);
-        assertThat(pedido.getConductor()).isNull();
-    }
-
-    @Test
-    void asignarPoneElConductorYCambiaElEstado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        Conductor carlos = new Conductor("Carlos Rojas", "ABC123");
-
-        pedido.asignar(carlos);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(pedido.getConductor().getNombre()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void entregarUnPedidoAsignadoLoDejaEntregado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        pedido.asignar(new Conductor("Carlos Rojas", "ABC123"));
-
-        pedido.entregar();
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ENTREGADO);
-    }
-
-    @Test
-    void noSeEntregaUnPedidoSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThatThrownBy(pedido::entregar)
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("El pedido null está CREADO y solo se entrega si está ASIGNADO");
-    }
-}
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}secreto-de-prueba"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
 ```
 
 ```salida
-$ ./gradlew test --tests co.reparto.api.pedido.PedidoTest
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-BUILD SUCCESSFUL in 11s
+$ ./gradlew bootRun
+2026-12-08T23:14:06.285-05:00  INFO 9347 --- [reparto-auth] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9000 (http) with context path '/'
+2026-12-08T23:14:06.308-05:00  INFO 9347 --- [reparto-auth] [           main] co.reparto.auth.RepartoAuthApplication   : Started RepartoAuthApplication in 5.136 seconds (process running for 6.111)
 ```
 
-Estas pruebas no necesitan Spring ni base de datos: corren en milisegundos. La segunda nueva comprueba el mensaje exacto (el `id` es `null` porque el pedido nunca se guardó).
+**Ejemplo 2 · El documento de descubrimiento**
 
-**Ejemplo 2 · El endpoint y el error 409**
+En otra terminal:
 
-`src/main/java/co/reparto/api/pedido/PedidoService.java`
+```salida
+$ curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15
+{
+    "issuer": "http://localhost:9000",
+    "authorization_endpoint": "http://localhost:9000/oauth2/authorize",
+    "token_endpoint": "http://localhost:9000/oauth2/token",
+    "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "client_secret_jwt",
+        "private_key_jwt",
+        "tls_client_auth",
+        "self_signed_tls_client_auth"
+    ],
+    "jwks_uri": "http://localhost:9000/oauth2/jwks",
+    "userinfo_endpoint": "http://localhost:9000/userinfo",
+    "end_session_endpoint": "http://localhost:9000/connect/logout",
+```
 
-```java
-package co.reparto.api.pedido;
+`issuer` es el nombre oficial del servidor: irá dentro de cada token. `token_endpoint` es donde se piden tokens y `jwks_uri` donde publica sus **llaves públicas** (JWKS), con las que cualquiera verifica la firma de un token. `userinfo_endpoint` es la parte de OpenID Connect.
 
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+**Ejemplo 3 · Las llaves públicas**
 
-@Service
-@Transactional(readOnly = true)
-public class PedidoService {
-
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-    }
-
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
+```salida
+$ curl -s localhost:9000/oauth2/jwks | python3 -m json.tool
+{
+    "keys": [
+        {
+            "kty": "RSA",
+            "e": "AQAB",
+            "kid": "2f90ec12-4f9f-450a-9108-2eb38f734fe4",
+            "n": "pMKyAE9SPvGz850iW6VS64t35GSWUfr43cLQ-PmNQ7cjsJk5FFCjhkUG4HMZsnAiSIjt-vAFo-b3VY6HuM7T0MSJN72KEjBPSv-dd2-eBKe86V7CZYcc7gMrXwZny2n9410No-L2roBfMRMqb5cWIZzxOBErePCEsEr3FEEdfgcK1gi18bPT6OVNjMNWAHbD2FBjK_K18HHYsfRBN7LQR0WWVTvYCpotqMkoWX-u6W4oXYysWI2oTcsV9GVuPsJewsWcJYWZfEEPLudrzqYXXQBbasQ5K-6Mx4fTToKudqwt4SPTl3sj2QMknBiLO0n6kABJy8G8DNSXFm661XNoIQ"
         }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
-    }
+    ]
 }
 ```
 
-`src/main/java/co/reparto/api/pedido/PedidoController.java`
+Una llave RSA con su identificador `kid`. Spring Authorization Server la genera al arrancar (cambia en cada reinicio); en producción se carga una fija. La llave privada nunca sale del servidor.
+
+#### Comprueba que funciona
+
+1. Guarda el `application.yml` de `reparto-auth` y arráncalo. Debes ver: `Tomcat started on port 9000 (http)` y `Started RepartoAuthApplication`.
+2. En otra terminal, ejecuta `curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15`. Debes ver: `"issuer": "http://localhost:9000"`, `"token_endpoint": "http://localhost:9000/oauth2/token"` y `"jwks_uri": "http://localhost:9000/oauth2/jwks"`.
+3. Ejecuta `curl -s localhost:9000/oauth2/jwks | python3 -m json.tool`. Debes ver: una llave con `"kty": "RSA"`, `"e": "AQAB"` y un `"kid"`.
+
+**Si no ves eso:** arranca en el `8080` → no borraste `application.properties` o `port: 9000` no quedó con dos espacios debajo de `server:`. `python3` no existe → quita `| python3 -m json.tool` y lee el JSON en una sola línea.
+
+### Tema 3: Spring Authorization Server · Intermedio · 20 min
+
+#### Explicación
+
+**Qué es:** la recepción del edificio ya instalada y funcionando. **Spring Authorization Server** es el proyecto de Spring que implementa el servidor de autorización de OAuth 2.1 y OpenID Connect: recibe las peticiones de token, revisa el cliente y su secreto, y firma un **JWT** (JSON Web Token) con su llave privada.
+
+**Para qué sirve:** Reparto obtiene su propio servidor de tokens sin escribir criptografía a mano. Cada token dice quién lo pidió (`sub`), para qué API sirve, sus scopes, quién lo firmó (`iss`) y cuándo vence (`exp`).
+
+**Cómo se hace:** pides el token con `curl` al `/oauth2/token`, enviando el id y el secreto con `-u` (HTTP Basic) y `grant_type=client_credentials`. Después partes el JWT en sus tres pedazos (encabezado, contenido y firma) y lees el del medio.
+
+#### Ejemplos
+
+```animacion
+sb16-authorization-server
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Pedir un token**
+
+Con `reparto-auth` corriendo:
+
+```salida
+$ curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -m json.tool
+{
+    "access_token": "eyJraWQiOiIyZjkwZWMxMi00ZjlmLTQ1MGEtOTEwOC0yZWIzOGY3MzRmZTQiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhcHAtcmVwYXJ0byIsImF1ZCI6ImFwcC1yZXBhcnRvIiwibmJmIjoxNzk2Nzg5NjQ4LCJzY29wZSI6WyJwZWRpZG9zLmxlZXIiXSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo5MDAwIiwiZXhwIjoxNzk2Nzg5OTQ4LCJpYXQiOjE3OTY3ODk2NDgsImp0aSI6ImFhMDZhZmM3LThhOWItNDQ4YS1iNDNjLWQyM2E2ZjczZTkzOCJ9.hGFtLW6ieDcHsekhjGFiuld4PVh3FV3HOe59x46EfcM-jwwRRYbiX1gdQ4IUuiuAkt9eDyytpOlfT7-hx3D5_VumvmTRbBF4cge7ygbkiJHuZghyCKbFx3-EJRTfM65CGL6UCAhJGueraTyNPJ_zhg6alxgxpr9rjEJh4TlnCW1wXSFKE21dsma42wiawI7gJhgOq4-0jVcLvUa-NZAX7-6QAsfm1TDHjf6UiunFRn2jAeSr1Av9rIP3uAEXP2ROBh9ul7Z5YjBfd5sM4VUJFASqkSEAi3mFAB6bk4tV7PmAHHjlN2TfBgS0lA8Q4yvqJ6my3xml_EkHwWqQcmxDow",
+    "scope": "pedidos.leer",
+    "token_type": "Bearer",
+    "expires_in": 299
+}
+```
+
+El token es un texto largo en tres partes separadas por puntos. `expires_in: 299`: vence en 5 minutos. `scope` repite lo que pediste.
+
+**Ejemplo 2 · Leer lo que hay adentro del JWT**
+
+Guarda el token en la variable `TOKEN` (pidiendo ahora los dos scopes) y decodifica la parte del medio, que es JSON en Base64:
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer pedidos.escribir" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ python3 -c "import sys, base64, json; p = sys.argv[1].split('.')[1]; print(json.dumps(json.loads(base64.urlsafe_b64decode(p + '==')), indent=2))" $TOKEN
+{
+  "sub": "app-reparto",
+  "aud": "app-reparto",
+  "nbf": 1796789648,
+  "scope": [
+    "pedidos.leer",
+    "pedidos.escribir"
+  ],
+  "iss": "http://localhost:9000",
+  "exp": 1796789948,
+  "iat": 1796789648,
+  "jti": "ee75749b-abc7-4e7f-9ee5-8fd1c3e12868"
+}
+```
+
+Cualquiera puede leer un JWT: no es secreto. Lo que no se puede es cambiarlo, porque la firma (tercera parte) ya no coincidiría. `iss` es el `issuer` del tema 2.
+
+**Ejemplo 3 · Un secreto equivocado**
+
+```salida
+$ curl -s -u app-reparto:otra-clave -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n"
+{"error":"invalid_client"}
+HTTP 401
+```
+
+El servidor no dice si falló el id o el secreto: solo `invalid_client` con estado 401.
+
+#### Comprueba que funciona
+
+1. Con `reparto-auth` corriendo, pide un token con `-u app-reparto:secreto-de-prueba` y `scope=pedidos.leer`. Debes ver: `"access_token": "eyJ…"`, `"scope": "pedidos.leer"`, `"token_type": "Bearer"` y `"expires_in": 299`.
+2. Guarda el token con los dos scopes en `TOKEN` y decodifica su parte del medio. Debes ver: `"sub": "app-reparto"`, `"pedidos.leer"`, `"pedidos.escribir"` e `"iss": "http://localhost:9000"`.
+3. Pide un token con `-u app-reparto:otra-clave`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
+
+**Si no ves eso:** responde `invalid_client` con la clave correcta → en el YAML el secreto no lleva `{noop}` delante, o el `client-id` no es `app-reparto`. Responde `invalid_scope` → pediste un scope que no está en la lista del cliente; cópialo igual (`pedidos.leer`).
+
+### Tema 4: La API como resource server (OAuth2 Resource Server) · Intermedio · 20 min
+
+#### Explicación
+
+**Qué es:** el guardia del piso, que no emite manillas, solo las revisa. Un **resource server** es una API que acepta un **Bearer token** en el encabezado `Authorization` y lo valida: firma, fecha de vencimiento y emisor. **issuer-uri** le dice cuál es el servidor de autorización en el que confía.
+
+**Para qué sirve:** `reparto-api` deja de manejar usuarios y claves: solo confía en los tokens firmados por `reparto-auth`. Con una sola propiedad, Spring Boot descarga las llaves públicas y protege todos los endpoints.
+
+**Cómo se hace:** en `application.yml` de la API pones `spring.security.oauth2.resourceserver.jwt.issuer-uri`, escribes el controlador y lo llamas con y sin token. Con `@AuthenticationPrincipal Jwt` lees el contenido del token dentro de un método.
+
+#### Ejemplos
+
+```animacion
+sb16-resource-server
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Sin token: 401**
+
+`reparto-api/src/main/resources/application.yml`
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+```
+
+`reparto-api/src/main/java/co/reparto/api/pedido/PedidoController.java`
 
 ```java
 package co.reparto.api.pedido;
 
-import jakarta.validation.Valid;
-import java.net.URI;
 import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import java.util.Map;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/pedidos")
-public class PedidoController {
+class PedidoController {
 
-    private final PedidoService servicio;
-
-    public PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
+    @GetMapping("/pedidos")
+    List<String> listar() {
+        return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
     }
 
-    @GetMapping
-    public List<PedidoRespuesta> listar(@RequestParam(required = false) EstadoPedido estado) {
-        if (estado == null) {
-            return servicio.listar();
-        }
-        return servicio.listarPorEstado(estado);
-    }
-
-    @GetMapping("/pagina")
-    public Page<PedidoRespuesta> pagina(Pageable pagina) {
-        return servicio.listarPagina(pagina);
-    }
-
-    @GetMapping("/total")
-    public TotalPorEstado total(@RequestParam EstadoPedido estado) {
-        return servicio.totalPorEstado(estado);
-    }
-
-    @GetMapping("/{id}")
-    public PedidoRespuesta buscar(@PathVariable long id) {
-        return servicio.buscar(id);
-    }
-
-    @PostMapping
-    public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
-        PedidoRespuesta pedido = servicio.crear(datos);
-        return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
-    }
-
-    @PostMapping("/lote")
-    public List<PedidoRespuesta> crearVarios(@RequestBody List<CrearPedidoRequest> lote) {
-        return servicio.crearVarios(lote);
-    }
-
-    @PutMapping("/{id}/conductor/{conductorId}")
-    public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
-        return servicio.asignar(id, conductorId);
-    }
-
-    @PutMapping("/{id}/entregar")
-    public PedidoRespuesta entregar(@PathVariable long id) {
-        return servicio.entregar(id);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable long id) {
-        servicio.eliminar(id);
-        return ResponseEntity.noContent().build();
+    @GetMapping("/yo")
+    Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
+                "iss", jwt.getIssuer().toString());
     }
 }
 ```
 
-`src/main/java/co/reparto/api/error/ManejadorDeErrores.java`
-
-```java
-package co.reparto.api.error;
-
-import co.reparto.api.pedido.PedidoNoEncontradoException;
-import java.util.Map;
-import java.util.TreeMap;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ProblemDetail;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
-@RestControllerAdvice
-public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
-
-    @ExceptionHandler(PedidoNoEncontradoException.class)
-    public ProblemDetail pedidoNoEncontrado(PedidoNoEncontradoException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());
-        problema.setTitle("Pedido no encontrado");
-        return problema;
-    }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ProblemDetail estadoNoPermitido(IllegalStateException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
-        problema.setTitle("Cambio de estado no permitido");
-        return problema;
-    }
-
-    @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException error,
-            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        Map<String, String> errores = new TreeMap<>();
-        error.getFieldErrors().forEach(campo -> errores.put(campo.getField(), campo.getDefaultMessage()));
-        ProblemDetail problema = error.getBody();
-        problema.setDetail("Los datos del pedido no son válidos");
-        problema.setProperty("errores", errores);
-        return handleExceptionInternal(error, problema, headers, status, request);
-    }
-}
-```
-
-Con la aplicación corriendo y un conductor asignado al pedido 3 (el tema 5 muestra cómo crearlos), entrégalo dos veces:
+Con `reparto-auth` corriendo en el 9000 y `reparto-api` en el 8080:
 
 ```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
+$ curl -s -i localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
 ```
 
-La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la excepción y el manejador la convierte en 409 con el mensaje en `detail`.
+**401 Unauthorized**: no hay token. El encabezado `WWW-Authenticate: Bearer` le dice al cliente qué tipo de credencial espera.
 
-#### Comprueba que funciona
-
-1. Guarda `Pedido.java` y `PedidoTest.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoTest`. Debes ver: 4 pruebas `PASSED`, entre ellas `noSeEntregaUnPedidoSinConductor()`.
-2. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
-3. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
-
-**Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
-
-### Tema 3: El evento PedidoEntregado · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** cuando el domiciliario entrega, suena una campana y quien necesite saberlo se entera (el cliente, la facturación). Un **evento de aplicación** es un record que el servicio publica con `ApplicationEventPublisher`; **@TransactionalEventListener** lo recibe solo si la transacción se confirmó.
-
-**Para qué sirve:** `PedidoService` no tiene que saber a quién avisar. Y como el aviso espera al commit, en Reparto nunca se manda un SMS de «entregado» para una entrega que la base de datos deshizo.
-
-**Cómo se hace:** creas el record `PedidoEntregado`, lo publicas en `entregar`, escribes el escuchador en el paquete `notificacion` y compruebas con `@RecordApplicationEvents` que el evento salió con los datos correctos.
-
-#### Ejemplos
-
-```animacion
-sb18-evento
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Publicar y escuchar**
-
-`src/main/java/co/reparto/api/pedido/PedidoEntregado.java`
-
-```java
-package co.reparto.api.pedido;
-
-/** Evento: un pedido acaba de entregarse. */
-public record PedidoEntregado(Long id, String cliente, String conductor) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb18-550 -->
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-@Transactional(readOnly = true)
-public class PedidoService {
-
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-    private final ApplicationEventPublisher eventos;
-
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj, ApplicationEventPublisher eventos) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-        this.eventos = eventos;
-    }
-
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getCliente(),
-                pedido.getConductor().getNombre()));
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
-        }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
-    }
-}
-```
-
-`src/main/java/co/reparto/api/notificacion/AvisoDeEntrega.java`
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoEntregado;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.event.TransactionalEventListener;
-
-@Component
-class AvisoDeEntrega {
-
-    private final Notificador notificador;
-
-    AvisoDeEntrega(@Qualifier("notificadorSms") Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    @TransactionalEventListener
-    void alEntregar(PedidoEntregado evento) {
-        notificador.avisar(evento.cliente(),
-                "tu pedido " + evento.id() + " fue entregado por " + evento.conductor());
-    }
-}
-```
-
-Al entregar el pedido 3 (tema 5), el log de la aplicación muestra el SMS de creación y, después, el de entrega:
+**Ejemplo 2 · Con token: 200**
 
 ```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-**Ejemplo 2 · Probar que el evento sale**
-
-`@RecordApplicationEvents` guarda los eventos publicados durante cada prueba, y `ApplicationEvents` permite revisarlos:
-
-`src/test/java/co/reparto/api/pedido/PedidoServiceTest.java`
-
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.TestcontainersConfiguration;
-import co.reparto.api.conductor.ConductorRespuesta;
-import co.reparto.api.conductor.ConductorService;
-import co.reparto.api.conductor.CrearConductorRequest;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
-
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
-@RecordApplicationEvents
-class PedidoServiceTest {
-
-    @Autowired
-    private ApplicationEvents eventos;
-
-    @Autowired
-    private PedidoService pedidos;
-
-    @Autowired
-    private ConductorService conductores;
-
-    @Test
-    void creaUnPedidoYLoEncuentraEnLaBase() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Ana Gómez", "Calle 80 # 15-20", 18000));
-
-        PedidoRespuesta leido = pedidos.buscar(creado.id());
-
-        assertThat(leido.cliente()).isEqualTo("Ana Gómez");
-        assertThat(leido.estado()).isEqualTo(EstadoPedido.CREADO);
-    }
-
-    @Test
-    void asignaUnConductor() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Luis Peña", "Carrera 7 # 72-10", 25000));
-        ConductorRespuesta carlos = conductores.crear(new CrearConductorRequest("Carlos Rojas", "ABC123"));
-
-        PedidoRespuesta asignado = pedidos.asignar(creado.id(), carlos.id());
-
-        assertThat(asignado.estado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(asignado.conductor()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void unPedidoQueNoExisteLanzaExcepcion() {
-        assertThatThrownBy(() -> pedidos.buscar(999))
-                .isInstanceOf(PedidoNoEncontradoException.class)
-                .hasMessage("No existe el pedido 999");
-    }
-
-    @Test
-    void entregarPublicaPedidoEntregado() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Marta Ríos", "Avenida 68 # 22-31", 15000));
-        ConductorRespuesta lucia = conductores.crear(new CrearConductorRequest("Lucía Mora", "XYZ789"));
-        pedidos.asignar(creado.id(), lucia.id());
-
-        PedidoRespuesta entregado = pedidos.entregar(creado.id());
-
-        assertThat(entregado.estado()).isEqualTo(EstadoPedido.ENTREGADO);
-        assertThat(eventos.stream(PedidoEntregado.class))
-                .containsExactly(new PedidoEntregado(creado.id(), "Marta Ríos", "Lucía Mora"));
-    }
-}
-```
-
-```salida
-$ ./gradlew test
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-`containsExactly` comprueba que hubo un solo `PedidoEntregado` y que trae el id, el cliente y el conductor correctos (los records se comparan por sus valores).
-
-#### Comprueba que funciona
-
-1. Ejecuta `./gradlew test` con Docker encendido. Debes ver: `PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED`.
-2. Arranca la aplicación, asigna un conductor a un pedido y entrégalo. Debes ver en el log: `SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas` (con tu cliente, tu número de pedido y tu conductor).
-
-**Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
-
-### Tema 4: La prueba de punta a punta · Avanzado · 25 min
-
-#### Explicación
-
-**Qué es:** el ensayo general antes del estreno: todo el elenco, en el escenario real. Una **prueba de punta a punta** (end-to-end) arranca la aplicación completa en un puerto libre (`RANDOM_PORT`), con PostgreSQL de verdad en Testcontainers, y le habla por HTTP como lo haría un cliente.
-
-**Para qué sirve:** las pruebas de cada pieza no detectan que la seguridad bloquee un endpoint nuevo o que el JSON cambie de forma. Esta recorre el flujo de Reparto (token, conductor, pedido, asignar, entregar dos veces) y falla si cualquier eslabón se rompe.
-
-**Cómo se hace:** anotas la clase con `@SpringBootTest(webEnvironment = RANDOM_PORT)` y la configuración de Testcontainers, recibes el puerto con `@LocalServerPort` y usas `RestClient` con el token en cada petición.
-
-#### Ejemplos
-
-```animacion
-sb18-punta-a-punta
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · El flujo completo en una prueba**
-
-`defaultStatusHandler` evita que `RestClient` lance una excepción con el 409, para poder revisar el código de estado.
-
-`src/test/java/co/reparto/api/flujo/FlujoCompletoTest.java`
-
-```java
-package co.reparto.api.flujo;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
-import co.reparto.api.TestcontainersConfiguration;
-import java.util.Map;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Import;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.MediaType;
-import org.springframework.web.client.RestClient;
-
-/** Prueba de punta a punta: servidor real en un puerto libre, PostgreSQL en Testcontainers y HTTP de verdad. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Import(TestcontainersConfiguration.class)
-class FlujoCompletoTest {
-
-    @LocalServerPort
-    private int puerto;
-
-    @Test
-    void crearAsignarYEntregarUnPedido() {
-        RestClient sinToken = RestClient.create("http://localhost:" + puerto);
-        Map<?, ?> token = sinToken.post().uri("/token")
-                .headers(h -> h.setBasicAuth("admin", "admin123"))
-                .retrieve().body(Map.class);
-        RestClient api = RestClient.builder()
-                .baseUrl("http://localhost:" + puerto)
-                .defaultHeaders(h -> h.setBearerAuth((String) token.get("token")))
-                .defaultStatusHandler(HttpStatusCode::isError, (peticion, respuesta) -> { })
-                .build();
-
-        Map<?, ?> conductor = api.post().uri("/conductores").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("nombre", "Carlos Rojas", "placa", "ABC123"))
-                .retrieve().body(Map.class);
-        Map<?, ?> pedido = api.post().uri("/pedidos").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("cliente", "Ana Gómez", "direccion", "Calle 80 # 15-20", "valor", 18000))
-                .retrieve().body(Map.class);
-        Object id = pedido.get("id");
-
-        Map<?, ?> asignado = api.put().uri("/pedidos/{id}/conductor/{c}", id, conductor.get("id"))
-                .retrieve().body(Map.class);
-        Map<?, ?> entregado = api.put().uri("/pedidos/{id}/entregar", id).retrieve().body(Map.class);
-        var otraVez = api.put().uri("/pedidos/{id}/entregar", id).retrieve().toEntity(Map.class);
-
-        assertThat(pedido.get("estado")).isEqualTo("CREADO");
-        assertThat(asignado.get("estado")).isEqualTo("ASIGNADO");
-        assertThat(entregado.get("estado")).isEqualTo("ENTREGADO");
-        assertThat(entregado.get("conductor")).isEqualTo("Carlos Rojas");
-        assertThat(otraVez.getStatusCode().value()).isEqualTo(409);
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-**Ejemplo 2 · Toda la suite en verde**
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y la de punta a punta. Es la red de seguridad del proyecto final.
-
-#### Comprueba que funciona
-
-1. Con Docker encendido, ejecuta `./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest`. Debes ver: `FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED`.
-2. Ejecuta `./gradlew test`. Debes ver: 19 líneas `PASSED` y `BUILD SUCCESSFUL`.
-3. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
-
-**Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
-
-### Tema 5: Todo el flujo con bootRun y curl · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** después del ensayo, la función con público: tú haces de cliente con `curl`. Es el **recorrido manual** del flujo: pedir un token, crear un conductor, crear un pedido, asignarlo, entregarlo y consultar el resultado.
-
-**Para qué sirve:** ver con tus ojos cada respuesta JSON y cada línea del log ayuda a entender el sistema completo de Reparto, y es lo que harás cuando algo falle en producción y quieras reproducirlo.
-
-**Cómo se hace:** arrancas con el perfil `dev`, guardas el token en la variable `TOKEN` y mandas cada petición con `Authorization: Bearer $TOKEN`. El conductor lo crea `admin`, porque solo ADMIN puede hacerlo.
-
-#### Ejemplos
-
-```animacion
-sb18-flujo-curl
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Token, conductor y pedido**
-
-Con `./gradlew bootRun --args='--spring.profiles.active=dev'` corriendo:
-
-```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"nombre":"Carlos Rojas","placa":"ABC123"}' localhost:8080/conductores
-{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000}' localhost:8080/pedidos
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:12","conductor":null}
-```
-
-El conductor recibe el id 1 y el pedido el 3 (el perfil `dev` ya había creado el 1 y el 2).
-
-**Ejemplo 2 · Asignar, entregar y consultar**
-
-```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/conductor/1
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ASIGNADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
-$ curl -s -H "Authorization: Bearer $TOKEN" 'localhost:8080/pedidos?estado=ENTREGADO'
-[{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}]
-```
-
-Y el log de la aplicación cuenta lo mismo desde adentro:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entrega fue rechazada y el cliente recibió dos avisos.
-
-#### Comprueba que funciona
-
-1. Pide el token como `admin` y crea el conductor. Debes ver: `{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}`.
-2. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
-3. Entrégalo y consulta `/pedidos?estado=ENTREGADO`. Debes ver: una lista con un solo pedido, `"id":3` y `"estado":"ENTREGADO"`.
-
-**Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
-
-### Tema 6: La imagen Docker del proyecto · Intermedio · 25 min
-
-#### Explicación
-
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 17). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
-
-**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 16.
-
-**Cómo se hace:** construyes el jar y la imagen, creas la red, arrancas PostgreSQL con su nombre (`reparto-db`) y arrancas la aplicación pasándole `SPRING_DATASOURCE_URL`, el usuario y la clave. Después pruebas con `curl`.
-
-#### Ejemplos
-
-```animacion
-sb18-docker
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Construir la imagen**
-
-El mismo `Dockerfile` por capas del capítulo 17, en la raíz del proyecto:
-
-`Dockerfile`
-
-```dockerfile
-FROM eclipse-temurin:25-jre AS builder
-WORKDIR /builder
-COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-
-FROM eclipse-temurin:25-jre
-WORKDIR /application
-COPY --from=builder /builder/extracted/dependencies/ ./
-COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-COPY --from=builder /builder/extracted/application/ ./
-ENTRYPOINT ["java", "-jar", "application.jar"]
-```
-
-Construye el jar con `./gradlew bootJar` y después la imagen:
-
-```salida
-$ docker build --progress=plain -t reparto-api:final .
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre
-#5 [stage-1 2/6] WORKDIR /application
-#7 [builder 2/4] WORKDIR /builder
-#8 [builder 3/4] COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-#9 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#14 naming to docker.io/library/reparto-api:final done
-```
-
-**Ejemplo 2 · La base y la aplicación en la misma red**
-
-```salida
-$ docker network create reparto-red | cut -c1-12
-be0e37c5477f
-
-$ docker run -d --name reparto-db --network reparto-red -e POSTGRES_DB=reparto -e POSTGRES_USER=reparto -e POSTGRES_PASSWORD=reparto postgres:17-alpine | cut -c1-12
-9382bb746826
-
-$ docker run -d --name reparto-api --network reparto-red -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://reparto-db:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final | cut -c1-12
-97d15fcb2b16
-
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
-
-$ TOKEN=$(curl -s -u operador:operador123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8080/pedidos
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
 $ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}]
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/yo
+{"scope":["pedidos.leer"],"iss":"http://localhost:9000","sub":"app-reparto"}
 ```
 
-Flyway aplicó las tres migraciones en la base nueva y la API respondió con el usuario `operador`. Dentro de la red, `reparto-db` es el nombre del contenedor de PostgreSQL. Al terminar, bórralos con `docker rm -f reparto-api reparto-db` y `docker network rm reparto-red`.
+La API aceptó el token y, en `/yo`, muestra lo que leyó de él: quién lo pidió, sus scopes y quién lo firmó. No le preguntó a `reparto-auth` si el token era válido: lo comprobó con la llave pública que descargó de él.
+
+**Ejemplo 3 · Un token inventado**
+
+```salida
+$ curl -s -i -H "Authorization: Bearer abc.def.ghi" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: Malformed token", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1", resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
+```
+
+Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es un JWT.
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew bootJar` y `docker build --progress=plain -t reparto-api:final .`. Debes ver al final: `naming to docker.io/library/reparto-api:final done`.
-2. Crea la red, arranca `reparto-db` y `reparto-api` como en el ejemplo 2, y revisa `docker logs reparto-api`. Debes ver: `Successfully applied 3 migrations` y `Started RepartoApiApplication`.
-3. Pide un token como `operador` y crea un pedido. Debes ver: `"id":1,"cliente":"Ana Gómez"` con `"estado":"CREADO"`.
+1. Pon `issuer-uri` en el `application.yml` de `reparto-api`, guarda `PedidoController`, arranca la API en el 8080 y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Bearer`.
+2. Pide un token con `scope=pedidos.leer` y llama a `/pedidos` con `Authorization: Bearer $TOKEN`. Debes ver: `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`.
+3. Llama a `/yo` con el mismo token. Debes ver: `{"scope":["pedidos.leer"],"iss":"http://localhost:9000","sub":"app-reparto"}`. Con `Bearer abc.def.ghi`, `error="invalid_token"`.
 
-**Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
+**Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 
-### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
+### Tema 5: @PreAuthorize y seguridad por método · Intermedio · 20 min
 
 #### Explicación
 
-**Qué es:** mudarte y seguir dando la dirección de la casa vieja. Con `bootRun`, Docker Compose le decía a Spring dónde estaba PostgreSQL. Dentro del contenedor esa ayuda no existe y, además, **localhost** es el propio contenedor, no tu computador.
+**Qué es:** dentro del piso, algunas puertas piden además una tarjeta especial. **@PreAuthorize** pone una regla sobre un método: antes de ejecutarlo, Spring evalúa una expresión, por ejemplo si el token tiene un scope. Cada scope llega como una **autoridad** con el prefijo `SCOPE_`.
 
-**Para qué sirve reconocerlo:** es el primer error de casi todos al llevar Reparto a Docker. Aparece de dos formas: sin URL, **Failed to configure a DataSource**; con `localhost`, **Connection to localhost:5432 refused**.
+**Para qué sirve:** en Reparto, la app de seguimiento solo puede leer pedidos y la de ventas puede crearlos. Con `@PreAuthorize` cada método declara el permiso que necesita, al lado del código, y un token sin ese scope recibe **403 Forbidden**.
 
-**Cómo se hace:** provocas los dos errores arrancando la imagen sin datos de conexión y luego con `localhost`, y los arreglas con la red de Docker y el nombre del contenedor de la base, como en el tema 6.
+**Cómo se hace:** activas la seguridad por método con `@EnableMethodSecurity` en una clase `@Configuration`, y pones `@PreAuthorize("hasAuthority('SCOPE_pedidos.escribir')")` en el método. Lo pruebas con un token de cada tipo.
 
 #### Ejemplos
 
 ```animacion
-sb18-error-docker
+sb16-pre-authorize
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · Sin datos de conexión**
+**Ejemplo 1 · Un token que solo puede leer**
 
-```salida
-$ docker run --name rapi-err reparto-api:final
-APPLICATION FAILED TO START
-***************************
-Description:
-Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
-Reason: Failed to determine a suitable driver class
+`reparto-api/src/main/java/co/reparto/api/seguridad/SeguridadConfig.java`
+
+```java
+package co.reparto.api.seguridad;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+
+@Configuration
+@EnableMethodSecurity
+class SeguridadConfig {
+}
 ```
 
-El jar no trae `spring-boot-docker-compose` (es `developmentOnly`), así que nadie le dijo a Spring cuál es la URL de la base.
+`reparto-api/src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb16-373 -->
 
-**Ejemplo 2 · Con localhost**
+```java
+package co.reparto.api.pedido;
 
-```salida
-$ docker run --name rapi-err2 -e SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final
-Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class PedidoController {
+
+    @GetMapping("/pedidos")
+    @PreAuthorize("hasAuthority('SCOPE_pedidos.leer')")
+    List<String> listar() {
+        return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
+    }
+
+    @PostMapping("/pedidos")
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAuthority('SCOPE_pedidos.escribir')")
+    String crear(@RequestBody String cliente) {
+        return "Pedido creado para " + cliente;
+    }
+
+    @GetMapping("/yo")
+    Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
+                "iss", jwt.getIssuer().toString());
+    }
+}
 ```
 
-Ahora sí hay URL, pero `localhost` dentro del contenedor es el contenedor mismo, donde no hay ningún PostgreSQL. Flyway es el primero en intentar conectarse y falla.
-
-**Ejemplo 3 · El arreglo**
-
-La URL usa el nombre del contenedor de la base, `reparto-db`, y los dos contenedores están en la red `reparto-red`: es el ejemplo 2 del tema 6.
-
 ```salida
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+$ curl -s -i -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/plain" -d "Marta Ríos" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 403 
+WWW-Authenticate: Bearer error="insufficient_scope", error_description="The request requires higher privileges than provided by the access token.", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1"
 ```
 
-Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos con seguridad, persistencia y eventos, tiene diecinueve pruebas en verde y corre en Docker.
+Leer funciona; crear da **403 Forbidden** con `error="insufficient_scope"`. No es 401: la API sabe quién eres, pero no tienes permiso.
+
+**Ejemplo 2 · Un token que también puede escribir**
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer pedidos.escribir" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/plain" -d "Marta Ríos" localhost:8080/pedidos | grep -E "HTTP/|Pedido"
+HTTP/1.1 201 
+Pedido creado para Marta Ríos
+```
+
+El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Comprueba que funciona
 
-1. Arranca la imagen sin variables con `docker run --name rapi-err reparto-api:final`. Debes ver: `APPLICATION FAILED TO START` y `Failed to configure a DataSource`.
-2. Arráncala con `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto`. Debes ver: `Connection to localhost:5432 refused`.
-3. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
+1. Guarda `SeguridadConfig` con `@EnableMethodSecurity` y el `@PreAuthorize` en el `POST`. Con un token solo de `pedidos.leer`, crea a Marta Ríos. Debes ver: `HTTP/1.1 403` y `error="insufficient_scope"`.
+2. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
 
-**Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
+**Si no ves eso:** el `POST` responde `201` con el token de solo lectura → falta `@EnableMethodSecurity` o la clase no tiene `@Configuration`. Con los dos scopes sigue `403` → escribiste la autoridad sin el prefijo; debe ser `SCOPE_pedidos.escribir`.
+
+### Tema 6: Secretos fuera del código (variables de entorno) · Intermedio · 15 min
+
+#### Explicación
+
+**Qué es:** no pegar la clave del cajero en la tarjeta. Un **secreto** (contraseña, clave de cliente, llave) no va escrito en los archivos del proyecto, porque esos archivos se suben a Git y los lee todo el equipo. Va en una **variable de entorno** del sistema donde corre la aplicación, y el código solo la nombra con `${...}`.
+
+**Para qué sirve:** si `secreto-de-prueba` llega a GitHub, cualquiera puede pedir tokens de `app-reparto`. Con la variable de entorno, cada ambiente (tu computador, pruebas, producción) tiene su propio secreto y cambiarlo no exige tocar el código.
+
+**Cómo se hace:** en el `application.yml` cambias el valor por `${REPARTO_CLIENT_SECRET}`, defines la variable antes de arrancar y compruebas que exista: si falta, Spring deja el texto `${...}` tal cual, sin avisar.
+
+#### Ejemplos
+
+```animacion
+sb16-secretos
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El secreto viene de una variable**
+
+`reparto-auth/src/main/resources/application.yml` <!-- sb16-448 -->
+
+```yaml
+server:
+  port: 9000
+
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}${REPARTO_CLIENT_SECRET}"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
+```
+
+Arranca `reparto-auth` con la variable definida (en Windows PowerShell: `$env:REPARTO_CLIENT_SECRET="..."` antes de `gradlew bootRun`):
+
+```salida
+$ export REPARTO_CLIENT_SECRET=k7Qm2vX9pLr4Tz8W
+$ ./gradlew bootRun
+```
+
+Y en la terminal de los `curl`, con la misma variable definida:
+
+```salida
+$ curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n"
+{"error":"invalid_client"}
+HTTP 401
+
+$ curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n" | cut -c1-60
+{"access_token":"eyJraWQiOiI3ZmIxNWQyYi00MWUzLTRlNDAtOTkzNi0
+HTTP 200
+```
+
+El secreto viejo ya no sirve. El nuevo funciona y no aparece en ningún archivo del proyecto.
+
+**Ejemplo 2 · El peligro: arrancar sin la variable**
+
+Arranca `reparto-auth` en una terminal donde no definiste `REPARTO_CLIENT_SECRET`. Arranca sin errores, y pasa esto:
+
+```salida
+$ curl -s -u 'app-reparto:${REPARTO_CLIENT_SECRET}' -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w '\nHTTP %{http_code}\n' | cut -c1-60
+{"access_token":"eyJraWQiOiIyZWY5Y2YxMC1mMTMyLTQyZjctODcwMC0
+HTTP 200
+```
+
+Como no encontró la variable, Spring dejó el texto `${REPARTO_CLIENT_SECRET}` como secreto, y cualquiera que lea el `application.yml` en Git lo puede usar.
+
+**Ejemplo 3 · Negarse a arrancar sin el secreto**
+
+Antes de arrancar Spring, el `main` comprueba que la variable exista:
+
+`reparto-auth/src/main/java/co/reparto/auth/RepartoAuthApplication.java`
+
+```java
+package co.reparto.auth;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class RepartoAuthApplication {
+
+	public static void main(String[] args) {
+		if (System.getenv("REPARTO_CLIENT_SECRET") == null) {
+			throw new IllegalStateException("Falta la variable de entorno REPARTO_CLIENT_SECRET");
+		}
+		SpringApplication.run(RepartoAuthApplication.class, args);
+	}
+
+}
+```
+
+```salida
+$ ./gradlew bootRun
+> Task :bootRun FAILED
+Exception in thread "main" java.lang.IllegalStateException: Falta la variable de entorno REPARTO_CLIENT_SECRET
+BUILD FAILED in 1s
+```
+
+Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abierta la puerta.
+
+#### Comprueba que funciona
+
+1. Cambia el secreto del YAML por `${REPARTO_CLIENT_SECRET}`, define la variable con `export` y arranca `reparto-auth`. En otra terminal, con la variable definida, pide un token con `secreto-de-prueba`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
+2. Pide el token con `-u app-reparto:$REPARTO_CLIENT_SECRET`. Debes ver: `{"access_token":"eyJ` y `HTTP 200`.
+3. Guarda el `main` del Ejemplo 3, abre una terminal sin la variable y arranca. Debes ver: `IllegalStateException: Falta la variable de entorno REPARTO_CLIENT_SECRET` y `BUILD FAILED`.
+
+**Si no ves eso:** el secreto nuevo da `invalid_client` → definiste la variable solo en la terminal de `curl` y no en la de `bootRun` (o al revés); defínela en las dos. En Windows `export` no existe → usa `$env:REPARTO_CLIENT_SECRET="..."` en PowerShell.
+
+### Tema 7: El error más común: el issuer-uri no coincide · Intermedio · 15 min
+
+#### Explicación
+
+**Qué es:** el guardia espera manillas de «Recepción Torre A» y la tuya dice «Recepción Torre A, entrada norte»: es la misma recepción, pero el texto no es igual y no te deja pasar. El resource server compara el `iss` del token, letra por letra, con su `issuer-uri`. Si no son idénticos, responde 401 con **The iss claim is not valid**.
+
+**Para qué sirve reconocerlo:** en Reparto pasa al escribir `127.0.0.1` en un lado y `localhost` en el otro, o al cambiar de puerto o de dominio en producción. Todo parece bien configurado y aun así cada petición da 401.
+
+**Cómo se hace:** provocas el error poniendo `127.0.0.1` en la API, comparas el `issuer` que anuncia el servidor según cómo lo llames, y lo arreglas fijando el `issuer` en `reparto-auth` y usando exactamente ese valor en la API.
+
+#### Ejemplos
+
+```animacion
+sb16-error-issuer
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · 127.0.0.1 en vez de localhost**
+
+`reparto-api/src/main/resources/application.yml` <!-- sb16-553 -->
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:9000
+```
+
+Con las dos aplicaciones reiniciadas (y `REPARTO_CLIENT_SECRET` definida):
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: The iss claim is not valid", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1", resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
+```
+
+La API arrancó bien, el token es válido y aun así: `The iss claim is not valid`. La causa se ve al preguntar por el `issuer` de dos formas:
+
+```salida
+$ curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://localhost:9000",
+$ curl -s 127.0.0.1:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://127.0.0.1:9000",
+```
+
+Sin un `issuer` fijo, el servidor lo arma con la dirección por la que lo llamaron. El token se pidió por `localhost` y la API confía en `127.0.0.1`: no coinciden.
+
+**Ejemplo 2 · El arreglo: un issuer fijo y el mismo en los dos lados**
+
+`reparto-auth/src/main/resources/application.yml` <!-- sb16-582 -->
+
+```yaml
+server:
+  port: 9000
+
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}${REPARTO_CLIENT_SECRET}"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
+```
+
+`reparto-api/src/main/resources/application.yml` <!-- sb16-609 -->
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+```
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos | grep -E "HTTP/|Pedido"
+HTTP/1.1 200 
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+
+$ curl -s 127.0.0.1:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://localhost:9000",
+```
+
+Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0.1`, y la API usa ese mismo texto: 200. Regla: copia el `issuer-uri` del campo `issuer` del documento de descubrimiento, sin cambiarle nada.
+
+#### Comprueba que funciona
+
+1. Pon `issuer-uri: http://127.0.0.1:9000` en la API, reinicia las dos aplicaciones, pide un token por `localhost` y llama a `/pedidos`. Debes ver: `HTTP/1.1 401` y `The iss claim is not valid`.
+2. Pide el documento de descubrimiento por `localhost` y por `127.0.0.1`. Debes ver: `"issuer": "http://localhost:9000"` y `"issuer": "http://127.0.0.1:9000"`.
+3. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
+
+**Si no ves eso:** sigue `The iss claim is not valid` → reiniciaste solo una aplicación o el token es viejo; reinicia las dos y pide un token nuevo. Sale con `/` al final en un lado y sin ella en el otro → copia el `issuer` exacto del documento de descubrimiento.
