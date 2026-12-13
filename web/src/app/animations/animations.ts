@@ -93,6 +93,9 @@ import { MS09_BFF, MS09_GATEWAY, MS09_RATE_LIMIT } from './codigo-vivo/microserv
 import { MS10_DEBEZIUM_WAL, MS10_IDEMPOTENCIA, MS10_OUTBOX } from './codigo-vivo/microservicios-10';
 import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_SAGAS } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
+import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
+import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
+import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 
 /**
@@ -714,6 +717,15 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms12-variables': { title: ANIMATION_TITLES['ms12-variables'], component: CodigoVivoComponent, inputs: { config: MS12_VARIABLES } },
   'ms12-healthcheck': { title: ANIMATION_TITLES['ms12-healthcheck'], component: CodigoVivoComponent, inputs: { config: MS12_HEALTHCHECK } },
   'ms12-error-base': { title: ANIMATION_TITLES['ms12-error-base'], component: CodigoVivoComponent, inputs: { config: MS12_ERROR_BASE } },
+  'ms13-adr-c4': { title: ANIMATION_TITLES['ms13-adr-c4'], component: CodigoVivoComponent, inputs: { config: MS13_ADR_C4 } },
+  'ms13-archunit': { title: ANIMATION_TITLES['ms13-archunit'], component: CodigoVivoComponent, inputs: { config: MS13_ARCHUNIT } },
+  'ms13-finops': { title: ANIMATION_TITLES['ms13-finops'], component: CodigoVivoComponent, inputs: { config: MS13_FINOPS } },
+  'ms14-antipatrones': { title: ANIMATION_TITLES['ms14-antipatrones'], component: CodigoVivoComponent, inputs: { config: MS14_ANTIPATRONES } },
+  'ms14-strangler-fig': { title: ANIMATION_TITLES['ms14-strangler-fig'], component: CodigoVivoComponent, inputs: { config: MS14_STRANGLER_FIG } },
+  'ms14-coexistencia-cdc': { title: ANIMATION_TITLES['ms14-coexistencia-cdc'], component: CodigoVivoComponent, inputs: { config: MS14_COEXISTENCIA_CDC } },
+  'ms15-orquestacion': { title: ANIMATION_TITLES['ms15-orquestacion'], component: CodigoVivoComponent, inputs: { config: MS15_ORQUESTACION } },
+  'ms15-caos-controlado': { title: ANIMATION_TITLES['ms15-caos-controlado'], component: CodigoVivoComponent, inputs: { config: MS15_CAOS_CONTROLADO } },
+  'ms15-auditoria-cierre': { title: ANIMATION_TITLES['ms15-auditoria-cierre'], component: CodigoVivoComponent, inputs: { config: MS15_AUDITORIA_CIERRE } },
   'fl00-arranque': { title: ANIMATION_TITLES['fl00-arranque'], component: CodigoVivoComponent, inputs: { config: FL00_ARRANQUE } },
   'fl01-dominio-api': { title: ANIMATION_TITLES['fl01-dominio-api'], component: CodigoVivoComponent, inputs: { config: FL01_DOMINIO_API } },
   'fl02-mtls-keycloak': { title: ANIMATION_TITLES['fl02-mtls-keycloak'], component: CodigoVivoComponent, inputs: { config: FL02_MTLS_KEYCLOAK } },

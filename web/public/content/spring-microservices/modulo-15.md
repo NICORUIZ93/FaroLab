@@ -1,260 +1,177 @@
-# Módulo 15: Proyecto final: capstone Spring microservicios (aurora-ms)
+# Módulo 15: Proyecto final: capstone Microservicios Spring Boot (aurora-spring-ms)
+
+**Objetivo:** integrar toda la arquitectura de **Microservicios con Spring Boot** en un entorno local reproducible (`compose-aurora-ms.yaml`), exponer únicamente `gateway-service` (`:8080`), ejecutar una prueba de caos controlada apagando `catalogo-service` y completar la auditoría final de portafolio.
 
 ## Aprende construyendo
 
-### Tema 1: Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka) · Avanzado · 50 min
+### Tema 1: Orquestación completa de aurora-ms (4 microservicios + PostgreSQL + Redis + Kafka) · Experto · 60 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- unir `gateway-service` (:8080), `catalogo-service` (:8081), `pedidos-service` (:8082) y `pagos-service` (:8083) en un solo `compose.yaml`
-- verificar la independencia de bases de datos (`aurora_catalogo`, `aurora_pedidos`, `aurora_pagos`) y healthchecks de arranque
-- comprobar el flujo de compra completo desde `:8080` hasta confirmación de pago
+En producción solo **`gateway-service` (`:8080`)** debe exponerse al tráfico externo; `catalogo-service`, `pedidos-service` y `pagos-service` viven en la red privada interna para impedir que un cliente salte el rate limiting, los filtros de borde o la observabilidad inicial.
 
-**Problema real:** Muchos estudiantes conocen teoría de microservicios pero nunca han visto una petición real cruzar Gateway -> Pedidos -> Catalogo -> Outbox -> Kafka -> Pagos con bases aisladas y pruebas de fallo.
+En `compose-aurora-ms.yaml` orquestamos los cuatro microservicios junto con PostgreSQL, Redis y Kafka usando `healthcheck` y `depends_on` con `condition: service_healthy`. Así el sistema arranca de forma determinista sin caídas por servicios que intentan conectarse antes de que su base esté lista.
 
-**Modelo mental:** `compose.yaml` es el escenario de ensayo general completo de `aurora-ms`: con un comando levantas la flota entera, creas pedidos, apagas un servicio a propósito y observas cómo el resto sobrevive.
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
 
-```mermaid
-flowchart LR
-  Cli["curl :8080"] --> GW["gateway :8080 (Rate Limit Redis)"]
-  GW --> Cat["catalogo :8081 (Redis + PG)"]
-  GW --> Ped["pedidos :8082 (Resilience4j + Outbox PG)"]
-  Ped -->|"Kafka aurora.pedidos"| Pag["pagos :8083 (Inbox PG)"]
+![Evidencia del capstone aurora-spring-ms: 4 microservicios saludables, gateway único en :8080 y fallback ante caída de catalogo](./figures/ms15-capstone-caos-aurora.png)
+
+**Recorrido interactivo — orquestación determinista con healthchecks y red interna:**
+
+```animacion
+ms15-orquestacion
 ```
 
-1. **Definir redes y healthchecks en `compose.yaml`:** Cada servicio arranca solo cuando su base y Kafka están `service_healthy`.
-2. **Inyectar configuración por variables de entorno:** Cero contraseñas ni `localhost` fijos en los JARs compilados.
-3. **Verificar todos los `/actuator/health`:** Los 4 servicios reportan `UP` antes de disparar el flujo de compra.
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
 
-#### Conceptos clave
-- **Topología multi-servicio:** Mapa completo de servicios, bases de datos exclusivas, caché y broker que conforman `aurora-ms`.
-- **Prueba de humo distribuida:** Verificación rápida punta a punta que confirma que todos los servicios se comunican correctamente tras levantar el entorno.
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Solo `gateway-service` con `ports: 8080` | Obliga a todo tráfico externo a pasar por el borde protegido | Un cliente llama directo a `:8082` saltándose rate limiting y CORS |
+| `condition: service_healthy` en Compose | Espera a que Postgres, Redis y Kafka acepten conexiones reales | Los microservicios fallan al arrancar con `Connection refused` |
+| Prueba de caos (`stop catalogo-service`) | Demuestra en vivo que Circuit Breaker + fallback funcionan | Crees tener resiliencia en YAML, pero nunca probaste una caída real |
 
-</details>
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Ext["Clientes externos"] --> GW["gateway-service (:8080 público)"]
+  GW --> Cat["catalogo-service (red interna)"]
+  GW --> Ped["pedidos-service (red interna)"]
+  Ped -->|"Outbox + Kafka"| Pag["pagos-service (red interna)"]
+```
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/spring-microservices/aurora-spring-ms` y En `~/labs/spring-microservices/aurora-spring-ms`, declara la topología completa en `compose-aurora-ms.yaml`:
+**Archivo — `compose-aurora-ms.yaml` (estructura principal)**
 
 ```yaml
 services:
-  redis:
-    image: redis:7-alpine
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      retries: 5
-  pedidos-db:
-    image: postgres:16-alpine
-    environment: { POSTGRES_DB: aurora_pedidos, POSTGRES_USER: pedidos, POSTGRES_PASSWORD: pedidos }
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pedidos -d aurora_pedidos"]
-      interval: 5s
-      retries: 5
   gateway-service:
-    image: aurora-gateway:1.0.0
-    ports: ["8080:8080"]
-    environment:
-      CATALOGO_URI: http://catalogo-service:8081
-      PEDIDOS_URI: http://pedidos-service:8082
+    build: ./gateway-service
+    ports:
+      - "127.0.0.1:8080:8080"
     depends_on:
-      redis: { condition: service_healthy }
-```
+      catalogo-service:
+        condition: service_healthy
+      pedidos-service:
+        condition: service_healthy
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+  catalogo-service:
+    build: ./catalogo-service
+    expose: ["8081"]
+
+  pedidos-service:
+    build: ./pedidos-service
+    expose: ["8082"]
+
+  pagos-service:
+    build: ./pagos-service
+    expose: ["8083"]
+```
 
 ```bash
-docker compose -f compose-aurora-ms.yaml config
+docker compose -f compose-aurora-ms.yaml up -d --build
+docker compose -f compose-aurora-ms.yaml ps
 ```
 
-Usar `condition: service_healthy` evita fallos de carrera al arrancar y garantiza comunicación interna limpia por DNS de Docker.
-
-**Salida esperada:**
-```text
-Topología compose-aurora-ms.yaml validada sin errores
+```salida
+gateway-service   Up (healthy)   127.0.0.1:8080->8080/tcp
+catalogo-service  Up (healthy)   8081/tcp
+pedidos-service   Up (healthy)   8082/tcp
+pagos-service     Up (healthy)   8083/tcp
 ```
 
-> **Trampa común:** Publicar los puertos de todas las bases de datos y servicios internos hacia `0.0.0.0` en producción: solo `gateway-service` debe exponerse al exterior.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Un microservicio se reinicia 2 veces antes de conectar a PostgreSQL:** Asegúrate de que `depends_on` usa `condition: service_healthy` y no solo el nombre del servicio.
+1. Levanta todo el stack con `docker compose -f compose-aurora-ms.yaml up -d --build`. **Debes ver:** los 4 microservicios + PostgreSQL + Redis + Kafka en estado `Up (healthy)`.
+2. Comprueba con `docker compose ps` que únicamente `gateway-service` publica un puerto al host (`127.0.0.1:8080`).
+3. **Si no ves eso:** revisa los logs del contenedor caído con `docker compose -f compose-aurora-ms.yaml logs --tail=80 <servicio>`.
 
-#### Ejercicio verificable 1
-En `aurora-ms` en producción, ¿cuál de los 4 servicios debe exponerse al tráfico externo de clientes y por qué?
+---
 
-**Respuesta esperada:** Solo gateway-service, para centralizar TLS, rate limiting y control de borde manteniendo aislados los servicios internos
+### Tema 2: Prueba de caos controlada: apagar catalogo-service y verificar resiliencia + idempotencia · Experto · 60 min
 
-</details>
+#### Explicación
 
-### Tema 2: Prueba de caos controlada: apagar catalogo-service y verificar resiliencia + idempotencia · Avanzado · 50 min
+Una arquitectura resiliente no se demuestra en diapositivas, sino **apagando un servicio en vivo**. Detener `catalogo-service` mientras llegan peticiones a `pedidos-service` valida tres garantías al mismo tiempo: el **Circuit Breaker** abre rápido sin agotar hilos, el **fallback** devuelve una respuesta degradada controlada, y el **reintento idempotente** de un pedido no genera cobros duplicados al recuperarse.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Al volver a encender `catalogo-service`, el circuito pasa automáticamente a `HALF_OPEN` y luego a `CLOSED` sin intervención manual.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- detener deliberadamente `catalogo-service` (`docker compose stop catalogo-service`) mientras `aurora-ms` recibe peticiones
-- observar la apertura del Circuit Breaker en `pedidos-service` sin caídas en cascada
-- verificar que reenviar la misma `Idempotency-Key` y eventos duplicados en Kafka mantiene cero duplicados en `pagos-service`
+#### Ejemplos
 
-**Problema real:** Un equipo configura Resilience4j y Outbox pero jamás ensaya apagar un contenedor; el día de un incidente real descubren que el timeout era demasiado largo y el fallback lanzaba `NullPointerException`.
+**Recorrido interactivo — del efecto dominó en cascada a fallback controlado en 12 ms:**
 
-**Modelo mental:** Una prueba de caos controlada es un simulacro de incendio: apagas `catalogo-service` a propósito en local para comprobar en vivo que el Circuit Breaker abre a tiempo y que, al encenderlo de nuevo, el sistema se autorrecupera solo (`HALF_OPEN -> CLOSED`).
-
-#### Cómo funciona
+```animacion
+ms15-caos-controlado
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Run["1. Flujo sano (201 Created)"] --> Kill["2. docker compose stop catalogo-service"]
-  Kill --> Obs["3. CircuitBreaker OPEN + fallback controlado"]
-  Obs --> Rec["4. docker compose start catalogo-service -> autorrecuperación CLOSED"]
+  Stop["stop catalogo-service"] --> CB["Circuit Breaker -> OPEN"]
+  CB --> FB["Fallback degradado (200 en 12ms)"]
+  Start["start catalogo-service"] --> Close["HALF_OPEN -> CLOSED"]
 ```
-
-1. **Ejecutar compra normal con `Idempotency-Key`:** Confirmar `201 Created`, evento en Kafka y registro único en `pagos-service`.
-2. **Provocar fallo controlado:** `docker compose stop catalogo-service` y observar métricas `/actuator/circuitbreakers`.
-3. **Validar recuperación automática:** Arrancar `catalogo-service` y comprobar que tras `waitDurationInOpenState` el tráfico vuelve a fluir sin reiniciar `pedidos-service`.
-
-#### Conceptos clave
-- **Chaos Engineering (Game Day):** Experimentación controlada inyectando fallos reales (detener un contenedor, inyectar latencia) para verificar hipótesis de resiliencia.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
 
 ```bash
-mkdir -p scripts
+docker compose -f compose-aurora-ms.yaml stop catalogo-service
+curl -s http://localhost:8080/api/v1/pedidos/resumen/CAF-001
+docker compose -f compose-aurora-ms.yaml start catalogo-service
 ```
 
-**Paso 2 — Escribe `scripts/game-day-aurora.sh`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-echo "1. Verificar salud a través del Gateway"
-curl -sf http://localhost:8080/api/v1/productos/CAF-001 && echo ""
-
-echo "2. Crear pedido con Idempotency-Key (2 envíos -> 1 solo pedido)"
-curl -sf -X POST http://localhost:8080/api/v1/pedidos \
-  -H "Content-Type: application/json" -H "Idempotency-Key: gameday-001" \
-  -d '{"sku":"CAF-001","unidades":2,"precioUnitarioCentavos":1490}' && echo ""
-
-curl -sf -X POST http://localhost:8080/api/v1/pedidos \
-  -H "Content-Type: application/json" -H "Idempotency-Key: gameday-001" \
-  -d '{"sku":"CAF-001","unidades":2,"precioUnitarioCentavos":1490}' && echo ""
+```salida
+{"sku":"CAF-001","fuente":"fallback-cache","circuito":"OPEN"}
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+#### Comprueba que funciona
 
-```bash
-bash -n scripts/game-day-aurora.sh
+1. Apaga `catalogo-service` y consulta `/api/v1/pedidos/resumen/CAF-001` por el Gateway. **Debes ver:** respuesta degradada rápida (`fallback-cache`) en lugar de un timeout de 30 segundos.
+2. Enciende de nuevo `catalogo-service` y repite la consulta tras 10 segundos. **Debes ver:** el circuito vuelve a `CLOSED` y entrega datos frescos.
+3. **Si no ves eso:** revisa `resilience4j.circuitbreaker.instances.catalogo` en `pedidos-service/src/main/resources/application.yml`.
+
+---
+
+### Tema 3: Auditoría final de la Ruta Spring y cierre de portafolio · Experto · 60 min
+
+#### Explicación
+
+Un repositorio que «solo compila en local» no demuestra madurez en microservicios. Para cerrar tu portafolio profesional con `aurora-spring-ms`, asegura estos cuatro entregables verificables: pruebas automatizadas (unidad + integración + ArchUnit), decisiones documentadas en `docs/adr/` con diagrama C4, observabilidad correlacionada (`traceparent` + RED + ECS JSON) y un script reproducible de verificación + limpieza (`down -v`).
+
+#### Ejemplos
+
+**Recorrido interactivo — del repositorio que "solo compila" al portafolio auditable:**
+
+```animacion
+ms15-auditoria-cierre
 ```
-
-El script valida el camino feliz y la idempotencia; tras confirmar que pasa, detienes `catalogo-service` para verificar la apertura del Circuit Breaker y su posterior recuperación.
-
-**Salida esperada:**
-```text
-Sintaxis verificada; en ejecución ambas llamadas con gameday-001 retornan el mismo pedidoId
-```
-
-> **Trampa común:** Probar solo en un entorno perfecto donde nada falla y asumir que Resilience4j o Outbox funcionarán el día del incidente.
-
-**Si algo falla:**
-- **El Circuit Breaker no se recupera solo:** Revisa `waitDurationInOpenState` y `automaticTransitionFromOpenToHalfOpenEnabled: true`.
-
-#### Ejercicio verificable 2
-¿Qué dos comportamientos demuestra una prueba de caos al detener y luego reiniciar `catalogo-service`?
-
-**Respuesta esperada:** Que el Circuit Breaker aísla el fallo sin tumbar pedidos-service y que el sistema se autorrecupera solo al volver catalogo-service
-
-</details>
-
-### Tema 3: Auditoría final de la Ruta Spring y cierre de portafolio · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- verificar la matriz completa de producción: seguridad Zero-Trust, trazas W3C, Outbox/Inbox, ArchUnit y manifiestos Kubernetes
-- documentar la arquitectura C2, los ADRs y el reporte del Game Day en el repositorio final
-- presentar decisiones técnicas reales (por qué Outbox, por qué REST vs gRPC, por qué Canary) con criterio de ingeniero senior
-
-**Problema real:** Muchos portafolios muestran solo un CRUD sin pruebas de fallo, sin ADRs ni observabilidad, fallando en entrevistas técnicas de arquitectura backend.
-
-**Modelo mental:** Tu diferenciador como ingeniero senior no es saber 20 anotaciones de memoria: es saber explicar **qué falla en red**, **qué compromiso arquitectónico elegiste** y **cómo demostrarlo con pruebas reproducibles**.
-
-#### Cómo funciona
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Done["aurora-ms completado"] --> A["Contratos + BD propia + Testcontainers"]
-  Done --> B["Resilience4j + Gateway + Zero-Trust"]
-  Done --> C["Outbox/CDC + Sagas + OpenTelemetry + K8s"]
+  Code["aurora-spring-ms"] --> T1["Tests + ArchUnit en CI"]
+  Code --> T2["ADRs + C4 en Git"]
+  Code --> T3["Caos controlado + OpenTelemetry"]
 ```
-
-1. **Ejecutar `./gradlew clean check` en los 4 servicios:** Asegura que unitarios, ArchUnit, MockMvc y Testcontainers pasan al 100 %.
-2. **Adjuntar el diagrama C2 y ADRs en `README.md`:** Resume la arquitectura de `aurora-ms` en una lectura de 2 minutos.
-3. **Conservar evidencias del Game Day:** Captura de una traza `traceId` cruzando `gateway -> pedidos -> catalogo` y estado del Circuit Breaker.
-
-#### Conceptos clave
-- **Entrevista de diseño de sistemas:** Evaluación técnica centrada en límites de dominio, consistencia, escalabilidad, resiliencia y trade-offs reales.
-- **Runbook operativo:** Guía paso a paso para diagnosticar y mitigar incidentes (DLT creciendo, Circuit Breaker abierto, réplicas OOMKilled).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/spring-microservices/aurora-spring-ms` y Resumen ejecutivo recomendado para el `README.md` raíz de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```markdown
-# Tienda Aurora Microservicios (aurora-ms - Ruta Spring)
-- **Servicios:** `gateway-service` (:8080), `catalogo-service` (:8081), `pedidos-service` (:8082), `pagos-service` (:8083).
-- **Patrones aplicados:** Database per Service, Idempotency-Key, Resilience4j, Zero-Trust JWT/JWKS, Transactional Outbox + Debezium CDC, Sagas, OpenTelemetry y Kubernetes Canary.
-- **Verificación:** `./gradlew clean check` + `docker compose -f compose-aurora-ms.yaml up -d` + `bash scripts/game-day-aurora.sh`.
-```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-cat README.md
+./gradlew test
+docker compose -f compose-aurora-ms.yaml up -d --build
+bash scripts/verify-aurora-ms.sh
+docker compose -f compose-aurora-ms.yaml down -v
 ```
 
-Con este repositorio completo y verificable cierras la Ruta Spring de Microservicios de cero a nivel profesional.
-
-**Salida esperada:**
-```text
-Documentación final de aurora-ms lista
+```salida
+✓ Pruebas unitarias + ArchUnit en verde
+✓ Flujo completo + prueba de caos + trazas traceparent verificadas
+✓ Stack desmontado limpiamente
 ```
 
-**Trampa común:** Presentar una arquitectura compleja sin saber justificar por qué cada componente existe y qué costo operativo introduce.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Duda sobre siguiente paso:** Puedes profundizar en [Kubernetes](/curso/kubernetes/0), Observabilidad o comparar con la Ruta Node de este mismo curso.
+1. Ejecuta el flujo completo de auditoría desde un checkout limpio (`./gradlew test`, `up -d --build`, `verify-aurora-ms.sh`, `down -v`). **Debes ver:** todas las comprobaciones en verde sin pasos manuales ocultos.
+2. Confirma que no quedan secretos, contraseñas reales ni rutas locales en tu repositorio.
+3. **Si no ves eso:** revisa `git status` y `.gitignore` antes de publicar tu proyecto final.
 
-#### Ejercicio verificable 3
-¿Qué tres elementos en tu repositorio demuestran madurez real en microservicios más allá de que el código compile?
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Respuesta esperada:** Pruebas automatizadas con Testcontainers/ArchUnit, ADRs con trade-offs y una prueba de caos verificando resiliencia e idempotencia
-
-</details>
-
-#### Detecta el error
-Un servicio A llama síncronamente al servicio B sin `timeout` ni `Circuit Breaker`; cuando B se ralentiza, A agota todos sus hilos y cae en cascada.
-
+1. **Predice:** si en `compose-aurora-ms.yaml` expones el puerto `8082:8082` de `pedidos-service` hacia afuera, ¿qué controles del API Gateway quedaría saltándose un atacante que apunte directo a `:8082`?
+2. **Comprueba:** saltaría el Rate Limiting de Redis (`429`), las políticas CORS y la trazabilidad de borde; verifica que solo `gateway-service` tenga `ports` publicados y los servicios internos usen únicamente `expose`.

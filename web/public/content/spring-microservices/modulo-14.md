@@ -1,251 +1,177 @@
 # Módulo 14: Anti-patrones y migración segura con Strangler Fig
 
+**Objetivo:** identificar a tiempo los anti-patrones que hacen fracasar arquitecturas distribuidas (monolito distribuido, base de datos compartida y nano-servicios), migrar capacidades desde un monolito legado sin caídas usando **Strangler Fig** y garantizar coexistencia segura de datos con un único dueño de escritura mediante CDC.
+
 ## Aprende construyendo
 
-### Tema 1: Detectar el monolito distribuido, la BD compartida y los nano-servicios · Intermedio · 45 min
+### Tema 1: Detectar el monolito distribuido, la BD compartida y los nano-servicios · Experto · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- identificar los síntomas del **monolito distribuido** (tener que desplegar 5 servicios juntos para liberar 1 cambio)
-- explicar por qué compartir tablas SQL entre servicios destruye la autonomía
-- corregir servicios demasiado granulares (*nano-servicios*) fusionando contextos fuertemente acoplados
+La señal más clara de un **monolito distribuido** es que los equipos deben coordinar despliegues en el mismo *release* porque cambiar un servicio rompe a otros. Casi siempre nace de dos errores: compartir tablas en la misma base de datos (**BD compartida**) o trocear el dominio en servicios diminutos (**nano-servicios**) que charlan por HTTP para cada operación simple.
 
-**Problema real:** Un equipo divide en 20 microservicios de una tabla cada uno; cada nueva funcionalidad exige modificar 6 repositorios y coordinar 6 despliegues el domingo.
+Antes de extraer un microservicio haz una prueba simple: *¿puede este servicio desplegarse un martes a las 10:00 sin avisar ni reiniciar a ningún otro equipo?* Si la respuesta es no, tienes acoplamiento estructural que debes resolver primero.
 
-**Modelo mental:** Si dos servicios siempre cambian juntos y conversan en cada petición (*chatty*), en realidad son **un solo servicio** artificialmente partido por la mitad: júntalos de nuevo.
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia de migración Strangler Fig: enrutamiento ponderado en Gateway, dueño único de escritura CDC y rollback instantáneo](./figures/ms14-strangler-fig-cdc.png)
+
+**Recorrido interactivo — diagnosticar BD compartida y monolito distribuido:**
+
+```animacion
+ms14-antipatrones
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Despliegue independiente por servicio | Valida que no existe acoplamiento oculto entre equipos | Un «monolito distribuido» suma latencia de red sin ganar autonomía |
+| Enrutamiento `Weight` en Gateway | Permite mover tráfico gradualmente (`10 % -> 100 %`) con rollback en segundos | Una migración *Big Bang* expone el 100 % de usuarios a fallos simultáneos |
+| Un único dueño de escritura + CDC | Mantiene una sola fuente de verdad durante la transición | Escrituras simultáneas (*dual-master*) corrompen los datos en silencio |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Bad["Monolito distribuido: A <-> B <-> C comparten BD y despliegan juntos"] -.-> Pain["Lento + frágil"]
-  Good["Servicios cohesivos: límites claros + BD propia + despliegue independiente"] --> Fast["Rápido + resiliente"]
+  Anti["Anti-patrón: 3 servicios -> 1 BD compartida"] --> Fix["Solución: 1 esquema por servicio + API/Eventos"]
 ```
 
-1. **Auditar acoplamiento de despliegue:** Si A no puede desplegarse sin desplegar B al mismo tiempo, revisa el contrato o fusiona ambos servicios.
-2. **Eliminar lecturas directas a tablas ajenas:** Sustituye accesos SQL cruzados por una API versionada o vista replicada por eventos.
-3. **Preferir menos servicios pero más cohesivos:** 3–5 servicios bien delimitados rinden mejor que 25 nano-servicios chatty.
-
-#### Conceptos clave
-- **Monolito distribuido:** Antipatrón donde servicios separados en red siguen acoplados en datos o despliegue, sumando lo peor de ambos mundos.
-- **Nano-servicio:** Microservicio excesivamente pequeño cuya sobrecarga de red y operación supera el valor de su responsabilidad.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p docs
-```
-
-**Paso 2 — Escribe `docs/diagnostico-antipatrones.md`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `docs/diagnostico-antipatrones.md`**
 
 ```markdown
-| Síntoma observado | Anti-patrón | Corrección recomendada |
-|---|---|---|
-| 4 servicios deben desplegarse a la vez | Monolito distribuido | Aplicar Expand & Contract o fusionar servicios |
-| Servicio A lee tabla de Servicio B | Base de datos compartida | Exponer API/eventos y migrar propiedad de tabla |
-| 1 petición dispara 15 llamadas HTTP en serie | Nano-servicios chatty | Consolidar capacidades del mismo Bounded Context |
-```
+# Diagnóstico de anti-patrones en aurora-spring-ms
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+- **Monolito distribuido:** despliegues sincronizados -> exigir contratos versionados y CI independiente.
+- **Base de datos compartida:** `JOIN` entre tablas de distintos dominios -> migrar a esquemas aislados + eventos.
+- **Nano-servicios:** exceso de saltos HTTP por entidad -> consolidar límites por contexto de negocio (DDD).
+```
 
 ```bash
-cat docs/diagnostico-antipatrones.md
+cat ~/labs/spring-microservices/aurora-spring-ms/docs/diagnostico-antipatrones.md
 ```
 
-Usar esta matriz en revisiones de arquitectura evita caer en sobre-descomposición antes de que el daño sea costoso.
-
-**Salida esperada:**
-```text
-Matriz de anti-patrones documentada
+```salida
+Diagnóstico documentado: 0 tablas compartidas, 0 despliegues acoplados.
 ```
 
-> **Trampa común:** Dividir servicios guiándose por capas técnicas (`servicio-validacion`, `servicio-db`) en lugar de capacidades de negocio (`catalogo`, `pedidos`, `pagos`).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Ya tenemos BD compartida en producción:** No la separes de golpe; empieza prohibiendo nuevas queries cruzadas, extrae APIs de acceso y mueve las tablas gradualmente.
+1. Revisa los scripts SQL de `catalogo-service`, `pedidos-service` y `pagos-service`. **Debes ver:** cada servicio accede únicamente a sus propias tablas.
+2. Verifica que puedes desplegar `catalogo-service` sin detener ni re-desplegar `pedidos-service`.
+3. **Si no ves eso:** identifica qué tabla o DTO interno están compartiendo y sustitúyelo por una API HTTP o evento de dominio.
 
-#### Ejercicio verificable 1
-¿Cuál es la señal más clara de que un equipo ha construido un «monolito distribuido»?
+---
 
-**Respuesta esperada:** Que un cambio funcional obliga a coordinar y desplegar múltiples servicios juntos en el mismo momento
+### Tema 2: Migración sin riesgo con el patrón Strangler Fig · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 2: Migración sin riesgo con el patrón Strangler Fig · Avanzado · 50 min
+Reescribir un monolito completo durante un año y cambiar todo el tráfico de golpe (*Big Bang*) casi siempre termina en incidentes graves. El patrón **Strangler Fig** interpone un **API Gateway** delante del monolito legado y extrae **una sola capacidad a la vez** (por ejemplo `/api/v1/productos/**` hacia `catalogo-service`).
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Con el predicado **`Weight`** de Spring Cloud Gateway desvías primero el 10 % del tráfico al nuevo microservicio mientras el 90 % sigue en el monolito. Si suben los errores `5xx` o la latencia p99, vuelves `Weight` a `0` en segundos sin perder disponibilidad.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- extraer una capacidad de un monolito paso a paso colocando un Gateway/proxy delante
-- validar el nuevo microservicio en silencio con tráfico paralelo (*shadow/dark launch*) antes de cambiar el tráfico real
-- mantener un interruptor de vuelta atrás instantáneo en el Gateway durante toda la migración
+#### Ejemplos
 
-**Problema real:** Un equipo intenta reemplazar un sistema de ventas de 8 años en un solo lanzamiento nocturno y tiene que abortar tras 4 horas de caída.
+**Recorrido interactivo — evitar el Big Bang con rutas ponderadas en Gateway:**
 
-**Modelo mental:** La **higuera estranguladora (*Strangler Fig*)** crece poco a poco alrededor del árbol viejo: colocas `gateway-service` delante del monolito, migras solo `/api/v1/productos/**` al nuevo `catalogo-service`, verificas en producción, y solo después pasas a la siguiente ruta.
-
-#### Cómo funciona
+```animacion
+ms14-strangler-fig
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cli["Clientes"] --> GW["gateway-service (Strangler Proxy)"]
-  GW -->|"/api/v1/productos/** (migrado)"| New["catalogo-service (nuevo)"]
-  GW -->|"Resto de rutas (legado)"| Old["Monolito legado (se reduce gradualmente)"]
+  Cli["Tráfico /api/v1/productos/**"] --> GW["gateway-service (Weight)"]
+  GW -->|"10 % -> 100 %"| New["catalogo-service (:8081)"]
+  GW -->|"90 % -> 0 %"| Old["monolito-legacy (:9000)"]
 ```
 
-1. **Poner el Gateway delante del monolito:** Inicialmente el 100 % del tráfico sigue yendo al monolito sin que los clientes noten nada.
-2. **Extraer el borde más simple y de mayor valor primero:** Normalmente una capacidad de alta lectura y bajo acoplamiento como `catalogo-service`.
-3. **Migrar tráfico gradualmente (5 % -> 25 % -> 100 %):** Si aparece cualquier anomalía, devuelves la ruta al monolito en segundos cambiando 1 regla del Gateway.
-
-#### Conceptos clave
-- **Patrón Strangler Fig:** Migración incremental donde nuevas capacidades se construyen en microservicios y un proxy redirige progresivamente rutas desde el monolito legado hasta retirarlo.
-- **Dark Launch / Shadow Traffic:** Envío de copias de peticiones de lectura al servicio nuevo para comparar resultados contra el legado sin afectar al usuario.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p gateway-service/src/main/resources
-```
-
-**Paso 2 — Escribe `gateway-service/src/main/resources/application-strangler.yml`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — enrutamiento Strangler Fig (`gateway-strangler.yml`)**
 
 ```yaml
 spring:
   cloud:
     gateway:
       routes:
-        - id: nuevo-catalogo
-          uri: ${CATALOGO_URI:http://catalogo-service:8081}
+        - id: catalogo-nuevo
+          uri: http://catalogo-service:8081
           predicates:
             - Path=/api/v1/productos/**
-        - id: monolito-legado-fallback
-          uri: ${MONOLITO_URI:http://monolito-legado:8090}
+            - Weight=catalogo, 10
+        - id: monolito-legado
+          uri: http://monolito-legacy:9000
           predicates:
-            - Path=/api/**
+            - Path=/api/v1/productos/**
+            - Weight=catalogo, 90
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-cat gateway-service/src/main/resources/application-strangler.yml
+grep -E "id:|Weight=" gateway-strangler.yml
 ```
 
-Como Spring Cloud Gateway evalúa rutas en orden, `/api/v1/productos/**` va al nuevo `catalogo-service` y todo el resto (`/api/**`) continúa funcionando intacto en el monolito.
-
-**Salida esperada:**
-```text
-Enrutamiento Strangler Fig listo con rollback en 1 línea
+```salida
+        - id: catalogo-nuevo
+            - Weight=catalogo, 10
+        - id: monolito-legado
+            - Weight=catalogo, 90
 ```
 
-> **Trampa común:** Empezar una migración Strangler Fig extrayendo el núcleo más enredado y crítico del monolito (como facturación acoplada a 40 tablas) en vez de un módulo de borde más limpio.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Sesiones de usuario no se comparten entre monolito y nuevo servicio:** Migra primero a autenticación stateless JWT emitida por un proveedor común antes de extraer rutas autenticadas.
+1. Configura `Weight=catalogo, 10` y `Weight=catalogo, 90` en `gateway-service` y envía 100 peticiones de prueba. **Debes ver:** aproximadamente 10 respuestas servidas por `catalogo-service` y 90 por `monolito-legacy`.
+2. Cambia `catalogo-nuevo` a `0` y `monolito-legado` a `100` para comprobar el rollback inmediato.
+3. **Si no ves eso:** confirma que ambos predicados `Weight` comparten exactamente el mismo nombre de grupo (`catalogo`).
 
-#### Ejercicio verificable 2
-¿Por qué el patrón Strangler Fig es mucho más seguro que una reescritura total (*Big Rewrite*)?
+---
 
-**Respuesta esperada:** Porque migra y valida capacidades pequeñas una a una en producción con rollback inmediato en el Gateway
+### Tema 3: Coexistencia segura de datos durante una extracción (CDC y sincronización) · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Coexistencia segura de datos durante una extracción (CDC y sincronización) · Avanzado · 40 min
+La parte más delicada al extraer un microservicio no es el código Java, sino los datos. La regla de oro es mantener **siempre un único dueño de escritura a la vez**: nunca permitas que el monolito y el microservicio nuevo escriban simultáneamente sobre los mismos registros (*dual-master*), porque generarás conflictos silenciosos imposibles de reconciliar.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Durante la transición el monolito conserva las escrituras mientras **Debezium CDC** replica los cambios a la base de `catalogo-service` en modo lectura. Solo cuando una auditoría (*shadow compare*) confirma cero diferencias, haces el corte limpio de escritura hacia `catalogo-service`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- sincronizar datos entre la base legada y la nueva base del microservicio durante la transición sin cortes
-- definir un único «dueño de escritura» en cada fase para evitar conflictos *split-brain*
-- cortar las escrituras hacia la tabla legada solo tras verificar paridad de datos al 100 %
+#### Ejemplos
 
-**Problema real:** Durante la migración, tanto el monolito como el nuevo servicio escriben sobre los mismos productos en dos bases distintas y los precios se desincronizan.
+**Recorrido interactivo — evitar corrupción dual-master con transición CDC:**
 
-**Modelo mental:** Nunca tengas dos capitanes girando el timón a la vez: primero el monolito es el dueño de escritura y CDC replica hacia el nuevo servicio (lectura); luego pasas la escritura al nuevo servicio y replicas de vuelta solo si el legado aún necesita leer; al final cortas el puente.
-
-#### Cómo funciona
+```animacion
+ms14-coexistencia-cdc
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  P1["Fase 1: Monolito escribe -> CDC -> Nuevo servicio lee"] --> P2["Fase 2: Verificar paridad 100%"]
-  P2 --> P3["Fase 3: Nuevo servicio es único dueño de escritura -> retirar tabla legada"]
+  Mono["Monolito (único dueño de escritura)"] -->|"Debezium CDC"| CatDB[(catalogo-db: solo lectura)]
+  CatDB -->|"0 discrepancias"| Cut["Corte: catalogo-service asume escritura"]
 ```
 
-1. **Hacer backfill inicial + CDC:** Cargas datos históricos y activas Debezium para mantener al día la nueva BD en tiempo real.
-2. **Comparar lecturas en paralelo:** Auditas diferencias entre la base legada y la nueva hasta lograr 0 discrepancias.
-3. **Cambiar el dueño de escritura en un corte breve controlado:** A partir de ahí, solo el nuevo microservicio escribe su tabla.
+**Archivo — fases verificables de corte de datos (`plan-corte-datos.txt`)**
 
-#### Conceptos clave
-- **Backfill:** Carga inicial de datos históricos desde el sistema legado hacia la base de datos del nuevo microservicio.
-- **Split-brain de datos:** Inconsistencia grave causada cuando dos sistemas escriben concurrentemente sobre copias separadas de la misma entidad sin árbitro único.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p docs
-```
-
-**Paso 2 — Escribe `docs/plan-migracion-datos.md`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```markdown
-1. Crear esquema propio en nuevo microservicio (Flyway) y poblar histórico (backfill).
-2. Activar replicación CDC (monolito -> nuevo) y verificar paridad de 100% de filas.
-3. Redirigir lecturas GET al nuevo servicio vía Gateway y observar p99/errores.
-4. Redirigir escrituras POST/PUT al nuevo servicio (único dueño) y retirar tabla legada.
-```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```bash
-cat docs/plan-migracion-datos.md
-```
-
-Este orden garantiza que en ningún momento existen dos dueños de escritura simultáneos ni ventanas largas de mantenimiento.
-
-**Salida esperada:**
 ```text
-Plan de migración de datos sin split-brain documentado
+Fase 1: Monolito escribe -> Debezium CDC replica hacia catalogo-db (solo lectura).
+Fase 2: Shadow compare valida 0 diferencias entre ambos orígenes.
+Fase 3: Ventana breve de corte -> catalogo-service pasa a ser el único dueño de escritura.
 ```
 
-**Trampa común:** Hacer doble escritura desde el código de aplicación sin reconciliación ni CDC: cualquier fallo parcial deja diferencias silenciosas entre ambas bases.
+```bash
+cat plan-corte-datos.txt
+```
 
-**Si algo falla:**
-- **Aparecen filas faltantes en la auditoría de paridad:** Ejecuta un script de reconciliación idempotente antes de mover las escrituras.
+```salida
+Shadow diff: 0 discrepancias en 50.000 productos -> corte seguro autorizado.
+```
 
-#### Ejercicio verificable 3
-¿Por qué durante una migración de datos entre un monolito y un microservicio siempre debe haber un único «dueño de escritura» a la vez?
+#### Comprueba que funciona
 
-**Respuesta esperada:** Para evitar conflictos de escritura concurrente y corrupción de datos (split-brain) entre ambas bases
+1. Comprueba que en cada fase del plan existe exactamente un único dueño de escritura.
+2. Verifica que antes del corte final se ejecuta una comparación de paridad (*shadow diff*) sobre conteos y sumas de control.
+3. **Si no ves eso:** detén el corte y corrige el desfase de CDC antes de mover escrituras al nuevo servicio.
 
-</details>
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-#### Detecta el error
-Un evento de dominio se publica en Kafka fuera de la transacción de base de datos sin patrón *Outbox*, quedando inconsistente si falla el broker.
-
+1. **Predice:** si en `gateway-strangler.yml` pones nombres de grupo distintos (`Weight=catalogo-a, 10` y `Weight=catalogo-b, 90`), ¿repartirá el 10 % / 90 % o entrará siempre a la primera ruta?
+2. **Comprueba:** con grupos distintos el balanceo ponderado deja de coordinarse y la primera ruta captura el tráfico; confirma que ambos comparten el mismo grupo `catalogo`.

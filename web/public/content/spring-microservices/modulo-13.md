@@ -1,257 +1,197 @@
 # Módulo 13: Gobernanza técnica: ADRs, C4, Spring Modulith y FinOps
 
+**Objetivo:** mantener coherente la arquitectura de `aurora-spring-ms` a largo plazo usando ADRs inmutables y diagramas C4 versionados en Git, Fitness Functions automatizadas con ArchUnit en CI y prácticas FinOps (Right-Sizing y Tail Sampling) para controlar el costo de cómputo y observabilidad.
+
 ## Aprende construyendo
 
-### Tema 1: Documentación viva: ADRs inmutables y diagramas C4 en Git · Intermedio · 45 min
+### Tema 1: Documentación viva: ADRs inmutables y diagramas C4 en Git · Experto · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir un ADR breve (Contexto, Decisión, Consecuencias) junto al código fuente
-- comunicar la arquitectura en niveles C4 (Contexto -> Contenedores -> Componentes) usando Mermaid
-- tratar los ADRs pasados como inmutables (una nueva decisión añade `ADR-002` que sustituye a `ADR-001`)
+En arquitecturas con varios equipos, los diagramas en herramientas externas se desactualizan en semanas y las decisiones arquitectónicas se pierden cuando cambia el personal. Un **ADR** (*Architecture Decision Record*) es un documento corto en Markdown guardado junto al código (`docs/adr/`) que registra **contexto, decisión y consecuencias**.
 
-**Problema real:** Las decisiones arquitectónicas viven en chats perdidos o wikis obsoletas; cada año el equipo vuelve a cometer errores ya descartados anteriormente.
+Regla fundamental: un ADR aceptado **nunca se sobrescribe**. Si la arquitectura cambia meses después, creas un nuevo ADR (`0002-...`) y marcas el anterior como `Superseded by 0002`, conservando el historial real del porqué. Junto con diagramas **C4** en texto (Mermaid/Structurizr) dentro de Git, la documentación evoluciona en los mismos Pull Requests que el código.
 
-**Modelo mental:** Un **ADR** en `docs/adr/` es el libro de bitácora del capitán: en 30 líneas de Markdown versionadas en Git explica *por qué* se tomó la decisión y qué trade-offs se aceptaron.
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia de gobernanza técnica: ADR inmutable en Git, pruebas ArchUnit en verde y Tail Sampling FinOps](./figures/ms13-gobernanza-archunit-finops.png)
+
+**Recorrido interactivo — por qué nunca sobrescribir ADRs aceptados:**
+
+```animacion
+ms13-adr-c4
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| ADRs inmutables en `docs/adr/` | Conserva el contexto histórico de cada decisión técnica | El equipo repite debates resueltos o revierte decisiones críticas sin saber por qué |
+| Fitness Functions con ArchUnit en CI | Verifica reglas de capas automáticamente en cada Pull Request | El código degrada hacia un «espagueti» porque nadie recuerda reglas en wikis |
+| Tail Sampling + Right-Sizing | Guarda 100 % de errores/lentos y ajusta CPU/RAM al p95 real | El costo de trazas (*Observability Tax*) y pods ociosos dispara la factura |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  C1["C1 Contexto (Clientes -> Tienda Aurora)"] --> C2["C2 Contenedores (gateway, catalogo, pedidos, pagos, Kafka)"]
-  C2 --> C3["C3 Componentes internos de pedidos-service"]
+  PR["Pull Request en Git"] --> ADR["docs/adr/0001-*.md (inmutable)"]
+  PR --> C4["Diagrama C4 en texto (Mermaid)"]
+  PR --> CI["CI: ArchUnit + Tests"]
 ```
 
-1. **Guardar en `docs/adr/0001-outbox-para-pedidos.md`:** Revisión por Pull Request igual que el código.
-2. **Incluir siempre «Consecuencias negativas aceptadas»:** Una decisión sin desventajas documentadas no fue analizada honestamente.
-3. **Dibujar C2 en Mermaid dentro del README:** Se actualiza en segundos y nunca queda encerrado en un archivo binario viejo.
-
-#### Conceptos clave
-- **ADR (Architecture Decision Record):** Registro corto e inmutable en Git que captura una decisión técnica relevante, su contexto y sus compromisos.
-- **Modelo C4:** Notación jerárquica de diagramas de arquitectura: Contexto, Contenedores, Componentes y Código.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p docs/adr
-```
-
-**Paso 2 — Escribe `docs/adr/0001-database-per-service.md`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `docs/adr/0001-database-per-service.md`**
 
 ```markdown
-# ADR-0001: Base de datos exclusiva por microservicio
+# ADR-0001: Database per Service en aurora-spring-ms
 
 - **Estado:** Aceptado
-- **Contexto:** `catalogo-service`, `pedidos-service` y `pagos-service` necesitan desplegar cambios de esquema sin coordinarse entre equipos.
-- **Decisión:** Cada microservicio posee su propia base/esquema PostgreSQL con credenciales exclusivas y migraciones Flyway independientes.
-- **Consecuencias:** Se eliminan bloqueos de despliegue y acoplamiento SQL; a cambio, las consultas entre dominios requieren contratos HTTP, snapshots o consistencia eventual con Outbox.
+- **Contexto:** `catalogo-service`, `pedidos-service` y `pagos-service` necesitan desplegar y escalar sin bloqueos mutuos.
+- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben `JOIN` SQL cruzados.
+- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve mediante Transactional Outbox y Sagas.
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-cat docs/adr/0001-database-per-service.md
+ls -1 ~/labs/spring-microservices/aurora-spring-ms/docs/adr/
 ```
 
-En menos de 10 líneas cualquier ingeniero nuevo entiende la regla, el motivo y el costo aceptado.
-
-**Salida esperada:**
-```text
-ADR-0001 versionado en docs/adr/0001-database-per-service.md
+```salida
+0001-database-per-service.md
 ```
 
-> **Trampa común:** Editar un ADR aceptado meses atrás borrando la historia: crea siempre un ADR nuevo con estado «Sustituye a ADR-0001».
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Nadie actualiza los diagramas:** Mantén diagramas C1 y C2 en Mermaid dentro del mismo repositorio y exige actualizarlos en el PR que agrega un nuevo servicio.
+1. Crea `docs/adr/0001-database-per-service.md` dentro de tu repositorio y haz commit junto al diagrama C4. **Debes ver:** la decisión y su contexto versionados en Git.
+2. Verifica que ante un cambio futuro de base de datos crearías `0002-...` sin borrar `0001`.
+3. **Si no ves eso:** revisa que la carpeta `docs/adr/` no esté ignorada en `.gitignore`.
 
-#### Ejercicio verificable 1
-¿Por qué un ADR aceptado anteriormente no debe sobrescribirse cuando cambia la arquitectura?
+---
 
-**Respuesta esperada:** Para conservar el historial de decisiones y motivos creando un nuevo ADR que marque al anterior como sustituido
+### Tema 2: Fitness Functions automatizadas en CI con ArchUnit · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 2: Fitness Functions automatizadas en CI con ArchUnit · Avanzado · 45 min
+Una **Fitness Function** es una prueba automatizada que protege una propiedad arquitectónica en cada ejecución de CI. Con **ArchUnit** (y `ApplicationModules.verify()` en Spring Modulith), puedes exigir en Java que el paquete `..domain..` nunca importe `org.springframework.web..` y que ningún controlador acceda directamente a repositorios JPA saltándose la capa de servicio.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Si un desarrollador introduce una dependencia prohibida, `./gradlew test` falla en segundos con el nombre exacto de la clase infractora antes de llegar a producción.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- convertir reglas arquitectónicas («los controladores no acceden a repositorios», «cero inyección por campo `@Autowired`») en pruebas JUnit automáticas
-- ejecutar reglas **ArchUnit** dentro de `./gradlew check` para impedir degradación progresiva
-- combinar ArchUnit con Spring Modulith en cada microservicio
+#### Ejemplos
 
-**Problema real:** Un desarrollador inyecta `PedidoRepository` directo en `PedidoController` saltándose las validaciones y transacciones del `@Service`, y pasa desapercibido en revisión.
+**Recorrido interactivo — del acoplamiento silencioso a reglas verificadas con ArchUnit:**
 
-**Modelo mental:** Una **Fitness Function** con ArchUnit es una alarma automática pegada a `./gradlew test`: verifica el bytecode compilado de tus clases y falla el build en el segundo en que alguien viola una frontera arquitectónica.
-
-#### Cómo funciona
+```animacion
+ms13-archunit
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Code["Bytecode compilado"] --> AU["ArchUnit JUnit Test"]
-  AU -->|"Controller -> Repository"| Fail["CI FAILED (regla violada)"]
-  AU -->|"Controller -> Service -> Repository"| Pass["CI PASSED"]
+  Web["..web.. (Controllers)"] --> App["..application.. (Services)"]
+  App --> Dom["..domain.. (Reglas puras)"]
+  Arch["ArchUnit en CI"] -.->|"Bloquea si domain importa web"| Dom
 ```
 
-1. **Añadir `testImplementation("com.tngtech.archunit:archunit-junit5:1.3.0")`:** Corre en menos de 1 segundo sobre `.class` compilados.
-2. **Prohibir `@Autowired` sobre campos:** `GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION` fuerza inyección por constructor en todo el equipo.
-3. **Verificar capas y ausencia de ciclos:** Garantiza arquitectura limpia sin depender de la memoria humana en cada Code Review.
-
-#### Conceptos clave
-- **Fitness Function:** Prueba automatizada que evalúa objetivamente una característica arquitectónica (acoplamiento, capas, latencia, tamaño de imagen).
-- **ArchUnit:** Librería Java que permite escribir aserciones JUnit sobre paquetes, dependencias, anotaciones y capas analizando bytecode.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/test/java/com/aurora/pedidos
-```
-
-**Paso 2 — Escribe `pedidos-service/src/test/java/com/aurora/pedidos/ArquitecturaArchUnitTest.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `pedidos-service/src/test/java/com/aurora/pedidos/ArchitectureFitnessTest.java`**
 
 ```java
 package com.aurora.pedidos;
 
-import com.tngtech.archunit.core.importer.ImportOption;
-import com.tngtech.archunit.junit.*;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import com.tngtech.archunit.library.GeneralCodingRules;
 
-@AnalyzeClasses(packages = "com.aurora.pedidos", importOptions = ImportOption.DoNotIncludeTests.class)
-class ArquitecturaArchUnitTest {
-    @ArchTest
-    static final ArchRule sinInyeccionPorCampo = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+@AnalyzeClasses(packages = "com.aurora.pedidos")
+class ArchitectureFitnessTest {
 
     @ArchTest
-    static final ArchRule sinUsoDeSystemOut = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+    static final ArchRule dominioSinDependenciasWeb =
+        noClasses().that().resideInAPackage("..domain..")
+            .should().dependOnClassesThat()
+            .resideInAnyPackage("..web..", "org.springframework.web..");
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-./gradlew test --tests com.aurora.pedidos.ArquitecturaArchUnitTest
+./gradlew :pedidos-service:test --tests "*ArchitectureFitnessTest*"
 ```
 
-Si alguien deja un `System.out.println` olvidado o un `@Autowired` en campo privado, `./gradlew test` falla señalando exactamente la clase y línea infractora.
-
-**Salida esperada:**
-```text
-ArquitecturaArchUnitTest PASSED
+```salida
+ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED
+BUILD SUCCESSFUL
 ```
 
-> **Trampa común:** Añadir 50 reglas rígidas de golpe sobre un proyecto legado sin adoptarlas gradualmente (usa `FreezingArchRule` para congelar violaciones antiguas e impedir nuevas).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **ArchUnit analiza clases de test y falla en `System.out`:** Incluye `importOptions = ImportOption.DoNotIncludeTests.class` como en el ejemplo.
+1. Ejecuta `./gradlew :pedidos-service:test --tests "*ArchitectureFitnessTest*"`. **Debes ver:** la regla `dominioSinDependenciasWeb` en verde (`PASSED`).
+2. Confirma que la prueba corre dentro del job estándar de CI sin requerir Docker.
+3. **Si no ves eso:** revisa que el paquete declarado en `@AnalyzeClasses` coincida con tu paquete raíz real.
 
-#### Ejercicio verificable 2
-¿Qué ventaja tiene expresar reglas de arquitectura como pruebas ArchUnit en CI en vez de solo escribirlas en un manual?
+---
 
-**Respuesta esperada:** Se verifican automáticamente en cada build impidiendo que la arquitectura se degrade silenciosamente
+### Tema 3: FinOps para microservicios: Right-Sizing y Observability Tax · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: FinOps para microservicios: Right-Sizing y Observability Tax · Intermedio · 40 min
+Dividir un sistema en microservicios multiplica el gasto en infraestructura si no aplicas **FinOps**. Los dos fugas más comunes son el sobre-aprovisionamiento de pods (pedir `4 vCPU` cuando el percentil p95 real usa `250m`) y el **Observability Tax**: guardar el 100 % de trazas de tráfico sano (`sampling.probability: 1.0`) a miles de peticiones por segundo.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+La estrategia profesional es **Tail Sampling** en el OpenTelemetry Collector: retiene el **100 %** de peticiones con error (`5xx`) o latencia superior a `500 ms`, y solo un `5 %` del tráfico rápido y sano, recortando hasta un 85 % el costo de almacenamiento sin perder visibilidad ante incidentes.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- medir y reducir el desperdicio de cómputo (*over-provisioning*) ajustando `requests`/`limits` reales
-- evitar el «impuesto de observabilidad» (*Observability Tax*) causado por logs `DEBUG`, alta cardinalidad y 100 % tracing sin muestreo
-- etiquetar cada microservicio (`team`, `service`, `env`) para atribuir costes por dominio
+#### Ejemplos
 
-**Problema real:** La factura mensual de Datadog/CloudWatch supera a la factura de los propios servidores porque todos los microservicios emiten logs verbosos y etiquetas de alta cardinalidad.
+**Recorrido interactivo — reducir 85 % el costo de trazas sin perder un solo error:**
 
-**Modelo mental:** **FinOps** es la contabilidad técnica del sistema: cada megabyte de RAM reservado, cada GB de logs y cada serie de métricas cuesta dinero real cada mes; dimensionar por evidencia paga mejoras de arquitectura.
-
-#### Cómo funciona
+```animacion
+ms13-finops
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cost["Coste mensual aurora-ms"] --> C1["Cómputo: right-sizing requests/limits + HPA"]
-  Cost --> C2["Red: evitar llamadas chatty cross-AZ"]
-  Cost --> C3["Observabilidad: tail sampling + 0 alta cardinalidad"]
+  Traf["100 % trazas en OTel Collector"] --> Tail{"Tail Sampling"}
+  Tail -->|"Errores 5xx o > 500ms"| Keep["Guardar 100 %"]
+  Tail -->|"Tráfico sano rápido"| Sample["Guardar 5 % (-85 % costo)"]
 ```
 
-1. **Revisar uso p95 real de CPU/RAM:** Si un pod reserva `2 GiB` y usa `320 MiB` en pico, ajusta a `512–640 MiB`.
-2. **Aplicar *tail sampling* en trazas:** Guarda el 100 % de las trazas con error o lentas (>500 ms) y solo 5–10 % de las trazas rápidas exitosas.
-3. **Etiquetar costes por servicio:** Labels Kubernetes `app.kubernetes.io/part-of: aurora-ms` y `owner: equipo-pedidos`.
+**Archivo — política de Tail Sampling (`otel-tail-sampling.yaml`)**
 
-#### Conceptos clave
-- **FinOps:** Práctica cultural y técnica de medir, atribuir y optimizar el coste cloud por unidad de negocio (ej. coste por cada 1,000 pedidos).
-- **Observability Tax:** Crecimiento desproporcionado de la factura de logs, métricas y trazas cuando se ingesta ruido sin control de cardinalidad ni muestreo.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+```yaml
+processors:
+  tail_sampling:
+    decision_wait: 10s
+    policies:
+      - name: errores-siempre
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      - name: lentos-siempre
+        type: latency
+        latency:
+          threshold_ms: 500
+      - name: trafico-sano-5pct
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 5
+```
 
 ```bash
-mkdir -p docs
+grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
 ```
 
-**Paso 2 — Escribe `docs/finops-checklist.md`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```markdown
-# Checklist FinOps - aurora-ms
-1. CPU/RAM requests ajustados al p95 real (+25% margen).
-2. Muestreo de trazas: 100% errores/lentas + <=10% exitosas rápidas.
-3. Cero tags de alta cardinalidad (pedidoId, userId) en métricas Prometheus.
-4. Retención acotada en logs (14–30 días) y purga de outbox_events publicados.
+```salida
+          status_codes: [ERROR]
+          threshold_ms: 500
+          sampling_percentage: 5
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+#### Comprueba que funciona
 
-```bash
-cat docs/finops-checklist.md
-```
+1. Verifica que tu política de muestreo en producción conserva el 100 % de errores y latencias > 500 ms mientras muestrea el tráfico sano.
+2. Compara tus `requests` de CPU/RAM con el uso p95 real en Prometheus para aplicar *Right-Sizing*.
+3. **Si no ves eso:** revisa que el OpenTelemetry Collector recibe todos los spans de una misma traza en la misma instancia para poder aplicar *Tail Sampling*.
 
-Revisar estos 4 puntos cada trimestre suele reducir entre un 30 % y 60 % la factura de infraestructura y telemetría sin sacrificar fiabilidad.
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Salida esperada:**
-```text
-Checklist FinOps versionado para aurora-ms
-```
-
-**Trampa común:** Recortar `limits.memory` por debajo del Heap + Metaspace real solo para ahorrar unos dólares: provoca `OOMKilled` en horas pico.
-
-**Si algo falla:**
-- **Factura de transferencia de red alta en AWS/GCP:** Mantén servicios con tráfico intenso en la misma región y activa *topology-aware routing* en Kubernetes cuando aplique.
-
-#### Ejercicio verificable 3
-¿Qué estrategia de muestreo de trazas conserva el 100 % de las peticiones lentas o con error mientras reduce drásticamente el coste de observabilidad?
-
-**Respuesta esperada:** Tail sampling
-
-</details>
-
-#### Detecta el error
-Dos microservicios comparten las mismas tablas en una sola base de datos acoplando despliegues y esquemas.
-
+1. **Predice:** si agregas temporalmente un `import org.springframework.web.bind.annotation.RestController;` dentro de una clase en `..domain..` y corres `./gradlew :pedidos-service:test`, ¿compilará Java o fallará la prueba de ArchUnit?
+2. **Comprueba:** Java compila sin quejarse, pero `ArchitectureFitnessTest` falla en rojo señalando exactamente la clase infractora; elimina el import para volver a verde.
