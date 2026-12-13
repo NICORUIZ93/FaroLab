@@ -7,6 +7,15 @@ spring:
         jwt:
           issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
           jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+
+server:
+  port: 8082
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
   ssl:
     bundle:
       pem:
@@ -19,7 +28,6 @@ spring:
             certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
 
 server:
-  port: 8082
   ssl:
     bundle: conductores-mtls
     client-auth: need

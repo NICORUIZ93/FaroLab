@@ -167,15 +167,6 @@ spring:
         jwt:
           issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
           jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
-  ssl:
-    bundle:
-      pem:
-        pedidos-mtls:
-          keystore:
-            certificate: ${PEDIDOS_MTLS_CERTIFICATE:file:../certs/pedidos.crt}
-            private-key: ${PEDIDOS_MTLS_PRIVATE_KEY:file:../certs/pedidos.key}
-          truststore:
-            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
 
 server:
   port: 8081
@@ -194,6 +185,21 @@ farologistica:
     max-evidence-bytes: ${FAROLOGISTICA_MAX_EVIDENCE_BYTES:10485760}
   worker:
     poll-delay: ${FAROLOGISTICA_WORKER_POLL_DELAY:5000}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+  ssl:
+    bundle:
+      pem:
+        pedidos-mtls:
+          keystore:
+            certificate: ${PEDIDOS_MTLS_CERTIFICATE:file:../certs/pedidos.crt}
+            private-key: ${PEDIDOS_MTLS_PRIVATE_KEY:file:../certs/pedidos.key}
+          truststore:
+            certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
 ```
 
 ```java
@@ -804,6 +810,15 @@ spring:
         jwt:
           issuer-uri: ${REPARTO_JWT_ISSUER_URI:http://localhost:8180/realms/reparto}
           jwk-set-uri: ${REPARTO_JWK_SET_URI:http://localhost:8180/realms/reparto/protocol/openid-connect/certs}
+
+server:
+  port: 8082
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
   ssl:
     bundle:
       pem:
@@ -816,7 +831,6 @@ spring:
             certificate: ${REPARTO_MTLS_CA_CERTIFICATE:file:../certs/ca.crt}
 
 server:
-  port: 8082
   ssl:
     bundle: conductores-mtls
     client-auth: need
@@ -861,10 +875,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.restclient.autoconfigure.RestClientSsl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.client.RestClient;
 import co.reparto.pedidos.seguridad.TokenRelayInterceptor;
 
 @Configuration(proxyBeanMethods = false)
+@Profile("!test")
 public class ConductoresHttpConfig {
 
     @Bean
