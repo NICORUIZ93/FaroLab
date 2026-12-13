@@ -94,7 +94,7 @@
      "courseSources": []
     },
     {
-     "title": "Modelos inmutables sin boilerplate con record",
+     "title": "Modelos inmutables sin boilerplate con `record`",
      "status": "actual",
      "current": {
       "module": "1",
@@ -116,7 +116,7 @@
      "courseSources": []
     },
     {
-     "title": "Jerarquías cerradas con sealed interface y record",
+     "title": "Jerarquías cerradas con `sealed interface` y `record`",
      "status": "actual",
      "current": {
       "module": "1",
@@ -127,7 +127,7 @@
      "courseSources": []
     },
     {
-     "title": "Pattern matching con guardas (when) y desestructuración de records",
+     "title": "Pattern matching con guardas (`when`) y desestructuración de records",
      "status": "actual",
      "current": {
       "module": "1",
@@ -160,7 +160,7 @@
      "courseSources": []
     },
     {
-     "title": "Clases anidadas estáticas frente a internas (fuga de this$0)",
+     "title": "Clases anidadas estáticas frente a internas (fuga de `this$0`)",
      "status": "actual",
      "current": {
       "module": "1",

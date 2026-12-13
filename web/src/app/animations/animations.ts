@@ -75,7 +75,7 @@ import { SB16_AUTHORIZATION_SERVER, SB16_DONDE_ESTAMOS, SB16_ERROR_ISSUER, SB16_
 import { SB17_CDS, SB17_DOCKER_CAPAS, SB17_DONDE_ESTAMOS, SB17_ERROR_INTERNA, SB17_EVENTOS, SB17_MODULOS, SB17_VERIFY } from './codigo-vivo/spring-boot-17';
 import { SB18_DOCKER, SB18_DONDE_ESTAMOS, SB18_ENTREGAR, SB18_ERROR_DOCKER, SB18_EVENTO, SB18_FLUJO_CURL, SB18_PUNTA_A_PUNTA } from './codigo-vivo/spring-boot-18';
 import { SB18_ELEGIR_RT, SB18_RT_DONDE_ESTAMOS, SB18_RT_ERROR_FUGAS, SB18_RT_TELEMETRIA, SB18_SSE, SB18_WEBSOCKETS } from './codigo-vivo/spring-boot-19-realtime';
-import { SB19_GRPC, SB19_OLLAMA, SB19_SOAP } from './codigo-vivo/spring-boot-20-protocolos';
+import { SB19_GRPC, SB19_OLLAMA, SB19_OLLAMA_FALLBACK, SB19_PROT_DONDE, SB19_PROT_ERRORES, SB19_SOAP } from './codigo-vivo/spring-boot-20-protocolos';
 import { SB09_CACHEABLE, SB09_DONDE_ESTAMOS, SB09_REDIS, SB09_RESTCLIENT, SB09_RETRYABLE, SB09_TIMEOUTS, SB09_TIMEOUT_DEFECTO } from './codigo-vivo/spring-boot-09';
 import { SB10_ASYNC, SB10_ASYNC_MISMO_BEAN, SB10_COMPLETABLE_FUTURE, SB10_DONDE_ESTAMOS, SB10_MDC, SB10_VIRTUALES } from './codigo-vivo/spring-boot-10';
 import { SB11_COLAS, SB11_DLQ, SB11_DONDE_ESTAMOS, SB11_JSON, SB11_RABBIT_LISTENER, SB11_RABBIT_TEMPLATE, SB11_REINTENTO_SIN_FIN } from './codigo-vivo/spring-boot-11';
@@ -90,7 +90,7 @@ import { MS04_CONFIG_SERVER, MS04_DONDE_ESTAMOS, MS04_EUREKA, MS04_LOADBALANCED,
 import { MS05_BFF, MS05_DONDE_ESTAMOS, MS05_FILTROS, MS05_GATEWAY, MS05_RATE_LIMITING, MS05_RUTAS, MS05_RUTA_NO_COINCIDE } from './codigo-vivo/microservicios-05';
 import { MS06_BULKHEAD, MS06_CIRCUIT_BREAKER, MS06_DONDE_ESTAMOS, MS06_ERROR_REINTENTOS, MS06_FALLBACK, MS06_RETRY, MS06_TIMELIMITER } from './codigo-vivo/microservicios-06';
 import { MS07_BOLA, MS07_DONDE_ESTAMOS, MS07_ERROR_CABECERA_LLAVE, MS07_MTLS, MS07_TOKEN_RELAY, MS07_ZERO_TRUST } from './codigo-vivo/microservicios-07';
-import { MS08_LOGS_SLO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
+import { MS08_DONDE_ESTAMOS, MS08_ERROR_CARDINALIDAD, MS08_LOGS_SLO, MS08_METRICAS_NEGOCIO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
 import { MS10_DEBEZIUM_WAL, MS10_IDEMPOTENCIA, MS10_OUTBOX } from './codigo-vivo/microservicios-10';
 import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_SAGAS } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
@@ -99,6 +99,7 @@ import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
+import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTABILIDAD, J01_PATTERN_MATCHING, J01_RECORD, J01_SEALED } from './codigo-vivo/java-01';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -618,9 +619,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb18-sse': { title: ANIMATION_TITLES['sb18-sse'], component: CodigoVivoComponent, inputs: { config: SB18_SSE } },
   'sb18-elegir-rt': { title: ANIMATION_TITLES['sb18-elegir-rt'], component: CodigoVivoComponent, inputs: { config: SB18_ELEGIR_RT } },
   'sb18-rt-error-fugas': { title: ANIMATION_TITLES['sb18-rt-error-fugas'], component: CodigoVivoComponent, inputs: { config: SB18_RT_ERROR_FUGAS } },
+  'sb19-prot-donde': { title: ANIMATION_TITLES['sb19-prot-donde'], component: CodigoVivoComponent, inputs: { config: SB19_PROT_DONDE } },
   'sb19-grpc': { title: ANIMATION_TITLES['sb19-grpc'], component: CodigoVivoComponent, inputs: { config: SB19_GRPC } },
   'sb19-soap': { title: ANIMATION_TITLES['sb19-soap'], component: CodigoVivoComponent, inputs: { config: SB19_SOAP } },
   'sb19-ollama': { title: ANIMATION_TITLES['sb19-ollama'], component: CodigoVivoComponent, inputs: { config: SB19_OLLAMA } },
+  'sb19-ollama-fallback': { title: ANIMATION_TITLES['sb19-ollama-fallback'], component: CodigoVivoComponent, inputs: { config: SB19_OLLAMA_FALLBACK } },
+  'sb19-prot-errores': { title: ANIMATION_TITLES['sb19-prot-errores'], component: CodigoVivoComponent, inputs: { config: SB19_PROT_ERRORES } },
   'sb09-donde-estamos': { title: ANIMATION_TITLES['sb09-donde-estamos'], component: CodigoVivoComponent, inputs: { config: SB09_DONDE_ESTAMOS } },
   'sb09-restclient': { title: ANIMATION_TITLES['sb09-restclient'], component: CodigoVivoComponent, inputs: { config: SB09_RESTCLIENT } },
   'sb09-timeouts': { title: ANIMATION_TITLES['sb09-timeouts'], component: CodigoVivoComponent, inputs: { config: SB09_TIMEOUTS } },
@@ -713,9 +717,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms07-token-relay': { title: ANIMATION_TITLES['ms07-token-relay'], component: CodigoVivoComponent, inputs: { config: MS07_TOKEN_RELAY } },
   'ms07-mtls': { title: ANIMATION_TITLES['ms07-mtls'], component: CodigoVivoComponent, inputs: { config: MS07_MTLS } },
   'ms07-error-cabecera-llave': { title: ANIMATION_TITLES['ms07-error-cabecera-llave'], component: CodigoVivoComponent, inputs: { config: MS07_ERROR_CABECERA_LLAVE } },
+  'ms08-donde-estamos': { title: ANIMATION_TITLES['ms08-donde-estamos'], component: CodigoVivoComponent, inputs: { config: MS08_DONDE_ESTAMOS } },
   'ms08-tracing': { title: ANIMATION_TITLES['ms08-tracing'], component: CodigoVivoComponent, inputs: { config: MS08_TRACING } },
   'ms08-red-metrics': { title: ANIMATION_TITLES['ms08-red-metrics'], component: CodigoVivoComponent, inputs: { config: MS08_RED_METRICS } },
+  'ms08-metricas-negocio': { title: ANIMATION_TITLES['ms08-metricas-negocio'], component: CodigoVivoComponent, inputs: { config: MS08_METRICAS_NEGOCIO } },
   'ms08-logs-slo': { title: ANIMATION_TITLES['ms08-logs-slo'], component: CodigoVivoComponent, inputs: { config: MS08_LOGS_SLO } },
+  'ms08-error-cardinalidad': { title: ANIMATION_TITLES['ms08-error-cardinalidad'], component: CodigoVivoComponent, inputs: { config: MS08_ERROR_CARDINALIDAD } },
   'ms10-outbox': { title: ANIMATION_TITLES['ms10-outbox'], component: CodigoVivoComponent, inputs: { config: MS10_OUTBOX } },
   'ms10-debezium-wal': { title: ANIMATION_TITLES['ms10-debezium-wal'], component: CodigoVivoComponent, inputs: { config: MS10_DEBEZIUM_WAL } },
   'ms10-idempotencia': { title: ANIMATION_TITLES['ms10-idempotencia'], component: CodigoVivoComponent, inputs: { config: MS10_IDEMPOTENCIA } },
@@ -751,4 +758,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j00-decisiones': { title: ANIMATION_TITLES['j00-decisiones'], component: CodigoVivoComponent, inputs: { config: J00_DECISIONES } },
   'j00-bucles-metodos': { title: ANIMATION_TITLES['j00-bucles-metodos'], component: CodigoVivoComponent, inputs: { config: J00_BUCLES_METODOS } },
   'j00-arreglos': { title: ANIMATION_TITLES['j00-arreglos'], component: CodigoVivoComponent, inputs: { config: J00_ARREGLOS } },
+  'j01-encapsulacion': { title: ANIMATION_TITLES['j01-encapsulacion'], component: CodigoVivoComponent, inputs: { config: J01_ENCAPSULACION } },
+  'j01-record': { title: ANIMATION_TITLES['j01-record'], component: CodigoVivoComponent, inputs: { config: J01_RECORD } },
+  'j01-composicion': { title: ANIMATION_TITLES['j01-composicion'], component: CodigoVivoComponent, inputs: { config: J01_COMPOSICION } },
+  'j01-sealed': { title: ANIMATION_TITLES['j01-sealed'], component: CodigoVivoComponent, inputs: { config: J01_SEALED } },
+  'j01-pattern-matching': { title: ANIMATION_TITLES['j01-pattern-matching'], component: CodigoVivoComponent, inputs: { config: J01_PATTERN_MATCHING } },
+  'j01-enum': { title: ANIMATION_TITLES['j01-enum'], component: CodigoVivoComponent, inputs: { config: J01_ENUM } },
+  'j01-inmutabilidad': { title: ANIMATION_TITLES['j01-inmutabilidad'], component: CodigoVivoComponent, inputs: { config: J01_INMUTABILIDAD } },
+  'j01-anidadas': { title: ANIMATION_TITLES['j01-anidadas'], component: CodigoVivoComponent, inputs: { config: J01_ANIDADAS } },
 };

@@ -1495,37 +1495,70 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
     {
      "title": "gRPC y Protocol Buffers sobre HTTP/2",
      "status": "actual",
      "current": {
       "module": "17",
-      "order": 1,
-      "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
-     "status": "actual",
-     "current": {
-      "module": "17",
       "order": 2,
-      "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
+      "fragment": "tema-2-grpc-y-protocol-buffers-sobre-http-2"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
+     "title": "Web Services SOAP y WSDL con Spring-WS (y legado EJB)",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 3,
-      "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+      "fragment": "tema-3-web-services-soap-y-wsdl-con-spring-ws-y-legado-ejb"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integración con modelos LLM locales (Ollama) mediante `RestClient`",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Fallback determinista y pruebas sin levantar Ollama",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 5,
+      "fragment": "tema-5-fallback-determinista-y-pruebas-sin-levantar-ollama"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: reutilizar tags en `.proto` o llamar a un LLM sin timeout",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-o-llamar-a-un-llm-sin-timeout"
      },
      "sources": [],
      "courseSources": []

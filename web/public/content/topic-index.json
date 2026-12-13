@@ -4806,7 +4806,7 @@
         "fragment": "tema-1-clases-objetos-constructores-y-encapsulacion-real"
       },
       {
-        "title": "Modelos inmutables sin boilerplate con record",
+        "title": "Modelos inmutables sin boilerplate con `record`",
         "fragment": "tema-2-modelos-inmutables-sin-boilerplate-con-record"
       },
       {
@@ -4814,11 +4814,11 @@
         "fragment": "tema-3-interfaces-polimorfismo-y-composicion-sobre-herencia"
       },
       {
-        "title": "Jerarquías cerradas con sealed interface y record",
+        "title": "Jerarquías cerradas con `sealed interface` y `record`",
         "fragment": "tema-4-jerarquias-cerradas-con-sealed-interface-y-record"
       },
       {
-        "title": "Pattern matching con guardas (when) y desestructuración de records",
+        "title": "Pattern matching con guardas (`when`) y desestructuración de records",
         "fragment": "tema-5-pattern-matching-con-guardas-when-y-desestructuracion-de-records"
       },
       {
@@ -4830,7 +4830,7 @@
         "fragment": "tema-7-inmutabilidad-real-en-records-que-contienen-colecciones"
       },
       {
-        "title": "Clases anidadas estáticas frente a internas (fuga de this$0)",
+        "title": "Clases anidadas estáticas frente a internas (fuga de `this$0`)",
         "fragment": "tema-8-clases-anidadas-estaticas-frente-a-internas-fuga-de-this-0"
       }
     ],
@@ -6242,16 +6242,28 @@
     ],
     "17": [
       {
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
+      },
+      {
         "title": "gRPC y Protocol Buffers sobre HTTP/2",
-        "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
+        "fragment": "tema-2-grpc-y-protocol-buffers-sobre-http-2"
       },
       {
-        "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
-        "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
+        "title": "Web Services SOAP y WSDL con Spring-WS (y legado EJB)",
+        "fragment": "tema-3-web-services-soap-y-wsdl-con-spring-ws-y-legado-ejb"
       },
       {
-        "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
-        "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+        "title": "Integración con modelos LLM locales (Ollama) mediante `RestClient`",
+        "fragment": "tema-4-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+      },
+      {
+        "title": "Fallback determinista y pruebas sin levantar Ollama",
+        "fragment": "tema-5-fallback-determinista-y-pruebas-sin-levantar-ollama"
+      },
+      {
+        "title": "El error más común: reutilizar tags en `.proto` o llamar a un LLM sin timeout",
+        "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-o-llamar-a-un-llm-sin-timeout"
       }
     ],
     "18": [
@@ -6568,16 +6580,28 @@
     ],
     "8": [
       {
-        "title": "Trazas distribuidas con Micrometer Tracing y OpenTelemetry (traceparent W3C)",
-        "fragment": "tema-1-trazas-distribuidas-con-micrometer-tracing-y-opentelemetry-traceparent-w3c"
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Métricas RED con Micrometer y Prometheus (/actuator/prometheus)",
-        "fragment": "tema-2-metricas-red-con-micrometer-y-prometheus-actuator-prometheus"
+        "title": "Trazas distribuidas con Micrometer Tracing y `traceparent` W3C",
+        "fragment": "tema-2-trazas-distribuidas-con-micrometer-tracing-y-traceparent-w3c"
       },
       {
-        "title": "Logs JSON estructurados y alertas basadas en SLO sin fatiga",
-        "fragment": "tema-3-logs-json-estructurados-y-alertas-basadas-en-slo-sin-fatiga"
+        "title": "Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`)",
+        "fragment": "tema-3-metricas-red-con-micrometer-y-prometheus-actuator-prometheus"
+      },
+      {
+        "title": "Métricas de negocio con `MeterRegistry` y cardinalidad acotada",
+        "fragment": "tema-4-metricas-de-negocio-con-meterregistry-y-cardinalidad-acotada"
+      },
+      {
+        "title": "Logs JSON estructurados (ECS) y alertas basadas en SLO",
+        "fragment": "tema-5-logs-json-estructurados-ecs-y-alertas-basadas-en-slo"
+      },
+      {
+        "title": "El error más común: `RestClient.create()` y tags sin límite en métricas",
+        "fragment": "tema-6-el-error-mas-comun-restclient-create-y-tags-sin-limite-en-metricas"
       }
     ],
     "9": [

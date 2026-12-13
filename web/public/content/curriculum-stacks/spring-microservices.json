@@ -631,37 +631,70 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Trazas distribuidas con Micrometer Tracing y OpenTelemetry (traceparent W3C)",
+     "title": "Dónde estamos",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-trazas-distribuidas-con-micrometer-tracing-y-opentelemetry-traceparent-w3c"
+      "fragment": "tema-1-donde-estamos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Métricas RED con Micrometer y Prometheus (/actuator/prometheus)",
+     "title": "Trazas distribuidas con Micrometer Tracing y `traceparent` W3C",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-metricas-red-con-micrometer-y-prometheus-actuator-prometheus"
+      "fragment": "tema-2-trazas-distribuidas-con-micrometer-tracing-y-traceparent-w3c"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Logs JSON estructurados y alertas basadas en SLO sin fatiga",
+     "title": "Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`)",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-logs-json-estructurados-y-alertas-basadas-en-slo-sin-fatiga"
+      "fragment": "tema-3-metricas-red-con-micrometer-y-prometheus-actuator-prometheus"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Métricas de negocio con `MeterRegistry` y cardinalidad acotada",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-metricas-de-negocio-con-meterregistry-y-cardinalidad-acotada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Logs JSON estructurados (ECS) y alertas basadas en SLO",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 5,
+      "fragment": "tema-5-logs-json-estructurados-ecs-y-alertas-basadas-en-slo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: `RestClient.create()` y tags sin límite en métricas",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 6,
+      "fragment": "tema-6-el-error-mas-comun-restclient-create-y-tags-sin-limite-en-metricas"
      },
      "sources": [],
      "courseSources": []
