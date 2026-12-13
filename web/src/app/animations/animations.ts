@@ -106,6 +106,10 @@ import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NI
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
 import { J06_JUNIT_AAA, J06_JUNIT_ASERCIONES, J06_JUNIT_CICLO_VIDA, J06_JUNIT_NESTED, J06_JUNIT_PARAMETRIZADO } from './codigo-vivo/java-06';
 import { J07_MOCKITO_LIMITES, J07_MOCKITO_SETUP, J07_MOCKITO_STUBBING, J07_MOCKITO_VERIFY } from './codigo-vivo/java-07';
+import { J08_JDBC_CONEXION, J08_JDBC_DAO, J08_JDBC_H2_VIVO, J08_JDBC_SQLI, J08_JDBC_TX } from './codigo-vivo/java-08';
+import { J09_JPA_CICLO_VIDA, J09_JPA_ENTITY, J09_JPA_JPQL_DTO, J09_JPA_LAZY, J09_JPA_N_MAS_1 } from './codigo-vivo/java-09';
+import { J10_ATOMIC_LOCK, J10_COMPLETABLE_FUTURE, J10_EXECUTOR_SHUTDOWN, J10_VIRTUAL_THREADS, J10_VOLATILE_VISIBILIDAD } from './codigo-vivo/java-10';
+import { J11_HTTPCLIENT_JSON, J11_HTTPCLIENT_PARALELO, J11_HTTPCLIENT_TIMEOUTS, J11_HTTPSERVER_VIVO } from './codigo-vivo/java-11';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -815,4 +819,23 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j07-mockito-stubbing': { title: ANIMATION_TITLES['j07-mockito-stubbing'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_STUBBING } },
   'j07-mockito-verify': { title: ANIMATION_TITLES['j07-mockito-verify'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_VERIFY } },
   'j07-mockito-limites': { title: ANIMATION_TITLES['j07-mockito-limites'], component: CodigoVivoComponent, inputs: { config: J07_MOCKITO_LIMITES } },
+  'j08-jdbc-conexion': { title: ANIMATION_TITLES['j08-jdbc-conexion'], component: CodigoVivoComponent, inputs: { config: J08_JDBC_CONEXION } },
+  'j08-jdbc-sqli': { title: ANIMATION_TITLES['j08-jdbc-sqli'], component: CodigoVivoComponent, inputs: { config: J08_JDBC_SQLI } },
+  'j08-jdbc-dao': { title: ANIMATION_TITLES['j08-jdbc-dao'], component: CodigoVivoComponent, inputs: { config: J08_JDBC_DAO } },
+  'j08-jdbc-tx': { title: ANIMATION_TITLES['j08-jdbc-tx'], component: CodigoVivoComponent, inputs: { config: J08_JDBC_TX } },
+  'j08-jdbc-h2-vivo': { title: ANIMATION_TITLES['j08-jdbc-h2-vivo'], component: CodigoVivoComponent, inputs: { config: J08_JDBC_H2_VIVO } },
+  'j09-jpa-entity': { title: ANIMATION_TITLES['j09-jpa-entity'], component: CodigoVivoComponent, inputs: { config: J09_JPA_ENTITY } },
+  'j09-jpa-ciclo-vida': { title: ANIMATION_TITLES['j09-jpa-ciclo-vida'], component: CodigoVivoComponent, inputs: { config: J09_JPA_CICLO_VIDA } },
+  'j09-jpa-lazy': { title: ANIMATION_TITLES['j09-jpa-lazy'], component: CodigoVivoComponent, inputs: { config: J09_JPA_LAZY } },
+  'j09-jpa-n-mas-1': { title: ANIMATION_TITLES['j09-jpa-n-mas-1'], component: CodigoVivoComponent, inputs: { config: J09_JPA_N_MAS_1 } },
+  'j09-jpa-jpql-dto': { title: ANIMATION_TITLES['j09-jpa-jpql-dto'], component: CodigoVivoComponent, inputs: { config: J09_JPA_JPQL_DTO } },
+  'j10-executor-shutdown': { title: ANIMATION_TITLES['j10-executor-shutdown'], component: CodigoVivoComponent, inputs: { config: J10_EXECUTOR_SHUTDOWN } },
+  'j10-completable-future': { title: ANIMATION_TITLES['j10-completable-future'], component: CodigoVivoComponent, inputs: { config: J10_COMPLETABLE_FUTURE } },
+  'j10-virtual-threads': { title: ANIMATION_TITLES['j10-virtual-threads'], component: CodigoVivoComponent, inputs: { config: J10_VIRTUAL_THREADS } },
+  'j10-volatile-visibilidad': { title: ANIMATION_TITLES['j10-volatile-visibilidad'], component: CodigoVivoComponent, inputs: { config: J10_VOLATILE_VISIBILIDAD } },
+  'j10-atomic-lock': { title: ANIMATION_TITLES['j10-atomic-lock'], component: CodigoVivoComponent, inputs: { config: J10_ATOMIC_LOCK } },
+  'j11-httpclient-timeouts': { title: ANIMATION_TITLES['j11-httpclient-timeouts'], component: CodigoVivoComponent, inputs: { config: J11_HTTPCLIENT_TIMEOUTS } },
+  'j11-httpclient-json': { title: ANIMATION_TITLES['j11-httpclient-json'], component: CodigoVivoComponent, inputs: { config: J11_HTTPCLIENT_JSON } },
+  'j11-httpclient-paralelo': { title: ANIMATION_TITLES['j11-httpclient-paralelo'], component: CodigoVivoComponent, inputs: { config: J11_HTTPCLIENT_PARALELO } },
+  'j11-httpserver-vivo': { title: ANIMATION_TITLES['j11-httpserver-vivo'], component: CodigoVivoComponent, inputs: { config: J11_HTTPSERVER_VIVO } },
 };

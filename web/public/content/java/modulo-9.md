@@ -1,765 +1,532 @@
-# Módulo 9: Concurrencia y red: hilos, hilos virtuales y HttpClient
+# Módulo 9: Mapeo objeto-relacional con JPA e Hibernate
 
-Ejecutas trabajo en paralelo sin fugas ni carreras, usas hilos virtuales para E/S masiva y consumes APIs HTTP con timeouts. Cierra con el **Taller 7**: consultar varios servicios en paralelo y medir la diferencia.
+**Objetivo:** comprender cómo **Jakarta Persistence (JPA)** e **Hibernate 7** mapean tablas SQL a grafos de objetos en **Java 25** sobre H2 real, distinguiendo cuándo usar clases `@Entity` mutables frente a `record` DTO, dominando el ciclo de vida del `EntityManager`, la carga perezosa `LAZY` y la eliminación real del **problema N+1** con `JOIN FETCH`.
 
 ## Aprende construyendo
 
-### Tema 1: ExecutorService y cierre ordenado sin fugas de hilos · Intermedio · 50 min
+### Tema 1: Entidades @Entity, @Id y por qué JPA no usa record para entidades mutables · Integración · 65 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- reemplazar `new Thread(...)` manual por pools gestionados con `ExecutorService`
-- recibir resultados tipados mediante `Callable<T>` y `Future<T>`
-- cerrar siempre el ejecutor con `try-with-resources` (Java 19+) para evitar que la JVM quede colgada
+Escribir SQL a mano con JDBC da control absoluto, pero en aplicaciones empresariales con decenas de tablas mantener docenas de DAOs y `ResultSet` se vuelve repetitivo. **JPA** es la especificación estándar de Java (`jakarta.persistence.*`) e **Hibernate** es su motor más usado: traduce clases anotadas con `@Entity` a tablas SQL y viceversa.
 
-**Problema real:** Un servicio crea un `ExecutorService`, termina `main` sin llamar a `shutdown()`, y el proceso Java jamás se cierra porque los hilos del pool siguen esperando tareas indefinidamente.
+Una trampa frecuente al llegar con Java moderno es intentar anotar un `record` con `@Entity`. **JPA prohíbe `record` como `@Entity`**: Hibernate necesita instanciar la clase vía un **constructor sin argumentos** (`protected ProductoEntity() {}`), crear *proxies* dinámicos para carga perezosa (*lazy loading*, lo que exige clases no `final`) y mutar atributos tras leerlos de la base de datos. Reserva `record` exclusivamente para **DTOs de solo lectura** (como verás en el Tema 5).
 
-**Modelo mental:** Un `ExecutorService` es una flotilla fija de repartidores (`newFixedThreadPool(4)`): llegan 100 pedidos a la cola y los 4 repartidores los despachan en orden sin saturar la ciudad.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Tasks["3 tareas Callable"] --> Pool["ExecutorService (2 hilos)"]
-  Pool --> F1["Future<Integer> stock"]
-  Pool --> F2["Future<Long> envio"]
-  F1 & F2 --> Close["try-with-resources -> close()"]
+```animacion
+j09-jpa-entity
 ```
 
-1. **Crear pool acotado:** `Executors.newFixedThreadPool(2)` limita la concurrencia máxima.
-2. **Enviar trabajo con retorno:** `pool.submit(() -> ...)` devuelve un `Future<T>` que puedes consultar con `.get()`.
-3. **Garantizar cierre:** Desde Java 19 `ExecutorService` implementa `AutoCloseable`, así que `try (var pool = ...)` espera las tareas y apaga el pool automáticamente.
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  ClassEntity["Clase @Entity (mutable, constructor vacío, no final)"] -->|"Mapea tabla y relaciones"| Hib["Hibernate 7 + persistence.xml"]
+  Hib -->|"DDL + SQL en H2"| DB["Tablas categorias y productos_jpa"]
+  RecDto["record ResumenProductoDto (inmutable)"] -->|"Solo proyección SELECT new"| Read["Lectura rápida de catálogo"]
+```
 
-#### Conceptos clave
-- **`ExecutorService`:** Gestor de hilos que separa el envío de tareas de su ejecución física y administra su ciclo de vida.
-- **`Future<T>`:** Promesa del resultado futuro de una tarea enviada a un ejecutor.
+[Laboratorio visual interactivo: Cómo mapea JPA / Hibernate por dentro](/visuals/temas/java/modulo-16-jpa.html)
 
-</details>
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `@Entity` + `@Id` + `@GeneratedValue` | Identifica la clase como entidad persistente y declara su clave primaria | Hibernate ignora la clase o falla indicando `No identifier specified` |
+| `protected ProductoEntity() {}` | Permite a Hibernate crear la entidad por reflexión al leer filas SQL | Lanza `InstantiationException` al hidratar resultados desde la BD |
+| `META-INF/persistence.xml` | Declara el proveedor (`HibernatePersistenceProvider`), JDBC URL y clases | `Persistence.createEntityManagerFactory("aurora-pu")` no encuentra unidad |
+
+**Archivos — `persistence.xml` y `ProductoEntity.java`:**
+
+```xml
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+    <persistence-unit name="aurora-pu" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>com.aurora.jpa.CategoriaEntity</class>
+        <class>com.aurora.jpa.ProductoEntity</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:aurora_jpa;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+```
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoExecutor.java` en `~/labs/java/tienda-aurora` para consultar inventario y costo de envío en paralelo:
+<summary>Red de seguridad: comparar con el archivo completo — ProductoEntity.java</summary>
 
 ```java
-import java.util.concurrent.*;
+package com.aurora.jpa;
 
-public class DemoExecutor {
-    public static void main(String[] args) throws Exception {
-        try (ExecutorService pool = Executors.newFixedThreadPool(2)) {
-            Future<Integer> stock = pool.submit(() -> {
-                Thread.sleep(100);
-                return 18;
-            });
-            Future<Long> envio = pool.submit(() -> {
-                Thread.sleep(100);
-                return 500L;
-            });
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
-            System.out.println("Stock disponible: " + stock.get(2, TimeUnit.SECONDS));
-            System.out.println("Costo envío     : " + envio.get(2, TimeUnit.SECONDS) + " centavos");
-        }
+@Entity
+@Table(name = "productos_jpa")
+public class ProductoEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String sku;
+
+    @Column(nullable = false)
+    private String nombre;
+
+    @Column(nullable = false)
+    private long precioCentavos;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "categoria_id")
+    private CategoriaEntity categoria;
+
+    protected ProductoEntity() {
+    }
+
+    public ProductoEntity(String sku, String nombre, long precioCentavos) {
+        this.sku = sku;
+        this.nombre = nombre;
+        this.precioCentavos = precioCentavos;
+    }
+
+    void asignarCategoria(CategoriaEntity categoria) {
+        this.categoria = categoria;
+    }
+
+    public void actualizarPrecio(long nuevoPrecioCentavos) {
+        this.precioCentavos = nuevoPrecioCentavos;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getSku() {
+        return sku;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public long getPrecioCentavos() {
+        return precioCentavos;
+    }
+
+    public CategoriaEntity getCategoria() {
+        return categoria;
     }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
+</details>
 
 ```bash
-javac DemoExecutor.java && java DemoExecutor
+JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJpa
 ```
 
-Ambas tareas duermen `100 ms` en paralelo (tardan ~100 ms en total, no 200 ms). Pasar un timeout a `.get(2, TimeUnit.SECONDS)` evita bloqueos eternos si una tarea se cuelga.
-
-**Salida esperada:**
-```text
-Stock disponible: 18
-Costo envío     : 500 centavos
+```salida
+INFO: HHH000001: Hibernate ORM core version 7.4.15.Final
+INFO: HHH10001005: Database info: Database JDBC URL [jdbc:h2:mem:aurora_jpa;DB_CLOSE_DELAY=-1]
 ```
 
-> **Trampa común:** Llamar a `future.get()` sin timeout en llamadas de red: si el servicio remoto no responde, tu hilo queda congelado para siempre.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`ExecutorService` no compila en `try (...)`:** Requiere JDK 19+; en versiones anteriores llama a `pool.shutdown()` dentro de un `finally`.
+1. Añade `org.hibernate.orm:hibernate-core:7.4.15.Final` en `build.gradle.kts` y coloca `persistence.xml` en `src/main/resources/META-INF/`.
+2. Ejecuta `gradle runJpa` y verifica en consola que Hibernate 7 detecta `H2Dialect` y arranca `aurora-pu`.
+3. **Rompe y comprueba · 2 min:** cambia `ProductoEntity` a `public final class ProductoEntity` o elimina su constructor vacío `protected ProductoEntity()`, ejecuta `gradle runJpa` y observa cómo falla la creación del proxy o la instanciación antes de restaurarlo.
 
-#### Ejercicio verificable 1
-¿Por qué conviene usar `future.get(2, TimeUnit.SECONDS)` en vez de `future.get()` sin parámetros?
+---
 
-**Respuesta esperada:** Para acotar la espera máxima y evitar que el hilo quede bloqueado indefinidamente si la tarea no termina
+### Tema 2: Ciclo de vida del EntityManager: Transient, Managed, Detached y Removed · Integración · 65 min
 
-</details>
+#### Explicación
 
-### Tema 2: Coordinación asíncrona con CompletableFuture · Intermedio · 45 min
+Toda entidad JPA atraviesa cuatro estados frente a un `EntityManager` (contexto de persistencia / caché de primer nivel):
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+1. **Transient:** objeto recién creado con `new` que la base de datos aún no conoce.
+2. **Managed:** objeto registrado con `em.persist(...)` o recuperado con `em.find(...)` mientras el `EntityManager` sigue abierto. Cualquier cambio a sus atributos se sincroniza automáticamente en SQL al hacer `commit()` gracias al mecanismo llamado ***dirty checking***, sin necesidad de volver a llamar `merge()`.
+3. **Detached:** una vez cerrado el `EntityManager` (`em.close()`), el objeto sigue en RAM pero Hibernate deja de vigilarlo.
+4. **Removed:** marcado con `em.remove(...)` para ejecutar `DELETE` en el próximo `commit()`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- combinar dos operaciones asíncronas independientes con `thenCombine`
-- manejar fallos de forma declarativa con `exceptionally` y `orTimeout`
-- evitar bloquear hilos innecesariamente mientras compones resultados
+#### Ejemplos
 
-**Problema real:** Consultas precio y descuento en paralelo; si el servicio de descuentos tarda demasiado, toda la página del carrito falla en vez de continuar con descuento `0`.
-
-**Modelo mental:** `CompletableFuture` es un contrato con cláusulas: «trae el precio, trae el descuento; si el descuento falla usa 0; cuando tengas ambos, súmalos».
-
-#### Cómo funciona
+```animacion
+j09-jpa-ciclo-vida
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  P["precioAsync (14900)"] --> Comb["thenCombine"]
-  D["descuentoAsync (falla -> exceptionally 0)"] --> Comb
-  Comb --> Out["Total final sin caer la petición"]
+  Trans["Transient (new)"] -->|"em.persist()"| Man["Managed (dirty checking activo)"]
+  Man -->|"em.close() / clear()"| Det["Detached (fuera de sesión)"]
+  Det -->|"em.merge()"| Man
+  Man -->|"em.remove()"| Rem["Removed (DELETE en commit)"]
 ```
 
-1. **Lanzar operaciones en paralelo:** `CompletableFuture.supplyAsync(...)` ejecuta cada consulta en un ejecutor.
-2. **Proteger con timeout y respaldo:** `.orTimeout(1, TimeUnit.SECONDS).exceptionally(ex -> 0L)` degrada elegantemente en caso de fallo.
-3. **Combinar ambos resultados:** `precioF.thenCombine(descF, (p, d) -> p - d).join()` une ambos valores cuando están listos.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`CompletableFuture<T>`:** Futuro componible que soporta encadenamiento (`thenApply`, `thenCombine`), timeouts y recuperación de errores (`exceptionally`).
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `em.getTransaction().begin() / commit()` | Delimita la unidad de trabajo; Hibernate hace *flush* SQL al confirmar | `persist()` o cambios en memoria no se escriben en H2 sin transacción |
+| *Dirty checking* en estado `Managed` | Detecta automáticamente `cafe.actualizarPrecio(1550L)` y genera `UPDATE` | Llamarías `merge` innecesariamente sobre entidades ya gestionadas |
+| `try (EntityManager em = emf.createEntityManager())` | Cierra la sesión y limpia la caché de primer nivel por caso de uso | Mantener un único `EntityManager` largo causa consumo de RAM y datos obsoletos |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoCompletableFuture.java` para combinar precio y un servicio de descuentos que falla con respaldo seguro:
+**Fragmento de *dirty checking* verificado en `DemoJpaTienda.java`:**
 
 ```java
-import java.util.concurrent.*;
+try (EntityManager em = emf.createEntityManager()) {
+    em.getTransaction().begin();
+    CategoriaEntity bebidas = new CategoriaEntity("Bebidas");
+    ProductoEntity cafe = new ProductoEntity("CAF-001", "Café de Origen", 1490L);
+    bebidas.agregarProducto(cafe);
+    em.persist(bebidas);
 
-public class DemoCompletableFuture {
-    public static void main(String[] args) {
-        try (ExecutorService ioPool = Executors.newFixedThreadPool(2)) {
-            CompletableFuture<Long> precio = CompletableFuture.supplyAsync(() -> 14900L, ioPool);
-
-            CompletableFuture<Long> descuento = CompletableFuture.<Long>supplyAsync(() -> {
-                throw new IllegalStateException("Servicio de cupones caído");
-            }, ioPool).exceptionally(ex -> 0L);
-
-            long total = precio.thenCombine(descuento, (p, d) -> p - d).join();
-            System.out.println("Total con degradación segura: " + total + " centavos");
-        }
-    }
+    // Dirty checking automático sobre entidad Managed (sin llamar merge)
+    cafe.actualizarPrecio(1550L);
+    em.getTransaction().commit();
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
 ```bash
-javac DemoCompletableFuture.java && java DemoCompletableFuture
+gradle runJpa
 ```
 
-Cuando `descuento` lanza `IllegalStateException`, `.exceptionally(ex -> 0L)` absorbe el fallo devolviendo `0L` y `thenCombine` entrega el total sin tirar la compra.
-
-**Salida esperada:**
-```text
-Total con degradación segura: 14900 centavos
+```salida
+Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, categoria=Bebidas, precioCentavos=1550], ...], SQL=1
 ```
 
-> **Trampa común:** Usar `supplyAsync(fn)` sin pasar un ejecutor propio para llamadas lentas de red: satura el `ForkJoinPool.commonPool()` compartido por toda la JVM.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`CompletionException` al llamar `.join()`:** Significa que una etapa falló y no tenía `.exceptionally(...)` o `.handle(...)`.
+1. Observa cómo `CAF-001` se creó con `1490L` y en la consulta posterior aparece con `1550` gracias al *dirty checking* dentro de la transacción.
+2. Verifica que no hizo falta llamar a `em.merge(cafe)`.
+3. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` fuera del bloque `try (EntityManager em = ...)` (después de `commit()` y cierre), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Restáuralo dentro de la transacción.
 
-#### Ejercicio verificable 2
-¿Qué método de `CompletableFuture` te permite devolver un valor de respaldo si una etapa asíncrona lanza una excepción?
+---
 
-**Respuesta esperada:** exceptionally
+### Tema 3: Relaciones @ManyToOne y @OneToMany con FetchType.LAZY por defecto · Integración · 65 min
 
-</details>
+#### Explicación
 
-### Tema 3: Virtual Threads (Java 21+): alta concurrencia en E/S con código simple · Intermedio · 45 min
+En una tienda real, una categoría (`Bebidas`) agrupa varios productos (`@OneToMany`), y cada producto pertenece a una categoría (`@ManyToOne`). Una regla crítica de rendimiento en JPA: **`@OneToMany` viene por defecto en `FetchType.LAZY`** (perezoso: no carga la lista de productos hasta que alguien llama `cat.getProductos()`), mientras que **`@ManyToOne` viene por defecto en `FetchType.EAGER`** —por eso en código profesional fijamos explícitamente `@ManyToOne(fetch = FetchType.LAZY)` para nunca arrastrar grafos enormes automáticamente.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+También recuerda mantener sincronizados ambos lados de una relación bidireccional usando un método helper (`categoria.agregarProducto(p)`), porque JPA persiste la columna física `@JoinColumn(name = "categoria_id")` desde el lado propietario (`ProductoEntity`).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- lanzar miles de tareas concurrentes de E/S con `Executors.newVirtualThreadPerTaskExecutor()`
-- entender la diferencia entre hilos de plataforma (SO) e hilos virtuales montados por la JVM
-- saber cuándo Virtual Threads brillan (E/S bloqueante) y cuándo no aceleran (cálculo intensivo de CPU)
+#### Ejemplos
 
-**Problema real:** Un servidor recibe 5,000 peticiones HTTP que esperan a la base de datos; con 200 hilos de plataforma, 4,800 usuarios quedan haciendo cola aunque la CPU esté al 5 %.
-
-**Modelo mental:** Un hilo de plataforma es un mesero contratado por el restaurante; un **Virtual Thread** es una nota de pedido ligera: mientras la cocina (BD o red) prepara un plato, el mesero atiende a cientos de otras mesas sin quedarse quieto mirando la puerta.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  V["1,000 Virtual Threads (esperando red/BD)"] --> JVM["Planificador JVM"]
-  JVM --> Carrier["Pocos hilos Carrier del SO (ej. 8 núcleos)"]
+```animacion
+j09-jpa-lazy
 ```
 
-1. **Crear ejecutor virtual:** `Executors.newVirtualThreadPerTaskExecutor()` crea un hilo virtual nuevo por tarea sin necesidad de poolearlos.
-2. **Escribir código lineal bloqueante:** Cuando un hilo virtual llama a `sleep`, socket o JDBC, la JVM lo desmonta del hilo carrier y deja correr otro.
-3. **Evitar `synchronized` en I/O largo:** En Java 21, un bloqueo largo dentro de `synchronized` podía fijar (*pin*) el hilo carrier; usa `ReentrantLock` si bloqueas en I/O (Java 24 eliminó este pinning).
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Virtual Thread:** Hilo ligero gestionado por la JVM (Project Loom, Java 21+) ideal para cargas con mucha espera de red o base de datos.
-- **Carrier Thread:** Hilo real del sistema operativo sobre el cual la JVM monta temporalmente hilos virtuales activos.
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `@ManyToOne(fetch = FetchType.LAZY)` | Evita cargar automáticamente la categoría cada vez que lees un producto | Con `EAGER` por defecto, consultas simples disparan `JOIN` o queries extra sin control |
+| `mappedBy = "categoria"` en `@OneToMany` | Señala que `ProductoEntity.categoria` posee la clave foránea | Hibernate crearía una tabla intermedia innecesaria `categorias_productos_jpa` |
+| Helper `agregarProducto(...)` | Mantiene consistentes lista en memoria y clave foránea `producto.asignarCategoria(this)` | `categoria_id` quedaría `NULL` y fallaría `optional = false` |
 
-</details>
+**Archivo completo en `Red de seguridad` — `CategoriaEntity.java`:**
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `DemoVirtualThreads.java` para ejecutar 500 tareas concurrentes simulando espera de red en menos de medio segundo:
+<summary>Red de seguridad: comparar con el archivo completo — CategoriaEntity.java</summary>
 
 ```java
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
+package com.aurora.jpa;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
-public class DemoVirtualThreads {
-    public static void main(String[] args) {
-        AtomicInteger completadas = new AtomicInteger();
-        long inicio = System.currentTimeMillis();
-
-        try (ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 0; i < 500; i++) {
-                exec.submit(() -> {
-                    try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-                    completadas.incrementAndGet();
-                });
-            }
-        }
-
-        long ms = System.currentTimeMillis() - inicio;
-        System.out.println("Tareas completadas: " + completadas.get() + " en ~" + ms + " ms");
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac DemoVirtualThreads.java && java DemoVirtualThreads
-```
-
-500 tareas con `50 ms` de espera corren todas en paralelo usando `AtomicInteger` (seguro entre hilos) y terminan casi en los mismos `50–150 ms`.
-
-**Salida esperada:**
-```text
-Tareas completadas: 500 en ~90 ms
-```
-
-**Trampa común:** Agrupar Virtual Threads dentro de un pool fijo (`newFixedThreadPool`): los Virtual Threads NO se poolean; se crea uno por tarea y se limita acceso a recursos externos con `Semaphore`.
-
-**Si algo falla:**
-- **`cannot find symbol: newVirtualThreadPerTaskExecutor`:** Asegúrate de compilar y ejecutar con JDK 21 o superior (`java -version`).
-
-#### Ejercicio verificable 3
-¿Qué tipo de carga aprovecha realmente los Virtual Threads de Java 21: cómputo puro de CPU o alta concurrencia con espera de E/S (red/BD)?
-
-**Respuesta esperada:** Alta concurrencia con espera de E/S (red/BD)
-
-</details>
-
-#### Detecta el error
-Un método llama `optionalUsuario.get().getEmail()` sin verificar `isPresent()` ni usar `orElseThrow()`. ¿Qué excepción rompe la petición cuando no existe el registro?
-
-### Tema 4: Visibilidad entre hilos: volatile y relación happens-before · Avanzado · 50 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- explicar por qué un hilo puede no ver jamás un cambio hecho por otro hilo sobre un `boolean` normal
-- garantizar visibilidad inmediata usando `volatile`
-- distinguir visibilidad (`volatile`) de atomicidad compuesta (`contador++`)
-
-**Problema real:** Un worker en segundo plano comprueba `while (activo) { ... }`; el hilo principal pone `activo = false` para apagarlo, pero el worker se queda girando en bucle infinito.
-
-**Modelo mental:** `volatile` es un tablón público central: obliga a que toda escritura se publique inmediatamente en memoria principal y toda lectura mire el tablón real en lugar de una nota vieja en el bolsillo del hilo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  T1["Hilo A escribe: volatile detener = true"] -->|"happens-before"| Mem["Memoria principal visible"]
-  Mem --> T2["Hilo B lee: detener == true -> sale limpio"]
-```
-
-1. **Marcar banderas de estado con `volatile`:** `private static volatile boolean detener = false;` garantiza parada visible en milisegundos.
-2. **Recordar el límite de `volatile`:** `volatile int n; n++;` NO es atómico porque son tres pasos (leer, sumar, escribir); para contadores usa `AtomicInteger` o `LongAdder`.
-3. **Preferir objetos inmutables:** Los campos `final` correctamente construidos se publican de forma segura sin `volatile`.
-
-#### Conceptos clave
-- **Java Memory Model (JMM):** Especificación que define cuándo las escrituras de un hilo son visibles para otros hilos mediante reglas *happens-before*.
-- **`volatile`:** Modificador que garantiza visibilidad inmediata entre hilos y prohíbe reordenamientos peligrosos alrededor de esa variable.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `VisibilidadVolatile.java` en `~/labs/java/tienda-aurora` comprobando parada limpia entre hilos con `volatile`:
-
-```java
-public class VisibilidadVolatile {
-    private static volatile boolean detener = false;
-
-    public static void main(String[] args) throws InterruptedException {
-        Thread worker = new Thread(() -> {
-            long vueltas = 0;
-            while (!detener) {
-                vueltas++;
-            }
-            System.out.println("Worker detenido limpiamente tras vueltas=" + vueltas);
-        });
-        worker.start();
-        Thread.sleep(50);
-        detener = true;
-        worker.join(2000);
-        System.out.println("¿Worker terminó?: " + !worker.isAlive());
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac VisibilidadVolatile.java && java VisibilidadVolatile
-```
-
-Gracias a `volatile`, la escritura `detener = true` en `main` establece una relación *happens-before* con la lectura `!detener` en `worker`, terminando de inmediato.
-
-**Salida esperada:**
-```text
-Worker detenido limpiamente tras vueltas=...
-¿Worker terminó?: true
-```
-
-> **Trampa común:** Creer que marcar un contador `volatile long total` hace seguro `total++` desde 10 hilos: perderás incrementos por condición de carrera.
-
-**Si algo falla:**
-- **Un hilo no sale de `sleep` o bloqueo al cambiar `detener`:** Además de la bandera, invoca `worker.interrupt()` para despertar hilos dormidos.
-
-#### Ejercicio verificable 1
-¿Por qué `volatile int contador` NO evita pérdidas de datos cuando varios hilos ejecutan `contador++` simultáneamente?
-
-**Respuesta esperada:** Porque contador++ es una operación compuesta (leer-sumar-escribir) y volatile solo garantiza visibilidad, no atomicidad
-
-</details>
-
-### Tema 5: Concurrencia sin carreras: Atomic, ConcurrentHashMap y ReentrantLock · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- reemplazar sincronización gruesa por clases atómicas (`AtomicLong`) y `ConcurrentHashMap`
-- usar operaciones compuestas atómicas como `map.merge(...)` y `computeIfAbsent(...)`
-- evitar deadlocks bloqueando siempre recursos en un orden determinista
-
-**Problema real:** Dos hilos ejecutan `int actual = stock.get(sku); stock.put(sku, actual - 1);` al mismo tiempo sobre stock `1` y ambos venden el último producto dejando `-1`.
-
-**Modelo mental:** `ConcurrentHashMap.compute(sku, (k, v) -> ...)` bloquea únicamente la cubeta de ese SKU el microsegundo exacto de leer-validar-actualizar, sin frenar a otros clientes comprando otros productos.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  T1["Hilo 1: compute('CAF-001')"] --> Lock["Cubeta CAF-001 atómica"]
-  T2["Hilo 2: compute('CAF-001')"] --> Lock
-  Lock --> Res["Stock exacto, cero sobreventa"]
-```
-
-1. **Usar `ConcurrentHashMap.compute`:** Agrupa lectura, validación y actualización en un solo paso atómico por clave.
-2. **Evitar `check-then-act` manual:** Nunca escribas `if (!map.containsKey(k)) map.put(k, v)` en mapas concurrentes; usa `putIfAbsent` o `computeIfAbsent`.
-3. **Prevenir deadlocks:** Si alguna vez tomas dos `ReentrantLock`, adquiérelos siempre en el mismo orden (ej. por ID ascendente) y libéralos en `finally`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `StockConcurrente.java` probando 100 compras concurrentes sobre 10 unidades reales de stock sin sobreventa:
-
-```java
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
-
-public class StockConcurrente {
-    public static void main(String[] args) {
-        ConcurrentHashMap<String, Integer> stock = new ConcurrentHashMap<>();
-        stock.put("CAF-001", 10);
-        AtomicInteger vendidos = new AtomicInteger();
-
-        try (ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 0; i < 100; i++) {
-                exec.submit(() -> stock.compute("CAF-001", (sku, disp) -> {
-                    if (disp != null && disp > 0) {
-                        vendidos.incrementAndGet();
-                        return disp - 1;
-                    }
-                    return disp;
-                }));
-            }
-        }
-
-        System.out.println("Unidades vendidas: " + vendidos.get() + " | Stock final: " + stock.get("CAF-001"));
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac StockConcurrente.java && java StockConcurrente
-```
-
-Aunque 100 hilos compiten por el mismo SKU, `stock.compute(...)` serializa únicamente las operaciones sobre `"CAF-001"`, vendiendo exactamente `10` unidades y dejando `0` en stock.
-
-**Salida esperada:**
-```text
-Unidades vendidas: 10 | Stock final: 0
-```
-
-> **Trampa común:** Hacer llamadas HTTP o lentas dentro de la lambda de `ConcurrentHashMap.compute`: mantienes bloqueada esa cubeta del mapa impidiendo que otros hilos accedan.
-
-**Si algo falla:**
-- **Stock negativo o mayor a 10 vendidos:** Revisa que tanto la lectura (`disp > 0`) como la resta (`disp - 1`) ocurran dentro de la misma llamada `.compute(...)`.
-
-#### Ejercicio verificable 2
-¿Qué método de `ConcurrentHashMap` permite leer, validar y actualizar el valor de una clave de forma atómica?
-
-**Respuesta esperada:** compute (o merge / computeIfAbsent según el caso)
-
-</details>
-
-### Tema 6: Consumir APIs con java.net.http.HttpClient y timeouts obligatorios · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- construir un `HttpClient` reutilizable con `connectTimeout` explícito
-- configurar `timeout` por petición en `HttpRequest` y comprobar el código HTTP antes de parsear
-- evitar crear un `HttpClient` nuevo por cada llamada (desperdicio de conexiones y sockets)
-
-**Problema real:** Un cliente HTTP sin `connectTimeout` ni `timeout` de lectura llama a un proveedor caído y bloquea todos los hilos del servidor durante minutos.
-
-**Modelo mental:** `HttpClient` es tu central telefónica reutilizable (se crea una sola vez); cada `HttpRequest` es una llamada con un reloj despertador (`timeout(Duration.ofSeconds(3))`) que cuelga si nadie responde.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Cli["HttpClient (connectTimeout 3s)"] --> Req["HttpRequest (timeout 5s + headers)"]
-  Req -->|"200..299"| Ok["Procesar body"]
-  Req -->|"4xx / 5xx / Timeout"| Err["Manejar error controlado"]
-```
-
-1. **Fijar dos timeouts distintos:** `connectTimeout` limita abrir TCP/TLS; `request.timeout(...)` limita esperar la respuesta completa.
-2. **Validar el status code:** Un `404` o `500` NO lanza excepción en `HttpClient`; debes inspeccionar `response.statusCode()`.
-3. **Reutilizar la instancia `HttpClient`:** Es thread-safe y mantiene el pool de conexiones HTTP/2 vivo.
-
-#### Conceptos clave
-- **`connectTimeout`:** Tiempo máximo permitido para establecer la conexión TCP/TLS con el servidor remoto.
-- **`HttpResponse<String>`:** Objeto inmutable devuelto por `HttpClient.send` que contiene `statusCode()`, `headers()` y `body()`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `ClienteHttpSeguro.java` en `~/labs/java/tienda-aurora` levantando un micro-servidor local `HttpServer` del propio JDK para probar `HttpClient` sin depender de internet:
-
-```java
-import com.sun.net.httpserver.HttpServer;
-import java.net.*;
-import java.net.http.*;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
-
-public class ClienteHttpSeguro {
-    public static void main(String[] args) throws Exception {
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/api/estado", ex -> {
-            byte[] body = "{\"servicio\":\"aurora\",\"ok\":true}".getBytes(StandardCharsets.UTF_8);
-            ex.getResponseHeaders().add("Content-Type", "application/json");
-            ex.sendResponseHeaders(200, body.length);
-            ex.getResponseBody().write(body);
-            ex.close();
-        });
-        server.start();
-        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build()) {
-            URI uri = URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/api/estado");
-            HttpRequest req = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(3)).GET().build();
-            HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
-            System.out.println("HTTP " + resp.statusCode() + " -> " + resp.body());
-        } finally {
-            server.stop(0);
-        }
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac ClienteHttpSeguro.java && java ClienteHttpSeguro
-```
-
-Usar puerto `0` hace que el SO elija un puerto libre en `127.0.0.1`, así el ejemplo corre 100 % offline y determinista probando `HttpClient` real con timeouts.
-
-**Salida esperada:**
-```text
-HTTP 200 -> {"servicio":"aurora","ok":true}
-```
-
-> **Trampa común:** Asumir que `client.send(...)` lanza excepción ante un `500 Internal Server Error`: siempre devuelve un `HttpResponse` válido cuyo `statusCode()` debes verificar.
-
-**Si algo falla:**
-- **`HttpTimeoutException`:** El servidor tardó más que `Duration` configurado; decide si reintentar (solo en operaciones idempotentes) o devolver fallback.
-
-#### Ejercicio verificable 1
-¿Lanza excepción `HttpClient.send(...)` cuando el servidor responde con código HTTP 500?
-
-**Respuesta esperada:** No, devuelve un HttpResponse normal y tu código debe comprobar response.statusCode()
-
-</details>
-
-## Taller 7: Consultar servicios en paralelo con hilos virtuales
-
-> **Qué vas a construir:** un programa que pide el precio de 6 productos a un servicio HTTP lento (400 ms por respuesta, y uno que tarda 3 s). Primero lo harás en secuencia y después en paralelo con hilos virtuales, con un `timeout` que impide que el servicio lento bloquee todo. Al final provocarás una condición de carrera y la corregirás con `AtomicInteger`.
-> **Tiempo:** 60 min · **Probado con:** JDK 25 (sirve desde JDK 21). Las salidas de este taller son reales; tus milisegundos variarán un poco.
-
-```mermaid
-gantt
-  dateFormat X
-  axisFormat %L ms
-  section Secuencial
-  5 consultas de 400 ms + timeout de 1 s :0, 3000
-  section Hilos virtuales
-  6 consultas al mismo tiempo (manda la más lenta) :0, 1000
-```
-
-### Paso 0. Qué vas a ejecutar
-
-Todo vive en `ConsultaParalela.java` dentro de `~/labs/java/tienda-aurora`. El mismo archivo levanta un **servidor HTTP falso** en el puerto 8089 (con `com.sun.net.httpserver`, incluido en el JDK) para que no dependas de internet.
-
-### Paso 1. El programa completo
-
-```java
-import com.sun.net.httpserver.HttpServer;
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.net.http.HttpTimeoutException;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
-public class ConsultaParalela {
+@Entity
+@Table(name = "categorias")
+public class CategoriaEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    static final List<String> SKUS = List.of("TEC-1042", "MOU-0007", "MON-3001", "AUD-0420", "CAM-0099", "LEN-5000");
+    @Column(nullable = false, unique = true)
+    private String nombre;
 
-    static final Map<String, Integer> PRECIOS = Map.of(
-            "TEC-1042", 4500, "MOU-0007", 1990, "MON-3001", 89900,
-            "AUD-0420", 12950, "CAM-0099", 7400, "LEN-5000", 3200);
+    @OneToMany(mappedBy = "categoria", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<ProductoEntity> productos = new ArrayList<>();
 
-    static HttpServer iniciarServidorFalso() throws IOException {
-        HttpServer servidor = HttpServer.create(new InetSocketAddress("127.0.0.1", 8089), 0);
-        servidor.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
-        servidor.createContext("/precio/", intercambio -> {
-            String sku = intercambio.getRequestURI().getPath().substring("/precio/".length());
-            dormir(sku.equals("LEN-5000") ? 3000 : 400);
-            byte[] cuerpo = ("{\"sku\":\"" + sku + "\",\"precio\":" + PRECIOS.get(sku) + "}")
-                    .getBytes(StandardCharsets.UTF_8);
-            intercambio.sendResponseHeaders(200, cuerpo.length);
-            try (var salida = intercambio.getResponseBody()) {
-                salida.write(cuerpo);
-            }
-        });
-        servidor.start();
-        return servidor;
+    protected CategoriaEntity() {
     }
 
-    static final HttpClient CLIENTE = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(2))
-            .build();
-
-    static String consultar(String sku) {
-        HttpRequest peticion = HttpRequest.newBuilder(URI.create("http://127.0.0.1:8089/precio/" + sku))
-                .timeout(Duration.ofSeconds(1))
-                .GET()
-                .build();
-        try {
-            HttpResponse<String> respuesta = CLIENTE.send(peticion, HttpResponse.BodyHandlers.ofString());
-            return respuesta.statusCode() + " " + respuesta.body();
-        } catch (HttpTimeoutException e) {
-            return "TIMEOUT " + sku;
-        } catch (IOException e) {
-            return "ERROR " + sku + ": " + e.getMessage();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return "INTERRUMPIDO " + sku;
-        }
+    public CategoriaEntity(String nombre) {
+        this.nombre = nombre;
     }
 
-    public static void main(String[] args) throws Exception {
-        HttpServer servidor = iniciarServidorFalso();
-        try {
-            long inicio = System.nanoTime();
-            for (String sku : SKUS) {
-                consultar(sku);
-            }
-            System.out.printf("Secuencial:     %d ms%n", (System.nanoTime() - inicio) / 1_000_000);
-
-            inicio = System.nanoTime();
-            List<String> resultados = new ArrayList<>();
-            try (ExecutorService hilos = Executors.newVirtualThreadPerTaskExecutor()) {
-                List<Future<String>> futuros = new ArrayList<>();
-                for (String sku : SKUS) {
-                    futuros.add(hilos.submit(() -> consultar(sku)));
-                }
-                for (Future<String> f : futuros) {
-                    resultados.add(f.get());
-                }
-            }
-            System.out.printf("Hilos virtuales: %d ms%n", (System.nanoTime() - inicio) / 1_000_000);
-            resultados.forEach(r -> System.out.println("  " + r));
-        } finally {
-            servidor.stop(0);
-        }
+    public void agregarProducto(ProductoEntity producto) {
+        productos.add(producto);
+        producto.asignarCategoria(this);
     }
 
-    static void dormir(long ms) {
-        try {
-            Thread.sleep(ms);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+    public Long getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public List<ProductoEntity> getProductos() {
+        return productos;
     }
 }
 ```
 
-### Paso 2. Lee las piezas clave
-
-| Pieza | Qué hace |
-|---|---|
-| `HttpClient` en `static final` | Se crea **uno** y se reutiliza: mantiene conexiones abiertas y es seguro entre hilos. Crear uno por petición desperdicia recursos. |
-| `.timeout(Duration.ofSeconds(1))` | Si el servidor no responde en 1 s, `send` lanza `HttpTimeoutException`. Sin timeout, un servicio caído puede dejar tu programa esperando para siempre. |
-| `catch (InterruptedException e)` + `interrupt()` | Restaura la señal de interrupción para que quien gestione el hilo se entere. Nunca la ignores. |
-| `Executors.newVirtualThreadPerTaskExecutor()` | Un hilo virtual por tarea. Son tan baratos que puedes crear miles: mientras uno espera la red, la JVM usa el hilo real para otro. |
-| `try (ExecutorService hilos = ...)` | Desde JDK 21 el executor es `AutoCloseable`: al cerrar el bloque espera a que terminen las tareas y libera los hilos. Sin esto, quedan hilos colgados. |
-| `Future<String>` y `f.get()` | `submit` devuelve al instante una promesa; `get()` espera su resultado. Se recogen en el mismo orden en que se enviaron. |
-
-### Paso 3. Ejecuta y compara
+</details>
 
 ```bash
-java ConsultaParalela.java
+gradle runJpa
 ```
 
-**Salida real:**
-```text
-Secuencial:     3137 ms
-Hilos virtuales: 1005 ms
-  200 {"sku":"TEC-1042","precio":4500}
-  200 {"sku":"MOU-0007","precio":1990}
-  200 {"sku":"MON-3001","precio":89900}
-  200 {"sku":"AUD-0420","precio":12950}
-  200 {"sku":"CAM-0099","precio":7400}
-  TIMEOUT LEN-5000
+```salida
+N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
 ```
 
-**Comprueba los números:**
-- **Secuencial ≈ 3 s:** 5 consultas × 400 ms = 2 s, más 1 s esperando a `LEN-5000` hasta el timeout.
-- **En paralelo ≈ 1 s:** todas empiezan a la vez; el tiempo total es el de la **más lenta**, que se corta a 1 s por el timeout. Sin timeout serían 3 s.
+#### Comprueba que funciona
 
-### Paso 4. Provoca una condición de carrera
+1. Confirma en `CategoriaEntity` y `ProductoEntity` que ambas relaciones usan `FetchType.LAZY`.
+2. Comprueba que `agregarProducto` asigna ambos extremos antes de `em.persist(bebidas)`.
+3. **Rompe y comprueba · 2 min:** en `DemoJpaTienda.java`, intenta leer `categorias.getFirst().getProductos().size()` *después* de cerrar `EntityManager` sobre una lista cargada sin `JOIN FETCH` y observa `LazyInitializationException`.
 
-Crea `Carrera.java`. 100 000 tareas incrementan dos contadores desde 8 hilos a la vez:
+---
+
+### Tema 4: El problema N+1 en SQL real y su solución con JOIN FETCH · Integración · 70 min
+
+#### Explicación
+
+`FetchType.LAZY` protege lecturas que no necesitan relaciones, pero introduce la trampa clásica de ORM: el **problema N+1**. Si ejecutas `SELECT c FROM CategoriaEntity c` (1 consulta SQL que devuelve `3` categorías) y dentro de un bucle llamas a `cat.getProductos().size()`, Hibernate lanza **1 consulta SQL adicional por cada categoría** (`1 + 3 = 4` sentencias). Con 500 categorías serían 501 viajes a la base de datos.
+
+La solución estándar sin cambiar `FetchType.LAZY` globalmente es pedir los datos relacionados en esa consulta concreta mediante **`SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos`**, trayendo categorías y productos en **1 única sentencia SQL**.
+
+#### Ejemplos
+
+```animacion
+j09-jpa-n-mas-1
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Bad["SELECT c FROM CategoriaEntity c"] -->|"1 + 3 queries LAZY"| Sql4["4 sentencias SQL en H2"]
+  Good["SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos"] -->|"1 único JOIN"| Sql1["1 sentencia SQL en H2"]
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `hibernate.generate_statistics=true` | Expone `stats.getPrepareStatementCount()` para medir SQL real | No ves si una consulta limpia de Java disparó 1 o 100 SQL |
+| `JOIN FETCH c.productos` | Carga la colección asociada en la misma consulta SQL | Bucle sobre categorías dispara `1 + N` consultas por red |
+| `DISTINCT` en JPQL | Evita filas duplicadas de `CategoriaEntity` en memoria si tiene varios productos | Una categoría con 2 productos aparecería repetida en la lista |
+
+**Medición real antes y después en `DemoJpaTienda.java`:**
 
 ```java
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
+// 1) Sin JOIN FETCH -> 1 query de categorías + 3 queries lazy = 4
+List<CategoriaEntity> categorias = em.createQuery("SELECT c FROM CategoriaEntity c", CategoriaEntity.class).getResultList();
+for (CategoriaEntity cat : categorias) {
+    totalProductos += cat.getProductos().size();
+}
 
-public class Carrera {
-    static int contadorInseguro = 0;
-    static final AtomicInteger contadorSeguro = new AtomicInteger();
+// 2) Con JOIN FETCH -> 1 única sentencia SQL
+List<CategoriaEntity> optimizadas = em.createQuery(
+        "SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos",
+        CategoriaEntity.class
+).getResultList();
+```
 
+```bash
+gradle runJpa
+```
+
+```salida
+N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
+Con JOIN FETCH -> categorías=3, productos=4, sentencias SQL=1
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `gradle runJpa` y compara las métricas impresas por Hibernate `Statistics`.
+2. Confirma que ambos bucles procesan exactamente `categorías=3, productos=4`, pero las sentencias caen de `4` a `1`.
+3. **Rompe y comprueba · 2 min:** añade una cuarta categoría (`Snacks`) con un producto en `DemoJpaTienda.java`, ejecuta `gradle runJpa` y comprueba que el método sin `JOIN FETCH` sube automáticamente a `sentencias SQL=5` mientras `JOIN FETCH` permanece en `1`.
+
+---
+
+### Tema 5: Consultas JPQL y proyecciones a record DTO para lecturas eficientes · Integración · 60 min
+
+#### Explicación
+
+Cuando construyes listados o APIs de solo lectura, no necesitas que Hibernate instancie entidades pesadas, cree copias en memoria para *dirty checking* ni gestione relaciones bidireccionales. Basta con proyectar directamente las columnas necesarias desde **JPQL** hacia un **`record` DTO inmutable** (`ResumenProductoDto`) usando `SELECT new com.aurora.jpa.ResumenProductoDto(...)`.
+
+Así combinas la seguridad de compilación de Java 25, inmutabilidad real sin boilerplate y una sola consulta SQL ligera que trae exactamente las columnas mostradas en pantalla.
+
+#### Ejemplos
+
+```animacion
+j09-jpa-jpql-dto
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `record ResumenProductoDto(...)` | Modelo inmutable ligero exclusivo para consultas de lectura | Arrastras entidades mutables pensadas para escritura hasta la capa API |
+| `SELECT new com.aurora.jpa.ResumenProductoDto(...)` | Invoca el constructor canónico del record directo desde JPQL | Tendrías que mapear manualmente arreglos `Object[]` propensos a errores de índice |
+| Navegación `p.categoria.nombre` en JPQL | Resuelve el `JOIN` SQL implícito sin disparar consultas extra | Cargar `@Entity` completa obligaría a otro select o `JOIN FETCH` |
+
+**Archivo completo en `Red de seguridad` — `DemoJpaTienda.java`:**
+
+<details>
+<summary>Red de seguridad: comparar con el archivo completo — DemoJpaTienda.java</summary>
+
+```java
+package com.aurora.jpa;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
+
+import java.util.List;
+
+public class DemoJpaTienda {
     public static void main(String[] args) {
-        try (ExecutorService hilos = Executors.newFixedThreadPool(8)) {
-            for (int i = 0; i < 100_000; i++) {
-                hilos.submit(() -> {
-                    contadorInseguro++;
-                    contadorSeguro.incrementAndGet();
-                });
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("aurora-pu")) {
+            Statistics stats = emf.unwrap(SessionFactory.class).getStatistics();
+
+            try (EntityManager em = emf.createEntityManager()) {
+                em.getTransaction().begin();
+
+                CategoriaEntity bebidas = new CategoriaEntity("Bebidas");
+                ProductoEntity cafe = new ProductoEntity("CAF-001", "Café de Origen", 1490L);
+                bebidas.agregarProducto(cafe);
+                bebidas.agregarProducto(new ProductoEntity("TEE-003", "Té Matcha", 1120L));
+
+                CategoriaEntity panaderia = new CategoriaEntity("Panadería");
+                panaderia.agregarProducto(new ProductoEntity("PAN-002", "Pan de Masa Madre", 850L));
+
+                CategoriaEntity postres = new CategoriaEntity("Postres");
+                postres.agregarProducto(new ProductoEntity("POS-004", "Galleta Avena", 450L));
+
+                em.persist(bebidas);
+                em.persist(panaderia);
+                em.persist(postres);
+
+                // Dirty checking automático sobre entidad Managed (sin llamar merge)
+                cafe.actualizarPrecio(1550L);
+                em.getTransaction().commit();
+            }
+
+            try (EntityManager em = emf.createEntityManager()) {
+                stats.clear();
+                List<CategoriaEntity> categorias = em.createQuery("SELECT c FROM CategoriaEntity c", CategoriaEntity.class)
+                        .getResultList();
+                int totalProductos = 0;
+                for (CategoriaEntity cat : categorias) {
+                    totalProductos += cat.getProductos().size();
+                }
+                System.out.println("N+1 sin JOIN FETCH -> categorías=" + categorias.size()
+                        + ", productos=" + totalProductos
+                        + ", sentencias SQL=" + stats.getPrepareStatementCount());
+            }
+
+            try (EntityManager em = emf.createEntityManager()) {
+                stats.clear();
+                List<CategoriaEntity> categorias = em.createQuery(
+                        "SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos",
+                        CategoriaEntity.class
+                ).getResultList();
+                int totalProductos = 0;
+                for (CategoriaEntity cat : categorias) {
+                    totalProductos += cat.getProductos().size();
+                }
+                System.out.println("Con JOIN FETCH -> categorías=" + categorias.size()
+                        + ", productos=" + totalProductos
+                        + ", sentencias SQL=" + stats.getPrepareStatementCount());
+
+                stats.clear();
+                List<ResumenProductoDto> catalogoDto = em.createQuery(
+                        """
+                        SELECT new com.aurora.jpa.ResumenProductoDto(p.sku, p.nombre, p.categoria.nombre, p.precioCentavos)
+                        FROM ProductoEntity p
+                        ORDER BY p.sku
+                        """,
+                        ResumenProductoDto.class
+                ).getResultList();
+                System.out.println("Proyección DTO -> " + catalogoDto + ", SQL=" + stats.getPrepareStatementCount());
             }
         }
-        System.out.println("Esperado:         100000");
-        System.out.println("int con ++:       " + contadorInseguro);
-        System.out.println("AtomicInteger:    " + contadorSeguro.get());
     }
 }
 ```
 
+</details>
+
 ```bash
-java Carrera.java
+gradle runJpa
 ```
 
-**Salida real (tres ejecuciones seguidas):**
-```text
-Esperado:         100000
-int con ++:       99999
-AtomicInteger:    100000
-
-Esperado:         100000
-int con ++:       99999
-AtomicInteger:    100000
-
-Esperado:         100000
-int con ++:       99994
-AtomicInteger:    100000
+```salida
+Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, categoria=Bebidas, precioCentavos=1550], ResumenProductoDto[sku=PAN-002, nombre=Pan de Masa Madre, categoria=Panadería, precioCentavos=850], ResumenProductoDto[sku=POS-004, nombre=Galleta Avena, categoria=Postres, precioCentavos=450], ResumenProductoDto[sku=TEE-003, nombre=Té Matcha, categoria=Bebidas, precioCentavos=1120]], SQL=1
 ```
 
-`contadorInseguro++` parece una sola operación pero son tres: leer, sumar 1 y escribir. Si dos hilos leen el mismo valor a la vez, uno de los incrementos se pierde. El número cambia en cada ejecución y en cada máquina (con más núcleos se pierden más). `AtomicInteger.incrementAndGet()` hace las tres cosas como una sola operación indivisible, por eso siempre da 100000.
+#### Comprueba que funciona
 
-### Si algo falla
+1. Observa cómo la proyección `SELECT new ...` retorna directamente `List<ResumenProductoDto>` en `SQL=1`.
+2. Verifica que `ResumenProductoDto` ordena correctamente por `p.sku` e incluye el precio actualizado `1550`.
+3. **Rompe y comprueba · 2 min:** invierte el orden entre `p.sku` y `p.nombre` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.
 
-| Síntoma | Causa | Solución |
-|---|---|---|
-| `BindException: Address already in use` | Otro programa usa el puerto 8089 o quedó una ejecución anterior abierta | Cambia `8089` por otro puerto en los dos sitios donde aparece, o cierra el proceso anterior. |
-| `newVirtualThreadPerTaskExecutor` no existe | Tu JDK es menor que 21 | Instala JDK 21 o superior. |
-| El programa no termina | Quitaste `servidor.stop(0)` o el `try` del executor | El `finally` detiene el servidor; el `try (...)` cierra el executor. |
-| Todos los resultados son `ERROR ... Connection refused` | El servidor no arrancó antes de las consultas | `iniciarServidorFalso()` debe llamarse antes del primer `consultar`. |
-| `int con ++` siempre da 100000 | Tu máquina tiene muy pocos núcleos | Sube el ciclo a 1 000 000 o el pool a 16 hilos; la carrera sigue existiendo aunque no la veas. |
+---
 
-### Retos para afianzar
+## Taller 9: Catálogo JPA en Hibernate + H2 sin N+1
 
-1. Cambia el timeout a 4 segundos y explica el nuevo tiempo de la versión en paralelo.
-2. Reemplaza el bucle de `Future` por `CompletableFuture.supplyAsync(() -> consultar(sku), hilos)` y une los resultados con `CompletableFuture.allOf`.
-3. Sube la lista a 200 SKU (todos de 400 ms). Mide la versión secuencial y la paralela, y explica por qué la paralela casi no crece.
+**Objetivo:** ejecutar de extremo a extremo el módulo JPA/Hibernate 7 real contra H2 verificando el *dirty checking*, la detección estadística del problema N+1 (`4` sentencias), su corrección a `1` sentencia con `JOIN FETCH` y la proyección hacia `record` DTO.
+
+1. Compila y ejecuta `DemoJpaTienda`:
+
+```bash
+JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJpa
+```
+
+2. Verifica las métricas reales de salida:
+
+```salida
+N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
+Con JOIN FETCH -> categorías=3, productos=4, sentencias SQL=1
+Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, categoria=Bebidas, precioCentavos=1550], ResumenProductoDto[sku=PAN-002, nombre=Pan de Masa Madre, categoria=Panadería, precioCentavos=850], ResumenProductoDto[sku=POS-004, nombre=Galleta Avena, categoria=Postres, precioCentavos=450], ResumenProductoDto[sku=TEE-003, nombre=Té Matcha, categoria=Bebidas, precioCentavos=1120]], SQL=1
+
+BUILD SUCCESSFUL
+```
+
+**Para ir más allá:** consulta la especificación oficial de [Jakarta Persistence 3.1](https://jakarta.ee/specifications/persistence/3.1/) y la guía de [Hibernate ORM User Guide](https://hibernate.org/orm/documentation/).

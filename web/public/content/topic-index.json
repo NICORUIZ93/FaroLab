@@ -4964,57 +4964,89 @@
     ],
     "8": [
       {
-        "title": "Conexión JDBC, PreparedStatement y prevención real de SQL Injection",
-        "fragment": "tema-1-conexion-jdbc-preparedstatement-y-prevencion-real-de-sql-injection"
+        "title": "Conexión JDBC (DriverManager/DataSource) y cierre seguro de recursos",
+        "fragment": "tema-1-conexion-jdbc-drivermanager-datasource-y-cierre-seguro-de-recursos"
       },
       {
-        "title": "El patrón DAO: aislar el SQL del resto de tu aplicación",
-        "fragment": "tema-2-el-patron-dao-aislar-el-sql-del-resto-de-tu-aplicacion"
+        "title": "PreparedStatement frente a concatenación: prevención real de SQL Injection",
+        "fragment": "tema-2-preparedstatement-frente-a-concatenacion-prevencion-real-de-sql-injection"
       },
       {
-        "title": "Transacciones ACID en JDBC: autoCommit(false), commit y rollback",
-        "fragment": "tema-3-transacciones-acid-en-jdbc-autocommit-false-commit-y-rollback"
+        "title": "El patrón DAO: aislar SQL y mapear ResultSet a records del dominio",
+        "fragment": "tema-3-el-patron-dao-aislar-sql-y-mapear-resultset-a-records-del-dominio"
       },
       {
-        "title": "Entidades JPA, @Id y ciclo de vida del EntityManager",
-        "fragment": "tema-4-entidades-jpa-id-y-ciclo-de-vida-del-entitymanager"
+        "title": "Transacciones ACID en JDBC: setAutoCommit(false), commit y rollback",
+        "fragment": "tema-4-transacciones-acid-en-jdbc-setautocommit-false-commit-y-rollback"
       },
       {
-        "title": "Relaciones (@ManyToOne / @OneToMany) y FetchType.LAZY por defecto",
-        "fragment": "tema-5-relaciones-manytoone-onetomany-y-fetchtype-lazy-por-defecto"
-      },
-      {
-        "title": "El problema N+1 y su solución con JOIN FETCH y proyecciones DTO",
-        "fragment": "tema-6-el-problema-n-1-y-su-solucion-con-join-fetch-y-proyecciones-dto"
+        "title": "Prueba en caliente contra H2 real: alta, consulta y rollback ante falta de stock",
+        "fragment": "tema-5-prueba-en-caliente-contra-h2-real-alta-consulta-y-rollback-ante-falta-de-stock"
       }
     ],
     "9": [
       {
-        "title": "ExecutorService y cierre ordenado sin fugas de hilos",
-        "fragment": "tema-1-executorservice-y-cierre-ordenado-sin-fugas-de-hilos"
+        "title": "Entidades @Entity, @Id y por qué JPA no usa record para entidades mutables",
+        "fragment": "tema-1-entidades-entity-id-y-por-que-jpa-no-usa-record-para-entidades-mutables"
       },
       {
-        "title": "Coordinación asíncrona con CompletableFuture",
-        "fragment": "tema-2-coordinacion-asincrona-con-completablefuture"
+        "title": "Ciclo de vida del EntityManager: Transient, Managed, Detached y Removed",
+        "fragment": "tema-2-ciclo-de-vida-del-entitymanager-transient-managed-detached-y-removed"
       },
       {
-        "title": "Virtual Threads (Java 21+): alta concurrencia en E/S con código simple",
-        "fragment": "tema-3-virtual-threads-java-21-alta-concurrencia-en-e-s-con-codigo-simple"
+        "title": "Relaciones @ManyToOne y @OneToMany con FetchType.LAZY por defecto",
+        "fragment": "tema-3-relaciones-manytoone-y-onetomany-con-fetchtype-lazy-por-defecto"
+      },
+      {
+        "title": "El problema N+1 en SQL real y su solución con JOIN FETCH",
+        "fragment": "tema-4-el-problema-n-1-en-sql-real-y-su-solucion-con-join-fetch"
+      },
+      {
+        "title": "Consultas JPQL y proyecciones a record DTO para lecturas eficientes",
+        "fragment": "tema-5-consultas-jpql-y-proyecciones-a-record-dto-para-lecturas-eficientes"
+      }
+    ],
+    "10": [
+      {
+        "title": "ExecutorService y cierre ordenado (shutdown / awaitTermination) sin fugas",
+        "fragment": "tema-1-executorservice-y-cierre-ordenado-shutdown-awaittermination-sin-fugas"
+      },
+      {
+        "title": "Composición asíncrona con CompletableFuture y timeouts obligatorios",
+        "fragment": "tema-2-composicion-asincrona-con-completablefuture-y-timeouts-obligatorios"
+      },
+      {
+        "title": "Virtual Threads en Java 25: concurrencia masiva en E/S sin complejidad",
+        "fragment": "tema-3-virtual-threads-en-java-25-concurrencia-masiva-en-e-s-sin-complejidad"
       },
       {
         "title": "Visibilidad entre hilos: volatile y relación happens-before",
         "fragment": "tema-4-visibilidad-entre-hilos-volatile-y-relacion-happens-before"
       },
       {
-        "title": "Concurrencia sin carreras: Atomic, ConcurrentHashMap y ReentrantLock",
-        "fragment": "tema-5-concurrencia-sin-carreras-atomic-concurrenthashmap-y-reentrantlock"
-      },
-      {
-        "title": "Consumir APIs con java.net.http.HttpClient y timeouts obligatorios",
-        "fragment": "tema-6-consumir-apis-con-java-net-http-httpclient-y-timeouts-obligatorios"
+        "title": "Concurrencia sin carreras: AtomicInteger, ConcurrentHashMap y ReentrantLock",
+        "fragment": "tema-5-concurrencia-sin-carreras-atomicinteger-concurrenthashmap-y-reentrantlock"
       }
     ],
-    "10": [
+    "11": [
+      {
+        "title": "Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición",
+        "fragment": "tema-1-anatomia-de-httpclient-reutilizable-http-2-y-timeouts-de-conexion-y-peticion"
+      },
+      {
+        "title": "Peticiones GET y POST con JSON, cabeceras y validación de códigos HTTP",
+        "fragment": "tema-2-peticiones-get-y-post-con-json-cabeceras-y-validacion-de-codigos-http"
+      },
+      {
+        "title": "Consultas paralelas con Virtual Threads y presupuesto global de tiempo",
+        "fragment": "tema-3-consultas-paralelas-con-virtual-threads-y-presupuesto-global-de-tiempo"
+      },
+      {
+        "title": "Resiliencia del cliente: reintentos acotados y prueba en caliente con HttpServer y curl",
+        "fragment": "tema-4-resiliencia-del-cliente-reintentos-acotados-y-prueba-en-caliente-con-httpserver-y-curl"
+      }
+    ],
+    "12": [
       {
         "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
         "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
@@ -5044,7 +5076,7 @@
         "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
       }
     ],
-    "11": [
+    "13": [
       {
         "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
         "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
@@ -5074,7 +5106,7 @@
         "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
       }
     ],
-    "12": [
+    "14": [
       {
         "title": "Arquitectura del núcleo de dominio inmutable y sellado",
         "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"

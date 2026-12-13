@@ -543,70 +543,59 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Conexión JDBC, PreparedStatement y prevención real de SQL Injection",
+     "title": "Conexión JDBC (DriverManager/DataSource) y cierre seguro de recursos",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-conexion-jdbc-preparedstatement-y-prevencion-real-de-sql-injection"
+      "fragment": "tema-1-conexion-jdbc-drivermanager-datasource-y-cierre-seguro-de-recursos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El patrón DAO: aislar el SQL del resto de tu aplicación",
+     "title": "PreparedStatement frente a concatenación: prevención real de SQL Injection",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-el-patron-dao-aislar-el-sql-del-resto-de-tu-aplicacion"
+      "fragment": "tema-2-preparedstatement-frente-a-concatenacion-prevencion-real-de-sql-injection"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Transacciones ACID en JDBC: autoCommit(false), commit y rollback",
+     "title": "El patrón DAO: aislar SQL y mapear ResultSet a records del dominio",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-transacciones-acid-en-jdbc-autocommit-false-commit-y-rollback"
+      "fragment": "tema-3-el-patron-dao-aislar-sql-y-mapear-resultset-a-records-del-dominio"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Entidades JPA, @Id y ciclo de vida del EntityManager",
+     "title": "Transacciones ACID en JDBC: setAutoCommit(false), commit y rollback",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 4,
-      "fragment": "tema-4-entidades-jpa-id-y-ciclo-de-vida-del-entitymanager"
+      "fragment": "tema-4-transacciones-acid-en-jdbc-setautocommit-false-commit-y-rollback"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Relaciones (@ManyToOne / @OneToMany) y FetchType.LAZY por defecto",
+     "title": "Prueba en caliente contra H2 real: alta, consulta y rollback ante falta de stock",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 5,
-      "fragment": "tema-5-relaciones-manytoone-onetomany-y-fetchtype-lazy-por-defecto"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El problema N+1 y su solución con JOIN FETCH y proyecciones DTO",
-     "status": "actual",
-     "current": {
-      "module": "8",
-      "order": 6,
-      "fragment": "tema-6-el-problema-n-1-y-su-solucion-con-join-fetch-y-proyecciones-dto"
+      "fragment": "tema-5-prueba-en-caliente-contra-h2-real-alta-consulta-y-rollback-ante-falta-de-stock"
      },
      "sources": [],
      "courseSources": []
@@ -617,70 +606,59 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "ExecutorService y cierre ordenado sin fugas de hilos",
+     "title": "Entidades @Entity, @Id y por qué JPA no usa record para entidades mutables",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-executorservice-y-cierre-ordenado-sin-fugas-de-hilos"
+      "fragment": "tema-1-entidades-entity-id-y-por-que-jpa-no-usa-record-para-entidades-mutables"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Coordinación asíncrona con CompletableFuture",
+     "title": "Ciclo de vida del EntityManager: Transient, Managed, Detached y Removed",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-coordinacion-asincrona-con-completablefuture"
+      "fragment": "tema-2-ciclo-de-vida-del-entitymanager-transient-managed-detached-y-removed"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Virtual Threads (Java 21+): alta concurrencia en E/S con código simple",
+     "title": "Relaciones @ManyToOne y @OneToMany con FetchType.LAZY por defecto",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-virtual-threads-java-21-alta-concurrencia-en-e-s-con-codigo-simple"
+      "fragment": "tema-3-relaciones-manytoone-y-onetomany-con-fetchtype-lazy-por-defecto"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Visibilidad entre hilos: volatile y relación happens-before",
+     "title": "El problema N+1 en SQL real y su solución con JOIN FETCH",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 4,
-      "fragment": "tema-4-visibilidad-entre-hilos-volatile-y-relacion-happens-before"
+      "fragment": "tema-4-el-problema-n-1-en-sql-real-y-su-solucion-con-join-fetch"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Concurrencia sin carreras: Atomic, ConcurrentHashMap y ReentrantLock",
+     "title": "Consultas JPQL y proyecciones a record DTO para lecturas eficientes",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 5,
-      "fragment": "tema-5-concurrencia-sin-carreras-atomic-concurrenthashmap-y-reentrantlock"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Consumir APIs con java.net.http.HttpClient y timeouts obligatorios",
-     "status": "actual",
-     "current": {
-      "module": "9",
-      "order": 6,
-      "fragment": "tema-6-consumir-apis-con-java-net-http-httpclient-y-timeouts-obligatorios"
+      "fragment": "tema-5-consultas-jpql-y-proyecciones-a-record-dto-para-lecturas-eficientes"
      },
      "sources": [],
      "courseSources": []
@@ -691,81 +669,59 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
+     "title": "ExecutorService y cierre ordenado (shutdown / awaitTermination) sin fugas",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+      "fragment": "tema-1-executorservice-y-cierre-ordenado-shutdown-awaittermination-sin-fugas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Strategy y Factory idiomáticos con lambdas y Map",
+     "title": "Composición asíncrona con CompletableFuture y timeouts obligatorios",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+      "fragment": "tema-2-composicion-asincrona-con-completablefuture-y-timeouts-obligatorios"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Decorator componible para auditoría, reintentos y métricas",
+     "title": "Virtual Threads en Java 25: concurrencia masiva en E/S sin complejidad",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 3,
-      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+      "fragment": "tema-3-virtual-threads-en-java-25-concurrencia-masiva-en-e-s-sin-complejidad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Minimizar la superficie pública y encapsular paquetes internos",
+     "title": "Visibilidad entre hilos: volatile y relación happens-before",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 4,
-      "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+      "fragment": "tema-4-visibilidad-entre-hilos-volatile-y-relacion-happens-before"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
+     "title": "Concurrencia sin carreras: AtomicInteger, ConcurrentHashMap y ReentrantLock",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 5,
-      "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Encapsulación fuerte: module-info.java, exports y requires",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 6,
-      "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Desacoplamiento con ServiceLoader (provides / uses)",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 7,
-      "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+      "fragment": "tema-5-concurrencia-sin-carreras-atomicinteger-concurrenthashmap-y-reentrantlock"
      },
      "sources": [],
      "courseSources": []
@@ -776,81 +732,48 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
+     "title": "Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+      "fragment": "tema-1-anatomia-de-httpclient-reutilizable-http-2-y-timeouts-de-conexion-y-peticion"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
+     "title": "Peticiones GET y POST con JSON, cabeceras y validación de códigos HTTP",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+      "fragment": "tema-2-peticiones-get-y-post-con-json-cabeceras-y-validacion-de-codigos-http"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
+     "title": "Consultas paralelas con Virtual Threads y presupuesto global de tiempo",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 3,
-      "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+      "fragment": "tema-3-consultas-paralelas-con-virtual-threads-y-presupuesto-global-de-tiempo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
+     "title": "Resiliencia del cliente: reintentos acotados y prueba en caliente con HttpServer y curl",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 4,
-      "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 5,
-      "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 6,
-      "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 7,
-      "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+      "fragment": "tema-4-resiliencia-del-cliente-reintentos-acotados-y-prueba-en-caliente-con-httpserver-y-curl"
      },
      "sources": [],
      "courseSources": []
@@ -861,13 +784,183 @@
    "id": "12",
    "kind": "current",
    "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 1,
+      "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Strategy y Factory idiomáticos con lambdas y Map",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 2,
+      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Decorator componible para auditoría, reintentos y métricas",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 3,
+      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Minimizar la superficie pública y encapsular paquetes internos",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 5,
+      "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encapsulación fuerte: module-info.java, exports y requires",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 6,
+      "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Desacoplamiento con ServiceLoader (provides / uses)",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 7,
+      "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "kind": "current",
+   "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 1,
+      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 2,
+      "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 3,
+      "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 5,
+      "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 6,
+      "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 7,
+      "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Arquitectura del núcleo de dominio inmutable y sellado",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "14",
       "order": 1,
       "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"
      },
@@ -878,7 +971,7 @@
      "title": "Auditoría de calidad: pruebas, cobertura y cierre sin fugas",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "14",
       "order": 2,
       "fragment": "tema-2-auditoria-de-calidad-pruebas-cobertura-y-cierre-sin-fugas"
      },
@@ -889,7 +982,7 @@
      "title": "Empaquetado final y puente directo hacia Spring Boot",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "14",
       "order": 3,
       "fragment": "tema-3-empaquetado-final-y-puente-directo-hacia-spring-boot"
      },
