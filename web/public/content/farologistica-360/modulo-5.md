@@ -618,6 +618,10 @@ HTTP/1.1 202 Accepted -> {"id":1,"estado":"RECIBIDA","tipoContenido":"image/png"
 Mensaje SQS publicado: {"evidenciaId":1}
 ```
 
+**Así se ve en el portal la confirmación real tras subir una imagen PNG hacia S3 local y la tabla Outbox:**
+
+![Confirmación real en el portal al adjuntar una evidencia PNG procesada hacia S3 y Outbox](./figures/05-portal-evidencia-cargada.png)
+
 #### Comprueba que funciona
 
 1. Observa cómo `objectKey` se calcula determinísticamente con `sha256(actorId + "|" + idempotencyKey)`: incluso si la primera transacción fallara en PostgreSQL tras subir a S3, un reintento idempotente sobrescribe la misma clave S3 sin dejar archivos huérfanos.

@@ -232,6 +232,10 @@ Estructura creada en src/app/:
 - app.ts y app.html
 ```
 
+**Así debe verse tu portal al abrir `http://localhost:4200` antes de iniciar sesión:**
+
+![Pantalla de bienvenida del portal Angular antes de autenticarse con Keycloak](./figures/01-portal-bienvenida.png)
+
 #### Comprueba que funciona
 
 1. Observa en `PedidosApiService.request()`: solo asigna `Content-Type: application/json` cuando `!(init.body instanceof FormData)`; si lo fijaras manualmente en cargas de evidencia, el navegador perdería el `boundary` del multipart.
@@ -433,6 +437,10 @@ export class OperationsDashboardComponent implements OnInit {
 Señales activas: pedidos, cargando, guardando, cliente, direccion, valor, conductorId, error, aviso.
 Error HTTP -> notice role="alert" | Éxito -> notice role="status"
 ```
+
+**Así se ve el tablero real tras iniciar sesión y crear tu primer pedido (`CREADO`):**
+
+![Portal de operaciones autenticado mostrando el Pedido #1 recién creado](./figures/03-portal-pedido-creado.png)
 
 #### Comprueba que funciona
 
@@ -1124,6 +1132,10 @@ styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
                     | Initial total | 259.80 kB |                71.75 kB
 Application bundle generation complete. [1.716 seconds]
 ```
+
+**Así se ve el pedido tras asignar al conductor `1` (`Carlos Ruiz` vía mTLS) e iniciar ruta (`EN_RUTA`):**
+
+![Pedido #1 asignado a Carlos Ruiz por mTLS y pasado a estado EN_RUTA](./figures/04-portal-asignado-en-ruta.png)
 
 #### Comprueba que funciona
 

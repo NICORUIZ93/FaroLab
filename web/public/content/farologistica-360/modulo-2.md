@@ -744,6 +744,10 @@ curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration 
 }
 ```
 
+**Así se ve el inicio de sesión real en Keycloak (`http://localhost:8180/realms/reparto`):**
+
+![Pantalla real de inicio de sesión OIDC en Keycloak con el realm reparto](./figures/02-keycloak-login.png)
+
 #### Comprueba que funciona
 
 1. Observa en `PedidosSecurityConfig` la anotación `@ConditionalOnWebApplication(SERVLET)`: así el futuro `evidence-worker` (que corre sin servidor web) reutiliza el mismo JAR sin intentar crear filtros HTTP.

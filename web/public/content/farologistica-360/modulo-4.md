@@ -709,6 +709,10 @@ flutter test test/pedido_test.dart
 00:01 +2: All tests passed!
 ```
 
+**Así se ve la pantalla de acceso (`SessionGate`) al abrir la app Flutter:**
+
+![Pantalla inicial SessionGate de la app móvil Flutter antes de iniciar sesión por PKCE](./figures/06-flutter-login.png)
+
 #### Comprueba que funciona
 
 1. Comprueba que `FaroLogisticaApp` recibe dependencias opcionales por constructor para permitir dobles de prueba en `widget_test.dart` sin tocar red real.
@@ -1760,6 +1764,10 @@ No issues found! (ran in 4.2s)
 ```
 
 La prueba visual final en Android Emulator o iOS Simulator la ejecutas directamente en tu equipo con `adb reverse` y `flutter run` siguiendo el paso anterior.
+
+**Así se ve `OperationsScreen` en Flutter trabajando sin conexión con un cambio pendiente de sincronizar (badge `1` arriba):**
+
+![Pantalla Mis entregas en Flutter trabajando sin conexión con cambio pendiente de sincronización](./figures/07-flutter-ruta-offline.png)
 
 #### Comprueba que funciona
 
