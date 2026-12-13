@@ -1,283 +1,202 @@
 # Módulo 11: Sagas, compensaciones y evolución de contratos
 
+**Objetivo:** coordinar flujos de negocio entre múltiples microservicios con el patrón Saga (orquestación y coreografía), ejecutar compensaciones idempotentes cuando falla un paso intermedio, evolucionar APIs y eventos sin caídas con *Expand & Contract* y reprocesar mensajes fallidos desde la DLT de forma segura.
+
 ## Aprende construyendo
 
-### Tema 1: Sagas: orquestación vs coreografía y diseño de compensaciones · Avanzado · 50 min
+### Tema 1: Sagas: orquestación vs coreografía y diseño de compensaciones · Experto · 55 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- coordinar un flujo que cruza `pedidos`, `inventario` y `pagos` mediante transacciones locales encadenadas (Saga)
-- implementar la acción compensatoria (`liberarStock` + `cancelarPedido`) cuando el paso de pago falla
-- elegir entre coreografía (flujos de 2–3 pasos simples) y orquestación (flujos de 4+ pasos con trazabilidad central)
+Un pedido en `aurora-spring-ms` cruza tres bases de datos distintas: `pedidos-service`, `catalogo-service` (reserva de stock) y `pagos-service` (cobro). Como no existe una transacción SQL global entre ellos, usamos una **Saga**: una secuencia de transacciones locales donde cada paso que ya hizo `COMMIT` tiene una **acción compensatoria** que deshace su efecto si un paso posterior falla.
 
-**Problema real:** Un pago falla tras reservar 5 unidades en inventario; sin compensación el stock queda retenido para siempre y nadie más puede comprar.
+En **coreografía**, cada servicio reacciona a eventos del anterior (bajo acoplamiento, ideal para 2 o 3 pasos simples). En **orquestación**, un coordinador central (`PedidoSagaOrquestador`) dirige la máquina de estados y dispara `liberarReserva(...)` si el cobro falla, evitando flujos ocultos difíciles de depurar.
 
-**Modelo mental:** Una **Saga** es reservar un viaje con vuelo y hotel por separado: si el hotel rechaza el pago, no retrocedes el tiempo; ejecutas una **compensación** (cancelar el vuelo ya reservado) para volver a un estado consistente de negocio.
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia de Saga compensada, contrato Expand & Contract y replay controlado desde DLT](./figures/ms11-sagas-expand-dlt.png)
+
+**Recorrido interactivo — del inventario bloqueado a la compensación automática en Saga:**
+
+```animacion
+ms11-sagas
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Compensación `liberarReserva(pedidoId)` | Deshace la reserva de stock cuando falla el cobro | El inventario queda bloqueado indefinidamente ante tarjetas rechazadas |
+| Fase **Expand** antes de **Contract** | Permite convivir a consumidores v1 y v2 durante el despliegue | Renombrar un campo rompe en producción a servicios que aún no se actualizan |
+| Desplegar el fix antes del *redrive* DLT | Asegura que el reproceso resuelva los mensajes fallidos | Reenviar mensajes con el mismo bug crea un bucle infinito de fallos |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  S1["1. Pedido PENDIENTE"] --> S2["2. Reservar Stock"]
-  S2 --> S3{"3. Cobrar Pago"}
-  S3 -->|"Aprobado"| Ok["4. Pedido CONFIRMADO"]
-  S3 -->|"Rechazado"| Comp["Compensación: Liberar Stock + Pedido CANCELADO"]
+  Ini["Pedido CREADO"] --> Stock["1. Reservar stock"]
+  Stock --> Pago{"2. Cobrar pago"}
+  Pago -->|"OK"| Fin["COMPLETADA"]
+  Pago -->|"Rechazado"| Comp["3. Compensar: liberar stock -> COMPENSADA"]
 ```
 
-1. **Definir un estado intermedio explícito (`PENDIENTE_PAGO`):** Hace visible la consistencia eventual (el cliente nunca ve «Confirmado» antes de completar la saga).
-2. **Diseñar compensación por cada paso reversible:** `reservarStock` <-> `liberarStock`; el pago rechazado dispara la compensación hacia atrás.
-3. **Hacer idempotente la compensación:** Si `liberarStock(pedidoId)` llega dos veces, solo libera las unidades una sola vez.
-
-#### Conceptos clave
-- **Saga:** Secuencia de transacciones locales en distintos servicios coordinadas por eventos o un orquestador, con transacciones compensatorias ante fallo.
-- **Transacción compensatoria:** Operación semántica inversa (`liberarStock`, `reembolsarPago`) que deshace el efecto de un paso previo ya confirmado.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/java/com/aurora/pedidos
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/java/com/aurora/pedidos/PedidoSagaOrquestador.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/PedidoSagaOrquestador.java`**
 
 ```java
 package com.aurora.pedidos;
 
-import java.util.UUID;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PedidoSagaOrquestador {
-    public enum EstadoSaga { PENDIENTE_PAGO, STOCK_RESERVADO, CONFIRMADO, CANCELADO }
 
-    public record DecisionSaga(EstadoSaga nuevoEstado, String comandoSiguiente) {}
+    private final CatalogoClient catalogo;
+    private final PagosClient pagos;
 
-    public DecisionSaga alRecibirResultadoPago(UUID pedidoId, boolean pagoAprobado) {
-        if (pagoAprobado) {
-            return new DecisionSaga(EstadoSaga.CONFIRMADO, "EMITIR_GUIA_ENVIO:" + pedidoId);
+    public PedidoSagaOrquestador(CatalogoClient catalogo, PagosClient pagos) {
+        this.catalogo = catalogo;
+        this.pagos = pagos;
+    }
+
+    public EstadoSaga ejecutar(Pedido pedido) {
+        catalogo.reservarStock(pedido.getId(), pedido.getSku(), pedido.getCantidad());
+        try {
+            pagos.cobrar(pedido.getId(), pedido.getTotalCentavos());
+            return EstadoSaga.COMPLETADA;
+        } catch (PagoRechazadoException ex) {
+            catalogo.liberarReserva(pedido.getId(), pedido.getSku(), pedido.getCantidad());
+            return EstadoSaga.COMPENSADA;
         }
-        return new DecisionSaga(EstadoSaga.CANCELADO, "COMPENSAR_LIBERAR_STOCK:" + pedidoId);
     }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-./gradlew compileJava
+./gradlew :pedidos-service:test --tests "*PedidoSagaOrquestador*"
 ```
 
-La lógica de decisión de la Saga es una función pura 100 % testeable: si `pagoAprobado` es `false`, transiciona a `CANCELADO` y emite el comando compensatorio `COMPENSAR_LIBERAR_STOCK`.
-
-**Salida esperada:**
-```text
+```salida
+PedidoSagaOrquestadorTest > liberaStockCuandoElPagoEsRechazado() PASSED
 BUILD SUCCESSFUL
 ```
 
-> **Trampa común:** Creer que la compensación borra el registro de la base de datos: en auditoría y contabilidad jamás borras el pedido; transicionas su estado a `CANCELADO` con motivo.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **¿Coreografía u orquestación?** Si tienes más de 3 servicios implicados y reglas condicionales, un orquestador explícito evita el «pinball de eventos» imposible de rastrear.
+1. Simula un `PagoRechazadoException` en la prueba del orquestador. **Debes ver:** el estado final es `COMPENSADA` y `catalogo.liberarReserva(...)` se invoca exactamente una vez.
+2. Verifica que `liberarReserva(pedidoId, ...)` es idempotente: llamarla dos veces por un reintento no devuelve el stock duplicado.
+3. **Si no ves eso:** comprueba que el bloque `catch` captura la excepción de negocio del pago y no oculta errores de red que requieran reintento.
 
-#### Ejercicio verificable 1
-En una Saga `Pedido -> Reservar Stock -> Cobrar Pago`, ¿qué acción compensatoria debe dispararse si falla el cobro?
+---
 
-**Respuesta esperada:** Liberar el stock previamente reservado y marcar el pedido como CANCELADO
+### Tema 2: Evolución de contratos sin caídas: Expand & Contract en HTTP y eventos · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 2: Evolución de contratos sin caídas: Expand & Contract en HTTP y eventos · Avanzado · 45 min
+En microservicios no puedes desplegar cinco equipos en el mismo segundo. Si cambias el nombre de un campo JSON (`monto` → `precioCentavos`) en un solo commit, rompes a todos los consumidores que todavía leen la versión anterior.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El patrón **Expand & Contract** divide cualquier cambio incompatible en tres pasos seguros: primero **Expand** (agregas el campo nuevo manteniendo temporalmente el antiguo); luego migras a todos los consumidores; y finalmente **Contract** (eliminas el campo obsoleto cuando su tráfico llega a cero).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- aplicar el patrón **Expand & Contract** en 3 fases para renombrar campos en APIs o eventos Kafka sin despliegues coordinados
-- garantizar compatibilidad hacia atrás (*backward*) y hacia adelante (*forward*) durante rolling updates
-- configurar `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES = false` para tolerar nuevos campos opcionales
+#### Ejemplos
 
-**Problema real:** Renombras `montoCentavos` a `importeCentavos` en `PedidoCreadoEvent` en un solo commit: `pagos-service` falla al deserializar los eventos nuevos y pierde cobros.
+**Recorrido interactivo — de breaking change en producción a transición Expand & Contract:**
 
-**Modelo mental:** **Expand & Contract** es construir el puente nuevo al lado del viejo: (1) **Expand** — emites ambos campos (`montoCentavos` y `importeCentavos`), (2) migras todos los consumidores al campo nuevo, (3) **Contract** — retiras el campo viejo cuando ya nadie lo lee.
-
-#### Cómo funciona
+```animacion
+ms11-expand-contract
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  F1["1. Expand: emitir montoCentavos + importeCentavos"] --> F2["2. Migrar todos los consumidores a importeCentavos"]
-  F2 --> F3["3. Contract: retirar montoCentavos con seguridad"]
+  E1["1. Expand: publicar monto + precioCentavos"] --> E2["2. Migrar consumidores a precioCentavos"]
+  E2 --> E3["3. Contract: retirar monto sin caídas"]
 ```
 
-1. **Tolerar propiedades desconocidas:** Configura Jackson para ignorar campos nuevos que un consumidor antiguo aún no conoce.
-2. **Nunca cambiar el tipo de un campo existente:** Si `precio` era `long`, no lo conviertas en `String`; añade un campo nuevo.
-3. **Medir tráfico viejo antes de retirar:** Verifica en métricas que ningún cliente consume la versión antigua antes de la fase Contract.
-
-#### Conceptos clave
-- **Expand & Contract:** Estrategia de migración en tres pasos (añadir nuevo junto al viejo -> migrar consumidores -> borrar viejo) para evolucionar contratos y esquemas sin tiempo de inactividad.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/java/com/aurora/pedidos
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/java/com/aurora/pedidos/PedidoEventoV2.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — evento compatible con v1 y v2 (`PedidoCreadoEvent.java`)**
 
 ```java
 package com.aurora.pedidos;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import java.util.UUID;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record PedidoEventoV2(
-    UUID eventId,
-    UUID pedidoId,
-    long montoCentavos,   // campo v1 mantenido durante fase Expand
-    long importeCentavos, // campo v2 nuevo
-    String moneda         // nuevo campo opcional con valor por defecto "USD"
-) {
-    public static PedidoEventoV2 crear(UUID eventId, UUID pedidoId, long centavos, String moneda) {
-        return new PedidoEventoV2(eventId, pedidoId, centavos, centavos, moneda != null ? moneda : "USD");
-    }
-}
+public record PedidoCreadoEvent(
+    String eventId,
+    Long pedidoId,
+    @Deprecated int monto,
+    int precioCentavos
+) {}
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-./gradlew compileJava
+curl -s http://localhost:8082/api/v1/pedidos/501
 ```
 
-Durante toda la fase Expand, los consumidores viejos leen `montoCentavos` y los nuevos leen `importeCentavos` y `moneda` sin fallos ni despliegues sincronizados.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL
+```salida
+{"pedidoId":501,"monto":48500,"precioCentavos":48500}
 ```
 
-> **Trampa común:** Hacer despliegues *big-bang* coordinados donde 4 equipos tienen que desplegar al mismo minuto para que un cambio de campo no rompa el sistema.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`UnrecognizedPropertyException` en consumidor viejo:** Añade `@JsonIgnoreProperties(ignoreUnknown = true)` en los DTOs de entrada/eventos.
+1. Serializa `PedidoCreadoEvent` en fase *Expand* y deserialízalo tanto con un consumidor v1 (que lee `monto`) como con uno v2 (que lee `precioCentavos`). **Debes ver:** ambos consumidores funcionan sin errores.
+2. Verifica que tus consumidores ignoran campos desconocidos (`@JsonIgnoreProperties(ignoreUnknown = true)`) para tolerar futuras expansiones.
+3. **Si no ves eso:** revisa que `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES` esté desactivado en tu configuración de Jackson.
 
-#### Ejercicio verificable 2
-¿Cuáles son las 3 fases del patrón Expand & Contract para renombrar un campo en un evento de microservicios sin caídas?
+---
 
-**Respuesta esperada:** 1. Expand (emitir campo nuevo junto al viejo), 2. Migrar todos los consumidores al nuevo, 3. Contract (eliminar el viejo)
+### Tema 3: Reproceso seguro (Replay) desde DLT y prevención de efectos duplicados · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Reproceso seguro (Replay) desde DLT y prevención de efectos duplicados · Avanzado · 45 min
+Cuando un mensaje falla tras agotar sus reintentos, Spring Kafka lo aparta en una **Dead Letter Topic (DLT)** para no atascar al resto de pedidos. El error más grave en operación es lanzar un *redrive* (reenvío masivo desde la DLT) **antes de desplegar la corrección del bug**: los mensajes vuelven a fallar en masa y saturan las alertas.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El protocolo seguro de *replay* sigue cuatro pasos: 1) inspeccionar la causa raíz en la cabecera `kafka_dlt-exception-message`, 2) desplegar el código corregido, 3) confirmar que el consumidor deduplica por `eventId`, y 4) reprocesar primero un lote pequeño (canario) antes de vaciar la DLT.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- diseñar un procedimiento operativo seguro para reprocesar eventos fallidos desde un Dead Letter Topic (DLT)
-- evitar que un replay reenvíe correos masivos o cobre dos veces apoyándote en el patrón Inbox
-- separar errores transitorios reprocesables de errores permanentes de negocio
+#### Ejemplos
 
-**Problema real:** Se corrige un bug en `pagos-service`, se reprocesan los últimos 1,000 eventos de Kafka y se envían 900 correos duplicados a pedidos que ya habían funcionado bien.
+**Recorrido interactivo — por qué nunca hacer redrive antes del fix y cómo reprocesar seguro:**
 
-**Modelo mental:** El replay seguro combina dos cinturones de seguridad: (1) solo re-inyectas desde la DLT los eventos que realmente fallaron (no el tópico completo salvo proyecciones de lectura), y (2) el patrón Inbox descarta automáticamente cualquier `eventId` ya completado.
-
-#### Cómo funciona
+```animacion
+ms11-dlt-replay
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Dlt["aurora.pedidos.dlt"] --> Fix["1. Desplegar fix en pagos-service"]
-  Fix --> Redrive["2. Redrive controlado a tópico principal"]
-  Redrive --> Inbox["3. Inbox absorbe duplicados y procesa solo pendientes"]
+  DLT["pagos.dlt (mensajes fallidos)"] --> Fix["1. Desplegar fix en pagos-service"]
+  Fix --> Can["2. Replay canario (--limit 10)"]
+  Can --> OK["3. Deduplicación por eventId -> lag 0"]
 ```
 
-1. **Inspeccionar headers de error en DLT:** Spring Kafka añade `kafka_dlt-exception-message` y `kafka_dlt-original-topic` a cada evento en DLT.
-2. **Corregir primero la causa raíz:** Nunca reproceses la DLT antes de desplegar el fix, o volverán todos a caer en DLT.
-3. **Acelerar de forma acotada (*rate-limited redrive*):** Reinyectar 50,000 mensajes de golpe puede tumbar la base de datos; hazlo por lotes controlados.
-
-#### Conceptos clave
-- **Redrive / Replay:** Re-inyección controlada de eventos fallidos desde la DLT o el log histórico para completar su procesamiento tras corregir un defecto.
-- **Proyección de lectura:** Tabla desnormalizada construida a partir de eventos que puede reconstruirse desde cero mediante replay sin efectos externos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+**Archivo — procedimiento de replay controlado (`runbook-replay-dlt.sh`)**
 
 ```bash
-mkdir -p pagos-service/src/main/java/com/aurora/pagos
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 1. Verificar que la versión corregida está desplegada
+curl -fsS http://localhost:8083/actuator/health >/dev/null
+
+# 2. Reprocesar primero un lote pequeño (canario)
+./scripts/redrive-dlt.sh --from pagos.dlt --to pagos.events --limit 10
 ```
-
-**Paso 2 — Escribe `pagos-service/src/main/java/com/aurora/pagos/DltAuditor.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```java
-package com.aurora.pagos;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.kafka.support.KafkaHeaders;
-import org.springframework.messaging.handler.annotation.Header;
-import org.springframework.stereotype.Component;
-
-@Component
-public class DltAuditor {
-    private static final Logger log = LoggerFactory.getLogger(DltAuditor.class);
-
-    public void registrarFalloDlt(
-            String payload,
-            @Header(name = KafkaHeaders.DLT_ORIGINAL_TOPIC, required = false) String topicoOrigen,
-            @Header(name = KafkaHeaders.DLT_EXCEPTION_MESSAGE, required = false) String motivo) {
-        log.error("Evento en DLT origen={} motivo={} payloadSize={}", topicoOrigen, motivo, payload.length());
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-./gradlew compileJava
+bash scripts/runbook-replay-dlt.sh
 ```
 
-Capturar `DLT_ORIGINAL_TOPIC` y `DLT_EXCEPTION_MESSAGE` te dice al instante qué falló sin volcar datos sensibles del payload entero.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL
+```salida
+10/10 mensajes reprocesados sin cobros duplicados
+pagos.dlt lag = 0
 ```
 
-**Trampa común:** Reprocesar a ciegas sin comprobar si el evento tiene efectos secundarios externos (emails/SMS/pagos) no protegidos por idempotencia.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Un evento en DLT nunca podrá procesarse (datos corruptos irreparables):** Archívalo fuera de la DLT con ticket de auditoría para mantener la DLT en `0`.
+1. Confirma en los logs del consumidor que cada mensaje reenviado conserva su `eventId` original para que `eventos_procesados` evite duplicados.
+2. Verifica tras el lote canario que `pagos.dlt` no vuelve a recibir los mismos mensajes con la misma excepción.
+3. **Si no ves eso:** detén el *redrive* inmediatamente y revisa `kafka_dlt-exception-stacktrace` antes de reintentar.
 
-#### Ejercicio verificable 3
-¿Por qué nunca debes ejecutar un *redrive* de la DLT antes de desplegar la corrección del bug en el consumidor?
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Respuesta esperada:** Porque todos los mensajes volverían a fallar de inmediato generando ruido y regresando a la DLT
-
-</details>
-
-#### Detecta el error
-Un evento de dominio se publica en Kafka fuera de la transacción de base de datos sin patrón *Outbox*, quedando inconsistente si falla el broker.
-
+1. **Predice:** si en `PedidoSagaOrquestador` comentas la línea `catalogo.liberarReserva(...)` dentro del `catch (PagoRechazadoException)` y corres la prueba de rechazo de pago, ¿qué estado queda inconsistente en el sistema?
+2. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa cómo falla la aserción de compensación dejando el stock bloqueado, y restaura la línea.
