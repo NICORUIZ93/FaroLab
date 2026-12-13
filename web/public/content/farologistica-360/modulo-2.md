@@ -442,6 +442,15 @@ Gradle multi-proyecto listo:
 - PedidoController + PedidoAsignacionService implementados completos
 ```
 
+**Evidencia real de compilación y pruebas con JDK 25 (sin carpeta `certs/`):**
+
+```salida
+> Task :conductores-service:test
+> Task :pedidos-service:compileJava
+> Task :pedidos-service:test
+BUILD SUCCESSFUL in 13s
+```
+
 #### Comprueba que funciona
 
 1. Observa en `PedidoController`: `cargarEvidencia` delega en `EvidenciaService` (que construirás en el Módulo 5; si quieres compilar antes del Módulo 5, crea las interfaces mínimas o implementa todo el backend en secuencia hasta el Módulo 5).
@@ -969,6 +978,12 @@ curl -sS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key 
 {"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}
 (Sin --cert y --key, la conexión es rechazada en el handshake TLS)
 ```
+
+**Evidencia real en CI (`farologistica-live`):**
+
+- `Generate local mTLS certificates` (`./scripts/generate-certs.sh`) → **success**
+- `Wait for Keycloak and backend services` (`:8180`, mTLS `:8082`, `:8081`) → **success**
+- `verify-live.sh` (rechazo sin certificado cliente + `200 OK` con `pedidos.crt`) → **success**
 
 #### Comprueba que funciona
 

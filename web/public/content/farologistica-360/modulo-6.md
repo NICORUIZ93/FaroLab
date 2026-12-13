@@ -745,6 +745,17 @@ flowchart LR
 ✓ farologistica-live: verify-live.sh y verify-cloud-local.sh exit 0
 ```
 
+**Evidencia real de ejecución completa en GitHub Actions (los 4 jobs en verde):**
+
+| Job de CI | Qué verificó en ejecución real | Resultado |
+|---|---|---|
+| `web` | `validate:content`, tests FaroLab, `test:farologistica`, builds y Playwright E2E | `success` |
+| `farologistica-backend` | JDK 25 + `./gradlew test` (`ConductoresServiceApplicationTests` y `PedidoAccessTest`) | `success` |
+| `farologistica-mobile` | Flutter 3.50.1 + `flutter analyze` + `flutter test` | `success` |
+| `farologistica-live` | Certificados mTLS + Floci + Docker Compose + `verify-live.sh` + `verify-cloud-local.sh` | `success` |
+
+**Para ir más allá:** consulta los registros reales de la ejecución pública en [GitHub Actions CI (#49063917095)](https://github.com/NICORUIZ93/FaroLab/actions/runs/49063917095).
+
 #### Comprueba que funciona
 
 1. Revisa en `.github/workflows/ci.yml` que `farologistica-live` imprime `docker compose ps` y los últimos logs en `if: failure()` antes de ejecutar `down -v`.

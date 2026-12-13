@@ -1747,6 +1747,14 @@ No issues found!
 All tests passed!
 ```
 
+**Evidencia real en CI (`farologistica-mobile` con Flutter 3.50.1):**
+
+- `Install Flutter dependencies` (`flutter pub get`) → **success**
+- `Analyze mobile app` (`flutter analyze`, 0 advertencias) → **success**
+- `Run mobile tests` (`pedido_test.dart`, `offline_store_test.dart` con AES-GCM y `widget_test.dart`) → **success**
+
+La prueba visual final en Android Emulator o iOS Simulator la ejecutas directamente en tu equipo con `adb reverse` y `flutter run` siguiendo el paso anterior.
+
 #### Comprueba que funciona
 
 1. **Hito 75 % completado:** ejecuta `flutter analyze && flutter test`, levanta la app en tu emulador e inicia sesión con `bruno` / `bruno-local-only`.

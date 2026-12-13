@@ -1106,6 +1106,25 @@ Application bundle generation complete.
 Local: http://localhost:4200/
 ```
 
+**Evidencia real de pruebas Vitest y compilación de producción (Node `v22.24.0`):**
+
+```salida
+ ✓ |farologistica-portal| projects/farologistica-portal/src/app/app.spec.ts (2 tests) 80ms
+   ✓ App (2)
+     ✓ should create the app 69ms
+     ✓ renders the logistics operations interface 10ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-AHUV7O7M.js    | main          | 259.15 kB |                71.10 kB
+chunk-OKVFMKAU.js   | -             | 646 bytes |               646 bytes
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+                    | Initial total | 259.80 kB |                71.75 kB
+Application bundle generation complete. [1.716 seconds]
+```
+
 #### Comprueba que funciona
 
 1. **Hito 60 % completado:** ejecuta `npm run test:farologistica && npm run build:farologistica` desde `web/`, luego `npm run start:farologistica`, abre `http://localhost:4200` e inicia sesión con `ana` / `ana-local-only`.

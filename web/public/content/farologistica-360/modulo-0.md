@@ -251,6 +251,16 @@ OpenSSL 3.x
 Python 3.x
 ```
 
+**Evidencia real de entorno validado (referencia para comparar tu terminal):**
+
+```salida
+node --version  -> v22.24.0
+npm --version   -> 10.9.9
+java --version  -> openjdk 25.0.5.1
+```
+
+Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazará el proyecto porque `build.gradle.kts` exige `JavaLanguageVersion.of(25)`.
+
 **Para ir más allá:** [Docker Desktop](https://docs.docker.com/desktop/), [Temurin JDK 25](https://adoptium.net/temurin/releases/), [Node.js](https://nodejs.org/en/download), [Flutter](https://docs.flutter.dev/get-started/install), [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) y [jq](https://jqlang.org/download/).
 
 #### Comprueba que funciona

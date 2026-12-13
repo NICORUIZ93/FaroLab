@@ -536,6 +536,15 @@ HTTP/1.1 200 OK
 Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 ```
 
+**Evidencia real del contrato comprobado en pruebas automáticas (`PedidoAccessTest`):**
+
+- `GET /pedidos` sin token → `401 Unauthorized`
+- `POST /pedidos` con solo `pedidos:read` → `403 Forbidden`
+- `POST /pedidos` con `pedidos:write` → `201 Created`
+- `GET /pedidos/{id}` desde otro usuario → `404 Not Found`
+- `PUT /pedidos/{id}/conductor/1` repetido → `409 Conflict`
+- `POST /pedidos/{id}/evidencias` con SVG falso → `415 Unsupported Media Type`
+
 #### Comprueba que funciona
 
 1. **Hito 25 % completado:** ya tienes creadas las entidades JPA (`Pedido`, `EventoPedido`), ambos repositorios, `ConductorController`, `PedidoExceptionHandler` y los 4 DTOs de entrada/salida.

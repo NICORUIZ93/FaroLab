@@ -204,6 +204,14 @@ Servicios Up: postgres (healthy), keycloak, floci, conductores-service, pedidos-
 verify-live.sh y verify-cloud-local.sh: OK
 ```
 
+**Evidencia real del arranque y desmontaje de la pila completa en CI (`farologistica-live`):**
+
+- `Start FaroLogistica 360 stack` (`docker compose --profile app --profile cloud up -d --build`) → **success**
+- `Wait for Keycloak and backend services` + `verify-live.sh` + `verify-cloud-local.sh` → **success**
+- `Tear down local stack` (`docker compose --profile app --profile cloud down -v`) → **success**
+
+**Para ir más allá:** revisa el despliegue real de contenedores en [GitHub Actions CI (#49063917095)](https://github.com/NICORUIZ93/FaroLab/actions/runs/49063917095).
+
 #### Comprueba que funciona
 
 1. Ejecuta la secuencia completa de arranque en `projects/farologistica-360` y verifica con `docker compose exec pedidos-service id` que el proceso corre como usuario `app`.

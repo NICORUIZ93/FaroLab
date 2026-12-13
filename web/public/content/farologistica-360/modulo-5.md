@@ -799,6 +799,11 @@ cd projects/farologistica-360
 BUILD SUCCESSFUL
 ```
 
+**Evidencia real del flujo completo con Floci en CI (`farologistica-live`):**
+
+- `Start Floci and bootstrap local cloud resources` (`bootstrap-cloud-local.sh`) → **success**
+- `Run live API, mTLS, and evidence acceptance checks` (`verify-cloud-local.sh` valida carga PNG `202`, reintento idempotente, `s3api head-object` en Floci y estado final `PROCESADA` en PostgreSQL) → **success**
+
 #### Comprueba que funciona
 
 1. **Hito 85 % completado:** todo el backend Java (ambos microservicios, seguridad, outbox y worker) está completo y compila con `./gradlew test`.
