@@ -74,6 +74,8 @@ import { SB15_BATCH_MAPPING, SB15_DONDE_ESTAMOS, SB15_ERROR_CAMPO, SB15_ESQUEMA,
 import { SB16_AUTHORIZATION_SERVER, SB16_DONDE_ESTAMOS, SB16_ERROR_ISSUER, SB16_OAUTH2_OIDC, SB16_PRE_AUTHORIZE, SB16_RESOURCE_SERVER, SB16_SECRETOS } from './codigo-vivo/spring-boot-16';
 import { SB17_CDS, SB17_DOCKER_CAPAS, SB17_DONDE_ESTAMOS, SB17_ERROR_INTERNA, SB17_EVENTOS, SB17_MODULOS, SB17_VERIFY } from './codigo-vivo/spring-boot-17';
 import { SB18_DOCKER, SB18_DONDE_ESTAMOS, SB18_ENTREGAR, SB18_ERROR_DOCKER, SB18_EVENTO, SB18_FLUJO_CURL, SB18_PUNTA_A_PUNTA } from './codigo-vivo/spring-boot-18';
+import { SB18_ELEGIR_RT, SB18_SSE, SB18_WEBSOCKETS } from './codigo-vivo/spring-boot-19-realtime';
+import { SB19_GRPC, SB19_OLLAMA, SB19_SOAP } from './codigo-vivo/spring-boot-20-protocolos';
 import { SB09_CACHEABLE, SB09_DONDE_ESTAMOS, SB09_REDIS, SB09_RESTCLIENT, SB09_RETRYABLE, SB09_TIMEOUTS, SB09_TIMEOUT_DEFECTO } from './codigo-vivo/spring-boot-09';
 import { SB10_ASYNC, SB10_ASYNC_MISMO_BEAN, SB10_COMPLETABLE_FUTURE, SB10_DONDE_ESTAMOS, SB10_MDC, SB10_VIRTUALES } from './codigo-vivo/spring-boot-10';
 import { SB11_COLAS, SB11_DLQ, SB11_DONDE_ESTAMOS, SB11_JSON, SB11_RABBIT_LISTENER, SB11_RABBIT_TEMPLATE, SB11_REINTENTO_SIN_FIN } from './codigo-vivo/spring-boot-11';
@@ -610,6 +612,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb18-flujo-curl': { title: ANIMATION_TITLES['sb18-flujo-curl'], component: CodigoVivoComponent, inputs: { config: SB18_FLUJO_CURL } },
   'sb18-docker': { title: ANIMATION_TITLES['sb18-docker'], component: CodigoVivoComponent, inputs: { config: SB18_DOCKER } },
   'sb18-error-docker': { title: ANIMATION_TITLES['sb18-error-docker'], component: CodigoVivoComponent, inputs: { config: SB18_ERROR_DOCKER } },
+  'sb18-websockets': { title: ANIMATION_TITLES['sb18-websockets'], component: CodigoVivoComponent, inputs: { config: SB18_WEBSOCKETS } },
+  'sb18-sse': { title: ANIMATION_TITLES['sb18-sse'], component: CodigoVivoComponent, inputs: { config: SB18_SSE } },
+  'sb18-elegir-rt': { title: ANIMATION_TITLES['sb18-elegir-rt'], component: CodigoVivoComponent, inputs: { config: SB18_ELEGIR_RT } },
+  'sb19-grpc': { title: ANIMATION_TITLES['sb19-grpc'], component: CodigoVivoComponent, inputs: { config: SB19_GRPC } },
+  'sb19-soap': { title: ANIMATION_TITLES['sb19-soap'], component: CodigoVivoComponent, inputs: { config: SB19_SOAP } },
+  'sb19-ollama': { title: ANIMATION_TITLES['sb19-ollama'], component: CodigoVivoComponent, inputs: { config: SB19_OLLAMA } },
   'sb09-donde-estamos': { title: ANIMATION_TITLES['sb09-donde-estamos'], component: CodigoVivoComponent, inputs: { config: SB09_DONDE_ESTAMOS } },
   'sb09-restclient': { title: ANIMATION_TITLES['sb09-restclient'], component: CodigoVivoComponent, inputs: { config: SB09_RESTCLIENT } },
   'sb09-timeouts': { title: ANIMATION_TITLES['sb09-timeouts'], component: CodigoVivoComponent, inputs: { config: SB09_TIMEOUTS } },

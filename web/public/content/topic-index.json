@@ -6276,6 +6276,34 @@
     ],
     "18": [
       {
+        "title": "WebSockets bidireccionales con STOMP en Spring Boot",
+        "fragment": "tema-1-websockets-bidireccionales-con-stomp-en-spring-boot"
+      },
+      {
+        "title": "Server-Sent Events (SSE) con SseEmitter",
+        "fragment": "tema-2-server-sent-events-sse-con-sseemitter"
+      },
+      {
+        "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
+        "fragment": "tema-3-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+      }
+    ],
+    "19": [
+      {
+        "title": "gRPC y Protocol Buffers sobre HTTP/2",
+        "fragment": "tema-1-grpc-y-protocol-buffers-sobre-http-2"
+      },
+      {
+        "title": "Web Services SOAP y WSDL con Spring-WS (entornos corporativos)",
+        "fragment": "tema-2-web-services-soap-y-wsdl-con-spring-ws-entornos-corporativos"
+      },
+      {
+        "title": "Integración con modelos LLM locales (Ollama) mediante RestClient",
+        "fragment": "tema-3-integracion-con-modelos-llm-locales-ollama-mediante-restclient"
+      }
+    ],
+    "20": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },
