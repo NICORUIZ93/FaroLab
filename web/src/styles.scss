@@ -1,47 +1,47 @@
-// Identidad «plataforma de cursos»: fondo claro, un solo color de acción (verde),
-// azul oscuro para portadas y grises neutros. Una sola familia tipográfica (Figtree).
+// Identidad editorial técnica (estilo Stripe Docs / VitePress): blanco puro,
+// líneas finas de 1px, alto contraste de tinta y un único acento sobrio azul tinta.
 
 :root,
 :root[data-theme='light'] {
-  --bg: #f6f7f9;
+  --bg: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-subtle: #eef0f4;
-  --bg-glass: rgba(255, 255, 255, 0.94);
-  --bg-instrument: #0f1a2b;
+  --bg-subtle: #f4f4f5;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-instrument: #111318;
   --mesh-hero: none;
 
-  --text: #141a23;
-  --text-secondary: #4a5466;
-  --text-faint: #6b7486;
+  --text: #09090b;
+  --text-secondary: #3f3f46;
+  --text-faint: #71717a;
 
-  --accent: #0b7a55;
-  --accent-hover: #075e41;
-  --accent-soft: #e8f6f0;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
   --accent-contrast: #ffffff;
-  --accent-strong: #0e9f6e;
-  --accent-2: #1f3a5f;
-  --accent-2-soft: #eaf0f7;
+  --accent-strong: #2563eb;
+  --accent-2: #0f172a;
+  --accent-2-soft: #f1f5f9;
 
-  --success: #0b7a55;
-  --success-soft: #e8f6f0;
-  --warning: #a8621a;
-  --warning-soft: #fdf3e6;
-  --error: #c0362c;
-  --error-soft: #fdecea;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --error: #b91c1c;
+  --error-soft: #fef2f2;
 
-  --border: #e5e8ee;
-  --border-strong: #d5dae2;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
 
-  --shadow-sm: 0 1px 2px rgba(20, 26, 35, 0.05);
-  --shadow-md: 0 8px 24px -12px rgba(20, 26, 35, 0.14);
-  --shadow-lg: 0 20px 48px -20px rgba(20, 26, 35, 0.2);
-  --glow: 0 0 0 3px rgba(14, 159, 110, 0.22);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-md: 0 4px 12px rgba(9, 9, 11, 0.06);
+  --shadow-lg: 0 12px 32px rgba(9, 9, 11, 0.1);
+  --glow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 
-  --math-bg: #f6f7f9;
-  --code-bg: #0f1a2b;
-  --code-text: #e2e8f0;
-  --grad: #0e9f6e;
-  --transition: 0.18s ease;
+  --math-bg: #fafafa;
+  --code-bg: #111318;
+  --code-text: #e4e4e7;
+  --grad: #2563eb;
+  --transition: 0.15s ease;
 
   --font-display: 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -51,54 +51,60 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #11161e;
-  --bg-elevated: #19202b;
-  --bg-subtle: #212a37;
-  --bg-glass: rgba(25, 32, 43, 0.94);
-  --bg-instrument: #0b1018;
+  --bg: #09090b;
+  --bg-elevated: #111114;
+  --bg-subtle: #18181b;
+  --bg-glass: rgba(9, 9, 11, 0.9);
+  --bg-instrument: #09090b;
 
-  --text: #e9edf3;
-  --text-secondary: #aeb7c6;
-  --text-faint: #8691a3;
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-faint: #71717a;
 
-  --accent: #3ccf96;
-  --accent-hover: #6fe0b3;
-  --accent-soft: rgba(60, 207, 150, 0.13);
-  --accent-contrast: #0b1a13;
-  --accent-strong: #2fb985;
-  --accent-2: #9fbbe0;
-  --accent-2-soft: rgba(159, 187, 224, 0.13);
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-contrast: #09090b;
+  --accent-strong: #3b82f6;
+  --accent-2: #cbd5e1;
+  --accent-2-soft: rgba(148, 163, 184, 0.12);
 
-  --success: #3ccf96;
-  --success-soft: rgba(60, 207, 150, 0.13);
-  --warning: #f0b45c;
-  --warning-soft: rgba(240, 180, 92, 0.12);
-  --error: #ff8f86;
-  --error-soft: rgba(255, 143, 134, 0.12);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --error: #f87171;
+  --error-soft: rgba(248, 113, 113, 0.12);
 
-  --border: #2a3342;
-  --border-strong: #3a4556;
+  --border: #27272a;
+  --border-strong: #3f3f46;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 20px 48px -20px rgba(0, 0, 0, 0.7);
-  --glow: 0 0 0 3px rgba(60, 207, 150, 0.25);
-  --math-bg: #212a37;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.6);
+  --glow: 0 0 0 3px rgba(59, 130, 246, 0.28);
+  --math-bg: #111114;
+  --grad: #3b82f6;
 }
 
 :root[data-theme='sepia'] {
-  --bg: #f4efe4;
-  --bg-elevated: #fdfaf3;
-  --bg-subtle: #ebe3d2;
-  --bg-glass: rgba(253, 250, 243, 0.94);
+  --bg: #faf6ed;
+  --bg-elevated: #fcf9f2;
+  --bg-subtle: #f1eadb;
+  --bg-glass: rgba(250, 246, 237, 0.94);
 
-  --text: #2a2116;
-  --text-secondary: #5e4f3c;
-  --text-faint: #7d6c56;
+  --text: #1f1a14;
+  --text-secondary: #534636;
+  --text-faint: #7a6b57;
 
-  --border: #e0d6c2;
-  --border-strong: #cfc1a6;
-  --math-bg: #f4efe4;
+  --accent: #1e3a8a;
+  --accent-hover: #172554;
+  --accent-soft: rgba(30, 58, 138, 0.09);
+  --accent-strong: #1d4ed8;
+
+  --border: #e3dac7;
+  --border-strong: #cfc2a9;
+  --math-bg: #f3ede0;
 }
 
 :root {

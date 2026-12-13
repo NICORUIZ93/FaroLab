@@ -12,12 +12,12 @@
 .cv {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid var(--cv-line);
-  border-radius: 18px;
-  background: var(--bg-elevated, #fff);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  border-radius: 10px;
+  background: var(--bg-subtle, #f4f4f5);
+  box-shadow: none;
   color: var(--cv-ink);
   font-family: var(--font-sans, system-ui, sans-serif);
 }

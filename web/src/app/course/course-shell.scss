@@ -121,12 +121,12 @@
 .shell-sidebar {
   position: sticky;
   top: $th;
-  width: clamp(276px, 21vw, 308px);
+  width: clamp(276px, 21vw, 304px);
   height: calc(100vh - #{$th});
   flex-shrink: 0;
   padding: 20px 16px 40px;
   border-right: 1px solid $bd;
-  background: $wh;
+  background: color-mix(in srgb, var(--bg-subtle) 45%, var(--bg));
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: $bd2 transparent;
