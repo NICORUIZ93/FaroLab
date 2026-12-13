@@ -87,6 +87,9 @@ import { MS03_CONSUMIR, MS03_CONTRATO, MS03_DONDE_ESTAMOS, MS03_EVENTOS_DE_DOMIN
 import { MS04_CONFIG_SERVER, MS04_DONDE_ESTAMOS, MS04_EUREKA, MS04_LOADBALANCED, MS04_NO_REGISTRADO, MS04_PERFILES } from './codigo-vivo/microservicios-04';
 import { MS05_BFF, MS05_DONDE_ESTAMOS, MS05_FILTROS, MS05_GATEWAY, MS05_RATE_LIMITING, MS05_RUTAS, MS05_RUTA_NO_COINCIDE } from './codigo-vivo/microservicios-05';
 import { MS06_BULKHEAD, MS06_CIRCUIT_BREAKER, MS06_DONDE_ESTAMOS, MS06_ERROR_REINTENTOS, MS06_FALLBACK, MS06_RETRY, MS06_TIMELIMITER } from './codigo-vivo/microservicios-06';
+import { MS07_BOLA, MS07_MTLS, MS07_ZERO_TRUST } from './codigo-vivo/microservicios-07';
+import { MS08_LOGS_SLO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
+import { MS09_BFF, MS09_GATEWAY, MS09_RATE_LIMIT } from './codigo-vivo/microservicios-09';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 
@@ -688,6 +691,15 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms06-timelimiter': { title: ANIMATION_TITLES['ms06-timelimiter'], component: CodigoVivoComponent, inputs: { config: MS06_TIMELIMITER } },
   'ms06-bulkhead': { title: ANIMATION_TITLES['ms06-bulkhead'], component: CodigoVivoComponent, inputs: { config: MS06_BULKHEAD } },
   'ms06-error-reintentos': { title: ANIMATION_TITLES['ms06-error-reintentos'], component: CodigoVivoComponent, inputs: { config: MS06_ERROR_REINTENTOS } },
+  'ms07-zero-trust': { title: ANIMATION_TITLES['ms07-zero-trust'], component: CodigoVivoComponent, inputs: { config: MS07_ZERO_TRUST } },
+  'ms07-bola': { title: ANIMATION_TITLES['ms07-bola'], component: CodigoVivoComponent, inputs: { config: MS07_BOLA } },
+  'ms07-mtls': { title: ANIMATION_TITLES['ms07-mtls'], component: CodigoVivoComponent, inputs: { config: MS07_MTLS } },
+  'ms08-tracing': { title: ANIMATION_TITLES['ms08-tracing'], component: CodigoVivoComponent, inputs: { config: MS08_TRACING } },
+  'ms08-red-metrics': { title: ANIMATION_TITLES['ms08-red-metrics'], component: CodigoVivoComponent, inputs: { config: MS08_RED_METRICS } },
+  'ms08-logs-slo': { title: ANIMATION_TITLES['ms08-logs-slo'], component: CodigoVivoComponent, inputs: { config: MS08_LOGS_SLO } },
+  'ms09-gateway': { title: ANIMATION_TITLES['ms09-gateway'], component: CodigoVivoComponent, inputs: { config: MS09_GATEWAY } },
+  'ms09-rate-limit': { title: ANIMATION_TITLES['ms09-rate-limit'], component: CodigoVivoComponent, inputs: { config: MS09_RATE_LIMIT } },
+  'ms09-bff': { title: ANIMATION_TITLES['ms09-bff'], component: CodigoVivoComponent, inputs: { config: MS09_BFF } },
   'ms12-donde-estamos': { title: ANIMATION_TITLES['ms12-donde-estamos'], component: CodigoVivoComponent, inputs: { config: MS12_DONDE_ESTAMOS } },
   'ms12-imagen': { title: ANIMATION_TITLES['ms12-imagen'], component: CodigoVivoComponent, inputs: { config: MS12_IMAGEN } },
   'ms12-compose': { title: ANIMATION_TITLES['ms12-compose'], component: CodigoVivoComponent, inputs: { config: MS12_COMPOSE } },

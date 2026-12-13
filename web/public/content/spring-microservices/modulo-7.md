@@ -1,52 +1,47 @@
 # Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS
 
+**Objetivo:** aplicar seguridad Zero-Trust en `aurora-spring-ms` validando JWT con JWKS en cada servicio, impidiendo fugas de datos entre clientes (BOLA), propagando identidad con Token Relay y cifrando tráfico interno con mTLS recargable.
+
 ## Aprende construyendo
 
-### Tema 1: Zero-Trust: cada microservicio valida su propio JWT con JWKS · Intermedio · 50 min
+### Tema 1: Zero-Trust: cada microservicio valida su propio JWT con JWKS · Integración · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender por qué confiar únicamente en el API Gateway («perímetro duro, interior blando») es peligroso
-- configurar cada microservicio como `OAuth2 Resource Server` validando JWT contra `jwk-set-uri`
-- mantener `deny-by-default` dejando únicamente `/actuator/health/**` accesible para probes internas
+Confiar únicamente en el API Gateway («perímetro duro, interior blando») deja expuesta toda la red privada ante un fallo SSRF o un contenedor comprometido. **Zero-Trust** significa que cada microservicio (`catalogo-service`, `pedidos-service`, `pagos-service`) actúa como su propio **OAuth2 Resource Server** y verifica la firma del JWT.
 
-**Problema real:** El equipo valida JWT únicamente en `gateway-service` y deja `pedidos-service` completamente abierto en red interna; un fallo SSRF expone toda la API interna.
+La validación asimétrica (RS256/ES256) ocurre localmente en microsegundos usando la clave pública cacheada desde `jwk-set-uri` (**JWKS**), sin hacer llamadas extra al servidor de identidad por cada petición. Además aplicamos **deny-by-default**: toda ruta exige autenticación salvo `/actuator/health/**` para probes de salud.
 
-**Modelo mental:** **Zero-Trust** significa que incluso dentro del edificio cada oficina (`catalogo`, `pedidos`, `pagos`) revisa tu credencial JWT localmente usando la clave pública cacheada (JWKS), sin hacer llamadas extra al servidor de identidad.
+Nunca aceptes cabeceras planas sin firma como `X-User-Id: admin` suponiendo que solo el Gateway las envía.
 
-#### Cómo funciona
+#### Ejemplos
+
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia de seguridad Zero-Trust en aurora-spring-ms: 401 sin JWT, 404 por control BOLA y mTLS activo](./figures/ms07-zero-trust-mtls.png)
+
+**Recorrido interactivo — del error típico con cabeceras planas a Resource Server con JWKS:**
+
+```animacion
+ms07-zero-trust
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `oauth2ResourceServer(jwt)` por servicio | Verifica la firma criptográfica localmente con JWKS | Un atacante en red interna falsifica cabeceras como `X-User-Id` |
+| `hasAuthority("SCOPE_pedidos:write")` | Exige permisos granulares por ruta y verbo HTTP | Un token de solo lectura podría crear o modificar pedidos |
+| `SessionCreationPolicy.STATELESS` | Evita sesiones en memoria que rompen el escalado horizontal | El servicio consume RAM por usuario y falla detrás de un balanceador |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  GW["gateway-service"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service valida firma JWKS + scopes"]
-  Ped -->|"Propaga token / mTLS"| Cat["catalogo-service valida firma JWKS"]
+  GW["gateway-service (:8080)"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service (:8082) valida JWKS + scopes"]
+  Ped -->|"Propaga token / mTLS"| Cat["catalogo-service (:8081) valida JWKS"]
 ```
 
-1. **Activar `oauth2ResourceServer(o -> o.jwt(...))` en cada servicio:** La validación de firma asimétrica (RS256/ES256) ocurre localmente en microsegundos.
-2. **Comprobar scopes mínimos por ruta:** `POST /api/v1/pedidos` exige `hasAuthority("SCOPE_pedidos:write")`.
-3. **Separar puerto de Actuator si es posible:** `management.server.port: 9082` aísla `/actuator/**` del tráfico de usuarios.
-
-#### Conceptos clave
-- **Zero-Trust:** Modelo de seguridad («nunca confíes, verifica siempre») donde ninguna petición interna se considera confiable solo por venir de la red privada.
-- **Token Relay:** Propagación segura del `Authorization: Bearer <jwt>` recibido hacia el microservicio vecino para conservar el contexto del usuario.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/java/com/aurora/pedidos
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/java/com/aurora/pedidos/PedidosSecurityConfig.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/PedidosSecurityConfig.java`**
 
 ```java
 package com.aurora.pedidos;
@@ -63,6 +58,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableMethodSecurity
 public class PedidosSecurityConfig {
+
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
@@ -79,214 +75,164 @@ public class PedidosSecurityConfig {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-./gradlew compileJava
+cd ~/labs/spring-microservices/aurora-spring-ms
+./gradlew :pedidos-service:compileJava
+curl -i -X POST http://localhost:8082/api/v1/pedidos
 ```
 
-`pedidos-service` exige el scope exacto `pedidos:write` al crear pedidos y rechaza toda ruta no autorizada explícitamente.
-
-**Salida esperada:**
-```text
+```salida
+> Task :pedidos-service:compileJava
 BUILD SUCCESSFUL
+
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer
 ```
 
-> **Trampa común:** Aceptar cabeceras sin firma como `X-User-Id: admin` confiando en que solo el Gateway puede enviarlas: si alguien alcanza el servicio directamente, falsifica cualquier identidad.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`403 Forbidden` teniendo un JWT válido:** Inspecciona el claim `scope` del JWT y recuerda que Spring añade el prefijo `SCOPE_` por defecto.
+1. Envía `POST http://localhost:8082/api/v1/pedidos` sin cabecera `Authorization`. **Debes ver:** `HTTP/1.1 401 Unauthorized`.
+2. Envía la misma petición con un JWT válido que solo tenga el scope `pedidos:read`. **Debes ver:** `HTTP/1.1 403 Forbidden`.
+3. **Si no ves eso:** inspecciona el claim `scope` del JWT y recuerda que Spring Security añade automáticamente el prefijo `SCOPE_` al convertir scopes en `GrantedAuthority`.
 
-#### Ejercicio verificable 1
-¿Por qué es peligroso autenticar microservicios internos confiando únicamente en una cabecera plana `X-User-Id` enviada por el Gateway?
+---
 
-**Respuesta esperada:** Porque cualquier proceso o atacante con acceso a la red interna puede falsificar esa cabecera sin firma criptográfica
+### Tema 2: Propagación de identidad y control de propiedad BOLA en consultas distribuidas · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Propagación de identidad y control de propiedad BOLA en consultas distribuidas · Avanzado · 45 min
+Validar que el JWT sea auténtico no basta: si un usuario consulta `GET /api/v1/pedidos/{otroId}` y el servicio no verifica que el pedido le pertenece, ocurre una vulnerabilidad **BOLA** (*Broken Object Level Authorization*, OWASP API1:2023).
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+La regla es directa: el claim `sub` (`jwt.getSubject()`) es la identidad inmutable del dueño. Al crear un pedido estampas `clienteId = jwt.getSubject()`, y en toda consulta o cambio posterior filtras por `(id, clienteId)` devolviendo `404 Not Found` cuando no coincide para no revelar si el ID pertenece a otra persona.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- extraer `jwt.getSubject()` como dueño real al crear y consultar pedidos en `pedidos-service`
-- propagar el token hacia servicios vecinos mediante un `ClientHttpRequestInterceptor` en `RestClient`
-- evitar fugas de datos entre clientes (*multi-tenant* / BOLA) con pruebas automatizadas
+Cuando `pedidos-service` llama a `catalogo-service`, un `ClientHttpRequestInterceptor` en `RestClient` propaga el token `Bearer` (**Token Relay**) manteniendo la trazabilidad del usuario real.
 
-**Problema real:** Un usuario envía `GET /api/v1/pedidos/{otroUuid}` y el servicio devuelve el pedido porque solo validó que el JWT era válido sin comprobar que `pedido.clienteId.equals(jwt.getSubject())`.
+#### Ejemplos
 
-**Modelo mental:** El `sub` del JWT es tu cédula sellada: `pedidos-service` estampa esa cédula al crear el pedido y exige que coincida en toda consulta posterior.
+**Recorrido interactivo — del fallo BOLA al filtro por `sub` y Token Relay:**
 
-#### Cómo funciona
+```animacion
+ms07-bola
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Jwt["@AuthenticationPrincipal Jwt (sub=u-42)"] --> Q["SELECT ... WHERE id = :id AND cliente_id = 'u-42'"]
-  Q -->|"Otro dueño"| R404["404 / 403 BOLA bloqueado"]
+  Cli["Usuario B (sub=user-b)"] -->|"GET /pedidos/99"| Ped["pedidos-service"]
+  Ped -->|"findByIdAndClienteId(99, user-b)"| DB[(PostgreSQL)]
+  DB -->|"0 filas"| R404["404 Not Found (sin fuga BOLA)"]
 ```
 
-1. **Fijar `cliente_id` desde `jwt.getSubject()`:** Nunca lo aceptes desde el cuerpo de la petición.
-2. **Filtrar por `cliente_id` en el repositorio:** `findByIdAndClienteId(id, jwt.getSubject())` cierra BOLA en una línea.
-3. **Propagar cabecera `Authorization` solo a hosts internos de confianza:** Jamás reenvíes el JWT del usuario hacia APIs de terceros externas.
-
-#### Conceptos clave
-- **Token Leakage:** Fuga crítica que ocurre al reenviar el `Authorization: Bearer` de un usuario hacia un servicio externo de terceros.
-- **`ClientHttpRequestInterceptor`:** Interceptor de `RestClient` que añade cabeceras comunes (como `Authorization` o `X-Request-Id`) a las peticiones salientes.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/java/com/aurora/pedidos
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/java/com/aurora/pedidos/TokenRelayInterceptor.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `pedidos-service/src/main/java/com/aurora/pedidos/TokenRelayConfig.java`**
 
 ```java
 package com.aurora.pedidos;
 
-import java.io.IOException;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpRequest;
-import org.springframework.http.client.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.web.client.RestClient;
 
-public class TokenRelayInterceptor implements ClientHttpRequestInterceptor {
-    @Override
-    public ClientHttpResponse intercept(HttpRequest req, byte[] body, ClientHttpRequestExecution exec) throws IOException {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth instanceof JwtAuthenticationToken jwtAuth) {
-            req.getHeaders().set(HttpHeaders.AUTHORIZATION, "Bearer " + jwtAuth.getToken().getTokenValue());
-        }
-        return exec.execute(req, body);
+@Configuration
+public class TokenRelayConfig {
+
+    @Bean
+    RestClient catalogoClient(
+            RestClient.Builder builder,
+            @Value("${aurora.catalogo.url:http://localhost:8081}") String baseUrl) {
+        return builder.baseUrl(baseUrl)
+            .requestInterceptor((request, body, execution) -> {
+                Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+                if (auth instanceof JwtAuthenticationToken jwtAuth) {
+                    request.getHeaders().setBearerAuth(jwtAuth.getToken().getTokenValue());
+                }
+                return execution.execute(request, body);
+            })
+            .build();
     }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-./gradlew compileJava
+curl -i -H "Authorization: Bearer $JWT_USER_B" http://localhost:8082/api/v1/pedidos/99
 ```
 
-Este interceptor adjunta el mismo JWT verificado solo en el `RestClient` dirigido a `catalogo-service` interno.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL
+```salida
+HTTP/1.1 404 Not Found
 ```
 
-> **Trampa común:** Registrar `TokenRelayInterceptor` en un `RestClient` global que también llama a APIs externas de terceros: les regalarías el token de acceso de tus usuarios.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El token no llega en llamadas `@Async`:** Recuerda propagar `SecurityContext` usando `DelegatingSecurityContextExecutor` o pasar el token explícitamente.
+1. Crea un pedido autenticado como `user-a` y anota su `id`. **Debes ver:** `HTTP/1.1 201 Created`.
+2. Consulta ese mismo `id` usando el JWT de `user-b`. **Debes ver:** `HTTP/1.1 404 Not Found` (nunca `200 OK` con datos de `user-a`).
+3. **Si no ves eso:** revisa que tu repositorio usa `findByIdAndClienteId(id, jwt.getSubject())` y no `findById(id)` sin filtro de dueño.
 
-#### Ejercicio verificable 2
-¿Por qué un `TokenRelayInterceptor` solo debe adjuntarse a `RestClient` que apunten a microservicios internos propios y jamás a APIs externas de terceros?
+---
 
-**Respuesta esperada:** Porque reenviar el Bearer JWT a un tercero filtraría las credenciales de sesión del usuario
+### Tema 3: Cifrado en tránsito y autenticación mutua de servicios (mTLS) · Integración · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Cifrado en tránsito y autenticación mutua de servicios (mTLS) · Avanzado · 45 min
+En una red de microservicios, **TLS** cifra el tráfico y autentica al servidor; **mTLS** (*mutual TLS*) da un paso más y obliga al cliente (`pedidos-service`) a presentar también su propio certificado firmado por la autoridad certificadora (**CA**) del sistema.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Si un atacante o proceso no autorizado intenta abrir conexión contra `catalogo-service` sin un certificado válido, el handshake TLS se corta antes siquiera de que Spring MVC procese la petición HTTP. Con **Spring Boot SSL Bundles** (`spring.ssl.bundle.pem.*`) y `reload-on-update: true`, puedes rotar certificados en caliente sin reiniciar los contenedores.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- distinguir TLS normal (solo el cliente verifica al servidor) de **mTLS** (ambos servicios presentan certificados X.509)
-- configurar `SslBundles` de Spring Boot 3.1+ para rotación limpia de certificados sin reiniciar
-- entender cómo un Service Mesh (Istio/Linkerd) automatiza mTLS en Kubernetes
+#### Ejemplos
 
-**Problema real:** Un pod comprometido dentro del clúster intercepta tráfico HTTP plano entre `pedidos-service` y `pagos-service` leyendo datos sensibles.
+**Recorrido interactivo — activar mTLS con SslBundles y recarga en caliente:**
 
-**Modelo mental:** TLS es pedirle el carnet solo al banco; **mTLS** es un saludo mutuo donde tanto `pedidos-service` como `pagos-service` muestran certificados firmados por la autoridad interna del clúster antes de intercambiar un solo byte.
-
-#### Cómo funciona
+```animacion
+ms07-mtls
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Ped["pedidos-service (Cert A)"] <-->|"Handshake mTLS cifrado"| Pag["pagos-service (Cert B)"]
+  Ped["pedidos-service (pedidos.crt + pedidos.key)"] -->|"Handshake mTLS (CA compartida)"| Cat["catalogo-service (client-auth: need)"]
+  Ext["Cliente sin certificado"] -->|"Rechazado en capa TLS"| Err["SSL alert: certificate_required"]
 ```
 
-1. **Declarar `spring.ssl.bundle.pem.*` en Spring Boot 3.1+:** Permite cargar certificados PEM y recargarlos automáticamente (`reload-on-update: true`).
-2. **Activar `server.ssl.client-auth: need` en el servidor mTLS:** Exige certificado válido del cliente.
-3. **Delegar rotación a cert-manager o Service Mesh en Kubernetes:** Evita caídas por certificados vencidos a mano.
-
-#### Conceptos clave
-- **mTLS (Mutual TLS):** Protocolo TLS donde tanto cliente como servidor presentan y verifican certificados digitales X.509 mutuamente.
-- **`SslBundles`:** Abstracción de Spring Boot 3.1+ que centraliza keystores/PEMs con soporte de recarga en caliente sin reiniciar.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pagos-service/src/main/resources
-```
-
-**Paso 2 — Escribe `pagos-service/src/main/resources/application-mtls.yml`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `catalogo-service/src/main/resources/application-mtls.yml`**
 
 ```yaml
+server:
+  port: 8081
+  ssl:
+    bundle: interno-mtls
+    client-auth: need
+
 spring:
   ssl:
     bundle:
       pem:
-        aurora-interno:
+        interno-mtls:
           reload-on-update: true
           keystore:
-            certificate: file:/etc/certs/pagos.crt
-            private-key: file:/etc/certs/pagos.key
+            certificate: file:/app/certs/catalogo.crt
+            private-key: file:/app/certs/catalogo.key
           truststore:
-            certificate: file:/etc/certs/aurora-ca.crt
-
-server:
-  ssl:
-    bundle: aurora-interno
-    client-auth: need
+            certificate: file:/app/certs/ca.crt
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-cat pagos-service/src/main/resources/application-mtls.yml
+curl -s --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
+  https://localhost:8081/actuator/health
 ```
 
-Con `reload-on-update: true`, cuando `cert-manager` rota los archivos PEM en disco, Spring Boot recarga los certificados sin reiniciar `pagos-service`.
-
-**Salida esperada:**
-```text
-Configuración mTLS con SslBundles y recarga en caliente
+```salida
+{"status":"UP"}
 ```
 
-**Trampa común:** Desactivar la verificación de certificados en clientes Java (`TrustAllCerts`) «para probar rápido» y olvidarlo en producción.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`SSLHandshakeException: PKIX path building failed`:** El `truststore` del cliente no contiene el certificado raíz CA (`aurora-ca.crt`) que firmó al servidor.
+1. Llama a `https://localhost:8081/actuator/health` pasando `--cacert`, `--cert` y `--key`. **Debes ver:** `{"status":"UP"}`.
+2. Comprueba que `reload-on-update: true` permite reemplazar `catalogo.crt` sin reiniciar el proceso Java.
+3. **Si no ves eso:** revisa los permisos de `certs/*.key` (`chmod 644` para la llave del servicio dentro de Docker no-root, manteniendo `chmod 600` en `ca.key`).
 
-#### Ejercicio verificable 3
-¿Qué ventaja aporta `reload-on-update: true` en los `SslBundles` de Spring Boot 3.1+?
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Respuesta esperada:** Permite rotar certificados TLS/mTLS automáticamente en disco sin tener que reiniciar el microservicio
-
-</details>
-
-#### Detecta el error
-Dos microservicios comparten las mismas tablas en una sola base de datos acoplando despliegues y esquemas.
-
+1. **Predice:** si ejecutas `curl -k https://localhost:8081/actuator/health` **sin** pasar `--cert` ni `--key`, ¿devolverá `401 Unauthorized` de Spring o fallará antes en el handshake SSL?
+2. **Comprueba:** ejecuta el comando y observa que `client-auth: need` corta la conexión en la capa TLS (`certificate_required`) antes de llegar a HTTP.

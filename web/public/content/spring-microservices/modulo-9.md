@@ -1,53 +1,46 @@
 # Módulo 9: API Gateway, patrón BFF y rate limiting de borde
 
+**Objetivo:** centralizar la entrada de `aurora-spring-ms` en `gateway-service` (`:8080`) con Spring Cloud Gateway, proteger los microservicios internos con Rate Limiting distribuido en Redis (`429 Too Many Requests`) y diseñar un BFF ligero para clientes móviles sin contaminar los servicios de dominio.
+
 ## Aprende construyendo
 
-### Tema 1: Construir gateway-service (:8080) con Spring Cloud Gateway · Intermedio · 50 min
+### Tema 1: Construir gateway-service (:8080) con Spring Cloud Gateway · Integración · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- exponer un único punto de entrada (`:8080`) que enruta hacia `catalogo-service` (:8081) y `pedidos-service` (:8082)
-- aplicar filtros transversales de borde (cabeceras de trazabilidad, CORS único, reescritura de rutas)
-- evitar el antipatrón de meter lógica de negocio compleja dentro del API Gateway
+Si la web y la app móvil llaman directamente a los puertos internos (`:8081`, `:8082`, `:8083`), cualquier cambio de topología obliga a actualizar todos los clientes. Un **API Gateway** ofrece una única puerta de entrada (`:8080`) que enruta por predicados (`Path`, `Method`) y centraliza tareas de borde: TLS, CORS, rate limiting y trazabilidad inicial.
 
-**Problema real:** Cambias la ubicación interna de `catalogo-service` y tienes que publicar una actualización forzada de las apps Android e iOS porque llamaban directo a su puerto.
+Mantén siempre el **Gateway delgado**: enrutamiento y políticas transversales sí; reglas de negocio de pedidos o consultas directas a bases de datos de dominio **nunca**.
 
-**Modelo mental:** `gateway-service` es la recepción principal del centro comercial: los clientes solo conocen una dirección (`https://api.aurora.com`), y recepción dirige `/api/v1/productos/**` a Catálogo y `/api/v1/pedidos/**` a Pedidos.
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia del API Gateway (:8080): enrutamiento limpio, 429 con Redis Token Bucket y respuesta ligera de BFF](./figures/ms09-gateway-ratelimit-bff.png)
+
+**Recorrido interactivo — de clientes acoplados a puertos internos al Gateway delgado:**
+
+```animacion
+ms09-gateway
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Rutas declarativas `Path=/api/v1/**` | Desacopla la URL pública de los puertos y hosts internos | Mover un servicio rompe las apps móviles ya instaladas |
+| `RequestRateLimiter` con Redis | Corta ráfagas abusivas (`429`) antes de saturar PostgreSQL | Un bot agota el pool de conexiones y tumba el checkout |
+| Capa BFF dedicada por cliente | Adapta payloads a móvil/web sin ensuciar el dominio | Cada ajuste visual en móvil obliga a desplegar `catalogo-service` |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
   Cli["Web / App Móvil (:8080)"] --> GW["gateway-service (Spring Cloud Gateway)"]
   GW -->|"/api/v1/productos/**"| Cat["catalogo-service :8081"]
   GW -->|"/api/v1/pedidos/**"| Ped["pedidos-service :8082"]
 ```
 
-1. **Declarar rutas en `application.yml`:** Define `id`, `uri`, `predicates` (`Path=...`) y `filters` (`AddRequestHeader`, `CircuitBreaker`).
-2. **Mantener el Gateway delgado:** Enrutamiento, TLS, CORS, rate limiting y validación inicial JWT sí; reglas de negocio de pedidos NO.
-3. **Configurar timeouts de borde:** Asegura que el timeout del Gateway es mayor que el de los servicios internos.
-
-#### Conceptos clave
-- **API Gateway:** Componente de borde que unifica el acceso a los microservicios manejando enrutamiento, rate limiting, CORS y observabilidad inicial.
-- **Predicado de ruta:** Regla (`Path`, `Method`, `Header`) que decide a qué microservicio destino enviar una petición entrante.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p gateway-service/src/main/resources
-```
-
-**Paso 2 — Escribe `gateway-service/src/main/resources/application.yml`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `gateway-service/src/main/resources/application.yml`**
 
 ```yaml
 server:
@@ -69,210 +62,167 @@ spring:
             - Path=/api/v1/pedidos/**
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
 curl -s http://localhost:8080/api/v1/productos/CAF-001
 ```
 
-El cliente llama siempre a `:8080` sin saber en qué puerto o host corren internamente `catalogo-service` y `pedidos-service`.
-
-**Salida esperada:**
-```text
+```salida
 {"sku":"CAF-001","nombre":"Café Aurora 500g","precioCentavos":1490,"activo":true}
 ```
 
-> **Trampa común:** Convertir el API Gateway en un ESB monolítico lleno de transformaciones de negocio y llamadas a base de datos: lo vuelve un cuello de botella y punto único de fallo.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Conflicto entre `spring-boot-starter-web` y `spring-cloud-starter-gateway` (reactivo):** El Gateway reactivo usa Netty (WebFlux); si quieres Gateway sobre MVC + Virtual Threads usa `spring-cloud-starter-gateway-mvc`.
+1. Arranca `catalogo-service` (`:8081`) y `gateway-service` (`:8080`), y ejecuta `curl -s http://localhost:8080/api/v1/productos/CAF-001`. **Debes ver:** el JSON del producto devuelto a través de `:8080`.
+2. Confirma que `gateway-service` no tiene dependencia de JPA ni acceso directo a PostgreSQL.
+3. **Si no ves eso:** revisa que no mezclaste `spring-boot-starter-web` con el Gateway reactivo (WebFlux); si prefieres MVC usa `spring-cloud-starter-gateway-mvc`.
 
-#### Ejercicio verificable 1
-¿Qué tipo de responsabilidades SÍ pertenecen al API Gateway y cuáles NO deben colocarse allí?
+---
 
-**Respuesta esperada:** Sí: enrutamiento, rate limiting, CORS, TLS y trazas de borde; No: reglas de negocio ni acceso directo a bases de datos de dominio
+### Tema 2: Rate Limiting distribuido con Token Bucket en Redis (429 Too Many Requests) · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Rate Limiting distribuido con Token Bucket en Redis (429 Too Many Requests) · Avanzado · 45 min
+Sin límite de tráfico en el borde, un bot que lanza miles de consultas por segundo sobre `/api/v1/productos` agota el pool de conexiones de PostgreSQL y deja sin servicio a clientes legítimos. El filtro **`RequestRateLimiter`** de Spring Cloud Gateway aplica el algoritmo **Token Bucket** respaldado por **Redis** para compartir el contador entre todas las réplicas del Gateway.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Cada cliente recibe un balde con `burstCapacity` fichas que se recarga a ritmo `replenishRate` por segundo. Cuando el balde se vacía, el Gateway responde **`429 Too Many Requests`** inmediatamente sin molestar a los microservicios internos.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- proteger todos los microservicios contra picos abusivos o bots limitando tráfico en el borde con `RequestRateLimiter`
-- configurar `replenishRate` y `burstCapacity` respaldados por Redis
-- definir una `KeyResolver` limpia por cliente autenticado (`principal`) o IP real
+#### Ejemplos
 
-**Problema real:** Un bot realiza 5,000 consultas por segundo sobre `/api/v1/productos` tumbando la caché y la base de datos de toda la tienda.
+**Recorrido interactivo — de pool agotado por ráfagas a protección 429 con Redis:**
 
-**Modelo mental:** El algoritmo **Token Bucket** en Redis entrega a cada cliente un balde con fichas (`burstCapacity: 20`) que se rellena a ritmo constante (`replenishRate: 10/s`): cada petición gasta 1 ficha y, si el balde se vacía, el Gateway responde `429 Too Many Requests` antes de molestar a los microservicios.
-
-#### Cómo funciona
+```animacion
+ms09-rate-limit
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
   Bot["Cliente / Bot"] --> RL{"Token Bucket Redis (10/s, burst 20)"}
   RL -->|"Tiene ficha"| Svc["catalogo-service (200 OK)"]
   RL -->|"Sin fichas"| R429["429 Too Many Requests"]
 ```
 
-1. **Definir `KeyResolver` segura:** Usa `userId` del JWT (o IP si es anónimo), nunca una cabecera libre falsificable.
-2. **Ajustar `replenishRate` y `burstCapacity`:** Permite ráfagas cortas legítimas al cargar una pantalla pero frena abusos sostenidos.
-3. **Devolver cabecera `Retry-After`:** Indica a clientes bien comportados cuántos segundos esperar antes de reintentar.
+**Archivo — filtro Redis y `KeyResolver` en `gateway-service`**
 
-#### Conceptos clave
-- **Token Bucket:** Algoritmo de control de tasa que permite ráfagas acotadas (`burstCapacity`) manteniendo una tasa media sostenida (`replenishRate`).
-- **`429 Too Many Requests`:** Código HTTP estándar devuelto cuando un cliente excede su cuota permitida de peticiones.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p gateway-service/src/main/java/com/aurora/gateway
+```yaml
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: catalogo-route
+          uri: ${CATALOGO_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/productos/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@clienteKeyResolver}"
 ```
 
-**Paso 2 — Escribe `gateway-service/src/main/java/com/aurora/gateway/RateLimitConfig.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+```java
+@Bean
+KeyResolver clienteKeyResolver() {
+    return exchange -> Mono.justOrEmpty(
+        exchange.getRequest().getHeaders().getFirst("X-Client-Id")
+    ).defaultIfEmpty(
+        exchange.getRequest().getRemoteAddress().getAddress().getHostAddress()
+    );
+}
+```
+
+```bash
+for i in $(seq 1 25); do
+  curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/v1/productos/CAF-001
+done | sort | uniq -c
+```
+
+```salida
+  20 200
+   5 429
+```
+
+#### Comprueba que funciona
+
+1. Lanza 25 peticiones consecutivas contra `http://localhost:8080/api/v1/productos/CAF-001` con Redis encendido. **Debes ver:** 20 respuestas `200` y 5 respuestas `429 Too Many Requests`.
+2. Revisa los logs de `catalogo-service` y confirma que solo recibió las 20 peticiones permitidas.
+3. **Si no ves eso:** verifica que Redis corre en `localhost:6379` y que el bean `clienteKeyResolver` coincide exactamente con `#{@clienteKeyResolver}`.
+
+---
+
+### Tema 3: Patrón BFF (Backend for Frontend) para web y móvil sin inflar servicios internos · Integración · 45 min
+
+#### Explicación
+
+Una pantalla de escritorio necesita tablas completas y filtros avanzados, mientras una app móvil con señal débil necesita un payload compacto con tres campos. Si metes campos específicos de cada interfaz dentro de `catalogo-service`, acoplas el dominio central a cada cambio visual.
+
+El patrón **BFF** (*Backend for Frontend*) crea una capa delgada por tipo de experiencia (web o móvil) que **agrega, recorta y adapta** respuestas de los microservicios internos sin duplicar reglas de negocio ni acceder directamente a sus bases de datos.
+
+#### Ejemplos
+
+**Recorrido interactivo — aislar necesidades visuales en un BFF sin tocar el dominio:**
+
+```animacion
+ms09-bff
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Mob["App Móvil"] --> BFF["mobile-bff (payload compacto)"]
+  BFF --> Cat["catalogo-service"]
+  BFF --> Ped["pedidos-service"]
+```
+
+**Archivo — `MobileBffController.java`**
 
 ```java
 package com.aurora.gateway;
 
-import java.util.Objects;
-import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import reactor.core.publisher.Mono;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
 
-@Configuration
-public class RateLimitConfig {
-    @Bean
-    KeyResolver clienteKeyResolver() {
-        return exchange -> Mono.just(
-            Objects.requireNonNull(exchange.getRequest().getRemoteAddress()).getAddress().getHostAddress()
-        );
+@RestController
+public class MobileBffController {
+
+    private final RestClient catalogo;
+
+    public MobileBffController(RestClient catalogo) {
+        this.catalogo = catalogo;
+    }
+
+    public record ProductoInterno(String sku, String nombre, int precioCentavos, boolean activo) {}
+    public record ResumenMovil(String sku, String nombre, int precioCentavos) {}
+
+    @GetMapping("/bff/mobile/resumen/{sku}")
+    public ResumenMovil resumen(@PathVariable String sku) {
+        ProductoInterno p = catalogo.get()
+            .uri("/api/v1/productos/{sku}", sku)
+            .retrieve()
+            .body(ProductoInterno.class);
+        return new ResumenMovil(p.sku(), p.nombre(), p.precioCentavos());
     }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-./gradlew compileJava
+curl -s http://localhost:8080/bff/mobile/resumen/CAF-001
 ```
 
-Al conectar `clienteKeyResolver` al filtro `RequestRateLimiter` en `application.yml`, Redis mantiene los contadores consistentes aunque corran múltiples réplicas de `gateway-service`.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL (exceder la cuota responde HTTP 429)
+```salida
+{"sku":"CAF-001","nombre":"Café Aurora 500g","precioCentavos":1490}
 ```
 
-> **Trampa común:** Usar la cabecera `X-Forwarded-For` sin confiar solo en tu balanceador frontal: un atacante puede enviar `X-Forwarded-For: 1.2.3.<aleatorio>` y saltarse el límite.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El rate limiter bloquea a todos los usuarios juntos:** Tu `KeyResolver` está devolviendo siempre la misma IP del balanceador o una constante fija; identifica por `principal`/`sub` del JWT para usuarios autenticados.
+1. Compara la respuesta de `/api/v1/productos/CAF-001` con `/bff/mobile/resumen/CAF-001`. **Debes ver:** el BFF devuelve solo los 3 campos necesarios para la tarjeta móvil sin alterar `catalogo-service`.
+2. Verifica que `MobileBffController` no calcula precios, descuentos ni stock: delega toda regla de negocio a los microservicios dueños.
+3. **Si no ves eso:** revisa que la URI base de `catalogo` apunte a `http://localhost:8081`.
 
-#### Ejercicio verificable 2
-¿Qué código HTTP debe devolver el API Gateway cuando un cliente supera su cuota en el algoritmo Token Bucket?
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Respuesta esperada:** 429 Too Many Requests
-
-</details>
-
-### Tema 3: Patrón BFF (Backend for Frontend) para web y móvil sin inflar servicios internos · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- entender cuándo separar un BFF específico (`mobile-bff`, `web-bff`) frente a un único Gateway genérico
-- componer respuestas de `catalogo` y `pedidos` en paralelo con degradación parcial
-- mantener los microservicios de dominio agnósticos a las pantallas concretas de Android, iOS o Web
-
-**Problema real:** Para satisfacer a Web y Móvil, `pedidos-service` añade 12 flags tipo `?includeCatalogo=true&compactMobile=true` volviéndose inmantenible.
-
-**Modelo mental:** Un **BFF (Backend for Frontend)** es un mesero dedicado a cada cliente (`mobile-bff` para Flutter/iOS/Android, `web-bff` para Angular): consulta en paralelo a los microservicios limpios y sirve el plato exacto para esa pantalla.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Mob["App Flutter"] --> MBFF["mobile-bff (payload compacto)"]
-  Web["Panel Angular"] --> WBFF["web-bff (tabla completa)"]
-  MBFF & WBFF --> Cat["catalogo-service"]
-  MBFF & WBFF --> Ped["pedidos-service"]
-```
-
-1. **Mantener servicios internos puros:** `catalogo` y `pedidos` nunca añaden lógica específica de una pantalla móvil.
-2. **Agregar en paralelo con timeouts cortos:** El BFF lanza `catalogo` y `pedidos` a la vez (Virtual Threads o `CompletableFuture`) reduciendo la latencia al máximo de los dos, no a la suma.
-3. **Permitir degradación parcial:** Si recomendaciones falla, el BFF devuelve el pedido + catálogo intactos sin romper la pantalla.
-
-#### Conceptos clave
-- **BFF (Backend for Frontend):** Servicio intermediario diseñado a medida de una experiencia cliente concreta (móvil o web) que agrega y adapta respuestas de microservicios internos.
-- **Composición en paralelo:** Ejecución concurrente de consultas independientes para reducir la latencia total de una vista compuesta.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p gateway-service/src/main/java/com/aurora/gateway
-```
-
-**Paso 2 — Escribe `gateway-service/src/main/java/com/aurora/gateway/DetalleCompraBff.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```java
-package com.aurora.gateway;
-
-import java.util.List;
-
-public record DetalleCompraBff(
-    String pedidoId,
-    String nombreProducto,
-    long totalCentavos,
-    String estado,
-    List<String> sugerencias // vacío si recomendaciones degrada
-) {}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```bash
-./gradlew compileJava
-```
-
-La app móvil hace 1 solo viaje de red al BFF y recibe exactamente los 5 campos que dibuja en pantalla.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL
-```
-
-**Trampa común:** Duplicar reglas de negocio (cálculo de impuestos o validación de stock) dentro del BFF: el BFF solo compone y adapta presentación, nunca decide reglas de dominio.
-
-**Si algo falla:**
-- **El BFF se vuelve lento:** Mide cada llamada con OpenTelemetry (Módulo 16) y confirma que las consultas independientes corren en paralelo, no en serie.
-
-#### Ejercicio verificable 3
-¿Cuál es la responsabilidad principal de un BFF (Backend for Frontend) y qué NO debe duplicar?
-
-**Respuesta esperada:** Agregar y adaptar datos a medida de un cliente concreto (web o móvil), sin duplicar reglas de negocio de los microservicios de dominio
-
-</details>
-
-#### Detecta el error
-Un servicio A llama síncronamente al servicio B sin `timeout` ni `Circuit Breaker`; cuando B se ralentiza, A agota todos sus hilos y cae en cascada.
-
+1. **Predice:** si reduces `burstCapacity` de `20` a `2` en `gateway-service/src/main/resources/application.yml` y lanzas 5 peticiones seguidas con `curl`, ¿cuántas responderán `200` y cuántas `429`?
+2. **Comprueba:** reinicia `gateway-service`, ejecuta el bucle de 5 `curl`, confirma `2` respuestas `200` y `3` respuestas `429`, y vuelve a dejar `burstCapacity: 20`.

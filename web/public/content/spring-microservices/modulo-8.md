@@ -1,52 +1,45 @@
 # Módulo 8: Observabilidad distribuida: métricas, trazas y logs
 
+**Objetivo:** diagnosticar latencias y fallos a través de múltiples microservicios de `aurora-spring-ms` combinando los tres pilares: trazas distribuidas OpenTelemetry (`traceparent` W3C), métricas RED con Micrometer/Prometheus y logs JSON correlacionados con alertas basadas en SLO.
+
 ## Aprende construyendo
 
-### Tema 1: Trazas distribuidas con Micrometer Tracing y OpenTelemetry (traceparent W3C) · Intermedio · 50 min
+### Tema 1: Trazas distribuidas con Micrometer Tracing y OpenTelemetry (traceparent W3C) · Integración · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- instrumentar automáticamente HTTP entrante y `RestClient` saliente con `micrometer-tracing-bridge-otel`
-- ver cómo un único `traceId` viaja en la cabecera estándar W3C `traceparent` desde `gateway` hasta `catalogo`
-- identificar en segundos qué microservicio causó un pico de latencia de 2 segundos
+En un monolito basta leer un archivo de logs; en microservicios una sola compra cruza `gateway-service`, `pedidos-service`, `catalogo-service` y PostgreSQL. Sin trazas distribuidas, cada equipo ve su servicio en «50 ms» mientras el cliente sufre 2,8 segundos de espera entre saltos.
 
-**Problema real:** Los usuarios se quejan de lentitud en checkout; cada equipo mira sus gráficas y dice «mi servicio responde en 50 ms», pero nadie ve el salto intermedio que espera 2.8 segundos.
+**OpenTelemetry** junto con **Micrometer Tracing** resuelve esto asignando un único **`traceId`** a toda la petición y un **`spanId`** a cada operación interna. Spring Boot propaga este contexto automáticamente mediante la cabecera estándar W3C **`traceparent`** siempre que construyas tus clientes HTTP con `RestClient.Builder` inyectado.
 
-**Modelo mental:** El `traceId` es el código de rastreo de un paquete de mensajería y cada **span** es el sello con hora de entrada y salida en cada bodega (`gateway` -> `pedidos` -> `catalogo` -> `PostgreSQL`).
+#### Ejemplos
 
-#### Cómo funciona
+**Qué vas a lograr visualmente en este módulo:**
+
+![Evidencia de observabilidad distribuida: traceparent W3C, logs JSON correlacionados y buckets Prometheus](./figures/ms08-observabilidad-red-otel.png)
+
+**Recorrido interactivo — del error típico con `RestClient.create()` a trazas correlacionadas:**
+
+```animacion
+ms08-tracing
+```
+
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `RestClient.Builder` inyectado por Spring | Incluye el interceptor que añade la cabecera W3C `traceparent` | `RestClient.create()` genera un `traceId` nuevo y rompe la cadena |
+| `%X{traceId:-},%X{spanId:-}` en logs | Permite saltar de una línea de error al grafo completo de la traza | Los logs de cada servicio quedan aislados sin correlación |
+| `sampling.probability` por entorno | 100 % (`1.0`) en local/dev; muestreo controlado en producción | Guardar 100 % de trazas a 50.000 req/s dispara el coste de disco |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  GW["gateway (traceId=abc, span=1)"] -->|"header: traceparent"| Ped["pedidos (traceId=abc, span=2)"]
-  Ped -->|"header: traceparent"| Cat["catalogo (traceId=abc, span=3)"]
+  GW["gateway (traceId=64f1c, span=1)"] -->|"header: traceparent"| Ped["pedidos (traceId=64f1c, span=2)"]
+  Ped -->|"header: traceparent"| Cat["catalogo (traceId=64f1c, span=3)"]
 ```
 
-1. **Añadir `micrometer-tracing-bridge-otel` y `opentelemetry-exporter-otlp`:** Spring Boot 3 autoconfigura la propagación W3C en Spring MVC, `RestClient` y Spring Kafka.
-2. **Configurar muestreo (*sampling*):** `management.tracing.sampling.probability: 1.0` en `dev` (100 %) y `0.1` o *tail sampling* en alto tráfico de `prod`.
-3. **Usar `RestClient.Builder` inyectado:** Si creas `RestClient.create()` a mano, rompes la propagación de `traceparent`.
-
-#### Conceptos clave
-- **`traceId` y `spanId`:** Identificador global de toda la petición distribuida (`traceId`) e identificador de cada operación individual dentro de ella (`spanId`).
-- **Cabecera W3C `traceparent`:** Estándar abierto HTTP (`00-<traceId>-<spanId>-01`) que propaga el contexto de traza entre cualquier lenguaje o framework.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/resources
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/resources/application-observabilidad.yml`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — `pedidos-service/src/main/resources/application-observabilidad.yml`**
 
 ```yaml
 management:
@@ -56,203 +49,133 @@ management:
   otlp:
     tracing:
       endpoint: http://localhost:4318/v1/traces
+
 logging:
   pattern:
     level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
 ```bash
-cat pedidos-service/src/main/resources/application-observabilidad.yml
+cat ~/labs/spring-microservices/aurora-spring-ms/pedidos-service/src/main/resources/application-observabilidad.yml
 ```
 
-`%X{traceId:-}` y `%X{spanId:-}` inyectan automáticamente el ID de traza en cada línea de log para saltar directo del log a la traza en Grafana/Tempo.
-
-**Salida esperada:**
-```text
-INFO [pedidos-service,64f1c9a...,9a2b1c...] Pedido creado
+```salida
+INFO [pedidos-service,64f1c9a0b3e14d28a91c0e4f7b2a1d88,9a2b1c4d5e6f7a8b] Consultando CAF-001
+INFO [catalogo-service,64f1c9a0b3e14d28a91c0e4f7b2a1d88,4d5e6f7a8b9c0d1e] Producto encontrado en 14ms
 ```
 
-> **Trampa común:** Configurar `sampling.probability: 1.0` en un servicio de 50,000 req/s en producción sin presupuestar el coste de almacenamiento de trazas.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`traceId` cambia al llamar a `catalogo-service`:** Revisa que construiste `RestClient` a partir de `RestClient.Builder` inyectado por Spring.
+1. Arranca `pedidos-service` y `catalogo-service` con el perfil `observabilidad` y ejecuta `GET http://localhost:8082/api/v1/pedidos/101`. **Debes ver:** exactamente el mismo `traceId` en los logs de ambos servicios.
+2. Verifica que el `spanId` cambia en cada servicio porque representa el tramo local dentro de la misma traza.
+3. **Si no ves eso:** confirma que tu cliente HTTP usa `RestClient.Builder` inyectado y que agregaste `micrometer-tracing-bridge-otel`.
 
-#### Ejercicio verificable 1
-¿Qué cabecera HTTP estándar del W3C propaga `traceId` y `spanId` entre microservicios en OpenTelemetry?
+---
 
-**Respuesta esperada:** traceparent
+### Tema 2: Métricas RED con Micrometer y Prometheus (/actuator/prometheus) · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Métricas RED con Micrometer y Prometheus (/actuator/prometheus) · Intermedio · 45 min
+Un promedio de latencia de «85 ms» puede ocultar que 1 de cada 100 clientes espera más de 4 segundos en el checkout. Para medir la salud real de un microservicio usamos el **método RED**: **R**ate (peticiones por segundo), **E**rrors (tasa de respuestas `5xx`) y **D**uration (percentiles **p95** y **p99**).
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Añadiendo `micrometer-registry-prometheus` y habilitando `percentiles-histogram`, Spring Boot expone los *buckets* de latencia en `/actuator/prometheus` para que Prometheus calcule percentiles reales con `histogram_quantile`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- exponer métricas listas para Prometheus añadiendo `micrometer-registry-prometheus`
-- medir las 3 señales RED (**Rate**, **Errors**, **Duration p95/p99**) por servicio y ruta
-- habilitar histogramas para calcular percentiles reales (p95/p99) en lugar de promedios engañosos
+#### Ejemplos
 
-**Problema real:** El dashboard muestra «latencia media 85 ms — todo verde», pero soporte recibe decenas de quejas de pantallas lentas (p99 en 4.2 segundos).
+**Recorrido interactivo — por qué el promedio engaña y cómo exponer histogramas RED:**
 
-**Modelo mental:** Las métricas **RED** responden las 3 preguntas de salud de un microservicio: **R**ate (cuántas peticiones/s), **E**rrors (cuántas fallan en 5xx) y **D**uration (cuánto tarda el percentil p95/p99).
-
-#### Cómo funciona
+```animacion
+ms08-red-metrics
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Svc["pedidos-service /actuator/prometheus"] -->|"scrape cada 15s"| Prom["Prometheus"]
-  Prom --> Graf["Grafana RED: Rate, Errors %, Duration p95/p99"]
+  Svc["pedidos-service /actuator/prometheus"] -->|"scrape cada 15s"| Prom["Prometheus (buckets)"]
+  Prom --> Graf["Panel RED: Rate, Errors %, Duration p95/p99"]
 ```
 
-1. **Activar histogramas en `application.yml`:** `management.metrics.distribution.percentiles-histogram.http.server.requests: true`
-2. **Etiquetar por `application`:** `management.metrics.tags.application: ${spring.application.name}` distingue cada servicio en Prometheus.
-3. **Instrumentar casos clave con `@Observed`:** Mide y traza un método de negocio en una sola anotación.
+**Archivo — configuración de métricas RED en `application.yml`**
 
-#### Conceptos clave
-- **Método RED:** Conjunto mínimo de métricas para microservicios: *Rate* (tasa), *Errors* (errores) y *Duration* (latencia p95/p99).
-- **Percentil p99:** Latencia por debajo de la cual responden el 99 % de las peticiones, exponiendo las colas lentas reales.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+```
 
 ```bash
-mkdir -p pedidos-service/src/main/java/com/aurora/pedidos
+curl -s http://localhost:8082/actuator/prometheus | grep http_server_requests_seconds_bucket | head -n 3
 ```
 
-**Paso 2 — Escribe `pedidos-service/src/main/java/com/aurora/pedidos/ObservacionPedidoService.java`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
-
-```java
-package com.aurora.pedidos;
-
-import io.micrometer.observation.annotation.Observed;
-import org.springframework.stereotype.Service;
-
-@Service
-public class ObservacionPedidoService {
-    @Observed(name = "aurora.pedido.procesar", contextualName = "procesar-pedido")
-    public String procesar(String sku) {
-        return "PROCESADO:" + sku;
-    }
-}
+```salida
+http_server_requests_seconds_bucket{application="pedidos-service",le="0.1"} 412.0
+http_server_requests_seconds_bucket{application="pedidos-service",le="0.5"} 428.0
+http_server_requests_seconds_bucket{application="pedidos-service",le="+Inf"} 430.0
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+#### Comprueba que funciona
 
-```bash
-./gradlew compileJava
+1. Consulta `http://localhost:8082/actuator/prometheus` después de enviar 5 peticiones HTTP. **Debes ver:** series `http_server_requests_seconds_bucket` etiquetadas con `application="pedidos-service"`.
+2. Confirma que no expones `env`, `heapdump` ni `beans` en `/actuator` hacia internet.
+3. **Si no ves eso:** revisa que incluiste la dependencia `io.micrometer:micrometer-registry-prometheus` en `build.gradle.kts`.
+
+---
+
+### Tema 3: Logs JSON estructurados y alertas basadas en SLO sin fatiga · Integración · 45 min
+
+#### Explicación
+
+Los logs en texto libre son difíciles de filtrar cuando corren diez réplicas en paralelo. Spring Boot soporta **logging estructurado en JSON (formato ECS)** de forma nativa con una sola propiedad, entregando campos indexables (`service.name`, `trace.id`, `log.level`) listos para Loki o OpenSearch.
+
+Para alertas nocturnas evita despertar al equipo por picos breves de CPU que no afectan a nadie (**fatiga de alertas**). Dispara avisos únicamente ante **síntomas de SLO**: cuando la tasa de errores `5xx` supera el presupuesto (por ejemplo `> 1 %` durante 5 minutos) o el percentil **p99** cruza tu umbral de latencia.
+
+#### Ejemplos
+
+**Recorrido interactivo — de alertas ruidosas por CPU a logs ECS y SLO reales:**
+
+```animacion
+ms08-logs-slo
 ```
-
-Una única anotación `@Observed` registra tanto el temporizador Prometheus `aurora_pedido_procesar_seconds` como un span hijo en la traza OpenTelemetry.
-
-**Salida esperada:**
-```text
-BUILD SUCCESSFUL
-```
-
-> **Trampa común:** Calcular percentiles promedio sobre promedios en Prometheus en vez de usar `histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))`.
-
-**Si algo falla:**
-- **`/actuator/prometheus` devuelve 404:** Añade `implementation("io.micrometer:micrometer-registry-prometheus")` e incluye `prometheus` en `management.endpoints.web.exposure.include`.
-
-#### Ejercicio verificable 2
-¿Qué significan las tres siglas del método RED para monitorear microservicios?
-
-**Respuesta esperada:** Rate (tasa de peticiones), Errors (tasa de errores) y Duration (latencia/duración)
-
-</details>
-
-### Tema 3: Logs JSON estructurados y alertas basadas en SLO sin fatiga · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- activar formato estructurado JSON nativo en Spring Boot 3.4+ (`logging.structured.format.console: ecs`)
-- correlacionar logs con `traceId` sin volcar datos personales sensibles (PII)
-- definir alertas basadas en síntomas de usuario (SLO / burn rate) en lugar de alertas ruidosas de CPU
-
-**Problema real:** A las 2 a. m. suena el teléfono porque un pod tuvo un pico de CPU al arrancar, aunque el 100 % de las peticiones respondieron en 40 ms.
-
-**Modelo mental:** Alerta siempre sobre el **dolor del cliente** (tasa de errores 5xx o p99 rompiendo tu SLO), y usa CPU/RAM/GC en dashboards para diagnosticar la **causa**.
-
-#### Cómo funciona
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Slo["SLO: 99.9% éxito en /api/v1/pedidos"] -->|"Burn rate alto"| Page["Alerta accionable + Runbook"]
-  Cpu["Pico CPU sin impacto"] -.->|"Sin pager nocturno"| Dash["Solo dashboard diagnóstico"]
+  App["pedidos-service (ECS JSON)"] --> Col["Recolector de logs (Loki)"]
+  Prom["Prometheus SLO (5xx > 1% o p99 > 500ms)"] --> Alert["Alerta accionable con trace.id"]
 ```
 
-1. **Habilitar logs JSON en producción:** `logging.structured.format.console: ecs` (Spring Boot 3.4+) elimina expresiones regex frágiles en Loki/ELK.
-2. **Enmascarar PII en logs:** Nunca loguees tarjetas, contraseñas ni tokens completos.
-3. **Vincular cada alerta a un runbook:** Toda alerta que despierta a alguien debe decir qué comprobar y cómo mitigar en 5 minutos.
-
-#### Conceptos clave
-- **SLO (Service Level Objective):** Objetivo medible de fiabilidad acordado para un servicio (ej. 99.9 % de respuestas no-5xx en 30 días).
-- **Alert fatigue:** Desensibilización del equipo ante exceso de alertas ruidosas o no accionables.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pedidos-service/src/main/resources
-```
-
-**Paso 2 — Escribe `pedidos-service/src/main/resources/application-jsonlogs.yml`** dentro de `~/labs/spring-microservices/aurora-spring-ms`:
+**Archivo — activar logs ECS JSON en `application.yml`**
 
 ```yaml
 logging:
   structured:
     format:
       console: ecs
-  level:
-    root: INFO
-    com.aurora: INFO
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/spring-microservices/aurora-spring-ms`:
 
 ```bash
-cat pedidos-service/src/main/resources/application-jsonlogs.yml
+curl -s http://localhost:8082/api/v1/pedidos/101 >/dev/null
 ```
 
-Cada evento sale en una sola línea JSON lista para ingestar en Loki, Elasticsearch o CloudWatch incluyendo automáticamente `trace.id` y `service.name`.
-
-**Salida esperada:**
-```text
-{"@timestamp":"...","log.level":"INFO","service.name":"pedidos-service","trace.id":"...","message":"..."}
+```salida
+{"@timestamp":"2026-12-13T05:00:01Z","log.level":"INFO","service.name":"pedidos-service","trace.id":"64f1c9a0b3e14d28a91c0e4f7b2a1d88","message":"Pedido 101 consultado"}
 ```
 
-**Trampa común:** Imprimir logs multilínea no estructurados con `e.printStackTrace()`: cada línea del stack trace se indexa como un evento roto separado en el agregador.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Spring Boot < 3.4 no reconoce `logging.structured`:** En versiones 3.2/3.3 usa `logstash-logback-encoder` en `logback-spring.xml`.
+1. Inicia `pedidos-service` con `logging.structured.format.console: ecs`. **Debes ver:** cada línea de consola como un objeto JSON válido con `service.name` y `trace.id`.
+2. Verifica que ningún log imprime cabeceras `Authorization`, contraseñas ni datos sensibles del cliente.
+3. **Si no ves eso:** revisa la indentación YAML bajo `logging.structured.format.console`.
 
-#### Ejercicio verificable 3
-¿Por qué es mejor disparar alertas nocturnas basadas en síntomas de SLO (tasa de 5xx o latencia p99) que en picos breves de CPU?
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-**Respuesta esperada:** Porque reduce la fatiga de alertas notificando únicamente cuando la experiencia del usuario realmente está en riesgo
-
-</details>
-
-#### Detecta el error
-Un evento de dominio se publica en Kafka fuera de la transacción de base de datos sin patrón *Outbox*, quedando inconsistente si falla el broker.
-
+1. **Predice:** si reemplazas `builder.baseUrl(...)` por `RestClient.create("http://localhost:8081")` en `pedidos-service`, ¿seguirán compartiendo el mismo `traceId` los logs de `pedidos-service` y `catalogo-service`?
+2. **Comprueba:** haz el cambio, lanza una petición y observa cómo aparecen dos `trace.id` distintos; luego vuelve a `RestClient.Builder` inyectado para restaurar la traza unificada.
