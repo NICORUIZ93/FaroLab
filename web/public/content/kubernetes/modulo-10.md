@@ -106,7 +106,7 @@ Al terminar este tema sabrás:
 
 ```mermaid
 flowchart LR
-  Git["Repo Git (kustomize/prod)"] <--|"Argo CD observa y sincroniza (pull)"| Cluster["Clúster Kubernetes (selfHeal)"]
+  Git["Repo Git (kustomize/prod)"] <-->|"Argo CD observa y sincroniza (pull)"| Cluster["Clúster Kubernetes (selfHeal)"]
 ```
 
 1. **Declarar un objeto `Application` de Argo CD apuntando a `kustomize/prod`:** Despliegue continuo declarativo.

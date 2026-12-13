@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    title: 'FaroLab · Academia técnica en español',
     loadComponent: () => import('./catalog/course-catalog').then(m => m.CourseCatalogComponent),
   },
   {
@@ -24,6 +25,7 @@ export const routes: Routes = [
   },
   {
     path: 'temario',
+    title: 'Temario completo · FaroLab',
     loadComponent: () => import('./catalog/curriculum-library').then(m => m.CurriculumLibraryComponent),
   },
   {

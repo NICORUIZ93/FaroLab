@@ -5,11 +5,12 @@
         <span class="brand-mark"><lucide-icon [img]="icons.BookOpen" /></span>
         <span class="brand-text">
           <strong>FaroLab<span class="brand-dot">.</span></strong>
-          <small>Academia técnica</small>
+          <small>Tu ruta de estudio</small>
         </span>
       </a>
 
       <nav class="top-links" aria-label="Navegación principal">
+        <a [routerLink]="[]" fragment="routes-title" (click)="scrollToSection($event, 'routes-title')">Rutas</a>
         <a [routerLink]="[]" fragment="tracks-title" (click)="scrollToSection($event, 'tracks-title')">Cursos</a>
         <a routerLink="/temario">Temario</a>
       </nav>
@@ -17,7 +18,7 @@
       <div class="top-actions">
         <button class="global-search" (click)="palette.open()" aria-label="Buscar cursos, módulos y temas">
           <lucide-icon [img]="icons.Search" />
-          <span>Buscar temas…</span>
+          <span>Buscar cursos o temas…</span>
           <kbd>{{ palette.shortcutLabel }}</kbd>
         </button>
         <div class="theme-switcher" role="group" aria-label="Tema de la aplicación">
@@ -30,71 +31,137 @@
   </header>
 
   <main id="main-content" class="catalog-main" tabindex="-1">
-    <section class="today" aria-labelledby="catalog-title">
-      <div class="hero-grid">
-        <div class="today-head">
-          <span class="hero-kicker">INGENIERÍA Y SOFTWARE · LECTURA SIN CONEXIÓN</span>
-          <h1 id="catalog-title">Tu ruta de estudio</h1>
-          <p class="today-sub">
-            {{ cards().length }} cursos estructurados de cero a producción, cada uno con laboratorio verificable y libro propio.
-          </p>
-          <dl class="hero-stats" aria-label="Resumen de la academia">
-            <div><dt>{{ cards().length }}</dt><dd>Cursos</dd></div>
-            <div><dt>{{ totalModules() }}</dt><dd>Capítulos</dd></div>
-            <div><dt class="topic-total">{{ topicIndex.totalTopics() || '—' }}</dt><dd>Temas</dd></div>
-            <div><dt>{{ globalPercent() }} %</dt><dd>Completado</dd></div>
-          </dl>
+    <!-- Bento Hero: Progreso + Accesos rápidos + Continuar -->
+    <section class="bento-hero" aria-labelledby="catalog-title">
+      <div class="bento-main">
+        <div class="hero-kicker">
+          <span>Nivel {{ levelInfo().level }} · {{ levelInfo().name }}</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>Racha {{ studyStreak() }} {{ studyStreak() === 1 ? 'día' : 'días' }}</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>100 % sin conexión</span>
         </div>
+        <h1 id="catalog-title">Domina ingeniería y software paso a paso</h1>
+        <p class="hero-sub">
+          Rutas guiadas desde fundamentos hasta arquitectura en producción, con laboratorios verificados, código vivo interactivo y seguimiento real de tu avance.
+        </p>
 
-        <div class="today-row">
-          @if (resumeCard(); as next) {
-            <a class="resume" [routerLink]="next.link">
-              <div class="resume-top">
-                <span class="resume-badge" aria-hidden="true">{{ next.mark }}</span>
-                <span class="resume-label">{{ next.label }}</span>
-                <span class="resume-percent">{{ next.percent }} %</span>
-              </div>
-              <strong class="resume-title">{{ next.title }}</strong>
-              <span class="resume-course">{{ next.course }}</span>
-              <span class="resume-bar">
-                <span class="bar" aria-hidden="true"><i [style.width.%]="next.percent"></i></span>
-              </span>
-              <span class="resume-cta">
-                <span>{{ next.cta }}</span>
-                <lucide-icon [img]="icons.ArrowUpRight" />
-              </span>
-            </a>
-          }
-
-          <div class="review-box" [class.is-empty]="!pendingReviews().length">
-            <h2 class="review-head">Repaso de hoy</h2>
-            @if (pendingReviews().length) {
-              <p class="review-text">{{ pendingReviews().length }} {{ pendingReviews().length === 1 ? 'práctica que fallaste vuelve' : 'prácticas que fallaste vuelven' }} hoy.</p>
-              <ul class="review-list">
-                <li *ngFor="let item of pendingReviews().slice(0, 3)">
-                  <a [routerLink]="['/curso', item.trackId, item.moduleId]" [fragment]="item.exerciseId">{{ item.label }}</a>
-                  <button type="button" aria-label="Quitar de repaso" (click)="dismissReview(item.trackId, item.moduleId, item.exerciseId)">×</button>
-                </li>
-              </ul>
-            } @else {
-              <p class="review-text">Sin prácticas pendientes hoy. Explora el catálogo o consulta el temario global.</p>
-            }
-            <a class="review-more" routerLink="/temario">Ver el temario completo</a>
+        <dl class="kpi-grid" aria-label="Resumen de tu academia">
+          <div class="kpi-tile">
+            <dt>{{ cards().length }}</dt>
+            <dd>Cursos activos</dd>
           </div>
+          <div class="kpi-tile">
+            <dt>{{ totalModules() }}</dt>
+            <dd>Capítulos</dd>
+          </div>
+          <div class="kpi-tile">
+            <dt class="topic-total">{{ topicIndex.totalTopics() || '—' }}</dt>
+            <dd>Temas técnicos</dd>
+          </div>
+          <div class="kpi-tile kpi-accent">
+            <dt>{{ globalPercent() }} %</dt>
+            <dd>Avance global</dd>
+          </div>
+        </dl>
+
+        <div class="quick-access" aria-label="Accesos rápidos recomendados">
+          <span class="quick-label">Accesos rápidos:</span>
+          <a class="quick-chip" routerLink="/curso/java">Java 25</a>
+          <a class="quick-chip" routerLink="/curso/spring-boot">Spring Boot</a>
+          <a class="quick-chip" routerLink="/curso/spring-microservices">Microservicios</a>
+          <a class="quick-chip" routerLink="/curso/farologistica-360">FaroLogística 360</a>
+          <a class="quick-chip" routerLink="/curso/angular">Angular</a>
+          <a class="quick-chip" routerLink="/curso/flutter">Flutter</a>
         </div>
       </div>
 
-      <p *ngIf="topicIndex.loadError()" class="inline-error" role="alert">
-        No se pudo cargar el índice de temas: {{ topicIndex.loadError() }}
-        <button type="button" (click)="topicIndex.retry()">Reintentar</button>
-      </p>
+      <div class="bento-side">
+        @if (resumeCard(); as next) {
+          <a class="resume-card" [routerLink]="next.link">
+            <div class="resume-header">
+              <span class="resume-icon" [style.--cover]="next.cover" aria-hidden="true">{{ next.mark }}</span>
+              <div class="resume-meta">
+                <span class="resume-label">{{ next.label }}</span>
+                <strong class="resume-title">{{ next.title }}</strong>
+              </div>
+            </div>
+            <span class="resume-course">{{ next.course }}</span>
+            <div class="resume-progress-row">
+              <span class="bar" aria-hidden="true"><i [style.width.%]="next.percent"></i></span>
+              <span class="resume-percent">{{ next.percent }} %</span>
+            </div>
+            <span class="resume-cta">
+              <lucide-icon [img]="icons.Play" />
+              <span>{{ next.cta }}</span>
+            </span>
+          </a>
+        }
+
+        <div class="review-box" [class.is-empty]="!pendingReviews().length">
+          <div class="review-top">
+            <h2 class="review-head">Repaso y temario</h2>
+            <a class="review-link" routerLink="/temario">Temario →</a>
+          </div>
+          @if (pendingReviews().length) {
+            <p class="review-text">{{ pendingReviews().length }} {{ pendingReviews().length === 1 ? 'práctica pendiente' : 'prácticas pendientes' }} hoy:</p>
+            <ul class="review-list">
+              <li *ngFor="let item of pendingReviews().slice(0, 3)">
+                <a [routerLink]="['/curso', item.trackId, item.moduleId]" [fragment]="item.exerciseId">{{ item.label }}</a>
+                <button type="button" aria-label="Quitar de repaso" (click)="dismissReview(item.trackId, item.moduleId, item.exerciseId)">×</button>
+              </li>
+            </ul>
+          } @else {
+            <p class="review-text">Sin prácticas pendientes. Elige una ruta guiada abajo o consulta el temario completo por especialidad.</p>
+          }
+        </div>
+      </div>
     </section>
 
+    <p *ngIf="topicIndex.loadError()" class="inline-error" role="alert">
+      No se pudo cargar el índice de temas: {{ topicIndex.loadError() }}
+      <button type="button" (click)="topicIndex.retry()">Reintentar</button>
+    </p>
+
+    <!-- Rutas de carrera guiadas -->
+    <section class="paths-section" aria-labelledby="routes-title" *ngIf="routes().length">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">POR DÓNDE EMPEZAR</span>
+          <h2 id="routes-title" tabindex="-1">Rutas de carrera guiadas</h2>
+          <p class="section-sub">Sigue una secuencia probada de cursos en el orden exacto que exige la industria.</p>
+        </div>
+      </div>
+
+      <div class="paths-grid">
+        <article class="path-card" *ngFor="let route of routes()">
+          <div class="path-head">
+            <h3>{{ route.title }}</h3>
+            <span class="path-count">{{ route.steps.length }} cursos</span>
+          </div>
+          <p class="path-desc">{{ route.description }}</p>
+          <ol class="path-steps">
+            <li *ngFor="let step of route.steps; let last = last">
+              <a class="path-step" [routerLink]="['/curso', step.id]">
+                @if (step.logo) {
+                  <img [src]="step.logo" alt="" loading="lazy" />
+                }
+                <span>{{ step.shortName }}</span>
+              </a>
+              <span class="path-arrow" *ngIf="!last" aria-hidden="true">→</span>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- Catálogo completo con filtros -->
     <section class="tracks" aria-labelledby="tracks-title">
       <div class="tracks-head">
         <div>
-          <h2 id="tracks-title" tabindex="-1">Catálogo de cursos</h2>
-          <p class="tracks-sub">Filtra por especialidad o busca cualquier tema técnico.</p>
+          <span class="section-kicker">BIBLIOTECA COMPLETA</span>
+          <h2 id="tracks-title" tabindex="-1">Explorar todos los cursos</h2>
+          <p class="section-sub">Filtra por especialidad o busca cualquier tecnología, concepto o capítulo.</p>
         </div>
         <label class="course-search">
           <lucide-icon [img]="icons.Search" />
@@ -119,35 +186,41 @@
       <section class="stage" *ngFor="let group of trackGroups(); let gi = index" [attr.aria-labelledby]="'stage-' + gi">
         <div class="stage-head">
           <h3 class="group-title" [id]="'stage-' + gi">{{ group.title }}</h3>
-          <span *ngIf="group.number" class="stage-number">ETAPA {{ +group.number }} / {{ stageCount }}</span>
+          <span *ngIf="group.number" class="stage-number">ETAPA {{ +group.number }} DE {{ stageCount }}</span>
         </div>
         <p class="stage-desc">{{ group.description }}</p>
         <ol class="trace">
           <li class="card" *ngFor="let card of group.cards" [class.is-started]="card.percent > 0" [class.is-done]="card.percent === 100">
-            <a class="node" [routerLink]="['/curso', card.id]" [attr.aria-label]="card.name + ', ' + card.percent + ' % completado'">
+            <a class="node" [routerLink]="['/curso', card.id]" [style.--card-accent]="card.color" [attr.aria-label]="card.name + ', ' + card.percent + ' % completado'">
               <div class="node-head">
-                <span class="node-icon" [style.--accent-dot]="card.color" aria-hidden="true">
+                <span class="node-icon" aria-hidden="true">
                   @if (card.logo) {
                     <img [src]="card.logo" alt="" loading="lazy" />
                   } @else {
                     <span class="node-mark">{{ card.mark }}</span>
                   }
                 </span>
-                <span class="node-stat">
-                  {{ card.moduleCount }} cap. · {{ card.totalHours }}
-                </span>
-                @if (card.percent === 100) { <span class="node-badge">Completado</span> }
+                <div class="node-badges">
+                  <span class="node-stat">{{ card.moduleCount }} cap. · {{ card.totalHours }}</span>
+                  @if (card.percent === 100) {
+                    <span class="node-badge">Completado</span>
+                  } @else {
+                    <span class="node-level">{{ card.levels }}</span>
+                  }
+                </div>
               </div>
 
               <span class="node-text">
                 <span class="node-name">{{ card.name }}</span>
                 <span class="node-tagline">{{ card.tagline }}</span>
-                <span class="node-meta">Antes: {{ prerequisiteNames(card) }}</span>
               </span>
 
               <span class="node-foot">
-                <span class="node-progress bar" aria-hidden="true"><i [style.width.%]="card.percent"></i></span>
-                <span class="node-percent">{{ card.percent }} %</span>
+                <span class="node-prereq">Antes: {{ prerequisiteNames(card) }}</span>
+                <span class="node-progress-wrap">
+                  <span class="node-progress bar" aria-hidden="true"><i [style.width.%]="card.percent"></i></span>
+                  <span class="node-percent">{{ card.percent }} %</span>
+                </span>
               </span>
             </a>
           </li>

@@ -206,7 +206,7 @@ Al terminar este tema sabrás:
 ```mermaid
 flowchart LR
   Rec["record ProductoDto(sku, nombre, precio)"] --> Esc["Serializador / Jackson ObjectMapper"]
-  Esc --> Json["{"sku":"CAF-001","nombre":"Taza \"Pro\"","precio":2990}"]
+  Esc --> Json["JSON: sku=CAF-001, nombre=Taza Pro, precio=2990"]
 ```
 
 1. **Usar DTOs inmutables:** Un `record ProductoDto` define exactamente qué campos salen al exterior sin filtrar campos internos.
