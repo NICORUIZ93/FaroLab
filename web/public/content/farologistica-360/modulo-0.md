@@ -254,9 +254,11 @@ Python 3.x
 **Evidencia real de entorno validado (referencia para comparar tu terminal):**
 
 ```salida
-node --version  -> v22.24.0
-npm --version   -> 10.9.9
-java --version  -> openjdk 25.0.5.1
+docker compose version -> Docker Compose version v5.8.1 (Docker Engine 29.10.1)
+java --version         -> openjdk 25.0.5.1
+node --version         -> v22.24.0 (npm 10.9.9)
+flutter --version      -> Flutter 3.50.1 (Dart 3.14.0)
+aws --version          -> aws-cli/2.43.7
 ```
 
 Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazará el proyecto porque `build.gradle.kts` exige `JavaLanguageVersion.of(25)`.

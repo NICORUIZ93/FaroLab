@@ -204,11 +204,19 @@ Servicios Up: postgres (healthy), keycloak, floci, conductores-service, pedidos-
 verify-live.sh y verify-cloud-local.sh: OK
 ```
 
-**Evidencia real del arranque y desmontaje de la pila completa en CI (`farologistica-live`):**
+**Evidencia real de los 6 contenedores y usuario no-root (`docker compose ps` + `exec pedidos-service id`):**
 
-- `Start FaroLogistica 360 stack` (`docker compose --profile app --profile cloud up -d --build`) → **success**
-- `Wait for Keycloak and backend services` + `verify-live.sh` + `verify-cloud-local.sh` → **success**
-- `Tear down local stack` (`docker compose --profile app --profile cloud down -v`) → **success**
+```salida
+NAME                                      STATUS
+farologistica-360-conductores-service-1   Up 14 seconds
+farologistica-360-evidence-worker-1       Up 10 seconds
+farologistica-360-floci-1                 Up 2 minutes (healthy)
+farologistica-360-keycloak-1              Up 14 seconds
+farologistica-360-pedidos-service-1       Up 10 seconds
+farologistica-360-postgres-1              Up 14 seconds (healthy)
+
+uid=999(app) gid=999(app) groups=999(app)
+```
 
 **Para ir más allá:** revisa el despliegue real de contenedores en [GitHub Actions CI (#49063917095)](https://github.com/NICORUIZ93/FaroLab/actions/runs/49063917095).
 

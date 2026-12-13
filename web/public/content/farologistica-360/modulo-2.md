@@ -979,11 +979,22 @@ curl -sS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key 
 (Sin --cert y --key, la conexión es rechazada en el handshake TLS)
 ```
 
-**Evidencia real en CI (`farologistica-live`):**
+**Evidencia real en ejecución viva (`bash scripts/verify-live.sh`):**
 
-- `Generate local mTLS certificates` (`./scripts/generate-certs.sh`) → **success**
-- `Wait for Keycloak and backend services` (`:8180`, mTLS `:8082`, `:8081`) → **success**
-- `verify-live.sh` (rechazo sin certificado cliente + `200 OK` con `pedidos.crt`) → **success**
+```salida
+OK: GET /pedidos sin JWT -> 401
+OK: POST /pedidos con solo scope de lectura -> 403
+OK: crear pedido con scope de escritura -> 201
+OK: otro usuario no puede leer el pedido -> 404
+OK: el propietario sí puede leer su pedido -> 200
+OK: asignar conductor con relay JWT y mTLS -> 200
+OK: conductor consulta su ruta asignada -> 200
+OK: el conductor solo recibe pedidos asociados a su identidad
+OK: conductor inicia la ruta del pedido asignado -> 200
+OK: conductores-service rechaza conexiones sin certificado cliente
+OK: acceso mTLS directo con certificado cliente -> 200
+Pedido probado: 1
+```
 
 #### Comprueba que funciona
 

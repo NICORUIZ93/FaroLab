@@ -1747,11 +1747,17 @@ No issues found!
 All tests passed!
 ```
 
-**Evidencia real en CI (`farologistica-mobile` con Flutter 3.50.1):**
+**Evidencia real ejecutada con Flutter `3.50.1` (`Dart 3.14.0`):**
 
-- `Install Flutter dependencies` (`flutter pub get`) → **success**
-- `Analyze mobile app` (`flutter analyze`, 0 advertencias) → **success**
-- `Run mobile tests` (`pedido_test.dart`, `offline_store_test.dart` con AES-GCM y `widget_test.dart`) → **success**
+```salida
+Analyzing mobile...
+No issues found! (ran in 4.2s)
+00:00 +0: test/pedido_test.dart: matches the server order-state transition graph
+00:00 +1: test/offline_store_test.dart: persists queued state changes and prevents duplicate transitions
+00:00 +3: test/offline_store_test.dart: encrypts queued evidence and restores the original image bytes
+00:01 +4: test/widget_test.dart: shows the FaroLogística sign-in screen
+00:01 +5: All tests passed!
+```
 
 La prueba visual final en Android Emulator o iOS Simulator la ejecutas directamente en tu equipo con `adb reverse` y `flutter run` siguiendo el paso anterior.
 

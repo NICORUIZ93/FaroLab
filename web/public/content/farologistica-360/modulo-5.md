@@ -799,10 +799,15 @@ cd projects/farologistica-360
 BUILD SUCCESSFUL
 ```
 
-**Evidencia real del flujo completo con Floci en CI (`farologistica-live`):**
+**Evidencia real ejecutada en vivo (`bash scripts/verify-cloud-local.sh`):**
 
-- `Start Floci and bootstrap local cloud resources` (`bootstrap-cloud-local.sh`) → **success**
-- `Run live API, mTLS, and evidence acceptance checks` (`verify-cloud-local.sh` valida carga PNG `202`, reintento idempotente, `s3api head-object` en Floci y estado final `PROCESADA` en PostgreSQL) → **success**
+```salida
+OK: pedido local creado -> 2
+OK: conductor asignado y pedido en ruta
+OK: evidencia aceptada por la API -> 1
+OK: reintento con la misma clave no duplicó la evidencia
+OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias/18d205f5ad9e60d19728fa31f581347b1020ae68213907c9a60e433a34cba8fc.png
+```
 
 #### Comprueba que funciona
 
