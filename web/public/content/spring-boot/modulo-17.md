@@ -1,6 +1,6 @@
-# Módulo 17: gRPC y Protocol Buffers sobre HTTP/2
+# Módulo 17: Server-Sent Events (SSE) con `SseEmitter`
 
-**Objetivo:** construir un servicio binario de cálculo de tarifas de alto rendimiento para `reparto-api` usando **gRPC** y **Protocol Buffers (`.proto`)** sobre **HTTP/2**, implementando llamadas unarias, *Server Streaming*, códigos de estado `Status` semánticos y pruebas en memoria con `InProcessServerBuilder`.
+**Objetivo:** empujar actualizaciones de estado de pedidos en vivo sobre **HTTP estándar** (`text/event-stream`) en `reparto-api` con **Spring Boot 4.2** y **Java 25**, probándolo **en caliente** con `./gradlew bootRun` y dos terminales reales (`curl -N` y `POST`), evitando fugas de memoria con callbacks de limpieza y conectando clientes con `EventSource`.
 
 ## Aprende construyendo
 
@@ -8,421 +8,401 @@
 
 #### Explicación
 
-REST con JSON es ideal para navegadores y APIs públicas, pero cuando dos servicios internos intercambian miles de cotizaciones por segundo, serializar y parsear claves de texto repetidas en cada mensaje consume CPU y aumenta la latencia p99.
+En el módulo 16 usaste WebSockets porque conductor y cliente necesitaban comunicación bidireccional. Pero cuando **solo el servidor empuja eventos** (barra de estado `CREADO -> EN_CAMINO -> ENTREGADO`, notificaciones o streaming de respuestas de IA), WebSocket añade complejidad innecesaria.
 
-**gRPC** resuelve esto con **Protocol Buffers** (formato binario compacto generado desde un único archivo `.proto`) sobre **HTTP/2** multiplexado. En este capítulo configuramos el plugin `com.google.protobuf` en Gradle 9 sobre **Java 25** y verificamos el servicio de principio a fin con JUnit 5.
+**Server-Sent Events (SSE)** funciona sobre **HTTP estándar** (`Content-Type: text/event-stream`), atraviesa proxies corporativos sin `Upgrade`, aprovecha HTTP/2 y viene incluido gratis dentro de `spring-boot-starter-webmvc` mediante **`SseEmitter`**.
 
 #### Ejemplos
 
-**Recorrido interactivo — por qué gRPC supera a JSON en tráfico interno de alto volumen:**
+**Recorrido interactivo — por qué SSE reemplaza al polling y a WebSockets unidireccionales:**
 
 ```animacion
-sb17-grpc-donde
+sb18-sse
 ```
 
-**Entiende cada pieza del stack gRPC:**
+**Entiende cada pieza de SSE antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |
 |---|---|---|
-| `com.google.protobuf` (plugin Gradle) | Invoca `protoc` y `protoc-gen-grpc-java` para generar clases Java desde `.proto` | No existen `TarifaRequest`, `TarifaResponse` ni `TarifaServiceGrpc` |
-| `io.grpc:grpc-protobuf` + `grpc-stub` | Aportan el canal HTTP/2, `StreamObserver` y los stubs cliente/servidor | Las clases generadas no compilan |
-| `io.grpc:grpc-inprocess` (test) | Levanta servidor y cliente gRPC en memoria sin abrir puertos TCP | Tus pruebas en CI chocan por puertos ocupados (`BindException`) |
-
-**Archivo — `build.gradle.kts` (verificado con Java 25 y gRPC 1.86.0)**
-
-```kotlin
-import com.google.protobuf.gradle.id
-
-plugins {
-    java
-    id("com.google.protobuf") version "0.9.5"
-}
-
-val grpcVersion = "1.86.0"
-val protobufVersion = "4.30.2"
-
-dependencies {
-    implementation("io.grpc:grpc-protobuf:$grpcVersion")
-    implementation("io.grpc:grpc-stub:$grpcVersion")
-    implementation("com.google.protobuf:protobuf-java:$protobufVersion")
-    compileOnly("org.apache.tomcat:annotations-api:6.0.53")
-
-    testImplementation("io.grpc:grpc-inprocess:$grpcVersion")
-    testImplementation("io.grpc:grpc-testing:$grpcVersion")
-}
-```
+| `MediaType.TEXT_EVENT_STREAM_VALUE` | Indica al navegador y a `curl -N` que la respuesta es un flujo continuo | El cliente espera a que se cierre la respuesta completa |
+| `onCompletion` / `onTimeout` / `onError` | Retira el `SseEmitter` apenas el cliente cierra la pestaña o vence el timeout | Fuga de memoria creciente y errores `Broken pipe` |
+| `id(...)` en cada evento SSE | Permite al navegador enviar `Last-Event-ID` al reconectar | Se pierden actualizaciones tras microcortes de red |
 
 ```bash
-./gradlew generateProto
+./gradlew compileJava
 ```
 
 ```salida
-> Task :extractIncludeProto
-> Task :extractProto
-> Task :generateProto
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Configura `build.gradle.kts` y ejecuta `./gradlew generateProto`. **Debes ver:** `BUILD SUCCESSFUL` y las clases generadas en `build/generated/sources/proto/main/`.
-2. En macOS Apple Silicon (ARM64), si el plugin de Maven Central falla por binario x86_64, instala el generador nativo con `brew install protoc-gen-grpc-java` y apunta `path = "/opt/homebrew/bin/protoc-gen-grpc-java"` en el bloque `protobuf`.
-3. **Si no ves eso:** verifica que tu archivo `.proto` está exactamente en `src/main/proto/`.
-
----
-
-### Tema 2: Diseñar el contrato `tarifa.proto` y generar stubs con Gradle · Experto · 25 min
-
-#### Explicación
-
-En gRPC el desarrollo es estrictamente **contract-first**: primero diseñas el archivo `.proto`, que define los mensajes (`message`) y las operaciones remotas (`service`). Cada campo lleva un **número de tag** (`= 1`, `= 2`, `= 3`) que es lo único que viaja por el cable binario.
-
-Declarar `option java_multiple_files = true;` le indica a `protoc` que genere un archivo `.java` separado por cada mensaje (`TarifaRequest.java`, `TarifaResponse.java`) en lugar de meter todo dentro de una clase contenedora gigante.
-
-#### Ejemplos
-
-**Recorrido interactivo — diseño limpio de `tarifa.proto` con RPC unario y streaming:**
-
-```animacion
-sb19-grpc
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Proto["src/main/proto/tarifa.proto"] -->|"./gradlew generateProto"| Gen["TarifaRequest + TarifaServiceGrpc"]
-  Gen --> Srv["TarifaGrpcService (servidor)"]
-  Gen --> Stub["TarifaServiceBlockingStub (cliente)"]
-```
-
-**Archivo — `src/main/proto/tarifa.proto`**
-
-```protobuf
-syntax = "proto3";
-
-package co.reparto.grpc;
-
-option java_multiple_files = true;
-option java_package = "co.reparto.grpc";
-
-service TarifaService {
-  rpc Calcular (TarifaRequest) returns (TarifaResponse);
-  rpc SeguirTarifas (ZonaRequest) returns (stream TarifaResponse);
-}
-
-message TarifaRequest {
-  string origen = 1;
-  string destino = 2;
-  int32 peso_gramos = 3;
-}
-
-message ZonaRequest {
-  string zona = 1;
-}
-
-message TarifaResponse {
-  int32 valor_centavos = 1;
-  string detalle = 2;
-}
-```
-
-```bash
-./gradlew generateProto compileJava
-```
-
-```salida
-> Task :generateProto
 > Task :compileJava
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew generateProto compileJava` y comprueba que Gradle genera `TarifaRequest`, `ZonaRequest`, `TarifaResponse` y `TarifaServiceGrpc`. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Observa la palabra clave `stream` en `returns (stream TarifaResponse)`: habilita *Server Streaming* nativo sobre HTTP/2.
-3. **Si no ves eso:** revisa que `syntax = "proto3";` está en la primera línea del archivo.
+1. Confirma que `spring-boot-starter-webmvc` ya está en tu `build.gradle.kts` (no necesitas ninguna dependencia extra para `SseEmitter`).
+2. Ejecuta `./gradlew compileJava`. **Debes ver:** `BUILD SUCCESSFUL`.
+3. **Si no ves eso:** revisa que usas Java 25 y Spring Boot 4.2.0.
 
 ---
 
-### Tema 3: Implementar el servicio gRPC unario con `StreamObserver` y `Status` · Experto · 25 min
+### Tema 2: `SseEmitter` y limpieza segura en `SeguimientoSseService` · Experto · 25 min
 
 #### Explicación
 
-Para implementar el servicio extiendes la clase base generada `TarifaServiceGrpc.TarifaServiceImplBase` y sobrescribes `calcular(...)`. En lugar de retornar un valor con `return`, entregas la respuesta a través del callback **`StreamObserver<TarifaResponse>`**: llamas a `onNext(respuesta)` y luego a `onCompleted()`.
+Para mantener el código limpio y seguro bajo concurrencia, creamos `SeguimientoSseService` con un `ConcurrentHashMap<Long, Set<SseEmitter>>`. Cada vez que un usuario abre el seguimiento de un pedido, registramos los tres callbacks obligatorios (`onCompletion`, `onTimeout`, `onError`) para eliminar su `SseEmitter` automáticamente al desconectarse.
 
-Cuando llegan datos inválidos (`peso_gramos <= 0`), nunca lances una excepción Java cruda (el cliente vería un `Status.UNKNOWN` genérico). En su lugar llamas a `responseObserver.onError(Status.INVALID_ARGUMENT.withDescription(...).asRuntimeException())`, el equivalente exacto en gRPC a un HTTP `400 Bad Request`.
+Al publicar un cambio de estado, iteramos sobre una copia (`Set.copyOf(grupo)`) y envolvemos `emitter.send(...)` en `try/catch (IOException | IllegalStateException)` para retirar cualquier conexión muerta al instante.
 
 #### Ejemplos
 
-**Recorrido interactivo — responder con `Status.INVALID_ARGUMENT` y `StreamObserver`:**
+**Recorrido interactivo — proteger el mapa de suscriptores contra clientes desconectados:**
 
 ```animacion
-sb17-grpc-servidor
+sb18-sse
 ```
 
-**Archivo — `src/main/java/co/reparto/grpc/TarifaGrpcService.java`**
+**Archivos — `EstadoPedidoEvento.java` y `SeguimientoSseService.java`**
 
 ```java
-package co.reparto.grpc;
+package co.reparto.api.realtime;
 
-import io.grpc.Status;
-import io.grpc.stub.StreamObserver;
+import java.time.Instant;
 
-public class TarifaGrpcService extends TarifaServiceGrpc.TarifaServiceImplBase {
+public record EstadoPedidoEvento(Long pedidoId, String estado, String detalle, Instant ocurridoEn) {
+}
+```
 
-    @Override
-    public void calcular(TarifaRequest request, StreamObserver<TarifaResponse> responseObserver) {
-        if (request.getPesoGramos() <= 0) {
-            responseObserver.onError(Status.INVALID_ARGUMENT
-                    .withDescription("peso_gramos debe ser mayor a 0")
-                    .asRuntimeException());
-            return;
-        }
-        int base = request.getOrigen().equalsIgnoreCase(request.getDestino()) ? 8_000 : 12_000;
-        int recargoPeso = (request.getPesoGramos() / 500) * 1_250;
-        TarifaResponse respuesta = TarifaResponse.newBuilder()
-                .setValorCentavos(base + recargoPeso)
-                .setDetalle(request.getOrigen() + " -> " + request.getDestino())
-                .build();
-        responseObserver.onNext(respuesta);
-        responseObserver.onCompleted();
+```java
+package co.reparto.api.realtime;
+
+import java.io.IOException;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+@Service
+public class SeguimientoSseService {
+
+    private final Map<Long, Set<SseEmitter>> suscriptores = new ConcurrentHashMap<>();
+
+    public SseEmitter suscribir(Long pedidoId) {
+        SseEmitter emitter = new SseEmitter(300_000L);
+        registrar(pedidoId, emitter);
+        return emitter;
     }
 
-    @Override
-    public void seguirTarifas(ZonaRequest request, StreamObserver<TarifaResponse> responseObserver) {
-        int[] tarifas = { 12_000, 13_500, 15_000 };
-        for (int i = 0; i < tarifas.length; i++) {
-            responseObserver.onNext(TarifaResponse.newBuilder()
-                    .setValorCentavos(tarifas[i])
-                    .setDetalle("Franja " + (i + 1) + " en zona " + request.getZona())
-                    .build());
+    void registrar(Long pedidoId, SseEmitter emitter) {
+        Set<SseEmitter> grupo = suscriptores.computeIfAbsent(pedidoId, id -> ConcurrentHashMap.newKeySet());
+        grupo.add(emitter);
+
+        Runnable limpiar = () -> {
+            grupo.remove(emitter);
+            if (grupo.isEmpty()) {
+                suscriptores.remove(pedidoId, grupo);
+            }
+        };
+
+        emitter.onCompletion(limpiar);
+        emitter.onTimeout(limpiar);
+        emitter.onError(ex -> limpiar.run());
+    }
+
+    public int publicar(Long pedidoId, String estado, String detalle) {
+        Set<SseEmitter> grupo = suscriptores.get(pedidoId);
+        if (grupo == null || grupo.isEmpty()) {
+            return 0;
         }
-        responseObserver.onCompleted();
+
+        EstadoPedidoEvento evento = new EstadoPedidoEvento(pedidoId, estado, detalle, Instant.now());
+        int entregados = 0;
+        for (SseEmitter emitter : Set.copyOf(grupo)) {
+            try {
+                emitter.send(SseEmitter.event()
+                        .id(pedidoId + "-" + evento.ocurridoEn().toEpochMilli())
+                        .name("estado")
+                        .data(evento));
+                entregados++;
+            } catch (IOException | IllegalStateException ex) {
+                emitter.complete();
+                grupo.remove(emitter);
+            }
+        }
+        if (grupo.isEmpty()) {
+            suscriptores.remove(pedidoId, grupo);
+        }
+        return entregados;
+    }
+
+    public int suscriptoresActivos(Long pedidoId) {
+        Set<SseEmitter> grupo = suscriptores.get(pedidoId);
+        return grupo == null ? 0 : grupo.size();
     }
 }
 ```
 
 ```bash
-./gradlew test --tests "*calculaTarifaUnariaPorProtobuf"
+./gradlew compileJava
 ```
 
 ```salida
-> Task :test
-
-TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
-
+> Task :compileJava
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `calculaTarifaUnariaPorProtobuf()`. **Debes ver:** `valorCentavos = 14500` para `Norte -> Centro` con `1200` gramos.
-2. Verifica que después de `responseObserver.onError(...)` siempre escribes `return;` para no ejecutar `onNext` sobre un stream ya cerrado.
-3. **Si no ves eso:** revisa que el método sobrescrito se llama `calcular` en minúscula (el generador Java convierte `Calcular` a *camelCase*).
+1. Revisa que `registrar(...)` configura `onCompletion`, `onTimeout` y `onError` antes de devolver el `SseEmitter`.
+2. Observa `suscriptores.remove(pedidoId, grupo)`: evita dejar entradas vacías en el mapa cuando sale el último cliente de un pedido.
+3. **Si no ves eso:** revisa que usaste `ConcurrentHashMap.newKeySet()` y no un `HashSet` no seguro para hilos.
 
 ---
 
-### Tema 4: Server Streaming en gRPC sobre HTTP/2 · Experto · 20 min
+### Tema 3: Exponer `/pedidos/{id}/stream` y publicar cambios de estado · Experto · 20 min
 
 #### Explicación
 
-A diferencia de una llamada unaria (1 petición -> 1 respuesta), en **Server Streaming** el cliente envía una sola petición (`ZonaRequest`) y el servidor emite múltiples mensajes `TarifaResponse` secuenciales por el mismo canal HTTP/2 invocando `responseObserver.onNext(...)` varias veces antes de cerrar con `onCompleted()`.
-
-En el cliente bloqueante (`TarifaServiceBlockingStub`), el método `seguirTarifas(...)` devuelve un `Iterator<TarifaResponse>` que recibe cada trama en orden apenas sale del servidor, ideal para cotizaciones por franja horaria o resultados paginados en tiempo real.
+`SeguimientoSseController` expone dos endpoints claros: `GET /pedidos/{id}/stream` (con `produces = MediaType.TEXT_EVENT_STREAM_VALUE`) para que clientes web o `curl -N` se suscriban, y `POST /pedidos/{id}/estado` para disparar una actualización real y saber exactamente cuántos suscriptores la recibieron.
 
 #### Ejemplos
 
-**Recorrido interactivo — emitir múltiples respuestas y cerrar siempre con `onCompleted()`:**
+**Recorrido interactivo — conectar el controlador HTTP con `SeguimientoSseService`:**
 
 ```animacion
-sb17-grpc-streaming
+sb17-sse-vivo
 ```
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cli["Cliente gRPC"] -->|"ZonaRequest(NORTE)"| Srv["TarifaGrpcService"]
-  Srv -->|"onNext(12000) -> onNext(13500) -> onNext(15000) -> onCompleted()"| Cli
+  T2["Terminal 2 / Navegador"] -->|"GET /pedidos/7/stream"| Svc["SeguimientoSseService"]
+  T3["Terminal 3 (Operador)"] -->|"POST /pedidos/7/estado"| Svc
+  Svc -->|"id + event:estado + data JSON"| T2
 ```
 
-```bash
-./gradlew test --tests "*transmiteMultiplesTarifasPorServerStreaming"
-```
-
-```salida
-> Task :test
-
-TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
-
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `transmiteMultiplesTarifasPorServerStreaming()`. **Debes ver:** la lista `[12000, 13500, 15000]` recibida en orden exacto.
-2. Comprueba que `onCompleted()` se invoca fuera del bucle `for` una única vez al finalizar.
-3. **Si no ves eso:** si el test se queda colgado, revisa que no olvidaste `responseObserver.onCompleted()`.
-
----
-
-### Tema 5: Pruebas de integración en memoria con `InProcessServerBuilder` · Experto · 20 min
-
-#### Explicación
-
-Probar servicios gRPC abriendo puertos TCP reales (`9090`) hace las pruebas lentas y frágiles en CI. El paquete `io.grpc:grpc-inprocess` permite levantar un servidor y canal gRPC completos **en memoria** usando un nombre único (`InProcessServerBuilder.generateName()`), ejercitando toda la serialización Protobuf y los códigos `Status` en milisegundos.
-
-#### Ejemplos
-
-**Recorrido interactivo — suite completa en memoria con `InProcessServerBuilder`:**
-
-```animacion
-sb17-grpc-testing
-```
-
-**Archivo — `src/test/java/co/reparto/grpc/TarifaGrpcServiceTest.java`**
+**Archivo — `src/main/java/co/reparto/api/realtime/SeguimientoSseController.java`**
 
 ```java
-package co.reparto.grpc;
+package co.reparto.api.realtime;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import java.util.Map;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import io.grpc.ManagedChannel;
-import io.grpc.Server;
-import io.grpc.Status;
-import io.grpc.StatusRuntimeException;
-import io.grpc.inprocess.InProcessChannelBuilder;
-import io.grpc.inprocess.InProcessServerBuilder;
-import java.util.ArrayList;
-import java.util.List;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+@RestController
+@RequestMapping("/pedidos")
+public class SeguimientoSseController {
 
-class TarifaGrpcServiceTest {
+    private final SeguimientoSseService sseService;
 
-    private Server server;
-    private ManagedChannel channel;
-    private TarifaServiceGrpc.TarifaServiceBlockingStub stub;
-
-    @BeforeEach
-    void iniciarServidorInProcess() throws Exception {
-        String nombre = InProcessServerBuilder.generateName();
-        server = InProcessServerBuilder.forName(nombre)
-                .directExecutor()
-                .addService(new TarifaGrpcService())
-                .build()
-                .start();
-        channel = InProcessChannelBuilder.forName(nombre)
-                .directExecutor()
-                .build();
-        stub = TarifaServiceGrpc.newBlockingStub(channel);
+    public SeguimientoSseController(SeguimientoSseService sseService) {
+        this.sseService = sseService;
     }
 
-    @AfterEach
-    void detenerServidor() {
-        channel.shutdownNow();
-        server.shutdownNow();
+    @GetMapping(value = "/{id}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter seguirPedido(@PathVariable Long id) {
+        return sseService.suscribir(id);
     }
 
-    @Test
-    void calculaTarifaUnariaPorProtobuf() {
-        TarifaResponse resp = stub.calcular(TarifaRequest.newBuilder()
-                .setOrigen("Norte")
-                .setDestino("Centro")
-                .setPesoGramos(1200)
-                .build());
-
-        assertThat(resp.getValorCentavos()).isEqualTo(14_500);
-        assertThat(resp.getDetalle()).isEqualTo("Norte -> Centro");
+    @PostMapping("/{id}/estado")
+    public Map<String, Object> cambiarEstado(
+            @PathVariable Long id,
+            @RequestBody CambioEstadoRequest cuerpo) {
+        int notificados = sseService.publicar(id, cuerpo.estado(), cuerpo.detalle());
+        return Map.of("pedidoId", id, "estado", cuerpo.estado(), "notificados", notificados);
     }
 
-    @Test
-    void rechazaPesoInvalidoConInvalidArgument() {
-        TarifaRequest invalida = TarifaRequest.newBuilder()
-                .setOrigen("Norte")
-                .setDestino("Centro")
-                .setPesoGramos(0)
-                .build();
-
-        assertThatThrownBy(() -> stub.calcular(invalida))
-                .isInstanceOf(StatusRuntimeException.class)
-                .extracting(ex -> ((StatusRuntimeException) ex).getStatus().getCode())
-                .isEqualTo(Status.Code.INVALID_ARGUMENT);
-    }
-
-    @Test
-    void transmiteMultiplesTarifasPorServerStreaming() {
-        List<Integer> valores = new ArrayList<>();
-        stub.seguirTarifas(ZonaRequest.newBuilder().setZona("NORTE").build())
-                .forEachRemaining(r -> valores.add(r.getValorCentavos()));
-
-        assertThat(valores).containsExactly(12_000, 13_500, 15_000);
+    public record CambioEstadoRequest(String estado, String detalle) {
     }
 }
 ```
 
 ```bash
-./gradlew test
+./gradlew compileJava
 ```
 
 ```salida
-> Task :test
-
-TarifaGrpcServiceTest > rechazaPesoInvalidoConInvalidArgument() PASSED
-TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
-TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
-
+> Task :compileJava
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test`. **Debes ver:** las 3 pruebas de `TarifaGrpcServiceTest` en verde (`BUILD SUCCESSFUL`).
-2. Observa `@AfterEach` cerrando `channel` y `server` con `shutdownNow()` para no dejar recursos colgados entre pruebas.
-3. **Si no ves eso:** revisa que la versión de `io.grpc:grpc-*` coincide con la del generador `protoc-gen-grpc-java`.
+1. Verifica que `@GetMapping` declara explícitamente `produces = MediaType.TEXT_EVENT_STREAM_VALUE`.
+2. Confirma que `POST /pedidos/{id}/estado` devuelve `notificados` para comprobar cuántos clientes estaban conectados.
+3. **Si no ves eso:** revisa que la clase está anotada con `@RestController` y `@RequestMapping("/pedidos")`.
 
 ---
 
-### Tema 6: El error más común: reutilizar tags en `.proto` y romper clientes · Experto · 15 min
+### Tema 4: Prueba en caliente: `bootRun` + dos terminales reales con `curl -N` · Experto · 25 min
 
 #### Explicación
 
-En Protobuf el número de tag (`= 3`) identifica el campo y su tipo de cable (*wire type*). Si mañana cambias `int32 peso_gramos = 3;` por `string peso_gramos = 3;`, los clientes que aún no se actualizan seguirán enviando un entero en el tag `#3` y el servidor fallará con `InvalidProtocolBufferException: Wire type mismatch`.
+Aquí comprobamos el sistema **en caliente** (servidor real corriendo + dos terminales vivas interactuando en tiempo real, no un test simulado):
 
-La regla innegociable de evolución es marcar cualquier tag retirado como `reserved 3;` y `reserved "peso_gramos";`, y crear el nuevo campo en un tag libre (`int64 peso_miligramos = 4;`).
+1. En **Terminal 1** arrancas `reparto-api` con `./gradlew bootRun`.
+2. En **Terminal 2** abres la suscripción en vivo con `curl -N http://localhost:8080/pedidos/7/stream` (la bandera `-N` desactiva el buffering de `curl` para ver cada evento al instante).
+3. En **Terminal 3** envías el cambio de estado con `curl -X POST` y ves el evento aparecer en vivo en Terminal 2.
 
 #### Ejemplos
 
-**Recorrido interactivo — evolucionar `.proto` con `reserved` sin romper producción:**
+**Recorrido interactivo — flujo real en caliente con `./gradlew bootRun` y `curl -N`:**
 
 ```animacion
-sb19-prot-errores
+sb17-sse-vivo
 ```
 
 ```bash
-./gradlew test
+# Terminal 1: arranca el servidor real
+./gradlew bootRun
+
+# Terminal 2: suscríbete al stream en vivo (queda escuchando)
+curl -N http://localhost:8080/pedidos/7/stream
+
+# Terminal 3: dispara un cambio de estado real
+curl -s -X POST http://localhost:8080/pedidos/7/estado \
+  -H "Content-Type: application/json" \
+  -d '{"estado":"EN_CAMINO","detalle":"Salió de bodega norte"}'
+```
+
+```salida
+=== Respuesta en Terminal 3 ===
+{"estado":"EN_CAMINO","notificados":1,"pedidoId":7}
+
+=== Stream recibido en vivo en Terminal 2 ===
+id:7-1797176705748
+event:estado
+data: {"pedidoId":7,"estado":"EN_CAMINO","detalle":"Salió de bodega norte","ocurridoEn":"2026-12-13T15:45:05.748214Z"}
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta las 3 terminales en tu computador. **Debes ver:** `notificados: 1` en Terminal 3 y las 3 líneas `id:`, `event:estado`, `data:` aparecer instantáneamente en Terminal 2.
+2. Cierra Terminal 2 con `Ctrl+C` y vuelve a lanzar el `POST` en Terminal 3. **Debes ver:** `notificados: 0` porque el servidor limpió el suscriptor desconectado.
+3. **Si no ves eso:** asegúrate de pasar `-N` (`--no-buffer`) a `curl` y, si estás detrás de Nginx, configura `proxy_buffering off;`.
+
+---
+
+### Tema 5: Cliente navegador con `EventSource` y criterio REST vs SSE vs WebSocket · Experto · 20 min
+
+#### Explicación
+
+En el navegador no necesitas ninguna librería para consumir SSE: el estándar **`EventSource`** viene integrado, abre la conexión HTTP, escucha eventos por nombre (`addEventListener('estado', ...)`) y **reconecta automáticamente** enviando la cabecera `Last-Event-ID` tras cualquier corte breve de red.
+
+Como regla de arquitectura: usa **REST** para comandos y consultas; **SSE** cuando solo el servidor empuja datos; y **WebSocket** únicamente cuando ambos lados envían mensajes frecuentes y bidireccionales.
+
+#### Ejemplos
+
+**Recorrido interactivo — matriz práctica de decisión y cliente `EventSource`:**
+
+```animacion
+sb18-elegir-rt
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Need{"¿Quién envía eventos?"} -->|"Solo petición/respuesta"| REST["REST HTTP"]
+  Need -->|"Solo servidor -> cliente"| SSE["SSE (EventSource)"]
+  Need -->|"Ambos sentidos frecuentes"| WS["WebSocket (STOMP)"]
+```
+
+**Cliente nativo en navegador (`EventSource`):**
+
+```typescript
+const source = new EventSource('/pedidos/7/stream');
+source.addEventListener('estado', (ev) => {
+  const evento = JSON.parse((ev as MessageEvent).data);
+  console.log('Estado en vivo:', evento.estado, evento.detalle);
+});
+```
+
+```bash
+curl -i -N http://localhost:8080/pedidos/7/stream | head -n 4
+```
+
+```salida
+HTTP/1.1 200
+Content-Type: text/event-stream;charset=UTF-8
+Transfer-Encoding: chunked
+```
+
+#### Comprueba que funciona
+
+1. Abre DevTools (pestaña Network -> EventStream) sobre tu página con `EventSource`. **Debes ver:** cada evento `estado` listado en tiempo real.
+2. Reinicia `./gradlew bootRun` durante 2 segundos y observa que `EventSource` reconecta solo sin escribir código de reintento.
+3. **Si no ves eso:** revisa que la respuesta incluye `Content-Type: text/event-stream`.
+
+---
+
+### Tema 6: El error más común: fugas de memoria y apagado colgado por `SseEmitter` · Experto · 20 min
+
+#### Explicación
+
+En producción, omitir los callbacks de limpieza o ignorar `IOException` al escribir en un `SseEmitter` muerto provoca dos problemas: primero, la memoria heap crece sin parar por cada pestaña cerrada; segundo, al detener el servidor (*graceful shutdown*), Tomcat espera hasta 30 segundos intentando cerrar conexiones SSE abiertas.
+
+Protege tu servicio limpiando siempre en `catch (IOException | IllegalStateException)` y agrega una prueba de regresión (`SeguimientoSseTest`) para impedir que alguien borre esa limpieza en el futuro.
+
+#### Ejemplos
+
+**Recorrido interactivo — reproducir y sellar la fuga de `SseEmitter`:**
+
+```animacion
+sb18-rt-error-fugas
+```
+
+**Prueba de regresión — `emitterMuertoSeLimpiaAlFallarElEnvio` en `SeguimientoSseTest.java`**
+
+```java
+@Test
+void emitterMuertoSeLimpiaAlFallarElEnvio() {
+    SseEmitter emitterRoto = new SseEmitter(1000L) {
+        @Override
+        public void send(SseEventBuilder builder) throws IOException {
+            throw new IOException("Broken pipe: cliente cerró la pestaña");
+        }
+    };
+
+    sseService.registrar(99L, emitterRoto);
+    assertThat(sseService.suscriptoresActivos(99L)).isEqualTo(1);
+
+    int entregados = sseService.publicar(99L, "ENTREGADO", "Firma digital");
+
+    assertThat(entregados).isZero();
+    assertThat(sseService.suscriptoresActivos(99L)).isZero();
+}
+```
+
+```bash
+./gradlew test --tests co.reparto.api.realtime.SeguimientoSseTest
 ```
 
 ```salida
 > Task :test
 
-TarifaGrpcServiceTest > rechazaPesoInvalidoConInvalidArgument() PASSED
-TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
-TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
+SeguimientoSseTest > emitterMuertoSeLimpiaAlFallarElEnvio() PASSED
+SeguimientoSseTest > empujaEventoSseAlClienteConectado() PASSED
 
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Comprueba que en `tarifa.proto` ningún número de tag se reutiliza al eliminar o reemplazar un campo.
-2. Verifica que tus servicios siempre responden `Status.INVALID_ARGUMENT` ante entradas inválidas en lugar de lanzar excepciones sin mapear.
-3. **Si no ves eso:** revisa el bloque `if (request.getPesoGramos() <= 0)` en `TarifaGrpcService`.
+1. Ejecuta `./gradlew test --tests co.reparto.api.realtime.SeguimientoSseTest`. **Debes ver:** 2/2 pruebas en verde.
+2. Si notas que el apagado del servidor espera 30 s por conexiones SSE abiertas, configura `spring.lifecycle.timeout-per-shutdown-phase=5s` en `application.properties`.
+3. **Si no ves eso:** revisa que el `catch` llama tanto a `emitter.complete()` como a `grupo.remove(emitter)`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `TarifaGrpcService.calcular(...)` reemplazas `responseObserver.onError(Status.INVALID_ARGUMENT...)` por `throw new IllegalArgumentException("Peso inválido");` y ejecutas `./gradlew test`, ¿qué código de estado recibirá `rechazaPesoInvalidoConInvalidArgument()`?
-2. **Comprueba:** fallará porque recibió `Status.Code.UNKNOWN` en lugar de `INVALID_ARGUMENT`; restaura `responseObserver.onError(...)` y vuelve a ver verde.
+1. **Predice:** si en `SeguimientoSseService.publicar(...)` comentas `grupo.remove(emitter);` dentro del `catch` y ejecutas `./gradlew test`, ¿qué aserción fallará?
+2. **Comprueba:** `emitterMuertoSeLimpiaAlFallarElEnvio()` fallará esperando `0` suscriptores activos porque quedó `1` zombi retenido; restaura la línea y verifica verde de nuevo.
 
-**Para ir más allá:** consulta la guía oficial de [Protocol Buffers (proto3)](https://protobuf.dev/programming-guides/proto3/) y [gRPC Java](https://grpc.io/docs/languages/java/).
+**Para ir más allá:** consulta la documentación oficial de [HTTP Streaming y SseEmitter en Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-http-streaming).

@@ -1435,12 +1435,12 @@
      "courseSources": []
     },
     {
-     "title": "WebSockets y STOMP: configurar el broker (`/ws-reparto`)",
+     "title": "Configurar el broker STOMP en Spring Boot (`/ws-reparto`)",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 2,
-      "fragment": "tema-2-websockets-y-stomp-configurar-el-broker-ws-reparto"
+      "fragment": "tema-2-configurar-el-broker-stomp-en-spring-boot-ws-reparto"
      },
      "sources": [],
      "courseSources": []
@@ -1457,34 +1457,34 @@
      "courseSources": []
     },
     {
-     "title": "Server-Sent Events (SSE) con `SseEmitter` y publicación en vivo",
+     "title": "Prueba en caliente: `./gradlew bootRun` y cliente en el navegador",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 4,
-      "fragment": "tema-4-server-sent-events-sse-con-sseemitter-y-publicacion-en-vivo"
+      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-cliente-en-el-navegador"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
+     "title": "Prueba automatizada de regresión con `WebSocketStompClient`",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 5,
-      "fragment": "tema-5-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+      "fragment": "tema-5-prueba-automatizada-de-regresion-con-websocketstompclient"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: fugas de `SseEmitter` y CORS abierto en WebSockets",
+     "title": "El error más común: dejar CORS abierto (`*`) en WebSockets",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-fugas-de-sseemitter-y-cors-abierto-en-websockets"
+      "fragment": "tema-6-el-error-mas-comun-dejar-cors-abierto-en-websockets"
      },
      "sources": [],
      "courseSources": []
@@ -1509,56 +1509,56 @@
      "courseSources": []
     },
     {
-     "title": "Diseñar el contrato `tarifa.proto` y generar stubs con Gradle",
+     "title": "`SseEmitter` y limpieza segura en `SeguimientoSseService`",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 2,
-      "fragment": "tema-2-disenar-el-contrato-tarifa-proto-y-generar-stubs-con-gradle"
+      "fragment": "tema-2-sseemitter-y-limpieza-segura-en-seguimientosseservice"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Implementar el servicio gRPC unario con `StreamObserver` y `Status`",
+     "title": "Exponer `/pedidos/{id}/stream` y publicar cambios de estado",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 3,
-      "fragment": "tema-3-implementar-el-servicio-grpc-unario-con-streamobserver-y-status"
+      "fragment": "tema-3-exponer-pedidos-id-stream-y-publicar-cambios-de-estado"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Server Streaming en gRPC sobre HTTP/2",
+     "title": "Prueba en caliente: `bootRun` + dos terminales reales con `curl -N`",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 4,
-      "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
+      "fragment": "tema-4-prueba-en-caliente-bootrun-dos-terminales-reales-con-curl-n"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pruebas de integración en memoria con `InProcessServerBuilder`",
+     "title": "Cliente navegador con `EventSource` y criterio REST vs SSE vs WebSocket",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 5,
-      "fragment": "tema-5-pruebas-de-integracion-en-memoria-con-inprocessserverbuilder"
+      "fragment": "tema-5-cliente-navegador-con-eventsource-y-criterio-rest-vs-sse-vs-websocket"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
+     "title": "El error más común: fugas de memoria y apagado colgado por `SseEmitter`",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
+      "fragment": "tema-6-el-error-mas-comun-fugas-de-memoria-y-apagado-colgado-por-sseemitter"
      },
      "sources": [],
      "courseSources": []
@@ -1583,56 +1583,56 @@
      "courseSources": []
     },
     {
-     "title": "Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl`",
+     "title": "Diseñar el contrato `tarifa.proto` y generar stubs con Gradle",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 2,
-      "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
+      "fragment": "tema-2-disenar-el-contrato-tarifa-proto-y-generar-stubs-con-gradle"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "`@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings",
+     "title": "Implementar el servicio gRPC unario con `StreamObserver` y `Status`",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 3,
-      "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
+      "fragment": "tema-3-implementar-el-servicio-grpc-unario-con-streamobserver-y-status"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Errores de negocio con `@SoapFault(FaultCode.CLIENT)`",
+     "title": "Server Streaming en gRPC sobre HTTP/2",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 4,
-      "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
+      "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pruebas automatizadas con `MockWebServiceClient` y XPath",
+     "title": "Pruebas en caliente (`:9090`) y regresión con `InProcessServerBuilder`",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 5,
-      "fragment": "tema-5-pruebas-automatizadas-con-mockwebserviceclient-y-xpath"
+      "fragment": "tema-5-pruebas-en-caliente-9090-y-regresion-con-inprocessserverbuilder"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
+     "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
+      "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
      },
      "sources": [],
      "courseSources": []
@@ -1657,56 +1657,56 @@
      "courseSources": []
     },
     {
-     "title": "Configurar `RestClient` hacia Ollama con timeouts explícitos",
+     "title": "Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl`",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 2,
-      "fragment": "tema-2-configurar-restclient-hacia-ollama-con-timeouts-explicitos"
+      "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Salida JSON estructurada y parseo con Jackson 3",
+     "title": "`@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 3,
-      "fragment": "tema-3-salida-json-estructurada-y-parseo-con-jackson-3"
+      "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Fallback determinista y pruebas sin levantar Ollama",
+     "title": "Errores de negocio con `@SoapFault(FaultCode.CLIENT)`",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 4,
-      "fragment": "tema-4-fallback-determinista-y-pruebas-sin-levantar-ollama"
+      "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Seguridad con LLMs: prompt injection y validación de salida",
+     "title": "Prueba en caliente (`bootRun` + `curl`) y regresión con `MockWebServiceClient`",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 5,
-      "fragment": "tema-5-seguridad-con-llms-prompt-injection-y-validacion-de-salida"
+      "fragment": "tema-5-prueba-en-caliente-bootrun-curl-y-regresion-con-mockwebserviceclient"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: bloquear hilos de Tomcat o fallar al capturar excepciones",
+     "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-bloquear-hilos-de-tomcat-o-fallar-al-capturar-excepciones"
+      "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
      },
      "sources": [],
      "courseSources": []
@@ -1717,7 +1717,7 @@
    "id": "20",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -1731,67 +1731,56 @@
      "courseSources": []
     },
     {
-     "title": "OAuth2 y OpenID Connect",
+     "title": "Configurar `RestClient` hacia Ollama con timeouts explícitos",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 2,
-      "fragment": "tema-2-oauth2-y-openid-connect"
+      "fragment": "tema-2-configurar-restclient-hacia-ollama-con-timeouts-explicitos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Spring Authorization Server",
+     "title": "Salida JSON estructurada y parseo con Jackson 3",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 3,
-      "fragment": "tema-3-spring-authorization-server"
+      "fragment": "tema-3-salida-json-estructurada-y-parseo-con-jackson-3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "La API como resource server (OAuth2 Resource Server)",
+     "title": "Prueba en caliente con Ollama y fallback determinista",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 4,
-      "fragment": "tema-4-la-api-como-resource-server-oauth2-resource-server"
+      "fragment": "tema-4-prueba-en-caliente-con-ollama-y-fallback-determinista"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "@PreAuthorize y seguridad por método",
+     "title": "Seguridad con LLMs: prompt injection y validación de salida",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 5,
-      "fragment": "tema-5-preauthorize-y-seguridad-por-metodo"
+      "fragment": "tema-5-seguridad-con-llms-prompt-injection-y-validacion-de-salida"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Secretos fuera del código (variables de entorno)",
+     "title": "El error más común: bloquear hilos de Tomcat o fallar al capturar excepciones",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 6,
-      "fragment": "tema-6-secretos-fuera-del-codigo-variables-de-entorno"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común: el issuer-uri no coincide",
-     "status": "actual",
-     "current": {
-      "module": "20",
-      "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
+      "fragment": "tema-6-el-error-mas-comun-bloquear-hilos-de-tomcat-o-fallar-al-capturar-excepciones"
      },
      "sources": [],
      "courseSources": []
@@ -1816,67 +1805,67 @@
      "courseSources": []
     },
     {
-     "title": "Spring Modulith: módulos por paquete",
+     "title": "OAuth2 y OpenID Connect",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 2,
-      "fragment": "tema-2-spring-modulith-modulos-por-paquete"
+      "fragment": "tema-2-oauth2-y-openid-connect"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "ApplicationModules.verify()",
+     "title": "Spring Authorization Server",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 3,
-      "fragment": "tema-3-applicationmodules-verify"
+      "fragment": "tema-3-spring-authorization-server"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Eventos entre módulos",
+     "title": "La API como resource server (OAuth2 Resource Server)",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 4,
-      "fragment": "tema-4-eventos-entre-modulos"
+      "fragment": "tema-4-la-api-como-resource-server-oauth2-resource-server"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Imagen Docker por capas (java -Djarmode=tools)",
+     "title": "@PreAuthorize y seguridad por método",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 5,
-      "fragment": "tema-5-imagen-docker-por-capas-java-djarmode-tools"
+      "fragment": "tema-5-preauthorize-y-seguridad-por-metodo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Arranque más rápido con CDS",
+     "title": "Secretos fuera del código (variables de entorno)",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 6,
-      "fragment": "tema-6-arranque-mas-rapido-con-cds"
+      "fragment": "tema-6-secretos-fuera-del-codigo-variables-de-entorno"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: un módulo usa una clase interna de otro",
+     "title": "El error más común: el issuer-uri no coincide",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+      "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
      },
      "sources": [],
      "courseSources": []
@@ -1901,10 +1890,95 @@
      "courseSources": []
     },
     {
-     "title": "Entregar un pedido",
+     "title": "Spring Modulith: módulos por paquete",
      "status": "actual",
      "current": {
       "module": "22",
+      "order": 2,
+      "fragment": "tema-2-spring-modulith-modulos-por-paquete"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "ApplicationModules.verify()",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 3,
+      "fragment": "tema-3-applicationmodules-verify"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Eventos entre módulos",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 4,
+      "fragment": "tema-4-eventos-entre-modulos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Imagen Docker por capas (java -Djarmode=tools)",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 5,
+      "fragment": "tema-5-imagen-docker-por-capas-java-djarmode-tools"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Arranque más rápido con CDS",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 6,
+      "fragment": "tema-6-arranque-mas-rapido-con-cds"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: un módulo usa una clase interna de otro",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 7,
+      "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "kind": "current",
+   "title": null,
+   "topicCount": 7,
+   "topics": [
+    {
+     "title": "Dónde estamos",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 1,
+      "fragment": "tema-1-donde-estamos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Entregar un pedido",
+     "status": "actual",
+     "current": {
+      "module": "23",
       "order": 2,
       "fragment": "tema-2-entregar-un-pedido"
      },
@@ -1915,7 +1989,7 @@
      "title": "El evento PedidoEntregado",
      "status": "actual",
      "current": {
-      "module": "22",
+      "module": "23",
       "order": 3,
       "fragment": "tema-3-el-evento-pedidoentregado"
      },
@@ -1926,7 +2000,7 @@
      "title": "La prueba de punta a punta",
      "status": "actual",
      "current": {
-      "module": "22",
+      "module": "23",
       "order": 4,
       "fragment": "tema-4-la-prueba-de-punta-a-punta"
      },
@@ -1937,7 +2011,7 @@
      "title": "Todo el flujo con bootRun y curl",
      "status": "actual",
      "current": {
-      "module": "22",
+      "module": "23",
       "order": 5,
       "fragment": "tema-5-todo-el-flujo-con-bootrun-y-curl"
      },
@@ -1948,7 +2022,7 @@
      "title": "La imagen Docker del proyecto",
      "status": "actual",
      "current": {
-      "module": "22",
+      "module": "23",
       "order": 6,
       "fragment": "tema-6-la-imagen-docker-del-proyecto"
      },
@@ -1959,7 +2033,7 @@
      "title": "El error más común: la aplicación en Docker no encuentra la base de datos",
      "status": "actual",
      "current": {
-      "module": "22",
+      "module": "23",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-la-aplicacion-en-docker-no-encuentra-la-base-de-datos"
      },

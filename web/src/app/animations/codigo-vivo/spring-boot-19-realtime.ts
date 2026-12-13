@@ -210,3 +210,70 @@ export const SB18_RT_ERROR_FUGAS: LiveCodeConfig = {
     },
   ],
 };
+
+export const SB16_WS_VIVO: LiveCodeConfig = {
+  title: 'WebSockets STOMP en caliente: bootRun + navegador en vivo',
+  steps: [
+    {
+      caption: 'Error típico: conformarse solo con un test unitario sin arrancar ./gradlew bootRun ni probar la conexión real desde un navegador.',
+      files: [{
+        name: 'solo-test.txt',
+        code: '# Un test en memoria no detecta errores de CORS reales en el navegador\n# ni rutas estáticas bloqueadas en producción.',
+      }],
+      active: 'solo-test.txt',
+      output: {
+        cmd: 'Prueba incompleta',
+        lines: ['✘ En el navegador falla el handshake ws://localhost:8080/ws-reparto por origen distinto'],
+      },
+    },
+    {
+      caption: 'Solución: arrancar ./gradlew bootRun y abrir static/mapa-en-vivo.html en dos pestañas para enviar y recibir coordenadas GPS en vivo.',
+      files: [{
+        name: 'src/main/resources/static/mapa-en-vivo.html',
+        code: '// Al hacer clic en "Enviar GPS" envía trama STOMP a /app/pedidos/42/ubicacion\n// Todas las pestañas suscritas a /topic/pedidos/42 reciben el JSON al instante',
+      }],
+      active: 'src/main/resources/static/mapa-en-vivo.html',
+      output: {
+        cmd: './gradlew bootRun -> http://localhost:8080/mapa-en-vivo.html',
+        lines: [
+          'CONNECTED ws://localhost:8080/ws-reparto',
+          'PUSH /topic/pedidos/42 -> {"pedidoId":42,"latitud":4.6533,"longitud":-74.0836,"conductor":"Carlos Rojas"}',
+        ],
+      },
+    },
+  ],
+};
+
+export const SB17_SSE_VIVO: LiveCodeConfig = {
+  title: 'SSE en caliente: bootRun + 2 terminales reales (curl -N y POST)',
+  steps: [
+    {
+      caption: 'Terminal 1: arrancas ./gradlew bootRun y te suscribes en vivo con curl -N http://localhost:8080/pedidos/7/stream (la conexión queda abierta).',
+      files: [{
+        name: 'terminal-1-suscriptor.sh',
+        code: '# Terminal 1: arranca el servidor real\n./gradlew bootRun\n\n# Terminal 2: escucha el stream en vivo (sin cerrar)\ncurl -N http://localhost:8080/pedidos/7/stream',
+      }],
+      active: 'terminal-1-suscriptor.sh',
+      output: {
+        cmd: 'curl -N http://localhost:8080/pedidos/7/stream',
+        lines: ['Conexión HTTP abierta esperando eventos text/event-stream...'],
+      },
+    },
+    {
+      caption: 'Terminal 3: disparas POST /pedidos/7/estado y ves aparecer id:, event:estado y data: al instante en Terminal 2.',
+      files: [{
+        name: 'terminal-3-publicador.sh',
+        code: 'curl -X POST http://localhost:8080/pedidos/7/estado \\\n  -H "Content-Type: application/json" \\\n  -d \'{"estado":"EN_CAMINO","detalle":"Salió de bodega norte"}\'',
+      }],
+      active: 'terminal-3-publicador.sh',
+      output: {
+        cmd: 'Salida real en vivo (Terminal 2)',
+        lines: [
+          'id:7-1797176705748',
+          'event:estado',
+          'data: {"pedidoId":7,"estado":"EN_CAMINO","detalle":"Salió de bodega norte"}',
+        ],
+      },
+    },
+  ],
+};

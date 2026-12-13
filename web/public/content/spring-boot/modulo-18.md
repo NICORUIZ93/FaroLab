@@ -1,6 +1,6 @@
-# Módulo 18: Web Services SOAP y WSDL con Spring-WS
+# Módulo 18: gRPC y Protocol Buffers sobre HTTP/2
 
-**Objetivo:** construir e integrar servicios empresariales **SOAP/WSDL** en `reparto-api` con **Spring-WS** (`spring-boot-starter-web-services`) sobre **Spring Boot 4.2** y **Java 25**, siguiendo el enfoque *contract-first* desde un esquema `guias.xsd`, emitiendo `@SoapFault` semánticos, probando con `MockWebServiceClient` y aislando sistemas legados EJB detrás de adaptadores limpios.
+**Objetivo:** construir un servicio binario de cálculo de tarifas de alto rendimiento para `reparto-api` usando **gRPC** y **Protocol Buffers (`.proto`)** sobre **HTTP/2**, implementando llamadas unarias, *Server Streaming*, códigos de estado `Status` semánticos y pruebas en memoria con `InProcessServerBuilder`.
 
 ## Aprende construyendo
 
@@ -8,444 +8,441 @@
 
 #### Explicación
 
-Aunque las APIs modernas usan REST, GraphQL o gRPC, los ecosistemas bancarios, aduaneros, aseguradores y muchos ERPs corporativos siguen operando con **SOAP** sobre XML y contratos formales **WSDL/XSD**.
+REST con JSON es ideal para navegadores y APIs públicas, pero cuando dos servicios internos intercambian miles de cotizaciones por segundo, serializar y parsear claves de texto repetidas en cada mensaje consume CPU y aumenta la latencia p99.
 
-Con **`spring-boot-starter-web-services` (Spring-WS)** expones endpoints SOAP limpios dentro de tu aplicación Spring Boot sin contaminar tu dominio. Mantén siempre la lógica de transporte XML aislada en su paquete (`co.reparto.soap`).
+**gRPC** resuelve esto con **Protocol Buffers** (formato binario compacto generado desde un único archivo `.proto`) sobre **HTTP/2** multiplexado. En este capítulo configuramos el plugin `com.google.protobuf` en Gradle 9 sobre **Java 25** y verificamos el servicio de principio a fin con JUnit 5.
 
 #### Ejemplos
 
-**Recorrido interactivo — aislar SOAP/WSDL en su adaptador y configurar Gradle:**
+**Recorrido interactivo — por qué gRPC supera a JSON en tráfico interno de alto volumen:**
 
 ```animacion
-sb18-soap-donde
+sb17-grpc-donde
 ```
 
-**Entiende cada pieza de Spring-WS:**
+**Entiende cada pieza del stack gRPC:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |
 |---|---|---|
-| `spring-boot-starter-web-services` | Trae `MessageDispatcherServlet`, `@Endpoint` y `@PayloadRoot` | Spring no procesa sobres SOAP en `/ws/*` |
-| `wsdl4j:wsdl4j` | Permite que `DefaultWsdl11Definition` genere `/ws/guias.wsdl` dinámicamente | `GET /ws/guias.wsdl` falla al arrancar por clase faltante |
-| `org.springframework.ws:spring-ws-test` | Aporta `MockWebServiceClient` y aserciones `xpath()` | Tendrías que probar manualmente en SoapUI cada cambio |
+| `com.google.protobuf` (plugin Gradle) | Invoca `protoc` y `protoc-gen-grpc-java` para generar clases Java desde `.proto` | No existen `TarifaRequest`, `TarifaResponse` ni `TarifaServiceGrpc` |
+| `io.grpc:grpc-protobuf` + `grpc-stub` | Aportan el canal HTTP/2, `StreamObserver` y los stubs cliente/servidor | Las clases generadas no compilan |
+| `io.grpc:grpc-inprocess` (test) | Levanta servidor y cliente gRPC en memoria sin abrir puertos TCP | Tus pruebas en CI chocan por puertos ocupados (`BindException`) |
 
-**Archivo — `build.gradle.kts` (verificado con Spring Boot 4.2.0 y Java 25)**
+**Archivo — `build.gradle.kts` (verificado con Java 25 y gRPC 1.86.0)**
 
 ```kotlin
+import com.google.protobuf.gradle.id
+
+plugins {
+    java
+    id("com.google.protobuf") version "0.9.5"
+}
+
+val grpcVersion = "1.86.0"
+val protobufVersion = "4.30.2"
+
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-web-services")
-    implementation("wsdl4j:wsdl4j:1.6.3")
-    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-    testImplementation("org.springframework.ws:spring-ws-test")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("io.grpc:grpc-protobuf:$grpcVersion")
+    implementation("io.grpc:grpc-stub:$grpcVersion")
+    implementation("com.google.protobuf:protobuf-java:$protobufVersion")
+    compileOnly("org.apache.tomcat:annotations-api:6.0.53")
+
+    testImplementation("io.grpc:grpc-inprocess:$grpcVersion")
+    testImplementation("io.grpc:grpc-testing:$grpcVersion")
 }
 ```
 
 ```bash
-./gradlew compileJava
+./gradlew generateProto
 ```
 
 ```salida
+> Task :extractIncludeProto
+> Task :extractProto
+> Task :generateProto
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Configura `build.gradle.kts` y ejecuta `./gradlew generateProto`. **Debes ver:** `BUILD SUCCESSFUL` y las clases generadas en `build/generated/sources/proto/main/`.
+2. En macOS Apple Silicon (ARM64), si el plugin de Maven Central falla por binario x86_64, instala el generador nativo con `brew install protoc-gen-grpc-java` y apunta `path = "/opt/homebrew/bin/protoc-gen-grpc-java"` en el bloque `protobuf`.
+3. **Si no ves eso:** verifica que tu archivo `.proto` está exactamente en `src/main/proto/`.
+
+---
+
+### Tema 2: Diseñar el contrato `tarifa.proto` y generar stubs con Gradle · Experto · 25 min
+
+#### Explicación
+
+En gRPC el desarrollo es estrictamente **contract-first**: primero diseñas el archivo `.proto`, que define los mensajes (`message`) y las operaciones remotas (`service`). Cada campo lleva un **número de tag** (`= 1`, `= 2`, `= 3`) que es lo único que viaja por el cable binario.
+
+Declarar `option java_multiple_files = true;` le indica a `protoc` que genere un archivo `.java` separado por cada mensaje (`TarifaRequest.java`, `TarifaResponse.java`) en lugar de meter todo dentro de una clase contenedora gigante.
+
+#### Ejemplos
+
+**Recorrido interactivo — diseño limpio de `tarifa.proto` con RPC unario y streaming:**
+
+```animacion
+sb19-grpc
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Proto["src/main/proto/tarifa.proto"] -->|"./gradlew generateProto"| Gen["TarifaRequest + TarifaServiceGrpc"]
+  Gen --> Srv["TarifaGrpcService (servidor)"]
+  Gen --> Stub["TarifaServiceBlockingStub (cliente)"]
+```
+
+**Archivo — `src/main/proto/tarifa.proto`**
+
+```protobuf
+syntax = "proto3";
+
+package co.reparto.grpc;
+
+option java_multiple_files = true;
+option java_package = "co.reparto.grpc";
+
+service TarifaService {
+  rpc Calcular (TarifaRequest) returns (TarifaResponse);
+  rpc SeguirTarifas (ZonaRequest) returns (stream TarifaResponse);
+}
+
+message TarifaRequest {
+  string origen = 1;
+  string destino = 2;
+  int32 peso_gramos = 3;
+}
+
+message ZonaRequest {
+  string zona = 1;
+}
+
+message TarifaResponse {
+  int32 valor_centavos = 1;
+  string detalle = 2;
+}
+```
+
+```bash
+./gradlew generateProto compileJava
+```
+
+```salida
+> Task :generateProto
 > Task :compileJava
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Agrega las dependencias de Spring-WS y `wsdl4j` a `build.gradle.kts` y ejecuta `./gradlew compileJava`. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Confirma que `org.springframework.ws:spring-ws-test` está en `testImplementation`.
-3. **Si no ves eso:** revisa que usas el plugin `io.spring.dependency-management` junto con Spring Boot 4.2.0.
+1. Ejecuta `./gradlew generateProto compileJava` y comprueba que Gradle genera `TarifaRequest`, `ZonaRequest`, `TarifaResponse` y `TarifaServiceGrpc`. **Debes ver:** `BUILD SUCCESSFUL`.
+2. Observa la palabra clave `stream` en `returns (stream TarifaResponse)`: habilita *Server Streaming* nativo sobre HTTP/2.
+3. **Si no ves eso:** revisa que `syntax = "proto3";` está en la primera línea del archivo.
 
 ---
 
-### Tema 2: Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl` · Experto · 25 min
+### Tema 3: Implementar el servicio gRPC unario con `StreamObserver` y `Status` · Experto · 25 min
 
 #### Explicación
 
-Spring-WS sigue el principio **contract-first**: primero escribes el esquema XML (`src/main/resources/guias.xsd`) definiendo exactamente los elementos de entrada (`ConsultarGuiaRequest`) y salida (`ConsultarGuiaResponse`) bajo un `targetNamespace` único.
+Para implementar el servicio extiendes la clase base generada `TarifaServiceGrpc.TarifaServiceImplBase` y sobrescribes `calcular(...)`. En lugar de retornar un valor con `return`, entregas la respuesta a través del callback **`StreamObserver<TarifaResponse>`**: llamas a `onNext(respuesta)` y luego a `onCompleted()`.
 
-A partir de ese archivo XSD, un bean `DefaultWsdl11Definition` llamado `"guias"` publica automáticamente el descriptor completo en **`GET /ws/guias.wsdl`**, evitando mantener cientos de líneas de WSDL a mano.
+Cuando llegan datos inválidos (`peso_gramos <= 0`), nunca lances una excepción Java cruda (el cliente vería un `Status.UNKNOWN` genérico). En su lugar llamas a `responseObserver.onError(Status.INVALID_ARGUMENT.withDescription(...).asRuntimeException())`, el equivalente exacto en gRPC a un HTTP `400 Bad Request`.
 
 #### Ejemplos
 
-**Recorrido interactivo — publicar `/ws/guias.wsdl` automáticamente desde `guias.xsd`:**
+**Recorrido interactivo — responder con `Status.INVALID_ARGUMENT` y `StreamObserver`:**
 
 ```animacion
-sb18-soap-xsd
+sb17-grpc-servidor
+```
+
+**Archivo — `src/main/java/co/reparto/grpc/TarifaGrpcService.java`**
+
+```java
+package co.reparto.grpc;
+
+import io.grpc.Status;
+import io.grpc.stub.StreamObserver;
+
+public class TarifaGrpcService extends TarifaServiceGrpc.TarifaServiceImplBase {
+
+    @Override
+    public void calcular(TarifaRequest request, StreamObserver<TarifaResponse> responseObserver) {
+        if (request.getPesoGramos() <= 0) {
+            responseObserver.onError(Status.INVALID_ARGUMENT
+                    .withDescription("peso_gramos debe ser mayor a 0")
+                    .asRuntimeException());
+            return;
+        }
+        int base = request.getOrigen().equalsIgnoreCase(request.getDestino()) ? 8_000 : 12_000;
+        int recargoPeso = (request.getPesoGramos() / 500) * 1_250;
+        TarifaResponse respuesta = TarifaResponse.newBuilder()
+                .setValorCentavos(base + recargoPeso)
+                .setDetalle(request.getOrigen() + " -> " + request.getDestino())
+                .build();
+        responseObserver.onNext(respuesta);
+        responseObserver.onCompleted();
+    }
+
+    @Override
+    public void seguirTarifas(ZonaRequest request, StreamObserver<TarifaResponse> responseObserver) {
+        int[] tarifas = { 12_000, 13_500, 15_000 };
+        for (int i = 0; i < tarifas.length; i++) {
+            responseObserver.onNext(TarifaResponse.newBuilder()
+                    .setValorCentavos(tarifas[i])
+                    .setDetalle("Franja " + (i + 1) + " en zona " + request.getZona())
+                    .build());
+        }
+        responseObserver.onCompleted();
+    }
+}
+```
+
+```bash
+./gradlew test --tests "*calculaTarifaUnariaPorProtobuf"
+```
+
+```salida
+> Task :test
+
+TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `calculaTarifaUnariaPorProtobuf()`. **Debes ver:** `valorCentavos = 14500` para `Norte -> Centro` con `1200` gramos.
+2. Verifica que después de `responseObserver.onError(...)` siempre escribes `return;` para no ejecutar `onNext` sobre un stream ya cerrado.
+3. **Si no ves eso:** revisa que el método sobrescrito se llama `calcular` en minúscula (el generador Java convierte `Calcular` a *camelCase*).
+
+---
+
+### Tema 4: Server Streaming en gRPC sobre HTTP/2 · Experto · 20 min
+
+#### Explicación
+
+A diferencia de una llamada unaria (1 petición -> 1 respuesta), en **Server Streaming** el cliente envía una sola petición (`ZonaRequest`) y el servidor emite múltiples mensajes `TarifaResponse` secuenciales por el mismo canal HTTP/2 invocando `responseObserver.onNext(...)` varias veces antes de cerrar con `onCompleted()`.
+
+En el cliente bloqueante (`TarifaServiceBlockingStub`), el método `seguirTarifas(...)` devuelve un `Iterator<TarifaResponse>` que recibe cada trama en orden apenas sale del servidor, ideal para cotizaciones por franja horaria o resultados paginados en tiempo real.
+
+#### Ejemplos
+
+**Recorrido interactivo — emitir múltiples respuestas y cerrar siempre con `onCompleted()`:**
+
+```animacion
+sb17-grpc-streaming
 ```
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  XSD["guias.xsd (contrato único)"] --> WSDL["DefaultWsdl11Definition -> /ws/guias.wsdl"]
-  ERP["Banco / ERP"] -->|"POST /ws (SOAP Envelope)"| Disp["MessageDispatcherServlet"]
-  Disp --> EP["GuiaSoapEndpoint (@PayloadRoot)"]
-```
-
-**Archivo — `src/main/resources/guias.xsd`**
-
-```xml
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           xmlns:tns="http://reparto.co/soap/guias"
-           targetNamespace="http://reparto.co/soap/guias"
-           elementFormDefault="qualified">
-
-    <xs:element name="ConsultarGuiaRequest">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element name="numeroGuia" type="xs:string"/>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element>
-
-    <xs:element name="ConsultarGuiaResponse">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element name="numeroGuia" type="xs:string"/>
-                <xs:element name="estado" type="xs:string"/>
-                <xs:element name="cliente" type="xs:string"/>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element>
-</xs:schema>
-```
-
-**Archivo — `src/main/java/co/reparto/soap/SoapWebServiceConfig.java`**
-
-```java
-package co.reparto.soap;
-
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.ws.config.annotation.EnableWs;
-import org.springframework.ws.transport.http.MessageDispatcherServlet;
-import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
-import org.springframework.xml.xsd.SimpleXsdSchema;
-import org.springframework.xml.xsd.XsdSchema;
-
-@EnableWs
-@Configuration
-public class SoapWebServiceConfig {
-
-    @Bean
-    ServletRegistrationBean<MessageDispatcherServlet> messageDispatcherServlet(ApplicationContext context) {
-        MessageDispatcherServlet servlet = new MessageDispatcherServlet();
-        servlet.setApplicationContext(context);
-        servlet.setTransformWsdlLocations(true);
-        return new ServletRegistrationBean<>(servlet, "/ws/*");
-    }
-
-    @Bean(name = "guias")
-    DefaultWsdl11Definition defaultWsdl11Definition(XsdSchema guiasSchema) {
-        DefaultWsdl11Definition wsdl = new DefaultWsdl11Definition();
-        wsdl.setPortTypeName("GuiasPort");
-        wsdl.setLocationUri("/ws");
-        wsdl.setTargetNamespace(GuiaSoapEndpoint.NAMESPACE);
-        wsdl.setSchema(guiasSchema);
-        return wsdl;
-    }
-
-    @Bean
-    XsdSchema guiasSchema() {
-        return new SimpleXsdSchema(new ClassPathResource("guias.xsd"));
-    }
-}
+  Cli["Cliente gRPC"] -->|"ZonaRequest(NORTE)"| Srv["TarifaGrpcService"]
+  Srv -->|"onNext(12000) -> onNext(13500) -> onNext(15000) -> onCompleted()"| Cli
 ```
 
 ```bash
-curl -s http://localhost:8080/ws/guias.wsdl | head -n 2
-```
-
-```salida
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<wsdl:definitions targetNamespace="http://reparto.co/soap/guias">
-```
-
-#### Comprueba que funciona
-
-1. Verifica que el nombre del bean `@Bean(name = "guias")` define la URL del WSDL (`/ws/guias.wsdl`).
-2. Comprueba que `setTransformWsdlLocations(true)` reescribe automáticamente el host en el WSDL según el servidor donde corre la app.
-3. **Si no ves eso:** revisa que `guias.xsd` está en `src/main/resources/` y que la clase lleva `@EnableWs`.
-
----
-
-### Tema 3: `@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings · Experto · 25 min
-
-#### Explicación
-
-Nunca construyas respuestas SOAP concatenando cadenas (`"<cliente>" + nombre + "</cliente>"`): apenas un cliente se llame `"Distribuidora A&B S.A.S."`, el carácter `&` sin escapar rompe el parser XML del destinatario y además abre vulnerabilidades de inyección XML.
-
-En un `@Endpoint` de Spring-WS, `@PayloadRoot(namespace = NAMESPACE, localPart = "ConsultarGuiaRequest")` enruta el mensaje entrante y al construir los nodos con DOM (o clases JAXB generadas), el serializador escapa automáticamente `&`, `<` y `>` garantizando XML 100 % bien formado.
-
-#### Ejemplos
-
-**Recorrido interactivo — construir respuestas XML seguras con `@Endpoint`:**
-
-```animacion
-sb19-soap
-```
-
-**Archivo — `src/main/java/co/reparto/soap/GuiaSoapEndpoint.java`**
-
-```java
-package co.reparto.soap;
-
-import java.util.Map;
-import javax.xml.parsers.DocumentBuilderFactory;
-import org.springframework.ws.server.endpoint.annotation.Endpoint;
-import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
-import org.springframework.ws.server.endpoint.annotation.RequestPayload;
-import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-
-@Endpoint
-public class GuiaSoapEndpoint {
-
-    public static final String NAMESPACE = "http://reparto.co/soap/guias";
-
-    private final Map<String, GuiaInfo> guias = Map.of(
-            "G-1001", new GuiaInfo("EN_RUTA", "Distribuidora A&B S.A.S."),
-            "G-1002", new GuiaInfo("ENTREGADO", "Ana Gómez"));
-
-    @PayloadRoot(namespace = NAMESPACE, localPart = "ConsultarGuiaRequest")
-    @ResponsePayload
-    public Element consultar(@RequestPayload Element request) throws Exception {
-        String numeroGuia = request.getElementsByTagNameNS(NAMESPACE, "numeroGuia").item(0).getTextContent().trim();
-        GuiaInfo info = guias.get(numeroGuia);
-        if (info == null) {
-            throw new GuiaNoEncontradaException(numeroGuia);
-        }
-
-        Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
-        Element response = doc.createElementNS(NAMESPACE, "ConsultarGuiaResponse");
-        agregarElemento(doc, response, "numeroGuia", numeroGuia);
-        agregarElemento(doc, response, "estado", info.estado());
-        agregarElemento(doc, response, "cliente", info.cliente());
-        return response;
-    }
-
-    private void agregarElemento(Document doc, Element padre, String nombre, String valor) {
-        Element hijo = doc.createElementNS(NAMESPACE, nombre);
-        hijo.setTextContent(valor);
-        padre.appendChild(hijo);
-    }
-
-    private record GuiaInfo(String estado, String cliente) {
-    }
-}
-```
-
-```bash
-./gradlew test --tests "*consultaGuiaExistenteYEscapaCaracteresEspecialesXml"
+./gradlew test --tests "*transmiteMultiplesTarifasPorServerStreaming"
 ```
 
 ```salida
 > Task :test
 
-GuiaSoapEndpointTest > consultaGuiaExistenteYEscapaCaracteresEspecialesXml() PASSED
+TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
 
 BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `consultaGuiaExistenteYEscapaCaracteresEspecialesXml()`. **Debes ver:** `Distribuidora A&B S.A.S.` serializado y validado sin ningún error XML.
-2. Observa que `getElementsByTagNameNS(NAMESPACE, "numeroGuia")` respeta el namespace XML, funcionando sin importar qué prefijo (`gs:`, `ns2:`, etc.) elija el cliente.
-3. **Si no ves eso:** revisa que `elementFormDefault="qualified"` está declarado en `guias.xsd`.
+1. Ejecuta `transmiteMultiplesTarifasPorServerStreaming()`. **Debes ver:** la lista `[12000, 13500, 15000]` recibida en orden exacto.
+2. Comprueba que `onCompleted()` se invoca fuera del bucle `for` una única vez al finalizar.
+3. **Si no ves eso:** si el test se queda colgado, revisa que no olvidaste `responseObserver.onCompleted()`.
 
 ---
 
-### Tema 4: Errores de negocio con `@SoapFault(FaultCode.CLIENT)` · Experto · 20 min
+### Tema 5: Pruebas en caliente (`:9090`) y regresión con `InProcessServerBuilder` · Experto · 25 min
 
 #### Explicación
 
-En SOAP los errores viajan como **SOAP Faults** con dos códigos principales: **`CLIENT`** (el consumidor envió un dato inválido o una guía que no existe, equivalente a `4xx`) y **`SERVER`** (fallo interno nuestro, equivalente a `5xx`).
-
-Si lanzas un `IllegalArgumentException` sin anotar, Spring-WS devuelve un `SERVER` fault por defecto. Anotando tu excepción de dominio `GuiaNoEncontradaException` con **`@SoapFault(faultCode = FaultCode.CLIENT)`**, informas con precisión al sistema bancario o ERP que no debe reintentar una guía inexistente.
+Probar servicios gRPC abriendo puertos TCP reales (`9090`) hace las pruebas lentas y frágiles en CI. El paquete `io.grpc:grpc-inprocess` permite levantar un servidor y canal gRPC completos **en memoria** usando un nombre único (`InProcessServerBuilder.generateName()`), ejercitando toda la serialización Protobuf y los códigos `Status` en milisegundos.
 
 #### Ejemplos
 
-**Recorrido interactivo — distinguir `FaultCode.CLIENT` de `SERVER`:**
+**Recorrido interactivo — suite completa en memoria con `InProcessServerBuilder`:**
 
 ```animacion
-sb18-soap-faults
+sb17-grpc-testing
 ```
 
-**Archivo — `src/main/java/co/reparto/soap/GuiaNoEncontradaException.java`**
+**Archivo — `src/test/java/co/reparto/grpc/TarifaGrpcServiceTest.java`**
 
 ```java
-package co.reparto.soap;
+package co.reparto.grpc;
 
-import org.springframework.ws.soap.server.endpoint.annotation.FaultCode;
-import org.springframework.ws.soap.server.endpoint.annotation.SoapFault;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SoapFault(faultCode = FaultCode.CLIENT)
-public class GuiaNoEncontradaException extends RuntimeException {
-
-    public GuiaNoEncontradaException(String numeroGuia) {
-        super("Guía no encontrada: " + numeroGuia);
-    }
-}
-```
-
-```bash
-./gradlew test --tests "*guiaInexistenteDevuelveSoapFault"
-```
-
-```salida
-> Task :test
-
-GuiaSoapEndpointTest > guiaInexistenteDevuelveSoapFault() PASSED
-
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `guiaInexistenteDevuelveSoapFault()`. **Debes ver:** `PASSED` validando el `CLIENT` fault con mensaje `"Guía no encontrada: G-9999"`.
-2. Evita exponer trazas de pila (*stack traces*) dentro de los mensajes de SOAP Fault en producción.
-3. **Si no ves eso:** revisa que importaste `org.springframework.ws.soap.server.endpoint.annotation.SoapFault`.
-
----
-
-### Tema 5: Pruebas automatizadas con `MockWebServiceClient` y XPath · Experto · 20 min
-
-#### Explicación
-
-Igual que `MockMvc` prueba controladores REST sin abrir puertos, **`MockWebServiceClient`** de `spring-ws-test` envía payloads XML completos contra tu `ApplicationContext` y valida la respuesta con expresiones **XPath** (`xpath(...)`) y matchers de fallos (`noFault()`, `clientOrSenderFault(...)`).
-
-#### Ejemplos
-
-**Recorrido interactivo — probar éxito, escape `&` y SOAP Fault con `MockWebServiceClient`:**
-
-```animacion
-sb18-soap-testing
-```
-
-**Archivo — `src/test/java/co/reparto/soap/GuiaSoapEndpointTest.java`**
-
-```java
-package co.reparto.soap;
-
-import static org.springframework.ws.test.server.RequestCreators.withPayload;
-import static org.springframework.ws.test.server.ResponseMatchers.clientOrSenderFault;
-import static org.springframework.ws.test.server.ResponseMatchers.noFault;
-import static org.springframework.ws.test.server.ResponseMatchers.xpath;
-
-import java.util.Map;
+import io.grpc.ManagedChannel;
+import io.grpc.Server;
+import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
+import io.grpc.inprocess.InProcessChannelBuilder;
+import io.grpc.inprocess.InProcessServerBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
-import org.springframework.ws.test.server.MockWebServiceClient;
-import org.springframework.xml.transform.StringSource;
 
-@SpringBootTest
-class GuiaSoapEndpointTest {
+class TarifaGrpcServiceTest {
 
-    @Autowired
-    private ApplicationContext applicationContext;
-
-    private MockWebServiceClient mockClient;
+    private Server server;
+    private ManagedChannel channel;
+    private TarifaServiceGrpc.TarifaServiceBlockingStub stub;
 
     @BeforeEach
-    void crearClienteSoap() {
-        mockClient = MockWebServiceClient.createClient(applicationContext);
+    void iniciarServidorInProcess() throws Exception {
+        String nombre = InProcessServerBuilder.generateName();
+        server = InProcessServerBuilder.forName(nombre)
+                .directExecutor()
+                .addService(new TarifaGrpcService())
+                .build()
+                .start();
+        channel = InProcessChannelBuilder.forName(nombre)
+                .directExecutor()
+                .build();
+        stub = TarifaServiceGrpc.newBlockingStub(channel);
+    }
+
+    @AfterEach
+    void detenerServidor() {
+        channel.shutdownNow();
+        server.shutdownNow();
     }
 
     @Test
-    void consultaGuiaExistenteYEscapaCaracteresEspecialesXml() {
-        StringSource peticion = new StringSource("""
-                <gs:ConsultarGuiaRequest xmlns:gs="http://reparto.co/soap/guias">
-                    <gs:numeroGuia>G-1001</gs:numeroGuia>
-                </gs:ConsultarGuiaRequest>
-                """);
+    void calculaTarifaUnariaPorProtobuf() {
+        TarifaResponse resp = stub.calcular(TarifaRequest.newBuilder()
+                .setOrigen("Norte")
+                .setDestino("Centro")
+                .setPesoGramos(1200)
+                .build());
 
-        mockClient.sendRequest(withPayload(peticion))
-                .andExpect(noFault())
-                .andExpect(xpath("/gs:ConsultarGuiaResponse/gs:estado",
-                        Map.of("gs", GuiaSoapEndpoint.NAMESPACE)).evaluatesTo("EN_RUTA"))
-                .andExpect(xpath("/gs:ConsultarGuiaResponse/gs:cliente",
-                        Map.of("gs", GuiaSoapEndpoint.NAMESPACE)).evaluatesTo("Distribuidora A&B S.A.S."));
+        assertThat(resp.getValorCentavos()).isEqualTo(14_500);
+        assertThat(resp.getDetalle()).isEqualTo("Norte -> Centro");
     }
 
     @Test
-    void guiaInexistenteDevuelveSoapFault() {
-        StringSource peticion = new StringSource("""
-                <gs:ConsultarGuiaRequest xmlns:gs="http://reparto.co/soap/guias">
-                    <gs:numeroGuia>G-9999</gs:numeroGuia>
-                </gs:ConsultarGuiaRequest>
-                """);
+    void rechazaPesoInvalidoConInvalidArgument() {
+        TarifaRequest invalida = TarifaRequest.newBuilder()
+                .setOrigen("Norte")
+                .setDestino("Centro")
+                .setPesoGramos(0)
+                .build();
 
-        mockClient.sendRequest(withPayload(peticion))
-                .andExpect(clientOrSenderFault("Guía no encontrada: G-9999"));
+        assertThatThrownBy(() -> stub.calcular(invalida))
+                .isInstanceOf(StatusRuntimeException.class)
+                .extracting(ex -> ((StatusRuntimeException) ex).getStatus().getCode())
+                .isEqualTo(Status.Code.INVALID_ARGUMENT);
+    }
+
+    @Test
+    void transmiteMultiplesTarifasPorServerStreaming() {
+        List<Integer> valores = new ArrayList<>();
+        stub.seguirTarifas(ZonaRequest.newBuilder().setZona("NORTE").build())
+                .forEachRemaining(r -> valores.add(r.getValorCentavos()));
+
+        assertThat(valores).containsExactly(12_000, 13_500, 15_000);
     }
 }
 ```
 
 ```bash
+# Prueba en caliente (Terminal 1: servidor gRPC real escuchando en :9090)
+./gradlew run
+
+# Terminal 2: invoca el servicio binario en vivo con grpcurl
+grpcurl -plaintext -d '{"origen":"Norte","destino":"Centro","peso_gramos":1200}' \
+  localhost:9090 co.reparto.grpc.TarifaService/Calcular
+
+# Regresión automatizada en memoria
 ./gradlew test
 ```
 
 ```salida
-> Task :test
+=== En caliente (grpcurl -> localhost:9090) ===
+{"valorCentavos": 14500, "detalle": "Norte -> Centro"}
 
-GuiaSoapEndpointTest > guiaInexistenteDevuelveSoapFault() PASSED
-GuiaSoapEndpointTest > consultaGuiaExistenteYEscapaCaracteresEspecialesXml() PASSED
+=== Suite de regresión (./gradlew test) ===
+TarifaGrpcServiceTest > rechazaPesoInvalidoConInvalidArgument() PASSED
+TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
+TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
 
-BUILD SUCCESSFUL in 4s
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test`. **Debes ver:** las 2 pruebas SOAP en verde en ~4 segundos.
-2. Fíjate en el mapa `Map.of("gs", GuiaSoapEndpoint.NAMESPACE)` pasado a `xpath(...)`: es indispensable para que el evaluador XPath resuelva los nodos con namespace.
-3. **Si no ves eso:** revisa que la clase principal `@SpringBootApplication` está en el paquete `co.reparto.soap`.
+1. Ejecuta `./gradlew test`. **Debes ver:** las 3 pruebas de `TarifaGrpcServiceTest` en verde (`BUILD SUCCESSFUL`).
+2. Observa `@AfterEach` cerrando `channel` y `server` con `shutdownNow()` para no dejar recursos colgados entre pruebas.
+3. **Si no ves eso:** revisa que la versión de `io.grpc:grpc-*` coincide con la del generador `protoc-gen-grpc-java`.
 
 ---
 
-### Tema 6: El error más común: `targetNamespace` desigual y acoplamiento a EJB · Experto · 15 min
+### Tema 6: El error más común: reutilizar tags en `.proto` y romper clientes · Experto · 15 min
 
 #### Explicación
 
-El fallo número uno en Spring-WS es un desajuste de un solo carácter en el `targetNamespace` (por ejemplo `"http://reparto.co/soap/guias"` en el XSD frente a `"http://reparto.co/soap/guias/"` con barra final en `@PayloadRoot`): Spring-WS responde `No endpoint mapping found` aunque el nombre del elemento coincida.
+En Protobuf el número de tag (`= 3`) identifica el campo y su tipo de cable (*wire type*). Si mañana cambias `int32 peso_gramos = 3;` por `string peso_gramos = 3;`, los clientes que aún no se actualizan seguirán enviando un entero en el tag `#3` y el servidor fallará con `InvalidProtocolBufferException: Wire type mismatch`.
 
-Respecto a sistemas legados **EJB / Jakarta EE** (WildFly / JNDI) que todavía conviven con SOAP en grandes empresas: nunca inicies un proyecto nuevo en EJB ni inyectes llamadas JNDI dentro de tus servicios de dominio. Envuélvelos detrás de un adaptador HTTP o una cola de mensajería para mantener `reparto-api` independiente.
+La regla innegociable de evolución es marcar cualquier tag retirado como `reserved 3;` y `reserved "peso_gramos";`, y crear el nuevo campo en un tag libre (`int64 peso_miligramos = 4;`).
 
 #### Ejemplos
 
-**Recorrido interactivo — centralizar `NAMESPACE` en una constante única:**
+**Recorrido interactivo — evolucionar `.proto` con `reserved` sin romper producción:**
 
 ```animacion
-sb18-soap-error-ns
+sb19-prot-errores
 ```
 
 ```bash
+# Prueba en caliente (Terminal 1: servidor gRPC real escuchando en :9090)
+./gradlew run
+
+# Terminal 2: invoca el servicio binario en vivo con grpcurl
+grpcurl -plaintext -d '{"origen":"Norte","destino":"Centro","peso_gramos":1200}' \
+  localhost:9090 co.reparto.grpc.TarifaService/Calcular
+
+# Regresión automatizada en memoria
 ./gradlew test
 ```
 
 ```salida
-> Task :test
+=== En caliente (grpcurl -> localhost:9090) ===
+{"valorCentavos": 14500, "detalle": "Norte -> Centro"}
 
-GuiaSoapEndpointTest > guiaInexistenteDevuelveSoapFault() PASSED
-GuiaSoapEndpointTest > consultaGuiaExistenteYEscapaCaracteresEspecialesXml() PASSED
+=== Suite de regresión (./gradlew test) ===
+TarifaGrpcServiceTest > rechazaPesoInvalidoConInvalidArgument() PASSED
+TarifaGrpcServiceTest > transmiteMultiplesTarifasPorServerStreaming() PASSED
+TarifaGrpcServiceTest > calculaTarifaUnariaPorProtobuf() PASSED
 
-BUILD SUCCESSFUL in 4s
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Comprueba que `GuiaSoapEndpoint.NAMESPACE` es la única constante referenciada en `SoapWebServiceConfig`, `GuiaSoapEndpoint` y `GuiaSoapEndpointTest`.
-2. Revisa que `guias.xsd` declara exactamente la misma URI sin barra final extra.
-3. **Si no ves eso:** activa logging `org.springframework.ws.server.MessageTracing` para inspeccionar el sobre XML exacto recibido.
+1. Comprueba que en `tarifa.proto` ningún número de tag se reutiliza al eliminar o reemplazar un campo.
+2. Verifica que tus servicios siempre responden `Status.INVALID_ARGUMENT` ante entradas inválidas en lugar de lanzar excepciones sin mapear.
+3. **Si no ves eso:** revisa el bloque `if (request.getPesoGramos() <= 0)` en `TarifaGrpcService`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `GuiaNoEncontradaException` comentas `@SoapFault(faultCode = FaultCode.CLIENT)` y ejecutas `./gradlew test`, ¿qué pasará con `guiaInexistenteDevuelveSoapFault()`?
-2. **Comprueba:** fallará porque Spring-WS emitirá un `SERVER` fault en lugar de `CLIENT`; restaura `@SoapFault(faultCode = FaultCode.CLIENT)` y vuelve a ver verde.
+1. **Predice:** si en `TarifaGrpcService.calcular(...)` reemplazas `responseObserver.onError(Status.INVALID_ARGUMENT...)` por `throw new IllegalArgumentException("Peso inválido");` y ejecutas `./gradlew test`, ¿qué código de estado recibirá `rechazaPesoInvalidoConInvalidArgument()`?
+2. **Comprueba:** fallará porque recibió `Status.Code.UNKNOWN` en lugar de `INVALID_ARGUMENT`; restaura `responseObserver.onError(...)` y vuelve a ver verde.
 
-**Para ir más allá:** consulta la documentación oficial de [Spring Web Services](https://docs.spring.io/spring-ws/docs/current/reference/html/).
+**Para ir más allá:** consulta la guía oficial de [Protocol Buffers (proto3)](https://protobuf.dev/programming-guides/proto3/) y [gRPC Java](https://grpc.io/docs/languages/java/).

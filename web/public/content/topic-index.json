@@ -6220,27 +6220,53 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "WebSockets y STOMP: configurar el broker (`/ws-reparto`)",
-        "fragment": "tema-2-websockets-y-stomp-configurar-el-broker-ws-reparto"
+        "title": "Configurar el broker STOMP en Spring Boot (`/ws-reparto`)",
+        "fragment": "tema-2-configurar-el-broker-stomp-en-spring-boot-ws-reparto"
       },
       {
         "title": "`@MessageMapping` y `@SendTo`: telemetría GPS en vivo",
         "fragment": "tema-3-messagemapping-y-sendto-telemetria-gps-en-vivo"
       },
       {
-        "title": "Server-Sent Events (SSE) con `SseEmitter` y publicación en vivo",
-        "fragment": "tema-4-server-sent-events-sse-con-sseemitter-y-publicacion-en-vivo"
+        "title": "Prueba en caliente: `./gradlew bootRun` y cliente en el navegador",
+        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-cliente-en-el-navegador"
       },
       {
-        "title": "Criterio de arquitectura: REST vs SSE vs WebSockets",
-        "fragment": "tema-5-criterio-de-arquitectura-rest-vs-sse-vs-websockets"
+        "title": "Prueba automatizada de regresión con `WebSocketStompClient`",
+        "fragment": "tema-5-prueba-automatizada-de-regresion-con-websocketstompclient"
       },
       {
-        "title": "El error más común: fugas de `SseEmitter` y CORS abierto en WebSockets",
-        "fragment": "tema-6-el-error-mas-comun-fugas-de-sseemitter-y-cors-abierto-en-websockets"
+        "title": "El error más común: dejar CORS abierto (`*`) en WebSockets",
+        "fragment": "tema-6-el-error-mas-comun-dejar-cors-abierto-en-websockets"
       }
     ],
     "17": [
+      {
+        "title": "Dónde estamos",
+        "fragment": "tema-1-donde-estamos"
+      },
+      {
+        "title": "`SseEmitter` y limpieza segura en `SeguimientoSseService`",
+        "fragment": "tema-2-sseemitter-y-limpieza-segura-en-seguimientosseservice"
+      },
+      {
+        "title": "Exponer `/pedidos/{id}/stream` y publicar cambios de estado",
+        "fragment": "tema-3-exponer-pedidos-id-stream-y-publicar-cambios-de-estado"
+      },
+      {
+        "title": "Prueba en caliente: `bootRun` + dos terminales reales con `curl -N`",
+        "fragment": "tema-4-prueba-en-caliente-bootrun-dos-terminales-reales-con-curl-n"
+      },
+      {
+        "title": "Cliente navegador con `EventSource` y criterio REST vs SSE vs WebSocket",
+        "fragment": "tema-5-cliente-navegador-con-eventsource-y-criterio-rest-vs-sse-vs-websocket"
+      },
+      {
+        "title": "El error más común: fugas de memoria y apagado colgado por `SseEmitter`",
+        "fragment": "tema-6-el-error-mas-comun-fugas-de-memoria-y-apagado-colgado-por-sseemitter"
+      }
+    ],
+    "18": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6258,15 +6284,15 @@
         "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
       },
       {
-        "title": "Pruebas de integración en memoria con `InProcessServerBuilder`",
-        "fragment": "tema-5-pruebas-de-integracion-en-memoria-con-inprocessserverbuilder"
+        "title": "Pruebas en caliente (`:9090`) y regresión con `InProcessServerBuilder`",
+        "fragment": "tema-5-pruebas-en-caliente-9090-y-regresion-con-inprocessserverbuilder"
       },
       {
         "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
         "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
       }
     ],
-    "18": [
+    "19": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6284,15 +6310,15 @@
         "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
       },
       {
-        "title": "Pruebas automatizadas con `MockWebServiceClient` y XPath",
-        "fragment": "tema-5-pruebas-automatizadas-con-mockwebserviceclient-y-xpath"
+        "title": "Prueba en caliente (`bootRun` + `curl`) y regresión con `MockWebServiceClient`",
+        "fragment": "tema-5-prueba-en-caliente-bootrun-curl-y-regresion-con-mockwebserviceclient"
       },
       {
         "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
         "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
       }
     ],
-    "19": [
+    "20": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6306,8 +6332,8 @@
         "fragment": "tema-3-salida-json-estructurada-y-parseo-con-jackson-3"
       },
       {
-        "title": "Fallback determinista y pruebas sin levantar Ollama",
-        "fragment": "tema-4-fallback-determinista-y-pruebas-sin-levantar-ollama"
+        "title": "Prueba en caliente con Ollama y fallback determinista",
+        "fragment": "tema-4-prueba-en-caliente-con-ollama-y-fallback-determinista"
       },
       {
         "title": "Seguridad con LLMs: prompt injection y validación de salida",
@@ -6318,7 +6344,7 @@
         "fragment": "tema-6-el-error-mas-comun-bloquear-hilos-de-tomcat-o-fallar-al-capturar-excepciones"
       }
     ],
-    "20": [
+    "21": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6348,7 +6374,7 @@
         "fragment": "tema-7-el-error-mas-comun-el-issuer-uri-no-coincide"
       }
     ],
-    "21": [
+    "22": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
@@ -6378,7 +6404,7 @@
         "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
       }
     ],
-    "22": [
+    "23": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"

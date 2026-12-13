@@ -1,8 +1,8 @@
-# Módulo 21: Spring Modulith y despliegue
+# Módulo 21: Spring Security II
 
-**Objetivo:** organizar `reparto-api` en módulos por paquete con Spring Modulith, comprobar sus reglas con `ApplicationModules.verify()`, comunicar módulos con eventos, empaquetar la aplicación en una imagen Docker por capas, arrancarla más rápido con CDS y reconocer el error de usar una clase interna de otro módulo.
+**Objetivo:** entender OAuth2 y OpenID Connect, levantar un servidor de autorización propio con Spring Authorization Server, proteger `reparto-api` como resource server que valida sus tokens, controlar cada método con `@PreAuthorize`, sacar los secretos del código y reconocer el error de un `issuer-uri` que no coincide.
 
-**Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Para los temas 5 y 6 necesitas Docker instalado y corriendo. La arquitectura hexagonal, otra forma de separar el código, se estudia en el curso Clean Code; aquí los módulos son simplemente paquetes.
+**Para practicar:** dos proyectos nuevos, uno al lado del otro: `reparto-auth` (el servidor de autorización) y `reparto-api` (la API, mismo nombre y paquete del curso), generados como dice el tema 1; guarda el `reparto-api` del capítulo 12 en otra carpeta. Usa tres terminales: una por aplicación (`./gradlew bootRun` en cada carpeta) y otra para los `curl`. El token dura 5 minutos: si te sale 401 sin razón, pide otro.
 
 ## Aprende construyendo
 
@@ -10,45 +10,45 @@
 
 #### Explicación
 
-`reparto-api` creció: pedidos, conductores, notificaciones, seguridad… todo en una sola aplicación. Eso está bien (un **monolito modular** es más fácil de operar que diez microservicios), siempre que cada parte respete sus fronteras. **Spring Modulith** convierte cada paquete de primer nivel en un módulo y revisa con una prueba que nadie se meta en lo interno de otro. Al final, la aplicación sale en una imagen Docker.
+En el capítulo 6, `reparto-api` firmaba sus propios tokens con una clave compartida. Funciona para una sola aplicación, pero cuando hay varias (la app del cliente, la de los conductores, el panel de la empresa) conviene que un solo servidor entregue los tokens y que cada API solo los verifique. Ese servidor aparte es el **servidor de autorización**; la API pasa a ser un **resource server**.
 
 ```mermaid
 flowchart LR
-    subgraph app["reparto-api"]
-        pedido["módulo pedido<br/>(nuevo)"] -->|"evento PedidoCreado"| notif["módulo notificacion<br/>(nuevo)"]
-    end
-    test["ModulosTest<br/>verify() (nuevo)"] -.->|revisa| app
-    app --> jar["jar"] --> img["imagen Docker<br/>por capas + CDS (nuevo)"]
+    app["app-reparto<br/>(cliente)"] -->|"1. client_id + secreto"| auth["reparto-auth :9000<br/>Spring Authorization Server (nuevo)"]
+    auth -->|"2. access_token (JWT)"| app
+    app -->|"3. Authorization: Bearer ..."| api["reparto-api :8080<br/>resource server (nuevo)"]
+    api -.->|"4. llaves públicas (JWKS)"| auth
     classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class pedido,notif,test,img nuevo
+    class auth,api nuevo
 ```
 
 #### Ejemplos
 
 ```animacion
-sb17-donde-estamos
+sb16-donde-estamos
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · Generar el proyecto con Spring Modulith**
+**Ejemplo 1 · Generar el servidor de autorización**
 
-Las dependencias son `web`, `modulith`, `jdbc` y `h2` (estas dos dan un manejador de transacciones, que los eventos del tema 4 necesitan).
+Un proyecto aparte, `reparto-auth` (paquete `co.reparto.auth`), con la dependencia `oauth2-authorization-server`:
 
 ```salida
-$ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d language=java -d bootVersion=4.2.0 -d groupId=co.reparto -d artifactId=reparto-api -d name=reparto-api -d packageName=co.reparto.api -d javaVersion=25 -d dependencies=web,modulith,jdbc,h2 -o reparto-api.zip && unzip -q reparto-api.zip -d reparto-api && cd reparto-api && ls
-HELP.md
-build.gradle.kts
-gradle
-gradlew
-gradlew.bat
-settings.gradle.kts
-src
+$ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d language=java -d bootVersion=4.2.0 -d groupId=co.reparto -d artifactId=reparto-auth -d name=reparto-auth -d packageName=co.reparto.auth -d javaVersion=25 -d dependencies=oauth2-authorization-server -o reparto-auth.zip && unzip -q reparto-auth.zip -d reparto-auth && cd reparto-auth && find . -type f -not -path "./gradle/*" | sort
+./.gitattributes
+./.gitignore
+./HELP.md
+./build.gradle.kts
+./gradlew
+./gradlew.bat
+./settings.gradle.kts
+./src/main/java/co/reparto/auth/RepartoAuthApplication.java
+./src/main/resources/application.properties
+./src/test/java/co/reparto/auth/RepartoAuthApplicationTests.java
 ```
 
-Así queda `build.gradle.kts`: se quitó `spring-boot-h2console` (no se usa), se agregó `spring-modulith-events-api` (trae `@ApplicationModuleListener`, tema 4; el starter `core` no la incluye) y `testLogging` para ver cada prueba y lo que imprime.
-
-`build.gradle.kts`
+`reparto-auth/build.gradle.kts`
 
 ```kotlin
 plugins {
@@ -70,82 +70,405 @@ repositories {
 	mavenCentral()
 }
 
-extra["springModulithVersion"] = "2.2.0-M1"
-
 dependencies {
-	implementation("org.springframework.boot:spring-boot-starter-jdbc")
-	implementation("org.springframework.boot:spring-boot-starter-webmvc")
-	implementation("org.springframework.modulith:spring-modulith-starter-core")
-	implementation("org.springframework.modulith:spring-modulith-events-api")
-	runtimeOnly("com.h2database:h2")
-	testImplementation("org.springframework.boot:spring-boot-starter-jdbc-test")
-	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-	testImplementation("org.springframework.modulith:spring-modulith-starter-test")
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-dependencyManagement {
-	imports {
-		mavenBom("org.springframework.modulith:spring-modulith-bom:${property("springModulithVersion")}")
-	}
 }
 
 tasks.withType<Test> {
 	useJUnitPlatform()
-	testLogging {
-		events("passed", "failed")
-		showStandardStreams = true
-		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+}
+```
+
+**Ejemplo 2 · Generar la API como resource server**
+
+En otra carpeta, `reparto-api` con `web` y `oauth2-resource-server`:
+
+```salida
+$ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d language=java -d bootVersion=4.2.0 -d groupId=co.reparto -d artifactId=reparto-api -d name=reparto-api -d packageName=co.reparto.api -d javaVersion=25 -d dependencies=web,oauth2-resource-server -o reparto-api.zip && unzip -q reparto-api.zip -d reparto-api && cd reparto-api && ls
+HELP.md
+build.gradle.kts
+gradle
+gradlew
+gradlew.bat
+settings.gradle.kts
+src
+```
+
+`reparto-api/build.gradle.kts`
+
+```kotlin
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+	id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "co.reparto"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
-```
 
-**Ejemplo 2 · Dos paquetes, dos módulos**
+repositories {
+	mavenCentral()
+}
 
-Crea las carpetas `pedido` y `notificacion` dentro de `co/reparto/api`. Por ahora el servicio de pedidos llama directo al notificador:
+dependencies {
+	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
 
-`src/main/java/co/reparto/api/pedido/Pedido.java`
-
-```java
-package co.reparto.api.pedido;
-
-public record Pedido(Long id, String cliente, String direccion) {
+tasks.withType<Test> {
+	useJUnitPlatform()
 }
 ```
 
-`src/main/java/co/reparto/api/pedido/PedidoService.java`
+En los dos proyectos se borra `application.properties` y se usa `application.yml`, como en el resto del curso.
+
+#### Comprueba que funciona
+
+1. Guarda el `reparto-api` del capítulo 12 en otra carpeta y genera `reparto-auth` con el `curl` del Ejemplo 1. Debes ver: `./src/main/java/co/reparto/auth/RepartoAuthApplication.java`.
+2. Genera el nuevo `reparto-api` con el `curl` del Ejemplo 2, en otra carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
+3. Abre los dos `build.gradle.kts`. Debes ver: `spring-boot-starter-security-oauth2-authorization-server` en `reparto-auth` y `spring-boot-starter-security-oauth2-resource-server` en `reparto-api`, como en los ejemplos.
+
+**Si no ves eso:** el paquete de `reparto-auth` sale como `co.reparto.api` → copiaste el `curl` de la API; usa el del Ejemplo 1, con `packageName=co.reparto.auth`. Los dos proyectos quedaron en la misma carpeta y uno pisó al otro → descomprime cada `.zip` en su propia carpeta.
+
+### Tema 2: OAuth2 y OpenID Connect · Básico · 15 min
+
+#### Explicación
+
+**Qué es:** en un edificio, la recepción revisa tu cédula y te entrega una manilla que dice a qué pisos puedes entrar; los guardias de cada piso solo miran la manilla. **OAuth 2.0** es ese acuerdo: un **servidor de autorización** entrega un **access token** (la manilla) con unos **scopes** (los pisos), y cada API lo revisa. **OpenID Connect** (OIDC) le agrega la identidad de la persona.
+
+**Para qué sirve:** las apps de Reparto ya no guardan claves de la API ni cada API maneja usuarios: piden un token a un solo servidor, que puede revocarlos, renovarlos y publicar sus llaves. En este capítulo se usa el flujo **client credentials**: una aplicación (no una persona) se identifica con su `client_id` y su secreto.
+
+**Cómo se hace:** configuras el cliente `app-reparto` en `reparto-auth`, lo arrancas en el puerto 9000 y lees su **documento de descubrimiento** (`/.well-known/openid-configuration`): el mapa con todas sus direcciones.
+
+#### Ejemplos
+
+```animacion
+sb16-oauth2-oidc
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El cliente app-reparto y el puerto 9000**
+
+Spring Boot configura el servidor de autorización con propiedades: un cliente registrado con su id, su secreto, el tipo de permiso y los scopes. `{noop}` significa que el secreto está sin cifrar (solo para practicar; el tema 6 lo saca del archivo).
+
+`reparto-auth/src/main/resources/application.yml`
+
+```yaml
+server:
+  port: 9000
+
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}secreto-de-prueba"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
+```
+
+```salida
+$ ./gradlew bootRun
+2026-12-08T23:14:06.285-05:00  INFO 9347 --- [reparto-auth] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 9000 (http) with context path '/'
+2026-12-08T23:14:06.308-05:00  INFO 9347 --- [reparto-auth] [           main] co.reparto.auth.RepartoAuthApplication   : Started RepartoAuthApplication in 5.136 seconds (process running for 6.111)
+```
+
+**Ejemplo 2 · El documento de descubrimiento**
+
+En otra terminal:
+
+```salida
+$ curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15
+{
+    "issuer": "http://localhost:9000",
+    "authorization_endpoint": "http://localhost:9000/oauth2/authorize",
+    "token_endpoint": "http://localhost:9000/oauth2/token",
+    "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "client_secret_jwt",
+        "private_key_jwt",
+        "tls_client_auth",
+        "self_signed_tls_client_auth"
+    ],
+    "jwks_uri": "http://localhost:9000/oauth2/jwks",
+    "userinfo_endpoint": "http://localhost:9000/userinfo",
+    "end_session_endpoint": "http://localhost:9000/connect/logout",
+```
+
+`issuer` es el nombre oficial del servidor: irá dentro de cada token. `token_endpoint` es donde se piden tokens y `jwks_uri` donde publica sus **llaves públicas** (JWKS), con las que cualquiera verifica la firma de un token. `userinfo_endpoint` es la parte de OpenID Connect.
+
+**Ejemplo 3 · Las llaves públicas**
+
+```salida
+$ curl -s localhost:9000/oauth2/jwks | python3 -m json.tool
+{
+    "keys": [
+        {
+            "kty": "RSA",
+            "e": "AQAB",
+            "kid": "2f90ec12-4f9f-450a-9108-2eb38f734fe4",
+            "n": "pMKyAE9SPvGz850iW6VS64t35GSWUfr43cLQ-PmNQ7cjsJk5FFCjhkUG4HMZsnAiSIjt-vAFo-b3VY6HuM7T0MSJN72KEjBPSv-dd2-eBKe86V7CZYcc7gMrXwZny2n9410No-L2roBfMRMqb5cWIZzxOBErePCEsEr3FEEdfgcK1gi18bPT6OVNjMNWAHbD2FBjK_K18HHYsfRBN7LQR0WWVTvYCpotqMkoWX-u6W4oXYysWI2oTcsV9GVuPsJewsWcJYWZfEEPLudrzqYXXQBbasQ5K-6Mx4fTToKudqwt4SPTl3sj2QMknBiLO0n6kABJy8G8DNSXFm661XNoIQ"
+        }
+    ]
+}
+```
+
+Una llave RSA con su identificador `kid`. Spring Authorization Server la genera al arrancar (cambia en cada reinicio); en producción se carga una fija. La llave privada nunca sale del servidor.
+
+#### Comprueba que funciona
+
+1. Guarda el `application.yml` de `reparto-auth` y arráncalo. Debes ver: `Tomcat started on port 9000 (http)` y `Started RepartoAuthApplication`.
+2. En otra terminal, ejecuta `curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15`. Debes ver: `"issuer": "http://localhost:9000"`, `"token_endpoint": "http://localhost:9000/oauth2/token"` y `"jwks_uri": "http://localhost:9000/oauth2/jwks"`.
+3. Ejecuta `curl -s localhost:9000/oauth2/jwks | python3 -m json.tool`. Debes ver: una llave con `"kty": "RSA"`, `"e": "AQAB"` y un `"kid"`.
+
+**Si no ves eso:** arranca en el `8080` → no borraste `application.properties` o `port: 9000` no quedó con dos espacios debajo de `server:`. `python3` no existe → quita `| python3 -m json.tool` y lee el JSON en una sola línea.
+
+### Tema 3: Spring Authorization Server · Intermedio · 20 min
+
+#### Explicación
+
+**Qué es:** la recepción del edificio ya instalada y funcionando. **Spring Authorization Server** es el proyecto de Spring que implementa el servidor de autorización de OAuth 2.1 y OpenID Connect: recibe las peticiones de token, revisa el cliente y su secreto, y firma un **JWT** (JSON Web Token) con su llave privada.
+
+**Para qué sirve:** Reparto obtiene su propio servidor de tokens sin escribir criptografía a mano. Cada token dice quién lo pidió (`sub`), para qué API sirve, sus scopes, quién lo firmó (`iss`) y cuándo vence (`exp`).
+
+**Cómo se hace:** pides el token con `curl` al `/oauth2/token`, enviando el id y el secreto con `-u` (HTTP Basic) y `grant_type=client_credentials`. Después partes el JWT en sus tres pedazos (encabezado, contenido y firma) y lees el del medio.
+
+#### Ejemplos
+
+```animacion
+sb16-authorization-server
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Pedir un token**
+
+Con `reparto-auth` corriendo:
+
+```salida
+$ curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -m json.tool
+{
+    "access_token": "eyJraWQiOiIyZjkwZWMxMi00ZjlmLTQ1MGEtOTEwOC0yZWIzOGY3MzRmZTQiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhcHAtcmVwYXJ0byIsImF1ZCI6ImFwcC1yZXBhcnRvIiwibmJmIjoxNzk2Nzg5NjQ4LCJzY29wZSI6WyJwZWRpZG9zLmxlZXIiXSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo5MDAwIiwiZXhwIjoxNzk2Nzg5OTQ4LCJpYXQiOjE3OTY3ODk2NDgsImp0aSI6ImFhMDZhZmM3LThhOWItNDQ4YS1iNDNjLWQyM2E2ZjczZTkzOCJ9.hGFtLW6ieDcHsekhjGFiuld4PVh3FV3HOe59x46EfcM-jwwRRYbiX1gdQ4IUuiuAkt9eDyytpOlfT7-hx3D5_VumvmTRbBF4cge7ygbkiJHuZghyCKbFx3-EJRTfM65CGL6UCAhJGueraTyNPJ_zhg6alxgxpr9rjEJh4TlnCW1wXSFKE21dsma42wiawI7gJhgOq4-0jVcLvUa-NZAX7-6QAsfm1TDHjf6UiunFRn2jAeSr1Av9rIP3uAEXP2ROBh9ul7Z5YjBfd5sM4VUJFASqkSEAi3mFAB6bk4tV7PmAHHjlN2TfBgS0lA8Q4yvqJ6my3xml_EkHwWqQcmxDow",
+    "scope": "pedidos.leer",
+    "token_type": "Bearer",
+    "expires_in": 299
+}
+```
+
+El token es un texto largo en tres partes separadas por puntos. `expires_in: 299`: vence en 5 minutos. `scope` repite lo que pediste.
+
+**Ejemplo 2 · Leer lo que hay adentro del JWT**
+
+Guarda el token en la variable `TOKEN` (pidiendo ahora los dos scopes) y decodifica la parte del medio, que es JSON en Base64:
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer pedidos.escribir" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ python3 -c "import sys, base64, json; p = sys.argv[1].split('.')[1]; print(json.dumps(json.loads(base64.urlsafe_b64decode(p + '==')), indent=2))" $TOKEN
+{
+  "sub": "app-reparto",
+  "aud": "app-reparto",
+  "nbf": 1796789648,
+  "scope": [
+    "pedidos.leer",
+    "pedidos.escribir"
+  ],
+  "iss": "http://localhost:9000",
+  "exp": 1796789948,
+  "iat": 1796789648,
+  "jti": "ee75749b-abc7-4e7f-9ee5-8fd1c3e12868"
+}
+```
+
+Cualquiera puede leer un JWT: no es secreto. Lo que no se puede es cambiarlo, porque la firma (tercera parte) ya no coincidiría. `iss` es el `issuer` del tema 2.
+
+**Ejemplo 3 · Un secreto equivocado**
+
+```salida
+$ curl -s -u app-reparto:otra-clave -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n"
+{"error":"invalid_client"}
+HTTP 401
+```
+
+El servidor no dice si falló el id o el secreto: solo `invalid_client` con estado 401.
+
+#### Comprueba que funciona
+
+1. Con `reparto-auth` corriendo, pide un token con `-u app-reparto:secreto-de-prueba` y `scope=pedidos.leer`. Debes ver: `"access_token": "eyJ…"`, `"scope": "pedidos.leer"`, `"token_type": "Bearer"` y `"expires_in": 299`.
+2. Guarda el token con los dos scopes en `TOKEN` y decodifica su parte del medio. Debes ver: `"sub": "app-reparto"`, `"pedidos.leer"`, `"pedidos.escribir"` e `"iss": "http://localhost:9000"`.
+3. Pide un token con `-u app-reparto:otra-clave`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
+
+**Si no ves eso:** responde `invalid_client` con la clave correcta → en el YAML el secreto no lleva `{noop}` delante, o el `client-id` no es `app-reparto`. Responde `invalid_scope` → pediste un scope que no está en la lista del cliente; cópialo igual (`pedidos.leer`).
+
+### Tema 4: La API como resource server (OAuth2 Resource Server) · Intermedio · 20 min
+
+#### Explicación
+
+**Qué es:** el guardia del piso, que no emite manillas, solo las revisa. Un **resource server** es una API que acepta un **Bearer token** en el encabezado `Authorization` y lo valida: firma, fecha de vencimiento y emisor. **issuer-uri** le dice cuál es el servidor de autorización en el que confía.
+
+**Para qué sirve:** `reparto-api` deja de manejar usuarios y claves: solo confía en los tokens firmados por `reparto-auth`. Con una sola propiedad, Spring Boot descarga las llaves públicas y protege todos los endpoints.
+
+**Cómo se hace:** en `application.yml` de la API pones `spring.security.oauth2.resourceserver.jwt.issuer-uri`, escribes el controlador y lo llamas con y sin token. Con `@AuthenticationPrincipal Jwt` lees el contenido del token dentro de un método.
+
+#### Ejemplos
+
+```animacion
+sb16-resource-server
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Sin token: 401**
+
+`reparto-api/src/main/resources/application.yml`
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+```
+
+`reparto-api/src/main/java/co/reparto/api/pedido/PedidoController.java`
 
 ```java
 package co.reparto.api.pedido;
 
-import co.reparto.api.notificacion.Notificador;
-import java.util.concurrent.atomic.AtomicLong;
-import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Map;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Service
-public class PedidoService {
+@RestController
+class PedidoController {
 
-    private final AtomicLong secuencia = new AtomicLong();
-    private final Notificador notificador;
-
-    PedidoService(Notificador notificador) {
-        this.notificador = notificador;
+    @GetMapping("/pedidos")
+    List<String> listar() {
+        return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
     }
 
-    public Pedido crear(String cliente, String direccion) {
-        Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
-        notificador.avisar(cliente, "Tu pedido " + pedido.id() + " fue creado");
-        return pedido;
+    @GetMapping("/yo")
+    Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
+                "iss", jwt.getIssuer().toString());
     }
 }
 ```
 
-`src/main/java/co/reparto/api/pedido/PedidoController.java`
+Con `reparto-auth` corriendo en el 9000 y `reparto-api` en el 8080:
+
+```salida
+$ curl -s -i localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
+```
+
+**401 Unauthorized**: no hay token. El encabezado `WWW-Authenticate: Bearer` le dice al cliente qué tipo de credencial espera.
+
+**Ejemplo 2 · Con token: 200**
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/yo
+{"scope":["pedidos.leer"],"iss":"http://localhost:9000","sub":"app-reparto"}
+```
+
+La API aceptó el token y, en `/yo`, muestra lo que leyó de él: quién lo pidió, sus scopes y quién lo firmó. No le preguntó a `reparto-auth` si el token era válido: lo comprobó con la llave pública que descargó de él.
+
+**Ejemplo 3 · Un token inventado**
+
+```salida
+$ curl -s -i -H "Authorization: Bearer abc.def.ghi" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: Malformed token", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1", resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
+```
+
+Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es un JWT.
+
+#### Comprueba que funciona
+
+1. Pon `issuer-uri` en el `application.yml` de `reparto-api`, guarda `PedidoController`, arranca la API en el 8080 y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Bearer`.
+2. Pide un token con `scope=pedidos.leer` y llama a `/pedidos` con `Authorization: Bearer $TOKEN`. Debes ver: `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`.
+3. Llama a `/yo` con el mismo token. Debes ver: `{"scope":["pedidos.leer"],"iss":"http://localhost:9000","sub":"app-reparto"}`. Con `Bearer abc.def.ghi`, `error="invalid_token"`.
+
+**Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
+
+### Tema 5: @PreAuthorize y seguridad por método · Intermedio · 20 min
+
+#### Explicación
+
+**Qué es:** dentro del piso, algunas puertas piden además una tarjeta especial. **@PreAuthorize** pone una regla sobre un método: antes de ejecutarlo, Spring evalúa una expresión, por ejemplo si el token tiene un scope. Cada scope llega como una **autoridad** con el prefijo `SCOPE_`.
+
+**Para qué sirve:** en Reparto, la app de seguimiento solo puede leer pedidos y la de ventas puede crearlos. Con `@PreAuthorize` cada método declara el permiso que necesita, al lado del código, y un token sin ese scope recibe **403 Forbidden**.
+
+**Cómo se hace:** activas la seguridad por método con `@EnableMethodSecurity` en una clase `@Configuration`, y pones `@PreAuthorize("hasAuthority('SCOPE_pedidos.escribir')")` en el método. Lo pruebas con un token de cada tipo.
+
+#### Ejemplos
+
+```animacion
+sb16-pre-authorize
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Un token que solo puede leer**
+
+`reparto-api/src/main/java/co/reparto/api/seguridad/SeguridadConfig.java`
+
+```java
+package co.reparto.api.seguridad;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+
+@Configuration
+@EnableMethodSecurity
+class SeguridadConfig {
+}
+```
+
+`reparto-api/src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb16-373 -->
 
 ```java
 package co.reparto.api.pedido;
 
+import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -154,923 +477,291 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class PedidoController {
 
-    private final PedidoService servicio;
-
-    PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
+    @GetMapping("/pedidos")
+    @PreAuthorize("hasAuthority('SCOPE_pedidos.leer')")
+    List<String> listar() {
+        return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
     }
 
     @PostMapping("/pedidos")
     @ResponseStatus(HttpStatus.CREATED)
-    Pedido crear(@RequestBody Pedido datos) {
-        return servicio.crear(datos.cliente(), datos.direccion());
+    @PreAuthorize("hasAuthority('SCOPE_pedidos.escribir')")
+    String crear(@RequestBody String cliente) {
+        return "Pedido creado para " + cliente;
+    }
+
+    @GetMapping("/yo")
+    Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
+        return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
+                "iss", jwt.getIssuer().toString());
     }
 }
 ```
 
-`src/main/java/co/reparto/api/notificacion/Notificador.java`
-
-```java
-package co.reparto.api.notificacion;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
-
-@Component
-public class Notificador {
-
-    private static final Logger log = LoggerFactory.getLogger(Notificador.class);
-
-    public void avisar(String cliente, String mensaje) {
-        log.info("Aviso para {}: {}", cliente, mensaje);
-    }
-}
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+$ curl -s -i -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/plain" -d "Marta Ríos" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 403 
+WWW-Authenticate: Bearer error="insufficient_scope", error_description="The request requires higher privileges than provided by the access token.", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1"
 ```
 
-Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Spring Modulith qué módulos ve.
+Leer funciona; crear da **403 Forbidden** con `error="insufficient_scope"`. No es 401: la API sabe quién eres, pero no tienes permiso.
+
+**Ejemplo 2 · Un token que también puede escribir**
+
+```salida
+$ TOKEN=$(curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials --data-urlencode "scope=pedidos.leer pedidos.escribir" localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/plain" -d "Marta Ríos" localhost:8080/pedidos | grep -E "HTTP/|Pedido"
+HTTP/1.1 201 
+Pedido creado para Marta Ríos
+```
+
+El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Comprueba que funciona
 
-1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista su carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
-2. Abre `build.gradle.kts` después de ajustarlo como en el ejemplo. Debes ver: `spring-modulith-starter-core`, `spring-modulith-events-api` y `spring-modulith-starter-test`.
-3. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
+1. Guarda `SeguridadConfig` con `@EnableMethodSecurity` y el `@PreAuthorize` en el `POST`. Con un token solo de `pedidos.leer`, crea a Marta Ríos. Debes ver: `HTTP/1.1 403` y `error="insufficient_scope"`.
+2. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
 
-**Si no ves eso:** falta `spring-modulith-events-api` → agrégala a mano; start.spring.io no la incluye y la necesitas en el tema 4. Gradle no resuelve las versiones de Modulith → falta el bloque `mavenBom(...spring-modulith-bom...)` que trae el archivo generado; no lo borres.
+**Si no ves eso:** el `POST` responde `201` con el token de solo lectura → falta `@EnableMethodSecurity` o la clase no tiene `@Configuration`. Con los dos scopes sigue `403` → escribiste la autoridad sin el prefijo; debe ser `SCOPE_pedidos.escribir`.
 
-### Tema 2: Spring Modulith: módulos por paquete · Básico · 15 min
+### Tema 6: Secretos fuera del código (variables de entorno) · Intermedio · 15 min
 
 #### Explicación
 
-**Qué es:** un edificio de oficinas donde cada empresa tiene su piso y su recepción. Para **Spring Modulith**, cada paquete directamente debajo del de la aplicación (`co.reparto.api.pedido`, `co.reparto.api.notificacion`) es un **módulo de aplicación** (application module). Lo que está en el paquete del módulo es su cara pública; los subpaquetes son internos.
+**Qué es:** no pegar la clave del cajero en la tarjeta. Un **secreto** (contraseña, clave de cliente, llave) no va escrito en los archivos del proyecto, porque esos archivos se suben a Git y los lee todo el equipo. Va en una **variable de entorno** del sistema donde corre la aplicación, y el código solo la nombra con `${...}`.
 
-**Para qué sirve:** en Reparto, sin reglas, cualquier clase termina usando cualquier otra y cambiar el cálculo de tarifas rompe las notificaciones. Con módulos, ves qué módulos hay, qué beans tiene cada uno y de quién depende, y en el tema 3 una prueba lo vigila.
+**Para qué sirve:** si `secreto-de-prueba` llega a GitHub, cualquiera puede pedir tokens de `app-reparto`. Con la variable de entorno, cada ambiente (tu computador, pruebas, producción) tiene su propio secreto y cambiarlo no exige tocar el código.
 
-**Cómo se hace:** en una prueba creas `ApplicationModules.of(RepartoApiApplication.class)` y la recorres con `forEach` para imprimir cada módulo.
+**Cómo se hace:** en el `application.yml` cambias el valor por `${REPARTO_CLIENT_SECRET}`, defines la variable antes de arrancar y compruebas que exista: si falta, Spring deja el texto `${...}` tal cual, sin avisar.
 
 #### Ejemplos
 
 ```animacion
-sb17-modulos
+sb16-secretos
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · Imprimir los módulos**
+**Ejemplo 1 · El secreto viene de una variable**
 
-`src/test/java/co/reparto/api/ModulosTest.java`
+`reparto-auth/src/main/resources/application.yml` <!-- sb16-448 -->
 
-```java
-package co.reparto.api;
+```yaml
+server:
+  port: 9000
 
-import org.junit.jupiter.api.Test;
-import org.springframework.modulith.core.ApplicationModules;
-
-class ModulosTest {
-
-    ApplicationModules modulos = ApplicationModules.of(RepartoApiApplication.class);
-
-    @Test
-    void mostrarModulos() {
-        modulos.forEach(System.out::println);
-    }
-}
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}${REPARTO_CLIENT_SECRET}"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
 ```
+
+Arranca `reparto-auth` con la variable definida (en Windows PowerShell: `$env:REPARTO_CLIENT_SECRET="..."` antes de `gradlew bootRun`):
 
 ```salida
-$ ./gradlew test --tests co.reparto.api.ModulosTest
-    # Notificacion
-    > Logical name: notificacion
-    > Base package: co.reparto.api.notificacion
-    > Excluded packages: none
-    > Spring beans:
-      + ….Notificador
-    # Pedido
-    > Logical name: pedido
-    > Base package: co.reparto.api.pedido
-    > Excluded packages: none
-    > Spring beans:
-      o ….PedidoController
-      + ….PedidoService
-ModulosTest > mostrarModulos() PASSED
-BUILD SUCCESSFUL in 1m
+$ export REPARTO_CLIENT_SECRET=k7Qm2vX9pLr4Tz8W
+$ ./gradlew bootRun
 ```
 
-Spring Modulith encontró dos módulos por sus paquetes, sin ninguna anotación. Debajo de cada uno están sus beans: `+` es un bean público y `o` uno que solo se usa dentro del módulo (el controlador no es `public`).
-
-**Ejemplo 2 · Los módulos al final del capítulo**
-
-En el tema 7 el módulo `pedido` tendrá un subpaquete, `co.reparto.api.pedido.internal`, y `notificacion` tendrá una clase más. Esta es la misma prueba ejecutada con ese código (`./gradlew test` corre todas las pruebas; aquí solo se muestra esta):
+Y en la terminal de los `curl`, con la misma variable definida:
 
 ```salida
-$ ./gradlew test
-    # Pedido
-    > Logical name: pedido
-    > Base package: co.reparto.api.pedido
-    > Excluded packages: none
-    > Spring beans:
-      o ….PedidoController
-      + ….PedidoService
-    # Notificacion
-    > Logical name: notificacion
-    > Base package: co.reparto.api.notificacion
-    > Excluded packages: none
-    > Spring beans:
-      o ….AvisoDePedidos
-      + ….Notificador
-ModulosTest > mostrarModulos() PASSED
-BUILD SUCCESSFUL in 10s
+$ curl -s -u app-reparto:secreto-de-prueba -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n"
+{"error":"invalid_client"}
+HTTP 401
+
+$ curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w "\nHTTP %{http_code}\n" | cut -c1-60
+{"access_token":"eyJraWQiOiI3ZmIxNWQyYi00MWUzLTRlNDAtOTkzNi0
+HTTP 200
 ```
 
-Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una parte interna del módulo que lo contiene (no aparece en la lista de beans porque `CalculadoraDeTarifa` no es un bean).
+El secreto viejo ya no sirve. El nuevo funciona y no aparece en ningún archivo del proyecto.
 
-#### Comprueba que funciona
+**Ejemplo 2 · El peligro: arrancar sin la variable**
 
-1. Guarda `ModulosTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `# Notificacion` con `Base package: co.reparto.api.notificacion` y `# Pedido` con `Base package: co.reparto.api.pedido`.
-2. Mira los beans de `Pedido`. Debes ver: `o ….PedidoController` y `+ ….PedidoService`, y al final `ModulosTest > mostrarModulos() PASSED`.
-
-**Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
-
-### Tema 3: ApplicationModules.verify() · Intermedio · 15 min
-
-#### Explicación
-
-**Qué es:** el inspector del edificio que revisa que nadie haya abierto puertas entre pisos. **verify()** revisa el código compilado y falla si hay **ciclos** entre módulos (A usa a B y B usa a A) o si un módulo usa algo interno de otro.
-
-**Para qué sirve:** en Reparto, un ciclo entre `pedido` y `notificacion` significa que ya no puedes cambiar ni probar uno sin el otro. Como `verify()` es una prueba, el error aparece en `./gradlew test`, antes de llegar a producción, y dice exactamente qué método causa cada dependencia.
-
-**Cómo se hace:** agregas una prueba que llama a `modulos.verify()`, la ejecutas en verde y después provocas un ciclo para leer la falla real.
-
-#### Ejemplos
-
-```animacion
-sb17-verify
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Las reglas se cumplen**
-
-`src/test/java/co/reparto/api/ModulosTest.java` <!-- sb17-300 -->
-
-```java
-package co.reparto.api;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.modulith.core.ApplicationModules;
-
-class ModulosTest {
-
-    ApplicationModules modulos = ApplicationModules.of(RepartoApiApplication.class);
-
-    @Test
-    void mostrarModulos() {
-        modulos.forEach(System.out::println);
-    }
-
-    @Test
-    void verificarModulos() {
-        modulos.verify();
-    }
-}
-```
+Arranca `reparto-auth` en una terminal donde no definiste `REPARTO_CLIENT_SECRET`. Arranca sin errores, y pasa esto:
 
 ```salida
-$ ./gradlew test --tests co.reparto.api.ModulosTest
-ModulosTest > verificarModulos() PASSED
-ModulosTest > mostrarModulos() PASSED
-BUILD SUCCESSFUL in 19s
+$ curl -s -u 'app-reparto:${REPARTO_CLIENT_SECRET}' -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token -w '\nHTTP %{http_code}\n' | cut -c1-60
+{"access_token":"eyJraWQiOiIyZWY5Y2YxMC1mMTMyLTQyZjctODcwMC0
+HTTP 200
 ```
 
-`pedido` usa a `notificacion` y nadie usa a `pedido`: no hay ciclos.
+Como no encontró la variable, Spring dejó el texto `${REPARTO_CLIENT_SECRET}` como secreto, y cualquiera que lea el `application.yml` en Git lo puede usar.
 
-**Ejemplo 2 · Un ciclo entre pedido y notificacion**
+**Ejemplo 3 · Negarse a arrancar sin el secreto**
 
-Ahora el notificador recibe el `Pedido` completo para sacar el nombre del cliente. Parece inofensivo:
+Antes de arrancar Spring, el `main` comprueba que la variable exista:
 
-`src/main/java/co/reparto/api/notificacion/Notificador.java` <!-- sb17-337 -->
+`reparto-auth/src/main/java/co/reparto/auth/RepartoAuthApplication.java`
 
 ```java
-package co.reparto.api.notificacion;
+package co.reparto.auth;
 
-import co.reparto.api.pedido.Pedido;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@Component
-public class Notificador {
+@SpringBootApplication
+public class RepartoAuthApplication {
 
-    private static final Logger log = LoggerFactory.getLogger(Notificador.class);
+	public static void main(String[] args) {
+		if (System.getenv("REPARTO_CLIENT_SECRET") == null) {
+			throw new IllegalStateException("Falta la variable de entorno REPARTO_CLIENT_SECRET");
+		}
+		SpringApplication.run(RepartoAuthApplication.class, args);
+	}
 
-    public void avisar(Pedido pedido, String mensaje) {
-        log.info("Aviso para {}: {}", pedido.cliente(), mensaje);
-    }
 }
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb17-358 -->
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.notificacion.Notificador;
-import java.util.concurrent.atomic.AtomicLong;
-import org.springframework.stereotype.Service;
-
-@Service
-public class PedidoService {
-
-    private final AtomicLong secuencia = new AtomicLong();
-    private final Notificador notificador;
-
-    PedidoService(Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    public Pedido crear(String cliente, String direccion) {
-        Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
-        notificador.avisar(pedido, "Tu pedido " + pedido.id() + " fue creado");
-        return pedido;
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.ModulosTest
-ModulosTest > verificarModulos() FAILED
-    org.springframework.modulith.core.Violations: - Cycle detected: Slice notificacion -> 
-                    Slice pedido -> 
-                    Slice notificacion
-      1. Dependencies of Slice notificacion
-        - Method <co.reparto.api.notificacion.Notificador.avisar(co.reparto.api.pedido.Pedido, java.lang.String)> has parameter of type <co.reparto.api.pedido.Pedido> in (Notificador.java:0)
-        - Method <co.reparto.api.notificacion.Notificador.avisar(co.reparto.api.pedido.Pedido, java.lang.String)> calls method <co.reparto.api.pedido.Pedido.cliente()> in (Notificador.java:14)
-      2. Dependencies of Slice pedido
-        - Constructor <co.reparto.api.pedido.PedidoService.<init>(co.reparto.api.notificacion.Notificador)> has parameter of type <co.reparto.api.notificacion.Notificador> in (PedidoService.java:0)
-        - Field <co.reparto.api.pedido.PedidoService.notificador> has type <co.reparto.api.notificacion.Notificador> in (PedidoService.java:0)
-        - Method <co.reparto.api.pedido.PedidoService.crear(java.lang.String, java.lang.String)> calls method <co.reparto.api.notificacion.Notificador.avisar(co.reparto.api.pedido.Pedido, java.lang.String)> in (PedidoService.java:19)
-        at app//org.springframework.modulith.core.Violations.and(Violations.java:141)
-        at app//org.springframework.modulith.core.ApplicationModules.detectViolations(ApplicationModules.java:497)
-> Task :test FAILED
-BUILD FAILED in 21s
-```
-
-Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido -> notificacion` y lista cada línea que lo causa. El tema 4 lo arregla con un evento.
-
-#### Comprueba que funciona
-
-1. Agrega la prueba con `modulos.verify()` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `ModulosTest > verificarModulos() PASSED`.
-2. Cambia `Notificador` para recibir el `Pedido` y `PedidoService` para mandárselo, y ejecuta otra vez. Debes ver: `verificarModulos() FAILED` y `Cycle detected: Slice notificacion ->`, con `Slice pedido` en la lista.
-3. Mira las líneas siguientes. Debes ver: `Method <co.reparto.api.notificacion.Notificador.avisar(co.reparto.api.pedido.Pedido, java.lang.String)> has parameter of type <co.reparto.api.pedido.Pedido>`: la línea exacta que causa el ciclo.
-
-**Si no ves eso:** `verify()` pasa con el ciclo → ejecutaste sin compilar los cambios (no guardaste `Notificador`), o el `Pedido` que usaste no es el de `co.reparto.api.pedido`. Si no compila → el `PedidoService` aún llama a `avisar` con dos textos; usa la versión del Ejemplo 2.
-
-### Tema 4: Eventos entre módulos · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** en vez de subir al piso de mensajería a pedir que avisen al cliente, `pedido` pone una nota en la cartelera: «se creó el pedido 1». Quien le interese, la lee. Un **evento** es un record que se publica con `ApplicationEventPublisher`; **@ApplicationModuleListener** marca el método de otro módulo que lo recibe después de que la transacción terminó bien.
-
-**Para qué sirve:** `pedido` ya no conoce a `notificacion`: solo publica `PedidoCreado`. Mañana un módulo de facturación escucha el mismo evento sin tocar `pedido`, y el ciclo del tema 3 desaparece.
-
-**Cómo se hace:** creas el record `PedidoCreado` en `pedido`, lo publicas dentro de un método `@Transactional`, lo escuchas en `notificacion` con `@ApplicationModuleListener` y pruebas el módulo solo con `@ApplicationModuleTest` y `Scenario`.
-
-#### Ejemplos
-
-```animacion
-sb17-eventos
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Publicar y escuchar PedidoCreado**
-
-El notificador vuelve a recibir textos, y `pedido` deja de depender de él:
-
-`src/main/java/co/reparto/api/notificacion/Notificador.java` <!-- sb17-428 -->
-
-```java
-package co.reparto.api.notificacion;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
-
-@Component
-public class Notificador {
-
-    private static final Logger log = LoggerFactory.getLogger(Notificador.class);
-
-    public void avisar(String cliente, String mensaje) {
-        log.info("Aviso para {}: {}", cliente, mensaje);
-    }
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoCreado.java`
-
-```java
-package co.reparto.api.pedido;
-
-/** Evento: un pedido acaba de crearse. Lo pueden escuchar otros módulos. */
-public record PedidoCreado(Long id, String cliente) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb17-458 -->
-
-```java
-package co.reparto.api.pedido;
-
-import java.util.concurrent.atomic.AtomicLong;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-public class PedidoService {
-
-    private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
-
-    private final AtomicLong secuencia = new AtomicLong();
-    private final ApplicationEventPublisher eventos;
-
-    PedidoService(ApplicationEventPublisher eventos) {
-        this.eventos = eventos;
-    }
-
-    @Transactional
-    public Pedido crear(String cliente, String direccion) {
-        Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
-        log.info("Pedido {} creado", pedido.id());
-        eventos.publishEvent(new PedidoCreado(pedido.id(), cliente));
-        return pedido;
-    }
-}
-```
-
-`src/main/java/co/reparto/api/notificacion/AvisoDePedidos.java`
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoCreado;
-import org.springframework.modulith.events.ApplicationModuleListener;
-import org.springframework.stereotype.Component;
-
-@Component
-class AvisoDePedidos {
-
-    private final Notificador notificador;
-
-    AvisoDePedidos(Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    @ApplicationModuleListener
-    void alCrearPedido(PedidoCreado evento) {
-        notificador.avisar(evento.cliente(), "Tu pedido " + evento.id() + " fue creado");
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.ModulosTest
-ModulosTest > verificarModulos() PASSED
-ModulosTest > mostrarModulos() PASSED
-BUILD SUCCESSFUL in 42s
-```
-
-Con la aplicación corriendo (`./gradlew bootRun`), en otra terminal:
-
-```salida
-$ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20"}'
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20"}
 ```
 
 ```salida
 $ ./gradlew bootRun
-2026-12-08T23:26:06.815-05:00  INFO 31950 --- [reparto-api] [nio-8080-exec-1] co.reparto.api.pedido.PedidoService      : Pedido 1 creado
-2026-12-08T23:26:06.822-05:00  INFO 31950 --- [reparto-api] [nio-8080-exec-1] c.reparto.api.notificacion.Notificador   : Aviso para Ana Gómez: Tu pedido 1 fue creado
+> Task :bootRun FAILED
+Exception in thread "main" java.lang.IllegalStateException: Falta la variable de entorno REPARTO_CLIENT_SECRET
+BUILD FAILED in 1s
 ```
 
-El ciclo desapareció (ahora solo `notificacion` depende de `pedido`, por el evento) y el aviso llega después de crear el pedido.
-
-**Ejemplo 2 · Probar el módulo pedido solo**
-
-`@ApplicationModuleTest` arranca únicamente el módulo de la clase de prueba. `Scenario` ejecuta una acción y espera el evento:
-
-`src/test/java/co/reparto/api/pedido/PedidoModuloTest.java`
-
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.modulith.test.ApplicationModuleTest;
-import org.springframework.modulith.test.Scenario;
-
-@ApplicationModuleTest
-class PedidoModuloTest {
-
-    @Autowired
-    PedidoService servicio;
-
-    @Test
-    void crearPublicaPedidoCreado(Scenario scenario) {
-        scenario.stimulate(() -> servicio.crear("Ana Gómez", "Calle 80 # 15-20"))
-                .andWaitForEventOfType(PedidoCreado.class)
-                .toArriveAndVerify(evento -> assertThat(evento.cliente()).isEqualTo("Ana Gómez"));
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.pedido.PedidoModuloTest
-    2026-12-08T23:26:39.203-05:00  INFO 1382 --- [reparto-api] [    Test worker] ustomizerFactory$ModuleContextCustomizer : Bootstrapping @org.springframework.modulith.test.ApplicationModuleTest for Pedido in mode STANDALONE (class co.reparto.api.RepartoApiApplication)…
-    2026-12-08T23:26:39.209-05:00  INFO 1382 --- [reparto-api] [    Test worker] ustomizerFactory$ModuleContextCustomizer : > Excluded packages: none
-    2026-12-08T23:26:42.491-05:00  INFO 1382 --- [reparto-api] [    Test worker] co.reparto.api.pedido.PedidoService      : Pedido 1 creado
-PedidoModuloTest > crearPublicaPedidoCreado(Scenario) PASSED
-BUILD SUCCESSFUL in 28s
-```
-
-`mode STANDALONE`: solo se cargó `pedido`. Por eso no aparece ningún «Aviso» en el log: el módulo `notificacion` ni siquiera existe en esta prueba, y aun así se comprobó que el evento salió con el cliente correcto.
+Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abierta la puerta.
 
 #### Comprueba que funciona
 
-1. Guarda `Notificador`, `PedidoCreado`, el nuevo `PedidoService` y `AvisoDePedidos`, y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `verificarModulos() PASSED`.
-2. Arranca con `./gradlew bootRun` y crea el pedido de Ana Gómez. Debes ver: `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20"}` y en el log `Pedido 1 creado` seguido de `Aviso para Ana Gómez: Tu pedido 1 fue creado`.
-3. Guarda `PedidoModuloTest.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoModuloTest`. Debes ver: `mode STANDALONE`, `crearPublicaPedidoCreado(Scenario) PASSED` y ninguna línea `Aviso`.
+1. Cambia el secreto del YAML por `${REPARTO_CLIENT_SECRET}`, define la variable con `export` y arranca `reparto-auth`. En otra terminal, con la variable definida, pide un token con `secreto-de-prueba`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
+2. Pide el token con `-u app-reparto:$REPARTO_CLIENT_SECRET`. Debes ver: `{"access_token":"eyJ` y `HTTP 200`.
+3. Guarda el `main` del Ejemplo 3, abre una terminal sin la variable y arranca. Debes ver: `IllegalStateException: Falta la variable de entorno REPARTO_CLIENT_SECRET` y `BUILD FAILED`.
 
-**Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
+**Si no ves eso:** el secreto nuevo da `invalid_client` → definiste la variable solo en la terminal de `curl` y no en la de `bootRun` (o al revés); defínela en las dos. En Windows `export` no existe → usa `$env:REPARTO_CLIENT_SECRET="..."` en PowerShell.
 
-### Tema 5: Imagen Docker por capas (java -Djarmode=tools) · Intermedio · 25 min
+### Tema 7: El error más común: el issuer-uri no coincide · Intermedio · 15 min
 
 #### Explicación
 
-**Qué es:** empacar una mudanza poniendo lo que nunca cambia (los muebles) en cajas aparte de lo que cambia cada semana (la ropa). Una **imagen Docker** guarda la aplicación con su Java en capas. El modo **jarmode tools** del jar de Spring Boot separa el jar en cuatro capas, de la que menos cambia (`dependencies`) a la que más (`application`).
+**Qué es:** el guardia espera manillas de «Recepción Torre A» y la tuya dice «Recepción Torre A, entrada norte»: es la misma recepción, pero el texto no es igual y no te deja pasar. El resource server compara el `iss` del token, letra por letra, con su `issuer-uri`. Si no son idénticos, responde 401 con **The iss claim is not valid**.
 
-**Para qué sirve:** las librerías de Reparto pesan casi todo el jar y casi nunca cambian; tu código, poco y cambia siempre. Con capas, al cambiar una línea Docker reconstruye y sube solo la capa pequeña, y reutiliza las demás.
+**Para qué sirve reconocerlo:** en Reparto pasa al escribir `127.0.0.1` en un lado y `localhost` en el otro, o al cambiar de puerto o de dominio en producción. Todo parece bien configurado y aun así cada petición da 401.
 
-**Cómo se hace:** listas las capas con `list-layers`, escribes un `Dockerfile` de dos etapas (una extrae las capas, otra copia cada una por separado), construyes con `docker build`, corres con `docker run` y lo pruebas con `curl`.
+**Cómo se hace:** provocas el error poniendo `127.0.0.1` en la API, comparas el `issuer` que anuncia el servidor según cómo lo llames, y lo arreglas fijando el `issuer` en `reparto-auth` y usando exactamente ese valor en la API.
 
 #### Ejemplos
 
 ```animacion
-sb17-docker-capas
+sb16-error-issuer
 ```
 
 Más ejemplos, de a un escalón:
 
-**Ejemplo 1 · Las capas del jar**
+**Ejemplo 1 · 127.0.0.1 en vez de localhost**
 
-Primero construye el jar con `./gradlew bootJar`. Después:
+`reparto-api/src/main/resources/application.yml` <!-- sb16-553 -->
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:9000
+```
+
+Con las dos aplicaciones reiniciadas (y `REPARTO_CLIENT_SECRET` definida):
 
 ```salida
-$ java -Djarmode=tools -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar list-layers
-dependencies
-spring-boot-loader
-snapshot-dependencies
-application
+$ TOKEN=$(curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos | grep -E "HTTP/|WWW-Authenticate"
+HTTP/1.1 401 
+WWW-Authenticate: Bearer error="invalid_token", error_description="An error occurred while attempting to decode the Jwt: The iss claim is not valid", error_uri="https://tools.ietf.org/html/rfc6750#section-3.1", resource_metadata="http://localhost:8080/.well-known/oauth-protected-resource"
 ```
 
-`snapshot-dependencies` queda vacía en este proyecto (no hay librerías `-SNAPSHOT`), pero se copia igual para que el `Dockerfile` sirva en cualquier proyecto.
-
-**Ejemplo 2 · El Dockerfile, la imagen y el contenedor**
-
-Crea el archivo `Dockerfile` en la raíz del proyecto:
-
-`Dockerfile`
-
-```dockerfile
-FROM eclipse-temurin:25-jre AS builder
-WORKDIR /builder
-COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-
-FROM eclipse-temurin:25-jre
-WORKDIR /application
-COPY --from=builder /builder/extracted/dependencies/ ./
-COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-COPY --from=builder /builder/extracted/application/ ./
-ENTRYPOINT ["java", "-jar", "application.jar"]
-```
+La API arrancó bien, el token es válido y aun así: `The iss claim is not valid`. La causa se ve al preguntar por el `issuer` de dos formas:
 
 ```salida
-$ docker build --progress=plain -t reparto-api:1 .
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre
-#6 [builder 2/4] WORKDIR /builder
-#7 [stage-1 2/6] WORKDIR /application
-#8 [builder 3/4] COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-#9 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#14 naming to docker.io/library/reparto-api:1 done
+$ curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://localhost:9000",
+$ curl -s 127.0.0.1:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://127.0.0.1:9000",
 ```
 
-```salida
-$ docker run -d --name reparto-api -p 8080:8080 reparto-api:1
-10c97774fb51
-$ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}'
-{"id":1,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}
-$ docker logs reparto-api
- :: Spring Boot ::                (v4.2.0)
-2026-12-09T04:27:47.905Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.074 seconds (process running for 12.119)
-2026-12-09T04:28:44.131Z  INFO 1 --- [reparto-api] [nio-8080-exec-1] co.reparto.api.pedido.PedidoService      : Pedido 1 creado
-2026-12-09T04:28:44.137Z  INFO 1 --- [reparto-api] [nio-8080-exec-1] c.reparto.api.notificacion.Notificador   : Aviso para Luis Peña: Tu pedido 1 fue creado
+Sin un `issuer` fijo, el servidor lo arma con la dirección por la que lo llamaron. El token se pidió por `localhost` y la API confía en `127.0.0.1`: no coinciden.
+
+**Ejemplo 2 · El arreglo: un issuer fijo y el mismo en los dos lados**
+
+`reparto-auth/src/main/resources/application.yml` <!-- sb16-582 -->
+
+```yaml
+server:
+  port: 9000
+
+spring:
+  application:
+    name: reparto-auth
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          app-reparto:
+            registration:
+              client-id: app-reparto
+              client-secret: "{noop}${REPARTO_CLIENT_SECRET}"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - pedidos.leer
+                - pedidos.escribir
 ```
 
-La imagen arrancó con Java 25 adentro, respondió al `curl` y el evento llegó al módulo `notificacion`, igual que con `bootRun`.
+`reparto-api/src/main/resources/application.yml` <!-- sb16-609 -->
 
-**Ejemplo 3 · Cambiar una línea reutiliza las capas**
-
-Cambia el texto del aviso (`fue creado` por `ya está en camino`), vuelve a construir el jar con `./gradlew bootJar` y después la imagen:
-
-`src/main/java/co/reparto/api/notificacion/AvisoDePedidos.java` <!-- sb17-656 -->
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoCreado;
-import org.springframework.modulith.events.ApplicationModuleListener;
-import org.springframework.stereotype.Component;
-
-@Component
-class AvisoDePedidos {
-
-    private final Notificador notificador;
-
-    AvisoDePedidos(Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    @ApplicationModuleListener
-    void alCrearPedido(PedidoCreado evento) {
-        notificador.avisar(evento.cliente(), "Tu pedido " + evento.id() + " ya está en camino");
-    }
-}
+```yaml
+spring:
+  application:
+    name: reparto-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
 ```
 
 ```salida
-$ docker build --progress=plain -t reparto-api:2 .
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre
-#6 [builder 2/4] WORKDIR /builder
-#6 CACHED
-#7 [builder 3/4] COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-#8 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#9 [stage-1 2/6] WORKDIR /application
-#9 CACHED
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#10 CACHED
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#11 CACHED
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#12 CACHED
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#14 naming to docker.io/library/reparto-api:2 done
+$ TOKEN=$(curl -s -u app-reparto:$REPARTO_CLIENT_SECRET -d grant_type=client_credentials -d scope=pedidos.leer localhost:9000/oauth2/token | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+$ curl -s -i -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos | grep -E "HTTP/|Pedido"
+HTTP/1.1 200 
+["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]
+
+$ curl -s 127.0.0.1:9000/.well-known/openid-configuration | python3 -m json.tool | head -2
+{
+    "issuer": "http://localhost:9000",
 ```
 
-Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `CACHED`: solo se volvió a copiar `application`, la de tu código. Después de probarlo, devuelve el texto a `fue creado`.
+Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0.1`, y la API usa ese mismo texto: 200. Regla: copia el `issuer-uri` del campo `issuer` del documento de descubrimiento, sin cambiarle nada.
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew bootJar` y luego `java -Djarmode=tools -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar list-layers`. Debes ver: `dependencies`, `spring-boot-loader`, `snapshot-dependencies` y `application`.
-2. Guarda el `Dockerfile` en la raíz, ejecuta `docker build --progress=plain -t reparto-api:1 .` y después `docker run -d --name reparto-api -p 8080:8080 reparto-api:1`. Crea el pedido de Luis Peña. Debes ver: `{"id":1,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}` y en `docker logs reparto-api` la línea `Aviso para Luis Peña: Tu pedido 1 fue creado`.
-3. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
-
-**Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
-
-### Tema 6: Arranque más rápido con CDS · Avanzado · 20 min
-
-#### Explicación
-
-**Qué es:** el cocinero que deja picadas las verduras la noche anterior. **CDS** (Class Data Sharing) es una función de Java: en una **corrida de entrenamiento** guarda en un archivo (`.jsa`) las clases ya cargadas y analizadas, y en los arranques siguientes las lee de ahí en vez de procesarlas otra vez.
-
-**Para qué sirve:** cuando Reparto escala y levanta contenedores nuevos en horas pico, cada segundo de arranque cuenta. Spring Boot ayuda con `-Dspring.context.exit=onRefresh`: arranca la aplicación hasta el final de la configuración y se apaga sola, justo lo que necesita la corrida de entrenamiento.
-
-**Cómo se hace:** extraes el jar (CDS necesita el jar extraído), haces la corrida de entrenamiento con `-XX:ArchiveClassesAtExit`, arrancas con `-XX:SharedArchiveFile` y comparas el tiempo; después lo llevas al `Dockerfile`.
-
-#### Ejemplos
-
-```animacion
-sb17-cds
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Entrenar y comparar en tu computador**
-
-```salida
-$ java -Djarmode=tools -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar extract --destination application
-
-$ ls application; ls application/lib | wc -l
-lib
-reparto-api-0.0.1-SNAPSHOT.jar
-49
-
-$ java -XX:ArchiveClassesAtExit=application.jsa -Dspring.context.exit=onRefresh -jar application/reparto-api-0.0.1-SNAPSHOT.jar | tail -2
-[6.253s][warning][cds] Skipping jdk/proxy2/$Proxy58: Unsupported location
-[6.253s][warning][cds] Skipping com/sun/proxy/jdk/proxy1/$Proxy69: Unsupported location
-
-$ ls -lh application.jsa
--rw-r--r-- 1 root root 35M Dec  8 23:32 application.jsa
-```
-
-Las líneas `[warning][cds] Skipping ...` son normales: algunas clases generadas en tiempo de ejecución no se pueden guardar. El archivo pesa 35 MB. Ahora arranca 5 veces de cada forma, alternando:
-
-```salida
-$ java -jar application/reparto-api-0.0.1-SNAPSHOT.jar
-$ java -XX:SharedArchiveFile=application.jsa -jar application/reparto-api-0.0.1-SNAPSHOT.jar
-SIN Started RepartoApiApplication in 4.636 seconds
-CON Started RepartoApiApplication in 4.859 seconds
-SIN Started RepartoApiApplication in 5.741 seconds
-CON Started RepartoApiApplication in 3.596 seconds
-SIN Started RepartoApiApplication in 3.001 seconds
-CON Started RepartoApiApplication in 3.468 seconds
-SIN Started RepartoApiApplication in 5.63 seconds
-CON Started RepartoApiApplication in 4.772 seconds
-SIN Started RepartoApiApplication in 4.566 seconds
-CON Started RepartoApiApplication in 2.618 seconds
-```
-
-Sin CDS: 4,6; 5,7; 3,0; 5,6; 4,6 segundos. Con CDS: 4,9; 3,6; 3,5; 4,8; 2,6. Estas medidas se tomaron en una máquina compartida y muy cargada, por eso saltan tanto; la mediana bajó de 4,6 a 3,6 segundos.
-
-**Ejemplo 2 · CDS dentro de la imagen**
-
-Agrega al `Dockerfile` la corrida de entrenamiento (línea `RUN`) y cambia el `ENTRYPOINT`:
-
-`Dockerfile` <!-- sb17-761 -->
-
-```dockerfile
-FROM eclipse-temurin:25-jre AS builder
-WORKDIR /builder
-COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-
-FROM eclipse-temurin:25-jre
-WORKDIR /application
-COPY --from=builder /builder/extracted/dependencies/ ./
-COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-COPY --from=builder /builder/extracted/application/ ./
-RUN java -XX:ArchiveClassesAtExit=application.jsa -Dspring.context.exit=onRefresh -jar application.jar
-ENTRYPOINT ["java", "-XX:SharedArchiveFile=application.jsa", "-jar", "application.jar"]
-```
-
-```salida
-$ docker build --progress=plain -t reparto-api:cds .
-#13 [stage-1 6/7] COPY --from=builder /builder/extracted/application/ ./
-#13 CACHED
-#14 [stage-1 7/7] RUN java -XX:ArchiveClassesAtExit=application.jsa -Dspring.context.exit=onRefresh -jar application.jar
-#14 DONE 5.3s
-#15 naming to docker.io/library/reparto-api:cds done
-```
-
-Arranca dos veces cada imagen, alternando, y mira la línea `Started` de `docker logs` (aquí el ciclo esperaba la línea en vez de usar `sleep`):
-
-```salida
-$ for t in 1 cds 1 cds; do docker run -d --name rcds-$t reparto-api:$t >/dev/null; sleep 15; echo "$t: $(docker logs rcds-$t 2>&1 | grep -o 'Started .*')"; docker rm -f rcds-$t >/dev/null; done
-1: Started RepartoApiApplication in 4.267 seconds (process running for 4.913)
-cds: Started RepartoApiApplication in 1.85 seconds (process running for 2.064)
-1: Started RepartoApiApplication in 2.573 seconds (process running for 2.935)
-cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
-```
-
-(`1:` es la imagen sin CDS y `cds:` la que tiene el archivo `.jsa`.) Dentro del contenedor la diferencia es clara: alrededor de 1,8 segundos con CDS contra 2,6 a 4,3 sin él.
-
-#### Comprueba que funciona
-
-1. Extrae el jar con `extract --destination application` y lista `application`. Debes ver: `lib` y `reparto-api-0.0.1-SNAPSHOT.jar`.
-2. Haz la corrida de entrenamiento con `-XX:ArchiveClassesAtExit=application.jsa` y ejecuta `ls -lh application.jsa`. Debes ver: el archivo `application.jsa` (en el ejemplo, de `35M`); las líneas `[warning][cds] Skipping` son normales.
-3. Agrega la línea `RUN` y el `ENTRYPOINT` nuevos al `Dockerfile` y construye `reparto-api:cds`. Debes ver: `RUN java -XX:ArchiveClassesAtExit=application.jsa` y `naming to docker.io/library/reparto-api:cds done`. Con el ciclo `for` del ejemplo, las líneas `cds:` deben decir `Started RepartoApiApplication in` menos segundos que las `1:`.
-
-**Si no ves eso:** no se crea `application.jsa` → ejecutaste el jar original de `build/libs` y no el extraído en `application/`. Con `-XX:SharedArchiveFile` sale una advertencia de que el archivo no coincide → volviste a construir el jar después del entrenamiento; repite la extracción y el entrenamiento.
-
-### Tema 7: El error más común: un módulo usa una clase interna de otro · Intermedio · 15 min
-
-#### Explicación
-
-**Qué es:** entrar a la oficina de otra empresa por la puerta de servicio en vez de pasar por su recepción. Una clase en un subpaquete (`pedido.internal`) es **interna** del módulo `pedido`; si `notificacion` la usa, `verify()` falla con **depends on non-exposed type**.
-
-**Para qué sirve reconocerlo:** Java no lo impide: la clase es `public` y compila. En Reparto pasa cuando alguien necesita la tarifa en las notificaciones y, para ir rápido, usa directamente la calculadora interna de `pedido`. El día que `pedido` cambie su cálculo, `notificacion` se rompe sin que nadie lo espere.
-
-**Cómo se hace:** provocas el error usando `CalculadoraDeTarifa` desde `notificacion` y lo arreglas haciendo que `pedido` calcule la tarifa y la mande dentro del evento.
-
-#### Ejemplos
-
-```animacion
-sb17-error-interna
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · notificacion usa pedido.internal**
-
-`src/main/java/co/reparto/api/pedido/internal/CalculadoraDeTarifa.java`
-
-```java
-package co.reparto.api.pedido.internal;
-
-/** Detalle interno del módulo pedido: cómo se calcula la tarifa. */
-public class CalculadoraDeTarifa {
-
-    public int calcular(int pesoKg) {
-        return 5_000 + 2_000 * pesoKg;
-    }
-}
-```
-
-`src/main/java/co/reparto/api/notificacion/AvisoDePedidos.java` <!-- sb17-834 -->
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoCreado;
-import co.reparto.api.pedido.internal.CalculadoraDeTarifa;
-import org.springframework.modulith.events.ApplicationModuleListener;
-import org.springframework.stereotype.Component;
-
-@Component
-class AvisoDePedidos {
-
-    private final Notificador notificador;
-    private final CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
-
-    AvisoDePedidos(Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    @ApplicationModuleListener
-    void alCrearPedido(PedidoCreado evento) {
-        int tarifa = calculadora.calcular(2);
-        notificador.avisar(evento.cliente(), "Tu pedido " + evento.id() + " fue creado. Tarifa: $" + tarifa);
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.ModulosTest.verificarModulos
-ModulosTest > verificarModulos() FAILED
-    org.springframework.modulith.core.Violations: - Module 'notificacion' depends on non-exposed type co.reparto.api.pedido.internal.CalculadoraDeTarifa within module 'pedido'!
-    Method <co.reparto.api.notificacion.AvisoDePedidos.alCrearPedido(co.reparto.api.pedido.PedidoCreado)> calls method <co.reparto.api.pedido.internal.CalculadoraDeTarifa.calcular(int)> in (AvisoDePedidos.java:20)
-    - Module 'notificacion' depends on non-exposed type co.reparto.api.pedido.internal.CalculadoraDeTarifa within module 'pedido'!
-    Constructor <co.reparto.api.notificacion.AvisoDePedidos.<init>(co.reparto.api.notificacion.Notificador)> calls constructor <co.reparto.api.pedido.internal.CalculadoraDeTarifa.<init>()> in (AvisoDePedidos.java:12)
-    - Module 'notificacion' depends on non-exposed type co.reparto.api.pedido.internal.CalculadoraDeTarifa within module 'pedido'!
-    Field <co.reparto.api.notificacion.AvisoDePedidos.calculadora> has type <co.reparto.api.pedido.internal.CalculadoraDeTarifa> in (AvisoDePedidos.java:0)
-> Task :test FAILED
-BUILD FAILED in 17s
-```
-
-Compila sin problema, pero la prueba falla: el módulo `notificacion` depende del tipo no expuesto `CalculadoraDeTarifa` del módulo `pedido`, en el campo, el constructor y el método.
-
-**Ejemplo 2 · El arreglo: la tarifa viaja en el evento**
-
-`pedido` usa su propia calculadora y pone el resultado en `PedidoCreado`. El pedido ahora trae su peso:
-
-`src/main/java/co/reparto/api/pedido/Pedido.java` <!-- sb17-881 -->
-
-```java
-package co.reparto.api.pedido;
-
-public record Pedido(Long id, String cliente, String direccion, int pesoKg) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoCreado.java` <!-- sb17-890 -->
-
-```java
-package co.reparto.api.pedido;
-
-/** Evento: un pedido acaba de crearse. Lleva lo que otros módulos necesitan saber. */
-public record PedidoCreado(Long id, String cliente, int tarifa) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb17-900 -->
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.pedido.internal.CalculadoraDeTarifa;
-import java.util.concurrent.atomic.AtomicLong;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-public class PedidoService {
-
-    private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
-
-    private final AtomicLong secuencia = new AtomicLong();
-    private final CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
-    private final ApplicationEventPublisher eventos;
-
-    PedidoService(ApplicationEventPublisher eventos) {
-        this.eventos = eventos;
-    }
-
-    @Transactional
-    public Pedido crear(String cliente, String direccion, int pesoKg) {
-        Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion, pesoKg);
-        log.info("Pedido {} creado", pedido.id());
-        eventos.publishEvent(new PedidoCreado(pedido.id(), cliente, calculadora.calcular(pesoKg)));
-        return pedido;
-    }
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb17-936 -->
-
-```java
-package co.reparto.api.pedido;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-
-@RestController
-class PedidoController {
-
-    private final PedidoService servicio;
-
-    PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
-    }
-
-    @PostMapping("/pedidos")
-    @ResponseStatus(HttpStatus.CREATED)
-    Pedido crear(@RequestBody Pedido datos) {
-        return servicio.crear(datos.cliente(), datos.direccion(), datos.pesoKg());
-    }
-}
-```
-
-`src/main/java/co/reparto/api/notificacion/AvisoDePedidos.java` <!-- sb17-964 -->
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoCreado;
-import org.springframework.modulith.events.ApplicationModuleListener;
-import org.springframework.stereotype.Component;
-
-@Component
-class AvisoDePedidos {
-
-    private final Notificador notificador;
-
-    AvisoDePedidos(Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    @ApplicationModuleListener
-    void alCrearPedido(PedidoCreado evento) {
-        notificador.avisar(evento.cliente(),
-                "Tu pedido " + evento.id() + " fue creado. Tarifa: $" + evento.tarifa());
-    }
-}
-```
-
-En `PedidoModuloTest`, la llamada pasa a ser `servicio.crear("Ana Gómez", "Calle 80 # 15-20", 2)`.
-
-```salida
-$ ./gradlew test
-ModulosTest > verificarModulos() PASSED
-ModulosTest > mostrarModulos() PASSED
-RepartoApiApplicationTests > contextLoads() PASSED
-PedidoModuloTest > crearPublicaPedidoCreado(Scenario) PASSED
-BUILD SUCCESSFUL in 10s
-```
-
-```salida
-$ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","pesoKg":3}'
-{"id":1,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","pesoKg":3}
-```
-
-```salida
-$ ./gradlew bootRun
-2026-12-08T23:37:40.804-05:00  INFO 7406 --- [reparto-api] [nio-8080-exec-1] co.reparto.api.pedido.PedidoService      : Pedido 1 creado
-2026-12-08T23:37:40.809-05:00  INFO 7406 --- [reparto-api] [nio-8080-exec-1] c.reparto.api.notificacion.Notificador   : Aviso para Marta Ríos: Tu pedido 1 fue creado. Tarifa: $11000
-```
-
-Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con eventos o con las clases del paquete principal del módulo; lo de los subpaquetes es privado.
-
-#### Comprueba que funciona
-
-1. Guarda `CalculadoraDeTarifa` en `pedido/internal`, úsala desde `AvisoDePedidos` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest.verificarModulos`. Debes ver: `verificarModulos() FAILED` y `Module 'notificacion' depends on non-exposed type co.reparto.api.pedido.internal.CalculadoraDeTarifa within module 'pedido'!`.
-2. Aplica el arreglo: la tarifa viaja en `PedidoCreado`, `AvisoDePedidos` ya no usa la calculadora y `PedidoModuloTest` llama `crear` con el peso. Ejecuta `./gradlew test`. Debes ver: `verificarModulos() PASSED`, `crearPublicaPedidoCreado(Scenario) PASSED` y `BUILD SUCCESSFUL`.
-3. Arranca y crea el pedido de Marta Ríos con `"pesoKg":3`. Debes ver: `Aviso para Marta Ríos: Tu pedido 1 fue creado. Tarifa: $11000`.
-
-**Si no ves eso:** sigue el error de `non-exposed type` → quedó un `import co.reparto.api.pedido.internal…` en `AvisoDePedidos`; bórralo. No compila `PedidoModuloTest` → la llamada a `crear` aún tiene dos argumentos; agrega el peso (`2`).
+1. Pon `issuer-uri: http://127.0.0.1:9000` en la API, reinicia las dos aplicaciones, pide un token por `localhost` y llama a `/pedidos`. Debes ver: `HTTP/1.1 401` y `The iss claim is not valid`.
+2. Pide el documento de descubrimiento por `localhost` y por `127.0.0.1`. Debes ver: `"issuer": "http://localhost:9000"` y `"issuer": "http://127.0.0.1:9000"`.
+3. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
+
+**Si no ves eso:** sigue `The iss claim is not valid` → reiniciaste solo una aplicación o el token es viejo; reinicia las dos y pide un token nuevo. Sale con `/` al final en un lado y sin ella en el otro → copia el `issuer` exacto del documento de descubrimiento.

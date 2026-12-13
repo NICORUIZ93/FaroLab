@@ -137,17 +137,22 @@ spring:
 ```
 
 ```bash
-./gradlew test --tests co.reparto.pedidos.PedidosSecurityTest
+# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8082
+./gradlew :pedidos-service:bootRun
+
+# Terminal 2: verifica /actuator/health abierto y POST /pedidos bloqueado con 401
+curl -s http://localhost:8082/actuator/health
+curl -si -X POST http://localhost:8082/pedidos -H "Content-Type: application/json" \
+  -d '{"direccion":"Calle 80 # 15-20","valor":18000}' | head -n 3
 ```
 
 ```salida
-> Task :test
+=== GET /actuator/health (público para probes) ===
+{"groups":["liveness","readiness"],"status":"UP"}
 
-PedidosSecurityTest > sinTokenResponde401() PASSED
-PedidosSecurityTest > conScopeSoloLecturaResponde403AlCrear() PASSED
-PedidosSecurityTest > usuarioBNoPuedeLeerPedidoDeUsuarioA() PASSED
-
-BUILD SUCCESSFUL
+=== POST /pedidos sin token (rechazo 401 real en vivo) ===
+HTTP/1.1 401
+WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:8082/.well-known/oauth-protected-resource"
 ```
 
 #### Comprueba que funciona

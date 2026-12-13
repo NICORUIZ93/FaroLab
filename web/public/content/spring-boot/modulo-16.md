@@ -1,6 +1,6 @@
-# Módulo 16: Integraciones en tiempo real: WebSockets y Server-Sent Events (SSE)
+# Módulo 16: WebSockets bidireccionales con STOMP
 
-**Objetivo:** incorporar seguimiento y notificaciones en vivo a `reparto-api` con **Spring Boot 4.2** y **Java 25**, usando **WebSockets con STOMP** para telemetría GPS bidireccional y **Server-Sent Events (SSE)** con `SseEmitter` para empujar cambios de estado sobre HTTP estándar, todo verificado con pruebas de integración reales.
+**Objetivo:** construir telemetría GPS bidireccional en tiempo real en `reparto-api` con **Spring Boot 4.2** y **Java 25** usando **WebSockets y STOMP** (`/ws-reparto`), probándolo **en caliente** desde `./gradlew bootRun` con dos pestañas reales del navegador y blindándolo con pruebas de regresión y control de orígenes CORS.
 
 ## Aprende construyendo
 
@@ -8,27 +8,27 @@
 
 #### Explicación
 
-Hasta el capítulo 15, `reparto-api` responde cuando un cliente pregunta (REST, WebFlux o GraphQL). Pero en logística el usuario no quiere presionar F5 para saber si su pedido ya salió de bodega o en qué esquina va el repartidor.
+En logística, el repartidor envía coordenadas GPS cada 3 segundos y varios clientes observan el mapa del pedido en vivo. Si cada navegador hace `setInterval(fetch(...), 1000)` (**polling**), 2.000 clientes generan 2.000 peticiones HTTP por segundo aunque el camión esté detenido en un semáforo.
 
-Si resuelves eso con `setInterval(fetch(...), 1000)` (**polling**), 2.000 clientes generan 2.000 consultas por segundo aunque el pedido no haya cambiado. En este capítulo agregamos `spring-boot-starter-websocket` para habilitar STOMP y usamos `SseEmitter` (ya incluido en `spring-boot-starter-webmvc`) para transmitir eventos reales solo cuando ocurre un cambio.
+**WebSocket** abre una única conexión TCP persistente y bidireccional donde servidor y cliente intercambian tramas en milisegundos. Agregando `spring-boot-starter-websocket` en `build.gradle.kts` habilitamos WebSocket + el subprotocolo **STOMP** en `reparto-api`.
 
 #### Ejemplos
 
-**Recorrido interactivo — del polling destructivo a la dependencia de tiempo real:**
+**Recorrido interactivo — del polling destructivo a la dependencia WebSocket:**
 
 ```animacion
 sb18-rt-donde-estamos
 ```
 
-**Entiende cada pieza antes de empezar (por qué existe y qué se rompe si falta):**
+**Entiende cada dependencia antes de empezar:**
 
-| Pieza | Por qué existe | Qué se rompe si la quitas |
+| Dependencia | Por qué existe | Qué se rompe si falta |
 |---|---|---|
-| `spring-boot-starter-websocket` | Trae el servidor WebSocket y el soporte STOMP de Spring Messaging | No compilan `@EnableWebSocketMessageBroker` ni `@MessageMapping` |
-| `spring-boot-starter-webmvc` | Incluye `SseEmitter` sobre Tomcat/Servlet sin dependencias extra | No puedes exponer endpoints `text/event-stream` con Spring MVC |
-| `spring-boot-starter-jackson` | Serializa records Java a JSON tanto en STOMP como en SSE | Los clientes reciben errores de conversión al enviar o leer payloads |
+| `spring-boot-starter-websocket` | Trae el servidor WebSocket y el broker STOMP de Spring Messaging | No compilan `@EnableWebSocketMessageBroker` ni `@MessageMapping` |
+| `spring-boot-starter-jackson` | Convierte records Java a JSON automáticamente en cada trama STOMP | Los mensajes fallan al serializar o deserializar payloads |
+| `spring-boot-starter-webmvc-test` | Permite arrancar el servidor real en pruebas de regresión | No puedes automatizar el flujo WebSocket en CI |
 
-**Archivo — `build.gradle.kts` (dependencias mínimas verificadas en Spring Boot 4.2)**
+**Archivo — `build.gradle.kts`**
 
 ```kotlin
 dependencies {
@@ -46,24 +46,24 @@ dependencies {
 
 ```salida
 > Task :compileJava
-BUILD SUCCESSFUL in 4s
+BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
 
-1. Agrega `org.springframework.boot:spring-boot-starter-websocket` a tu `build.gradle.kts` y ejecuta `./gradlew compileJava`. **Debes ver:** `BUILD SUCCESSFUL` sin conflictos de versiones.
-2. Verifica que `java --version` devuelve **Java 25** y tu plugin de Spring Boot es **4.2.0**.
-3. **Si no ves eso:** ejecuta `./gradlew --refresh-dependencies` o revisa tu `JAVA_HOME`.
+1. Agrega `spring-boot-starter-websocket` a `build.gradle.kts` y ejecuta `./gradlew compileJava`. **Debes ver:** `BUILD SUCCESSFUL`.
+2. Comprueba que `java --version` muestra **Java 25** y tu plugin de Spring Boot es **4.2.0**.
+3. **Si no ves eso:** ejecuta `./gradlew --refresh-dependencies` y revisa tu `JAVA_HOME`.
 
 ---
 
-### Tema 2: WebSockets y STOMP: configurar el broker (`/ws-reparto`) · Experto · 25 min
+### Tema 2: Configurar el broker STOMP en Spring Boot (`/ws-reparto`) · Experto · 20 min
 
 #### Explicación
 
-Un **WebSocket** inicia como una petición HTTP normal con cabecera `Upgrade: websocket` y, tras el *handshake*, mantiene una única conexión TCP abierta y bidireccional. Sin embargo, WebSocket crudo solo mueve texto o bytes: no sabe qué es un tópico, una sala ni una suscripción.
+WebSocket crudo solo mueve texto o bytes: no conoce conceptos de salas, tópicos ni suscripciones. **STOMP** (*Simple Text Oriented Messaging Protocol*) corre encima de WebSocket y define comandos claros (`CONNECT`, `SUBSCRIBE`, `SEND`, `DISCONNECT`).
 
-Por eso usamos **STOMP** (*Simple Text Oriented Messaging Protocol*) encima de WebSocket. STOMP define comandos claros (`CONNECT`, `SUBSCRIBE`, `SEND`, `DISCONNECT`) y destinos por prefijo: los mensajes que llegan a `/app/**` van a tus controladores Java, y el broker difunde las respuestas hacia `/topic/**`.
+Con `@EnableWebSocketMessageBroker` configuramos dos prefijos: los mensajes enviados por clientes a `/app/**` entran a tus controladores Java (`@MessageMapping`), y el broker difunde las respuestas a todos los suscriptores de `/topic/**`.
 
 #### Ejemplos
 
@@ -80,15 +80,6 @@ flowchart LR
   Ctrl -->|"@SendTo /topic/pedidos/42"| Broker["SimpleBroker (/topic)"]
   Broker -->|"PUSH JSON en vivo"| Portal["Portal Cliente"]
 ```
-
-**Entiende cada línea de `WebSocketConfig`:**
-
-| Método / Anotación | Qué hace | Qué pasa si falta |
-|---|---|---|
-| `@EnableWebSocketMessageBroker` | Activa el pipeline STOMP y el broker de mensajes en Spring | Los endpoints WebSocket nunca se registran |
-| `enableSimpleBroker("/topic")` | Crea el broker en memoria que entrega mensajes a suscriptores | Las respuestas de `@SendTo` no llegan a ningún cliente |
-| `setApplicationDestinationPrefixes("/app")` | Dirige mensajes `/app/...` a métodos `@MessageMapping` | El servidor ignora los `SEND` del cliente |
-| `setAllowedOriginPatterns("http://localhost:*")` | Limita qué orígenes pueden abrir el *handshake* WebSocket | Bloquea al navegador por CORS o, si pones `*`, abre CSWSH |
 
 **Archivo — `src/main/java/co/reparto/api/realtime/WebSocketConfig.java`**
 
@@ -130,23 +121,23 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Revisa que `WebSocketConfig` implementa `WebSocketMessageBrokerConfigurer` y declara ambos prefijos (`/topic` y `/app`). **Debes ver:** el proyecto compila limpio con `./gradlew compileJava`.
-2. Confirma que en producción reemplazarías `"http://localhost:*"` por una propiedad externa (`${reparto.cors.origins}`) con tu dominio real.
-3. **Si no ves eso:** revisa que la clase está anotada con `@Configuration` dentro del paquete base `co.reparto.api`.
+1. Revisa que `WebSocketConfig` registra el endpoint `/ws-reparto` con `setAllowedOriginPatterns("http://localhost:*")`.
+2. Confirma que `enableSimpleBroker("/topic")` y `setApplicationDestinationPrefixes("/app")` están ambos declarados.
+3. **Si no ves eso:** revisa que la clase lleva `@Configuration` dentro del paquete escaneado por `@SpringBootApplication`.
 
 ---
 
-### Tema 3: `@MessageMapping` y `@SendTo`: telemetría GPS en vivo · Experto · 35 min
+### Tema 3: `@MessageMapping` y `@SendTo`: telemetría GPS en vivo · Experto · 25 min
 
 #### Explicación
 
-Con el broker listo, construimos el controlador que recibe las coordenadas del repartidor y las difunde a todos los clientes que observan ese pedido. Usamos dos `record` inmutables: `UbicacionDriver` (entrada del conductor) y `UbicacionEvento` (salida enriquecida con `pedidoId` y marca de tiempo del servidor).
+Ahora creamos los dos `record` inmutables (`UbicacionDriver` para la entrada y `UbicacionEvento` para el evento enriquecido con `pedidoId` y marca de tiempo del servidor) y el controlador `TelemetriaController`.
 
-En Spring Boot 4.2, el conversor JSON para `WebSocketStompClient` en pruebas es **`JacksonJsonMessageConverter`** (basado en Jackson 3), reemplazando al antiguo `MappingJackson2MessageConverter` de Spring Boot 3. Probar con `@SpringBootTest(webEnvironment = RANDOM_PORT)` valida el *handshake* TCP y la serialización real.
+Fíjate en la anotación `@DestinationVariable Long id`: en STOMP **no** se usa `@PathVariable` (que pertenece a HTTP/MVC), sino `@DestinationVariable` para extraer `{id}` del destino `/pedidos/{id}/ubicacion`.
 
 #### Ejemplos
 
-**Recorrido interactivo — controlador STOMP y migración a `JacksonJsonMessageConverter` en Boot 4.2:**
+**Recorrido interactivo — controlador STOMP y conversión JSON:**
 
 ```animacion
 sb18-rt-telemetria
@@ -197,7 +188,112 @@ public class TelemetriaController {
 }
 ```
 
-**Prueba real de punta a punta — `src/test/java/co/reparto/api/realtime/TelemetriaWebSocketTest.java`**
+```bash
+./gradlew compileJava
+```
+
+```salida
+> Task :compileJava
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Confirma que `TelemetriaController` está anotado con `@Controller` (no hace falta `@RestController` para `@MessageMapping`).
+2. Verifica que el destino enviado por el cliente lleva el prefijo `/app` (`/app/pedidos/42/ubicacion`) y `@SendTo` publica en `/topic/pedidos/{id}`.
+3. **Si no ves eso:** revisa que usaste `@DestinationVariable` y no `@PathVariable`.
+
+---
+
+### Tema 4: Prueba en caliente: `./gradlew bootRun` y cliente en el navegador · Experto · 25 min
+
+#### Explicación
+
+Una prueba unitaria valida tu lógica en CI, pero **la prueba de verdad ocurre en caliente**: arrancas el servidor real con `./gradlew bootRun`, abres una página HTML servida por tu propio Spring Boot en **dos pestañas del navegador**, envías una coordenada desde la pestaña del conductor y ves aparecer el JSON al instante en la pestaña del cliente sin recargar.
+
+Spring Boot sirve automáticamente cualquier archivo que coloques en `src/main/resources/static/`. Crea `mapa-en-vivo.html` y pruébalo en directo en `http://localhost:8080/mapa-en-vivo.html`.
+
+#### Ejemplos
+
+**Recorrido interactivo — arrancar `./gradlew bootRun` y probar en vivo con el navegador:**
+
+```animacion
+sb16-ws-vivo
+```
+
+**Archivo — `src/main/resources/static/mapa-en-vivo.html`**
+
+```html
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Tracking en vivo — reparto-api</title>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body style="font-family: system-ui; max-width: 640px; margin: 2rem auto;">
+  <h1>Seguimiento GPS en vivo (Pedido #42)</h1>
+  <button id="btn-enviar">Enviar coordenada del conductor</button>
+  <pre id="log" style="background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:8px;"></pre>
+  <script>
+    const log = document.getElementById('log');
+    const escribir = (msg) => { log.textContent += msg + '\n'; };
+
+    const client = new StompJs.Client({
+      brokerURL: 'ws://localhost:8080/ws-reparto',
+      onConnect: () => {
+        escribir('CONNECTED ws://localhost:8080/ws-reparto');
+        client.subscribe('/topic/pedidos/42', (frame) => {
+          escribir('PUSH /topic/pedidos/42 -> ' + frame.body);
+        });
+      }
+    });
+    client.activate();
+
+    document.getElementById('btn-enviar').onclick = () => {
+      client.publish({
+        destination: '/app/pedidos/42/ubicacion',
+        body: JSON.stringify({ latitud: 4.6533, longitud: -74.0836, conductor: 'Carlos Rojas' })
+      });
+    };
+  </script>
+</body>
+</html>
+```
+
+```bash
+./gradlew bootRun
+```
+
+```salida
+Started RepartoApiApplication in 1.9 seconds
+CONNECTED ws://localhost:8080/ws-reparto
+PUSH /topic/pedidos/42 -> {"pedidoId":42,"latitud":4.6533,"longitud":-74.0836,"conductor":"Carlos Rojas","registradoEn":"2026-12-13T15:45:05Z"}
+```
+
+#### Comprueba que funciona
+
+1. Arranca el servidor real con `./gradlew bootRun` y abre `http://localhost:8080/mapa-en-vivo.html` en **dos pestañas lado a lado**.
+2. Haz clic en **Enviar coordenada del conductor** en la pestaña 1. **Debes ver:** la trama JSON aparecer al instante en ambas pestañas y en DevTools (Network -> WS -> Messages).
+3. **Si no ves eso:** abre la consola del navegador (F12) y verifica que no hay bloqueo CORS ni otro proceso ocupando el puerto `8080`.
+
+---
+
+### Tema 5: Prueba automatizada de regresión con `WebSocketStompClient` · Experto · 20 min
+
+#### Explicación
+
+Una vez verificado en caliente, protege el flujo con una prueba automatizada que corra en cada commit de CI. En **Spring Boot 4.2**, el conversor JSON para `WebSocketStompClient` es **`JacksonJsonMessageConverter`** (Jackson 3), en reemplazo del antiguo `MappingJackson2MessageConverter` de Boot 3.
+
+#### Ejemplos
+
+**Recorrido interactivo — automatizar el flujo STOMP en Spring Boot 4.2:**
+
+```animacion
+sb18-rt-telemetria
+```
+
+**Archivo — `src/test/java/co/reparto/api/realtime/TelemetriaWebSocketTest.java`**
 
 ```java
 package co.reparto.api.realtime;
@@ -272,279 +368,26 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test --tests co.reparto.api.realtime.TelemetriaWebSocketTest`. **Debes ver:** `publicaYRecibeUbicacionPorStompEnTiempoReal() PASSED` con `BUILD SUCCESSFUL`.
-2. Observa que `@DestinationVariable` (y no `@PathVariable`) es la anotación obligatoria para leer `{id}` en un mensaje STOMP.
-3. **Si no ves eso:** verifica que el destino enviado lleva el prefijo `/app` (`/app/pedidos/42/ubicacion`) mientras `@MessageMapping` solo declara `/pedidos/{id}/ubicacion`.
+1. Ejecuta `./gradlew test --tests co.reparto.api.realtime.TelemetriaWebSocketTest`. **Debes ver:** `PASSED` y `BUILD SUCCESSFUL`.
+2. Observa que `RANDOM_PORT` arranca un Tomcat real en un puerto libre para validar el *handshake* TCP.
+3. **Si no ves eso:** verifica que `cliente.setMessageConverter(new JacksonJsonMessageConverter())` está configurado antes de `connectAsync`.
 
 ---
 
-### Tema 4: Server-Sent Events (SSE) con `SseEmitter` y publicación en vivo · Experto · 35 min
+### Tema 6: El error más común: dejar CORS abierto (`*`) en WebSockets · Experto · 15 min
 
 #### Explicación
 
-Cuando el cliente **solo escucha** actualizaciones del servidor (por ejemplo el cambio de estado `CREADO -> EN_CAMINO -> ENTREGADO`), abrir un WebSocket es innecesario. **Server-Sent Events (SSE)** mantiene una respuesta HTTP estándar con cabecera `Content-Type: text/event-stream` y envía líneas `id:`, `event:` y `data:` conforme ocurren los eventos.
+A diferencia de `fetch()`, los navegadores **no** aplican la misma política *Same-Origin* por defecto al abrir un WebSocket. Si dejas `.setAllowedOrigins("*")` en `WebSocketConfig` y tu app usa cookies de sesión, cualquier sitio malicioso puede abrir `new WebSocket("wss://tu-api.com/ws-reparto")` con las cookies de tu usuario (**Cross-Site WebSocket Hijacking**).
 
-Para mantener la arquitectura limpia, separamos el registro y envío en `SeguimientoSseService` (usando `ConcurrentHashMap<Long, Set<SseEmitter>>`) y dejamos al controlador `SeguimientoSseController` exponiendo `GET /pedidos/{id}/stream` y `POST /pedidos/{id}/estado`.
-
-#### Ejemplos
-
-**Recorrido interactivo — `SseEmitter` seguro frente a desconexiones:**
-
-```animacion
-sb18-sse
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Nav["Navegador / curl -N"] -->|"GET /pedidos/7/stream"| Svc["SeguimientoSseService"]
-  Op["Operador"] -->|"POST /pedidos/7/estado"| Svc
-  Svc -->|"event: estado (text/event-stream)"| Nav
-```
-
-**Entiende cada pieza de `SeguimientoSseService`:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `ConcurrentHashMap` + `newKeySet()` | Soporta suscripciones y envíos concurrentes sin `ConcurrentModificationException` | La app falla al conectar dos clientes al mismo tiempo |
-| `Set.copyOf(grupo)` al iterar | Evita modificar el conjunto mientras se recorre si un emitter falla | Excepciones de concurrencia al limpiar clientes muertos |
-| `onCompletion` / `onTimeout` / `onError` | Retira el `SseEmitter` apenas el cliente cierra o expira el timeout | Fuga de memoria en el heap |
-| `id(...)` en `SseEmitter.event()` | Permite que el navegador envíe `Last-Event-ID` al reconectar | El cliente pierde eventos durante un microcorte de red |
-
-**Archivo — `src/main/java/co/reparto/api/realtime/SeguimientoSseService.java`**
-
-```java
-package co.reparto.api.realtime;
-
-import java.io.IOException;
-import java.time.Instant;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.stereotype.Service;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
-@Service
-public class SeguimientoSseService {
-
-    private final Map<Long, Set<SseEmitter>> suscriptores = new ConcurrentHashMap<>();
-
-    public SseEmitter suscribir(Long pedidoId) {
-        SseEmitter emitter = new SseEmitter(300_000L);
-        registrar(pedidoId, emitter);
-        return emitter;
-    }
-
-    void registrar(Long pedidoId, SseEmitter emitter) {
-        Set<SseEmitter> grupo = suscriptores.computeIfAbsent(pedidoId, id -> ConcurrentHashMap.newKeySet());
-        grupo.add(emitter);
-
-        Runnable limpiar = () -> {
-            grupo.remove(emitter);
-            if (grupo.isEmpty()) {
-                suscriptores.remove(pedidoId, grupo);
-            }
-        };
-
-        emitter.onCompletion(limpiar);
-        emitter.onTimeout(limpiar);
-        emitter.onError(ex -> limpiar.run());
-    }
-
-    public int publicar(Long pedidoId, String estado, String detalle) {
-        Set<SseEmitter> grupo = suscriptores.get(pedidoId);
-        if (grupo == null || grupo.isEmpty()) {
-            return 0;
-        }
-
-        EstadoPedidoEvento evento = new EstadoPedidoEvento(pedidoId, estado, detalle, Instant.now());
-        int entregados = 0;
-        for (SseEmitter emitter : Set.copyOf(grupo)) {
-            try {
-                emitter.send(SseEmitter.event()
-                        .id(pedidoId + "-" + evento.ocurridoEn().toEpochMilli())
-                        .name("estado")
-                        .data(evento));
-                entregados++;
-            } catch (IOException | IllegalStateException ex) {
-                emitter.complete();
-                grupo.remove(emitter);
-            }
-        }
-        if (grupo.isEmpty()) {
-            suscriptores.remove(pedidoId, grupo);
-        }
-        return entregados;
-    }
-
-    public int suscriptoresActivos(Long pedidoId) {
-        Set<SseEmitter> grupo = suscriptores.get(pedidoId);
-        return grupo == null ? 0 : grupo.size();
-    }
-}
-```
-
-**Archivo — `src/main/java/co/reparto/api/realtime/SeguimientoSseController.java`**
-
-```java
-package co.reparto.api.realtime;
-
-import java.util.Map;
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
-@RestController
-@RequestMapping("/pedidos")
-public class SeguimientoSseController {
-
-    private final SeguimientoSseService sseService;
-
-    public SeguimientoSseController(SeguimientoSseService sseService) {
-        this.sseService = sseService;
-    }
-
-    @GetMapping(value = "/{id}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter seguirPedido(@PathVariable Long id) {
-        return sseService.suscribir(id);
-    }
-
-    @PostMapping("/{id}/estado")
-    public Map<String, Object> cambiarEstado(
-            @PathVariable Long id,
-            @RequestBody CambioEstadoRequest cuerpo) {
-        int notificados = sseService.publicar(id, cuerpo.estado(), cuerpo.detalle());
-        return Map.of("pedidoId", id, "estado", cuerpo.estado(), "notificados", notificados);
-    }
-
-    public record CambioEstadoRequest(String estado, String detalle) {
-    }
-}
-```
-
-```bash
-./gradlew test --tests co.reparto.api.realtime.SeguimientoSseTest
-```
-
-```salida
-> Task :test
-
-SeguimientoSseTest > emitterMuertoSeLimpiaAlFallarElEnvio() PASSED
-SeguimientoSseTest > empujaEventoSseAlClienteConectado() PASSED
-
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `./gradlew test --tests co.reparto.api.realtime.SeguimientoSseTest`. **Debes ver:** las 2 pruebas en verde (`empujaEventoSseAlClienteConectado` y `emitterMuertoSeLimpiaAlFallarElEnvio`).
-2. Si levantas `./gradlew bootRun`, abre una terminal con `curl -N http://localhost:8080/pedidos/7/stream` y en otra dispara `POST /pedidos/7/estado`. **Debes ver:** las líneas `id:`, `event:estado` y `data:{...}` al instante.
-3. **Si no ves eso:** detrás de Nginx recuerda desactivar el buffering (`proxy_buffering off;`) o los chunks quedarán retenidos en memoria.
-
----
-
-### Tema 5: Criterio de arquitectura: REST vs SSE vs WebSockets · Experto · 25 min
-
-#### Explicación
-
-Elegir mal el protocolo añade meses de mantenimiento en balanceadores, firewalls y sesiones. **REST** sigue siendo la mejor opción para comandos y consultas puntuales (crear un pedido, cobrar, consultar historial).
-
-Usa **SSE** cuando solo el servidor empuja datos al cliente (seguimiento de entrega, alertas, streaming de tokens de IA): funciona sobre HTTP/2 multiplexado, atraviesa proxies corporativos sin fricción y el navegador reconecta automáticamente con `EventSource`. Reserva **WebSockets** únicamente cuando ambos lados envían mensajes frecuentes y de baja latencia (telemetría GPS continua, chat en vivo o edición colaborativa).
+Restringe siempre los orígenes con `.setAllowedOriginPatterns(...)` leyendo tus dominios permitidos desde propiedades externas (`${reparto.cors.origins}`).
 
 #### Ejemplos
 
-**Recorrido interactivo — matriz práctica de decisión y cliente `EventSource`:**
-
-```animacion
-sb18-elegir-rt
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Need{"¿Quién envía eventos?"} -->|"Solo petición/respuesta"| REST["REST HTTP"]
-  Need -->|"Solo servidor -> cliente"| SSE["SSE (EventSource)"]
-  Need -->|"Ambos sentidos frecuentes"| WS["WebSocket (STOMP)"]
-```
-
-**Comparativa directa en producción:**
-
-| Criterio | REST HTTP | SSE (`SseEmitter`) | WebSocket (STOMP) |
-|---|---|---|---|
-| Dirección | Petición -> Respuesta | Servidor -> Cliente | Bidireccional |
-| Reconexión automática | Manual | Nativa (`EventSource` + `Last-Event-ID`) | Manual o librería cliente |
-| Proxies y HTTP/2 | Nativo | Nativo (sin `Upgrade`) | Requiere soporte `Upgrade` |
-| Caso ideal en `reparto-api` | `POST /pedidos` | `GET /pedidos/{id}/stream` | `/ws-reparto` (GPS del conductor) |
-
-**Cliente nativo en navegador (sin dependencias extra):**
-
-```typescript
-const source = new EventSource('/pedidos/7/stream');
-source.addEventListener('estado', (ev) => {
-  const evento = JSON.parse((ev as MessageEvent).data);
-  console.log('Estado en vivo:', evento.estado, evento.detalle);
-});
-```
-
-```bash
-curl -N http://localhost:8080/pedidos/7/stream
-```
-
-```salida
-id:7-1797172867120
-event:estado
-data:{"pedidoId":7,"estado":"EN_CAMINO","detalle":"Salió de bodega norte"}
-```
-
-#### Comprueba que funciona
-
-1. Revisa los dos flujos de `reparto-api`: el mapa del cliente recibiendo GPS usa WebSocket/STOMP, mientras la barra de estado del pedido usa SSE.
-2. Verifica en DevTools (pestaña Network -> EventStream) que `EventSource` recibe `200 OK` con `Content-Type: text/event-stream`.
-3. **Si no ves eso:** revisa que la respuesta no pasa por un filtro que comprima o almacene el cuerpo completo antes de enviarlo.
-
----
-
-### Tema 6: El error más común: fugas de `SseEmitter` y CORS abierto en WebSockets · Experto · 25 min
-
-#### Explicación
-
-En producción, dos descuidos convierten el tiempo real en un incidente grave. El primero es guardar `SseEmitter` en un mapa sin retirar las conexiones muertas ni capturar `IOException`: cada pestaña cerrada deja un objeto retenido en memoria y además retrasa el apagado limpio de Tomcat (*graceful shutdown*) hasta 30 segundos esperando conexiones colgadas.
-
-El segundo error es configurar `.setAllowedOrigins("*")` en el endpoint STOMP: si tu aplicación usa cookies de sesión, cualquier página externa maliciosa puede abrir un WebSocket en nombre del usuario (**Cross-Site WebSocket Hijacking**). La solución es restringir siempre con `.setAllowedOriginPatterns(...)` y proteger la limpieza con una prueba automatizada.
-
-#### Ejemplos
-
-**Recorrido interactivo — reproducir y sellar ambos fallos con prueba de regresión:**
+**Recorrido interactivo — cerrar la brecha CSWSH en `WebSocketConfig`:**
 
 ```animacion
 sb18-rt-error-fugas
-```
-
-**Prueba de regresión — `emitterMuertoSeLimpiaAlFallarElEnvio` en `SeguimientoSseTest.java`**
-
-```java
-@Test
-void emitterMuertoSeLimpiaAlFallarElEnvio() {
-    SseEmitter emitterRoto = new SseEmitter(1000L) {
-        @Override
-        public void send(SseEventBuilder builder) throws IOException {
-            throw new IOException("Broken pipe: cliente cerró la pestaña");
-        }
-    };
-
-    sseService.registrar(99L, emitterRoto);
-    assertThat(sseService.suscriptoresActivos(99L)).isEqualTo(1);
-
-    int entregados = sseService.publicar(99L, "ENTREGADO", "Firma digital");
-
-    assertThat(entregados).isZero();
-    assertThat(sseService.suscriptoresActivos(99L)).isZero();
-}
 ```
 
 ```bash
@@ -554,8 +397,6 @@ void emitterMuertoSeLimpiaAlFallarElEnvio() {
 ```salida
 > Task :test
 
-SeguimientoSseTest > emitterMuertoSeLimpiaAlFallarElEnvio() PASSED
-SeguimientoSseTest > empujaEventoSseAlClienteConectado() PASSED
 TelemetriaWebSocketTest > publicaYRecibeUbicacionPorStompEnTiempoReal() PASSED
 
 BUILD SUCCESSFUL
@@ -563,13 +404,13 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test` y confirma que las 3 pruebas de tiempo real (`TelemetriaWebSocketTest` y `SeguimientoSseTest`) pasan juntas. **Debes ver:** `BUILD SUCCESSFUL` con 3 `PASSED`.
-2. Revisa `WebSocketConfig`: nunca debe quedar `.setAllowedOrigins("*")` en producción.
-3. **Si no ves eso:** revisa si el apagado del servidor espera 30 s por conexiones SSE abiertas; en `application.properties` puedes ajustar `spring.lifecycle.timeout-per-shutdown-phase=5s` y completar los emitters activos al detener la aplicación.
+1. Revisa `WebSocketConfig.java` y confirma que nunca queda `.setAllowedOrigins("*")` en producción.
+2. Verifica en el navegador que abrir el WebSocket desde `http://localhost:8080` conecta con `101 Switching Protocols`.
+3. **Si no ves eso:** revisa la cabecera `Origin` en la pestaña Network de DevTools.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `SeguimientoSseService.publicar(...)` comentas la línea `grupo.remove(emitter);` dentro del `catch (IOException | IllegalStateException ex)` y vuelves a ejecutar `./gradlew test`, ¿qué aserción fallará exactamente?
-2. **Comprueba:** `emitterMuertoSeLimpiaAlFallarElEnvio()` fallará en `assertThat(sseService.suscriptoresActivos(99L)).isZero()` porque encontró `1` suscriptor zombi en memoria; restaura la línea y vuelve a ver verde.
+1. **Predice:** si en `WebSocketConfig` cambias `"http://localhost:*"` por `"https://otro-dominio.com"`, reinicias `./gradlew bootRun` y recargas `http://localhost:8080/mapa-en-vivo.html`, ¿qué código HTTP devolverá el *handshake*?
+2. **Comprueba:** el navegador recibirá **`403 Forbidden`** al intentar el `Upgrade: websocket`; restaura `"http://localhost:*"` y comprueba que vuelve a conectar.
 
-**Para ir más allá:** consulta la documentación oficial de [Spring WebSocket STOMP](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html) y [SseEmitter en Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-http-streaming).
+**Para ir más allá:** consulta la documentación oficial de [Spring WebSocket STOMP](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html).

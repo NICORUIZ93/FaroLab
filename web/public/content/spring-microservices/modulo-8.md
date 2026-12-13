@@ -259,15 +259,19 @@ class ObservabilidadTest {
 ```
 
 ```bash
-./gradlew test --tests co.reparto.pedidos.ObservabilidadTest
+# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8082
+./gradlew :pedidos-service:bootRun
+
+# Terminal 2: crea 2 pedidos en vivo (zona válida + zona libre) y consulta la métrica real
+curl -s -X POST "http://localhost:8082/pedidos?zona=NORTE"
+curl -s -X POST "http://localhost:8082/pedidos?zona=ZONA-LIBRE-9999"
+curl -s http://localhost:8082/actuator/metrics/reparto.pedidos.creados
 ```
 
 ```salida
-> Task :test
-
-ObservabilidadTest > registraMetricaConCardinalidadAcotadaYExponeActuator() PASSED
-
-BUILD SUCCESSFUL in 6s
+{"zona":"NORTE","estado":"CREADO"}
+{"zona":"ZONA-LIBRE-9999","estado":"CREADO"}
+{"availableTags":[{"tag":"zona","values":["OTRA","NORTE"]},{"tag":"application","values":["pedidos-service"]}],"description":"Total de pedidos creados agrupados por zona acotada","measurements":[{"statistic":"COUNT","value":2.0}],"name":"reparto.pedidos.creados"}
 ```
 
 #### Comprueba que funciona

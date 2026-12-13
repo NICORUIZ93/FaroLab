@@ -510,6 +510,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'sb18-sse': 'Spring Boot: Server-Sent Events (SSE) con SseEmitter',
   'sb18-elegir-rt': 'Spring Boot: cuándo usar REST, SSE o WebSocket',
   'sb18-rt-error-fugas': 'Spring Boot: fugas de SseEmitter y CORS en WebSockets',
+  'sb16-ws-vivo': 'Spring Boot: WebSockets STOMP en caliente (bootRun + navegador)',
+  'sb17-sse-vivo': 'Spring Boot: SSE en caliente (bootRun + 2 terminales curl)',
   'sb17-grpc-donde': 'Spring Boot: gRPC y Protobuf — por qué supera a JSON interno',
   'sb19-grpc': 'Spring Boot: contrato tarifa.proto y generación con Gradle',
   'sb17-grpc-servidor': 'Spring Boot: servicio gRPC unario con StreamObserver y Status',
