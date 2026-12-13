@@ -12,6 +12,11 @@ La entidad `Pedido` guarda `cliente_id` (el `sub` del dueño en Keycloak) para a
 
 Ningún controlador modifica el estado directamente: siempre invoca `pedido.asignar(...)` o `pedido.cambiarEstado(...)`, protegiendo las reglas del negocio dentro del modelo.
 
+**Conceptos nuevos en este tema:**
+- **JPA (`@Entity`, `@Table`):** convierte una clase Java en una tabla SQL de PostgreSQL sin escribir `INSERT` ni `SELECT` manuales.
+- **Bloqueo optimista (`@Version`):** agrega un contador de versión a cada fila; si dos peticiones editan el mismo pedido a la vez, la segunda falla en vez de sobrescribir datos.
+- **Java `record`:** clase compacta e inmutable ideal para transportar datos (`Conductor`, DTOs) sin escribir getters ni constructores repetitivos.
+
 #### Ejemplos
 
 ```mermaid
@@ -128,6 +133,13 @@ public class Pedido {
 }
 ```
 
+**Línea por línea — por qué `Pedido.java` está escrito así:**
+
+- `@GeneratedValue(strategy = GenerationType.IDENTITY)`: deja que PostgreSQL genere el `id` autoincremental al guardar un pedido nuevo.
+- `@Enumerated(EnumType.STRING)`: guarda `"ASIGNADO"` o `"EN_RUTA"` como texto legible en la tabla, evitando números frágiles (`0`, `1`, `2`) si cambia el orden del enum.
+- `protected Pedido() {}`: constructor vacío exigido por JPA/Hibernate para reconstruir objetos desde la base de datos, pero oculto al resto de tu código.
+- `asignar(...)` y `cambiarEstado(...)`: concentran la invariante de negocio; nadie puede cambiar `estado` sin validar antes la transición.
+
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoRepository.java`**
 
 ```java
@@ -220,6 +232,11 @@ En redes móviles reales un cliente puede enviar `PATCH /pedidos/42/estado`, apl
 Por eso exigimos la cabecera **`Idempotency-Key`** y la guardamos en `EventoPedido` junto con una restricción única sobre `(pedido_id, idempotency_key)`. Si el controlador encuentra la misma clave, mismo actor y mismo estado destino, retorna `200 OK` sin mutar el pedido.
 
 Si un usuario reutiliza esa clave para un estado distinto o si dos hilos chocan por la clave única o `@Version`, `PedidoExceptionHandler` traduce todo a **`409 Conflict`** con formato `ProblemDetail`.
+
+**Conceptos nuevos en este tema:**
+- **Idempotencia (`Idempotency-Key`):** propiedad que garantiza que repetir la misma petición HTTP produce el mismo resultado sin duplicar filas.
+- **Restricción única (`@UniqueConstraint`):** regla física en PostgreSQL que impide insertar dos eventos con el mismo `(pedido_id, idempotency_key)` incluso bajo concurrencia.
+- **`@RestControllerAdvice` + `ProblemDetail`:** interceptor global de Spring que convierte excepciones Java en respuestas JSON estándar RFC 9457 con su código HTTP exacto.
 
 #### Ejemplos
 
@@ -371,6 +388,12 @@ public class PedidoExceptionHandler {
     }
 }
 ```
+
+**Línea por línea — qué atrapa `PedidoExceptionHandler`:**
+- `TransicionPedidoInvalidaException` → `409 Conflict`: el cliente pidió un salto de estado ilegal (por ejemplo reasignar un pedido ya asignado).
+- `DataIntegrityViolationException` / `OptimisticLockingFailureException` → `409 Conflict`: dos peticiones simultáneas chocaron en la restricción única o en `@Version`.
+- `RestClientResponseException` → `404` o `502`: `conductores-service` respondió que el conductor no existe (`404`) o devolvió otro error (`502 Bad Gateway`).
+- `ResourceAccessException` → `503 Service Unavailable`: `conductores-service` está caído o falló la conexión de red/mTLS.
 
 ```salida
 TransicionPedidoInvalidaException   -> HTTP 409 Conflict (ProblemDetail)

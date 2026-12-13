@@ -10,6 +10,11 @@ Para tener confianza real en todo el sistema combinamos **pruebas rápidas sin D
 - En Java (`@ActiveProfiles("test")`), sustituimos PostgreSQL por H2 en modo PostgreSQL, Keycloak por un `JwtDecoder` de prueba (`TestJwtConfiguration`) y los bordes remotos (`ConductoresClient` y `S3Client`) por `@MockitoBean`.
 - En vivo (`verify-live.sh` y `verify-cloud-local.sh`), atacamos por HTTP y mTLS los contenedores reales de Keycloak, Postgres, Floci, `pedidos-service`, `conductores-service` y `evidence-worker`.
 
+**Conceptos nuevos en este tema:**
+- **`MockMvc`:** simula peticiones HTTP completas contra los controladores y filtros de Spring Security sin abrir un puerto TCP real.
+- **`@MockitoBean`:** reemplaza un cliente externo (`ConductoresClient`, `S3Client`) por un doble controlable durante las pruebas rápidas.
+- **H2 en modo PostgreSQL:** base de datos en memoria que se crea y destruye en milisegundos al correr `./gradlew test` (`ddl-auto: create-drop`).
+
 #### Ejemplos
 
 ```mermaid
@@ -654,6 +659,12 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA
 En `.github/workflows/ci.yml` unimos las cuatro validaciones del proyecto: portal Angular (`web`), backend Java 25 (`farologistica-backend`), móvil (`farologistica-mobile`) y aceptación en vivo (`farologistica-live`). Ningún job usa credenciales de producción ni publica recursos en AWS.
 
 `farologistica-live` depende de `farologistica-backend`, genera certificados efímeros, espera hasta 120 segundos a que Keycloak y las dos APIs estén saludables y siempre desmonta los volúmenes con `docker compose --profile app --profile cloud down -v`.
+
+**Línea por línea — por qué el workflow CI está organizado así:**
+- `needs: [farologistica-backend]`: no gasta tiempo construyendo imágenes Docker si fallan las pruebas unitarias rápidas.
+- `timeout-minutes: 15`: corta el job automáticamente si un contenedor quedara colgado.
+- Bucle de espera `seq 1 60` con `curl -fsS`: evita fallos falsos esperando a que Keycloak importe el realm y Spring termine de arrancar antes de lanzar `verify-live.sh`.
+- `if: failure()` + `if: always()`: si algo falla imprime los logs para diagnosticar, y al terminar siempre limpia contenedores y volúmenes.
 
 #### Ejemplos
 

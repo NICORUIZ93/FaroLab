@@ -13,6 +13,11 @@ Dividimos el código en cinco piezas claras:
 - `auth.service.ts`: encapsula `Keycloak` con `onLoad: 'check-sso'` y `pkceMethod: 'S256'`, renovando el token si expira en menos de 30 segundos.
 - `pedidos-api.service.ts`: envía `Bearer JWT`, genera `crypto.randomUUID()` para `Idempotency-Key` y propaga errores HTTP legibles.
 
+**Conceptos nuevos en este tema:**
+- **Angular `signal(...)`:** variable reactiva que actualiza automáticamente la pantalla cuando cambia su valor, sin necesidad de suscripciones manuales.
+- **`inject(...)`:** función moderna de Angular para pedir servicios (`AuthService`, `PedidosApiService`) dentro de una clase sin inflar el constructor.
+- **`FormData`:** contenedor estándar del navegador para enviar archivos binarios (`multipart/form-data`) en `POST /pedidos/{id}/evidencias`.
+
 #### Ejemplos
 
 ```mermaid
@@ -31,6 +36,11 @@ npx @angular/cli@21 new farologistica-portal --style=scss --routing=false --skip
 cd farologistica-portal
 npm install keycloak-js@^26.2.5
 ```
+
+**Qué hace cada bandera del comando inicial:**
+- `--style=scss`: habilita hojas de estilo SCSS para escribir reglas limpias y variables.
+- `--routing=false`: evita crear rutas vacías porque el portal es un tablero operativo único.
+- `keycloak-js`: librería oficial de Keycloak que gestiona redirección OIDC, cálculo del reto PKCE `S256` y refresco automático del token.
 
 En un monorepo con workspace (como este repositorio en `web/`), puedes añadir los scripts equivalentes en `package.json`: `"start:farologistica": "ng serve farologistica-portal --port 4200"`, `"test:farologistica": "ng test farologistica-portal --watch=false"` y `"build:farologistica": "ng build farologistica-portal"`.
 
@@ -407,6 +417,13 @@ export class OperationsDashboardComponent implements OnInit {
 }
 ```
 
+**Línea por línea — cómo responde el tablero a cada acción del usuario:**
+
+- `ngOnInit()`: intenta restaurar sesión silenciosamente (`check-sso`); solo si el usuario ya está autenticado llama a `recargar()`.
+- `crear(event)`: detiene la recarga del navegador con `event.preventDefault()`, valida campos vacíos/valor `<= 0`, desactiva el botón (`guardando.set(true)`) y recarga la lista al terminar.
+- `asignar(pedido)`: verifica que `conductorId` sea entero `>= 1` y delega en `actualizarPedido(...)`, que limpia errores previos y sincroniza la vista con el backend.
+- `transiciones(estado)`: devuelve solo los botones permitidos por la máquina de estados, evitando clics que el servidor rechazaría con `409`.
+
 ```salida
 Señales activas: pedidos, cargando, guardando, cliente, direccion, valor, conductorId, error, aviso.
 Error HTTP -> notice role="alert" | Éxito -> notice role="status"
@@ -425,6 +442,11 @@ Error HTTP -> notice role="alert" | Éxito -> notice role="status"
 La plantilla `operations-dashboard.html` prioriza controles nativos (`<form>`, `<label>`, `<button type="button|submit">`), regiones accesibles (`role="alert"`, `role="status"`, `aria-labelledby`), flujo moderno `@if`/`@for` con `track pedido.id` y ocultamiento visual accesible para el input de archivo (`clip-path: inset(50%)` manteniendo foco por teclado en `.upload-control:focus-within`).
 
 Al completar `operations-dashboard.scss` y `app.spec.ts`, ya puedes probar y compilar el portal completo.
+
+**Qué hace cada detalle de accesibilidad en la plantilla HTML:**
+- `role="alert"` y `role="status"`: indican a lectores de pantalla si un aviso es un error urgente o una confirmación normal.
+- `@for (pedido of pedidos(); track pedido.id)`: le dice a Angular cómo identificar cada tarjeta para actualizar solo la modificada sin parpadeos.
+- `[attr.data-status]="pedido.estado"`: conecta el estado real del backend con los colores CSS de la etiqueta (azul en ruta, verde entregado, naranja incidencia).
 
 #### Ejemplos
 

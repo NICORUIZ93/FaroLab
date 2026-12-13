@@ -12,6 +12,12 @@ Nunca dependas de ocultar botones en Angular o Flutter para proteger acciones. E
 
 Por eso el identificador del conductor jamás se envía como parámetro editable (`?conductorId=1`). El backend lo extrae únicamente del claim firmado `conductor_id` dentro del token emitido por Keycloak.
 
+**Conceptos nuevos que usarás desde hoy:**
+- **JWT (JSON Web Token):** credencial digital firmada por Keycloak que prueba quién eres (`sub`) y qué permisos tienes (`scope`).
+- **Claim:** dato firmado dentro del JWT; en nuestro caso `conductor_id: "1"` identifica a `bruno` sin que pueda falsificarlo.
+- **Scope:** permiso fino incluido en el token (`pedidos:read` para consultar y `pedidos:write` para crear o modificar).
+- **Gradle Wrapper (`./gradlew`):** pequeño script que descarga la versión exacta de Gradle (`9.9.4`) para que el proyecto compile igual en cualquier equipo.
+
 #### Ejemplos
 
 ```mermaid
@@ -58,6 +64,13 @@ Genera el wrapper con Gradle (`9.9.4`) para que cualquier estudiante compile con
 gradle wrapper --gradle-version 9.9.4
 ```
 
+**Línea por línea — qué acabas de crear:**
+
+- `mkdir -p ...`: el indicador `-p` crea toda la ruta de subcarpetas de una sola vez sin fallar si alguna carpeta intermedia no existe.
+- `settings.gradle.kts`: le indica a Gradle que este repositorio agrupa dos aplicaciones Java independientes (`pedidos-service` y `conductores-service`) bajo un mismo comando `./gradlew`.
+- `apply false` en `build.gradle.kts`: fija la versión de Spring Boot (`4.2.0`) en un solo lugar, pero deja que cada subproyecto decida cuándo activarla.
+- `gradle wrapper`: genera `gradlew` (macOS/Linux) y `gradlew.bat` (Windows) para que nadie dependa de la versión global de Gradle instalada en su máquina.
+
 ![Flujo de una entrega de última milla](./figures/flujo-ultimo-km.svg)
 
 ```salida
@@ -89,6 +102,10 @@ Un pedido recorre cinco estados posibles: `CREADO`, `ASIGNADO`, `EN_RUTA`, `ENTR
 El estado inicial al crearse es `CREADO`. La asignación de conductor realiza la única transición `CREADO → ASIGNADO`. A partir de `ASIGNADO`, el método `permite(...)` autoriza solo `ASIGNADO → EN_RUTA`, `EN_RUTA → ENTREGADO | INCIDENCIA` e `INCIDENCIA → EN_RUTA`.
 
 Tanto Angular como Flutter replican estas transiciones para ofrecer únicamente botones válidos, pero el backend conserva la autoridad absoluta.
+
+**Conceptos nuevos en este tema:**
+- **Máquina de estados finita:** conjunto cerrado de estados y flechas válidas; si una transición no está en la lista, el código la rechaza.
+- **Excepción de dominio:** clase propia (`TransicionPedidoInvalidaException`) que expresa una regla del negocio rota, separada de errores técnicos de red o base de datos.
 
 #### Ejemplos
 
@@ -138,6 +155,13 @@ public class TransicionPedidoInvalidaException extends RuntimeException {
     }
 }
 ```
+
+**Línea por línea — cómo funciona la máquina de estados:**
+
+- `enum EstadoPedido`: restringe el campo `estado` a exactamente 5 valores válidos; el compilador impide escribir estados inventados como `"ENVIADO"`.
+- `switch (this)` (Java 25): evalúa el estado actual y devuelve `true` solo si `siguiente` coincide con una flecha válida (`ASIGNADO -> EN_RUTA`, `EN_RUTA -> ENTREGADO | INCIDENCIA`, `INCIDENCIA -> EN_RUTA`).
+- `case CREADO, ENTREGADO -> false`: un pedido `CREADO` no puede saltar directo a ruta sin pasar por `asignar(...)`, y un pedido `ENTREGADO` es estado final cerrado.
+- `extends RuntimeException`: permite abortar la transacción en Spring y traducir el error a `409 Conflict` en el Módulo 1.
 
 ```salida
 CREADO.permite(ENTREGADO)     -> false

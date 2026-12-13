@@ -10,6 +10,11 @@ Ahora conectamos la capa web y la persistencia. Un error clásico de rendimiento
 
 Por eso `PedidoController.asignar(...)` primero valida en lectura rápida que el pedido pertenece al usuario (`buscarPropio`), luego consulta a `ConductoresClient` fuera de transacción y finalmente delega la escritura a `PedidoAsignacionService.registrarAsignacion(...)` dentro de una transacción corta.
 
+**Conceptos nuevos en este tema:**
+- **`@Transactional`:** abre una transacción en PostgreSQL; si ocurre una excepción, revierte automáticamente todos los cambios para no dejar datos a medias.
+- **`open-in-view: false`:** evita que Hibernate mantenga la conexión abierta durante toda la petición HTTP, forzando consultas limpias y explícitas.
+- **Pool de conexiones JDBC (HikariCP):** conjunto limitado de conexiones hacia PostgreSQL; nunca debe quedar ocupado esperando llamadas HTTP externas.
+
 #### Ejemplos
 
 ```mermaid
@@ -421,6 +426,13 @@ public class PedidoController {
 }
 ```
 
+**Línea por línea — cómo trabaja `PedidoController`:**
+
+- `@AuthenticationPrincipal Jwt jwt`: Spring inyecta el token ya verificado; `jwt.getSubject()` da el ID único del usuario autenticado (`ana` o `bruno`).
+- `buscarAccesible(id, jwt)`: permite acceso solo si `clienteId == jwt.sub` o si `conductorId == claim("conductor_id")`; de lo contrario responde `404` para no revelar si el ID existe.
+- `cambiarEstado(...)`: busca primero `(id, idempotencyKey)` en `pedido_eventos`; si ya existe con igual actor y estado devuelve `200 OK`, si difiere devuelve `409 Conflict`.
+- `asignar(...)`: no lleva `@Transactional`, llama a `conductores.buscar(conductorId)` por mTLS y delega el guardado a `PedidoAsignacionService`.
+
 ```salida
 Gradle multi-proyecto listo:
 - :conductores-service (web + actuator + oauth2-resource-server)
@@ -441,6 +453,11 @@ Gradle multi-proyecto listo:
 Para no reinventar autenticación ni almacenar contraseñas propias en PostgreSQL, configuramos **Keycloak** con el realm `reparto`. Importamos tres clientes públicos: `reparto-cli` (para pruebas de consola), `farologistica-web` (`PKCE S256` hacia `localhost:4200`) y `farologistica-mobile` (`PKCE S256` hacia `co.farolab.farologistica:/oauthredirect`).
 
 Mediante un **Protocol Mapper** dentro del scope `basic`, Keycloak inyecta el atributo `conductor_id` en el access token JWT únicamente para usuarios conductores (`bruno` recibe `"1"`). En los dos microservicios Spring Security valida el JWT y exige `SCOPE_pedidos:read` o `SCOPE_pedidos:write`.
+
+**Conceptos nuevos en este tema:**
+- **OIDC + PKCE (`S256`):** flujo estándar de inicio de sesión para apps web y móviles sin contraseña fija ni secreto de cliente en el dispositivo.
+- **JWKS (`jwk-set-uri`):** lista de claves públicas que Keycloak expone para que Spring verifique matemáticamente la firma de cada JWT sin pedir permisos en cada petición.
+- **`STATELESS`:** la API no guarda sesiones ni cookies en memoria; cada petición trae su propio `Authorization: Bearer <JWT>`.
 
 #### Ejemplos
 
@@ -728,6 +745,11 @@ Para asegurar la comunicación interna entre `pedidos-service` y `conductores-se
 
 Segundo, **JWT Relay**: `TokenRelayInterceptor` copia la cabecera `Authorization: Bearer ...` de la petición actual hacia la llamada interna, para que `conductores-service` también valide scopes y emisor.
 
+**Conceptos nuevos en este tema:**
+- **CA local (`ca.crt` / `ca.key`):** autoridad certificadora propia del laboratorio que firma los certificados de ambos microservicios.
+- **mTLS (`client-auth: need`):** TLS bidireccional donde tanto el servidor (`conductores-service`) como el cliente (`pedidos-service`) demuestran su identidad con certificados firmados por la misma CA.
+- **Perfil `"!test"`:** activa la carga de certificados mTLS en ejecución normal y Docker, pero la desactiva en pruebas unitarias donde `certs/` no existe en disco.
+
 #### Ejemplos
 
 ```mermaid
@@ -923,6 +945,13 @@ public class ConductoresClient {
     }
 }
 ```
+
+**Qué ocurre paso a paso cuando `ana` asigna el conductor `1`:**
+1. `PedidoController.asignar` comprueba en PostgreSQL que el pedido existe y pertenece a `ana`.
+2. `ConductoresClient.buscar(1)` usa el `RestClient` configurado en `ConductoresHttpConfig` con el bundle `pedidos-mtls`.
+3. `TokenRelayInterceptor` toma el JWT de `ana` del `SecurityContextHolder` y lo añade en `Authorization: Bearer ...`.
+4. `conductores-service` valida primero el certificado cliente (`pedidos.crt`) contra `ca.crt`, luego valida el JWT con `SCOPE_pedidos:read` y devuelve `{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}`.
+5. `PedidoAsignacionService` abre una transacción corta, marca el pedido `ASIGNADO` y registra el evento en `pedido_eventos`.
 
 ```bash
 chmod +x scripts/generate-certs.sh && ./scripts/generate-certs.sh

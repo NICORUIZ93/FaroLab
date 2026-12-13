@@ -10,6 +10,13 @@ Para ejecutar APIs S3 y SQS en local sin cuenta AWS ni riesgos de facturación, 
 
 En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAccessEnabled(true)`, indispensable para dirigir llamadas SDK v2 hacia `http://localhost:4566` o `http://floci:4566`.
 
+**Conceptos nuevos en este tema:**
+
+- **Floci:** emulador ligero de servicios AWS (S3 y SQS) que corre como contenedor Docker local sin pedir cuenta ni tarjeta.
+- **Bucket S3:** almacén de objetos (archivos binarios) donde guardamos las fotos de entrega fuera de PostgreSQL para no inflar la base de datos.
+- **Cola SQS y DLQ (Dead-Letter Queue):** cola de mensajes asíncronos; si un mensaje falla `maxReceiveCount: 5` veces, SQS lo mueve a la DLQ para investigarlo sin frenar el sistema.
+- **Path-style access:** usa `http://floci:4566/<bucket>/<clave>` en lugar de `<bucket>.floci:4566`, obligatorio en emuladores locales.
+
 #### Ejemplos
 
 ```mermaid
@@ -165,6 +172,12 @@ SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidenci
 Guardar una imagen en S3 y enviar un mensaje SQS directamente desde el controlador rompe atomicidad si S3 falla o la transacción hace rollback después de encolar. Usamos el **patrón Outbox transaccional**: `EvidenciaService` sube el binario validado a S3 y guarda en una única transacción `EvidenciaPedido` (`RECIBIDA`) + `EventoOutbox`.
 
 Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) toma lotes de hasta 20 eventos sin publicar, envía por SQS un JSON mínimo `{"evidenciaId": N}` —sin la imagen ni el `objectKey`— y marca `publicadoEn`.
+
+**Conceptos nuevos en este tema:**
+
+- **Patrón Outbox transaccional:** en vez de llamar a SQS dentro de la petición HTTP, guardas un registro en `outbox_eventos` dentro de la misma transacción de PostgreSQL; así nunca se pierde un evento por caída de red.
+- **Magic bytes (firma binaria):** los primeros bytes reales de un archivo (`89 50 4E 47` en PNG, `FF D8 FF` en JPEG); validarlos impide subir scripts disfrazados cambiando solo la extensión.
+- **SHA-256:** huella digital criptográfica del contenido; nos permite saber si un reintento con igual `Idempotency-Key` trae exactamente la misma foto o una distinta (`409`).
 
 #### Ejemplos
 
@@ -614,6 +627,11 @@ Mensaje SQS publicado: {"evidenciaId":1}
 `WorkerConfiguration` activa `@EnableScheduling` únicamente cuando está activo el perfil `worker`. Cada 5 segundos `WorkerEvidencia` lee hasta 10 mensajes de SQS (`visibilityTimeout(60)`), invoca `ProcesadorEvidencia.procesar(evidenciaId)` y elimina el mensaje solo si tuvo éxito.
 
 En `ProcesadorEvidencia`, si la evidencia ya figura `PROCESADA` (entrega duplicada de SQS), retorna sin error; en caso contrario valida su existencia en Floci S3 mediante `s3.headObject(...)` y actualiza el estado en PostgreSQL. Si una evidencia no existe (`IllegalStateException`), el worker registra el error y hace `continue;` para seguir procesando mensajes válidos mientras SQS envía el defectuoso a la DLQ.
+
+**Conceptos nuevos en este tema:**
+- **`@Profile("worker")` + `@EnableScheduling`:** activa las tareas periódicas (`@Scheduled`) únicamente en el contenedor `evidence-worker`, evitando que la API HTTP haga polling innecesario.
+- **`VisibilityTimeout` (60 s):** mientras el worker procesa un mensaje SQS, este queda invisible 60 segundos; si el worker muere antes de borrarlo, SQS lo vuelve a entregar automáticamente.
+- **`s3.headObject(...)`:** consulta solo metadatos del archivo en S3 para comprobar que existe sin descargar los megabytes de la imagen.
 
 #### Ejemplos
 

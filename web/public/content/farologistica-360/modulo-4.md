@@ -12,6 +12,12 @@ La arquitectura móvil separa cinco capas: `app_config.dart` (variables `--dart-
 
 Observa cómo `AuthService` calcula `allowInsecureConnections: AppConfig.issuer.startsWith('http://')` para permitir HTTP en laboratorio local sin debilitar nunca HTTPS en producción.
 
+**Conceptos nuevos en este tema:**
+- **`String.fromEnvironment`:** lee configuración en tiempo de compilación (`--dart-define=API_BASE_URL=...`) con un valor por defecto local.
+- **`FlutterSecureStorage`:** guarda los tokens en el Keychain de iOS o Keystore cifrado de Android, nunca en texto plano (`SharedPreferences`).
+- **`adb reverse`:** puente de red de Android Emulator que redirige `localhost:8180` y `localhost:8081` dentro del emulador hacia tu computadora.
+- **`SessionGate` (`StatefulWidget`):** pantalla guardián que muestra carga mientras comprueba el token, muestra el login si falta sesión o abre `OperationsScreen` si ya estás autenticado.
+
 #### Ejemplos
 
 ```mermaid
@@ -33,6 +39,11 @@ sequenceDiagram
 flutter create --org co.farolab --project-name farologistica360 mobile
 cd mobile
 ```
+
+**Qué hace cada parte de este arranque:**
+- `--org co.farolab`: fija el prefijo de paquete nativo Android/iOS (`co.farolab.farologistica360`) donde registrarás el redirect URL de Keycloak.
+- `flutter_appauth`: abre el navegador seguro del sistema (Custom Tabs / ASWebAuthenticationSession) para completar PKCE sin ver la contraseña dentro de la app.
+- `cryptography` + `connectivity_plus`: aportan cifrado AES-GCM 256 para fotos offline y detección automática de cuándo vuelve Wi-Fi o datos móviles.
 
 ```yaml
 # mobile/pubspec.yaml (secciones clave)
@@ -710,6 +721,11 @@ flutter test test/pedido_test.dart
 
 Además, antes de guardar una foto pendiente, generamos una llave simétrica de **256 bits** (`AesGcm.with256bits()`) guardada en `SecureKeyValueStore`, ciframos la imagen a un archivo `.enc` y eliminamos el temporal sin cifrar (`await source.delete()`).
 
+**Conceptos nuevos en este tema:**
+- **AES-GCM 256:** cifrado autenticado moderno; cada archivo `.enc` guarda un *nonce* único de 12 bytes, el texto cifrado y un *MAC* de 16 bytes que detecta cualquier alteración.
+- **Cola serializada (`_withQueueLock`):** encadena futuros (`Completer`) para que dos toques rápidos en la pantalla nunca sobrescriban la lista JSON al mismo tiempo.
+- **Aislamiento por `ownerId`:** la clave de caché usa el `sub` del JWT en base64url; si otro conductor inicia sesión en el mismo teléfono, no ve los pedidos del anterior.
+
 #### Ejemplos
 
 ```mermaid
@@ -1190,6 +1206,13 @@ flutter test test/offline_store_test.dart
 `OperationsScreen` conecta todo: escucha cambios de conectividad con `connectivity_plus`, permite capturar fotografías únicamente cuando el pedido está `EN_RUTA`, cifra inmediatamente cada foto con `OfflineStore` y sincroniza en orden cronológico. Si una petición devuelve `HTTP 4xx`, hace `continue` para que un pedido con conflicto no bloquee al resto.
 
 Límite explícito de privacidad: **no solicitamos permisos de ubicación ni enviamos coordenadas GPS**. La aplicación pide únicamente cámara bajo demanda al tocar **Tomar evidencia**.
+
+**Qué ocurre paso a paso cuando el conductor trabaja sin señal:**
+
+1. Al pulsar **Actualizar estado** o **Tomar evidencia**, la app guarda primero la operación en `OfflineStore` (con su `Uuid().v4()` como `Idempotency-Key`) antes de intentar la red.
+2. Si es una foto, `enqueueEvidence` valida extensión y tamaño (`<= 10 MB`), la cifra en `pending-evidence/<id>.enc` y borra de inmediato la foto temporal en claro.
+3. Cuando `connectivity_plus` detecta que regresó la conexión, `_synchronize()` envía cada operación pendiente en orden cronológico y solo llama a `offlineStore.remove(...)` tras recibir `HTTP 2xx`.
+4. Si una operación vieja devuelve `HTTP 4xx` (por ejemplo conflicto `409`), la app muestra aviso y hace `continue` para no atascar el resto de entregas.
 
 #### Ejemplos
 

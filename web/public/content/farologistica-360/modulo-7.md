@@ -10,6 +10,13 @@ Empaquetamos ambos microservicios con un único `Dockerfile` multi-etapa (`ARG M
 
 En `docker-compose.yml` organizamos la pila en perfiles: `postgres` y `keycloak` arrancan siempre; `--profile cloud` suma `floci` y `evidence-worker`; `--profile app` suma `conductores-service` y `pedidos-service`. Cada servicio monta únicamente los archivos `.crt`/`.key` necesarios en solo lectura (nunca `ca.key`).
 
+**Conceptos nuevos en este tema:**
+
+- **Dockerfile multi-etapa (`AS build`):** la primera imagen incluye el JDK completo para compilar; la imagen final solo lleva el JRE y el `.jar`, reduciendo tamaño y superficie de ataque.
+- **Usuario no-root (`USER app`):** si un atacante comprometiera la aplicación, no tendría privilegios `root` dentro del contenedor.
+- **Perfiles de Docker Compose (`profiles: ["app"]`):** permiten levantar solo infraestructura base (`floci`) para aprovisionar antes de arrancar los microservicios.
+- **Volúmenes nombrados (`postgres-data`, `floci-data`):** guardan los datos fuera del ciclo de vida del contenedor para no perder pedidos al reiniciar.
+
 #### Ejemplos
 
 ```mermaid
@@ -208,6 +215,11 @@ verify-live.sh y verify-cloud-local.sh: OK
 En operación diaria los registros ayudan a diagnosticar fallos sin filtrar secretos. Ni `EventoOutboxPublisher` ni `WorkerEvidencia` registran tokens `Bearer`, contraseñas ni contenido binario de evidencias; únicamente escriben identificadores numéricos y motivos técnicos.
 
 Para apagar tu equipo sin perder pedidos creados ni objetos en Floci S3, detén los contenedores con `stop` (que conserva los volúmenes `postgres-data` y `floci-data`). Reserva `down -v` únicamente cuando quieras reiniciar el laboratorio desde cero.
+
+**Diferencia práctica entre comandos de apagado:**
+- `docker compose ... stop`: apaga los procesos y conserva intactos contenedores, base de datos PostgreSQL y objetos en Floci S3.
+- `docker compose ... down`: elimina contenedores y red, pero conserva los volúmenes nombrados (`postgres-data` y `floci-data`).
+- `docker compose ... down -v`: borra también los volúmenes; exige volver a correr `bootstrap-cloud-local.sh` al reiniciar.
 
 #### Ejemplos
 
