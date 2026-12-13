@@ -100,6 +100,9 @@ import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from '
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
 import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTABILIDAD, J01_PATTERN_MATCHING, J01_RECORD, J01_SEALED } from './codigo-vivo/java-01';
+import { J02_COLECCIONES, J02_EQUALS_HASHCODE, J02_EXCEPCIONES, J02_GENERICOS } from './codigo-vivo/java-02';
+import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
+import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -780,4 +783,19 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j01-enum': { title: ANIMATION_TITLES['j01-enum'], component: CodigoVivoComponent, inputs: { config: J01_ENUM } },
   'j01-inmutabilidad': { title: ANIMATION_TITLES['j01-inmutabilidad'], component: CodigoVivoComponent, inputs: { config: J01_INMUTABILIDAD } },
   'j01-anidadas': { title: ANIMATION_TITLES['j01-anidadas'], component: CodigoVivoComponent, inputs: { config: J01_ANIDADAS } },
+  'j02-colecciones': { title: ANIMATION_TITLES['j02-colecciones'], component: CodigoVivoComponent, inputs: { config: J02_COLECCIONES } },
+  'j02-equals-hashcode': { title: ANIMATION_TITLES['j02-equals-hashcode'], component: CodigoVivoComponent, inputs: { config: J02_EQUALS_HASHCODE } },
+  'j02-excepciones': { title: ANIMATION_TITLES['j02-excepciones'], component: CodigoVivoComponent, inputs: { config: J02_EXCEPCIONES } },
+  'j02-genericos': { title: ANIMATION_TITLES['j02-genericos'], component: CodigoVivoComponent, inputs: { config: J02_GENERICOS } },
+  'j03-lambdas': { title: ANIMATION_TITLES['j03-lambdas'], component: CodigoVivoComponent, inputs: { config: J03_LAMBDAS } },
+  'j03-composicion': { title: ANIMATION_TITLES['j03-composicion'], component: CodigoVivoComponent, inputs: { config: J03_COMPOSICION } },
+  'j03-streams': { title: ANIMATION_TITLES['j03-streams'], component: CodigoVivoComponent, inputs: { config: J03_STREAMS } },
+  'j03-collectors': { title: ANIMATION_TITLES['j03-collectors'], component: CodigoVivoComponent, inputs: { config: J03_COLLECTORS } },
+  'j03-optional': { title: ANIMATION_TITLES['j03-optional'], component: CodigoVivoComponent, inputs: { config: J03_OPTIONAL } },
+  'j04-nio2': { title: ANIMATION_TITLES['j04-nio2'], component: CodigoVivoComponent, inputs: { config: J04_NIO2 } },
+  'j04-files-lines': { title: ANIMATION_TITLES['j04-files-lines'], component: CodigoVivoComponent, inputs: { config: J04_FILES_LINES } },
+  'j04-json-seguro': { title: ANIMATION_TITLES['j04-json-seguro'], component: CodigoVivoComponent, inputs: { config: J04_JSON_SEGURO } },
+  'j04-java-time': { title: ANIMATION_TITLES['j04-java-time'], component: CodigoVivoComponent, inputs: { config: J04_JAVA_TIME } },
+  'j04-bigdecimal': { title: ANIMATION_TITLES['j04-bigdecimal'], component: CodigoVivoComponent, inputs: { config: J04_BIGDECIMAL } },
+  'j04-regex': { title: ANIMATION_TITLES['j04-regex'], component: CodigoVivoComponent, inputs: { config: J04_REGEX } },
 };
