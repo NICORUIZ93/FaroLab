@@ -1208,8 +1208,8 @@
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 
-// Evidencias visuales y capturas de proyecto (escritorio y móvil con altura acotada)
-.lesson-markdown ::ng-deep img[src*="/content/farologistica-360/figures/"] {
+// Evidencias visuales y capturas reales para toda la migración de cursos (escritorio y móvil con altura acotada)
+.lesson-markdown ::ng-deep img[src*="/content/"][src*="/figures/"] {
   display: block;
   max-width: 100%;
   max-height: 520px;

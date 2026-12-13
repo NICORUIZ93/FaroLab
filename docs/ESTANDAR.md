@@ -26,6 +26,17 @@ Todo tema nuevo o reescrito usa estas tres secciones, en este orden, dentro de
 - **Comprueba que funciona:** indica de dos a cuatro acciones concretas, qué resultado observar y cómo corregir
   el fallo más probable. Es una verificación guiada, no un cuestionario ni una lista de ejercicios.
 
+## Metodología visual y aprendizaje consciente (toda la migración)
+
+Todo capítulo nuevo o migrado aplica la metodología validada en `FaroLogística 360` para evitar el aprendizaje por copia y pega:
+
+1. **Evidencia visual real al inicio de `Ejemplos`:** muestra primero qué logrará el estudiante con una captura real (interfaz, reporte HTML de pruebas, terminal verificada o CI en verde) guardada en `web/public/content/<curso>/figures/` y enlazada con `./figures/<archivo>.png`.
+2. **Código Vivo con *Error típico → Solución consciente*:** el paso 1 de cada animación `animacion` muestra el fallo real que ocurre al implementar sin entender (o al omitir una validación/seguridad), y los pasos siguientes muestran la pieza exacta que lo corrige y su salida comprobada.
+3. **Desglose por piezas (*Entiende cada pieza antes de programar*):** una tabla breve de 3 filas con **Pieza**, **Por qué existe** y **Qué se rompe si la quitas** para construir el modelo mental antes de abrir archivos completos.
+4. **Código extenso como *Red de seguridad*:** todo archivo completo de ≥ 45 líneas va dentro de `<details><summary>Red de seguridad: comparar con el archivo completo — …</summary>…</details>` para que el estudiante razone y compare, sin muros de código estático.
+5. **Verificación activa (*Rompe y comprueba · 2 min*):** al cierre de `Comprueba que funciona`, un experimento guiado donde el alumno predice qué fallará, provoca un cambio controlado de 1 línea, observa el error real y restaura el estado.
+6. **Diagramas Mermaid a color:** usa paleta semántica limpia (`%%{init: {'theme': 'base', ...}}%%`) y valida todos los diagramas con el parser real de Mermaid antes de publicar.
+
 El contenido debe poder entenderse dentro de la página y funcionar sin conexión. Los enlaces externos se reservan
 para una línea `**Para ir más allá:**`. No agregues ejercicios, preguntas o retos como secciones independientes.
 

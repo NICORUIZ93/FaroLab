@@ -214,6 +214,18 @@ Lo que no se puede hacer sin las cuentas de Nicolás: subir la app a las tiendas
 
 Estado: escritos 0, 1, 2, 10, 11 y 12; ninguno publicado todavía.
 
+### 2.6 FaroLogística 360 (8 capítulos, terminado — referencia de metodología)
+
+| Dato | Valor |
+|---|---|
+| Carpeta | `web/public/content/farologistica-360/` |
+| Temario | Capítulos 0 a 7 (`web/src/app/tracks/farologistica-360.track.ts`) |
+| Stack verificado | Java 25, Spring Boot 4, PostgreSQL, Keycloak PKCE, Angular 22, Flutter 3.50, Floci (S3/SQS/DLQ), Docker Compose |
+| Animaciones | `web/src/app/animations/codigo-vivo/farologistica.ts` (`fl00-arranque` … `fl07-compose-runbook`) |
+| Evidencias visuales | `web/public/content/farologistica-360/figures/` (12 capturas reales: portal, Keycloak, Flutter, Gradle HTML report, Floci, GitHub Actions CI y stack Docker) |
+
+Sirve como plantilla viva de la metodología para el resto de la migración (`spring-microservices`, `flutter`, `node-microservices`, `java`, `ios`): captura real al inicio de `Ejemplos`, Código Vivo con paso 1 *Error típico → Solución*, tabla *Entiende cada pieza*, código largo en desplegable *Red de seguridad*, diagramas Mermaid a color y *Rompe y comprueba (2 min)* al cierre.
+
 ## 3. Dónde se ejecuta cada cosa
 
 | Lugar | Para qué | Límites |

@@ -2,14 +2,18 @@
 
 > Estándar vigente: [`ESTANDAR.md`](ESTANDAR.md). Este archivo es la lista central de tareas activas.
 
-Revisado el 11 de diciembre de 2026. Los planes curriculares y diseños de proyectos específicos (por ejemplo,
-`PLAN_DE_TRABAJO.md`, `COURSE_DESIGN_MICROSERVICIOS_JAVA_SPRING_BOOT.md` y `PROJECT_FAROLOGISTICA_360.md`) se
-mantienen como referencias de alcance limitado; no sustituyen este plan ni el estándar vigente.
+Revisado el 13 de diciembre de 2026. Toda migración pendiente aplica la metodología visual y de aprendizaje
+consciente definida en [`ESTANDAR.md`](ESTANDAR.md) y validada en `FaroLogística 360` (capturas reales enmarcadas,
+Código Vivo *Error típico → Solución*, tabla *Entiende cada pieza*, código extenso en desplegable *Red de seguridad*,
+Mermaid a color y *Rompe y comprueba*). Los planes curriculares y diseños específicos (`PLAN_DE_TRABAJO.md`,
+`COURSE_DESIGN_MICROSERVICIOS_JAVA_SPRING_BOOT.md` y `PROJECT_FAROLOGISTICA_360.md`) se mantienen como referencias de
+alcance limitado; no sustituyen este plan ni el estándar vigente.
 
-## P1 · Contenido (prioridad Java, Spring Boot, Microservicios)
+## P1 · Contenido (prioridad Java, Spring Boot, Microservicios y Flutter)
 
+- [x] **FaroLogística 360 (M0–M7): curso completo y proyecto real verificado en vivo y en CI.** (2026-12-13: 8 módulos con capturas reales, Código Vivo *Error → Solución*, desglose por piezas, *Rompe y comprueba*, 24 diagramas Mermaid a color, stack Docker Compose + Floci + mTLS + Keycloak + Flutter + Angular validado en local y en GitHub Actions `farologistica-live`.)
 - [x] **Quitar el texto de relleno repetido** (2026-11-24: 8 secciones de plantilla en 1.301 temas, más las plantillas «Entender X te permite…», «Este tema te guía por…» y la frase genérica de analogías; −53.000 líneas).
-- [ ] **Reescribir con contenido propio de cada tema** las secciones quitadas (por qué existe, qué puede salir mal, regla práctica, preguntas), curso por curso: Flutter, iOS, Angular y luego el resto. Antes: el relleno era Unos 1.300 temas tienen exactamente las mismas frases: «Resuelve un problema real de diseño o implementación y evita decisiones a ciegas», «Verifica con evidencia observable», «Mide antes de adoptar complejidad», «Conoce el caso donde NO usarlo» y «Dónde se rompe la analogía: en software, los efectos dependen del contexto…» (1.146 veces). Cada tema necesita su propio porqué, su riesgo y su límite.
+- [ ] **Reescribir con contenido propio de cada tema (con la nueva metodología consciente)** las secciones quitadas (por qué existe, qué se rompe si falta, *Rompe y comprueba*), curso por curso: `spring-microservices` (M7–M11 y M13–M15), `flutter` (M0–M19), `node-microservices`, `ios` y resto del catálogo.
 
 - [x] **Quitar notas internas de las lecciones.** (2026-11-24: rutas cambiadas a `~/labs/…`, notas de visual eliminadas, nombres `floci-` de Angular corregidos.) 38 archivos (23 de Java) citan rutas temporales como `/tmp/opencode/aurora-m16`; además hay textos como "No hay visual aprobado para M1 todavía" (Spring Boot M1–M2). Buscar con `grep -rnE '/tmp/|opencode|No hay visual aprobado' web/public/content`.
 - [ ] **Revisar las notas de verificación internas** (conteo histórico: 106 notas en 41 archivos; volver a contar): ejecutar el laboratorio y poner la salida real, o reescribir la nota para el estudiante.
