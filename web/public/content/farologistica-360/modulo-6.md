@@ -747,6 +747,8 @@ flowchart LR
 
 **Evidencia real de ejecución completa en GitHub Actions (los 4 jobs en verde):**
 
+![Captura real de GitHub Actions CI mostrando los 4 jobs del proyecto en verde](./figures/06b-github-actions-ci.png)
+
 | Job de CI | Qué verificó en ejecución real | Resultado |
 |---|---|---|
 | `web` | `validate:content`, tests FaroLab, `test:farologistica`, builds y Playwright E2E | `success` |

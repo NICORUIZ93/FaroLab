@@ -538,6 +538,8 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 
 **Evidencia real del contrato comprobado en pruebas automáticas (`PedidoAccessTest`):**
 
+![Reporte HTML real de Gradle confirmando las 6 pruebas de PedidoAccessTest al 100 % en verde](./figures/01b-gradle-tests-report.png)
+
 - `GET /pedidos` sin token → `401 Unauthorized`
 - `POST /pedidos` con solo `pedidos:read` → `403 Forbidden`
 - `POST /pedidos` con `pedidos:write` → `201 Created`

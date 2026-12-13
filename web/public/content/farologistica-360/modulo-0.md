@@ -253,6 +253,8 @@ Python 3.x
 
 **Evidencia real de entorno validado (referencia para comparar tu terminal):**
 
+![Verificación real del entorno local con Java 25, Node 22, Docker Compose, Flutter y AWS CLI](./figures/00-entorno-verificado.png)
+
 ```salida
 docker compose version -> Docker Compose version v5.8.1 (Docker Engine 29.10.1)
 java --version         -> openjdk 25.0.5.1

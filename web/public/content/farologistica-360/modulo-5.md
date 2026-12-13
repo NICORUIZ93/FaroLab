@@ -805,6 +805,8 @@ BUILD SUCCESSFUL
 
 **Evidencia real ejecutada en vivo (`bash scripts/verify-cloud-local.sh`):**
 
+![Evidencia real de verify-cloud-local.sh, PostgreSQL con estado PROCESADA y head-object en Floci S3](./figures/05b-floci-worker-procesada.png)
+
 ```salida
 OK: pedido local creado -> 2
 OK: conductor asignado y pedido en ruta

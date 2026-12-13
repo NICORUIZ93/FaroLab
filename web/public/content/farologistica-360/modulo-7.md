@@ -206,6 +206,8 @@ verify-live.sh y verify-cloud-local.sh: OK
 
 **Evidencia real de los 6 contenedores y usuario no-root (`docker compose ps` + `exec pedidos-service id`):**
 
+![Evidencia real del stack Docker Compose con los 6 servicios saludables, usuario no-root app y DLQ en cero](./figures/07b-docker-compose-stack.png)
+
 ```salida
 NAME                                      STATUS
 farologistica-360-conductores-service-1   Up 14 seconds
