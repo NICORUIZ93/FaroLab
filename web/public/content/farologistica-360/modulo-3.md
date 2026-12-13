@@ -41,6 +41,14 @@ paso: authInterceptor añade Authorization: Bearer automáticamente a las llamad
 paso: Cada creación o cambio de estado envía Idempotency-Key para evitar pedidos duplicados ante doble clic o reconexión.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Token en `signal` de memoria (sin `localStorage`) | Reduce la superficie de robo de sesión ante ataques XSS | Cualquier script de terceros podría leer el JWT desde `localStorage` |
+| `authInterceptor` funcional | Inyecta `Authorization: Bearer` en un solo punto centralizado | Tendrías que repetir cabeceras en cada llamada HTTP y olvidarías alguna |
+| Cabecera `Idempotency-Key` en mutaciones | Garantiza que un reintento o doble clic no duplique el pedido | Dos clics rápidos en "Crear pedido" cobrarían y crearían dos órdenes |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -89,7 +97,7 @@ export const PORTAL_CONFIG: PortalConfig = {
 ```
 
 <details>
-<summary>Ver código completo para copiar — src/app/auth.service.ts (58 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — src/app/auth.service.ts (58 líneas)</summary>
 
 ```ts
 // src/app/auth.service.ts
@@ -155,7 +163,7 @@ export class AuthService {
 </details>
 
 <details>
-<summary>Ver código completo para copiar — src/app/pedidos-api.service.ts (77 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — src/app/pedidos-api.service.ts (77 líneas)</summary>
 
 ```ts
 // src/app/pedidos-api.service.ts
@@ -297,7 +305,7 @@ stateDiagram-v2
 **Archivo completo — `src/app/operations-dashboard.ts`**
 
 <details>
-<summary>Ver código completo para copiar — ts (157 líneas) (157 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — ts (157 líneas) (157 líneas)</summary>
 
 ```ts
 import { CommonModule } from '@angular/common';
@@ -510,7 +518,7 @@ flowchart LR
 **Archivo completo — `src/app/operations-dashboard.html`**
 
 <details>
-<summary>Ver código completo para copiar — html (136 líneas) (136 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — html (136 líneas) (136 líneas)</summary>
 
 ```html
 <main class="shell">
@@ -1183,3 +1191,8 @@ Application bundle generation complete. [1.716 seconds]
 1. **Hito 60 % completado:** ejecuta `npm run test:farologistica && npm run build:farologistica` desde `web/`, luego `npm run start:farologistica`, abre `http://localhost:4200` e inicia sesión con `ana` / `ana-local-only`.
 2. Crea un pedido y asígnalo al conductor `1`: comprueba que aparece el badge `ASIGNADO` con `"Carlos Ruiz"` y se habilita el botón `Iniciar ruta`.
 3. **Siguiente paso (Módulo 4 · 60 % → 75 %):** construirás desde cero la aplicación móvil Flutter para que `bruno` reciba ese pedido en su ruta, trabaje en modo avión y cifre evidencias con AES-GCM.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si en `auth.interceptor.ts` cambias temporalmente el prefijo `/api` por `/otro`, ¿qué código HTTP devolverá el backend al cargar el portal?
+2. **Comprueba:** corre `npm --prefix web run test:farologistica` tras el cambio, observa el fallo controlado y revierte la línea para volver a verde.

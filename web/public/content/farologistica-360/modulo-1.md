@@ -44,6 +44,14 @@ paso: Traduce errores de dominio a respuestas estándar RFC 9457 (404, 409, 415)
 paso: Valida todas las reglas de acceso y códigos HTTP en segundos con ./gradlew test (PedidoAccessTest).
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| Regla dentro de `Pedido.asignarConductor()` | La entidad protege sus propias invariantes de negocio | Cualquier controlador podría reasignar un pedido ya entregado |
+| DTOs `record` (`PedidoRespuesta`) | Separa el contrato HTTP del modelo interno de base de datos | Se filtran `clienteId` y `objectKey` privados en el JSON |
+| `PedidoExceptionHandler` (RFC 9457) | Traduce excepciones de negocio a HTTP `404`/`409`/`415` claros | El cliente recibe `500 Internal Server Error` opacos |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -56,7 +64,7 @@ flowchart LR
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
 
 <details>
-<summary>Ver código completo para copiar — java (101 líneas) (101 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (101 líneas) (101 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -293,7 +301,7 @@ flowchart LR
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedido.java`**
 
 <details>
-<summary>Ver código completo para copiar — java (67 líneas) (67 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (67 líneas) (67 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -387,7 +395,7 @@ public interface EventoPedidoRepository extends JpaRepository<EventoPedido, Long
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoExceptionHandler.java`**
 
 <details>
-<summary>Ver código completo para copiar — java (46 líneas) (46 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (46 líneas) (46 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -586,3 +594,8 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 1. **Hito 25 % completado:** ya tienes creadas las entidades JPA (`Pedido`, `EventoPedido`), ambos repositorios, `ConductorController`, `PedidoExceptionHandler` y los 4 DTOs de entrada/salida.
 2. Verifica que `PedidoRespuesta` expone los siete campos exactos (`id`, `cliente`, `direccion`, `valor`, `estado`, `conductorId`, `conductor`) que esperarán Angular y Flutter.
 3. **Siguiente paso (Módulo 2 · 25 % → 45 %):** conectarás Spring Boot con PostgreSQL, levantarás Keycloak (`reparto-realm.json`), escribirás los controladores y configurarás mTLS entre microservicios para probar el backend en vivo.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si comentas el `if (this.conductorId != null)` en `Pedido.java` y corres `./gradlew :pedidos-service:test`, ¿qué prueba exacta de `PedidoAccessTest` debe ponerse en rojo?
+2. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa fallar `devuelve409AlReasignarY404SiConductorNoExiste()` y restaura la línea con `git checkout`.

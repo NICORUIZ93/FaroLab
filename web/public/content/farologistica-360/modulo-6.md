@@ -36,6 +36,14 @@ paso: Scripts de aceptación en vivo (verify-live.sh y verify-cloud-local.sh) pr
 paso: GitHub Actions (.github/workflows/ci.yml) ejecuta los 4 jobs en cada push y desmonta contenedores al terminar.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `PedidoAccessTest` en H2 (`MODE=PostgreSQL`) | Valida seguridad y negocio en <3 s sin depender de Docker | Feedback lento: nadie correría pruebas antes de hacer commit |
+| `needs: [farologistica-backend]` en CI | Evita construir imágenes Docker si fallan pruebas unitarias básicas | Desperdicio de minutos de CI en código que ni siquiera compila |
+| Bucle de salud (`/actuator/health` + OIDC) | Espera a que Keycloak y ambas APIs estén listas antes de probar | Fallos intermitentes (`Connection refused`) en `verify-live.sh` |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -702,7 +710,7 @@ flowchart LR
 **Fragmento completo del workflow de aceptación en `.github/workflows/ci.yml`**
 
 <details>
-<summary>Ver código completo para copiar — yaml (49 líneas) (49 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — yaml (49 líneas) (49 líneas)</summary>
 
 ```yaml
   farologistica-live:
@@ -832,3 +840,8 @@ curl -fsS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key
 1. **Hito 93 % completado:** cuentas con pruebas de unidad, pruebas de integración (`PedidoAccessTest`), scripts en vivo (`verify-live.sh` y `verify-cloud-local.sh`) y CI automatizado en GitHub Actions.
 2. Verifica con `curl` tanto `http://localhost:8081/actuator/health` como el endpoint mTLS `https://localhost:8082/actuator/health`.
 3. **Siguiente paso (Módulo 7 · 93 % → 100 %):** empaquetarás ambos servicios en `Dockerfile` y `docker-compose.yml` para cerrar el sistema en local con runbook de operación y plan AWS opcional.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si en `PedidoAccessTest` quitas el token `jwt()` de una prueba que espera `201 Created`, ¿falla con `401` o con `403`?
+2. **Comprueba:** ejecuta `./gradlew :pedidos-service:test`, verifica la diferencia entre **no autenticado (`401`)** y **autenticado sin permiso (`403`)**, y deja el test restaurado.

@@ -39,6 +39,14 @@ paso: Usa docker compose stop y up -d en tu día a día para conservar intactos 
 paso: Audita la cola DLQ (ApproximateNumberOfMessages = 0) y deja AWS solo como fase opcional con presupuesto aprobado.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `USER app` (`uid=999`) en Dockerfile | Impide que un fallo en la JVM dé permisos de `root` sobre el contenedor | Una vulnerabilidad remota comprometería todo el contenedor como administrador |
+| Montaje por archivo `:ro` (sin `ca.key`) | Aplica mínimo privilegio: cada servicio solo ve su propio certificado | Montar `./certs` completo expondría la llave privada de la CA |
+| `docker compose stop` vs `down -v` | Diferencia parada diaria (conserva datos) de reinicio limpio desde cero | Usar `down -v` por hábito borra pedidos en PostgreSQL y fotos en Floci S3 |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -76,7 +84,7 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 ```
 
 <details>
-<summary>Ver código completo para copiar — projects/farologistica-360/docker-compose.yml (131 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — projects/farologistica-360/docker-compose.yml (131 líneas)</summary>
 
 ```yaml
 # projects/farologistica-360/docker-compose.yml
@@ -346,3 +354,8 @@ FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
 1. **Hito 100 % completado:** tienes construido de principio a fin **FaroLogística 360** (dos microservicios mTLS + PostgreSQL + Keycloak PKCE + portal Angular + app Flutter cifrada + Floci S3/SQS/DLQ + pruebas + CI + Docker Compose).
 2. Verifica en `docker-compose.yml` y `application.yml` que ninguna configuración apunta a `amazonaws.com` ni crea infraestructura en la nube.
 3. Si decides preparar una fase AWS opcional en tu portafolio, redacta primero tu estimación mensual y guía de rollback antes de ejecutar cualquier herramienta de infraestructura.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si detienes el stack con `docker compose --profile app --profile cloud stop` y luego lo levantas con `up -d`, ¿tienes que volver a correr `bootstrap-cloud-local.sh`?
+2. **Comprueba:** verifica que los volúmenes `postgres-data` y `floci-data` sobreviven intactos a `stop`, y que solo necesitas `bootstrap-cloud-local.sh` después de un `down -v`.

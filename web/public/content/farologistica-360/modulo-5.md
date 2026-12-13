@@ -39,6 +39,14 @@ paso: EventoOutboxPublisher publica en SQS los eventos pendientes sin perder nin
 paso: WorkerEvidencia valida el objeto con s3.headObject() y actualiza el estado final a PROCESADA (o envía a DLQ tras 5 fallos).
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `validarTipoReal()` (bytes mágicos) | Verifica que el archivo sea realmente PNG/JPEG y no un archivo renombrado | Un atacante podría subir un `.svg` malicioso mintiendo en `Content-Type` |
+| Patrón Transactional Outbox | Guarda evidencia + evento en la misma transacción de PostgreSQL | Si SQS cae 2 segundos, la foto queda huérfana y nunca se procesa |
+| `s3.headObject()` + verificación idempotente | Confirma que el archivo existe en S3 sin descargar megabytes y tolera duplicados SQS | Mensajes repetidos de SQS fallarían o reprocesarían evidencias ya listas |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -51,7 +59,7 @@ flowchart LR
 **Archivo completo — `scripts/bootstrap-cloud-local.sh`**
 
 <details>
-<summary>Ver código completo para copiar — !/usr/bin/env bash (65 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — !/usr/bin/env bash (65 líneas)</summary>
 
 ```bash
 #!/usr/bin/env bash
@@ -126,7 +134,7 @@ printf 'Floci local verificado: %s\nS3 bucket: %s\nSQS queue: %s\nSQS DLQ: %s\n'
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/config/AwsLocalConfiguration.java`**
 
 <details>
-<summary>Ver código completo para copiar — java (45 líneas) (45 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (45 líneas) (45 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.config;
@@ -434,7 +442,7 @@ public interface EventoOutboxRepository extends JpaRepository<EventoOutbox, Long
 **Archivos completos — `EvidenciaService.java` y `EventoOutboxPublisher.java`**
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (134 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (134 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EvidenciaService.java
@@ -576,7 +584,7 @@ public class EvidenciaService {
 </details>
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (70 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/evidencia/E (70 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/evidencia/EventoOutboxPublisher.java
@@ -754,7 +762,7 @@ public class ProcesadorEvidencia {
 ```
 
 <details>
-<summary>Ver código completo para copiar — WorkerEvidencia.java (77 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — WorkerEvidencia.java (77 líneas)</summary>
 
 ```java
 // WorkerEvidencia.java
@@ -864,3 +872,8 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias
 1. **Hito 85 % completado:** todo el backend Java (ambos microservicios, seguridad, outbox y worker) está completo y compila con `./gradlew test`.
 2. Comprueba en `WorkerEvidencia` que `sqs.deleteMessage(...)` está justo después de `procesador.procesar(...)`: si `headObject` falla, el mensaje permanece en SQS para reintentarse tras expirar `visibilityTimeout(60)`.
 3. **Siguiente paso (Módulo 6 · 85 % → 93 %):** escribirás todas las pruebas automatizadas (`PedidoAccessTest`, `widget_test.dart`, scripts de aceptación `verify-*.sh`) y el pipeline `.github/workflows/ci.yml`.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si envías un archivo de texto plano (`echo "hola" > falso.png`) a `POST /pedidos/{id}/evidencias` declarando `type=image/png`, ¿qué código HTTP responde `EvidenciaService`?
+2. **Comprueba:** revisa el test `rechazaReutilizarClaveConOtroArchivoYTiposNoPermitidos()` en `PedidoAccessTest` y confirma que el servidor devuelve exactamente `415 Unsupported Media Type`.

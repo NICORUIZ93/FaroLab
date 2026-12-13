@@ -47,6 +47,14 @@ paso: Reserva un puerto local único por componente (:4300 Angular, :8081 Pedido
 paso: Mantén el 100 % del laboratorio en Docker local con costo $0; AWS queda solo como guía opcional al final.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `JavaLanguageVersion.of(25)` | Fija una sola versión de JDK para todos los alumnos y CI | Gradle falla o compila distinto según la máquina |
+| `settings.gradle` multi-módulo | Compila `pedidos-service` y `conductores-service` juntos | Cada microservicio quedaría desconectado y sin pruebas unificadas |
+| Puertos locales fijos (`:4300`, `:8081`, `:8082`, `:8180`, `:4566`) | Evita choques entre Angular, APIs, Keycloak y Floci | Errores `Address already in use` y CORS rotos |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -291,3 +299,8 @@ Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazar�
 1. **Hito 10 % completado:** confirmas los 8 comandos sin errores de versión (`java` en 25, `node` en 22+, `docker compose` v2) y tienes el esqueleto `farologistica-360/` creado.
 2. Verifica que el demonio de Docker está encendido ejecutando `docker ps`.
 3. **Siguiente paso (Módulo 1 · 10 % → 25 %):** construirás las entidades JPA (`Pedido`, `EventoPedido`), los repositorios, el manejador global de errores HTTP y los DTOs del contrato REST.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si detienes Docker Desktop y corres `docker ps`, ¿falla Java o falla el demonio de contenedores?
+2. **Prueba:** ejecuta `docker info >/dev/null && echo "Docker activo"`; luego verifica qué pasa si cambias el puerto `:8081` en un solo archivo sin actualizar el resto (el portal no encontrará la API).

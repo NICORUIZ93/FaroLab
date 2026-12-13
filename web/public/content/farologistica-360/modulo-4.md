@@ -40,6 +40,14 @@ paso: Al recuperar conexión, _synchronize() reenvía la cola en orden exacto y 
 paso: La foto de evidencia se valida y sube con permiso explícito del conductor sin bloquear la interfaz.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `FlutterSecureStorage` + PKCE | Guarda tokens en Keychain/Keystore sin secretos quemados en el APK | Descompilar el APK revelaría credenciales fijas |
+| `OfflineStore` con AES-256-GCM | Cifra en disco las entregas pendientes cuando no hay cobertura | Cualquier app con acceso al archivo leería direcciones y estados en texto plano |
+| Borrar de cola solo tras HTTP `2xx` | Mantiene el orden y evita perder entregas si la señal vuelve a caer | Un corte a mitad de sincronización borraría entregas sin guardarlas en el servidor |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
@@ -121,7 +129,7 @@ class AppConfig {
 **Paso 2 — Archivos completos `lib/models/pedido.dart`, `lib/services/auth_service.dart`, `lib/services/pedidos_api_service.dart`, `lib/screens/session_gate.dart` y `lib/main.dart`**
 
 <details>
-<summary>Ver código completo para copiar — mobile/lib/models/pedido.dart (90 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — mobile/lib/models/pedido.dart (90 líneas)</summary>
 
 ```dart
 // mobile/lib/models/pedido.dart
@@ -1800,3 +1808,8 @@ La prueba visual final en Android Emulator o iOS Simulator la ejecutas directame
 1. **Hito 75 % completado:** ejecuta `flutter analyze && flutter test`, levanta la app en tu emulador e inicia sesión con `bruno` / `bruno-local-only`.
 2. Pon el emulador en modo avión, pasa el pedido asignado a `EN_RUTA`, reinicia la app, verifica que sigue marcado pendiente y vuelve a activar la red para ver la sincronización automática.
 3. **Siguiente paso (Módulo 5 · 75 % → 85 %):** completarás el procesamiento asíncrono de evidencias con Floci S3, Outbox transaccional, SQS y `evidence-worker`.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si en `_synchronize()` eliminas el `break;` cuando una acción falla, ¿qué pasaría si la acción 1 era `EN_RUTA` y la acción 2 era `ENTREGADO`?
+2. **Comprueba:** la acción 2 llegaría antes que la 1 y el servidor devolvería `409 Conflict` por salto de estado; corre `flutter test` en `mobile/` para ver cómo las pruebas protegen esta secuencia.

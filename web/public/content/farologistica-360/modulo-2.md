@@ -37,6 +37,14 @@ paso: Exige autenticación mTLS (client-auth: need) en conductores-service para 
 paso: Comprueba los 11 controles de seguridad y permisos ejecutando bash scripts/verify-live.sh.
 ```
 
+**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `SecurityConfig` con `SCOPE_pedidos:*` | Controla qué puede hacer cada rol aunque tenga un JWT válido | Un conductor podría crear o borrar pedidos de otros clientes |
+| `client-auth: need` (mTLS) | Exige certificado firmado por tu CA a quien llame a `conductores-service` | Cualquier proceso en la red local podría consultar conductores sin permiso |
+| `chmod 600 ca.key` y `644` en llaves de app | Protege la CA en el host y deja leer su llave a `USER app` en Docker | `Permission denied` al arrancar el contenedor o fuga de la CA |
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
@@ -89,7 +97,7 @@ tasks.withType<Test> {
 ```
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/build.gradle.kts (45 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/build.gradle.kts (45 líneas)</summary>
 
 ```kotlin
 // pedidos-service/build.gradle.kts
@@ -176,7 +184,7 @@ public class PedidosServiceApplication {
 **Paso 2 — Crear `pedidos-service/src/main/resources/application.yml` y `PedidoAsignacionService.java`**
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/src/main/resources/application.yml (55 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/resources/application.yml (55 líneas)</summary>
 
 ```yaml
 # pedidos-service/src/main/resources/application.yml
@@ -276,7 +284,7 @@ public class PedidoAsignacionService {
 **Paso 3 — Crear `PedidoController.java` completo**
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedi (179 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedi (179 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoController.java
@@ -674,7 +682,7 @@ sequenceDiagram
 **Archivos completos — Seguridad Spring en ambos servicios**
 
 <details>
-<summary>Ver código completo para copiar — pedidos-service/src/main/java/co/reparto/pedidos/seguridad/P (60 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/seguridad/P (60 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/seguridad/PedidosSecurityConfig.java
@@ -1046,3 +1054,8 @@ Pedido probado: 1
 1. **Hito 45 % completado:** tienes completos ambos microservicios (`conductores-service` y `pedidos-service`), Keycloak (`reparto-realm.json`) y la infraestructura mTLS (`generate-certs.sh`).
 2. Comprueba que `certs/` contiene `ca.crt`, `ca.key` (`600`), `conductores.{crt,key}` y `pedidos.{crt,key}` (`644` para contenedores no-root) y exclúyelo siempre de Git.
 3. **Siguiente paso (Módulo 3 · 45 % → 60 %):** crearás el portal web de operaciones en Angular desde cero, conectarás Keycloak PKCE `S256` y gestionarás pedidos en pantalla.
+
+**Rompe y comprueba (2 min — aprende provocando el fallo):**
+
+1. **Predice:** si ejecutas `curl -k https://localhost:8082/actuator/health` **sin** pasar `--cert` ni `--key`, ¿responderá `401` HTTP o cortará antes la conexión TLS?
+2. **Comprueba:** corre el comando con el stack encendido y observa que TLS rechaza el handshake antes siquiera de llegar a Spring MVC.
