@@ -113,11 +113,13 @@ public class RegistroDeEventos {
 
     private static final Logger log = LoggerFactory.getLogger(RegistroDeEventos.class);
 
+    // Escucha eventos internos de Spring antes de introducir un broker externo
     @EventListener
     public void alCrear(PedidoCreado evento) {
         log.info("Ocurrió: {}", evento);
     }
 
+    // Desacopla la reacción de entrega sin que PedidoService conozca notificaciones
     @EventListener
     public void alEntregar(PedidoEntregado evento) {
         log.info("Ocurrió: {}", evento);
@@ -134,6 +136,7 @@ public class RegistroDeEventos {
 ```java
 package co.reparto.pedidos.pedido;
 
+// Excepción de dominio para señalar transición de estado inválida (HTTP 409 Conflict)
 public class PedidoNoAsignadoException extends RuntimeException {
 
     public PedidoNoAsignadoException(long id) {
@@ -214,6 +217,7 @@ public class Pedido {
     }
 
     public void entregar() {
+        // Protege invariante de negocio: solo un pedido ASIGNADO puede marcarse entregado
         if (estado != EstadoPedido.ASIGNADO) {
             throw new PedidoNoAsignadoException(id);
         }
@@ -261,6 +265,7 @@ public class PedidoService {
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
+        // Publica evento de dominio tras guardar sin acoplar lógica secundaria en crear()
         eventos.publishEvent(new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion()));
         return PedidoRespuesta.desde(pedido);
     }
@@ -278,6 +283,7 @@ public class PedidoService {
     public PedidoRespuesta entregar(long id) {
         Pedido pedido = buscarEntidad(id);
         pedido.entregar();
+        // Emite evento de entrega para auditoría y notificaciones desacopladas
         eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getConductorId()));
         return PedidoRespuesta.desde(pedido);
     }
@@ -348,6 +354,7 @@ public class PedidoController {
     }
 
     @PutMapping("/{id}/entrega")
+    // Transición explícita de estado vía PUT para mantener idempotencia del recurso
     public PedidoRespuesta entregar(@PathVariable long id) {
         return servicio.entregar(id);
     }
@@ -381,6 +388,7 @@ public class ManejadorDeErrores {
 
     @ExceptionHandler(PedidoNoAsignadoException.class)
     public ProblemDetail pedidoNoAsignado(PedidoNoAsignadoException error) {
+        // 409 Conflict expresa que la petición chocó contra el estado actual del recurso
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
     }
 
@@ -463,6 +471,7 @@ services:
     ports:
       - '5434:5432'
   kafka:
+    # Broker único en modo KRaft (sin ZooKeeper) para eventos asíncronos locales
     image: 'apache/kafka:4.1.1'
     ports:
       - '9092:9092'
@@ -497,6 +506,7 @@ public class KafkaConfig {
 
     @Bean
     NewTopic pedidos() {
+        // 3 particiones permiten paralelizar hasta 3 consumidores en el mismo grupo
         return TopicBuilder.name(TOPICO_PEDIDOS)
                 .partitions(3)
                 .replicas(1)
@@ -532,6 +542,7 @@ public class PublicadorKafka {
         this.kafka = kafka;
     }
 
+    // TransactionalEventListener garantiza publicar en Kafka solo tras commit exitoso en BD
     @TransactionalEventListener
     public void publicar(PedidoCreado evento) {
         enviar(evento.pedidoId(), evento);
@@ -543,6 +554,7 @@ public class PublicadorKafka {
     }
 
     private void enviar(long pedidoId, Object evento) {
+        // Usar pedidoId como clave enruta todos los eventos de un pedido a la misma partición en orden
         SendResult<String, Object> resultado = kafka.send(KafkaConfig.TOPICO_PEDIDOS, String.valueOf(pedidoId), evento)
                 .join();
         log.info("Publicado en Kafka: {} (partición {}, offset {})", evento,
@@ -672,6 +684,8 @@ rootProject.name = "reparto-ms"
 include("pedidos-service", "conductores-service", "notificaciones-service")
 ```
 
+**Ejemplo 1 · Configuración de notificaciones-service**
+
 `notificaciones-service/src/main/resources/application.yml`
 
 ```yaml
@@ -681,16 +695,16 @@ spring:
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
+      # Lee desde el inicio del tópico si es un grupo nuevo sin offsets guardados
       auto-offset-reset: earliest
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       properties:
+        # Traduce alias cortos de __TypeId__ a los DTOs locales del consumidor sin compartir JARs
         spring.json.type.mapping: pedidoCreado:co.reparto.notificaciones.evento.PedidoCreado,pedidoEntregado:co.reparto.notificaciones.evento.PedidoEntregado
 
 server:
   port: 8083
 ```
-
-**Ejemplo 2 · Sus propios records y el listener**
 
 `notificaciones-service` no importa clases de `pedidos-service`: tiene su copia de cada evento, con los campos que le interesan.
 
@@ -726,11 +740,13 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 @Component
+// Escucha el tópico compartiendo carga con cualquier otra réplica del grupo "notificaciones"
 @KafkaListener(topics = "pedidos", groupId = "notificaciones")
 public class NotificacionesListener {
 
     private static final Logger log = LoggerFactory.getLogger(NotificacionesListener.class);
 
+    // Enruta mensajes deserializados según su tipo concreto sin if/instanceof manuales
     @KafkaHandler
     public void alCrear(PedidoCreado evento) {
         log.info("Aviso a {}: recibimos tu pedido {} para {}", evento.cliente(), evento.pedidoId(),
@@ -826,6 +842,7 @@ El productor agrega `version` y `valor`. En `PedidoService.crear`, el evento aho
 ```java
 package co.reparto.pedidos.evento;
 
+// Contrato v2 aditivo: mantiene campos v1 y suma version y valor sin romper consumidores viejos
 public record PedidoCreado(int version, long pedidoId, String cliente, String direccion, int valor) {
 
     public PedidoCreado(long pedidoId, String cliente, String direccion, int valor) {
@@ -889,6 +906,7 @@ spring:
     bootstrap-servers: localhost:9092
     consumer:
       auto-offset-reset: earliest
+      # Sin type.mapping, Jackson rechaza el alias "pedidoCreado" por seguridad de paquetes
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
 
 server:
@@ -926,6 +944,7 @@ spring:
       auto-offset-reset: earliest
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       properties:
+        # Mapea explícitamente los alias seguros para destrabar el consumo del offset atascado
         spring.json.type.mapping: pedidoCreado:co.reparto.notificaciones.evento.PedidoCreado,pedidoEntregado:co.reparto.notificaciones.evento.PedidoEntregado
 
 server:

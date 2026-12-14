@@ -138,12 +138,14 @@ management:
   endpoints:
     web:
       exposure:
+        # Expone solo health y prometheus evitando filtrar env o heapdump al exterior
         include: health,prometheus
   metrics:
     tags:
       application: ${spring.application.name}
     distribution:
       percentiles-histogram:
+        # Emite buckets para calcular p95/p99 de latencia en Prometheus con histogram_quantile
         http.server.requests: true
 ```
 
@@ -194,6 +196,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class MetricasPedidosService {
 
+    // Lista blanca cerrada para impedir explosión de cardinalidad en series de Prometheus
     private static final Set<String> ZONAS_PERMITIDAS = Set.of("NORTE", "CENTRO", "SUR");
     private final MeterRegistry registry;
 
@@ -202,6 +205,7 @@ public class MetricasPedidosService {
     }
 
     public void registrarPedidoCreado(String zona) {
+        // Cualquier valor libre o malicioso colapsa en "OTRA" para proteger la RAM del scraper
         String zonaSegura = ZONAS_PERMITIDAS.contains(zona) ? zona : "OTRA";
         Counter.builder("reparto.pedidos.creados")
                 .description("Total de pedidos creados agrupados por zona acotada")
@@ -243,6 +247,7 @@ class ObservabilidadTest {
     @Test
     void registraMetricaConCardinalidadAcotadaYExponeActuator() throws Exception {
         mockMvc.perform(post("/pedidos?zona=NORTE")).andExpect(status().isOk());
+        // Simula entrada libre no permitida para validar colapso al bucket seguro "OTRA"
         mockMvc.perform(post("/pedidos?zona=ZONA-LIBRE-9999")).andExpect(status().isOk());
 
         double norte = registry.get("reparto.pedidos.creados").tag("zona", "NORTE").counter().count();
@@ -251,6 +256,7 @@ class ObservabilidadTest {
         assertThat(norte).isEqualTo(1.0);
         assertThat(otra).isEqualTo(1.0);
 
+        // Confirma que la métrica ya es visible en Actuator para scrape de Prometheus
         mockMvc.perform(get("/actuator/metrics/reparto.pedidos.creados"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("reparto.pedidos.creados"));

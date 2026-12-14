@@ -77,9 +77,11 @@ flowchart LR
 services:
   gateway-service:
     build: ./gateway-service
+    # Único punto de entrada expuesto al host loopback; los internos quedan aislados
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
+      # Espera healthchecks reales antes de enrutar tráfico hacia los servicios internos
       conductores-service:
         condition: service_healthy
       pedidos-service:
@@ -87,6 +89,7 @@ services:
 
   conductores-service:
     build: ./conductores-service
+    # expose abre el puerto solo en la red privada de Docker Compose, no al host
     expose: ["8081"]
 
   pedidos-service:

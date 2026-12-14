@@ -290,6 +290,7 @@ public class RegistroDePeticiones implements GlobalFilter {
         long inicio = System.currentTimeMillis();
         String metodo = exchange.getRequest().getMethod().name();
         String ruta = exchange.getRequest().getPath().value();
+        // doFinally garantiza medir latencia y status real tanto si triunfa como si falla abajo
         return chain.filter(exchange).doFinally(senal -> log.info("{} {} -> {} en {} ms", metodo, ruta,
                 exchange.getResponse().getStatusCode().value(), System.currentTimeMillis() - inicio));
     }
@@ -368,6 +369,7 @@ services:
     ports:
       - '9092:9092'
   redis:
+    # Almacén en memoria compartido para sincronizar tokens de rate limit entre réplicas
     image: 'redis:8-alpine'
     ports:
       - '6379:6379'
@@ -407,6 +409,7 @@ extra["springCloudVersion"] = "2026.0.0"
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	// Cliente Redis no bloqueante exigido por RequestRateLimiter sobre WebFlux
 	implementation("org.springframework.boot:spring-boot-starter-data-redis-reactive")
 	implementation("org.springframework.cloud:spring-cloud-starter-gateway-server-webflux")
 	implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
@@ -443,6 +446,7 @@ public class LimiteConfig {
 
     @Bean
     KeyResolver porDireccionIp() {
+        // Agrupa la cuota de peticiones por IP de origen; cambiar a header/usuario tras login
         return exchange -> Mono.just(exchange.getRequest().getRemoteAddress().getAddress().getHostAddress());
     }
 }
@@ -592,6 +596,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class ClientesConfig {
 
     @Bean
+    // Permite resolver lb://servicio usando Eureka antes de disparar la llamada reactiva
     @LoadBalanced
     WebClient.Builder webClientBuilder() {
         return WebClient.builder();

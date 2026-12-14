@@ -88,6 +88,7 @@ public class PedidoEntidad {
     public PedidoEntidad(String cliente, int valorCentavos) {
         this.cliente = cliente;
         this.valorCentavos = valorCentavos;
+        // Nace en CREADO y se persiste junto al evento Outbox en una sola transacción local
         this.estado = "CREADO";
     }
 
@@ -127,11 +128,13 @@ public class OutboxEvent {
 
     public static OutboxEvent de(String aggregateType, String aggregateId, String eventType, String payload) {
         OutboxEvent ev = new OutboxEvent();
+        // UUID único propagado como clave de deduplicación hacia consumidores idempotentes
         ev.id = UUID.randomUUID().toString();
         ev.aggregateType = aggregateType;
         ev.aggregateId = aggregateId;
         ev.eventType = eventType;
         ev.payload = payload;
+        // Marca temporal para auditar retraso de publicación o limpieza periódica
         ev.creadoEn = Instant.now();
         return ev;
     }
@@ -187,6 +190,7 @@ flowchart LR
 ```java
 @Transactional
 public PedidoEntidad crearConOutbox(String cliente, int valorCentavos) {
+    // Ambas escrituras comparten conexión SQL: si falla outboxRepo, se revierte el pedido
     PedidoEntidad guardado = pedidoRepo.save(new PedidoEntidad(cliente, valorCentavos));
     String json = "{\"pedidoId\":" + guardado.getId()
             + ",\"cliente\":\"" + cliente

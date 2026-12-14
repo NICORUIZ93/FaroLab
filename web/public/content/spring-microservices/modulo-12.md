@@ -75,9 +75,11 @@ package co.reparto.pedidos.web;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+// Evita romper consumidores antiguos si aparecen campos nuevos en evolución de contratos
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record PedidoCreadoEvent(
         Long pedidoId,
+        // Mantenido temporalmente durante la fase Expand para compatibilidad con lectores v1
         @Deprecated int monto,
         int valorCentavos) {
 

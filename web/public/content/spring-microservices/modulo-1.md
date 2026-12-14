@@ -84,6 +84,7 @@ Crea este archivo en la raíz de `reparto-ms`:
 services:
   postgres-pedidos:
     image: 'postgres:17-alpine'
+    # Credenciales y puerto exclusivo para aislar el almacenamiento de pedidos
     environment:
       - 'POSTGRES_DB=pedidos'
       - 'POSTGRES_USER=pedidos'
@@ -92,6 +93,7 @@ services:
       - '5433:5432'
   postgres-conductores:
     image: 'postgres:17-alpine'
+    # Contenedor y puerto separado: impide consultas cruzadas entre servicios
     environment:
       - 'POSTGRES_DB=conductores'
       - 'POSTGRES_USER=conductores'
@@ -208,9 +210,11 @@ repositories {
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	// Habilita JPA/Hibernate para persistir el agregado de pedidos en su propia BD
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Driver JDBC cargado solo en ejecución para conectar con postgres-pedidos
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
@@ -345,9 +349,11 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	// Flyway ejecuta migraciones SQL versionadas al arrancar antes de abrir tráfico
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Módulo específico para dialecto y bloqueos transaccionales en PostgreSQL
 	implementation("org.flywaydb:flyway-database-postgresql")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
@@ -364,6 +370,7 @@ tasks.withType<Test> {
 `pedidos-service/src/main/resources/db/migration/V1__crear_pedidos.sql`
 
 ```sql
+/* Esquema inicial propiedad exclusiva de pedidos-service (cero llaves foráneas externas) */
 create table pedidos (
     id         bigint generated always as identity primary key,
     cliente    varchar(100) not null,
@@ -443,6 +450,7 @@ public class Pedido {
     @Enumerated(EnumType.STRING)
     private EstadoPedido estado;
 
+    // Constructor sin argumentos requerido por JPA para hidratar registros desde SQL
     protected Pedido() {
     }
 
@@ -450,6 +458,7 @@ public class Pedido {
         this.cliente = cliente;
         this.direccion = direccion;
         this.valor = valor;
+        // Todo pedido nace en CREADO hasta que el dominio procese una asignación
         this.estado = EstadoPedido.CREADO;
     }
 
@@ -480,6 +489,7 @@ public class Pedido {
 ```java
 package co.reparto.pedidos.pedido;
 
+// DTO de salida para desacoplar el contrato HTTP del modelo interno JPA
 public record PedidoRespuesta(Long id, String cliente, String direccion, int valor, EstadoPedido estado) {
 
     static PedidoRespuesta desde(Pedido pedido) {
@@ -496,6 +506,7 @@ package co.reparto.pedidos.pedido;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Puerto de persistencia respaldado por PostgreSQL propio del servicio
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 }
 ```
@@ -511,6 +522,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// readOnly optimiza lecturas por defecto evitando dirty checking en Hibernate
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -520,6 +532,7 @@ public class PedidoService {
         this.repositorio = repositorio;
     }
 
+    // Sobrescribe a escritura solo donde se muta estado en BD
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
@@ -559,6 +572,7 @@ public class Conductor {
 
     private String placa;
 
+    // Requerido por JPA para materializar filas de la tabla conductores
     protected Conductor() {
     }
 
@@ -592,6 +606,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Consultas en modo solo lectura por defecto; las mutaciones declaran @Transactional
 @Transactional(readOnly = true)
 public class ConductorService {
 
@@ -740,6 +755,7 @@ public class Pedido {
     @Enumerated(EnumType.STRING)
     private EstadoPedido estado;
 
+    // Solo guarda el ID remoto sin @ManyToOne ni FK entre bases de datos distintas
     private Long conductorId;
 
     protected Pedido() {
@@ -777,6 +793,7 @@ public class Pedido {
     }
 
     public void asignar(Long conductorId) {
+        // Registra la asignación y transiciona el estado de forma atómica en el agregado
         this.conductorId = conductorId;
         this.estado = EstadoPedido.ASIGNADO;
     }
@@ -788,6 +805,7 @@ public class Pedido {
 ```java
 package co.reparto.pedidos.pedido;
 
+// Expone únicamente el identificador del conductor asignado sin exponer entidad ajena
 public record PedidoRespuesta(Long id, String cliente, String direccion, int valor, EstadoPedido estado,
         Long conductorId) {
 
@@ -829,6 +847,7 @@ public class PedidoService {
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = buscarEntidad(id);
+        // Dirty checking de JPA persiste el cambio al cerrar la transacción sin save explícito
         pedido.asignar(conductorId);
         return PedidoRespuesta.desde(pedido);
     }
@@ -844,6 +863,7 @@ public class PedidoService {
     }
 
     private Pedido buscarEntidad(long id) {
+        // Traduce ausencia a HTTP 404 explícito en lugar de filtrar NullPointerException
         return repositorio.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
     }
@@ -889,11 +909,13 @@ public class PedidoController {
     }
 
     @GetMapping("/{id}")
+    // Expone el estado persistido del pedido para consultas puntuales por ID
     public PedidoRespuesta buscar(@PathVariable long id) {
         return servicio.buscar(id);
     }
 
     @PutMapping("/{id}/conductor/{conductorId}")
+    // Endpoint idempotente de asignación usando solo la referencia numérica del conductor
     public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
         return servicio.asignar(id, conductorId);
     }
@@ -1041,6 +1063,7 @@ public class PedidoService {
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = buscarEntidad(id);
+        // Antipatrón intencional: consulta SQL directa a tabla de otro microservicio (fallará en BD)
         String nombre = jdbc.sql("select nombre from conductores where id = :id")
                 .param("id", conductorId)
                 .query(String.class)
@@ -1113,6 +1136,7 @@ public class PedidoService {
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = buscarEntidad(id);
+        // Preserva autonomía: guarda el ID remoto sin cruzar límites de base de datos
         pedido.asignar(conductorId);
         return PedidoRespuesta.desde(pedido);
     }

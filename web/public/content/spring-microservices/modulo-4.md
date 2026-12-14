@@ -158,9 +158,11 @@ repositories {
 	mavenCentral()
 }
 
+// BOM centralizado para alinear versiones compatibles de Eureka y Spring Boot
 extra["springCloudVersion"] = "2026.0.0"
 
 dependencies {
+	// Convierte esta app en el servidor de registro y descubrimiento de instancias
 	implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-server")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -187,6 +189,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
 
 @SpringBootApplication
+// Activa el tablero y endpoints REST del directorio Eureka Server
 @EnableEurekaServer
 public class EurekaServerApplication {
 
@@ -248,6 +251,7 @@ repositories {
 extra["springCloudVersion"] = "2026.0.0"
 
 dependencies {
+	// Registra el servicio en Eureka y refresca el catálogo local de instancias
 	implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -428,6 +432,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.service.registry.ImportHttpServices;
 
 @Configuration
+// Vuelve al proxy declarativo estándar: lb:// en application.yml resuelve el balanceo
 @ImportHttpServices(group = "conductores", types = ConductoresClient.class)
 public class ClientesHttpConfig {
 }
@@ -515,6 +520,7 @@ public class ConductorController {
             @Value("${server.port}") int puerto) {
         this.servicio = servicio;
         this.demora = demora;
+        // Captura el puerto real de esta réplica para comprobar el balanceo en los logs
         this.puerto = puerto;
     }
 
@@ -532,6 +538,7 @@ public class ConductorController {
     @GetMapping("/{id}")
     public ConductorRespuesta buscar(@PathVariable long id) throws InterruptedException {
         Thread.sleep(demora);
+        // Evidencia visual en consola de qué instancia atendió cada petición
         log.info("Conductor {} consultado en la instancia del puerto {}", id, puerto);
         return servicio.buscar(id);
     }
@@ -610,6 +617,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.config.server.EnableConfigServer;
 
 @SpringBootApplication
+// Levanta el servidor centralizado de propiedades consumido al arranque de cada servicio
 @EnableConfigServer
 public class ConfigServerApplication {
 
@@ -627,6 +635,7 @@ spring:
   application:
     name: config-server
   profiles:
+    # Modo native lee archivos locales en vez de exigir un repositorio Git remoto
     active: native
   cloud:
     config:
@@ -635,6 +644,7 @@ spring:
           search-locations: file:./config
 
 server:
+  # Puerto estándar de Spring Cloud Config Server para que los clientes lo ubiquen
   port: 8888
 ```
 
@@ -647,11 +657,13 @@ management:
   endpoints:
     web:
       exposure:
+        # Expone /actuator/info globalmente sin duplicarlo en cada microservicio
         include: health,info
   info:
     env:
       enabled: true
 
+# Bloque compartido por todos los servicios que consultan este Config Server
 info:
   sistema: reparto-ms
 ```
@@ -715,6 +727,7 @@ repositories {
 extra["springCloudVersion"] = "2026.0.0"
 
 dependencies {
+	// Cliente de configuración remota: descarga propiedades antes de inicializar beans
 	implementation("org.springframework.cloud:spring-cloud-starter-config")
 	implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -840,6 +853,7 @@ Más ejemplos, de a un escalón:
 info:
   entorno: produccion
 
+# Reduce ruido de logs en producción sobrescribiendo la configuración base sin tocar el JAR
 logging:
   level:
     co.reparto: WARN

@@ -173,14 +173,17 @@ public class Pedido {
     private int valor;
 
     @Enumerated(EnumType.STRING)
+    // Persistir el enum por nombre evita corrupción si se reordenan sus valores
     private EstadoPedido estado;
 
     private LocalDateTime creadoEn;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    // Carga perezosa: evita traer el conductor si solo consultamos datos del pedido
     @JoinColumn(name = "conductor_id")
     private Conductor conductor;
 
+    // Constructor vacío exigido por JPA para instanciar proxies desde BD
     protected Pedido() {
     }
 
@@ -221,6 +224,7 @@ public class Pedido {
     }
 
     public void asignar(Conductor conductor) {
+        // Transición acoplada en el monolito: estado y dueño cambian en la misma entidad
         this.conductor = conductor;
         this.estado = EstadoPedido.ASIGNADO;
     }
@@ -498,9 +502,11 @@ Borra `pedidos-service/src/main/resources/application.properties` y crea este ar
 ```yaml
 spring:
   application:
+    # Identifica este servicio en logs, métricas y futuro descubrimiento
     name: pedidos-service
 
 server:
+  # Puerto fijo exclusivo para aislar el proceso de pedidos en local
   port: 8081
 ```
 
@@ -530,6 +536,7 @@ Agrega el paquete `pedido` con estos cinco archivos:
 ```java
 package co.reparto.pedidos.pedido;
 
+// Enum acotado a los estados válidos del ciclo de vida del pedido
 public enum EstadoPedido {
     CREADO,
     ASIGNADO,
@@ -554,6 +561,7 @@ package co.reparto.pedidos.pedido;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
+// Reglas de entrada validadas en la frontera HTTP antes de tocar negocio
 public record CrearPedidoRequest(
         @NotBlank(message = "el cliente es obligatorio") String cliente,
         @NotBlank(message = "la dirección es obligatoria") String direccion,
@@ -575,7 +583,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // ConcurrentSkipListMap mantiene orden por ID y seguridad entre hilos HTTP
     private final Map<Long, Pedido> pedidos = new ConcurrentSkipListMap<>();
+    // Secuencia atómica sin base de datos para generar IDs únicos en memoria
     private final AtomicLong secuencia = new AtomicLong();
 
     public Pedido crear(CrearPedidoRequest datos) {
@@ -586,6 +596,7 @@ public class PedidoService {
     }
 
     public List<Pedido> listar() {
+        // Copia defensiva inmutable para no exponer el mapa interno a quien consulta
         return List.copyOf(pedidos.values());
     }
 }
@@ -618,12 +629,14 @@ public class PedidoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    // @Valid rechaza payload inválido con 400 Bad Request antes de invocar al servicio
     public Pedido crear(@Valid @RequestBody CrearPedidoRequest datos) {
         return servicio.crear(datos);
     }
 
     @GetMapping
     public List<Pedido> listar() {
+        // Retorna todos los pedidos actuales; la paginación llegará con persistencia real
         return servicio.listar();
     }
 }
@@ -714,6 +727,7 @@ group = "co.reparto"
 version = "0.0.1-SNAPSHOT"
 
 java {
+	// Fija Java 25 de forma reproducible independiente del JDK instalado por defecto
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)
 	}
@@ -724,6 +738,7 @@ repositories {
 }
 
 dependencies {
+	// Actuator expone /actuator/health para sondas de disponibilidad del servicio
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -775,9 +790,11 @@ Borra su `application.properties` y agrega estos archivos:
 ```yaml
 spring:
   application:
+    # Nombre lógico del microservicio independiente de conductores
     name: conductores-service
 
 server:
+  # Puerto 8082 para convivir en local con pedidos-service (8081) sin colisiones
   port: 8082
 ```
 
@@ -798,6 +815,7 @@ package co.reparto.conductores.conductor;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+// Contrato de alta validado en la entrada HTTP antes de registrar el conductor
 public record CrearConductorRequest(
         @NotBlank(message = "el nombre es obligatorio") String nombre,
         @NotBlank(message = "la placa es obligatoria") @Size(max = 10) String placa) {
@@ -818,6 +836,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ConductorService {
 
+    // Mapa ordenado y seguro en concurrencia sin necesidad de tabla SQL todavía
     private final Map<Long, Conductor> conductores = new ConcurrentSkipListMap<>();
     private final AtomicLong secuencia = new AtomicLong();
 
@@ -829,6 +848,7 @@ public class ConductorService {
     }
 
     public List<Conductor> listar() {
+        // Devuelve copia inmutable para proteger el estado interno del servicio
         return List.copyOf(conductores.values());
     }
 }
@@ -861,12 +881,14 @@ public class ConductorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    // Devuelve 201 Created tras confirmar que nombre y placa cumplen Bean Validation
     public Conductor crear(@Valid @RequestBody CrearConductorRequest datos) {
         return servicio.crear(datos);
     }
 
     @GetMapping
     public List<Conductor> listar() {
+        // Expone el directorio de conductores como endpoint independiente de pedidos
         return servicio.listar();
     }
 }
@@ -954,6 +976,7 @@ spring:
     name: conductores-service
 
 server:
+  # Fallo deliberado: 8081 ya está ocupado por pedidos-service
   port: 8081
 ```
 
@@ -986,6 +1009,7 @@ spring:
     name: conductores-service
 
 server:
+  # Restaura puerto exclusivo 8082 para resolver el conflicto de arranque
   port: 8082
 ```
 

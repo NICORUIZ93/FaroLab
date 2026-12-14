@@ -35,6 +35,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
+    // Valida tokens JWT entrantes contra el JWKS sin consultar a un auth-server en cada request
     implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-jackson")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -220,6 +221,7 @@ public class PedidoSeguroController {
             @RequestBody CrearPedidoEntrada entrada,
             @AuthenticationPrincipal Jwt jwt) {
         long id = secuencia.incrementAndGet();
+        // Vincula dueño usando el claim sub verificado en el JWT, nunca un userId del JSON
         PedidoSeguro pedido = new PedidoSeguro(id, jwt.getSubject(), entrada.direccion(), entrada.valor(), "CREADO");
         almacen.put(id, pedido);
         return ResponseEntity.created(URI.create("/pedidos/" + id)).body(pedido);
@@ -230,6 +232,7 @@ public class PedidoSeguroController {
             @PathVariable long id,
             @AuthenticationPrincipal Jwt jwt) {
         PedidoSeguro pedido = almacen.get(id);
+        // Bloquea BOLA: responde 404 también cuando el pedido pertenece a otro usuario
         if (pedido == null || !pedido.clienteId().equals(jwt.getSubject())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
         }
@@ -446,6 +449,7 @@ server:
   port: 8081
   ssl:
     bundle: interno-mtls
+    # Exige certificado de cliente válido en cada conexión TLS entre microservicios
     client-auth: need
 
 spring:
@@ -453,6 +457,7 @@ spring:
     bundle:
       pem:
         interno-mtls:
+          # Recarga certificados en caliente al rotar archivos PEM sin reiniciar el JVM
           reload-on-update: true
           keystore:
             certificate: file:/app/certs/conductores.crt

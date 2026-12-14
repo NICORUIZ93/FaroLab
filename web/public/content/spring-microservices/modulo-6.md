@@ -256,6 +256,7 @@ extra["springCloudVersion"] = "2026.0.0"
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	// AOP necesario para que Resilience4j intercepte anotaciones @CircuitBreaker/@Retry
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
@@ -264,6 +265,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Integra Circuit Breaker y métricas de salud con Actuator y Micrometer
 	implementation("org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -331,6 +333,7 @@ public class PedidoService {
     public PedidoService(PedidoRepository pedidos, ConductoresRemotos conductores, KafkaTemplate<String, Object> kafka) {
         this.pedidos = pedidos;
         this.conductores = conductores;
+        // Depende del adaptador resiliente en vez de usar el cliente HTTP directo
         this.kafka = kafka;
     }
 
@@ -351,6 +354,7 @@ public class PedidoService {
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = pedidos.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        // Invoca a través de ConductoresRemotos para activar el disyuntor ante fallos repetidos
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
         return PedidoRespuesta.desde(pedido, conductor.nombre());
@@ -579,6 +583,7 @@ public class PedidoService {
     public PedidoRespuesta buscar(long id) {
         Pedido pedido = pedidos.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        // Evita llamada HTTP innecesaria si el pedido aún no tiene conductor; si falla, aplica fallback
         String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId());
         return PedidoRespuesta.desde(pedido, conductor);
     }
@@ -587,6 +592,7 @@ public class PedidoService {
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = pedidos.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        // Asignar exige confirmar existencia real: no usa fallback silencioso
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
         return PedidoRespuesta.desde(pedido, conductor.nombre());
@@ -633,11 +639,13 @@ public class PedidoController {
     }
 
     @GetMapping("/{id}")
+    // Permite consultar el pedido con enriquecimiento degradable si conductores está caído
     public PedidoRespuesta buscar(@PathVariable long id) {
         return servicio.buscar(id);
     }
 
     @PutMapping("/{id}/conductor/{conductorId}")
+    // Operación crítica protegida por Circuit Breaker para cortar fallos en cascada
     public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
         return servicio.asignar(id, conductorId);
     }
@@ -1200,6 +1208,7 @@ public class PedidoService {
     public PedidoRespuesta buscar(long id) {
         Pedido pedido = pedidos.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        // TimeLimiter exige CompletableFuture, por eso .join() sincroniza el resultado con fallback
         String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId()).join();
         return PedidoRespuesta.desde(pedido, conductor);
     }
@@ -1362,6 +1371,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
 	implementation("org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j")
+	// Módulo de mamparos para acotar llamadas concurrentes y aislar hilos del servidor
 	implementation("io.github.resilience4j:resilience4j-bulkhead")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")

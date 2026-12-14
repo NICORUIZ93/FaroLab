@@ -105,8 +105,10 @@ ms11-sagas
 
 ```java
 public Map<String, Object> ejecutarSaga(long pedidoId, String conductorId, int valorCentavos) {
+    // Paso 1 de la Saga: reserva provisional sujeta a compensación posterior
     conductoresReservados.add(conductorId);
     if (valorCentavos > 500_000) {
+        // Acción compensatoria semántica (no rollback SQL) al fallar la validación de pago
         conductoresReservados.remove(conductorId);
         return Map.of(
                 "pedidoId", pedidoId,
@@ -200,6 +202,7 @@ ms11-sagas
 ```
 
 ```java
+// Estados intermedios explícitos para evitar lecturas sucias mientras la Saga termina
 public enum EstadoPedidoSaga {
     PENDIENTE_CONDUCTOR,
     PENDIENTE_PAGO,

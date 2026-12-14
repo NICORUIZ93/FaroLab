@@ -133,6 +133,7 @@ public class ConductorService {
     }
 
     public ConductorRespuesta buscar(long id) {
+        // Traduce ausencia a 404 para que otros microservicios reciban ProblemDetail estándar
         return repositorio.findById(id)
                 .map(ConductorRespuesta::desde)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el conductor " + id));
@@ -184,6 +185,7 @@ public class ConductorController {
     }
 
     @GetMapping("/{id}")
+    // Expone consulta puntual consumida vía HTTP por pedidos-service al asignar
     public ConductorRespuesta buscar(@PathVariable long id) {
         return servicio.buscar(id);
     }
@@ -218,6 +220,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
+	// Cliente HTTP síncrono moderno de Spring para consultar otros microservicios
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -288,10 +291,12 @@ public class ConductoresClient {
     private final RestClient http;
 
     public ConductoresClient(RestClient.Builder builder, @Value("${reparto.conductores-url}") String url) {
+        // Inyecta el Builder autoconfigurado para heredar observabilidad y timeouts de Spring
         this.http = builder.baseUrl(url).build();
     }
 
     public Conductor buscar(long id) {
+        // URI parametrizada previene concatenaciones inseguras y habilita métricas por ruta
         return http.get()
                 .uri("/conductores/{id}", id)
                 .retrieve()
@@ -339,6 +344,7 @@ public class PedidoService {
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
         Pedido pedido = buscarEntidad(id);
+        // Valida existencia del conductor vía HTTP; si no existe o falla, aborta la transacción
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
         log.info("Pedido {} asignado a {}", id, conductor.nombre());
@@ -422,6 +428,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.service.annotation.GetExchange;
 import org.springframework.web.service.annotation.HttpExchange;
 
+// Cliente HTTP declarativo: Spring genera el proxy sobre RestClient usando application.yml
 @HttpExchange("/conductores")
 public interface ConductoresClient {
 
@@ -439,6 +446,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.service.registry.ImportHttpServices;
 
 @Configuration
+// Registra el proxy HTTP asociándolo al grupo "conductores" definido en spring.http.serviceclient
 @ImportHttpServices(group = "conductores", types = ConductoresClient.class)
 public class ClientesHttpConfig {
 }
@@ -561,6 +569,7 @@ public class ConductorController {
 
     @GetMapping("/{id}")
     public ConductorRespuesta buscar(@PathVariable long id) throws InterruptedException {
+        // Latencia inyectada por configuración para demostrar timeouts y fallo en cascada
         Thread.sleep(demora);
         return servicio.buscar(id);
     }
@@ -677,6 +686,7 @@ public class ManejadorDeErrores {
 
     @ExceptionHandler(HttpClientErrorException.NotFound.class)
     public ProblemDetail conductorNoEncontrado(HttpClientErrorException.NotFound error) {
+        // Extrae el detalle remoto y lo traduce a 422: el pedido existe, el conductor no es válido
         ProblemDetail deConductores = error.getResponseBodyAs(ProblemDetail.class);
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT,
                 deConductores.getDetail());
@@ -781,6 +791,7 @@ public class ManejadorDeErrores {
 
     @ExceptionHandler(ResourceAccessException.class)
     public ProblemDetail conductoresNoResponde(ResourceAccessException error) {
+        // Convierte fallo de red/timeout en 503 para indicar indisponibilidad temporal, no bug interno
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
                 "conductores-service no responde; intenta de nuevo en unos segundos");
         problema.setTitle("Servicio no disponible");

@@ -129,8 +129,10 @@ public class PagoIdempotenteService {
 
     @Transactional
     public Map<String, Object> procesarCobroIdempotente(String eventId, long pedidoId, int valorCentavos) {
+        // Inserción atómica: evita carrera entre "verificar si existe" y "cobrar"
         boolean nuevo = eventosProcesados.add(eventId);
         if (!nuevo) {
+            // Retorna éxito sin lanzar excepción para confirmar offset en Kafka y cortar reintentos
             return Map.of(
                     "eventId", eventId,
                     "procesado", false,
@@ -228,6 +230,7 @@ ms10-idempotencia
 ```java
 restClient.post()
         .uri("/v1/cargos")
+        // Clave determinista por pedido: un reintento tras caída de red no genera doble cargo
         .header("Idempotency-Key", "pedido-" + pedidoId)
         .body(Map.of("valorCentavos", valorCentavos))
         .retrieve()

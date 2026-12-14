@@ -108,10 +108,12 @@ services:
   pedidos-service:
     image: reparto-ms/pedidos:latest
     environment:
+      # Reserva margen del 25% para metaspace, stacks de hilos y buffers fuera del heap
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"
     deploy:
       resources:
         limits:
+          # Tope estricto FinOps que evita consumo descontrolado y OOM en el nodo host
           memory: 512M
           cpus: "0.50"
 ```
@@ -201,16 +203,20 @@ flowchart LR
 ```yaml
 processors:
   tail_sampling:
+    # Ventana de espera para evaluar la traza completa antes de conservarla o descartarla
     decision_wait: 10s
     policies:
+      # Conserva el 100% de incidentes para diagnosticar cualquier fallo 5xx
       - name: errores-siempre
         type: status_code
         status_code:
           status_codes: [ERROR]
+      # Conserva trazas lentas para investigar cuellos de botella p95/p99
       - name: lentos-siempre
         type: latency
         latency:
           threshold_ms: 500
+      # Muestrea solo el 5% del tráfico sano evitando pagar el Observability Tax
       - name: trafico-sano-5pct
         type: probabilistic
         probabilistic:

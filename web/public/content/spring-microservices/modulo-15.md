@@ -70,6 +70,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-jackson")
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    // ArchUnit verifica en CI las reglas entre paquetes sin arrancar contexto Spring ni BD
     testImplementation("com.tngtech.archunit:archunit-junit5:1.4.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -129,6 +130,7 @@ import com.tngtech.archunit.lang.ArchRule;
 @AnalyzeClasses(packages = "co.reparto.pedidos")
 class ArchitectureFitnessTest {
 
+    // Protege el núcleo de dominio contra acoplamientos con controladores o tipos HTTP
     @ArchTest
     static final ArchRule dominioSinDependenciasWeb =
             noClasses().that().resideInAPackage("..domain..")
@@ -185,6 +187,7 @@ import com.tngtech.archunit.lang.ArchRule;
 @AnalyzeClasses(packages = "co.reparto.pedidos")
 class CapasFitnessTest {
 
+    // Obliga a pasar por ..application.. para no saltar transacciones, reglas ni auditoría
     @ArchTest
     static final ArchRule controladoresNoUsanRepositorios =
             noClasses().that().resideInAPackage("..web..")
