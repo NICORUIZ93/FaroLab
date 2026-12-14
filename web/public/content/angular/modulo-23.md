@@ -18,6 +18,14 @@ Una **prueba E2E** (end to end, de punta a punta) abre la aplicación completa e
 a23-e2e
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Prueba E2E | Recorre la app como una persona: abre, toca y lee | Solo habría pruebas de funciones sueltas |
+| La tienda (`app.ts`) | La app real que las pruebas van a recorrer | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La tienda que vamos a probar**
@@ -114,6 +122,8 @@ test('agregar dos productos y ver el total', async ({ page }) => { // Playwright
 });
 ```
 
+Para correrla hacen falta Playwright y su configuración, que se instalan en el tema 2. Ya con eso, y la tienda encendida:
+
 ```salida
 $ npx playwright test e2e/tienda.spec.ts
 Running 1 test using 1 worker
@@ -122,6 +132,8 @@ Running 1 test using 1 worker
 
   1 passed (5.1s)
 ```
+
+Después de tocar «Agregar Pan de bono» y luego «Agregar Mantecada»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -154,6 +166,16 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 ```animacion
 a23-playwright
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `npm init playwright@latest` | Instala Playwright y crea `e2e/` | — |
+| `playwright.config.ts` | Dónde están las pruebas (`testDir`) y la app (`baseURL`) | `Cannot navigate to invalid URL` |
+| `ng serve` encendido | La prueba visita la app de verdad | Error de conexión en `page.goto` |
+| `test` y `page` | La prueba y la pestaña que controla | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -276,6 +298,15 @@ Un **selector** (locator) dice qué elemento buscar en la página. **getByRole**
 a23-getbyrole
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `getByRole('button', { name: … })` | Busca por rol y texto visible | — |
+| `getByText` | Busca un texto en la página | — |
+| `expect(…).toBeVisible()` | Espera hasta que aparezca o se acabe el tiempo | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Encabezado, botón y texto**
@@ -372,6 +403,14 @@ Una página real no está lista al instante: los productos llegan del servidor u
 ```animacion
 a23-esperar
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Espera automática | `click` y `expect` esperan a que el elemento aparezca | — |
+| `waitForTimeout` (sleep fijo) | Espera un tiempo a ciegas | Pruebas lentas o que fallan según el día |
+
 
 Más ejemplos, de a un escalón:
 
@@ -488,6 +527,14 @@ Running 1 test using 1 worker
 a23-cypress
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `cy.visit` / `cy.contains` | Lo mismo que `goto` y `getByText`, encadenado | — |
+| Cuál usar | La que ya use el proyecto; aquí, Playwright | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La misma prueba, escrita con Cypress**
@@ -507,6 +554,8 @@ describe('tienda', () => {
   });
 });
 ```
+
+Después de tocar «Agregar Pan de bono»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -545,6 +594,14 @@ Un **selector frágil** depende de algo que cambia sin que cambie lo que ve la p
 ```animacion
 a23-selector-fragil
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `.locator('.boton-verde')` | Depende de una clase de CSS | Cambia el color y la prueba muere |
+| `getByRole` con el nombre | Busca lo que ve la persona | — |
+
 
 Más ejemplos, de a un escalón:
 

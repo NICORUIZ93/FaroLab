@@ -20,6 +20,16 @@ Cada prueba vive al lado de lo que prueba, con `.spec.ts` al final: `carrito.ts`
 a22-vitest
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Vitest | El runner de pruebas que trae Angular 22 | — |
+| `ng test --watch=false` | Corre una vez y termina | Vitest se queda mirando los archivos |
+| `--reporters=verbose` | Muestra el nombre de cada prueba | Solo salen las cuentas |
+| `--include src/app/x.spec.ts` | Corre solo ese archivo | Corren todas y las cuentas crecen |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Correr las pruebas del proyecto nuevo**
@@ -97,6 +107,16 @@ Una prueba tiene tres palabras clave. **describe** agrupa pruebas bajo un nombre
 a22-describe
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `describe` | Agrupa las pruebas de un mismo tema | — |
+| `it` | Un caso con su nombre | — |
+| `expect(…).toBe(…)` | Compara valores simples (el mismo objeto) | — |
+| `toEqual` | Compara el contenido de listas y objetos | `toBe` falla aunque se vean iguales |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La prueba más pequeña**
@@ -118,12 +138,14 @@ describe('sumar', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/suma.spec.ts
  ✓  mi-primera-app  src/app/suma.spec.ts > sumar > suma dos precios 15ms
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
 ```
+
+`--include src/app/suma.spec.ts` corre solo ese archivo: sin él corren todas las pruebas del proyecto (también `app.spec.ts`) y las cuentas de `Test Files` y `Tests` salen más grandes.
 
 `2500 + 2200` da 4700, que es lo que pide `toBe(4700)`: la prueba pasa.
 
@@ -146,7 +168,7 @@ describe('sumar', () => {
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/suma.spec.ts
  ❯  mi-primera-app  src/app/suma.spec.ts (1 test | 1 failed) 9ms
      × suma dos precios 7ms
 
@@ -198,7 +220,7 @@ describe('listas', () => { // La primera prueba falla a propósito: toBe exige e
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/lista.spec.ts
  ❯  mi-primera-app  src/app/lista.spec.ts (2 tests | 1 failed) 10ms
      × toBe compara si es el mismo objeto 8ms
 
@@ -236,6 +258,8 @@ Compared values have no visual difference.
 2. Cambia el 4700 por 4800 (ejemplo 2) y ejecuta lo mismo. Debes ver: `AssertionError: expected 4700 to be 4800`, con `- 4800` y `+ 4700`. Vuelve a poner 4700.
 3. Crea `src/app/lista.spec.ts` del ejemplo 3 y ejecuta `ng test --watch=false --include src/app/lista.spec.ts`. Debes ver: `Compared values have no visual difference.` y `Tests  1 failed | 1 passed (2)`.
 
+4. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
+
 **Si no ves eso:** la cuenta de `Test Files` incluye otros archivos → no usaste `--include` y corrieron todas las pruebas del proyecto. La terminal marca que no conoce `describe` o `expect` → el archivo no termina en `.spec.ts`; renómbralo.
 
 ### Tema 3: TestBed y TestBed.inject · Básico · 15 min
@@ -249,6 +273,15 @@ Los servicios de Angular se crean con inyección de dependencias, así que en la
 ```animacion
 a22-testbed
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `TestBed` | Arma un entorno de Angular solo para la prueba | — |
+| `TestBed.inject(Carrito)` | Pide el servicio como lo haría un componente | — |
+| `beforeEach` | Entorno nuevo para cada prueba | Una prueba dejaría datos a la otra |
+
 
 Más ejemplos, de a un escalón:
 
@@ -295,7 +328,7 @@ describe('Carrito', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts
  ✓  mi-primera-app  src/app/carrito.spec.ts > Carrito > empieza vacío 15ms
 
  Test Files  1 passed (1)
@@ -337,7 +370,7 @@ describe('Carrito', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts
  ✓  mi-primera-app  src/app/carrito.spec.ts > Carrito > agregar guarda el producto 127ms
  ✓  mi-primera-app  src/app/carrito.spec.ts > Carrito > la prueba siguiente empieza con un carrito nuevo 30ms
 
@@ -365,6 +398,15 @@ Para probar un componente, **TestBed.createComponent(App)** lo crea y devuelve u
 ```animacion
 a22-fixture
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `TestBed.createComponent` | Crea el componente de verdad | — |
+| `fixture.nativeElement` | El HTML que pintó | — |
+| `await fixture.whenStable()` | Espera a que Angular termine de dibujar | Se lee el HTML a medio pintar |
+
 
 Más ejemplos, de a un escalón:
 
@@ -416,7 +458,7 @@ describe('App', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App > muestra el total en 0 241ms
 
  Test Files  1 passed (1)
@@ -448,7 +490,7 @@ describe('App', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App > al tocar el botón el total sube a 2500 178ms
 
  Test Files  1 passed (1)
@@ -480,7 +522,7 @@ describe('App', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App > el segundo párrafo dice exactamente Total: 2500 115ms
 
  Test Files  1 passed (1)
@@ -501,7 +543,7 @@ $ ng test --watch=false --reporters=verbose
 
 #### Explicación
 
-**Angular Testing Library** (`@testing-library/angular`) prueba los componentes como los usa una persona: busca «el botón que dice Agregar pan de bono», no `querySelector('button')`. **render** crea el componente y espera a que se pinte; **screen.getByRole** busca por **rol** (botón, encabezado, casilla) y nombre visible; **fireEvent.click** toca. Se instala aparte con npm; en el laboratorio funcionó con Angular 22.3.
+**Angular Testing Library** (`@testing-library/angular`) prueba los componentes como los usa una persona: busca «el botón que dice Agregar pan de bono», no `querySelector('button')`. **render** crea el componente y espera a que se pinte; **screen.getByRole** busca por **rol** (botón, encabezado, casilla) y nombre visible; **fireEvent.click** toca. Se instala aparte: `npm install -D @testing-library/angular` (probado con Angular 22.3).
 
 La documentación de Testing Library recomienda `userEvent`, que imita mejor a una persona, pero viene en otro paquete (`@testing-library/user-event`) que no estaba instalado en el laboratorio; por eso aquí se usa `fireEvent`, que viene incluido.
 
@@ -510,6 +552,15 @@ La documentación de Testing Library recomienda `userEvent`, que imita mejor a u
 ```animacion
 a22-testing-library
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `render` | Crea el componente y espera a que se pinte | — |
+| `screen.getByRole` | Busca por rol y nombre visible, como una persona | `querySelector` frágil |
+| `fireEvent.click` | Toca el botón | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -534,7 +585,7 @@ describe('App con Testing Library', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App con Testing Library > muestra el total en 0 147ms
 
  Test Files  1 passed (1)
@@ -561,7 +612,7 @@ describe('App con Testing Library', () => { // findByText (abajo) espera a que a
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App con Testing Library > agrega un pan de bono 1152ms
 
  Test Files  1 passed (1)
@@ -590,7 +641,7 @@ describe('App con Testing Library', () => {
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/app.spec.ts
  ❯  mi-primera-app  src/app/app.spec.ts (1 test | 1 failed) 783ms
      × agrega un pan de bono 762ms
 
@@ -670,6 +721,14 @@ Un **signal** se lee en una prueba igual que en la aplicación: llamándolo. Un 
 a22-signals
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Probar un signal | Se llama y se compara el valor | — |
+| Probar un `computed` | Cambiar el signal y leer el calculado | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un signal suelto**
@@ -693,7 +752,7 @@ describe('signal y computed', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/doble.spec.ts
  ✓  mi-primera-app  src/app/doble.spec.ts > signal y computed > el computed se recalcula solo 6ms
 
  Test Files  1 passed (1)
@@ -727,7 +786,7 @@ describe('Carrito', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts
  ✓  mi-primera-app  src/app/carrito.spec.ts > Carrito > el total (computed) sigue a los productos 116ms
 
  Test Files  1 passed (1)
@@ -754,6 +813,15 @@ Una prueba no debe depender de un servidor real: puede estar apagado o cambiar s
 ```animacion
 a22-http
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `provideHttpClientTesting()` | Reemplaza el HTTP real por uno de mentira | La prueba saldría a internet |
+| `HttpTestingController` | Entrega y revisa cada petición | — |
+| `verify()` | Falla si quedó una petición sin responder | `Expected no open requests` pasa inadvertido |
+
 
 Más ejemplos, de a un escalón:
 
@@ -806,7 +874,7 @@ describe('Catalogo', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/catalogo.spec.ts
  ✓  mi-primera-app  src/app/catalogo.spec.ts > Catalogo > pide /api/productos y entrega lo que responde el servidor 46ms
 
  Test Files  1 passed (1)
@@ -855,7 +923,7 @@ describe('Catalogo', () => {
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/catalogo.spec.ts
  ❯  mi-primera-app  src/app/catalogo.spec.ts (2 tests | 1 failed) 125ms
      × olvida responder la petición 26ms
 
@@ -897,6 +965,14 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 ```animacion
 a22-http-resource
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `TestBed.tick()` | Hace que `httpResource` dispare su petición | `Expected one matching request, found none` |
+| `expectOne(…).flush(datos)` | Responde la petición de mentira | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -947,7 +1023,7 @@ describe('Productos', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/productos.spec.ts
  ✓  mi-primera-app  src/app/productos.spec.ts > Productos > httpResource guarda la respuesta en value() 76ms
 
  Test Files  1 passed (1)
@@ -984,7 +1060,7 @@ describe('Productos', () => {
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/productos.spec.ts
  ❯  mi-primera-app  src/app/productos.spec.ts (1 test | 1 failed) 71ms
      × httpResource guarda la respuesta en value() 65ms
 
@@ -1027,6 +1103,14 @@ Al tocar un botón, el dato cambia al instante, pero Angular pinta la página un
 a22-sin-whenstable
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clic sin `whenStable` | Se lee el HTML antes de que Angular lo actualice | El total sigue en 0 y la prueba falla |
+| `await fixture.whenStable()` después del clic | Espera la actualización | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
@@ -1051,7 +1135,7 @@ describe('App', () => {
 ```
 
 ```salida
-$ ng test --watch=false
+$ ng test --watch=false --include src/app/app.spec.ts
  ❯  mi-primera-app  src/app/app.spec.ts (1 test | 1 failed) 201ms
      × al tocar el botón el total sube a 2500 193ms
 
@@ -1103,7 +1187,7 @@ describe('App', () => {
 ```
 
 ```salida
-$ ng test --watch=false --reporters=verbose
+$ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
  ✓  mi-primera-app  src/app/app.spec.ts > App > al tocar el botón el total sube a 2500 52ms
 
  Test Files  1 passed (1)

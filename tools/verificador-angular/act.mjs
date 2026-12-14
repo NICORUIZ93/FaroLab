@@ -29,7 +29,7 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'tocarN') { await p.getByRole('button', { name: valor, exact: true }).nth(veces).click(); }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
   if (tipo === 'enter') await p.locator('input').first().press('Enter');
-  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }); const ln = p.getByRole('link', { name: valor, exact: true }); await (valor.startsWith('el bot') ? p.locator('button').first() : (await bt.count()) ? bt.first() : ln.first()).click(); await p.waitForTimeout(200); }
+  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }).or(p.getByRole('link', { name: valor, exact: true })); await (valor.startsWith('el bot') ? p.locator('button').first() : bt.first()).click(); await p.waitForTimeout(200); }
   marca = Date.now(); if (tipo !== 'tocarRapido') await p.waitForTimeout(150);
 }
 if (!JSON.parse(acc||'[]').some(a=>a[0].startsWith('esperar'))) await p.waitForTimeout(300);

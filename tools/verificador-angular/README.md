@@ -19,3 +19,6 @@ y `npx playwright install chromium` dentro de `web/`.
 
 Capítulos con servidor de práctica (M16 en adelante): el verificador escribe `api/servidor.mjs`, lo enciende,
 lo reinicia cuando la lección dice «Reinicia el servidor» y lo apaga para los resultados «con el servidor apagado».
+
+- `vtest.py <modulo.md> <proyecto>`: capítulos de pruebas unitarias; corre el `ng test` de cada bloque salida y compara nombres y cuentas.
+- `pwtest.py <modulo.md> <proyecto>`: capítulos E2E; compila, sirve en 4200 y corre cada `npx playwright test` de los bloques salida.
