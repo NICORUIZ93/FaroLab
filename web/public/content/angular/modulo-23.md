@@ -62,6 +62,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- La página que prueban los ejemplos E2E de este capítulo -->
 <h1>Panadería La Espiga</h1>
 @if (productos().length === 0) {
   <p>Cargando productos…</p>
@@ -70,6 +71,7 @@ export class App {
   @for (p of productos(); track p.id) {
     <li>
       {{ p.nombre }}: {{ p.precio }}
+      <!-- La clase boton-azul solo da estilo; las pruebas buscan el botón por su texto -->
       <button class="boton-azul" (click)="agregar(p)">Agregar {{ p.nombre }}</button>
     </li>
   }
@@ -98,17 +100,17 @@ Una persona entra, toca «Agregar Pan de bono» y «Agregar Mantecada», y lee e
 `e2e/tienda.spec.ts`
 
 ```ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test'; // page.goto('/') usa la dirección base de playwright.config.ts
 
-test('agregar dos productos y ver el total', async ({ page }) => {
+test('agregar dos productos y ver el total', async ({ page }) => { // Playwright abre un navegador real y recorre la app como un usuario
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click();
+  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click(); // Busca el botón por su rol y su nombre visible
   await page.getByRole('button', { name: 'Agregar Mantecada' }).click();
 
   await expect(page.getByText('En el carrito: 2')).toBeVisible();
-  await expect(page.getByText('Total: 5500')).toBeVisible();
+  await expect(page.getByText('Total: 5500')).toBeVisible(); // expect espera hasta que el texto aparezca o se acabe el tiempo
 });
 ```
 
@@ -184,7 +186,7 @@ export default defineConfig({
 ```ts
 import { test, expect } from '@playwright/test';
 
-test('la tienda abre', async ({ page }) => {
+test('la tienda abre', async ({ page }) => { // Primera prueba: solo comprueba que la página carga
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
 });
@@ -215,7 +217,7 @@ test('agregar dos productos y ver el total', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Agregar Pan de bono' }).click();
-  await page.getByRole('button', { name: 'Agregar Mantecada' }).click();
+  await page.getByRole('button', { name: 'Agregar Mantecada' }).click(); // La comprobación del total falla a propósito: 2500 + 3000 es 5500, no 5000
 
   await expect(page.getByText('En el carrito: 2')).toBeVisible();
   await expect(page.getByText('Total: 5000')).toBeVisible();
@@ -288,7 +290,7 @@ import { test, expect } from '@playwright/test';
 test('agregar un pan de bono', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
-  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click();
+  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click(); // Un solo clic: la prueba más pequeña que recorre el flujo de compra
   await expect(page.getByText('Total: 2500')).toBeVisible();
 });
 ```
@@ -313,7 +315,7 @@ La misma prueba buscando un botón llamado solo «Agregar».
 ```ts
 import { test, expect } from '@playwright/test';
 
-test('agregar un pan de bono', async ({ page }) => {
+test('agregar un pan de bono', async ({ page }) => { // Error a propósito más abajo: «Agregar» coincide con varios botones y Playwright no sabe cuál tocar
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
   await page.getByRole('button', { name: 'Agregar' }).click();
@@ -384,7 +386,7 @@ import { test, expect } from '@playwright/test';
 
 test('el clic espera a que aparezca el botón', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click();
+  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click(); // click espera solo a que el botón exista, sea visible y esté habilitado
   await expect(page.getByText('Total: 2500')).toBeVisible();
 });
 ```
@@ -409,7 +411,7 @@ El botón aparece un segundo después, y aun así pasa: `click()` esperó a que 
 ```ts
 import { test, expect } from '@playwright/test';
 
-test('cuenta los productos', async ({ page }) => {
+test('cuenta los productos', async ({ page }) => { // Error a propósito más abajo: count() cuenta en ese instante, sin esperar a que lleguen los productos
   await page.goto('/');
   const cuantos = await page.getByRole('listitem').count();
   expect(cuantos).toBe(3);
@@ -451,7 +453,7 @@ import { test, expect } from '@playwright/test';
 
 test('cuenta los productos', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByRole('listitem')).toHaveCount(3); // toHaveCount reintenta hasta que haya 3 elementos
 });
 ```
 
@@ -495,9 +497,11 @@ Agregar un pan de bono y revisar el total. Este código no se ejecutó en el lab
 `cypress/e2e/tienda.cy.ts`
 
 ```ts
+// La misma prueba en Cypress, para reconocerla en proyectos que lo usan
 describe('tienda', () => {
   it('agregar un pan de bono', () => {
     cy.visit('/');
+    // cy.contains busca un botón por su texto
     cy.contains('button', 'Agregar Pan de bono').click();
     cy.contains('Total: 2500');
   });
@@ -559,6 +563,7 @@ La prueba busca el botón por su clase, `.boton-azul`. Alguien cambió la clase 
   @for (p of productos(); track p.id) {
     <li>
       {{ p.nombre }}: {{ p.precio }}
+      <!-- Cambió la clase de estilo; el texto del botón sigue igual -->
       <button class="boton-verde" (click)="agregar(p)">Agregar {{ p.nombre }}</button>
     </li>
   }
@@ -570,7 +575,7 @@ La prueba busca el botón por su clase, `.boton-azul`. Alguien cambió la clase 
 `e2e/fragil.spec.ts`
 
 ```ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test'; // Error a propósito más abajo: el selector .boton-azul depende de una clase que cambió y ya no encuentra el botón
 
 test('agregar con un selector frágil', async ({ page }) => {
   await page.goto('/');
@@ -619,7 +624,7 @@ import { test, expect } from '@playwright/test';
 test('agregar un pan de bono', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Panadería La Espiga' })).toBeVisible();
-  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click();
+  await page.getByRole('button', { name: 'Agregar Pan de bono' }).click(); // Buscar por rol y nombre sobrevive a los cambios de estilo
   await expect(page.getByText('Total: 2500')).toBeVisible();
 });
 ```

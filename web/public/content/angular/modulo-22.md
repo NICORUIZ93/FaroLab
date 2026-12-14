@@ -32,15 +32,15 @@ Un proyecto recién creado con `ng new` ya trae un archivo de pruebas. Así vien
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
-describe('App', () => {
+describe('App', () => { // describe agrupa las pruebas de un mismo tema
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({ // TestBed arma un entorno de Angular solo para la prueba
       imports: [App],
     })
       .compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should create the app', () => { // it describe un caso; dentro van las comprobaciones
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
@@ -48,9 +48,9 @@ describe('App', () => {
 
   it('should render title', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    await fixture.whenStable(); // whenStable espera a que Angular termine de dibujar
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, mi-primera-app');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, mi-primera-app'); // Prueba generada por ng new: busca el título por defecto
   });
 });
 ```
@@ -112,7 +112,7 @@ function sumar(a: number, b: number) {
 
 describe('sumar', () => {
   it('suma dos precios', () => {
-    expect(sumar(2500, 2200)).toBe(4700);
+    expect(sumar(2500, 2200)).toBe(4700); // expect(valor).toBe(esperado): la prueba pasa si son iguales
   });
 });
 ```
@@ -135,7 +135,7 @@ La misma prueba, pero esperando 4800.
 
 ```ts
 function sumar(a: number, b: number) {
-  return a + b;
+  return a + b; // La suma es correcta; el error a propósito está en la prueba: espera 4800 y 2500 + 2200 es 4700
 }
 
 describe('sumar', () => {
@@ -184,13 +184,13 @@ Dos pruebas que comparan el mismo carrito con una lista igual: una con `toBe` y 
 `src/app/lista.spec.ts`
 
 ```ts
-describe('listas', () => {
+describe('listas', () => { // La primera prueba falla a propósito: toBe exige el mismo objeto y dos listas creadas por separado nunca lo son
   it('toBe compara si es el mismo objeto', () => {
     const carrito = [{ nombre: 'Pan de bono', precio: 2500 }];
     expect(carrito).toBe([{ nombre: 'Pan de bono', precio: 2500 }]);
   });
 
-  it('toEqual compara el contenido', () => {
+  it('toEqual compara el contenido', () => { // toEqual compara el contenido, que es lo que normalmente se quiere
     const carrito = [{ nombre: 'Pan de bono', precio: 2500 }];
     expect(carrito).toEqual([{ nombre: 'Pan de bono', precio: 2500 }]);
   });
@@ -270,6 +270,7 @@ export interface Producto {
 export class Carrito {
   private readonly lista = signal<Producto[]>([]);
   readonly items = this.lista.asReadonly();
+  // Valor derivado que las pruebas pueden comprobar
   readonly total = computed(() => this.lista().reduce((suma, p) => suma + p.precio, 0));
 
   agregar(p: Producto) {
@@ -286,6 +287,7 @@ import { Carrito } from './carrito';
 
 describe('Carrito', () => {
   it('empieza vacío', () => {
+    // TestBed.inject entrega el servicio como lo haría Angular
     const carrito = TestBed.inject(Carrito);
     expect(carrito.items()).toEqual([]);
   });
@@ -317,6 +319,7 @@ import { Carrito } from './carrito';
 describe('Carrito', () => {
   let carrito: Carrito;
 
+  // beforeEach corre antes de cada it: cada prueba recibe un carrito nuevo
   beforeEach(() => {
     carrito = TestBed.inject(Carrito);
   });
@@ -326,6 +329,7 @@ describe('Carrito', () => {
     expect(carrito.items()).toEqual([{ nombre: 'Pan de bono', precio: 2500 }]);
   });
 
+  // Las pruebas no comparten estado: esta no ve el producto de la anterior
   it('la prueba siguiente empieza con un carrito nuevo', () => {
     expect(carrito.items()).toEqual([]);
   });
@@ -381,6 +385,7 @@ import { Carrito } from './carrito';
   templateUrl: './app.html',
 })
 export class App {
+  // El componente que se prueba usa el servicio real
   carrito = inject(Carrito);
 }
 ```
@@ -390,6 +395,7 @@ export class App {
 ```html
 <button (click)="carrito.agregar({ nombre: 'Pan de bono', precio: 2500 })">Agregar pan de bono</button>
 <p>Productos: {{ carrito.items().length }}</p>
+<!-- Texto que las pruebas buscan en la página -->
 <p>Total: {{ carrito.total() }}</p>
 ```
 
@@ -401,10 +407,10 @@ import { App } from './app';
 
 describe('App', () => {
   it('muestra el total en 0', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(App); // createComponent dibuja el componente en una página de prueba
     await fixture.whenStable();
     const pagina = fixture.nativeElement as HTMLElement;
-    expect(pagina.textContent).toContain('Total: 0');
+    expect(pagina.textContent).toContain('Total: 0'); // Se revisa lo que ve el usuario, no las propiedades de la clase
   });
 });
 ```
@@ -432,10 +438,10 @@ import { App } from './app';
 describe('App', () => {
   it('al tocar el botón el total sube a 2500', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    await fixture.whenStable(); // El clic se simula sobre el botón real
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
-    await fixture.whenStable();
+    await fixture.whenStable(); // Hay que esperar otra vez a que se dibuje el cambio
     expect(pagina.textContent).toContain('Total: 2500');
   });
 });
@@ -468,7 +474,7 @@ describe('App', () => {
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
     await fixture.whenStable();
-    expect(pagina.querySelectorAll('p')[1].textContent).toBe('Total: 2500');
+    expect(pagina.querySelectorAll('p')[1].textContent).toBe('Total: 2500'); // Comprobación más estricta: el texto exacto de un elemento concreto
   });
 });
 ```
@@ -520,9 +526,9 @@ import { render, screen } from '@testing-library/angular';
 import { App } from './app';
 
 describe('App con Testing Library', () => {
-  it('muestra el total en 0', async () => {
+  it('muestra el total en 0', async () => { // Testing Library dibuja el componente con una sola función
     await render(App);
-    expect(screen.getByText('Total: 0')).toBeTruthy();
+    expect(screen.getByText('Total: 0')).toBeTruthy(); // Busca por el texto que ve el usuario, sin selectores CSS
   });
 });
 ```
@@ -545,10 +551,10 @@ $ ng test --watch=false --reporters=verbose
 import { fireEvent, render, screen } from '@testing-library/angular';
 import { App } from './app';
 
-describe('App con Testing Library', () => {
+describe('App con Testing Library', () => { // findByText (abajo) espera a que aparezca el texto
   it('agrega un pan de bono', async () => {
     await render(App);
-    fireEvent.click(screen.getByRole('button', { name: 'Agregar pan de bono' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar pan de bono' })); // getByRole busca el botón por su nombre accesible, como lo haría un lector de pantalla
     expect(await screen.findByText('Total: 2500')).toBeTruthy();
   });
 });
@@ -577,7 +583,7 @@ import { App } from './app';
 describe('App con Testing Library', () => {
   it('agrega un pan de bono', async () => {
     await render(App);
-    fireEvent.click(screen.getByRole('button', { name: 'Agregar pan' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar pan' })); // Error a propósito: no existe un botón con ese nombre exacto y la prueba falla
     expect(await screen.findByText('Total: 2500')).toBeTruthy();
   });
 });
@@ -677,6 +683,7 @@ import { computed, signal } from '@angular/core';
 
 describe('signal y computed', () => {
   it('el computed se recalcula solo', () => {
+    // Los signals se prueban sin TestBed: son funciones normales
     const cantidad = signal(1);
     const doble = computed(() => cantidad() * 2);
     cantidad.set(5);
@@ -711,6 +718,7 @@ describe('Carrito', () => {
   it('el total (computed) sigue a los productos', () => {
     const carrito = TestBed.inject(Carrito);
     carrito.agregar({ nombre: 'Pan de bono', precio: 2500 });
+    // El computed se actualiza con cada producto agregado
     expect(carrito.total()).toBe(2500);
     carrito.agregar({ nombre: 'Almojábana', precio: 2200 });
     expect(carrito.total()).toBe(4700);
@@ -769,6 +777,7 @@ export class Catalogo {
   private http = inject(HttpClient);
 
   productos() {
+    // get<Producto[]> le dice a TypeScript qué forma tiene la respuesta
     return this.http.get<Producto[]>('/api/productos');
   }
 }
@@ -785,12 +794,12 @@ import { Catalogo, Producto } from './catalogo';
 describe('Catalogo', () => {
   it('pide /api/productos y entrega lo que responde el servidor', () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting()], // provideHttpClientTesting reemplaza el servidor real por uno controlado por la prueba
     });
     const http = TestBed.inject(HttpTestingController);
     let recibidos: Producto[] = [];
     TestBed.inject(Catalogo).productos().subscribe((lista) => (recibidos = lista));
-    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]);
+    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]); // expectOne comprueba que se pidió esa dirección y flush entrega la respuesta falsa
     expect(recibidos).toEqual([{ nombre: 'Mantecada', precio: 3000 }]);
   });
 });
@@ -832,14 +841,14 @@ describe('Catalogo', () => {
 
   afterEach(() => http.verify());
 
-  it('pide /api/productos y entrega lo que responde el servidor', () => {
+  it('pide /api/productos y entrega lo que responde el servidor', () => { // verify falla si quedó alguna petición sin responder
     let recibidos: Producto[] = [];
     TestBed.inject(Catalogo).productos().subscribe((lista) => (recibidos = lista));
     http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]);
     expect(recibidos).toEqual([{ nombre: 'Mantecada', precio: 3000 }]);
   });
 
-  it('olvida responder la petición', () => {
+  it('olvida responder la petición', () => { // Error a propósito: esta prueba pide y no responde; verify la hace fallar
     TestBed.inject(Catalogo).productos().subscribe();
   });
 });
@@ -908,6 +917,7 @@ export interface Producto {
 
 @Injectable({ providedIn: 'root' })
 export class Productos {
+  // httpResource hace la petición al crearse el servicio
   lista = httpResource<Producto[]>(() => '/api/productos');
 }
 ```
@@ -928,8 +938,8 @@ describe('Productos', () => {
     });
     const http = TestBed.inject(HttpTestingController);
     const productos = TestBed.inject(Productos);
-    TestBed.tick();
-    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]);
+    TestBed.tick(); // tick hace que el resource lance su petición antes de buscarla
+    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]); // Espera a que Angular procese la respuesta
     await TestBed.inject(ApplicationRef).whenStable();
     expect(productos.lista.value()).toEqual([{ nombre: 'Mantecada', precio: 3000 }]);
   });
@@ -966,7 +976,7 @@ describe('Productos', () => {
     });
     const http = TestBed.inject(HttpTestingController);
     const productos = TestBed.inject(Productos);
-    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]);
+    http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]); // Error a propósito: sin TestBed.tick() la petición aún no existe y expectOne falla
     await TestBed.inject(ApplicationRef).whenStable();
     expect(productos.lista.value()).toEqual([{ nombre: 'Mantecada', precio: 3000 }]);
   });
@@ -1032,7 +1042,7 @@ import { App } from './app';
 describe('App', () => {
   it('al tocar el botón el total sube a 2500', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    await fixture.whenStable(); // Error a propósito: falta esperar a que se dibuje después del clic
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
     expect(pagina.textContent).toContain('Total: 2500');
@@ -1085,6 +1095,7 @@ describe('App', () => {
     await fixture.whenStable();
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
+    // Corregido: esperar antes de revisar el texto
     await fixture.whenStable();
     expect(pagina.textContent).toContain('Total: 2500');
   });

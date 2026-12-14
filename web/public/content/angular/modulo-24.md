@@ -30,9 +30,12 @@ Un token real que entregó el servidor de práctica, separado y leído.
 
 ```js
 const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmFAZXNwaWdhLmNvIiwibm9tYnJlIjoiQW5hIiwiaWF0IjoxNzk2NzY0MTkyLCJleHAiOjE3OTY3Njc3OTJ9.Msik5sw1Qs6r8D6WG1LxMDYGT3Po7_idvrOD38iJDgE';
+// Un JWT son tres partes separadas por puntos: cabecera, datos y firma
 const [header, payload, firma] = token.split('.');
+// atob decodifica Base64: cualquiera puede leer el contenido, por eso no se guardan secretos ahí
 console.log(JSON.parse(atob(header)));
 console.log(JSON.parse(atob(payload)));
+// La firma solo la puede comprobar el servidor, que conoce la clave
 console.log(firma);
 ```
 
@@ -59,7 +62,9 @@ Se lee `exp`, el momento en que vence, y se compara con la hora actual.
 ```js
 const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmFAZXNwaWdhLmNvIiwibm9tYnJlIjoiQW5hIiwiaWF0IjoxNzk2NzY0MTkyLCJleHAiOjE3OTY3Njc3OTJ9.Msik5sw1Qs6r8D6WG1LxMDYGT3Po7_idvrOD38iJDgE';
 const datos = JSON.parse(atob(token.split('.')[1]));
+// exp viene en segundos; Date usa milisegundos
 console.log(new Date(datos.exp * 1000).toISOString());
+// Comparar con la hora actual dice si el token ya venció
 console.log(datos.exp * 1000 > Date.now() ? 'vigente' : 'vencido');
 ```
 
@@ -230,6 +235,7 @@ import { provideHttpClient } from '@angular/common/http';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // HttpClient para hablar con el servidor de ingreso
     provideHttpClient(),
   ],
 };
@@ -267,6 +273,7 @@ export class App {
 
 ```html
 <button (click)="entrar('pandebono')">Entrar</button>
+<!-- Clave equivocada a propósito para ver la respuesta de error del servidor -->
 <button (click)="entrar('otra')">Clave mala</button>
 <p>{{ mensaje() }}</p>
 ```
@@ -364,9 +371,11 @@ import { Sesion } from './sesion';
   templateUrl: './app.html',
 })
 export class App {
+  // El servicio de sesión guarda el token y los datos del usuario
   sesion = inject(Sesion);
 
   entrar() {
+    // Credenciales de prueba del servidor local del curso
     this.sesion.iniciar('ana@espiga.co', 'pandebono');
   }
 }
@@ -375,6 +384,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Con sesión, usuario() trae los datos leídos del token -->
 @if (sesion.usuario(); as u) {
   <p>Hola, {{ u.nombre }} ({{ u.sub }})</p>
   <button (click)="sesion.cerrar()">Salir</button>
@@ -516,8 +526,10 @@ export class App {
 
   async verPedidos() {
     try {
+      // firstValueFrom convierte la petición en una promesa para usar await
       this.pedidos.set(await firstValueFrom(this.http.get<Pedido[]>(`${API}/api/pedidos`)));
       this.mensaje.set('');
+    // Sin token, el servidor responde 401 y se muestra el mensaje
     } catch {
       this.mensaje.set('El servidor no te dejó ver los pedidos');
     }
@@ -530,6 +542,7 @@ export class App {
 ```html
 @if (sesion.usuario(); as u) {
   <p>Hola, {{ u.nombre }} ({{ u.sub }})</p>
+  <!-- Esta petición necesita el token para que el servidor responda -->
   <button (click)="verPedidos()">Ver pedidos</button>
 } @else {
   <p>No has ingresado</p>
@@ -565,10 +578,12 @@ import { inject } from '@angular/core';
 import { Sesion } from './sesion';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  // Lee el token guardado por la sesión
   const token = inject(Sesion).token();
   if (!token) {
     return next(req);
   }
+  // Agrega Authorization: Bearer <token> a cada petición
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
 };
 ```
@@ -583,6 +598,7 @@ import { authInterceptor } from './auth.interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Desde ahora todas las peticiones pasan por el interceptor
     provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };
@@ -693,9 +709,11 @@ import { Sesion } from './sesion';
 
 export const sesionGuard: CanActivateFn = () => {
   const sesion = inject(Sesion);
+  // vigente() revisa que exista el token y que no haya vencido
   if (sesion.vigente()) {
     return true;
   }
+  // Un token vencido se descarta antes de mandar a /login
   sesion.cerrar();
   return inject(Router).createUrlTree(['/login']);
 };
@@ -724,12 +742,15 @@ export class Login {
   private sesion = inject(Sesion);
   private router = inject(Router);
   modelo = signal({ correo: '', clave: '' });
+  // Signal Forms: ambos campos son obligatorios
   ingreso = form(this.modelo, (c) => { required(c.correo); required(c.clave); });
   mensaje = signal('');
 
   async entrar() {
     try {
+      // Si el servidor rechaza la clave, iniciar lanza un error y cae en el catch
       await this.sesion.iniciar(this.modelo().correo, this.modelo().clave);
+      // Con sesión iniciada, va a la página protegida
       this.router.navigate(['/pedidos']);
     } catch {
       this.mensaje.set('Correo o clave incorrectos');
@@ -768,6 +789,7 @@ interface Pedido {
 })
 export class Pedidos {
   sesion = inject(Sesion);
+  // httpResource pide los pedidos; el interceptor agrega el token
   pedidos = httpResource<Pedido[]>(() => `${API}/api/pedidos`);
 }
 ```
@@ -782,7 +804,9 @@ import { sesionGuard } from './sesion.guard';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
+  // La ruta protegida exige sesión vigente
   { path: 'pedidos', component: Pedidos, canActivate: [sesionGuard] },
+  // La raíz lleva a pedidos; el guard decide si se puede entrar
   { path: '', redirectTo: 'pedidos', pathMatch: 'full' },
 ];
 ```
@@ -800,6 +824,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Router e interceptor juntos: navegación protegida y peticiones con token
     provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };
@@ -813,6 +838,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  // App solo muestra la página de la ruta actual
   imports: [RouterOutlet],
   templateUrl: './app.html',
 })
@@ -916,7 +942,9 @@ export class Pedidos {
   pedidos = httpResource<Pedido[]>(() => `${API}/api/pedidos`);
 
   salir() {
+    // Cerrar sesión borra el token…
     this.sesion.cerrar();
+    // …y lleva al formulario de ingreso
     this.router.navigate(['/login']);
   }
 }
@@ -955,10 +983,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     : req;
   return next(pedido).pipe(
     catchError((error: HttpErrorResponse) => {
+      // 401 con token: el servidor ya no lo acepta (venció o lo revocaron)
       if (error.status === 401 && token) {
+        // Se limpia la sesión y se manda a ingresar de nuevo
         sesion.cerrar();
         router.navigate(['/login']);
       }
+      // El error sigue su camino para que el componente también lo vea
       return throwError(() => error);
     }),
   );
@@ -1021,6 +1052,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Error a propósito: sin el interceptor, las peticiones salen sin token y el servidor responde 401
     provideHttpClient(),
   ],
 };
@@ -1054,6 +1086,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Corregido: el interceptor vuelve a agregar el token
     provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };
