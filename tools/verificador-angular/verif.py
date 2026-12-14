@@ -56,7 +56,7 @@ def build():
     r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
     out=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
     if srv is None:
-        srv=subprocess.Popen(['python3','-m','http.server','4301','--directory',os.path.join(proj,'dist',json.load(open(os.path.join(proj,'package.json')))['name'],'browser')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1)
+        srv=subprocess.Popen(['node','/home/claude/farolab/tools/verificador-angular/spa.mjs',os.path.join(proj,'dist',json.load(open(os.path.join(proj,'package.json')))['name'],'browser'),'4301'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1)
     return out, r.returncode
 def wait_build(t0):
     for _ in range(60):
@@ -151,6 +151,14 @@ for it in items:
                 cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
                 frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))
                 ma=re.match(r'^Así se ve después de tocar (.+?)[.:]',nxt0)
+                ruta=''
+                mr0=re.match(r'^En `localhost:4200(/[^`]*)`:$',L[k2].strip())
+                if mr0 and not acc: ruta=mr0.group(1)
+                mr=None if ruta else re.search(r'(?:Así se ve en|Así se ve al abrir|^Abre|^En|después de entrar a) `localhost:4200(/[^`]*)`(?: y tocar «?([^»:.]+)»?)?',nxt0)
+                if mr and not acc:
+                    ruta=mr.group(1)
+                    if mr.group(2): acc.append(['tocar',mr.group(2).strip(),1])
+                    frase=''
                 if nxt0.startswith('Así se ve el primer') and not acc: acc.append(['esperarDesdeAbrir',300])
                 if ma and not acc:
                     frase=''
@@ -200,8 +208,8 @@ for it in items:
                 if acc: ultimas_acc=list(acc)
                 for a in acc:
                     if a[0]=='tocar': ultimo_clic=a[1]
-                if acc:
-                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url,json.dumps(acc)],capture_output=True,text=True)
+                if acc or ruta:
+                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
                     m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout
                 else:
                     got,raw=page_text()

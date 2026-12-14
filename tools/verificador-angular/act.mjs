@@ -20,7 +20,7 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'reemplazar') { await p.locator('input').first().fill(''); await p.locator('input').first().pressSequentially(valor); continue; }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
   if (tipo === 'enter') await p.locator('input').first().press('Enter');
-  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) await (valor.startsWith('el bot') ? p.locator('button').first() : p.getByRole('button', { name: valor, exact: true })).click();
+  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }); const ln = p.getByRole('link', { name: valor, exact: true }); await (valor.startsWith('el bot') ? p.locator('button').first() : (await bt.count()) ? bt.first() : ln.first()).click(); await p.waitForTimeout(200); }
   marca = Date.now(); if (tipo !== 'tocarRapido') await p.waitForTimeout(150);
 }
 if (!JSON.parse(acc||'[]').some(a=>a[0].startsWith('esperar'))) await p.waitForTimeout(300);

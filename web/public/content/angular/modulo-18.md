@@ -18,6 +18,15 @@ Una aplicación Angular es una sola página HTML que cambia lo que muestra segú
 a18-provide-router
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `app.routes.ts` | Lista que une cada dirección con su componente | La dirección no mostraría nada distinto |
+| `provideRouter(routes)` | Activa el router con esa lista (ya viene de `ng new`) | — |
+| `title` en la ruta | Cambia el texto de la pestaña | La pestaña se queda con el título anterior |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las dos primeras páginas**
@@ -153,6 +162,14 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 a18-router-outlet
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<router-outlet />` | Hueco donde se pinta la página de la ruta | El router sabe qué mostrar pero no dónde |
+| Lo de fuera del outlet | Encabezado y pie que se quedan en todas las páginas | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin hueco, no aparece la página**
@@ -199,6 +216,8 @@ Así se ve en `localhost:4200/productos`. En `localhost:4200/` el encabezado sig
 <footer>La Espiga · Bogotá</footer>
 ```
 
+En `localhost:4200/productos`:
+
 ```resultado
 <header>Panadería La Espiga</header>
 <h1>Productos</h1>
@@ -226,6 +245,16 @@ Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia
 ```animacion
 a18-router-link
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `routerLink` | Cambia de página sin recargar | Un `href` normal recarga toda la aplicación |
+| `RouterLink` en `imports` | Hace que la plantilla entienda `routerLink` | El enlace queda sin `href` y no lleva a ningún lado |
+| `routerLinkActive` | Pone una clase al enlace de la página actual | — |
+| `[routerLinkActiveOptions]="{ exact: true }"` | Inicio solo se marca en `/` exacto | Inicio queda en negrita en todas las páginas |
+
 
 Más ejemplos, de a un escalón:
 
@@ -339,6 +368,8 @@ Ahora en `localhost:4200/productos` solo Productos está en negrita. Este menú 
 2. Cambia a los archivos del ejemplo 2, con `app.css` y abre `localhost:4200/productos`. Debes ver: los dos enlaces en negrita.
 3. Cambia `app.html` por el del ejemplo 3. Debes ver: solo «Productos» en negrita.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `RouterLink` de `imports` en `app.ts` (deja `[RouterOutlet]`) y guarda. Debes ver: «Inicio» y «Productos» siguen escritos, pero al tocarlos no pasa nada; en F12, Elements, la etiqueta `<a>` ya no tiene `href`. `ng build` no se queja. Vuelve a ponerlo.
+
 **Si no ves eso:** el enlace se dibuja pero no hace nada al tocarlo → falta `RouterLink` en los `imports` de `app.ts`. Ningún enlace queda en negrita → falta `RouterLinkActive` en los `imports` o la regla `.activo` no está en `app.css`.
 
 ### Tema 4: Parámetros de ruta: :id con withComponentInputBinding · Intermedio · 20 min
@@ -352,6 +383,15 @@ Un **parámetro de ruta** es un hueco en la dirección, escrito con dos puntos: 
 ```animacion
 a18-parametro-id
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `productos/:id` | Una ruta para todos los productos | Habría una ruta por producto |
+| `withComponentInputBinding()` | Entrega `:id` como `input()` del componente | El `input` queda vacío: «Producto » sin número |
+| `Number(this.id())` | Convierte el texto `'2'` en el número `2` | `===` nunca coincide y la página queda vacía |
+
 
 Más ejemplos, de a un escalón:
 
@@ -502,6 +542,8 @@ Así se ve en `localhost:4200/productos/2`. Sin `Number`, `===` compara el texto
 2. Crea `datos.ts`, cambia `productos.ts` (ejemplo 2), entra a `localhost:4200/productos` y toca «Almojábana». Debes ver: la dirección pasa a `/productos/2` y la página dice «Producto 2».
 3. Cambia `detalle.ts` por el del ejemplo 3 y abre `localhost:4200/productos/2`. Debes ver: «Almojábana» y «Precio: 2200».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja `provideRouter(routes)` sin `withComponentInputBinding()` y abre `localhost:4200/productos/2`. Debes ver: «Producto» sin número, y ningún error. Vuelve a ponerlo.
+
 **Si no ves eso:** sale «Producto » sin número → falta `withComponentInputBinding()` en `app.config.ts`, o el input no se llama `id` como en `productos/:id`. En el paso 3 la página queda vacía → falta `Number()` al comparar: el id llega como texto.
 
 ### Tema 5: Parámetros de query (?q=pan) · Intermedio · 15 min
@@ -515,6 +557,15 @@ Los **parámetros de query** van después de `?` en la dirección: `/productos?q
 ```animacion
 a18-query-params
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `?q=pan` | Dato opcional en la dirección | El filtro se perdería al compartir el enlace |
+| `[queryParams]` | Arma el `?q=` desde la plantilla | — |
+| `q()` con `??` | Vale `undefined` si no viene; `??` pone el texto de reemplazo | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -550,7 +601,7 @@ export class Productos {
 <p>Buscas: pan</p>
 ```
 
-Así se ve después de tocar «Solo pan»: la dirección es `localhost:4200/productos?q=pan`. En `localhost:4200/productos` dice «Buscas: todo», porque `q()` llega `undefined` y `??` pone el texto de reemplazo.
+Así se ve después de entrar a `localhost:4200/productos` y tocar «Solo pan»: la dirección es `localhost:4200/productos?q=pan`. En `localhost:4200/productos` dice «Buscas: todo», porque `q()` llega `undefined` y `??` pone el texto de reemplazo.
 
 **Ejemplo 2 · Filtrar la lista**
 
@@ -615,6 +666,15 @@ Para cambiar de página después de algo (guardar, pagar) en vez de con un enlac
 ```animacion
 a18-navigate
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `inject(Router)` | Permite cambiar de página desde código | Solo se podría navegar con enlaces |
+| `router.navigate([...])` | Arma la dirección con pedazos | — |
+| `router.navigateByUrl('…')` | Recibe la dirección completa | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -706,7 +766,7 @@ export class Detalle {
 <ul><li><a>Pan de bono</a></li></ul>
 ```
 
-Así se ve después de tocar «Ver panes»: la dirección es `localhost:4200/productos?q=pan`. Con `navigate` sería `this.router.navigate(['/productos'], { queryParams: { q: 'pan' } })`.
+Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes»: la dirección es `localhost:4200/productos?q=pan`. Con `navigate` sería `this.router.navigate(['/productos'], { queryParams: { q: 'pan' } })`.
 
 #### Comprueba que funciona
 
@@ -726,6 +786,14 @@ Las **rutas hijas** (children) son páginas dentro de otra página: `/cuenta/ped
 ```animacion
 a18-children
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `children` | Rutas dentro de otra ruta | Cada subpágina repetiría el menú de la cuenta |
+| `<router-outlet />` del padre | Hueco donde va la página hija | Las hijas no se verían |
+
 
 Más ejemplos, de a un escalón:
 
@@ -877,6 +945,14 @@ Una **redirección** (`redirectTo`) manda de una dirección a otra, por ejemplo 
 a18-redirect
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `redirectTo` | Manda una dirección a otra | — |
+| `pathMatch: 'full'` | Redirige solo si la dirección coincide completa | `NG04014` y página en blanco |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una dirección vieja que lleva a la nueva**
@@ -980,6 +1056,14 @@ Ir a una dirección que no está en las rutas. La página no cambia y la consola
 ```animacion
 a18-ruta-404
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `path: '**'` | Atrapa cualquier dirección que no exista | `NG04002: Cannot match any routes` |
+| Ponerla de última | Las rutas exactas se revisan primero | Si va primera, gana siempre |
+
 
 Más ejemplos, de a un escalón:
 

@@ -30,10 +30,10 @@ r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','developm
 out=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
 print('BUILD:', ' / '.join(l.strip() for l in out.splitlines() if 'ERROR' in l or 'WARNING' in l)[:500] or 'sin errores')
 if r.returncode==0:
-    subprocess.run('pkill -f "http.server 4301"',shell=True); 
-    srv=subprocess.Popen(['python3','-m','http.server','4301','--directory',os.path.join(proj,'dist','mi-primera-app','browser')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    subprocess.run('pkill -f "spa.mjs"',shell=True); 
+    srv=subprocess.Popen(['node','/home/claude/farolab/tools/verificador-angular/spa.mjs',os.path.join(proj,'dist','mi-primera-app','browser'),'4301'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     import time; time.sleep(0.8)
-    o=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs','http://localhost:4301/',acc],capture_output=True,text=True).stdout
+    o=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs','http://localhost:4301'+os.environ.get('RUTA','/'),acc],capture_output=True,text=True).stdout
     print(o.strip()[:600])
-    if expr: print('EXPR:',subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/eval.mjs','http://localhost:4301/','900',expr],capture_output=True,text=True).stdout.strip())
+    if expr: print('EXPR:',subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/eval.mjs','http://localhost:4301'+os.environ.get('RUTA','/'),'900',expr],capture_output=True,text=True).stdout.strip())
     srv.kill()
