@@ -18,6 +18,15 @@ Un **linkedSignal** (signal enlazado) es un signal que se puede cambiar con `set
 a11-linked-signal
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `linkedSignal(() => …)` | Valor que depende de otro signal pero que también se puede cambiar con `set` | Con `computed` no se podría elegir a mano |
+| `source` y `computation` | Separan de qué depende y cómo se recalcula | No se podría conservar la elección anterior |
+| Función, no valor | Angular la vuelve a ejecutar cuando cambia la lista | Con un valor fijo no hay nada que recalcular |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La forma corta**
@@ -140,6 +149,8 @@ Se reinicia bien, pero un computed no se puede cambiar: no tiene `update`. Con `
 2. Copia el `app.ts` del ejemplo 2, recarga y toca los dos botones en el mismo orden. Debes ver: «Elegido: Mantecada»: la elección se conservó.
 3. Copia el ejemplo 3 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'update' does not exist on type 'Signal<number>'.`
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `linkedSignal(this.productos()[0])` (sin `() =>`) y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` `linkedSignal` necesita una función para poder recalcular. Vuelve a `() => this.productos()[0]`.
+
 **Si no ves eso:** la terminal dice que no encuentra `linkedSignal` → falta en el `import` de `@angular/core`. En el paso 2 la terminal marca un error en `anterior.value` → olvidaste `anterior &&` al comienzo; la primera vez `anterior` es `undefined`.
 
 ### Tema 2: untracked() · Intermedio · 10 min
@@ -153,6 +164,15 @@ Dentro de un `effect` o un `computed`, cada signal que lees se vuelve una **depe
 ```animacion
 a11-untracked
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `untracked(signal)` | Lee un signal sin volverlo dependencia del effect | Cambiar el cliente dispararía el effect |
+| Se pasa el signal, sin `()` | `untracked` lo lee por dentro | Con `()` se le pasa un texto y no compila |
+| Dependencias del effect | Solo las lecturas normales lo vuelven a ejecutar | Se registran pedidos de más |
+
 
 Más ejemplos, de a un escalón:
 
@@ -241,6 +261,8 @@ Pero la consola tiene tres líneas: `Pedido: 1 panes para Ana`, `Pedido: 2 panes
 1. Copia el ejemplo 1 y abre la consola con F12. Toca «Uno más», «Cliente Luis» y otra vez «Uno más». Debes ver: cuatro líneas, entre ellas `Pedido: 2 panes para Luis`, la que disparó el cambio de cliente.
 2. Copia el `app.ts` del ejemplo 2, recarga y repite los tres clics. Debes ver: solo tres líneas, `Pedido: 1 panes para Ana`, `Pedido: 2 panes para Ana` y `Pedido: 3 panes para Luis`.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `untracked(this.cliente())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'string' is not assignable to parameter of type '() => unknown'.` Vuelve a `untracked(this.cliente)`.
+
 **Si no ves eso:** en el paso 2 siguen saliendo cuatro líneas → la línea todavía dice `${this.cliente()}`; cámbiala por `${untracked(this.cliente)}`, que pasa el signal sin llamarlo. Ves líneas de antes del cambio → la consola conservó lo anterior; recarga con F5 antes de los tres clics.
 
 ### Tema 3: afterRenderEffect() · Avanzado · 15 min
@@ -254,6 +276,15 @@ Pero la consola tiene tres líneas: `Pedido: 1 panes para Ana`, `Pedido: 2 panes
 ```animacion
 a11-after-render-effect
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `afterRenderEffect` | Corre después de dibujar, cuando el DOM ya refleja el signal | Se medirían elementos que aún no existen |
+| Lectura del signal dentro | Así sabe cuándo volver a correr | Correría una vez y nada más |
+| `#lista` en la plantilla | Es lo que encuentra `viewChild.required` | Falla con `NG0951` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -359,6 +390,8 @@ La primera línea solo lee el carrito, para que el efecto corra cada vez que cam
 1. Copia el ejemplo 1, abre la consola y toca «Agregar» dos veces. Debes ver: `0 en el carrito, 0 en la lista`, `1 en el carrito, 1 en la lista` y `2 en el carrito, 2 en la lista`.
 2. Copia el `app.ts` del ejemplo 2 y toca «Agregar» tres veces. Debes ver: tres «Pan de bono» en la lista; con muchos productos, la página baja sola hasta el último.
 
+3. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#lista` del `<ul>` y abre la página. Debes ver: en la consola, `NG0951`, y la lista no se dibuja. Vuelve a poner `#lista`.
+
 **Si no ves eso:** la consola muestra un error al abrir sobre una consulta obligatoria sin valor → el `#lista` no está en la `<ul>` o tiene otro nombre que el de `viewChild.required('lista')`. En el paso 2 la página no baja nunca → falta la línea `this.carrito();`; sin ella el efecto no vigila el carrito.
 
 ### Tema 4: resource() · Intermedio · 20 min
@@ -372,6 +405,15 @@ Un **resource** (recurso) guarda en signals un dato que llega **asíncrono**, es
 ```animacion
 a11-resource
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `resource({ params, loader })` | Carga datos asíncronos y los expone como signals | Habría que manejar la promesa y el estado a mano |
+| `params` | Cuando cambia, la carga se repite sola | Cambiar de producto no traería los datos nuevos |
+| `hasValue()` en la plantilla | Evita leer antes de que lleguen los datos | Se leería `undefined` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -514,6 +556,8 @@ Se arregla cambiando las tres palabras `request` por `params`.
 2. Crea `mantecada.json`, copia el `app.html` del ejemplo 2 y toca «Mantecada». Debes ver: «Mantecada: 3000». Toca «Pan de bono»: vuelve a «Pan de bono: 2500».
 3. Cambia `params` por `request` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2769: No overload matches this call.` y `'request' does not exist`.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la dirección a `` `/productos/${params}.jsn` `` y abre la página. Debes ver: la página sin el producto y, en la consola, `404 (File not found)`. El archivo no existe con esa extensión. Vuelve a `.json`.
+
 **Si no ves eso:** la página queda en blanco → el archivo no está en `public/productos/` o su nombre no coincide con el `id` (`pan-de-bono.json`); abre `http://localhost:4200/productos/pan-de-bono.json` y debe salir el JSON. Si creaste el archivo con el servidor encendido y no aparece, apágalo con Ctrl + C y vuelve a correr `npm start`.
 
 ### Tema 5: Estados de resource(): value(), isLoading(), error(), status() y reload() · Intermedio · 15 min
@@ -527,6 +571,15 @@ Un resource avisa qué está pasando con varios signals. `value()` es el dato; `
 ```animacion
 a11-resource-estados
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `status()` | Dice la etapa: `idle`, `loading`, `resolved`, `error`… | No se sabría si mostrar «cargando» o un error |
+| `error()` | Trae el error cuando la carga falla | El usuario ve la pantalla vacía sin explicación |
+| `undefined` en `params` | Pausa el resource: no pide nada | Se haría una petición con un valor vacío |
+
 
 Más ejemplos, de a un escalón:
 
@@ -718,6 +771,8 @@ Para ver la carga lenta en tu computador:
 2. Copia el ejemplo 2 y toca «Arepa». Debes ver: «Estado: error / cargando: false» y «Error: No existe arepa».
 3. Copia el ejemplo 3 y recarga. Debes ver: «Estado: idle / cargando: false» y ningún producto. En F12 → **Network**, pon «Slow 4G» y toca «Mantecada»: verás `loading` un momento y luego `resolved`.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 3 cambia `this.id() || undefined` por `this.id()` y abre la página. Debes ver: «Estado: error» y un `404` en la consola, en vez de `idle`: se pidió `/productos/.json`. Vuelve a poner `|| undefined`.
+
 **Si no ves eso:** en el paso 2 sale «Error:» con un mensaje sobre JSON en vez de «No existe arepa» → falta el `if (!respuesta.ok) { throw … }` del loader; sin él, falla al leer la página de Angular como JSON. En el paso 3 el estado no es `idle` → falta `|| undefined` en `params`, o el `id` no empieza vacío: `signal('')`.
 
 ### Tema 6: asReadonly() · Intermedio · 10 min
@@ -731,6 +786,15 @@ Para ver la carga lenta en tu computador:
 ```animacion
 a11-as-readonly
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `private` el signal escribible | Solo la clase puede cambiar la lista | Cualquier componente podría borrar el carrito |
+| `asReadonly()` | Expone la lista solo para leer | La plantilla podría llamar `set` |
+| Métodos públicos (`agregar`, `vaciar`) | Son la única forma de cambiar el estado | Las reglas del carrito se saltarían |
+
 
 Más ejemplos, de a un escalón:
 
@@ -873,6 +937,8 @@ Todo cambio pasa por un método de `Carrito`.
 2. Agrega el botón del ejemplo 2 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'set' does not exist on type 'Signal<string[]>'.`
 3. Copia el ejemplo 3, agrega dos almojábanas y toca «Vaciar». Debes ver: «Productos: 0» y la lista vacía.
 
+4. **Rompe y comprueba · 2 min:** en el `carrito.ts` del ejemplo 2 cambia `lista = this.items.asReadonly();` por `lista = this.items;` y ejecuta `ng build`. Debes ver: compila sin errores, y al tocar «Vaciar» el carrito queda en 0 desde afuera. Sin `asReadonly`, el error del ejemplo 2 desaparece y cualquiera puede cambiar la lista. Vuelve a ponerlo.
+
 **Si no ves eso:** en el paso 2 compila sin error → `lista` no tiene `.asReadonly()`; debe ser `lista = this.items.asReadonly();`. La terminal dice que `items` es privado → el HTML usa `carrito.items`; desde afuera se lee `carrito.lista()`.
 
 ### Tema 7: El error más común: leer value() con el resource en error · Básico · 10 min
@@ -886,6 +952,15 @@ Mientras un resource carga, `value()` vale `undefined`. Pero si el loader falló
 ```animacion
 a11-resource-error
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `error()` antes que `value()` | Leer `value()` con error lanza una excepción | La página se rompe |
+| `hasValue()` | Confirma que hay datos | Se leería un valor que no existe |
+| Mensaje para el usuario | Explica qué pasó | La pantalla queda vacía |
+
 
 Más ejemplos, de a un escalón:
 
