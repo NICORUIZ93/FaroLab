@@ -114,6 +114,10 @@ import { J12_BUILDER_INVARIANTES, J12_DECORATOR, J12_EVOLUCION_API, J12_STRATEGY
 import { J13_JPMS_MODULE_INFO, J13_JPMS_MODULE_PATH, J13_PLUGIN_CALIENTE, J13_SERVICELOADER } from './codigo-vivo/java-13';
 import { J14_GC_JIT, J14_JCMD_SIGTERM, J14_JFR_PROFILING, J14_JLINK_APPCDS, J14_JMH_BENCHMARK, J14_JVM_MEMORIA } from './codigo-vivo/java-14';
 import { J15_ARQUITECTURA_CAPAS, J15_CONCURRENCIA_H2, J15_HTTP_CALIENTE, J15_JAR_CALIDAD, J15_PUENTE_SPRING } from './codigo-vivo/java-15';
+import { SB23_OPENAPI_ALTA, SB23_OPENAPI_ERRORES, SB23_OPENAPI_JWT, SB23_OPENAPI_SCHEMA, SB23_OPENAPI_VIVO } from './codigo-vivo/spring-boot-23-openapi';
+import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_RECORD, SB24_LOMBOK_SEGURAS } from './codigo-vivo/spring-boot-24-lombok';
+import { SB25_MAPSTRUCT_IMPL, SB25_MAPSTRUCT_MAPPER, SB25_MAPSTRUCT_ORDEN, SB25_MAPSTRUCT_PORQUE, SB25_MAPSTRUCT_UNMAPPED } from './codigo-vivo/spring-boot-25-mapstruct';
+import { SB26_CALIDAD_CI, SB26_CALIDAD_VIVO, SB26_CHECKSTYLE, SB26_SONARQUBE, SB26_SPOTLESS } from './codigo-vivo/spring-boot-26-calidad';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -862,4 +866,24 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j15-http-caliente': { title: ANIMATION_TITLES['j15-http-caliente'], component: CodigoVivoComponent, inputs: { config: J15_HTTP_CALIENTE } },
   'j15-jar-calidad': { title: ANIMATION_TITLES['j15-jar-calidad'], component: CodigoVivoComponent, inputs: { config: J15_JAR_CALIDAD } },
   'j15-puente-spring': { title: ANIMATION_TITLES['j15-puente-spring'], component: CodigoVivoComponent, inputs: { config: J15_PUENTE_SPRING } },
+  'sb23-openapi-alta': { title: ANIMATION_TITLES['sb23-openapi-alta'], component: CodigoVivoComponent, inputs: { config: SB23_OPENAPI_ALTA } },
+  'sb23-openapi-schema': { title: ANIMATION_TITLES['sb23-openapi-schema'], component: CodigoVivoComponent, inputs: { config: SB23_OPENAPI_SCHEMA } },
+  'sb23-openapi-jwt': { title: ANIMATION_TITLES['sb23-openapi-jwt'], component: CodigoVivoComponent, inputs: { config: SB23_OPENAPI_JWT } },
+  'sb23-openapi-vivo': { title: ANIMATION_TITLES['sb23-openapi-vivo'], component: CodigoVivoComponent, inputs: { config: SB23_OPENAPI_VIVO } },
+  'sb23-openapi-errores': { title: ANIMATION_TITLES['sb23-openapi-errores'], component: CodigoVivoComponent, inputs: { config: SB23_OPENAPI_ERRORES } },
+  'sb24-lombok-record': { title: ANIMATION_TITLES['sb24-lombok-record'], component: CodigoVivoComponent, inputs: { config: SB24_LOMBOK_RECORD } },
+  'sb24-lombok-gradle': { title: ANIMATION_TITLES['sb24-lombok-gradle'], component: CodigoVivoComponent, inputs: { config: SB24_LOMBOK_GRADLE } },
+  'sb24-lombok-seguras': { title: ANIMATION_TITLES['sb24-lombok-seguras'], component: CodigoVivoComponent, inputs: { config: SB24_LOMBOK_SEGURAS } },
+  'sb24-lombok-entity': { title: ANIMATION_TITLES['sb24-lombok-entity'], component: CodigoVivoComponent, inputs: { config: SB24_LOMBOK_ENTITY } },
+  'sb24-lombok-javap': { title: ANIMATION_TITLES['sb24-lombok-javap'], component: CodigoVivoComponent, inputs: { config: SB24_LOMBOK_JAVAP } },
+  'sb25-mapstruct-porque': { title: ANIMATION_TITLES['sb25-mapstruct-porque'], component: CodigoVivoComponent, inputs: { config: SB25_MAPSTRUCT_PORQUE } },
+  'sb25-mapstruct-orden': { title: ANIMATION_TITLES['sb25-mapstruct-orden'], component: CodigoVivoComponent, inputs: { config: SB25_MAPSTRUCT_ORDEN } },
+  'sb25-mapstruct-mapper': { title: ANIMATION_TITLES['sb25-mapstruct-mapper'], component: CodigoVivoComponent, inputs: { config: SB25_MAPSTRUCT_MAPPER } },
+  'sb25-mapstruct-unmapped': { title: ANIMATION_TITLES['sb25-mapstruct-unmapped'], component: CodigoVivoComponent, inputs: { config: SB25_MAPSTRUCT_UNMAPPED } },
+  'sb25-mapstruct-impl': { title: ANIMATION_TITLES['sb25-mapstruct-impl'], component: CodigoVivoComponent, inputs: { config: SB25_MAPSTRUCT_IMPL } },
+  'sb26-calidad-ci': { title: ANIMATION_TITLES['sb26-calidad-ci'], component: CodigoVivoComponent, inputs: { config: SB26_CALIDAD_CI } },
+  'sb26-spotless': { title: ANIMATION_TITLES['sb26-spotless'], component: CodigoVivoComponent, inputs: { config: SB26_SPOTLESS } },
+  'sb26-checkstyle': { title: ANIMATION_TITLES['sb26-checkstyle'], component: CodigoVivoComponent, inputs: { config: SB26_CHECKSTYLE } },
+  'sb26-sonarqube': { title: ANIMATION_TITLES['sb26-sonarqube'], component: CodigoVivoComponent, inputs: { config: SB26_SONARQUBE } },
+  'sb26-calidad-vivo': { title: ANIMATION_TITLES['sb26-calidad-vivo'], component: CodigoVivoComponent, inputs: { config: SB26_CALIDAD_VIVO } },
 };

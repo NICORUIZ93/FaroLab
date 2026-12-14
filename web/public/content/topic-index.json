@@ -6488,6 +6488,94 @@
     ],
     "23": [
       {
+        "title": "Por qué OpenAPI 3 reemplaza documentos Word/Postman y alta de springdoc-openapi 3",
+        "fragment": "tema-1-por-que-openapi-3-reemplaza-documentos-word-postman-y-alta-de-springdoc-openapi-3"
+      },
+      {
+        "title": "Metadatos globales (@OpenAPIDefinition) y contratos con @Tag, @Operation y @Schema",
+        "fragment": "tema-2-metadatos-globales-openapidefinition-y-contratos-con-tag-operation-y-schema"
+      },
+      {
+        "title": "Seguridad Bearer JWT en Swagger UI y desactivación segura en producción",
+        "fragment": "tema-3-seguridad-bearer-jwt-en-swagger-ui-y-desactivacion-segura-en-produccion"
+      },
+      {
+        "title": "Prueba en caliente: ./gradlew bootRun, /v3/api-docs y /swagger-ui/index.html",
+        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-v3-api-docs-y-swagger-ui-index-html"
+      },
+      {
+        "title": "El error más común: olvidar permitir /v3/api-docs en SecurityFilterChain o exponer entidades JPA",
+        "fragment": "tema-5-el-error-mas-comun-olvidar-permitir-v3-api-docs-en-securityfilterchain-o-exponer-entidades-jpa"
+      }
+    ],
+    "24": [
+      {
+        "title": "Por qué Lombok sigue en repos corporativos y cuándo preferir record de Java 25",
+        "fragment": "tema-1-por-que-lombok-sigue-en-repos-corporativos-y-cuando-preferir-record-de-java-25"
+      },
+      {
+        "title": "Configurar Lombok 1.18.42+ en Gradle con compileOnly y annotationProcessor",
+        "fragment": "tema-2-configurar-lombok-1-18-42-en-gradle-con-compileonly-y-annotationprocessor"
+      },
+      {
+        "title": "Anotaciones seguras en servicios: @Slf4j, @RequiredArgsConstructor y @Builder",
+        "fragment": "tema-3-anotaciones-seguras-en-servicios-slf4j-requiredargsconstructor-y-builder"
+      },
+      {
+        "title": "La trampa mortal: por qué nunca poner @Data en una @Entity JPA",
+        "fragment": "tema-4-la-trampa-mortal-por-que-nunca-poner-data-en-una-entity-jpa"
+      },
+      {
+        "title": "Prueba en caliente: inspeccionar el bytecode con javap y ejecutar bootRun + curl",
+        "fragment": "tema-5-prueba-en-caliente-inspeccionar-el-bytecode-con-javap-y-ejecutar-bootrun-curl"
+      }
+    ],
+    "25": [
+      {
+        "title": "Por qué MapStruct evita copiar 20 campos a mano sin penalizar con reflexión",
+        "fragment": "tema-1-por-que-mapstruct-evita-copiar-20-campos-a-mano-sin-penalizar-con-reflexion"
+      },
+      {
+        "title": "Configurar MapStruct 1.6.3 y lombok-mapstruct-binding en el orden correcto en Gradle",
+        "fragment": "tema-2-configurar-mapstruct-1-6-3-y-lombok-mapstruct-binding-en-el-orden-correcto-en-gradle"
+      },
+      {
+        "title": "@Mapper(componentModel = \"spring\") y @Mapping entre dominio y record DTO",
+        "fragment": "tema-3-mapper-componentmodel-spring-y-mapping-entre-dominio-y-record-dto"
+      },
+      {
+        "title": "Regla de oro: unmappedTargetPolicy = ReportingPolicy.ERROR y mapeos personalizados",
+        "fragment": "tema-4-regla-de-oro-unmappedtargetpolicy-reportingpolicy-error-y-mapeos-personalizados"
+      },
+      {
+        "title": "Prueba en caliente: inspeccionar PedidoMapperImpl generado, ./gradlew test y bootRun + curl",
+        "fragment": "tema-5-prueba-en-caliente-inspeccionar-pedidomapperimpl-generado-gradlew-test-y-bootrun-curl"
+      }
+    ],
+    "26": [
+      {
+        "title": "Por qué las revisiones manuales fallan sin guardianes automáticos en ./gradlew check",
+        "fragment": "tema-1-por-que-las-revisiones-manuales-fallan-sin-guardianes-automaticos-en-gradlew-check"
+      },
+      {
+        "title": "Formato automático determinista con Spotless (spotlessCheck y spotlessApply)",
+        "fragment": "tema-2-formato-automatico-determinista-con-spotless-spotlesscheck-y-spotlessapply"
+      },
+      {
+        "title": "Reglas de estilo y complejidad con Checkstyle (config/checkstyle/checkstyle.xml)",
+        "fragment": "tema-3-reglas-de-estilo-y-complejidad-con-checkstyle-config-checkstyle-checkstyle-xml"
+      },
+      {
+        "title": "Análisis estático continuo y Quality Gates con SonarQube / SonarCloud en GitHub Actions",
+        "fragment": "tema-4-analisis-estatico-continuo-y-quality-gates-con-sonarqube-sonarcloud-en-github-actions"
+      },
+      {
+        "title": "Prueba en caliente: romper formato/reglas, ver fallar ./gradlew check y repararlo en vivo",
+        "fragment": "tema-5-prueba-en-caliente-romper-formato-reglas-ver-fallar-gradlew-check-y-repararlo-en-vivo"
+      }
+    ],
+    "27": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },

@@ -106,6 +106,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
 	implementation("org.springframework.boot:spring-boot-starter-cache")
 	implementation("org.springframework.boot:spring-boot-starter-data-redis")
+	// Habilita RabbitTemplate, @RabbitListener y declaración automática de colas/exchanges
 	implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -116,6 +117,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Con dev activo, Spring Boot arranca automáticamente los contenedores definidos en compose.yaml
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -157,13 +159,14 @@ services:
     ports:
       - '6379'
   rabbitmq:
+    # Incluye el plugin de consola web HTTP además del broker AMQP
     image: 'rabbitmq:4-management-alpine'
     environment:
       - 'RABBITMQ_DEFAULT_USER=reparto'
       - 'RABBITMQ_DEFAULT_PASS=secret'
     ports:
-      - '5672'
-      - '15672'
+      - '5672'   # Puerto binario AMQP usado por Spring Boot para publicar/consumir
+      - '15672'  # Consola web de RabbitMQ Management
 ```
 
 `src/main/java/co/reparto/api/mensajeria/RabbitConfig.java`
@@ -178,6 +181,10 @@ import org.springframework.amqp.core.TopicExchange;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Topología inicial en RabbitMQ: un exchange tipo Topic, una cola durable y su binding.
+ * Spring AMQP los declara automáticamente al abrir la primera conexión contra el broker.
+ */
 @Configuration
 public class RabbitConfig {
 
@@ -185,16 +192,19 @@ public class RabbitConfig {
     public static final String COLA_PEDIDOS = "pedidos.creados";
     public static final String CLAVE_CREADO = "pedido.creado";
 
+    // Recibe mensajes con una routing key y los enruta hacia las colas enlazadas
     @Bean
     TopicExchange reparto() {
         return new TopicExchange(EXCHANGE);
     }
 
+    // Cola física donde permanecen guardados los avisos hasta que un consumidor los confirme
     @Bean
     Queue pedidosCreados() {
         return new Queue(COLA_PEDIDOS);
     }
 
+    // Regla de enrutamiento: lo que llegue a "reparto" con "pedido.creado" entra a esta cola
     @Bean
     Binding pedidosCreadosBinding(Queue pedidosCreados, TopicExchange reparto) {
         return BindingBuilder.bind(pedidosCreados).to(reparto).with(CLAVE_CREADO);
@@ -264,17 +274,22 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+/**
+ * Escucha eventos internos de dominio y los publica al broker solo si la transacción SQL hizo commit.
+ */
 @Component
 public class PedidoPublisher {
 
     private static final Logger log = LoggerFactory.getLogger(PedidoPublisher.class);
 
+    // Cliente de Spring AMQP ya configurado hacia el exchange y serializer activo
     private final RabbitTemplate rabbit;
 
     public PedidoPublisher(RabbitTemplate rabbit) {
         this.rabbit = rabbit;
     }
 
+    // AFTER_COMMIT por defecto: evita mandar mensajes a RabbitMQ si la BD luego hace rollback
     @TransactionalEventListener
     public void publicar(PedidoCreado evento) {
         String mensaje = "Pedido " + evento.pedidoId() + " de " + evento.cliente();
@@ -344,11 +359,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
+/**
+ * Consumidor del módulo de despacho que reacciona a mensajes entrantes de la cola.
+ */
 @Component
 public class DespachoListener {
 
     private static final Logger log = LoggerFactory.getLogger(DespachoListener.class);
 
+    // Mantiene un hilo listener suscrito; si termina sin excepción envía ACK al broker
     @RabbitListener(queues = RabbitConfig.COLA_PEDIDOS)
     public void recibir(String mensaje) {
         log.info("Despacho recibió: {}", mensaje);
@@ -432,6 +451,7 @@ public class PedidoPublisher {
         this.rabbit = rabbit;
     }
 
+    // Enviamos el record completo sin convertidor JSON aún para comprobar qué falla con SimpleMessageConverter
     @TransactionalEventListener
     public void publicar(PedidoCreado evento) {
         rabbit.convertAndSend(RabbitConfig.EXCHANGE, RabbitConfig.CLAVE_CREADO, evento);
@@ -478,6 +498,7 @@ public class RabbitConfig {
     public static final String COLA_PEDIDOS = "pedidos.creados";
     public static final String CLAVE_CREADO = "pedido.creado";
 
+    // Reemplaza SimpleMessageConverter por JSON interoperable para poder enviar records Java
     @Bean
     MessageConverter jsonConverter() {
         return new JacksonJsonMessageConverter();
@@ -517,6 +538,7 @@ public class DespachoListener {
 
     private static final Logger log = LoggerFactory.getLogger(DespachoListener.class);
 
+    // Spring deserializa automáticamente el JSON entrante de vuelta al record PedidoCreado
     @RabbitListener(queues = RabbitConfig.COLA_PEDIDOS)
     public void recibir(PedidoCreado evento) {
         log.info("Despacho recibió el pedido {} para {} en {}",
@@ -602,11 +624,12 @@ public class RabbitConfig {
         return new TopicExchange(EXCHANGE);
     }
 
+    // Cola principal durable enlazada al exchange de mensajes muertos (DLX)
     @Bean
     Queue pedidosCreados() {
         return QueueBuilder.durable(COLA_PEDIDOS)
-                .deadLetterExchange(EXCHANGE_MUERTOS)
-                .deadLetterRoutingKey(COLA_MUERTOS)
+                .deadLetterExchange(EXCHANGE_MUERTOS)      // A dónde van los mensajes rechazados sin requeue
+                .deadLetterRoutingKey(COLA_MUERTOS)        // Clave fija para caer en la DLQ
                 .build();
     }
 
@@ -615,11 +638,13 @@ public class RabbitConfig {
         return BindingBuilder.bind(pedidosCreados).to(reparto).with(CLAVE_CREADO);
     }
 
+    // Exchange directo exclusivo para mensajes fallidos
     @Bean
     DirectExchange repartoDlx() {
         return new DirectExchange(EXCHANGE_MUERTOS);
     }
 
+    // Cola apartada para auditoría humana o reprocesamiento posterior
     @Bean
     Queue pedidosMuertos() {
         return new Queue(COLA_MUERTOS);
@@ -652,6 +677,7 @@ public class DespachoListener {
 
     @RabbitListener(queues = RabbitConfig.COLA_PEDIDOS)
     public void recibir(PedidoCreado evento) {
+        // AmqpRejectAndDontRequeueException evita devolver el mensaje a la cola principal y lo envía directo a la DLQ
         if (evento.direccion().contains("Soacha")) {
             throw new AmqpRejectAndDontRequeueException("Fuera de cobertura: " + evento.direccion());
         }
@@ -757,6 +783,7 @@ public class DespachoListener {
         if (evento.direccion().contains("Soacha")) {
             throw new AmqpRejectAndDontRequeueException("Fuera de cobertura: " + evento.direccion());
         }
+        // Error intencional para demostrar bucle infinito: falla si el cliente solo tiene una palabra ("Shakira")
         String apellido = evento.cliente().split(" ")[1];
         log.info("Despacho recibió el pedido {} para {} ({}) en {}",
                 evento.pedidoId(), evento.cliente(), apellido, evento.direccion());
@@ -813,9 +840,9 @@ spring:
     listener:
       simple:
         retry:
-          enabled: true
-          max-attempts: 3
-          initial-interval: 500ms
+          enabled: true            # Limita reintentos antes de rechazar hacia la DLQ
+          max-attempts: 3          # 1 intento inicial + 2 reintentos
+          initial-interval: 500ms  # Pausa corta entre fallos transitorios
   cache:
     redis:
       time-to-live: 10m
@@ -908,6 +935,7 @@ public class DespachoListener {
         if (evento.direccion().contains("Soacha")) {
             throw new AmqpRejectAndDontRequeueException("Fuera de cobertura: " + evento.direccion());
         }
+        // Guarda defensiva: si no hay espacio, evita IndexOutOfBounds y asigna etiqueta segura
         String[] partes = evento.cliente().split(" ");
         String apellido = partes.length > 1 ? partes[1] : "(sin apellido)";
         log.info("Despacho recibió el pedido {} para {} ({}) en {}",

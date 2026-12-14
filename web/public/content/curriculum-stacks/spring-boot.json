@@ -1961,13 +1961,265 @@
    "id": "23",
    "kind": "current",
    "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Por qué OpenAPI 3 reemplaza documentos Word/Postman y alta de springdoc-openapi 3",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 1,
+      "fragment": "tema-1-por-que-openapi-3-reemplaza-documentos-word-postman-y-alta-de-springdoc-openapi-3"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Metadatos globales (@OpenAPIDefinition) y contratos con @Tag, @Operation y @Schema",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 2,
+      "fragment": "tema-2-metadatos-globales-openapidefinition-y-contratos-con-tag-operation-y-schema"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Seguridad Bearer JWT en Swagger UI y desactivación segura en producción",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 3,
+      "fragment": "tema-3-seguridad-bearer-jwt-en-swagger-ui-y-desactivacion-segura-en-produccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: ./gradlew bootRun, /v3/api-docs y /swagger-ui/index.html",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 4,
+      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-v3-api-docs-y-swagger-ui-index-html"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: olvidar permitir /v3/api-docs en SecurityFilterChain o exponer entidades JPA",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 5,
+      "fragment": "tema-5-el-error-mas-comun-olvidar-permitir-v3-api-docs-en-securityfilterchain-o-exponer-entidades-jpa"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Por qué Lombok sigue en repos corporativos y cuándo preferir record de Java 25",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 1,
+      "fragment": "tema-1-por-que-lombok-sigue-en-repos-corporativos-y-cuando-preferir-record-de-java-25"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Configurar Lombok 1.18.42+ en Gradle con compileOnly y annotationProcessor",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 2,
+      "fragment": "tema-2-configurar-lombok-1-18-42-en-gradle-con-compileonly-y-annotationprocessor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Anotaciones seguras en servicios: @Slf4j, @RequiredArgsConstructor y @Builder",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 3,
+      "fragment": "tema-3-anotaciones-seguras-en-servicios-slf4j-requiredargsconstructor-y-builder"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La trampa mortal: por qué nunca poner @Data en una @Entity JPA",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 4,
+      "fragment": "tema-4-la-trampa-mortal-por-que-nunca-poner-data-en-una-entity-jpa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: inspeccionar el bytecode con javap y ejecutar bootRun + curl",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 5,
+      "fragment": "tema-5-prueba-en-caliente-inspeccionar-el-bytecode-con-javap-y-ejecutar-bootrun-curl"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Por qué MapStruct evita copiar 20 campos a mano sin penalizar con reflexión",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 1,
+      "fragment": "tema-1-por-que-mapstruct-evita-copiar-20-campos-a-mano-sin-penalizar-con-reflexion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Configurar MapStruct 1.6.3 y lombok-mapstruct-binding en el orden correcto en Gradle",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 2,
+      "fragment": "tema-2-configurar-mapstruct-1-6-3-y-lombok-mapstruct-binding-en-el-orden-correcto-en-gradle"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "@Mapper(componentModel = \"spring\") y @Mapping entre dominio y record DTO",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 3,
+      "fragment": "tema-3-mapper-componentmodel-spring-y-mapping-entre-dominio-y-record-dto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Regla de oro: unmappedTargetPolicy = ReportingPolicy.ERROR y mapeos personalizados",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 4,
+      "fragment": "tema-4-regla-de-oro-unmappedtargetpolicy-reportingpolicy-error-y-mapeos-personalizados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: inspeccionar PedidoMapperImpl generado, ./gradlew test y bootRun + curl",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 5,
+      "fragment": "tema-5-prueba-en-caliente-inspeccionar-pedidomapperimpl-generado-gradlew-test-y-bootrun-curl"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Por qué las revisiones manuales fallan sin guardianes automáticos en ./gradlew check",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 1,
+      "fragment": "tema-1-por-que-las-revisiones-manuales-fallan-sin-guardianes-automaticos-en-gradlew-check"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Formato automático determinista con Spotless (spotlessCheck y spotlessApply)",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 2,
+      "fragment": "tema-2-formato-automatico-determinista-con-spotless-spotlesscheck-y-spotlessapply"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reglas de estilo y complejidad con Checkstyle (config/checkstyle/checkstyle.xml)",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 3,
+      "fragment": "tema-3-reglas-de-estilo-y-complejidad-con-checkstyle-config-checkstyle-checkstyle-xml"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Análisis estático continuo y Quality Gates con SonarQube / SonarCloud en GitHub Actions",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 4,
+      "fragment": "tema-4-analisis-estatico-continuo-y-quality-gates-con-sonarqube-sonarcloud-en-github-actions"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba en caliente: romper formato/reglas, ver fallar ./gradlew check y repararlo en vivo",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 5,
+      "fragment": "tema-5-prueba-en-caliente-romper-formato-reglas-ver-fallar-gradlew-check-y-repararlo-en-vivo"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "kind": "current",
+   "title": null,
    "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 1,
       "fragment": "tema-1-donde-estamos"
      },
@@ -1978,7 +2230,7 @@
      "title": "Entregar un pedido",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 2,
       "fragment": "tema-2-entregar-un-pedido"
      },
@@ -1989,7 +2241,7 @@
      "title": "El evento PedidoEntregado",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 3,
       "fragment": "tema-3-el-evento-pedidoentregado"
      },
@@ -2000,7 +2252,7 @@
      "title": "La prueba de punta a punta",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 4,
       "fragment": "tema-4-la-prueba-de-punta-a-punta"
      },
@@ -2011,7 +2263,7 @@
      "title": "Todo el flujo con bootRun y curl",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 5,
       "fragment": "tema-5-todo-el-flujo-con-bootrun-y-curl"
      },
@@ -2022,7 +2274,7 @@
      "title": "La imagen Docker del proyecto",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 6,
       "fragment": "tema-6-la-imagen-docker-del-proyecto"
      },
@@ -2033,7 +2285,7 @@
      "title": "El error más común: la aplicación en Docker no encuentra la base de datos",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "27",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-la-aplicacion-en-docker-no-encuentra-la-base-de-datos"
      },
