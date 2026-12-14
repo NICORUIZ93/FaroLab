@@ -1,7 +1,7 @@
 #!/bin/bash
 # ship2.sh <modulo> "<mensaje>": verifica de nuevo todos los ejemplos, valida y sube
 set -e; cd /home/claude/farolab; m=$1
-pkill -f "spa.mjs" || true; tools/verificador-angular/fresh.sh vv
+pkill -f "node .*spa[.]mjs" || true; tools/verificador-angular/fresh.sh vv
 CONF=${CONF:-production} python3 tools/verificador-angular/verif.py web/public/content/angular/modulo-$m.md ~/labs/angular/vv 2>&1 | tail -1 | tee /tmp/r.txt
 grep -q "diferencias=0" /tmp/r.txt
 (cd web && npm run -s validate:content 2>&1 | grep -q "0 errores, 0 advertencias") || { echo "validate FALLA"; exit 1; }; echo "validate ok"
