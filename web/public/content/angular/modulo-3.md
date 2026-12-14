@@ -18,6 +18,15 @@ El **workspace** es la carpeta del proyecto. En la raíz están los archivos de 
 ng-estructura
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `src/app/` | Guarda los componentes y la configuración de la app | No habría un lugar claro para el código propio |
+| `public/` | Sus archivos se sirven tal cual, sin compilar | Una imagen o un texto fuera de `public/` no se puede abrir por su dirección |
+| `angular.json` y `package.json` | Configuran cómo se construye la app y qué paquetes usa | `ng serve` y `npm start` no sabrían qué compilar |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Ver qué hay en el proyecto**
@@ -61,6 +70,8 @@ Lo que está en `public/` se sirve desde la raíz: `public/horario.txt` se pide 
 1. En la terminal de VS Code, dentro de `mi-primera-app`, escribe `ls src/app`. Debes ver: `app.config.ts  app.css  app.html  app.routes.ts  app.spec.ts  app.ts`.
 2. Crea `public/horario.txt` con el texto del ejemplo 2 y guárdalo. Con `npm start` encendido, abre `http://localhost:4200/horario.txt`. Debes ver: «Horario: de 6 a. m. a 8 p. m.».
 
+3. **Rompe y comprueba · 2 min:** cambia el nombre de `public/horario.txt` a `public/horario2.txt` y vuelve a abrir `http://localhost:4200/horario.txt`. Debes ver: el servidor responde 404, porque ya no hay ningún archivo con ese nombre en `public/`. Devuélvele el nombre y el texto vuelve a aparecer.
+
 **Si no ves eso:** `ls` dice que `src` no existe → la terminal está en otra carpeta; entra con `cd mi-primera-app`. En el paso 2 sale la página de Angular en vez del texto → guardaste el archivo en `src/` o en la raíz; va dentro de `public/`, y luego apaga el servidor con Ctrl + C y vuelve a correr `npm start`.
 
 ### Tema 2: index.html, main.ts y bootstrapApplication · Básico · 15 min
@@ -82,6 +93,17 @@ flowchart LR
 ```animacion
 ng-arranque
 ```
+
+![Captura real: con app.html del ejemplo 1, la página solo muestra el título «Panadería La Espiga»](./figures/m03-solo-titulo.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<app-root>` en `index.html` | Marca el lugar donde Angular dibuja la aplicación | Angular no encuentra dónde dibujar y la página queda en blanco |
+| `bootstrapApplication(App, appConfig)` | Arranca la app con el componente raíz y su configuración | Nada se dibuja: no hay quién empiece |
+| `selector` del componente raíz | Debe ser igual a la etiqueta de `index.html` | Con otro nombre, Angular no encuentra la etiqueta (`NG05104`) |
+
 
 Más ejemplos, de a un escalón:
 
@@ -221,6 +243,8 @@ ERROR RuntimeError: NG05104: The selector "app-tienda" did not match any element
 2. Cambia el `<title>` de `src/index.html` como en el ejemplo 2 y guarda. Debes ver: la pestaña del navegador dice «Panadería La Espiga».
 3. Cambia el selector de `app.ts` a `'app-tienda'`, guarda y abre la consola con F12. Debes ver: la página en blanco y `NG05104: The selector "app-tienda" did not match any elements`. Vuelve a `'app-root'`: el título regresa.
 
+4. **Rompe y comprueba · 2 min:** en `src/index.html` borra la línea `<app-root></app-root>` y guarda. Debes ver: la página en blanco y, en la consola (F12), `NG05104: The selector "app-root" did not match any elements`. Es el mismo error del paso 3, pero ahora falta la etiqueta en vez de cambiar el selector. Vuelve a poner la línea y regresa el título.
+
 **Si no ves eso:** la pestaña no cambia en el paso 2 → el navegador guardó la página vieja; recarga con F5. En el paso 3 la página sigue normal → no guardaste `app.ts` (la pestaña de VS Code muestra un punto blanco); guarda con Ctrl + S.
 
 ### Tema 3: app.config.ts y los providers · Básico · 10 min
@@ -234,6 +258,17 @@ ERROR RuntimeError: NG05104: The selector "app-tienda" did not match any element
 ```animacion
 a03-app-config
 ```
+
+![Captura real: con LOCALE_ID es-CO registrado, el precio se ve como «$ 2.500,00»](./figures/m03-precio-es-co.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `providers` en `app.config.ts` | Configuran servicios y valores para toda la aplicación | Cada componente tendría que configurarse por separado |
+| `registerLocaleData(localeEsCo)` | Carga los datos de idioma de Colombia: separadores, moneda y fechas | Angular no sabe formatear en es-CO y lanza `NG0701` |
+| `{ provide: LOCALE_ID, useValue: 'es-CO' }` | Fija el idioma por defecto de los pipes | Los precios salen con formato de Estados Unidos (`COP2,500.00`) |
+
 
 Más ejemplos, de a un escalón:
 
@@ -361,6 +396,8 @@ ERROR RuntimeError: NG0701: Missing locale data for the locale "es-CO".
 2. Cambia `app.config.ts` por el del ejemplo 2 y guarda. Debes ver: «Pan de bono: $ 2.500,00»: el provider cambió el idioma de toda la aplicación.
 3. Borra las líneas de `registerLocaleData` como en el ejemplo 3, guarda y abre la consola con F12. Debes ver: `NG0701: Missing locale data for the locale "es-CO".` y solo el título en la página.
 
+4. **Rompe y comprueba · 2 min:** con la configuración del ejemplo 2, quita `: 'COP'` del pipe en `app.html` (`{{ precio | currency }}`) y guarda. Debes ver: «Pan de bono: US$ 2.500,00»: el formato es colombiano, pero la moneda por defecto de Angular es el dólar. Vuelve a escribir `currency: 'COP'` y regresa «$ 2.500,00».
+
 **Si no ves eso:** el precio no cambia de formato en el paso 2 → `app.config.ts` no se guardó o el provider quedó fuera de los corchetes de `providers`; revisa la coma antes de `{ provide: LOCALE_ID, … }`. La terminal marca un error en `'@angular/common/locales/es-CO'` → hay un error de escritura en esa ruta; cópiala tal cual.
 
 ### Tema 4: ng generate · Básico · 15 min
@@ -374,6 +411,15 @@ ERROR RuntimeError: NG0701: Missing locale data for the locale "es-CO".
 ```animacion
 ng-generate
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng g c <nombre>` | Crea la carpeta y los cuatro archivos del componente con nombres consistentes | Habría que crear y nombrar cada archivo a mano, fácil de equivocar |
+| Ruta en el nombre (`paginas/inicio`) | Crea las subcarpetas en el mismo paso | Los componentes quedarían todos sueltos en `src/app/` |
+| `--dry-run` | Muestra qué se crearía sin tocar nada | Una prueba equivocada llena el proyecto de archivos que luego hay que borrar |
+
 
 Más ejemplos, de a un escalón:
 
@@ -440,6 +486,8 @@ La CLI no crea nada. Escribe `ng g c inicio` (o `ng g component inicio`). `ng g 
 2. Ejecuta `ng g c paginas/inicio --dry-run`. Debes ver: cuatro líneas `CREATE` y al final `NOTE: The "--dry-run" option means no changes were made.`; la carpeta `paginas` no aparece en VS Code.
 3. Ejecuta `ng g componente inicio`. Debes ver: `Error: Unknown argument: inicio`.
 
+4. **Rompe y comprueba · 2 min:** ejecuta otra vez `ng g c saludo`, cuando la carpeta `saludo` ya existe. Debes ver: `A merge conflicted on path "/src/app/saludo/saludo.spec.ts".` y ningún archivo nuevo: la CLI no pisa un componente que ya existe. Usa otro nombre (por ejemplo `ng g c saludo-dos --dry-run`) y vuelven las líneas `CREATE`.
+
 **Si no ves eso:** la CLI responde que el comando debe ejecutarse dentro de un workspace de Angular → estás fuera del proyecto; entra con `cd mi-primera-app`. La carpeta `paginas` sí aparece en el paso 2 → olvidaste `--dry-run`; bórrala a mano si no la quieres.
 
 ### Tema 5: Standalone, sin NgModules · Básico · 10 min
@@ -453,6 +501,17 @@ Un **componente standalone** (independiente) declara en su propio `imports` lo q
 ```animacion
 ng-standalone
 ```
+
+![Captura real: App importa Saludo y la página muestra «Panadería La Espiga» y «saludo works!»](./figures/m03-saludo.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `import { Saludo } from …` | Trae la clase del archivo donde vive (TypeScript) | El compilador no sabe qué es `Saludo`: `TS2304` |
+| `imports: [Saludo]` | Permite usar `<app-saludo>` en la plantilla de este componente | La plantilla no reconoce la etiqueta: `NG8001` |
+| Componente standalone | Cada componente declara lo que usa, sin un `NgModule` intermedio | Habría que mantener un módulo con la lista de todos los componentes |
+
 
 Más ejemplos, de a un escalón:
 
@@ -599,5 +658,7 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 1. Copia el `app.ts` y el `app.html` del ejemplo 1 (necesitas el `Saludo` del tema 4) y guarda. Debes ver: «Panadería La Espiga» y debajo «saludo works!».
 2. Quita `Saludo` del `imports` como en el ejemplo 2 y ejecuta `ng build`. Debes ver: `NG8001: 'app-saludo' is not a known element`.
 3. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
+
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
 
 **Si no ves eso:** en el paso 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
