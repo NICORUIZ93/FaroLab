@@ -129,6 +129,7 @@ for it in items:
                     NUMV={'una vez':1,'dos veces':2,'tres veces':3,'cuatro veces':4,'cinco veces':5,'seis veces':6}
                     for mm in re.finditer(r'«([^»]+)»(?: (una vez|dos veces|tres veces|cuatro veces|cinco veces|seis veces))?',prev[prev.index('tocar'):]):
                         acc.append(['tocar',mm.group(1),NUMV.get(mm.group(2),1)])
+                    if 'recarg' in prev: acc.append(['recargar'])
                     prev='__hecho__'
                 cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
                 frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))

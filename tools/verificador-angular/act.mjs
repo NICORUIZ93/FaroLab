@@ -12,6 +12,7 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'esperarDesdeAbrir') { const falta = valor + 150 - (Date.now() - t0); if (falta > 0) await p.waitForTimeout(falta); continue; }
   if (tipo === 'esperarDesdeClic') { const falta = valor - (Date.now() - marca); if (falta > 0) await p.waitForTimeout(falta); continue; }
   if (tipo === 'lento') continue;
+  if (tipo === 'recargar') { await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400); continue; }
   if (tipo === 'offline') { await ctx.setOffline(true); continue; }
   if (tipo === 'esperar') { await p.waitForTimeout(valor); continue; }
   if (tipo === 'teclas') { await p.locator('input').first().pressSequentially(valor); continue; }
