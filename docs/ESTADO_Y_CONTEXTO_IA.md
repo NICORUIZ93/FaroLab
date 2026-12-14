@@ -98,7 +98,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Qué falta exactamente y por qué |
 |---|---:|---:|---:|---:|---|
 | **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
-| **`angular`** | 35 / 35 | 272 | 13 (M0, M3, M4, M5) | 87 % (796/915) | Migración v4 completa en M0–M10: tablas, «Rompe y comprueba» y todos los ejemplos ejecutados en Angular 22.3.1 con build de producción, clics, tiempos, red lenta y desconexión reales (M7 18/18, M8 19/19, M9 22/22, M10 18/18). Falta M11–M34, comentar M30–M34 y capítulos corporativos |
+| **`angular`** | 35 / 35 | 272 | 13 (M0, M3, M4, M5) | 87 % (796/915) | Migración v4 completa en M0–M11: tablas, «Rompe y comprueba» y todos los ejemplos ejecutados en Angular 22.3.1 con build de producción, clics, tiempos, red lenta y desconexión reales (M7 18/18, M8 19/19, M9 22/22, M10 18/18, M11 18/18). Falta M12–M34, comentar M30–M34 y capítulos corporativos |
 
 ### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
 
