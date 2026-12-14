@@ -100,7 +100,22 @@ for it in items:
                 prev=''
                 k2=line-2
                 while k2>0 and not L[k2].strip(): k2-=1
-                if re.search(r'tocar (los dos botones|también el segundo)',L[k2]):
+                linea=L[k2]
+                NUMW={'uno':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
+                ms_=re.search(r'[Aa] los (uno|dos|tres|cuatro|cinco) segundos y medio',linea)
+                if ms_:
+                    acc.append(['esperarDesdeAbrir',NUMW[ms_.group(1)]*1000+500]); prev='__hecho__'
+                elif 'escribir «pan» seguido, esperar, borrar la n y volverla a poner rápido' in linea:
+                    acc+=[['esperar',500],['teclas','pan'],['esperar',600],['borrar',1],['teclas','n'],['esperar',600]]; prev='__hecho__'
+                elif 'Con lo mismo escrito' in linea and ultimas_acc:
+                    acc+=ultimas_acc; prev='__hecho__'
+                elif 'Se escribió «pan», a los 0,7 segundos se cambió por «man» y se esperaron 3,6 segundos' in linea:
+                    acc+=[['teclas','pan'],['esperar',700],['reemplazar','man'],['esperar',3600]]; prev='__hecho__'
+                elif 'tocar el botón dos veces' in linea:
+                    acc+=[['tocarIdx',0],['tocarIdx',0]]; prev='__hecho__'
+                elif 'agregar un pan y esperar un rato' in linea:
+                    acc+=[['tocarIdx',0],['esperarDesdeAbrir',4200]]; prev='__hecho__'
+                elif re.search(r'tocar (los dos botones|también el segundo)',L[k2]):
                     acc+= [['tocarIdx',0],['tocarIdx',1]]; prev='__hecho__'
                 elif 'mismos' in L[k2] and 'clics' in L[k2] and ultimas_acc:
                     acc+= ultimas_acc; prev='__hecho__'

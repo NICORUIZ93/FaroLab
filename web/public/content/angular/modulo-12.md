@@ -18,6 +18,15 @@ Un signal tiene un valor ahora. Un **Observable** es un **flujo** (stream): entr
 a12-observable
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Observable | Un flujo de valores que llegan con el tiempo | No habría forma de representar eventos que se repiten |
+| `subscribe()` | Arranca el flujo y recibe cada valor | Sin suscripción, el observable no hace nada |
+| `of(…)` / `interval(…)` | Crean flujos de ejemplo: valores fijos o uno por segundo | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres precios que llegan uno tras otro**
@@ -101,6 +110,8 @@ El primer valor (0) llega al cumplirse el primer segundo; por eso a los 3,5 segu
 1. Copia el ejemplo 1 en `src/app/app.ts` y `src/app/app.html`, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Llegaron: 2500, 2200, 3000».
 2. Cambia al ejemplo 2, guarda y espera sin tocar nada. Debes ver: «Segundos: 2» hacia los tres segundos y medio, y el número sigue subiendo solo.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea del `.subscribe(…)` (deja `of(2500, 2200, 3000)` sin suscribir) y guarda. Debes ver: «Llegaron:» sin ningún precio y ningún error. Un observable no emite hasta que alguien se suscribe. Vuelve a poner el `subscribe`.
+
 **Si no ves eso:** la terminal de `npm start` marca que no encuentra `of` o `interval` → falta ese nombre en `import { ... } from 'rxjs'`. La página no cambia al guardar → el servidor quedó apagado: vuelve a ejecutar `npm start` en la carpeta del proyecto.
 
 ### Tema 2: Operadores: pipe(), map() y filter() · Básico · 15 min
@@ -114,6 +125,15 @@ Un **operador** es una función de RxJS que se pone en el camino del flujo. Se p
 ```animacion
 a12-map-filter
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `pipe()` | Encadena operadores entre el observable y el `subscribe` | Toda la transformación iría dentro del `subscribe` |
+| `map` | Transforma cada valor | Habría que modificar los valores a mano |
+| `filter` | Deja pasar solo los que cumplen | Llegarían valores que no interesan |
+
 
 Más ejemplos, de a un escalón:
 
@@ -194,6 +214,8 @@ La almojábana (2200) no pasó el `filter()`. Los otros dos salieron multiplicad
 1. Copia el ejemplo 1 (solo `map()`), guarda y abre `http://localhost:4200`. Debes ver: «Llegaron: 3000, 2700, 3500», cada precio con 500 más.
 2. Cambia `app.ts` por el del ejemplo 2, guarda. Debes ver: «Llegaron: 5000, 6000». La almojábana desaparece porque no pasó el `filter()`.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `map(p => { p + 500 })` y ejecuta `ng build`. Debes ver: `TS2322: Type 'number | void' is not assignable to type 'number'.` Con llaves hace falta `return`; sin él la flecha devuelve nada. Vuelve a `p => p + 500`.
+
 **Si no ves eso:** la página sigue mostrando los precios de antes → no guardaste `app.ts` (el nombre de la pestaña del editor tiene un punto). La terminal marca que no encuentra `filter` → agrégalo al `import { filter, map, of } from 'rxjs'`.
 
 ### Tema 3: debounceTime() y distinctUntilChanged() · Básico · 15 min
@@ -207,6 +229,15 @@ En un buscador, pedir resultados con cada letra es un desperdicio. `debounceTime
 ```animacion
 a12-debounce
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `debounceTime(300)` | Espera 300 ms sin cambios antes de dejar pasar el último valor | Se buscaría con cada letra |
+| `distinctUntilChanged()` | Descarta un valor igual al anterior | Se repetiría la misma búsqueda |
+| `toObservable(signal)` | Convierte el signal del campo en un flujo | No se podrían usar los operadores de RxJS |
+
 
 Más ejemplos, de a un escalón:
 
@@ -325,6 +356,15 @@ Buscar en un servidor también es un Observable: la respuesta llega después. `s
 ```animacion
 a12-switchmap
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `switchMap` | Cambia a una nueva búsqueda y cancela la anterior | Llegarían resultados viejos después de los nuevos |
+| `of(...).pipe(delay(...))` | Simula una respuesta que tarda | — |
+| `toSignal` al final | Entrega el resultado como signal para la plantilla | La plantilla tendría que suscribirse |
+
 
 Más ejemplos, de a un escalón:
 
@@ -457,6 +497,15 @@ La búsqueda de «pan» ya había empezado, pero `switchMap()` la abandonó al l
 a12-tosignal
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `toSignal(observable)` | Convierte un flujo en signal y se desuscribe solo | Habría que manejar la suscripción |
+| `initialValue` | Da el valor del primer instante | El tipo incluye `undefined` |
+| Lectura con `()` | Se lee como cualquier signal | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un reloj sin subscribe()**
@@ -551,6 +600,15 @@ A los tres segundos y medio:
 a12-toobservable
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `toObservable(signal)` | Emite cada valor nuevo del signal como un flujo | No se podrían aplicar operadores de RxJS a un signal |
+| Se pasa el signal, sin `()` | La función necesita el signal para vigilarlo | Con `()` recibe un número y no compila |
+| Valores agrupados | Emite el último valor estable, no cada cambio intermedio | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cada valor del signal, como flujo**
@@ -641,6 +699,8 @@ Funciona, pero para una cuenta así basta un `computed()`. `toObservable()` vale
 2. Toca «Otro pan de bono» dos veces. Debes ver: «Historial: 1, 2, 3».
 3. Cambia al ejemplo 2, guarda y toca el botón una vez. Debes ver: «Pagas: 5000».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `toObservable(this.cantidad())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'number' is not assignable to parameter of type 'Signal<unknown>'.` Vuelve a `toObservable(this.cantidad)`.
+
 **Si no ves eso:** el historial empieza vacío o no crece → `toObservable()` quedó dentro de un método en vez del constructor o de un campo de la clase: debe correr al crear el componente. El botón no hace nada → revisa que diga `(click)="cantidad.set(cantidad() + 1)"`, con los paréntesis de `cantidad()`.
 
 ### Tema 7: takeUntilDestroyed() · Intermedio · 15 min
@@ -654,6 +714,15 @@ Una suscripción hecha con `subscribe()` sigue viva aunque el componente se dest
 ```animacion
 a12-takeuntildestroyed
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `takeUntilDestroyed()` | Cancela la suscripción al destruirse el componente | El reloj sigue en la consola después de ocultarlo |
+| Contexto de inyección | Sin argumentos solo funciona en el constructor o en una propiedad | Fuera de ahí lanza `NG0203` |
+| `DestroyRef` como argumento | Permite usarlo fuera del constructor | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -803,6 +872,15 @@ El **estado** es lo que la página recuerda ahora: cuántos panes hay en el carr
 a12-criterio
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Signals para estado | Lo que la página recuerda ahora | — |
+| RxJS para flujos | Lo que pasa en el tiempo: eventos, temporizadores | — |
+| `toSignal` en el borde | Une los dos mundos | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Estado y flujo en la misma página**
@@ -872,6 +950,15 @@ Sin `initialValue`, antes del primer dato el signal vale `undefined`. Si la plan
 ```animacion
 a12-sin-inicial
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `toSignal` sin `initialValue` | El tipo queda `number \| undefined` | Las cuentas no compilan |
+| `initialValue: 0` | El tipo queda `number` | — |
+| Leer el mensaje de TypeScript | Dice qué tipo llegó y cuál se esperaba | Se busca el error a ciegas |
+
 
 Más ejemplos, de a un escalón:
 

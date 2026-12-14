@@ -13,6 +13,10 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'esperarDesdeClic') { const falta = valor - (Date.now() - marca); if (falta > 0) await p.waitForTimeout(falta); continue; }
   if (tipo === 'lento') continue;
   if (tipo === 'offline') { await ctx.setOffline(true); continue; }
+  if (tipo === 'esperar') { await p.waitForTimeout(valor); continue; }
+  if (tipo === 'teclas') { await p.locator('input').first().pressSequentially(valor); continue; }
+  if (tipo === 'borrar') { for (let i=0;i<valor;i++) await p.locator('input').first().press('Backspace'); continue; }
+  if (tipo === 'reemplazar') { await p.locator('input').first().fill(''); await p.locator('input').first().pressSequentially(valor); continue; }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
   if (tipo === 'enter') await p.locator('input').first().press('Enter');
   if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) await (valor.startsWith('el bot') ? p.locator('button').first() : p.getByRole('button', { name: valor, exact: true })).click();
