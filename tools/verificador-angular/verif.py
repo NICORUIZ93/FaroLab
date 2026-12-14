@@ -44,6 +44,13 @@ while i<len(L):
             items.append(('sal',tema,ej,'','',body,i+1))
         i=j
     i+=1
+# Capítulos que usan el servidor de práctica del capítulo 16 sin traer su código
+if 'localhost:4416' in '\n'.join(L) and not any(it[0]=='file' and it[3].startswith('api/') for it in items):
+    m16=open(os.path.join(os.path.dirname(md),'modulo-16.md')).read()
+    cod=re.search(r'`api/servidor\.mjs`\n\n```js\n(.*?)\n```',m16,re.S).group(1)
+    os.makedirs(os.path.join(proj,'api'),exist_ok=True); open(os.path.join(proj,'api/servidor.mjs'),'w').write(cod+'\n')
+    subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
+    _api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(_api.kill); time.sleep(1)
 def build():
     global srv
     r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
@@ -143,12 +150,13 @@ for it in items:
                     prev='__hecho__'
                 cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
                 frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))
-                ma=re.match(r'^Así se ve después de tocar (.+?)\.',nxt0)
+                ma=re.match(r'^Así se ve después de tocar (.+?)[.:]',nxt0)
                 if nxt0.startswith('Así se ve el primer') and not acc: acc.append(['esperarDesdeAbrir',300])
                 if ma and not acc:
                     frase=''
                     NUMV={'una vez':1,'dos veces':2,'tres veces':3,'cuatro veces':4}
                     for parte in re.split(r', | y ',ma.group(1)):
+                        parte=re.sub(r'^luego ','',parte.strip())
                         mm=re.match(r'^«?([^»]+?)»?(?: (una vez|dos veces|tres veces|cuatro veces))?$',parte.strip())
                         if mm and mm.group(1) not in ('los tres botones en orden',): acc.append(['tocar',mm.group(1),NUMV.get(mm.group(2),1)])
                 if cap and not prev:

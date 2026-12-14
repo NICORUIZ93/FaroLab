@@ -20,6 +20,15 @@ Para este capítulo, el servidor de práctica del capítulo 16 tiene `/api/pedid
 a17-que-es
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Interceptor | Función por la que pasa cada petición antes de salir | Habría que repetir lo mismo en cada componente |
+| `/api/pedidos` | Dirección que exige el token | — |
+| Status 401 | El servidor dice «no te identificaste» | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La página que pide los pedidos, todavía sin interceptor**
@@ -94,6 +103,15 @@ En este capítulo, un interceptor le agregará el token a cada petición sin cam
 ```animacion
 a17-ng-g-interceptor
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng g interceptor auth` | Crea el interceptor y su prueba | Habría que escribirlos a mano |
+| `--dry-run` | Muestra qué crearía sin crear nada | — |
+| `auth-interceptor.spec.ts` | Prueba que el interceptor existe | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -190,6 +208,15 @@ Para que funcione hay que registrarlo en `app.config.ts` con `provideHttpClient(
 a17-with-interceptors
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `HttpInterceptorFn` | Tipo de la función: recibe `req` y `next` | — |
+| `next(req)` | Deja seguir la petición | La petición nunca sale |
+| `withInterceptors([…])` | Registra la lista en `provideHttpClient` | El interceptor existe pero nadie lo usa |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Registrar el interceptor**
@@ -259,6 +286,8 @@ Al tocar Ver pedidos, la consola (F12) dice `Sale GET http://localhost:4416/api/
 1. Cambia `app.config.ts` por el del ejemplo 1 y guarda. Toca «Ver pedidos». Debes ver: «Error 401», igual que antes.
 2. Cambia `auth-interceptor.ts` por el del ejemplo 2, abre la consola (F12) y toca «Ver pedidos». Debes ver en la consola: `Sale GET http://localhost:4416/api/pedidos`.
 
+3. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `withInterceptors([authInterceptor()])` (con paréntesis) y ejecuta `ng build`. Debes ver: `TS2554: Expected 2 arguments, but got 0.` La lista recibe la función, no su resultado. Vuelve a `[authInterceptor]`.
+
 **Si no ves eso:** la consola no muestra nada → el interceptor no quedó registrado: revisa que `app.config.ts` tenga `provideHttpClient(withInterceptors([authInterceptor]))` y que lo guardaste. La terminal marca que no encuentra `withInterceptors` → agrégalo al `import` de `@angular/common/http`.
 
 ### Tema 4: Interceptor de autenticación: el encabezado Authorization · Intermedio · 15 min
@@ -274,6 +303,15 @@ La petición es **inmutable** (no se puede cambiar). Por eso el interceptor crea
 ```animacion
 a17-auth
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `req.clone({ setHeaders })` | Copia la petición con el encabezado nuevo | La petición original no se puede cambiar |
+| `Authorization: Bearer …` | Encabezado con el token que pide el servidor | `Error 401` |
+| Servicio `Sesion` | Guarda el token cuando la persona entra | El token quedaría fijo en el código |
+
 
 Más ejemplos, de a un escalón:
 
@@ -391,6 +429,8 @@ Así se ve después de tocar Entrar y luego Ver pedidos. Si tocas Ver pedidos an
 2. Crea `sesion.ts` y cambia `auth-interceptor.ts`, `app.ts` y `app.html` como en el ejemplo 2. Recarga y toca «Ver pedidos» sin entrar. Debes ver: «Error 401».
 3. Toca «Entrar» y luego «Ver pedidos». Debes ver: «1 pedido, total 7200».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia el token por `Bearer espiga-124`, guarda y toca «Ver pedidos». Debes ver: «Error 401»: el servidor solo acepta `espiga-123`. Vuelve a ponerlo bien.
+
 **Si no ves eso:** sigue el 401 con el token → el texto debe ser exactamente `Bearer espiga-123`, con un espacio después de `Bearer`. En el paso 3 sigue el 401 → el interceptor lee `inject(Sesion).token()` con paréntesis; sin ellos nunca encuentra el token.
 
 ### Tema 5: Interceptor de registro (logging) · Intermedio · 15 min
@@ -405,11 +445,68 @@ Un **registro** (log) es una anotación de lo que pasó. Este interceptor anota 
 a17-registro
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Date.now()` antes de `next` | Marca cuándo salió la petición | — |
+| `finalize` | Corre al terminar, con éxito o con error | No se mediría el tiempo de las que fallan |
+| `console.warn` solo si tarda | Avisa únicamente de las lentas | La consola se llenaría de líneas |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Medir cada petición**
 
-Un interceptor nuevo, `registro`, va en la lista antes de `auth`. `auth-interceptor.ts` es el del ejemplo 1 del tema 4; `app.ts` y `app.html` son los del tema 1.
+Un interceptor nuevo, `registro`, va en la lista antes de `auth`. Vuelven el `auth` del token fijo (tema 4) y la página del tema 1, sin el botón Entrar:
+
+`src/app/auth-interceptor.ts`
+
+```ts
+import { HttpInterceptorFn } from '@angular/common/http';
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const conToken = req.clone({ // Las peticiones son inmutables: se crea una copia con clone
+    setHeaders: { Authorization: 'Bearer espiga-123' }, // setHeaders agrega la cabecera Authorization a la copia
+  });
+  return next(conToken); // Sigue la copia, no la original
+};
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+
+interface Pedido {
+  id: number;
+  total: number;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  private http = inject(HttpClient);
+  mensaje = signal('');
+
+  verPedidos() {
+    this.http.get<Pedido[]>('http://localhost:4416/api/pedidos').subscribe({
+      next: pedidos => this.mensaje.set(`${pedidos.length} pedido, total ${pedidos[0].total}`),
+      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}`),
+    });
+  }
+}
+```
+
+`src/app/app.html`
+
+```html
+<button (click)="verPedidos()">Ver pedidos</button>
+<p>{{ mensaje() }}</p>
+```
 
 `src/app/registro-interceptor.ts`
 
@@ -447,12 +544,14 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+Después de tocar «Ver pedidos»:
+
 ```resultado
 <button>Ver pedidos</button>
 <p>1 pedido, total 7200</p>
 ```
 
-Al tocar Ver pedidos, la consola (F12) dice `GET http://localhost:4416/api/pedidos tardó 148 ms`. El número cambia cada vez.
+La consola (F12) dice `GET http://localhost:4416/api/pedidos tardó 148 ms`. El número cambia cada vez.
 
 **Ejemplo 2 · Avisar solo de las lentas**
 
@@ -521,12 +620,14 @@ export class App {
 <p>{{ mensaje() }}</p>
 ```
 
+A los 2 segundos de tocar «Productos (lento)»:
+
 ```resultado
 <button>Ver pedidos</button><button>Productos (lento)</button>
 <p>3 productos</p>
 ```
 
-Así se ve después de tocar Productos (lento). La consola muestra en amarillo `Lenta: http://localhost:4416/api/productos?espera=1200 tardó 1210 ms`. Ver pedidos, que es rápida, no escribe nada.
+La consola muestra en amarillo `Lenta: http://localhost:4416/api/productos?espera=1200 tardó 1210 ms`. Ver pedidos, que es rápida, no escribe nada.
 
 #### Comprueba que funciona
 
@@ -550,11 +651,21 @@ Al final, `throwError(() => error)` deja seguir el error hacia el componente, qu
 a17-errores
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `catchError` | Atrapa la respuesta de error | El componente tendría que revisar cada error |
+| `error.status === 401` | Reconoce la sesión vencida | — |
+| `return throwError(() => error)` | Devuelve el error al componente | `TS2345` en el `catchError` |
+| `inject(Sesion)` al inicio | Lleva el aviso a la página | Pedido dentro del `catchError` falla: la página muestra «Error undefined» |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Avisar del 401 en la consola**
 
-Solo el interceptor de errores, sin el de auth, para que el servidor responda 401. `app.ts` y `app.html` son los del tema 1.
+Solo el interceptor de errores, sin el de auth, para que el servidor responda 401. `app.ts` y `app.html` son los del tema 1 (los mismos del tema 5, ejemplo 1).
 
 `src/app/errores-interceptor.ts`
 
@@ -596,12 +707,14 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+Después de tocar «Ver pedidos»:
+
 ```resultado
 <button>Ver pedidos</button>
 <p>Error 401</p>
 ```
 
-Al tocar Ver pedidos avisan los dos: el interceptor escribe en la consola `Tu sesión venció: vuelve a entrar`, y el componente, que recibió el error gracias a `throwError`, muestra «Error 401».
+Avisan los dos: el interceptor escribe en la consola `Tu sesión venció: vuelve a entrar`, y el componente, que recibió el error gracias a `throwError`, muestra «Error 401».
 
 **Ejemplo 2 · Mostrar el aviso en la página**
 
@@ -694,6 +807,8 @@ Así se ve después de tocar Ver pedidos. Cualquier página que haga una petici�
 1. Crea `errores-interceptor.ts` y cambia `app.config.ts` (ejemplo 1, sin el de auth). Toca «Ver pedidos». Debes ver: «Error 401» en la página y `Tu sesión venció: vuelve a entrar` en la consola.
 2. Cambia `sesion.ts`, `errores-interceptor.ts`, `app.ts` y `app.html` por los del ejemplo 2 y toca «Ver pedidos». Debes ver: «Error 401» y debajo «Tu sesión venció: vuelve a entrar» en la página.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `return throwError(() => error);` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type '(error: HttpErrorResponse) => void' is not assignable…` `catchError` exige devolver algo. Vuelve a ponerla.
+
 **Si no ves eso:** la página no muestra «Error 401» → falta `return throwError(() => error)` al final del `catchError`: sin él, el error no llega al componente. Sale «1 pedido, total 7200» → en `app.config.ts` quedó `authInterceptor`; en este tema la lista solo tiene `erroresInterceptor`.
 
 ### Tema 7: El orden de los interceptores · Intermedio · 10 min
@@ -708,11 +823,20 @@ Con varios interceptores, la petición pasa por ellos en el orden en que están 
 a17-orden
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Orden en `withInterceptors` | Decide quién ve primero la petición | — |
+| Ida | Sigue la lista: registro, auth, errores | — |
+| Vuelta | Recorre la lista al revés | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres interceptores que dicen cuándo pasan**
 
-Cada interceptor escribe en la consola de ida (antes de `next`) y de vuelta (en `finalize`). `app.ts` y `app.html` son los del tema 1.
+Cada interceptor escribe en la consola de ida (antes de `next`) y de vuelta (en `finalize`). `app.ts` y `app.html` son los del tema 1, como en el tema 6, ejemplo 1.
 
 `src/app/registro-interceptor.ts`
 
@@ -783,12 +907,14 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+Después de tocar «Ver pedidos»:
+
 ```resultado
 <button>Ver pedidos</button>
 <p>1 pedido, total 7200</p>
 ```
 
-Al tocar Ver pedidos, la consola (F12) muestra seis líneas, en este orden: `1 registro: ida`, `2 auth: ida`, `3 errores: ida`, `3 errores: vuelta`, `2 auth: vuelta`, `1 registro: vuelta`. De ida siguen la lista; de vuelta, al revés.
+La consola (F12) muestra seis líneas, en este orden: `1 registro: ida`, `2 auth: ida`, `3 errores: ida`, `3 errores: vuelta`, `2 auth: vuelta`, `1 registro: vuelta`. De ida siguen la lista; de vuelta, al revés.
 
 #### Comprueba que funciona
 
@@ -809,11 +935,74 @@ Escribir `req.headers.set(...)` y pasarle `req` a `next`. Como la petición es i
 a17-sin-clone
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Petición inmutable | Nadie la cambia por accidente | — |
+| `req.headers.set(…)` | Devuelve encabezados nuevos que nadie usa | El token no sale y llega `401` |
+| `next(conToken)` | Envía la copia con el token | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Parece que pone el token, pero no**
 
-`app.config.ts` es el del tema 3; `app.ts` y `app.html`, los del tema 1.
+Solo `auth` en la lista otra vez, y la página del tema 1:
+
+`src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { authInterceptor } from './auth-interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    // withInterceptors registra los interceptores, en el orden de la lista
+    provideHttpClient(withInterceptors([authInterceptor])),
+  ]
+};
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+
+interface Pedido {
+  id: number;
+  total: number;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  private http = inject(HttpClient);
+  mensaje = signal('');
+
+  verPedidos() {
+    this.http.get<Pedido[]>('http://localhost:4416/api/pedidos').subscribe({
+      next: pedidos => this.mensaje.set(`${pedidos.length} pedido, total ${pedidos[0].total}`),
+      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}`),
+    });
+  }
+}
+```
+
+`src/app/app.html`
+
+```html
+<button (click)="verPedidos()">Ver pedidos</button>
+<p>{{ mensaje() }}</p>
+```
 
 `src/app/auth-interceptor.ts`
 
@@ -825,6 +1014,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req);
 };
 ```
+
+Después de tocar «Ver pedidos»:
 
 ```resultado
 <button>Ver pedidos</button>
@@ -879,6 +1070,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(conToken);
 };
 ```
+
+Después de tocar «Ver pedidos»:
 
 ```resultado
 <button>Ver pedidos</button>
