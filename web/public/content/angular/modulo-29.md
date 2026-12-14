@@ -79,6 +79,7 @@ import { Component } from '@angular/core';
   selector: 'app-root',
   templateUrl: './app.html',
 })
+// Componente normal: con SSR, el servidor lo dibuja a HTML antes de enviarlo
 export class App {}
 ```
 
@@ -190,6 +191,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // provideClientHydration: el navegador reutiliza el HTML del servidor en vez de volver a dibujarlo
     provideClientHydration(),
   ],
 };
@@ -205,6 +207,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El botón solo funciona cuando la página ya se hidrató en el navegador
   unidades = signal(0);
 }
 ```
@@ -213,6 +216,7 @@ export class App {
 
 ```html
 <h1>Pan de bono</h1>
+<!-- El HTML llega del servidor; el clic se activa tras la hidratación -->
 <button (click)="unidades.set(unidades() + 1)">Agregar</button>
 <p>Unidades: {{ unidades() }}</p>
 ```
@@ -283,6 +287,7 @@ import { Component, signal } from '@angular/core';
   `,
 })
 export class Opiniones {
+  // Este estado solo existe en el navegador, después de hidratar el componente
   likes = signal(0);
 }
 ```
@@ -295,6 +300,7 @@ import { Opiniones } from './opiniones';
 
 @Component({
   selector: 'app-root',
+  // Opiniones se usa dentro del @defer con hidratación incremental
   imports: [Opiniones],
   templateUrl: './app.html',
 })
@@ -305,7 +311,9 @@ export class App {}
 
 ```html
 <h1>Panadería La Espiga</h1>
+<!-- Espacio para que las opiniones queden fuera de la pantalla al abrir -->
 <div style="height: 1500px">Más abajo están las opiniones.</div>
+<!-- hydrate on viewport: el HTML ya está, pero se hidrata solo al verlo -->
 @defer (hydrate on viewport) {
   <app-opiniones />
 }
@@ -338,6 +346,7 @@ El servidor ya mandó las opiniones. En F12 → Red, `chunk-TY3HESUX.js` (el có
 ```html
 <h1>Panadería La Espiga</h1>
 <div style="height: 1500px">Más abajo están las opiniones.</div>
+<!-- hydrate on interaction: se hidrata al primer clic o foco sobre el bloque -->
 @defer (hydrate on interaction) {
   <app-opiniones />
 }
@@ -406,6 +415,7 @@ interface Producto {
   templateUrl: './app.html',
 })
 export class App {
+  // Con SSR, esta petición se hace en el servidor y su respuesta viaja dentro del HTML
   productos = httpResource<Producto[]>(() => '/productos.json');
 }
 ```
@@ -415,6 +425,7 @@ export class App {
 ```html
 <h1>Panadería La Espiga</h1>
 <ul>
+  <!-- El navegador reutiliza la respuesta guardada: no repite la petición -->
   @for (p of productos.value(); track p.id) {
     <li>{{ p.nombre }}: {{ p.precio }}</li>
   }
@@ -453,6 +464,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // withNoHttpTransferCache apaga la caché: el navegador vuelve a pedir los productos
     provideClientHydration(withNoHttpTransferCache()),
   ],
 };
@@ -502,6 +514,7 @@ import { isPlatformServer } from '@angular/common';
   templateUrl: './app.html',
 })
 export class App {
+  // PLATFORM_ID dice si el código corre en el servidor o en el navegador
   lugar = isPlatformServer(inject(PLATFORM_ID)) ? 'el servidor' : 'el navegador';
 }
 ```
@@ -540,9 +553,11 @@ import { isPlatformServer } from '@angular/common';
   templateUrl: './app.html',
 })
 export class App {
+  // Al hidratar, el navegador se queda con este valor (ver la condición de abajo)
   horneado = 'sin dato';
 
   constructor() {
+    // Problema a propósito: solo el servidor calcula la hora; el navegador nunca la recibe
     if (isPlatformServer(inject(PLATFORM_ID))) {
       this.horneado = new Date().toLocaleTimeString('es-CO', { timeZone: 'America/Bogota' });
     }
@@ -579,6 +594,7 @@ El servidor mandó la hora, pero al hidratar el navegador crea el componente de 
 import { Component, PLATFORM_ID, TransferState, inject, makeStateKey } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
 
+// Una clave tipada para guardar un valor en el HTML que manda el servidor
 const HORNEADO = makeStateKey<string>('horneado');
 
 @Component({
@@ -587,11 +603,13 @@ const HORNEADO = makeStateKey<string>('horneado');
 })
 export class App {
   private estado = inject(TransferState);
+  // En el navegador lee lo que guardó el servidor; si no hay nada, «sin dato»
   horneado = this.estado.get(HORNEADO, 'sin dato');
 
   constructor() {
     if (isPlatformServer(inject(PLATFORM_ID))) {
       this.horneado = new Date().toLocaleTimeString('es-CO', { timeZone: 'America/Bogota' });
+      // El servidor guarda la hora para que el navegador la reutilice
       this.estado.set(HORNEADO, this.horneado);
     }
   }
@@ -643,6 +661,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-inicio',
+  // Página fija: buena candidata para prerenderizar en el build
   template: `<h2>Inicio</h2><p>Bienvenido a La Espiga.</p>`,
 })
 export class Inicio {}
@@ -655,6 +674,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-pedido',
+  // Página del usuario: se dibuja solo en el navegador
   template: `<h2>Tu pedido</h2><p>Todavía no tienes productos.</p>`,
 })
 export class Pedido {}
@@ -670,6 +690,7 @@ import { Component, input } from '@angular/core';
   template: `<h2>Producto {{ id() }}</h2>`,
 })
 export class Producto {
+  // El id llega de la ruta /producto/:id
   id = input<string>();
 }
 ```
@@ -685,6 +706,7 @@ import { Producto } from './producto';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'pedido', component: Pedido },
+  // Ruta con parámetro: para prerenderizarla hay que decir qué ids existen
   { path: 'producto/:id', component: Producto },
 ];
 ```
@@ -701,6 +723,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
+    // Hidratación activa para las rutas que dibuja el servidor
     provideClientHydration(),
   ],
 };
@@ -714,6 +737,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  // RouterOutlet: cada ruta usa su propio modo de render
   imports: [RouterOutlet],
   templateUrl: './app.html',
 })
@@ -733,8 +757,11 @@ export class App {}
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
+  // Prerender: se genera un HTML fijo al hacer ng build
   { path: '', renderMode: RenderMode.Prerender },
+  // Client: se dibuja solo en el navegador, como una app sin SSR
   { path: 'pedido', renderMode: RenderMode.Client },
+  // Server: el servidor la dibuja en cada petición
   { path: '**', renderMode: RenderMode.Server },
 ];
 ```
@@ -764,6 +791,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'pedido', renderMode: RenderMode.Client },
+  // Error a propósito: una ruta con parámetro no se puede prerenderizar sin getPrerenderParams
   { path: 'producto/:id', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server },
 ];
@@ -791,6 +819,7 @@ export const serverRoutes: ServerRoute[] = [
   {
     path: 'producto/:id',
     renderMode: RenderMode.Prerender,
+    // getPrerenderParams dice qué ids generar en el build
     async getPrerenderParams() {
       return [{ id: '1' }, { id: '2' }, { id: '3' }];
     },
@@ -841,6 +870,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Error a propósito: en el servidor no existe localStorage y la página falla al dibujarse allá
   cantidad = Number(localStorage.getItem('cantidad') ?? 0);
 }
 ```
@@ -879,6 +909,7 @@ export class App {
   cantidad = signal(0);
 
   constructor() {
+    // afterNextRender solo corre en el navegador, donde sí existe localStorage
     afterNextRender(() => {
       this.cantidad.set(Number(localStorage.getItem('cantidad') ?? 0));
     });

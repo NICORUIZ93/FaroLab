@@ -34,6 +34,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // 10.000 productos de prueba para que se note el costo de dibujarlos todos
   productos = Array.from({ length: 10000 }, (_, i) => ({
     id: i + 1,
     nombre: `Producto ${i + 1}`,
@@ -47,7 +48,7 @@ export class App {
 ```html
 <h1>Catálogo completo</h1>
 <ul>
-  @for (p of productos; track p.id) {
+  @for (p of productos; track p.id) { <!-- Sin virtualizar: crea 10.000 elementos <li> aunque solo se vean unos pocos -->
     <li class="fila">{{ p.nombre }}: {{ p.precio }}</li>
   }
 </ul>
@@ -84,6 +85,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-root',
+  // ScrollingModule del CDK trae el viewport virtual y *cdkVirtualFor
   imports: [ScrollingModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -101,8 +103,8 @@ export class App {
 
 ```html
 <h1>Catálogo completo</h1>
-<cdk-virtual-scroll-viewport itemSize="40" class="lista">
-  <div *cdkVirtualFor="let p of productos" class="fila">{{ p.nombre }}: {{ p.precio }}</div>
+<cdk-virtual-scroll-viewport itemSize="40" class="lista"> <!-- itemSize: alto fijo de cada fila en píxeles; con él calcula cuáles se ven -->
+  <div *cdkVirtualFor="let p of productos" class="fila">{{ p.nombre }}: {{ p.precio }}</div> <!-- Solo existen en la página las filas visibles más un pequeño margen -->
 </cdk-virtual-scroll-viewport>
 ```
 
@@ -110,10 +112,12 @@ export class App {
 
 ```css
 .lista {
+  /* El viewport necesita un alto propio para saber cuántas filas caben */
   height: 400px;
 }
 
 .fila {
+  /* Debe coincidir con itemSize */
   height: 40px;
 }
 ```
@@ -167,6 +171,7 @@ import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-root',
+  // NgOptimizedImage trae la directiva ngSrc para imágenes optimizadas
   imports: [NgOptimizedImage],
   templateUrl: './app.html',
 })
@@ -263,6 +268,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-catalogo-completo',
+  // La lista virtual vive en su propio componente para poder diferirla
   imports: [ScrollingModule],
   template: `
     <cdk-virtual-scroll-viewport itemSize="40" class="lista">
@@ -291,6 +297,7 @@ import { CatalogoCompleto } from './catalogo-completo';
 
 @Component({
   selector: 'app-root',
+  // Solo se importa para usarla dentro del @defer
   imports: [CatalogoCompleto],
   templateUrl: './app.html',
 })
@@ -300,8 +307,8 @@ export class App {}
 `src/app/app.html`
 
 ```html
-<h1>Catálogo completo</h1>
-@defer (on idle) {
+<h1>Catálogo completo</h1> <!-- El título se ve de inmediato -->
+@defer (on idle) { <!-- on idle: carga cuando el navegador queda libre después de abrir la página -->
   <app-catalogo-completo />
 } @placeholder {
   <p>Cargando catálogo…</p>
@@ -341,7 +348,7 @@ Solo cambia `app.html`.
 `src/app/app.html`
 
 ```html
-<h1>Catálogo completo</h1>
+<h1>Catálogo completo</h1> <!-- Error a propósito: on viewport necesita un @placeholder para observar -->
 @defer (on viewport) {
   <app-catalogo-completo />
 }
@@ -364,6 +371,7 @@ $ ng build
 
 ```html
 <h1>Catálogo completo</h1>
+<!-- Con placeholder: carga cuando ese bloque entra en la parte visible -->
 @defer (on viewport) {
   <app-catalogo-completo />
 } @placeholder {
@@ -417,6 +425,7 @@ interface Producto {
   precio: number;
 }
 
+// Simula una respuesta del servidor: cada llamada crea objetos nuevos
 const desdeServidor = (): Producto[] => [
   { id: 1, nombre: 'Pan de bono', precio: 2500 },
   { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -431,6 +440,7 @@ export class App {
   productos = signal(desdeServidor());
 
   recargar() {
+    // Recargar trae los mismos datos, pero en objetos distintos
     this.productos.set(desdeServidor());
   }
 }
@@ -441,6 +451,7 @@ export class App {
 ```html
 <button (click)="recargar()">Recargar</button>
 <ul>
+  <!-- Problema: track p compara objetos; como son nuevos, Angular redibuja todas las filas -->
   @for (p of productos(); track p) {
     <li class="fila">{{ p.nombre }}: {{ p.precio }}</li>
   }
@@ -478,6 +489,7 @@ Solo cambia `app.html`.
 ```html
 <button (click)="recargar()">Recargar</button>
 <ul>
+  <!-- track p.id reconoce las mismas filas y no las vuelve a crear -->
   @for (p of productos(); track p.id) {
     <li class="fila">{{ p.nombre }}: {{ p.precio }}</li>
   }
@@ -620,16 +632,19 @@ $ ng build --stats-json
 ```js
 import { readFileSync } from 'node:fs';
 
+// browser-stats.json lo genera ng build --stats-json
 const stats = JSON.parse(readFileSync('dist/mi-primera-app/browser-stats.json', 'utf8'));
 const porPaquete = {};
 
 for (const salida of Object.values(stats.outputs)) {
   for (const [archivo, { bytesInOutput }] of Object.entries(salida.inputs)) {
+    // Agrupa cada archivo por el paquete de node_modules del que viene
     const paquete = archivo.match(/node_modules\/((@[^/]+\/)?[^/]+)/)?.[1] ?? 'tu código';
     porPaquete[paquete] = (porPaquete[paquete] ?? 0) + bytesInOutput;
   }
 }
 
+// Ordena de mayor a menor para ver qué pesa más
 for (const [paquete, bytes] of Object.entries(porPaquete).sort((a, b) => b[1] - a[1])) {
   console.log(`${(bytes / 1000).toFixed(2)} kB  ${paquete}`);
 }
@@ -683,6 +698,7 @@ import { CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrollin
 
 @Component({
   selector: 'app-root',
+  // Error a propósito: falta CdkFixedSizeVirtualScroll, la directiva que lee itemSize
   imports: [CdkVirtualScrollViewport, CdkVirtualForOf],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -717,6 +733,7 @@ import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } 
 
 @Component({
   selector: 'app-root',
+  // Corregido: con CdkFixedSizeVirtualScroll el viewport sabe el alto de cada fila
   imports: [CdkVirtualScrollViewport, CdkFixedSizeVirtualScroll, CdkVirtualForOf],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -746,6 +763,7 @@ Con `ScrollingModule` (tema 1, ejemplo 2), pero sin la regla `.lista`.
 `src/app/app.css`
 
 ```css
+/* Error a propósito: falta la regla .lista con el alto del viewport */
 .fila {
   height: 40px;
 }
