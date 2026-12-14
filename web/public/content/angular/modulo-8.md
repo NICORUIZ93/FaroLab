@@ -34,7 +34,9 @@ import { Component, input } from '@angular/core';
   templateUrl: './producto.html',
 })
 export class Producto {
+  // input(): el padre le pasa este dato; 'Producto' es el valor si no llega ninguno
   nombre = input('Producto');
+  // Se lee como signal en la plantilla: precio()
   precio = input(0);
 }
 ```
@@ -53,6 +55,7 @@ import { Producto } from './producto/producto';
 
 @Component({
   selector: 'app-root',
+  // Para usar <app-producto> en la plantilla, Producto va en imports
   imports: [Producto],
   templateUrl: './app.html',
 })
@@ -89,6 +92,7 @@ import { Component, computed, input } from '@angular/core';
 export class Producto {
   nombre = input('Producto');
   precio = input(0);
+  // computed deriva un valor de otro signal y se recalcula solo cuando cambia el precio
   docena = computed(() => this.precio() * 12);
 }
 ```
@@ -151,6 +155,7 @@ import { Component, input } from '@angular/core';
   templateUrl: './producto.html',
 })
 export class Producto {
+  // input.required: si el padre no envía nombre, la app no compila
   nombre = input.required<string>();
   precio = input(0);
 }
@@ -249,6 +254,7 @@ import { Component, input, output } from '@angular/core';
 export class Producto {
   nombre = input.required<string>();
   precio = input(0);
+  // output(): el hijo avisa al padre que pasó algo (aquí, que se pidió agregar)
   agregar = output();
 }
 ```
@@ -272,6 +278,7 @@ import { Producto } from './producto/producto';
   templateUrl: './app.html',
 })
 export class App {
+  // El padre lleva la cuenta; el hijo solo avisa
   cantidad = signal(0);
 }
 ```
@@ -309,6 +316,7 @@ import { Component, input, output } from '@angular/core';
 export class Producto {
   nombre = input.required<string>();
   precio = input(0);
+  // output<string>: el aviso lleva un dato, el nombre del producto
   agregar = output<string>();
 }
 ```
@@ -334,7 +342,9 @@ import { Producto } from './producto/producto';
 export class App {
   carrito = signal<string[]>([]);
 
+  // Recibe el nombre que emitió el hijo en el evento
   guardar(nombre: string) {
+    // Lista nueva con el producto agregado, sin modificar la anterior
     this.carrito.update(lista => [...lista, nombre]);
   }
 }
@@ -343,7 +353,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<app-producto nombre="Pan de bono" [precio]="2500" (agregar)="guardar($event)" />
+<app-producto nombre="Pan de bono" [precio]="2500" (agregar)="guardar($event)" /> <!-- nombre llega como texto fijo, [precio] como número y (agregar) escucha el aviso; $event trae el nombre -->
 <app-producto nombre="Mantecada" [precio]="3000" (agregar)="guardar($event)" />
 <p>En el carrito: {{ carrito().join(', ') }}</p>
 ```
@@ -395,6 +405,7 @@ import { Component, model } from '@angular/core';
   templateUrl: './cantidad.html',
 })
 export class Cantidad {
+  // model(): un input que el hijo también puede cambiar, enlazado en dos sentidos
   valor = model(1);
 }
 ```
@@ -402,6 +413,7 @@ export class Cantidad {
 `src/app/cantidad/cantidad.html`
 
 ```html
+<!-- Al cambiar valor desde el hijo, el padre recibe el número nuevo -->
 <button (click)="valor.update(v => v - 1)">-</button>
 {{ valor() }}
 <button (click)="valor.update(v => v + 1)">+</button>
@@ -419,6 +431,7 @@ import { Cantidad } from './cantidad/cantidad';
   templateUrl: './app.html',
 })
 export class App {
+  // Este signal queda conectado al valor del selector
   panes = signal(2);
 }
 ```
@@ -446,9 +459,9 @@ Un botón de App pone media docena.
 `src/app/app.html`
 
 ```html
-<app-cantidad [(valor)]="panes" />
+<app-cantidad [(valor)]="panes" /> <!-- [(valor)] conecta el model del hijo con el signal panes del padre -->
 <p>Pides {{ panes() }} panes de bono: {{ panes() * 2500 }} pesos</p>
-<button (click)="panes.set(6)">Media docena</button>
+<button (click)="panes.set(6)">Media docena</button> <!-- Cambiar panes desde el padre también actualiza el selector -->
 ```
 
 `src/app/app.ts` y los archivos de `cantidad` quedan igual que en el ejemplo 1.
@@ -521,6 +534,7 @@ import { Component } from '@angular/core';
   templateUrl: './tarjeta.html',
   styleUrl: './tarjeta.css',
 })
+// La tarjeta no tiene lógica: solo da el marco visual
 export class Tarjeta {}
 ```
 
@@ -528,6 +542,7 @@ export class Tarjeta {}
 
 ```html
 <div class="tarjeta">
+  <!-- ng-content: aquí se proyecta lo que el padre ponga entre <app-tarjeta> y </app-tarjeta> -->
   <ng-content />
 </div>
 ```
@@ -536,6 +551,7 @@ export class Tarjeta {}
 
 ```css
 .tarjeta {
+  /* Borde y esquinas redondeadas para todo lo que se proyecte */
   border: 2px solid #c58b2b;
   border-radius: 8px;
   padding: 12px;
@@ -551,6 +567,7 @@ import { Tarjeta } from './tarjeta/tarjeta';
 
 @Component({
   selector: 'app-root',
+  // Basta con importar la tarjeta; el contenido lo decide el padre
   imports: [Tarjeta],
   templateUrl: './app.html',
 })
@@ -561,7 +578,7 @@ export class App {}
 
 ```html
 <app-tarjeta>
-  <p>Pan de bono recién horneado</p>
+  <p>Pan de bono recién horneado</p> <!-- Este párrafo se dibuja dentro de la tarjeta, donde está ng-content -->
 </app-tarjeta>
 ```
 
@@ -587,6 +604,7 @@ import { Component, input } from '@angular/core';
   templateUrl: './producto.html',
 })
 export class Producto {
+  // El mismo componente de producto del tema 1
   nombre = input.required<string>();
   precio = input(0);
 }
@@ -607,6 +625,7 @@ import { Tarjeta } from './tarjeta/tarjeta';
 
 @Component({
   selector: 'app-root',
+  // Tanto la tarjeta como el producto que va dentro se importan
   imports: [Producto, Tarjeta],
   templateUrl: './app.html',
 })
@@ -617,7 +636,7 @@ export class App {}
 
 ```html
 <app-tarjeta>
-  <app-producto nombre="Mantecada" [precio]="3000" />
+  <app-producto nombre="Mantecada" [precio]="3000" /> <!-- Se puede proyectar otro componente, no solo HTML -->
   <button>Agregar</button>
 </app-tarjeta>
 ```
@@ -661,7 +680,9 @@ App escribe el título al final, pero la tarjeta lo pone arriba.
 
 ```html
 <div class="tarjeta">
+  <!-- select="h2": este espacio recibe solo los h2, sin importar dónde los escriba el padre -->
   <ng-content select="h2" />
+  <!-- El ng-content sin select recibe todo lo demás -->
   <ng-content />
 </div>
 ```
@@ -671,7 +692,7 @@ App escribe el título al final, pero la tarjeta lo pone arriba.
 ```html
 <app-tarjeta>
   <p>Horneado hoy</p>
-  <h2>Pan de bono</h2>
+  <h2>Pan de bono</h2> <!-- Aunque se escribe después, el h2 aparece primero por el select -->
 </app-tarjeta>
 ```
 
@@ -697,6 +718,7 @@ Se agrega un pie con un hueco para lo que tenga el atributo `boton`.
   <ng-content select="h2" />
   <ng-content />
   <footer>
+    <!-- Selector de atributo: recibe los elementos marcados con «boton» -->
     <ng-content select="[boton]" />
   </footer>
 </div>
@@ -706,7 +728,7 @@ Se agrega un pie con un hueco para lo que tenga el atributo `boton`.
 
 ```html
 <app-tarjeta>
-  <button boton>Agregar</button>
+  <button boton>Agregar</button> <!-- El atributo boton manda este elemento al pie de la tarjeta -->
   <p>Horneado hoy</p>
   <h2>Pan de bono</h2>
 </app-tarjeta>
@@ -757,9 +779,11 @@ import { Component, ElementRef, viewChild } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // viewChild.required busca en la plantilla el elemento marcado con #campo
   campo = viewChild.required<ElementRef<HTMLInputElement>>('campo');
 
   escribirNota() {
+    // nativeElement es el <input> real del DOM; focus() pone el cursor en él
     this.campo().nativeElement.focus();
   }
 }
@@ -795,6 +819,7 @@ import { Component, model } from '@angular/core';
 export class Cantidad {
   valor = model(1);
 
+  // Método público que el padre puede llamar
   reiniciar() {
     this.valor.set(1);
   }
@@ -813,9 +838,11 @@ import { Cantidad } from './cantidad/cantidad';
   templateUrl: './app.html',
 })
 export class App {
+  // viewChild con una clase: obtiene la instancia del componente hijo
   selector = viewChild.required(Cantidad);
 
   empezarDeNuevo() {
+    // El padre llama directamente al método del hijo
     this.selector().reiniciar();
   }
 }
@@ -855,9 +882,11 @@ import { Cantidad } from './cantidad/cantidad';
 })
 export class App {
   verSelector = signal(true);
+  // Sin required: devuelve undefined cuando el hijo no está en la página
   selector = viewChild(Cantidad);
 
   empezarDeNuevo() {
+    // ?. evita el error si el selector está oculto
     this.selector()?.reiniciar();
   }
 }
@@ -866,7 +895,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (verSelector()) {
+@if (verSelector()) { <!-- Cuando verSelector es falso, el hijo desaparece y viewChild devuelve undefined -->
   <app-cantidad />
 }
 <button (click)="verSelector.set(false)">Ocultar</button>

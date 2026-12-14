@@ -34,6 +34,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Cantidad de panes en el carrito; las plantillas de este tema deciden qué mostrar según su valor
   cantidad = signal(0);
 }
 ```
@@ -41,7 +42,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (cantidad() === 0) {
+@if (cantidad() === 0) { <!-- @if muestra el bloque solo cuando la condición es verdadera; si no, no existe en la página -->
   <p>Tu carrito está vacío</p>
 }
 ```
@@ -63,10 +64,10 @@ Cuando el carrito tiene algo, se muestra cuánto.
 ```html
 @if (cantidad() === 0) {
   <p>Tu carrito está vacío</p>
-} @else {
+} @else { <!-- @else cubre el caso contrario sin repetir la condición -->
   <p>Panes en el carrito: {{ cantidad() }}</p>
 }
-<button (click)="cantidad.update(n => n + 1)">Agregar pan</button>
+<button (click)="cantidad.update(n => n + 1)">Agregar pan</button> <!-- Al cambiar el signal, Angular vuelve a evaluar el @if solo -->
 ```
 
 ```resultado
@@ -85,6 +86,7 @@ Buscamos un producto y, si existe, mostramos su nombre.
 ```ts
 import { Component, signal } from '@angular/core';
 
+// La interfaz describe cada producto de la lista
 interface Producto {
   id: number;
   nombre: string;
@@ -96,6 +98,7 @@ interface Producto {
   templateUrl: './app.html',
 })
 export class App {
+  // signal<Producto[]>: TypeScript sabe qué hay en cada elemento
   productos = signal<Producto[]>([
     { id: 1, nombre: 'Pan de bono', precio: 2500 },
     { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -107,7 +110,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (productos().find(p => p.id === 2); as encontrado) {
+@if (productos().find(p => p.id === 2); as encontrado) { <!-- «as encontrado» guarda el resultado de la condición para usarlo dentro del bloque -->
   <p>Encontrado: {{ encontrado.nombre }}</p>
 } @else {
   <p>No existe ese producto</p>
@@ -156,6 +159,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Con 3 panes, la plantilla debe mostrar «Quedan pocas»
   stock = signal(3);
 }
 ```
@@ -163,9 +167,9 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (stock() === 0) {
+@if (stock() === 0) { <!-- Las condiciones se revisan en orden y gana la primera verdadera -->
   <p>Agotado</p>
-} @else if (stock() < 5) {
+} @else if (stock() < 5) { <!-- @else if agrega otra condición; solo se mira si la anterior fue falsa -->
   <p>Quedan pocas</p>
 } @else {
   <p>Disponible</p>
@@ -192,6 +196,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Con 0 panes se ve el error de orden de la plantilla
   stock = signal(0);
 }
 ```
@@ -199,7 +204,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (stock() < 5) {
+@if (stock() < 5) { <!-- Error de orden: con 0 también se cumple stock() < 5, así que nunca llega a «Agotado» -->
   <p>Quedan pocas</p>
 } @else if (stock() === 0) {
   <p>Agotado</p>
@@ -249,6 +254,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Lista de textos; @for crea un <li> por cada pan
   panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
 }
 ```
@@ -257,7 +263,7 @@ export class App {
 
 ```html
 <ul>
-  @for (pan of panes(); track pan) {
+  @for (pan of panes(); track pan) { <!-- track le dice a Angular cómo reconocer cada elemento para no redibujar toda la lista -->
     <li>{{ pan }}</li>
   }
 </ul>
@@ -293,6 +299,7 @@ interface Producto {
   templateUrl: './app.html',
 })
 export class App {
+  // Cada producto trae un id único: el mejor valor para track
   productos = signal<Producto[]>([
     { id: 1, nombre: 'Pan de bono', precio: 2500 },
     { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -305,7 +312,7 @@ export class App {
 
 ```html
 <ul>
-  @for (producto of productos(); track producto.id) {
+  @for (producto of productos(); track producto.id) { <!-- track producto.id: si la lista cambia, Angular reutiliza los elementos con el mismo id -->
     <li>{{ producto.nombre }}: {{ producto.precio }}</li>
   }
 </ul>
@@ -356,6 +363,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Misma lista; esta vez la plantilla numera cada pan
   panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
 }
 ```
@@ -365,7 +373,7 @@ export class App {
 ```html
 <ul>
   @for (pan of panes(); track pan) {
-    <li>{{ $index + 1 }}. {{ pan }}</li>
+    <li>{{ $index + 1 }}. {{ pan }}</li> <!-- $index empieza en 0; por eso se le suma 1 al mostrarlo -->
   }
 </ul>
 ```
@@ -393,7 +401,7 @@ Solo el primer pan dice que es el más vendido.
   @for (pan of panes(); track pan) {
     <li>
       {{ $index + 1 }}. {{ pan }}
-      @if ($first) { (el más vendido) }
+      @if ($first) { (el más vendido) } <!-- $first es verdadero solo en la primera vuelta del @for -->
     </li>
   }
 </ul>
@@ -419,8 +427,8 @@ Cada fila dice si su posición es par y cuántos hay en total.
 
 ```html
 <ul>
-  @for (pan of panes(); track pan; let i = $index) {
-    <li>{{ i }} de {{ $count }}: {{ pan }} ({{ $even ? 'par' : 'impar' }})</li>
+  @for (pan of panes(); track pan; let i = $index) { <!-- let i = $index da otro nombre a la variable implícita -->
+    <li>{{ i }} de {{ $count }}: {{ pan }} ({{ $even ? 'par' : 'impar' }})</li> <!-- $count es el total de elementos y $even indica si la posición es par -->
   }
 </ul>
 ```
@@ -471,6 +479,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Carrito vacío al empezar: la plantilla mostrará el bloque @empty
   carrito = signal<string[]>([]);
 }
 ```
@@ -481,7 +490,7 @@ export class App {
 <ul>
   @for (item of carrito(); track $index) {
     <li>{{ item }}</li>
-  } @empty {
+  } @empty { <!-- @empty se muestra cuando la lista no tiene elementos -->
     <li>Tu carrito está vacío</li>
   }
 </ul>
@@ -511,7 +520,7 @@ Un botón agrega un pan al carrito.
     <li>Tu carrito está vacío</li>
   }
 </ul>
-<button (click)="carrito.update(lista => [...lista, 'Pan de bono'])">Agregar</button>
+<button (click)="carrito.update(lista => [...lista, 'Pan de bono'])">Agregar</button> <!-- update con spread crea una lista nueva; Angular detecta el cambio y quita el @empty -->
 ```
 
 ```resultado
@@ -559,6 +568,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El estado decide qué mensaje muestra el @switch
   estado = signal('horneando');
 }
 ```
@@ -567,13 +577,13 @@ export class App {
 
 ```html
 @switch (estado()) {
-  @case ('recibido') {
+  @case ('recibido') { <!-- Cada @case compara con el valor del @switch usando === -->
     <p>Recibimos tu pedido</p>
   }
   @case ('horneando') {
     <p>Lo estamos horneando</p>
   }
-  @default {
+  @default { <!-- @default aplica cuando ningún @case coincide -->
     <p>Estado desconocido</p>
   }
 }
@@ -606,7 +616,7 @@ Dos botones cambian el estado; uno de ellos no tiene `@case`.
   }
 }
 <button (click)="estado.set('recibido')">Recibido</button>
-<button (click)="estado.set('perdido')">Perdido</button>
+<button (click)="estado.set('perdido')">Perdido</button> <!-- «perdido» no tiene @case: cae en @default -->
 ```
 
 ```resultado
@@ -626,7 +636,7 @@ Escribimos `@case horneando`, sin paréntesis ni comillas.
 `src/app/app.html`
 
 ```html
-@switch (estado()) {
+@switch (estado()) { <!-- Error a propósito: al valor del @case le faltan paréntesis y comillas -->
   @case horneando {
     <p>Lo estamos horneando</p>
   }
@@ -682,6 +692,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Misma lista; la plantilla de este ejemplo olvida track
   panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
 }
 ```
@@ -689,7 +700,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<ul>
+<ul> <!-- Error a propósito: en @for, track es obligatorio -->
   @for (pan of panes()) {
     <li>{{ pan }}</li>
   }
@@ -716,7 +727,7 @@ Se agrega `; track pan` dentro del paréntesis.
 
 ```html
 <ul>
-  @for (pan of panes(); track pan) {
+  @for (pan of panes(); track pan) { <!-- Corregido: con track pan la plantilla compila -->
     <li>{{ pan }}</li>
   }
 </ul>
@@ -746,6 +757,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // La plantilla de este ejemplo confunde asignar con comparar
   stock = signal(0);
 }
 ```
@@ -754,7 +766,7 @@ export class App {
 
 ```html
 @if (stock() = 0) {
-  <p>Agotado</p>
+  <p>Agotado</p> <!-- Error a propósito: un solo = asigna; para comparar se usa === -->
 }
 ```
 

@@ -33,9 +33,11 @@ import { Component, OnInit, input } from '@angular/core';
   selector: 'app-producto',
   templateUrl: './producto.html',
 })
+// implements OnInit obliga a escribir ngOnInit sin errores de nombre
 export class Producto implements OnInit {
   nombre = input.required<string>();
 
+  // ngOnInit corre una vez, cuando los inputs ya tienen valor
   ngOnInit() {
     console.log('Listo: ' + this.nombre());
   }
@@ -56,7 +58,7 @@ import { Producto } from './producto/producto';
 
 @Component({
   selector: 'app-root',
-  imports: [Producto],
+  imports: [Producto], // El padre solo dibuja productos; los mensajes salen del hijo
   templateUrl: './app.html',
 })
 export class App {}
@@ -92,10 +94,12 @@ import { Component, OnInit, input } from '@angular/core';
 export class Producto implements OnInit {
   nombre = input.required<string>();
 
+  // El constructor corre antes: aquí los inputs todavía no se pueden leer
   constructor() {
     console.log('Creando un producto');
   }
 
+  // ngOnInit corre después del constructor, con el nombre ya disponible
   ngOnInit() {
     console.log('Listo: ' + this.nombre());
   }
@@ -146,6 +150,7 @@ import { Component, OnDestroy } from '@angular/core';
   templateUrl: './oferta.html',
 })
 export class Oferta implements OnDestroy {
+  // ngOnDestroy corre justo antes de quitar el componente de la página
   ngOnDestroy() {
     console.log('Oferta cerrada');
   }
@@ -170,14 +175,14 @@ import { Oferta } from './oferta/oferta';
   templateUrl: './app.html',
 })
 export class App {
-  verOferta = signal(true);
+  verOferta = signal(true); // Al ponerlo en false, el @if quita la oferta y se dispara su ngOnDestroy
 }
 ```
 
 `src/app/app.html`
 
 ```html
-@if (verOferta()) {
+@if (verOferta()) { <!-- Si la condición pasa a falso, Angular destruye el componente -->
   <app-oferta />
 }
 <button (click)="verOferta.set(false)">Cerrar oferta</button>
@@ -208,6 +213,7 @@ export class Oferta implements OnInit {
   segundos = signal(60);
 
   ngOnInit() {
+    // Error a propósito: el intervalo no se detiene al cerrar la oferta y sigue contando
     setInterval(() => {
       this.segundos.update(s => s - 1);
       console.log('Quedan ' + this.segundos());
@@ -254,6 +260,7 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 })
 export class Oferta implements OnInit, OnDestroy {
   segundos = signal(60);
+  // Guarda el número del intervalo para poder detenerlo después
   private reloj = 0;
 
   ngOnInit() {
@@ -264,6 +271,7 @@ export class Oferta implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    // Detener el intervalo evita trabajo y fugas de memoria tras destruir el componente
     clearInterval(this.reloj);
     console.log('Oferta cerrada');
   }
@@ -324,6 +332,7 @@ export class Oferta {
       console.log('Quedan ' + this.segundos());
     }, 1000);
 
+    // DestroyRef: registra la limpieza junto al código que la necesita, sin ngOnDestroy
     inject(DestroyRef).onDestroy(() => {
       clearInterval(reloj);
       console.log('Oferta cerrada');
@@ -361,6 +370,7 @@ export class Oferta {
   segundos = signal(60);
 
   constructor() {
+    // takeUntilDestroyed cancela la suscripción sola cuando se destruye el componente
     interval(1000).pipe(takeUntilDestroyed()).subscribe(() => {
       this.segundos.update(s => s - 1);
       console.log('Quedan ' + this.segundos());
@@ -398,6 +408,7 @@ export class Oferta implements OnInit {
   segundos = signal(60);
 
   ngOnInit() {
+    // Error a propósito: takeUntilDestroyed sin argumentos solo funciona en el constructor
     interval(1000).pipe(takeUntilDestroyed()).subscribe(() => {
       this.segundos.update(s => s - 1);
       console.log('Quedan ' + this.segundos());
@@ -451,8 +462,8 @@ import { Component, ElementRef, afterNextRender, viewChild } from '@angular/core
 export class App {
   buscador = viewChild.required<ElementRef<HTMLInputElement>>('buscador');
 
-  constructor() {
-    afterNextRender(() => {
+  constructor() { // Ahora sí existe el input y se le puede dar el foco
+    afterNextRender(() => { // afterNextRender corre una sola vez, cuando el DOM ya está dibujado
       this.buscador().nativeElement.focus();
     });
   }
@@ -488,7 +499,7 @@ export class App {
   cantidad = signal(0);
 
   constructor() {
-    afterEveryRender(() => {
+    afterEveryRender(() => { // afterEveryRender corre después de cada actualización de la vista
       console.log('Dibujada con ' + this.cantidad());
     });
   }
@@ -527,7 +538,7 @@ import { Component, ElementRef, viewChild } from '@angular/core';
 export class App {
   buscador = viewChild.required<ElementRef<HTMLInputElement>>('buscador');
 
-  constructor() {
+  constructor() { // Error a propósito: en el constructor la vista aún no existe y viewChild.required falla
     this.buscador().nativeElement.focus();
   }
 }
@@ -581,12 +592,14 @@ import { Component } from '@angular/core';
   selector: 'app-comentarios',
   templateUrl: './comentarios.html',
 })
+// Componente sencillo para mostrar cuándo se carga su código
 export class Comentarios {}
 ```
 
 `src/app/comentarios/comentarios.html`
 
 ```html
+<!-- Contenido de ejemplo; lo importante es cuándo se descarga -->
 <h2>Comentarios</h2>
 <p>Ana: el pan de bono, delicioso.</p>
 <p>Luis: las almojábanas, siempre calientes.</p>
@@ -600,6 +613,7 @@ import { Comentarios } from './comentarios/comentarios';
 
 @Component({
   selector: 'app-root',
+  // Si solo se usa dentro de @defer, Angular lo separa en otro archivo JavaScript
   imports: [Comentarios],
   templateUrl: './app.html',
 })
@@ -609,8 +623,8 @@ export class App {}
 `src/app/app.html`
 
 ```html
-<h1>Panadería La Espiga</h1>
-@defer {
+<h1>Panadería La Espiga</h1> <!-- El encabezado se dibuja de inmediato -->
+@defer { <!-- @defer descarga y dibuja su contenido después, cuando el navegador está libre -->
   <app-comentarios />
 }
 ```
@@ -648,7 +662,7 @@ Además del `@defer`, alguien usa `<app-comentarios />` afuera.
 @defer {
   <app-comentarios />
 }
-<app-comentarios />
+<app-comentarios /> <!-- Error a propósito: usado también fuera del @defer, el componente ya no se puede diferir -->
 ```
 
 Los demás archivos quedan igual que en el ejemplo 1.
@@ -694,7 +708,7 @@ Mientras nadie toque, se ve un botón; ese botón va en `@placeholder`.
 
 ```html
 <h1>Panadería La Espiga</h1>
-@defer (on interaction) {
+@defer (on interaction) { <!-- on interaction: carga al hacer clic o enfocar el placeholder -->
   <app-comentarios />
 } @placeholder {
   <button>Ver comentarios</button>
@@ -729,7 +743,7 @@ Se agrega `on timer(3s)`, separado con punto y coma.
 
 ```html
 <h1>Panadería La Espiga</h1>
-@defer (on interaction; on timer(3s)) {
+@defer (on interaction; on timer(3s)) { <!-- Varios disparadores: gana el primero que ocurra (clic o 3 segundos) -->
   <app-comentarios />
 } @placeholder {
   <button>Ver comentarios</button>
@@ -763,6 +777,7 @@ import { Comentarios } from './comentarios/comentarios';
   templateUrl: './app.html',
 })
 export class App {
+  // Signal que la plantilla usa como condición del @defer
   verComentarios = signal(false);
 }
 ```
@@ -773,7 +788,7 @@ export class App {
 <h1>Panadería La Espiga</h1>
 <button (click)="verComentarios.set(true)">Mostrar comentarios</button>
 <button (click)="verComentarios.set(false)">Ocultar</button>
-@defer (when verComentarios()) {
+@defer (when verComentarios()) { <!-- when: carga cuando la condición se vuelve verdadera; ocultarlo después no lo descarga -->
   <app-comentarios />
 }
 ```
@@ -819,12 +834,12 @@ Se agrega `@loading` al ejemplo de `on interaction`. Para verlo, la red se puso 
 `src/app/app.html`
 
 ```html
-<h1>Panadería La Espiga</h1>
+<h1>Panadería La Espiga</h1> <!-- @loading se muestra mientras llega el código del componente -->
 @defer (on interaction) {
   <app-comentarios />
 } @placeholder {
   <button>Ver comentarios</button>
-} @loading (after 100ms; minimum 1s) {
+} @loading (after 100ms; minimum 1s) { <!-- after evita parpadeos si carga rápido; minimum lo mantiene visible al menos 1 s -->
   <p>Cargando comentarios…</p>
 }
 ```
@@ -863,7 +878,7 @@ Se agrega `@error`. Para probarlo, el navegador se desconectó de la red antes d
   <button>Ver comentarios</button>
 } @loading (after 100ms; minimum 1s) {
   <p>Cargando comentarios…</p>
-} @error {
+} @error { <!-- @error aparece si falla la descarga, por ejemplo sin conexión -->
   <p>No se pudieron cargar los comentarios</p>
 }
 ```
@@ -905,7 +920,7 @@ Los comentarios con `on viewport`, sin `@placeholder`.
 `src/app/app.html`
 
 ```html
-<h1>Panadería La Espiga</h1>
+<h1>Panadería La Espiga</h1> <!-- Error a propósito: on viewport necesita un @placeholder para saber qué observar -->
 @defer (on viewport) {
   <app-comentarios />
 }
@@ -947,6 +962,7 @@ Se agrega un `@placeholder`, aunque sea un texto corto.
 
 ```html
 <h1>Panadería La Espiga</h1>
+<!-- Con placeholder, carga cuando ese elemento entra en la parte visible de la página -->
 @defer (on viewport) {
   <app-comentarios />
 } @placeholder {
