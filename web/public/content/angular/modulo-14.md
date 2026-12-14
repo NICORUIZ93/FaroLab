@@ -29,8 +29,10 @@ Un servicio `Precios` y un componente `Vitrina` que lo pide con `inject()`. Crea
 ```ts
 import { Service } from '@angular/core';
 
+// @Service() (Angular 22) registra la clase como servicio único para toda la app
 @Service()
 export class Precios {
+  // La lógica de precios vive aquí, no repetida en cada componente
   pan() {
     return 2500;
   }
@@ -50,6 +52,7 @@ import { Precios } from './precios';
   `,
 })
 export class Vitrina {
+  // inject pide el servicio; Angular entrega siempre la misma instancia
   precios = inject(Precios);
 }
 ```
@@ -62,6 +65,7 @@ import { Vitrina } from './vitrina';
 
 @Component({
   selector: 'app-root',
+  // App no sabe nada de precios: la vitrina pide lo que necesita
   imports: [Vitrina],
   templateUrl: './app.html',
 })
@@ -95,6 +99,7 @@ export class Precios {
     return 2500;
   }
 
+  // Agregar un método al servicio lo deja disponible para todos los que lo inyectan
   almojabana() {
     return 2200;
   }
@@ -115,6 +120,7 @@ import { Precios } from './precios';
   `,
 })
 export class Vitrina {
+  // Misma instancia del servicio; la vitrina solo agrega otra línea a su plantilla
   precios = inject(Precios);
 }
 ```
@@ -168,7 +174,9 @@ import { Precios } from './precios';
 export class Vitrina {
   precios = inject(Precios);
 
+  // inject también funciona dentro del constructor
   constructor() {
+    // Devuelve el mismo objeto que la propiedad precios
     const otra = inject(Precios);
     console.log('Precio del pan: ' + otra.pan());
   }
@@ -193,11 +201,14 @@ Un `Cajero` que cobra usando los `Precios`.
 import { Service, inject } from '@angular/core';
 import { Precios } from './precios';
 
+// Un servicio puede inyectar otros servicios
 @Service()
 export class Cajero {
+  // private: solo el cajero usa los precios por dentro
   private precios = inject(Precios);
 
   cobrar(cantidad: number) {
+    // El cajero no sabe el precio: se lo pregunta al servicio de precios
     return cantidad * this.precios.pan();
   }
 }
@@ -219,6 +230,7 @@ import { Precios } from './precios';
 })
 export class Vitrina {
   precios = inject(Precios);
+  // Cada servicio hace una sola cosa y la vitrina los combina
   cajero = inject(Cajero);
 }
 ```
@@ -269,8 +281,10 @@ export class Precios {
   }
 }
 
+// @Injectable(): la subclase declara su propio decorador para que Angular pueda crearla
 @Injectable()
 export class PreciosNavidad extends Precios {
+  // override reemplaza el precio solo en la versión de Navidad
   override pan() {
     return 2000;
   }
@@ -289,6 +303,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Donde se pida Precios, Angular entregará PreciosNavidad; los componentes no cambian
     { provide: Precios, useClass: PreciosNavidad },
   ]
 };
@@ -318,6 +333,7 @@ export class Precios {
   }
 }
 
+// Sin @Injectable(): funciona, pero la consola avisa que heredar el decorador dejará de servir
 export class PreciosNavidad extends Precios {
   override pan() {
     return 2000;
@@ -362,6 +378,7 @@ Un token para el nombre, su valor en `app.config.ts` y un `Encabezado` que lo pi
 ```ts
 import { InjectionToken } from '@angular/core';
 
+// InjectionToken: una llave para inyectar valores que no son clases (texto, números, configuración)
 export const NOMBRE_TIENDA = new InjectionToken<string>('NOMBRE_TIENDA');
 ```
 
@@ -377,6 +394,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // useValue: el valor que se entrega a quien inyecte este token
     { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
   ]
 };
@@ -395,6 +413,7 @@ import { NOMBRE_TIENDA } from './tokens';
   `,
 })
 export class Encabezado {
+  // Se inyecta igual que un servicio, pero llega el texto
   tienda = inject(NOMBRE_TIENDA);
 }
 ```
@@ -407,6 +426,7 @@ import { Encabezado } from './encabezado';
 
 @Component({
   selector: 'app-root',
+  // El encabezado ya trae su dato; App solo lo muestra
   imports: [Encabezado],
   templateUrl: './app.html',
 })
@@ -435,6 +455,7 @@ Un segundo token, para el pedido mínimo.
 import { InjectionToken } from '@angular/core';
 
 export const NOMBRE_TIENDA = new InjectionToken<string>('NOMBRE_TIENDA');
+// Cada token lleva su tipo: este entrega un number
 export const PEDIDO_MINIMO = new InjectionToken<number>('PEDIDO_MINIMO');
 ```
 
@@ -451,6 +472,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
+    // Pedido mínimo de 5000 pesos, configurable en un solo lugar
     { provide: PEDIDO_MINIMO, useValue: 5000 },
   ]
 };
@@ -471,6 +493,7 @@ import { NOMBRE_TIENDA, PEDIDO_MINIMO } from './tokens';
 })
 export class Encabezado {
   tienda = inject(NOMBRE_TIENDA);
+  // TypeScript sabe que minimo es number por el tipo del token
   minimo = inject(PEDIDO_MINIMO);
 }
 ```
@@ -515,6 +538,7 @@ El token `SALUDO` se calcula con una función que usa `NOMBRE_TIENDA`.
 import { InjectionToken } from '@angular/core';
 
 export const NOMBRE_TIENDA = new InjectionToken<string>('NOMBRE_TIENDA');
+// Token cuyo valor se calculará a partir de otro
 export const SALUDO = new InjectionToken<string>('SALUDO');
 ```
 
@@ -531,6 +555,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
+    // useFactory calcula el valor; dentro puede usar inject para leer otros tokens
     { provide: SALUDO, useFactory: () => 'Bienvenido a ' + inject(NOMBRE_TIENDA) },
   ]
 };
@@ -551,6 +576,7 @@ import { NOMBRE_TIENDA, SALUDO } from './tokens';
 })
 export class Encabezado {
   tienda = inject(NOMBRE_TIENDA);
+  // Recibe el texto ya armado por la fábrica
   saludo = inject(SALUDO);
 }
 ```
@@ -574,8 +600,10 @@ El IVA trae su valor en el mismo token, sin proveedor.
 import { InjectionToken } from '@angular/core';
 
 export const NOMBRE_TIENDA = new InjectionToken<string>('NOMBRE_TIENDA');
+// Token con valor por defecto: no hace falta registrarlo en app.config.ts
 export const IVA = new InjectionToken<number>('IVA', {
   providedIn: 'root',
+  // La fábrica da el valor si nadie provee otro
   factory: () => 0.19,
 });
 ```
@@ -595,6 +623,7 @@ import { IVA, NOMBRE_TIENDA } from './tokens';
 })
 export class Encabezado {
   tienda = inject(NOMBRE_TIENDA);
+  // Llega 0.19 sin ninguna línea en providers
   iva = inject(IVA);
 }
 ```
@@ -640,6 +669,7 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class Contador {
+  // Estado compartido: todos los que inyecten Contador ven el mismo número
   vendidos = signal(0);
 
   vender() {
@@ -661,6 +691,7 @@ import { Contador } from './contador';
   `,
 })
 export class Caja {
+  // Cada caja usa el mismo contador global
   contador = inject(Contador);
 }
 ```
@@ -673,6 +704,7 @@ import { Caja } from './caja';
 
 @Component({
   selector: 'app-root',
+  // La plantilla de App dibuja varias cajas
   imports: [Caja],
   templateUrl: './app.html',
 })
@@ -706,6 +738,7 @@ import { Contador } from './contador';
 
 @Component({
   selector: 'app-caja',
+  // providers en el componente: cada caja tiene su propio contador
   providers: [Contador],
   template: `
     <button (click)="contador.vender()">Vendidos: {{ contador.vendidos() }}</button>
@@ -738,6 +771,7 @@ import { NOMBRE_TIENDA } from './tokens';
 
 @Component({
   selector: 'app-sucursal',
+  // Este componente y sus hijos ven otro nombre; el resto de la app sigue viendo el global
   providers: [{ provide: NOMBRE_TIENDA, useValue: 'La Espiga Chapinero' }],
   template: `
     <p>{{ tienda }}</p>
@@ -757,6 +791,7 @@ import { Sucursal } from './sucursal';
 
 @Component({
   selector: 'app-root',
+  // Encabezado muestra el nombre global y Sucursal el suyo
   imports: [Encabezado, Sucursal],
   templateUrl: './app.html',
 })
@@ -818,6 +853,7 @@ import { Precios } from './precios';
   `,
 })
 export class Vitrina {
+  // Forma antigua: inyección por constructor; sigue funcionando y se ve en proyectos viejos
   constructor(private precios: Precios) {}
 }
 ```
@@ -841,6 +877,7 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class Contador {
+  // Mismo contador del tema 9
   vendidos = signal(0);
 
   vender() {
@@ -865,6 +902,7 @@ import { Precios } from './precios';
   `,
 })
 export class Vitrina {
+  // Con varias dependencias, el constructor se alarga y mezcla parámetros con visibilidad
   constructor(private precios: Precios, protected contador: Contador) {}
 }
 ```
@@ -901,6 +939,7 @@ import { Precios } from './precios';
   `,
 })
 export class Vitrina {
+  // Forma recomendada: inject en cada propiedad, más fácil de leer y de heredar
   private precios = inject(Precios);
   protected contador = inject(Contador);
 }
@@ -955,6 +994,7 @@ import { Contador } from './contador';
   `,
 })
 export class BotonVender {
+  // Error a propósito: inject fuera del contexto de inyección (en un método) lanza NG0203
   vender() {
     inject(Contador).vender();
   }
@@ -969,6 +1009,7 @@ import { BotonVender } from './boton-vender';
 
 @Component({
   selector: 'app-root',
+  // El error aparece al hacer clic, no al cargar
   imports: [BotonVender],
   templateUrl: './app.html',
 })
@@ -1009,9 +1050,11 @@ import { Contador } from './contador';
   `,
 })
 export class BotonVender {
+  // Corregido: inject en la declaración de la propiedad
   contador = inject(Contador);
 
   vender() {
+    // El método usa la instancia ya inyectada
     this.contador.vender();
   }
 }
@@ -1038,6 +1081,7 @@ Un token sin proveedor ni `factory`. Parte del ejemplo 1 del tema 4.
 import { InjectionToken } from '@angular/core';
 
 export const NOMBRE_TIENDA = new InjectionToken<string>('NOMBRE_TIENDA');
+// Token nuevo que todavía no tiene valor registrado
 export const TELEFONO = new InjectionToken<string>('TELEFONO');
 ```
 
@@ -1056,6 +1100,7 @@ import { NOMBRE_TIENDA, TELEFONO } from './tokens';
 })
 export class Encabezado {
   tienda = inject(NOMBRE_TIENDA);
+  // Si TELEFONO no tiene provider, este inject falla con NG0201
   tel = inject(TELEFONO);
 }
 ```
@@ -1075,6 +1120,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
+    // Registrar el token arregla el NG0201
     { provide: TELEFONO, useValue: '601 555 0101' },
   ]
 };

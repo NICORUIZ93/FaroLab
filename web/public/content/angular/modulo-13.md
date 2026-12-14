@@ -34,8 +34,10 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Dato normal, no signal: Angular lo revisa cuando algo le pide revisar el componente
   clics = 0;
 
+  // Un evento de la plantilla (el clic) hace que Angular revise este componente
   sumar() {
     this.clics++;
   }
@@ -78,6 +80,7 @@ export class App {
     this.clics++;
   }
 
+  // Cada botón con evento hace revisar el componente después de su clic
   restar() {
     this.clics--;
   }
@@ -89,6 +92,7 @@ export class App {
 ```html
 <button (click)="sumar()">Sumar</button>
 <button (click)="restar()">Restar</button>
+<!-- Se actualiza tras cada clic porque el evento marca el componente para revisión -->
 <p>Clics: {{ clics }}</p>
 ```
 
@@ -137,10 +141,12 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Dato normal que cambia sin que Angular se entere
   mensaje = 'Cargando…';
   clics = 0;
 
   constructor() {
+    // setTimeout no avisa a Angular: el «Listo» queda guardado pero no se ve hasta otro clic
     setTimeout(() => this.mensaje = 'Listo', 1000);
   }
 
@@ -153,6 +159,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Muestra «Cargando…» hasta que un clic hace revisar el componente -->
 <p>Pedido: {{ mensaje }}</p>
 <button (click)="sumar()">Sumar</button>
 <p>Clics: {{ clics }}</p>
@@ -180,6 +187,7 @@ El mismo componente, con la estrategia escrita.
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
+  // OnPush escrito a mano: es lo mismo que el valor por defecto en Angular 22
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
   templateUrl: './app.html',
@@ -241,12 +249,14 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-aviso',
+  // Hijo OnPush por defecto: solo se revisa si cambian sus inputs, sus eventos o sus signals
   template: `<p>Pedido: {{ mensaje }}</p>`,
 })
 export class Aviso {
   mensaje = 'Cargando…';
 
   constructor() {
+    // Este cambio no dispara revisión del hijo
     setTimeout(() => this.mensaje = 'Listo', 1000);
   }
 }
@@ -264,6 +274,7 @@ import { Aviso } from './aviso';
   templateUrl: './app.html',
 })
 export class App {
+  // El signal del padre: tocar el botón revisa App, no Aviso
   n = signal(0);
 }
 ```
@@ -272,6 +283,7 @@ export class App {
 
 ```html
 <app-aviso />
+<!-- Este clic revisa App; Aviso (OnPush) se salta porque no cambió nada suyo -->
 <button (click)="n.set(n() + 1)">Otro botón</button>
 <p>Otro: {{ n() }}</p>
 ```
@@ -299,6 +311,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-aviso',
+  // Eager: el hijo se revisa cada vez que se revisa el padre, como en las versiones viejas
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<p>Pedido: {{ mensaje }}</p>`,
 })
@@ -358,6 +371,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Explícito pero innecesario: los proyectos nuevos ya son zoneless
     provideZonelessChangeDetection(),
     provideRouter(routes)
   ]
@@ -374,6 +388,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Mismo contador del tema 1, para comprobar que nada cambia
   clics = 0;
 
   sumar() {
@@ -433,6 +448,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Error a propósito: pide el modo con zone.js, que este proyecto no tiene instalado
     provideZoneChangeDetection(),
     provideRouter(routes)
   ]
@@ -449,6 +465,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El componente no tiene la culpa: la página en blanco viene de app.config.ts
   clics = 0;
 
   sumar() {
@@ -478,6 +495,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
+  // Sin provider de detección: el proyecto queda zoneless, como lo crea ng new
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes)
@@ -497,6 +515,7 @@ import { Component } from '@angular/core';
 export class App {
   clics = 0;
 
+  // Funciona sin zone.js: los eventos de plantilla avisan a Angular por sí solos
   sumar() {
     this.clics++;
   }
@@ -554,11 +573,13 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Error a propósito: dato normal cambiado en un setTimeout
   mensaje = 'Cargando…';
 
   constructor() {
     setTimeout(() => {
       this.mensaje = 'Listo';
+      // La consola confirma que el valor sí cambió, aunque la página no
       console.log('mensaje vale', this.mensaje);
     }, 1000);
   }
@@ -593,9 +614,11 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Arreglo recomendado: un signal
   mensaje = signal('Cargando…');
 
   constructor() {
+    // set() le avisa a Angular que revise este componente
     setTimeout(() => this.mensaje.set('Listo'), 1000);
   }
 }
@@ -631,12 +654,14 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // ChangeDetectorRef permite pedir la revisión a mano
   private cdr = inject(ChangeDetectorRef);
   mensaje = 'Cargando…';
 
   constructor() {
     setTimeout(() => {
       this.mensaje = 'Listo';
+      // markForCheck marca el componente para la próxima revisión; útil en código viejo sin signals
       this.cdr.markForCheck();
     }, 1000);
   }

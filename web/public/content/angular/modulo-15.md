@@ -35,6 +35,7 @@ CREATE src/app/carrito.ts (78 bytes)
 ```ts
 import { Service } from '@angular/core';
 
+// ng g s crea el servicio vacío; la lógica del estado se agrega a mano
 @Service()
 export class Carrito {}
 ```
@@ -52,8 +53,10 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class Carrito {
+  // El estado del carrito vive en el servicio, no en un componente
   items = signal<string[]>([]);
 
+  // Cualquier componente que inyecte Carrito puede agregar
   agregar(nombre: string) {
     this.items.update(lista => [...lista, nombre]);
   }
@@ -74,7 +77,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // La misma instancia del carrito para toda la app: el estado sobrevive aunque este componente desaparezca
 }
 ```
 
@@ -86,6 +89,7 @@ import { Catalogo } from './catalogo';
 
 @Component({
   selector: 'app-root',
+  // App solo dibuja el catálogo; no maneja el carrito
   imports: [Catalogo],
   templateUrl: './app.html',
 })
@@ -137,6 +141,7 @@ Un servicio `Favoritos` con `@Injectable({ providedIn: 'root' })` y un component
 ```ts
 import { Injectable, signal } from '@angular/core';
 
+// Forma clásica, aún válida: @Injectable con providedIn 'root'
 @Injectable({ providedIn: 'root' })
 export class Favoritos {
   lista = signal<string[]>([]);
@@ -161,6 +166,7 @@ import { Favoritos } from './favoritos';
   `,
 })
 export class Menu {
+  // Se inyecta igual, sin importar cuál de los dos decoradores tenga el servicio
   favoritos = inject(Favoritos);
 }
 ```
@@ -173,6 +179,7 @@ import { Menu } from './menu';
 
 @Component({
   selector: 'app-root',
+  // Nada cambia en App al cambiar el decorador del servicio
   imports: [Menu],
   templateUrl: './app.html',
 })
@@ -203,6 +210,7 @@ Cambian dos líneas de `favoritos.ts`: el `import` y el decorador.
 ```ts
 import { Service, signal } from '@angular/core';
 
+// Equivalente moderno en Angular 22: @Service()
 @Service()
 export class Favoritos {
   lista = signal<string[]>([]);
@@ -254,6 +262,7 @@ Ahora cada producto del carrito tiene nombre y precio (`Item`), y la lista va pr
 ```ts
 import { Service, signal } from '@angular/core';
 
+// Interfaz exportada: los componentes también la usan para armar cada item
 export interface Item {
   nombre: string;
   precio: number;
@@ -261,9 +270,12 @@ export interface Item {
 
 @Service()
 export class Carrito {
+  // Escritura privada: solo el servicio cambia la lista (_ marca lo interno)
   private readonly _items = signal<Item[]>([]);
+  // Lectura pública de solo lectura para las plantillas
   readonly items = this._items.asReadonly();
 
+  // El único camino para modificar el estado es este método
   agregar(item: Item) {
     this._items.update(lista => [...lista, item]);
   }
@@ -284,7 +296,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // El catálogo solo llama métodos públicos del carrito
 }
 ```
 
@@ -318,6 +330,7 @@ export class Carrito {
   private readonly _items = signal<Item[]>([]);
   readonly items = this._items.asReadonly();
 
+  // Cada dato del estado sigue el mismo patrón: privado escribible, público de solo lectura
   private readonly _cliente = signal('');
   readonly cliente = this._cliente.asReadonly();
 
@@ -325,6 +338,7 @@ export class Carrito {
     this._items.update(lista => [...lista, item]);
   }
 
+  // Método con nombre de negocio en lugar de exponer set
   identificar(nombre: string) {
     this._cliente.set(nombre);
   }
@@ -347,7 +361,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // Ambos datos vienen del mismo servicio compartido
 }
 ```
 
@@ -402,7 +416,9 @@ export interface Item {
 export class Carrito {
   private readonly _items = signal<Item[]>([]);
   readonly items = this._items.asReadonly();
+  // Valores derivados en el servicio: todos los componentes ven la misma cuenta
   readonly cantidad = computed(() => this._items().length);
+  // reduce suma el precio de cada item empezando en 0
   readonly total = computed(() => this._items().reduce((suma, item) => suma + item.precio, 0));
 
   agregar(item: Item) {
@@ -424,7 +440,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // El catálogo agrega; no necesita saber el total
 }
 ```
 
@@ -442,6 +458,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Resumen {
+  // Otro componente lee el mismo estado: se actualiza solo cuando el catálogo agrega
   carrito = inject(Carrito);
 }
 ```
@@ -455,6 +472,7 @@ import { Resumen } from './resumen';
 
 @Component({
   selector: 'app-root',
+  // Dos componentes hermanos comparten estado a través del servicio, sin inputs ni outputs
   imports: [Catalogo, Resumen],
   templateUrl: './app.html',
 })
@@ -498,6 +516,7 @@ export class Carrito {
   readonly items = this._items.asReadonly();
   readonly cantidad = computed(() => this._items().length);
   readonly total = computed(() => this._items().reduce((suma, item) => suma + item.precio, 0));
+  // computed también para preguntas de sí o no
   readonly vacio = computed(() => this._items().length === 0);
 
   agregar(item: Item) {
@@ -523,6 +542,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Resumen {
+  // La plantilla solo pregunta vacio(); la regla vive en el servicio
   carrito = inject(Carrito);
 }
 ```
@@ -595,10 +615,12 @@ export class Carrito {
     this._items.update(lista => [...lista, item]);
   }
 
+  // Quitar crea una lista nueva sin el producto (filter no modifica la original)
   quitar(nombre: string) {
     this._items.update(lista => lista.filter(item => item.nombre !== nombre));
   }
 
+  // Vaciar reemplaza la lista por una vacía
   vaciar() {
     this._items.set([]);
   }
@@ -620,7 +642,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // Cada botón llama un método del servicio, nunca toca la lista directamente
 }
 ```
 
@@ -664,7 +686,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // Agregar el botón de quitar no exige cambios en el resumen
 }
 ```
 
@@ -721,8 +743,10 @@ export class Carrito {
   readonly cantidad = computed(() => this._items().length);
   readonly total = computed(() => this._items().reduce((suma, item) => suma + item.precio, 0));
 
+  // El effect del servicio guarda el carrito cada vez que cambia
   constructor() {
     effect(() => {
+      // localStorage solo guarda texto: JSON.stringify convierte la lista
       localStorage.setItem('carrito', JSON.stringify(this._items()));
     });
   }
@@ -769,6 +793,7 @@ export interface Item {
 
 @Service()
 export class Carrito {
+  // Al crear el servicio, lee lo guardado; si no hay nada, arranca con una lista vacía
   private readonly _items = signal<Item[]>(JSON.parse(localStorage.getItem('carrito') ?? '[]'));
   readonly items = this._items.asReadonly();
   readonly cantidad = computed(() => this._items().length);
@@ -844,7 +869,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // La plantilla de este ejemplo intenta llamar set sobre items, que es de solo lectura: no compila
 }
 ```
 
@@ -879,7 +904,7 @@ import { Carrito } from './carrito';
   `,
 })
 export class Catalogo {
-  carrito = inject(Carrito);
+  carrito = inject(Carrito); // Corregido: la plantilla usa el método vaciar() del servicio
 }
 ```
 
