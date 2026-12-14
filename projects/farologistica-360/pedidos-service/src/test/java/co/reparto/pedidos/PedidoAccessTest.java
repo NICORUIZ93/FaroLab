@@ -107,13 +107,22 @@ class PedidoAccessTest {
     }
 
     @Test
+    void asignarConductorExigeTambienPedidosReadPorqueElTokenSeReenviaAConductores() throws Exception {
+        Long pedidoId = crearPedido("ana");
+
+        mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void permiteAlConductorVerYActualizarSoloPedidosAsignados() throws Exception {
         Long pedidoId = crearPedido("ana");
         org.mockito.BDDMockito.given(conductores.buscar(1))
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
 
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         mvc.perform(get("/pedidos/asignados")
                         .with(jwt().jwt(token -> token.subject("bruno")
@@ -174,7 +183,7 @@ class PedidoAccessTest {
         org.mockito.BDDMockito.given(conductores.buscar(1))
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         org.mockito.BDDMockito.given(s3.putObject(
                         org.mockito.ArgumentMatchers.any(PutObjectRequest.class),
@@ -253,10 +262,10 @@ class PedidoAccessTest {
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
 
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isConflict());
 
         Long segundoPedidoId = crearPedido("ana");
@@ -264,7 +273,7 @@ class PedidoAccessTest {
                 .willThrow(new RestClientResponseException(
                         "Not Found", HttpStatus.NOT_FOUND, "Not Found", null, null, null));
         mvc.perform(put("/pedidos/{id}/conductor/999", segundoPedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isNotFound());
     }
 

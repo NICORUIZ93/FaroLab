@@ -25,7 +25,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 
   azure:
-    image: floci/floci-az:latest
+    image: floci/floci-az:0.18.0
     container_name: floci-azure
     restart: unless-stopped
     ports:
@@ -34,7 +34,7 @@ services:
       - ./data-azure:/app/data
 
   gcp:
-    image: floci/floci-gcp:latest
+    image: floci/floci-gcp:0.14.0
     container_name: floci-gcp
     restart: unless-stopped
     ports:

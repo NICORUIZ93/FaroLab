@@ -1,6 +1,12 @@
 spring:
   application:
     name: pedidos-service
+  # Límites para llamadas HTTP salientes (conductores-service vía mTLS): sin ellos,
+  # un servicio caído deja colgada la petición del cliente indefinidamente.
+  http:
+    clients:
+      connect-timeout: ${REPARTO_HTTP_CONNECT_TIMEOUT:2s}
+      read-timeout: ${REPARTO_HTTP_READ_TIMEOUT:5s}
   servlet:
     multipart:
       max-file-size: 10MB

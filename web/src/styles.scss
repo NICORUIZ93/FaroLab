@@ -43,11 +43,11 @@
   --grad: #2563eb;
   --transition: 0.15s ease;
 
-  --font-display: 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Figtree', ui-sans-serif, -apple-system, sans-serif;
-  --font-reading: 'Figtree', ui-sans-serif, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-display: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
+  --font-reading: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 
 :root[data-theme='dark'] {

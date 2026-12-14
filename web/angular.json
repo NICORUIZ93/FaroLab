@@ -36,6 +36,8 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/figtree/index.css",
+              "node_modules/@fontsource-variable/jetbrains-mono/index.css",
               "src/styles.scss"
             ],
             "allowedCommonJsDependencies": [

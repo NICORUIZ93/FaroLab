@@ -473,7 +473,7 @@ export class LessonViewerComponent implements OnDestroy {
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        fontFamily: '"Figtree", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif',
+        fontFamily: '"Figtree Variable", "Figtree", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif',
         flowchart: { htmlLabels: true, curve: 'basis', padding: 16, nodeSpacing: 32, rankSpacing: 40, wrappingWidth: 260 },
         sequence: { diagramMarginX: 24, diagramMarginY: 18, actorMargin: 48 },
         theme: 'base',

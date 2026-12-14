@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorityAuthorizationManager;
+import org.springframework.security.authorization.AuthorizationManagers;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -33,8 +35,12 @@ public class PedidosSecurityConfig {
                         .hasAuthority("SCOPE_pedidos:write")
                         .requestMatchers(HttpMethod.GET, "/pedidos", "/pedidos/*")
                         .hasAuthority("SCOPE_pedidos:read")
+                        // Asignar modifica el pedido (write) y reenvía el mismo JWT a conductores-service,
+                        // que exige pedidos:read: se piden ambos para no fallar dentro de la llamada remota.
                         .requestMatchers(HttpMethod.PUT, "/pedidos/*/conductor/*")
-                        .hasAuthority("SCOPE_pedidos:write")
+                        .access(AuthorizationManagers.allOf(
+                                AuthorityAuthorizationManager.hasAuthority("SCOPE_pedidos:write"),
+                                AuthorityAuthorizationManager.hasAuthority("SCOPE_pedidos:read")))
                         .requestMatchers(HttpMethod.PATCH, "/pedidos/*/estado")
                         .hasAuthority("SCOPE_pedidos:write")
                         .requestMatchers(HttpMethod.GET, "/pedidos/*/eventos")
