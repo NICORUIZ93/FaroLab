@@ -2,18 +2,16 @@
 
 > Estándar vigente: [`ESTANDAR.md`](ESTANDAR.md). Este archivo es la lista central de tareas activas.
 
-Revisado el 13 de diciembre de 2026. Toda migración pendiente aplica la metodología visual y de aprendizaje
-consciente definida en [`ESTANDAR.md`](ESTANDAR.md) y validada en `FaroLogística 360` (capturas reales enmarcadas,
-Código Vivo *Error típico → Solución*, tabla *Entiende cada pieza*, código extenso en desplegable *Red de seguridad*,
-Mermaid a color y *Rompe y comprueba*). Los planes curriculares y diseños específicos (`PLAN_DE_TRABAJO.md`,
-`COURSE_DESIGN_MICROSERVICIOS_JAVA_SPRING_BOOT.md` y `PROJECT_FAROLOGISTICA_360.md`) se mantienen como referencias de
-alcance limitado; no sustituyen este plan ni el estándar vigente.
+Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arquitectura para agentes en [`ESTADO_Y_CONTEXTO_IA.md`](ESTADO_Y_CONTEXTO_IA.md). Toda migración pendiente aplica las 10 reglas de la metodología visual y de aprendizaje consciente definidas en [`ESTANDAR.md`](ESTANDAR.md) y validadas en `FaroLogística 360` y `Flutter`. Los planes curriculares y diseños específicos (`PLAN_DE_TRABAJO.md`, `COURSE_DESIGN_MICROSERVICIOS_JAVA_SPRING_BOOT.md` y `PROJECT_FAROLOGISTICA_360.md`) se mantienen como referencias de alcance limitado; no sustituyen este plan ni el estándar vigente.
 
-## P1 · Contenido (prioridad Java, Spring Boot, Microservicios y Flutter)
+## P1 · Contenido (prioridad Java, Spring Boot, Microservicios, Flutter y Angular/Clean Code)
 
 - [x] **FaroLogística 360 (M0–M7): curso completo y proyecto real verificado en vivo y en CI.** (2026-12-13: 8 módulos con capturas reales, Código Vivo *Error → Solución*, desglose por piezas, *Rompe y comprueba*, 24 diagramas Mermaid a color, stack Docker Compose + Floci + mTLS + Keycloak + Flutter + Angular validado en local y en GitHub Actions `farologistica-live`.)
+- [x] **Flutter (M0–M23): migración completa v4, pruebas en caliente, capturas reales y bloque corporativo.** (2026-12-14: 24/24 módulos v4, 96 animaciones Código Vivo, 6 capturas PNG reales de `aurora_app`, 100 % bloques fuente comentados, `build_runner`/`@freezed`, Golden Test, `integration_test`, BLoC/Cubit M19, PKCE/Biometría M20, Push/Deep Links M21, Flavors/`GetIt`/Fastlane M22 y Proyecto final M23; 39/39 tests Flutter en verde.)
+- [x] **Java (M0–M15), Spring Boot (M0–M27) y Spring Microservices (M0–M18): migración v4, pruebas en caliente, 100 % código comentado y bloque corporativo Spring (`M23–M26`).** (2026-12-13: OpenJDK 25 + Gradle + ArchUnit 1.4.1 + separación de WebSockets/SSE/gRPC/SOAP/Ollama + OpenAPI/Lombok/MapStruct/Spotless/Sonar.)
+- [ ] **Nivelar `clean-code` (19 módulos) y `angular` (35 módulos) con Reglas 1, 7, 9 y 10** (subir comentarios de intención de 30 % y 1 % al 100 %, añadir capturas reales y herramientas corporativas) y agregar capturas reales `figures/` en `java`, `spring-boot` y `spring-microservices`.
 - [x] **Quitar el texto de relleno repetido** (2026-11-24: 8 secciones de plantilla en 1.301 temas, más las plantillas «Entender X te permite…», «Este tema te guía por…» y la frase genérica de analogías; −53.000 líneas).
-- [ ] **Reescribir con contenido propio de cada tema (con la nueva metodología consciente)** las secciones quitadas (por qué existe, qué se rompe si falta, *Rompe y comprueba*), curso por curso: `spring-microservices` (M7–M11 y M13–M15), `flutter` (M0–M19), `node-microservices`, `ios` y resto del catálogo.
+- [ ] **Migrar a v4 el resto del catálogo** (`docker`, `sql`, `kubernetes`, `linux`, `cloud`, `ciberseguridad`, `ios` y bloque ingeniería/matemáticas) siguiendo `docs/ESTANDAR.md`.
 
 - [x] **Quitar notas internas de las lecciones.** (2026-11-24: rutas cambiadas a `~/labs/…`, notas de visual eliminadas, nombres `floci-` de Angular corregidos.) 38 archivos (23 de Java) citan rutas temporales como `/tmp/opencode/aurora-m16`; además hay textos como "No hay visual aprobado para M1 todavía" (Spring Boot M1–M2). Buscar con `grep -rnE '/tmp/|opencode|No hay visual aprobado' web/public/content`.
 - [ ] **Revisar las notas de verificación internas** (conteo histórico: 106 notas en 41 archivos; volver a contar): ejecutar el laboratorio y poner la salida real, o reescribir la nota para el estudiante.
@@ -43,7 +41,7 @@ alcance limitado; no sustituyen este plan ni el estándar vigente.
 
 - [x] **Quitar o restaurar la insignia de CI del README.** (2026-12-04: retirada; 2026-12-05: creado `.github/workflows/ci.yml` para correr `validate:content`, tests y build.)
 - [ ] **Crear la sincronización con Notion** (GitHub Action) que se había decidido; no existe en el repo.
-- [ ] **Dejar el prompt de continuación para otra IA** (pedido el 2026-11-20); no existe.
+- [x] **Dejar el prompt y contexto de continuación para otras IAs.** (2026-12-14: creado [`ESTADO_Y_CONTEXTO_IA.md`](ESTADO_Y_CONTEXTO_IA.md) con el por qué, cómo, estado exacto de 26 cursos, trampas resueltas y prompt de arranque.)
 - [x] **Dejar el repo solo con `main`.** (2026-12-11: eliminadas las 6 ramas locales integradas, los 2 stashes y podado el worktree prunable.)
 - [x] **Decidir el cambio sin commitear de `web/package.json`** (bloque `allowScripts`). (2026-12-04: sin cambios pendientes.)
 - [x] **Quitar locks viejos de git.** (2026-12-04: retirados.)
@@ -56,4 +54,4 @@ alcance limitado; no sustituyen este plan ni el estándar vigente.
 
 - [/] **Partir `web/src/app/course/lesson-viewer.ts`** (2026-12-05: extraídos `lesson-math.ts` y `lesson-diagrams.ts` con tests; queda pendiente extraer bloques educativos y ejercicios.)
 - [/] **Agregarle tests al lector de lecciones** (2026-12-05: añadidos `lesson-math.spec.ts`, `lesson-diagrams.spec.ts`, `content.service.spec.ts` y prueba de cuota en `progress.service.spec.ts`.)
-- [x] **Correr y dejar verde** `npm test -- --watch=false`, `npm run build` y `npm run e2e`. (2026-12-11: Vitest 157/157, build verde y Playwright 90/90.)
+- [x] **Correr y dejar verde** `npm test -- --watch=false`, `npm run build` y `npm run e2e`. (2026-12-14: corregido `cleanTopicTitle` en `sync-indices.mjs` y ancla de práctica en `academy.spec.ts` para dejar CI E2E `45/45` y Vitest en verde.)

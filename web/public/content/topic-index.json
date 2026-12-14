@@ -4218,111 +4218,111 @@
         "fragment": "tema-1-instalacion-desde-cero-y-tu-primer-programa-en-dart-en-3-lineas"
       },
       {
-        "title": "Variables (`final`, `const`, `var`) y tipos seguros en Dart 3",
+        "title": "Variables (final, const, var) y tipos seguros en Dart 3",
         "fragment": "tema-2-variables-final-const-var-y-tipos-seguros-en-dart-3"
       },
       {
-        "title": "Listas, mapas y funciones con parámetros nombrados (`required`)",
+        "title": "Listas, mapas y funciones con parámetros nombrados (required)",
         "fragment": "tema-3-listas-mapas-y-funciones-con-parametros-nombrados-required"
       },
       {
-        "title": "Null Safety sin sorpresas (`?`, `??`, `?.`) y el peligro de `!`",
+        "title": "Null Safety sin sorpresas (?, ??, ?.) y el peligro de !",
         "fragment": "tema-4-null-safety-sin-sorpresas-y-el-peligro-de"
       }
     ],
     "1": [
       {
-        "title": "Clases Dart inmutables, constructores `const` y `copyWith`",
+        "title": "Clases Dart inmutables, constructores const y copyWith",
         "fragment": "tema-1-clases-dart-inmutables-constructores-const-y-copywith"
       },
       {
-        "title": "Clases selladas (`sealed class`) y `switch` exhaustivo en Dart 3",
+        "title": "Clases selladas (sealed class) y switch exhaustivo en Dart 3",
         "fragment": "tema-2-clases-selladas-sealed-class-y-switch-exhaustivo-en-dart-3"
       },
       {
-        "title": "Asincronía sin congelar pantallas: `Future`, `async`, `await` y `try/catch`",
+        "title": "Asincronía sin congelar pantallas: Future, async, await y try/catch",
         "fragment": "tema-3-asincronia-sin-congelar-pantallas-future-async-await-y-try-catch"
       },
       {
-        "title": "Tu primera app Flutter real (`aurora_app`): `MaterialApp`, `Scaffold` y `flutter test`",
+        "title": "Tu primera app Flutter real (aurora_app): MaterialApp, Scaffold y flutter test",
         "fragment": "tema-4-tu-primera-app-flutter-real-aurora-app-materialapp-scaffold-y-flutter-test"
       }
     ],
     "2": [
       {
-        "title": "La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded`",
+        "title": "La regla de oro del layout (Constraints go down, Sizes go up) y Expanded",
         "fragment": "tema-1-la-regla-de-oro-del-layout-constraints-go-down-sizes-go-up-y-expanded"
       },
       {
-        "title": "Tarjetas componibles con `Card`, `Row`, `Column` y `const`",
+        "title": "Tarjetas componibles con Card, Row, Column y const",
         "fragment": "tema-2-tarjetas-componibles-con-card-row-column-y-const"
       },
       {
-        "title": "Listas de alto rendimiento con `ListView.builder` (render perezoso)",
+        "title": "Listas de alto rendimiento con ListView.builder (render perezoso)",
         "fragment": "tema-3-listas-de-alto-rendimiento-con-listview-builder-render-perezoso"
       },
       {
-        "title": "Diseño adaptativo con `LayoutBuilder` (móvil 390 px vs tablet 900 px)",
+        "title": "Diseño adaptativo con LayoutBuilder (móvil 390 px vs tablet 900 px)",
         "fragment": "tema-4-diseno-adaptativo-con-layoutbuilder-movil-390-px-vs-tablet-900-px"
       }
     ],
     "3": [
       {
-        "title": "`StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`)",
+        "title": "StatelessWidget vs StatefulWidget y ciclo de vida (initState / dispose)",
         "fragment": "tema-1-statelesswidget-vs-statefulwidget-y-ciclo-de-vida-initstate-dispose"
       },
       {
-        "title": "Interacción con `setState` en `SelectorCantidad` y prueba con `WidgetTester`",
+        "title": "Interacción con setState en SelectorCantidad y prueba con WidgetTester",
         "fragment": "tema-2-interaccion-con-setstate-en-selectorcantidad-y-prueba-con-widgettester"
       },
       {
-        "title": "Formularios reales con `Form`, `GlobalKey<FormState>` y `TextFormField`",
+        "title": "Formularios reales con Form, GlobalKey<FormState> y TextFormField",
         "fragment": "tema-3-formularios-reales-con-form-globalkey-formstate-y-textformfield"
       },
       {
-        "title": "Elevar estado (*Lifting State Up*) y valores derivados sin estado duplicado",
+        "title": "Elevar estado (Lifting State Up) y valores derivados sin estado duplicado",
         "fragment": "tema-4-elevar-estado-lifting-state-up-y-valores-derivados-sin-estado-duplicado"
       }
     ],
     "4": [
       {
-        "title": "`Navigator` básico frente a rutas declarativas con `go_router`",
+        "title": "Navigator básico frente a rutas declarativas con go_router",
         "fragment": "tema-1-navigator-basico-frente-a-rutas-declarativas-con-go-router"
       },
       {
-        "title": "Parámetros tipados en URL (`/producto/:sku`) frente a `state.extra`",
+        "title": "Parámetros tipados en URL (/producto/:sku) frente a state.extra",
         "fragment": "tema-2-parametros-tipados-en-url-producto-sku-frente-a-state-extra"
       },
       {
-        "title": "Pestañas persistentes sin perder estado con `StatefulShellRoute`",
+        "title": "Pestañas persistentes sin perder estado con StatefulShellRoute",
         "fragment": "tema-3-pestanas-persistentes-sin-perder-estado-con-statefulshellroute"
       },
       {
-        "title": "Guardas de navegación (`redirect`) para rutas protegidas",
+        "title": "Guardas de navegación (redirect) para rutas protegidas",
         "fragment": "tema-4-guardas-de-navegacion-redirect-para-rutas-protegidas"
       }
     ],
     "5": [
       {
-        "title": "Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read`",
+        "title": "Por qué Riverpod: ProviderScope, ref.watch frente a ref.read",
         "fragment": "tema-1-por-que-riverpod-providerscope-ref-watch-frente-a-ref-read"
       },
       {
-        "title": "Estado inmutable de negocio con `Notifier` (`CarritoNotifier`)",
+        "title": "Estado inmutable de negocio con Notifier (CarritoNotifier)",
         "fragment": "tema-2-estado-inmutable-de-negocio-con-notifier-carritonotifier"
       },
       {
-        "title": "Datos asíncronos limpios con `AsyncNotifier` y `AsyncValue.when`",
+        "title": "Datos asíncronos limpios con AsyncNotifier y AsyncValue.when",
         "fragment": "tema-3-datos-asincronos-limpios-con-asyncnotifier-y-asyncvalue-when"
       },
       {
-        "title": "Evitar reconstrucciones innecesarias con `ref.watch(...select(...))`",
+        "title": "Evitar reconstrucciones innecesarias con ref.watch(...select(...))",
         "fragment": "tema-4-evitar-reconstrucciones-innecesarias-con-ref-watch-select"
       }
     ],
     "6": [
       {
-        "title": "Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`)",
+        "title": "Configurar Dio con BaseOptions y timeouts reales (connectTimeout / receiveTimeout)",
         "fragment": "tema-1-configurar-dio-con-baseoptions-y-timeouts-reales-connecttimeout-receivetimeout"
       },
       {
@@ -4330,21 +4330,21 @@
         "fragment": "tema-2-interceptores-de-autenticacion-y-trazabilidad-sin-repetir-cabeceras"
       },
       {
-        "title": "Deserialización JSON segura con `factory fromJson` y validación de tipos",
+        "title": "Deserialización JSON segura con factory fromJson y validación de tipos",
         "fragment": "tema-3-deserializacion-json-segura-con-factory-fromjson-y-validacion-de-tipos"
       },
       {
-        "title": "`CancelToken` y traducción de `DioException` a errores de dominio",
+        "title": "CancelToken y traducción de DioException a errores de dominio",
         "fragment": "tema-4-canceltoken-y-traduccion-de-dioexception-a-errores-de-dominio"
       }
     ],
     "7": [
       {
-        "title": "Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite",
+        "title": "Elegir almacenamiento correcto: shared_preferences vs SecureStorage vs SQLite",
         "fragment": "tema-1-elegir-almacenamiento-correcto-shared-preferences-vs-securestorage-vs-sqlite"
       },
       {
-        "title": "SQLite local con `sqflite` y migraciones versionadas `onUpgrade`",
+        "title": "SQLite local con sqflite y migraciones versionadas onUpgrade",
         "fragment": "tema-2-sqlite-local-con-sqflite-y-migraciones-versionadas-onupgrade"
       },
       {
@@ -4352,75 +4352,75 @@
         "fragment": "tema-3-consistencia-local-con-transacciones-atomicas-en-sqlite"
       },
       {
-        "title": "Patrón Offline-First: caché local primero y cola con `Idempotency-Key`",
+        "title": "Patrón Offline-First: caché local primero y cola con Idempotency-Key",
         "fragment": "tema-4-patron-offline-first-cache-local-primero-y-cola-con-idempotency-key"
       }
     ],
     "8": [
       {
-        "title": "Tema Material 3 coherente con `ColorScheme.fromSeed`",
+        "title": "Tema Material 3 coherente con ColorScheme.fromSeed",
         "fragment": "tema-1-tema-material-3-coherente-con-colorscheme-fromseed"
       },
       {
-        "title": "Soporte real de modo oscuro sin colores fijos (`Colors.black`)",
+        "title": "Soporte real de modo oscuro sin colores fijos (Colors.black)",
         "fragment": "tema-2-soporte-real-de-modo-oscuro-sin-colores-fijos-colors-black"
       },
       {
-        "title": "Accesibilidad real: tamaños táctiles (`>= 48 dp`), `Semantics` y contraste",
+        "title": "Accesibilidad real: tamaños táctiles (>= 48 dp), Semantics y contraste",
         "fragment": "tema-3-accesibilidad-real-tamanos-tactiles-48-dp-semantics-y-contraste"
       },
       {
-        "title": "Extensiones de tema (`ThemeExtension`) para tokens propios (`exito`, `advertencia`)",
+        "title": "Extensiones de tema (ThemeExtension) para tokens propios (exito, advertencia)",
         "fragment": "tema-4-extensiones-de-tema-themeextension-para-tokens-propios-exito-advertencia"
       }
     ],
     "9": [
       {
-        "title": "Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey`",
+        "title": "Animaciones implícitas: AnimatedContainer y AnimatedSwitcher con ValueKey",
         "fragment": "tema-1-animaciones-implicitas-animatedcontainer-y-animatedswitcher-con-valuekey"
       },
       {
-        "title": "Transiciones compartidas con `Hero` entre catálogo y detalle",
+        "title": "Transiciones compartidas con Hero entre catálogo y detalle",
         "fragment": "tema-2-transiciones-compartidas-con-hero-entre-catalogo-y-detalle"
       },
       {
-        "title": "Animaciones explícitas con `AnimationController`, `AnimatedBuilder` y `dispose()`",
+        "title": "Animaciones explícitas con AnimationController, AnimatedBuilder y dispose()",
         "fragment": "tema-3-animaciones-explicitas-con-animationcontroller-animatedbuilder-y-dispose"
       },
       {
-        "title": "Medir cuadros en `--profile`, `RepaintBoundary` y eliminar jank",
+        "title": "Medir cuadros en --profile, RepaintBoundary y eliminar jank",
         "fragment": "tema-4-medir-cuadros-en-profile-repaintboundary-y-eliminar-jank"
       }
     ],
     "10": [
       {
-        "title": "Pruebas unitarias de negocio y dobles tipados con `mocktail`",
+        "title": "Pruebas unitarias de negocio y dobles tipados con mocktail",
         "fragment": "tema-1-pruebas-unitarias-de-negocio-y-dobles-tipados-con-mocktail"
       },
       {
-        "title": "Probar providers de Riverpod aislados con `ProviderContainer` y `overrides`",
+        "title": "Probar providers de Riverpod aislados con ProviderContainer y overrides",
         "fragment": "tema-2-probar-providers-de-riverpod-aislados-con-providercontainer-y-overrides"
       },
       {
-        "title": "Pruebas de widgets con `testWidgets`, `Finder`, `pump` y `pumpAndSettle`",
+        "title": "Pruebas de widgets con testWidgets, Finder, pump y pumpAndSettle",
         "fragment": "tema-3-pruebas-de-widgets-con-testwidgets-finder-pump-y-pumpandsettle"
       },
       {
-        "title": "Cobertura real con `flutter test --coverage` (`lcov.info`) y pruebas de integración",
+        "title": "Cobertura real con flutter test --coverage (lcov.info) y pruebas de integración",
         "fragment": "tema-4-cobertura-real-con-flutter-test-coverage-lcov-info-y-pruebas-de-integracion"
       }
     ],
     "11": [
       {
-        "title": "Arquitectura de Platform Channels y llamadas con `MethodChannel`",
+        "title": "Arquitectura de Platform Channels y llamadas con MethodChannel",
         "fragment": "tema-1-arquitectura-de-platform-channels-y-llamadas-con-methodchannel"
       },
       {
-        "title": "Manejo seguro de `PlatformException`, `MissingPluginException` y pruebas con `BinaryMessenger`",
+        "title": "Manejo seguro de PlatformException, MissingPluginException y pruebas con BinaryMessenger",
         "fragment": "tema-2-manejo-seguro-de-platformexception-missingpluginexception-y-pruebas-con-binarymessenger"
       },
       {
-        "title": "Flujos continuos desde código nativo con `EventChannel`",
+        "title": "Flujos continuos desde código nativo con EventChannel",
         "fragment": "tema-3-flujos-continuos-desde-codigo-nativo-con-eventchannel"
       },
       {
@@ -4434,33 +4434,33 @@
         "fragment": "tema-1-permisos-de-ubicacion-responsables-y-modelo-sellado-de-gps"
       },
       {
-        "title": "Mapas interactivos, `TileLayer` y marcadores con `flutter_map`",
+        "title": "Mapas interactivos, TileLayer y marcadores con flutter_map",
         "fragment": "tema-2-mapas-interactivos-tilelayer-y-marcadores-con-flutter-map"
       },
       {
-        "title": "Tiempo real con `WebSocket` y cierre limpio de recursos",
+        "title": "Tiempo real con WebSocket y cierre limpio de recursos",
         "fragment": "tema-3-tiempo-real-con-websocket-y-cierre-limpio-de-recursos"
       },
       {
-        "title": "Reconexión con `BackoffExponencial` acotado y suite de pruebas",
+        "title": "Reconexión con BackoffExponencial acotado y suite de pruebas",
         "fragment": "tema-4-reconexion-con-backoffexponencial-acotado-y-suite-de-pruebas"
       }
     ],
     "13": [
       {
-        "title": "Modelos inmutables, `copyWith` e igualdad por valor con `freezed`",
+        "title": "Modelos inmutables, copyWith e igualdad por valor con freezed",
         "fragment": "tema-1-modelos-inmutables-copywith-e-igualdad-por-valor-con-freezed"
       },
       {
-        "title": "Contratos JSON `snake_case` y enums seguros con `json_serializable`",
+        "title": "Contratos JSON snake_case y enums seguros con json_serializable",
         "fragment": "tema-2-contratos-json-snake-case-y-enums-seguros-con-json-serializable"
       },
       {
-        "title": "Arquitectura feature-first (`presentation`, `application`, `domain`, `data`)",
+        "title": "Arquitectura feature-first (presentation, application, domain, data)",
         "fragment": "tema-3-arquitectura-feature-first-presentation-application-domain-data"
       },
       {
-        "title": "Capa `domain/` pura e inversión de dependencias",
+        "title": "Capa domain/ pura e inversión de dependencias",
         "fragment": "tema-4-capa-domain-pura-e-inversion-de-dependencias"
       }
     ],
@@ -4470,29 +4470,29 @@
         "fragment": "tema-1-traducciones-tipadas-con-archivos-arb-y-plurales-icu"
       },
       {
-        "title": "Formateo regional de moneda y fechas con `intl 0.20.3`",
+        "title": "Formateo regional de moneda y fechas con intl 0.20.3",
         "fragment": "tema-2-formateo-regional-de-moneda-y-fechas-con-intl-0-20-3"
       },
       {
-        "title": "Reglas estrictas de tipado y fugas en `analysis_options.yaml`",
+        "title": "Reglas estrictas de tipado y fugas en analysis_options.yaml",
         "fragment": "tema-3-reglas-estrictas-de-tipado-y-fugas-en-analysis-options-yaml"
       },
       {
-        "title": "Puerta de calidad automatizada con `dart fix` y CI",
+        "title": "Puerta de calidad automatizada con dart fix y CI",
         "fragment": "tema-4-puerta-de-calidad-automatizada-con-dart-fix-y-ci"
       }
     ],
     "15": [
       {
-        "title": "Concurrencia sin bloqueos de UI con `Isolate.run`",
+        "title": "Concurrencia sin bloqueos de UI con Isolate.run",
         "fragment": "tema-1-concurrencia-sin-bloqueos-de-ui-con-isolate-run"
       },
       {
-        "title": "Workers persistentes con `Isolate.spawn`, `SendPort` y `ReceivePort`",
+        "title": "Workers persistentes con Isolate.spawn, SendPort y ReceivePort",
         "fragment": "tema-2-workers-persistentes-con-isolate-spawn-sendport-y-receiveport"
       },
       {
-        "title": "Enlace directo C/Rust con `dart:ffi`, `calloc` y `free` (`ffi 2.2.0`)",
+        "title": "Enlace directo C/Rust con dart:ffi, calloc y free (ffi 2.2.0)",
         "fragment": "tema-3-enlace-directo-c-rust-con-dart-ffi-calloc-y-free-ffi-2-2-0"
       },
       {
@@ -4502,11 +4502,11 @@
     ],
     "16": [
       {
-        "title": "Ciclo asíncrono de `purchaseStream` y modelado de estados de compra",
+        "title": "Ciclo asíncrono de purchaseStream y modelado de estados de compra",
         "fragment": "tema-1-ciclo-asincrono-de-purchasestream-y-modelado-de-estados-de-compra"
       },
       {
-        "title": "Confirmación obligatoria (`completePurchase`) y restauración de compras",
+        "title": "Confirmación obligatoria (completePurchase) y restauración de compras",
         "fragment": "tema-2-confirmacion-obligatoria-completepurchase-y-restauracion-de-compras"
       },
       {
@@ -4524,7 +4524,7 @@
         "fragment": "tema-1-consentimiento-de-privacidad-ump-att-e-ids-de-prueba-seguros-en-debug"
       },
       {
-        "title": "Banners con espacio reservado (`50 dp`) sin saltos de layout",
+        "title": "Banners con espacio reservado (50 dp) sin saltos de layout",
         "fragment": "tema-2-banners-con-espacio-reservado-50-dp-sin-saltos-de-layout"
       },
       {
@@ -4538,7 +4538,7 @@
     ],
     "18": [
       {
-        "title": "Entornos aislados con `--dart-define-from-file` sin secretos en el binario",
+        "title": "Entornos aislados con --dart-define-from-file sin secretos en el binario",
         "fragment": "tema-1-entornos-aislados-con-dart-define-from-file-sin-secretos-en-el-binario"
       },
       {
@@ -4546,11 +4546,11 @@
         "fragment": "tema-2-observabilidad-en-produccion-captura-global-hacia-sentry-y-crashlytics"
       },
       {
-        "title": "Ofuscación del binario y conservación de símbolos (`--split-debug-info`)",
+        "title": "Ofuscación del binario y conservación de símbolos (--split-debug-info)",
         "fragment": "tema-3-ofuscacion-del-binario-y-conservacion-de-simbolos-split-debug-info"
       },
       {
-        "title": "Firma criptográfica, empaquetado `.aab` / `.ipa` y verificación pre-publicación",
+        "title": "Firma criptográfica, empaquetado .aab / .ipa y verificación pre-publicación",
         "fragment": "tema-4-firma-criptografica-empaquetado-aab-ipa-y-verificacion-pre-publicacion"
       }
     ],
@@ -4560,11 +4560,11 @@
         "fragment": "tema-1-cubit-frente-a-bloc-flujos-unidireccionales-y-eventos-trazables"
       },
       {
-        "title": "Modelado de eventos y estados inmutables con `Equatable` y `sealed class`",
+        "title": "Modelado de eventos y estados inmutables con Equatable y sealed class",
         "fragment": "tema-2-modelado-de-eventos-y-estados-inmutables-con-equatable-y-sealed-class"
       },
       {
-        "title": "Pruebas deterministas de BLoC con `bloc_test` y `mocktail`",
+        "title": "Pruebas deterministas de BLoC con bloc_test y mocktail",
         "fragment": "tema-3-pruebas-deterministas-de-bloc-con-bloc-test-y-mocktail"
       },
       {
@@ -4574,19 +4574,19 @@
     ],
     "20": [
       {
-        "title": "Flujo OAuth 2.0 + PKCE con `code_verifier` y `code_challenge` (`SHA-256`)",
+        "title": "Flujo OAuth 2.0 + PKCE con code_verifier y code_challenge (SHA-256)",
         "fragment": "tema-1-flujo-oauth-2-0-pkce-con-code-verifier-y-code-challenge-sha-256"
       },
       {
-        "title": "Almacenamiento cifrado en Keychain/Keystore (`flutter_secure_storage`)",
+        "title": "Almacenamiento cifrado en Keychain/Keystore (flutter_secure_storage)",
         "fragment": "tema-2-almacenamiento-cifrado-en-keychain-keystore-flutter-secure-storage"
       },
       {
-        "title": "Renovación de tokens sin condiciones de carrera (`Completer` + interceptor Dio)",
+        "title": "Renovación de tokens sin condiciones de carrera (Completer + interceptor Dio)",
         "fragment": "tema-3-renovacion-de-tokens-sin-condiciones-de-carrera-completer-interceptor-dio"
       },
       {
-        "title": "Autenticación biométrica (`local_auth`), fallback PIN y manejo de `PlatformException`",
+        "title": "Autenticación biométrica (local_auth), fallback PIN y manejo de PlatformException",
         "fragment": "tema-4-autenticacion-biometrica-local-auth-fallback-pin-y-manejo-de-platformexception"
       }
     ],
@@ -4596,29 +4596,29 @@
         "fragment": "tema-1-arquitectura-de-notificaciones-push-fcm-en-foreground-background-y-terminated"
       },
       {
-        "title": "Canales Android y notificaciones locales con `flutter_local_notifications`",
+        "title": "Canales Android y notificaciones locales con flutter_local_notifications",
         "fragment": "tema-2-canales-android-y-notificaciones-locales-con-flutter-local-notifications"
       },
       {
-        "title": "App Links (Android `assetlinks.json`) y Universal Links (iOS `apple-app-site-association`)",
+        "title": "App Links (Android assetlinks.json) y Universal Links (iOS apple-app-site-association)",
         "fragment": "tema-3-app-links-android-assetlinks-json-y-universal-links-ios-apple-app-site-association"
       },
       {
-        "title": "Enrutamiento seguro de payloads y deep links hacia `go_router`",
+        "title": "Enrutamiento seguro de payloads y deep links hacia go_router",
         "fragment": "tema-4-enrutamiento-seguro-de-payloads-y-deep-links-hacia-go-router"
       }
     ],
     "22": [
       {
-        "title": "Flavors reales (`dev`, `staging`, `prod`) en Android `productFlavors` y Xcode Schemes",
+        "title": "Flavors reales (dev, staging, prod) en Android productFlavors y Xcode Schemes",
         "fragment": "tema-1-flavors-reales-dev-staging-prod-en-android-productflavors-y-xcode-schemes"
       },
       {
-        "title": "Inyección de dependencias corporativa con `get_it` (singletons, factories y ámbitos)",
+        "title": "Inyección de dependencias corporativa con get_it (singletons, factories y ámbitos)",
         "fragment": "tema-2-inyeccion-de-dependencias-corporativa-con-get-it-singletons-factories-y-ambitos"
       },
       {
-        "title": "Generación automática con `injectable` y pruebas con `GetIt.reset()`",
+        "title": "Generación automática con injectable y pruebas con GetIt.reset()",
         "fragment": "tema-3-generacion-automatica-con-injectable-y-pruebas-con-getit-reset"
       },
       {
@@ -4628,11 +4628,11 @@
     ],
     "23": [
       {
-        "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
+        "title": "Ensamblaje en el Composition Root (AuroraBootstrapApp) sin bloquear el arranque",
         "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
       },
       {
-        "title": "Auditoría integral de calidad: análisis estático, suite `39/39`, Profile y accesibilidad",
+        "title": "Auditoría integral de calidad: análisis estático, suite 39/39, Profile y accesibilidad",
         "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-39-39-profile-y-accesibilidad"
       },
       {
@@ -4652,7 +4652,7 @@
         "fragment": "tema-1-opcionales-datos-que-pueden-faltar-sin-forzar-nada"
       },
       {
-        "title": "`struct` frente a `class`: copiar o compartir",
+        "title": "struct frente a class: copiar o compartir",
         "fragment": "tema-2-struct-frente-a-class-copiar-o-compartir"
       },
       {
@@ -4664,7 +4664,7 @@
         "fragment": "tema-4-closures-colecciones-y-genericos-con-proposito"
       },
       {
-        "title": "Ownership: `borrowing`, `consuming` y tipos `~Copyable`",
+        "title": "Ownership: borrowing, consuming y tipos ~Copyable",
         "fragment": "tema-5-ownership-borrowing-consuming-y-tipos-copyable"
       }
     ],
@@ -4724,7 +4724,7 @@
     ],
     "4": [
       {
-        "title": "`async`/`await` y `Task`: esperar sin bloquear",
+        "title": "async/await y Task: esperar sin bloquear",
         "fragment": "tema-1-async-await-y-task-esperar-sin-bloquear"
       },
       {
@@ -4736,11 +4736,11 @@
         "fragment": "tema-3-actores-carreras-de-datos-threadsanitizer-y-reentrancia"
       },
       {
-        "title": "`Sendable`, `@MainActor` y la concurrencia estricta de Swift 6",
+        "title": "Sendable, @MainActor y la concurrencia estricta de Swift 6",
         "fragment": "tema-4-sendable-mainactor-y-la-concurrencia-estricta-de-swift-6"
       },
       {
-        "title": "`AsyncSequence` y `AsyncStream`: valores que llegan con el tiempo",
+        "title": "AsyncSequence y AsyncStream: valores que llegan con el tiempo",
         "fragment": "tema-5-asyncsequence-y-asyncstream-valores-que-llegan-con-el-tiempo"
       }
     ],
@@ -4786,15 +4786,15 @@
         "fragment": "tema-1-publicadores-suscriptores-y-cancelables"
       },
       {
-        "title": "Operadores para un buscador: `debounce`, `removeDuplicates`, `combineLatest` y `switchToLatest`",
+        "title": "Operadores para un buscador: debounce, removeDuplicates, combineLatest y switchToLatest",
         "fragment": "tema-2-operadores-para-un-buscador-debounce-removeduplicates-combinelatest-y-switchtolatest"
       },
       {
-        "title": "Combine en SwiftUI y la memoria: `@Published`, `assign(to:)` y `[weak self]`",
+        "title": "Combine en SwiftUI y la memoria: @Published, assign(to:) y [weak self]",
         "fragment": "tema-3-combine-en-swiftui-y-la-memoria-published-assign-to-y-weak-self"
       },
       {
-        "title": "Combine frente a `async`/`await`: puentes y cuándo usar cada uno",
+        "title": "Combine frente a async/await: puentes y cuándo usar cada uno",
         "fragment": "tema-4-combine-frente-a-async-await-puentes-y-cuando-usar-cada-uno"
       }
     ],
@@ -4836,7 +4836,7 @@
     ],
     "10": [
       {
-        "title": "Medir antes de optimizar: reloj, `measure` y signposts",
+        "title": "Medir antes de optimizar: reloj, measure y signposts",
         "fragment": "tema-1-medir-antes-de-optimizar-reloj-measure-y-signposts"
       },
       {
@@ -4854,7 +4854,7 @@
     ],
     "11": [
       {
-        "title": "Versiones, número de compilación y entornos con `.xcconfig`",
+        "title": "Versiones, número de compilación y entornos con .xcconfig",
         "fragment": "tema-1-versiones-numero-de-compilacion-y-entornos-con-xcconfig"
       },
       {
@@ -4880,7 +4880,7 @@
         "fragment": "tema-2-seguridad-en-transito-app-transport-security-y-fijacion-de-certificados"
       },
       {
-        "title": "Operación: registro con `os.Logger` e informes de MetricKit",
+        "title": "Operación: registro con os.Logger e informes de MetricKit",
         "fragment": "tema-3-operacion-registro-con-os-logger-e-informes-de-metrickit"
       },
       {
@@ -4894,11 +4894,11 @@
         "fragment": "tema-1-animaciones-resortes-fotogramas-clave-y-como-probarlas"
       },
       {
-        "title": "Un `Layout` propio: etiquetas que pasan de fila",
+        "title": "Un Layout propio: etiquetas que pasan de fila",
         "fragment": "tema-2-un-layout-propio-etiquetas-que-pasan-de-fila"
       },
       {
-        "title": "`UIViewRepresentable`: un `UITextView` con coordinador",
+        "title": "UIViewRepresentable: un UITextView con coordinador",
         "fragment": "tema-3-uiviewrepresentable-un-uitextview-con-coordinador"
       },
       {
@@ -4916,7 +4916,7 @@
         "fragment": "tema-2-datos-cliente-http-copia-local-y-repositorio"
       },
       {
-        "title": "Presentación: el modelo de la pantalla con `@Observable` y `@MainActor`",
+        "title": "Presentación: el modelo de la pantalla con @Observable y @MainActor",
         "fragment": "tema-3-presentacion-el-modelo-de-la-pantalla-con-observable-y-mainactor"
       },
       {
@@ -4958,7 +4958,7 @@
         "fragment": "tema-1-clases-objetos-constructores-y-encapsulacion-real"
       },
       {
-        "title": "Modelos inmutables sin boilerplate con `record`",
+        "title": "Modelos inmutables sin boilerplate con record",
         "fragment": "tema-2-modelos-inmutables-sin-boilerplate-con-record"
       },
       {
@@ -4966,11 +4966,11 @@
         "fragment": "tema-3-interfaces-polimorfismo-y-composicion-sobre-herencia"
       },
       {
-        "title": "Jerarquías cerradas con `sealed interface` y `record`",
+        "title": "Jerarquías cerradas con sealed interface y record",
         "fragment": "tema-4-jerarquias-cerradas-con-sealed-interface-y-record"
       },
       {
-        "title": "Pattern matching con guardas (`when`) y desestructuración de records",
+        "title": "Pattern matching con guardas (when) y desestructuración de records",
         "fragment": "tema-5-pattern-matching-con-guardas-when-y-desestructuracion-de-records"
       },
       {
@@ -4982,7 +4982,7 @@
         "fragment": "tema-7-inmutabilidad-real-en-records-que-contienen-colecciones"
       },
       {
-        "title": "Clases anidadas estáticas frente a internas (fuga de `this$0`)",
+        "title": "Clases anidadas estáticas frente a internas (fuga de this$0)",
         "fragment": "tema-8-clases-anidadas-estaticas-frente-a-internas-fuga-de-this-0"
       }
     ],
@@ -6454,23 +6454,23 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Configurar el broker STOMP en Spring Boot (`/ws-reparto`)",
+        "title": "Configurar el broker STOMP en Spring Boot (/ws-reparto)",
         "fragment": "tema-2-configurar-el-broker-stomp-en-spring-boot-ws-reparto"
       },
       {
-        "title": "`@MessageMapping` y `@SendTo`: telemetría GPS en vivo",
+        "title": "@MessageMapping y @SendTo: telemetría GPS en vivo",
         "fragment": "tema-3-messagemapping-y-sendto-telemetria-gps-en-vivo"
       },
       {
-        "title": "Prueba en caliente: `./gradlew bootRun` y cliente en el navegador",
+        "title": "Prueba en caliente: ./gradlew bootRun y cliente en el navegador",
         "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-cliente-en-el-navegador"
       },
       {
-        "title": "Prueba automatizada de regresión con `WebSocketStompClient`",
+        "title": "Prueba automatizada de regresión con WebSocketStompClient",
         "fragment": "tema-5-prueba-automatizada-de-regresion-con-websocketstompclient"
       },
       {
-        "title": "El error más común: dejar CORS abierto (`*`) en WebSockets",
+        "title": "El error más común: dejar CORS abierto (*) en WebSockets",
         "fragment": "tema-6-el-error-mas-comun-dejar-cors-abierto-en-websockets"
       }
     ],
@@ -6480,23 +6480,23 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "`SseEmitter` y limpieza segura en `SeguimientoSseService`",
+        "title": "SseEmitter y limpieza segura en SeguimientoSseService",
         "fragment": "tema-2-sseemitter-y-limpieza-segura-en-seguimientosseservice"
       },
       {
-        "title": "Exponer `/pedidos/{id}/stream` y publicar cambios de estado",
+        "title": "Exponer /pedidos/{id}/stream y publicar cambios de estado",
         "fragment": "tema-3-exponer-pedidos-id-stream-y-publicar-cambios-de-estado"
       },
       {
-        "title": "Prueba en caliente: `bootRun` + dos terminales reales con `curl -N`",
+        "title": "Prueba en caliente: bootRun + dos terminales reales con curl -N",
         "fragment": "tema-4-prueba-en-caliente-bootrun-dos-terminales-reales-con-curl-n"
       },
       {
-        "title": "Cliente navegador con `EventSource` y criterio REST vs SSE vs WebSocket",
+        "title": "Cliente navegador con EventSource y criterio REST vs SSE vs WebSocket",
         "fragment": "tema-5-cliente-navegador-con-eventsource-y-criterio-rest-vs-sse-vs-websocket"
       },
       {
-        "title": "El error más común: fugas de memoria y apagado colgado por `SseEmitter`",
+        "title": "El error más común: fugas de memoria y apagado colgado por SseEmitter",
         "fragment": "tema-6-el-error-mas-comun-fugas-de-memoria-y-apagado-colgado-por-sseemitter"
       }
     ],
@@ -6506,11 +6506,11 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Diseñar el contrato `tarifa.proto` y generar stubs con Gradle",
+        "title": "Diseñar el contrato tarifa.proto y generar stubs con Gradle",
         "fragment": "tema-2-disenar-el-contrato-tarifa-proto-y-generar-stubs-con-gradle"
       },
       {
-        "title": "Implementar el servicio gRPC unario con `StreamObserver` y `Status`",
+        "title": "Implementar el servicio gRPC unario con StreamObserver y Status",
         "fragment": "tema-3-implementar-el-servicio-grpc-unario-con-streamobserver-y-status"
       },
       {
@@ -6518,11 +6518,11 @@
         "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
       },
       {
-        "title": "Pruebas en caliente (`:9090`) y regresión con `InProcessServerBuilder`",
+        "title": "Pruebas en caliente (:9090) y regresión con InProcessServerBuilder",
         "fragment": "tema-5-pruebas-en-caliente-9090-y-regresion-con-inprocessserverbuilder"
       },
       {
-        "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
+        "title": "El error más común: reutilizar tags en .proto y romper clientes",
         "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
       }
     ],
@@ -6532,23 +6532,23 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl`",
+        "title": "Contrato XSD (guias.xsd) y publicación de /ws/guias.wsdl",
         "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
       },
       {
-        "title": "`@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings",
+        "title": "@Endpoint y @PayloadRoot: XML tipado sin concatenar Strings",
         "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
       },
       {
-        "title": "Errores de negocio con `@SoapFault(FaultCode.CLIENT)`",
+        "title": "Errores de negocio con @SoapFault(FaultCode.CLIENT)",
         "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
       },
       {
-        "title": "Prueba en caliente (`bootRun` + `curl`) y regresión con `MockWebServiceClient`",
+        "title": "Prueba en caliente (bootRun + curl) y regresión con MockWebServiceClient",
         "fragment": "tema-5-prueba-en-caliente-bootrun-curl-y-regresion-con-mockwebserviceclient"
       },
       {
-        "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
+        "title": "El error más común: targetNamespace desigual y acoplamiento a EJB",
         "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
       }
     ],
@@ -6558,7 +6558,7 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Configurar `RestClient` hacia Ollama con timeouts explícitos",
+        "title": "Configurar RestClient hacia Ollama con timeouts explícitos",
         "fragment": "tema-2-configurar-restclient-hacia-ollama-con-timeouts-explicitos"
       },
       {
@@ -6958,23 +6958,23 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "OAuth2 Resource Server y JWKS en `pedidos-service`",
+        "title": "OAuth2 Resource Server y JWKS en pedidos-service",
         "fragment": "tema-2-oauth2-resource-server-y-jwks-en-pedidos-service"
       },
       {
-        "title": "Control de propiedad BOLA con `jwt.getSubject()`",
+        "title": "Control de propiedad BOLA con jwt.getSubject()",
         "fragment": "tema-3-control-de-propiedad-bola-con-jwt-getsubject"
       },
       {
-        "title": "Token Relay en `RestClient` hacia `conductores-service`",
+        "title": "Token Relay en RestClient hacia conductores-service",
         "fragment": "tema-4-token-relay-en-restclient-hacia-conductores-service"
       },
       {
-        "title": "mTLS entre servicios con `SslBundles` y `reload-on-update`",
+        "title": "mTLS entre servicios con SslBundles y reload-on-update",
         "fragment": "tema-5-mtls-entre-servicios-con-sslbundles-y-reload-on-update"
       },
       {
-        "title": "El error más común: confiar en `X-User-Id` o permisos de llave en Docker",
+        "title": "El error más común: confiar en X-User-Id o permisos de llave en Docker",
         "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id-o-permisos-de-llave-en-docker"
       }
     ],
@@ -6984,15 +6984,15 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Trazas distribuidas con Micrometer Tracing y `traceparent` W3C",
+        "title": "Trazas distribuidas con Micrometer Tracing y traceparent W3C",
         "fragment": "tema-2-trazas-distribuidas-con-micrometer-tracing-y-traceparent-w3c"
       },
       {
-        "title": "Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`)",
+        "title": "Métricas RED con Micrometer y Prometheus (/actuator/prometheus)",
         "fragment": "tema-3-metricas-red-con-micrometer-y-prometheus-actuator-prometheus"
       },
       {
-        "title": "Métricas de negocio con `MeterRegistry` y cardinalidad acotada",
+        "title": "Métricas de negocio con MeterRegistry y cardinalidad acotada",
         "fragment": "tema-4-metricas-de-negocio-con-meterregistry-y-cardinalidad-acotada"
       },
       {
@@ -7000,7 +7000,7 @@
         "fragment": "tema-5-logs-json-estructurados-ecs-y-alertas-basadas-en-slo"
       },
       {
-        "title": "El error más común: `RestClient.create()` y tags sin límite en métricas",
+        "title": "El error más común: RestClient.create() y tags sin límite en métricas",
         "fragment": "tema-6-el-error-mas-comun-restclient-create-y-tags-sin-limite-en-metricas"
       }
     ],
@@ -7010,15 +7010,15 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Diseñar la tabla y entidad `OutboxEvent` en `pedidos-service`",
+        "title": "Diseñar la tabla y entidad OutboxEvent en pedidos-service",
         "fragment": "tema-2-disenar-la-tabla-y-entidad-outboxevent-en-pedidos-service"
       },
       {
-        "title": "Atomicidad local con `@Transactional` en `CrearPedidoOutboxService`",
+        "title": "Atomicidad local con @Transactional en CrearPedidoOutboxService",
         "fragment": "tema-3-atomicidad-local-con-transactional-en-crearpedidooutboxservice"
       },
       {
-        "title": "Prueba en caliente: `./gradlew bootRun` + `POST /pedidos` y verificación de `/outbox`",
+        "title": "Prueba en caliente: ./gradlew bootRun + POST /pedidos y verificación de /outbox",
         "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-post-pedidos-y-verificacion-de-outbox"
       },
       {
@@ -7036,23 +7036,23 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY`",
+        "title": "Diseñar la tabla eventos_procesados y restricción PRIMARY KEY",
         "fragment": "tema-2-disenar-la-tabla-eventos-procesados-y-restriccion-primary-key"
       },
       {
-        "title": "Deduplicación y efecto de negocio en la misma transacción `@Transactional`",
+        "title": "Deduplicación y efecto de negocio en la misma transacción @Transactional",
         "fragment": "tema-3-deduplicacion-y-efecto-de-negocio-en-la-misma-transaccion-transactional"
       },
       {
-        "title": "Prueba en caliente: `./gradlew bootRun` y doble entrega real con `curl`",
+        "title": "Prueba en caliente: ./gradlew bootRun y doble entrega real con curl",
         "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-doble-entrega-real-con-curl"
       },
       {
-        "title": "Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas",
+        "title": "Claves de idempotencia (Idempotency-Key) hacia pasarelas externas",
         "fragment": "tema-5-claves-de-idempotencia-idempotency-key-hacia-pasarelas-externas"
       },
       {
-        "title": "El error más común: usar `SELECT` antes de `INSERT` o limpieza sin ventana",
+        "title": "El error más común: usar SELECT antes de INSERT o limpieza sin ventana",
         "fragment": "tema-6-el-error-mas-comun-usar-select-antes-de-insert-o-limpieza-sin-ventana"
       }
     ],
@@ -7066,11 +7066,11 @@
         "fragment": "tema-2-coreografia-vs-orquestacion-cuando-usar-cada-una"
       },
       {
-        "title": "Implementar `PedidoSagaOrquestador` en `pedidos-service`",
+        "title": "Implementar PedidoSagaOrquestador en pedidos-service",
         "fragment": "tema-3-implementar-pedidosagaorquestador-en-pedidos-service"
       },
       {
-        "title": "Prueba en caliente: `./gradlew bootRun` + `COMPLETADA` vs `COMPENSADA` con `curl`",
+        "title": "Prueba en caliente: ./gradlew bootRun + COMPLETADA vs COMPENSADA con curl",
         "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-completada-vs-compensada-con-curl"
       },
       {
@@ -7092,7 +7092,7 @@
         "fragment": "tema-2-implementar-la-fase-expand-y-tolerant-reader-en-jackson-3"
       },
       {
-        "title": "Prueba en caliente: `./gradlew bootRun` y compatibilidad v1/v2 con `curl`",
+        "title": "Prueba en caliente: ./gradlew bootRun y compatibilidad v1/v2 con curl",
         "fragment": "tema-3-prueba-en-caliente-gradlew-bootrun-y-compatibilidad-v1-v2-con-curl"
       },
       {
@@ -7152,7 +7152,7 @@
         "fragment": "tema-4-diagramas-c4-como-codigo-con-mermaid"
       },
       {
-        "title": "Prueba en caliente: `git log` y verificación de la carpeta `docs/adr`",
+        "title": "Prueba en caliente: git log y verificación de la carpeta docs/adr",
         "fragment": "tema-5-prueba-en-caliente-git-log-y-verificacion-de-la-carpeta-docs-adr"
       },
       {
@@ -7166,7 +7166,7 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de `reparto-ms`",
+        "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de reparto-ms",
         "fragment": "tema-2-configurar-archunit-1-4-1-en-java-25-y-paquetes-de-reparto-ms"
       },
       {
@@ -7178,11 +7178,11 @@
         "fragment": "tema-4-regla-2-los-controladores-no-saltan-al-repositorio-jpa"
       },
       {
-        "title": "Prueba en caliente: provocar una violación real con `Infractora.java`",
+        "title": "Prueba en caliente: provocar una violación real con Infractora.java",
         "fragment": "tema-5-prueba-en-caliente-provocar-una-violacion-real-con-infractora-java"
       },
       {
-        "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (`major version 69`)",
+        "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (major version 69)",
         "fragment": "tema-6-el-error-mas-comun-usar-archunit-1-4-0-en-java-25-major-version-69"
       }
     ],
@@ -7196,11 +7196,11 @@
         "fragment": "tema-2-medir-memoria-real-de-la-jvm-en-caliente-con-actuator"
       },
       {
-        "title": "Right-Sizing en contenedores: `-XX:MaxRAMPercentage` y requests p95",
+        "title": "Right-Sizing en contenedores: -XX:MaxRAMPercentage y requests p95",
         "fragment": "tema-3-right-sizing-en-contenedores-xx-maxrampercentage-y-requests-p95"
       },
       {
-        "title": "El Observability Tax: por qué `probability: 1.0` arruina la factura",
+        "title": "El Observability Tax: por qué probability: 1.0 arruina la factura",
         "fragment": "tema-4-el-observability-tax-por-que-probability-1-0-arruina-la-factura"
       },
       {
@@ -7222,11 +7222,11 @@
         "fragment": "tema-2-detectar-monolito-distribuido-bd-compartida-y-nano-servicios"
       },
       {
-        "title": "Patrón Strangler Fig con Spring Cloud Gateway (`Weight`)",
+        "title": "Patrón Strangler Fig con Spring Cloud Gateway (Weight)",
         "fragment": "tema-3-patron-strangler-fig-con-spring-cloud-gateway-weight"
       },
       {
-        "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con `curl`",
+        "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con curl",
         "fragment": "tema-4-prueba-en-caliente-reparto-10-90-y-rollback-0-100-en-vivo-con-curl"
       },
       {
@@ -7234,7 +7234,7 @@
         "fragment": "tema-5-coexistencia-segura-de-datos-con-un-unico-dueno-de-escritura-y-cdc"
       },
       {
-        "title": "El error más común: dual-master o grupos `Weight` con nombres distintos",
+        "title": "El error más común: dual-master o grupos Weight con nombres distintos",
         "fragment": "tema-6-el-error-mas-comun-dual-master-o-grupos-weight-con-nombres-distintos"
       }
     ],
@@ -7244,7 +7244,7 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Orquestación segura de `reparto-ms` en `compose.yaml` (solo Gateway público)",
+        "title": "Orquestación segura de reparto-ms en compose.yaml (solo Gateway público)",
         "fragment": "tema-2-orquestacion-segura-de-reparto-ms-en-compose-yaml-solo-gateway-publico"
       },
       {

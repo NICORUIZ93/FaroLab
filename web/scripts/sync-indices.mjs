@@ -40,6 +40,8 @@ export function slugify(text, seen) {
 export function cleanTopicTitle(text) {
   return slugSource(text)
     .replace(/^Tema(?:\s+(?:complementario|suplementario))?(?:\s+\d+)?\s*:\s*/i, '')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g, '$1$2')
     .trim() || 'Tema';
 }
 

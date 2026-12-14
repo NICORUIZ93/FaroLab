@@ -20,7 +20,7 @@
      "courseSources": []
     },
     {
-     "title": "Variables (`final`, `const`, `var`) y tipos seguros en Dart 3",
+     "title": "Variables (final, const, var) y tipos seguros en Dart 3",
      "status": "actual",
      "current": {
       "module": "0",
@@ -31,7 +31,7 @@
      "courseSources": []
     },
     {
-     "title": "Listas, mapas y funciones con parámetros nombrados (`required`)",
+     "title": "Listas, mapas y funciones con parámetros nombrados (required)",
      "status": "actual",
      "current": {
       "module": "0",
@@ -42,7 +42,7 @@
      "courseSources": []
     },
     {
-     "title": "Null Safety sin sorpresas (`?`, `??`, `?.`) y el peligro de `!`",
+     "title": "Null Safety sin sorpresas (?, ??, ?.) y el peligro de !",
      "status": "actual",
      "current": {
       "module": "0",
@@ -61,7 +61,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Clases Dart inmutables, constructores `const` y `copyWith`",
+     "title": "Clases Dart inmutables, constructores const y copyWith",
      "status": "actual",
      "current": {
       "module": "1",
@@ -72,7 +72,7 @@
      "courseSources": []
     },
     {
-     "title": "Clases selladas (`sealed class`) y `switch` exhaustivo en Dart 3",
+     "title": "Clases selladas (sealed class) y switch exhaustivo en Dart 3",
      "status": "actual",
      "current": {
       "module": "1",
@@ -83,7 +83,7 @@
      "courseSources": []
     },
     {
-     "title": "Asincronía sin congelar pantallas: `Future`, `async`, `await` y `try/catch`",
+     "title": "Asincronía sin congelar pantallas: Future, async, await y try/catch",
      "status": "actual",
      "current": {
       "module": "1",
@@ -94,7 +94,7 @@
      "courseSources": []
     },
     {
-     "title": "Tu primera app Flutter real (`aurora_app`): `MaterialApp`, `Scaffold` y `flutter test`",
+     "title": "Tu primera app Flutter real (aurora_app): MaterialApp, Scaffold y flutter test",
      "status": "actual",
      "current": {
       "module": "1",
@@ -113,7 +113,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded`",
+     "title": "La regla de oro del layout (Constraints go down, Sizes go up) y Expanded",
      "status": "actual",
      "current": {
       "module": "2",
@@ -124,7 +124,7 @@
      "courseSources": []
     },
     {
-     "title": "Tarjetas componibles con `Card`, `Row`, `Column` y `const`",
+     "title": "Tarjetas componibles con Card, Row, Column y const",
      "status": "actual",
      "current": {
       "module": "2",
@@ -135,7 +135,7 @@
      "courseSources": []
     },
     {
-     "title": "Listas de alto rendimiento con `ListView.builder` (render perezoso)",
+     "title": "Listas de alto rendimiento con ListView.builder (render perezoso)",
      "status": "actual",
      "current": {
       "module": "2",
@@ -146,7 +146,7 @@
      "courseSources": []
     },
     {
-     "title": "Diseño adaptativo con `LayoutBuilder` (móvil 390 px vs tablet 900 px)",
+     "title": "Diseño adaptativo con LayoutBuilder (móvil 390 px vs tablet 900 px)",
      "status": "actual",
      "current": {
       "module": "2",
@@ -165,7 +165,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "`StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`)",
+     "title": "StatelessWidget vs StatefulWidget y ciclo de vida (initState / dispose)",
      "status": "actual",
      "current": {
       "module": "3",
@@ -176,7 +176,7 @@
      "courseSources": []
     },
     {
-     "title": "Interacción con `setState` en `SelectorCantidad` y prueba con `WidgetTester`",
+     "title": "Interacción con setState en SelectorCantidad y prueba con WidgetTester",
      "status": "actual",
      "current": {
       "module": "3",
@@ -187,7 +187,7 @@
      "courseSources": []
     },
     {
-     "title": "Formularios reales con `Form`, `GlobalKey<FormState>` y `TextFormField`",
+     "title": "Formularios reales con Form, GlobalKey<FormState> y TextFormField",
      "status": "actual",
      "current": {
       "module": "3",
@@ -198,7 +198,7 @@
      "courseSources": []
     },
     {
-     "title": "Elevar estado (*Lifting State Up*) y valores derivados sin estado duplicado",
+     "title": "Elevar estado (Lifting State Up) y valores derivados sin estado duplicado",
      "status": "actual",
      "current": {
       "module": "3",
@@ -217,7 +217,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "`Navigator` básico frente a rutas declarativas con `go_router`",
+     "title": "Navigator básico frente a rutas declarativas con go_router",
      "status": "actual",
      "current": {
       "module": "4",
@@ -228,7 +228,7 @@
      "courseSources": []
     },
     {
-     "title": "Parámetros tipados en URL (`/producto/:sku`) frente a `state.extra`",
+     "title": "Parámetros tipados en URL (/producto/:sku) frente a state.extra",
      "status": "actual",
      "current": {
       "module": "4",
@@ -239,7 +239,7 @@
      "courseSources": []
     },
     {
-     "title": "Pestañas persistentes sin perder estado con `StatefulShellRoute`",
+     "title": "Pestañas persistentes sin perder estado con StatefulShellRoute",
      "status": "actual",
      "current": {
       "module": "4",
@@ -250,7 +250,7 @@
      "courseSources": []
     },
     {
-     "title": "Guardas de navegación (`redirect`) para rutas protegidas",
+     "title": "Guardas de navegación (redirect) para rutas protegidas",
      "status": "actual",
      "current": {
       "module": "4",
@@ -269,7 +269,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read`",
+     "title": "Por qué Riverpod: ProviderScope, ref.watch frente a ref.read",
      "status": "actual",
      "current": {
       "module": "5",
@@ -280,7 +280,7 @@
      "courseSources": []
     },
     {
-     "title": "Estado inmutable de negocio con `Notifier` (`CarritoNotifier`)",
+     "title": "Estado inmutable de negocio con Notifier (CarritoNotifier)",
      "status": "actual",
      "current": {
       "module": "5",
@@ -291,7 +291,7 @@
      "courseSources": []
     },
     {
-     "title": "Datos asíncronos limpios con `AsyncNotifier` y `AsyncValue.when`",
+     "title": "Datos asíncronos limpios con AsyncNotifier y AsyncValue.when",
      "status": "actual",
      "current": {
       "module": "5",
@@ -302,7 +302,7 @@
      "courseSources": []
     },
     {
-     "title": "Evitar reconstrucciones innecesarias con `ref.watch(...select(...))`",
+     "title": "Evitar reconstrucciones innecesarias con ref.watch(...select(...))",
      "status": "actual",
      "current": {
       "module": "5",
@@ -321,7 +321,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`)",
+     "title": "Configurar Dio con BaseOptions y timeouts reales (connectTimeout / receiveTimeout)",
      "status": "actual",
      "current": {
       "module": "6",
@@ -343,7 +343,7 @@
      "courseSources": []
     },
     {
-     "title": "Deserialización JSON segura con `factory fromJson` y validación de tipos",
+     "title": "Deserialización JSON segura con factory fromJson y validación de tipos",
      "status": "actual",
      "current": {
       "module": "6",
@@ -354,7 +354,7 @@
      "courseSources": []
     },
     {
-     "title": "`CancelToken` y traducción de `DioException` a errores de dominio",
+     "title": "CancelToken y traducción de DioException a errores de dominio",
      "status": "actual",
      "current": {
       "module": "6",
@@ -373,7 +373,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite",
+     "title": "Elegir almacenamiento correcto: shared_preferences vs SecureStorage vs SQLite",
      "status": "actual",
      "current": {
       "module": "7",
@@ -384,7 +384,7 @@
      "courseSources": []
     },
     {
-     "title": "SQLite local con `sqflite` y migraciones versionadas `onUpgrade`",
+     "title": "SQLite local con sqflite y migraciones versionadas onUpgrade",
      "status": "actual",
      "current": {
       "module": "7",
@@ -406,7 +406,7 @@
      "courseSources": []
     },
     {
-     "title": "Patrón Offline-First: caché local primero y cola con `Idempotency-Key`",
+     "title": "Patrón Offline-First: caché local primero y cola con Idempotency-Key",
      "status": "actual",
      "current": {
       "module": "7",
@@ -425,7 +425,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Tema Material 3 coherente con `ColorScheme.fromSeed`",
+     "title": "Tema Material 3 coherente con ColorScheme.fromSeed",
      "status": "actual",
      "current": {
       "module": "8",
@@ -436,7 +436,7 @@
      "courseSources": []
     },
     {
-     "title": "Soporte real de modo oscuro sin colores fijos (`Colors.black`)",
+     "title": "Soporte real de modo oscuro sin colores fijos (Colors.black)",
      "status": "actual",
      "current": {
       "module": "8",
@@ -447,7 +447,7 @@
      "courseSources": []
     },
     {
-     "title": "Accesibilidad real: tamaños táctiles (`>= 48 dp`), `Semantics` y contraste",
+     "title": "Accesibilidad real: tamaños táctiles (>= 48 dp), Semantics y contraste",
      "status": "actual",
      "current": {
       "module": "8",
@@ -458,7 +458,7 @@
      "courseSources": []
     },
     {
-     "title": "Extensiones de tema (`ThemeExtension`) para tokens propios (`exito`, `advertencia`)",
+     "title": "Extensiones de tema (ThemeExtension) para tokens propios (exito, advertencia)",
      "status": "actual",
      "current": {
       "module": "8",
@@ -477,7 +477,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey`",
+     "title": "Animaciones implícitas: AnimatedContainer y AnimatedSwitcher con ValueKey",
      "status": "actual",
      "current": {
       "module": "9",
@@ -488,7 +488,7 @@
      "courseSources": []
     },
     {
-     "title": "Transiciones compartidas con `Hero` entre catálogo y detalle",
+     "title": "Transiciones compartidas con Hero entre catálogo y detalle",
      "status": "actual",
      "current": {
       "module": "9",
@@ -499,7 +499,7 @@
      "courseSources": []
     },
     {
-     "title": "Animaciones explícitas con `AnimationController`, `AnimatedBuilder` y `dispose()`",
+     "title": "Animaciones explícitas con AnimationController, AnimatedBuilder y dispose()",
      "status": "actual",
      "current": {
       "module": "9",
@@ -510,7 +510,7 @@
      "courseSources": []
     },
     {
-     "title": "Medir cuadros en `--profile`, `RepaintBoundary` y eliminar jank",
+     "title": "Medir cuadros en --profile, RepaintBoundary y eliminar jank",
      "status": "actual",
      "current": {
       "module": "9",
@@ -529,7 +529,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Pruebas unitarias de negocio y dobles tipados con `mocktail`",
+     "title": "Pruebas unitarias de negocio y dobles tipados con mocktail",
      "status": "actual",
      "current": {
       "module": "10",
@@ -540,7 +540,7 @@
      "courseSources": []
     },
     {
-     "title": "Probar providers de Riverpod aislados con `ProviderContainer` y `overrides`",
+     "title": "Probar providers de Riverpod aislados con ProviderContainer y overrides",
      "status": "actual",
      "current": {
       "module": "10",
@@ -551,7 +551,7 @@
      "courseSources": []
     },
     {
-     "title": "Pruebas de widgets con `testWidgets`, `Finder`, `pump` y `pumpAndSettle`",
+     "title": "Pruebas de widgets con testWidgets, Finder, pump y pumpAndSettle",
      "status": "actual",
      "current": {
       "module": "10",
@@ -562,7 +562,7 @@
      "courseSources": []
     },
     {
-     "title": "Cobertura real con `flutter test --coverage` (`lcov.info`) y pruebas de integración",
+     "title": "Cobertura real con flutter test --coverage (lcov.info) y pruebas de integración",
      "status": "actual",
      "current": {
       "module": "10",
@@ -581,7 +581,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Arquitectura de Platform Channels y llamadas con `MethodChannel`",
+     "title": "Arquitectura de Platform Channels y llamadas con MethodChannel",
      "status": "actual",
      "current": {
       "module": "11",
@@ -592,7 +592,7 @@
      "courseSources": []
     },
     {
-     "title": "Manejo seguro de `PlatformException`, `MissingPluginException` y pruebas con `BinaryMessenger`",
+     "title": "Manejo seguro de PlatformException, MissingPluginException y pruebas con BinaryMessenger",
      "status": "actual",
      "current": {
       "module": "11",
@@ -603,7 +603,7 @@
      "courseSources": []
     },
     {
-     "title": "Flujos continuos desde código nativo con `EventChannel`",
+     "title": "Flujos continuos desde código nativo con EventChannel",
      "status": "actual",
      "current": {
       "module": "11",
@@ -644,7 +644,7 @@
      "courseSources": []
     },
     {
-     "title": "Mapas interactivos, `TileLayer` y marcadores con `flutter_map`",
+     "title": "Mapas interactivos, TileLayer y marcadores con flutter_map",
      "status": "actual",
      "current": {
       "module": "12",
@@ -655,7 +655,7 @@
      "courseSources": []
     },
     {
-     "title": "Tiempo real con `WebSocket` y cierre limpio de recursos",
+     "title": "Tiempo real con WebSocket y cierre limpio de recursos",
      "status": "actual",
      "current": {
       "module": "12",
@@ -666,7 +666,7 @@
      "courseSources": []
     },
     {
-     "title": "Reconexión con `BackoffExponencial` acotado y suite de pruebas",
+     "title": "Reconexión con BackoffExponencial acotado y suite de pruebas",
      "status": "actual",
      "current": {
       "module": "12",
@@ -685,7 +685,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Modelos inmutables, `copyWith` e igualdad por valor con `freezed`",
+     "title": "Modelos inmutables, copyWith e igualdad por valor con freezed",
      "status": "actual",
      "current": {
       "module": "13",
@@ -696,7 +696,7 @@
      "courseSources": []
     },
     {
-     "title": "Contratos JSON `snake_case` y enums seguros con `json_serializable`",
+     "title": "Contratos JSON snake_case y enums seguros con json_serializable",
      "status": "actual",
      "current": {
       "module": "13",
@@ -707,7 +707,7 @@
      "courseSources": []
     },
     {
-     "title": "Arquitectura feature-first (`presentation`, `application`, `domain`, `data`)",
+     "title": "Arquitectura feature-first (presentation, application, domain, data)",
      "status": "actual",
      "current": {
       "module": "13",
@@ -718,7 +718,7 @@
      "courseSources": []
     },
     {
-     "title": "Capa `domain/` pura e inversión de dependencias",
+     "title": "Capa domain/ pura e inversión de dependencias",
      "status": "actual",
      "current": {
       "module": "13",
@@ -748,7 +748,7 @@
      "courseSources": []
     },
     {
-     "title": "Formateo regional de moneda y fechas con `intl 0.20.3`",
+     "title": "Formateo regional de moneda y fechas con intl 0.20.3",
      "status": "actual",
      "current": {
       "module": "14",
@@ -759,7 +759,7 @@
      "courseSources": []
     },
     {
-     "title": "Reglas estrictas de tipado y fugas en `analysis_options.yaml`",
+     "title": "Reglas estrictas de tipado y fugas en analysis_options.yaml",
      "status": "actual",
      "current": {
       "module": "14",
@@ -770,7 +770,7 @@
      "courseSources": []
     },
     {
-     "title": "Puerta de calidad automatizada con `dart fix` y CI",
+     "title": "Puerta de calidad automatizada con dart fix y CI",
      "status": "actual",
      "current": {
       "module": "14",
@@ -789,7 +789,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Concurrencia sin bloqueos de UI con `Isolate.run`",
+     "title": "Concurrencia sin bloqueos de UI con Isolate.run",
      "status": "actual",
      "current": {
       "module": "15",
@@ -800,7 +800,7 @@
      "courseSources": []
     },
     {
-     "title": "Workers persistentes con `Isolate.spawn`, `SendPort` y `ReceivePort`",
+     "title": "Workers persistentes con Isolate.spawn, SendPort y ReceivePort",
      "status": "actual",
      "current": {
       "module": "15",
@@ -811,7 +811,7 @@
      "courseSources": []
     },
     {
-     "title": "Enlace directo C/Rust con `dart:ffi`, `calloc` y `free` (`ffi 2.2.0`)",
+     "title": "Enlace directo C/Rust con dart:ffi, calloc y free (ffi 2.2.0)",
      "status": "actual",
      "current": {
       "module": "15",
@@ -841,7 +841,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Ciclo asíncrono de `purchaseStream` y modelado de estados de compra",
+     "title": "Ciclo asíncrono de purchaseStream y modelado de estados de compra",
      "status": "actual",
      "current": {
       "module": "16",
@@ -852,7 +852,7 @@
      "courseSources": []
     },
     {
-     "title": "Confirmación obligatoria (`completePurchase`) y restauración de compras",
+     "title": "Confirmación obligatoria (completePurchase) y restauración de compras",
      "status": "actual",
      "current": {
       "module": "16",
@@ -904,7 +904,7 @@
      "courseSources": []
     },
     {
-     "title": "Banners con espacio reservado (`50 dp`) sin saltos de layout",
+     "title": "Banners con espacio reservado (50 dp) sin saltos de layout",
      "status": "actual",
      "current": {
       "module": "17",
@@ -945,7 +945,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Entornos aislados con `--dart-define-from-file` sin secretos en el binario",
+     "title": "Entornos aislados con --dart-define-from-file sin secretos en el binario",
      "status": "actual",
      "current": {
       "module": "18",
@@ -967,7 +967,7 @@
      "courseSources": []
     },
     {
-     "title": "Ofuscación del binario y conservación de símbolos (`--split-debug-info`)",
+     "title": "Ofuscación del binario y conservación de símbolos (--split-debug-info)",
      "status": "actual",
      "current": {
       "module": "18",
@@ -978,7 +978,7 @@
      "courseSources": []
     },
     {
-     "title": "Firma criptográfica, empaquetado `.aab` / `.ipa` y verificación pre-publicación",
+     "title": "Firma criptográfica, empaquetado .aab / .ipa y verificación pre-publicación",
      "status": "actual",
      "current": {
       "module": "18",
@@ -1008,7 +1008,7 @@
      "courseSources": []
     },
     {
-     "title": "Modelado de eventos y estados inmutables con `Equatable` y `sealed class`",
+     "title": "Modelado de eventos y estados inmutables con Equatable y sealed class",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1019,7 +1019,7 @@
      "courseSources": []
     },
     {
-     "title": "Pruebas deterministas de BLoC con `bloc_test` y `mocktail`",
+     "title": "Pruebas deterministas de BLoC con bloc_test y mocktail",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1049,7 +1049,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Flujo OAuth 2.0 + PKCE con `code_verifier` y `code_challenge` (`SHA-256`)",
+     "title": "Flujo OAuth 2.0 + PKCE con code_verifier y code_challenge (SHA-256)",
      "status": "actual",
      "current": {
       "module": "20",
@@ -1060,7 +1060,7 @@
      "courseSources": []
     },
     {
-     "title": "Almacenamiento cifrado en Keychain/Keystore (`flutter_secure_storage`)",
+     "title": "Almacenamiento cifrado en Keychain/Keystore (flutter_secure_storage)",
      "status": "actual",
      "current": {
       "module": "20",
@@ -1071,7 +1071,7 @@
      "courseSources": []
     },
     {
-     "title": "Renovación de tokens sin condiciones de carrera (`Completer` + interceptor Dio)",
+     "title": "Renovación de tokens sin condiciones de carrera (Completer + interceptor Dio)",
      "status": "actual",
      "current": {
       "module": "20",
@@ -1082,7 +1082,7 @@
      "courseSources": []
     },
     {
-     "title": "Autenticación biométrica (`local_auth`), fallback PIN y manejo de `PlatformException`",
+     "title": "Autenticación biométrica (local_auth), fallback PIN y manejo de PlatformException",
      "status": "actual",
      "current": {
       "module": "20",
@@ -1112,7 +1112,7 @@
      "courseSources": []
     },
     {
-     "title": "Canales Android y notificaciones locales con `flutter_local_notifications`",
+     "title": "Canales Android y notificaciones locales con flutter_local_notifications",
      "status": "actual",
      "current": {
       "module": "21",
@@ -1123,7 +1123,7 @@
      "courseSources": []
     },
     {
-     "title": "App Links (Android `assetlinks.json`) y Universal Links (iOS `apple-app-site-association`)",
+     "title": "App Links (Android assetlinks.json) y Universal Links (iOS apple-app-site-association)",
      "status": "actual",
      "current": {
       "module": "21",
@@ -1134,7 +1134,7 @@
      "courseSources": []
     },
     {
-     "title": "Enrutamiento seguro de payloads y deep links hacia `go_router`",
+     "title": "Enrutamiento seguro de payloads y deep links hacia go_router",
      "status": "actual",
      "current": {
       "module": "21",
@@ -1153,7 +1153,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Flavors reales (`dev`, `staging`, `prod`) en Android `productFlavors` y Xcode Schemes",
+     "title": "Flavors reales (dev, staging, prod) en Android productFlavors y Xcode Schemes",
      "status": "actual",
      "current": {
       "module": "22",
@@ -1164,7 +1164,7 @@
      "courseSources": []
     },
     {
-     "title": "Inyección de dependencias corporativa con `get_it` (singletons, factories y ámbitos)",
+     "title": "Inyección de dependencias corporativa con get_it (singletons, factories y ámbitos)",
      "status": "actual",
      "current": {
       "module": "22",
@@ -1175,7 +1175,7 @@
      "courseSources": []
     },
     {
-     "title": "Generación automática con `injectable` y pruebas con `GetIt.reset()`",
+     "title": "Generación automática con injectable y pruebas con GetIt.reset()",
      "status": "actual",
      "current": {
       "module": "22",
@@ -1205,7 +1205,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
+     "title": "Ensamblaje en el Composition Root (AuroraBootstrapApp) sin bloquear el arranque",
      "status": "actual",
      "current": {
       "module": "23",
@@ -1216,7 +1216,7 @@
      "courseSources": []
     },
     {
-     "title": "Auditoría integral de calidad: análisis estático, suite `39/39`, Profile y accesibilidad",
+     "title": "Auditoría integral de calidad: análisis estático, suite 39/39, Profile y accesibilidad",
      "status": "actual",
      "current": {
       "module": "23",

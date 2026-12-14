@@ -1435,7 +1435,7 @@
      "courseSources": []
     },
     {
-     "title": "Configurar el broker STOMP en Spring Boot (`/ws-reparto`)",
+     "title": "Configurar el broker STOMP en Spring Boot (/ws-reparto)",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1446,7 +1446,7 @@
      "courseSources": []
     },
     {
-     "title": "`@MessageMapping` y `@SendTo`: telemetría GPS en vivo",
+     "title": "@MessageMapping y @SendTo: telemetría GPS en vivo",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1457,7 +1457,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `./gradlew bootRun` y cliente en el navegador",
+     "title": "Prueba en caliente: ./gradlew bootRun y cliente en el navegador",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1468,7 +1468,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba automatizada de regresión con `WebSocketStompClient`",
+     "title": "Prueba automatizada de regresión con WebSocketStompClient",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1479,7 +1479,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: dejar CORS abierto (`*`) en WebSockets",
+     "title": "El error más común: dejar CORS abierto (*) en WebSockets",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1509,7 +1509,7 @@
      "courseSources": []
     },
     {
-     "title": "`SseEmitter` y limpieza segura en `SeguimientoSseService`",
+     "title": "SseEmitter y limpieza segura en SeguimientoSseService",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1520,7 +1520,7 @@
      "courseSources": []
     },
     {
-     "title": "Exponer `/pedidos/{id}/stream` y publicar cambios de estado",
+     "title": "Exponer /pedidos/{id}/stream y publicar cambios de estado",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1531,7 +1531,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `bootRun` + dos terminales reales con `curl -N`",
+     "title": "Prueba en caliente: bootRun + dos terminales reales con curl -N",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1542,7 +1542,7 @@
      "courseSources": []
     },
     {
-     "title": "Cliente navegador con `EventSource` y criterio REST vs SSE vs WebSocket",
+     "title": "Cliente navegador con EventSource y criterio REST vs SSE vs WebSocket",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1553,7 +1553,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: fugas de memoria y apagado colgado por `SseEmitter`",
+     "title": "El error más común: fugas de memoria y apagado colgado por SseEmitter",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1583,7 +1583,7 @@
      "courseSources": []
     },
     {
-     "title": "Diseñar el contrato `tarifa.proto` y generar stubs con Gradle",
+     "title": "Diseñar el contrato tarifa.proto y generar stubs con Gradle",
      "status": "actual",
      "current": {
       "module": "18",
@@ -1594,7 +1594,7 @@
      "courseSources": []
     },
     {
-     "title": "Implementar el servicio gRPC unario con `StreamObserver` y `Status`",
+     "title": "Implementar el servicio gRPC unario con StreamObserver y Status",
      "status": "actual",
      "current": {
       "module": "18",
@@ -1616,7 +1616,7 @@
      "courseSources": []
     },
     {
-     "title": "Pruebas en caliente (`:9090`) y regresión con `InProcessServerBuilder`",
+     "title": "Pruebas en caliente (:9090) y regresión con InProcessServerBuilder",
      "status": "actual",
      "current": {
       "module": "18",
@@ -1627,7 +1627,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: reutilizar tags en `.proto` y romper clientes",
+     "title": "El error más común: reutilizar tags en .proto y romper clientes",
      "status": "actual",
      "current": {
       "module": "18",
@@ -1657,7 +1657,7 @@
      "courseSources": []
     },
     {
-     "title": "Contrato XSD (`guias.xsd`) y publicación de `/ws/guias.wsdl`",
+     "title": "Contrato XSD (guias.xsd) y publicación de /ws/guias.wsdl",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1668,7 +1668,7 @@
      "courseSources": []
     },
     {
-     "title": "`@Endpoint` y `@PayloadRoot`: XML tipado sin concatenar Strings",
+     "title": "@Endpoint y @PayloadRoot: XML tipado sin concatenar Strings",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1679,7 +1679,7 @@
      "courseSources": []
     },
     {
-     "title": "Errores de negocio con `@SoapFault(FaultCode.CLIENT)`",
+     "title": "Errores de negocio con @SoapFault(FaultCode.CLIENT)",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1690,7 +1690,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente (`bootRun` + `curl`) y regresión con `MockWebServiceClient`",
+     "title": "Prueba en caliente (bootRun + curl) y regresión con MockWebServiceClient",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1701,7 +1701,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: `targetNamespace` desigual y acoplamiento a EJB",
+     "title": "El error más común: targetNamespace desigual y acoplamiento a EJB",
      "status": "actual",
      "current": {
       "module": "19",
@@ -1731,7 +1731,7 @@
      "courseSources": []
     },
     {
-     "title": "Configurar `RestClient` hacia Ollama con timeouts explícitos",
+     "title": "Configurar RestClient hacia Ollama con timeouts explícitos",
      "status": "actual",
      "current": {
       "module": "20",

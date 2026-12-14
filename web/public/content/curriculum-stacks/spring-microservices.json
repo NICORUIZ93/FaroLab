@@ -571,7 +571,7 @@
      "courseSources": []
     },
     {
-     "title": "OAuth2 Resource Server y JWKS en `pedidos-service`",
+     "title": "OAuth2 Resource Server y JWKS en pedidos-service",
      "status": "actual",
      "current": {
       "module": "7",
@@ -582,7 +582,7 @@
      "courseSources": []
     },
     {
-     "title": "Control de propiedad BOLA con `jwt.getSubject()`",
+     "title": "Control de propiedad BOLA con jwt.getSubject()",
      "status": "actual",
      "current": {
       "module": "7",
@@ -593,7 +593,7 @@
      "courseSources": []
     },
     {
-     "title": "Token Relay en `RestClient` hacia `conductores-service`",
+     "title": "Token Relay en RestClient hacia conductores-service",
      "status": "actual",
      "current": {
       "module": "7",
@@ -604,7 +604,7 @@
      "courseSources": []
     },
     {
-     "title": "mTLS entre servicios con `SslBundles` y `reload-on-update`",
+     "title": "mTLS entre servicios con SslBundles y reload-on-update",
      "status": "actual",
      "current": {
       "module": "7",
@@ -615,7 +615,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: confiar en `X-User-Id` o permisos de llave en Docker",
+     "title": "El error más común: confiar en X-User-Id o permisos de llave en Docker",
      "status": "actual",
      "current": {
       "module": "7",
@@ -645,7 +645,7 @@
      "courseSources": []
     },
     {
-     "title": "Trazas distribuidas con Micrometer Tracing y `traceparent` W3C",
+     "title": "Trazas distribuidas con Micrometer Tracing y traceparent W3C",
      "status": "actual",
      "current": {
       "module": "8",
@@ -656,7 +656,7 @@
      "courseSources": []
     },
     {
-     "title": "Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`)",
+     "title": "Métricas RED con Micrometer y Prometheus (/actuator/prometheus)",
      "status": "actual",
      "current": {
       "module": "8",
@@ -667,7 +667,7 @@
      "courseSources": []
     },
     {
-     "title": "Métricas de negocio con `MeterRegistry` y cardinalidad acotada",
+     "title": "Métricas de negocio con MeterRegistry y cardinalidad acotada",
      "status": "actual",
      "current": {
       "module": "8",
@@ -689,7 +689,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: `RestClient.create()` y tags sin límite en métricas",
+     "title": "El error más común: RestClient.create() y tags sin límite en métricas",
      "status": "actual",
      "current": {
       "module": "8",
@@ -719,7 +719,7 @@
      "courseSources": []
     },
     {
-     "title": "Diseñar la tabla y entidad `OutboxEvent` en `pedidos-service`",
+     "title": "Diseñar la tabla y entidad OutboxEvent en pedidos-service",
      "status": "actual",
      "current": {
       "module": "9",
@@ -730,7 +730,7 @@
      "courseSources": []
     },
     {
-     "title": "Atomicidad local con `@Transactional` en `CrearPedidoOutboxService`",
+     "title": "Atomicidad local con @Transactional en CrearPedidoOutboxService",
      "status": "actual",
      "current": {
       "module": "9",
@@ -741,7 +741,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `./gradlew bootRun` + `POST /pedidos` y verificación de `/outbox`",
+     "title": "Prueba en caliente: ./gradlew bootRun + POST /pedidos y verificación de /outbox",
      "status": "actual",
      "current": {
       "module": "9",
@@ -793,7 +793,7 @@
      "courseSources": []
     },
     {
-     "title": "Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY`",
+     "title": "Diseñar la tabla eventos_procesados y restricción PRIMARY KEY",
      "status": "actual",
      "current": {
       "module": "10",
@@ -804,7 +804,7 @@
      "courseSources": []
     },
     {
-     "title": "Deduplicación y efecto de negocio en la misma transacción `@Transactional`",
+     "title": "Deduplicación y efecto de negocio en la misma transacción @Transactional",
      "status": "actual",
      "current": {
       "module": "10",
@@ -815,7 +815,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `./gradlew bootRun` y doble entrega real con `curl`",
+     "title": "Prueba en caliente: ./gradlew bootRun y doble entrega real con curl",
      "status": "actual",
      "current": {
       "module": "10",
@@ -826,7 +826,7 @@
      "courseSources": []
     },
     {
-     "title": "Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas",
+     "title": "Claves de idempotencia (Idempotency-Key) hacia pasarelas externas",
      "status": "actual",
      "current": {
       "module": "10",
@@ -837,7 +837,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: usar `SELECT` antes de `INSERT` o limpieza sin ventana",
+     "title": "El error más común: usar SELECT antes de INSERT o limpieza sin ventana",
      "status": "actual",
      "current": {
       "module": "10",
@@ -878,7 +878,7 @@
      "courseSources": []
     },
     {
-     "title": "Implementar `PedidoSagaOrquestador` en `pedidos-service`",
+     "title": "Implementar PedidoSagaOrquestador en pedidos-service",
      "status": "actual",
      "current": {
       "module": "11",
@@ -889,7 +889,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `./gradlew bootRun` + `COMPLETADA` vs `COMPENSADA` con `curl`",
+     "title": "Prueba en caliente: ./gradlew bootRun + COMPLETADA vs COMPENSADA con curl",
      "status": "actual",
      "current": {
       "module": "11",
@@ -952,7 +952,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `./gradlew bootRun` y compatibilidad v1/v2 con `curl`",
+     "title": "Prueba en caliente: ./gradlew bootRun y compatibilidad v1/v2 con curl",
      "status": "actual",
      "current": {
       "module": "12",
@@ -1122,7 +1122,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: `git log` y verificación de la carpeta `docs/adr`",
+     "title": "Prueba en caliente: git log y verificación de la carpeta docs/adr",
      "status": "actual",
      "current": {
       "module": "14",
@@ -1163,7 +1163,7 @@
      "courseSources": []
     },
     {
-     "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de `reparto-ms`",
+     "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de reparto-ms",
      "status": "actual",
      "current": {
       "module": "15",
@@ -1196,7 +1196,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: provocar una violación real con `Infractora.java`",
+     "title": "Prueba en caliente: provocar una violación real con Infractora.java",
      "status": "actual",
      "current": {
       "module": "15",
@@ -1207,7 +1207,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (`major version 69`)",
+     "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (major version 69)",
      "status": "actual",
      "current": {
       "module": "15",
@@ -1248,7 +1248,7 @@
      "courseSources": []
     },
     {
-     "title": "Right-Sizing en contenedores: `-XX:MaxRAMPercentage` y requests p95",
+     "title": "Right-Sizing en contenedores: -XX:MaxRAMPercentage y requests p95",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1259,7 +1259,7 @@
      "courseSources": []
     },
     {
-     "title": "El Observability Tax: por qué `probability: 1.0` arruina la factura",
+     "title": "El Observability Tax: por qué probability: 1.0 arruina la factura",
      "status": "actual",
      "current": {
       "module": "16",
@@ -1322,7 +1322,7 @@
      "courseSources": []
     },
     {
-     "title": "Patrón Strangler Fig con Spring Cloud Gateway (`Weight`)",
+     "title": "Patrón Strangler Fig con Spring Cloud Gateway (Weight)",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1333,7 +1333,7 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con `curl`",
+     "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con curl",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1355,7 +1355,7 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: dual-master o grupos `Weight` con nombres distintos",
+     "title": "El error más común: dual-master o grupos Weight con nombres distintos",
      "status": "actual",
      "current": {
       "module": "17",
@@ -1385,7 +1385,7 @@
      "courseSources": []
     },
     {
-     "title": "Orquestación segura de `reparto-ms` en `compose.yaml` (solo Gateway público)",
+     "title": "Orquestación segura de reparto-ms en compose.yaml (solo Gateway público)",
      "status": "actual",
      "current": {
       "module": "18",

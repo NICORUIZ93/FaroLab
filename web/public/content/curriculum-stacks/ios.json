@@ -20,7 +20,7 @@
      "courseSources": []
     },
     {
-     "title": "`struct` frente a `class`: copiar o compartir",
+     "title": "struct frente a class: copiar o compartir",
      "status": "actual",
      "current": {
       "module": "0",
@@ -53,7 +53,7 @@
      "courseSources": []
     },
     {
-     "title": "Ownership: `borrowing`, `consuming` y tipos `~Copyable`",
+     "title": "Ownership: borrowing, consuming y tipos ~Copyable",
      "status": "actual",
      "current": {
       "module": "0",
@@ -228,7 +228,7 @@
    "topicCount": 5,
    "topics": [
     {
-     "title": "`async`/`await` y `Task`: esperar sin bloquear",
+     "title": "async/await y Task: esperar sin bloquear",
      "status": "actual",
      "current": {
       "module": "4",
@@ -261,7 +261,7 @@
      "courseSources": []
     },
     {
-     "title": "`Sendable`, `@MainActor` y la concurrencia estricta de Swift 6",
+     "title": "Sendable, @MainActor y la concurrencia estricta de Swift 6",
      "status": "actual",
      "current": {
       "module": "4",
@@ -272,7 +272,7 @@
      "courseSources": []
     },
     {
-     "title": "`AsyncSequence` y `AsyncStream`: valores que llegan con el tiempo",
+     "title": "AsyncSequence y AsyncStream: valores que llegan con el tiempo",
      "status": "actual",
      "current": {
       "module": "4",
@@ -406,7 +406,7 @@
      "courseSources": []
     },
     {
-     "title": "Operadores para un buscador: `debounce`, `removeDuplicates`, `combineLatest` y `switchToLatest`",
+     "title": "Operadores para un buscador: debounce, removeDuplicates, combineLatest y switchToLatest",
      "status": "actual",
      "current": {
       "module": "7",
@@ -417,7 +417,7 @@
      "courseSources": []
     },
     {
-     "title": "Combine en SwiftUI y la memoria: `@Published`, `assign(to:)` y `[weak self]`",
+     "title": "Combine en SwiftUI y la memoria: @Published, assign(to:) y [weak self]",
      "status": "actual",
      "current": {
       "module": "7",
@@ -428,7 +428,7 @@
      "courseSources": []
     },
     {
-     "title": "Combine frente a `async`/`await`: puentes y cuándo usar cada uno",
+     "title": "Combine frente a async/await: puentes y cuándo usar cada uno",
      "status": "actual",
      "current": {
       "module": "7",
@@ -551,7 +551,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Medir antes de optimizar: reloj, `measure` y signposts",
+     "title": "Medir antes de optimizar: reloj, measure y signposts",
      "status": "actual",
      "current": {
       "module": "10",
@@ -603,7 +603,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Versiones, número de compilación y entornos con `.xcconfig`",
+     "title": "Versiones, número de compilación y entornos con .xcconfig",
      "status": "actual",
      "current": {
       "module": "11",
@@ -677,7 +677,7 @@
      "courseSources": []
     },
     {
-     "title": "Operación: registro con `os.Logger` e informes de MetricKit",
+     "title": "Operación: registro con os.Logger e informes de MetricKit",
      "status": "actual",
      "current": {
       "module": "12",
@@ -718,7 +718,7 @@
      "courseSources": []
     },
     {
-     "title": "Un `Layout` propio: etiquetas que pasan de fila",
+     "title": "Un Layout propio: etiquetas que pasan de fila",
      "status": "actual",
      "current": {
       "module": "13",
@@ -729,7 +729,7 @@
      "courseSources": []
     },
     {
-     "title": "`UIViewRepresentable`: un `UITextView` con coordinador",
+     "title": "UIViewRepresentable: un UITextView con coordinador",
      "status": "actual",
      "current": {
       "module": "13",
@@ -781,7 +781,7 @@
      "courseSources": []
     },
     {
-     "title": "Presentación: el modelo de la pantalla con `@Observable` y `@MainActor`",
+     "title": "Presentación: el modelo de la pantalla con @Observable y @MainActor",
      "status": "actual",
      "current": {
       "module": "14",
