@@ -1,5 +1,6 @@
 # REGLAS PERSISTENTES DE ULTRA-AHORRO DE TOKENS
 1. **Trabaja ÚNICAMENTE sobre este repositorio existente (Angular).** Prohibido crear proyectos nuevos, cambiar de framework o generar carpetas fuera de este repo.
 2. **Respeta siempre el stack:** Angular + Markdown en `web/public/content/` + `npm run sync:indices` + `npm run validate:content` (desde `web/`).
-3. **Cero navegador y cero capturas:** Prohibido abrir el navegador integrado o tomar screenshots. Verifica únicamente con `npm run validate:content`, `npm run build` y `npm test -- --watch=false` si tocas lógica.
+3. **Navegador solo para capturas:** No abras el navegador integrado salvo para tomar las capturas reales que exige la Regla 1 de `docs/ESTANDAR.md`. Verifica con `npm run validate:content`, `npm run build` y `npm test -- --watch=false` si tocas lógica.
 4. **Escritura completa y sin rodeos:** No leas archivos innecesarios ni narres lo que vas a hacer. Al finalizar, responde en máximo 6 líneas con el resumen de cambios y el estado de los checks.
+5. **Comentarios sin romper salidas:** si la salida de un bloque cita números de línea (`Archivo.java:25`, `ejemplo.ts(6,7)`), comenta al final de una línea que no aparezca en esa salida, nunca en una línea nueva. Nunca cambies código al comentar.
