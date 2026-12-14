@@ -1,0 +1,174 @@
+# Verifica un capítulo de Angular: aplica los archivos de cada ejemplo en el proyecto real,
+# compila con ng serve (HMR) y compara el texto de la página con el bloque ```resultado,
+# y los códigos de error (NGxxxx/TSxxxx) con los de los bloques ```salida.
+import re,sys,os,subprocess,time,json,html
+md,proj=sys.argv[1],os.path.expanduser(sys.argv[2])
+url='http://localhost:4301/'
+import atexit
+srv=None
+L=open(md).read().split('\n')
+def strip_comments(lang,code):
+    out=[]
+    for ln in code:
+        if lang in('ts','js') and re.match(r'^\s*//',ln): continue
+        if lang=='html' and re.match(r'^\s*<!--.*-->\s*$',ln): continue
+        if lang=='css' and re.match(r'^\s*/\*.*\*/\s*$',ln): continue
+        out.append(ln)
+    return out
+# recorrer: tema, ejemplo, archivos, resultados
+items=[];tema='';ej='';i=0
+while i<len(L):
+    l=L[i]
+    if l.startswith('### Tema'): tema=l[4:60]; ej=''
+    m=re.match(r'^\*\*Ejemplo (\d+)',l)
+    if m: ej=m.group(1)
+    for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component) [\w/-]+(?: --[\w-]+)*)`',l):
+        if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
+    mb=re.match(r'^```(\w+)',l)
+    if mb:
+        j=i+1
+        while not L[j].startswith('```'): j+=1
+        lang=mb.group(1); body=L[i+1:j]
+        title=''
+        for k in range(i-1,max(i-4,-1),-1):
+            t=re.match(r'^`([^`]+\.(ts|html|css|json|txt))`',L[k].strip())
+            if t: title=t.group(1); break
+        if (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title):
+            items.append(('file',tema,ej,title,lang,body,i+1))
+        elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
+        elif lang=='salida':
+            for b in body:
+                mc=re.match(r'^\$ (ng (?:g|generate) (?:c|component) [\w/-]+(?: --[\w-]+)*)\s*$',b)
+                if mc and '--dry-run' not in mc.group(1): items.append(('cmd',tema,ej,mc.group(1),'',[],i+1))
+            items.append(('sal',tema,ej,'','',body,i+1))
+        i=j
+    i+=1
+def build():
+    global srv
+    r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
+    out=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
+    if srv is None:
+        srv=subprocess.Popen(['python3','-m','http.server','4301','--directory',os.path.join(proj,'dist',json.load(open(os.path.join(proj,'package.json')))['name'],'browser')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1)
+    return out, r.returncode
+def wait_build(t0):
+    for _ in range(60):
+        time.sleep(1)
+        log=open('/tmp/ngserve.log',errors='ignore').read()
+        if log.rfind('Application bundle generation complete')>t0 or log.rfind('ERROR')>t0: time.sleep(1.5); return log[t0:]
+    return open('/tmp/ngserve.log',errors='ignore').read()[t0:]
+def page_text():
+    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',url],capture_output=True,text=True)
+    m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout
+norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+ok=fail=0;pend=[]
+pendientes=[]
+last_build=''
+cmd_hechos={}
+ultimo_clic=None
+ultimas_acc=[]
+for it in items:
+    kind,tema,ej,title,lang,body,line=it
+    if kind=='cmd':
+        if cmd_hechos.get(title): continue
+        cmd_hechos[title]=1
+        t0=0
+        subprocess.run('npx '+title,shell=True,cwd=proj,capture_output=True); pendientes.append(t0); continue
+    if kind=='file':
+        path=os.path.join(proj,title); os.makedirs(os.path.dirname(path),exist_ok=True)
+        t0=0
+        open(path,'w').write('\n'.join(strip_comments(lang,body))+'\n')
+        pendientes.append(t0)
+    else:
+        if pendientes:
+            last_build,rc=build(); pendientes=[]
+        txt='\n'.join(body)
+        if kind=='res':
+            ctx=' '.join(L[max(0,line-12):line])
+            mu=re.search(r'http://localhost:4200(/[\w./-]+\.txt)',ctx)
+            if mu:
+                got=subprocess.run(['curl','-s','http://localhost:4301'+mu.group(1)],capture_output=True,text=True).stdout; raw=got
+            else:
+                # acciones descritas en el párrafo siguiente al bloque
+                nxt=''
+                k=line
+                while k<len(L) and not L[k].startswith('```'): k+=1
+                k+=1
+                while k<len(L) and not L[k].strip(): k+=1
+                nxt=L[k] if k<len(L) else ''
+                acc=[]
+                NUM={'una':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
+                prev=''
+                k2=line-2
+                while k2>0 and not L[k2].strip(): k2-=1
+                if re.search(r'tocar (los dos botones|también el segundo)',L[k2]):
+                    acc+= [['tocarIdx',0],['tocarIdx',1]]; prev='__hecho__'
+                elif 'mismos' in L[k2] and 'clics' in L[k2] and ultimas_acc:
+                    acc+= ultimas_acc; prev='__hecho__'
+                elif 'Después de' in L[k2] and not L[k2].startswith('```'): prev=L[k2][L[k2].index('Después de'):]
+                if prev and 'tocar «' in prev and ' en ' not in prev and 'sin red' not in prev and 'luego' not in prev:
+                    NUMV={'una vez':1,'dos veces':2,'tres veces':3,'cuatro veces':4,'cinco veces':5,'seis veces':6}
+                    for mm in re.finditer(r'«([^»]+)»(?: (una vez|dos veces|tres veces|cuatro veces|cinco veces|seis veces))?',prev[prev.index('tocar'):]):
+                        acc.append(['tocar',mm.group(1),NUMV.get(mm.group(2),1)])
+                    prev='__hecho__'
+                cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
+                frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))
+                if cap and not prev:
+                    mt=re.search(r'[Aa] los (\d+) (segundos|ms)( de tocar «([^»]+)»)?',cap)
+                    if mt:
+                        ms=int(mt.group(1))*(1000 if mt.group(2)=='segundos' else 1)
+                        if mt.group(4): acc+= [['tocar',mt.group(4),1],['esperarDesdeClic',ms]]
+                        else: acc.append(['esperarDesdeAbrir',ms])
+                    elif re.search(r'[Aa] los (\d+) ms:',cap) is None and 'sin red' in cap:
+                        pass
+                    if 'sin red' in cap:
+                        mt2=re.search(r'tocar «([^»]+)»',cap); acc=[['offline']]+([['tocar',mt2.group(1),1]] if mt2 else [])+[['esperarDesdeClic',1500]]
+                    if re.match(r'^A los (\d+) ms:$',cap):
+                        # continúa la secuencia del resultado anterior: repetir el clic previo y esperar desde él
+                        mt3=re.match(r'^A los (\d+) ms:$',cap); acc=[['tocar',ultimo_clic,1],['esperarDesdeClic',int(mt3.group(1))]] if ultimo_clic else acc
+                    if cap.startswith('Después de tocar'):
+                        frase=cap
+                men=re.search(r'tocar «([^»]+)» en (.+?)[:.]?$',frase)
+                if men and ' en ' in frase:
+                    for prod in re.findall(r'en (?:el|la|los|las) ([a-záéíóúñ ]+?)(?=,| y |:|$)','en '+men.group(2)):
+                        acc.append(['tocarEn',men.group(1),prod.strip()])
+                    frase=''
+                for mm in re.finditer(r'tocar ([+\-]) (una|dos|tres|cuatro|cinco) veces',frase):
+                    acc.append(['tocar',mm.group(1),NUM[mm.group(2)]])
+                for mm in re.finditer(r'luego «([^»]+)»',frase): acc.append(['tocar',mm.group(1),1])
+                frase=re.sub(r'tocar [+\-] (una|dos|tres|cuatro|cinco) veces|luego «[^»]+»','',frase)
+                nxt=frase
+                if frase:
+                    for mm in re.finditer(r'(escribir|tocar|presionar) «?([^»,.]*)»?(?: (una|dos|tres|cuatro|cinco) veces)?',nxt):
+                        if mm.group(1)=='escribir': acc.append(['escribir',mm.group(2)])
+                        elif mm.group(1)=='tocar': acc.append(['tocar',mm.group(2),NUM.get(mm.group(3),1)])
+                        elif 'Enter' in mm.group(2): acc.append(['enter'])
+                if cap and 'sin red' in cap:
+                    mt2=re.search(r'tocar «([^»]+)»',cap); acc=[['offline']]+([['tocar',mt2.group(1),1]] if mt2 else [])+[['esperarDesdeClic',1500]]
+                seccion='\n'.join(L[max(0,line-60):line])
+                ultimo_ej=seccion.rfind('**Ejemplo')
+                if 'red se puso lenta' in seccion[ultimo_ej:] or ('red se puso lenta' in seccion and re.match(r'^A los \d+ ms:$',cap or '')):
+                    acc=[['lento',500]]+acc
+                if acc: ultimas_acc=list(acc)
+                for a in acc:
+                    if a[0]=='tocar': ultimo_clic=a[1]
+                if acc:
+                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url,json.dumps(acc)],capture_output=True,text=True)
+                    m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout
+                else:
+                    got,raw=page_text()
+            exp=norm(txt)
+            gotn=re.sub(r'\s*\|\s*',' ',got)
+            good=all(w in gotn for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp)) if exp else True
+            print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} resultado', '' if good else f'\n     esperado: {exp[:150]}\n     obtenido: {gotn[:150]}\n     build: '+' / '.join(l for l in last_build.splitlines() if 'ERROR' in l)[:300])
+            ok+=good; fail+=not good
+        else:
+            codes=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',txt))
+            if codes:
+                clean=re.sub(r'\x1b\[[0-9;]*m','',last_build)
+                got=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',clean))
+                if not codes<=got:
+                    _,raw=page_text(); got|=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',raw))
+                good=codes<=got
+                print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} salida {sorted(codes)}', '' if good else f'obtenido {sorted(got)}')
+                ok+=good; fail+=not good
+print(f'RESUMEN ok={ok} diferencias={fail}')
