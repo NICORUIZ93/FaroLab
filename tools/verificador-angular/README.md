@@ -16,3 +16,6 @@ limpio de Angular 22 y compara con lo que muestra la lección.
 
 Requisitos: Node 22, `npx @angular/cli@22.3.1 new pristine --defaults --skip-git` en `~/labs/angular/`,
 y `npx playwright install chromium` dentro de `web/`.
+
+Capítulos con servidor de práctica (M16 en adelante): el verificador escribe `api/servidor.mjs`, lo enciende,
+lo reinicia cuando la lección dice «Reinicia el servidor» y lo apaga para los resultados «con el servidor apagado».

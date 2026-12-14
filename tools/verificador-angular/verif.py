@@ -24,6 +24,7 @@ while i<len(L):
     if m: ej=m.group(1)
     for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component) [\w/-]+(?: --[\w-]+)*)`',l):
         if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
+    if 'Reinicia el servidor' in l: items.append(('restart',tema,ej,'','',[],i+1))
     mb=re.match(r'^```(\w+)',l)
     if mb:
         j=i+1
@@ -31,9 +32,9 @@ while i<len(L):
         lang=mb.group(1); body=L[i+1:j]
         title=''
         for k in range(i-1,max(i-4,-1),-1):
-            t=re.match(r'^`([^`]+\.(ts|html|css|json|txt))`',L[k].strip())
+            t=re.match(r'^`([^`]+\.(ts|html|css|json|txt|mjs))`',L[k].strip())
             if t: title=t.group(1); break
-        if (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title):
+        if (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/')):
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
         elif lang=='salida':
@@ -68,6 +69,9 @@ ultimo_clic=None
 ultimas_acc=[]
 for it in items:
     kind,tema,ej,title,lang,body,line=it
+    if kind=='restart':
+        subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
+        api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1); continue
     if kind=='cmd':
         if cmd_hechos.get(title): continue
         cmd_hechos[title]=1
@@ -77,6 +81,9 @@ for it in items:
         path=os.path.join(proj,title); os.makedirs(os.path.dirname(path),exist_ok=True)
         t0=0
         open(path,'w').write('\n'.join(strip_comments(lang,body))+'\n')
+        if title.startswith('api/'):
+            subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
+            api=subprocess.Popen(['node',title],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
         pendientes.append(t0)
     else:
         if pendientes:
@@ -85,7 +92,10 @@ for it in items:
         if kind=='res':
             ctx=' '.join(L[max(0,line-12):line])
             mu=re.search(r'http://localhost:4200(/[\w./-]+\.txt)',ctx)
-            if mu:
+            mapi=re.search(r'[Aa]bre `(http://localhost:4416/[^`]+)`',L[line-3] if line>=3 else '')
+            if mapi:
+                got=subprocess.run(['curl','-s',mapi.group(1)],capture_output=True,text=True).stdout; raw=got
+            elif mu:
                 got=subprocess.run(['curl','-s','http://localhost:4301'+mu.group(1)],capture_output=True,text=True).stdout; raw=got
             else:
                 # acciones descritas en el párrafo siguiente al bloque
@@ -94,7 +104,7 @@ for it in items:
                 while k<len(L) and not L[k].startswith('```'): k+=1
                 k+=1
                 while k<len(L) and not L[k].strip(): k+=1
-                nxt=L[k] if k<len(L) else ''
+                nxt=L[k] if k<len(L) else ''; nxt0=nxt
                 acc=[]
                 NUM={'una':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
                 prev=''
@@ -133,6 +143,14 @@ for it in items:
                     prev='__hecho__'
                 cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
                 frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))
+                ma=re.match(r'^Así se ve después de tocar (.+?)\.',nxt0)
+                if nxt0.startswith('Así se ve el primer') and not acc: acc.append(['esperarDesdeAbrir',300])
+                if ma and not acc:
+                    frase=''
+                    NUMV={'una vez':1,'dos veces':2,'tres veces':3,'cuatro veces':4}
+                    for parte in re.split(r', | y ',ma.group(1)):
+                        mm=re.match(r'^«?([^»]+?)»?(?: (una vez|dos veces|tres veces|cuatro veces))?$',parte.strip())
+                        if mm and mm.group(1) not in ('los tres botones en orden',): acc.append(['tocar',mm.group(1),NUMV.get(mm.group(2),1)])
                 if cap and not prev:
                     mt=re.search(r'[Aa] los (\d+) (segundos|ms)( de tocar «([^»]+)»)?',cap)
                     if mt:
@@ -169,6 +187,8 @@ for it in items:
                 ultimo_ej=seccion.rfind('**Ejemplo')
                 if 'red se puso lenta' in seccion[ultimo_ej:] or ('red se puso lenta' in seccion and re.match(r'^A los \d+ ms:$',cap or '')):
                     acc=[['lento',500]]+acc
+                apagado='servidor apagado' in nxt0
+                if apagado: subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
                 if acc: ultimas_acc=list(acc)
                 for a in acc:
                     if a[0]=='tocar': ultimo_clic=a[1]
@@ -177,6 +197,8 @@ for it in items:
                     m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout
                 else:
                     got,raw=page_text()
+                if apagado:
+                    api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
             exp=norm(txt)
             gotn=re.sub(r'\s*\|\s*',' ',got)
             good=all(w in gotn for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp)) if exp else True

@@ -20,6 +20,15 @@ En Angular 22 cambió: `HttpClient` ya viene registrado y usa fetch por defecto,
 a16-provide-http-client
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `HttpClient` | Servicio de Angular que habla con un servidor | No habría cómo pedir datos |
+| `provideHttpClient()` | Configura HttpClient, por ejemplo con interceptores | En Angular 22 no hace falta para usarlo |
+| `withFetch()` | Pedía usar fetch; hoy es el modo por defecto | Nada: está obsoleto |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir HttpClient sin configurar nada**
@@ -147,6 +156,16 @@ Para practicar sin internet, el servidor es un archivo de Node.js en tu computad
 ```animacion
 a16-get-tosignal
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `api/servidor.mjs` | Servidor de práctica en tu computador, puerto 4416 | La página no tendría a quién pedir |
+| `http.get<Producto[]>(API)` | Pide la lista y dice qué forma trae | TypeScript no sabría qué llega |
+| `toSignal(…, { initialValue: [] })` | Convierte la respuesta en signal con valor inicial | La plantilla tendría que manejar `undefined` |
+| `?espera=2000` | Hace que el servidor tarde, para ver la espera | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -342,6 +361,16 @@ El servidor contesta con un **status**, un número que dice cómo le fue: 200 es
 a16-post-put-delete
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `http.post` | Crea algo nuevo (status 201) | — |
+| `http.put` | Reemplaza algo que existe (status 200) | — |
+| `http.delete` | Borra (status 204) | — |
+| `.subscribe(…)` | Hace salir la petición | La petición nunca sale y no hay error |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear un producto con POST**
@@ -485,12 +514,14 @@ export class App {
 <p>{{ mensaje() }}</p>
 ```
 
+Después de tocar «Crear», «Actualizar» y «Borrar» (uno por uno):
+
 ```resultado
 <button>Crear</button><button>Actualizar</button><button>Borrar</button>
 <p>Borrado: Mantecada</p>
 ```
 
-Así se ve después de tocar los tres botones en orden. La terminal del servidor muestra las tres peticiones:
+La terminal del servidor muestra las tres peticiones:
 
 ```salida
 $ node api/servidor.mjs
@@ -524,9 +555,21 @@ Sirve para **leer** datos (GET). Para crear, actualizar o borrar se sigue usando
 a16-http-resource
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `httpResource()` | Pide datos y los entrega como resource con estado | Habría que manejar carga y error a mano |
+| `hasValue()` / `value()` | Indica si ya llegó el dato y lo lee | `TS2532: Object is possibly 'undefined'` |
+| `isLoading()` / `error()` | Muestran «Cargando…» o el fallo | La persona ve una pantalla vacía |
+| `reload()` | Vuelve a pedir sin recargar la página | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Contar los productos con httpResource**
+
+El servidor de práctica guarda los cambios solo en memoria: después del tema 3 tiene el Roscón y le falta la Mantecada. Reinicia el servidor (Ctrl + C en su terminal y otra vez `node api/servidor.mjs`) para volver a los 3 productos de siempre.
 
 La misma petición del tema 2, sin `HttpClient`, sin `inject` y sin `toSignal`.
 
@@ -646,6 +689,8 @@ Así se ve con el servidor apagado. Enciéndelo (`node api/servidor.mjs`) y toca
 3. Copia el `app.html` del ejemplo 3, apaga el servidor (Ctrl + C) y recarga la página. Debes ver: «No se pudieron cargar los productos» y el botón «Reintentar».
 4. Enciende el servidor y toca «Reintentar». Debes ver: «Cargando…» y después «3 productos», sin recargar la página.
 
+5. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@if (productos.hasValue()) {` por `@if (true) {` y ejecuta `ng build`. Debes ver: `TS2532: Object is possibly 'undefined'.` Antes de que llegue la respuesta, `value()` no tiene nada. Vuelve a `hasValue()`.
+
 **Si no ves eso:** la terminal de `npm start` marca un error en `value()` → la línea que lo usa debe quedar dentro de `@if (productos.hasValue())`. Nunca aparece «Cargando…» → la dirección no tiene `?espera=1500` y la respuesta llega demasiado rápido para verlo.
 
 ### Tema 5: httpResource que depende de un signal · Básico · 15 min
@@ -659,6 +704,15 @@ Si la función de `httpResource` lee un signal, por ejemplo `` () => `${API}/${t
 ```animacion
 a16-resource-signal
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Signal dentro de la función | `httpResource` vuelve a pedir cuando cambia | Habría que llamar la petición a mano |
+| `` `${API}/${this.id()}` `` | Arma la dirección con el id actual | — |
+| Bloque `@if (producto.error())` | Explica que el producto no existe | Pantalla vacía sin explicación |
+
 
 Más ejemplos, de a un escalón:
 
@@ -751,6 +805,15 @@ Los status que empiezan por 4 son errores de quien pide (404: no existe; 401: fa
 ```animacion
 a16-http-error
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `subscribe({ next, error })` | Separa la respuesta buena del fallo | Un error quedaría sin manejar |
+| `HttpErrorResponse.status` | Código HTTP: 404, 500 o 0 | No se sabría qué pasó |
+| Mensaje según el status | Explica el problema sin culpar a la persona | Se mostraría un texto técnico |
+
 
 Más ejemplos, de a un escalón:
 
@@ -909,6 +972,15 @@ Una letra de más o de menos en la dirección. TypeScript no puede revisarlo, as
 ```animacion
 a16-url-mal
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Dirección como texto | TypeScript no la revisa | El error solo aparece en el navegador |
+| 404 | El servidor existe pero el camino no | — |
+| Status 0 | En ese puerto no hay ningún servidor | — |
+
 
 Más ejemplos, de a un escalón:
 
