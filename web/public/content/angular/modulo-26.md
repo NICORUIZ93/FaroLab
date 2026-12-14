@@ -18,6 +18,14 @@ El **estado** son los datos que la aplicación recuerda mientras está abierta: 
 a26-problema
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Dos componentes con su propia copia | Los números no coinciden | — |
+| Subir el estado al padre | Funciona entre hijos directos | Con varios niveles, pasar datos se vuelve engorroso |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos carritos que no se hablan**
@@ -192,6 +200,14 @@ Un **store** (almacén) es un solo lugar donde vive el estado compartido. La for
 a26-servicio
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Servicio con `providedIn: 'root'` | Un solo carrito para toda la app, sin librerías | Cada componente tendría el suyo |
+| `signal` privado + `computed` | Solo el servicio escribe; cantidad y total se calculan solos | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El carrito con cantidad y total**
@@ -268,7 +284,34 @@ export class Catalogo {
 }
 ```
 
-`src/app/app.ts` y `src/app/app.html` quedan igual que en el ejemplo 1 del tema 1. Después de tocar «Pan de bono» y «Mantecada»:
+`app.ts` y `app.html` vuelven a los del ejemplo 1 del tema 1 (sin `[cantidad]` ni `(agregar)`, porque este encabezado y este catálogo ya no los usan):
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { Catalogo } from './catalogo';
+import { Encabezado } from './encabezado';
+
+@Component({
+  selector: 'app-root',
+  // Dos hermanos que deberían mostrar el mismo carrito
+  imports: [Encabezado, Catalogo],
+  templateUrl: './app.html',
+})
+export class App {}
+```
+
+`src/app/app.html`
+
+```html
+<h1>Panadería La Espiga</h1>
+<app-encabezado />
+<!-- Cada componente muestra su propio número y no coinciden -->
+<app-catalogo />
+```
+
+Después de tocar «Pan de bono» y «Mantecada»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -359,6 +402,15 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 ```animacion
 a26-acciones
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `createAction('[De dónde] Qué pasó')` | Aviso con nombre único | — |
+| `props<{ … }>()` | Los datos que lleva el aviso | La acción no podría decir qué producto |
+| La acción es solo un objeto | Se puede mirar con `| json` | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -475,6 +527,14 @@ Un **reducer** es una función que recibe el estado actual y una acción, y devu
 ```animacion
 a26-reducer
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `createReducer(estadoInicial, on(…))` | La única función que calcula el estado nuevo | Cualquiera cambiaría el estado a su manera |
+| `({ ...state, items: [...] })` | Siempre una copia, nunca mutar | El error del tema 9 |
+
 
 Más ejemplos, de a un escalón:
 
@@ -633,11 +693,46 @@ Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vac�
 a26-store
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `provideStore({ carrito: carritoReducer })` | Registra el store | `NG0201: No provider found for Store` |
+| `createFeatureSelector` / `createSelector` | Sacan y calculan datos del estado | Cada componente repetiría la cuenta |
+| `store.selectSignal(…)` | El dato como signal | `select` devuelve Observable (forma vieja) |
+| `store.dispatch(acción)` | El componente solo avisa | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El carrito con NgRx Store**
 
-Encabezado y Catálogo, ahora con el store. `producto.ts`, `carrito.actions.ts` y `carrito.reducer.ts` son los de los temas 3 y 4; `app.ts` y `app.html`, los del tema 1, ejemplo 1.
+Encabezado y Catálogo, ahora con el store. `producto.ts`, `carrito.actions.ts` y `carrito.reducer.ts` son los de los temas 3 y 4. `app.ts` y `app.html` vuelven a los del tema 1, ejemplo 1 (la app de depuración del tema 4 ya no sirve, porque su `app.ts` importa `vaciarCarrito`):
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { Catalogo } from './catalogo';
+import { Encabezado } from './encabezado';
+
+@Component({
+  selector: 'app-root',
+  // Dos hermanos que deberían mostrar el mismo carrito
+  imports: [Encabezado, Catalogo],
+  templateUrl: './app.html',
+})
+export class App {}
+```
+
+`src/app/app.html`
+
+```html
+<h1>Panadería La Espiga</h1>
+<app-encabezado />
+<!-- Cada componente muestra su propio número y no coinciden -->
+<app-catalogo />
+```
 
 `src/app/carrito/carrito.selectors.ts`
 
@@ -774,6 +869,16 @@ Un reducer debe responder al instante; no puede esperar a un servidor. Para eso 
 ```animacion
 a26-effects
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `createEffect` | Escucha acciones y hace el trabajo que tarda (HTTP) | El reducer no puede esperar a un servidor |
+| `ofType(cargarProductos)` | Elige qué acción escuchar | — |
+| `catchError` → acción de error | El fallo también es una acción | La página no sabría que falló |
+| `provideEffects(…)` | Activa los efectos | El effect existe pero nadie lo corre |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1079,6 +1184,15 @@ export class Catalogo {
 a26-signal-store
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `signalStore` | Store con signals y menos código que Store clásico | — |
+| `withState` / `withComputed` / `withMethods` | Estado, derivados y métodos en un solo lugar | — |
+| `patchState` | Cambia el estado con una copia | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Estado y un método**
@@ -1255,6 +1369,14 @@ Cada opción resuelve el mismo problema con más estructura y más peso. Un serv
 a26-cuando-ngrx
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Servicio con signals | Suficiente para la mayoría de apps | — |
+| NgRx | Vale cuando hay mucho estado, muchos equipos o trazas | Ceremonia extra sin necesidad |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pesar las cuatro versiones del carrito**
@@ -1326,11 +1448,93 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 a26-mutar
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `push` en un reducer | Muta el estado congelado | `Cannot add property 0, object is not extensible` |
+| En producción | No hay error: la pantalla no se actualiza | Falla en silencio |
+| Copia con `...` | La forma correcta del tema 4 | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El push en modo desarrollo**
 
-El carrito del tema 5, ejemplo 1, con este reducer. Se abre con `ng serve`.
+El carrito del tema 5, ejemplo 1, con este reducer. Se abre con `ng serve`. Como los temas 6 a 8 cambiaron varios archivos, vuelve primero al estado del tema 5. Borra `src/app/carrito/carrito.effects.ts` (era del tema 6 y usa acciones que ya no van a existir), y guarda `carrito.actions.ts` del tema 4 y `carrito.selectors.ts`, `app.config.ts` y `catalogo.ts` del tema 5:
+
+`src/app/carrito/carrito.actions.ts`
+
+```ts
+import { createAction, props } from '@ngrx/store';
+import { Producto } from '../producto';
+
+export const agregarProducto = createAction(
+  '[Catálogo] Agregar producto',
+  // props declara qué datos lleva la acción
+  props<{ producto: Producto }>(),
+);
+// Acción sin datos: solo su nombre
+export const vaciarCarrito = createAction('[Carrito] Vaciar');
+```
+
+`src/app/carrito/carrito.selectors.ts`
+
+```ts
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { CarritoState } from './carrito.reducer';
+
+// Selector de la porción «carrito» del store
+export const selectCarrito = createFeatureSelector<CarritoState>('carrito');
+// createSelector deriva datos y los recuerda mientras el estado no cambie
+export const selectCantidad = createSelector(selectCarrito, (s) => s.items.length);
+export const selectTotal = createSelector(selectCarrito, (s) =>
+  s.items.reduce((suma, p) => suma + p.precio, 0),
+);
+```
+
+`src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideStore } from '@ngrx/store';
+import { carritoReducer } from './carrito/carrito.reducer';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    // provideStore registra el reducer bajo la clave carrito
+    provideStore({ carrito: carritoReducer }),
+  ],
+};
+```
+
+`src/app/catalogo.ts`
+
+```ts
+import { Component, inject } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { agregarProducto } from './carrito/carrito.actions';
+import { Producto } from './producto';
+
+@Component({
+  selector: 'app-catalogo',
+  template: `
+    <button (click)="agregar(pan)">Pan de bono</button>
+    <button (click)="agregar(mantecada)">Mantecada</button>
+  `,
+})
+export class Catalogo {
+  private store = inject(Store);
+  pan: Producto = { id: 1, nombre: 'Pan de bono', precio: 2500 };
+  mantecada: Producto = { id: 3, nombre: 'Mantecada', precio: 3000 };
+
+  agregar(producto: Producto) {
+    // dispatch envía la acción; el reducer calcula el estado nuevo
+    this.store.dispatch(agregarProducto({ producto }));
+  }
+}
+```
 
 `src/app/carrito/carrito.reducer.ts`
 

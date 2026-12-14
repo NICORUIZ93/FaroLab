@@ -24,6 +24,8 @@ while i<len(L):
     if m: ej=m.group(1)
     for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)`',l):
         if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
+    mdel=re.search(r'[Bb]orra `(src/[\w./-]+\.ts)`',l)
+    if mdel: items.append(('del',tema,ej,mdel.group(1),'',[],i+1))
     if 'Reinicia el servidor' in l: items.append(('restart',tema,ej,'','',[],i+1))
     mb=re.match(r'^```(\w+)',l)
     if mb:
@@ -106,6 +108,10 @@ ultimo_clic=None
 ultimas_acc=[]
 for it in items:
     kind,tema,ej,title,lang,body,line=it
+    if kind=='del':
+        try: os.remove(os.path.join(proj,title)); pendientes.append(0)
+        except FileNotFoundError: pass
+        continue
     if kind=='restart':
         subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
         api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1); continue
