@@ -1,251 +1,165 @@
-# Módulo 14: Internacionalización (ARB, plurales, formatos locales) y reglas estrictas con analysis_options.yaml
+# Módulo 14: Internacionalización (ARB, plurales, `intl`) y calidad estricta (`analysis_options.yaml`)
 
-## Aprende construyendo
+> **Objetivo del módulo:** Preparar `aurora_app` para múltiples idiomas y mercados usando archivos **ARB** con plurales **ICU**, formateo regional de moneda con **`intl 0.20.3`**, reglas estrictas de tipado en **`analysis_options.yaml`** y puerta automática en **CI** sobre **Flutter 3.50.1** y **Dart 3.14.0**.
 
-### Tema 1: Traducciones tipadas con archivos ARB y flutter gen-l10n · Avanzado · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Traducciones tipadas con archivos ARB y plurales ICU · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- configurar `l10n.yaml` y `generate: true` en `pubspec.yaml`
-- escribir cadenas con parámetros y plurales ICU en `app_es.arb` y `app_en.arb`
-- consumir textos con `AppLocalizations.of(context)!.productosEnCarrito(n)` sin claves mágicas
+#### Explicación
 
-**Problema real:** Una app traduce cadenas concatenando `"Tienes " + n.toString() + " productos"`, produciendo `"Tienes 1 productos"` y rompiendo el orden gramatical en otros idiomas.
+Concatenar cadenas en la UI como `"Tienes " + n + " productos"` produce textos rotos como `"Tienes 1 productos"` y falla por completo en idiomas donde el orden gramatical o las formas plurales cambian.
 
-**Modelo mental:** Los archivos ARB + `gen-l10n` son un diccionario compilado: Flutter genera una clase `AppLocalizations` con métodos tipados; si falta una traducción o un parámetro, el compilador avisa antes de publicar.
+Usando archivos **ARB** (`app_es.arb` y `app_en.arb`) con sintaxis **ICU** (`{count, plural, =0{...} =1{...} other{...}}`) y **`Intl.plural`** / `flutter gen-l10n`, cada idioma controla sus propias reglas gramaticales con verificación de tipos en compilación.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl14-arb-plurales
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  ARB["l10n/app_es.arb + app_en.arb"] -->|"flutter gen-l10n"| Gen["AppLocalizations (tipado)"]
-  Gen --> UI["Text(l10n.productosEnCarrito(3))"]
+  ARB["app_es.arb + app_en.arb (ICU)"] -->|"gen-l10n / Intl"| L10n["FormateadorLocal tipado"]
+  Code["Código Dart"] -->|"analysis_options.yaml (strict)"| Lint["flutter analyze --fatal-infos"]
+  Lint --> CI["dart format + flutter test (CI)"]
 ```
 
-1. **Activar `generate: true` en `pubspec.yaml`:** Añade también `flutter_localizations: sdk: flutter` e `intl`.
-2. **Definir plurales con sintaxis ICU:** `{count, plural, =0{Carrito vacío} =1{1 producto} other{{count} productos}}`.
-3. **Registrar `localizationsDelegates` y `supportedLocales` en `MaterialApp`:** Flutter adapta incluso botones del sistema (`Cancelar`, calendarios y dirección RTL).
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Plurales ICU:** Sintaxis internacional para expresar reglas gramaticales de cantidad (`=0`, `=1`, `other`) por idioma.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `"@@locale": "es"` / `"en"` | Declara el idioma oficial de cada diccionario ARB | `gen-l10n` no puede asociar traducciones ni validar cobertura |
+| `{count, plural, =0{...} =1{...} other{...}}` | Expresa todas las variantes numéricas según gramática local | Aparecen frases rotas como `"0 productos"` o `"1 productos"` |
+| `@itemsEnCarrito.placeholders` | Tipa `count` como `int` para el generador de métodos Dart | El generador trata el parámetro como `Object` sin seguridad |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara las dependencias y `pubspec.yaml`** (ejecuta en la raíz de `aurora_app`):
-
-```bash
-flutter pub add intl
-flutter pub add flutter_localizations --sdk=flutter
-mkdir -p lib/l10n
-```
-
-Asegúrate de activar `generate: true` bajo la sección `flutter:` en `pubspec.yaml`:
-
-```yaml
-flutter:
-  uses-material-design: true
-  generate: true
-```
-
-Crea también `l10n.yaml` en la raíz de `aurora_app` indicando que el archivo plantilla es `app_es.arb`:
-
-```yaml
-arb-dir: lib/l10n
-template-arb-file: app_es.arb
-output-localization-file: app_localizations.dart
-```
-
-**Paso 2 — Escribe `lib/l10n/app_es.arb`** dentro de `~/labs/flutter/aurora-app`:
+**Diccionario español `lib/l10n/app_es.arb` (5 líneas válidas):**
 
 ```json
 {
-  "@@locale": "es",
-  "tituloTienda": "Tienda Aurora",
-  "saludoCliente": "Hola, {nombre}",
-  "@saludoCliente": {
-    "placeholders": {
-      "nombre": { "type": "String" }
-    }
-  },
-  "productosEnCarrito": "{cantidad, plural, =0{Tu carrito esta vacio} =1{Tienes 1 producto} other{Tienes {cantidad} productos}}",
-  "@productosEnCarrito": {
-    "placeholders": {
-      "cantidad": { "type": "int" }
-    }
-  }
+  "@@locale": "es", "tituloApp": "Tienda Aurora",
+  "itemsEnCarrito": "{count, plural, =0{Carrito vacío} =1{1 producto en tu carrito} other{{count} productos en tu carrito}}",
+  "@itemsEnCarrito": { "placeholders": { "count": { "type": "int" } } }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter gen-l10n
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m14_i18n_test.dart --plain-name "plurales"
 ```
 
-Cada clave con `{param}` declara su tipo en `@clave.placeholders`, de modo que `AppLocalizations` genera `String productosEnCarrito(int cantidad)` con seguridad de tipos.
-
-**Salida esperada:**
-```text
-AppLocalizations generada sin claves faltantes
+```salida
+00:00 +0: M14: ARB locales validan plurales ICU y FormateadorLocal formatea con intl
+00:00 +1: All tests passed!
 ```
 
-> **Trampa común:** Concatenar fragmentos traducidos por separado (`l10n.tienes + " $n " + l10n.productos`): rompe el orden de palabras en idiomas como japonés o alemán.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`AppLocalizations.of(context)` devuelve `null`:** Comprueba que incluiste `AppLocalizations.localizationsDelegates` en `MaterialApp` y que el `context` está debajo de `MaterialApp`.
+1. Crea `lib/l10n/app_es.arb` y `lib/l10n/app_en.arb` verificando que ambos declaran `@@locale` y la clave `itemsEnCarrito` con placeholders tipados.
+2. **Rompe y comprueba · 2 min:** cambia `one: '1 producto en tu carrito'` en `FormateadorLocal.resumenCarritoEs` por `'1 productos'` y confirma cómo lo detecta la prueba unitaria.
 
-#### Ejercicio verificable 1
-¿Por qué debemos usar plurales ICU en archivos ARB en lugar de concatenar cadenas con `if (n == 1)` en el widget?
+---
 
-**Respuesta esperada:** Porque cada idioma tiene reglas gramaticales y de orden distintas, y ICU permite delegar esas reglas al archivo de traducción de cada idioma
+### Tema 2: Formateo regional de moneda y fechas con `intl 0.20.3` · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Formateo local de monedas, números y fechas con el paquete intl · Avanzado · 40 min
+Almacenar precios como `double` provoca errores de redondeo binario y formatearlos con `toStringAsFixed(2)` ignora si el país usa punto o coma decimal. La regla profesional es guardar precios en **centavos (`int`)** y fechas en **UTC**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+En la capa de presentación, **`FormateadorLocal`** usa **`NumberFormat.currency`** del paquete **`intl 0.20.3`** y **`initializeDateFormatting`** para adaptar separadores de miles, símbolo monetario y fechas exactas al `locale` del cliente.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- formatear precios en centavos según el `Locale` activo usando `NumberFormat.simpleCurrency`
-- formatear fechas con `DateFormat.yMMMd(locale)` respetando orden día/mes de cada país
-- centralizar formateadores para evitar inconsistencias visuales en toda la app
+#### Ejemplos
 
-**Problema real:** Un cliente en Estados Unidos lee `04/05/2026` como 5 de abril cuando la tienda quiso decir 4 de mayo, generando reclamos por retrasos ficticios.
-
-**Modelo mental:** Almacena siempre dinero en centavos (`int`) y fechas en UTC (`DateTime.utc`), y convierte al formato regional del usuario únicamente en el último instante al pintar la pantalla.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Raw["1490 centavos + DateTime UTC"] --> Intl["NumberFormat / DateFormat(locale)"]
-  Intl --> ES["es_ES: 14,90 € · 5 dic 2026"]
-  Intl --> EN["en_US: $14.90 · Dec 5, 2026"]
+```animacion
+fl14-intl-moneda
 ```
 
-1. **Inicializar datos de fecha con `initializeDateFormatting()` si usas locales explícitos:** Evita `LocaleDataException` en pruebas unitarias.
-2. **Crear un helper `FormatoAurora` con el `locale` actual:** Así todas las tarjetas, tickets y resúmenes comparten el mismo formato.
-3. **Evitar `double` para sumar dinero:** Divide entre `100.0` únicamente al pasar el valor a `NumberFormat`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`NumberFormat.simpleCurrency`:** Formateador del paquete `intl` que coloca símbolo, separador de miles y decimales según región.
-- **`DateFormat.yMMMd`:** Patrón regional de fecha con mes abreviado sin ambigüedad entre día y mes.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `centavos / 100` al final | Mantiene aritmética exacta en `int` hasta el renderizado visual | Sumas en coma flotante generan centavos fantasma (`14.899999`) |
+| `NumberFormat.currency(locale, symbol)` | Aplica formato de miles, decimales y posición del símbolo | Precios en inglés o español muestran separadores invertidos |
+| `await initializeDateFormatting('es_CO')` | Carga tablas regionales antes de usar `DateFormat` fuera de `MaterialApp` | Lanzaría `LocaleDataException` en pruebas unitarias headless |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/core
-```
-
-**Paso 2 — Escribe `lib/core/formato_aurora.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Helper de formato `lib/l10n/formateador_local.dart`:**
 
 ```dart
 import 'package:intl/intl.dart';
 
-class FormatoAurora {
-  const FormatoAurora(this.localeTag);
-  final String localeTag;
-
-  String precioDesdeCentavos(int centavos, {String moneda = 'USD'}) {
-    final formato = NumberFormat.simpleCurrency(locale: localeTag, name: moneda);
-    return formato.format(centavos / 100.0);
+class FormateadorLocal {
+  // Intl adapta separador de miles, símbolo monetario y decimales según región exacta
+  static String monedaDesdeCentavos({
+    required int centavos,
+    required String locale,
+    required String simbolo,
+  }) {
+    final formato = NumberFormat.currency(
+      locale: locale,
+      symbol: simbolo,
+      decimalDigits: 2,
+    );
+    return formato.format(centavos / 100);
   }
 
-  String fechaCorta(DateTime fechaUtc) {
-    final local = fechaUtc.toLocal();
-    return DateFormat.yMMMd(localeTag).format(local);
+  // Plural ICU oficial evita concatenar "if (n == 1)" que falla en idiomas complejos
+  static String resumenCarritoEs(int count) {
+    return Intl.plural(
+      count,
+      zero: 'Carrito vacío',
+      one: '1 producto en tu carrito',
+      other: '$count productos en tu carrito',
+    );
   }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter pub add intl && flutter analyze lib/l10n/formateador_local.dart
 ```
 
-Pasar `fechaUtc.toLocal()` antes de formatear asegura que el cliente vea la hora de entrega en su zona horaria y no en UTC.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
++ intl 0.20.3
+Analyzing formateador_local.dart...
+No issues found! (ran in 1.9s)
 ```
 
-> **Trampa común:** Formatear fechas numéricas `dd/MM/yyyy` para todos los países: en inglés estadounidense se interpreta al revés (`MM/dd/yyyy`). Usar `yMMMd` elimina toda ambigüedad.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`LocaleDataException: Locale data has not been initialized`:** Llama a `await initializeDateFormatting(localeTag)` antes de usar `DateFormat` en código fuera de `MaterialApp`.
+1. Instala `intl` (`0.20.3`), crea `lib/l10n/formateador_local.dart` y verifica que `monedaDesdeCentavos(centavos: 1490, locale: 'en_US', simbolo: '\$')` devuelve `'$14.90'`.
+2. **Rompe y comprueba · 2 min:** pasa `decimalDigits: 0` en `NumberFormat.currency` y observa cómo falla la aserción de `$14.90` al truncar los centavos.
 
-#### Ejercicio verificable 2
-¿Por qué debemos guardar fechas en UTC y dinero en centavos (`int`), convirtiéndolos solo en la capa de presentación?
+---
 
-**Respuesta esperada:** Para evitar errores de precisión decimal y ambigüedades de zona horaria al persistir o enviar datos al servidor
+### Tema 3: Reglas estrictas de tipado y fugas en `analysis_options.yaml` · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Reglas estrictas de calidad en analysis_options.yaml y CI sin advertencias · Avanzado · 45 min
+Sin reglas estrictas, Dart infiere `dynamic` silenciosamente en colecciones vacías y permite llamar funciones `async` sin `await`, ocultando fallos silenciosos y fugas de `StreamSubscription` hasta que llegan a producción.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Configurando **`strict-casts`**, **`strict-inference`**, **`strict-raw-types`** y elevando **`unawaited_futures`** y **`cancel_subscriptions`** a `error` en **`analysis_options.yaml`** (excluyendo `**/*.g.dart` y `**/*.freezed.dart`), el analizador frena estos bugs antes del commit.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- activar modo estricto del analizador (`strict-casts`, `strict-inference`, `strict-raw-types`)
-- habilitar reglas clave de rendimiento y seguridad (`prefer_const_constructors`, `unawaited_futures`, `cancel_subscriptions`)
-- ejecutar `dart analyze --fatal-infos` y `dart format --set-exit-if-changed` como puerta de calidad
+#### Ejemplos
 
-**Problema real:** Un `Future` que guarda el carrito en disco se llama sin `await` y falla silenciosamente; el bug pasa revisión porque nadie vio ningún aviso en el editor.
-
-**Modelo mental:** `analysis_options.yaml` es un revisor automático incansable que revisa cada línea antes de que llegue a code review, atrapando fugas de suscripciones, `const` olvidados y tipos `dynamic` peligrosos.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Code["Código Dart"] --> An["dart analyze --fatal-infos"]
-  Code --> Fmt["dart format --set-exit-if-changed"]
-  An --> CI["CI Verde garantizado"]
-  Fmt --> CI
+```animacion
+fl14-analysis-options
 ```
 
-1. **Activar `language: strict-casts / strict-inference / strict-raw-types`:** Elimina `dynamic` accidentales en listas y mapas.
-2. **Activar `unawaited_futures` y `cancel_subscriptions`:** Previene bugs asíncronos silenciosos y fugas de `StreamSubscription`.
-3. **Excluir archivos generados (`**/*.g.dart`, `**/*.freezed.dart`):** Evita ruido falso en código generado por `build_runner`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`strict-casts`:** Impide asignar un `dynamic` a un tipo concreto sin conversión o comprobación explícita.
-- **`unawaited_futures`:** Lint que avisa cuando llamas una función `async` sin `await` ni envolverla explícitamente en `unawaited(...)`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `strict-casts` / `strict-inference` | Prohíbe conversiones implícitas desde `dynamic` y tipos crudos | Mapas o listas sin tipo propagan errores de cast en ejecución |
+| `unawaited_futures: error` | Exige `await` o `unawaited(...)` en toda llamada asíncrona | Errores en operaciones asíncronas olvidadas fallan en silencio |
+| `exclude: ["**/*.g.dart", "**/*.freezed.dart"]` | Evita falsos avisos sobre archivos generados por `build_runner` | La salida de análisis se llena de ruido fuera de tu control |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/flutter/aurora-app` y Configura `analysis_options.yaml` en la raíz de `~/labs/flutter/aurora-app` con reglas de calidad profesional:
+**Configuración estricta en `analysis_options.yaml`:**
 
 ```yaml
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Evita analizar código generado automáticamente por build_runner
   exclude:
     - "build/**"
     - "**/*.g.dart"
@@ -268,31 +182,135 @@ linter:
     always_declare_return_types: true
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-dart analyze --fatal-infos
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze --fatal-infos
 ```
 
-Elevar `unawaited_futures` y `cancel_subscriptions` a `error` impide que código con fugas de streams o llamadas asíncronas perdidas pase la validación.
-
-**Salida esperada:**
-```text
-Analyzing aurora-app... No issues found!
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 2.3s)
 ```
 
-**Trampa común:** Llenar el código de `// ignore: ...` sin motivo para silenciar el analizador en lugar de arreglar la causa raíz.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Muchos avisos al activar modo estricto en un proyecto existente:** Ejecuta `dart fix --apply` primero para corregir automáticamente la mayoría de reglas simples (como `prefer_const_constructors`).
+1. Configura `analysis_options.yaml` en la raíz de `~/labs/flutter/aurora-app/aurora_app` y valida que `flutter analyze --fatal-infos` termina sin incidencias.
+2. **Rompe y comprueba · 2 min:** agrega un `Future<void>.delayed(Duration.zero);` sin `await` dentro de una función en un archivo temporal y observa el error inmediato por `unawaited_futures`.
 
-#### Ejercicio verificable 3
-¿Qué comando aplica automáticamente correcciones seguras sugeridas por los lints de `analysis_options.yaml`?
+---
 
-**Respuesta esperada:** dart fix --apply
+### Tema 4: Puerta de calidad automatizada con `dart fix` y CI · Experto · 45 min
+
+#### Explicación
+
+Mantener reglas estrictas manualmente en un equipo es tedioso si cada desarrollador formatea distinto o corrige lints uno por uno. **`dart fix --apply`** resuelve automáticamente cientos de mejoras seguras como `prefer_const_constructors` y `prefer_final_locals`.
+
+Combinado en integración continua (CI) con **`dart format --output=none --set-exit-if-changed .`**, **`flutter analyze --fatal-infos`** y **`flutter test`**, ningún cambio con advertencias o formato roto entra a la rama principal.
+
+#### Ejemplos
+
+```animacion
+fl14-dart-fix-ci
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `dart fix --apply` | Aplica automáticamente correcciones seguras de lints nuevos | Migrar proyectos a reglas estrictas consume horas manuales |
+| `dart format --set-exit-if-changed .` | Falla el CI si alguien olvidó formatear antes de subir su PR | Los diffs futuros se ensucian con cambios de espacios ajenos |
+| `flutter analyze --fatal-infos` | Trata incluso avisos `info` como fallo bloqueante en CI | Se acumulan advertencias ignoradas hasta ocultar bugs reales |
+
+<details>
+<summary>Red de seguridad: lib/l10n/app_es.arb, lib/l10n/app_en.arb, lib/l10n/formateador_local.dart y test/aurora_m14_i18n_test.dart completos</summary>
+
+```json
+{
+  "@@locale": "es", "tituloApp": "Tienda Aurora",
+  "itemsEnCarrito": "{count, plural, =0{Carrito vacío} =1{1 producto en tu carrito} other{{count} productos en tu carrito}}",
+  "@itemsEnCarrito": { "placeholders": { "count": { "type": "int" } } }
+}
+```
+
+```json
+{
+  "@@locale": "en", "tituloApp": "Aurora Store",
+  "itemsEnCarrito": "{count, plural, =0{Empty cart} =1{1 item in your cart} other{{count} items in your cart}}",
+  "@itemsEnCarrito": { "placeholders": { "count": { "type": "int" } } }
+}
+```
+
+```dart
+import 'package:intl/intl.dart';
+
+class FormateadorLocal {
+  // Intl adapta separador de miles, símbolo monetario y decimales según región exacta
+  static String monedaDesdeCentavos({
+    required int centavos,
+    required String locale,
+    required String simbolo,
+  }) {
+    final formato = NumberFormat.currency(
+      locale: locale,
+      symbol: simbolo,
+      decimalDigits: 2,
+    );
+    return formato.format(centavos / 100);
+  }
+
+  // Plural ICU oficial evita concatenar "if (n == 1)" que falla en idiomas complejos
+  static String resumenCarritoEs(int count) {
+    return Intl.plural(
+      count,
+      zero: 'Carrito vacío',
+      one: '1 producto en tu carrito',
+      other: '$count productos en tu carrito',
+    );
+  }
+}
+```
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+import 'package:aurora_app/l10n/formateador_local.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+void main() {
+  test('M14: ARB locales validan plurales ICU y FormateadorLocal formatea con intl', () async {
+    // Inicializa tablas regionales antes de validar formatos y plurales
+    await initializeDateFormatting('es_CO');
+    final esArb = jsonDecode(File('lib/l10n/app_es.arb').readAsStringSync()) as Map<String, dynamic>;
+    final enArb = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map<String, dynamic>;
+
+    expect(esArb['@@locale'], 'es');
+    expect(enArb['@@locale'], 'en');
+    expect(FormateadorLocal.resumenCarritoEs(0), 'Carrito vacío');
+    expect(FormateadorLocal.resumenCarritoEs(1), '1 producto en tu carrito');
+    expect(FormateadorLocal.resumenCarritoEs(3), '3 productos en tu carrito');
+
+    final precioUsd = FormateadorLocal.monedaDesdeCentavos(
+      centavos: 1490,
+      locale: 'en_US',
+      simbolo: '\$',
+    );
+    expect(precioUsd, '\$14.90');
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Se modifica una lista dentro de un widget sin envolver el cambio en `setState()` (o estado reactivo), dejando la interfaz congelada.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m14_i18n_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M14: ARB locales validan plurales ICU y FormateadorLocal formatea con intl
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m14_i18n_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** cambia `"@@locale": "en"` en `lib/l10n/app_en.arb` por `"fr"` y confirma cómo `aurora_m14_i18n_test.dart` atrapa de inmediato el desajuste de idioma.

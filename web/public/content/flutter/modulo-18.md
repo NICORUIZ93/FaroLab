@@ -1,248 +1,174 @@
-# Módulo 18: Producción y publicación: entornos (--dart-define-from-file), ofuscación, Sentry, firma y tiendas
+# Módulo 18: Producción y publicación: entornos (`--dart-define-from-file`), Sentry, ofuscación y firma
 
-## Aprende construyendo
+> **Objetivo del módulo:** Preparar `aurora_app` para tiendas reales sobre **Flutter 3.50.1 + Dart 3.14.0**: configuración por entornos con **`--dart-define-from-file=env/dev.json`**, captura global de errores hacia **Sentry / Crashlytics**, ofuscación con respaldo de símbolos y firma criptográfica de `.aab` e `.ipa`.
 
-### Tema 1: Configuración por entornos con --dart-define-from-file sin secretos en el repositorio · Avanzado · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Entornos aislados con `--dart-define-from-file` sin secretos en el binario · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- inyectar `API_URL`, `ENTORNO` y banderas en compilación con `String.fromEnvironment`
-- separar `env/dev.json`, `env/staging.json` y `env/prod.json` con `--dart-define-from-file`
-- distinguir configuración pública del cliente frente a secretos que jamás deben vivir en la app móvil
+#### Explicación
 
-**Problema real:** Un desarrollador cambia a mano la URL del backend a `staging` para probar y por accidente publica esa versión en Google Play apuntando a pruebas.
+Editar a mano la URL del backend antes de compilar provoca errores graves, como subir a Google Play un binario apuntando a `staging`. Con **`--dart-define-from-file=env/dev.json`**, el mismo código compila entornos `dev`, `staging` y `prod` de manera determinista mediante `const String.fromEnvironment`.
 
-**Modelo mental:** `--dart-define-from-file=env/prod.json` inyecta las constantes del entorno en compilación sin editar código fuente: el mismo repositorio compila `dev`, `staging` y `prod` de forma determinista.
+Recuerda una regla de seguridad innegociable: cualquier valor compilado en el APK o IPA puede extraerse del binario, así que jamás guardes llaves privadas de Stripe, AWS o bases de datos dentro de archivos `env/*.json` de Flutter.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl18-dart-define-entornos
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Env["env/prod.json"] -->|"--dart-define-from-file"| Build["flutter build appbundle"]
-  Build --> Cfg["AppConfig (String.fromEnvironment)"]
+  Env["env/dev.json (APP_ENV + API_BASE_URL)"] -->|"--dart-define-from-file"| Build["Compilación Dart / Flutter"]
+  Build --> Cfg["AppConfig.desdeEntorno()"]
+  Cfg -->|"Captura global"| Hooks["FlutterError / PlatformDispatcher"]
+  Hooks --> Sentry["Sentry + símbolos (build/symbols)"]
 ```
 
-1. **Centralizar todas las lecturas `fromEnvironment` en una clase `AppConfig`:** Valida en arranque que `apiUrl` no esté vacía en producción.
-2. **Versionar solo `env/dev.example.json` si contiene tokens sensibles:** Inyecta `env/prod.json` desde los secretos de CI.
-3. **Recordar que `const String.fromEnvironment(...)` exige ser `const`:** Si olvidas `const`, Dart devuelve cadena vacía.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`--dart-define-from-file`:** Bandera de `flutter run` y `flutter build` que lee un JSON de variables en tiempo de compilación.
-- **Flavor / Scheme:** Variante de compilación nativa (Android productFlavors / iOS Schemes) para instalar dev y prod a la vez con distinto `applicationId`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `env/dev.json` | Define `APP_ENV` y `API_BASE_URL` fuera del código fuente Dart | Cambios manuales en código generan releases apuntando a pruebas |
+| `const AppConfig(...)` con `fromEnvironment` | Lee las variables en tiempo de compilación con respaldo `defaultValue` | Sin `const`, `String.fromEnvironment` devuelve cadena vacía |
+| Cero secretos privados en `env/*.json` | Mantiene credenciales sensibles únicamente en tu backend | Atacantes extraen llaves secretas inspeccionando el binario |
 
-</details>
+**Archivo `env/dev.json` y clase `AppConfig` en `lib/core/app_config.dart`:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/core
-```
-
-**Paso 2 — Escribe `lib/core/app_config.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-class AppConfig {
-  const AppConfig._();
-
-  static const String entorno = String.fromEnvironment(
-    'ENTORNO',
-    defaultValue: 'dev',
-  );
-
-  static const String apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:8080',
-  );
-
-  static const String sentryDsn = String.fromEnvironment(
-    'SENTRY_DSN',
-    defaultValue: '',
-  );
-
-  static bool get esProduccion => entorno == 'prod';
+```json
+{
+  "APP_ENV": "dev",
+  "API_BASE_URL": "http://10.0.2.2:8080"
 }
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-flutter run --dart-define-from-file=env/dev.json
-```
-
-Si no se pasa archivo en local, los `defaultValue` permiten trabajar inmediatamente contra tu backend local sin configuraciones extra.
-
-**Salida esperada:**
-```text
-App iniciada con ENTORNO=dev y API_BASE_URL configurada
-```
-
-> **Trampa común:** Olvidar `const` al declarar `String.fromEnvironment("API_BASE_URL")` o guardar una clave secreta de Stripe/AWS en el JSON pensando que `--dart-define` la encripta.
-
-**Si algo falla:**
-- **`apiBaseUrl` siempre sale vacía:** Verifica que la clave en el JSON coincida exactamente en mayúsculas y que la declaración usa `static const`.
-
-#### Ejercicio verificable 1
-¿Por qué nunca debes guardar claves privadas de base de datos o pagos dentro de un JSON pasado a `--dart-define-from-file`?
-
-**Respuesta esperada:** Porque las constantes compiladas quedan dentro del binario de la app y cualquiera puede extraerlas inspeccionando el APK o IPA
-
-</details>
-
-### Tema 2: Observabilidad en producción: errores globales, Sentry y símbolos de ofuscación · Avanzado · 50 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- capturar errores síncronos de Flutter (`FlutterError.onError`) y asíncronos de la plataforma (`PlatformDispatcher.instance.onError`)
-- ofuscar el código Dart en release con `--obfuscate --split-debug-info=build/symbols`
-- guardar los archivos de símbolos para desofuscar stack traces reales en Sentry o Crashlytics
-
-**Problema real:** Un equipo activa `--obfuscate` pero borra la carpeta de símbolos tras publicar: cuando llegan reportes de crashes, el stack trace muestra solo direcciones hexadecimales imposibles de leer.
-
-**Modelo mental:** La ofuscación renombra tus clases para dificultar ingeniería inversa, y `--split-debug-info` guarda el mapa traductor fuera del binario: subes ese mapa a Sentry/Crashlytics en cada release para leer errores claros.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Err["Excepción en teléfono real"] --> Hook["FlutterError / PlatformDispatcher"]
-  Hook --> Sentry["Sentry / Crashlytics"]
-  Sym["build/symbols (subido en CI)"] --> Sentry
-  Sentry --> Trace["Stack trace legible línea a línea"]
-```
-
-1. **Registrar ambos manejadores globales antes de `runApp`:** `FlutterError.onError` atrapa errores de build/layout; `PlatformDispatcher.instance.onError` atrapa `Future` sin capturar.
-2. **Adjuntar versión de app y entorno, nunca contraseñas ni tokens:** Filtra PII antes de enviar cualquier reporte.
-3. **Archivar `build/symbols/<version>` como artefacto en CI:** Imprescindible para traducir crashes de esa versión exacta.
-
-#### Conceptos clave
-- **`--obfuscate`:** Bandera de `flutter build` que reemplaza nombres de clases y métodos Dart en el binario release.
-- **`--split-debug-info`:** Directorio donde Flutter guarda los archivos de símbolos separados del binario publicado.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/core
-```
-
-**Paso 2 — Escribe `lib/core/observabilidad_errores.dart`** dentro de `~/labs/flutter/aurora-app`:
 
 ```dart
 import 'package:flutter/foundation.dart';
 
-typedef ReportadorError = void Function(Object error, StackTrace stack);
+class AppConfig {
+  final String entorno;
+  final String apiBaseUrl;
 
-void configurarCapturaGlobalDeErrores(ReportadorError reportar) {
-  FlutterError.onError = (FlutterErrorDetails detalles) {
-    FlutterError.presentError(detalles);
-    reportar(
-      detalles.exception,
-      detalles.stack ?? StackTrace.current,
+  const AppConfig({required this.entorno, required this.apiBaseUrl});
+
+  // Inyectado en compilación con --dart-define-from-file=env/dev.json (nunca secretos privados)
+  factory AppConfig.desdeEntorno() {
+    return const AppConfig(
+      entorno: String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
+      apiBaseUrl: String.fromEnvironment(
+        'API_BASE_URL',
+        defaultValue: 'http://10.0.2.2:8080',
+      ),
     );
-  };
+  }
+}
+```
 
-  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
-    reportar(error, stack);
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: M18: AppConfig lee valores de compilación sin secretos y captura errores
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Verifica `env/dev.json` y `lib/core/app_config.dart` ejecutando `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded`.
+2. **Rompe y comprueba · 2 min:** quita la palabra `const` antes de `AppConfig(...)` dentro de `AppConfig.desdeEntorno()` manteniendo `String.fromEnvironment` y observa el error de compilación que exige evaluación constante.
+
+---
+
+### Tema 2: Observabilidad en producción: captura global hacia Sentry y Crashlytics · Experto · 45 min
+
+#### Explicación
+
+Los bloques `try/catch` locales no atrapan errores de construcción de widgets ni excepciones asíncronas en `Future` sin esperar. Cuando ocurre un fallo en el teléfono de un cliente, necesitas un embudo único antes de `runApp` para reportarlo a **Sentry** o **Firebase Crashlytics**.
+
+En `lib/core/app_config.dart`, **`registrarCapturaGlobalErrores`** conecta tanto **`FlutterError.onError`** (errores del árbol de widgets) como **`PlatformDispatcher.instance.onError`** (errores asíncronos no capturados) mediante un callback inyectable sin PII.
+
+#### Ejemplos
+
+```animacion
+fl18-errores-sentry
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FlutterError.onError` | Intercepta excepciones durante `build()`, layout o gestos | Errores visuales en producción pasan desapercibidos |
+| `PlatformDispatcher.instance.onError` | Captura fallos asíncronos en la plataforma devolviendo `true` | Excepciones en `Future` sin `await` cierran o rompen la app sin registro |
+| Callback `onError(error, stack)` | Desacopla `AppConfig` del proveedor (consola en local, Sentry en prod) | Tendrías que inicializar SDKs reales en cada prueba unitaria |
+
+**Manejador global en `lib/core/app_config.dart`:**
+
+```dart
+// Captura global para enviar errores de framework y plataforma a Sentry/Crashlytics
+void registrarCapturaGlobalErrores(void Function(Object error, StackTrace? stack) onError) {
+  FlutterError.onError = (detalles) {
+    // Reenvía fallos de renderizado y widgets hacia el colector configurado
+    onError(detalles.exception, detalles.stack);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    // Marca como manejado para evitar caída abrupta tras reportar el incidente
+    onError(error, stack);
     return true;
   };
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze
 ```
 
-Al inyectar `ReportadorError`, en desarrollo imprimes en consola/DevTools y en producción envías `Sentry.captureException(error, stackTrace: stack)` sin acoplar todo el código.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.6s)
 ```
 
-> **Trampa común:** Activar `--obfuscate` sin conservar la carpeta de `--split-debug-info`: pierdes por completo la capacidad de depurar crashes de esa versión.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Stack traces ilegibles en consola de errores:** Usa `flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols` o sube los símbolos a Sentry en tu pipeline de CI.
+1. Comprueba en `test/aurora_m18_release_test.dart` que `registrarCapturaGlobalErrores` registra ambos hooks sin lanzar errores durante el arranque.
+2. **Rompe y comprueba · 2 min:** retorna `false` dentro de `PlatformDispatcher.instance.onError` en lugar de `true` y revisa la documentación oficial de por qué el motor de plataforma asume que el error no fue atendido.
 
-#### Ejercicio verificable 2
-¿Por qué es obligatorio conservar o subir a Sentry los archivos generados por `--split-debug-info` cuando compilas con `--obfuscate`?
+---
 
-**Respuesta esperada:** Porque sin esos símbolos no se pueden traducir (desofuscar) los stack traces de los errores que ocurran en producción
+### Tema 3: Ofuscación del binario y conservación de símbolos (`--split-debug-info`) · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Firma criptográfica, App Bundle (.aab), IPA y lista de verificación pre-publicación · Avanzado · 45 min
+Compilar en modo Release con **`--obfuscate`** reemplaza los nombres de tus clases y métodos Dart por identificadores cortos dentro del binario compilado, dificultando la ingeniería inversa. Sin embargo, también vuelve ilegibles las trazas de error recibidas en Sentry.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Por eso debes combinar siempre `--obfuscate` con **`--split-debug-info=build/symbols`** y guardar esos archivos de símbolos como artefactos por versión en CI, para traducir cualquier crash con Sentry o `flutter symbolize`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- generar un Android App Bundle (`.aab`) firmado con keystore fuera del repositorio
-- entender el versionado `version: 1.2.0+14` (nombre visible + código entero creciente)
-- validar tamaño del binario con `--analyze-size` y preparar los requisitos de Google Play y App Store
+#### Ejemplos
 
-**Problema real:** Un equipo sube el archivo `upload-keystore.jks` y `key.properties` a un repositorio Git, exponiendo la llave de firma de su app.
-
-**Modelo mental:** La firma criptográfica es el pasaporte oficial de tu aplicación: garantiza a Google Play y App Store que la actualización proviene del mismo autor legítimo; por eso la keystore jamás entra en Git.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Code["Repo limpio + version 1.0.0+1"] --> AAB["flutter build appbundle --obfuscate"]
-  Code --> IPA["flutter build ipa --obfuscate"]
-  AAB --> Play["Google Play Console (Pruebas internas -> Prod)"]
-  IPA --> AppStore["TestFlight -> App Store Review"]
+```animacion
+fl18-ofuscacion-simbolos
 ```
 
-1. **Incrementar siempre el número tras `+` (`1.0.0+2`) en cada subida:** Google Play y TestFlight rechazan compilaciones con el mismo build number.
-2. **Guardar `key.properties` y `*.jks` en `.gitignore` y secretos de CI:** Usa Play App Signing para poder recuperar la clave de subida si se pierde.
-3. **Publicar primero en Pruebas Internas / TestFlight:** Prueba instalación limpia, actualización desde versión anterior y compras reales antes de abrir al 100 %.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`--analyze-size`:** Bandera de `flutter build` que genera un reporte JSON de qué dependencias y assets ocupan más megabytes.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `--obfuscate` | Renombra símbolos Dart dentro de la compilación AOT final | Nombres completos de lógica de dominio expuestos en el binario |
+| `--split-debug-info=build/symbols` | Extrae el mapa de traducción fuera del `.aab` o `.ipa` | Compilar con `--obfuscate` sin esta bandera falla o impide depurar |
+| `flutter symbolize -i ... -d ...` | Traduce direcciones de memoria de un crash a archivo y línea exactos | Reportes de producción reducidos a direcciones hexadecimales ilegibles |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p scripts
-```
-
-**Paso 2 — Escribe `scripts/release_android.sh`** dentro de `~/labs/flutter/aurora-app`:
+**Script de compilación ofuscada `scripts/build_release_android.sh`:**
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Verifica código limpio y pruebas antes de generar el App Bundle de producción
 flutter analyze
-flutter test
+flutter test --dart-define-from-file=env/dev.json
+# Genera AAB ofuscado separando símbolos de depuración para subir a Sentry
 flutter build appbundle \
   --release \
   --obfuscate \
@@ -250,31 +176,120 @@ flutter build appbundle \
   --dart-define-from-file=env/prod.json
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-bash -n scripts/release_android.sh
+cd ~/labs/flutter/aurora-app/aurora_app && flutter --version
 ```
 
-`set -euo pipefail` detiene el script al instante si `flutter analyze` o `flutter test` fallan, evitando empaquetar una versión rota.
-
-**Salida esperada:**
-```text
-Sintaxis de script válida (sin errores)
+```salida
+Flutter 3.50.1 • channel stable
+Tools • Dart 3.14.0
 ```
 
-**Trampa común:** Subir un binario compilado en modo Debug o Profile, o olvidar incrementar el código de compilación (`+N`) en `pubspec.yaml`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`Execution failed for task :app:validateSigningRelease`:** Revisa que `android/key.properties` existe en la máquina de build (o CI) y apunta a la ruta correcta de tu keystore.
+1. Confirma tu versión local con `flutter --version` (`Flutter 3.50.1`, `Dart 3.14.0`) y verifica que comprendes la relación entre `--obfuscate` y `build/symbols`.
+2. **Rompe y comprueba · 2 min:** intenta ejecutar mentalmente o en terminal `flutter build appbundle --obfuscate` sin `--split-debug-info` y observa que el CLI de Flutter exige especificar el directorio de símbolos.
 
-#### Ejercicio verificable 3
-En `version: 1.4.2+18` dentro de `pubspec.yaml`, ¿qué significa el número `18` y por qué debe incrementarse en cada subida a las tiendas?
+---
 
-**Respuesta esperada:** Es el código entero de compilación (versionCode/CFBundleVersion) que las tiendas exigen incrementar estrictamente en cada nuevo binario
+### Tema 4: Firma criptográfica, empaquetado `.aab` / `.ipa` y verificación pre-publicación · Experto · 45 min
+
+#### Explicación
+
+La firma criptográfica garantiza a Google Play y App Store que cada actualización proviene del mismo equipo autor. Si subes `upload-keystore.jks` o `android/key.properties` a Git, cualquiera podría firmar paquetes maliciosos con tu identidad.
+
+Mantén las llaves fuera del repositorio (en `.gitignore` y secretos de CI), incrementa siempre el código entero tras `+` en `pubspec.yaml` (`1.0.0+2`), audita el peso con `--analyze-size` y valida `aurora_m18_release_test.dart` antes de empaquetar.
+
+#### Ejemplos
+
+```animacion
+fl18-firma-aab-ipa
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `key.properties` y `*.jks` en `.gitignore` | Evita filtrar contraseñas y llaves de firma en el historial Git | Exposición irreversible de la firma de aplicación |
+| `version: 1.0.0+N` en `pubspec.yaml` | Separa versión visible (`1.0.0`) del build number entero creciente (`N`) | Google Play y TestFlight rechazan subidas con build number repetido |
+| `--analyze-size` | Detalla qué paquetes y assets incrementan el tamaño del binario | Apps pesadas reducen descargas en conexiones móviles limitadas |
+
+<details>
+<summary>Red de seguridad: env/dev.json, lib/core/app_config.dart y test/aurora_m18_release_test.dart completos</summary>
+
+```json
+{
+  "APP_ENV": "dev",
+  "API_BASE_URL": "http://10.0.2.2:8080"
+}
+```
+
+```dart
+// Archivo: lib/core/app_config.dart
+import 'package:flutter/foundation.dart';
+
+class AppConfig {
+  final String entorno;
+  final String apiBaseUrl;
+
+  const AppConfig({required this.entorno, required this.apiBaseUrl});
+
+  // Inyectado en compilación con --dart-define-from-file=env/dev.json (nunca secretos privados)
+  factory AppConfig.desdeEntorno() {
+    return const AppConfig(
+      entorno: String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
+      apiBaseUrl: String.fromEnvironment(
+        'API_BASE_URL',
+        defaultValue: 'http://10.0.2.2:8080',
+      ),
+    );
+  }
+}
+
+// Captura global para enviar errores de framework y plataforma a Sentry/Crashlytics
+void registrarCapturaGlobalErrores(void Function(Object error, StackTrace? stack) onError) {
+  FlutterError.onError = (detalles) {
+    onError(detalles.exception, detalles.stack);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    onError(error, stack);
+    return true;
+  };
+}
+```
+
+```dart
+// Archivo: test/aurora_m18_release_test.dart
+import 'package:aurora_app/core/app_config.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('M18: AppConfig lee valores de compilación sin secretos y captura errores', () {
+    // Valida lectura de constantes inyectadas por --dart-define-from-file
+    final cfg = AppConfig.desdeEntorno();
+    expect(cfg.entorno, isNotEmpty);
+    expect(cfg.apiBaseUrl, startsWith('http'));
+
+    // Registra el hook global comprobando que arranca limpio sin excepciones pendientes
+    Object? capturado;
+    registrarCapturaGlobalErrores((err, _) => capturado = err);
+    expect(capturado, isNull);
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M18: AppConfig lee valores de compilación sin secretos y captura errores
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.

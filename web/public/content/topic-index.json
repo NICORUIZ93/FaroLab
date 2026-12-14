@@ -4430,114 +4430,146 @@
     ],
     "12": [
       {
-        "title": "Permisos de ubicación responsables y modelo de coordenadas",
-        "fragment": "tema-1-permisos-de-ubicacion-responsables-y-modelo-de-coordenadas"
+        "title": "Permisos de ubicación responsables y modelo sellado de GPS",
+        "fragment": "tema-1-permisos-de-ubicacion-responsables-y-modelo-sellado-de-gps"
       },
       {
-        "title": "Renderizar mapas interactivos y marcadores con flutter_map",
-        "fragment": "tema-2-renderizar-mapas-interactivos-y-marcadores-con-flutter-map"
+        "title": "Mapas interactivos, `TileLayer` y marcadores con `flutter_map`",
+        "fragment": "tema-2-mapas-interactivos-tilelayer-y-marcadores-con-flutter-map"
       },
       {
-        "title": "Seguimiento en tiempo real por WebSocket con reconexión exponencial",
-        "fragment": "tema-3-seguimiento-en-tiempo-real-por-websocket-con-reconexion-exponencial"
+        "title": "Tiempo real con `WebSocket` y cierre limpio de recursos",
+        "fragment": "tema-3-tiempo-real-con-websocket-y-cierre-limpio-de-recursos"
+      },
+      {
+        "title": "Reconexión con `BackoffExponencial` acotado y suite de pruebas",
+        "fragment": "tema-4-reconexion-con-backoffexponencial-acotado-y-suite-de-pruebas"
       }
     ],
     "13": [
       {
-        "title": "Modelos inmutables, copyWith y estados sellados con freezed",
-        "fragment": "tema-1-modelos-inmutables-copywith-y-estados-sellados-con-freezed"
+        "title": "Modelos inmutables, `copyWith` e igualdad por valor con `freezed`",
+        "fragment": "tema-1-modelos-inmutables-copywith-e-igualdad-por-valor-con-freezed"
       },
       {
-        "title": "Deserialización segura con json_serializable y @JsonKey",
-        "fragment": "tema-2-deserializacion-segura-con-json-serializable-y-jsonkey"
+        "title": "Contratos JSON `snake_case` y enums seguros con `json_serializable`",
+        "fragment": "tema-2-contratos-json-snake-case-y-enums-seguros-con-json-serializable"
       },
       {
-        "title": "Arquitectura feature-first (presentation, application, domain, data)",
+        "title": "Arquitectura feature-first (`presentation`, `application`, `domain`, `data`)",
         "fragment": "tema-3-arquitectura-feature-first-presentation-application-domain-data"
+      },
+      {
+        "title": "Capa `domain/` pura e inversión de dependencias",
+        "fragment": "tema-4-capa-domain-pura-e-inversion-de-dependencias"
       }
     ],
     "14": [
       {
-        "title": "Traducciones tipadas con archivos ARB y flutter gen-l10n",
-        "fragment": "tema-1-traducciones-tipadas-con-archivos-arb-y-flutter-gen-l10n"
+        "title": "Traducciones tipadas con archivos ARB y plurales ICU",
+        "fragment": "tema-1-traducciones-tipadas-con-archivos-arb-y-plurales-icu"
       },
       {
-        "title": "Formateo local de monedas, números y fechas con el paquete intl",
-        "fragment": "tema-2-formateo-local-de-monedas-numeros-y-fechas-con-el-paquete-intl"
+        "title": "Formateo regional de moneda y fechas con `intl 0.20.3`",
+        "fragment": "tema-2-formateo-regional-de-moneda-y-fechas-con-intl-0-20-3"
       },
       {
-        "title": "Reglas estrictas de calidad en analysis_options.yaml y CI sin advertencias",
-        "fragment": "tema-3-reglas-estrictas-de-calidad-en-analysis-options-yaml-y-ci-sin-advertencias"
+        "title": "Reglas estrictas de tipado y fugas en `analysis_options.yaml`",
+        "fragment": "tema-3-reglas-estrictas-de-tipado-y-fugas-en-analysis-options-yaml"
+      },
+      {
+        "title": "Puerta de calidad automatizada con `dart fix` y CI",
+        "fragment": "tema-4-puerta-de-calidad-automatizada-con-dart-fix-y-ci"
       }
     ],
     "15": [
       {
-        "title": "Por qué Dart usa Isolates y cuándo delegar CPU con Isolate.run",
-        "fragment": "tema-1-por-que-dart-usa-isolates-y-cuando-delegar-cpu-con-isolate-run"
+        "title": "Concurrencia sin bloqueos de UI con `Isolate.run`",
+        "fragment": "tema-1-concurrencia-sin-bloqueos-de-ui-con-isolate-run"
       },
       {
-        "title": "Workers persistentes con Isolate.spawn, SendPort y ReceivePort",
+        "title": "Workers persistentes con `Isolate.spawn`, `SendPort` y `ReceivePort`",
         "fragment": "tema-2-workers-persistentes-con-isolate-spawn-sendport-y-receiveport"
       },
       {
-        "title": "Enlace directo con bibliotecas C y Rust usando Dart FFI",
-        "fragment": "tema-3-enlace-directo-con-bibliotecas-c-y-rust-usando-dart-ffi"
+        "title": "Enlace directo C/Rust con `dart:ffi`, `calloc` y `free` (`ffi 2.2.0`)",
+        "fragment": "tema-3-enlace-directo-c-rust-con-dart-ffi-calloc-y-free-ffi-2-2-0"
+      },
+      {
+        "title": "Diagnóstico de frames (60/120 FPS), DevTools CPU Profiler y pruebas",
+        "fragment": "tema-4-diagnostico-de-frames-60-120-fps-devtools-cpu-profiler-y-pruebas"
       }
     ],
     "16": [
       {
-        "title": "Flujo oficial de in_app_purchase y suscripción temprana a purchaseStream",
-        "fragment": "tema-1-flujo-oficial-de-in-app-purchase-y-suscripcion-temprana-a-purchasestream"
+        "title": "Ciclo asíncrono de `purchaseStream` y modelado de estados de compra",
+        "fragment": "tema-1-ciclo-asincrono-de-purchasestream-y-modelado-de-estados-de-compra"
+      },
+      {
+        "title": "Confirmación obligatoria (`completePurchase`) y restauración de compras",
+        "fragment": "tema-2-confirmacion-obligatoria-completepurchase-y-restauracion-de-compras"
       },
       {
         "title": "Verificación de recibos en servidor y webhooks de renovación",
-        "fragment": "tema-2-verificacion-de-recibos-en-servidor-y-webhooks-de-renovacion"
+        "fragment": "tema-3-verificacion-de-recibos-en-servidor-y-webhooks-de-renovacion"
       },
       {
         "title": "Pantalla de suscripción transparente y cumplimiento de políticas de tiendas",
-        "fragment": "tema-3-pantalla-de-suscripcion-transparente-y-cumplimiento-de-politicas-de-tiendas"
+        "fragment": "tema-4-pantalla-de-suscripcion-transparente-y-cumplimiento-de-politicas-de-tiendas"
       }
     ],
     "17": [
       {
-        "title": "Consentimiento de privacidad (UMP / ATT) e inicialización segura del SDK",
-        "fragment": "tema-1-consentimiento-de-privacidad-ump-att-e-inicializacion-segura-del-sdk"
+        "title": "Consentimiento de privacidad (UMP / ATT) e IDs de prueba seguros en Debug",
+        "fragment": "tema-1-consentimiento-de-privacidad-ump-att-e-ids-de-prueba-seguros-en-debug"
       },
       {
-        "title": "Banners con espacio reservado sin saltos de layout y ciclo de vida limpio",
-        "fragment": "tema-2-banners-con-espacio-reservado-sin-saltos-de-layout-y-ciclo-de-vida-limpio"
+        "title": "Banners con espacio reservado (`50 dp`) sin saltos de layout",
+        "fragment": "tema-2-banners-con-espacio-reservado-50-dp-sin-saltos-de-layout"
       },
       {
         "title": "Frecuencia controlada de intersticiales y anuncios recompensados",
         "fragment": "tema-3-frecuencia-controlada-de-intersticiales-y-anuncios-recompensados"
+      },
+      {
+        "title": "Exclusión total para miembros Aurora Club y prueba de widget",
+        "fragment": "tema-4-exclusion-total-para-miembros-aurora-club-y-prueba-de-widget"
       }
     ],
     "18": [
       {
-        "title": "Configuración por entornos con --dart-define-from-file sin secretos en el repositorio",
-        "fragment": "tema-1-configuracion-por-entornos-con-dart-define-from-file-sin-secretos-en-el-repositorio"
+        "title": "Entornos aislados con `--dart-define-from-file` sin secretos en el binario",
+        "fragment": "tema-1-entornos-aislados-con-dart-define-from-file-sin-secretos-en-el-binario"
       },
       {
-        "title": "Observabilidad en producción: errores globales, Sentry y símbolos de ofuscación",
-        "fragment": "tema-2-observabilidad-en-produccion-errores-globales-sentry-y-simbolos-de-ofuscacion"
+        "title": "Observabilidad en producción: captura global hacia Sentry y Crashlytics",
+        "fragment": "tema-2-observabilidad-en-produccion-captura-global-hacia-sentry-y-crashlytics"
       },
       {
-        "title": "Firma criptográfica, App Bundle (.aab), IPA y lista de verificación pre-publicación",
-        "fragment": "tema-3-firma-criptografica-app-bundle-aab-ipa-y-lista-de-verificacion-pre-publicacion"
+        "title": "Ofuscación del binario y conservación de símbolos (`--split-debug-info`)",
+        "fragment": "tema-3-ofuscacion-del-binario-y-conservacion-de-simbolos-split-debug-info"
+      },
+      {
+        "title": "Firma criptográfica, empaquetado `.aab` / `.ipa` y verificación pre-publicación",
+        "fragment": "tema-4-firma-criptografica-empaquetado-aab-ipa-y-verificacion-pre-publicacion"
       }
     ],
     "19": [
       {
-        "title": "Ensamblaje final: Composition Root, Riverpod, go_router y estrategia offline-first",
-        "fragment": "tema-1-ensamblaje-final-composition-root-riverpod-go-router-y-estrategia-offline-first"
+        "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
+        "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
       },
       {
-        "title": "Auditoría de calidad final: tests, rendimiento en DevTools y accesibilidad",
-        "fragment": "tema-2-auditoria-de-calidad-final-tests-rendimiento-en-devtools-y-accesibilidad"
+        "title": "Auditoría integral de calidad: análisis estático, suite `28/28`, Profile y accesibilidad",
+        "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-28-28-profile-y-accesibilidad"
       },
       {
-        "title": "Documentación de portafolio, arquitectura ADR y pipeline de CI/CD",
-        "fragment": "tema-3-documentacion-de-portafolio-arquitectura-adr-y-pipeline-de-ci-cd"
+        "title": "Documentación reproducible, ADR y pipeline CI/CD automático",
+        "fragment": "tema-3-documentacion-reproducible-adr-y-pipeline-ci-cd-automatico"
+      },
+      {
+        "title": "Extensión práctica hacia el capstone FaroLogística 360",
+        "fragment": "tema-4-extension-practica-hacia-el-capstone-farologistica-360"
       }
     ]
   },

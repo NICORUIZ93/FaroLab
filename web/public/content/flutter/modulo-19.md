@@ -1,260 +1,150 @@
-# Módulo 19: Proyecto final integrador: app aurora-app completa con Riverpod, Dio, SQLite offline, tests y release
+# Módulo 19: Proyecto final integrador: `aurora_app` completa y puente hacia FaroLogística 360
 
-## Aprende construyendo
+> **Objetivo del módulo:** Consolidar `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0** ensamblando **`AuroraBootstrapApp`** como *Composition Root*, pasando la auditoría completa (`flutter analyze` y **`28/28` pruebas en verde**), automatizando CI/CD con ADR y conectando esta arquitectura con el capstone **FaroLogística 360**.
 
-### Tema 1: Ensamblaje final: Composition Root, Riverpod, go_router y estrategia offline-first · Avanzado · 60 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque · Experto · 50 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- conectar todas las capas de `aurora-app` en un único `main.dart` limpio sin lógica de negocio dispersa
-- combinar caché local SQLite con refresco remoto vía Dio para que el catálogo abra al instante incluso sin señal
-- proteger rutas privadas con `go_router` y manejo global de errores
+#### Explicación
 
-**Problema real:** Muchos proyectos de portafolio acumulan widgets sueltos sin un flujo real de extremo a extremo ni tolerancia a errores de red.
+El *Composition Root* es el único punto de entrada donde conectas **`AppConfig`**, **`GoRouter`**, los temas claro y oscuro de Material 3 y **`ProviderScope`** de Riverpod. Mantener ese ensamblaje en `lib/app/aurora_bootstrap.dart` evita lógica de negocio regada por widgets sueltos.
 
-**Modelo mental:** El `Composition Root` (`main.dart`) es el tablero eléctrico principal de `aurora-app`: inicializa captura de errores, abre las dependencias persistentes, monta `ProviderScope` y delega toda la experiencia a `MaterialApp.router`.
+Nunca ejecutes peticiones HTTP bloqueantes con `await dio.get(...)` antes de montar la interfaz: **`AuroraBootstrapApp`** recibe el catálogo inicial o lo carga de caché SQLite para pintar el primer frame al instante incluso sin red.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl19-composition-root
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart TD
-  Main["main.dart (Captura errores + ProviderScope)"] --> App["AuroraApp (MaterialApp.router + Material 3 + l10n)"]
-  App --> Router["go_router (/catalogo, /producto/:sku, /carrito, /seguimiento)"]
-  Router --> State["Riverpod Notifiers"]
-  State --> Repo["CatalogoOfflineFirstRepo (SQLite + Dio)"]
+  Boot["AuroraBootstrapApp (Composition Root)"] --> Scope["ProviderScope (Riverpod)"]
+  Scope --> App["MaterialApp.router (Material 3 + GoRouter)"]
+  App --> Tabs["Catálogo / Carrito / Seguimiento"]
+  Boot -.->|"Misma arquitectura"| FL["FaroLogística 360 (Auth + OfflineStore + API)"]
 ```
 
-1. **Conectar repositorio offline-first en el provider raíz:** Sirve caché inmediata y sincroniza contra `aurora-api` en segundo plano.
-2. **Centralizar tema Material 3, traducciones y router en `AuroraApp`:** Un único punto limpio facilita pruebas de integración completas.
-3. **Evitar lógica pesada síncrona antes de `runApp`:** Mantén el arranque por debajo de 1 segundo.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Composition Root:** Punto único al arranque de la app donde se conectan todas las implementaciones concretas de repositorios y servicios.
-- **Offline-first:** Estrategia que muestra datos locales al instante y sincroniza cambios con el servidor cuando hay red.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `AuroraBootstrapApp` parametrizable | Recibe `AppConfig` y `catalogoInicial` facilitando pruebas de extremo a extremo | Dependencias rígidas obligan a levantar servidores reales en widget tests |
+| `late final GoRouter _router` en `initState` | Conserva la instancia de rutas entre reconstrucciones del widget raíz | Recrear `GoRouter` dentro de `build()` reinicia la navegación del usuario |
+| `ProviderScope` envolviendo `MaterialApp.router` | Habilita Riverpod en toda la jerarquía de pantallas | `ProviderScope not found` al leer cualquier provider o notifier |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib
-```
-
-**Paso 2 — Escribe `lib/main.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Composition Root en `lib/app/aurora_bootstrap.dart`:**
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'core/app_config.dart';
-import 'core/observabilidad_errores.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import '../core/app_config.dart';
+import '../models/producto.dart';
+import '../router/app_router.dart';
+import '../theme/aurora_theme.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+// Composition Root: ensambla dependencias sin bloquear runApp() con llamadas de red
+class AuroraBootstrapApp extends StatefulWidget {
+  final AppConfig config;
+  final List<Producto> catalogoInicial;
 
-  configurarCapturaGlobalDeErrores((error, stack) {
-    debugPrint('[Aurora][entorno=${AppConfig.entorno}] Error: $error');
+  const AuroraBootstrapApp({
+    super.key,
+    required this.config,
+    required this.catalogoInicial,
   });
-
-  runApp(const ProviderScope(child: AuroraApp()));
-}
-
-class AuroraApp extends StatelessWidget {
-  const AuroraApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Tienda Aurora',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF02569B),
-      ),
-      home: const Scaffold(
-        body: Center(child: Text('Tienda Aurora lista para produccion')),
-      ),
-    );
-  }
+  State<AuroraBootstrapApp> createState() => _AuroraBootstrapAppState();
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m19_proyecto_final_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: M19: AuroraBootstrapApp ensambla ProviderScope, GoRouter y Material 3 sin bloqueos
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** mueve la llamada a `crearAuroraRouter(...)` desde `initState` hacia adentro de `build()` y analiza cómo se perdería el historial de navegación cuando se reconstruya `AuroraBootstrapApp`.
+
+---
+
+### Tema 2: Auditoría integral de calidad: análisis estático, suite `28/28`, Profile y accesibilidad · Experto · 50 min
+
+#### Explicación
+
+Antes de liberar cualquier versión de `aurora_app` aplicamos cuatro filtros objetivos: cero advertencias en **`flutter analyze`**, ejecución completa de los **28 tests** (`M1`–`M19`) con `--dart-define-from-file=env/dev.json`, revisión de cuadros en **`--profile`** y validación de accesibilidad.
+
+Subir el tamaño de fuente del sistema al 150 % o 200 % suele provocar errores `RenderFlex overflow` en tarjetas rígidas; combinar **`TextScaler`** en pruebas y contenedores flexibles detecta esos fallos antes de publicar.
+
+#### Ejemplos
+
+```animacion
+fl19-auditoria-calidad
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `flutter analyze` | Detecta imports sin usar, tipos inseguros y reglas de `flutter_lints` | Deuda técnica silenciosa acumulada en cada módulo |
+| `flutter test --dart-define-from-file=env/dev.json` | Corre las 28 pruebas unitarias y de widgets con configuración real | Regresiones cruzadas entre estado, red, compras y anuncios |
+| `flutter run --profile` | Compila AOT midiendo tiempos reales por frame (< 16,6 ms a 60 FPS) | Medir en Debug engaña por la sobrecarga del JIT y asserts |
+
+**Comandos de auditoría completa en `~/labs/flutter/aurora-app/aurora_app`:**
 
 ```bash
+# 1. Verifica análisis estático sin advertencias en todo lib/ y test/
 flutter analyze
+# 2. Ejecuta la suite completa de 28 pruebas integrando entornos dev.json
+flutter test --dart-define-from-file=env/dev.json
 ```
 
-`WidgetsFlutterBinding.ensureInitialized()` garantiza que los canales nativos estén listos antes de inicializar observabilidad o almacenamiento local.
-
-**Salida esperada:**
-```text
+```salida
+Analyzing aurora_app...
 No issues found!
+00:01 +28: All tests passed!
 ```
 
-> **Trampa común:** Llamar a `await dio.get("/catalogo")` antes de `runApp(...)`: si el usuario está sin señal, la app se queda congelada en la pantalla de splash blanca.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Pantalla blanca prolongada al iniciar:** Mueve las cargas iniciales de red dentro de un `AsyncNotifier` y muestra un estado de carga o caché SQLite inmediatamente.
+1. Corre `flutter analyze` y `flutter test --dart-define-from-file=env/dev.json` dentro de `~/labs/flutter/aurora-app/aurora_app` y confirma `No issues found!` junto con `00:01 +28: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** envuelve un texto largo de prueba dentro de un `Row` sin `Expanded` aplicando `MediaQueryData(textScaler: TextScaler.linear(2.0))` y verifica cómo `WidgetTester` atrapa el `RenderFlex overflowed`.
 
-#### Ejercicio verificable 1
-¿Por qué nunca debes bloquear `main()` con una petición HTTP remota antes de llamar a `runApp(...)`?
+---
 
-**Respuesta esperada:** Porque si la red es lenta o está caída, la app queda congelada en la pantalla de arranque sin mostrar UI ni caché local
+### Tema 3: Documentación reproducible, ADR y pipeline CI/CD automático · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Auditoría de calidad final: tests, rendimiento en DevTools y accesibilidad · Avanzado · 60 min
+Un repositorio profesional debe poder compilarse y validarse por otra persona en tres comandos: `flutter pub get`, `flutter analyze` y `flutter test --dart-define-from-file=env/dev.json`. Versionar `env/dev.json` (sin secretos reales) y un `README.md` claro elimina fricción al incorporar desarrolladores.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Registrar las decisiones arquitectónicas clave en un **ADR** (*Architecture Decision Record*, explicando por qué elegiste Riverpod, `go_router` y separación por capas) y automatizar formato, análisis y pruebas en **GitHub Actions** impide que código roto entre a `main`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- verificar la suite completa (`flutter analyze`, `flutter test --coverage`, pruebas de widgets clave)
-- comprobar el rendimiento en modo Profile (`flutter run --profile`) sin jank en listas ni animaciones
-- validar accesibilidad: escalado de fuente al 200 %, contraste y etiquetas `Semantics`
+#### Ejemplos
 
-**Problema real:** Al subir el tamaño de fuente del sistema al 150 %, los botones del checkout se desbordan con franjas amarillas y negras (`RenderFlex overflowed`).
-
-**Modelo mental:** La auditoría final son 4 filtros objetivos antes de liberar: código estático limpio, tests en verde, frames fluidos en Profile y cero desbordamientos con texto ampliado.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  A["1. flutter analyze"] --> B["2. flutter test --coverage"]
-  B --> C["3. Profile 60 FPS"]
-  C --> D["4. Accesibilidad (texto 200%)"]
+```animacion
+fl19-adr-cicd
 ```
 
-1. **Ejecutar `flutter test --coverage` y revisar rutas críticas:** Asegura cobertura en dominio, carrito, parser JSON y widgets principales.
-2. **Probar escalado de texto con `MediaQuery.withClampedTextScaling` solo donde corresponda o layouts flexibles (`Expanded`/`Flexible`):** Nunca bloquees por completo el escalado de accesibilidad del usuario.
-3. **Revisar el *Frame Rendering Chart* en DevTools en modo Profile:** Cualquier barra roja (>16 ms) indica trabajo pesado en `build()` o falta de `const`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Modo Profile:** Compilación casi idéntica a Release pero con métricas de DevTools activas para medir FPS reales.
-- **`RenderFlex overflow`:** Error visual cuando un `Row` o `Column` no tiene espacio suficiente para sus hijos.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `dart format --output=none --set-exit-if-changed` | Garantiza estilo uniforme sin discusiones en revisiones de PR | Diffs ruidosos mezclando lógica real con cambios de indentación |
+| `flutter analyze --fatal-infos` | Falla el pipeline incluso ante avisos informativos menores | Advertencias ignoradas degradan la calidad del código |
+| ADR (`docs/adr/001-arquitectura.md`) | Documenta el porqué de Riverpod, GoRouter y estrategia offline-first | Nuevos integrantes cambian patrones sin entender las restricciones |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p test
-```
-
-**Paso 2 — Escribe `test/aurora_app_smoke_test.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-void main() {
-  testWidgets('renderiza Tienda Aurora sin overflow con texto al 150%', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: MediaQuery(
-          data: MediaQueryData(textScaler: TextScaler.linear(1.5)),
-          child: MaterialApp(
-            home: Scaffold(
-              body: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text('Tienda Aurora lista para produccion'),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-
-    expect(find.text('Tienda Aurora lista para produccion'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-}
-```
-
-Ejecuta en tu terminal dentro de la raíz de `aurora_app` (si conservas el `test/widget_test.dart` inicial generado por `flutter create` que referencia a `MyApp`, elimínalo o actualízalo a `AuroraApp`):
-
-```bash
-flutter test test/aurora_app_smoke_test.dart
-```
-
-Probar con `TextScaler.linear(1.5)` y verificar `tester.takeException() == isNull` detecta desbordamientos de accesibilidad directamente en CI.
-
-**Salida esperada:**
-```text
-00:01 +1: All tests passed!
-```
-
-> **Trampa común:** Medir FPS en modo Debug (`flutter run`) y pensar que Flutter es lento: el modo Debug corre con JIT sin optimizar y siempre muestra tiempos mucho más altos que Profile/Release.
-
-**Si algo falla:**
-- **`A RenderFlex overflowed by X pixels` con texto grande:** Envuelve el texto en `Flexible` o `Expanded`, usa `Wrap` en lugar de `Row` cuando los elementos puedan saltar de línea y evita alturas fijas en tarjetas con texto.
-
-#### Ejercicio verificable 2
-¿En qué modo de compilación debes medir siempre el rendimiento real (FPS y memoria) en Flutter DevTools?
-
-**Respuesta esperada:** En modo Profile (flutter run --profile) en un dispositivo físico
-
-</details>
-
-### Tema 3: Documentación de portafolio, arquitectura ADR y pipeline de CI/CD · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir un `README.md` reproducible con comandos de instalación, entornos y pruebas
-- automatizar `dart format`, `flutter analyze` y `flutter test` en GitHub Actions
-- documentar decisiones clave (Riverpod, go_router, SQLite offline-first) en un ADR corto
-
-**Problema real:** Un candidato entrega una buena app pero sin `README.md`, sin CI y con archivos `.env` faltantes: quien evalúa el proyecto no logra ni compilarlo.
-
-**Modelo mental:** Un proyecto profesional es reproducible por un desconocido en 3 comandos: `flutter pub get`, `flutter test` y `flutter run --dart-define-from-file=env/dev.example.json`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  PR["Pull Request"] --> CI["GitHub Actions: format + analyze + test"]
-  CI --> Tag["Tag v1.0.0 -> Build AAB/IPA + Símbolos"]
-```
-
-1. **Incluir un workflow mínimo de CI en `.github/workflows/flutter_ci.yml`:** Bloquea merges si falla el formato, el analizador o cualquier test.
-2. **Documentar arquitectura y capturas en `README.md`:** Explica brevemente el flujo offline-first y la conexión con `aurora-api`.
-3. **Registrar decisiones en `docs/adr/001-arquitectura-flutter.md`:** Resume por qué elegiste Riverpod, `go_router` y `freezed`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p .github/workflows
-```
-
-**Paso 2 — Escribe `.github/workflows/flutter_ci.yml`** dentro de `~/labs/flutter/aurora-app`:
+**Workflow mínimo de CI en `.github/workflows/flutter_ci.yml`:**
 
 ```yaml
 name: Aurora App CI
@@ -268,37 +158,144 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      # Instala dependencias antes de verificar formato, análisis y suite completa
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --fatal-infos
-      - run: flutter test --coverage
+      - run: flutter test --dart-define-from-file=env/dev.json
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-flutter analyze && flutter test
+cd ~/labs/flutter/aurora-app/aurora_app && dart format --output=none --set-exit-if-changed lib test
 ```
 
-Este workflow ejecuta exactamente las mismas verificaciones que corres en local: formato consistente, cero advertencias estáticas y pruebas con cobertura.
-
-**Salida esperada:**
-```text
-No issues found! All tests passed!
+```salida
+Formatted 0 files (checked all Dart sources in lib and test)
 ```
 
-**Trampa común:** Publicar un proyecto final sin `env/dev.example.json` ni instrucciones de arranque, impidiendo que otra persona lo ejecute.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El paso `dart format` falla en CI pero no en local:** Asegúrate de usar la misma versión del SDK de Flutter en local y en `flutter-action`.
+1. Ejecuta `dart format --output=none --set-exit-if-changed lib test` en `~/labs/flutter/aurora-app/aurora_app` y confirma que todas las fuentes cumplen el formato estándar.
+2. **Rompe y comprueba · 2 min:** añade dos espacios extra antes de un `return` en cualquier archivo `.dart` de prueba y comprueba cómo `--set-exit-if-changed` devuelve código de error distinto de cero antes de revertirlo.
 
-#### Ejercicio verificable 3
-¿Qué tres pasos mínimos debe ejecutar tu pipeline de CI en Flutter antes de aprobar un Pull Request?
+---
 
-**Respuesta esperada:** Verificación de formato (dart format), análisis estático (flutter analyze) y ejecución de pruebas (flutter test)
+### Tema 4: Extensión práctica hacia el capstone FaroLogística 360 · Experto · 55 min
+
+#### Explicación
+
+Todo lo que construiste en `aurora_app` —entornos con `String.fromEnvironment`, *Composition Root* inyectable, contratos por interfaz y pruebas rápidas sin red— es exactamente la base arquitectónica del proyecto integrador **`FaroLogística 360`** documentado en `docs/PROJECT_FAROLOGISTICA_360.md`.
+
+En `projects/farologistica-360/mobile/lib/main.dart`, **`FaroLogisticaApp`** replica este patrón inyectando **`AuthRepository`** (`AuthService` con OIDC/PKCE contra Keycloak), **`PedidosRepository`** (`PedidosApiService` con cabecera `Idempotency-Key`) y **`OfflineStore`** (cola persistente cifrada con AES-GCM) sin acoplar ninguno a la UI.
+
+#### Ejemplos
+
+```animacion
+fl19-puente-farologistica
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FaroLogisticaApp({auth, api, offlineStore})` | Mismo *Composition Root* inyectable que `AuroraBootstrapApp` | Imposible probar `SessionGate` sin levantar Keycloak y Docker |
+| `AppConfig` en `projects/farologistica-360/mobile` | Lee `KEYCLOAK_ISSUER` y `API_BASE_URL` vía `String.fromEnvironment` | URLs locales fijas rompen emuladores Android o dispositivos reales |
+| `OfflineStore` + `Idempotency-Key` | Protege evidencias y cambios de estado sin señal móvil mediante AES-GCM | Evidencias perdidas en campo o transiciones duplicadas al reintentar |
+
+<details>
+<summary>Red de seguridad: lib/app/aurora_bootstrap.dart y test/aurora_m19_proyecto_final_test.dart completos</summary>
+
+```dart
+// Archivo: lib/app/aurora_bootstrap.dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import '../core/app_config.dart';
+import '../models/producto.dart';
+import '../router/app_router.dart';
+import '../theme/aurora_theme.dart';
+
+// Composition Root: ensambla dependencias sin bloquear runApp() con llamadas de red
+class AuroraBootstrapApp extends StatefulWidget {
+  final AppConfig config;
+  final List<Producto> catalogoInicial;
+
+  const AuroraBootstrapApp({
+    super.key,
+    required this.config,
+    required this.catalogoInicial,
+  });
+
+  @override
+  State<AuroraBootstrapApp> createState() => _AuroraBootstrapAppState();
+}
+
+class _AuroraBootstrapAppState extends State<AuroraBootstrapApp> {
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    // Inicializa el enrutador una sola vez conservando el catálogo inicial offline
+    _router = crearAuroraRouter(
+      productos: widget.catalogoInicial,
+      estaAutenticado: () => true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      child: MaterialApp.router(
+        title: 'Tienda Aurora (${widget.config.entorno})',
+        theme: auroraTemaClaro(),
+        darkTheme: auroraTemaOscuro(),
+        routerConfig: _router,
+      ),
+    );
+  }
+}
+```
+
+```dart
+// Archivo: test/aurora_m19_proyecto_final_test.dart
+import 'package:aurora_app/app/aurora_bootstrap.dart';
+import 'package:aurora_app/core/app_config.dart';
+import 'package:aurora_app/models/producto.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('M19: AuroraBootstrapApp ensambla ProviderScope, GoRouter y Material 3 sin bloqueos', (tester) async {
+    // Monta el árbol completo con dependencias inyectadas sin peticiones HTTP bloqueantes
+    await tester.pumpWidget(
+      const AuroraBootstrapApp(
+        config: AppConfig(entorno: 'dev', apiBaseUrl: 'http://127.0.0.1:8080'),
+        catalogoInicial: [
+          Producto(sku: 'CAF-001', nombre: 'Café de Origen', precioCentavos: 1490),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Verifica catálogo inicial y navegación principal renderizados al instante
+    expect(find.text('CAF-001'), findsOneWidget);
+    expect(find.text('Catálogo'), findsOneWidget);
+    expect(find.text('Carrito'), findsOneWidget);
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Un `TextEditingController` o `AnimationController` no se libera en `dispose()`, acumulando listeners en memoria al navegar entre pantallas.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=env/dev.json
+```
 
+```salida
+00:01 +28: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Revisa `docs/PROJECT_FAROLOGISTICA_360.md` y compara `AuroraBootstrapApp` (`aurora_app`) con `FaroLogisticaApp` (`projects/farologistica-360/mobile/lib/main.dart`) identificando cómo ambas inyectan configuración y repositorios por interfaz.
+2. **Rompe y comprueba · 2 min:** en `test/aurora_m19_proyecto_final_test.dart`, pasa `catalogoInicial: const []` y ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart` para confirmar cómo `find.text('CAF-001')` detecta la ausencia del producto inicial sin falsos positivos.

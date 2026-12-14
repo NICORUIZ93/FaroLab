@@ -1,174 +1,126 @@
-# Módulo 17: Monetización responsable: anuncios (google_mobile_ads), espacio reservado sin saltos y consentimiento
+# Módulo 17: Monetización responsable: anuncios (`google_mobile_ads`), espacio reservado y consentimiento
 
-## Aprende construyendo
+> **Objetivo del módulo:** Integrar publicidad responsable en `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0**: flujo previo de consentimiento **UMP / ATT**, selección automática de **IDs de prueba en Debug**, reserva de altura fija (`50 dp`) para evitar saltos visuales, control de frecuencia en intersticiales y eliminación instantánea para miembros **Aurora Club**.
 
-### Tema 1: Consentimiento de privacidad (UMP / ATT) e inicialización segura del SDK · Avanzado · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Consentimiento de privacidad (UMP / ATT) e IDs de prueba seguros en Debug · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender el flujo obligatorio de consentimiento (UMP para Europa/UK y ATT en iOS) antes de cargar anuncios personalizados
-- usar exclusivamente **IDs de prueba oficiales** durante desarrollo y testing
-- inicializar `MobileAds.instance.initialize()` sin bloquear la primera pantalla
+#### Explicación
 
-**Problema real:** Un desarrollador prueba su app con el ID real de producción y hace clic varias veces para comprobar que funciona: AdMob detecta tráfico inválido y bloquea la cuenta.
+Antes de solicitar anuncios personalizados debes resolver el consentimiento legal del usuario: **UMP** (*User Messaging Platform*) en Europa/Reino Unido y el diálogo **ATT** (*App Tracking Transparency*) en iOS. Sin ese permiso explícito, la app no debe inicializar cargas publicitarias personalizadas.
 
-**Modelo mental:** La regla de oro en anuncios es doble: privacidad primero (pide consentimiento antes de inicializar anuncios personalizados) e IDs de prueba siempre en modo Debug (`kDebugMode`).
+Durante el desarrollo, cargar o pulsar tu ID real de AdMob genera **tráfico inválido** y puede suspender tu cuenta permanentemente. Centralizar **`ConfigAnuncios.bannerUnitId`** con `kDebugMode` garantiza que Debug use siempre el ID oficial de prueba de Google.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl17-ump-consentimiento
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Start["Arranque app"] --> UMP["ConsentInformation (UMP)"]
-  UMP -->|"Consentimiento resuelto"| Init["MobileAds.instance.initialize()"]
-  Init --> Ads["Cargar anuncios (IDs test en Debug)"]
+  Club{"¿Es miembro Aurora Club?"} -->|"Sí"| Hide["SizedBox.shrink() (0 peticiones)"]
+  Club -->|"No"| UMP["Consentimiento UMP / ATT"]
+  UMP -->|"Aceptado"| ID["ConfigAnuncios.bannerUnitId (Test en Debug)"]
+  ID --> Box["ContenedorBannerSeguro (50 dp fijos)"]
 ```
 
-1. **Separar IDs de prueba y producción con `kDebugMode`:** En Debug usa siempre los IDs oficiales de Google Test Ads.
-2. **Respetar a usuarios de pago:** Si `derechoMembresia.estaVigenteEn(ahora)` es `true`, ni siquiera solicites anuncios.
-3. **Declarar `GADApplicationIdentifier` en `Info.plist` y `AndroidManifest.xml`:** Sin él la app se cierra inmediatamente al arrancar.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `consentimientoUmpAceptado` | Exige resolución de privacidad antes de solicitar cualquier anuncio | Incumplimiento de GDPR/ATT y rechazo de publicación en tiendas |
+| `if (debug) return 'ca-app-pub-3940256099942544/6300978111'` | Fuerza el ID oficial de prueba de Google mientras `kDebugMode` es verdadero | Clics de prueba con ID real provocan baneo de la cuenta AdMob |
+| `String.fromEnvironment('ADMOB_BANNER_ID')` | Inyecta el ID real solo en builds de producción sin hardcodearlo en el código | Riesgo de filtrar o confundir unidades entre entornos |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-flutter pub add google_mobile_ads
-mkdir -p lib/features/anuncios
-```
-
-**Paso 2 — Escribe `lib/features/anuncios/config_anuncios.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Selección segura de unidad publicitaria en `lib/features/anuncios/config_anuncios.dart`:**
 
 ```dart
 import 'package:flutter/foundation.dart';
 
 class ConfigAnuncios {
-  const ConfigAnuncios({
-    required this.bannerAndroidProd,
-    required this.bannerIosProd,
-  });
-
-  static const String _testBannerAndroid = 'ca-app-pub-3940256099942544/6300978111';
-  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
-
-  final String bannerAndroidProd;
-  final String bannerIosProd;
-
-  String bannerUnitId({required TargetPlatform plataforma}) {
-    if (kDebugMode) {
-      return plataforma == TargetPlatform.iOS ? _testBannerIos : _testBannerAndroid;
+  // En debug usa siempre los IDs oficiales de prueba para evitar baneo de AdMob
+  static String bannerUnitId({bool debug = kDebugMode}) {
+    if (debug) {
+      return 'ca-app-pub-3940256099942544/6300978111';
     }
-    return plataforma == TargetPlatform.iOS ? bannerIosProd : bannerAndroidProd;
+    return const String.fromEnvironment(
+      'ADMOB_BANNER_ID',
+      defaultValue: 'ca-app-pub-3940256099942544/6300978111',
+    );
   }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze
 ```
 
-Al evaluar `kDebugMode` dentro de un helper centralizado, es imposible que un desarrollador lance anuncios reales por accidente mientras depura.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.7s)
 ```
 
-> **Trampa común:** Hacer clic en anuncios reales de tu propia app para probar el flujo: viola las políticas de AdMob y puede cerrar tu cuenta.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Crash inmediato al abrir la app tras agregar `google_mobile_ads`:** Verifica la etiqueta `<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" .../>` en `AndroidManifest.xml` y `GADApplicationIdentifier` en `Info.plist`.
+1. Crea `lib/features/anuncios/config_anuncios.dart` dentro de `~/labs/flutter/aurora-app/aurora_app` y verifica con `flutter analyze` que no hay advertencias.
+2. **Rompe y comprueba · 2 min:** pasa `debug: false` sin definir `ADMOB_BANNER_ID` y verifica que el `defaultValue` sigue protegiendo el entorno local con el ID de prueba oficial.
 
-#### Ejercicio verificable 1
-¿Por qué debemos usar siempre los IDs oficiales de prueba de Google mientras `kDebugMode` es verdadero?
+---
 
-**Respuesta esperada:** Para evitar generar tráfico o clics inválidos en producción que pueden provocar la suspensión de la cuenta publicitaria
+### Tema 2: Banners con espacio reservado (`50 dp`) sin saltos de layout · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Banners con espacio reservado sin saltos de layout y ciclo de vida limpio · Avanzado · 45 min
+Insertar un banner en pantalla únicamente cuando termina de descargar provoca un **salto de layout (CLS)** de `50 dp`: justo cuando el usuario iba a pulsar un producto o el botón de pago, la interfaz se desplaza y ocurre un clic accidental sobre el anuncio.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+**`ContenedorBannerSeguro`** reserva exactamente `SizedBox(height: 50)` desde el primer frame cuando hay consentimiento y el usuario no es suscriptor, eliminando por completo los brincos visuales y liberando los `PlatformView` nativos en `dispose()`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- reservar la altura fija del contenedor del banner para evitar saltos repentinos (*layout shift*) que causan clics accidentales
-- liberar siempre el `BannerAd` en `dispose()` para evitar fugas de vistas nativas
-- ocultar el espacio completamente si el usuario tiene membresía Aurora Club activa
+#### Ejemplos
 
-**Problema real:** Una pantalla inserta el banner dinámicamente cuando termina de cargar: toda la lista salta 50 px y los usuarios se quejan en las reseñas.
-
-**Modelo mental:** Un contenedor de banner bien diseñado reserva su hueco fijo (`SizedBox(height: 50)`) cuando corresponde mostrar anuncios, y desaparece limpiamente (`SizedBox.shrink()`) para usuarios premium o en caso de fallo permanente.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Sub{"¿Usuario Aurora Club?"} -->|"Sí"| Hide["SizedBox.shrink() (0 peticiones)"]
-  Sub -->|"No"| Box["SizedBox(height: 50) reservado"]
-  Box --> Ad["AdWidget cargado sin salto"]
+```animacion
+fl17-banner-altura-fija
 ```
 
-1. **Cargar el `BannerAd` en `initState` o tras conocer el ancho en `didChangeDependencies`:** Usa banners adaptativos para ajustarse al ancho real del dispositivo.
-2. **Mantener el `SizedBox` de altura fija mientras carga:** Evita que el resto de la pantalla brinque cuando llega el anuncio.
-3. **Ejecutar `_banner?.dispose()` en `dispose()`:** Los anuncios usan `PlatformView` nativos que consumen mucha RAM si no se liberan.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Layout shift:** Desplazamiento inesperado de controles en pantalla cuando aparece contenido tardío.
-- **`BannerAd.dispose()`:** Método obligatorio para liberar la vista nativa asociada al anuncio cuando se destruye el widget.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `SizedBox(height: 50, width: double.infinity)` | Reserva el espacio exacto del banner desde el frame 1 | El listado salta al llegar el anuncio causando clics accidentales |
+| `surfaceContainerLow` de `Theme` | Integra el marcador reservado con el tema claro/oscuro de Material 3 | Un hueco blanco brusco desentona en modo oscuro |
+| `dispose()` del `BannerAd` nativo | Libera la vista nativa (`PlatformView`) al salir de la pantalla | Fuga progresiva de memoria en sesiones largas |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/features/anuncios
-```
-
-**Paso 2 — Escribe `lib/features/anuncios/espacio_banner_widget.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Contenedor con altura reservada en `lib/features/anuncios/config_anuncios.dart`:**
 
 ```dart
-import 'package:flutter/material.dart';
+class ContenedorBannerSeguro extends StatelessWidget {
+  final bool esAuroraClub;
+  final bool consentimientoUmpAceptado;
 
-class EspacioBannerWidget extends StatelessWidget {
-  const EspacioBannerWidget({
+  const ContenedorBannerSeguro({
     super.key,
-    required this.esUsuarioPremium,
-    required this.anuncioWidget,
-    this.alturaReservada = 50,
+    required this.esAuroraClub,
+    required this.consentimientoUmpAceptado,
   });
-
-  final bool esUsuarioPremium;
-  final Widget? anuncioWidget;
-  final double alturaReservada;
 
   @override
   Widget build(BuildContext context) {
-    if (esUsuarioPremium) {
+    // Ocultar publicidad de inmediato si el usuario tiene membresía Aurora Club
+    if (esAuroraClub || !consentimientoUmpAceptado) {
       return const SizedBox.shrink();
     }
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        height: alturaReservada,
-        width: double.infinity,
+    // Altura fija 50 dp reserva espacio desde el frame 1 evitando saltos de layout (CLS)
+    return SizedBox(
+      height: 50,
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+        ),
         child: Center(
-          child: anuncioWidget ?? const SizedBox.shrink(),
+          child: Text('Banner Ads (${ConfigAnuncios.bannerUnitId()})'),
         ),
       ),
     );
@@ -176,128 +128,230 @@ class EspacioBannerWidget extends StatelessWidget {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios_test.dart --reporter expanded
 ```
 
-Envolver el espacio inferior en `SafeArea(top: false)` impide que el banner se solape con la barra de gestos de iOS o Android.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+00:00 +0: M17: Banner reserva 50dp con consentimiento y se oculta para Aurora Club
+00:00 +1: All tests passed!
 ```
 
-> **Trampa común:** Poner anuncios intersticiales (pantalla completa) justo antes de pagar o en mitad de una tarea crítica: hunde la conversión y las valoraciones de la app.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El banner se recorta en pantallas pequeñas:** Usa `AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width)` en vez de un ancho fijo.
+1. Ejecuta `flutter test test/aurora_m17_anuncios_test.dart --reporter expanded` y confirma que `tester.getSize(find.byType(ContenedorBannerSeguro)).height` mide exactamente `50` cuando `esAuroraClub` es `false`.
+2. **Rompe y comprueba · 2 min:** cambia `height: 50` por `height: 60` en `ContenedorBannerSeguro` y observa cómo `aurora_m17_anuncios_test.dart` detecta de inmediato la desviación de tamaño.
 
-#### Ejercicio verificable 2
-¿Por qué es importante reservar una altura fija para el banner y liberar el `BannerAd` en `dispose()`?
+---
 
-**Respuesta esperada:** Para evitar saltos de layout que provocan clics accidentales y para liberar la memoria de la vista nativa cuando el widget se destruye
+### Tema 3: Frecuencia controlada de intersticiales y anuncios recompensados · Experto · 40 min
 
-</details>
+#### Explicación
 
-### Tema 3: Frecuencia controlada de intersticiales y anuncios recompensados · Avanzado · 40 min
+Mostrar un anuncio intersticial a pantalla completa cada vez que el usuario cambia de pantalla dispara las desinstalaciones en la primera semana. Tampoco debes mostrar un indicador de carga bloqueante esperando a que descargue un anuncio: si no está precargado, deja continuar al usuario.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Separar esa regla en **`ConfigAnuncios.puedeMostrarIntersticial`** permite exigir tres condiciones objetivas: consentimiento aceptado, anuncio precargado y un **enfriamiento mínimo** (`Duration(minutes: 3)`).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- implementar un controlador de frecuencia (*frequency capping*) que impide mostrar anuncios invasivos seguidos
-- entender cuándo un anuncio recompensado (*rewarded ad*) aporta valor real al usuario
-- separar la política de frecuencia en una clase pura y testeable
+#### Ejemplos
 
-**Problema real:** Cada vez que el usuario entra y sale de un producto aparece un anuncio a pantalla completa, provocando un 40 % de desinstalaciones en la primera semana.
-
-**Modelo mental:** Un controlador de frecuencia es un semáforo con reloj: garantiza que pasen al menos N minutos y M interacciones naturales antes de permitir otro anuncio.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Event["Evento pausa natural"] --> Cap{"¿Pasaron >= 5 min y no es Premium?"}
-  Cap -->|"Sí"| Show["Mostrar anuncio y guardar timestamp"]
-  Cap -->|"No"| Skip["Continuar sin interrumpir"]
+```animacion
+fl17-intersticial-frecuencia
 ```
 
-1. **Definir un intervalo mínimo (ej. 5 minutos) y nunca mostrarlo al primer abrir:** Respeta la primera sesión del usuario.
-2. **Precargar el anuncio antes de mostrarlo:** Si aún no está listo cuando llega la pausa, sigue sin bloquear la navegación.
-3. **Probar la regla de cooldown con pruebas unitarias:** Inyecta `DateTime` para verificar límites exactos.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Frequency capping:** Límite máximo de anuncios mostrados a un usuario dentro de una ventana de tiempo.
-- **Rewarded ad:** Anuncio opcional que el usuario elige ver voluntariamente a cambio de una recompensa clara.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `consentimientoUmpAceptado && anuncioPrecargado` | Impide abrir pantallas bloqueadas esperando descarga de anuncio | Spinners muertos congelan la navegación en redes lentas |
+| `ahora.difference(ultimoMostrado) >= enfriamiento` | Garantiza al menos 3 minutos entre interrupciones completas | Saturación del usuario y malas reseñas en tiendas |
+| Parámetros `DateTime` inyectados | Permite probar límites exactos de tiempo sin usar `Future.delayed` | Pruebas unitarias lentas o dependientes del reloj del sistema |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/features/anuncios
-```
-
-**Paso 2 — Escribe `lib/features/anuncios/politica_frecuencia_anuncios.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Regla pura de frecuencia en `ConfigAnuncios`:**
 
 ```dart
-class PoliticaFrecuenciaAnuncios {
-  PoliticaFrecuenciaAnuncios({
-    this.intervaloMinimo = const Duration(minutes: 5),
-  });
-
-  final Duration intervaloMinimo;
-  DateTime? _ultimoMostradoUtc;
-
-  bool puedeMostrar({
-    required bool esUsuarioPremium,
-    required DateTime ahoraUtc,
+  static bool puedeMostrarIntersticial({
+    required bool consentimientoUmpAceptado,
+    required bool anuncioPrecargado,
+    required DateTime? ultimoMostrado,
+    required DateTime ahora,
+    Duration enfriamiento = const Duration(minutes: 3),
   }) {
-    if (esUsuarioPremium) return false;
-    final ultimo = _ultimoMostradoUtc;
-    if (ultimo == null) return true;
-    return ahoraUtc.difference(ultimo) >= intervaloMinimo;
+    // Si falta consentimiento o precarga previa, continúa la app sin esperar
+    if (!consentimientoUmpAceptado || !anuncioPrecargado) return false;
+    if (ultimoMostrado == null) return true;
+    // Impone enfriamiento mínimo antes de permitir otro anuncio a pantalla completa
+    return ahora.difference(ultimoMostrado) >= enfriamiento;
+  }
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios_test.dart --plain-name "Banner reserva 50dp"
+```
+
+```salida
+00:00 +0: M17: Banner reserva 50dp con consentimiento y se oculta para Aurora Club
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Confirma en el test que, si solo pasó 1 minuto desde `ultimoMostrado`, `puedeMostrarIntersticial` devuelve `false`.
+2. **Rompe y comprueba · 2 min:** pasa `ultimoMostrado: ahora.subtract(const Duration(minutes: 4))` o elimina la resta de `enfriamiento` y verifica el cambio exacto de comportamiento en el límite de 3 minutos.
+
+---
+
+### Tema 4: Exclusión total para miembros Aurora Club y prueba de widget · Experto · 40 min
+
+#### Explicación
+
+Quien paga **Aurora Club** espera desaparecer la publicidad al instante, sin reiniciar la app y sin conservar franjas grises de `50 dp`. Por eso el estado `auroraClubActivo` proveniente de `ServicioCompras` (M16) gobierna directamente el árbol de anuncios.
+
+Cuando `esAuroraClub` es `true` o aún no hay consentimiento UMP, `ContenedorBannerSeguro` retorna **`const SizedBox.shrink()`**: altura `0 dp` y cero peticiones al SDK de anuncios.
+
+#### Ejemplos
+
+```animacion
+fl17-sin-anuncios-club
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `if (esAuroraClub \|\| !consentimientoUmpAceptado)` | Cortocircuita cualquier reserva de espacio o petición publicitaria | Miembros de pago siguen viendo anuncios o huecos vacíos |
+| `const SizedBox.shrink()` | Widget de tamaño `0x0` en tiempo constante sin costo de layout | Permanecería un espacio muerto de `50 dp` en el pie de pantalla |
+| Doble `pumpWidget` en `WidgetTester` | Verifica ambos estados (`50 dp` vs `0 dp`) en milisegundos | Regresiones visuales al conectar membresías con banners |
+
+<details>
+<summary>Red de seguridad: lib/features/anuncios/config_anuncios.dart y test/aurora_m17_anuncios_test.dart completos</summary>
+
+```dart
+// Archivo: lib/features/anuncios/config_anuncios.dart
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ConfigAnuncios {
+  // En debug usa siempre los IDs oficiales de prueba para evitar baneo de AdMob
+  static String bannerUnitId({bool debug = kDebugMode}) {
+    if (debug) {
+      return 'ca-app-pub-3940256099942544/6300978111';
+    }
+    return const String.fromEnvironment(
+      'ADMOB_BANNER_ID',
+      defaultValue: 'ca-app-pub-3940256099942544/6300978111',
+    );
   }
 
-  void registrarMostrado(DateTime ahoraUtc) {
-    _ultimoMostradoUtc = ahoraUtc;
+  static bool puedeMostrarIntersticial({
+    required bool consentimientoUmpAceptado,
+    required bool anuncioPrecargado,
+    required DateTime? ultimoMostrado,
+    required DateTime ahora,
+    Duration enfriamiento = const Duration(minutes: 3),
+  }) {
+    if (!consentimientoUmpAceptado || !anuncioPrecargado) return false;
+    if (ultimoMostrado == null) return true;
+    return ahora.difference(ultimoMostrado) >= enfriamiento;
+  }
+}
+
+class ContenedorBannerSeguro extends StatelessWidget {
+  final bool esAuroraClub;
+  final bool consentimientoUmpAceptado;
+
+  const ContenedorBannerSeguro({
+    super.key,
+    required this.esAuroraClub,
+    required this.consentimientoUmpAceptado,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    // Ocultar publicidad de inmediato si el usuario tiene membresía Aurora Club
+    if (esAuroraClub || !consentimientoUmpAceptado) {
+      return const SizedBox.shrink();
+    }
+    // Altura fija 50 dp reserva espacio desde el frame 1 evitando saltos de layout (CLS)
+    return SizedBox(
+      height: 50,
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+        ),
+        child: Center(
+          child: Text('Banner Ads (${ConfigAnuncios.bannerUnitId()})'),
+        ),
+      ),
+    );
   }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```dart
+// Archivo: test/aurora_m17_anuncios_test.dart
+import 'package:aurora_app/features/anuncios/config_anuncios.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-```bash
-flutter analyze
+void main() {
+  testWidgets('M17: Banner reserva 50dp con consentimiento y se oculta para Aurora Club', (tester) async {
+    // Verifica uso obligatorio del ID de prueba oficial en modo debug
+    expect(ConfigAnuncios.bannerUnitId(debug: true), 'ca-app-pub-3940256099942544/6300978111');
+
+    // Comprueba que el enfriamiento de 3 minutos bloquea intersticial tras solo 1 minuto
+    final ahora = DateTime(2026, 12, 14, 10, 0);
+    expect(
+      ConfigAnuncios.puedeMostrarIntersticial(
+        consentimientoUmpAceptado: true,
+        anuncioPrecargado: true,
+        ultimoMostrado: ahora.subtract(const Duration(minutes: 1)),
+        ahora: ahora,
+      ),
+      isFalse,
+    );
+
+    // Usuario gratuito con consentimiento: reserva 50 dp fijos sin CLS
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: ContenedorBannerSeguro(
+            esAuroraClub: false,
+            consentimientoUmpAceptado: true,
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(ContenedorBannerSeguro)).height, 50);
+
+    // Usuario Aurora Club: el contenedor colapsa a 0 dp inmediatamente
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: ContenedorBannerSeguro(
+            esAuroraClub: true,
+            consentimientoUmpAceptado: true,
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(ContenedorBannerSeguro)).height, 0);
+  });
+}
 ```
-
-La clase no depende del SDK publicitario, de modo que puedes probar cada ventana de tiempo en menos de 1 milisegundo.
-
-**Salida esperada:**
-```text
-No issues found!
-```
-
-**Trampa común:** Mostrar un spinner bloqueando la pantalla mientras descargas un anuncio intersticial: si no estaba precargado, déjalo pasar sin hacer esperar al usuario.
-
-**Si algo falla:**
-- **El anuncio tarda en cargar en conexiones lentas:** Precárgalo en segundo plano tras cerrar el anuncio anterior y verifica `anuncio != null` antes de mostrarlo.
-
-#### Ejercicio verificable 3
-¿Qué debe hacer la app si llega un punto donde pensaba mostrar un anuncio intersticial pero aún no se terminó de precargar?
-
-**Respuesta esperada:** Continuar la navegación normalmente sin bloquear al usuario con una pantalla de carga
 
 </details>
 
-#### Detecta el error
-Se modifica una lista dentro de un widget sin envolver el cambio en `setState()` (o estado reactivo), dejando la interfaz congelada.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M17: Banner reserva 50dp con consentimiento y se oculta para Aurora Club
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m17_anuncios_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.

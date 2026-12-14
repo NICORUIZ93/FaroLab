@@ -1,188 +1,137 @@
-# Módulo 12: Mapas interactivos (flutter_map), permisos GPS y tiempo real con WebSockets
+# Módulo 12: Mapas interactivos (`flutter_map`), permisos GPS y tiempo real con WebSockets
 
-## Aprende construyendo
+> **Objetivo del módulo:** Integrar mapas en vivo en `aurora_app` sobre **Flutter 3.50.1** y **Dart 3.14.0**: modelar estados de permiso GPS con **`sealed class`**, renderizar teselas OpenStreetMap con **`flutter_map`** y **`MarkerLayer`**, consumir tramas JSON por **`WebSocket`** con cierre garantizado y reconectar usando **`BackoffExponencial`** acotado a `30 s`.
 
-### Tema 1: Permisos de ubicación responsables y modelo de coordenadas · Avanzado · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Permisos de ubicación responsables y modelo sellado de GPS · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- manejar todos los estados de permiso GPS (`denied`, `deniedForever`, servicio apagado) sin bloquear al usuario
-- explicar el propósito del permiso antes de lanzar el diálogo del sistema operativo
-- modelar coordenadas geográficas y distancia entre tienda y cliente en Dart puro
+#### Explicación
 
-**Problema real:** Un usuario rechaza el permiso GPS una vez y la pantalla se queda en un spinner eterno porque el código solo contemplaba el camino feliz.
+Reducir el acceso al GPS a un simple `bool` rompe la experiencia en móviles reales: si el usuario pulsa "No volver a preguntar", una pantalla que solo espera un `true` queda atrapada en un spinner infinito.
 
-**Modelo mental:** Pedir permisos es una máquina de 4 estados: concedido, denegado temporalmente (puedes explicar y reintentar), denegado permanentemente (ofrece abrir Ajustes) y GPS apagado (pide encenderlo).
+Modelando **`EstadoPermisoGps`** como **`sealed class`** de Dart 3, el compilador exige tratar en un `switch` exhaustivo las tres ramas: concedido, denegado temporalmente (explicar y reintentar) y denegado permanentemente (abrir Ajustes o permitir entrada manual de dirección).
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl12-permisos-gps
+```
 
 ```mermaid
-flowchart TD
-  Check["Comprobar permiso"] -->|"concedido"| GPS["Leer coordenadas"]
-  Check -->|"denegado"| Ask["Explicar y pedir permiso"]
-  Check -->|"denegado siempre"| Set["Botón Abrir Ajustes"]
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Perm["EstadoPermisoGps (sealed)"] -->|"PermisoConcedido"| Map["FlutterMap + MarkerLayer"]
+  Perm -->|"PermisoDenegadoTemporal"| Re["Explicar y reintentar"]
+  Perm -->|"PermisoDenegadoPermanente"| Adj["Abrir Ajustes / Dirección manual"]
+  Map <-->|"SeguimientoWsClient + Backoff"| WS["WebSocket (lat, lng)"]
 ```
 
-1. **Declarar textos de permiso en `Info.plist` y `AndroidManifest.xml`:** iOS exige `NSLocationWhenInUseUsageDescription`; Android exige `ACCESS_FINE_LOCATION` o `ACCESS_COARSE_LOCATION`.
-2. **Separar el estado del permiso como `enum` explícito:** La UI muestra el mensaje exacto para cada caso en lugar de una pantalla vacía.
-3. **Ofrecer alternativa manual (buscar por código postal):** Un cliente sin GPS debe poder comprar igualmente.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`deniedForever`:** Estado en el que el sistema operativo ya no mostrará el diálogo emergente y el usuario debe habilitar el permiso en Ajustes.
-- **Precisión aproximada vs fina:** Android 12+ e iOS 14+ permiten conceder ubicación aproximada; diseña tu UI para tolerar ambos casos.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `sealed class EstadoPermisoGps` | Cierra la jerarquía de estados GPS para `switch` exhaustivo en UI | Omitir `PermisoDenegadoPermanente` deja botones muertos o spinners eternos |
+| `class Coordenada` (`latitud`, `longitud`) | Desacopla coordenadas puras de Dart respecto a paquetes de mapas | Acoplas el dominio directamente a tipos internos de `flutter_map` |
+| `NSLocationWhenInUseUsageDescription` | Texto obligatorio en iOS y permiso fino/aproximado en Android | iOS cierra la app al instante al solicitar la ubicación |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-flutter pub add flutter_map latlong2 web_socket_channel
-mkdir -p lib/mapa
-```
-
-**Paso 2 — Escribe `lib/mapa/estado_ubicacion.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Modelo de permisos y coordenadas en `lib/mapa/estado_ubicacion.dart`:**
 
 ```dart
-import 'dart:math' as math;
-
-enum EstadoPermisoUbicacion {
-  concedido,
-  denegadoTemporal,
-  denegadoPermanente,
-  servicioDesactivado,
+// Modelo cerrado de permiso GPS para manejar cada caso explícitamente en UI
+sealed class EstadoPermisoGps {
+  const EstadoPermisoGps();
 }
 
-class PuntoGeo {
-  const PuntoGeo(this.latitud, this.longitud);
+final class PermisoConcedido extends EstadoPermisoGps {
+  const PermisoConcedido();
+}
+
+final class PermisoDenegadoTemporal extends EstadoPermisoGps {
+  const PermisoDenegadoTemporal();
+}
+
+final class PermisoDenegadoPermanente extends EstadoPermisoGps {
+  const PermisoDenegadoPermanente();
+}
+
+class Coordenada {
   final double latitud;
   final double longitud;
 
-  double distanciaKmHasta(PuntoGeo destino) {
-    const radioTierraKm = 6371.0;
-    final dLat = _aRadianes(destino.latitud - latitud);
-    final dLon = _aRadianes(destino.longitud - longitud);
-    final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
-        math.cos(_aRadianes(latitud)) *
-            math.cos(_aRadianes(destino.latitud)) *
-            math.sin(dLon / 2) *
-            math.sin(dLon / 2);
-    return radioTierraKm * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
-  }
-
-  double _aRadianes(double grados) => grados * math.pi / 180.0;
+  const Coordenada({required this.latitud, required this.longitud});
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+# Verifica la sintaxis y el análisis estático del modelo de ubicación
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze lib/mapa/estado_ubicacion.dart
 ```
 
-La fórmula de Haversine encapsulada en `PuntoGeo.distanciaKmHasta` calcula la distancia real en kilómetros sin depender de servicios de pago.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+Analyzing estado_ubicacion.dart...
+No issues found! (ran in 1.8s)
 ```
 
-> **Trampa común:** Pedir `ACCESS_BACKGROUND_LOCATION` cuando solo necesitas la ubicación con la app abierta: Google Play y App Store rechazan la app salvo justificación estricta.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **iOS cierra la app al pedir ubicación:** Falta la clave `NSLocationWhenInUseUsageDescription` en `ios/Runner/Info.plist`.
+1. Crea `lib/mapa/estado_ubicacion.dart` dentro de `~/labs/flutter/aurora-app/aurora_app` con `EstadoPermisoGps` y `Coordenada`.
+2. **Rompe y comprueba · 2 min:** escribe una función con `switch (estado)` omitiendo `PermisoDenegadoPermanente` y observa cómo `flutter analyze` reporta de inmediato un error de patrón no exhaustivo.
 
-#### Ejercicio verificable 1
-¿Qué debe ofrecer la UI cuando el usuario marca un permiso como denegado permanentemente (`deniedForever`)?
+---
 
-**Respuesta esperada:** Un mensaje claro con un botón para abrir los Ajustes de la app y una alternativa manual para no bloquear al usuario
+### Tema 2: Mapas interactivos, `TileLayer` y marcadores con `flutter_map` · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Renderizar mapas interactivos y marcadores con flutter_map · Avanzado · 45 min
+Un mapa en **`flutter_map`** funciona como una pila de capas (`children`): la base **`TileLayer`** descarga cuadrículas (*teselas*) de OpenStreetMap, encima **`PolylineLayer`** traza rutas y arriba **`MarkerLayer`** dibuja widgets Flutter normales sobre coordenadas `LatLng`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Configurar **`userAgentPackageName`** en `TileLayer` es obligatorio para identificar `aurora_app` ante los servidores de teselas; sin él, las peticiones anónimas reciben rechazo HTTP 403 y el mapa aparece gris.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- renderizar teselas OpenStreetMap con `flutter_map` y configurar `userAgentPackageName`
-- colocar marcadores de tienda y repartidor sobre `MarkerLayer`
-- mover la cámara suavemente con `MapController`
+#### Ejemplos
 
-**Problema real:** Cargar Google Maps SDK requiere configurar facturación y claves distintas en Android e iOS desde el primer minuto, frenando el desarrollo local.
-
-**Modelo mental:** Un mapa en `flutter_map` es una pila de capas (`children`): primero las imágenes del mapa (`TileLayer`), encima las rutas (`PolylineLayer`) y arriba los marcadores (`MarkerLayer`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  FM["FlutterMap (MapController)"] --> TL["TileLayer (teselas mapa)"]
-  FM --> PL["PolylineLayer (ruta envío)"]
-  FM --> ML["MarkerLayer (tienda y repartidor)"]
+```animacion
+fl12-flutter-map
 ```
 
-1. **Configurar `userAgentPackageName` en `TileLayer`:** Es obligatorio para respetar la política de uso de los servidores de OpenStreetMap.
-2. **Usar `MapController` para centrar cámara:** Permite saltar a la posición del repartidor cuando llegan nuevas coordenadas.
-3. **Añadir atribución visible de OpenStreetMap:** Usa `RichAttributionWidget` en producción.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`MarkerLayer`:** Capa de `flutter_map` que posiciona widgets Flutter normales sobre coordenadas `LatLng`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `TileLayer(userAgentPackageName: ...)` | Identifica la app ante OpenStreetMap según su política de uso | El servidor bloquea las teselas y ves una cuadrícula vacía |
+| `MapOptions(initialCenter, initialZoom)` | Define el punto inicial y el nivel de acercamiento al abrir | El mapa abre centrado en `(0, 0)` sobre el océano Atlántico |
+| `MarkerLayer` + `Coordenada` | Convierte `Coordenada` del dominio en un `Marker` visual en mapa | No puedes mostrar al repartidor ni la tienda sobre el mapa |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/mapa
-```
-
-**Paso 2 — Escribe `lib/mapa/mapa_entrega_page.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Vista de seguimiento en `lib/mapa/mapa_entrega_page.dart`:**
 
 ```dart
+import 'package:aurora_app/mapa/estado_ubicacion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 class MapaEntregaPage extends StatelessWidget {
-  const MapaEntregaPage({
-    super.key,
-    required this.posicionRepartidor,
-  });
+  const MapaEntregaPage({super.key, required this.posicion});
 
-  final LatLng posicionRepartidor;
+  final Coordenada posicion;
 
   @override
   Widget build(BuildContext context) {
+    final punto = LatLng(posicion.latitud, posicion.longitud);
     return Scaffold(
       appBar: AppBar(title: const Text('Seguimiento en vivo')),
       body: FlutterMap(
-        options: MapOptions(
-          initialCenter: posicionRepartidor,
-          initialZoom: 15,
-        ),
+        options: MapOptions(initialCenter: punto, initialZoom: 15),
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            // Obligatorio para cumplir la política de OpenStreetMap
             userAgentPackageName: 'com.aurora.app',
           ),
           MarkerLayer(
             markers: [
               Marker(
-                point: posicionRepartidor,
+                point: punto,
                 width: 44,
                 height: 44,
                 child: const Icon(Icons.delivery_dining, size: 36, color: Colors.teal),
@@ -196,162 +145,262 @@ class MapaEntregaPage extends StatelessWidget {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter pub add flutter_map latlong2 && flutter analyze
 ```
 
-Cada `Marker` acepta cualquier widget Flutter (iconos, avatares o etiquetas animadas), lo que facilita personalizar la experiencia de seguimiento.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 2.4s)
 ```
 
-> **Trampa común:** Usar los servidores públicos de OpenStreetMap para tráfico alto en producción sin proveedor dedicado (MapTiler, Stadia, Mapbox o servidor propio): bloquearán tu `userAgentPackageName`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El mapa aparece gris sin imágenes:** Verifica permisos de internet en `AndroidManifest.xml` (`android.permission.INTERNET`) y que `userAgentPackageName` esté definido.
+1. Instala `flutter_map` y `latlong2`, crea `lib/mapa/mapa_entrega_page.dart` y verifica `flutter analyze` sin advertencias.
+2. **Rompe y comprueba · 2 min:** elimina `userAgentPackageName` de `TileLayer` y comprueba en la vista o logs cómo OpenStreetMap rechaza las descargas de teselas en dispositivos reales.
 
-#### Ejercicio verificable 2
-¿Por qué es obligatorio configurar `userAgentPackageName` en `TileLayer` al usar teselas de OpenStreetMap?
+---
 
-**Respuesta esperada:** Para identificar la aplicación ante el servidor de teselas y evitar que rechace las peticiones por política de uso
+### Tema 3: Tiempo real con `WebSocket` y cierre limpio de recursos · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Seguimiento en tiempo real por WebSocket con reconexión exponencial · Avanzado · 50 min
+Consultar la posición del repartidor cada segundo con peticiones HTTP repetidas desperdicia batería y satura el servidor. Un **`WebSocket`** mantiene un canal TCP persistente donde el backend empuja cada nueva coordenada apenas cambia.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+En **`SeguimientoWsClient`**, envolver la lectura `await for (final trama in socket)` en un bloque **`try / finally`** garantiza que `await socket.close()` siempre libere el descriptor de red aunque ocurra un corte o un JSON malformado.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- consumir eventos JSON en vivo con `web_socket_channel`
-- reintentar la conexión automáticamente con espera exponencial (*backoff*) si el túnel móvil se cae
-- cerrar el canal y el `StreamController` al salir de la pantalla
+#### Ejemplos
 
-**Problema real:** Cuando el usuario entra al ascensor 10 segundos y vuelve a tener señal, el punto del repartidor nunca vuelve a moverse hasta reiniciar la app.
-
-**Modelo mental:** El cliente WebSocket con backoff es un telefonista paciente: si se corta la llamada, espera 1 s, luego 2 s, luego 4 s (hasta un tope de 30 s) y vuelve a marcar automáticamente hasta reconectar.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  WS["WebSocket conectado"] -->|"onDone / onError"| Wait["Backoff: 1s -> 2s -> 4s (máx 30s)"]
-  Wait -->|"Reconectar"| WS
+```animacion
+fl12-websocket-reconexion
 ```
 
-1. **Emitir eventos tipados en un `StreamController.broadcast()`:** La UI no necesita enterarse de cada reconexión interna.
-2. **Duplicar el tiempo de espera tras cada fallo con techo:** `Duration(seconds: min(30, 1 << intento))` evita saturar el servidor si cae globalmente.
-3. **Implementar `cerrar()` con bandera `_cerrado`:** Evita que un `Future.delayed` intente reconectar después de que el usuario ya cerró la pantalla.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **WebSocket (`wss://`):** Conexión TCP persistente y bidireccional para enviar y recibir mensajes con latencia mínima.
-- **Backoff exponencial:** Estrategia que multiplica el intervalo entre reintentos para no provocar tormentas de reconexión.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Stream<Coordenada>` con `async*` | Emite coordenadas tipadas reactivamente conforme llegan del servidor | La UI recibe `dynamic` crudo o requiere callbacks manuales |
+| `backoff.reiniciar()` en cada trama | Restablece la espera de reconexión a `1 s` cuando el enlace responde | Tras una caída vieja, el siguiente corte esperaría `30 s` innecesariamente |
+| `finally { await socket.close(); }` | Cierra el WebSocket al salir del flujo o producirse una excepción | Se acumulan sockets abiertos en memoria en cada cambio de pantalla |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/mapa
-```
-
-**Paso 2 — Escribe `lib/mapa/cliente_tracking_ws.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Cliente de streaming `lib/mapa/seguimiento_ws_client.dart`:**
 
 ```dart
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
-import 'package:web_socket_channel/web_socket_channel.dart';
+import 'dart:io';
+import 'estado_ubicacion.dart';
 
-class PosicionEnvio {
-  const PosicionEnvio({required this.pedidoId, required this.lat, required this.lon});
-  final String pedidoId;
-  final double lat;
-  final double lon;
-
-  factory PosicionEnvio.fromJson(Map<String, dynamic> json) => PosicionEnvio(
-        pedidoId: json['pedidoId'] as String,
-        lat: (json['lat'] as num).toDouble(),
-        lon: (json['lon'] as num).toDouble(),
-      );
-}
-
-class ClienteTrackingWs {
-  ClienteTrackingWs(this.url);
+class SeguimientoWsClient {
   final Uri url;
+  final BackoffExponencial backoff;
 
-  final _controlador = StreamController<PosicionEnvio>.broadcast();
-  WebSocketChannel? _canal;
-  var _cerrado = false;
-  var _intento = 0;
+  SeguimientoWsClient({required this.url, BackoffExponencial? backoff})
+      : backoff = backoff ?? BackoffExponencial();
 
-  Stream<PosicionEnvio> get posiciones => _controlador.stream;
-
-  void conectar() {
-    if (_cerrado) return;
-    _canal = WebSocketChannel.connect(url);
-    _canal!.stream.listen(
-      (dato) {
-        _intento = 0;
-        final mapa = jsonDecode(dato as String) as Map<String, dynamic>;
-        _controlador.add(PosicionEnvio.fromJson(mapa));
-      },
-      onError: (_) => _programarReconexion(),
-      onDone: _programarReconexion,
-    );
-  }
-
-  Future<void> _programarReconexion() async {
-    if (_cerrado) return;
-    final segundos = math.min(30, 1 << _intento);
-    _intento++;
-    await Future<void>.delayed(Duration(seconds: segundos));
-    conectar();
-  }
-
-  Future<void> cerrar() async {
-    _cerrado = true;
-    await _canal?.sink.close();
-    await _controlador.close();
+  Stream<Coordenada> conectarEscucharUnaRonda() async* {
+    final socket = await WebSocket.connect(url.toString());
+    try {
+      await for (final trama in socket) {
+        final json = jsonDecode(trama as String) as Map<String, dynamic>;
+        // Cada mensaje válido demuestra enlace sano y reinicia el backoff a 0
+        backoff.reiniciar();
+        yield Coordenada(
+          latitud: (json['lat'] as num).toDouble(),
+          longitud: (json['lng'] as num).toDouble(),
+        );
+      }
+    } finally {
+      await socket.close();
+    }
   }
 }
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_test.dart --plain-name "WebSocket"
 ```
 
-En cuanto llega un mensaje válido, `_intento = 0` reinicia el backoff; si el usuario cierra la pantalla, `_cerrado = true` detiene cualquier reconexión pendiente.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+00:00 +0: M12: WebSocket en tiempo real recibe coordenadas y reinicia backoff
+00:00 +1: All tests passed!
 ```
 
-**Trampa común:** Reconectar en un bucle inmediato (`while (true)`) sin espera exponencial: si el backend se reinicia, miles de teléfonos lo derriban otra vez al mismo segundo.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error de certificado en desarrollo local:** Usa `ws://` solo en `localhost`/emulador (`10.0.2.2` en Android) y exige `wss://` en producción.
+1. Crea `lib/mapa/seguimiento_ws_client.dart` y ejecuta el test con `HttpServer.bind(InternetAddress.loopbackIPv4, 0)` comprobando la coordenada `(4.6533, -74.0836)`.
+2. **Rompe y comprueba · 2 min:** comenta `backoff.reiniciar();` dentro de `conectarEscucharUnaRonda()` y confirma que el test falla en `expect(backoff.siguienteEspera().inSeconds, 1)`.
 
-#### Ejercicio verificable 3
-¿Por qué es importante limitar el backoff exponencial con un techo (por ejemplo 30 segundos) y reiniciarlo a 0 tras recibir un mensaje válido?
+---
 
-**Respuesta esperada:** Para que la app no tarde horas en reconectar tras varios fallos y vuelva a responder rápido apenas la red se recupere
+### Tema 4: Reconexión con `BackoffExponencial` acotado y suite de pruebas · Experto · 45 min
+
+#### Explicación
+
+Si el servidor se reinicia y diez mil teléfonos reintentan conectarse al mismo instante cada segundo, provocan una tormenta que vuelve a tumbarlo. **`BackoffExponencial`** duplica el intervalo (`1 s → 2 s → 4 s → 8 s → 16 s`) tras cada fallo.
+
+Acotar ese cálculo con `math.min` a un **`techo` de 30 segundos** evita que tras muchos intentos la espera crezca hasta horas, manteniendo una reconexión ágil apenas vuelve la señal del usuario.
+
+#### Ejemplos
+
+```animacion
+fl12-backoff-techo
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `math.pow(2, _intentos)` | Espacia progresivamente los reintentos para proteger el backend | Reintentos fijos de `1 s` tumban el servidor tras un reinicio |
+| `math.min(calculadoMs, techo.inMilliseconds)` | Pone un tope máximo (`30 s`) a la espera entre intentos | Al intento 12 la app esperaría más de una hora en reconectar |
+| `HttpServer.bind` loopback en test | Prueba `WebSocketTransformer.upgrade` real sin servidores externos | No verificas deserialización ni reinicio de backoff en CI offline |
+
+<details>
+<summary>Red de seguridad: lib/mapa/estado_ubicacion.dart, lib/mapa/seguimiento_ws_client.dart y test/aurora_m12_mapa_ws_test.dart completos</summary>
+
+```dart
+import 'dart:math' as math;
+
+// Modelo cerrado de permiso GPS para manejar cada caso explícitamente en UI
+sealed class EstadoPermisoGps {
+  const EstadoPermisoGps();
+}
+
+final class PermisoConcedido extends EstadoPermisoGps {
+  const PermisoConcedido();
+}
+
+final class PermisoDenegadoTemporal extends EstadoPermisoGps {
+  const PermisoDenegadoTemporal();
+}
+
+final class PermisoDenegadoPermanente extends EstadoPermisoGps {
+  const PermisoDenegadoPermanente();
+}
+
+class Coordenada {
+  final double latitud;
+  final double longitud;
+
+  const Coordenada({required this.latitud, required this.longitud});
+}
+
+class BackoffExponencial {
+  final Duration base;
+  final Duration techo;
+  int _intentos = 0;
+
+  BackoffExponencial({
+    this.base = const Duration(seconds: 1),
+    this.techo = const Duration(seconds: 30),
+  });
+
+  // Limita la espera al techo (ej. 30 s) para no dejar al usuario esperando horas
+  Duration siguienteEspera() {
+    final factor = math.pow(2, _intentos).toInt();
+    _intentos++;
+    final calculadoMs = base.inMilliseconds * factor;
+    return Duration(milliseconds: math.min(calculadoMs, techo.inMilliseconds));
+  }
+
+  // Reinicia a cero en cuanto llega un mensaje válido por WebSocket
+  void reiniciar() => _intentos = 0;
+}
+```
+
+```dart
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'estado_ubicacion.dart';
+
+class SeguimientoWsClient {
+  final Uri url;
+  final BackoffExponencial backoff;
+
+  SeguimientoWsClient({required this.url, BackoffExponencial? backoff})
+      : backoff = backoff ?? BackoffExponencial();
+
+  Stream<Coordenada> conectarEscucharUnaRonda() async* {
+    final socket = await WebSocket.connect(url.toString());
+    try {
+      await for (final trama in socket) {
+        final json = jsonDecode(trama as String) as Map<String, dynamic>;
+        // Cada mensaje válido demuestra enlace sano y reinicia el backoff a 0
+        backoff.reiniciar();
+        yield Coordenada(
+          latitud: (json['lat'] as num).toDouble(),
+          longitud: (json['lng'] as num).toDouble(),
+        );
+      }
+    } finally {
+      await socket.close();
+    }
+  }
+}
+```
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+import 'package:aurora_app/mapa/estado_ubicacion.dart';
+import 'package:aurora_app/mapa/seguimiento_ws_client.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('M12: BackoffExponencial respeta techo de 30s y se reinicia tras mensaje válido', () {
+    final backoff = BackoffExponencial();
+    // Verifica la progresión exponencial hasta quedarse fijada en el techo de 30 s
+    expect(backoff.siguienteEspera().inSeconds, 1);
+    expect(backoff.siguienteEspera().inSeconds, 2);
+    expect(backoff.siguienteEspera().inSeconds, 4);
+    expect(backoff.siguienteEspera().inSeconds, 8);
+    expect(backoff.siguienteEspera().inSeconds, 16);
+    expect(backoff.siguienteEspera().inSeconds, 30);
+    expect(backoff.siguienteEspera().inSeconds, 30);
+
+    backoff.reiniciar();
+    expect(backoff.siguienteEspera().inSeconds, 1);
+  });
+
+  test('M12: WebSocket en tiempo real recibe coordenadas y reinicia backoff', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+
+    server.listen((req) async {
+      final ws = await WebSocketTransformer.upgrade(req);
+      ws.add(jsonEncode({'lat': 4.6533, 'lng': -74.0836}));
+      await ws.close();
+    });
+
+    final backoff = BackoffExponencial();
+    backoff.siguienteEspera();
+    backoff.siguienteEspera();
+
+    final cliente = SeguimientoWsClient(
+      url: Uri.parse('ws://127.0.0.1:${server.port}'),
+      backoff: backoff,
+    );
+    final coords = await cliente.conectarEscucharUnaRonda().toList();
+    expect(coords.single.latitud, closeTo(4.6533, 0.0001));
+    expect(backoff.siguienteEspera().inSeconds, 1);
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M12: BackoffExponencial respeta techo de 30s y se reinicia tras mensaje válido
+00:00 +1: M12: WebSocket en tiempo real recibe coordenadas y reinicia backoff
+00:00 +2: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m12_mapa_ws_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.

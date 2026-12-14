@@ -630,37 +630,48 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Permisos de ubicación responsables y modelo de coordenadas",
+     "title": "Permisos de ubicación responsables y modelo sellado de GPS",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-permisos-de-ubicacion-responsables-y-modelo-de-coordenadas"
+      "fragment": "tema-1-permisos-de-ubicacion-responsables-y-modelo-sellado-de-gps"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Renderizar mapas interactivos y marcadores con flutter_map",
+     "title": "Mapas interactivos, `TileLayer` y marcadores con `flutter_map`",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-renderizar-mapas-interactivos-y-marcadores-con-flutter-map"
+      "fragment": "tema-2-mapas-interactivos-tilelayer-y-marcadores-con-flutter-map"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Seguimiento en tiempo real por WebSocket con reconexión exponencial",
+     "title": "Tiempo real con `WebSocket` y cierre limpio de recursos",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-seguimiento-en-tiempo-real-por-websocket-con-reconexion-exponencial"
+      "fragment": "tema-3-tiempo-real-con-websocket-y-cierre-limpio-de-recursos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reconexión con `BackoffExponencial` acotado y suite de pruebas",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-reconexion-con-backoffexponencial-acotado-y-suite-de-pruebas"
      },
      "sources": [],
      "courseSources": []
@@ -671,37 +682,48 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Modelos inmutables, copyWith y estados sellados con freezed",
+     "title": "Modelos inmutables, `copyWith` e igualdad por valor con `freezed`",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-modelos-inmutables-copywith-y-estados-sellados-con-freezed"
+      "fragment": "tema-1-modelos-inmutables-copywith-e-igualdad-por-valor-con-freezed"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Deserialización segura con json_serializable y @JsonKey",
+     "title": "Contratos JSON `snake_case` y enums seguros con `json_serializable`",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-deserializacion-segura-con-json-serializable-y-jsonkey"
+      "fragment": "tema-2-contratos-json-snake-case-y-enums-seguros-con-json-serializable"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Arquitectura feature-first (presentation, application, domain, data)",
+     "title": "Arquitectura feature-first (`presentation`, `application`, `domain`, `data`)",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
       "fragment": "tema-3-arquitectura-feature-first-presentation-application-domain-data"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Capa `domain/` pura e inversión de dependencias",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-capa-domain-pura-e-inversion-de-dependencias"
      },
      "sources": [],
      "courseSources": []
@@ -712,37 +734,48 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Traducciones tipadas con archivos ARB y flutter gen-l10n",
+     "title": "Traducciones tipadas con archivos ARB y plurales ICU",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 1,
-      "fragment": "tema-1-traducciones-tipadas-con-archivos-arb-y-flutter-gen-l10n"
+      "fragment": "tema-1-traducciones-tipadas-con-archivos-arb-y-plurales-icu"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Formateo local de monedas, números y fechas con el paquete intl",
+     "title": "Formateo regional de moneda y fechas con `intl 0.20.3`",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 2,
-      "fragment": "tema-2-formateo-local-de-monedas-numeros-y-fechas-con-el-paquete-intl"
+      "fragment": "tema-2-formateo-regional-de-moneda-y-fechas-con-intl-0-20-3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Reglas estrictas de calidad en analysis_options.yaml y CI sin advertencias",
+     "title": "Reglas estrictas de tipado y fugas en `analysis_options.yaml`",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 3,
-      "fragment": "tema-3-reglas-estrictas-de-calidad-en-analysis-options-yaml-y-ci-sin-advertencias"
+      "fragment": "tema-3-reglas-estrictas-de-tipado-y-fugas-en-analysis-options-yaml"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Puerta de calidad automatizada con `dart fix` y CI",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-puerta-de-calidad-automatizada-con-dart-fix-y-ci"
      },
      "sources": [],
      "courseSources": []
@@ -753,21 +786,21 @@
    "id": "15",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Por qué Dart usa Isolates y cuándo delegar CPU con Isolate.run",
+     "title": "Concurrencia sin bloqueos de UI con `Isolate.run`",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 1,
-      "fragment": "tema-1-por-que-dart-usa-isolates-y-cuando-delegar-cpu-con-isolate-run"
+      "fragment": "tema-1-concurrencia-sin-bloqueos-de-ui-con-isolate-run"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Workers persistentes con Isolate.spawn, SendPort y ReceivePort",
+     "title": "Workers persistentes con `Isolate.spawn`, `SendPort` y `ReceivePort`",
      "status": "actual",
      "current": {
       "module": "15",
@@ -778,12 +811,23 @@
      "courseSources": []
     },
     {
-     "title": "Enlace directo con bibliotecas C y Rust usando Dart FFI",
+     "title": "Enlace directo C/Rust con `dart:ffi`, `calloc` y `free` (`ffi 2.2.0`)",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 3,
-      "fragment": "tema-3-enlace-directo-con-bibliotecas-c-y-rust-usando-dart-ffi"
+      "fragment": "tema-3-enlace-directo-c-rust-con-dart-ffi-calloc-y-free-ffi-2-2-0"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnóstico de frames (60/120 FPS), DevTools CPU Profiler y pruebas",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-diagnostico-de-frames-60-120-fps-devtools-cpu-profiler-y-pruebas"
      },
      "sources": [],
      "courseSources": []
@@ -794,15 +838,26 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Flujo oficial de in_app_purchase y suscripción temprana a purchaseStream",
+     "title": "Ciclo asíncrono de `purchaseStream` y modelado de estados de compra",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 1,
-      "fragment": "tema-1-flujo-oficial-de-in-app-purchase-y-suscripcion-temprana-a-purchasestream"
+      "fragment": "tema-1-ciclo-asincrono-de-purchasestream-y-modelado-de-estados-de-compra"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Confirmación obligatoria (`completePurchase`) y restauración de compras",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 2,
+      "fragment": "tema-2-confirmacion-obligatoria-completepurchase-y-restauracion-de-compras"
      },
      "sources": [],
      "courseSources": []
@@ -812,8 +867,8 @@
      "status": "actual",
      "current": {
       "module": "16",
-      "order": 2,
-      "fragment": "tema-2-verificacion-de-recibos-en-servidor-y-webhooks-de-renovacion"
+      "order": 3,
+      "fragment": "tema-3-verificacion-de-recibos-en-servidor-y-webhooks-de-renovacion"
      },
      "sources": [],
      "courseSources": []
@@ -823,8 +878,8 @@
      "status": "actual",
      "current": {
       "module": "16",
-      "order": 3,
-      "fragment": "tema-3-pantalla-de-suscripcion-transparente-y-cumplimiento-de-politicas-de-tiendas"
+      "order": 4,
+      "fragment": "tema-4-pantalla-de-suscripcion-transparente-y-cumplimiento-de-politicas-de-tiendas"
      },
      "sources": [],
      "courseSources": []
@@ -835,26 +890,26 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Consentimiento de privacidad (UMP / ATT) e inicialización segura del SDK",
+     "title": "Consentimiento de privacidad (UMP / ATT) e IDs de prueba seguros en Debug",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 1,
-      "fragment": "tema-1-consentimiento-de-privacidad-ump-att-e-inicializacion-segura-del-sdk"
+      "fragment": "tema-1-consentimiento-de-privacidad-ump-att-e-ids-de-prueba-seguros-en-debug"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Banners con espacio reservado sin saltos de layout y ciclo de vida limpio",
+     "title": "Banners con espacio reservado (`50 dp`) sin saltos de layout",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 2,
-      "fragment": "tema-2-banners-con-espacio-reservado-sin-saltos-de-layout-y-ciclo-de-vida-limpio"
+      "fragment": "tema-2-banners-con-espacio-reservado-50-dp-sin-saltos-de-layout"
      },
      "sources": [],
      "courseSources": []
@@ -869,6 +924,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Exclusión total para miembros Aurora Club y prueba de widget",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-exclusion-total-para-miembros-aurora-club-y-prueba-de-widget"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -876,37 +942,48 @@
    "id": "18",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Configuración por entornos con --dart-define-from-file sin secretos en el repositorio",
+     "title": "Entornos aislados con `--dart-define-from-file` sin secretos en el binario",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 1,
-      "fragment": "tema-1-configuracion-por-entornos-con-dart-define-from-file-sin-secretos-en-el-repositorio"
+      "fragment": "tema-1-entornos-aislados-con-dart-define-from-file-sin-secretos-en-el-binario"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Observabilidad en producción: errores globales, Sentry y símbolos de ofuscación",
+     "title": "Observabilidad en producción: captura global hacia Sentry y Crashlytics",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 2,
-      "fragment": "tema-2-observabilidad-en-produccion-errores-globales-sentry-y-simbolos-de-ofuscacion"
+      "fragment": "tema-2-observabilidad-en-produccion-captura-global-hacia-sentry-y-crashlytics"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Firma criptográfica, App Bundle (.aab), IPA y lista de verificación pre-publicación",
+     "title": "Ofuscación del binario y conservación de símbolos (`--split-debug-info`)",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 3,
-      "fragment": "tema-3-firma-criptografica-app-bundle-aab-ipa-y-lista-de-verificacion-pre-publicacion"
+      "fragment": "tema-3-ofuscacion-del-binario-y-conservacion-de-simbolos-split-debug-info"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Firma criptográfica, empaquetado `.aab` / `.ipa` y verificación pre-publicación",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-firma-criptografica-empaquetado-aab-ipa-y-verificacion-pre-publicacion"
      },
      "sources": [],
      "courseSources": []
@@ -917,37 +994,48 @@
    "id": "19",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Ensamblaje final: Composition Root, Riverpod, go_router y estrategia offline-first",
+     "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 1,
-      "fragment": "tema-1-ensamblaje-final-composition-root-riverpod-go-router-y-estrategia-offline-first"
+      "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría de calidad final: tests, rendimiento en DevTools y accesibilidad",
+     "title": "Auditoría integral de calidad: análisis estático, suite `28/28`, Profile y accesibilidad",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 2,
-      "fragment": "tema-2-auditoria-de-calidad-final-tests-rendimiento-en-devtools-y-accesibilidad"
+      "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-28-28-profile-y-accesibilidad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Documentación de portafolio, arquitectura ADR y pipeline de CI/CD",
+     "title": "Documentación reproducible, ADR y pipeline CI/CD automático",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 3,
-      "fragment": "tema-3-documentacion-de-portafolio-arquitectura-adr-y-pipeline-de-ci-cd"
+      "fragment": "tema-3-documentacion-reproducible-adr-y-pipeline-ci-cd-automatico"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Extensión práctica hacia el capstone FaroLogística 360",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-extension-practica-hacia-el-capstone-farologistica-360"
      },
      "sources": [],
      "courseSources": []

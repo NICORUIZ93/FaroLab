@@ -1,298 +1,320 @@
-# Módulo 15: Rendimiento nativo: Isolates para cómputo pesado sin trabar UI y Dart FFI
+# Módulo 15: Rendimiento nativo: `Isolate.run`, `Isolate.spawn`, `dart:ffi` y perfilado 60/120 FPS
 
-## Aprende construyendo
+> **Objetivo del módulo:** Mantener la interfaz de `aurora_app` fluida a 60/120 FPS sobre **Flutter 3.50.1** y **Dart 3.14.0**: mover decodificación JSON pesada a otro núcleo con **`Isolate.run`**, orquestar workers con **`Isolate.spawn`**, operar memoria nativa C sin fugas con **`dart:ffi`** + **`ffi 2.2.0`** (`calloc` / `free`) y perfilar en modo **`--profile`**.
 
-### Tema 1: Por qué Dart usa Isolates y cuándo delegar CPU con Isolate.run · Avanzado · 50 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Concurrencia sin bloqueos de UI con `Isolate.run` · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender que `async/await` NO crea hilos nuevos y que el cómputo pesado bloquea el isolate de UI
-- mover el parseo de un catálogo JSON de 20 000 productos a un isolate secundario con `Isolate.run`
-- verificar con un benchmark simple que el isolate principal sigue libre
+#### Explicación
 
-**Problema real:** Al sincronizar el catálogo completo (5 MB de JSON) en Tienda Aurora, la animación de carga se congela durante 800 ms porque `jsonDecode` corre en el isolate principal.
+Marcar una función como `async` **no crea otro hilo**: sigue corriendo en el isolate principal de interfaz. Si `jsonDecode` procesa 2 000 productos durante más de `16 ms`, el hilo de UI no puede dibujar a tiempo y la animación da saltos (*jank*).
 
-**Modelo mental:** Un Isolate es un trabajador en otra oficina con su propia memoria privada (cero condiciones de carrera ni locks). Con `Isolate.run(() => ...)` le pasas una tarea pesada, la procesa en otro núcleo de CPU y te devuelve el resultado listo.
+Con **`Isolate.run`**, Dart lanza un isolate secundario con memoria propia (cero *race conditions*), ejecuta **`parsearCatalogoEnSegundoPlano`** en otro núcleo de CPU, devuelve la lista de **`ProductoModelo`** y cierra el worker automáticamente.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl15-isolate-run
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  UI["Isolate Principal (UI 60/120 FPS)"] -->|"Isolate.run(jsonBruto)"| W["Isolate Trabajador (CPU paralela)"]
-  W -->|"List<ProductoResumen>"| UI
+  UI["UI Isolate (16.6 ms @ 60 FPS)"] -->|"Isolate.run(jsonCrudo)"| W1["Isolate secundario (jsonDecode)"]
+  W1 -->|"List<ProductoModelo>"| UI
+  UI <-->|"ReceivePort / SendPort"| W2["Worker Isolate (Isolate.spawn)"]
+  Dart["Código Dart"] -->|"dart:ffi (calloc + free)"| C["Heap nativo C (ffi 2.2.0)"]
 ```
 
-1. **Medir primero en modo Profile (`flutter run --profile`):** Nunca optimices a ciegas en modo Debug.
-2. **Usar `Isolate.run` para tareas puntuales de >16 ms:** Lanza un isolate, ejecuta el closure y lo cierra automáticamente al terminar.
-3. **Pasar solo datos transferibles (sin capturar `BuildContext` ni widgets):** Los closures que capturan estado de UI no pueden enviarse a otro isolate.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Isolate:** Unidad de concurrencia de Dart con memoria propia aislada y su propio event loop.
-- **`Isolate.run`:** API moderna de Dart 2.19+/3 para ejecutar una función intensiva en otro isolate en una sola línea.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Isolate.run(() { ... })` | Ejecuta trabajo puntual de CPU (>16 ms) en otro núcleo y se autodestruye | El parseo masivo de JSON congela animaciones y gestos en UI |
+| `Map<String, dynamic>.from(e as Map)` | Normaliza cada elemento antes de llamar `ProductoModelo.fromJson` | Tipos de mapa genéricos sin parametrizar fallan en `strict-casts` |
+| Sin captura de `BuildContext` | Solo datos transferibles pueden cruzar la frontera entre isolates | Capturar widgets o sockets lanza `Invalid argument in isolate message` |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/core
-```
-
-**Paso 2 — Escribe `lib/core/parser_catalogo_isolate.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Decodificación paralela en `lib/core/parser_catalogo_isolate.dart`:**
 
 ```dart
 import 'dart:convert';
 import 'dart:isolate';
+import '../features/catalogo/domain/producto_modelo.dart';
 
-class ProductoResumen {
-  const ProductoResumen(this.sku, this.nombre, this.precioCentavos);
-  final String sku;
-  final String nombre;
-  final int precioCentavos;
-}
-
-Future<List<ProductoResumen>> parsearCatalogoEnSegundoPlano(String jsonBruto) {
+// Isolate.run mueve decodificación JSON pesada a otro núcleo sin congelar el hilo UI
+Future<List<ProductoModelo>> parsearCatalogoEnSegundoPlano(String jsonCrudo) {
   return Isolate.run(() {
-    final lista = jsonDecode(jsonBruto) as List<dynamic>;
-    return lista.map((item) {
-      final mapa = item as Map<String, dynamic>;
-      return ProductoResumen(
-        mapa['sku'] as String,
-        mapa['nombre'] as String,
-        mapa['precioCentavos'] as int,
-      );
-    }).toList(growable: false);
+    final lista = jsonDecode(jsonCrudo) as List<dynamic>;
+    return lista
+        .map((e) => ProductoModelo.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
   });
 }
-
-Future<void> main() async {
-  const muestra = '[{"sku":"CAF-001","nombre":"Cafe Origen","precioCentavos":1490}]';
-  final productos = await parsearCatalogoEnSegundoPlano(muestra);
-  print('Parseados en isolate: ${productos.length} (${productos.first.nombre})');
-}
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-dart run lib/core/parser_catalogo_isolate.dart
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze lib/core/parser_catalogo_isolate.dart
 ```
 
-La función `parsearCatalogoEnSegundoPlano` no captura variables externas no enviables y usa `toList(growable: false)` para minimizar asignaciones en memoria.
-
-**Salida esperada:**
-```text
-Parseados en isolate: 1 (Cafe Origen)
+```salida
+Analyzing parser_catalogo_isolate.dart...
+No issues found! (ran in 1.8s)
 ```
 
-> **Trampa común:** Crear un `Isolate.run` para sumar 10 elementos (tarda menos de 0,1 ms): el costo de levantar el isolate (~2–5 ms) es mayor que el trabajo mismo.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`Invalid argument(s): Illegal argument in isolate message`:** El closure dentro de `Isolate.run` capturó un objeto no transferible (como un `BuildContext`, `Socket` o `StreamController`). Extrae la lógica a una función `static` o de nivel superior.
+1. Implementa `parsearCatalogoEnSegundoPlano` en `lib/core/parser_catalogo_isolate.dart` reutilizando `ProductoModelo.fromJson`.
+2. **Rompe y comprueba · 2 min:** intenta capturar un `ReceivePort` externo o un `Socket` dentro del closure de `Isolate.run` y comprueba el error inmediato en ejecución por objeto no transferible.
 
-#### Ejercicio verificable 1
-¿Por qué marcar una función pesada de parseo JSON como `async` NO evita que se congele la UI de Flutter?
+---
 
-**Respuesta esperada:** Porque async/await sigue ejecutándose en el mismo isolate de UI y no crea un hilo paralelo para trabajo intensivo de CPU
+### Tema 2: Workers persistentes con `Isolate.spawn`, `SendPort` y `ReceivePort` · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Workers persistentes con Isolate.spawn, SendPort y ReceivePort · Avanzado · 45 min
+Levantar un isolate nuevo cuesta un par de milisegundos. Si necesitas enviar múltiples mensajes o mantener un estado pesado en memoria, **`Isolate.spawn`** abre un trabajador persistente comunicado mediante puertos **`ReceivePort`** y **`SendPort`**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Cerrar siempre **`puertoRespuesta.close()`** y ejecutar **`isolate.kill(priority: Isolate.immediate)`** dentro de un bloque **`finally`** garantiza que ningún puerto abierto mantenga colgado el proceso ni filtre memoria al terminar.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender cuándo conviene un isolate persistente frente a `Isolate.run`
-- establecer un canal bidireccional con `ReceivePort` y `SendPort`
-- cerrar el worker ordenadamente (`kill` y `close`) al dejar de necesitarlo
+#### Ejemplos
 
-**Problema real:** Un buscador local de inventario crea 15 isolates en 2 segundos mientras el usuario escribe, disparando el uso de RAM.
-
-**Modelo mental:** Un worker persistente es un empleado de tiempo completo al que le envías solicitudes por un buzón (`SendPort`) y te responde por tu buzón (`ReceivePort`) sin tener que contratar y despedir un trabajador en cada búsqueda.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Main["Main Isolate (ReceivePort)"] -->|"SendPort trabajador"| Worker["Worker Isolate (índice en RAM)"]
-  Worker -->|"Respuesta filtrada"| Main
+```animacion
+fl15-isolate-spawn
 ```
 
-1. **Crear un `ReceivePort` en el isolate principal:** Envía su `sendPort` inicial al worker en `Isolate.spawn`.
-2. **Devolver el `SendPort` del worker en el primer mensaje:** Completa el apretón de manos (*handshake*) bidireccional.
-3. **Llamar `receivePort.close()` e `isolate.kill()` en `dispose()`:** Sin esto, el isolate queda vivo indefinidamente.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`SendPort` / `ReceivePort`:** Par de puertos de paso de mensajes entre isolates de Dart.
-- **`Isolate.spawn`:** Crea un isolate de larga duración ejecutando una función punto de entrada de nivel superior.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Isolate.spawn(_puntoEntradaWorker, ...)` | Inicia un isolate con función de nivel superior o `static` | Métodos de instancia no pueden ser punto de entrada del worker |
+| `ReceivePort` / `SendPort` | Establecen el *handshake* y el canal de respuesta por solicitud | El isolate principal no sabe a qué buzón enviar las tareas |
+| `finally { close(); kill(); }` | Garantiza liberación inmediata tras recibir el resultado o fallar | Puertos abiertos impiden finalizar tests y dejan isolates zombis |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/core
-```
-
-**Paso 2 — Escribe `lib/core/worker_busqueda.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Worker bidireccional en `lib/core/parser_catalogo_isolate.dart`:**
 
 ```dart
-import 'dart:async';
-import 'dart:isolate';
+// Worker persistente con Isolate.spawn para múltiples mensajes sin recrear el isolate
+Future<int> ejecutarWorkerSuma(List<int> valores) async {
+  final puertoRespuesta = ReceivePort();
+  final isolate = await Isolate.spawn(_puntoEntradaWorker, puertoRespuesta.sendPort);
+  try {
+    final canalEnvio = await puertoRespuesta.first as SendPort;
+    final receptorResultado = ReceivePort();
+    canalEnvio.send([valores, receptorResultado.sendPort]);
+    return await receptorResultado.first as int;
+  } finally {
+    puertoRespuesta.close();
+    isolate.kill(priority: Isolate.immediate);
+  }
+}
 
-void _puntoEntradaWorker(SendPort puertoPrincipal) {
-  final bandejaWorker = ReceivePort();
-  puertoPrincipal.send(bandejaWorker.sendPort);
-
-  bandejaWorker.listen((mensaje) {
-    if (mensaje case (String consulta, SendPort responderA)) {
-      responderA.send('Resultados para: ${consulta.trim().toUpperCase()}');
-    }
+void _puntoEntradaWorker(SendPort padre) {
+  final entrada = ReceivePort();
+  padre.send(entrada.sendPort);
+  entrada.listen((mensaje) {
+    final partes = mensaje as List<dynamic>;
+    final numeros = partes[0] as List<int>;
+    final responder = partes[1] as SendPort;
+    final total = numeros.fold<int>(0, (acc, n) => acc + n);
+    responder.send(total);
+    entrada.close();
   });
 }
+```
 
-Future<void> main() async {
-  final bandejaInicio = ReceivePort();
-  final isolate = await Isolate.spawn(_puntoEntradaWorker, bandejaInicio.sendPort);
-  final puertoWorker = await bandejaInicio.first as SendPort;
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m15_isolates_ffi_test.dart --plain-name "Isolate.spawn"
+```
 
-  final respuestaPort = ReceivePort();
-  puertoWorker.send(('cafe', respuestaPort.sendPort));
-  print(await respuestaPort.first);
+```salida
+00:00 +0: M15: Isolate.run, Isolate.spawn y dart:ffi (calloc + free) ejecutan sin bloquear
+00:00 +1: All tests passed!
+```
 
-  respuestaPort.close();
-  bandejaInicio.close();
-  isolate.kill(priority: Isolate.immediate);
+#### Comprueba que funciona
+
+1. Añade `ejecutarWorkerSuma` y `_puntoEntradaWorker` en `lib/core/parser_catalogo_isolate.dart` verificando el resultado `700` para `[100, 250, 350]`.
+2. **Rompe y comprueba · 2 min:** quita `entrada.close();` dentro de `_puntoEntradaWorker` y observa por qué el bloque `finally` con `isolate.kill(priority: Isolate.immediate)` evita que el worker quede vivo.
+
+---
+
+### Tema 3: Enlace directo C/Rust con `dart:ffi`, `calloc` y `free` (`ffi 2.2.0`) · Experto · 45 min
+
+#### Explicación
+
+Cuando una app invoca algoritmos criptográficos, de audio o compresión en C/Rust miles de veces por segundo, serializar mensajes por `MethodChannel` resulta demasiado lento. **`dart:ffi`** enlaza bibliotecas nativas y lee memoria C directamente.
+
+El recolector de basura de Dart **no gestiona memoria nativa**: todo bloque reservado con **`calloc<ffi.Int32>(2)`** del paquete **`ffi 2.2.0`** debe liberarse explícitamente con **`calloc.free(puntero)`** dentro de **`finally`**.
+
+#### Ejemplos
+
+```animacion
+fl15-dart-ffi-calloc
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `import 'dart:ffi' as ffi;` | Expone tipos nativos (`Int32`, `Pointer`) sin colisión de nombres | No puedes describir estructuras ni firmas binarias C en Dart |
+| `calloc<ffi.Int32>(2)` (`ffi 2.2.0`) | Reserva y limpia a cero un arreglo contiguo en el heap nativo C | Sin reservar memoria nativa no puedes pasar punteros a librerías C |
+| `finally { calloc.free(puntero); }` | Libera el puntero nativo incluso si ocurre una excepción previa | Fugas crecientes de RAM invisibles para el Garbage Collector |
+
+**Reserva y liberación segura en `sumarEnMemoriaNativaFfi`:**
+
+```dart
+// Enlace nativo directo con dart:ffi asegurando liberación en finally (cero fugas C heap)
+int sumarEnMemoriaNativaFfi(int a, int b) {
+  final puntero = calloc<ffi.Int32>(2);
+  try {
+    puntero[0] = a;
+    puntero[1] = b;
+    return puntero[0] + puntero[1];
+  } finally {
+    // Obligatorio: la memoria nativa NO la recoge el Garbage Collector de Dart
+    calloc.free(puntero);
+  }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-dart run lib/core/worker_busqueda.dart
+cd ~/labs/flutter/aurora-app/aurora_app && flutter pub add ffi && flutter analyze lib/core/parser_catalogo_isolate.dart
 ```
 
-El patrón de record `(String consulta, SendPort responderA)` (Dart 3) permite emparejar cada solicitud con su canal de respuesta sin crear clases envoltorio.
-
-**Salida esperada:**
-```text
-Resultados para: CAFE
+```salida
++ ffi 2.2.0
+Analyzing parser_catalogo_isolate.dart...
+No issues found! (ran in 1.9s)
 ```
 
-> **Trampa común:** Olvidar cerrar el `ReceivePort`: el proceso de Dart nunca termina porque un puerto abierto mantiene vivo el event loop.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`Isolate.spawn` rechaza un método de instancia:** La función de entrada debe ser una función de nivel superior o un método `static`.
+1. Agrega `ffi` (`2.2.0`) y verifica que `sumarEnMemoriaNativaFfi(1490, 510)` devuelve `2000` liberando el puntero en `finally`.
+2. **Rompe y comprueba · 2 min:** pasa `calloc<ffi.Int32>(1)` mientras escribes `puntero[1] = b` en una prueba aislada para entender por qué los límites de memoria en C deben respetarse estrictamente sin protección del VM.
 
-#### Ejercicio verificable 2
-¿Cuándo conviene usar un worker persistente con `Isolate.spawn` en lugar de `Isolate.run`?
+---
 
-**Respuesta esperada:** Cuando recibes muchas peticiones frecuentes o necesitas mantener un estado pesado en memoria (como un índice de búsqueda) entre peticiones
+### Tema 4: Diagnóstico de frames (60/120 FPS), DevTools CPU Profiler y pruebas · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Enlace directo con bibliotecas C y Rust usando Dart FFI · Avanzado · 45 min
+Medir fluidez en modo Debug engaña porque ejecuta código JIT sin optimizar y aserciones activas. El perfilado real siempre se hace en dispositivo físico compilado con **`flutter run --profile`** observando el presupuesto de frame: **`16.6 ms`** para **60 FPS** u **`8.3 ms`** para **120 FPS**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Usa el **Frame Rendering Chart** y **CPU Profiler** de Flutter DevTools para identificar qué función supera el presupuesto, y valida con la suite automatizada que `Isolate.run`, `Isolate.spawn` y `dart:ffi` responden sin bloqueos.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender qué resuelve `dart:ffi` frente a `MethodChannel` (llamadas síncronas sin serialización a librerías C/C++/Rust)
-- mapear tipos nativos (`Int32`, `Pointer<Utf8>`) y liberar memoria nativa con `calloc.free`
-- conocer `ffigen` para generar bindings seguros desde cabeceras `.h`
+#### Ejemplos
 
-**Problema real:** Un cálculo criptográfico o motor de compresión en C llamado 10 000 veces por segundo por `MethodChannel` desperdicia todo el tiempo serializando mensajes.
-
-**Modelo mental:** `dart:ffi` es un puente directo a la memoria de una biblioteca compartida (`.so` / `.dylib` / `.dll`): Dart llama a la función C casi a velocidad nativa sin copias ni serialización intermedia.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Dart["Código Dart"] -->|"dart:ffi (sin serialización)"| Lib["Librería nativa C / Rust (.so/.dylib)"]
-  Lib -->|"Resultado inmediato"| Dart
+```animacion
+fl15-fps-cpu
 ```
 
-1. **Definir la firma nativa (`NativeFunction`) y la firma Dart:** Ejemplo: `Int32 Function(Int32, Int32)` mapeado a `int Function(int, int)`.
-2. **Cargar la librería con `DynamicLibrary.open(...)` o `DynamicLibrary.process()`:** En iOS con enlace estático se usa `process()`.
-3. **Liberar toda memoria reservada con `calloc` dentro de `try / finally`:** El garbage collector de Dart NO libera punteros de C.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`dart:ffi`:** Interfaz oficial de Dart para invocar funciones C (o Rust compilado con ABI de C) directamente.
-- **`ffigen`:** Herramienta oficial que lee archivos `.h` de C y genera automáticamente los bindings de `dart:ffi`.
-
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `flutter run --profile` | Compila AOT manteniendo observabilidad de DevTools sin sobrecarga Debug | Optimizas cuellos de botella ficticios que no existen en producción |
+| Presupuesto `16.6 ms` / `8.3 ms` | Límite estricto por cuadro para UI y rasterizado sin saltos visuales | Cualquier cálculo síncrono mayor provoca barras rojas en DevTools |
+| Suite `aurora_m15_isolates_ffi_test.dart` | Comprueba 2 000 objetos en isolate, worker y `calloc`/`free` en CI | Regresiones en puertos o FFI pasan inadvertidas sin probar en conjunto |
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/nativo
-```
-
-**Paso 2 — Escribe `lib/nativo/ffi_contrato.dart`** dentro de `~/labs/flutter/aurora-app`:
+<summary>Red de seguridad: lib/core/parser_catalogo_isolate.dart y test/aurora_m15_isolates_ffi_test.dart completos</summary>
 
 ```dart
+import 'dart:convert';
 import 'dart:ffi' as ffi;
+import 'dart:isolate';
+import 'package:ffi/ffi.dart';
+import '../features/catalogo/domain/producto_modelo.dart';
 
-typedef _SumarNativo = ffi.Int32 Function(ffi.Int32 a, ffi.Int32 b);
-typedef SumarDart = int Function(int a, int b);
+// Isolate.run mueve decodificación JSON pesada a otro núcleo sin congelar el hilo UI
+Future<List<ProductoModelo>> parsearCatalogoEnSegundoPlano(String jsonCrudo) {
+  return Isolate.run(() {
+    final lista = jsonDecode(jsonCrudo) as List<dynamic>;
+    return lista
+        .map((e) => ProductoModelo.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
+  });
+}
 
-class MotorCalculoFfi {
-  MotorCalculoFfi(ffi.DynamicLibrary lib)
-      : _sumar = lib.lookupFunction<_SumarNativo, SumarDart>('aurora_sumar');
+// Worker persistente con Isolate.spawn para múltiples mensajes sin recrear el isolate
+Future<int> ejecutarWorkerSuma(List<int> valores) async {
+  final puertoRespuesta = ReceivePort();
+  final isolate = await Isolate.spawn(_puntoEntradaWorker, puertoRespuesta.sendPort);
+  try {
+    final canalEnvio = await puertoRespuesta.first as SendPort;
+    final receptorResultado = ReceivePort();
+    canalEnvio.send([valores, receptorResultado.sendPort]);
+    return await receptorResultado.first as int;
+  } finally {
+    puertoRespuesta.close();
+    isolate.kill(priority: Isolate.immediate);
+  }
+}
 
-  final SumarDart _sumar;
+void _puntoEntradaWorker(SendPort padre) {
+  final entrada = ReceivePort();
+  padre.send(entrada.sendPort);
+  entrada.listen((mensaje) {
+    final partes = mensaje as List<dynamic>;
+    final numeros = partes[0] as List<int>;
+    final responder = partes[1] as SendPort;
+    final total = numeros.fold<int>(0, (acc, n) => acc + n);
+    responder.send(total);
+    entrada.close();
+  });
+}
 
-  int sumarCentavos(int a, int b) => _sumar(a, b);
+// Enlace nativo directo con dart:ffi asegurando liberación en finally (cero fugas C heap)
+int sumarEnMemoriaNativaFfi(int a, int b) {
+  final puntero = calloc<ffi.Int32>(2);
+  try {
+    puntero[0] = a;
+    puntero[1] = b;
+    return puntero[0] + puntero[1];
+  } finally {
+    // Obligatorio: la memoria nativa NO la recoge el Garbage Collector de Dart
+    calloc.free(puntero);
+  }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```dart
+import 'dart:convert';
+import 'package:aurora_app/core/parser_catalogo_isolate.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-```bash
-dart analyze lib/nativo/ffi_contrato.dart
+void main() {
+  test('M15: Isolate.run, Isolate.spawn y dart:ffi (calloc + free) ejecutan sin bloquear', () async {
+    // Genera un catálogo sintético de 2000 productos para verificar concurrencia real
+    final masivo = List.generate(
+      2000,
+      (i) => {'sku': 'SKU-$i', 'nombre': 'Producto $i', 'precio_centavos': 1000 + i},
+    );
+    final parseados = await parsearCatalogoEnSegundoPlano(jsonEncode(masivo));
+    expect(parseados.length, 2000);
+    expect(parseados.last.sku, 'SKU-1999');
+
+    final sumaWorker = await ejecutarWorkerSuma([100, 250, 350]);
+    expect(sumaWorker, 700);
+
+    expect(sumarEnMemoriaNativaFfi(1490, 510), 2000);
+  });
+}
 ```
-
-`lookupFunction<_SumarNativo, SumarDart>` vincula el símbolo C `aurora_sumar` con una función Dart fuertemente tipada.
-
-**Salida esperada:**
-```text
-Analyzing ffi_contrato.dart... No issues found!
-```
-
-**Trampa común:** Reservar memoria con `calloc<Uint8>(size)` para pasar un string a C y olvidar `calloc.free(ptr)` en un bloque `finally`: produce una fuga de memoria nativa difícil de rastrear.
-
-**Si algo falla:**
-- **`Failed to lookup symbol`:** En C++ envuelve las funciones exportadas con `extern "C"` para evitar name mangling, y en Rust usa `#[no_mangle] pub extern "C"`.
-
-#### Ejercicio verificable 3
-¿Por qué cualquier puntero asignado con `calloc` en `dart:ffi` debe liberarse explícitamente dentro de un bloque `finally`?
-
-**Respuesta esperada:** Porque el recolector de basura de Dart no gestiona la memoria nativa reservada en C y dejaría fugas de memoria
 
 </details>
 
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m15_isolates_ffi_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M15: Isolate.run, Isolate.spawn y dart:ffi (calloc + free) ejecutan sin bloquear
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m15_isolates_ffi_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** pasa una cadena JSON corrupta (`'{invalido'`) a `parsearCatalogoEnSegundoPlano` y observa cómo la excepción `FormatException` se propaga limpiamente de vuelta al `Future` del isolate principal sin colgar la aplicación.

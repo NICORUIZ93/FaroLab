@@ -130,6 +130,14 @@ import { FL08_ACCESIBILIDAD_SEMANTICS, FL08_COLOR_SCHEME_SEED, FL08_TEMA_OSCURO,
 import { FL09_ANIMATED_SWITCHER_KEY, FL09_ANIMATION_CONTROLLER, FL09_HERO_TRANSITION, FL09_PROFILE_REPAINT } from './codigo-vivo/flutter-09';
 import { FL10_COVERAGE_LCOV, FL10_RIVERPOD_TEST, FL10_UNIT_MOCKTAIL, FL10_WIDGET_TESTER_PUMP } from './codigo-vivo/flutter-10';
 import { FL11_EVENT_CHANNEL, FL11_METHOD_CHANNEL, FL11_PIGEON_CONTRATO, FL11_PLATFORM_EXCEPTION } from './codigo-vivo/flutter-11';
+import { FL12_BACKOFF_TECHO, FL12_FLUTTER_MAP, FL12_PERMISOS_GPS, FL12_WEBSOCKET_RECONEXION } from './codigo-vivo/flutter-12';
+import { FL13_DOMINIO_PURO, FL13_FEATURE_FIRST, FL13_FREEZED_INMUTABLE, FL13_JSON_SERIALIZABLE } from './codigo-vivo/flutter-13';
+import { FL14_ANALYSIS_OPTIONS, FL14_ARB_PLURALES, FL14_DART_FIX_CI, FL14_INTL_MONEDA } from './codigo-vivo/flutter-14';
+import { FL15_DART_FFI_CALLOC, FL15_FPS_CPU, FL15_ISOLATE_RUN, FL15_ISOLATE_SPAWN } from './codigo-vivo/flutter-15';
+import { FL16_COMPLETE_PURCHASE, FL16_PANTALLA_SUSCRIPCION, FL16_PURCHASE_STREAM, FL16_VERIFICACION_SERVIDOR } from './codigo-vivo/flutter-16';
+import { FL17_BANNER_ALTURA_FIJA, FL17_INTERSTICIAL_FRECUENCIA, FL17_SIN_ANUNCIOS_CLUB, FL17_UMP_CONSENTIMIENTO } from './codigo-vivo/flutter-17';
+import { FL18_DART_DEFINE_ENTORNOS, FL18_ERRORES_SENTRY, FL18_FIRMA_AAB_IPA, FL18_OFUSCACION_SIMBOLOS } from './codigo-vivo/flutter-18';
+import { FL19_ADR_CICD, FL19_AUDITORIA_CALIDAD, FL19_COMPOSITION_ROOT, FL19_PUENTE_FAROLOGISTICA } from './codigo-vivo/flutter-19';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -946,4 +954,36 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl11-platform-exception': { title: ANIMATION_TITLES['fl11-platform-exception'], component: CodigoVivoComponent, inputs: { config: FL11_PLATFORM_EXCEPTION } },
   'fl11-event-channel': { title: ANIMATION_TITLES['fl11-event-channel'], component: CodigoVivoComponent, inputs: { config: FL11_EVENT_CHANNEL } },
   'fl11-pigeon-contrato': { title: ANIMATION_TITLES['fl11-pigeon-contrato'], component: CodigoVivoComponent, inputs: { config: FL11_PIGEON_CONTRATO } },
+  'fl12-permisos-gps': { title: ANIMATION_TITLES['fl12-permisos-gps'], component: CodigoVivoComponent, inputs: { config: FL12_PERMISOS_GPS } },
+  'fl12-flutter-map': { title: ANIMATION_TITLES['fl12-flutter-map'], component: CodigoVivoComponent, inputs: { config: FL12_FLUTTER_MAP } },
+  'fl12-websocket-reconexion': { title: ANIMATION_TITLES['fl12-websocket-reconexion'], component: CodigoVivoComponent, inputs: { config: FL12_WEBSOCKET_RECONEXION } },
+  'fl12-backoff-techo': { title: ANIMATION_TITLES['fl12-backoff-techo'], component: CodigoVivoComponent, inputs: { config: FL12_BACKOFF_TECHO } },
+  'fl13-freezed-inmutable': { title: ANIMATION_TITLES['fl13-freezed-inmutable'], component: CodigoVivoComponent, inputs: { config: FL13_FREEZED_INMUTABLE } },
+  'fl13-json-serializable': { title: ANIMATION_TITLES['fl13-json-serializable'], component: CodigoVivoComponent, inputs: { config: FL13_JSON_SERIALIZABLE } },
+  'fl13-feature-first': { title: ANIMATION_TITLES['fl13-feature-first'], component: CodigoVivoComponent, inputs: { config: FL13_FEATURE_FIRST } },
+  'fl13-dominio-puro': { title: ANIMATION_TITLES['fl13-dominio-puro'], component: CodigoVivoComponent, inputs: { config: FL13_DOMINIO_PURO } },
+  'fl14-arb-plurales': { title: ANIMATION_TITLES['fl14-arb-plurales'], component: CodigoVivoComponent, inputs: { config: FL14_ARB_PLURALES } },
+  'fl14-intl-moneda': { title: ANIMATION_TITLES['fl14-intl-moneda'], component: CodigoVivoComponent, inputs: { config: FL14_INTL_MONEDA } },
+  'fl14-analysis-options': { title: ANIMATION_TITLES['fl14-analysis-options'], component: CodigoVivoComponent, inputs: { config: FL14_ANALYSIS_OPTIONS } },
+  'fl14-dart-fix-ci': { title: ANIMATION_TITLES['fl14-dart-fix-ci'], component: CodigoVivoComponent, inputs: { config: FL14_DART_FIX_CI } },
+  'fl15-isolate-run': { title: ANIMATION_TITLES['fl15-isolate-run'], component: CodigoVivoComponent, inputs: { config: FL15_ISOLATE_RUN } },
+  'fl15-isolate-spawn': { title: ANIMATION_TITLES['fl15-isolate-spawn'], component: CodigoVivoComponent, inputs: { config: FL15_ISOLATE_SPAWN } },
+  'fl15-dart-ffi-calloc': { title: ANIMATION_TITLES['fl15-dart-ffi-calloc'], component: CodigoVivoComponent, inputs: { config: FL15_DART_FFI_CALLOC } },
+  'fl15-fps-cpu': { title: ANIMATION_TITLES['fl15-fps-cpu'], component: CodigoVivoComponent, inputs: { config: FL15_FPS_CPU } },
+  'fl16-purchase-stream': { title: ANIMATION_TITLES['fl16-purchase-stream'], component: CodigoVivoComponent, inputs: { config: FL16_PURCHASE_STREAM } },
+  'fl16-complete-purchase': { title: ANIMATION_TITLES['fl16-complete-purchase'], component: CodigoVivoComponent, inputs: { config: FL16_COMPLETE_PURCHASE } },
+  'fl16-verificacion-servidor': { title: ANIMATION_TITLES['fl16-verificacion-servidor'], component: CodigoVivoComponent, inputs: { config: FL16_VERIFICACION_SERVIDOR } },
+  'fl16-pantalla-suscripcion': { title: ANIMATION_TITLES['fl16-pantalla-suscripcion'], component: CodigoVivoComponent, inputs: { config: FL16_PANTALLA_SUSCRIPCION } },
+  'fl17-ump-consentimiento': { title: ANIMATION_TITLES['fl17-ump-consentimiento'], component: CodigoVivoComponent, inputs: { config: FL17_UMP_CONSENTIMIENTO } },
+  'fl17-banner-altura-fija': { title: ANIMATION_TITLES['fl17-banner-altura-fija'], component: CodigoVivoComponent, inputs: { config: FL17_BANNER_ALTURA_FIJA } },
+  'fl17-intersticial-frecuencia': { title: ANIMATION_TITLES['fl17-intersticial-frecuencia'], component: CodigoVivoComponent, inputs: { config: FL17_INTERSTICIAL_FRECUENCIA } },
+  'fl17-sin-anuncios-club': { title: ANIMATION_TITLES['fl17-sin-anuncios-club'], component: CodigoVivoComponent, inputs: { config: FL17_SIN_ANUNCIOS_CLUB } },
+  'fl18-dart-define-entornos': { title: ANIMATION_TITLES['fl18-dart-define-entornos'], component: CodigoVivoComponent, inputs: { config: FL18_DART_DEFINE_ENTORNOS } },
+  'fl18-errores-sentry': { title: ANIMATION_TITLES['fl18-errores-sentry'], component: CodigoVivoComponent, inputs: { config: FL18_ERRORES_SENTRY } },
+  'fl18-ofuscacion-simbolos': { title: ANIMATION_TITLES['fl18-ofuscacion-simbolos'], component: CodigoVivoComponent, inputs: { config: FL18_OFUSCACION_SIMBOLOS } },
+  'fl18-firma-aab-ipa': { title: ANIMATION_TITLES['fl18-firma-aab-ipa'], component: CodigoVivoComponent, inputs: { config: FL18_FIRMA_AAB_IPA } },
+  'fl19-composition-root': { title: ANIMATION_TITLES['fl19-composition-root'], component: CodigoVivoComponent, inputs: { config: FL19_COMPOSITION_ROOT } },
+  'fl19-auditoria-calidad': { title: ANIMATION_TITLES['fl19-auditoria-calidad'], component: CodigoVivoComponent, inputs: { config: FL19_AUDITORIA_CALIDAD } },
+  'fl19-adr-cicd': { title: ANIMATION_TITLES['fl19-adr-cicd'], component: CodigoVivoComponent, inputs: { config: FL19_ADR_CICD } },
+  'fl19-puente-farologistica': { title: ANIMATION_TITLES['fl19-puente-farologistica'], component: CodigoVivoComponent, inputs: { config: FL19_PUENTE_FAROLOGISTICA } },
 };
