@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  // En CI se reintenta 2 veces una prueba que falla sola (red, tiempos del navegador):
+  // así una falla esporádica no bloquea el despliegue, y Playwright la marca como "flaky".
+  retries: process.env.CI ? 2 : 0,
   timeout: 30_000,
   expect: { timeout: 8_000 },
   use: {
