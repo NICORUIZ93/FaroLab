@@ -501,6 +501,23 @@ Más ejemplos, de a un escalón:
 
 La tarjeta tal como la generó el tema 4 (selector `app-tarjeta-producto`).
 
+Si en el ejemplo 3 del tema 4 la dejaste con el selector `app-producto`, devuélvela a como la generó la CLI:
+
+`src/app/tarjeta-producto/tarjeta-producto.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  // El selector original: es el que usan las plantillas de aquí en adelante
+  selector: 'app-tarjeta-producto',
+  styleUrl: './tarjeta-producto.css',
+  templateUrl: './tarjeta-producto.html',
+})
+export class TarjetaProducto {}
+```
+
 `src/app/app.ts`
 
 ```ts
@@ -849,6 +866,14 @@ Más ejemplos, de a un escalón:
 **Ejemplo 1 · Provocar el error**
 
 `App` tiene la etiqueta en su HTML (como en el tema 5, ejemplo 1) pero su lista `imports` quedó vacía.
+
+La tarjeta vuelve a su plantilla generada (en los temas 6 y 7 la cambiaste):
+
+`src/app/tarjeta-producto/tarjeta-producto.html`
+
+```html
+<p>tarjeta-producto works!</p>
+```
 
 `src/app/app.ts`
 
