@@ -20,6 +20,14 @@ El **HTML semántico** es usar la etiqueta que dice qué es cada cosa: `<button>
 a30-semantico
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<button>` de verdad | Tab llega, Enter y Espacio funcionan, el lector dice «botón» | Un `<div (click)>` es invisible para el teclado |
+| `<main>`, `<nav>`, `<h1>` | El lector entiende el mapa de la página | Todo suena igual |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un div que parece botón**
@@ -119,6 +127,14 @@ La solución que propone la guía de Angular: escuchar **NavigationEnd**, el eve
 ```animacion
 a30-foco-ruta
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| El foco al cambiar de página | El lector anuncia dónde quedó la persona | Se queda en el enlace y no anuncia nada |
+| `<h1 tabindex="-1">` + `focus()` | El título recibe el foco por código | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -260,6 +276,15 @@ Con **cdkTrapFocusAutoCapture**, al abrir el modal el foco entra solo, y al cerr
 a30-trap-focus
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `role="dialog"` + `aria-labelledby` | El lector dice «Confirmar pedido, diálogo» | — |
+| `cdkTrapFocus` | Tab da vueltas dentro del modal | El foco se escapa a «Ayuda», detrás del modal |
+| Escape para cerrar | Lo esperado en cualquier modal | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un modal sin trampa**
@@ -365,6 +390,14 @@ Cuando algo cambia lejos del foco (el contador del carrito, un mensaje de «guar
 a30-live-announcer
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `aria-live="polite"` | El lector anuncia el cambio sin mover el foco | El número cambia en silencio |
+| `LiveAnnouncer` | Anunciar desde código lo que no se ve | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una zona viva**
@@ -426,6 +459,8 @@ export class App {
 }
 ```
 
+Después de tocar «Agregar pan de bono»:
+
 ```resultado
 <button>Agregar pan de bono</button>
 <p>Carrito: 1 productos</p>
@@ -453,6 +488,14 @@ No viene con `ng new`: se instala con `npm install @angular/aria` (en el laborat
 ```animacion
 a30-angular-aria
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@angular/aria` (ngTabs) | Pestañas con roles y teclado ya resueltos | Habría que escribir cada `role` y cada flecha a mano |
+| Flechas, Inicio y Fin | Navegación estándar entre pestañas | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -500,7 +543,7 @@ export class App {}
 
 **Ejemplo 2 · Manejarlas con el teclado**
 
-El mismo código del ejemplo 1. Se presionó Tab y después la flecha derecha.
+El mismo código del ejemplo 1. Después de presionar Tab y luego la flecha derecha:
 
 ```resultado
 <button>Pan de bono</button> <button>Almojábana</button>
@@ -530,6 +573,15 @@ Una revisión automática encuentra solo una parte de los problemas: el resto se
 ```animacion
 a30-axe
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| axe-core | Cientos de reglas de accesibilidad automáticas | Revisar a mano regla por regla |
+| `@axe-core/playwright` | axe dentro de las pruebas E2E | — |
+| Violaciones con `impact` | Dicen qué arreglar primero | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -664,6 +716,14 @@ El orden de Tab es el orden del HTML. Por eso conviene que el HTML siga el orden
 a30-teclado
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Recorrer la tienda solo con Tab y Enter | La prueba más barata de accesibilidad | — |
+| `:focus-visible` | Se ve dónde está el foco | La persona se pierde |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Recorrer la página con Tab**
@@ -748,6 +808,15 @@ Un botón que solo muestra un ícono o un signo (`+`, `×`, una papelera) no tie
 ```animacion
 a30-boton-sin-nombre
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Botón solo con ícono | No tiene nombre accesible | El lector no sabe qué hace |
+| `aria-label="Quitar"` | Nombre que no se ve pero se oye | — |
+| Prueba por rol | `getByRole('button', { name: … })` lo detecta | Se descubre tarde |
+
 
 Más ejemplos, de a un escalón:
 

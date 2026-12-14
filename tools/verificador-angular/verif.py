@@ -100,6 +100,7 @@ def form_acc(li):
     m=re.match(r'^Después de agregar «([^»]+)» y tocar el primer «Quitar»:$',li)
     if m: return [['tocar','Agregar producto',1],['ultimo',m.group(1)],['tocarN','Quitar',0]]
     if li=='Después de escribir tres espacios:': return [['campo',0,'   '],['afuera']]
+    if li.endswith('Después de presionar Tab y luego la flecha derecha:'): return [['tecla','Tab'],['tecla','ArrowRight'],['esperar',200]]
     m=re.match(r'^Después de escribir «([^»]+)» y cambiar la cantidad a (\S+):$',li)
     if m: return [['campo',0,m.group(1)],['numero',m.group(2)],['afuera']]
     m=re.match(r'^Después de escribir «([^»]+)», poner (\S+) y elegir ([^:]+):$',li)
@@ -230,6 +231,15 @@ for it in items:
                 elif mi and not acc:
                     ruta='/login'; acc=list(_lg)+([['tocar',mi.group(1),1],['esperar',400]] if mi.group(1) else []); prev='__hecho__'; frase=''
                 if not acc and prev!='__hecho__':
+                    if re.search(r'un clic dio «Unidades: 1»',nxt0): acc+=[['tocarTexto','Agregar'],['esperar',200]]; frase=''
+                    if re.search(r'El primer Tab llevó el foco al botón; Enter sumó 1 y Espacio sumó otro',nxt0): acc+=[['tecla','Tab'],['tecla','Enter'],['tecla','Space'],['esperar',200]]; frase=''
+                    if re.search(r'pero ahora, al tocar «([^»]+)»',nxt0) and not acc:
+                        acc+=[['tocar',re.search(r'al tocar «([^»]+)»',nxt0).group(1),1],['esperar',300]]; frase=''
+                    if nxt0.startswith('Al abrir, el foco entró solo a «Confirmar»') and not acc: acc+=[['tocar','Hacer pedido',1],['esperar',300]]; frase=''
+                    if nxt0.startswith('Es la página después de dos clics') and not acc: acc+=[['tocarIdx',0],['tocarIdx',0],['esperar',300]]; frase=''
+                    mpg=re.search(r'Es la página (?:después de tocar «([^»]+)»|con el modal abierto)',nxt0)
+                    if mpg and not acc:
+                        acc+=[['tocar',mpg.group(1) or 'Hacer pedido',1],['esperar',400]]; frase=''
                     mt1=re.search(r'se tocó «([^»]+)» (una|dos|tres) ve',nxt0)
                     mt2=re.search(r'tocar «([^»]+)» (?:sumó|y ese primer clic)|se pidió al tocar «([^»]+)»',nxt0)
                     mt3=re.search(r'`localStorage\.setItem\(([^`]*)\)`',nxt0)

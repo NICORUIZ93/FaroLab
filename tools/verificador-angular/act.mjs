@@ -26,6 +26,8 @@ try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'afuera') { await p.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur()); }
   if (tipo === 'elegir') { await p.locator('select').first().selectOption({ label: valor }); }
   if (tipo === 'tocarRapido') { await p.getByRole('button', { name: valor, exact: true }).first().click(); continue; }
+  if (tipo === 'tecla') { await p.keyboard.press(valor); await p.waitForTimeout(120); continue; }
+  if (tipo === 'tocarTexto') { await p.getByText(valor, { exact: true }).first().click(); }
   if (tipo === 'js') { await p.evaluate(valor); continue; }
   if (tipo === 'tocarN') { await p.getByRole('button', { name: valor, exact: true }).nth(veces).click(); }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
