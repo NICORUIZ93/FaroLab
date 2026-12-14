@@ -6,37 +6,48 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Tu primer programa en Dart en 3 líneas (sin pantallas todavía)",
+     "title": "Instalación desde cero y tu primer programa en Dart en 3 líneas",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-tu-primer-programa-en-dart-en-3-lineas-sin-pantallas-todavia"
+      "fragment": "tema-1-instalacion-desde-cero-y-tu-primer-programa-en-dart-en-3-lineas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Cajas de datos (final, var), listas y funciones con etiquetas",
+     "title": "Variables (`final`, `const`, `var`) y tipos seguros en Dart 3",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 2,
-      "fragment": "tema-2-cajas-de-datos-final-var-listas-y-funciones-con-etiquetas"
+      "fragment": "tema-2-variables-final-const-var-y-tipos-seguros-en-dart-3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evitar sorpresas con datos vacíos: Null Safety explicado fácil",
+     "title": "Listas, mapas y funciones con parámetros nombrados (`required`)",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 3,
-      "fragment": "tema-3-evitar-sorpresas-con-datos-vacios-null-safety-explicado-facil"
+      "fragment": "tema-3-listas-mapas-y-funciones-con-parametros-nombrados-required"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Null Safety sin sorpresas (`?`, `??`, `?.`) y el peligro de `!`",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 4,
+      "fragment": "tema-4-null-safety-sin-sorpresas-y-el-peligro-de"
      },
      "sources": [],
      "courseSources": []
@@ -47,37 +58,48 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Clases Dart inmutables, constructores const y clases selladas",
+     "title": "Clases Dart inmutables, constructores `const` y `copyWith`",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-clases-dart-inmutables-constructores-const-y-clases-selladas"
+      "fragment": "tema-1-clases-dart-inmutables-constructores-const-y-copywith"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Asincronía sin congelar pantallas: Future, async y await",
+     "title": "Clases selladas (`sealed class`) y `switch` exhaustivo en Dart 3",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-asincronia-sin-congelar-pantallas-future-async-y-await"
+      "fragment": "tema-2-clases-selladas-sealed-class-y-switch-exhaustivo-en-dart-3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tu primera app Flutter real: MaterialApp, Scaffold y árbol de widgets",
+     "title": "Asincronía sin congelar pantallas: `Future`, `async`, `await` y `try/catch`",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-tu-primera-app-flutter-real-materialapp-scaffold-y-arbol-de-widgets"
+      "fragment": "tema-3-asincronia-sin-congelar-pantallas-future-async-await-y-try-catch"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tu primera app Flutter real (`aurora_app`): `MaterialApp`, `Scaffold` y `flutter test`",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-tu-primera-app-flutter-real-aurora-app-materialapp-scaffold-y-flutter-test"
      },
      "sources": [],
      "courseSources": []
@@ -88,37 +110,48 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "La regla de oro del layout: Constraints go down, Sizes go up",
+     "title": "La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded`",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-la-regla-de-oro-del-layout-constraints-go-down-sizes-go-up"
+      "fragment": "tema-1-la-regla-de-oro-del-layout-constraints-go-down-sizes-go-up-y-expanded"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Listas de alto rendimiento con ListView.builder (render perezoso)",
+     "title": "Tarjetas componibles con `Card`, `Row`, `Column` y `const`",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-listas-de-alto-rendimiento-con-listview-builder-render-perezoso"
+      "fragment": "tema-2-tarjetas-componibles-con-card-row-column-y-const"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Diseño adaptativo con LayoutBuilder (móvil vs tablet/web)",
+     "title": "Listas de alto rendimiento con `ListView.builder` (render perezoso)",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-diseno-adaptativo-con-layoutbuilder-movil-vs-tablet-web"
+      "fragment": "tema-3-listas-de-alto-rendimiento-con-listview-builder-render-perezoso"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diseño adaptativo con `LayoutBuilder` (móvil 390 px vs tablet 900 px)",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-diseno-adaptativo-con-layoutbuilder-movil-390-px-vs-tablet-900-px"
      },
      "sources": [],
      "courseSources": []
@@ -129,10 +162,10 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "StatelessWidget vs StatefulWidget y ciclo de vida (initState / dispose)",
+     "title": "`StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`)",
      "status": "actual",
      "current": {
       "module": "3",
@@ -143,23 +176,34 @@
      "courseSources": []
     },
     {
-     "title": "Formularios profesionales con Form, GlobalKey<FormState> y TextFormField",
+     "title": "Interacción con `setState` en `SelectorCantidad` y prueba con `WidgetTester`",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-formularios-profesionales-con-form-globalkey-formstate-y-textformfield"
+      "fragment": "tema-2-interaccion-con-setstate-en-selectorcantidad-y-prueba-con-widgettester"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Elevar estado (Lifting State Up) y cuándo pasar a gestión global",
+     "title": "Formularios reales con `Form`, `GlobalKey<FormState>` y `TextFormField`",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-elevar-estado-lifting-state-up-y-cuando-pasar-a-gestion-global"
+      "fragment": "tema-3-formularios-reales-con-form-globalkey-formstate-y-textformfield"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Elevar estado (*Lifting State Up*) y valores derivados sin estado duplicado",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-elevar-estado-lifting-state-up-y-valores-derivados-sin-estado-duplicado"
      },
      "sources": [],
      "courseSources": []

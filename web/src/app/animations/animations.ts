@@ -118,6 +118,10 @@ import { SB23_OPENAPI_ALTA, SB23_OPENAPI_ERRORES, SB23_OPENAPI_JWT, SB23_OPENAPI
 import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_RECORD, SB24_LOMBOK_SEGURAS } from './codigo-vivo/spring-boot-24-lombok';
 import { SB25_MAPSTRUCT_IMPL, SB25_MAPSTRUCT_MAPPER, SB25_MAPSTRUCT_ORDEN, SB25_MAPSTRUCT_PORQUE, SB25_MAPSTRUCT_UNMAPPED } from './codigo-vivo/spring-boot-25-mapstruct';
 import { SB26_CALIDAD_CI, SB26_CALIDAD_VIVO, SB26_CHECKSTYLE, SB26_SONARQUBE, SB26_SPOTLESS } from './codigo-vivo/spring-boot-26-calidad';
+import { FL00_COLECCIONES_FUNCIONES, FL00_HOLA_DART, FL00_NULL_SAFETY, FL00_VARIABLES_FINAL } from './codigo-vivo/flutter-00';
+import { FL01_CONST_COPYWITH, FL01_FUTURE_ASYNC, FL01_PRIMERA_APP_SCAFFOLD, FL01_SEALED_SWITCH } from './codigo-vivo/flutter-01';
+import { FL02_CONSTRAINTS_EXPANDED, FL02_LAYOUT_BUILDER, FL02_LISTVIEW_BUILDER, FL02_TARJETA_PRODUCTO } from './codigo-vivo/flutter-02';
+import { FL03_FORM_GLOBALKEY, FL03_LIFTING_STATE, FL03_SELECTOR_SETSTATE, FL03_STATEFUL_CICLO_VIDA } from './codigo-vivo/flutter-03';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -886,4 +890,20 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb26-checkstyle': { title: ANIMATION_TITLES['sb26-checkstyle'], component: CodigoVivoComponent, inputs: { config: SB26_CHECKSTYLE } },
   'sb26-sonarqube': { title: ANIMATION_TITLES['sb26-sonarqube'], component: CodigoVivoComponent, inputs: { config: SB26_SONARQUBE } },
   'sb26-calidad-vivo': { title: ANIMATION_TITLES['sb26-calidad-vivo'], component: CodigoVivoComponent, inputs: { config: SB26_CALIDAD_VIVO } },
+  'fl00-hola-dart': { title: ANIMATION_TITLES['fl00-hola-dart'], component: CodigoVivoComponent, inputs: { config: FL00_HOLA_DART } },
+  'fl00-variables-final': { title: ANIMATION_TITLES['fl00-variables-final'], component: CodigoVivoComponent, inputs: { config: FL00_VARIABLES_FINAL } },
+  'fl00-colecciones-funciones': { title: ANIMATION_TITLES['fl00-colecciones-funciones'], component: CodigoVivoComponent, inputs: { config: FL00_COLECCIONES_FUNCIONES } },
+  'fl00-null-safety': { title: ANIMATION_TITLES['fl00-null-safety'], component: CodigoVivoComponent, inputs: { config: FL00_NULL_SAFETY } },
+  'fl01-const-copywith': { title: ANIMATION_TITLES['fl01-const-copywith'], component: CodigoVivoComponent, inputs: { config: FL01_CONST_COPYWITH } },
+  'fl01-sealed-switch': { title: ANIMATION_TITLES['fl01-sealed-switch'], component: CodigoVivoComponent, inputs: { config: FL01_SEALED_SWITCH } },
+  'fl01-future-async': { title: ANIMATION_TITLES['fl01-future-async'], component: CodigoVivoComponent, inputs: { config: FL01_FUTURE_ASYNC } },
+  'fl01-primera-app-scaffold': { title: ANIMATION_TITLES['fl01-primera-app-scaffold'], component: CodigoVivoComponent, inputs: { config: FL01_PRIMERA_APP_SCAFFOLD } },
+  'fl02-constraints-expanded': { title: ANIMATION_TITLES['fl02-constraints-expanded'], component: CodigoVivoComponent, inputs: { config: FL02_CONSTRAINTS_EXPANDED } },
+  'fl02-tarjeta-producto': { title: ANIMATION_TITLES['fl02-tarjeta-producto'], component: CodigoVivoComponent, inputs: { config: FL02_TARJETA_PRODUCTO } },
+  'fl02-listview-builder': { title: ANIMATION_TITLES['fl02-listview-builder'], component: CodigoVivoComponent, inputs: { config: FL02_LISTVIEW_BUILDER } },
+  'fl02-layout-builder': { title: ANIMATION_TITLES['fl02-layout-builder'], component: CodigoVivoComponent, inputs: { config: FL02_LAYOUT_BUILDER } },
+  'fl03-stateful-ciclo-vida': { title: ANIMATION_TITLES['fl03-stateful-ciclo-vida'], component: CodigoVivoComponent, inputs: { config: FL03_STATEFUL_CICLO_VIDA } },
+  'fl03-selector-setstate': { title: ANIMATION_TITLES['fl03-selector-setstate'], component: CodigoVivoComponent, inputs: { config: FL03_SELECTOR_SETSTATE } },
+  'fl03-form-globalkey': { title: ANIMATION_TITLES['fl03-form-globalkey'], component: CodigoVivoComponent, inputs: { config: FL03_FORM_GLOBALKEY } },
+  'fl03-lifting-state': { title: ANIMATION_TITLES['fl03-lifting-state'], component: CodigoVivoComponent, inputs: { config: FL03_LIFTING_STATE } },
 };

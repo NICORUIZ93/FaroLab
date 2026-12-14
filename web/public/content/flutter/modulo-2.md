@@ -1,85 +1,187 @@
 # Módulo 2: Widgets y Layout responsive: restricciones, Row/Column y ListView
 
-## Aprende construyendo
+> **Objetivo del módulo:** Dominar el algoritmo de layout de Flutter (**Constraints go down, Sizes go up**), crear el componente reutilizable `TarjetaProducto` sin `RenderFlex overflow`, renderizar catálogos con `ListView.builder` y adaptar la interfaz entre móvil y tablet con `LayoutBuilder`.
 
-### Tema 1: La regla de oro del layout: Constraints go down, Sizes go up · Básico · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded` · Fundamentos · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- explicar por qué un `Container(width: 100)` a veces ignora su tamaño (cuando su padre le impone restricciones estrictas)
-- evitar el famoso error `A RenderFlex overflowed by XX pixels` usando `Expanded` y `Flexible` dentro de `Row`/`Column`
-- diagnosticar tamaños reales en el inspector de Flutter
+#### Explicación
 
-**Problema real:** Colocas un texto largo dentro de un `Row` junto a un precio; en teléfonos pequeños aparece la franja amarilla y negra `BOTTOM/RIGHT OVERFLOWED BY 42 PIXELS`.
+En CSS o HTML muchos tamaños se ajustan solos; en Flutter todo sigue una negociación estricta en tres pasos: **el padre pasa restricciones máximas hacia abajo (`BoxConstraints`), el hijo elige su tamaño dentro de ellas y el padre decide las coordenadas donde dibujarlo**.
 
-#### Cómo funciona
+Cuando colocas un texto largo dentro de un **`Row`** sin acotar su ancho, el texto exige su ancho completo y provoca la clásica franja amarilla y negra **`A RenderFlex overflowed`**. Envolver el bloque flexible en **`Expanded`** entrega exactamente el espacio sobrante.
+
+#### Ejemplos
+
+```animacion
+fl02-constraints-expanded
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart TD
-  P["Padre (ej. pantalla 390px)"] -->|"1. Constraints go down (0..390px)"| C["Hijo (Row / Card)"]
-  C -->|"2. Size goes up (elige 358 x 72px)"| P
-  P -->|"3. Padre coloca al hijo en (x, y)"| Pos["Dibujado sin overflow"]
+  P["Padre (ej. tarjeta 320px)"] -->|"1. Constraints go down (maxWidth=320)"| R["Row"]
+  R -->|"2. Expanded cede resto tras avatar + precio"| E["Column (Text ellipsis)"]
+  E -->|"3. Size goes up dentro del límite"| P
 ```
 
-1. **Envolver textos variables en `Expanded` dentro de `Row`:** Impide que nombres largos empujen al precio fuera de la pantalla.
-2. **Usar `SizedBox` para espaciado:** `const SizedBox(width: 12)` es más ligero y explícito que un `Container` vacío.
-3. **Evitar `ListView` sin límite dentro de `Column`:** Si pones un `ListView` dentro de una `Column`, envuélvelo en `Expanded` para darle altura finita.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`BoxConstraints`:** Rango de `minWidth`, `maxWidth`, `minHeight` y `maxHeight` que un widget padre impone a su hijo.
-- **`Expanded`:** Widget que indica a un hijo de `Row` o `Column` ocupar todo el espacio disponible restante en el eje principal.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Expanded` | Fuerza a un hijo de `Row`/`Column` a usar solo el espacio sobrante | Un texto largo desborda la pantalla por la derecha (`RenderFlex overflow`) |
+| `maxLines: 1` + `TextOverflow.ellipsis` | Trunca con `...` en lugar de crecer verticalmente sin límite | Nombres extensos deforman la altura uniforme de las tarjetas |
+| `SizedBox` | Espaciado ligero y constante sin envoltorios extra | Usar `Container` vacío añade nodos y código innecesario |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/tarjeta_producto.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Fragmento clave dentro de `TarjetaProducto` (`Row` seguro en 320 px):**
 
 ```dart
-import 'package:flutter/material.dart';
+Row(
+  children: [
+    const CircleAvatar(child: Icon(Icons.coffee)),
+    const SizedBox(width: 12),
+    // Expanded acota el ancho al sobrante entre avatar y precio evitando RenderFlex overflow
+    Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(producto.nombre, maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(producto.sku, style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+    ),
+    const SizedBox(width: 8),
+    Text(precioFormateado),
+  ],
+)
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test
+```
+
+```salida
+00:00 +1: M2: TarjetaProducto trunca nombres largos sin RenderFlex overflow
+```
+
+#### Comprueba que funciona
+
+1. Confirma en la prueba unitaria de ancho estrecho (`320 px`) que `tester.takeException()` devuelve `null`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `Expanded(...)` dejando el `Column` directo dentro del `Row` y ejecuta `flutter test` para provocar el fallo real `A RenderFlex overflowed on the right`.
+
+---
+
+### Tema 2: Tarjetas componibles con `Card`, `Row`, `Column` y `const` · Fundamentos · 40 min
+
+#### Explicación
+
+Mantener todo el marcado visual dentro de una sola pantalla hace que `build()` crezca a cientos de líneas difíciles de depurar. La práctica idiomática en Flutter es extraer piezas pequeñas como **`StatelessWidget`** independientes con **`super.key`** y constructor **`const`**.
+
+Para que toda la tarjeta responda al toque con efecto Material e incluya callback opcional (`VoidCallback?`), combinamos **`Card`** con **`InkWell`**.
+
+#### Ejemplos
+
+```animacion
+fl02-tarjeta-producto
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `super.key` | Identifica cada tarjeta si la lista se filtra o reordena | Flutter podría reutilizar estados equivocados al animar |
+| `InkWell` | Da respuesta visual táctil respetando los bordes de la tarjeta | El usuario toca la tarjeta sin feedback ni acción |
+| `Producto` en `models/producto.dart` | Comparte el mismo modelo inmutable entre catálogo y formulario | Duplicarías `sku`/`nombre`/`precioCentavos` en cada widget |
+
+**Archivo completo en `Red de seguridad` — `lib/widgets/tarjeta_producto.dart`:**
+
+<details>
+<summary>Red de seguridad: lib/models/producto.dart y lib/widgets/tarjeta_producto.dart</summary>
+
+```dart
+class Producto {
+  // Campos final permiten instancias const canónicas reutilizables en el árbol de widgets
+  final String sku;
+  final String nombre;
+  final int precioCentavos;
+
+  const Producto({
+    required this.sku,
+    required this.nombre,
+    required this.precioCentavos,
+  });
+
+  // copyWith devuelve una nueva instancia para actualizar estado sin mutar objetos previos
+  Producto copyWith({String? nombre, int? precioCentavos}) {
+    return Producto(
+      sku: sku,
+      nombre: nombre ?? this.nombre,
+      precioCentavos: precioCentavos ?? this.precioCentavos,
+    );
+  }
+}
+```
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import '../models/producto.dart';
 
 class TarjetaProducto extends StatelessWidget {
-  final String nombre;
-  final String sku;
-  final int precioCentavos;
-  const TarjetaProducto({super.key, required this.nombre, required this.sku, required this.precioCentavos});
+  final Producto producto;
+  final VoidCallback? alSeleccionar;
+
+  // super.key preserva identidad del elemento al reordenar listas dinámicas
+  const TarjetaProducto({
+    super.key,
+    required this.producto,
+    this.alSeleccionar,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final precioFormateado = '\$${(producto.precioCentavos / 100).toStringAsFixed(2)}';
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: [
-            const CircleAvatar(child: Icon(Icons.coffee)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(nombre, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium),
-                  Text(sku, style: Theme.of(context).textTheme.bodySmall),
-                ],
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: InkWell(
+        onTap: alSeleccionar,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              const CircleAvatar(child: Icon(Icons.coffee)),
+              const SizedBox(width: 12),
+              // Expanded limita el ancho del texto al espacio sobrante para evitar RenderFlex overflow
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      producto.nombre,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      producto.sku,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text('\$${(precioCentavos / 100).toStringAsFixed(2)}',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-          ],
+              const SizedBox(width: 8),
+              Text(
+                precioFormateado,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -87,231 +189,145 @@ class TarjetaProducto extends StatelessWidget {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+</details>
 
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze
 ```
 
-Combinar `Expanded` + `maxLines: 1` + `TextOverflow.ellipsis` garantiza que incluso un nombre de 80 caracteres jamás produzca overflow en pantallas angostas.
-
-**Salida esperada:**
-```text
+```salida
 Analyzing aurora_app...
-No issues found!
+No issues found! (ran in 3.5s)
 ```
 
-> **Trampa común:** Poner un `ListView` directamente como hijo de `Column` sin `Expanded`: lanza `Vertical viewport was given unbounded height`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Franja amarilla/negra en un `Row`:** Envuelve el hijo flexible (generalmente el `Text` o `Column` del medio) en `Expanded`.
+1. Crea `lib/models/producto.dart` y `lib/widgets/tarjeta_producto.dart` en `aurora_app`.
+2. Ejecuta `flutter analyze` y confirma `No issues found!`.
+3. **Rompe y comprueba · 2 min:** cambia `borderRadius: BorderRadius.circular(12)` o quita `const` en `CircleAvatar` y verifica cómo `flutter analyze` sugiere mantener constructores `const`.
 
-#### Ejercicio verificable 1
-¿Cuál es la regla fundamental de layout de Flutter sobre restricciones, tamaños y posiciones?
+---
 
-**Respuesta esperada:** Las restricciones bajan (constraints go down), los tamaños suben (sizes go up) y el padre posiciona al hijo
+### Tema 3: Listas de alto rendimiento con `ListView.builder` (render perezoso) · Fundamentos · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Listas de alto rendimiento con ListView.builder (render perezoso) · Básico · 45 min
+Construir un `Column` dentro de `SingleChildScrollView` instancia de golpe cada producto aunque haya miles fuera de la pantalla, disparando memoria y tiempo de arranque.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+**`ListView.builder`** construye bajo demanda únicamente los elementos visibles en el viewport actual (más un pequeño colchón de scroll), manteniendo 60 FPS tanto con 3 productos como con 10.000. Al ir dentro de una `Column`, necesita **`Expanded`** para recibir una altura finita.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- construir listas largas con `ListView.builder` creando únicamente los elementos visibles en pantalla
-- evitar `Column` dentro de `SingleChildScrollView` para catálogos de cientos de productos
-- añadir separadores o cabeceras limpias sin afectar los 60 fps
+#### Ejemplos
 
-**Problema real:** El catálogo crece a 500 productos construidos dentro de un `SingleChildScrollView -> Column` y la app empieza a dar tirones al abrir la pantalla.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Data["List<Producto> (500 ítems)"] --> LV["ListView.builder (itemCount: 500)"]
-  LV -->|"Construye solo índices visibles 0..9"| Screen["60 fps constantes"]
+```animacion
+fl02-listview-builder
 ```
 
-1. **Pasar `itemCount` y `itemBuilder`:** `ListView.builder(itemCount: productos.length, itemBuilder: (ctx, i) => ...)`
-2. **Evitar `shrinkWrap: true` en listas largas:** `shrinkWrap: true` obliga a medir todos los ítems de golpe anulando el render perezoso.
-3. **Usar `CustomScrollView` + `SliverList` si combinas cabecera y lista:** Mantiene 100 % render perezoso en pantallas complejas.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`shrinkWrap: true`:** Opción costosa que fuerza a calcular la altura total de todos los ítems; evitarla en listas grandes.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ListView.builder` | Instancia tarjetas perezosamente según desplazamiento | Construye toda la lista en memoria al abrir la pantalla |
+| `Expanded` envolviendo la lista | Entrega altura acotada cuando comparte pantalla con una barra inferior | `Column` + `ListView` lanza `Vertical viewport was given unbounded height` |
+| `itemCount` | Indica a Flutter exactamente cuándo termina el scroll | Si falta, `itemBuilder` intentaría leer índices fuera de rango |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/pages
-```
-
-**Paso 2 — Escribe `aurora_app/lib/pages/catalogo_lista_page.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Uso dentro de `lib/screens/catalogo_screen.dart`:**
 
 ```dart
-import 'package:flutter/material.dart';
-import '../widgets/tarjeta_producto.dart';
+// Expanded da altura finita al ListView dentro de una Column con pie fijo
+Expanded(
+  // ListView.builder solo construye tarjetas visibles en pantalla (render perezoso)
+  child: ListView.builder(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    itemCount: widget.productos.length,
+    itemBuilder: (_, i) => TarjetaProducto(
+      producto: widget.productos[i],
+      alSeleccionar: () => setState(() => _indiceActivo = i),
+    ),
+  ),
+)
+```
 
-class CatalogoListaPage extends StatelessWidget {
-  const CatalogoListaPage({super.key});
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "AuroraApp renderiza"
+```
 
-  static const _items = [
-    ('CAF-001', 'Café Aurora 500g', 1490),
-    ('TAZ-002', 'Taza Cerámica Mate', 2990),
-    ('MOL-003', 'Molinillo Manual Acero', 8990),
-  ];
+```salida
+00:00 +0: M1: AuroraApp renderiza MaterialApp, AppBar y catálogo inicial
+```
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Catálogo Aurora')),
-      body: ListView.builder(
-        itemCount: _items.length,
-        itemBuilder: (context, index) {
-          final (sku, nombre, precio) = _items[index];
-          return TarjetaProducto(sku: sku, nombre: nombre, precioCentavos: precio);
-        },
+[Laboratorio visual interactivo: Árbol de Widgets y Layout Row/Column en vivo](/visuals/temas/flutter/widgets-estado-layout.html)
+
+#### Comprueba que funciona
+
+1. Verifica que la lista inicial carga `CAF-001` dentro de `ListView.builder`.
+2. **Rompe y comprueba · 2 min:** quita `Expanded` alrededor de `LayoutBuilder` en `CatalogoScreen` y corre `flutter test` para observar `Vertical viewport was given unbounded height`.
+
+---
+
+### Tema 4: Diseño adaptativo con `LayoutBuilder` (móvil 390 px vs tablet 900 px) · Aplicación · 45 min
+
+#### Explicación
+
+En un teléfono de `390 px`, una sola columna se lee cómoda; en una tablet o navegador de `900 px`, ver tarjetas anchísimas de lado a lado desperdicia pantalla.
+
+**`LayoutBuilder`** consulta **`constraints.maxWidth`** del contenedor padre real (no toda la ventana global) y alterna automáticamente entre **`ListView.builder`** (`< 700 px`) y **`GridView.builder`** de `2` columnas (`>= 700 px`).
+
+#### Ejemplos
+
+```animacion
+fl02-layout-builder
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `LayoutBuilder` | Mide el espacio disponible real para el widget, incluso dividido | Usar `MediaQuery` global falla si el widget vive en un panel lateral |
+| `constraints.maxWidth >= 700` | Umbral claro para cambiar entre 1 columna y cuadrícula | Muestra diseño móvil estirado en tablet/web |
+| `mainAxisExtent: 92` | Fija altura exacta de cada celda del `GridView` sin distorsión | Relación de aspecto variable haría tarjetas altísimas en monitores grandes |
+
+**Fragmento adaptativo de `CatalogoScreen`:**
+
+```dart
+LayoutBuilder(
+  builder: (context, constraints) {
+    final esPantallaAncha = constraints.maxWidth >= 700;
+    if (esPantallaAncha) {
+      // GridView.builder renderiza solo tarjetas visibles en tablet/escritorio
+      return GridView.builder(
+        padding: const EdgeInsets.all(8),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisExtent: 92,
+        ),
+        itemCount: widget.productos.length,
+        itemBuilder: (_, i) => TarjetaProducto(
+          producto: widget.productos[i],
+          alSeleccionar: () => setState(() => _indiceActivo = i),
+        ),
+      );
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      itemCount: widget.productos.length,
+      itemBuilder: (_, i) => TarjetaProducto(
+        producto: widget.productos[i],
+        alSeleccionar: () => setState(() => _indiceActivo = i),
       ),
     );
-  }
-}
+  },
+)
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "LayoutBuilder"
 ```
 
-Usamos un *Record* de Dart 3 (`final (sku, nombre, precio) = _items[index];`) para desestructurar cada producto y pasarlo limpio a `TarjetaProducto`.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M2: LayoutBuilder cambia de ListView en 390px a GridView en 900px
 ```
 
-> **Trampa común:** Anidar un `ListView.builder(shrinkWrap: true)` dentro de otro `ListView`: destruye el rendimiento porque instancia todos los hijos de golpe.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error `RangeError (index)`:** Revisa que `itemCount` coincide exactamente con `lista.length`.
-
-#### Ejercicio verificable 2
-¿Por qué `ListView.builder` rinde mucho mejor que `SingleChildScrollView` + `Column` en un catálogo de 500 productos?
-
-**Respuesta esperada:** Porque construye de forma perezosa solo los widgets visibles en pantalla en lugar de instanciar los 500 de golpe
-
-</details>
-
-### Tema 3: Diseño adaptativo con LayoutBuilder (móvil vs tablet/web) · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- elegir entre `LayoutBuilder` (ancho disponible del componente) y `MediaQuery` (tamaño total de ventana)
-- cambiar automáticamente de 1 columna en teléfono a cuadrícula de 2–3 columnas en tablet o escritorio
-- reutilizar los mismos widgets de negocio sin duplicar pantallas
-
-**Problema real:** En tablet y web las tarjetas de producto se estiran a 1,200 píxeles de ancho quedando desproporcionadas y vacías.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  LB["LayoutBuilder(constraints.maxWidth)"] -->|"maxWidth < 600"| Mob["ListView (1 columna móvil)"]
-  LB -->|"maxWidth >= 600"| Tab["GridView (2-3 columnas tablet/web)"]
-```
-
-1. **Medir con `LayoutBuilder`:** Es más componible que `MediaQuery.sizeOf(context)` porque funciona incluso dentro de paneles laterales divididos.
-2. **Definir puntos de quiebre (*breakpoints*) claros:** Compacto `< 600`, Mediano `600..840`, Expandido `>= 840` (guía Material 3).
-3. **Probar redimensionando la ventana:** En web o desktop arrastra el borde de la ventana para ver el salto fluido sin errores de overflow.
-
-#### Conceptos clave
-- **`LayoutBuilder`:** Widget constructor que entrega las `BoxConstraints` reales de su padre para construir layouts adaptativos.
-- **Breakpoint:** Ancho umbral (ej. `600 px`) a partir del cual cambia la disposición visual de columnas o navegación.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/catalogo_responsive.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-
-class CatalogoResponsive extends StatelessWidget {
-  final int itemCount;
-  final IndexedWidgetBuilder itemBuilder;
-  const CatalogoResponsive({super.key, required this.itemCount, required this.itemBuilder});
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 600) {
-          return ListView.builder(itemCount: itemCount, itemBuilder: itemBuilder);
-        }
-        final columnas = constraints.maxWidth >= 960 ? 3 : 2;
-        return GridView.builder(
-          padding: const EdgeInsets.all(12),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columnas,
-            childAspectRatio: 3.2,
-          ),
-          itemCount: itemCount,
-          itemBuilder: itemBuilder,
-        );
-      },
-    );
-  }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-cd aurora_app && flutter analyze
-```
-
-El mismo `itemBuilder` alimenta tanto `ListView.builder` en móvil (`< 600 px`) como `GridView.builder` de 2 o 3 columnas en tablet y escritorio.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-**Trampa común:** Llamar a `MediaQuery.of(context).size` cuando solo necesitas el ancho: suscribe el widget a cambios de teclado o densidad; usa `MediaQuery.sizeOf(context)` o `LayoutBuilder`.
-
-**Si algo falla:**
-- **Las tarjetas en `GridView` se ven cortadas verticalmente:** Ajusta `childAspectRatio` o usa `mainAxisExtent: 92` para fijar una altura cómoda en píxeles.
-
-#### Ejercicio verificable 3
-¿Por qué suele preferirse `LayoutBuilder` frente a `MediaQuery.of(context).size` para decidir columnas dentro de un componente reutilizable?
-
-**Respuesta esperada:** Porque LayoutBuilder mide el espacio real asignado al componente por su padre y no reconstruye por cambios globales irrelevantes
-
-</details>
-
-#### Detecta el error
-Se modifica una lista dentro de un widget sin envolver el cambio en `setState()` (o estado reactivo), dejando la interfaz congelada.
-
+1. Ejecuta la prueba de `LayoutBuilder` simulando `390x800` y `900x800` y verifica que cambia entre `ListView` y `GridView`.
+2. **Rompe y comprueba · 2 min:** sube el umbral de `700` a `1200` y verifica en `flutter test` que la prueba de tablet a `900 px` detecta la falta del `GridView`.

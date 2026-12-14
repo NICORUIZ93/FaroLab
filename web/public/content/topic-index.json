@@ -4214,58 +4214,74 @@
   "flutter": {
     "0": [
       {
-        "title": "Tu primer programa en Dart en 3 líneas (sin pantallas todavía)",
-        "fragment": "tema-1-tu-primer-programa-en-dart-en-3-lineas-sin-pantallas-todavia"
+        "title": "Instalación desde cero y tu primer programa en Dart en 3 líneas",
+        "fragment": "tema-1-instalacion-desde-cero-y-tu-primer-programa-en-dart-en-3-lineas"
       },
       {
-        "title": "Cajas de datos (final, var), listas y funciones con etiquetas",
-        "fragment": "tema-2-cajas-de-datos-final-var-listas-y-funciones-con-etiquetas"
+        "title": "Variables (`final`, `const`, `var`) y tipos seguros en Dart 3",
+        "fragment": "tema-2-variables-final-const-var-y-tipos-seguros-en-dart-3"
       },
       {
-        "title": "Evitar sorpresas con datos vacíos: Null Safety explicado fácil",
-        "fragment": "tema-3-evitar-sorpresas-con-datos-vacios-null-safety-explicado-facil"
+        "title": "Listas, mapas y funciones con parámetros nombrados (`required`)",
+        "fragment": "tema-3-listas-mapas-y-funciones-con-parametros-nombrados-required"
+      },
+      {
+        "title": "Null Safety sin sorpresas (`?`, `??`, `?.`) y el peligro de `!`",
+        "fragment": "tema-4-null-safety-sin-sorpresas-y-el-peligro-de"
       }
     ],
     "1": [
       {
-        "title": "Clases Dart inmutables, constructores const y clases selladas",
-        "fragment": "tema-1-clases-dart-inmutables-constructores-const-y-clases-selladas"
+        "title": "Clases Dart inmutables, constructores `const` y `copyWith`",
+        "fragment": "tema-1-clases-dart-inmutables-constructores-const-y-copywith"
       },
       {
-        "title": "Asincronía sin congelar pantallas: Future, async y await",
-        "fragment": "tema-2-asincronia-sin-congelar-pantallas-future-async-y-await"
+        "title": "Clases selladas (`sealed class`) y `switch` exhaustivo en Dart 3",
+        "fragment": "tema-2-clases-selladas-sealed-class-y-switch-exhaustivo-en-dart-3"
       },
       {
-        "title": "Tu primera app Flutter real: MaterialApp, Scaffold y árbol de widgets",
-        "fragment": "tema-3-tu-primera-app-flutter-real-materialapp-scaffold-y-arbol-de-widgets"
+        "title": "Asincronía sin congelar pantallas: `Future`, `async`, `await` y `try/catch`",
+        "fragment": "tema-3-asincronia-sin-congelar-pantallas-future-async-await-y-try-catch"
+      },
+      {
+        "title": "Tu primera app Flutter real (`aurora_app`): `MaterialApp`, `Scaffold` y `flutter test`",
+        "fragment": "tema-4-tu-primera-app-flutter-real-aurora-app-materialapp-scaffold-y-flutter-test"
       }
     ],
     "2": [
       {
-        "title": "La regla de oro del layout: Constraints go down, Sizes go up",
-        "fragment": "tema-1-la-regla-de-oro-del-layout-constraints-go-down-sizes-go-up"
+        "title": "La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded`",
+        "fragment": "tema-1-la-regla-de-oro-del-layout-constraints-go-down-sizes-go-up-y-expanded"
       },
       {
-        "title": "Listas de alto rendimiento con ListView.builder (render perezoso)",
-        "fragment": "tema-2-listas-de-alto-rendimiento-con-listview-builder-render-perezoso"
+        "title": "Tarjetas componibles con `Card`, `Row`, `Column` y `const`",
+        "fragment": "tema-2-tarjetas-componibles-con-card-row-column-y-const"
       },
       {
-        "title": "Diseño adaptativo con LayoutBuilder (móvil vs tablet/web)",
-        "fragment": "tema-3-diseno-adaptativo-con-layoutbuilder-movil-vs-tablet-web"
+        "title": "Listas de alto rendimiento con `ListView.builder` (render perezoso)",
+        "fragment": "tema-3-listas-de-alto-rendimiento-con-listview-builder-render-perezoso"
+      },
+      {
+        "title": "Diseño adaptativo con `LayoutBuilder` (móvil 390 px vs tablet 900 px)",
+        "fragment": "tema-4-diseno-adaptativo-con-layoutbuilder-movil-390-px-vs-tablet-900-px"
       }
     ],
     "3": [
       {
-        "title": "StatelessWidget vs StatefulWidget y ciclo de vida (initState / dispose)",
+        "title": "`StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`)",
         "fragment": "tema-1-statelesswidget-vs-statefulwidget-y-ciclo-de-vida-initstate-dispose"
       },
       {
-        "title": "Formularios profesionales con Form, GlobalKey<FormState> y TextFormField",
-        "fragment": "tema-2-formularios-profesionales-con-form-globalkey-formstate-y-textformfield"
+        "title": "Interacción con `setState` en `SelectorCantidad` y prueba con `WidgetTester`",
+        "fragment": "tema-2-interaccion-con-setstate-en-selectorcantidad-y-prueba-con-widgettester"
       },
       {
-        "title": "Elevar estado (Lifting State Up) y cuándo pasar a gestión global",
-        "fragment": "tema-3-elevar-estado-lifting-state-up-y-cuando-pasar-a-gestion-global"
+        "title": "Formularios reales con `Form`, `GlobalKey<FormState>` y `TextFormField`",
+        "fragment": "tema-3-formularios-reales-con-form-globalkey-formstate-y-textformfield"
+      },
+      {
+        "title": "Elevar estado (*Lifting State Up*) y valores derivados sin estado duplicado",
+        "fragment": "tema-4-elevar-estado-lifting-state-up-y-valores-derivados-sin-estado-duplicado"
       }
     ],
     "4": [

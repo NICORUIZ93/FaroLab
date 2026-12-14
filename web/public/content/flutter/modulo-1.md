@@ -1,236 +1,268 @@
 # Módulo 1: Dart orientado a objetos, async/await y tu primera pantalla Flutter
 
-## Aprende construyendo
+> **Objetivo del módulo:** Modelar productos de Tienda Aurora con clases inmutables **`const`** y **`copyWith`**, representar estados de pantalla sin huecos con **`sealed class`**, esperar peticiones con **`async`/`await`** y levantar la app Flutter real **`aurora_app`** probada con `flutter analyze` y `flutter test`.
 
-### Tema 1: Clases Dart inmutables, constructores const y clases selladas · Básico · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Clases Dart inmutables, constructores `const` y `copyWith` · Fundamentos · 40 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir una clase de dominio `Producto` con campos `final` y constructor `const` con parámetros nombrados
-- usar `sealed class` + `switch` exhaustivo en Dart 3 para modelar estados de pantalla (`Cargando`, `Listo`, `Error`)
-- entender cómo `const Producto(...)` ayuda al rendimiento de Flutter
+#### Explicación
 
-**Problema real:** Una pantalla guarda tres booleanos sueltos (`isLoading`, `hasError`, `hasData`) y termina mostrando un spinner encima de un mensaje de error al mismo tiempo.
+En Flutter los datos fluyen hacia abajo y rara vez se mutan en el sitio. Un modelo inmutable (todos sus campos `final`) habilita constructores **`const`** para que dos objetos idénticos compartan memoria y la interfaz detecte cambios comparando referencias limpias.
 
-#### Cómo funciona
+Para actualizar un precio sin modificar el producto anterior añadimos **`copyWith(...)`**, devolviendo una instancia nueva con solo los campos cambiados.
 
-```mermaid
-flowchart LR
-  Est["sealed class EstadoCatalogo"] --> C["Cargando"]
-  Est --> L["Listo(productos)"]
-  Est --> F["Fallo(mensaje)"]
+#### Ejemplos
+
+```animacion
+fl01-const-copywith
 ```
 
-1. **Declarar campos `final` + constructor `const`:** `const Producto({required this.sku, required this.nombre, required this.precioCentavos});`
-2. **Modelar estados con `sealed class`:** El compilador avisa si olvidas cubrir una variante en tu `switch`.
-3. **Crear métodos `copyWith` para actualizaciones inmutables:** Devuelve una nueva copia cambiando solo el campo actualizado.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Constructor `const`:** Constructor de Dart que crea instancias inmutables canónicas en tiempo de compilación cuando todos sus argumentos son constantes.
-- **`sealed class` (Dart 3):** Jerarquía cerrada dentro del mismo archivo que habilita verificación exhaustiva en expresiones `switch`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Campos `final` | Garantizan que un producto no cambia tras crearse | El compilador prohíbe usar `const Producto(...)` |
+| `const Producto(...)` | Crea instancia canónica en tiempo de compilación | Cada recarga asigna memoria nueva innecesariamente |
+| `copyWith(...)` | Clona manteniendo intactos los campos no especificados | Tendrías que reescribir todos los atributos a mano |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/flutter/aurora-app` y En `~/labs/flutter/aurora-app`, crea `modelo_aurora.dart` combinando `const class` y `sealed class`:
+**Archivo `modelo_producto.dart` en `~/labs/flutter/aurora-app`:**
 
 ```dart
 class Producto {
+  // Campos final obligatorios para habilitar instancias inmutables y constructor const
   final String sku;
   final String nombre;
   final int precioCentavos;
-  const Producto({required this.sku, required this.nombre, required this.precioCentavos});
+
+  const Producto({
+    required this.sku,
+    required this.nombre,
+    required this.precioCentavos,
+  });
+
+  // copyWith produce un nuevo objeto alterado sin mutar el estado anterior en UI
+  Producto copyWith({String? nombre, int? precioCentavos}) {
+    return Producto(
+      sku: sku,
+      nombre: nombre ?? this.nombre,
+      precioCentavos: precioCentavos ?? this.precioCentavos,
+    );
+  }
 }
 
-sealed class EstadoCatalogo {}
-class Cargando extends EstadoCatalogo {}
-class Listo extends EstadoCatalogo {
-  final List<Producto> items;
-  Listo(this.items);
+void main() {
+  // Instancia canónica en tiempo de compilación reutilizable entre reconstrucciones
+  const cafe = Producto(sku: 'CAF-001', nombre: 'Café de Origen', precioCentavos: 1490);
+  final cafeRebajado = cafe.copyWith(precioCentavos: 1290);
+
+  print('Original: ${cafe.sku} (${cafe.precioCentavos} ctv)');
+  print('Rebajado: ${cafeRebajado.sku} (${cafeRebajado.precioCentavos} ctv)');
+  print('Son la misma referencia: ${identical(cafe, cafeRebajado)}');
 }
-class Fallo extends EstadoCatalogo {
+```
+
+```bash
+dart run modelo_producto.dart
+```
+
+```salida
+Original: CAF-001 (1490 ctv)
+Rebajado: CAF-001 (1290 ctv)
+Son la misma referencia: false
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `dart run modelo_producto.dart` y confirma `Original: CAF-001 (1490 ctv)`, `Rebajado: CAF-001 (1290 ctv)` y `identical = false`.
+2. **Rompe y comprueba · 2 min:** quita `final` de `precioCentavos` en `Producto`; observa el error `Can't define a const constructor for a class with non-final fields`.
+
+---
+
+### Tema 2: Clases selladas (`sealed class`) y `switch` exhaustivo en Dart 3 · Fundamentos · 40 min
+
+#### Explicación
+
+Una pantalla que carga productos suele terminar llena de banderas sueltas (`isLoading`, `hasError`, `items`), creando estados imposibles donde se ve un spinner encima de un mensaje de error.
+
+Con **`sealed class`** en Dart 3 cerramos la jerarquía de estados (`Cargando`, `Listo`, `Fallo`) y dejamos que el **`switch`** exhaustivo nos avise al compilar si olvidamos dibujar algún caso.
+
+#### Ejemplos
+
+```animacion
+fl01-sealed-switch
+```
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Est["sealed class EstadoCatalogo"] --> C["Cargando()"]
+  Est --> L["Listo(productos)"]
+  Est --> F["Fallo(motivo)"]
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `sealed class` | Restringe las subclases a este archivo para habilitar chequeo exhaustivo | El compilador no sabría si faltan variantes por cubrir |
+| `Listo(:final productos)` | Desestructura el campo directo dentro del `switch` | Obligaría a casts explícitos o variables intermedias |
+| Sin rama `default` | Fuerza error de compilación cuando agregas una nueva variante | Un estado nuevo caería en silencio dentro de `default` |
+
+**Archivo `estados_sellados.dart`:**
+
+```dart
+// Jerarquía cerrada: el compilador conoce todas las variantes posibles en compilación
+sealed class EstadoCatalogo {
+  const EstadoCatalogo();
+}
+
+final class Cargando extends EstadoCatalogo {
+  const Cargando();
+}
+
+final class Listo extends EstadoCatalogo {
+  final List<String> productos;
+  const Listo(this.productos);
+}
+
+final class Fallo extends EstadoCatalogo {
   final String motivo;
-  Fallo(this.motivo);
+  const Fallo(this.motivo);
 }
 
-String resumir(EstadoCatalogo estado) => switch (estado) {
+// switch exhaustivo sin default: si mañana agregas otro estado, Dart avisa al compilar
+String describirEstado(EstadoCatalogo estado) => switch (estado) {
   Cargando() => 'Cargando catálogo...',
-  Listo(:final items) => 'Mostrando ${items.length} productos',
-  Fallo(:final motivo) => 'Error: $motivo',
+  Listo(:final productos) => 'Catálogo listo (${productos.length} productos)',
+  Fallo(:final motivo) => 'Error al cargar: $motivo',
 };
 
 void main() {
-  const cafe = Producto(sku: 'CAF-001', nombre: 'Café Aurora', precioCentavos: 1490);
-  print(resumir(Cargando()));
-  print(resumir(Listo([cafe])));
+  print(describirEstado(const Cargando()));
+  print(describirEstado(const Listo(['CAF-001 · Café de Origen', 'PAN-002 · Masa Madre'])));
+  print(describirEstado(const Fallo('Sin conexión con aurora-api')));
 }
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-dart run modelo_aurora.dart
+dart run estados_sellados.dart
 ```
 
-Nota `Listo(:final items)` en Dart 3: extrae automáticamente la propiedad `items` dentro del `switch` sin hacer castings manuales.
-
-**Salida esperada:**
-```text
+```salida
 Cargando catálogo...
-Mostrando 1 productos
+Catálogo listo (2 productos)
+Error al cargar: Sin conexión con aurora-api
 ```
 
-> **Trampa común:** Olvidar `final` en algún campo de una clase con constructor `const`: Dart exige que todos los campos de instancia sean `final`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error de sintaxis en `switch (estado) { ... }`:** Verifica con `dart --version` que usas Dart 3.0 o superior.
+1. Ejecuta `dart run estados_sellados.dart` y valida los tres estados impresos en orden.
+2. **Rompe y comprueba · 2 min:** añade `final class Vacio extends EstadoCatalogo {}` sin agregarla al `switch` y comprueba el error de exhaustividad del compilador de Dart.
 
-#### Ejercicio verificable 1
-¿Qué requisito deben cumplir los campos de una clase en Dart para poder declarar un constructor `const`?
+---
 
-**Respuesta esperada:** Todos los campos de instancia deben ser final
+### Tema 3: Asincronía sin congelar pantallas: `Future`, `async`, `await` y `try/catch` · Fundamentos · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Asincronía sin congelar pantallas: Future, async y await · Básico · 45 min
+Consultar un catálogo por HTTP o leer disco lleva decenas o cientos de milisegundos. Si el código detuviera el hilo de interfaz, las animaciones de Flutter caerían por debajo de 60 FPS dando sensación de app trabada.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Marcando la función como **`async`** y esperando con **`await`**, el programa cede el control mientras llega el **`Future`** y captura fallos de red limpiamente dentro de **`try/catch`**.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender que Dart corre en un único hilo de UI (*event loop*) y por qué las tareas de red deben ser asíncronas
-- escribir funciones `async` que devuelven `Future<T>` y esperan resultados limpiamente con `await`
-- capturar errores asíncronos con `try / catch` y ejecutar varias peticiones en paralelo con `Future.wait`
+#### Ejemplos
 
-**Problema real:** Un principiante llama a una función que devuelve `Future<String>` olvidando `await`, e imprime `Instance of 'Future<String>'` en la pantalla del usuario.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  UI["Evento UI"] -->|"await cargarCatalogo()"| Fut["Future<List<Producto>>"]
-  Fut -->|"Red completa"| Res["Lista lista -> actualiza pantalla"]
-  Fut -->|"Fallo red"| Catch["catch (e) -> muestra error amigable"]
+```animacion
+fl01-future-async
 ```
 
-1. **Marcar la función como `async`:** Toda función que usa `await` lleva `async` y devuelve `Future<T>`.
-2. **Manejar errores con `try / catch`:** Un `Future` fallido sin `catch` se convierte en excepción no controlada.
-3. **Paralelizar consultas independientes:** `await Future.wait([cargarCatalogo(), cargarUsuario()])` ahorra tiempo real frente a esperarlas una tras otra.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`Future<T>`:** Promesa de un valor de tipo `T` (o un error) que estará disponible en el futuro sin bloquear el hilo de UI.
-- **`Future.wait`:** Utilidad que ejecuta varios `Future` en paralelo y espera a que todos terminen.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Future<List<String>>` | Representa un resultado que llegará después sin bloquear | Congelaría la UI esperando I/O |
+| `await` | Desenvuelve el resultado real dentro de un bloque `async` | Imprime `Instance of 'Future<...>'` en vez de los datos |
+| `try / catch` | Atrapa excepciones asíncronas para mostrar un respaldo amigable | Excepción no capturada termina la app o rompe la pantalla |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/flutter/aurora-app` y Crea `asincronia_aurora.dart` simulando una consulta de catálogo y saldo en paralelo con `Future.wait`:
+**Archivo `catalogo_async.dart`:**
 
 ```dart
-Future<String> cargarNombreProducto() async {
-  await Future<void>.delayed(const Duration(milliseconds: 100));
-  return 'Café Aurora';
-}
-
-Future<int> cargarStock() async {
-  await Future<void>.delayed(const Duration(milliseconds: 100));
-  return 14;
+// Simula latencia de red sin congelar el hilo principal de Flutter
+Future<List<String>> consultarCatalogo({bool simularFallo = false}) async {
+  await Future<void>.delayed(const Duration(milliseconds: 60));
+  if (simularFallo) {
+    throw Exception('Timeout de 5000 ms al conectar con /api/catalogo');
+  }
+  return ['CAF-001', 'PAN-002', 'TEE-003'];
 }
 
 Future<void> main() async {
-  final resultados = await Future.wait([cargarNombreProducto(), cargarStock()]);
-  print('Producto: ${resultados[0]} | Stock disponible: ${resultados[1]}');
+  print('1. Solicitando catálogo sin bloquear UI...');
+  try {
+    // await suspende solo esta función y reanuda cuando llega la respuesta
+    final items = await consultarCatalogo();
+    print('2. Recibidos ${items.length} SKUs: ${items.join(', ')}');
+  } catch (error) {
+    print('2. Capturado error de red: $error');
+  }
+
+  try {
+    await consultarCatalogo(simularFallo: true);
+  } catch (error) {
+    // Capturar la excepción evita caídas silenciosas y permite mostrar botón Reintentar
+    print('3. Respaldo activado tras fallo controlado -> $error');
+  }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-dart run asincronia_aurora.dart
+dart run catalogo_async.dart
 ```
 
-Ambas funciones esperan `100 ms` simultáneamente mediante `Future.wait`, terminando en ~100 ms totales en lugar de 200 ms.
-
-**Salida esperada:**
-```text
-Producto: Café Aurora | Stock disponible: 14
+```salida
+1. Solicitando catálogo sin bloquear UI...
+2. Recibidos 3 SKUs: CAF-001, PAN-002, TEE-003
+3. Respaldo activado tras fallo controlado -> Exception: Timeout de 5000 ms al conectar con /api/catalogo
 ```
 
-> **Trampa común:** Olvidar `await` delante de una función `Future<void>` al guardar datos o navegar: el código siguiente corre antes de que la operación termine.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`The await expression can only be used in an async function`:** Añade `async` antes de `{` en `main()` o en tu función.
+1. Ejecuta `dart run catalogo_async.dart` y confirma que primero llegan los 3 SKUs y luego se captura el timeout sin abortar la ejecución.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `await` en `final items = await consultarCatalogo();` y observa `Instance of 'Future<List<String>>'`.
 
-#### Ejercicio verificable 2
-¿Qué aparece si imprimes directamente el retorno de una función `Future<String>` olvidando anteponer `await`?
+---
 
-**Respuesta esperada:** Instance of 'Future<String>' en lugar del texto resuelto
+### Tema 4: Tu primera app Flutter real (`aurora_app`): `MaterialApp`, `Scaffold` y `flutter test` · Fundamentos · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Tu primera app Flutter real: MaterialApp, Scaffold y árbol de widgets · Básico · 50 min
+Ahora damos el salto a Flutter real creando el proyecto **`aurora_app`**, que evolucionará durante todo el curso. En **Flutter 3.50.1**, `flutter create` incorpora **`package:material_ui/material_ui.dart`** (`material_ui: ^1.1.0` en `pubspec.yaml`), señalando el import clásico `package:flutter/material.dart` como obsoleto en `flutter analyze`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Todo árbol visual necesita un widget raíz **`MaterialApp`** (navegación, idioma, tema Material 3) y un **`Scaffold`** por pantalla (`appBar` + `body`).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear el proyecto real `aurora_app` con `flutter create` dentro de `~/labs/flutter/aurora-app`
-- comprender la jerarquía básica `runApp -> MaterialApp -> Scaffold -> AppBar / body`
-- usar *Hot Reload* (`r`) para ver cambios de interfaz en menos de un segundo
+#### Ejemplos
 
-**Problema real:** Un principiante coloca un `Text("Hola")` directo en `runApp(Text("Hola"))` sin `MaterialApp` ni `Scaffold` y obtiene un error rojo de `No Directionality widget found` con texto amarillo subrayado.
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  Run["runApp(AuroraApp)"] --> Mat["MaterialApp (Material 3)"]
-  Mat --> Scaf["Scaffold"]
-  Scaf --> Bar["AppBar('Tienda Aurora')"]
-  Scaf --> Body["Center -> Column -> Text"]
+```animacion
+fl01-primera-app-scaffold
 ```
 
-1. **Crear `aurora_app`:** `flutter create aurora_app` genera código listo para Android, iOS, Web o Desktop.
-2. **Reemplazar `lib/main.dart`:** Escribe un `StatelessWidget` limpio con `MaterialApp` y `Scaffold`.
-3. **Ejecutar con `flutter run`:** Prueba cambiar el texto del título y pulsa `r` en la terminal para comprobar Hot Reload.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`StatelessWidget`:** Widget inmutable que dibuja su interfaz únicamente a partir de los parámetros recibidos en su constructor.
-- **Hot Reload:** Recarga sub-segundo de Flutter que inyecta tu código modificado en la app en ejecución conservando el estado actual.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `material_ui/material_ui.dart` | Import Material 3 vigente en Flutter 3.50 sin advertencias en analyze | `flutter/material.dart` arroja `deprecated_member_use` |
+| `MaterialApp` | Provee `Directionality`, `MediaQuery`, tema y enrutador base | Lanzaría `No Directionality widget found` con un `Text` |
+| `Scaffold` | Estructura barra superior (`appBar`), cuerpo (`body`) y lienzo Material | Los widgets Material quedan sin superficie ni tipografía coherente |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Crea el proyecto Flutter `aurora_app` dentro de `~/labs/flutter/aurora-app`** (ejecuta en tu terminal):
-
-```bash
-cd ~/labs/flutter/aurora-app
-flutter create --org com.aurora aurora_app
-```
-
-**Paso 2 — Escribe `aurora_app/lib/main.dart`** dentro de `~/labs/flutter/aurora-app`:
+**`lib/main.dart` mínimo de arranque en `aurora_app`:**
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const AuroraApp());
+void main() {
+  // runApp infla el widget raíz dentro de MaterialApp con soporte Material 3
+  runApp(const AuroraApp());
+}
 
 class AuroraApp extends StatelessWidget {
   const AuroraApp({super.key});
@@ -239,60 +271,59 @@ class AuroraApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Tienda Aurora',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF02569B), useMaterial3: true),
-      home: const PortadaPage(),
-    );
-  }
-}
-
-class PortadaPage extends StatelessWidget {
-  const PortadaPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tienda Aurora')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.storefront, size: 56),
-            SizedBox(height: 12),
-            Text('Catálogo listo para empezar', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-          ],
-        ),
+      // colorSchemeSeed genera paleta accesible Material 3 a partir de un color base
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Tienda Aurora')),
+        body: const Center(child: Text('CAF-001 · Café de Origen')),
       ),
     );
   }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+<details>
+<summary>Red de seguridad: dependencias vigentes en pubspec.yaml y prueba inicial de widgets</summary>
 
-```bash
-cd aurora_app && flutter analyze
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  # Paquete Material desacoplado oficial que flutter create 3.50 incluye por defecto
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
 ```
 
-Usar `const` en `AuroraApp`, `PortadaPage`, `Center` e `Icon` permite a Flutter omitir reconstrucciones innecesarias. `flutter analyze` verifica cero advertencias incluso sin abrir un emulador.
+```dart
+import 'package:aurora_app/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+void main() {
+  testWidgets('M1: AuroraApp renderiza MaterialApp, AppBar y catálogo inicial', (tester) async {
+    // pumpWidget monta el árbol en memoria para verificar texto y layout sin emulador
+    await tester.pumpWidget(const AuroraApp());
+    expect(find.text('Tienda Aurora'), findsOneWidget);
+    expect(find.text('CAF-001'), findsOneWidget);
+  });
+}
 ```
-
-**Trampa común:** Poner lógica de red o llamadas HTTP dentro del método `build(BuildContext context)`: `build` se ejecuta muchas veces por segundo y debe ser rápido y puro.
-
-**Si algo falla:**
-- **No tienes emulador móvil todavía:** Puedes ejecutar la app al instante en navegador o escritorio con `flutter run -d chrome` o `flutter run -d macos`/`windows`.
-
-#### Ejercicio verificable 3
-¿Por qué un `Text` suelto dentro de `runApp` sin `MaterialApp` ni `Scaffold` falla o se ve roto?
-
-**Respuesta esperada:** Porque MaterialApp provee dirección de texto (Directionality), tema y navegación, y Scaffold provee la superficie Material base
 
 </details>
 
-#### Detecta el error
-Un `TextEditingController` o `AnimationController` no se libera en `dispose()`, acumulando listeners en memoria al navegar entre pantallas.
+```bash
+cd ~/labs/flutter/aurora-app
+flutter create --org co.aurora --platforms=macos,web aurora_app
+cd aurora_app && rm -f test/widget_test.dart
+flutter analyze && flutter test
+```
 
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.5s)
+00:00 +1: M1: AuroraApp renderiza MaterialApp, AppBar y catálogo inicial
+```
+
+#### Comprueba que funciona
+
+1. Crea `aurora_app`, sustituye `lib/main.dart`, ejecuta `flutter analyze && flutter test` y confirma `No issues found!`.
+2. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.

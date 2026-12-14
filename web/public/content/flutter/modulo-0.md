@@ -1,63 +1,50 @@
 # Módulo 0: Tus primeros pasos en Dart: hablar con la computadora desde cero
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Git (`git`), Linux (`linux`), SQL (`sql`), Seguridad JWT/OAuth2 (`seguridad`), Mensajería Kafka/RabbitMQ (`mensajeria`) ni Observabilidad (`observabilidad`): consulta los cursos dueños.
+> **Objetivo del módulo:** Instalar **Flutter 3.50.1 + Dart 3.14.0** desde cero, crear la carpeta viva del curso `~/labs/flutter/aurora-app` y dominar variables, colecciones, funciones con etiquetas y **Null Safety** sin congelarse en errores básicos.
 
-## Aprende construyendo
+---
 
-### Tema 1: Tu primer programa en Dart en 3 líneas (sin pantallas todavía) · Básico · 35 min
+### Tema 1: Instalación desde cero y tu primer programa en Dart en 3 líneas · Fundamentos · 30 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- comprobar que Flutter y Dart están listos en tu computadora
-- crear la carpeta única `~/labs/flutter/aurora-app` que usarás durante todo el curso
-- escribir y ejecutar tu primer archivo `hola.dart` de 3 líneas
+Abrir de golpe una app Flutter con decenas de archivos bloquea a quien empieza desde cero. Por eso arrancamos comprobando tu entorno **Dart 3.14** y ejecutando un archivo mínimo `hola.dart` de tres líneas directo en terminal.
 
-**Problema real:** Abrir de golpe un proyecto Flutter con 20 archivos llenos de código desconocido hace que cualquiera se sienta perdido en los primeros 5 minutos.
+Cada programa Dart arranca dentro de `void main()` y ejecuta instrucciones de arriba hacia abajo terminadas en `;`.
 
-#### Cómo funciona
+**Instalación del ambiente desde cero (Windows, macOS y Linux):**
 
-```mermaid
-flowchart LR
-  File["hola.dart (3 líneas)"] -->|"dart run hola.dart"| Out["Consola: Hola, Tienda Aurora"]
-```
-
-1. **Comprobar tu instalación:** Ejecuta `dart --version` en tu terminal. Si aparece Dart 3.x, ya puedes empezar (viene dentro del SDK de Flutter).
-2. **Crear tu archivo `hola.dart`:** Solo necesita `void main()` y un `print(...)` terminado en punto y coma `;`.
-3. **Ejecutarlo con `dart run hola.dart`:** Verás la respuesta en menos de un segundo, sin esperar a ningún emulador.
-
-#### Conceptos clave
-- **Dart:** Lenguaje de programación moderno y claro en el que se escriben todas las apps de Flutter.
-- **`void main()`:** Puerta de entrada donde Dart empieza a leer tus instrucciones.
-
-#### Instalación del ambiente desde cero (Windows, macOS y Linux)
-
-No damos por instalada ninguna herramienta en tu equipo. Instala **Flutter SDK (incluye Dart), Git y editor VS Code/Android Studio** según tu sistema operativo:
-
-| Sistema Operativo | Comando oficial de instalación |
+| Sistema Operativo | Comando recomendado |
 |---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id Git.Git Microsoft.VisualStudioCode   # + Flutter SDK desde docs.flutter.dev` |
+| **Windows 11/10** (PowerShell) | `winget install -e --id Git.Git Microsoft.VisualStudioCode` (y Flutter SDK desde docs.flutter.dev) |
 | **macOS** (Terminal + Homebrew) | `brew install --cask flutter && brew install git` |
 | **Linux** (Ubuntu / Debian) | `sudo snap install flutter --classic && sudo apt install -y git curl unzip` |
 
-**Verificación rápida en tu terminal:**
-```bash
-flutter --version && flutter doctor
+> **Nota para principiantes:** Es normal que `flutter doctor` muestre avisos en Android Studio o Xcode al principio. Para comenzar el curso basta con tener `dart`, `flutter` y Chrome o desktop disponibles.
+
+#### Ejemplos
+
+```animacion
+fl00-hola-dart
 ```
 
-> **Nota para principiantes:** Es normal que `flutter doctor` muestre advertencias en Android Studio o Xcode si aún no los instalas; para empezar este curso te basta con tener **Dart/Flutter** y **Chrome** (o **macOS/Windows** desktop) disponibles.
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  Setup["Instalar Flutter + Dart"] --> Carpeta["mkdir -p ~/labs/flutter/aurora-app"]
+  Carpeta --> Archivo["hola.dart (void main)"]
+  Archivo -->|"dart run hola.dart"| Salida["Hola, Tienda Aurora"]
+```
 
-**Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
+**Entiende cada pieza antes de programar:**
 
-[Laboratorio visual interactivo: Arquitectura Móvil (UDF, Ciclo de Vida y Offline-First)](/visuals/temas/mobile/ciclo-vida-estado-ui-lab.html)
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `void main()` | Punto de entrada único donde inicia la VM de Dart | `dart run` falla con `Expected a declaration` |
+| `print(...)` | Envía texto a la salida estándar para depurar al instante | El programa corre en silencio sin mostrar evidencia |
+| Punto y coma `;` | Cierra explícitamente cada sentencia de Dart | Error de compilación en la línea siguiente |
 
-#### Checklist de Cumplimiento para Tiendas (App Store & Google Play Compliance)
-- Revisa los más de 125 patrones clásicos de rechazo antes de subir tu release: `PrivacyInfo.xcprivacy` en iOS, declaración *Data Safety* en Play Console, eliminación de cuenta in-app, permisos justificados y cumplimiento normativo para funciones de IA.
-
-#### Vista previa visual: Árbol de Widgets (`Scaffold` → `Column` → `Card`) y `setState()`
+**Vista previa interactiva del árbol básico de widgets:**
 
 ```preview
 <style>
@@ -73,219 +60,233 @@ flutter --version && flutter doctor
   <button class="fab" id="add">+ Agregar widget</button>
 </div>
 <script>
-  const items = ['RF-101 · Listo', 'RF-102 · En camino'];
+  const items = ['CAF-001 · Listo', 'PAN-002 · En camino'];
   function build() {
     document.getElementById('cnt').textContent = items.length + ' items';
     document.getElementById('col').innerHTML = items.map(t => `<div class="tile"><span>${t}</span><span>→</span></div>`).join('');
   }
-  document.getElementById('add').onclick = () => { items.push('RF-' + (101 + items.length) + ' · Nuevo'); build(); };
+  document.getElementById('add').onclick = () => { items.push('SKU-' + (101 + items.length) + ' · Nuevo'); build(); };
   build();
 </script>
 ```
 
-[Laboratorio visual interactivo: Árbol de Widgets y Layout Row/Column en vivo](/visuals/temas/flutter/widgets-estado-layout.html)
+**Archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:**
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Crea la carpeta del proyecto** (solo la primera vez):
+```dart
+// Puerta de entrada obligatoria: toda app Dart arranca ejecutando main()
+void main() {
+  // Imprime el saludo inicial para comprobar el SDK antes de crear pantallas
+  print('Hola, Tienda Aurora');
+}
+```
 
 ```bash
 mkdir -p ~/labs/flutter/aurora-app && cd ~/labs/flutter/aurora-app
-```
-
-**Paso 2 — Crea el archivo `hola.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-void main() {
-  print('Hola, bienvenido a Tienda Aurora');
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
+dart --version
 dart run hola.dart
 ```
 
-¡Eso es todo! Tres líneas bastan para un programa completo en Dart. Fíjate en que los textos van entre comillas simples `'...'` y cada orden termina en `;`.
-
-**Salida esperada:**
-```text
-Hola, bienvenido a Tienda Aurora
+```salida
+Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on "macos_arm64"
+Hola, Tienda Aurora
 ```
 
-> **Trampa común:** Olvidar el punto y coma `;` al final de `print(...)`: Dart te señalará la línea exacta donde falta.
+[Laboratorio visual interactivo: Arquitectura Móvil (UDF, Ciclo de Vida y Offline-First)](/visuals/temas/mobile/ciclo-vida-estado-ui-lab.html)
 
-**Si algo falla:**
-- **`dart: command not found`:** Instala Flutter desde docs.flutter.dev y agrega `flutter/bin` al `PATH` de tu sistema.
+#### Comprueba que funciona
 
-#### Ejercicio verificable 1
-¿Qué comando de terminal ejecuta directamente el archivo `hola.dart`?
+1. Ejecuta `dart --version` y confirma una versión `Dart SDK version: 3.x`.
+2. Corre `dart run hola.dart` dentro de `~/labs/flutter/aurora-app` y verifica `Hola, Tienda Aurora`.
+3. **Rompe y comprueba · 2 min:** quita el punto y coma `;` al final de `print(...)` y ejecuta `dart run hola.dart`; observa el mensaje exacto del compilador antes de restaurarlo.
 
-**Respuesta esperada:** dart run hola.dart
+---
 
-</details>
+### Tema 2: Variables (`final`, `const`, `var`) y tipos seguros en Dart 3 · Fundamentos · 35 min
 
-### Tema 2: Cajas de datos (final, var), listas y funciones con etiquetas · Básico · 45 min
+#### Explicación
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+En una app móvil cada variable comunica intención. Usar **`final`** cuando un dato no cambiará después de asignarse evita reescrituras accidentales, mientras **`const`** reserva constantes fijas desde compilación (clave para que Flutter no reconstruya widgets sin motivo).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- guardar datos en variables usando `final` (no cambia) y `var` (puede cambiar)
-- insertar variables dentro de textos usando `$nombre`
-- crear una función con parámetros con nombre (`{required ...}`), la misma sintaxis que usan los botones y textos de Flutter
+Para precios e impuestos, usar **`int` en centavos** elimina errores clásicos de punto flotante (`0.1 + 0.2 = 0.30000000000000004`).
 
-**Problema real:** Quien nunca ha visto `{required int precio}` se confunde al leer su primera pantalla de Flutter pensando que es una sintaxis secreta.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Args["precio: 15, cantidad: 2"] --> Fn["calcularTotal(...)"]
-  Fn --> Res["Total: $30"]
+```animacion
+fl00-variables-final
 ```
 
-1. **Preferir `final` cuando el valor no cambia:** Hace tu código más seguro y fácil de leer.
-2. **Usar `$variable` dentro de comillas:** `print("Producto: $nombre")` inserta el valor sin usar `+`.
-3. **Probar parámetros nombrados `{required ...}`:** Así funcionan casi todos los widgets de Flutter.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`final` vs `var`:** `final` guarda un valor que ya no cambiará; `var` permite cambiarlo después.
-- **Parámetro nombrado:** Dato que pasas a una función escribiendo su nombre primero (`cantidad: 2`).
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `const` | Crea valores inmutables en compilación y reutiliza memoria | Flutter recrea objetos idénticos en cada `build()` |
+| `final` | Permite asignar una sola vez en ejecución (ej. lectura de API) | Cualquier método posterior puede sobrescribir la variable |
+| `int precioCentavos` | Aritmética exacta sin decimales binarios | Descuadres de centavos al multiplicar cantidades |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/flutter/aurora-app` y crea `carrito_simple.dart` practicando variables, listas y una función con etiquetas:
+**Archivo `variables_aurora.dart`:**
 
 ```dart
-int calcularTotal({required int precio, required int cantidad}) {
-  return precio * cantidad;
+// const reserva constantes conocidas desde compilación y ahorra memoria
+const double tasaIva = 0.19;
+
+void main() {
+  // final impide reasignar el nombre del comercio tras la lectura inicial
+  final String tienda = 'Tienda Aurora';
+  // Enteros en centavos evitan errores binarios de redondeo como 0.1 + 0.2
+  final int precioCentavos = 1490;
+  var unidades = 2;
+
+  unidades = unidades + 1;
+  final int subtotal = precioCentavos * unidades;
+  final int totalConIva = (subtotal * (1 + tasaIva)).round();
+
+  print('$tienda | unidades=$unidades | subtotal=$subtotal | totalConIva=$totalConIva');
+}
+```
+
+```bash
+dart run variables_aurora.dart
+```
+
+```salida
+Tienda Aurora | unidades=3 | subtotal=4470 | totalConIva=5319
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `dart run variables_aurora.dart` y verifica `subtotal=4470 | totalConIva=5319`.
+2. **Rompe y comprueba · 2 min:** cambia `var unidades = 2;` por `final unidades = 2;` e intenta reasignar `unidades = unidades + 1;` para confirmar que el compilador bloquea la mutación.
+
+---
+
+### Tema 3: Listas, mapas y funciones con parámetros nombrados (`required`) · Fundamentos · 35 min
+
+#### Explicación
+
+Los widgets de Flutter reciben casi todos sus argumentos entre llaves (`{required this.nombre, ...}`) para que nadie invierta el orden de dos textos o dos números. Aprender esta sintaxis desde Dart puro vuelve transparente leer cualquier componente visual.
+
+Combinamos **`List<String>`** para mantener el orden del catálogo y **`Map<String, int>`** para consultar precios en `O(1)` por SKU.
+
+#### Ejemplos
+
+```animacion
+fl00-colecciones-funciones
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `{required String sku}` | Obliga a nombrar el parámetro en cada llamada | Argumentos posicionales intercambiados sin aviso |
+| `int unidades = 1` | Define un valor por defecto claro cuando se omite | Exige repetir siempre `unidades: 1` en llamadas comunes |
+| `Map<String, int>` | Busca el precio exacto a partir de la clave `sku` | Tendrías que recorrer toda la lista en un bucle |
+
+**Archivo `catalogo_basico.dart`:**
+
+```dart
+// Parámetros nombrados evitan confundir el orden al enviar varios datos iguales
+String formatearLinea({required String sku, required int centavos, int unidades = 1}) {
+  final totalDolares = ((centavos * unidades) / 100).toStringAsFixed(2);
+  return '$sku x$unidades -> \$$totalDolares';
 }
 
 void main() {
-  final productos = ['Cafe Origen', 'Taza Ceramica'];
-  final total = calcularTotal(precio: 15, cantidad: 2);
+  // Lista tipada: impide mezclar números o nulos por accidente en el catálogo
+  final List<String> skus = ['CAF-001', 'PAN-002', 'TEE-003'];
+  // Mapa clave-valor para consultar precio en centavos en O(1) por SKU
+  final Map<String, int> precios = {
+    'CAF-001': 1490,
+    'PAN-002': 850,
+    'TEE-003': 1120,
+  };
 
-  print('Productos en tienda: ${productos.length}');
-  print('Primero: ${productos.first}');
-  print('Total de 2 cafes: \$$total');
+  for (final sku in skus) {
+    final precio = precios[sku] ?? 0;
+    print(formatearLinea(sku: sku, centavos: precio, unidades: 2));
+  }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-dart run carrito_simple.dart
+dart run catalogo_basico.dart
 ```
 
-Nota cómo `calcularTotal(precio: 15, cantidad: 2)` se lee casi como español normal, exactamente igual que los widgets que construirás en el próximo módulo.
-
-**Salida esperada:**
-```text
-Productos en tienda: 2
-Primero: Cafe Origen
-Total de 2 cafes: $30
+```salida
+CAF-001 x2 -> $29.80
+PAN-002 x2 -> $17.00
+TEE-003 x2 -> $22.40
 ```
 
-> **Trampa común:** Olvidar escribir el nombre del parámetro (`calcularTotal(15, 2)` en vez de `calcularTotal(precio: 15, cantidad: 2)`): Dart te avisará que el parámetro es nombrado.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error `The named parameter ... is required`:** Asegúrate de pasar todos los argumentos marcados con `required`.
+1. Ejecuta `dart run catalogo_basico.dart` y confirma los tres precios formateados.
+2. **Rompe y comprueba · 2 min:** quita `sku:` en la llamada a `formatearLinea(...)` y comprueba cómo Dart exige la etiqueta obligatoria al compilar.
 
-#### Ejercicio verificable 2
-¿Qué palabra clave colocas delante de un parámetro nombrado para que Dart obligue a pasarlo siempre?
+---
 
-**Respuesta esperada:** required
+### Tema 4: Null Safety sin sorpresas (`?`, `??`, `?.`) y el peligro de `!` · Fundamentos · 35 min
 
-</details>
+#### Explicación
 
-### Tema 3: Evitar sorpresas con datos vacíos: Null Safety explicado fácil · Básico · 40 min
+Uno de los fallos más frecuentes en apps móviles es intentar leer un campo que aún no llega de red. Dart activa **Null Safety** estricto: un `String` jamás puede valer `null`; si un dato es opcional (como un cupón), debe declararse explícitamente como `String?`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Para operar sin accidentes combinamos **`?.`** (acceso seguro) y **`??`** (valor de respaldo), evitando el operador **`!`** salvo certeza matemática.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender qué significa `null` (una caja vacía sin nada dentro)
-- distinguir un dato obligatorio (`String`) de uno opcional (`String?`)
-- dar un valor de respaldo seguro usando `??`
+#### Ejemplos
 
-**Problema real:** Miles de apps móviles se cierran inesperadamente porque alguien asumió que un dato siempre llegaría lleno y llegó vacío (`null`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Cup["String? cupon = null"] -->|"cupon ?? 'SIN-CUPON'"| Safe["'SIN-CUPON' (app nunca se cierra)"]
+```animacion
+fl00-null-safety
 ```
 
-1. **Usar `String` para datos siempre presentes:** Ejemplo: el nombre de un producto nunca debe ser `null`.
-2. **Usar `String?` solo cuando la ausencia tenga sentido:** Ejemplo: `String? notaEntrega;` porque el cliente puede no escribir ninguna nota.
-3. **Resolver con `??`:** `final texto = notaEntrega ?? "Sin instrucciones";` garantiza un `String` seguro.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`null`:** Representa la ausencia total de valor (caja vacía).
-- **Operador `??`:** Devuelve el valor de la izquierda si existe, o el respaldo de la derecha si es `null`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `String?` | Declara que una variable admite `null` explícitamente | El compilador rechaza asignar `null` a un `String` |
+| `?.` | Solo ejecuta `.toUpperCase()` si no es `null` | Lanzaría error al intentar invocar un método sobre `null` |
+| `?? 'SIN_CUPON'` | Sustituye `null` por un texto seguro listo para UI | Propaga `null` hacia etiquetas visuales |
+| Operador `!` | Desactiva la protección confiando en el programador | Si llega `null`, rompe en vivo con `Null check operator used on a null value` |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/flutter/aurora-app` y crea `cupon_seguro.dart` practicando datos opcionales con `?` y respaldos `??`:
+**Archivo `null_safety.dart`:**
 
 ```dart
-String mostrarCupon(String? cuponOpcional) {
-  final codigo = cuponOpcional ?? 'SIN-CUPON';
-  return 'Cupon aplicado: $codigo';
-}
+void main(List<String> args) {
+  // String? indica explícitamente al compilador que el cupón puede venir ausente
+  String? cuponAplicado;
 
-void main() {
-  print(mostrarCupon(null));
-  print(mostrarCupon('AURORA10'));
+  if (args.contains('--forzar-crash')) {
+    // Error típico: el operador ! promete un valor no nulo y revienta en ejecución
+    print(cuponAplicado!.toUpperCase());
+    return;
+  }
+
+  // ?. solo invoca toUpperCase si existe cupón; ?? entrega respaldo seguro
+  final String textoSeguro = cuponAplicado?.toUpperCase() ?? 'SIN_CUPON';
+  cuponAplicado = 'aurora10';
+  final String textoActivo = cuponAplicado.toUpperCase();
+
+  print('Estado inicial: $textoSeguro');
+  print('Estado con cupón: $textoActivo');
 }
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-dart run cupon_seguro.dart
+dart run null_safety.dart
+dart run null_safety.dart --forzar-crash
 ```
 
-Aunque pasamos `null` en la primera llamada, `??` lo convierte automáticamente en `SIN-CUPON` y la aplicación jamás falla.
+```salida
+Estado inicial: SIN_CUPON
+Estado con cupón: AURORA10
 
-**Salida esperada:**
-```text
-Cupon aplicado: SIN-CUPON
-Cupon aplicado: AURORA10
+Unhandled exception:
+Null check operator used on a null value
+#0      main (file:///.../null_safety.dart:7:24)
 ```
 
-**Trampa común:** Usar el signo `!` (`cuponOpcional!`) para forzar a Dart a confiar en que no es `null`: si llega vacío, tu app explotará en manos del usuario.
+[Laboratorio visual interactivo: Árbol de Widgets y Layout Row/Column en vivo](/visuals/temas/flutter/widgets-estado-layout.html)
 
-**Si algo falla:**
-- **`A value of type String? can't be assigned to String`:** Añade `?? "valor por defecto"` o verifica primero con `if (dato != null)`.
+#### Comprueba que funciona
 
-#### Ejercicio verificable 3
-¿Qué operador de Dart devuelve un valor de respaldo cuando una variable opcional (`?`) es `null`?
-
-**Respuesta esperada:** ??
-
-</details>
-
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
-
+1. Ejecuta `dart run null_safety.dart` y verifica `Estado inicial: SIN_CUPON` y `Estado con cupón: AURORA10`.
+2. **Rompe y comprueba · 2 min:** ejecuta `dart run null_safety.dart --forzar-crash` para observar el stacktrace real producido por `!` sobre un `null`.
