@@ -22,3 +22,6 @@ lo reinicia cuando la lección dice «Reinicia el servidor» y lo apaga para los
 
 - `vtest.py <modulo.md> <proyecto>`: capítulos de pruebas unitarias; corre el `ng test` de cada bloque salida y compara nombres y cuentas.
 - `pwtest.py <modulo.md> <proyecto>`: capítulos E2E; compila, sirve en 4200 y corre cada `npx playwright test` de los bloques salida.
+
+Capítulos SSR (M29): `fresh-ssr.sh <dir>` parte de `~/labs/angular/ssrbase` (proyecto con `ng add @angular/ssr` hecho);
+el verificador construye y enciende `dist/<app>/server/server.mjs` en el 4301 en vez del servidor estático.

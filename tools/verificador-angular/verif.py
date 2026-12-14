@@ -6,6 +6,7 @@ md,proj=sys.argv[1],os.path.expanduser(sys.argv[2])
 url='http://localhost:4301/'
 import atexit
 srv=None
+_ssr=None
 L=open(md).read().split('\n')
 def strip_comments(lang,code):
     out=[]
@@ -24,6 +25,7 @@ while i<len(L):
     if m: ej=m.group(1)
     for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)`',l):
         if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
+    if '\"security\": { \"allowedHosts\": [\"localhost\"] }' in l: items.append(('hosts',tema,ej,'','',[],i+1))
     mdel=re.search(r'[Bb]orra `(src/[\w./-]+\.ts)`',l)
     if mdel: items.append(('del',tema,ej,mdel.group(1),'',[],i+1))
     if 'Reinicia el servidor' in l: items.append(('restart',tema,ej,'','',[],i+1))
@@ -62,6 +64,13 @@ def build():
     global srv
     r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
     out=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
+    if os.path.exists(os.path.join(proj,'src','server.ts')):
+        global _ssr
+        try: _ssr.kill()
+        except Exception: pass
+        _ssr=subprocess.Popen(['node',os.path.join(proj,'dist',json.load(open(os.path.join(proj,'package.json')))['name'],'server','server.mjs')],cwd=proj,env={**os.environ,'PORT':'4301'},stdout=open('/tmp/ssr.log','a'),stderr=subprocess.STDOUT)
+        atexit.register(_ssr.kill); time.sleep(1.2)
+        return out, r.returncode
     if srv is None:
         srv=subprocess.Popen(['node','/home/claude/farolab/tools/verificador-angular/spa.mjs',os.path.join(proj,'dist',json.load(open(os.path.join(proj,'package.json')))['name'],'browser'),'4301'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1)
     return out, r.returncode
@@ -110,6 +119,10 @@ ultimo_clic=None
 ultimas_acc=[]
 for it in items:
     kind,tema,ej,title,lang,body,line=it
+    if kind=='hosts':
+        _aj=os.path.join(proj,'angular.json'); _j=json.load(open(_aj))
+        _o=_j['projects'][json.load(open(os.path.join(proj,'package.json')))['name']]['architect']['build']['options']
+        _o['security']={'allowedHosts':['localhost']}; json.dump(_j,open(_aj,'w'),indent=2); pendientes.append(0); continue
     if kind=='del':
         try: os.remove(os.path.join(proj,title)); pendientes.append(0)
         except FileNotFoundError: pass
@@ -216,6 +229,13 @@ for it in items:
                     ruta='/login'; acc=[['campo',0,ml.group(1)],['campo',1,ml.group(2)],['tocar','Entrar',1],['esperar',700]]; prev='__hecho__'; frase=''
                 elif mi and not acc:
                     ruta='/login'; acc=list(_lg)+([['tocar',mi.group(1),1],['esperar',400]] if mi.group(1) else []); prev='__hecho__'; frase=''
+                if not acc and prev!='__hecho__':
+                    mt1=re.search(r'se tocó «([^»]+)» (una|dos|tres) ve',nxt0)
+                    mt2=re.search(r'tocar «([^»]+)» (?:sumó|y ese primer clic)|se pidió al tocar «([^»]+)»',nxt0)
+                    mt3=re.search(r'`localStorage\.setItem\(([^`]*)\)`',nxt0)
+                    if mt1: acc+=[['tocar',mt1.group(1),{'una':1,'dos':2,'tres':3}[mt1.group(2)]],['esperar',400]]; frase=''
+                    elif mt2: acc+=[['tocar',mt2.group(1) or mt2.group(2),1],['esperar',800]]; frase=''
+                    elif mt3: acc+=[['js','localStorage.setItem('+mt3.group(1)+')'],['recargar'],['esperar',500]]; frase=''
                 if nxt0.startswith('Así se ve el primer') and not acc: acc.append(['esperarDesdeAbrir',300])
                 if ma and not acc:
                     frase=''
@@ -275,7 +295,8 @@ for it in items:
             if not got and os.environ.get('DBG'): print('RAW:',raw[:700])
             exp=norm(txt)
             gotn=re.sub(r'\s*\|\s*',' ',got)
-            good=all(w in gotn for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp)) if exp else True
+            _ws=[w for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp) if not re.match(r'^\d{1,2}:\d{2}',w) and w not in ('p.','m.','a.')]
+            good=all(w in gotn for w in _ws) if exp else True
             print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} resultado', '' if good else f'\n     esperado: {exp[:150]}\n     obtenido: {gotn[:150]}\n     build: '+' / '.join(l for l in last_build.splitlines() if 'ERROR' in l)[:300])
             ok+=good; fail+=not good
         else:

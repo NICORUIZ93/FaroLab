@@ -20,6 +20,15 @@ Una aplicación nueva se crea con `ng new tienda --ssr`; a una que ya existe se 
 a29-ng-add
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng new --ssr` / `ng add @angular/ssr` | Agregan el renderizado en el servidor | Solo habría página en blanco hasta cargar el JS |
+| `src/server.ts` | El servidor Express | — |
+| `main.server.ts` y `app.config.server.ts` | Arrancan Angular dentro de Node | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Agregar SSR a la tienda**
@@ -56,13 +65,22 @@ UPDATE src/app/app.config.ts (406 bytes)
 
 Con SSR, `ng build` crea dos programas: el del navegador, en `dist/<app>/browser`, y el del servidor, en `dist/<app>/server`. Además **prerenderiza**: arma por adelantado el HTML de las rutas y lo guarda como archivos.
 
-Por seguridad, el servidor solo responde a los nombres de dominio que pongas en `allowedHosts` (en `angular.json`). `ng add` deja la lista vacía, y con la lista vacía el servidor responde 400 (petición rechazada).
+Por seguridad, el servidor solo responde a los nombres de dominio que pongas en `angular.json`, dentro de `"options"` de `"build"`, bajo `"security"` → `"allowedHosts"`. `ng add` no crea esa lista, y sin ella el servidor responde 400 (petición rechazada).
 
 #### Ejemplos
 
 ```animacion
 a29-servir
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `dist/<app>/browser` y `dist/<app>/server` | Los dos programas que crea `ng build` | — |
+| Prerender | El HTML de las rutas se arma al construir | Cada visita lo armaría de nuevo |
+| `security.allowedHosts` en `angular.json` | Nombres de dominio permitidos | 400: `Header "host" … is not allowed` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -135,8 +153,8 @@ Header "host" with value "localhost:4629" is not allowed.
 
 **Ejemplo 3 · Permitir localhost**
 
-1. En `angular.json`, busca `"allowedHosts": []`.
-2. Cámbialo por `"allowedHosts": ["localhost"]`. Cuando publiques la tienda, agrega también su dominio: `["localhost", "laespiga.co"]`.
+1. En `angular.json`, dentro de `"options"` del `"build"`, agrega la línea `"security": { "allowedHosts": ["localhost"] }` (una coma la separa de la opción anterior).
+2. Cuando publiques la tienda, agrega también su dominio: `["localhost", "laespiga.co"]`.
 3. Vuelve a correr `ng build` y enciende el servidor.
 
 ```salida
@@ -155,7 +173,7 @@ El HTML ya trae el título y el párrafo: lo armó el servidor. `ssg` quiere dec
 
 1. Guarda `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: `Browser bundles`, `Server bundles`, `Prerendered 1 static route.` y `Application bundle generation complete.`
 2. Ejecuta `PORT=4629 node dist/mi-primera-app/server/server.mjs` y, en otra terminal, `curl http://localhost:4629/`. Debes ver: `Header "host" with value "localhost:4629" is not allowed.`
-3. Cambia `"allowedHosts": []` por `"allowedHosts": ["localhost"]` en `angular.json`, vuelve a construir, reinicia el servidor y repite el `curl`. Debes ver: dentro de la respuesta, `<h1>Panadería La Espiga</h1><p>Pan de bono recién horneado.</p>` y `ng-server-context="ssg"`.
+3. Agrega `"security": { "allowedHosts": ["localhost"] }` en las `"options"` del `"build"` de `angular.json`, vuelve a construir, reinicia el servidor y repite el `curl`. Debes ver: dentro de la respuesta, `<h1>Panadería La Espiga</h1><p>Pan de bono recién horneado.</p>` y `ng-server-context="ssg"`.
 
 **Si no ves eso:** sigue el 400 en el paso 3 → no reconstruiste después de cambiar `angular.json`, o no detuviste (Ctrl+C) y volviste a encender el servidor viejo. En Windows PowerShell, el paso 2 es `$env:PORT=4629; node dist/mi-primera-app/server/server.mjs`.
 
@@ -172,6 +190,15 @@ En Angular 22 también vienen activadas la hidratación por partes (tema 4) y el
 ```animacion
 a29-hidratacion
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Hidratación | El navegador conecta eventos y signals al HTML del servidor | Se borraría y volvería a dibujar todo |
+| `provideClientHydration()` | La activa (ya lo deja `ng add`) | Parpadeo y trabajo doble |
+| `ngh` y `jsaction` | Marcas que Angular usa para hidratar | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -267,9 +294,38 @@ Otros momentos: `hydrate on interaction` (al tocarlo), `hydrate on idle`, `hydra
 a29-hydrate-on
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@defer (hydrate on viewport)` | El HTML llega armado; el JS se conecta al verlo | — |
+| `hydrate on interaction` | Se hidrata al tocarlo y el primer clic se repite (event replay) | El primer clic se perdería |
+| `withIncrementalHydration()` | Activa los `hydrate on` | El bloque se ve pero sus botones no hacen nada |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Hidratar las opiniones al bajar**
+
+Los `hydrate on` necesitan activar la hidratación incremental: en `app.config.ts`, `provideClientHydration` recibe `withIncrementalHydration()`. Sin eso, el bloque se ve pero nunca se hidrata y sus botones no hacen nada.
+
+`src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    // withIncrementalHydration activa los @defer (hydrate on …)
+    provideClientHydration(withIncrementalHydration()),
+  ]
+};
+```
 
 Las opiniones están muy abajo, con su botón «Me gusta».
 
@@ -383,6 +439,14 @@ Con SSR, la petición de datos se haría dos veces: una en el servidor al armar 
 ```animacion
 a29-transfer-cache
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Caché de transferencia de HttpClient | La respuesta del servidor viaja en `ng-state` | El navegador repetiría la misma petición |
+| Mirar F12 → Red | `productos.json` no se pide de nuevo | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -498,6 +562,14 @@ Para saber dónde corre el código: `isPlatformServer(inject(PLATFORM_ID))` es `
 ```animacion
 a29-transfer-state
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `TransferState` | Pasa datos propios del servidor al navegador | Cada lado calcularía el suyo (y no coinciden) |
+| `estado.set` en el servidor / `estado.get` en el navegador | El mismo dato en los dos lados | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -647,6 +719,15 @@ En `app.routes.server.ts`, cada ruta elige su **modo de render**. `RenderMode.Pr
 ```animacion
 a29-render-mode
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `app.routes.server.ts` | El modo de render de cada ruta | Todas las rutas con el mismo modo |
+| `RenderMode.Prerender` | Se arma al construir (la más rápida) | — |
+| `RenderMode.Server` / `RenderMode.Client` | En cada visita / solo en el navegador | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -855,6 +936,14 @@ El servidor corre en Node, no en un navegador: allí no existen `window`, `docum
 ```animacion
 a29-localstorage
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `localStorage` / `window` en el servidor | En Node no existen | El build o el server fallan |
+| `afterNextRender` | Corre solo en el navegador, después de dibujar | — |
+
 
 Más ejemplos, de a un escalón:
 

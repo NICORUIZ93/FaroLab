@@ -26,10 +26,11 @@ try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'afuera') { await p.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur()); }
   if (tipo === 'elegir') { await p.locator('select').first().selectOption({ label: valor }); }
   if (tipo === 'tocarRapido') { await p.getByRole('button', { name: valor, exact: true }).first().click(); continue; }
+  if (tipo === 'js') { await p.evaluate(valor); continue; }
   if (tipo === 'tocarN') { await p.getByRole('button', { name: valor, exact: true }).nth(veces).click(); }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
   if (tipo === 'enter') await p.locator('input').first().press('Enter');
-  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }).or(p.getByRole('link', { name: valor, exact: true })); await (valor.startsWith('el bot') ? p.locator('button').first() : bt.first()).click(); await p.waitForTimeout(200); }
+  if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const rx = new RegExp('^' + valor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); const bt = p.getByRole('button', { name: valor, exact: true }).or(p.getByRole('link', { name: valor, exact: true })).or(p.getByRole('button', { name: rx })).or(p.getByRole('link', { name: rx })); await (valor.startsWith('el bot') ? p.locator('button').first() : bt.first()).click(); await p.waitForTimeout(200); }
   marca = Date.now(); if (tipo !== 'tocarRapido') await p.waitForTimeout(150);
 }
 } catch (e) { logs.push('accion-fallo: '+e.message.split('\n')[0]); }
