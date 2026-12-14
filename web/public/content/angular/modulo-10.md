@@ -34,7 +34,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = signal<string[]>([]);
+  carrito = signal<string[]>([]); // signal<string[]>: se declara el tipo porque una lista vacía no dice qué guardará
 }
 ```
 
@@ -64,7 +64,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = signal([]);
+  carrito = signal([]); // Error a propósito: sin tipo, TypeScript deduce never[] y no deja agregar textos
 
   agregar() {
     this.carrito.update(lista => [...lista, 'Pan de bono']);
@@ -117,6 +117,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Un signal es una caja con un valor; la plantilla lo lee llamándolo: cantidad()
   cantidad = signal(3);
 }
 ```
@@ -151,7 +152,9 @@ import { Component, signal } from '@angular/core';
 export class App {
   cantidad = signal(3);
 
+  // Un método común también puede leer signals
   aPagar() {
+    // Leer el signal es llamarlo como función
     return this.cantidad() * 2500;
   }
 }
@@ -206,6 +209,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Un signal booleano: la plantilla muestra un aviso u otro según su valor
   abierta = signal(true);
 }
 ```
@@ -243,7 +247,9 @@ export class App {
   producto = signal('Pan de bono');
   precio = signal(2500);
 
+  // Cambiar dos signals en el mismo clic produce un solo repintado
   elegirMantecada() {
+    // set reemplaza el valor por uno nuevo
     this.producto.set('Mantecada');
     this.precio.set(3000);
   }
@@ -253,7 +259,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<h1>{{ producto() }}</h1>
+<h1>{{ producto() }}</h1> <!-- Cada lectura en la plantilla queda suscrita: cuando el signal cambia, se repinta -->
 <p>Precio: {{ precio() }}</p>
 <button (click)="elegirMantecada()">Mantecada</button>
 ```
@@ -303,6 +309,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Valor inicial 1; update lo cambia a partir del anterior
   cantidad = signal(1);
 }
 ```
@@ -339,7 +346,9 @@ import { Component, signal } from '@angular/core';
 export class App {
   cantidad = signal(1);
 
+  // Lógica más larga: mejor en un método que en la plantilla
   unoMenos() {
+    // Math.max impide bajar de 1
     this.cantidad.update(n => Math.max(n - 1, 1));
   }
 }
@@ -349,7 +358,7 @@ export class App {
 
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
-<button (click)="cantidad.update(n => n + 1)">Uno más</button>
+<button (click)="cantidad.update(n => n + 1)">Uno más</button> <!-- update recibe el valor actual y devuelve el nuevo -->
 <button (click)="unoMenos()">Uno menos</button>
 ```
 
@@ -377,6 +386,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // La lista se reemplaza por una nueva en cada clic, nunca se modifica en su lugar
   carrito = signal<string[]>([]);
 }
 ```
@@ -435,6 +445,7 @@ import { Component, computed, signal } from '@angular/core';
 export class App {
   precio = signal(2500);
   cantidad = signal(1);
+  // computed: valor derivado que se recalcula solo cuando cambia precio o cantidad
   total = computed(() => this.precio() * this.cantidad());
 }
 ```
@@ -443,7 +454,7 @@ export class App {
 
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
-<p>Total: {{ total() }}</p>
+<p>Total: {{ total() }}</p> <!-- total() se lee como cualquier signal, pero no se puede modificar con set -->
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
 ```
 
@@ -472,6 +483,7 @@ import { Component, computed, signal } from '@angular/core';
 })
 export class App {
   cantidad = signal(5);
+  // computed también sirve para condiciones: verdadero desde 6 unidades
   hayDescuento = computed(() => this.cantidad() >= 6);
 }
 ```
@@ -480,7 +492,7 @@ export class App {
 
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
-@if (hayDescuento()) {
+@if (hayDescuento()) { <!-- La plantilla solo pregunta; la regla de negocio vive en el componente -->
   <p>¡Media docena con descuento!</p>
 }
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
@@ -534,6 +546,7 @@ export class App {
   cantidad = signal(1);
 
   constructor() {
+    // effect corre una vez al crearse y otra cada vez que cambia un signal que lee
     effect(() => {
       console.log('Cantidad ahora: ' + this.cantidad());
     });
@@ -573,9 +586,11 @@ import { Component, effect, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Valor inicial guardado en el navegador; si no hay, arranca en 1
   cantidad = signal(Number(localStorage.getItem('cantidad') ?? 1));
 
   constructor() {
+    // effect sincroniza con algo externo (localStorage): ese es su uso correcto
     effect(() => {
       localStorage.setItem('cantidad', String(this.cantidad()));
     });
@@ -628,10 +643,12 @@ import { Component, effect, signal } from '@angular/core';
 })
 export class App {
   cantidad = signal(1);
+  // Error de diseño a propósito: un valor derivado guardado en un signal normal se puede desincronizar
   total = signal(0);
 
   constructor() {
     effect(() => {
+      // Copiar valores con effect funciona… hasta que alguien escribe total directamente
       this.total.set(this.cantidad() * 2500);
     });
   }
@@ -643,7 +660,7 @@ export class App {
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
 <p>Total: {{ total() }}</p>
-<button (click)="total.set(99)">Dañar</button>
+<button (click)="total.set(99)">Dañar</button> <!-- Este botón demuestra el problema: total deja de coincidir con la cantidad -->
 ```
 
 Después de tocar «Dañar»:
@@ -671,6 +688,7 @@ import { Component, computed, signal } from '@angular/core';
 })
 export class App {
   cantidad = signal(1);
+  // Con computed, total no tiene set: nadie puede dañarlo desde afuera
   total = computed(() => this.cantidad() * 2500);
 }
 ```
@@ -679,7 +697,7 @@ export class App {
 
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
-<p>Total: {{ total() }}</p>
+<p>Total: {{ total() }}</p> <!-- El total siempre coincide con la cantidad -->
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
 ```
 
@@ -730,6 +748,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // La plantilla de este ejemplo olvida los paréntesis al leer el signal
   cantidad = signal(1);
 }
 ```
@@ -770,7 +789,9 @@ export class App {
   carrito = signal<string[]>([]);
   cuantos = computed(() => this.carrito().length);
 
+  // Error a propósito: push cambia la lista por dentro y el signal no se entera
   agregar() {
+    // cuantos queda en 0 porque el signal sigue guardando la misma lista
     this.carrito().push('Pan de bono');
   }
 }
@@ -812,6 +833,7 @@ export class App {
   cuantos = computed(() => this.carrito().length);
 
   agregar() {
+    // Lista nueva con update: el signal detecta el cambio y cuantos se recalcula
     this.carrito.update(lista => [...lista, 'Pan de bono']);
   }
 }

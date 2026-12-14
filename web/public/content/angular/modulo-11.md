@@ -35,7 +35,7 @@ import { Component, linkedSignal, signal } from '@angular/core';
 })
 export class App {
   productos = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
-  elegido = linkedSignal(() => this.productos()[0]);
+  elegido = linkedSignal(() => this.productos()[0]); // linkedSignal: depende de productos, pero también se puede cambiar con set
 }
 ```
 
@@ -43,8 +43,8 @@ export class App {
 
 ```html
 <p>Elegido: {{ elegido() }}</p>
-<button (click)="elegido.set('Mantecada')">Elegir mantecada</button>
-<button (click)="productos.set(['Almojábana', 'Mantecada'])">Se acabó el pan de bono</button>
+<button (click)="elegido.set('Mantecada')">Elegir mantecada</button> <!-- Se puede elegir a mano, como un signal normal -->
+<button (click)="productos.set(['Almojábana', 'Mantecada'])">Se acabó el pan de bono</button> <!-- Si la lista cambia, elegido se recalcula y vuelve al primero -->
 ```
 
 Al abrir dice «Elegido: Pan de bono»; con el primer botón, «Mantecada». Después de tocar también el segundo:
@@ -75,9 +75,9 @@ import { Component, linkedSignal, signal } from '@angular/core';
 export class App {
   productos = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
   elegido = linkedSignal<string[], string>({
-    source: this.productos,
-    computation: (lista, anterior) =>
-      anterior && lista.includes(anterior.value) ? anterior.value : lista[0],
+    source: this.productos, // source: el signal que, al cambiar, recalcula elegido
+    computation: (lista, anterior) => // computation recibe la lista nueva y el valor anterior
+      anterior && lista.includes(anterior.value) ? anterior.value : lista[0], // Conserva la elección si el producto sigue en la lista; si no, toma el primero
   });
 }
 ```
@@ -107,8 +107,8 @@ import { Component, computed, signal } from '@angular/core';
 })
 export class App {
   producto = signal('Pan de bono');
-  cantidad = computed(() => {
-    this.producto();
+  cantidad = computed(() => { // Error de diseño a propósito: computed no admite set, así que la cantidad nunca podrá cambiarse a mano
+    this.producto(); // Solo se lee para crear la dependencia con producto
     return 1;
   });
 }
@@ -174,7 +174,7 @@ export class App {
   cliente = signal('Ana');
 
   constructor() {
-    effect(() => {
+    effect(() => { // El effect lee cantidad y cliente: cualquiera de los dos lo vuelve a ejecutar
       console.log(`Pedido: ${this.cantidad()} panes para ${this.cliente()}`);
     });
   }
@@ -186,7 +186,7 @@ export class App {
 ```html
 <p>{{ cliente() }} pide {{ cantidad() }}</p>
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
-<button (click)="cliente.set('Luis')">Cliente Luis</button>
+<button (click)="cliente.set('Luis')">Cliente Luis</button> <!-- Cambiar el cliente también dispara el console.log del effect -->
 ```
 
 Después de tocar «Uno más», «Cliente Luis» y otra vez «Uno más»:
@@ -220,7 +220,7 @@ export class App {
 
   constructor() {
     effect(() => {
-      console.log(`Pedido: ${this.cantidad()} panes para ${untracked(this.cliente)}`);
+      console.log(`Pedido: ${this.cantidad()} panes para ${untracked(this.cliente)}`); // untracked lee el cliente sin crear dependencia: solo cantidad dispara el effect
     });
   }
 }
@@ -275,8 +275,8 @@ export class App {
   lista = viewChild.required<ElementRef<HTMLUListElement>>('lista');
 
   constructor() {
-    afterRenderEffect(() => {
-      console.log(`${this.carrito().length} en el carrito, ${this.lista().nativeElement.children.length} en la lista`);
+    afterRenderEffect(() => { // afterRenderEffect corre después de dibujar, cuando el DOM ya refleja el signal
+      console.log(`${this.carrito().length} en el carrito, ${this.lista().nativeElement.children.length} en la lista`); // Aquí el número de <li> ya coincide con el del carrito
     });
   }
 
@@ -290,7 +290,7 @@ export class App {
 
 ```html
 <button (click)="agregar()">Agregar</button>
-<ul #lista>
+<ul #lista> <!-- #lista es el elemento que lee viewChild -->
   @for (p of carrito(); track $index) {
     <li>{{ p }}</li>
   }
@@ -330,8 +330,8 @@ export class App {
 
   constructor() {
     afterRenderEffect(() => {
-      this.carrito();
-      this.lista().nativeElement.lastElementChild?.scrollIntoView();
+      this.carrito(); // Leer carrito crea la dependencia: el efecto corre tras cada cambio del carrito
+      this.lista().nativeElement.lastElementChild?.scrollIntoView(); // Lleva la vista al último producto agregado, ya dibujado
     });
   }
 
@@ -403,11 +403,11 @@ interface Producto {
 export class App {
   id = signal('pan-de-bono');
 
-  producto = resource({
-    params: () => this.id(),
-    loader: async ({ params }) => {
+  producto = resource({ // resource carga datos asíncronos y los expone como signals
+    params: () => this.id(), // params: cuando cambia el id, resource vuelve a cargar
+    loader: async ({ params }) => { // loader recibe los params y devuelve una promesa con los datos
       const respuesta = await fetch(`/productos/${params}.json`);
-      return (await respuesta.json()) as Producto;
+      return (await respuesta.json()) as Producto; // as Producto le dice a TypeScript qué forma tienen los datos
     },
   });
 }
@@ -416,7 +416,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (producto.hasValue()) {
+@if (producto.hasValue()) { <!-- hasValue() evita leer value() antes de que lleguen los datos -->
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
 ```
@@ -443,7 +443,7 @@ Otro archivo para la mantecada y dos botones que cambian el `id`.
 
 ```html
 <button (click)="id.set('pan-de-bono')">Pan de bono</button>
-<button (click)="id.set('mantecada')">Mantecada</button>
+<button (click)="id.set('mantecada')">Mantecada</button> <!-- Cambiar el id dispara una nueva carga automáticamente -->
 @if (producto.hasValue()) {
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
@@ -483,7 +483,7 @@ interface Producto {
 export class App {
   id = signal('pan-de-bono');
 
-  producto = resource({
+  producto = resource({ // Error a propósito: request y { request } son los nombres viejos; en Angular 22 se llaman params
     request: () => this.id(),
     loader: async ({ request }) => {
       const respuesta = await fetch(`/productos/${request}.json`);
@@ -553,6 +553,7 @@ export class App {
   id = signal('pan-de-bono');
 
   producto = resource({
+    // Corregido: params es el nombre vigente
     params: () => this.id(),
     loader: async ({ params }) => {
       const respuesta = await fetch(`/productos/${params}.json`);
@@ -567,8 +568,8 @@ export class App {
 ```html
 <button (click)="id.set('pan-de-bono')">Pan de bono</button>
 <button (click)="id.set('mantecada')">Mantecada</button>
-<button (click)="producto.reload()">Recargar</button>
-<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p>
+<button (click)="producto.reload()">Recargar</button> <!-- reload() vuelve a cargar con los mismos params -->
+<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p> <!-- status() dice en qué etapa está: loading, resolved, error… -->
 @if (producto.hasValue()) {
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
@@ -612,7 +613,9 @@ export class App {
     params: () => this.id(),
     loader: async ({ params }) => {
       const respuesta = await fetch(`/productos/${params}.json`);
+      // fetch no falla con un 404: hay que revisar ok y lanzar el error a mano
       if (!respuesta.ok) {
+        // El error queda en producto.error() y el estado pasa a error
         throw new Error('No existe ' + params);
       }
       return (await respuesta.json()) as Producto;
@@ -628,9 +631,9 @@ export class App {
 <button (click)="id.set('mantecada')">Mantecada</button>
 <button (click)="id.set('arepa')">Arepa</button>
 <p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p>
-@if (producto.error()) {
+@if (producto.error()) { <!-- Primero se revisa el error… -->
   <p>Error: {{ producto.error()?.message }}</p>
-} @else if (producto.hasValue()) {
+} @else if (producto.hasValue()) { <!-- …y solo después el valor -->
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
 ```
@@ -667,9 +670,11 @@ interface Producto {
   templateUrl: './app.html',
 })
 export class App {
+  // Sin producto elegido al empezar
   id = signal('');
 
   producto = resource({
+    // undefined pausa el resource: no hace ninguna petición hasta que haya id
     params: () => this.id() || undefined,
     loader: async ({ params }) => {
       const respuesta = await fetch(`/productos/${params}.json`);
@@ -687,7 +692,7 @@ export class App {
 ```html
 <button (click)="id.set('pan-de-bono')">Pan de bono</button>
 <button (click)="id.set('mantecada')">Mantecada</button>
-<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p>
+<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p> <!-- Con id vacío el estado es idle: el resource no ha cargado nada -->
 @if (producto.hasValue()) {
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
@@ -739,10 +744,13 @@ Una clase `Carrito` con el signal privado y su versión de solo lectura.
 import { computed, signal } from '@angular/core';
 
 export class Carrito {
+  // private: nadie fuera de la clase puede cambiar la lista directamente
   private items = signal<string[]>([]);
+  // asReadonly expone un signal de solo lectura
   lista = this.items.asReadonly();
   total = computed(() => this.items().length);
 
+  // La única forma de cambiar la lista es por sus métodos
   agregar(nombre: string) {
     this.items.update(lista => [...lista, nombre]);
   }
@@ -760,6 +768,7 @@ import { Carrito } from './carrito';
   templateUrl: './app.html',
 })
 export class App {
+  // Clase común con signals: no es un componente ni un servicio todavía
   carrito = new Carrito();
 }
 ```
@@ -769,7 +778,7 @@ export class App {
 ```html
 <button (click)="carrito.agregar('Almojábana')">Agregar almojábana</button>
 <p>Productos: {{ carrito.total() }}</p>
-<p>{{ carrito.lista().join(', ') }}</p>
+<p>{{ carrito.lista().join(', ') }}</p> <!-- Leer la lista de solo lectura funciona igual que un signal -->
 ```
 
 Después de tocar «Agregar almojábana» dos veces:
@@ -793,7 +802,7 @@ Un botón que quiere cambiar `lista` directamente.
 ```html
 <button (click)="carrito.agregar('Almojábana')">Agregar almojábana</button>
 <p>Productos: {{ carrito.total() }}</p>
-<p>{{ carrito.lista().join(', ') }}</p>
+<p>{{ carrito.lista().join(', ') }}</p> <!-- Error a propósito: la lista es de solo lectura y no tiene set -->
 <button (click)="carrito.lista.set([])">Vaciar</button>
 ```
 
@@ -830,6 +839,7 @@ export class Carrito {
     this.items.update(lista => [...lista, nombre]);
   }
 
+  // Para vaciar se agrega un método: el carrito controla sus propios cambios
   vaciar() {
     this.items.set([]);
   }
@@ -842,6 +852,7 @@ export class Carrito {
 <button (click)="carrito.agregar('Almojábana')">Agregar almojábana</button>
 <p>Productos: {{ carrito.total() }}</p>
 <p>{{ carrito.lista().join(', ') }}</p>
+<!-- Se vacía por el método público, no tocando la lista -->
 <button (click)="carrito.vaciar()">Vaciar</button>
 ```
 
@@ -900,6 +911,7 @@ interface Producto {
 export class App {
   id = signal('pan-de-bono');
 
+  // Mismo resource del tema 5; el error está en cómo lo lee la plantilla
   producto = resource({
     params: () => this.id(),
     loader: async ({ params }) => {
@@ -951,6 +963,7 @@ interface Producto {
 export class App {
   id = signal('pan-de-bono');
 
+  // Mismo resource; la plantilla corregida revisa error() antes de leer value()
   producto = resource({
     params: () => this.id(),
     loader: async ({ params }) => {
@@ -968,6 +981,7 @@ export class App {
 
 ```html
 <button (click)="id.set('arepa')">Arepa</button>
+<!-- Leer value() cuando hay error lanza una excepción; por eso error() va primero -->
 @if (producto.error()) {
   <p>Error: {{ producto.error()?.message }}</p>
 } @else if (producto.hasValue()) {

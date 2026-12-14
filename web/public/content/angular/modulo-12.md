@@ -38,7 +38,9 @@ export class App {
   precios = signal<number[]>([]);
 
   constructor() {
+    // of emite estos tres valores uno tras otro y termina
     of(2500, 2200, 3000)
+      // subscribe es lo que arranca el flujo: sin él, of no emite nada
       .subscribe(precio => this.precios.update(lista => [...lista, precio]));
   }
 }
@@ -74,6 +76,7 @@ export class App {
   segundos = signal(0);
 
   constructor() {
+    // interval emite 0, 1, 2… cada segundo y nunca termina
     interval(1000).subscribe(n => this.segundos.set(n));
   }
 }
@@ -133,6 +136,7 @@ export class App {
 
   constructor() {
     of(2500, 2200, 3000)
+      // pipe encadena operadores; map transforma cada valor antes de llegar al subscribe
       .pipe(map(p => p + 500))
       .subscribe(precio => this.precios.update(lista => [...lista, precio]));
   }
@@ -172,6 +176,7 @@ export class App {
 
   constructor() {
     of(2500, 2200, 3000)
+      // filter deja pasar solo los que cumplen; luego map duplica los que pasaron
       .pipe(filter(p => p > 2400), map(p => p * 2))
       .subscribe(precio => this.precios.update(lista => [...lista, precio]));
   }
@@ -225,7 +230,9 @@ export class App {
   busquedas = signal<string[]>([]);
 
   constructor() {
+    // toObservable convierte el signal en un flujo que emite cada valor nuevo
     toObservable(this.texto)
+      // debounceTime espera 300 ms sin cambios antes de dejar pasar el último texto
       .pipe(debounceTime(300))
       .subscribe(t => this.busquedas.update(lista => [...lista, t]));
   }
@@ -235,7 +242,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<input #campo (input)="texto.set(campo.value)" />
+<input #campo (input)="texto.set(campo.value)" /> <!-- Cada letra actualiza el signal; el debounce decide cuándo se registra una búsqueda -->
 <p>Búsquedas: {{ busquedas().length }}</p>
 <ul>
   @for (b of busquedas(); track $index) {
@@ -280,6 +287,7 @@ export class App {
 
   constructor() {
     toObservable(this.texto)
+      // distinctUntilChanged descarta un texto igual al anterior
       .pipe(debounceTime(300), distinctUntilChanged())
       .subscribe(t => this.busquedas.update(lista => [...lista, t]));
   }
@@ -339,17 +347,21 @@ const PRODUCTOS = ['Pan de bono', 'Almojábana', 'Mantecada'];
 })
 export class App {
   texto = signal('');
+  // toSignal convierte el flujo final en un signal que la plantilla puede leer
   resultados = toSignal(
     toObservable(this.texto).pipe(
       debounceTime(300),
       distinctUntilChanged(),
+      // switchMap cancela la búsqueda anterior si llega un texto nuevo
       switchMap(t => this.buscar(t)),
     ),
+    // Valor mientras no llega el primer resultado
     { initialValue: [] },
   );
 
   buscar(t: string) {
     const encontrados = PRODUCTOS.filter(p => p.toLowerCase().includes(t.toLowerCase()));
+    // of + delay simula una petición al servidor que tarda medio segundo
     return of(encontrados).pipe(delay(500));
   }
 }
@@ -360,7 +372,7 @@ export class App {
 ```html
 <input #campo (input)="texto.set(campo.value)" />
 <ul>
-  @for (p of resultados(); track p) {
+  @for (p of resultados(); track p) { <!-- La plantilla solo lee el signal: no sabe nada de RxJS -->
     <li>{{ p }}</li>
   }
 </ul>
@@ -401,6 +413,7 @@ export class App {
     toObservable(this.texto).pipe(
       debounceTime(300),
       distinctUntilChanged(),
+      // Con 3 segundos de espera se nota cómo switchMap descarta las búsquedas viejas
       switchMap(t => this.buscar(t)),
     ),
     { initialValue: [] },
@@ -408,6 +421,7 @@ export class App {
 
   buscar(t: string) {
     const encontrados = PRODUCTOS.filter(p => p.toLowerCase().includes(t.toLowerCase()));
+    // Único cambio frente al ejemplo 1: la búsqueda simulada tarda 3 segundos
     return of(encontrados).pipe(delay(3000));
   }
 }
@@ -461,6 +475,7 @@ import { interval } from 'rxjs';
   templateUrl: './app.html',
 })
 export class App {
+  // toSignal se suscribe solo y cancela la suscripción al destruirse el componente
   segundos = toSignal(interval(1000), { initialValue: 0 });
 }
 ```
@@ -496,6 +511,7 @@ import { interval, map } from 'rxjs';
 })
 export class App {
   texto = toSignal(
+    // Los operadores se aplican antes de convertir el flujo en signal
     interval(1000).pipe(map(n => 'Van ' + (n + 1) + ' segundos')),
     { initialValue: 'Van 0 segundos' },
   );
@@ -556,6 +572,7 @@ export class App {
   historial = signal<number[]>([]);
 
   constructor() {
+    // Cada vez que cambia el signal, el observable emite el valor nuevo
     toObservable(this.cantidad).subscribe(c => this.historial.update(lista => [...lista, c]));
   }
 }
@@ -595,6 +612,7 @@ import { map } from 'rxjs';
 export class App {
   cantidad = signal(1);
   precio = toSignal(
+    // Ida y vuelta: signal → observable (con map) → signal
     toObservable(this.cantidad).pipe(map(c => c * 2500)),
     { initialValue: 2500 },
   );
@@ -655,6 +673,7 @@ import { interval } from 'rxjs';
 })
 export class Reloj {
   constructor() {
+    // Error a propósito: nadie cancela la suscripción y el reloj sigue al ocultar el componente
     interval(1000).subscribe(n => console.log('Reloj:', n));
   }
 }
@@ -672,6 +691,7 @@ import { Reloj } from './reloj';
   templateUrl: './app.html',
 })
 export class App {
+  // Alterna para crear y destruir el reloj
   ver = signal(true);
 }
 ```
@@ -680,7 +700,7 @@ export class App {
 
 ```html
 <button (click)="ver.set(!ver())">Mostrar u ocultar</button>
-@if (ver()) {
+@if (ver()) { <!-- Al ocultar, el componente se destruye, pero su intervalo sigue vivo -->
   <app-reloj />
 }
 ```
@@ -712,6 +732,7 @@ import { interval } from 'rxjs';
 })
 export class Reloj {
   constructor() {
+    // takeUntilDestroyed corta el flujo cuando el componente se destruye
     interval(1000).pipe(takeUntilDestroyed()).subscribe(n => console.log('Reloj:', n));
   }
 }
@@ -744,6 +765,7 @@ import { interval } from 'rxjs';
 })
 export class Reloj {
   iniciar() {
+    // Error a propósito: fuera del constructor no hay contexto de inyección y takeUntilDestroyed falla
     interval(1000).pipe(takeUntilDestroyed()).subscribe(n => console.log('Reloj:', n));
   }
 }
@@ -811,9 +833,9 @@ export class App {
 `src/app/app.html`
 
 ```html
-<button (click)="cantidad.set(cantidad() + 1)">Agregar pan de bono</button>
+<button (click)="cantidad.set(cantidad() + 1)">Agregar pan de bono</button> <!-- Botón: cambia el estado -->
 <p>Total: {{ total() }}</p>
-<p>Llevas {{ segundos() }} segundos en la tienda</p>
+<p>Llevas {{ segundos() }} segundos en la tienda</p> <!-- Flujo convertido en signal: se lee igual que los demás -->
 ```
 
 Después de agregar un pan y esperar un rato:
@@ -869,6 +891,7 @@ import { interval } from 'rxjs';
   templateUrl: './app.html',
 })
 export class App {
+  // Error a propósito: sin initialValue el tipo es number | undefined y la cuenta no compila
   segundos = toSignal(interval(1000));
 }
 ```
@@ -910,6 +933,7 @@ import { interval } from 'rxjs';
   templateUrl: './app.html',
 })
 export class App {
+  // initialValue: 0 da el valor del primer instante y el tipo queda number
   segundos = toSignal(interval(1000), { initialValue: 0 });
 }
 ```
