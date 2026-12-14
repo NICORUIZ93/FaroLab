@@ -114,6 +114,8 @@ for it in items:
                     acc+=ultimas_acc; prev='__hecho__'
                 elif 'Se escribió «pan», a los 0,7 segundos se cambió por «man» y se esperaron 3,6 segundos' in linea:
                     acc+=[['teclas','pan'],['esperar',700],['reemplazar','man'],['esperar',3600]]; prev='__hecho__'
+                elif 'tocar dos veces la primera caja' in linea:
+                    acc+=[['tocarIdx',0],['tocarIdx',0]]; prev='__hecho__'
                 elif 'tocar el botón dos veces' in linea:
                     acc+=[['tocarIdx',0],['tocarIdx',0]]; prev='__hecho__'
                 elif 'agregar un pan y esperar un rato' in linea:

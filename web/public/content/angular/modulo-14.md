@@ -18,6 +18,15 @@ Una **dependencia** es algo que una clase necesita para trabajar, como un servic
 a14-di
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Inyección de dependencias | Angular entrega lo que un componente necesita | Cada componente haría `new` y repetiría la lógica |
+| `@Service()` | Registra la clase como servicio único de toda la app | `NG0201: No provider found` |
+| `inject(Precios)` | Pide el servicio por su clase | El componente no tendría los precios |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una vitrina que pide los precios**
@@ -139,6 +148,8 @@ La vitrina usa todo lo que trae el servicio que recibió.
 1. Crea `precios.ts` y `vitrina.ts` del ejemplo 1, cambia `app.ts` y `app.html`, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500».
 2. Agrega el método `almojabana()` al servicio y la segunda línea a la vitrina (ejemplo 2). Guarda. Debes ver: «Pan de bono: 2500» y debajo «Almojábana: 2200», sin haber tocado `app.ts`.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `@Service()` de `precios.ts`, guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `Precios`. `` Sin el decorador Angular no sabe que debe crearlo. Vuelve a ponerlo.
+
 **Si no ves eso:** la página queda en blanco → falta `imports: [Vitrina]` en `app.ts` o el HTML no dice `<app-vitrina />`. La terminal marca que no encuentra `Service` → tu proyecto no es Angular 22: usa `@Injectable({ providedIn: 'root' })`, que se ve en el capítulo siguiente.
 
 ### Tema 2: inject() · Básico · 15 min
@@ -152,6 +163,15 @@ La vitrina usa todo lo que trae el servicio que recibió.
 ```animacion
 a14-inject
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `inject()` | Pide una dependencia mientras Angular crea la clase | — |
+| Campo `cajero = inject(…)` | Guarda la dependencia para usarla en métodos y plantilla | Habría que pedirla cada vez |
+| Un servicio que pide otro | Los servicios también se arman con `inject()` | Se repetiría la lógica del otro servicio |
+
 
 Más ejemplos, de a un escalón:
 
@@ -263,6 +283,15 @@ Un **proveedor** (provider) le dice a Angular qué entregar cuando alguien pide 
 a14-useclass
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `{ provide, useClass }` | Entrega otra clase en lugar de la pedida | Siempre llegaría la original |
+| `extends` / `override` | La versión nueva hereda y cambia solo lo necesario | Habría que copiar toda la clase |
+| `@Injectable()` en la subclase | Declara su propio decorador para que Angular la cree | Aviso `DEPRECATED` en la consola |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Precios de Navidad**
@@ -366,6 +395,15 @@ Un texto o un número no son clases, así que no se pueden pedir por su nombre. 
 ```animacion
 a14-token
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `InjectionToken<string>` | Nombre para inyectar algo que no es una clase | No habría cómo pedir un texto o número |
+| `useValue` | Valor fijo que se entrega a quien pida el token | `NG0201: No provider found` |
+| `inject(NOMBRE_TIENDA)` | Pide el valor del token | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -526,6 +564,15 @@ Con **useFactory** el proveedor recibe una función: Angular la ejecuta la prime
 a14-factory
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `useFactory` | Calcula el valor con una función la primera vez | Solo se podrían dar valores fijos |
+| `inject()` dentro de la fábrica | Lee otros tokens para armar el valor | El saludo no tendría el nombre |
+| `factory` + `providedIn: 'root'` en el token | El token trae su valor por defecto | Habría que registrarlo en `app.config.ts` |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un saludo armado con el nombre**
@@ -628,7 +675,25 @@ export class Encabezado {
 }
 ```
 
-`app.config.ts`, `app.ts` y `app.html` quedan igual que en el ejemplo 1 del tema 4: no se agrega nada para el IVA.
+`src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { NOMBRE_TIENDA } from './tokens';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    // Sin SALUDO: tokens.ts ya no lo exporta; el IVA no necesita línea aquí
+    { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
+  ]
+};
+```
+
+`app.ts` y `app.html` quedan igual que en el ejemplo 1 del tema 4.
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -640,9 +705,9 @@ export class Encabezado {
 #### Comprueba que funciona
 
 1. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 1. Guarda. Debes ver: «Panadería La Espiga» y debajo «Bienvenido a Panadería La Espiga».
-2. Cambia `tokens.ts` y `encabezado.ts` por los del ejemplo 2, sin tocar `app.config.ts`. Debes ver: «Pan de bono con IVA: 2975».
+2. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 2 (en `app.config.ts` se quita la línea de `SALUDO` y no se agrega nada para el IVA). Debes ver: «Pan de bono con IVA: 2975».
 
-**Si no ves eso:** la terminal marca que no encuentra `inject` en `app.config.ts` → agrégalo al `import` de `@angular/core` de ese archivo. En el ejemplo 2, si la página queda en blanco, `app.config.ts` todavía importa `SALUDO` de `tokens.ts`, que ya no existe: déjalo como en el ejemplo 1 del tema 4.
+**Si no ves eso:** la terminal marca que no encuentra `inject` en `app.config.ts` → agrégalo al `import` de `@angular/core` de ese archivo. En el ejemplo 2, si la terminal dice `TS2305: Module '"./tokens"' has no exported member 'SALUDO'`, `app.config.ts` todavía importa `SALUDO`: cámbialo por el del ejemplo 2.
 
 ### Tema 6: Jerarquía de inyectores · Intermedio · 20 min
 
@@ -655,6 +720,15 @@ Un **inyector** es el lugar donde Angular guarda lo que entrega. El **inyector r
 ```animacion
 a14-jerarquia
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Inyector raíz | Una sola copia para toda la app | — |
+| `providers` en un componente | Crea una copia propia para ese componente y sus hijos | Todos compartirían la misma |
+| Búsqueda hacia arriba | Angular usa el primer proveedor que encuentra | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -834,6 +908,15 @@ Antes de `inject()`, las dependencias se pedían como parámetros del constructo
 a14-constructor
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `constructor(private precios: Precios)` | Forma antigua: Angular entrega según el tipo | — |
+| `private` / `protected` | Convierte el parámetro en campo de la clase | `TS2339: Property 'precios' does not exist` |
+| Paso a `inject()` | Un campo por dependencia, sin constructor | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La vitrina a la forma antigua**
@@ -858,7 +941,28 @@ export class Vitrina {
 }
 ```
 
-`precios.ts`, `app.ts` y `app.html` no cambian: son los del ejemplo 1 del tema 1.
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { Vitrina } from './vitrina';
+
+@Component({
+  selector: 'app-root',
+  // Se vuelve a mostrar la vitrina del tema 1
+  imports: [Vitrina],
+  templateUrl: './app.html',
+})
+export class App {}
+```
+
+`src/app/app.html`
+
+```html
+<app-vitrina />
+```
+
+`precios.ts` es el del ejemplo 1 del tema 1.
 
 ```resultado
 <p>Pan de bono: 2500</p>
@@ -877,7 +981,7 @@ import { Service, signal } from '@angular/core';
 
 @Service()
 export class Contador {
-  // Mismo contador del tema 9
+  // Mismo contador del tema 6
   vendidos = signal(0);
 
   vender() {
@@ -957,9 +1061,11 @@ La página es idéntica. Se borró el constructor y se agregó `inject` al `impo
 
 #### Comprueba que funciona
 
-1. Cambia `vitrina.ts` por el del ejemplo 1 (constructor), guarda. Debes ver: «Pan de bono: 2500», igual que con `inject()`.
+1. Cambia `vitrina.ts`, `app.ts` y `app.html` por los del ejemplo 1 (constructor), guarda. Debes ver: «Pan de bono: 2500», igual que con `inject()`.
 2. Cambia `contador.ts` y `vitrina.ts` por los del ejemplo 2 y toca «Vender» dos veces. Debes ver: «Vendidos: 2».
 3. Cambia `vitrina.ts` por el del ejemplo 3 (con `inject()`) y repite los dos clics. Debes ver: la misma página, «Vendidos: 2».
+
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `private` (`constructor(precios: Precios) {}`) y ejecuta `ng build`. Debes ver: `TS2339: Property 'precios' does not exist on type 'Vitrina'.` Sin `private` el parámetro no se vuelve campo y la plantilla no lo ve. Vuelve a ponerlo.
 
 **Si no ves eso:** la terminal dice que `precios` no existe en la plantilla → te faltó `private` o `protected` delante del parámetro: sin esa palabra no se crea el campo. En el ejemplo 3, si sale un error con `contador`, quedó el constructor viejo junto a los campos nuevos: bórralo.
 
@@ -974,6 +1080,15 @@ Llamar `inject()` fuera del contexto de inyección, por ejemplo dentro de un mé
 ```animacion
 a14-ng0203
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Contexto de inyección | Momento en que Angular crea la clase: campos, constructor, fábricas | — |
+| `inject()` en un método | Se ejecuta después, con un clic | `NG0203` al tocar el botón |
+| `NG0201` | Se pidió un token que nadie registró | Página en blanco |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1105,7 +1220,28 @@ export class Encabezado {
 }
 ```
 
-La página queda en blanco y la consola dice: `` ERROR ɵNotFound: NG0201: No provider found for `InjectionToken TELEFONO`. Source: Environment Injector. `` Se arregla dando el valor en `app.config.ts`:
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { Encabezado } from './encabezado';
+
+@Component({
+  selector: 'app-root',
+  // Vuelve el encabezado del tema 4
+  imports: [Encabezado],
+  templateUrl: './app.html',
+})
+export class App {}
+```
+
+`src/app/app.html`
+
+```html
+<app-encabezado />
+```
+
+`app.config.ts` sigue como en el ejemplo 1 del tema 4, sin `TELEFONO`. La página queda en blanco y la consola dice: `` ERROR ɵNotFound: NG0201: No provider found for `InjectionToken TELEFONO`. Source: Environment Injector. `` Se arregla dando el valor en `app.config.ts`:
 
 `src/app/app.config.ts`
 
