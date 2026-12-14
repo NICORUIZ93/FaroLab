@@ -34,10 +34,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
+  // ReactiveFormsModule trae las directivas formControl, formGroup y compañía
   imports: [ReactiveFormsModule],
   templateUrl: './app.html',
 })
 export class App {
+  // FormControl guarda el valor y el estado de un campo; aquí arranca vacío
   nombre = new FormControl('');
 }
 ```
@@ -67,9 +69,9 @@ Se agrega un botón que llena el campo sin escribir.
 `src/app/app.html`
 
 ```html
-<input [formControl]="nombre" />
+<input [formControl]="nombre" /> <!-- [formControl] une el input con el control del componente -->
 <p>Hola, {{ nombre.value }}</p>
-<button (click)="nombre.setValue('Ana')">Poner Ana</button>
+<button (click)="nombre.setValue('Ana')">Poner Ana</button> <!-- Cambiar el valor desde código también actualiza el input -->
 ```
 
 Después de tocar «Poner Ana»:
@@ -98,6 +100,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
+  // El tipo del control se deduce del valor inicial: este guarda números
   cantidad = new FormControl(1);
 }
 ```
@@ -156,6 +159,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
+  // FormGroup agrupa varios controles; su value es un objeto con todos
   pedido = new FormGroup({
     nombre: new FormControl(''),
     correo: new FormControl(''),
@@ -167,11 +171,11 @@ export class App {
 
 ```html
 <form [formGroup]="pedido">
-  <input formControlName="nombre" />
-  <input formControlName="correo" />
+  <input formControlName="nombre" /> <!-- formControlName busca el control por su nombre dentro del grupo -->
+  <input formControlName="correo" /> <!-- [formGroup] conecta el formulario con el grupo -->
 </form>
 <p>Pedido de {{ pedido.value.nombre }}</p>
-<p>Te escribiremos a {{ pedido.controls.correo.value }}</p>
+<p>Te escribiremos a {{ pedido.controls.correo.value }}</p> <!-- Cada control también se puede leer por separado con controls -->
 ```
 
 Después de escribir «Ana» y «ana@correo.com»:
@@ -198,6 +202,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
+  // JsonPipe muestra objetos completos con | json, útil para revisar el formulario
   imports: [ReactiveFormsModule, JsonPipe],
   templateUrl: './app.html',
 })
@@ -216,7 +221,7 @@ export class App {
   <input formControlName="nombre" />
   <input formControlName="correo" />
 </form>
-<p>{{ pedido.value | json }}</p>
+<p>{{ pedido.value | json }}</p> <!-- El objeto completo se actualiza con cada letra -->
 ```
 
 Después de escribir «Ana» y «ana@correo.com»:
@@ -251,6 +256,7 @@ export class App {
   });
   mensaje = signal('');
 
+  // Se llama al enviar el formulario, no con cada letra
   enviar() {
     this.mensaje.set('Pedido recibido para ' + this.pedido.value.nombre);
   }
@@ -260,10 +266,10 @@ export class App {
 `src/app/app.html`
 
 ```html
-<form [formGroup]="pedido" (ngSubmit)="enviar()">
+<form [formGroup]="pedido" (ngSubmit)="enviar()"> <!-- ngSubmit se dispara al enviar (botón o Enter) sin recargar la página -->
   <input formControlName="nombre" />
   <input formControlName="correo" />
-  <button>Enviar</button>
+  <button>Enviar</button> <!-- Un botón dentro del form es de tipo submit por defecto -->
 </form>
 <p>{{ mensaje() }}</p>
 ```
@@ -318,7 +324,9 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
+  // FormBuilder crea grupos con menos código
   private fb = inject(FormBuilder);
+  // Con el FormBuilder normal, reset() deja el campo en null, no en el valor inicial
   pedido = this.fb.group({ nombre: 'Pan de bono' });
 }
 ```
@@ -329,7 +337,7 @@ export class App {
 <form [formGroup]="pedido">
   <input formControlName="nombre" />
 </form>
-<button (click)="pedido.reset()">Limpiar</button>
+<button (click)="pedido.reset()">Limpiar</button> <!-- reset() limpia el formulario; con este builder el valor queda en null -->
 <p>{{ pedido.value | json }}</p>
 ```
 
@@ -360,6 +368,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
+  // NonNullableFormBuilder: reset() vuelve al valor inicial y los tipos no incluyen null
   private fb = inject(NonNullableFormBuilder);
   pedido = this.fb.group({ nombre: 'Pan de bono' });
 }
@@ -395,6 +404,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class App {
   private fb = inject(NonNullableFormBuilder);
   pedido = this.fb.group({
+    // [valor inicial, validadores]: required exige que el campo no esté vacío
     nombre: ['', Validators.required],
   });
 }
@@ -406,7 +416,7 @@ export class App {
 <form [formGroup]="pedido">
   <input formControlName="nombre" />
 </form>
-<p>¿Está bien? {{ pedido.valid }}</p>
+<p>¿Está bien? {{ pedido.valid }}</p> <!-- valid es true solo si todos los validadores del grupo pasan -->
 ```
 
 Al abrir la página, con el campo vacío:
@@ -459,6 +469,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class App {
   private fb = inject(NonNullableFormBuilder);
   cliente = this.fb.group({
+    // Validador de obligatorio sobre el nombre
     nombre: ['', Validators.required],
   });
 }
@@ -470,7 +481,7 @@ export class App {
 <form [formGroup]="cliente">
   <input formControlName="nombre" />
 </form>
-<p>Errores: {{ cliente.controls.nombre.errors | json }}</p>
+<p>Errores: {{ cliente.controls.nombre.errors | json }}</p> <!-- errors trae un objeto con cada regla que falla, o null si todo está bien -->
 ```
 
 Al abrir la página, con el campo vacío:
@@ -501,6 +512,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class App {
   private fb = inject(NonNullableFormBuilder);
   cliente = this.fb.group({
+    // Varios validadores van en una lista; minLength exige al menos 3 letras
     nombre: ['', [Validators.required, Validators.minLength(3)]],
   });
 }
@@ -537,6 +549,7 @@ export class App {
   private fb = inject(NonNullableFormBuilder);
   cliente = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3)]],
+    // pattern con expresión regular: un 3 y 9 dígitos más (celular colombiano)
     celular: ['', Validators.pattern(/^3\d{9}$/)],
   });
 }
@@ -550,7 +563,7 @@ export class App {
   <input formControlName="celular" />
 </form>
 <p>Errores del celular: {{ cliente.controls.celular.errors | json }}</p>
-<p>¿Se puede pedir? {{ cliente.valid }}</p>
+<p>¿Se puede pedir? {{ cliente.valid }}</p> <!-- El grupo es válido solo si nombre y celular pasan sus reglas -->
 ```
 
 Después de escribir «Ana» y el celular «123»:
@@ -604,6 +617,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class App {
   private fb = inject(NonNullableFormBuilder);
   cliente = this.fb.group({
+    // email revisa que el texto tenga forma de correo
     correo: ['', [Validators.required, Validators.email]],
   });
 }
@@ -614,7 +628,7 @@ export class App {
 ```html
 <form [formGroup]="cliente">
   <input formControlName="correo" />
-  @if (cliente.controls.correo.invalid) {
+  @if (cliente.controls.correo.invalid) { <!-- Problema: el aviso sale de inmediato, antes de que el usuario escriba nada -->
     <p>Revisa el correo</p>
   }
 </form>
@@ -640,7 +654,7 @@ Solo cambia la condición del `@if`.
 ```html
 <form [formGroup]="cliente">
   <input formControlName="correo" />
-  @if (cliente.controls.correo.touched && cliente.controls.correo.invalid) {
+  @if (cliente.controls.correo.touched && cliente.controls.correo.invalid) { <!-- touched se vuelve true cuando el campo pierde el foco: el aviso espera a que el usuario pase por él -->
     <p>Revisa el correo</p>
   }
 </form>
@@ -667,7 +681,7 @@ Dentro del `@if`, `hasError` elige el mensaje.
 <form [formGroup]="cliente">
   <input formControlName="correo" />
   @if (cliente.controls.correo.touched && cliente.controls.correo.invalid) {
-    @if (cliente.controls.correo.hasError('required')) {
+    @if (cliente.controls.correo.hasError('required')) { <!-- hasError pregunta por una regla concreta para mostrar un mensaje a la medida -->
       <p>El correo es obligatorio</p>
     }
     @if (cliente.controls.correo.hasError('email')) {
@@ -726,6 +740,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 export class App {
   private fb = inject(NonNullableFormBuilder);
   pedido = this.fb.group({
+    // FormArray: lista de controles que puede crecer o achicarse
     productos: this.fb.array(['Pan de bono']),
   });
 }
@@ -735,9 +750,9 @@ export class App {
 
 ```html
 <form [formGroup]="pedido">
-  <div formArrayName="productos">
+  <div formArrayName="productos"> <!-- formArrayName apunta al arreglo dentro del grupo -->
     @for (producto of pedido.controls.productos.controls; track producto) {
-      <input [formControlName]="$index" />
+      <input [formControlName]="$index" /> <!-- Cada control del arreglo se identifica por su posición -->
     }
   </div>
 </form>
@@ -775,6 +790,7 @@ export class App {
   });
 
   agregar() {
+    // push agrega un control vacío al final de la lista
     this.pedido.controls.productos.push(this.fb.control(''));
   }
 }
@@ -792,7 +808,7 @@ export class App {
 </form>
 <button (click)="agregar()">Agregar producto</button>
 <p>Productos: {{ pedido.controls.productos.length }}</p>
-<p>{{ pedido.value.productos }}</p>
+<p>{{ pedido.value.productos }}</p> <!-- value del arreglo es la lista de textos escritos -->
 ```
 
 Después de tocar «Agregar producto» y escribir «Almojábana» en el campo nuevo:
@@ -832,6 +848,7 @@ export class App {
     this.pedido.controls.productos.push(this.fb.control(''));
   }
 
+  // removeAt quita el control de esa posición
   quitar(i: number) {
     this.pedido.controls.productos.removeAt(i);
   }
@@ -845,7 +862,7 @@ export class App {
   <div formArrayName="productos">
     @for (producto of pedido.controls.productos.controls; track producto) {
       <input [formControlName]="$index" />
-      <button type="button" (click)="quitar($index)">Quitar</button>
+      <button type="button" (click)="quitar($index)">Quitar</button> <!-- type="button": sin él, el botón enviaría el formulario -->
     }
   </div>
 </form>
@@ -898,8 +915,10 @@ Más ejemplos, de a un escalón:
 import { Component, inject } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn } from '@angular/forms';
 
+// Validador propio: recibe el control y devuelve null si está bien o un objeto con el error
 export const noSoloEspacios: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const texto = control.value as string;
+  // Error si el texto no está vacío pero solo tiene espacios
   return texto.length > 0 && texto.trim() === '' ? { soloEspacios: true } : null;
 };
 
@@ -922,7 +941,7 @@ export class App {
 <form [formGroup]="pedido">
   <input formControlName="nota" />
 </form>
-@if (pedido.controls.nota.hasError('soloEspacios')) {
+@if (pedido.controls.nota.hasError('soloEspacios')) { <!-- Se pregunta por la clave que devolvió el validador propio -->
   <p>La nota no puede ser solo espacios</p>
 }
 ```
@@ -946,8 +965,10 @@ Una función que recibe el máximo y devuelve el validador; el error lleva los d
 import { Component, inject } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn } from '@angular/forms';
 
+// Fábrica de validadores: recibe el límite y devuelve el validador
 export function maximo(max: number): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null =>
+    // El error lleva datos para armar un mensaje claro
     control.value > max ? { maximo: { max, actual: control.value } } : null;
 }
 
@@ -970,7 +991,7 @@ export class App {
 <form [formGroup]="pedido">
   <input type="number" formControlName="cantidad" />
 </form>
-@if (pedido.controls.cantidad.errors?.['maximo']; as e) {
+@if (pedido.controls.cantidad.errors?.['maximo']; as e) { <!-- «as e» guarda los datos del error para mostrarlos -->
   <p>Máximo {{ e.max }} unidades (pediste {{ e.actual }})</p>
 }
 ```
@@ -1017,6 +1038,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
+  // Error a propósito: falta ReactiveFormsModule y la plantilla no reconoce [formGroup]
   imports: [],
   templateUrl: './app.html',
 })
@@ -1031,7 +1053,7 @@ export class App {
 
 ```html
 <form [formGroup]="pedido">
-  <input formControlName="nombre" />
+  <input formControlName="nombre" /> <!-- Sin el módulo, Angular no sabe qué es formGroup y no compila -->
 </form>
 <p>Pedido de {{ pedido.value.nombre }}</p>
 ```
@@ -1061,6 +1083,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
+  // Corregido: con ReactiveFormsModule en imports la plantilla compila
   imports: [ReactiveFormsModule],
   templateUrl: './app.html',
 })

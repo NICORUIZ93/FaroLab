@@ -33,6 +33,7 @@ import { Component } from '@angular/core';
   selector: 'app-inicio',
   template: '<h1>Bienvenido a La Espiga</h1>',
 })
+// Componente de la ruta inicial: se carga con el resto de la app
 export class Inicio {}
 ```
 
@@ -45,6 +46,7 @@ import { Component } from '@angular/core';
   selector: 'app-productos',
   template: '<h1>Productos</h1>',
 })
+// Este componente se cargará solo cuando alguien entre a /productos
 export class Productos {}
 ```
 
@@ -56,7 +58,7 @@ import { Inicio } from './inicio/inicio';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
+  { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) }, // loadComponent con import(): el código de Productos va en un archivo aparte que se descarga al entrar
 ];
 ```
 
@@ -67,6 +69,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
+  // Nada cambia en App: la carga diferida se decide en las rutas
   imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   templateUrl: './app.html',
@@ -79,6 +82,7 @@ export class App {}
 ```html
 <nav>
   <a routerLink="/">Inicio</a>
+  <!-- El primer clic aquí descarga el archivo de Productos -->
   <a routerLink="/productos">Productos</a>
 </nav>
 <router-outlet />
@@ -104,6 +108,7 @@ import { Component } from '@angular/core';
   selector: 'app-productos',
   template: '<h1>Productos</h1>',
 })
+// export default permite que la ruta use import() sin .then
 export default class Productos {}
 ```
 
@@ -115,7 +120,7 @@ import { Inicio } from './inicio/inicio';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'productos', loadComponent: () => import('./productos/productos') },
+  { path: 'productos', loadComponent: () => import('./productos/productos') }, // Con export default, Angular toma la clase por defecto del módulo
 ];
 ```
 
@@ -162,6 +167,7 @@ import { Component } from '@angular/core';
   selector: 'app-pedidos',
   template: '<h1>Tienes 2 pedidos</h1>',
 })
+// Página del área de cuenta, cargada con su grupo de rutas
 export class Pedidos {}
 ```
 
@@ -174,6 +180,7 @@ import { Component } from '@angular/core';
   selector: 'app-datos',
   template: '<h1>Ana Gómez, Bogotá</h1>',
 })
+// Otra página del mismo grupo
 export class Datos {}
 ```
 
@@ -184,7 +191,9 @@ import { Routes } from '@angular/router';
 import { Pedidos } from '../pedidos/pedidos';
 import { Datos } from '../datos/datos';
 
+// Las rutas del área de cuenta viven en su propio archivo
 export const CUENTA_ROUTES: Routes = [
+  // Ruta vacía: /cuenta muestra los pedidos
   { path: '', component: Pedidos },
   { path: 'datos', component: Datos },
 ];
@@ -199,7 +208,7 @@ import { Inicio } from './inicio/inicio';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
-  { path: 'cuenta', loadChildren: () => import('./cuenta/cuenta.routes').then(m => m.CUENTA_ROUTES) },
+  { path: 'cuenta', loadChildren: () => import('./cuenta/cuenta.routes').then(m => m.CUENTA_ROUTES) }, // loadChildren descarga de una vez todas las rutas del área de cuenta
 ];
 ```
 
@@ -210,6 +219,7 @@ export const routes: Routes = [
   <a routerLink="/">Inicio</a>
   <a routerLink="/productos">Productos</a>
   <a routerLink="/cuenta">Mi cuenta</a>
+  <!-- Ambas direcciones usan el mismo archivo descargado -->
   <a routerLink="/cuenta/datos">Mis datos</a>
 </nav>
 <router-outlet />
@@ -257,7 +267,7 @@ import { Productos } from './productos/productos';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'productos', component: Productos },
+  { path: 'productos', component: Productos }, // Carga inmediata: Productos va dentro del archivo principal
 ];
 ```
 
@@ -324,6 +334,7 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class Sesion {
+  // Estado de sesión que el guard consulta
   activa = signal(false);
 }
 ```
@@ -335,10 +346,13 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Sesion } from './sesion';
 
+// CanActivateFn: decide si se puede entrar a la ruta
 export const sesionGuard: CanActivateFn = (route, state) => {
   if (inject(Sesion).activa()) {
+    // true: deja pasar
     return true;
   }
+  // UrlTree: en lugar de bloquear, redirige a /entrar
   return inject(Router).createUrlTree(['/entrar']);
 };
 ```
@@ -362,6 +376,7 @@ export class Entrar {
   private router = inject(Router);
 
   entrar() {
+    // Activa la sesión y vuelve a la página protegida
     this.sesion.activa.set(true);
     this.router.navigateByUrl('/cuenta');
   }
@@ -382,7 +397,7 @@ export const routes: Routes = [
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
   {
     path: 'cuenta',
-    canActivate: [sesionGuard],
+    canActivate: [sesionGuard], // canActivate: el guard corre antes de entrar a /cuenta y a sus hijas
     loadChildren: () => import('./cuenta/cuenta.routes').then(m => m.CUENTA_ROUTES),
   },
 ];
@@ -446,6 +461,7 @@ import { Component, signal } from '@angular/core';
   `,
 })
 export class Pedido {
+  // Se vuelve true al escribir en la nota y false al guardar
   sinGuardar = signal(false);
 }
 ```
@@ -456,8 +472,10 @@ export class Pedido {
 import { CanDeactivateFn } from '@angular/router';
 import { Pedido } from './pedido/pedido';
 
+// CanDeactivateFn recibe el componente que se está abandonando
 export const cambiosGuard: CanDeactivateFn<Pedido> = (component) => {
   if (component.sinGuardar()) {
+    // confirm pregunta al usuario; si responde Cancelar, se queda en la página
     return confirm('Tienes cambios sin guardar. ¿Salir de todos modos?');
   }
   return true;
@@ -474,7 +492,7 @@ import { cambiosGuard } from './cambios-guard';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'pedido', component: Pedido, canDeactivate: [cambiosGuard] },
+  { path: 'pedido', component: Pedido, canDeactivate: [cambiosGuard] }, // canDeactivate: el guard corre al intentar salir de /pedido
 ];
 ```
 
@@ -482,6 +500,7 @@ export const routes: Routes = [
 
 ```html
 <nav>
+  <!-- Ir a Inicio con cambios sin guardar dispara la pregunta -->
   <a routerLink="/">Inicio</a>
   <a routerLink="/pedido">Tu pedido</a>
 </nav>
@@ -529,6 +548,7 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class Sesion {
+  // Bandera de administrador para el guard canMatch
   admin = signal(false);
 }
 ```
@@ -540,7 +560,9 @@ import { inject } from '@angular/core';
 import { CanMatchFn } from '@angular/router';
 import { Sesion } from './sesion';
 
+// CanMatchFn decide si esta ruta participa en la búsqueda
 export const adminGuard: CanMatchFn = (route, segments) => {
+  // Si devuelve false, el router sigue buscando otra ruta que coincida
   return inject(Sesion).admin();
 };
 ```
@@ -554,6 +576,7 @@ import { Component } from '@angular/core';
   selector: 'app-admin',
   template: '<h1>Panel del administrador</h1>',
 })
+// Página solo para administradores
 export class Admin {}
 ```
 
@@ -566,6 +589,7 @@ import { Component } from '@angular/core';
   selector: 'app-no-encontrada',
   template: '<h1>Esa página no existe</h1>',
 })
+// Si canMatch rechaza /admin, esta es la ruta que coincide
 export class NoEncontrada {}
 ```
 
@@ -579,8 +603,8 @@ import { adminGuard } from './admin-guard';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'admin', canMatch: [adminGuard], loadComponent: () => import('./admin/admin').then(m => m.Admin) },
-  { path: '**', component: NoEncontrada },
+  { path: 'admin', canMatch: [adminGuard], loadComponent: () => import('./admin/admin').then(m => m.Admin) }, // Sin permiso, ni siquiera se descarga el código de Admin
+  { path: '**', component: NoEncontrada }, // Sin admin, /admin termina aquí
 ];
 ```
 
@@ -597,6 +621,7 @@ import { Sesion } from './sesion';
   templateUrl: './app.html',
 })
 export class App {
+  // Pública para que la plantilla pueda activar el modo admin
   sesion = inject(Sesion);
 }
 ```
@@ -607,6 +632,7 @@ export class App {
 <nav>
   <a routerLink="/">Inicio</a>
   <a routerLink="/admin">Admin</a>
+  <!-- Activar admin hace que /admin vuelva a coincidir -->
   <button (click)="sesion.admin.set(true)">Soy admin</button>
 </nav>
 <router-outlet />
@@ -674,6 +700,7 @@ import { Producto } from '../producto-resolver';
   template: '<h1>{{ producto().nombre }}: {{ producto().precio }}</h1>',
 })
 export class Detalle {
+  // El producto llega ya cargado por el resolver, como input
   producto = input.required<Producto>();
 }
 ```
@@ -696,6 +723,7 @@ import { RouterLink } from '@angular/router';
     </ul>
   `,
 })
+// Enlaces fijos; el resolver busca cada producto al navegar
 export class Productos {}
 ```
 
@@ -712,7 +740,7 @@ export const routes: Routes = [
   {
     path: 'productos/:id',
     loadComponent: () => import('./detalle/detalle').then(m => m.Detalle),
-    resolve: { producto: productoResolver },
+    resolve: { producto: productoResolver }, // resolve: el router espera a que productoResolver termine antes de mostrar el detalle
   },
 ];
 ```
@@ -727,6 +755,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // withComponentInputBinding entrega el dato resuelto como input producto
     provideRouter(routes, withComponentInputBinding())
   ]
 };
@@ -815,6 +844,7 @@ CREATE src/app/admin-guard.ts (126 bytes)
 ```ts
 import { CanMatchFn } from '@angular/router';
 
+// Generado por ng g guard (tipo CanMatch): deja pasar siempre hasta escribir la regla
 export const adminGuard: CanMatchFn = (route, segments) => {
   return true;
 };
@@ -837,6 +867,7 @@ CREATE src/app/cambios-guard.ts (180 bytes)
 ```ts
 import { CanDeactivateFn } from '@angular/router';
 
+// Generado por ng g guard (tipo CanDeactivate): recibe el componente y los estados de navegación
 export const cambiosGuard: CanDeactivateFn<unknown> = (
   component,
   currentRoute,
@@ -862,6 +893,7 @@ CREATE src/app/producto-resolver.ts (136 bytes)
 ```ts
 import { ResolveFn } from '@angular/router';
 
+// Generado por ng g resolver: el tipo genérico dice qué dato entregará
 export const productoResolver: ResolveFn<boolean> = (route, state) => {
   return true;
 };
@@ -904,7 +936,7 @@ import { Productos } from './productos/productos';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
-  { path: 'tienda', component: Productos },
+  { path: 'tienda', component: Productos }, // Error a propósito: usar Productos también de forma inmediata lo mete en el archivo principal y anula la carga diferida
 ];
 ```
 
@@ -936,7 +968,7 @@ import { Inicio } from './inicio/inicio';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
-  { path: 'tienda', redirectTo: 'productos' },
+  { path: 'tienda', redirectTo: 'productos' }, // Corregido: /tienda redirige y Productos sigue en su propio archivo
 ];
 ```
 

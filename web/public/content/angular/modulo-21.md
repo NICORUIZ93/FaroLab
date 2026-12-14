@@ -35,7 +35,9 @@ import { form } from '@angular/forms/signals';
   templateUrl: './app.html',
 })
 export class App {
+  // Signal Forms: el modelo es un signal con los datos del formulario
   modelo = signal({ nombre: 'Ana', cantidad: 1 });
+  // form() crea un árbol de campos a partir del modelo; cada propiedad es un campo
   pedido = form(this.modelo);
 }
 ```
@@ -64,8 +66,8 @@ Se agrega un botón que cambia el modelo.
 
 ```html
 <p>{{ modelo().nombre }} pide {{ modelo().cantidad }}</p>
-<p>El campo nombre vale: {{ pedido.nombre().value() }}</p>
-<button (click)="modelo.set({ nombre: 'Luis', cantidad: 6 })">Cambiar el modelo</button>
+<p>El campo nombre vale: {{ pedido.nombre().value() }}</p> <!-- Cada campo expone su estado como signals: value(), errors(), touched()… -->
+<button (click)="modelo.set({ nombre: 'Luis', cantidad: 6 })">Cambiar el modelo</button> <!-- Cambiar el modelo actualiza los campos: comparten los mismos datos -->
 ```
 
 Después de tocar «Cambiar el modelo»:
@@ -111,6 +113,7 @@ import { form, FormField } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-root',
+  // FormField trae la directiva [formField] que une un input con un campo
   imports: [FormField],
   templateUrl: './app.html',
 })
@@ -146,9 +149,9 @@ Se agrega un input de número para la cantidad y una cuenta con ella.
 
 ```html
 <input [formField]="pedido.nombre" />
-<input type="number" [formField]="pedido.cantidad" />
-<p>{{ modelo().nombre }} pide {{ modelo().cantidad }}</p>
-<p>Con uno más serían {{ modelo().cantidad + 1 }}</p>
+<input type="number" [formField]="pedido.cantidad" /> <!-- Con type="number" el modelo recibe un número, no un texto -->
+<p>{{ modelo().nombre }} pide {{ modelo().cantidad }}</p> <!-- [formField] conecta el input con el campo nombre en ambos sentidos -->
+<p>Con uno más serían {{ modelo().cantidad + 1 }}</p> <!-- Por eso la suma funciona sin convertir -->
 ```
 
 Después de escribir «Ana» y cambiar la cantidad a 3:
@@ -178,6 +181,7 @@ import { form, FormField } from '@angular/forms/signals';
   templateUrl: './app.html',
 })
 export class App {
+  // Agregar una propiedad al modelo crea su campo automáticamente
   modelo = signal({ nombre: '', cantidad: 1, producto: 'Pan de bono' });
   pedido = form(this.modelo);
 }
@@ -188,7 +192,7 @@ export class App {
 ```html
 <input [formField]="pedido.nombre" />
 <input type="number" [formField]="pedido.cantidad" />
-<select [formField]="pedido.producto">
+<select [formField]="pedido.producto"> <!-- [formField] también funciona con select -->
   <option>Pan de bono</option>
   <option>Almojábana</option>
 </select>
@@ -245,7 +249,9 @@ import { form, FormField, required } from '@angular/forms/signals';
 })
 export class App {
   modelo = signal({ nombre: '' });
+  // El segundo argumento de form() es el esquema: aquí se declaran las reglas
   cliente = form(this.modelo, (campo) => {
+    // required con mensaje propio para el usuario
     required(campo.nombre, { message: 'Escribe tu nombre' });
   });
 }
@@ -255,7 +261,7 @@ export class App {
 
 ```html
 <input [formField]="cliente.nombre" />
-@for (error of cliente.nombre().errors(); track error.kind) {
+@for (error of cliente.nombre().errors(); track error.kind) { <!-- errors() es una lista; kind identifica cada regla que falla -->
   <p>{{ error.message }}</p>
 }
 ```
@@ -288,6 +294,7 @@ export class App {
   modelo = signal({ nombre: '' });
   cliente = form(this.modelo, (campo) => {
     required(campo.nombre, { message: 'Escribe tu nombre' });
+    // Varias reglas sobre el mismo campo se escriben una tras otra
     minLength(campo.nombre, 3, { message: 'Mínimo 3 letras' });
   });
 }
@@ -325,6 +332,7 @@ export class App {
     required(campo.nombre, { message: 'Escribe tu nombre' });
     minLength(campo.nombre, 3, { message: 'Mínimo 3 letras' });
     required(campo.correo, { message: 'El correo es obligatorio' });
+    // email valida el formato del correo
     email(campo.correo, { message: 'Correo no válido' });
   });
 }
@@ -336,7 +344,7 @@ export class App {
 <input [formField]="cliente.nombre" />
 <input [formField]="cliente.correo" />
 @for (error of cliente.correo().errors(); track error.kind) {
-  <p>{{ error.kind }}: {{ error.message }}</p>
+  <p>{{ error.kind }}: {{ error.message }}</p> <!-- kind dice qué regla falló y message el texto para el usuario -->
 }
 ```
 
@@ -387,6 +395,7 @@ interface Cliente {
   correo: string;
 }
 
+// schema() guarda las reglas aparte para reutilizarlas en varios formularios
 export const reglasCliente = schema<Cliente>((c) => {
   required(c.nombre);
   required(c.correo);
@@ -400,6 +409,7 @@ export const reglasCliente = schema<Cliente>((c) => {
 })
 export class App {
   modelo = signal<Cliente>({ nombre: '', correo: '' });
+  // Se pasan las reglas guardadas en lugar de escribirlas aquí
   registro = form(this.modelo, reglasCliente);
 }
 ```
@@ -409,7 +419,7 @@ export class App {
 ```html
 <input [formField]="registro.nombre" />
 <input [formField]="registro.correo" />
-<p>¿Falta algo? {{ registro().invalid() }}</p>
+<p>¿Falta algo? {{ registro().invalid() }}</p> <!-- registro() da el estado del formulario completo -->
 ```
 
 Después de escribir «Ana» y «ana@correo.com»:
@@ -436,6 +446,7 @@ export interface Cliente {
   correo: string;
 }
 
+// Reglas en su propio archivo, exportadas para usarlas donde se necesiten
 export const reglasCliente = schema<Cliente>((c) => {
   required(c.nombre);
   required(c.correo);
@@ -457,6 +468,7 @@ import { Cliente, reglasCliente } from './reglas-cliente';
 })
 export class App {
   modelo = signal<Cliente>({ nombre: '', correo: '' });
+  // El componente solo importa y usa las reglas
   registro = form(this.modelo, reglasCliente);
 }
 ```
@@ -494,6 +506,7 @@ import { reglasCliente } from './reglas-cliente';
 export class App {
   modelo = signal({ cliente: { nombre: '', correo: '' }, producto: 'Pan de bono' });
   pedido = form(this.modelo, (p) => {
+    // apply aplica un esquema guardado a una parte del modelo
     apply(p.cliente, reglasCliente);
     required(p.producto);
   });
@@ -503,7 +516,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<input [formField]="pedido.cliente.nombre" />
+<input [formField]="pedido.cliente.nombre" /> <!-- Campos anidados: se llega a ellos siguiendo el camino del modelo -->
 <input [formField]="pedido.cliente.correo" />
 <p>¿Falta algo? {{ pedido().invalid() }}</p>
 ```
@@ -558,10 +571,13 @@ import { form, FormField, validate } from '@angular/forms/signals';
 export class App {
   modelo = signal({ cantidad: 6 });
   pedido = form(this.modelo, (campo) => {
+    // validate crea una regla propia; recibe el valor como signal
     validate(campo.cantidad, ({ value }) => {
       if (value() % 6 !== 0) {
+        // Devuelve un error con kind y message cuando no se cumple
         return { kind: 'docena', message: 'Se vende por media docena: 6, 12, 18…' };
       }
+      // null significa que no hay error
       return null;
     });
   });
@@ -572,7 +588,7 @@ export class App {
 
 ```html
 <input type="number" [formField]="pedido.cantidad" />
-@for (error of pedido.cantidad().errors(); track error.kind) {
+@for (error of pedido.cantidad().errors(); track error.kind) { <!-- El error de la regla propia aparece en la misma lista que los demás -->
   <p>{{ error.message }}</p>
 }
 ```
@@ -612,6 +628,7 @@ export class App {
     });
   });
 
+  // Pregunta en código si una regla concreta está fallando
   porDocena() {
     return this.pedido.cantidad().errors().some((e) => e.kind === 'docena');
   }
@@ -622,7 +639,7 @@ export class App {
 
 ```html
 <input type="number" [formField]="pedido.cantidad" />
-@if (porDocena()) {
+@if (porDocena()) { <!-- La plantilla pregunta con un método claro en lugar de buscar en errors() -->
   <p>Pide 6, 12 o 18</p>
 }
 ```
@@ -669,6 +686,7 @@ import { form, FormField, validateAsync } from '@angular/forms/signals';
 
 const CUPONES = ['ESPIGA10', 'PANDEBONO'];
 
+// Simula una consulta al servidor que tarda 800 ms
 function existeCupon(codigo: string): Promise<boolean> {
   return new Promise((ok) => setTimeout(() => ok(CUPONES.includes(codigo)), 800));
 }
@@ -681,12 +699,16 @@ function existeCupon(codigo: string): Promise<boolean> {
 export class App {
   modelo = signal({ cupon: '' });
   pedido = form(this.modelo, (campo) => {
+    // validateAsync: regla que necesita una respuesta que tarda
     validateAsync(campo.cupon, {
+      // Sin cupón escrito, undefined evita consultar
       params: ({ value }) => value() || undefined,
+      // factory crea un resource que hace la consulta
       factory: (codigo) => resource({
         params: codigo,
         loader: ({ params }) => existeCupon(params),
       }),
+      // Convierte la respuesta en error o en null
       onSuccess: (existe) => (existe ? null : { kind: 'cupon', message: 'Ese cupón no existe' }),
       onError: () => ({ kind: 'red', message: 'No se pudo revisar el cupón' }),
     });
@@ -698,7 +720,7 @@ export class App {
 
 ```html
 <input [formField]="pedido.cupon" />
-@if (pedido.cupon().pending()) {
+@if (pedido.cupon().pending()) { <!-- pending() es true mientras la validación asíncrona espera respuesta -->
   <p>Revisando cupón…</p>
 }
 @for (error of pedido.cupon().errors(); track error.kind) {
@@ -731,7 +753,7 @@ Se agrega un párrafo con `valid()`.
 @for (error of pedido.cupon().errors(); track error.kind) {
   <p>{{ error.message }}</p>
 }
-<p>Válido: {{ pedido.cupon().valid() }}</p>
+<p>Válido: {{ pedido.cupon().valid() }}</p> <!-- Mientras está pendiente, valid() es false aunque todavía no haya errores -->
 ```
 
 Un segundo después de escribir «ESPIGA10»:
@@ -782,6 +804,7 @@ import { email, form, FormField, required } from '@angular/forms/signals';
 export class App {
   modelo = signal({ correo: '' });
   cliente = form(this.modelo, (c) => {
+    // Dos reglas: obligatorio y con forma de correo
     required(c.correo);
     email(c.correo);
   });
@@ -815,7 +838,7 @@ Se agrega el mensaje, solo si el campo fue tocado y es inválido.
 ```html
 <input [formField]="cliente.correo" />
 <p>valid: {{ cliente.correo().valid() }} · touched: {{ cliente.correo().touched() }} · dirty: {{ cliente.correo().dirty() }}</p>
-@if (cliente.correo().touched() && cliente.correo().invalid()) {
+@if (cliente.correo().touched() && cliente.correo().invalid()) { <!-- Mostrar el aviso solo después de que el usuario pasó por el campo -->
   <p>Revisa el correo</p>
 }
 ```
@@ -840,7 +863,7 @@ Escribir lo puso `dirty`; salir lo puso `touched`. Con «ana@correo.com», `vali
 
 ```html
 <input [formField]="cliente.correo" />
-<button [disabled]="cliente().invalid()">Guardar</button>
+<button [disabled]="cliente().invalid()">Guardar</button> <!-- El botón se apaga mientras el formulario tenga errores -->
 <p>Formulario válido: {{ cliente().valid() }}</p>
 ```
 
@@ -888,6 +911,7 @@ import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-root',
+  // FormRoot une la etiqueta <form> con el formulario para manejar el envío
   imports: [FormField, FormRoot],
   templateUrl: './app.html',
 })
@@ -895,11 +919,14 @@ export class App {
   modelo = signal({ nombre: '' });
   mensaje = signal('');
   pedido = form(this.modelo, (c) => { required(c.nombre); }, {
+    // submission define qué hacer al enviar
     submission: {
+      // action solo se ejecuta si el formulario es válido
       action: async (campo) => {
         this.mensaje.set('Pedido recibido para ' + campo.nombre().value());
         return undefined;
       },
+      // onInvalid se ejecuta si se intenta enviar con errores
       onInvalid: () => this.mensaje.set('Completa el formulario'),
     },
   });
@@ -909,7 +936,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<form [formRoot]="pedido">
+<form [formRoot]="pedido"> <!-- [formRoot] reemplaza el (ngSubmit): el envío lo maneja el formulario -->
   <input [formField]="pedido.nombre" />
   <button type="submit">Hacer pedido</button>
 </form>
@@ -948,6 +975,7 @@ export class App {
     submission: {
       action: async (campo) => {
         this.mensaje.set('Pedido recibido para ' + campo.nombre().value());
+        // reset vuelve el valor al indicado y limpia touched y dirty
         this.pedido().reset({ nombre: '' });
         return undefined;
       },
@@ -965,7 +993,7 @@ export class App {
   <button type="submit">Hacer pedido</button>
 </form>
 <p>{{ mensaje() }}</p>
-<p>touched: {{ pedido.nombre().touched() }} · dirty: {{ pedido.nombre().dirty() }}</p>
+<p>touched: {{ pedido.nombre().touched() }} · dirty: {{ pedido.nombre().dirty() }}</p> <!-- Tras enviar, touched y dirty vuelven a false -->
 ```
 
 Después de escribir «Ana» y tocar «Hacer pedido»:
@@ -1000,6 +1028,7 @@ export class App {
   pedido = form(this.modelo, (c) => { required(c.nombre); }, {
     submission: {
       action: async (campo) => {
+        // Simula un envío al servidor que tarda medio segundo
         await new Promise((ok) => setTimeout(ok, 500));
         this.mensaje.set('Pedido recibido para ' + campo.nombre().value());
         this.pedido().reset({ nombre: '' });
@@ -1018,7 +1047,7 @@ export class App {
   <input [formField]="pedido.nombre" />
   <button type="submit">Hacer pedido</button>
 </form>
-@if (pedido().submitting()) {
+@if (pedido().submitting()) { <!-- submitting() es true mientras action no termina -->
   <p>Enviando…</p>
 }
 <p>{{ mensaje() }}</p>
@@ -1070,6 +1099,7 @@ import { form } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-root',
+  // Error a propósito: falta FormField y la plantilla no reconoce [formField]
   imports: [],
   templateUrl: './app.html',
 })
@@ -1111,6 +1141,7 @@ import { form, FormField } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-root',
+  // Corregido: con FormField en imports la plantilla compila
   imports: [FormField],
   templateUrl: './app.html',
 })
