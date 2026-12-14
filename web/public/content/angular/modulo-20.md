@@ -20,6 +20,15 @@ Los verás en casi todos los proyectos que ya existen. En el capítulo 21 conoce
 a20-formcontrol
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FormControl` | El campo vive en la clase: valor, estado y cambios | El valor solo existiría en el HTML |
+| `[formControl]` | Une el input con el control | El input no se conecta |
+| `ReactiveFormsModule` | Trae `[formControl]` y compañía | `NG8002` (tema 8) |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un campo que saluda**
@@ -140,6 +149,16 @@ Un formulario real tiene varios campos. Un **FormGroup** (grupo de controles) lo
 ```animacion
 a20-formgroup
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FormGroup` | Reúne varios controles con un nombre cada uno | Habría un suelto por campo |
+| `[formGroup]` en `<form>` | Conecta el formulario con el grupo | — |
+| `formControlName` | Dice a qué campo del grupo pertenece el input | `NG01055: Cannot find control` si el nombre no existe |
+| `value` | Objeto con todos los valores | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -291,6 +310,8 @@ Un `<button>` dentro de un `<form>` envía el formulario. `(ngSubmit)` atrapa es
 2. Cambia al ejemplo 2 y escribe lo mismo. Debes ver: `{ "nombre": "Ana", "correo": "ana@correo.com" }`.
 3. Cambia al ejemplo 3, escribe «Ana» y toca «Enviar». Debes ver: «Pedido recibido para Ana», sin que la página se recargue.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `formControlName="correos"` (con s), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG01055: Cannot find control with path: 'correos'. Controls that do exist at this level: nombre, correo ``. El nombre debe ser igual al del grupo. Vuelve a `correo`.
+
 **Si no ves eso:** la consola (F12) dice que no encuentra un control con ese nombre → el `formControlName` del HTML no es igual al de la clase (`nombre`, `correo`). En el paso 3 la página se recarga y el mensaje no aparece → falta `ReactiveFormsModule` en `imports` o el `(ngSubmit)` no está en la etiqueta `<form>`.
 
 ### Tema 3: FormBuilder y NonNullableFormBuilder · Básico · 15 min
@@ -304,6 +325,14 @@ Escribir `new FormControl` muchas veces cansa. **FormBuilder** es un servicio qu
 ```animacion
 a20-formbuilder
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FormBuilder` | Crea grupos y controles con menos código | `new FormControl` repetido muchas veces |
+| `NonNullableFormBuilder` | `reset()` vuelve al valor inicial, no a `null` | Tras `reset()` llegan `null` inesperados |
+
 
 Más ejemplos, de a un escalón:
 
@@ -447,6 +476,16 @@ Un **validador** (validator) es una regla que revisa el valor de un campo. **Val
 ```animacion
 a20-validators
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Validators.required` | El campo es obligatorio | Se podría pedir sin nombre |
+| `Validators.email` / `minLength` / `pattern` | Reglas de forma del valor | — |
+| `errors` | Objeto con lo que falló (o `null`) | — |
+| `form.valid` | `true` solo si todos los campos cumplen | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -597,6 +636,15 @@ Un mensaje de error que sale apenas abre la página regaña a alguien que todav�
 a20-errores
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `touched` | La persona entró al campo y salió | El regaño saldría antes de escribir |
+| `touched && invalid` | El mensaje espera su turno | — |
+| `hasError('email')` | Pregunta por una regla concreta | Un solo mensaje genérico para todo |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El mensaje que regaña antes de tiempo**
@@ -719,6 +767,15 @@ A veces no se sabe cuántos campos habrá: un pedido puede tener uno o diez prod
 ```animacion
 a20-formarray
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FormArray` | Lista de controles que crece y se encoge | Habría que saber cuántos campos hay |
+| `push` / `removeAt(i)` | Agrega al final o quita el de la posición | — |
+| `[formControlName]="$index"` | Cada control se identifica por su posición | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -903,6 +960,15 @@ Cuando ninguna regla de `Validators` sirve, escribes la tuya. Un **ValidatorFn**
 a20-validador-propio
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ValidatorFn` | Tu propia regla como función | Solo las reglas de `Validators` |
+| `null` o `ValidationErrors` | Bien, o un objeto con el nombre del error | — |
+| Datos dentro del error | Permiten armar un mensaje claro | «Máximo 24» sin decir cuánto pediste |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una nota que no puede ser solo espacios**
@@ -1023,6 +1089,14 @@ Después de cambiar la cantidad a 30:
 ```animacion
 a20-sin-reactive
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ReactiveFormsModule` en `imports` | El componente conoce `[formGroup]` y `formControlName` | `NG8002: Can't bind to 'formGroup'` |
+| El error sale en `ng build` | Se descubre antes de abrir la página | — |
+
 
 Más ejemplos, de a un escalón:
 

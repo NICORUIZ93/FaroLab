@@ -71,6 +71,31 @@ def page_text():
     r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',url],capture_output=True,text=True)
     m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout
 norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+def form_acc(li):
+    li=li.strip()
+    m=re.match(r'^Después de cambiar el \S+ por un (\S+):$',li)
+    if m: return [['rellenar',0,m.group(1)]]
+    m=re.match(r'^Después de cambiar la cantidad a (\S+):$',li)
+    if m: return [['numero',m.group(1)],['afuera']]
+    m=re.match(r'^Después de escribir «([^»]+)» y salir del campo:$',li)
+    if m: return [['campo',0,m.group(1)],['afuera']]
+    if li=='Al abrir la página no hay mensaje. Después de hacer clic en el campo y luego afuera, sin escribir:': return [['foco',0],['afuera']]
+    m=re.match(r'^Después de tocar «Agregar producto» y escribir «([^»]+)» en el campo nuevo:$',li)
+    if m: return [['tocar','Agregar producto',1],['ultimo',m.group(1)]]
+    m=re.match(r'^Después de agregar «([^»]+)» y tocar el primer «Quitar»:$',li)
+    if m: return [['tocar','Agregar producto',1],['ultimo',m.group(1)],['tocarN','Quitar',0]]
+    if li=='Después de escribir tres espacios:': return [['campo',0,'   '],['afuera']]
+    m=re.match(r'^Después de escribir «([^»]+)» y cambiar la cantidad a (\S+):$',li)
+    if m: return [['campo',0,m.group(1)],['numero',m.group(2)],['afuera']]
+    m=re.match(r'^Después de escribir «([^»]+)», poner (\S+) y elegir ([^:]+):$',li)
+    if m: return [['campo',0,m.group(1)],['numero',m.group(2)],['elegir',m.group(3).strip()],['afuera']]
+    m=re.match(r'^Justo después de escribir «([^»]+)» y tocar «([^»]+)»:$',li)
+    if m: return [['campo',0,m.group(1)],['tocarRapido',m.group(2)],['esperar',60]]
+    m=re.match(r'^Justo después de escribir «([^»]+)»:$',li)
+    if m: return [['campo',0,m.group(1)]]
+    m=re.match(r'^Después de escribir «([^»]+)»,? y (?:el [a-záéíóúñ]+ )?«([^»]+)»:$',li)
+    if m: return [['campo',0,m.group(1)],['campo',1,m.group(2)],['afuera']]
+    return None
 ok=fail=0;pend=[]
 pendientes=[]
 last_build=''
@@ -124,7 +149,10 @@ for it in items:
                 NUMW={'uno':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
                 ms_=re.search(r'[Aa] los (uno|dos|tres|cuatro|cinco) segundos y medio',linea)
                 mw=re.search(r'[Aa] los (\d+) segundos.*?[Dd]espués de (?:esperar \d+ segundos y )?tocar «([^»]+)»',linea) or re.search(r'[Dd]espués de esperar (\d+) segundos y tocar «([^»]+)»',linea)
-                if mw and not ms_:
+                _fa=form_acc(linea)
+                if _fa:
+                    acc+=_fa; prev='__hecho__'
+                elif mw and not ms_:
                     acc+=[['esperarDesdeAbrir',int(mw.group(1))*1000],['tocar',mw.group(2),1]]; prev='__hecho__'
                 elif ms_:
                     acc.append(['esperarDesdeAbrir',NUMW[ms_.group(1)]*1000+500]); prev='__hecho__'

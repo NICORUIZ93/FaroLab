@@ -18,6 +18,15 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'teclas') { await p.locator('input').first().pressSequentially(valor); continue; }
   if (tipo === 'borrar') { for (let i=0;i<valor;i++) await p.locator('input').first().press('Backspace'); continue; }
   if (tipo === 'reemplazar') { await p.locator('input').first().fill(''); await p.locator('input').first().pressSequentially(valor); continue; }
+  if (tipo === 'campo') { await p.locator('input').nth(valor).pressSequentially(veces); }
+  if (tipo === 'rellenar') { await p.locator('input').nth(valor).fill(veces); }
+  if (tipo === 'numero') { await p.locator('input[type=number]').first().fill(valor); }
+  if (tipo === 'ultimo') { await p.locator('input').last().pressSequentially(valor); }
+  if (tipo === 'foco') { await p.locator('input').nth(valor).click(); }
+  if (tipo === 'afuera') { await p.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur()); }
+  if (tipo === 'elegir') { await p.locator('select').first().selectOption({ label: valor }); }
+  if (tipo === 'tocarRapido') { await p.getByRole('button', { name: valor, exact: true }).first().click(); continue; }
+  if (tipo === 'tocarN') { await p.getByRole('button', { name: valor, exact: true }).nth(veces).click(); }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }
   if (tipo === 'enter') await p.locator('input').first().press('Enter');
   if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }); const ln = p.getByRole('link', { name: valor, exact: true }); await (valor.startsWith('el bot') ? p.locator('button').first() : (await bt.count()) ? bt.first() : ln.first()).click(); await p.waitForTimeout(200); }

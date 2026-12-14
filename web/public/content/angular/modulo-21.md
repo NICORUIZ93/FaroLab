@@ -18,6 +18,15 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 a21-form
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Modelo (`signal`) | Los datos del formulario viven en un signal | — |
+| `form(modelo)` | Convierte el modelo en formulario por campos | — |
+| `@angular/forms/signals` | Donde vive Signal Forms (estable en Angular 22) | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un modelo convertido en formulario**
@@ -98,6 +107,15 @@ Nadie tocó el formulario, y aun así el campo dice Luis: el formulario siempre 
 ```animacion
 a21-formfield
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[formField]` | Une el input con el campo en las dos direcciones | El input y el modelo irían cada uno por su lado |
+| `FormField` en `imports` | El componente conoce la directiva | `NG8002` (tema 9) |
+| `type="number"` | El modelo recibe un número, no un texto | 3 + 1 sería «31» |
+
 
 Más ejemplos, de a un escalón:
 
@@ -229,6 +247,15 @@ Las reglas van en la segunda parte de `form()`: una función que recibe los camp
 ```animacion
 a21-reglas
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Segunda parte de `form()` | Función que recibe los campos y les pone reglas | Campos sin reglas |
+| `required` / `email` / `min` / `minLength` / `pattern` | Las reglas de siempre, con mensaje propio | — |
+| `errors()` | Lista de errores con `kind` y `message` | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -364,6 +391,8 @@ Después de escribir «Ana» y el correo «ana@»:
 2. Cambia `app.ts` por el del ejemplo 2, borra el campo y escribe «An». Debes ver: «Mínimo 3 letras».
 3. Cambia al ejemplo 3, escribe «Ana» y el correo «ana@». Debes ver: «email: Correo no válido».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `campo.nombres` (con s) dentro de `required(…)` y ejecuta `ng build`. Debes ver: `TS2551: Property 'nombres' does not exist… Did you mean 'nombre'?` Las reglas se revisan contra el modelo, letra por letra. Vuelve a `campo.nombre`.
+
 **Si no ves eso:** la terminal marca que no encuentra `minLength` o `email` → agrégalos al `import { ... } from '@angular/forms/signals'`. El mensaje no aparece → el `@for` debe leer `cliente.nombre().errors()`, con paréntesis después de `nombre`.
 
 ### Tema 4: schema() · Intermedio · 15 min
@@ -377,6 +406,14 @@ Si varias pantallas piden los mismos datos (un cliente con nombre y correo), rep
 ```animacion
 a21-schema
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `schema()` | Reglas con nombre, fuera del componente | Reglas repetidas en cada pantalla |
+| `form(modelo, miSchema)` | Usa el grupo de reglas guardado | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -551,6 +588,15 @@ Cuando ninguna regla de Angular sirve, **validate()** crea una propia. Recibe el
 a21-validate
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `validate()` | Tu propia regla | Solo las reglas de Angular |
+| `value()` | Lee el valor como signal | — |
+| `{ kind, message }` o `null` | El error con nombre y texto, o nada | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Solo por media docena**
@@ -672,6 +718,15 @@ Algunas reglas tienen que esperar una respuesta, como saber si un cupón existe.
 a21-validate-async
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `validateAsync()` | Reglas que esperan una respuesta | No se podría revisar un cupón en el servidor |
+| `params` / `factory` | Qué revisar y el `resource` que lo revisa | — |
+| `pending()` | `true` mientras llega la respuesta | No habría «Revisando cupón…» |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Revisar si un cupón existe**
@@ -783,6 +838,15 @@ Cada campo, y el formulario entero, tiene un **estado** que se lee llamándolo: 
 ```animacion
 a21-estado
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `valid()` / `invalid()` | Cumple o no las reglas | — |
+| `touched()` | La persona entró y salió del campo | El error saldría antes de tiempo |
+| `dirty()` | El valor cambió | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -896,6 +960,15 @@ Para enviar, `form()` recibe un tercer dato con opciones: **submission**. Su `ac
 ```animacion
 a21-enviar
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `submission` con `action` | Corre solo si el formulario es válido | Se enviaría cualquier cosa |
+| `[formRoot]` | Une el `<form>` y evita recargar la página | — |
+| `submitting()` | `true` mientras `action` trabaja | No habría «Enviando…» |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1084,6 +1157,14 @@ Medio segundo después, «Enviando…» desaparece, el campo queda vacío y sale
 ```animacion
 a21-sin-formfield
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FormField` en `imports` | Toda directiva se importa | `NG8002: Can't bind to 'formField'` |
+| El error sale en `ng build` | Se descubre antes de abrir la página | — |
+
 
 Más ejemplos, de a un escalón:
 
