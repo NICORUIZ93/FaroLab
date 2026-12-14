@@ -97,13 +97,13 @@ Los cuatro archivos que arrancan la aplicación. Solo cambia `app.html`; los otr
 <head>
   <meta charset="utf-8">
   <title>MiPrimeraApp</title>
-  // base href="/": punto de partida para resolver rutas y archivos de la app
+  <!-- base href="/": punto de partida para resolver rutas y archivos de la app -->
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
-  // Etiqueta del componente raíz: Angular dibuja aquí toda la aplicación
+  <!-- Etiqueta del componente raíz: Angular dibuja aquí toda la aplicación -->
   <app-root></app-root>
 </body>
 </html>
@@ -167,14 +167,14 @@ El texto de la pestaña del navegador sale de `index.html`, no de Angular.
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  // Lo que dice <title> es el texto de la pestaña del navegador
+  <!-- Lo que dice <title> es el texto de la pestaña del navegador -->
   <title>Panadería La Espiga</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
-  // Debe coincidir con el selector del componente raíz
+  <!-- Debe coincidir con el selector del componente raíz -->
   <app-root></app-root>
 </body>
 </html>
