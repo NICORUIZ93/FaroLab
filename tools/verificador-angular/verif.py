@@ -103,7 +103,10 @@ for it in items:
                 linea=L[k2]
                 NUMW={'uno':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
                 ms_=re.search(r'[Aa] los (uno|dos|tres|cuatro|cinco) segundos y medio',linea)
-                if ms_:
+                mw=re.search(r'[Aa] los (\d+) segundos.*?[Dd]espués de (?:esperar \d+ segundos y )?tocar «([^»]+)»',linea) or re.search(r'[Dd]espués de esperar (\d+) segundos y tocar «([^»]+)»',linea)
+                if mw and not ms_:
+                    acc+=[['esperarDesdeAbrir',int(mw.group(1))*1000],['tocar',mw.group(2),1]]; prev='__hecho__'
+                elif ms_:
                     acc.append(['esperarDesdeAbrir',NUMW[ms_.group(1)]*1000+500]); prev='__hecho__'
                 elif 'escribir «pan» seguido, esperar, borrar la n y volverla a poner rápido' in linea:
                     acc+=[['esperar',500],['teclas','pan'],['esperar',600],['borrar',1],['teclas','n'],['esperar',600]]; prev='__hecho__'
