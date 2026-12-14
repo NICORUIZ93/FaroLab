@@ -1,285 +1,328 @@
-# Módulo 11: Integración nativa: MethodChannel, EventChannel y contratos tipados con Pigeon
+# Módulo 11: Integración nativa: `MethodChannel`, `EventChannel` y contratos tipados con Pigeon
 
-## Aprende construyendo
+> **Objetivo del módulo:** Conectar Dart con código nativo Kotlin (Android) y Swift (iOS) cuando no existe un plugin listo: llamadas asíncronas con **`MethodChannel`**, manejo seguro de **`PlatformException`** / **`MissingPluginException`**, flujos continuos con **`EventChannel`** y contratos tipados estilo **Pigeon** probados contra el **`BinaryMessenger`** real.
 
-### Tema 1: Arquitectura de Platform Channels y llamadas seguras con MethodChannel · Avanzado · 50 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Arquitectura de Platform Channels y llamadas con `MethodChannel` · Experto · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender cómo Flutter envía mensajes binarios asíncronos entre el hilo de Dart y el hilo principal nativo
-- invocar un método Kotlin/Swift con `MethodChannel.invokeMethod`
-- capturar `PlatformException` y `MissingPluginException` sin colgar la app
+#### Explicación
 
-**Problema real:** Una app de punto de venta de Tienda Aurora necesita leer el nivel de batería del lector portátil, y cuando el canal nativo no responde o lanza error la pantalla se queda congelada.
+Flutter dibuja píxeles por su cuenta, pero cuando necesitas un API exclusivo de Android o iOS (como sensores propietarios, SDK de pago físico o estado de batería sin plugin) usas **Platform Channels**, enviando mensajes binarios asíncronos entre Dart y el hilo nativo mediante un identificador de canal compartido.
 
-**Modelo mental:** `MethodChannel` es un tubo postal con nombre único (`com.aurora.app/dispositivo`): Dart mete un sobre con nombre de método y argumentos serializados; Android (Kotlin) o iOS (Swift) lo abre, hace el trabajo nativo y devuelve la respuesta por el mismo tubo.
+Recuerda siempre: **Hot Reload solo actualiza código Dart**. Si editas Kotlin o Swift detrás de un canal, debes detener y recompilar la app nativa por completo.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl11-method-channel
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Dart["Dart: MethodChannel.invokeMethod"] -->|"StandardMethodCodec"| Host["Android (Kotlin) / iOS (Swift)"]
-  Host -->|"result.success / error"| Dart
+  Dart["Dart: DispositivoChannel"] <-->|"MethodChannel / StandardMethodCodec"| Host["Android (Kotlin) / iOS (Swift)"]
+  Host -->|"EventChannel stream"| Dart
+  Pigeon["Pigeon @HostApi (gen)"] -.->|"Evita claves String manuales"| Dart
 ```
 
-1. **Definir un nombre de canal con dominio inverso:** Ejemplo: `"com.aurora.app/dispositivo"` para evitar colisiones con plugins.
-2. **Manejar siempre `PlatformException` y `MissingPluginException`:** El segundo ocurre en tests o plataformas sin implementación (como web o desktop).
-3. **Mantener los datos en tipos soportados por `StandardMessageCodec`:** `bool`, `int`, `double`, `String`, `Uint8List`, `List`, `Map`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`MethodChannel`:** Canal bidireccional asíncrono petición-respuesta entre Dart y el código nativo anfitrión.
-- **`MissingPluginException`:** Excepción lanzada cuando Dart llama a un canal que la plataforma actual no registró.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `MethodChannel('co.aurora/dispositivo')` | Define el identificador único de petición-respuesta con nativo | Nombres distintos entre Dart y Kotlin causan `MissingPluginException` |
+| `invokeMethod<int>('obtenerBateria')` | Invoca un método concreto y tipa la respuesta esperada | Retornos sin tipo propician fallos de cast en tiempo de ejecución |
+| `StandardMethodCodec` | Serializa tipos estándar (`int`, `String`, `List`, `Map`) en bytes | Estructuras complejas arbitrarias fallan al cruzar al lado nativo |
 
-</details>
+**Declaración base del canal en `lib/nativo/dispositivo_channel.dart`:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```dart
+class DispositivoChannel {
+  // Identificador único compartido exactamente entre Dart, Kotlin y Swift
+  static const MethodChannel _metodo = MethodChannel('co.aurora/dispositivo');
+  static const EventChannel _eventos = EventChannel('co.aurora/conectividad');
 
-#### Implementación paso a paso
+  final MethodChannel metodo;
+  final EventChannel eventos;
 
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+  const DispositivoChannel({
+    this.metodo = _metodo,
+    this.eventos = _eventos,
+  });
+}
+```
 
 ```bash
-flutter pub add dev:pigeon
-mkdir -p lib/nativo
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze
 ```
 
-**Paso 2 — Escribe `lib/nativo/dispositivo_channel.dart`** dentro de `~/labs/flutter/aurora-app`:
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.9s)
+```
+
+#### Comprueba que funciona
+
+1. Crea `lib/nativo/dispositivo_channel.dart` con nombres de canal constantes (`co.aurora/dispositivo` y `co.aurora/conectividad`).
+2. **Rompe y comprueba · 2 min:** pasa un `MethodChannel('nombre-equivocado')` en el test y observa cómo responde `MissingPluginException` al invocar `obtenerBateria`.
+
+---
+
+### Tema 2: Manejo seguro de `PlatformException`, `MissingPluginException` y pruebas con `BinaryMessenger` · Experto · 40 min
+
+#### Explicación
+
+En una app real, el hardware nativo puede denegar permisos (`PlatformException`), o tu código puede correr en Flutter Web / tests unitarios donde el plugin móvil no está registrado (`MissingPluginException`).
+
+Envolviendo `invokeMethod` dentro de un `try/catch` específico degradamos con elegancia retornando `null`, y en pruebas unitarias interceptamos los mensajes binarios reales con **`TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger`**.
+
+#### Ejemplos
+
+```animacion
+fl11-platform-exception
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `on PlatformException` | Captura fallos devueltos por Kotlin/Swift sin romper la UI | Permisos denegados o sensores rotos crashean la pantalla |
+| `on MissingPluginException` | Protege cuando la plataforma (Web o test) no implementa el canal | Ejecutar en navegador o desktop sin código nativo lanzaría excepción |
+| `setMockMethodCallHandler` | Simula respuestas y errores reales a nivel de `BinaryMessenger` | Tendrías que envolver cada canal en interfaces extra solo para probarlo |
+
+**Archivo completo `lib/nativo/dispositivo_channel.dart`:**
 
 ```dart
 import 'package:flutter/services.dart';
 
 class DispositivoChannel {
-  DispositivoChannel({MethodChannel? canal})
-      : _canal = canal ?? const MethodChannel('com.aurora.app/dispositivo');
+  static const MethodChannel _metodo = MethodChannel('co.aurora/dispositivo');
+  static const EventChannel _eventos = EventChannel('co.aurora/conectividad');
 
-  final MethodChannel _canal;
+  final MethodChannel metodo;
+  final EventChannel eventos;
 
-  Future<int?> obtenerNivelBateria() async {
+  const DispositivoChannel({
+    this.metodo = _metodo,
+    this.eventos = _eventos,
+  });
+
+  // Captura PlatformException y MissingPluginException para degradar limpio si el plugin falta
+  Future<int?> leerNivelBateria() async {
     try {
-      final nivel = await _canal.invokeMethod<int>('nivelBateria');
-      return nivel;
+      return await metodo.invokeMethod<int>('obtenerBateria');
     } on PlatformException {
       return null;
     } on MissingPluginException {
       return null;
     }
   }
-}
-```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-flutter analyze
-```
-
-Al inyectar `MethodChannel? canal` en el constructor, puedes sustituir el canal en tests unitarios con `TestDefaultBinaryMessengerBinding` sin necesitar un dispositivo Android/iOS.
-
-**Salida esperada:**
-```text
-No issues found!
-```
-
-> **Trampa común:** Escribir el nombre del canal distinto en Dart (`com.aurora/bateria`) y en Kotlin (`com.aurora.app/bateria`): todo compila, pero en ejecución lanza `MissingPluginException`.
-
-**Si algo falla:**
-- **`MissingPluginException` al añadir código nativo:** Detén por completo la app y haz un rebuild completo (`flutter run`); Hot Reload no recarga cambios de Kotlin ni Swift.
-
-#### Ejercicio verificable 1
-¿Por qué Hot Reload no basta cuando modificas código nativo en Kotlin o Swift detrás de un `MethodChannel`?
-
-**Respuesta esperada:** Porque Hot Reload solo recarga código Dart y el código nativo requiere una recompilación completa de la app
-
-</details>
-
-### Tema 2: Flujos continuos desde código nativo con EventChannel · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- exponer sensores o eventos nativos continuos (ej. conectividad o escáner de códigos) como un `Stream<T>` en Dart
-- entender los callbacks `onListen` y `onCancel` en el lado nativo para evitar fugas de memoria
-- cancelar la `StreamSubscription` al destruir el widget o provider
-
-**Problema real:** Un equipo consulta el estado de conectividad cada segundo con un `Timer.periodic` sobre `MethodChannel`, drenando la batería del teléfono.
-
-**Modelo mental:** `EventChannel` es una suscripción a radio nativa: cuando Dart escucha (`receiveBroadcastStream()`), Android/iOS enciende el listener (`onListen`); cuando Dart cancela, el sistema nativo apaga el sensor (`onCancel`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Sensor["Sensor / Escáner nativo"] -->|"eventSink.success(sku)"| EC["EventChannel"]
-  EC -->|"Stream<String>"| UI["StreamBuilder / StreamProvider"]
-```
-
-1. **Declarar `const EventChannel("com.aurora.app/escaner")`:** Usa el mismo esquema de nombres que `MethodChannel`.
-2. **Mapear el flujo a tipos fuertes en Dart:** `receiveBroadcastStream().map((e) => e.toString())`.
-3. **Liberar recursos en `onCancel` del lado nativo:** Anula el `eventSink` y desregistra el BroadcastReceiver/NotificationCenter para no filtrar memoria.
-
-#### Conceptos clave
-- **`EventChannel`:** Canal nativo que traduce eventos empujados desde Android/iOS en un `Stream` de Dart.
-- **`StreamSink` / `EventSink`:** Objeto nativo al que Kotlin/Swift envía cada evento nuevo hacia Dart.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p lib/nativo
-```
-
-**Paso 2 — Escribe `lib/nativo/escaner_channel.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/services.dart';
-
-class EscanerChannel {
-  const EscanerChannel([
-    this._canal = const EventChannel('com.aurora.app/escaner'),
-  ]);
-
-  final EventChannel _canal;
-
-  Stream<String> lecturasSku() {
-    return _canal
-        .receiveBroadcastStream()
-        .where((evento) => evento is String && evento.isNotEmpty)
-        .cast<String>();
+  Stream<String> streamConectividad() {
+    // EventChannel expone flujo continuo desde Android/iOS sin hacer polling repetido
+    return eventos.receiveBroadcastStream().map((evento) => evento.toString());
   }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_test.dart --plain-name "PlatformException"
 ```
 
-Filtrar con `.where(...)` antes de `.cast<String>()` protege a la app frente a valores nulos o malformados provenientes del hardware.
-
-**Salida esperada:**
-```text
-No issues found!
+```salida
+00:00 +0: M11: DispositivoChannel maneja éxito y PlatformException sobre BinaryMessenger real
 ```
 
-> **Trampa común:** Olvidar cancelar la suscripción al `EventChannel` en `dispose()` de un `StatefulWidget`, dejando el listener nativo vivo y consumiendo batería en segundo plano.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`PlatformException` al emitir desde hilo secundario en Android:** En Kotlin, llama siempre a `eventSink.success(...)` en el hilo principal (`Handler(Looper.getMainLooper()).post { ... }`).
+1. Ejecuta el test de `BinaryMessenger` comprobando que retorna `87` en éxito y `null` cuando el handler nativo lanza `PlatformException`.
+2. **Rompe y comprueba · 2 min:** quita `on PlatformException` en `leerNivelBateria()` y verifica que `flutter test` falla exponiendo la excepción `PlatformException(SIN_PERMISO, ...)`.
 
-#### Ejercicio verificable 2
-¿Qué diferencia principal existe entre `MethodChannel` y `EventChannel`?
+---
 
-**Respuesta esperada:** MethodChannel sirve para llamadas petición-respuesta puntuales (Future) y EventChannel para flujos continuos de eventos (Stream)
+### Tema 3: Flujos continuos desde código nativo con `EventChannel` · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Contratos nativos con tipado seguro en compilación usando Pigeon · Avanzado · 45 min
+Consultar cada medio segundo mediante un `Timer` y `MethodChannel` si volvió el Wi-Fi desperdicia batería despertando innecesariamente el sistema nativo.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+**`EventChannel`** invierte la relación mediante un `Stream`: Flutter escucha **`receiveBroadcastStream()`** y Android/iOS empujan eventos únicamente cuando cambia la red, la ubicación o la lectura de un escáner Bluetooth.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- eliminar cadenas mágicas (`"nivelBateria"`) y casts manuales generando código Dart, Kotlin y Swift desde un único contrato
-- definir una interfaz `@HostApi()` de Pigeon con DTOs tipados
-- regenerar el puente con `dart run pigeon` cada vez que cambia el contrato
+#### Ejemplos
 
-**Problema real:** En un proyecto con 15 llamadas nativas, cada cambio en un `Map<String, dynamic>` rompe Android o iOS silenciosamente hasta que alguien prueba en un teléfono físico.
-
-**Modelo mental:** Pigeon es como OpenAPI/gRPC para Platform Channels: escribes un pequeño archivo de contrato en Dart y el generador produce interfaces tipadas exactas en Dart, Kotlin y Swift.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Spec["pigeons/dispositivo_api.dart"] -->|"dart run pigeon"| D["lib/nativo/dispositivo_api.g.dart"]
-  Spec -->|"dart run pigeon"| K["android/.../DispositivoApi.g.kt"]
-  Spec -->|"dart run pigeon"| S["ios/.../DispositivoApi.g.swift"]
+```animacion
+fl11-event-channel
 ```
 
-1. **Declarar el contrato en `pigeons/dispositivo_api.dart`:** Define clases de datos simples y la clase abstracta `@HostApi()`.
-2. **Configurar `@ConfigurePigeon(...)`:** Indica las rutas de salida para Dart, Kotlin y Swift.
-3. **Ejecutar `dart run pigeon --input pigeons/dispositivo_api.dart`:** El compilador de Kotlin y Swift avisará al instante si falta implementar un método nuevo.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`Pigeon`:** Generador oficial de código para Platform Channels con seguridad de tipos en Dart, Kotlin/Java, Swift/Obj-C y C++.
-- **`@HostApi()`:** Anotación de Pigeon para métodos definidos en Dart que se implementan en el sistema operativo anfitrión.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `EventChannel.receiveBroadcastStream()` | Suscribe un `Stream` reactivo alimentado por el sistema operativo | Sondeo con `Timer` agotaría batería en dispositivos reales |
+| `StandardMethodCodec` en tests | Codifica eventos binarios (`listen`, `encodeSuccessEnvelope`) reales | Sin probar el sobre binario nunca verificas la deserialización real |
+| `map((evento) => evento.toString())` | Normaliza los paquetes `dynamic` recibidos al tipo seguro esperado | Expondrías `Stream<dynamic>` propenso a errores de tipo en la UI |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p pigeons
-```
-
-**Paso 2 — Escribe `pigeons/dispositivo_api.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Suscripción reactiva al flujo nativo en `aurora_m11_canales_test.dart`:**
 
 ```dart
-import 'package:pigeon/pigeon.dart';
-
-@ConfigurePigeon(
-  PigeonOptions(
-    dartOut: 'lib/nativo/dispositivo_api.g.dart',
-    kotlinOut: 'android/app/src/main/kotlin/com/aurora/app/DispositivoApi.g.kt',
-    swiftOut: 'ios/Runner/DispositivoApi.g.swift',
-  ),
-)
-class EstadoHardware {
-  EstadoHardware({required this.bateriaPct, required this.enCarga});
-  final int bateriaPct;
-  final bool enCarga;
-}
-
-@HostApi()
-abstract class DispositivoHostApi {
-  EstadoHardware obtenerEstado();
-}
+messenger.setMockMessageHandler(canal.eventos.name, (message) async {
+  final call = codec.decodeMethodCall(message);
+  if (call.method == 'listen') {
+    // Simula un evento empujado desde Android/iOS hacia Dart vía StandardMethodCodec
+    await messenger.handlePlatformMessage(
+      canal.eventos.name,
+      codec.encodeSuccessEnvelope('WIFI'),
+      (_) {},
+    );
+  }
+  return codec.encodeSuccessEnvelope(null);
+});
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-dart run pigeon --input pigeons/dispositivo_api.dart
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_test.dart --plain-name "EventChannel"
 ```
 
-Si mañana añades un campo `String? modelo` a `EstadoHardware`, al regenerar Pigeon el compilador de Kotlin y Swift te obligará a rellenarlo antes de poder compilar.
-
-**Salida esperada:**
-```text
-Archivos DispositivoApi generados en Dart, Kotlin y Swift sin errores
+```salida
+00:00 +1: M11: EventChannel recibe eventos nativos y InfoDispositivo (Pigeon) codifica/decodifica
 ```
 
-**Trampa común:** Editar a mano los archivos `*.g.dart`, `*.g.kt` o `*.g.swift` generados por Pigeon: se sobrescribirán en la siguiente ejecución.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error de tipo no soportado en Pigeon:** Usa solo tipos básicos, listas, mapas, enums y clases de datos definidas dentro del archivo de contrato.
+1. Verifica que `canal.streamConectividad().first` recibe `'WIFI'` emitido desde el mensajero binario simulado.
+2. **Rompe y comprueba · 2 min:** emite un mapa sin convertir o `null` desde el lado nativo para comprobar cómo conviene filtrar o validar el payload antes de propagarlo a la UI.
 
-#### Ejercicio verificable 3
-¿Qué ventaja principal aporta Pigeon frente a escribir `MethodChannel.invokeMethod` manualmente con strings y mapas?
+---
 
-**Respuesta esperada:** Genera contratos tipados en compilación para Dart, Kotlin y Swift, evitando errores por nombres de métodos o tipos incompatibles en ejecución
+### Tema 4: Contratos nativos con tipado seguro en compilación usando Pigeon · Experto · 45 min
+
+#### Explicación
+
+Escribir canales manuales con strings (`'obtenerBateria'`) y mapas sin esquema (`Map<String, dynamic>`) funciona al inicio, pero un simple cambio de nombre en Swift rompe la app en silencio hasta que un usuario abre esa pantalla.
+
+**Pigeon** genera en compilación interfaces tipadas idénticas para **Dart, Kotlin y Swift** a partir de un contrato único, eliminando errores tipográficos y serializando campos mediante arreglos posicionales rápidos.
+
+#### Ejemplos
+
+```animacion
+fl11-pigeon-contrato
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clase `InfoDispositivo` (`encode`/`decode`) | Contrato compartido con campos fijos y tipos comprobados en compilación | Claves de texto (`'bateria'` vs `'nivelBateria'`) fallan solo en ejecución |
+| `abstract interface class DispositivoHostApi` | Define la firma exacta que debe implementar Kotlin y Swift | Desincronización silenciosa de argumentos al evolucionar el API |
+
+<details>
+<summary>Red de seguridad: lib/nativo/dispositivo_pigeon_contrato.dart y test/aurora_m11_canales_test.dart completos</summary>
+
+```dart
+// Contrato tipado estilo Pigeon (@HostApi) generado para eliminar claves String mágicas
+class InfoDispositivo {
+  final String modelo;
+  final int nivelBateria;
+  final bool modoAhorro;
+
+  const InfoDispositivo({
+    required this.modelo,
+    required this.nivelBateria,
+    required this.modoAhorro,
+  });
+
+  // Codificación posicional compacta equivalente a la generada por Pigeon
+  List<Object?> encode() => <Object?>[modelo, nivelBateria, modoAhorro];
+
+  static InfoDispositivo decode(List<Object?> raw) {
+    return InfoDispositivo(
+      modelo: raw[0]! as String,
+      nivelBateria: raw[1]! as int,
+      modoAhorro: raw[2]! as bool,
+    );
+  }
+}
+
+abstract interface class DispositivoHostApi {
+  Future<InfoDispositivo> obtenerInfoDispositivo();
+}
+```
+
+```dart
+import 'package:aurora_app/nativo/dispositivo_channel.dart';
+import 'package:aurora_app/nativo/dispositivo_pigeon_contrato.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('M11: DispositivoChannel maneja éxito y PlatformException sobre BinaryMessenger real', () async {
+    const canal = DispositivoChannel();
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+    var simularError = false;
+    // Simula el lado nativo interceptando mensajes binarios sin abrir emulador
+    messenger.setMockMethodCallHandler(canal.metodo, (call) async {
+      if (call.method == 'obtenerBateria') {
+        if (simularError) {
+          throw PlatformException(code: 'SIN_PERMISO', message: 'Sensor no disponible');
+        }
+        return 87;
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(canal.metodo, null));
+
+    expect(await canal.leerNivelBateria(), 87);
+    simularError = true;
+    expect(await canal.leerNivelBateria(), isNull);
+  });
+
+  test('M11: EventChannel recibe eventos nativos y InfoDispositivo (Pigeon) codifica/decodifica', () async {
+    const canal = DispositivoChannel();
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const codec = StandardMethodCodec();
+
+    // Emite un evento nativo real sobre el sobre StandardMethodCodec
+    messenger.setMockMessageHandler(canal.eventos.name, (message) async {
+      final call = codec.decodeMethodCall(message);
+      if (call.method == 'listen') {
+        await messenger.handlePlatformMessage(
+          canal.eventos.name,
+          codec.encodeSuccessEnvelope('WIFI'),
+          (_) {},
+        );
+      }
+      return codec.encodeSuccessEnvelope(null);
+    });
+    addTearDown(() => messenger.setMockMessageHandler(canal.eventos.name, null));
+
+    final evento = await canal.streamConectividad().first;
+    expect(evento, 'WIFI');
+
+    const info = InfoDispositivo(modelo: 'Pixel 9', nivelBateria: 92, modoAhorro: false);
+    final decodificado = InfoDispositivo.decode(info.encode());
+    expect(decodificado.modelo, 'Pixel 9');
+    expect(decodificado.nivelBateria, 92);
+    expect(decodificado.modoAhorro, isFalse);
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Se modifica una lista dentro de un widget sin envolver el cambio en `setState()` (o estado reactivo), dejando la interfaz congelada.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M11: DispositivoChannel maneja éxito y PlatformException sobre BinaryMessenger real
+00:00 +1: M11: EventChannel recibe eventos nativos y InfoDispositivo (Pigeon) codifica/decodifica
+00:00 +2: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m11_canales_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** intercambia la posición `0` y `1` en `encode()` dentro del contrato y comprueba cómo falla inmediatamente el tipo fuerte al decodificar en `InfoDispositivo.decode`.

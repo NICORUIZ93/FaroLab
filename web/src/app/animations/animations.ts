@@ -126,6 +126,10 @@ import { FL04_GO_ROUTER_RUTAS, FL04_PARAMETROS_SKU, FL04_REDIRECT_GUARD, FL04_ST
 import { FL05_ASYNC_NOTIFIER, FL05_NOTIFIER_INMUTABLE, FL05_PROVIDER_SCOPE, FL05_SELECT_REBUILDS } from './codigo-vivo/flutter-05';
 import { FL06_DIO_EXCEPTION_CANCEL, FL06_DIO_TIMEOUTS, FL06_FROM_JSON_SEGURO, FL06_INTERCEPTOR_AUTH } from './codigo-vivo/flutter-06';
 import { FL07_OFFLINE_IDEMPOTENCY, FL07_SQLITE_MIGRACION, FL07_SQLITE_TRANSACCION, FL07_STORAGE_CRITERIO } from './codigo-vivo/flutter-07';
+import { FL08_ACCESIBILIDAD_SEMANTICS, FL08_COLOR_SCHEME_SEED, FL08_TEMA_OSCURO, FL08_THEME_EXTENSION } from './codigo-vivo/flutter-08';
+import { FL09_ANIMATED_SWITCHER_KEY, FL09_ANIMATION_CONTROLLER, FL09_HERO_TRANSITION, FL09_PROFILE_REPAINT } from './codigo-vivo/flutter-09';
+import { FL10_COVERAGE_LCOV, FL10_RIVERPOD_TEST, FL10_UNIT_MOCKTAIL, FL10_WIDGET_TESTER_PUMP } from './codigo-vivo/flutter-10';
+import { FL11_EVENT_CHANNEL, FL11_METHOD_CHANNEL, FL11_PIGEON_CONTRATO, FL11_PLATFORM_EXCEPTION } from './codigo-vivo/flutter-11';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -926,4 +930,20 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl07-sqlite-migracion': { title: ANIMATION_TITLES['fl07-sqlite-migracion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_MIGRACION } },
   'fl07-sqlite-transaccion': { title: ANIMATION_TITLES['fl07-sqlite-transaccion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_TRANSACCION } },
   'fl07-offline-idempotency': { title: ANIMATION_TITLES['fl07-offline-idempotency'], component: CodigoVivoComponent, inputs: { config: FL07_OFFLINE_IDEMPOTENCY } },
+  'fl08-color-scheme-seed': { title: ANIMATION_TITLES['fl08-color-scheme-seed'], component: CodigoVivoComponent, inputs: { config: FL08_COLOR_SCHEME_SEED } },
+  'fl08-tema-oscuro': { title: ANIMATION_TITLES['fl08-tema-oscuro'], component: CodigoVivoComponent, inputs: { config: FL08_TEMA_OSCURO } },
+  'fl08-accesibilidad-semantics': { title: ANIMATION_TITLES['fl08-accesibilidad-semantics'], component: CodigoVivoComponent, inputs: { config: FL08_ACCESIBILIDAD_SEMANTICS } },
+  'fl08-theme-extension': { title: ANIMATION_TITLES['fl08-theme-extension'], component: CodigoVivoComponent, inputs: { config: FL08_THEME_EXTENSION } },
+  'fl09-animated-switcher-key': { title: ANIMATION_TITLES['fl09-animated-switcher-key'], component: CodigoVivoComponent, inputs: { config: FL09_ANIMATED_SWITCHER_KEY } },
+  'fl09-hero-transition': { title: ANIMATION_TITLES['fl09-hero-transition'], component: CodigoVivoComponent, inputs: { config: FL09_HERO_TRANSITION } },
+  'fl09-animation-controller': { title: ANIMATION_TITLES['fl09-animation-controller'], component: CodigoVivoComponent, inputs: { config: FL09_ANIMATION_CONTROLLER } },
+  'fl09-profile-repaint': { title: ANIMATION_TITLES['fl09-profile-repaint'], component: CodigoVivoComponent, inputs: { config: FL09_PROFILE_REPAINT } },
+  'fl10-unit-mocktail': { title: ANIMATION_TITLES['fl10-unit-mocktail'], component: CodigoVivoComponent, inputs: { config: FL10_UNIT_MOCKTAIL } },
+  'fl10-riverpod-test': { title: ANIMATION_TITLES['fl10-riverpod-test'], component: CodigoVivoComponent, inputs: { config: FL10_RIVERPOD_TEST } },
+  'fl10-widget-tester-pump': { title: ANIMATION_TITLES['fl10-widget-tester-pump'], component: CodigoVivoComponent, inputs: { config: FL10_WIDGET_TESTER_PUMP } },
+  'fl10-coverage-lcov': { title: ANIMATION_TITLES['fl10-coverage-lcov'], component: CodigoVivoComponent, inputs: { config: FL10_COVERAGE_LCOV } },
+  'fl11-method-channel': { title: ANIMATION_TITLES['fl11-method-channel'], component: CodigoVivoComponent, inputs: { config: FL11_METHOD_CHANNEL } },
+  'fl11-platform-exception': { title: ANIMATION_TITLES['fl11-platform-exception'], component: CodigoVivoComponent, inputs: { config: FL11_PLATFORM_EXCEPTION } },
+  'fl11-event-channel': { title: ANIMATION_TITLES['fl11-event-channel'], component: CodigoVivoComponent, inputs: { config: FL11_EVENT_CHANNEL } },
+  'fl11-pigeon-contrato': { title: ANIMATION_TITLES['fl11-pigeon-contrato'], component: CodigoVivoComponent, inputs: { config: FL11_PIGEON_CONTRATO } },
 };

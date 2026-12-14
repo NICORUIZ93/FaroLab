@@ -1,341 +1,270 @@
-# Módulo 10: Testing completo en Flutter: pruebas unitarias, testWidgets, mocktail e integración
+# Módulo 10: Testing completo en Flutter: unitarias, `testWidgets`, `mocktail` y cobertura
 
-## Aprende construyendo
+> **Objetivo del módulo:** Blindar `aurora_app` con la pirámide completa de pruebas sobre Dart 3.14 y Flutter 3.50: lógica de negocio con **`mocktail 1.0.5`**, providers aislados con **`ProviderContainer`**, interfaz real con **`WidgetTester`** y medición objetiva con **`flutter test --coverage`** (`coverage/lcov.info`).
 
-### Tema 1: Pruebas unitarias de lógica de negocio y Riverpod con mocktail · Intermedio · 50 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Pruebas unitarias de negocio y dobles tipados con `mocktail` · Integración · 45 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir pruebas unitarias rápidas en `test/` usando `group`, `test` y `expect`
-- simular repositorios HTTP con `mocktail` (`when(...)`, `verify(...)`) sin tocar la red real
-- probar un `ProviderContainer` de Riverpod con `overrides` aislados por caso de prueba
+#### Explicación
 
-**Problema real:** Un cambio pequeño en el cálculo de descuento del carrito rompe el total cuando el cupón supera el subtotal, y nadie lo nota hasta que un usuario paga de menos en producción.
+Las reglas financieras y de descuentos nunca deben probarse contra un servidor remoto inestable. Extrayendo la dependencia tras una interfaz (`ServicioCupones`), podemos simular sus respuestas en milisegundos con **`mocktail`** (sin generación de código `build_runner`).
 
-**Modelo mental:** Una prueba unitaria es un banco de pruebas en laboratorio: sustituye la API real por un doble controlado (`MockRepositorio`), inyecta datos exactos y comprueba el resultado sin esperar red ni emulador.
+Así validamos tanto el caso normal (`AURORA20` = 20 %) como las reglas defensivas de dominio (acotar al máximo de `50 %` aunque el servicio devuelva `90 %`).
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl10-unit-mocktail
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Test["test/carrito_test.dart"] --> Mock["MockCatalogoRepo (mocktail)"]
-  Mock --> PC["ProviderContainer(overrides)"]
-  PC --> Exp["expect(total, 2682)"]
+  U["Unit Tests + mocktail (< 50 ms)"] --> W["WidgetTester + overrides"]
+  W --> I["HttpServer loopback / SQLite FFI"]
+  I --> Cov["flutter test --coverage (lcov.info)"]
 ```
 
-1. **Añadir `mocktail` en `dev_dependencies`:** No requiere generación de código y funciona con null safety estricto.
-2. **Aislar cada prueba con `ProviderContainer`:** Crea un contenedor nuevo por test y llámalo con `addTearDown(container.dispose)`.
-3. **Seguir Arrange-Act-Assert:** Prepara el mock, ejecuta la acción y afirma estado y llamadas esperadas.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`mocktail`:** Biblioteca Dart para crear dobles de prueba (`class MockRepo extends Mock implements Repo {}`) sin `build_runner`.
-- **`ProviderContainer`:** Contenedor de Riverpod que permite probar providers y notifiers fuera del árbol de widgets.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `abstract interface class ServicioCupones` | Desacopla el cálculo de dominio de la red o caché | Imposible sustituir HTTP sin levantar servidores externos |
+| `mocktail` (`1.0.5`) en `dev_dependencies` | Crea dobles tipados con `when` y `verify` sin `build_runner` | Más código boilerplate manual para cada interfaz |
+| `.clamp(0, 50)` en dominio | Blinda la tienda contra cupones mal configurados (`90%`) | Errores en backend o BD regalarían productos casi gratis |
 
-</details>
+**Dependencia de prueba y lógica en `lib/domain/calculadora_descuento.dart`:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app/aurora_app`):
-
-```bash
-flutter pub add dev:mocktail
-mkdir -p test
+```yaml
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Dobles de prueba seguros en tiempo de ejecución sin generación de código
+  mocktail: ^1.0.5
 ```
-
-**Paso 2 — Escribe `test/carrito_descuento_test.dart`** dentro de `~/labs/flutter/aurora-app`:
 
 ```dart
+abstract interface class ServicioCupones {
+  Future<int> obtenerPorcentaje(String codigo);
+}
+
+class CalculadoraDescuento {
+  final ServicioCupones cupones;
+  const CalculadoraDescuento(this.cupones);
+
+  Future<int> calcularTotalCentavos({
+    required int subtotalCentavos,
+    String? codigoCupon,
+  }) async {
+    if (subtotalCentavos <= 0) {
+      throw ArgumentError.value(subtotalCentavos, 'subtotalCentavos', 'Debe ser positivo');
+    }
+    if (codigoCupon == null || codigoCupon.trim().isEmpty) {
+      return subtotalCentavos;
+    }
+    // Tope de seguridad de negocio: nunca permitir descuentos mayores al 50%
+    final pct = (await cupones.obtenerPorcentaje(codigoCupon.trim().toUpperCase())).clamp(0, 50);
+    final descuento = (subtotalCentavos * pct) ~/ 100;
+    return subtotalCentavos - descuento;
+  }
+}
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter pub add --dev mocktail
+flutter test test/aurora_m10_testing_test.dart --reporter expanded
+```
+
+```salida
++ mocktail 1.0.5
+00:00 +0: M10: CalculadoraDescuento valida tope 50% y verifica llamada exacta con mocktail
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Instala `mocktail`, implementa `CalculadoraDescuento` y confirma que `flutter test test/aurora_m10_testing_test.dart` pasa en verde.
+2. **Rompe y comprueba · 2 min:** quita `.clamp(0, 50)` de `CalculadoraDescuento` y comprueba cómo falla la aserción `MEGA90` (esperaba `1000` centavos y devolvió `200`).
+
+---
+
+### Tema 2: Probar providers de Riverpod aislados con `ProviderContainer` y `overrides` · Integración · 40 min
+
+#### Explicación
+
+Una ventaja clave de Riverpod es probar lógica asíncrona de pantallas sin necesidad de montar widgets visuales. Instanciando un **`ProviderContainer`** nuevo en cada caso y pasándole **`overrides`**, inyectas respuestas instantáneas sin tocar la red.
+
+Registrar siempre **`addTearDown(container.dispose)`** justo después de crear el contenedor garantiza que, incluso si el test falla a mitad, sus suscripciones se cierran sin ensuciar la siguiente prueba.
+
+#### Ejemplos
+
+```animacion
+fl10-riverpod-test
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ProviderContainer` por test | Aísla por completo el estado entre pruebas paralelas o secuenciales | Tests dependientes del orden contaminan al siguiente |
+| `addTearDown(container.dispose)` | Destruye timers y providers aunque falle una aserción intermedia | Pérdida silenciosa de recursos entre casos de prueba |
+| `overrides: [cargador.overrideWithValue(...)]` | Sustituye la fuente real por datos deterministas en memoria | Las pruebas tardarían lo que demore una API externa |
+
+**Fragmento real probado en `test/aurora_m5_riverpod_test.dart`:**
+
+```dart
+final container = ProviderContainer(
+  overrides: [
+    // Sustituye la red por una lista determinista sin tocar HTTP real
+    cargadorCatalogoProvider.overrideWithValue(() async {
+      return const [Producto(sku: 'TEE-003', nombre: 'Matcha', precioCentavos: 1120)];
+    }),
+  ],
+);
+// Garantiza destrucción limpia incluso si una aserción falla antes del final
+addTearDown(container.dispose);
+
+expect(container.read(catalogoAsyncProvider), isA<AsyncLoading<List<Producto>>>());
+final productos = await container.read(catalogoAsyncProvider.future);
+expect(productos.single.sku, 'TEE-003');
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: M5: CarritoNotifier actualiza el estado de forma inmutable con addTearDown
+00:00 +1: M5: AsyncNotifier transiciona de AsyncLoading a AsyncData con override
+00:00 +2: M5: select() evita reconstruir widgets cuando cambia otro SKU distinto
+00:00 +3: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Confirma en `test/aurora_m5_riverpod_test.dart` el uso de `addTearDown(container.dispose)` en ambos tests unitarios de `ProviderContainer`.
+2. **Rompe y comprueba · 2 min:** quita el `overrideWithValue` y añade un `throw Exception('Fallo')` en el proveedor por defecto para observar cómo `catalogoAsyncProvider.future` propaga el fallo esperado.
+
+---
+
+### Tema 3: Pruebas de widgets con `testWidgets`, `Finder`, `pump` y `pumpAndSettle` · Integración · 45 min
+
+#### Explicación
+
+Al probar interfaz con **`testWidgets`**, el reloj no avanza solo: tú controlas exactamente cada cuadro de renderizado. Llamar **`tester.pump()`** avanza un frame puntual (o una duración concreta como `100 ms`), mientras **`tester.pumpAndSettle()`** avanza hasta que terminan todas las animaciones finitas.
+
+Regla crítica: nunca uses `pumpAndSettle()` si hay un `CircularProgressIndicator` o un `AnimationController.repeat()` infinito corriendo, porque la espera vencerá por timeout.
+
+#### Ejemplos
+
+```animacion
+fl10-widget-tester-pump
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `tester.pump(Duration)` | Avanza tiempo exacto en animaciones continuas o infinitas | `pumpAndSettle()` en animaciones `.repeat()` produce timeout |
+| `tester.pumpAndSettle()` | Espera al final de transiciones de rutas finitas (`go_router`) | Leer la nueva pantalla antes de terminar la transición falla |
+| Selectores `byTooltip` / `byKey` | Identifican un botón específico cuando hay varios iconos iguales | `find.byIcon(Icons.add)` falla por ambigüedad con 2 botones `+` |
+
+**Prueba unitaria completa con `mocktail` en `test/aurora_m10_testing_test.dart`:**
+
+```dart
+import 'package:aurora_app/domain/calculadora_descuento.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-abstract class RepositorioCupones {
-  Future<int> porcentajeDescuento(String codigo);
-}
-
-class MockRepositorioCupones extends Mock implements RepositorioCupones {}
-
-Future<int> calcularTotalConCupon(
-  int subtotalCentavos,
-  String codigo,
-  RepositorioCupones repo,
-) async {
-  final pct = (await repo.porcentajeDescuento(codigo)).clamp(0, 50);
-  return subtotalCentavos - (subtotalCentavos * pct) ~/ 100;
-}
+class MockServicioCupones extends Mock implements ServicioCupones {}
 
 void main() {
-  group('calcularTotalConCupon', () {
-    test('aplica descuento valido y acota maximo al 50%', () async {
-      final repo = MockRepositorioCupones();
-      when(() => repo.porcentajeDescuento('AURORA10')).thenAnswer((_) async => 10);
+  test('M10: CalculadoraDescuento valida tope 50% y verifica llamada exacta con mocktail', () async {
+    final mockCupones = MockServicioCupones();
+    when(() => mockCupones.obtenerPorcentaje('AURORA20')).thenAnswer((_) async => 20);
+    when(() => mockCupones.obtenerPorcentaje('MEGA90')).thenAnswer((_) async => 90);
 
-      final total = await calcularTotalConCupon(3000, 'AURORA10', repo);
+    final calc = CalculadoraDescuento(mockCupones);
 
-      expect(total, 2700);
-      verify(() => repo.porcentajeDescuento('AURORA10')).called(1);
-    });
+    expect(await calc.calcularTotalCentavos(subtotalCentavos: 2000, codigoCupon: 'aurora20'), 1600);
+    // Aunque el servidor responda 90%, la regla de dominio acota el máximo al 50%
+    expect(await calc.calcularTotalCentavos(subtotalCentavos: 2000, codigoCupon: 'mega90'), 1000);
+
+    verify(() => mockCupones.obtenerPorcentaje('AURORA20')).called(1);
+    verify(() => mockCupones.obtenerPorcentaje('MEGA90')).called(1);
   });
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m1_m3_test.dart
+```
+
+```salida
+00:00 +5: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Confirma el uso de `find.byTooltip('Aumentar')` en `aurora_m1_m3_test.dart` y `pump(Duration)` en `aurora_m9_animaciones_test.dart`.
+2. **Rompe y comprueba · 2 min:** cambia `tester.pump(const Duration(milliseconds: 100))` por `tester.pumpAndSettle()` mientras `PulsoOferta` sigue montado y observa el timeout exacto del runner.
+
+---
+
+### Tema 4: Cobertura real con `flutter test --coverage` (`lcov.info`) y pruebas de integración · Integración · 45 min
+
+#### Explicación
+
+Tener pruebas en verde no basta si dejaste sin ejercitar validaciones de error o contratos clave. Ejecutar **`flutter test --coverage`** genera **`coverage/lcov.info`**, donde cada archivo aparece con sus líneas instrumentadas (`LF`) y cubiertas (`LH`).
+
+Así detectamos de inmediato huecos concretos (por ejemplo, si olvidaste probar la rama negativa de `subtotalCentavos <= 0` en `CalculadoraDescuento`) antes de subir cambios al repositorio.
+
+#### Ejemplos
+
+```animacion
+fl10-coverage-lcov
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `flutter test --coverage` | Genera el reporte estándar LCOV durante la ejecución real | No tienes visibilidad real de qué ramas de negocio quedaron sin probar |
+| `LF:` vs `LH:` en `lcov.info` | Mide líneas ejecutables frente a líneas tocadas por los tests | Un módulo crítico en `0` pasaría desapercibido en CI |
+| `integration_test` | Corre la app completa en dispositivo/emulador para flujos punta a punta | Complementa `testWidgets` verificando plugins nativos reales |
 
 ```bash
-flutter test test/carrito_descuento_test.dart
-```
-
-`when(() => repo.porcentajeDescuento(...))` fija la respuesta del doble y `verify(...).called(1)` confirma que el repositorio se consultó exactamente una vez.
-
-**Salida esperada:**
-```text
-00:01 +1: All tests passed!
-```
-
-> **Trampa común:** Dejar que una prueba unitaria haga llamadas HTTP reales con Dio a un servidor externo: la prueba se vuelve lenta y falla sin internet.
-
-**Si algo falla:**
-- **`Bad state: No matching calls` en mocktail:** Asegúrate de registrar `when(...)` con los mismos argumentos (o `any()`) antes de llamar a la función bajo prueba.
-
-#### Ejercicio verificable 1
-¿Por qué debemos llamar a `addTearDown(container.dispose)` al crear un `ProviderContainer` en una prueba unitaria?
-
-**Respuesta esperada:** Para liberar suscripciones y evitar que el estado de un test contamine a los siguientes
-
-</details>
-
-### Tema 2: Tests de widgets con testWidgets, Finder, pump y pumpAndSettle · Intermedio · 50 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- renderizar cualquier widget aislado en memoria con `tester.pumpWidget(const MaterialApp(home: ...))`
-- simular toques y entrada de texto con `tester.tap(...)` y `tester.enterText(...)`
-- distinguir cuándo usar `pump()` frente a `pumpAndSettle()`
-
-**Problema real:** Un botón de "Agregar al carrito" deja de responder tras refactorizar un `GestureDetector`, pero las pruebas unitarias pasan porque solo prueban lógica sin UI.
-
-**Modelo mental:** `WidgetTester` es un usuario robótico ultrarrápido: monta tu pantalla, busca widgets por texto, icono o `Key`, pulsa botones, avanza frames (`pump`) y comprueba qué quedó dibujado.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  PW["pumpWidget(MaterialApp)"] --> Tap["tester.tap(find.byKey(...))"]
-  Tap --> Pump["tester.pump()"]
-  Pump --> Exp["expect(find.text('1'), findsOneWidget)"]
-```
-
-1. **Envolver el widget en `MaterialApp`:** Muchos widgets (`Scaffold`, `TextField`, `Theme`) exigen un `Directionality` y `MediaQuery` padre.
-2. **Usar `Key` estables para controles clave:** `find.byKey(const Key("btn-agregar"))` no se rompe si mañana cambias el copy del botón.
-3. **Elegir `pump()` vs `pumpAndSettle()`:** `pump()` avanza un frame exacto; `pumpAndSettle()` espera a que terminen todas las animaciones (cuidado con spinners infinitos).
-
-#### Conceptos clave
-- **`Finder`:** Localizador de widgets en el árbol (`find.text`, `find.byKey`, `find.byType`).
-- **`pumpAndSettle()`:** Avanza frames repetidamente hasta que no queden animaciones ni timers activos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p test
-```
-
-**Paso 2 — Escribe `test/tarjeta_producto_test.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-class TarjetaProductoWidget extends StatefulWidget {
-  const TarjetaProductoWidget({super.key, required this.nombre});
-  final String nombre;
-
-  @override
-  State<TarjetaProductoWidget> createState() => _TarjetaProductoWidgetState();
-}
-
-class _TarjetaProductoWidgetState extends State<TarjetaProductoWidget> {
-  int _cantidad = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(widget.nombre),
-        Text('Cantidad: $_cantidad', key: const Key('txt-cantidad')),
-        ElevatedButton(
-          key: const Key('btn-sumar'),
-          onPressed: () => setState(() => _cantidad++),
-          child: const Text('Agregar'),
-        ),
-      ],
-    );
-  }
-}
-
-void main() {
-  testWidgets('incrementa la cantidad al pulsar Agregar', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: TarjetaProductoWidget(nombre: 'Cafe Origen'))),
-    );
-
-    expect(find.text('Cantidad: 0'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('btn-sumar')));
-    await tester.pump();
-
-    expect(find.text('Cantidad: 1'), findsOneWidget);
-  });
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-flutter test test/tarjeta_producto_test.dart
-```
-
-Tras `tester.tap(...)`, la UI todavía no se redibujó hasta ejecutar `await tester.pump()`, que procesa el frame disparado por `setState`.
-
-**Salida esperada:**
-```text
-00:01 +1: All tests passed!
-```
-
-> **Trampa común:** Llamar a `pumpAndSettle()` en una pantalla que muestra un `CircularProgressIndicator` infinito: la prueba fallará por timeout tras 10 minutos virtuales.
-
-**Si algo falla:**
-- **`pumpAndSettle timed out`:** Hay una animación continua (como un spinner). Usa `await tester.pump(const Duration(milliseconds: 300))` en su lugar.
-
-#### Ejercicio verificable 2
-¿Por qué falla `pumpAndSettle()` si el widget en pantalla muestra un `CircularProgressIndicator` indefinido?
-
-**Respuesta esperada:** Porque el indicador nunca deja de animar frames y pumpAndSettle espera indefinidamente hasta agotar el timeout
-
-</details>
-
-### Tema 3: Pruebas de integración y cobertura de código con flutter test --coverage · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir una prueba de flujo completo en `integration_test/compra_flow_test.dart`
-- medir cobertura real con `flutter test --coverage` y leer `coverage/lcov.info`
-- decidir qué proporción de pruebas unitarias, de widgets y de integración mantener en CI
-
-**Problema real:** Un equipo escribe 100 % pruebas end-to-end en emulador que tardan 25 minutos en CI y fallan por timeouts aleatorios, así que terminan desactivándolas.
-
-**Modelo mental:** Usa una pirámide equilibrada: muchas pruebas unitarias (milisegundos), pruebas de widgets para cada pantalla clave (segundos) y 3–5 flujos de integración críticos (login, catálogo, compra).
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  E2E["Integración (3-5 flujos críticos)"] --> W["Widgets (pantallas y formularios)"]
-  W --> U["Unitarias (dominio, Riverpod, parsers)"]
-```
-
-1. **Inicializar `IntegrationTestWidgetsFlutterBinding.ensureInitialized()`:** Conecta el runner de integración con el dispositivo o emulador.
-2. **Medir cobertura en CI:** Ejecuta `flutter test --coverage` para generar `coverage/lcov.info`.
-3. **Priorizar rutas con dinero o datos de usuario:** Checkout, login, sincronización offline y validación de formularios van primero.
-
-#### Conceptos clave
-- **`integration_test`:** Paquete oficial del SDK de Flutter para ejecutar pruebas completas sobre un dispositivo o emulador real.
-- **`lcov.info`:** Archivo estándar de cobertura línea por línea que generan las herramientas de CI.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-flutter pub add dev:integration_test --sdk=flutter
-mkdir -p integration_test
-```
-
-**Paso 2 — Escribe `integration_test/compra_flow_test.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:integration_test/integration_test.dart';
-
-void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-
-  testWidgets('flujo basico de agregar producto al carrito', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: StatefulBuilder(
-            builder: (context, setState) {
-              var items = 0;
-              return Column(
-                children: [
-                  Text('Carrito: $items'),
-                  ElevatedButton(
-                    key: const Key('btn-comprar'),
-                    onPressed: () => setState(() => items++),
-                    child: const Text('Comprar'),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-    );
-
-    expect(find.text('Carrito: 0'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('btn-comprar')));
-    await tester.pumpAndSettle();
-  });
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter analyze
 flutter test --coverage
+grep -E "^(SF|LF|LH):" coverage/lcov.info | head -n 16
 ```
 
-`flutter test --coverage` ejecuta toda la suite de `test/` y genera `coverage/lcov.info` listo para revisar o subir a CI.
-
-**Salida esperada:**
-```text
-All tests passed! (archivo coverage/lcov.info generado)
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.9s)
+00:02 +19: All tests passed!
+SF:lib/nativo/dispositivo_channel.dart
+LF:7
+LH:6
+SF:lib/nativo/dispositivo_pigeon_contrato.dart
+LF:7
+LH:7
+SF:lib/widgets/boton_accesible.dart
+LF:12
+LH:12
+SF:lib/widgets/badge_animado.dart
+LF:14
+LH:14
+SF:lib/widgets/pulso_oferta.dart
+LF:18
+LH:18
 ```
 
-**Trampa común:** Perseguir 100 % de cobertura probando getters triviales o archivos generados (`*.g.dart`) mientras dejas sin probar el manejo de errores HTTP y los casos borde.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`integration_test` no encontrado:** Agrégalo bajo `dev_dependencies: integration_test: sdk: flutter` en `pubspec.yaml` y ejecuta `flutter pub get`.
-
-#### Ejercicio verificable 3
-¿Qué bandera de `flutter test` genera el archivo `coverage/lcov.info` con la cobertura de pruebas?
-
-**Respuesta esperada:** --coverage
-
-</details>
-
-#### Detecta el error
-Un `TextEditingController` o `AnimationController` no se libera en `dispose()`, acumulando listeners en memoria al navegar entre pantallas.
-
+1. Ejecuta `flutter test --coverage` en `aurora_app` y confirma la creación de `coverage/lcov.info` con los `19/19` tests pasando.
+2. **Rompe y comprueba · 2 min:** añade un test en `aurora_m10_testing_test.dart` para `subtotalCentavos: 0` (`throwsArgumentError`) y observa cómo sube `LH:` en `calculadora_descuento.dart` al volver a correr `flutter test --coverage`.

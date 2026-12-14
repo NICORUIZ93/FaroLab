@@ -1,275 +1,134 @@
 # Módulo 9: Animaciones fluidas (implícitas, Hero, explícitas) y rendimiento a 60 fps
 
-## Aprende construyendo
+> **Objetivo del módulo:** Aportar fluidez visual en `aurora_app` sin sacrificar FPS: usar animaciones implícitas (`AnimatedContainer` y `AnimatedSwitcher` con `ValueKey`), transiciones compartidas **`Hero`**, animaciones explícitas con **`AnimationController`** + **`dispose()`**, y aislar repintados con **`RepaintBoundary`** midiendo siempre en modo **`--profile`**.
 
-### Tema 1: Animaciones implícitas: AnimatedContainer, AnimatedSwitcher y Hero · Básico · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey` · Integración · 40 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- animar cambios de estado en 3 líneas usando widgets implícitos (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`)
-- conectar la foto del producto entre Catálogo y Detalle con el widget `Hero(tag: sku)`
-- elegir animaciones implícitas primero antes de escribir un `AnimationController` manual
+#### Explicación
 
-**Problema real:** Un desarrollador escribe 90 líneas de `AnimationController`, `Tween` y `SingleTickerProviderStateMixin` solo para animar el cambio de color de un botón.
+Para cambios simples de tamaño, color o contenido no hace falta escribir controladores manuales: los widgets `Animated*` interpolan automáticamente entre el valor viejo y el nuevo durante `duration`.
 
-**Modelo mental:** Las animaciones implícitas son como piloto automático: solo cambias el destino (`seleccionado ? 1.0 : 0.6`) y das una duración (`200 ms`) + curva (`Curves.easeOut`), y Flutter calcula cada cuadro intermedio.
+Sin embargo, **`AnimatedSwitcher`** tiene una trampa clásica: si sustituyes `Text('1')` por `Text('2')`, ambos son del mismo tipo `Text` y Flutter asume que no cambiaron. Pasarle **`key: ValueKey<int>(cantidad)`** le avisa al motor que son hijos distintos y dispara la transición.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl09-animated-switcher-key
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  St["Estado cambia (qty: 1 -> 2)"] --> AS["AnimatedSwitcher(duration: 200ms)"]
-  AS --> Frame["Interpola escala/opacidad a 60/120 fps"]
+  Cambio["cantidad: 1 -> 2"] --> Key{"¿Tiene ValueKey(cantidad)?"}
+  Key -->|"No (solo Text)"| Salto["Reemplazo brusco sin animar"]
+  Key -->|"Sí (ValueKey(1) != ValueKey(2))"| Anim["AnimatedSwitcher anima transición"]
 ```
 
-1. **Empezar con `AnimatedContainer` / `AnimatedSwitcher`:** Cero `Ticker` ni `dispose()` manuales.
-2. **Dar `ValueKey(qty)` dentro de `AnimatedSwitcher`:** Sin una `Key` distinta, `AnimatedSwitcher` cree que es el mismo `Text` y no anima el cambio.
-3. **Emparejar `Hero(tag: "producto-$sku")`:** Asegura que el `tag` sea único en cada pantalla para evitar colisiones.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Animación implícita:** Animación declarativa (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`) que se dispara automáticamente al cambiar una propiedad.
-- **`Hero`:** Widget que anima suavemente un elemento visual (como la imagen de un producto) al navegar de una pantalla a otra compartiendo el mismo `tag`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `AnimatedContainer` | Interpola padding, radio y color al cambiar `cantidad` | El color de fondo saltaría de golpe |
+| `AnimatedSwitcher` | Aplica transición cruzada al sustituir su hijo | Cambiar un número de carrito se ve estático |
+| `ValueKey<int>(cantidad)` | Diferencia `Text('1')` de `Text('2')` ante `AnimatedSwitcher` | Flutter actualiza el texto in situ sin animar nada |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/badge_animado.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Badge reactivo en `lib/widgets/badge_animado.dart`:**
 
 ```dart
-import 'package:flutter/material.dart';
+AnimatedContainer(
+  duration: const Duration(milliseconds: 220),
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+  decoration: BoxDecoration(
+    color: cantidad > 0 ? colores.primaryContainer : colores.surfaceContainerHighest,
+    borderRadius: BorderRadius.circular(20),
+  ),
+  child: AnimatedSwitcher(
+    duration: const Duration(milliseconds: 180),
+    // ValueKey obliga a AnimatedSwitcher a distinguir cada valor numérico aunque ambos sean Text
+    child: Text(
+      '$cantidad',
+      key: ValueKey<int>(cantidad),
+      style: Theme.of(context).textTheme.labelLarge,
+    ),
+  ),
+)
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m9_animaciones_test.dart
+```
+
+```salida
+00:00 +0: M9: AnimatedSwitcher con ValueKey anima cambio de cantidad y PulsoOferta libera Ticker
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Crea `BadgeAnimado` y confirma en el test que `ValueKey<int>(1)` cambia a `ValueKey<int>(2)`.
+2. **Rompe y comprueba · 2 min:** quita `key: ValueKey<int>(cantidad)` en `Text` y observa cómo `AnimatedSwitcher` deja de cruzar dos widgets durante `pump(Duration(milliseconds: 100))`.
+
+---
+
+### Tema 2: Transiciones compartidas con `Hero` entre catálogo y detalle · Integración · 35 min
+
+#### Explicación
+
+Al tocar un producto en el catálogo y abrir su pantalla de detalle, **`Hero(tag: ...)`** vuela automáticamente el icono o badge desde la posición de origen hasta la posición de destino conectando visualmente ambas rutas.
+
+La única regla crítica es que **el `tag` debe ser único entre todos los `Hero` visibles simultáneamente** en pantalla; si dos tarjetas de la misma lista comparten `tag: 'producto'`, Flutter lanza excepción en tiempo de ejecución.
+
+#### Ejemplos
+
+```animacion
+fl09-hero-transition
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Hero(tag: heroTag, ...)` | Conecta visualmente origen y destino durante la transición de ruta | La nueva pantalla aparece de golpe sin continuidad espacial |
+| `tag` parametrizado único | Evita colisión cuando coexisten varias tarjetas en la misma vista | `There are multiple heroes that share the same tag within a subtree` |
+
+**Archivo completo `lib/widgets/badge_animado.dart`:**
+
+```dart
+import 'package:material_ui/material_ui.dart';
 
 class BadgeAnimado extends StatelessWidget {
   final int cantidad;
-  const BadgeAnimado({super.key, required this.cantidad});
+  final String heroTag;
+
+  const BadgeAnimado({
+    super.key,
+    required this.cantidad,
+    this.heroTag = 'badge-carrito',
+  });
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 220),
-      transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
-      child: Text(
-        '$cantidad',
-        key: ValueKey(cantidad),
-        style: Theme.of(context).textTheme.labelLarge,
-      ),
-    );
-  }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-cd aurora_app && flutter analyze
-```
-
-`key: ValueKey(cantidad)` le indica a `AnimatedSwitcher` que el número cambió, disparando la transición `ScaleTransition` en 220 ms sin ningún `AnimationController`.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-> **Trampa común:** Olvidar `key: ValueKey(cantidad)` en el hijo de `AnimatedSwitcher`: el texto cambia de golpe sin ninguna animación.
-
-**Si algo falla:**
-- **Error `There are multiple heroes that share the same tag`:** Dos ítems en la misma lista comparten el mismo `Hero.tag`; usa un identificador único (`"hero-$sku"`).
-
-#### Ejercicio verificable 1
-¿Por qué es obligatorio pasar una `ValueKey(cantidad)` al hijo de `AnimatedSwitcher` cuando animas el cambio de un mismo tipo de widget `Text`?
-
-**Respuesta esperada:** Para que AnimatedSwitcher detecte que el hijo cambió y ejecute la transición en lugar de solo actualizar el texto sin animar
-
-</details>
-
-### Tema 2: Animaciones explícitas con AnimationController y AnimatedBuilder · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `AnimationController` + `SingleTickerProviderStateMixin` para animaciones repetitivas o controladas manualmente (ej. pulso de carga)
-- limitar el área redibujada en cada cuadro usando `AnimatedBuilder` + parámetro `child`
-- liberar SIEMPRE `_controller.dispose()` antes de `super.dispose()`
-
-**Problema real:** Un desarrollador añade un listener que llama a `setState(() {})` 60 veces por segundo en la raíz de la pantalla entera, provocando tirones (*jank*) y olvidando `dispose()`.
-
-**Modelo mental:** `AnimatedBuilder` con `child` aísla el movimiento: la parte estática (`child`) se construye **una sola vez**, y solo la transformación (`Transform.scale` u `Opacity`) corre cada cuadro.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Ctrl["AnimationController (0.0 -> 1.0)"] --> AB["AnimatedBuilder(child: widgetEstatico)"]
-  AB -->|"Solo transforma, no reconstruye child"| Smooth["60 fps estables"]
-```
-
-1. **Mezclar `SingleTickerProviderStateMixin`:** Entrega `vsync: this` para pausar la animación automáticamente cuando la pantalla no está visible (ahorrando batería).
-2. **Pasar el subárbol estático en `child:` de `AnimatedBuilder`:** Evita reconstruir textos o iconos 60 veces por segundo.
-3. **Llamar `_controller.dispose()` en `dispose()`:** Previene fugas de Ticker y excepciones en pruebas.
-
-#### Conceptos clave
-- **`vsync` (`TickerProvider`):** Sincronización con el refresco de pantalla que además detiene la animación cuando la ruta queda oculta.
-- **`AnimatedBuilder`:** Widget eficiente que reconstruye solo la envoltura animada conservando intacto su parámetro `child`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/pulso_carga.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-
-class PulsoCarga extends StatefulWidget {
-  final Widget child;
-  const PulsoCarga({super.key, required this.child});
-
-  @override
-  State<PulsoCarga> createState() => _PulsoCargaState();
-}
-
-class _PulsoCargaState extends State<PulsoCarga> with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _ctrl,
-      child: widget.child,
-      builder: (context, child) => Opacity(opacity: 0.4 + 0.6 * _ctrl.value, child: child),
-    );
-  }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-cd aurora_app && flutter analyze
-```
-
-`widget.child` pasa una sola vez a `AnimatedBuilder`; durante los 60 cuadros por segundo solo cambia `Opacity`, y `_ctrl.dispose()` limpia el `Ticker` al salir.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-> **Trampa común:** Olvidar `_ctrl.dispose()` antes de `super.dispose()`: lanza `Ticker was not disposed` y falla tus pruebas de widgets.
-
-**Si algo falla:**
-- **Tienes dos `AnimationController` en el mismo `State`:** Cambia `SingleTickerProviderStateMixin` por `TickerProviderStateMixin`.
-
-#### Ejercicio verificable 2
-¿Por qué pasamos el subárbol estático en el parámetro `child:` de `AnimatedBuilder` en vez de construirlo dentro del `builder`?
-
-**Respuesta esperada:** Para que Flutter construya ese subárbol una sola vez y no 60 veces por segundo durante la animación
-
-</details>
-
-### Tema 3: Medir cuadros y eliminar jank en modo --profile con DevTools · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- entender el presupuesto de cuadro: `16.6 ms` para 60 fps (`8.3 ms` para 120 fps)
-- distinguir el hilo de UI (Dart `build`/layout) del hilo Raster (GPU/Impeller) en Performance Overlay
-- aplicar las 4 victorias rápidas: `const`, `ListView.builder`, `RepaintBoundary` e imágenes dimensionadas (`cacheWidth`)
-
-**Problema real:** Un listado carga fotos de 4000x3000 píxeles dentro de miniaturas de 64x64 sin `cacheWidth`, disparando el consumo de RAM y causando tirones al hacer scroll.
-
-**Modelo mental:** Cada cuadro tiene una ventana de 16.6 ms repartida entre **UI** (tu código Dart) y **Raster** (dibujado en GPU). Medir en `--profile` en un dispositivo real te muestra al instante cuál de las dos barras se pasó de rojo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Prof["flutter run --profile"] --> DT["Flutter DevTools Performance"]
-  DT -->|"Barra UI roja"| FixUI["Reducir rebuilds / const / Isolates"]
-  DT -->|"Barra Raster roja"| FixGpu["cacheWidth en imágenes / reducir sombras saveLayer"]
-```
-
-1. **Medir siempre en `--profile` en teléfono real:** Nunca optimices mirando FPS en modo debug.
-2. **Redimensionar imágenes al decodificar:** `Image.network(url, cacheWidth: 200)` ahorra decenas de megabytes de RAM en listas.
-3. **Respetar `MediaQuery.disableAnimationsOf(context)`:** Si el usuario activó «Reducir movimiento» en su teléfono, acorta o desactiva animaciones intensas.
-
-#### Conceptos clave
-- **Jank:** Salto visual perceptible producido cuando un cuadro tarda más que el presupuesto de refresco (`16.6 ms` a 60 Hz).
-- **Modo `--profile`:** Modo de compilación AOT de Flutter con rendimiento casi idéntico a `--release` pero con ganchos activos para DevTools.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/miniatura_optimizada.dart`** dentro de `~/labs/flutter/aurora-app`:
-
-```dart
-import 'package:flutter/material.dart';
-
-class MiniaturaOptimizada extends StatelessWidget {
-  final String url;
-  const MiniaturaOptimizada({super.key, required this.url});
-
-  @override
-  Widget build(BuildContext context) {
-    final px = (64 * MediaQuery.devicePixelRatioOf(context)).round();
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: Image.network(
-        url,
-        width: 64,
-        height: 64,
-        cacheWidth: px,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => const ColoredBox(
-          color: Color(0xFFE2E8F0),
-          child: SizedBox(width: 64, height: 64, child: Icon(Icons.image_not_supported)),
+    final colores = Theme.of(context).colorScheme;
+    // Hero anima el elemento compartido cuando navegas entre Catálogo y Detalle
+    return Hero(
+      tag: heroTag,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: cantidad > 0 ? colores.primaryContainer : colores.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          // ValueKey obliga a AnimatedSwitcher a distinguir cada valor numérico aunque ambos sean Text
+          child: Text(
+            '$cantidad',
+            key: ValueKey<int>(cantidad),
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
         ),
       ),
     );
@@ -277,32 +136,194 @@ class MiniaturaOptimizada extends StatelessWidget {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze
+```
+
+```salida
+Analyzing aurora_app...
+No issues found! (ran in 3.9s)
+```
+
+#### Comprueba que funciona
+
+1. Verifica que `BadgeAnimado` permite pasar un `heroTag` único por producto (`'hero-${producto.sku}'`).
+2. **Rompe y comprueba · 2 min:** coloca dos `BadgeAnimado(cantidad: 1)` dentro de la misma `Column` sin cambiar su `heroTag` y navega a otra ruta para provocar el error de tag duplicado.
+
+---
+
+### Tema 3: Animaciones explícitas con `AnimationController`, `AnimatedBuilder` y `dispose()` · Integración · 45 min
+
+#### Explicación
+
+Para animaciones continuas (como un pulso de oferta `..repeat(reverse: true)` o progreso sincronizado por cuadro), usamos **`AnimationController`** junto a **`SingleTickerProviderStateMixin`** y **`AnimatedBuilder`**.
+
+Dos reglas blindan el rendimiento y la estabilidad: pasar el subárbol estático en **`child:` de `AnimatedBuilder`** para no reconstruirlo 60/120 veces por segundo, y llamar siempre **`_ctrl.dispose()`** antes de `super.dispose()`.
+
+#### Ejemplos
+
+```animacion
+fl09-animation-controller
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `SingleTickerProviderStateMixin` | Vincula el controlador al reloj VSync de la pantalla | El controlador gastaría CPU incluso con la vista oculta |
+| `AnimatedBuilder(child: widget.child)` | Pasa el árbol interno preconstruido sin re-crearlo en cada frame | Reconstruye el hijo completo 60/120 veces por segundo |
+| `_ctrl.dispose()` antes de `super.dispose()` | Detiene el `Ticker` al cerrar o desmontar el widget | `flutter test` y producción reportan `A Ticker was still active` |
+
+**Archivo real `lib/widgets/pulso_oferta.dart`:**
+
+```dart
+import 'package:material_ui/material_ui.dart';
+
+class PulsoOferta extends StatefulWidget {
+  final Widget child;
+  const PulsoOferta({super.key, required this.child});
+
+  @override
+  State<PulsoOferta> createState() => _PulsoOfertaState();
+}
+
+// SingleTickerProviderStateMixin sincroniza el controlador con el VSync de la pantalla
+class _PulsoOfertaState extends State<PulsoOferta> with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    // Obligatorio liberar el Ticker antes de super.dispose() para evitar fugas y aserciones
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // RepaintBoundary aísla el repintado animado evitando invalidar el resto de la pantalla
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _ctrl,
+        // Pasa child preconstruido para no recrear el subárbol interno en cada frame (60/120 FPS)
+        child: widget.child,
+        builder: (context, child) {
+          final escala = 1.0 + (_ctrl.value * 0.08);
+          return Transform.scale(scale: escala, child: child);
+        },
+      ),
+    );
+  }
+}
+```
 
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m9_animaciones_test.dart --reporter expanded
 ```
 
-Multiplicar `64` por `devicePixelRatioOf(context)` decodifica la imagen a la resolución exacta de la pantalla del dispositivo sin malgastar RAM en fotos de 12 megapíxeles.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +0: M9: AnimatedSwitcher con ValueKey anima cambio de cantidad y PulsoOferta libera Ticker
+00:00 +1: All tests passed!
 ```
 
-**Trampa común:** Envolver cada tarjeta con `Opacity` animado sobre widgets pesados con sombras o usar `BackdropFilter` en cada ítem de un `ListView`: dispara `saveLayer` costosos en GPU.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error al correr `flutter run --profile` en emulador:** `--profile` está diseñado para dispositivos físicos reales (en simulador usa `--debug` solo para funcionalidad, nunca para medir FPS).
+1. Ejecuta `flutter test test/aurora_m9_animaciones_test.dart` y confirma que desmontar con `SizedBox.shrink()` no deja ningún `Ticker` activo.
+2. **Rompe y comprueba · 2 min:** comenta `_ctrl.dispose();` dentro de `dispose()` y corre `flutter test test/aurora_m9_animaciones_test.dart` para observar el error real `A Ticker was still active`.
 
-#### Ejercicio verificable 3
-¿Por qué nunca debes medir rendimiento ni FPS ejecutando Flutter en modo `debug`?
+---
 
-**Respuesta esperada:** Porque debug ejecuta en modo JIT con aserciones activas sin optimizaciones AOT; debes medir siempre en modo --profile en un dispositivo real
+### Tema 4: Medir cuadros en `--profile`, `RepaintBoundary` y eliminar jank · Integración · 40 min
+
+#### Explicación
+
+Jamás midas FPS ni caídas de cuadros (*jank*) corriendo Flutter en modo `debug`: en debug se ejecuta compilación JIT con aserciones activas que inflan el tiempo por frame. Las métricas reales de UI/Raster se toman compilando AOT con **`flutter run --profile`** y observando el timeline en **Flutter DevTools**.
+
+Además, envolver widgets que pulsan continuamente con **`RepaintBoundary`** crea su propia capa gráfica, evitando que toda la página vuelva a rasterizarse en cada fotograma.
+
+#### Ejemplos
+
+```animacion
+fl09-profile-repaint
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `flutter run --profile` | Compila código AOT real con trazas de frames sin freno JIT | Modo `debug` da falsos positivos de lentitud por diseño |
+| `RepaintBoundary` | Aísla el área animada del resto del lienzo gráfico | Animar un badge fuerza a repintar toda la pantalla estática |
+| Umbral `16.6 ms` (`60 Hz`) / `8.3 ms` (`120 Hz`) | Presupuesto máximo de cuadro para movimiento fluido | Cualquier frame por encima produce tirones visibles (*jank*) |
+
+<details>
+<summary>Red de seguridad: test completo test/aurora_m9_animaciones_test.dart</summary>
+
+```dart
+import 'package:aurora_app/widgets/badge_animado.dart';
+import 'package:aurora_app/widgets/pulso_oferta.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('M9: AnimatedSwitcher con ValueKey anima cambio de cantidad y PulsoOferta libera Ticker', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              BadgeAnimado(cantidad: 1),
+              PulsoOferta(child: Text('Oferta Aurora')),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const ValueKey<int>(1)), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              BadgeAnimado(cantidad: 2),
+              PulsoOferta(child: Text('Oferta Aurora')),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey<int>(2)), findsOneWidget);
+
+    // Desmontar verifica que _ctrl.dispose() detiene el Ticker sin lanzar aserción de fuga
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  });
+}
+```
 
 </details>
 
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
+```bash
+flutter run --profile
+flutter test test/aurora_m9_animaciones_test.dart
+```
 
+```salida
+00:00 +0: M9: AnimatedSwitcher con ValueKey anima cambio de cantidad y PulsoOferta libera Ticker
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Confirma en `PulsoOferta` la presencia de `RepaintBoundary` rodeando `AnimatedBuilder(child: widget.child, ...)`.
+2. **Rompe y comprueba · 2 min:** en un dispositivo real o desktop, ejecuta primero `flutter run` (debug) y luego `flutter run --profile` abriendo el gráfico *Performance* de DevTools para comparar tiempos de build/raster.

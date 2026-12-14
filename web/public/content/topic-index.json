@@ -4358,58 +4358,74 @@
     ],
     "8": [
       {
-        "title": "Tema Material 3 coherente con ColorScheme.fromSeed (claro y oscuro)",
-        "fragment": "tema-1-tema-material-3-coherente-con-colorscheme-fromseed-claro-y-oscuro"
+        "title": "Tema Material 3 coherente con `ColorScheme.fromSeed`",
+        "fragment": "tema-1-tema-material-3-coherente-con-colorscheme-fromseed"
       },
       {
-        "title": "Accesibilidad real: tamaños táctiles (>=48dp), Semantics y escalado de fuente",
-        "fragment": "tema-2-accesibilidad-real-tamanos-tactiles-48dp-semantics-y-escalado-de-fuente"
+        "title": "Soporte real de modo oscuro sin colores fijos (`Colors.black`)",
+        "fragment": "tema-2-soporte-real-de-modo-oscuro-sin-colores-fijos-colors-black"
       },
       {
-        "title": "Extensiones de tema (ThemeExtension) para tokens de diseño propios",
-        "fragment": "tema-3-extensiones-de-tema-themeextension-para-tokens-de-diseno-propios"
+        "title": "Accesibilidad real: tamaños táctiles (`>= 48 dp`), `Semantics` y contraste",
+        "fragment": "tema-3-accesibilidad-real-tamanos-tactiles-48-dp-semantics-y-contraste"
+      },
+      {
+        "title": "Extensiones de tema (`ThemeExtension`) para tokens propios (`exito`, `advertencia`)",
+        "fragment": "tema-4-extensiones-de-tema-themeextension-para-tokens-propios-exito-advertencia"
       }
     ],
     "9": [
       {
-        "title": "Animaciones implícitas: AnimatedContainer, AnimatedSwitcher y Hero",
-        "fragment": "tema-1-animaciones-implicitas-animatedcontainer-animatedswitcher-y-hero"
+        "title": "Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey`",
+        "fragment": "tema-1-animaciones-implicitas-animatedcontainer-y-animatedswitcher-con-valuekey"
       },
       {
-        "title": "Animaciones explícitas con AnimationController y AnimatedBuilder",
-        "fragment": "tema-2-animaciones-explicitas-con-animationcontroller-y-animatedbuilder"
+        "title": "Transiciones compartidas con `Hero` entre catálogo y detalle",
+        "fragment": "tema-2-transiciones-compartidas-con-hero-entre-catalogo-y-detalle"
       },
       {
-        "title": "Medir cuadros y eliminar jank en modo --profile con DevTools",
-        "fragment": "tema-3-medir-cuadros-y-eliminar-jank-en-modo-profile-con-devtools"
+        "title": "Animaciones explícitas con `AnimationController`, `AnimatedBuilder` y `dispose()`",
+        "fragment": "tema-3-animaciones-explicitas-con-animationcontroller-animatedbuilder-y-dispose"
+      },
+      {
+        "title": "Medir cuadros en `--profile`, `RepaintBoundary` y eliminar jank",
+        "fragment": "tema-4-medir-cuadros-en-profile-repaintboundary-y-eliminar-jank"
       }
     ],
     "10": [
       {
-        "title": "Pruebas unitarias de lógica de negocio y Riverpod con mocktail",
-        "fragment": "tema-1-pruebas-unitarias-de-logica-de-negocio-y-riverpod-con-mocktail"
+        "title": "Pruebas unitarias de negocio y dobles tipados con `mocktail`",
+        "fragment": "tema-1-pruebas-unitarias-de-negocio-y-dobles-tipados-con-mocktail"
       },
       {
-        "title": "Tests de widgets con testWidgets, Finder, pump y pumpAndSettle",
-        "fragment": "tema-2-tests-de-widgets-con-testwidgets-finder-pump-y-pumpandsettle"
+        "title": "Probar providers de Riverpod aislados con `ProviderContainer` y `overrides`",
+        "fragment": "tema-2-probar-providers-de-riverpod-aislados-con-providercontainer-y-overrides"
       },
       {
-        "title": "Pruebas de integración y cobertura de código con flutter test --coverage",
-        "fragment": "tema-3-pruebas-de-integracion-y-cobertura-de-codigo-con-flutter-test-coverage"
+        "title": "Pruebas de widgets con `testWidgets`, `Finder`, `pump` y `pumpAndSettle`",
+        "fragment": "tema-3-pruebas-de-widgets-con-testwidgets-finder-pump-y-pumpandsettle"
+      },
+      {
+        "title": "Cobertura real con `flutter test --coverage` (`lcov.info`) y pruebas de integración",
+        "fragment": "tema-4-cobertura-real-con-flutter-test-coverage-lcov-info-y-pruebas-de-integracion"
       }
     ],
     "11": [
       {
-        "title": "Arquitectura de Platform Channels y llamadas seguras con MethodChannel",
-        "fragment": "tema-1-arquitectura-de-platform-channels-y-llamadas-seguras-con-methodchannel"
+        "title": "Arquitectura de Platform Channels y llamadas con `MethodChannel`",
+        "fragment": "tema-1-arquitectura-de-platform-channels-y-llamadas-con-methodchannel"
       },
       {
-        "title": "Flujos continuos desde código nativo con EventChannel",
-        "fragment": "tema-2-flujos-continuos-desde-codigo-nativo-con-eventchannel"
+        "title": "Manejo seguro de `PlatformException`, `MissingPluginException` y pruebas con `BinaryMessenger`",
+        "fragment": "tema-2-manejo-seguro-de-platformexception-missingpluginexception-y-pruebas-con-binarymessenger"
+      },
+      {
+        "title": "Flujos continuos desde código nativo con `EventChannel`",
+        "fragment": "tema-3-flujos-continuos-desde-codigo-nativo-con-eventchannel"
       },
       {
         "title": "Contratos nativos con tipado seguro en compilación usando Pigeon",
-        "fragment": "tema-3-contratos-nativos-con-tipado-seguro-en-compilacion-usando-pigeon"
+        "fragment": "tema-4-contratos-nativos-con-tipado-seguro-en-compilacion-usando-pigeon"
       }
     ],
     "12": [
