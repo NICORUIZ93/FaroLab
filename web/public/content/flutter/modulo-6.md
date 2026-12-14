@@ -1,295 +1,413 @@
-# Módulo 6: Networking y APIs REST con Dio, JSON seguro y errores tipados
+# Módulo 6: Networking y APIs REST con `Dio`, JSON seguro y errores tipados
 
-## Aprende construyendo
+> **Objetivo del módulo:** Conectar `aurora_app` a `aurora-api` usando **`dio 5.11.1`** con timeouts estrictos en `BaseOptions`, interceptores de autenticación, deserialización estricta **`factory ProductoDto.fromJson`** y traducción sellada de **`DioException`** más cancelación con **`CancelToken`**.
 
-### Tema 1: Configurar Dio con BaseOptions, timeouts reales e interceptores · Intermedio · 50 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`) · Aplicación · 40 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- configurar una única instancia `Dio` con `baseUrl`, `connectTimeout` y `receiveTimeout`
-- inyectar cabeceras comunes (como `Authorization: Bearer ...`) mediante un `Interceptor`
-- cancelar peticiones obsoletas al cerrar una pantalla con `CancelToken`
+#### Explicación
 
-**Problema real:** Un usuario busca `"café"` escribiendo 4 letras seguidas; las 4 peticiones HTTP regresan en desorden y la búsqueda vieja de `"c"` sobrescribe los resultados de `"café"`.
+En redes móviles reales (túneles, 3G intermitente o servidores saturados), una petición sin límites de tiempo deja la pantalla congelada mostrando un spinner eterno.
 
-**Modelo mental:** `Dio` con `CancelToken` es un mensajero con radio: si el usuario ya cerró la pantalla o escribió una nueva letra, le avisas por radio (`cancelToken.cancel()`) para abortar la petición vieja al instante.
+Con **`BaseOptions`** en `Dio` fijamos la URL base (`http://10.0.2.2:8080` desde emulador Android hacia tu equipo local o `http://127.0.0.1:8080` en macOS/iOS) y acotamos tanto **`connectTimeout`** como **`receiveTimeout`** para fallar rápido y ofrecer reintento.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl06-dio-timeouts
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Repo["CatalogoRepository"] --> Dio["Dio (connectTimeout 5s, receiveTimeout 8s)"]
-  Dio --> Int["Interceptor (Bearer JWT + Logs seguros)"]
-  Int --> Api["aurora-api /api/v1/productos"]
+  UI["Pantalla Catálogo"] -->|"CancelToken + GET"| Repo["CatalogoRepository"]
+  Repo -->|"BaseOptions + Interceptor Bearer"| Dio["Dio 5.11.1"]
+  Dio -->|"HTTP loopback / aurora-api"| API["GET /api/catalogo"]
+  API -->|"200 / Timeout / 500"| Seal["ResultadoRed (Exito / Cancelado / Error)"]
 ```
 
-1. **Instalar `dio` con `flutter pub add dio`:** Provee interceptores, cancelación, FormData y manejo estructurado de `DioException`.
-2. **Fijar timeouts explícitos en `BaseOptions`:** Nunca dejes timeouts infinitos en una app móvil.
-3. **Usar `CancelToken` en búsquedas y pantallas desechables:** Evita fugas y carreras de respuestas fuera de orden.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`CancelToken`:** Objeto de Dio que permite cancelar una o varias peticiones HTTP en vuelo cuando ya no se necesitan.
-- **`DioException`:** Excepción tipada de Dio que distingue timeouts (`connectionTimeout`), errores de red (`connectionError`) y respuestas HTTP `4xx`/`5xx` (`badResponse`).
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `connectTimeout` | Limita la espera al abrir conexión TCP con el servidor | Una IP inaccesible bloquea el intento decenas de segundos |
+| `receiveTimeout` | Corta la petición si el backend aceptó TCP pero tarda en responder | Endpoints colgados nunca devuelven el control al usuario |
+| `http://10.0.2.2:8080` | Alias de red que apunta desde emulador Android hacia `localhost` del host | Usar `localhost` en Android apunta al propio teléfono y falla |
 
-</details>
+**Dependencia en `pubspec.yaml` y configuración base de `Dio`:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # Cliente HTTP robusto con interceptores, timeouts y cancelación CancelToken
+  dio: ^5.11.1
+```
 
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+```dart
+final dio = Dio(
+  // BaseOptions fija URL raíz y timeouts estrictos evitando esperas infinitas en móvil
+  BaseOptions(
+    baseUrl: baseUrl,
+    connectTimeout: const Duration(seconds: 3),
+    receiveTimeout: const Duration(seconds: 5),
+    headers: const {'Accept': 'application/json'},
+  ),
+);
+```
 
 ```bash
-cd aurora_app && flutter pub add dio
-mkdir -p lib/data
+cd ~/labs/flutter/aurora-app/aurora_app && flutter pub add dio && flutter analyze
 ```
 
-**Paso 2 — Escribe `aurora_app/lib/data/dio_client.dart`** dentro de `~/labs/flutter/aurora-app`:
+```salida
++ dio 5.11.1
+Analyzing aurora_app...
+No issues found! (ran in 4.0s)
+```
+
+#### Comprueba que funciona
+
+1. Instala `dio 5.11.1` en `aurora_app` y verifica `No issues found!`.
+2. **Rompe y comprueba · 2 min:** en `test/aurora_m6_dio_test.dart`, reduce `receiveTimeout` a `10 ms` frente a un `HttpServer` que demora `250 ms` y confirma el salto automático a `ErrorRed`.
+
+---
+
+### Tema 2: Interceptores de autenticación y trazabilidad sin repetir cabeceras · Aplicación · 40 min
+
+#### Explicación
+
+Añadir manualmente `Authorization: Bearer ...` y cabeceras de cliente en cada llamada del repositorio termina siempre en endpoints olvidados que fallan con `401 Unauthorized`.
+
+Un **`InterceptorsWrapper`** intercepta cada petición en **`onRequest`**, consulta el token vigente e inyecta `Authorization` y `X-Client-App: aurora-flutter` en un solo lugar antes de salir por la red.
+
+#### Ejemplos
+
+```animacion
+fl06-interceptor-auth
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `InterceptorsWrapper(onRequest: ...)` | Centraliza cabeceras comunes antes de cada petición | Habría que duplicar `Options(headers: ...)` en decenas de métodos |
+| `handler.next(options)` | Entrega los headers modificados a la pila HTTP para continuar | Olvidar llamar `handler.next` congela para siempre la petición |
+| `obtenerToken()` como callback | Lee el token actualizado en cada llamada tras login o refresh | Un valor fijo capturado al arranque quedaría obsoleto |
+
+**Archivo completo `lib/data/dio_client.dart`:**
 
 ```dart
 import 'package:dio/dio.dart';
 
-Dio crearDioAurora({String baseUrl = 'http://localhost:8080'}) {
-  final dio = Dio(BaseOptions(
-    baseUrl: baseUrl,
-    connectTimeout: const Duration(seconds: 5),
-    receiveTimeout: const Duration(seconds: 8),
-    headers: const {'Accept': 'application/json'},
-  ));
+Dio crearDioAurora({
+  required String baseUrl,
+  required String? Function() obtenerToken,
+  Duration connectTimeout = const Duration(seconds: 3),
+  Duration receiveTimeout = const Duration(seconds: 5),
+}) {
+  // BaseOptions fija URL raíz y timeouts estrictos evitando esperas infinitas en móvil
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: baseUrl,
+      connectTimeout: connectTimeout,
+      receiveTimeout: receiveTimeout,
+      headers: const {'Accept': 'application/json'},
+    ),
+  );
+
+  // Interceptor centralizado: agrega trazabilidad y JWT sin repetir lógica por endpoint
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        final token = obtenerToken();
+        if (token != null && token.isNotEmpty) {
+          options.headers['Authorization'] = 'Bearer $token';
+        }
+        options.headers['X-Client-App'] = 'aurora-flutter';
+        handler.next(options);
+      },
+    ),
+  );
+
   return dio;
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.dart --plain-name "Interceptor"
 ```
 
-Centralizar `crearDioAurora` permite inyectarlo mediante un `Provider<Dio>` en Riverpod y sustituirlo por un adaptador simulado en tests.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M6: Interceptor inyecta Bearer + X-Client-App y parsea DTOs reales sobre HTTP loopback
 ```
 
-> **Trampa común:** Usar `http://localhost:8080` en un emulador Android esperando alcanzar tu PC: en el emulador Android, el host de tu computadora es `http://10.0.2.2:8080` (en simulador iOS sí es `localhost`).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`Connection refused` desde emulador Android hacia tu backend local:** Cambia `localhost` por `10.0.2.2` o pasa `--dart-define=API_URL=http://10.0.2.2:8080`.
+1. Ejecuta la prueba contra `HttpServer` loopback real y confirma que el servidor recibe `authorization: Bearer jwt-demo-aurora` y `x-client-app: aurora-flutter`.
+2. **Rompe y comprueba · 2 min:** comenta la línea `handler.next(options);` dentro del interceptor y observa cómo la petición queda esperando hasta disparar timeout o colgar el test.
 
-#### Ejercicio verificable 1
-¿Qué dirección IP especial debe usar una app Flutter corriendo en el emulador de Android para conectarse al puerto `8080` de tu computadora host?
+---
 
-**Respuesta esperada:** 10.0.2.2 (http://10.0.2.2:8080)
+### Tema 3: Deserialización JSON segura con `factory fromJson` y validación de tipos · Aplicación · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Deserialización JSON segura con factory fromJson y validación de tipos · Intermedio · 45 min
+Hacer cast ciego con `json['precioCentavos'] as int` oculta errores hasta que un cambio en el backend manda `'gratis'` o `null`, rompiendo la UI con un `TypeError` difícil de rastrear.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Un **`factory ProductoDto.fromJson`** valida explícitamente cada campo en la frontera HTTP (`is! String`, `is! int`, `precio <= 0`) y lanza una **`FormatException`** clara antes de convertir el DTO a entidad de dominio `Producto`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- convertir `Map<String, dynamic>` a modelos tipados mediante `factory ProductoDto.fromJson(...)`
-- proteger el parseo contra campos faltantes o tipos inesperados (`(json["precioCentavos"] as num).toInt()`)
-- entender cómo en el Módulo 13 automatizarás esto con `json_serializable` y `freezed`
+#### Ejemplos
 
-**Problema real:** Un backend envía `1490.0` (decimal) donde tu app esperaba `int`; un cast directo `as int` crashea toda la pantalla del catálogo.
-
-**Modelo mental:** `fromJson` es la aduana en el borde de la capa de datos: convierte JSON crudo en objetos Dart inmutables con tipos exactos una sola vez, para que el resto de la app nunca vuelva a tocar `dynamic`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Json["Map<String, dynamic> crudo"] -->|"ProductoDto.fromJson"| Dto["ProductoDto tipado e inmutable"]
-  Dto --> UI["UI libre de dynamic y crashes"]
+```animacion
+fl06-from-json-seguro
 ```
 
-1. **Usar `(json["campo"] as num).toInt()` para enteros JSON:** Tolera tanto `1490` como `1490.0` sin fallar.
-2. **Validar campos obligatorios:** Si falta `sku`, lanzar `FormatException` clara capturada en el repositorio.
-3. **Mantener el modelo inmutable:** Todos los campos `final` y constructor `const`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`factory fromJson`:** Constructor fábrica idiomático de Dart que construye un objeto tipado a partir de un `Map<String, dynamic>`.
-- **`dynamic`:** Tipo dinámico que desactiva la comprobación estática; debe quedar confinado estrictamente a `fromJson`/`toJson`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `factory ProductoDto.fromJson` | Valida tipos y rangos al recibir JSON crudo | Fallos de contrato explotarían dentro de los widgets visuales |
+| `FormatException` descriptiva | Señala exactamente qué campo vino corrupto o faltante | Depurar respuestas malformadas en producción lleva horas |
+| `aDominio()` | Separa el contrato HTTP externo del modelo de negocio `Producto` | Cambios de nombres JSON obligarían a editar todas las pantallas |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/data
-```
-
-**Paso 2 — Escribe `aurora_app/lib/data/producto_dto.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Archivo real `lib/data/producto_dto.dart`:**
 
 ```dart
+import '../models/producto.dart';
+
 class ProductoDto {
   final String sku;
   final String nombre;
   final int precioCentavos;
 
-  const ProductoDto({required this.sku, required this.nombre, required this.precioCentavos});
+  const ProductoDto({
+    required this.sku,
+    required this.nombre,
+    required this.precioCentavos,
+  });
 
+  // Valida tipos y rangos explícitamente al borde de red para fallar rápido con mensaje claro
   factory ProductoDto.fromJson(Map<String, dynamic> json) {
     final sku = json['sku'];
     final nombre = json['nombre'];
     final precio = json['precioCentavos'];
-    if (sku is! String || nombre is! String || precio is! num) {
-      throw const FormatException('Payload de producto inválido');
+
+    if (sku is! String || sku.trim().isEmpty) {
+      throw const FormatException('Campo "sku" inválido o ausente en JSON');
     }
-    return ProductoDto(sku: sku, nombre: nombre, precioCentavos: precio.toInt());
+    if (nombre is! String || nombre.trim().isEmpty) {
+      throw const FormatException('Campo "nombre" inválido o ausente en JSON');
+    }
+    if (precio is! int || precio <= 0) {
+      throw const FormatException('Campo "precioCentavos" debe ser entero positivo');
+    }
+
+    return ProductoDto(sku: sku, nombre: nombre, precioCentavos: precio);
   }
 
-  Map<String, dynamic> toJson() => {
-    'sku': sku,
-    'nombre': nombre,
-    'precioCentavos': precioCentavos,
-  };
+  Producto aDominio() => Producto(sku: sku, nombre: nombre, precioCentavos: precioCentavos);
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.dart --plain-name "Traduce timeout"
 ```
 
-Verificar `sku is! String || precio is! num` convierte un payload corrupto en una `FormatException` controlada en vez de un `TypeError` opaco.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M6: Traduce timeout real, HTTP 500, CancelToken y JSON corrupto sin crashear
 ```
 
-> **Trampa común:** Dejar `List<dynamic>` o `Map<String, dynamic>` viajando hasta tus widgets en vez de mapearlos dentro del repositorio.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`type 'List<dynamic>' is not a subtype of type 'List<ProductoDto>'`:** Usa `(data as List).map((e) => ProductoDto.fromJson(e as Map<String, dynamic>)).toList()`.
+1. Verifica que pasar `{'precioCentavos': 'gratis'}` a `ProductoDto.fromJson(...)` lanza exactamente `FormatException`.
+2. **Rompe y comprueba · 2 min:** pasa `precioCentavos: -100` y confirma que la guardia `precio <= 0` rechaza valores negativos inválidos desde el parseo.
 
-#### Ejercicio verificable 2
-¿Por qué comprobar `precio is num` y llamar `precio.toInt()` es más seguro que hacer `json["precio"] as int`?
+---
 
-**Respuesta esperada:** Porque en JSON un número entero puede llegar como double (ej. 1490.0) y as int lanzaría un TypeError
+### Tema 4: `CancelToken` y traducción de `DioException` a errores de dominio · Aplicación · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Traducir DioException a errores de dominio amigables para el usuario · Intermedio · 45 min
+Si el usuario escribe en un buscador o navega atrás antes de que termine una petición, `Dio` aborta la solicitud usando un **`CancelToken`** y lanza `DioException` con tipo `DioExceptionType.cancel`. Mostrar eso como un banner rojo asusta sin razón.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El repositorio debe capturar **`DioException`** y devolver un tipo sellado **`ResultadoRed<T>`** (`ExitoRed`, `CanceladoRed`, `ErrorRed`) traduciendo códigos HTTP 5xx y timeouts a mensajes humanos claros.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- mapear `DioExceptionType` a una jerarquía `sealed class ErrorRed` legible (sin internet, timeout, servidor, datos inválidos)
-- no mostrar jamás trazas técnicas (`DioException [connection error]: SocketException...`) al usuario final
-- combinar `CatalogoRepository` con `AsyncNotifier` para mostrar mensajes claros + botón Reintentar
+#### Ejemplos
 
-**Problema real:** La pantalla imprime `error.toString()` mostrando URLs internas y excepciones crudas de Dio al usuario.
-
-**Modelo mental:** El repositorio traduce el idioma técnico de Dio (`connectionTimeout`, `badResponse 503`) al idioma humano de `sealed class FalloRed`, manteniendo tus pantallas desacopladas de Dio.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Dio["DioException"] -->|"switch(e.type)"| Dom["sealed class FalloRed"]
-  Dom --> M1["SinConexion -> 'Sin internet'"]
-  Dom --> M2["Timeout -> 'Tardó demasiado'"]
-  Dom --> M3["ErrorServidor(code) -> 'Servicio temporalmente ocupado'"]
+```animacion
+fl06-dio-exception-cancel
 ```
 
-1. **Crear `sealed class FalloRed`:** Cubre sin red, timeout, error HTTP y formato inválido.
-2. **Traducir dentro del repositorio:** Las pantallas nunca importan `package:dio/dio.dart`.
-3. **Permitir reintento en un toque:** Cada mensaje de error en UI ofrece un botón claro que llama `ref.invalidate(...)`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Frontera de repositorio:** Capa que traduce protocolos externos (Dio/HTTP/SQLite) en modelos y errores limpios del dominio de la app.
-- **`DioExceptionType`:** Enum de Dio que clasifica el origen exacto de un fallo de red (`connectionError`, `receiveTimeout`, `badResponse`, `cancel`).
-
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `sealed class ResultadoRed<T>` | Obliga a la UI a contemplar éxito, cancelación silenciosa y error | Excepciones sin controlar llegarían crudas hasta `Widget.build` |
+| `DioExceptionType.cancel` -> `CanceladoRed` | Distingue una cancelación voluntaria de un fallo real | El usuario vería mensajes de error al salir rápido de una vista |
+| `test(...)` puro con `HttpServer` | Abre sockets loopback reales (a diferencia de `testWidgets` que bloquea HTTP) | Pruebas de red falsas con mocks no detectan errores reales de timeout |
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/data
-```
-
-**Paso 2 — Escribe `aurora_app/lib/data/fallo_red.dart`** dentro de `~/labs/flutter/aurora-app`:
+<summary>Red de seguridad: lib/data/catalogo_repository.dart y test/aurora_m6_dio_test.dart completos</summary>
 
 ```dart
 import 'package:dio/dio.dart';
+import '../models/producto.dart';
+import 'producto_dto.dart';
 
-sealed class FalloRed implements Exception {
-  String get mensajeUsuario;
+// Resultado sellado para manejar red, cancelaciones y fallos sin excepciones crudas en UI
+sealed class ResultadoRed<T> {
+  const ResultadoRed();
 }
 
-class SinConexion extends FalloRed {
-  @override String get mensajeUsuario => 'Sin conexión a internet. Verifica tu red e intenta de nuevo.';
+final class ExitoRed<T> extends ResultadoRed<T> {
+  final T datos;
+  const ExitoRed(this.datos);
 }
 
-class TiempoAgotado extends FalloRed {
-  @override String get mensajeUsuario => 'El servidor tardó demasiado en responder. Intenta nuevamente.';
+final class CanceladoRed<T> extends ResultadoRed<T> {
+  const CanceladoRed();
 }
 
-class ErrorHttp extends FalloRed {
-  final int? statusCode;
-  ErrorHttp(this.statusCode);
-  @override String get mensajeUsuario => 'No pudimos completar la solicitud (HTTP ${statusCode ?? "?"}).';
+final class ErrorRed<T> extends ResultadoRed<T> {
+  final String mensajeAmigable;
+  final int? codigoHttp;
+  const ErrorRed(this.mensajeAmigable, {this.codigoHttp});
 }
 
-FalloRed traducirErrorDio(DioException e) => switch (e.type) {
-  DioExceptionType.connectionError => SinConexion(),
-  DioExceptionType.connectionTimeout || DioExceptionType.receiveTimeout || DioExceptionType.sendTimeout => TiempoAgotado(),
-  _ => ErrorHttp(e.response?.statusCode),
-};
+class CatalogoRepository {
+  final Dio dio;
+  const CatalogoRepository(this.dio);
+
+  Future<ResultadoRed<List<Producto>>> listarCatalogo({CancelToken? cancelToken}) async {
+    try {
+      final resp = await dio.get<List<dynamic>>(
+        '/api/catalogo',
+        cancelToken: cancelToken,
+      );
+      final listaCruda = resp.data ?? const [];
+      final productos = listaCruda
+          .map((e) => ProductoDto.fromJson(Map<String, dynamic>.from(e as Map)).aDominio())
+          .toList();
+      return ExitoRed(productos);
+    } on DioException catch (e) {
+      // Cancelación voluntaria (ej. el usuario salió de la pantalla): nunca mostrar error visual
+      if (e.type == DioExceptionType.cancel) {
+        return const CanceladoRed();
+      }
+      if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+        return const ErrorRed('El servidor tardó demasiado en responder');
+      }
+      final status = e.response?.statusCode;
+      if (status != null && status >= 500) {
+        return ErrorRed('Servicio temporalmente no disponible', codigoHttp: status);
+      }
+      return ErrorRed('No se pudo consultar el catálogo', codigoHttp: status);
+    } on FormatException catch (e) {
+      return ErrorRed('Respuesta inesperada del servidor: ${e.message}');
+    }
+  }
+}
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```dart
+import 'dart:convert';
+import 'dart:io';
+import 'package:aurora_app/data/catalogo_repository.dart';
+import 'package:aurora_app/data/dio_client.dart';
+import 'package:aurora_app/data/producto_dto.dart';
+import 'package:aurora_app/models/producto.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-```bash
-cd aurora_app && flutter analyze
+void main() {
+  test('M6: Interceptor inyecta Bearer + X-Client-App y parsea DTOs reales sobre HTTP loopback', () async {
+    String? authRecibido;
+    String? clienteRecibido;
+
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+
+    server.listen((req) async {
+      authRecibido = req.headers.value('authorization');
+      clienteRecibido = req.headers.value('x-client-app');
+      req.response.headers.contentType = ContentType.json;
+      req.response.write(jsonEncode([
+        {'sku': 'CAF-001', 'nombre': 'Café Aurora', 'precioCentavos': 1490},
+      ]));
+      await req.response.close();
+    });
+
+    final dio = crearDioAurora(
+      baseUrl: 'http://127.0.0.1:${server.port}',
+      obtenerToken: () => 'jwt-demo-aurora',
+    );
+    final repo = CatalogoRepository(dio);
+    final res = await repo.listarCatalogo();
+
+    expect(res, isA<ExitoRed<List<Producto>>>());
+    expect((res as ExitoRed<List<Producto>>).datos.single.sku, 'CAF-001');
+    expect(authRecibido, 'Bearer jwt-demo-aurora');
+    expect(clienteRecibido, 'aurora-flutter');
+  });
+
+  test('M6: Traduce timeout real, HTTP 500, CancelToken y JSON corrupto sin crashear', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+
+    var modo = 'lento';
+    server.listen((req) async {
+      if (modo == 'lento') {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      req.response.statusCode = modo == '500' ? 500 : 200;
+      req.response.write('[]');
+      await req.response.close();
+    });
+
+    final dio = crearDioAurora(
+      baseUrl: 'http://127.0.0.1:${server.port}',
+      obtenerToken: () => null,
+      receiveTimeout: const Duration(milliseconds: 80),
+    );
+    final repo = CatalogoRepository(dio);
+
+    final timeoutRes = await repo.listarCatalogo();
+    expect(timeoutRes, isA<ErrorRed<List<Producto>>>());
+    expect((timeoutRes as ErrorRed).mensajeAmigable, contains('tardó demasiado'));
+
+    modo = '500';
+    final error500 = await repo.listarCatalogo();
+    expect(error500, isA<ErrorRed<List<Producto>>>());
+    expect((error500 as ErrorRed).codigoHttp, 500);
+
+    final token = CancelToken()..cancel('usuario cambió de pantalla');
+    final cancelado = await repo.listarCatalogo(cancelToken: token);
+    expect(cancelado, isA<CanceladoRed<List<Producto>>>());
+
+    expect(
+      () => ProductoDto.fromJson({'sku': 'CAF-001', 'nombre': 'Café', 'precioCentavos': 'gratis'}),
+      throwsFormatException,
+    );
+  });
+}
 ```
-
-El `switch` de Dart 3 convierte cualquier fallo de Dio en una subclase de `FalloRed` con `mensajeUsuario` limpio, listo para mostrarse en UI.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-**Trampa común:** Atrapar `DioExceptionType.cancel` como un error visible al usuario: una cancelación intencional (`CancelToken`) nunca debe mostrar un aviso rojo de error.
-
-**Si algo falla:**
-- **Todos los errores caen en `ErrorHttp(null)`:** Inspecciona `e.type` y asegúrate de contemplar `DioExceptionType.connectionError` (común sin Wi-Fi/datos).
-
-#### Ejercicio verificable 3
-¿Por qué un `DioExceptionType.cancel` provocado por `CancelToken` NO debe mostrarse como un banner de error al usuario?
-
-**Respuesta esperada:** Porque fue una cancelación intencional de la app (al cambiar de pantalla o nueva búsqueda), no un fallo real
 
 </details>
 
-#### Detecta el error
-Dentro del método `build()` de un `StatelessWidget` o `StatefulWidget` se dispara una llamada HTTP en cada reconstrucción de frame. ¿Dónde debe ir (`initState` / provider)?
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M6: Interceptor inyecta Bearer + X-Client-App y parsea DTOs reales sobre HTTP loopback
+00:00 +1: M6: Traduce timeout real, HTTP 500, CancelToken y JSON corrupto sin crashear
+00:00 +2: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m6_dio_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.

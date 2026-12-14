@@ -122,6 +122,10 @@ import { FL00_COLECCIONES_FUNCIONES, FL00_HOLA_DART, FL00_NULL_SAFETY, FL00_VARI
 import { FL01_CONST_COPYWITH, FL01_FUTURE_ASYNC, FL01_PRIMERA_APP_SCAFFOLD, FL01_SEALED_SWITCH } from './codigo-vivo/flutter-01';
 import { FL02_CONSTRAINTS_EXPANDED, FL02_LAYOUT_BUILDER, FL02_LISTVIEW_BUILDER, FL02_TARJETA_PRODUCTO } from './codigo-vivo/flutter-02';
 import { FL03_FORM_GLOBALKEY, FL03_LIFTING_STATE, FL03_SELECTOR_SETSTATE, FL03_STATEFUL_CICLO_VIDA } from './codigo-vivo/flutter-03';
+import { FL04_GO_ROUTER_RUTAS, FL04_PARAMETROS_SKU, FL04_REDIRECT_GUARD, FL04_STATEFUL_SHELL } from './codigo-vivo/flutter-04';
+import { FL05_ASYNC_NOTIFIER, FL05_NOTIFIER_INMUTABLE, FL05_PROVIDER_SCOPE, FL05_SELECT_REBUILDS } from './codigo-vivo/flutter-05';
+import { FL06_DIO_EXCEPTION_CANCEL, FL06_DIO_TIMEOUTS, FL06_FROM_JSON_SEGURO, FL06_INTERCEPTOR_AUTH } from './codigo-vivo/flutter-06';
+import { FL07_OFFLINE_IDEMPOTENCY, FL07_SQLITE_MIGRACION, FL07_SQLITE_TRANSACCION, FL07_STORAGE_CRITERIO } from './codigo-vivo/flutter-07';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -906,4 +910,20 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl03-selector-setstate': { title: ANIMATION_TITLES['fl03-selector-setstate'], component: CodigoVivoComponent, inputs: { config: FL03_SELECTOR_SETSTATE } },
   'fl03-form-globalkey': { title: ANIMATION_TITLES['fl03-form-globalkey'], component: CodigoVivoComponent, inputs: { config: FL03_FORM_GLOBALKEY } },
   'fl03-lifting-state': { title: ANIMATION_TITLES['fl03-lifting-state'], component: CodigoVivoComponent, inputs: { config: FL03_LIFTING_STATE } },
+  'fl04-go-router-rutas': { title: ANIMATION_TITLES['fl04-go-router-rutas'], component: CodigoVivoComponent, inputs: { config: FL04_GO_ROUTER_RUTAS } },
+  'fl04-parametros-sku': { title: ANIMATION_TITLES['fl04-parametros-sku'], component: CodigoVivoComponent, inputs: { config: FL04_PARAMETROS_SKU } },
+  'fl04-stateful-shell': { title: ANIMATION_TITLES['fl04-stateful-shell'], component: CodigoVivoComponent, inputs: { config: FL04_STATEFUL_SHELL } },
+  'fl04-redirect-guard': { title: ANIMATION_TITLES['fl04-redirect-guard'], component: CodigoVivoComponent, inputs: { config: FL04_REDIRECT_GUARD } },
+  'fl05-provider-scope': { title: ANIMATION_TITLES['fl05-provider-scope'], component: CodigoVivoComponent, inputs: { config: FL05_PROVIDER_SCOPE } },
+  'fl05-notifier-inmutable': { title: ANIMATION_TITLES['fl05-notifier-inmutable'], component: CodigoVivoComponent, inputs: { config: FL05_NOTIFIER_INMUTABLE } },
+  'fl05-async-notifier': { title: ANIMATION_TITLES['fl05-async-notifier'], component: CodigoVivoComponent, inputs: { config: FL05_ASYNC_NOTIFIER } },
+  'fl05-select-rebuilds': { title: ANIMATION_TITLES['fl05-select-rebuilds'], component: CodigoVivoComponent, inputs: { config: FL05_SELECT_REBUILDS } },
+  'fl06-dio-timeouts': { title: ANIMATION_TITLES['fl06-dio-timeouts'], component: CodigoVivoComponent, inputs: { config: FL06_DIO_TIMEOUTS } },
+  'fl06-interceptor-auth': { title: ANIMATION_TITLES['fl06-interceptor-auth'], component: CodigoVivoComponent, inputs: { config: FL06_INTERCEPTOR_AUTH } },
+  'fl06-from-json-seguro': { title: ANIMATION_TITLES['fl06-from-json-seguro'], component: CodigoVivoComponent, inputs: { config: FL06_FROM_JSON_SEGURO } },
+  'fl06-dio-exception-cancel': { title: ANIMATION_TITLES['fl06-dio-exception-cancel'], component: CodigoVivoComponent, inputs: { config: FL06_DIO_EXCEPTION_CANCEL } },
+  'fl07-storage-criterio': { title: ANIMATION_TITLES['fl07-storage-criterio'], component: CodigoVivoComponent, inputs: { config: FL07_STORAGE_CRITERIO } },
+  'fl07-sqlite-migracion': { title: ANIMATION_TITLES['fl07-sqlite-migracion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_MIGRACION } },
+  'fl07-sqlite-transaccion': { title: ANIMATION_TITLES['fl07-sqlite-transaccion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_TRANSACCION } },
+  'fl07-offline-idempotency': { title: ANIMATION_TITLES['fl07-offline-idempotency'], component: CodigoVivoComponent, inputs: { config: FL07_OFFLINE_IDEMPOTENCY } },
 };

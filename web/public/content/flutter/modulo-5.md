@@ -1,54 +1,105 @@
-# Módulo 5: Gestión de estado escalable con ChangeNotifier y Riverpod
+# Módulo 5: Gestión de estado escalable con `Notifier` y Riverpod 3
 
-## Aprende construyendo
+> **Objetivo del módulo:** Compartir el carrito y el catálogo remoto en `aurora_app` sin prop drilling mediante **`flutter_riverpod 3.5.0`**: aislar estado en **`ProviderScope`**, escribir **`Notifier`** inmutable, manejar peticiones con **`AsyncNotifier`** y optimizar repintados con **`.select(...)`**.
 
-### Tema 1: Por qué Riverpod: ProviderScope, ref.watch vs ref.read · Intermedio · 50 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read` · Aplicación · 40 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- envolver la raíz de la app en `ProviderScope` sin depender de `BuildContext` para leer dependencias
-- aplicar la regla de oro: `ref.watch` dentro de `build()` (se suscribe) y `ref.read` dentro de botones/callbacks (acción puntual)
-- reemplazar `BuildContext` acoplados por providers seguros en compilación
+#### Explicación
 
-**Problema real:** Un principiante llama a `ref.watch(...)` dentro de `onPressed` de un botón (causando reconstrucciones erráticas) o usa `ref.read(...)` dentro de `build()` (y la UI nunca se actualiza al cambiar el carrito).
+Pasar callbacks por cinco niveles de widgets (*prop drilling*) vuelve rígida cualquier app en cuanto crecen el carrito, los filtros y la sesión. Con **Riverpod 3**, cualquier widget accede al estado compartido sin depender de `BuildContext` anidados.
 
-**Modelo mental:** `ref.watch(carritoProvider)` es suscribirte a un canal de noticias (cada vez que cambia el carrito, `build` redibuja); `ref.read(carritoProvider.notifier)` es apretar un botón puntual (`agregar(sku)`).
+La regla de oro es clara: usa **`ref.watch`** dentro de `build()` para suscribirte y redibujar al cambiar los datos, y **`ref.read`** únicamente dentro de eventos (`onPressed`) para disparar acciones sin crear suscripciones permanentes.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl05-provider-scope
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Root["ProviderScope (en runApp)"] --> P["carritoProvider (Notifier)"]
-  P -->|"ref.watch (dibuja badge)"| Badge["AppBar Badge"]
-  Btn["Botón Agregar"] -->|"ref.read(.notifier).agregar()"| P
+  Scope["ProviderScope (raíz de la app)"] --> Prov["carritoProvider (Notifier)"]
+  Prov -->|"ref.watch en build()"| Badge["Widget muestra cantidad"]
+  Btn["onPressed"] -->|"ref.read(notifier).agregar()"| Prov
 ```
 
-1. **Instalar `flutter_riverpod`:** `flutter pub add flutter_riverpod` y envolver `runApp(const ProviderScope(child: AuroraApp()))`.
-2. **Usar `ConsumerWidget` en lugar de `StatelessWidget`:** Recibe `(BuildContext context, WidgetRef ref)` en `build`.
-3. **Mantener el estado 100 % inmutable:** En `Notifier<Map<String, int>>`, siempre asignas una nueva copia `state = {...state, sku: n}` en vez de mutar `state[sku] = n`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`ProviderScope`:** Widget raíz de Riverpod que almacena el estado de todos los providers y permite sobrescribirlos limpiamente en tests.
-- **`ref.watch` vs `ref.read`:** `watch` escucha cambios reactivamente en `build`; `read` lee o invoca una acción una sola vez en eventos como `onPressed`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ProviderScope` | Almacena el estado de todos los providers y permite aislar tests | Cualquier widget que use `ref` lanza `Bad state: Tried to use a Provider without ProviderScope` |
+| `ref.watch(provider)` | Escucha cambios y agenda `build()` al variar el valor | El widget dibujaría datos viejos y no reaccionaría al carrito |
+| `ref.read(provider.notifier)` | Invoca métodos en `onPressed` sin suscribir el botón | Usar `ref.watch` dentro de callbacks dispara aserciones en desarrollo |
 
-</details>
+**Dependencia en `pubspec.yaml` y regla de lectura vs escritura:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # Gestión de estado reactiva y testable sin depender del árbol BuildContext
+  flutter_riverpod: ^3.5.0
+```
 
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+```dart
+Consumer(
+  builder: (context, ref, _) {
+    // ref.watch en build(): reconstruye automáticamente cuando cambia el mapa
+    final carrito = ref.watch(carritoProvider);
+    final totalItems = carrito.values.fold<int>(0, (sum, n) => sum + n);
+    return FilledButton(
+      // ref.read dentro de onPressed: ejecuta la acción sin suscribir al botón
+      onPressed: () => ref.read(carritoProvider.notifier).agregar('CAF-001'),
+      child: Text('En carrito: $totalItems'),
+    );
+  },
+)
+```
 
 ```bash
-cd aurora_app && flutter pub add flutter_riverpod
-mkdir -p lib/state
+cd ~/labs/flutter/aurora-app/aurora_app && flutter pub add flutter_riverpod && flutter analyze
 ```
 
-**Paso 2 — Escribe `aurora_app/lib/state/carrito_notifier.dart`** dentro de `~/labs/flutter/aurora-app`:
+```salida
++ flutter_riverpod 3.5.0
+Analyzing aurora_app...
+No issues found! (ran in 4.0s)
+```
+
+#### Comprueba que funciona
+
+1. Instala `flutter_riverpod 3.5.0` y confirma `No issues found!`.
+2. **Rompe y comprueba · 2 min:** quita `ProviderScope` alrededor de `MaterialApp` en un test de widget y observa `Bad state: Tried to use a Provider without ProviderScope`.
+
+---
+
+### Tema 2: Estado inmutable de negocio con `Notifier` (`CarritoNotifier`) · Aplicación · 45 min
+
+#### Explicación
+
+Si escribes `state['CAF-001'] = 2` dentro de un notifier, mutas el mismo `Map` en memoria sin cambiar la referencia (`identical(prev, next) == true`). Riverpod compara referencias y asume que nada cambió, dejando la pantalla congelada.
+
+En **`CarritoNotifier`** devolvemos siempre un mapa nuevo con el operador spread: **`state = {...state, sku: actual + 1}`**, y al quitar la última unidad generamos una copia sin esa clave.
+
+#### Ejemplos
+
+```animacion
+fl05-notifier-inmutable
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Notifier<Map<String, int>>` | Reemplazo oficial de `StateNotifier` en Riverpod 3 sin código heredado | APIs antiguas marcan obsolescencia y complican pruebas |
+| `state = {...state, sku: actual + 1}` | Crea mapa nuevo cambiando la identidad en memoria | Mutar el mapa en sitio impide que los listeners detecten el cambio |
+| `addTearDown(container.dispose)` | Libera el `ProviderContainer` automáticamente al terminar cada test | Estados o timers de pruebas previas contaminan la siguiente |
+
+**Archivo real `lib/state/carrito_notifier.dart`:**
 
 ```dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,6 +108,7 @@ class CarritoNotifier extends Notifier<Map<String, int>> {
   @override
   Map<String, int> build() => const {};
 
+  // Crea un mapa nuevo en lugar de mutar state[sku] para notificar a los listeners
   void agregar(String sku) {
     final actual = state[sku] ?? 0;
     state = {...state, sku: actual + 1};
@@ -65,230 +117,238 @@ class CarritoNotifier extends Notifier<Map<String, int>> {
   void quitar(String sku) {
     final actual = state[sku] ?? 0;
     if (actual <= 1) {
+      // Copia sin la clave para eliminar SKUs que llegan a cero
       final copia = Map<String, int>.from(state)..remove(sku);
       state = Map.unmodifiable(copia);
-    } else {
-      state = {...state, sku: actual - 1};
+      return;
     }
+    state = {...state, sku: actual - 1};
   }
+
+  void vaciar() => state = const {};
 }
 
-final carritoProvider = NotifierProvider<CarritoNotifier, Map<String, int>>(CarritoNotifier.new);
-
-final totalArticulosProvider = Provider<int>((ref) {
-  final carrito = ref.watch(carritoProvider);
-  return carrito.values.fold(0, (suma, qty) => suma + qty);
-});
+// NotifierProvider reemplaza a StateNotifierProvider en Riverpod 3
+final carritoProvider = NotifierProvider<CarritoNotifier, Map<String, int>>(
+  CarritoNotifier.new,
+);
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
 
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_test.dart --plain-name "CarritoNotifier"
 ```
 
-`totalArticulosProvider` es un **estado derivado**: se recalcula automáticamente cada vez que cambia `carritoProvider`, y cualquier widget que escuche solo el conteo no necesita duplicar lógica.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M5: CarritoNotifier actualiza el estado de forma inmutable con addTearDown
 ```
 
-> **Trampa común:** Mutar `state[sku] = 2;` directamente en un `Notifier`: como la referencia del mapa no cambió, Riverpod NO notifica a los widgets y la pantalla no se actualiza.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`No ProviderScope found`:** Envuelve `AuroraApp` en `runApp(const ProviderScope(child: AuroraApp()))` en `lib/main.dart`.
+1. Ejecuta la prueba de `CarritoNotifier` y comprueba `identical(inicial, despues) == false`.
+2. **Rompe y comprueba · 2 min:** cambia `Map<String, int> build() => {};` y haz `state[sku] = actual + 1;` en `agregar()`; verifica que la prueba falla en `expect(identical(inicial, despues), isFalse)`.
 
-#### Ejercicio verificable 1
-¿Por qué en `CarritoNotifier` asignamos `state = {...state, sku: actual + 1}` en lugar de hacer `state[sku] = actual + 1`?
+---
 
-**Respuesta esperada:** Porque Riverpod detecta cambios por nueva instancia inmutable; mutar el mismo mapa en sitio no notifica a los oyentes
+### Tema 3: Datos asíncronos limpios con `AsyncNotifier` y `AsyncValue.when` · Aplicación · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Datos asíncronos limpios con AsyncNotifier y AsyncValue.when · Intermedio · 45 min
+Al cargar el catálogo por red debes cubrir tres estados obligatorios: cargando, datos listos o error recuperable. **`AsyncNotifier<List<Producto>>`** empaqueta automáticamente esa máquina de estados dentro de **`AsyncValue`**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Además, usando **`AsyncValue.guard(...)`** en recargas y aislando el cargador en un `Provider` separado, sustituimos fácilmente la red en pruebas unitarias mediante **`overrides`** sin levantar servidores reales.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- cargar datos remotos con `AsyncNotifier` exponiendo un `AsyncValue<List<Producto>>`
-- renderizar los 3 estados obligatorios (`data`, `loading`, `error`) de forma exhaustiva con `.when(...)`
-- refrescar datos bajo demanda con `ref.invalidate(catalogoProvider)` (pull-to-refresh)
+#### Ejemplos
 
-**Problema real:** Una pantalla olvida manejar el caso de error de red y se queda mostrando un círculo de carga infinito cuando el usuario pierde señal.
-
-**Modelo mental:** `AsyncValue<T>` es una bandeja con 3 compartimentos obligatorios: `loading` (spinner), `error` (mensaje + botón Reintentar) y `data` (tu lista lista para dibujar).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Prov["catalogoProvider (AsyncNotifier)"] --> AV{"AsyncValue.when"}
-  AV -->|"loading"| Spin["CircularProgressIndicator"]
-  AV -->|"error"| Err["Error + botón Reintentar (ref.invalidate)"]
-  AV -->|"data"| List["CatalogoResponsive"]
+```animacion
+fl05-async-notifier
 ```
 
-1. **Devolver `Future<T>` desde `AsyncNotifier.build()`:** Riverpod envuelve automáticamente el ciclo en `AsyncLoading`, `AsyncData` o `AsyncError`.
-2. **Renderizar con `.when(data: ..., loading: ..., error: ...)`:** Nunca dejes al usuario atrapado sin botón de reintento.
-3. **Reintentar con `ref.invalidate(provider)`:** Vuelve a disparar `build()` limpiamente sin reiniciar la app.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`AsyncValue<T>`:** Tipo sellado de Riverpod que representa los tres estados posibles de una operación asíncrona: carga, datos o error.
-- **`ref.invalidate`:** Método de Riverpod que descarta el estado en caché de un provider y vuelve a ejecutarlo (ideal para pull-to-refresh).
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `AsyncNotifier<List<Producto>>` | Gestiona `AsyncLoading`, `AsyncData` y `AsyncError` automáticamente | Tienes que mantener booleanos manuales propensos a inconsistencias |
+| `AsyncValue.guard(...)` | Convierte cualquier excepción lanzada en `AsyncError` segura | Excepciones asíncronas sin `try/catch` romperían el `Future` del botón |
+| `cargadorCatalogoProvider` + `overrides` | Permite inyectar datos falsos rápidos en tests | Las pruebas unitarias dependerían de internet o de timeouts lentos |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/state
-```
-
-**Paso 2 — Escribe `aurora_app/lib/state/catalogo_async_provider.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Archivo `lib/state/catalogo_async_notifier.dart`:**
 
 ```dart
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/producto.dart';
 
-class CatalogoAsyncNotifier extends AsyncNotifier<List<String>> {
+typedef CargadorCatalogo = Future<List<Producto>> Function();
+
+class CatalogoAsyncNotifier extends AsyncNotifier<List<Producto>> {
   @override
-  Future<List<String>> build() async {
-    await Future<void>.delayed(const Duration(milliseconds: 120));
-    return const ['CAF-001 · Café Aurora', 'TAZ-002 · Taza Cerámica'];
+  FutureOr<List<Producto>> build() async {
+    final cargador = ref.watch(cargadorCatalogoProvider);
+    return cargador();
+  }
+
+  // AsyncValue.guard captura errores automáticamente dentro de AsyncError sin try/catch repetido
+  Future<void> recargar() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() => ref.read(cargadorCatalogoProvider)());
   }
 }
 
-final catalogoAsyncProvider = AsyncNotifierProvider<CatalogoAsyncNotifier, List<String>>(
+// Provider inyectable para sustituir la fuente remota en pruebas unitarias con overrides
+final cargadorCatalogoProvider = Provider<CargadorCatalogo>((ref) {
+  return () async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    return const [
+      Producto(sku: 'CAF-001', nombre: 'Café de Origen Molido', precioCentavos: 1490),
+      Producto(sku: 'PAN-002', nombre: 'Pan Artesanal de Masa Madre', precioCentavos: 850),
+      Producto(sku: 'TEE-003', nombre: 'Té Verde Matcha Ceremonial', precioCentavos: 1120),
+    ];
+  };
+});
+
+final catalogoAsyncProvider = AsyncNotifierProvider<CatalogoAsyncNotifier, List<Producto>>(
   CatalogoAsyncNotifier.new,
 );
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_test.dart --plain-name "AsyncNotifier"
 ```
 
-En el Módulo 6 reemplazarás este retardo simulado por una llamada real con `Dio` sin cambiar ni una línea de la UI que consume `catalogoAsyncProvider`.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M5: AsyncNotifier transiciona de AsyncLoading a AsyncData con override
 ```
 
-> **Trampa común:** Olvidar ofrecer un botón de reintento (`onPressed: () => ref.invalidate(catalogoAsyncProvider)`) dentro de la rama `error:` de `.when(...)`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **El spinner parpadea al refrescar:** Usa `skipLoadingOnRefresh: true` o lee `valueOrNull` para mantener los datos previos visibles mientras recarga en segundo plano.
+1. Ejecuta el test de `AsyncNotifier` y verifica la transición `AsyncLoading` -> `AsyncData`.
+2. **Rompe y comprueba · 2 min:** haz que el override lance `Exception('Sin red')` y confirma con `flutter test` que `catalogoAsyncProvider` termina en `AsyncError` sin tumbar el proceso.
 
-#### Ejercicio verificable 2
-¿Qué tres ramas te obliga a manejar `asyncValue.when(...)` en Riverpod?
+---
 
-**Respuesta esperada:** data, loading y error
+### Tema 4: Evitar reconstrucciones innecesarias con `ref.watch(...select(...))` · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 3: Evitar reconstrucciones innecesarias con ref.watch(...select(...)) · Intermedio · 40 min
+Si cada tarjeta del catálogo llama a `ref.watch(carritoProvider)`, agregar un pan (`PAN-002`) reconstruye innecesariamente también la tarjeta del café (`CAF-001`) y las otras 50 filas de la pantalla.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Con **`ref.watch(carritoProvider.select((m) => m['CAF-001'] ?? 0))`**, Riverpod compara el entero devuelto y solo reconstruye este widget cuando cambia exactamente ese SKU.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- limitar los rebuilds de una tarjeta para que solo escuche la cantidad de SU propio `sku` usando `.select(...)`
-- comprobar en pruebas unitarias un `Notifier` puro con `ProviderContainer` sin levantar Flutter UI
-- separar providers pequeños y enfocados en vez de un único «AppState gigante»
+#### Ejemplos
 
-**Problema real:** Una lista de 100 productos se vuelve lenta al pulsar `+` porque cada clic reconstruye toda la pantalla entera.
-
-**Modelo mental:** `ref.watch(carritoProvider.select((m) => m[sku] ?? 0))` suscribe cada tarjeta únicamente a SU propio renglón del carrito: si cambia `CAF-001`, las otras 49 tarjetas ni se enteran.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Car["carritoProvider cambia CAF-001"] -->|"select(m => m['CAF-001'])"| T1["Tarjeta CAF-001: se redibuja"]
-  Car -.->|"select(m => m['TAZ-002']) igual"| T2["Tarjeta TAZ-002: 0 rebuilds"]
+```animacion
+fl05-select-rebuilds
 ```
 
-1. **Aplicar `.select(...)` en widgets de lista:** Filtra el valor primitivo o subobjeto exacto que el widget necesita.
-2. **Probar lógica con `ProviderContainer`:** Permite testear `CarritoNotifier` en 2 ms con `dart test` sin `WidgetTester`.
-3. **Recordar `container.dispose()` en pruebas:** Limpia cualquier provider entre tests con `addTearDown(container.dispose)`.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`provider.select(...)`:** Selector de Riverpod que solo dispara reconstrucciones cuando el subvalor extraído cambia respecto al anterior.
-- **`ProviderContainer`:** Contenedor independiente de Riverpod para probar lógica de providers en Dart puro sin UI.
-
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `.select((m) => m['CAF-001'] ?? 0)` | Proyecta el mapa completo al campo puntual que interesa al widget | Toda la pantalla repinta cada vez que cambia cualquier otro SKU |
+| Contador `rebuildsCafe` en test | Demuestra cuantitativamente que otros cambios provocan `0` repintados | Asumirías optimización sin medirla de verdad en `WidgetTester` |
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/widgets
-```
-
-**Paso 2 — Escribe `aurora_app/lib/widgets/boton_agregar_sku.dart`** dentro de `~/labs/flutter/aurora-app`:
+<summary>Red de seguridad: test completo test/aurora_m5_riverpod_test.dart</summary>
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:aurora_app/models/producto.dart';
+import 'package:aurora_app/state/carrito_notifier.dart';
+import 'package:aurora_app/state/catalogo_async_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../state/carrito_notifier.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-class BotonAgregarSku extends ConsumerWidget {
-  final String sku;
-  const BotonAgregarSku({super.key, required this.sku});
+void main() {
+  test('M5: CarritoNotifier actualiza el estado de forma inmutable con addTearDown', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final qty = ref.watch(carritoProvider.select((m) => m[sku] ?? 0));
-    return FilledButton.tonal(
-      onPressed: () => ref.read(carritoProvider.notifier).agregar(sku),
-      child: Text(qty == 0 ? 'Agregar' : 'En carrito: $qty'),
+    final inicial = container.read(carritoProvider);
+    container.read(carritoProvider.notifier).agregar('CAF-001');
+    final despues = container.read(carritoProvider);
+
+    expect(inicial, isEmpty);
+    expect(despues, {'CAF-001': 1});
+    expect(identical(inicial, despues), isFalse);
+  });
+
+  test('M5: AsyncNotifier transiciona de AsyncLoading a AsyncData con override', () async {
+    final container = ProviderContainer(
+      overrides: [
+        cargadorCatalogoProvider.overrideWithValue(() async {
+          return const [Producto(sku: 'TEE-003', nombre: 'Matcha', precioCentavos: 1120)];
+        }),
+      ],
     );
-  }
+    addTearDown(container.dispose);
+
+    expect(container.read(catalogoAsyncProvider), isA<AsyncLoading<List<Producto>>>());
+    final productos = await container.read(catalogoAsyncProvider.future);
+    expect(productos.single.sku, 'TEE-003');
+    expect(container.read(catalogoAsyncProvider).hasValue, isTrue);
+  });
+
+  testWidgets('M5: select() evita reconstruir widgets cuando cambia otro SKU distinto', (tester) async {
+    var rebuildsCafe = 0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: Consumer(
+              builder: (context, ref, _) {
+                rebuildsCafe++;
+                final cantCafe = ref.watch(carritoProvider.select((m) => m['CAF-001'] ?? 0));
+                return Column(
+                  children: [
+                    Text('Café: $cantCafe'),
+                    ElevatedButton(
+                      onPressed: () => ref.read(carritoProvider.notifier).agregar('PAN-002'),
+                      child: const Text('Sumar PAN'),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => ref.read(carritoProvider.notifier).agregar('CAF-001'),
+                      child: const Text('Sumar CAF'),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(rebuildsCafe, 1);
+
+    // Cambiar PAN-002 NO reconstruye el widget que solo vigila CAF-001
+    await tester.tap(find.text('Sumar PAN'));
+    await tester.pump();
+    expect(rebuildsCafe, 1);
+
+    // Cambiar CAF-001 sí dispara exactamente 1 reconstrucción adicional
+    await tester.tap(find.text('Sumar CAF'));
+    await tester.pump();
+    expect(rebuildsCafe, 2);
+    expect(find.text('Café: 1'), findsOneWidget);
+  });
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
-```bash
-cd aurora_app && flutter analyze
-```
-
-Nota la combinación perfecta: `ref.watch(...select(...))` en `build` y `ref.read(carritoProvider.notifier).agregar(sku)` dentro de `onPressed`.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-**Trampa común:** Crear un nuevo objeto/lista dentro de `.select((s) => s.where(...).toList())`: como una nueva `List` nunca es `==` a la anterior en Dart, reconstruiría siempre.
-
-**Si algo falla:**
-- **El botón no actualiza su contador:** Verifica que usaste `ref.watch` para `qty` (y no `ref.read`).
-
-#### Ejercicio verificable 3
-¿Qué método de Riverpod permite que un widget escuche únicamente la cantidad de un SKU específico dentro de `carritoProvider` sin redibujarse cuando cambian otros SKUs?
-
-**Respuesta esperada:** select (carritoProvider.select((m) => m[sku] ?? 0))
-
 </details>
 
-#### Detecta el error
-Se modifica una lista dentro de un widget sin envolver el cambio en `setState()` (o estado reactivo), dejando la interfaz congelada.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M5: CarritoNotifier actualiza el estado de forma inmutable con addTearDown
+00:00 +1: M5: AsyncNotifier transiciona de AsyncLoading a AsyncData con override
+00:00 +2: M5: select() evita reconstruir widgets cuando cambia otro SKU distinto
+00:00 +3: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m5_riverpod_test.dart --reporter expanded` y confirma `00:00 +3: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.

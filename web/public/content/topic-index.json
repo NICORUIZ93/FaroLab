@@ -4286,58 +4286,74 @@
     ],
     "4": [
       {
-        "title": "Navigator básico frente a rutas declarativas con go_router",
+        "title": "`Navigator` básico frente a rutas declarativas con `go_router`",
         "fragment": "tema-1-navigator-basico-frente-a-rutas-declarativas-con-go-router"
       },
       {
-        "title": "Pestañas persistentes sin perder scroll con StatefulShellRoute",
-        "fragment": "tema-2-pestanas-persistentes-sin-perder-scroll-con-statefulshellroute"
+        "title": "Parámetros tipados en URL (`/producto/:sku`) frente a `state.extra`",
+        "fragment": "tema-2-parametros-tipados-en-url-producto-sku-frente-a-state-extra"
       },
       {
-        "title": "Guardas de navegación (redirect) para rutas protegidas",
-        "fragment": "tema-3-guardas-de-navegacion-redirect-para-rutas-protegidas"
+        "title": "Pestañas persistentes sin perder estado con `StatefulShellRoute`",
+        "fragment": "tema-3-pestanas-persistentes-sin-perder-estado-con-statefulshellroute"
+      },
+      {
+        "title": "Guardas de navegación (`redirect`) para rutas protegidas",
+        "fragment": "tema-4-guardas-de-navegacion-redirect-para-rutas-protegidas"
       }
     ],
     "5": [
       {
-        "title": "Por qué Riverpod: ProviderScope, ref.watch vs ref.read",
-        "fragment": "tema-1-por-que-riverpod-providerscope-ref-watch-vs-ref-read"
+        "title": "Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read`",
+        "fragment": "tema-1-por-que-riverpod-providerscope-ref-watch-frente-a-ref-read"
       },
       {
-        "title": "Datos asíncronos limpios con AsyncNotifier y AsyncValue.when",
-        "fragment": "tema-2-datos-asincronos-limpios-con-asyncnotifier-y-asyncvalue-when"
+        "title": "Estado inmutable de negocio con `Notifier` (`CarritoNotifier`)",
+        "fragment": "tema-2-estado-inmutable-de-negocio-con-notifier-carritonotifier"
       },
       {
-        "title": "Evitar reconstrucciones innecesarias con ref.watch(...select(...))",
-        "fragment": "tema-3-evitar-reconstrucciones-innecesarias-con-ref-watch-select"
+        "title": "Datos asíncronos limpios con `AsyncNotifier` y `AsyncValue.when`",
+        "fragment": "tema-3-datos-asincronos-limpios-con-asyncnotifier-y-asyncvalue-when"
+      },
+      {
+        "title": "Evitar reconstrucciones innecesarias con `ref.watch(...select(...))`",
+        "fragment": "tema-4-evitar-reconstrucciones-innecesarias-con-ref-watch-select"
       }
     ],
     "6": [
       {
-        "title": "Configurar Dio con BaseOptions, timeouts reales e interceptores",
-        "fragment": "tema-1-configurar-dio-con-baseoptions-timeouts-reales-e-interceptores"
+        "title": "Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`)",
+        "fragment": "tema-1-configurar-dio-con-baseoptions-y-timeouts-reales-connecttimeout-receivetimeout"
       },
       {
-        "title": "Deserialización JSON segura con factory fromJson y validación de tipos",
-        "fragment": "tema-2-deserializacion-json-segura-con-factory-fromjson-y-validacion-de-tipos"
+        "title": "Interceptores de autenticación y trazabilidad sin repetir cabeceras",
+        "fragment": "tema-2-interceptores-de-autenticacion-y-trazabilidad-sin-repetir-cabeceras"
       },
       {
-        "title": "Traducir DioException a errores de dominio amigables para el usuario",
-        "fragment": "tema-3-traducir-dioexception-a-errores-de-dominio-amigables-para-el-usuario"
+        "title": "Deserialización JSON segura con `factory fromJson` y validación de tipos",
+        "fragment": "tema-3-deserializacion-json-segura-con-factory-fromjson-y-validacion-de-tipos"
+      },
+      {
+        "title": "`CancelToken` y traducción de `DioException` a errores de dominio",
+        "fragment": "tema-4-canceltoken-y-traduccion-de-dioexception-a-errores-de-dominio"
       }
     ],
     "7": [
       {
-        "title": "Elegir almacenamiento correcto: shared_preferences vs SecureStorage vs SQLite",
+        "title": "Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite",
         "fragment": "tema-1-elegir-almacenamiento-correcto-shared-preferences-vs-securestorage-vs-sqlite"
       },
       {
-        "title": "Base de datos local SQLite con sqflite, transacciones y migraciones onUpgrade",
-        "fragment": "tema-2-base-de-datos-local-sqlite-con-sqflite-transacciones-y-migraciones-onupgrade"
+        "title": "SQLite local con `sqflite` y migraciones versionadas `onUpgrade`",
+        "fragment": "tema-2-sqlite-local-con-sqflite-y-migraciones-versionadas-onupgrade"
       },
       {
-        "title": "Patrón Offline-First: leer local primero y sincronizar cola con Idempotency-Key",
-        "fragment": "tema-3-patron-offline-first-leer-local-primero-y-sincronizar-cola-con-idempotency-key"
+        "title": "Consistencia local con transacciones atómicas en SQLite",
+        "fragment": "tema-3-consistencia-local-con-transacciones-atomicas-en-sqlite"
+      },
+      {
+        "title": "Patrón Offline-First: caché local primero y cola con `Idempotency-Key`",
+        "fragment": "tema-4-patron-offline-first-cache-local-primero-y-cola-con-idempotency-key"
       }
     ],
     "8": [

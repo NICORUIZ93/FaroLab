@@ -214,10 +214,10 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Navigator básico frente a rutas declarativas con go_router",
+     "title": "`Navigator` básico frente a rutas declarativas con `go_router`",
      "status": "actual",
      "current": {
       "module": "4",
@@ -228,23 +228,34 @@
      "courseSources": []
     },
     {
-     "title": "Pestañas persistentes sin perder scroll con StatefulShellRoute",
+     "title": "Parámetros tipados en URL (`/producto/:sku`) frente a `state.extra`",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-pestanas-persistentes-sin-perder-scroll-con-statefulshellroute"
+      "fragment": "tema-2-parametros-tipados-en-url-producto-sku-frente-a-state-extra"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Guardas de navegación (redirect) para rutas protegidas",
+     "title": "Pestañas persistentes sin perder estado con `StatefulShellRoute`",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-guardas-de-navegacion-redirect-para-rutas-protegidas"
+      "fragment": "tema-3-pestanas-persistentes-sin-perder-estado-con-statefulshellroute"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Guardas de navegación (`redirect`) para rutas protegidas",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-guardas-de-navegacion-redirect-para-rutas-protegidas"
      },
      "sources": [],
      "courseSources": []
@@ -255,37 +266,48 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Por qué Riverpod: ProviderScope, ref.watch vs ref.read",
+     "title": "Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read`",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-por-que-riverpod-providerscope-ref-watch-vs-ref-read"
+      "fragment": "tema-1-por-que-riverpod-providerscope-ref-watch-frente-a-ref-read"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Datos asíncronos limpios con AsyncNotifier y AsyncValue.when",
+     "title": "Estado inmutable de negocio con `Notifier` (`CarritoNotifier`)",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-datos-asincronos-limpios-con-asyncnotifier-y-asyncvalue-when"
+      "fragment": "tema-2-estado-inmutable-de-negocio-con-notifier-carritonotifier"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evitar reconstrucciones innecesarias con ref.watch(...select(...))",
+     "title": "Datos asíncronos limpios con `AsyncNotifier` y `AsyncValue.when`",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-evitar-reconstrucciones-innecesarias-con-ref-watch-select"
+      "fragment": "tema-3-datos-asincronos-limpios-con-asyncnotifier-y-asyncvalue-when"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Evitar reconstrucciones innecesarias con `ref.watch(...select(...))`",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-evitar-reconstrucciones-innecesarias-con-ref-watch-select"
      },
      "sources": [],
      "courseSources": []
@@ -296,37 +318,48 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Configurar Dio con BaseOptions, timeouts reales e interceptores",
+     "title": "Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`)",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-configurar-dio-con-baseoptions-timeouts-reales-e-interceptores"
+      "fragment": "tema-1-configurar-dio-con-baseoptions-y-timeouts-reales-connecttimeout-receivetimeout"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Deserialización JSON segura con factory fromJson y validación de tipos",
+     "title": "Interceptores de autenticación y trazabilidad sin repetir cabeceras",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-deserializacion-json-segura-con-factory-fromjson-y-validacion-de-tipos"
+      "fragment": "tema-2-interceptores-de-autenticacion-y-trazabilidad-sin-repetir-cabeceras"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Traducir DioException a errores de dominio amigables para el usuario",
+     "title": "Deserialización JSON segura con `factory fromJson` y validación de tipos",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-traducir-dioexception-a-errores-de-dominio-amigables-para-el-usuario"
+      "fragment": "tema-3-deserializacion-json-segura-con-factory-fromjson-y-validacion-de-tipos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "`CancelToken` y traducción de `DioException` a errores de dominio",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-canceltoken-y-traduccion-de-dioexception-a-errores-de-dominio"
      },
      "sources": [],
      "courseSources": []
@@ -337,10 +370,10 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Elegir almacenamiento correcto: shared_preferences vs SecureStorage vs SQLite",
+     "title": "Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite",
      "status": "actual",
      "current": {
       "module": "7",
@@ -351,23 +384,34 @@
      "courseSources": []
     },
     {
-     "title": "Base de datos local SQLite con sqflite, transacciones y migraciones onUpgrade",
+     "title": "SQLite local con `sqflite` y migraciones versionadas `onUpgrade`",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-base-de-datos-local-sqlite-con-sqflite-transacciones-y-migraciones-onupgrade"
+      "fragment": "tema-2-sqlite-local-con-sqflite-y-migraciones-versionadas-onupgrade"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Patrón Offline-First: leer local primero y sincronizar cola con Idempotency-Key",
+     "title": "Consistencia local con transacciones atómicas en SQLite",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-patron-offline-first-leer-local-primero-y-sincronizar-cola-con-idempotency-key"
+      "fragment": "tema-3-consistencia-local-con-transacciones-atomicas-en-sqlite"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Patrón Offline-First: caché local primero y cola con `Idempotency-Key`",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-patron-offline-first-cache-local-primero-y-cola-con-idempotency-key"
      },
      "sources": [],
      "courseSources": []

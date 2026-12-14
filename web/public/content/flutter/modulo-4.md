@@ -1,185 +1,180 @@
-# Módulo 4: Navegación moderna con Navigator y go_router
+# Módulo 4: Navegación moderna con Navigator y `go_router`
 
-## Aprende construyendo
+> **Objetivo del módulo:** Sustituir las transiciones imperativas sueltas por un enrutador declarativo con **`go_router 18.2.0`**, pasar parámetros tipados por URL (`/catalogo/producto/:sku`), conservar pestañas activas con **`StatefulShellRoute.indexedStack`** y proteger rutas privadas mediante guardas **`redirect`**.
 
-### Tema 1: Navigator básico frente a rutas declarativas con go_router · Básico · 45 min
+---
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 1: `Navigator` básico frente a rutas declarativas con `go_router` · Aplicación · 40 min
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender la pila de pantallas (`push` / `pop`) de `Navigator` y sus límites con deep links y web
-- configurar `GoRouter` con `MaterialApp.router` y rutas legibles (`/`, `/producto/:sku`)
-- distinguir `context.go(...)` (reemplaza ruta) de `context.push(...)` (apila encima con botón atrás)
+#### Explicación
 
-**Problema real:** Un cliente abre un enlace compartido `aurora://producto/CAF-001` y una app basada solo en `Navigator.push` no sabe qué pantalla abrir ni cómo construir el botón atrás.
+`Navigator.push()` funciona en prototipos pequeños, pero complica enlaces profundos (*deep links*), botones Atrás del navegador en Flutter Web y redirecciones tras iniciar sesión.
 
-**Modelo mental:** `GoRouter` es el mapa de direcciones de tu app: cada pantalla tiene una URL real (`/producto/CAF-001`), de modo que deep links, navegador web y móvil funcionan con un solo código.
+**`GoRouter`** centraliza todas las pantallas en un mapa declarativo único conectado mediante **`MaterialApp.router(routerConfig: router)`**. Así cualquier cambio de pantalla actualiza la URL real y mantiene sincronizado el historial en móvil, escritorio y web.
 
-#### Cómo funciona
+#### Ejemplos
+
+```animacion
+fl04-go-router-rutas
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Url["context.go('/producto/CAF-001')"] --> GR["GoRouter"]
-  GR --> Home["/ (CatalogoPage)"]
-  Home --> Det["/producto/:sku (DetalleProductoPage)"]
+  App["MaterialApp.router"] --> Router["GoRouter (initialLocation: /catalogo)"]
+  Router -->|"redirect"| Guard{"¿Autenticado?"}
+  Guard -->|"No en /carrito"| Login["/login"]
+  Guard -->|"Sí (return null)"| Shell["StatefulShellRoute: Catálogo / Carrito"]
 ```
 
-1. **Añadir `go_router` con `flutter pub add go_router`:** Paquete oficial mantenido por el equipo de Flutter.
-2. **Usar `MaterialApp.router(routerConfig: appRouter)`:** Sustituye la propiedad `home:`.
-3. **Leer parámetros con `state.pathParameters["sku"]`:** Pasa solo el ID/SKU en la URL para que el enlace sea restaurable tras reiniciar la app.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Deep Link:** Enlace externo (`https://aurora.app/producto/CAF-001`) que abre directamente una pantalla interna de la app móvil.
-- **`context.go` vs `context.push`:** `go` sincroniza la pila exacta definida por la jerarquía de rutas; `push` apila una pantalla encima independientemente de la ruta actual.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `flutter pub add go_router` | Instala `go_router: ^18.2.0` como enrutador oficial declarativo | Tendrías que apilar `MaterialPageRoute` manualmente por pantalla |
+| `MaterialApp.router` | Conecta el árbol de Flutter con el `routerConfig` de `GoRouter` | Las rutas de URL y botones Atrás del navegador no responden |
+| `initialLocation: '/catalogo'` | Fija la ruta de entrada al abrir `aurora_app` | Si `/` no existe en `routes`, `GoRouter` muestra página de error |
 
-</details>
+**Dependencia instalada en `pubspec.yaml` y arranque base:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-cd aurora_app && flutter pub add go_router
-mkdir -p lib/router
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  # Enrutamiento declarativo con URLs reales, ramas persistentes y guardas redirect
+  go_router: ^18.2.0
 ```
-
-**Paso 2 — Escribe `aurora_app/lib/router/app_router.dart`** dentro de `~/labs/flutter/aurora-app`:
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-final appRouter = GoRouter(
+final router = GoRouter(
   initialLocation: '/catalogo',
   routes: [
+    // Ruta raíz declarativa conectada a la pantalla principal de catálogo
     GoRoute(
       path: '/catalogo',
-      builder: (context, state) => Scaffold(
-        appBar: AppBar(title: const Text('Catálogo')),
-        body: Center(
-          child: FilledButton(
-            onPressed: () => context.go('/catalogo/CAF-001'),
-            child: const Text('Ver Café Aurora'),
-          ),
-        ),
-      ),
-      routes: [
-        GoRoute(
-          path: ':sku',
-          builder: (context, state) {
-            final sku = state.pathParameters['sku'] ?? 'DESCONOCIDO';
-            return Scaffold(
-              appBar: AppBar(title: Text('Producto $sku')),
-              body: Center(child: Text('Detalle del artículo $sku')),
-            );
-          },
-        ),
-      ],
+      builder: (context, state) => CatalogoScreen(productos: productos),
     ),
   ],
 );
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter pub add go_router
+flutter analyze
 ```
 
-Al anidar `:sku` como subruta de `/catalogo`, abrir `/catalogo/CAF-001` construye automáticamente el botón de regreso hacia `/catalogo` incluso si el usuario llegó desde un deep link.
-
-**Salida esperada:**
-```text
+```salida
++ go_router 18.2.0
 Analyzing aurora_app...
-No issues found!
+No issues found! (ran in 4.0s)
 ```
 
-> **Trampa común:** Pasar objetos complejos únicamente por `state.extra` en vez de pasar `:sku` en la URL: en Flutter Web o al restaurar estado tras cierre en segundo plano, `state.extra` se pierde.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **La subruta devuelve 404:** Las subrutas relativas NO llevan barra inicial (`path: ':sku'`, no `path: '/:sku'`).
+1. Añade `go_router` en `~/labs/flutter/aurora-app/aurora_app` y verifica `No issues found!` con `flutter analyze`.
+2. **Rompe y comprueba · 2 min:** cambia `initialLocation: '/no-existe'` en un `GoRouter` sin ruta `/` y observa la pantalla de ruta no encontrada al ejecutar `flutter test`.
 
-#### Ejercicio verificable 1
-¿Por qué es mejor pasar `:sku` en la ruta `/catalogo/:sku` en vez de depender únicamente de `state.extra`?
+---
 
-**Respuesta esperada:** Porque el parámetro en la URL soporta deep links, Flutter Web y restauración de estado sin perderse
+### Tema 2: Parámetros tipados en URL (`/producto/:sku`) frente a `state.extra` · Aplicación · 35 min
 
-</details>
+#### Explicación
 
-### Tema 2: Pestañas persistentes sin perder scroll con StatefulShellRoute · Intermedio · 45 min
+Pasar objetos completos mediante `state.extra` falla en cuanto el usuario abre un enlace profundo desde una notificación o presiona *F5* en Flutter Web, porque ese objeto en memoria desaparece.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+La regla profesional es viajar solo con el identificador en la URL (**`path: 'producto/:sku'`**), leer **`state.pathParameters['sku']`** y recuperar los datos del producto desde la fuente de estado segura.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear una barra de navegación inferior (`NavigationBar`) con 3 ramas independientes (Catálogo, Carrito, Perfil)
-- conservar la posición de scroll y pila de navegación de cada pestaña con `StatefulShellRoute.indexedStack`
-- evitar que cambiar de pestaña reconstruya y reinicie desde cero la pestaña anterior
+#### Ejemplos
 
-**Problema real:** El usuario baja 40 productos en Catálogo, toca la pestaña Carrito un segundo y al volver a Catálogo la lista saltó al producto #1.
-
-**Modelo mental:** `StatefulShellRoute.indexedStack` mantiene vivas en memoria las 3 pilas de navegación en paralelo y solo cambia cuál está visible en la ventana del `Scaffold`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  Shell["StatefulShellRoute.indexedStack (NavigationBar)"] --> B0["Rama 0: /catalogo (conserva scroll)"]
-  Shell --> B1["Rama 1: /carrito (conserva estado)"]
-  Shell --> B2["Rama 2: /perfil"]
+```animacion
+fl04-parametros-sku
 ```
 
-1. **Declarar `StatefulShellBranch` por pestaña:** Cada rama tiene su propio `Navigator` independiente.
-2. **Conectar `NavigationBar.onDestinationSelected`:** Llama a `navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex)`.
-3. **Volver a raíz al retocar la pestaña activa:** El flag `initialLocation` imita el comportamiento nativo esperado en iOS y Android.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`StatefulShellRoute.indexedStack`:** Ruta contenedora de `go_router` que conserva intacto el estado y scroll de cada pestaña de navegación.
-- **`NavigationBar`:** Barra de navegación inferior de Material 3 para 3 a 5 destinos principales.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Subruta `path: 'producto/:sku'` | Compone `/catalogo/producto/CAF-001` manteniendo botón Atrás automático | Pierdes la jerarquía padre-hijo al navegar al detalle |
+| `state.pathParameters['sku']` | Lee el segmento dinámico de URL sin depender de memoria | `state.extra as Producto` lanza `TypeError` tras recargar |
+| Búsqueda segura `.firstOrNull` | Evita crash si un usuario escribe un SKU inexistente en la URL | Un `.first` lanzaría `Bad state: No element` |
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/router
-```
-
-**Paso 2 — Escribe `aurora_app/lib/router/shell_scaffold.dart`** dentro de `~/labs/flutter/aurora-app`:
+**Subruta de detalle con manejo seguro de SKU ausente:**
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+GoRoute(
+  path: '/catalogo',
+  builder: (context, state) => CatalogoScreen(productos: productos),
+  routes: [
+    // Parámetro :sku en URL permite deep links sin depender de state.extra
+    GoRoute(
+      path: 'producto/:sku',
+      builder: (context, state) {
+        final sku = state.pathParameters['sku'] ?? '';
+        return _DetalleProductoScreen(sku: sku, productos: productos);
+      },
+    ),
+  ],
+)
+```
 
-class ShellScaffold extends StatelessWidget {
-  final StatefulNavigationShell navigationShell;
-  const ShellScaffold({super.key, required this.navigationShell});
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_test.dart
+```
+
+```salida
+00:00 +0: M4: go_router navega a /catalogo/producto/:sku y protege /carrito con redirect
+```
+
+#### Comprueba que funciona
+
+1. Navega con `router.go('/catalogo/producto/CAF-001')` en la prueba y confirma el texto `Detalle CAF-001`.
+2. **Rompe y comprueba · 2 min:** cambia `router.go('/catalogo/producto/NO-EXISTE')` en un test local y verifica que muestra `SKU no encontrado` en lugar de lanzar excepción.
+
+---
+
+### Tema 3: Pestañas persistentes sin perder estado con `StatefulShellRoute` · Aplicación · 45 min
+
+#### Explicación
+
+En una app con barra inferior (*Catálogo* y *Carrito*), usar `context.go(...)` plano destruye toda la pantalla anterior cada vez que cambias de pestaña, perdiendo la posición del scroll o el contador seleccionado.
+
+**`StatefulShellRoute.indexedStack`** envuelve cada pestaña en su propio `StatefulShellBranch` dentro de un `IndexedStack`: ambas vistas permanecen montadas en memoria y mantienen intacto su estado al ir y volver.
+
+#### Ejemplos
+
+```animacion
+fl04-stateful-shell
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `StatefulShellRoute.indexedStack` | Mantiene vivas las ramas sin desmontar widgets al alternar tabs | Se reinician contadores y scroll al salir de Catálogo |
+| `shell.currentIndex` | Resalta automáticamente la pestaña activa en `NavigationBar` | El icono seleccionado no coincidiría tras navegación programática |
+| `shell.goBranch(i, initialLocation: ...)` | Cambia de pestaña o vuelve al inicio si tocas la misma | Tocar dos veces la pestaña activa no devolvería a la raíz del tab |
+
+**Barra inferior persistente conectada al `StatefulNavigationShell`:**
+
+```dart
+class _MarcoNavegacion extends StatelessWidget {
+  final StatefulNavigationShell shell;
+  const _MarcoNavegacion({required this.shell});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      // shell renderiza la rama activa preservando el estado de las demás en IndexedStack
+      body: shell,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (idx) => navigationShell.goBranch(
-          idx,
-          initialLocation: idx == navigationShell.currentIndex,
-        ),
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.storefront), label: 'Catálogo'),
           NavigationDestination(icon: Icon(Icons.shopping_cart), label: 'Carrito'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
         ],
       ),
     );
@@ -187,118 +182,256 @@ class ShellScaffold extends StatelessWidget {
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
-
 ```bash
-cd aurora_app && flutter analyze
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_test.dart --reporter expanded
 ```
 
-Pasar `body: navigationShell` mantiene vivas todas las ramas y `goBranch` alterna instantáneamente sin perder scroll ni formularios a medias.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
+```salida
+00:00 +1: M4: StatefulShellRoute conserva pestañas Catálogo y Carrito en IndexedStack
 ```
 
-> **Trampa común:** Crear un `GoRouter` nuevo dentro de `build(BuildContext context)`: reinicia la navegación a la ruta inicial cada vez que cambia el tema o el teclado.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Al rotar el teléfono vuelve a la pantalla inicial:** Instancia `GoRouter` fuera de `build` (por ejemplo en un campo `final` o provider de Riverpod).
+1. Sube la cantidad a `2` en `Catálogo`, cambia a `Carrito` y vuelve a `Catálogo`: el número `2` sigue ahí.
+2. **Rompe y comprueba · 2 min:** pasa `initialLocation: true` siempre en `shell.goBranch(i, initialLocation: true)` y comprueba si se reinicia la subruta abierta dentro de la pestaña.
 
-#### Ejercicio verificable 2
-¿Qué ruta de `go_router` conserva el scroll y la pila de navegación independientes de cada pestaña de una `NavigationBar`?
+---
 
-**Respuesta esperada:** StatefulShellRoute.indexedStack
+### Tema 4: Guardas de navegación (`redirect`) para rutas protegidas · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 3: Guardas de navegación (redirect) para rutas protegidas · Intermedio · 40 min
+Ocultar un botón en el menú no impide que alguien entre a `/carrito` o `/checkout` mediante un enlace externo. La seguridad de rutas vive en la función **`redirect`** de `GoRouter`, ejecutada antes de construir cualquier vista.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Cuando el usuario no tiene sesión e intenta entrar a `/carrito`, devolvemos `'/login'`; cuando tiene permiso, retornamos **`null`** para que continúe sin interrupciones.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- proteger rutas privadas (`/checkout`, `/perfil`) mediante la función `redirect` de `GoRouter`
-- evitar bucles infinitos de redirección comprobando `state.matchedLocation == "/login"`
-- devolver al usuario automáticamente a la ruta que quería abrir tras iniciar sesión
+#### Ejemplos
 
-**Problema real:** Un `redirect` devuelve siempre `"/login"` cuando no hay sesión sin verificar si ya está en `"/login"`, produciendo un bucle infinito de redirecciones.
-
-**Modelo mental:** `redirect` es un portero que responde solo una de dos cosas: `null` («puedes pasar a tu destino») o `"/login"` («primero identifícate allí»).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Nav["Usuario va a /checkout"] --> Red{"¿autenticado?"}
-  Red -->|"Sí"| Ok["return null -> entra a /checkout"]
-  Red -->|"No y no está en /login"| Log["return '/login?desde=/checkout'"]
+```animacion
+fl04-redirect-guard
 ```
 
-1. **Retornar `null` cuando no hace falta redirigir:** Si el destino es público o ya estás en `/login`, devuelve `null`.
-2. **Guardar la ruta origen en query param:** `/login?desde=${Uri.encodeComponent(destino)}` permite continuar el checkout tras loguearse.
-3. **Reactivar redirección con `refreshListenable`:** Cuando cambia la sesión (login/logout), `GoRouter` re-evalúa `redirect` automáticamente.
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **`GoRouter.redirect`:** Callback síncrono/asíncrono que intercepta cambios de ruta para redirigir según sesión o permisos.
-- **`refreshListenable`:** `Listenable` que notifica a `GoRouter` para volver a evaluar `redirect` al cambiar el estado de autenticación.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `redirect: (context, state)` | Intercepta toda transición antes de construir el destino | Usuarios anónimos entrarían a pantallas privadas vía URL directa |
+| `return '/login'` | Desvía de inmediato hacia inicio de sesión si falta token | Mostraría errores `401` tardíos dentro de pantallas protegidas |
+| `return null` | Indica explícitamente a `GoRouter` continuar al destino pedido | Devolver siempre la misma ruta causaría bucle infinito de redirecciones |
 
-</details>
+**Archivo completo en `Red de seguridad` — `lib/router/app_router.dart` y `test/aurora_m4_router_test.dart`:**
 
 <details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
-
-```bash
-mkdir -p aurora_app/lib/router
-```
-
-**Paso 2 — Escribe `aurora_app/lib/router/auth_guard.dart`** dentro de `~/labs/flutter/aurora-app`:
+<summary>Red de seguridad: lib/router/app_router.dart y test/aurora_m4_router_test.dart</summary>
 
 ```dart
-String? evaluarRedireccion({required bool autenticado, required String rutaDestino}) {
-  final esRutaPrivada = rutaDestino.startsWith('/checkout') || rutaDestino.startsWith('/perfil');
-  if (!autenticado && esRutaPrivada) {
-    return '/login?desde=${Uri.encodeComponent(rutaDestino)}';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import '../models/producto.dart';
+import '../screens/catalogo_screen.dart';
+
+GoRouter crearAuroraRouter({
+  required List<Producto> productos,
+  required bool Function() estaAutenticado,
+  VoidCallback? alIniciarSesion,
+}) {
+  return GoRouter(
+    initialLocation: '/catalogo',
+    // Guarda declarativa centralizada: protege rutas privadas antes de construir pantallas
+    redirect: (context, state) {
+      final enLogin = state.matchedLocation == '/login';
+      final vaACarrito = state.matchedLocation == '/carrito';
+      if (!estaAutenticado() && vaACarrito) {
+        return '/login';
+      }
+      if (estaAutenticado() && enLogin) {
+        return '/catalogo';
+      }
+      // Retornar null deja continuar hacia la ruta solicitada originalmente
+      return null;
+    },
+    routes: [
+      // StatefulShellRoute mantiene vivo el estado e historial de cada pestaña
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => _MarcoNavegacion(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/catalogo',
+                builder: (context, state) => CatalogoScreen(productos: productos),
+                routes: [
+                  // Parámetro :sku en URL permite deep links sin depender de state.extra
+                  GoRoute(
+                    path: 'producto/:sku',
+                    builder: (context, state) {
+                      final sku = state.pathParameters['sku'] ?? '';
+                      return _DetalleProductoScreen(sku: sku, productos: productos);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/carrito',
+                builder: (context, state) => const _CarritoProtegidoScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => Scaffold(
+          appBar: AppBar(title: const Text('Iniciar sesión')),
+          body: Center(
+            child: FilledButton(
+              onPressed: alIniciarSesion,
+              child: const Text('Entrar a Tienda Aurora'),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _MarcoNavegacion extends StatelessWidget {
+  final StatefulNavigationShell shell;
+  const _MarcoNavegacion({required this.shell});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.storefront), label: 'Catálogo'),
+          NavigationDestination(icon: Icon(Icons.shopping_cart), label: 'Carrito'),
+        ],
+      ),
+    );
   }
-  if (autenticado && rutaDestino.startsWith('/login')) {
-    return '/catalogo';
+}
+
+class _DetalleProductoScreen extends StatelessWidget {
+  final String sku;
+  final List<Producto> productos;
+  const _DetalleProductoScreen({required this.sku, required this.productos});
+
+  @override
+  Widget build(BuildContext context) {
+    final encontrado = productos.where((p) => p.sku == sku).firstOrNull;
+    return Scaffold(
+      appBar: AppBar(title: Text('Detalle $sku')),
+      body: Center(
+        child: Text(encontrado != null ? '${encontrado.nombre} · ${encontrado.sku}' : 'SKU no encontrado'),
+      ),
+    );
   }
-  return null;
+}
+
+class _CarritoProtegidoScreen extends StatelessWidget {
+  const _CarritoProtegidoScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Carrito Aurora')),
+      body: const Center(child: Text('Checkout autenticado listo')),
+    );
+  }
 }
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/flutter/aurora-app`:
+```dart
+import 'package:aurora_app/models/producto.dart';
+import 'package:aurora_app/router/app_router.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-```bash
-cd aurora_app && flutter analyze
+void main() {
+  const productos = [
+    Producto(sku: 'CAF-001', nombre: 'Café de Origen', precioCentavos: 1490),
+    Producto(sku: 'PAN-002', nombre: 'Pan Masa Madre', precioCentavos: 850),
+  ];
+
+  testWidgets('M4: go_router navega a /catalogo/producto/:sku y protege /carrito con redirect', (tester) async {
+    var autenticado = false;
+    late final router = crearAuroraRouter(
+      productos: productos,
+      estaAutenticado: () => autenticado,
+      alIniciarSesion: () {
+        autenticado = true;
+      },
+    );
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+    expect(find.text('CAF-001'), findsOneWidget);
+
+    // Parámetro :sku en URL permite deep-link directo sin state.extra
+    router.go('/catalogo/producto/CAF-001');
+    await tester.pumpAndSettle();
+    expect(find.text('Detalle CAF-001'), findsOneWidget);
+    expect(find.text('Café de Origen · CAF-001'), findsOneWidget);
+
+    // Sin sesión, intentar entrar a /carrito redirige automáticamente a /login
+    router.go('/carrito');
+    await tester.pumpAndSettle();
+    expect(find.text('Iniciar sesión'), findsOneWidget);
+
+    // Tras iniciar sesión y refrescar, /carrito queda permitido (redirect retorna null)
+    autenticado = true;
+    router.go('/carrito');
+    await tester.pumpAndSettle();
+    expect(find.text('Checkout autenticado listo'), findsOneWidget);
+  });
+
+  testWidgets('M4: StatefulShellRoute conserva pestañas Catálogo y Carrito en IndexedStack', (tester) async {
+    final router = crearAuroraRouter(
+      productos: productos,
+      estaAutenticado: () => true,
+    );
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+
+    // Cambia cantidad en pestaña Catálogo
+    await tester.tap(find.byTooltip('Aumentar'));
+    await tester.pump();
+    expect(find.text('2'), findsOneWidget);
+
+    // Cambia a pestaña Carrito y regresa a Catálogo verificando que el contador sigue en 2
+    await tester.tap(find.text('Carrito'));
+    await tester.pumpAndSettle();
+    expect(find.text('Checkout autenticado listo'), findsOneWidget);
+
+    await tester.tap(find.text('Catálogo'));
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+  });
+}
 ```
-
-Extraer `evaluarRedireccion` como función pura sin dependencias de widgets hace que puedas probar todos los casos de redirección y prevenir bucles en 5 milisegundos.
-
-**Salida esperada:**
-```text
-Analyzing aurora_app...
-No issues found!
-```
-
-**Trampa común:** Olvidar comprobar `rutaDestino.startsWith("/login")` al redirigir usuarios no autenticados: crea un bucle infinito `/login -> /login -> /login`.
-
-**Si algo falla:**
-- **Al cerrar sesión la app no sale de `/perfil`:** Conecta el estado de autenticación al `refreshListenable` de `GoRouter`.
-
-#### Ejercicio verificable 3
-En `GoRouter.redirect`, ¿qué debes retornar cuando el usuario tiene permiso para entrar a la ruta solicitada?
-
-**Respuesta esperada:** null
 
 </details>
 
-#### Detecta el error
-Un `TextEditingController` o `AnimationController` no se libera en `dispose()`, acumulando listeners en memoria al navegar entre pantallas.
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_test.dart --reporter expanded
+```
 
+```salida
+00:00 +0: M4: go_router navega a /catalogo/producto/:sku y protege /carrito con redirect
+00:00 +1: M4: StatefulShellRoute conserva pestañas Catálogo y Carrito en IndexedStack
+00:00 +2: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m4_router_test.dart --reporter expanded` y verifica `00:00 +2: All tests passed!`.
+2. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
