@@ -31,9 +31,11 @@ Un programa que calcula la tarifa de dos envíos: uno normal de 1 kilo y uno exp
 `Reparto.java`
 
 ```java
+// Versión inicial sin refactorizar: conserva la lógica exacta antes de limpiar nombres
 public class Reparto {
     static long c(long p, int t) {
         long r = 5000 + p * 1200;
+        // El código mágico 2 oculta la condición de envío express
         if (t == 2) r = r + 4000;
         return r;
     }
@@ -60,11 +62,13 @@ Lo mismo, con nombres que dicen qué es cada cosa y números con nombre.
 `Reparto.java`
 
 ```java
+// Centraliza las reglas de cobro para que cualquier ajuste de tarifa ocurra en un solo lugar
 public class Reparto {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
     static final long RECARGO_EXPRESS = 4000;
 
+    // Aplica la tarifa lineal por peso y suma el recargo solo cuando el envío es prioritario
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
         if (esExpress) {
@@ -124,11 +128,13 @@ Alguien quiere cobrar un envío express de 2 kilos con el método sucio y escrib
 public class Reparto {
     static long c(long p, int t) {
         long r = 5000 + p * 1200;
+        // Solo el valor 2 activa el recargo; cualquier otro código falla en silencio
         if (t == 2) r = r + 4000;
         return r;
     }
 
     public static void main(String[] args) {
+        // Quien llama asume erróneamente que 3 representa express y no recibe advertencia
         System.out.println(c(2, 3));
     }
 }
@@ -153,6 +159,7 @@ public class Reparto {
     static final long PRECIO_POR_KILO = 1200;
     static final long RECARGO_EXPRESS = 4000;
 
+    // El booleano evita códigos numéricos ambiguos al indicar si el servicio es express
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
         if (esExpress) {
@@ -212,6 +219,7 @@ public class Reparto {
         return 5500 + kilos * 1200;
     }
 
+    // Duplica la fórmula original con base 5000 y provoca cobros desfasados tras actualizar envíos
     static long tarifaDevolucion(long kilos) {
         return 5000 + kilos * 1200;
     }
@@ -219,6 +227,7 @@ public class Reparto {
     public static void main(String[] args) {
         System.out.println("Envío: " + tarifaEnvio(10));
         System.out.println("Devolución: " + tarifaDevolucion(10));
+        // Hace visible la brecha silenciosa causada por la fórmula duplicada
         System.out.println("Diferencia: " + (tarifaEnvio(10) - tarifaDevolucion(10)));
     }
 }
@@ -244,6 +253,7 @@ public class Reparto {
     static final long TARIFA_BASE = 5500;
     static final long PRECIO_POR_KILO = 1200;
 
+    // Única fuente de verdad para el cálculo por peso, compartida entre envíos y devoluciones
     static long tarifaPorPeso(long kilos) {
         return TARIFA_BASE + kilos * PRECIO_POR_KILO;
     }
@@ -259,6 +269,7 @@ public class Reparto {
     public static void main(String[] args) {
         System.out.println("Envío: " + tarifaEnvio(10));
         System.out.println("Devolución: " + tarifaDevolucion(10));
+        // Verifica que ambas operaciones convergen a la misma tarifa
         System.out.println("Diferencia: " + (tarifaEnvio(10) - tarifaDevolucion(10)));
     }
 }
@@ -307,6 +318,7 @@ Te piden agregar un recargo por sobrepeso y encuentras esto. Antes de tocar nada
 
 ```java
 public class Reparto {
+    // Código heredado con abreviaturas: se ejecuta primero para fijar la salida de referencia
     static long t(long k, boolean e) {
         long r = 5000 + k * 1200;
         if (e) r += 4000;
@@ -332,6 +344,7 @@ La única mejora: `t` pasa a `calcularTarifa`, `k` a `kilos`, `e` a `esExpress` 
 
 ```java
 public class Reparto {
+    // Mejora incremental (boy scout): clarifica intención sin alterar el comportamiento previo
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = 5000 + kilos * 1200;
         if (esExpress) tarifa += 4000;
@@ -362,6 +375,7 @@ public class Reparto {
     static final long PESO_MAXIMO_SIN_RECARGO = 30;
     static final long RECARGO_SOBREPESO = 8000;
 
+    // Incorpora el recargo por sobrepeso solo después de haber limpiado el método base
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = 5000 + kilos * 1200;
         if (esExpress) tarifa += 4000;
@@ -435,6 +449,7 @@ Crea `Hola.java` en tu carpeta `reparto`, copia esto y guarda.
 `Hola.java`
 
 ```java
+// Programa mínimo de verificación para confirmar que el JDK 25 compila y ejecuta en un paso
 public class Hola {
     public static void main(String[] args) {
         System.out.println("Reparto listo para despachar");
@@ -490,6 +505,7 @@ En la carpeta solo está `Hola.java` y se ejecuta sin la extensión.
 `Hola.java`
 
 ```java
+// Programa mínimo de verificación para confirmar que el JDK 25 compila y ejecuta en un paso
 public class Hola {
     public static void main(String[] args) {
         System.out.println("Reparto listo para despachar");

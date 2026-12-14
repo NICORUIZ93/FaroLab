@@ -31,6 +31,7 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
+// Antipatrón: mezcla datos del paquete y del conductor en una sola clase
 class Pedido {
     String codigo;
     long kilos;
@@ -44,10 +45,12 @@ class Pedido {
         this.placa = placa;
     }
 
+    // Solo usa los campos del paquete (codigo y kilos)
     String describir() {
         return codigo + ": " + (5000 + kilos * 1200);
     }
 
+    // Solo usa los campos del conductor: baja cohesión al convivir en Pedido
     String describirConductor() {
         return "Lo lleva " + nombreDelConductor + " (" + placa + ")";
     }
@@ -75,6 +78,7 @@ Los datos del conductor y su método se van a `Conductor`. `Pedido` tiene un con
 `Reparto.java`
 
 ```java
+// Clase cohesiva: agrupa únicamente los datos y el comportamiento del conductor
 class Conductor {
     String nombre;
     String placa;
@@ -89,6 +93,7 @@ class Conductor {
     }
 }
 
+// Clase cohesiva: conserva solo los datos del pedido y delega el detalle del conductor
 class Pedido {
     String codigo;
     long kilos;
@@ -155,6 +160,7 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
+// Antipatrón: objeto de valor mutable que corrompe referencias compartidas
 class Dinero {
     long pesos;
 
@@ -162,6 +168,7 @@ class Dinero {
         this.pesos = pesos;
     }
 
+    // Muta el estado interno y retorna 'this': altera el monto original por efecto secundario
     Dinero sumar(long otros) {
         pesos += otros;
         return this;
@@ -193,7 +200,9 @@ La base debía seguir en 5000, pero sumarle al express también la cambió.
 `Reparto.java`
 
 ```java
+// Record inmutable: garantiza igualdad por valor y prohíbe mutar la instancia original
 record Dinero(long pesos) {
+    // Devuelve una nueva instancia para mantener intacto el valor base
     Dinero sumar(Dinero otro) {
         return new Dinero(pesos + otro.pesos);
     }
@@ -227,7 +236,7 @@ Se agrega un constructor compacto que rechaza los pesos negativos.
 
 ```java
 record Dinero(long pesos) {
-    Dinero {
+    Dinero { // Constructor compacto: protege la invariante impidiendo montos negativos al instanciar
         if (pesos < 0) {
             throw new IllegalArgumentException("El dinero no puede ser negativo: " + pesos);
         }
@@ -290,6 +299,7 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
+// Viola SRP: combina reglas comerciales, formato de impresión y persistencia SQL
 class Envio {
     String codigo;
     long kilos;
@@ -299,14 +309,17 @@ class Envio {
         this.kilos = kilos;
     }
 
+    // Motivo de cambio 1: reglas de tarifa del área comercial
     long calcularTarifa() {
         return 5000 + kilos * 1200;
     }
 
+    // Motivo de cambio 2: formato de guía del equipo de operaciones
     String armarGuia() {
         return "GUÍA " + codigo + " | " + kilos + " kg | $" + calcularTarifa();
     }
 
+    // Motivo de cambio 3: esquema de base de datos del equipo de sistemas
     String armarSqlDeGuardado() {
         return "INSERT INTO envios VALUES ('" + codigo + "', " + kilos + ")";
     }
@@ -334,20 +347,24 @@ INSERT INTO envios VALUES ('P-104', 3)
 `Reparto.java`
 
 ```java
+// Estructura pura de datos sin lógica acoplada de presentación ni SQL
 record Envio(String codigo, long kilos) {}
 
+// SRP: única responsabilidad de aplicar las reglas comerciales de cobro
 class CalculadoraDeTarifa {
     long calcular(Envio envio) {
         return 5000 + envio.kilos() * 1200;
     }
 }
 
+// SRP: única responsabilidad de formatear la guía física para operaciones
 class ImpresoraDeGuias {
     String armar(Envio envio, long tarifa) {
         return "GUÍA " + envio.codigo() + " | " + envio.kilos() + " kg | $" + tarifa;
     }
 }
 
+// SRP: única responsabilidad de construir la persistencia en base de datos
 class RepositorioDeEnvios {
     String armarSqlDeGuardado(Envio envio) {
         return "INSERT INTO envios VALUES ('" + envio.codigo() + "', " + envio.kilos() + ")";
@@ -404,7 +421,7 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Reparto {
-    static long calcularTarifa(long kilos, String modalidad) {
+    static long calcularTarifa(long kilos, String modalidad) { // Viola OCP: agregar una nueva modalidad obliga a editar este switch ya probado
         long recargo = switch (modalidad) {
             case "NORMAL" -> 0;
             case "EXPRESS" -> 4000;
@@ -439,6 +456,7 @@ Para que `MISMO_DIA` funcione habría que editar `calcularTarifa`, que ya funcio
 `Reparto.java`
 
 ```java
+// Contrato abierto a extensión: cualquier nueva modalidad implementa su propio recargo
 interface Modalidad {
     long recargo();
 }
@@ -456,6 +474,7 @@ class Express implements Modalidad {
 }
 
 public class Reparto {
+    // Cerrado a modificación: no usa condicionales ni conoce las implementaciones concretas
     static long calcularTarifa(long kilos, Modalidad modalidad) {
         return 5000 + kilos * 1200 + modalidad.recargo();
     }
@@ -480,6 +499,7 @@ Se agrega la clase `MismoDia` (líneas 17 a 21) y una línea en `main`. `calcula
 `Reparto.java`
 
 ```java
+// Contrato estable que permite añadir variantes sin editar la lógica de cálculo
 interface Modalidad {
     long recargo();
 }
@@ -496,6 +516,7 @@ class Express implements Modalidad {
     }
 }
 
+// Extensión limpia bajo OCP: nueva clase sin tocar Normal, Express ni calcularTarifa
 class MismoDia implements Modalidad {
     public long recargo() {
         return 9000;
@@ -558,13 +579,13 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
-class Vehiculo {
+class Vehiculo { // Clase base cuyo contrato implícito promete poder cargar cualquier peso pasado
     void cargar(long kilos) {
         System.out.println("Cargados " + kilos + " kg");
     }
 }
 
-class Bicicleta extends Vehiculo {
+class Bicicleta extends Vehiculo { // Viola LSP: endurece las precondiciones del padre lanzando una excepción inesperada
     @Override
     void cargar(long kilos) {
         if (kilos > 15) {
@@ -604,6 +625,7 @@ Todo vehículo dice su capacidad, y `despachar` pregunta antes de cargar. Ningú
 `Reparto.java`
 
 ```java
+// Contrato LSP explícito: todo vehículo declara su límite antes de intentar cargarlo
 interface Vehiculo {
     String nombre();
 
@@ -631,6 +653,7 @@ record Bicicleta() implements Vehiculo {
 }
 
 public class Reparto {
+    // Sustituible sin excepciones sorpresa porque verifica la capacidad declarada en la interfaz
     static void despachar(Vehiculo vehiculo, long kilos) {
         if (kilos > vehiculo.capacidadEnKilos()) {
             System.out.println(vehiculo.nombre() + " no puede: su máximo es " + vehiculo.capacidadEnKilos() + " kg");
@@ -691,7 +714,7 @@ Más ejemplos, de a un escalón:
 ```java
 import java.util.List;
 
-interface Transporte {
+interface Transporte { // Viola ISP: interfaz obesa que mezcla transporte de carga con uso de combustible
     void cargar(String pedido);
 
     void tanquear();
@@ -712,7 +735,7 @@ class Bicicleta implements Transporte {
         System.out.println("Bicicleta lleva " + pedido);
     }
 
-    public void tanquear() {
+    public void tanquear() { // Implementación forzada sin sentido real para una bicicleta
         throw new UnsupportedOperationException("Una bicicleta no se tanquea");
     }
 }
@@ -746,14 +769,17 @@ Exception in thread "main" java.lang.UnsupportedOperationException: Una biciclet
 ```java
 import java.util.List;
 
+// ISP: contrato mínimo común a todo vehículo de reparto
 interface Transporte {
     void cargar(String pedido);
 }
 
+// ISP: capacidad segregada exclusiva para vehículos con motor
 interface Motorizado {
     void tanquear();
 }
 
+// Moto cumple ambos roles sin imponer métodos a quien no los tiene
 class Moto implements Transporte, Motorizado {
     public void cargar(String pedido) {
         System.out.println("Moto lleva " + pedido);
@@ -764,6 +790,7 @@ class Moto implements Transporte, Motorizado {
     }
 }
 
+// Bicicleta implementa solo lo que realmente soporta
 class Bicicleta implements Transporte {
     public void cargar(String pedido) {
         System.out.println("Bicicleta lleva " + pedido);
@@ -834,6 +861,7 @@ class NotificadorSms {
 }
 
 class ServicioDeEntregas {
+    // Viola DIP: la regla de negocio instancia directamente un detalle técnico concreto
     private final NotificadorSms notificador = new NotificadorSms();
 
     void entregar(String pedido) {
@@ -860,6 +888,7 @@ SMS: Tu pedido P-104 fue entregado
 `Reparto.java`
 
 ```java
+// Abstracción (DIP): el negocio define qué necesita sin acoplarse al canal de envío
 interface Notificador {
     void enviar(String mensaje);
 }
@@ -879,6 +908,7 @@ class NotificadorWhatsApp implements Notificador {
 class ServicioDeEntregas {
     private final Notificador notificador;
 
+    // Inyección por constructor: el exterior decide qué implementación concreta usar
     ServicioDeEntregas(Notificador notificador) {
         this.notificador = notificador;
     }
@@ -918,6 +948,7 @@ interface Notificador {
     void enviar(String mensaje);
 }
 
+// Doble de prueba en memoria (Fake): evita envíos reales al verificar el servicio
 class NotificadorFalso implements Notificador {
     final List<String> mensajes = new ArrayList<>();
 
@@ -929,6 +960,7 @@ class NotificadorFalso implements Notificador {
 class ServicioDeEntregas {
     private final Notificador notificador;
 
+    // Recibe la abstracción para poder probar la regla de entrega de forma aislada
     ServicioDeEntregas(Notificador notificador) {
         this.notificador = notificador;
     }
@@ -1020,6 +1052,7 @@ class EnvioRefrigerado extends Envio {
     }
 }
 
+// Explosión combinatoria por herencia: cada cruce de recargos exige duplicar valores en otra subclase
 class EnvioExpressRefrigerado extends Envio {
     EnvioExpressRefrigerado(long kilos) {
         super(kilos);
@@ -1057,8 +1090,10 @@ Cada recargo es un record con nombre y pesos. El envío recibe la lista que nece
 ```java
 import java.util.List;
 
+// Pieza componible e inmutable para modelar cualquier recargo independiente
 record Recargo(String nombre, long pesos) {}
 
+// Composición sobre herencia: el envío recibe una lista de recargos en vez de crear subclases por combinación
 record Envio(long kilos, List<Recargo> recargos) {
     long tarifa() {
         long total = 5000 + kilos * 1200;

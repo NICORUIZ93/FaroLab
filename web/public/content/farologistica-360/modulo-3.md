@@ -305,7 +305,7 @@ stateDiagram-v2
 **Archivo completo — `src/app/operations-dashboard.ts`**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — ts (157 líneas) (157 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — ts (158 líneas) (158 líneas)</summary>
 
 ```ts
 import { CommonModule } from '@angular/common';
@@ -320,6 +320,7 @@ import { EstadoPedido, Pedido, PedidosApiService } from './pedidos-api.service';
   styleUrl: './operations-dashboard.scss',
 })
 export class OperationsDashboardComponent implements OnInit {
+  // Signals reactivos para aislar listado, formulario y alertas operativas del portal
   readonly auth = inject(AuthService);
   private readonly api = inject(PedidosApiService);
 

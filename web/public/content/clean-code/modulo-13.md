@@ -40,6 +40,7 @@ Ejecuta el proyecto tal como quedó en el capítulo 12. Este es su `build.gradle
 ```groovy
 plugins {
     id 'java'
+    // Mantiene la configuración de Spring Boot del capítulo 12
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -58,6 +59,7 @@ repositories {
 }
 
 dependencies {
+    // Sin starter web aún: la app arranca los beans y se cierra sola al instante
     implementation 'org.springframework.boot:spring-boot-starter'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -135,8 +137,10 @@ repositories {
 }
 
 dependencies {
+    // Incorpora Tomcat y Spring MVC para escuchar peticiones HTTP en el puerto 8080
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 
+    // Habilita utilidades de prueba para el adaptador web sin perder el núcleo limpio
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -220,16 +224,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Adaptador de entrada: traduce HTTP a casos de uso. */
+// @RestController expone métodos HTTP y serializa respuestas a JSON automáticamente
 @RestController
+// @RequestMapping fija la ruta base del recurso /pedidos para todo el controlador
 @RequestMapping("/pedidos")
 public class PedidoController {
 
     private final CrearPedidoUseCase crearPedido;
 
+    // Recibe el puerto de entrada inyectado por Spring desde PedidoConfig
     public PedidoController(CrearPedidoUseCase crearPedido) {
         this.crearPedido = crearPedido;
     }
 
+    // @PostMapping atiende POST /pedidos; @RequestBody convierte el JSON al comando
     @PostMapping
     PedidoCreado crear(@RequestBody CrearPedidoCommand comando) {
         return crearPedido.crear(comando);
@@ -264,6 +272,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Adaptador de entrada: traduce HTTP a casos de uso. */
+// @RestController convierte este adaptador en un endpoint HTTP gestionado por Spring MVC
 @RestController
 @RequestMapping("/pedidos")
 public class PedidoController {
@@ -275,6 +284,7 @@ public class PedidoController {
     }
 
     @PostMapping
+    // @ResponseStatus devuelve 201 Created en lugar de 200 OK porque se creó un recurso nuevo
     @ResponseStatus(HttpStatus.CREATED)
     PedidoCreado crear(@RequestBody CrearPedidoCommand comando) {
         return crearPedido.crear(comando);
@@ -341,8 +351,10 @@ package co.reparto.pedidos.adapter.in.web;
 
 import co.reparto.pedidos.application.port.in.PedidoCreado;
 
+/** DTO de respuesta para POST /pedidos: desacopla el JSON público de los tipos del dominio. */
 public record PedidoCreadoResponse(String id, long tarifa) {
 
+    // Traduce los objetos de valor (PedidoId y Dinero) a tipos simples para la API HTTP
     static PedidoCreadoResponse desde(PedidoCreado creado) {
         return new PedidoCreadoResponse(creado.id().toString(), creado.tarifa().pesos());
     }
@@ -378,9 +390,11 @@ public class PedidoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     PedidoCreadoResponse crear(@RequestBody CrearPedidoRequest request) {
+        // Mapea el DTO HTTP al comando del puerto de entrada para aislar el núcleo de la web
         var comando = new CrearPedidoCommand(
                 request.cliente(), request.calle(), request.ciudad(), request.pesoKg());
         PedidoCreado creado = crearPedido.crear(comando);
+        // Convierte la respuesta del caso de uso al DTO JSON externo
         return PedidoCreadoResponse.desde(creado);
     }
 }
@@ -410,6 +424,7 @@ package co.reparto.pedidos.application.port.in;
 import co.reparto.pedidos.domain.Pedido;
 import co.reparto.pedidos.domain.PedidoId;
 
+/** Puerto de entrada: contrato para consultar un pedido sin acoplar la web al servicio. */
 public interface ConsultarPedidoUseCase {
 
     Pedido consultar(PedidoId id);
@@ -453,6 +468,7 @@ public class PedidoService implements CrearPedidoUseCase, ConsultarPedidoUseCase
 
     @Override
     public Pedido consultar(PedidoId id) {
+        // Traduce un Optional vacío en excepción de dominio para no devolver null ni códigos HTTP
         return repositorio.buscar(id).orElseThrow(() -> new PedidoNoEncontradoException(id));
     }
 }
@@ -518,14 +534,18 @@ public class PedidoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     PedidoCreadoResponse crear(@RequestBody CrearPedidoRequest request) {
+        // Mapea el DTO HTTP al comando del puerto de entrada para aislar el núcleo de la web
         var comando = new CrearPedidoCommand(
                 request.cliente(), request.calle(), request.ciudad(), request.pesoKg());
         PedidoCreado creado = crearPedido.crear(comando);
+        // Convierte la respuesta del caso de uso al DTO JSON externo
         return PedidoCreadoResponse.desde(creado);
     }
 
+    // @GetMapping expone GET /pedidos/{id}; @PathVariable extrae el id de la URL
     @GetMapping("/{id}")
     PedidoResponse consultar(@PathVariable String id) {
+        // Convierte el texto de la URL al tipo de identidad PedidoId antes de entrar al núcleo
         return PedidoResponse.desde(consultarPedido.consultar(PedidoId.de(id)));
     }
 }
@@ -614,9 +634,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /** Traduce las excepciones del dominio a respuestas HTTP. */
+// @RestControllerAdvice intercepta excepciones de cualquier @RestController en un único lugar
 @RestControllerAdvice
 class ErroresWeb {
 
+    // Mapea una regla de negocio violada a 422 ProblemDetail sin acoplar el dominio a HTTP
     @ExceptionHandler(ReglaDeNegocioException.class)
     ProblemDetail reglaRota(ReglaDeNegocioException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
@@ -661,14 +683,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /** Traduce las excepciones del dominio a respuestas HTTP. */
+// @RestControllerAdvice centraliza el mapeo de errores del dominio a códigos HTTP
 @RestControllerAdvice
 class ErroresWeb {
 
+    // Convierte violaciones de invariantes en HTTP 422 Unprocessable Content
     @ExceptionHandler(ReglaDeNegocioException.class)
     ProblemDetail reglaRota(ReglaDeNegocioException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
     }
 
+    // Convierte la ausencia de un pedido en HTTP 404 Not Found con detalle legible
     @ExceptionHandler(PedidoNoEncontradoException.class)
     ProblemDetail noExiste(PedidoNoEncontradoException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());

@@ -55,6 +55,7 @@ Cada comentario está tapando un mal nombre (`calc`, `k`) o un número sin nombr
 `Reparto.java`
 
 ```java
+// Los nombres explícitos reemplazan los comentarios que antes repetían el código
 public class Reparto {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -112,6 +113,7 @@ Con 1150 pesos por kilo, 3 kilos dan 8450, y el programa cobra 8500.
 public class Reparto {
     static long calcularTarifa(long kilos) {
         long tarifa = 5000 + kilos * 1150;
+        // Sin explicar la regla de efectivo, alguien podría borrar el redondeo creyendo que sobra
         return Math.round(tarifa / 100.0) * 100;
     }
 
@@ -193,6 +195,7 @@ La tarifa nocturna redondea 8450 a 8500 y después suma el 10 %: 9350.
 public class Reparto {
     static long calcularTarifaNocturna(long kilos) {
         long tarifa = 5000 + kilos * 1150;
+        // El orden es crítico: redondear antes que el recargo evita perder 50 pesos por envío
         tarifa = Math.round(tarifa / 100.0) * 100;
         return tarifa + tarifa / 10;
     }
@@ -270,11 +273,11 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Tarifas {
-    private Tarifas() {
+    private Tarifas() { // Evita instanciar esta clase utilitaria; solo expone métodos estáticos
     }
 
     public static long calcular(long kilos) {
-        return 5000 + kilos * 1200;
+        return 5000 + kilos * 1200; // Carece de Javadoc, así que otros equipos ignoran rango y moneda
     }
 }
 ```
@@ -301,6 +304,7 @@ Tarifas.java:5: warning: no comment
  * Tarifas de envío de Reparto.
  */
 public class Tarifas {
+    // Constructor privado para impedir instanciar una clase puramente utilitaria
     private Tarifas() {
     }
 
@@ -312,6 +316,7 @@ public class Tarifas {
      * @throws IllegalArgumentException si kilos es menor o igual a cero
      */
     public static long calcular(long kilos) {
+        // Rechaza pesos no positivos para cumplir el contrato documentado en @throws
         if (kilos <= 0) {
             throw new IllegalArgumentException("El peso debe ser mayor que cero");
         }
@@ -361,6 +366,7 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Reparto {
+    // El código comentado permanece como ruido muerto aunque el historial ya esté en git
     static long calcularTarifa(long kilos) {
         // long tarifa = 4500 + kilos * 1000;
         // if (kilos > 20) {
@@ -387,6 +393,7 @@ $ java Reparto.java
 
 ```java
 public class Reparto {
+    // Elimina el código muerto comentado; si hiciera falta, se recupera desde el historial de git
     static long calcularTarifa(long kilos) {
         return 5000 + kilos * 1200;
     }
@@ -464,6 +471,7 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Reparto {
+    // Desorden vertical: obliga a saltar hasta el fondo para ver constantes y métodos auxiliares
     static long calcularTarifa(long kilos) {
         long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
         return redondear(tarifa);
@@ -494,6 +502,7 @@ Las constantes suben, una línea en blanco separa cada método y `redondear` que
 
 ```java
 public class Reparto {
+    // Constantes al inicio para exponer las reglas de tarifa antes de leer la lógica
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1150;
 
@@ -502,6 +511,7 @@ public class Reparto {
         return redondear(tarifa);
     }
 
+    // Ubicado justo debajo de quien lo invoca para mantener lectura descendente sin saltos
     static long redondear(long pesos) {
         return Math.round(pesos / 100.0) * 100;
     }
@@ -551,6 +561,7 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Reparto{
+// Compactar todo en una línea oculta el alcance del condicional aunque compile sin errores
 static long calcularTarifa(long kilos,boolean esExpress){long tarifa=5000+kilos*1200;if(esExpress)tarifa+=4000;return tarifa;}
 public static void main(String[] args){System.out.println("Ana Torres, express: "+calcularTarifa(3,true)+" pesos");}
 }
@@ -571,6 +582,7 @@ Java lo acepta, pero hay que leer con lupa para ver dónde termina el `if`.
 public class Reparto {
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = 5000 + kilos * 1200;
+        // Llaves y sangría delimitan explícitamente el bloque condicional para evitar errores al editar
         if (esExpress) {
             tarifa += 4000;
         }
@@ -623,6 +635,7 @@ Un proyecto Gradle mínimo con tres archivos. `build.gradle` agrega el plugin Sp
 `settings.gradle`
 
 ```groovy
+// Configura repositorios de plugins para resolver Spotless desde Gradle Plugin Portal
 pluginManagement {
     repositories {
         mavenCentral()
@@ -638,6 +651,7 @@ rootProject.name = 'reparto-formato'
 ```groovy
 plugins {
     id 'java'
+    // Automatiza la verificación y corrección de estilo para evitar debates manuales en revisiones
     id 'com.diffplug.spotless' version '8.12.0'
 }
 
@@ -647,6 +661,7 @@ repositories {
 
 spotless {
     java {
+        // Variante AOSP mantiene sangría de 4 espacios acorde con las convenciones de Java
         googleJavaFormat().aosp()
     }
 }
@@ -657,6 +672,7 @@ spotless {
 ```java
 package co.reparto;
 
+// Formato comprimido intencionalmente para que spotlessJavaCheck detecte las violaciones
 public class Tarifas{
 static long calcular(long kilos,boolean esExpress){long tarifa=5000+kilos*1200;if(esExpress)tarifa+=4000;return tarifa;}
 }

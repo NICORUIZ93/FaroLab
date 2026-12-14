@@ -35,6 +35,7 @@ Las carpetas, los dos archivos de Gradle y el wrapper. Para este paso necesitas 
 `settings.gradle`
 
 ```groovy
+// Define el nombre único del proyecto raíz para que Gradle identifique el build
 rootProject.name = 'reparto-pruebas'
 ```
 
@@ -42,11 +43,13 @@ rootProject.name = 'reparto-pruebas'
 
 ```groovy
 plugins {
+    // Activa las tareas estándar de compilación y pruebas para Java
     id 'java'
 }
 
 java {
     toolchain {
+        // Fija Java 25 para que todo el equipo compile con la misma versión
         languageVersion = JavaLanguageVersion.of(25)
     }
 }
@@ -56,15 +59,21 @@ repositories {
 }
 
 dependencies {
+    // Alinea versiones compatibles de JUnit 5 mediante su BOM oficial
     testImplementation platform('org.junit:junit-bom:5.14.5')
+    // API de JUnit Jupiter para escribir y anotar pruebas (@Test)
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Motor de ejecución requerido por Gradle 9 para lanzar JUnit Platform
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Librería de aserciones fluidas (assertThat) exclusiva para pruebas
     testImplementation 'org.assertj:assertj-core:3.27.7'
 }
 
 test {
+    // Indica a Gradle que descubra y ejecute pruebas con el motor JUnit 5
     useJUnitPlatform()
     testLogging {
+        // Muestra el resultado de cada prueba sin saturar la consola con trazas largas
         events 'passed', 'failed'
         exceptionFormat = 'full'
         showStackTraces = false
@@ -101,6 +110,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Prueba de humo inicial: verifica que Gradle, JUnit 5 y AssertJ están conectados
 class PrimeraPruebaTest {
     @Test
     void sumaDePrueba() {
@@ -127,12 +137,14 @@ Ahora se prueba código de Reparto: la clase va en `src/main`, su prueba en `src
 ```java
 package co.reparto;
 
+// Regla de negocio de producción: vive en src/main separada de las pruebas
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
     static final long RECARGO_EXPRESS = 4000;
 
     public long calcular(long kilos, boolean esExpress) {
+        // Protege la invariante: no existen envíos con peso nulo o negativo
         if (kilos <= 0) {
             throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos);
         }
@@ -151,6 +163,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Prueba unitaria en src/test: comparte paquete con la clase probada para acceder a ella sin fricción
 class CalculadoraDeTarifaTest {
     @Test
     void envioNormalDe3KilosCuesta8600() {
@@ -158,6 +171,7 @@ class CalculadoraDeTarifaTest {
 
         long tarifa = calculadora.calcular(3, false);
 
+        // Verifica el cálculo estándar (5000 + 3 * 1200) sin recargo express
         assertThat(tarifa).isEqualTo(8600);
     }
 }
@@ -209,6 +223,7 @@ La tarifa de un envío normal de 3 kilos, con cada bloque marcado por un comenta
 ```java
 package co.reparto;
 
+// Clase bajo prueba (SUT) con las constantes y reglas de cobro de Reparto
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -268,6 +283,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Un método independiente por caso permite aislar qué regla falló al leer el reporte
 class CalculadoraDeTarifaTest {
     @Test
     void envioNormal() {
@@ -284,6 +300,7 @@ class CalculadoraDeTarifaTest {
 
         long tarifa = calculadora.calcular(3, true);
 
+        // Separa visualmente Dado, Cuando y Entonces con líneas en blanco
         assertThat(tarifa).isEqualTo(12600);
     }
 }
@@ -318,6 +335,7 @@ public class CalculadoraDeTarifa {
             throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos);
         }
         long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
+        // Regresión intencional: ignora esExpress para comprobar que la prueba lo detecta
         return tarifa;
     }
 }
@@ -379,6 +397,7 @@ Dos pruebas llamadas `test1` y `test2`.
 ```java
 package co.reparto;
 
+// Implementación intacta mientras mejoramos la legibilidad de sus pruebas
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -406,6 +425,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // Antipatrón: nombres genéricos que ocultan qué regla de negocio validan
     @Test
     void test1() {
         assertThat(calculadora.calcular(3, false)).isEqualTo(8600);
@@ -444,6 +464,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // El nombre describe escenario y resultado esperado para diagnosticar fallos sin abrir el archivo
     @Test
     void envioNormalDe3KilosCuesta8600() {
         assertThat(calculadora.calcular(3, false)).isEqualTo(8600);
@@ -483,6 +504,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // @DisplayName presenta la especificación en lenguaje natural dentro del reporte de Gradle
     @Test
     @DisplayName("Un envío normal de 3 kg cuesta 8600")
     void envioNormal() {
@@ -543,6 +565,7 @@ La tarifa express es positiva, está entre 10000 y 20000 y es exactamente 12600.
 ```java
 package co.reparto;
 
+// Lógica de cálculo usada para demostrar aserciones encadenadas y de excepción en AssertJ
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -572,6 +595,7 @@ class CalculadoraDeTarifaTest {
 
     @Test
     void envioExpressDe3Kilos() {
+        // Aserciones fluidas encadenadas: validan signo, rango (literales long) y valor exacto
         assertThat(calculadora.calcular(3, true))
                 .isPositive()
                 .isBetween(10000L, 20000L)
@@ -616,6 +640,7 @@ class CalculadoraDeTarifaTest {
 
     @Test
     void pesoCeroSeRechaza() {
+        // assertThatThrownBy captura la lambda y verifica tanto la clase como el mensaje exacto
         assertThatThrownBy(() -> calculadora.calcular(0, false))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("El peso debe ser mayor que cero: 0");
@@ -652,6 +677,7 @@ public class Bodega {
         pedidos.add(pedido);
     }
 
+    // Devuelve una copia inmutable para proteger el encapsulamiento de la lista interna
     public List<String> pedidos() {
         return List.copyOf(pedidos);
     }
@@ -675,6 +701,7 @@ class BodegaTest {
         bodega.recibir("P-104");
         bodega.recibir("P-105");
 
+        // Aserciones sobre colecciones: valida tamaño, pertenencia y orden exacto de llegada
         assertThat(bodega.pedidos())
                 .hasSize(2)
                 .contains("P-105")
@@ -730,6 +757,7 @@ Tres casos de tarifa en un solo método. Cada fila trae los kilos, si es express
 ```java
 package co.reparto;
 
+// Clase bajo prueba con múltiples combinaciones de peso y modalidad
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -758,6 +786,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // @ParameterizedTest evita duplicar métodos cuando solo cambian los datos de entrada y salida
     @ParameterizedTest
     @CsvSource({
             "1, false, 6200",
@@ -798,6 +827,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // name personaliza cada ejecución en el reporte usando los índices de columna {0}, {1}, {2}
     @ParameterizedTest(name = "{0} kg, express: {1} -> {2}")
     @CsvSource({
             "1, false, 6200",
@@ -840,6 +870,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class CalculadoraDeTarifaTest {
     CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
 
+    // @ValueSource inyecta un único parámetro por caso cuando no se necesita columna esperada
     @ParameterizedTest(name = "{0} kg se rechaza")
     @ValueSource(longs = {0, -1, -50})
     void rechazaPesosQueNoSonPositivos(long kilos) {
@@ -896,6 +927,7 @@ Se parte del final de la animación: `calcular` solo recibe los kilos. Se escrib
 ```java
 package co.reparto;
 
+// Estado inicial antes del cambio: calcular todavía no soporta envíos express
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -926,7 +958,7 @@ class CalculadoraDeTarifaTest {
         assertThat(new CalculadoraDeTarifa().calcular(3)).isEqualTo(8600);
     }
 
-    @Test
+    @Test // Paso Rojo (TDD): define la nueva firma deseada antes de implementarla; falla al compilar
     void expressSuma4000() {
         assertThat(new CalculadoraDeTarifa().calcular(3, true)).isEqualTo(12600);
     }
@@ -975,6 +1007,7 @@ public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
 
+    // Paso Verde (TDD): implementación mínima que hace pasar las pruebas; el literal 4000 se refactoriza después
     public long calcular(long kilos, boolean esExpress) {
         long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
         if (esExpress) {
@@ -994,6 +1027,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Todas las pruebas se adaptan al nuevo contrato con el parámetro booleano esExpress
 class CalculadoraDeTarifaTest {
     @Test
     void unKiloCuesta6200() {
@@ -1035,6 +1069,7 @@ package co.reparto;
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
+    // Paso Refactor (TDD): extrae el número mágico a una constante con respaldo de la suite en verde
     static final long RECARGO_EXPRESS = 4000;
 
     public long calcular(long kilos, boolean esExpress) {
@@ -1097,6 +1132,7 @@ package co.reparto;
 import java.util.ArrayList;
 import java.util.List;
 
+// Objeto con estado mutable que exige aislamiento entre pruebas
 public class Bodega {
     private final List<String> pedidos = new ArrayList<>();
 
@@ -1119,6 +1155,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Cada prueba instancia su propio estado para ser independiente del orden de ejecución
 class BodegaTest {
     @Test
     void recibeUnPedido() {
@@ -1160,6 +1197,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class BodegaTest {
+    // Antipatrón: un campo static comparte estado entre pruebas y provoca fallos dependientes del orden
     static Bodega bodega = new Bodega();
 
     @Test
@@ -1217,6 +1255,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class BodegaTest {
     private Bodega bodega;
 
+    // @BeforeEach reinicia el fixture antes de cada @Test para evitar estado compartido
     @BeforeEach
     void prepararBodegaVacia() {
         bodega = new Bodega();
@@ -1298,6 +1337,7 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Error intencional: falta testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.assertj:assertj-core:3.27.7'
 }
 
@@ -1316,6 +1356,7 @@ test {
 ```java
 package co.reparto;
 
+// El código de producción es correcto; el fallo ocurre en la configuración de Gradle
 public class CalculadoraDeTarifa {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
@@ -1340,6 +1381,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// La prueba también es válida, pero no llega a ejecutarse sin el launcher de JUnit Platform
 class CalculadoraDeTarifaTest {
     @Test
     void envioNormalDe3KilosCuesta8600() {
@@ -1396,6 +1438,7 @@ dependencies {
 }
 
 test {
+    // Error intencional: falta useJUnitPlatform() y Gradle 9 falla al no descubrir pruebas
     testLogging {
         events 'passed', 'failed'
         exceptionFormat = 'full'
@@ -1441,11 +1484,13 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Pieza 1: proveedor en tiempo de ejecución para arrancar JUnit Platform
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.assertj:assertj-core:3.27.7'
 }
 
 test {
+    // Pieza 2: habilita el descubrimiento de pruebas JUnit 5 en la tarea test
     useJUnitPlatform()
     testLogging {
         events 'passed', 'failed'

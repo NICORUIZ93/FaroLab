@@ -682,7 +682,7 @@ sequenceDiagram
 **Archivos completos — Seguridad Spring en ambos servicios**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/seguridad/P (60 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — pedidos-service/src/main/java/co/reparto/pedidos/seguridad/P (65 líneas)</summary>
 
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/seguridad/PedidosSecurityConfig.java
@@ -696,6 +696,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorityAuthorizationManager;
+import org.springframework.security.authorization.AuthorizationManagers;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -721,8 +723,11 @@ public class PedidosSecurityConfig {
                         .hasAuthority("SCOPE_pedidos:write")
                         .requestMatchers(HttpMethod.GET, "/pedidos", "/pedidos/*")
                         .hasAuthority("SCOPE_pedidos:read")
+                        // Asignar reenvía el JWT a conductores-service (exige pedidos:read): se piden ambos scopes
                         .requestMatchers(HttpMethod.PUT, "/pedidos/*/conductor/*")
-                        .hasAuthority("SCOPE_pedidos:write")
+                        .access(AuthorizationManagers.allOf(
+                                AuthorityAuthorizationManager.hasAuthority("SCOPE_pedidos:write"),
+                                AuthorityAuthorizationManager.hasAuthority("SCOPE_pedidos:read")))
                         .requestMatchers(HttpMethod.PATCH, "/pedidos/*/estado")
                         .hasAuthority("SCOPE_pedidos:write")
                         .requestMatchers(HttpMethod.GET, "/pedidos/*/eventos")

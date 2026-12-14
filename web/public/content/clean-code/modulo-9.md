@@ -37,6 +37,7 @@ Crea una carpeta `hexagonal` y, dentro, el archivo `Reparto.java`. Todo el capí
 `Reparto.java`
 
 ```java
+// Punto de entrada único para verificar que Java 25 ejecuta la clase sin configuración extra
 public class Reparto {
 
     public static void main(String[] args) {

@@ -115,6 +115,7 @@ Sin cambiar nada de lo que se descargó, ejecuta el proyecto. Estos son los arch
 ```groovy
 plugins {
 	id 'java'
+	// Agrega empaquetado, gestión de dependencias y la tarea bootRun de Spring Boot
 	id 'org.springframework.boot' version '4.2.0'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -133,6 +134,7 @@ repositories {
 }
 
 dependencies {
+	// Starter base sin servidor web: solo crea el contenedor de beans de Spring
 	implementation 'org.springframework.boot:spring-boot-starter'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -151,10 +153,12 @@ package co.reparto.pedidos;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+// Punto de entrada de Spring Boot: escanea beans dentro de co.reparto.pedidos
 @SpringBootApplication
 public class RepartoApplication {
 
 	public static void main(String[] args) {
+		// Arranca el contexto de Spring y lo cierra al terminar porque aún no hay servidor web
 		SpringApplication.run(RepartoApplication.class, args);
 	}
 
@@ -206,6 +210,7 @@ Copia de `reparto-nucleo/src/main/java/co/reparto/pedidos/` a la misma ruta de `
 ```groovy
 plugins {
     id 'java'
+    // Gestiona el ciclo de ejecución y pruebas dentro de Spring Boot
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -224,6 +229,7 @@ repositories {
 }
 
 dependencies {
+    // Mantiene el proyecto liviano hasta agregar Spring Web en el siguiente capítulo
     implementation 'org.springframework.boot:spring-boot-starter'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -232,6 +238,7 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Imprime el resultado de cada prueba para confirmar que el contexto arranca bien
     testLogging {
         events 'passed', 'failed'
         exceptionFormat = 'full'
@@ -247,10 +254,12 @@ package co.reparto.pedidos;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+// Vive en la raíz del paquete para mantener a Spring fuera de domain y application
 @SpringBootApplication
 public class RepartoApplication {
 
     public static void main(String[] args) {
+        // Reemplaza al main manual de consola para iniciar el contexto de Spring
         SpringApplication.run(RepartoApplication.class, args);
     }
 }
@@ -362,19 +371,23 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /** Aquí se conectan los puertos con sus adaptadores. El dominio no sabe que Spring existe. */
+// @Configuration marca la fábrica de beans fuera del núcleo hexagonal
 @Configuration
 class PedidoConfig {
 
+    // @Bean registra el servicio y permite que Spring inyecte los puertos por parámetro
     @Bean
     PedidoService pedidoService(PedidoRepository repositorio, Notificador notificador) {
         return new PedidoService(repositorio, notificador);
     }
 
+    // Expone el adaptador en memoria bajo el tipo del puerto PedidoRepository
     @Bean
     PedidoRepository pedidoRepository() {
         return new PedidoRepositoryEnMemoria();
     }
 
+    // Expone el adaptador de log bajo el tipo del puerto Notificador
     @Bean
     Notificador notificador() {
         return new NotificadorEnConsola();
@@ -390,11 +403,13 @@ package co.reparto.pedidos;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+// @SpringBootTest levanta el contexto real para comprobar que todos los beans conectan
 @SpringBootTest
 class RepartoApplicationTests {
 
     @Test
     void laAplicacionArranca() {
+        // Si falta algún bean o hay conflicto de dependencias, esta prueba falla al iniciar
     }
 }
 ```
@@ -466,11 +481,13 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 /** Adaptador de entrada de prueba: al arrancar, crea dos pedidos por el puerto de entrada. */
+// @Component es válido aquí porque los adaptadores ya viven fuera del hexágono
 @Component
 class PedidosDeEjemplo implements CommandLineRunner {
 
     private final CrearPedidoUseCase crearPedido;
 
+    // Recibe el puerto de entrada inyectado automáticamente por Spring
     PedidosDeEjemplo(CrearPedidoUseCase crearPedido) {
         this.crearPedido = crearPedido;
     }
@@ -564,9 +581,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /** Aquí se conectan los puertos con sus adaptadores. El dominio no sabe que Spring existe. */
+// @Configuration mantiene el cableado explícito; omitir un @Bean rompe el arranque de Spring
 @Configuration
 class PedidoConfig {
 
+    // Exige PedidoRepository y Notificador: si falta cualquiera, Spring falla al iniciar
     @Bean
     PedidoService pedidoService(PedidoRepository repositorio, Notificador notificador) {
         return new PedidoService(repositorio, notificador);

@@ -238,6 +238,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../app_config.dart';
 
 abstract interface class AuthRepository {
+  // Contrato OIDC/PKCE desacoplado de Keychain/Keystore para permitir dobles en pruebas
   Future<bool> restoreSession();
   Future<void> signIn();
   Future<void> signOut();
@@ -798,6 +799,7 @@ import 'package:uuid/uuid.dart';
 import '../models/pedido.dart';
 
 abstract interface class SecureKeyValueStore {
+  // Abstrae la bóveda cifrada para guardar la clave AES-GCM sin tocar hardware en tests
   Future<String?> read(String key);
   Future<void> write(String key, String value);
   Future<void> delete(String key);
@@ -1286,6 +1288,7 @@ import '../services/offline_store.dart';
 import '../services/pedidos_api_service.dart';
 
 class OperationsScreen extends StatefulWidget {
+  // Pantalla del conductor con inyección de Auth, API HTTP y cola offline AES-GCM
   const OperationsScreen({
     required this.auth,
     required this.api,

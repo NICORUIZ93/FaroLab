@@ -32,6 +32,7 @@ Más ejemplos, de a un escalón:
 
 ```java
 public class Reparto {
+    // Devolver -1 delega la validación al llamador y permite que el fallo pase inadvertido
     static int registrarEnvio(long kilos) {
         if (kilos <= 0) {
             return -1;
@@ -41,6 +42,7 @@ public class Reparto {
     }
 
     public static void main(String[] args) {
+        // Ignora el código de retorno y emite factura aunque el registro haya fallado
         registrarEnvio(-3);
         System.out.println("Factura enviada al cliente");
     }
@@ -64,13 +66,13 @@ Ahora el método lanza `IllegalArgumentException` (la excepción de Java para «
 public class Reparto {
     static void registrarEnvio(long kilos) {
         if (kilos <= 0) {
-            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos + " kg");
+            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos + " kg"); // Interrumpe el flujo ante pesos inválidos para impedir facturar sin registro
         }
         System.out.println("Envío registrado: " + kilos + " kg");
     }
 
     public static void main(String[] args) {
-        registrarEnvio(-3);
+        registrarEnvio(-3); // Lanza excepción sin atrapar; detiene el programa antes de facturar
         System.out.println("Factura enviada al cliente");
     }
 }
@@ -95,16 +97,16 @@ El programa se detuvo y la factura no salió. La traza dice dónde: `registrarEn
 public class Reparto {
     static void registrarEnvio(long kilos) {
         if (kilos <= 0) {
-            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos + " kg");
+            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos + " kg"); // Protege la invariante de peso positivo antes de registrar
         }
         System.out.println("Envío registrado: " + kilos + " kg");
     }
 
     public static void main(String[] args) {
         try {
-            registrarEnvio(-3);
+            registrarEnvio(-3); // Si falla aquí, salta al catch y omite la facturación
             System.out.println("Factura enviada al cliente");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) { // Recupera el error en la capa que sabe informar al usuario
             System.out.println("No se registró: " + e.getMessage());
         }
     }
@@ -152,7 +154,7 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
-class PesoExcedidoException extends RuntimeException {
+class PesoExcedidoException extends RuntimeException { // Extiende RuntimeException para no ensuciar firmas con throws y modelar el fallo del dominio
     PesoExcedidoException(String pedido, long kilos, long maximo) {
         super("El pedido " + pedido + " pesa " + kilos + " kg y el máximo es " + maximo + " kg");
     }
@@ -163,14 +165,14 @@ public class Reparto {
 
     static void despacharEnMoto(String pedido, long kilos) {
         if (kilos > PESO_MAXIMO_EN_MOTO) {
-            throw new PesoExcedidoException(pedido, kilos, PESO_MAXIMO_EN_MOTO);
+            throw new PesoExcedidoException(pedido, kilos, PESO_MAXIMO_EN_MOTO); // Expone pedido, peso y límite para facilitar diagnóstico y manejo selectivo
         }
         System.out.println(pedido + " despachado en moto");
     }
 
     public static void main(String[] args) {
         despacharEnMoto("P-104", 3);
-        despacharEnMoto("P-105", 80);
+        despacharEnMoto("P-105", 80); // Supera el límite de moto y aborta con la excepción propia
     }
 }
 ```
@@ -192,6 +194,7 @@ La primera línea de la traza ya dice todo: qué excepción, qué pedido, cuánt
 `Reparto.java`
 
 ```java
+// Excepción de dominio que permite distinguir sobrepeso en moto de otros fallos técnicos
 class PesoExcedidoException extends RuntimeException {
     PesoExcedidoException(String pedido, long kilos, long maximo) {
         super("El pedido " + pedido + " pesa " + kilos + " kg y el máximo es " + maximo + " kg");
@@ -214,6 +217,7 @@ public class Reparto {
             try {
                 despacharEnMoto(pedido, kilos);
             } catch (PesoExcedidoException e) {
+                // Captura únicamente sobrepeso para redirigir a camión sin ocultar otros errores
                 System.out.println(e.getMessage() + ". Va en camión.");
             }
         }
@@ -269,13 +273,13 @@ record Conductor(String codigo, String nombre) {}
 public class Reparto {
     static Map<String, Conductor> conductores = Map.of("C-7", new Conductor("C-7", "Carlos Rojas"));
 
-    static Conductor buscarConductor(String codigo) {
+    static Conductor buscarConductor(String codigo) { // Devuelve null si no existe, sin advertirlo en la firma
         return conductores.get(codigo);
     }
 
     public static void main(String[] args) {
         System.out.println(buscarConductor("C-7").nombre());
-        System.out.println(buscarConductor("C-9").nombre());
+        System.out.println(buscarConductor("C-9").nombre()); // Estalla con NullPointerException porque C-9 no está en el mapa
     }
 }
 ```
@@ -304,12 +308,14 @@ record Conductor(String codigo, String nombre) {}
 public class Reparto {
     static Map<String, Conductor> conductores = Map.of("C-7", new Conductor("C-7", "Carlos Rojas"));
 
+    // Obliga en el tipo de retorno a contemplar la ausencia de conductor
     static Optional<Conductor> buscarConductor(String codigo) {
         return Optional.ofNullable(conductores.get(codigo));
     }
 
     public static void main(String[] args) {
         System.out.println(buscarConductor("C-7").map(Conductor::nombre).orElse("Sin conductor"));
+        // Provee un valor seguro cuando el código consultado no existe
         System.out.println(buscarConductor("C-9").map(Conductor::nombre).orElse("Sin conductor"));
     }
 }
@@ -338,13 +344,13 @@ record Conductor(String codigo, String nombre) {}
 public class Reparto {
     static Map<String, Conductor> conductores = Map.of("C-7", new Conductor("C-7", "Carlos Rojas"));
 
-    static Optional<Conductor> buscarConductor(String codigo) {
+    static Optional<Conductor> buscarConductor(String codigo) { // Hace explícita en la firma la posible ausencia del conductor
         return Optional.ofNullable(conductores.get(codigo));
     }
 
     public static void main(String[] args) {
         Conductor conductor = buscarConductor("C-9")
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor C-9"));
+                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor C-9")); // Convierte la ausencia en error de negocio claro porque asignar requiere conductor
         System.out.println("P-104 asignado a " + conductor.nombre());
     }
 }
@@ -398,9 +404,9 @@ record Entrega(String pedido, String direccion) {}
 
 public class Reparto {
     public static void main(String[] args) {
-        Entrega entrega = new Entrega("P-104", null);
+        Entrega entrega = new Entrega("P-104", null); // Permite construir un objeto inválido sin fallar al instante
         System.out.println("Creada: " + entrega);
-        System.out.println(entrega.direccion().toUpperCase());
+        System.out.println(entrega.direccion().toUpperCase()); // El fallo explota lejos del punto donde nació el null
     }
 }
 ```
@@ -426,13 +432,13 @@ import java.util.Objects;
 record Entrega(String pedido, String direccion) {
     Entrega {
         Objects.requireNonNull(pedido, "El pedido es obligatorio");
-        Objects.requireNonNull(direccion, "La dirección es obligatoria");
+        Objects.requireNonNull(direccion, "La dirección es obligatoria"); // Garantiza la invariante en construcción (fail-fast) antes de guardar null
     }
 }
 
 public class Reparto {
     public static void main(String[] args) {
-        Entrega entrega = new Entrega("P-104", null);
+        Entrega entrega = new Entrega("P-104", null); // Falla de inmediato en el origen del dato inválido
         System.out.println("Creada: " + entrega);
         System.out.println(entrega.direccion().toUpperCase());
     }
@@ -459,6 +465,7 @@ El mismo record; en `main` la entrega lleva dirección.
 import java.util.Objects;
 
 record Entrega(String pedido, String direccion) {
+    // Constructor compacto: asegura que toda Entrega válida tenga campos obligatorios no nulos
     Entrega {
         Objects.requireNonNull(pedido, "El pedido es obligatorio");
         Objects.requireNonNull(direccion, "La dirección es obligatoria");
@@ -523,7 +530,7 @@ class RegistroDeRuta implements AutoCloseable {
 
     void anotar(String texto) {
         if (texto.isBlank()) {
-            throw new IllegalArgumentException("Anotación vacía");
+            throw new IllegalArgumentException("Anotación vacía"); // Rechaza entradas vacías y aborta la ejecución antes de cerrar manualmente
         }
         System.out.println("Anotado: " + texto);
     }
@@ -538,8 +545,8 @@ public class Reparto {
     public static void main(String[] args) {
         RegistroDeRuta registro = new RegistroDeRuta();
         registro.anotar("Salida de bodega");
-        registro.anotar("");
-        registro.close();
+        registro.anotar(""); // Lanza excepción y salta el cierre manual de la línea siguiente
+        registro.close(); // Nunca se alcanza cuando anotar falla; fuga de recurso
     }
 }
 ```
@@ -562,6 +569,7 @@ La clase `RegistroDeRuta` queda igual. En `main`, el registro se abre dentro de 
 `Reparto.java`
 
 ```java
+// Implementa AutoCloseable para que try-with-resources garantice el cierre automático
 class RegistroDeRuta implements AutoCloseable {
     RegistroDeRuta() {
         System.out.println("Registro abierto");
@@ -582,6 +590,7 @@ class RegistroDeRuta implements AutoCloseable {
 
 public class Reparto {
     public static void main(String[] args) {
+        // Abre el recurso en try-with-resources para asegurar close() incluso si ocurre excepción
         try (RegistroDeRuta registro = new RegistroDeRuta()) {
             registro.anotar("Salida de bodega");
             registro.anotar("");
@@ -638,7 +647,7 @@ public class Reparto {
 
     static void asignar(String pedido, String conductor, int entregasDelConductor) {
         if (entregasDelConductor >= MAXIMO_DE_ENTREGAS) {
-            throw new IllegalStateException("Error");
+            throw new IllegalStateException("Error"); // Mensaje genérico sin datos impide saber qué pedido o límite falló
         }
         System.out.println(pedido + " asignado a " + conductor);
     }
@@ -671,7 +680,7 @@ public class Reparto {
     static void asignar(String pedido, String conductor, int entregasDelConductor) {
         if (entregasDelConductor >= MAXIMO_DE_ENTREGAS) {
             throw new IllegalStateException("No se puede asignar %s a %s: ya tiene %d entregas (máximo %d)"
-                    .formatted(pedido, conductor, entregasDelConductor, MAXIMO_DE_ENTREGAS));
+                    .formatted(pedido, conductor, entregasDelConductor, MAXIMO_DE_ENTREGAS)); // Incluye acción, entidades afectadas y regla violada para diagnosticar sin leer código
         }
         System.out.println(pedido + " asignado a " + conductor);
     }
@@ -701,7 +710,7 @@ public class Reparto {
         try {
             return Long.parseLong(texto);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El peso del pedido " + pedido + " no es un número: " + texto, e);
+            throw new IllegalArgumentException("El peso del pedido " + pedido + " no es un número: " + texto, e); // Añade el contexto del pedido preservando la causa técnica original
         }
     }
 
@@ -765,6 +774,7 @@ public class Reparto {
         try {
             return Long.parseLong(texto);
         } catch (NumberFormatException e) {
+            // Antipatrón: silenciar la excepción oculta el formato inválido y continúa con 0 kg
         }
         return 0;
     }
@@ -795,7 +805,7 @@ public class Reparto {
         try {
             return Long.parseLong(texto);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El peso «" + texto + "» no es un número entero de kilos", e);
+            throw new IllegalArgumentException("El peso «" + texto + "» no es un número entero de kilos", e); // Detiene el flujo con causa explícita para evitar cobrar con peso cero
         }
     }
 

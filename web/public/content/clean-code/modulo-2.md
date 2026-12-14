@@ -33,6 +33,7 @@ Un programa que calcula la tarifa de un envío y la imprime en un recibo. Todo e
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // Mezcla cálculo de tarifa e impresión de salida en un mismo bloque monolítico
         String cliente = "Ana Torres";
         long kilos = 3;
         boolean esExpress = true;
@@ -62,11 +63,13 @@ El cálculo va a `calcularTarifa` y la impresión a `imprimirRecibo`. `main` sol
 
 ```java
 public class Reparto {
+    // Orquesta el flujo principal en alto nivel sin mezclar fórmulas ni detalles de formato
     public static void main(String[] args) {
         long tarifa = calcularTarifa(3, true);
         imprimirRecibo("Ana Torres", tarifa);
     }
 
+    // Aísla la regla de cobro para que pueda reutilizarse o cambiar sin afectar la salida
     static long calcularTarifa(long kilos, boolean esExpress) {
         long tarifa = 5000 + kilos * 1200;
         if (esExpress) {
@@ -129,6 +132,7 @@ import java.util.List;
 public class Reparto {
     static List<String> despachados = new ArrayList<>();
 
+    // Acopla el registro de estado con la notificación SMS e impide reutilizarlos por separado
     static void despachar(String codigoDelPedido, String celular) {
         despachados.add(codigoDelPedido);
         System.out.println("SMS a " + celular + ": tu pedido " + codigoDelPedido + " va en camino");
@@ -160,6 +164,7 @@ import java.util.List;
 public class Reparto {
     static List<String> despachados = new ArrayList<>();
 
+    // Coordina el despacho completo delegando cada responsabilidad a un método independiente
     static void despachar(String codigoDelPedido, String celular) {
         marcarComoDespachado(codigoDelPedido);
         avisarAlCliente(codigoDelPedido, celular);
@@ -216,6 +221,7 @@ public class Reparto {
 
     public static void main(String[] args) {
         despachar("P-104", "3001234567");
+        // Traslado interno entre bodegas: reutiliza el registro sin enviar notificación SMS
         marcarComoDespachado("INT-7");
         System.out.println("Despachados: " + despachados);
     }
@@ -266,6 +272,7 @@ Más ejemplos, de a un escalón:
 ```java
 public class Reparto {
     static void imprimirGuia(String codigo, String direccion) {
+        // Mezcla validación de regla de negocio con transformación de cadenas de bajo nivel
         if (direccion.isBlank()) {
             throw new IllegalArgumentException("Falta la dirección");
         }
@@ -292,11 +299,13 @@ Guía: P-104 | Calle 26 No. 68-35
 
 ```java
 public class Reparto {
+    // Mantiene un único nivel de abstracción delegando validación y formato en métodos inferiores
     static void imprimirGuia(String codigo, String direccion) {
         validarDireccion(direccion);
         System.out.println(armarGuia(codigo, direccion));
     }
 
+    // Garantiza que nunca se emita una guía sin dirección de entrega válida
     static void validarDireccion(String direccion) {
         if (direccion.isBlank()) {
             throw new IllegalArgumentException("Falta la dirección");
@@ -354,6 +363,7 @@ Un método que arma la etiqueta de un paquete con cinco datos.
 
 ```java
 public class Reparto {
+    // Recibe demasiados parámetros posicionales del mismo tipo, propenso a intercambios silenciosos
     static String crearEtiqueta(String cliente, String direccion, String ciudad, long kilos, boolean esExpress) {
         return cliente + " | " + direccion + ", " + ciudad + " | " + kilos + " kg" + (esExpress ? " | EXPRESS" : "");
     }
@@ -382,6 +392,7 @@ public class Reparto {
     }
 
     public static void main(String[] args) {
+        // Error silencioso: ciudad y dirección comparten tipo String y el compilador no detecta el cruce
         System.out.println(crearEtiqueta("Ana Torres", "Bogotá", "Calle 26 # 68-35", 3, true));
     }
 }
@@ -401,11 +412,14 @@ Los datos que andan juntos se agrupan en dos records: `Destino` (dirección y ci
 `Reparto.java`
 
 ```java
+// Agrupa los datos geográficos cohesivos en un tipo inmutable para evitar cruces por posición
 record Destino(String direccion, String ciudad) {}
 
+// Agrupa atributos físicos y de prioridad propios del envío
 record Paquete(long kilos, boolean esExpress) {}
 
 public class Reparto {
+    // Reduce la aridad usando tipos distintos que impiden confundir argumentos al compilar
     static String crearEtiqueta(String cliente, Destino destino, Paquete paquete) {
         return cliente + " | " + destino.direccion() + ", " + destino.ciudad() + " | " + paquete.kilos() + " kg"
                 + (paquete.esExpress() ? " | EXPRESS" : "");
@@ -463,6 +477,7 @@ Más ejemplos, de a un escalón:
 public class Reparto {
     static int cobrosRegistrados = 0;
 
+    // Efecto secundario oculto: muta el contador global cada vez que alguien solo cotiza
     static long calcularTarifa(long kilos) {
         cobrosRegistrados++;
         return 5000 + kilos * 1200;
@@ -495,10 +510,12 @@ Hubo un solo cobro, pero el programa cuenta 2: la cotización también contó.
 public class Reparto {
     static int cobrosRegistrados = 0;
 
+    // Función pura: cotizar no altera ningún estado externo y puede repetirse sin riesgo
     static long calcularTarifa(long kilos) {
         return 5000 + kilos * 1200;
     }
 
+    // Expone explícitamente en el nombre la mutación del contador de cobros
     static long registrarCobro(long kilos) {
         cobrosRegistrados++;
         return calcularTarifa(kilos);
@@ -561,7 +578,7 @@ public class Reparto {
     static final int MAXIMO_DE_ENTREGAS = 12;
     static List<String> entregasDeCarlos = new ArrayList<>();
 
-    static boolean asignar(String codigoDelPedido) {
+    static boolean asignar(String codigoDelPedido) { // Viola CQS: modifica la lista y responde a la vez
         entregasDeCarlos.add(codigoDelPedido);
         return entregasDeCarlos.size() < MAXIMO_DE_ENTREGAS;
     }
@@ -569,7 +586,7 @@ public class Reparto {
     public static void main(String[] args) {
         asignar("P-104");
         System.out.println("Asignados: " + entregasDeCarlos);
-        System.out.println("¿Cabe otro? " + asignar("P-105"));
+        System.out.println("¿Cabe otro? " + asignar("P-105")); // Termina asignando P-105 al consultar capacidad
         System.out.println("Asignados: " + entregasDeCarlos);
     }
 }
@@ -598,10 +615,12 @@ public class Reparto {
     static final int MAXIMO_DE_ENTREGAS = 12;
     static List<String> entregasDeCarlos = new ArrayList<>();
 
+    // Consulta pura (CQS): verifica el límite de entregas sin alterar la lista
     static boolean puedeRecibirOtraEntrega() {
         return entregasDeCarlos.size() < MAXIMO_DE_ENTREGAS;
     }
 
+    // Comando puro (CQS): cambia el estado de asignaciones sin devolver valores
     static void asignar(String codigoDelPedido) {
         entregasDeCarlos.add(codigoDelPedido);
     }
@@ -657,6 +676,7 @@ Más ejemplos, de a un escalón:
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // El cálculo de la tarifa y el borde visual están incrustados directamente en la impresión
         System.out.println("========================");
         System.out.println("Cliente: Ana Torres");
         System.out.println("Tarifa: " + (5000 + 3 * 1200));
@@ -688,6 +708,7 @@ public class Reparto {
         System.out.println("========================");
     }
 
+    // Extrae la expresión aritmética para nombrar la intención sin alterar la salida
     static int calcularTarifa() {
         return 5000 + 3 * 1200;
     }
@@ -719,6 +740,7 @@ public class Reparto {
         imprimirSeparador();
     }
 
+    // Centraliza el formato del borde repetido para ajustarlo en un único sitio
     static void imprimirSeparador() {
         System.out.println("========================");
     }
@@ -774,6 +796,7 @@ Se extrajo el descuento de 1000 pesos a un método que cambia su parámetro `tar
 
 ```java
 public class Reparto {
+    // Error común: Java pasa primitivos por valor, así que modificar el parámetro no afecta a quien llama
     static void aplicarDescuento(long tarifa) {
         tarifa = tarifa - 1000;
     }
@@ -801,6 +824,7 @@ El método devuelve el resultado y `main` lo guarda.
 
 ```java
 public class Reparto {
+    // Devuelve el nuevo monto en lugar de mutar el parámetro local para propagar el descuento
     static long aplicarDescuento(long tarifa) {
         return tarifa - 1000;
     }

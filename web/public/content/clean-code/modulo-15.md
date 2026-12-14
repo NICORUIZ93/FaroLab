@@ -42,6 +42,7 @@ package co.reparto.pedidos.application.port.out;
 import co.reparto.pedidos.domain.Pedido;
 
 /** Puerto de salida: avisarle al cliente, sin decir cómo. */
+// Desacopla la intención de notificar del canal concreto (log, HTTP, correo)
 public interface Notificador {
 
     void avisar(Pedido pedido, String mensaje);
@@ -59,6 +60,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /** Adaptador de salida para trabajar en tu computador: escribe el aviso en el log. */
+// Implementación local para desarrollo sin depender de servicios externos de mensajería
 public class NotificadorEnConsola implements Notificador {
 
     private static final Logger log = LoggerFactory.getLogger(NotificadorEnConsola.class);
@@ -115,6 +117,7 @@ package co.reparto.pedidos.application.port.in;
 
 import co.reparto.pedidos.domain.PedidoId;
 
+// Agrupa los datos necesarios para ejecutar el caso de uso sin exponer detalles HTTP
 public record AsignarConductorCommand(PedidoId pedidoId, String conductor) {
 }
 ```
@@ -124,6 +127,7 @@ public record AsignarConductorCommand(PedidoId pedidoId, String conductor) {
 ```java
 package co.reparto.pedidos.application.port.in;
 
+// Puerto de entrada único: el controlador depende de esta interfaz y no del servicio concreto
 public interface AsignarConductorUseCase {
 
     void asignar(AsignarConductorCommand comando);
@@ -171,6 +175,7 @@ public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCas
     @Override
     public void asignar(AsignarConductorCommand comando) {
         Pedido pedido = buscarOFallar(comando.pedidoId());
+        // La regla de estado y validación del conductor vive dentro del dominio, no en el servicio
         pedido.asignarConductor(comando.conductor());
         repositorio.guardar(pedido);
     }
@@ -191,6 +196,7 @@ public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCas
 ```java
 package co.reparto.pedidos.adapter.in.web;
 
+// DTO web que desacopla el formato JSON entrante del comando de aplicación
 public record AsignarConductorRequest(String conductor) {
 }
 ```
@@ -226,6 +232,7 @@ public class PedidoController {
     private final AsignarConductorUseCase asignarConductor;
     private final ConsultarPedidoUseCase consultarPedido;
 
+    // Inyecta puertos de entrada por interfaz para no acoplar la capa web a PedidoService
     public PedidoController(CrearPedidoUseCase crearPedido,
                             AsignarConductorUseCase asignarConductor,
                             ConsultarPedidoUseCase consultarPedido) {
@@ -277,6 +284,7 @@ package co.reparto.pedidos.application.port.in;
 
 import co.reparto.pedidos.domain.PedidoId;
 
+// Puerto de entrada dedicado para marcar la entrega sin acoplar al controlador con el servicio
 public interface MarcarEntregadoUseCase {
 
     void marcarEntregado(PedidoId id);
@@ -325,6 +333,7 @@ public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCas
     @Override
     public void asignar(AsignarConductorCommand comando) {
         Pedido pedido = buscarOFallar(comando.pedidoId());
+        // La regla de estado y validación del conductor vive dentro del dominio, no en el servicio
         pedido.asignarConductor(comando.conductor());
         repositorio.guardar(pedido);
     }
@@ -333,6 +342,7 @@ public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCas
     public void marcarEntregado(PedidoId id) {
         Pedido pedido = buscarOFallar(id);
         pedido.marcarEntregado();
+        // Se persiste primero el nuevo estado para no perder la entrega si el envío externo falla
         repositorio.guardar(pedido);
         notificador.avisar(pedido, "Tu pedido fue entregado en " + pedido.destino());
     }
@@ -412,6 +422,7 @@ public class PedidoController {
         return PedidoResponse.desde(consultarPedido.consultar(pedidoId));
     }
 
+    // Expone el caso de uso de entrega como endpoint HTTP sin contener reglas de negocio
     @PostMapping("/{id}/entrega")
     PedidoResponse entregar(@PathVariable String id) {
         PedidoId pedidoId = PedidoId.de(id);
@@ -515,12 +526,14 @@ public class NotificadorRestClient implements Notificador {
 
     private final RestClient http;
 
+    // Recibe RestClient ya configurado para poder sustituirlo en pruebas con MockRestServiceServer
     public NotificadorRestClient(RestClient http) {
         this.http = http;
     }
 
     @Override
     public void avisar(Pedido pedido, String mensaje) {
+        // Traduce el objeto de dominio al contrato JSON que espera el servicio externo
         http.post()
                 .uri("/mensajes")
                 .body(new MensajeSaliente(pedido.cliente(), mensaje))
@@ -528,6 +541,7 @@ public class NotificadorRestClient implements Notificador {
                 .toBodilessEntity();
     }
 
+    // Record privado del adaptador para no filtrar la estructura de Pedido hacia la API externa
     record MensajeSaliente(String destinatario, String texto) {
     }
 }
@@ -555,6 +569,7 @@ class PedidoConfig {
         return new PedidoService(repositorio, notificador);
     }
 
+    // Conecta el adaptador HTTP en lugar del de consola sin tocar PedidoService
     @Bean
     Notificador notificador() {
         return new NotificadorRestClient(RestClient.create("http://localhost:9090"));
@@ -634,6 +649,7 @@ class PedidoConfig {
         return new PedidoService(repositorio, notificador);
     }
 
+    // El sufijo ":" define texto vacío por defecto para elegir consola o HTTP sin recompilar
     @Bean
     Notificador notificador(@Value("${reparto.notificaciones.url:}") String url) {
         if (url.isBlank()) {

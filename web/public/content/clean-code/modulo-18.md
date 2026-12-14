@@ -330,7 +330,7 @@ Más ejemplos, de a un escalón:
 `Mentira.java`
 
 ```java
-public class Mentira {
+public class Mentira { // Ejemplo negativo: cuatro capas de paso sin ninguna regla de negocio en el centro
     public static void main(String[] args) {
         var salida = new PedidoOutputAdapter();
         var controlador = new PedidoController(new PedidoInputPortImpl(salida));
@@ -341,7 +341,7 @@ public class Mentira {
 class PedidoController {
     private final PedidoInputPort entrada;
     PedidoController(PedidoInputPort entrada) { this.entrada = entrada; }
-    void crear(String cliente, int pesoKg) { entrada.crear(cliente, pesoKg); }
+    void crear(String cliente, int pesoKg) { entrada.crear(cliente, pesoKg); } // Delega directo al puerto de entrada sin transformar ni proteger invariantes
 }
 
 interface PedidoInputPort {
@@ -351,7 +351,7 @@ interface PedidoInputPort {
 class PedidoInputPortImpl implements PedidoInputPort {
     private final PedidoOutputPort salida;
     PedidoInputPortImpl(PedidoOutputPort salida) { this.salida = salida; }
-    public void crear(String cliente, int pesoKg) { salida.crear(cliente, pesoKg); }
+    public void crear(String cliente, int pesoKg) { salida.crear(cliente, pesoKg); } // Reenvía los mismos datos al puerto de salida: ceremonia sin dominio
 }
 
 interface PedidoOutputPort {
@@ -421,7 +421,7 @@ Más ejemplos, de a un escalón:
 `Mapeos.java`
 
 ```java
-public class Mapeos {
+public class Mapeos { // Antipatron de capas pasamanos: cuatro records idénticos multiplican el costo de cada campo nuevo
     public static void main(String[] args) {
         var request = new PedidoRequest("Ana Gómez", 2);
         var entidad = aEntidad(aModelo(aComando(request)));
@@ -433,7 +433,7 @@ public class Mapeos {
     record PedidoModelo(String cliente, int pesoKg) {}
     record PedidoEntidad(String cliente, int pesoKg) {}
 
-    static PedidoComando aComando(PedidoRequest r) { return new PedidoComando(r.cliente(), r.pesoKg()); }
+    static PedidoComando aComando(PedidoRequest r) { return new PedidoComando(r.cliente(), r.pesoKg()); } // Mapeos redundantes: copian campos iguales sin cambiar forma ni significado
     static PedidoModelo aModelo(PedidoComando c) { return new PedidoModelo(c.cliente(), c.pesoKg()); }
     static PedidoEntidad aEntidad(PedidoModelo m) { return new PedidoEntidad(m.cliente(), m.pesoKg()); }
 }
@@ -511,6 +511,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+// CRUD sin reglas de negocio: la entidad JPA vive directa en ciudades sin duplicarse en dominio
 @Entity
 public class Ciudad {
 
@@ -536,6 +537,7 @@ package co.reparto.pedidos.ciudades;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Repositorio directo de Spring Data sin puerto ni adaptador intermedio cuando no hay lógica de dominio
 public interface CiudadRepository extends JpaRepository<Ciudad, Long> {
 }
 ```
@@ -565,6 +567,7 @@ public class CiudadController {
         this.repositorio = repositorio;
     }
 
+    // Endpoints CRUD directos sobre el repositorio mientras no existan invariantes que justifiquen un hexágono
     @GetMapping
     List<Ciudad> listar() {
         return repositorio.findAll();

@@ -64,7 +64,7 @@ flowchart LR
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — java (101 líneas) (101 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (102 líneas) (102 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -83,6 +83,7 @@ import jakarta.persistence.Version;
 @Table(name = "pedidos")
 public class Pedido {
 
+    // Clave primaria generada por PostgreSQL y bloqueo optimista @Version ante concurrencia
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -190,6 +191,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
+    // Consultas derivadas aisladas por clienteId o conductorId para proteger acceso entre usuarios
     List<Pedido> findAllByClienteIdOrderById(String clienteId);
 
     Optional<Pedido> findByIdAndClienteId(Long id, String clienteId);
@@ -301,7 +303,7 @@ flowchart LR
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedido.java`**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — java (67 líneas) (67 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (68 líneas) (68 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -323,6 +325,7 @@ import java.time.Instant;
 @Entity
 @Table(
         name = "pedido_eventos",
+        // Restricción única física en BD para impedir eventos duplicados si reintentan con misma clave
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_pedido_evento_idempotencia",
                 columnNames = {"pedido_id", "idempotency_key"}))
@@ -386,6 +389,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EventoPedidoRepository extends JpaRepository<EventoPedido, Long> {
 
+    // Histórico ordenado e inspección idempotente por (pedidoId, idempotencyKey)
     List<EventoPedido> findAllByPedidoIdOrderByCreadoEnAsc(Long pedidoId);
 
     Optional<EventoPedido> findByPedidoIdAndIdempotencyKey(Long pedidoId, String idempotencyKey);

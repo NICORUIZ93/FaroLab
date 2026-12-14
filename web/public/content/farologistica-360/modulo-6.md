@@ -122,6 +122,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
+// Prueba de humo: el contexto de conductores-service arranca con la configuración de test
 @SpringBootTest
 @ActiveProfiles("test")
 @Import(TestJwtConfiguration.class)
@@ -239,6 +240,7 @@ import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
+// Pruebas de integración MVC que validan ownership BOLA/IDOR, idempotencia y Outbox
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -302,13 +304,23 @@ class PedidoAccessTest {
     }
 
     @Test
+    void asignarConductorExigeTambienPedidosReadPorqueElTokenSeReenviaAConductores() throws Exception {
+        Long pedidoId = crearPedido("ana");
+
+        // Solo write no basta: el JWT viaja a conductores-service, que exige pedidos:read
+        mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void permiteAlConductorVerYActualizarSoloPedidosAsignados() throws Exception {
         Long pedidoId = crearPedido("ana");
         org.mockito.BDDMockito.given(conductores.buscar(1))
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
 
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         mvc.perform(get("/pedidos/asignados")
                         .with(jwt().jwt(token -> token.subject("bruno")
@@ -369,7 +381,7 @@ class PedidoAccessTest {
         org.mockito.BDDMockito.given(conductores.buscar(1))
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         org.mockito.BDDMockito.given(s3.putObject(
                         org.mockito.ArgumentMatchers.any(PutObjectRequest.class),
@@ -448,10 +460,10 @@ class PedidoAccessTest {
                 .willReturn(new Conductor(1, "Carlos Ruiz", "ABC123"));
 
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isOk());
         mvc.perform(put("/pedidos/{id}/conductor/1", pedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isConflict());
 
         Long segundoPedidoId = crearPedido("ana");
@@ -459,7 +471,7 @@ class PedidoAccessTest {
                 .willThrow(new RestClientResponseException(
                         "Not Found", HttpStatus.NOT_FOUND, "Not Found", null, null, null));
         mvc.perform(put("/pedidos/{id}/conductor/999", segundoPedidoId)
-                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:write"))))
+                        .with(jwt().jwt(token -> token.subject("ana").claim("scope", "pedidos:read pedidos:write"))))
                 .andExpect(status().isNotFound());
     }
 
@@ -710,10 +722,11 @@ flowchart LR
 **Fragmento completo del workflow de aceptación en `.github/workflows/ci.yml`**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — yaml (49 líneas) (49 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — yaml (50 líneas) (50 líneas)</summary>
 
 ```yaml
   farologistica-live:
+    # Job de aceptación real contra Docker Compose, Keycloak OIDC, mTLS y Floci
     runs-on: ubuntu-24.04
     needs: [farologistica-backend]
     timeout-minutes: 15

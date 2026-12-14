@@ -130,7 +130,7 @@ printf 'Floci local verificado: %s\nS3 bucket: %s\nSQS queue: %s\nSQS DLQ: %s\n'
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/config/AwsLocalConfiguration.java`**
 
 <details>
-<summary>Red de seguridad: comparar con el archivo completo — java (45 líneas) (45 líneas)</summary>
+<summary>Red de seguridad: comparar con el archivo completo — java (46 líneas) (46 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.config;
@@ -149,6 +149,7 @@ import software.amazon.awssdk.services.sqs.SqsClient;
 @Configuration
 public class AwsLocalConfiguration {
 
+    // Configura S3Client hacia Floci local (o AWS real cambiando solo la URI del endpoint)
     @Bean
     S3Client evidenciaS3Client(
             @Value("${farologistica.aws.endpoint}") URI endpoint,

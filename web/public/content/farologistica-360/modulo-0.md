@@ -165,6 +165,7 @@ stateDiagram-v2
 package co.reparto.pedidos.pedido;
 
 public enum EstadoPedido {
+    // Máquina de estados cerrada: solo transiciones autorizadas desde cada paso del reparto
     CREADO,
     ASIGNADO,
     EN_RUTA,
@@ -189,6 +190,7 @@ package co.reparto.pedidos.pedido;
 
 public class TransicionPedidoInvalidaException extends RuntimeException {
 
+    // Excepción de dominio que PedidoExceptionHandler traduce luego a HTTP 409 Conflict
     public TransicionPedidoInvalidaException(EstadoPedido actual, EstadoPedido siguiente) {
         super("Transición no permitida: " + actual + " -> " + siguiente);
     }

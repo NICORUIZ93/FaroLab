@@ -101,10 +101,13 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // Habilita Spring Data JPA e Hibernate para persistir entidades en tablas SQL
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // H2 solo se necesita en tiempo de ejecución como base SQL embebida para desarrollo
     runtimeOnly 'com.h2database:h2'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    // Permite probar repositorios y adaptadores JPA aislados con @DataJpaTest
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -203,6 +206,7 @@ class PedidoJpaEntity {
     private String calle;
     private String ciudad;
     private int pesoKg;
+    // Se guarda el nombre del enum y no su posición para evitar corrupción al reordenar valores
     @Enumerated(EnumType.STRING)
     private EstadoPedido estado;
     private String conductor;
@@ -285,6 +289,7 @@ package co.reparto.pedidos.adapter.out.persistence;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Visibilidad de paquete: es detalle interno del adaptador JPA, invisible para el servicio
 interface PedidoJpaRepository extends JpaRepository<PedidoJpaEntity, UUID> {
 }
 ```
@@ -333,11 +338,13 @@ class PedidoPersistenceAdapter implements PedidoRepository {
         return jpa.findById(id.valor()).map(this::aDominio);
     }
 
+    // Traduce el agregado de dominio a ficha JPA sin acoplar Pedido a Hibernate
     private PedidoJpaEntity aEntidad(Pedido p) {
         return new PedidoJpaEntity(p.id().valor(), p.cliente(), p.destino().calle(),
                 p.destino().ciudad(), p.pesoKg(), p.estado(), p.conductor());
     }
 
+    // Reconstruye un pedido existente desde la tabla sin regenerar un id nuevo
     private Pedido aDominio(PedidoJpaEntity e) {
         return Pedido.reconstruir(new PedidoId(e.getId()), e.getCliente(),
                 new Direccion(e.getCalle(), e.getCiudad()), e.getPesoKg(),
@@ -362,6 +369,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 class PedidoConfig {
 
+    // Se quitó el @Bean en memoria para que Spring inyecte PedidoPersistenceAdapter (@Component)
     @Bean
     PedidoService pedidoService(PedidoRepository repositorio, Notificador notificador) {
         return new PedidoService(repositorio, notificador);
@@ -466,11 +474,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 class PedidoConfig {
 
+    // Se quitó el @Bean en memoria para que Spring inyecte PedidoPersistenceAdapter (@Component)
     @Bean
     PedidoService pedidoService(PedidoRepository repositorio, Notificador notificador) {
         return new PedidoService(repositorio, notificador);
     }
 
+    // Conflicto intencional: declara un segundo bean para PedidoRepository junto al @Component JPA
     @Bean
     PedidoRepository pedidoRepository() {
         return new PedidoRepositoryEnMemoria();

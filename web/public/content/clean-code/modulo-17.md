@@ -81,6 +81,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
+// Prueba unitaria pura sobre el objeto de valor, sin levantar Spring ni base de datos
 class DineroTest {
 
     @Test
@@ -135,6 +136,7 @@ class DineroTest {
                 .isInstanceOf(ReglaDeNegocioException.class);
     }
 
+    // @CsvSource verifica múltiples tramos de peso y tarifa con un solo método de prueba
     @ParameterizedTest
     @CsvSource({"1, 7500", "2, 9000", "10, 21000", "50, 81000"})
     void laTarifaEsBaseMasPorKilo(int kilos, long esperado) {
@@ -160,6 +162,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
+// Verifica invariantes y transiciones de estado directamente sobre la entidad de dominio
 class PedidoTest {
 
     private final Direccion destino = new Direccion("Calle 80 # 15-20", "Bogotá");
@@ -289,6 +292,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Adaptador falso: anota los avisos en vez de enviarlos. */
+// Permite verificar en memoria el mensaje exacto sin hacer llamadas HTTP externas
 class NotificadorFalso implements Notificador {
 
     final List<String> enviados = new ArrayList<>();
@@ -313,6 +317,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /** Adaptador falso: guarda los pedidos en un Map. Sirve para probar sin base de datos. */
+// Simula persistencia sin JPA ni H2 para ejecutar pruebas del servicio en milisegundos
 class PedidoRepositoryEnMemoria implements PedidoRepository {
 
     private final Map<PedidoId, Pedido> pedidos = new HashMap<>();
@@ -350,6 +355,7 @@ import co.reparto.pedidos.domain.PedidoId;
 import co.reparto.pedidos.domain.PedidoNoEncontradoException;
 import org.junit.jupiter.api.Test;
 
+// Prueba de aplicación con dobles falsos en memoria, sin Spring ni Mockito
 class PedidoServiceTest {
 
     private final PedidoRepositoryEnMemoria repositorio = new PedidoRepositoryEnMemoria();
@@ -454,12 +460,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+// @WebMvcTest levanta solo la capa web (controlador, JSON y ErroresWeb), sin servicios ni JPA
 @WebMvcTest(PedidoController.class)
 class PedidoControllerTest {
 
     @Autowired
     MockMvcTester mvc;
 
+    // Faltante intencional de ConsultarPedidoUseCase para mostrar que Spring exige todos los puertos del constructor
     @MockitoBean
     CrearPedidoUseCase crearPedido;
     @MockitoBean
@@ -544,6 +552,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+// Declara un @MockitoBean por cada puerto de entrada para aislar rutas HTTP, JSON y ErroresWeb
 @WebMvcTest(PedidoController.class)
 class PedidoControllerTest {
 
@@ -650,6 +659,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.context.annotation.Import;
 
+// @DataJpaTest carga solo JPA/H2; @Import suma el adaptador porque no es un repositorio Spring Data
 @DataJpaTest
 @Import(PedidoPersistenceAdapter.class)
 class PedidoPersistenceAdapterTest {
@@ -666,6 +676,7 @@ class PedidoPersistenceAdapterTest {
         pedido.asignarConductor("Carlos Ruiz");
 
         adaptador.guardar(pedido);
+        // flush + clear vacía la caché de primer nivel para forzar SQL real y probar aDominio()
         em.flush();
         em.clear();
         Pedido leido = adaptador.buscar(pedido.id()).orElseThrow();
@@ -737,6 +748,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestClient;
 
+// MockRestServiceServer intercepta RestClient para validar URL, JSON y errores sin red real
 class NotificadorRestClientTest {
 
     private final RestClient.Builder builder = RestClient.builder().baseUrl("https://mensajes.ejemplo.co");
@@ -830,9 +842,11 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
     testImplementation 'com.tngtech.archunit:archunit-junit5:1.5.1'
+    // Integra Testcontainers con Spring Boot (@ServiceConnection) y levanta PostgreSQL real en Docker
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
     testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
     testImplementation 'org.testcontainers:testcontainers-postgresql'
+    // Driver JDBC necesario solo para conectar con el contenedor PostgreSQL durante las pruebas
     testRuntimeOnly 'org.postgresql:postgresql'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -858,11 +872,13 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @DataJpaTest
+// Desactiva el reemplazo automático por H2 para probar contra el contenedor PostgreSQL real
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Testcontainers
 @Import(PedidoPersistenceAdapter.class)
 class PedidoPostgresTest {
 
+    // @ServiceConnection inyecta automáticamente URL, usuario y clave del contenedor en Spring Boot
     @Container
     @ServiceConnection
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpine");
@@ -914,7 +930,9 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
+// Crea el esquema al iniciar la prueba porque en una BD real Spring no genera tablas automáticamente
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
+// Evita sustituir PostgreSQL por H2 para validar tipos SQL reales (UUID, enum)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Testcontainers
 @Import(PedidoPersistenceAdapter.class)

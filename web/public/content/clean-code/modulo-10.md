@@ -39,6 +39,7 @@ Crea la carpeta `dominio` y, dentro, las carpetas `co/reparto/pedidos/domain` (e
 `Main.java`
 
 ```java
+// Punto de entrada fuera del paquete para probar el dominio desde la raíz
 public class Main {
 
     public static void main(String[] args) {
@@ -164,6 +165,7 @@ import co.reparto.pedidos.domain.Pedido;
 public class Main {
 
     public static void main(String[] args) {
+        // Dos pedidos con datos idénticos siguen siendo entidades distintas por su PedidoId
         Pedido primero = Pedido.crear("Ana Gómez", 2);
         Pedido segundo = Pedido.crear("Ana Gómez", 2);
 
@@ -196,6 +198,7 @@ import co.reparto.pedidos.domain.PedidoId;
 public class Main {
 
     public static void main(String[] args) {
+        // PedidoId es un record: dos instancias con el mismo UUID representan la misma identidad
         PedidoId leido = PedidoId.de("7c9e6679-7425-40de-944b-e07fc1f90ae7");
         PedidoId otraVez = PedidoId.de("7c9e6679-7425-40de-944b-e07fc1f90ae7");
 
@@ -282,6 +285,7 @@ import co.reparto.pedidos.domain.Dinero;
 public class Main {
 
     public static void main(String[] args) {
+        // Dinero encapsula la aritmética en pesos y se compara por valor, no por referencia
         Dinero base = Dinero.pesos(6_000);
         Dinero porKilo = Dinero.pesos(1_500);
 
@@ -365,6 +369,7 @@ public class Main {
         Pedido pedido = Pedido.crear("Ana Gómez", 2);
         Pedido pesado = Pedido.crear("Luis Peña", 50);
 
+        // La regla tarifaria vive en el dominio y devuelve un objeto de valor Dinero
         System.out.println(pedido.cliente() + " paga " + pedido.tarifa());
         System.out.println(pesado.cliente() + " paga " + pesado.tarifa());
     }
@@ -418,12 +423,14 @@ package co.reparto.pedidos.domain;
 public record Direccion(String calle, String ciudad) {
 
     public Direccion {
+        // Invariantes: una dirección válida siempre tiene calle y ciudad no vacías
         if (calle == null || calle.isBlank()) {
             throw new IllegalArgumentException("La calle es obligatoria");
         }
         if (ciudad == null || ciudad.isBlank()) {
             throw new IllegalArgumentException("La ciudad es obligatoria");
         }
+        // Normalización al nacer para que la igualdad por valor ignore espacios extra
         calle = calle.strip();
         ciudad = ciudad.strip();
     }
@@ -443,6 +450,7 @@ import co.reparto.pedidos.domain.Direccion;
 public class Main {
 
     public static void main(String[] args) {
+        // Al normalizar espacios al crearse, ambas direcciones valen lo mismo
         Direccion destino = new Direccion("  Calle 80 # 15-20 ", "Bogotá");
         System.out.println("Destino: " + destino);
         System.out.println("¿Igual a otra con los mismos datos? "
@@ -531,6 +539,7 @@ import co.reparto.pedidos.domain.Pedido;
 public class Main {
 
     public static void main(String[] args) {
+        // El pedido recibe el objeto de valor Direccion ya validado
         Direccion destino = new Direccion("Calle 80 # 15-20", "Bogotá");
         Pedido pedido = Pedido.crear("Ana Gómez", destino, 2);
 
@@ -596,6 +605,7 @@ public class Pedido {
     private final Direccion destino;
     private final int pesoKg;
 
+    // Constructor privado: obliga a usar crear() para asegurar que ningún Pedido nazca inválido
     private Pedido(PedidoId id, String cliente, Direccion destino, int pesoKg) {
         this.id = id;
         this.cliente = cliente;
@@ -605,6 +615,7 @@ public class Pedido {
 
     /** Un pedido nuevo siempre nace cumpliendo las reglas. */
     public static Pedido crear(String cliente, Direccion destino, int pesoKg) {
+        // Invariantes del dominio protegidas en el punto único de creación
         if (cliente == null || cliente.isBlank()) {
             throw new IllegalArgumentException("El cliente es obligatorio");
         }
@@ -648,6 +659,7 @@ public class Main {
     public static void main(String[] args) {
         Direccion destino = new Direccion("Calle 80 # 15-20", "Bogotá");
 
+        // Comprueba que las invariantes de Pedido rechazan pesos fuera de rango y clientes vacíos
         intentar("Ana Gómez", destino, 2);
         intentar("Luis Peña", destino, 51);
         intentar("Marta Ríos", destino, 0);
@@ -689,7 +701,7 @@ import java.util.Locale;
 /** Objeto de valor: una cantidad de pesos colombianos. */
 public record Dinero(long pesos) {
 
-    public Dinero {
+    public Dinero { // Invariante: ningún dinero puede nacer negativo
         if (pesos < 0) {
             throw new IllegalArgumentException("El dinero no puede ser negativo: " + pesos);
         }
@@ -724,6 +736,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Descuento válido: " + Dinero.pesos(2_000));
 
+        // La invariante en el constructor compacto impide crear dinero negativo
         try {
             Dinero.pesos(-2_000);
         } catch (IllegalArgumentException error) {
@@ -776,6 +789,7 @@ Se agrega el enum `EstadoPedido` y `Pedido` gana estado, conductor y dos método
 ```java
 package co.reparto.pedidos.domain;
 
+/** Estados posibles del ciclo de vida de un pedido; solo Pedido controla las transiciones. */
 public enum EstadoPedido {
     CREADO, ASIGNADO, ENTREGADO
 }
@@ -832,6 +846,7 @@ public class Pedido {
     }
 
     public void asignarConductor(String conductor) {
+        // Protege el ciclo de vida: no permite asignar conductor si ya avanzó de CREADO
         if (estado != EstadoPedido.CREADO) {
             throw new IllegalArgumentException(
                     "Solo se asigna conductor a un pedido CREADO; este está " + estado);
@@ -844,6 +859,7 @@ public class Pedido {
     }
 
     public void marcarEntregado() {
+        // Protege la invariante: ningún pedido se entrega sin haber pasado por ASIGNADO
         if (estado != EstadoPedido.ASIGNADO) {
             throw new IllegalArgumentException(
                     "Solo se entrega un pedido ASIGNADO; este está " + estado);
@@ -884,6 +900,7 @@ import co.reparto.pedidos.domain.Pedido;
 public class Main {
 
     public static void main(String[] args) {
+        // Recorre el flujo válido de estados usando métodos de negocio en lugar de setters
         Pedido pedido = Pedido.crear("Ana Gómez", new Direccion("Calle 80 # 15-20", "Bogotá"), 2);
         System.out.println("Nace: " + pedido.estado());
 
@@ -920,6 +937,7 @@ public class Main {
     public static void main(String[] args) {
         Pedido pedido = Pedido.crear("Ana Gómez", new Direccion("Calle 80 # 15-20", "Bogotá"), 2);
 
+        // Verifica que la entidad rechaza entregar un pedido que aún no tiene conductor
         try {
             pedido.marcarEntregado();
         } catch (IllegalArgumentException error) {
@@ -1024,6 +1042,7 @@ import java.util.Locale;
 public record Dinero(long pesos) {
 
     public Dinero {
+        // Invariante: impide construir cantidades negativas y señala regla de negocio rota
         if (pesos < 0) {
             throw new ReglaDeNegocioException("El dinero no puede ser negativo: " + pesos);
         }
@@ -1057,6 +1076,7 @@ package co.reparto.pedidos.domain;
 public record Direccion(String calle, String ciudad) {
 
     public Direccion {
+        // Invariantes y normalización: exige datos válidos y elimina espacios sobrantes
         if (calle == null || calle.isBlank()) {
             throw new ReglaDeNegocioException("La calle es obligatoria");
         }
@@ -1125,6 +1145,7 @@ public class Pedido {
     }
 
     public void asignarConductor(String conductor) {
+        // Protege el ciclo de vida con una excepción propia del dominio
         if (estado != EstadoPedido.CREADO) {
             throw new ReglaDeNegocioException(
                     "Solo se asigna conductor a un pedido CREADO; este está " + estado);
@@ -1137,6 +1158,7 @@ public class Pedido {
     }
 
     public void marcarEntregado() {
+        // Impide completar la entrega sin pasar antes por ASIGNADO
         if (estado != EstadoPedido.ASIGNADO) {
             throw new ReglaDeNegocioException(
                     "Solo se entrega un pedido ASIGNADO; este está " + estado);
@@ -1180,6 +1202,7 @@ public class Main {
     public static void main(String[] args) {
         Pedido pedido = Pedido.crear("Ana Gómez", new Direccion("Calle 80 # 15-20", "Bogotá"), 2);
 
+        // Capturar ReglaDeNegocioException distingue fallos de negocio de errores técnicos
         try {
             pedido.marcarEntregado();
         } catch (ReglaDeNegocioException error) {
@@ -1212,6 +1235,7 @@ La segunda excepción del dominio: `PedidoNoEncontradoException`. Su mensaje inc
 ```java
 package co.reparto.pedidos.domain;
 
+/** Se lanza cuando se busca un pedido por su id y no existe; permite responder 404 en la web. */
 public class PedidoNoEncontradoException extends RuntimeException {
 
     public PedidoNoEncontradoException(PedidoId id) {
@@ -1230,6 +1254,7 @@ import co.reparto.pedidos.domain.ReglaDeNegocioException;
 public class Main {
 
     public static void main(String[] args) {
+        // Verifica ambas excepciones de dominio: ausencia de recurso vs. regla violada
         PedidoId inventado = PedidoId.de("00000000-0000-0000-0000-000000000001");
         RuntimeException error = new PedidoNoEncontradoException(inventado);
         System.out.println(error.getMessage());

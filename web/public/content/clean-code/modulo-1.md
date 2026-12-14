@@ -35,6 +35,7 @@ public class Reparto {
     public static void main(String[] args) {
         int pesoEnKilos = 12;
         int pesoMaximoEnKilos = 30;
+        // Incluye la unidad en el nombre para evitar comparar magnitudes distintas por error
         System.out.println(pesoEnKilos <= pesoMaximoEnKilos);
     }
 }
@@ -58,6 +59,7 @@ public class Reparto {
     public static void main(String[] args) {
         int pesoEnKilos = 35;
         int pesoMaximoEnKilos = 30;
+        // Nombra el resultado intermedio para explicar el significado de la resta sin comentarios extra
         int kilosDeMas = pesoEnKilos - pesoMaximoEnKilos;
         System.out.println("Sobran " + kilosDeMas + " kilos");
     }
@@ -105,6 +107,7 @@ Un método que arma el texto del estado de un pedido, con un nombre vago.
 
 ```java
 public class Reparto {
+    // El nombre genérico "manejar" oculta si el método persiste, notifica o solo formatea texto
     static String manejar(String c, boolean ok) {
         if (ok) {
             return c + " entregado";
@@ -135,6 +138,7 @@ El mismo método, con un verbo que dice qué hace y parámetros que dicen qué r
 
 ```java
 public class Reparto {
+    // El verbo "describirEstado" deja explícito que el método solo construye texto sin modificar estado
     static String describirEstado(String codigoDelPedido, boolean fueEntregado) {
         if (fueEntregado) {
             return codigoDelPedido + " entregado";
@@ -167,6 +171,7 @@ Un método que devuelve `boolean` se nombra como pregunta.
 public class Reparto {
     static final int DIAS_LIMITE_DE_ENTREGA = 3;
 
+    // Nombra el predicado como pregunta para que las condiciones se lean de forma natural
     static boolean estaRetrasado(int diasDesdeDespacho) {
         return diasDesdeDespacho > DIAS_LIMITE_DE_ENTREGA;
     }
@@ -220,6 +225,7 @@ Dos clases que revisan si un vehículo puede llevar una carga, con nombres que n
 `Reparto.java`
 
 ```java
+// Sustantivos genéricos que esconden el rol real dentro del dominio de envíos
 class Info {
     String placa;
     int capacidadEnKilos;
@@ -255,11 +261,13 @@ En Reparto, lo que tiene placa y capacidad es un **vehículo**, y quien revisa l
 `Reparto.java`
 
 ```java
+// Modela la entidad física del negocio para alinear el código con el lenguaje de Reparto
 class Vehiculo {
     String placa;
     int capacidadEnKilos;
 }
 
+// Separa la validación de capacidad en un rol específico del dominio
 class RevisorDeCarga {
     boolean puedeLlevar(Vehiculo vehiculo, int kilos) {
         return kilos <= vehiculo.capacidadEnKilos;
@@ -318,6 +326,7 @@ Los datos de un intento de entrega, con nombres cortados y con el tipo pegado al
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // Prefijos de tipo y abreviaturas dificultan la lectura y las búsquedas en el proyecto
         String strCodPed = "P-104";
         int intNumInt = 2;
         String dirEnt = "Carrera 7 # 72-41";
@@ -342,6 +351,7 @@ Sin prefijos de tipo (`str`, `int`) y con palabras completas.
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // Nombres completos permiten buscar conceptos del dominio y evitan redundar en el tipo
         String codigoDelPedido = "P-104";
         int numeroDeIntentos = 2;
         String direccionDeEntrega = "Carrera 7 # 72-41";
@@ -394,6 +404,7 @@ La tarifa con recargo por sobrepeso y la regla de devolver paquetes que llevan m
 public class Reparto {
     static long calcularTarifa(long kilos) {
         long tarifa = 5000 + kilos * 1200;
+        // El 30 representa un umbral de peso, pero aparece sin contexto igual que el de bodega
         if (kilos > 30) {
             tarifa += 8000;
         }
@@ -429,6 +440,7 @@ Cada número pasa a una constante `static final` con un nombre que dice qué es.
 public class Reparto {
     static final long TARIFA_BASE = 5000;
     static final long PRECIO_POR_KILO = 1200;
+    // Desacopla el límite de sobrepeso del límite de permanencia aunque ambos valgan 30
     static final long PESO_MAXIMO_SIN_RECARGO = 30;
     static final long RECARGO_SOBREPESO = 8000;
     static final int DIAS_MAXIMOS_EN_BODEGA = 30;
@@ -496,6 +508,7 @@ La condición «pesa más de 30 kilos» se guarda en un booleano cuyo nombre es 
 public class Reparto {
     public static void main(String[] args) {
         int kilos = 35;
+        // Extrae la regla de negocio a un booleano con forma de pregunta
         boolean tieneSobrepeso = kilos > 30;
         System.out.println(tieneSobrepeso);
     }
@@ -518,6 +531,7 @@ Un pedido se cierra cuando fue entregado, pero el booleano se llama al revés.
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // Nombrar en negativo fuerza una doble negación al verificar la condición positiva
         boolean noFueEntregado = false;
         if (!noFueEntregado) {
             System.out.println("Cerrar el pedido P-104");
@@ -540,6 +554,7 @@ Para entender `!noFueEntregado` hay que pensar dos veces: «no es cierto que no 
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // El nombre positivo elimina la doble negación y expresa directamente la regla de cierre
         boolean fueEntregado = true;
         if (fueEntregado) {
             System.out.println("Cerrar el pedido P-104");
@@ -589,6 +604,7 @@ Una clase, un campo, un método y una constante, cada uno con su convención.
 `Reparto.java`
 
 ```java
+// Convención estándar de Java: PascalCase en clase, MAYÚSCULAS en constante y camelCase en miembros
 class Conductor {
     static final int MAXIMO_DE_ENTREGAS = 12;
     String nombreCompleto;
@@ -652,9 +668,9 @@ Se quiso renombrar `d` a `diasDesdeDespacho`, pero solo se cambió la línea 3. 
 ```java
 public class Reparto {
     public static void main(String[] args) {
-        int diasDesdeDespacho = 5;
+        int diasDesdeDespacho = 5; // Solo se actualizó la declaración al renombrar manualmente
         int diasLimite = 3;
-        if (d > diasLimite) {
+        if (d > diasLimite) { // Falla al compilar porque "d" ya no existe en este alcance
             System.out.println("Retrasado " + (d - diasLimite) + " días");
         }
     }
@@ -688,6 +704,7 @@ Pon el cursor sobre la `d` original, presiona F2 en VS Code (Shift+F6 en Intelli
 ```java
 public class Reparto {
     public static void main(String[] args) {
+        // Rename del editor actualiza declaración y referencias de forma atómica sin romper compilación
         int diasDesdeDespacho = 5;
         int diasLimite = 3;
         if (diasDesdeDespacho > diasLimite) {

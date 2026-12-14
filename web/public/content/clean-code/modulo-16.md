@@ -46,6 +46,7 @@ Alguien cambia `Pedido.crear` para validar el cliente con `StringUtils.hasText` 
 package co.reparto.pedidos.domain;
 
 import java.util.Objects;
+// Intrusión no deseada: en un solo módulo, el dominio puede importar Spring sin aviso del compilador
 import org.springframework.util.StringUtils;
 
 /** Entidad: un pedido de Reparto. Se reconoce por su id, no por sus datos. */
@@ -181,12 +182,14 @@ Dos módulos: `domain` y `adapters`. Mueve las siete clases de `src/main/java/co
 ```groovy
 rootProject.name = 'reparto'
 
+// Separa el núcleo puro (domain) de la infraestructura (adapters) en módulos compilables aparte
 include 'domain', 'adapters'
 ```
 
 `build.gradle`
 
 ```groovy
+// Comparte configuración de Java 25 y JUnit sin propagar Spring ni JPA a todos los módulos
 subprojects {
     apply plugin: 'java'
 
@@ -234,6 +237,7 @@ plugins {
 }
 
 dependencies {
+    // Los adaptadores dependen hacia adentro: conocen :domain pero :domain no los ve a ellos
     implementation project(':domain')
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
@@ -265,6 +269,7 @@ Ahora mueve `src/main/java/co/reparto/pedidos/application/` de `adapters` a `app
 ```groovy
 rootProject.name = 'reparto'
 
+// Tres módulos para que el compilador garantice domain <- application <- adapters
 include 'domain', 'application', 'adapters'
 ```
 
@@ -291,6 +296,7 @@ plugins {
 }
 
 dependencies {
+    // Las flechas apuntan hacia el centro: adapters ve a ambos módulos internos, nunca al revés
     implementation project(':domain')
     implementation project(':application')
 
@@ -452,7 +458,7 @@ public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCas
         MarcarEntregadoUseCase, ConsultarPedidoUseCase {
 
     private final PedidoRepository repositorio;
-    private final Notificador notificador = new NotificadorEnConsola();
+    private final Notificador notificador = new NotificadorEnConsola(); // Violación intencional: instanciar un adaptador aquí rompe la inversión de dependencias y falla al compilar :application
 
     public PedidoService(PedidoRepository repositorio, Notificador notificador) {
         this.repositorio = repositorio;
@@ -558,6 +564,7 @@ dependencies {
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    // ArchUnit verifica en pruebas las reglas entre paquetes que Gradle por sí solo no bloquea
     testImplementation 'com.tngtech.archunit:archunit-junit5:1.5.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -575,26 +582,31 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
+// Analiza solo clases de producción (DoNotIncludeTests) para vigilar fronteras hexagonales
 @AnalyzeClasses(packages = "co.reparto.pedidos", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArquitecturaTest {
 
+    // Protege la pureza del dominio frente a frameworks o capas externas
     @ArchTest
     static final ArchRule elDominioNoConoceANadie = noClasses()
             .that().resideInAPackage("..domain..")
             .should().dependOnClassesThat()
             .resideInAnyPackage("..application..", "..adapter..", "org.springframework..", "jakarta..");
 
+    // Impide que los casos de uso dependan de adaptadores, Spring o anotaciones JPA
     @ArchTest
     static final ArchRule laAplicacionNoConoceLosAdaptadores = noClasses()
             .that().resideInAPackage("..application..")
             .should().dependOnClassesThat()
             .resideInAnyPackage("..adapter..", "org.springframework..", "jakarta..");
 
+    // Evita atajos donde el controlador consulte repositorios JPA saltándose los casos de uso
     @ArchTest
     static final ArchRule laWebNoTocaLaPersistencia = noClasses()
             .that().resideInAPackage("..adapter.in..")
             .should().dependOnClassesThat().resideInAPackage("..adapter.out..");
 
+    // Obliga a que el adaptador web dependa de puertos de entrada y no de la clase concreta PedidoService
     @ArchTest
     static final ArchRule laWebSoloUsaPuertosDeEntrada = noClasses()
             .that().resideInAPackage("..adapter.in..")
@@ -649,7 +661,7 @@ public class PedidoController {
     private final CrearPedidoUseCase crearPedido;
     private final AsignarConductorUseCase asignarConductor;
     private final MarcarEntregadoUseCase marcarEntregado;
-    private final PedidoService consultarPedido;
+    private final PedidoService consultarPedido; // Violación intencional: pedir la clase concreta PedidoService en vez del puerto compila, pero ArchUnit la rechaza
 
     public PedidoController(CrearPedidoUseCase crearPedido,
                             AsignarConductorUseCase asignarConductor,
@@ -743,6 +755,7 @@ Más ejemplos, de a un escalón:
 ```groovy
 // Los casos de uso solo conocen el dominio.
 dependencies {
+    // Omisión intencional de implementation project(':domain') para provocar el error de compilación
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'org.assertj:assertj-core:3.27.7'

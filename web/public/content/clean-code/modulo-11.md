@@ -40,12 +40,14 @@ Crea la carpeta `reparto-nucleo` con `settings.gradle`, `build.gradle` y el wrap
 `settings.gradle`
 
 ```groovy
+// Nombre del proyecto Gradle: agrupa el núcleo hexagonal sin frameworks externos
 rootProject.name = 'reparto-nucleo'
 ```
 
 `build.gradle`
 
 ```groovy
+// Solo plugin java: el dominio no necesita librerías ni frameworks para compilar
 plugins {
     id 'java'
 }
@@ -54,6 +56,7 @@ group = 'co.reparto'
 version = '0.0.1-SNAPSHOT'
 
 java {
+    // Fija Java 25 para garantizar el mismo compilador en cualquier máquina
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
@@ -116,6 +119,7 @@ Se agrega el comando `CrearPedidoCommand` y una clase de consola para usarlo. En
 ```groovy
 plugins {
     id 'java'
+    // Habilita ./gradlew run para ejecutar el adaptador de consola como punto de entrada
     id 'application'
 }
 
@@ -133,6 +137,7 @@ repositories {
 }
 
 application {
+    // El adaptador de consola actúa como raíz de ejecución antes de integrar Spring
     mainClass = 'co.reparto.pedidos.adapter.in.consola.RepartoConsola'
 }
 ```
@@ -253,6 +258,7 @@ public record PedidoCreado(PedidoId id, Dinero tarifa) {
 ```java
 package co.reparto.pedidos.application.port.in;
 
+/** Puerto de entrada: contrato del caso de uso para que ningún adaptador dependa del servicio. */
 public interface CrearPedidoUseCase {
 
     PedidoCreado crear(CrearPedidoCommand comando);
@@ -448,6 +454,7 @@ public class PedidoService implements CrearPedidoUseCase {
 
     private final PedidoRepository repositorio;
 
+    // Inyección por constructor: el servicio depende de la interfaz del puerto, no del Map
     public PedidoService(PedidoRepository repositorio) {
         this.repositorio = repositorio;
     }
@@ -642,6 +649,7 @@ public class PedidoService implements CrearPedidoUseCase {
     private final PedidoRepository repositorio;
     private final Notificador notificador;
 
+    // Inyección por constructor: recibe ambos puertos sin conocer qué adaptador concreto los implementa
     public PedidoService(PedidoRepository repositorio, Notificador notificador) {
         this.repositorio = repositorio;
         this.notificador = notificador;
@@ -761,6 +769,7 @@ application {
 }
 
 dependencies {
+    // Solo dependencias de prueba: el código de producción sigue en Java puro
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'org.assertj:assertj-core:3.27.7'
@@ -769,6 +778,7 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Muestra cada prueba ejecutada y su traza completa para verificar rápido las reglas
     testLogging {
         events 'passed', 'failed'
         exceptionFormat = 'full'
@@ -792,6 +802,7 @@ import org.junit.jupiter.api.Test;
 
 class PedidoServiceTest {
 
+    // Conecta adaptadores livianos en memoria para probar el caso de uso en milisegundos
     private final PedidoRepositoryEnMemoria repositorio = new PedidoRepositoryEnMemoria();
     private final PedidoService servicio = new PedidoService(repositorio, new NotificadorEnConsola());
 
@@ -800,6 +811,7 @@ class PedidoServiceTest {
         PedidoCreado creado = servicio.crear(
                 new CrearPedidoCommand("Ana Gómez", "Calle 80 # 15-20", "Bogotá", 2));
 
+        // Verifica el contrato de salida y que el puerto de persistencia recibió el pedido
         assertThat(creado.tarifa()).isEqualTo(Dinero.pesos(9_000));
         assertThat(repositorio.buscar(creado.id())).isPresent();
     }
@@ -836,6 +848,7 @@ import org.junit.jupiter.api.Test;
 
 class PedidoServiceTest {
 
+    // Conecta adaptadores en memoria: no depende de base de datos ni de frameworks
     private final PedidoRepositoryEnMemoria repositorio = new PedidoRepositoryEnMemoria();
     private final PedidoService servicio = new PedidoService(repositorio, new NotificadorEnConsola());
 
@@ -853,6 +866,7 @@ class PedidoServiceTest {
         CrearPedidoCommand pesado =
                 new CrearPedidoCommand("Luis Peña", "Carrera 7 # 72-10", "Bogotá", 51);
 
+        // Comprueba que la invariante del dominio protege el caso de uso sin duplicar validaciones
         assertThatThrownBy(() -> servicio.crear(pesado))
                 .isInstanceOf(ReglaDeNegocioException.class)
                 .hasMessage("El peso debe estar entre 1 y 50 kg: 51");
