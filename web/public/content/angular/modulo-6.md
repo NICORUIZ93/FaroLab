@@ -18,6 +18,15 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 a06-interpolacion
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `{{ }}` | Muestra un dato de la clase como texto en la página | El texto quedaría fijo en el HTML |
+| Expresiones simples | Se pueden hacer cuentas o llamar métodos dentro de `{{ }}` | Habría que crear una propiedad por cada cosa que se muestra |
+| Propiedad pública de la clase | La plantilla solo ve lo que la clase expone | El compilador marca que la propiedad no existe |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Mostrar un dato de la clase**
@@ -114,6 +123,8 @@ El mismo nombre, ahora en mayúsculas.
 2. Copia el ejemplo 2. Debes ver: «Total: 5000».
 3. Agrega el párrafo del ejemplo 3. Debes ver: «PAN DE BONO» debajo del total.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `{{ producto() }}` (con paréntesis) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2349: This expression is not callable.` `producto` es un texto, no un signal: solo los signals se leen con `()`. Quita los paréntesis y compila bien.
+
 **Si no ves eso:** la página muestra literalmente `{{ producto }}` → el nombre entre llaves no es igual al de la clase (mayúsculas cuentan) o falta una llave. La terminal dice que `producto` no existe en `App` → escribiste otro nombre en la clase o no guardaste `app.ts`.
 
 ### Tema 2: Event binding · Básico · 20 min
@@ -127,6 +138,15 @@ El **event binding** (enlace de eventos) ejecuta código cuando pasa algo en la 
 ```animacion
 a06-evento
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `(evento)="…"` | Ejecuta una instrucción cuando el navegador dispara ese evento | Los botones no harían nada |
+| `$event` | Trae el aviso del navegador con sus datos | No habría forma de saber qué se escribió |
+| Nombre exacto del evento | Angular escucha el nombre que escribas, aunque no exista | Un error de escritura no da error: simplemente nunca pasa nada |
+
 
 Más ejemplos, de a un escalón:
 
@@ -208,6 +228,8 @@ Así se ve después de escribir «Almojábana». `(input)` avisa en cada letra; 
 1. Copia el ejemplo 1 y guarda. Debes ver: «Panes: 0». Toca «Agregar pan» tres veces. Debes ver: «Panes: 3».
 2. Copia el ejemplo 2 y escribe «Almojábana» en el campo. Debes ver: «Escribiste: Almojábana», letra por letra mientras escribes.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `(clic)` en vez de `(click)`, guarda y toca «Agregar pan» tres veces. Debes ver: «Panes: 0» y ningún error, ni en la terminal ni en la consola. Angular escucha un evento llamado `clic` que el navegador nunca dispara. Vuelve a `(click)` y cuenta otra vez.
+
 **Si no ves eso:** en vez del número sale otro texto y la terminal avisa que `cantidad` es una función → escribiste `{{ cantidad }}` sin paréntesis; un signal se lee con `cantidad()`. En el paso 2 la terminal marca un error en `campo.value` → falta `as HTMLInputElement` en la línea de `campo`.
 
 ### Tema 3: Property binding · Básico · 15 min
@@ -221,6 +243,15 @@ El **property binding** (enlace de propiedad) se escribe con corchetes: `[propie
 ```animacion
 a06-propiedad
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[propiedad]="…"` | Pone en una propiedad del elemento el valor de una expresión | El valor quedaría fijo y no seguiría al dato |
+| Expresión entre comillas | Se evalúa como TypeScript, no como texto | Un `[disabled]` no podría depender del stock |
+| Leer el signal con `()` | Entrega el número guardado | Se compara el signal mismo con un número y TypeScript lo detecta |
+
 
 Más ejemplos, de a un escalón:
 
@@ -316,6 +347,8 @@ Así se ve después de tocar «Llegó el pan». Angular vuelve a calcular `stock
 2. Copia el ejemplo 2. Debes ver: «Quedan: 0» y el botón «Comprar» gris, que no responde al tocarlo.
 3. Copia el ejemplo 3 y toca «Llegó el pan». Debes ver: «Quedan: 10» y «Comprar» encendido.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `[disabled]="stock === 0"` (sin paréntesis) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2367: This comparison appears to be unintentional because the types 'WritableSignal<number>' and 'number' have no overlap.` Vuelve a `stock()` y compila bien.
+
 **Si no ves eso:** en el paso 1 el campo dice «producto» → faltan los corchetes: es `[value]="producto"`, no `value="producto"`. La terminal marca un error en la comparación → escribiste `stock === 0` sin paréntesis; compara `stock() === 0`.
 
 ### Tema 4: Attribute binding · Intermedio · 15 min
@@ -329,6 +362,15 @@ Algunos atributos del HTML no tienen una propiedad con el mismo nombre en el ele
 ```animacion
 a06-atributo
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[attr.nombre]` | Pone un atributo HTML que no tiene propiedad en el DOM | `colspan` y otros no se podrían enlazar |
+| `aria-label` | Da el nombre que lee un lector de pantalla | Un botón con solo «+» no dice qué hace |
+| Corchetes | Indican que el valor es una expresión, no un texto | Sin corchetes, se escribe literal el nombre de la variable |
+
 
 Más ejemplos, de a un escalón:
 
@@ -436,6 +478,8 @@ Con `attr.`, Angular escribe `colspan="2"` en el HTML y la celda del total ocupa
 2. Copia el ejemplo 2 y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8002: Can't bind to 'colspan' since it isn't a known property of 'td'.`
 3. Cambia a `[attr.colspan]` como en el ejemplo 3 y guarda. Debes ver: el error desaparece y la celda «Total: 2500» ocupa las dos columnas de la tabla.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los corchetes y `attr.`: `aria-label="descripcion"`, y guarda. Debes ver: en F12 → Elements, `aria-label="descripcion"`, la palabra literal. Sin corchetes no se evalúa nada. Vuelve a `[attr.aria-label]` y regresa el texto completo.
+
 **Si no ves eso:** en el paso 1 el atributo dice literalmente `descripcion` → faltan los corchetes: es `[attr.aria-label]="descripcion"`. En el paso 3 la celda sigue ocupando una sola columna → `columnas` no vale 2 en `app.ts` o no guardaste.
 
 ### Tema 5: Class binding · Básico · 15 min
@@ -449,6 +493,15 @@ El **class binding** (enlace de clase) pone o quita clases de CSS según un dato
 ```animacion
 a06-clase
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[class.nombre]="condición"` | Pone o quita una clase según la condición | Habría que cambiar `class` a mano con código |
+| Clase en el CSS | Es la que da el estilo; el binding solo la enciende | Sin la regla en CSS, la clase no cambia nada |
+| Nombre exacto de la clase | Debe ser igual en el HTML y en el CSS | Una letra distinta pone una clase que ningún estilo usa |
+
 
 Más ejemplos, de a un escalón:
 
@@ -552,6 +605,8 @@ Las dos condiciones dan `true`, así que el párrafo tiene las dos clases: gris,
 2. Copia el ejemplo 2 y toca «Llegó el pan». Debes ver: el texto vuelve a verse normal y el `<p>` ya no tiene la clase.
 3. Copia el ejemplo 3. Debes ver: «Almojábana» gris, tachado y en negrita, con `class="agotado oferta"`.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `[class.agotad]` (sin la o) y guarda. Debes ver: «Pan de bono» en negro, sin tachar, y en F12 `class="agotad"`. No hay error: Angular pone la clase que le pides, aunque el CSS no la tenga. Corrige el nombre y vuelve el gris tachado.
+
 **Si no ves eso:** la clase aparece en Elements pero el texto no cambia → `app.ts` no tiene `styleUrl: './app.css'` o el nombre en el CSS es distinto (`.agotada`). La terminal marca un error en la condición → falta leer el signal con paréntesis: `stock() === 0`.
 
 ### Tema 6: Style binding · Básico · 15 min
@@ -565,6 +620,15 @@ El **style binding** (enlace de estilo) pone un estilo con el valor de un dato: 
 ```animacion
 a06-estilo
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[style.propiedad]` | Pone un estilo con el valor de un dato | El ancho de la barra quedaría fijo |
+| Unidad en el binding (`.%`, `.px`) | Le agrega la unidad al número | El navegador descarta un ancho sin unidad |
+| Signal como valor | Cambiar el signal mueve la barra sola | Habría que tocar el estilo con código |
+
 
 Más ejemplos, de a un escalón:
 
@@ -648,6 +712,8 @@ Así se ve después de tocar «Avanzar» una vez: `.%` es la unidad, y el valor 
 1. Copia el ejemplo 1 y guarda. Debes ver: «Mantecada» en gris y, en F12 → Elements, `style="color: gray;"`. Cambia a `signal(5)`: sale verde.
 2. Copia el ejemplo 2 y toca «Avanzar» una vez. Debes ver: una barra verde que ocupa la mitad del ancho y, en Elements, `style="width: 50%;"`.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita la unidad: `[style.width]="progreso()"`, y guarda. Debes ver: la barra ocupa todo el ancho (en el navegador, `884px` en vez de una cuarta parte): un `width: 25` sin unidad no es válido y se ignora. Vuelve a `[style.width.%]`.
+
 **Si no ves eso:** la barra no se ve en el paso 2 → falta `styleUrl: './app.css'` (sin `height` la barra mide 0) o el `%` del binding; debe ser `[style.width.%]`. En el paso 1 la terminal dice que `gray` no existe en `App` → faltan las comillas simples: `'gray'` y `'green'` son textos.
 
 ### Tema 7: Two-way binding con signals · Intermedio · 20 min
@@ -661,6 +727,15 @@ El **two-way binding** (enlace en dos sentidos) une un campo y un dato en las do
 ```animacion
 a06-two-way
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[( )]` | Une lectura (`[ ]`) y escritura (`( )`) en un solo enlace | Habría que escribir el valor y escuchar el evento por separado |
+| `FormsModule` en `imports` | Trae la directiva `ngModel` | La plantilla no reconoce `ngModel` |
+| El signal sin paréntesis | `ngModel` necesita el signal para poder escribir en él | Con `nombre()` se pasa solo el valor y no se puede actualizar |
+
 
 Más ejemplos, de a un escalón:
 
@@ -760,6 +835,8 @@ Sin `FormsModule`, Angular no conoce `ngModel`. Se arregla con el `import` y `im
 2. Copia el ejemplo 2 y toca «Soy Ana». Debes ver: el campo se llena con «Ana» y el saludo dice «Hola, Ana».
 3. Quita `FormsModule` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'.` Vuelve a ponerlo y el error se va.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `[(ngModel)]="nombre()"` y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG5002: Unsupported expression in a two-way binding`. Dentro de `[( )]` va el signal, no su valor. Quita los paréntesis y compila.
+
 **Si no ves eso:** la terminal marca un error en `[(ngModel)]` → pusiste `nombre()` con paréntesis; dentro va el signal sin paréntesis. La terminal no encuentra `@angular/forms` → escribiste mal la ruta del `import`; cópiala tal cual del ejemplo 1.
 
 ### Tema 8: Variables de plantilla (#ref) · Básico · 15 min
@@ -773,6 +850,15 @@ Una **variable de plantilla** (template reference variable) le pone nombre a un 
 ```animacion
 a06-campo
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `#campo` | Le pone nombre a un elemento dentro de la plantilla | La plantilla no tendría cómo leer el input |
+| `campo.value` | Lee lo escrito en ese momento | Habría que guardar cada letra en un signal |
+| `(keyup.enter)` | Solo avisa al soltar Enter | El párrafo cambiaría con cada letra |
+
 
 Más ejemplos, de a un escalón:
 
@@ -836,6 +922,8 @@ Así se ve después de escribir «Lucía» y presionar Enter. Mientras escribes,
 1. Copia el ejemplo 1, escribe «Lucía» y toca «Guardar». Debes ver: «Pedido a nombre de: Lucía». Mientras escribes, sin tocar el botón, el párrafo no cambia.
 2. Copia el ejemplo 2, escribe «Lucía» y presiona Enter. Debes ver: «Pedido a nombre de: Lucía» solo después del Enter.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `#campo` del input (deja `<input />`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'campo' does not exist on type 'App'.` Sin la variable de plantilla, Angular busca `campo` en la clase. Vuelve a ponerla y compila.
+
 **Si no ves eso:** la terminal dice que `campo` no existe → el `#campo` quedó en otro elemento o con otro nombre; debe estar en el `<input>` y llamarse igual que en `campo.value`. En el paso 2 el párrafo cambia con cada letra → escribiste `(keyup)` sin `.enter`; debe ser `(keyup.enter)`.
 
 ### Tema 9: Pipes · Intermedio · 25 min
@@ -849,6 +937,15 @@ Un **pipe** cambia cómo se ve un dato sin cambiar el dato: `{{ precio | currenc
 ```animacion
 a06-pipes
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `\| pipe` | Transforma un valor solo para mostrarlo | Habría que formatear en la clase cada dato |
+| Parámetros con `:` | Ajustan el formato (moneda, decimales, fecha) | Saldría el formato por defecto, en dólares |
+| Pipe en `imports` | Cada componente importa los pipes que usa | La plantilla no encuentra el pipe: `NG8004` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -977,6 +1074,8 @@ Se arregla importando `LowerCasePipe` de `@angular/common` y agregándolo a `imp
 2. Copia los tres archivos del ejemplo 2. Debes ver: «$ 2.500», «08/12/2026» y «martes, 8 de diciembre de 2026».
 3. Agrega el párrafo con `lowercase` del ejemplo 3 y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'lowercase'.` Importa `LowerCasePipe`, agrégalo a `imports` y el error se va.
 
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 2 quita `CurrencyPipe` de `imports` y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'currency'.` Vuelve a importarlo y compila.
+
 **Si no ves eso:** en el paso 2 el precio sale con coma («2,500») o la fecha en inglés → `app.config.ts` no se guardó o falta el provider `LOCALE_ID`. La consola (F12) muestra `NG0701: Missing locale data` → falta la línea `registerLocaleData(localeEsCo);`.
 
 ### Tema 10: @let · Básico · 15 min
@@ -990,6 +1089,15 @@ Se arregla importando `LowerCasePipe` de `@angular/common` y agregándolo a `imp
 ```animacion
 a06-let
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@let` | Guarda el resultado de una expresión dentro de la plantilla | La misma cuenta se repetiría en varias líneas |
+| Recalculo automático | Si cambia un signal que usa, el `@let` cambia | Habría que actualizar el total a mano |
+| Orden en la plantilla | Un `@let` existe desde su línea hacia abajo | Usarlo antes de declararlo da `NG8016` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1054,6 +1162,8 @@ Así se ve después de tocar «Agregar» tres veces: 5 panes dan 12500. Como `ca
 1. Copia el ejemplo 1 y guarda. Debes ver: «Total: 5000».
 2. Copia el ejemplo 2 y toca «Agregar» tres veces. Debes ver: «Total: 12500» y «Envío gratis»: el `@let` se recalculó solo.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 pon `<p>Total: {{ total }}</p>` arriba del `@let` y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8016: Cannot read @let declaration 'total' before it has been defined.` Devuelve el orden y compila.
+
 **Si no ves eso:** la terminal marca un error en la línea de `@let` → falta el punto y coma final: `@let total = precio * cantidad();`. La terminal marca un error de tipos en la cuenta → escribiste `cantidad` sin paréntesis en el `@let`; un signal se lee con `cantidad()`.
 
 ### Tema 11: El error más común · Básico · 10 min
@@ -1067,6 +1177,15 @@ Escribir mal el nombre de una propiedad entre corchetes. Angular comprueba que e
 ```animacion
 a06-propiedad-mal
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `NG8002` | Avisa que se enlazó una propiedad que el elemento no tiene | El error pasaría inadvertido |
+| Nombre exacto de la propiedad | `disabled`, no `disable` | El botón nunca se apaga |
+| Revisar la documentación del elemento | Las propiedades del DOM tienen nombres fijos | Se adivina y se falla |
+
 
 Más ejemplos, de a un escalón:
 
