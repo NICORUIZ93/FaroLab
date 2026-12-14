@@ -18,6 +18,15 @@ Un componente tiene un **ciclo de vida** (lifecycle): nace, se dibuja, cambia y 
 a09-ngoninit
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ngOnInit()` | Corre una vez, cuando los inputs ya tienen su valor | En el constructor los inputs aún no se pueden leer |
+| `implements OnInit` | Hace que TypeScript revise que el método exista con el nombre exacto | Un error de escritura deja el método sin ejecutarse |
+| `console.log` | Muestra en F12 cuándo corre cada cosa | No se ve el orden real |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Escribir en la consola al arrancar**
@@ -120,6 +129,8 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 1. Ejecuta `ng g c producto`, copia los cuatro archivos del ejemplo 1 y abre la consola con F12. Debes ver: `Listo: Pan de bono` y `Listo: Almojábana`.
 2. Copia el `producto.ts` del ejemplo 2 y recarga con F5. Debes ver, en este orden: `Creando un producto`, `Creando un producto`, `Listo: Pan de bono` y `Listo: Almojábana`.
 
+3. **Rompe y comprueba · 2 min:** en `producto.ts` escribe `ngOnInt()` (sin la i) y ejecuta `ng build`. Debes ver: `TS2420: Class 'Producto' incorrectly implements interface 'OnInit'.` Gracias a `implements OnInit`, el error de escritura sale al compilar. Corrige el nombre y compila.
+
 **Si no ves eso:** la consola no muestra nada → estás en otra pestaña de F12; abre **Console**. Sale la página pero nunca el `Listo` → escribiste mal el método (por ejemplo `ngOninit`); con `implements OnInit` la terminal te marca el nombre equivocado.
 
 ### Tema 2: ngOnDestroy · Básico · 15 min
@@ -133,6 +144,15 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 ```animacion
 a09-ngondestroy
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ngOnDestroy()` | Corre justo antes de quitar el componente | Lo que el componente dejó corriendo sigue vivo |
+| `clearInterval` | Detiene el reloj | El reloj sigue contando aunque la oferta ya no esté |
+| `implements OnDestroy` | Solo ayuda a TypeScript; Angular llama el método por su nombre | Quitarlo no cambia qué hace, pero se pierde la revisión del nombre |
+
 
 Más ejemplos, de a un escalón:
 
@@ -294,6 +314,8 @@ La consola muestra `Quedan 59`, `Quedan 58`, `Oferta cerrada` y no cuenta más. 
 2. Copia el `oferta.ts` y el `oferta.html` del ejemplo 2, recarga y espera 2 segundos. Debes ver: «Almojábana a 2000. Quedan 58 segundos». Toca «Cerrar oferta»: la consola sigue con `Quedan 57`, `Quedan 56`… Esa es la fuga.
 3. Copia el `oferta.ts` del ejemplo 3, recarga, espera 2 segundos y cierra. Debes ver: `Quedan 59`, `Quedan 58`, `Oferta cerrada` y nada más.
 
+4. **Rompe y comprueba · 2 min:** en el `oferta.ts` del ejemplo 1 quita `implements OnDestroy` (deja el método) y toca «Cerrar oferta». Debes ver: en la consola, `Oferta cerrada`, igual que antes: Angular llama `ngOnDestroy` por su nombre. Si además escribieras mal el nombre, nadie te avisaría; por eso conviene dejar `implements OnDestroy`.
+
 **Si no ves eso:** la consola sigue contando en el paso 3 → falta `clearInterval(this.reloj)` en `ngOnDestroy`, o no guardas el número: debe ser `this.reloj = setInterval(…)`. Sigue contando aunque cerraste la oferta y el `ngOnDestroy` está bien → es el reloj del paso 2, que nadie detuvo; recarga con F5 y repite.
 
 ### Tema 3: DestroyRef · Intermedio · 15 min
@@ -307,6 +329,15 @@ La consola muestra `Quedan 59`, `Quedan 58`, `Oferta cerrada` y no cuenta más. 
 ```animacion
 a09-destroyref
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `inject(DestroyRef)` | Da acceso al momento en que se destruye el componente | Habría que escribir `ngOnDestroy` aparte |
+| `onDestroy(() => …)` | Registra la limpieza junto al código que la necesita | La limpieza queda lejos y se olvida |
+| `takeUntilDestroyed()` | Corta un observable al destruirse el componente | La suscripción sigue viva |
+
 
 Más ejemplos, de a un escalón:
 
@@ -430,6 +461,8 @@ export class Oferta implements OnInit {
 2. Copia el ejemplo 2 y repite. Debes ver: `Quedan 59` y `Quedan 58`, y no cuenta más.
 3. Mueve el código a `ngOnInit` como en el ejemplo 3 y recarga. Debes ver: el reloj no arranca y la consola dice `NG0203: takeUntilDestroyed() can only be used within an injection context`. Vuelve al constructor y el reloj cuenta otra vez.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita `.pipe(takeUntilDestroyed())`, abre la página, toca «Cerrar oferta» al segundo y medio y mira la consola. Debes ver: `Quedan 58` y `Quedan 57` después de cerrar: el reloj sigue aunque la oferta ya no esté. Vuelve a poner el `pipe` y el conteo se detiene al cerrar.
+
 **Si no ves eso:** la terminal no encuentra `takeUntilDestroyed` → la ruta del `import` es `'@angular/core/rxjs-interop'`, no `'@angular/core'`. En el paso 2 el reloj nunca arranca → falta el `.subscribe(…)` al final; sin él, `interval` no hace nada.
 
 ### Tema 4: afterNextRender y afterEveryRender · Intermedio · 15 min
@@ -443,6 +476,15 @@ Algunas tareas necesitan la página ya dibujada: poner el cursor en un campo, me
 ```animacion
 a09-after-render
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `afterNextRender` | Corre una vez, cuando el DOM ya está dibujado | En el constructor el elemento todavía no existe |
+| `afterEveryRender` | Corre después de cada actualización de la vista | Habría que vigilar los cambios a mano |
+| `#buscador` en la plantilla | Es el nombre que busca `viewChild` | `viewChild.required` falla con `NG0951` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -563,6 +605,8 @@ Cuando corre el constructor, el `<input>` todavía no existe. Se arregla volvien
 2. Copia el ejemplo 2 y toca «Agregar» dos veces. Debes ver: «En el carrito: 2» y en la consola `Dibujada con 0`, `Dibujada con 1` y `Dibujada con 2`.
 3. Quita `afterNextRender` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `` NG8118: `buscador` is a required `viewChild` and does not have a value in this context. ``
 
+4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#buscador` del input y abre la página. Debes ver: la página no se dibuja y en la consola aparece `NG0951` (falta el resultado de una consulta obligatoria). Vuelve a poner `#buscador` y el cursor aparece en el campo.
+
 **Si no ves eso:** en el paso 1 el cursor no aparece → el nombre de `#buscador` no coincide con el de `viewChild.required('buscador')`, o hiciste clic en la barra de direcciones después de recargar. En el paso 2 sale una sola línea → usaste `afterNextRender`, que corre una vez; aquí va `afterEveryRender`.
 
 ### Tema 5: @defer · Básico · 15 min
@@ -576,6 +620,15 @@ Al abrir la aplicación, el navegador descarga su código. `@defer { … }` es u
 ```animacion
 a09-defer
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@defer { … }` | Separa ese contenido en otro archivo y lo descarga después | Todo se descarga al abrir, aunque nadie lo vea |
+| Componente solo dentro del `@defer` | Así Angular puede separarlo | Si se usa también fuera, no se puede diferir |
+| Import del componente | Sigue haciendo falta en `imports` | La plantilla no reconoce la etiqueta: `NG8001` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -684,6 +737,8 @@ styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
 2. Ejecuta `ng build`. Debes ver: una sección `Lazy chunk files` con una línea que dice `comentarios`.
 3. Agrega `<app-comentarios />` fuera del `@defer`, como en el ejemplo 2, y ejecuta `ng build`. Debes ver: ya no aparece `Lazy chunk files`.
 
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 deja `imports: []` y ejecuta `ng build`. Debes ver: `NG8001: 'app-comentarios' is not a known element:`. Diferir no quita la necesidad de importar. Vuelve a poner `Comentarios`.
+
 **Si no ves eso:** en el paso 2 no sale `Lazy chunk files` → `<app-comentarios />` también está fuera del `@defer` en algún lado, o la usa otro componente; déjala solo dentro. Los números y nombres de los `chunk-…js` son distintos a los del ejemplo → es normal: cambian en cada build; lo que importa es la palabra `comentarios`.
 
 ### Tema 6: Disparadores de @defer · Básico · 15 min
@@ -697,6 +752,15 @@ El **disparador** (trigger) dice cuándo se carga el bloque. Los más usados: `o
 ```animacion
 a09-defer-disparadores
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `on interaction` | Carga al tocar o enfocar el placeholder | Se cargaría aunque el usuario nunca lo pida |
+| Varios disparadores (`;`) | Gana el primero que ocurra | Habría que escoger solo uno |
+| `when condición` | Carga cuando la condición se vuelve verdadera | No habría forma de cargar según el estado de la app |
+
 
 Más ejemplos, de a un escalón:
 
@@ -811,6 +875,8 @@ Los comentarios siguen ahí: un `@defer` carga una sola vez y no se devuelve. Pa
 2. Copia el ejemplo 2, recarga y no toques nada. Debes ver: a los 3 segundos aparecen los comentarios solos.
 3. Copia el ejemplo 3. Toca «Mostrar comentarios» y luego «Ocultar». Debes ver: los comentarios siguen en la página.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 3 escribe `when verComentarios` (sin paréntesis) y ejecuta `ng build`. Debes ver: `TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?` Sin `()` se pregunta si el signal existe, no su valor. Vuelve a `verComentarios()`.
+
 **Si no ves eso:** la terminal muestra `NG8019` en el paso 1 → falta el `@placeholder` (tema 8). En el paso 2 la terminal marca un error en el disparador → los dos van separados por punto y coma: `(on interaction; on timer(3s))`.
 
 ### Tema 7: @placeholder, @loading y @error · Intermedio · 15 min
@@ -824,6 +890,15 @@ Un `@defer` puede tener tres bloques más. `@placeholder` se ve antes de que emp
 ```animacion
 a09-defer-loading
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@placeholder` | Lo que se ve antes de empezar a cargar | La zona queda vacía hasta que llega el contenido |
+| `@loading (after …; minimum …)` | Aviso mientras descarga, sin parpadeos | El usuario no sabe que algo está cargando |
+| `@error` | Mensaje si la descarga falla | Sin red, la zona se queda en el placeholder sin explicación |
+
 
 Más ejemplos, de a un escalón:
 
@@ -897,6 +972,8 @@ En tu computador: abre F12, pestaña **Network** (Red), cambia «No throttling»
 1. Apaga el servidor y arráncalo con `npx ng serve --no-hmr`. Copia el `app.html` del ejemplo 1. En F12, pestaña **Network**, pon una red lenta y toca «Ver comentarios». Debes ver: «Cargando comentarios…» y, después de al menos un segundo, los comentarios.
 2. Copia el ejemplo 2, recarga, cambia en Network a «Offline» y toca «Ver comentarios». Debes ver: «No se pudieron cargar los comentarios».
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `minimo 1s` en vez de `minimum 1s` y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized parameter in @loading block: "minimo 1s"`. Los parámetros van en inglés. Corrígelo y compila.
+
 **Si no ves eso:** los comentarios salen sin pasar por «Cargando…» ni por el error → el servidor corre con HMR y la consola muestra `NG0751`; arráncalo con `npx ng serve --no-hmr`. En el paso 2 el error no sale → pusiste «Offline» después de tocar el botón, o ya estaban cargados: recarga, pon «Offline» y solo entonces toca.
 
 ### Tema 8: El error más común: @defer sin @placeholder · Básico · 10 min
@@ -910,6 +987,15 @@ En tu computador: abre F12, pestaña **Network** (Red), cambia «No throttling»
 ```animacion
 a09-defer-sin-placeholder
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `on viewport` | Carga cuando un elemento entra en la parte visible | — |
+| `@placeholder` obligatorio con `on viewport` | Es el elemento que Angular observa | Sin él no hay nada que observar y no compila |
+| Placeholder de un solo elemento | Angular observa ese elemento | Varios elementos sueltos impiden saber cuál observar |
+
 
 Más ejemplos, de a un escalón:
 
