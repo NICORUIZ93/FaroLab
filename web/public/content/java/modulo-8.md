@@ -37,7 +37,9 @@ dependencies {
 ```
 
 ```java
+// DB_CLOSE_DELAY=-1 mantiene la BD H2 en memoria viva entre conexiones mientras viva el proceso
 String url = "jdbc:h2:mem:aurora_jdbc;DB_CLOSE_DELAY=-1";
+// try-with-resources cierra Statement y Connection en orden inverso incluso si falla el SQL
 try (Connection conn = DriverManager.getConnection(url, "sa", "");
      Statement st = conn.createStatement()) {
     st.execute("""
@@ -45,7 +47,7 @@ try (Connection conn = DriverManager.getConnection(url, "sa", "");
                 sku VARCHAR(20) PRIMARY KEY,
                 nombre VARCHAR(120) NOT NULL,
                 precio_centavos BIGINT NOT NULL,
-                stock INT NOT NULL CHECK (stock >= 0)
+                stock INT NOT NULL CHECK (stock >= 0) -- Barrera final en SQL contra saldos negativos
             )
             """);
 }
@@ -104,9 +106,11 @@ flowchart LR
 
 ```java
 String ataque = "' OR '1'='1";
+// INSEGURO: concatenar texto altera la consulta y expone todas las filas
 List<Producto> expuestos = dao.buscarInseguroPorNombre(conn, ataque);
 System.out.println("SQLi con concatenación (' OR '1'='1): filas=" + expuestos.size());
 
+// SEGURO: PreparedStatement con '?' trata el parámetro como valor literal, nunca como SQL
 Optional<Producto> seguro = dao.buscarPorSku(conn, ataque);
 System.out.println("PreparedStatement con '?': encontrado=" + seguro.isPresent());
 ```
@@ -153,6 +157,7 @@ j08-jdbc-dao
 **Mapeo limpio dentro de `ProductoDao`:**
 
 ```java
+// Convierte el cursor ResultSet en records inmutables ANTES de cerrar el try-with-resources
 private List<Producto> mapearLista(ResultSet rs) throws SQLException {
     List<Producto> resultado = new ArrayList<>();
     while (rs.next()) {
@@ -286,6 +291,7 @@ public class DemoJdbcTienda {
         }
 
         void descontarStock(Connection conn, String sku, int cantidad) throws SQLException {
+            // AND stock >= ? valida y descuenta atómicamente en BD evitando lecturas obsoletas
             String sql = "UPDATE productos SET stock = stock - ? WHERE sku = ? AND stock >= ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, cantidad);
@@ -300,16 +306,16 @@ public class DemoJdbcTienda {
 
         void transferirPedidoAtomico(Connection conn, String sku1, int cant1, String sku2, int cant2) throws SQLException {
             boolean autoCommitOriginal = conn.getAutoCommit();
-            conn.setAutoCommit(false);
+            conn.setAutoCommit(false); // Agrupa ambos UPDATE en una sola transacción ACID
             try {
                 descontarStock(conn, sku1, cant1);
                 descontarStock(conn, sku2, cant2);
-                conn.commit();
+                conn.commit(); // Solo persiste cambios si ambos productos tuvieron stock
             } catch (RuntimeException | SQLException error) {
-                conn.rollback();
+                conn.rollback(); // Revierte CAF-001 si falló PAN-002
                 throw error;
             } finally {
-                conn.setAutoCommit(autoCommitOriginal);
+                conn.setAutoCommit(autoCommitOriginal); // Deja la conexión limpia para reutilizarla
             }
         }
 

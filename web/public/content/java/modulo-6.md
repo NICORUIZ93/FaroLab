@@ -148,9 +148,10 @@ j06-junit-ciclo-vida
 **Fragmento de ciclo de vida en `InventarioMemoriaTest.java`:**
 
 ```java
+// Nunca `static`: cada @Test recibe su propia instancia nueva antes de ejecutarse
 private InventarioMemoria inventario;
 
-@BeforeEach
+@BeforeEach // Reinicia existencias conocidas para impedir dependencias de orden entre pruebas
 void prepararInventarioFresco() {
     inventario = new InventarioMemoria();
     inventario.registrarStock("CAF-001", 4);
@@ -199,17 +200,19 @@ j06-junit-aserciones
 **Verificación de excepción y estado en `InventarioMemoriaTest.java`:**
 
 ```java
+// assertThrows exige el tipo exacto SinStockException y captura la instancia para validarla
 SinStockException error = assertThrows(
         SinStockException.class,
         () -> inventario.descontarStock("CAF-001", 10)
 );
 
+// assertAll evalúa todas las comprobaciones aunque una falle, dando diagnóstico completo
 assertAll(
         () -> assertEquals("CAF-001", error.getSku()),
         () -> assertEquals(10, error.getSolicitado()),
         () -> assertEquals(4, error.getDisponible()),
         () -> assertEquals("Sin stock para CAF-001: pediste 10, disponible 4", error.getMessage()),
-        () -> assertEquals(4, inventario.consultarStock("CAF-001"))
+        () -> assertEquals(4, inventario.consultarStock("CAF-001")) // Saldo intacto tras fallar
 );
 ```
 
@@ -289,6 +292,7 @@ class InventarioMemoriaTest {
         inventario.registrarStock("CAF-001", 4);
     }
 
+    // @Nested agrupa casos según precondición para producir un árbol legible en reportes
     @Nested
     @DisplayName("cuando hay stock suficiente")
     class CuandoHayStock {
@@ -322,6 +326,7 @@ class InventarioMemoriaTest {
                     () -> inventario.descontarStock("CAF-001", 10)
             );
 
+            // Verificamos los atributos de negocio y que el saldo permaneció en 4
             assertAll(
                     () -> assertEquals("CAF-001", error.getSku()),
                     () -> assertEquals(10, error.getSolicitado()),
@@ -399,6 +404,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DisplayName("Pruebas parametrizadas de SKU y cupones")
 class ValidadorSkuTest {
 
+    // Un único método prueba múltiples valores sin duplicar @Test
     @ParameterizedTest(name = "SKU válido: {0}")
     @ValueSource(strings = {"CAF-001", "PAN-120", "TES-999"})
     void aceptaSkusConFormatoOficial(String sku) {
@@ -406,12 +412,13 @@ class ValidadorSkuTest {
     }
 
     @ParameterizedTest(name = "SKU inválido rechazado: [{0}]")
-    @NullAndEmptySource
+    @NullAndEmptySource // Añade automáticamente null y "" antes de los casos de @ValueSource
     @ValueSource(strings = {"caf-001", "CAF001", "CAFE-001", "CAF-12"})
     void rechazaSkusMalFormados(String sku) {
         assertFalse(ValidadorSku.esValido(sku));
     }
 
+    // @CsvSource mapea cada fila separada por comas a los parámetros (long, String, long)
     @ParameterizedTest(name = "subtotal {0} con cupón {1} => {2}")
     @CsvSource({
             "1000, AURORA10, 900",

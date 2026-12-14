@@ -48,7 +48,9 @@ flowchart LR
 **Archivo — `~/labs/java/tienda-aurora/Hola.java`**
 
 ```java
+// El nombre de la clase pública DEBE coincidir exactamente con el archivo Hola.java
 public class Hola {
+    // Punto de entrada estándar desde donde la JVM arranca la ejecución
     public static void main(String[] args) {
         System.out.println("Hola, bienvenido a Tienda Aurora");
     }
@@ -95,8 +97,9 @@ public class Variables {
     public static void main(String[] args) {
         String cliente = "Ana Gómez";
         int cantidad = 3;
+        // Usamos `long` con sufijo L para guardar dinero exacto en centavos (evita errores de double)
         long precioCentavos = 1490L;
-        boolean envioGratis = cantidad >= 3;
+        boolean envioGratis = cantidad >= 3; // Regla booleana evaluada al asignar
         long totalCentavos = cantidad * precioCentavos;
 
         System.out.println(cliente + " compra " + cantidad + " uds.");
@@ -143,13 +146,15 @@ j00-centavos-texto
 ```java
 public class DineroYTexto {
     public static void main(String[] args) {
+        // double pierde precisión binaria (0.1 + 0.2 != 0.3 exacto)
         double mal = 0.1 + 0.2;
-        long bien = 10L + 20L;
+        long bien = 10L + 20L; // Sumar centavos enteros nunca produce decimales basura
         String entrada = "  café  ";
-        String limpio = entrada.trim().toUpperCase();
+        String limpio = entrada.trim().toUpperCase(); // Normaliza espacios y mayúsculas antes de comparar
 
         System.out.println("Con double (impreciso): " + mal);
         System.out.println("Con centavos long (exacto): " + bien + " centavos");
+        // Siempre compara contenido de Strings con .equals(), nunca con ==
         System.out.println("Texto limpio: [" + limpio + "] | ¿Igual a CAFÉ?: " + limpio.equals("CAFÉ"));
     }
 }
@@ -205,11 +210,13 @@ public class Decisiones {
     public static void main(String[] args) {
         String zona = "SUR";
         long subtotal = 4200L;
+        // switch expresión con flechas (->): devuelve un valor y no requiere break (sin fall-through)
         long envio = switch (zona) {
             case "CENTRO" -> 300L;
-            case "NORTE", "SUR" -> 500L;
-            default -> 800L;
+            case "NORTE", "SUR" -> 500L; // Múltiples etiquetas en una sola rama
+            default -> 800L;              // Obligatorio para cubrir cualquier otro valor
         };
+        // Beneficio comercial sobre umbral mínimo de compra
         if (subtotal >= 5000L) {
             envio = 0L;
         }
@@ -256,6 +263,7 @@ j00-bucles-metodos
 public class BuclesYMetodos {
     public static void main(String[] args) {
         long[] precios = {1490L, 2500L, 990L};
+        // main lee como una historia clara delegando el detalle a métodos pequeños
         long subtotal = sumarCentavos(precios);
         long total = aplicarDescuento(subtotal, 10);
 
@@ -263,6 +271,7 @@ public class BuclesYMetodos {
         System.out.println("Total con 10% dto: " + formatearPesos(total));
     }
 
+    // for-each recorre todos los precios sin riesgo de desbordar índices
     static long sumarCentavos(long[] valores) {
         long suma = 0L;
         for (long valor : valores) {
@@ -271,6 +280,7 @@ public class BuclesYMetodos {
         return suma;
     }
 
+    // Opera enteros antes de dividir para evitar pérdida prematura de precisión
     static long aplicarDescuento(long centavos, int porcentaje) {
         return centavos - (centavos * porcentaje / 100);
     }
@@ -322,8 +332,9 @@ import java.util.Arrays;
 public class ArreglosSeguros {
     public static void main(String[] args) {
         String[] originales = {"Café 500g", "Taza Pro", "Filtro V60"};
+        // Arrays.copyOf duplica el arreglo en memoria para aislar mutaciones posteriores
         String[] copia = Arrays.copyOf(originales, originales.length);
-        copia[0] = "MODIFICADO";
+        copia[0] = "MODIFICADO"; // Solo altera la copia, nunca `originales`
 
         System.out.println("Original intacto: " + Arrays.toString(originales));
         System.out.println("Copia modificada: " + Arrays.toString(copia));

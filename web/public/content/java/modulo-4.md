@@ -41,8 +41,10 @@ import java.nio.file.Path;
 public class DemoNio2 {
     public static void main(String[] args) throws IOException {
         Path directorio = Files.createTempDirectory("aurora-nio");
+        // resolve() une segmentos usando el separador nativo del SO (/ o \) sin concatenar Strings
         Path archivo = directorio.resolve("notas.txt");
 
+        // Siempre pasa StandardCharsets.UTF_8 explícito para no depender del encoding del servidor
         Files.writeString(archivo, "Café Bogotá — Pedido #1 (ñ)", StandardCharsets.UTF_8);
         String contenido = Files.readString(archivo, StandardCharsets.UTF_8);
 
@@ -106,9 +108,10 @@ public class DemoFilesLines {
         Path csv = Files.createTempFile("ventas-aurora", ".csv");
         Files.writeString(csv, "sku,centavos\nCAF-001,1490\nPAN-002,850\nTE-003,1120\n", StandardCharsets.UTF_8);
 
+        // try-with-resources obligatorio: Files.lines mantiene abierto el descriptor en disco
         try (Stream<String> lineas = Files.lines(csv, StandardCharsets.UTF_8)) {
-            long total = lineas.skip(1)
-                    .filter(l -> !l.isBlank())
+            long total = lineas.skip(1)                 // Salta la fila de encabezados
+                    .filter(l -> !l.isBlank())          // Ignora saltos vacíos al final del archivo
                     .mapToLong(l -> Long.parseLong(l.split(",")[1]))
                     .sum();
             System.out.println("Total CSV procesado en streaming: " + total + " centavos");
@@ -155,6 +158,7 @@ j04-json-seguro
 
 ```java
 public class DemoJsonSeguro {
+    // Escapa caracteres de control y comillas antes de incrustar texto de usuario en JSON
     static String escaparJson(String texto) {
         if (texto == null) return "";
         StringBuilder sb = new StringBuilder(texto.length() + 8);
@@ -234,7 +238,9 @@ import java.time.format.DateTimeFormatter;
 
 public class DemoFechas {
     public static void main(String[] args) {
+        // Instant guarda un punto único en la línea temporal UTC (terminado en Z), ideal para BD
         Instant pagoUtc = Instant.parse("2026-12-13T18:30:00Z");
+        // Solo proyectamos a zona horaria IANA al mostrar al usuario final
         ZonedDateTime bogota = pagoUtc.atZone(ZoneId.of("America/Bogota"));
         ZonedDateTime madrid = pagoUtc.atZone(ZoneId.of("Europe/Madrid"));
 
@@ -287,11 +293,13 @@ import java.math.RoundingMode;
 
 public class DemoBigDecimal {
     public static void main(String[] args) {
+        // BigDecimal(0.1) hereda basura binaria de double; SIEMPRE construye desde String
         BigDecimal desdeDouble = new BigDecimal(0.1);
         BigDecimal desdeString = new BigDecimal("0.1");
 
         BigDecimal base = new BigDecimal("149.90");
         BigDecimal tasaIva = new BigDecimal("0.19");
+        // BigDecimal es inmutable: fija escala de 2 decimales con redondeo bancario HALF_EVEN
         BigDecimal iva = base.multiply(tasaIva).setScale(2, RoundingMode.HALF_EVEN);
         BigDecimal total = base.add(iva);
 
@@ -345,6 +353,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class DemoRegex {
+    // Precompilar el Pattern en constante static final evita recompilar la regex dentro de cada iteración
     private static final Pattern SKU_PATTERN = Pattern.compile("^[A-Z]{3}-\\d{3}$");
 
     public static void main(String[] args) {

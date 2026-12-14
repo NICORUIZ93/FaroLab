@@ -42,10 +42,12 @@ flowchart LR
 
 ```java
 class Producto {
+    // Campos privados: nadie desde fuera puede fijar stock = -50
     private final String sku;
     private final long precioCentavos;
     private int stock;
 
+    // El constructor valida invariantes de negocio desde el nacimiento del objeto
     Producto(String sku, long precioCentavos, int stockInicial) {
         if (sku == null || sku.isBlank()) throw new IllegalArgumentException("SKU obligatorio");
         if (precioCentavos <= 0) throw new IllegalArgumentException("Precio debe ser positivo");
@@ -55,6 +57,7 @@ class Producto {
         this.stock = stockInicial;
     }
 
+    // Única puerta segura para mutar stock manteniendo la regla stock >= 0
     public void descontarStock(int unidades) {
         if (unidades <= 0 || unidades > stock) {
             throw new IllegalArgumentException("Sin stock suficiente: pediste " + unidades + ", hay " + stock);
@@ -111,7 +114,9 @@ j01-record
 **Archivo — `DemoRecord.java`**
 
 ```java
+// record genera automáticamente campos final, equals(), hashCode() y toString() por valor
 record LineaPedido(String sku, int cantidad, long precioUnitarioCentavos) {
+    // Constructor compacto: valida parámetros sin repetir `this.sku = sku;`
     LineaPedido {
         if (sku == null || sku.isBlank()) throw new IllegalArgumentException("SKU obligatorio");
         if (cantidad <= 0) throw new IllegalArgumentException("Cantidad debe ser > 0");
@@ -171,6 +176,7 @@ j01-composicion
 **Archivo — `DemoComposicion.java`**
 
 ```java
+// Contrato polimórfico abierto a nuevas estrategias de descuento
 interface ReglaDescuento {
     long aplicar(long totalCentavos);
 }
@@ -182,13 +188,14 @@ class DescuentoPorcentaje implements ReglaDescuento {
         this.porcentaje = porcentaje;
     }
 
-    @Override
+    @Override // Verifica en compilación que sobrescribimos exactamente la firma de la interfaz
     public long aplicar(long totalCentavos) {
         return totalCentavos - (totalCentavos * porcentaje / 100);
     }
 }
 
 class Caja {
+    // Composición: recibe cualquier implementación sin heredar subclases rígidas
     private final ReglaDescuento regla;
 
     Caja(ReglaDescuento regla) {
@@ -202,7 +209,7 @@ class Caja {
 
 public class DemoComposicion {
     public static void main(String[] args) {
-        Caja cajaNormal = new Caja(total -> total);
+        Caja cajaNormal = new Caja(total -> total); // Estrategia trivial vía lambda sin crear clase extra
         Caja cajaVip = new Caja(new DescuentoPorcentaje(15));
         System.out.println("Normal: " + cajaNormal.cobrar(10000L));
         System.out.println("VIP 15%: " + cajaVip.cobrar(10000L));
@@ -254,6 +261,7 @@ flowchart TD
 **Archivo — `DemoSealed.java`**
 
 ```java
+// sealed restringe los únicos subtipos permitidos; así switch verifica exhaustividad en javac
 sealed interface MetodoPago permits Efectivo, Tarjeta, Transferencia {}
 record Efectivo(long montoRecibido) implements MetodoPago {}
 record Tarjeta(String ultimosCuatro, int cuotas) implements MetodoPago {}
@@ -261,6 +269,7 @@ record Transferencia(String banco, String referencia) implements MetodoPago {}
 
 public class DemoSealed {
     static String describir(MetodoPago pago) {
+        // Sin rama default: si mañana agregas PSE a permits, el compilador avisa aquí
         return switch (pago) {
             case Efectivo e -> "Efectivo recibido: " + e.montoRecibido() + " centavos";
             case Tarjeta t -> "Tarjeta ****" + t.ultimosCuatro() + " en " + t.cuotas() + " cuotas";
@@ -317,8 +326,9 @@ record PagoTarjeta(String franquicia, int cuotas, long centavos) implements Pago
 
 public class DemoPatternMatching {
     static long calcularComision(Pago pago) {
+        // Desestructura el record directo en el case; los casos con guarda `when` van primero
         return switch (pago) {
-            case PagoEfectivo(long c) when c >= 50_000 -> 0L;
+            case PagoEfectivo(long c) when c >= 50_000 -> 0L; // Específico antes del caso general
             case PagoEfectivo(long c) -> 100L;
             case PagoTarjeta(String f, int cuotas, long c) when cuotas > 6 -> (c * 5) / 100;
             case PagoTarjeta(String f, int cuotas, long c) -> (c * 2) / 100;
@@ -371,6 +381,7 @@ j01-enum
 
 ```java
 enum EstadoPedido {
+    // Cada constante fija sus propias reglas de negocio en lugar de repartir `if` por el código
     CREADO(true, false),
     PAGADO(true, true),
     ENVIADO(false, true),
@@ -379,6 +390,7 @@ enum EstadoPedido {
     private final boolean cancelable;
     private final boolean reembolsable;
 
+    // Constructor implícitamente privado en enum: nadie puede crear estados nuevos fuera de aquí
     EstadoPedido(boolean cancelable, boolean reembolsable) {
         this.cancelable = cancelable;
         this.reembolsable = reembolsable;
@@ -441,6 +453,7 @@ import java.util.List;
 
 record PedidoInmutable(String id, List<String> items) {
     PedidoInmutable {
+        // Copia defensiva inmodificable: impide mutar el pedido si cambian la lista original afuera
         items = List.copyOf(items);
     }
 }
@@ -449,7 +462,7 @@ public class DemoInmutabilidad {
     public static void main(String[] args) {
         List<String> carrito = new ArrayList<>(List.of("CAF-001", "PAN-002"));
         PedidoInmutable pedido = new PedidoInmutable("PED-10", carrito);
-        carrito.add("HACK-999");
+        carrito.add("HACK-999"); // Solo afecta a la lista externa, ya no a `pedido`
         System.out.println("Carrito externo: " + carrito);
         System.out.println("Pedido protegido: " + pedido.items());
     }
@@ -499,6 +512,7 @@ class PedidoConAnidada {
         this.id = id;
     }
 
+    // `static class` NO guarda referencia oculta `this$0` hacia PedidoConAnidada (evita retener memoria)
     static class Resumen {
         private final String texto;
 

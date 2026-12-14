@@ -48,6 +48,7 @@ public record Producto(String sku, String nombre, long precioCentavos, int stock
 ```java
 package com.aurora.finalapp;
 
+// Modelo cerrado de respuesta: obliga a manejar éxito y rechazo sin usar excepciones como flujo
 public sealed interface ResultadoReserva permits ResultadoReserva.Aprobada, ResultadoReserva.Rechazada {
     record Aprobada(String sku, int cantidad, int stockRestante) implements ResultadoReserva {}
     record Rechazada(String sku, String motivo) implements ResultadoReserva {}
@@ -212,6 +213,7 @@ public class TiendaAuroraFinalApp {
             return new ResultadoReserva.Rechazada(sku, "Cantidad inválida");
         }
         try (Connection conn = DriverManager.getConnection(JDBC_URL, "sa", "")) {
+            // Desactiva autocommit para agrupar UPDATE condicional y lectura en una transacción
             conn.setAutoCommit(false);
             try {
                 try (PreparedStatement ps = conn.prepareStatement(
@@ -219,6 +221,7 @@ public class TiendaAuroraFinalApp {
                     ps.setInt(1, cantidad);
                     ps.setString(2, sku);
                     ps.setInt(3, cantidad);
+                    // El filtro stock >= ? en SQL garantiza cero sobreventa sin locks de aplicación
                     if (ps.executeUpdate() == 0) {
                         conn.rollback();
                         return new ResultadoReserva.Rechazada(sku, "Sin stock suficiente");
@@ -260,6 +263,7 @@ public class TiendaAuroraFinalApp {
     }
 
     static void probarConcurrenciaCeroSobreventa() throws Exception {
+        // Barrera de arranque para disparar los 5 virtual threads al mismo milisegundo
         CountDownLatch salidaSimultanea = new CountDownLatch(1);
         AtomicInteger aprobadas = new AtomicInteger();
         AtomicInteger rechazadas = new AtomicInteger();
@@ -270,6 +274,7 @@ public class TiendaAuroraFinalApp {
                 futuros.add(pool.submit(() -> {
                     salidaSimultanea.await();
                     ResultadoReserva res = reservarAtomico("CAF-001", 1);
+                    // Switch exhaustivo sobre sealed interface evita olvidar variantes
                     switch (res) {
                         case ResultadoReserva.Aprobada a -> aprobadas.incrementAndGet();
                         case ResultadoReserva.Rechazada r -> rechazadas.incrementAndGet();
@@ -307,6 +312,7 @@ public class TiendaAuroraFinalApp {
         }
 
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 18086), 0);
+        // Un virtual thread por petición HTTP evita bloquear el pool bajo I/O JDBC
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
 
         server.createContext("/api/catalogo", ex -> {
@@ -350,6 +356,7 @@ public class TiendaAuroraFinalApp {
             }
         });
 
+        // Apaga el servidor HTTP ordenadamente al recibir SIGTERM
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             server.stop(1);
             System.out.println("Apagado limpio de TiendaAuroraFinalApp (SIGTERM)");

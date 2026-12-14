@@ -43,17 +43,21 @@ flowchart LR
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
              version="3.1">
+    <!-- RESOURCE_LOCAL delega control explícito de transacciones a EntityTransaction -->
     <persistence-unit name="aurora-pu" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>com.aurora.jpa.CategoriaEntity</class>
         <class>com.aurora.jpa.ProductoEntity</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <!-- DB_CLOSE_DELAY=-1 conserva datos en memoria entre múltiples EntityManager -->
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:aurora_jpa;DB_CLOSE_DELAY=-1"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
+            <!-- create-drop recrea esquema limpio por ejecución en entorno de laboratorio -->
             <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
             <property name="hibernate.show_sql" value="false"/>
+            <!-- Habilita conteo de consultas preparadas para auditar problemas N+1 -->
             <property name="hibernate.generate_statistics" value="true"/>
         </properties>
     </persistence-unit>
@@ -92,10 +96,12 @@ public class ProductoEntity {
     @Column(nullable = false)
     private long precioCentavos;
 
+    // LAZY evita traer la categoría en cada SELECT cuando solo consultas productos
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "categoria_id")
     private CategoriaEntity categoria;
 
+    // Constructor sin argumentos exigido por Hibernate para instanciar proxies por reflexión
     protected ProductoEntity() {
     }
 
@@ -273,9 +279,11 @@ public class CategoriaEntity {
     @Column(nullable = false, unique = true)
     private String nombre;
 
+    // mappedBy delega la FK a ProductoEntity; LAZY evita cargar toda la lista por defecto
     @OneToMany(mappedBy = "categoria", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<ProductoEntity> productos = new ArrayList<>();
 
+    // Requerido por el proveedor JPA para materializar entidades desde ResultSet
     protected CategoriaEntity() {
     }
 
@@ -283,6 +291,7 @@ public class CategoriaEntity {
         this.nombre = nombre;
     }
 
+    // Mantiene sincronizados ambos lados de la relación en memoria antes del flush
     public void agregarProducto(ProductoEntity producto) {
         productos.add(producto);
         producto.asignarCategoria(this);

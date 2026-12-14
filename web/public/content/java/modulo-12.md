@@ -32,6 +32,7 @@ j12-builder-invariantes
 
 ```java
 public ConfiguracionEnvio build() {
+    // Valida invariantes antes de construir el objeto inmutable y no al usar setters
     if (destino == null || destino.isBlank()) {
         throw new IllegalStateException("El destino es obligatorio");
     }
@@ -95,11 +96,13 @@ flowchart LR
 **Uso verificado en `DemoPatronesAurora.java`:**
 
 ```java
+// Tabla inmutable de estrategias que evita if/switch extensos por perfil de cliente
 Map<String, UnaryOperator<Long>> estrategias = Map.of(
         "ESTANDAR", m -> m,
         "VIP", m -> Math.round(m * 0.85),
         "MAYORISTA", m -> Math.round(m * 0.75)
 );
+// Respaldo seguro a ESTANDAR si llega una categoría desconocida
 long trasEstrategia = estrategias.getOrDefault("VIP", estrategias.get("ESTANDAR")).apply(1495L);
 System.out.println("Strategy VIP sobre 1495: " + trasEstrategia);
 ```
@@ -197,9 +200,11 @@ j12-superficie-publica
 | Menos métodos `public` | Facilita evolucionar implementaciones internas con cero regresiones | Cada firma pública accidental requiere mantenerla entre versiones |
 
 ```java
+// Contrato común compartido entre el componente base y sus decoradores
 public interface CotizadorPrecio {
     long calcular(long montoCentavos);
 
+    // Fábrica estática para entregar el cotizador base sin exponer la implementación
     static CotizadorPrecio base() {
         return new CotizadorBase();
     }

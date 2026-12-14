@@ -41,10 +41,10 @@ import java.util.function.Supplier;
 
 public class DemoLambdas {
     public static void main(String[] args) {
-        Predicate<Long> esVentaAlta = centavos -> centavos >= 10_000L;
-        Function<Long, String> formatear = c -> String.format("$%.2f", c / 100.0);
-        Consumer<String> imprimir = msg -> System.out.println("Ticket -> " + msg);
-        Supplier<String> moneda = () -> "COP";
+        Predicate<Long> esVentaAlta = centavos -> centavos >= 10_000L;            // T -> boolean
+        Function<Long, String> formatear = c -> String.format("$%.2f", c / 100.0); // T -> R
+        Consumer<String> imprimir = msg -> System.out.println("Ticket -> " + msg); // T -> void
+        Supplier<String> moneda = () -> "COP";                                     // () -> T
 
         long total = 14_900L;
         System.out.println("¿Venta alta?: " + esVentaAlta.test(total));
@@ -96,13 +96,14 @@ public class DemoComposicionFuncional {
     public static void main(String[] args) {
         Predicate<Long> esPositivo = monto -> monto > 0;
         Predicate<Long> menorQueTope = monto -> monto <= 50_000L;
-        Predicate<Long> rangoValido = esPositivo.and(menorQueTope);
+        Predicate<Long> rangoValido = esPositivo.and(menorQueTope); // Combina reglas sin duplicar condiciones
 
         Function<Long, Long> aplicarIva19 = c -> (c * 119) / 100;
         Function<Long, Long> restarCupon500 = c -> c - 500L;
 
         System.out.println("¿10000 en rango?: " + rangoValido.test(10_000L));
         System.out.println("Fuera de rango (negate): " + rangoValido.negate().test(80_000L));
+        // andThen ejecuta en orden de lectura (IVA -> cupón); compose invierte el orden (cupón -> IVA)
         System.out.println("andThen (primero IVA, luego cupón): " + aplicarIva19.andThen(restarCupon500).apply(10_000L));
         System.out.println("compose (primero cupón, luego IVA): " + aplicarIva19.compose(restarCupon500).apply(10_000L));
     }
@@ -172,6 +173,7 @@ public class DemoStreams {
                 new VentaAurora("TE-003", "Bebidas", 11_200L)
         );
 
+        // filter antes de sorted evita ordenar elementos que luego serán descartados
         List<String> bebidasOrdenadas = ventas.stream()
                 .filter(v -> v.categoria().equals("Bebidas"))
                 .sorted(Comparator.comparingLong(VentaAurora::centavos).reversed())
@@ -180,6 +182,7 @@ public class DemoStreams {
 
         System.out.println("Bebidas de mayor a menor: " + bebidasOrdenadas);
 
+        // Un Stream solo admite una operación terminal; reutilizarlo lanza IllegalStateException
         Stream<VentaAurora> flujo = ventas.stream();
         System.out.println("Conteo inicial: " + flujo.count());
         try {
@@ -245,6 +248,7 @@ public class DemoCollectors {
                 new VentaCategoria("CRO-004", "Panadería", 6_500L)
         );
 
+        // TreeMap::new ordena las categorías alfabéticamente mientras summarizingLong calcula conteo, suma y máximo
         Map<String, LongSummaryStatistics> reporte = ventas.stream()
                 .collect(Collectors.groupingBy(
                         VentaCategoria::categoria,
@@ -313,7 +317,9 @@ public class DemoOptional {
     }
 
     public static void main(String[] args) {
+        // orElse evalúa calcularPorDefecto SIEMPRE, incluso cuando "CAF-001" sí existe
         long presenteOrElse = buscarPrecio("CAF-001").orElse(calcularPorDefecto("orElse ansioso"));
+        // orElseGet solo ejecuta el Supplier si el Optional realmente está vacío
         long presenteOrElseGet = buscarPrecio("CAF-001").orElseGet(() -> calcularPorDefecto("orElseGet perezoso"));
         long ausente = buscarPrecio("INEXISTENTE").orElseGet(() -> calcularPorDefecto("SKU faltante"));
 

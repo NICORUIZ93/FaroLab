@@ -50,8 +50,11 @@ import java.util.Set;
 
 public class DemoColecciones {
     public static void main(String[] args) {
+        // List conserva orden de inserción y admite elementos repetidos (ítems escaneados)
         List<String> carrito = new ArrayList<>(List.of("CAF-001", "PAN-002", "CAF-001"));
+        // LinkedHashSet elimina duplicados automáticamente preservando el orden de aparición
         Set<String> skusUnicos = new LinkedHashSet<>(carrito);
+        // HashMap asocia cada SKU único a su precio en tiempo promedio O(1)
         Map<String, Long> catalogoPrecios = new HashMap<>(Map.of(
                 "CAF-001", 1490L,
                 "PAN-002", 850L
@@ -125,6 +128,7 @@ class ClaveMutable {
     }
 }
 
+// Clave inmutable: su equals() y hashCode() nunca cambian tras guardarla en HashMap
 record ClaveSku(String codigo) {}
 
 public class DemoClaveMutable {
@@ -132,7 +136,7 @@ public class DemoClaveMutable {
         Map<ClaveMutable, Long> mapaRoto = new HashMap<>();
         ClaveMutable clave = new ClaveMutable("CAF-001");
         mapaRoto.put(clave, 1490L);
-        clave.codigo = "CAF-999";
+        clave.codigo = "CAF-999"; // ¡Error! Cambia el hashCode después de insertar y el Map ya no la halla
         System.out.println("Tras mutar la clave (hashCode cambió): " + mapaRoto.get(clave));
 
         Map<ClaveSku, Long> mapaSeguro = new HashMap<>();
@@ -189,12 +193,14 @@ flowchart LR
 **Archivo — `DemoExcepciones.java`**
 
 ```java
+// Excepción propia de dominio: transporta SKU, pedido y disponible con claridad
 class StockInsuficienteException extends Exception {
     StockInsuficienteException(String sku, int pedido, int disponible) {
         super("Sin stock para " + sku + ": pediste " + pedido + ", disponible " + disponible);
     }
 }
 
+// AutoCloseable permite cerrar el recurso automáticamente al salir del try-with-resources
 class LectorInventario implements AutoCloseable {
     private final String origen;
 
@@ -218,6 +224,7 @@ class LectorInventario implements AutoCloseable {
 
 public class DemoExcepciones {
     public static void main(String[] args) {
+        // close() se ejecuta automáticamente antes de entrar al bloque catch
         try (LectorInventario lector = new LectorInventario("bodega-norte")) {
             lector.despachar("CAF-001", 10, 4);
         } catch (StockInsuficienteException ex) {

@@ -134,11 +134,13 @@ public class ServidorDiagnostico {
         boolean modoEspera = args.length > 0 && "--esperar".equals(args[0]);
         CountDownLatch apagado = new CountDownLatch(1);
 
+        // Registra apagado ordenado para drenar recursos antes de recibir SIGTERM
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Apagado limpio SIGTERM ejecutado (recursos liberados)");
             apagado.countDown();
         }, "aurora-shutdown-hook"));
 
+        // Mantiene ventana acotada de 8 bloques para evitar fuga artificial de heap
         List<byte[]> bloques = new ArrayList<>();
         for (int i = 0; i < 64; i++) {
             bloques.add(new byte[64 * 1024]);
@@ -149,6 +151,7 @@ public class ServidorDiagnostico {
         System.out.println("ServidorDiagnostico activo PID=" + ProcessHandle.current().pid()
                 + ", maxHeapMB=" + (Runtime.getRuntime().maxMemory() / (1024 * 1024)));
 
+        // Bloquea indefinidamente en modo inspección para perfilar con jcmd/jstat
         if (modoEspera) {
             apagado.await();
         } else {

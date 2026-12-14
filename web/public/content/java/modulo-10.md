@@ -39,6 +39,7 @@ import java.util.concurrent.TimeUnit;
 
 public class DemoExecutorShutdown {
     public static void main(String[] args) throws Exception {
+        // Pool acotado a 2 hilos para no saturar CPU ante ráfagas de cotizaciones
         ExecutorService pool = Executors.newFixedThreadPool(2);
         try {
             Callable<String> cotizacion = () -> {
@@ -46,8 +47,10 @@ public class DemoExecutorShutdown {
                 return "CAF-001 cotizado en " + Thread.currentThread().getName();
             };
             Future<String> futuro = pool.submit(cotizacion);
+            // Timeout evita bloqueo infinito si una tarea externa se cuelga
             System.out.println(futuro.get(2, TimeUnit.SECONDS));
         } finally {
+            // Rechaza nuevas tareas y espera drenar las activas antes de forzar cierre
             pool.shutdown();
             if (!pool.awaitTermination(2, TimeUnit.SECONDS)) {
                 pool.shutdownNow();
@@ -105,20 +108,25 @@ import java.util.concurrent.TimeUnit;
 
 public class DemoCompletableFuture {
     public static void main(String[] args) {
+        // Consulta precio base en paralelo mientras se cotiza el envío externo
         CompletableFuture<Long> precioCatalogo = CompletableFuture.supplyAsync(() -> 1490L);
         CompletableFuture<Long> envioExpress = CompletableFuture.supplyAsync(() -> {
             try {
                 Thread.sleep(300);
             } catch (InterruptedException ignored) {
+                // Restaura flag de interrupción para cooperar con cancelaciones
                 Thread.currentThread().interrupt();
             }
             return 500L;
+        // Corta la espera a 100 ms para no degradar latencia del checkout
         }).orTimeout(100, TimeUnit.MILLISECONDS)
+                // Fallback seguro: usa tarifa estándar si el proveedor vence o falla
                 .exceptionally(err -> {
                     System.out.println("Timeout proveedor envío -> usando tarifa estándar");
                     return 300L;
                 });
 
+        // Combina ambas ramas al completarse sin bloquear hilos manualmente
         long total = precioCatalogo.thenCombine(envioExpress, Long::sum).join();
         System.out.println("Total combinado con respaldo: " + total + " centavos");
     }
@@ -186,7 +194,9 @@ public class DemoVirtualThreads {
         Instant inicio = Instant.now();
         List<Future<Boolean>> tareas = new ArrayList<>();
 
+        // try-with-resources espera a que terminen todos los virtual threads antes de salir
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            // Un hilo virtual por tarea bloqueante evita crear cientos de hilos de SO
             for (int i = 0; i < 200; i++) {
                 tareas.add(executor.submit(() -> {
                     Thread.sleep(50);
@@ -195,6 +205,7 @@ public class DemoVirtualThreads {
             }
         }
 
+        // Recopila confirmación de que cada tarea corrió en un virtual thread real
         long virtuales = 0;
         for (Future<Boolean> f : tareas) {
             if (f.get()) {
@@ -308,7 +319,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class DemoCarreraVsAtomico {
+    // volatile garantiza visibilidad entre hilos, pero ++ sigue sin ser atómico
     private static volatile int contadorVolatile = 0;
+    // AtomicInteger usa CAS en hardware para incrementos sin lock ni pérdida de updates
     private static final AtomicInteger contadorAtomico = new AtomicInteger(0);
 
     public static void main(String[] args) throws InterruptedException {
@@ -318,8 +331,10 @@ public class DemoCarreraVsAtomico {
         for (int h = 0; h < 8; h++) {
             Thread t = Thread.ofPlatform().start(() -> {
                 for (int i = 0; i < 5000; i++) {
+                    // Lectura-modificación-escritura no atómica: perderá incrementos bajo contención
                     contadorVolatile++;
                     contadorAtomico.incrementAndGet();
+                    // merge ejecuta suma atómica por clave dentro del segmento bloqueado
                     ventasPorSku.merge("CAF-001", 1, Integer::sum);
                 }
             });

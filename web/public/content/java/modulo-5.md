@@ -32,6 +32,7 @@ j05-gradle-estructura
 
 ```kotlin
 plugins {
+    // java-library habilita compilación, JAR y visibilidad explícita api vs implementation
     `java-library`
 }
 
@@ -39,16 +40,19 @@ group = "com.aurora"
 version = "1.0.0"
 
 repositories {
+    // Origen estándar donde Gradle descarga JUnit 5 y Mockito
     mavenCentral()
 }
 
 java {
+    // Fija Java 25 aunque el equipo o servidor CI tenga otro JDK en PATH
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 dependencies {
+    // BOM alinea versiones compatibles entre módulos de JUnit 5
     testImplementation(platform("org.junit:junit-bom:5.12.1"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -57,6 +61,7 @@ dependencies {
 }
 
 tasks.test {
+    // Obligatorio en Gradle para descubrir y correr @Test de JUnit 5
     useJUnitPlatform()
 }
 ```
@@ -173,6 +178,7 @@ j05-gradle-run
 
 ```kotlin
 plugins {
+    // application añade la tarea :run para ejecutar `main` directo desde Gradle
     application
 }
 
@@ -190,13 +196,16 @@ java {
 }
 
 dependencies {
+    // Dependencia interna acíclica: :app usa :dominio, nunca al revés
     implementation(project(":dominio"))
 }
 
 application {
+    // Punto de entrada invocado por `./gradlew :app:run`
     mainClass = "com.aurora.app.TiendaAuroraApp"
 }
 
+// Tarea personalizada para inspeccionar metadatos y módulos activos
 tasks.register("resumenProyecto") {
     group = "aurora"
     description = "Muestra metadata y dependencias del submódulo ejecutable"
@@ -231,10 +240,12 @@ public class TiendaAuroraApp {
         inventario.registrarStock("CAF-001", 10);
         inventario.registrarStock("PAN-002", 8);
 
+        // Puertos externos implementados con lambdas locales para probar en vivo desde consola
         PasarelaPago pasarelaLocal = (correo, monto) -> "TX-AUR-" + monto;
         NotificadorCliente notificadorConsola = recibo ->
                 System.out.println("[CORREO SIMULADO -> " + recibo.correoCliente() + "] Ref=" + recibo.referenciaPago());
 
+        // Orquesta el dominio puro (:dominio) junto a los adaptadores concretos de :app
         ProcesadorPedido procesador = new ProcesadorPedido(
                 inventario,
                 new CalculadoraPedido(),
@@ -366,6 +377,7 @@ public class ProcesadorPedido {
         long conDescuento = calculadora.aplicarCupon(subtotal, cupon);
         long totalFinal = calculadora.calcularTotalConIva(conDescuento);
 
+        // Descuenta stock antes de cobrar y recuerda qué líneas se descontaron por si falla el pago
         List<LineaPedido> descontadas = new ArrayList<>();
         for (LineaPedido linea : lineas) {
             inventario.descontarStock(linea.producto().sku(), linea.cantidad());
@@ -378,6 +390,7 @@ public class ProcesadorPedido {
             notificador.enviarRecibo(recibo);
             return recibo;
         } catch (RuntimeException error) {
+            // Compensación: si falla la pasarela, devuelve el stock para no dejar saldo inconsistente
             for (LineaPedido linea : descontadas) {
                 inventario.registrarStock(linea.producto().sku(), linea.cantidad());
             }
@@ -430,6 +443,7 @@ j05-gradle-vs-maven
     <version>1.0.0</version>
 
     <properties>
+        <!-- Equivalente en Maven al bloque java.toolchain(25) de Gradle -->
         <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
@@ -438,6 +452,7 @@ j05-gradle-vs-maven
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.13.4</version>
+            <!-- Equivalente en Maven a testImplementation(...) en Gradle -->
             <scope>test</scope>
         </dependency>
     </dependencies>
