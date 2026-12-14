@@ -18,6 +18,15 @@ Un **componente** (component) es una pieza de la página con su propio HTML, su 
 a04-component
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@Component({ … })` | Convierte la clase en algo que Angular sabe dibujar | La clase es TypeScript normal y Angular no la reconoce como componente |
+| `templateUrl` o `template` | Dice qué HTML dibuja el componente | Sin plantilla, el build falla con `NG2001` |
+| `export class` | Permite importar el componente desde otros archivos | Ningún otro componente podría usarlo |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tu primera página propia**
@@ -91,6 +100,8 @@ export class App {}
 1. Deja `src/app/app.html` como en el ejemplo 1, guarda y ejecuta `ng build`. Debes ver: `▲ [WARNING] NG8113: All imports are unused`, y en `localhost:4200`, solo «Panadería La Espiga».
 2. Cambia `src/app/app.ts` por el del ejemplo 2, guarda y ejecuta `ng build` otra vez. Debes ver: ya no aparece ningún `WARNING`, y la página sigue con «Panadería La Espiga».
 
+3. **Rompe y comprueba · 2 min:** en `app.ts` borra la línea `templateUrl: './app.html',` y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG2001: @Component is missing a template.`, que pide agregar `template` o `templateUrl`. Vuelve a poner la línea y el build termina bien.
+
 **Si no ves eso:** la página sigue mostrando «Hello, mi-primera-app» → cambiaste otro archivo o no guardaste `app.html`; abre `src/app/app.html` y guarda con Ctrl + S. `ng build` dice que no encuentra el proyecto → la terminal está fuera de `mi-primera-app`; entra con `cd`.
 
 ### Tema 2: template y templateUrl · Básico · 15 min
@@ -104,6 +115,15 @@ El HTML de un componente se llama su **plantilla** (template). Puede vivir en un
 ```animacion
 a04-template
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `templateUrl` | Pone el HTML en un archivo aparte, cómodo para plantillas largas | Todo el HTML tendría que ir dentro de un texto en el `.ts` |
+| `template` | Pone el HTML dentro del `.ts`, útil para plantillas cortas | Habría un archivo `.html` extra para dos líneas |
+| `{{ nombre }}` | Muestra en el HTML un dato de la clase | El texto quedaría fijo y no cambiaría con los datos |
+
 
 Más ejemplos, de a un escalón:
 
@@ -202,6 +222,8 @@ Así lo deja la CLI: el HTML va en `template` y el CSS (vacío) en `styles`. En 
 2. Deja `nombre` como estaba, copia el `app.ts` del ejemplo 2 y guarda. Debes ver: «Panadería La Espiga» y debajo «Pan fresco todos los días».
 3. Ejecuta `ng g c aviso --inline-template --inline-style`. Debes ver: solo dos líneas `CREATE`: `aviso.spec.ts` y `aviso.ts`.
 
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 agrega, además de `templateUrl`, la línea `template: '<h1>Hola</h1>',` y guarda. Debes ver: la página sigue mostrando lo de `app.html` y no aparece ningún aviso; Angular no te advierte que escribiste las dos. Deja solo una de las dos opciones.
+
 **Si no ves eso:** la página muestra literalmente `{{ nombre }}` en vez del texto → escribiste mal las llaves o el nombre; deben ser dos llaves a cada lado y el mismo nombre de la clase. En el paso 2 no aparece el párrafo → dejaste `templateUrl` además de `template`; con los dos, Angular usa el archivo: borra `templateUrl`.
 
 ### Tema 3: styles y styleUrl · Básico · 15 min
@@ -215,6 +237,15 @@ El CSS de un componente va en el archivo que indica `styleUrl` o dentro del `.ts
 ```animacion
 a04-styles
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `styleUrl` | Conecta un archivo CSS solo para este componente | Los estilos tendrían que ir en `styles.css` y afectarían a toda la página |
+| `styles` | Pone el CSS dentro del `.ts` | Habría un archivo aparte para pocas reglas |
+| `src/styles.css` | Estilos globales para toda la app | No habría un lugar para la letra o los colores generales |
+
 
 Más ejemplos, de a un escalón:
 
@@ -300,6 +331,8 @@ Todo el texto pasa a una letra sin remates (`sans-serif`), en todos los componen
 2. Cambia `app.ts` por el del ejemplo 2 (con `styles`) y guarda. Debes ver: el título sigue café.
 3. Vuelve al `app.ts` con `styleUrl` y pon el `body` del ejemplo 3 en `src/styles.css`. Debes ver: todo el texto cambia a una letra sin remates y el título sigue café.
 
+4. **Rompe y comprueba · 2 min:** en `app.ts` cambia `styleUrl: './app.css'` por `styleUrl: './app.scss'` (un archivo que no existe) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG2008: Could not find stylesheet file './app.scss'.` Vuelve a `./app.css` y el build termina bien.
+
 **Si no ves eso:** el título no se pone café → el `app.ts` no tiene `styleUrl: './app.css'` o la regla quedó en `src/styles.css` con un error de escritura; revisa que diga `color: brown;`. La letra no cambia en el paso 3 → pusiste la regla en `app.css`; la de `body` va en `src/styles.css`.
 
 ### Tema 4: selector · Básico · 10 min
@@ -313,6 +346,15 @@ El **selector** es el nombre de la etiqueta del componente: donde Angular encuen
 ```animacion
 a04-selector
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `selector` | Es el nombre de la etiqueta con que se usa el componente | No habría forma de ponerlo en una plantilla |
+| Prefijo `app-` | Evita chocar con etiquetas reales de HTML | Un nombre como `header` se confundiría con la etiqueta del navegador |
+| Una etiqueta por uso | Cada `<app-tarjeta-producto />` crea una tarjeta independiente | Habría que copiar el HTML de la tarjeta cada vez |
+
 
 Más ejemplos, de a un escalón:
 
@@ -428,6 +470,8 @@ La etiqueta es lo que diga `selector`. Si cambias uno y no el otro, sale el erro
 2. Copia el `app.ts` y el `app.html` del ejemplo 2 y guarda. Debes ver: «tarjeta-producto works!» dos veces.
 3. Cambia el selector a `'app-producto'` y la etiqueta en `app.html`, como en el ejemplo 3. Debes ver: otra vez «tarjeta-producto works!» dos veces.
 
+4. **Rompe y comprueba · 2 min:** en `tarjeta-producto.ts` cambia el selector a `'app-producto'`, pero deja `app.html` con `<app-tarjeta-producto />`, y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'app-tarjeta-producto' is not a known element:`. Al cambiar el selector hay que cambiar también cada etiqueta que lo usa. Devuelve el selector y el error desaparece.
+
 **Si no ves eso:** la terminal muestra `NG8001` en el paso 3 → cambiaste el selector y no la etiqueta, o al revés; los dos deben decir lo mismo. La tarjeta sale una sola vez → escribiste la etiqueta una sola vez en `app.html`.
 
 ### Tema 5: imports · Básico · 20 min
@@ -441,6 +485,15 @@ Para usar un componente dentro de otro, el que lo usa necesita dos cosas en su `
 ```animacion
 a04-imports
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `import { … } from './…'` | Trae la clase desde su archivo (TypeScript) | El compilador no encuentra la clase: `TS2307` o `TS2304` |
+| `imports: [ … ]` del componente | Autoriza a la plantilla a usar esos componentes | La etiqueta no se reconoce: `NG8001` |
+| Aviso `NG8113` | Señala imports que la plantilla no usa | Se cargaría código que nadie usa |
+
 
 Más ejemplos, de a un escalón:
 
@@ -555,6 +608,8 @@ El aviso NG8113 desaparece. En tu página, «Hoy hay pan recién horneado» sale
 2. Copia el `aviso.ts` y el `app.ts` del ejemplo 2 y ejecuta `ng build`. Debes ver: `▲ [WARNING] NG8113: Aviso is not used within the template of App`.
 3. Agrega `<app-aviso />` como en el ejemplo 3 y guarda. Debes ver: «Hoy hay pan recién horneado» en verde, y al repetir `ng build`, el aviso `NG8113` ya no sale.
 
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 cambia la ruta del import a `'./tarjeta-producto/tarjeta'` y ejecuta `ng build`. Debes ver: `✘ [ERROR] Could not resolve "./tarjeta-producto/tarjeta"` y `TS2307: Cannot find module './tarjeta-producto/tarjeta'`. La ruta debe llevar el nombre exacto del archivo, sin `.ts`. Corrígela y el build termina bien.
+
 **Si no ves eso:** la terminal dice que no encuentra el módulo `./aviso/aviso` → no generaste `Aviso` en el tema 2; ejecuta `ng g c aviso --inline-template --inline-style`. Sale el texto pero no en verde → el `styles` de `aviso.ts` no se guardó; guárdalo y mira de nuevo.
 
 ### Tema 6: Encapsulación de estilos (ViewEncapsulation) · Intermedio · 20 min
@@ -568,6 +623,15 @@ La **encapsulación de estilos** (ViewEncapsulation) hace que el CSS de un compo
 ```animacion
 a04-encapsulacion
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Encapsulación `Emulated` (por defecto) | Marca cada elemento con un atributo `_ngcontent-…` para que el CSS solo le aplique a su componente | Un estilo de un componente pintaría elementos de otros |
+| `ViewEncapsulation.None` | Vuelve globales los estilos del componente | Sin quererlo, un `h1` azul de la tarjeta pintaría todos los `h1` |
+| Import de `ViewEncapsulation` | La enumeración viene de `@angular/core` | El compilador no reconoce el nombre: `TS2304` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -649,6 +713,8 @@ El título de `App` se pone azul, aunque la regla está en la tarjeta (sin la l�
 2. Presiona F12, pestaña Elements, y selecciona «Texto de App». Debes ver: un atributo que empieza con `_ngcontent-ng-c` (el número cambia en tu proyecto).
 3. Copia el CSS y el `.ts` de la tarjeta del ejemplo 2 y guarda. Debes ver: «Panadería La Espiga» en azul. Borra la línea `encapsulation` y el título vuelve a negro.
 
+4. **Rompe y comprueba · 2 min:** en el `tarjeta-producto.ts` del ejemplo 2 quita `ViewEncapsulation` de la primera línea (deja solo `Component`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'ViewEncapsulation'.` Vuelve a importarlo y el build termina bien.
+
 **Si no ves eso:** en el paso 1 «Precio: 2500» también sale rojo → la regla quedó en `src/styles.css`, que es global; muévela a `app.css`. En el paso 3 el título no se pone azul → `tarjeta-producto.css` no se guardó o la tarjeta no está en `app.html`; sin la tarjeta en la página, su CSS no se carga.
 
 ### Tema 7: :host · Intermedio · 15 min
@@ -662,6 +728,17 @@ El título de `App` se pone azul, aunque la regla está en la tarjeta (sin la l�
 ```animacion
 a04-host
 ```
+
+![Captura real: la tarjeta con :host, display: block y borde color arena alrededor de «Pan de bono» y «Precio: 2500»](./figures/m04-tarjeta-host.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `:host` | Selecciona la propia etiqueta del componente (`<app-tarjeta-producto>`) | No habría forma de darle borde o margen a la tarjeta completa desde su CSS |
+| `display: block` | Las etiquetas de componentes son `inline`; así ocupan su propio bloque | El borde se dibuja raro alrededor de cada línea |
+| `:host(.destacado)` | Aplica estilos según una clase que se pone desde afuera | Habría que crear otro componente solo para cambiar el fondo |
+
 
 Más ejemplos, de a un escalón:
 
@@ -742,6 +819,8 @@ La segunda tarjeta tiene fondo crema (`cornsilk`) y la primera no. El estilo viv
 1. Copia el HTML y el CSS de la tarjeta del ejemplo 1 y guarda. Debes ver: «Pan de bono» y «Precio: 2500» dentro de un borde color arena con esquinas redondeadas.
 2. Copia el CSS y el `app.html` del ejemplo 2 y guarda. Debes ver: dos tarjetas; solo la segunda con fondo crema.
 
+3. **Rompe y comprueba · 2 min:** en el CSS de la tarjeta del ejemplo 1 cambia `:host {` por `.host {` y guarda. Debes ver: la tarjeta sin borde, sin esquinas y sin espacio: `.host` busca elementos con la clase `host` y no hay ninguno. Vuelve a `:host` y el borde regresa.
+
 **Si no ves eso:** el borde rodea solo el texto o se ve partido → falta `display: block` en `:host`. Las dos tarjetas salen crema, o ninguna → revisa que la clase en `app.html` diga `destacado` igual que en `:host(.destacado)`, y que esté solo en la segunda etiqueta.
 
 ### Tema 8: El error más común · Básico · 10 min
@@ -755,6 +834,15 @@ Escribir la etiqueta de un componente sin agregarlo a `imports`. La página no s
 ```animacion
 a04-ng8001
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `NG8001` | Avisa que la plantilla usa una etiqueta que el componente no conoce | El error saldría hasta abrir la página, o nunca |
+| Revisar `imports` | Casi siempre falta el componente en `imports: [ … ]` | El build sigue fallando aunque el archivo exista |
+| Revisar el selector | La etiqueta debe ser igual al `selector` del componente | Una letra de más o de menos da el mismo `NG8001` |
+
 
 Más ejemplos, de a un escalón:
 
