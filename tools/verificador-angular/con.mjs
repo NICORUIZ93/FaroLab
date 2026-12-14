@@ -4,4 +4,4 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 const logs=[]; p.on('console', m => logs.push(m.type()+': '+m.text().split('\n')[0])); p.on('pageerror', e => logs.push('pageerror: '+e.message.split('\n')[0]));
 await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
 if (out) await p.screenshot({ path: out });
-console.log('TEXTO:', (await p.innerText('body')).replace(/\n+/g,' | ').slice(0,200)); console.log(logs.join('\n')); await b.close();
+console.log('TEXTO:', ((await p.innerText('body')) + ' ' + (await Promise.all(p.frames().slice(1).map(f => f.innerText('body').catch(() => '')))).join(' ')).replace(/\n+/g,' | ').slice(0,200)); console.log(logs.join('\n')); await b.close();

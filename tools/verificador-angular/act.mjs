@@ -37,4 +37,4 @@ try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
 }
 } catch (e) { logs.push('accion-fallo: '+e.message.split('\n')[0]); }
 if (!JSON.parse(acc||'[]').some(a=>a[0].startsWith('esperar'))) await p.waitForTimeout(300);
-console.log('TEXTO:', (await p.innerText('body')).replace(/\n+/g,' | ').slice(0,300)); console.log(logs.join('\n')); await b.close();
+console.log('TEXTO:', ((await p.innerText('body')) + ' ' + (await Promise.all(p.frames().slice(1).map(f => f.innerText('body').catch(() => '')))).join(' ')).replace(/\n+/g,' | ').slice(0,300)); console.log(logs.join('\n')); await b.close();

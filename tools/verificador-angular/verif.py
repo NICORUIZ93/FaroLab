@@ -100,6 +100,7 @@ def form_acc(li):
     m=re.match(r'^Después de agregar «([^»]+)» y tocar el primer «Quitar»:$',li)
     if m: return [['tocar','Agregar producto',1],['ultimo',m.group(1)],['tocarN','Quitar',0]]
     if li=='Después de escribir tres espacios:': return [['campo',0,'   '],['afuera']]
+    if li.startswith('Con la cookie `XSRF-TOKEN=abc123` creada'): return [['js',"document.cookie='XSRF-TOKEN=abc123'"],['tocar','Enviar pedido',1],['esperar',500]]
     if li.endswith('Después de presionar Tab y luego la flecha derecha:'): return [['tecla','Tab'],['tecla','ArrowRight'],['esperar',200]]
     m=re.match(r'^Después de escribir «([^»]+)» y cambiar la cantidad a (\S+):$',li)
     if m: return [['campo',0,m.group(1)],['numero',m.group(2)],['afuera']]
@@ -231,6 +232,8 @@ for it in items:
                 elif mi and not acc:
                     ruta='/login'; acc=list(_lg)+([['tocar',mi.group(1),1],['esperar',400]] if mi.group(1) else []); prev='__hecho__'; frase=''
                 if not acc and prev!='__hecho__':
+                    mesc=re.search(r'En la prueba se escribió `([^`]+)`','\n'.join(L[max(0,line-45):line]))
+                    if mesc: acc+=[['campo',0,mesc.group(1)],['esperar',200]]; frase=''
                     if re.search(r'un clic dio «Unidades: 1»',nxt0): acc+=[['tocarTexto','Agregar'],['esperar',200]]; frase=''
                     if re.search(r'El primer Tab llevó el foco al botón; Enter sumó 1 y Espacio sumó otro',nxt0): acc+=[['tecla','Tab'],['tecla','Enter'],['tecla','Space'],['esperar',200]]; frase=''
                     if re.search(r'pero ahora, al tocar «([^»]+)»',nxt0) and not acc:

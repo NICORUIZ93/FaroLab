@@ -20,6 +20,14 @@ Angular trata todo dato como **no confiable** por defecto. La **interpolación**
 a31-interpolacion
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| XSS | Que un texto ajeno termine ejecutándose como código | — |
+| `{{ }}` | Siempre muestra texto, nunca HTML | La etiqueta del atacante se vería… como texto |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un comentario con trampa**
@@ -105,6 +113,15 @@ En modo desarrollo (`ng serve`) la consola avisa cuando quitó algo. En la versi
 a31-innerhtml
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `[innerHTML]` | Inserta HTML de verdad | — |
+| El sanitizador | Deja `<b>` e `<i>`, quita `onerror` y `<script>` | La alerta del atacante correría |
+| `WARNING: sanitizing HTML stripped some content` | Aviso de que quitó algo | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un HTML sin trampa**
@@ -141,7 +158,21 @@ export class App {
 
 El comentario del tema 1, ahora con `[innerHTML]`.
 
-`src/app/app.ts` queda igual que en el ejemplo 1 del tema 1.
+`src/app/app.ts` vuelve al del ejemplo 1 del tema 1 (el del comentario fijo):
+
+`src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  comentario = signal('<b>¡Buen producto!</b><img src="x" onerror="alert(1)">');
+}
+```
 
 `src/app/app.html`
 
@@ -179,6 +210,14 @@ Una dirección que empieza con `javascript:` ejecuta código al tocar el enlace.
 ```animacion
 a31-url
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `href`/`src` con texto ajeno | Una URL también puede atacar | — |
+| `unsafe:javascript:…` | El sanitizador desactiva el enlace | El clic ejecutaría código |
+
 
 Más ejemplos, de a un escalón:
 
@@ -281,6 +320,14 @@ El peligro: si el valor trae código, se ejecuta. Úsalos solo con textos fijos 
 a31-bypass
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `DomSanitizer.bypassSecurityTrust…` | «Confío en este valor»: apaga la protección ahí | — |
+| Solo para valores propios | Nunca con texto que escribió alguien | XSS servido en bandeja |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un HTML fijo que escribiste tú**
@@ -368,6 +415,14 @@ Content-Security-Policy: default-src 'self'; style-src 'self' 'nonce-espiga123';
 ```animacion
 a31-csp-nonce
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| CSP | El navegador solo ejecuta lo que la política permite | — |
+| `ngCspNonce` / `CSP_NONCE` | Angular marca sus estilos con el nonce de la política | La página se ve sin estilos |
+
 
 Más ejemplos, de a un escalón:
 
@@ -487,13 +542,41 @@ Content-Security-Policy: require-trusted-types-for 'script'; trusted-types angul
 a31-trusted-types
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Trusted Types` en la CSP | El navegador exige HTML marcado como confiable | — |
+| Política `angular` | El sanitizador de Angular queda como única puerta | `innerHTML` directo lanza error |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Angular sigue funcionando**
 
 El comentario con trampa del tema 2, con `[innerHTML]`, con la cabecera puesta.
 
-`src/app/app.ts` y `src/app/app.html` quedan igual que en el ejemplo 2 del tema 2.
+`src/app/app.ts` (el comentario fijo del tema 1) y `src/app/app.html` (el `[innerHTML]` del tema 2) quedan así:
+
+`src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  comentario = signal('<b>¡Buen producto!</b><img src="x" onerror="alert(1)">');
+}
+```
+
+`src/app/app.html`
+
+```html
+<p [innerHTML]="comentario()"></p>
+```
 
 ```resultado
 <p><b>¡Buen producto!</b><img src="x"></p>
@@ -581,6 +664,15 @@ HttpClient lo hace solo: lee la cookie `XSRF-TOKEN` y la copia en la cabecera `X
 a31-xsrf
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Cookie `XSRF-TOKEN` → cabecera `X-XSRF-TOKEN` | HttpClient la copia solo | Otra página podría usar tu sesión |
+| Solo en escrituras al mismo origen | GET y otros dominios van sin cabecera | — |
+| `withXsrfConfiguration` | Cambia los nombres si tu servidor usa otros | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Enviar un pedido**
@@ -632,6 +724,8 @@ export class App {
 <button (click)="enviar()">Enviar pedido</button>
 <p>{{ estado() }}</p>
 ```
+
+Con la cookie `XSRF-TOKEN=abc123` creada y un servidor que responde `/api/pedidos`, después de tocar «Enviar pedido»:
 
 ```resultado
 <button>Enviar pedido</button>
@@ -742,6 +836,14 @@ En los dos ejemplos, `public/mapa.html` es una página pequeña con la direcció
 ```animacion
 a31-ng0904
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<iframe [src]>` con un texto | URL de recurso: Angular no la deja pasar | `NG0904: unsafe value used in a resource URL context` |
+| `bypassSecurityTrustResourceUrl` con URL propia | La única salida, y solo con valores tuyos | — |
+
 
 Más ejemplos, de a un escalón:
 
