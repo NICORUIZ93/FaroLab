@@ -138,6 +138,10 @@ import { FL16_COMPLETE_PURCHASE, FL16_PANTALLA_SUSCRIPCION, FL16_PURCHASE_STREAM
 import { FL17_BANNER_ALTURA_FIJA, FL17_INTERSTICIAL_FRECUENCIA, FL17_SIN_ANUNCIOS_CLUB, FL17_UMP_CONSENTIMIENTO } from './codigo-vivo/flutter-17';
 import { FL18_DART_DEFINE_ENTORNOS, FL18_ERRORES_SENTRY, FL18_FIRMA_AAB_IPA, FL18_OFUSCACION_SIMBOLOS } from './codigo-vivo/flutter-18';
 import { FL19_ADR_CICD, FL19_AUDITORIA_CALIDAD, FL19_COMPOSITION_ROOT, FL19_PUENTE_FAROLOGISTICA } from './codigo-vivo/flutter-19';
+import { FL20_BLOC_EVENTOS_ESTADOS, FL20_BLOC_TEST, FL20_CUBIT_VS_BLOC, FL20_RIVERPOD_VS_BLOC } from './codigo-vivo/flutter-20';
+import { FL21_BIOMETRIA_GATE, FL21_OAUTH_PKCE, FL21_REFRESH_MUTEX, FL21_SECURE_STORAGE } from './codigo-vivo/flutter-21';
+import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LOCAL_CHANNELS } from './codigo-vivo/flutter-22';
+import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -986,4 +990,20 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl19-auditoria-calidad': { title: ANIMATION_TITLES['fl19-auditoria-calidad'], component: CodigoVivoComponent, inputs: { config: FL19_AUDITORIA_CALIDAD } },
   'fl19-adr-cicd': { title: ANIMATION_TITLES['fl19-adr-cicd'], component: CodigoVivoComponent, inputs: { config: FL19_ADR_CICD } },
   'fl19-puente-farologistica': { title: ANIMATION_TITLES['fl19-puente-farologistica'], component: CodigoVivoComponent, inputs: { config: FL19_PUENTE_FAROLOGISTICA } },
+  'fl20-cubit-vs-bloc': { title: ANIMATION_TITLES['fl20-cubit-vs-bloc'], component: CodigoVivoComponent, inputs: { config: FL20_CUBIT_VS_BLOC } },
+  'fl20-bloc-eventos-estados': { title: ANIMATION_TITLES['fl20-bloc-eventos-estados'], component: CodigoVivoComponent, inputs: { config: FL20_BLOC_EVENTOS_ESTADOS } },
+  'fl20-bloc-test': { title: ANIMATION_TITLES['fl20-bloc-test'], component: CodigoVivoComponent, inputs: { config: FL20_BLOC_TEST } },
+  'fl20-riverpod-vs-bloc': { title: ANIMATION_TITLES['fl20-riverpod-vs-bloc'], component: CodigoVivoComponent, inputs: { config: FL20_RIVERPOD_VS_BLOC } },
+  'fl21-oauth-pkce': { title: ANIMATION_TITLES['fl21-oauth-pkce'], component: CodigoVivoComponent, inputs: { config: FL21_OAUTH_PKCE } },
+  'fl21-secure-storage': { title: ANIMATION_TITLES['fl21-secure-storage'], component: CodigoVivoComponent, inputs: { config: FL21_SECURE_STORAGE } },
+  'fl21-refresh-mutex': { title: ANIMATION_TITLES['fl21-refresh-mutex'], component: CodigoVivoComponent, inputs: { config: FL21_REFRESH_MUTEX } },
+  'fl21-biometria-gate': { title: ANIMATION_TITLES['fl21-biometria-gate'], component: CodigoVivoComponent, inputs: { config: FL21_BIOMETRIA_GATE } },
+  'fl22-fcm-ciclo': { title: ANIMATION_TITLES['fl22-fcm-ciclo'], component: CodigoVivoComponent, inputs: { config: FL22_FCM_CICLO } },
+  'fl22-local-channels': { title: ANIMATION_TITLES['fl22-local-channels'], component: CodigoVivoComponent, inputs: { config: FL22_LOCAL_CHANNELS } },
+  'fl22-app-universal-links': { title: ANIMATION_TITLES['fl22-app-universal-links'], component: CodigoVivoComponent, inputs: { config: FL22_APP_UNIVERSAL_LINKS } },
+  'fl22-deeplink-router': { title: ANIMATION_TITLES['fl22-deeplink-router'], component: CodigoVivoComponent, inputs: { config: FL22_DEEPLINK_ROUTER } },
+  'fl23-flavors-entornos': { title: ANIMATION_TITLES['fl23-flavors-entornos'], component: CodigoVivoComponent, inputs: { config: FL23_FLAVORS_ENTORNOS } },
+  'fl23-get-it-registro': { title: ANIMATION_TITLES['fl23-get-it-registro'], component: CodigoVivoComponent, inputs: { config: FL23_GET_IT_REGISTRO } },
+  'fl23-injectable-reset': { title: ANIMATION_TITLES['fl23-injectable-reset'], component: CodigoVivoComponent, inputs: { config: FL23_INJECTABLE_RESET } },
+  'fl23-cicd-fastlane': { title: ANIMATION_TITLES['fl23-cicd-fastlane'], component: CodigoVivoComponent, inputs: { config: FL23_CICD_FASTLANE } },
 };

@@ -403,4 +403,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m12_mapa_ws_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.
+2. **Prueba en caliente · 2 min:** corre `flutter run -d macos`, abre **Flutter DevTools → Network / Logging** y verifica el cierre ordenado de canales WebSocket tras navegar fuera de la pantalla o ejecutar **`R` (Hot Restart)**.
+3. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.

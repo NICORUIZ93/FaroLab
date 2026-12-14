@@ -360,4 +360,7 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m8_theme_a11y_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y pulsa el icono de luna/sol en el `AppBar` (o entra con `?tema=dark`) mientras revisas los contrastes en **Flutter DevTools**.
+3. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.
+
+![Captura real de Tienda Aurora en modo oscuro Material 3 generado con ColorScheme.fromSeed](./figures/05-aurora-modo-oscuro-m3.png)

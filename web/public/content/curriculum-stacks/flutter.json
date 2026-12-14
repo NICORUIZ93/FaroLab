@@ -997,10 +997,218 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
+     "title": "Cubit frente a BLoC: flujos unidireccionales y eventos trazables",
      "status": "actual",
      "current": {
       "module": "19",
+      "order": 1,
+      "fragment": "tema-1-cubit-frente-a-bloc-flujos-unidireccionales-y-eventos-trazables"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Modelado de eventos y estados inmutables con `Equatable` y `sealed class`",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 2,
+      "fragment": "tema-2-modelado-de-eventos-y-estados-inmutables-con-equatable-y-sealed-class"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pruebas deterministas de BLoC con `bloc_test` y `mocktail`",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 3,
+      "fragment": "tema-3-pruebas-deterministas-de-bloc-con-bloc-test-y-mocktail"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Criterio arquitectónico: cuándo elegir Riverpod 3 vs BLoC en equipos grandes",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-criterio-arquitectonico-cuando-elegir-riverpod-3-vs-bloc-en-equipos-grandes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Flujo OAuth 2.0 + PKCE con `code_verifier` y `code_challenge` (`SHA-256`)",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 1,
+      "fragment": "tema-1-flujo-oauth-2-0-pkce-con-code-verifier-y-code-challenge-sha-256"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Almacenamiento cifrado en Keychain/Keystore (`flutter_secure_storage`)",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 2,
+      "fragment": "tema-2-almacenamiento-cifrado-en-keychain-keystore-flutter-secure-storage"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Renovación de tokens sin condiciones de carrera (`Completer` + interceptor Dio)",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 3,
+      "fragment": "tema-3-renovacion-de-tokens-sin-condiciones-de-carrera-completer-interceptor-dio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Autenticación biométrica (`local_auth`), fallback PIN y manejo de `PlatformException`",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 4,
+      "fragment": "tema-4-autenticacion-biometrica-local-auth-fallback-pin-y-manejo-de-platformexception"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Arquitectura de notificaciones Push (FCM) en foreground, background y terminated",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 1,
+      "fragment": "tema-1-arquitectura-de-notificaciones-push-fcm-en-foreground-background-y-terminated"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Canales Android y notificaciones locales con `flutter_local_notifications`",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 2,
+      "fragment": "tema-2-canales-android-y-notificaciones-locales-con-flutter-local-notifications"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "App Links (Android `assetlinks.json`) y Universal Links (iOS `apple-app-site-association`)",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 3,
+      "fragment": "tema-3-app-links-android-assetlinks-json-y-universal-links-ios-apple-app-site-association"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Enrutamiento seguro de payloads y deep links hacia `go_router`",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 4,
+      "fragment": "tema-4-enrutamiento-seguro-de-payloads-y-deep-links-hacia-go-router"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Flavors reales (`dev`, `staging`, `prod`) en Android `productFlavors` y Xcode Schemes",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 1,
+      "fragment": "tema-1-flavors-reales-dev-staging-prod-en-android-productflavors-y-xcode-schemes"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Inyección de dependencias corporativa con `get_it` (singletons, factories y ámbitos)",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 2,
+      "fragment": "tema-2-inyeccion-de-dependencias-corporativa-con-get-it-singletons-factories-y-ambitos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Generación automática con `injectable` y pruebas con `GetIt.reset()`",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 3,
+      "fragment": "tema-3-generacion-automatica-con-injectable-y-pruebas-con-getit-reset"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Entrega continua móvil con GitHub Actions y Fastlane (beta y tiendas)",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 4,
+      "fragment": "tema-4-entrega-continua-movil-con-github-actions-y-fastlane-beta-y-tiendas"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque",
+     "status": "actual",
+     "current": {
+      "module": "23",
       "order": 1,
       "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
      },
@@ -1008,12 +1216,12 @@
      "courseSources": []
     },
     {
-     "title": "Auditoría integral de calidad: análisis estático, suite `28/28`, Profile y accesibilidad",
+     "title": "Auditoría integral de calidad: análisis estático, suite `39/39`, Profile y accesibilidad",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "23",
       "order": 2,
-      "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-28-28-profile-y-accesibilidad"
+      "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-39-39-profile-y-accesibilidad"
      },
      "sources": [],
      "courseSources": []
@@ -1022,7 +1230,7 @@
      "title": "Documentación reproducible, ADR y pipeline CI/CD automático",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "23",
       "order": 3,
       "fragment": "tema-3-documentacion-reproducible-adr-y-pipeline-ci-cd-automatico"
      },
@@ -1033,7 +1241,7 @@
      "title": "Extensión práctica hacia el capstone FaroLogística 360",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "23",
       "order": 4,
       "fragment": "tema-4-extension-practica-hacia-el-capstone-farologistica-360"
      },

@@ -376,4 +376,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m16_compras_
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m16_compras_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.
+2. **Prueba en caliente · 2 min:** corre `flutter run -d macos` en modo Debug y revisa en **Flutter DevTools → Logging** la traza completa desde `purchaseStream` hasta `completePurchase` antes de activar la membresía.
+3. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.

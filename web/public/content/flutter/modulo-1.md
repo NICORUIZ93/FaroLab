@@ -326,4 +326,7 @@ No issues found! (ran in 3.5s)
 #### Comprueba que funciona
 
 1. Crea `aurora_app`, sustituye `lib/main.dart`, ejecuta `flutter analyze && flutter test` y confirma `No issues found!`.
-2. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` (o `-d macos`), cambia el título `'Tienda Aurora'` por `'Aurora Café'`, guarda el archivo y presiona **`r` (Hot Reload)** en la terminal para ver la pantalla actualizada sin reiniciar el estado.
+3. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.
+
+![Captura real de aurora_app corriendo en navegador con AppBar y tarjetas Material 3](./figures/01-aurora-catalogo-movil.png)

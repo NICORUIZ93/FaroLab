@@ -172,45 +172,90 @@ fl10-widget-tester-pump
 | `tester.pumpAndSettle()` | Espera al final de transiciones de rutas finitas (`go_router`) | Leer la nueva pantalla antes de terminar la transición falla |
 | Selectores `byTooltip` / `byKey` | Identifican un botón específico cuando hay varios iconos iguales | `find.byIcon(Icons.add)` falla por ambigüedad con 2 botones `+` |
 
-**Prueba unitaria completa con `mocktail` en `test/aurora_m10_testing_test.dart`:**
+**Prueba de widgets real (`testWidgets`, `Finder` y `pumpAndSettle`) en `test/aurora_m10_testing_test.dart`:**
 
 ```dart
-import 'package:aurora_app/domain/calculadora_descuento.dart';
+import 'package:aurora_app/main.dart';
+import 'package:aurora_app/screens/nuevo_producto_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-
-class MockServicioCupones extends Mock implements ServicioCupones {}
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('M10: CalculadoraDescuento valida tope 50% y verifica llamada exacta con mocktail', () async {
-    final mockCupones = MockServicioCupones();
-    when(() => mockCupones.obtenerPorcentaje('AURORA20')).thenAnswer((_) async => 20);
-    when(() => mockCupones.obtenerPorcentaje('MEGA90')).thenAnswer((_) async => 90);
+  testWidgets('M10: testWidgets interactúa con SelectorCantidad y formulario usando Finder y pumpAndSettle',
+      (tester) async {
+    // Monta AuroraApp completa para probar el flujo visual real en memoria
+    await tester.pumpWidget(const AuroraApp());
 
-    final calc = CalculadoraDescuento(mockCupones);
+    // Localiza el botón por tooltip semántico para evitar ambigüedad con otros IconButton
+    await tester.tap(find.byTooltip('Aumentar'));
+    await tester.pump();
+    expect(find.textContaining('Subtotal: \$29.80'), findsOneWidget);
 
-    expect(await calc.calcularTotalCentavos(subtotalCentavos: 2000, codigoCupon: 'aurora20'), 1600);
-    // Aunque el servidor responda 90%, la regla de dominio acota el máximo al 50%
-    expect(await calc.calcularTotalCentavos(subtotalCentavos: 2000, codigoCupon: 'mega90'), 1000);
+    // Navega al formulario, ingresa valores válidos y espera a que cierre la vista
+    await tester.tap(find.byTooltip('Nuevo producto'));
+    await tester.pumpAndSettle();
 
-    verify(() => mockCupones.obtenerPorcentaje('AURORA20')).called(1);
-    verify(() => mockCupones.obtenerPorcentaje('MEGA90')).called(1);
+    final campos = find.byType(TextFormField);
+    await tester.enterText(campos.at(0), 'MOL-010');
+    await tester.enterText(campos.at(1), 'Molinillo Manual Acero');
+    await tester.enterText(campos.at(2), '4500');
+    await tester.tap(find.text('Guardar producto'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NuevoProductoScreen), findsNothing);
+    expect(find.text('Molinillo Manual Acero'), findsOneWidget);
+  });
+}
+```
+
+**Golden Test visual píxel a píxel en `test/aurora_m10_golden_test.dart`:**
+
+```dart
+import 'package:aurora_app/models/producto.dart';
+import 'package:aurora_app/theme/aurora_theme.dart';
+import 'package:aurora_app/widgets/tarjeta_producto.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('M10 Golden: TarjetaProducto mantiene fidelidad visual píxel a píxel', (tester) async {
+    const producto = Producto(sku: 'CAF-001', nombre: 'Café de Origen Molido', precioCentavos: 1490);
+
+    // Fijamos ancho determinista para comparar contra la captura dorada en CI
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: auroraTemaClaro(),
+        home: const Scaffold(
+          body: Center(child: SizedBox(width: 380, child: TarjetaProducto(producto: producto))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Compara los píxeles renderizados contra el archivo base test/goldens/tarjeta_producto.png
+    await expectLater(find.byType(TarjetaProducto), matchesGoldenFile('goldens/tarjeta_producto.png'));
   });
 }
 ```
 
 ```bash
-cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m1_m3_test.dart
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter test test/aurora_m10_testing_test.dart
+flutter test --update-goldens test/aurora_m10_golden_test.dart
+flutter test test/aurora_m10_golden_test.dart
 ```
 
 ```salida
-00:00 +5: All tests passed!
+00:00 +2: All tests passed!
+00:00 +1: All tests passed!
+00:00 +1: All tests passed!
 ```
 
 #### Comprueba que funciona
 
-1. Confirma el uso de `find.byTooltip('Aumentar')` en `aurora_m1_m3_test.dart` y `pump(Duration)` en `aurora_m9_animaciones_test.dart`.
-2. **Rompe y comprueba · 2 min:** cambia `tester.pump(const Duration(milliseconds: 100))` por `tester.pumpAndSettle()` mientras `PulsoOferta` sigue montado y observa el timeout exacto del runner.
+1. Confirma el uso de `find.byTooltip('Aumentar')` en `aurora_m10_testing_test.dart`, `pump(Duration)` en `aurora_m9_animaciones_test.dart` y genera tu baseline visual con `flutter test --update-goldens test/aurora_m10_golden_test.dart`.
+2. **Prueba en caliente · 3 min:** ejecuta `flutter run -d chrome` y comprueba manualmente los mismos toques sobre `+` y `+ Nuevo producto`, verificando luego con **Flutter DevTools → Widget Inspector** el árbol vivo de `TarjetaProducto`.
+3. **Rompe y comprueba · 2 min:** cambia temporalmente el tamaño de fuente o color en `TarjetaProducto` y corre `flutter test test/aurora_m10_golden_test.dart` para observar cómo el Golden Test reporta el porcentaje exacto de píxeles distintos.
 
 ---
 
@@ -236,35 +281,68 @@ fl10-coverage-lcov
 | `LF:` vs `LH:` en `lcov.info` | Mide líneas ejecutables frente a líneas tocadas por los tests | Un módulo crítico en `0` pasaría desapercibido en CI |
 | `integration_test` | Corre la app completa en dispositivo/emulador para flujos punta a punta | Complementa `testWidgets` verificando plugins nativos reales |
 
+**Prueba de integración punta a punta en `integration_test/app_test.dart`:**
+
+```dart
+import 'package:aurora_app/main.dart' as app;
+import 'package:aurora_app/screens/nuevo_producto_screen.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  // Inicializa el enlace nativo/web para ejecutar pruebas punta a punta reales
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('M10 E2E: flujo completo de catálogo y alta de producto en AuroraApp', (tester) async {
+    app.main();
+    await tester.pumpAndSettle();
+
+    expect(find.text('CAF-001'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Nuevo producto'));
+    await tester.pumpAndSettle();
+
+    final campos = find.byType(TextFormField);
+    await tester.enterText(campos.at(0), 'E2E-777');
+    await tester.enterText(campos.at(1), 'Prensa Francesa Cristal');
+    await tester.enterText(campos.at(2), '3200');
+    await tester.tap(find.text('Guardar producto'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NuevoProductoScreen), findsNothing);
+    expect(find.text('Prensa Francesa Cristal'), findsOneWidget);
+  });
+}
+```
+
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app
-flutter analyze
+flutter analyze integration_test/app_test.dart
 flutter test --coverage
 grep -E "^(SF|LF|LH):" coverage/lcov.info | head -n 16
 ```
 
 ```salida
-Analyzing aurora_app...
-No issues found! (ran in 3.9s)
-00:02 +19: All tests passed!
-SF:lib/nativo/dispositivo_channel.dart
-LF:7
-LH:6
-SF:lib/nativo/dispositivo_pigeon_contrato.dart
-LF:7
-LH:7
-SF:lib/widgets/boton_accesible.dart
-LF:12
-LH:12
-SF:lib/widgets/badge_animado.dart
-LF:14
-LH:14
-SF:lib/widgets/pulso_oferta.dart
-LF:18
-LH:18
+Analyzing app_test.dart...
+No issues found! (ran in 0.8s)
+00:05 +39: All tests passed!
+SF:lib/features/auth/data/almacen_seguro.dart
+LF:20
+LH:16
+SF:lib/features/auth/data/biometria_gate.dart
+LF:10
+LH:10
+SF:lib/core/parser_catalogo_isolate.dart
+LF:28
+LH:28
+SF:lib/features/catalogo/domain/producto_modelo.g.dart
+LF:15
+LH:15
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test --coverage` en `aurora_app` y confirma la creación de `coverage/lcov.info` con los `19/19` tests pasando.
-2. **Rompe y comprueba · 2 min:** añade un test en `aurora_m10_testing_test.dart` para `subtotalCentavos: 0` (`throwsArgumentError`) y observa cómo sube `LH:` en `calculadora_descuento.dart` al volver a correr `flutter test --coverage`.
+1. Ejecuta `flutter test --coverage` en `aurora_app` y confirma la creación de `coverage/lcov.info` con los `39/39` tests pasando.
+2. **Prueba en caliente · 3 min:** ejecuta `flutter test integration_test/app_test.dart -d macos` (o `-d chrome` con `chromedriver` activo) para observar el robot interactuando en pantalla real con `AuroraApp`.
+3. **Rompe y comprueba · 2 min:** añade un test en `aurora_m10_testing_test.dart` para `subtotalCentavos: 0` (`throwsArgumentError`) y observa cómo sube `LH:` en `calculadora_descuento.dart` al volver a correr `flutter test --coverage`.

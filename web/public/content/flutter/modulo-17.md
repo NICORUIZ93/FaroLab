@@ -354,4 +354,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m17_anuncios_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.
+2. **Prueba en caliente · 2 min:** corre `flutter run -d chrome`, activa el *Debug Paint* (`p` en la consola de `flutter run` o desde **Flutter DevTools**) y verifica visualmente la caja reservada de `50 dp` sin saltos de diseño.
+3. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.

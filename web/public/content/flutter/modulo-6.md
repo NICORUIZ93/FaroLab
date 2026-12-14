@@ -327,6 +327,7 @@ void main() {
     String? authRecibido;
     String? clienteRecibido;
 
+    // Servidor HTTP efímero real para verificar cabeceras e interceptores sin dependencias externas
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
 
@@ -410,4 +411,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m6_dio_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
+3. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.

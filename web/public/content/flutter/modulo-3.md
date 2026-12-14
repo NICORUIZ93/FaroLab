@@ -587,4 +587,7 @@ No issues found! (ran in 3.5s)
 #### Comprueba que funciona
 
 1. Ejecuta `flutter analyze && flutter test` y confirma `No issues found!` y `00:00 +5: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.
+2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, pulsa `+` en la barra inferior varias veces, abre `+ Nuevo producto`, intenta guardar vacío para ver las validaciones rojas en pantalla y luego agrega un producto real.
+3. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.
+
+![Captura real del formulario NuevoProductoScreen renderizado en Flutter Material 3](./figures/03-aurora-formulario-nuevo.png)

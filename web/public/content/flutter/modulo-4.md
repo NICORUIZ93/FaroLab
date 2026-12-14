@@ -434,4 +434,7 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_te
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m4_router_test.dart --reporter expanded` y verifica `00:00 +2: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
+2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` (usando `AuroraBootstrapApp`) y navega directo a la URL `/?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para comprobar el *deep link* y la barra persistente de `StatefulShellRoute`.
+3. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
+
+![Captura real de la ruta /catalogo/producto/CAF-001 en GoRouter con StatefulShellRoute](./figures/04-aurora-detalle-router.png)

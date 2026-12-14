@@ -351,4 +351,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m5_riverpod_test.dart --reporter expanded` y confirma `00:00 +3: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome -- ?modo=bootstrap`, abre **Flutter DevTools → Provider** (o el Inspector) y confirma que `ProviderScope` mantiene viva la aplicación tras presionar **`r` (Hot Reload)**.
+3. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.

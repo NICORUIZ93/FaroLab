@@ -34,46 +34,62 @@ flowchart LR
 | `copyWith(...)` | Crea una copia actualizada sin modificar el objeto original | Tendrías que reescribir todos los campos cada vez que cambia uno |
 | `operator ==` + `Object.hash` | Compara por valor y no por puntero de memoria | `ProductoModelo.fromJson(...) == original` devolvería `false` |
 
-**Igualdad estructural y `copyWith` en `lib/features/catalogo/domain/producto_modelo.dart`:**
+**Definición real con `@freezed` en `lib/features/catalogo/domain/producto_modelo.dart`:**
 
 ```dart
-// Equivalente exacto al código generado por @freezed para copyWith e igualdad por valor
-ProductoModelo copyWith({String? nombre, int? precioCentavos, bool? disponible}) {
-  return ProductoModelo(
-    sku: sku,
-    nombre: nombre ?? this.nombre,
-    precioCentavos: precioCentavos ?? this.precioCentavos,
-    disponible: disponible ?? this.disponible,
-  );
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'producto_modelo.freezed.dart';
+part 'producto_modelo.g.dart';
+
+// Enum serializable con respaldo seguro ante valores nuevos del backend
+enum EstadoProducto {
+  @JsonValue('activo')
+  activo,
+  @JsonValue('agotado')
+  agotado,
+  @JsonValue('descontinuado')
+  descontinuado,
 }
 
-// Igualdad estructural indispensable para que Riverpod/Freezed eviten reconstrucciones duplicadas
-@override
-bool operator ==(Object other) =>
-    identical(this, other) ||
-    other is ProductoModelo &&
-        sku == other.sku &&
-        nombre == other.nombre &&
-        precioCentavos == other.precioCentavos &&
-        disponible == other.disponible;
+// Capa domain/ pura: build_runner genera copyWith, ==, hashCode y fromJson/toJson
+@freezed
+abstract class ProductoModelo with _$ProductoModelo {
+  const factory ProductoModelo({
+    required String sku,
+    required String nombre,
+    @JsonKey(name: 'precio_centavos') required int precioCentavos,
+    @Default(true) bool disponible,
+    @JsonKey(unknownEnumValue: EstadoProducto.activo)
+    @Default(EstadoProducto.activo)
+    EstadoProducto estado,
+  }) = _ProductoModelo;
 
-@override
-int get hashCode => Object.hash(sku, nombre, precioCentavos, disponible);
+  factory ProductoModelo.fromJson(Map<String, dynamic> json) =>
+      _$ProductoModeloFromJson(json);
+}
 ```
 
 ```bash
-cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze lib/features/catalogo/domain/producto_modelo.dart
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter pub add freezed_annotation json_annotation dev:build_runner dev:freezed dev:json_serializable
+dart run build_runner build --delete-conflicting-outputs
+flutter analyze lib/features/catalogo/domain/producto_modelo.dart
 ```
 
 ```salida
+  0s freezed on 48 inputs: 1 output
+  3s json_serializable on 96 inputs: 1 output
+  Built with build_runner/aot in 17s; wrote 3 outputs.
 Analyzing producto_modelo.dart...
 No issues found! (ran in 1.7s)
 ```
 
 #### Comprueba que funciona
 
-1. Crea `lib/features/catalogo/domain/producto_modelo.dart` con todos sus campos `final`, `copyWith`, `operator ==` y `hashCode`.
-2. **Rompe y comprueba · 2 min:** quita `precioCentavos == other.precioCentavos` en `operator ==` y comprueba cómo un cambio de precio pasa desapercibido en `equals(original)`.
+1. Verifica que `dart run build_runner build --delete-conflicting-outputs` creó los archivos reales `producto_modelo.freezed.dart` y `producto_modelo.g.dart`.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome`, agrega un nuevo campo con `@Default(...)` en `ProductoModelo`, corre `build_runner` y presiona **`R` (Hot Restart)** en la consola para ver reflejada la estructura sin reinstalar la app.
+3. **Rompe y comprueba · 2 min:** borra `part 'producto_modelo.freezed.dart';` y observa el error inmediato de compilación sobre `_$ProductoModelo`.
 
 ---
 
@@ -99,29 +115,29 @@ fl13-json-serializable
 | `(json['disponible'] as bool?) ?? true` | Aplica valor por defecto cuando un campo opcional no viene | Respuestas parciales de versiones viejas de API lanzan excepción |
 | `toJson()` simétrico | Emite las mismas claves `snake_case` al enviar o cachear datos | El ciclo `fromJson(modelo.toJson())` pierde datos o falla |
 
-**Mapeo `snake_case` en `ProductoModelo.fromJson` y `toJson`:**
+**Contrato `snake_case` y enum resiliente generados en `producto_modelo.dart`:**
 
 ```dart
-factory ProductoModelo.fromJson(Map<String, dynamic> json) {
-  final sku = json['sku'] as String;
-  final nombre = json['nombre'] as String;
-  // Simula @JsonKey(name: 'precio_centavos') en contratos snake_case de backend
-  final precio = json['precio_centavos'] as int;
-  final disponible = (json['disponible'] as bool?) ?? true;
-  return ProductoModelo(
-    sku: sku,
-    nombre: nombre,
-    precioCentavos: precio,
-    disponible: disponible,
-  );
+// Enum con respaldo seguro: si la API añade un estado nuevo, no rompe deserialización
+enum EstadoProducto {
+  @JsonValue('activo')
+  activo,
+  @JsonValue('agotado')
+  agotado,
+  @JsonValue('descontinuado')
+  descontinuado,
 }
 
-Map<String, dynamic> toJson() => {
-      'sku': sku,
-      'nombre': nombre,
-      'precio_centavos': precioCentavos,
-      'disponible': disponible,
-    };
+// Cada @JsonKey indica a json_serializable la clave exacta y el valor fallback
+const factory ProductoModelo({
+  required String sku,
+  required String nombre,
+  @JsonKey(name: 'precio_centavos') required int precioCentavos,
+  @Default(true) bool disponible,
+  @JsonKey(unknownEnumValue: EstadoProducto.activo)
+  @Default(EstadoProducto.activo)
+  EstadoProducto estado,
+}) = _ProductoModelo;
 ```
 
 ```bash
@@ -129,14 +145,14 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m13_features
 ```
 
 ```salida
-00:00 +0: M13: ProductoModelo ofrece igualdad por valor, copyWith y mapeo snake_case
+00:00 +0: M13: ProductoModelo (@freezed) ofrece igualdad por valor, copyWith, enum seguro y snake_case
 00:00 +1: All tests passed!
 ```
 
 #### Comprueba que funciona
 
-1. Verifica en `ProductoModelo` que `toJson()['precio_centavos']` devuelve `1490` y que `ProductoModelo.fromJson(original.toJson())` es igual a `original`.
-2. **Rompe y comprueba · 2 min:** cambia `'precio_centavos'` por `'precioCentavos'` en `toJson()` y confirma cómo falla `aurora_m13_features_test.dart` al instante.
+1. Verifica en `producto_modelo.g.dart` generado que `toJson()['precio_centavos']` emite `snake_case` y que un estado desconocido como `'edicion_navidad'` cae limpiamente a `EstadoProducto.activo`.
+2. **Rompe y comprueba · 2 min:** cambia `@JsonKey(name: 'precio_centavos')` por `'precioCentavos'` sin regenerar o regenerando con `build_runner` y confirma cómo falla `aurora_m13_features_test.dart` al instante.
 
 ---
 
@@ -219,63 +235,36 @@ fl13-dominio-puro
 <summary>Red de seguridad: lib/features/catalogo/domain/producto_modelo.dart y test/aurora_m13_features_test.dart completos</summary>
 
 ```dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'producto_modelo.freezed.dart';
+part 'producto_modelo.g.dart';
+
+// Enum serializable con respaldo seguro ante valores nuevos del backend
+enum EstadoProducto {
+  @JsonValue('activo')
+  activo,
+  @JsonValue('agotado')
+  agotado,
+  @JsonValue('descontinuado')
+  descontinuado,
+}
+
 // Capa domain/ pura: PROHIBIDO importar material_ui, flutter o dio aquí
-class ProductoModelo {
-  final String sku;
-  final String nombre;
-  final int precioCentavos;
-  final bool disponible;
+@freezed
+abstract class ProductoModelo with _$ProductoModelo {
+  const factory ProductoModelo({
+    required String sku,
+    required String nombre,
+    @JsonKey(name: 'precio_centavos') required int precioCentavos,
+    @Default(true) bool disponible,
+    @JsonKey(unknownEnumValue: EstadoProducto.activo)
+    @Default(EstadoProducto.activo)
+    EstadoProducto estado,
+  }) = _ProductoModelo;
 
-  const ProductoModelo({
-    required this.sku,
-    required this.nombre,
-    required this.precioCentavos,
-    this.disponible = true,
-  });
-
-  // Equivalente exacto al código generado por @freezed para copyWith e igualdad por valor
-  ProductoModelo copyWith({String? nombre, int? precioCentavos, bool? disponible}) {
-    return ProductoModelo(
-      sku: sku,
-      nombre: nombre ?? this.nombre,
-      precioCentavos: precioCentavos ?? this.precioCentavos,
-      disponible: disponible ?? this.disponible,
-    );
-  }
-
-  factory ProductoModelo.fromJson(Map<String, dynamic> json) {
-    final sku = json['sku'] as String;
-    final nombre = json['nombre'] as String;
-    // Simula @JsonKey(name: 'precio_centavos') en contratos snake_case de backend
-    final precio = json['precio_centavos'] as int;
-    final disponible = (json['disponible'] as bool?) ?? true;
-    return ProductoModelo(
-      sku: sku,
-      nombre: nombre,
-      precioCentavos: precio,
-      disponible: disponible,
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-        'sku': sku,
-        'nombre': nombre,
-        'precio_centavos': precioCentavos,
-        'disponible': disponible,
-      };
-
-  // Igualdad estructural indispensable para que Riverpod/Freezed eviten reconstrucciones duplicadas
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductoModelo &&
-          sku == other.sku &&
-          nombre == other.nombre &&
-          precioCentavos == other.precioCentavos &&
-          disponible == other.disponible;
-
-  @override
-  int get hashCode => Object.hash(sku, nombre, precioCentavos, disponible);
+  factory ProductoModelo.fromJson(Map<String, dynamic> json) =>
+      _$ProductoModeloFromJson(json);
 }
 ```
 
@@ -284,17 +273,28 @@ import 'package:aurora_app/features/catalogo/domain/producto_modelo.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('M13: ProductoModelo ofrece igualdad por valor, copyWith y mapeo snake_case', () {
-    // Valida inmutabilidad, copia parcial y simetría JSON snake_case en la capa domain/
-    const original = ProductoModelo(sku: 'CAF-001', nombre: 'Café', precioCentavos: 1490);
+  test('M13: ProductoModelo (@freezed) ofrece igualdad por valor, copyWith, enum seguro y snake_case', () {
+    const original = ProductoModelo(
+      sku: 'CAF-001',
+      nombre: 'Café de Origen',
+      precioCentavos: 1490,
+    );
     final copia = original.copyWith(precioCentavos: 1590);
     final identico = ProductoModelo.fromJson(original.toJson());
+    // Simula un valor nuevo enviado por backend antes de actualizar la app móvil
+    final conEnumNuevo = ProductoModelo.fromJson({
+      'sku': 'TEE-003',
+      'nombre': 'Matcha',
+      'precio_centavos': 1120,
+      'estado': 'edicion_navidad',
+    });
 
     expect(identico, equals(original));
     expect(identico.hashCode, original.hashCode);
     expect(copia.precioCentavos, 1590);
     expect(original.precioCentavos, 1490);
     expect(original.toJson()['precio_centavos'], 1490);
+    expect(conEnumNuevo.estado, EstadoProducto.activo);
   });
 }
 ```
@@ -306,11 +306,11 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m13_features
 ```
 
 ```salida
-00:00 +0: M13: ProductoModelo ofrece igualdad por valor, copyWith y mapeo snake_case
+00:00 +0: M13: ProductoModelo (@freezed) ofrece igualdad por valor, copyWith, enum seguro y snake_case
 00:00 +1: All tests passed!
 ```
 
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test test/aurora_m13_features_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** omite `disponible` en `hashCode` (`Object.hash(sku, nombre, precioCentavos)`) y explica por qué rompería el contrato `==`/`hashCode` al guardar productos disponibles y agotados en un `Set<ProductoModelo>`.
+2. **Rompe y comprueba · 2 min:** quita `@Default(true)` en `disponible` dentro de `ProductoModelo`, corre `dart run build_runner build` y observa qué exige ahora el constructor `const factory`.

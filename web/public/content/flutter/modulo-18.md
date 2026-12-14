@@ -292,4 +292,5 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.
+2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
+3. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.

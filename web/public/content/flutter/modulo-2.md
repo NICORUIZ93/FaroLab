@@ -330,4 +330,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "LayoutBuil
 #### Comprueba que funciona
 
 1. Ejecuta la prueba de `LayoutBuilder` simulando `390x800` y `900x800` y verifica que cambia entre `ListView` y `GridView`.
-2. **Rompe y comprueba · 2 min:** sube el umbral de `700` a `1200` y verifica en `flutter test` que la prueba de tablet a `900 px` detecta la falta del `GridView`.
+2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, abre Chrome DevTools y arrastra el ancho de la vista entre `412 px` (lista móvil) y `960 px` (grilla tablet) para ver `LayoutBuilder` reorganizar las columnas al instante.
+3. **Rompe y comprueba · 2 min:** sube el umbral de `700` a `1200` y verifica en `flutter test` que la prueba de tablet a `900 px` detecta la falta del `GridView`.
+
+![Captura real en ancho móvil 412 px usando ListView.builder](./figures/01-aurora-catalogo-movil.png)
+
+![Captura real en ancho tablet 960 px usando GridView.builder de dos columnas](./figures/02-aurora-catalogo-tablet.png)
