@@ -6,7 +6,7 @@ const logs=[]; p.on('console', m => logs.push(m.type()+': '+m.text().split('\n')
 const pre = JSON.parse(acc || '[]').filter(a => a[0] === 'lento'); for (const [, v] of pre) await p.route('**/chunk-*.js', async r => { await new Promise(z => setTimeout(z, v)); await r.continue(); });
 await p.goto(url, { waitUntil: 'load' }); await p.waitForFunction(() => document.body.innerText.trim().length > 0).catch(()=>{}); const t0 = Date.now();
 let marca = Date.now();
-for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
+try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'escribir') await p.locator('input').first().pressSequentially(valor);
   if (tipo === 'tocarEn') { const t = p.getByText(new RegExp(veces, 'i')).first(); await t.locator('..').getByRole('button', { name: valor, exact: true }).first().click(); }
   if (tipo === 'esperarDesdeAbrir') { const falta = valor + 150 - (Date.now() - t0); if (falta > 0) await p.waitForTimeout(falta); continue; }
@@ -32,5 +32,6 @@ for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'tocar') for (let i = 0; i < (veces || 1); i++) { const bt = p.getByRole('button', { name: valor, exact: true }).or(p.getByRole('link', { name: valor, exact: true })); await (valor.startsWith('el bot') ? p.locator('button').first() : bt.first()).click(); await p.waitForTimeout(200); }
   marca = Date.now(); if (tipo !== 'tocarRapido') await p.waitForTimeout(150);
 }
+} catch (e) { logs.push('accion-fallo: '+e.message.split('\n')[0]); }
 if (!JSON.parse(acc||'[]').some(a=>a[0].startsWith('esperar'))) await p.waitForTimeout(300);
 console.log('TEXTO:', (await p.innerText('body')).replace(/\n+/g,' | ').slice(0,300)); console.log(logs.join('\n')); await b.close();

@@ -195,6 +195,13 @@ for it in items:
                     ruta=mr.group(1)
                     if mr.group(2): acc.append(['tocar',mr.group(2).strip(),1])
                     frase=''
+                _lg=[['campo',0,'ana@espiga.co'],['campo',1,'pandebono'],['tocar','Entrar',1],['esperar',700]]
+                ml=re.search(r'En `/login`, escribe `([^`]+)` y `([^`]+)` y toca «Entrar»',L[k2]+' '+nxt0)
+                mi=re.match(r'^(?:`ng build` termina sin errores\. )?Después de ingresar(?: con `[^`]+` y `[^`]+`)?(?: y tocar «([^»]+)»)?:$',linea.strip())
+                if ml and not acc:
+                    ruta='/login'; acc=[['campo',0,ml.group(1)],['campo',1,ml.group(2)],['tocar','Entrar',1],['esperar',700]]; prev='__hecho__'; frase=''
+                elif mi and not acc:
+                    ruta='/login'; acc=list(_lg)+([['tocar',mi.group(1),1],['esperar',400]] if mi.group(1) else []); prev='__hecho__'; frase=''
                 if nxt0.startswith('Así se ve el primer') and not acc: acc.append(['esperarDesdeAbrir',300])
                 if ma and not acc:
                     frase=''
@@ -246,11 +253,12 @@ for it in items:
                     if a[0]=='tocar': ultimo_clic=a[1]
                 if acc or ruta:
                     r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
-                    m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout
+                    m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout+r.stderr
                 else:
                     got,raw=page_text()
                 if apagado:
                     api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
+            if not got and os.environ.get('DBG'): print('RAW:',raw[:700])
             exp=norm(txt)
             gotn=re.sub(r'\s*\|\s*',' ',got)
             good=all(w in gotn for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp)) if exp else True

@@ -20,6 +20,16 @@ La **firma** (signature) se calcula con un secreto que solo conoce el servidor. 
 a24-jwt
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| JWT | Credencial en tres partes: `header.payload.signature` | — |
+| `payload` en Base64 | Cualquiera lo lee con `atob`: nunca lleva contraseñas | — |
+| `exp` | Cuándo vence el token | Sesiones que no caducan |
+| La firma | Sello del servidor: cambiar una letra la invalida | Cualquiera podría inventarse un token |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Leer las tres partes**
@@ -116,6 +126,16 @@ Para practicar sin internet, un **servidor local** hecho con Node hace de backen
 ```animacion
 a24-login
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `POST /api/login` | Envía correo y clave; si están bien llega el token | — |
+| 401 | «No autorizado»: clave o correo malos | — |
+| El servidor local (puerto 4420) | Backend de práctica sin internet | — |
+| CORS | La app (4200) y la API (4420) son orígenes distintos | El navegador bloquea la petición |
+
 
 Más ejemplos, de a un escalón:
 
@@ -308,6 +328,15 @@ La **sesión** es el token y lo que se sabe del usuario. Va en un servicio, `Ses
 a24-sesion
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Servicio `Sesion` | Guarda el token y el usuario en signals | Cada componente manejaría su copia |
+| `localStorage` | La sesión sobrevive a recargar | Habría que ingresar en cada visita |
+| `usuario()` del payload | Nombre y correo leídos del token | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La sesión en memoria**
@@ -486,6 +515,14 @@ Un **interceptor** es una función por la que pasa cada petición HTTP antes de 
 a24-interceptor
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Interceptor de auth | Pone `Authorization: Bearer <token>` en cada petición | Cada petición saldría sin token (401) |
+| `if (!token) return next(req)` | Las peticiones sin sesión pasan limpias | El login llevaría un `Bearer null` |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir los pedidos sin interceptor**
@@ -610,7 +647,7 @@ export const appConfig: ApplicationConfig = {
 
 `src/app/app.html` queda igual que en el ejemplo 1.
 
-Después de tocar «Ver pedidos»:
+Después de tocar «Entrar como Ana» y «Ver pedidos»:
 
 ```resultado
 <p>Hola, Ana (ana@espiga.co)</p>
@@ -642,6 +679,14 @@ Un **guard** decide si se puede entrar a una ruta. `sesionGuard` es un **CanActi
 ```animacion
 a24-guard
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Guard de sesión | Sin token no se entra a `/pedidos` | Se vería la página vacía y el 401 después |
+| `createUrlTree(['/login'])` | Lleva al formulario de ingreso | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -900,6 +945,14 @@ Ahora `vigente()` da `true` y `/pedidos` se abre. Los pedidos llegan porque el i
 a24-cerrar-401
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `cerrar()` | Borra el token del signal y de `localStorage` | La sesión «cerrada» seguiría viva al recargar |
+| Interceptor que atrapa el 401 | Un token vencido lleva a `/login` solo | Cada pantalla repetiría ese manejo |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un botón para cerrar sesión**
@@ -1033,6 +1086,14 @@ Escribir el interceptor no basta: si `app.config.ts` tiene `provideHttpClient()`
 ```animacion
 a24-sin-interceptor
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Olvidar registrar el interceptor | Hay sesión pero el servidor responde 401 | — |
+| `withInterceptors([authInterceptor])` | Lo pone en el camino de todas las peticiones | El archivo existe pero nadie lo usa |
+
 
 Más ejemplos, de a un escalón:
 

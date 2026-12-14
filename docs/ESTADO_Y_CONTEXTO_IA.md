@@ -98,7 +98,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Qué falta exactamente y por qué |
 |---|---:|---:|---:|---:|---|
 | **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
-| **`angular`** | 35 / 35 | 272 | 13 (M0, M3, M4, M5) | 87 % (796/915) | Migración v4 completa en M0–M23: tablas, «Rompe y comprueba» y todos los ejemplos ejecutados en Angular 22.3.1 con build de producción, clics, tiempos, red lenta y desconexión reales (M7 18/18, M8 19/19, M9 22/22, M10 18/18, M11 18/18, M12 19/19, M13 12/12, M14 19/19, M15 15/15, M16 19/19, M17 13/13, M18 23/23, M19 11/11, M20 22/22, M21 23/23, M22 21/21, M23 10 pruebas E2E + 3/3). Falta M24–M34 (herramienta en `tools/verificador-angular/`), comentar M30–M34 y capítulos corporativos |
+| **`angular`** | 35 / 35 | 272 | 13 (M0, M3, M4, M5) | 87 % (796/915) | Migración v4 completa en M0–M24: tablas, «Rompe y comprueba» y todos los ejemplos ejecutados en Angular 22.3.1 con build de producción, clics, tiempos, red lenta y desconexión reales (M7 18/18, M8 19/19, M9 22/22, M10 18/18, M11 18/18, M12 19/19, M13 12/12, M14 19/19, M15 15/15, M16 19/19, M17 13/13, M18 23/23, M19 11/11, M20 22/22, M21 23/23, M22 21/21, M23 10 pruebas E2E + 3/3, M24 11/11 con login real). Falta M25–M34 (herramienta en `tools/verificador-angular/`), comentar M30–M34 y capítulos corporativos |
 
 ### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
 
