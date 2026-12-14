@@ -103,10 +103,13 @@ repositories {
 }
 
 dependencies {
+	// Provee DataSource, HikariCP y JdbcClient para ejecutar SQL sin boilerplate
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Solo para desarrollo local: evita empaquetar Docker Compose en el JAR final
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+	// runtimeOnly porque el código usa JDBC estándar y no importa clases del driver
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -126,12 +129,15 @@ tasks.withType<Test> {
 ```yaml
 services:
   postgres:
+    # Fija la versión del motor para evitar diferencias entre entornos del equipo
     image: 'postgres:17-alpine'
     environment:
+      # Credenciales locales detectadas automáticamente por spring-boot-docker-compose
       - 'POSTGRES_DB=reparto'
       - 'POSTGRES_USER=reparto'
       - 'POSTGRES_PASSWORD=reparto'
     ports:
+      # Deja que Docker asigne un puerto libre del host y evita choques locales
       - '5432'
 ```
 
@@ -207,6 +213,7 @@ import javax.sql.DataSource;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+// Runner temporal para inspeccionar el pool al terminar el arranque
 @Component
 public class InfoBaseDeDatos implements CommandLineRunner {
 
@@ -219,6 +226,7 @@ public class InfoBaseDeDatos implements CommandLineRunner {
     @Override
     public void run(String... args) throws SQLException {
         IO.println("DataSource: " + dataSource.getClass().getName());
+        // try-with-resources devuelve la conexión al pool HikariCP apenas termina el bloque
         try (Connection conexion = dataSource.getConnection()) {
             IO.println("Conectado a: " + conexion.getMetaData().getURL());
         }
@@ -258,6 +266,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class InfoBaseDeDatos implements CommandLineRunner {
 
+    // JdbcClient gestiona apertura/cierre del pool y evita manejar ResultSet a mano
     private final JdbcClient jdbc;
 
     public InfoBaseDeDatos(JdbcClient jdbc) {
@@ -271,6 +280,7 @@ public class InfoBaseDeDatos implements CommandLineRunner {
                 .single();
         IO.println("Base de datos: " + version);
 
+        // Parámetro con nombre (:esquema) para prevenir inyección SQL al no concatenar texto
         Integer tablas = jdbc.sql("select count(*) from information_schema.tables where table_schema = :esquema")
                 .param("esquema", "public")
                 .query(Integer.class)
@@ -347,11 +357,14 @@ repositories {
 }
 
 dependencies {
+	// Ejecuta migraciones SQL versionadas al arrancar antes de abrir tráfico
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Soporte de Flyway específico para sintaxis y bloqueos de PostgreSQL
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Excluye el soporte de Docker Compose del artefacto de producción
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -370,10 +383,13 @@ tasks.withType<Test> {
 `src/main/resources/db/migration/V1__crear_pedidos.sql`
 
 ```sql
+/* Esquema inicial administrado por Flyway: nunca debe editarse una vez aplicado */
 create table pedidos (
+    /* La base asigna el id automáticamente para evitar colisiones entre instancias */
     id         bigint generated always as identity primary key,
     cliente    varchar(100) not null,
     direccion  varchar(200) not null,
+    /* Regla de integridad en BD como última defensa si falla la validación HTTP */
     valor      integer      not null check (valor > 0),
     estado     varchar(20)  not null,
     creado_en  timestamp    not null
@@ -481,9 +497,11 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+// Marca la capa de persistencia y traduce excepciones SQL a jerarquía de Spring
 @Repository
 public class PedidoRepository {
 
+    // Lista explícita de columnas para evitar rupturas si la tabla crece después
     private static final String COLUMNAS = "select id, cliente, direccion, valor, estado, creado_en from pedidos";
 
     private final JdbcClient jdbc;
@@ -493,6 +511,7 @@ public class PedidoRepository {
     }
 
     public Pedido guardar(Pedido pedido) {
+        // KeyHolder captura el id autogenerado por PostgreSQL en el mismo insert
         KeyHolder llave = new GeneratedKeyHolder();
         jdbc.sql("""
                 insert into pedidos (cliente, direccion, valor, estado, creado_en)
@@ -501,6 +520,7 @@ public class PedidoRepository {
                 .param("cliente", pedido.cliente())
                 .param("direccion", pedido.direccion())
                 .param("valor", pedido.valor())
+                // Guarda el enum como texto explícito para no depender de su orden numérico
                 .param("estado", pedido.estado().name())
                 .param("creadoEn", pedido.creadoEn())
                 .update(llave, "id");
@@ -546,6 +566,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Delega el acceso a PostgreSQL para mantener el servicio libre de SQL
     private final PedidoRepository repositorio;
     private final Notificador notificador;
     private final Clock reloj;
@@ -559,8 +580,10 @@ public class PedidoService {
 
     public Pedido crear(CrearPedidoRequest datos) {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
+        // Pasa id null porque PostgreSQL genera la llave primaria al insertar
         Pedido nuevo = new Pedido(null, datos.cliente(), datos.direccion(), datos.valor(), EstadoPedido.CREADO, ahora);
         Pedido pedido = repositorio.guardar(nuevo);
+        // Notifica después de guardar para disponer del id asignado por la base
         notificador.avisar(pedido.cliente(), "recibimos tu pedido " + pedido.id());
         return pedido;
     }
@@ -574,6 +597,7 @@ public class PedidoService {
     }
 
     public Pedido buscar(long id) {
+        // Traduce la ausencia en BD a excepción de dominio sin exponer Optional
         return repositorio.buscar(id)
                 .orElseThrow(() -> new PedidoNoEncontradoException(id));
     }
@@ -717,12 +741,14 @@ public class PedidoService {
 
     public Pedido crear(CrearPedidoRequest datos) {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
+        // Delega la generación del id a la secuencia de PostgreSQL
         Pedido nuevo = new Pedido(null, datos.cliente(), datos.direccion(), datos.valor(), EstadoPedido.CREADO, ahora);
         Pedido pedido = repositorio.guardar(nuevo);
         notificador.avisar(pedido.cliente(), "recibimos tu pedido " + pedido.id());
         return pedido;
     }
 
+    // Sin @Transactional cada insert hace commit aparte y deja el lote a medias si falla uno
     public List<Pedido> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
                 .map(this::crear)
@@ -738,6 +764,7 @@ public class PedidoService {
     }
 
     public Pedido buscar(long id) {
+        // Lanza excepción de dominio para que @RestControllerAdvice responda 404
         return repositorio.buscar(id)
                 .orElseThrow(() -> new PedidoNoEncontradoException(id));
     }
@@ -784,12 +811,14 @@ public class PedidoController {
         return servicio.buscar(id);
     }
 
+    // Valida el pedido unitario antes de delegar y devuelve 201 con su Location
     @PostMapping
     public ResponseEntity<Pedido> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 
+    // Omite @Valid aquí a propósito para demostrar cómo el check en BD detiene el lote
     @PostMapping("/lote")
     public List<Pedido> crearVarios(@RequestBody List<CrearPedidoRequest> lote) {
         return servicio.crearVarios(lote);
@@ -865,10 +894,12 @@ public class PedidoService {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido nuevo = new Pedido(null, datos.cliente(), datos.direccion(), datos.valor(), EstadoPedido.CREADO, ahora);
         Pedido pedido = repositorio.guardar(nuevo);
+        // Efecto externo fuera de la BD: no se revierte ante rollback SQL
         notificador.avisar(pedido.cliente(), "recibimos tu pedido " + pedido.id());
         return pedido;
     }
 
+    // Envuelve todo el lote en una transacción: ante RuntimeException revierte todos los insert
     @Transactional
     public List<Pedido> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
@@ -885,6 +916,7 @@ public class PedidoService {
     }
 
     public Pedido buscar(long id) {
+        // Excepción de dominio manejada centralmente como 404
         return repositorio.buscar(id)
                 .orElseThrow(() -> new PedidoNoEncontradoException(id));
     }
@@ -957,14 +989,17 @@ Se agrega un índice al final de `V1__crear_pedidos.sql` (un **índice** acelera
 
 ```sql
 create table pedidos (
+    /* Secuencia gestionada por PostgreSQL para asegurar unicidad entre peticiones */
     id         bigint generated always as identity primary key,
     cliente    varchar(100) not null,
     direccion  varchar(200) not null,
+    /* Protege la invariante de negocio directamente en el motor relacional */
     valor      integer      not null check (valor > 0),
     estado     varchar(20)  not null,
     creado_en  timestamp    not null
 );
 
+/* Editado sobre V1 ya aplicado: provoca checksum mismatch porque cambia su huella */
 create index pedidos_estado_idx on pedidos (estado);
 ```
 

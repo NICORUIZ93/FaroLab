@@ -316,6 +316,7 @@ rootProject.name = "reparto-api"
 ```kotlin
 plugins {
 	java
+	// Gestiona versiones compatibles de todas las dependencias de Spring
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
 }
@@ -325,6 +326,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija el JDK esperado sin depender del Java por defecto del sistema
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -334,12 +336,14 @@ repositories {
 }
 
 dependencies {
+	// Separa las dependencias de producción de las exclusivas para pruebas
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.withType<Test> {
+	// Habilita JUnit 5 como motor de ejecución de pruebas
 	useJUnitPlatform()
 }
 ```
@@ -415,10 +419,12 @@ package co.reparto.api;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+// Activa la autoconfiguración y el escaneo de componentes bajo co.reparto.api
 @SpringBootApplication
 public class RepartoApiApplication {
 
 	public static void main(String[] args) {
+		// Arranca el contenedor de Spring y el servidor web embebido
 		SpringApplication.run(RepartoApiApplication.class, args);
 	}
 
@@ -489,9 +495,11 @@ package co.reparto.api;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Expone endpoints HTTP devolviendo el resultado directo en el cuerpo de respuesta
 @RestController
 public class SaludoController {
 
+    // Mapea peticiones GET a /hola sin configuración de rutas externa
     @GetMapping("/hola")
     public String hola() {
         return "Hola desde reparto-api";
@@ -533,9 +541,11 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Agrupa las rutas de pedidos dentro de su propio paquete de dominio
 @RestController
 public class PedidoController {
 
+    // Jackson convierte la colección en JSON automáticamente al serializar
     @GetMapping("/pedidos")
     public List<String> listar() {
         return List.of("Pedido 1: Ana Gómez", "Pedido 2: Luis Peña");

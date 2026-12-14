@@ -91,6 +91,7 @@ import org.springframework.aop.support.AopUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+// Se ejecuta una vez al arrancar para inspeccionar si los beans son proxies
 @Component
 class MostrarProxies implements CommandLineRunner {
 
@@ -106,6 +107,7 @@ class MostrarProxies implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        // Comprueba si Spring envolvió el bean en una subclase proxy (por ejemplo, por @Transactional)
         log.info("PedidoService -> {} (proxy: {})", pedidos.getClass().getName(), AopUtils.isAopProxy(pedidos));
         log.info("TarifaController -> {} (proxy: {})", tarifas.getClass().getName(), AopUtils.isAopProxy(tarifas));
     }
@@ -136,6 +138,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    # Evita mantener la sesión JPA abierta durante la respuesta; fuerza cargar datos en el servicio
     open-in-view: false
     show-sql: true
 
@@ -156,6 +159,7 @@ info:
 management:
   endpoint:
     health:
+      # Oculta detalles internos de salud a peticiones sin autenticar
       show-details: when-authorized
   endpoints:
     web:
@@ -167,6 +171,7 @@ management:
 
 logging:
   level:
+    # Muestra en el log cuándo el proxy transaccional abre y confirma cada transacción
     org.springframework.orm.jpa.JpaTransactionManager: debug
 ```
 
@@ -230,6 +235,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija Java 25 para asegurar compilación reproducible sin depender del JDK del sistema
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -240,6 +246,7 @@ repositories {
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	// Habilita @Aspect y @Around para interceptar beans mediante proxies AOP
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
@@ -249,6 +256,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Arranca servicios de Docker Compose solo en desarrollo sin empaquetarlos en el JAR final
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -285,18 +293,21 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Registra la clase como aspecto AOP dentro del contenedor para interceptar otros beans
 @Aspect
 @Component
 public class MedirTiempoAspect {
 
     private static final Logger log = LoggerFactory.getLogger(MedirTiempoAspect.class);
 
+    // Intercepta todos los métodos de PedidoService sin ensuciar su código de negocio
     @Around("execution(* co.reparto.api.pedido.PedidoService.*(..))")
     public Object medir(ProceedingJoinPoint punto) throws Throwable {
         long inicio = System.nanoTime();
         try {
             return punto.proceed();
         } finally {
+            // Registra el tiempo incluso si el método interceptado lanza una excepción
             long ms = (System.nanoTime() - inicio) / 1_000_000;
             log.info("{} tardó {} ms", punto.getSignature().toShortString(), ms);
         }
@@ -353,18 +364,22 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Aspecto gestionado por Spring para aplicar mediciones transversales mediante proxies
 @Aspect
 @Component
 public class MedirTiempoAspect {
 
     private static final Logger log = LoggerFactory.getLogger(MedirTiempoAspect.class);
 
+    // Limita el corte únicamente a métodos marcados con @Medido en cualquier bean
     @Around("@annotation(co.reparto.api.aop.Medido)")
     public Object medir(ProceedingJoinPoint punto) throws Throwable {
         long inicio = System.nanoTime();
         try {
+            // Delega la llamada al método objetivo y devuelve su resultado intacto
             return punto.proceed();
         } finally {
+            // Garantiza el registro de duración aunque el método lance una excepción
             long ms = (System.nanoTime() - inicio) / 1_000_000;
             log.info("{} tardó {} ms", punto.getSignature().toShortString(), ms);
         }
@@ -397,6 +412,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Usa transacciones de solo lectura por defecto para proteger y optimizar las consultas
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -408,6 +424,7 @@ public class PedidoService {
     private final Clock reloj;
     private final Counter pedidosCreados;
 
+    // @Qualifier elige explícitamente la implementación SMS entre varios posibles Notificador
     public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
             @Qualifier("notificadorSms") Notificador notificador, Clock reloj,
             MeterRegistry registro) {
@@ -420,6 +437,7 @@ public class PedidoService {
                 .register(registro);
     }
 
+    // Sobrescribe readOnly = true para permitir escritura y activa la medición vía proxy
     @Medido
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
@@ -437,6 +455,7 @@ public class PedidoService {
     @Transactional
     public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
+                // Autoinvocación sobre this: salta el proxy AOP, por lo que @Medido no actúa aquí
                 .map(this::crear)
                 .toList();
     }
@@ -500,6 +519,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+// Serializa directamente los retornos a JSON sin renderizar vistas HTML
 @RestController
 public class TarifaController {
 
@@ -512,6 +532,7 @@ public class TarifaController {
     public record Tarifa(int km, long valor, long minutosMaximos) {
     }
 
+    // Marca el endpoint para que MedirTiempoAspect registre su latencia automáticamente
     @Medido
     @GetMapping("/tarifas")
     Tarifa calcular(@RequestParam int km) {
@@ -601,6 +622,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Transacciones de solo lectura por defecto para proteger consultas frente a escrituras accidentales
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -608,6 +630,7 @@ public class PedidoService {
 
     private final PedidoRepository repositorio;
     private final ConductorRepository conductores;
+    // Publicador de eventos para desacoplar la creación del pedido de los envíos de notificación
     private final ApplicationEventPublisher eventos;
     private final Clock reloj;
     private final Counter pedidosCreados;
@@ -634,6 +657,7 @@ public class PedidoService {
                 .addKeyValue("pedidoId", pedido.getId())
                 .addKeyValue("cliente", pedido.getCliente())
                 .log("Pedido creado");
+        // Emite el evento sin conocer quién reacciona a él ni cuántos listeners existen
         eventos.publishEvent(new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion()));
         return PedidoRespuesta.desde(pedido);
     }
@@ -641,6 +665,7 @@ public class PedidoService {
     @Transactional
     public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
+                // Llamada interna sobre this: omite el proxy de Spring y no activa @Medido
                 .map(this::crear)
                 .toList();
     }
@@ -708,10 +733,12 @@ public class NotificacionListener {
 
     private final Notificador notificador;
 
+    // Selecciona explícitamente el canal SMS frente a otras implementaciones de Notificador
     public NotificacionListener(@Qualifier("notificadorSms") Notificador notificador) {
         this.notificador = notificador;
     }
 
+    // Se ejecuta de inmediato dentro de la misma transacción; si luego falla, el SMS ya habrá salido
     @EventListener
     public void alCrear(PedidoCreado evento) {
         notificador.avisar(evento.cliente(), "recibimos tu pedido " + evento.pedidoId());
@@ -797,10 +824,12 @@ public class NotificacionListener {
 
     private final Notificador notificador;
 
+    // Desambigua qué bean Notificador inyectar cuando hay múltiples canales configurados
     public NotificacionListener(@Qualifier("notificadorSms") Notificador notificador) {
         this.notificador = notificador;
     }
 
+    // Espera a AFTER_COMMIT para garantizar que solo se envíe el SMS si el pedido quedó guardado
     @TransactionalEventListener
     public void alCrear(PedidoCreado evento) {
         notificador.avisar(evento.cliente(), "recibimos tu pedido " + evento.pedidoId());
@@ -840,6 +869,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    # Mantiene las consultas JPA dentro del servicio para evitar carga perezosa en controladores
     open-in-view: false
     show-sql: true
 
@@ -860,6 +890,7 @@ info:
 management:
   endpoint:
     health:
+      # Protege el detalle del estado de salud frente a peticiones anónimas
       show-details: when-authorized
   endpoints:
     web:
@@ -871,6 +902,7 @@ management:
 
 logging:
   level:
+    # Permite comprobar en el log que el listener se dispara tras confirmar la transacción
     org.springframework.orm.jpa.JpaTransactionManager: debug
 ```
 
@@ -931,7 +963,9 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+// Registra automáticamente los records @ConfigurationProperties del proyecto
 @ConfigurationPropertiesScan
+// Enciende el planificador para que Spring ejecute los métodos anotados con @Scheduled
 @EnableScheduling
 public class RepartoApiApplication {
 
@@ -955,8 +989,10 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     List<Pedido> findByEstadoOrderByIdAsc(EstadoPedido estado);
 
+    // Cuenta directamente en base de datos para evitar cargar entidades innecesarias en memoria
     long countByEstado(EstadoPedido estado);
 
+    // coalesce asegura devolver 0 en lugar de null cuando no existen pedidos en ese estado
     @Query("select coalesce(sum(p.valor), 0) from Pedido p where p.estado = :estado")
     long sumarValorPorEstado(EstadoPedido estado);
 }
@@ -973,6 +1009,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+// Bean necesario para que Spring descubra y programe la tarea periódica
 @Component
 class RevisionPedidos {
 
@@ -984,6 +1021,7 @@ class RevisionPedidos {
         this.repositorio = repositorio;
     }
 
+    // Corre en un hilo propio de scheduling sin bloquear peticiones HTTP entrantes
     @Scheduled(fixedRate = 10, timeUnit = TimeUnit.SECONDS)
     void revisar() {
         long sinAsignar = repositorio.countByEstado(EstadoPedido.CREADO);
@@ -1016,6 +1054,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+// Bean gestionado por Spring para registrar el método programado
 @Component
 class RevisionPedidos {
 
@@ -1027,6 +1066,7 @@ class RevisionPedidos {
         this.repositorio = repositorio;
     }
 
+    // Externaliza la cadencia a application.yml para ajustarla según el entorno sin recompilar
     @Scheduled(fixedRateString = "${reparto.revision-cada}")
     void revisar() {
         long sinAsignar = repositorio.countByEstado(EstadoPedido.CREADO);
@@ -1043,6 +1083,7 @@ spring:
     name: reparto-api
   mvc:
     problemdetails:
+      # Estandariza las respuestas de error HTTP siguiendo el formato RFC 9457
       enabled: true
   jpa:
     hibernate:
@@ -1054,6 +1095,7 @@ reparto:
   tarifa-base: 5000
   valor-km: 800
   tiempo-maximo: 1h
+  # Intervalo leído por RevisionPedidos para no fijar tiempos en el código fuente
   revision-cada: 5s
   jwt:
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
@@ -1068,6 +1110,7 @@ info:
 management:
   endpoint:
     health:
+      # Restringe información sensible del estado de salud a clientes autenticados
       show-details: when-authorized
   endpoints:
     web:
@@ -1151,6 +1194,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// Bean separado para evitar autoinvocación y pasar por el proxy de PedidoService
 @Service
 public class PedidoLoteService {
 
@@ -1163,6 +1207,7 @@ public class PedidoLoteService {
     @Transactional
     public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
+                // Invoca al proxy inyectado en lugar de this, activando @Medido en cada pedido
                 .map(pedidos::crear)
                 .toList();
     }
@@ -1195,6 +1240,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class PedidoController {
 
     private final PedidoService servicio;
+    // Inyecta el servicio de lotes aparte para no romper el proxy AOP de PedidoService
     private final PedidoLoteService lotes;
 
     public PedidoController(PedidoService servicio, PedidoLoteService lotes) {
@@ -1226,8 +1272,10 @@ public class PedidoController {
     }
 
     @PostMapping
+    // @Valid rechaza entradas inválidas con 400 antes de abrir transacción en el servicio
     public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         PedidoRespuesta pedido = servicio.crear(datos);
+        // Devuelve 201 Created con la cabecera Location apuntando al recurso recién creado
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 

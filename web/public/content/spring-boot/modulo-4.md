@@ -93,6 +93,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija el JDK 25 para asegurar compatibilidad en cualquier máquina
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -102,12 +103,15 @@ repositories {
 }
 
 dependencies {
+	// Agrega Hibernate y Spring Data JPA para mapear entidades y generar repositorios
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	// Ejecuta migraciones SQL versionadas antes de que JPA valide el esquema
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Levanta compose.yaml solo al desarrollar en local; no se empaqueta en producción
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -131,10 +135,13 @@ spring:
     name: reparto-api
   mvc:
     problemdetails:
+      # Estandariza respuestas de error HTTP según RFC 9457
       enabled: true
   jpa:
     hibernate:
+      # Impide que Hibernate altere tablas; exige que coincidan con las migraciones de Flyway
       ddl-auto: validate
+    # Cierra la sesión JPA al salir del servicio para detectar cargas perezosas mal ubicadas
     open-in-view: false
 
 reparto:
@@ -157,10 +164,12 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
+// Enlaza explícitamente con la tabla creada por Flyway
 @Table(name = "pedidos")
 public class Pedido {
 
     @Id
+    // Delega la generación del id a la columna identity de PostgreSQL
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -170,11 +179,13 @@ public class Pedido {
 
     private int valor;
 
+    // Guarda el nombre del enum y no su posición numérica, evitando corrupción si cambia el orden
     @Enumerated(EnumType.STRING)
     private EstadoPedido estado;
 
     private LocalDateTime creadoEn;
 
+    // Exigido por JPA para instanciar proxies por reflexión; protected evita uso accidental
     protected Pedido() {
     }
 
@@ -219,7 +230,9 @@ package co.reparto.api.pedido;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Spring Data genera la implementación CRUD en tiempo de arranque a partir de la entidad y su PK
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
+    // Sin métodos extra: hereda save, findById, findAll, existsById y deleteById
 }
 ```
 
@@ -245,6 +258,7 @@ public class PedidoService {
     private final Notificador notificador;
     private final Clock reloj;
 
+    // Desambigua qué implementación de Notificador inyectar entre varias disponibles
     public PedidoService(PedidoRepository repositorio, @Qualifier("notificadorSms") Notificador notificador,
             Clock reloj) {
         this.repositorio = repositorio;
@@ -259,6 +273,7 @@ public class PedidoService {
         return pedido;
     }
 
+    // Si falla cualquier pedido del lote, revierte toda la transacción para no dejar lotes parciales
     @Transactional
     public List<Pedido> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
@@ -267,10 +282,12 @@ public class PedidoService {
     }
 
     public List<Pedido> listar() {
+        // Garantiza un orden estable independiente del plan de ejecución de PostgreSQL
         return repositorio.findAll(Sort.by("id"));
     }
 
     public List<Pedido> listarPorEstado(EstadoPedido estado) {
+        // Enfoque temporal en memoria que trae toda la tabla; se optimiza en el tema 4
         return listar().stream()
                 .filter(pedido -> pedido.getEstado() == estado)
                 .toList();
@@ -332,6 +349,7 @@ public class Pedido {
 
     private String direccion;
 
+    // Desfase intencional con la columna "valor" para comprobar que ddl-auto: validate detiene el arranque
     private int precio;
 
     @Enumerated(EnumType.STRING)
@@ -339,6 +357,7 @@ public class Pedido {
 
     private LocalDateTime creadoEn;
 
+    // Constructor vacío obligatorio para que Hibernate instancie la entidad al leer filas
     protected Pedido() {
     }
 
@@ -426,8 +445,11 @@ spring:
       enabled: true
   jpa:
     hibernate:
+      # Mantiene el esquema protegido contra cambios accidentales desde entidades
       ddl-auto: validate
+    # Evita mantener la conexión abierta durante la serialización JSON en el controlador
     open-in-view: false
+    # Imprime el SQL generado por Hibernate para auditar consultas ineficientes como N+1 o sin WHERE
     show-sql: true
 
 reparto:
@@ -489,6 +511,7 @@ public class PedidoService {
         return pedido;
     }
 
+    // Revierte el lote completo si cualquiera de las inserciones falla
     @Transactional
     public List<Pedido> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
@@ -512,6 +535,7 @@ public class PedidoService {
     }
 
     public void eliminar(long id) {
+        // Verifica antes porque deleteById ignora en silencio un id inexistente
         if (!repositorio.existsById(id)) {
             throw new PedidoNoEncontradoException(id);
         }
@@ -564,6 +588,7 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity<Pedido> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
+        // Devuelve 201 Created con la URI del recurso recién creado en la cabecera Location
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.getId())).body(pedido);
     }
 
@@ -575,6 +600,7 @@ public class PedidoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable long id) {
         servicio.eliminar(id);
+        // 204 No Content indica borrado exitoso sin cuerpo de respuesta que serializar
         return ResponseEntity.noContent().build();
     }
 }
@@ -638,6 +664,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
+    // Delega el filtro y el orden a SQL; Spring Data valida la firma contra el campo "estado" al arrancar
     List<Pedido> findByEstadoOrderByIdAsc(EstadoPedido estado);
 }
 ```
@@ -690,6 +717,7 @@ public class PedidoService {
     }
 
     public List<Pedido> listarPorEstado(EstadoPedido estado) {
+        // Filtra en PostgreSQL en lugar de traer toda la tabla a memoria Java
         return repositorio.findByEstadoOrderByIdAsc(estado);
     }
 
@@ -699,6 +727,7 @@ public class PedidoService {
     }
 
     public void eliminar(long id) {
+        // Valida existencia para responder 404 en vez de ignorar ids inexistentes
         if (!repositorio.existsById(id)) {
             throw new PedidoNoEncontradoException(id);
         }
@@ -734,6 +763,7 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     List<Pedido> findByEstadoOrderByIdAsc(EstadoPedido estado);
 
+    // coalesce evita devolver null al sumar sin coincidencias, lo que rompería el tipo primitivo long
     @Query("select coalesce(sum(p.valor), 0) from Pedido p where p.estado = :estado")
     long sumarValorPorEstado(EstadoPedido estado);
 }
@@ -784,6 +814,7 @@ public class PedidoService {
         return pedido;
     }
 
+    // Garantiza atomicidad para todo el lote de inserciones
     @Transactional
     public List<Pedido> crearVarios(List<CrearPedidoRequest> lote) {
         return lote.stream()
@@ -800,6 +831,7 @@ public class PedidoService {
     }
 
     public TotalPorEstado totalPorEstado(EstadoPedido estado) {
+        // Agrega en la base con SUM para evitar traer y recorrer todas las filas en Java
         return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
     }
 
@@ -853,6 +885,7 @@ public class PedidoController {
         return servicio.listarPorEstado(estado);
     }
 
+    // Ruta literal: Spring la prioriza sobre /{id} evitando conflictos de enrutamiento
     @GetMapping("/total")
     public TotalPorEstado total(@RequestParam EstadoPedido estado) {
         return servicio.totalPorEstado(estado);
@@ -877,6 +910,7 @@ public class PedidoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable long id) {
         servicio.eliminar(id);
+        // 204 No Content evita cuerpo vacío innecesario tras eliminar el recurso
         return ResponseEntity.noContent().build();
     }
 }
@@ -976,6 +1010,7 @@ public class PedidoService {
     }
 
     public Page<Pedido> listarPagina(Pageable pagina) {
+        // Aplica LIMIT/OFFSET y cuenta el total en SQL para no cargar tablas grandes en memoria
         return repositorio.findAll(pagina);
     }
 
@@ -993,6 +1028,7 @@ public class PedidoService {
     }
 
     public void eliminar(long id) {
+        // Verifica antes para distinguir un id ausente con 404
         if (!repositorio.existsById(id)) {
             throw new PedidoNoEncontradoException(id);
         }
@@ -1040,6 +1076,7 @@ public class PedidoController {
     }
 
     @GetMapping("/pagina")
+    // Spring Data resuelve automáticamente ?page, ?size y ?sort en un objeto Pageable
     public Page<Pedido> pagina(Pageable pagina) {
         return servicio.listarPagina(pagina);
     }
@@ -1068,6 +1105,7 @@ public class PedidoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable long id) {
         servicio.eliminar(id);
+        // 204 indica eliminación exitosa sin cuerpo JSON
         return ResponseEntity.noContent().build();
     }
 }
@@ -1099,7 +1137,9 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 
+// Se ubica bajo co.reparto.api para que el escaneo de componentes la aplique en el arranque
 @Configuration
+// Serializa Page mediante PagedModel estable en vez de exponer campos internos de PageImpl
 @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
 public class PaginacionConfig {
 }
@@ -1151,11 +1191,14 @@ Se crea el paquete `conductor` con la entidad, su repositorio, un record para cr
 
 ```sql
 create table conductores (
+    /* Usa identity estándar de PostgreSQL en lugar de serial legado */
     id      bigint generated always as identity primary key,
     nombre  varchar(100) not null,
+    /* Restricción unique en BD para evitar placas duplicadas incluso bajo concurrencia */
     placa   varchar(10)  not null unique
 );
 
+/* Llave foránea opcional al crear pedido; garantiza integridad referencial al asignar conductor */
 alter table pedidos add column conductor_id bigint references conductores (id);
 ```
 
@@ -1171,10 +1214,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
+// Mapea explícitamente con la tabla creada en V3
 @Table(name = "conductores")
 public class Conductor {
 
     @Id
+    // Delega la secuencia de claves primarias a PostgreSQL
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -1182,6 +1227,7 @@ public class Conductor {
 
     private String placa;
 
+    // Constructor sin argumentos requerido por JPA; protected impide instanciación incompleta
     protected Conductor() {
     }
 
@@ -1211,7 +1257,9 @@ package co.reparto.api.conductor;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Spring Data genera la implementación en tiempo de ejecución para ahorrar código repetitivo
 public interface ConductorRepository extends JpaRepository<Conductor, Long> {
+    // Hereda las operaciones CRUD estándar sobre Conductor
 }
 ```
 
@@ -1222,6 +1270,8 @@ package co.reparto.api.conductor;
 
 import jakarta.validation.constraints.NotBlank;
 
+// DTO inmutable separado de la entidad para validar la entrada antes de tocar JPA
+// @NotBlank rechaza cadenas vacías o solo con espacios antes de llegar a la base de datos
 public record CrearConductorRequest(@NotBlank String nombre, @NotBlank String placa) {
 }
 ```
@@ -1253,13 +1303,16 @@ public class ConductorController {
     }
 
     @PostMapping
+    // Devuelve 201 Created sin necesidad de envolver la respuesta en ResponseEntity
     @ResponseStatus(HttpStatus.CREATED)
+    // @Valid activa las restricciones del record y devuelve 400 si falta nombre o placa
     public Conductor crear(@Valid @RequestBody CrearConductorRequest datos) {
         return repositorio.save(new Conductor(datos.nombre(), datos.placa()));
     }
 
     @GetMapping
     public List<Conductor> listar() {
+        // Orden determinista para evitar variaciones entre ejecuciones de PostgreSQL
         return repositorio.findAll(Sort.by("id"));
     }
 }
@@ -1332,7 +1385,9 @@ public class Pedido {
 
     private LocalDateTime creadoEn;
 
+    // @ManyToOne es EAGER por defecto; LAZY evita cargar el conductor cuando no se necesita
     @ManyToOne(fetch = FetchType.LAZY)
+    // Define la columna FK de la tabla pedidos que apunta al conductor asignado
     @JoinColumn(name = "conductor_id")
     private Conductor conductor;
 
@@ -1375,6 +1430,7 @@ public class Pedido {
         return conductor;
     }
 
+    // Encapsula la transición de estado para garantizar que todo pedido asignado cambie a ASIGNADO
     public void asignar(Conductor conductor) {
         this.conductor = conductor;
         this.estado = EstadoPedido.ASIGNADO;
@@ -1389,6 +1445,7 @@ package co.reparto.api.pedido;
 
 import java.time.LocalDateTime;
 
+// DTO de salida que desacopla el contrato JSON de la entidad JPA y evita serializar proxies LAZY
 public record PedidoRespuesta(
         Long id,
         String cliente,
@@ -1399,6 +1456,7 @@ public record PedidoRespuesta(
         String conductor) {
 
     static PedidoRespuesta desde(Pedido pedido) {
+        // Resuelve la relación LAZY dentro de la transacción del servicio y tolera pedidos sin asignar
         String conductor = pedido.getConductor() == null ? null : pedido.getConductor().getNombre();
         return new PedidoRespuesta(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor(),
                 pedido.getEstado(), pedido.getCreadoEn(), conductor);
@@ -1426,6 +1484,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Mantiene la sesión abierta durante el mapeo a PedidoRespuesta y optimiza lecturas sin dirty checking
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -1442,6 +1501,7 @@ public class PedidoService {
         this.reloj = reloj;
     }
 
+    // Sobrescribe readOnly = true para permitir escritura en base de datos
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
@@ -1462,6 +1522,7 @@ public class PedidoService {
         Pedido pedido = buscarEntidad(id);
         Conductor conductor = conductores.findById(conductorId)
                 .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
+        // Dirty checking persiste el cambio al cerrar la transacción sin llamar a save()
         pedido.asignar(conductor);
         return PedidoRespuesta.desde(pedido);
     }
@@ -1562,6 +1623,7 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         PedidoRespuesta pedido = servicio.crear(datos);
+        // Devuelve DTO en lugar de la entidad para evitar filtrar relaciones LAZY a Jackson
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 
@@ -1570,6 +1632,7 @@ public class PedidoController {
         return servicio.crearVarios(lote);
     }
 
+    // PUT representa la asignación idempotente del conductor como subrecurso del pedido
     @PutMapping("/{id}/conductor/{conductorId}")
     public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
         return servicio.asignar(id, conductorId);
@@ -1635,7 +1698,9 @@ public class Conductor {
 
     private String placa;
 
+    // mappedBy señala al dueño de la FK en Pedido para no crear una tabla intermedia innecesaria
     @OneToMany(mappedBy = "conductor")
+    // Inicializa la lista para evitar NullPointerException en conductores recién creados
     private List<Pedido> pedidos = new ArrayList<>();
 
     protected Conductor() {
@@ -1672,9 +1737,11 @@ package co.reparto.api.conductor;
 import co.reparto.api.pedido.Pedido;
 import java.util.List;
 
+// Proyecta solo los ids de pedidos para cortar ciclos de serialización bidireccional en JSON
 public record ConductorRespuesta(Long id, String nombre, String placa, List<Long> pedidos) {
 
     static ConductorRespuesta desde(Conductor conductor) {
+        // Al ser @OneToMany LAZY, exige sesión activa o carga previa para no fallar con LazyInitializationException
         List<Long> pedidos = conductor.getPedidos().stream()
                 .map(Pedido::getId)
                 .toList();
@@ -1707,6 +1774,8 @@ public class ConductorService {
         return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
     }
 
+    // Mantiene viva la sesión mientras ConductorRespuesta.desde lee la colección LAZY de pedidos
+    // Provoca 1 + N consultas mientras no se use @EntityGraph o JOIN FETCH
     @Transactional(readOnly = true)
     public List<ConductorRespuesta> listar() {
         return repositorio.findAll(Sort.by("id")).stream()
@@ -1735,6 +1804,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/conductores")
 public class ConductorController {
 
+    // Delega en el servicio para que la conversión a DTO ocurra dentro de la transacción
     private final ConductorService servicio;
 
     public ConductorController(ConductorService servicio) {
@@ -1742,6 +1812,7 @@ public class ConductorController {
     }
 
     @PostMapping
+    // Responde 201 Created tras persistir el nuevo conductor
     @ResponseStatus(HttpStatus.CREATED)
     public ConductorRespuesta crear(@Valid @RequestBody CrearConductorRequest datos) {
         return servicio.crear(datos);
@@ -1816,6 +1887,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ConductorRepository extends JpaRepository<Conductor, Long> {
 
+    // Carga conductores y sus pedidos en un único LEFT JOIN para eliminar las N consultas extra
+    // Mantiene la relación LAZY en la entidad y la vuelve EAGER solo en este caso de uso
     @EntityGraph(attributePaths = "pedidos")
     List<Conductor> findAllByOrderByIdAsc();
 }
@@ -1850,6 +1923,8 @@ public interface ConductorRepository extends JpaRepository<Conductor, Long> {
     @EntityGraph(attributePaths = "pedidos")
     List<Conductor> findAllByOrderByIdAsc();
 
+    // distinct deduplica referencias de Conductor cuando el JOIN devuelve varias filas por sus pedidos
+    // left join fetch conserva conductores sin pedidos y evita las consultas N+1
     @Query("select distinct c from Conductor c left join fetch c.pedidos order by c.id")
     List<Conductor> listarConPedidos();
 }
@@ -1916,6 +1991,8 @@ public class ConductorService {
         return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
     }
 
+    // Sin @Transactional ni @EntityGraph: al cerrar findAll la sesión se cierra (open-in-view: false)
+    // y getPedidos() falla con LazyInitializationException al mapear a ConductorRespuesta
     public List<ConductorRespuesta> listar() {
         return repositorio.findAll(Sort.by("id")).stream()
                 .map(ConductorRespuesta::desde)
@@ -1968,8 +2045,10 @@ public class ConductorService {
         return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
     }
 
+    // Combina @Transactional(readOnly = true) con @EntityGraph: evita LazyInitializationException y N+1
     @Transactional(readOnly = true)
     public List<ConductorRespuesta> listar() {
+        // Trae conductores y pedidos en una sola consulta antes de mapear el DTO
         return repositorio.findAllByOrderByIdAsc().stream()
                 .map(ConductorRespuesta::desde)
                 .toList();

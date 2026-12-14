@@ -71,7 +71,9 @@ repositories {
 }
 
 dependencies {
+	// Levanta el servidor OAuth2/OIDC emisor de tokens JWT y llaves JWKS
 	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server")
+	// Soporte de pruebas para validar emisión de tokens sin servidor externo
 	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-authorization-server-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -119,7 +121,9 @@ repositories {
 }
 
 dependencies {
+	// Protege la API validando Bearer JWT contra el servidor de autorización
 	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+	// Expone los endpoints REST protegidos sobre Tomcat
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -167,6 +171,7 @@ Spring Boot configura el servidor de autorización con propiedades: un cliente r
 
 ```yaml
 server:
+  # Puerto distinto al 8080 de la API para correr ambos servicios juntos
   port: 9000
 
 spring:
@@ -179,11 +184,14 @@ spring:
           app-reparto:
             registration:
               client-id: app-reparto
+              # {noop} indica texto plano sin hash (solo para pruebas locales)
               client-secret: "{noop}secreto-de-prueba"
               client-authentication-methods:
                 - client_secret_basic
+              # Flujo máquina a máquina sin usuario interactivo
               authorization-grant-types:
                 - client_credentials
+              # Permisos finos que viajarán dentro del JWT emitido
               scopes:
                 - pedidos.leer
                 - pedidos.escribir
@@ -367,6 +375,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Protegido automáticamente por el filtro Resource Server al incluir el starter
 @RestController
 class PedidoController {
 
@@ -375,6 +384,7 @@ class PedidoController {
         return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
     }
 
+    // Inyecta los claims del JWT ya verificado por Spring Security
     @GetMapping("/yo")
     Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
         return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
@@ -451,7 +461,9 @@ package co.reparto.api.seguridad;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
+// Configuración dedicada para habilitar reglas de autorización en métodos
 @Configuration
+// Activa @PreAuthorize; sin esto las anotaciones en controladores se ignoran
 @EnableMethodSecurity
 class SeguridadConfig {
 }
@@ -477,12 +489,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class PedidoController {
 
+    // Spring antepone SCOPE_ a cada scope del claim para evaluar permisos
     @GetMapping("/pedidos")
     @PreAuthorize("hasAuthority('SCOPE_pedidos.leer')")
     List<String> listar() {
         return List.of("Pedido 1 de Ana Gómez", "Pedido 2 de Luis Peña");
     }
 
+    // Exige scope de escritura; un token de solo lectura recibe 403
     @PostMapping("/pedidos")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAuthority('SCOPE_pedidos.escribir')")
@@ -490,6 +504,7 @@ class PedidoController {
         return "Pedido creado para " + cliente;
     }
 
+    // Expone identidad y scopes del token ya validado
     @GetMapping("/yo")
     Map<String, Object> yo(@AuthenticationPrincipal Jwt jwt) {
         return Map.of("sub", jwt.getSubject(), "scope", jwt.getClaimAsStringList("scope"),
@@ -551,6 +566,7 @@ Más ejemplos, de a un escalón:
 
 ```yaml
 server:
+  # Separa el servidor de autorización de la API en el puerto 8080
   port: 9000
 
 spring:
@@ -563,7 +579,9 @@ spring:
           app-reparto:
             registration:
               client-id: app-reparto
+              # Lee el secreto desde variable de entorno para no exponerlo en Git
               client-secret: "{noop}${REPARTO_CLIENT_SECRET}"
+              # Acepta credenciales por cabecera HTTP Basic en /oauth2/token
               client-authentication-methods:
                 - client_secret_basic
               authorization-grant-types:
@@ -622,9 +640,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class RepartoAuthApplication {
 
 	public static void main(String[] args) {
+		// Falla rápido al arrancar si falta el secreto y evita que quede literal "${...}"
 		if (System.getenv("REPARTO_CLIENT_SECRET") == null) {
 			throw new IllegalStateException("Falta la variable de entorno REPARTO_CLIENT_SECRET");
 		}
+		// Solo inicia el contexto tras confirmar que el secreto está presente
 		SpringApplication.run(RepartoAuthApplication.class, args);
 	}
 

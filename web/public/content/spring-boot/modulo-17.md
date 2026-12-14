@@ -66,8 +66,10 @@ sb18-sse
 ```java
 package co.reparto.api.realtime;
 
+// Sello de tiempo del servidor para ordenar eventos en el cliente
 import java.time.Instant;
 
+// Payload inmutable serializado como JSON en cada evento SSE
 public record EstadoPedidoEvento(Long pedidoId, String estado, String detalle, Instant ocurridoEn) {
 }
 ```
@@ -86,9 +88,11 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 @Service
 public class SeguimientoSseService {
 
+    // Mapa concurrente porque múltiples hilos HTTP leen y escriben suscriptores
     private final Map<Long, Set<SseEmitter>> suscriptores = new ConcurrentHashMap<>();
 
     public SseEmitter suscribir(Long pedidoId) {
+        // Timeout de 5 minutos para no dejar conexiones SSE abiertas indefinidamente
         SseEmitter emitter = new SseEmitter(300_000L);
         registrar(pedidoId, emitter);
         return emitter;
@@ -105,6 +109,7 @@ public class SeguimientoSseService {
             }
         };
 
+        // Libera el emitter al cerrar o fallar para evitar fugas de memoria
         emitter.onCompletion(limpiar);
         emitter.onTimeout(limpiar);
         emitter.onError(ex -> limpiar.run());
@@ -118,6 +123,7 @@ public class SeguimientoSseService {
 
         EstadoPedidoEvento evento = new EstadoPedidoEvento(pedidoId, estado, detalle, Instant.now());
         int entregados = 0;
+        // Itera sobre copia para evitar ConcurrentModificationException al limpiar
         for (SseEmitter emitter : Set.copyOf(grupo)) {
             try {
                 emitter.send(SseEmitter.event()
@@ -125,6 +131,7 @@ public class SeguimientoSseService {
                         .name("estado")
                         .data(evento));
                 entregados++;
+            // Descarta emisores de pestañas cerradas al primer intento fallido de envío
             } catch (IOException | IllegalStateException ex) {
                 emitter.complete();
                 grupo.remove(emitter);
@@ -197,6 +204,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+// Expone suscripción SSE y disparo de eventos sobre HTTP estándar
 @RestController
 @RequestMapping("/pedidos")
 public class SeguimientoSseController {
@@ -207,11 +215,13 @@ public class SeguimientoSseController {
         this.sseService = sseService;
     }
 
+    // Indica al navegador que mantenga abierto el flujo EventSource
     @GetMapping(value = "/{id}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter seguirPedido(@PathVariable Long id) {
         return sseService.suscribir(id);
     }
 
+    // Devuelve cuántos suscriptores activos recibieron la notificación
     @PostMapping("/{id}/estado")
     public Map<String, Object> cambiarEstado(
             @PathVariable Long id,
@@ -367,16 +377,19 @@ void emitterMuertoSeLimpiaAlFallarElEnvio() {
     SseEmitter emitterRoto = new SseEmitter(1000L) {
         @Override
         public void send(SseEventBuilder builder) throws IOException {
+            // Simula una conexión cerrada por el navegador durante el envío
             throw new IOException("Broken pipe: cliente cerró la pestaña");
         }
     };
 
+    // Registra el emitter defectuoso para verificar su conteo inicial
     sseService.registrar(99L, emitterRoto);
     assertThat(sseService.suscriptoresActivos(99L)).isEqualTo(1);
 
     int entregados = sseService.publicar(99L, "ENTREGADO", "Firma digital");
 
     assertThat(entregados).isZero();
+    // Protege contra regresiones que dejarían emitters muertos en memoria
     assertThat(sseService.suscriptoresActivos(99L)).isZero();
 }
 ```

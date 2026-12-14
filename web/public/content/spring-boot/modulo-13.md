@@ -67,6 +67,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija Java 25 para garantizar compilación reproducible en cualquier equipo
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -76,7 +77,9 @@ repositories {
 }
 
 dependencies {
+	// Agrega Spring Batch con repositorio JDBC para registrar ejecuciones y permitir reinicios
 	implementation("org.springframework.boot:spring-boot-starter-batch-jdbc")
+	// Base embebida para alojar las tablas BATCH_* sin instalar un motor externo
 	runtimeOnly("com.h2database:h2")
 	testImplementation("org.springframework.boot:spring-boot-starter-batch-jdbc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -148,10 +151,12 @@ import org.springframework.context.annotation.Configuration;
 class ImportarPedidosConfig {
 
     @Bean
+    // JobRepository persiste en base de datos el estado y avance de cada step
     Step saludar(JobRepository jobRepository) {
         return new StepBuilder("saludar", jobRepository)
                 .tasklet((contribution, chunkContext) -> {
                     System.out.println("Hola desde el step saludar");
+                    // Indica a Spring Batch que la tarea concluyó y no debe reintentarse en bucle
                     return RepeatStatus.FINISHED;
                 })
                 .build();
@@ -159,6 +164,7 @@ class ImportarPedidosConfig {
 
     @Bean
     Job importarPedidos(JobRepository jobRepository, Step saludar) {
+        // Spring Boot ejecuta automáticamente al arrancar los beans Job que encuentre
         return new JobBuilder("importarPedidos", jobRepository)
                 .start(saludar)
                 .build();
@@ -204,6 +210,7 @@ class ImportarPedidosConfig {
         return new StepBuilder("saludar", jobRepository)
                 .tasklet((contribution, chunkContext) -> {
                     System.out.println("Hola desde el step saludar");
+                    // Devuelve FINISHED para dar paso al siguiente step de la secuencia
                     return RepeatStatus.FINISHED;
                 })
                 .build();
@@ -223,6 +230,7 @@ class ImportarPedidosConfig {
     Job importarPedidos(JobRepository jobRepository, Step saludar, Step despedir) {
         return new JobBuilder("importarPedidos", jobRepository)
                 .start(saludar)
+                // Encadena el segundo step solo si el primero completa sin fallos
                 .next(despedir)
                 .build();
     }
@@ -295,7 +303,9 @@ class ImportarPedidosConfig {
     @Bean
     Step leerClientes(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
         return new StepBuilder("leerClientes", jobRepository)
+                // Agrupa de a 2 elementos por bloque para aislar transacciones y fallos
                 .<String, String>chunk(2)
+                // Abre y confirma una transacción independiente por cada chunk escrito
                 .transactionManager(transactionManager)
                 .reader(new ListItemReader<>(List.of("Ana", "Luis", "Marta", "Pedro", "Sofía")))
                 .writer(chunk -> System.out.println("Escribiendo chunk: " + chunk.getItems()))
@@ -413,9 +423,11 @@ class ImportarPedidosConfig {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
                 .name("lectorPedidos")
                 .resource(new FileSystemResource("data/pedidos.csv"))
+                // Salta el encabezado CSV para no intentar convertir nombres de columnas en números
                 .linesToSkip(1)
                 .delimited()
                 .names("id", "cliente", "direccion", "pesoKg")
+                // Convierte cada fila al record PedidoCsv aplicando conversión de tipos automática
                 .targetType(PedidoCsv.class)
                 .build();
     }
@@ -424,6 +436,7 @@ class ImportarPedidosConfig {
     Step cargarPedidos(JobRepository jobRepository, PlatformTransactionManager transactionManager,
             FlatFileItemReader<PedidoCsv> lectorPedidos) {
         return new StepBuilder("cargarPedidos", jobRepository)
+                // Procesa y confirma bloques de 3 líneas para equilibrar velocidad y recuperación
                 .<PedidoCsv, PedidoCsv>chunk(3)
                 .transactionManager(transactionManager)
                 .reader(lectorPedidos)
@@ -481,7 +494,9 @@ import org.springframework.transaction.PlatformTransactionManager;
 class ImportarPedidosConfig {
 
     @Bean
+    // Retrasa la creación del lector hasta que inicia el step para resolver jobParameters
     @StepScope
+    // El parámetro identifica esta instancia de job y permite recibir un archivo distinto cada día
     FlatFileItemReader<PedidoCsv> lectorPedidos(@Value("#{jobParameters['archivo']}") String archivo) {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
                 .name("lectorPedidos")
@@ -497,6 +512,7 @@ class ImportarPedidosConfig {
     Step cargarPedidos(JobRepository jobRepository, PlatformTransactionManager transactionManager,
             FlatFileItemReader<PedidoCsv> lectorPedidos) {
         return new StepBuilder("cargarPedidos", jobRepository)
+                // Aísla cada bloque de 3 líneas en su propia transacción
                 .<PedidoCsv, PedidoCsv>chunk(3)
                 .transactionManager(transactionManager)
                 .reader(lectorPedidos)
@@ -604,6 +620,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 class ImportarPedidosConfig {
 
     @Bean
+    // Instancia el lector por ejecución de step para leer dinámicamente la ruta desde jobParameters
     @StepScope
     FlatFileItemReader<PedidoCsv> lectorPedidos(@Value("#{jobParameters['archivo']}") String archivo) {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
@@ -620,9 +637,11 @@ class ImportarPedidosConfig {
     Step cargarPedidos(JobRepository jobRepository, PlatformTransactionManager transactionManager,
             FlatFileItemReader<PedidoCsv> lectorPedidos) {
         return new StepBuilder("cargarPedidos", jobRepository)
+                // Cambia los tipos del chunk porque el procesador transforma PedidoCsv en Pedido
                 .<PedidoCsv, Pedido>chunk(3)
                 .transactionManager(transactionManager)
                 .reader(lectorPedidos)
+                // Separa la regla de negocio (tarifa y filtro) de la lectura y la escritura
                 .processor(new CalcularTarifa())
                 .writer(chunk -> chunk.getItems().forEach(p -> System.out.println("Procesado: " + p)))
                 .build();
@@ -719,7 +738,9 @@ Spring Boot ejecuta solo el archivo `schema.sql` cuando la base es H2 en memoria
 `src/main/resources/schema.sql`
 
 ```sql
+/* IF NOT EXISTS evita fallar al reiniciar con base H2 en archivo ya creada. */
 create table if not exists pedido (
+    /* Clave primaria proveniente del CSV para impedir duplicados al reintentar un lote. */
     id bigint primary key,
     cliente varchar(100) not null,
     direccion varchar(200) not null,
@@ -756,6 +777,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 class ImportarPedidosConfig {
 
     @Bean
+    // Crea el lector al iniciar el step para poder inyectar #{jobParameters['archivo']}
     @StepScope
     FlatFileItemReader<PedidoCsv> lectorPedidos(@Value("#{jobParameters['archivo']}") String archivo) {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
@@ -774,6 +796,7 @@ class ImportarPedidosConfig {
                 .dataSource(dataSource)
                 .sql("insert into pedido (id, cliente, direccion, peso_kg, tarifa) "
                         + "values (:id, :cliente, :direccion, :pesoKg, :tarifa)")
+                // Enlaza los :parámetros del SQL con los accesores del record Pedido en batch update
                 .beanMapped()
                 .build();
     }
@@ -808,6 +831,7 @@ class ImportarPedidosConfig {
     Job importarPedidos(JobRepository jobRepository, Step cargarPedidos, Step listarPedidos) {
         return new JobBuilder("importarPedidos", jobRepository)
                 .start(cargarPedidos)
+                // Lista los registros persistidos solo si el step de carga terminó sin errores
                 .next(listarPedidos)
                 .build();
     }
@@ -860,6 +884,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 class ImportarPedidosConfig {
 
     @Bean
+    // Retrasa la instanciación hasta la ejecución del step para resolver jobParameters
     @StepScope
     FlatFileItemReader<PedidoCsv> lectorPedidos(@Value("#{jobParameters['archivo']}") String archivo) {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
@@ -878,6 +903,7 @@ class ImportarPedidosConfig {
                 .dataSource(dataSource)
                 .sql("insert into pedido (id, cliente, direccion, peso_kg, tarifa) "
                         + "values (:id, :cliente, :direccion, :pesoKg, :tarifa)")
+                // Usa los métodos del record Pedido para insertar cada chunk en un único batch JDBC
                 .beanMapped()
                 .build();
     }
@@ -903,6 +929,7 @@ class ImportarPedidosConfig {
                                     + " $" + fila.getInt("tarifa"))
                             .list()
                             .forEach(System.out::println);
+                    // Inspecciona la tabla interna que Spring Batch usa para auditar y reiniciar ejecuciones
                     jdbc.sql("select step_name, read_count, filter_count, write_count, commit_count "
                                     + "from batch_step_execution where step_name = 'cargarPedidos'")
                             .query((fila, n) -> fila.getString(1) + ": leídos=" + fila.getInt(2)
@@ -1117,6 +1144,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 class ImportarPedidosConfig {
 
     @Bean
+    // Resuelve la ruta del archivo al arrancar el step usando los parámetros de esta ejecución
     @StepScope
     FlatFileItemReader<PedidoCsv> lectorPedidos(@Value("#{jobParameters['archivo']}") String archivo) {
         return new FlatFileItemReaderBuilder<PedidoCsv>()
@@ -1133,6 +1161,7 @@ class ImportarPedidosConfig {
     JdbcBatchItemWriter<Pedido> escritorPedidos(DataSource dataSource) {
         return new JdbcBatchItemWriterBuilder<Pedido>()
                 .dataSource(dataSource)
+                // Usa MERGE de H2 (inserta o actualiza) para que reprocesar un archivo no falle por PK duplicada
                 .sql("merge into pedido (id, cliente, direccion, peso_kg, tarifa) key (id) "
                         + "values (:id, :cliente, :direccion, :pesoKg, :tarifa)")
                 .beanMapped()
@@ -1176,6 +1205,7 @@ class ImportarPedidosConfig {
     Job importarPedidos(JobRepository jobRepository, Step cargarPedidos, Step listarPedidos) {
         return new JobBuilder("importarPedidos", jobRepository)
                 .start(cargarPedidos)
+                // Ejecuta el listado solo cuando la importación idempotente completa sin errores
                 .next(listarPedidos)
                 .build();
     }

@@ -90,7 +90,9 @@ Un **record** es una clase de Java que solo guarda datos: declaras los campos en
 ```java
 package co.reparto.api.pedido;
 
+// Enum acotado para impedir estados arbitrarios escritos como texto libre
 public enum EstadoPedido {
+    // Jackson lo serializa por nombre para mantener legible el JSON
     CREADO,
     ASIGNADO,
     ENTREGADO
@@ -104,12 +106,14 @@ package co.reparto.api.pedido;
 
 import java.time.LocalDateTime;
 
+// Record inmutable que representa el pedido con constructor y accesores generados
 public record Pedido(
         Long id,
         String cliente,
         String direccion,
         int valor,
         EstadoPedido estado,
+        // Fecha local sin zona porque el Clock ya fija America/Bogota
         LocalDateTime creadoEn) {
 }
 ```
@@ -142,7 +146,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Mapa ordenado por id y seguro para lecturas/escrituras HTTP concurrentes
     private final Map<Long, Pedido> pedidos = new ConcurrentSkipListMap<>();
+    // Genera ids únicos sin colisiones aunque lleguen peticiones simultáneas
     private final AtomicLong secuencia = new AtomicLong();
     private final Notificador notificador;
     private final Clock reloj;
@@ -154,6 +160,7 @@ public class PedidoService {
 
     public Pedido crear(CrearPedidoRequest datos) {
         long id = secuencia.incrementAndGet();
+        // Trunca a segundos para mantener un formato ISO limpio y consistente
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido pedido = new Pedido(id, datos.cliente(), datos.direccion(), datos.valor(), EstadoPedido.CREADO, ahora);
         pedidos.put(id, pedido);
@@ -162,6 +169,7 @@ public class PedidoService {
     }
 
     public List<Pedido> listar() {
+        // Copia inmutable para aislar la colección interna del controlador
         return List.copyOf(pedidos.values());
     }
 }
@@ -205,15 +213,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+// Fija el prefijo común /pedidos para todos los endpoints de este controlador
 @RequestMapping("/pedidos")
 public class PedidoController {
 
     private final PedidoService servicio;
 
+    // Delega la lógica al servicio para mantener el controlador libre de estado
     public PedidoController(PedidoService servicio) {
         this.servicio = servicio;
     }
 
+    // Hereda la ruta base /pedidos sin duplicarla en la anotación del método
     @GetMapping
     public List<Pedido> listar() {
         return servicio.listar();
@@ -302,7 +313,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Conserva el orden por id y soporta concurrencia entre peticiones HTTP
     private final Map<Long, Pedido> pedidos = new ConcurrentSkipListMap<>();
+    // Asigna ids en el servidor para no depender de valores enviados por el cliente
     private final AtomicLong secuencia = new AtomicLong();
     private final Notificador notificador;
     private final Clock reloj;
@@ -326,6 +339,7 @@ public class PedidoService {
     }
 
     public Optional<Pedido> buscar(long id) {
+        // Optional evita devolver null y obliga a manejar el caso inexistente
         return Optional.ofNullable(pedidos.get(id));
     }
 }
@@ -343,6 +357,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+// Centraliza la ruta base para no repetir /pedidos en cada método
 @RequestMapping("/pedidos")
 public class PedidoController {
 
@@ -357,8 +372,10 @@ public class PedidoController {
         return servicio.listar();
     }
 
+    // @PathVariable vincula el segmento de ruta {id} y Spring responde 400 si no es numérico
     @GetMapping("/{id}")
     public Pedido buscar(@PathVariable long id) {
+        // Sin captura explícita, orElseThrow() produce 500 cuando falta el pedido
         return servicio.buscar(id).orElseThrow();
     }
 }
@@ -404,6 +421,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Mapa ordenado y seguro para acceso concurrente desde múltiples hilos
     private final Map<Long, Pedido> pedidos = new ConcurrentSkipListMap<>();
     private final AtomicLong secuencia = new AtomicLong();
     private final Notificador notificador;
@@ -428,12 +446,14 @@ public class PedidoService {
     }
 
     public List<Pedido> listarPorEstado(EstadoPedido estado) {
+        // toList() entrega una lista inmutable sin exponer la colección respaldada
         return pedidos.values().stream()
                 .filter(pedido -> pedido.estado() == estado)
                 .toList();
     }
 
     public Optional<Pedido> buscar(long id) {
+        // Encapsula la posible ausencia para que el llamador decida el manejo
         return Optional.ofNullable(pedidos.get(id));
     }
 }
@@ -452,6 +472,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+// Agrupa todos los endpoints de pedidos bajo una única ruta base
 @RequestMapping("/pedidos")
 public class PedidoController {
 
@@ -461,6 +482,7 @@ public class PedidoController {
         this.servicio = servicio;
     }
 
+    // required = false permite reutilizar el mismo endpoint con o sin filtro de consulta
     @GetMapping
     public List<Pedido> listar(@RequestParam(required = false) EstadoPedido estado) {
         if (estado == null) {
@@ -469,6 +491,7 @@ public class PedidoController {
         return servicio.listarPorEstado(estado);
     }
 
+    // Spring convierte {id} a long y falla con 400 antes de entrar si el formato es inválido
     @GetMapping("/{id}")
     public Pedido buscar(@PathVariable long id) {
         return servicio.buscar(id).orElseThrow();
@@ -550,6 +573,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+// Agrupa lectura y creación sobre el mismo recurso /pedidos
 @RequestMapping("/pedidos")
 public class PedidoController {
 
@@ -559,6 +583,7 @@ public class PedidoController {
         this.servicio = servicio;
     }
 
+    // Parámetro opcional para consultar toda la lista o filtrar por estado
     @GetMapping
     public List<Pedido> listar(@RequestParam(required = false) EstadoPedido estado) {
         if (estado == null) {
@@ -572,6 +597,7 @@ public class PedidoController {
         return servicio.buscar(id).orElseThrow();
     }
 
+    // Recibe CrearPedidoRequest y no Pedido para impedir que el cliente fije id o estado
     @PostMapping
     public Pedido crear(@RequestBody CrearPedidoRequest datos) {
         return servicio.crear(datos);
@@ -657,6 +683,7 @@ public class PedidoController {
         this.servicio = servicio;
     }
 
+    // Mantiene un único endpoint de colección con filtro opcional
     @GetMapping
     public List<Pedido> listar(@RequestParam(required = false) EstadoPedido estado) {
         if (estado == null) {
@@ -670,9 +697,11 @@ public class PedidoController {
         return servicio.buscar(id).orElseThrow();
     }
 
+    // ResponseEntity permite emitir 201 Created en lugar del 200 por defecto
     @PostMapping
     public ResponseEntity<Pedido> crear(@RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
+        // Informa la cabecera Location para que el cliente sepa dónde consultar el nuevo recurso
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 }
@@ -743,6 +772,7 @@ public class PedidoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Pedido> buscar(@PathVariable long id) {
+        // Traduce la ausencia de Optional a 404 Not Found en lugar de propagar 500
         return servicio.buscar(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -751,6 +781,7 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity<Pedido> crear(@RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
+        // Sigue la convención REST devolviendo 201 y la URI del recurso creado
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 }
@@ -825,6 +856,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija Java 25 para mantener el mismo compilador en todo el equipo
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -834,6 +866,7 @@ repositories {
 }
 
 dependencies {
+	// Agrega el motor de Bean Validation para activar @Valid en controladores
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -842,6 +875,7 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+	// Muestra detalle completo de excepciones para diagnosticar fallos en pruebas
 	testLogging {
 		events("passed", "failed")
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
@@ -857,9 +891,12 @@ package co.reparto.api.pedido;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
+// DTO de entrada separado de Pedido para proteger campos controlados por el servidor
 public record CrearPedidoRequest(
+        // Rechaza nulos, textos vacíos o solo espacios en blanco antes del servicio
         @NotBlank String cliente,
         @NotBlank String direccion,
+        // Impide registrar pedidos gratuitos o con montos negativos
         @Positive int valor) {
 }
 ```
@@ -899,6 +936,7 @@ public class PedidoController {
         return servicio.listarPorEstado(estado);
     }
 
+    // Mantiene 404 explícito cuando el Optional regresa vacío
     @GetMapping("/{id}")
     public ResponseEntity<Pedido> buscar(@PathVariable long id) {
         return servicio.buscar(id)
@@ -906,6 +944,7 @@ public class PedidoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // @Valid ejecuta las reglas de CrearPedidoRequest y responde 400 si fallan
     @PostMapping
     public ResponseEntity<Pedido> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
@@ -948,9 +987,12 @@ package co.reparto.api.pedido;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
+// Contrato de entrada con mensajes en español listos para exponerse en la API
 public record CrearPedidoRequest(
+        // Personaliza el mensaje para no depender del texto en inglés por defecto
         @NotBlank(message = "el cliente es obligatorio") String cliente,
         @NotBlank(message = "la dirección es obligatoria") String direccion,
+        // Protege el dominio contra valores en cero o negativos antes del servicio
         @Positive(message = "el valor debe ser mayor que cero") int valor) {
 }
 ```
@@ -1010,13 +1052,16 @@ Solo cambia `application.yml`: `spring.mvc.problemdetails.enabled: true`.
 ```yaml
 spring:
   application:
+    # Identifica la aplicación en logs y métricas
     name: reparto-api
   mvc:
     problemdetails:
+      # Activa respuestas estándar RFC 9457 (application/problem+json) para errores HTTP
       enabled: true
 
 reparto:
   sms:
+    # Mantiene el remitente configurable fuera del código fuente
     remitente: "85432"
 ```
 
@@ -1050,9 +1095,11 @@ El `400` de la validación ya llega en el formato estándar: `Content-Type: appl
 ```java
 package co.reparto.api.pedido;
 
+// Excepción de negocio no verificada para no acoplar el servicio a códigos HTTP
 public class PedidoNoEncontradoException extends RuntimeException {
 
     public PedidoNoEncontradoException(long id) {
+        // Conserva el id faltante para exponerlo como detalle útil en el ProblemDetail
         super("No existe el pedido " + id);
     }
 }
@@ -1077,6 +1124,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Almacenamiento en memoria ordenado por id y seguro para concurrencia
     private final Map<Long, Pedido> pedidos = new ConcurrentSkipListMap<>();
     private final AtomicLong secuencia = new AtomicLong();
     private final Notificador notificador;
@@ -1109,6 +1157,7 @@ public class PedidoService {
     public Pedido buscar(long id) {
         Pedido pedido = pedidos.get(id);
         if (pedido == null) {
+            // Falla rápido en dominio para que @RestControllerAdvice responda 404
             throw new PedidoNoEncontradoException(id);
         }
         return pedido;
@@ -1151,11 +1200,13 @@ public class PedidoController {
         return servicio.listarPorEstado(estado);
     }
 
+    // Queda en una línea: los casos 404 se delegan al manejador global de errores
     @GetMapping("/{id}")
     public Pedido buscar(@PathVariable long id) {
         return servicio.buscar(id);
     }
 
+    // Valida la entrada antes de crear y devuelve 201 con cabecera Location
     @PostMapping
     public ResponseEntity<Pedido> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         Pedido pedido = servicio.crear(datos);
@@ -1175,12 +1226,15 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+// Centraliza el formato de errores HTTP de todos los controladores en un solo lugar
 @RestControllerAdvice
 public class ManejadorDeErrores {
 
+    // Traduce la excepción de negocio a 404 Not Found con formato RFC 9457
     @ExceptionHandler(PedidoNoEncontradoException.class)
     public ProblemDetail pedidoNoEncontrado(PedidoNoEncontradoException error) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());
+        // Define un título de dominio más claro que el genérico "Not Found"
         problema.setTitle("Pedido no encontrado");
         return problema;
     }
@@ -1230,6 +1284,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+// Extiende ResponseEntityExceptionHandler para personalizar las respuestas ProblemDetail de Spring
 @RestControllerAdvice
 public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
 
@@ -1243,10 +1298,12 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException error,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        // TreeMap ordena alfabéticamente los campos para garantizar salidas deterministas
         Map<String, String> errores = new TreeMap<>();
         error.getFieldErrors().forEach(campo -> errores.put(campo.getField(), campo.getDefaultMessage()));
         ProblemDetail problema = error.getBody();
         problema.setDetail("Los datos del pedido no son válidos");
+        // Extiende el ProblemDetail estándar con el mapa de fallos por campo
         problema.setProperty("errores", errores);
         return handleExceptionInternal(error, problema, headers, status, request);
     }

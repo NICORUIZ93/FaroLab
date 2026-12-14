@@ -75,7 +75,9 @@ extra["springModulithVersion"] = "2.2.0-M1"
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Analiza límites de módulos por paquete y detecta ciclos o accesos internos
 	implementation("org.springframework.modulith:spring-modulith-starter-core")
+	// Aporta @ApplicationModuleListener para desacoplar módulos con eventos
 	implementation("org.springframework.modulith:spring-modulith-events-api")
 	runtimeOnly("com.h2database:h2")
 	testImplementation("org.springframework.boot:spring-boot-starter-jdbc-test")
@@ -86,6 +88,7 @@ dependencies {
 
 dependencyManagement {
 	imports {
+		// Alinea todas las dependencias de Spring Modulith a la misma versión
 		mavenBom("org.springframework.modulith:spring-modulith-bom:${property("springModulithVersion")}")
 	}
 }
@@ -94,6 +97,7 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	testLogging {
 		events("passed", "failed")
+		// Muestra en consola los módulos impresos por ModulosTest
 		showStandardStreams = true
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 	}
@@ -126,6 +130,7 @@ import org.springframework.stereotype.Service;
 public class PedidoService {
 
     private final AtomicLong secuencia = new AtomicLong();
+    // Acoplamiento directo inicial hacia notificacion (se reemplazará con eventos)
     private final Notificador notificador;
 
     PedidoService(Notificador notificador) {
@@ -134,6 +139,7 @@ public class PedidoService {
 
     public Pedido crear(String cliente, String direccion) {
         Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
+        // Llamada síncrona entre módulos antes de introducir ApplicationEventPublisher
         notificador.avisar(cliente, "Tu pedido " + pedido.id() + " fue creado");
         return pedido;
     }
@@ -151,6 +157,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+// Sin modificador public: bean interno del módulo pedido no expuesto fuera
 @RestController
 class PedidoController {
 
@@ -160,6 +167,7 @@ class PedidoController {
         this.servicio = servicio;
     }
 
+    // Devuelve 201 al registrar el pedido
     @PostMapping("/pedidos")
     @ResponseStatus(HttpStatus.CREATED)
     Pedido crear(@RequestBody Pedido datos) {
@@ -177,11 +185,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Clase public en la raíz del paquete: forma la API pública de notificacion
 @Component
 public class Notificador {
 
     private static final Logger log = LoggerFactory.getLogger(Notificador.class);
 
+    // Contrato expuesto que otros módulos pueden invocar
     public void avisar(String cliente, String mensaje) {
         log.info("Aviso para {}: {}", cliente, mensaje);
     }
@@ -228,10 +238,12 @@ import org.springframework.modulith.core.ApplicationModules;
 
 class ModulosTest {
 
+    // Descubre módulos por paquetes hermanos bajo el paquete raíz
     ApplicationModules modulos = ApplicationModules.of(RepartoApiApplication.class);
 
     @Test
     void mostrarModulos() {
+        // Permite inspeccionar beans públicos (+) e internos (o) de cada módulo
         modulos.forEach(System.out::println);
     }
 }
@@ -321,6 +333,7 @@ import org.springframework.modulith.core.ApplicationModules;
 
 class ModulosTest {
 
+    // Construye el grafo de dependencias entre módulos a partir del bytecode
     ApplicationModules modulos = ApplicationModules.of(RepartoApiApplication.class);
 
     @Test
@@ -330,6 +343,7 @@ class ModulosTest {
 
     @Test
     void verificarModulos() {
+        // Falla el build si hay dependencias cíclicas o acceso a paquetes internal
         modulos.verify();
     }
 }
@@ -353,6 +367,7 @@ Ahora el notificador recibe el `Pedido` completo para sacar el nombre del client
 ```java
 package co.reparto.api.notificacion;
 
+// Crea dependencia inversa hacia pedido: junto con PedidoService forma un ciclo
 import co.reparto.api.pedido.Pedido;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -363,6 +378,7 @@ public class Notificador {
 
     private static final Logger log = LoggerFactory.getLogger(Notificador.class);
 
+    // Recibir la entidad completa acopla notificacion al modelo de pedido
     public void avisar(Pedido pedido, String mensaje) {
         log.info("Aviso para {}: {}", pedido.cliente(), mensaje);
     }
@@ -374,6 +390,7 @@ public class Notificador {
 ```java
 package co.reparto.api.pedido;
 
+// Depende de notificacion mientras notificacion ya depende de Pedido
 import co.reparto.api.notificacion.Notificador;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
@@ -390,6 +407,7 @@ public class PedidoService {
 
     public Pedido crear(String cliente, String direccion) {
         Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
+        // Completa el ciclo pedido -> notificacion -> pedido que verify() rechazará
         notificador.avisar(pedido, "Tu pedido " + pedido.id() + " fue creado");
         return pedido;
     }
@@ -456,11 +474,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Bean público de notificacion sin dependencias hacia otros módulos
 @Component
 public class Notificador {
 
     private static final Logger log = LoggerFactory.getLogger(Notificador.class);
 
+    // Recibe solo tipos básicos para romper el ciclo con pedido
     public void avisar(String cliente, String mensaje) {
         log.info("Aviso para {}: {}", cliente, mensaje);
     }
@@ -495,16 +515,19 @@ public class PedidoService {
     private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
     private final AtomicLong secuencia = new AtomicLong();
+    // Desacopla pedido de notificacion mediante eventos de aplicación
     private final ApplicationEventPublisher eventos;
 
     PedidoService(ApplicationEventPublisher eventos) {
         this.eventos = eventos;
     }
 
+    // Necesario para que @ApplicationModuleListener ejecute tras confirmar el commit
     @Transactional
     public Pedido crear(String cliente, String direccion) {
         Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion);
         log.info("Pedido {} creado", pedido.id());
+        // Publica el hecho sin conocer qué módulos reaccionarán después
         eventos.publishEvent(new PedidoCreado(pedido.id(), cliente));
         return pedido;
     }
@@ -520,6 +543,7 @@ import co.reparto.api.pedido.PedidoCreado;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
+// Visibilidad de paquete: escuchador interno de notificacion
 @Component
 class AvisoDePedidos {
 
@@ -529,6 +553,7 @@ class AvisoDePedidos {
         this.notificador = notificador;
     }
 
+    // Ejecuta tras el commit en transacción propia y con soporte de reintentos
     @ApplicationModuleListener
     void alCrearPedido(PedidoCreado evento) {
         notificador.avisar(evento.cliente(), "Tu pedido " + evento.id() + " fue creado");
@@ -702,6 +727,7 @@ import co.reparto.api.pedido.PedidoCreado;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
+// Componente interno de notificacion sin exponerse fuera del módulo
 @Component
 class AvisoDePedidos {
 
@@ -711,6 +737,7 @@ class AvisoDePedidos {
         this.notificador = notificador;
     }
 
+    // Reacciona asíncronamente después de completarse la transacción de pedido
     @ApplicationModuleListener
     void alCrearPedido(PedidoCreado evento) {
         notificador.avisar(evento.cliente(), "Tu pedido " + evento.id() + " ya está en camino");
@@ -893,6 +920,7 @@ public class CalculadoraDeTarifa {
 package co.reparto.api.notificacion;
 
 import co.reparto.api.pedido.PedidoCreado;
+// Violación arquitectónica: accede a un subpaquete interno de otro módulo
 import co.reparto.api.pedido.internal.CalculadoraDeTarifa;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
@@ -907,6 +935,7 @@ class AvisoDePedidos {
         this.notificador = notificador;
     }
 
+    // Aunque compila en Java, verify() fallará por usar un tipo no expuesto
     @ApplicationModuleListener
     void alCrearPedido(PedidoCreado evento) {
         int tarifa = calculadora.calcular(2);
@@ -972,6 +1001,7 @@ public class PedidoService {
     private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
     private final AtomicLong secuencia = new AtomicLong();
+    // Solo el módulo pedido debe usar sus clases de internal
     private final CalculadoraDeTarifa calculadora = new CalculadoraDeTarifa();
     private final ApplicationEventPublisher eventos;
 
@@ -979,10 +1009,12 @@ public class PedidoService {
         this.eventos = eventos;
     }
 
+    // Garantiza que el evento con la tarifa se publique al confirmar la operación
     @Transactional
     public Pedido crear(String cliente, String direccion, int pesoKg) {
         Pedido pedido = new Pedido(secuencia.incrementAndGet(), cliente, direccion, pesoKg);
         log.info("Pedido {} creado", pedido.id());
+        // Expone el dato calculado en el evento público para evitar accesos internos
         eventos.publishEvent(new PedidoCreado(pedido.id(), cliente, calculadora.calcular(pesoKg)));
         return pedido;
     }
@@ -1000,6 +1032,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+// Controlador interno del módulo pedido que delega en la fachada pública
 @RestController
 class PedidoController {
 
@@ -1009,6 +1042,7 @@ class PedidoController {
         this.servicio = servicio;
     }
 
+    // Responde 201 tras crear el pedido y disparar el evento
     @PostMapping("/pedidos")
     @ResponseStatus(HttpStatus.CREATED)
     Pedido crear(@RequestBody Pedido datos) {
@@ -1026,6 +1060,7 @@ import co.reparto.api.pedido.PedidoCreado;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
+// Solo depende del evento público PedidoCreado, respetando los límites
 @Component
 class AvisoDePedidos {
 
@@ -1035,6 +1070,7 @@ class AvisoDePedidos {
         this.notificador = notificador;
     }
 
+    // Lee la tarifa ya calculada del evento sin tocar pedido.internal
     @ApplicationModuleListener
     void alCrearPedido(PedidoCreado evento) {
         notificador.avisar(evento.cliente(),

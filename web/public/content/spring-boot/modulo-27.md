@@ -123,6 +123,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
+// Entidad JPA: encapsula estado y reglas de negocio del agregado
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -137,15 +138,18 @@ public class Pedido {
 
     private int valor;
 
+    // Guarda el nombre del enum y no su índice para resistir reordenamientos
     @Enumerated(EnumType.STRING)
     private EstadoPedido estado;
 
     private LocalDateTime creadoEn;
 
+    // Carga perezosa para evitar consultas extra de conductor si no se usa
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "conductor_id")
     private Conductor conductor;
 
+    // Constructor sin argumentos exigido por JPA; protected impide usarlo fuera
     protected Pedido() {
     }
 
@@ -191,6 +195,7 @@ public class Pedido {
     }
 
     public void entregar() {
+        // Invariante de dominio: protege la transición de estado dentro de la entidad
         if (estado != EstadoPedido.ASIGNADO) {
             throw new IllegalStateException("El pedido " + id + " está " + estado + " y solo se entrega si está ASIGNADO");
         }
@@ -288,6 +293,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Por defecto las lecturas omiten dirty checking para mayor rendimiento
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -297,6 +303,7 @@ public class PedidoService {
     private final Clock reloj;
 
     public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
+            // Desambigua qué implementación de Notificador inyectar
             @Qualifier("notificadorSms") Notificador notificador, Clock reloj) {
         this.repositorio = repositorio;
         this.conductores = conductores;
@@ -306,6 +313,7 @@ public class PedidoService {
 
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
+        // Usa Clock inyectado para poder fijar el tiempo en las pruebas
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
         notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
@@ -328,6 +336,7 @@ public class PedidoService {
         return PedidoRespuesta.desde(pedido);
     }
 
+    // Sobrescribe readOnly = true para persistir el cambio de estado al hacer commit
     @Transactional
     public PedidoRespuesta entregar(long id) {
         Pedido pedido = buscarEntidad(id);
@@ -395,6 +404,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+// Expone recursos HTTP delegando toda regla de negocio al servicio
 @RestController
 @RequestMapping("/pedidos")
 public class PedidoController {
@@ -431,6 +441,7 @@ public class PedidoController {
     @PostMapping
     public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
         PedidoRespuesta pedido = servicio.crear(datos);
+        // Devuelve 201 Created con la cabecera Location del nuevo recurso
         return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
     }
 
@@ -444,6 +455,7 @@ public class PedidoController {
         return servicio.asignar(id, conductorId);
     }
 
+    // Endpoint de transición de estado; retorna 409 si la regla de dominio falla
     @PutMapping("/{id}/entregar")
     public PedidoRespuesta entregar(@PathVariable long id) {
         return servicio.entregar(id);
@@ -452,6 +464,7 @@ public class PedidoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable long id) {
         servicio.eliminar(id);
+        // Responde 204 sin cuerpo tras eliminar el recurso
         return ResponseEntity.noContent().build();
     }
 }
@@ -476,6 +489,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+// Centraliza traducción de excepciones a ProblemDetail RFC 9457
 @RestControllerAdvice
 public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
 
@@ -486,6 +500,7 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
         return problema;
     }
 
+    // Traduce violaciones de transición de estado a HTTP 409 Conflict
     @ExceptionHandler(IllegalStateException.class)
     public ProblemDetail estadoNoPermitido(IllegalStateException error) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
@@ -493,6 +508,7 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
         return problema;
     }
 
+    // Enriquece los errores de Bean Validation con mapa campo -> mensaje
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException error,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
@@ -576,6 +592,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Optimiza lecturas desactivando seguimiento de cambios en JPA
 @Transactional(readOnly = true)
 public class PedidoService {
 
@@ -583,6 +600,7 @@ public class PedidoService {
     private final ConductorRepository conductores;
     private final Notificador notificador;
     private final Clock reloj;
+    // Publica eventos de dominio sin acoplar PedidoService con notificadores
     private final ApplicationEventPublisher eventos;
 
     public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
@@ -622,6 +640,7 @@ public class PedidoService {
     public PedidoRespuesta entregar(long id) {
         Pedido pedido = buscarEntidad(id);
         pedido.entregar();
+        // Se entrega a listeners @TransactionalEventListener solo tras el commit
         eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getCliente(),
                 pedido.getConductor().getNombre()));
         return PedidoRespuesta.desde(pedido);
@@ -653,6 +672,7 @@ public class PedidoService {
 
     @Transactional
     public void eliminar(long id) {
+        // Evita deleteById silencioso y garantiza respuesta 404 si no existe
         if (!repositorio.existsById(id)) {
             throw new PedidoNoEncontradoException(id);
         }
@@ -676,15 +696,18 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+// Escuchador desacoplado en el paquete notificacion
 @Component
 class AvisoDeEntrega {
 
     private final Notificador notificador;
 
+    // Selecciona el canal SMS explícitamente entre los beans Notificador
     AvisoDeEntrega(@Qualifier("notificadorSms") Notificador notificador) {
         this.notificador = notificador;
     }
 
+    // Solo envía el SMS si la transacción de entrega hizo commit exitosamente
     @TransactionalEventListener
     void alEntregar(PedidoEntregado evento) {
         notificador.avisar(evento.cliente(),

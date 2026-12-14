@@ -72,10 +72,13 @@ repositories {
 }
 
 dependencies {
+	// Acceso SQL reactivo y no bloqueante en lugar de JDBC/JPA
 	implementation("org.springframework.boot:spring-boot-starter-data-r2dbc")
 	implementation("org.springframework.boot:spring-boot-starter-webclient")
+	// Servidor Netty reactivo; no se mezcla con spring-boot-starter-webmvc
 	implementation("org.springframework.boot:spring-boot-starter-webflux")
 	runtimeOnly("com.h2database:h2")
+	// Driver R2DBC para hablar con H2 sin bloquear hilos de Netty
 	runtimeOnly("io.r2dbc:r2dbc-h2")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-r2dbc-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webclient-test")
@@ -87,6 +90,7 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	testLogging {
 		events("passed", "failed")
+		// Muestra en consola los println de las pruebas reactivas
 		showStandardStreams = true
 	}
 }
@@ -157,9 +161,12 @@ class MonoFluxTest {
 
     @Test
     void unMonoYUnFlux() {
+        // Promesa de 0 o 1 resultado futuro
         Mono<String> uno = Mono.just("Ana Gómez");
+        // Flujo asíncrono de 0 a N elementos
         Flux<String> varios = Flux.just("Ana Gómez", "Luis Peña", "Marta Ríos");
 
+        // Nada se ejecuta hasta que exista una suscripción activa
         uno.subscribe(cliente -> System.out.println("Mono entregó: " + cliente));
         varios.subscribe(cliente -> System.out.println("Flux entregó: " + cliente));
     }
@@ -195,10 +202,13 @@ class MonoFluxTest {
     @Test
     void operadores() {
         Flux<Integer> tarifas = Flux.just(2, 5, 51, 1)
+                // Inspección lateral sin transformar el flujo ni consumirlo
                 .doOnNext(peso -> System.out.println("Llega un pedido de " + peso + " kg"))
+                // Descarta pedidos fuera de rango antes de calcular tarifa
                 .filter(peso -> peso <= 50)
                 .map(peso -> 5_000 + 2_000 * peso);
 
+        // El flujo es perezoso: se imprime antes de cualquier doOnNext
         System.out.println("Todavía no pasa nada: nadie se ha suscrito");
         tarifas.subscribe(tarifa -> System.out.println("Tarifa: " + tarifa));
     }
@@ -242,6 +252,7 @@ class MonoFluxTest {
                 .filter(peso -> peso <= 50)
                 .map(peso -> 5_000 + 2_000 * peso);
 
+        // Se suscribe de forma controlada para verificar señales asíncronas
         StepVerifier.create(tarifas)
                 .expectNext(9_000, 15_000, 7_000)
                 .verifyComplete();
@@ -254,7 +265,9 @@ class MonoFluxTest {
 
         StepVerifier.create(conError)
                 .expectNext(5_000)
+                // En Reactor un error es una señal terminal que cierra el flujo
                 .expectError(ArithmeticException.class)
+                // Dispara la ejecución; sin verify() la prueba no comprueba nada
                 .verify();
     }
 }
@@ -573,9 +586,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
+// Expone endpoints reactivos sobre Netty
 @RestController
 class CotizacionController {
 
+    // Delega el cálculo remoto al cliente WebClient no bloqueante
     private final TarifaCliente tarifas;
 
     CotizacionController(TarifaCliente tarifas) {
@@ -585,6 +600,7 @@ class CotizacionController {
     @GetMapping("/cotizacion")
     Mono<String> cotizar(@RequestParam int pesoKg) {
         return tarifas.consultar(pesoKg)
+                // Transforma el valor emitido cuando responda HTTP sin bloquear el hilo
                 .map(t -> "Un envío de " + t.pesoKg() + " kg cuesta $" + t.tarifa());
     }
 }
@@ -693,6 +709,7 @@ class CotizacionController {
 
     private final TarifaCliente tarifas;
 
+    // Inyecta el cliente ya configurado con timeout de 1 segundo
     CotizacionController(TarifaCliente tarifas) {
         this.tarifas = tarifas;
     }
@@ -700,7 +717,9 @@ class CotizacionController {
     @GetMapping("/cotizacion")
     Mono<String> cotizar(@RequestParam int pesoKg) {
         return tarifas.consultar(pesoKg)
+                // Formatea el texto solo si la tarifa llegó dentro del límite
                 .map(t -> "Un envío de " + t.pesoKg() + " kg cuesta $" + t.tarifa())
+                // Degrada con mensaje útil ante timeout para evitar un 500
                 .onErrorResume(TimeoutException.class,
                         error -> Mono.just("El servicio de tarifas no respondió a tiempo; intenta más tarde"));
     }
@@ -749,10 +768,12 @@ Spring Boot ejecuta `schema.sql` y `data.sql` al arrancar, también con R2DBC, p
 `src/main/resources/schema.sql`
 
 ```sql
+/* R2DBC no genera tablas desde entidades como JPA; schema.sql define el DDL */
 create table if not exists pedido (
     id bigint auto_increment primary key,
     cliente varchar(100) not null,
     direccion varchar(200) not null,
+    /* Snake_case coincide con el mapeo por defecto del campo pesoKg en Java */
     peso_kg int not null
 );
 ```
@@ -769,8 +790,10 @@ insert into pedido (cliente, direccion, peso_kg) values ('Luis Peña', 'Carrera 
 ```java
 package co.reparto.api.pedido;
 
+// Anotación de Spring Data (no jakarta.persistence) para R2DBC
 import org.springframework.data.annotation.Id;
 
+// Record inmutable: id null indica inserción nueva en save()
 public record Pedido(@Id Long id, String cliente, String direccion, int pesoKg) {
 }
 ```
@@ -780,8 +803,10 @@ public record Pedido(@Id Long id, String cliente, String direccion, int pesoKg) 
 ```java
 package co.reparto.api.pedido;
 
+// Repositorio reactivo cuyos métodos devuelven Mono y Flux sin bloquear
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 
+// Visibilidad de paquete para restringir el acceso al módulo pedido
 interface PedidoRepository extends ReactiveCrudRepository<Pedido, Long> {
 }
 ```
@@ -803,6 +828,7 @@ import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+// Controlador reactivo servido por Netty
 @RestController
 @RequestMapping("/pedidos")
 class PedidoController {
@@ -813,6 +839,7 @@ class PedidoController {
         this.repositorio = repositorio;
     }
 
+    // Devuelve flujo reactivo para no retener hilos mientras lee la BD
     @GetMapping
     Flux<Pedido> listar() {
         return repositorio.findAll();
@@ -821,10 +848,12 @@ class PedidoController {
     @GetMapping("/{id}")
     Mono<Pedido> buscar(@PathVariable Long id) {
         return repositorio.findById(id)
+                // Un Mono vacío responde 200 sin cuerpo si no se traduce a 404
                 .switchIfEmpty(Mono.error(
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id)));
     }
 
+    // Emite cada evento al cliente en vivo mediante Server-Sent Events
     @GetMapping(value = "/{id}/seguimiento", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     Flux<String> seguimiento(@PathVariable Long id) {
         List<String> estados = List.of("CREADO", "ASIGNADO", "ENTREGADO");
@@ -883,19 +912,23 @@ class PedidoController {
         return repositorio.findAll();
     }
 
+    // Devuelve 201 al persistir el nuevo recurso
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     Mono<Pedido> crear(@RequestBody Pedido nuevo) {
+        // Si id es null, R2DBC ejecuta INSERT y retorna el record con id generado
         return repositorio.save(nuevo);
     }
 
     @GetMapping("/{id}")
     Mono<Pedido> buscar(@PathVariable Long id) {
         return repositorio.findById(id)
+                // Traduce ausencia de fila a 404 en lugar de 200 vacío
                 .switchIfEmpty(Mono.error(
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id)));
     }
 
+    // Mantiene abierto el stream SSE sin bloquear hilos del servidor
     @GetMapping(value = "/{id}/seguimiento", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     Flux<String> seguimiento(@PathVariable Long id) {
         List<String> estados = List.of("CREADO", "ASIGNADO", "ENTREGADO");
@@ -1086,17 +1119,21 @@ class PedidoController {
     @GetMapping("/{id}")
     Mono<Pedido> buscar(@PathVariable Long id) {
         return repositorio.findById(id)
+                // Convierte Mono vacío en error 404 explícito
                 .switchIfEmpty(Mono.error(
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id)));
     }
 
+    // Combina consulta reactiva en BD con llamada HTTP no bloqueante
     @GetMapping("/{id}/tarifa")
     Mono<String> tarifa(@PathVariable Long id) {
         return repositorio.findById(id)
+                // flatMap aplana el Mono externo sin bloquear con block() en Netty
                 .flatMap(pedido -> tarifas.consultar(pedido.pesoKg())
                         .map(tarifa -> pedido.cliente() + " paga $" + tarifa.tarifa()));
     }
 
+    // Empuja eventos periódicos sin ocupar un hilo por cliente
     @GetMapping(value = "/{id}/seguimiento", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     Flux<String> seguimiento(@PathVariable Long id) {
         List<String> estados = List.of("CREADO", "ASIGNADO", "ENTREGADO");

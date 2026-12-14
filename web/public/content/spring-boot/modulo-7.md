@@ -42,15 +42,19 @@ spring:
     name: reparto-api
   mvc:
     problemdetails:
+      # Activa respuestas de error estándar RFC 9457 en toda la API
       enabled: true
   jpa:
     hibernate:
+      # Exige que las tablas de Flyway coincidan con las entidades sin modificar el esquema
       ddl-auto: validate
+    # Evita mantener la sesión abierta hasta el controlador para prevenir consultas ocultas
     open-in-view: false
     show-sql: true
 
 reparto:
   jwt:
+    # Secreto HS256 de desarrollo; en producción se inyecta desde el entorno
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
   sms:
     remitente: "85432"
@@ -106,6 +110,8 @@ package co.reparto.api.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+// Agrupa propiedades bajo "reparto.*" en un record inmutable y fuertemente tipado
+// Evita dispersar @Value sueltos y evita recompilar si cambian las tarifas en el YAML o entorno
 @ConfigurationProperties(prefix = "reparto")
 public record RepartoProperties(long tarifaBase, long valorKm) {
 }
@@ -121,10 +127,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 @SpringBootApplication
+// Registra records @ConfigurationProperties como beans sin tener que marcar cada uno con @Component
 @ConfigurationPropertiesScan
 public class RepartoApiApplication {
 
 	public static void main(String[] args) {
+		// Arranca el contenedor embebido y el contexto de Spring Boot
 		SpringApplication.run(RepartoApiApplication.class, args);
 	}
 
@@ -144,6 +152,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class TarifaController {
 
+    // Inyecta la configuración tipada para poder probar el cálculo pasando valores distintos
     private final RepartoProperties propiedades;
 
     public TarifaController(RepartoProperties propiedades) {
@@ -155,6 +164,7 @@ public class TarifaController {
 
     @GetMapping("/tarifas")
     Tarifa calcular(@RequestParam int km) {
+        // Lee tarifas externalizadas para ajustar precios sin recompilar la aplicación
         long valor = propiedades.tarifaBase() + km * propiedades.valorKm();
         return new Tarifa(km, valor);
     }
@@ -177,9 +187,11 @@ spring:
     show-sql: true
 
 reparto:
+  # Relaxed binding convierte kebab-case (tarifa-base) a camelCase (tarifaBase) en Java
   tarifa-base: 5000
   valor-km: 800
   jwt:
+    # Mínimo 32 bytes requeridos por HS256; sobrescribir con variable de entorno en producción
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
   sms:
     remitente: "85432"
@@ -207,6 +219,8 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 @ConfigurationProperties(prefix = "reparto")
 public record RepartoProperties(long tarifaBase, long valorKm,
+                                // Respaldo seguro si tiempo-maximo se omite en YAML; Spring convierte "45m" a Duration
+                                // Evita que tiempoMaximo quede en null y falle al consultar .toMinutes()
                                 @DefaultValue("45m") Duration tiempoMaximo) {
 }
 ```
@@ -236,6 +250,8 @@ public class TarifaController {
     @GetMapping("/tarifas")
     Tarifa calcular(@RequestParam int km) {
         long valor = propiedades.tarifaBase() + km * propiedades.valorKm();
+        // Convierte Duration a minutos enteros para mantener un contrato JSON simple en el cliente
+        // Si el YAML omite tiempo-maximo, usa el respaldo definido con @DefaultValue
         return new Tarifa(km, valor, propiedades.tiempoMaximo().toMinutes());
     }
 }
@@ -263,6 +279,7 @@ spring:
       enabled: true
   jpa:
     hibernate:
+      # Valida al arranque que el esquema de Flyway coincida con las entidades JPA
       ddl-auto: validate
     open-in-view: false
     show-sql: true
@@ -270,6 +287,7 @@ spring:
 reparto:
   tarifa-base: 5000
   valor-km: 800
+  # Sobrescribe @DefaultValue("45m") desde configuración sin recompilar la aplicación
   tiempo-maximo: 1h
   jwt:
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
@@ -325,8 +343,10 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
+// Falla rápido al arrancar (fail-fast) si alguna propiedad de configuración es inválida o falta
 @Validated
 @ConfigurationProperties(prefix = "reparto")
+// Impide cobrar tarifas erróneas o nulas por errores de digitación en YAML o variables de entorno
 public record RepartoProperties(@Min(1000) long tarifaBase, @Min(1) long valorKm,
                                 @DefaultValue("45m") Duration tiempoMaximo) {
 }
@@ -348,10 +368,12 @@ spring:
     show-sql: true
 
 reparto:
+  # Valor erróneo intencional (< 1000) para probar que @Validated detiene el arranque
   tarifa-base: 500
   valor-km: 800
   tiempo-maximo: 1h
   jwt:
+    # Clave de desarrollo; debe reemplazarse por variable de entorno en producción
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
   sms:
     remitente: "85432"
@@ -400,8 +422,10 @@ spring:
 
 reparto:
   tarifa-base: 5000
+  # Se omite valor-km a propósito: el primitivo long vale 0 y @Min(1) impide arrancar sin él
   tiempo-maximo: 1h
   jwt:
+    # Secreto simétrico solo para entorno local
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
   sms:
     remitente: "85432"
@@ -441,11 +465,13 @@ spring:
       enabled: true
   jpa:
     hibernate:
+      # Protege el esquema verificando contra Flyway sin alterarlo
       ddl-auto: validate
     open-in-view: false
     show-sql: true
 
 reparto:
+  # Valores válidos que satisfacen @Min(1000) y @Min(1) en RepartoProperties
   tarifa-base: 5000
   valor-km: 800
   tiempo-maximo: 1h
@@ -515,6 +541,7 @@ repositories {
 }
 
 dependencies {
+	// Expone endpoints operativos (/actuator/health, /metrics, etc.) para monitoreo en producción
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
@@ -524,6 +551,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Solo aplica en entorno local; en pruebas lo sustituye Testcontainers
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -731,6 +759,8 @@ reparto:
 management:
   endpoint:
     health:
+      # Oculta detalles internos (BD, disco, rutas) a peticiones anónimas por seguridad
+      # Quien se autentica sí ve el desglose para diagnosticar fallos
       show-details: when-authorized
 ```
 
@@ -783,9 +813,11 @@ management:
   endpoints:
     web:
       exposure:
+        # Expone solo lo necesario en HTTP; por defecto Spring Boot oculta todo salvo health
         include: health,info
   info:
     env:
+      # Desactivado por defecto para no filtrar variables; aquí habilita leer info.* del YAML
       enabled: true
 ```
 
@@ -833,6 +865,7 @@ dependencies {
 }
 
 springBoot {
+	// Genera META-INF/build-info.properties para identificar qué versión exacta corre en /actuator/info
 	buildInfo()
 }
 
@@ -840,6 +873,7 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	testLogging {
 		events("passed", "failed")
+		// Ayuda a diagnosticar errores de pruebas mostrando la traza completa en consola
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 	}
 }
@@ -915,10 +949,12 @@ info:
 management:
   endpoint:
     health:
+      # Protege detalles internos exigiendo autenticación
       show-details: when-authorized
   endpoints:
     web:
       exposure:
+        # Suma metrics para consultar contadores HTTP y métricas propias vía HTTP
         include: health,info,metrics
   info:
     env:
@@ -978,6 +1014,7 @@ public class PedidoService {
         this.conductores = conductores;
         this.notificador = notificador;
         this.reloj = reloj;
+        // Registra el contador una sola vez en el constructor para reutilizar la misma instancia
         this.pedidosCreados = Counter.builder("reparto.pedidos.creados")
                 .description("Pedidos creados desde que arrancó la aplicación")
                 .register(registro);
@@ -987,6 +1024,7 @@ public class PedidoService {
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
+        // Incrementa solo después de save() para no contar intentos que fallen antes de persistir
         pedidosCreados.increment();
         notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
         return PedidoRespuesta.desde(pedido);
@@ -1114,6 +1152,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class PedidoService {
 
+    // Usa la fachada SLF4J para permitir cambiar formato o backend de logs desde configuración
     private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
     private final PedidoRepository repositorio;
@@ -1139,6 +1178,7 @@ public class PedidoService {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
         pedidosCreados.increment();
+        // Placeholders {} evitan concatenar cadenas cuando el nivel INFO está desactivado
         log.info("Pedido {} creado para {}", pedido.getId(), pedido.getCliente());
         notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
         return PedidoRespuesta.desde(pedido);
@@ -1247,6 +1287,7 @@ management:
   endpoints:
     web:
       exposure:
+        # Limita la superficie HTTP expuesta a los endpoints operativos necesarios
         include: health,info,metrics
   info:
     env:
@@ -1255,6 +1296,7 @@ management:
 logging:
   structured:
     format:
+      # Emite logs en JSON (Elastic Common Schema) para indexarlos y filtrarlos por campo
       console: ecs
 ```
 
@@ -1321,6 +1363,8 @@ public class PedidoService {
         LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
         Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
         pedidosCreados.increment();
+        // API fluida de SLF4J 2: separa atributos consultables del mensaje en JSON estructurado
+        // Permite filtrar por pedidoId en agregadores como Elastic o Loki sin parsear texto libre
         log.atInfo()
                 .addKeyValue("pedidoId", pedido.getId())
                 .addKeyValue("cliente", pedido.getCliente())
@@ -1424,6 +1468,7 @@ info:
     nombre: Reparto API
     descripcion: Pedidos de la empresa de domicilios
 
+# Sin bloque logging.structured aquí: mantiene texto legible en local y activa ECS por entorno en servidor
 management:
   endpoint:
     health:
@@ -1434,6 +1479,7 @@ management:
         include: health,info,metrics
   info:
     env:
+      # Permite exponer las propiedades bajo info.* en /actuator/info
       enabled: true
 ```
 
@@ -1542,6 +1588,8 @@ management:
   endpoints:
     web:
       exposure:
+        # Expone loggers para ajustar niveles en caliente sin reiniciar el servicio
+        # Requiere estar protegido tras autenticación en SeguridadConfig para evitar abusos
         include: health,info,metrics,loggers
   info:
     env:

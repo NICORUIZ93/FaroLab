@@ -109,13 +109,16 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
+	// Activa la cadena de filtros: por defecto bloquea todos los endpoints hasta definir reglas
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Solo para desarrollo local; en pruebas automatizadas se usa Testcontainers
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+	// Aporta @WithMockUser y utilidades para simular identidades en pruebas MVC
 	testImplementation("org.springframework.boot:spring-boot-starter-security-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
@@ -178,11 +181,14 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SeguridadConfig {
 
+    // Reemplaza la cadena por defecto para decidir qué rutas son públicas y cómo autenticar
     @Bean
     public SecurityFilterChain filtros(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(reglas -> reglas
+                        // Se evalúa en orden: la ruta específica debe ir antes de anyRequest()
                         .requestMatchers("/hola").permitAll()
+                        // Cierra por defecto cualquier ruta nueva no listada arriba
                         .anyRequest().authenticated())
                 .httpBasic(withDefaults());
         return http.build();
@@ -271,15 +277,18 @@ public class SeguridadConfig {
         return http.build();
     }
 
+    // Usa BCrypt con sal aleatoria y costo adaptativo para resistir ataques de fuerza bruta
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Reemplaza el usuario generado al arrancar por cuentas fijas de desarrollo en memoria
     @Bean
     public UserDetailsService usuarios(PasswordEncoder encoder) {
         return new InMemoryUserDetailsManager(
                 User.withUsername("operador")
+                        // Nunca se almacena la clave en claro; se guarda solo su hash BCrypt
                         .password(encoder.encode("operador123"))
                         .roles("OPERADOR")
                         .build(),
@@ -321,6 +330,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 class PasswordEncoderTest {
 
+    // No requiere levantar Spring porque BCrypt es determinista en formato e independiente del contexto
     private final PasswordEncoder encoder = new BCryptPasswordEncoder();
 
     @Test
@@ -328,7 +338,9 @@ class PasswordEncoderTest {
         String hash1 = encoder.encode("operador123");
         String hash2 = encoder.encode("operador123");
 
+        // Garantiza formato estándar BCrypt ($2a$, costo 10) sin exponer texto plano
         assertThat(hash1).startsWith("$2a$10$").hasSize(60).doesNotContain("operador123");
+        // La sal única por llamada impide detectar claves repetidas comparando hashes
         assertThat(hash1).isNotEqualTo(hash2);
         assertThat(encoder.matches("operador123", hash1)).isTrue();
         assertThat(encoder.matches("otra", hash1)).isFalse();
@@ -464,7 +476,9 @@ public class SeguridadConfig {
                         .requestMatchers("/hola").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(withDefaults())
+                // Seguro desactivarlo solo porque la API no usa cookies de sesión que el navegador envíe solo
                 .csrf(csrf -> csrf.disable())
+                // Evita crear JSESSIONID; cada petición debe traer sus credenciales explícitas
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         return http.build();
     }
@@ -564,10 +578,12 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-security")
+	// Habilita JwtEncoder, JwtDecoder y el filtro Bearer para validar tokens en cada petición
 	implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Solo aplica en local; Testcontainers provee la base durante las pruebas
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -596,15 +612,19 @@ spring:
     name: reparto-api
   mvc:
     problemdetails:
+      # Expone errores HTTP en formato RFC 9457 uniforme para el cliente
       enabled: true
   jpa:
     hibernate:
+      # Delega los cambios de esquema a Flyway y falla si una entidad no coincide con la tabla
       ddl-auto: validate
+    # Evita consultas tardías ocultas en el controlador al cerrar la sesión en el servicio
     open-in-view: false
     show-sql: true
 
 reparto:
   jwt:
+    # HS256 exige mínimo 32 bytes; en producción debe inyectarse por variable de entorno
     secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
   sms:
     remitente: "85432"
@@ -646,6 +666,7 @@ public class SeguridadConfig {
     private final SecretKey llave;
 
     public SeguridadConfig(@Value("${reparto.jwt.secreto}") String secreto) {
+        // Comparte la misma clave simétrica HMAC entre firma y validación en esta fase monolítica
         this.llave = new SecretKeySpec(secreto.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
     }
 
@@ -655,7 +676,9 @@ public class SeguridadConfig {
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers("/hola").permitAll()
                         .anyRequest().authenticated())
+                // Mantiene Basic solo para emitir el token inicial en POST /token
                 .httpBasic(withDefaults())
+                // Valida tokens Bearer y traduce el claim "roles" a autoridades de Spring Security
                 .oauth2ResourceServer(recurso -> recurso.jwt(jwt -> jwt.jwtAuthenticationConverter(rolesDelToken())))
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
@@ -669,11 +692,13 @@ public class SeguridadConfig {
 
     @Bean
     public JwtDecoder jwtDecoder() {
+        // Fija HS256 explícitamente para rechazar tokens firmados con algoritmos inesperados
         return NimbusJwtDecoder.withSecretKey(llave).macAlgorithm(MacAlgorithm.HS256).build();
     }
 
     private JwtAuthenticationConverter rolesDelToken() {
         JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+        // Por defecto Spring lee el claim "scope" con prefijo "SCOPE_"; aquí usamos "roles" y "ROLE_"
         roles.setAuthoritiesClaimName("roles");
         roles.setAuthorityPrefix("ROLE_");
         JwtAuthenticationConverter convertidor = new JwtAuthenticationConverter();
@@ -724,6 +749,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class TokenController {
 
     private final JwtEncoder encoder;
+    // Inyectar Clock permite probar la expiración del JWT sin depender del reloj del sistema
     private final Clock reloj;
 
     public TokenController(JwtEncoder encoder, Clock reloj) {
@@ -736,6 +762,7 @@ public class TokenController {
         Instant ahora = Instant.now(reloj);
         List<String> roles = usuario.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
+                // Excluye autoridades técnicas como FACTOR_PASSWORD que añade Spring Security 7
                 .filter(rol -> rol.startsWith("ROLE_"))
                 .map(rol -> rol.replace("ROLE_", ""))
                 .toList();
@@ -743,6 +770,7 @@ public class TokenController {
                 .issuer("reparto-api")
                 .subject(usuario.getName())
                 .issuedAt(ahora)
+                // Limita la vigencia del token a una hora para acotar el impacto si se filtra
                 .expiresAt(ahora.plus(1, ChronoUnit.HOURS))
                 .claim("roles", roles)
                 .build();
@@ -1251,13 +1279,16 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 @WebMvcTest(ConductorController.class)
+// @WebMvcTest no escanea SeguridadConfig; importarla valida nuestras reglas reales y CSRF desactivado
 @Import(SeguridadConfig.class)
+// Simula una identidad autenticada para probar el controlador sin enviar Basic ni JWT
 @WithMockUser
 class ConductorControllerTest {
 
     @Autowired
     private MockMvcTester mvc;
 
+    // Reemplaza el servicio real para aislar la capa web y devolver datos deterministas
     @MockitoBean
     private ConductorService servicio;
 

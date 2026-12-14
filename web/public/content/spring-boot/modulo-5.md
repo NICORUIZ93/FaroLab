@@ -217,6 +217,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija el JDK del proyecto para evitar diferencias entre entornos
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -232,10 +233,13 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Solo aplica en bootRun local; durante ./gradlew test lo sustituye Testcontainers
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
+	// Starters por slice para probar JPA y MVC de forma aislada
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	// Levanta PostgreSQL real en Docker en lugar de usar una base en memoria distinta a producción
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
 	testImplementation("org.testcontainers:testcontainers-postgresql")
@@ -246,6 +250,7 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	testLogging {
 		events("passed", "failed")
+		// Muestra la traza completa en consola para diagnosticar fallos rápido
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 	}
 }
@@ -262,12 +267,15 @@ import org.springframework.context.annotation.Bean;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+// Evita proxies CGLIB porque este bean no se inyecta en otros métodos de configuración
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
     @Bean
+    // Conecta automáticamente el DataSource de Spring Boot con la URL y credenciales del contenedor
     @ServiceConnection
     PostgreSQLContainer postgresContainer() {
+        // Misma versión mayor de PostgreSQL que en desarrollo/producción para validar SQL real
         return new PostgreSQLContainer(DockerImageName.parse("postgres:17-alpine"));
     }
 }
@@ -282,12 +290,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+// Provee el PostgreSQL efímero antes de que Flyway e Hibernate validen el esquema
 @Import(TestcontainersConfiguration.class)
+// Levanta el contexto completo para detectar errores de cableado o migraciones al iniciar
 @SpringBootTest
 class RepartoApiApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Prueba de humo: basta con que Spring Boot arranque sin lanzar excepciones
 	}
 
 }
@@ -721,12 +732,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+// Carga solo el slice web de este controlador; no registra servicios ni repositorios reales
 @WebMvcTest(ConductorController.class)
 class ConductorControllerTest {
 
     @Autowired
+    // Simula peticiones HTTP en memoria sin levantar el servidor Tomcat completo
     private MockMvcTester mvc;
 
+    // Falta declarar @MockitoBean ConductorService: sin él, Spring falla por dependencia ausente
     @Test
     void listaLosConductores() {
         assertThat(mvc.get().uri("/conductores")).hasStatusOk();
@@ -764,17 +778,20 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+// Aísla la capa HTTP del controlador sin arrancar base de datos ni servicios reales
 @WebMvcTest(ConductorController.class)
 class ConductorControllerTest {
 
     @Autowired
     private MockMvcTester mvc;
 
+    // Satisface la dependencia del controlador con un doble controlado en la prueba
     @MockitoBean
     private ConductorService servicio;
 
     @Test
     void listaLosConductores() {
+        // Fija la respuesta del servicio para verificar únicamente el ruteo y el JSON generado
         given(servicio.listar()).willReturn(List.of(new ConductorRespuesta(1L, "Carlos Rojas", "ABC123", List.of(1L, 2L))));
 
         assertThat(mvc.get().uri("/conductores"))

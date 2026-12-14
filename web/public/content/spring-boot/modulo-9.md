@@ -166,6 +166,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija Java 25 para garantizar compilación reproducible en cualquier equipo
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -177,6 +178,7 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
+	// Agrega RestClient para consumir APIs HTTP externas sin dependencias reactivas
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
@@ -186,6 +188,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Levanta dependencias locales en Docker solo durante desarrollo sin incluirlas en el JAR final
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -223,9 +226,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
+// Obliga a validar las propiedades al arrancar y falla rápido si falta alguna
 @Validated
+// Vincula el bloque reparto.* de application.yml a un record inmutable
 @ConfigurationProperties(prefix = "reparto")
 public record RepartoProperties(@Min(1000) long tarifaBase, @Min(1) long valorKm,
+                                // Aplica un valor seguro por defecto si no se define en configuración
                                 @DefaultValue("45m") Duration tiempoMaximo,
                                 @NotNull URI zonasUrl) {
 }
@@ -299,12 +305,14 @@ public class ZonaClient {
 
     private final RestClient http;
 
+    // Inyecta el Builder autoconfigurado para heredar timeouts y métricas de Spring Boot
     public ZonaClient(RestClient.Builder builder, RepartoProperties propiedades) {
         this.http = builder.baseUrl(propiedades.zonasUrl()).build();
     }
 
     public Zona consultar(String barrio) {
         return http.get()
+                // Usa plantilla de URI para evitar concatenación manual y codificar caracteres especiales
                 .uri("/zonas/{barrio}", barrio)
                 .retrieve()
                 .body(Zona.class);
@@ -329,6 +337,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class TarifaController {
 
     private final RepartoProperties propiedades;
+    // Aísla la llamada HTTP externa en un cliente dedicado en vez de acoplar RestClient al controlador
     private final ZonaClient zonas;
 
     public TarifaController(RepartoProperties propiedades, ZonaClient zonas) {
@@ -339,6 +348,7 @@ public class TarifaController {
     public record Tarifa(int km, String zona, long valor, long minutosMaximos) {
     }
 
+    // Habilita la medición automática de latencia vía MedirTiempoAspect
     @Medido
     @GetMapping("/tarifas")
     Tarifa calcular(@RequestParam int km, @RequestParam String barrio) {
@@ -583,7 +593,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @ConfigurationPropertiesScan
+// Activa la ejecución periódica de métodos @Scheduled
 @EnableScheduling
+// Habilita proxies de resiliencia para interpretar @Retryable en cualquier bean
 @EnableResilientMethods
 public class RepartoApiApplication {
 
@@ -614,10 +626,12 @@ public class ZonaClient {
 
     private final RestClient http;
 
+    // Usa el Builder de Spring Boot para respetar los timeouts configurados en application.yml
     public ZonaClient(RestClient.Builder builder, RepartoProperties propiedades) {
         this.http = builder.baseUrl(propiedades.zonasUrl()).build();
     }
 
+    // Reintenta solo fallos 5xx transitorios; omite 4xx (como 404) porque reintentarlos no los resuelve
     @Retryable(includes = HttpServerErrorException.class, maxRetries = 3, delay = 500)
     public Zona consultar(String barrio) {
         log.info("Consultando la zona de {}", barrio);
@@ -733,6 +747,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija la versión del JDK para compilar igual en desarrollo y CI
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -744,7 +759,9 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
+	// Habilita la abstracción de caché (@Cacheable, @CacheEvict) con CacheManager en memoria
 	implementation("org.springframework.boot:spring-boot-starter-cache")
+	// Provee RestClient y su autoconfiguración de timeouts
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
@@ -793,7 +810,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableScheduling
+// Activa el soporte nativo de @Retryable en los beans del contexto
 @EnableResilientMethods
+// Enciende el proxy de caché; colocarla aquí rompe pruebas de capa sin CacheManager hasta moverla a CacheConfig
 @EnableCaching
 public class RepartoApiApplication {
 
@@ -829,7 +848,9 @@ public class ZonaClient {
         this.http = builder.baseUrl(propiedades.zonasUrl()).build();
     }
 
+    // Guarda el resultado por barrio para evitar llamadas HTTP repetidas al servicio de zonas
     @Cacheable("zonas")
+    // Reintenta fallos 5xx del servicio remoto cuando la entrada aún no está en caché
     @Retryable(includes = HttpServerErrorException.class, maxRetries = 3, delay = 500)
     public Zona consultar(String barrio) {
         log.info("Consultando la zona de {}", barrio);
@@ -927,8 +948,10 @@ public class ZonaCacheController {
 
     private static final Logger log = LoggerFactory.getLogger(ZonaCacheController.class);
 
+    // Invalida todas las entradas de la caché de golpe cuando cambian los recargos externos
     @CacheEvict(cacheNames = "zonas", allEntries = true)
     @DeleteMapping("/zonas/cache")
+    // Devuelve 204 No Content porque la operación no requiere cuerpo en la respuesta
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void vaciar() {
         log.info("Caché de zonas vaciada");
@@ -1022,7 +1045,9 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-aspectj")
+	// Mantiene la abstracción de caché (@Cacheable) desacoplada del almacenamiento concreto
 	implementation("org.springframework.boot:spring-boot-starter-cache")
+	// Reemplaza la caché local en memoria por Redis compartido y con expiración (TTL)
 	implementation("org.springframework.boot:spring-boot-starter-data-redis")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -1033,6 +1058,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Arranca Postgres y Redis desde compose.yaml automáticamente en desarrollo
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -1068,8 +1094,10 @@ services:
       - 'POSTGRES_USER=reparto'
       - 'POSTGRES_PASSWORD=reparto'
     ports:
+      # Usa puerto dinámico en el host para evitar colisiones; Spring Boot lo descubre solo
       - '5432'
   redis:
+    # Imagen ligera en memoria para compartir la caché entre réplicas y sobrevivir reinicios
     image: 'redis:8-alpine'
     ports:
       - '6379'

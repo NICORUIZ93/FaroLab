@@ -33,8 +33,11 @@ sb18-rt-donde-estamos
 ```kotlin
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    // Habilita el servidor WebSocket y el broker STOMP
     implementation("org.springframework.boot:spring-boot-starter-websocket")
+    // Serializa records Java a JSON dentro de las tramas STOMP
     implementation("org.springframework.boot:spring-boot-starter-jackson")
+    // Necesario para levantar el servidor en pruebas de integración
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -155,8 +158,10 @@ public record UbicacionDriver(double latitud, double longitud, String conductor)
 ```java
 package co.reparto.api.realtime;
 
+// Marca temporal generada en servidor para evitar desfaces del reloj del móvil
 import java.time.Instant;
 
+// DTO inmutable enriquecido con pedidoId que se difunde a los clientes
 public record UbicacionEvento(Long pedidoId, double latitud, double longitud, String conductor, Instant registradoEn) {
 }
 ```
@@ -170,12 +175,16 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 
+// Los controladores STOMP usan @Controller (no @RestController)
 @Controller
 public class TelemetriaController {
 
+    // Escucha mensajes entrantes enviados al prefijo /app/pedidos/{id}/ubicacion
     @MessageMapping("/pedidos/{id}/ubicacion")
+    // Difunde el evento resultante a todos los suscriptores del tópico
     @SendTo("/topic/pedidos/{id}")
     public UbicacionEvento actualizarUbicacion(
+            // Extrae {id} del destino STOMP (equivalente a @PathVariable en HTTP)
             @DestinationVariable Long id,
             UbicacionDriver entrada) {
         return new UbicacionEvento(

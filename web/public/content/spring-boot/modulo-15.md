@@ -72,8 +72,11 @@ repositories {
 }
 
 dependencies {
+	// Motor GraphQL y endpoint /graphql sobre Spring
 	implementation("org.springframework.boot:spring-boot-starter-graphql")
+	// Transporte HTTP Servlet necesario para exponer POST /graphql
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	// Habilita GraphQlTester para probar consultas sin levantar HTTP
 	testImplementation("org.springframework.boot:spring-boot-starter-graphql-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -249,6 +252,7 @@ import java.util.List;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
+// GraphQL usa @Controller en lugar de @RestController para sus resolvers
 @Controller
 class PedidoGraphqlController {
 
@@ -258,6 +262,7 @@ class PedidoGraphqlController {
         this.repositorio = repositorio;
     }
 
+    // Enlaza el método pedidos() con el campo Query.pedidos del esquema
     @QueryMapping
     List<Pedido> pedidos() {
         return repositorio.todos();
@@ -312,13 +317,16 @@ class PedidoGraphqlController {
         this.repositorio = repositorio;
     }
 
+    // Resuelve la lista raíz definida en Query.pedidos
     @QueryMapping
     List<Pedido> pedidos() {
         return repositorio.todos();
     }
 
+    // @Argument extrae y convierte el ID de GraphQL al Long de Java
     @QueryMapping
     Pedido pedido(@Argument Long id) {
+        // Válido retornar null porque Query.pedido es anulable en el esquema
         return repositorio.buscar(id).orElse(null);
     }
 }
@@ -441,6 +449,7 @@ import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 
+// Agrupa resolvers de Query y campos anidados de Pedido
 @Controller
 class PedidoGraphqlController {
 
@@ -457,11 +466,13 @@ class PedidoGraphqlController {
         return repositorio.todos();
     }
 
+    // Resuelve pedido por id desde el repositorio
     @QueryMapping
     Pedido pedido(@Argument Long id) {
         return repositorio.buscar(id).orElse(null);
     }
 
+    // Solo se invoca si la consulta pide el subcampo conductor
     @SchemaMapping(typeName = "Pedido")
     Conductor conductor(Pedido pedido) {
         return pedido.conductorId() == null ? null : conductores.buscar(pedido.conductorId());
@@ -575,6 +586,7 @@ import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 
+// Controlador GraphQL que unifica lecturas, mutaciones y subcampos
 @Controller
 class PedidoGraphqlController {
 
@@ -596,11 +608,13 @@ class PedidoGraphqlController {
         return repositorio.buscar(id).orElse(null);
     }
 
+    // Mapea Mutation.crearPedido y vincula el input CrearPedidoEntrada
     @MutationMapping
     Pedido crearPedido(@Argument CrearPedidoEntrada entrada) {
         return repositorio.guardar(entrada.cliente(), entrada.direccion());
     }
 
+    // Resolución perezosa del conductor solo cuando el cliente lo solicita
     @SchemaMapping(typeName = "Pedido")
     Conductor conductor(Pedido pedido) {
         return pedido.conductorId() == null ? null : conductores.buscar(pedido.conductorId());
@@ -715,16 +729,19 @@ class PedidoGraphqlController {
         return repositorio.buscar(id).orElse(null);
     }
 
+    // Expone la operación de escritura declarada en type Mutation
     @MutationMapping
     Pedido crearPedido(@Argument CrearPedidoEntrada entrada) {
         return repositorio.guardar(entrada.cliente(), entrada.direccion());
     }
 
+    // Agrupa todos los pedidos del nivel para evitar N+1 consultas
     @BatchMapping(typeName = "Pedido")
     Map<Pedido, Conductor> conductor(List<Pedido> pedidos) {
         List<Long> ids = pedidos.stream()
                 .map(Pedido::conductorId)
                 .filter(Objects::nonNull)
+                // Evita pedir repetidamente el mismo conductor en una sola consulta
                 .distinct()
                 .toList();
         Map<Long, Conductor> porId = new HashMap<>();
@@ -732,6 +749,7 @@ class PedidoGraphqlController {
 
         Map<Pedido, Conductor> resultado = new LinkedHashMap<>();
         for (Pedido pedido : pedidos) {
+            // Omitir pedidos sin conductor para que GraphQL devuelva null limpio
             if (pedido.conductorId() != null) {
                 resultado.put(pedido, porId.get(pedido.conductorId()));
             }

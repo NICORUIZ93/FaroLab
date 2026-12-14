@@ -126,8 +126,10 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+// Registra los records @ConfigurationProperties sin declararlos uno por uno
 @ConfigurationPropertiesScan
 @EnableScheduling
+// Activa los proxies necesarios para ejecutar métodos @Async en hilos separados
 @EnableAsync
 @EnableResilientMethods
 @EnableCaching
@@ -398,6 +400,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class TarifaController {
 
     private final RepartoProperties propiedades;
+    // Cliente bloqueante: cada llamada espera respuesta antes de continuar
     private final ZonaClient zonas;
 
     public TarifaController(RepartoProperties propiedades, ZonaClient zonas) {
@@ -418,6 +421,7 @@ public class TarifaController {
 
     @GetMapping("/tarifas/comparar")
     List<Tarifa> comparar(@RequestParam int km, @RequestParam List<String> barrios) {
+        // Flujo secuencial: la latencia total suma el tiempo de cada consulta externa
         return barrios.stream()
                 .map(barrio -> calcular(km, barrio))
                 .toList();
@@ -458,6 +462,7 @@ import java.util.concurrent.CompletableFuture;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
+// Bean separado para que el controlador llame a través del proxy @Async
 @Component
 public class ZonaAsync {
 
@@ -467,6 +472,7 @@ public class ZonaAsync {
         this.cliente = cliente;
     }
 
+    // Ejecuta cada consulta HTTP en su propio hilo y devuelve una promesa para combinarlas en paralelo
     @Async
     public CompletableFuture<Zona> consultar(String barrio) {
         return CompletableFuture.completedFuture(cliente.consultar(barrio));
@@ -495,6 +501,7 @@ public class TarifaController {
 
     private final RepartoProperties propiedades;
     private final ZonaClient zonas;
+    // Delega las consultas paralelas a un bean aparte para pasar por el proxy @Async
     private final ZonaAsync zonasAsync;
 
     public TarifaController(RepartoProperties propiedades, ZonaClient zonas, ZonaAsync zonasAsync) {
@@ -514,9 +521,11 @@ public class TarifaController {
 
     @GetMapping("/tarifas/comparar")
     List<Tarifa> comparar(@RequestParam int km, @RequestParam List<String> barrios) {
+        // Materializa todos los futuros primero para que las llamadas arranquen a la vez y no en serie
         List<CompletableFuture<Zona>> pendientes = barrios.stream()
                 .map(zonasAsync::consultar)
                 .toList();
+        // Espera a que completen todas las consultas en paralelo antes de construir la respuesta
         CompletableFuture.allOf(pendientes.toArray(CompletableFuture[]::new)).join();
         return pendientes.stream()
                 .map(futura -> tarifa(km, futura.join()))
@@ -885,12 +894,14 @@ public class NotificacionListener {
 
     private static final Logger log = LoggerFactory.getLogger(NotificacionListener.class);
 
+    // Llama a otro bean para que @Async pase por su proxy y no se ignore por autoinvocación
     private final AvisoService avisos;
 
     public NotificacionListener(AvisoService avisos) {
         this.avisos = avisos;
     }
 
+    // Espera al commit de la transacción antes de lanzar el envío en segundo plano
     @TransactionalEventListener
     public void alCrear(PedidoCreado evento) {
         log.info("Pedido {} recibido; el SMS sale aparte", evento.pedidoId());

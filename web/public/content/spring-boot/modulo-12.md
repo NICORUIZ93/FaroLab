@@ -92,6 +92,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Fija Java 25 para compilar de forma reproducible en cualquier equipo
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -106,6 +107,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-cache")
 	implementation("org.springframework.boot:spring-boot-starter-data-redis")
 	implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
+	// Agrega KafkaTemplate, @KafkaListener y administración automática de tópicos
 	implementation("org.springframework.boot:spring-boot-starter-kafka")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -116,6 +118,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	// Arranca los contenedores locales solo en desarrollo sin incluirlos en el JAR final
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -162,11 +165,13 @@ services:
       - 'RABBITMQ_DEFAULT_USER=reparto'
       - 'RABBITMQ_DEFAULT_PASS=secret'
     ports:
+      # Puertos dinámicos en el host para evitar conflictos; Spring Boot los descubre vía Docker Compose
       - '5672'
       - '15672'
   kafka:
     image: 'apache/kafka:4.1.1'
     ports:
+      # Puerto fijo porque el broker anuncia localhost:9092 a los clientes al conectarse
       - '9092:9092'
 ```
 
@@ -185,10 +190,13 @@ public class KafkaConfig {
 
     public static final String TOPICO_PEDIDOS = "pedidos";
 
+    // Declara el tópico como bean para que Spring lo cree automáticamente al arrancar si no existe
     @Bean
     NewTopic pedidos() {
         return TopicBuilder.name(TOPICO_PEDIDOS)
+                // Tres particiones permiten escalar hasta tres consumidores en paralelo por grupo
                 .partitions(3)
+                // Una sola réplica en desarrollo por tener un único broker; en producción se replica más
                 .replicas(1)
                 .build();
     }
@@ -326,9 +334,12 @@ public class PedidoKafkaPublisher {
         this.kafka = kafka;
     }
 
+    // Publica después del commit en PostgreSQL para no emitir eventos de pedidos revertidos
     @TransactionalEventListener
     public void publicar(PedidoCreado evento) {
+        // Usa el id como clave para garantizar orden por pedido en la misma partición
         String clave = String.valueOf(evento.pedidoId());
+        // Espera el acuse del broker (.join) para obtener partición y offset reales
         SendResult<String, Object> resultado = kafka.send(KafkaConfig.TOPICO_PEDIDOS, clave, evento).join();
         log.info("Pedido {} enviado a Kafka: partición {}, offset {}", evento.pedidoId(),
                 resultado.getRecordMetadata().partition(), resultado.getRecordMetadata().offset());
@@ -485,11 +496,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
+// Bean necesario para que Spring registre e inicie el contenedor de escucha Kafka
 @Component
 public class FacturacionListener {
 
     private static final Logger log = LoggerFactory.getLogger(FacturacionListener.class);
 
+    // groupId propio para llevar su propio cursor de offsets independiente de otros servicios
     @KafkaListener(topics = KafkaConfig.TOPICO_PEDIDOS, groupId = "facturacion")
     public void facturar(PedidoCreado evento) {
         log.info("Facturación: pedido {} de {}", evento.pedidoId(), evento.cliente());
@@ -524,11 +537,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
+// Registra el consumidor en el contexto para suscribirse al tópico al iniciar
 @Component
 public class EstadisticasListener {
 
     private static final Logger log = LoggerFactory.getLogger(EstadisticasListener.class);
 
+    // Grupo distinto al de facturación para recibir una copia completa de todos los pedidos
     @KafkaListener(topics = KafkaConfig.TOPICO_PEDIDOS, groupId = "estadisticas")
     public void contar(PedidoCreado evento) {
         log.info("Estadísticas: un pedido más en {}", evento.direccion());
@@ -553,8 +568,10 @@ public class FacturacionListener {
 
     private static final Logger log = LoggerFactory.getLogger(FacturacionListener.class);
 
+    // Mantiene su propio grupo y crea 3 hilos consumidores para repartir las 3 particiones
     @KafkaListener(topics = KafkaConfig.TOPICO_PEDIDOS, groupId = "facturacion", concurrency = "3")
     public void facturar(PedidoCreado evento) {
+        // Procesa eventos en paralelo según la partición asignada a cada hilo
         log.info("Facturación: pedido {} de {}", evento.pedidoId(), evento.cliente());
     }
 }
@@ -620,10 +637,12 @@ Una migración nueva, `Factura` y `FacturaRepository`; `FacturacionListener.java
 `src/main/resources/db/migration/V4__crear_facturas.sql`
 
 ```sql
+/* Tabla dedicada para persistir cada factura emitida y detectar eventos repetidos. */
 CREATE TABLE facturas (
     id        BIGSERIAL PRIMARY KEY,
     pedido_id BIGINT       NOT NULL,
     cliente   VARCHAR(100) NOT NULL,
+    /* TIMESTAMPTZ conserva la zona horaria exacta de creación para auditoría. */
     creada    TIMESTAMPTZ  NOT NULL
 );
 ```
@@ -645,6 +664,7 @@ import java.time.Instant;
 public class Factura {
 
     @Id
+    // Delega la generación del identificador a la secuencia BIGSERIAL de PostgreSQL
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -654,6 +674,7 @@ public class Factura {
 
     private Instant creada;
 
+    // Constructor sin argumentos exigido por JPA para hidratar entidades desde base de datos
     protected Factura() {
     }
 
@@ -677,7 +698,9 @@ package co.reparto.api.facturacion;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Repositorio JPA para persistir facturas sin escribir sentencias SQL manuales
 public interface FacturaRepository extends JpaRepository<Factura, Long> {
+    // Punto de extensión para agregar consultas de verificación idempotente
 }
 ```
 
@@ -704,8 +727,10 @@ public class FacturacionListener {
         this.facturas = facturas;
     }
 
+    // Tres hilos procesan las tres particiones en paralelo dentro del mismo grupo
     @KafkaListener(topics = KafkaConfig.TOPICO_PEDIDOS, groupId = "facturacion", concurrency = "3")
     public void facturar(PedidoCreado evento) {
+        // Sin verificar si ya existe factura, un reintento o reset de offsets cobra dos veces
         facturas.save(new Factura(evento.pedidoId(), evento.cliente()));
         log.info("Facturación: factura creada para el pedido {} de {}", evento.pedidoId(), evento.cliente());
     }
@@ -757,12 +782,13 @@ Una migración nueva borra las repetidas y agrega la regla `UNIQUE`; el reposito
 `src/main/resources/db/migration/V5__factura_unica_por_pedido.sql`
 
 ```sql
--- Antes de la regla, se borran las facturas repetidas (se deja la primera de cada pedido).
+/* Antes de crear la restricción, elimina duplicados previos conservando la primera factura de cada pedido. */
 DELETE FROM facturas f
  USING facturas g
  WHERE f.pedido_id = g.pedido_id
    AND f.id > g.id;
 
+/* Última línea de defensa en base de datos contra entregas duplicadas o condiciones de carrera. */
 ALTER TABLE facturas ADD CONSTRAINT factura_pedido_unico UNIQUE (pedido_id);
 ```
 
@@ -773,8 +799,10 @@ package co.reparto.api.facturacion;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Hereda CRUD estándar para gestionar facturas en PostgreSQL
 public interface FacturaRepository extends JpaRepository<Factura, Long> {
 
+    // Consulta ligera de existencia para descartar eventos repetidos antes de insertar
     boolean existsByPedidoId(Long pedidoId);
 }
 ```
@@ -803,9 +831,11 @@ public class FacturacionListener {
         this.facturas = facturas;
     }
 
+    // Mantiene verificación y guardado dentro de una transacción atómica
     @Transactional
     @KafkaListener(topics = KafkaConfig.TOPICO_PEDIDOS, groupId = "facturacion", concurrency = "3")
     public void facturar(PedidoCreado evento) {
+        // Guardia idempotente: ignora entregas repetidas de Kafka sin duplicar el cobro
         if (facturas.existsByPedidoId(evento.pedidoId())) {
             log.info("Facturación: el pedido {} ya tiene factura; mensaje repetido, se ignora", evento.pedidoId());
             return;
@@ -982,12 +1012,14 @@ Una migración, `OutboxEvento`, `OutboxRepository`, `OutboxListener` y `OutboxRe
 `src/main/resources/db/migration/V6__crear_outbox.sql`
 
 ```sql
+/* Bandeja de salida persistida en la misma transacción del pedido para evitar pérdida si Kafka cae. */
 CREATE TABLE outbox_eventos (
     id      BIGSERIAL PRIMARY KEY,
     topico  VARCHAR(100) NOT NULL,
     clave   VARCHAR(100) NOT NULL,
     payload TEXT         NOT NULL,
     creado  TIMESTAMPTZ  NOT NULL,
+    /* NULL indica evento pendiente; el relay lo rellena solo tras confirmar el envío en Kafka. */
     enviado TIMESTAMPTZ
 );
 ```
@@ -1055,8 +1087,10 @@ package co.reparto.api.outbox;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+// Repositorio JPA para consultar y marcar los mensajes pendientes de la bandeja de salida
 public interface OutboxRepository extends JpaRepository<OutboxEvento, Long> {
 
+    // Filtra los no enviados ordenados por id para publicar los eventos en orden FIFO
     List<OutboxEvento> findByEnviadoIsNullOrderById();
 }
 ```
@@ -1346,6 +1380,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-cache")
 	implementation("org.springframework.boot:spring-boot-starter-data-redis")
 	implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
+	// Cliente productor y consumidor de Kafka autoconfigurado por Spring Boot
 	implementation("org.springframework.boot:spring-boot-starter-kafka")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -1364,6 +1399,7 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
 	testImplementation("org.testcontainers:testcontainers-postgresql")
+	// Contenedores reales de RabbitMQ y Kafka para validar @SpringBootTest sin mocks
 	testImplementation("org.testcontainers:testcontainers-rabbitmq")
 	testImplementation("org.testcontainers:testcontainers-kafka")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -1396,6 +1432,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.rabbitmq.RabbitMQContainer;
 import org.testcontainers.utility.DockerImageName;
 
+// Desactiva proxy CGLIB entre métodos @Bean para acelerar el arranque del contexto de pruebas
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
@@ -1406,6 +1443,7 @@ public class TestcontainersConfiguration {
     }
 
     @Bean
+    // Indica a Spring Boot que este contenedor genérico es Redis para inyectar host y puerto solos
     @ServiceConnection(name = "redis")
     GenericContainer<?> redisContainer() {
         return new GenericContainer<>(DockerImageName.parse("redis:8-alpine")).withExposedPorts(6379);
@@ -1418,6 +1456,7 @@ public class TestcontainersConfiguration {
     }
 
     @Bean
+    // Configura automáticamente bootstrap-servers hacia el broker efímero creado para el test
     @ServiceConnection
     KafkaContainer kafkaContainer() {
         return new KafkaContainer(DockerImageName.parse("apache/kafka:4.1.1"));

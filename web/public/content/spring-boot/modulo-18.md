@@ -35,6 +35,7 @@ import com.google.protobuf.gradle.id
 
 plugins {
     java
+    // Invoca protoc para generar DTOs y stubs Java desde .proto
     id("com.google.protobuf") version "0.9.5"
 }
 
@@ -45,8 +46,10 @@ dependencies {
     implementation("io.grpc:grpc-protobuf:$grpcVersion")
     implementation("io.grpc:grpc-stub:$grpcVersion")
     implementation("com.google.protobuf:protobuf-java:$protobufVersion")
+    // Provee @Generated requerido al compilar código generado por protoc
     compileOnly("org.apache.tomcat:annotations-api:6.0.53")
 
+    // Permite probar servidor y cliente en memoria sin abrir puertos TCP
     testImplementation("io.grpc:grpc-inprocess:$grpcVersion")
     testImplementation("io.grpc:grpc-testing:$grpcVersion")
 }
@@ -172,10 +175,13 @@ public class TarifaGrpcService extends TarifaServiceGrpc.TarifaServiceImplBase {
 
     @Override
     public void calcular(TarifaRequest request, StreamObserver<TarifaResponse> responseObserver) {
+        // Valida el contrato antes de calcular para no devolver tarifas absurdas
         if (request.getPesoGramos() <= 0) {
+            // Usa Status gRPC explícito (equivalente a 400) en lugar de RuntimeException genérica
             responseObserver.onError(Status.INVALID_ARGUMENT
                     .withDescription("peso_gramos debe ser mayor a 0")
                     .asRuntimeException());
+            // Corta la ejecución para no emitir onNext ni onCompleted tras un error
             return;
         }
         int base = request.getOrigen().equalsIgnoreCase(request.getDestino()) ? 8_000 : 12_000;
@@ -197,6 +203,7 @@ public class TarifaGrpcService extends TarifaServiceGrpc.TarifaServiceImplBase {
                     .setDetalle("Franja " + (i + 1) + " en zona " + request.getZona())
                     .build());
         }
+        // Cierra el stream al terminar todas las franjas para no colgar al cliente
         responseObserver.onCompleted();
     }
 }
@@ -309,6 +316,7 @@ class TarifaGrpcServiceTest {
     void iniciarServidorInProcess() throws Exception {
         String nombre = InProcessServerBuilder.generateName();
         server = InProcessServerBuilder.forName(nombre)
+                // Ejecuta llamadas en el mismo hilo del test para pruebas deterministas
                 .directExecutor()
                 .addService(new TarifaGrpcService())
                 .build()
@@ -321,6 +329,7 @@ class TarifaGrpcServiceTest {
 
     @AfterEach
     void detenerServidor() {
+        // Libera canal y servidor en memoria al terminar cada caso
         channel.shutdownNow();
         server.shutdownNow();
     }
@@ -345,6 +354,7 @@ class TarifaGrpcServiceTest {
                 .setPesoGramos(0)
                 .build();
 
+        // Verifica que el error viaje tipado como INVALID_ARGUMENT y no UNKNOWN
         assertThatThrownBy(() -> stub.calcular(invalida))
                 .isInstanceOf(StatusRuntimeException.class)
                 .extracting(ex -> ((StatusRuntimeException) ex).getStatus().getCode())
@@ -354,6 +364,7 @@ class TarifaGrpcServiceTest {
     @Test
     void transmiteMultiplesTarifasPorServerStreaming() {
         List<Integer> valores = new ArrayList<>();
+        // Consume el Iterator del Server Streaming y valida el orden de emisión
         stub.seguirTarifas(ZonaRequest.newBuilder().setZona("NORTE").build())
                 .forEachRemaining(r -> valores.add(r.getValorCentavos()));
 

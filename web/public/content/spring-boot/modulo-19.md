@@ -32,9 +32,12 @@ sb18-soap-donde
 
 ```kotlin
 dependencies {
+    // Habilita MessageDispatcherServlet, @Endpoint y enrutamiento @PayloadRoot
     implementation("org.springframework.boot:spring-boot-starter-web-services")
+    // Requerido por DefaultWsdl11Definition para generar /ws/guias.wsdl al vuelo
     implementation("wsdl4j:wsdl4j:1.6.3")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    // Aporta MockWebServiceClient para validar XML SOAP sin servidor HTTP
     testImplementation("org.springframework.ws:spring-ws-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -282,9 +285,11 @@ package co.reparto.soap;
 import org.springframework.ws.soap.server.endpoint.annotation.FaultCode;
 import org.springframework.ws.soap.server.endpoint.annotation.SoapFault;
 
+// Indica error del consumidor (4xx) para que el cliente no reintente la guía
 @SoapFault(faultCode = FaultCode.CLIENT)
 public class GuiaNoEncontradaException extends RuntimeException {
 
+    // Mensaje limpio de negocio sin exponer detalles internos ni stack trace
     public GuiaNoEncontradaException(String numeroGuia) {
         super("Guía no encontrada: " + numeroGuia);
     }

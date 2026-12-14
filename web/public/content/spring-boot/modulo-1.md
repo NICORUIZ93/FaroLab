@@ -90,12 +90,15 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+// Activa el escaneo de beans en este paquete y sus subpaquetes
 @SpringBootApplication
 public class RepartoApiApplication {
 
 	public static void main(String[] args) {
+		// Captura el contenedor inicializado para inspeccionar los beans registrados
 		ConfigurableApplicationContext contexto = SpringApplication.run(RepartoApiApplication.class, args);
 		IO.println("Beans en el contenedor: " + contexto.getBeanDefinitionCount());
+		// Por convención, el bean usa el nombre de la clase en minúscula inicial
 		IO.println("¿Hay un pedidoController? " + contexto.containsBean("pedidoController"));
 		IO.println("¿Hay un clienteController? " + contexto.containsBean("clienteController"));
 	}
@@ -130,6 +133,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+// Habilita autoconfiguración y registro automático de beans del proyecto
 @SpringBootApplication
 public class RepartoApiApplication {
 
@@ -139,8 +143,10 @@ public class RepartoApiApplication {
 		IO.println("¿Hay un pedidoController? " + contexto.containsBean("pedidoController"));
 		IO.println("¿Hay un clienteController? " + contexto.containsBean("clienteController"));
 
+		// Solicita la instancia gestionada por el contenedor en vez de usar new
 		PedidoController controlador = contexto.getBean(PedidoController.class);
 		IO.println("El controlador responde: " + controlador.listar());
+		// Verifica el ámbito singleton por defecto: siempre devuelve el mismo objeto
 		IO.println("¿Es el mismo objeto? " + (controlador == contexto.getBean(PedidoController.class)));
 	}
 
@@ -201,9 +207,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Registra la clase como bean genérico para que Spring la gestione
 @Component
 public class NotificadorCorreo {
 
+    // Usa SLF4J en lugar de System.out para mantener nivel, marca de tiempo y formato
     private static final Logger log = LoggerFactory.getLogger(NotificadorCorreo.class);
 
     public void avisar(String cliente, String mensaje) {
@@ -222,6 +230,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+// Arranca el contexto para comprobar que detectó el nuevo componente
 @SpringBootApplication
 public class RepartoApiApplication {
 
@@ -229,6 +238,7 @@ public class RepartoApiApplication {
 		ConfigurableApplicationContext contexto = SpringApplication.run(RepartoApiApplication.class, args);
 		IO.println("¿Hay un notificadorCorreo? " + contexto.containsBean("notificadorCorreo"));
 
+		// Recupera el bean ya construido por Spring sin instanciarlo manualmente
 		NotificadorCorreo notificador = contexto.getBean(NotificadorCorreo.class);
 		notificador.avisar("Ana Gómez", "tu pedido va en camino");
 	}
@@ -261,9 +271,11 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.springframework.stereotype.Service;
 
+// Marca el componente como capa de lógica de negocio dentro del contenedor
 @Service
 public class PedidoService {
 
+    // Estructura segura ante peticiones HTTP concurrentes sin bloqueo explícito
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
 
     public String crear(String cliente) {
@@ -273,6 +285,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Copia inmutable para impedir modificaciones externas al estado del servicio
         return List.copyOf(pedidos);
     }
 }
@@ -288,6 +301,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+// Inicializa el contenedor para validar el registro de PedidoService
 @SpringBootApplication
 public class RepartoApiApplication {
 
@@ -295,6 +309,7 @@ public class RepartoApiApplication {
 		ConfigurableApplicationContext contexto = SpringApplication.run(RepartoApiApplication.class, args);
 		IO.println("¿Hay un pedidoService? " + contexto.containsBean("pedidoService"));
 
+		// Usa el singleton del contenedor para mantener un único estado compartido
 		PedidoService servicio = contexto.getBean(PedidoService.class);
 		servicio.crear("Ana Gómez");
 		servicio.crear("Luis Peña");
@@ -353,10 +368,12 @@ package co.reparto.api;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+// Clase principal limpia: Spring resuelve toda la cadena de dependencias
 @SpringBootApplication
 public class RepartoApiApplication {
 
 	public static void main(String[] args) {
+		// Inicia el servidor embebido y deja las rutas activas esperando peticiones
 		SpringApplication.run(RepartoApiApplication.class, args);
 	}
 
@@ -377,8 +394,10 @@ import org.springframework.stereotype.Service;
 public class PedidoService {
 
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
+    // Dependencia final para garantizar su presencia e inmutabilidad desde el inicio
     private final NotificadorCorreo notificador;
 
+    // Spring inyecta el bean automáticamente al existir un único constructor
     public PedidoService(NotificadorCorreo notificador) {
         this.notificador = notificador;
     }
@@ -391,6 +410,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Evita exponer la lista interna mutable hacia los controladores
         return List.copyOf(pedidos);
     }
 }
@@ -408,8 +428,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class PedidoController {
 
+    // Referencia inmutable al servicio compartido por toda la aplicación
     private final PedidoService servicio;
 
+    // Recibe el bean existente en lugar de instanciar una copia aislada con new
     public PedidoController(PedidoService servicio) {
         this.servicio = servicio;
     }
@@ -446,11 +468,13 @@ package co.reparto.api.pedido;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+// CommandLineRunner ejecuta su lógica una sola vez apenas termina de arrancar Spring
 @Component
 public class PedidosDeEjemplo implements CommandLineRunner {
 
     private final PedidoService servicio;
 
+    // Comparte exactamente el mismo PedidoService que usa el controlador
     public PedidosDeEjemplo(PedidoService servicio) {
         this.servicio = servicio;
     }
@@ -518,11 +542,14 @@ import java.time.ZoneId;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+// Agrupa fábricas @Bean para registrar clases externas que no podemos anotar
 @Configuration
 public class RelojConfig {
 
+    // Centraliza el Clock como bean para poder sustituirlo en pruebas sin tocar servicios
     @Bean
     public Clock reloj() {
+        // Fija la zona del negocio sin depender de la zona horaria del servidor
         return Clock.system(ZoneId.of("America/Bogota"));
     }
 }
@@ -544,12 +571,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class PedidoService {
 
+    // Formateador inmutable compartido para no recrearlo en cada creación de pedido
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
     private final NotificadorCorreo notificador;
     private final Clock reloj;
 
+    // Inyecta Clock para desacoplar la lógica de la hora real del sistema
     public PedidoService(NotificadorCorreo notificador, Clock reloj) {
         this.notificador = notificador;
         this.reloj = reloj;
@@ -564,6 +593,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Copia defensiva para mantener el encapsulamiento de la colección
         return List.copyOf(pedidos);
     }
 }
@@ -599,11 +629,13 @@ import java.time.ZoneId;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+// Permite reemplazar el comportamiento del reloj en un único punto de configuración
 @Configuration
 public class RelojConfig {
 
     @Bean
     public Clock reloj() {
+        // Reloj determinístico útil para reproducir pruebas que dependen de la hora
         return Clock.fixed(Instant.parse("2026-12-08T17:30:00Z"), ZoneId.of("America/Bogota"));
     }
 }
@@ -659,8 +691,10 @@ Crea la interfaz `Notificador` y el `NotificadorSms`. `NotificadorCorreo` ahora 
 ```java
 package co.reparto.api.notificacion;
 
+// Contrato común para desacoplar a PedidoService del canal de notificación concreto
 public interface Notificador {
 
+    // Permite intercambiar implementaciones sin modificar el código cliente
     void avisar(String cliente, String mensaje);
 }
 ```
@@ -674,9 +708,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Primer candidato de tipo Notificador registrado en el contenedor
 @Component
 public class NotificadorCorreo implements Notificador {
 
+    // Registro estructurado para conservar trazabilidad de envíos
     private static final Logger log = LoggerFactory.getLogger(NotificadorCorreo.class);
 
     @Override
@@ -695,9 +731,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Segundo candidato de tipo Notificador; sin desempate genera ambigüedad al inyectar
 @Component
 public class NotificadorSms implements Notificador {
 
+    // Logger independiente para distinguir el canal en la consola
     private static final Logger log = LoggerFactory.getLogger(NotificadorSms.class);
 
     @Override
@@ -726,9 +764,11 @@ public class PedidoService {
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
+    // Depende de la interfaz para no atarse a un medio de notificación específico
     private final Notificador notificador;
     private final Clock reloj;
 
+    // Sin @Primary ni @Qualifier, Spring rechaza el arranque al encontrar dos beans
     public PedidoService(Notificador notificador, Clock reloj) {
         this.notificador = notificador;
         this.reloj = reloj;
@@ -743,6 +783,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Protege la lista interna contra alteraciones fuera del servicio
         return List.copyOf(pedidos);
     }
 }
@@ -783,9 +824,11 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
+// Resuelve la ambigüedad eligiendo este bean por defecto cuando piden Notificador
 @Primary
 public class NotificadorCorreo implements Notificador {
 
+    // Logger con la clase para identificar la fuente del aviso en producción
     private static final Logger log = LoggerFactory.getLogger(NotificadorCorreo.class);
 
     @Override
@@ -833,10 +876,12 @@ public class PedidoService {
 
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
+    // Colección segura para concurrencia al recibir múltiples peticiones HTTP
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
     private final Notificador notificador;
     private final Clock reloj;
 
+    // @Qualifier prevalece sobre @Primary para seleccionar un bean específico por nombre
     public PedidoService(@Qualifier("notificadorSms") Notificador notificador, Clock reloj) {
         this.notificador = notificador;
         this.reloj = reloj;
@@ -851,6 +896,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Copia inmutable para no exponer la lista interna
         return List.copyOf(pedidos);
     }
 }
@@ -906,10 +952,12 @@ Borra `src/main/resources/application.properties` y crea `application.yml`. `@Va
 ```yaml
 spring:
   application:
+    # Identifica el servicio en las líneas de log y métricas
     name: reparto-api
 
 reparto:
   sms:
+    # Parametriza el remitente fuera del código; entre comillas para evitar conversión numérica
     remitente: "85432"
 ```
 
@@ -930,12 +978,14 @@ public class NotificadorSms implements Notificador {
 
     private final String remitente;
 
+    // @Value lee la configuración externa evitando quemar el número en Java
     public NotificadorSms(@Value("${reparto.sms.remitente}") String remitente) {
         this.remitente = remitente;
     }
 
     @Override
     public void avisar(String cliente, String mensaje) {
+        // Formato parametrizado para no concatenar cadenas si el nivel no se registra
         log.info("SMS desde {} para {}: {}", remitente, cliente, mensaje);
     }
 }
@@ -970,11 +1020,13 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+// Restringe este bean al perfil dev para no sembrar datos de prueba en producción
 @Profile("dev")
 public class PedidosDeEjemplo implements CommandLineRunner {
 
     private final PedidoService servicio;
 
+    // Reutiliza el servicio principal para disparar también las notificaciones de prueba
     public PedidosDeEjemplo(PedidoService servicio) {
         this.servicio = servicio;
     }
@@ -1070,10 +1122,12 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.springframework.beans.factory.annotation.Qualifier;
 
+// Sin @Service a propósito: Spring no la registra como bean y falla al inyectarla
 public class PedidoService {
 
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
+    // Colección segura para concurrencia entre peticiones HTTP
     private final List<String> pedidos = new CopyOnWriteArrayList<>();
     private final Notificador notificador;
     private final Clock reloj;
@@ -1092,6 +1146,7 @@ public class PedidoService {
     }
 
     public List<String> listar() {
+        // Copia defensiva inmutable para evitar mutaciones externas
         return List.copyOf(pedidos);
     }
 }
@@ -1123,6 +1178,7 @@ Para ver el nombre de la excepción, agrega `testLogging` a `build.gradle.kts`: 
 ```kotlin
 plugins {
 	java
+	// Gestiona versiones compatibles y empaqueta el JAR autocontenido
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
 }
@@ -1132,6 +1188,7 @@ version = "0.0.1-SNAPSHOT"
 
 java {
 	toolchain {
+		// Asegura compilación con Java 25 sin depender del entorno local
 		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
@@ -1148,6 +1205,7 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+	// Expone eventos y traza completa en consola para diagnosticar fallos rápido
 	testLogging {
 		events("passed", "failed")
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
