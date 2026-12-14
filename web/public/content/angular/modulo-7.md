@@ -18,6 +18,15 @@ El **control de flujo** (control flow) son bloques que empiezan con `@` y decide
 a07-if
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@if (condición)` | Crea o quita el bloque según la condición | El aviso estaría siempre en la página |
+| Paréntesis de la condición | Separan la condición del bloque | Angular no sabe dónde termina la condición: `NG5002` |
+| `@else` | Cubre el caso contrario sin repetir la condición | Habría que escribir un segundo `@if` con la condición negada |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un aviso que solo existe a veces**
@@ -129,6 +138,8 @@ export class App {
 2. Copia el `app.html` del ejemplo 2 y toca «Agregar pan» una vez. Debes ver: el aviso desaparece y queda «Panes en el carrito: 1».
 3. Copia el ejemplo 3. Debes ver: «Encontrado: Almojábana».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `@if cantidad() === 0 {`, y ejecuta `ng build`. Debes ver: varios `NG5002`, entre ellos `Incomplete block "if cantidad"`. Devuelve los paréntesis y compila.
+
 **Si no ves eso:** la terminal marca un error en `} @else {` → el `@else` debe ir pegado a la llave que cierra el `@if`, en la misma línea. En el paso 2 la terminal dice que `update` no existe → escribiste `cantidad().update`; va sin paréntesis: `cantidad.update(n => n + 1)`.
 
 ### Tema 2: @else if · Básico · 15 min
@@ -142,6 +153,15 @@ Con `@else if (otra condición) { … }` se agregan casos entre el `@if` y el `@
 ```animacion
 a07-else-if
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@else if` | Agrega otra condición que solo se mira si la anterior falló | Habría que anidar un `@if` dentro de cada `@else` |
+| Orden de las condiciones | Gana la primera que se cumpla | Una condición amplia arriba tapa a las de abajo |
+| Escritura exacta: `@else if`, con espacio | Es el nombre del bloque que Angular reconoce | Angular no reconoce el bloque y falla el build |
+
 
 Más ejemplos, de a un escalón:
 
@@ -224,6 +244,8 @@ Dice «Quedan pocas», no «Agotado»: 0 también es menor que 5 y ese caso va p
 1. Copia el ejemplo 1 y guarda. Debes ver: «Quedan pocas».
 2. Copia el ejemplo 2 (los casos al revés y el stock en 0). Debes ver: «Quedan pocas», no «Agotado»: el orden de las condiciones decide.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@elseif` (sin espacio) y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized block @elseif.` y `@else block can only be used after an @if or @else if block.` Devuelve el espacio y compila.
+
 **Si no ves eso:** en el paso 2 sale «Agotado» → no guardaste el `app.html` nuevo, o los casos siguen en el orden del ejemplo 1. Salen dos mensajes a la vez → escribiste dos `@if` separados en vez de `} @else if (…) {`.
 
 ### Tema 3: @for con track · Básico · 20 min
@@ -237,6 +259,15 @@ Dice «Quedan pocas», no «Agotado»: 0 también es menor que 5 y ese caso va p
 ```animacion
 a07-for
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@for (x of lista)` | Repite el bloque una vez por elemento | Habría que escribir un `<li>` por cada producto |
+| `track` | Identifica cada elemento para no redibujar toda la lista | Angular no compila sin él |
+| Valor de `track` acorde a los datos | Con textos, el texto; con objetos, su `id` | TypeScript marca una propiedad que no existe |
+
 
 Más ejemplos, de a un escalón:
 
@@ -333,6 +364,8 @@ export class App {
 1. Copia el ejemplo 1 y guarda. Debes ver: una lista con «Pan de bono», «Almojábana» y «Mantecada».
 2. Copia el ejemplo 2. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000».
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 (lista de textos) escribe `track pan.id` y ejecuta `ng build`. Debes ver: `TS2339: Property 'id' does not exist on type 'string'.` Un texto no tiene `id`; ese `track` sirve para la lista de objetos del ejemplo 2. Vuelve a `track pan` y compila.
+
 **Si no ves eso:** la terminal dice que no encuentra `Producto` → falta la `interface Producto` arriba de `@Component`; cópiala completa. La terminal muestra `NG5002` → falta el `; track …` dentro del paréntesis del `@for` (tema 7).
 
 ### Tema 4: $index, $first, $last, $even, $odd y $count · Básico · 15 min
@@ -346,6 +379,15 @@ Dentro de un `@for` hay **variables de contexto** que Angular llena en cada vuel
 ```animacion
 a07-index
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `$index` | Posición del elemento, empezando en 0 | Habría que llevar un contador a mano |
+| `$first`, `$last`, `$even`, `$odd`, `$count` | Datos de la vuelta actual que Angular ya calcula | Habría que comparar posiciones con el largo de la lista |
+| Solo existen dentro del `@for` | Son de cada vuelta, no del componente | Usarlos fuera hace que Angular los busque en la clase |
+
 
 Más ejemplos, de a un escalón:
 
@@ -449,6 +491,8 @@ Cada fila dice si su posición es par y cuántos hay en total.
 2. Copia el ejemplo 2. Debes ver: «(el más vendido)» solo al lado de «1. Pan de bono».
 3. Copia el ejemplo 3. Debes ver: «0 de 3: Pan de bono (par)», «1 de 3: Almojábana (impar)» y «2 de 3: Mantecada (par)».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega `<p>{{ $index }}</p>` después del `</ul>` y ejecuta `ng build`. Debes ver: `TS2339: Property '$index' does not exist on type 'App'.` Fuera del `@for`, `$index` no existe. Quita esa línea y compila.
+
 **Si no ves eso:** la numeración empieza en 0 en el paso 1 → falta el `+ 1` en `{{ $index + 1 }}`. En el paso 3 la terminal dice que `i` no existe → `let i = $index` debe ir dentro del paréntesis del `@for`, después de `track pan` y separado por punto y coma.
 
 ### Tema 5: @empty · Básico · 10 min
@@ -462,6 +506,15 @@ Cada fila dice si su posición es par y cuántos hay en total.
 ```animacion
 a07-empty
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@empty` | Muestra un bloque cuando la lista no tiene elementos | Un carrito vacío se vería como una lista en blanco |
+| Va pegado al `@for` | Es parte del mismo bloque | Angular no lo reconoce si va suelto |
+| Lista nueva con `update` | El `@for` detecta el cambio y quita el `@empty` | Con `push`, el aviso nunca se iría |
+
 
 Más ejemplos, de a un escalón:
 
@@ -538,6 +591,8 @@ Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista 
 1. Copia el ejemplo 1 y guarda. Debes ver: «Tu carrito está vacío».
 2. Copia el `app.html` del ejemplo 2 y toca «Agregar» dos veces. Debes ver: «Pan de bono» dos veces y el aviso ya no aparece.
 
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@empty` por `@vacio` y ejecuta `ng build`. Debes ver: `NG5002: Unexpected character "EOF"` e `Invalid ICU message. Missing '}'.` Los nombres de los bloques son fijos y en inglés. Vuelve a `@empty` y compila.
+
 **Si no ves eso:** el aviso sigue al lado de los panes → quedó fuera del `@empty`; va dentro de `} @empty { … }`, pegado al cierre del `@for`. La terminal marca un error en el botón → escribiste `carrito().update`; va sin paréntesis: `carrito.update(…)`.
 
 ### Tema 6: @switch, @case y @default · Básico · 15 min
@@ -551,6 +606,15 @@ Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista 
 ```animacion
 a07-switch
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@switch (valor)` | Elige un bloque según un valor | Habría que encadenar muchos `@else if` |
+| `@case ('texto')` | Compara con `===`, letra por letra | Una mayúscula de más hace que no coincida |
+| `@default` | Cubre cualquier valor sin `@case` | Un estado nuevo dejaría la pantalla vacía |
+
 
 Más ejemplos, de a un escalón:
 
@@ -662,6 +726,8 @@ El valor de cada `@case` va entre paréntesis y, si es texto, entre comillas: `@
 2. Copia el `app.html` del ejemplo 2. Toca «Recibido». Debes ver: «Recibimos tu pedido». Toca «Perdido». Debes ver: «Estado desconocido».
 3. Quita los paréntesis del `@case` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: @switch block can only contain @case and @default blocks`.
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@case ('Horneando')` (con mayúscula) y guarda. Debes ver: «Estado desconocido»: `'Horneando'` y `'horneando'` no son iguales y gana `@default`. No hay ningún error. Vuelve a la minúscula y aparece «Lo estamos horneando».
+
 **Si no ves eso:** siempre sale «Estado desconocido» → el texto del `@case` no coincide letra por letra con el del signal (por ejemplo, `'Horneando'` con mayúscula). En el paso 2 la terminal muestra el mismo `NG5002` del ejemplo 3 → pusiste los botones dentro del `@switch`; van después de su llave de cierre.
 
 ### Tema 7: El error más común · Básico · 10 min
@@ -675,6 +741,15 @@ Olvidar `track` en el `@for`. Desde que existe `@for`, `track` es obligatorio: s
 ```animacion
 a07-sin-track
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `NG5002` | Avisa que la sintaxis del bloque está incompleta | El error aparecería en la página, no al compilar |
+| `track` obligatorio | Angular lo exige en todo `@for` | Sin él no compila |
+| `===` para comparar | Un solo `=` asigna | La condición no compila |
+
 
 Más ejemplos, de a un escalón:
 
