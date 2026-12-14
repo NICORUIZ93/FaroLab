@@ -98,7 +98,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Qué falta exactamente y por qué |
 |---|---:|---:|---:|---:|---|
 | **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
-| **`angular`** | 35 / 35 | 272 | 0 | **72 %** (662/915, 14 dic; M0–M24 completos) | Falta comentar M25–M34 (Regla 9), capturas reales de la app corriendo y temario corporativo equivalente a Spring/Flutter (ESLint/Prettier estricto, cliente OpenAPI generado, Storybook) |
+| **`angular`** | 35 / 35 | 272 | 7 (M0, M3, M4) | 87 % (796/915) | Migración v4 completa en M0–M4 (tablas «Entiende cada pieza», «Rompe y comprueba» verificados en Angular 22.3.1 / TypeScript 7.0.2 / Node 22.23.5, capturas reales). Falta: M5–M34 con el mismo método, comentar M30–M34, y capítulos corporativos (ESLint/Prettier, cliente OpenAPI, Storybook) |
 
 ### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
 
