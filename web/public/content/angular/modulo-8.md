@@ -18,6 +18,15 @@ Un componente se puede reusar si los datos le llegan de afuera. Un **input** (en
 a08-input
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `input()` | Declara un dato que el padre le pasa al hijo | El hijo tendría el dato fijo y no serviría para otros productos |
+| Valor por defecto | Se usa si el padre no envía nada | Sin él, el dato llega vacío |
+| Texto fijo sin corchetes (`nombre="Pan de bono"`) | Pasa el texto tal cual | Con corchetes, Angular intenta evaluarlo como código |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un producto que recibe su nombre y su precio**
@@ -125,6 +134,8 @@ Un input es un signal, así que `computed` lo puede leer: si el padre cambia el 
 2. Copia el ejemplo 2. Debes ver: «Pan de bono: 2500» y «La docena: 30000».
 3. En `app.html` cambia `[precio]="2500"` por `[precio]="3000"` y guarda. Debes ver: la docena se recalcula sola con el precio nuevo.
 
+4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 escribe `[nombre]="Pan de bono"` y ejecuta `ng build`. Debes ver: `TS2339: Property 'Pan' does not exist on type 'App'` y `NG5002: Parser Error: Unexpected token 'de'`. Con corchetes, Angular lee `Pan de bono` como código. Quita los corchetes (o escribe `[nombre]="'Pan de bono'"`, con comillas simples adentro) y compila.
+
 **Si no ves eso:** la terminal muestra `NG8001: 'app-producto' is not a known element` → falta `Producto` en el `imports` de `app.ts`. Sale `TS2322: Type 'string' is not assignable to type 'number'` → escribiste `precio="2500"` sin corchetes; el número va con `[precio]` (lo ves en el tema 2).
 
 ### Tema 2: input.required() · Básico · 10 min
@@ -138,6 +149,15 @@ Hay datos sin los que el componente no tiene sentido: un producto sin nombre, po
 ```animacion
 a08-input-required
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `input.required<T>()` | Obliga al padre a enviar el dato | Un producto sin nombre se mostraría vacío sin aviso |
+| `<string>` | Declara el tipo, porque ya no hay valor por defecto del que deducirlo | El tipo queda abierto y TypeScript no revisa lo que llega |
+| Corchetes para números (`[precio]="2200"`) | Envían el número, no el texto | Sin corchetes llega el texto "2200" y TypeScript lo rechaza |
+
 
 Más ejemplos, de a un escalón:
 
@@ -167,7 +187,13 @@ export class Producto {
 <app-producto nombre="Almojábana" />
 ```
 
-`src/app/producto/producto.html` y `src/app/app.ts` quedan igual que en el ejemplo 1 del tema 1.
+`src/app/app.ts` queda igual que en el ejemplo 1 del tema 1. La plantilla del producto vuelve a la del ejemplo 1 (sin `docena`, que esta versión ya no tiene):
+
+`src/app/producto/producto.html`
+
+```html
+<p>{{ nombre() }}: {{ precio() }}</p>
+```
 
 ```resultado
 <p>Almojábana: 0</p>
@@ -222,6 +248,8 @@ Con corchetes, Angular evalúa lo de adentro y llega el número 2200. El texto f
 2. Escribe `precio="2200"` sin corchetes, como en el ejemplo 2, y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2322: Type 'string' is not assignable to type 'number'.`
 3. Ponle corchetes, como en el ejemplo 3, y guarda. Debes ver: «Almojábana: 2200».
 
+4. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita `<string>`: `input.required()`, y ejecuta `ng build`. Debes ver: compila sin errores y muestra «Almojábana: 2200». No falla, pero `nombre` queda sin tipo y TypeScript ya no avisaría si alguien manda un número. Vuelve a poner `<string>`.
+
 **Si no ves eso:** en el paso 1 la terminal dice que falta el tipo o marca `required` → escribiste `input.required()` sin `<string>`, o `input().required`; es `input.required<string>()`. En el paso 3 sigue el error → los corchetes quedaron en `nombre` y no en `precio`.
 
 ### Tema 3: output() · Básico · 15 min
@@ -235,6 +263,15 @@ Un input baja del padre al hijo. Para el camino contrario está el **output** (s
 ```animacion
 a08-output
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `output()` | Declara un aviso que el hijo manda al padre | El hijo no tendría forma de decir que se tocó «Agregar» |
+| `.emit(valor)` | Dispara el aviso, con o sin dato | Nadie se entera del clic |
+| `(agregar)="…"` en el padre | Escucha el aviso como un evento | El padre no reacciona |
+
 
 Más ejemplos, de a un escalón:
 
@@ -375,6 +412,8 @@ Después de tocar «Agregar» en el pan de bono, en la mantecada y otra vez en e
 1. Copia los cuatro archivos del ejemplo 1 y toca «Agregar» dos veces. Debes ver: «En el carrito: 2».
 2. Copia el ejemplo 2. Toca «Agregar» en el pan de bono, en la mantecada y otra vez en el pan de bono. Debes ver: «En el carrito: Pan de bono, Mantecada, Pan de bono».
 
+3. **Rompe y comprueba · 2 min:** en el `producto.html` del ejemplo 1 escribe `agregar()` en vez de `agregar.emit()` y ejecuta `ng build`. Debes ver: `TS2349: This expression is not callable.` Un output no se llama como función: se usa su método `emit`. Vuelve a `.emit()` y compila.
+
 **Si no ves eso:** el número no sube → el nombre entre paréntesis en `app.html` no es igual al del output; si en la clase se llama `agregar`, el padre escucha `(agregar)`. En el paso 2 la terminal marca un error de tipos en `guardar($event)` → falta `<string>` en `output<string>()`.
 
 ### Tema 4: model() y two-way binding · Intermedio · 20 min
@@ -388,6 +427,15 @@ A veces el hijo debe cambiar un dato del padre: un selector de cantidad, por eje
 ```animacion
 a08-model
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `model()` | Un input que el hijo también puede cambiar | Haría falta un input y un output por separado |
+| `[(valor)]="panes"` | Une el model del hijo con el signal del padre en los dos sentidos | Los cambios del hijo no llegan al padre |
+| El signal sin paréntesis | Se pasa el signal para poder escribir en él | Con `()` se pasa solo el número |
+
 
 Más ejemplos, de a un escalón:
 
@@ -504,6 +552,8 @@ Dentro de `[( )]` va el signal sin paréntesis, para que el hijo pueda cambiarlo
 2. Copia el `app.html` del ejemplo 2 y toca «Media docena». Debes ver: el selector en 6 y «Pides 6 panes de bono: 15000 pesos».
 3. Escribe `[(valor)]="panes()"` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: Unsupported expression in a two-way binding`. Quita los paréntesis y vuelve a funcionar.
 
+4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 escribe `[valor]="panes()"` (solo corchetes) y toca + dos veces. Debes ver: el selector en 4, pero el texto sigue en «Pides 2 panes de bono: 5000 pesos». Con un solo sentido, el padre manda el valor pero no recibe los cambios. Vuelve a `[(valor)]="panes"`.
+
 **Si no ves eso:** el selector cambia pero el párrafo de App no → escribiste `[valor]="panes()"`, solo con corchetes; para que el dato vuelva al padre son corchetes y paréntesis: `[(valor)]="panes"`. La terminal dice que `update` no existe en `valor` → usaste `input(1)` en vez de `model(1)`.
 
 ### Tema 5: Proyección de contenido con ng-content · Básico · 15 min
@@ -517,6 +567,15 @@ Con los inputs pasas datos sueltos. Con la **proyección de contenido** (content
 ```animacion
 a08-ng-content
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<ng-content />` | Marca dónde se dibuja lo que el padre pone dentro de la etiqueta | Lo que se escriba entre `<app-tarjeta>` y `</app-tarjeta>` se pierde |
+| Contenido del padre | El padre decide qué va dentro de la tarjeta | Habría que crear una tarjeta distinta para cada contenido |
+| Estilos de la tarjeta | El borde lo pone la tarjeta; el contenido, el padre | Cada contenido tendría que repetir el borde |
+
 
 Más ejemplos, de a un escalón:
 
@@ -656,6 +715,8 @@ Lo proyectado puede ser cualquier cosa: texto, botones u otros componentes.
 1. Ejecuta `ng g c tarjeta`, copia los archivos del ejemplo 1 y guarda. Debes ver: «Pan de bono recién horneado» dentro de un borde dorado con esquinas redondeadas.
 2. Copia el ejemplo 2. Debes ver: dentro del borde, «Mantecada: 3000» y el botón «Agregar».
 
+3. **Rompe y comprueba · 2 min:** en `tarjeta.html` borra la línea `<ng-content />` y guarda. Debes ver: la tarjeta vacía; el párrafo que escribe el padre no aparece y no sale ningún error. Vuelve a ponerla y aparece el contenido.
+
 **Si no ves eso:** el borde sale vacío y el texto no aparece → falta `<ng-content />` en `tarjeta.html`. El texto sale sin borde → `tarjeta.ts` no tiene `styleUrl: './tarjeta.css'` o la clase del `div` no es `tarjeta`.
 
 ### Tema 6: ng-content con select · Intermedio · 15 min
@@ -669,6 +730,15 @@ Un componente puede tener varios huecos. Cada `<ng-content select="…" />` reci
 ```animacion
 a08-ng-content-select
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `select="h2"` | Ese hueco recibe solo los elementos que coinciden | El título quedaría donde el padre lo escribió |
+| `<ng-content />` sin select | Recibe todo lo que no coincidió con otro hueco | El resto del contenido se perdería |
+| `select="[boton]"` | Elige por atributo | Habría que inventar una etiqueta para cada hueco |
+
 
 Más ejemplos, de a un escalón:
 
@@ -749,6 +819,8 @@ Se agrega un pie con un hueco para lo que tenga el atributo `boton`.
 1. Copia el `tarjeta.html` y el `app.html` del ejemplo 1 y guarda. Debes ver: «Pan de bono» arriba y «Horneado hoy» debajo, aunque en `app.html` el título está escrito al final.
 2. Copia el ejemplo 2. Debes ver: el título, luego «Horneado hoy» y abajo del todo el botón «Agregar».
 
+3. **Rompe y comprueba · 2 min:** en el `tarjeta.html` del ejemplo 1 cambia `select="h2"` por `select="h3"` y guarda. Debes ver: «Horneado hoy» arriba y «Pan de bono» debajo: ya nada coincide con `h3` y el título cae en el hueco general, en el orden en que lo escribió el padre. Vuelve a `h2` y el título sube.
+
 **Si no ves eso:** desaparece lo que no cumple ningún `select` → borraste el `<ng-content />` sin `select`; ese recibe todo lo que sobra. El botón no baja al pie en el paso 2 → el atributo del botón no coincide con el selector: debe decir `boton` en el botón y `[boton]`, con corchetes, en el `select`.
 
 ### Tema 7: viewChild() · Intermedio · 20 min
@@ -762,6 +834,15 @@ A veces el padre necesita tocar algo de su propia plantilla: llamar un método d
 ```animacion
 a08-viewchild
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `viewChild.required('campo')` | Busca en la plantilla el elemento marcado con `#campo` | No habría forma de darle el foco desde el código |
+| `nativeElement` | Es el elemento real del DOM | Solo se tendría la envoltura de Angular |
+| Nombre igual en `#` y en `viewChild` | Así lo encuentra | Al usarlo falla con `NG0951` |
+
 
 Más ejemplos, de a un escalón:
 
@@ -919,6 +1000,8 @@ No sale ningún error. Con el selector oculto, `selector()` vale `undefined`, y 
 2. Copia el ejemplo 2. Toca + tres veces (llega a 4) y luego «Empezar de nuevo». Debes ver: el selector vuelve a 1.
 3. Copia el ejemplo 3. Toca «Ocultar» y luego «Empezar de nuevo». Debes ver: solo los tres botones, y en la consola (F12) ningún error.
 
+4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 cambia `#campo` por `#entrada`, guarda y toca «Escribir nota». Debes ver: en la consola (F12), `NG0951: Child query result is required but no value is available.` `viewChild` sigue buscando `campo`. Vuelve a `#campo`.
+
 **Si no ves eso:** en el paso 1 la consola muestra un error al tocar el botón → el nombre de `#campo` no es igual al texto de `viewChild.required('campo')`. En el paso 3 la consola marca un error al tocar «Empezar de nuevo» → falta el `?` en `this.selector()?.reiniciar()`.
 
 ### Tema 8: El error más común: olvidar un input obligatorio · Básico · 10 min
@@ -933,11 +1016,37 @@ Si un componente tiene un `input.required()` y lo usas sin pasarle ese dato, `ng
 a08-input-falta
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `NG8008` | Avisa que falta un input obligatorio | El componente se dibujaría con datos vacíos |
+| Leer el mensaje | Dice qué input falta, de qué componente y en qué línea | Se busca el error a ciegas |
+| Enviar el dato | Agregar el atributo en la etiqueta | El build sigue fallando |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Provocar el error**
 
 El `Producto` del tema 2 (con `nombre` obligatorio), usado sin `nombre`.
+
+`App` vuelve a usar el producto (en el tema 7 usaba el selector de cantidad):
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { Producto } from './producto/producto';
+
+@Component({
+  selector: 'app-root',
+  // Producto va en imports para usar <app-producto> en la plantilla
+  imports: [Producto],
+  templateUrl: './app.html',
+})
+export class App {}
+```
 
 `src/app/app.html`
 
