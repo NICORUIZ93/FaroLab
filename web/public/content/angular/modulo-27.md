@@ -142,6 +142,8 @@ export class CarritoService {
 <button (click)="carrito.agregar('Pan de bono')">Agregar Pan de bono</button>
 ```
 
+Después de tocar «Agregar Pan de bono»:
+
 ```resultado
 <h1>Panadería La Espiga</h1>
 <p>Productos en el carrito: 1</p>
@@ -202,6 +204,8 @@ export class App {
 ```
 
 `src/app/core/carrito.service.ts` queda igual que en el ejemplo 1.
+
+Después de tocar los dos botones «Agregar»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -308,6 +312,8 @@ export class App {}
 <router-outlet />
 ```
 
+Así se ve la página después de tocar «Ver catálogo»:
+
 ```resultado
 <h1>Panadería La Espiga</h1>
 <a>Ver catálogo</a>
@@ -395,6 +401,8 @@ export const appConfig: ApplicationConfig = {
 
 `app.routes.ts`, `app.ts`, `app.html` y `lista-productos.ts` quedan igual que en el ejemplo 1.
 
+Abre `localhost:4200/catalogo/1`:
+
 ```resultado
 <h1>Panadería La Espiga</h1>
 <a>Ver catálogo</a>
@@ -477,7 +485,19 @@ export const routes: Routes = [
 ];
 ```
 
-`app.ts`, `app.html` y los dos archivos de `features/catalogo/` quedan igual que en el ejemplo 1 del tema 3.
+`app.ts` y los dos archivos de `features/catalogo/` quedan igual que en el ejemplo 1 del tema 3. `app.html` gana el enlace a la feature nueva:
+
+`src/app/app.html`
+
+```html
+<h1>Panadería La Espiga</h1>
+<a routerLink="/catalogo">Ver catálogo</a>
+<a routerLink="/pedido">Tu pedido</a>
+<!-- Aquí se dibujan las páginas de la feature catálogo -->
+<router-outlet />
+```
+
+Así se ve la página después de tocar «Ver catálogo»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>
@@ -533,6 +553,8 @@ export class ResumenPedido {}
 
 Los demás archivos quedan igual que en el ejemplo 1.
 
+Así se ve la página después de tocar «Tu pedido»:
+
 ```resultado
 <h1>Panadería La Espiga</h1>
 <a>Ver catálogo</a>
@@ -584,7 +606,16 @@ export class App {
 }
 ```
 
-`src/app/core/carrito.service.ts` y `src/app/app.html` quedan igual que en el ejemplo 1 del tema 2.
+`src/app/core/carrito.service.ts` queda igual que en el ejemplo 1 del tema 2. `app.html` vuelve al de ese mismo ejemplo (sin router):
+
+`src/app/app.html`
+
+```html
+<h1>Panadería La Espiga</h1>
+<!-- La plantilla solo lee y llama al servicio de core/ -->
+<p>Productos en el carrito: {{ carrito.cantidad() }}</p>
+<button (click)="carrito.agregar('Pan de bono')">Agregar Pan de bono</button>
+```
 
 ```salida
 $ ng build
@@ -646,7 +677,9 @@ Agregamos `paths` dentro de `compilerOptions`, en el archivo `tsconfig.json` de 
 }
 ```
 
-`src/app/app.ts` queda igual que en el ejemplo 1. Aquí se tocó el botón una vez.
+`src/app/app.ts` queda igual que en el ejemplo 1.
+
+Después de tocar «Agregar Pan de bono»:
 
 ```resultado
 <h1>Panadería La Espiga</h1>

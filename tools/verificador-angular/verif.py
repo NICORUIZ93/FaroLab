@@ -36,7 +36,9 @@ while i<len(L):
         for k in range(i-1,max(i-4,-1),-1):
             t=re.match(r'^`([^`]+\.(ts|html|css|json|txt|mjs))`',L[k].strip())
             if t: title=t.group(1); break
-        if (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/')):
+        if lang=='json' and title=='tsconfig.json':
+            items.append(('file',tema,ej,title,lang,body,i+1))
+        elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/')):
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
         elif lang=='salida':
@@ -71,7 +73,7 @@ def wait_build(t0):
     return open('/tmp/ngserve.log',errors='ignore').read()[t0:]
 def page_text():
     r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',url],capture_output=True,text=True)
-    m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout
+    m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout+r.stderr
 norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
 def form_acc(li):
     li=li.strip()
