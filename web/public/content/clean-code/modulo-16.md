@@ -457,8 +457,8 @@ import co.reparto.pedidos.domain.PedidoNoEncontradoException;
 public class PedidoService implements CrearPedidoUseCase, AsignarConductorUseCase,
         MarcarEntregadoUseCase, ConsultarPedidoUseCase {
 
-    private final PedidoRepository repositorio;
-    private final Notificador notificador = new NotificadorEnConsola(); // Violación intencional: instanciar un adaptador aquí rompe la inversión de dependencias y falla al compilar :application
+    private final PedidoRepository repositorio; // En la línea siguiente, violación intencional: instanciar un adaptador en el servicio rompe la inversión de dependencias y falla al compilar :application
+    private final Notificador notificador = new NotificadorEnConsola();
 
     public PedidoService(PedidoRepository repositorio, Notificador notificador) {
         this.repositorio = repositorio;

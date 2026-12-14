@@ -27,9 +27,9 @@ El nombre de la tienda, un precio y si está abierta.
 `ejemplo.ts`
 
 ```ts
-const tienda: string = 'Panadería La Espiga';
+const tienda: string = 'Panadería La Espiga'; // La anotación «: string» le dice a TypeScript qué tipo de dato guarda la variable
 const precio: number = 2500;
-const abierta: boolean = true;
+const abierta: boolean = true; // boolean solo admite true o false
 console.log(tienda, precio, abierta);
 ```
 
@@ -105,12 +105,12 @@ La forma de un producto de la panadería, y un pan que la cumple.
 `ejemplo.ts`
 
 ```ts
-interface Producto {
+interface Producto { // interface describe la forma de un objeto: qué propiedades tiene y de qué tipo
   nombre: string;
   precio: number;
 }
 
-const pan: Producto = { nombre: 'Pan de bono', precio: 2500 };
+const pan: Producto = { nombre: 'Pan de bono', precio: 2500 }; // TypeScript comprueba que el objeto cumpla exactamente esa forma
 console.log(pan.nombre, pan.precio);
 ```
 
@@ -133,7 +133,7 @@ interface Producto {
   precio: number;
 }
 
-const pan: Producto = { nombre: 'Pan de bono' };
+const pan: Producto = { nombre: 'Pan de bono' }; // Falta precio: TypeScript marca el error antes de ejecutar
 ```
 
 ```salida
@@ -150,7 +150,7 @@ El ejemplo 1 escrito con `type` en vez de `interface`.
 `ejemplo.ts`
 
 ```ts
-type Producto = {
+type Producto = { // type también describe la forma de un objeto; para esto funciona igual que interface
   nombre: string;
   precio: number;
 };
@@ -195,10 +195,10 @@ El estado de un pedido: pendiente, horneando o listo.
 `ejemplo.ts`
 
 ```ts
-type Estado = 'pendiente' | 'horneando' | 'listo';
+type Estado = 'pendiente' | 'horneando' | 'listo'; // Unión de literales: solo se permiten estos tres textos exactos
 
 let estado: Estado = 'pendiente';
-estado = 'horneando';
+estado = 'horneando'; // Cambiar a otro de los valores permitidos es válido
 console.log(estado);
 ```
 
@@ -219,7 +219,7 @@ El mismo código con «horneando» sin la h.
 type Estado = 'pendiente' | 'horneando' | 'listo';
 
 let estado: Estado = 'pendiente';
-estado = 'orneando';
+estado = 'orneando'; // Error de escritura a propósito: 'orneando' no está en la lista y no compila
 ```
 
 ```salida
@@ -236,8 +236,8 @@ Un saludo para un cliente que puede no tener nombre.
 `ejemplo.ts`
 
 ```ts
-const saludar = (cliente: string | null): string => {
-  if (cliente === null) {
+const saludar = (cliente: string | null): string => { // string | null: el parámetro puede traer un texto o nada
+  if (cliente === null) { // Hay que revisar null antes de usarlo; TypeScript lo exige con strict activo
     return 'Hola, invitado';
   }
   return `Hola, ${cliente}`;
@@ -284,15 +284,15 @@ Una clase `Carrito` que guarda productos y sabe agregar uno.
 `ejemplo.ts`
 
 ```ts
-class Carrito {
+class Carrito { // Una clase agrupa datos (items) y acciones (agregar)
   items: string[] = [];
 
   agregar(producto: string) {
-    this.items.push(producto);
+    this.items.push(producto); // this apunta al carrito concreto que llamó al método
   }
 }
 
-const carrito = new Carrito();
+const carrito = new Carrito(); // new crea un carrito a partir de la clase
 carrito.agregar('Pan de bono');
 carrito.agregar('Almojábana');
 console.log(carrito.items);
@@ -313,7 +313,7 @@ La lista ahora es `private`, y desde afuera se intenta agregar directo a ella.
 
 ```ts
 class Carrito {
-  private items: string[] = [];
+  private items: string[] = []; // private: solo los métodos de la clase pueden tocar items
 
   agregar(producto: string) {
     this.items.push(producto);
@@ -321,7 +321,7 @@ class Carrito {
 }
 
 const carrito = new Carrito();
-carrito.items.push('Mantecada');
+carrito.items.push('Mantecada'); // Error a propósito: desde afuera no se puede acceder a items
 ```
 
 ```salida
@@ -345,7 +345,7 @@ class Carrito {
     this.items.push(producto);
   }
 
-  cantidad(): number {
+  cantidad(): number { // Método público que muestra cuántos hay sin exponer la lista privada
     return this.items.length;
   }
 }
@@ -393,10 +393,10 @@ Una función que devuelve el primer elemento de cualquier lista.
 `ejemplo.ts`
 
 ```ts
-const primero = <T>(lista: T[]): T => lista[0];
+const primero = <T>(lista: T[]): T => lista[0]; // Genérico <T>: la función sirve para cualquier tipo y devuelve el mismo tipo que recibe
 
-console.log(primero([2500, 2200, 3000]));
-console.log(primero(['Pan de bono', 'Almojábana']));
+console.log(primero([2500, 2200, 3000])); // Aquí T es number…
+console.log(primero(['Pan de bono', 'Almojábana'])); // …y aquí T es string
 ```
 
 ```salida
@@ -416,7 +416,7 @@ El primero de una lista de textos, guardado en una variable de número.
 ```ts
 const primero = <T>(lista: T[]): T => lista[0];
 
-const precio: number = primero(['Pan de bono', 'Almojábana']);
+const precio: number = primero(['Pan de bono', 'Almojábana']); // Error a propósito: T se deduce como string y no se puede guardar en un number
 ```
 
 ```salida
@@ -433,7 +433,7 @@ Una caja que guarda cosas de un solo tipo, elegido al crearla.
 `ejemplo.ts`
 
 ```ts
-class Caja<T> {
+class Caja<T> { // Clase genérica: la caja guarda elementos de un tipo que se elige al crearla
   private items: T[] = [];
 
   agregar(item: T) {
@@ -445,7 +445,7 @@ class Caja<T> {
   }
 }
 
-const caja = new Caja<string>();
+const caja = new Caja<string>(); // <string>: esta caja solo acepta textos
 caja.agregar('Pan de bono');
 caja.agregar('Mantecada');
 console.log(caja.cantidad());
@@ -493,10 +493,10 @@ interface Producto {
   precio: number;
 }
 
-const actualizar = (p: Producto, cambios: Partial<Producto>): Producto => ({ ...p, ...cambios });
+const actualizar = (p: Producto, cambios: Partial<Producto>): Producto => ({ ...p, ...cambios }); // Partial<Producto> vuelve opcionales todas las propiedades: basta con enviar lo que cambia
 
 const pan: Producto = { id: 1, nombre: 'Pan de bono', precio: 2500 };
-console.log(actualizar(pan, { precio: 2700 }));
+console.log(actualizar(pan, { precio: 2700 })); // Solo cambia el precio; id y nombre se conservan
 ```
 
 ```salida
@@ -519,7 +519,7 @@ interface Producto {
   precio: number;
 }
 
-const nuevo: Omit<Producto, 'id'> = { nombre: 'Mantecada', precio: 3000 };
+const nuevo: Omit<Producto, 'id'> = { nombre: 'Mantecada', precio: 3000 }; // Omit quita id: así se describe un producto que aún no tiene id asignado por el servidor
 console.log(nuevo);
 ```
 
@@ -539,7 +539,7 @@ Las unidades que quedan de cada pan, con una clave olvidada.
 ```ts
 type Pan = 'pandebono' | 'almojabana' | 'mantecada';
 
-const stock: Record<Pan, number> = { pandebono: 10, almojabana: 4 };
+const stock: Record<Pan, number> = { pandebono: 10, almojabana: 4 }; // Record exige una entrada por cada clave del tipo Pan: falta mantecada y no compila
 ```
 
 ```salida
@@ -578,11 +578,11 @@ Una función `registrar` puesta encima de una clase con `@`.
 `ejemplo.ts`
 
 ```ts
-function registrar(clase: Function, contexto: ClassDecoratorContext) {
+function registrar(clase: Function, contexto: ClassDecoratorContext) { // Un decorador de clase es una función que recibe la clase y su contexto
   console.log(`Registrada: ${String(contexto.name)}`);
 }
 
-@registrar
+@registrar // @registrar aplica la función a la clase al definirla
 class Carrito {}
 ```
 
@@ -601,13 +601,13 @@ Un decorador que recibe un objeto con el selector, igual que `@Component({ selec
 `ejemplo.ts`
 
 ```ts
-function componente(config: { selector: string }) {
+function componente(config: { selector: string }) { // Fábrica de decoradores: recibe configuración y devuelve el decorador
   return (clase: Function, contexto: ClassDecoratorContext) => {
     console.log(`${String(contexto.name)} se dibuja en <${config.selector}>`);
   };
 }
 
-@componente({ selector: 'app-saludo' })
+@componente({ selector: 'app-saludo' }) // Así funciona por dentro @Component({ selector: … }) de Angular
 class Saludo {}
 ```
 
@@ -652,7 +652,7 @@ interface Producto {
   precio: number;
 }
 
-const pedirProductos = async (): Promise<Producto[]> => {
+const pedirProductos = async (): Promise<Producto[]> => { // Promise<Producto[]>: cuando la promesa se cumple, entrega una lista de productos
   return [
     { nombre: 'Pan de bono', precio: 2500 },
     { nombre: 'Almojábana', precio: 2200 },
@@ -660,7 +660,7 @@ const pedirProductos = async (): Promise<Producto[]> => {
 };
 
 const mostrar = async () => {
-  const lista = await pedirProductos();
+  const lista = await pedirProductos(); // await espera la lista; TypeScript ya sabe que es Producto[]
   console.log(lista.length, lista[0].nombre);
 };
 
@@ -695,7 +695,7 @@ const pedirProductos = async (): Promise<Producto[]> => {
 
 const mostrar = async () => {
   const lista = await pedirProductos();
-  console.log(lista.length, lista[0].nombr);
+  console.log(lista.length, lista[0].nombr); // Error a propósito: 'nombr' no existe en Producto y TypeScript lo avisa al compilar
 };
 
 mostrar();
@@ -715,11 +715,13 @@ Una espera de un segundo que no devuelve nada.
 `ejemplo.ts`
 
 ```ts
+// Promise<void>: la promesa avisa cuándo terminó, pero no entrega ningún valor
 const esperar = (ms: number): Promise<void> =>
   new Promise(resolver => setTimeout(resolver, ms));
 
 const hornear = async () => {
   console.log('Horneando…');
+  // await detiene la función 1 segundo sin bloquear el resto del programa
   await esperar(1000);
   console.log('¡Listo!');
 };

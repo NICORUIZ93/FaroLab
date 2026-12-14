@@ -433,8 +433,8 @@ public class Mapeos { // Antipatron de capas pasamanos: cuatro records idéntico
     record PedidoModelo(String cliente, int pesoKg) {}
     record PedidoEntidad(String cliente, int pesoKg) {}
 
-    static PedidoComando aComando(PedidoRequest r) { return new PedidoComando(r.cliente(), r.pesoKg()); } // Mapeos redundantes: copian campos iguales sin cambiar forma ni significado
-    static PedidoModelo aModelo(PedidoComando c) { return new PedidoModelo(c.cliente(), c.pesoKg()); }
+    static PedidoComando aComando(PedidoRequest r) { return new PedidoComando(r.cliente(), r.pesoKg()); }
+    static PedidoModelo aModelo(PedidoComando c) { return new PedidoModelo(c.cliente(), c.pesoKg()); } // Mapeos redundantes: copian campos iguales sin cambiar forma ni significado
     static PedidoEntidad aEntidad(PedidoModelo m) { return new PedidoEntidad(m.cliente(), m.pesoKg()); }
 }
 ```

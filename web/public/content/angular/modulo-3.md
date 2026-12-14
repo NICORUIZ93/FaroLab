@@ -97,11 +97,13 @@ Los cuatro archivos que arrancan la aplicación. Solo cambia `app.html`; los otr
 <head>
   <meta charset="utf-8">
   <title>MiPrimeraApp</title>
+  // base href="/": punto de partida para resolver rutas y archivos de la app
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+  // Etiqueta del componente raíz: Angular dibuja aquí toda la aplicación
   <app-root></app-root>
 </body>
 </html>
@@ -114,7 +116,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
+// Arranca la app: crea el componente App con la configuración de app.config.ts
 bootstrapApplication(App, appConfig)
+  // Si algo falla al arrancar, el error se ve en la consola del navegador
   .catch((err) => console.error(err));
 ```
 
@@ -124,13 +128,17 @@ bootstrapApplication(App, appConfig)
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+// @Component convierte la clase en un componente que Angular sabe dibujar
 @Component({
+  // imports: lo que la plantilla de este componente puede usar
   imports: [RouterOutlet],
+  // selector: la etiqueta HTML que lo representa (<app-root>)
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+  // signal guarda un valor que la plantilla lee y vuelve a pintar cuando cambia
   protected readonly title = signal('mi-primera-app');
 }
 ```
@@ -159,12 +167,14 @@ El texto de la pestaña del navegador sale de `index.html`, no de Angular.
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  // Lo que dice <title> es el texto de la pestaña del navegador
   <title>Panadería La Espiga</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+  // Debe coincidir con el selector del componente raíz
   <app-root></app-root>
 </body>
 </html>
@@ -188,6 +198,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet],
+  // Error a propósito: el selector ya no coincide con <app-root> de index.html y la página queda en blanco
   selector: 'app-tienda',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -237,9 +248,12 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
+// Configuración global: aquí se registran los servicios de toda la app
 export const appConfig: ApplicationConfig = {
   providers: [
+    // Reporta en consola los errores que no se atraparon
     provideBrowserGlobalErrorListeners(),
+    // Activa el enrutador con las rutas de app.routes.ts
     provideRouter(routes)
   ]
 };
@@ -249,15 +263,18 @@ export const appConfig: ApplicationConfig = {
 
 ```ts
 import { Component } from '@angular/core';
+// CurrencyPipe da formato de moneda con el pipe | currency
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
+  // El pipe se importa en el componente que lo usa en su plantilla
   imports: [CurrencyPipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+  // Dato que la plantilla muestra con formato de moneda
   precio = 2500;
 }
 ```
@@ -285,16 +302,19 @@ Agregas el idioma de Colombia. `app.ts` y `app.html` quedan igual que en el ejem
 ```ts
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
+// Datos de idioma de español de Colombia: separadores, moneda, fechas
 import localeEsCo from '@angular/common/locales/es-CO';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
+// Registrar los datos antes de arrancar la app
 registerLocaleData(localeEsCo);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // LOCALE_ID: idioma por defecto de los pipes (currency, date, number)
     { provide: LOCALE_ID, useValue: 'es-CO' }
   ]
 };
@@ -322,6 +342,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Error a propósito: se pide es-CO sin registrar sus datos con registerLocaleData
     { provide: LOCALE_ID, useValue: 'es-CO' }
   ]
 };
@@ -374,7 +395,9 @@ CREATE src/app/saludo/saludo.html (21 bytes)
 import { Component } from '@angular/core';
 
 @Component({
+  // Lista vacía: la plantilla de saludo aún no usa otros componentes
   imports: [],
+  // Se usa en otras plantillas como <app-saludo></app-saludo>
   selector: 'app-saludo',
   styleUrl: './saludo.css',
   templateUrl: './saludo.html',
@@ -441,9 +464,11 @@ Más ejemplos, de a un escalón:
 
 ```ts
 import { Component } from '@angular/core';
+// Importa la clase del componente hijo…
 import { Saludo } from './saludo/saludo';
 
 @Component({
+  // …y la agrega a imports para poder usar <app-saludo> en la plantilla
   imports: [Saludo],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -476,6 +501,7 @@ El mismo `app.html`, pero `App` ya no dice que usa `Saludo`.
 import { Component } from '@angular/core';
 
 @Component({
+  // Error a propósito: falta Saludo en imports y la plantilla no reconoce <app-saludo>
   imports: [],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -509,9 +535,12 @@ import { BrowserModule } from '@angular/platform-browser';
 import { App } from './app';
 import { Saludo } from './saludo/saludo';
 
+// Forma antigua (NgModule): se muestra para reconocerla en proyectos heredados
 @NgModule({
+  // declarations: los componentes que pertenecen a este módulo
   declarations: [App, Saludo],
   imports: [BrowserModule],
+  // bootstrap: el componente con el que arranca la app
   bootstrap: [App],
 })
 export class AppModule {}
@@ -523,6 +552,7 @@ export class AppModule {}
 import { platformBrowser } from '@angular/platform-browser';
 import { AppModule } from './app/app.module';
 
+// Arranque antiguo: se arranca un módulo en vez de un componente
 platformBrowser().bootstrapModule(AppModule)
   .catch((err) => console.error(err));
 ```
@@ -534,6 +564,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
+  // standalone: false indica que el componente pertenece a un NgModule
   standalone: false,
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -548,6 +579,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-saludo',
+  // También declarado en el módulo; en proyectos nuevos se usan componentes standalone
   standalone: false,
   styleUrl: './saludo.css',
   templateUrl: './saludo.html',

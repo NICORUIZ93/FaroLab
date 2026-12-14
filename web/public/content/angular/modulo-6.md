@@ -34,6 +34,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Propiedad pública: la plantilla la lee con {{ producto }}
   producto = 'Pan de bono';
 }
 ```
@@ -65,6 +66,7 @@ import { Component } from '@angular/core';
 })
 export class App {
   producto = 'Pan de bono';
+  // Datos numéricos: la plantilla puede hacer cuentas con ellos
   precio = 2500;
   cantidad = 2;
 }
@@ -93,9 +95,9 @@ El mismo nombre, ahora en mayúsculas.
 `src/app/app.html`
 
 ```html
-<h1>{{ producto }}</h1>
-<p>Total: {{ precio * cantidad }}</p>
-<p>{{ producto.toUpperCase() }}</p>
+<h1>{{ producto }}</h1> <!-- Interpolación: {{ }} convierte el valor en texto dentro del HTML -->
+<p>Total: {{ precio * cantidad }}</p> <!-- Dentro de {{ }} van expresiones simples, como una multiplicación -->
+<p>{{ producto.toUpperCase() }}</p> <!-- También se pueden llamar métodos del valor, como toUpperCase() -->
 ```
 
 ```resultado
@@ -142,6 +144,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // signal(0) guarda el contador; al cambiarlo, Angular repinta lo que lo lee
   cantidad = signal(0);
 }
 ```
@@ -176,8 +179,11 @@ import { Component, signal } from '@angular/core';
 export class App {
   texto = signal('');
 
+  // Recibe el evento del input; $event llega desde la plantilla
   leer(evento: Event) {
+    // target es el elemento que disparó el evento; se le dice a TypeScript que es un input
     const campo = evento.target as HTMLInputElement;
+    // set reemplaza el valor del signal y la plantilla se actualiza
     this.texto.set(campo.value);
   }
 }
@@ -232,6 +238,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Con [value]="producto" este texto aparece escrito dentro del campo
   producto = 'Pan de bono';
 }
 ```
@@ -262,6 +269,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Arranca en 0 para que el botón «Comprar» empiece apagado
   stock = signal(0);
 }
 ```
@@ -289,9 +297,9 @@ Agregamos un botón que trae 10 panes.
 `src/app/app.html`
 
 ```html
-<p>Quedan: {{ stock() }}</p>
-<button [disabled]="stock() === 0">Comprar</button>
-<button (click)="stock.set(10)">Llegó el pan</button>
+<p>Quedan: {{ stock() }}</p> <!-- Leer un signal en la plantilla es llamarlo como función: stock() -->
+<button [disabled]="stock() === 0">Comprar</button> <!-- Enlace de propiedad: disabled se activa cuando la condición es verdadera -->
+<button (click)="stock.set(10)">Llegó el pan</button> <!-- Enlace de evento: al hacer clic se ejecuta esta instrucción -->
 ```
 
 ```resultado
@@ -338,6 +346,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Texto completo para lectores de pantalla; el botón solo muestra «+»
   descripcion = 'Agregar pan de bono al carrito';
 }
 ```
@@ -368,6 +377,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Dato que se quiere enlazar al atributo colspan de la celda
   columnas = 2;
 }
 ```
@@ -376,7 +386,7 @@ export class App {
 
 ```html
 <table border="1">
-  <tr><td>Pan de bono</td><td>2500</td></tr>
+  <tr><td>Pan de bono</td><td>2500</td></tr> <!-- La fila siguiente falla a propósito: td no tiene una propiedad colspan en el DOM, solo el atributo -->
   <tr><td [colspan]="columnas">Total: 2500</td></tr>
 </table>
 ```
@@ -402,7 +412,7 @@ La misma tabla, con `attr.` delante.
 ```html
 <table border="1">
   <tr><td>Pan de bono</td><td>2500</td></tr>
-  <tr><td [attr.colspan]="columnas">Total: 2500</td></tr>
+  <tr><td [attr.colspan]="columnas">Total: 2500</td></tr> <!-- [attr.colspan] enlaza el atributo HTML, no una propiedad del DOM -->
 </table>
 ```
 
@@ -457,6 +467,7 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css',
 })
 export class App {
+  // Con stock en 0, la plantilla activará la clase agotado
   stock = signal(0);
 }
 ```
@@ -470,6 +481,7 @@ export class App {
 `src/app/app.css`
 
 ```css
+/* Clase que se pone con [class.agotado]="stock() === 0" */
 .agotado {
   color: gray;
   text-decoration: line-through;
@@ -522,6 +534,7 @@ Con `[class]` y un objeto, cada clase se pone si su valor es `true`.
   text-decoration: line-through;
 }
 
+/* Segunda clase para ver cómo se combinan varias con [class] */
 .oferta {
   font-weight: bold;
 }
@@ -569,6 +582,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El color del nombre depende de este valor con [style.color]
   stock = signal(0);
 }
 ```
@@ -600,6 +614,7 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css',
 })
 export class App {
+  // Porcentaje de avance; la plantilla lo usa con [style.width.%]
   progreso = signal(25);
 }
 ```
@@ -615,6 +630,7 @@ export class App {
 
 ```css
 .barra {
+  /* Alto fijo; el ancho lo pone la plantilla según el progreso */
   height: 12px;
   background: green;
 }
@@ -656,14 +672,17 @@ Un campo para el nombre y un saludo que lo repite.
 
 ```ts
 import { Component, signal } from '@angular/core';
+// FormsModule trae ngModel, el enlace en dos sentidos
 import { FormsModule } from '@angular/forms';
 
 @Component({
+  // Sin este import, [(ngModel)] no funciona
   imports: [FormsModule],
   selector: 'app-root',
   templateUrl: './app.html',
 })
 export class App {
+  // ngModel puede leer y escribir un signal directamente
   nombre = signal('');
 }
 ```
@@ -692,8 +711,8 @@ Un botón que cambia el signal; el campo lo sigue.
 
 ```html
 <input [(ngModel)]="nombre" />
-<p>Hola, {{ nombre() }}</p>
-<button (click)="nombre.set('Ana')">Soy Ana</button>
+<p>Hola, {{ nombre() }}</p> <!-- Arriba, banana en una caja [( )]: lee el valor y lo actualiza al escribir -->
+<button (click)="nombre.set('Ana')">Soy Ana</button> <!-- Cambiar el signal desde código también cambia lo que se ve en el campo -->
 ```
 
 ```resultado
@@ -713,6 +732,7 @@ El mismo campo, sin `FormsModule` en `imports`.
 `src/app/app.ts`
 
 ```ts
+// Error a propósito: falta importar FormsModule y la plantilla no reconoce ngModel
 import { Component, signal } from '@angular/core';
 
 @Component({
@@ -770,6 +790,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Solo cambia al hacer clic en «Guardar», no con cada letra
   cliente = signal('');
 }
 ```
@@ -777,8 +798,8 @@ export class App {
 `src/app/app.html`
 
 ```html
-<input #campo />
-<button (click)="cliente.set(campo.value)">Guardar</button>
+<input #campo /> <!-- Variable de plantilla: #campo da acceso al elemento input desde la plantilla -->
+<button (click)="cliente.set(campo.value)">Guardar</button> <!-- Al hacer clic se lee el valor del campo y se guarda en el signal -->
 <p>Pedido a nombre de: {{ cliente() }}</p>
 ```
 
@@ -839,9 +860,11 @@ El primer pipe: muestra el nombre en mayúsculas.
 
 ```ts
 import { Component } from '@angular/core';
+// UpperCasePipe: el pipe | uppercase pasa el texto a mayúsculas
 import { UpperCasePipe } from '@angular/common';
 
 @Component({
+  // Cada pipe se importa en el componente que lo usa
   imports: [UpperCasePipe],
   selector: 'app-root',
   templateUrl: './app.html',
@@ -876,12 +899,14 @@ import localeEsCo from '@angular/common/locales/es-CO';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
+// Registrar los datos de es-CO para que currency y date usen formato colombiano
 registerLocaleData(localeEsCo);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Idioma por defecto de todos los pipes
     { provide: LOCALE_ID, useValue: 'es-CO' }
   ]
 };
@@ -894,12 +919,14 @@ import { Component } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 
 @Component({
+  // Pipes de moneda y fecha
   imports: [CurrencyPipe, DatePipe],
   selector: 'app-root',
   templateUrl: './app.html',
 })
 export class App {
   precio = 2500;
+  // Los meses empiezan en 0: 11 es diciembre
   hoy = new Date(2026, 11, 8);
 }
 ```
@@ -907,9 +934,9 @@ export class App {
 `src/app/app.html`
 
 ```html
-<p>{{ precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
-<p>{{ hoy | date: 'dd/MM/yyyy' }}</p>
-<p>{{ hoy | date: 'fullDate' }}</p>
+<p>{{ precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p> <!-- COP con símbolo corto ($) y sin decimales (1.0-0) -->
+<p>{{ hoy | date: 'dd/MM/yyyy' }}</p> <!-- Formato de fecha personalizado: día/mes/año -->
+<p>{{ hoy | date: 'fullDate' }}</p> <!-- Formato largo según el idioma configurado (es-CO) -->
 ```
 
 ```resultado
@@ -981,6 +1008,7 @@ import { Component, signal } from '@angular/core';
 })
 export class App {
   precio = 2500;
+  // Solo cantidad es signal porque es lo único que cambia con el botón
   cantidad = signal(2);
 }
 ```
@@ -1007,10 +1035,10 @@ Usamos `total` dos veces y agregamos un botón.
 `src/app/app.html`
 
 ```html
-@let total = precio * cantidad();
+@let total = precio * cantidad(); <!-- @let crea una variable de plantilla para no repetir la cuenta -->
 <p>Total: {{ total }}</p>
-<p>{{ total >= 10000 ? 'Envío gratis' : 'Envío: 5000' }}</p>
-<button (click)="cantidad.update(n => n + 1)">Agregar</button>
+<p>{{ total >= 10000 ? 'Envío gratis' : 'Envío: 5000' }}</p> <!-- Operador ternario: elige un texto según la condición -->
+<button (click)="cantidad.update(n => n + 1)">Agregar</button> <!-- update calcula el nuevo valor a partir del anterior -->
 ```
 
 ```resultado
@@ -1056,6 +1084,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El error de este ejemplo está en la plantilla, no aquí: se escribió [disable]
   stock = signal(0);
 }
 ```

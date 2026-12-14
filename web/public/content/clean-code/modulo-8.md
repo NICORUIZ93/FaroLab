@@ -674,16 +674,16 @@ public class Main {
 `adentro/ServicioEntregas.java`
 
 ```java
-package adentro;
+package adentro; // Flecha al revés: este paquete del centro importa en la línea 3 un detalle técnico (afuera)
 
-import afuera.NotificadorSms; // Flecha al revés: el centro (adentro) importa un detalle técnico (afuera)
+import afuera.NotificadorSms;
 
 public class ServicioEntregas {
 
     private final NotificadorSms sms = new NotificadorSms("300 123 4567"); // El servicio crea su propio SMS; no hay forma de cambiar el proveedor sin editarlo
 
-    public void entregar(String cliente) {
-        sms.enviar("Tu pedido fue entregado, " + cliente); // Depende del nombre exacto del método del proveedor
+    public void entregar(String cliente) { // La línea siguiente depende del nombre exacto del método del proveedor
+        sms.enviar("Tu pedido fue entregado, " + cliente);
     }
 }
 ```

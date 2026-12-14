@@ -33,6 +33,7 @@ import { Component } from '@angular/core';
   imports: [],
   selector: 'app-root',
   styleUrl: './app.css',
+  // Este capítulo solo cambia app.html y app.css; la clase queda igual
   templateUrl: './app.html',
 })
 export class App {}
@@ -48,6 +49,7 @@ export class App {}
 
 ```css
 .caja {
+  /* width mide solo el contenido: el ancho total es 200 + 2×16 de padding + 2×4 de borde = 240px */
   width: 200px;
   padding: 16px;
   border: 4px solid tan;
@@ -71,6 +73,7 @@ La misma caja, con una línea más. `app.html` queda igual que en el ejemplo 1.
   width: 200px;
   padding: 16px;
   border: 4px solid tan;
+  /* border-box: el padding y el borde caben dentro de los 200px */
   box-sizing: border-box;
 }
 ```
@@ -99,6 +102,7 @@ Dos cajas, cada una con `margin: 24px`.
   width: 200px;
   padding: 16px;
   border: 4px solid tan;
+  /* margin es espacio por fuera del borde; no cambia el tamaño de la caja */
   margin: 24px;
 }
 ```
@@ -139,6 +143,7 @@ Tres productos dentro de un contenedor flex. `app.ts` es el del tema 1.
 `src/app/app.html`
 
 ```html
+<!-- Contenedor: sus hijos directos son los que se acomodan con flex -->
 <div class="vitrina">
   <div class="producto">Pan de bono</div>
   <div class="producto">Almojábana</div>
@@ -150,7 +155,9 @@ Tres productos dentro de un contenedor flex. `app.ts` es el del tema 1.
 
 ```css
 .vitrina {
+  /* flex pone los hijos en fila */
   display: flex;
+  /* gap separa los hijos sin usar margin */
   gap: 12px;
 }
 
@@ -179,6 +186,7 @@ Una línea más en `.vitrina`. `app.html` queda igual que en el ejemplo 1.
 ```css
 .vitrina {
   display: flex;
+  /* column cambia la dirección: los hijos quedan uno debajo del otro */
   flex-direction: column;
   gap: 12px;
 }
@@ -208,11 +216,13 @@ Cada producto pide 150 px y la ventana mide 400 px. `app.html` queda igual que e
 ```css
 .vitrina {
   display: flex;
+  /* wrap deja que los productos bajen a otra línea si no caben */
   flex-wrap: wrap;
   gap: 12px;
 }
 
 .producto {
+  /* Ancho fijo para ver cuándo deja de caber uno más */
   width: 150px;
   padding: 8px;
   border: 2px solid tan;
@@ -258,6 +268,7 @@ Un título en una franja de 200 px de alto. `app.ts` es el del tema 1.
 `src/app/app.html`
 
 ```html
+<!-- La portada centra su único hijo, el título -->
 <div class="portada">
   <h1>Panadería La Espiga</h1>
 </div>
@@ -268,8 +279,11 @@ Un título en una franja de 200 px de alto. `app.ts` es el del tema 1.
 ```css
 .portada {
   display: flex;
+  /* justify-content centra en el eje principal (horizontal en fila) */
   justify-content: center;
+  /* align-items centra en el eje cruzado (vertical) */
   align-items: center;
+  /* Sin altura no habría espacio vertical que centrar */
   height: 200px;
   background: cornsilk;
 }
@@ -290,6 +304,7 @@ Un encabezado con dos hijos.
 `src/app/app.html`
 
 ```html
+<!-- Dos hijos: la marca a la izquierda y el menú a la derecha -->
 <header class="encabezado">
   <strong>La Espiga</strong>
   <nav>Inicio · Productos · Pedidos</nav>
@@ -301,6 +316,7 @@ Un encabezado con dos hijos.
 ```css
 .encabezado {
   display: flex;
+  /* space-between empuja el primer hijo al inicio y el último al final */
   justify-content: space-between;
   align-items: center;
 }
@@ -343,6 +359,7 @@ Cuatro productos en tres columnas. `app.ts` es el del tema 1.
 `src/app/app.html`
 
 ```html
+<!-- Cuatro productos para ver cómo el cuarto pasa a la siguiente fila -->
 <div class="catalogo">
   <div class="producto">Pan de bono</div>
   <div class="producto">Almojábana</div>
@@ -355,7 +372,9 @@ Cuatro productos en tres columnas. `app.ts` es el del tema 1.
 
 ```css
 .catalogo {
+  /* grid organiza en filas y columnas a la vez */
   display: grid;
+  /* Tres columnas iguales; 1fr es una fracción del espacio libre */
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
@@ -386,6 +405,7 @@ Solo cambia la línea de columnas. `app.html` queda igual que en el ejemplo 1.
 ```css
 .catalogo {
   display: grid;
+  /* Tantas columnas como quepan, cada una de mínimo 150px; se adapta sola al ancho */
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
 }
@@ -442,7 +462,9 @@ Más ejemplos, de a un escalón:
 
 ```css
 .aviso {
+  /* Porcentaje: relativo al ancho del contenedor padre */
   width: 50%;
+  /* rem: relativo al tamaño de letra raíz (normalmente 16px) */
   font-size: 1.5rem;
   background: cornsilk;
 }
@@ -462,7 +484,9 @@ Dos cajas dentro de una columna de 400 px: una mide `50%` y la otra `50vw`.
 
 ```html
 <div class="columna">
+  <!-- Mide la mitad de la columna… -->
   <div class="porcentaje">50%</div>
+  <!-- …y esta la mitad de la ventana, aunque se salga de la columna -->
   <div class="ventana">50vw</div>
 </div>
 ```
@@ -476,11 +500,13 @@ Dos cajas dentro de una columna de 400 px: una mide `50%` y la otra `50vw`.
 }
 
 .porcentaje {
+  /* 50 % de los 400px de .columna = 200px */
   width: 50%;
   background: cornsilk;
 }
 
 .ventana {
+  /* vw = 1 % del ancho de la ventana; ignora al contenedor */
   width: 50vw;
   background: lightblue;
 }
@@ -534,8 +560,10 @@ El catálogo del tema 4, ejemplo 1, con una media query al final. `app.html` es 
   border: 2px solid tan;
 }
 
+/* Media query: estas reglas solo aplican en pantallas de hasta 600px */
 @media (max-width: 600px) {
   .catalogo {
+    /* En celular, una sola columna */
     grid-template-columns: 1fr;
   }
 }
@@ -561,6 +589,7 @@ Lo mismo, escrito al revés: una columna por defecto y tres cuando hay espacio.
 ```css
 .catalogo {
   display: grid;
+  /* Mobile first: el estilo base es el de celular… */
   grid-template-columns: 1fr;
   gap: 12px;
 }
@@ -570,6 +599,7 @@ Lo mismo, escrito al revés: una columna por defecto y tres cuando hay espacio.
   border: 2px solid tan;
 }
 
+/* …y la media query agrega columnas cuando hay espacio */
 @media (min-width: 601px) {
   .catalogo {
     grid-template-columns: repeat(3, 1fr);
@@ -617,7 +647,9 @@ La variable se define en el CSS global y `App` la lee. `app.ts` es el del tema 1
 `src/styles.css`
 
 ```css
+/* :root es el elemento raíz: la variable queda disponible en toda la página */
 :root {
+  /* Variable CSS (propiedad personalizada): empieza con -- */
   --color-marca: saddlebrown;
 }
 ```
@@ -632,6 +664,7 @@ La variable se define en el CSS global y `App` la lee. `app.ts` es el del tema 1
 
 ```css
 h1 {
+  /* var() lee la variable; cambiar el color de marca exige editar una sola línea */
   color: var(--color-marca);
 }
 ```
@@ -661,6 +694,7 @@ h1 {
 }
 
 p {
+  /* Si la variable no existe, usa el valor de respaldo (gray) */
   color: var(--color-texto, gray);
 }
 ```
@@ -687,6 +721,7 @@ La tarjeta del capítulo 4 lee `--color-marca` con respaldo café; `App` la camb
 
 ```css
 h2 {
+  /* Las variables CSS sí atraviesan la encapsulación de componentes */
   color: var(--color-marca, saddlebrown);
 }
 ```
@@ -702,6 +737,7 @@ h2 {
 
 ```css
 .verde {
+  /* Redefinir la variable en un contenedor cambia el color solo dentro de él */
   --color-marca: green;
 }
 ```
@@ -758,6 +794,7 @@ La tarjeta del capítulo 4 con borde, relleno y 200 px de ancho en su `:host`. `
 `src/app/tarjeta-producto/tarjeta-producto.css`
 
 ```css
+/* Sin display, la etiqueta del componente es inline y el ancho no se aplica */
 :host {
   border: 2px solid tan;
   padding: 8px;
@@ -789,6 +826,7 @@ Una línea al comienzo del `:host`. Los demás archivos quedan igual que en el e
 
 ```css
 :host {
+  /* display: block hace que width, padding y borde funcionen como en un div */
   display: block;
   border: 2px solid tan;
   padding: 8px;
@@ -812,6 +850,7 @@ La tarjeta sin `display: block` (el CSS del ejemplo 1), pero dentro de un conten
 
 ```html
 <h1>Panadería La Espiga</h1>
+<!-- La tarjeta queda dentro de un contenedor flex -->
 <div class="fila">
   <app-tarjeta-producto />
 </div>
@@ -821,6 +860,7 @@ La tarjeta sin `display: block` (el CSS del ejemplo 1), pero dentro de un conten
 
 ```css
 .fila {
+  /* Como hijo de flex, la tarjeta respeta su ancho aunque no tenga display: block */
   display: flex;
 }
 ```

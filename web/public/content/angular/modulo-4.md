@@ -30,14 +30,14 @@ Reemplazas la página de bienvenida por un título. `app.ts` queda como lo creó
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-@Component({
+@Component({ // Archivo que genera ng new: el decorador une la clase con su plantilla y sus estilos
   imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('mi-primera-app');
+  protected readonly title = signal('mi-primera-app'); // title es un signal; en este capítulo se reemplaza por una propiedad simple
 }
 ```
 
@@ -72,10 +72,10 @@ Quitas lo que sobra de `app.ts`. `app.html` queda igual que en el ejemplo 1.
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [], // Sin imports: la plantilla de este capítulo solo usa HTML normal
   selector: 'app-root',
   styleUrl: './app.css',
-  templateUrl: './app.html',
+  templateUrl: './app.html', // La plantilla vive en un archivo aparte (app.html)
 })
 export class App {}
 ```
@@ -123,7 +123,7 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  nombre = 'Panadería La Espiga';
+  nombre = 'Panadería La Espiga'; // Propiedad pública: la plantilla la muestra con {{ nombre }}
 }
 ```
 
@@ -152,13 +152,13 @@ import { Component } from '@angular/core';
   imports: [],
   selector: 'app-root',
   styleUrl: './app.css',
-  template: `
+  template: ` // template en línea: el HTML va dentro del mismo archivo, útil para plantillas cortas
     <h1>{{ nombre }}</h1>
     <p>Pan fresco todos los días</p>
   `,
 })
 export class App {
-  nombre = 'Panadería La Espiga';
+  nombre = 'Panadería La Espiga'; // La plantilla en línea lee esta propiedad igual que un archivo .html
 }
 ```
 
@@ -187,6 +187,7 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-aviso',
+  // Generado con --inline-style y --inline-template: estilos y plantilla en el .ts
   styles: ``,
   template: ` <p>aviso works!</p> `,
 })
@@ -231,6 +232,7 @@ Más ejemplos, de a un escalón:
 `src/app/app.css`
 
 ```css
+/* Estilo del componente: solo afecta los h1 de la plantilla de App */
 h1 {
   color: brown;
 }
@@ -255,12 +257,12 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-root',
-  styles: `
+  styles: ` // styles en línea: mismo efecto que app.css, pero dentro del .ts
     h1 {
       color: brown;
     }
   `,
-  templateUrl: './app.html',
+  templateUrl: './app.html', // Se puede mezclar: estilos en línea y plantilla en archivo
 })
 export class App {}
 ```
@@ -279,6 +281,7 @@ Con los archivos del ejemplo 1, cambias la letra de todo el sitio desde `src/sty
 `src/styles.css`
 
 ```css
+/* styles.css es global: afecta a toda la página, no a un solo componente */
 body {
   font-family: sans-serif;
 }
@@ -332,10 +335,12 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
+  // Selector con prefijo app-: evita chocar con etiquetas HTML reales
   selector: 'app-tarjeta-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
 })
+// Clase vacía por ahora: solo dibuja su plantilla
 export class TarjetaProducto {}
 ```
 
@@ -355,9 +360,9 @@ Selector `app-tarjeta-producto`, clase `TarjetaProducto`: los dos salen del nomb
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
+import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto'; // Importar la clase del componente hijo
 
-@Component({
+@Component({ // En imports (línea siguiente) va TarjetaProducto para poder usar <app-tarjeta-producto>
   imports: [TarjetaProducto],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -369,7 +374,7 @@ export class App {}
 `src/app/app.html`
 
 ```html
-<h1>Panadería La Espiga</h1>
+<h1>Panadería La Espiga</h1> <!-- Cada <app-tarjeta-producto> de abajo crea una tarjeta independiente -->
 <app-tarjeta-producto />
 <app-tarjeta-producto />
 ```
@@ -393,6 +398,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
+  // Se cambió el selector: ahora la etiqueta es <app-producto>
   selector: 'app-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
@@ -404,7 +410,7 @@ export class TarjetaProducto {}
 
 ```html
 <h1>Panadería La Espiga</h1>
-<app-producto />
+<app-producto /> <!-- Las plantillas deben usar la etiqueta nueva -->
 <app-producto />
 ```
 
@@ -448,7 +454,7 @@ La tarjeta tal como la generó el tema 4 (selector `app-tarjeta-producto`).
 import { Component } from '@angular/core';
 import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
 
-@Component({
+@Component({ // El import no cambia: se importa la clase, no el selector
   imports: [TarjetaProducto],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -483,7 +489,9 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-aviso',
+  // Estilo en línea solo para este componente
   styles: `p { color: green; }`,
+  // Plantilla en línea de una línea
   template: `<p>Hoy hay pan recién horneado</p>`,
 })
 export class Aviso {}
@@ -496,7 +504,7 @@ import { Component } from '@angular/core';
 import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
 import { Aviso } from './aviso/aviso';
 
-@Component({
+@Component({ // Un componente puede usar varios hijos: se listan todos en imports
   imports: [TarjetaProducto, Aviso],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -530,7 +538,7 @@ En la lista, los componentes van separados por coma. El aviso NG8113 dice que `A
 ```html
 <h1>Panadería La Espiga</h1>
 <app-tarjeta-producto />
-<app-aviso />
+<app-aviso /> <!-- Componentes hermanos dentro de la misma plantilla -->
 ```
 
 ```resultado
@@ -570,7 +578,7 @@ Más ejemplos, de a un escalón:
 `src/app/app.html`
 
 ```html
-<h1>Panadería La Espiga</h1>
+<h1>Panadería La Espiga</h1> <!-- El <p> de abajo es de App; la tarjeta tiene sus propios <p> dentro -->
 <p>Texto de App</p>
 <app-tarjeta-producto />
 ```
@@ -578,6 +586,7 @@ Más ejemplos, de a un escalón:
 `src/app/app.css`
 
 ```css
+/* Pinta de rojo solo los <p> de App; la encapsulación protege los de la tarjeta */
 p {
   color: red;
 }
@@ -604,6 +613,7 @@ La tarjeta pinta de azul los `h1` y apaga la encapsulación. Los archivos de App
 `src/app/tarjeta-producto/tarjeta-producto.css`
 
 ```css
+/* Solo los h1 de la tarjeta se ven azules; el h1 de App no cambia */
 h1 {
   color: blue;
 }
@@ -619,6 +629,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
   selector: 'app-tarjeta-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
+  // None quita la encapsulación: estos estilos se vuelven globales y afectan a toda la página
   encapsulation: ViewEncapsulation.None,
 })
 export class TarjetaProducto {}
@@ -668,7 +679,9 @@ La tarjeta muestra un producto y se pone su propio borde. `app.ts` y `app.html` 
 `src/app/tarjeta-producto/tarjeta-producto.css`
 
 ```css
+/* :host es la propia etiqueta <app-tarjeta-producto> */
 :host {
+  /* Las etiquetas de componentes son inline por defecto; block les permite tener borde y margen */
   display: block;
   border: 2px solid tan;
   border-radius: 8px;
@@ -700,6 +713,7 @@ Dos tarjetas; solo la segunda lleva la clase `destacado`. El HTML de la tarjeta 
   margin-bottom: 12px;
 }
 
+/* :host(.destacado) aplica solo cuando la etiqueta trae la clase destacado */
 :host(.destacado) {
   background: cornsilk;
 }
@@ -710,7 +724,7 @@ Dos tarjetas; solo la segunda lleva la clase `destacado`. El HTML de la tarjeta 
 ```html
 <h1>Panadería La Espiga</h1>
 <app-tarjeta-producto />
-<app-tarjeta-producto class="destacado" />
+<app-tarjeta-producto class="destacado" /> <!-- La clase se pone desde afuera, en la plantilla del padre -->
 ```
 
 ```resultado
@@ -752,10 +766,10 @@ Más ejemplos, de a un escalón:
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
+import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto'; // Se importa la clase con import de TypeScript…
 
 @Component({
-  imports: [],
+  imports: [], // …pero falta en imports del componente: la etiqueta no se reconoce
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -788,7 +802,7 @@ La clase vuelve a la lista. `app.html` no cambia.
 import { Component } from '@angular/core';
 import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
 
-@Component({
+@Component({ // Corregido: el componente ya está en imports y la plantilla lo reconoce
   imports: [TarjetaProducto],
   selector: 'app-root',
   styleUrl: './app.css',

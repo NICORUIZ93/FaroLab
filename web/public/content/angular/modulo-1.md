@@ -45,9 +45,9 @@ Una cantidad que empieza en 2 y sube a 3.
 `ejemplo.js`
 
 ```js
-const producto = 'Pan de bono';
-let cantidad = 2;
-cantidad = cantidad + 1;
+const producto = 'Pan de bono'; // const: el nombre del producto no va a cambiar
+let cantidad = 2; // let: la cantidad sí cambia, por eso se declara con let
+cantidad = cantidad + 1; // Reasignar está permitido porque cantidad es let
 console.log(producto, cantidad);
 ```
 
@@ -65,7 +65,7 @@ Un precio guardado con `const` al que se le intenta poner otro valor.
 `ejemplo.js`
 
 ```js
-const precio = 2500;
+const precio = 2500; // const fija el valor; la línea siguiente falla a propósito porque una constante no se puede reasignar
 precio = 2700;
 console.log(precio);
 ```
@@ -133,7 +133,7 @@ Una línea de factura que multiplica cantidad por precio.
 const producto = 'Pan de bono';
 const cantidad = 3;
 const precio = 2500;
-console.log(`${cantidad} x ${producto} = ${cantidad * precio}`);
+console.log(`${cantidad} x ${producto} = ${cantidad * precio}`); // Plantilla con comillas invertidas: ${…} inserta valores y hasta cuentas dentro del texto
 ```
 
 ```salida
@@ -171,8 +171,8 @@ Una función que le suma el IVA (19 %) a un precio.
 `ejemplo.js`
 
 ```js
-const conIva = precio => precio * 1.19;
-console.log(conIva(2500));
+const conIva = precio => precio * 1.19; // Función flecha: recibe precio y devuelve precio × 1,19 (IVA del 19 %) sin escribir return
+console.log(conIva(2500)); // La misma función sirve para cualquier precio
 console.log(conIva(3000));
 ```
 
@@ -191,7 +191,7 @@ Una función que dice si un producto es caro (más de 2800).
 `ejemplo.js`
 
 ```js
-const esCaro = precio => precio > 2800;
+const esCaro = precio => precio > 2800; // Devuelve true o false: sirve para preguntar, no solo para calcular
 console.log(esCaro(2500));
 console.log(esCaro(3000));
 ```
@@ -211,8 +211,8 @@ Un saludo que funciona aunque no le pases el nombre.
 `ejemplo.js`
 
 ```js
-const saludar = (nombre = 'invitado') => `Hola, ${nombre}`;
-console.log(saludar());
+const saludar = (nombre = 'invitado') => `Hola, ${nombre}`; // Parámetro con valor por defecto: si no llega un nombre, usa 'invitado'
+console.log(saludar()); // Sin argumento, toma el valor por defecto
 console.log(saludar('Ana'));
 ```
 
@@ -252,12 +252,12 @@ Una lista de productos de la panadería y, a partir de ella, la lista de sus nom
 `ejemplo.js`
 
 ```js
-const productos = [
+const productos = [ // Arreglo de objetos: así llegan casi siempre los datos de una API
   { nombre: 'Pan de bono', precio: 2500 },
   { nombre: 'Almojábana', precio: 2200 },
   { nombre: 'Mantecada', precio: 3000 },
 ];
-console.log(productos.map(p => p.nombre));
+console.log(productos.map(p => p.nombre)); // map transforma cada elemento: de cada producto saca solo el nombre
 ```
 
 ```salida
@@ -279,8 +279,8 @@ const productos = [
   { nombre: 'Almojábana', precio: 2200 },
   { nombre: 'Mantecada', precio: 3000 },
 ];
-console.log(productos.filter(p => p.precio < 2800));
-console.log(productos.find(p => p.precio > 2800));
+console.log(productos.filter(p => p.precio < 2800)); // filter devuelve un arreglo nuevo con todos los que cumplen la condición
+console.log(productos.find(p => p.precio > 2800)); // find devuelve solo el primero que cumple (o undefined si ninguno)
 ```
 
 ```salida
@@ -306,7 +306,7 @@ const productos = [
   { nombre: 'Almojábana', precio: 2200 },
   { nombre: 'Mantecada', precio: 3000 },
 ];
-const total = productos.reduce((suma, p) => suma + p.precio, 0);
+const total = productos.reduce((suma, p) => suma + p.precio, 0); // reduce acumula: arranca en 0 y suma el precio de cada producto
 console.log(total);
 ```
 
@@ -347,7 +347,7 @@ El nombre y el precio de un producto, cada uno en su propia variable.
 
 ```js
 const producto = { nombre: 'Pan de bono', precio: 2500 };
-const { nombre, precio } = producto;
+const { nombre, precio } = producto; // Desestructuración: saca nombre y precio del objeto en una sola línea
 console.log(nombre, precio);
 ```
 
@@ -366,7 +366,7 @@ Un producto que no trae precio.
 
 ```js
 const producto = { nombre: 'Almojábana' };
-const { nombre: titulo, precio = 0 } = producto;
+const { nombre: titulo, precio = 0 } = producto; // Renombra nombre a titulo y da precio = 0 porque el objeto no trae precio
 console.log(titulo, precio);
 ```
 
@@ -385,7 +385,7 @@ El primero y el tercero de la vitrina.
 
 ```js
 const vitrina = ['Pan de bono', 'Almojábana', 'Mantecada'];
-const [primero, , tercero] = vitrina;
+const [primero, , tercero] = vitrina; // Desestructurar un arreglo: la coma vacía salta el segundo elemento
 console.log(primero, tercero);
 ```
 
@@ -426,8 +426,8 @@ Un pedido nuevo con todo lo del anterior más una mantecada.
 
 ```js
 const pedido = ['Pan de bono', 'Almojábana'];
-const nuevo = [...pedido, 'Mantecada'];
-console.log(pedido);
+const nuevo = [...pedido, 'Mantecada']; // Spread (...) copia los elementos en un arreglo nuevo y agrega uno
+console.log(pedido); // El arreglo original no cambia: Angular detecta mejor los cambios con copias nuevas
 console.log(nuevo);
 ```
 
@@ -447,7 +447,7 @@ El mismo producto con otro precio, sin tocar el original.
 
 ```js
 const producto = { nombre: 'Pan de bono', precio: 2500 };
-const masCaro = { ...producto, precio: 2700 };
+const masCaro = { ...producto, precio: 2700 }; // Copia el objeto y reemplaza solo el precio; producto queda intacto
 console.log(producto);
 console.log(masCaro);
 ```
@@ -467,7 +467,7 @@ Sacar el primer producto y juntar los demás en otra lista.
 `ejemplo.js`
 
 ```js
-const [primero, ...resto] = ['Pan de bono', 'Almojábana', 'Mantecada'];
+const [primero, ...resto] = ['Pan de bono', 'Almojábana', 'Mantecada']; // Rest (...resto) junta en un arreglo todo lo que sobra después del primero
 console.log(primero);
 console.log(resto);
 ```
@@ -623,6 +623,7 @@ Un archivo nuevo, `saludo.js`, que exporta una sola cosa. `package.json` queda i
 `saludo.js`
 
 ```js
+// export default: este archivo comparte una función que otro archivo puede importar
 export default function saludar(nombre) {
   return `Hola, ${nombre}`;
 }
@@ -697,12 +698,16 @@ Un pedido de pan que llega un segundo después.
 `ejemplo.js`
 
 ```js
+// Promise: representa un resultado que llegará después
 const pedirPan = () => new Promise(resolver => {
+  // setTimeout simula una espera de 1 segundo, como una llamada a un servidor
   setTimeout(() => resolver('Pan de bono listo'), 1000);
 });
 
 console.log('Pidiendo…');
+// then se ejecuta cuando la promesa se cumple, no antes
 pedirPan().then(mensaje => console.log(mensaje));
+// Esta línea sale primero: JavaScript no se queda esperando el pan
 console.log('Mientras tanto, atiendo a otro cliente');
 ```
 
@@ -726,8 +731,10 @@ const pedirPan = () => new Promise(resolver => {
   setTimeout(() => resolver('Pan de bono listo'), 1000);
 });
 
+// async permite usar await dentro de la función
 const atender = async () => {
   console.log('Pidiendo…');
+  // await pausa solo esta función hasta que la promesa se cumple
   const mensaje = await pedirPan();
   console.log(mensaje);
 };
@@ -751,13 +758,16 @@ Ahora el pedido falla: la promesa se rechaza.
 
 ```js
 const pedirPan = () => new Promise((resolver, rechazar) => {
+  // rechazar simula un fallo: la promesa termina con error
   setTimeout(() => rechazar(new Error('Se acabó el pan')), 1000);
 });
 
 const atender = async () => {
+  // Con async/await los errores se atrapan con try/catch, como en código normal
   try {
     const mensaje = await pedirPan();
     console.log(mensaje);
+  // Si la promesa se rechaza, el flujo salta aquí
   } catch (error) {
     console.log('Falló:', error.message);
   }

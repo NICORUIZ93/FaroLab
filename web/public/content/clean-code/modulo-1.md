@@ -669,8 +669,8 @@ Se quiso renombrar `d` a `diasDesdeDespacho`, pero solo se cambió la línea 3. 
 public class Reparto {
     public static void main(String[] args) {
         int diasDesdeDespacho = 5; // Solo se actualizó la declaración al renombrar manualmente
-        int diasLimite = 3;
-        if (d > diasLimite) { // Falla al compilar porque "d" ya no existe en este alcance
+        int diasLimite = 3; // En la línea siguiente «d» falla al compilar: ya no existe en este alcance
+        if (d > diasLimite) {
             System.out.println("Retrasado " + (d - diasLimite) + " días");
         }
     }

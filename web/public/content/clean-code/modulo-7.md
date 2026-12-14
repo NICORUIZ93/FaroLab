@@ -375,8 +375,8 @@ public class Reparto {
 
     public static void main(String[] args) {
         long kilos = 3;
-        long valorDeclarado = 250000;
-        registrarEnvio("P-104", valorDeclarado, kilos); // Argumentos invertidos: compila y corre, pero registra 250000 kg y $3
+        long valorDeclarado = 250000; // En la llamada siguiente los argumentos van invertidos: compila y corre, pero registra 250000 kg y $3
+        registrarEnvio("P-104", valorDeclarado, kilos);
     }
 }
 ```
@@ -412,8 +412,8 @@ public class Reparto {
 
     public static void main(String[] args) {
         Kilos kilos = new Kilos(3);
-        Dinero valorDeclarado = new Dinero(250000);
-        registrarEnvio("P-104", valorDeclarado, kilos); // Mismo orden invertido que antes, pero ahora el compilador lo rechaza
+        Dinero valorDeclarado = new Dinero(250000); // La llamada siguiente invierte el orden como antes, pero ahora el compilador lo rechaza
+        registrarEnvio("P-104", valorDeclarado, kilos);
     }
 }
 ```
@@ -993,8 +993,8 @@ record Express() implements Modalidad {
     public int diasDeEntrega() { return 1; }
 }
 
-record Nocturno() implements Modalidad { // A Nocturno le falta diasDeEntrega: el compilador lo detecta antes de ejecutar
-    public long recargo() { return 2500; }
+record Nocturno() implements Modalidad {
+    public long recargo() { return 2500; } // A Nocturno le falta diasDeEntrega: el compilador lo detecta antes de ejecutar
 }
 
 public class Reparto {
