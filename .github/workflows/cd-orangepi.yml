@@ -5,13 +5,11 @@ name: CD Orange Pi
 #    así no se calienta (la placa no tiene ventilador).
 
 on:
-  push:
+  # Solo despliega lo que ya pasó el CI completo (unitarias, E2E, backend y móvil) en main.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths:
-      - "web/**"
-      - "infra/**"
-      - "!infra/**/*.md"
-      - ".github/workflows/cd-orangepi.yml"
   workflow_dispatch:
 
 env:
@@ -21,6 +19,7 @@ jobs:
   imagen:
     name: Compilar, probar y publicar la imagen
     runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     permissions:
       contents: read
       packages: write
@@ -28,13 +27,17 @@ jobs:
       imagen: ${{ steps.nombre.outputs.imagen }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Nombre de la imagen en minúsculas (GHCR lo exige)
         id: nombre
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           base=$(echo "$IMAGEN" | tr '[:upper:]' '[:lower:]')
           echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "imagen=$base:${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+          echo "imagen=$base:${SHA::12}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:
@@ -84,6 +87,8 @@ jobs:
       packages: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Archivo .env fuera del repositorio (se crea una vez con clave aleatoria)
         run: |
@@ -112,7 +117,9 @@ jobs:
         env:
           WEB_IMAGE: ${{ needs.imagen.outputs.imagen }}
         run: |
-          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.yml pull
+          # Solo se descarga la imagen nueva de la web; las demás (Caddy, Grafana...) ya están en la placa
+          # y Compose las baja únicamente si faltan. Así un corte de Docker Hub no tumba el despliegue.
+          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.yml pull web
           docker compose --env-file "$ENV_FILE" -f infra/docker-compose.yml up -d --no-build --remove-orphans
 
       - name: Aplicar la contraseña de Grafana del .env (Grafana solo la lee la primera vez)
@@ -137,6 +144,11 @@ jobs:
           docker compose --env-file "$ENV_FILE" -f infra/docker-compose.yml logs --tail=50
           exit 1
 
-      - name: Limpiar imágenes viejas
+      - name: Limpiar imágenes viejas (se guardan las 3 últimas versiones de la web para volver atrás)
         if: always()
-        run: docker image prune -f
+        env:
+          WEB_IMAGE: ${{ needs.imagen.outputs.imagen }}
+        run: |
+          base="${WEB_IMAGE%:*}"
+          docker images "$base" --format '{{.Repository}}:{{.Tag}}' | grep -v ':latest$' | tail -n +4 | xargs -r docker rmi || true
+          docker image prune -f
