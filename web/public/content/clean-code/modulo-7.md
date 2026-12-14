@@ -31,18 +31,18 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
-class GestorDeReparto {
-    void procesarPedido(String codigo, long kilos, String celular) {
+class GestorDeReparto { // Clase dios: factura, liquida nómina y exporta reportes; cualquier cambio obliga a abrirla
+    void procesarPedido(String codigo, long kilos, String celular) { // Método largo: valida, factura, avisa y asigna conductor en un solo bloque
         if (kilos <= 0) {
             throw new IllegalArgumentException("Peso inválido: " + kilos);
         }
-        long tarifa = 5000 + kilos * 1200;
+        long tarifa = 5000 + kilos * 1200; // Precio fijo escrito a mano: si cambia, hay que buscarlo dentro de este método
         System.out.println("Factura " + codigo + ": " + tarifa);
         System.out.println("SMS a " + celular + ": pedido " + codigo + " recibido");
         System.out.println("Conductor C-7 asignado a " + codigo);
     }
 
-    long liquidarNomina(String conductor) {
+    long liquidarNomina(String conductor) { // La nómina no tiene nada que ver con un pedido, pero vive en la misma clase
         return 2_800_000;
     }
 
@@ -80,14 +80,14 @@ Cada parte de `procesarPedido` pasa a un método con nombre. `procesarPedido` qu
 
 ```java
 class GestorDeReparto {
-    void procesarPedido(String codigo, long kilos, String celular) {
+    void procesarPedido(String codigo, long kilos, String celular) { // Tras «extraer método», procesarPedido se lee como un índice de cuatro pasos con nombre
         validarPeso(kilos);
         facturar(codigo, kilos);
         notificar(codigo, celular);
         asignarConductor(codigo);
     }
 
-    void validarPeso(long kilos) {
+    void validarPeso(long kilos) { // Cada paso es un método pequeño que se puede leer y probar por separado
         if (kilos <= 0) {
             throw new IllegalArgumentException("Peso inválido: " + kilos);
         }
@@ -105,7 +105,7 @@ class GestorDeReparto {
         System.out.println("Conductor C-7 asignado a " + codigo);
     }
 
-    long liquidarNomina(String conductor) {
+    long liquidarNomina(String conductor) { // Nómina y reporte siguen aquí: el siguiente paso es moverlos a su propia clase
         return 2_800_000;
     }
 
@@ -142,7 +142,7 @@ Los pedidos, la nómina y los reportes se separan en tres clases. `GestorDeRepar
 `Reparto.java`
 
 ```java
-class Pedidos {
+class Pedidos { // Pedidos solo sabe procesar pedidos; los pasos internos son private porque nadie más los usa
     void procesar(String codigo, long kilos, String celular) {
         validarPeso(kilos);
         facturar(codigo, kilos);
@@ -169,13 +169,13 @@ class Pedidos {
     }
 }
 
-class Nomina {
+class Nomina { // «Mover método»: la nómina tiene su propia clase y un cambio aquí no toca la facturación
     long liquidar(String conductor) {
         return 2_800_000;
     }
 }
 
-class Reportes {
+class Reportes { // Reportes queda aislado del resto; la salida del programa es la misma que al principio
     String exportarMensual() {
         return "reporte-diciembre.xlsx";
     }
@@ -237,12 +237,12 @@ La fórmula está copiada en los dos métodos. El precio por kilo subió a 1300,
 ```java
 public class Reparto {
     static void cotizar(String codigo, long kilos) {
-        long tarifa = 5000 + kilos * 1300;
+        long tarifa = 5000 + kilos * 1300; // Duplicación con diferencia: cotizar cobra 1300 por kilo…
         System.out.println("Cotización " + codigo + ": " + tarifa);
     }
 
     static void facturar(String codigo, long kilos) {
-        long tarifa = 5000 + kilos * 1200;
+        long tarifa = 5000 + kilos * 1200; // …y facturar 1200: el cliente ve un precio y paga otro
         System.out.println("Factura " + codigo + ": " + tarifa);
     }
 
@@ -269,12 +269,12 @@ La fórmula se extrae a `calcularTarifa`, y los dos métodos la llaman.
 
 ```java
 public class Reparto {
-    static long calcularTarifa(long kilos) {
+    static long calcularTarifa(long kilos) { // Una sola fórmula: cotizar y facturar ya no pueden dar valores distintos
         return 5000 + kilos * 1300;
     }
 
     static void cotizar(String codigo, long kilos) {
-        System.out.println("Cotización " + codigo + ": " + calcularTarifa(kilos));
+        System.out.println("Cotización " + codigo + ": " + calcularTarifa(kilos)); // Ambos métodos llaman a la misma función en vez de copiar el cálculo
     }
 
     static void facturar(String codigo, long kilos) {
@@ -304,8 +304,8 @@ El kilo sube a 1400. Solo cambia `PRECIO_POR_KILO`.
 
 ```java
 public class Reparto {
-    static final long TARIFA_BASE = 5000;
-    static final long PRECIO_POR_KILO = 1400;
+    static final long TARIFA_BASE = 5000; // Constantes con nombre: la regla de precio se lee y se cambia en un solo sitio
+    static final long PRECIO_POR_KILO = 1400; // Subir el precio a 1400 solo exige tocar esta línea; cotización y factura cambian juntas
 
     static long calcularTarifa(long kilos) {
         return TARIFA_BASE + kilos * PRECIO_POR_KILO;
@@ -369,14 +369,14 @@ Los kilos y el valor declarado son `long`. En `main` se pasan al revés.
 
 ```java
 public class Reparto {
-    static void registrarEnvio(String codigo, long kilos, long valorDeclarado) {
+    static void registrarEnvio(String codigo, long kilos, long valorDeclarado) { // Obsesión por los primitivos: kilos y valor declarado son long, el compilador no los distingue
         System.out.println(codigo + ": " + kilos + " kg, valor declarado $" + valorDeclarado);
     }
 
     public static void main(String[] args) {
         long kilos = 3;
         long valorDeclarado = 250000;
-        registrarEnvio("P-104", valorDeclarado, kilos);
+        registrarEnvio("P-104", valorDeclarado, kilos); // Argumentos invertidos: compila y corre, pero registra 250000 kg y $3
     }
 }
 ```
@@ -395,15 +395,15 @@ Java no se queja: los dos son `long`. El error llega hasta la guía del envío.
 `Reparto.java`
 
 ```java
-record Kilos(long valor) {
-    Kilos {
+record Kilos(long valor) { // Kilos es un tipo propio: un peso ya no se confunde con un valor en dinero
+    Kilos { // Constructor compacto: valida al crear, así no existe un Kilos inválido
         if (valor <= 0) {
             throw new IllegalArgumentException("El peso debe ser mayor que cero: " + valor);
         }
     }
 }
 
-record Dinero(long pesos) {}
+record Dinero(long pesos) {} // Dinero también es su propio tipo, aunque por dentro siga siendo un long
 
 public class Reparto {
     static void registrarEnvio(String codigo, Kilos kilos, Dinero valorDeclarado) {
@@ -413,7 +413,7 @@ public class Reparto {
     public static void main(String[] args) {
         Kilos kilos = new Kilos(3);
         Dinero valorDeclarado = new Dinero(250000);
-        registrarEnvio("P-104", valorDeclarado, kilos);
+        registrarEnvio("P-104", valorDeclarado, kilos); // Mismo orden invertido que antes, pero ahora el compilador lo rechaza
     }
 }
 ```
@@ -457,8 +457,8 @@ public class Reparto {
     public static void main(String[] args) {
         Kilos kilos = new Kilos(3);
         Dinero valorDeclarado = new Dinero(250000);
-        registrarEnvio("P-104", kilos, valorDeclarado);
-        Kilos vacio = new Kilos(0);
+        registrarEnvio("P-104", kilos, valorDeclarado); // Orden correcto: Kilos primero y Dinero después, como pide la firma
+        Kilos vacio = new Kilos(0); // Un peso de cero ni siquiera se puede crear: falla en el constructor de Kilos
     }
 }
 ```
@@ -509,7 +509,7 @@ Más ejemplos, de a un escalón:
 ```java
 public class Reparto {
     static long recargo(String modalidad) {
-        switch (modalidad) {
+        switch (modalidad) { // Primer switch sobre la modalidad
             case "NORMAL": return 0;
             case "EXPRESS": return 4000;
             default: throw new IllegalArgumentException("Modalidad desconocida: " + modalidad);
@@ -517,7 +517,7 @@ public class Reparto {
     }
 
     static String textoDeGuia(String modalidad) {
-        switch (modalidad) {
+        switch (modalidad) { // Segundo switch con las mismas opciones: es el olor de condicional repetido
             case "NORMAL": return "Entrega en 3 días";
             case "EXPRESS": return "Entrega mañana";
             default: throw new IllegalArgumentException("Modalidad desconocida: " + modalidad);
@@ -549,13 +549,13 @@ public class Reparto {
         switch (modalidad) {
             case "NORMAL": return 0;
             case "EXPRESS": return 4000;
-            case "NOCTURNO": return 2500;
+            case "NOCTURNO": return 2500; // Se agregó NOCTURNO aquí…
             default: throw new IllegalArgumentException("Modalidad desconocida: " + modalidad);
         }
     }
 
     static String textoDeGuia(String modalidad) {
-        switch (modalidad) {
+        switch (modalidad) { // …pero se olvidó en este segundo switch: falla solo cuando se pide la guía
             case "NORMAL": return "Entrega en 3 días";
             case "EXPRESS": return "Entrega mañana";
             default: throw new IllegalArgumentException("Modalidad desconocida: " + modalidad);
@@ -564,7 +564,7 @@ public class Reparto {
 
     public static void main(String[] args) {
         System.out.println("EXPRESS: recargo " + recargo("EXPRESS") + ", " + textoDeGuia("EXPRESS"));
-        System.out.println("NOCTURNO: recargo " + recargo("NOCTURNO") + ", " + textoDeGuia("NOCTURNO"));
+        System.out.println("NOCTURNO: recargo " + recargo("NOCTURNO") + ", " + textoDeGuia("NOCTURNO")); // Esta llamada termina en la excepción de textoDeGuia
     }
 }
 ```
@@ -614,11 +614,14 @@ Más ejemplos, de a un escalón:
 ```java
 package co.reparto;
 
+// Código heredado: nombres de una letra y reglas repetidas en cada rama
 public class Liquidador {
+    // t = modalidad, k = kilos, z = zona, f = frágil; nada en la firma lo dice
     public double calc(String t, double k, int z, boolean f) {
         double r = 0;
         if (t.equals("N")) {
             r = 5000 + k * 1200;
+            // Los recargos de zona y fragilidad se repiten en las tres ramas
             if (z == 2) r = r + 3000;
             if (f) r = r + 2500;
         } else if (t.equals("E")) {
@@ -630,6 +633,7 @@ public class Liquidador {
             if (z == 2) r = r + 3000;
             if (f) r = r + 2500;
         }
+        // Una modalidad desconocida devuelve 0 en silencio, sin avisar
         return r;
     }
 }
@@ -644,11 +648,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// Prueba de caracterización: registra lo que el código hace hoy, sin juzgarlo
 class LiquidadorTest {
     Liquidador liquidador = new Liquidador();
 
     @Test
     void normalUrbanoDe3Kilos() {
+        // 0.0 es una suposición a propósito: el fallo mostrará el valor real
         assertThat(liquidador.calc("N", 3, 1, false)).isEqualTo(0.0);
     }
 }
@@ -691,6 +697,7 @@ class LiquidadorTest {
 
     @Test
     void normalUrbanoDe3Kilos() {
+        // 8600 es lo que el código devolvió de verdad (5000 + 3 × 1200); ahora queda fijado
         assertThat(liquidador.calc("N", 3, 1, false)).isEqualTo(8600.0);
     }
 }
@@ -722,16 +729,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 class LiquidadorTest {
     Liquidador liquidador = new Liquidador();
 
+    // Prueba parametrizada: una fila por caso, el nombre muestra los datos de cada fila
     @ParameterizedTest(name = "{0}, {1} kg, zona {2}, frágil {3} -> {4}")
     @CsvSource({
+            // modalidad, kilos, zona, frágil y tarifa esperada, en ese orden
             "N, 3, 1, false, 8600",
             "E, 3, 1, false, 12600",
             "M, 3, 1, false, 17600",
             "N, 3, 2, false, 11600",
             "E, 2.5, 2, true, 17500",
             "M, 3, 2, true, 23100",
+            // Incluso el comportamiento raro (0 para una modalidad desconocida) queda protegido
             "X, 3, 1, false, 0"
     })
+    // Si una refactorización cambia una sola tarifa, esta prueba falla y dice cuál
     void caracterizaLaTarifa(String modalidad, double kilos, int zona, boolean fragil, double esperada) {
         assertThat(liquidador.calc(modalidad, kilos, zona, fragil)).isEqualTo(esperada);
     }
@@ -790,12 +801,12 @@ Se parte del primer paso de la animación (`calc`, `t`, `k`, `z`, `f`, `r`), cuy
 public class Reparto {
     static double calcularTarifa(String modalidad, double kilos, int zona, boolean esFragil) {
         double tarifa = 5000 + kilos * 1200;
-        if (modalidad.equals("E")) {
+        if (modalidad.equals("E")) { // Condicional duplicado: las dos ramas repiten los mismos recargos
             tarifa = tarifa + 4000;
             if (zona == 2) tarifa = tarifa + 3000;
             if (esFragil) tarifa = tarifa + 2500;
         } else {
-            if (zona == 2) tarifa = tarifa + 3000;
+            if (zona == 2) tarifa = tarifa + 3000; // Copia exacta de las líneas 6 y 7: cambiar un recargo exige tocar dos sitios
             if (esFragil) tarifa = tarifa + 2500;
         }
         return tarifa;
@@ -826,13 +837,13 @@ Los recargos de zona y frágil estaban repetidos en las dos ramas del `if`. Sale
 public class Reparto {
     static double calcularTarifa(String modalidad, double kilos, int zona, boolean esFragil) {
         double tarifa = 5000 + kilos * 1200;
-        if (modalidad.equals("E")) {
+        if (modalidad.equals("E")) { // La rama solo decide lo que de verdad cambia: el recargo de la modalidad express
             tarifa = tarifa + 4000;
         }
         return tarifa + recargosAdicionales(zona, esFragil);
     }
 
-    static double recargosAdicionales(int zona, boolean esFragil) {
+    static double recargosAdicionales(int zona, boolean esFragil) { // «Consolidar fragmentos duplicados»: los recargos comunes viven en un solo método
         double recargos = 0;
         if (zona == 2) recargos = recargos + 3000;
         if (esFragil) recargos = recargos + 2500;
@@ -861,10 +872,10 @@ Los cuatro datos del envío viajan siempre juntos: se agrupan en el record `Envi
 `Reparto.java`
 
 ```java
-record Envio(String modalidad, double kilos, int zona, boolean esFragil) {}
+record Envio(String modalidad, double kilos, int zona, boolean esFragil) {} // Objeto parámetro: los cuatro datos que siempre viajan juntos forman un Envio
 
 public class Reparto {
-    static double calcularTarifa(Envio envio) {
+    static double calcularTarifa(Envio envio) { // La firma pasa de cuatro parámetros a uno; agregar un dato no cambia la firma
         double tarifa = 5000 + envio.kilos() * 1200;
         if (envio.modalidad().equals("E")) {
             tarifa = tarifa + 4000;
@@ -872,7 +883,7 @@ public class Reparto {
         return tarifa + recargosAdicionales(envio);
     }
 
-    static double recargosAdicionales(Envio envio) {
+    static double recargosAdicionales(Envio envio) { // recargosAdicionales también recibe el Envio completo
         double recargos = 0;
         if (envio.zona() == 2) recargos = recargos + 3000;
         if (envio.esFragil()) recargos = recargos + 2500;
@@ -928,12 +939,12 @@ Más ejemplos, de a un escalón:
 `Reparto.java`
 
 ```java
-interface Modalidad {
+interface Modalidad { // «Reemplazar condicional con polimorfismo»: cada modalidad responde por sí misma
     long recargo();
     int diasDeEntrega();
 }
 
-record Normal() implements Modalidad {
+record Normal() implements Modalidad { // Cada record implementa los dos métodos de la interfaz; no hay switch que mantener
     public long recargo() { return 0; }
     public int diasDeEntrega() { return 3; }
 }
@@ -945,7 +956,7 @@ record Express() implements Modalidad {
 
 public class Reparto {
     public static void main(String[] args) {
-        for (Modalidad modalidad : java.util.List.of(new Normal(), new Express())) {
+        for (Modalidad modalidad : java.util.List.of(new Normal(), new Express())) { // El bucle no pregunta qué modalidad es: llama al método y cada una responde
             System.out.println(modalidad + ": recargo " + modalidad.recargo() + ", días de entrega: " + modalidad.diasDeEntrega());
         }
     }
@@ -967,7 +978,7 @@ La interfaz pasa a `sealed` con la lista completa. Se agrega `Nocturno`, pero se
 `Reparto.java`
 
 ```java
-sealed interface Modalidad permits Normal, Express, Nocturno {
+sealed interface Modalidad permits Normal, Express, Nocturno { // sealed: solo estas tres modalidades pueden implementar la interfaz
     long recargo();
     int diasDeEntrega();
 }
@@ -982,7 +993,7 @@ record Express() implements Modalidad {
     public int diasDeEntrega() { return 1; }
 }
 
-record Nocturno() implements Modalidad {
+record Nocturno() implements Modalidad { // A Nocturno le falta diasDeEntrega: el compilador lo detecta antes de ejecutar
     public long recargo() { return 2500; }
 }
 
@@ -1028,8 +1039,10 @@ record Express() implements Modalidad {
     public int diasDeEntrega() { return 1; }
 }
 
+// Nocturno completa los dos métodos; el olvido del switch ya no es posible
 record Nocturno() implements Modalidad {
     public long recargo() { return 2500; }
+    // Si falta un método en una modalidad nueva, el programa no compila
     public int diasDeEntrega() { return 1; }
 }
 
@@ -1090,6 +1103,7 @@ package co.reparto;
 import java.util.Arrays;
 import java.util.Optional;
 
+// Enum: cada modalidad guarda su código corto y su recargo en un solo lugar
 enum Modalidad {
     NORMAL("N", 0),
     EXPRESS("E", 4000),
@@ -1103,6 +1117,7 @@ enum Modalidad {
         this.recargo = recargo;
     }
 
+    // Busca por código; Optional dice en la firma que puede no encontrar nada
     static Optional<Modalidad> desdeCodigo(String codigo) {
         return Arrays.stream(values()).filter(m -> m.codigo.equals(codigo)).findFirst();
     }
@@ -1115,6 +1130,7 @@ enum Modalidad {
 package co.reparto;
 
 public class Liquidador {
+    // Los números mágicos del código heredado ahora tienen nombre
     static final double TARIFA_BASE = 5000;
     static final double PRECIO_POR_KILO = 1200;
     static final double RECARGO_RURAL = 3000;
@@ -1122,9 +1138,11 @@ public class Liquidador {
     static final int ZONA_RURAL = 2;
 
     public double calcularTarifa(String codigoModalidad, double kilos, int zona, boolean esFragil) {
+        // La modalidad aporta su recargo; ya no hay una rama por cada una
         return Modalidad.desdeCodigo(codigoModalidad)
                 .map(modalidad -> TARIFA_BASE + kilos * PRECIO_POR_KILO + modalidad.recargo
                         + recargosAdicionales(zona, esFragil))
+                // orElse(0.0) conserva el comportamiento viejo: la prueba de caracterización sigue en verde
                 .orElse(0.0);
     }
 
@@ -1165,8 +1183,10 @@ class LiquidadorTest {
         assertThat(liquidador.calcularTarifa(modalidad, kilos, zona, fragil)).isEqualTo(esperada);
     }
 
+    // Cambio de comportamiento deliberado: primero se escribe la prueba de la regla nueva
     @Test
     void modalidadDesconocidaSeRechaza() {
+        // Antes una modalidad desconocida devolvía 0; ahora debe rechazarse con un mensaje claro
         assertThatThrownBy(() -> liquidador.calcularTarifa("X", 3, 1, false))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Modalidad desconocida: X");
@@ -1220,12 +1240,14 @@ enum Modalidad {
         this.recargo = recargo;
     }
 
+    // Ya no devuelve Optional: si el código no existe, falla con un mensaje que dice cuál
     static Modalidad desdeCodigo(String codigo) {
         for (Modalidad modalidad : values()) {
             if (modalidad.codigo.equals(codigo)) {
                 return modalidad;
             }
         }
+        // Reemplaza el 0 silencioso por un error que se ve en el primer intento
         throw new IllegalArgumentException("Modalidad desconocida: " + codigo);
     }
 }
@@ -1244,7 +1266,9 @@ public class Liquidador {
     static final int ZONA_RURAL = 2;
 
     public double calcularTarifa(String codigoModalidad, double kilos, int zona, boolean esFragil) {
+        // Si la modalidad no existe, desdeCodigo lanza la excepción y aquí no se calcula nada
         Modalidad modalidad = Modalidad.desdeCodigo(codigoModalidad);
+        // El cálculo queda en una sola expresión que se lee igual que la regla de negocio
         return TARIFA_BASE + kilos * PRECIO_POR_KILO + modalidad.recargo
                 + recargosAdicionales(zona, esFragil);
     }

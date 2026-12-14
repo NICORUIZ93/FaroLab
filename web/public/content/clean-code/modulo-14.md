@@ -240,7 +240,9 @@ class PedidoJpaEntity {
 
 ```properties
 spring.application.name=reparto
+# Cierra la sesión de JPA al terminar el servicio; evita consultas ocultas desde la vista
 spring.jpa.open-in-view=false
+# Muestra el SQL en consola para ver qué hace Hibernate
 spring.jpa.show-sql=true
 ```
 
@@ -408,7 +410,9 @@ Por defecto H2 vive en la memoria. Para verlo guardar de verdad, cambia `applica
 spring.application.name=reparto
 spring.jpa.open-in-view=false
 spring.jpa.show-sql=true
+# Base H2 en archivo dentro de build/: los datos sobreviven a reinicios
 spring.datasource.url=jdbc:h2:file:./build/reparto-db
+# update crea o ajusta tablas solas; sirve para aprender, no para producción
 spring.jpa.hibernate.ddl-auto=update
 ```
 

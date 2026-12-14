@@ -129,12 +129,15 @@ public class PedidoController {
 `src/main/resources/schema.sql`
 
 ```sql
+-- Tabla única del ejemplo: todo el pedido cabe en una fila
 CREATE TABLE pedidos (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   cliente VARCHAR(100),
   ciudad VARCHAR(100),
   peso_kg INT,
+  -- La tarifa ya calculada se guarda para no recalcularla al consultar
   tarifa BIGINT,
+  -- Estado como texto libre (por ejemplo CREADO): la base no impide guardar uno mal escrito
   estado VARCHAR(20)
 );
 ```
@@ -659,6 +662,7 @@ Tres archivos en una carpeta: `Main.java`, `adentro/ServicioEntregas.java` y `af
 ```java
 import adentro.ServicioEntregas;
 
+// Punto de entrada: solo arranca el servicio con un cliente de prueba
 public class Main {
 
     public static void main(String[] args) {
@@ -672,14 +676,14 @@ public class Main {
 ```java
 package adentro;
 
-import afuera.NotificadorSms;
+import afuera.NotificadorSms; // Flecha al revés: el centro (adentro) importa un detalle técnico (afuera)
 
 public class ServicioEntregas {
 
-    private final NotificadorSms sms = new NotificadorSms("300 123 4567");
+    private final NotificadorSms sms = new NotificadorSms("300 123 4567"); // El servicio crea su propio SMS; no hay forma de cambiar el proveedor sin editarlo
 
     public void entregar(String cliente) {
-        sms.enviar("Tu pedido fue entregado, " + cliente);
+        sms.enviar("Tu pedido fue entregado, " + cliente); // Depende del nombre exacto del método del proveedor
     }
 }
 ```
@@ -689,7 +693,7 @@ public class ServicioEntregas {
 ```java
 package afuera;
 
-public class NotificadorSms {
+public class NotificadorSms { // Detalle técnico: así habla este proveedor de SMS, que el centro no controla
 
     private final String celular;
 
@@ -697,7 +701,7 @@ public class NotificadorSms {
         this.celular = celular;
     }
 
-    public void enviar(String texto) {
+    public void enviar(String texto) { // Si el proveedor renombra este método, se rompe quien lo use
         System.out.println("[SMS a " + celular + "] " + texto);
     }
 }
@@ -752,16 +756,16 @@ public interface Notificador {
 ```java
 package adentro;
 
-public class ServicioEntregas {
+public class ServicioEntregas { // Ya no importa nada de afuera: solo conoce su propio puerto Notificador
 
-    private final Notificador notificador;
+    private final Notificador notificador; // Recibe el notificador por constructor; quien arma el programa decide cuál usar
 
     public ServicioEntregas(Notificador notificador) {
         this.notificador = notificador;
     }
 
     public void entregar(String cliente) {
-        notificador.avisar(cliente, "Tu pedido fue entregado");
+        notificador.avisar(cliente, "Tu pedido fue entregado"); // Habla en el idioma del centro (avisar), no en el del proveedor (enviar)
     }
 }
 ```
@@ -799,9 +803,11 @@ public class NotificadorSms implements Notificador {
 import adentro.ServicioEntregas;
 import afuera.NotificadorSms;
 
+// Main es el único que conoce ambos lados y los conecta
 public class Main {
 
     public static void main(String[] args) {
+        // Aquí se elige el proveedor; cambiarlo no toca el centro
         ServicioEntregas servicio = new ServicioEntregas(new NotificadorSms("300 123 4567"));
         servicio.entregar("Ana Gómez");
     }

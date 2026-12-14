@@ -97,7 +97,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Qué falta exactamente y por qué |
 |---|---:|---:|---:|---:|---|
-| **`clean-code`** | 19 / 19 | 129 | 0 | 30 % (86/286) | Subir comentarios de intención al 100 % (Regla 9), añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
+| **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
 | **`angular`** | 35 / 35 | 272 | 0 | **1 %** (5/693) | Crítico en Regla 9 y Regla 10: sus 693 bloques casi no tienen comentarios de intención, le faltan capturas reales de la app corriendo y temario corporativo equivalente a Spring/Flutter (ESLint/Prettier estricto, cliente OpenAPI generado, Storybook) |
 
 ### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
