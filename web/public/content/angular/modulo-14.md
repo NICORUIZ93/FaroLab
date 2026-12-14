@@ -693,7 +693,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-`app.ts` y `app.html` quedan igual que en el ejemplo 1 del tema 4.
+`app.ts` y `app.html` no cambian: muestran el mismo `<app-encabezado />`.
 
 ```resultado
 <h1>Panadería La Espiga</h1>
