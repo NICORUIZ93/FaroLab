@@ -66,4 +66,4 @@ Cada tema tiene exactamente tres secciones `####`, en este orden: **Explicación
 - Muchos ejemplos que suben de a un escalón.
 - En cursos de programación, «Ejemplos» incluye animación de código vivo y los ejemplos muestran código completo
   con su resultado.
-- El validador (`scripts/quality-rules.mjs`, `revisarTemas`) comprueba estas tres secciones por tema.
+- El validador (`web/scripts/quality-rules.mjs`, `revisarTemas`) comprueba estas tres secciones por tema.

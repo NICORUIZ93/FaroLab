@@ -74,6 +74,7 @@ GitHub CI ejecuta además las validaciones existentes del sitio junto con las pr
 - Toda lectura o cambio de pedido se limita a su dueño o al conductor asignado. `conductor_id` es un claim firmado; no se acepta desde un parámetro de la petición.
 - Cambios y cargas requieren scope e idempotency key. El servidor valida firma de archivo, MIME y tamaño.
 - Los tokens usan el almacén seguro del sistema. La caché y metadatos offline usan almacenamiento seguro; las imágenes pendientes se cifran con AES-GCM antes de guardarse en el dispositivo.
+- Asignar un conductor exige `pedidos:write` y `pedidos:read`, porque el JWT se reenvía a `conductores-service`; esa llamada se corta a los 2 s sin conexión y a los 5 s sin respuesta.
 - La comunicación interna usa mTLS. Certificados, claves privadas y datos de prueba se mantienen locales y están excluidos de Git.
 - Floci no demuestra permisos IAM, costos, cuotas, networking ni paridad total con AWS. AWS queda como etapa opcional posterior, con permisos mínimos, revisión de costos y aprobación humana.
 

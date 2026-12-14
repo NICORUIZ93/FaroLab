@@ -20,7 +20,7 @@ La guía describe la instalación real verificada el 11 de diciembre de 2026. El
 | [infra/grafana/provisioning/](grafana/provisioning/) y [infra/grafana/dashboards/orangepi.json](grafana/dashboards/orangepi.json) | Aprovisionamiento automático de Grafana | Conecta Grafana con Prometheus y carga el tablero «Orange Pi · FaroLab» (temperatura, CPU, RAM, disco, red, contenedores y tráfico de la página). |
 | [infra/.env.example](.env.example) | Plantilla de variables (sin claves) | Muestra qué variables existen. El `.env` real está fuera del repositorio, en `~/.config/farolab/.env` de la cuenta del runner, con permisos `600`; el CD lo crea con una contraseña aleatoria si falta. |
 | [infra/scripts/bootstrap-orangepi.sh](scripts/bootstrap-orangepi.sh) | Aprovisionamiento para una placa nueva | Instala Docker, crea un usuario `deploy`, configura UFW y activa Fail2Ban. No es el procedimiento de actualización de la placa actual y no se debe volver a ejecutar allí como rutina. |
-| [.github/workflows/cd-orangepi.yml](../.github/workflows/cd-orangepi.yml) | Pipeline de despliegue continuo (CD) | En cada `push` a `main`: GitHub valida, prueba y compila la imagen (arm64 + amd64) y la publica en GHCR; después la Orange Pi solo la descarga, reinicia la pila y verifica `/healthz`. |
+| [.github/workflows/cd-orangepi.yml](../.github/workflows/cd-orangepi.yml) | Pipeline de despliegue continuo (CD) | Cuando el CI de `main` termina en verde: GitHub valida, prueba y compila la imagen (arm64 + amd64) y la publica en GHCR; después la Orange Pi solo la descarga, reinicia la pila y verifica `/healthz`. |
 | [infra/GUIA_ORANGE_PI_KALI.md](GUIA_ORANGE_PI_KALI.md) | Runbook operativo | Acceso, puertos, comandos seguros, variables, cambios, recuperación y límites de seguridad. |
 
 ---
@@ -58,7 +58,7 @@ La guía describe la instalación real verificada el 11 de diciembre de 2026. El
 ### Caso 1 · Actualizar cursos, textos, estilos o código Angular
 - **Dónde:** `web/public/content/` (cursos y SVGs) o `web/src/` (componentes Angular).
 - **Cómo:** Edita y valida localmente (`npm run validate:content && npm test -- --watch=false`); al integrar el cambio en `main`, se inicia el despliegue.
-- **Qué pasa:** El workflow `.github/workflows/cd-orangepi.yml` detecta cambios en `web/**`, actualiza `farolab-web` en la Orange Pi y valida `/healthz` automáticamente.
+- **Qué pasa:** cuando el CI de `main` termina en verde, el workflow `.github/workflows/cd-orangepi.yml` publica la imagen, actualiza `farolab-web` en la Orange Pi y valida `/healthz` automáticamente.
 
 ### Caso 2 · Dominio y HTTPS
 

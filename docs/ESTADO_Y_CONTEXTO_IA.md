@@ -75,7 +75,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | `web/scripts/` | `sync-indices.mjs` (genera índices), `validate-content.mjs` y `quality-rules.mjs` (reglas editoriales y paridad) |
 | `projects/farologistica-360/` | Proyecto real transversal (microservicios Java/Spring Boot, Keycloak OIDC/PKCE, mTLS, portal Angular, app Flutter offline, Floci cloud local) |
 | `.github/workflows/ci.yml` | 4 jobs en cada push a `main`: `web` (content + unit + portal + builds + Playwright desktop), `farologistica-backend`, `farologistica-mobile` (Flutter 3.50.1) y `farologistica-live` (Docker Compose + mTLS + Keycloak + Floci) |
-| `.github/workflows/cd-orangepi.yml` | Construye imagen multi-arch (`arm64`/`amd64`), publica en GHCR y despliega por runner `self-hosted` en Orange Pi cuando cambian `web/**` o `infra/**` |
+| `.github/workflows/cd-orangepi.yml` | Se dispara solo cuando el CI de `main` termina en verde (o a mano). Construye la imagen multi-arch (`arm64`/`amd64`), la publica en GHCR y la despliega con el runner `self-hosted` de la Orange Pi, que conserva las 3 últimas versiones para volver atrás |
 
 ---
 
@@ -128,7 +128,7 @@ Divididos en dos bloques muy claros para priorizar:
 | **P1** | **Nivelar `clean-code` (19 mód.) y `angular` (35 mód.)** a Reglas 1, 7, 9 y 10 | Ya están en v4 pero fallan en código comentado (30 % y 1 %), capturas reales (0) y tooling corporativo |
 | **P1.5** | **Agregar capturas reales (`figures/*.png`) y re-verificar M3–M18 en `java`, `spring-boot` y `spring-microservices`** | Tienen 0 imágenes reales frente a `farologistica-360` y `flutter`; el alumno necesita ver evidencia visual de Swagger, métricas y endpoints vivos |
 | **P2** | **Migrar Software/Infra (`docker`, `sql`, `kubernetes`, `linux`, `cloud`, `ciberseguridad`, `ios`) a v4 real** | Cursos técnicos centrales con promedio bajo (ej. `ciberseguridad` 623 palabras) y sin `animacion` ni laboratorio probado paso a paso |
-| **P3** | **Completar visual/práctica en Matemáticas, Circuitos, Electrónica y Control** + depurar los visuales HTML no enlazados (~34 archivos antiguos en `web/public/visuals/`) | Unificar la experiencia de talleres y cálculos verificados con Python/KaTeX sin romper las pruebas existentes de `academy.spec.ts` |
+| **P3** | **Completar visual/práctica en Matemáticas, Circuitos, Electrónica y Control** (los visuales HTML ya están depurados: quedan 15 y todos enlazados) | Unificar la experiencia de talleres y cálculos verificados con Python/KaTeX sin romper las pruebas existentes de `academy.spec.ts` |
 
 ---
 

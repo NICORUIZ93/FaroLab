@@ -18,22 +18,22 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
 - [x] **Spring Boot: decidir Maven o Gradle.** (2026-12-11: decisión fijada en Gradle con Kotlin DSL y wrapper; los módulos 0–18 usan `./gradlew`, `build.gradle.kts` y `settings.gradle.kts`.).
 - [ ] **Spring Boot M3–M18: verificar los laboratorios con Gradle, Java 25 y Docker.** Los capítulos ya fueron reescritos para Spring Boot 4.2; falta reproducir las prácticas completas y actualizar las salidas que no coincidan.
 - [x] **Spring Boot M3–M20: corregir la fecha falsa de verificación.** (2026-12-05: retiradas las referencias falsas `2026-05-22` + `JDK 27` en 13 módulos de `spring-boot`.)
-- [x] **Microservicios con Spring Boot: ampliar módulos 7–15.** (2026-12-13: Tanda 1A M7–M9, Tanda 1B M10–M11 y Tanda 1C M13–M15 migrados a metodología v4 — curso 16/16 en formato vigente; pendiente opcional Tanda 1D para enriquecer M0–M6/M12 con capturas v4.)
-- [x] **Spring Boot — ampliar integraciones web (dentro de `spring-boot`, sin crear curso aparte):** (2026-12-13: agregados M18 WebSockets/SSE y M19 gRPC/SOAP/Ollama en metodología v4 antes de M20 Proyecto final.)
-- [ ] **Microservicios con Node.js (16 módulos): ampliar.** ~1.300 palabras por módulo; M12–M15 anuncian 5 temas y desarrollan 4.
+- [x] **Microservicios con Spring Boot: ampliar módulos 7–15.** (2026-12-13: Tanda 1A M7–M9, Tanda 1B M10–M11 y Tanda 1C M13–M15 migrados a metodología v4 — hoy son 19 módulos, M0–M18, todos en v4; pendiente opcional enriquecer M0–M6/M12 con capturas reales.)
+- [x] **Spring Boot — ampliar integraciones web (dentro de `spring-boot`, sin crear curso aparte):** (2026-12-13: separados en módulos propios — M16 WebSockets, M17 SSE, M18 gRPC, M19 SOAP/WSDL y M20 IA local con Ollama —; el Proyecto final quedó en M27, después del bloque corporativo M23–M26.)
+- [ ] **Microservicios con Node.js: decidir.** El curso ya no existe en el catálogo (se retiró). Queda pendiente decidir si se crea la ruta Node dentro de Microservicios, como se acordó el 24 de noviembre, o si se descarta.
 - [ ] **Alinear lo que se anuncia con lo que se escribe en todos los cursos.** El conteo histórico halló 85 de 319 módulos; en la auditoría actual Spring Boot quedó alineado y se corrigió el único desfase detectado en Microservicios con Spring Boot M15. La validación automatizada track/Markdown ahora cubre estos dos cursos Spring; falta recalcular y revisar los demás cursos.
 - [x] **Retirar la compatibilidad del formato heredado.** Se migró el módulo 2 de Ecuaciones Diferenciales y se retiró del validador la rama de seis temas. Otros capítulos con estructuras distintas a la validada permanecen intactos y no se convierten automáticamente.
-- [ ] **Agregar pantallazos reales.** Solo Control 1 tiene imágenes; el resto usa Mermaid o visuales HTML.
+- [ ] **Agregar pantallazos reales.** Ya tienen capturas reales FaroLogística 360, Flutter, iOS y varios cursos de ingeniería; faltan Java, Spring Boot, Microservicios, Clean Code, Angular y los cursos de infraestructura (detalle en `ESTADO_Y_CONTEXTO_IA.md`).
 
 ## P2 · Índice y navegación
 
-- [x] **Sacar las secciones que no son temas del índice.** (2026-12-05: depuradas 67 entradas operacionales en `web/public/content/topic-index.json`, quedando 1.671 temas; `README.md` actualizado.)
+- [x] **Sacar las secciones que no son temas del índice.** (2026-12-05: depuradas 67 entradas operacionales en `web/public/content/topic-index.json`, quedando 1.671 temas; tras las migraciones del 13–14 dic el índice tiene 1.664 temas en 383 módulos.)
 - [x] **Recrear el chequeo de paridad de módulos.** (2026-12-05: creado `web/scripts/validate-content.mjs` con script `npm run validate:content` para paridad, enlaces, fechas y ruido en el índice.)
 
 ## P3 · Visuales
 
-- [ ] **Decidir qué hacer con los 34 visuales HTML sin usar** (de 63; ~9,5 MB, 23 de Java): enlazarlos desde su lección o moverlos a la rama `archivo`.
-- [ ] **Reducir el peso de los visuales** (~800 KB cada uno por fuentes incrustadas).
+- [x] **Visuales HTML sin usar.** (Revisado el 14 dic 2026: quedan 15 en `web/public/visuals/temas/`, 2,8 MB en total, y todos están enlazados desde alguna lección.)
+- [ ] **Reducir el peso de los visuales** que todavía incrustan fuentes.
 - [x] **Piloto de visuales animados** con Dashmotion y Animdiagram (ver [referencias](REFERENCIAS.md#repositorios-y-herramientas)).
 - [ ] **Extender las figuras animadas** a más temas de Java, Spring Boot y Microservicios.
 

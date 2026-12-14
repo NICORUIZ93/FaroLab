@@ -1,5 +1,7 @@
 # Diseño y avance: Microservicios con Java y Spring Boot
 
+> **Documento de diseño original (no describe el curso actual).** Planteaba Maven y el proyecto `tienda-aurora/` con un directorio por módulo; el curso publicado usa Gradle (Kotlin DSL) y el proyecto único `reparto-ms`, con 19 módulos (M0–M18). El estado real está en [`ESTADO_Y_CONTEXTO_IA.md`](ESTADO_Y_CONTEXTO_IA.md). Los scripts que se citan aquí (por ejemplo `scripts/load-catalog.sh`) no existen en el repositorio.
+
 **Título:** *Microservicios con Java y Spring Boot: de Desarrollador a Arquitecto*  
 **Duración:** 22 semanas (132 horas guiadas + 88 horas de laboratorio autónomo)  
 **Formato:** 2 sesiones semanales de 90 minutos + laboratorio guiado + retrospectiva.  

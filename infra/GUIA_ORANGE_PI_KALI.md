@@ -64,9 +64,9 @@ Caddy reenvía las peticiones a `web:8080` por la red Docker. Nginx entrega la S
 
 El archivo de referencia es [.github/workflows/cd-orangepi.yml](../.github/workflows/cd-orangepi.yml).
 
-1. Un `push` a `main` que cambie `web/**`, `infra/**` o el workflow inicia el despliegue. Los cambios Markdown bajo `infra/` no necesitan publicar otra imagen y se excluyen del disparador.
+1. El despliegue arranca solo cuando el workflow **CI** de `main` termina en verde (pruebas unitarias, E2E, backend y móvil). Si el CI falla, no se despliega nada.
 2. GitHub Actions instala Node.js, valida el contenido, ejecuta las pruebas y compila la imagen para `linux/arm64` y `linux/amd64`.
-3. La imagen se publica en GitHub Container Registry (GHCR) con una etiqueta ligada al commit y también con `latest`.
+3. La imagen se publica en GitHub Container Registry (GHCR) con una etiqueta ligada al commit y también con `latest`. La placa conserva las 3 últimas versiones de la web para poder volver atrás y borra las más viejas.
 4. El runner de la Orange Pi descarga la imagen, actualiza el proyecto Compose `infra`, sincroniza la contraseña configurada de Grafana y consulta `/healthz`.
 5. Si la prueba de salud falla, el workflow guarda los últimos logs y marca el despliegue como fallido.
 

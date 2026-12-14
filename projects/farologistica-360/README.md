@@ -96,6 +96,6 @@ docker compose --profile app --profile cloud stop
 
 ## Seguridad y límites
 
-La app guarda tokens en el almacén seguro del sistema y cifra imágenes pendientes con AES-GCM antes de conservarlas. El servidor valida firma y emisor del JWT, scopes, propiedad o asignación del pedido y firma/tipo del archivo.
+La app guarda tokens en el almacén seguro del sistema y cifra imágenes pendientes con AES-GCM antes de conservarlas. El servidor valida firma y emisor del JWT, scopes, propiedad o asignación del pedido y firma/tipo del archivo. Asignar un conductor exige los scopes `pedidos:write` y `pedidos:read`, porque el token se reenvía a `conductores-service`. Esa llamada interna se corta a los 2 s si no conecta y a los 5 s si no responde (`REPARTO_HTTP_CONNECT_TIMEOUT` y `REPARTO_HTTP_READ_TIMEOUT`).
 
 Floci permite probar APIs compatibles; no valida IAM, costos ni paridad completa con AWS. No ejecutes `terraform apply` ni despliegues reales como parte de este curso. AWS es una fase opcional que requiere revisión y aprobación humanas.

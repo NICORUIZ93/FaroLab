@@ -7,7 +7,7 @@ Academia en español para aprender programación de cero a experto. Es una aplic
 lecciones escritas en Markdown, guarda el progreso en el navegador y trae laboratorios que se ejecutan en
 tu computador, incluida una **nube local con Floci** (AWS, Azure y GCP sin cuenta ni costo).
 
-**Estado:** 26 cursos técnicos, 362 módulos de libro y 1.518 temas indexados, organizados en 5 rutas de aprendizaje (Ingeniería en Automatización y Control, Backend Java y Microservicios Spring, Contenedores y Cloud, Apps web y móviles, y Ciberseguridad), además del curso independiente FaroLogística 360.
+**Estado (14 dic 2026):** 26 cursos técnicos, 383 módulos de libro y 1.664 temas indexados, organizados en 5 rutas de aprendizaje (Ingeniería en Automatización y Control, Backend Java y Microservicios Spring, Contenedores y Cloud, Apps web y móviles, y Ciberseguridad), además del curso independiente FaroLogística 360.
 
 ## Empezar
 
@@ -37,10 +37,12 @@ npm run e2e
 | `web/public/content/<curso>/modulo-N.md` | lecciones en Markdown |
 | `web/src/app/tracks/*.track.ts` | definición de módulos por curso |
 | `web/public/content/topic-index.json` | índice de temas por curso y módulo |
+| `docs/ESTADO_Y_CONTEXTO_IA.md` | estado de cada curso y contexto para retomar el trabajo (lectura obligatoria para agentes) |
+| `docs/INSTRUCCIONES_AGENTE.md` | flujo obligatorio para migrar un módulo |
 | `docs/ESTANDAR.md` | estándar vigente para crear y revisar contenido |
 | `docs/PLAN.md` | plan activo y tareas pendientes del repositorio |
 | `docs/COMO_SE_HACE_CADA_CURSO.md` | flujo de trabajo y estado por curso |
-| `docs/METODO_CURSOS.md` | instrucciones específicas consolidadas por curso |
+| `docs/METODO_CURSOS.md` | instrucciones históricas por curso (contexto, no reglas vigentes) |
 | `docs/REFERENCIAS.md` | libros, recursos, repositorios y material de referencia |
 | `docs/PROJECT_FAROLOGISTICA_360.md` | arquitectura y ruta transversal del proyecto logístico en los cursos |
 
