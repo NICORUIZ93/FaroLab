@@ -33,6 +33,7 @@ import { Component } from '@angular/core';
   selector: 'app-root',
   templateUrl: './app.html',
 })
+// Componente mínimo: lo que importa en este tema es lo que produce ng build
 export class App {}
 ```
 
@@ -124,6 +125,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-inicio',
+  // Plantilla corta: Inicio va en el paquete inicial porque la ruta lo carga de inmediato
   template: `<p>Pan de bono, almojábana y mantecada.</p>`,
 })
 export class Inicio {}
@@ -138,6 +140,7 @@ import { Component } from '@angular/core';
   selector: 'app-pedido',
   template: `<p>Tu pedido está vacío.</p>`,
 })
+// Segunda página: en el ejemplo 2 pasará a su propio archivo (lazy chunk)
 export class Pedido {}
 ```
 
@@ -150,6 +153,7 @@ import { Pedido } from './pedido/pedido';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
+  // Carga inmediata: Pedido queda dentro del paquete inicial (initial chunk)
   { path: 'pedido', component: Pedido },
 ];
 ```
@@ -162,6 +166,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  // RouterLink y RouterOutlet para navegar entre las dos páginas
   imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
 })
@@ -176,6 +181,7 @@ export class App {}
   <a routerLink="/">Inicio</a> |
   <a routerLink="/pedido">Pedido</a>
 </nav>
+<!-- Aquí se dibuja Inicio o Pedido según la dirección -->
 <router-outlet />
 ```
 
@@ -204,6 +210,7 @@ import { Inicio } from './inicio/inicio';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
+  // loadComponent saca a Pedido del paquete inicial: ng build lo lista como lazy chunk
   { path: 'pedido', loadComponent: () => import('./pedido/pedido').then(m => m.Pedido) },
 ];
 ```
@@ -414,6 +421,7 @@ import { environment } from '../../environments/environment';
   `,
 })
 export class Inicio {
+  // El valor cambia según el entorno: fileReplacements cambia el archivo al compilar para producción
   api = environment.apiUrl;
 }
 ```
@@ -582,6 +590,7 @@ El workflow completo y la prueba que corre. La tienda es la del tema 4.
 ```yaml
 name: CI
 
+# Cuándo corre: en cada push y en cada pull request hacia main
 on:
   push:
     branches: [main]
@@ -590,6 +599,7 @@ on:
 
 jobs:
   construir:
+    # Máquina limpia de GitHub; no tiene nada instalado de antemano
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
@@ -601,9 +611,11 @@ jobs:
           node-version: 22
 
       - name: Instalar dependencias
+        # npm ci instala exactamente lo que dice package-lock.json
         run: npm ci
 
       - name: Probar
+        # Si una prueba falla, el pipeline se detiene y no construye
         run: npm test -- --watch=false
 
       - name: Construir
@@ -620,10 +632,12 @@ import { routes } from './app.routes';
 
 describe('App', () => {
   it('muestra el nombre de la panadería', async () => {
+    // provideRouter porque App usa routerLink y router-outlet
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const titulo = fixture.nativeElement.querySelector('h1');
+    // Esta prueba protege el título: el pipeline la corre en cada push
     expect(titulo.textContent).toContain('Panadería La Espiga');
   });
 });
@@ -677,6 +691,7 @@ Alguien cambió el título y subió el cambio. Solo cambió `app.html`.
 `src/app/app.html`
 
 ```html
+<!-- Cambio que rompe la prueba: el CI lo detecta antes de publicar -->
 <h1>Panadería</h1>
 <nav>
   <a routerLink="/">Inicio</a> |
@@ -736,6 +751,7 @@ import { Component, signal } from '@angular/core';
   selector: 'app-root',
   templateUrl: './app.html',
 })
+// Proyecto de Angular 21: sin changeDetection escrito, usaba el modo antiguo (Default)
 export class App {
   cantidad = signal(0);
 }
@@ -800,6 +816,7 @@ import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-root',
+  // ng update agregó esta línea para que el componente se siga comportando igual que en la versión anterior
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.html',
 })

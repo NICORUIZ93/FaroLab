@@ -53,7 +53,7 @@ import { ListaOfertas } from './features/ofertas/lista-ofertas/lista-ofertas';
 
 @Component({
   selector: 'app-root',
-  imports: [ListaOfertas],
+  imports: [ListaOfertas], // La ruta del import ya dice dónde vive el componente: features/ofertas
   templateUrl: './app.html',
 })
 export class App {}
@@ -112,7 +112,7 @@ import { CarritoService } from './core/carrito.service';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = inject(CarritoService);
+  carrito = inject(CarritoService); // CarritoService vive en core/: existe una sola vez para toda la app
 }
 ```
 
@@ -121,6 +121,7 @@ export class App {
 ```ts
 import { Injectable, computed, signal } from '@angular/core';
 
+// core/: servicios únicos de la aplicación, sin plantilla
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
   private readonly items = signal<string[]>([]);
@@ -136,6 +137,7 @@ export class CarritoService {
 
 ```html
 <h1>Panadería La Espiga</h1>
+<!-- La plantilla solo lee y llama al servicio de core/ -->
 <p>Productos en el carrito: {{ carrito.cantidad() }}</p>
 <button (click)="carrito.agregar('Pan de bono')">Agregar Pan de bono</button>
 ```
@@ -157,6 +159,7 @@ Una tarjeta que no sabe nada del carrito: recibe un nombre y avisa cuando la toc
 ```ts
 import { Component, input, output } from '@angular/core';
 
+// shared/: piezas visuales reutilizables que no saben nada del negocio
 @Component({
   selector: 'app-tarjeta-producto',
   template: `
@@ -166,6 +169,7 @@ import { Component, input, output } from '@angular/core';
 })
 export class TarjetaProducto {
   nombre = input.required<string>();
+  // Solo avisa qué producto se tocó; quien la usa decide qué hacer
   agregar = output<string>();
 }
 ```
@@ -179,7 +183,7 @@ import { TarjetaProducto } from './shared/tarjeta-producto';
 
 @Component({
   selector: 'app-root',
-  imports: [TarjetaProducto],
+  imports: [TarjetaProducto], // App importa la tarjeta de shared/ y le conecta el carrito de core/
   templateUrl: './app.html',
 })
 export class App {
@@ -192,6 +196,7 @@ export class App {
 ```html
 <h1>Panadería La Espiga</h1>
 <p>Productos en el carrito: {{ carrito.cantidad() }}</p>
+<!-- La misma tarjeta sirve para cualquier producto -->
 <app-tarjeta-producto nombre="Pan de bono" (agregar)="carrito.agregar($event)" />
 <app-tarjeta-producto nombre="Almojábana" (agregar)="carrito.agregar($event)" />
 ```
@@ -250,6 +255,7 @@ import { Component } from '@angular/core';
     </ul>
   `,
 })
+// Página de la feature catálogo; vive en features/catalogo/
 export class ListaProductos {}
 ```
 
@@ -259,6 +265,7 @@ export class ListaProductos {}
 import { Routes } from '@angular/router';
 import { ListaProductos } from './lista-productos';
 
+// Cada feature declara sus propias rutas en su carpeta
 export const CATALOGO_ROUTES: Routes = [
   { path: '', component: ListaProductos },
 ];
@@ -272,6 +279,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'catalogo',
+    // La app solo dice dónde empieza la feature; el resto lo decide catalogo.routes.ts
     loadChildren: () => import('./features/catalogo/catalogo.routes').then((m) => m.CATALOGO_ROUTES),
   },
 ];
@@ -285,7 +293,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet], // RouterLink y RouterOutlet para entrar a la feature
   templateUrl: './app.html',
 })
 export class App {}
@@ -296,6 +304,7 @@ export class App {}
 ```html
 <h1>Panadería La Espiga</h1>
 <a routerLink="/catalogo">Ver catálogo</a>
+<!-- Aquí se dibujan las páginas de la feature catálogo -->
 <router-outlet />
 ```
 
@@ -349,6 +358,7 @@ import { Component, input } from '@angular/core';
   template: `<h2>Producto número {{ id() }}</h2>`,
 })
 export class DetalleProducto {
+  // El parámetro :id llega como input gracias a withComponentInputBinding
   id = input.required<string>();
 }
 ```
@@ -362,6 +372,7 @@ import { ListaProductos } from './lista-productos';
 
 export const CATALOGO_ROUTES: Routes = [
   { path: '', component: ListaProductos },
+  // Ruta hija de la feature: /catalogo/2
   { path: ':id', component: DetalleProducto },
 ];
 ```
@@ -376,6 +387,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Sin withComponentInputBinding, el input id no recibiría el parámetro
     provideRouter(routes, withComponentInputBinding()),
   ],
 };
@@ -425,6 +437,7 @@ import { ListaProductos } from '../catalogo/lista-productos';
 
 @Component({
   selector: 'app-resumen-pedido',
+  // Regla rota a propósito: una feature importa un componente de otra feature
   imports: [ListaProductos],
   template: `
     <h2>Tu pedido</h2>
@@ -441,6 +454,7 @@ import { Routes } from '@angular/router';
 import { ResumenPedido } from './resumen-pedido';
 
 export const PEDIDO_ROUTES: Routes = [
+  // Rutas propias de la feature pedido
   { path: '', component: ResumenPedido },
 ];
 ```
@@ -457,6 +471,7 @@ export const routes: Routes = [
   },
   {
     path: 'pedido',
+    // Cada feature se descarga por separado
     loadChildren: () => import('./features/pedido/pedido.routes').then((m) => m.PEDIDO_ROUTES),
   },
 ];
@@ -492,6 +507,7 @@ import { Component, input } from '@angular/core';
   template: `<p>{{ nombre() }}</p>`,
 })
 export class TarjetaProducto {
+  // Corregido: lo que comparten varias features pasa a shared/
   nombre = input.required<string>();
 }
 ```
@@ -504,6 +520,7 @@ import { TarjetaProducto } from '../../shared/tarjeta-producto';
 
 @Component({
   selector: 'app-resumen-pedido',
+  // La feature pedido ya no depende de la feature catálogo
   imports: [TarjetaProducto],
   template: `
     <h2>Tu pedido</h2>
@@ -563,7 +580,7 @@ import { CarritoService } from '@core/carrito.service';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = inject(CarritoService);
+  carrito = inject(CarritoService); // El import de arriba usa @core/ sin configurar el alias en tsconfig: no compila
 }
 ```
 
@@ -676,6 +693,7 @@ import { PedidoService } from './core/pedido.service';
   templateUrl: './app.html',
 })
 export class App {
+  // La página queda en blanco: los dos servicios se piden entre sí
   pedido = inject(PedidoService);
 }
 ```
@@ -688,6 +706,7 @@ import { PedidoService } from './pedido.service';
 
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
+  // Error a propósito: el carrito pide el pedido…
   private pedido = inject(PedidoService);
   readonly items = signal<string[]>(['Pan de bono']);
 }
@@ -701,6 +720,7 @@ import { CarritoService } from './carrito.service';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
+  // …y el pedido pide el carrito: dependencia circular (NG0200)
   private carrito = inject(CarritoService);
 
   total() {
@@ -732,6 +752,7 @@ Lo que los dos necesitaban (los productos elegidos) se mueve a un servicio nuevo
 ```ts
 import { Injectable, signal } from '@angular/core';
 
+// Arreglo: el dato compartido pasa a un tercer servicio
 @Injectable({ providedIn: 'root' })
 export class SeleccionService {
   readonly items = signal<string[]>(['Pan de bono']);
@@ -746,6 +767,7 @@ import { SeleccionService } from './seleccion.service';
 
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
+  // Ahora el carrito depende de la selección…
   private seleccion = inject(SeleccionService);
   readonly cantidad = computed(() => this.seleccion.items().length);
 }
@@ -759,6 +781,7 @@ import { SeleccionService } from './seleccion.service';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
+  // …y el pedido también; ninguno depende del otro
   private seleccion = inject(SeleccionService);
 
   total() {
@@ -818,6 +841,7 @@ export class App {
     { id: 3, nombre: 'Mantecada', precio: 3000 },
   ];
 
+  // Formatear dentro del componente: no se puede reutilizar en otras plantillas
   formatear(valor: number): string {
     return '$ ' + valor.toLocaleString('es-CO');
   }
@@ -829,6 +853,7 @@ export class App {
 ```html
 <h1>Panadería La Espiga</h1>
 @for (p of productos; track p.id) {
+  <!-- Se llama a un método en la plantilla en cada revisión de la vista -->
   <p>{{ p.nombre }}: {{ formatear(p.precio) }}</p>
 }
 ```
@@ -854,6 +879,7 @@ import { PrecioPipe } from './shared/precio-pipe';
 
 @Component({
   selector: 'app-root',
+  // El formato pasa a un pipe reutilizable de shared/
   imports: [PrecioPipe],
   templateUrl: './app.html',
 })
@@ -871,8 +897,10 @@ export class App {
 ```ts
 import { Pipe, PipeTransform } from '@angular/core';
 
+// @Pipe le da el nombre que se usa en la plantilla: | precio
 @Pipe({ name: 'precio' })
 export class PrecioPipe implements PipeTransform {
+  // transform recibe el valor y devuelve el texto formateado
   transform(valor: number): string {
     return '$ ' + valor.toLocaleString('es-CO');
   }
@@ -884,6 +912,7 @@ export class PrecioPipe implements PipeTransform {
 ```html
 <h1>Panadería La Espiga</h1>
 @for (p of productos; track p.id) {
+  <!-- Un pipe puro solo se recalcula si cambia el valor -->
   <p>{{ p.nombre }}: {{ p.precio | precio }}</p>
 }
 ```
