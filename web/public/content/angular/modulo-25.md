@@ -18,6 +18,15 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 a25-ng-build
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng build` | Compila y deja la app lista en `dist/<app>/browser` | — |
+| `--configuration development` | Sin minificar, para depurar | Archivos grandes y legibles en producción |
+| `index.html` + `main-….js` | Lo que el servidor debe entregar | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Construir y mirar qué quedó**
@@ -111,6 +120,15 @@ Un **chunk** es un trozo del JavaScript de tu aplicación. `ng build` los muestr
 ```animacion
 a25-initial-lazy
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Initial chunk files | Se descargan al abrir | — |
+| Lazy chunk files | Esperan a que se visite su ruta | Todo en la descarga inicial |
+| Estimated transfer size | Lo que viaja comprimido | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -260,6 +278,15 @@ Un **budget** (presupuesto) es un límite de peso que tú pones en `angular.json
 a25-budgets
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `budgets` en `angular.json` | Límite de peso del paquete | El peso crece sin que nadie lo note |
+| `maximumWarning` | Pasa pero avisa | — |
+| `maximumError` | El build falla | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un aviso a la medida de la tienda**
@@ -378,6 +405,15 @@ Un **entorno** (environment) es un archivo con valores que cambian entre tu comp
 a25-environments
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng g environments` | Crea los archivos de entorno y los `fileReplacements` | — |
+| `environment.ts` / `.development.ts` | La URL de producción y la de desarrollo | Una sola URL para todo |
+| `fileReplacements` | El build cambia el archivo según la configuración | `ng serve` usaría la URL de producción |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La dirección del servidor con ng serve**
@@ -469,6 +505,15 @@ Producción no tiene `fileReplacements`, así que usa `environment.ts` tal cual.
 ```animacion
 a25-nginx
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `root` + `index` | Dónde están los archivos del build | — |
+| `try_files $uri $uri/ =404` | Solo entrega archivos que existen | F5 en `/pedido` da 404 |
+| `try_files … /index.html` | Lo que no existe cae a `index.html` y Angular enruta | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -578,6 +623,15 @@ Para probarlo sin subir nada usamos **act**, un programa que lee tu workflow y l
 ```animacion
 a25-github-actions
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `.github/workflows/ci.yml` | Pasos que corren en cada push | Nadie revisa lo que se sube |
+| `npm ci` | Instala exactamente lo del `package-lock.json` | Versiones distintas en cada máquina |
+| `ng test` + `ng build` en el pipeline | Nada roto llega a `main` | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -736,6 +790,14 @@ Angular saca una versión mayor cada seis meses. `ng update` cambia las versione
 a25-ng-update
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng update` | Lista qué se puede actualizar | — |
+| `ng update @angular/core @angular/cli` | Actualiza y aplica migraciones de código | Actualizar a mano, archivo por archivo |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Preguntar qué hay nuevo**
@@ -851,6 +913,15 @@ El error aparece cuando el código inicial supera el `maximumError` del budget. 
 ```animacion
 a25-budget-error
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `bundle initial exceeded maximum budget` | El paquete inicial pasó el límite | — |
+| Qué mirar | Imports pesados arriba (no perezosos) | — |
+| Qué hacer | `loadComponent`/`loadChildren` o subir el budget a conciencia | Subirlo sin mirar esconde el problema |
+
 
 Más ejemplos, de a un escalón:
 

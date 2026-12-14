@@ -22,7 +22,7 @@ while i<len(L):
     if l.startswith('### Tema'): tema=l[4:60]; ej=''
     m=re.match(r'^\*\*Ejemplo (\d+)',l)
     if m: ej=m.group(1)
-    for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component) [\w/-]+(?: --[\w-]+)*)`',l):
+    for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)`',l):
         if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
     if 'Reinicia el servidor' in l: items.append(('restart',tema,ej,'','',[],i+1))
     mb=re.match(r'^```(\w+)',l)
@@ -39,7 +39,7 @@ while i<len(L):
         elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
         elif lang=='salida':
             for b in body:
-                mc=re.match(r'^\$ (ng (?:g|generate) (?:c|component) [\w/-]+(?: --[\w-]+)*)\s*$',b)
+                mc=re.match(r'^\$ (ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)\s*$',b)
                 if mc and '--dry-run' not in mc.group(1): items.append(('cmd',tema,ej,mc.group(1),'',[],i+1))
             items.append(('sal',tema,ej,'','',body,i+1))
         i=j
@@ -73,6 +73,8 @@ def page_text():
 norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
 def form_acc(li):
     li=li.strip()
+    m=re.match(r'^Así se ve la página después de tocar «([^»]+)»[.:]$',li)
+    if m: return [['tocar',m.group(1),1]]
     m=re.match(r'^Después de cambiar el \S+ por un (\S+):$',li)
     if m: return [['rellenar',0,m.group(1)]]
     m=re.match(r'^Después de cambiar la cantidad a (\S+):$',li)
@@ -126,6 +128,8 @@ for it in items:
         txt='\n'.join(body)
         if kind=='res':
             ctx=' '.join(L[max(0,line-12):line])
+            if 'localhost:8080' in ctx or 'Nginx' in tema:
+                print(f'SKIP L{line} {tema[:28]} ej{ej} (nginx/Docker: comprobado aparte)'); continue
             mu=re.search(r'http://localhost:4200(/[\w./-]+\.txt)',ctx)
             mapi=re.search(r'[Aa]bre `(http://localhost:4416/[^`]+)`',L[line-3] if line>=3 else '')
             if mapi:
@@ -185,7 +189,7 @@ for it in items:
                     prev='__hecho__'
                 cap=L[k2].strip() if L[k2].strip().endswith(':') else ''
                 frase=('' if prev=='__hecho__' else prev) or ('' if (cap or prev=='__hecho__') else (nxt if re.match(r'^(Así se ve|Después de|Al)',nxt) else ''))
-                ma=re.match(r'^Así se ve después de tocar (.+?)[.:]',nxt0)
+                ma=re.match(r'^Así se ve (?:la página )?después de tocar (.+?)[.:]',nxt0)
                 ruta=''
                 mr0=re.match(r'^En `localhost:4200(/[^`]*)`:$',L[k2].strip())
                 if mr0 and not acc: ruta=mr0.group(1)
@@ -195,6 +199,8 @@ for it in items:
                     ruta=mr.group(1)
                     if mr.group(2): acc.append(['tocar',mr.group(2).strip(),1])
                     frase=''
+                if 'ng serve' in L[k2] or 'ng serve' in nxt0:
+                    _c=os.environ.get('CONF'); os.environ['CONF']='development'; last_build,_=build(); os.environ['CONF']=_c or 'production'; pendientes.append(0)
                 _lg=[['campo',0,'ana@espiga.co'],['campo',1,'pandebono'],['tocar','Entrar',1],['esperar',700]]
                 ml=re.search(r'En `/login`, escribe `([^`]+)` y `([^`]+)` y toca «Entrar»',L[k2]+' '+nxt0)
                 mi=re.match(r'^(?:`ng build` termina sin errores\. )?Después de ingresar(?: con `[^`]+` y `[^`]+`)?(?: y tocar «([^»]+)»)?:$',linea.strip())
