@@ -2,7 +2,7 @@
 import { chromium } from '../../web/node_modules/playwright/index.mjs';
 const [url, acc] = process.argv.slice(2);
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 900, height: 500 } }); const p = await ctx.newPage();
-const logs=[]; p.on('console', m => logs.push(m.type()+': '+m.text().split('\n')[0])); p.on('pageerror', e => logs.push('pageerror: '+e.message.split('\n')[0]));
+const logs=[]; p.on('console', m => logs.push(m.type()+': '+m.text().split('\n')[0])); p.on('dialog', d => { logs.push('dialog: '+d.message()); d.dismiss(); }); p.on('pageerror', e => logs.push('pageerror: '+e.message.split('\n')[0]));
 const pre = JSON.parse(acc || '[]').filter(a => a[0] === 'lento'); for (const [, v] of pre) await p.route('**/chunk-*.js', async r => { await new Promise(z => setTimeout(z, v)); await r.continue(); });
 await p.goto(url, { waitUntil: 'load' }); await p.waitForFunction(() => document.body.innerText.trim().length > 0).catch(()=>{}); const t0 = Date.now();
 let marca = Date.now();

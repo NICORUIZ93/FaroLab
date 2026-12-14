@@ -51,6 +51,9 @@ if 'localhost:4416' in '\n'.join(L) and not any(it[0]=='file' and it[3].startswi
     os.makedirs(os.path.join(proj,'api'),exist_ok=True); open(os.path.join(proj,'api/servidor.mjs'),'w').write(cod+'\n')
     subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
     _api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(_api.kill); time.sleep(1)
+# Temas que la lección pide hacer en un proyecto aparte: no tocan el proyecto principal
+_sec=re.split(r'\n(?=### Tema )','\n'.join(L)); _aparte={x.split('\n')[0][4:60] for x in _sec if x.startswith('### Tema') and 'proyecto aparte' in x}
+items=[it for it in items if it[1] not in _aparte]
 def build():
     global srv
     r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
@@ -137,6 +140,10 @@ for it in items:
                     acc+=[['tocarIdx',0],['tocarIdx',0]]; prev='__hecho__'
                 elif 'agregar un pan y esperar un rato' in linea:
                     acc+=[['tocarIdx',0],['esperarDesdeAbrir',4200]]; prev='__hecho__'
+                elif L[k2].startswith('Después de') and 'escribir «' in L[k2]:
+                    for mm in re.finditer(r'(tocar|escribir) «([^»]+)»',L[k2]):
+                        acc.append(['tocar',mm.group(2),1] if mm.group(1)=='tocar' else ['escribir',mm.group(2)])
+                    prev='__hecho__'
                 elif re.search(r'tocar (los dos botones|también el segundo)',L[k2]):
                     acc+= [['tocarIdx',0],['tocarIdx',1]]; prev='__hecho__'
                 elif 'mismos' in L[k2] and 'clics' in L[k2] and ultimas_acc:
@@ -154,7 +161,8 @@ for it in items:
                 ruta=''
                 mr0=re.match(r'^En `localhost:4200(/[^`]*)`:$',L[k2].strip())
                 if mr0 and not acc: ruta=mr0.group(1)
-                mr=None if ruta else re.search(r'(?:Así se ve en|Así se ve al abrir|^Abre|^En|después de entrar a) `localhost:4200(/[^`]*)`(?: y tocar «?([^»:.]+)»?)?',nxt0)
+                _rx=r'(?:Así se ve en|Así se ve al abrir|^Abre|^En|[Dd]espués de entrar a|escribe en la barra) `localhost:4200(/[^`]*)`(?: y tocar «?([^»:.,]+)»?)?'
+                mr=None if ruta else (re.search(_rx,L[k2]) or re.search(_rx,nxt0))
                 if mr and not acc:
                     ruta=mr.group(1)
                     if mr.group(2): acc.append(['tocar',mr.group(2).strip(),1])
