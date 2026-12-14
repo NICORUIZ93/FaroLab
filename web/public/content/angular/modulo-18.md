@@ -31,6 +31,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-inicio',
+  // Plantilla mínima: lo que importa en este tema es la ruta que lo muestra
   template: '<h1>Bienvenido a La Espiga</h1>',
 })
 export class Inicio {}
@@ -43,6 +44,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-productos',
+  // Segunda página para poder navegar entre dos
   template: '<h1>Productos</h1>',
 })
 export class Productos {}
@@ -56,7 +58,9 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
+  // Ruta vacía: es la página de inicio (/)
   { path: '', component: Inicio },
+  // Sin barra inicial: la dirección completa será /productos
   { path: 'productos', component: Productos },
 ];
 ```
@@ -71,6 +75,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // provideRouter activa el enrutador con la lista de rutas
     provideRouter(routes)
   ]
 };
@@ -83,6 +88,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
+  // RouterOutlet: el lugar donde se dibuja la página de la ruta activa
   imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -115,6 +121,7 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
+  // title cambia el texto de la pestaña del navegador al entrar a la ruta
   { path: '', component: Inicio, title: 'La Espiga' },
   { path: 'productos', component: Productos, title: 'Productos | La Espiga' },
 ];
@@ -185,7 +192,9 @@ Así se ve en `localhost:4200/productos`. En `localhost:4200/` el encabezado sig
 `src/app/app.html`
 
 ```html
+<!-- Lo que está fuera del outlet se queda fijo en todas las páginas -->
 <header>Panadería La Espiga</header>
+<!-- Aquí se cambia la página según la dirección -->
 <router-outlet />
 <footer>La Espiga · Bogotá</footer>
 ```
@@ -231,6 +240,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
+  // RouterLink habilita la navegación sin recargar la página
   imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -243,6 +253,7 @@ export class App {}
 
 ```html
 <nav>
+  <!-- routerLink en lugar de href: cambia de página sin descargar todo de nuevo -->
   <a routerLink="/">Inicio</a> ·
   <a routerLink="/productos">Productos</a>
 </nav>
@@ -267,6 +278,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
+  // RouterLinkActive pone una clase al enlace de la página actual
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -279,6 +291,7 @@ export class App {}
 
 ```html
 <nav>
+  <!-- Problema: «/» también coincide con /productos, así que Inicio parece activo en todas -->
   <a routerLink="/" routerLinkActive="activo">Inicio</a> ·
   <a routerLink="/productos" routerLinkActive="activo">Productos</a>
 </nav>
@@ -306,6 +319,7 @@ Sorpresa: en `localhost:4200/productos` los dos enlaces quedan en negrita. Inici
 
 ```html
 <nav>
+  <!-- exact: true marca Inicio solo cuando la dirección es exactamente «/» -->
   <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a> ·
   <a routerLink="/productos" routerLinkActive="activo">Productos</a>
 </nav>
@@ -355,6 +369,7 @@ import { Component, input } from '@angular/core';
   template: '<h1>Producto {{ id() }}</h1>',
 })
 export class Detalle {
+  // El valor llega desde la dirección (/productos/2) gracias a withComponentInputBinding
   id = input('');
 }
 ```
@@ -370,6 +385,7 @@ import { Productos } from './productos/productos';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
+  // :id es un parámetro: cualquier valor en esa posición llega como id
   { path: 'productos/:id', component: Detalle },
 ];
 ```
@@ -384,6 +400,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // withComponentInputBinding pasa los parámetros de la ruta a los inputs del componente
     provideRouter(routes, withComponentInputBinding())
   ]
 };
@@ -403,6 +420,7 @@ La lista de productos, con un enlace a cada detalle. Los datos van en su propio 
 `src/app/datos.ts`
 
 ```ts
+// Datos de ejemplo compartidos por la lista y el detalle
 export const PRODUCTOS = [
   { id: 1, nombre: 'Pan de bono', precio: 2500 },
   { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -418,6 +436,7 @@ import { RouterLink } from '@angular/router';
 import { PRODUCTOS } from '../datos';
 
 @Component({
+  // Los enlaces de la plantilla usan routerLink con parámetros
   imports: [RouterLink],
   selector: 'app-productos',
   template: `
@@ -430,6 +449,7 @@ import { PRODUCTOS } from '../datos';
   `,
 })
 export class Productos {
+  // La plantilla arma un enlace por producto: /productos/1, /productos/2…
   lista = PRODUCTOS;
 }
 ```
@@ -461,7 +481,9 @@ import { PRODUCTOS } from '../datos';
   `,
 })
 export class Detalle {
+  // Los parámetros de ruta llegan siempre como texto
   id = input('');
+  // Number convierte el texto para comparar con el id numérico
   producto = computed(() => PRODUCTOS.find(p => p.id === Number(this.id())));
 }
 ```
@@ -516,6 +538,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class Productos {
+  // Parámetro de consulta (?q=pan); llega como input igual que :id; vale undefined si no viene
   q = input<string>();
 }
 ```
@@ -555,7 +578,9 @@ import { PRODUCTOS } from '../datos';
 })
 export class Productos {
   q = input<string>();
+  // La lista se filtra según el parámetro q de la dirección
   lista = computed(() => {
+    // Sin q, el filtro vacío deja pasar todos
     const filtro = (this.q() ?? '').toLowerCase();
     return PRODUCTOS.filter(p => p.nombre.toLowerCase().includes(filtro));
   });
@@ -615,11 +640,13 @@ import { PRODUCTOS } from '../datos';
   `,
 })
 export class Detalle {
+  // Router permite navegar desde el código
   private router = inject(Router);
   id = input('');
   producto = computed(() => PRODUCTOS.find(p => p.id === Number(this.id())));
 
   siguiente() {
+    // navigate recibe la ruta en partes, igual que routerLink
     this.router.navigate(['/productos', Number(this.id()) + 1]);
   }
 }
@@ -666,6 +693,7 @@ export class Detalle {
   }
 
   verPanes() {
+    // navigateByUrl recibe la dirección completa, con parámetros de consulta incluidos
     this.router.navigateByUrl('/productos?q=pan');
   }
 }
@@ -712,6 +740,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
+  // El componente padre tiene su propio outlet para las rutas hijas
   imports: [RouterOutlet, RouterLink],
   selector: 'app-cuenta',
   template: `
@@ -721,6 +750,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     <router-outlet />
   `,
 })
+// Las rutas relativas (sin /) se suman a la del padre: /cuenta/pedidos
 export class Cuenta {}
 ```
 
@@ -731,6 +761,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-pedidos',
+  // Página hija: se dibuja dentro del outlet de Cuenta
   template: '<p>Tienes 2 pedidos</p>',
 })
 export class Pedidos {}
@@ -743,6 +774,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-datos',
+  // Otra página hija de Cuenta
   template: '<p>Ana Gómez, Bogotá</p>',
 })
 export class Datos {}
@@ -766,6 +798,7 @@ export const routes: Routes = [
   {
     path: 'cuenta',
     component: Cuenta,
+    // children: rutas que se dibujan dentro del outlet del componente padre
     children: [
       { path: 'pedidos', component: Pedidos },
       { path: 'datos', component: Datos },
@@ -806,6 +839,7 @@ export const routes: Routes = [
     path: 'cuenta',
     component: Cuenta,
     children: [
+      // Al entrar a /cuenta sin más, lleva a /cuenta/pedidos
       { path: '', redirectTo: 'pedidos', pathMatch: 'full' },
       { path: 'pedidos', component: Pedidos },
       { path: 'datos', component: Datos },
@@ -861,6 +895,7 @@ export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
   { path: 'productos/:id', component: Detalle },
+  // redirectTo: /tienda lleva a /productos; útil para direcciones viejas
   { path: 'tienda', redirectTo: 'productos' },
 ];
 ```
@@ -887,6 +922,7 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
+  // Error a propósito: una redirección desde la ruta vacía exige pathMatch: 'full'
   { path: '', redirectTo: 'inicio' },
   { path: 'inicio', component: Inicio },
   { path: 'productos', component: Productos },
@@ -910,6 +946,7 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
+  // full: solo redirige cuando la dirección completa está vacía
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
   { path: 'inicio', component: Inicio },
   { path: 'productos', component: Productos },
@@ -958,6 +995,7 @@ import { Detalle } from './detalle/detalle';
 import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
+// No hay ruta para /ofertas: el enlace de la plantilla falla
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
@@ -971,6 +1009,7 @@ export const routes: Routes = [
 <nav>
   <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a> ·
   <a routerLink="/productos" routerLinkActive="activo">Productos</a> ·
+  <!-- Enlace a una ruta que no existe: la consola muestra NG04002 -->
   <a routerLink="/ofertas" routerLinkActive="activo">Ofertas</a>
 </nav>
 <router-outlet />
@@ -994,6 +1033,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-no-encontrada',
+  // Página para cualquier dirección que no coincida con ninguna ruta
   template: '<h1>Esa página no existe</h1>',
 })
 export class NoEncontrada {}
@@ -1012,6 +1052,7 @@ export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
   { path: 'productos/:id', component: Detalle },
+  // ** atrapa cualquier dirección; siempre va al final de la lista
   { path: '**', component: NoEncontrada },
 ];
 ```
@@ -1037,6 +1078,7 @@ import { NoEncontrada } from './no-encontrada/no-encontrada';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
+  // Error a propósito: al estar primero, ** atrapa todas las direcciones, incluso las válidas
   { path: '**', component: NoEncontrada },
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },

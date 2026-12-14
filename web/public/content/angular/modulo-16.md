@@ -37,6 +37,7 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './app.html',
 })
 export class App {
+  // En Angular 22, HttpClient ya está registrado: se puede inyectar sin configurar nada
   private http = inject(HttpClient);
   mensaje = 'HttpClient está listo';
 }
@@ -56,6 +57,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
+  // No hace falta provideHttpClient(): Angular 22 lo incluye por defecto
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes)
@@ -85,6 +87,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Proyecto anterior a Angular 22: había que registrar HttpClient a mano; withFetch usa la API fetch del navegador
     provideHttpClient(withFetch()),
   ]
 };
@@ -112,6 +115,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // withXhr conserva el comportamiento antiguo (XMLHttpRequest) al actualizar un proyecto viejo
     provideHttpClient(withXhr()),
   ]
 };
@@ -255,6 +259,7 @@ export class App {
 
 ```html
 <ul>
+  <!-- track p.id: cada producto del servidor trae su id único -->
   @for (p of productos(); track p.id) {
     <li>{{ p.nombre }}: {{ p.precio }}</li>
   }
@@ -299,6 +304,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Lectura del signal con la respuesta; se actualiza cuando llegan los datos -->
 <p>{{ productos().length }} productos</p>
 <ul>
   @for (p of productos(); track p.id) {
@@ -472,6 +478,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Cada botón dispara una petición distinta: POST, PUT y DELETE -->
 <button (click)="crear()">Crear</button>
 <button (click)="actualizar()">Actualizar</button>
 <button (click)="borrar()">Borrar</button>
@@ -549,6 +556,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- httpResource devuelve un resource: hasValue() evita leer antes de tiempo -->
 @if (productos.hasValue()) {
   <p>{{ productos.value().length }} productos</p>
 }
@@ -590,6 +598,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Orden recomendado: primero cargando, luego error y por último los datos -->
 @if (productos.isLoading()) {
   <p>Cargando…</p>
 } @else if (productos.error()) {
@@ -616,6 +625,7 @@ Dentro del bloque del error va un botón que llama `reload()`. `app.ts` queda ig
   <p>Cargando…</p>
 } @else if (productos.error()) {
   <p>No se pudieron cargar los productos</p>
+  <!-- reload() vuelve a pedir los mismos datos sin recargar la página -->
   <button (click)="productos.reload()">Reintentar</button>
 } @else if (productos.hasValue()) {
   <p>{{ productos.value().length }} productos</p>
@@ -683,6 +693,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Cambiar el id hace que httpResource pida el producto nuevo -->
 <button (click)="id.set(id() + 1)">Siguiente</button>
 @if (producto.hasValue()) {
   <h1>{{ producto.value().nombre }}: {{ producto.value().precio }}</h1>
@@ -707,6 +718,7 @@ Con tres productos, el cuarto Siguiente pide `/api/productos/4`, que no existe. 
 @if (producto.hasValue()) {
   <h1>{{ producto.value().nombre }}: {{ producto.value().precio }}</h1>
 }
+<!-- Sin este bloque, un id que no existe deja la pantalla vacía sin explicación -->
 @if (producto.error()) {
   <p>Ese producto no existe</p>
 }
@@ -802,11 +814,15 @@ export class App {
   mensaje = signal('');
 
   pedir(direccion: string) {
+    // subscribe con un objeto: next para el éxito y error para los fallos
     this.http.get(direccion).subscribe({
       next: () => this.mensaje.set('Llegó la respuesta'),
+      // HttpErrorResponse trae el código HTTP en status
       error: (e: HttpErrorResponse) => {
+        // 404: el recurso no existe
         if (e.status === 404) {
           this.mensaje.set('Ese producto no existe');
+        // 5xx: falló el servidor; el mensaje no culpa al usuario
         } else if (e.status >= 500) {
           this.mensaje.set('La panadería tiene un problema, intenta más tarde');
         }
@@ -819,7 +835,9 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Dirección que responde 404 a propósito -->
 <button (click)="pedir('http://localhost:4416/api/productos/99')">Producto 99</button>
+<!-- Dirección que responde con un error del servidor -->
 <button (click)="pedir('http://localhost:4416/api/falla')">Falla</button>
 <p>{{ mensaje() }}</p>
 ```
@@ -859,6 +877,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- «as e» guarda el error para mostrar su mensaje dentro del bloque -->
 @if (producto.error(); as e) {
   <p>{{ e.message }}</p>
 }
@@ -923,6 +942,7 @@ export class App {
 ```html
 @if (productos.isLoading()) {
   <p>Cargando…</p>
+<!-- Revisar el error antes que el valor: leer value() con error lanza una excepción -->
 } @else if (productos.error()) {
   <p>No se pudieron cargar los productos</p>
 } @else if (productos.hasValue()) {

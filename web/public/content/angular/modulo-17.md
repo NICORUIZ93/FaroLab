@@ -112,8 +112,8 @@ Así queda el interceptor:
 ```ts
 import { HttpInterceptorFn } from '@angular/common/http';
 
-export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  return next(req);
+export const authInterceptor: HttpInterceptorFn = (req, next) => { // Un interceptor es una función por la que pasa cada petición HTTP antes de salir
+  return next(req); // next(req) deja seguir la petición sin cambios
 };
 ```
 
@@ -145,6 +145,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { authInterceptor } from './auth-interceptor';
 
 describe('authInterceptor', () => {
+  // La prueba ejecuta el interceptor dentro de un contexto de inyección, como lo hace Angular
   const interceptor: HttpInterceptorFn = (req, next) =>
     TestBed.runInInjectionContext(() => authInterceptor(req, next));
 
@@ -152,6 +153,7 @@ describe('authInterceptor', () => {
     TestBed.configureTestingModule({});
   });
 
+  // Prueba mínima generada: solo comprueba que existe
   it('should be created', () => {
     expect(interceptor).toBeTruthy();
   });
@@ -200,7 +202,7 @@ El interceptor que creó `ng g interceptor auth` (tema 2), registrado en `app.co
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  return next(req);
+  return next(req); // Todavía no hace nada; primero hay que registrarlo
 };
 ```
 
@@ -217,6 +219,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // withInterceptors registra los interceptores, en el orden de la lista
     provideHttpClient(withInterceptors([authInterceptor])),
   ]
 };
@@ -239,7 +242,7 @@ Una línea antes del `return` escribe en la consola. `app.config.ts` queda igual
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  console.log('Sale', req.method, req.url);
+  console.log('Sale', req.method, req.url); // Se ejecuta antes de que la petición salga: método y dirección
   return next(req);
 };
 ```
@@ -284,10 +287,10 @@ Más ejemplos, de a un escalón:
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const conToken = req.clone({
-    setHeaders: { Authorization: 'Bearer espiga-123' },
+  const conToken = req.clone({ // Las peticiones son inmutables: se crea una copia con clone
+    setHeaders: { Authorization: 'Bearer espiga-123' }, // setHeaders agrega la cabecera Authorization a la copia
   });
-  return next(conToken);
+  return next(conToken); // Sigue la copia, no la original
 };
 ```
 
@@ -315,6 +318,7 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class Sesion {
+  // El token de la sesión; vacío hasta que el usuario entra
   token = signal('');
 }
 ```
@@ -327,11 +331,11 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { Sesion } from './sesion';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = inject(Sesion).token();
-  if (!token) {
+  const token = inject(Sesion).token(); // Los interceptores pueden usar inject: corren en un contexto de inyección
+  if (!token) { // Sin token, la petición sale tal cual
     return next(req);
   }
-  return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
+  return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })); // Con token, sale una copia con la cabecera
 };
 ```
 
@@ -368,6 +372,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Guarda el token en la sesión; las peticiones siguientes ya lo llevan -->
 <button (click)="sesion.token.set('espiga-123')">Entrar</button>
 <button (click)="verPedidos()">Ver pedidos</button>
 <p>{{ mensaje() }}</p>
@@ -413,8 +418,10 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
+  // Marca el momento en que sale la petición
   const inicio = Date.now();
   return next(req).pipe(
+    // finalize corre al terminar la respuesta, haya éxito o error
     finalize(() => console.log(`${req.method} ${req.url} tardó ${Date.now() - inicio} ms`)),
   );
 };
@@ -434,6 +441,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // El registro va primero: mide el tiempo total, incluido lo que hagan los demás
     provideHttpClient(withInterceptors([registroInterceptor, authInterceptor])),
   ]
 };
@@ -461,7 +469,9 @@ export const registroInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     finalize(() => {
       const ms = Date.now() - inicio;
+      // Solo avisa cuando una petición tarda más de 1 segundo
       if (ms > 1000) {
+        // console.warn: aparece resaltado en la consola
         console.warn(`Lenta: ${req.url} tardó ${ms} ms`);
       }
     }),
@@ -506,6 +516,7 @@ export class App {
 
 ```html
 <button (click)="verPedidos()">Ver pedidos</button>
+<!-- Esta petición tarda a propósito para disparar el aviso -->
 <button (click)="verProductosLento()">Productos (lento)</button>
 <p>{{ mensaje() }}</p>
 ```
@@ -553,10 +564,13 @@ import { catchError, throwError } from 'rxjs';
 
 export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
+    // catchError atrapa la respuesta de error antes de que llegue al componente
     catchError((error: HttpErrorResponse) => {
+      // 401: el servidor no acepta la sesión
       if (error.status === 401) {
         console.log('Tu sesión venció: vuelve a entrar');
       }
+      // Se vuelve a lanzar el error para que el componente también se entere
       return throwError(() => error);
     }),
   );
@@ -576,6 +590,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Interceptor de errores para todas las peticiones de la app
     provideHttpClient(withInterceptors([erroresInterceptor])),
   ]
 };
@@ -599,6 +614,7 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class Sesion {
+  // Mensaje para el usuario que el interceptor puede escribir
   aviso = signal('');
 }
 ```
@@ -612,10 +628,12 @@ import { catchError, throwError } from 'rxjs';
 import { Sesion } from './sesion';
 
 export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
+  // inject al inicio de la función, no dentro del catchError
   const sesion = inject(Sesion);
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
+        // El aviso llega a la plantilla a través del servicio
         sesion.aviso.set('Tu sesión venció: vuelve a entrar');
       }
       return throwError(() => error);
@@ -659,6 +677,7 @@ export class App {
 ```html
 <button (click)="verPedidos()">Ver pedidos</button>
 <p>{{ mensaje() }}</p>
+<!-- Muestra el aviso que dejó el interceptor de errores -->
 <p>{{ sesion.aviso() }}</p>
 ```
 
@@ -702,8 +721,10 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
+  // La ida va en el orden de la lista…
   console.log('1 registro: ida');
   return next(req).pipe(
+    // …y la vuelta en orden inverso
     finalize(() => console.log('1 registro: vuelta')),
   );
 };
@@ -716,7 +737,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  console.log('2 auth: ida');
+  console.log('2 auth: ida'); // Segundo en la lista: sale después del registro
   const conToken = req.clone({
     setHeaders: { Authorization: 'Bearer espiga-123' },
   });
@@ -733,6 +754,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
+  // Último en la lista: el más cercano al servidor
   console.log('3 errores: ida');
   return next(req).pipe(
     finalize(() => console.log('3 errores: vuelta')),
@@ -755,6 +777,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // Este orden decide la secuencia de ida y vuelta en la consola
     provideHttpClient(withInterceptors([registroInterceptor, authInterceptor, erroresInterceptor])),
   ]
 };
@@ -798,7 +821,7 @@ Más ejemplos, de a un escalón:
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  req.headers.set('Authorization', 'Bearer espiga-123');
+  req.headers.set('Authorization', 'Bearer espiga-123'); // Error a propósito: headers es inmutable; set devuelve una copia que aquí se pierde y la cabecera no sale
   return next(req);
 };
 ```
@@ -849,6 +872,7 @@ Application bundle generation failed. [13.393 seconds]
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  // Corregido: clone con setHeaders y enviar la copia
   const conToken = req.clone({
     setHeaders: { Authorization: 'Bearer espiga-123' },
   });
