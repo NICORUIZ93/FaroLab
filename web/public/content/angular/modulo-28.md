@@ -18,6 +18,16 @@ Cada fila de una lista es un elemento que el navegador guarda en memoria y dibuj
 a28-virtual-scroll
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `cdk-virtual-scroll-viewport` | Dibuja solo las filas visibles | 10.000 `<li>` en el DOM |
+| `*cdkVirtualFor` | El `@for` de la lista virtual | — |
+| `itemSize="40"` | El alto de cada fila, para calcular cuáles se ven | — |
+| `ScrollingModule` | Trae las tres piezas de una vez | El error del tema 7 |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · 10 000 filas con @for**
@@ -157,6 +167,15 @@ Se ve igual, con 15 filas en vez de 10 000. Al bajar 50 000 píxeles hay 18, aho
 a28-ng-optimized-image
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ngSrc` | Activa la imagen optimizada (carga perezosa, prioridad) | `<img src>` normal, sin avisos |
+| `width` y `height` | Reservan el espacio antes de que cargue | `NG02954` y saltos de página (layout shift) |
+| `priority` | Para la imagen más importante de la pantalla | Aviso de LCP en la consola |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error de no dar el tamaño**
@@ -253,6 +272,15 @@ Repaso del capítulo de `@defer`: lo que está dentro del bloque se descarga des
 ```animacion
 a28-defer
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@defer (on viewport)` | El bloque se carga al verse en pantalla | Todo se carga al abrir |
+| `@placeholder` | Lo que se ve mientras tanto | `NG8019`: @defer sin placeholder no compila con prefetch |
+| Chunk aparte en `ng build` | El código del bloque no viaja en el inicial | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -408,6 +436,14 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 a28-track
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `track p.id` | Angular reusa la fila si el id no cambió | — |
+| `track p` (identidad) | Objetos nuevos = filas nuevas | `NG0956` y redibujo completo |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · track p: todas las filas se rehacen**
@@ -526,6 +562,14 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 a28-medir-navegador
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Playwright + `performance` | Mide tiempos reales en el navegador | Se optimiza a ciegas |
+| Comparar antes y después | El número decide, no la intuición | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Medir la lista con @for**
@@ -595,6 +639,14 @@ Cada mejora tiene un precio, y `ng build` lo muestra en kilobytes. Mide antes y 
 ```animacion
 a28-medir
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Tabla de `ng build` | Peso inicial y de cada chunk | — |
+| `Estimated transfer size` | Lo que de verdad viaja por la red | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -684,11 +736,42 @@ Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs`
 a28-error-virtual
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `CdkFixedSizeVirtualScroll` | La directiva que lee `itemSize` | `requires the "itemSize" property` aunque esté escrito |
+| La regla `.lista` con alto | El viewport necesita saber cuánto mide | Lista vacía sin error |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
-La lista virtual del tema 1 importando solo dos piezas. `app.html` y `app.css` quedan igual que en el tema 1, ejemplo 2.
+La lista virtual del tema 1 importando solo dos piezas. `app.html` y `app.css` vuelven a los del tema 1, ejemplo 2 (los temas 4 a 6 los cambiaron):
+
+`src/app/app.html`
+
+```html
+<h1>Catálogo completo</h1>
+<cdk-virtual-scroll-viewport itemSize="40" class="lista"> <!-- itemSize: alto fijo de cada fila en píxeles; con él calcula cuáles se ven -->
+  <div *cdkVirtualFor="let p of productos" class="fila">{{ p.nombre }}: {{ p.precio }}</div> <!-- Solo existen en la página las filas visibles más un pequeño margen -->
+</cdk-virtual-scroll-viewport>
+```
+
+`src/app/app.css`
+
+```css
+.lista {
+  /* El viewport necesita un alto propio para saber cuántas filas caben */
+  height: 400px;
+}
+
+.fila {
+  /* Debe coincidir con itemSize */
+  height: 40px;
+}
+```
 
 `src/app/app.ts`
 

@@ -5,5 +5,6 @@ const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 http.createServer((req, res) => {
   let f = path.join(dir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!f.startsWith(path.resolve(dir)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(dir, 'index.html');
+  if (!fs.existsSync(f)) { res.writeHead(404); return res.end('sin build'); }
   res.writeHead(200, { 'Content-Type': tipos[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 }).listen(Number(puerto));

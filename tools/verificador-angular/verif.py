@@ -280,6 +280,15 @@ for it in items:
             ok+=good; fail+=not good
         else:
             codes=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',txt))
+            if codes and 'ng serve' in txt:
+                _c=os.environ.get('CONF'); os.environ['CONF']='development'; build(); os.environ['CONF']=_c or 'production'
+                _acc=[['tocar',m_.group(1),1] for m_ in re.finditer(r'\(se toca «([^»]+)»\)',txt)]
+                r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url,json.dumps(_acc)],capture_output=True,text=True)
+                raw=r.stdout+r.stderr; got=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',raw))
+                good=codes<=got
+                print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} salida-dev {sorted(codes)}', '' if good else f'obtenido {sorted(got)} | {raw[:200]}')
+                ok+=good; fail+=not good
+                build(); continue
             if codes:
                 clean=re.sub(r'\x1b\[[0-9;]*m','',last_build)
                 got=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',clean))
