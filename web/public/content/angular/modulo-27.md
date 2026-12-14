@@ -18,6 +18,15 @@ Con cinco componentes, una carpeta `src/app` basta. Con cincuenta, encontrar alg
 a27-carpetas
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `core/` | Servicios únicos de la app, sin plantilla | Servicios regados por todas partes |
+| `shared/` | Piezas reutilizables sin estado propio | Cada feature copiaría la tarjeta |
+| `features/` | Una carpeta por área de negocio | Un solo paquete gigante |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear una feature con la CLI**
@@ -94,6 +103,14 @@ En **core** va lo que se crea una sola vez y usa toda la aplicación: servicios 
 ```animacion
 a27-que-va
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Servicio en `core/` | Un solo carrito para todas las features | — |
+| Tarjeta en `shared/` | Recibe `input` y emite `output`, sin importar features | No serviría en otra pantalla |
+
 
 Más ejemplos, de a un escalón:
 
@@ -236,6 +253,15 @@ Cada feature tiene su archivo de rutas, por ejemplo `catalogo.routes.ts`, que ex
 ```animacion
 a27-load-children
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `catalogo.routes.ts` dentro de la feature | La feature es dueña de sus rutas | `app.routes.ts` conocería cada página |
+| `path: ''` | «La dirección donde me montaron» (`/catalogo`) | — |
+| `loadChildren` hacia la feature | La feature se descarga cuando se visita | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -431,6 +457,15 @@ Tres reglas mantienen las carpetas independientes. Una feature puede importar de
 a27-reglas
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Feature → `core`/`shared` | Permitido | — |
+| Feature → otra feature | Prohibido: quedan amarradas | Cambiar una rompe la otra |
+| Pieza usada por dos features | Se mueve a `shared` | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La regla rota: una feature importa otra**
@@ -585,6 +620,15 @@ Un **alias** es un nombre corto para una carpeta. Desde `features/catalogo/` hab
 a27-paths
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `paths` en `tsconfig.json` | `@core/...` en vez de `../../core/...` | `TS2307` si el alias no existe |
+| `./src/app/core/*` | El camino desde la raíz, con `/*` | — |
+| Sin `baseUrl` | TypeScript 6 (Angular 22) ya no lo pide | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Usar un alias que no existe**
@@ -708,6 +752,14 @@ Hay una **dependencia circular** cuando A necesita a B y B necesita a A. Puede p
 ```animacion
 a27-circular
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Carrito pide Pedido y Pedido pide Carrito | Ninguno se puede crear primero | `NG0200: Circular dependency detected` |
+| Tercer servicio con el dato común | Los dos dependen de él y de nadie más | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -851,6 +903,14 @@ La regla dice: cada componente hace un solo trabajo. Si para describirlo usas «
 ```animacion
 a27-responsabilidad
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| «Tiene los productos y formatea el precio» | La «y» delata dos trabajos | — |
+| `@Pipe({ name: 'precio' })` en `shared/` | El formato se reutiliza con `| precio` | Cada pantalla copiaría `formatear` |
+
 
 Más ejemplos, de a un escalón:
 
