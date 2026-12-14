@@ -784,81 +784,59 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
+     "title": "Builder fluido con validación de invariantes en build()",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+      "fragment": "tema-1-builder-fluido-con-validacion-de-invariantes-en-build"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Strategy y Factory idiomáticos con lambdas y Map",
+     "title": "Strategy y Factory idiomáticos con interfaces funcionales y Map inmutable",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+      "fragment": "tema-2-strategy-y-factory-idiomaticos-con-interfaces-funcionales-y-map-inmutable"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Decorator componible para auditoría, reintentos y métricas",
+     "title": "Decorator componible para auditoría, reintentos y métricas sin herencia rígida",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+      "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas-sin-herencia-rigida"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Minimizar la superficie pública y encapsular paquetes internos",
+     "title": "Minimizar la superficie pública: encapsulación package-private y contratos estables",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 4,
-      "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+      "fragment": "tema-4-minimizar-la-superficie-publica-encapsulacion-package-private-y-contratos-estables"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
+     "title": "Evolucionar APIs sin romper clientes: default methods y @Deprecated(since, forRemoval)",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 5,
-      "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Encapsulación fuerte: module-info.java, exports y requires",
-     "status": "actual",
-     "current": {
-      "module": "12",
-      "order": 6,
-      "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Desacoplamiento con ServiceLoader (provides / uses)",
-     "status": "actual",
-     "current": {
-      "module": "12",
-      "order": 7,
-      "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+      "fragment": "tema-5-evolucionar-apis-sin-romper-clientes-default-methods-y-deprecated-since-forremoval"
      },
      "sources": [],
      "courseSources": []
@@ -869,81 +847,48 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
+     "title": "Anatomía de module-info.java: requires, exports y encapsulación fuerte",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+      "fragment": "tema-1-anatomia-de-module-info-java-requires-exports-y-encapsulacion-fuerte"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
+     "title": "Compilar y ejecutar módulos reales con --module-path frente al classpath",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+      "fragment": "tema-2-compilar-y-ejecutar-modulos-reales-con-module-path-frente-al-classpath"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
+     "title": "Desacoplamiento total con ServiceLoader (uses y provides ... with ...)",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
-      "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+      "fragment": "tema-3-desacoplamiento-total-con-serviceloader-uses-y-provides-with"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
+     "title": "Prueba en caliente: añadir un plugin JAR de reglas de precio sin recompilar el núcleo",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 4,
-      "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
-     "status": "actual",
-     "current": {
-      "module": "13",
-      "order": 5,
-      "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
-     "status": "actual",
-     "current": {
-      "module": "13",
-      "order": 6,
-      "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
-     "status": "actual",
-     "current": {
-      "module": "13",
-      "order": 7,
-      "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+      "fragment": "tema-4-prueba-en-caliente-anadir-un-plugin-jar-de-reglas-de-precio-sin-recompilar-el-nucleo"
      },
      "sources": [],
      "courseSources": []
@@ -954,37 +899,133 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Arquitectura del núcleo de dominio inmutable y sellado",
+     "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump)",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 1,
-      "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"
+      "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace-xmx-y-heapdump"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría de calidad: pruebas, cobertura y cierre sin fugas",
+     "title": "Garbage Collectors modernos (G1 vs ZGC) y compilación JIT",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 2,
-      "fragment": "tema-2-auditoria-de-calidad-pruebas-cobertura-y-cierre-sin-fugas"
+      "fragment": "tema-2-garbage-collectors-modernos-g1-vs-zgc-y-compilacion-jit"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Empaquetado final y puente directo hacia Spring Boot",
+     "title": "Diagnóstico clínico en vivo sin reiniciar: jcmd, thread dumps y apagado limpio SIGTERM",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 3,
-      "fragment": "tema-3-empaquetado-final-y-puente-directo-hacia-spring-boot"
+      "fragment": "tema-3-diagnostico-clinico-en-vivo-sin-reiniciar-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Profiling de bajo impacto en producción con Java Flight Recorder (jfr)",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Medición honesta de rendimiento: por qué System.nanoTime() engaña y el rol de JMH",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-medicion-honesta-de-rendimiento-por-que-system-nanotime-engana-y-el-rol-de-jmh"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 6,
+      "fragment": "tema-6-empaquetado-ligero-para-contenedores-jdeps-runtime-minimo-con-jlink-y-appcds"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-arquitectura-limpia-de-tienda-aurora-dominio-inmutable-puertos-e-infraestructura"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Persistencia transaccional H2 y control concurrente de inventario sin sobreventa",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-persistencia-transaccional-h2-y-control-concurrente-de-inventario-sin-sobreventa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "API HTTP nativa (HttpServer) y prueba en caliente con curl y HttpClient",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-api-http-nativa-httpserver-y-prueba-en-caliente-con-curl-y-httpclient"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Calidad verificable: batería JUnit 5 + Mockito, JAR ejecutable (jar --main-class) y jlink",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-calidad-verificable-bateria-junit-5-mockito-jar-ejecutable-jar-main-class-y-jlink"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnóstico en producción con jcmd y puente directo hacia Spring Boot",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 5,
+      "fragment": "tema-5-diagnostico-en-produccion-con-jcmd-y-puente-directo-hacia-spring-boot"
      },
      "sources": [],
      "courseSources": []

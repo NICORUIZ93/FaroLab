@@ -1,534 +1,374 @@
-# Módulo 14: Proyecto final integrador: motor aurora-java de cero a producción
+# Módulo 14: La JVM en producción: memoria, GC, diagnóstico y empaquetado
 
-Unes todo el curso en un solo proyecto: dominio inmutable y sellado, pruebas, persistencia y empaquetado, listo para pasar a Spring Boot.
+**Objetivo:** operar aplicaciones **Java 25** con criterio clínico en producción: controlar memoria (`Stack`, `Heap`, `Metaspace`, `-Xmx`, `-XX:+HeapDumpOnOutOfMemoryError`), distinguir recolectores (`G1GC` vs `ZGC`), diagnosticar procesos vivos con **`jcmd`** y **`jfr`**, manejar apagado limpio **`SIGTERM`**, entender por qué medir con **JMH** y empaquetar runtimes mínimos de **42 MB** con **`jdeps` y `jlink`**.
 
 ## Aprende construyendo
 
-### Tema 1: Arquitectura del núcleo de dominio inmutable y sellado · Avanzado · 50 min
+### Tema 1: Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump) · Experto · 65 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- integrar `record`, `sealed interface`, `enum`, `BigDecimal`/`long` y reglas encapsuladas en un núcleo sin dependencias externas
-- separar claramente dominio puro de infraestructura (puertos e interfaces)
-- validar todas las invariantes de un pedido desde el constructor
+La JVM divide la memoria en tres regiones principales que conviene distinguir ante cualquier incidente:
+1. **Stack (por hilo):** guarda variables locales primitivas, parámetros y marcos de llamadas. Un ciclo recursivo infinito desborda esta zona con `StackOverflowError`.
+2. **Heap generacional (compartido):** aquí viven todos los objetos y `record` creados con `new`. El techo máximo se fija con **`-Xmx`**, y el inicial con **`-Xms`**.
+3. **Metaspace (nativo):** almacena metadatos de clases compiladas, lambdas e información de módulos cargados.
 
-**Problema real:** Muchos cursos terminan con fragmentos sueltos sin mostrar cómo encajan realmente `record`, `sealed`, `ConcurrentHashMap`, `ExecutorService` y `Optional` en una sola aplicación limpia.
+En producción nunca arranques una JVM a ciegas: fija siempre `-Xms`/`-Xmx` explícitos según tu contenedor y añade **`-XX:+HeapDumpOnOutOfMemoryError`** para conservar la foto exacta `.hprof` del Heap si algún día se agota la memoria.
 
-**Modelo mental:** El núcleo de dominio es el motor del automóvil: funciona y se prueba en el banco de pruebas sin necesidad de conectar el chasis ni la base de datos.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Dom["Núcleo puro (record Pedido + sealed ResultadoPedido)"] --> Port["Puerto InventarioPort"]
-  Port -.-> Mem["Adaptador ConcurrentHashMap"]
-  Port -.-> Sql["Adaptador JDBC/H2"]
+```animacion
+j14-jvm-memoria
 ```
 
-1. **Definir tipos de dominio sellados:** `sealed interface ResultadoReserva permits Aprobada, Rechazada` elimina estados ambiguos.
-2. **Declarar el puerto de inventario:** Una interfaz pequeña desacopla el motor de si los datos viven en memoria o en PostgreSQL.
-3. **Mantener cero librerías en el dominio:** Solo Java estándar (`java.util`, `java.time`, `java.math`).
+[Laboratorio visual interactivo: Stack, Heap generacional, GC y Metaspace](/visuals/temas/java/modulo-11-jvm.html)
 
-#### Conceptos clave
-- **Arquitectura por puertos y adaptadores:** Separación donde el dominio define interfaces (puertos) y la infraestructura las implementa (adaptadores).
-- **Capstone:** Proyecto integrador final que sintetiza y verifica todas las competencias de la ruta.
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart LR
+  JVM["JVM 25 (-Xms64m -Xmx128m)"] --> Stack["Stack por hilo (marcos y locales)"]
+  JVM --> Heap["Heap (-Xmx128m: objetos y arrays)"]
+  JVM --> Meta["Metaspace (clases cargadas y JIT)"]
+```
 
-</details>
+**Entiende cada pieza antes de programar:**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `-Xms64m -Xmx128m` | Preasigna mínimo y fija el límite estricto de Heap en RAM | En contenedores ajustados el proceso puede crecer hasta recibir `OOMKill` del kernel |
+| `-XX:+HeapDumpOnOutOfMemoryError` | Escribe un archivo `.hprof` al ocurrir `OutOfMemoryError` | Pierdes la evidencia para descubrir qué colección retuvo memoria |
+| `Runtime.getRuntime().maxMemory()` | Permite observar el presupuesto efectivo configurado por la JVM | No verificas si el contenedor respetó tus límites |
 
-#### Implementación paso a paso
+**Arranque con límites reales de `ServidorDiagnostico.java`:**
 
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `MotorAuroraFinal.java` en `~/labs/java/tienda-aurora` combinando dominio sellado, concurrencia con Virtual Threads y verificación en vivo:
+```bash
+javac ServidorDiagnostico.java
+java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError ServidorDiagnostico
+```
+
+```salida
+ServidorDiagnostico activo PID=81807, maxHeapMB=128
+Apagado limpio SIGTERM ejecutado (recursos liberados)
+```
+
+#### Comprueba que funciona
+
+1. Compila y ejecuta `ServidorDiagnostico` pasando `-Xms64m -Xmx128m` y verifica `maxHeapMB=128`.
+2. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
+3. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
+
+---
+
+### Tema 2: Garbage Collectors modernos (G1 vs ZGC) y compilación JIT · Experto · 65 min
+
+#### Explicación
+
+En **Java 25**, el código recién cargado arranca siendo interpretado mientras el compilador **JIT (Just-In-Time)** perfila qué métodos son *calientes* (*hot spots*) para compilarlos a instrucciones nativas optimizadas del procesador. Al mismo tiempo, un **Garbage Collector (GC)** libera los objetos inalcanzables del Heap.
+
+Java 25 trae por defecto **G1GC**, que divide el Heap en regiones (en nuestro caso de `1024K`) equilibrando rendimiento total y pausas cortas. Para servicios sensibles a latencia o Heaps muy grandes donde hasta 10 ms de pausa importan, **ZGC generacional (`-XX:+UseZGC`)** ejecuta casi toda la recolección concurrentemente logrando pausas por debajo de 1 milisegundo.
+
+#### Ejemplos
+
+```animacion
+j14-gc-jit
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `-XX:+UseG1GC` (defecto en JDK 25) | Recolector balanceado basado en regiones generacionales | Banderas viejas como `-XX:+UseConcMarkSweepGC` fallan al arrancar Java 25 |
+| `-XX:+UseZGC` (ZGC generacional) | Minimiza pausas *Stop-The-World* a sub-milisegundo | Servicios críticos con Heaps grandes sufrirían picos de latencia GC |
+| JIT *HotSpot* | Optimiza bucles ejecutados miles de veces tras el calentamiento | Las primeras mil iteraciones siempre son más lentas que el estado estacionario |
+
+```bash
+# Inspección de regiones G1 en el servidor activo:
+jcmd $PID GC.heap_info
+```
+
+```salida
+81840:
+garbage-first heap   total reserved 131072K, committed 67584K, used 7806K [0x0000000120000000, 0x0000000128000000)
+ region size 1024K, 7 young (7168K), 0 survivors (0K)
+```
+
+#### Comprueba que funciona
+
+1. Observa en la salida de `GC.heap_info` el colector `garbage-first heap`, el límite reservado (`131072K = 128 MB`) y las regiones de `1024K`.
+2. Arranca un momento con `-XX:+UseZGC` y ejecuta `jcmd $PID GC.heap_info` para comparar cómo reporta `ZHeap` en lugar de G1.
+3. **Rompe y comprueba · 2 min:** intenta arrancar Java 25 con `-XX:+UseConcMarkSweepGC` y confirma el rechazo inmediato `Unrecognized VM option 'UseConcMarkSweepGC'`.
+
+---
+
+### Tema 3: Diagnóstico clínico en vivo sin reiniciar: jcmd, thread dumps y apagado limpio SIGTERM · Experto · 70 min
+
+#### Explicación
+
+Cuando una aplicación Java en producción se congela o consume demasiada memoria, **no la reinicies a ciegas**: reiniciar destruye las pruebas del problema. Sin instalar nada extra, el JDK incluye **`jcmd`**, la navaja suiza oficial que se conecta al PID en vivo para consultar memoria (`GC.heap_info`) y obtener una fotografía exacta de todos los hilos y locks (`Thread.print`).
+
+Igualmente crítico al desplegar actualizaciones es cerrar ordenadamente: al enviar **`kill -TERM $PID`** (la señal estándar que envían Docker y Kubernetes al parar un contenedor), la JVM dispara los ganchos registrados en **`Runtime.getRuntime().addShutdownHook(...)`** antes de morir. En cambio, `kill -9` (`SIGKILL`) mata al instante sin ejecutar ningún hook.
+
+#### Ejemplos
+
+```animacion
+j14-jcmd-sigterm
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `jcmd <pid> GC.heap_info` | Muestra ocupación real del Heap y regiones sin parar el proceso | Operas a ciegas ante fugas lentas de memoria |
+| `jcmd <pid> Thread.print` | Imprime la pila exacta de cada hilo (`WAITING`, `BLOCKED`, `RUNNABLE`) | Imposible detectar *deadlocks* o hilos atascados en espera |
+| `addShutdownHook(...)` + `SIGTERM` | Libera sockets, pools y bases al apagar ordenadamente | Peticiones en vuelo se cortan a la mitad con `kill -9` |
+
+**Archivo completo — `ServidorDiagnostico.java`:**
 
 ```java
-import java.time.Instant;
-import java.util.*;
-import java.util.concurrent.*;
-
-sealed interface ResultadoReserva permits Aprobada, Rechazada {}
-record Aprobada(String pedidoId, String sku, long totalCentavos, Instant en) implements ResultadoReserva {}
-record Rechazada(String pedidoId, String motivo) implements ResultadoReserva {}
-
-interface InventarioPort {
-    boolean reservar(String sku, int cantidad);
-    int stockActual(String sku);
-}
-
-final class InventarioEnMemoria implements InventarioPort {
-    private final ConcurrentHashMap<String, Integer> stock = new ConcurrentHashMap<>();
-    InventarioEnMemoria(Map<String, Integer> inicial) { stock.putAll(inicial); }
-
-    @Override
-    public boolean reservar(String sku, int cantidad) {
-        boolean[] ok = {false};
-        stock.compute(sku, (k, disp) -> {
-            if (disp != null && disp >= cantidad) { ok[0] = true; return disp - cantidad; }
-            return disp;
-        });
-        return ok[0];
-    }
-
-    @Override
-    public int stockActual(String sku) { return stock.getOrDefault(sku, 0); }
-}
-
-public class MotorAuroraFinal {
-    private final InventarioPort inventario;
-    private final Map<String, Long> precios;
-
-    MotorAuroraFinal(InventarioPort inventario, Map<String, Long> precios) {
-        this.inventario = inventario;
-        this.precios = Map.copyOf(precios);
-    }
-
-    ResultadoReserva procesar(String pedidoId, String sku, int cantidad) {
-        if (cantidad <= 0) return new Rechazada(pedidoId, "Cantidad inválida");
-        Long precio = precios.get(sku);
-        if (precio == null) return new Rechazada(pedidoId, "SKU inexistente");
-        if (!inventario.reservar(sku, cantidad)) return new Rechazada(pedidoId, "Sin stock");
-        return new Aprobada(pedidoId, sku, precio * cantidad, Instant.now());
-    }
-
-    public static void main(String[] args) throws Exception {
-        InventarioPort inv = new InventarioEnMemoria(Map.of("CAF-001", 3));
-        MotorAuroraFinal motor = new MotorAuroraFinal(inv, Map.of("CAF-001", 1490L));
-
-        List<Future<ResultadoReserva>> futuros = new ArrayList<>();
-        try (ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 1; i <= 5; i++) {
-                String id = "PED-" + i;
-                futuros.add(exec.submit(() -> motor.procesar(id, "CAF-001", 1)));
-            }
-        }
-        long aprobados = 0, rechazados = 0;
-        for (Future<ResultadoReserva> f : futuros) {
-            switch (f.get()) {
-                case Aprobada a -> aprobados++;
-                case Rechazada r -> rechazados++;
-            }
-        }
-        System.out.println("Aprobados=" + aprobados + " | Rechazados=" + rechazados + " | Stock restante=" + inv.stockActual("CAF-001"));
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac MotorAuroraFinal.java && java MotorAuroraFinal
-```
-
-Cinco pedidos llegan en paralelo por Virtual Threads por solo 3 unidades de `CAF-001`: exactamente 3 resultan `Aprobada`, 2 `Rechazada("Sin stock")` y el stock termina en `0` sin ninguna condición de carrera.
-
-**Salida esperada:**
-```text
-Aprobados=3 | Rechazados=2 | Stock restante=0
-```
-
-> **Trampa común:** Mezclar `System.out.println` o SQL directo dentro de `procesar(...)`: mantener el método retornando `ResultadoReserva` lo vuelve 100 % testeable.
-
-**Si algo falla:**
-- **Error en `switch (f.get())`:** Asegúrate de compilar con JDK 21+ que soporta *pattern matching for switch*.
-
-#### Ejercicio verificable 1
-En `MotorAuroraFinal`, si llegan 5 solicitudes simultáneas de 1 unidad para un stock inicial de 3, ¿cuántas se aprueban y cuánto stock queda?
-
-**Respuesta esperada:** 3 aprobadas, 2 rechazadas y 0 de stock restante
-
-</details>
-
-### Tema 2: Auditoría de calidad: pruebas, cobertura y cierre sin fugas · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- verificar la suite completa del proyecto con un solo comando reproducible (`./gradlew clean check`)
-- comprobar invariantes de concurrencia, validación de bordes y cierre limpio de recursos
-- generar un informe de auditoría listo para portafolio o revisión técnica
-
-**Problema real:** Entregas un repositorio donde el `README` no dice qué JDK usar, faltan pruebas de concurrencia y nadie logra reproducir la ejecución en otra máquina.
-
-**Modelo mental:** La verificación automatizada es la firma de calidad del ingeniero: convierte «creo que funciona» en «estas pruebas reproducibles demuestran que funciona».
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Code["aurora-java"] --> Check["./gradlew clean check"]
-  Check --> Unit["Pruebas unitarias + concurrencia"]
-  Check --> Jfr["Perfil JFR sin fugas"]
-```
-
-1. **Probar casos límite y concurrencia:** Verifica cantidad `0`, SKU inexistente y 100 hilos compitiendo por stock limitado.
-2. **Documentar en `README.md`:** Incluye versión exacta del JDK (21+), comando de compilación/pruebas y salida esperada.
-3. **Revisar salud con `jfr`:** Graba una corrida rápida confirmando memoria acotada y cero hilos colgados al salir.
-
-#### Conceptos clave
-- **Build reproducible:** Compilación y verificación que produce resultados consistentes en cualquier equipo siguiendo un único comando documentado.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Crea `VerificarMotor.java` en `~/labs/java/tienda-aurora` como verificación ejecutable rápida de los 3 casos clave de `MotorAuroraFinal`:
-
-```java
-import java.util.Map;
-
-public class VerificarMotor {
-    static void check(boolean condicion, String nombre) {
-        if (!condicion) throw new AssertionError("Falló verificación: " + nombre);
-        System.out.println("[OK] " + nombre);
-    }
-
-    public static void main(String[] args) {
-        MotorAuroraFinal motor = new MotorAuroraFinal(
-            new InventarioEnMemoria(Map.of("CAF-001", 2)),
-            Map.of("CAF-001", 1490L)
-        );
-        check(motor.procesar("P1", "CAF-001", 0) instanceof Rechazada, "Rechaza cantidad cero");
-        check(motor.procesar("P2", "NO-EXISTE", 1) instanceof Rechazada, "Rechaza SKU inexistente");
-        check(motor.procesar("P3", "CAF-001", 2) instanceof Aprobada a && a.totalCentavos() == 2980L, "Aprueba compra válida con total exacto");
-        check(motor.procesar("P4", "CAF-001", 1) instanceof Rechazada, "Rechaza cuando se agota el stock");
-    }
-}
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac MotorAuroraFinal.java VerificarMotor.java && java VerificarMotor
-```
-
-Cuatro aserciones cubren bordes (`0`), SKU inexistente, cálculo exacto (`2980` centavos) y agotamiento de stock.
-
-**Salida esperada:**
-```text
-[OK] Rechaza cantidad cero
-[OK] Rechaza SKU inexistente
-[OK] Aprueba compra válida con total exacto
-[OK] Rechaza cuando se agota el stock
-```
-
-> **Trampa común:** Probar solo el camino feliz: la mayoría de bugs reales viven en entradas inválidas y condiciones límite.
-
-**Si algo falla:**
-- **`cannot find symbol: class MotorAuroraFinal`:** Compila ambos archivos juntos (`javac MotorAuroraFinal.java VerificarMotor.java`) dentro de `~/labs/java/tienda-aurora`.
-
-#### Ejercicio verificable 2
-¿Qué cuatro escenarios mínimos valida `VerificarMotor` sobre `MotorAuroraFinal`?
-
-**Respuesta esperada:** Cantidad cero, SKU inexistente, compra válida con total exacto y rechazo por stock agotado
-
-</details>
-
-### Tema 3: Empaquetado final y puente directo hacia Spring Boot · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- empaquetar tu aplicación `aurora-java` en un JAR ejecutable reproducible
-- identificar qué piezas del núcleo Java se reutilizan tal cual en Spring Boot (`record`, interfaces, `Optional`, `BigDecimal`, JUnit)
-- dar el salto natural al curso de Spring Boot sin lagunas de fundamentos
-
-**Problema real:** Muchos desarrolladores saltan a Spring Boot sin dominar Java y ven `@Service`, `@Transactional` o `CompletableFuture` como magia negra incomprensible.
-
-**Modelo mental:** Ahora que construiste tu propio motor con inyección por constructor, decoradores, transacciones JDBC y Virtual Threads, Spring Boot simplemente automatiza el cableado repetitivo alrededor de tu dominio Java limpio.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  J["Dominio puro aurora-java (M00–M22)"] --> SB["Spring Boot: expone REST, inyecta beans y gestiona @Transactional"]
-  SB --> MS["Microservicios Spring: escala por límites de dominio"]
-```
-
-1. **Generar el JAR ejecutable:** `jar cfe aurora-java.jar MotorAuroraFinal *.class` empaqueta todas las clases compiladas con punto de entrada `Main-Class`.
-2. **Probar el JAR aislado:** `java -jar aurora-java.jar` verifica que arranca limpio con un único comando.
-3. **Continuar hacia Spring Boot:** Tu siguiente paso natural es el curso de [Spring Boot](/curso/spring-boot/0), donde expondrás Tienda Aurora como API REST de producción.
-
-#### Conceptos clave
-- **JAR ejecutable:** Archivo comprimido `.jar` cuyo manifiesto (`META-INF/MANIFEST.MF`) declara `Main-Class` para arrancar con `java -jar`.
-- **Núcleo agnóstico a frameworks:** Lógica de negocio escrita en Java puro que puede exponerse por consola, REST o eventos sin reescribirse.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/java/tienda-aurora` y Empaqueta y ejecuta `MotorAuroraFinal` como JAR autónomo dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac MotorAuroraFinal.java
-jar cfe aurora-java.jar MotorAuroraFinal *.class
-java -jar aurora-java.jar
-```
-
-Ejecuta en tu terminal dentro de `~/labs/java/tienda-aurora`:
-
-```bash
-javac MotorAuroraFinal.java && jar cfe aurora-java.jar MotorAuroraFinal *.class && java -jar aurora-java.jar
-```
-
-`jar cfe` crea el archivo (`c`), fija el nombre (`f`) y escribe automáticamente `Main-Class: MotorAuroraFinal` en el manifiesto (`e`).
-
-**Salida esperada:**
-```text
-Aprobados=3 | Rechazados=2 | Stock restante=0
-```
-
-**Trampa común:** Intentar correr un JAR que depende de librerías externas sin incluir el classpath o usar el plugin `shadow`/`bootJar`: lanza `NoClassDefFoundError` al arrancar.
-
-**Si algo falla:**
-- **`no main manifest attribute`:** Falta la bandera `e` y el nombre de la clase con `main` al invocar `jar cfe`.
-
-#### Ejercicio verificable 3
-¿Qué bandera de la herramienta `jar` establece automáticamente la clase principal (`Main-Class`) en el manifiesto?
-
-**Respuesta esperada:** -e (en jar cfe nombre.jar ClasePrincipal ...)
-
-</details>
-
-#### Detecta el error
-Un método llama `optionalUsuario.get().getEmail()` sin verificar `isPresent()` ni usar `orElseThrow()`. ¿Qué excepción rompe la petición cuando no existe el registro?
-
-## Taller 10: Entrega final de aurora-java
-
-> **Qué vas a construir:** la versión entregable del proyecto. Unes el dominio y las pruebas del Taller 5, el DAO del Taller 6 y la validación de archivos del Taller 4 en una aplicación que importa el inventario desde un CSV a la base de datos. Cierras con la lista de verificación que un equipo real exige antes de aceptar código.
-> **Tiempo:** 90 min · **Probado con:** JDK 21 y 25, Gradle 9.2.1 y H2 2.3.232. Las salidas de este taller son reales.
-> **Requisito:** el proyecto `aurora-java` tal como quedó al final del Taller 6.
-
-```mermaid
-flowchart LR
-  CSV["inventario.csv"] --> IMP["ImportadorInventario<br/>(regex, Taller 4)"]
-  IMP --> DAO["ProductoDao<br/>(JDBC, Taller 6)"] --> H2[("H2")]
-  APP["AuroraApp (main)"] --> IMP
-  T["11 pruebas JUnit"] -.verifican.-> IMP & DAO
-```
-
-### Paso 0. El archivo de entrada
-
-En la raíz de `aurora-java`, crea `inventario.csv`. Dos líneas son inválidas a propósito: un SKU en minúscula y un stock negativo.
-
-```text
-sku,nombre,stock
-TEC-1042,Teclado mecánico,15
-MOU-0007,Mouse inalámbrico,40
-monitor,Monitor 24,5
-AUD-0420,Audífonos,-1
-MON-3001,Monitor 27,3
-```
-
-```bash
-mkdir -p src/main/java/com/aurora/app src/test/java/com/aurora/app
-```
-
-### Paso 1. El importador
-
-**Archivo:** `src/main/java/com/aurora/app/ImportadorInventario.java`
-
-```java
-package com.aurora.app;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Pattern;
+import java.util.concurrent.CountDownLatch;
 
-import com.aurora.datos.ProductoDao;
-import com.aurora.datos.ProductoDao.Producto;
+public class ServidorDiagnostico {
+    public static void main(String[] args) throws InterruptedException {
+        boolean modoEspera = args.length > 0 && "--esperar".equals(args[0]);
+        CountDownLatch apagado = new CountDownLatch(1);
 
-public class ImportadorInventario {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("Apagado limpio SIGTERM ejecutado (recursos liberados)");
+            apagado.countDown();
+        }, "aurora-shutdown-hook"));
 
-    public record Resultado(int importados, List<String> rechazados) {}
-
-    private static final Pattern SKU = Pattern.compile("[A-Z]{3}-\\d{4}");
-
-    private final ProductoDao dao;
-
-    public ImportadorInventario(ProductoDao dao) {
-        this.dao = dao;
-    }
-
-    public Resultado importar(Path csv) throws IOException, SQLException {
-        int importados = 0;
-        List<String> rechazados = new ArrayList<>();
-        List<String> lineas = Files.readAllLines(csv, StandardCharsets.UTF_8);
-        for (String linea : lineas.subList(1, lineas.size())) {
-            String[] c = linea.split(",");
-            if (c.length != 3 || !SKU.matcher(c[0]).matches() || !c[2].matches("\\d+")) {
-                rechazados.add(linea);
-                continue;
+        List<byte[]> bloques = new ArrayList<>();
+        for (int i = 0; i < 64; i++) {
+            bloques.add(new byte[64 * 1024]);
+            if (bloques.size() > 8) {
+                bloques.removeFirst();
             }
-            dao.insertar(new Producto(c[0], c[1], Integer.parseInt(c[2])));
-            importados++;
         }
-        return new Resultado(importados, rechazados);
-    }
-}
-```
+        System.out.println("ServidorDiagnostico activo PID=" + ProcessHandle.current().pid()
+                + ", maxHeapMB=" + (Runtime.getRuntime().maxMemory() / (1024 * 1024)));
 
-El importador **no** sabe de bases de datos: solo conoce `ProductoDao`. Valida cada línea antes de tocar la base y devuelve un `Resultado` con lo que importó y lo que rechazó, para que quien lo use decida qué hacer con los rechazados.
-
-### Paso 2. La prueba antes que el main
-
-`@TempDir` le pide a JUnit una carpeta temporal que se borra al terminar: la prueba crea su propio CSV y no depende de archivos sueltos en tu disco.
-
-**Archivo:** `src/test/java/com/aurora/app/ImportadorInventarioTest.java`
-
-```java
-package com.aurora.app;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.util.List;
-
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
-import com.aurora.datos.ProductoDao;
-
-class ImportadorInventarioTest {
-
-    @Test
-    void importaLasValidasYReportaLasMalas(@TempDir Path carpeta) throws Exception {
-        Path csv = carpeta.resolve("inv.csv");
-        Files.write(csv, List.of(
-                "sku,nombre,stock",
-                "TEC-1042,Teclado,15",
-                "mouse,Mouse,40",
-                "MON-3001,Monitor,-2",
-                "MON-3002,Monitor 27,3"));
-
-        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:imp;DB_CLOSE_DELAY=0", "sa", "")) {
-            ProductoDao dao = new ProductoDao(c);
-            dao.crearTabla();
-
-            ImportadorInventario.Resultado r = new ImportadorInventario(dao).importar(csv);
-
-            assertEquals(2, r.importados());
-            assertEquals(List.of("mouse,Mouse,40", "MON-3001,Monitor,-2"), r.rechazados());
-            assertEquals(15, dao.buscar("TEC-1042").orElseThrow().stock());
+        if (modoEspera) {
+            apagado.await();
+        } else {
+            Thread.sleep(2200);
         }
     }
 }
 ```
-
-### Paso 3. El punto de entrada
-
-**Archivo:** `src/main/java/com/aurora/app/AuroraApp.java`
-
-```java
-package com.aurora.app;
-
-import java.nio.file.Path;
-import java.sql.Connection;
-import java.sql.DriverManager;
-
-import com.aurora.datos.ProductoDao;
-
-public class AuroraApp {
-    public static void main(String[] args) throws Exception {
-        Path csv = Path.of(args.length > 0 ? args[0] : "inventario.csv");
-        try (Connection c = DriverManager.getConnection("jdbc:h2:mem:aurora", "sa", "")) {
-            ProductoDao dao = new ProductoDao(c);
-            dao.crearTabla();
-            ImportadorInventario.Resultado r = new ImportadorInventario(dao).importar(csv);
-            System.out.println("Importados: " + r.importados());
-            System.out.println("Rechazados: " + r.rechazados());
-            System.out.println("TEC-1042 -> " + dao.buscar("TEC-1042").orElseThrow());
-        }
-    }
-}
-```
-
-Y en `build.gradle.kts`, apunta la aplicación a la nueva clase:
-
-```kotlin
-application {
-    mainClass = "com.aurora.app.AuroraApp"
-}
-```
-
-### Paso 4. Construye desde cero y ejecuta
 
 ```bash
-./gradlew clean build --console=plain
-./gradlew run --args="inventario.csv" -q
+java -Xms64m -Xmx128m -XX:+UseG1GC ServidorDiagnostico --esperar > /tmp/srv_diag.log 2>&1 &
+PID=$!
+jcmd $PID GC.heap_info
+jcmd $PID Thread.print | head -n 20
+kill -TERM $PID
 ```
 
-`clean` borra todo lo compilado antes: así compruebas que el proyecto se construye desde cero, como lo haría un servidor de integración continua.
+```salida
+81840:
+garbage-first heap   total reserved 131072K, committed 67584K, used 7806K [0x0000000120000000, 0x0000000128000000)
+ region size 1024K, 7 young (7168K), 0 survivors (0K)
 
-**Salida real (resumida):**
-```text
-ImportadorInventarioTest > importaLasValidasYReportaLasMalas(Path) PASSED
-ProductoDaoTest > laInyeccionSqlNoDevuelveNada() PASSED
-ProductoDaoTest > trasladoInvalidoNoDejaNadaAMedias() PASSED
-ProductoDaoTest > trasladoValidoMueveLasUnidades() PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 98900 centavos descuenta 14835 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > PLATA sobre 98900 centavos descuenta 7912 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > BASE sobre 98900 centavos descuenta 0 PASSED
-NivelClienteTest > calculaElDescuento(NivelCliente, long, long) > ORO sobre 1 centavos descuenta 0 PASSED
-ServicioPedidosTest > rechazaCantidadCero() PASSED
-ServicioPedidosTest > confirmaYRetiraDelInventario() PASSED
-ServicioPedidosTest > sinStockNoRetiraNada() PASSED
-BUILD SUCCESSFUL in 8s
+"main" #3 [4611] prio=5 os_prio=31 cpu=19.82ms elapsed=0.81s tid=0x000000010158adc0 nid=4611 waiting on condition
+   java.lang.Thread.State: WAITING (parking)
+	- parking to wait for  <0x0000000123f181f8> (a java.util.concurrent.CountDownLatch$Sync)
 
-Importados: 3
-Rechazados: [monitor,Monitor 24,5, AUD-0420,Audífonos,-1]
-TEC-1042 -> Producto[sku=TEC-1042, nombre=Teclado mecánico, stock=15]
+Apagado limpio SIGTERM ejecutado (recursos liberados)
 ```
 
-### Paso 5. Lista de verificación de entrega
+#### Comprueba que funciona
 
-Antes de dar el proyecto por terminado, comprueba cada punto. Todos se verifican con un comando o mirando un archivo:
+1. Arranca `ServidorDiagnostico --esperar` en segundo plano y captura su `$PID`.
+2. Ejecuta `jcmd $PID GC.heap_info` y `jcmd $PID Thread.print`, comprobando el estado `WAITING (parking)` en `CountDownLatch.await`.
+3. Envía `kill -TERM $PID` y verifica en `/tmp/srv_diag.log` la impresión `Apagado limpio SIGTERM ejecutado (recursos liberados)`. **Rompe y comprueba · 2 min:** repite lanzando y usando `kill -9 $PID` y confirma que el `ShutdownHook` nunca alcanza a imprimirse.
 
-| # | Criterio | Cómo lo compruebas |
+---
+
+### Tema 4: Profiling de bajo impacto en producción con Java Flight Recorder (jfr) · Experto · 65 min
+
+#### Explicación
+
+Cuando necesitas saber qué métodos asignan más objetos o qué eventos del sistema están ocurriendo en producción sin frenar a tus usuarios, **Java Flight Recorder (`jfr`)** viene integrado en la propia JVM con un sobrecosto típico inferior al **1 %**.
+
+Puedes activarlo al arranque con `-XX:StartFlightRecording=filename=aurora.jfr,duration=2s` o dispararlo dinámicamente sobre un PID vivo con `jcmd $PID JFR.start`, y después analizar el archivo binario resultante con la herramienta **`jfr summary`** o **JDK Mission Control**.
+
+#### Ejemplos
+
+```animacion
+j14-jfr-profiling
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
 |---|---|---|
-| 1 | Construye desde cero sin errores | `./gradlew clean build` termina en `BUILD SUCCESSFUL`. |
-| 2 | Todas las pruebas pasan | 11 pruebas `PASSED`, 0 `FAILED`. |
-| 3 | El Wrapper está versionado | `git status` muestra `gradlew`, `gradlew.bat` y `gradle/wrapper/` como archivos del repositorio. |
-| 4 | Nada de SQL concatenado | Buscar `" + ` dentro de cadenas SQL no devuelve nada; todo usa `?`. |
-| 5 | Dinero en centavos o `BigDecimal` | No hay `double` para precios en `src/main`. |
-| 6 | Recursos cerrados | Cada `Connection`, `PreparedStatement`, `ResultSet` y archivo está en un `try (...)`. |
-| 7 | Entradas inválidas rechazadas con mensaje | `inventario.csv` con datos malos produce `Rechazados: [...]`, no una excepción sin explicar. |
-| 8 | El jar existe | `build/libs/aurora-java.jar` está generado. |
+| `-XX:StartFlightRecording=filename=...,duration=2s` | Graba eventos nativos de hilos, asignaciones, flags y GC en disco | Quedas sin trazabilidad temporal de latencias o picos |
+| `jfr summary aurora.jfr` | Resume tipos de eventos grabados directamente en terminal | Tendrías que abrir herramientas gráficas para una primera inspección |
+| Sobrecosto < 1 % integrado en HotSpot | Permite grabar directamente en tráfico real sin falsear tiempos | Profilers externos intrusivos multiplican tiempos reales |
 
-Con esto el curso de Java está completo. El siguiente paso natural es **Spring Boot**: hará por ti la inyección de dependencias que hiciste a mano en `ServicioPedidos`, la gestión de conexiones y transacciones del Taller 6, y expondrá este mismo dominio como una API HTTP.
+```bash
+java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:StartFlightRecording=filename=aurora.jfr,duration=2s ServidorDiagnostico
+jfr summary aurora.jfr | head -n 22
+```
 
-### Si algo falla
+```salida
+ Version: 2.1
+ Chunks: 1
+ Start: 2026-12-14 13:41:33 (UTC)
+ Duration: 2 s
 
-| Síntoma | Causa | Solución |
+ Event Type                              Count  Size (bytes) 
+=============================================================
+ jdk.NativeLibrary                         956         80818
+ jdk.SystemProcess                         827         87959
+ jdk.BooleanFlag                           485         14402
+ jdk.ActiveSetting                         376          9345
+ jdk.ModuleRequire                         156          1560
+ jdk.LongFlag                              138          4295
+ ...
+ jdk.ThreadAllocationStatistics             28           252
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `ServidorDiagnostico` con `-XX:StartFlightRecording=filename=aurora.jfr,duration=2s` y confirma que crea `aurora.jfr`.
+2. Ejecuta `jfr summary aurora.jfr` y revisa las columnas `Count` y `Size (bytes)`.
+3. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa el aviso inmediato de JFR al fallar al escribir la grabación.
+
+---
+
+### Tema 5: Medición honesta de rendimiento: por qué System.nanoTime() engaña y el rol de JMH · Experto · 60 min
+
+#### Explicación
+
+Medir cuánto tarda un método en Java escribiendo `long t0 = System.nanoTime(); ...` dentro de `main()` casi siempre produce conclusiones falsas. Hay tres razones técnicas: primero, las iteraciones iniciales miden código aún **interpretado** (sin compilar por JIT); segundo, si no consumes el valor devuelto, el compilador JIT puede eliminar la llamada entera (*Dead-Code Elimination*) dando `0 ns`; y tercero, mezclas el costo del método con pausas esporádicas de GC.
+
+Por eso en Java profesional las micro-mediciones se hacen con **JMH** (*Java Microbenchmark Harness*): ejecuta rondas automáticas de calentamiento (`@Warmup`) hasta estabilizar el JIT, mide en iteraciones separadas (`@Measurement`) y consume resultados vía `Blackhole` para impedir optimizaciones artificiales.
+
+#### Ejemplos
+
+```animacion
+j14-jmh-benchmark
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
 |---|---|---|
-| `NoSuchFileException: inventario.csv` | `./gradlew run` se ejecuta desde la carpeta del proyecto | El CSV debe estar en la raíz de `aurora-java`, junto a `build.gradle.kts`. |
-| `Unique index or primary key violation` | El CSV tiene un SKU repetido | Es correcto que falle: la clave primaria protege los datos. Como reto, cuéntalo como rechazado. |
-| Las tildes salen mal en la salida de `run` | La consola no está en UTF-8 | En Windows, `chcp 65001` antes de ejecutar. |
-| Solo pasan 8 pruebas | No copiaste las pruebas del Taller 6 | `ProductoDaoTest` debe estar en `src/test/java/com/aurora/datos`. |
+| `@Warmup` en JMH | Permite que HotSpot compile a nativo los métodos calientes antes de medir | Mides el arranque lento del intérprete en lugar del código optimizado |
+| `Blackhole` / retorno explícito | Consume el cálculo evitando que el JIT elimine código muerto | Un bucle cuyo retorno se ignora puede reducirse a `0 ns` irreales |
+| Comparar contra métricas reales de negocio | Evita micro-optimizar código irrelevante | Optimizas nanosegundos en RAM cuando el cuello real está en una query N+1 SQL |
 
-### Retos para afianzar
+```java
+// Esquema estándar de benchmark con JMH (dependencia org.openjdk.jmh:jmh-core)
+@Warmup(iterations = 3)
+@Measurement(iterations = 5)
+public long medirCalculoTotal(org.openjdk.jmh.infra.Blackhole bh) {
+    return 1490L * 119L / 100L;
+}
+```
 
-1. Haz que el importador trate los SKU duplicados como rechazados en lugar de lanzar la excepción, y escribe la prueba primero.
-2. Genera una distribución instalable con `./gradlew installDist` y ejecútala desde `build/install/aurora-java/bin/`.
-3. Construye un runtime con `jlink` para esta aplicación, como en el Taller 9. Pista: `jdeps --print-module-deps` necesita ver también el jar de H2.
+```bash
+# Flujo real: diagnosticar primero E/S y GC con jcmd/JFR antes de micro-optimizar con JMH
+jfr summary aurora.jfr | grep -E "Allocation|Duration"
+```
+
+```salida
+ Duration: 2 s
+ jdk.ThreadAllocationStatistics             28           252
+```
+
+#### Comprueba que funciona
+
+1. Explica con tus palabras por qué un bucle de prueba en `main()` sin consumir el resultado engaña al medir con `System.nanoTime()`.
+2. Verifica con JFR (`jdk.ThreadAllocationStatistics`) dónde está realmente la presión de memoria antes de tocar código.
+3. **Rompe y comprueba · 2 min:** escribe una prueba rápida cronometrando la primera llamada vs la llamada número `50_000` de un método matemático y observa la enorme diferencia antes y después del calentamiento JIT.
+
+---
+
+### Tema 6: Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS · Experto · 65 min
+
+#### Explicación
+
+Al llevar Java a contenedores Docker o servidores ARM ligeros, copiar un JDK completo (con compilador, herramientas de escritorio y librerías que no usas) desperdicia más de 250 MB de disco y aumenta tu superficie de seguridad. Gracias al sistema modular JPMS (Módulo 13), **`jdeps --print-module-deps`** analiza tus JARs para listar exactamente qué módulos del JDK necesitas (`java.base`), y **`jlink`** construye un runtime a medida sin páginas man ni símbolos de depuración.
+
+Si además buscas arranques aún más veloces (por ejemplo en funciones *serverless* o escalado rápido), **AppCDS** (*Application Class Data Sharing*, `-XX:ArchiveClassesAtExit` / `-XX:SharedArchiveFile`) guarda pre-enlazadas las clases ya verificadas para reutilizarlas entre arranques.
+
+#### Ejemplos
+
+```animacion
+j14-jlink-appcds
+```
+
+[Laboratorio visual interactivo: JRE mínimo con jdeps y jlink](/visuals/temas/java/modulo-14-jvm-runtime.html)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si la quitas |
+|---|---|---|
+| `jdeps --print-module-deps` | Descubre la lista exacta de módulos JDK usados por tu JAR | O bien sobran módulos pesados o falta alguno en runtime (`NoClassDefFoundError`) |
+| `jlink --add-modules java.base ...` | Empaqueta un mini-runtime autosuficiente de apenas `42 MB` | Despliegas el JDK entero (>300 MB) en cada contenedor |
+| `--strip-debug --no-man-pages` | Recorta metadatos de ayuda no usados en producción | La imagen queda innecesariamente más pesada |
+
+**Construcción y ejecución real verificada con módulos de Tienda Aurora:**
+
+```bash
+jdeps --print-module-deps ../m13/mods_all/aurora-api.jar
+jlink --add-modules java.base --strip-debug --no-man-pages --no-header-files --output runtime-minimo
+du -sh runtime-minimo
+./runtime-minimo/bin/java --module-path ../m13/mods_all --module aurora.app/com.aurora.app.MotorPreciosApp
+```
+
+```salida
+java.base
+ 42M	runtime-minimo
+Plugins detectados vía ServiceLoader: 2
+ - Aplicada [NAVIDAD-100] -> 1900 centavos
+ - Aplicada [VIP-15%] -> 1615 centavos
+Precio final Tienda Aurora: 1615 centavos
+```
+
+#### Comprueba que funciona
+
+1. Comprueba con `jdeps` que el módulo base requerido es `java.base`.
+2. Ejecuta `jlink` y mide el tamaño resultante con `du -sh runtime-minimo` (`42M`).
+3. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
+
+---
+
+## Taller 14: Diagnóstico en vivo con jcmd/JFR y runtime mínimo con jlink
+
+**Objetivo:** ejecutar de principio a fin las herramientas clínicas de producción incluidas en OpenJDK 25 sobre `ServidorDiagnostico` y `MotorPreciosApp`.
+
+1. Graba una traza JFR real de 2 segundos con límites de Heap y resúmela:
+
+```bash
+java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:StartFlightRecording=filename=aurora.jfr,duration=2s ServidorDiagnostico
+jfr summary aurora.jfr
+```
+
+2. Inspecciona el proceso vivo con `jcmd`, prueba `SIGTERM` y construye el runtime mínimo de `42M` con `jlink`:
+
+```bash
+jcmd $PID GC.heap_info
+jcmd $PID Thread.print
+kill -TERM $PID
+jlink --add-modules java.base --strip-debug --no-man-pages --no-header-files --output runtime-minimo
+./runtime-minimo/bin/java --module-path ../m13/mods_all --module aurora.app/com.aurora.app.MotorPreciosApp
+```
+
+```salida
+---GC.heap_info---
+garbage-first heap   total reserved 131072K, committed 67584K, used 7806K
+---LOG SIGTERM---
+Apagado limpio SIGTERM ejecutado (recursos liberados)
+---JLINK---
+ 42M	runtime-minimo
+Precio final Tienda Aurora: 1615 centavos
+```
+
+**Para ir más allá:** consulta la guía oficial de [JDK 25 Troubleshooting Tools (`jcmd`, `jfr`, `jlink`)](https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html).

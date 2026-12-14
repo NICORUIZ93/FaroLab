@@ -110,6 +110,10 @@ import { J08_JDBC_CONEXION, J08_JDBC_DAO, J08_JDBC_H2_VIVO, J08_JDBC_SQLI, J08_J
 import { J09_JPA_CICLO_VIDA, J09_JPA_ENTITY, J09_JPA_JPQL_DTO, J09_JPA_LAZY, J09_JPA_N_MAS_1 } from './codigo-vivo/java-09';
 import { J10_ATOMIC_LOCK, J10_COMPLETABLE_FUTURE, J10_EXECUTOR_SHUTDOWN, J10_VIRTUAL_THREADS, J10_VOLATILE_VISIBILIDAD } from './codigo-vivo/java-10';
 import { J11_HTTPCLIENT_JSON, J11_HTTPCLIENT_PARALELO, J11_HTTPCLIENT_TIMEOUTS, J11_HTTPSERVER_VIVO } from './codigo-vivo/java-11';
+import { J12_BUILDER_INVARIANTES, J12_DECORATOR, J12_EVOLUCION_API, J12_STRATEGY_FACTORY, J12_SUPERFICIE_PUBLICA } from './codigo-vivo/java-12';
+import { J13_JPMS_MODULE_INFO, J13_JPMS_MODULE_PATH, J13_PLUGIN_CALIENTE, J13_SERVICELOADER } from './codigo-vivo/java-13';
+import { J14_GC_JIT, J14_JCMD_SIGTERM, J14_JFR_PROFILING, J14_JLINK_APPCDS, J14_JMH_BENCHMARK, J14_JVM_MEMORIA } from './codigo-vivo/java-14';
+import { J15_ARQUITECTURA_CAPAS, J15_CONCURRENCIA_H2, J15_HTTP_CALIENTE, J15_JAR_CALIDAD, J15_PUENTE_SPRING } from './codigo-vivo/java-15';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -838,4 +842,24 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j11-httpclient-json': { title: ANIMATION_TITLES['j11-httpclient-json'], component: CodigoVivoComponent, inputs: { config: J11_HTTPCLIENT_JSON } },
   'j11-httpclient-paralelo': { title: ANIMATION_TITLES['j11-httpclient-paralelo'], component: CodigoVivoComponent, inputs: { config: J11_HTTPCLIENT_PARALELO } },
   'j11-httpserver-vivo': { title: ANIMATION_TITLES['j11-httpserver-vivo'], component: CodigoVivoComponent, inputs: { config: J11_HTTPSERVER_VIVO } },
+  'j12-builder-invariantes': { title: ANIMATION_TITLES['j12-builder-invariantes'], component: CodigoVivoComponent, inputs: { config: J12_BUILDER_INVARIANTES } },
+  'j12-strategy-factory': { title: ANIMATION_TITLES['j12-strategy-factory'], component: CodigoVivoComponent, inputs: { config: J12_STRATEGY_FACTORY } },
+  'j12-decorator': { title: ANIMATION_TITLES['j12-decorator'], component: CodigoVivoComponent, inputs: { config: J12_DECORATOR } },
+  'j12-superficie-publica': { title: ANIMATION_TITLES['j12-superficie-publica'], component: CodigoVivoComponent, inputs: { config: J12_SUPERFICIE_PUBLICA } },
+  'j12-evolucion-api': { title: ANIMATION_TITLES['j12-evolucion-api'], component: CodigoVivoComponent, inputs: { config: J12_EVOLUCION_API } },
+  'j13-jpms-module-info': { title: ANIMATION_TITLES['j13-jpms-module-info'], component: CodigoVivoComponent, inputs: { config: J13_JPMS_MODULE_INFO } },
+  'j13-jpms-module-path': { title: ANIMATION_TITLES['j13-jpms-module-path'], component: CodigoVivoComponent, inputs: { config: J13_JPMS_MODULE_PATH } },
+  'j13-serviceloader': { title: ANIMATION_TITLES['j13-serviceloader'], component: CodigoVivoComponent, inputs: { config: J13_SERVICELOADER } },
+  'j13-plugin-caliente': { title: ANIMATION_TITLES['j13-plugin-caliente'], component: CodigoVivoComponent, inputs: { config: J13_PLUGIN_CALIENTE } },
+  'j14-jvm-memoria': { title: ANIMATION_TITLES['j14-jvm-memoria'], component: CodigoVivoComponent, inputs: { config: J14_JVM_MEMORIA } },
+  'j14-gc-jit': { title: ANIMATION_TITLES['j14-gc-jit'], component: CodigoVivoComponent, inputs: { config: J14_GC_JIT } },
+  'j14-jcmd-sigterm': { title: ANIMATION_TITLES['j14-jcmd-sigterm'], component: CodigoVivoComponent, inputs: { config: J14_JCMD_SIGTERM } },
+  'j14-jfr-profiling': { title: ANIMATION_TITLES['j14-jfr-profiling'], component: CodigoVivoComponent, inputs: { config: J14_JFR_PROFILING } },
+  'j14-jmh-benchmark': { title: ANIMATION_TITLES['j14-jmh-benchmark'], component: CodigoVivoComponent, inputs: { config: J14_JMH_BENCHMARK } },
+  'j14-jlink-appcds': { title: ANIMATION_TITLES['j14-jlink-appcds'], component: CodigoVivoComponent, inputs: { config: J14_JLINK_APPCDS } },
+  'j15-arquitectura-capas': { title: ANIMATION_TITLES['j15-arquitectura-capas'], component: CodigoVivoComponent, inputs: { config: J15_ARQUITECTURA_CAPAS } },
+  'j15-concurrencia-h2': { title: ANIMATION_TITLES['j15-concurrencia-h2'], component: CodigoVivoComponent, inputs: { config: J15_CONCURRENCIA_H2 } },
+  'j15-http-caliente': { title: ANIMATION_TITLES['j15-http-caliente'], component: CodigoVivoComponent, inputs: { config: J15_HTTP_CALIENTE } },
+  'j15-jar-calidad': { title: ANIMATION_TITLES['j15-jar-calidad'], component: CodigoVivoComponent, inputs: { config: J15_JAR_CALIDAD } },
+  'j15-puente-spring': { title: ANIMATION_TITLES['j15-puente-spring'], component: CodigoVivoComponent, inputs: { config: J15_PUENTE_SPRING } },
 };

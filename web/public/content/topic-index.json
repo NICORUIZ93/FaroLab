@@ -5048,76 +5048,90 @@
     ],
     "12": [
       {
-        "title": "Builder fluido para configuraciones con múltiples parámetros opcionales",
-        "fragment": "tema-1-builder-fluido-para-configuraciones-con-multiples-parametros-opcionales"
+        "title": "Builder fluido con validación de invariantes en build()",
+        "fragment": "tema-1-builder-fluido-con-validacion-de-invariantes-en-build"
       },
       {
-        "title": "Strategy y Factory idiomáticos con lambdas y Map",
-        "fragment": "tema-2-strategy-y-factory-idiomaticos-con-lambdas-y-map"
+        "title": "Strategy y Factory idiomáticos con interfaces funcionales y Map inmutable",
+        "fragment": "tema-2-strategy-y-factory-idiomaticos-con-interfaces-funcionales-y-map-inmutable"
       },
       {
-        "title": "Decorator componible para auditoría, reintentos y métricas",
-        "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas"
+        "title": "Decorator componible para auditoría, reintentos y métricas sin herencia rígida",
+        "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas-sin-herencia-rigida"
       },
       {
-        "title": "Minimizar la superficie pública y encapsular paquetes internos",
-        "fragment": "tema-4-minimizar-la-superficie-publica-y-encapsular-paquetes-internos"
+        "title": "Minimizar la superficie pública: encapsulación package-private y contratos estables",
+        "fragment": "tema-4-minimizar-la-superficie-publica-encapsulacion-package-private-y-contratos-estables"
       },
       {
-        "title": "Evolucionar interfaces con default methods y @Deprecated(since, forRemoval)",
-        "fragment": "tema-5-evolucionar-interfaces-con-default-methods-y-deprecated-since-forremoval"
-      },
-      {
-        "title": "Encapsulación fuerte: module-info.java, exports y requires",
-        "fragment": "tema-6-encapsulacion-fuerte-module-info-java-exports-y-requires"
-      },
-      {
-        "title": "Desacoplamiento con ServiceLoader (provides / uses)",
-        "fragment": "tema-7-desacoplamiento-con-serviceloader-provides-uses"
+        "title": "Evolucionar APIs sin romper clientes: default methods y @Deprecated(since, forRemoval)",
+        "fragment": "tema-5-evolucionar-apis-sin-romper-clientes-default-methods-y-deprecated-since-forremoval"
       }
     ],
     "13": [
       {
-        "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace",
-        "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace"
+        "title": "Anatomía de module-info.java: requires, exports y encapsulación fuerte",
+        "fragment": "tema-1-anatomia-de-module-info-java-requires-exports-y-encapsulacion-fuerte"
       },
       {
-        "title": "Garbage Collectors (G1 vs ZGC) y compilación JIT",
-        "fragment": "tema-2-garbage-collectors-g1-vs-zgc-y-compilacion-jit"
+        "title": "Compilar y ejecutar módulos reales con --module-path frente al classpath",
+        "fragment": "tema-2-compilar-y-ejecutar-modulos-reales-con-module-path-frente-al-classpath"
       },
       {
-        "title": "Profiling de bajo impacto en producción con Java Flight Recorder (JFR)",
-        "fragment": "tema-3-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+        "title": "Desacoplamiento total con ServiceLoader (uses y provides ... with ...)",
+        "fragment": "tema-3-desacoplamiento-total-con-serviceloader-uses-y-provides-with"
       },
       {
-        "title": "Por qué System.nanoTime() engaña y cómo medir con JMH",
-        "fragment": "tema-4-por-que-system-nanotime-engana-y-como-medir-con-jmh"
-      },
-      {
-        "title": "Crear runtimes mínimos con jdeps y jlink para contenedores ligeros",
-        "fragment": "tema-5-crear-runtimes-minimos-con-jdeps-y-jlink-para-contenedores-ligeros"
-      },
-      {
-        "title": "Acelerar el arranque con AppCDS (Class Data Sharing)",
-        "fragment": "tema-6-acelerar-el-arranque-con-appcds-class-data-sharing"
-      },
-      {
-        "title": "Diagnóstico clínico en vivo: jcmd, thread dumps y apagado limpio SIGTERM",
-        "fragment": "tema-7-diagnostico-clinico-en-vivo-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+        "title": "Prueba en caliente: añadir un plugin JAR de reglas de precio sin recompilar el núcleo",
+        "fragment": "tema-4-prueba-en-caliente-anadir-un-plugin-jar-de-reglas-de-precio-sin-recompilar-el-nucleo"
       }
     ],
     "14": [
       {
-        "title": "Arquitectura del núcleo de dominio inmutable y sellado",
-        "fragment": "tema-1-arquitectura-del-nucleo-de-dominio-inmutable-y-sellado"
+        "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump)",
+        "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace-xmx-y-heapdump"
       },
       {
-        "title": "Auditoría de calidad: pruebas, cobertura y cierre sin fugas",
-        "fragment": "tema-2-auditoria-de-calidad-pruebas-cobertura-y-cierre-sin-fugas"
+        "title": "Garbage Collectors modernos (G1 vs ZGC) y compilación JIT",
+        "fragment": "tema-2-garbage-collectors-modernos-g1-vs-zgc-y-compilacion-jit"
       },
       {
-        "title": "Empaquetado final y puente directo hacia Spring Boot",
-        "fragment": "tema-3-empaquetado-final-y-puente-directo-hacia-spring-boot"
+        "title": "Diagnóstico clínico en vivo sin reiniciar: jcmd, thread dumps y apagado limpio SIGTERM",
+        "fragment": "tema-3-diagnostico-clinico-en-vivo-sin-reiniciar-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+      },
+      {
+        "title": "Profiling de bajo impacto en producción con Java Flight Recorder (jfr)",
+        "fragment": "tema-4-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+      },
+      {
+        "title": "Medición honesta de rendimiento: por qué System.nanoTime() engaña y el rol de JMH",
+        "fragment": "tema-5-medicion-honesta-de-rendimiento-por-que-system-nanotime-engana-y-el-rol-de-jmh"
+      },
+      {
+        "title": "Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS",
+        "fragment": "tema-6-empaquetado-ligero-para-contenedores-jdeps-runtime-minimo-con-jlink-y-appcds"
+      }
+    ],
+    "15": [
+      {
+        "title": "Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura",
+        "fragment": "tema-1-arquitectura-limpia-de-tienda-aurora-dominio-inmutable-puertos-e-infraestructura"
+      },
+      {
+        "title": "Persistencia transaccional H2 y control concurrente de inventario sin sobreventa",
+        "fragment": "tema-2-persistencia-transaccional-h2-y-control-concurrente-de-inventario-sin-sobreventa"
+      },
+      {
+        "title": "API HTTP nativa (HttpServer) y prueba en caliente con curl y HttpClient",
+        "fragment": "tema-3-api-http-nativa-httpserver-y-prueba-en-caliente-con-curl-y-httpclient"
+      },
+      {
+        "title": "Calidad verificable: batería JUnit 5 + Mockito, JAR ejecutable (jar --main-class) y jlink",
+        "fragment": "tema-4-calidad-verificable-bateria-junit-5-mockito-jar-ejecutable-jar-main-class-y-jlink"
+      },
+      {
+        "title": "Diagnóstico en producción con jcmd y puente directo hacia Spring Boot",
+        "fragment": "tema-5-diagnostico-en-produccion-con-jcmd-y-puente-directo-hacia-spring-boot"
       }
     ]
   },
