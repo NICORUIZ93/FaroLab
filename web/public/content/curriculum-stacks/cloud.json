@@ -474,37 +474,48 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Log groups, log streams y correlation ID",
+     "title": "Registros: grupos, flujos y eventos",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-log-groups-log-streams-y-correlation-id"
+      "fragment": "tema-1-registros-grupos-flujos-y-eventos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Metric filters y alarmas",
+     "title": "Buscar en los registros",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-metric-filters-y-alarmas"
+      "fragment": "tema-2-buscar-en-los-registros"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Diagnóstico sistemático y X-Ray",
+     "title": "Métricas: medir con números",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-diagnostico-sistematico-y-x-ray"
+      "fragment": "tema-3-metricas-medir-con-numeros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Alarmas: que la nube te avise",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-alarmas-que-la-nube-te-avise"
      },
      "sources": [],
      "courseSources": []

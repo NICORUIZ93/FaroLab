@@ -191,6 +191,7 @@ import { FL05_KMS, FL05_POLITICAS, FL05_ROLES, FL05_USUARIOS } from './codigo-vi
 import { FL06_APLICACION, FL06_PARAMETROS, FL06_SECRETOS, FL06_VERSIONES } from './codigo-vivo/cloud-m06';
 import { FL07_CONFIGURACION, FL07_DISPARADORES, FL07_FUNCION, FL07_VERSIONES } from './codigo-vivo/cloud-m07';
 import { FL08_API, FL08_PRODUCTOS, FL08_REST_CORS, FL08_RUTAS } from './codigo-vivo/cloud-m08';
+import { FL09_ALARMAS, FL09_BUSCAR, FL09_METRICAS, FL09_REGISTROS } from './codigo-vivo/cloud-m09';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1254,4 +1255,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl08-rutas': { title: ANIMATION_TITLES['fl08-rutas'], component: CodigoVivoComponent, inputs: { config: FL08_RUTAS } },
   'fl08-productos': { title: ANIMATION_TITLES['fl08-productos'], component: CodigoVivoComponent, inputs: { config: FL08_PRODUCTOS } },
   'fl08-rest-cors': { title: ANIMATION_TITLES['fl08-rest-cors'], component: CodigoVivoComponent, inputs: { config: FL08_REST_CORS } },
+  'fl09-registros': { title: ANIMATION_TITLES['fl09-registros'], component: CodigoVivoComponent, inputs: { config: FL09_REGISTROS } },
+  'fl09-buscar': { title: ANIMATION_TITLES['fl09-buscar'], component: CodigoVivoComponent, inputs: { config: FL09_BUSCAR } },
+  'fl09-metricas': { title: ANIMATION_TITLES['fl09-metricas'], component: CodigoVivoComponent, inputs: { config: FL09_METRICAS } },
+  'fl09-alarmas': { title: ANIMATION_TITLES['fl09-alarmas'], component: CodigoVivoComponent, inputs: { config: FL09_ALARMAS } },
 };

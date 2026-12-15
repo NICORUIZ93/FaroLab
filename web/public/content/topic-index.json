@@ -2538,16 +2538,20 @@
     ],
     "9": [
       {
-        "title": "Log groups, log streams y correlation ID",
-        "fragment": "tema-1-log-groups-log-streams-y-correlation-id"
+        "title": "Registros: grupos, flujos y eventos",
+        "fragment": "tema-1-registros-grupos-flujos-y-eventos"
       },
       {
-        "title": "Metric filters y alarmas",
-        "fragment": "tema-2-metric-filters-y-alarmas"
+        "title": "Buscar en los registros",
+        "fragment": "tema-2-buscar-en-los-registros"
       },
       {
-        "title": "Diagnóstico sistemático y X-Ray",
-        "fragment": "tema-3-diagnostico-sistematico-y-x-ray"
+        "title": "Métricas: medir con números",
+        "fragment": "tema-3-metricas-medir-con-numeros"
+      },
+      {
+        "title": "Alarmas: que la nube te avise",
+        "fragment": "tema-4-alarmas-que-la-nube-te-avise"
       }
     ],
     "10": [

@@ -1,249 +1,465 @@
-# Módulo 9: Observabilidad con CloudWatch: logs, métricas y alarmas
+# Módulo 9: CloudWatch: registros, métricas y alarmas
+
+**Objetivo:** aprender **CloudWatch**, el servicio que te dice **qué está pasando** en tu aplicación: guardar y buscar **registros** (logs), medir con **métricas**, convertir registros en métricas y avisar con **alarmas** cuando algo se sale de lo normal.
+
+Necesitas Docker, la AWS CLI v2 y `jq` (capítulo 0 y módulo 4). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/observabilidad`. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.
+
+`observabilidad/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/observabilidad
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Log groups, log streams y correlation ID · Intermedio · 45 min
+### Tema 1: Registros: grupos, flujos y eventos · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
+Cuando una aplicación falla a las 3 de la mañana, lo único que tienes para saber por qué son sus **registros**: las líneas de texto que escribió (`pedido 3 creado`, `ERROR pago fallido`). Guardarlas en archivos de un servidor es frágil: si el servidor muere, se llevan los registros con él. **CloudWatch Logs** los guarda aparte, centralizados y buscables.
 
-Al finalizar este tema podrás:
+Se organiza en tres niveles:
 
-- Organizar trazas de ejecución en CloudWatch Logs mediante log groups y log streams bien estructurados.
-- Propagar `shipmentId` como correlation ID real a través de API Gateway, la Lambda `confirmar-entrega`, SQS y workers asíncronos en Reparto.
-- Filtrar eventos de log por correlation ID con `aws logs filter-log-events` para reconstruir el recorrido exacto de una entrega.
+- **Grupo de registros** (*log group*): el conjunto de una aplicación o función (`/tienda/app`). Aquí se decide cuánto tiempo se **conservan** (retención).
+- **Flujo de registros** (*log stream*): la secuencia de un origen concreto dentro del grupo (`servidor-1`, un contenedor).
+- **Evento**: una línea con su **marca de tiempo** (en milisegundos desde 1970) y su **mensaje**.
 
-*Prerrequisitos: Módulo 5 completo.*
+Las funciones Lambda (módulo 7) escriben solas en un grupo llamado `/aws/lambda/<nombre-de-la-función>`: todo lo que imprimen con `print` acaba allí.
 
-**Problema real:** Un cliente de Reparto reporta que su envío `env-4471` nunca recibió confirmación, pero hay miles de peticiones concurrentes por minuto. Sin un identificador común en cada línea de log, es imposible saber qué invocación de Lambda o qué mensaje en SQS correspondió a esa entrega específica.
+#### Ejemplos
 
-**Modelo mental:** Un log group es el archivador de un servicio (`/reparto/confirmar-entrega`), cada log stream es una carpeta de una instancia o ejecución concreta, y el correlation ID es el número de expediente impreso en cada hoja para poder reunir toda la historia de una transacción con una sola búsqueda.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    AG["API Gateway\nlog: shipmentId=env-4471"] --> L["Lambda confirmar-entrega\nlog: shipmentId=env-4471"]
-    L --> Q["SQS DeliveryCommands\nmensaje: shipmentId=env-4471"]
-    Q --> W["Worker asíncrono\nlog: shipmentId=env-4471"]
+```animacion
+fl09-registros
 ```
 
-1. **Inyección en la frontera:** API Gateway recibe la solicitud y registra el primer log con `shipmentId=env-4471`, propagando ese mismo identificador hacia la Lambda `confirmar-entrega`.
-2. **Continuidad a través de la cola:** La Lambda registra su ejecución con `shipmentId=env-4471` e incluye ese atributo dentro del mensaje enviado a `SQS DeliveryCommands`.
-3. **Trazabilidad extremo a extremo:** Cuando el worker asíncrono procesa el mensaje segundos después, vuelve a imprimir `shipmentId=env-4471`, permitiendo reconstruir en CloudWatch Logs todo el recorrido distribuido con una sola búsqueda.
+![Captura real: se crean el grupo y el flujo, se escriben tres eventos y get-log-events los devuelve en orden](./figures/m09-tema1-terminal.png)
 
-#### Conceptos clave
-- **Log group:** Contenedor lógico en CloudWatch Logs que agrupa streams de una misma aplicación o función y comparte configuración de retención y permisos.
-- **Log stream:** Secuencia cronológica de eventos de log emitidos por una misma fuente concreta (por ejemplo, una instancia de contenedor o ejecución de Lambda).
-- **Correlation ID:** Identificador único (como `shipmentId` o un UUID) generado al inicio de una operación y propagado en todos los logs, encabezados y mensajes derivados para correlacionar una transacción distribuida.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Grupo | Reúne los registros de una aplicación | Todos los registros mezclados |
+| Flujo | Separa los orígenes (servidor, contenedor) | No sabes de quién es cada línea |
+| Marca de tiempo | Ordena los eventos | No puedes reconstruir qué pasó primero |
+| Retención | Limita cuánto se guarda | Pagas por guardar registros viejos para siempre |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · Crear grupo y flujo**
 
 ```bash
-aws logs create-log-group --log-group-name /mi-app/backend
-aws logs create-log-stream --log-group-name /mi-app/backend --log-stream-name app-001
-AHORA_MS=$(( $(date +%s) * 1000 ))   # CloudWatch Logs espera milisegundos desde 1970
-aws logs put-log-events --log-group-name /mi-app/backend --log-stream-name app-001 --log-events "[{\"timestamp\":$AHORA_MS,\"message\":\"ERROR request_id=abc tarea_id=001 msg=fallo\"}]"
+aws logs create-log-group --log-group-name /tienda/app
+aws logs put-retention-policy --log-group-name /tienda/app --retention-in-days 7
+aws logs create-log-stream --log-group-name /tienda/app --log-stream-name servidor-1
+aws logs describe-log-groups --query 'logGroups[].[logGroupName,retentionInDays]' --output text
 ```
 
-En la aplicación, el mismo identificador acompaña cada línea de log de la petición (`java CorrelationId.java`):
-
-```java
-// CorrelationId.java — un identificador por petición, repetido en cada línea de log
-import java.util.UUID;
-import java.util.logging.*;
-
-public class CorrelationId {
-    public static void main(String[] args) {
-        System.setProperty("java.util.logging.SimpleFormatter.format", "%4$s %5$s%n");
-        Logger log = Logger.getLogger("tareas");
-        String correlationId = UUID.randomUUID().toString();
-        log.info("correlation_id=" + correlationId + " accion=procesar_tarea");
-        log.info("correlation_id=" + correlationId + " accion=tarea_guardada");
-    }
-}
+```salida
+/tienda/app	7
 ```
 
-```text
-INFO correlation_id=5e4cb908-9175-4b8d-a8b7-089ac5e2e211 accion=procesar_tarea
-INFO correlation_id=5e4cb908-9175-4b8d-a8b7-089ac5e2e211 accion=tarea_guardada
+La retención de **7 días** hace que CloudWatch borre solo los registros más viejos.
+
+**Ejemplo 2 · Escribir eventos**
+
+`put-log-events` recibe una lista de eventos con su marca de tiempo en milisegundos (`date +%s` da segundos: se le añade `000`):
+
+```bash
+ahora=$(date +%s)000
+aws logs put-log-events --log-group-name /tienda/app --log-stream-name servidor-1 --log-events timestamp=$ahora,message='INFO pedido 1 creado' timestamp=$((ahora+1)),message='ERROR pago fallido pedido 2' timestamp=$((ahora+2)),message='INFO pedido 3 creado' --query 'length(nextSequenceToken)>`0`' --output text
+```
+
+```salida
+True
+```
+
+La respuesta trae un *token de secuencia* (para el siguiente envío en AWS real); aquí solo comprobamos que existe.
+
+**Ejemplo 3 · Leer un flujo**
+
+```bash
+aws logs get-log-events --log-group-name /tienda/app --log-stream-name servidor-1 --query 'events[].message' --output text | tr '\t' '\n'
+```
+
+```salida
+INFO pedido 1 creado
+ERROR pago fallido pedido 2
+INFO pedido 3 creado
+```
+
+Los eventos salen en el orden de sus marcas de tiempo.
+
+**Ejemplo 4 · Los registros de una función Lambda**
+
+Cada función tiene su grupo con un nombre fijo. Así se ve el de una función (el módulo 7 las crea; aquí listamos por prefijo, que en una cuenta nueva no devuelve nada):
+
+```bash
+aws logs describe-log-groups --log-group-name-prefix /aws/lambda --query 'length(logGroups)' --output text
+aws logs describe-log-groups --log-group-name-prefix /tienda --query 'logGroups[].logGroupName' --output text
+```
+
+```salida
+0
+/tienda/app
+```
+
+El prefijo `/aws/lambda` sirve para ver los de todas tus funciones; `--log-group-name-prefix` evita traer cientos de grupos.
+
+#### Comprueba que funciona
+
+1. Crea un grupo `/prueba/api` con retención de 3 días y un flujo `a`.
+2. Escribe dos mensajes y léelos de vuelta con `get-log-events`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes en un flujo que no existe. CloudWatch responde `ResourceNotFoundException`: el flujo (y el grupo) deben crearse antes. Compruébalo con `--log-stream-name fantasma`.
+
+**Si no ves eso:** si `create-log-group` dice `ResourceAlreadyExistsException`, el grupo ya existe (sigue con el siguiente paso); si `put-log-events` rechaza la marca de tiempo, está en segundos y debe estar en **milisegundos** (añade `000`).
+
+### Tema 2: Buscar en los registros · Intermedio · 45 min
+
+#### Explicación
+
+Una aplicación genera miles de líneas; leerlas todas es imposible. `filter-log-events` busca en **todos los flujos** de un grupo a la vez, con un **patrón de filtro**:
+
+- **Una palabra**: `ERROR` devuelve las líneas que la contienen.
+- **Una frase exacta**, entre comillas dobles: `'"pedido 3"'`.
+- **Varias alternativas** con `?`: `'?ERROR ?WARN'` (líneas con ERROR **o** WARN).
+- **Registros JSON** (muy recomendados): si tu aplicación escribe cada línea como JSON (`{"nivel":"ERROR","pedido":2}`), puedes filtrar por **campo**: `'{ $.nivel = "ERROR" && $.ms > 500 }'`.
+
+También puedes acotar por **tiempo** (`--start-time`, en milisegundos). Escribir los registros en JSON desde el primer día es la práctica que más ayuda después: permite preguntas como «dame los errores que tardaron más de 500 ms».
+
+#### Ejemplos
+
+```animacion
+fl09-buscar
+```
+
+![Captura real: filtro por palabra, por alternativas y por campos JSON sobre los registros de la tienda](./figures/m09-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `filter-log-events` | Busca en todos los flujos a la vez | Leerías flujo por flujo |
+| Patrón de texto | Encuentra palabras o frases | Tendrías que filtrar con `grep` fuera de la nube |
+| Patrón JSON | Filtra por campo y valor | Solo puedes buscar texto suelto |
+| Rango de tiempo | Reduce el volumen | Buscas entre días de registros |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Buscar por palabra y por frase**
+
+Con los registros del tema 1:
+
+```bash
+aws logs filter-log-events --log-group-name /tienda/app --filter-pattern ERROR --query 'events[].message' --output text
+aws logs filter-log-events --log-group-name /tienda/app --filter-pattern '"pedido 3"' --query 'events[].message' --output text
+aws logs filter-log-events --log-group-name /tienda/app --filter-pattern '?INFO ?ERROR' --query 'length(events)' --output text
+```
+
+```salida
+ERROR pago fallido pedido 2
+INFO pedido 3 creado
+3
+```
+
+**Ejemplo 2 · Escribir registros en JSON**
+
+Un archivo plantilla con tres eventos JSON; `AHORA` se sustituye por la hora actual en milisegundos:
+
+`observabilidad/plantilla.json`
+
+```json
+[
+  {"timestamp": AHORA, "message": "{\"nivel\":\"INFO\",\"pedido\":1,\"ms\":120}"},
+  {"timestamp": AHORA, "message": "{\"nivel\":\"ERROR\",\"pedido\":2,\"ms\":900}"},
+  {"timestamp": AHORA, "message": "{\"nivel\":\"ERROR\",\"pedido\":3,\"ms\":100}"}
+]
 ```
 
 ```bash
-aws logs create-log-group --log-group-name /reparto/confirmar-entrega
-aws logs create-log-stream --log-group-name /reparto/confirmar-entrega --log-stream-name invocacion-001
-aws logs put-log-events --log-group-name /reparto/confirmar-entrega --log-stream-name invocacion-001 \
-  --log-events "[{\"timestamp\":$(date +%s000),\"message\":\"shipmentId=env-4471 accion=confirmar status=delivered\"}]"
-aws logs filter-log-events --log-group-name /reparto/confirmar-entrega --filter-pattern "env-4471"
+aws logs create-log-group --log-group-name /tienda/api
+aws logs create-log-stream --log-group-name /tienda/api --log-stream-name s1
+sed "s/AHORA/$(date +%s)000/" plantilla.json > eventos.json
+aws logs put-log-events --log-group-name /tienda/api --log-stream-name s1 --log-events file://eventos.json --query 'length(nextSequenceToken)>`0`' --output text
 ```
 
-> **Trampa común:** Enviar el `timestamp` en segundos (`date +%s`) en lugar de milisegundos al invocar `put-log-events`, o registrar mensajes de texto libre sin incluir el `shipmentId` de forma consistente. CloudWatch Logs rechaza timestamps fuera de rango o los ubica en 1970, haciendo que los filtros por ventana temporal no encuentren nada.
+```salida
+True
+```
 
-#### Ejercicio verificable 1
-
-Si registras dos eventos en `/reparto/confirmar-entrega` —uno con `shipmentId=env-4471` y otro con `shipmentId=env-5002`— ¿por qué `aws logs filter-log-events --log-group-name /reparto/confirmar-entrega --filter-pattern "env-4471"` devuelve solo la traza del primer envío sin necesidad de especificar el nombre del log stream?
-
-**Respuesta esperada:** Porque `filter-log-events` busca a través de todos los log streams que pertenecen al log group `/reparto/confirmar-entrega` y filtra únicamente los eventos cuyo mensaje coincide con el patrón `"env-4471"`, permitiendo reconstruir la traza aunque la transacción haya pasado por múltiples streams.
-
-</details>
-
-### Tema 2: Metric filters y alarmas · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Transformar el error real de validación de `confirmar-entrega` (`"comando de entrega inválido"`) en una métrica numérica mediante un metric filter de CloudWatch Logs.
-- Configurar una alarma de CloudWatch con agregación (`Sum`), período, umbral (`--threshold`) y períodos de evaluación (`--evaluation-periods`).
-- Consultar el conteo derivado con `aws cloudwatch get-metric-statistics` para verificar que el pipeline de alerta funciona de extremo a extremo.
-
-*Prerrequisitos: Tema 1 de este módulo.*
-
-**Problema real:** Una actualización defectuosa de la app móvil de conductores empezó a enviar PINs de 4 dígitos en lugar de 6. La Lambda `confirmar-entrega` rechazó cientos de entregas escribiendo `"comando de entrega inválido"` en los logs, pero nadie se enteró hasta que soporte recibió decenas de llamadas porque no existía ninguna métrica ni alarma sobre ese error.
-
-**Modelo mental:** Un metric filter es un lector automático que vigila el flujo de logs y presiona un contador cada vez que detecta una frase clave; la alarma es el timbre conectado a ese contador que suena cuando el ritmo de fallos cruza el umbral definido.
-
-#### LA ANALOGÍA
-Un metric filter transforma una marca de texto repetida en los logs en un contador numérico observable, sin que tengas que instrumentar manualmente cada punto del código.
-
-**Conceptos clave:** convertir patrones de texto en logs a métricas numéricas monitoreables, más económico que métricas custom manuales.
+**Ejemplo 3 · Filtrar por campos**
 
 ```bash
-aws logs put-metric-filter --log-group-name /mi-app/backend --filter-name ContarErrores --filter-pattern "ERROR" --metric-transformations metricName=Errores,metricNamespace=MiApp,metricValue=1
-aws cloudwatch put-metric-alarm --alarm-name MuchosErrores --metric-name Errores --namespace MiApp --statistic Sum --period 60 --threshold 5 --comparison-operator GreaterThanThreshold --evaluation-periods 1
+aws logs filter-log-events --log-group-name /tienda/api --filter-pattern '{ $.nivel = "ERROR" }' --query 'length(events)' --output text
+aws logs filter-log-events --log-group-name /tienda/api --filter-pattern '{ $.nivel = "ERROR" && $.ms > 500 }' --query 'events[].message' --output text
 ```
 
-En el primer comando, `--filter-name` identifica el filtro; `--filter-pattern` es el texto o patrón que buscás dentro de cada línea de log (acá, literalmente `"ERROR"`); `--metric-transformations` define cómo ese patrón se convierte en métrica: `--namespace` (dentro del mismo flag) agrupa métricas relacionadas, `--metric-name` es el nombre de la métrica resultante, y su valor es cuánto suma cada coincidencia. En el segundo comando, `--alarm-name` identifica la alarma; `--statistic` es la agregación que evalúa (`Sum`, `Average`...); `--period` es la ventana de tiempo en segundos sobre la que se calcula esa agregación; `--threshold` es el valor límite; `--comparison-operator` define la comparación (por ejemplo, "mayor que"); y `--evaluation-periods` es cuántos períodos consecutivos deben cumplir esa condición antes de disparar la alarma. En resumen: `--metric-transformations` es la bandera que define cómo se deriva la métrica desde el patrón de log, y `--evaluation-periods` es la bandera que fija cuántos períodos consecutivos se exigen antes de disparar la alarma.
-
-Un metric filter examina continuamente los logs entrantes de un log group buscando un patrón específico (`"ERROR"`), incrementando una métrica numérica cada vez que ese patrón aparece, sin que la aplicación necesite emitir explícitamente una métrica custom por separado además del log de error mismo: la métrica se deriva automáticamente del log ya existente, aprovechando información que la aplicación ya está registrando de todas formas por razones de depuración, en vez de duplicar ese esfuerzo instrumentando manualmente un contador de métricas custom adicional para el mismo propósito, lo que hace a los metric filters considerablemente más económicos en esfuerzo de instrumentación que las métricas custom manuales.
-
-Una alarma configurada sobre esa métrica derivada (`threshold=5`, `evaluation-periods=1`) dispara una notificación automáticamente cuando el conteo de errores supera el umbral definido dentro del período configurado, permitiendo que el equipo de desarrollo se entere de un problema de producción de forma proactiva (antes de que múltiples usuarios reporten el mismo problema por otros canales), cerrando el ciclo completo desde "el código registra un error" hasta "el equipo responsable recibe una notificación automática accionable".
-
-**Analogía:** un metric filter es como un sistema de conteo automático que registra cuántas veces aparece una palabra clave específica en los reportes diarios ya existentes de una oficina, sin requerir un formulario de conteo separado adicional; una alarma es como una campana automática que suena cuando ese conteo supera un umbral preocupante dentro de un período específico, alertando al supervisor antes de que el problema se vuelva evidente por sus consecuencias visibles.
-
-**¿Por qué es importante?** Un metric filter es más barato que una métrica custom porque deriva la métrica automáticamente de logs que la aplicación ya emite, sin instrumentación manual adicional; las alarmas permiten detectar problemas proactivamente antes de que los usuarios los reporten por otros canales.
-
-#### CÓMO FUNCIONA
-
-```mermaid
-flowchart LR
-    A["Log #quot;ERROR ...#quot; emitido"] --> B["metric filter cuenta ocurrencias"] --> C["métrica #quot;Errores#quot; incrementa"]
-    C --> D["métrica #quot;Errores#quot; > 5 en 60s"] --> E["alarma se dispara"] --> F["notificación automática al equipo"]
+```salida
+2
+{"nivel":"ERROR","pedido":2,"ms":900}
 ```
 
-**Transferencia al proyecto integrador «Cloud local multi-nube»:** Genera un error controlado al confirmar una entrega y haz que active el filtro y la alarma definidos. Registra la demora observada y el enlace al diagnóstico que recibirá la persona de guardia.
+Hay dos errores; solo uno tardó más de 500 ms. Esa pregunta es imposible con texto suelto y trivial con JSON.
 
-#### Conceptos clave
-- **Metric filter:** Regla de CloudWatch Logs que evalúa cada línea de log entrante contra un patrón y publica un punto de dato en una métrica de CloudWatch por cada coincidencia.
-- **Namespace (de métricas):** Contenedor lógico (como `Reparto` o `MiApp`) que aísla las métricas de una aplicación para evitar colisiones de nombres con otros servicios.
-- **Evaluation periods:** Número de períodos consecutivos durante los cuales la métrica debe infringir el umbral para que una alarma cambie al estado `ALARM`, evitando falsos positivos por picos aislados.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
+**Ejemplo 4 · Acotar por tiempo y ver el final**
 
 ```bash
-aws logs put-metric-filter --log-group-name /mi-app/backend --filter-name ContarErrores --filter-pattern "ERROR" --metric-transformations metricName=Errores,metricNamespace=MiApp,metricValue=1
-aws cloudwatch put-metric-alarm --alarm-name MuchosErrores --metric-name Errores --namespace MiApp --statistic Sum --period 60 --threshold 5 --comparison-operator GreaterThanThreshold --evaluation-periods 1
+aws logs filter-log-events --log-group-name /tienda/api --start-time $(( $(date +%s) - 3600 ))000 --query 'length(events)' --output text
+aws logs tail /tienda/api --since 1h --format short | cut -c1-60
 ```
+
+```salida
+3
+2026-12-15T21:51:11 {"nivel":"INFO","pedido":1,"ms":120}
+2026-12-15T21:51:11 {"nivel":"ERROR","pedido":2,"ms":900}
+2026-12-15T21:51:11 {"nivel":"ERROR","pedido":3,"ms":100}
+```
+
+`--start-time` limita a la última hora (3600 segundos). `aws logs tail` muestra los eventos más recientes de un grupo; con `--follow` los seguiría en vivo, como `tail -f`.
+
+#### Comprueba que funciona
+
+1. Filtra los eventos con `pedido` igual a 3 usando un patrón JSON.
+2. Busca los que tengan nivel `ERROR` **o** `INFO` con el patrón `?`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes un patrón JSON con un campo que no existe (`{ $.usuario = "ana" }`). No da error: simplemente devuelve **cero** eventos. Compruébalo: un filtro que no coincide con nada se ve igual que un filtro mal escrito, así que prueba primero con un campo que sabes que existe.
+
+**Si no ves eso:** si un patrón JSON devuelve 0 y esperabas resultados, comprueba que las llaves llevan espacios (`{ $.nivel = "ERROR" }`) y que los textos van entre comillas dobles; si falla `aws logs tail`, tu CLI es antigua: usa `filter-log-events`.
+
+### Tema 3: Métricas: medir con números · Intermedio · 50 min
+
+#### Explicación
+
+Los registros cuentan **historias**; las **métricas** cuentan **números en el tiempo**: pedidos por minuto, milisegundos de respuesta, errores. Se grafican, se comparan y disparan alarmas. Conceptos:
+
+- **Espacio de nombres** (*namespace*): una carpeta para tus métricas (`Tienda`).
+- **Métrica**: un nombre y su serie de valores (`Pedidos`).
+- **Dimensiones**: etiquetas que separan una misma métrica (`Entorno=dev`).
+- **Estadísticas**: CloudWatch agrupa los valores en **periodos** y calcula `Sum` (suma), `Average` (promedio), `Maximum`, `Minimum` o `SampleCount` (cuántos valores hubo).
+
+AWS publica métricas de sus servicios por su cuenta (por ejemplo, las de Lambda), y tú puedes publicar las tuyas con `put-metric-data`. Hay además un puente muy útil: un **filtro de métrica** convierte las líneas de registro que cumplen un patrón en una métrica, **sin tocar el código** de la aplicación.
+
+#### Ejemplos
+
+```animacion
+fl09-metricas
+```
+
+![Captura real: dos valores de Pedidos se agrupan en suma 12, promedio 6, máximo 7; y un filtro de métrica convierte una línea ERROR en la métrica Errores](./figures/m09-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Namespace | Agrupa tus métricas | Se mezclan con las de otras aplicaciones |
+| Dimensiones | Separan entornos o servicios | No distingues `dev` de `prod` |
+| Estadísticas | Resumen de varios valores por periodo | Tendrías cientos de puntos sueltos |
+| Filtro de métrica | Mide a partir de los registros | Habría que modificar el código para contar errores |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Publicar una métrica propia**
 
 ```bash
-aws logs put-metric-filter --log-group-name /reparto/confirmar-entrega --filter-name ComandosInvalidos \
-  --filter-pattern "\"comando de entrega inválido\"" \
-  --metric-transformations metricName=ComandosInvalidos,metricNamespace=Reparto,metricValue=1
-aws logs put-log-events --log-group-name /reparto/confirmar-entrega --log-stream-name invocacion-001 \
-  --log-events "[{\"timestamp\":$(date +%s000),\"message\":\"shipmentId=env-6001 comando de entrega inválido\"}]"
-aws cloudwatch get-metric-statistics --namespace Reparto --metric-name ComandosInvalidos \
-  --start-time "$(date -u -v-5M +%Y-%m-%dT%H:%M:%S)" --end-time "$(date -u +%Y-%m-%dT%H:%M:%S)" --period 60 --statistics Sum
+aws cloudwatch put-metric-data --namespace Tienda --metric-name Pedidos --value 5 --unit Count --dimensions Entorno=dev
+aws cloudwatch put-metric-data --namespace Tienda --metric-name Pedidos --value 7 --unit Count --dimensions Entorno=dev
+aws cloudwatch list-metrics --namespace Tienda --query 'Metrics[].MetricName' --output text
 ```
 
-> **Trampa común:** Olvidar escapar las comillas dobles al buscar una frase con espacios en `--filter-pattern` (por ejemplo, pasar `"comando de entrega inválido"` sin comillas literales internas). Sin comillas literales, CloudWatch trata cada palabra como términos independientes en lugar de la frase exacta, provocando coincidencias inesperadas.
-
-#### Ejercicio verificable 2
-
-Con la alarma `MuchosErrores` configurada con `--statistic Sum --period 60 --threshold 5 --comparison-operator GreaterThanThreshold --evaluation-periods 1`, ¿se dispara la alarma si llegan exactamente 5 logs con `"ERROR"` en un minuto? ¿Qué valor cambiarías si quisieras exigir 2 minutos seguidos de errores antes de alertar?
-
-**Respuesta esperada:** No se dispara con exactamente 5 errores porque el operador es `GreaterThanThreshold` (estrictamente mayor que 5, es decir, 6 o más). Para exigir 2 minutos consecutivos superando el umbral, cambiarías `--evaluation-periods 1` a `--evaluation-periods 2`.
-
-</details>
-
-### Tema 3: Diagnóstico sistemático y X-Ray · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Aplicar un flujo ordenado de 4 pasos (logs de error, correlation ID, métricas y trazas distribuidas) para investigar incidentes desde cero.
-- Aislar primero las líneas `ERROR` y luego reconstruir la secuencia completa de una transacción afectada usando su `shipmentId`.
-- Identificar cuándo es necesario pasar de logs y métricas a AWS X-Ray para ubicar cuellos de botella por segmento de latencia.
-
-*Prerrequisitos: Node.js y Docker; verifica `node --version`.*
-
-**Problema real:** Ante una alerta de latencia alta en producción, un equipo empieza a reiniciar contenedores y revisar código al azar sin saber si el fallo está en API Gateway, en la Lambda o en DynamoDB. Ese enfoque improvisado alarga el tiempo de recuperación (MTTR) y suele ocultar la evidencia original del incidente.
-
-**Modelo mental:** Diagnosticar un incidente es como enfocar un microscopio paso a paso: primero detectas el síntoma global (patrón `ERROR`), luego aíslas una muestra completa (`shipmentId`), revisas los signos vitales del sistema (métricas) y finalmente mides cuánto tardó cada órgano en la cadena (segmentos de X-Ray).
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart TD
-    A["1. Filtrar logs por patrón de error"] --> A1["¿cuándo y con qué frecuencia?"]
-    A1 --> B["2. Extraer correlation ID"] --> B1["reconstruir el recorrido completo de la transacción afectada"]
-    B1 --> C["3. Consultar dashboard de métricas"] --> C1["contexto general del sistema en ese momento"]
-    C1 --> D["4. X-Ray trace"] --> D1["latencia exacta por segmento de la solicitud"]
+```salida
+Pedidos
 ```
 
-1. **Acotar el síntoma en logs:** Empiezas filtrando los logs por patrón de error para determinar cuándo comenzó el fallo y con qué frecuencia se repite, y de ahí extraes un `correlation ID` representativo.
-2. **Reconstruir la transacción y su contexto:** Con ese `correlation ID` sigues la secuencia completa entre servicios y consultas el dashboard de métricas para verificar si el pico coincide con saturación de CPU, errores 5xx o un despliegue reciente.
-3. **Aislar el cuello de botella con X-Ray:** Finalmente abres la traza de X-Ray para ver la latencia exacta por segmento (API Gateway, Lambda, DynamoDB) y señalar qué componente provocó la degradación.
+Publicamos dos valores (5 y 7). `list-metrics` muestra las métricas del espacio `Tienda`.
 
-#### Conceptos clave
-- **Diagnóstico sistemático:** Metodología paso a paso basada en evidencia (síntoma → traza de entidad → contexto de métricas → perfil de latencia) para encontrar la causa raíz sin adivinar.
-- **AWS X-Ray:** Servicio de trazado distribuido que registra el viaje completo de una solicitud a través de múltiples microservicios y desglosa el tiempo consumido por cada segmento y subsegmento.
-- **Segmento (en X-Ray):** Registro de trabajo realizado por un servicio concreto dentro de una traza, incluyendo hora de inicio, duración, estado HTTP y posibles errores o reintentos.
+**Ejemplo 2 · Leer estadísticas**
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
+Pedimos el resumen del último cuarto de hora. Las horas van en segundos desde 1970 (`date +%s`), una forma que funciona igual en Mac y Linux:
 
 ```bash
-mkdir ejemplo-incidente && cd ejemplo-incidente
-aws logs create-log-group --log-group-name /reparto/confirmar-entrega
-aws logs create-log-stream --log-group-name /reparto/confirmar-entrega --log-stream-name incidente-001
-AHORA_MS=$(( $(date +%s) * 1000 ))
-aws logs put-log-events --log-group-name /reparto/confirmar-entrega --log-stream-name incidente-001 --log-events \
-  "[{\"timestamp\":$AHORA_MS,\"message\":\"INFO shipmentId=env-4471 accion=recibir\"},{\"timestamp\":$((AHORA_MS+1)),\"message\":\"ERROR shipmentId=env-4471 msg=tabla no encontrada\"},{\"timestamp\":$((AHORA_MS+2)),\"message\":\"INFO shipmentId=env-5002 accion=recibir\"}]"
-aws logs filter-log-events --log-group-name /reparto/confirmar-entrega --filter-pattern "ERROR" --query 'events[].message' --output text
-aws logs filter-log-events --log-group-name /reparto/confirmar-entrega --filter-pattern '"env-4471"' --query 'events[].message' --output text
+aws cloudwatch get-metric-statistics --namespace Tienda --metric-name Pedidos --dimensions Name=Entorno,Value=dev --start-time $(( $(date +%s) - 600 )) --end-time $(( $(date +%s) + 300 )) --period 900 --statistics Sum Average Maximum SampleCount --query 'Datapoints[0].[Sum,Average,Maximum,SampleCount]' --output text
 ```
 
-**Trampa común:** Quedarse únicamente con el filtro `ERROR` y no hacer la segunda consulta por el `shipmentId` afectado. Al ver solo la línea de error pierdes los eventos `INFO` previos (como parámetros recibidos o pasos completados antes del fallo) que explican por qué se produjo la excepción.
+```salida
+12.0	6.0	7.0	2.0
+```
 
-#### Ejercicio verificable 3
+En ese periodo hubo **2** valores (`SampleCount`), cuya suma es **12**, promedio **6** y máximo **7**.
 
-Al ejecutar las dos consultas `filter-log-events` sobre `/reparto/confirmar-entrega`, ¿qué diferencia clave obtienes entre filtrar por `"ERROR"` y filtrar por `'"env-4471"'`, y por qué `env-5002` queda fuera de ambos resultados?
+**Ejemplo 3 · Un filtro de métrica sobre los registros**
 
-**Respuesta esperada:** El filtro `"ERROR"` devuelve solo la línea del fallo (`ERROR shipmentId=env-4471 msg=tabla no encontrada`), revelando el `shipmentId` afectado; el filtro `'"env-4471"'` reconstruye toda la secuencia de ese envío (tanto el `INFO` inicial como el `ERROR`). `env-5002` queda fuera porque solo registró un evento `INFO` y pertenece a otro correlation ID.
+Cada línea de `/tienda/app` que contenga `ERROR` sumará 1 a la métrica `Errores`:
 
-</details>
+```bash
+aws logs put-metric-filter --log-group-name /tienda/app --filter-name errores --filter-pattern ERROR --metric-transformations metricName=Errores,metricNamespace=Tienda,metricValue=1
+aws logs describe-metric-filters --log-group-name /tienda/app --query 'metricFilters[].filterName' --output text
+```
 
-#### Detecta el error
-Un bucket de almacenamiento o base de datos se crea con acceso público (`0.0.0.0/0`) durante pruebas y nunca se restringe a la subred privada.
+```salida
+errores
+```
 
+(Si empiezas aquí, crea antes el grupo del tema 1.) El filtro solo cuenta los eventos **nuevos**, escritos después de crearlo.
+
+**Ejemplo 4 · Generar un error y ver la métrica**
+
+```bash
+aws logs put-log-events --log-group-name /tienda/app --log-stream-name servidor-1 --log-events timestamp=$(date +%s)000,message='ERROR base de datos caida' --query 'length(nextSequenceToken)>`0`' --output text
+sleep 3
+aws cloudwatch get-metric-statistics --namespace Tienda --metric-name Errores --start-time $(( $(date +%s) - 600 )) --end-time $(( $(date +%s) + 300 )) --period 900 --statistics Sum --query 'Datapoints[0].Sum' --output text
+```
+
+```salida
+True
+1.0
+```
+
+La línea `ERROR` apareció en los registros y, sin tocar ninguna aplicación, la métrica `Errores` suma **1**. Las líneas `ERROR` anteriores al filtro no cuentan.
+
+#### Comprueba que funciona
+
+1. Publica tres valores de una métrica `Latencia` (por ejemplo 100, 200, 300 ms) y calcula su promedio con `get-metric-statistics`.
+2. Escribe dos líneas `ERROR` más y comprueba que la suma de `Errores` sube.
+3. **Rompe y comprueba · 2 min:** predice qué devuelve `get-metric-statistics` si pides una métrica que nunca publicaste. No da error: devuelve `Datapoints` vacío (`None` con `--output text`). Compruébalo con `--metric-name Fantasma`.
+
+**Si no ves eso:** si `get-metric-statistics` devuelve `None`, el rango de tiempo no cubre el momento en que publicaste (ensánchalo) o las dimensiones no coinciden exactamente con las que usaste al publicar; si el filtro no cuenta, el patrón no coincide con el texto de tus líneas.
+
+### Tema 4: Alarmas: que la nube te avise · Experto · 55 min
+
+#### Explicación
+
+Nadie mira una gráfica las 24 horas. Una **alarma** vigila una métrica por ti y **actúa** cuando se sale de lo normal. Se define con:
+
+- La **métrica** y su **estadística** (suma de `Pedidos`).
+- El **periodo** (60 s) y cuántos periodos seguidos deben incumplir (`--evaluation-periods`).
+- El **umbral** (`--threshold 10`) y el **operador** (`GreaterThanThreshold`: mayor que).
+- Las **acciones**: a qué avisar cuando cambia de estado (casi siempre un tema SNS, módulo 4).
+
+Una alarma siempre está en uno de tres **estados**: `OK` (todo bien), `ALARM` (se cumple la condición) o `INSUFFICIENT_DATA` (aún no hay datos para decidir). Al cambiar de estado ejecuta su acción: así una métrica de errores termina mandando un mensaje al equipo.
+
+#### Ejemplos
+
+```animacion
+fl09-alarmas
+```
+
+![Captura real: una alarma con umbral 10 pasa de INSUFFICIENT_DATA a ALARM cuando llega un valor 20, y otra con umbral 1000 queda en OK](./figures/m09-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Umbral y operador | Definen qué es «anormal» | La alarma no sabe cuándo saltar |
+| Periodos de evaluación | Evitan falsas alarmas por un pico aislado | Cada valor suelto dispara la alarma |
+| Estado `OK`/`ALARM`/`INSUFFICIENT_DATA` | Resumen de la salud de la métrica | Hay que revisar números a mano |
+| Acción SNS | Avisa al equipo | La alarma cambia de estado y nadie se entera |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Crear una alarma**
+
+Se activa cuando la **suma** de `Pedidos` en un minuto supera 10:
+
+```bash
+aws cloudwatch put-metric-alarm --alarm-name pico-pedidos --namespace Tienda --metric-name Pedidos --dimensions Name=Entorno,Value=dev --statistic Sum --period 60 --evaluation-periods 1 --threshold 10 --comparison-operator GreaterThanThreshold
+aws cloudwatch describe-alarms --alarm-names pico-pedidos --query 'MetricAlarms[0].[AlarmName,Threshold]' --output text
+```
+
+```salida
+pico-pedidos	10.0
+```
+
+**Ejemplo 2 · Ver cómo evalúa**
+
+Los pedidos publicados en el tema 3 suman 12 en el último minuto, más de 10. Esperamos a que la alarma evalúe:
+
+```bash
+for i in $(seq 30); do [ "$(aws cloudwatch describe-alarms --alarm-names pico-pedidos --query 'MetricAlarms[0].StateValue' --output text)" = ALARM ] && break; sleep 2; done
+aws cloudwatch describe-alarms --alarm-names pico-pedidos --query 'MetricAlarms[0].StateValue' --output text
+```
+
+```salida
+ALARM
+```
+
+(Si empiezas aquí, publica antes los valores 5 y 7 del tema 3, o uno mayor que 10.) Una alarma con umbral lejano se queda en `OK`:
+
+```bash
+aws cloudwatch put-metric-alarm --alarm-name calma --namespace Tienda --metric-name Pedidos --dimensions Name=Entorno,Value=dev --statistic Sum --period 60 --evaluation-periods 1 --threshold 1000 --comparison-operator GreaterThanThreshold
+for i in $(seq 30); do [ "$(aws cloudwatch describe-alarms --alarm-names calma --query 'MetricAlarms[0].StateValue' --output text)" = OK ] && break; sleep 2; done
+aws cloudwatch describe-alarms --alarm-names calma --query 'MetricAlarms[0].StateValue' --output text
+```
+
+```salida
+OK
+```
+
+**Ejemplo 3 · Avisar a un equipo**
+
+Conectamos la alarma a un tema SNS con una cola suscrita (como en el módulo 4). Cuando pase a `ALARM`, llegará un mensaje a la cola:
+
+```bash
+t=$(aws sns create-topic --name alertas --query TopicArn --output text)
+q=$(aws sqs create-queue --queue-name avisos-ops --query QueueUrl --output text)
+qa=$(aws sqs get-queue-attributes --queue-url $q --attribute-names QueueArn --query Attributes.QueueArn --output text)
+aws sns subscribe --topic-arn $t --protocol sqs --notification-endpoint $qa --query 'length(SubscriptionArn)>`0`' --output text
+aws cloudwatch put-metric-alarm --alarm-name errores-altos --namespace Tienda --metric-name Errores --statistic Sum --period 60 --evaluation-periods 1 --threshold 0 --comparison-operator GreaterThanThreshold --alarm-actions $t
+aws cloudwatch describe-alarms --alarm-names errores-altos --query 'MetricAlarms[0].AlarmActions[0]' --output text
+```
+
+```salida
+True
+arn:aws:sns:us-east-1:000000000000:alertas
+```
+
+La alarma `errores-altos` salta cuando hay **más de 0** errores en un minuto, y su acción es publicar en `alertas`.
+
+**Ejemplo 4 · Que llegue el aviso**
+
+La métrica `Errores` ya tiene un valor 1 (tema 3), así que la alarma pasará a `ALARM`. Esperamos el mensaje en la cola y lo leemos:
+
+```bash
+for i in $(seq 30); do m=$(aws sqs receive-message --queue-url $q --query 'Messages[0].Body' --output text); [ "$m" != None ] && break; sleep 2; done
+echo "$m" | jq -r '.Subject'
+echo "$m" | jq -r '.Message | fromjson | [.AlarmName, .NewStateValue] | @tsv'
+```
+
+```salida
+ALARM: "errores-altos"
+errores-altos	ALARM
+```
+
+Todo el camino funciona: una línea `ERROR` en los registros → métrica `Errores` → alarma → tema SNS → cola del equipo. En AWS real, en vez de una cola suscribirías un correo, un chat o una función que abra un incidente.
+
+#### Comprueba que funciona
+
+1. Crea una alarma para `Latencia` con promedio mayor que 250 y comprueba su estado.
+2. Fuerza el estado a mano con `aws cloudwatch set-alarm-state --alarm-name <nombre> --state-value ALARM --state-reason prueba` y comprueba que llega el aviso a la cola.
+3. **Rompe y comprueba · 2 min:** predice en qué estado queda una alarma sobre una métrica que no recibe datos. Queda en `INSUFFICIENT_DATA`: no hay datos para decidir, ni `OK` ni `ALARM`. Compruébalo con una alarma sobre `Fantasma`.
+
+**Si no ves eso:** si la alarma no cambia de estado, comprueba que el espacio de nombres, el nombre de la métrica y las **dimensiones** son idénticos a los de los datos; si no llega el mensaje a la cola, revisa que la suscripción SNS apunta al ARN de la cola y que la alarma lleva `--alarm-actions` con el ARN del tema (no el nombre).
+
+**Para ir más allá:** [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Sintaxis de filtros de registros](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html) · [Métricas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html) · [Alarmas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)

@@ -1054,4 +1054,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl08-rutas': 'API Gateway: rutas, parámetros y cuerpos',
   'fl08-productos': 'API de productos con DynamoDB',
   'fl08-rest-cors': 'API REST y CORS',
+  'fl09-registros': 'CloudWatch Logs: grupos, flujos y eventos',
+  'fl09-buscar': 'CloudWatch Logs: buscar',
+  'fl09-metricas': 'CloudWatch: métricas',
+  'fl09-alarmas': 'CloudWatch: alarmas',
 };
