@@ -5805,6 +5805,24 @@
         "title": "Volver atrás, varios entornos y buenas prácticas",
         "fragment": "tema-4-volver-atras-varios-entornos-y-buenas-practicas"
       }
+    ],
+    "19": [
+      {
+        "title": "La arquitectura y la base de datos",
+        "fragment": "tema-1-la-arquitectura-y-la-base-de-datos"
+      },
+      {
+        "title": "La API y la entrada HTTP",
+        "fragment": "tema-2-la-api-y-la-entrada-http"
+      },
+      {
+        "title": "Endurecer para producción: red, escalado y presupuesto",
+        "fragment": "tema-3-endurecer-para-produccion-red-escalado-y-presupuesto"
+      },
+      {
+        "title": "Operar: actualizar sin cortes, copias de seguridad y caídas",
+        "fragment": "tema-4-operar-actualizar-sin-cortes-copias-de-seguridad-y-caidas"
+      }
     ]
   },
   "linux": {

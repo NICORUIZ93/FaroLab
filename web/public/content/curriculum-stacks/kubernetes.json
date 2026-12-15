@@ -989,6 +989,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "19",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "La arquitectura y la base de datos",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 1,
+      "fragment": "tema-1-la-arquitectura-y-la-base-de-datos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La API y la entrada HTTP",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 2,
+      "fragment": "tema-2-la-api-y-la-entrada-http"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Endurecer para producción: red, escalado y presupuesto",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 3,
+      "fragment": "tema-3-endurecer-para-produccion-red-escalado-y-presupuesto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Operar: actualizar sin cortes, copias de seguridad y caídas",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-operar-actualizar-sin-cortes-copias-de-seguridad-y-caidas"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

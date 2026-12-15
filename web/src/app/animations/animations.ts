@@ -181,6 +181,7 @@ import { KM15_BASICO, KM15_CHART, KM15_PUBLICAR, KM15_VALUES } from './codigo-vi
 import { KM16_BASE, KM16_COMPONENTES, KM16_GENERADORES, KM16_OVERLAYS } from './codigo-vivo/kubernetes-m16';
 import { KM17_DEBUG, KM17_DIAGNOSTICO, KM17_METRICAS, KM17_REGISTROS } from './codigo-vivo/kubernetes-m17';
 import { KM18_APPLICATION, KM18_CICLO, KM18_INSTALAR, KM18_REVERTIR } from './codigo-vivo/kubernetes-m18';
+import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/kubernetes-m19';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1204,4 +1205,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km18-application': { title: ANIMATION_TITLES['km18-application'], component: CodigoVivoComponent, inputs: { config: KM18_APPLICATION } },
   'km18-ciclo': { title: ANIMATION_TITLES['km18-ciclo'], component: CodigoVivoComponent, inputs: { config: KM18_CICLO } },
   'km18-revertir': { title: ANIMATION_TITLES['km18-revertir'], component: CodigoVivoComponent, inputs: { config: KM18_REVERTIR } },
+  'km19-bd': { title: ANIMATION_TITLES['km19-bd'], component: CodigoVivoComponent, inputs: { config: KM19_BD } },
+  'km19-api': { title: ANIMATION_TITLES['km19-api'], component: CodigoVivoComponent, inputs: { config: KM19_API } },
+  'km19-produccion': { title: ANIMATION_TITLES['km19-produccion'], component: CodigoVivoComponent, inputs: { config: KM19_PRODUCCION } },
+  'km19-operar': { title: ANIMATION_TITLES['km19-operar'], component: CodigoVivoComponent, inputs: { config: KM19_OPERAR } },
 };

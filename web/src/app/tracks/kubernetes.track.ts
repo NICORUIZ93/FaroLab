@@ -134,4 +134,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Qué pasa con un kubectl scale manual si la Application tiene selfHeal?', '¿Por qué en GitOps se vuelve atrás con git revert y no con un botón de rollback?'],
     ['GitOps', 'Argo CD', 'Gitea', 'Kustomize', 'CI/CD'],
     'Repositorio GitOps y Applications de la Tienda Aurora en ~/labs/kubernetes/aurora/gitops'),
+  m(19, 'Proyecto final: la Tienda Aurora en producción', 'Proyecto final', 'Experto', '3 h 10 min', '#475569',
+    'Junta todo el curso: PostgreSQL en un StatefulSet con disco propio, una API REST con PostgREST, Ingress, Pod Security restricted, NetworkPolicies, HPA y PDB declarados con Kustomize; y opéralo: actualización sin cortes medida, copia de seguridad con pg_dump y recuperación tras la caída de la base de datos.',
+    ['La arquitectura y la base de datos', 'La API y la entrada HTTP', 'Endurecer para producción: red, escalado y presupuesto', 'Operar: actualizar sin cortes, copias de seguridad y caídas'],
+    ['Despliega la tienda completa y comprueba que solo la API llega a la base de datos', 'Actualiza la API midiendo que ninguna petición falle'],
+    ['¿Por qué preStop y minReadySeconds evitan errores 502 durante una actualización?', '¿Qué protege la copia de seguridad que el PVC no protege?'],
+    ['Proyecto final', 'PostgreSQL', 'PostgREST', 'Producción', 'Kustomize'],
+    'La Tienda Aurora completa en ~/labs/kubernetes/aurora/final'),
 ];

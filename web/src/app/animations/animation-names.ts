@@ -1014,4 +1014,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km18-application': 'Kubernetes: la primera Application',
   'km18-ciclo': 'Kubernetes: el ciclo GitOps',
   'km18-revertir': 'Kubernetes: revertir y varios entornos',
+  'km19-bd': 'Proyecto final: la base de datos',
+  'km19-api': 'Proyecto final: la API',
+  'km19-produccion': 'Proyecto final: endurecer',
+  'km19-operar': 'Proyecto final: operar',
 };
