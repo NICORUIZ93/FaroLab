@@ -34,5 +34,8 @@
  },
  "6": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f $(docker volume ls -q) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
+ },
+ "7": {
+  "antes": "pkill -f '[c]ompose watch'; docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f $(docker volume ls -q) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }

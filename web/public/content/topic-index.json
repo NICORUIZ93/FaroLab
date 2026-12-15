@@ -3658,16 +3658,20 @@
     ],
     "7": [
       {
-        "title": "Límites de CPU y memoria (cgroups) y cómo detectar OOMKilled (código 137)",
-        "fragment": "tema-1-limites-de-cpu-y-memoria-cgroups-y-como-detectar-oomkilled-codigo-137"
+        "title": "El healthcheck de tu propia API y el reinicio automático",
+        "fragment": "tema-1-el-healthcheck-de-tu-propia-api-y-el-reinicio-automatico"
       },
       {
-        "title": "Rotación de logs para no llenar el disco del servidor",
-        "fragment": "tema-2-rotacion-de-logs-para-no-llenar-el-disco-del-servidor"
+        "title": "Secretos en Compose",
+        "fragment": "tema-2-secretos-en-compose"
       },
       {
-        "title": "El problema del PID 1, señales SIGTERM y procesos zombis (--init)",
-        "fragment": "tema-3-el-problema-del-pid-1-senales-sigterm-y-procesos-zombis-init"
+        "title": "Perfiles y tareas de un solo uso",
+        "fragment": "tema-3-perfiles-y-tareas-de-un-solo-uso"
+      },
+      {
+        "title": "Compose Watch: el código llega solo al contenedor",
+        "fragment": "tema-4-compose-watch-el-codigo-llega-solo-al-contenedor"
       }
     ],
     "8": [

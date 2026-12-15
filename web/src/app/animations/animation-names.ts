@@ -886,4 +886,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk06-comandos': 'Docker Compose: logs, exec, down y down -v',
   'dk06-healthcheck': 'Docker Compose: depends_on con service_healthy',
   'dk06-variables': 'Docker Compose: variables, .env y compose.override.yaml',
+  'dk07-salud-api': 'Docker Compose: el healthcheck de la API',
+  'dk07-secretos': 'Docker Compose: la contraseña como secreto',
+  'dk07-perfiles': 'Docker Compose: perfiles y tareas con run --rm',
+  'dk07-watch': 'Docker Compose Watch: el código llega solo al contenedor',
 };

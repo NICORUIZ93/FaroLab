@@ -149,6 +149,7 @@ import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './co
 import { DK04_BIND, DK04_POSTGRES, DK04_RESPALDO, DK04_VOLUMEN } from './codigo-vivo/docker-m04';
 import { DK05_AISLAMIENTO, DK05_BRIDGE, DK05_DIAGNOSTICO, DK05_DNS } from './codigo-vivo/docker-m05';
 import { DK06_COMANDOS, DK06_COMPOSE, DK06_HEALTHCHECK, DK06_VARIABLES } from './codigo-vivo/docker-m06';
+import { DK07_PERFILES, DK07_SALUD_API, DK07_SECRETOS, DK07_WATCH } from './codigo-vivo/docker-m07';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1044,4 +1045,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk06-comandos': { title: ANIMATION_TITLES['dk06-comandos'], component: CodigoVivoComponent, inputs: { config: DK06_COMANDOS } },
   'dk06-healthcheck': { title: ANIMATION_TITLES['dk06-healthcheck'], component: CodigoVivoComponent, inputs: { config: DK06_HEALTHCHECK } },
   'dk06-variables': { title: ANIMATION_TITLES['dk06-variables'], component: CodigoVivoComponent, inputs: { config: DK06_VARIABLES } },
+  'dk07-salud-api': { title: ANIMATION_TITLES['dk07-salud-api'], component: CodigoVivoComponent, inputs: { config: DK07_SALUD_API } },
+  'dk07-secretos': { title: ANIMATION_TITLES['dk07-secretos'], component: CodigoVivoComponent, inputs: { config: DK07_SECRETOS } },
+  'dk07-perfiles': { title: ANIMATION_TITLES['dk07-perfiles'], component: CodigoVivoComponent, inputs: { config: DK07_PERFILES } },
+  'dk07-watch': { title: ANIMATION_TITLES['dk07-watch'], component: CodigoVivoComponent, inputs: { config: DK07_WATCH } },
 };
