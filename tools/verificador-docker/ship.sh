@@ -2,7 +2,7 @@
 # ship.sh <modulo> "<mensaje>": publica un capítulo de Docker ya verificado.
 # Si el capítulo cambió desde su última verificación sin fallos, la repite; luego registra las animaciones,
 # comprueba tipos con tsc (segundos, en vez de ng build), sincroniza índices, valida y sube a main.
-set -e; cd /home/claude/farolab; m=$1; md=web/public/content/docker/modulo-$m.md
+set -e; cd /home/claude/farolab; m=$1; tools/verificador-docker/motor.sh >/dev/null; md=web/public/content/docker/modulo-$m.md
 if [ ! -e /tmp/vdock/ok-$(python3 tools/verificador-docker/verif.py $md --sello) ]; then
   python3 tools/verificador-docker/verif.py $md | tail -1 | tee /tmp/r.txt; grep -q "FALLOS: 0" /tmp/r.txt
 else echo "verificado (sin cambios desde la última corrida)"; fi

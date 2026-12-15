@@ -902,4 +902,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk10-capabilities': 'Docker: --cap-drop ALL y devolver solo lo justo',
   'dk10-solo-lectura': 'Docker: --read-only con tmpfs donde hace falta',
   'dk10-privilegios': 'Docker: no-new-privileges, docker.sock y --privileged',
+  'dk11-hadolint': 'Docker: revisar el Dockerfile con Hadolint',
+  'dk11-trivy': 'Docker: vulnerabilidades con Trivy y su corrección',
+  'dk11-sbom': 'Docker: el SBOM con Syft',
+  'dk11-cosign': 'Docker: firmar y verificar imágenes con Cosign',
 };

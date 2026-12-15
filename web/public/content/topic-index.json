@@ -3730,16 +3730,20 @@
     ],
     "11": [
       {
-        "title": "Por qué colocar un Reverse Proxy (Nginx / Caddy / Traefik) delante de tu API",
-        "fragment": "tema-1-por-que-colocar-un-reverse-proxy-nginx-caddy-traefik-delante-de-tu-api"
+        "title": "Revisar el Dockerfile con Hadolint",
+        "fragment": "tema-1-revisar-el-dockerfile-con-hadolint"
       },
       {
-        "title": "Balanceo entre múltiples réplicas con Docker Compose (--scale)",
-        "fragment": "tema-2-balanceo-entre-multiples-replicas-con-docker-compose-scale"
+        "title": "Encontrar y corregir vulnerabilidades con Trivy",
+        "fragment": "tema-2-encontrar-y-corregir-vulnerabilidades-con-trivy"
       },
       {
-        "title": "Certificados TLS en contenedores y cabeceras HTTPS modernas",
-        "fragment": "tema-3-certificados-tls-en-contenedores-y-cabeceras-https-modernas"
+        "title": "SBOM: el inventario de tu imagen",
+        "fragment": "tema-3-sbom-el-inventario-de-tu-imagen"
+      },
+      {
+        "title": "Firmar imágenes con Cosign",
+        "fragment": "tema-4-firmar-imagenes-con-cosign"
       }
     ],
     "12": [

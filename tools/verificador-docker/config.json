@@ -58,5 +58,16 @@
  },
  "10": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; true"
+ },
+ "11": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; /home/claude/farolab/tools/verificador-docker/ca-base.sh aquasec/trivy:0.77.0 nginx:1.30-alpine >/dev/null",
+  "ignorar": [
+   "CVE-",
+   "Total:",
+   "│",
+   "digest: sha256",
+   "code ",
+   "WARNING"
+  ]
  }
 }

@@ -153,6 +153,7 @@ import { DK07_PERFILES, DK07_SALUD_API, DK07_SECRETOS, DK07_WATCH } from './codi
 import { DK08_DIGEST, DK08_LOGIN, DK08_NOMBRES, DK08_REGISTRO } from './codigo-vivo/docker-m08';
 import { DK09_CPU, DK09_EVENTOS, DK09_MEMORIA, DK09_REGISTROS } from './codigo-vivo/docker-m09';
 import { DK10_CAPABILITIES, DK10_PRIVILEGIOS, DK10_SIN_ROOT, DK10_SOLO_LECTURA } from './codigo-vivo/docker-m10';
+import { DK11_COSIGN, DK11_HADOLINT, DK11_SBOM, DK11_TRIVY } from './codigo-vivo/docker-m11';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1064,4 +1065,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk10-capabilities': { title: ANIMATION_TITLES['dk10-capabilities'], component: CodigoVivoComponent, inputs: { config: DK10_CAPABILITIES } },
   'dk10-solo-lectura': { title: ANIMATION_TITLES['dk10-solo-lectura'], component: CodigoVivoComponent, inputs: { config: DK10_SOLO_LECTURA } },
   'dk10-privilegios': { title: ANIMATION_TITLES['dk10-privilegios'], component: CodigoVivoComponent, inputs: { config: DK10_PRIVILEGIOS } },
+  'dk11-hadolint': { title: ANIMATION_TITLES['dk11-hadolint'], component: CodigoVivoComponent, inputs: { config: DK11_HADOLINT } },
+  'dk11-trivy': { title: ANIMATION_TITLES['dk11-trivy'], component: CodigoVivoComponent, inputs: { config: DK11_TRIVY } },
+  'dk11-sbom': { title: ANIMATION_TITLES['dk11-sbom'], component: CodigoVivoComponent, inputs: { config: DK11_SBOM } },
+  'dk11-cosign': { title: ANIMATION_TITLES['dk11-cosign'], component: CodigoVivoComponent, inputs: { config: DK11_COSIGN } },
 };
