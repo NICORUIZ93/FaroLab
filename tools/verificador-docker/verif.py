@@ -38,7 +38,8 @@ class Shell:
 {cmd}
 __rc=$?; pwd > {self.dir}/cwd; for __v in $(compgen -v | grep -E '^[a-z][a-z0-9_]*$'); do declare -p $__v; done > {self.dir}/env 2>/dev/null; export -p | grep -v -E ' (BASHOPTS|BASH_VERSINFO|EUID|PPID|SHELLOPTS|UID|_)=' >> {self.dir}/env; exit $__rc'''
         try:
-            p = subprocess.run(['bash', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', timeout=timeout, stdin=subprocess.DEVNULL)
+            p = subprocess.run(['bash', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', timeout=timeout, stdin=subprocess.DEVNULL,
+                               env=dict(os.environ, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='push.negotiate', GIT_CONFIG_VALUE_0='false'))  # git como en una máquina recién instalada (sin la config del proxy de este entorno)
             out = p.stdout
         except subprocess.TimeoutExpired as e:
             out = (e.stdout or b'').decode() if isinstance(e.stdout, bytes) else (e.stdout or '')
@@ -137,7 +138,7 @@ def main():
         if b['lang'] in ('bash', 'sh') and not nombre_archivo(b['prev']):
             salida = ''
             for c in comandos(b['code']):
-                o = sh.run(c)
+                o = sh.run(c, timeout=900 if re.search(r"helm (install|upgrade)", c) else 240)
                 salida += o if o.endswith('\n') or not o else o + '\n'
                 if re.search(r'docker (run|start|restart)\b.*\s-d\b|compose .*up\b.*-d', c): time.sleep(1.5)
             ultimo = salida; continue

@@ -5787,6 +5787,24 @@
         "title": "kubectl debug: entrar donde no hay shell",
         "fragment": "tema-4-kubectl-debug-entrar-donde-no-hay-shell"
       }
+    ],
+    "18": [
+      {
+        "title": "Qué es GitOps e instalar Argo CD",
+        "fragment": "tema-1-que-es-gitops-e-instalar-argo-cd"
+      },
+      {
+        "title": "Un repositorio Git y la primera Application",
+        "fragment": "tema-2-un-repositorio-git-y-la-primera-application"
+      },
+      {
+        "title": "El ciclo GitOps: cambiar en Git, corregir derivas y borrar",
+        "fragment": "tema-3-el-ciclo-gitops-cambiar-en-git-corregir-derivas-y-borrar"
+      },
+      {
+        "title": "Volver atrás, varios entornos y buenas prácticas",
+        "fragment": "tema-4-volver-atras-varios-entornos-y-buenas-practicas"
+      }
     ]
   },
   "linux": {

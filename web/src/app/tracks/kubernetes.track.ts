@@ -127,4 +127,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Por qué un Pod en Pending no tiene registros y dónde se ve la causa?', '¿Qué aporta --target a un contenedor efímero?'],
     ['Logs', 'Eventos', 'Métricas', 'Prometheus', 'kubectl debug'],
     'Diagnóstico y depuración de la Tienda Aurora en ~/labs/kubernetes/aurora/observar'),
+  m(18, 'GitOps con Argo CD', 'GitOps con Argo CD', 'Experto', '3 h', '#475569',
+    'Haz de Git la única forma de cambiar el clúster: instala Argo CD con Helm, monta un repositorio Gitea dentro del clúster, declara Applications que se sincronizan solas desde overlays de Kustomize, comprueba selfHeal y prune, vuelve atrás con git revert y despliega varios entornos desde un mismo repositorio.',
+    ['Qué es GitOps e instalar Argo CD', 'Un repositorio Git y la primera Application', 'El ciclo GitOps: cambiar en Git, corregir derivas y borrar', 'Volver atrás, varios entornos y buenas prácticas'],
+    ['Despliega la tienda desde Git y cambia sus réplicas solo con commits', 'Revierte un commit dañino y comprueba que el clúster vuelve al estado anterior'],
+    ['¿Qué pasa con un kubectl scale manual si la Application tiene selfHeal?', '¿Por qué en GitOps se vuelve atrás con git revert y no con un botón de rollback?'],
+    ['GitOps', 'Argo CD', 'Gitea', 'Kustomize', 'CI/CD'],
+    'Repositorio GitOps y Applications de la Tienda Aurora en ~/labs/kubernetes/aurora/gitops'),
 ];

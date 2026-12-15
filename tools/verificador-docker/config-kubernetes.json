@@ -54,7 +54,7 @@
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
  },
  "18": {
-  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
+  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh; export KUBECONFIG=/etc/rancher/k3s/k3s.yaml; helm uninstall argocd -n argocd >/dev/null 2>&1; kubectl delete ns argocd git >/dev/null 2>&1; kubectl get crd -o name | grep argoproj | xargs -r kubectl delete >/dev/null 2>&1; helm repo remove argo >/dev/null 2>&1; /opt/k3s/bin/crictl --runtime-endpoint unix:///run/k3s/containerd/containerd.sock pull docker.io/library/redis:8.6.4-alpine >/dev/null 2>&1; /opt/k3s/bin/ctr -a /run/k3s/containerd/containerd.sock -n k8s.io images tag --force docker.io/library/redis:8.6.4-alpine ecr-public.aws.com/docker/library/redis:8.6.4-alpine >/dev/null 2>&1; true  # ecr-public limita las descargas desde este entorno compartido: la misma imagen oficial llega por el espejo de Docker Hub"
  },
  "19": {
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"

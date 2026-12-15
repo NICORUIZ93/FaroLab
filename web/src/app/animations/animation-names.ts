@@ -1010,4 +1010,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km17-metricas': 'Kubernetes: métricas',
   'km17-diagnostico': 'Kubernetes: diagnosticar fallos',
   'km17-debug': 'Kubernetes: kubectl debug',
+  'km18-instalar': 'Kubernetes: instalar Argo CD',
+  'km18-application': 'Kubernetes: la primera Application',
+  'km18-ciclo': 'Kubernetes: el ciclo GitOps',
+  'km18-revertir': 'Kubernetes: revertir y varios entornos',
 };
