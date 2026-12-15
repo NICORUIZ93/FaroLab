@@ -236,7 +236,8 @@ for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
       errors.push(`HTML crudo peligroso (<script>/<iframe>) sin comillas invertidas en ${entry.name}/${file}`);
     }
 
-    if (/\/Users\/nicolasruiz\b|\/Volumes\/|\/home\/estudiante\/|\/tmp\/(?:stage|ngp)\//i.test(raw)) {
+    // /Volumes/ (discos de macOS) va sin /i: /var/lib/docker/volumes/ es una ruta real de Docker, no personal
+    if (/\/Users\/nicolasruiz\b|\/home\/estudiante\/|\/tmp\/(?:stage|ngp)\//i.test(raw) || /\/Volumes\//.test(raw)) {
       errors.push(`Ruta personal o de entorno fantasma filtrada en ${entry.name}/${file}`);
     }
 

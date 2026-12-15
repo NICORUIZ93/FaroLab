@@ -53,7 +53,7 @@ docker ps -a --filter name=aurora-web --format '{{.Names}} · {{.Status}}'
 ```
 
 ```salida
-1361af5c6ada1c5bd242c94622d7820903d52d3c13f67ac17a40422e1f75ad83
+3cbb83e49e307586e14f97e839c87c1303156c0424045379665340d3a93d31d4
 aurora-web · Created
 ```
 
@@ -156,12 +156,12 @@ docker logs --tail 3 aurora-web
 ```
 
 ```salida
-b87d40ee7af27f97a58144fa433b60f4693cdeb3317883935aeb8aa8120c4c8c
+d2bd39cef90418d0e561fc86c85cfe60e649f3d2fa92d2187dcb0e5b572cc030
 200
 404
-172.17.0.1 - - [15/Dec/2026:01:58:04 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.5.0" "-"
-172.17.0.1 - - [15/Dec/2026:01:58:04 +0000] "GET /no-existe HTTP/1.1" 404 153 "-" "curl/8.5.0" "-"
-2026/12/15 01:58:04 [error] 21#21: *2 open() "/usr/share/nginx/html/no-existe" failed (2: No such file or directory), client: 172.17.0.1, server: localhost, request: "GET /no-existe HTTP/1.1", host: "localhost:8080"
+172.17.0.1 - - [15/Dec/2026:02:31:51 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.5.0" "-"
+2026/12/15 02:31:51 [error] 21#21: *2 open() "/usr/share/nginx/html/no-existe" failed (2: No such file or directory), client: 172.17.0.1, server: localhost, request: "GET /no-existe HTTP/1.1", host: "localhost:8080"
+172.17.0.1 - - [15/Dec/2026:02:31:51 +0000] "GET /no-existe HTTP/1.1" 404 153 "-" "curl/8.5.0" "-"
 ```
 
 `-w '%{http_code}'` hace que `curl` imprima solo el código HTTP. En el registro aparecen las dos peticiones con su código, y la línea `[error]` cuenta que Nginx no encontró el archivo `no-existe`. Ese registro llegó a `docker logs` porque la imagen oficial manda sus registros a la pantalla.
@@ -194,10 +194,10 @@ docker inspect aurora-web --format 'Comando: {{json .Config.Cmd}} · Puertos: {{
 
 ```salida
 PID                 COMMAND
-28996               nginx
-29039               nginx
-29040               nginx
-Estado: running · Inicio: 2026-12-15T01:58:03.324211861Z
+26494               nginx
+26539               nginx
+26540               nginx
+Estado: running · Inicio: 2026-12-15T02:31:49.386053677Z
 Comando: ["nginx","-g","daemon off;"] · Puertos: {"80/tcp":[{"HostIp":"","HostPort":"8080"}]}
 ```
 
@@ -254,6 +254,8 @@ Creamos una página en tu carpeta y la copiamos al contenedor.
 
 ```html
 <!-- Página de prueba: la copiamos al contenedor con docker cp -->
+<!-- meta charset: sin ella el navegador muestra «CafÃ©» en vez de «Café» -->
+<meta charset="utf-8">
 <h1>Ofertas de la semana</h1>
 <p>Café de Huila 500 g: $18.900</p>
 ```
@@ -266,8 +268,10 @@ curl -s http://localhost:8080/ofertas.html
 ```
 
 ```salida
-d9f7790e51fa131684bf2dac91548260b4275f43ff65b0f2bd2ddd648adf2855
+6cb87455c4526603063f1c2f5ea51397b593e8bbebf057e47201cf088f31c434
 <!-- Página de prueba: la copiamos al contenedor con docker cp -->
+<!-- meta charset: sin ella el navegador muestra «CafÃ©» en vez de «Café» -->
+<meta charset="utf-8">
 <h1>Ofertas de la semana</h1>
 <p>Café de Huila 500 g: $18.900</p>
 ```
@@ -366,11 +370,11 @@ docker rm -f inestable
 ```
 
 ```salida
-da5e2f5d599078f0d770306ebe22509d04402c03e5985d3eb8ec03132df13b39
-arranco 01:58:07
-arranco 01:58:07
-arranco 01:58:08
-arranco 01:58:08
+a50c100e73a88507609918c091de6c302cdd34edad0765ae540c24fde2641a01
+arranco 02:31:53
+arranco 02:31:54
+arranco 02:31:54
+arranco 02:31:54
 Reinicios: 3 · Estado: exited · Código: 1
 inestable
 ```
@@ -394,7 +398,7 @@ docker inspect aurora-web --format 'Tras docker stop → Estado: {{.State.Status
 ```
 
 ```salida
-ab197b3480a85b664431ef0a5abcb614d5b9501b8e0b7dd637f3ed2ed3bd2ab2
+f9ae0ecb4cac42dde47ff6bbd4bf59c738de56cfcbaf386bebde7db7f7e38a10
 Tras la caída → Reinicios: 1 · Estado: running
 aurora-web
 Tras docker stop → Estado: exited
@@ -416,9 +420,9 @@ docker ps -a --filter name=temporal --format '{{.Names}} · {{.Status}}'
 temporal-2 · Exited (0) Less than a second ago
 temporal-1 · Exited (0) Less than a second ago
 Deleted Containers:
-f4e7cac6a71727c5b11eafe45beb90640d8e53aa275b374f24023b849687c81c
-2b95b1d5706459d61de790673cd3bf3ff512c12c830f9a6d296b950fc965c52c
-ab197b3480a85b664431ef0a5abcb614d5b9501b8e0b7dd637f3ed2ed3bd2ab2
+7eb7a931685fb64538698f7e81ce47a6bc2bb1789084b59eed8b88447f60d640
+6b62ed839d4e8777e5deb57d2f7284823e27f507947539b72b198fa4ba9461c7
+f9ae0ecb4cac42dde47ff6bbd4bf59c738de56cfcbaf386bebde7db7f7e38a10
 
 Total reclaimed space: 57.34kB
 ```

@@ -3604,16 +3604,20 @@
     ],
     "4": [
       {
-        "title": "Red bridge personalizada y resolución automática por nombre DNS",
-        "fragment": "tema-1-red-bridge-personalizada-y-resolucion-automatica-por-nombre-dns"
+        "title": "Por qué se pierden los datos y qué es un volumen",
+        "fragment": "tema-1-por-que-se-pierden-los-datos-y-que-es-un-volumen"
       },
       {
-        "title": "Segmentación frontend/backend y redes internas sin acceso a internet",
-        "fragment": "tema-2-segmentacion-frontend-backend-y-redes-internas-sin-acceso-a-internet"
+        "title": "PostgreSQL 18 con un volumen",
+        "fragment": "tema-2-postgresql-18-con-un-volumen"
       },
       {
-        "title": "Diagnóstico de red entre contenedores (ping, nc, DNS y puertos)",
-        "fragment": "tema-3-diagnostico-de-red-entre-contenedores-ping-nc-dns-y-puertos"
+        "title": "Bind mounts: tu carpeta dentro del contenedor",
+        "fragment": "tema-3-bind-mounts-tu-carpeta-dentro-del-contenedor"
+      },
+      {
+        "title": "tmpfs, respaldo y restauración de un volumen",
+        "fragment": "tema-4-tmpfs-respaldo-y-restauracion-de-un-volumen"
       }
     ],
     "5": [

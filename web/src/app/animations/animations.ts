@@ -146,6 +146,7 @@ import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVID
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
+import { DK04_BIND, DK04_POSTGRES, DK04_RESPALDO, DK04_VOLUMEN } from './codigo-vivo/docker-m04';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1029,4 +1030,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk03-cache': { title: ANIMATION_TITLES['dk03-cache'], component: CodigoVivoComponent, inputs: { config: DK03_CACHE } },
   'dk03-dockerignore': { title: ANIMATION_TITLES['dk03-dockerignore'], component: CodigoVivoComponent, inputs: { config: DK03_DOCKERIGNORE } },
   'dk03-multistage': { title: ANIMATION_TITLES['dk03-multistage'], component: CodigoVivoComponent, inputs: { config: DK03_MULTISTAGE } },
+  'dk04-volumen': { title: ANIMATION_TITLES['dk04-volumen'], component: CodigoVivoComponent, inputs: { config: DK04_VOLUMEN } },
+  'dk04-postgres': { title: ANIMATION_TITLES['dk04-postgres'], component: CodigoVivoComponent, inputs: { config: DK04_POSTGRES } },
+  'dk04-bind': { title: ANIMATION_TITLES['dk04-bind'], component: CodigoVivoComponent, inputs: { config: DK04_BIND } },
+  'dk04-respaldo': { title: ANIMATION_TITLES['dk04-respaldo'], component: CodigoVivoComponent, inputs: { config: DK04_RESPALDO } },
 };

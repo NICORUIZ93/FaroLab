@@ -874,4 +874,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk03-cache': 'Docker: el orden del Dockerfile decide qué sale de la caché',
   'dk03-dockerignore': 'Docker: .dockerignore deja fuera node_modules y secretos',
   'dk03-multistage': 'Docker: multi-stage, compilar en grande y publicar en pequeño',
+  'dk04-volumen': 'Docker: los datos sobreviven en un volumen',
+  'dk04-postgres': 'Docker: PostgreSQL 18 con su volumen',
+  'dk04-bind': 'Docker: bind mounts para editar en vivo',
+  'dk04-respaldo': 'Docker: tmpfs, respaldo con tar y con pg_dump',
 };

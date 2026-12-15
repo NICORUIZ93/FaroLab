@@ -19,5 +19,14 @@
    "npm notice",
    "up to date"
   ]
+ },
+ "4": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f $(docker volume ls -q) >/dev/null 2>&1",
+  "ignorar": [
+   "ready to accept"
+  ]
+ },
+ "1": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1"
  }
 }
