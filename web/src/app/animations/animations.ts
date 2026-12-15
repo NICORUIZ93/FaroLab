@@ -160,6 +160,7 @@ import { DK14_CI, DK14_ESCANEO, DK14_PUBLICAR, DK14_RELEASE } from './codigo-viv
 import { DK15_BALANCEO, DK15_ENDURECER, DK15_PROXY, DK15_TLS } from './codigo-vivo/docker-m15';
 import { DK16_DAEMON, DK16_LOGS, DK16_REINICIOS, DK16_SECRETOS } from './codigo-vivo/docker-m16';
 import { DK17_CGROUPS, DK17_NAMESPACES, DK17_OCI, DK17_OVERLAY } from './codigo-vivo/docker-m17';
+import { DK18_CODIGOS, DK18_DISCO, DK18_RED, DK18_ROLLBACK } from './codigo-vivo/docker-m18';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1099,4 +1100,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk17-cgroups': { title: ANIMATION_TITLES['dk17-cgroups'], component: CodigoVivoComponent, inputs: { config: DK17_CGROUPS } },
   'dk17-overlay': { title: ANIMATION_TITLES['dk17-overlay'], component: CodigoVivoComponent, inputs: { config: DK17_OVERLAY } },
   'dk17-oci': { title: ANIMATION_TITLES['dk17-oci'], component: CodigoVivoComponent, inputs: { config: DK17_OCI } },
+  'dk18-codigos': { title: ANIMATION_TITLES['dk18-codigos'], component: CodigoVivoComponent, inputs: { config: DK18_CODIGOS } },
+  'dk18-red': { title: ANIMATION_TITLES['dk18-red'], component: CodigoVivoComponent, inputs: { config: DK18_RED } },
+  'dk18-disco': { title: ANIMATION_TITLES['dk18-disco'], component: CodigoVivoComponent, inputs: { config: DK18_DISCO } },
+  'dk18-rollback': { title: ANIMATION_TITLES['dk18-rollback'], component: CodigoVivoComponent, inputs: { config: DK18_ROLLBACK } },
 };

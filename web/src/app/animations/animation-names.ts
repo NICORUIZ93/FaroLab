@@ -930,4 +930,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk17-cgroups': 'Docker: cgroups, los límites escritos en archivos',
   'dk17-overlay': 'Docker: overlayfs y copiar al escribir',
   'dk17-oci': 'Docker: OCI, containerd y runc',
+  'dk18-codigos': 'Docker: leer el código de salida',
+  'dk18-red': 'Docker: «está corriendo pero no responde»',
+  'dk18-disco': 'Docker: medir y limpiar con filtros',
+  'dk18-rollback': 'Docker: actualizar y volver atrás',
 };

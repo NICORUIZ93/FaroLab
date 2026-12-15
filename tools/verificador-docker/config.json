@@ -87,5 +87,8 @@
  },
  "17": {
   "antes": "/home/claude/farolab/tools/verificador-docker/daemon-prod.sh off >/dev/null; docker rm -f $(docker ps -aq) >/dev/null 2>&1"
+ },
+ "18": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }

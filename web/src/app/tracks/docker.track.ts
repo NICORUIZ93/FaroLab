@@ -127,4 +127,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿En qué se diferencia un contenedor de una máquina virtual?', '¿Por qué reiniciar dockerd con live-restore no detiene los contenedores?'],
     ['namespaces', 'cgroups', 'overlayfs', 'OCI', 'containerd'],
     'Script de cgroups y explorador de imágenes OCI que muestran un contenedor por dentro'),
+  m(18, 'Diagnóstico avanzado y mantenimiento', 'Diagnóstico', 'Experto', '2 h 40 min', '#475569',
+    'Resuelve con método los problemas reales: qué significa cada código de salida, una API que corre pero no responde, servicios que no se encuentran por la red, un disco que se llena, y actualizaciones con detección de versiones rotas y vuelta atrás.',
+    ['Un contenedor que no arranca: leer el código de salida', '«Está corriendo pero no responde»: depurar la red', 'El disco se llena: medir y limpiar con filtros', 'Actualizar sin sustos: versiones fijas, recreación y vuelta atrás'],
+    ['Diagnostica cuatro contenedores fallidos solo con docker inspect', 'Despliega una versión rota con --wait y vuelve atrás'],
+    ['¿Qué diferencia hay entre los códigos 126, 127 y 137?', '¿Por qué una API que escucha en 127.0.0.1 no responde por el puerto publicado?'],
+    ['exit codes', 'netstat', 'prune', 'rollback', 'compose --wait'],
+    'Diagnóstico de fallas reales y despliegue con vuelta atrás de la Tienda Aurora'),
 ];

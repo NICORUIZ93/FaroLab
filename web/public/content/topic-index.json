@@ -3853,6 +3853,24 @@
         "title": "OCI, containerd y runc: quién arranca tu contenedor",
         "fragment": "tema-4-oci-containerd-y-runc-quien-arranca-tu-contenedor"
       }
+    ],
+    "18": [
+      {
+        "title": "Un contenedor que no arranca: leer el código de salida",
+        "fragment": "tema-1-un-contenedor-que-no-arranca-leer-el-codigo-de-salida"
+      },
+      {
+        "title": "«Está corriendo pero no responde»: depurar la red",
+        "fragment": "tema-2-esta-corriendo-pero-no-responde-depurar-la-red"
+      },
+      {
+        "title": "El disco se llena: medir y limpiar con filtros",
+        "fragment": "tema-3-el-disco-se-llena-medir-y-limpiar-con-filtros"
+      },
+      {
+        "title": "Actualizar sin sustos: versiones fijas, recreación y vuelta atrás",
+        "fragment": "tema-4-actualizar-sin-sustos-versiones-fijas-recreacion-y-vuelta-atras"
+      }
     ]
   },
   "ecuaciones-diferenciales": {

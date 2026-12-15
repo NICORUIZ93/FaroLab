@@ -937,6 +937,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "18",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Un contenedor que no arranca: leer el código de salida",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 1,
+      "fragment": "tema-1-un-contenedor-que-no-arranca-leer-el-codigo-de-salida"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "«Está corriendo pero no responde»: depurar la red",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 2,
+      "fragment": "tema-2-esta-corriendo-pero-no-responde-depurar-la-red"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El disco se llena: medir y limpiar con filtros",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 3,
+      "fragment": "tema-3-el-disco-se-llena-medir-y-limpiar-con-filtros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Actualizar sin sustos: versiones fijas, recreación y vuelta atrás",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-actualizar-sin-sustos-versiones-fijas-recreacion-y-vuelta-atras"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
