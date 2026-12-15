@@ -46,6 +46,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Texto que parece HTML con un ataque: onerror correría código si se interpretara
   comentario = signal('<b>¡Buen producto!</b><img src="x" onerror="alert(1)">');
 }
 ```
@@ -53,6 +54,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- {{ }} siempre muestra texto: las etiquetas se ven, nunca se ejecutan -->
 <p>{{ comentario() }}</p>
 ```
 
@@ -76,6 +78,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Lo que escribe el cliente, letra por letra
   comentario = signal('');
 }
 ```
@@ -83,6 +86,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Cada tecla guarda lo escrito; el párrafo lo muestra como texto -->
 <input (input)="comentario.set($any($event.target).value)" />
 <p>Tu comentario: {{ comentario() }}</p>
 ```
@@ -140,6 +144,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // HTML propio y sin trampas: solo negrita y cursiva
   descripcion = signal('<b>Pan de bono</b> recién horneado, con <i>queso costeño</i>.');
 }
 ```
@@ -147,6 +152,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- [innerHTML] sí interpreta HTML, pasando antes por el sanitizador -->
 <p [innerHTML]="descripcion()"></p>
 ```
 
@@ -172,6 +178,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El mismo texto con trampa del tema 1
   comentario = signal('<b>¡Buen producto!</b><img src="x" onerror="alert(1)">');
 }
 ```
@@ -179,6 +186,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- El sanitizador deja <b> y quita onerror; la consola avisa que limpió algo -->
 <p [innerHTML]="comentario()"></p>
 ```
 
@@ -237,6 +245,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Una dirección que en vez de abrir una página ejecutaría código
   enlace = signal('javascript:alert(1)');
 }
 ```
@@ -244,6 +253,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Angular la convierte en unsafe:javascript:…: el clic no ejecuta nada -->
 <a [href]="enlace()">Ver la oferta</a>
 ```
 
@@ -285,6 +295,7 @@ export class App {
 
 ```html
 <ul>
+  <!-- Las direcciones normales pasan; solo se bloquean los esquemas peligrosos -->
   @for (e of enlaces(); track e) {
     <li><a [href]="e">{{ e }}</a></li>
   }
@@ -347,7 +358,9 @@ import { DomSanitizer } from '@angular/platform-browser';
   templateUrl: './app.html',
 })
 export class App {
+  // DomSanitizer permite saltarse la protección a mano
   private sanitizer = inject(DomSanitizer);
+  // Solo con HTML escrito por ti, nunca con texto de un usuario
   oferta = this.sanitizer.bypassSecurityTrustHtml('<b>Oferta del día:</b> 3 almojábanas por 6000');
 }
 ```
@@ -355,6 +368,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Sin paréntesis: oferta ya es un valor marcado como confiable, no un signal -->
 <p [innerHTML]="oferta"></p>
 ```
 
@@ -380,6 +394,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class App {
   private sanitizer = inject(DomSanitizer);
+  // Error a propósito: confiar en HTML con onerror deja pasar el ataque
   oferta = this.sanitizer.bypassSecurityTrustHtml('<b>Oferta del día</b><img src="x" onerror="alert(\'peligro\')">');
 }
 ```
@@ -442,6 +457,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
+  // Estilos del componente: Angular los inserta con <style>, y la CSP debe permitirlos
   styles: 'h1 { color: #8a4b08; }',
 })
 export class App {}
@@ -450,6 +466,7 @@ export class App {}
 `src/app/app.html`
 
 ```html
+<!-- Basta un título con estilo para ver si la CSP bloquea los estilos -->
 <h1>Panadería La Espiga</h1>
 ```
 
@@ -481,6 +498,7 @@ El título sale negro: el navegador bloqueó el `<style>` que Angular escribió 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+  <!-- ngCspNonce: Angular firma sus <style> con el mismo nonce de la cabecera CSP -->
   <app-root ngCspNonce="espiga123"></app-root>
 </body>
 </html>
@@ -507,6 +525,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    // CSP_NONCE: la otra forma de dar el nonce, desde la configuración
     { provide: CSP_NONCE, useValue: 'espiga123' },
   ],
 };
@@ -572,6 +591,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El comentario con trampa, para probarlo con Trusted Types
   comentario = signal('<b>¡Buen producto!</b><img src="x" onerror="alert(1)">');
 }
 ```
@@ -579,6 +599,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Con Trusted Types, solo pasa HTML que salió del sanitizador de Angular -->
 <p [innerHTML]="comentario()"></p>
 ```
 
@@ -602,9 +623,11 @@ import { Component, ElementRef, viewChild } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Acceso directo al div del DOM
   caja = viewChild.required<ElementRef<HTMLDivElement>>('caja');
 
   pintar() {
+    // Error a propósito: innerHTML a mano se salta a Angular; Trusted Types lo bloquea
     this.caja().nativeElement.innerHTML = '<b>Pan de bono</b>';
   }
 }
@@ -614,6 +637,7 @@ export class App {
 
 ```html
 <button (click)="pintar()">Pintar</button>
+<!-- #caja: el nombre que usa viewChild -->
 <div #caja></div>
 ```
 
@@ -695,6 +719,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
       withFetch(),
+      // Nombres de la cookie y de la cabecera que espera el servidor
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
     ),
   ],
@@ -716,6 +741,7 @@ export class App {
   estado = signal('Sin enviar');
 
   enviar() {
+    // POST al mismo origen: HttpClient copia la cookie XSRF-TOKEN en X-XSRF-TOKEN
     this.http.post('/api/pedidos', { producto: 'Pan de bono' })
       .subscribe(() => this.estado.set('Pedido enviado'));
   }
@@ -725,6 +751,7 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- Al tocarlo sale el POST con la cabecera -->
 <button (click)="enviar()">Enviar pedido</button>
 <p>{{ estado() }}</p>
 ```
@@ -774,8 +801,10 @@ export class App {
 `src/app/app.html`
 
 ```html
+<!-- GET: lectura, no lleva la cabecera -->
 <button (click)="leer()">Leer pedidos (GET)</button>
 <button (click)="enviar()">Enviar pedido (POST)</button>
+<!-- Otro dominio: tampoco la lleva, para no regalar la clave -->
 <button (click)="enviarAOtroSitio()">Enviar a otro sitio (POST)</button>
 ```
 
@@ -806,6 +835,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withFetch(),
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
+      // Error a propósito: pedir protección y quitarla a la vez es una contradicción
       withNoXsrfProtection(),
     ),
   ],
@@ -859,6 +889,7 @@ Más ejemplos, de a un escalón:
 <!doctype html>
 <html lang="es">
 <body>
+  <!-- Página pequeña que el iframe va a mostrar -->
   <p>Panadería La Espiga · Carrera 7 # 45-10, Bogotá</p>
 </body>
 </html>
@@ -874,6 +905,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Un texto normal usado como dirección de iframe
   mapa = signal('/mapa.html');
 }
 ```
@@ -882,6 +914,7 @@ export class App {
 
 ```html
 <h1>Dónde estamos</h1>
+<!-- Error a propósito: un iframe carga código, y Angular no acepta un texto cualquiera (NG0904) -->
 <iframe [src]="mapa()" title="Mapa de la panadería"></iframe>
 ```
 
@@ -912,6 +945,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class App {
   private sanitizer = inject(DomSanitizer);
+  // Dirección propia y fija, marcada como confiable para un iframe
   mapa = this.sanitizer.bypassSecurityTrustResourceUrl('/mapa.html');
 }
 ```
@@ -920,6 +954,7 @@ export class App {
 
 ```html
 <h1>Dónde estamos</h1>
+<!-- Sin paréntesis: ya no es un signal sino el valor confiable -->
 <iframe [src]="mapa" title="Mapa de la panadería"></iframe>
 ```
 

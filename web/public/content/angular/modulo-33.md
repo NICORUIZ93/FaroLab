@@ -132,6 +132,7 @@ import { App } from './app.ts';
 
 test('ver lo que recibe el teléfono', async () => {
   await render(App);
+  // debug imprime el árbol nativo que recibiría el teléfono
   screen.debug();
 });
 ```
@@ -199,7 +200,9 @@ import { Pressable, Text, View } from '@ng-native/components';
 
 @Component({
   selector: 'app-root',
+  // Componentes nativos: se importan como cualquier componente de Angular
   imports: [Pressable, Text, View],
+  // view es la caja, text el texto y pressable lo que se toca; (press) es el clic del teléfono
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>
@@ -208,6 +211,7 @@ import { Pressable, Text, View } from '@ng-native/components';
       </pressable>
     </view>
   `,
+  // CSS que Angular Native traduce a estilos nativos
   styles: `
     :host { flex: 1; }
     .body { flex: 1; justify-content: center; gap: 12px; padding: 24px; }
@@ -248,10 +252,12 @@ import { App } from './app.ts';
 
 test('tres toques', async () => {
   await render(App);
+  // userEvent imita a una persona tocando la pantalla
   const usuario = userEvent.setup();
   await usuario.press(screen.getByRole('button'));
   await usuario.press(screen.getByRole('button'));
   await usuario.press(screen.getByRole('button'));
+  // El árbol después de los tres toques: debe decir Pedidos: 3
   screen.debug();
 });
 ```
@@ -312,6 +318,7 @@ import { Text, TextInput, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Text, TextInput, View],
+  // [(value)] une el campo con el signal en las dos direcciones
   template: `
     <view class="body">
       <text-input placeholder="Tu nombre" [(value)]="nombre" />
@@ -324,6 +331,7 @@ import { Text, TextInput, View } from '@ng-native/components';
   `,
 })
 export class App {
+  // Lo escrito en el text-input queda aquí
   protected readonly nombre = signal('');
 }
 ```
@@ -337,6 +345,7 @@ import { App } from './app.ts';
 
 test('escribir Ana', async () => {
   await render(App);
+  // type escribe letra por letra, como en el teclado del teléfono
   await userEvent.setup().type(screen.getByPlaceholderText('Tu nombre'), 'Ana');
   screen.debug();
 });
@@ -367,6 +376,7 @@ import { Text, TextInput, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Text, TextInput, View],
+  // (changeText) avisa cada cambio con el texto directo, sin $event.target
   template: `
     <view class="body">
       <text-input placeholder="Tu nombre" [(value)]="nombre" (changeText)="cambios.set(cambios() + 1)" />
@@ -450,6 +460,7 @@ import { Pressable, Text, View } from '@ng-native/components';
       </pressable>
     </view>
   `,
+  // Los mismos estilos de siempre; aquí se revisa cómo llegan al botón
   styles: `
     :host { flex: 1; }
     .body { flex: 1; justify-content: center; gap: 12px; padding: 24px; }
@@ -473,7 +484,9 @@ import { App } from './app.ts';
 test('el botón es café', async () => {
   await render(App);
   const boton = screen.getByRole('button');
+  // props muestra los estilos ya traducidos al formato nativo
   console.log(boton.props);
+  // Los colores llegan como rgb(…)
   expect(boton.props['backgroundColor']).toBe('rgb(138, 75, 8)');
 });
 ```
@@ -518,6 +531,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
+  // El botón con su color de fondo de la panadería
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>
@@ -595,6 +609,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
+  // Error a propósito: un botón que solo dice «+» no le dice nada al lector de pantalla
   template: `
     <view class="body">
       <text>Panes de bono: {{ panes() }}</text>
@@ -622,6 +637,7 @@ import { App } from './app.ts';
 
 test('el botón se llama «Agregar pan de bono»', async () => {
   await render(App);
+  // Busca el botón por el nombre que oiría el lector
   await userEvent.setup().press(screen.getByRole('button', { name: 'Agregar pan de bono' }));
   expect(screen.getByText('Panes de bono: 1')).toBeTruthy();
   screen.debug();
@@ -658,6 +674,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
+  // accessibilityLabel le da el nombre que se oye, distinto del «+» que se ve
   template: `
     <view class="body">
       <text>Panes de bono: {{ panes() }}</text>
@@ -734,6 +751,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
+  // La panadería del tema 3, la que la prueba vieja no conoce
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>
@@ -764,6 +782,7 @@ import { render, screen, userEvent } from '@ng-native/testing';
 import { expect, test } from 'vitest';
 import { App } from './app.ts';
 
+// Prueba de la plantilla: busca textos que ya no existen
 test('counts taps', async () => {
   await render(App);
 
@@ -804,6 +823,7 @@ import { App } from './app.ts';
 test('cuenta los pedidos', async () => {
   await render(App);
 
+  // Sin accessibilityLabel, el nombre del botón es su texto
   await userEvent.setup().press(screen.getByRole('button', { name: 'Pedidos: 0' }));
 
   expect(screen.getByText('Pedidos: 1')).toBeTruthy();
@@ -860,6 +880,7 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
+  // Error a propósito: <View> con mayúscula; en el template los elementos van en minúscula
   template: `
     <View class="body">
       <text class="title">Panadería La Espiga</text>
@@ -905,6 +926,7 @@ import { Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Text, View],
+  // Error a propósito: <button> y (click) son de la web; en el teléfono no existen
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>

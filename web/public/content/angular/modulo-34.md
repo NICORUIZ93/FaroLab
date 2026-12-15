@@ -63,6 +63,7 @@ El idioma de la página, el texto de Inicio y de la página «no encontrada», l
 
 ```html
 <!doctype html>
+<!-- lang=es: el lector de pantalla lee con voz en español -->
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -80,6 +81,7 @@ El idioma de la página, el texto de Inicio y de la página «no encontrada», l
 `src/app/inicio/inicio.html`
 
 ```html
+<!-- Página de inicio: se carga con component porque es la primera que se ve -->
 <h1>Panadería La Espiga</h1>
 <p>Pan fresco todos los días.</p>
 ```
@@ -87,6 +89,7 @@ El idioma de la página, el texto de Inicio y de la página «no encontrada», l
 `src/app/no-encontrada/no-encontrada.html`
 
 ```html
+<!-- Página para cualquier dirección que no esté en las rutas -->
 <p>Esta página no existe.</p>
 ```
 
@@ -98,7 +101,9 @@ import { Inicio } from './inicio/inicio';
 import { NoEncontrada } from './no-encontrada/no-encontrada';
 
 export const routes: Routes = [
+  // Inicio va en el paquete inicial; el resto se descarga al visitarse
   { path: '', component: Inicio },
+  // loadComponent: cada página es un archivo aparte
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
   { path: 'productos/:id', loadComponent: () => import('./detalle/detalle').then(m => m.Detalle) },
   { path: 'carrito', loadComponent: () => import('./carrito-pagina/carrito-pagina').then(m => m.CarritoPagina) },
@@ -117,6 +122,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // withComponentInputBinding: el :id de la dirección llega como input
     provideRouter(routes, withComponentInputBinding()),
   ]
 };
@@ -130,6 +136,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  // El menú usa routerLink y marca la página actual con routerLinkActive
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -142,12 +149,15 @@ export class App {}
 ```html
 <header class="barra">
   <span class="marca">La Espiga</span>
+  <!-- aria-label nombra el menú para el lector de pantalla -->
   <nav aria-label="Principal">
+    <!-- exact: Inicio solo se marca en / y no en todas las páginas -->
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/productos" routerLinkActive="activo">Productos</a>
   </nav>
 </header>
 <main>
+  <!-- Aquí se dibuja la página de la dirección actual -->
   <router-outlet />
 </main>
 ```
@@ -224,6 +234,7 @@ Los colores de la panadería en variables, y la barra con Flexbox.
 `src/styles.css`
 
 ```css
+/* Colores de la marca en variables: se cambian en un solo lugar */
 :root {
   --espiga: #8a4b08;
   --crema: #fff7ec;
@@ -234,11 +245,13 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--crema); 
 `src/app/app.css`
 
 ```css
+/* flex-wrap: en el celular el menú baja a otra línea en vez de salirse */
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--espiga); color: #fff; }
 .marca { font-weight: bold; font-size: 1.25rem; }
 nav { display: flex; gap: 16px; }
 nav a { color: #fff; }
 .activo { font-weight: bold; text-decoration: underline; }
+/* El contenido no pasa de 960 px y queda centrado */
 main { max-width: 960px; margin: 0 auto; padding: 16px; }
 ```
 
@@ -260,6 +273,7 @@ Tres tarjetas escritas a mano (en el tema 3 llegarán del JSON) y la cuadrícula
 
 ```html
 <h1>Productos</h1>
+<!-- Datos fijos solo para ver la cuadrícula; el tema 3 los trae del JSON -->
 <ul class="catalogo">
   <li class="tarjeta"><h2>Pan de bono</h2><p>2500</p></li>
   <li class="tarjeta"><h2>Almojábana</h2><p>2200</p></li>
@@ -270,6 +284,7 @@ Tres tarjetas escritas a mano (en el tema 3 llegarán del JSON) y la cuadrícula
 `src/app/productos/productos.css`
 
 ```css
+/* auto-fill + minmax: caben tantas columnas de 180 px como permita el ancho */
 .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; padding: 0; list-style: none; }
 .tarjeta { padding: 16px; border: 1px solid #e0c9a6; border-radius: 8px; background: #fff; }
 .tarjeta h2 { margin: 0 0 8px; font-size: 1.1rem; }
@@ -326,6 +341,7 @@ La forma de un producto, los datos y la lista que los pide.
 `src/app/producto.ts`
 
 ```ts
+// La forma de cada producto: la usan el catálogo, el detalle y el carrito
 export interface Producto {
   id: number;
   nombre: string;
@@ -355,6 +371,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
+    // Se registra ya para poder sumar el interceptor del tema 7
     provideHttpClient(withFetch()),
   ]
 };
@@ -375,6 +392,7 @@ import { Producto } from '../producto';
   templateUrl: './productos.html',
 })
 export class Productos {
+  // httpResource pide el JSON y expone isLoading, error y value
   productos = httpResource<Producto[]>(() => '/api/productos.json');
 }
 ```
@@ -383,6 +401,7 @@ export class Productos {
 
 ```html
 <h1>Productos</h1>
+<!-- Orden recomendado: cargando, error y por último los datos -->
 @if (productos.isLoading()) {
   <p>Cargando…</p>
 } @else if (productos.error()) {
@@ -392,6 +411,7 @@ export class Productos {
   <ul class="catalogo">
     @for (p of productos.value(); track p.id) {
       <li class="tarjeta">
+        <!-- La dirección se arma con el id: /productos/1 -->
         <h2><a [routerLink]="['/productos', p.id]">{{ p.nombre }}</a></h2>
         <p>{{ p.precio }}</p>
       </li>
@@ -427,11 +447,13 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 
+// Registra los datos de formato de Colombia (punto de miles)
 registerLocaleData(localeEsCo);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // LOCALE_ID: los pipes formatean en español de Colombia
     { provide: LOCALE_ID, useValue: 'es-CO' },
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch()),
@@ -449,6 +471,7 @@ import { RouterLink } from '@angular/router';
 import { Producto } from '../producto';
 
 @Component({
+  // CurrencyPipe se importa para usar | currency en la plantilla
   imports: [RouterLink, CurrencyPipe],
   selector: 'app-productos',
   styleUrl: './productos.css',
@@ -473,6 +496,7 @@ export class Productos {
     @for (p of productos.value(); track p.id) {
       <li class="tarjeta">
         <h2><a [routerLink]="['/productos', p.id]">{{ p.nombre }}</a></h2>
+        <!-- COP con $ y sin decimales: 2500 se ve $ 2.500 -->
         <p>{{ p.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
       </li>
     }
@@ -532,7 +556,9 @@ import { Producto } from '../producto';
   templateUrl: './detalle.html',
 })
 export class Detalle {
+  // El id llega de la dirección, siempre como texto
   id = input.required<string>();
+  // Cuando cambia el id, httpResource pide el archivo nuevo solo
   producto = httpResource<Producto>(() => '/api/productos/' + this.id() + '.json');
 }
 ```
@@ -540,6 +566,7 @@ export class Detalle {
 `src/app/detalle/detalle.html`
 
 ```html
+<!-- Un id que no existe responde 404 y cae aquí -->
 @if (producto.error()) {
   <p>Ese producto no existe.</p>
 } @else if (producto.hasValue()) {
@@ -602,11 +629,14 @@ import { Producto } from './producto';
 
 @Service()
 export class Carrito {
+  // Arranca con lo guardado en localStorage
   private readonly _items = signal<Producto[]>(JSON.parse(localStorage.getItem('carrito') ?? '[]'));
+  // Afuera solo se lee; los cambios pasan por agregar y quitar
   readonly items = this._items.asReadonly();
   readonly total = computed(() => this._items().reduce((suma, p) => suma + p.precio, 0));
 
   constructor() {
+    // Cada cambio del carrito se guarda solo
     effect(() => localStorage.setItem('carrito', JSON.stringify(this._items())));
   }
 
@@ -638,6 +668,7 @@ import { Carrito } from './carrito';
   styleUrl: './app.css',
 })
 export class App {
+  // El menú lee el mismo carrito que el detalle y la página del carrito
   carrito = inject(Carrito);
 }
 ```
@@ -650,6 +681,7 @@ export class App {
   <nav aria-label="Principal">
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/productos" routerLinkActive="activo">Productos</a>
+    <!-- El número se actualiza solo porque items() es un signal -->
     <a routerLink="/carrito" routerLinkActive="activo">Carrito ({{ carrito.items().length }})</a>
   </nav>
 </header>
@@ -689,6 +721,7 @@ import { Producto } from '../producto';
 })
 export class Detalle {
   id = input.required<string>();
+  // El detalle escribe en el carrito compartido
   carrito = inject(Carrito);
   producto = httpResource<Producto>(() => '/api/productos/' + this.id() + '.json');
 }
@@ -702,6 +735,7 @@ export class Detalle {
 } @else if (producto.hasValue()) {
   <h1>{{ producto.value().nombre }}</h1>
   <p>Precio: {{ producto.value().precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
+  <!-- Agrega el producto que se está viendo -->
   <button (click)="carrito.agregar(producto.value())">Agregar al carrito</button>
 }
 ```
@@ -736,6 +770,7 @@ import { Carrito } from '../carrito';
   templateUrl: './carrito-pagina.html',
 })
 export class CarritoPagina {
+  // La página del carrito lista y quita productos del mismo servicio
   carrito = inject(Carrito);
 }
 ```
@@ -744,12 +779,14 @@ export class CarritoPagina {
 
 ```html
 <h1>Carrito</h1>
+<!-- track $index: puede haber dos productos iguales -->
 @for (p of carrito.items(); track $index) {
   <p>{{ p.nombre }} · {{ p.precio | currency: 'COP' : 'symbol-narrow' : '1.0-0' }} <button (click)="carrito.quitar(p.id)">Quitar</button></p>
 } @empty {
   <p>El carrito está vacío.</p>
 }
 <p>Total: {{ carrito.total() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
+<!-- Solo se puede pedir con algo en el carrito -->
 @if (carrito.items().length > 0) {
   <a routerLink="/pedido">Hacer el pedido</a>
 }
@@ -814,6 +851,7 @@ CREATE src/app/pedido-guard.ts (130 bytes)
 import { CanActivateFn } from '@angular/router';
 
 export const pedidoGuard: CanActivateFn = (route, state) => {
+  // Así lo genera ng g guard: deja pasar siempre
   return true;
 };
 ```
@@ -834,6 +872,7 @@ import { Carrito } from './carrito';
 export const pedidoGuard: CanActivateFn = () => {
   const carrito = inject(Carrito);
   const router = inject(Router);
+  // Con el carrito vacío no deja entrar y manda a /carrito
   return carrito.items().length > 0 ? true : router.parseUrl('/carrito');
 };
 ```
@@ -851,6 +890,7 @@ export const routes: Routes = [
   { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
   { path: 'productos/:id', loadComponent: () => import('./detalle/detalle').then(m => m.Detalle) },
   { path: 'carrito', loadComponent: () => import('./carrito-pagina/carrito-pagina').then(m => m.CarritoPagina) },
+  // canActivate: el guard decide antes de cargar la página del pedido
   { path: 'pedido', canActivate: [pedidoGuard], loadComponent: () => import('./pedido/pedido').then(m => m.Pedido) },
   { path: '**', component: NoEncontrada },
 ];
@@ -918,6 +958,7 @@ import { Carrito } from '../carrito';
 export class Pedido {
   carrito = inject(Carrito);
   modelo = signal({ nombre: '', correo: '' });
+  // Signal Forms: reglas para nombre y correo
   datos = form(this.modelo, (campo) => {
     required(campo.nombre);
     required(campo.correo);
@@ -933,7 +974,9 @@ export class Pedido {
 <p>Total: {{ carrito.total() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</p>
 <label>Nombre <input [formField]="datos.nombre" /></label>
 <label>Correo <input type="email" [formField]="datos.correo" /></label>
+<!-- El aviso espera a que la persona salga del campo -->
 @if (datos.correo().invalid() && datos.correo().touched()) { <p>Escribe un correo válido</p> }
+<!-- El botón se enciende solo cuando todo cumple las reglas -->
 <button [disabled]="datos().invalid()">Enviar pedido</button>
 ```
 
@@ -978,6 +1021,7 @@ export class Pedido {
   });
   mensaje = signal('');
 
+  // Al enviar: mensaje de gracias y carrito vacío
   enviar() {
     this.mensaje.set('Gracias, ' + this.modelo().nombre + '. Tu pedido de ' + this.carrito.total() + ' va en camino.');
     this.carrito.vaciar();
@@ -990,6 +1034,7 @@ export class Pedido {
 
 ```html
 <h1>Tu pedido</h1>
+<!-- Después de enviar se ve el mensaje en vez del formulario -->
 @if (mensaje()) {
   <p>{{ mensaje() }}</p>
 } @else {
@@ -1059,6 +1104,7 @@ CREATE src/app/registro-interceptor.ts (153 bytes)
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
+  // Así lo genera ng g interceptor: deja pasar la petición sin tocarla
   return next(req);
 };
 ```
@@ -1077,6 +1123,7 @@ import { tap } from 'rxjs';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
+    // tap mira la respuesta sin cambiarla: registra cada error HTTP en la consola
     tap({ error: (error) => console.error('Error HTTP', error.status, req.url) }),
   );
 };
@@ -1101,6 +1148,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     { provide: LOCALE_ID, useValue: 'es-CO' },
     provideRouter(routes, withComponentInputBinding()),
+    // El interceptor queda en el camino de todas las peticiones
     provideHttpClient(withFetch(), withInterceptors([registroInterceptor])),
   ]
 };
@@ -1161,12 +1209,14 @@ import { TestBed } from '@angular/core/testing';
 import { Carrito } from './carrito';
 
 describe('Carrito', () => {
+  // Cada prueba empieza con el carrito vacío
   beforeEach(() => localStorage.clear());
 
   it('suma y quita', () => {
     const carrito = TestBed.inject(Carrito);
     carrito.agregar({ id: 1, nombre: 'Pan de bono', precio: 2500 });
     carrito.agregar({ id: 3, nombre: 'Mantecada', precio: 3000 });
+    // 2500 + 3000: el computed sumó solo
     expect(carrito.total()).toBe(5500);
     carrito.quitar(3);
     expect(carrito.total()).toBe(2500);
@@ -1184,6 +1234,7 @@ import { pedidoGuard } from './pedido-guard';
 
 describe('pedidoGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) =>
+    // Los guards usan inject: la prueba los corre dentro de un contexto de inyección
     TestBed.runInInjectionContext(() => pedidoGuard(...guardParameters));
   const ruta = {} as ActivatedRouteSnapshot;
   const estado = {} as RouterStateSnapshot;
@@ -1232,6 +1283,7 @@ describe('Pedido', () => {
     const { fixture } = await render(Pedido);
     TestBed.inject(Carrito).agregar({ id: 1, nombre: 'Pan de bono', precio: 2500 });
     await fixture.whenStable();
+    // Busca el botón como lo haría una persona
     const boton = screen.getByRole('button', { name: 'Enviar pedido' }) as HTMLButtonElement;
     expect(boton.disabled).toBe(true);
 
@@ -1260,6 +1312,7 @@ describe('registroInterceptor', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(withInterceptors([registroInterceptor])), provideHttpClientTesting()],
     });
+    // El espía cuenta las llamadas a console.error sin ensuciar la salida
     const espia = vi.spyOn(console, 'error').mockImplementation(() => {});
     TestBed.inject(HttpClient).get('/api/productos/9.json').subscribe({ error: () => {} });
     TestBed.inject(HttpTestingController).expectOne('/api/productos/9.json').flush('', { status: 404, statusText: 'Not Found' });
@@ -1346,6 +1399,7 @@ import { App } from './app';
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      // Error a propósito: falta provideRouter y routerLink no encuentra ActivatedRoute (NG0201)
       imports: [App],
     })
       .compileComponents();
@@ -1394,6 +1448,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      // provideRouter([]) da lo que routerLink necesita, sin rutas reales
       providers: [provideRouter([])],
     })
       .compileComponents();
@@ -1451,6 +1506,7 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
+  // La prueba generada se cambia por una que revisa lo propio de la tienda
   it('muestra el carrito en el menú', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

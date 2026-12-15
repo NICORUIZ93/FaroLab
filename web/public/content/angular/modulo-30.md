@@ -44,6 +44,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El contador que suben los botones de la plantilla
   unidades = signal(0);
 }
 ```
@@ -52,6 +53,7 @@ export class App {
 
 ```html
 <h1>Pan de bono</h1>
+<!-- Error a propósito: un div con (click) no recibe foco con Tab ni responde a Enter -->
 <div (click)="unidades.set(unidades() + 1)">Agregar</div>
 <p>Unidades: {{ unidades() }}</p>
 ```
@@ -72,6 +74,7 @@ Con el mouse funciona: un clic dio «Unidades: 1». Pero en la prueba, tres Tab 
 
 ```html
 <h1>Pan de bono</h1>
+<!-- Un button de verdad: Tab llega, Enter y Espacio lo activan y el lector dice «botón» -->
 <button (click)="unidades.set(unidades() + 1)">Agregar</button>
 <p>Unidades: {{ unidades() }}</p>
 ```
@@ -92,9 +95,11 @@ El primer Tab llevó el foco al botón; Enter sumó 1 y Espacio sumó otro. El l
 
 ```html
 <h1>Pan de bono</h1>
+<!-- alt describe la foto para quien no la ve -->
 <img src="pan-de-bono.jpg" alt="Pan de bono recién horneado" />
 <button (click)="unidades.set(unidades() + 1)">Agregar</button>
 <p>Unidades: {{ unidades() }}</p>
+<!-- El label envuelve el campo: el lector lo anuncia y un clic en el texto enfoca el campo -->
 <label>Correo para avisarte <input type="email" /></label>
 ```
 
@@ -151,6 +156,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-inicio',
+  // tabindex="-1": el título puede recibir el foco por código, pero Tab no se detiene en él
   template: `<h1 tabindex="-1">Inicio</h1><p>Bienvenido a La Espiga.</p>`,
 })
 export class Inicio {}
@@ -163,6 +169,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-productos',
+  // Mismo patrón: cada página empieza con su h1 enfocable
   template: `<h1 tabindex="-1">Productos</h1><button>Agregar pan de bono</button>`,
 })
 export class Productos {}
@@ -176,6 +183,7 @@ import { Inicio } from './inicio';
 import { Productos } from './productos';
 
 export const routes: Routes = [
+  // Dos páginas para probar a dónde va el foco al navegar
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
 ];
@@ -189,6 +197,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  // Sin manejo del foco: al cambiar de página el foco se queda en el enlace
   imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
 })
@@ -202,6 +211,7 @@ export class App {}
   <a routerLink="/">Inicio</a>
   <a routerLink="/productos">Productos</a>
 </nav>
+<!-- main marca el contenido principal; ahí aparece cada página -->
 <main>
   <router-outlet />
 </main>
@@ -237,10 +247,12 @@ export class App {
   private router = inject(Router);
 
   constructor() {
+    // Cada vez que termina una navegación…
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd))
       .subscribe(() => {
         const titulo = document.querySelector('main h1') as HTMLElement | null;
+        // …el foco pasa al h1 de la página nueva y el lector la anuncia
         titulo?.focus();
       });
   }
@@ -301,6 +313,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Controla si el modal está abierto
   abierto = signal(false);
 }
 ```
@@ -310,12 +323,14 @@ export class App {
 ```html
 <button (click)="abierto.set(true)">Hacer pedido</button>
 @if (abierto()) {
+  <!-- role=dialog y aria-labelledby: el lector dice «Confirmar pedido, diálogo» -->
   <div role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
     <h2 id="titulo-modal">Confirmar pedido</h2>
     <button (click)="abierto.set(false)">Confirmar</button>
     <button (click)="abierto.set(false)">Cancelar</button>
   </div>
 }
+<!-- Problema: sin trampa de foco, Tab sale del modal y llega a este enlace -->
 <a href="/ayuda">Ayuda</a>
 ```
 
@@ -338,6 +353,7 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'app-root',
+  // CdkTrapFocus viene de @angular/cdk/a11y
   imports: [CdkTrapFocus],
   templateUrl: './app.html',
 })
@@ -352,6 +368,7 @@ export class App {
 <button (click)="abierto.set(true)">Hacer pedido</button>
 @if (abierto()) {
   <div role="dialog" aria-modal="true" aria-labelledby="titulo-modal"
+       <!-- La trampa mantiene el Tab dentro; AutoCapture mete el foco al abrir; Escape cierra -->
        cdkTrapFocus [cdkTrapFocusAutoCapture]="true" (keydown.escape)="abierto.set(false)">
     <h2 id="titulo-modal">Confirmar pedido</h2>
     <button (click)="abierto.set(false)">Confirmar</button>
@@ -418,6 +435,7 @@ import { Component, signal } from '@angular/core';
 export class App {
   cantidad = signal(0);
 
+  // Solo cambia el número: el anuncio lo hace aria-live en la plantilla
   agregar() {
     this.cantidad.update(n => n + 1);
   }
@@ -428,6 +446,7 @@ export class App {
 
 ```html
 <button (click)="agregar()">Agregar pan de bono</button>
+<!-- aria-live=polite: el lector lee el cambio cuando termina lo que estaba diciendo -->
 <p aria-live="polite">Carrito: {{ cantidad() }} productos</p>
 ```
 
@@ -453,11 +472,13 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
   templateUrl: './app.html',
 })
 export class App {
+  // LiveAnnouncer anuncia un texto sin mostrarlo en pantalla
   private announcer = inject(LiveAnnouncer);
   cantidad = signal(0);
 
   agregar() {
     this.cantidad.update(n => n + 1);
+    // Lo que se oye puede ser distinto de lo que se ve
     this.announcer.announce('Pan de bono agregado al carrito');
   }
 }
@@ -515,6 +536,7 @@ import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 
 @Component({
   selector: 'app-root',
+  // Las piezas de pestañas de @angular/aria: roles y teclado ya resueltos
   imports: [Tabs, TabList, Tab, TabPanel, TabContent],
   templateUrl: './app.html',
 })
@@ -525,11 +547,13 @@ export class App {}
 
 ```html
 <div ngTabs>
+  <!-- selectedTab elige la pestaña abierta al empezar -->
   <div ngTabList selectedTab="bono">
     <button ngTab value="bono">Pan de bono</button>
     <button ngTab value="almojabana">Almojábana</button>
   </div>
   <div ngTabPanel value="bono">
+    <!-- ngTabContent: el contenido se crea solo cuando su pestaña se abre -->
     <ng-template ngTabContent>Queso costeño y almidón de yuca.</ng-template>
   </div>
   <div ngTabPanel value="almojabana">
@@ -603,6 +627,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // El mismo contador; lo que se revisa aquí es la plantilla
   unidades = signal(0);
 }
 ```
@@ -612,6 +637,7 @@ export class App {
 ```html
 <main>
   <h1>Pan de bono</h1>
+  <!-- Error a propósito: imagen sin alt y botón sin nombre; axe los va a encontrar -->
   <img src="pan-de-bono.jpg" />
   <button (click)="unidades.set(unidades() + 1)"><span class="icono-mas"></span></button>
   <p>Unidades: {{ unidades() }}</p>
@@ -637,8 +663,10 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('la página no tiene problemas de accesibilidad', async ({ page }) => {
   await page.goto('/');
+  // axe revisa la página abierta con sus reglas de accesibilidad
   const resultado = await new AxeBuilder({ page }).analyze();
   const reglasRotas = resultado.violations.map(v => v.id);
+  // La prueba exige cero reglas rotas
   expect(reglasRotas).toEqual([]);
 });
 ```
@@ -683,6 +711,7 @@ Running 1 test using 1 worker
 <main>
   <h1>Pan de bono</h1>
   <img src="pan-de-bono.jpg" alt="Pan de bono recién horneado" />
+  <!-- Arreglado: alt en la imagen y aria-label en el botón de solo ícono -->
   <button (click)="unidades.set(unidades() + 1)" aria-label="Agregar pan de bono"><span class="icono-mas"></span></button>
   <p>Unidades: {{ unidades() }}</p>
 </main>
@@ -742,6 +771,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
+  // Contador para probar la página solo con teclado
   unidades = signal(0);
 }
 ```
@@ -754,7 +784,9 @@ export class App {
   <a href="/pedido">Pedido</a>
 </nav>
 <h1>Pan de bono</h1>
+<!-- Error a propósito: Tab nunca llega a un span -->
 <span (click)="unidades.set(unidades() + 1)">Agregar (span)</span>
+<!-- Este sí se alcanza con Tab y se activa con Enter -->
 <button (click)="unidades.set(unidades() + 1)">Agregar</button>
 <label>Cantidad <input type="number" /></label>
 <p>Unidades: {{ unidades() }}</p>
@@ -777,6 +809,7 @@ En la prueba, Tab recorrió en este orden: «Inicio», «Pedido», «Agregar», 
 `src/styles.css`
 
 ```css
+/* Muestra dónde está el foco cuando se navega con teclado */
 :focus-visible {
   outline: 3px solid #8a4b08;
   outline-offset: 2px;
@@ -833,6 +866,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-boton',
+  // Error a propósito: el lector solo dice «más, botón»
   template: `<button>+</button>`,
 })
 export class Boton {}
@@ -847,6 +881,7 @@ import { Boton } from './boton';
 describe('Boton', () => {
   it('tiene un botón para agregar pan de bono', async () => {
     await render(Boton);
+    // Buscar por rol y nombre falla si el botón no tiene nombre accesible
     expect(screen.getByRole('button', { name: 'Agregar pan de bono' })).toBeTruthy();
   });
 });
@@ -879,6 +914,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-boton',
+  // aria-label le da el nombre que se oye
   template: `<button aria-label="Agregar pan de bono">+</button>`,
 })
 export class Boton {}
@@ -901,6 +937,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-boton',
+  // El nombre se arma con el producto que llega por input
   template: `<button [aria-label]="'Agregar ' + producto()">+</button>`,
 })
 export class Boton {
@@ -916,6 +953,7 @@ import { Boton } from './boton';
 
 describe('Boton', () => {
   it('nombra el producto que agrega', async () => {
+    // inputs pasa el valor del input() en la prueba
     await render(Boton, { inputs: { producto: 'almojábana' } });
     expect(screen.getByRole('button', { name: 'Agregar almojábana' })).toBeTruthy();
   });

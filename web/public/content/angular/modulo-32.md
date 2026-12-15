@@ -157,6 +157,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
+  // La segunda aplicación del workspace: vive en projects/admin y se construye aparte
   template: `<h1>Administración</h1>`,
 })
 export class App {}
@@ -259,6 +260,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
+  // Así lo genera ng g library: prefijo lib- para no chocar con los selectores de las apps
   selector: 'lib-ui-espiga',
   styles: ``,
   template: ` <p>ui-espiga works!</p> `,
@@ -278,6 +280,7 @@ El componente de ejemplo se cambia por una tarjeta con dos `input.required` (cap
 import { Component, input } from '@angular/core';
 
 @Component({
+  // Componente de la librería: no sabe nada de las aplicaciones que lo usan
   selector: 'lib-tarjeta-producto',
   template: `
     <article class="tarjeta">
@@ -287,6 +290,7 @@ import { Component, input } from '@angular/core';
   `,
 })
 export class TarjetaProducto {
+  // Los datos llegan por input: así sirve igual en la tienda y en la administración
   nombre = input.required<string>();
   precio = input.required<number>();
 }
@@ -324,6 +328,7 @@ import { TarjetaProducto } from './ui-espiga';
 describe('TarjetaProducto', () => {
   it('muestra el nombre y el precio', async () => {
     const fixture = TestBed.createComponent(TarjetaProducto);
+    // setInput da valor a los input.required antes de dibujar
     fixture.componentRef.setInput('nombre', 'Pan de bono');
     fixture.componentRef.setInput('precio', 2500);
     await fixture.whenStable();
@@ -380,6 +385,7 @@ La administración importa la tarjeta, pero `dist/ui-espiga` todavía no existe.
 
 ```ts
 import { Component } from '@angular/core';
+// Error a propósito: el alias apunta a dist/ui-espiga, que todavía no existe
 import { TarjetaProducto } from 'ui-espiga';
 
 @Component({
@@ -441,6 +447,7 @@ import { TarjetaProducto } from 'ui-espiga';
 
 @Component({
   selector: 'app-root',
+  // La tienda usa la misma tarjeta que la administración
   imports: [TarjetaProducto],
   template: `
     <h1>Panadería La Espiga</h1>
@@ -529,6 +536,7 @@ CREATE libs/ui-espiga/src/lib/ui-espiga/ui-espiga.ts
 import { Component, input } from '@angular/core';
 
 @Component({
+  // La misma tarjeta, ahora dentro de libs/ en el workspace de Nx
   selector: 'lib-tarjeta-producto',
   template: `
     <article class="tarjeta">
@@ -547,6 +555,7 @@ export class TarjetaProducto {
 
 ```ts
 import { Component } from '@angular/core';
+// En Nx el alias apunta al código fuente: no hay que construir la librería antes
 import { TarjetaProducto } from '@org/ui-espiga';
 
 @Component({
@@ -641,6 +650,7 @@ UPDATE package.json (928 bytes)
 import { Component } from '@angular/core';
 
 @Component({
+  // El remoto: una aplicación aparte que el host carga desde otro servidor
   selector: 'app-pedidos',
   template: `
     <h2>Pedidos</h2>
@@ -686,6 +696,7 @@ import { loadRemoteModule } from '@angular-architects/native-federation';
 export const routes: Routes = [
   {
     path: 'pedidos',
+    // Busca pedidos en federation.manifest.json y carga lo que expone como ./Component
     loadComponent: () => loadRemoteModule('pedidos', './Component').then((m) => m.App),
   },
 ];
@@ -700,6 +711,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-root',
   imports: [RouterLink, RouterOutlet],
+  // Esta ruta trae el remoto; si su servidor está apagado, la navegación falla
   template: `
     <h1>Panadería La Espiga</h1>
     <a routerLink="/pedidos">Ver pedidos</a>
