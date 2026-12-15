@@ -318,37 +318,48 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Ingress: enrutamiento HTTP/HTTPS por dominio y ruta hacia Services ClusterIP",
+     "title": "Namespaces: espacios separados dentro del clúster",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-ingress-enrutamiento-http-https-por-dominio-y-ruta-hacia-services-clusterip"
+      "fragment": "tema-1-namespaces-espacios-separados-dentro-del-cluster"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Gateway API: el estándar moderno para Canary, división de tráfico y roles",
+     "title": "Etiquetas, selectores y anotaciones",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-gateway-api-el-estandar-moderno-para-canary-division-de-trafico-y-roles"
+      "fragment": "tema-2-etiquetas-selectores-y-anotaciones"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Certificados automáticos con cert-manager y renovación sin interrupciones",
+     "title": "ResourceQuota: un techo por namespace",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-certificados-automaticos-con-cert-manager-y-renovacion-sin-interrupciones"
+      "fragment": "tema-3-resourcequota-un-techo-por-namespace"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "LimitRange: valores por defecto y máximos por contenedor",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-limitrange-valores-por-defecto-y-maximos-por-contenedor"
      },
      "sources": [],
      "courseSources": []

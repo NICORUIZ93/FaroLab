@@ -1,269 +1,520 @@
-# Módulo 6: Exposición externa: Ingress, cert-manager (TLS) y Gateway API
+# Módulo 6: Namespaces, etiquetas, cuotas y límites: ordenar un clúster compartido
+
+**Objetivo:** organizar un clúster que comparten varios equipos o entornos: separar recursos con **namespaces**, etiquetar y seleccionar con precisión con **labels**, **selectores** y **annotations**, y repartir la capacidad con **ResourceQuota** (techo total por namespace) y **LimitRange** (valores por defecto y máximos por contenedor).
+
+Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/organizar`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
 ## Aprende construyendo
 
-### Tema 1: Ingress: enrutamiento HTTP/HTTPS por dominio y ruta hacia Services ClusterIP · Intermedio · 40 min
+### Tema 1: Namespaces: espacios separados dentro del clúster · Básico · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- especificar `ingressclassname` (ej. `nginx`): Indica qué Ingress Controller atiende este manifiesto
-- definir reglas por `host` y `pathtype: prefix`: Enrutamiento limpio y explícito
-- añadir sección `tls:` referenciando el secret del certificado gestionado por `cert-manager`: HTTPS automático renovado sin intervención humana
+Un **namespace** es un espacio con nombre dentro del clúster. Sirve para separar equipos (`pagos`, `catalogo`), entornos (`dev`, `staging`) o aplicaciones. Dentro de un namespace los nombres son únicos; en namespaces distintos puede haber dos Deployments `api`.
 
-**Problema real:** Exponer cada servicio con su propia IP pública complica certificados, CORS y costos.
+Lo que **sí** separa un namespace:
 
-**Modelo mental:** El `Ingress` es el directorio en la recepción de un edificio: `tienda.aurora.com/api` va al piso de `aurora-api` y `tienda.aurora.com/` va a `aurora-web`, todo tras una única puerta HTTPS.
+- Los **nombres** de los objetos.
+- Los permisos (RBAC, capítulo 12), las cuotas y los límites (temas 3 y 4).
+- El DNS corto: `api` dentro de su namespace, `api.pagos` desde fuera (capítulo 3).
 
-#### Cómo funciona
+Lo que **no** separa por sí solo: la **red** (un Pod de un namespace puede hablar con cualquier otro, salvo que uses NetworkPolicies, capítulo 13) ni los **nodos** (todos comparten las mismas máquinas).
 
-```mermaid
-flowchart LR
-  Ext["HTTPS tienda.aurora.com/api"] --> Ing["Ingress Controller (TLS)"] --> Svc["Service aurora-api (:80)"]
+No todo vive en un namespace: los **nodos**, los propios namespaces, las *StorageClasses* o los *ClusterRoles* son objetos **del clúster** (*cluster-scoped*).
+
+Para no escribir `-n <namespace>` en cada comando, puedes cambiar el namespace por defecto de tu contexto: `kubectl config set-context --current --namespace=<ns>`.
+
+#### Ejemplos
+
+```animacion
+km06-namespaces
 ```
 
-1. **Especificar `ingressClassName` (ej. `nginx`):** Indica qué Ingress Controller atiende este manifiesto.
-2. **Definir reglas por `host` y `pathType: Prefix`:** Enrutamiento limpio y explícito.
-3. **Añadir sección `tls:` referenciando el Secret del certificado gestionado por `cert-manager`:** HTTPS automático renovado sin intervención humana.
+![Captura real: los namespaces dev y staging tienen cada uno su Deployment api con el mismo nombre, el contexto cambia de namespace por defecto y al borrar dev desaparece todo lo que contenía](./figures/m06-tema1-terminal.png)
 
-#### Conceptos clave
-- **`Ingress`:** Recurso de Kubernetes que define reglas HTTP/HTTPS de entrada (hosts, rutas y TLS) hacia Services internos.
-- **`cert-manager`:** Operador estándar que solicita y renueva certificados Let's Encrypt automáticamente como Secrets TLS.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Namespace | Separa nombres, permisos y cuotas | Todos los equipos se pisan en un solo espacio |
+| `-n` / `--namespace` | Elige el namespace del comando | El comando actúa en el namespace por defecto, quizá el equivocado |
+| `set-context --namespace` | Cambia el namespace por defecto | Hay que repetir `-n` en cada comando |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · El mismo nombre en dos namespaces**
 
-Asegúrate de estar dentro de `~/labs/kubernetes/aurora-k8s` y crea o actualiza `manifests/10-ingress.yaml`:
+`organizar/entornos.yaml`
 
 ```yaml
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: v1
+kind: Namespace
 metadata:
-  name: aurora-ingress
-  namespace: aurora
+  name: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+```
+
+```bash
+mkdir -p ~/labs/kubernetes/aurora/organizar && cd ~/labs/kubernetes/aurora/organizar
+kubectl apply -f entornos.yaml
+kubectl create deployment api --image=nginx:1.30-alpine -n dev > /dev/null
+kubectl create deployment api --image=nginx:1.30-alpine -n staging > /dev/null
+kubectl get deployments -A -l app=api --no-headers | awk '{print $1, $2}'
+```
+
+```salida
+namespace/dev created
+namespace/staging created
+dev api
+staging api
+```
+
+`-A` (`--all-namespaces`) mira todos los namespaces a la vez.
+
+**Ejemplo 2 · Cambiar el namespace por defecto**
+
+```bash
+kubectl config set-context --current --namespace=dev > /dev/null
+kubectl config view --minify -o jsonpath='namespace por defecto: {.contexts[0].context.namespace}{"\n"}'
+kubectl get deployments --no-headers | awk '{print $1}'
+kubectl config set-context --current --namespace=default > /dev/null
+kubectl get deployments 2>&1
+```
+
+```salida
+namespace por defecto: dev
+api
+No resources found in default namespace.
+```
+
+Con `dev` por defecto, `kubectl get deployments` muestra el de `dev`. Volvimos a `default`, donde no hay ninguno. Herramientas como `kubens` hacen este cambio más corto.
+
+**Ejemplo 3 · Qué vive en un namespace y qué no**
+
+```bash
+kubectl api-resources --namespaced=false --no-headers | awk '{print $1}' | grep -xE 'nodes|namespaces|storageclasses|clusterroles|persistentvolumes' | sort -u
+kubectl delete namespace dev
+kubectl get deployments -n dev 2>&1
+```
+
+```salida
+clusterroles
+namespaces
+nodes
+persistentvolumes
+storageclasses
+namespace "dev" deleted
+No resources found in dev namespace.
+```
+
+Borrar un namespace borra **todo** lo que contiene, en cascada. Es la forma más rápida de limpiar un entorno de pruebas… y la más peligrosa en uno real.
+
+#### Comprueba que funciona
+
+1. Crea el namespace `qa` y despliega allí `api`; compruébalo con `kubectl get all -n qa`.
+2. Ejecuta `kubectl get pods -A` y cuenta en cuántos namespaces hay Pods.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si aplicas un manifiesto que dice `namespace: produccion` en su `metadata` y ese namespace no existe. Inténtalo: falla con `namespaces "produccion" not found`. El namespace se crea antes que sus objetos (por eso en el ejemplo 1 va en el mismo archivo, primero).
+
+**Si no ves eso:** si `kubectl delete namespace` se queda esperando mucho tiempo (`Terminating`), algún objeto tiene un *finalizer* que no termina; `kubectl get all -n <ns>` muestra qué queda.
+
+---
+
+### Tema 2: Etiquetas, selectores y anotaciones · Intermedio · 40 min
+
+#### Explicación
+
+Las **etiquetas** (*labels*) son pares clave/valor en `metadata.labels` que sirven para **seleccionar** objetos: los usan Services, Deployments, políticas y `kubectl -l`. Las **anotaciones** (*annotations*) son también clave/valor, pero **no** se usan para seleccionar: guardan información para personas y herramientas (el motivo de un cambio, la URL del repositorio, la configuración de un Ingress).
+
+Kubernetes recomienda un conjunto estándar de etiquetas, que entienden herramientas como Helm o los paneles de observabilidad:
+
+| Etiqueta | Ejemplo |
+|---|---|
+| `app.kubernetes.io/name` | `aurora-api` |
+| `app.kubernetes.io/component` | `backend` |
+| `app.kubernetes.io/part-of` | `tienda-aurora` |
+| `app.kubernetes.io/version` | `1.4.0` |
+| `app.kubernetes.io/managed-by` | `kubectl`, `Helm` |
+
+Los **selectores** tienen dos formas:
+
+- **Por igualdad**: `tier=backend`, `tier!=backend`, varias separadas por comas (Y lógico).
+- **Por conjunto**: `entorno in (dev,staging)`, `entorno notin (prod)`, `canary` (que exista la clave), `!canary` (que no exista).
+
+Para filtrar por **campos** del objeto (no etiquetas) existe `--field-selector`: `status.phase=Running`, `spec.nodeName=…`, `metadata.name=…`.
+
+#### Ejemplos
+
+```animacion
+km06-etiquetas
+```
+
+![Captura real: cuatro Pods con etiquetas recomendadas filtrados con selectores por igualdad, por conjunto y por existencia de clave, y la anotación del repositorio leída con jsonpath](./figures/m06-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Etiquetas recomendadas | Un vocabulario común para personas y herramientas | Cada equipo inventa nombres y nada se puede filtrar en conjunto |
+| Selector por conjunto | Elegir entre varios valores en una sola consulta | Hay que repetir la consulta por cada valor |
+| Anotación | Información que no sirve para seleccionar | Se meten datos largos en etiquetas, que tienen límite de 63 caracteres |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Pods bien etiquetados**
+
+`organizar/pods.yaml`
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: catalogo-v1
+  labels:
+    app.kubernetes.io/name: catalogo
+    app.kubernetes.io/part-of: tienda-aurora
+    app.kubernetes.io/component: backend
+    entorno: dev
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
+    aurora.co/repositorio: "https://github.com/aurora/catalogo"   # para personas y herramientas
 spec:
-  ingressClassName: nginx
-  tls:
-    - hosts: ["tienda.aurora.example"]
-      secretName: aurora-tls-cert
-  rules:
-    - host: tienda.aurora.example
-      http:
-        paths:
-          - path: /api
-            pathType: Prefix
-            backend:
-              service:
-                name: aurora-api
-                port:
-                  number: 80
+  containers: [{name: app, image: alpine:3.25, command: ["sleep", "3600"]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: catalogo-v2-canary
+  labels:
+    app.kubernetes.io/name: catalogo
+    app.kubernetes.io/part-of: tienda-aurora
+    app.kubernetes.io/component: backend
+    entorno: staging
+    canary: "true"
+spec:
+  containers: [{name: app, image: alpine:3.25, command: ["sleep", "3600"]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: tienda-aurora
+    app.kubernetes.io/component: frontend
+    entorno: prod
+spec:
+  containers: [{name: app, image: alpine:3.25, command: ["sleep", "3600"]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reportes
+  labels:
+    app.kubernetes.io/name: reportes
+    app.kubernetes.io/part-of: analitica
+    entorno: dev
+spec:
+  containers: [{name: app, image: alpine:3.25, command: ["sleep", "3600"]}]
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
 
 ```bash
-test -f manifests/10-ingress.yaml && echo "Ingress TLS listo"
+cd ~/labs/kubernetes/aurora/organizar
+kubectl apply -f pods.yaml > /dev/null
+kubectl wait --for=condition=Ready pod/catalogo-v1 pod/catalogo-v2-canary pod/web pod/reportes --timeout=60s > /dev/null
+kubectl get pods -l app.kubernetes.io/part-of=tienda-aurora -L entorno --no-headers | awk '{print $1, $6}'
 ```
 
-Observa cómo conecta directo con el `Service aurora-api` del Módulo 2 y automatiza TLS mediante la anotación de `cert-manager`.
-
-**Salida esperada:**
-```text
-Ingress TLS listo
+```salida
+catalogo-v1 dev
+catalogo-v2-canary staging
+web prod
 ```
 
-> **Trampa común:** Olvidar instalar un Ingress Controller en el clúster: crear solo el YAML `kind: Ingress` sin un controlador instalado no enruta nada.
+**Ejemplo 2 · Selectores por igualdad, por conjunto y por existencia**
 
-**Si algo falla:**
-- **Verificar dirección asignada:** `kubectl -n aurora get ingress aurora-ingress`.
-
-#### Ejercicio verificable 1
-¿Por qué crear un manifiesto `kind: Ingress` por sí solo no sirve tráfico si no existe un Ingress Controller instalado en el clúster?
-
-**Respuesta esperada:** Porque el Ingress es solo una declaración de reglas que necesita un controlador (como Nginx, Envoy o Traefik) para configurar el proxy real
-
-</details>
-
-### Tema 2: Gateway API: el estándar moderno para Canary, división de tráfico y roles · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- conocer la separación `gatewayclass` -> `gateway` -> `httproute`: Mejor gobernanza entre equipos
-- usar `weight: 95` y `weight: 5` en `backendrefs` para entregas canary nativas: Sin anotaciones frágiles
-- adoptar gateway api en proyectos nuevos de kubernetes 1.29+: Futuro oficial de Kubernetes networking
-
-**Problema real:** Cambiar de Nginx Ingress a Envoy obliga a reescribir 40 anotaciones específicas.
-
-**Modelo mental:** Gateway API separa responsabilidades limpiamente: el equipo de plataforma gestiona el `Gateway` (puertos y certificados) y los equipos de producto escriben sus `HTTPRoute` (rutas, cabeceras y pesos Canary 95 % / 5 %).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  GW["Gateway (Plataforma · HTTPS)"] --> HR["HTTPRoute (Equipo App: 95% v1 / 5% v2)"]
+```bash
+echo "backend de la tienda:"; kubectl get pods -l 'app.kubernetes.io/part-of=tienda-aurora,app.kubernetes.io/component=backend' -o name
+echo "dev o staging:"; kubectl get pods -l 'entorno in (dev,staging)' -o name
+echo "todo menos prod:"; kubectl get pods -l 'entorno notin (prod)' -o name
+echo "solo canary:"; kubectl get pods -l canary -o name
+echo "sin canary y de la tienda:"; kubectl get pods -l '!canary,app.kubernetes.io/part-of=tienda-aurora' -o name
 ```
 
-1. **Conocer la separación `GatewayClass` -> `Gateway` -> `HTTPRoute`:** Mejor gobernanza entre equipos.
-2. **Usar `weight: 95` y `weight: 5` en `backendRefs` para entregas Canary nativas:** Sin anotaciones frágiles.
-3. **Adoptar Gateway API en proyectos nuevos de Kubernetes 1.29+:** Futuro oficial de Kubernetes networking.
+```salida
+backend de la tienda:
+pod/catalogo-v1
+pod/catalogo-v2-canary
+dev o staging:
+pod/catalogo-v1
+pod/catalogo-v2-canary
+pod/reportes
+todo menos prod:
+pod/catalogo-v1
+pod/catalogo-v2-canary
+pod/reportes
+solo canary:
+pod/catalogo-v2-canary
+sin canary y de la tienda:
+pod/catalogo-v1
+pod/web
+```
 
-#### Conceptos clave
-- **Gateway API:** API oficial sucesora de Ingress con soporte nativo para división de tráfico ponderada, cabeceras, gRPC y separación de roles.
-- **`HTTPRoute`:** Recurso de Gateway API que define cómo enrutar peticiones HTTP hacia uno o más Services con pesos opcionales.
+**Ejemplo 3 · Anotaciones y selectores de campo**
 
-</details>
+```bash
+kubectl get pod catalogo-v1 -o jsonpath='{.metadata.annotations.aurora\.co/repositorio}{"\n"}'
+kubectl annotate pod web aurora.co/responsable="equipo-frontend" > /dev/null
+kubectl get pod web -o jsonpath='{.metadata.annotations.aurora\.co/responsable}{"\n"}'
+kubectl get pods --field-selector status.phase=Running -o name | wc -l | awk '{print "Pods en Running: " $1}'
+kubectl delete -f pods.yaml --now > /dev/null
+```
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```salida
+https://github.com/aurora/catalogo
+equipo-frontend
+Pods en Running: 4
+```
 
-#### Implementación paso a paso
+En `jsonpath`, los puntos dentro de la clave de la anotación se escapan con `\.`.
 
-Asegúrate de estar dentro de `~/labs/kubernetes/aurora-k8s` y crea o actualiza `docs/gateway-api-canary.yaml`:
+#### Comprueba que funciona
+
+1. Agrega la etiqueta `app.kubernetes.io/version=1.4.0` a `catalogo-v1` con `kubectl label` y muéstrala con `-L app.kubernetes.io/version`.
+2. Borra la etiqueta `canary` de `catalogo-v2-canary` (`kubectl label pod catalogo-v2-canary canary-`) y repite el selector «solo canary».
+3. **Rompe y comprueba · 2 min:** predice qué pasa si usas espacios en un selector por conjunto sin comillas. Ejecuta `kubectl get pods -l entorno in (dev,staging)`: el shell lo interpreta antes que `kubectl` y falla con un error de sintaxis. Los selectores con espacios o paréntesis van siempre entre comillas.
+
+**Si no ves eso:** si una etiqueta no se puede crear, revisa el formato: el valor admite hasta 63 caracteres, letras, números, `-`, `_` y `.`, y debe empezar y terminar con letra o número.
+
+---
+
+### Tema 3: ResourceQuota: un techo por namespace · Experto · 40 min
+
+#### Explicación
+
+En un clúster compartido, un equipo podría crear cientos de Pods o reservar toda la memoria. Una **ResourceQuota** pone un **techo total** al namespace:
+
+- **Cantidad de objetos**: `pods`, `services`, `secrets`, `persistentvolumeclaims`…
+- **Suma de recursos**: `requests.cpu`, `requests.memory`, `limits.cpu`, `limits.memory`.
+
+Cuando una creación haría superar la cuota, la API la **rechaza** con `exceeded quota`. Ojo con los Deployments: la API acepta el Deployment, pero el ReplicaSet no consigue crear los Pods que superan la cuota, y el error aparece en los **eventos del ReplicaSet**, no en tu terminal.
+
+Detalle importante: si la cuota limita `requests.cpu` (o memoria), **todo** Pod del namespace tiene que declarar ese `request`; un Pod sin él se rechaza. El tema 4 resuelve eso con valores por defecto.
+
+#### Ejemplos
+
+```animacion
+km06-cuota
+```
+
+![Captura real: la cuota del namespace equipo-pagos muestra 2 de 3 Pods usados, el cuarto Pod se rechaza por exceeded quota y uno sin requests se rechaza por no declararlos](./figures/m06-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `hard.pods` | Techo de cantidad de Pods | Un error de escalado crea cientos de Pods |
+| `hard.requests.memory` | Techo de memoria reservada por el equipo | Un equipo reserva el clúster entero |
+| `kubectl describe quota` | Muestra lo usado frente al techo | No sabes cuánto margen te queda |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · La cuota del equipo de pagos**
+
+`organizar/cuota.yaml`
 
 ```yaml
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
+apiVersion: v1
+kind: Namespace
 metadata:
-  name: aurora-canary
-  namespace: aurora
+  name: equipo-pagos
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cuota-pagos
+  namespace: equipo-pagos
 spec:
-  parentRefs:
-    - name: aurora-gateway
-  rules:
-    - backendRefs:
-        - name: aurora-api
-          port: 80
-          weight: 95
-        - name: aurora-api-canary
-          port: 80
-          weight: 5
+  hard:
+    pods: "3"                 # como máximo 3 Pods
+    requests.cpu: 500m        # entre todos, como máximo medio núcleo reservado
+    requests.memory: 256Mi
+    limits.memory: 512Mi
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
+`organizar/pago.yaml`
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pago-1
+  namespace: equipo-pagos
+spec:
+  containers:
+    - name: app
+      image: alpine:3.25
+      command: ["sleep", "3600"]
+      resources:
+        requests: {cpu: 100m, memory: 64Mi}
+        limits:   {memory: 128Mi}
+```
 
 ```bash
-test -f docs/gateway-api-canary.yaml && echo "HTTPRoute Canary listo"
+cd ~/labs/kubernetes/aurora/organizar
+kubectl apply -f cuota.yaml > /dev/null
+kubectl apply -f pago.yaml > /dev/null
+sed 's/pago-1/pago-2/' pago.yaml | kubectl apply -f - > /dev/null
+kubectl describe quota cuota-pagos -n equipo-pagos | grep -E '^ *(pods|requests|limits)' | sed -E 's/ +/ /g'
 ```
 
-En 15 líneas estándar envías el 5 % del tráfico a la versión nueva y el 95 % a la estable.
-
-**Salida esperada:**
-```text
-HTTPRoute Canary listo
+```salida
+limits.memory 256Mi 512Mi
+pods 2 3
+requests.cpu 200m 500m
+requests.memory 128Mi 256Mi
 ```
 
-> **Trampa común:** Intentar aplicar `HTTPRoute` sin haber instalado antes los CRDs de Gateway API y un controlador compatible (Envoy Gateway, Cilium, Traefik, Istio).
+`Used` frente a `Hard`: 2 de 3 Pods, 200m de 500m de CPU reservada.
 
-**Si algo falla:**
-- **Nota:** En clústeres existentes `Ingress` sigue siendo totalmente válido; usa Gateway API cuando necesites tráfico ponderado o estandarización.
-
-#### Ejercicio verificable 2
-¿Qué dos ventajas principales ofrece **Gateway API** frente al recurso clásico `Ingress`?
-
-**Respuesta esperada:** Estandariza funciones avanzadas como tráfico ponderado Canary sin anotaciones propietarias y separa la gestión del Gateway (plataforma) de las HTTPRoute (equipos de app)
-
-</details>
-
-### Tema 3: Certificados automáticos con cert-manager y renovación sin interrupciones · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- probar primero con el `clusterissuer` de **staging** de let's encrypt: Evita agotar los límites de tasa (*rate limits*) de producción al depurar
-- cambiar a `letsencrypt-prod` solo cuando el flujo de staging entregue el certificado: Práctica obligatoria
-- alertar si algún certificado tiene menos de 14 días restantes: Red de seguridad en observabilidad
-
-**Problema real:** Un certificado TLS caduca sin aviso y los navegadores bloquean el acceso a Tienda Aurora.
-
-**Modelo mental:** `cert-manager` vigila la fecha de expiración de `aurora-tls-cert` y 30 días antes renueva automáticamente contra Let's Encrypt mediante protocolo ACME sin que nadie haga clic.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  CM["cert-manager"] -->|"ACME HTTP-01 / DNS-01"| LE["Lets Encrypt"] --> Sec["Secret aurora-tls-cert renovado"]
-```
-
-1. **Probar primero con el `ClusterIssuer` de **staging** de Let's Encrypt:** Evita agotar los límites de tasa (*rate limits*) de producción al depurar.
-2. **Cambiar a `letsencrypt-prod` solo cuando el flujo de staging entregue el certificado:** Práctica obligatoria.
-3. **Alertar si algún certificado tiene menos de 14 días restantes:** Red de seguridad en observabilidad.
-
-#### Conceptos clave
-- **ACME:** Protocolo automatizado de emisión y renovación de certificados TLS (usado por Let's Encrypt).
-- **`ClusterIssuer`:** Recurso de `cert-manager` que define contra qué autoridad certificadora emitir certificados en todo el clúster.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/kubernetes/aurora-k8s` y crea o actualiza `docs/cert-manager-guia.md`:
-
-```markdown
-# Flujo seguro con cert-manager
-1. Probar primero con `letsencrypt-staging` para evitar rate limits.
-2. Confirmar `kubectl -n aurora get certificate` -> `READY: True`.
-3. Cambiar anotación a `letsencrypt-prod`.
-```
-
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
+**Ejemplo 2 · Superar la cuota**
 
 ```bash
-test -f docs/cert-manager-guia.md && echo "Guia cert-manager lista"
+sed 's/pago-1/pago-3/' pago.yaml | kubectl apply -f - > /dev/null
+sed 's/pago-1/pago-4/' pago.yaml | kubectl apply -f - 2>&1 | sed -E 's/, (requested|used|limited)/\n  \1/g'
 ```
 
-Automatizar TLS desde el inicio elimina para siempre las caídas por certificados vencidos.
-
-**Salida esperada:**
-```text
-Guia cert-manager lista
+```salida
+Error from server (Forbidden): error when creating "STDIN": pods "pago-4" is forbidden: exceeded quota: cuota-pagos
+  requested: pods=1
+  used: pods=3
+  limited: pods=3
 ```
 
-**Trampa común:** Apuntar directamente a `letsencrypt-prod` con un DNS mal configurado y bloquear tu dominio una semana por exceder intentos fallidos.
-
-**Si algo falla:**
-- **Diagnosticar fallo de certificado:** `kubectl -n aurora describe certificate aurora-tls-cert` y `describe challenge`.
-
-#### Ejercicio verificable 3
-¿Por qué debes probar primero tu configuración de `cert-manager` contra `letsencrypt-staging` antes de usar `letsencrypt-prod`?
-
-**Respuesta esperada:** Para verificar DNS y retos ACME sin arriesgarte a agotar los estrictos rate limits de emisión de producción
-
-</details>
-
-#### Detecta el error
-Un `Deployment` no define `readinessProbe` y recibe tráfico HTTP antes de que la aplicación termine de conectar a la base de datos, devolviendo errores 502/503 al usuario.
-
-#### Habilitar y probar NGINX Ingress Controller en Minikube
-
-Para que tus manifiestos `Ingress` funcionen localmente en Minikube sin instalar Helm manualmente, habilita el addon oficial de NGINX Ingress:
+**Ejemplo 3 · Un Pod sin `requests` en un namespace con cuota**
 
 ```bash
-minikube addons enable ingress
-kubectl get pods -n ingress-nginx         # Espera a que el controller esté Running (1/1)
-
-# Con driver Docker en macOS/Linux, abre el túnel para llegar por puerto 80/443:
-minikube tunnel
+kubectl delete pod pago-3 -n equipo-pagos --now > /dev/null
+kubectl run sin-requests -n equipo-pagos --image=alpine:3.25 --restart=Never --command -- sleep 60 2>&1
 ```
 
-Prueba el enrutamiento por dominio virtual sin editar `/etc/hosts` usando `curl --resolve`:
+```salida
+Error from server (Forbidden): pods "sin-requests" is forbidden: failed quota: cuota-pagos: must specify limits.memory for: sin-requests; requests.cpu for: sin-requests; requests.memory for: sin-requests
+```
+
+La cuota limita `requests.cpu`, `requests.memory` y `limits.memory`, y este Pod no declara ninguno: la API lo rechaza porque no sabría cuánto descontar, y el mensaje lista exactamente qué falta.
+
+#### Comprueba que funciona
+
+1. Crea un Deployment de 5 réplicas en `equipo-pagos` (con `requests`) y mira `kubectl get rs -n equipo-pagos`: `READY` se queda por debajo de 5. Encuentra el motivo con `kubectl describe rs -n equipo-pagos`.
+2. Agrega a la cuota `services: "1"` y crea dos Services: el segundo se rechaza.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si bajas la cuota por debajo de lo ya usado. Cambia `pods: "3"` a `pods: "1"` con 2 Pods corriendo y aplica: se acepta, y los Pods existentes **siguen vivos**. La cuota solo frena creaciones nuevas; `describe quota` muestra `2` usado sobre `1` de techo.
+
+**Si no ves eso:** si el cuarto Pod se crea sin error, revisa que todos los Pods estén en `equipo-pagos`: la cuota solo cuenta su namespace.
+
+---
+
+### Tema 4: LimitRange: valores por defecto y máximos por contenedor · Experto · 35 min
+
+#### Explicación
+
+Una **LimitRange** actúa **por contenedor** (o por Pod o por disco) dentro de un namespace:
+
+- **`defaultRequest`**: el `request` que se pone si el contenedor no declara uno.
+- **`default`**: el `limit` que se pone si no declara uno.
+- **`min`** y **`max`**: los valores permitidos; fuera de ese rango, la API rechaza el Pod.
+
+Combinada con una ResourceQuota resuelve el problema del tema 3: los Pods que no declaran recursos reciben valores por defecto razonables y la cuota puede contarlos. Así un equipo no puede crear contenedores sin límite de memoria por descuido.
+
+Los valores por defecto se aplican **al crear el Pod** (los escribe un *admission controller* en el Pod mismo), no después: un Pod ya creado no cambia si cambias la LimitRange.
+
+#### Ejemplos
+
+```animacion
+km06-limitrange
+```
+
+![Captura real: el Pod sin resources recibe 100m y 64Mi de request y 128Mi de límite de la LimitRange, y un Pod que pide 2Gi de límite se rechaza por superar el máximo de 512Mi](./figures/m06-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `defaultRequest` | Todo contenedor reserva algo razonable | Pods sin `requests` que la cuota rechaza o que el scheduler no puede ubicar bien |
+| `default` | Todo contenedor tiene límite de memoria | Una fuga se come el nodo |
+| `max` | Ningún contenedor pide más de lo razonable | Un error de tipeo (`20Gi` por `2Gi`) bloquea la cuota entera |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · La LimitRange del equipo de pagos**
+
+`organizar/limites.yaml`
+
+```yaml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limites-pagos
+  namespace: equipo-pagos
+spec:
+  limits:
+    - type: Container
+      defaultRequest:          # si el contenedor no declara requests
+        cpu: 100m
+        memory: 64Mi
+      default:                 # si no declara limits
+        memory: 128Mi
+      max:                     # nadie puede pedir más que esto
+        memory: 512Mi
+```
 
 ```bash
-curl -i --resolve tienda.local:80:127.0.0.1 http://tienda.local/
+cd ~/labs/kubernetes/aurora/organizar
+kubectl apply -f limites.yaml
+kubectl run sin-requests -n equipo-pagos --image=alpine:3.25 --restart=Never --command -- sleep 60
+kubectl get pod sin-requests -n equipo-pagos -o jsonpath='{.spec.containers[0].resources}{"\n"}'
 ```
 
+```salida
+limitrange/limites-pagos created
+pod/sin-requests created
+{"limits":{"memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+```
+
+El mismo Pod que la cuota rechazó en el tema 3 ahora se crea: la LimitRange le escribió `requests` y `limits` al crearlo.
+
+**Ejemplo 2 · Superar el máximo**
+
+```bash
+kubectl run gigante -n equipo-pagos --image=alpine:3.25 --restart=Never --overrides='{"spec":{"containers":[{"name":"gigante","image":"alpine:3.25","command":["sleep","60"],"resources":{"limits":{"memory":"2Gi"}}}]}}' 2>&1 | cut -c 1-150
+```
+
+```salida
+Error from server (Forbidden): pods "gigante" is forbidden: maximum memory usage per Container is 512Mi, but limit is 2Gi
+```
+
+**Ejemplo 3 · La cuota cuenta los valores por defecto**
+
+```bash
+kubectl describe quota cuota-pagos -n equipo-pagos | grep -E '^ *(pods|requests.memory)' | sed -E 's/ +/ /g'
+kubectl delete namespace equipo-pagos staging > /dev/null
+```
+
+```salida
+pods 3 3
+requests.memory 192Mi 256Mi
+```
+
+Tres Pods (los dos `pago` y `sin-requests`) y su memoria reservada sumada, incluido el `defaultRequest` que puso la LimitRange.
+
+#### Comprueba que funciona
+
+1. Cambia `defaultRequest.memory` a `32Mi`, crea otro Pod sin recursos y compara sus valores con los de `sin-requests`.
+2. Agrega `min: {memory: 16Mi}` y crea un Pod que pida `8Mi`: se rechaza.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si el `default` de límite es menor que el `request` que declara un Pod. Crea un Pod con `requests: {memory: 256Mi}` y sin `limits`: la LimitRange le pondría límite `128Mi`, menor que su request, y la API lo rechaza (`must be less than or equal to memory limit`). Los valores por defecto deben ser coherentes con lo que piden tus aplicaciones.
+
+**Si no ves eso:** si `sin-requests` se crea sin los valores, revisa que la LimitRange esté en el mismo namespace (`kubectl get limitrange -n equipo-pagos`).
+
+**Para ir más allá:** [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) · [Etiquetas y selectores](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Etiquetas recomendadas](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/) · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) · [LimitRange](https://kubernetes.io/docs/concepts/policy/limit-range/)

@@ -168,6 +168,7 @@ import { KM02_ESTRATEGIAS, KM02_REPLICASET, KM02_ROLLBACK, KM02_ROLLING } from '
 import { KM03_CLUSTERIP, KM03_DEPURAR, KM03_DNS, KM03_EXTERNO } from './codigo-vivo/kubernetes-m03';
 import { KM04_CONFIGMAP_ARCHIVOS, KM04_CONFIGMAP_ENV, KM04_INMUTABLE, KM04_SECRETS } from './codigo-vivo/kubernetes-m04';
 import { KM05_LIVENESS, KM05_READINESS, KM05_RECURSOS, KM05_STARTUP } from './codigo-vivo/kubernetes-m05';
+import { KM06_CUOTA, KM06_ETIQUETAS, KM06_LIMITRANGE, KM06_NAMESPACES } from './codigo-vivo/kubernetes-m06';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1139,4 +1140,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km05-liveness': { title: ANIMATION_TITLES['km05-liveness'], component: CodigoVivoComponent, inputs: { config: KM05_LIVENESS } },
   'km05-startup': { title: ANIMATION_TITLES['km05-startup'], component: CodigoVivoComponent, inputs: { config: KM05_STARTUP } },
   'km05-recursos': { title: ANIMATION_TITLES['km05-recursos'], component: CodigoVivoComponent, inputs: { config: KM05_RECURSOS } },
+  'km06-namespaces': { title: ANIMATION_TITLES['km06-namespaces'], component: CodigoVivoComponent, inputs: { config: KM06_NAMESPACES } },
+  'km06-etiquetas': { title: ANIMATION_TITLES['km06-etiquetas'], component: CodigoVivoComponent, inputs: { config: KM06_ETIQUETAS } },
+  'km06-cuota': { title: ANIMATION_TITLES['km06-cuota'], component: CodigoVivoComponent, inputs: { config: KM06_CUOTA } },
+  'km06-limitrange': { title: ANIMATION_TITLES['km06-limitrange'], component: CodigoVivoComponent, inputs: { config: KM06_LIMITRANGE } },
 };

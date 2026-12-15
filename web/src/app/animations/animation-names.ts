@@ -962,4 +962,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km05-liveness': 'Kubernetes: liveness probe',
   'km05-startup': 'Kubernetes: startup probe para arranques lentos',
   'km05-recursos': 'Kubernetes: requests, limits y QoS',
+  'km06-namespaces': 'Kubernetes: namespaces',
+  'km06-etiquetas': 'Kubernetes: etiquetas, selectores y anotaciones',
+  'km06-cuota': 'Kubernetes: ResourceQuota',
+  'km06-limitrange': 'Kubernetes: LimitRange',
 };
