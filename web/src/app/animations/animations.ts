@@ -171,6 +171,7 @@ import { KM05_LIVENESS, KM05_READINESS, KM05_RECURSOS, KM05_STARTUP } from './co
 import { KM06_CUOTA, KM06_ETIQUETAS, KM06_LIMITRANGE, KM06_NAMESPACES } from './codigo-vivo/kubernetes-m06';
 import { KM07_CICLO, KM07_DEPLOYMENT, KM07_EFIMEROS, KM07_PVC } from './codigo-vivo/kubernetes-m07';
 import { KM08_ACTUALIZAR, KM08_DISCOS, KM08_POSTGRES, KM08_STATEFULSET } from './codigo-vivo/kubernetes-m08';
+import { KM09_CRONJOBS, KM09_DAEMONSETS, KM09_INIT_SIDECAR, KM09_JOBS } from './codigo-vivo/kubernetes-m09';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1154,4 +1155,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km08-discos': { title: ANIMATION_TITLES['km08-discos'], component: CodigoVivoComponent, inputs: { config: KM08_DISCOS } },
   'km08-postgres': { title: ANIMATION_TITLES['km08-postgres'], component: CodigoVivoComponent, inputs: { config: KM08_POSTGRES } },
   'km08-actualizar': { title: ANIMATION_TITLES['km08-actualizar'], component: CodigoVivoComponent, inputs: { config: KM08_ACTUALIZAR } },
+  'km09-jobs': { title: ANIMATION_TITLES['km09-jobs'], component: CodigoVivoComponent, inputs: { config: KM09_JOBS } },
+  'km09-cronjobs': { title: ANIMATION_TITLES['km09-cronjobs'], component: CodigoVivoComponent, inputs: { config: KM09_CRONJOBS } },
+  'km09-daemonsets': { title: ANIMATION_TITLES['km09-daemonsets'], component: CodigoVivoComponent, inputs: { config: KM09_DAEMONSETS } },
+  'km09-init-sidecar': { title: ANIMATION_TITLES['km09-init-sidecar'], component: CodigoVivoComponent, inputs: { config: KM09_INIT_SIDECAR } },
 };

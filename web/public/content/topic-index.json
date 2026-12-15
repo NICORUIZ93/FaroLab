@@ -5628,16 +5628,20 @@
     ],
     "9": [
       {
-        "title": "Kustomize (integrado en kubectl): base común + overlays dev y prod sin plantillas",
-        "fragment": "tema-1-kustomize-integrado-en-kubectl-base-comun-overlays-dev-y-prod-sin-plantillas"
+        "title": "Jobs: tareas que terminan",
+        "fragment": "tema-1-jobs-tareas-que-terminan"
       },
       {
-        "title": "Helm 3: Charts, values.yaml y gestión de releases de terceros",
-        "fragment": "tema-2-helm-3-charts-values-yaml-y-gestion-de-releases-de-terceros"
+        "title": "CronJobs: tareas programadas",
+        "fragment": "tema-2-cronjobs-tareas-programadas"
       },
       {
-        "title": "Validación estática de manifiestos en CI (kubeconform y kustomize build)",
-        "fragment": "tema-3-validacion-estatica-de-manifiestos-en-ci-kubeconform-y-kustomize-build"
+        "title": "DaemonSets: un Pod en cada nodo",
+        "fragment": "tema-3-daemonsets-un-pod-en-cada-nodo"
+      },
+      {
+        "title": "Contenedores init y sidecars nativos",
+        "fragment": "tema-4-contenedores-init-y-sidecars-nativos"
       }
     ],
     "10": [

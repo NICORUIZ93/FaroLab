@@ -974,4 +974,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km08-discos': 'Kubernetes: un disco por Pod',
   'km08-postgres': 'Kubernetes: PostgreSQL en un StatefulSet',
   'km08-actualizar': 'Kubernetes: actualizar un StatefulSet',
+  'km09-jobs': 'Kubernetes: Jobs',
+  'km09-cronjobs': 'Kubernetes: CronJobs',
+  'km09-daemonsets': 'Kubernetes: DaemonSets',
+  'km09-init-sidecar': 'Kubernetes: contenedores init y sidecars nativos',
 };
