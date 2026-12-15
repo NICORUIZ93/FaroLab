@@ -660,70 +660,48 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "El modelo de ejecución de EC2 — instancias que son contenedores Docker reales",
+     "title": "El grupo de usuarios y el registro",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-el-modelo-de-ejecucion-de-ec2-instancias-que-son-contenedores-docker-reales"
+      "fragment": "tema-1-el-grupo-de-usuarios-y-el-registro"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "AMIs, grupos de seguridad y claves SSH",
+     "title": "Iniciar sesión y los tokens",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-amis-grupos-de-seguridad-y-claves-ssh"
+      "fragment": "tema-2-iniciar-sesion-y-los-tokens"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "UserData e IMDS — arranque automatizado y credenciales por instancia",
+     "title": "Grupos, contraseñas temporales y administración",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
-      "fragment": "tema-3-userdata-e-imds-arranque-automatizado-y-credenciales-por-instancia"
+      "fragment": "tema-3-grupos-contrasenas-temporales-y-administracion"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auto Scaling — configuraciones de lanzamiento y grupos",
+     "title": "Proteger una API con los tokens",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 4,
-      "fragment": "tema-4-auto-scaling-configuraciones-de-lanzamiento-y-grupos"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El reconciliador de capacidad y las políticas de escalado",
-     "status": "actual",
-     "current": {
-      "module": "13",
-      "order": 5,
-      "fragment": "tema-5-el-reconciliador-de-capacidad-y-las-politicas-de-escalado"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "VPC y redes — subredes, security groups y el flujo del tráfico",
-     "status": "actual",
-     "current": {
-      "module": "13",
-      "order": 6,
-      "fragment": "tema-6-vpc-y-redes-subredes-security-groups-y-el-flujo-del-trafico"
+      "fragment": "tema-4-proteger-una-api-con-los-tokens"
      },
      "sources": [],
      "courseSources": []

@@ -195,6 +195,7 @@ import { FL09_ALARMAS, FL09_BUSCAR, FL09_METRICAS, FL09_REGISTROS } from './codi
 import { FL10_CAMBIOS, FL10_CONDICIONES, FL10_PARAMETROS, FL10_PRIMERA_PILA } from './codigo-vivo/cloud-m10';
 import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMERA_MAQUINA } from './codigo-vivo/cloud-m11';
 import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './codigo-vivo/cloud-m12';
+import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1274,4 +1275,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl12-instantaneas': { title: ANIMATION_TITLES['fl12-instantaneas'], component: CodigoVivoComponent, inputs: { config: FL12_INSTANTANEAS } },
   'fl12-redis': { title: ANIMATION_TITLES['fl12-redis'], component: CodigoVivoComponent, inputs: { config: FL12_REDIS } },
   'fl12-cache-aside': { title: ANIMATION_TITLES['fl12-cache-aside'], component: CodigoVivoComponent, inputs: { config: FL12_CACHE_ASIDE } },
+  'fl13-registro': { title: ANIMATION_TITLES['fl13-registro'], component: CodigoVivoComponent, inputs: { config: FL13_REGISTRO } },
+  'fl13-tokens': { title: ANIMATION_TITLES['fl13-tokens'], component: CodigoVivoComponent, inputs: { config: FL13_TOKENS } },
+  'fl13-administrar': { title: ANIMATION_TITLES['fl13-administrar'], component: CodigoVivoComponent, inputs: { config: FL13_ADMINISTRAR } },
+  'fl13-api-protegida': { title: ANIMATION_TITLES['fl13-api-protegida'], component: CodigoVivoComponent, inputs: { config: FL13_API_PROTEGIDA } },
 };

@@ -1070,4 +1070,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl12-instantaneas': 'RDS: instantáneas, restaurar y parar',
   'fl12-redis': 'ElastiCache: Redis para respuestas rápidas',
   'fl12-cache-aside': 'Caché delante de la base de datos',
+  'fl13-registro': 'Cognito: el grupo de usuarios y el registro',
+  'fl13-tokens': 'Cognito: iniciar sesión y tokens',
+  'fl13-administrar': 'Cognito: grupos, contraseña temporal y revocar',
+  'fl13-api-protegida': 'Cognito: proteger una API con tokens',
 };

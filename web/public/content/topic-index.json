@@ -2602,28 +2602,20 @@
     ],
     "13": [
       {
-        "title": "El modelo de ejecución de EC2 — instancias que son contenedores Docker reales",
-        "fragment": "tema-1-el-modelo-de-ejecucion-de-ec2-instancias-que-son-contenedores-docker-reales"
+        "title": "El grupo de usuarios y el registro",
+        "fragment": "tema-1-el-grupo-de-usuarios-y-el-registro"
       },
       {
-        "title": "AMIs, grupos de seguridad y claves SSH",
-        "fragment": "tema-2-amis-grupos-de-seguridad-y-claves-ssh"
+        "title": "Iniciar sesión y los tokens",
+        "fragment": "tema-2-iniciar-sesion-y-los-tokens"
       },
       {
-        "title": "UserData e IMDS — arranque automatizado y credenciales por instancia",
-        "fragment": "tema-3-userdata-e-imds-arranque-automatizado-y-credenciales-por-instancia"
+        "title": "Grupos, contraseñas temporales y administración",
+        "fragment": "tema-3-grupos-contrasenas-temporales-y-administracion"
       },
       {
-        "title": "Auto Scaling — configuraciones de lanzamiento y grupos",
-        "fragment": "tema-4-auto-scaling-configuraciones-de-lanzamiento-y-grupos"
-      },
-      {
-        "title": "El reconciliador de capacidad y las políticas de escalado",
-        "fragment": "tema-5-el-reconciliador-de-capacidad-y-las-politicas-de-escalado"
-      },
-      {
-        "title": "VPC y redes — subredes, security groups y el flujo del tráfico",
-        "fragment": "tema-6-vpc-y-redes-subredes-security-groups-y-el-flujo-del-trafico"
+        "title": "Proteger una API con los tokens",
+        "fragment": "tema-4-proteger-una-api-con-los-tokens"
       }
     ],
     "14": [
