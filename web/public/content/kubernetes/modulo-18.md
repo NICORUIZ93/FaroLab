@@ -196,7 +196,7 @@ kubectl apply -f gitea.yaml > /dev/null
 kubectl rollout status deployment/gitea -n git --timeout=180s | tail -n 1
 kubectl exec -n git deployment/gitea -- gitea admin user create --username aurora --password 'Aurora-GitOps-2026' --email aurora@example.com --admin --must-change-password=false 2>&1 | tail -n 1
 git_ip=$(kubectl get service gitea -n git -o jsonpath='{.status.loadBalancer.ingress[0].ip}{.status.loadBalancer.ingress[0].hostname}')
-until curl -sf -o /dev/null "http://$git_ip:3000/api/healthz"; do sleep 2; done
+until curl -sf -o /dev/null "http://$git_ip:3000/api/healthz" || { curl -sf -o /dev/null "http://localhost:3000/api/healthz" && git_ip=localhost; }; do sleep 2; done    # en k3d: por localhost
 curl -s -u 'aurora:Aurora-GitOps-2026' -H 'Content-Type: application/json' -d '{"name":"tienda-gitops","default_branch":"main"}' "http://$git_ip:3000/api/v1/user/repos" | python3 -c "import json, sys; r = json.load(sys.stdin); print('repositorio:', r['full_name'], '· clonar desde', r['clone_url'])" | sed "s#http://[^/]*/#http://<gitea>/#"
 ```
 
