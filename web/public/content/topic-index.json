@@ -5502,16 +5502,20 @@
     ],
     "2": [
       {
-        "title": "Por qué los Pods necesitan un Service: IP virtual fija y balanceo automático",
-        "fragment": "tema-1-por-que-los-pods-necesitan-un-service-ip-virtual-fija-y-balanceo-automatico"
+        "title": "ReplicaSet y Deployment: quién mantiene vivas las réplicas",
+        "fragment": "tema-1-replicaset-y-deployment-quien-mantiene-vivas-las-replicas"
       },
       {
-        "title": "ClusterIP vs NodePort vs LoadBalancer vs Headless Service",
-        "fragment": "tema-2-clusterip-vs-nodeport-vs-loadbalancer-vs-headless-service"
+        "title": "Actualizaciones graduales (rolling update)",
+        "fragment": "tema-2-actualizaciones-graduales-rolling-update"
       },
       {
-        "title": "Resolución DNS entre namespaces y port-forward para depuración local",
-        "fragment": "tema-3-resolucion-dns-entre-namespaces-y-port-forward-para-depuracion-local"
+        "title": "Una versión rota y la vuelta atrás (rollback)",
+        "fragment": "tema-3-una-version-rota-y-la-vuelta-atras-rollback"
+      },
+      {
+        "title": "Estrategias y control fino: Recreate, pausa y minReadySeconds",
+        "fragment": "tema-4-estrategias-y-control-fino-recreate-pausa-y-minreadyseconds"
       }
     ],
     "3": [

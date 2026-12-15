@@ -946,4 +946,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km01-ciclo': 'Kubernetes: fases, reinicios y CrashLoopBackOff',
   'km01-interactuar': 'Kubernetes: exec, cp, variables y args',
   'km01-multicontenedor': 'Kubernetes: Pods con varios contenedores',
+  'km02-replicaset': 'Kubernetes: Deployment, ReplicaSet y Pods',
+  'km02-rolling': 'Kubernetes: rolling update sin cortes',
+  'km02-rollback': 'Kubernetes: versión rota y rollout undo',
+  'km02-estrategias': 'Kubernetes: Recreate, pausa y restart',
 };

@@ -164,6 +164,7 @@ import { DK18_CODIGOS, DK18_DISCO, DK18_RED, DK18_ROLLBACK } from './codigo-vivo
 import { DK19_ARQUITECTURA, DK19_COMPOSE, DK19_RESPALDO, DK19_VERIFICAR } from './codigo-vivo/docker-m19';
 import { KM00_CLUSTER, KM00_PRIMER_DESPLIEGUE, KM00_QUE_ES, KM00_RECONCILIACION } from './codigo-vivo/kubernetes-m00';
 import { KM01_CICLO, KM01_INTERACTUAR, KM01_MULTICONTENEDOR, KM01_POD } from './codigo-vivo/kubernetes-m01';
+import { KM02_ESTRATEGIAS, KM02_REPLICASET, KM02_ROLLBACK, KM02_ROLLING } from './codigo-vivo/kubernetes-m02';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1119,4 +1120,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km01-ciclo': { title: ANIMATION_TITLES['km01-ciclo'], component: CodigoVivoComponent, inputs: { config: KM01_CICLO } },
   'km01-interactuar': { title: ANIMATION_TITLES['km01-interactuar'], component: CodigoVivoComponent, inputs: { config: KM01_INTERACTUAR } },
   'km01-multicontenedor': { title: ANIMATION_TITLES['km01-multicontenedor'], component: CodigoVivoComponent, inputs: { config: KM01_MULTICONTENEDOR } },
+  'km02-replicaset': { title: ANIMATION_TITLES['km02-replicaset'], component: CodigoVivoComponent, inputs: { config: KM02_REPLICASET } },
+  'km02-rolling': { title: ANIMATION_TITLES['km02-rolling'], component: CodigoVivoComponent, inputs: { config: KM02_ROLLING } },
+  'km02-rollback': { title: ANIMATION_TITLES['km02-rollback'], component: CodigoVivoComponent, inputs: { config: KM02_ROLLBACK } },
+  'km02-estrategias': { title: ANIMATION_TITLES['km02-estrategias'], component: CodigoVivoComponent, inputs: { config: KM02_ESTRATEGIAS } },
 };
