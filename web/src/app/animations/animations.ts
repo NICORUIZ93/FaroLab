@@ -176,6 +176,7 @@ import { KM10_CANARY, KM10_GATEWAY, KM10_INGRESS, KM10_MIDDLEWARES } from './cod
 import { KM11_CA, KM11_GATEWAY_TLS, KM11_INGRESS_TLS, KM11_INSTALAR } from './codigo-vivo/kubernetes-m11';
 import { KM12_CLUSTERROLE, KM12_IDENTIDAD, KM12_MINIMO, KM12_ROLE } from './codigo-vivo/kubernetes-m12';
 import { KM13_CONTEXTO, KM13_ENTRADA, KM13_PSA, KM13_SALIDA } from './codigo-vivo/kubernetes-m13';
+import { KM14_HPA, KM14_NODOS, KM14_PDB, KM14_REPARTO } from './codigo-vivo/kubernetes-m14';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1179,4 +1180,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km13-psa': { title: ANIMATION_TITLES['km13-psa'], component: CodigoVivoComponent, inputs: { config: KM13_PSA } },
   'km13-entrada': { title: ANIMATION_TITLES['km13-entrada'], component: CodigoVivoComponent, inputs: { config: KM13_ENTRADA } },
   'km13-salida': { title: ANIMATION_TITLES['km13-salida'], component: CodigoVivoComponent, inputs: { config: KM13_SALIDA } },
+  'km14-hpa': { title: ANIMATION_TITLES['km14-hpa'], component: CodigoVivoComponent, inputs: { config: KM14_HPA } },
+  'km14-pdb': { title: ANIMATION_TITLES['km14-pdb'], component: CodigoVivoComponent, inputs: { config: KM14_PDB } },
+  'km14-nodos': { title: ANIMATION_TITLES['km14-nodos'], component: CodigoVivoComponent, inputs: { config: KM14_NODOS } },
+  'km14-reparto': { title: ANIMATION_TITLES['km14-reparto'], component: CodigoVivoComponent, inputs: { config: KM14_REPARTO } },
 };

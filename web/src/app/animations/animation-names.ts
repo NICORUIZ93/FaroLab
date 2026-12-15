@@ -994,4 +994,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km13-psa': 'Kubernetes: Pod Security Admission',
   'km13-entrada': 'Kubernetes: NetworkPolicies de entrada',
   'km13-salida': 'Kubernetes: salida y namespaces',
+  'km14-hpa': 'Kubernetes: HorizontalPodAutoscaler',
+  'km14-pdb': 'Kubernetes: PodDisruptionBudget',
+  'km14-nodos': 'Kubernetes: elegir nodos',
+  'km14-reparto': 'Kubernetes: repartir réplicas',
 };

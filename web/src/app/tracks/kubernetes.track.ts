@@ -99,4 +99,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Por qué una política de salida debe permitir el puerto 53?', '¿Qué cambia entre poner namespaceSelector y podSelector en el mismo elemento o en dos?'],
     ['Pod Security', 'securityContext', 'NetworkPolicy', 'Seguridad'],
     'Pods endurecidos y red de mínimo acceso de la Tienda Aurora en ~/labs/kubernetes/aurora/seguridad'),
+  m(14, 'Escalado y ubicación: HPA, PDB, afinidad y taints', 'HPA, PDB y afinidad', 'Experto', '2 h 40 min', '#475569',
+    'Haz que la aplicación aguante carga y mantenimientos: autoescalado por CPU con el HorizontalPodAutoscaler, PodDisruptionBudgets que protegen la disponibilidad al drenar nodos, nodeSelector, afinidad, taints y tolerations para elegir nodos, y anti-afinidad y topologySpreadConstraints para repartir réplicas.',
+    ['HorizontalPodAutoscaler: más réplicas cuando sube la carga', 'PodDisruptionBudget: mantenimientos sin cortes', 'Elegir nodos: nodeSelector, afinidad, taints y tolerations', 'Repartir réplicas: anti-afinidad y topologySpreadConstraints'],
+    ['Haz que la web escale de 1 a 4 réplicas con carga y vuelva a 1 sin ella', 'Protege el catálogo con un PDB y comprueba qué bloquea durante un drain'],
+    ['¿Por qué el HPA necesita resources.requests para escalar por CPU?', '¿Qué diferencia hay entre un taint y una afinidad de nodo?'],
+    ['HPA', 'PodDisruptionBudget', 'Afinidad', 'Taints', 'Escalado'],
+    'Autoescalado, presupuestos y reparto de la Tienda Aurora en ~/labs/kubernetes/aurora/escalar'),
 ];

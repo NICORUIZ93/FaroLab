@@ -5715,6 +5715,24 @@
         "title": "Salida y namespaces: cerrar el resto del camino",
         "fragment": "tema-4-salida-y-namespaces-cerrar-el-resto-del-camino"
       }
+    ],
+    "14": [
+      {
+        "title": "HorizontalPodAutoscaler: más réplicas cuando sube la carga",
+        "fragment": "tema-1-horizontalpodautoscaler-mas-replicas-cuando-sube-la-carga"
+      },
+      {
+        "title": "PodDisruptionBudget: mantenimientos sin cortes",
+        "fragment": "tema-2-poddisruptionbudget-mantenimientos-sin-cortes"
+      },
+      {
+        "title": "Elegir nodos: nodeSelector, afinidad, taints y tolerations",
+        "fragment": "tema-3-elegir-nodos-nodeselector-afinidad-taints-y-tolerations"
+      },
+      {
+        "title": "Repartir réplicas: anti-afinidad y topologySpreadConstraints",
+        "fragment": "tema-4-repartir-replicas-anti-afinidad-y-topologyspreadconstraints"
+      }
     ]
   },
   "linux": {
