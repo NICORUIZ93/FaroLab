@@ -284,6 +284,8 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 2. Cambia `e2e/tienda.spec.ts` por el del ejemplo 2 del tema 1 y ejecuta lo mismo. Debes ver: `› agregar dos productos y ver el total` y `1 passed`.
 3. Cambia `Total: 5500` por `Total: 5000` (ejemplo 3) y ejecuta. Debes ver: `Locator: getByText('Total: 5000')`, `Error: element(s) not found` y `1 failed`. Vuelve a poner 5500.
 
+4. **Rompe y comprueba · 2 min:** en `playwright.config.ts` cambia el puerto de `baseURL` a `4300` y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4300/` y `1 failed`: en ese puerto no hay nada. Vuelve a `4200`.
+
 **Si no ves eso:** la prueba falla con un error de conexión en `page.goto` → la tienda no está encendida: corre `ng serve` en otra terminal y déjala abierta. Playwright dice que no encuentra pruebas → `testDir` en `playwright.config.ts` debe ser `'./e2e'` y el archivo debe terminar en `.spec.ts`.
 
 ### Tema 3: Selectores por rol: getByRole · Básico · 15 min

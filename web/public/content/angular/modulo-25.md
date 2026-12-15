@@ -391,6 +391,8 @@ Dice: el límite era 200 kB, la tienda pesa 207,38 kB y se pasó por 7,38 kB. Es
 2. En la misma salida, busca la línea anterior. Debes ver: `Application bundle generation complete.`: un aviso no detiene la construcción.
 3. Corre `ng serve`. Debes ver: la página funciona sin ningún aviso de budget, porque solo `ng build` los revisa.
 
+4. **Rompe y comprueba · 2 min:** en `angular.json` cambia el `maximumError` del budget `initial` de `"1MB"` a `"150kB"` y ejecuta `ng build`. Debes ver: `✘ [ERROR] bundle initial exceeded maximum budget. Budget 150.00 kB was not met by …` y la construcción se detiene. Vuelve a `"1MB"`.
+
 **Si no ves eso:** no sale el aviso → cambiaste el bloque `anyComponentStyle` en lugar del `initial`, o no guardaste `angular.json`. Los números son otros → tu tienda no es exactamente la del ejemplo 2 del tema 2; lo que importa es que el total pase de 200 kB.
 
 ### Tema 4: Entornos: ng g environments y fileReplacements · Básico · 20 min

@@ -868,6 +868,8 @@ Eso se ve al escribir `/pedido` en la barra con el carrito vacío: la dirección
 2. Guarda el guard y `app.routes.ts` del ejemplo 2, vacía el carrito y escribe `/pedido` en la barra. Debes ver: la dirección termina en `/carrito`, con «El carrito está vacío.» y «Total: $ 0».
 3. Agrega un producto y toca «Hacer el pedido». Debes ver: la página abre `/pedido` y dice «pedido works!».
 
+4. **Rompe y comprueba · 2 min:** en `app.routes.ts` quita `canActivate: [pedidoGuard], ` de la ruta `pedido`, guarda y, con el carrito vacío, abre `localhost:4200/pedido`. Debes ver: la dirección se queda en `/pedido` y la página muestra «Tu pedido» con «Total: $ 0»: sin el guard, cualquiera llega al formulario. Vuelve a poner el guard.
+
 **Si no ves eso:** `/pedido` se abre con el carrito vacío → en la ruta falta `canActivate: [pedidoGuard]`. El carrito no está vacío aunque lo vaciaste → quedó guardado en `localStorage`; quita los productos con «Quitar» o borra la clave `carrito` en F12, Application, Local Storage.
 
 ### Tema 6: Signal Forms · Avanzado · 25 min

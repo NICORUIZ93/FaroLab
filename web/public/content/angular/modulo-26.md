@@ -856,6 +856,8 @@ El encabezado pidió el `Store` y nadie lo había registrado: la página se qued
 2. Quita la línea `provideStore(...)` de `app.config.ts` como en el ejemplo 2, guarda y abre F12. Debes ver: `` ERROR ɵNotFound: NG0201: No provider found for `_Store`. `` y la página solo con «Panadería La Espiga».
 3. Vuelve a poner la línea, guarda y toca «Pan de bono» y «Mantecada». Debes ver: otra vez «Carrito: 2 productos · Total: 5500».
 
+4. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `provideStore({ carritos: carritoReducer })` (con s), guarda y abre la consola (F12). Debes ver: el aviso `The feature name "carrito" does not exist in the state`, el error `Cannot read properties of undefined (reading 'items')` y la línea «Carrito: …» desaparece. La clave de `provideStore` debe ser la misma que lee `createFeatureSelector('carrito')`. Vuelve a `carrito`.
+
 **Si no ves eso:** el encabezado se queda en 0 → el nombre en `provideStore({ carrito: … })` no es el mismo de `createFeatureSelector<CarritoState>('carrito')`; deben coincidir letra por letra. No ves el error del paso 2 → la consola tiene un filtro; borra el texto del filtro y recarga.
 
 ### Tema 6: NgRx Effects: createEffect y provideEffects · Avanzado · 25 min

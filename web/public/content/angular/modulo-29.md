@@ -278,6 +278,8 @@ Se aprovechó 1 componente con sus 7 nodos (etiquetas y textos) y ninguno se tuv
 2. Abre `http://localhost:4629/` en el navegador y toca «Agregar» dos veces. Debes ver: «Unidades: 2».
 3. Construye con `ng build --configuration development`, enciende el servidor y abre la consola (F12). Debes ver: `Angular hydrated 1 component(s) and 7 node(s), 0 component(s) were skipped.`
 
+4. **Rompe y comprueba · 2 min:** en `app.config.ts` borra la línea `provideClientHydration(),`, construye y abre la página. Debes ver: el botón sigue sumando, pero en F12 → Elementos `<app-root>` ya no trae `ngh="0"`: sin hidratación, el navegador tiró el HTML del servidor y volvió a dibujar todo. Vuelve a ponerla.
+
 **Si no ves eso:** el botón no suma → falta `provideClientHydration()` en `app.config.ts` o estás abriendo una página vieja; reinicia el servidor después de cada `ng build`. No sale el mensaje del paso 3 → construiste en producción; ese mensaje solo aparece con `--configuration development`.
 
 ### Tema 4: @defer (hydrate on ...) · Intermedio · 15 min

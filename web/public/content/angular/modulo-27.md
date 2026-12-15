@@ -1024,4 +1024,6 @@ La página se ve igual que en el ejemplo 1, pero ahora cada pieza hace un trabaj
 1. Guarda `app.ts` y `app.html` del ejemplo 1. Debes ver: «Pan de bono: $ 2.500», «Almojábana: $ 2.200» y «Mantecada: $ 3.000».
 2. Guarda `shared/precio-pipe.ts`, `app.ts` y `app.html` del ejemplo 2. Debes ver: exactamente las mismas tres líneas, y en `app.ts` ya no existe `formatear`.
 
+3. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `PrecioPipe`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'precio'.` Un pipe se importa igual que un componente. Vuelve a ponerlo.
+
 **Si no ves eso:** el build dice que no encuentra el pipe `precio` → falta `PrecioPipe` en el `imports` de `app.ts`, o en `@Pipe` el nombre no es `'precio'`. Los precios salen con otro separador → revisa que diga `toLocaleString('es-CO')`.

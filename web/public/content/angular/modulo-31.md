@@ -197,6 +197,8 @@ La negrita y la imagen (rota) quedaron, pero sin el `onerror`: no sale ninguna a
 2. Usa el `app.ts` del ejemplo 1 del tema 1 y el `app.html` del ejemplo 2 de este tema. Debes ver: «¡Buen producto!» en negrita, una imagen rota, ninguna alerta y, en la consola, `WARNING: sanitizing HTML stripped some content`.
 3. En F12 (Elementos), revisa el `<img>`. Debes ver: `<img src="x">`, sin `onerror`.
 
+4. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 cambia `<p [innerHTML]="comentario()"></p>` por `<p>{{ comentario() }}</p>` y guarda. Debes ver: el comentario completo como texto, con `<b>` e `<img … onerror=…>` a la vista y sin negrita. Así se nota la diferencia: `{{ }}` nunca interpreta HTML; `[innerHTML]` sí, y por eso pasa por el sanitizador. Vuelve a `[innerHTML]`.
+
 **Si no ves eso:** el aviso no aparece en el paso 2 → estás viendo la versión de `ng build`; el aviso solo sale con `ng serve`. El build dice que `comentario` no existe → `app.ts` sigue siendo el del ejemplo 1 de este tema; usa el del tema 1.
 
 ### Tema 3: URLs peligrosas: unsafe:javascript: · Básico · 10 min

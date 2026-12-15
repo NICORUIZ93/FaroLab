@@ -3,6 +3,7 @@ import re,sys,json
 p,dp=sys.argv[1],sys.argv[2]; s=open(p).read(); data=json.load(open(dp))
 TAB="\n\n**Entiende cada pieza antes de programar:**\n\n| Pieza | Por qué existe | Qué se rompe si falta |\n|---|---|---|\n"
 for anim,d in data.items():
+    if 'rows' not in d: continue
     a=f"```animacion\n{anim}\n```"
     assert s.count(a)==1,anim
     add=(f"\n\n{d['img']}" if d.get('img') else "")+TAB+"\n".join(d['rows'])+"\n"

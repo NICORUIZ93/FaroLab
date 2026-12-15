@@ -344,6 +344,8 @@ $ ng test ui-espiga --watch=false
 2. Cambia `ui-espiga.ts` por la tarjeta del ejemplo 2 y ejecuta `ng build ui-espiga`. Debes ver: `Compiling ui-espiga...` y `Library bundle generation complete.`
 3. Cambia `ui-espiga.spec.ts` como en el ejemplo 3 y ejecuta `ng test ui-espiga --watch=false`. Debes ver: `Tests  1 passed (1)`.
 
+4. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
+
 **Si no ves eso:** la prueba falla porque no encuentra `UiEspiga` → el `.spec.ts` sigue siendo el que generó la CLI; cámbialo para que importe `TarjetaProducto`. La prueba falla porque falta un input requerido → los dos `setInput` (`nombre` y `precio`) deben ir antes de `await fixture.whenStable()`.
 
 ### Tema 4: Importar una librería del workspace · Intermedio · 15 min

@@ -666,6 +666,8 @@ Después de tocar «Entrar como Ana» y «Ver pedidos»:
 2. Guarda `auth.interceptor.ts` y el `app.config.ts` del ejemplo 2 y toca otra vez «Ver pedidos». Debes ver: «Pan de bono x 6» y «Mantecada x 2».
 3. Abre F12, pestaña Network, y toca la petición `pedidos`. Debes ver: en sus encabezados, `Authorization: Bearer eyJhbGciOi…`.
 
+4. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 2 deja solo `provideHttpClient()` (sin `withInterceptors([authInterceptor])`), guarda, toca «Entrar como Ana» y «Ver pedidos». Debes ver: «Hola, Ana» y «El servidor no te dejó ver los pedidos»: hay sesión, pero sin interceptor el token no sale. Vuelve a poner `withInterceptors`.
+
 **Si no ves eso:** sigue el mensaje del paso 1 → `app.config.ts` no se guardó o le falta `withInterceptors([authInterceptor])` (es el error del tema 7). El mensaje sale incluso con el interceptor → el servidor está apagado; revisa su terminal.
 
 ### Tema 5: Guard que protege rutas · Intermedio · 15 min

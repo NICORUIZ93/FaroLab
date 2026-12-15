@@ -374,6 +374,8 @@ Al abrir, el foco entró solo a «Confirmar». Tab fue a «Cancelar» y de ahí 
 2. Instala `@angular/cdk` si no lo tienes, guarda los del ejemplo 2 y toca «Hacer pedido». Debes ver: el foco entra solo a «Confirmar»; Tab va a «Cancelar» y vuelve a «Confirmar», sin llegar a «Ayuda».
 3. Presiona Escape. Debes ver: el modal se cierra y el foco vuelve a «Hacer pedido».
 
+4. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 borra `cdkTrapFocus [cdkTrapFocusAutoCapture]="true"`, guarda, toca «Hacer pedido» y presiona Tab tres veces. Debes ver: el foco pasa por «Confirmar» y «Cancelar» y se escapa a «Ayuda», detrás del modal. Vuelve a ponerlo.
+
 **Si no ves eso:** Tab sigue saliendo del modal → falta `CdkTrapFocus` en el `imports` de `app.ts`; sin él, `cdkTrapFocus` es un atributo más. El foco no entra solo al abrir → falta `[cdkTrapFocusAutoCapture]="true"`.
 
 ### Tema 4: aria-live y LiveAnnouncer · Intermedio · 15 min
