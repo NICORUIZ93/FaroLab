@@ -2520,16 +2520,20 @@
     ],
     "8": [
       {
-        "title": "El patrón fan-out con SNS",
-        "fragment": "tema-1-el-patron-fan-out-con-sns"
+        "title": "De una función a una dirección web",
+        "fragment": "tema-1-de-una-funcion-a-una-direccion-web"
       },
       {
-        "title": "EventBridge: bus de eventos con filtrado declarativo",
-        "fragment": "tema-2-eventbridge-bus-de-eventos-con-filtrado-declarativo"
+        "title": "Rutas, parámetros y cuerpos",
+        "fragment": "tema-2-rutas-parametros-y-cuerpos"
       },
       {
-        "title": "SNS + SQS juntos, y Azure Event Hubs",
-        "fragment": "tema-3-sns-sqs-juntos-y-azure-event-hubs"
+        "title": "Una API real: productos con DynamoDB",
+        "fragment": "tema-3-una-api-real-productos-con-dynamodb"
+      },
+      {
+        "title": "API REST clásica y CORS",
+        "fragment": "tema-4-api-rest-clasica-y-cors"
       }
     ],
     "9": [

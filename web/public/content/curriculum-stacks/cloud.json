@@ -422,37 +422,48 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "El patrón fan-out con SNS",
+     "title": "De una función a una dirección web",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-el-patron-fan-out-con-sns"
+      "fragment": "tema-1-de-una-funcion-a-una-direccion-web"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "EventBridge: bus de eventos con filtrado declarativo",
+     "title": "Rutas, parámetros y cuerpos",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-eventbridge-bus-de-eventos-con-filtrado-declarativo"
+      "fragment": "tema-2-rutas-parametros-y-cuerpos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "SNS + SQS juntos, y Azure Event Hubs",
+     "title": "Una API real: productos con DynamoDB",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-sns-sqs-juntos-y-azure-event-hubs"
+      "fragment": "tema-3-una-api-real-productos-con-dynamodb"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "API REST clásica y CORS",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-api-rest-clasica-y-cors"
      },
      "sources": [],
      "courseSources": []

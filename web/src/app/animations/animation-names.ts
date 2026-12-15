@@ -1050,4 +1050,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl07-configuracion': 'Lambda: configuración y errores',
   'fl07-versiones': 'Lambda: versiones y alias',
   'fl07-disparadores': 'Lambda: disparadores',
+  'fl08-api': 'API Gateway: de la función a una dirección web',
+  'fl08-rutas': 'API Gateway: rutas, parámetros y cuerpos',
+  'fl08-productos': 'API de productos con DynamoDB',
+  'fl08-rest-cors': 'API REST y CORS',
 };

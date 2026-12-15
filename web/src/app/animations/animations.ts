@@ -190,6 +190,7 @@ import { FL04_EVENTBRIDGE, FL04_FILTROS, FL04_PATRONES, FL04_SNS } from './codig
 import { FL05_KMS, FL05_POLITICAS, FL05_ROLES, FL05_USUARIOS } from './codigo-vivo/cloud-m05';
 import { FL06_APLICACION, FL06_PARAMETROS, FL06_SECRETOS, FL06_VERSIONES } from './codigo-vivo/cloud-m06';
 import { FL07_CONFIGURACION, FL07_DISPARADORES, FL07_FUNCION, FL07_VERSIONES } from './codigo-vivo/cloud-m07';
+import { FL08_API, FL08_PRODUCTOS, FL08_REST_CORS, FL08_RUTAS } from './codigo-vivo/cloud-m08';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1249,4 +1250,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl07-configuracion': { title: ANIMATION_TITLES['fl07-configuracion'], component: CodigoVivoComponent, inputs: { config: FL07_CONFIGURACION } },
   'fl07-versiones': { title: ANIMATION_TITLES['fl07-versiones'], component: CodigoVivoComponent, inputs: { config: FL07_VERSIONES } },
   'fl07-disparadores': { title: ANIMATION_TITLES['fl07-disparadores'], component: CodigoVivoComponent, inputs: { config: FL07_DISPARADORES } },
+  'fl08-api': { title: ANIMATION_TITLES['fl08-api'], component: CodigoVivoComponent, inputs: { config: FL08_API } },
+  'fl08-rutas': { title: ANIMATION_TITLES['fl08-rutas'], component: CodigoVivoComponent, inputs: { config: FL08_RUTAS } },
+  'fl08-productos': { title: ANIMATION_TITLES['fl08-productos'], component: CodigoVivoComponent, inputs: { config: FL08_PRODUCTOS } },
+  'fl08-rest-cors': { title: ANIMATION_TITLES['fl08-rest-cors'], component: CodigoVivoComponent, inputs: { config: FL08_REST_CORS } },
 };
