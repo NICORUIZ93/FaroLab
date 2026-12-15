@@ -18,6 +18,15 @@ Primero el esqueleto: las páginas vacías, las rutas y el menú. Las páginas q
 a34-rutas
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `loadComponent` en cada página | Cada página se descarga al visitarla | Toda la tienda en el paquete inicial |
+| `routerLinkActive` | El menú marca la página actual | — |
+| `path: '**'` al final | Atrapa direcciones que no existen | Página en blanco y `NG04002` |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El proyecto y sus seis páginas**
@@ -155,12 +164,16 @@ export class App {}
 
 Los mismos archivos. Toca «Productos» y después escribe `/xyz` en la barra de direcciones.
 
+Así se ve la página después de tocar «Productos»:
+
 ```resultado
 <header class="barra"><span class="marca">La Espiga</span><nav aria-label="Principal"><a href="/">Inicio</a><a href="/productos" class="activo">Productos</a></nav></header>
 <main>
 <p>productos works!</p>
 </main>
 ```
+
+Abre `localhost:4200/xyz`:
 
 ```resultado
 <header class="barra"><span class="marca">La Espiga</span><nav aria-label="Principal"><a href="/">Inicio</a><a href="/productos">Productos</a></nav></header>
@@ -191,6 +204,14 @@ La tienda debe verse bien en un teléfono y en un computador (capítulo 5). La b
 ```animacion
 a34-responsive
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| CSS Grid con `auto-fill` y `minmax` | Las tarjetas se acomodan solas al ancho | Columnas fijas que se rompen en el celular |
+| Flexbox en el menú | Alinea los enlaces en una fila | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -252,6 +273,8 @@ Tres tarjetas escritas a mano (en el tema 3 llegarán del JSON) y la cuadrícula
 .tarjeta h2 { margin: 0 0 8px; font-size: 1.1rem; }
 ```
 
+En `localhost:4200/productos`:
+
 ```resultado
 <h1>Productos</h1>
 <ul class="catalogo">
@@ -282,6 +305,15 @@ Los productos vienen de un servidor con **httpResource** (capítulo 16). Mientra
 ```animacion
 a34-catalogo
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `httpResource` contra `public/api/*.json` | Datos reales mientras no hay servidor | Productos escritos a mano en el componente |
+| Un JSON por producto (`1.json`, `2.json`, `3.json`) | El detalle pide `/api/productos/<id>.json` | «Ese producto no existe.» |
+| `CurrencyPipe` + `es-CO` | `2500` sale `$ 2.500` | Precios sin formato |
+
 
 Más ejemplos, de a un escalón:
 
@@ -366,6 +398,8 @@ export class Productos {
 }
 ```
 
+En `localhost:4200/productos`:
+
 ```resultado
 <h1>Productos</h1>
 <ul class="catalogo">
@@ -444,6 +478,8 @@ export class Productos {
 }
 ```
 
+En `localhost:4200/productos`:
+
 ```resultado
 <h1>Productos</h1>
 <ul class="catalogo">
@@ -464,6 +500,20 @@ Un archivo JSON por producto y la página que lee el `:id` de la ruta.
 ```json
 { "id": 1, "nombre": "Pan de bono", "precio": 2500 }
 ```
+
+`public/api/productos/2.json`
+
+```json
+{ "id": 2, "nombre": "Almojábana", "precio": 2200 }
+```
+
+`public/api/productos/3.json`
+
+```json
+{ "id": 3, "nombre": "Mantecada", "precio": 3000 }
+```
+
+Un archivo por producto: el detalle pide `/api/productos/<id>.json`.
 
 `src/app/detalle/detalle.ts`
 
@@ -496,18 +546,20 @@ export class Detalle {
 }
 ```
 
+Después de entrar a `localhost:4200/productos` y tocar «Pan de bono»:
+
 ```resultado
 <h1>Pan de bono</h1>
 <p>Precio: $ 2.500</p>
 ```
 
-Eso se ve al tocar «Pan de bono» (`/productos/1`). Crea también `2.json` y `3.json` con la Almojábana y la Mantecada. En `/productos/9` el archivo no existe y la página dice «Ese producto no existe.».
+Eso se ve al tocar «Pan de bono» (`/productos/1`). En `/productos/9` el archivo no existe y la página dice «Ese producto no existe.».
 
 #### Comprueba que funciona
 
 1. Guarda `producto.ts`, `public/api/productos.json`, `app.config.ts` y los archivos de `productos` del ejemplo 1 y abre `/productos`. Debes ver: tres enlaces, «Pan de bono», «Almojábana» y «Mantecada», con `2500`, `2200` y `3000`.
 2. Guarda los archivos del ejemplo 2. Debes ver: «$ 2.500», «$ 2.200» y «$ 3.000».
-3. Crea `public/api/productos/1.json` (y `2.json`, `3.json`), guarda el detalle del ejemplo 3 y toca «Pan de bono». Debes ver: «Pan de bono» y «Precio: $ 2.500». Abre `/productos/9`: debe decir «Ese producto no existe.»
+3. Crea `public/api/productos/1.json`, `2.json` y `3.json`, guarda el detalle del ejemplo 3 y toca «Pan de bono». Debes ver: «Pan de bono» y «Precio: $ 2.500». Abre `/productos/9`: debe decir «Ese producto no existe.»
 
 **Si no ves eso:** sale «No se pudieron cargar los productos.» → el JSON no está en `public/api/` o tiene una coma de más; ábrelo en `localhost:4200/api/productos.json`. Los precios no salen como «$ 2.500» → falta `{ provide: LOCALE_ID, useValue: 'es-CO' }` con su `registerLocaleData(localeEsCo)`, o `'symbol-narrow'` en el pipe. El detalle queda en blanco → falta `withComponentInputBinding()`.
 
@@ -524,6 +576,15 @@ El carrito lo usan el detalle, el menú, la página del carrito y el pedido: va 
 ```animacion
 a34-carrito
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Servicio con signal privado | Un solo carrito para menú, detalle y carrito | Cada página con su propia lista |
+| `computed` del total | Se recalcula solo | — |
+| `localStorage` con `effect` | El carrito sobrevive a recargar | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -692,6 +753,8 @@ export class CarritoPagina {
 }
 ```
 
+Después de agregar en `/productos/1` dos panes de bono y en `/productos/3` una mantecada, y tocar «Carrito (3)»:
+
 ```resultado
 <h1>Carrito</h1>
 <p>Pan de bono · $ 2.500 <button>Quitar</button></p>
@@ -722,6 +785,14 @@ No tiene sentido abrir el pedido con el carrito vacío. Un **guard** (capítulo 
 ```animacion
 a34-guard
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `CanActivateFn` en `/pedido` | Con el carrito vacío no se entra | Pedido de $ 0 |
+| `createUrlTree(['/carrito'])` | Lleva al carrito en vez de bloquear sin explicar | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -811,6 +882,15 @@ Para terminar la compra se piden nombre y correo con **Signal Forms** (capítulo
 a34-pedido
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Signal Forms con `required` y `email` | Valida nombre y correo | Pedidos sin forma de contactar |
+| `[disabled]="datos().invalid()"` | El botón espera a que todo esté bien | — |
+| `vaciar()` al enviar | El carrito vuelve a 0 | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El formulario y sus reglas**
@@ -852,6 +932,8 @@ export class Pedido {
 @if (datos.correo().invalid() && datos.correo().touched()) { <p>Escribe un correo válido</p> }
 <button [disabled]="datos().invalid()">Enviar pedido</button>
 ```
+
+Con un pan de bono y una mantecada en el carrito, en `/pedido`, escribe «Ana», el correo «ana@» y sal del campo:
 
 ```resultado
 <h1>Tu pedido</h1>
@@ -915,6 +997,8 @@ export class Pedido {
 }
 ```
 
+Con `ana@correo.co` en el correo, después de tocar «Enviar pedido»:
+
 ```resultado
 <header class="barra"><span class="marca">La Espiga</span><nav aria-label="Principal"><a href="/">Inicio</a><a href="/productos">Productos</a><a href="/carrito">Carrito (0)</a></nav></header>
 <main>
@@ -944,6 +1028,14 @@ Un **interceptor** (capítulo 17) ve pasar cada petición HTTP de la aplicación
 ```animacion
 a34-interceptor
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `HttpInterceptorFn` de errores | Un solo lugar para los fallos HTTP | Cada página repetiría el manejo |
+| `provideHttpClient(withInterceptors([…]))` | Registra el interceptor | El archivo existe pero nadie lo usa |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1010,6 +1102,8 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+Abre `localhost:4200/productos/9`:
+
 ```resultado
 <p>Ese producto no existe.</p>
 ```
@@ -1041,6 +1135,14 @@ Antes de publicar: pruebas que revisan lo importante (capítulo 22) y `ng build`
 ```animacion
 a34-pruebas-build
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng test` | Comprueba piezas sueltas (servicio, componente) | Un cambio rompe algo sin que nadie lo note |
+| `ng build` | La tienda lista para publicar, con budgets | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -1216,6 +1318,14 @@ La prueba que trae `ng new` para `App` deja de pasar cuando el menú usa `router
 ```animacion
 a34-ng0201
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Probar un componente con `routerLink` | Necesita `provideRouter([])` en la prueba | `NG0201: No provider found for ActivatedRoute` |
+| `RouterLink_Factory` en el mensaje | Dice quién pidió lo que falta | — |
+
 
 Más ejemplos, de a un escalón:
 

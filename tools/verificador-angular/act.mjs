@@ -28,6 +28,7 @@ try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
   if (tipo === 'tocarRapido') { await p.getByRole('button', { name: valor, exact: true }).first().click(); continue; }
   if (tipo === 'tecla') { await p.keyboard.press(valor); await p.waitForTimeout(120); continue; }
   if (tipo === 'tocarTexto') { await p.getByText(valor, { exact: true }).first().click(); }
+  if (tipo === 'irA') { await p.evaluate(v => { const a = document.createElement('a'); a.href = v; document.body.appendChild(a); a.click(); a.remove(); }, valor); await p.waitForTimeout(400); continue; }
   if (tipo === 'js') { await p.evaluate(valor); continue; }
   if (tipo === 'tocarN') { await p.getByRole('button', { name: valor, exact: true }).nth(veces).click(); }
   if (tipo === 'tocarIdx') { await p.locator('button').nth(valor).click(); }

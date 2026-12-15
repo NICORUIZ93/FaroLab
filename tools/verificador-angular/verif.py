@@ -116,6 +116,12 @@ def form_acc(li):
     m=re.match(r'^Después de agregar «([^»]+)» y tocar el primer «Quitar»:$',li)
     if m: return [['tocar','Agregar producto',1],['ultimo',m.group(1)],['tocarN','Quitar',0]]
     if li=='Después de escribir tres espacios:': return [['campo',0,'   '],['afuera']]
+    if li.startswith('Después de agregar en `/productos/1` dos panes de bono'):
+        return [['tocar','Agregar al carrito',2],['irA','/productos/3'],['tocar','Agregar al carrito',1],['tocar','Carrito',1],['esperar',400]]
+    if li.startswith('Con un pan de bono y una mantecada en el carrito, en `/pedido`'):
+        return [['tocar','Agregar al carrito',1],['irA','/productos/3'],['tocar','Agregar al carrito',1],['irA','/pedido'],['campo',0,'Ana'],['campo',1,'ana@'],['afuera'],['esperar',300]]
+    if li.startswith('Con `ana@correo.co` en el correo, después de tocar «Enviar pedido»'):
+        return [['tocar','Agregar al carrito',1],['irA','/productos/3'],['tocar','Agregar al carrito',1],['irA','/pedido'],['campo',0,'Ana'],['campo',1,'ana@correo.co'],['afuera'],['tocar','Enviar pedido',1],['esperar',500]]
     if li.startswith('Con la cookie `XSRF-TOKEN=abc123` creada'): return [['js',"document.cookie='XSRF-TOKEN=abc123'"],['tocar','Enviar pedido',1],['esperar',500]]
     if li.endswith('Después de presionar Tab y luego la flecha derecha:'): return [['tecla','Tab'],['tecla','ArrowRight'],['esperar',200]]
     m=re.match(r'^Después de escribir «([^»]+)» y cambiar la cantidad a (\S+):$',li)
@@ -192,9 +198,11 @@ for it in items:
                 NUMW={'uno':1,'dos':2,'tres':3,'cuatro':4,'cinco':5}
                 ms_=re.search(r'[Aa] los (uno|dos|tres|cuatro|cinco) segundos y medio',linea)
                 mw=re.search(r'[Aa] los (\d+) segundos.*?[Dd]espués de (?:esperar \d+ segundos y )?tocar «([^»]+)»',linea) or re.search(r'[Dd]espués de esperar (\d+) segundos y tocar «([^»]+)»',linea)
+                ruta_ini=''
                 _fa=form_acc(linea)
                 if _fa:
                     acc+=_fa; prev='__hecho__'
+                    if any(x[0]=='irA' for x in _fa): ruta_ini='/productos/1'
                 elif mw and not ms_:
                     acc+=[['esperarDesdeAbrir',int(mw.group(1))*1000],['tocar',mw.group(2),1]]; prev='__hecho__'
                 elif ms_:
@@ -220,7 +228,7 @@ for it in items:
                 elif 'mismos' in L[k2] and 'clics' in L[k2] and ultimas_acc:
                     acc+= ultimas_acc; prev='__hecho__'
                 elif 'Después de' in L[k2] and not L[k2].startswith('```'): prev=L[k2][L[k2].index('Después de'):]
-                if prev and 'tocar «' in prev and ' en ' not in prev and 'sin red' not in prev and 'luego' not in prev:
+                if prev and 'tocar «' in prev and ' en ' not in prev and 'sin red' not in prev and 'luego' not in prev and 'localhost' not in prev:
                     NUMV={'una vez':1,'dos veces':2,'tres veces':3,'cuatro veces':4,'cinco veces':5,'seis veces':6}
                     for mm in re.finditer(r'«([^»]+)»(?: (una vez|dos veces|tres veces|cuatro veces|cinco veces|seis veces))?',prev[prev.index('tocar'):]):
                         acc.append(['tocar',mm.group(1),NUMV.get(mm.group(2),1)])
@@ -248,6 +256,11 @@ for it in items:
                 elif mi and not acc:
                     ruta='/login'; acc=list(_lg)+([['tocar',mi.group(1),1],['esperar',400]] if mi.group(1) else []); prev='__hecho__'; frase=''
                 if not acc and prev!='__hecho__':
+                    mba=re.search(r'al escribir `(/[^`]+)` en la barra',nxt0)
+                    if mba and not ruta: ruta=mba.group(1)
+                    mb2=re.search(r'después de tocar el botón dos veces en `(/[^`]+)`',nxt0)
+                    if mb2:
+                        ruta=mb2.group(1); acc+=[['tocarIdx',0],['tocarIdx',0],['esperar',300]]; frase=''
                     mesc=re.search(r'En la prueba se escribió `([^`]+)`','\n'.join(L[max(0,line-45):line]))
                     if mesc: acc+=[['campo',0,mesc.group(1)],['esperar',200]]; frase=''
                     if re.search(r'un clic dio «Unidades: 1»',nxt0): acc+=[['tocarTexto','Agregar'],['esperar',200]]; frase=''
@@ -318,6 +331,7 @@ for it in items:
                 for _ln in reversed(L[max(0,line-45):line]):
                     if re.search(r'ng (?:build|serve) admin',_ln) or _ln.startswith('`projects/admin/'): _urlbase='http://localhost:4302'; break
                     if _ln.startswith('`src/app/'): break
+                if ruta_ini and not ruta: ruta=ruta_ini
                 if acc or ruta:
                     r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',_urlbase.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
                     m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout+r.stderr
@@ -347,6 +361,8 @@ for it in items:
                     if m_.group(1): build_proj(m_.group(1))
                     else: pendientes.append(0)
                 if re.search(r'^\$ ng build',txt,re.M): serve_admin()
+            if codes and ('ng test' in txt or 'vitest' in txt):
+                print(f'SKIP L{line} {tema[:28]} ej{ej} (prueba unitaria: vtest.py)'); continue
             if codes and 'ng serve' in txt:
                 _c=os.environ.get('CONF'); os.environ['CONF']='development'; build(); os.environ['CONF']=_c or 'production'
                 _acc=[['tocar',m_.group(1),1] for m_ in re.finditer(r'\(se toca «([^»]+)»\)',txt)]
