@@ -982,4 +982,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km10-middlewares': 'Kubernetes: middlewares de Traefik',
   'km10-gateway': 'Kubernetes: Gateway API',
   'km10-canary': 'Kubernetes: canary por pesos y cabeceras',
+  'km11-instalar': 'Kubernetes: instalar cert-manager con Helm',
+  'km11-ca': 'Kubernetes: una CA interna con cert-manager',
+  'km11-ingress-tls': 'Kubernetes: HTTPS en un Ingress con una anotación',
+  'km11-gateway-tls': 'Kubernetes: TLS en un Gateway y renovación',
 };

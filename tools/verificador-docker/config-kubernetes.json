@@ -33,7 +33,7 @@
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
  },
  "11": {
-  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
+  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh; export KUBECONFIG=/etc/rancher/k3s/k3s.yaml; helm uninstall cert-manager -n cert-manager >/dev/null 2>&1; kubectl delete ns cert-manager >/dev/null 2>&1; kubectl get crd -o name | grep cert-manager | xargs -r kubectl delete >/dev/null 2>&1; kubectl get clusterissuer >/dev/null 2>&1; helm repo remove jetstack >/dev/null 2>&1; true"
  },
  "12": {
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"

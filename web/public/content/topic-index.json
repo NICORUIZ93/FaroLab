@@ -5664,16 +5664,20 @@
     ],
     "11": [
       {
-        "title": "Integración de todos los manifiestos en el overlay maestro de producción",
-        "fragment": "tema-1-integracion-de-todos-los-manifiestos-en-el-overlay-maestro-de-produccion"
+        "title": "Instalar cert-manager con Helm",
+        "fragment": "tema-1-instalar-cert-manager-con-helm"
       },
       {
-        "title": "Checklist de preparación para producción (Production Readiness Review)",
-        "fragment": "tema-2-checklist-de-preparacion-para-produccion-production-readiness-review"
+        "title": "Una CA interna con ClusterIssuers y Certificates",
+        "fragment": "tema-2-una-ca-interna-con-clusterissuers-y-certificates"
       },
       {
-        "title": "Simulacro de operación: diagnóstico rápido en un clúster real",
-        "fragment": "tema-3-simulacro-de-operacion-diagnostico-rapido-en-un-cluster-real"
+        "title": "HTTPS en un Ingress con una sola anotación",
+        "fragment": "tema-3-https-en-un-ingress-con-una-sola-anotacion"
+      },
+      {
+        "title": "TLS en Gateway API, renovación y Let's Encrypt",
+        "fragment": "tema-4-tls-en-gateway-api-renovacion-y-let-s-encrypt"
       }
     ]
   },

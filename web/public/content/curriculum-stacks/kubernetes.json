@@ -578,37 +578,48 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Integración de todos los manifiestos en el overlay maestro de producción",
+     "title": "Instalar cert-manager con Helm",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-integracion-de-todos-los-manifiestos-en-el-overlay-maestro-de-produccion"
+      "fragment": "tema-1-instalar-cert-manager-con-helm"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Checklist de preparación para producción (Production Readiness Review)",
+     "title": "Una CA interna con ClusterIssuers y Certificates",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-checklist-de-preparacion-para-produccion-production-readiness-review"
+      "fragment": "tema-2-una-ca-interna-con-clusterissuers-y-certificates"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Simulacro de operación: diagnóstico rápido en un clúster real",
+     "title": "HTTPS en un Ingress con una sola anotación",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 3,
-      "fragment": "tema-3-simulacro-de-operacion-diagnostico-rapido-en-un-cluster-real"
+      "fragment": "tema-3-https-en-un-ingress-con-una-sola-anotacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "TLS en Gateway API, renovación y Let's Encrypt",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-tls-en-gateway-api-renovacion-y-let-s-encrypt"
      },
      "sources": [],
      "courseSources": []
