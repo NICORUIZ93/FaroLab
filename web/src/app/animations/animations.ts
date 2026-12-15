@@ -170,6 +170,7 @@ import { KM04_CONFIGMAP_ARCHIVOS, KM04_CONFIGMAP_ENV, KM04_INMUTABLE, KM04_SECRE
 import { KM05_LIVENESS, KM05_READINESS, KM05_RECURSOS, KM05_STARTUP } from './codigo-vivo/kubernetes-m05';
 import { KM06_CUOTA, KM06_ETIQUETAS, KM06_LIMITRANGE, KM06_NAMESPACES } from './codigo-vivo/kubernetes-m06';
 import { KM07_CICLO, KM07_DEPLOYMENT, KM07_EFIMEROS, KM07_PVC } from './codigo-vivo/kubernetes-m07';
+import { KM08_ACTUALIZAR, KM08_DISCOS, KM08_POSTGRES, KM08_STATEFULSET } from './codigo-vivo/kubernetes-m08';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1149,4 +1150,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km07-pvc': { title: ANIMATION_TITLES['km07-pvc'], component: CodigoVivoComponent, inputs: { config: KM07_PVC } },
   'km07-ciclo': { title: ANIMATION_TITLES['km07-ciclo'], component: CodigoVivoComponent, inputs: { config: KM07_CICLO } },
   'km07-deployment': { title: ANIMATION_TITLES['km07-deployment'], component: CodigoVivoComponent, inputs: { config: KM07_DEPLOYMENT } },
+  'km08-statefulset': { title: ANIMATION_TITLES['km08-statefulset'], component: CodigoVivoComponent, inputs: { config: KM08_STATEFULSET } },
+  'km08-discos': { title: ANIMATION_TITLES['km08-discos'], component: CodigoVivoComponent, inputs: { config: KM08_DISCOS } },
+  'km08-postgres': { title: ANIMATION_TITLES['km08-postgres'], component: CodigoVivoComponent, inputs: { config: KM08_POSTGRES } },
+  'km08-actualizar': { title: ANIMATION_TITLES['km08-actualizar'], component: CodigoVivoComponent, inputs: { config: KM08_ACTUALIZAR } },
 };

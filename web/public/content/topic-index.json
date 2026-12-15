@@ -5610,16 +5610,20 @@
     ],
     "8": [
       {
-        "title": "HorizontalPodAutoscaler (HPA): escalar automáticamente con carga real",
-        "fragment": "tema-1-horizontalpodautoscaler-hpa-escalar-automaticamente-con-carga-real"
+        "title": "El StatefulSet: nombres estables, orden y DNS por Pod",
+        "fragment": "tema-1-el-statefulset-nombres-estables-orden-y-dns-por-pod"
       },
       {
-        "title": "PodDisruptionBudget (PDB): sobrevivir mantenimientos de nodos sin caídas",
-        "fragment": "tema-2-poddisruptionbudget-pdb-sobrevivir-mantenimientos-de-nodos-sin-caidas"
+        "title": "Un disco por Pod: volumeClaimTemplates",
+        "fragment": "tema-2-un-disco-por-pod-volumeclaimtemplates"
       },
       {
-        "title": "Reparto entre zonas de disponibilidad con topologySpreadConstraints",
-        "fragment": "tema-3-reparto-entre-zonas-de-disponibilidad-con-topologyspreadconstraints"
+        "title": "PostgreSQL en un StatefulSet",
+        "fragment": "tema-3-postgresql-en-un-statefulset"
+      },
+      {
+        "title": "Actualizar un StatefulSet: orden inverso, particiones y paralelismo",
+        "fragment": "tema-4-actualizar-un-statefulset-orden-inverso-particiones-y-paralelismo"
       }
     ],
     "9": [

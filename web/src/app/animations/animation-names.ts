@@ -970,4 +970,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km07-pvc': 'Kubernetes: PVC y StorageClass',
   'km07-ciclo': 'Kubernetes: Delete, Retain y PV estáticos',
   'km07-deployment': 'Kubernetes: disco persistente en un Deployment',
+  'km08-statefulset': 'Kubernetes: StatefulSet con nombres estables',
+  'km08-discos': 'Kubernetes: un disco por Pod',
+  'km08-postgres': 'Kubernetes: PostgreSQL en un StatefulSet',
+  'km08-actualizar': 'Kubernetes: actualizar un StatefulSet',
 };

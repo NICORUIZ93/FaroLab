@@ -422,37 +422,48 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "HorizontalPodAutoscaler (HPA): escalar automáticamente con carga real",
+     "title": "El StatefulSet: nombres estables, orden y DNS por Pod",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-horizontalpodautoscaler-hpa-escalar-automaticamente-con-carga-real"
+      "fragment": "tema-1-el-statefulset-nombres-estables-orden-y-dns-por-pod"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "PodDisruptionBudget (PDB): sobrevivir mantenimientos de nodos sin caídas",
+     "title": "Un disco por Pod: volumeClaimTemplates",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-poddisruptionbudget-pdb-sobrevivir-mantenimientos-de-nodos-sin-caidas"
+      "fragment": "tema-2-un-disco-por-pod-volumeclaimtemplates"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Reparto entre zonas de disponibilidad con topologySpreadConstraints",
+     "title": "PostgreSQL en un StatefulSet",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-reparto-entre-zonas-de-disponibilidad-con-topologyspreadconstraints"
+      "fragment": "tema-3-postgresql-en-un-statefulset"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Actualizar un StatefulSet: orden inverso, particiones y paralelismo",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-actualizar-un-statefulset-orden-inverso-particiones-y-paralelismo"
      },
      "sources": [],
      "courseSources": []
