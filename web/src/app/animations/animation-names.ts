@@ -958,4 +958,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km04-configmap-archivos': 'Kubernetes: ConfigMap como archivos',
   'km04-secrets': 'Kubernetes: Secrets y sus límites',
   'km04-inmutable': 'Kubernetes: configuración inmutable con rollback',
+  'km05-readiness': 'Kubernetes: readiness probe',
+  'km05-liveness': 'Kubernetes: liveness probe',
+  'km05-startup': 'Kubernetes: startup probe para arranques lentos',
+  'km05-recursos': 'Kubernetes: requests, limits y QoS',
 };

@@ -167,6 +167,7 @@ import { KM01_CICLO, KM01_INTERACTUAR, KM01_MULTICONTENEDOR, KM01_POD } from './
 import { KM02_ESTRATEGIAS, KM02_REPLICASET, KM02_ROLLBACK, KM02_ROLLING } from './codigo-vivo/kubernetes-m02';
 import { KM03_CLUSTERIP, KM03_DEPURAR, KM03_DNS, KM03_EXTERNO } from './codigo-vivo/kubernetes-m03';
 import { KM04_CONFIGMAP_ARCHIVOS, KM04_CONFIGMAP_ENV, KM04_INMUTABLE, KM04_SECRETS } from './codigo-vivo/kubernetes-m04';
+import { KM05_LIVENESS, KM05_READINESS, KM05_RECURSOS, KM05_STARTUP } from './codigo-vivo/kubernetes-m05';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1134,4 +1135,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km04-configmap-archivos': { title: ANIMATION_TITLES['km04-configmap-archivos'], component: CodigoVivoComponent, inputs: { config: KM04_CONFIGMAP_ARCHIVOS } },
   'km04-secrets': { title: ANIMATION_TITLES['km04-secrets'], component: CodigoVivoComponent, inputs: { config: KM04_SECRETS } },
   'km04-inmutable': { title: ANIMATION_TITLES['km04-inmutable'], component: CodigoVivoComponent, inputs: { config: KM04_INMUTABLE } },
+  'km05-readiness': { title: ANIMATION_TITLES['km05-readiness'], component: CodigoVivoComponent, inputs: { config: KM05_READINESS } },
+  'km05-liveness': { title: ANIMATION_TITLES['km05-liveness'], component: CodigoVivoComponent, inputs: { config: KM05_LIVENESS } },
+  'km05-startup': { title: ANIMATION_TITLES['km05-startup'], component: CodigoVivoComponent, inputs: { config: KM05_STARTUP } },
+  'km05-recursos': { title: ANIMATION_TITLES['km05-recursos'], component: CodigoVivoComponent, inputs: { config: KM05_RECURSOS } },
 };

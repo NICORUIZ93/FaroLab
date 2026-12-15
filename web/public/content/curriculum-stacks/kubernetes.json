@@ -266,37 +266,48 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "StorageClass, PV y PersistentVolumeClaim (PVC): pedir disco declarativamente",
+     "title": "Readiness: recibir tráfico solo cuando está listo",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-storageclass-pv-y-persistentvolumeclaim-pvc-pedir-disco-declarativamente"
+      "fragment": "tema-1-readiness-recibir-trafico-solo-cuando-esta-listo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "StatefulSet + Headless Service: identidad estable y disco exclusivo por réplica",
+     "title": "Liveness: reiniciar lo que está colgado",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-statefulset-headless-service-identidad-estable-y-disco-exclusivo-por-replica"
+      "fragment": "tema-2-liveness-reiniciar-lo-que-esta-colgado"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Snapshots de volúmenes y backups reales en Kubernetes",
+     "title": "Startup: proteger los arranques lentos",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-snapshots-de-volumenes-y-backups-reales-en-kubernetes"
+      "fragment": "tema-3-startup-proteger-los-arranques-lentos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Recursos: requests, limits y clases de QoS",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-recursos-requests-limits-y-clases-de-qos"
      },
      "sources": [],
      "courseSources": []
