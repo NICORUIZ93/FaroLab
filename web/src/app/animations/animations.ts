@@ -148,6 +148,7 @@ import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from '.
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
 import { DK04_BIND, DK04_POSTGRES, DK04_RESPALDO, DK04_VOLUMEN } from './codigo-vivo/docker-m04';
 import { DK05_AISLAMIENTO, DK05_BRIDGE, DK05_DIAGNOSTICO, DK05_DNS } from './codigo-vivo/docker-m05';
+import { DK06_COMANDOS, DK06_COMPOSE, DK06_HEALTHCHECK, DK06_VARIABLES } from './codigo-vivo/docker-m06';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1039,4 +1040,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk05-dns': { title: ANIMATION_TITLES['dk05-dns'], component: CodigoVivoComponent, inputs: { config: DK05_DNS } },
   'dk05-aislamiento': { title: ANIMATION_TITLES['dk05-aislamiento'], component: CodigoVivoComponent, inputs: { config: DK05_AISLAMIENTO } },
   'dk05-diagnostico': { title: ANIMATION_TITLES['dk05-diagnostico'], component: CodigoVivoComponent, inputs: { config: DK05_DIAGNOSTICO } },
+  'dk06-compose': { title: ANIMATION_TITLES['dk06-compose'], component: CodigoVivoComponent, inputs: { config: DK06_COMPOSE } },
+  'dk06-comandos': { title: ANIMATION_TITLES['dk06-comandos'], component: CodigoVivoComponent, inputs: { config: DK06_COMANDOS } },
+  'dk06-healthcheck': { title: ANIMATION_TITLES['dk06-healthcheck'], component: CodigoVivoComponent, inputs: { config: DK06_HEALTHCHECK } },
+  'dk06-variables': { title: ANIMATION_TITLES['dk06-variables'], component: CodigoVivoComponent, inputs: { config: DK06_VARIABLES } },
 };

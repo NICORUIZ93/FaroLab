@@ -318,37 +318,48 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "HEALTHCHECK propio en tu aplicación y reinicios seguros",
+     "title": "Tu primer compose.yaml",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-healthcheck-propio-en-tu-aplicacion-y-reinicios-seguros"
+      "fragment": "tema-1-tu-primer-compose-yaml"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Secretos montados como archivos en Compose (sin variables planas)",
+     "title": "Los comandos de todos los días",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-secretos-montados-como-archivos-en-compose-sin-variables-planas"
+      "fragment": "tema-2-los-comandos-de-todos-los-dias"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Compose Watch y desarrollo fluido sin reconstrucciones manuales",
+     "title": "Orden de arranque: depends_on y healthcheck",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-compose-watch-y-desarrollo-fluido-sin-reconstrucciones-manuales"
+      "fragment": "tema-3-orden-de-arranque-depends-on-y-healthcheck"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Variables, .env y archivos override",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-variables-env-y-archivos-override"
      },
      "sources": [],
      "courseSources": []

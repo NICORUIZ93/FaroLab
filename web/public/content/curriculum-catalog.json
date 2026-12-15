@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1673,
+  "currentTopics": 1674,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1673,
+  "provisionalTopics": 1674,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1164,11 +1164,11 @@
    "id": "docker",
    "asset": "content/curriculum-stacks/docker.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 48,
+   "currentTopicCount": 49,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 48,
+   "topicCount": 49,
    "moduleCount": 14,
    "bookCount": 0,
    "courseCount": 0,
@@ -1214,7 +1214,7 @@
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "7",

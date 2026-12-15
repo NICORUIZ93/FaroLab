@@ -882,4 +882,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk05-dns': 'Docker: una red propia trae DNS interno',
   'dk05-aislamiento': 'Docker: redes frontend, backend e internas',
   'dk05-diagnostico': 'Docker: diagnosticar nombre, puerto y red',
+  'dk06-compose': 'Docker Compose: la API y PostgreSQL en un compose.yaml',
+  'dk06-comandos': 'Docker Compose: logs, exec, down y down -v',
+  'dk06-healthcheck': 'Docker Compose: depends_on con service_healthy',
+  'dk06-variables': 'Docker Compose: variables, .env y compose.override.yaml',
 };

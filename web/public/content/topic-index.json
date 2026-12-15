@@ -3640,16 +3640,20 @@
     ],
     "6": [
       {
-        "title": "HEALTHCHECK propio en tu aplicación y reinicios seguros",
-        "fragment": "tema-1-healthcheck-propio-en-tu-aplicacion-y-reinicios-seguros"
+        "title": "Tu primer compose.yaml",
+        "fragment": "tema-1-tu-primer-compose-yaml"
       },
       {
-        "title": "Secretos montados como archivos en Compose (sin variables planas)",
-        "fragment": "tema-2-secretos-montados-como-archivos-en-compose-sin-variables-planas"
+        "title": "Los comandos de todos los días",
+        "fragment": "tema-2-los-comandos-de-todos-los-dias"
       },
       {
-        "title": "Compose Watch y desarrollo fluido sin reconstrucciones manuales",
-        "fragment": "tema-3-compose-watch-y-desarrollo-fluido-sin-reconstrucciones-manuales"
+        "title": "Orden de arranque: depends_on y healthcheck",
+        "fragment": "tema-3-orden-de-arranque-depends-on-y-healthcheck"
+      },
+      {
+        "title": "Variables, .env y archivos override",
+        "fragment": "tema-4-variables-env-y-archivos-override"
       }
     ],
     "7": [

@@ -14,7 +14,7 @@
   ]
  },
  "3": {
-  "antes": "docker builder prune -af >/dev/null; docker rmi -f $(docker images -q 'aurora/*') >/dev/null 2>&1; tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null",
+  "antes": "docker builder prune -af >/dev/null; docker rmi -f $(docker images -q 'aurora/*') >/dev/null 2>&1; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null",
   "ignorar": [
    "npm notice",
    "up to date"
@@ -31,5 +31,8 @@
  },
  "5": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker network prune -f >/dev/null"
+ },
+ "6": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f $(docker volume ls -q) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }
