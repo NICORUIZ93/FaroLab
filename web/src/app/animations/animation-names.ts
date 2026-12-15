@@ -1030,4 +1030,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl02-query': 'DynamoDB: query frente a scan',
   'fl02-escrituras': 'DynamoDB: escrituras seguras',
   'fl02-indices': 'DynamoDB: índices secundarios',
+  'fl03-mensajes': 'SQS: enviar, recibir y borrar',
+  'fl03-visibilidad': 'SQS: tiempo de visibilidad',
+  'fl03-dlq': 'SQS: cola de mensajes muertos',
+  'fl03-fifo': 'SQS: colas FIFO',
 };

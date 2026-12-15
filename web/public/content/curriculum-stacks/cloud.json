@@ -162,37 +162,48 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Secrets Manager y por qué no usar variables de entorno hardcodeadas",
+     "title": "Colas y mensajes: enviar, recibir y borrar",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-secrets-manager-y-por-que-no-usar-variables-de-entorno-hardcodeadas"
+      "fragment": "tema-1-colas-y-mensajes-enviar-recibir-y-borrar"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "KMS y envelope encryption",
+     "title": "Tiempo de visibilidad, retrasos y envíos en lote",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-kms-y-envelope-encryption"
+      "fragment": "tema-2-tiempo-de-visibilidad-retrasos-y-envios-en-lote"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "SSM Parameter Store vs Secrets Manager",
+     "title": "Mensajes que fallan: cola de mensajes muertos (DLQ)",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-ssm-parameter-store-vs-secrets-manager"
+      "fragment": "tema-3-mensajes-que-fallan-cola-de-mensajes-muertos-dlq"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Colas FIFO: orden y sin duplicados",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-colas-fifo-orden-y-sin-duplicados"
      },
      "sources": [],
      "courseSources": []

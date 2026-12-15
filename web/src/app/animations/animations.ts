@@ -185,6 +185,7 @@ import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/k
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
 import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
+import { FL03_DLQ, FL03_FIFO, FL03_MENSAJES, FL03_VISIBILIDAD } from './codigo-vivo/cloud-m03';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1224,4 +1225,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl02-query': { title: ANIMATION_TITLES['fl02-query'], component: CodigoVivoComponent, inputs: { config: FL02_QUERY } },
   'fl02-escrituras': { title: ANIMATION_TITLES['fl02-escrituras'], component: CodigoVivoComponent, inputs: { config: FL02_ESCRITURAS } },
   'fl02-indices': { title: ANIMATION_TITLES['fl02-indices'], component: CodigoVivoComponent, inputs: { config: FL02_INDICES } },
+  'fl03-mensajes': { title: ANIMATION_TITLES['fl03-mensajes'], component: CodigoVivoComponent, inputs: { config: FL03_MENSAJES } },
+  'fl03-visibilidad': { title: ANIMATION_TITLES['fl03-visibilidad'], component: CodigoVivoComponent, inputs: { config: FL03_VISIBILIDAD } },
+  'fl03-dlq': { title: ANIMATION_TITLES['fl03-dlq'], component: CodigoVivoComponent, inputs: { config: FL03_DLQ } },
+  'fl03-fifo': { title: ANIMATION_TITLES['fl03-fifo'], component: CodigoVivoComponent, inputs: { config: FL03_FIFO } },
 };

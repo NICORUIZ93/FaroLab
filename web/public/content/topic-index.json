@@ -2430,16 +2430,20 @@
     ],
     "3": [
       {
-        "title": "Secrets Manager y por qué no usar variables de entorno hardcodeadas",
-        "fragment": "tema-1-secrets-manager-y-por-que-no-usar-variables-de-entorno-hardcodeadas"
+        "title": "Colas y mensajes: enviar, recibir y borrar",
+        "fragment": "tema-1-colas-y-mensajes-enviar-recibir-y-borrar"
       },
       {
-        "title": "KMS y envelope encryption",
-        "fragment": "tema-2-kms-y-envelope-encryption"
+        "title": "Tiempo de visibilidad, retrasos y envíos en lote",
+        "fragment": "tema-2-tiempo-de-visibilidad-retrasos-y-envios-en-lote"
       },
       {
-        "title": "SSM Parameter Store vs Secrets Manager",
-        "fragment": "tema-3-ssm-parameter-store-vs-secrets-manager"
+        "title": "Mensajes que fallan: cola de mensajes muertos (DLQ)",
+        "fragment": "tema-3-mensajes-que-fallan-cola-de-mensajes-muertos-dlq"
+      },
+      {
+        "title": "Colas FIFO: orden y sin duplicados",
+        "fragment": "tema-4-colas-fifo-orden-y-sin-duplicados"
       }
     ],
     "4": [
