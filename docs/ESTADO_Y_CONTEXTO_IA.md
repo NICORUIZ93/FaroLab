@@ -107,7 +107,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 Divididos en dos bloques muy claros para priorizar:
 
 1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` y `kubernetes` ya migrados):**
-   - `cloud` (36 módulos, 25 % comentados, 3 imgs)
+   - `cloud` (15 módulos M0–M14, formato v4 verificado con Floci; retirados los antiguos 15–35 el 2026-12-15)
    - `ciberseguridad` (16 módulos, promedio 623 palabras — demasiado corto, sin v4 ni capturas)
    - `ios` (15 módulos, 81 % comentados, 98 imgs — texto muy largo ~16.8k palabras/módulo sin formato v4)
    - `sql` (14 módulos, 5 % comentados, 0 imgs)
