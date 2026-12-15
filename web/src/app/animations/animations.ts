@@ -178,6 +178,7 @@ import { KM12_CLUSTERROLE, KM12_IDENTIDAD, KM12_MINIMO, KM12_ROLE } from './codi
 import { KM13_CONTEXTO, KM13_ENTRADA, KM13_PSA, KM13_SALIDA } from './codigo-vivo/kubernetes-m13';
 import { KM14_HPA, KM14_NODOS, KM14_PDB, KM14_REPARTO } from './codigo-vivo/kubernetes-m14';
 import { KM15_BASICO, KM15_CHART, KM15_PUBLICAR, KM15_VALUES } from './codigo-vivo/kubernetes-m15';
+import { KM16_BASE, KM16_COMPONENTES, KM16_GENERADORES, KM16_OVERLAYS } from './codigo-vivo/kubernetes-m16';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1189,4 +1190,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km15-values': { title: ANIMATION_TITLES['km15-values'], component: CodigoVivoComponent, inputs: { config: KM15_VALUES } },
   'km15-chart': { title: ANIMATION_TITLES['km15-chart'], component: CodigoVivoComponent, inputs: { config: KM15_CHART } },
   'km15-publicar': { title: ANIMATION_TITLES['km15-publicar'], component: CodigoVivoComponent, inputs: { config: KM15_PUBLICAR } },
+  'km16-base': { title: ANIMATION_TITLES['km16-base'], component: CodigoVivoComponent, inputs: { config: KM16_BASE } },
+  'km16-overlays': { title: ANIMATION_TITLES['km16-overlays'], component: CodigoVivoComponent, inputs: { config: KM16_OVERLAYS } },
+  'km16-generadores': { title: ANIMATION_TITLES['km16-generadores'], component: CodigoVivoComponent, inputs: { config: KM16_GENERADORES } },
+  'km16-componentes': { title: ANIMATION_TITLES['km16-componentes'], component: CodigoVivoComponent, inputs: { config: KM16_COMPONENTES } },
 };

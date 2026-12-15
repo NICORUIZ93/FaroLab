@@ -1002,4 +1002,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km15-values': 'Kubernetes: values, upgrade y rollback',
   'km15-chart': 'Kubernetes: un chart propio',
   'km15-publicar': 'Kubernetes: condicionales, pruebas y paquete',
+  'km16-base': 'Kubernetes: la base de Kustomize',
+  'km16-overlays': 'Kubernetes: overlays por entorno',
+  'km16-generadores': 'Kubernetes: generadores con hash',
+  'km16-componentes': 'Kubernetes: componentes y diff',
 };

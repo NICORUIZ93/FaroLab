@@ -5751,6 +5751,24 @@
         "title": "Condicionales, pruebas y empaquetado",
         "fragment": "tema-4-condicionales-pruebas-y-empaquetado"
       }
+    ],
+    "16": [
+      {
+        "title": "La base: YAML normal y un kustomization.yaml",
+        "fragment": "tema-1-la-base-yaml-normal-y-un-kustomization-yaml"
+      },
+      {
+        "title": "Overlays: solo las diferencias de cada entorno",
+        "fragment": "tema-2-overlays-solo-las-diferencias-de-cada-entorno"
+      },
+      {
+        "title": "Generadores: ConfigMaps y Secrets que reinician los Pods",
+        "fragment": "tema-3-generadores-configmaps-y-secrets-que-reinician-los-pods"
+      },
+      {
+        "title": "Componentes, diff y cuándo usar Helm o Kustomize",
+        "fragment": "tema-4-componentes-diff-y-cuando-usar-helm-o-kustomize"
+      }
     ]
   },
   "linux": {

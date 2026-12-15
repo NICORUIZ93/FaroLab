@@ -113,4 +113,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Por qué cada helm upgrade debe recibir el mismo archivo de values?', '¿Para qué sirve la anotación checksum/config en la plantilla del Deployment?'],
     ['Helm', 'Charts', 'Values', 'Releases', 'Empaquetado'],
     'Chart propio de la Tienda Aurora en ~/labs/kubernetes/aurora/helm'),
+  m(16, 'Kustomize: una base y un ajuste por entorno', 'Kustomize', 'Experto', '2 h 35 min', '#475569',
+    'Mantén varios entornos sin plantillas: una base de YAML normal, overlays con namespace, réplicas, imágenes y parches, generadores de ConfigMaps y Secrets con hash que reinician los Pods al cambiar, componentes reutilizables, kubectl diff -k y cuándo elegir Helm o Kustomize.',
+    ['La base: YAML normal y un kustomization.yaml', 'Overlays: solo las diferencias de cada entorno', 'Generadores: ConfigMaps y Secrets que reinician los Pods', 'Componentes, diff y cuándo usar Helm o Kustomize'],
+    ['Crea overlays de desarrollo y producción de la tienda con imagen y réplicas distintas', 'Cambia la configuración de desarrollo con un generador y comprueba el rollout automático'],
+    ['¿Por qué el sufijo hash de un ConfigMap generado reinicia los Pods?', '¿Cuándo conviene Helm y cuándo Kustomize?'],
+    ['Kustomize', 'Overlays', 'Parches', 'Generadores'],
+    'Base y overlays de la Tienda Aurora en ~/labs/kubernetes/aurora/kustomize'),
 ];
