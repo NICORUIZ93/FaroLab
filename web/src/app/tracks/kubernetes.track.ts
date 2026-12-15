@@ -120,4 +120,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Por qué el sufijo hash de un ConfigMap generado reinicia los Pods?', '¿Cuándo conviene Helm y cuándo Kustomize?'],
     ['Kustomize', 'Overlays', 'Parches', 'Generadores'],
     'Base y overlays de la Tienda Aurora en ~/labs/kubernetes/aurora/kustomize'),
+  m(17, 'Observabilidad y depuración', 'Observabilidad y debug', 'Experto', '2 h 45 min', '#475569',
+    'Entiende qué pasa en el clúster y por qué falla: registros estructurados y eventos, kubectl top y la API de métricas, el formato de Prometheus, un método para diagnosticar Pending, ImagePullBackOff, CrashLoopBackOff y Services sin endpoints, y kubectl debug con contenedores efímeros, copias de Pods y nodos.',
+    ['Registros y eventos', 'Métricas: de kubectl top a Prometheus', 'Diagnosticar fallos con método', 'kubectl debug: entrar donde no hay shell'],
+    ['Diagnostica tres despliegues rotos y corrige cada uno con la evidencia de eventos y registros', 'Depura una imagen sin shell con un contenedor efímero'],
+    ['¿Por qué un Pod en Pending no tiene registros y dónde se ve la causa?', '¿Qué aporta --target a un contenedor efímero?'],
+    ['Logs', 'Eventos', 'Métricas', 'Prometheus', 'kubectl debug'],
+    'Diagnóstico y depuración de la Tienda Aurora en ~/labs/kubernetes/aurora/observar'),
 ];

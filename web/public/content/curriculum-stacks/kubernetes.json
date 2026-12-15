@@ -885,6 +885,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "17",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Registros y eventos",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 1,
+      "fragment": "tema-1-registros-y-eventos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Métricas: de kubectl top a Prometheus",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 2,
+      "fragment": "tema-2-metricas-de-kubectl-top-a-prometheus"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnosticar fallos con método",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 3,
+      "fragment": "tema-3-diagnosticar-fallos-con-metodo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "kubectl debug: entrar donde no hay shell",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-kubectl-debug-entrar-donde-no-hay-shell"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

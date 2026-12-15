@@ -5769,6 +5769,24 @@
         "title": "Componentes, diff y cuándo usar Helm o Kustomize",
         "fragment": "tema-4-componentes-diff-y-cuando-usar-helm-o-kustomize"
       }
+    ],
+    "17": [
+      {
+        "title": "Registros y eventos",
+        "fragment": "tema-1-registros-y-eventos"
+      },
+      {
+        "title": "Métricas: de kubectl top a Prometheus",
+        "fragment": "tema-2-metricas-de-kubectl-top-a-prometheus"
+      },
+      {
+        "title": "Diagnosticar fallos con método",
+        "fragment": "tema-3-diagnosticar-fallos-con-metodo"
+      },
+      {
+        "title": "kubectl debug: entrar donde no hay shell",
+        "fragment": "tema-4-kubectl-debug-entrar-donde-no-hay-shell"
+      }
     ]
   },
   "linux": {

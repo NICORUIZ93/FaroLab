@@ -1006,4 +1006,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km16-overlays': 'Kubernetes: overlays por entorno',
   'km16-generadores': 'Kubernetes: generadores con hash',
   'km16-componentes': 'Kubernetes: componentes y diff',
+  'km17-registros': 'Kubernetes: registros y eventos',
+  'km17-metricas': 'Kubernetes: métricas',
+  'km17-diagnostico': 'Kubernetes: diagnosticar fallos',
+  'km17-debug': 'Kubernetes: kubectl debug',
 };
