@@ -155,6 +155,7 @@ import { DK09_CPU, DK09_EVENTOS, DK09_MEMORIA, DK09_REGISTROS } from './codigo-v
 import { DK10_CAPABILITIES, DK10_PRIVILEGIOS, DK10_SIN_ROOT, DK10_SOLO_LECTURA } from './codigo-vivo/docker-m10';
 import { DK11_COSIGN, DK11_HADOLINT, DK11_SBOM, DK11_TRIVY } from './codigo-vivo/docker-m11';
 import { DK12_BAKE, DK12_CACHE_MOUNT, DK12_MULTIPLATAFORMA, DK12_SECRETOS } from './codigo-vivo/docker-m12';
+import { DK13_ANGULAR, DK13_COMPOSE, DK13_JAVA, DK13_PYTHON } from './codigo-vivo/docker-m13';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1074,4 +1075,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk12-secretos': { title: ANIMATION_TITLES['dk12-secretos'], component: CodigoVivoComponent, inputs: { config: DK12_SECRETOS } },
   'dk12-multiplataforma': { title: ANIMATION_TITLES['dk12-multiplataforma'], component: CodigoVivoComponent, inputs: { config: DK12_MULTIPLATAFORMA } },
   'dk12-bake': { title: ANIMATION_TITLES['dk12-bake'], component: CodigoVivoComponent, inputs: { config: DK12_BAKE } },
+  'dk13-java': { title: ANIMATION_TITLES['dk13-java'], component: CodigoVivoComponent, inputs: { config: DK13_JAVA } },
+  'dk13-angular': { title: ANIMATION_TITLES['dk13-angular'], component: CodigoVivoComponent, inputs: { config: DK13_ANGULAR } },
+  'dk13-python': { title: ANIMATION_TITLES['dk13-python'], component: CodigoVivoComponent, inputs: { config: DK13_PYTHON } },
+  'dk13-compose': { title: ANIMATION_TITLES['dk13-compose'], component: CodigoVivoComponent, inputs: { config: DK13_COMPOSE } },
 };

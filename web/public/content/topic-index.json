@@ -3766,16 +3766,20 @@
     ],
     "13": [
       {
-        "title": "Ensamblaje final: compose.master.yaml con redes segmentadas, límites y healthchecks",
-        "fragment": "tema-1-ensamblaje-final-compose-master-yaml-con-redes-segmentadas-limites-y-healthchecks"
+        "title": "Java y Spring Boot: compilar con Maven y separar las capas",
+        "fragment": "tema-1-java-y-spring-boot-compilar-con-maven-y-separar-las-capas"
       },
       {
-        "title": "Verificación end-to-end automatizada del stack maestro",
-        "fragment": "tema-2-verificacion-end-to-end-automatizada-del-stack-maestro"
+        "title": "Angular: compilar con Node y servir con Nginx sin privilegios",
+        "fragment": "tema-2-angular-compilar-con-node-y-servir-con-nginx-sin-privilegios"
       },
       {
-        "title": "Auditoría final de portafolio y documentación reproducible",
-        "fragment": "tema-3-auditoria-final-de-portafolio-y-documentacion-reproducible"
+        "title": "Python y FastAPI: entorno virtual en dos etapas",
+        "fragment": "tema-3-python-y-fastapi-entorno-virtual-en-dos-etapas"
+      },
+      {
+        "title": "Las tres juntas con Compose y la JVM dentro de sus límites",
+        "fragment": "tema-4-las-tres-juntas-con-compose-y-la-jvm-dentro-de-sus-limites"
       }
     ]
   },

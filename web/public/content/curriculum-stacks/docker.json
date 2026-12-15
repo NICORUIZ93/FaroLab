@@ -682,37 +682,48 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Ensamblaje final: compose.master.yaml con redes segmentadas, límites y healthchecks",
+     "title": "Java y Spring Boot: compilar con Maven y separar las capas",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-ensamblaje-final-compose-master-yaml-con-redes-segmentadas-limites-y-healthchecks"
+      "fragment": "tema-1-java-y-spring-boot-compilar-con-maven-y-separar-las-capas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Verificación end-to-end automatizada del stack maestro",
+     "title": "Angular: compilar con Node y servir con Nginx sin privilegios",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 2,
-      "fragment": "tema-2-verificacion-end-to-end-automatizada-del-stack-maestro"
+      "fragment": "tema-2-angular-compilar-con-node-y-servir-con-nginx-sin-privilegios"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría final de portafolio y documentación reproducible",
+     "title": "Python y FastAPI: entorno virtual en dos etapas",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 3,
-      "fragment": "tema-3-auditoria-final-de-portafolio-y-documentacion-reproducible"
+      "fragment": "tema-3-python-y-fastapi-entorno-virtual-en-dos-etapas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Las tres juntas con Compose y la JVM dentro de sus límites",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-las-tres-juntas-con-compose-y-la-jvm-dentro-de-sus-limites"
      },
      "sources": [],
      "courseSources": []

@@ -910,4 +910,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk12-secretos': 'Docker: secretos al construir sin dejar rastro',
   'dk12-multiplataforma': 'Docker: una imagen para amd64 y arm64',
   'dk12-bake': 'Docker: bake, caché exportada y atestaciones',
+  'dk13-java': 'Docker: Spring Boot con Maven y capas separadas',
+  'dk13-angular': 'Docker: Angular compilado con Node y servido por Nginx',
+  'dk13-python': 'Docker: FastAPI con un entorno virtual en dos etapas',
+  'dk13-compose': 'Docker: las tres imágenes con Compose y la JVM ajustada',
 };
