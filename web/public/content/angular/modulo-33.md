@@ -20,6 +20,14 @@ Está en **alfa** (versiones 0.x): sus autores avisan que su forma de uso puede 
 a33-que-es
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Angular Native (ng-native.com) | Angular que dibuja vistas nativas de iOS/Android vía React Native | — |
+| No es web empacada | `<view>`, `<text>`, `<pressable>` en vez de `<div>` | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres formas de llevar Angular al teléfono**
@@ -66,6 +74,16 @@ Sin teléfono también se trabaja: `npm test` corre las pruebas en Node y `npm r
 ```animacion
 a33-crear
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `create-expo-app --template @ng-native/template` | Proyecto listo con Expo + Angular | — |
+| `npm start` + Expo Go | Ver la app en el teléfono (misma red Wi-Fi) | — |
+| `npm test` y `npm run typecheck` | Comprobar sin teléfono | — |
+| `npm run web` | No existe aquí: la plantilla es solo iOS/Android | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -154,6 +172,16 @@ Cada etiqueta nativa es un **componente** de Angular que se importa de `@ng-nati
 ```animacion
 a33-componentes
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<view>` | La caja (el `div` nativo) | — |
+| `<text>` | Todo texto va dentro de `<text>` | Texto suelto no se dibuja |
+| `<pressable>` | Lo que se puede tocar | — |
+| Pruebas en Node (`@ng-native/testing`) | Comprueban la app sin simulador | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -258,6 +286,14 @@ En el teléfono no hay mouse: los **eventos** son los del teléfono. `(press)` e
 ```animacion
 a33-eventos
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `(press)` | El clic nativo | `(click)` no existe |
+| `(changeText)` | Lo escrito llega como texto directo | `$event.target.value` no existe |
+
 
 Más ejemplos, de a un escalón:
 
@@ -379,6 +415,15 @@ El `styles` de un componente es **CSS de verdad**, que se compila al construir y
 ```animacion
 a33-estilos
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `styles` con CSS | Subconjunto de CSS sobre flexbox nativo | — |
+| `:host { flex: 1 }` | El componente ocupa la pantalla | La app queda en una franja |
+| Colores en pruebas | Llegan como `rgb(…)` | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -525,6 +570,14 @@ En el teléfono, la accesibilidad (capítulo 30) se da con **propiedades**: `acc
 a33-accesibilidad
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `accessibilityRole="button"` | El lector del teléfono dice «botón» | — |
+| `accessibilityLabel` | Nombre que se oye, distinto del texto | Las pruebas por nombre no lo encuentran |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un botón «+» sin nombre**
@@ -655,11 +708,52 @@ La plantilla trae una prueba en `src/app/app.test.ts` hecha con **@ng-native/tes
 a33-pruebas
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `@ng-native/testing` | render, screen y userEvent como Testing Library | — |
+| Corre en Node contra una capa simulada | Sin teléfono ni simulador | — |
+| `--project ios` / `--project android` | Pruebas en simulador real (Xcode/SDK) | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La prueba vieja falla con la panadería**
 
-Con el `app.ts` del tema 3 («Pedidos: {{ count() }}»), la prueba que trae la plantilla sin cambios.
+Antes de correr, limpia: borra `src/app/ver.test.ts`, borra `src/app/tres.test.ts`, borra `src/app/escribir.test.ts`, borra `src/app/color.test.ts` y borra `src/app/nombre.test.ts` (eran de los temas anteriores y ya no compilan con esta app), y vuelve al `app.ts` del tema 3:
+
+`src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+import { Pressable, Text, View } from '@ng-native/components';
+
+@Component({
+  selector: 'app-root',
+  imports: [Pressable, Text, View],
+  template: `
+    <view class="body">
+      <text class="title">Panadería La Espiga</text>
+      <pressable accessibilityRole="button" class="button" (press)="count.set(count() + 1)">
+        <text class="label">Pedidos: {{ count() }}</text>
+      </pressable>
+    </view>
+  `,
+  styles: `
+    :host { flex: 1; }
+    .body { flex: 1; justify-content: center; gap: 12px; padding: 24px; }
+    .title { font-size: 28px; font-weight: 700; }
+    .button { align-items: center; padding: 14px; border-radius: 10px; background-color: #3b6ef5; }
+    .label { color: #ffffff; font-size: 16px; font-weight: 600; }
+  `,
+})
+export class App {
+  protected readonly count = signal(0);
+}
+```
+
+La prueba que trae la plantilla, sin cambios:
 
 `src/app/app.test.ts`
 
@@ -741,6 +835,14 @@ Escribir como en el navegador. En Angular Native no hay HTML ni `document`: no e
 a33-error
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `<View>` con mayúscula | Los elementos del template van en minúscula | `element <View> is capitalized` |
+| `npm run typecheck` | Lo marca como `NG8001` | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · `<View>` en mayúscula**
@@ -775,8 +877,8 @@ export class App {
 ```
 
 ```salida
-$ npx vitest run --project node src/app/ver.test.ts
- FAIL  |node| src/app/ver.test.ts [ src/app/ver.test.ts ]
+$ npm test
+ FAIL  |node| src/app/app.test.ts [ src/app/app.test.ts ]
 Error: ~/mi-app/src/app/app.ts: element <View> is capitalized; element names in a template are lowercase, such as <view>.
  Test Files  1 failed (1)
 $ npm run typecheck

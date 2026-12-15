@@ -25,3 +25,4 @@ lo reinicia cuando la lección dice «Reinicia el servidor» y lo apaga para los
 
 Capítulos SSR (M29): `fresh-ssr.sh <dir>` parte de `~/labs/angular/ssrbase` (proyecto con `ng add @angular/ssr` hecho);
 el verificador construye y enciende `dist/<app>/server/server.mjs` en el 4301 en vez del servidor estático.
+- `ntest.py <modulo.md> <proyecto-expo>`: capítulo de Angular Native; aplica src/app y corre los vitest/typecheck de cada salida (proyecto de `create-expo-app --template @ng-native/template`).
