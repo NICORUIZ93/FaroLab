@@ -393,6 +393,7 @@ deployment "api" successfully rolled out
 
 ```bash
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 for i in $(seq 30); do curl -sf -o /dev/null -H 'Host: api.aurora.localhost' "http://$entrada/productos" && break; sleep 1; done
 curl -s -H 'Host: api.aurora.localhost' "http://$entrada/productos?select=nombre,precio&order=precio"; echo
 curl -s -H 'Host: api.aurora.localhost' "http://$entrada/productos?precio=lt.50000&select=nombre"; echo

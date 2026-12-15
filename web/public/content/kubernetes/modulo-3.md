@@ -316,7 +316,8 @@ kubectl apply -f api-nodeport.yaml
 sleep 3
 kubectl get service aurora-api-nodeport | awk '{print $1, $2, $5}'
 nodo=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-for i in $(seq 30); do curl -sf -o /dev/null "http://$nodo:30080" && break; sleep 1; done
+for i in $(seq 15); do curl -sf -m 2 -o /dev/null "http://$nodo:30080" && break; sleep 1; done
+curl -sf -m 2 -o /dev/null "http://$nodo:30080" || nodo=localhost    # en k3d el nodo es un contenedor: se entra por localhost
 curl -s "http://$nodo:30080" | grep Hostname | sed -E 's/-[a-z0-9]+-[a-z0-9]+$/-<pod>/'
 ```
 
@@ -327,7 +328,7 @@ aurora-api-nodeport NodePort 8080:30080/TCP
 Hostname: aurora-api-<pod>
 ```
 
-`8080:30080/TCP`: el puerto del Service y el del nodo. El bucle `for` reintenta durante unos segundos, el tiempo que tarda la red del nodo en programar el puerto nuevo. En Docker Desktop el nodo es tu propia máquina, así que sirve `curl localhost:30080`.
+`8080:30080/TCP`: el puerto del Service y el del nodo. El bucle `for` reintenta durante unos segundos, el tiempo que tarda la red del nodo en programar el puerto nuevo. En Docker Desktop el nodo es tu propia máquina, así que sirve `curl localhost:30080`; en k3d el nodo es un contenedor y el puerto llega a `localhost` gracias al `-p 30080:30080@server:0` del capítulo 0 (por eso la segunda línea cambia `nodo` a `localhost` si no responde).
 
 **Ejemplo 2 · `LoadBalancer`**
 
@@ -352,7 +353,8 @@ kubectl apply -f api-lb.yaml
 kubectl wait --for=jsonpath='{.status.loadBalancer.ingress[0].ip}' service/aurora-api-lb --timeout=90s > /dev/null
 kubectl get service aurora-api-lb | awk '{print $1, $2, $4, $5}' | sed -E 's/:[0-9]+\//:<NodePort>\//'
 ip=$(kubectl get service aurora-api-lb -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-for i in $(seq 30); do curl -sf -o /dev/null "http://$ip:8081" && break; sleep 1; done
+for i in $(seq 15); do curl -sf -m 2 -o /dev/null "http://$ip:8081" && break; sleep 1; done
+curl -sf -m 2 -o /dev/null "http://$ip:8081" || ip=localhost    # en k3d: por localhost
 curl -s "http://$ip:8081" | grep Hostname | sed -E 's/-[a-z0-9]+-[a-z0-9]+$/-<pod>/'
 ```
 

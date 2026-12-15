@@ -142,11 +142,12 @@ spec:
                 port: {number: 80}
 ```
 
-La dirección de entrada es la IP (o el nombre, en Docker Desktop: `localhost`) del Service `LoadBalancer` del controlador. Con `curl -H 'Host: …'` simulamos el dominio sin tocar el DNS.
+La dirección de entrada es la IP (o el nombre, en Docker Desktop: `localhost`) del Service `LoadBalancer` del controlador; si esa dirección no responde desde tu máquina (en k3d es la IP interna de un contenedor), se usa `localhost`, donde k3d publica el puerto 80. Con `curl -H 'Host: …'` simulamos el dominio sin tocar el DNS.
 
 ```bash
 kubectl apply -f ingress.yaml
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 for i in $(seq 20); do curl -sf -o /dev/null -H 'Host: tienda.aurora.localhost' "http://$entrada/" && break; sleep 1; done
 curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/" | grep '^Name'
 curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/api/pedidos" | grep -E '^(Name|GET)'
@@ -283,6 +284,7 @@ middleware.traefik.io/seguridad created
 
 ```bash
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/api/pedidos" | grep -E '^(Name|GET)'
 curl -sI -H 'Host: tienda.aurora.localhost' "http://$entrada/api/pedidos" | grep -iE '^x-(frame|content-type)'
 curl -sI -H 'Host: tienda.aurora.localhost' "http://$entrada/" | grep -ciE '^x-frame' | awk '{print "cabecera en la web (sin middleware): " $1}'
@@ -457,6 +459,7 @@ Accepted=True ResolvedRefs=True
 
 ```bash
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 for i in $(seq 20); do curl -sf -o /dev/null -H 'Host: tienda.aurora.localhost' "http://$entrada/" && break; sleep 1; done
 curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/" | grep '^Name'
 curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/api/pedidos" | grep -E '^(Name|GET)'
@@ -603,6 +606,7 @@ httproute.gateway.networking.k8s.io/aurora-tienda configured
 
 ```bash
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 for i in $(seq 100); do curl -s -H 'Host: tienda.aurora.localhost' "http://$entrada/api/pedidos" | grep '^Name'; done | sort | uniq -c | awk '{ok = ($3 == "api-v1") ? ($1 >= 65 && $1 <= 95) : ($1 >= 5 && $1 <= 35); print $3, ok ? "dentro del rango esperado" : "fuera de rango: " $1}'
 ```
 

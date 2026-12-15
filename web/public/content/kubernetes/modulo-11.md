@@ -366,6 +366,7 @@ Nadie escribió el `Certificate segura-tls`: lo creó cert-manager a partir del 
 ```bash
 kubectl get secret segura-tls -o jsonpath='{.data.ca\.crt}' | base64 -d > ca.crt
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 [ "$entrada" = localhost ] && entrada=127.0.0.1
 for i in $(seq 20); do curl -sf -o /dev/null --cacert ca.crt --resolve "segura.aurora.localhost:443:$entrada" https://segura.aurora.localhost/ && break; sleep 2; done
 curl -s --cacert ca.crt --resolve "segura.aurora.localhost:443:$entrada" https://segura.aurora.localhost/ | grep -E '^(Name|X-Forwarded-Proto)'
@@ -521,7 +522,7 @@ Borramos el Secret: cert-manager detecta que falta y emite un certificado nuevo,
 ```bash
 serie_antes=$(kubectl get secret tienda-tls -o jsonpath='{.data.tls\.crt}' | base64 -d | sha256sum | cut -c 1-12)
 kubectl delete secret tienda-tls > /dev/null
-timeout 90 sh -c 'until kubectl get secret tienda-tls > /dev/null 2>&1; do sleep 2; done'
+for i in $(seq 45); do kubectl get secret tienda-tls > /dev/null 2>&1 && break; sleep 2; done
 kubectl wait --for=condition=Ready certificate/tienda --timeout=60s > /dev/null
 serie_despues=$(kubectl get secret tienda-tls -o jsonpath='{.data.tls\.crt}' | base64 -d | sha256sum | cut -c 1-12)
 [ "$serie_antes" != "$serie_despues" ] && echo "certificado reemitido: distinto del anterior"

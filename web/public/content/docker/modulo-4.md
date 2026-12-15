@@ -277,7 +277,7 @@ cd ~/labs/docker/aurora
 docker run -d --name aurora-web -p 8080:80 -v "$PWD/sitio":/usr/share/nginx/html:ro nginx:1.30-alpine
 sleep 1
 curl -s http://localhost:8080/
-sed -i 's/\$18.900/$17.500/' sitio/index.html
+sed -i.bak 's/\$18.900/$17.500/' sitio/index.html && rm sitio/index.html.bak
 curl -s http://localhost:8080/
 ```
 

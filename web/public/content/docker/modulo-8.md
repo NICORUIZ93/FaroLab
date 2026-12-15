@@ -278,7 +278,7 @@ sha256:d5415ea0b4d7cb9be5f71f7118a285420f3bb8ead9495172ab42a37902fa0e7e
 Construimos otra página y la subimos **con la misma etiqueta** `1.0.0`.
 
 ```bash
-sed -i 's/Versión 1.0.0/Versión 1.0.0 (cambiada a escondidas)/' index.html
+sed -i.bak 's/Versión 1.0.0/Versión 1.0.0 (cambiada a escondidas)/' index.html && rm index.html.bak
 docker build -q -t localhost:5000/aurora/web:1.0.0 .
 docker push -q localhost:5000/aurora/web:1.0.0
 docker inspect localhost:5000/aurora/web:1.0.0 --format '{{index .RepoDigests 0}}' | cut -d@ -f2
@@ -303,7 +303,7 @@ docker rmi localhost:5000/aurora/web:1.0.0 > /dev/null
 docker images --format '{{.Repository}}:{{.Tag}}' | grep -c 'aurora/web' || true
 docker pull -q "localhost:5000/aurora/web@$digest_v1"
 docker run --rm "localhost:5000/aurora/web@$digest_v1" grep Versión /usr/share/nginx/html/index.html
-sed -i 's/ (cambiada a escondidas)//' index.html
+sed -i.bak 's/ (cambiada a escondidas)//' index.html && rm index.html.bak
 ```
 
 ```salida

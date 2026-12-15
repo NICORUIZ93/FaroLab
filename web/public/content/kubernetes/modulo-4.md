@@ -216,7 +216,8 @@ spec:
 ```bash
 cd ~/labs/kubernetes/aurora/config
 kubectl apply -f nginx-config.yaml -f web.yaml
-kubectl wait --for=condition=Ready pod/aurora-web --timeout=60s > /dev/null
+kubectl wait --for=condition=Ready pod/aurora-web --timeout=180s > /dev/null
+for i in $(seq 20); do kubectl exec aurora-web -- wget -qO- localhost/salud > /dev/null 2>&1 && break; sleep 2; done
 kubectl exec aurora-web -- ls /etc/nginx/conf.d
 kubectl exec aurora-web -- wget -qO- localhost/salud
 kubectl exec aurora-web -- wget -qO- localhost/
@@ -235,9 +236,9 @@ Tienda Aurora v1
 Cambiamos el texto a «v2» y esperamos a que el kubelet sincronice el archivo, sin tocar el Pod.
 
 ```bash
-sed -i 's/Tienda Aurora v1/Tienda Aurora v2/' nginx-config.yaml
+sed -i.bak 's/Tienda Aurora v1/Tienda Aurora v2/' nginx-config.yaml && rm nginx-config.yaml.bak
 kubectl apply -f nginx-config.yaml
-timeout 150 sh -c 'until kubectl exec aurora-web -- grep -q v2 /etc/nginx/conf.d/default.conf 2>/dev/null; do sleep 3; done' && echo "el archivo cambió dentro del Pod, sin reiniciarlo"
+for i in $(seq 50); do kubectl exec aurora-web -- grep -q v2 /etc/nginx/conf.d/default.conf 2>/dev/null && break; sleep 3; done; kubectl exec aurora-web -- grep -q v2 /etc/nginx/conf.d/default.conf && echo "el archivo cambió dentro del Pod, sin reiniciarlo"
 kubectl get pod aurora-web -o jsonpath='reinicios: {.status.containerStatuses[0].restartCount}{"\n"}'
 kubectl exec aurora-web -- wget -qO- localhost/
 ```
@@ -248,6 +249,8 @@ el archivo cambió dentro del Pod, sin reiniciarlo
 reinicios: 0
 Tienda Aurora v1
 ```
+
+`sed -i.bak` cambia el archivo en el sitio dejando una copia `.bak` que borramos enseguida: es la forma que funciona igual en Mac y en Linux (el `sed -i` a secas de Linux falla en Mac).
 
 El archivo cambió, pero Nginx sigue respondiendo «v1»: leyó la configuración al arrancar.
 
@@ -508,7 +511,7 @@ kubectl rollout status deployment/aurora-promos --timeout=120s > /dev/null
 kubectl logs -l app=aurora-promos | sort -u
 kubectl apply -f config-v2.yaml > /dev/null
 viejos=$(kubectl get pods -l app=aurora-promos -o name)
-sed -i 's/aurora-config-v1 /aurora-config-v2 /' promos.yaml
+sed -i.bak 's/aurora-config-v1 /aurora-config-v2 /' promos.yaml && rm promos.yaml.bak
 kubectl apply -f promos.yaml
 kubectl rollout status deployment/aurora-promos --timeout=120s | tail -n 1
 kubectl wait --for=delete $viejos --timeout=60s > /dev/null 2>&1

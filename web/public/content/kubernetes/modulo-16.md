@@ -635,6 +635,7 @@ Solo aparece el Ingress nuevo: lo demás ya está igual en el clúster.
 ```bash
 kubectl apply -k overlays/produccion | grep ingress
 entrada=$(kubectl get svc -A -l app.kubernetes.io/name=traefik -o jsonpath='{.items[0].status.loadBalancer.ingress[0].ip}{.items[0].status.loadBalancer.ingress[0].hostname}')
+curl -s -m 3 -o /dev/null "http://$entrada/" || entrada=localhost    # en k3d la IP del balanceador no se ve desde tu máquina: se entra por localhost
 for i in $(seq 30); do curl -sf -o /dev/null -H 'Host: prod.aurora.localhost' "http://$entrada/" && break; sleep 1; done
 curl -s -H 'Host: prod.aurora.localhost' "http://$entrada/" | grep '^Name:'
 kubectl delete namespace tienda-dev tienda-prod > /dev/null

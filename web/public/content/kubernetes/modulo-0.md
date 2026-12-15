@@ -113,7 +113,7 @@ Para aprender necesitas un clúster en tu máquina. Hay varias formas; todas cre
 | Opción | Para quién | Cómo se crea |
 |---|---|---|
 | **Docker Desktop** | Mac y Windows | Docker Desktop → **Settings → Kubernetes → Enable Kubernetes → Apply & restart**. Crea el contexto `docker-desktop` y trae `kubectl` |
-| **k3d** | Linux, Mac o Windows con Docker | `k3d cluster create aurora`: un clúster **k3s** (una distribución ligera y certificada de Kubernetes) dentro de contenedores Docker |
+| **k3d** | Linux, Mac o Windows con Docker | `k3d cluster create aurora -p "80:80@loadbalancer" -p "443:443@loadbalancer" -p "8081:8081@loadbalancer" -p "30080:30080@server:0"`: un clúster **k3s** (una distribución ligera y certificada de Kubernetes) dentro de contenedores Docker |
 | **kind** | Linux, Mac o Windows con Docker | `kind create cluster --name aurora`: Kubernetes dentro de contenedores Docker, usado en CI del propio Kubernetes |
 
 **Instalar `kubectl`** si tu opción no lo trae:
@@ -124,7 +124,7 @@ Para aprender necesitas un clúster en tu máquina. Hay varias formas; todas cre
 | Windows (winget) | `winget install -e --id Kubernetes.kubectl` |
 | Linux | `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"` y luego `sudo install kubectl /usr/local/bin/` |
 
-**Instalar k3d** (si eliges esa opción): `brew install k3d` en macOS, o `curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash` en Linux.
+**Instalar k3d** (si eliges esa opción): `brew install k3d` en macOS (con Docker Desktop abierto), o `curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash` en Linux. Los `-p` del comando publican en tu máquina (`localhost`) los puertos que usa el curso: 80 y 443 para el Ingress, 8081 para un Service `LoadBalancer` y 30080 para un `NodePort`; en k3d los nodos son contenedores, así que sin eso no se llega a ellos desde tu máquina.
 
 Recomendación: en Mac o Windows, **Docker Desktop**; en Linux, **k3d**, porque trae listos un balanceador de carga para los Services `LoadBalancer` (capítulo 3) y un controlador de Ingress (capítulo 10), igual que el clúster con el que se verificó este curso.
 

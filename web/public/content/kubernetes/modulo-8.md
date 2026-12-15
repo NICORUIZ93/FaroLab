@@ -126,7 +126,7 @@ kubectl delete pod aurora-nodo-1 --now > /dev/null
 kubectl wait --for=condition=Ready pod/aurora-nodo-1 --timeout=60s > /dev/null
 ip_despues=$(kubectl get pod aurora-nodo-1 -o jsonpath='{.status.podIP}')
 [ "$ip_antes" != "$ip_despues" ] && echo "misma identidad, IP distinta"
-timeout 90 sh -c "until kubectl exec cliente -- nslookup aurora-nodo-1.aurora-nodo.default.svc.cluster.local 2>/dev/null | grep -q $ip_despues; do sleep 3; done" && echo "el DNS ya apunta a la IP nueva"
+for i in $(seq 30); do kubectl exec cliente -- nslookup aurora-nodo-1.aurora-nodo.default.svc.cluster.local 2>/dev/null | grep -q $ip_despues && break; sleep 3; done; kubectl exec cliente -- nslookup aurora-nodo-1.aurora-nodo.default.svc.cluster.local 2>/dev/null | grep -q $ip_despues && echo "el DNS ya apunta a la IP nueva"
 kubectl exec cliente -- wget -qO- http://aurora-nodo-1.aurora-nodo
 ```
 
@@ -424,7 +424,7 @@ kubectl exec psql -- psql -h aurora-db-0.aurora-db -U aurora -d tienda -tA -c "S
 kubectl delete pod aurora-db-0 --now > /dev/null
 kubectl wait --for=condition=Ready pod/aurora-db-0 --timeout=180s > /dev/null
 ip_db=$(kubectl get pod aurora-db-0 -o jsonpath='{.status.podIP}')
-timeout 90 sh -c "until kubectl exec psql -- nslookup aurora-db-0.aurora-db.default.svc.cluster.local 2>/dev/null | grep -q $ip_db; do sleep 3; done"
+for i in $(seq 30); do kubectl exec psql -- nslookup aurora-db-0.aurora-db.default.svc.cluster.local 2>/dev/null | grep -q $ip_db && break; sleep 3; done
 kubectl exec psql -- psql -h aurora-db-0.aurora-db -U aurora -d tienda -tA -c "SELECT nombre || ' · ' || precio FROM productos ORDER BY id;"
 ```
 

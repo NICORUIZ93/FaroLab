@@ -96,9 +96,9 @@ primera construcción lista
 Agregamos `zod` (una librería de validación) y regeneramos el lockfile. `npm ci --loglevel=http` muestra cada descarga como una línea `GET 200`: las contamos.
 
 ```bash
-sed -i 's/"pg": "8.23.1"/"pg": "8.23.1",\n    "zod": "4.6.7"/' package.json
+python3 -c "import json; p = json.load(open('package.json')); p['dependencies']['zod'] = '4.6.7'; json.dump(p, open('package.json', 'w'), indent=2)"
 docker run --rm -v "$PWD":/app -w /app node:26-alpine npm install --package-lock-only --no-audit --no-fund --update-notifier=false > /dev/null
-sed -i 's/npm ci --no-audit --no-fund/npm ci --no-audit --no-fund --loglevel=http/' Dockerfile.sin-cache Dockerfile
+sed -i.bak 's/npm ci --no-audit --no-fund/npm ci --no-audit --no-fund --loglevel=http/' Dockerfile.sin-cache Dockerfile && rm Dockerfile.sin-cache.bak Dockerfile.bak
 docker build --progress=plain --no-cache -f Dockerfile.sin-cache -t aurora/bk:sin-cache . 2>&1 | grep -c 'GET 200'
 docker build --progress=plain -t aurora/bk:con-cache . 2>&1 | grep -c 'GET 200'
 ```

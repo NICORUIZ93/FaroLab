@@ -214,7 +214,7 @@ spec:
 cd ~/labs/kubernetes/aurora/tareas
 kubectl apply -f respaldo.yaml
 kubectl get cronjob aurora-respaldo -o custom-columns=NOMBRE:.metadata.name,HORARIO:.spec.schedule,ZONA:.spec.timeZone,SUSPENDIDO:.spec.suspend
-timeout 90 sh -c 'until kubectl get jobs -l batch.kubernetes.io/cronjob-name=aurora-respaldo --no-headers 2>/dev/null | grep -q .; do sleep 3; done'
+for i in $(seq 30); do kubectl get jobs -l batch.kubernetes.io/cronjob-name=aurora-respaldo --no-headers 2>/dev/null | grep -q . && break; sleep 3; done
 kubectl get jobs --no-headers -o custom-columns=JOB:.metadata.name | grep '^aurora-respaldo-' | sed -E 's/[0-9]+$/<minuto>/' | sort -u
 ```
 
