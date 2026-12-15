@@ -918,4 +918,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk14-publicar': 'Docker: publicar en GHCR con etiquetas automáticas',
   'dk14-escaneo': 'Docker: la puerta de seguridad con Trivy en CI',
   'dk14-release': 'Docker: versiones con etiquetas de Git',
+  'dk15-proxy': 'Docker: Nginx como proxy inverso',
+  'dk15-balanceo': 'Docker: balanceo entre réplicas con upstream y resolve',
+  'dk15-tls': 'Docker: HTTPS con una CA propia',
+  'dk15-endurecer': 'Docker: límite de peticiones, gzip y cabeceras de seguridad',
 };

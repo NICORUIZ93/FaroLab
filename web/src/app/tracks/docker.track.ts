@@ -106,4 +106,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿Por qué una pull request no debe publicar imágenes?', '¿Para qué sirve la etiqueta `sha-…` si ya existe `main`?'],
     ['GitHub Actions', 'GHCR', 'metadata-action', 'Trivy', 'actionlint'],
     'Repositorio aurora/ci con flujos de CI, publicación y versiones revisados con actionlint'),
+  m(15, 'Proxy inverso con Nginx, balanceo de carga y TLS', 'Proxy y TLS', 'Experto', '2 h 55 min', '#475569',
+    'Pon Nginx delante de tus servicios como en producción: una sola puerta de entrada, reparto entre réplicas con upstream y resolve, HTTPS con una CA propia, redirección y HSTS, límite de peticiones, compresión y cabeceras de seguridad.',
+    ['El proxy inverso: una sola puerta de entrada', 'Balanceo de carga entre réplicas', 'HTTPS con TLS: certificados, redirección y HSTS', 'Endurecer el proxy: límite de peticiones, compresión y cabeceras'],
+    ['Reparte el tráfico entre tres réplicas y comprueba que sobrevive a la caída de una', 'Sirve la API por HTTPS con tu propia CA y redirige el HTTP'],
+    ['¿Por qué Nginx no ve las réplicas nuevas sin `resolve`?', '¿Qué protege la cabecera HSTS que no protege la redirección 301?'],
+    ['Nginx', 'proxy inverso', 'balanceo', 'TLS', 'limit_req'],
+    'Proxy Nginx con HTTPS delante de tres réplicas de la API, con límite de peticiones y compresión'),
 ];

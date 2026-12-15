@@ -781,6 +781,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "El proxy inverso: una sola puerta de entrada",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-el-proxy-inverso-una-sola-puerta-de-entrada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Balanceo de carga entre réplicas",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-balanceo-de-carga-entre-replicas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "HTTPS con TLS: certificados, redirección y HSTS",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-https-con-tls-certificados-redireccion-y-hsts"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Endurecer el proxy: límite de peticiones, compresión y cabeceras",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-endurecer-el-proxy-limite-de-peticiones-compresion-y-cabeceras"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

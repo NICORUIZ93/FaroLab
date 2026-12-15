@@ -157,6 +157,7 @@ import { DK11_COSIGN, DK11_HADOLINT, DK11_SBOM, DK11_TRIVY } from './codigo-vivo
 import { DK12_BAKE, DK12_CACHE_MOUNT, DK12_MULTIPLATAFORMA, DK12_SECRETOS } from './codigo-vivo/docker-m12';
 import { DK13_ANGULAR, DK13_COMPOSE, DK13_JAVA, DK13_PYTHON } from './codigo-vivo/docker-m13';
 import { DK14_CI, DK14_ESCANEO, DK14_PUBLICAR, DK14_RELEASE } from './codigo-vivo/docker-m14';
+import { DK15_BALANCEO, DK15_ENDURECER, DK15_PROXY, DK15_TLS } from './codigo-vivo/docker-m15';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1084,4 +1085,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk14-publicar': { title: ANIMATION_TITLES['dk14-publicar'], component: CodigoVivoComponent, inputs: { config: DK14_PUBLICAR } },
   'dk14-escaneo': { title: ANIMATION_TITLES['dk14-escaneo'], component: CodigoVivoComponent, inputs: { config: DK14_ESCANEO } },
   'dk14-release': { title: ANIMATION_TITLES['dk14-release'], component: CodigoVivoComponent, inputs: { config: DK14_RELEASE } },
+  'dk15-proxy': { title: ANIMATION_TITLES['dk15-proxy'], component: CodigoVivoComponent, inputs: { config: DK15_PROXY } },
+  'dk15-balanceo': { title: ANIMATION_TITLES['dk15-balanceo'], component: CodigoVivoComponent, inputs: { config: DK15_BALANCEO } },
+  'dk15-tls': { title: ANIMATION_TITLES['dk15-tls'], component: CodigoVivoComponent, inputs: { config: DK15_TLS } },
+  'dk15-endurecer': { title: ANIMATION_TITLES['dk15-endurecer'], component: CodigoVivoComponent, inputs: { config: DK15_ENDURECER } },
 };

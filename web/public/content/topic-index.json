@@ -3799,6 +3799,24 @@
         "title": "Versiones con etiquetas de Git y publicación multiplataforma",
         "fragment": "tema-4-versiones-con-etiquetas-de-git-y-publicacion-multiplataforma"
       }
+    ],
+    "15": [
+      {
+        "title": "El proxy inverso: una sola puerta de entrada",
+        "fragment": "tema-1-el-proxy-inverso-una-sola-puerta-de-entrada"
+      },
+      {
+        "title": "Balanceo de carga entre réplicas",
+        "fragment": "tema-2-balanceo-de-carga-entre-replicas"
+      },
+      {
+        "title": "HTTPS con TLS: certificados, redirección y HSTS",
+        "fragment": "tema-3-https-con-tls-certificados-redireccion-y-hsts"
+      },
+      {
+        "title": "Endurecer el proxy: límite de peticiones, compresión y cabeceras",
+        "fragment": "tema-4-endurecer-el-proxy-limite-de-peticiones-compresion-y-cabeceras"
+      }
     ]
   },
   "ecuaciones-diferenciales": {
