@@ -172,6 +172,7 @@ import { KM06_CUOTA, KM06_ETIQUETAS, KM06_LIMITRANGE, KM06_NAMESPACES } from './
 import { KM07_CICLO, KM07_DEPLOYMENT, KM07_EFIMEROS, KM07_PVC } from './codigo-vivo/kubernetes-m07';
 import { KM08_ACTUALIZAR, KM08_DISCOS, KM08_POSTGRES, KM08_STATEFULSET } from './codigo-vivo/kubernetes-m08';
 import { KM09_CRONJOBS, KM09_DAEMONSETS, KM09_INIT_SIDECAR, KM09_JOBS } from './codigo-vivo/kubernetes-m09';
+import { KM10_CANARY, KM10_GATEWAY, KM10_INGRESS, KM10_MIDDLEWARES } from './codigo-vivo/kubernetes-m10';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1159,4 +1160,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km09-cronjobs': { title: ANIMATION_TITLES['km09-cronjobs'], component: CodigoVivoComponent, inputs: { config: KM09_CRONJOBS } },
   'km09-daemonsets': { title: ANIMATION_TITLES['km09-daemonsets'], component: CodigoVivoComponent, inputs: { config: KM09_DAEMONSETS } },
   'km09-init-sidecar': { title: ANIMATION_TITLES['km09-init-sidecar'], component: CodigoVivoComponent, inputs: { config: KM09_INIT_SIDECAR } },
+  'km10-ingress': { title: ANIMATION_TITLES['km10-ingress'], component: CodigoVivoComponent, inputs: { config: KM10_INGRESS } },
+  'km10-middlewares': { title: ANIMATION_TITLES['km10-middlewares'], component: CodigoVivoComponent, inputs: { config: KM10_MIDDLEWARES } },
+  'km10-gateway': { title: ANIMATION_TITLES['km10-gateway'], component: CodigoVivoComponent, inputs: { config: KM10_GATEWAY } },
+  'km10-canary': { title: ANIMATION_TITLES['km10-canary'], component: CodigoVivoComponent, inputs: { config: KM10_CANARY } },
 };

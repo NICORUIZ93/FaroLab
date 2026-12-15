@@ -978,4 +978,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km09-cronjobs': 'Kubernetes: CronJobs',
   'km09-daemonsets': 'Kubernetes: DaemonSets',
   'km09-init-sidecar': 'Kubernetes: contenedores init y sidecars nativos',
+  'km10-ingress': 'Kubernetes: Ingress por dominio y por ruta',
+  'km10-middlewares': 'Kubernetes: middlewares de Traefik',
+  'km10-gateway': 'Kubernetes: Gateway API',
+  'km10-canary': 'Kubernetes: canary por pesos y cabeceras',
 };

@@ -5646,16 +5646,20 @@
     ],
     "10": [
       {
-        "title": "NetworkPolicies: firewall por defecto cerrado entre Pods",
-        "fragment": "tema-1-networkpolicies-firewall-por-defecto-cerrado-entre-pods"
+        "title": "Ingress: rutas por dominio y por ruta",
+        "fragment": "tema-1-ingress-rutas-por-dominio-y-por-ruta"
       },
       {
-        "title": "GitOps con Argo CD: Git como única fuente de verdad del clúster",
-        "fragment": "tema-2-gitops-con-argo-cd-git-como-unica-fuente-de-verdad-del-cluster"
+        "title": "Middlewares y dominios: lo que el Ingress no estandariza",
+        "fragment": "tema-2-middlewares-y-dominios-lo-que-el-ingress-no-estandariza"
       },
       {
-        "title": "Observabilidad del clúster: kube-state-metrics, logs y alertas clave",
-        "fragment": "tema-3-observabilidad-del-cluster-kube-state-metrics-logs-y-alertas-clave"
+        "title": "Gateway API: GatewayClass, Gateway y HTTPRoute",
+        "fragment": "tema-3-gateway-api-gatewayclass-gateway-y-httproute"
+      },
+      {
+        "title": "Gateway API avanzado: canary por pesos, cabeceras y reescritura",
+        "fragment": "tema-4-gateway-api-avanzado-canary-por-pesos-cabeceras-y-reescritura"
       }
     ],
     "11": [
