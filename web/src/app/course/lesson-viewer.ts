@@ -395,6 +395,19 @@ export class LessonViewerComponent implements OnDestroy {
         // Sin conexión, «Failed to fetch» no dice nada útil: la causa real es que
         // esta página aún no está guardada en el dispositivo.
         const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        // En línea y aun así «Failed to fetch»: casi siempre es un service worker de una
+        // versión anterior que pide archivos que ya no existen. Se limpia y se recarga una vez.
+        if (!offline && typeof navigator !== 'undefined' && 'serviceWorker' in navigator
+            && sessionStorage.getItem('farolab-sw-reset') !== '1') {
+          sessionStorage.setItem('farolab-sw-reset', '1');
+          try {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(reg => reg.unregister()));
+            if (typeof caches !== 'undefined') await Promise.all((await caches.keys()).map(key => caches.delete(key)));
+          } catch { /* se muestra el error normal */ }
+          document.location.reload();
+          return;
+        }
         this.lessonError.set(offline
           ? 'Estás sin conexión y esta lección todavía no está guardada en este dispositivo. Cuando vuelvas a tener internet, usa «Guardar para leer sin conexión» en el índice del curso.'
           : `${error instanceof Error ? error.message : 'No pudimos cargar la lección.'} Comprueba la conexión y vuelve a intentarlo.`);
