@@ -1572,67 +1572,67 @@
    "topicCount": 6,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "Dónde estamos: un proyecto nuevo",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Diseñar el contrato tarifa.proto y generar stubs con Gradle",
+     "title": "El contrato tarifa.proto y las clases generadas",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 2,
-      "fragment": "tema-2-disenar-el-contrato-tarifa-proto-y-generar-stubs-con-gradle"
+      "fragment": "tema-2-el-contrato-tarifa-proto-y-las-clases-generadas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Implementar el servicio gRPC unario con StreamObserver y Status",
+     "title": "El servicio: llamada normal, streaming y códigos de estado",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 3,
-      "fragment": "tema-3-implementar-el-servicio-grpc-unario-con-streamobserver-y-status"
+      "fragment": "tema-3-el-servicio-llamada-normal-streaming-y-codigos-de-estado"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Server Streaming en gRPC sobre HTTP/2",
+     "title": "Prueba en caliente con un cliente de otro lenguaje",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 4,
-      "fragment": "tema-4-server-streaming-en-grpc-sobre-http-2"
+      "fragment": "tema-4-prueba-en-caliente-con-un-cliente-de-otro-lenguaje"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pruebas en caliente (:9090) y regresión con InProcessServerBuilder",
+     "title": "Pruebas automáticas sin abrir puertos",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 5,
-      "fragment": "tema-5-pruebas-en-caliente-9090-y-regresion-con-inprocessserverbuilder"
+      "fragment": "tema-5-pruebas-automaticas-sin-abrir-puertos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: reutilizar tags en .proto y romper clientes",
+     "title": "Evolucionar el contrato sin romper a nadie",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-reutilizar-tags-en-proto-y-romper-clientes"
+      "fragment": "tema-6-evolucionar-el-contrato-sin-romper-a-nadie"
      },
      "sources": [],
      "courseSources": []
