@@ -2502,20 +2502,20 @@
     ],
     "7": [
       {
-        "title": "Colas, productores y consumidores",
-        "fragment": "tema-1-colas-productores-y-consumidores"
+        "title": "Tu primera función",
+        "fragment": "tema-1-tu-primera-funcion"
       },
       {
-        "title": "Ciclo de vida de un mensaje",
-        "fragment": "tema-2-ciclo-de-vida-de-un-mensaje"
+        "title": "Configuración, errores y registros",
+        "fragment": "tema-2-configuracion-errores-y-registros"
       },
       {
-        "title": "Dead Letter Queues (DLQ)",
-        "fragment": "tema-3-dead-letter-queues-dlq"
+        "title": "Actualizar código, versiones y alias",
+        "fragment": "tema-3-actualizar-codigo-versiones-y-alias"
       },
       {
-        "title": "Colas FIFO vs Standard",
-        "fragment": "tema-4-colas-fifo-vs-standard"
+        "title": "Disparadores: colas y direcciones web",
+        "fragment": "tema-4-disparadores-colas-y-direcciones-web"
       }
     ],
     "8": [

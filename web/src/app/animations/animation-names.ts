@@ -1046,4 +1046,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl06-versiones': 'Secrets Manager: versiones y borrado',
   'fl06-parametros': 'SSM: parámetros jerárquicos',
   'fl06-aplicacion': 'Una aplicación sin secretos en el código',
+  'fl07-funcion': 'Lambda: tu primera función',
+  'fl07-configuracion': 'Lambda: configuración y errores',
+  'fl07-versiones': 'Lambda: versiones y alias',
+  'fl07-disparadores': 'Lambda: disparadores',
 };
