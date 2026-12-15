@@ -318,70 +318,48 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Qué es NoSQL y cuándo usarlo",
+     "title": "Secrets Manager: guardar y leer un secreto",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-que-es-nosql-y-cuando-usarlo"
+      "fragment": "tema-1-secrets-manager-guardar-y-leer-un-secreto"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tablas, items y atributos",
+     "title": "Versiones y borrado recuperable",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-tablas-items-y-atributos"
+      "fragment": "tema-2-versiones-y-borrado-recuperable"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tipos de datos — S, N, B, BOOL, NULL, L, M",
+     "title": "SSM Parameter Store: configuración jerárquica",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-tipos-de-datos-s-n-b-bool-null-l-m"
+      "fragment": "tema-3-ssm-parameter-store-configuracion-jerarquica"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Clave primaria simple (HASH) vs compuesta (HASH + RANGE)",
+     "title": "Usarlos desde un programa y versionar la configuración",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 4,
-      "fragment": "tema-4-clave-primaria-simple-hash-vs-compuesta-hash-range"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Índices secundarios globales (GSI) y locales (LSI)",
-     "status": "actual",
-     "current": {
-      "module": "6",
-      "order": 5,
-      "fragment": "tema-5-indices-secundarios-globales-gsi-y-locales-lsi"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Query vs Scan",
-     "status": "actual",
-     "current": {
-      "module": "6",
-      "order": 6,
-      "fragment": "tema-6-query-vs-scan"
+      "fragment": "tema-4-usarlos-desde-un-programa-y-versionar-la-configuracion"
      },
      "sources": [],
      "courseSources": []

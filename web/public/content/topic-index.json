@@ -2484,28 +2484,20 @@
     ],
     "6": [
       {
-        "title": "Qué es NoSQL y cuándo usarlo",
-        "fragment": "tema-1-que-es-nosql-y-cuando-usarlo"
+        "title": "Secrets Manager: guardar y leer un secreto",
+        "fragment": "tema-1-secrets-manager-guardar-y-leer-un-secreto"
       },
       {
-        "title": "Tablas, items y atributos",
-        "fragment": "tema-2-tablas-items-y-atributos"
+        "title": "Versiones y borrado recuperable",
+        "fragment": "tema-2-versiones-y-borrado-recuperable"
       },
       {
-        "title": "Tipos de datos — S, N, B, BOOL, NULL, L, M",
-        "fragment": "tema-3-tipos-de-datos-s-n-b-bool-null-l-m"
+        "title": "SSM Parameter Store: configuración jerárquica",
+        "fragment": "tema-3-ssm-parameter-store-configuracion-jerarquica"
       },
       {
-        "title": "Clave primaria simple (HASH) vs compuesta (HASH + RANGE)",
-        "fragment": "tema-4-clave-primaria-simple-hash-vs-compuesta-hash-range"
-      },
-      {
-        "title": "Índices secundarios globales (GSI) y locales (LSI)",
-        "fragment": "tema-5-indices-secundarios-globales-gsi-y-locales-lsi"
-      },
-      {
-        "title": "Query vs Scan",
-        "fragment": "tema-6-query-vs-scan"
+        "title": "Usarlos desde un programa y versionar la configuración",
+        "fragment": "tema-4-usarlos-desde-un-programa-y-versionar-la-configuracion"
       }
     ],
     "7": [

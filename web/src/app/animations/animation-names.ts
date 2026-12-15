@@ -1042,4 +1042,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl05-politicas': 'IAM: políticas y simulador',
   'fl05-roles': 'STS: asumir un rol',
   'fl05-kms': 'KMS: cifrar y descifrar',
+  'fl06-secretos': 'Secrets Manager: guardar y leer',
+  'fl06-versiones': 'Secrets Manager: versiones y borrado',
+  'fl06-parametros': 'SSM: parámetros jerárquicos',
+  'fl06-aplicacion': 'Una aplicación sin secretos en el código',
 };

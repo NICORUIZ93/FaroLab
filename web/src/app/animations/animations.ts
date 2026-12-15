@@ -188,6 +188,7 @@ import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-
 import { FL03_DLQ, FL03_FIFO, FL03_MENSAJES, FL03_VISIBILIDAD } from './codigo-vivo/cloud-m03';
 import { FL04_EVENTBRIDGE, FL04_FILTROS, FL04_PATRONES, FL04_SNS } from './codigo-vivo/cloud-m04';
 import { FL05_KMS, FL05_POLITICAS, FL05_ROLES, FL05_USUARIOS } from './codigo-vivo/cloud-m05';
+import { FL06_APLICACION, FL06_PARAMETROS, FL06_SECRETOS, FL06_VERSIONES } from './codigo-vivo/cloud-m06';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1239,4 +1240,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl05-politicas': { title: ANIMATION_TITLES['fl05-politicas'], component: CodigoVivoComponent, inputs: { config: FL05_POLITICAS } },
   'fl05-roles': { title: ANIMATION_TITLES['fl05-roles'], component: CodigoVivoComponent, inputs: { config: FL05_ROLES } },
   'fl05-kms': { title: ANIMATION_TITLES['fl05-kms'], component: CodigoVivoComponent, inputs: { config: FL05_KMS } },
+  'fl06-secretos': { title: ANIMATION_TITLES['fl06-secretos'], component: CodigoVivoComponent, inputs: { config: FL06_SECRETOS } },
+  'fl06-versiones': { title: ANIMATION_TITLES['fl06-versiones'], component: CodigoVivoComponent, inputs: { config: FL06_VERSIONES } },
+  'fl06-parametros': { title: ANIMATION_TITLES['fl06-parametros'], component: CodigoVivoComponent, inputs: { config: FL06_PARAMETROS } },
+  'fl06-aplicacion': { title: ANIMATION_TITLES['fl06-aplicacion'], component: CodigoVivoComponent, inputs: { config: FL06_APLICACION } },
 };
