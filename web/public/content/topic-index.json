@@ -5484,16 +5484,20 @@
     ],
     "1": [
       {
-        "title": "Cómo un Deployment garantiza réplicas vivas y auto-reparación",
-        "fragment": "tema-1-como-un-deployment-garantiza-replicas-vivas-y-auto-reparacion"
+        "title": "El Pod y su manifiesto",
+        "fragment": "tema-1-el-pod-y-su-manifiesto"
       },
       {
-        "title": "Rollout status y rollback instantáneo ante una versión defectuosa",
-        "fragment": "tema-2-rollout-status-y-rollback-instantaneo-ante-una-version-defectuosa"
+        "title": "Ciclo de vida: fases, reinicios y CrashLoopBackOff",
+        "fragment": "tema-2-ciclo-de-vida-fases-reinicios-y-crashloopbackoff"
       },
       {
-        "title": "Escalado manual y gestión declarativa de múltiples manifiestos",
-        "fragment": "tema-3-escalado-manual-y-gestion-declarativa-de-multiples-manifiestos"
+        "title": "Interactuar con un Pod: exec, cp, variables, comando y argumentos",
+        "fragment": "tema-3-interactuar-con-un-pod-exec-cp-variables-comando-y-argumentos"
+      },
+      {
+        "title": "Pods con varios contenedores",
+        "fragment": "tema-4-pods-con-varios-contenedores"
       }
     ],
     "2": [

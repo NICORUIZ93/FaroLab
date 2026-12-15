@@ -163,6 +163,7 @@ import { DK17_CGROUPS, DK17_NAMESPACES, DK17_OCI, DK17_OVERLAY } from './codigo-
 import { DK18_CODIGOS, DK18_DISCO, DK18_RED, DK18_ROLLBACK } from './codigo-vivo/docker-m18';
 import { DK19_ARQUITECTURA, DK19_COMPOSE, DK19_RESPALDO, DK19_VERIFICAR } from './codigo-vivo/docker-m19';
 import { KM00_CLUSTER, KM00_PRIMER_DESPLIEGUE, KM00_QUE_ES, KM00_RECONCILIACION } from './codigo-vivo/kubernetes-m00';
+import { KM01_CICLO, KM01_INTERACTUAR, KM01_MULTICONTENEDOR, KM01_POD } from './codigo-vivo/kubernetes-m01';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1114,4 +1115,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km00-cluster': { title: ANIMATION_TITLES['km00-cluster'], component: CodigoVivoComponent, inputs: { config: KM00_CLUSTER } },
   'km00-primer-despliegue': { title: ANIMATION_TITLES['km00-primer-despliegue'], component: CodigoVivoComponent, inputs: { config: KM00_PRIMER_DESPLIEGUE } },
   'km00-reconciliacion': { title: ANIMATION_TITLES['km00-reconciliacion'], component: CodigoVivoComponent, inputs: { config: KM00_RECONCILIACION } },
+  'km01-pod': { title: ANIMATION_TITLES['km01-pod'], component: CodigoVivoComponent, inputs: { config: KM01_POD } },
+  'km01-ciclo': { title: ANIMATION_TITLES['km01-ciclo'], component: CodigoVivoComponent, inputs: { config: KM01_CICLO } },
+  'km01-interactuar': { title: ANIMATION_TITLES['km01-interactuar'], component: CodigoVivoComponent, inputs: { config: KM01_INTERACTUAR } },
+  'km01-multicontenedor': { title: ANIMATION_TITLES['km01-multicontenedor'], component: CodigoVivoComponent, inputs: { config: KM01_MULTICONTENEDOR } },
 };

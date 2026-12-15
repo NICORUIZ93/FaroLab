@@ -65,6 +65,7 @@ def comandos(code):
 
 VOL = [
     (re.compile(r'^#\d+ '), '#N '),
+    (re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'), '<UUID>'),
     # Kubernetes: sufijos aleatorios de Pods (Deployment: -<hash RS>-<5>, Job/DaemonSet: -<5>) y edades (84s, 4m39s, 2d3h)
     (re.compile(r'-[bcdfghjklmnpqrstvwxz2-9]{8,10}-[bcdfghjklmnpqrstvwxz2-9]{5}\b'), '-<RS>-<POD>'),
     (re.compile(r'(?<=[a-z0-9])-[bcdfghjklmnpqrstvwxz2-9]{5}\b'), '-<POD>'),

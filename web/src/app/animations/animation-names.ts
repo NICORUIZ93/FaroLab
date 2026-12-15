@@ -942,4 +942,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km00-cluster': 'Kubernetes: el clúster por dentro',
   'km00-primer-despliegue': 'Kubernetes: de una imagen al navegador',
   'km00-reconciliacion': 'Kubernetes: el estado deseado se repara solo',
+  'km01-pod': 'Kubernetes: el Pod y su manifiesto',
+  'km01-ciclo': 'Kubernetes: fases, reinicios y CrashLoopBackOff',
+  'km01-interactuar': 'Kubernetes: exec, cp, variables y args',
+  'km01-multicontenedor': 'Kubernetes: Pods con varios contenedores',
 };

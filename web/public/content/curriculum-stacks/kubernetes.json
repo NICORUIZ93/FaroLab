@@ -58,37 +58,48 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Cómo un Deployment garantiza réplicas vivas y auto-reparación",
+     "title": "El Pod y su manifiesto",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-como-un-deployment-garantiza-replicas-vivas-y-auto-reparacion"
+      "fragment": "tema-1-el-pod-y-su-manifiesto"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Rollout status y rollback instantáneo ante una versión defectuosa",
+     "title": "Ciclo de vida: fases, reinicios y CrashLoopBackOff",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-rollout-status-y-rollback-instantaneo-ante-una-version-defectuosa"
+      "fragment": "tema-2-ciclo-de-vida-fases-reinicios-y-crashloopbackoff"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Escalado manual y gestión declarativa de múltiples manifiestos",
+     "title": "Interactuar con un Pod: exec, cp, variables, comando y argumentos",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-escalado-manual-y-gestion-declarativa-de-multiples-manifiestos"
+      "fragment": "tema-3-interactuar-con-un-pod-exec-cp-variables-comando-y-argumentos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pods con varios contenedores",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-pods-con-varios-contenedores"
      },
      "sources": [],
      "courseSources": []
