@@ -119,7 +119,8 @@ def main():
     base = pathlib.Path.home() / f'labs/{curso}/aurora'
     subprocess.run(['bash', '-c', f'docker rm -f $(docker ps -aq --filter label=farolab.limpiar) 2>/dev/null; rm -rf {base}; mkdir -p {base}'])
     import json; cfg = json.load(open(pathlib.Path(__file__).with_name('config.json' if curso == 'docker' else f'config-{curso}.json'))).get(str(int(mod)), {})
-    IGNORAR.extend(cfg.get('ignorar', [])); subprocess.run(['bash', '-c', cfg.get('antes', 'true')])
+    aqui = str(pathlib.Path(__file__).resolve().parent)  # la config usa <AQUI> para esta carpeta: sirve en cualquier máquina
+    IGNORAR.extend(cfg.get('ignorar', [])); subprocess.run(['bash', '-c', cfg.get('antes', 'true').replace('<AQUI>', aqui)])
     sh = Shell(str(base)); fallos = 0; reemplazos = []
     ultimo = None
     for b in bl:
