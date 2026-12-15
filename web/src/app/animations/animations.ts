@@ -193,6 +193,7 @@ import { FL07_CONFIGURACION, FL07_DISPARADORES, FL07_FUNCION, FL07_VERSIONES } f
 import { FL08_API, FL08_PRODUCTOS, FL08_REST_CORS, FL08_RUTAS } from './codigo-vivo/cloud-m08';
 import { FL09_ALARMAS, FL09_BUSCAR, FL09_METRICAS, FL09_REGISTROS } from './codigo-vivo/cloud-m09';
 import { FL10_CAMBIOS, FL10_CONDICIONES, FL10_PARAMETROS, FL10_PRIMERA_PILA } from './codigo-vivo/cloud-m10';
+import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMERA_MAQUINA } from './codigo-vivo/cloud-m11';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1264,4 +1265,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl10-parametros': { title: ANIMATION_TITLES['fl10-parametros'], component: CodigoVivoComponent, inputs: { config: FL10_PARAMETROS } },
   'fl10-cambios': { title: ANIMATION_TITLES['fl10-cambios'], component: CodigoVivoComponent, inputs: { config: FL10_CAMBIOS } },
   'fl10-condiciones': { title: ANIMATION_TITLES['fl10-condiciones'], component: CodigoVivoComponent, inputs: { config: FL10_CONDICIONES } },
+  'fl11-primera-maquina': { title: ANIMATION_TITLES['fl11-primera-maquina'], component: CodigoVivoComponent, inputs: { config: FL11_PRIMERA_MAQUINA } },
+  'fl11-decisiones': { title: ANIMATION_TITLES['fl11-decisiones'], component: CodigoVivoComponent, inputs: { config: FL11_DECISIONES } },
+  'fl11-lambda-reintentos': { title: ANIMATION_TITLES['fl11-lambda-reintentos'], component: CodigoVivoComponent, inputs: { config: FL11_LAMBDA_REINTENTOS } },
+  'fl11-paralelo-map': { title: ANIMATION_TITLES['fl11-paralelo-map'], component: CodigoVivoComponent, inputs: { config: FL11_PARALELO_MAP } },
 };

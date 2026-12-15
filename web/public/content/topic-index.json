@@ -2574,24 +2574,12 @@
     ],
     "11": [
       {
-        "title": "Qué es API Gateway y tipos de API — REST, HTTP, WebSocket",
-        "fragment": "tema-1-que-es-api-gateway-y-tipos-de-api-rest-http-websocket"
+        "title": "Tu primera máquina de estados",
+        "fragment": "tema-1-tu-primera-maquina-de-estados"
       },
       {
-        "title": "Recursos, métodos y stages",
-        "fragment": "tema-2-recursos-metodos-y-stages"
-      },
-      {
-        "title": "Integración con Lambda (proxy)",
-        "fragment": "tema-3-integracion-con-lambda-proxy"
-      },
-      {
-        "title": "Mapeo de entrada/salida y validación con modelos",
-        "fragment": "tema-4-mapeo-de-entrada-salida-y-validacion-con-modelos"
-      },
-      {
-        "title": "Despliegue y variables de stage",
-        "fragment": "tema-5-despliegue-y-variables-de-stage"
+        "title": "Decisiones, esperas y errores",
+        "fragment": "tema-2-decisiones-esperas-y-errores"
       }
     ],
     "12": [

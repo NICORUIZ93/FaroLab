@@ -1062,4 +1062,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl10-parametros': 'CloudFormation: parámetros y exportaciones',
   'fl10-cambios': 'CloudFormation: conjuntos de cambios',
   'fl10-condiciones': 'CloudFormation: condiciones, mapeos y rollback',
+  'fl11-primera-maquina': 'Step Functions: tu primera máquina de estados',
+  'fl11-decisiones': 'Step Functions: decisiones, esperas y errores',
+  'fl11-lambda-reintentos': 'Step Functions: Lambda, Retry y Catch',
+  'fl11-paralelo-map': 'Step Functions: Parallel, Map e integraciones directas',
 };

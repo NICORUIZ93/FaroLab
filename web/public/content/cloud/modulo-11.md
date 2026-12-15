@@ -1,336 +1,652 @@
-# Módulo 11: APIs con API Gateway
+# Módulo 11: Step Functions: flujos de trabajo con pasos, decisiones y reintentos
+
+**Objetivo:** aprender **Step Functions**, el servicio que **ejecuta una receta de pasos**: «primero valida el pedido; si es grande, pide aprobación; si no, guárdalo; si algo falla, reintenta y, si sigue fallando, avisa». Tú dibujas el flujo como una **máquina de estados** y AWS lo ejecuta, recuerda dónde va y te enseña el historial de cada paso.
+
+Necesitas Docker, la AWS CLI v2 y `zip` (capítulo 0). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/flujos`. Cada salida es la que dio Floci 2.7.0 al ejecutar el ejemplo.
+
+> **Qué hace Floci aquí y qué no:** Floci ejecuta de verdad los estados `Pass`, `Choice`, `Wait`, `Succeed`, `Fail`, `Task` (con Lambda y con las integraciones de SQS y DynamoDB), `Parallel` y `Map`, con `Retry` y `Catch`, y guarda el historial de cada ejecución. Valida la estructura de la definición (rechaza una transición a un estado que no existe) pero **no comprueba** que el rol exista: AWS real sí lo haría.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, Floci, las cuatro variables de la AWS CLI y **dos roles** (módulo 5): uno que Step Functions asume para ejecutar el flujo y otro para las funciones Lambda.
+
+`flujos/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+`flujos/confianza-sf.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "states.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+`flujos/confianza-lambda.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+```bash
+cd ~/labs/cloud/aurora/flujos
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws iam create-role --role-name rol-sf --assume-role-policy-document file://confianza-sf.json --query Role.RoleName --output text
+aws iam create-role --role-name rol-lambda --assume-role-policy-document file://confianza-lambda.json --query Role.RoleName --output text
+```
+
+```salida
+rol-sf
+rol-lambda
+```
+
+Quedan dos roles: `rol-sf` (para las máquinas de estados) y `rol-lambda` (para las funciones).
 
 ## Aprende construyendo
 
-### Tema 1: Qué es API Gateway y tipos de API — REST, HTTP, WebSocket · Avanzado · 35 min
+### Tema 1: Tu primera máquina de estados · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al finalizar este tema podrás: diferenciar APIs REST, HTTP y WebSocket en API Gateway y crear el contenedor inicial de la API REST para exponer `confirmar-entrega` como endpoint HTTP. Prerrequisitos: Módulo 5 completo.
+Un **flujo de trabajo** es una secuencia de pasos con decisiones entre ellos. Programarlo a mano (con colas, funciones que se llaman entre sí y tablas que guardan «en qué paso voy») es frágil. **Step Functions** lo resuelve con una **máquina de estados**, un archivo JSON con:
 
-**Problema real:** Elegir una API REST completa cuando solo necesitas un proxy HTTP ligero hacia Lambda o intentar hacer streaming bidireccional sobre REST en lugar de WebSocket dispara costos innecesarios o obliga a implementar *polling* ineficiente desde el cliente.
+- **`StartAt`**: el estado donde empieza.
+- **`States`**: todos los estados, cada uno con un `Type` y, normalmente, un **`Next`** (el siguiente) o **`End: true`** (el último).
+- Tipos básicos: **`Pass`** (pasa datos y puede inventar un resultado), **`Succeed`** (termina bien) y más adelante `Choice`, `Wait`, `Fail`, `Task`.
 
-**Modelo mental:** API Gateway funciona como la puerta de entrada gestionada frente a tus backends: termina conexiones TLS, enruta peticiones por método y ruta, aplica límites de tráfico (*throttling*) y traduce peticiones web en eventos hacia Lambda u otros servicios.
+Una **ejecución** es una vez que corre la máquina con unos datos de entrada. Cada ejecución guarda su **historial**: qué estado entró, cuándo y con qué datos. Es oro para depurar.
 
-#### Conceptos clave
-- **REST API (v1):** Modalidad completa de API Gateway con soporte para modelos de validación JSON Schema, plantillas VTL, llaves de API y caché por stage.
-- **HTTP API (v2):** Alternativa optimizada más económica y de menor latencia para integraciones proxy directas con Lambda o backends HTTP con autenticación JWT/OIDC.
-- **WebSocket API:** Canal bidireccional persistente basado en rutas de conexión (`$connect`, `$disconnect`, `$default`) para chats o notificaciones en tiempo real.
+#### Ejemplos
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Confundir los comandos de `aws apigateway` (para REST API v1) con `aws apigatewayv2` (para HTTP y WebSocket APIs); los IDs generados no son intercambiables entre ambos CLI subcommands.
-
+```animacion
+fl11-primera-maquina
 ```
-┌─────────────┐        ┌───────────────────────┐        ┌──────────────┐
-│  Cliente HTTP  │ ────▶ │      API Gateway         │ ────▶ │   Lambda        │
-│ (navegador,     │◀──── │  (REST / HTTP / WebSocket)│◀──── │  (tu backend)   │
-│  app móvil, etc)│        └───────────────────────┘        └──────────────┘
-└─────────────┘
-   REST/HTTP: petición → respuesta, conexión termina
-   WebSocket: conexión persistente, datos en ambas direcciones en cualquier momento
+
+![Captura real: se crea la máquina hola, se ejecuta con una entrada y el historial muestra cada estado](./figures/m11-tema1-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `StartAt` | Dice por dónde empieza | Step Functions no sabe a qué estado entrar |
+| `Next` / `End` | Une los estados en un camino | El flujo queda sin salida: la definición se rechaza |
+| Rol de ejecución | Permisos con los que corre el flujo | Los pasos que llaman a otros servicios no tendrían permiso |
+| Historial | Registro de cada paso | No sabes qué pasó cuando algo falla |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · La definición**
+
+`flujos/hola.json`
+
+```json
+{
+  "Comment": "Mi primera máquina",
+  "StartAt": "Saludar",
+  "States": {
+    "Saludar": {
+      "Type": "Pass",
+      "Result": { "msg": "hola" },
+      "Next": "Fin"
+    },
+    "Fin": { "Type": "Succeed" }
+  }
+}
+```
+
+`Saludar` reemplaza los datos por `{"msg":"hola"}` y pasa a `Fin`, que termina bien.
+
+**Ejemplo 2 · Crear y ejecutar**
+
+```bash
+r=arn:aws:iam::000000000000:role/rol-sf
+sm=arn:aws:states:us-east-1:000000000000:stateMachine
+aws stepfunctions create-state-machine --name hola --definition file://hola.json --role-arn $r --query stateMachineArn --output text
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:hola --input '{"x":1}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query '[status,output]' --output text
+```
+
+```salida
+arn:aws:states:us-east-1:000000000000:stateMachine:hola
+SUCCEEDED	{"msg":"hola"}
+```
+
+La ejecución terminó en `SUCCEEDED` y su salida es lo que fabricó `Saludar`. `start-execution` devuelve enseguida: por eso esperamos a que el estado deje de ser `RUNNING`.
+
+**Ejemplo 3 · El historial**
+
+```bash
+aws stepfunctions get-execution-history --execution-arn $e --query 'events[].type' --output text | tr '\t' '\n'
+```
+
+```salida
+ExecutionStarted
+PassStateEntered
+PassStateExited
+SucceedStateEntered
+SucceedStateExited
+ExecutionSucceeded
+```
+
+Cada estado deja un evento de entrada (`...Entered`) y uno de salida (`...Exited`). Así reconstruyes el camino exacto que siguió la ejecución.
+
+**Ejemplo 4 · Una definición mal hecha se rechaza**
+
+```bash
+aws stepfunctions create-state-machine --name mala --definition '{"StartAt":"X","States":{"X":{"Type":"Pass","Next":"Y"}}}' --role-arn $r 2>&1 | grep -o MISSING_TRANSITION_TARGET
+aws stepfunctions list-state-machines --query 'stateMachines[].name' --output text
+```
+
+```salida
+MISSING_TRANSITION_TARGET
+hola
+```
+
+El estado `X` apunta a `Y`, que no existe: Step Functions lo detecta al crear la máquina, antes de ejecutarla. Solo existe `hola`.
+
+#### Comprueba que funciona
+
+1. Crea una máquina `dos-pasos` con dos estados `Pass` encadenados y comprueba que su ejecución termina en `SUCCEEDED`.
+2. Mira su historial y cuenta cuántos estados se visitaron.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si `StartAt` apunta a un estado que no existe. La creación se rechaza con `InvalidDefinition`. Compruébalo con `--definition '{"StartAt":"X","States":{}}'`.
+
+**Si no ves eso:** si la ejecución se queda en `RUNNING`, espera más (el bucle `for` espera hasta 30 segundos); si `create-state-machine` dice `InvalidDefinition`, lee el texto del error: indica qué campo falta o qué estado no existe.
+
+### Tema 2: Decisiones, esperas y errores · Intermedio · 50 min
+
+#### Explicación
+
+Un flujo útil **decide**. Tres estados nuevos:
+
+- **`Choice`**: elige el camino según los datos (`$.total > 100`). `$` es «los datos que llegan al estado» y `$.total` el campo `total`. Si ninguna regla coincide se usa **`Default`**.
+- **`Wait`**: espera unos segundos (o hasta una fecha). Se usa para dar tiempo a otro sistema o para reintentar más tarde sin código.
+- **`Fail`**: termina el flujo con un **error** con nombre (`Error`) y un texto (`Cause`).
+
+Además controlas los datos con **`Parameters`** (armar un objeto nuevo con campos de la entrada) y **`ResultPath`** (dónde guardar el resultado de un paso sin perder la entrada). Los campos que terminan en `.$` toman su valor de los datos (`"nombre.$": "$.cliente"`).
+
+#### Ejemplos
+
+```animacion
+fl11-decisiones
+```
+
+![Captura real: la misma máquina da normal con total 50 y grande con total 500; otra espera 2 segundos y falla con el error Roto](./figures/m11-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Choice` + `Default` | Caminos distintos según los datos | Todos los pedidos siguen el mismo camino |
+| `Wait` | Pausa sin consumir código | Habrías que programar un temporizador |
+| `Fail` con `Error`/`Cause` | Errores con nombre, fáciles de buscar | Un fallo anónimo difícil de diagnosticar |
+| `Parameters` / `ResultPath` | Dar forma a los datos entre pasos | Los pasos pisan los datos de los anteriores |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Una decisión**
+
+`flujos/revisar.json`
+
+```json
+{
+  "StartAt": "Revisar",
+  "States": {
+    "Revisar": {
+      "Type": "Choice",
+      "Choices": [
+        { "Variable": "$.total", "NumericGreaterThan": 100, "Next": "Grande" }
+      ],
+      "Default": "Normal"
+    },
+    "Grande": { "Type": "Pass", "Result": "pedido grande", "End": true },
+    "Normal": { "Type": "Pass", "Result": "pedido normal", "End": true }
+  }
+}
+```
+
+**Ejemplo 2 · Dos ejecuciones, dos caminos**
+
+```bash
+aws stepfunctions create-state-machine --name revisar --definition file://revisar.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:revisar --input '{"total":50}' --query executionArn --output text); sleep 2; aws stepfunctions describe-execution --execution-arn $e --query output --output text
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:revisar --input '{"total":500}' --query executionArn --output text); sleep 2; aws stepfunctions describe-execution --execution-arn $e --query output --output text
+```
+
+```salida
+"pedido normal"
+"pedido grande"
+```
+"pedido grande"
+```
+
+La misma máquina dio respuestas distintas según el dato de entrada.
+
+**Ejemplo 3 · Esperar y fallar**
+
+`flujos/espera.json`
+
+```json
+{
+  "StartAt": "Esperar",
+  "States": {
+    "Esperar": { "Type": "Wait", "Seconds": 2, "Next": "Error" },
+    "Error": { "Type": "Fail", "Error": "Roto", "Cause": "falla de prueba" }
+  }
+}
 ```
 
 ```bash
-API_ID=$(aws apigateway create-rest-api --name "API Reparto" --query id --output text)
-ROOT_ID=$(aws apigateway get-resources --rest-api-id "$API_ID" --query 'items[0].id' --output text)
-echo "API_ID=$API_ID ROOT_ID=$ROOT_ID"
+aws stepfunctions create-state-machine --name espera --definition file://espera.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:espera --query executionArn --output text)
+aws stepfunctions describe-execution --execution-arn $e --query status --output text
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query '[status,error,cause]' --output text
 ```
 
-#### Ejercicio verificable 1
-Lista las APIs REST registradas con `aws apigateway get-rest-apis --query "items[?id=='$API_ID'].{id:id,name:name}"` para confirmar el `API_ID` y el `ROOT_ID` obtenidos.
+```salida
+RUNNING
+FAILED	Roto	falla de prueba
+```
 
-**Respuesta esperada:** La CLI devuelve un JSON con el `id` coincidente con `$API_ID` y `"name": "API Reparto"`, y `ROOT_ID` corresponde al recurso raíz `/`.
+Primero `RUNNING` (está en el `Wait`); dos segundos después, `FAILED` con el error `Roto` y su causa.
 
-</details>
+**Ejemplo 4 · Dar forma a los datos**
 
-### Tema 2: Recursos, métodos y stages · Avanzado · 35 min
+`flujos/forma.json`
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: estructurar recursos y métodos HTTP en API Gateway, crear el recurso `/entregas` con su método `POST` y comprender por qué API Gateway necesita permiso explícito en la política de recursos de Lambda para invocarla. Prerrequisitos: Tema 1 de este módulo.
-
-**Problema real:** Configurar una integración entre API Gateway y Lambda olvidando agregar el permiso `lambda:InvokeFunction` para el principal `apigateway.amazonaws.com` hace que cada llamada HTTP del cliente falle con `500` o `403` por falta de autorización entre servicios.
-
-**Modelo mental:** Una API REST se organiza como un árbol de rutas (recursos padre e hijo a partir de `ROOT_ID`) donde cada nodo soporta métodos HTTP (`GET`, `POST`, `PUT`, `DELETE`) y cada ruta desplegada exige tanto enrutamiento en API Gateway como permiso de invocación otorgado en el lado de la función Lambda.
-
-#### Conceptos clave
-- **Recurso (`create-resource`):** Segmento de ruta URL (por ejemplo `/entregas` o `{id}`) anidado bajo el recurso raíz `/` u otro recurso padre.
-- **Método (`put-method`):** Verbo HTTP (`POST`, `GET`, etc.) habilitado sobre un recurso junto con su tipo de autorización (`NONE`, `AWS_IAM`, `COGNITO_USER_POOLS`).
-- **Política basada en recursos (`add-permission`):** Regla adjunta directamente a la función Lambda que autoriza a un servicio específico (`apigateway.amazonaws.com`) y `source-arn` a invocarla.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Olvidar el método `OPTIONS` y las cabeceras `Access-Control-Allow-*` cuando un frontend web en navegador llama al endpoint (fallo CORS preflight), o definir mal el `source-arn` en `add-permission` bloqueando la invocación en otro stage o método.
-
-```error-output
-User: arn:aws:apigateway:us-east-1:000000000000:invoke-api is not authorized to perform: lambda:InvokeFunction on resource: arn:aws:lambda:us-east-1:000000000000:function:confirmar-entrega
+```json
+{
+  "StartAt": "Armar",
+  "States": {
+    "Armar": {
+      "Type": "Pass",
+      "Parameters": {
+        "para.$": "$.cliente",
+        "mensaje": "tu pedido está listo"
+      },
+      "ResultPath": "$.aviso",
+      "End": true
+    }
+  }
+}
 ```
 
 ```bash
-# ❌ INCORRECTO: Integración sin permiso
-aws apigateway put-integration --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" \
-  --http-method POST --type AWS_PROXY --integration-http-method POST \
-  --uri arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/.../confirmar-entrega/invocations
+aws stepfunctions create-state-machine --name forma --definition file://forma.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:forma --input '{"cliente":"ana","total":30}' --query executionArn --output text); sleep 2
+aws stepfunctions describe-execution --execution-arn $e --query output --output text | jq -c .
+```
 
-# Ahora invocas POST /entregas → 403 Forbidden (sin permiso)
+```salida
+{"cliente":"ana","total":30,"aviso":{"para":"ana","mensaje":"tu pedido está listo"}}
+```
 
-# ✅ CORRECTO: Agregar permiso PRIMERO
-aws lambda add-permission --function-name confirmar-entrega \
-  --statement-id apigw-entregas \
-  --action lambda:InvokeFunction \
-  --principal apigateway.amazonaws.com \
-  --source-arn "arn:aws:execute-api:us-east-1:000000000000:$API_ID/*/POST/entregas"
+`Parameters` armó un objeto nuevo (`para` toma su valor de `$.cliente`) y `ResultPath: "$.aviso"` lo **añadió** a la entrada en vez de reemplazarla: `cliente` y `total` siguen ahí.
 
-# LUEGO de add-permission, la integración funciona
+#### Comprueba que funciona
+
+1. Cambia `Revisar` para que el umbral sea 1000 y comprueba que 500 ahora da «normal».
+2. Ejecuta `espera` y comprueba que primero está `RUNNING` y luego `FAILED`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si paras con `stop-execution` una ejecución que está esperando. Queda en estado `ABORTED`. Compruébalo con una máquina que espere 30 segundos.
+
+**Si no ves eso:** si el `Choice` no entra por la rama esperada, comprueba que el campo se llama exactamente igual que en la entrada (`$.total`) y que el valor es un **número**, no un texto; si `jq` no existe, instálalo (`brew install jq` / `sudo apt install jq`).
+
+### Tema 3: Llamar a Lambda, reintentar y recuperarse · Intermedio · 55 min
+
+#### Explicación
+
+El estado **`Task`** hace trabajo real: llama a una función Lambda (módulo 7) y usa su respuesta. Lo que lo hace valioso es lo que Step Functions añade **sin que escribas código**:
+
+- **`Retry`**: si el paso falla, lo reintenta N veces, esperando `IntervalSeconds` entre intentos (y aumentando con `BackoffRate`).
+- **`Catch`**: si tras los reintentos sigue fallando, **atrapa** el error y manda el flujo por otro camino («plan B») en vez de terminar roto.
+- **`ErrorEquals`**: a qué errores se aplica; `States.ALL` significa «a cualquiera».
+
+Así un fallo temporal (la base de datos tardó) se resuelve solo y un fallo permanente se maneja con elegancia.
+
+#### Ejemplos
+
+```animacion
+fl11-lambda-reintentos
+```
+
+![Captura real: una Task llama a la función doble y guarda el resultado en $.r; otra, con Retry y Catch, falla tres veces y se recupera](./figures/m11-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Task` con `Resource` | Llama a una función concreta | El flujo no hace nada útil |
+| `Retry` | Absorbe fallos temporales | Un fallo momentáneo tumba el flujo |
+| `Catch` | Un camino alternativo ante el fallo | El flujo termina en `FAILED` |
+| `ResultPath` | Conserva la entrada junto al resultado | El resultado pisa los datos originales |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Una función que duplica**
+
+`flujos/doble.py`
+
+```python
+def handler(event, context):
+    if event.get("falla"):
+        raise ValueError("boom")
+    return {"doble": event["n"] * 2}
 ```
 
 ```bash
-aws lambda get-policy --function-name confirmar-entrega
+zip -q doble.zip doble.py
+aws lambda create-function --function-name doble --runtime python3.12 --handler doble.handler --zip-file fileb://doble.zip --role arn:aws:iam::000000000000:role/rol-lambda --query FunctionName --output text
 ```
 
-```
-API: "Sistema de Tareas"
-├── /tareas
-│    ├── GET    → listar todas las tareas
-│    └── POST   → crear una tarea nueva
-└── /tareas/{id}
-     ├── GET    → obtener una tarea específica
-     ├── PUT    → actualizar una tarea específica
-     └── DELETE → eliminar una tarea específica
-
-Desplegado en stages:
-  /dev/tareas   → apunta a Lambda de desarrollo
-  /prod/tareas  → apunta a Lambda de producción
+```salida
+doble
 ```
 
-```bash
-ENTREGAS_ID=$(aws apigateway create-resource --rest-api-id "$API_ID" --parent-id "$ROOT_ID" --path-part entregas --query id --output text)
-aws apigateway put-method --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" --http-method POST --authorization-type NONE
-```
+Duplica el campo `n`; si recibe `falla`, lanza un error a propósito.
 
-#### Ejercicio verificable 2
-Inspecciona los recursos registrados en tu API con `aws apigateway get-resources --rest-api-id "$API_ID"` y verifica que `/entregas` tiene configurado `POST` con `aws apigateway get-method --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" --http-method POST`.
+**Ejemplo 2 · Una Task que la llama**
 
-**Respuesta esperada:** `get-resources` lista `/` y `/entregas` con su `id` coincidiendo con `$ENTREGAS_ID`, y `get-method` muestra `"httpMethod": "POST"` y `"authorizationType": "NONE"`.
+`flujos/tarea.json`
 
-</details>
-
-### Tema 3: Integración con Lambda (proxy) · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-![App serverless: API Gateway invoca Lambda, que escribe en DynamoDB, mientras los estáticos salen de la CDN](content/figures/animados/serverless-aws.svg)
-
-*Figura animada. La función solo existe, y se cobra, mientras atiende la petición.*
-
-#### Objetivos
-Al finalizar este tema podrás: conectar el método `POST /entregas` con `confirmar-entrega` mediante integración `AWS_PROXY` y otorgar el permiso `lambda:InvokeFunction` necesario en la política de la función. Prerrequisitos: Tema 2 de este módulo, Módulo 5 completo.
-
-**Problema real:** Usar integración no-proxy (`AWS`) sin plantillas VTL o devolver un payload sin `statusCode` en integración `AWS_PROXY` rompe la respuesta HTTP con `502 Bad Gateway`, dificultando leer cabeceras, query params y cuerpo original desde Lambda.
-
-**Modelo mental:** En `AWS_PROXY`, API Gateway actúa como un túnel transparente: empaqueta toda la petición HTTP (método, ruta, cabeceras, query string y `body` en bruto) dentro del `event` de Lambda, y espera exactamente `{ statusCode, headers, body }` de regreso para construir la respuesta HTTP al cliente.
-
-#### CÓMO FUNCIONA
-```mermaid
-sequenceDiagram
-  participant Cliente
-  participant APIGW as API Gateway (Floci)
-  participant Lambda as Función Lambda
-  participant DynamoDB
-
-  Cliente->>APIGW: GET /tareas
-  APIGW->>Lambda: invoke (integración proxy, event = petición completa)
-  Lambda->>DynamoDB: get-item / query
-  DynamoDB-->>Lambda: item(s) encontrados
-  Lambda-->>APIGW: {statusCode: 200, body: JSON}
-  APIGW-->>Cliente: respuesta HTTP 200
-```
-
-1. **Reenvío íntegro por integración proxy:** Cuando el cliente envía `GET /tareas`, API Gateway en Floci empaqueta método, ruta, cabeceras, query params y cuerpo dentro de un único objeto `event` y se lo pasa directo a la función Lambda sin plantillas de mapeo intermedias.
-2. **Consulta al almacenamiento:** La función Lambda lee el `event`, ejecuta `get-item` o `query` sobre DynamoDB y recibe los items encontrados.
-3. **Respuesta HTTP controlada por Lambda:** Lambda devuelve un JSON con contrato estricto (`{ statusCode: 200, body: JSON }`) y API Gateway lo traduce literalmente a la respuesta HTTP 200 que recibe el cliente.
-
-#### Conceptos clave
-- **Integración `AWS_PROXY`:** Modo donde API Gateway reenvía el request HTTP íntegro a Lambda sin transformaciones VTL y delega en Lambda el código de estado y cabeceras de respuesta.
-- **`integration-http-method POST`:** Método HTTP interno que API Gateway usa siempre al invocar el endpoint Invoke de AWS Lambda, sin importar si la ruta pública es `GET`, `PUT` o `POST`.
-- **URI de invocación de Lambda:** Dirección ARN interna con formato `arn:aws:apigateway:<region>:lambda:path/2015-03-31/functions/<lambda-arn>/invocations`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Configurar `--integration-http-method GET` en una ruta pública `GET` hacia Lambda; la API de invocación de AWS Lambda siempre exige `POST`, así que cualquier otro valor falla al desplegar o invocar la integración.
-
-```
-Integración PROXY (AWS_PROXY):                Integración NO PROXY (AWS):
-Petición HTTP completa                         Petición HTTP
-      │                                              │
-      ▼ (sin transformar)                            ▼ (plantilla VTL transforma)
-event = { httpMethod, path,                     event = { solo los campos
-          headers, body, ... }                          que la plantilla decida exponer }
-      │                                              │
-      ▼                                              ▼
-Lambda debe devolver                            Lambda devuelve lo que sea,
-{statusCode, headers, body}                     otra plantilla VTL lo transforma
+```json
+{
+  "StartAt": "Doblar",
+  "States": {
+    "Doblar": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:doble",
+      "ResultPath": "$.r",
+      "Next": "Fin"
+    },
+    "Fin": { "Type": "Succeed" }
+  }
+}
 ```
 
 ```bash
-aws apigateway put-integration --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" --http-method POST \
-  --type AWS_PROXY --integration-http-method POST \
-  --uri arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:000000000000:function:confirmar-entrega/invocations
-aws lambda add-permission --function-name confirmar-entrega --statement-id apigw-entregas \
-  --action lambda:InvokeFunction --principal apigateway.amazonaws.com \
-  --source-arn "arn:aws:execute-api:us-east-1:000000000000:$API_ID/*/POST/entregas"
+aws stepfunctions create-state-machine --name tarea --definition file://tarea.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:tarea --input '{"n":21}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query '[status,output]' --output text
 ```
 
-#### Ejercicio verificable 3
-Verifica la integración configurada con `aws apigateway get-integration --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" --http-method POST` y confirma con `aws lambda get-policy --function-name confirmar-entrega` que el permiso `apigw-entregas` quedó registrado.
-
-**Respuesta esperada:** `get-integration` muestra `"type": "AWS_PROXY"` y `"httpMethod": "POST"`, y `get-policy` incluye la sentencia `"Sid": "apigw-entregas"` para `apigateway.amazonaws.com`.
-
-</details>
-
-### Tema 4: Mapeo de entrada/salida y validación con modelos · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: definir un modelo JSON Schema en API Gateway, asociar un validador de cuerpo (`RequestValidator`) al método `POST /entregas` y rechazar peticiones malformadas en el borde antes de invocar y facturar Lambda. Prerrequisitos: Tema 3 de este módulo.
-
-**Problema real:** Si un bug en un cliente o un escáner automatizado envía millones de peticiones sin campos obligatorios, dejar que todas lleguen hasta Lambda genera invocaciones inútiles, consumo de memoria y sobrecarga en logs y facturación.
-
-**Modelo mental:** Los Modelos y `RequestValidator` convierten a API Gateway en un guardia de frontera: evalúa el esquema JSON declarado *antes* de llamar a la integración; si el cuerpo no cumple, responde `400 Bad Request` inmediatamente sin despertar la función Lambda.
-
-#### Conceptos clave
-- **Modelo (`create-model`):** Contrato JSON Schema Draft 04 asociado a un `Content-Type` que describe propiedades obligatorias y tipos permitidos del payload.
-- **`RequestValidator`:** Componente de API Gateway que habilita la validación automática del cuerpo (`--validate-request-body`) y/o parámetros de ruta y query antes de la integración.
-- **`--patch-operations`:** Sintaxis JSON Patch (`op=replace,path=...`) usada para enlazar el `requestValidatorId` y los `requestModels` sobre un método existente.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Crear el modelo y el `RequestValidator` pero olvidar asociar ambos al método (`requestModels` + `requestValidatorId`) o no volver a ejecutar `create-deployment` después del cambio, haciendo que la API siga aceptando cuerpos inválidos.
-
+```salida
+SUCCEEDED	{"n":21,"r":{"doble":42}}
 ```
-Petición POST /tareas con cuerpo malformado
-      │
-      ▼
-┌───────────────────────┐
-│ API Gateway valida       │
-│ contra el modelo JSON     │  ──▶ Si NO cumple: rechaza con 400,
-│ Schema asociado al método │       Lambda nunca se invoca
-└───────────────────────┘
-      │  Si SÍ cumple
-      ▼
-   Invoca Lambda con el cuerpo ya validado estructuralmente
+
+La función respondió `{"doble":42}` y `ResultPath: "$.r"` lo guardó en el campo `r`, junto a la entrada original `n`. La primera vez tarda unos segundos: arranca el contenedor de la función.
+
+**Ejemplo 3 · Reintentar y recuperarse**
+
+`flujos/robusto.json`
+
+```json
+{
+  "StartAt": "Doblar",
+  "States": {
+    "Doblar": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:000000000000:function:doble",
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "MaxAttempts": 2, "BackoffRate": 1 }
+      ],
+      "Catch": [
+        { "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "PlanB" }
+      ],
+      "Next": "Fin"
+    },
+    "PlanB": { "Type": "Pass", "Result": "recuperado", "End": true },
+    "Fin": { "Type": "Succeed" }
+  }
+}
 ```
 
 ```bash
-aws apigateway create-model --rest-api-id "$API_ID" --name EntregaModel --content-type application/json --schema \
-  '{"$schema":"http://json-schema.org/draft-04/schema#","title":"EntregaModel","type":"object","required":["shipmentId","recipientPin"],"properties":{"shipmentId":{"type":"string"},"recipientPin":{"type":"string"}}}'
-aws apigateway update-method --rest-api-id "$API_ID" --resource-id "$ENTREGAS_ID" --http-method POST \
-  --patch-operations op=replace,path=/requestValidatorId,value="$(aws apigateway create-request-validator --rest-api-id "$API_ID" --name validar-body --validate-request-body --query id --output text)"
+aws stepfunctions create-state-machine --name robusto --definition file://robusto.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:robusto --input '{"falla":true}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query '[status,output]' --output text
 ```
 
-#### Ejercicio verificable 4
-Vincula el modelo `EntregaModel` al método `POST` mediante `--patch-operations op=replace,path=/requestModels/application~1json,value=EntregaModel`, redespliega la API y verifica con `get-method` que `requestValidatorId` y `requestModels` están presentes.
-
-**Respuesta esperada:** `aws apigateway get-method` muestra el `requestValidatorId` asignado y `"requestModels": { "application/json": "EntregaModel" }`.
-
-</details>
-
-### Tema 5: Despliegue y variables de stage · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: publicar una instantánea de tu API REST en un stage (`dev`), configurar variables de stage (como `lambdaAlias=produccion`) y verificar el flujo HTTP completo de extremo a extremo contra Floci. Prerrequisitos: Temas 1-4 de este módulo.
-
-**Problema real:** Modificar rutas, validadores o integraciones en API Gateway y probar inmediatamente la URL publicada produce frustración porque el tráfico sigue viendo la versión anterior hasta que se crea un nuevo `Deployment` asociado al stage.
-
-**Modelo mental:** Un stage (`dev`, `prod`) es un entorno publicado que apunta a una instantánea inmutable (`Deployment`) de la configuración de la API; sus *Stage Variables* funcionan como variables de entorno por etapa (por ejemplo para apuntar al alias de Lambda correspondiente) sin duplicar la definición de rutas.
-
-#### Conceptos clave
-- **Deployment (`create-deployment`):** Instantánea compilada de recursos, métodos e integraciones en un momento dado para hacerlos accesibles por red.
-- **Stage (`dev`, `prod`):** Entorno nombrado con URL propia y métricas/límites independientes que apunta a un `Deployment` específico.
-- **Variables de stage:** Pares clave-valor asociados al stage (`stageVariables.lambdaAlias`) que permiten parametrizar integraciones por entorno.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Editar un método o modelo y olvidar ejecutar `aws apigateway create-deployment --stage-name dev` de nuevo; en REST APIs los cambios quedan en borrador y nunca llegan al endpoint publicado sin un nuevo despliegue explícito.
-
+```salida
+SUCCEEDED	"recuperado"
 ```
-Configuración actual (recursos, métodos, integraciones)
-        │
-        │  create-deployment --stage-name dev
-        ▼
-   Stage "dev" ahora refleja esta configuración
-        │
-   (sigues editando la configuración: nuevos cambios)
-        │
-        │  create-deployment --stage-name dev   ← hay que repetirlo
-        ▼
-   Stage "dev" refleja los nuevos cambios
+
+La función **falla siempre**, pero la ejecución termina en `SUCCEEDED`: tras reintentar, `Catch` mandó el flujo a `PlanB`.
+
+**Ejemplo 4 · Contar los intentos en el historial**
+
+```bash
+aws stepfunctions get-execution-history --execution-arn $e --query 'events[].type' --output text | tr '\t' '\n' | grep -c LambdaFunctionFailed
+```
+
+```salida
+3
+```
+
+Fueron **3** fallos: el intento inicial más los 2 reintentos (`MaxAttempts: 2`). El historial te da la prueba de que reintentó.
+
+#### Comprueba que funciona
+
+1. Ejecuta `tarea` con `{"n":5}` y comprueba que `r.doble` vale 10.
+2. Cambia `MaxAttempts` a 1 en `robusto` y comprueba que ahora hay 2 fallos en el historial.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si ejecutas `tarea` (sin `Catch`) con `{"falla":true}`. La ejecución termina en `FAILED`: sin red de seguridad, un error de la función rompe el flujo. Compruébalo: `describe-execution` muestra `FAILED` y el error `ValueError`, el de la función.
+
+**Si no ves eso:** si la ejecución dice `FAILED` con un error de función no encontrada, el ARN de `Resource` no coincide con el de `aws lambda create-function` (revisa el nombre); si tarda mucho, es el arranque en frío del contenedor de la función.
+
+### Tema 4: En paralelo, en lote y hablando con otros servicios · Experto · 55 min
+
+#### Explicación
+
+Los flujos reales hacen varias cosas a la vez y no siempre necesitan código:
+
+- **`Parallel`**: ejecuta varias **ramas** a la vez con la misma entrada y devuelve una **lista** con el resultado de cada una.
+- **`Map`**: repite un mismo conjunto de pasos **para cada elemento** de una lista (`ItemsPath`), como un `for` en la nube. `MaxConcurrency` limita cuántos a la vez.
+- **Integraciones directas** (`arn:aws:states:::sqs:sendMessage`, `...:dynamodb:putItem`): el flujo llama **directamente** a otros servicios sin pasar por una función Lambda. Menos código, menos piezas.
+
+Cuidado con los datos: el resultado de `Parallel` es una lista, y el `Map` espera una lista en `ItemsPath`. Un `Map` que reciba otra cosa **falla**.
+
+#### Ejemplos
+
+```animacion
+fl11-paralelo-map
+```
+
+![Captura real: Parallel devuelve ["a","b"], Map recorre tres números y el flujo envía un mensaje a SQS y guarda un ítem en DynamoDB sin ninguna Lambda](./figures/m11-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Parallel` | Hace varias cosas a la vez | Todo se encadena y tarda la suma |
+| `Map` | Procesa cada elemento de una lista | Habría que repetir estados a mano |
+| Integración directa | Llama a SQS o DynamoDB sin Lambda | Una función intermedia para nada |
+| `ItemsPath` | Dice dónde está la lista | El `Map` falla con «Items must reference an array» |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Dos ramas a la vez**
+
+`flujos/paralelo.json`
+
+```json
+{
+  "StartAt": "Par",
+  "States": {
+    "Par": {
+      "Type": "Parallel",
+      "Branches": [
+        { "StartAt": "A", "States": { "A": { "Type": "Pass", "Result": "a", "End": true } } },
+        { "StartAt": "B", "States": { "B": { "Type": "Pass", "Result": "b", "End": true } } }
+      ],
+      "End": true
+    }
+  }
+}
 ```
 
 ```bash
-aws apigateway create-deployment --rest-api-id "$API_ID" --stage-name dev
-aws apigateway update-stage --rest-api-id "$API_ID" --stage-name dev \
-  --patch-operations op=replace,path=/variables/lambdaAlias,value=produccion
-curl -X POST "http://localhost:4566/restapis/$API_ID/dev/_user_request_/entregas" \
-  -d '{"shipmentId":"env-4471","recipientPin":"837201"}'
+aws stepfunctions create-state-machine --name paralelo --definition file://paralelo.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:paralelo --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query output --output text
 ```
 
-#### Ejercicio verificable 5
-Ejecuta `aws apigateway get-stage --rest-api-id "$API_ID" --stage-name dev` para comprobar la variable de stage y lanza dos peticiones `curl -i -X POST` con `-H "Content-Type: application/json"`: una válida y otra sin `recipientPin`.
+```salida
+["a","b"]
+```
 
-**Respuesta esperada:** `get-stage` muestra `"variables": { "lambdaAlias": "produccion" }`, la petición válida responde HTTP `200` con `status: "delivered"` y la petición sin `recipientPin` responde HTTP `400`.
+La salida es una **lista** con el resultado de cada rama, en el orden en que las definiste.
 
-</details>
+**Ejemplo 2 · Un Map sobre una lista**
 
-#### Laboratorio 6.1 — Construir y desplegar el endpoint HTTP
+`flujos/mapa.json`
 
-Expón la función Lambda tras un API Gateway HTTP API, crea la ruta `POST /entregas` y verifica los códigos `201` y `400` con `curl`:
+```json
+{
+  "StartAt": "Mapa",
+  "States": {
+    "Mapa": {
+      "Type": "Map",
+      "ItemsPath": "$.items",
+      "MaxConcurrency": 1,
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "Marcar",
+        "States": {
+          "Marcar": {
+            "Type": "Pass",
+            "Parameters": { "numero.$": "$" },
+            "End": true
+          }
+        }
+      },
+      "End": true
+    }
+  }
+}
+```
 
 ```bash
-API_ID=$(aws apigatewayv2 create-api --name reparto-http --protocol-type HTTP \
-  --target arn:aws:lambda:us-east-1:000000000000:function:validar-envio \
-  --query 'ApiId' --output text)
-aws apigatewayv2 get-apis --query "Items[?ApiId=='$API_ID'].ApiEndpoint" --output text
-curl -i -X POST "$AWS_ENDPOINT_URL/restapis/$API_ID/local/_user_request_/entregas" \
-  -H "Content-Type: application/json" -d '{"envioId":"RF-601"}'
+aws stepfunctions create-state-machine --name mapa --definition file://mapa.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:mapa --input '{"items":[1,2,3]}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws stepfunctions describe-execution --execution-arn $e --query output --output text
 ```
 
-#### Detecta el error
-No se configuran presupuestos ni alertas de facturación, y un bucle o recurso olvidado multiplica la factura mensual.
+```salida
+[{"numero":1},{"numero":2},{"numero":3}]
+```
 
+El `Map` ejecutó `Marcar` una vez por cada elemento de `items` y devolvió la lista de resultados.
+
+**Ejemplo 3 · Enviar a SQS sin Lambda**
+
+`flujos/enviar.json`
+
+```json
+{
+  "StartAt": "Enviar",
+  "States": {
+    "Enviar": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage",
+      "Parameters": {
+        "QueueUrl": "http://localhost:4566/000000000000/cola-flujo",
+        "MessageBody.$": "$.texto"
+      },
+      "ResultPath": null,
+      "End": true
+    }
+  }
+}
+```
+
+`"ResultPath": null` descarta la respuesta de SQS y conserva la entrada.
+
+```bash
+aws sqs create-queue --queue-name cola-flujo > /dev/null
+aws stepfunctions create-state-machine --name enviar --definition file://enviar.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:enviar --input '{"texto":"desde el flujo"}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws sqs receive-message --queue-url http://localhost:4566/000000000000/cola-flujo --query 'Messages[0].Body' --output text
+```
+
+```salida
+desde el flujo
+```
+
+El mensaje llegó a la cola sin una sola línea de código. (En AWS real, en lugar de la URL fija se usa la de tu cola; aquí es la de Floci.)
+
+**Ejemplo 4 · Guardar en DynamoDB sin Lambda**
+
+`flujos/guardar.json`
+
+```json
+{
+  "StartAt": "Guardar",
+  "States": {
+    "Guardar": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Parameters": {
+        "TableName": "PedidosFlujo",
+        "Item": { "id": { "S.$": "$.id" } }
+      },
+      "End": true
+    }
+  }
+}
+```
+
+```bash
+aws dynamodb create-table --table-name PedidosFlujo --attribute-definitions AttributeName=id,AttributeType=S --key-schema AttributeName=id,KeyType=HASH --billing-mode PAY_PER_REQUEST > /dev/null
+aws stepfunctions create-state-machine --name guardar --definition file://guardar.json --role-arn $r > /dev/null
+e=$(aws stepfunctions start-execution --state-machine-arn $sm:guardar --input '{"id":"p1"}' --query executionArn --output text)
+for i in $(seq 30); do s=$(aws stepfunctions describe-execution --execution-arn $e --query status --output text); [ "$s" != RUNNING ] && break; sleep 1; done
+aws dynamodb scan --table-name PedidosFlujo --query 'Items[].id.S' --output text
+```
+
+```salida
+p1
+```
+
+El flujo escribió el ítem `p1` directamente en la tabla.
+
+#### Comprueba que funciona
+
+1. Ejecuta `mapa` con `{"items":[10,20]}` y comprueba que la salida tiene dos elementos.
+2. Ejecuta `guardar` con otro `id` y comprueba que la tabla tiene dos ítems.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si ejecutas `mapa` con una entrada sin `items` (`{"otro":1}`). Falla con `States.Runtime` y el texto «Items must reference an array». Compruébalo con `describe-execution` (`error` y `cause`).
+
+**Si no ves eso:** si la integración de SQS o DynamoDB falla, comprueba que la cola o la tabla existen **antes** de ejecutar el flujo y que los nombres coinciden; si `Map` falla, la entrada no tiene la lista donde dice `ItemsPath`.
+
+**Para ir más allá:** [Guía de Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) · [Lenguaje de estados (ASL)](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html) · [Reintentos y captura de errores](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) · [Integraciones de servicios](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)

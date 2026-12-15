@@ -578,59 +578,26 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Qué es API Gateway y tipos de API — REST, HTTP, WebSocket",
+     "title": "Tu primera máquina de estados",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-que-es-api-gateway-y-tipos-de-api-rest-http-websocket"
+      "fragment": "tema-1-tu-primera-maquina-de-estados"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Recursos, métodos y stages",
+     "title": "Decisiones, esperas y errores",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-recursos-metodos-y-stages"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Integración con Lambda (proxy)",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 3,
-      "fragment": "tema-3-integracion-con-lambda-proxy"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Mapeo de entrada/salida y validación con modelos",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 4,
-      "fragment": "tema-4-mapeo-de-entrada-salida-y-validacion-con-modelos"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Despliegue y variables de stage",
-     "status": "actual",
-     "current": {
-      "module": "11",
-      "order": 5,
-      "fragment": "tema-5-despliegue-y-variables-de-stage"
+      "fragment": "tema-2-decisiones-esperas-y-errores"
      },
      "sources": [],
      "courseSources": []
