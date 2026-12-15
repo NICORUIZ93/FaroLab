@@ -966,4 +966,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km06-etiquetas': 'Kubernetes: etiquetas, selectores y anotaciones',
   'km06-cuota': 'Kubernetes: ResourceQuota',
   'km06-limitrange': 'Kubernetes: LimitRange',
+  'km07-efimeros': 'Kubernetes: volúmenes efímeros',
+  'km07-pvc': 'Kubernetes: PVC y StorageClass',
+  'km07-ciclo': 'Kubernetes: Delete, Retain y PV estáticos',
+  'km07-deployment': 'Kubernetes: disco persistente en un Deployment',
 };

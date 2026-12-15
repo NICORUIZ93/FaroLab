@@ -370,37 +370,48 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "ServiceAccounts dedicados y RBAC (Role + RoleBinding) de mínimo privilegio",
+     "title": "Volúmenes efímeros: lo que muere con el Pod",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-serviceaccounts-dedicados-y-rbac-role-rolebinding-de-minimo-privilegio"
+      "fragment": "tema-1-volumenes-efimeros-lo-que-muere-con-el-pod"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pod Security Standards (perfil Restricted) y securityContext endurecido",
+     "title": "PVC y StorageClass: pedir disco y que se cree solo",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-pod-security-standards-perfil-restricted-y-securitycontext-endurecido"
+      "fragment": "tema-2-pvc-y-storageclass-pedir-disco-y-que-se-cree-solo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Políticas de admisión y seguridad de la cadena de suministro de imágenes",
+     "title": "Ciclo de vida: modos de acceso, recuperación y PV estáticos",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-politicas-de-admision-y-seguridad-de-la-cadena-de-suministro-de-imagenes"
+      "fragment": "tema-3-ciclo-de-vida-modos-de-acceso-recuperacion-y-pv-estaticos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Disco persistente en un Deployment: las trampas",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-disco-persistente-en-un-deployment-las-trampas"
      },
      "sources": [],
      "courseSources": []

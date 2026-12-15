@@ -5592,16 +5592,20 @@
     ],
     "7": [
       {
-        "title": "ServiceAccounts dedicados y RBAC (Role + RoleBinding) de mínimo privilegio",
-        "fragment": "tema-1-serviceaccounts-dedicados-y-rbac-role-rolebinding-de-minimo-privilegio"
+        "title": "Volúmenes efímeros: lo que muere con el Pod",
+        "fragment": "tema-1-volumenes-efimeros-lo-que-muere-con-el-pod"
       },
       {
-        "title": "Pod Security Standards (perfil Restricted) y securityContext endurecido",
-        "fragment": "tema-2-pod-security-standards-perfil-restricted-y-securitycontext-endurecido"
+        "title": "PVC y StorageClass: pedir disco y que se cree solo",
+        "fragment": "tema-2-pvc-y-storageclass-pedir-disco-y-que-se-cree-solo"
       },
       {
-        "title": "Políticas de admisión y seguridad de la cadena de suministro de imágenes",
-        "fragment": "tema-3-politicas-de-admision-y-seguridad-de-la-cadena-de-suministro-de-imagenes"
+        "title": "Ciclo de vida: modos de acceso, recuperación y PV estáticos",
+        "fragment": "tema-3-ciclo-de-vida-modos-de-acceso-recuperacion-y-pv-estaticos"
+      },
+      {
+        "title": "Disco persistente en un Deployment: las trampas",
+        "fragment": "tema-4-disco-persistente-en-un-deployment-las-trampas"
       }
     ],
     "8": [
