@@ -75,5 +75,8 @@
  },
  "13": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine maven:3.9-eclipse-temurin-25-alpine python:3.14-slim >/dev/null"
+ },
+ "14": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }

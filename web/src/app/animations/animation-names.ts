@@ -914,4 +914,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk13-angular': 'Docker: Angular compilado con Node y servido por Nginx',
   'dk13-python': 'Docker: FastAPI con un entorno virtual en dos etapas',
   'dk13-compose': 'Docker: las tres imágenes con Compose y la JVM ajustada',
+  'dk14-ci': 'Docker: el primer flujo de CI con una prueba de humo',
+  'dk14-publicar': 'Docker: publicar en GHCR con etiquetas automáticas',
+  'dk14-escaneo': 'Docker: la puerta de seguridad con Trivy en CI',
+  'dk14-release': 'Docker: versiones con etiquetas de Git',
 };

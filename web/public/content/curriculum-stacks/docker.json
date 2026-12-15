@@ -729,6 +729,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "14",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "El primer flujo: construir y probar en cada push",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 1,
+      "fragment": "tema-1-el-primer-flujo-construir-y-probar-en-cada-push"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Publicar en GHCR con etiquetas automáticas",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 2,
+      "fragment": "tema-2-publicar-en-ghcr-con-etiquetas-automaticas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La puerta de seguridad: escanear en CI y caché entre ejecuciones",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 3,
+      "fragment": "tema-3-la-puerta-de-seguridad-escanear-en-ci-y-cache-entre-ejecuciones"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Versiones con etiquetas de Git y publicación multiplataforma",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-versiones-con-etiquetas-de-git-y-publicacion-multiplataforma"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

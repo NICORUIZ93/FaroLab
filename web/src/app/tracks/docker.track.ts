@@ -99,4 +99,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿Por qué se copia `pom.xml` antes que `src`?', '¿Qué pasa con el heap de la JVM si no defines `MaxRAMPercentage`?'],
     ['Spring Boot', 'Angular', 'FastAPI', 'Nginx', 'JVM'],
     'Tres imágenes de producción (Java, Angular y Python) corriendo juntas con Compose'),
+  m(14, 'CI/CD con GitHub Actions: probar, escanear y publicar', 'CI/CD', 'Experto', '2 h 50 min', '#475569',
+    'Automatiza con GitHub Actions: prueba de humo en cada push, publicación en GHCR con etiquetas de rama y commit, una puerta de seguridad con Trivy, caché entre ejecuciones y versiones desde etiquetas de Git, todo revisado con actionlint y con la lógica en scripts que corren igual en tu máquina.',
+    ['El primer flujo: construir y probar en cada push', 'Publicar en GHCR con etiquetas automáticas', 'La puerta de seguridad: escanear en CI y caché entre ejecuciones', 'Versiones con etiquetas de Git y publicación multiplataforma'],
+    ['Haz que scripts/prueba-humo.sh y scripts/escanear.sh pasen en local', 'Revisa ci.yml, publicar.yml y version.yml con actionlint sin errores'],
+    ['¿Por qué una pull request no debe publicar imágenes?', '¿Para qué sirve la etiqueta `sha-…` si ya existe `main`?'],
+    ['GitHub Actions', 'GHCR', 'metadata-action', 'Trivy', 'actionlint'],
+    'Repositorio aurora/ci con flujos de CI, publicación y versiones revisados con actionlint'),
 ];

@@ -38,7 +38,7 @@ class Shell:
 {cmd}
 __rc=$?; pwd > {self.dir}/cwd; for __v in $(compgen -v | grep -E '^[a-z][a-z0-9_]*$'); do declare -p $__v; done > {self.dir}/env 2>/dev/null; export -p | grep -v -E ' (BASHOPTS|BASH_VERSINFO|EUID|PPID|SHELLOPTS|UID|_)=' >> {self.dir}/env; exit $__rc'''
         try:
-            p = subprocess.run(['bash', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+            p = subprocess.run(['bash', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', timeout=timeout, stdin=subprocess.DEVNULL)
             out = p.stdout
         except subprocess.TimeoutExpired as e:
             out = (e.stdout or b'').decode() if isinstance(e.stdout, bytes) else (e.stdout or '')
@@ -66,6 +66,7 @@ def comandos(code):
 VOL = [
     (re.compile(r'^#\d+ '), '#N '),
     (re.compile(r'sha256:[0-9a-f]{12,64}'), '<SHA>'),
+    (re.compile(r'sha-[0-9a-f]{7}\b'), 'sha-<GIT>'), (re.compile(r'v\d+\.\d+\.\d+-\d+-g[0-9a-f]{7}'), 'v<DESC>'),
     (re.compile(r'\b[0-9a-f]{64}\b'), '<ID>'), (re.compile(r'\b[0-9a-f]{12}\b'), '<ID>'),
     (re.compile(r'\b\d+(\.\d+)?\s?(seconds?|minutes?|hours?|days?|ms|s)\b( ago)?'), '<T>'),
     (re.compile(r'About (a|an) (minute|hour)( ago)?|Less than a second( ago)?'), '<T>'),
