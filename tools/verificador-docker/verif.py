@@ -65,6 +65,10 @@ def comandos(code):
 
 VOL = [
     (re.compile(r'^#\d+ '), '#N '),
+    # Kubernetes: sufijos aleatorios de Pods (Deployment: -<hash RS>-<5>, Job/DaemonSet: -<5>) y edades (84s, 4m39s, 2d3h)
+    (re.compile(r'-[bcdfghjklmnpqrstvwxz2-9]{8,10}-[bcdfghjklmnpqrstvwxz2-9]{5}\b'), '-<RS>-<POD>'),
+    (re.compile(r'(?<=[a-z0-9])-[bcdfghjklmnpqrstvwxz2-9]{5}\b'), '-<POD>'),
+    (re.compile(r'\b\d+[smhd](\d+[smh])?\b'), '<EDAD>'),
     (re.compile(r'sha256:[0-9a-f]{12,64}'), '<SHA>'),
     (re.compile(r'sha-[0-9a-f]{7}\b'), 'sha-<GIT>'), (re.compile(r'v\d+\.\d+\.\d+-\d+-g[0-9a-f]{7}'), 'v<DESC>'),
     (re.compile(r'\b[0-9a-f]{64}\b'), '<ID>'), (re.compile(r'\b[0-9a-f]{12}\b'), '<ID>'),
@@ -109,9 +113,10 @@ def main():
     solo = int(sys.argv[sys.argv.index('--tema') + 1]) if '--tema' in sys.argv else None
     md = md_path.read_text(); bl = bloques(md)
     mod = re.search(r'modulo-(\d+)', md_path.name).group(1)
-    base = pathlib.Path.home() / 'labs/docker/aurora'
+    curso = md_path.resolve().parent.name  # docker, kubernetes…
+    base = pathlib.Path.home() / f'labs/{curso}/aurora'
     subprocess.run(['bash', '-c', f'docker rm -f $(docker ps -aq --filter label=farolab.limpiar) 2>/dev/null; rm -rf {base}; mkdir -p {base}'])
-    import json; cfg = json.load(open(pathlib.Path(__file__).with_name('config.json'))).get(str(int(mod)), {})
+    import json; cfg = json.load(open(pathlib.Path(__file__).with_name('config.json' if curso == 'docker' else f'config-{curso}.json'))).get(str(int(mod)), {})
     IGNORAR.extend(cfg.get('ignorar', [])); subprocess.run(['bash', '-c', cfg.get('antes', 'true')])
     sh = Shell(str(base)); fallos = 0; reemplazos = []
     ultimo = None

@@ -1,13 +1,13 @@
 import { CourseModule, createModule as m } from '../course-module.model';
 
 export const KUBERNETES_MODULES: CourseModule[] = [
-  m(0, 'Qué es Kubernetes y tu primer Pod desde cero', 'Primeros pasos K8s', 'Fundamentos', '2 h', '#475569',
-    'Empieza Kubernetes sin conocimientos previos: entiende por qué existe un orquestador, la arquitectura básica Control Plane + Nodos y escribe tu primer manifiesto de Pod.',
-    ['Qué es Kubernetes explicado simple (el director de orquesta de tus contenedores)', 'Tu primer Pod: la unidad mínima de ejecución en Kubernetes', 'Ciclo de vida de un Pod y diagnóstico con describe y logs'],
-    ['Crea y ejecuta manifests/00-namespace.yaml dentro de ~/labs/kubernetes/aurora-k8s', 'Completa y verifica los 3 ejercicios de Primeros pasos K8s'],
-    ['¿Qué significa que Kubernetes trabaja bajo un modelo «declarativo»?', 'Si un Pod entra en `CrashLoopBackOff`, ¿qué comando te muestra la salida de error del intento que acaba de morir?'],
-    ['Kubernetes', 'kubectl', 'YAML'],
-    'Carpeta ~/labs/kubernetes/aurora-k8s con tu primer manifiesto Pod validado'),
+  m(0, 'Qué es Kubernetes, tu clúster local y tu primer despliegue', 'Primeros pasos', 'Fundamentos', '2 h 35 min', '#475569',
+    'Empieza Kubernetes de cero: qué problema resuelve, cómo piensa (estado deseado y reconciliación), cómo montar un clúster local con Docker Desktop, k3d o kind, tu primer despliegue visto en el navegador y la prueba de que Kubernetes se repara solo.',
+    ['Qué es Kubernetes y por qué existe', 'Tu clúster local, paso a paso', 'Tu primer despliegue: de una imagen al navegador', 'Estado deseado: Kubernetes se repara solo'],
+    ['Crea tu clúster local y deja un nodo Ready', 'Despliega hola con un manifiesto YAML y comprueba que se repara al borrar un Pod'],
+    ['¿Qué hace un controlador cuando el estado actual no coincide con el deseado?', '¿Por qué `kubectl apply` del mismo archivo dos veces no cambia nada?'],
+    ['Kubernetes', 'kubectl', 'k3d', 'YAML'],
+    'Clúster local funcionando y Deployment hola declarado en ~/labs/kubernetes/aurora/hola.yaml'),
   m(1, 'ReplicaSets, Deployments y actualizaciones sin tiempo de inactividad', 'Deployments y Rollouts', 'Fundamentos', '2 h', '#475569',
     'Reemplaza Pods frágiles por Deployments auto-reparables con múltiples réplicas, Rolling Updates sin cortes y rollback en un comando.',
     ['Cómo un Deployment garantiza réplicas vivas y auto-reparación', 'Rollout status y rollback instantáneo ante una versión defectuosa', 'Escalado manual y gestión declarativa de múltiples manifiestos'],

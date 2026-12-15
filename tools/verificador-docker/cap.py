@@ -3,7 +3,7 @@
 (comando con $ y su salida, intercalados). Los comandos que empiezan con '!' se ejecutan sin mostrarse."""
 import subprocess, sys, pathlib, os
 png, cmds = sys.argv[1], sys.argv[2:]
-base = pathlib.Path.home() / 'labs/docker/aurora'; base.mkdir(parents=True, exist_ok=True)
+import os; base = pathlib.Path.home() / f"labs/{os.environ.get('CURSO', 'docker')}/aurora"; base.mkdir(parents=True, exist_ok=True)
 txt = []
 for c in cmds:
     oculto = c.startswith('!'); c = c.lstrip('!')

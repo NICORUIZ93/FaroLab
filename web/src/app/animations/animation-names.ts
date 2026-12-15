@@ -938,4 +938,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk19-compose': 'Docker: el compose.yaml de producción',
   'dk19-verificar': 'Docker: verificación automática de la pila',
   'dk19-respaldo': 'Docker: respaldo y simulacro de recuperación',
+  'km00-que-es': 'Kubernetes: hablar con el clúster',
+  'km00-cluster': 'Kubernetes: el clúster por dentro',
+  'km00-primer-despliegue': 'Kubernetes: de una imagen al navegador',
+  'km00-reconciliacion': 'Kubernetes: el estado deseado se repara solo',
 };

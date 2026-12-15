@@ -1,0 +1,9 @@
+#!/bin/bash
+# Deja el clúster de verificación limpio antes de cada capítulo de Kubernetes.
+/opt/k3s/iniciar.sh
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+kubectl get ns -o name | grep -vE 'namespace/(default|kube-system|kube-public|kube-node-lease)$' | xargs -r kubectl delete --wait=true >/dev/null 2>&1
+kubectl delete deploy,rs,sts,ds,job,cronjob,pod,cm,secret,pvc,ing,hpa,pdb,networkpolicy,sa,role,rolebinding --all -n default --wait=true >/dev/null 2>&1
+kubectl delete svc -n default --field-selector metadata.name!=kubernetes --wait=true >/dev/null 2>&1
+kubectl config set-context --current --namespace=default >/dev/null
+exit 0

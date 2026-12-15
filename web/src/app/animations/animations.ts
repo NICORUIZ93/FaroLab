@@ -162,6 +162,7 @@ import { DK16_DAEMON, DK16_LOGS, DK16_REINICIOS, DK16_SECRETOS } from './codigo-
 import { DK17_CGROUPS, DK17_NAMESPACES, DK17_OCI, DK17_OVERLAY } from './codigo-vivo/docker-m17';
 import { DK18_CODIGOS, DK18_DISCO, DK18_RED, DK18_ROLLBACK } from './codigo-vivo/docker-m18';
 import { DK19_ARQUITECTURA, DK19_COMPOSE, DK19_RESPALDO, DK19_VERIFICAR } from './codigo-vivo/docker-m19';
+import { KM00_CLUSTER, KM00_PRIMER_DESPLIEGUE, KM00_QUE_ES, KM00_RECONCILIACION } from './codigo-vivo/kubernetes-m00';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1109,4 +1110,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk19-compose': { title: ANIMATION_TITLES['dk19-compose'], component: CodigoVivoComponent, inputs: { config: DK19_COMPOSE } },
   'dk19-verificar': { title: ANIMATION_TITLES['dk19-verificar'], component: CodigoVivoComponent, inputs: { config: DK19_VERIFICAR } },
   'dk19-respaldo': { title: ANIMATION_TITLES['dk19-respaldo'], component: CodigoVivoComponent, inputs: { config: DK19_RESPALDO } },
+  'km00-que-es': { title: ANIMATION_TITLES['km00-que-es'], component: CodigoVivoComponent, inputs: { config: KM00_QUE_ES } },
+  'km00-cluster': { title: ANIMATION_TITLES['km00-cluster'], component: CodigoVivoComponent, inputs: { config: KM00_CLUSTER } },
+  'km00-primer-despliegue': { title: ANIMATION_TITLES['km00-primer-despliegue'], component: CodigoVivoComponent, inputs: { config: KM00_PRIMER_DESPLIEGUE } },
+  'km00-reconciliacion': { title: ANIMATION_TITLES['km00-reconciliacion'], component: CodigoVivoComponent, inputs: { config: KM00_RECONCILIACION } },
 };

@@ -1,294 +1,432 @@
-# Módulo 0: Qué es Kubernetes y tu primer Pod desde cero
+# Módulo 0: Qué es Kubernetes, tu clúster local y tu primer despliegue
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Git (`git`), Linux (`linux`), SQL (`sql`), Seguridad JWT/OAuth2 (`seguridad`), Mensajería Kafka/RabbitMQ (`mensajeria`) ni Observabilidad (`observabilidad`): consulta los cursos dueños.
+**Objetivo:** entender qué problema resuelve Kubernetes y cómo piensa (estado deseado y reconciliación), tener un clúster funcionando en tu máquina con `kubectl`, desplegar tu primera aplicación, verla en el navegador y comprobar con tus ojos que Kubernetes la repara sola cuando algo falla.
+
+Este curso empieza de cero y no depende de ningún otro: solo necesitas una terminal. Trabajas siempre en la carpeta `~/labs/kubernetes/aurora`. Cada salida de esta página es la que dio un clúster real con **Kubernetes 1.37.3** (distribución k3s) al ejecutar el ejemplo. En tu clúster local cambian los nombres del nodo, las IP y las edades; los comandos y el comportamiento son los mismos.
 
 ## Aprende construyendo
 
-### Tema 1: Qué es Kubernetes explicado simple (el director de orquesta de tus contenedores) · Básico · 40 min
+### Tema 1: Qué es Kubernetes y por qué existe · Básico · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender el modelo declarativo: Describes qué quieres (YAML) en vez de dar pasos manuales imperativos
-- distinguir control plane (cerebro) y worker nodes (músculo): El Control Plane decide dónde va cada contenedor y los Nodos lo ejecutan
-- crear tu carpeta viva `~/labs/kubernetes/aurora-k8s`: Todos tus manifiestos vivirán aquí ordenados
+Con Docker sabes arrancar contenedores en **una** máquina. En producción eso se queda corto: hay varias máquinas, los contenedores se caen, las máquinas se reinician, el tráfico sube y baja, y hay que actualizar sin cortar el servicio. Hacer todo eso a mano, por SSH, servidor por servidor, no escala.
 
-**Problema real:** Levantar y vigilar contenedores manualmente por SSH en varios servidores falla en cuanto cae una máquina o llega un pico de tráfico.
+**Kubernetes** (abreviado **K8s**: K, 8 letras, s) es un **orquestador de contenedores**: le das un grupo de máquinas y le dices **qué quieres** («3 copias de mi API, con esta imagen, con este límite de memoria»), y él se encarga de **cómo**: elige en qué máquina va cada contenedor, los arranca, los vigila y, si algo se desvía de lo que pediste, lo corrige.
 
-#### Cómo funciona
+Esa es la idea central del curso:
 
-```mermaid
-flowchart LR
-  YAML["Tu archivo YAML (estado deseado)"] --> CP["Control Plane (API Server)"] --> Node["Nodos ejecutan Pods"]
+- **Estado deseado:** lo que declaras (normalmente en archivos YAML).
+- **Estado actual:** lo que de verdad está corriendo.
+- **Reconciliación:** unos programas llamados **controladores** comparan los dos sin parar y actúan para que el actual se parezca al deseado. Si declaras 3 copias y una muere, un controlador crea otra.
+
+Un **clúster** de Kubernetes tiene dos partes:
+
+| Parte | Qué hace | Componentes |
+|---|---|---|
+| **Plano de control** (*control plane*) | El cerebro: guarda el estado deseado y decide | `kube-apiserver` (la puerta de entrada: todo pasa por su API), `etcd` (la base de datos del clúster), `kube-scheduler` (elige el nodo de cada Pod), `kube-controller-manager` (los controladores) |
+| **Nodos** (*nodes*) | Los músculos: ejecutan los contenedores | `kubelet` (el agente que arranca y vigila los contenedores de su nodo), un *runtime* de contenedores (containerd), `kube-proxy` (la red de los Services) |
+
+**`kubectl`** es la herramienta de línea de comandos con la que le hablas a la API del clúster. Lee a qué clúster conectarse del archivo **`~/.kube/config`** (el *kubeconfig*).
+
+La unidad mínima que Kubernetes ejecuta no es el contenedor sino el **Pod**: uno o varios contenedores que comparten red y almacenamiento (capítulo 1).
+
+#### Ejemplos
+
+```animacion
+km00-que-es
 ```
 
-1. **Entender el modelo declarativo:** Describes qué quieres (YAML) en vez de dar pasos manuales imperativos.
-2. **Distinguir Control Plane (cerebro) y Worker Nodes (músculo):** El Control Plane decide dónde va cada contenedor y los Nodos lo ejecutan.
-3. **Crear tu carpeta viva `~/labs/kubernetes/aurora-k8s`:** Todos tus manifiestos vivirán aquí ordenados.
+![Captura real: kubectl version muestra el cliente y el servidor 1.37, cluster-info la dirección del plano de control y get nodes un nodo Ready con rol control-plane](./figures/m00-tema1-terminal.png)
 
-#### Conceptos clave
-- **Control Plane:** Conjunto de componentes maestros (`kube-apiserver`, `etcd`, `scheduler`, `controller-manager`) que gobiernan el clúster.
-- **`kubectl`:** Herramienta de línea de comandos para hablar con la API de Kubernetes.
+**Entiende cada pieza antes de programar:**
 
-#### Instalación del ambiente desde cero (Windows, macOS y Linux)
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `kube-apiserver` | Único punto de entrada al clúster; valida y guarda lo que pides | Nada se puede consultar ni cambiar |
+| `etcd` | Guarda el estado deseado de forma fiable | El clúster olvida qué debía correr |
+| Controladores | Comparan lo deseado con lo actual y lo corrigen | Un contenedor que muere se queda muerto |
+| `kubelet` | Ejecuta los Pods en cada nodo | El nodo no arranca nada aunque el plano de control lo pida |
 
-No damos por instalada ninguna herramienta en tu equipo. Instala **Docker, kubectl, Minikube (clúster local oficial según [minikube.sigs.k8s.io/docs](https://minikube.sigs.k8s.io/docs/)), kind y Helm** según tu sistema operativo:
+Más ejemplos, de a un escalón:
 
-| Sistema Operativo | Comando oficial de instalación |
-|---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id Docker.DockerDesktop Kubernetes.kubectl Kubernetes.minikube Kubernetes.kind Helm.Helm` |
-| **macOS** (Terminal + Homebrew) | `brew install kubectl minikube kind helm && brew install --cask docker` |
-| **Linux (x86_64 / ARM64)** | `sudo apt update && sudo apt install -y docker.io curl && curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-$(dpkg --print-architecture) && sudo install minikube-linux-$(dpkg --print-architecture) /usr/local/bin/minikube` |
+**Ejemplo 1 · Hablar con el clúster**
 
-**Arranque y flujo oficial de Minikube (`--driver=docker`):**
+`kubectl version` muestra la versión de `kubectl` (cliente) y la del clúster (servidor). Si el servidor no aparece, `kubectl` no logra conectarse.
+
 ```bash
-# 1. Iniciar clúster local con Docker driver y verificar nodos
-minikube start --driver=docker
-minikube status
+mkdir -p ~/labs/kubernetes/aurora && cd ~/labs/kubernetes/aurora
+kubectl version | grep -E 'Client|Server'
+kubectl cluster-info | head -n 1
+```
+
+```salida
+Client Version: v1.37.3+k3s1
+Server Version: v1.37.3+k3s1
+Kubernetes control plane is running at https://127.0.0.1:6443
+```
+
+**Ejemplo 2 · Los nodos del clúster**
+
+```bash
 kubectl get nodes
-
-# 2. Habilitar addons oficiales (Ingress NGINX, métricas para HPA y Dashboard)
-minikube addons enable ingress
-minikube addons enable metrics-server
-minikube addons list
-
-# 3. Cargar una imagen local sin subirla a Docker Hub y exponer el Service
-minikube image load farolab-web:local
-kubectl apply -f infra/k8s/
-minikube service farolab-web -n farolab --url
-# (O en otra terminal `minikube tunnel` para exponer LoadBalancer / Ingress en localhost)
 ```
 
-**Verificación rápida en tu terminal:**
-```bash
-kubectl version --client && minikube version && helm version
+```salida
+NAME   STATUS   ROLES           AGE     VERSION
+vm     Ready    control-plane   9m17s   v1.37.3+k3s1
 ```
 
-**Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
+Un clúster local suele tener **un solo nodo** que hace de plano de control y de nodo de trabajo a la vez. `Ready` significa que su `kubelet` está sano y puede recibir Pods.
 
-#### Control Plane a fondo y las 7 estrategias de despliegue en Kubernetes
-- **Componentes internos críticos:** el **Controller Manager** reconcilia continuamente el estado deseado vs actual; el **Cloud Controller Manager** integra balanceadores y nodos del proveedor; los **Admission Controllers** validan o mutan manifiestos antes de persistirlos en `etcd`; **CoreDNS** resuelve nombres de `Service` internos; y los **CSI Drivers** conectan volúmenes persistentes estándar.
-- **Las 7 estrategias de despliegue que debes distinguir:** 1) *Recreate* (corte breve), 2) *Rolling Update* (por defecto en Deployment), 3) *Blue/Green* (cambio instantáneo de tráfico + rollback inmediato), 4) *Canary* (porcentaje progresivo de usuarios), 5) *A/B Testing* (enrutamiento por cabecera/segmento), 6) *Shadow/Dark Launch* (tráfico espejo sin afectar al usuario) y 7) *Feature Flags* (desacoplar despliegue de activación).
-
-[Laboratorio visual interactivo: Simulador de Clúster Kubernetes, Service y Self-Healing](/visuals/temas/kubernetes/cluster-replicas-selfheal.html)
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+**Ejemplo 3 · El kubeconfig**
 
 ```bash
-mkdir -p ~/labs/kubernetes/aurora-k8s/manifests && cd ~/labs/kubernetes/aurora-k8s
+kubectl config get-contexts | sed -E 's/ +/ /g'
+kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'; echo
 ```
 
-**Paso 2 — Escribe `manifests/00-namespace.yaml`** dentro de `~/labs/kubernetes/aurora-k8s`:
-
-```yaml
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: aurora
+```salida
+CURRENT NAME CLUSTER AUTHINFO NAMESPACE
+* default default default default
+https://127.0.0.1:6443
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
+Un **contexto** une un clúster, un usuario y un namespace. Si trabajas con varios clústeres (el local y el de la empresa), `kubectl config use-context <nombre>` elige a cuál le hablas. El `*` marca el actual. Revísalo **siempre** antes de borrar algo.
+
+#### Comprueba que funciona
+
+1. Ejecuta los tres ejemplos y anota el nombre de tu nodo y de tu contexto.
+2. Abre `~/.kube/config` con un editor de texto y encuentra los campos `server`, `cluster` y `user`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si `kubectl` apunta a un clúster que no existe. Ejecuta `kubectl get nodes --server https://127.0.0.1:1`: falla con `connection refused`. Ese es el error que verás cuando tu clúster local esté apagado.
+
+**Si no ves eso:** si `kubectl version` dice `The connection to the server localhost:8080 was refused`, `kubectl` no encontró ningún kubeconfig: tu clúster no está creado o no se escribió `~/.kube/config` (tema 2).
+
+---
+
+### Tema 2: Tu clúster local, paso a paso · Básico · 40 min
+
+#### Explicación
+
+Para aprender necesitas un clúster en tu máquina. Hay varias formas; todas crean un Kubernetes real y todo lo del curso funciona igual en cualquiera:
+
+| Opción | Para quién | Cómo se crea |
+|---|---|---|
+| **Docker Desktop** | Mac y Windows | Docker Desktop → **Settings → Kubernetes → Enable Kubernetes → Apply & restart**. Crea el contexto `docker-desktop` y trae `kubectl` |
+| **k3d** | Linux, Mac o Windows con Docker | `k3d cluster create aurora`: un clúster **k3s** (una distribución ligera y certificada de Kubernetes) dentro de contenedores Docker |
+| **kind** | Linux, Mac o Windows con Docker | `kind create cluster --name aurora`: Kubernetes dentro de contenedores Docker, usado en CI del propio Kubernetes |
+
+**Instalar `kubectl`** si tu opción no lo trae:
+
+| Sistema | Comando |
+|---|---|
+| macOS (Homebrew) | `brew install kubectl` |
+| Windows (winget) | `winget install -e --id Kubernetes.kubectl` |
+| Linux | `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"` y luego `sudo install kubectl /usr/local/bin/` |
+
+**Instalar k3d** (si eliges esa opción): `brew install k3d` en macOS, o `curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash` en Linux.
+
+Recomendación: en Mac o Windows, **Docker Desktop**; en Linux, **k3d**, porque trae listos un balanceador de carga para los Services `LoadBalancer` (capítulo 3) y un controlador de Ingress (capítulo 10), igual que el clúster con el que se verificó este curso.
+
+Después de crear el clúster, ya tienes un plano de control corriendo. Sus propios componentes se ven como Pods en el namespace **`kube-system`** (un *namespace* es un espacio para agrupar recursos; capítulo 6).
+
+#### Ejemplos
+
+```animacion
+km00-cluster
+```
+
+![Captura real: kubectl get pods -n kube-system lista coredns, metrics-server y local-path-provisioner en Running, y kubectl api-resources muestra los tipos de objetos del clúster](./figures/m00-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `coredns` | El DNS interno: los servicios se encuentran por nombre | Las aplicaciones no se encuentran entre sí (capítulo 3) |
+| `metrics-server` | Mide CPU y memoria de Pods y nodos | `kubectl top` y el autoescalado no funcionan (capítulo 14) |
+| `local-path-provisioner` | Crea discos para los Pods que los piden | Los volúmenes persistentes se quedan esperando (capítulo 7) |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Los Pods del sistema**
 
 ```bash
-test -f manifests/00-namespace.yaml && echo "Namespace aurora listo"
+cd ~/labs/kubernetes/aurora
+kubectl get pods -n kube-system --no-headers -o custom-columns=NOMBRE:.metadata.name,ESTADO:.status.phase | grep -E 'coredns|metrics-server|local-path' | sed -E 's/-[a-z0-9]+-[a-z0-9]+ +/: /'
 ```
 
-Un `Namespace` crea una sala aislada llamada `aurora` para no mezclar tus recursos con `default` ni con el sistema.
+```salida
+coredns: Running
+local-path-provisioner: Running
+metrics-server: Running
+```
 
-**Salida esperada:**
+En Docker Desktop verás además `etcd-docker-desktop`, `kube-apiserver-docker-desktop` y compañía como Pods; k3s los ejecuta dentro de un solo proceso, por eso aquí no aparecen.
+
+**Ejemplo 2 · Qué tipos de objetos existen**
+
+Todo en Kubernetes es un **objeto** de la API con un tipo (*kind*): `Pod`, `Deployment`, `Service`… `kubectl api-resources` los lista con su nombre corto.
+
+```bash
+kubectl api-resources --no-headers | grep -v metrics.k8s.io | grep -wE '^(pods|deployments|services|configmaps|namespaces|nodes)' | awk '{print $1, $2}'
+```
+
+```salida
+configmaps cm
+namespaces ns
+nodes no
+pods po
+services svc
+deployments deploy
+```
+
+La segunda columna es el **nombre corto**: `kubectl get po` es lo mismo que `kubectl get pods`, y `deploy` que `deployments`.
+
+**Ejemplo 3 · La documentación dentro de `kubectl`**
+
+`kubectl explain` describe cualquier campo de cualquier objeto, sin salir de la terminal.
+
+```bash
+kubectl explain pod.spec.containers.image | sed -n '1,8p'
+```
+
+```salida
+KIND:       Pod
+VERSION:    v1
+
+FIELD: image <string>
+
+
+DESCRIPTION:
+    Container image name. More info:
+```
+
+#### Comprueba que funciona
+
+1. Crea tu clúster con la opción de tu sistema y ejecuta `kubectl get nodes`: un nodo `Ready`.
+2. Ejecuta `kubectl get pods -n kube-system` y confirma que `coredns` está `Running`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si pides un tipo de objeto que no existe. Ejecuta `kubectl get pizzas`: responde `the server doesn't have a resource type "pizzas"`. La API solo conoce los tipos que lista `api-resources` (en el capítulo 18 verás cómo las herramientas agregan tipos nuevos).
+
+**Si no ves eso:** en Docker Desktop, si Kubernetes se queda en «Starting» varios minutos, usa **Settings → Kubernetes → Reset Kubernetes Cluster**. Con k3d, si `k3d cluster create` falla, revisa que Docker esté corriendo (`docker ps`).
+
+---
+
+### Tema 3: Tu primer despliegue: de una imagen al navegador · Básico · 40 min
+
+#### Explicación
+
+Vamos a desplegar Nginx con **un solo comando**:
+
 ```text
-Namespace aurora listo
+kubectl create deployment hola --image=nginx:1.30-alpine
 ```
 
-> **Trampa común:** Desplegar todo mezclado dentro del namespace `default` en clústeres compartidos.
+Eso crea un **Deployment**: un objeto que dice «quiero Pods con esta imagen». El controlador de Deployments crea un **ReplicaSet** (que mantiene la cantidad de copias), y el ReplicaSet crea el **Pod**. El **scheduler** elige el nodo, y el **kubelet** de ese nodo descarga la imagen y arranca el contenedor. Lo verás en detalle en los capítulos 1 y 2.
 
-**Si algo falla:**
-- **Clúster local gratis para practicar:** Instala `kind` o `minikube` y aplica cada archivo con `kubectl apply -f manifests/`.
+Para verlo desde tu máquina, **`kubectl port-forward`** abre un túnel temporal: lo que llega a `localhost:8080` en tu máquina viaja por la API hasta el puerto 80 del Pod. Es la herramienta de depuración por excelencia; para exponer una aplicación de verdad se usan Services (capítulo 3) e Ingress (capítulo 10).
 
-#### Ejercicio verificable 1
-¿Qué significa que Kubernetes trabaja bajo un modelo «declarativo»?
+#### Ejemplos
 
-**Respuesta esperada:** Que declaras el estado deseado en YAML y los controladores de Kubernetes reconcilian continuamente el clúster para mantenerlo
-
-</details>
-
-### Tema 2: Tu primer Pod: la unidad mínima de ejecución en Kubernetes · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- escribir los 4 campos raíz obligatorios de todo yaml k8s: `apiVersion`, `kind`, `metadata` y `spec`
-- asignar etiquetas (`labels: app: aurora-api`): Las etiquetas son el pegamento que usan Services y Deployments para encontrar Pods
-- nunca usar pods sueltos en producción: Si un Pod suelto muere, nadie lo recrea; en el Módulo 1 lo envolvemos en un `Deployment`
-
-**Problema real:** Principiantes confunden Pod con contenedor y meten 5 servicios distintos (API + BD + Nginx) dentro de un mismo Pod.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Pod["Pod aurora-pod (IP interna)"] --> C["Contenedor nginx:1.27-alpine (:80)"]
+```animacion
+km00-primer-despliegue
 ```
 
-1. **Escribir los 4 campos raíz obligatorios de todo YAML K8s:** `apiVersion`, `kind`, `metadata` y `spec`.
-2. **Asignar etiquetas (`labels: app: aurora-api`):** Las etiquetas son el pegamento que usan Services y Deployments para encontrar Pods.
-3. **Nunca usar Pods sueltos en producción:** Si un Pod suelto muere, nadie lo recrea; en el Módulo 1 lo envolvemos en un `Deployment`.
+![Captura real: kubectl create deployment hola crea el Deployment, el Pod queda Running y curl a través de kubectl port-forward recibe la página de Nginx](./figures/m00-tema3-terminal.png)
 
-#### Conceptos clave
-- **Pod:** Unidad mínima desplegable en Kubernetes que envuelve uno o más contenedores compartiendo red y almacenamiento.
-- **Labels:** Pares clave-valor (`app: aurora-api`) usados por selectores para agrupar recursos.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `kubectl create deployment` | Declara «quiero esta imagen corriendo» | Nada corre en el clúster |
+| `kubectl rollout status` | Espera a que el despliegue esté listo | Pruebas contra un Pod que aún no arrancó |
+| `kubectl port-forward` | Túnel temporal desde tu máquina hasta el Pod | No puedes probar el Pod desde tu navegador |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · Crear el despliegue y esperar**
 
-Asegúrate de estar dentro de `~/labs/kubernetes/aurora-k8s` y crea o actualiza `manifests/01-pod.yaml`:
+```bash
+cd ~/labs/kubernetes/aurora
+kubectl create deployment hola --image=nginx:1.30-alpine
+kubectl rollout status deployment/hola --timeout=120s
+kubectl get deployment,pods -l app=hola
+```
+
+```salida
+deployment.apps/hola created
+Waiting for deployment "hola" rollout to finish: 0 of 1 updated replicas are available...
+deployment "hola" successfully rolled out
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/hola   1/1     1            1           1s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/hola-7b9867c658-k7dnf   1/1     Running   0          2s
+```
+
+`kubectl create deployment` le puso la etiqueta **`app=hola`** a los Pods; `-l app=hola` filtra por ella. `1/1` en `READY`: un contenedor listo de uno.
+
+**Ejemplo 2 · Verlo desde tu máquina**
+
+`port-forward` se queda corriendo; lo lanzamos en segundo plano, probamos y lo cerramos.
+
+```bash
+kubectl port-forward deployment/hola 8080:80 > /dev/null 2>&1 & pf=$!
+sleep 2
+curl -s localhost:8080 | grep -o '<title>.*</title>'
+kill $pf
+```
+
+```salida
+<title>Welcome to nginx!</title>
+```
+
+En tu máquina puedes dejar `kubectl port-forward deployment/hola 8080:80` corriendo en una terminal y abrir `http://localhost:8080` en el navegador. `Ctrl+C` lo cierra.
+
+**Ejemplo 3 · Registros y detalle del Pod**
+
+```bash
+kubectl logs deployment/hola | grep -c 'GET /'
+kubectl describe pod -l app=hola | grep -E '^(Name|Status|Node|IP):' | sed -E 's/ +/ /'
+kubectl get events --field-selector involvedObject.name=$(kubectl get pods -l app=hola -o jsonpath='{.items[0].metadata.name}') -o custom-columns=MOTIVO:.reason --no-headers
+```
+
+```salida
+1
+Name: hola-7b9867c658-ms4sw
+Node: vm/192.0.2.2
+Status: Running
+IP: 10.42.0.126
+Scheduled
+Pulled
+Created
+Started
+```
+
+Los eventos cuentan la historia del Pod: `Scheduled` (el scheduler eligió nodo), `Pulled` (el kubelet tiene la imagen; si tuvo que descargarla verás antes `Pulling`), `Created` y `Started`.
+
+#### Comprueba que funciona
+
+1. Despliega `hola`, abre el `port-forward` y mira la página de Nginx en el navegador.
+2. Ejecuta `kubectl describe pod -l app=hola` completo y lee la sección `Events` del final.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con una imagen que no existe. Ejecuta `kubectl create deployment roto --image=nginx:9.99-no-existe` y, tras 20 segundos, `kubectl get pods -l app=roto`: el estado es `ErrImagePull` o `ImagePullBackOff` (Kubernetes reintenta con esperas cada vez más largas). Bórralo con `kubectl delete deployment roto`.
+
+**Si no ves eso:** si el Pod se queda en `Pending`, mira `kubectl describe pod -l app=hola`: en la sección `Events` el scheduler explica por qué no encontró nodo (por ejemplo, falta de memoria en el clúster).
+
+---
+
+### Tema 4: Estado deseado: Kubernetes se repara solo · Básico · 40 min
+
+#### Explicación
+
+Ahora la prueba de fuego de la idea del tema 1. El Deployment `hola` declara **1 réplica**. Si borras el Pod a mano, el estado actual (0 Pods) deja de coincidir con el deseado (1 Pod), y el controlador crea uno **nuevo**, con otro nombre, en segundos. No «revive» el anterior: lo **reemplaza**. Por eso en Kubernetes los Pods se tratan como desechables, y nada importante debe vivir solo dentro de uno (capítulo 7).
+
+Cambiar el estado deseado es igual de directo: `kubectl scale deployment hola --replicas=3` y el controlador crea los dos que faltan.
+
+Hasta aquí usaste comandos **imperativos** (`create`, `scale`). En el trabajo real se usa la forma **declarativa**: escribes el estado deseado en un archivo **YAML** (*manifiesto*), lo guardas en Git, y lo aplicas con **`kubectl apply -f archivo.yaml`**. Si vuelves a aplicar el mismo archivo, no pasa nada; si lo cambias y lo aplicas, Kubernetes ajusta solo la diferencia. Todo el resto del curso es declarativo.
+
+#### Ejemplos
+
+```animacion
+km00-reconciliacion
+```
+
+![Captura real: tras borrar el Pod hola aparece otro con nombre distinto en Running, y kubectl apply del manifiesto deja el Deployment en 3 réplicas listas](./figures/m00-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Réplicas declaradas | Kubernetes sabe cuántos Pods deben existir | Un Pod que muere no se reemplaza |
+| Manifiesto YAML | El estado deseado queda escrito y versionado | Nadie sabe qué comandos se ejecutaron para llegar aquí |
+| `kubectl apply` | Aplica solo las diferencias, todas las veces que haga falta | Hay que borrar y recrear para cambiar algo |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Borrar el Pod y ver el reemplazo**
+
+```bash
+cd ~/labs/kubernetes/aurora
+antes=$(kubectl get pods -l app=hola -o jsonpath='{.items[0].metadata.name}')
+kubectl delete pod "$antes" --wait=true > /dev/null
+kubectl wait --for=condition=Ready pod -l app=hola --timeout=60s > /dev/null
+despues=$(kubectl get pods -l app=hola -o jsonpath='{.items[0].metadata.name}')
+[ "$antes" != "$despues" ] && echo "Pod reemplazado: nombre nuevo, mismo Deployment"
+kubectl get pods -l app=hola --no-headers | awk '{print $2, $3}'
+```
+
+```salida
+Pod reemplazado: nombre nuevo, mismo Deployment
+1/1 Running
+```
+
+**Ejemplo 2 · El mismo despliegue, declarado en YAML**
+
+`kubectl create … --dry-run=client -o yaml` **no crea nada**: imprime el YAML que habría enviado. Es la forma más rápida de obtener un manifiesto inicial. Lo guardamos y lo editamos.
+
+`hola.yaml`
 
 ```yaml
-apiVersion: v1
-kind: Pod
+apiVersion: apps/v1          # grupo y versión de la API del tipo Deployment
+kind: Deployment
 metadata:
-  name: aurora-demo
-  namespace: aurora
+  name: hola
   labels:
-    app: aurora-demo
+    app: hola
 spec:
-  containers:
-    - name: web
-      image: nginx:1.27-alpine
-      ports:
-        - containerPort: 80
+  replicas: 3                # estado deseado: 3 copias
+  selector:
+    matchLabels:
+      app: hola              # el Deployment gestiona los Pods con esta etiqueta
+  template:                  # la plantilla de cada Pod
+    metadata:
+      labels:
+        app: hola
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.30-alpine
+          ports:
+            - containerPort: 80
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
 
 ```bash
-test -f manifests/01-pod.yaml && echo "Manifiesto Pod listo"
+kubectl apply -f hola.yaml
+kubectl rollout status deployment/hola --timeout=120s > /dev/null
+kubectl get deployment hola
+kubectl apply -f hola.yaml
 ```
 
-Fíjate en la estructura limpia: `apiVersion`, `kind: Pod`, `metadata` (nombre, namespace, labels) y `spec.containers`.
-
-**Salida esperada:**
-```text
-Manifiesto Pod listo
+```salida
+Warning: resource deployments/hola is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+deployment.apps/hola configured
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+hola   3/3     3            3           10s
+deployment.apps/hola unchanged
 ```
 
-> **Trampa común:** Crear Pods sueltos en producción en vez de usar `Deployment`: si el nodo falla, el Pod desaparece para siempre.
+La primera vez, `configured`: el Deployment existía (lo creaste en el tema 3) y `apply` ajustó lo distinto, de 1 a 3 réplicas. La advertencia explica que ese Deployment nació con un comando imperativo y no tenía la anotación que `apply` usa para recordar lo último aplicado; `kubectl` la agrega sola. Es la señal de que conviene no mezclar las dos formas sobre el mismo objeto. La segunda vez, `unchanged`: el estado ya coincide.
 
-**Si algo falla:**
-- **Inspeccionar un Pod fallido en clúster real:** `kubectl -n aurora describe pod aurora-demo` y `kubectl -n aurora logs aurora-demo`.
+**Ejemplo 3 · Limpiar**
 
-#### Ejercicio verificable 2
-¿Cuáles son los 4 campos raíz obligatorios en prácticamente todo manifiesto YAML de Kubernetes?
-
-**Respuesta esperada:** apiVersion, kind, metadata y spec
-
-</details>
-
-### Tema 3: Ciclo de vida de un Pod y diagnóstico con describe y logs · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- revisar `events` al final de `kubectl describe pod`: Explica por qué no se pudo programar o descargar la imagen
-- leer logs del intento anterior con `kubectl logs --previous`: Crucial cuando el contenedor muere al segundo de arrancar
-- entrar a depurar solo en emergencias con `kubectl exec -it`: Nunca edites código a mano dentro de un Pod
-
-**Problema real:** Alguien ve `CrashLoopBackOff` y borra el Pod 10 veces esperando que se arregle solo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Pend["Pending (sin nodo)"] --> Pull["ImagePullBackOff (imagen)"] --> Run["Running"] --> Crash["CrashLoopBackOff (app falla)"]
-```
-
-1. **Revisar `Events` al final de `kubectl describe pod`:** Explica por qué no se pudo programar o descargar la imagen.
-2. **Leer logs del intento anterior con `kubectl logs --previous`:** Crucial cuando el contenedor muere al segundo de arrancar.
-3. **Entrar a depurar solo en emergencias con `kubectl exec -it`:** Nunca edites código a mano dentro de un Pod.
-
-#### Conceptos clave
-- **`CrashLoopBackOff`:** Estado en el que un contenedor falla repetidamente y Kubernetes espera intervalos crecientes antes de reiniciarlo.
-- **`kubectl describe`:** Muestra estado detallado y eventos recientes de un objeto Kubernetes.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+`kubectl delete -f` borra lo que el archivo declara.
 
 ```bash
-mkdir -p docs
+kubectl delete -f hola.yaml
+kubectl wait --for=delete pod -l app=hola --timeout=60s > /dev/null 2>&1
+kubectl get pods -l app=hola 2>&1
 ```
 
-**Paso 2 — Escribe `docs/diagnostico-pods.md`** dentro de `~/labs/kubernetes/aurora-k8s`:
-
-```markdown
-# Triaje rápido de Pods
-- `Pending`: revisar `describe pod` (CPU/RAM insuficiente o PVC sin vincular).
-- `ImagePullBackOff`: revisar tag de imagen y `imagePullSecrets`.
-- `CrashLoopBackOff`: revisar `kubectl -n aurora logs <pod> --previous`.
+```salida
+deployment.apps "hola" deleted from default namespace
+No resources found in default namespace.
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/kubernetes/aurora-k8s`:
+#### Comprueba que funciona
 
-```bash
-test -f docs/diagnostico-pods.md && echo "Guia diagnostico K8s lista"
-```
+1. Con 3 réplicas, borra dos Pods a la vez (`kubectl delete pod <uno> <otro>`) y confirma con `kubectl get pods -l app=hola` que vuelve a haber 3.
+2. Cambia `replicas: 3` a `2` en `hola.yaml`, aplica y mira cómo Kubernetes elimina uno.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si la etiqueta del selector no coincide con la de la plantilla. Cambia en `hola.yaml` la línea `app: hola` de `template.metadata.labels` por `app: otra` y aplica: la API lo rechaza con `selector does not match template labels`. Kubernetes valida el manifiesto antes de guardarlo. Vuelve a poner `app: hola`.
 
-Estos 3 estados representan el 90 % de los problemas al desplegar en Kubernetes.
+**Si no ves eso:** si `kubectl apply` dice `error parsing hola.yaml`, revisa la sangría: YAML usa **espacios, nunca tabuladores**, y cada nivel se sangra igual (aquí, 2 espacios).
 
-**Salida esperada:**
-```text
-Guia diagnostico K8s lista
-```
-
-**Trampa común:** Mirar solo `kubectl get pods` sin correr `kubectl describe pod` ni `kubectl logs --previous`.
-
-**Si algo falla:**
-- **Contenedor muere con `OOMKilled`:** Sube `resources.limits.memory` en tu manifiesto.
-
-#### Ejercicio verificable 3
-Si un Pod entra en `CrashLoopBackOff`, ¿qué comando te muestra la salida de error del intento que acaba de morir?
-
-**Respuesta esperada:** kubectl logs <pod> --previous
-
-</details>
-
-#### Detecta el error
-Un `Deployment` no define `readinessProbe` y recibe tráfico HTTP antes de que la aplicación termine de conectar a la base de datos, devolviendo errores 502/503 al usuario.
-
-#### Ciclo de vida y depuración básica en Minikube (de cero a productivo)
-
-Una vez iniciado el clúster con `minikube start --driver=docker`, domina los comandos esenciales de [minikube.sigs.k8s.io/docs](https://minikube.sigs.k8s.io/docs/) para operar y depurar sin perder tu trabajo:
-
-```bash
-minikube status                       # Ver estado de host, kubelet, apiserver y kubeconfig
-minikube kubectl -- get pods -A       # Usar el kubectl integrado si no instalaste uno global
-minikube dashboard                    # Abrir la interfaz web oficial de Kubernetes
-minikube logs --problems              # Ver únicamente errores recientes del clúster
-minikube ssh                          # Entrar por SSH al nodo de Minikube para inspeccionar
-minikube pause && minikube unpause    # Congelar el clúster sin perder Pods (ahorra CPU/RAM)
-minikube stop                         # Apagar conservando estado; `minikube delete` borra todo
-```
-
+**Para ir más allá:** [Conceptos de Kubernetes](https://kubernetes.io/es/docs/concepts/) · [Componentes del clúster](https://kubernetes.io/docs/concepts/overview/components/) · [Instalar kubectl](https://kubernetes.io/docs/tasks/tools/) · [k3d](https://k3d.io/) · [kind](https://kind.sigs.k8s.io/)

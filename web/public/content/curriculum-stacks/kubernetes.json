@@ -6,37 +6,48 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Qué es Kubernetes explicado simple (el director de orquesta de tus contenedores)",
+     "title": "Qué es Kubernetes y por qué existe",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-que-es-kubernetes-explicado-simple-el-director-de-orquesta-de-tus-contenedores"
+      "fragment": "tema-1-que-es-kubernetes-y-por-que-existe"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tu primer Pod: la unidad mínima de ejecución en Kubernetes",
+     "title": "Tu clúster local, paso a paso",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 2,
-      "fragment": "tema-2-tu-primer-pod-la-unidad-minima-de-ejecucion-en-kubernetes"
+      "fragment": "tema-2-tu-cluster-local-paso-a-paso"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ciclo de vida de un Pod y diagnóstico con describe y logs",
+     "title": "Tu primer despliegue: de una imagen al navegador",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 3,
-      "fragment": "tema-3-ciclo-de-vida-de-un-pod-y-diagnostico-con-describe-y-logs"
+      "fragment": "tema-3-tu-primer-despliegue-de-una-imagen-al-navegador"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Estado deseado: Kubernetes se repara solo",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 4,
+      "fragment": "tema-4-estado-deseado-kubernetes-se-repara-solo"
      },
      "sources": [],
      "courseSources": []
