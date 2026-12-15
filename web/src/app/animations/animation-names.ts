@@ -950,4 +950,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km02-rolling': 'Kubernetes: rolling update sin cortes',
   'km02-rollback': 'Kubernetes: versión rota y rollout undo',
   'km02-estrategias': 'Kubernetes: Recreate, pausa y restart',
+  'km03-clusterip': 'Kubernetes: Service ClusterIP',
+  'km03-dns': 'Kubernetes: DNS del clúster y headless',
+  'km03-externo': 'Kubernetes: NodePort y LoadBalancer',
+  'km03-depurar': 'Kubernetes: depurar un Service',
 };

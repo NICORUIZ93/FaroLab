@@ -162,37 +162,48 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "ConfigMaps: inyectar parámetros y archivos de configuración en Pods",
+     "title": "ClusterIP: la dirección estable dentro del clúster",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-configmaps-inyectar-parametros-y-archivos-de-configuracion-en-pods"
+      "fragment": "tema-1-clusterip-la-direccion-estable-dentro-del-cluster"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Secrets en Kubernetes: por qué base64 NO es cifrado y gestión segura",
+     "title": "DNS del clúster y Services headless",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-secrets-en-kubernetes-por-que-base64-no-es-cifrado-y-gestion-segura"
+      "fragment": "tema-2-dns-del-cluster-y-services-headless"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Inyección segura en el Deployment y prevención de fugas",
+     "title": "Exponer hacia fuera: NodePort y LoadBalancer",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-inyeccion-segura-en-el-deployment-y-prevencion-de-fugas"
+      "fragment": "tema-3-exponer-hacia-fuera-nodeport-y-loadbalancer"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Depurar un Service: selectores, readiness y port-forward",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-depurar-un-service-selectores-readiness-y-port-forward"
      },
      "sources": [],
      "courseSources": []

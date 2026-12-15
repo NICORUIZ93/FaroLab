@@ -5520,16 +5520,20 @@
     ],
     "3": [
       {
-        "title": "ConfigMaps: inyectar parámetros y archivos de configuración en Pods",
-        "fragment": "tema-1-configmaps-inyectar-parametros-y-archivos-de-configuracion-en-pods"
+        "title": "ClusterIP: la dirección estable dentro del clúster",
+        "fragment": "tema-1-clusterip-la-direccion-estable-dentro-del-cluster"
       },
       {
-        "title": "Secrets en Kubernetes: por qué base64 NO es cifrado y gestión segura",
-        "fragment": "tema-2-secrets-en-kubernetes-por-que-base64-no-es-cifrado-y-gestion-segura"
+        "title": "DNS del clúster y Services headless",
+        "fragment": "tema-2-dns-del-cluster-y-services-headless"
       },
       {
-        "title": "Inyección segura en el Deployment y prevención de fugas",
-        "fragment": "tema-3-inyeccion-segura-en-el-deployment-y-prevencion-de-fugas"
+        "title": "Exponer hacia fuera: NodePort y LoadBalancer",
+        "fragment": "tema-3-exponer-hacia-fuera-nodeport-y-loadbalancer"
+      },
+      {
+        "title": "Depurar un Service: selectores, readiness y port-forward",
+        "fragment": "tema-4-depurar-un-service-selectores-readiness-y-port-forward"
       }
     ],
     "4": [

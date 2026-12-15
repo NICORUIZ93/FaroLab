@@ -165,6 +165,7 @@ import { DK19_ARQUITECTURA, DK19_COMPOSE, DK19_RESPALDO, DK19_VERIFICAR } from '
 import { KM00_CLUSTER, KM00_PRIMER_DESPLIEGUE, KM00_QUE_ES, KM00_RECONCILIACION } from './codigo-vivo/kubernetes-m00';
 import { KM01_CICLO, KM01_INTERACTUAR, KM01_MULTICONTENEDOR, KM01_POD } from './codigo-vivo/kubernetes-m01';
 import { KM02_ESTRATEGIAS, KM02_REPLICASET, KM02_ROLLBACK, KM02_ROLLING } from './codigo-vivo/kubernetes-m02';
+import { KM03_CLUSTERIP, KM03_DEPURAR, KM03_DNS, KM03_EXTERNO } from './codigo-vivo/kubernetes-m03';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1124,4 +1125,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km02-rolling': { title: ANIMATION_TITLES['km02-rolling'], component: CodigoVivoComponent, inputs: { config: KM02_ROLLING } },
   'km02-rollback': { title: ANIMATION_TITLES['km02-rollback'], component: CodigoVivoComponent, inputs: { config: KM02_ROLLBACK } },
   'km02-estrategias': { title: ANIMATION_TITLES['km02-estrategias'], component: CodigoVivoComponent, inputs: { config: KM02_ESTRATEGIAS } },
+  'km03-clusterip': { title: ANIMATION_TITLES['km03-clusterip'], component: CodigoVivoComponent, inputs: { config: KM03_CLUSTERIP } },
+  'km03-dns': { title: ANIMATION_TITLES['km03-dns'], component: CodigoVivoComponent, inputs: { config: KM03_DNS } },
+  'km03-externo': { title: ANIMATION_TITLES['km03-externo'], component: CodigoVivoComponent, inputs: { config: KM03_EXTERNO } },
+  'km03-depurar': { title: ANIMATION_TITLES['km03-depurar'], component: CodigoVivoComponent, inputs: { config: KM03_DEPURAR } },
 };
