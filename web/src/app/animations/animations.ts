@@ -154,6 +154,7 @@ import { DK08_DIGEST, DK08_LOGIN, DK08_NOMBRES, DK08_REGISTRO } from './codigo-v
 import { DK09_CPU, DK09_EVENTOS, DK09_MEMORIA, DK09_REGISTROS } from './codigo-vivo/docker-m09';
 import { DK10_CAPABILITIES, DK10_PRIVILEGIOS, DK10_SIN_ROOT, DK10_SOLO_LECTURA } from './codigo-vivo/docker-m10';
 import { DK11_COSIGN, DK11_HADOLINT, DK11_SBOM, DK11_TRIVY } from './codigo-vivo/docker-m11';
+import { DK12_BAKE, DK12_CACHE_MOUNT, DK12_MULTIPLATAFORMA, DK12_SECRETOS } from './codigo-vivo/docker-m12';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1069,4 +1070,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk11-trivy': { title: ANIMATION_TITLES['dk11-trivy'], component: CodigoVivoComponent, inputs: { config: DK11_TRIVY } },
   'dk11-sbom': { title: ANIMATION_TITLES['dk11-sbom'], component: CodigoVivoComponent, inputs: { config: DK11_SBOM } },
   'dk11-cosign': { title: ANIMATION_TITLES['dk11-cosign'], component: CodigoVivoComponent, inputs: { config: DK11_COSIGN } },
+  'dk12-cache-mount': { title: ANIMATION_TITLES['dk12-cache-mount'], component: CodigoVivoComponent, inputs: { config: DK12_CACHE_MOUNT } },
+  'dk12-secretos': { title: ANIMATION_TITLES['dk12-secretos'], component: CodigoVivoComponent, inputs: { config: DK12_SECRETOS } },
+  'dk12-multiplataforma': { title: ANIMATION_TITLES['dk12-multiplataforma'], component: CodigoVivoComponent, inputs: { config: DK12_MULTIPLATAFORMA } },
+  'dk12-bake': { title: ANIMATION_TITLES['dk12-bake'], component: CodigoVivoComponent, inputs: { config: DK12_BAKE } },
 };

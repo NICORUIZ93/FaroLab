@@ -1,215 +1,504 @@
-# Módulo 12: Mantenimiento, limpieza de disco y monitoreo operativo de contenedores
+# Módulo 12: BuildKit: caché, secretos, multiplataforma y `bake`
+
+**Objetivo:** sacarle todo a **BuildKit**, el motor de construcción de Docker: reutilizar la caché de `npm` entre construcciones con montajes de caché, usar un token solo durante la construcción sin que quede en la imagen, construir una misma imagen para Intel/AMD (`amd64`) y para ARM (`arm64`, como los Mac con Apple Silicon y los servidores Graviton), y describir todas tus construcciones en un archivo con `docker buildx bake`.
+
+Trabajas en `~/labs/docker/aurora/buildkit`; todos los archivos están completos aquí. Cada salida es la que dio Docker Engine 29.10 con **Buildx 0.39** y **BuildKit 0.35** al ejecutar el ejemplo; los tiempos de tu máquina serán otros.
 
 ## Aprende construyendo
 
-### Tema 1: Auditoría de disco (docker system df) y limpieza segura sin accidentes · Intermedio · 40 min
+### Tema 1: Montajes de caché: `RUN --mount=type=cache` · Intermedio · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- medir primero con `docker system df`: Ves exactamente si el espacio está en Images, Containers, Volumes o Build Cache
-- limpiar con filtro de tiempo (`--filter "until=168h"`): Conserva la caché reciente de los últimos 7 días
-- nunca ejecutar `prune --volumes` en servidores con datos: Protege tus bases de datos
+En el capítulo 3 ordenaste el `Dockerfile` para que `npm ci` saliera de la caché de capas mientras `package.json` no cambiara. Pero cuando **sí** cambia (agregas una dependencia), la capa se rehace **desde cero**: `npm` vuelve a descargar todos los paquetes de internet, aunque 99 de 100 sean los mismos de la vez anterior.
 
-**Problema real:** Un operador corre `docker system prune -a --volumes` para liberar espacio y borra un volumen de base de datos detenido temporalmente.
+Un **montaje de caché** resuelve eso. Con
 
-**Modelo mental:** Limpia siempre por piezas selectivas: `docker builder prune` (caché de compilación) y `docker image prune` (capas sin etiqueta), y **jamás** añadas `--volumes` a ciegas.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  DF["docker system df"] --> BP["docker builder prune (seguro)"]
-  DF --> IP["docker image prune (seguro)"]
+```dockerfile
+RUN --mount=type=cache,target=/root/.npm npm ci
 ```
 
-1. **Medir primero con `docker system df`:** Ves exactamente si el espacio está en Images, Containers, Volumes o Build Cache.
-2. **Limpiar con filtro de tiempo (`--filter "until=168h"`):** Conserva la caché reciente de los últimos 7 días.
-3. **Nunca ejecutar `prune --volumes` en servidores con datos:** Protege tus bases de datos.
+BuildKit monta en `/root/.npm` (donde `npm` guarda lo que descarga) una carpeta que **sobrevive entre construcciones** y que **no entra en la imagen**. La próxima vez, `npm` encuentra ahí los paquetes y solo descarga los nuevos. Lo mismo sirve para `pip` (`/root/.cache/pip`), `apk` (`/var/cache/apk`), Maven (`/root/.m2`) o Gradle (`/root/.gradle`).
 
-</details>
+Docker Engine 23 o más nuevo (y Docker Desktop) ya trae BuildKit con todas estas funciones. En motores más viejos se activaban poniendo como primera línea del `Dockerfile` **`# syntax=docker/dockerfile:1`**, que descarga de Docker Hub la versión más reciente del lenguaje de Dockerfile; con Docker 29 no hace falta.
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Diferencia clave con el capítulo 3: la caché de **capas** se pierde entera cuando cambia el paso; la caché de un **montaje** se conserva y se va completando.
 
-#### Implementación paso a paso
+#### Ejemplos
 
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `23_salud_docker.sh`:
+```animacion
+dk12-cache-mount
+```
+
+![Captura real: al agregar una dependencia, el build sin montaje vuelve a descargar todos los paquetes y el build con montaje reutiliza los que ya tenía](./figures/m12-tema1-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `--mount=type=cache` | La carpeta de descargas sobrevive entre construcciones | Cada cambio de dependencias descarga todo otra vez |
+| `target=/root/.npm` | Es donde `npm` guarda su caché | El montaje queda en una carpeta que nadie usa |
+| BuildKit (Docker 23+) | Es el motor que entiende `--mount` | El constructor antiguo dice que no conoce la opción |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El proyecto y dos Dockerfiles**
+
+`buildkit/package.json`
+
+```json
+{
+  "name": "aurora-buildkit",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
+```
+
+`buildkit/Dockerfile.sin-cache`
+
+```dockerfile
+FROM node:26-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+# ✘ Sin montaje: si package.json cambia, npm descarga todo desde cero
+RUN npm ci --no-audit --no-fund
+```
+
+`buildkit/Dockerfile`
+
+```dockerfile
+FROM node:26-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+# La caché de npm sobrevive entre construcciones y no entra en la imagen
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+```
+
+Generamos el lockfile como en el capítulo 3 y construimos las dos versiones una primera vez.
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-docker system df
+mkdir -p ~/labs/docker/aurora/buildkit && cd ~/labs/docker/aurora/buildkit
+docker run --rm -v "$PWD":/app -w /app node:26-alpine npm install --package-lock-only --no-audit --no-fund --update-notifier=false > /dev/null
+docker build -q -f Dockerfile.sin-cache -t aurora/bk:sin-cache . > /dev/null
+docker build -q -t aurora/bk:con-cache . > /dev/null
+echo "primera construcción lista"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+```salida
+primera construcción lista
+```
+
+**Ejemplo 2 · Agregar una dependencia**
+
+Agregamos `zod` (una librería de validación) y regeneramos el lockfile. `npm ci --loglevel=http` muestra cada descarga como una línea `GET 200`: las contamos.
 
 ```bash
-bash 23_salud_docker.sh
+sed -i 's/"pg": "8.23.1"/"pg": "8.23.1",\n    "zod": "4.6.7"/' package.json
+docker run --rm -v "$PWD":/app -w /app node:26-alpine npm install --package-lock-only --no-audit --no-fund --update-notifier=false > /dev/null
+sed -i 's/npm ci --no-audit --no-fund/npm ci --no-audit --no-fund --loglevel=http/' Dockerfile.sin-cache Dockerfile
+docker build --progress=plain --no-cache -f Dockerfile.sin-cache -t aurora/bk:sin-cache . 2>&1 | grep -c 'GET 200'
+docker build --progress=plain -t aurora/bk:con-cache . 2>&1 | grep -c 'GET 200'
 ```
 
-En 1 segundo ves exactamente cuánto espacio ocupan imágenes, contenedores, volúmenes locales y caché de build.
+```salida
+16
+1
+```
 
-**Salida esperada:**
+Sin montaje, `npm` descargó todos los paquetes otra vez. Con el montaje, solo lo que faltaba en su caché: la librería nueva (los demás salieron del montaje sin tocar la red). En un proyecto real con cientos de dependencias, eso son minutos por construcción. (`--no-cache` en el primero simula lo que pasa al cambiar `package.json`: la capa se rehace entera.)
+
+**Ejemplo 3 · El montaje no entra en la imagen**
+
+```bash
+docker run --rm aurora/bk:con-cache sh -c 'ls /root/.npm 2>&1 | head -n 1'
+docker history aurora/bk:con-cache --format '{{.Size}}\t{{.CreatedBy}}' | grep 'npm ci' | cut -c 1-80
+```
+
+```salida
+ls: /root/.npm: No such file or directory
+12.3MB	RUN /bin/sh -c npm ci --no-audit --no-fund -…
+```
+
+La caché de `npm` no existe dentro de la imagen: solo vivió durante el `RUN`. La capa pesa lo que pesan los `node_modules`, nada más.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 2 y compara cuántas descargas hizo cada versión.
+2. Ejecuta `docker buildx du --filter type=exec.cachemount`: cada fila es un montaje de caché, con su tamaño y cuándo se usó por última vez.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si te equivocas de carpeta. Cambia el `target` a `/tmp/npm-cache`, agrega a `package.json` un campo `"description": "a"` y construye contando descargas como en el ejemplo 2; cambia la descripción a `"b"` y construye otra vez. Las dos construcciones cuentan 16 descargas: `npm` sigue guardando en `/root/.npm` y el montaje queda en una carpeta que nadie usa. Con `/root/.npm` la segunda cuenta 0. Ojo: `--no-cache` también ignora los montajes de caché (por eso en el ejemplo 2 solo lo usamos en la versión sin montaje). Deja todo como estaba.
+
+**Si no ves eso:** si `docker build` dice `the --mount option requires BuildKit`, estás usando el constructor antiguo: con Docker Desktop o Docker Engine 23+ BuildKit viene activado; en versiones viejas, `DOCKER_BUILDKIT=1 docker build …`.
+
+---
+
+### Tema 2: Secretos al construir: `RUN --mount=type=secret` · Intermedio · 35 min
+
+#### Explicación
+
+A veces la construcción necesita una credencial: un token para un registro privado de `npm`, una clave para descargar un modelo, acceso a un repositorio privado. El error clásico es pasarla con `ARG` (o `ENV`): queda escrita en la **historia de la imagen** (`docker history` la muestra) y cualquiera que descargue la imagen la lee.
+
+BuildKit tiene **montajes de secretos**:
+
+```dockerfile
+RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN npm ci
+```
+
+El secreto existe **solo durante ese `RUN`** (como variable de entorno `NPM_TOKEN`, o como archivo en `/run/secrets/npm_token` si no pones `env`). No queda en ninguna capa ni en la historia. Al construir se lo pasas con:
+
+```bash
+docker build --secret id=npm_token,src=token.txt .     # desde un archivo
+docker build --secret id=npm_token,env=NPM_TOKEN .     # desde una variable de tu terminal
+```
+
+En el capítulo 14, GitHub Actions pasará así los secretos del repositorio.
+
+#### Ejemplos
+
+```animacion
+dk12-secretos
+```
+
+![Captura real: docker history muestra el token del ARG en texto plano, mientras la imagen con --mount=type=secret no deja rastro](./figures/m12-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `--mount=type=secret` | El secreto solo existe durante ese `RUN` | Con `ARG`, el token queda en la historia de la imagen |
+| `id=` | Une el `Dockerfile` con lo que pasas en `--secret` | BuildKit no sabe qué secreto montar |
+| `--secret … src=` o `env=` | Entrega el valor al constructor sin escribirlo en el `Dockerfile` | El token terminaría escrito en un archivo del repositorio |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El error: el token por `ARG`**
+
+`buildkit/Dockerfile.arg`
+
+```dockerfile
+FROM alpine:3.25
+# ✘ ARG: el valor queda guardado en la historia de la imagen
+ARG TOKEN
+RUN echo "usando el token para descargar algo privado: ${TOKEN:0:4}…" > /descarga.log
+```
+
+```bash
+cd ~/labs/docker/aurora/buildkit
+docker build -q -f Dockerfile.arg --build-arg TOKEN=tok-aurora-12345 -t aurora/bk:arg . > /dev/null
+docker history aurora/bk:arg --no-trunc --format '{{.CreatedBy}}' | grep -o 'TOKEN=[^ ]*'
+```
+
+```salida
+TOKEN=tok-aurora-12345
+TOKEN=tok-aurora-12345
+```
+
+El token completo está en la historia. Cualquiera con la imagen lo lee.
+
+**Ejemplo 2 · Con un montaje de secreto**
+
+`buildkit/token.txt`
+
 ```text
-TYPE / TOTAL / ACTIVE / SIZE / RECLAIMABLE
+tok-aurora-12345
 ```
 
-> **Trampa común:** Programar un cron con `docker system prune -af --volumes` en un host de producción.
+`buildkit/Dockerfile.secreto`
 
-**Si algo falla:**
-- **Build cache gigante en portátil:** `docker builder prune --keep-storage=2GB` libera todo dejando solo 2 GB de caché reciente.
-
-#### Ejercicio verificable 1
-¿Por qué es peligroso añadir la bandera `--volumes` al comando `docker system prune`?
-
-**Respuesta esperada:** Porque elimina todos los volúmenes que no estén montados por un contenedor encendido en ese instante, pudiendo borrar bases de datos reales
-
-</details>
-
-### Tema 2: Monitoreo de contenedores en producción: docker events, stats y cAdvisor · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- revisar `restartcount` con `docker inspect`: Detecta contenedores en bucle de reinicio (*crash loop*)
-- alertar cuando memoria > 85 % del límite: Te avisa ANTES del `OOMKilled`
-- centralizar logs fuera del servidor (loki / cloudwatch / datadog): Los logs sobreviven aunque muera la máquina entera
-
-**Problema real:** Un contenedor se reinicia 4 veces cada madrugada y nadie lo nota porque a las 9 AM aparece `Up 2 hours`.
-
-**Modelo mental:** **cAdvisor** lee directamente los cgroups de Linux y expone métricas de todos los contenedores en formato Prometheus para crear alertas de reinicios y memoria cercana al límite.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  CG["cgroups Linux"] --> CAd["cAdvisor"] --> Prom["Prometheus"] --> Alert["Alerta: >85% RAM o reinicios"]
+```dockerfile
+FROM alpine:3.25
+# El secreto existe solo durante este RUN, como variable TOKEN; no queda en ninguna capa
+RUN --mount=type=secret,id=token,env=TOKEN \
+    echo "usando el token para descargar algo privado: $(echo "$TOKEN" | cut -c 1-4)…" > /descarga.log
 ```
-
-1. **Revisar `RestartCount` con `docker inspect`:** Detecta contenedores en bucle de reinicio (*crash loop*).
-2. **Alertar cuando memoria > 85 % del límite:** Te avisa ANTES del `OOMKilled`.
-3. **Centralizar logs fuera del servidor (Loki / CloudWatch / Datadog):** Los logs sobreviven aunque muera la máquina entera.
-
-#### Conceptos clave
-- **cAdvisor:** Agente open-source de Google que recolecta métricas de CPU, memoria, red y disco de todos los contenedores para Prometheus.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `24_monitoreo_contenedores.md`:
-
-```markdown
-# Señales críticas de salud en contenedores
-1. **Reinicios (`RestartCount > 0`):** alerta temprana de fallos o OOM.
-2. **Memoria / Límite (`> 85%`):** riesgo inminente de `Exit Code 137`.
-3. **CPU Throttling:** el contenedor alcanza su techo `--cpus` y se ralentiza.
-4. **Estado `unhealthy`:** fallo sostenido del `HEALTHCHECK`.
-```
-
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
 
 ```bash
-test -f 24_monitoreo_contenedores.md && echo "Guia monitoreo lista"
+docker build -q -f Dockerfile.secreto --secret id=token,src=token.txt -t aurora/bk:secreto . > /dev/null
+docker history aurora/bk:secreto --no-trunc --format '{{.CreatedBy}}' | grep -c 'tok-aurora' || true
+docker run --rm aurora/bk:secreto cat /descarga.log
 ```
 
-Estas 4 señales cubren más del 95 % de incidentes reales de contenedores en producción.
-
-**Salida esperada:**
-```text
-Guia monitoreo lista
+```salida
+0
+usando el token para descargar algo privado: tok-…
 ```
 
-> **Trampa común:** Mirar solo `% CPU` sin vigilar *CPU throttling* (`container_cpu_cfs_throttled_seconds_total`): un contenedor puede sufrir latencia grave por un límite de CPU demasiado bajo.
+El `RUN` pudo usar el token (escribió sus primeros cuatro caracteres en el registro), pero la historia no lo contiene: `grep -c` cuenta cero apariciones.
 
-**Si algo falla:**
-- **¿Cómo inspeccionar reinicios de un contenedor?** `docker inspect <nombre> --format "{{.RestartCount}}"`.
+**Ejemplo 3 · El secreto desde una variable de tu terminal**
 
-#### Ejercicio verificable 2
-¿Qué indica un alto *CPU throttling* en las métricas de un contenedor?
-
-**Respuesta esperada:** Que el contenedor está alcanzando repetidamente su límite asignado de CPU y el kernel lo está pausando, causando latencia
-
-</details>
-
-### Tema 3: Del contenedor único a orquestación: cuándo Compose basta y cuándo saltar a Kubernetes · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- usar las mismas imágenes oci (`aurora/api:2.1`) en compose y en kubernetes: Tu inversión en Dockerfiles multi-stage y seguridad sirve en ambos mundos
-- evaluar coste operativo vs requisito de disponibilidad: Criterio de ingeniería real
-- preparar el salto natural al curso de kubernetes: Los conceptos de probes, cgroups, redes y secretos se mapean 1:1
-
-**Problema real:** Una startup con 2 desarrolladores pierde 3 meses administrando Kubernetes para una app que corría feliz en Compose con 50 usuarios.
-
-**Modelo mental:** Compose brilla en desarrollo local y despliegues simples en un solo nodo; Kubernetes brilla cuando necesitas múltiples nodos, auto-reparación ante caída de servidores completos, autoescalado HPA y despliegues sin corte a gran escala.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Small["1 servidor + equipo pequeño"] --> Comp["Docker Compose + Proxy TLS + Backups"]
-  Big["Multi-nodo + HA + equipos"] --> K8s["Kubernetes (mismas imágenes OCI!)"]
-```
-
-1. **Usar las MISMAS imágenes OCI (`aurora/api:2.1`) en Compose y en Kubernetes:** Tu inversión en Dockerfiles multi-stage y seguridad sirve en ambos mundos.
-2. **Evaluar coste operativo vs requisito de disponibilidad:** Criterio de ingeniería real.
-3. **Preparar el salto natural al curso de Kubernetes:** Los conceptos de probes, cgroups, redes y secretos se mapean 1:1.
-
-#### Conceptos clave
-- **Orquestador:** Sistema que programa, escala y repara contenedores automáticamente a través de múltiples máquinas (como Kubernetes).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `25_decision_orquestacion.md`:
-
-```markdown
-# Matriz de decisión: Compose vs Kubernetes
-- **Docker Compose:** desarrollo local, staging simple, servicios internos o apps de 1 nodo con backup automatizado.
-- **Kubernetes:** alta disponibilidad multi-nodo, autoescalado HPA, despliegues Canary/Blue-Green sin caída y múltiples equipos.
-```
-
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+En integración continua los secretos llegan como variables de entorno, no como archivos.
 
 ```bash
-test -f 25_decision_orquestacion.md && echo "Matriz de decision lista"
+export TOKEN_CI=tok-desde-ci-678
+docker build -q -f Dockerfile.secreto --secret id=token,env=TOKEN_CI -t aurora/bk:secreto-ci . > /dev/null
+docker run --rm aurora/bk:secreto-ci cat /descarga.log
 ```
 
-Cada técnica aprendida aquí (multi-stage, non-root, `read_only`, healthchecks, límites CPU/RAM y secretos) se transfiere directamente a Kubernetes.
-
-**Salida esperada:**
-```text
-Matriz de decision lista
+```salida
+usando el token para descargar algo privado: tok-…
 ```
 
-**Trampa común:** Elegir Kubernetes solo por moda cuando nadie en el equipo tiene experiencia operándolo y un servicio gestionado o Compose resolvía el problema.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Opción intermedia en la nube:** Plataformas como Cloud Run, AWS App Runner o Fly.io ejecutan tu misma imagen Docker con HTTPS y autoescalado sin gestionar clústeres.
+1. Ejecuta los ejemplos 1 y 2 y compara qué muestra `docker history` en cada imagen.
+2. Agrega `token.txt` a tu `.gitignore` y a tu `.dockerignore`: el secreto nunca debe viajar en el contexto ni en el repositorio.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas pasar el secreto. Construye `Dockerfile.secreto` sin `--secret` y con `--no-cache`. No falla: el montaje queda vacío y el registro dice solo `usando el token para descargar algo privado: …`. (Sin `--no-cache` sale de la caché con el token de antes: el valor del secreto no forma parte de la clave de caché, así que cambiar el token no rehace el paso.) Para que falte ruidosamente, agrega `required=true` al montaje (`--mount=type=secret,id=token,env=TOKEN,required=true`) y construye otra vez sin `--secret`: ahora falla con `secret token: not found`.
 
-#### Ejercicio verificable 3
-¿Qué ventaja tiene que Docker siga el estándar abierto OCI respecto al futuro despliegue en Kubernetes o Cloud Run?
+**Si no ves eso:** si `env=` no funciona, tu motor es anterior a Docker 23: actualízalo, agrega `# syntax=docker/dockerfile:1` como primera línea del `Dockerfile`, o usa el archivo `/run/secrets/token` en vez de `env=`.
 
-**Respuesta esperada:** Que las mismas imágenes multi-stage endurecidas que construyes con Docker corren sin cambios en Kubernetes, Podman o Cloud Run
+---
 
-</details>
+### Tema 3: Imágenes multiplataforma: `amd64` y `arm64` · Experto · 45 min
 
-#### Detecta el error
-Un `Dockerfile` usa `FROM node:latest` y dos meses después el build falla sin haber tocado el código. ¿Por qué fijar la versión exacta y el digest evita builds irreproducibles?
+#### Explicación
 
+Un programa compilado para un procesador Intel/AMD (**`linux/amd64`**) no corre en un procesador ARM (**`linux/arm64`**: los Mac con Apple Silicon, las Raspberry Pi, los servidores AWS Graviton) y viceversa. Una **imagen multiplataforma** es una **lista de manifiestos** (*manifest list*): un solo nombre (`aurora/api:3.0`) que apunta a una imagen por arquitectura. Cada máquina, al hacer `pull`, recibe la de su procesador sin hacer nada.
+
+Con **`docker buildx build --platform linux/amd64,linux/arm64`** BuildKit construye las dos. Hay dos formas de lograrlo:
+
+- **Emulación (QEMU):** BuildKit ejecuta los `RUN` de `arm64` en un emulador. Funciona para todo, pero es lento (10 veces o más). Docker Desktop la trae activada.
+- **Compilación cruzada:** la etapa que compila corre en **tu** arquitectura (`FROM --platform=$BUILDPLATFORM`) y produce el resultado para la arquitectura de destino (`$TARGETPLATFORM`, `$TARGETARCH`). La etapa final solo copia (sin `RUN`), así que no necesita emular nada. Es rápida y es la técnica de los proyectos profesionales.
+
+BuildKit llena solas estas variables si las declaras con `ARG`: `BUILDPLATFORM` (donde construyes), `TARGETPLATFORM` y `TARGETARCH` (para dónde).
+
+Para guardar una imagen multiplataforma en tu máquina, el motor debe usar el **almacén de imágenes de containerd** (activado por defecto desde Docker Engine 29 y en Docker Desktop reciente). Para repartirla, se sube a un registro.
+
+#### Ejemplos
+
+```animacion
+dk12-multiplataforma
+```
+
+![Captura real: docker buildx imagetools inspect muestra la lista de manifiestos de aurora/multi:1.0 con una imagen linux/amd64 y otra linux/arm64](./figures/m12-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `--platform linux/amd64,linux/arm64` | Construye una imagen por arquitectura con un solo nombre | En un Mac con Apple Silicon o un servidor ARM: `exec format error` |
+| `FROM --platform=$BUILDPLATFORM` | La compilación corre nativa, sin emulación | Cada `RUN` de `arm64` se emula y tarda muchísimo |
+| `ARG TARGETARCH` | Dice para qué arquitectura compilar | El binario sale siempre para la arquitectura de tu máquina |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Un Dockerfile con compilación cruzada**
+
+`buildkit/multi/Dockerfile`
+
+```dockerfile
+# Etapa de compilación: corre en la arquitectura de TU máquina (sin emulación)
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS build
+# BuildKit llena estas variables por cada plataforma de destino
+ARG BUILDPLATFORM TARGETPLATFORM TARGETARCH
+RUN echo "construida en $BUILDPLATFORM para $TARGETPLATFORM ($TARGETARCH)" > /arquitectura.txt
+
+# Etapa final: una por arquitectura de destino; solo copia, no ejecuta nada
+FROM alpine:3.25
+COPY --from=build /arquitectura.txt /arquitectura.txt
+CMD ["cat", "/arquitectura.txt"]
+```
+
+```bash
+cd ~/labs/docker/aurora/buildkit/multi
+docker buildx build --platform linux/amd64,linux/arm64 -t aurora/multi:1.0 . 2>&1 | grep -E 'naming to|exporting manifest list'
+docker run --rm aurora/multi:1.0
+```
+
+```salida
+#11 exporting manifest list sha256:e059d697d937dc77488881594a4320c042be66a64fbceb70ac7155e135fa8715
+#11 exporting manifest list sha256:e059d697d937dc77488881594a4320c042be66a64fbceb70ac7155e135fa8715 done
+#11 naming to docker.io/aurora/multi:1.0 done
+construida en linux/amd64 para linux/amd64 (amd64)
+```
+
+Una sola construcción produjo las dos imágenes bajo el mismo nombre. Tu máquina ejecuta la de su propia arquitectura.
+
+**Ejemplo 2 · La lista de manifiestos en un registro**
+
+Subimos la imagen al registro local (capítulo 8) e inspeccionamos lo que quedó publicado.
+
+```bash
+docker rm -f aurora-registro > /dev/null 2>&1 || true
+docker run -d --name aurora-registro -p 127.0.0.1:5000:5000 registry:3
+sleep 2
+docker tag aurora/multi:1.0 localhost:5000/aurora/multi:1.0
+docker push -q --platform linux/amd64,linux/arm64 localhost:5000/aurora/multi:1.0 2>/dev/null || docker push -q localhost:5000/aurora/multi:1.0
+docker buildx imagetools inspect localhost:5000/aurora/multi:1.0 | grep -E 'MediaType|Platform'
+```
+
+```salida
+0ce05c06065b2331113266c36cddc9e4b8efaace10df2b212bc3d9216c34f1fa
+localhost:5000/aurora/multi:1.0
+MediaType: application/vnd.oci.image.index.v1+json
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+```
+
+Un **índice** (`image.index`) con dos manifiestos, uno por plataforma. Un servidor ARM que haga `pull` de este nombre recibe la de `arm64`. (Las entradas `unknown/unknown` son las atestaciones de procedencia que BuildKit adjunta: tema 4.)
+
+**Ejemplo 3 · Ejecutar la otra arquitectura**
+
+`--platform` en `docker run` elige qué variante ejecutar.
+
+```bash
+docker run --rm --platform linux/amd64 localhost:5000/aurora/multi:1.0
+docker run --rm --platform linux/arm64 localhost:5000/aurora/multi:1.0 2>&1 | tail -n 1
+```
+
+```salida
+construida en linux/amd64 para linux/amd64 (amd64)
+exec /bin/cat: exec format error
+```
+
+La variante `amd64` corre. La `arm64`, en una máquina Intel/AMD **sin** emulación, falla con `exec format error`: es exactamente lo que le pasaría a una imagen solo-Intel en un Mac con Apple Silicon. En Docker Desktop, que trae emulación, las dos corren (la emulada, más lenta).
+
+#### Comprueba que funciona
+
+1. Construye la imagen multiplataforma y confirma con `imagetools inspect` las dos plataformas.
+2. Mira tu arquitectura con `docker version --format '{{.Server.Arch}}'` y compárala con la línea que imprime `docker run --rm aurora/multi:1.0`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final ejecuta algo. Agrega `RUN apk --version` después del `COPY` de la etapa final y construye las dos plataformas. En una máquina sin emulación falla en la etapa `linux/arm64` con `exec /bin/sh: exec format error`; en Docker Desktop funciona, pero emulado. Por eso la etapa final solo copia. Quita la línea.
+
+**Si no ves eso:** si `docker buildx build --platform …` dice `Multi-platform build is not supported for the docker driver`, tu motor no usa el almacén de containerd: en Docker Desktop actívalo en Settings → General → «Use containerd for pulling and storing images».
+
+---
+
+### Tema 4: `docker buildx bake`, caché exportada y atestaciones · Experto · 40 min
+
+#### Explicación
+
+Cuando tu proyecto tiene varias imágenes (la API, el proxy, una herramienta), los comandos `docker build` se vuelven largos y se repiten en scripts y en CI. **`docker buildx bake`** los reemplaza por un archivo declarativo, **`docker-bake.hcl`**, con un bloque `target` por imagen (contexto, `Dockerfile`, etiquetas, plataformas, argumentos) y grupos de targets. `docker buildx bake` construye el grupo `default`, en paralelo cuando puede; `--print` muestra lo que haría sin construir.
+
+Dos funciones más que se usan mucho en CI:
+
+- **Caché exportada:** en una máquina de CI nueva no hay caché local. Con `--cache-to type=local,dest=carpeta` (o `type=registry`, o `type=gha` en GitHub Actions) guardas la caché de BuildKit afuera, y con `--cache-from` la recuperas en la siguiente corrida. `mode=max` guarda la caché de **todas** las etapas, no solo de la final.
+- **Atestaciones:** BuildKit puede adjuntar a la imagen su **SBOM** (`--sbom=true`, capítulo 11) y su **procedencia** (`--provenance=true`: de qué código, con qué comando y en qué máquina se construyó). Viajan con la imagen al registro.
+
+#### Ejemplos
+
+```animacion
+dk12-bake
+```
+
+![Captura real: docker buildx bake --print resuelve los dos targets del grupo default con sus etiquetas, y la construcción con caché importada marca CACHED cada paso](./figures/m12-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `docker-bake.hcl` | Todas las construcciones del proyecto en un archivo | Comandos largos repetidos en scripts y en CI |
+| `--cache-to` / `--cache-from` | La caché viaja entre máquinas y corridas de CI | Cada corrida de CI construye todo desde cero |
+| `--sbom` / `--provenance` | El SBOM y el origen viajan pegados a la imagen | El inventario queda en un archivo aparte que se pierde |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Un archivo para todas las construcciones**
+
+`buildkit/docker-bake.hcl`
+
+```hcl
+# Construcciones de la Tienda Aurora: docker buildx bake construye el grupo "default"
+variable "VERSION" {
+  default = "1.0"   # se cambia con: VERSION=1.1 docker buildx bake
+}
+
+group "default" {
+  targets = ["api", "multi"]
+}
+
+target "api" {
+  context    = "."
+  dockerfile = "Dockerfile"
+  tags       = ["aurora/bk:${VERSION}"]
+}
+
+target "multi" {
+  context   = "multi"
+  tags      = ["aurora/multi:${VERSION}"]
+  platforms = ["linux/amd64", "linux/arm64"]
+}
+```
+
+`--print` muestra la configuración resuelta en JSON, sin construir; `grep` deja los nombres y las etiquetas.
+
+```bash
+cd ~/labs/docker/aurora/buildkit
+docker buildx bake --print 2>/dev/null | grep -E '"(api|multi)": \{|aurora/'
+VERSION=1.1 docker buildx bake --print 2>/dev/null | grep -E 'aurora/'
+```
+
+```salida
+    "api": {
+        "aurora/bk:1.0"
+    "multi": {
+        "aurora/multi:1.0"
+        "aurora/bk:1.1"
+        "aurora/multi:1.1"
+```
+
+Con `VERSION=1.1` las etiquetas cambian solas: así el CI pone la versión sin editar el archivo.
+
+**Ejemplo 2 · Construir todo y exportar la caché**
+
+```bash
+docker buildx bake --set '*.cache-to=type=local,dest=.cache-buildkit,mode=max' 2>&1 | grep -E 'naming to'
+ls .cache-buildkit
+docker builder prune -af > /dev/null
+docker buildx bake --progress=plain --set '*.cache-from=type=local,src=.cache-buildkit' api 2>&1 | grep -E 'importing cache|CACHED' | head -n 3
+```
+
+```salida
+#20 naming to docker.io/aurora/multi:1.0 done
+#21 naming to docker.io/aurora/bk:1.0 done
+blobs
+cache.lock
+index.json
+ingest
+ingest-locks
+oci-layout
+#7 importing cache manifest from local:4364428610758358427
+#8 CACHED
+#9 CACHED
+```
+
+Las dos imágenes se construyeron con un solo comando y la caché quedó en `.cache-buildkit`. Después borramos toda la caché local con `docker builder prune -af` (como una máquina de CI recién creada) y construimos `api` importando esa carpeta: BuildKit no ejecutó nada, cada paso salió `CACHED`. En CI, esa carpeta se guarda entre corridas.
+
+**Ejemplo 3 · Atestaciones: SBOM y procedencia pegados a la imagen**
+
+Construimos la imagen `multi` con SBOM y procedencia, la subimos al registro del tema 3 y miramos lo que BuildKit adjuntó.
+
+```bash
+cd ~/labs/docker/aurora/buildkit/multi
+docker buildx build --platform linux/amd64 --sbom=true --provenance=mode=max -t localhost:5000/aurora/multi:1.0-atestada --push . 2>&1 | grep -E 'exporting attestation|pushing manifest' | head -n 3
+docker buildx imagetools inspect localhost:5000/aurora/multi:1.0-atestada --format '{{json .SBOM.SPDX.spdxVersion}}'
+docker buildx imagetools inspect localhost:5000/aurora/multi:1.0-atestada --format '{{json .Provenance.SLSA.buildDefinition.buildType}}'
+docker rm -f aurora-registro > /dev/null
+```
+
+```salida
+#10 exporting attestation manifest sha256:e51158448d422718897ee0a649d4b5f07177d5e8284492e59490270c1a308438
+#10 exporting attestation manifest sha256:e51158448d422718897ee0a649d4b5f07177d5e8284492e59490270c1a308438 done
+#10 pushing manifest for localhost:5000/aurora/multi:1.0-atestada@sha256:ca11256f226ef7a112691c4702d11b33d80cc164e6a9e8df342ec64732c9f524 0.0s done
+"SPDX-2.3"
+"https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md"
+```
+
+El registro tiene, junto a la imagen, su SBOM en SPDX y su procedencia en el formato **SLSA** (un estándar de la industria para describir cómo se construyó un artefacto). Quien descargue la imagen puede auditar ambos.
+
+#### Comprueba que funciona
+
+1. Ejecuta `docker buildx bake --print` y relaciona cada campo del JSON con el archivo `docker-bake.hcl`.
+2. Construye solo un target: `docker buildx bake api`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si el grupo nombra un target que no existe. Cambia `targets = ["api", "multi"]` por `["api", "mlti"]` y ejecuta `docker buildx bake --print`. Falla con `failed to find target mlti`. Corrígelo.
+
+**Si no ves eso:** si `--cache-to type=local` dice que el exportador no está soportado con el driver `docker`, tu motor no usa el almacén de containerd; crea un constructor dedicado con `docker buildx create --use --name aurora` y repite.
+
+**Para ir más allá:** [BuildKit](https://docs.docker.com/build/buildkit/) · [Montajes de caché y secretos](https://docs.docker.com/build/building/secrets/) · [Construcción multiplataforma](https://docs.docker.com/build/building/multi-platform/) · [Bake](https://docs.docker.com/build/bake/)

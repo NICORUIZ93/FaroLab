@@ -69,5 +69,8 @@
    "code ",
    "WARNING"
   ]
+ },
+ "12": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker builder prune -af >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }

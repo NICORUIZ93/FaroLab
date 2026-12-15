@@ -906,4 +906,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk11-trivy': 'Docker: vulnerabilidades con Trivy y su corrección',
   'dk11-sbom': 'Docker: el SBOM con Syft',
   'dk11-cosign': 'Docker: firmar y verificar imágenes con Cosign',
+  'dk12-cache-mount': 'Docker: montajes de caché con RUN --mount=type=cache',
+  'dk12-secretos': 'Docker: secretos al construir sin dejar rastro',
+  'dk12-multiplataforma': 'Docker: una imagen para amd64 y arm64',
+  'dk12-bake': 'Docker: bake, caché exportada y atestaciones',
 };

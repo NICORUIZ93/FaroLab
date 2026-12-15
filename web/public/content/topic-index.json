@@ -3748,16 +3748,20 @@
     ],
     "12": [
       {
-        "title": "Auditoría de disco (docker system df) y limpieza segura sin accidentes",
-        "fragment": "tema-1-auditoria-de-disco-docker-system-df-y-limpieza-segura-sin-accidentes"
+        "title": "Montajes de caché: RUN --mount=type=cache",
+        "fragment": "tema-1-montajes-de-cache-run-mount-type-cache"
       },
       {
-        "title": "Monitoreo de contenedores en producción: docker events, stats y cAdvisor",
-        "fragment": "tema-2-monitoreo-de-contenedores-en-produccion-docker-events-stats-y-cadvisor"
+        "title": "Secretos al construir: RUN --mount=type=secret",
+        "fragment": "tema-2-secretos-al-construir-run-mount-type-secret"
       },
       {
-        "title": "Del contenedor único a orquestación: cuándo Compose basta y cuándo saltar a Kubernetes",
-        "fragment": "tema-3-del-contenedor-unico-a-orquestacion-cuando-compose-basta-y-cuando-saltar-a-kubernetes"
+        "title": "Imágenes multiplataforma: amd64 y arm64",
+        "fragment": "tema-3-imagenes-multiplataforma-amd64-y-arm64"
+      },
+      {
+        "title": "docker buildx bake, caché exportada y atestaciones",
+        "fragment": "tema-4-docker-buildx-bake-cache-exportada-y-atestaciones"
       }
     ],
     "13": [

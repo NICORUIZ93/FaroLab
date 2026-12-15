@@ -630,37 +630,48 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Auditoría de disco (docker system df) y limpieza segura sin accidentes",
+     "title": "Montajes de caché: RUN --mount=type=cache",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-auditoria-de-disco-docker-system-df-y-limpieza-segura-sin-accidentes"
+      "fragment": "tema-1-montajes-de-cache-run-mount-type-cache"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Monitoreo de contenedores en producción: docker events, stats y cAdvisor",
+     "title": "Secretos al construir: RUN --mount=type=secret",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-monitoreo-de-contenedores-en-produccion-docker-events-stats-y-cadvisor"
+      "fragment": "tema-2-secretos-al-construir-run-mount-type-secret"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Del contenedor único a orquestación: cuándo Compose basta y cuándo saltar a Kubernetes",
+     "title": "Imágenes multiplataforma: amd64 y arm64",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-del-contenedor-unico-a-orquestacion-cuando-compose-basta-y-cuando-saltar-a-kubernetes"
+      "fragment": "tema-3-imagenes-multiplataforma-amd64-y-arm64"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "docker buildx bake, caché exportada y atestaciones",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-docker-buildx-bake-cache-exportada-y-atestaciones"
      },
      "sources": [],
      "courseSources": []
