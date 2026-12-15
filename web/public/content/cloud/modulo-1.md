@@ -1,525 +1,575 @@
-# Módulo 1: Laboratorio DevOps con Floci: ejercicios verificables
+# Módulo 1: S3: guardar archivos en la nube
 
-Los módulos 19 a 21 explicaron cómo dividir un sistema, publicar hechos y operar servicios. Este módulo los lleva a un laboratorio local: una nube emulada donde puedes crear un bucket, enviar un mensaje a una cola, construir una imagen y reproducir infraestructura con Terraform sin una cuenta real y sin generar una factura. Floci emula AWS, Azure, GCP y OCI; aquí usaremos su emulador AWS porque es el que aparece en el Compose del repositorio y el que permite practicar los mismos comandos de la CLI de AWS.
+**Objetivo:** dominar **S3** (*Simple Storage Service*), el servicio más usado de AWS: crear buckets y subir objetos, organizarlos con prefijos, sincronizar carpetas, proteger tus archivos del borrado con el versionado, compartir un archivo con una URL temporal y publicar una página web estática.
 
-El objetivo no es memorizar comandos, sino aprender a **verificar el entorno antes de culpar al código**. La mayoría de los fallos de un laboratorio local no están en S3 ni en SQS: están en un endpoint que apunta a otro sitio, en credenciales reales que se colaron en la terminal o en un contenedor que intenta llegar a `localhost` cuando `localhost` es él mismo. Cada tema termina con una prueba que distingue esas causas.
+Necesitas Docker y la AWS CLI (capítulo 0). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/s3`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
 
-**Alcance de verificación:** los comandos y rutas se contrastaron con la documentación oficial de Floci, con la documentación de AWS, Docker y Terraform, y con `docs/floci.md` del repositorio. Este entorno de redacción no tiene la CLI de Floci ni la CLI de AWS instaladas, así que la ejecución completa queda como **revisión manual pendiente**. No presentes estas lecciones como un laboratorio ya ejecutado.
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.
+
+`s3/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/s3
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Floci desde cero: instalar, aislar y verificar · Avanzado · 45 min
+### Tema 1: Buckets y objetos: la base de S3 · Básico · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al finalizar este tema podrás: instalar la CLI de Floci, iniciar el emulador local, comprobar su endpoint de salud y ejecutar un script de verificación en Node.js que rechaza cualquier endpoint que no sea local. Conocimiento previo: terminal, Docker o Podman en ejecución, Node.js 22 o superior y nociones de variables de entorno.
+S3 no es un disco con carpetas: es un almacén de **objetos**. Solo hay dos conceptos:
 
-**Problema real:** Ejecutar pruebas de integración o scripts de Terraform creyendo que apuntan al emulador local cuando `AWS_ENDPOINT_URL` quedó vacío o sobreescrito por un perfil real crea buckets y colas facturables en la cuenta AWS corporativa o falla con errores confusos de permisos.
+- **Bucket**: un contenedor con nombre. El nombre es **único en todo el mundo** (en AWS real nadie más puede usar el mismo), solo admite minúsculas, números y guiones, y tiene entre 3 y 63 caracteres.
+- **Objeto**: un archivo guardado dentro de un bucket, identificado por su **clave** (*key*), que es su nombre completo, por ejemplo `catalogo/zapatos.json`. Además del contenido lleva **metadatos**: tipo de contenido, tamaño, fecha, una huella (`ETag`) y los que tú agregues.
 
-**Modelo mental:** Antes de probar lógica de aplicación, la terminal debe funcionar como una compuerta de aislamiento explícito: `eval $(floci env)` fija el endpoint local y credenciales ficticias, y una función validadora (`validarEndpoint`) garantiza en código que ninguna petición salga hacia `amazonaws.com`.
+Los comandos de la CLI vienen en dos niveles:
 
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  T["Terminal"] -->|"floci start"| D["Docker o Podman"]
-  D --> E["Emulador AWS<br/>:4566"]
-  T -->|"eval $(floci env)"| V["AWS_ENDPOINT_URL<br/>credenciales test"]
-  V --> C["AWS CLI / SDK / Terraform"]
-  C -->|"HTTP local"| E
-  E -->|"health"| H["/_localstack/health"]
+- `aws s3 …`: comandos cómodos y de alto nivel (`mb`, `cp`, `ls`, `rm`, `sync`), parecidos a los de una terminal.
+- `aws s3api …`: una orden por cada operación de la API de S3. Más largos, pero dan acceso a todo (metadatos, versiones, políticas).
+
+Un objeto puede pesar de 0 bytes a 5 TB. Su contenido no se edita: para cambiarlo se **sube de nuevo** con la misma clave y S3 reemplaza el objeto entero.
+
+#### Ejemplos
+
+```animacion
+fl01-objetos
 ```
 
-1. **Arranque aislado del emulador:** Al ejecutar `floci start` desde la terminal, Docker o Podman levanta el contenedor del emulador AWS exponiendo su API compatible en el puerto `:4566`.
-2. **Redirección de entorno en la shell:** Correr `eval $(floci env)` exporta `AWS_ENDPOINT_URL` y las credenciales ficticias `test`, logrando que `AWS CLI`, SDKs y Terraform envíen tráfico HTTP local a `:4566` sin tocar ninguna cuenta real de AWS.
-3. **Verificación de salud antes de trabajar:** Consultar el endpoint de salud (`/_localstack/health`) confirma que los servicios internos terminaron de arrancar y están listos para recibir comandos.
+![Captura real: se crea un bucket, se sube un archivo y head-object muestra su tipo de contenido y su metadato](./figures/m01-tema1-terminal.png)
 
-#### Conceptos clave
-- **Aislamiento de endpoint:** Práctica de validar explícitamente que `AWS_ENDPOINT_URL` apunte a hosts permitidos (`localhost`, `127.0.0.1`, `aws-local`) antes de ejecutar operaciones SDK.
-- **Endpoint de salud (`/_localstack/health`):** Ruta HTTP local que expone el estado de inicialización de los servicios emulados dentro del contenedor.
-- **Credenciales ficticias (`test`/`test`):** Pares clave-secreto requeridos sintácticamente por la firma SigV4 de AWS CLI y SDKs sin otorgar acceso a cuentas reales.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Bucket | Agrupa objetos y es la unidad de permisos y configuración | No hay dónde guardar nada |
+| Clave (*key*) | El nombre único de cada objeto dentro del bucket | No puedes pedir ni reemplazar un objeto concreto |
+| Metadatos | Describen el objeto (tipo, tamaño, datos propios) | El navegador no sabe si es HTML, imagen o texto |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
-
-> **Trampa común:** Abrir una nueva pestaña de terminal sin volver a ejecutar `eval $(floci env)` o tener `AWS_PROFILE` exportado en el shell, haciendo que el SDK ignore el endpoint local o intente resolver perfiles de `~/.aws/credentials`.
+**Ejemplo 1 · Tu primer bucket y tu primer objeto**
 
 ```bash
-mkdir -p laboratorio-floci/modulo-22/tema-1-entorno/{src,test,scripts}
-cd laboratorio-floci/modulo-22/tema-1-entorno
-npm init -y
-npm pkg set type=module
-curl --fail --location --show-error --output floci-install.sh https://floci.io/install.sh
-less floci-install.sh
-sh floci-install.sh
-floci --version
+aws s3 mb s3://tienda-aurora
+echo "Zapatillas Aurora, talla 40" > zapatillas.txt
+aws s3 cp zapatillas.txt s3://tienda-aurora/zapatillas.txt --no-progress
+aws s3 ls s3://tienda-aurora/
 ```
+
+```salida
+make_bucket: tienda-aurora
+upload: ./zapatillas.txt to s3://tienda-aurora/zapatillas.txt
+2026-12-15 16:07:04         28 zapatillas.txt
+```
+
+`mb` (*make bucket*) crea el bucket, `cp` copia un archivo local a S3 y `ls` lista el contenido: la fecha, el tamaño en bytes y la clave. `--no-progress` quita la barra de avance, que ensucia la salida.
+
+**Ejemplo 2 · Bajar, leer y borrar**
 
 ```bash
-floci doctor
-floci start
-eval $(floci env)
-printf 'AWS_ENDPOINT_URL=%s
-' "$AWS_ENDPOINT_URL"
-curl --fail --show-error http://localhost:4566/_localstack/health
+aws s3 cp s3://tienda-aurora/zapatillas.txt copia.txt --no-progress
+cat copia.txt
+aws s3 rm s3://tienda-aurora/zapatillas.txt
+aws s3 ls s3://tienda-aurora/ | wc -l
 ```
 
-```javascript
-// Valida que el laboratorio apunte a un endpoint local y consulta su salud.
-const HOSTS_PERMITIDOS = new Set(['localhost', '127.0.0.1', 'aws-local', 'host.docker.internal']);
-
-export function validarEndpoint(endpoint) {
-  if (!endpoint) throw new Error('AWS_ENDPOINT_URL no está definido');
-  if (/amazonaws\.com/i.test(endpoint)) {
-    throw new Error(`endpoint real detectado: ${endpoint}`);
-  }
-  const url = new URL(endpoint);
-  if (!HOSTS_PERMITIDOS.has(url.hostname)) {
-    throw new Error(`host no permitido para el laboratorio: ${url.hostname}`);
-  }
-  return url;
-}
-
-export async function verificarSalud({ endpoint, fetchImpl = fetch }) {
-  const url = validarEndpoint(endpoint);
-  const respuesta = await fetchImpl(new URL('/_localstack/health', url));
-  if (!respuesta.ok) {
-    throw new Error(`salud falló (${respuesta.status}) en ${url.origin}`);
-  }
-  const cuerpo = await respuesta.json();
-  return { origen: url.origin, servicios: cuerpo.services ?? {} };
-}
+```salida
+download: s3://tienda-aurora/zapatillas.txt to ./copia.txt
+Zapatillas Aurora, talla 40
+delete: s3://tienda-aurora/zapatillas.txt
+0
 ```
 
-```javascript
-import { verificarSalud } from '../src/verificar.mjs';
+`cp` funciona en los dos sentidos: del disco a S3, de S3 al disco o entre buckets. Después de `rm`, el bucket queda vacío y `wc -l` cuenta cero líneas.
 
-const resultado = await verificarSalud({ endpoint: process.env.AWS_ENDPOINT_URL });
-console.log(JSON.stringify(resultado, null, 2));
-```
+**Ejemplo 3 · Los metadatos de un objeto**
 
-```javascript
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { validarEndpoint, verificarSalud } from '../src/verificar.mjs';
-
-test('rechaza un endpoint de AWS real', () => {
-  assert.throws(() => validarEndpoint('https://s3.us-east-1.amazonaws.com'), /endpoint real/);
-});
-
-test('acepta un endpoint local y conserva el puerto', () => {
-  const url = validarEndpoint('http://localhost:4566');
-  assert.equal(url.hostname, 'localhost');
-  assert.equal(url.port, '4566');
-});
-
-test('incluye el origen cuando la salud falla', async () => {
-  const fetchImpl = async () => ({ ok: false, status: 404 });
-  await assert.rejects(
-    () => verificarSalud({ endpoint: 'http://localhost:4567', fetchImpl }),
-    /salud falló \(404\) en http:\/\/localhost:4567/,
-  );
-});
-```
-
-#### Ejercicio verificable 1
-Ejecuta la suite unitaria con `node --test` en `tema-1-entorno` y luego prueba `validarEndpoint('https://s3.us-east-1.amazonaws.com')` desde Node para comprobar que aborta antes de enviar tráfico de red.
-
-**Respuesta esperada:** Los tres tests en `node --test` pasan con estado `pass` y la invocación contra el dominio real lanza `Error: endpoint real detectado: https://s3.us-east-1.amazonaws.com`.
-
-</details>
-
-### Tema 2: S3 y diagnóstico de red: objetos, metadatos y errores · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: crear un bucket S3, subir un objeto con metadatos personalizados, consultarlo con `head-object` y clasificar sistemáticamente los errores más frecuentes de S3 (`NoSuchBucket`, `AccessDenied`, `SignatureDoesNotMatch`, `PermanentRedirect`, `ECONNREFUSED`) en causa probable y acción. Conocimiento previo: Tema 1, CLI de AWS instalada y el emulador en ejecución.
-
-**Problema real:** Cuando una aplicación falla al leer o escribir en S3, los desarrolladores suelen asumir un bug de código o de permisos IAM cuando la causa real puede ser un puerto caído (`ECONNREFUSED`), una región distinta (`PermanentRedirect`) o un bucket no inicializado (`NoSuchBucket`).
-
-**Modelo mental:** Diagnosticar errores de almacenamiento en la nube sigue un árbol de descarte de cuatro capas de red a dato: conectividad HTTP al endpoint -> validez de firma SigV4 y región -> existencia del contenedor/bucket -> existencia exacta de la clave y metadatos del objeto.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart TD
-  E["Error al operar S3"] --> A{"¿Responde el endpoint?"}
-  A -->|"no"| A1["Revisa floci start, puerto y red del contenedor"]
-  A -->|"sí"| B{"¿Firma o permisos?"}
-  B -->|"SignatureDoesNotMatch / AccessDenied"| B1["Revisa credenciales test/test y región"]
-  B -->|"firma correcta"| C{"¿Existe el bucket?"}
-  C -->|"NoSuchBucket"| C1["Crea el bucket o corrige el nombre"]
-  C -->|"existe"| D{"¿Existe la clave?"}
-  D -->|"404 en head-object"| D1["Revisa prefijo y clave exacta"]
-  D -->|"existe"| F["Revisa metadatos y contenido"]
-```
-
-1. **Diagnóstico por capas desde red hasta objeto:** Ante un error en S3, primero descartas conectividad (¿responde `:4566`? Si no, revisas `floci start`, puerto y red del contenedor) y después firmas/permisos (`SignatureDoesNotMatch` o `AccessDenied` apuntan a credenciales `test/test` o región equivocada).
-2. **Verificación de existencia de recursos:** Superada la autenticación, compruebas si falla el bucket (`NoSuchBucket` → créalo o corrige el nombre) o la clave exacta (`404` en `head-object` → revisa prefijo y nombre).
-3. **Inspección de contenido como último paso:** Solo cuando red, firma, bucket y clave están confirmados revisas metadatos y cuerpo del objeto, ahorrando horas de prueba y error desordenado.
-
-#### Conceptos clave
-- **`head-object`:** Operación ligera de la API S3 que recupera únicamente encabezados HTTP y metadatos personalizados (`x-amz-meta-*`) sin descargar el cuerpo del objeto.
-- **`SignatureDoesNotMatch`:** Error devuelto por S3 cuando la firma criptográfica SigV4 calculada por el cliente no coincide con la esperada por el servidor (clave secreta, región o payload).
-- **Prefijo en S3:** Subcadena inicial de la clave de un objeto (por ejemplo `envios/`) que simula carpetas lógicas aunque S3 almacena objetos en un espacio plano.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Confundir `NoSuchBucket` con un error `404` de clave inexistente en `head-object`, o añadir una barra inicial `/` en `--key /envios/RF-1.json` creando una ruta distinta a `envios/RF-1.json`.
+`aws s3api put-object` sube un objeto y deja fijar su tipo de contenido y metadatos propios (`--metadata`). `head-object` los lee **sin descargar** el contenido:
 
 ```bash
-mkdir -p laboratorio-floci/modulo-22/tema-2-s3/{src,test,datos}
-cd laboratorio-floci/modulo-22/tema-2-s3
-npm init -y
-npm pkg set type=module
-floci start
-eval $(floci env)
-aws s3 mb s3://reparto-labs
-printf '{"envio":"RF-1","estado":"confirmado"}
-' > datos/RF-1.json
-aws s3 cp datos/RF-1.json s3://reparto-labs/envios/RF-1.json
-aws s3 ls s3://reparto-labs/envios/
+echo '{"sku": "ZA-40", "precio": 189900}' > zapatillas.json
+aws s3api put-object --bucket tienda-aurora --key catalogo/zapatillas.json --body zapatillas.json --content-type application/json --metadata proyecto=aurora,origen=taller > /dev/null
+aws s3api head-object --bucket tienda-aurora --key catalogo/zapatillas.json --query '{tipo: ContentType, bytes: ContentLength, metadatos: Metadata}'
 ```
 
-```javascript
-// Traduce errores frecuentes de S3 a una causa probable y una acción.
-const GUIA = {
-  NoSuchBucket: ({ bucket }) => `El bucket "${bucket}" no existe en este endpoint.`,
-  AccessDenied: ({ bucket }) => `Acceso denegado a "${bucket}": revisa credenciales y política.`,
-  SignatureDoesNotMatch: () => 'La firma no coincide: revisa clave secreta, región y cuerpo enviado.',
-  PermanentRedirect: ({ region }) => `La petición llegó a otra región; configura ${region}.`,
-  ECONNREFUSED: ({ endpoint }) => `No hay nada escuchando en ${endpoint}; inicia Floci o corrige el puerto.`,
-};
-
-export function explicarErrorS3(error, contexto) {
-  const nombre = error?.name ?? error?.code ?? 'ErrorDesconocido';
-  const guia = GUIA[nombre];
-  return {
-    nombre,
-    endpoint: contexto.endpoint,
-    bucket: contexto.bucket,
-    key: contexto.key,
-    detalle: guia ? guia(contexto) : `Error no clasificado: ${error?.message ?? nombre}`,
-  };
-}
-```
-
-```javascript
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { explicarErrorS3 } from '../src/diagnostico.mjs';
-
-const contexto = { endpoint: 'http://localhost:4566', bucket: 'reparto-labs', key: 'envios/RF-1.json' };
-
-test('un bucket inexistente se explica con su nombre', () => {
-  const salida = explicarErrorS3({ name: 'NoSuchBucket' }, contexto);
-  assert.match(salida.detalle, /reparto-labs/);
-});
-
-test('una firma incorrecta no se confunde con permisos', () => {
-  const salida = explicarErrorS3({ name: 'SignatureDoesNotMatch' }, contexto);
-  assert.match(salida.detalle, /firma/i);
-  assert.doesNotMatch(salida.detalle, /política/i);
-});
-
-test('una conexión rechazada muestra el endpoint', () => {
-  const salida = explicarErrorS3({ code: 'ECONNREFUSED' }, contexto);
-  assert.match(salida.detalle, /localhost:4566/);
-});
-
-test('un error desconocido conserva el mensaje original', () => {
-  const salida = explicarErrorS3({ name: 'AlgoRaro', message: 'respuesta inesperada' }, contexto);
-  assert.match(salida.detalle, /respuesta inesperada/);
-});
-```
-
-```bash
-aws s3api put-object \
-  --bucket reparto-labs \
-  --key envios/RF-1.json \
-  --body datos/RF-1.json \
-  --metadata origen=laboratorio,tema=s3
-aws s3api head-object \
-  --bucket reparto-labs \
-  --key envios/RF-1.json \
-  --query 'Metadata'
-node --test
-```
-
-#### Ejercicio verificable 2
-Sube `datos/RF-1.json` con `--metadata origen=laboratorio,tema=s3`, ejecuta `aws s3api head-object --bucket reparto-labs --key envios/RF-1.json --query 'Metadata'` y corre `node --test` para validar los cuatro casos de `explicarErrorS3`.
-
-**Respuesta esperada:** `head-object` devuelve `{"origen": "laboratorio", "tema": "s3"}` y `node --test` reporta los 4 tests en estado `pass` clasificando correctamente `NoSuchBucket`, `SignatureDoesNotMatch`, `ECONNREFUSED` y errores desconocidos.
-
-</details>
-
-### Tema 3: Contenedores y CI: una imagen que se prueba contra Floci · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: empaquetar una prueba de humo en una imagen Docker sin dependencias externas, esperar activamente a que el endpoint de salud de Floci responda desde otro contenedor dentro de la red de Compose y diagnosticar fallos de resolución de nombres. Conocimiento previo: Temas 1 y 2, Docker y Docker Compose instalados.
-
-**Problema real:** Un error clásico en pipelines con Docker Compose es asumir que porque el contenedor del emulador o base de datos ya inició (`depends_on`), la API HTTP ya escucha peticiones, provocando fallos intermitentes (`ECONNREFUSED`) o llamadas erróneas a `localhost` desde dentro de otro contenedor.
-
-**Modelo mental:** Dentro de un contenedor Docker, `localhost` apunta al propio contenedor y no al host ni a contenedores vecinos; la comunicación entre servicios usa el nombre del servicio Compose (`http://aws-local:4566`), y la disponibilidad real solo se confirma haciendo polling sobre el endpoint de salud (`esperarSalud`).
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  B["docker compose build"] --> I["Imagen del verificador"]
-  F["Servicio aws-local<br/>Floci :4566"] --> N["Red de Compose"]
-  I --> N
-  N --> T["Pruebas dentro del contenedor"]
-  T -->|"verde"| R["Informe / artefacto"]
-  T -->|"rojo"| L["Logs y limpieza"]
-  L --> D["docker compose down -v"]
-```
-
-1. **Empaquetado y red aislada de Compose:** `docker compose build` construye la imagen del verificador y la conecta, junto con el servicio `aws-local` (`Floci :4566`), dentro de la red interna de Compose donde ambos se resuelven por nombre de servicio.
-2. **Ejecución de pruebas reproducibles:** Las pruebas corren dentro del contenedor verificador contra Floci sin depender de dependencias instaladas en la máquina anfitriona.
-3. **Salida limpia en éxito o fallo:** Si las pruebas pasan (`verde`) se genera el informe o artefacto; si fallan (`rojo`) se recolectan logs y siempre se cierra con `docker compose down -v` para borrar contenedores y volúmenes temporales.
-
-#### Conceptos clave
-- **Red de Docker Compose:** Red bridge aislada donde cada servicio declarado en `docker-compose.yml` es resoluble por su nombre de servicio mediante DNS interno.
-- **Sondeo de disponibilidad (Readiness polling):** Bucle acotado de reintentos con espera exponencial o fija hasta que una API responde HTTP `200`, distinto al arranque del proceso.
-- **Prueba de humo (Smoke test):** Verificación mínima y rápida que confirma que el entorno integrado responde antes de ejecutar suites extensas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Configurar `AWS_ENDPOINT_URL=http://localhost:4566` dentro de un contenedor de pruebas en Compose en lugar de `http://aws-local:4566`, haciendo que el verificador intente conectarse a sí mismo y agote los reintentos con `ECONNREFUSED`.
-
-```bash
-mkdir -p laboratorio-floci/modulo-22/tema-3-contenedor/{src,test}
-cd laboratorio-floci/modulo-22/tema-3-contenedor
-npm init -y
-npm pkg set type=module
-docker --version
-docker compose version
-```
-
-```javascript
-// Espera a que la salud responda; no confunde "contenedor iniciado" con "API lista".
-export async function esperarSalud({
-  endpoint,
-  intentos = 30,
-  esperaMs = 500,
-  fetchImpl = fetch,
-  dormir = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-}) {
-  let ultimoError;
-  for (let intento = 1; intento <= intentos; intento += 1) {
-    try {
-      const respuesta = await fetchImpl(new URL('/_localstack/health', endpoint));
-      if (respuesta.ok) return { intento, endpoint };
-      ultimoError = new Error(`HTTP ${respuesta.status}`);
-    } catch (error) {
-      ultimoError = error;
+```salida
+{
+    "tipo": "application/json",
+    "bytes": 35,
+    "metadatos": {
+        "origen": "taller",
+        "proyecto": "aurora"
     }
-    if (intento < intentos) await dormir(esperaMs);
-  }
-  throw new Error(`salud no disponible en ${endpoint}: ${ultimoError?.message}`);
 }
 ```
 
-```javascript
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { esperarSalud } from '../src/esperar.mjs';
+El **tipo de contenido** (`ContentType`) es lo que el navegador usa para decidir cómo mostrar el archivo, y los metadatos propios son pares `clave=valor` que tú inventas. Los listados por `ls` no los muestran; hay que pedirlos con `head-object`.
 
-test('reintenta hasta que la salud responde', async () => {
-  let llamadas = 0;
-  const fetchImpl = async () => {
-    llamadas += 1;
-    if (llamadas < 3) throw new Error('ECONNREFUSED');
-    return { ok: true, status: 200 };
-  };
-  const resultado = await esperarSalud({
-    endpoint: 'http://aws-local:4566',
-    fetchImpl,
-    dormir: async () => {},
-  });
-  assert.equal(resultado.intento, 3);
-  assert.equal(llamadas, 3);
-});
-
-test('falla con el endpoint cuando se agotan los intentos', async () => {
-  await assert.rejects(
-    () => esperarSalud({
-      endpoint: 'http://aws-local:4566',
-      intentos: 2,
-      fetchImpl: async () => { throw new Error('ECONNREFUSED'); },
-      dormir: async () => {},
-    }),
-    /salud no disponible en http:\/\/aws-local:4566/,
-  );
-});
-```
-
-```javascript
-import test from 'node:test';
-import { esperarSalud } from '../src/esperar.mjs';
-
-test('el contenedor alcanza Floci por el nombre del servicio', async () => {
-  const endpoint = process.env.AWS_ENDPOINT_URL;
-  const resultado = await esperarSalud({ endpoint, intentos: 10, esperaMs: 200 });
-  assert.equal(resultado.endpoint, 'http://aws-local:4566');
-});
-```
-
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package.json ./
-COPY src ./src
-COPY test ./test
-CMD ["node", "--test"]
-```
-
-#### Ejercicio verificable 3
-Construye la imagen del verificador con `docker build -t verificador-floci .` y ejecuta las pruebas unitarias de `esperarSalud` con `docker run --rm verificador-floci` (o conectado a la red de Compose con `-e AWS_ENDPOINT_URL=http://aws-local:4566`).
-
-**Respuesta esperada:** La imagen construye sin instalar paquetes externos (`npm` vacío) y `node --test` confirma que `esperarSalud` reintenta ante `ECONNREFUSED`, resuelve al tercer intento y lanza el mensaje con el endpoint exacto cuando agota intentos.
-
-</details>
-
-### Tema 4: Terraform, SQS y operación: infraestructura reproducible y ejercicios · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: declarar un bucket S3 y una cola SQS en Terraform apuntando a Floci, revisar y guardar un plan de ejecución, aplicar la infraestructura, enviar y consumir un mensaje JSON con AWS CLI y destruir todos los recursos sin dejar residuos. Conocimiento previo: Temas 1 a 3, Terraform instalado y el emulador en ejecución.
-
-**Problema real:** Ejecutar `terraform apply` contra un emulador local sin las banderas de omisión de metadatos (`skip_credentials_validation`, `s3_use_path_style`) bloquea el `plan` durante minutos intentando contactar al servicio STS o IMDS de AWS real, o falla al resolver subdominios `<bucket>.localhost`.
-
-**Modelo mental:** Terraform gestiona un grafo de estado declarativo (`plan` -> `apply` -> `output` -> `destroy`) donde el bloque `provider "aws"` traduce llamadas CRUD hacia `http://localhost:4566` usando acceso *path-style* para S3, manteniendo idempotencia entre infraestructura y estado guardado.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  H["main.tf"] --> P["terraform plan"]
-  P --> S["Estado local"]
-  P --> A["terraform apply"]
-  A --> R["Provider AWS"]
-  R -->|"endpoints"| F["Floci :4566"]
-  F --> Q["SQS"]
-  F --> B["S3"]
-  A --> O["Outputs"]
-  D["terraform destroy"] --> R
-```
-
-1. **Planificación y estado declarativo:** `terraform plan` lee `main.tf` y lo compara contra el estado local (`terraform.tfstate`) para previsualizar exactamente qué recursos se crearán o modificarán antes de ejecutar cambios.
-2. **Aprovisionamiento contra Floci `:4566`:** Al ejecutar `terraform apply`, el `Provider AWS` redirige sus *endpoints* hacia `Floci :4566`, aprovisiona las colas `SQS` y buckets `S3` declarados y expone sus URLs/ARNs en `Outputs`.
-3. **Destrucción reproducible:** Cuando termina el ejercicio o la prueba, `terraform destroy` usa el mismo proveedor y estado para desmontar cada recurso creado sin dejar residuos.
-
-#### Conceptos clave
-- **`s3_use_path_style`:** Opción del proveedor AWS de Terraform que envía peticiones a `http://localhost:4566/<bucket>` en lugar de `<bucket>.localhost:4566`, evitando fallos de resolución DNS local.
-- **Plan guardado (`-out=laboratorio.tfplan`):** Instantánea binaria del plan revisado que garantiza que `terraform apply` ejecutará exactamente los cambios aprobados y no otros posteriores.
-- **Ciclo completo IaC (`apply` / `destroy`):** Validación de punta a punta que demuestra no solo que la infraestructura se crea de cero, sino también que puede desmontarse limpiamente sin dependencias colgadas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Omitir `s3_use_path_style = true` o `skip_requesting_account_id = true` en el bloque `provider "aws"` al trabajar con emuladores locales, o ejecutar `terraform destroy` sin comprobar que el bucket S3 esté vacío cuando no se habilitó `force_destroy`.
+**Ejemplo 4 · Las reglas de los nombres**
 
 ```bash
-mkdir -p laboratorio-floci/modulo-22/tema-4-terraform
-cd laboratorio-floci/modulo-22/tema-4-terraform
-terraform version
-floci start
-eval $(floci env)
-curl --fail --show-error http://localhost:4566/_localstack/health
+aws s3 mb s3://Tienda_Aurora
+aws s3 rb s3://Tienda_Aurora
+aws s3 mb s3://tienda-aurora 2>&1 | cut -c1-60
+aws s3 ls | awk '{print $3}'
 ```
 
-```hcl
-terraform {
-  required_version = ">= 1.6"
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
+```salida
+make_bucket: Tienda_Aurora
+remove_bucket: Tienda_Aurora
+make_bucket: tienda-aurora
+tienda-aurora
+```
 
-provider "aws" {
-  region                      = "us-east-1"
-  access_key                  = "test"
-  secret_key                  = "test"
-  skip_credentials_validation = true
-  skip_metadata_api_check     = true
-  skip_requesting_account_id  = true
-  s3_use_path_style           = true
+En AWS real, `Tienda_Aurora` se rechaza (`InvalidBucketName`: nada de mayúsculas ni guion bajo). **Floci es más permisivo y lo acepta**: no valida los nombres. Cuídalos tú desde el principio (minúsculas, números y guiones) para que tu código funcione también contra AWS. Repetir el nombre de un bucket que ya es tuyo no da error en `us-east-1`; en AWS real, el nombre debe ser único en todo el planeta, por eso se suele añadir el número de cuenta o el nombre de la empresa.
 
-  endpoints {
-    s3  = "http://localhost:4566"
-    sqs = "http://localhost:4566"
-  }
-}
+#### Comprueba que funciona
 
-resource "aws_s3_bucket" "evidencias" {
-  bucket = "reparto-evidencias-tf"
-}
+1. Crea un bucket con tu propio nombre, sube un archivo y confirma con `aws s3 ls s3://tu-bucket/` que aparece.
+2. Ejecuta `head-object` sobre el archivo y localiza su `ContentType`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si borras un bucket que todavía tiene objetos (`aws s3 rb s3://tienda-aurora`). Ejecútalo: S3 se niega con `BucketNotEmpty`. Vacíalo con `aws s3 rm s3://tienda-aurora --recursive` y bórralo de nuevo.
 
-resource "aws_sqs_queue" "eventos" {
-  name = "reparto-eventos"
-}
+**Si no ves eso:** si `mb` dice `Could not connect to the endpoint URL`, Floci no está corriendo (`docker compose up -d`); si dice `Unable to locate credentials`, repite los `export` del Punto de partida en esta terminal.
 
-output "cola_url" {
-  value = aws_sqs_queue.eventos.url
+### Tema 2: Prefijos, sincronización y listados grandes · Intermedio · 45 min
+
+#### Explicación
+
+En S3 **no existen las carpetas**. La clave `catalogo/zapatillas.json` es un solo texto largo; la barra `/` es un carácter más. La consola y la CLI *simulan* carpetas agrupando las claves que empiezan igual: ese comienzo común se llama **prefijo**. Por eso crear una carpeta «vacía» no es necesario y borrar una carpeta es borrar todos los objetos que comparten el prefijo.
+
+Tres herramientas para trabajar con muchos objetos:
+
+- **`sync`**: compara una carpeta local con un prefijo de S3 y copia solo lo que cambió. Es la forma de subir un sitio web o respaldar una carpeta.
+- **`--recursive`**: aplica `cp`, `rm` o `ls` a todo lo que cuelga de un prefijo.
+- **Paginación**: S3 devuelve como máximo 1000 objetos por consulta. Con `--max-items` pides trozos y con el *token* de continuación pides el siguiente.
+
+#### Ejemplos
+
+```animacion
+fl01-prefijos
+```
+
+![Captura real: sync sube una carpeta con subcarpetas y ls --recursive muestra las claves con prefijo y el total de objetos](./figures/m01-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Prefijo | Agrupa claves sin necesitar carpetas reales | Todo queda en una lista plana inmanejable |
+| `sync` | Copia solo las diferencias | Subes todo cada vez, aunque nada cambió |
+| `--delimiter /` | Pide el nivel de «carpeta» y no todo el árbol | Un listado trae miles de claves de golpe |
+
+**Ejemplo 1 · Una carpeta de catálogo para subir**
+
+```bash
+mkdir -p catalogo/zapatos catalogo/camisetas
+echo "Zapatilla Aurora" > catalogo/zapatos/aurora.txt
+echo "Bota Montaña" > catalogo/zapatos/montana.txt
+echo "Camiseta Faro" > catalogo/camisetas/faro.txt
+echo "Catalogo 2026" > catalogo/indice.txt
+aws s3 sync catalogo s3://tienda-aurora/catalogo/ --no-progress | sort
+aws s3 ls s3://tienda-aurora/catalogo/ --recursive --summarize | tail -n 2
+```
+
+```salida
+upload: catalogo/camisetas/faro.txt to s3://tienda-aurora/catalogo/camisetas/faro.txt
+upload: catalogo/indice.txt to s3://tienda-aurora/catalogo/indice.txt
+upload: catalogo/zapatos/aurora.txt to s3://tienda-aurora/catalogo/zapatos/aurora.txt
+upload: catalogo/zapatos/montana.txt to s3://tienda-aurora/catalogo/zapatos/montana.txt
+Total Objects: 5
+   Total Size: 94
+```
+
+`sync` recorre la carpeta `catalogo` y sube cada archivo con su ruta como prefijo. La opción `--summarize` añade al final el total de objetos y de bytes.
+
+**Ejemplo 2 · Solo lo que cambió**
+
+```bash
+aws s3 sync catalogo s3://tienda-aurora/catalogo/ --no-progress | wc -l
+echo "Chaqueta Cumbre" > catalogo/camisetas/cumbre.txt
+aws s3 sync catalogo s3://tienda-aurora/catalogo/ --no-progress
+```
+
+```salida
+4
+upload: catalogo/camisetas/cumbre.txt to s3://tienda-aurora/catalogo/camisetas/cumbre.txt
+```
+
+La segunda ejecución no sube nada (`0` líneas: todo ya estaba igual) y la tercera sube **solo** el archivo nuevo. Esa es la gracia de `sync`.
+
+**Ejemplo 3 · «Carpetas» con delimitador**
+
+```bash
+aws s3 ls s3://tienda-aurora/catalogo/
+aws s3api list-objects-v2 --bucket tienda-aurora --prefix catalogo/zapatos/ --query 'Contents[].Key' --output text
+```
+
+```salida
+                           PRE camisetas/
+                           PRE zapatos/
+2026-12-15 16:07:09         14 indice.txt
+2026-12-15 16:07:06         35 zapatillas.json
+catalogo/zapatos/aurora.txt	catalogo/zapatos/montana.txt
+```
+
+`ls` sin `--recursive` muestra un nivel: las «carpetas» aparecen como `PRE` (prefijo) y los objetos sueltos con su tamaño. `--prefix` pide solo las claves que empiezan por ese texto.
+
+**Ejemplo 4 · Listados por páginas**
+
+```bash
+aws s3api list-objects-v2 --bucket tienda-aurora --prefix catalogo/ --max-keys 2 --query '[IsTruncated, length(Contents)]' --output text
+token=$(aws s3api list-objects-v2 --bucket tienda-aurora --prefix catalogo/ --max-keys 2 --query NextContinuationToken --output text)
+aws s3api list-objects-v2 --bucket tienda-aurora --prefix catalogo/ --max-keys 2 --continuation-token "$token" --query 'Contents[].Key' --output text
+aws s3api list-objects-v2 --bucket tienda-aurora --prefix catalogo/ --query 'length(Contents)'
+```
+
+```salida
+True	2
+catalogo/indice.txt	catalogo/zapatillas.json
+6
+```
+
+`--max-keys 2` pide como máximo dos objetos por página; `IsTruncated` en `True` avisa de que **hay más** y `NextContinuationToken` es el marcador para pedir la siguiente página. La CLI de alto nivel (`aws s3 ls`) hace este trámite sola; con `s3api` y en tu propio código lo haces tú.
+
+**Ejemplo 5 · Copiar, mover y borrar por prefijo**
+
+```bash
+aws s3 cp s3://tienda-aurora/catalogo/indice.txt s3://tienda-aurora/respaldo/indice.txt --no-progress
+aws s3 mv s3://tienda-aurora/respaldo/indice.txt s3://tienda-aurora/respaldo/indice-viejo.txt --no-progress
+aws s3 rm s3://tienda-aurora/catalogo/zapatos/ --recursive | sort
+aws s3 ls s3://tienda-aurora/ --recursive | awk '{print $4}'
+```
+
+```salida
+copy: s3://tienda-aurora/catalogo/indice.txt to s3://tienda-aurora/respaldo/indice.txt
+move: s3://tienda-aurora/respaldo/indice.txt to s3://tienda-aurora/respaldo/indice-viejo.txt
+delete: s3://tienda-aurora/catalogo/zapatos/aurora.txt
+delete: s3://tienda-aurora/catalogo/zapatos/montana.txt
+catalogo/camisetas/cumbre.txt
+catalogo/camisetas/faro.txt
+catalogo/indice.txt
+catalogo/zapatillas.json
+respaldo/indice-viejo.txt
+```
+
+`mv` copia y luego borra el original. `rm --recursive` sobre un prefijo borra todo lo que cuelga de él: ya no queda `catalogo/zapatos/`, aunque nunca existió como carpeta.
+
+#### Comprueba que funciona
+
+1. Haz `sync` de una carpeta tuya a un prefijo nuevo y ejecuta `aws s3 ls … --recursive --summarize`: el total de objetos coincide con tus archivos.
+2. Ejecuta `sync` otra vez sin tocar nada y confirma que no imprime líneas.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con `aws s3 sync s3://tienda-aurora/catalogo/ bajada --no-progress` y la carpeta `bajada`, que no existe. Ejecútalo: `sync` crea la carpeta y baja todo, con la misma estructura de prefijos.
+
+**Si no ves eso:** si `sync` no sube un archivo, revisa que no esté oculto (empieza con punto) o excluido; si `ls` no muestra nada, revisa que el prefijo termine en `/`.
+
+### Tema 3: Versionado: no perder nunca un archivo · Intermedio · 40 min
+
+#### Explicación
+
+Por defecto, subir un objeto con una clave que ya existe **lo reemplaza** y lo anterior se pierde. Un `rm` equivocado también es definitivo. El **versionado** del bucket lo evita: S3 guarda **cada versión** del objeto con un identificador propio (`VersionId`).
+
+Con el versionado activado:
+
+- Subir de nuevo la misma clave crea una **versión nueva**; la anterior sigue guardada.
+- `rm` no borra nada: añade un **marcador de borrado** (*delete marker*) que hace que el objeto «parezca» eliminado. Las versiones siguen ahí.
+- Para recuperar un archivo borrado basta con **quitar el marcador**; para volver a una versión vieja, se pide por su `VersionId` o se copia encima de la actual.
+- Borrar de verdad una versión exige nombrar su `VersionId`.
+
+El costo: cada versión ocupa espacio. En AWS real se combina con reglas de ciclo de vida que borran versiones viejas (tema 4).
+
+#### Ejemplos
+
+```animacion
+fl01-versionado
+```
+
+![Captura real: dos versiones de un archivo, el marcador de borrado tras rm y la recuperación al quitarlo](./figures/m01-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Versionado | Conserva todas las versiones de cada objeto | Una subida o un `rm` equivocado pierde el dato para siempre |
+| `VersionId` | Nombra una versión concreta | No puedes pedir ni borrar una versión específica |
+| Marcador de borrado | Oculta el objeto sin destruirlo | Un `rm` sería irreversible |
+
+**Ejemplo 1 · Activar el versionado**
+
+```bash
+aws s3 mb s3://precios-aurora
+aws s3api put-bucket-versioning --bucket precios-aurora --versioning-configuration Status=Enabled
+aws s3api get-bucket-versioning --bucket precios-aurora --query Status --output text
+```
+
+```salida
+make_bucket: precios-aurora
+Enabled
+```
+
+El versionado se activa por bucket. Una vez `Enabled`, solo se puede *suspender*, nunca quitar del todo.
+
+**Ejemplo 2 · Dos versiones del mismo archivo**
+
+```bash
+echo "precio: 100" > precios.txt
+aws s3 cp precios.txt s3://precios-aurora/precios.txt --no-progress
+echo "precio: 120" > precios.txt
+aws s3 cp precios.txt s3://precios-aurora/precios.txt --no-progress
+aws s3api list-object-versions --bucket precios-aurora --query 'Versions[].[Key,IsLatest]' --output text
+aws s3 cp s3://precios-aurora/precios.txt - --no-progress
+```
+
+```salida
+upload: ./precios.txt to s3://precios-aurora/precios.txt
+upload: ./precios.txt to s3://precios-aurora/precios.txt
+precios.txt	True
+precios.txt	False
+precio: 120
+```
+
+Hay **dos** versiones de `precios.txt` (la actual es `True`, la anterior `False`). Al leer sin pedir versión, S3 entrega la más reciente: `precio: 120`.
+
+**Ejemplo 3 · Borrar no destruye**
+
+```bash
+aws s3 rm s3://precios-aurora/precios.txt
+aws s3 ls s3://precios-aurora/ | wc -l
+aws s3api list-object-versions --bucket precios-aurora --query 'length(Versions)'
+aws s3api list-object-versions --bucket precios-aurora --query 'DeleteMarkers[].[Key,IsLatest]' --output text
+```
+
+```salida
+delete: s3://precios-aurora/precios.txt
+0
+2
+precios.txt	True
+```
+
+Para `ls` el archivo ya no existe (0 líneas), pero las dos versiones siguen guardadas y hay un **marcador de borrado** como versión más reciente.
+
+**Ejemplo 4 · Recuperar el archivo borrado**
+
+```bash
+marca=$(aws s3api list-object-versions --bucket precios-aurora --query 'DeleteMarkers[0].VersionId' --output text)
+aws s3api delete-object --bucket precios-aurora --key precios.txt --version-id "$marca" > /dev/null
+aws s3 ls s3://precios-aurora/ | wc -l
+aws s3 cp s3://precios-aurora/precios.txt - --no-progress
+```
+
+```salida
+1
+precio: 120
+```
+
+Borrar **el marcador** (nombrándolo por su `VersionId`) hace reaparecer el objeto. Recuperaste el archivo sin restaurar ninguna copia de seguridad.
+
+**Ejemplo 5 · Volver a una versión anterior**
+
+```bash
+vieja=$(aws s3api list-object-versions --bucket precios-aurora --query 'Versions[?IsLatest==`false`].VersionId | [0]' --output text)
+aws s3api get-object --bucket precios-aurora --key precios.txt --version-id "$vieja" vieja.txt > /dev/null
+cat vieja.txt
+```
+
+```salida
+precio: 100
+```
+
+Pedir una versión por su `VersionId` entrega `precio: 100`, el contenido original, aunque la versión actual diga otra cosa. `Versions[?IsLatest==\`false\`]` es un filtro de `--query` que elige las que no son la actual.
+
+#### Comprueba que funciona
+
+1. Activa el versionado en un bucket tuyo, sube tres veces el mismo archivo con contenidos distintos y cuenta las versiones con `list-object-versions`.
+2. Borra el archivo con `rm` y recupéralo quitando el marcador de borrado.
+3. **Rompe y comprueba · 2 min:** predice si `aws s3 rb s3://precios-aurora --force` puede borrar un bucket con versiones. Ejecútalo: da `BucketNotEmpty … You must delete all versions`. Un bucket con versionado solo se borra después de eliminar **todas** las versiones y marcadores.
+
+**Si no ves eso:** si `list-object-versions` no muestra versiones, el versionado no estaba activado cuando subiste el archivo (los objetos anteriores quedan con versión `null`).
+
+### Tema 4: Compartir, proteger y publicar · Experto · 45 min
+
+#### Explicación
+
+Por defecto un bucket es **privado**: solo tu cuenta puede leer sus objetos. Hay tres formas de abrirlo a otras personas, de más a menos controlada:
+
+1. **URL prefirmada** (*presigned URL*): un enlace temporal que firma tu cuenta para **un objeto concreto**. Quien lo tenga puede descargarlo hasta que venza, sin tener cuenta ni credenciales. Es la forma correcta de compartir un archivo privado.
+2. **Política de bucket** (*bucket policy*): un documento JSON que declara quién puede hacer qué sobre el bucket (`Principal`, `Action`, `Resource`). Una política con `"Principal": "*"` lo hace público.
+3. **Hosting de sitio web estático**: S3 sirve el bucket como una página web (`index.html`).
+
+Encima de todo eso, **Block Public Access** es un interruptor de seguridad: mientras esté activo, S3 rechaza las políticas que dejarían el bucket público. Para publicar un sitio hay que apagarlo **a propósito**.
+
+Además, el **ciclo de vida** (*lifecycle*) automatiza la limpieza: «borra los objetos del prefijo `tmp/` a los 30 días».
+
+> **Dónde termina el parecido:** Floci acepta y guarda todas estas configuraciones y rechaza las políticas públicas con Block Public Access, igual que AWS. Pero **no hace cumplir** el vencimiento de las URL prefirmadas ni impide leer objetos privados sin firma; en AWS real sí. Úsalo para aprender la configuración, no para probar que algo es seguro.
+
+#### Ejemplos
+
+```animacion
+fl01-compartir
+```
+
+![Captura real: la política pública es rechazada por Block Public Access hasta que se desactiva, y la URL prefirmada descarga el archivo](./figures/m01-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| URL prefirmada | Comparte un solo objeto, por tiempo limitado, sin dar credenciales | Tendrías que hacer público el bucket entero |
+| Política de bucket | Dice quién puede hacer qué | Solo tu cuenta accede |
+| Block Public Access | Frena un bucket público por accidente | Un error en una política expone datos privados |
+| Ciclo de vida | Borra o archiva objetos viejos solo | Los datos temporales se acumulan y cuestan dinero |
+
+**Ejemplo 1 · Una URL prefirmada**
+
+```bash
+aws s3 cp zapatillas.json s3://tienda-aurora/privado/zapatillas.json --no-progress
+url=$(aws s3 presign s3://tienda-aurora/privado/zapatillas.json --expires-in 300)
+echo "$url" | sed -E 's#\?.*#?...firma...#'
+curl -s "$url"
+```
+
+```salida
+upload: ./zapatillas.json to s3://tienda-aurora/privado/zapatillas.json
+http://localhost:4566/tienda-aurora/privado/zapatillas.json?...firma...
+{"sku": "ZA-40", "precio": 189900}
+```
+
+La URL lleva en su parte final la **firma** y el vencimiento (300 segundos). Quien la reciba ve el archivo con un simple `curl` o desde el navegador, sin credenciales.
+
+**Ejemplo 2 · La política pública y Block Public Access**
+
+`s3/politica-publica.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "LecturaPublica",
+    "Effect": "Allow",
+    "Principal": "*",
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::tienda-aurora/*"
+  }]
 }
 ```
 
 ```bash
-terraform init
-terraform fmt
-terraform validate
-terraform plan -out=laboratorio.tfplan
-terraform apply laboratorio.tfplan
-terraform output -raw cola_url
+aws s3api put-bucket-policy --bucket tienda-aurora --policy file://politica-publica.json 2>&1 | sed -E 's/.*because/rechazada porque/' | cut -c1-110
+aws s3api put-public-access-block --bucket tienda-aurora --public-access-block-configuration BlockPublicPolicy=false,BlockPublicAcls=false,IgnorePublicAcls=false,RestrictPublicBuckets=false
+aws s3api put-bucket-policy --bucket tienda-aurora --policy file://politica-publica.json
+aws s3api get-bucket-policy --bucket tienda-aurora --query Policy --output text | python3 -c "import json, sys; p = json.load(sys.stdin)['Statement'][0]; print(p['Sid'], p['Effect'], p['Action'])"
+```
+
+```salida
+
+rechazada porque public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.
+LecturaPublica Allow s3:GetObject
+```
+
+La primera política se **rechaza**: Block Public Access está activo por defecto y evita que lo hagas por descuido. Solo después de apagarlo (a propósito, con `put-public-access-block`) la política se acepta. En producción, hazlo solo para buckets cuyo contenido de verdad sea público.
+
+**Ejemplo 3 · Publicar un sitio web estático**
+
+`s3/web/index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tienda Aurora</title></head>
+<body><h1>Tienda Aurora</h1><p>Zapatillas, botas y camisetas.</p></body></html>
 ```
 
 ```bash
-COLA="$(terraform output -raw cola_url)"
-aws sqs send-message \
-  --queue-url "$COLA" \
-  --message-body '{"tipo":"EntregaConfirmada","envio":"RF-1"}'
-aws sqs receive-message \
-  --queue-url "$COLA" \
-  --max-number-of-messages 1 \
-  --query 'Messages[0].Body'
-terraform destroy -auto-approve
+aws s3 mb s3://sitio-aurora
+aws s3 cp web/index.html s3://sitio-aurora/index.html --content-type text/html --no-progress
+aws s3api put-bucket-website --bucket sitio-aurora --website-configuration '{"IndexDocument": {"Suffix": "index.html"}}'
+aws s3api get-bucket-website --bucket sitio-aurora --query IndexDocument.Suffix --output text
+curl -s localhost:4566/sitio-aurora/index.html | grep -o "<h1>[^<]*</h1>"
 ```
 
-#### Ejercicio verificable 4
-Aplica `laboratorio.tfplan`, envía el mensaje `{"tipo":"EntregaConfirmada","envio":"RF-1"}` a la URL devuelta por `terraform output -raw cola_url`, léelo con `receive-message` y finalmente ejecuta `terraform destroy -auto-approve` comprobando con `terraform show` que no quedan recursos gestionados.
+```salida
+make_bucket: sitio-aurora
+upload: web/index.html to s3://sitio-aurora/index.html
+index.html
+<h1>Tienda Aurora</h1>
+```
 
-**Respuesta esperada:** `aws sqs receive-message` imprime `"{\"tipo\":\"EntregaConfirmada\",\"envio\":\"RF-1\"}"`, `terraform destroy` reporta `Destroy complete! Resources: 2 destroyed.` y `terraform show` no lista recursos activos.
+`put-bucket-website` declara cuál es la página de inicio. En AWS real el sitio queda en una dirección como `http://sitio-aurora.s3-website-us-east-1.amazonaws.com`; aquí lo ves pidiendo el objeto a Floci. El `--content-type text/html` es lo que hace que el navegador muestre la página en vez de descargarla.
 
-</details>
+**Ejemplo 4 · Una regla de ciclo de vida**
 
-#### Detecta el error
-Se otorga permiso `AdministratorAccess` (`*:*`) a una función o instancia cuando solo necesitaba leer un bucket concreto (violando mínimo privilegio).
+`s3/ciclo.json`
 
+```json
+{
+  "Rules": [{
+    "ID": "limpiar-temporales",
+    "Status": "Enabled",
+    "Filter": { "Prefix": "tmp/" },
+    "Expiration": { "Days": 30 }
+  }]
+}
+```
+
+```bash
+aws s3api put-bucket-lifecycle-configuration --bucket tienda-aurora --lifecycle-configuration file://ciclo.json
+aws s3api get-bucket-lifecycle-configuration --bucket tienda-aurora --query 'Rules[0].[ID,Filter.Prefix,Expiration.Days]' --output text
+```
+
+```salida
+{
+    "TransitionDefaultMinimumObjectSize": "all_storage_classes_128K"
+}
+limpiar-temporales	tmp/	30
+```
+
+La regla dice: «los objetos cuya clave empiece por `tmp/` se borran a los 30 días». AWS la ejecuta sola cada día; Floci la guarda y la devuelve, pero no borra nada por su cuenta.
+
+**Ejemplo 5 · Limpiar todo**
+
+```bash
+aws s3 rb s3://tienda-aurora --force > /dev/null
+aws s3 rb s3://sitio-aurora --force > /dev/null
+aws s3 rb s3://precios-aurora --force 2>&1 | grep -c BucketNotEmpty
+aws s3 ls | awk '{print $3}'
+docker compose down > /dev/null 2>&1; true
+```
+
+```salida
+1
+precios-aurora
+```
+
+`rb --force` vacía y borra un bucket normal. El de `precios-aurora` tiene versiones, así que S3 lo rechaza (`BucketNotEmpty`): quedaría por borrar sus versiones una por una, como viste en el tema 3.
+
+#### Comprueba que funciona
+
+1. Genera una URL prefirmada de un archivo tuyo y ábrela en el navegador: debe descargarse sin pedir nada.
+2. Intenta poner la política pública sin apagar Block Public Access y confirma que se rechaza.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si subes `index.html` **sin** `--content-type text/html` y lo abres en un navegador. S3 lo marca como `binary/octet-stream` y el navegador lo descarga en lugar de mostrarlo. Súbelo de nuevo con el tipo correcto.
+
+**Si no ves eso:** si `put-bucket-policy` responde `AccessDenied` con `public policies are prevented`, Block Public Access sigue activo; si la URL prefirmada da error de firma en AWS real, comprueba que no usas credenciales temporales vencidas.
+
+**Para ir más allá:** [Guía de S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [Versionado](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [URL prefirmadas](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [Referencia de `aws s3`](https://docs.aws.amazon.com/cli/latest/reference/s3/)

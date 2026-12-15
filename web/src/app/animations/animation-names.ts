@@ -1022,4 +1022,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl00-credenciales': 'AWS CLI: a dónde llamar y como quién',
   'fl00-compose': 'Compose y persistencia',
   'fl00-diagnostico': 'Floci: cómo diagnosticar un fallo',
+  'fl01-objetos': 'S3: buckets y objetos',
+  'fl01-prefijos': 'S3: prefijos y sync',
+  'fl01-versionado': 'S3: versionado y recuperación',
+  'fl01-compartir': 'S3: compartir y publicar',
 };

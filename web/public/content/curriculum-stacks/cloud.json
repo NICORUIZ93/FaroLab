@@ -61,45 +61,45 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Floci desde cero: instalar, aislar y verificar",
+     "title": "Buckets y objetos: la base de S3",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-floci-desde-cero-instalar-aislar-y-verificar"
+      "fragment": "tema-1-buckets-y-objetos-la-base-de-s3"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "S3 y diagnóstico de red: objetos, metadatos y errores",
+     "title": "Prefijos, sincronización y listados grandes",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-s3-y-diagnostico-de-red-objetos-metadatos-y-errores"
+      "fragment": "tema-2-prefijos-sincronizacion-y-listados-grandes"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Contenedores y CI: una imagen que se prueba contra Floci",
+     "title": "Versionado: no perder nunca un archivo",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-contenedores-y-ci-una-imagen-que-se-prueba-contra-floci"
+      "fragment": "tema-3-versionado-no-perder-nunca-un-archivo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Terraform, SQS y operación: infraestructura reproducible y ejercicios",
+     "title": "Compartir, proteger y publicar",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 4,
-      "fragment": "tema-4-terraform-sqs-y-operacion-infraestructura-reproducible-y-ejercicios"
+      "fragment": "tema-4-compartir-proteger-y-publicar"
      },
      "sources": [],
      "courseSources": []

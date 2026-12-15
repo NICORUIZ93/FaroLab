@@ -2394,20 +2394,20 @@
     ],
     "1": [
       {
-        "title": "Floci desde cero: instalar, aislar y verificar",
-        "fragment": "tema-1-floci-desde-cero-instalar-aislar-y-verificar"
+        "title": "Buckets y objetos: la base de S3",
+        "fragment": "tema-1-buckets-y-objetos-la-base-de-s3"
       },
       {
-        "title": "S3 y diagnóstico de red: objetos, metadatos y errores",
-        "fragment": "tema-2-s3-y-diagnostico-de-red-objetos-metadatos-y-errores"
+        "title": "Prefijos, sincronización y listados grandes",
+        "fragment": "tema-2-prefijos-sincronizacion-y-listados-grandes"
       },
       {
-        "title": "Contenedores y CI: una imagen que se prueba contra Floci",
-        "fragment": "tema-3-contenedores-y-ci-una-imagen-que-se-prueba-contra-floci"
+        "title": "Versionado: no perder nunca un archivo",
+        "fragment": "tema-3-versionado-no-perder-nunca-un-archivo"
       },
       {
-        "title": "Terraform, SQS y operación: infraestructura reproducible y ejercicios",
-        "fragment": "tema-4-terraform-sqs-y-operacion-infraestructura-reproducible-y-ejercicios"
+        "title": "Compartir, proteger y publicar",
+        "fragment": "tema-4-compartir-proteger-y-publicar"
       }
     ],
     "2": [

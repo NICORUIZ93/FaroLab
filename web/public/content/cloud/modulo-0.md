@@ -212,7 +212,7 @@ aws s3api get-bucket-location --bucket otra-region --query LocationConstraint --
 
 ```salida
 make_bucket: hola-floci
-2026-12-15 16:01:04 hola-floci
+2026-12-15 16:09:52 hola-floci
 eu-west-1
 ```
 
@@ -298,7 +298,7 @@ floci · floci · running
 ```bash
 aws s3 mb s3://tienda-aurora
 echo "hola desde la nube local" > saludo.txt
-aws s3 cp saludo.txt s3://tienda-aurora/saludo.txt
+aws s3 cp saludo.txt s3://tienda-aurora/saludo.txt --no-progress
 docker compose restart 2>&1 | grep -c Started
 for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
 aws s3 ls
@@ -307,11 +307,10 @@ aws s3 ls s3://tienda-aurora/
 
 ```salida
 make_bucket: tienda-aurora
-Completed 25 Bytes/25 Bytes (988 Bytes/s) with 1 file(s) remaining
-upload: ./saludo.txt to s3://tienda-aurora/saludo.txt             
+upload: ./saludo.txt to s3://tienda-aurora/saludo.txt
 1
-2026-12-15 16:01:09 tienda-aurora
-2026-12-15 16:01:10         25 saludo.txt
+2026-12-15 16:09:56 tienda-aurora
+2026-12-15 16:09:56         25 saludo.txt
 ```
 
 Tras el reinicio, el bucket y el archivo siguen ahí: están en la carpeta `data` de tu computador.
