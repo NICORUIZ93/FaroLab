@@ -28,5 +28,8 @@
  },
  "1": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1"
+ },
+ "5": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker network prune -f >/dev/null"
  }
 }

@@ -878,4 +878,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk04-postgres': 'Docker: PostgreSQL 18 con su volumen',
   'dk04-bind': 'Docker: bind mounts para editar en vivo',
   'dk04-respaldo': 'Docker: tmpfs, respaldo con tar y con pg_dump',
+  'dk05-bridge': 'Docker: la red bridge por defecto no resuelve nombres',
+  'dk05-dns': 'Docker: una red propia trae DNS interno',
+  'dk05-aislamiento': 'Docker: redes frontend, backend e internas',
+  'dk05-diagnostico': 'Docker: diagnosticar nombre, puerto y red',
 };

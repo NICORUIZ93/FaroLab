@@ -3622,16 +3622,20 @@
     ],
     "5": [
       {
-        "title": "Tu primer compose.yaml: servicios, puertos, redes y volúmenes declarativos",
-        "fragment": "tema-1-tu-primer-compose-yaml-servicios-puertos-redes-y-volumenes-declarativos"
+        "title": "La red bridge por defecto",
+        "fragment": "tema-1-la-red-bridge-por-defecto"
       },
       {
-        "title": "Comandos diarios de Compose: up, logs -f, ps, exec y down",
-        "fragment": "tema-2-comandos-diarios-de-compose-up-logs-f-ps-exec-y-down"
+        "title": "Redes propias y DNS interno",
+        "fragment": "tema-2-redes-propias-y-dns-interno"
       },
       {
-        "title": "Variables con .env y archivos override por entorno",
-        "fragment": "tema-3-variables-con-env-y-archivos-override-por-entorno"
+        "title": "Aislamiento: redes frontend, backend e internas",
+        "fragment": "tema-3-aislamiento-redes-frontend-backend-e-internas"
+      },
+      {
+        "title": "Diagnosticar problemas de red",
+        "fragment": "tema-4-diagnosticar-problemas-de-red"
       }
     ],
     "6": [

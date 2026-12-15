@@ -266,37 +266,48 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Tu primer compose.yaml: servicios, puertos, redes y volúmenes declarativos",
+     "title": "La red bridge por defecto",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-tu-primer-compose-yaml-servicios-puertos-redes-y-volumenes-declarativos"
+      "fragment": "tema-1-la-red-bridge-por-defecto"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Comandos diarios de Compose: up, logs -f, ps, exec y down",
+     "title": "Redes propias y DNS interno",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-comandos-diarios-de-compose-up-logs-f-ps-exec-y-down"
+      "fragment": "tema-2-redes-propias-y-dns-interno"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Variables con .env y archivos override por entorno",
+     "title": "Aislamiento: redes frontend, backend e internas",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-variables-con-env-y-archivos-override-por-entorno"
+      "fragment": "tema-3-aislamiento-redes-frontend-backend-e-internas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diagnosticar problemas de red",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-diagnosticar-problemas-de-red"
      },
      "sources": [],
      "courseSources": []

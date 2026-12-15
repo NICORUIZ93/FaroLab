@@ -36,7 +36,7 @@ class Shell:
     def run(self, cmd, timeout=240):
         script = f'''source {self.dir}/env 2>/dev/null; cd "{self.cwd}"
 {cmd}
-__rc=$?; pwd > {self.dir}/cwd; export -p | grep -v -E ' (BASHOPTS|BASH_VERSINFO|EUID|PPID|SHELLOPTS|UID|_)=' > {self.dir}/env; exit $__rc'''
+__rc=$?; pwd > {self.dir}/cwd; for __v in $(compgen -v | grep -E '^[a-z][a-z0-9_]*$'); do declare -p $__v; done > {self.dir}/env 2>/dev/null; export -p | grep -v -E ' (BASHOPTS|BASH_VERSINFO|EUID|PPID|SHELLOPTS|UID|_)=' >> {self.dir}/env; exit $__rc'''
         try:
             p = subprocess.run(['bash', '-c', script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
             out = p.stdout
@@ -75,6 +75,7 @@ VOL = [
     (re.compile(r'\[\d+/\w+/\d{4}:[\d:]+ [+-]\d{4}\]'), '<FECHA>'),
     (re.compile(r'\d{4}/\d\d/\d\d \d\d:\d\d:\d\d'), '<FECHA>'), (re.compile(r'\b\d+#\d+'), '<N#N>'),
     (re.compile(r'\b\d\d:\d\d:\d\d\b'), '<HORA>'), (re.compile(r'^\d{2,}(?=\s)'), '<PID>'),
+    (re.compile(r'@if\d+'), '@ifN'),
     (re.compile(r'\s+'), ' '),
 ]
 def norm(s):
