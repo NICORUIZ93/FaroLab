@@ -106,4 +106,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Por qué el HPA necesita resources.requests para escalar por CPU?', '¿Qué diferencia hay entre un taint y una afinidad de nodo?'],
     ['HPA', 'PodDisruptionBudget', 'Afinidad', 'Taints', 'Escalado'],
     'Autoescalado, presupuestos y reparto de la Tienda Aurora en ~/labs/kubernetes/aurora/escalar'),
+  m(15, 'Helm: paquetes de Kubernetes', 'Helm', 'Experto', '2 h 55 min', '#475569',
+    'Instala y gestiona aplicaciones con Helm 4: repositorios y releases, values por entorno, upgrades con historial y rollback, y un chart propio de la Tienda Aurora con plantillas, helpers, required, condicionales, pruebas con helm test y empaquetado.',
+    ['Qué es Helm: charts, repositorios y releases', 'Values, upgrade e historial', 'Tu propio chart: plantillas y values', 'Condicionales, pruebas y empaquetado'],
+    ['Instala podinfo con un archivo de values y vuelve atrás tras un upgrade fallido', 'Empaqueta la tienda en un chart con una prueba que verifique el mensaje configurado'],
+    ['¿Por qué cada helm upgrade debe recibir el mismo archivo de values?', '¿Para qué sirve la anotación checksum/config en la plantilla del Deployment?'],
+    ['Helm', 'Charts', 'Values', 'Releases', 'Empaquetado'],
+    'Chart propio de la Tienda Aurora en ~/labs/kubernetes/aurora/helm'),
 ];

@@ -45,7 +45,7 @@
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
  },
  "15": {
-  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"
+  "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh ; helm repo remove podinfo >/dev/null 2>&1; true"
  },
  "16": {
   "antes": "/home/claude/farolab/tools/verificador-docker/k8s-limpiar.sh"

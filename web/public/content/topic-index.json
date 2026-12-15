@@ -5733,6 +5733,24 @@
         "title": "Repartir réplicas: anti-afinidad y topologySpreadConstraints",
         "fragment": "tema-4-repartir-replicas-anti-afinidad-y-topologyspreadconstraints"
       }
+    ],
+    "15": [
+      {
+        "title": "Qué es Helm: charts, repositorios y releases",
+        "fragment": "tema-1-que-es-helm-charts-repositorios-y-releases"
+      },
+      {
+        "title": "Values, upgrade e historial",
+        "fragment": "tema-2-values-upgrade-e-historial"
+      },
+      {
+        "title": "Tu propio chart: plantillas y values",
+        "fragment": "tema-3-tu-propio-chart-plantillas-y-values"
+      },
+      {
+        "title": "Condicionales, pruebas y empaquetado",
+        "fragment": "tema-4-condicionales-pruebas-y-empaquetado"
+      }
     ]
   },
   "linux": {

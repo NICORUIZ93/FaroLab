@@ -781,6 +781,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Qué es Helm: charts, repositorios y releases",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-que-es-helm-charts-repositorios-y-releases"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Values, upgrade e historial",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-values-upgrade-e-historial"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tu propio chart: plantillas y values",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-tu-propio-chart-plantillas-y-values"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Condicionales, pruebas y empaquetado",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-condicionales-pruebas-y-empaquetado"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

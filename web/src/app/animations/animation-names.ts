@@ -998,4 +998,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km14-pdb': 'Kubernetes: PodDisruptionBudget',
   'km14-nodos': 'Kubernetes: elegir nodos',
   'km14-reparto': 'Kubernetes: repartir réplicas',
+  'km15-basico': 'Kubernetes: Helm, charts y releases',
+  'km15-values': 'Kubernetes: values, upgrade y rollback',
+  'km15-chart': 'Kubernetes: un chart propio',
+  'km15-publicar': 'Kubernetes: condicionales, pruebas y paquete',
 };
