@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1730,
+  "currentTopics": 1633,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1730,
+  "provisionalTopics": 1633,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -702,12 +702,12 @@
    "id": "cloud",
    "asset": "content/curriculum-stacks/cloud.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 155,
+   "currentTopicCount": 58,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 155,
-   "moduleCount": 36,
+   "topicCount": 58,
+   "moduleCount": 15,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -800,133 +800,7 @@
      "id": "14",
      "kind": "current",
      "title": null,
-     "topicCount": 6
-    },
-    {
-     "id": "15",
-     "kind": "current",
-     "title": null,
      "topicCount": 4
-    },
-    {
-     "id": "16",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "17",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "18",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "19",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "20",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "21",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "22",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "23",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "24",
-     "kind": "current",
-     "title": null,
-     "topicCount": 5
-    },
-    {
-     "id": "25",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "26",
-     "kind": "current",
-     "title": null,
-     "topicCount": 5
-    },
-    {
-     "id": "27",
-     "kind": "current",
-     "title": null,
-     "topicCount": 6
-    },
-    {
-     "id": "28",
-     "kind": "current",
-     "title": null,
-     "topicCount": 4
-    },
-    {
-     "id": "29",
-     "kind": "current",
-     "title": null,
-     "topicCount": 3
-    },
-    {
-     "id": "30",
-     "kind": "current",
-     "title": null,
-     "topicCount": 5
-    },
-    {
-     "id": "31",
-     "kind": "current",
-     "title": null,
-     "topicCount": 6
-    },
-    {
-     "id": "32",
-     "kind": "current",
-     "title": null,
-     "topicCount": 7
-    },
-    {
-     "id": "33",
-     "kind": "current",
-     "title": null,
-     "topicCount": 7
-    },
-    {
-     "id": "34",
-     "kind": "current",
-     "title": null,
-     "topicCount": 5
-    },
-    {
-     "id": "35",
-     "kind": "current",
-     "title": null,
-     "topicCount": 6
     }
    ]
   },

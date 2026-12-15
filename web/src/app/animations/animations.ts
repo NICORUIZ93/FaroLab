@@ -196,6 +196,7 @@ import { FL10_CAMBIOS, FL10_CONDICIONES, FL10_PARAMETROS, FL10_PRIMERA_PILA } fr
 import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMERA_MAQUINA } from './codigo-vivo/cloud-m11';
 import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './codigo-vivo/cloud-m12';
 import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
+import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './codigo-vivo/cloud-m14';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1279,4 +1280,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl13-tokens': { title: ANIMATION_TITLES['fl13-tokens'], component: CodigoVivoComponent, inputs: { config: FL13_TOKENS } },
   'fl13-administrar': { title: ANIMATION_TITLES['fl13-administrar'], component: CodigoVivoComponent, inputs: { config: FL13_ADMINISTRAR } },
   'fl13-api-protegida': { title: ANIMATION_TITLES['fl13-api-protegida'], component: CodigoVivoComponent, inputs: { config: FL13_API_PROTEGIDA } },
+  'fl14-diseno': { title: ANIMATION_TITLES['fl14-diseno'], component: CodigoVivoComponent, inputs: { config: FL14_DISENO } },
+  'fl14-funciones': { title: ANIMATION_TITLES['fl14-funciones'], component: CodigoVivoComponent, inputs: { config: FL14_FUNCIONES } },
+  'fl14-api': { title: ANIMATION_TITLES['fl14-api'], component: CodigoVivoComponent, inputs: { config: FL14_API } },
+  'fl14-observabilidad': { title: ANIMATION_TITLES['fl14-observabilidad'], component: CodigoVivoComponent, inputs: { config: FL14_OBSERVABILIDAD } },
 };

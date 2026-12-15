@@ -1,618 +1,549 @@
-# Módulo 14: Balanceo de carga, CDN y DNS — ELB, CloudFront, Route53 y ACM
+# Módulo 14: Proyecto final: una tienda de pedidos en la nube
+
+**Objetivo:** juntar todo lo aprendido en **una aplicación completa** que funciona de punta a punta: un cliente inicia sesión, crea un pedido por una **API protegida**, el pedido se guarda en una **base de datos**, se encola, otra función lo **procesa** en segundo plano y, si algo falla, una **alarma avisa** al equipo. Todo en tu ordenador con Floci, y cada resultado comprobado.
+
+Necesitas Docker, la AWS CLI v2, `jq`, `zip` y `curl`. El «Punto de partida» levanta Floci desde cero, así que no necesitas haber hecho los módulos anteriores, pero **sí conviene haberlos entendido**: aquí no se explica cada pieza desde cero, se **reutilizan**. Cada tema te dice a qué módulo volver si algo no te suena. Trabajas en `~/labs/cloud/aurora/final`. Cada salida es la que dio Floci 2.7.0 al ejecutar el ejemplo.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, Floci y las variables.
+
+`final/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/final
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: ELB v2 — balanceadores, grupos objetivo y reglas · Avanzado · 35 min
+### Tema 1: El diseño y la base de datos y colas · Intermedio · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
+Antes de escribir nada, **dibuja** lo que vas a construir. La tienda tiene este recorrido:
 
-Al finalizar este tema podrás:
+1. La persona inicia sesión en **Cognito** (módulo 13) y recibe un token.
+2. Llama a la **API** (módulo 8) con ese token: `POST /pedidos` crea un pedido y `GET /pedidos` lista los suyos.
+3. La función **`pedidos`** (módulo 7) valida el token, guarda el pedido en **DynamoDB** (módulo 2) con estado `nuevo` y deja un mensaje en una cola **SQS** (módulo 3).
+4. La función **`procesar`** se activa sola con cada mensaje y cambia el estado a `procesado`.
+5. Los registros de la función van a **CloudWatch** (módulo 9): si hay errores, una **alarma** avisa por **SNS** (módulo 4).
 
-- Declarar un Application Load Balancer (`demo-alb`), un grupo objetivo (`demo-objetivos`), un listener HTTP y reglas de enrutamiento por ruta (`/api/*`).
-- Explicar el orden de evaluación por prioridad entre reglas explícitas y la regla por defecto inmutable de un listener.
-- Diferenciar lo que valida el plano de control de ELB v2 en Floci (Fase 1) del reenvío real de tráfico HTTP y health checks activos (Fase 2).
+La parte de **datos** (tabla, colas, tema de avisos) la vamos a crear con una **plantilla de CloudFormation** (módulo 10): así se puede recrear igual cuando quieras. Las funciones y la API vienen en los temas siguientes.
 
-Prerrequisitos: Módulo 21 completo.
+#### Ejemplos
 
-**Problema real:** Un equipo añade una regla `/api/*` con prioridad `100` detrás de una regla más amplia `/*` con prioridad `10`; todo el tráfico de la API termina cayendo en el grupo objetivo equivocado devolviendo `404` en producción.
-
-**Modelo mental:** Un ALB separa tres responsabilidades encadenadas: el **listener** escucha en protocolo y puerto, las **reglas ordenadas por prioridad numérica ascendente** deciden el destino según ruta o host, y el **target group** agrupa las instancias reales que recibirán las peticiones saludables.
-
-#### LA ANALOGÍA
-Un ALB es una central que escucha, decide según reglas (ruta, host) y envía al grupo objetivo correspondiente, retirando de la rotación cualquier objetivo que falle el healthcheck.
-
-**Conceptos clave:** Application Load Balancer (ALB), grupo objetivo (target group), listener, regla de enrutamiento, Fase 1 vs Fase 2.
-
-Elastic Load Balancing v2 gestiona balanceadores de carga de aplicaciones (ALB) y de red (NLB) a través de una API de plano de gestión completa: puedes crear balanceadores, grupos objetivo, listeners y reglas de enrutamiento por ruta o por host, exactamente como en AWS real, y todos esos recursos se almacenan y se devuelven correctamente vía SDK, CLI o Terraform. Lo que Floci todavía no hace —está planeado como Fase 2— es abrir puertos de escucha TCP reales que reenvíen tráfico HTTP de verdad a los objetivos registrados; por ahora, `DescribeTargetHealth` siempre devuelve el estado `initial`, y no hay tráfico real fluyendo a través del balanceador.
-
-Esto significa que en este módulo vas a practicar el ciclo de vida completo del plano de control —crear el balanceador, el grupo objetivo, registrar objetivos, crear listeners con reglas de enrutamiento por ruta (`/api/*` hacia un grupo, el resto hacia otro)— que es exactamente la misma superficie de API que usarías con Terraform o el SDK contra un ALB real, aunque el tráfico HTTP en sí no se enruta todavía dentro de Floci. Cada `CreateListener` crea automáticamente una regla por defecto inmutable, y las prioridades de reglas se validan de forma atómica para evitar conflictos.
-
-**Analogía:** el ALB en Floci en este momento es como el plano arquitectónico completo de un edificio de oficinas con los ascensores, pasillos y señalización ya diseñados y aprobados, pero donde todavía no se ha instalado la electricidad que los haría funcionar de verdad: la estructura de decisiones (a dónde va cada solicitud) ya está correctamente definida y es consultable.
-
-**¿Por qué es importante?** Practicar el plano de control de ELB v2 te prepara para el mismo flujo de trabajo con Terraform/CDK que usarías contra AWS real: definir grupos objetivo, listeners y reglas es idéntico: solo cambia que en Floci el tráfico real todavía no atraviesa el balanceador.
-
-**Practícalo tú:**
-
-```bash
-
-# archivo: src/labs/modulo-22/tema-1-alb.sh — ejecutar con: bash tema-1-alb.sh
-LB_ARN=$(aws elbv2 create-load-balancer --name demo-alb --type application --scheme internet-facing \
-  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-TG_ARN=$(aws elbv2 create-target-group --name demo-objetivos --protocol HTTP --port 80 --target-type instance \
-  --query 'TargetGroups[0].TargetGroupArn' --output text)
-LISTENER_ARN=$(aws elbv2 create-listener --load-balancer-arn "$LB_ARN" --protocol HTTP --port 80 \
-  --default-actions Type=forward,TargetGroupArn="$TG_ARN" --query 'Listeners[0].ListenerArn' --output text)
-aws elbv2 create-rule --listener-arn "$LISTENER_ARN" --priority 10 \
-  --conditions Field=path-pattern,Values='/api/*' --actions Type=forward,TargetGroupArn="$TG_ARN"
+```animacion
+fl14-diseno
 ```
 
-`--scheme internet-facing` hace que el balanceador tenga una IP pública (la alternativa, `internal`, solo es alcanzable dentro de tu red privada); `--target-type instance` dice que el grupo objetivo apunta a instancias EC2 (existen otros tipos, como `ip` o `lambda`). `--load-balancer-arn` y `--listener-arn` identifican, respectivamente, a qué balanceador y a qué listener referirte en cada comando siguiente. `--default-actions` (con `Type=forward,TargetGroupArn=...`) define qué hacer con el tráfico que no matchea ninguna regla específica — reenviarlo al grupo objetivo indicado. Al crear una regla, `--priority` decide el orden de evaluación cuando hay varias reglas (menor número, mayor prioridad), `--conditions` es el criterio que debe cumplir la petición (acá, que la ruta empiece con `/api/`), y `--actions` es qué hacer si se cumple esa condición. En resumen: `--target-type` es la bandera que fija a qué tipo de recurso apunta el grupo objetivo, `--load-balancer-arn` y `--listener-arn` son las banderas que identifican el balanceador y el listener, `--default-actions` es la bandera que define la acción por defecto del listener, y `--priority` es la bandera que fija el orden de evaluación de la regla.
+![Captura real: la pila base crea la tabla Pedidos, la cola pedidos con su cola de fallidos y el tema de avisos](./figures/m14-tema1-terminal.png)
 
-**Resultado esperado:** cada comando devuelve su ARN (`LoadBalancerArn`, `TargetGroupArn`, `ListenerArn`, `RuleArn`); `aws elbv2 describe-target-health --target-group-arn $TG_ARN` siempre devuelve estado `initial` — recuerda que Floci aún no enruta tráfico real (Fase 2 pendiente).
+**Entiende cada pieza antes de programar:**
 
-**Modifica esto:** registra una instancia real del Módulo 21 con `register-targets` y confirma con `describe-target-groups` que aparece asociada, aunque su salud siga `initial`.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Tabla `Pedidos` | Guarda cada pedido con su estado | Los pedidos se pierden al terminar la función |
+| Cola `pedidos` | Separa «recibir» de «procesar» | La API tardaría esperando el procesado |
+| Cola de fallidos | Aparta mensajes que fallan 3 veces | Un mensaje malo se reintenta para siempre |
+| Tema `avisos-ops` | Canal de alertas | Los errores pasan sin que nadie se entere |
 
-**Cuándo no usarlo:** no uses `describe-target-health` de Floci para validar que tu aplicación responde de verdad; eso solo lo confirmas contra un ALB real o probando la instancia directamente.
+Más ejemplos, de a un escalón:
 
-**Cómo crece tu proyecto:** este ALB es el punto de entrada que balanceará tráfico hacia los nodos de reparto en cuanto tengas más de una instancia activa.
+**Ejemplo 1 · La plantilla de datos**
 
-**Transferencia al proyecto integrador «Cloud local multi-nube»:** Enruta seguimiento y operaciones a grupos objetivo distintos. Retira una instancia del grupo de prueba y confirma mediante peticiones que el tráfico se dirige únicamente a destinos saludables.
+`final/base.yaml`
 
-#### Conceptos clave
-- **Application Load Balancer (ALB):** Balanceador de carga de capa 7 (HTTP/HTTPS) que inspecciona rutas, encabezados y hosts para enrutar peticiones hacia distintos grupos objetivo.
-- **Target Group (Grupo objetivo):** Conjunto lógico de destinos (`instance`, `ip` o `lambda`) hacia el que el ALB reenvía tráfico y sobre el que evalúa comprobaciones de estado.
-- **Listener y regla por prioridad:** Punto de escucha en un puerto/protocolo con una acción por defecto inmutable y reglas evaluadas de menor a mayor número de prioridad.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-# archivo: src/labs/modulo-22/tema-1-alb.sh — ejecutar con: bash tema-1-alb.sh
-LB_ARN=$(aws elbv2 create-load-balancer --name demo-alb --type application --scheme internet-facing \
-  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-TG_ARN=$(aws elbv2 create-target-group --name demo-objetivos --protocol HTTP --port 80 --target-type instance \
-  --query 'TargetGroups[0].TargetGroupArn' --output text)
-LISTENER_ARN=$(aws elbv2 create-listener --load-balancer-arn "$LB_ARN" --protocol HTTP --port 80 \
-  --default-actions Type=forward,TargetGroupArn="$TG_ARN" --query 'Listeners[0].ListenerArn' --output text)
-aws elbv2 create-rule --listener-arn "$LISTENER_ARN" --priority 10 \
-  --conditions Field=path-pattern,Values='/api/*' --actions Type=forward,TargetGroupArn="$TG_ARN"
+```yaml
+Resources:
+  Tabla:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Pedidos
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+  Fallidos:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: pedidos-fallidos
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: pedidos
+      VisibilityTimeout: 30
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt Fallidos.Arn
+        maxReceiveCount: 3
+  Avisos:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: avisos-ops
 ```
 
+La cola `pedidos` envía a `pedidos-fallidos` los mensajes que se reciben 3 veces sin éxito (la «cola de mensajes muertos» del módulo 3).
+
+**Ejemplo 2 · Crear la pila**
+
 ```bash
-LB_ARN=$(aws elbv2 create-load-balancer --name demo-alb --type application --scheme internet-facing \
-  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-TG_ARN=$(aws elbv2 create-target-group --name demo-objetivos --protocol HTTP --port 80 --target-type instance \
-  --query 'TargetGroups[0].TargetGroupArn' --output text)
-LISTENER_ARN=$(aws elbv2 create-listener --load-balancer-arn "$LB_ARN" --protocol HTTP --port 80 \
-  --default-actions Type=forward,TargetGroupArn="$TG_ARN" --query 'Listeners[0].ListenerArn' --output text)
+aws cloudformation create-stack --stack-name base --template-body file://base.yaml > /dev/null
+aws cloudformation wait stack-create-complete --stack-name base
+aws cloudformation describe-stack-resources --stack-name base --query 'StackResources[].[LogicalResourceId,ResourceStatus]' --output text | sort
 ```
 
-> **Trampa común:** Interpretar `State: initial` en `describe-target-health` dentro de Floci como si la aplicación estuviera rota, o asignar dos reglas con el mismo número de `--priority` en el mismo listener, lo que falla de forma atómica.
-
-#### Ejercicio verificable 1
-
-Si un listener tiene una regla de prioridad `10` para `/api/*`, una de prioridad `20` para `/api/v2/*` y la regla por defecto, ¿qué regla atrapará una petición a `/api/v2/envios` y qué estado reporta `describe-target-health` en Floci?
-
-**Respuesta esperada:** La atrapa la regla de prioridad `10` (`/api/*`), porque el ALB evalúa las reglas en orden numérico ascendente y se detiene en la primera coincidencia (para distinguir `/api/v2/*` debería tener prioridad menor que `10`). En Floci, `describe-target-health` siempre reporta `initial` porque solo emula el plano de control (Fase 1).
-
-</details>
-
-### Tema 2: ACM — certificados TLS con criptografía real · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Solicitar un certificado TLS en ACM para `api.demo.example.com` usando validación por DNS.
-- Consultar el estado de emisión (`Status`) y recuperar el certificado X.509 real en formato PEM con `get-certificate`.
-- Comprender la diferencia entre la emisión inmediata en Floci y el flujo de validación DNS/renovación automática en AWS real.
-
-Prerrequisitos: Tema 1 de este módulo.
-
-**Problema real:** Un equipo olvida publicar el registro CNAME de validación de ACM en su zona DNS antes de lanzar un despliegue; el certificado permanece en estado `PENDING_VALIDATION` durante horas y el listener HTTPS del ALB no puede aceptar tráfico cifrado.
-
-**Modelo mental:** ACM actúa como una autoridad certificadora integrada con tu infraestructura: emite y gestiona certificados TLS X.509 vinculados a un dominio exacto para que servicios de borde como ALB o CloudFront terminen conexiones HTTPS sin que tengas que rotar archivos `.pem` a mano.
-
-#### Conceptos clave
-- **ACM (AWS Certificate Manager):** Servicio administrado que aprovisiona, valida y renueva certificados TLS/SSL para servicios integrados como ALB y CloudFront.
-- **Validación DNS (`--validation-method DNS`):** Método que demuestra la propiedad del dominio mediante un registro CNAME específico en DNS y habilita la renovación automática en AWS real.
-- **Certificado X.509 / PEM:** Documento criptográfico codificado en texto Base64 que vincula un nombre de dominio con su clave pública para establecer sesiones TLS.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-# archivo: src/labs/modulo-22/tema-2-acm.sh — ejecutar con: bash tema-2-acm.sh
-CERT_ARN=$(aws acm request-certificate --domain-name api.demo.example.com --validation-method DNS \
-  --query 'CertificateArn' --output text)
-aws acm describe-certificate --certificate-arn "$CERT_ARN" --query 'Certificate.Status' --output text
-aws acm get-certificate --certificate-arn "$CERT_ARN"
+```salida
+Avisos	CREATE_COMPLETE
+Cola	CREATE_COMPLETE
+Fallidos	CREATE_COMPLETE
+Tabla	CREATE_COMPLETE
 ```
 
+**Ejemplo 3 · Comprobar los recursos**
+
 ```bash
-mkdir ejemplo && cd ejemplo && floci start
+aws dynamodb list-tables --query 'TableNames' --output text
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort
+aws sqs get-queue-attributes --queue-url http://localhost:4566/000000000000/pedidos --attribute-names RedrivePolicy --query Attributes.RedrivePolicy --output text | jq -c .maxReceiveCount
 ```
 
-```bash
-CERT_ARN=$(aws acm request-certificate --domain-name api.demo.example.com --validation-method DNS \
-  --query 'CertificateArn' --output text)
-aws acm describe-certificate --certificate-arn "$CERT_ARN" --query 'Certificate.Status' --output text
+```salida
+Pedidos
+http://localhost:4566/000000000000/pedidos
+http://localhost:4566/000000000000/pedidos-fallidos
+3
 ```
 
-> **Trampa común:** Solicitar el certificado en una región distinta a la del ALB (o fuera de `us-east-1` cuando se va a asociar a CloudFront en AWS real), provocando que el balanceador o la distribución rechacen el ARN por desajuste de región.
+Existen la tabla, las dos colas y la regla de reenvío tras 3 intentos.
 
-#### Ejercicio verificable 2
+**Ejemplo 4 · Los usuarios con Cognito**
 
-¿Qué estado devuelve `aws acm describe-certificate` para `api.demo.example.com` en Floci tras ejecutar `request-certificate`, y qué paso adicional exige AWS real antes de alcanzar ese mismo estado cuando usas `--validation-method DNS`?
-
-**Respuesta esperada:** En Floci devuelve `ISSUED` de inmediato con criptografía real disponible vía `get-certificate`. En AWS real nace en `PENDING_VALIDATION` y solo pasa a `ISSUED` cuando creas en tu DNS el registro CNAME de validación que ACM indica.
-
-</details>
-
-### Tema 3: CloudFront — distribución de contenido y control de acceso al origen · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Crear una distribución CloudFront apuntando a un bucket S3 de origen con redirección obligatoria a HTTPS (`redirect-to-https`).
-- Lanzar una invalidación de caché (`create-invalidation`) y entender el control de concurrencia optimista mediante `ETag` e `If-Match`.
-- Distinguir cómo OAC protege el origen S3 y qué requisitos adicionales exige un dominio propio en AWS real.
-
-Prerrequisitos: Módulo 2 completo.
-
-**Problema real:** Tras publicar una corrección crítica en un archivo estático de S3, los clientes siguen recibiendo la versión vieja durante 24 horas porque la distribución CloudFront mantiene la respuesta en caché sin invalidación ni versionado en el nombre de archivo.
-
-**Modelo mental:** CloudFront separa el almacenamiento autoritativo (el origen S3) de la capa de distribución cacheada: cada distribución es un documento versionado por `ETag` que define qué se cachea, durante cuánto tiempo (TTL) y quién puede leer el origen (OAC).
-
-#### LA ANALOGÍA
-CloudFront es una red de sucursales: la caché evita que cada petición tenga que viajar hasta el almacén central (el bucket S3 de origen).
-
-**Conceptos clave:** distribución, política de caché, invalidación, control de acceso de origen (OAC).
-
-**Dominio propio en AWS real:** además del registro DNS, `fotos.demo.example.com` debe añadirse como nombre alternativo de la distribución y quedar cubierto por su certificado TLS. Este laboratorio crea una distribución básica y no configura esos dos requisitos; Floci tampoco entrega el contenido. Fuente oficial: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html.
-
-CloudFront en Floci emula el plano de gestión completo: puedes crear una distribución apuntando a un origen (por ejemplo, un bucket S3), definir políticas de caché con sus TTLs mínimo/por defecto/máximo, configurar políticas de encabezados de respuesta, crear invalidaciones de caché, y proteger el acceso al origen con Control de Acceso de Origen (OAC) o la identidad heredada (OAI). Todas las distribuciones pasan inmediatamente al estado `Deployed` —sin la demora de propagación global que existe en AWS real—, y las invalidaciones se marcan como `Completed` de inmediato. Lo que no está emulado es la entrega real de contenido: no hay una red de distribución sirviendo tus archivos desde ubicaciones cercanas al usuario, esto es una implementación de plano de gestión únicamente.
-
-Un detalle de comportamiento importante: todas las operaciones de mutación (`PUT`, `DELETE`) exigen un encabezado `If-Match` con el `ETag` actual de la distribución — si no lo incluyes o es incorrecto, la petición falla con `InvalidIfMatchVersion`. Este patrón de actualización optimista (leer el ETag, luego escribir con ese ETag) es el mismo que usan muchas APIs REST maduras para evitar que dos actualizaciones concurrentes se pisen entre sí.
-
-**Analogía:** una distribución CloudFront en Floci es como el contrato firmado con una empresa de mensajería para que distribuya tus paquetes desde bodegas cercanas a cada cliente: el contrato (la configuración) es completamente real y consultable, pero en este momento el laboratorio no simula los camiones moviéndose de verdad.
-
-**¿Por qué es importante?** Practicar la configuración de políticas de caché, orígenes y control de acceso es la parte que más se diseña con cuidado en una arquitectura CDN real; el volumen de tráfico que efectivamente sirve CloudFront es una preocupación operativa distinta que se valida contra AWS real.
-
-**Practícalo tú:**
+Los usuarios los gestiona Cognito (módulo 13). Un grupo, un cliente y una usuaria confirmada:
 
 ```bash
-
-# archivo: src/labs/modulo-22/tema-3-cloudfront.sh — ejecutar con: bash tema-3-cloudfront.sh
-DIST_ID=$(aws cloudfront create-distribution --distribution-config \
-  '{"CallerReference":"demo-1","Enabled":true,"Origins":{"Quantity":1,"Items":[{"Id":"origen-s3","DomainName":"curso-cloud-local.s3.amazonaws.com","S3OriginConfig":{"OriginAccessIdentity":""}}]},"DefaultCacheBehavior":{"TargetOriginId":"origen-s3","ViewerProtocolPolicy":"redirect-to-https","CachePolicyId":"658327ea-f89d-4fab-a63d-7e88639e58f6"}}' \
-  --query 'Distribution.Id' --output text)
-aws cloudfront create-invalidation --distribution-id "$DIST_ID" \
-  --invalidation-batch '{"Paths":{"Quantity":1,"Items":["/*"]},"CallerReference":"inv-1"}'
+u=$(aws cognito-idp create-user-pool --pool-name tienda --policies 'PasswordPolicy={MinimumLength=8,RequireUppercase=true,RequireLowercase=true,RequireNumbers=true,RequireSymbols=false}' --auto-verified-attributes email --username-attributes email --query UserPool.Id --output text)
+c=$(aws cognito-idp create-user-pool-client --user-pool-id $u --client-name web --explicit-auth-flows ALLOW_USER_PASSWORD_AUTH --query UserPoolClient.ClientId --output text)
+aws cognito-idp sign-up --client-id $c --username ana@ejemplo.com --password Clave1234 > /dev/null
+aws cognito-idp admin-confirm-sign-up --user-pool-id $u --username ana@ejemplo.com
+aws cognito-idp admin-get-user --user-pool-id $u --username ana@ejemplo.com --query UserStatus --output text
 ```
 
-`--distribution-config` es el JSON completo que describe la distribución (de dónde sirve el contenido, cómo cachearlo); `--distribution-id` (usado en la invalidación y en modificaciones posteriores) identifica cuál distribución afectar; `--invalidation-batch` lista qué rutas de caché forzar a refrescar (acá, `/*`, es decir todo). En resumen: `--distribution-id` es la bandera que identifica la distribución afectada, e `--invalidation-batch` es la bandera que fija las rutas a invalidar.
-
-**Resultado esperado:** `create-distribution` devuelve estado `Deployed` de inmediato y un `DomainName` tipo `{id}.cloudfront.net`; la invalidación se marca `Completed` sin esperar propagación real.
-
-**Modifica esto:** intenta borrar la distribución directamente con `aws cloudfront delete-distribution --id $DIST_ID --if-match <etag>` sin deshabilitarla antes, y observa el error `DistributionNotDisabled` — corrígelo llamando primero a `update-distribution` con `Enabled=false`.
-
-**Cuándo no usarlo:** no midas aquí latencia de entrega de contenido ni comportamiento de caché de borde real; Floci solo emula el plano de gestión, no la red de distribución física.
-
-**Cómo crece tu proyecto:** esta distribución serviría los assets estáticos del panel de seguimiento, reusando el mismo origen S3 de módulos anteriores.
-
-**Transferencia al proyecto integrador «Cloud local multi-nube»:** Distribuye solo recursos públicos del seguimiento mediante el borde. Comprueba que una evidencia privada no se vuelve accesible al reutilizar la misma política de caché o de origen.
-
-#### Conceptos clave
-- **Distribución CloudFront:** Recurso que vincula uno o más orígenes (como S3 o ALB) con comportamientos de caché, políticas TLS y reglas de entrega en el borde.
-- **Invalidación de caché:** Operación que fuerza la expiración anticipada de rutas específicas (por ejemplo `/*`) antes de que venza su TTL.
-- **Control de concurrencia optimista (`ETag` / `If-Match`):** Mecanismo que exige enviar el `ETag` vigente en cada `PUT` o `DELETE` para impedir que dos cambios concurrentes se sobrescriban.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-# archivo: src/labs/modulo-22/tema-3-cloudfront.sh — ejecutar con: bash tema-3-cloudfront.sh
-DIST_ID=$(aws cloudfront create-distribution --distribution-config \
-  '{"CallerReference":"demo-1","Enabled":true,"Origins":{"Quantity":1,"Items":[{"Id":"origen-s3","DomainName":"curso-cloud-local.s3.amazonaws.com","S3OriginConfig":{"OriginAccessIdentity":""}}]},"DefaultCacheBehavior":{"TargetOriginId":"origen-s3","ViewerProtocolPolicy":"redirect-to-https","CachePolicyId":"658327ea-f89d-4fab-a63d-7e88639e58f6"}}' \
-  --query 'Distribution.Id' --output text)
-aws cloudfront create-invalidation --distribution-id "$DIST_ID" \
-  --invalidation-batch '{"Paths":{"Quantity":1,"Items":["/*"]},"CallerReference":"inv-1"}'
+```salida
+CONFIRMED
 ```
 
-```bash
-DIST_ID=$(aws cloudfront create-distribution --distribution-config \
-  '{"CallerReference":"pruebas-entrega-1","Enabled":true,"Origins":{"Quantity":1,"Items":[{"Id":"origen-pruebas-entrega","DomainName":"pruebas-entrega.s3.amazonaws.com","S3OriginConfig":{"OriginAccessIdentity":""}}]},"DefaultCacheBehavior":{"TargetOriginId":"origen-pruebas-entrega","ViewerProtocolPolicy":"redirect-to-https","CachePolicyId":"658327ea-f89d-4fab-a63d-7e88639e58f6"}}' \
-  --query 'Distribution.Id' --output text)
+#### Comprueba que funciona
+
+1. Lista las salidas de recursos de la pila `base` y comprueba que son **4**.
+2. Comprueba con `describe-stacks` que el estado es `CREATE_COMPLETE`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear otra pila con el nombre `base`. CloudFormation responde `AlreadyExistsException`: el nombre de una pila es único. Compruébalo.
+
+**Si no ves eso:** si `wait` se queda esperando, mira el estado con `describe-stacks`; si `u` o `c` salen vacíos al reutilizarlos en otro tema, recupéralos con `list-user-pools` y `list-user-pool-clients` como en el módulo 13.
+
+### Tema 2: Las dos funciones: crear y procesar · Experto · 60 min
+
+#### Explicación
+
+La aplicación tiene dos funciones Lambda (módulo 7):
+
+- **`pedidos`**: atiende la API. Primero **valida el token** preguntando a Cognito; si es válido, con `POST` crea el pedido (lo guarda en DynamoDB y manda su identificador a la cola) y con `GET` devuelve los pedidos **de esa persona** (filtrando por su correo). Cada paso escribe un **registro en JSON** (`nivel`, `evento`) para poder buscar y medir después (módulo 9).
+- **`procesar`**: la activa la cola. Por cada mensaje, busca el pedido y le cambia el estado a `procesado`.
+
+Los nombres de la tabla y de la cola no van escritos en el código: llegan como **variables de entorno**, así el mismo código sirve en cualquier entorno.
+
+#### Ejemplos
+
+```animacion
+fl14-funciones
 ```
 
-**Trampa común:** Intentar borrar una distribución habilitada sin deshabilitarla primero (`DistributionNotDisabled`), u omitir `--if-match` con el `ETag` actualizado (`InvalidIfMatchVersion`) tras una modificación previa.
+![Captura real: el rol, las dos funciones y la conexión de la cola con procesar; invocada sin token la función responde 401](./figures/m14-tema2-terminal.png)
 
-#### Ejercicio verificable 3
+**Entiende cada pieza antes de programar:**
 
-¿Qué dos errores específicos evita el ciclo `get-distribution-config -> update-distribution (Enabled=false) -> delete-distribution` con `--if-match`, y por qué no basta un CNAME en DNS para usar `fotos.demo.example.com` en AWS real?
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Validar el token | Solo entra quien inició sesión | Cualquiera crea pedidos |
+| Variables de entorno | Mismo código en varios entornos | Nombres escritos en el código |
+| Registros JSON | Buscar y medir errores | Solo texto suelto |
+| Activación por cola | Procesar en segundo plano | La API esperaría el procesado |
 
-**Respuesta esperada:** Pasar el `ETag` vigente en `--if-match` evita `InvalidIfMatchVersion` (sobrescrituras concurrentes) y deshabilitar antes de borrar evita `DistributionNotDisabled`. En AWS real, además del registro DNS, `fotos.demo.example.com` debe declararse como nombre alternativo (CNAME/alias) en la distribución y estar cubierto por su certificado TLS.
+Más ejemplos, de a un escalón:
 
-</details>
+**Ejemplo 1 · La función de la API**
 
-### Tema 4: Route53 — zonas alojadas y registros de recursos · Avanzado · 35 min
+`final/pedidos.py`
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+```python
+import json
+import os
+import uuid
 
-#### Objetivos
+import boto3
+from boto3.dynamodb.conditions import Attr
 
-Al finalizar este tema podrás:
+cognito = boto3.client("cognito-idp")
+tabla = boto3.resource("dynamodb").Table(os.environ["TABLA"])
+cola = boto3.client("sqs")
 
-- Crear una zona alojada en Route53 para `demo.example.com` usando un `--caller-reference` idempotente.
-- Publicar un registro `CNAME` para `fotos.demo.example.com.` mediante un lote atómico en `change-resource-record-sets`.
-- Explicar por qué los registros `SOA` y `NS` del vértice no se pueden eliminar y por qué un `CNAME` no puede vivir en el vértice de la zona.
 
-Prerrequisitos: Tema 3 de este módulo.
+def responder(codigo, cuerpo):
+    return {"statusCode": codigo, "headers": {"content-type": "application/json"}, "body": json.dumps(cuerpo)}
 
-**Problema real:** Al migrar un dominio de producción, un ingeniero publica un registro `CNAME` con un TTL de 86 400 segundos apuntando a un nombre mal escrito; aunque corrige el error dos minutos después, los clientes con caché DNS siguen fallando durante todo el día.
 
-**Modelo mental:** Una zona alojada es una tabla transaccional de registros DNS para un dominio raíz: cada lote de `ChangeResourceRecordSets` se valida de forma atómica (todo o nada) y protege la integridad del vértice manteniendo intactos los registros `SOA` y `NS`.
+def quien(event):
+    cabecera = event.get("headers", {}).get("authorization", "")
+    if not cabecera.startswith("Bearer "):
+        return None
+    try:
+        usuario = cognito.get_user(AccessToken=cabecera[7:])
+    except Exception:
+        return None
+    return {a["Name"]: a["Value"] for a in usuario["UserAttributes"]}["email"]
 
-#### LA ANALOGÍA
-DNS es una agenda jerárquica que traduce un nombre legible a un destino real, y una zona alojada es la página de esa agenda que le corresponde a tu dominio.
 
-**Conceptos clave:** zona alojada, registro SOA/NS, `ChangeResourceRecordSets`, comprobación de estado (health check).
+def registrar(nivel, evento, **extra):
+    print(json.dumps({"nivel": nivel, "evento": evento, **extra}))
 
-Route53 en Floci emula el plano de gestión de DNS: puedes crear una zona alojada, que automáticamente recibe registros SOA y NS en el vértice —no eliminables—, y luego añadir, actualizar o eliminar registros de recursos (A, CNAME, MX, etc.) con `ChangeResourceRecordSets`, validando todos los cambios de forma atómica antes de aplicar cualquiera. Cada cambio devuelve inmediatamente el estado `INSYNC` (sin la propagación asíncrona real de Route53), y puedes crear comprobaciones de estado HTTP/HTTPS que Route53 usaría en producción para enrutamiento basado en salud. Lo que no está emulado es la resolución DNS real: si intentas resolver un dominio que configuraste aquí desde tu navegador, no funcionará — esto es, otra vez, plano de gestión únicamente.
 
-Un detalle útil para depurar: los IDs de zona alojada se devuelven con el prefijo `/hostedzone/` en las respuestas XML crudas, pero el AWS SDK lo elimina automáticamente del lado del cliente, así que normalmente solo verás el ID limpio (por ejemplo `Z1PA6795UKMFR9`).
-
-**Analogía:** una zona alojada en Route53 es como el directorio interno de un edificio de oficinas: dice exactamente en qué piso y oficina está cada empresa (registro), y ese directorio es cien por ciento preciso y consultable, pero no es el sistema de señalización física que efectivamente guía a un visitante hasta la puerta — la resolución DNS real.
-
-**¿Por qué es importante?** El plano de gestión de DNS es donde se cometen la mayoría de los errores de configuración reales (registros mal apuntados, TTLs incorrectos, zonas huérfanas); practicarlo aquí sin miedo a romper resolución de producción es exactamente el tipo de práctica segura que justifica un emulador local.
-
-**Practícalo tú:**
-
-```bash
-
-# archivo: src/labs/modulo-22/tema-4-route53.sh — ejecutar con: bash tema-4-route53.sh
-ZONE_ID=$(aws route53 create-hosted-zone --name demo.example.com --caller-reference "$(date +%s)" \
-  --query 'HostedZone.Id' --output text)
-aws route53 change-resource-record-sets --hosted-zone-id "$ZONE_ID" --change-batch \
-  '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"fotos.demo.example.com.","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"d111111abcdef8.cloudfront.net"}]}}]}'
-aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID"
+def handler(event, context):
+    email = quien(event)
+    if email is None:
+        registrar("WARN", "sin_token")
+        return responder(401, {"error": "no autorizado"})
+    if event["requestContext"]["http"]["method"] == "POST":
+        datos = json.loads(event.get("body") or "{}")
+        if "producto" not in datos:
+            registrar("ERROR", "pedido_invalido", email=email)
+            return responder(400, {"error": "falta producto"})
+        pedido = {"id": uuid.uuid4().hex[:8], "email": email, "producto": datos["producto"], "estado": "nuevo"}
+        tabla.put_item(Item=pedido)
+        cola.send_message(QueueUrl=os.environ["COLA"], MessageBody=pedido["id"])
+        registrar("INFO", "pedido_creado", id=pedido["id"])
+        return responder(201, pedido)
+    propios = tabla.scan(FilterExpression=Attr("email").eq(email))["Items"]
+    return responder(200, sorted(propios, key=lambda p: p["producto"]))
 ```
 
-`--caller-reference` es un valor único que evita que, si reenviás la misma petición por error (por ejemplo, tras un timeout de red), Route53 cree la zona duplicada — de ahí que el ejemplo use la hora actual (`$(date +%s)`), siempre distinta. `--hosted-zone-id` identifica en qué zona aplicar cambios; `--change-batch` es el JSON con la lista de cambios a aplicar (acá, crear un registro CNAME para un subdominio; un CNAME no puede ocupar el vértice de la zona).
+**Ejemplo 2 · La función que procesa**
 
-**Resultado esperado:** la zona nace con registros `SOA` y `NS` automáticos en el vértice; el cambio del `CNAME` devuelve estado `INSYNC` de inmediato; `list-resource-record-sets` muestra los tres registros juntos.
+`final/procesar.py`
 
-**Modifica esto:** intenta borrar el registro `SOA` del vértice con `Action: DELETE` y confirma que Route53 lo rechaza — esos registros los gestiona el servicio automáticamente, no tú.
+```python
+import os
 
-**Cuándo no usarlo:** no resuelvas el dominio desde tu navegador esperando que funcione; Floci guarda y valida la configuración, pero no ejecuta resolución DNS real.
+import boto3
 
-**Cómo crece tu proyecto:** la zona raíz `demo.example.com` contiene nombres separados: `fotos.demo.example.com` apunta a CloudFront y `api.demo.example.com` al ALB. Un CNAME no puede ocupar el vértice de la zona.
+tabla = boto3.resource("dynamodb").Table(os.environ["TABLA"])
 
-**Transferencia al proyecto integrador «Cloud local multi-nube»:** Crea la zona alojada del seguimiento y publica los subdominios de sus servicios como registros separados. Intenta borrar el `SOA` del vértice y conserva el rechazo como prueba de que ese registro lo gestiona el servicio, no tú.
 
-#### Conceptos clave
-- **Zona alojada (Hosted Zone):** Contenedor de registros DNS que define cómo enrutar el tráfico para un dominio y sus subdominios.
-- **Registros `SOA` y `NS`:** Registros autoritativos creados automáticamente en el vértice de la zona para identificar los servidores de nombres y los parámetros de sincronización; no pueden borrarse manualmente.
-- **`ChangeResourceRecordSets`:** Operación atómica que aplica creaciones, actualizaciones (`UPSERT`) o eliminaciones de registros devolviendo el estado `INSYNC`.
+def handler(event, context):
+    for registro in event["Records"]:
+        tabla.update_item(
+            Key={"id": registro["body"]},
+            UpdateExpression="SET estado = :e",
+            ExpressionAttributeValues={":e": "procesado"},
+        )
+        print("procesado", registro["body"])
+```
 
-</details>
+**Ejemplo 3 · El rol y las dos funciones**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+`final/confianza.json`
 
-#### Implementación paso a paso
-
-```bash
-# archivo: src/labs/modulo-22/tema-4-route53.sh — ejecutar con: bash tema-4-route53.sh
-ZONE_ID=$(aws route53 create-hosted-zone --name demo.example.com --caller-reference "$(date +%s)" \
-  --query 'HostedZone.Id' --output text)
-aws route53 change-resource-record-sets --hosted-zone-id "$ZONE_ID" --change-batch \
-  '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"fotos.demo.example.com.","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"d111111abcdef8.cloudfront.net"}]}}]}'
-aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID"
+```json
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}
 ```
 
 ```bash
-ZONE_ID=$(aws route53 create-hosted-zone --name demo.example.com --caller-reference "$(date +%s)" \
-  --query 'HostedZone.Id' --output text)
-aws route53 change-resource-record-sets --hosted-zone-id "$ZONE_ID" --change-batch \
-  '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"fotos.demo.example.com.","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"d111111abcdef8.cloudfront.net"}]}}]}'
+aws iam create-role --role-name rol-lambda --assume-role-policy-document file://confianza.json --query Role.RoleName --output text
+zip -q pedidos.zip pedidos.py
+zip -q procesar.zip procesar.py
+r=arn:aws:iam::000000000000:role/rol-lambda
+aws lambda create-function --function-name pedidos --runtime python3.12 --handler pedidos.handler --zip-file fileb://pedidos.zip --role $r --timeout 30 --environment 'Variables={TABLA=Pedidos,COLA=http://localhost:4566/000000000000/pedidos}' --query FunctionName --output text
+aws lambda create-function --function-name procesar --runtime python3.12 --handler procesar.handler --zip-file fileb://procesar.zip --role $r --timeout 30 --environment 'Variables={TABLA=Pedidos}' --query FunctionName --output text
+aws lambda create-event-source-mapping --function-name procesar --event-source-arn arn:aws:sqs:us-east-1:000000000000:pedidos --batch-size 5 --query State --output text
 ```
 
-**Trampa común:** Intentar crear un registro `CNAME` en el vértice (`demo.example.com.`) en lugar de un subdominio (`fotos.demo.example.com.`), o reutilizar el mismo `--caller-reference` con parámetros distintos esperando crear una segunda zona.
+```salida
+rol-lambda
+pedidos
+procesar
+Enabled
+```
 
-#### Ejercicio verificable 4
+La cola `pedidos` ahora **activa** a `procesar` con cada mensaje (módulo 7, tema 3).
 
-Al listar `list-resource-record-sets` tras ejecutar el script del tema, ¿cuántos registros aparecen en total y qué sucede si intentas eliminar el registro `SOA` del vértice con `Action: DELETE`?
+**Ejemplo 4 · Probar `pedidos` sin API**
 
-**Respuesta esperada:** Aparecen 3 registros: los dos automáticos del vértice (`SOA` y `NS`) más el `CNAME` de `fotos.demo.example.com.`. Intentar borrar el `SOA` es rechazado por Route53 porque los registros de autoridad del vértice los gestiona el servicio.
-
-</details>
-
-### Tema 5: Cómo se integran los cuatro servicios en una arquitectura de borde real · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Recuperar por nombre los ARNs e IDs de ALB, listener, certificado ACM y zona Route53 sin depender de variables de sesiones previas.
-- Migrar el listener de `demo-alb` a `HTTPS/443` adjuntando el certificado de `api.demo.example.com`.
-- Verificar que Route53 mantiene separadas las dos rutas de borde: `api.demo.example.com` hacia el ALB y `fotos.demo.example.com` hacia CloudFront.
-
-Prerrequisitos: Temas 1-4 de este módulo.
-
-**Problema real:** Al migrar un dominio de HTTP a HTTPS, un equipo actualiza el `CNAME` de `api.demo.example.com` hacia el ALB pero olvida adjuntar el certificado correcto al listener `443`; todos los clientes móviles rechazan la conexión por error de handshake TLS aunque la API de backend esté sana.
-
-**Modelo mental:** El borde web funciona como una cadena de tres eslabones independientes que deben coincidir en nombre: Route53 resuelve el subdominio hacia el punto de entrada correcto (ALB o CloudFront), y ese punto de entrada presenta un certificado ACM cuyo dominio coincide exactamente con el nombre que pidió el cliente.
-
-#### LA ANALOGÍA
-ACM es la identidad criptográfica; el ALB es la recepción que termina esa conexión TLS; Route53 es el directorio que le dice al cliente a qué recepción ir.
-
-**Conceptos clave:** cadena ACM → listener ALB → Route53, dos nombres DNS para dos servicios, terminación TLS.
-
-**Diagrama interactivo:** [Dos rutas de borde: fotos por CloudFront y API por ALB](/visuals/temas/cloud/modulo-22-tema-5-edge-routes.html)
-
-En una arquitectura AWS real, estos cuatro servicios casi nunca se usan de forma aislada: el flujo típico es solicitar un certificado con ACM para tu dominio, adjuntarlo a un listener HTTPS de un ALB (o a una distribución CloudFront) para terminación TLS, y finalmente crear un registro DNS que apunte cada nombre al punto de entrada correcto. El resultado es que Route53 dirige `fotos.demo.example.com` a CloudFront y `api.demo.example.com` al ALB. Para que el nombre propio de fotos funcione, también debe estar configurado como nombre alternativo en CloudFront y cubierto por un certificado válido; el Tema 3 no hace esa configuración. CloudFront distribuye los archivos de S3 y el ALB enruta la API hacia las instancias EC2 o contenedores reales del Módulo 21.
-
-Reconocer esta cadena de dependencias —certificado, punto de entrada de tráfico, resolución de nombre— es más importante que memorizar los comandos de cada servicio por separado: es el patrón que vas a ver una y otra vez en cualquier arquitectura web en la nube, sea en AWS, Azure o GCP.
-
-**Analogía:** ACM es la credencial de identidad verificada de tu negocio, el ALB o CloudFront es la puerta de entrada física con esa credencial exhibida, y Route53 es la dirección postal que le dice a los clientes hacia dónde caminar para llegar a esa puerta.
-
-**¿Por qué es importante?** Diseñar pensando en esta cadena completa —no solo en un servicio aislado— es lo que separa a alguien que sabe usar comandos de AWS de alguien que sabe diseñar arquitecturas de borde coherentes y seguras.
-
-**Practícalo tú:**
+Se puede invocar directamente una función con un evento de prueba. Sin cabecera de autorización debe rechazar:
 
 ```bash
-
-# archivo: src/labs/modulo-22/tema-5-cadena-completa.sh — ejecutar con: bash tema-5-cadena-completa.sh
-# Cada ARN se recupera por nombre: este bloque no depende de variables de
-# los Temas 1, 2 y 4 — puedes correrlo en una terminal nueva.
-LB_ARN=$(aws elbv2 describe-load-balancers --names demo-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-LISTENER_ARN=$(aws elbv2 describe-listeners --load-balancer-arn "$LB_ARN" --query 'Listeners[0].ListenerArn' --output text)
-CERT_ARN=$(aws acm list-certificates --query "CertificateSummaryList[?DomainName=='api.demo.example.com'].CertificateArn | [0]" --output text)
-ZONE_ID=$(aws route53 list-hosted-zones-by-name --dns-name demo.example.com --query 'HostedZones[0].Id' --output text)
-
-aws acm describe-certificate --certificate-arn "$CERT_ARN" --query 'Certificate.Status'
-aws elbv2 modify-listener --listener-arn "$LISTENER_ARN" --protocol HTTPS --port 443 \
-  --certificates CertificateArn="$CERT_ARN"
-aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID" --query "ResourceRecordSets[?Type=='CNAME']"
+aws lambda invoke --function-name pedidos --payload '{}' --cli-binary-format raw-in-base64-out salida.json --query StatusCode --output text
+jq -c . salida.json
 ```
 
-`--names` filtra `describe-load-balancers` por nombre (en vez de traer todos los balanceadores de la cuenta); `--dns-name` filtra `list-hosted-zones-by-name` de la misma forma, por el dominio exacto que buscás; `--certificates` en `modify-listener` es la lista de certificados a adjuntar al listener HTTPS (acá, el ARN que acabás de recuperar de ACM). En resumen: `--names` es la bandera que filtra por nombre, y `--dns-name` es la bandera que filtra por dominio exacto.
+```salida
+200
+{"statusCode":401,"headers":{"content-type":"application/json"},"body":"{\"error\": \"no autorizado\"}"}
+```
 
-**Resultado esperado:** el certificado `api.demo.example.com` sigue `ISSUED`; el listener queda en `HTTPS`/443 con ese certificado adjunto; Route53 conserva los dos registros: `api.demo.example.com` al ALB y `fotos.demo.example.com` a CloudFront.
+La función respondió **401** en su cuerpo: sin token no hace nada. (La primera invocación tarda unos segundos por el arranque en frío.)
 
-**Modifica esto:** cambia temporalmente el `CNAME` de `api.demo.example.com` para que apunte al `DomainName` de CloudFront, y confirma que `list-resource-record-sets` refleja el destino equivocado; no cambies el registro de fotos.
+#### Comprueba que funciona
 
-**Cuándo no usarlo:** no repliques esta cadena completa por cada microservicio de un sistema grande; en arquitecturas reales normalmente compartes un ALB/CloudFront y un certificado wildcard entre varios servicios para reducir piezas a coordinar.
+1. Comprueba con `aws lambda list-functions --query 'Functions[].FunctionName'` que hay dos funciones.
+2. Comprueba con `aws lambda list-event-source-mappings` que `procesar` está conectada a la cola.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si quitas las variables de entorno de `pedidos` (`aws lambda update-function-configuration --function-name pedidos --environment 'Variables={}'`) y vuelves a invocarla sin token. El código solo lee `TABLA` al **cargarse**, así que falla al iniciar con un error de variable que no existe, aunque no hayas llegado al token. Compruébalo con `invoke` y restaura las variables después.
 
-**Cómo crece tu proyecto:** esta es exactamente la cadena (certificado → punto de entrada → DNS) que El proyecto necesita para exponer su API de seguimiento de forma segura al cierre del track.
+**Si no ves eso:** si `create-function` dice que el rol no existe, crea primero el rol; si `invoke` tarda mucho, es el arranque en frío del contenedor de la función.
 
----
+### Tema 3: La API protegida y la prueba de punta a punta · Experto · 60 min
 
-**Transferencia al proyecto integrador «Cloud local multi-nube»:** Dibuja el recorrido DNS, TLS, distribución y balanceador del seguimiento. Provoca un fallo en una capa y conserva la prueba que lo distingue de un error de aplicación.
+#### Explicación
 
-#### Conceptos clave
-- **Terminación TLS:** Descifrado de la conexión HTTPS en el borde (ALB o CloudFront) usando el certificado de ACM antes de reenviar la petición al origen o backend.
-- **Cadena de borde (DNS → TLS → Entrada):** Dependencia ordenada donde Route53 apunta al punto de entrada y este presenta un certificado válido para ese mismo nombre DNS.
-- **`UPSERT` en Route53:** Acción idempotente en `change-resource-record-sets` que crea el registro si no existe o actualiza su destino si ya existe.
+Exponemos `pedidos` en una **API HTTP** (módulo 8) con dos rutas: `POST /pedidos` y `GET /pedidos`. La seguridad ya está en la función: sin un token válido responde **401**.
 
-</details>
+La prueba que da confianza es la de **punta a punta**: actúas como lo haría un cliente real, sin atajos.
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+1. Pedir un token a Cognito.
+2. Crear un pedido con `POST`.
+3. Esperar unos segundos y comprobar que el pedido pasó de `nuevo` a **`procesado`** (lo hizo la otra función, sola, desde la cola).
+4. Comprobar que otra persona **no ve** los pedidos de ana.
 
-#### Implementación paso a paso
+#### Ejemplos
+
+```animacion
+fl14-api
+```
+
+![Captura real: sin token la API responde 401; con el token de ana crea el pedido (estado nuevo); unos segundos después el pedido aparece procesado](./figures/m14-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| API HTTP + rutas | Dirección web de la función | La función no tiene URL |
+| Prueba punta a punta | Verifica que todas las piezas encajan | Cada pieza funciona sola y el conjunto falla |
+| Estado `nuevo` → `procesado` | Prueba que la cola y `procesar` funcionan | Nunca sabrías si el segundo plano corre |
+| Filtro por correo | Cada persona ve solo lo suyo | Se verían los pedidos de todos |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · La API**
 
 ```bash
-# archivo: src/labs/modulo-22/tema-5-cadena-completa.sh — ejecutar con: bash tema-5-cadena-completa.sh
-# Cada ARN se recupera por nombre: este bloque no depende de variables de
-# los Temas 1, 2 y 4 — puedes correrlo en una terminal nueva.
-LB_ARN=$(aws elbv2 describe-load-balancers --names demo-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text)
-LISTENER_ARN=$(aws elbv2 describe-listeners --load-balancer-arn "$LB_ARN" --query 'Listeners[0].ListenerArn' --output text)
-CERT_ARN=$(aws acm list-certificates --query "CertificateSummaryList[?DomainName=='api.demo.example.com'].CertificateArn | [0]" --output text)
-ZONE_ID=$(aws route53 list-hosted-zones-by-name --dns-name demo.example.com --query 'HostedZones[0].Id' --output text)
-
-aws acm describe-certificate --certificate-arn "$CERT_ARN" --query 'Certificate.Status'
-aws elbv2 modify-listener --listener-arn "$LISTENER_ARN" --protocol HTTPS --port 443 \
-  --certificates CertificateArn="$CERT_ARN"
-aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID" --query "ResourceRecordSets[?Type=='CNAME']"
+api=$(aws apigatewayv2 create-api --name tienda --protocol-type HTTP --query ApiId --output text)
+i=$(aws apigatewayv2 create-integration --api-id $api --integration-type AWS_PROXY --integration-uri arn:aws:lambda:us-east-1:000000000000:function:pedidos --payload-format-version 2.0 --query IntegrationId --output text)
+aws apigatewayv2 create-route --api-id $api --route-key 'POST /pedidos' --target integrations/$i --query RouteKey --output text
+aws apigatewayv2 create-route --api-id $api --route-key 'GET /pedidos' --target integrations/$i --query RouteKey --output text
+aws apigatewayv2 create-stage --api-id $api --stage-name v1 --auto-deploy > /dev/null
+url=http://localhost:4566/restapis/$api/v1/_user_request_/pedidos
 ```
+
+```salida
+POST /pedidos
+GET /pedidos
+```
+
+La dirección de la API en Floci es la de `url` (el módulo 8 explica por qué).
+
+**Ejemplo 2 · Sin token: 401**
 
 ```bash
-mkdir ejemplo && cd ejemplo && floci start
+curl -s -w ' %{http_code}\n' $url
 ```
+
+```salida
+{"error": "no autorizado"} 401
+```
+
+**Ejemplo 3 · Crear un pedido con el token**
 
 ```bash
-aws elbv2 add-listener-certificates --listener-arn "$LISTENER_ARN" --certificates CertificateArn="$CERT_ARN"
-aws route53 change-resource-record-sets --hosted-zone-id "$ZONE_ID" --change-batch \
-  '{"Changes":[{"Action":"UPSERT","ResourceRecordSet":{"Name":"api.demo.example.com.","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"demo-alb-123456.us-east-1.elb.amazonaws.com"}]}}]}'
+u=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[0].Id' --output text)
+c=$(aws cognito-idp list-user-pool-clients --user-pool-id $u --query 'UserPoolClients[0].ClientId' --output text)
+ac=$(aws cognito-idp initiate-auth --client-id $c --auth-flow USER_PASSWORD_AUTH --auth-parameters USERNAME=ana@ejemplo.com,PASSWORD=Clave1234 --query AuthenticationResult.AccessToken --output text)
+curl -s -X POST -H 'content-type: application/json' -H "Authorization: Bearer $ac" -d '{"producto":"camiseta"}' $url | jq -c '{producto,estado}'
 ```
 
-**Trampa común:** Apuntar `api.demo.example.com` al dominio de CloudFront o reutilizar un certificado emitido para otro subdominio sin cubrir `api.demo.example.com`, rompiendo la validación de identidad TLS en el cliente.
-
-#### Ejercicio verificable 5
-
-Si un cliente solicita `https://api.demo.example.com/seguimiento` y recibe un error de certificado sin llegar nunca al backend, ¿qué dos capas de la cadena debes auditar primero antes de revisar el código de la aplicación?
-
-**Respuesta esperada:** Debes verificar primero que el `CNAME` de `api.demo.example.com` en Route53 apunte al ALB correcto (y no a CloudFront u otro destino), y luego confirmar que el listener `HTTPS/443` de ese ALB tenga adjunto un certificado ACM `ISSUED` que cubra `api.demo.example.com`.
-
-</details>
-
-### Tema 6: WAF y protección DDoS: limitar peticiones y bloquear ataques comunes en el borde · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Declarar un Web ACL de AWS WAF v2 en Terraform con reglas administradas (`AWSManagedRulesCommonRuleSet`) y limitación por tasa de peticiones por IP.
-- Asociar el Web ACL a un ALB (`scope = "REGIONAL"`) y diferenciarlo del ámbito `CLOUDFRONT`.
-- Planificar un despliegue seguro empezando en modo `count` antes de activar `block` y validar el rechazo `403` bajo carga.
-
-Usa Terraform con el proveedor AWS. Puedes practicar el plan contra el emulador local; el bloqueo real se prueba en una cuenta con CloudFront o un balanceador.
-
-**Problema real:** Un bot de scraping bombardea el endpoint público `/seguimiento/{id}` con miles de peticiones por minuto desde pocas IPs, saturando la base de datos y disparando la factura de cómputo porque no existe filtrado en el borde delante del ALB.
-
-**Modelo mental:** Shield absorbe ataques volumétricos de red en capas 3/4, mientras WAF inspecciona peticiones HTTP en capa 7 con reglas por prioridad y devuelve `403` en el borde antes de que el tráfico malicioso consuma CPU de tu aplicación.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    I["Internet"] --> S["Shield: capas 3/4"]
-    S --> W["WAF: reglas administradas + límite por IP"]
-    W -->|permitido| C["CloudFront / ALB"]
-    W -->|bloqueado| X["403"]
-    C --> A["API Reparto"]
+```salida
+{"producto":"camiseta","estado":"nuevo"}
 ```
 
-1. **Absorción volumétrica en capas 3 y 4 (Shield):** Antes de inspeccionar HTTP, AWS Shield mitiga inundaciones de red y transporte (como SYN floods o amplificación UDP) en el borde.
-2. **Inspección HTTP en capa 7 (WAF):** El tráfico que supera Shield pasa por AWS WAF, donde reglas administradas (SQLi, XSS, bots) y límites de tasa por IP deciden si permitir la petición o rechazarla de inmediato con `403`.
-3. **Protección del origen:** Únicamente el tráfico legítimo alcanza `CloudFront / ALB` y finalmente la `API Reparto`, evitando que un ataque sature tu cómputo o dispare el autoescalado y la factura.
-
-#### Conceptos clave
-- **Web ACL (WAF v2):** Conjunto ordenado de reglas HTTP que inspeccionan cabeceras, cuerpo o tasa de peticiones y deciden permitir (`allow`), contar (`count`) o bloquear (`block`, HTTP `403`).
-- **Regla basada en tasa (`rate_based_statement`):** Regla que bloquea temporalmente las IPs que superan un umbral de peticiones dentro de una ventana de evaluación (por ejemplo 600 en 300 s).
-- **AWS Shield:** Servicio de mitigación DDoS en capas 3 y 4 (red y transporte) que opera delante de CloudFront y ALB antes de las reglas de capa 7 de WAF.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```hcl
-resource "aws_wafv2_web_acl" "api" {
-  name  = "reparto-api"
-  scope = "REGIONAL" # "CLOUDFRONT" si va delante de una distribución
-
-  default_action {
-    allow {}
-  }
-
-  rule {
-    name     = "reglas-comunes"
-    priority = 1
-    override_action {
-      none {}
-    }
-    statement {
-      managed_rule_group_statement {
-        vendor_name = "AWS"
-        name        = "AWSManagedRulesCommonRuleSet"
-      }
-    }
-    visibility_config {
-      cloudwatch_metrics_enabled = true
-      metric_name                = "reglas-comunes"
-      sampled_requests_enabled   = true
-    }
-  }
-
-  rule {
-    name     = "limite-por-ip"
-    priority = 2
-    action {
-      block {} # empieza con count {} una semana y revisa las métricas
-    }
-    statement {
-      rate_based_statement {
-        limit              = 600 # peticiones por IP en la ventana
-        aggregate_key_type = "IP"
-        evaluation_window_sec = 300
-      }
-    }
-    visibility_config {
-      cloudwatch_metrics_enabled = true
-      metric_name                = "limite-por-ip"
-      sampled_requests_enabled   = true
-    }
-  }
-
-  visibility_config {
-    cloudwatch_metrics_enabled = true
-    metric_name                = "reparto-api"
-    sampled_requests_enabled   = true
-  }
-}
-
-resource "aws_wafv2_web_acl_association" "alb" {
-  resource_arn = aws_lb.api.arn
-  web_acl_arn  = aws_wafv2_web_acl.api.arn
-}
-```
+El pedido se creó con estado `nuevo`. Mientras, el mensaje ya viajó por la cola y la función `procesar` se ha activado sola. Esperamos y lo comprobamos:
 
 ```bash
-cd infra
-terraform plan
-# con el WAF activo, prueba el límite desde una sola IP:
-hey -n 2000 -c 50 https://api.reparto.co/seguimiento/ENV-42
+sleep 8
+curl -s -H "Authorization: Bearer $ac" $url | jq -c '.[] | {producto,estado}'
 ```
 
-```text
-terraform plan: «Plan: 2 to add» con aws_wafv2_web_acl.api y su asociación.
-En la prueba de carga desde una IP: las primeras peticiones responden 200 y, al superar el límite, el resto responde 403.
-En CloudWatch, la métrica limite-por-ip muestra las peticiones bloqueadas.
+```salida
+{"producto":"camiseta","estado":"procesado"}
 ```
 
-**Trampa común:** Activar `block {}` directamente en producción sin pasar primero por `count {}` para medir falsos positivos (por ejemplo, usuarios corporativos detrás de un mismo NAT que superan el límite por IP), o usar `scope = "REGIONAL"` para un Web ACL destinado a CloudFront.
+El mismo pedido ahora está **`procesado`**: pasó por la API, la base de datos, la cola y la segunda función sin que tú hicieras nada más.
 
-#### Ejercicio verificable 6
+**Ejemplo 4 · Cada persona ve solo lo suyo**
 
-En la configuración de `aws_wafv2_web_acl.api`, ¿qué código HTTP reciben las peticiones que superan 600 solicitudes en 300 segundos desde una misma IP y por qué conviene desplegar la regla inicialmente con `count {}` en lugar de `block {}`?
-
-**Respuesta esperada:** Reciben HTTP `403` directamente desde el borde sin llegar a la API. Conviene iniciar con `count {}` y revisar las métricas de CloudWatch durante unos días para detectar falsos positivos (como oficinas detrás de una IP NAT compartida) antes de bloquear tráfico legítimo.
-
-</details>
-
-#### Laboratorio 22.1 — Application Load Balancer con enrutamiento por ruta
-
-Crea dos Target Groups (`/api/*` y `/static/*`), un listener en el puerto 80 con regla por path y verifica el código de respuesta de los target health checks:
+Registramos a otro usuario, `luis`, y pedimos su lista:
 
 ```bash
-TG_API=$(aws elbv2 create-target-group --name tg-api --protocol HTTP --port 8080 --vpc-id vpc-12345678 \
-  --health-check-path /health --query 'TargetGroups[0].TargetGroupArn' --output text)
-aws elbv2 describe-target-health --target-group-arn "$TG_API"
+aws cognito-idp admin-create-user --user-pool-id $u --username luis@ejemplo.com --temporary-password Temp1234 > /dev/null
+aws cognito-idp admin-set-user-password --user-pool-id $u --username luis@ejemplo.com --password Luis12345 --permanent
+al=$(aws cognito-idp initiate-auth --client-id $c --auth-flow USER_PASSWORD_AUTH --auth-parameters USERNAME=luis@ejemplo.com,PASSWORD=Luis12345 --query AuthenticationResult.AccessToken --output text)
+curl -s -H "Authorization: Bearer $al" $url
 ```
 
-#### Laboratorio 22.2 — Certificado ACM, distribución CloudFront y registro DNS
+```salida
+[]
+```
 
-Emite un certificado TLS local/ACM, asígnalo a una distribución CloudFront con origen S3/ALB y crea el alias DNS en Route 53 validando la resolución:
+La lista de luis está vacía (`[]`): la función filtra por el correo del token y ana y luis no se ven.
+
+#### Comprueba que funciona
+
+1. Crea un segundo pedido de ana (`pantalón`) y comprueba que su lista tiene **2**.
+2. Crea un pedido de luis y comprueba que ahora cada uno ve **solo el suyo**.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si llamas con un método que no definiste (`PUT /pedidos`). La API responde **404**: no hay ruta para él. Compruébalo con `curl -X PUT`.
+
+**Si no ves eso:** si `GET` no muestra `procesado`, espera unos segundos más (la función se activa al recibir el mensaje) y revisa que `list-event-source-mappings` la muestra `Enabled`; si todo da 401, el token es de acceso y no está vacío.
+
+### Tema 4: Vigilar la aplicación y limpiar · Experto · 60 min
+
+#### Explicación
+
+Una aplicación sin vigilancia es una caja negra. Cerramos el proyecto con **observabilidad** (módulo 9):
+
+- Los registros de `pedidos` van solos a `/aws/lambda/pedidos`, y como son JSON se buscan por campo.
+- Un **filtro de métrica** cuenta las líneas con `nivel = ERROR` en una métrica `Errores`.
+- Una **alarma** salta cuando hay más de 0 errores en un minuto y avisa por el tema `avisos-ops` a una cola que simula al equipo.
+
+Y como todo lo que se crea cuesta, terminamos **limpiando**: borrar en orden inverso a como se creó es parte del trabajo.
+
+#### Ejemplos
+
+```animacion
+fl14-observabilidad
+```
+
+![Captura real: un pedido sin producto genera un registro ERROR, la métrica suma 1, la alarma pasa a ALARM y llega el aviso a la cola del equipo](./figures/m14-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Registros JSON | Buscar por campo | Solo texto suelto |
+| Filtro de métrica | Contar errores sin tocar el código | Habría que programar el contador |
+| Alarma + SNS | Avisar al equipo | Los errores pasan desapercibidos |
+| Limpieza | No dejar recursos olvidados | Se acumulan recursos (y gasto) |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El canal de avisos y la alarma**
 
 ```bash
-aws acm request-certificate --domain-name api.reparto.local --validation-method DNS
-aws route53 list-hosted-zones --query 'HostedZones[].{Nombre:Name,Id:Id}'
+t=$(aws sns list-topics --query 'Topics[0].TopicArn' --output text)
+aws sqs create-queue --queue-name avisos-equipo > /dev/null
+aws sns subscribe --topic-arn $t --protocol sqs --notification-endpoint arn:aws:sqs:us-east-1:000000000000:avisos-equipo --query 'length(SubscriptionArn)>`0`' --output text
+aws logs put-metric-filter --log-group-name /aws/lambda/pedidos --filter-name errores --filter-pattern '{ $.nivel = "ERROR" }' --metric-transformations metricName=Errores,metricNamespace=Tienda,metricValue=1
+aws cloudwatch put-metric-alarm --alarm-name pedidos-con-errores --namespace Tienda --metric-name Errores --statistic Sum --period 60 --evaluation-periods 1 --threshold 0 --comparison-operator GreaterThanThreshold --alarm-actions $t
+aws cloudwatch describe-alarms --alarm-names pedidos-con-errores --query 'MetricAlarms[0].AlarmActions[0]' --output text
 ```
 
-#### Detecta el error
-No se configuran presupuestos ni alertas de facturación, y un bucle o recurso olvidado multiplica la factura mensual.
+```salida
+True
+arn:aws:sns:us-east-1:000000000000:avisos-ops
+```
 
+El grupo de registros de `pedidos` ya existe porque la función se ejecutó. El filtro solo cuenta los eventos **nuevos**.
+
+**Ejemplo 2 · Provocar un error**
+
+Un pedido **sin producto** es inválido; la función lo registra como `ERROR` y responde 400:
+
+```bash
+u=$(aws cognito-idp list-user-pools --max-results 10 --query 'UserPools[0].Id' --output text)
+c=$(aws cognito-idp list-user-pool-clients --user-pool-id $u --query 'UserPoolClients[0].ClientId' --output text)
+ac=$(aws cognito-idp initiate-auth --client-id $c --auth-flow USER_PASSWORD_AUTH --auth-parameters USERNAME=ana@ejemplo.com,PASSWORD=Clave1234 --query AuthenticationResult.AccessToken --output text)
+curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'content-type: application/json' -H "Authorization: Bearer $ac" -d '{}' $url
+```
+
+```salida
+400
+```
+
+**Ejemplo 3 · El error recorre todo el camino**
+
+```bash
+aws logs filter-log-events --log-group-name /aws/lambda/pedidos --filter-pattern '{ $.evento = "pedido_invalido" }' --query 'length(events) > `0`' --output text
+for i in $(seq 30); do s=$(aws cloudwatch describe-alarms --alarm-names pedidos-con-errores --query 'MetricAlarms[0].StateValue' --output text); [ "$s" = ALARM ] && break; sleep 2; done; echo $s
+for i in $(seq 15); do m=$(aws sqs receive-message --queue-url http://localhost:4566/000000000000/avisos-equipo --query 'Messages[0].Body' --output text); [ "$m" != None ] && break; sleep 2; done; echo "$m" | jq -r .Subject
+```
+
+```salida
+True
+ALARM
+ALARM: "pedidos-con-errores"
+```
+
+La cadena completa: una petición inválida → registro `ERROR` → métrica `Errores` → alarma en `ALARM` → mensaje en el tema → llega a la cola del equipo. En un sistema real esa cola sería un correo, un chat o una guardia.
+
+**Ejemplo 4 · Limpiar todo**
+
+Se borra en orden inverso: primero lo que usa, luego lo usado.
+
+```bash
+aws apigatewayv2 delete-api --api-id $api > /dev/null
+aws lambda delete-function --function-name pedidos > /dev/null
+aws lambda delete-function --function-name procesar > /dev/null
+aws cloudwatch delete-alarms --alarm-names pedidos-con-errores
+aws cognito-idp delete-user-pool --user-pool-id $u
+aws cloudformation delete-stack --stack-name base
+aws cloudformation wait stack-delete-complete --stack-name base
+aws sqs delete-queue --queue-url http://localhost:4566/000000000000/avisos-equipo
+aws dynamodb list-tables --query 'length(TableNames)' --output text
+aws sqs list-queues --query 'length(QueueUrls || `[]`)' --output text
+aws lambda list-functions --query 'length(Functions)' --output text
+```
+
+```salida
+0
+0
+0
+```
+
+No queda nada: ni tabla, ni colas, ni funciones. Tu entorno vuelve a estar como al principio, y como la parte de datos está en una plantilla, lo que construiste se puede **recrear entero** cuando quieras.
+
+#### Comprueba que funciona
+
+1. Antes de limpiar, genera dos errores más y comprueba que la métrica `Errores` suma más de 1.
+2. Busca en los registros los eventos `pedido_creado` y cuéntalos.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si llamas a la API **después** de borrarla (con el ejemplo 4 ya ejecutado). Responde **404** («Invalid API id specified»): esa API ya no existe. Compruébalo con la variable `url`.
+
+**Si no ves eso:** si la alarma no salta, revisa que el filtro de métrica se creó **después** de que la función registrara su primer evento (el grupo de registros debe existir) y que generaste el error **después** de crear el filtro; si no llega el aviso, comprueba que la cola está suscrita al tema.
+
+**Para ir más allá:** [Arquitecturas de referencia de AWS](https://aws.amazon.com/architecture/) · [Marco de buena arquitectura](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Guía de Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)

@@ -1074,4 +1074,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl13-tokens': 'Cognito: iniciar sesión y tokens',
   'fl13-administrar': 'Cognito: grupos, contraseña temporal y revocar',
   'fl13-api-protegida': 'Cognito: proteger una API con tokens',
+  'fl14-diseno': 'Proyecto final: el diseño y los datos',
+  'fl14-funciones': 'Proyecto final: las dos funciones',
+  'fl14-api': 'Proyecto final: la API y la prueba de punta a punta',
+  'fl14-observabilidad': 'Proyecto final: vigilar y limpiar',
 };
