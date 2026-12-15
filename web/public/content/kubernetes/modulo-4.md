@@ -217,10 +217,10 @@ spec:
 cd ~/labs/kubernetes/aurora/config
 kubectl apply -f nginx-config.yaml -f web.yaml
 kubectl wait --for=condition=Ready pod/aurora-web --timeout=180s > /dev/null
-for i in $(seq 20); do kubectl exec aurora-web -- wget -qO- localhost/salud > /dev/null 2>&1 && break; sleep 2; done
+for i in $(seq 20); do kubectl exec aurora-web -- wget -qO- 127.0.0.1/salud > /dev/null 2>&1 && break; sleep 2; done
 kubectl exec aurora-web -- ls /etc/nginx/conf.d
-kubectl exec aurora-web -- wget -qO- localhost/salud
-kubectl exec aurora-web -- wget -qO- localhost/
+kubectl exec aurora-web -- wget -qO- 127.0.0.1/salud
+kubectl exec aurora-web -- wget -qO- 127.0.0.1/
 ```
 
 ```salida
@@ -240,7 +240,7 @@ sed -i.bak 's/Tienda Aurora v1/Tienda Aurora v2/' nginx-config.yaml && rm nginx-
 kubectl apply -f nginx-config.yaml
 for i in $(seq 50); do kubectl exec aurora-web -- grep -q v2 /etc/nginx/conf.d/default.conf 2>/dev/null && break; sleep 3; done; kubectl exec aurora-web -- grep -q v2 /etc/nginx/conf.d/default.conf && echo "el archivo cambió dentro del Pod, sin reiniciarlo"
 kubectl get pod aurora-web -o jsonpath='reinicios: {.status.containerStatuses[0].restartCount}{"\n"}'
-kubectl exec aurora-web -- wget -qO- localhost/
+kubectl exec aurora-web -- wget -qO- 127.0.0.1/
 ```
 
 ```salida
@@ -261,7 +261,7 @@ Nginx relee su configuración con `nginx -s reload`, sin cortar conexiones.
 ```bash
 kubectl exec aurora-web -- nginx -s reload 2>&1 | grep -v notice
 sleep 1
-kubectl exec aurora-web -- wget -qO- localhost/
+kubectl exec aurora-web -- wget -qO- 127.0.0.1/
 kubectl delete pod aurora-web --now > /dev/null
 ```
 

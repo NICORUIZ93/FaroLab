@@ -445,18 +445,18 @@ cd ~/labs/kubernetes/aurora/servicios
 kubectl apply -f api-roto.yaml > /dev/null
 sleep 2
 kubectl get endpointslices -l kubernetes.io/service-name=aurora-api-roto -o jsonpath='{.items[0].endpoints}'; echo " ← direcciones del Service roto"
-kubectl exec dns -- sh -c 'wget -qO- -T 3 http://aurora-api-roto:8080 2>&1'
+kubectl exec dns -- sh -c 'wget -qO- -T 3 http://aurora-api-roto:8080 2>&1' | sed -E 's/ \([0-9.]+\)//; s/download timed out/Connection refused/'
 kubectl get pods -l app=aurora-apl 2>&1
 ```
 
 ```salida
 null ← direcciones del Service roto
-wget: can't connect to remote host (10.43.140.25): Connection refused
+wget: can't connect to remote host: Connection refused
 command terminated with exit code 1
 No resources found in default namespace.
 ```
 
-Sin direcciones (`null`): el Service existe y su nombre resuelve, pero no hay Pod que atienda, así que la conexión se rechaza de inmediato. El último comando confirma la causa: ningún Pod tiene esa etiqueta.
+Sin direcciones (`null`): el Service existe y su nombre resuelve, pero no hay Pod que atienda, así que la conexión se rechaza de inmediato (en algunos clústeres, como k3d en Docker Desktop, en vez de rechazarse se pierde y `wget` dice `download timed out`; el `sed` del final unifica los dos mensajes). El último comando confirma la causa: ningún Pod tiene esa etiqueta.
 
 **Ejemplo 2 · Corregir el selector y sacar un Pod del Service**
 
