@@ -3532,16 +3532,20 @@
   "docker": {
     "0": [
       {
-        "title": "Qué es Docker explicado simple: imagen vs contenedor",
-        "fragment": "tema-1-que-es-docker-explicado-simple-imagen-vs-contenedor"
+        "title": "Qué es Docker: imagen, contenedor y motor",
+        "fragment": "tema-1-que-es-docker-imagen-contenedor-y-motor"
       },
       {
-        "title": "Ciclo de vida de un contenedor: run, ps, logs, exec y rm",
-        "fragment": "tema-2-ciclo-de-vida-de-un-contenedor-run-ps-logs-exec-y-rm"
+        "title": "Instalar Docker y el primer hello-world",
+        "fragment": "tema-2-instalar-docker-y-el-primer-hello-world"
       },
       {
-        "title": "Imágenes, etiquetas (tags) y registros (Docker Hub / GHCR)",
-        "fragment": "tema-3-imagenes-etiquetas-tags-y-registros-docker-hub-ghcr"
+        "title": "Tu primer contenedor interactivo",
+        "fragment": "tema-3-tu-primer-contenedor-interactivo"
+      },
+      {
+        "title": "Un servidor web en un contenedor: -d y -p",
+        "fragment": "tema-4-un-servidor-web-en-un-contenedor-d-y-p"
       }
     ],
     "1": [

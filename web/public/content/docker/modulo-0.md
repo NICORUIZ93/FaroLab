@@ -1,283 +1,439 @@
-# Módulo 0: Qué es un contenedor y tu primer comando Docker desde cero
+# Módulo 0: Qué es un contenedor, instalación y tu primer `docker run`
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Git (`git`), Linux (`linux`), SQL (`sql`), Seguridad JWT/OAuth2 (`seguridad`), Mensajería Kafka/RabbitMQ (`mensajeria`) ni Observabilidad (`observabilidad`): consulta los cursos dueños.
+**Objetivo:** entender qué problema resuelve Docker, instalarlo, comprobar que funciona y encender tus primeros contenedores: uno que imprime un mensaje, uno con el que conversas por terminal y un servidor web que abres en el navegador.
+
+Todo el curso está probado con **Docker Engine 29.10** y **Docker Compose v5.8**. Todo el curso trabaja en una sola carpeta, `~/labs/docker/aurora`, donde irás armando la pila de la **Tienda Aurora** (una tienda en línea de ejemplo): una API, su base de datos y un servidor web. Cada salida que ves aquí es la que dio la terminal al ejecutar el ejemplo.
 
 ## Aprende construyendo
 
-### Tema 1: Qué es Docker explicado simple: imagen vs contenedor · Básico · 35 min
+### Tema 1: Qué es Docker: imagen, contenedor y motor · Fundamentos · 30 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- comprobar que docker responde: Ejecuta `docker --version` para confirmar que el motor está activo
-- correr un contenedor mínimo de prueba: `docker run --rm alpine echo "Hola desde Tienda Aurora"` descarga Alpine (8 MB), imprime y se borra solo
-- guardar tus comandos iniciales en `01_verificar.sh`: Todo el curso vivirá en la misma carpeta `~/labs/docker/aurora-ops`
+Imagina que hiciste una aplicación en tu computador con Node 26 y PostgreSQL 18. Se la pasas a un compañero que tiene Node 20 y PostgreSQL 15, y no arranca. En el servidor hay otras versiones y tampoco. Ese es el famoso «en mi máquina sí funciona». **Docker** resuelve ese problema: empaqueta tu aplicación **junto con todo lo que necesita para correr** (el sistema base, las librerías, el lenguaje en la versión exacta) en un paquete que funciona igual en cualquier computador que tenga Docker.
 
-**Problema real:** Un equipo pierde dos días instalando versiones distintas de Node, Java o PostgreSQL en cada portátil.
+Tres palabras que vas a usar en todo el curso:
 
-#### Cómo funciona
+- **Imagen:** el paquete. Es una plantilla de solo lectura con los archivos de un sistema mínimo más tu aplicación. Piensa en ella como la receta congelada o el molde. Ejemplos: `alpine:3.25` (un Linux de 8 MB), `nginx:1.30-alpine` (un servidor web).
+- **Contenedor:** un proceso vivo que arranca **a partir de una imagen**. De una misma imagen puedes encender diez contenedores; cada uno tiene su propio espacio de archivos, su propia red y sus propios procesos, aislados de los demás y de tu computador.
+- **Motor de Docker (daemon `dockerd`):** el programa que corre de fondo en tu máquina y hace el trabajo: descarga imágenes, crea contenedores y los vigila. Tú no le hablas directamente: usas el **cliente** `docker`, el comando de terminal, que le envía tus órdenes al motor.
 
-```mermaid
-flowchart LR
-  Img["Imagen (receta inmutable)"] -->|"docker run"| C1["Contenedor #1 (vivo)"]
-  Img -->|"docker run"| C2["Contenedor #2 (aislado)"]
+**¿Y una máquina virtual?** Una máquina virtual (VirtualBox, VMware) simula un computador completo con su propio sistema operativo entero: pesa gigas y tarda en arrancar. Un contenedor **no trae su propio núcleo** (kernel): usa el núcleo de Linux de la máquina que lo ejecuta y solo aísla los procesos. Por eso arranca en milisegundos y pesa megas. En Windows y macOS, Docker Desktop crea por dentro una máquina virtual Linux pequeña y ahí corren tus contenedores; tú no lo notas.
+
+Por qué funciona: Linux tiene dos herramientas del núcleo que Docker aprovecha. Los **namespaces** hacen que un proceso solo vea sus propios archivos, procesos y red; los **cgroups** limitan cuánta memoria y CPU puede gastar. Un contenedor es, literalmente, un proceso normal de Linux encerrado con esas dos herramientas. Lo verás por dentro en el capítulo 17.
+
+#### Ejemplos
+
+```animacion
+dk00-imagen-contenedor
 ```
 
-1. **Comprobar que Docker responde:** Ejecuta `docker --version` para confirmar que el motor está activo.
-2. **Correr un contenedor mínimo de prueba:** `docker run --rm alpine echo "Hola desde Tienda Aurora"` descarga Alpine (8 MB), imprime y se borra solo.
-3. **Guardar tus comandos iniciales en `01_verificar.sh`:** Todo el curso vivirá en la misma carpeta `~/labs/docker/aurora-ops`.
+![Captura real: docker version responde con el cliente y el motor (Server), ambos en 29.10.1](./figures/m00-tema1-terminal.png)
 
-#### Conceptos clave
-- **Imagen:** Plantilla inmutable de solo lectura con el sistema mínimo, librerías y tu app.
-- **Contenedor:** Instancia en ejecución creada a partir de una imagen, con su propio proceso y sistema de archivos aislado.
+**Entiende cada pieza antes de programar:**
 
-#### Instalación del ambiente desde cero (Windows, macOS y Linux)
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Cliente `docker` | Es el comando con el que le das órdenes al motor | No tienes cómo pedir nada: `command not found` |
+| Motor `dockerd` | Descarga imágenes y crea y vigila contenedores | `failed to connect to the docker API`: el cliente no tiene a quién hablarle |
+| Imagen | Es el molde con todo lo que la aplicación necesita | No hay de dónde arrancar un contenedor |
 
-No damos por instalada ninguna herramienta en tu equipo. Instala **Docker Desktop (Windows/macOS) o Docker Engine + Compose v2 (Linux)** según tu sistema operativo:
+Más ejemplos, de a un escalón:
 
-| Sistema Operativo | Comando oficial de instalación |
-|---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id Docker.DockerDesktop   # Requiere WSL2 habilitado` |
-| **macOS** (Terminal + Homebrew) | `brew install --cask docker   # Abre Docker Desktop una vez para iniciar el daemon` |
-| **Linux** (Ubuntu / Debian) | `sudo apt update && sudo apt install -y docker.io docker-compose-v2 && sudo usermod -aG docker "$USER"` |
+**Ejemplo 1 · ¿Quién responde?**
 
-**Verificación rápida en tu terminal:**
-```bash
-docker --version && docker compose version && docker run --rm hello-world
-```
-
-**Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
-
-#### Mapa técnico completo de Docker en producción (cero brechas)
-- **Construcción moderna:** activa **BuildKit** (`DOCKER_BUILDKIT=1`) para cachés de montaje (`--mount=type=cache`) y **`docker buildx`** para imágenes multi-arquitectura (`linux/amd64,linux/arm64`).
-- **Internals y operación:** conoce los *storage drivers* (`overlay2` por capas *copy-on-write*), redes `bridge` locales frente a redes **`overlay`** multi-host, y despliegue de un **registry privado** seguro con TLS.
-- **Seguridad de cadena y runtime:** analiza vulnerabilidades y SBOM de tus imágenes con **Docker Scout** / Trivy en CI, y detecta comportamientos anómalos en tiempo de ejecución (como una shell inesperada dentro de un contenedor) con **Falco**.
-
-#### Vista previa visual: Imagen inmutable vs Contenedores en ejecución
-
-Una sola **Imagen** (plantilla de solo lectura) puede instanciar múltiples **Contenedores** aislados con distintos puertos en el host:
-
-```preview
-<style>
-  .grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
-  .box { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 10px; font-size: 12px; }
-  button { padding: 5px 10px; border-radius: 6px; border: 0; background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; font-size: 12px; margin-top: 8px; }
-  .ctr { display: flex; justify-content: space-between; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 5px; background: var(--bg); }
-</style>
-<div class="grid">
-  <div class="box"><strong>Imagen (solo lectura)</strong><br/><code>aurora-api:1.0</code><br/><button id="run">docker run -d</button></div>
-  <div class="box"><strong>Contenedores vivos</strong><div id="list" style="margin-top:6px"></div></div>
-</div>
-<script>
-  let port = 8081;
-  const list = document.getElementById('list');
-  function spawn() {
-    const p = port++;
-    const el = document.createElement('div');
-    el.className = 'ctr';
-    el.innerHTML = `<span><code>host:${p} → :8080</code> (UP)</span><button style="margin:0;padding:2px 6px;background:#ef4444">stop</button>`;
-    el.querySelector('button').onclick = () => el.remove();
-    list.appendChild(el);
-  }
-  document.getElementById('run').onclick = spawn;
-  spawn();
-</script>
-```
-
-[Laboratorio visual interactivo: Caché de capas Docker y persistencia de volúmenes](/visuals/temas/docker/capas-cache-volumenes.html)
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Crea la carpeta del proyecto** (solo la primera vez):
+`docker version` muestra dos bloques: **Client** (el comando que escribiste) y **Server** (el motor). Si ves los dos, el cliente sí logró hablar con el motor.
 
 ```bash
-mkdir -p ~/labs/docker/aurora-ops && cd ~/labs/docker/aurora-ops
+docker version --format 'Cliente: {{.Client.Version}} · Motor: {{.Server.Version}}'
 ```
 
-**Paso 2 — Crea el archivo `01_verificar.sh`** dentro de `~/labs/docker/aurora-ops`:
+```salida
+Cliente: 29.10.1 · Motor: 29.10.1
+```
+
+`--format` filtra la respuesta con una plantilla: `{{.Client.Version}}` saca solo ese dato. Sin `--format` verías el informe completo, con el bloque `containerd` y `runc`, las dos piezas que por debajo del motor arrancan los contenedores.
+
+**Ejemplo 2 · Lo que el motor tiene guardado**
+
+`docker info` describe el estado del motor. Con `--format` pedimos cuántos contenedores existen y cuántas imágenes hay descargadas.
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-docker --version
-docker run --rm alpine:3.20 echo "Hola desde Tienda Aurora en Docker"
+docker info --format 'Contenedores: {{.Containers}} · Imágenes: {{.Images}} · Sistema: {{.OperatingSystem}}'
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+```salida
+Contenedores: 0 · Imágenes: 15 · Sistema: Ubuntu 24.04.5 LTS
+```
+
+Los números de tu máquina serán otros: dependen de lo que hayas descargado antes. Lo importante es que responde.
+
+**Ejemplo 3 · Una imagen, dos contenedores**
+
+De la imagen `alpine:3.25` arrancamos dos contenedores. Cada uno escribe su **nombre de máquina** (`hostname`): son distintos porque cada contenedor tiene su propio espacio aislado. `--rm` borra el contenedor apenas termina.
 
 ```bash
-bash 01_verificar.sh
+docker run --rm alpine:3.25 hostname
+docker run --rm alpine:3.25 hostname
 ```
 
-La bandera `--rm` borra el contenedor apenas termina de imprimir, manteniendo tu computadora limpia.
+```salida
+444bce1d6b48
+088a305f349e
+```
 
-**Salida esperada:**
+Los dos nombres son identificadores aleatorios que Docker le da a cada contenedor. Misma imagen, dos procesos distintos.
+
+#### Comprueba que funciona
+
+1. Ejecuta `docker version`. Debes ver un bloque **Client** y otro **Server**. Si solo aparece Client y al final dice `failed to connect to the docker API … check if the path is correct and if the daemon is running`, el motor está apagado: abre Docker Desktop (Windows y macOS) o enciéndelo con `sudo systemctl start docker` (Linux).
+2. Ejecuta dos veces `docker run --rm alpine:3.25 hostname` y comprueba que salen dos nombres distintos.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si le pides una imagen que no existe. Ejecuta `docker run --rm alpine:9.99 hostname`. Verás `Unable to find image 'alpine:9.99' locally` y luego un `Error response from daemon`: el motor buscó en tu caché, fue al registro, no encontró esa etiqueta y no pudo crear nada. Vuelve a `alpine:3.25` y funciona otra vez.
+
+**Si no ves eso:** si `docker` responde `permission denied while trying to connect to the docker API` en Linux, tu usuario no está en el grupo `docker`. Ejecuta `sudo usermod -aG docker $USER`, cierra la sesión y vuelve a entrar.
+
+---
+
+### Tema 2: Instalar Docker y el primer `hello-world` · Fundamentos · 30 min
+
+#### Explicación
+
+Docker se instala distinto según tu sistema, pero el resultado es el mismo: el cliente `docker` y un motor encendido.
+
+| Sistema | Qué instalar | Cómo |
+|---|---|---|
+| Windows 10/11 | Docker Desktop (usa WSL 2) | `winget install -e --id Docker.DockerDesktop`, reinicia y ábrelo una vez |
+| macOS (Intel o Apple Silicon) | Docker Desktop | `brew install --cask docker`, luego ábrelo desde Aplicaciones una vez |
+| Ubuntu / Debian | Docker Engine | El script oficial: `curl -fsSL https://get.docker.com \| sh`, después `sudo usermod -aG docker $USER` y vuelve a iniciar sesión |
+
+Docker Desktop trae todo junto: motor, cliente, Compose (capítulo 6) y Buildx (capítulo 12). En Linux, el script oficial instala lo mismo como paquetes del sistema.
+
+**Qué pasa cuando escribes `docker run hello-world`:**
+
+1. El cliente le pide al motor que ejecute la imagen `hello-world`.
+2. El motor la busca en tu máquina. La primera vez no está, así que la **descarga** (*pull*) de **Docker Hub**, el registro público de imágenes.
+3. El motor **crea** un contenedor a partir de la imagen y lo **arranca**.
+4. El programa de adentro imprime su mensaje; el motor lo transmite al cliente y el cliente a tu terminal. El programa termina y el contenedor se detiene.
+
+La segunda vez el paso 2 no ocurre: la imagen ya quedó guardada en tu máquina (la **caché de imágenes**).
+
+#### Ejemplos
+
+```animacion
+dk00-hello-world
+```
+
+![Captura real: docker run hello-world descarga la imagen la primera vez y muestra «Hello from Docker!»](./figures/m00-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `docker run` | Crea un contenedor a partir de una imagen y lo arranca | Tendrías que hacer `pull`, `create` y `start` por separado |
+| Docker Hub | Registro público de donde salen las imágenes oficiales | Sin internet ni registro, la primera descarga falla |
+| Caché local de imágenes | Guarda lo descargado para no bajarlo otra vez | Cada `run` volvería a descargar todo |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El primer contenedor de tu vida**
+
+Crea la carpeta del curso y ejecuta la imagen de prueba oficial.
+
+```bash
+mkdir -p ~/labs/docker/aurora && cd ~/labs/docker/aurora
+docker run hello-world
+```
+
+```salida
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+```
+
+Lee el mensaje: describe con sus palabras los cuatro pasos de arriba. Las tres primeras líneas (`Unable to find image…`, `Pulling from…`, `Status: Downloaded…`) solo salen la primera vez.
+
+**Ejemplo 2 · La segunda vez ya no descarga**
+
+```bash
+docker run hello-world | head -n 2
+```
+
+```salida
+
+Hello from Docker!
+```
+
+Sin líneas de descarga: la imagen salió de la caché. `| head -n 2` corta la salida a sus dos primeras líneas para no repetir todo el mensaje.
+
+**Ejemplo 3 · Lo que quedó en tu máquina**
+
+`docker images` lista las imágenes descargadas; `docker ps -a` lista los contenedores, **también los detenidos** (`-a` = *all*). Como ejecutamos `hello-world` dos veces sin `--rm`, quedaron dos contenedores detenidos.
+
+```bash
+docker images hello-world --format '{{.Repository}}:{{.Tag}}'
+docker ps -a --filter ancestor=hello-world --format '{{.Image}} · {{.Status}}'
+```
+
+```salida
+hello-world:latest
+hello-world · Exited (0) Less than a second ago
+hello-world · Exited (0) Less than a second ago
+```
+
+`Exited (0)` significa que el programa terminó bien (código de salida 0). Los contenedores detenidos no gastan CPU, pero sí un poco de disco. Bórralos:
+
+```bash
+docker container prune -f
+docker ps -a --filter ancestor=hello-world --format '{{.Image}} · {{.Status}}'
+```
+
+```salida
+Deleted Containers:
+50652e2a611b823f33c78066e762b19b55ff88fda56c66990f564f35f4420aa7
+6a868f6fa36fe0be23bb7ac5923b766c72a846f499b6a4e2a075abcf6d847de0
+
+Total reclaimed space: 8.192kB
+```
+
+`prune` borra **todos** los contenedores detenidos, lista sus identificadores y dice cuánto espacio liberó. El segundo comando ya no imprime nada: no queda ningún contenedor de `hello-world`.
+
+#### Comprueba que funciona
+
+1. Ejecuta `docker run hello-world` y busca la línea `Hello from Docker!`.
+2. Ejecútalo otra vez y confirma que ya no aparecen las líneas de descarga.
+3. **Rompe y comprueba · 2 min:** predice qué dice Docker si escribes mal el nombre de la imagen. Ejecuta `docker run helo-world`. Verás `Unable to find image 'helo-world:latest' locally` y después un `Error response from daemon` que dice que no la encontró (`not found`): el motor buscó en Docker Hub una imagen con ese nombre y no existe. Corrige el nombre y vuelve a funcionar.
+
+**Si no ves eso:** en Windows, si Docker Desktop dice que WSL 2 no está instalado, abre PowerShell como administrador, ejecuta `wsl --install`, reinicia y abre Docker Desktop otra vez.
+
+---
+
+### Tema 3: Tu primer contenedor interactivo · Fundamentos · 35 min
+
+#### Explicación
+
+`hello-world` imprime y se apaga. Ahora vamos a **entrar** a un contenedor y usarlo como si fuera un Linux recién instalado. Para eso `docker run` necesita dos banderas:
+
+- **`-i` (interactivo):** mantiene abierta la entrada del contenedor para que reciba lo que escribes.
+- **`-t` (terminal):** le asigna una terminal, para que veas el prompt y los colores.
+
+Se usan juntas como `-it`. El último argumento es el programa que se ejecuta adentro: con `sh` abres la consola de Alpine.
+
+Regla de oro de los contenedores: **un contenedor vive mientras vive su proceso principal**. Si escribes `exit`, la consola `sh` termina y el contenedor se detiene. Todo lo que creaste adentro (archivos, paquetes instalados) se queda en **ese** contenedor detenido; si lo borras, desaparece. Un contenedor nuevo de la misma imagen arranca limpio. Por eso los datos importantes nunca se guardan dentro del contenedor (capítulo 4).
+
+Por qué funciona así: la imagen es de solo lectura. Al crear un contenedor, Docker le pone encima una **capa escribible** propia. Lo que escribes va a esa capa; la imagen original no cambia nunca.
+
+#### Ejemplos
+
+```animacion
+dk00-interactivo
+```
+
+![Captura real: dentro de alpine:3.25 el prompt cambia a «/ #», ps muestra solo dos procesos y exit devuelve a tu terminal](./figures/m00-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `-i` | Envía lo que escribes al proceso del contenedor | El contenedor no recibe tus comandos y `sh` termina enseguida |
+| `-t` | Le da una terminal: prompt, colores, teclas | No ves el prompt `/ #` y la consola se siente rota |
+| `--rm` | Borra el contenedor cuando termina | Se acumulan contenedores detenidos |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Entrar a Alpine**
+
 ```text
-Docker version 27.x
-Hola desde Tienda Aurora en Docker
+docker run -it --rm alpine:3.25 sh
 ```
 
-> **Trampa común:** Olvidar `--rm` en contenedores de prueba rápidos: deja decenas de contenedores detenidos ocupando espacio.
+Tu prompt cambia a `/ #`: ya estás **dentro** del contenedor, como usuario `root` de ese Linux mínimo. Escribe estos comandos uno por uno:
 
-**Si algo falla:**
-- **`Cannot connect to the Docker daemon`:** Abre Docker Desktop (o inicia Colima / `sudo systemctl start docker` en Linux) y reintenta.
-
-#### Ejercicio verificable 1
-¿Qué diferencia hay entre una imagen Docker y un contenedor Docker?
-
-**Respuesta esperada:** La imagen es la plantilla inmutable de solo lectura y el contenedor es una instancia viva ejecutándose a partir de esa imagen
-
-</details>
-
-### Tema 2: Ciclo de vida de un contenedor: run, ps, logs, exec y rm · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- ejecutar en segundo plano con `-d` y publicar puerto `-p 8088:80`: Mapea tu puerto local `8088` al puerto `80` interno de Nginx
-- listar vivos (`docker ps`) y todos (`docker ps -a`): Sabes siempre qué está corriendo
-- inspeccionar logs y limpiar con `docker rm -f`: Deja cero contenedores huérfanos
-
-**Problema real:** Principiantes lanzan contenedores en primer plano y creen que su terminal se trabó, o no saben cómo ver los mensajes de error dentro.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Run["docker run -d -p 8088:80 nginx"] --> Ps["docker ps"] --> Logs["docker logs"] --> Rm["docker rm -f"]
-```
-
-1. **Ejecutar en segundo plano con `-d` y publicar puerto `-p 8088:80`:** Mapea tu puerto local `8088` al puerto `80` interno de Nginx.
-2. **Listar vivos (`docker ps`) y todos (`docker ps -a`):** Sabes siempre qué está corriendo.
-3. **Inspeccionar logs y limpiar con `docker rm -f`:** Deja cero contenedores huérfanos.
-
-#### Conceptos clave
-- **`-p HOST:CONTENEDOR`:** Conecta un puerto de tu computadora con el puerto donde escucha el programa dentro del contenedor.
-- **`docker logs`:** Muestra la salida estándar (`stdout/stderr`) del proceso principal del contenedor.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `02_ciclo_vida.sh`:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-docker rm -f aurora-web >/dev/null 2>&1 || true
-docker run -d --name aurora-web -p 8088:80 nginx:1.27-alpine
-docker ps --filter "name=aurora-web" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
-docker rm -f aurora-web
-```
-
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
-
-```bash
-bash 02_ciclo_vida.sh
-```
-
-En 4 líneas levantas un servidor Nginx real, compruebas que está vivo en el puerto `8088` y lo eliminas limpiamente.
-
-**Salida esperada:**
 ```text
-NAMES       STATUS         PORTS
-aurora-web  Up 1 second    0.0.0.0:8088->80/tcp
+cat /etc/alpine-release
+ps
+whoami
+exit
 ```
 
-> **Trampa común:** Invertir los puertos en `-p 80:8088`: el lado izquierdo SIEMPRE es tu computadora y el derecho SIEMPRE es el contenedor.
+Esto vio la terminal (la captura de arriba es esta misma sesión):
 
-**Si algo falla:**
-- **`Bind for 0.0.0.0:8088 failed: port is already allocated`:** Cambia `8088` por otro puerto libre como `8089`.
-
-#### Ejercicio verificable 2
-En `-p 8088:80`, ¿cuál número corresponde al puerto de tu computadora y cuál al del contenedor?
-
-**Respuesta esperada:** 8088 es el puerto de tu computadora (host) y 80 es el puerto interno del contenedor
-
-</details>
-
-### Tema 3: Imágenes, etiquetas (tags) y registros (Docker Hub / GHCR) · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- descargar y listar imágenes locales con `docker images`: Comprueba el tamaño real en MB (Alpine vs imágenes completas)
-- fijar siempre versiones explícitas (`:22-alpine`): Builds reproducibles hoy y dentro de 6 meses
-- limpiar imágenes viejas con `docker image prune`: Recupera espacio en disco de forma segura
-
-**Problema real:** Usar `:latest` hace que un lunes todo funcione y el martes tu app se rompa sola porque el autor publicó una versión nueva con cambios incompatibles.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Reg["Registry (Docker Hub / GHCR)"] -->|"docker pull node:22-alpine"| Loc["Caché local de imágenes"]
+```salida
+/ # cat /etc/alpine-release
+3.25.0
+/ # ps
+PID   USER     TIME  COMMAND
+    1 root      0:00 sh
+    8 root      0:00 ps
+/ # whoami
+root
+/ # exit
 ```
 
-1. **Descargar y listar imágenes locales con `docker images`:** Comprueba el tamaño real en MB (Alpine vs imágenes completas).
-2. **Fijar siempre versiones explícitas (`:22-alpine`):** Builds reproducibles hoy y dentro de 6 meses.
-3. **Limpiar imágenes viejas con `docker image prune`:** Recupera espacio en disco de forma segura.
+Fíjate en `ps`: solo hay **dos** procesos, y `sh` tiene el **PID 1**. Tu computador tiene cientos de procesos, pero el contenedor solo ve los suyos: eso es el aislamiento de los namespaces. Al escribir `exit`, el PID 1 termina y con él el contenedor.
 
-#### Conceptos clave
-- **Tag:** Etiqueta de versión de una imagen (ej. `postgres:16-alpine`).
-- **Registry:** Servidor que almacena y distribuye imágenes Docker (Docker Hub, GHCR, ECR, GAR).
+**Ejemplo 2 · Un comando sin entrar**
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `03_imagenes_tags.sh`:
+No siempre necesitas la consola: puedes pasar el comando directamente. Aquí `-it` sobra porque no vas a escribir nada.
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-docker pull -q alpine:3.20
-docker images alpine:3.20 --format "{{.Repository}}:{{.Tag}} -> {{.Size}}"
+docker run --rm alpine:3.25 sh -c 'echo "Hola desde $(hostname)"; ls / | head -n 5'
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+```salida
+Hola desde 0ac140e407dd
+bin
+dev
+etc
+home
+lib
+```
+
+`sh -c '…'` ejecuta varios comandos en una sola línea dentro del contenedor.
+
+**Ejemplo 3 · Lo que escribes no sobrevive a un contenedor nuevo**
+
+Creamos un archivo en un contenedor y lo buscamos en otro de la misma imagen.
 
 ```bash
-bash 03_imagenes_tags.sh
+docker run --rm alpine:3.25 sh -c 'echo secreto > /nota.txt; cat /nota.txt'
+docker run --rm alpine:3.25 cat /nota.txt
 ```
 
-Observa que `alpine:3.20` pesa menos de 10 MB completos, lo que acelera descargas y reduce la superficie de ataque.
-
-**Salida esperada:**
-```text
-alpine:3.20 -> ~8MB
+```salida
+secreto
+cat: can't open '/nota.txt': No such file or directory
 ```
 
-**Trampa común:** Dejar `:latest` en archivos de producción o CI: dos servidores desplegados con 1 día de diferencia pueden terminar corriendo versiones distintas.
+El primer contenedor sí ve su archivo; el segundo arranca limpio desde la imagen y la nota no existe. Esto no es un error: es justo lo que hace a los contenedores predecibles.
 
-**Si algo falla:**
-- **Poco espacio en disco tras semanas de práctica:** Revisa con `docker system df` y limpia cachés con `docker builder prune`.
+#### Comprueba que funciona
 
-#### Ejercicio verificable 3
-¿Por qué debes fijar una versión concreta como `nginx:1.27-alpine` en lugar de usar `:latest`?
+1. Entra con `docker run -it --rm alpine:3.25 sh`, ejecuta `ps` y comprueba que `sh` tiene el PID 1.
+2. Sal con `exit` y ejecuta `docker ps -a --filter ancestor=alpine:3.25`: la lista sale vacía porque `--rm` borró el contenedor.
+3. **Rompe y comprueba · 2 min:** predice qué pasa sin `-it`. Ejecuta `docker run --rm alpine:3.25 sh`. Vuelves a tu terminal al instante: sin `-i`, `sh` no tiene de dónde leer comandos, termina y el contenedor se apaga. Agrega `-it` de nuevo y la consola se queda esperando.
 
-**Respuesta esperada:** Para garantizar compilaciones y despliegues reproducibles sin cambios inesperados cuando el autor actualiza latest
+**Si no ves eso:** en Git Bash de Windows, `-it` puede fallar con `the input device is not a TTY`. Antepón `winpty` (`winpty docker run -it --rm alpine:3.25 sh`) o usa PowerShell.
 
-</details>
+---
 
-#### Detecta el error
-Un `Dockerfile` usa `FROM node:latest` y dos meses después el build falla sin haber tocado el código. ¿Por qué fijar la versión exacta y el digest evita builds irreproducibles?
+### Tema 4: Un servidor web en un contenedor: `-d` y `-p` · Fundamentos · 40 min
 
+#### Explicación
+
+Los contenedores de verdad casi nunca son consolas: son **servidores** que corren por horas. Para eso hay dos banderas nuevas:
+
+- **`-d` (*detached*, en segundo plano):** el contenedor arranca y te devuelve la terminal de inmediato. Docker imprime el identificador del contenedor.
+- **`-p 8080:80` (publicar un puerto):** el contenedor tiene su propia red aislada, así que su puerto 80 no es tu puerto 80. `-p PUERTO_TU_MÁQUINA:PUERTO_CONTENEDOR` abre un túnel: lo que llega al 8080 de tu máquina entra al 80 del contenedor. **Izquierda = tu máquina, derecha = contenedor.**
+
+Y **`--name web`** le da un nombre fijo, para no tener que copiar el identificador en cada comando.
+
+Para administrarlo: `docker ps` lista los contenedores **encendidos**, `docker logs web` muestra lo que el servidor imprimió, `docker stop web` lo apaga con cortesía (le pide terminar y espera hasta 10 s) y `docker rm web` lo borra.
+
+#### Ejemplos
+
+```animacion
+dk00-servidor
+```
+
+![Captura real: la página de bienvenida de Nginx servida desde el contenedor «web» en http://localhost:8080](./figures/m00-tema4-ej1.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `-d` | Deja el servidor corriendo y te devuelve la terminal | La terminal queda ocupada con los registros de Nginx |
+| `-p 8080:80` | Conecta el 8080 de tu máquina con el 80 del contenedor | El navegador no llega: `Connection refused` |
+| `--name web` | Nombre fijo para `logs`, `stop` y `rm` | Docker inventa un nombre al azar y tienes que buscarlo |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Nginx en segundo plano**
+
+`nginx:1.30-alpine` es la imagen oficial del servidor web Nginx, versión estable 1.30, sobre Alpine.
+
+```bash
+docker run -d --name web -p 8080:80 nginx:1.30-alpine
+docker ps --filter name=web --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+```
+
+```salida
+825a16e85cbfbb20ece44003601705987db2bb938a38a3a25c304ee879f889ac
+NAMES     IMAGE               STATUS        PORTS
+web       nginx:1.30-alpine   Up 1 second   0.0.0.0:8080->80/tcp
+```
+
+La primera línea larga es el identificador completo del contenedor. `0.0.0.0:8080->80/tcp` confirma el túnel: cualquier dirección de tu máquina en el 8080 llega al 80 del contenedor. Abre `http://localhost:8080` en el navegador: verás la página de la captura.
+
+**Ejemplo 2 · Pedirle la página desde la terminal**
+
+`curl` hace la misma petición que el navegador. `-s` quita la barra de progreso y `-i` muestra también las cabeceras.
+
+```bash
+curl -si http://localhost:8080 | head -n 2
+curl -s http://localhost:8080 | grep '<h1>'
+```
+
+```salida
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+<h1>Welcome to nginx!</h1>
+```
+
+`200 OK` significa que el servidor respondió bien, y `Server: nginx/1.30.9` dice quién respondió: el Nginx de adentro del contenedor.
+
+**Ejemplo 3 · Leer lo que pasó y apagar**
+
+Cada petición queda en el registro de Nginx. `docker logs` lo muestra; `--tail 2` deja solo las dos últimas líneas.
+
+```bash
+docker logs --tail 2 web
+docker stop web
+docker ps -a --filter name=web --format '{{.Names}} · {{.Status}}'
+docker rm web
+```
+
+```salida
+172.17.0.1 - - [15/Dec/2026:01:52:36 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.5.0" "-"
+172.17.0.1 - - [15/Dec/2026:01:52:36 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.5.0" "-"
+web
+web · Exited (0) Less than a second ago
+web
+```
+
+Las dos líneas `GET / HTTP/1.1" 200` son tus dos `curl`. Después de `stop`, el contenedor sigue existiendo pero detenido (`Exited`); `rm` lo borra y Docker responde con su nombre.
+
+#### Comprueba que funciona
+
+1. Arranca Nginx con `docker run -d --name web -p 8080:80 nginx:1.30-alpine` y abre `http://localhost:8080`: debe salir «Welcome to nginx!».
+2. Ejecuta `docker logs web` después de recargar la página: aparece una línea `GET /` por cada recarga.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si inviertes el puerto. Borra el contenedor (`docker rm -f web`) y arráncalo con `-p 80:8080`. Ahora `curl http://localhost:8080` responde `Connection refused` (o `Couldn't connect to server`): publicaste el 80 de tu máquina hacia un 8080 del contenedor donde nadie escucha. Bórralo y vuelve a `-p 8080:80`.
+
+**Si no ves eso:** si `docker run` dice `Bind for 0.0.0.0:8080 failed: port is already allocated`, otro programa ya usa tu 8080. Usa otro puerto a la izquierda (`-p 8081:80`) y abre `http://localhost:8081`. Si dice `Conflict. The container name "/web" is already in use`, ya existe un contenedor llamado `web`: bórralo con `docker rm -f web`.
+
+**Para ir más allá:** [Docker Docs: Get started](https://docs.docker.com/get-started/) · [Instalar Docker Engine](https://docs.docker.com/engine/install/)

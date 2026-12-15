@@ -858,4 +858,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl23-get-it-registro': 'Flutter M23: inyección corporativa con GetIt (Singleton vs LazySingleton)',
   'fl23-injectable-reset': 'Flutter M23: injectable y aislamiento determinista con sl.reset() en tests',
   'fl23-cicd-fastlane': 'Flutter M23: entrega continua móvil con GitHub Actions y Fastlane',
+  'dk00-imagen-contenedor': 'Docker: el cliente, el motor y una imagen que da dos contenedores',
+  'dk00-hello-world': 'Docker: docker run hello-world, primero descarga y luego usa la caché',
+  'dk00-interactivo': 'Docker: entrar a un contenedor con -it y salir con exit',
+  'dk00-servidor': 'Docker: Nginx en segundo plano con -d y el puerto publicado con -p',
 };

@@ -1,13 +1,13 @@
 import { CourseModule, createModule as m } from '../course-module.model';
 
 export const DOCKER_MODULES: CourseModule[] = [
-  m(0, 'Qué es un contenedor y tu primer comando Docker desde cero', 'Primeros pasos Docker', 'Fundamentos', '2 h', '#475569',
-    'Empieza Docker sin saber nada previo: entiende qué problema resuelve con una analogía sencilla, comprueba tu instalación y ejecuta tu primer contenedor real.',
-    ['Qué es Docker explicado simple: imagen vs contenedor', 'Ciclo de vida de un contenedor: run, ps, logs, exec y rm', 'Imágenes, etiquetas (tags) y registros (Docker Hub / GHCR)'],
-    ['Crea y ejecuta 01_verificar.sh dentro de ~/labs/docker/aurora-ops', 'Completa y verifica los 3 ejercicios de Primeros pasos Docker'],
-    ['¿Qué diferencia hay entre una imagen Docker y un contenedor Docker?', '¿Por qué debes fijar una versión concreta como `nginx:1.27-alpine` en lugar de usar `:latest`?'],
-    ['Docker', 'CLI docker', 'Terminal'],
-    'Tu carpeta viva ~/labs/docker/aurora-ops creada y tu primer contenedor ejecutado y limpiado'),
+  m(0, 'Qué es un contenedor, instalación y tu primer `docker run`', 'Primeros pasos Docker', 'Fundamentos', '2 h 15 min', '#475569',
+    'Empieza Docker sin saber nada: entiende imagen, contenedor y motor, instálalo, ejecuta hello-world, entra a un contenedor con -it y publica un servidor Nginx con -d y -p.',
+    ['Qué es Docker: imagen, contenedor y motor', 'Instalar Docker y el primer `hello-world`', 'Tu primer contenedor interactivo', 'Un servidor web en un contenedor: `-d` y `-p`'],
+    ['Ejecuta hello-world y lee los cuatro pasos que describe', 'Publica Nginx en http://localhost:8080 y léelo con docker logs'],
+    ['¿Qué diferencia hay entre una imagen y un contenedor?', 'En `-p 8080:80`, ¿cuál número es el puerto de tu máquina y cuál el del contenedor?'],
+    ['Docker Engine 29', 'CLI docker', 'Terminal'],
+    'Nginx corriendo en un contenedor con nombre, probado con curl y el navegador'),
   m(1, 'Tu propia imagen con Dockerfile y la aplicación Tienda Aurora', 'Tu primer Dockerfile', 'Fundamentos', '2 h', '#475569',
     'Crea una pequeña API real de Tienda Aurora en tu carpeta viva ~/labs/docker/aurora-ops y empaquétala dentro de tu primera imagen propia con un Dockerfile limpio.',
     ['Crear la mini API de Tienda Aurora para contenerizar', 'Escribir tu primer Dockerfile y entender cada instrucción (FROM, WORKDIR, COPY, CMD)', 'Proteger tu build con .dockerignore y probar tu imagen viva'],

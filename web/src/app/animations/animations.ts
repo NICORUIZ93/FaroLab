@@ -142,6 +142,7 @@ import { FL20_BLOC_EVENTOS_ESTADOS, FL20_BLOC_TEST, FL20_CUBIT_VS_BLOC, FL20_RIV
 import { FL21_BIOMETRIA_GATE, FL21_OAUTH_PKCE, FL21_REFRESH_MUTEX, FL21_SECURE_STORAGE } from './codigo-vivo/flutter-21';
 import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LOCAL_CHANNELS } from './codigo-vivo/flutter-22';
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
+import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1009,4 +1010,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl23-get-it-registro': { title: ANIMATION_TITLES['fl23-get-it-registro'], component: CodigoVivoComponent, inputs: { config: FL23_GET_IT_REGISTRO } },
   'fl23-injectable-reset': { title: ANIMATION_TITLES['fl23-injectable-reset'], component: CodigoVivoComponent, inputs: { config: FL23_INJECTABLE_RESET } },
   'fl23-cicd-fastlane': { title: ANIMATION_TITLES['fl23-cicd-fastlane'], component: CodigoVivoComponent, inputs: { config: FL23_CICD_FASTLANE } },
+  'dk00-imagen-contenedor': { title: ANIMATION_TITLES['dk00-imagen-contenedor'], component: CodigoVivoComponent, inputs: { config: DK00_IMAGEN_CONTENEDOR } },
+  'dk00-hello-world': { title: ANIMATION_TITLES['dk00-hello-world'], component: CodigoVivoComponent, inputs: { config: DK00_HELLO_WORLD } },
+  'dk00-interactivo': { title: ANIMATION_TITLES['dk00-interactivo'], component: CodigoVivoComponent, inputs: { config: DK00_INTERACTIVO } },
+  'dk00-servidor': { title: ANIMATION_TITLES['dk00-servidor'], component: CodigoVivoComponent, inputs: { config: DK00_SERVIDOR } },
 };

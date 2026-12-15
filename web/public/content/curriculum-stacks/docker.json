@@ -6,37 +6,48 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Qué es Docker explicado simple: imagen vs contenedor",
+     "title": "Qué es Docker: imagen, contenedor y motor",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-que-es-docker-explicado-simple-imagen-vs-contenedor"
+      "fragment": "tema-1-que-es-docker-imagen-contenedor-y-motor"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ciclo de vida de un contenedor: run, ps, logs, exec y rm",
+     "title": "Instalar Docker y el primer hello-world",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 2,
-      "fragment": "tema-2-ciclo-de-vida-de-un-contenedor-run-ps-logs-exec-y-rm"
+      "fragment": "tema-2-instalar-docker-y-el-primer-hello-world"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Imágenes, etiquetas (tags) y registros (Docker Hub / GHCR)",
+     "title": "Tu primer contenedor interactivo",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 3,
-      "fragment": "tema-3-imagenes-etiquetas-tags-y-registros-docker-hub-ghcr"
+      "fragment": "tema-3-tu-primer-contenedor-interactivo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Un servidor web en un contenedor: -d y -p",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 4,
+      "fragment": "tema-4-un-servidor-web-en-un-contenedor-d-y-p"
      },
      "sources": [],
      "courseSources": []
