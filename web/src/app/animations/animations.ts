@@ -186,6 +186,7 @@ import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
 import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
 import { FL03_DLQ, FL03_FIFO, FL03_MENSAJES, FL03_VISIBILIDAD } from './codigo-vivo/cloud-m03';
+import { FL04_EVENTBRIDGE, FL04_FILTROS, FL04_PATRONES, FL04_SNS } from './codigo-vivo/cloud-m04';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1229,4 +1230,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl03-visibilidad': { title: ANIMATION_TITLES['fl03-visibilidad'], component: CodigoVivoComponent, inputs: { config: FL03_VISIBILIDAD } },
   'fl03-dlq': { title: ANIMATION_TITLES['fl03-dlq'], component: CodigoVivoComponent, inputs: { config: FL03_DLQ } },
   'fl03-fifo': { title: ANIMATION_TITLES['fl03-fifo'], component: CodigoVivoComponent, inputs: { config: FL03_FIFO } },
+  'fl04-sns': { title: ANIMATION_TITLES['fl04-sns'], component: CodigoVivoComponent, inputs: { config: FL04_SNS } },
+  'fl04-filtros': { title: ANIMATION_TITLES['fl04-filtros'], component: CodigoVivoComponent, inputs: { config: FL04_FILTROS } },
+  'fl04-eventbridge': { title: ANIMATION_TITLES['fl04-eventbridge'], component: CodigoVivoComponent, inputs: { config: FL04_EVENTBRIDGE } },
+  'fl04-patrones': { title: ANIMATION_TITLES['fl04-patrones'], component: CodigoVivoComponent, inputs: { config: FL04_PATRONES } },
 };

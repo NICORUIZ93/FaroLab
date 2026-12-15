@@ -1034,4 +1034,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl03-visibilidad': 'SQS: tiempo de visibilidad',
   'fl03-dlq': 'SQS: cola de mensajes muertos',
   'fl03-fifo': 'SQS: colas FIFO',
+  'fl04-sns': 'SNS: un aviso, varias colas',
+  'fl04-filtros': 'SNS: filtros y entrega cruda',
+  'fl04-eventbridge': 'EventBridge: bus, regla y destino',
+  'fl04-patrones': 'EventBridge: probar patrones',
 };

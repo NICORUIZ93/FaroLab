@@ -2448,24 +2448,20 @@
     ],
     "4": [
       {
-        "title": "Principio de mínimo privilegio",
-        "fragment": "tema-1-principio-de-minimo-privilegio"
+        "title": "SNS: temas y suscripciones",
+        "fragment": "tema-1-sns-temas-y-suscripciones"
       },
       {
-        "title": "Modelo de responsabilidad compartida",
-        "fragment": "tema-2-modelo-de-responsabilidad-compartida"
+        "title": "Filtros y entrega cruda",
+        "fragment": "tema-2-filtros-y-entrega-cruda"
       },
       {
-        "title": "Usuarios, grupos y roles",
-        "fragment": "tema-3-usuarios-grupos-y-roles"
+        "title": "EventBridge: bus, reglas y destinos",
+        "fragment": "tema-3-eventbridge-bus-reglas-y-destinos"
       },
       {
-        "title": "Estructura de una política — acciones, recursos y condiciones",
-        "fragment": "tema-4-estructura-de-una-politica-acciones-recursos-y-condiciones"
-      },
-      {
-        "title": "Buenas prácticas — roles sobre usuarios, políticas restrictivas, rotación de credenciales",
-        "fragment": "tema-5-buenas-practicas-roles-sobre-usuarios-politicas-restrictivas-rotacion-de-credenciales"
+        "title": "Patrones de eventos y reglas programadas",
+        "fragment": "tema-4-patrones-de-eventos-y-reglas-programadas"
       }
     ],
     "5": [
