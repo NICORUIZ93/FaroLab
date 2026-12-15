@@ -174,6 +174,7 @@ import { KM08_ACTUALIZAR, KM08_DISCOS, KM08_POSTGRES, KM08_STATEFULSET } from '.
 import { KM09_CRONJOBS, KM09_DAEMONSETS, KM09_INIT_SIDECAR, KM09_JOBS } from './codigo-vivo/kubernetes-m09';
 import { KM10_CANARY, KM10_GATEWAY, KM10_INGRESS, KM10_MIDDLEWARES } from './codigo-vivo/kubernetes-m10';
 import { KM11_CA, KM11_GATEWAY_TLS, KM11_INGRESS_TLS, KM11_INSTALAR } from './codigo-vivo/kubernetes-m11';
+import { KM12_CLUSTERROLE, KM12_IDENTIDAD, KM12_MINIMO, KM12_ROLE } from './codigo-vivo/kubernetes-m12';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1169,4 +1170,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km11-ca': { title: ANIMATION_TITLES['km11-ca'], component: CodigoVivoComponent, inputs: { config: KM11_CA } },
   'km11-ingress-tls': { title: ANIMATION_TITLES['km11-ingress-tls'], component: CodigoVivoComponent, inputs: { config: KM11_INGRESS_TLS } },
   'km11-gateway-tls': { title: ANIMATION_TITLES['km11-gateway-tls'], component: CodigoVivoComponent, inputs: { config: KM11_GATEWAY_TLS } },
+  'km12-identidad': { title: ANIMATION_TITLES['km12-identidad'], component: CodigoVivoComponent, inputs: { config: KM12_IDENTIDAD } },
+  'km12-role': { title: ANIMATION_TITLES['km12-role'], component: CodigoVivoComponent, inputs: { config: KM12_ROLE } },
+  'km12-clusterrole': { title: ANIMATION_TITLES['km12-clusterrole'], component: CodigoVivoComponent, inputs: { config: KM12_CLUSTERROLE } },
+  'km12-minimo': { title: ANIMATION_TITLES['km12-minimo'], component: CodigoVivoComponent, inputs: { config: KM12_MINIMO } },
 };

@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1717,
+  "currentTopics": 1721,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1717,
+  "provisionalTopics": 1721,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1998,12 +1998,12 @@
    "id": "kubernetes",
    "asset": "content/curriculum-stacks/kubernetes.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 48,
+   "currentTopicCount": 52,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 48,
-   "moduleCount": 12,
+   "topicCount": 52,
+   "moduleCount": 13,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2076,6 +2076,12 @@
     },
     {
      "id": "11",
+     "kind": "current",
+     "title": null,
+     "topicCount": 4
+    },
+    {
+     "id": "12",
      "kind": "current",
      "title": null,
      "topicCount": 4

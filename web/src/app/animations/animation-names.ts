@@ -986,4 +986,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km11-ca': 'Kubernetes: una CA interna con cert-manager',
   'km11-ingress-tls': 'Kubernetes: HTTPS en un Ingress con una anotación',
   'km11-gateway-tls': 'Kubernetes: TLS en un Gateway y renovación',
+  'km12-identidad': 'Kubernetes: la identidad de un Pod',
+  'km12-role': 'Kubernetes: Role y RoleBinding',
+  'km12-clusterrole': 'Kubernetes: ClusterRoles',
+  'km12-minimo': 'Kubernetes: mínimo privilegio',
 };

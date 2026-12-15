@@ -85,4 +85,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Qué hace cert-manager cuando llega el renewalTime de un certificado?', '¿Por qué el cliente necesita ca.crt con una CA interna y no con Let\'s Encrypt?'],
     ['cert-manager', 'Helm', 'ClusterIssuer', 'Certificate', 'TLS'],
     'CA interna y certificados automáticos de la Tienda Aurora en ~/labs/kubernetes/aurora/tls'),
+  m(12, 'Seguridad I: ServiceAccounts y RBAC', 'ServiceAccounts y RBAC', 'Experto', '2 h 45 min', '#475569',
+    'Controla quién puede hacer qué en el clúster: la identidad de cada Pod con ServiceAccounts y tokens proyectados, permisos mínimos con Roles y RoleBindings, ClusterRoles reutilizables, y auditoría con kubectl auth can-i, resourceNames, tokens que vencen y sin montajes innecesarios.',
+    ['Identidad: usuarios, ServiceAccounts y tokens', 'Role y RoleBinding: permisos mínimos en un namespace', 'ClusterRoles: reutilizar y dar permisos de clúster', 'Mínimo privilegio en la práctica'],
+    ['Da a la ServiceAccount monitor permiso de solo lectura sobre Pods y compruébalo desde un Pod real', 'Audita con auth can-i --list una ServiceAccount y quita todo permiso que sobre'],
+    ['¿Qué diferencia hay entre autenticar y autorizar una petición?', '¿Por qué create pods es un permiso sensible aunque no incluya leer Secrets?'],
+    ['RBAC', 'ServiceAccount', 'Role', 'ClusterRole', 'Seguridad'],
+    'Identidades y permisos mínimos de la Tienda Aurora en ~/labs/kubernetes/aurora/rbac'),
 ];

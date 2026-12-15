@@ -625,6 +625,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "12",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Identidad: usuarios, ServiceAccounts y tokens",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 1,
+      "fragment": "tema-1-identidad-usuarios-serviceaccounts-y-tokens"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Role y RoleBinding: permisos mínimos en un namespace",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 2,
+      "fragment": "tema-2-role-y-rolebinding-permisos-minimos-en-un-namespace"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "ClusterRoles: reutilizar y dar permisos de clúster",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 3,
+      "fragment": "tema-3-clusterroles-reutilizar-y-dar-permisos-de-cluster"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Mínimo privilegio en la práctica",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-minimo-privilegio-en-la-practica"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

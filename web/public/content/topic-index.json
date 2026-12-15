@@ -5679,6 +5679,24 @@
         "title": "TLS en Gateway API, renovación y Let's Encrypt",
         "fragment": "tema-4-tls-en-gateway-api-renovacion-y-let-s-encrypt"
       }
+    ],
+    "12": [
+      {
+        "title": "Identidad: usuarios, ServiceAccounts y tokens",
+        "fragment": "tema-1-identidad-usuarios-serviceaccounts-y-tokens"
+      },
+      {
+        "title": "Role y RoleBinding: permisos mínimos en un namespace",
+        "fragment": "tema-2-role-y-rolebinding-permisos-minimos-en-un-namespace"
+      },
+      {
+        "title": "ClusterRoles: reutilizar y dar permisos de clúster",
+        "fragment": "tema-3-clusterroles-reutilizar-y-dar-permisos-de-cluster"
+      },
+      {
+        "title": "Mínimo privilegio en la práctica",
+        "fragment": "tema-4-minimo-privilegio-en-la-practica"
+      }
     ]
   },
   "linux": {
