@@ -890,4 +890,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk07-secretos': 'Docker Compose: la contraseña como secreto',
   'dk07-perfiles': 'Docker Compose: perfiles y tareas con run --rm',
   'dk07-watch': 'Docker Compose Watch: el código llega solo al contenedor',
+  'dk08-nombres': 'Docker: nombre completo, etiquetas y docker tag',
+  'dk08-registro': 'Docker: push y pull con un registro propio',
+  'dk08-digest': 'Docker: el digest no se mueve aunque la etiqueta cambie',
+  'dk08-login': 'Docker: docker login con --password-stdin',
 };

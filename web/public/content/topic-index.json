@@ -3676,16 +3676,20 @@
     ],
     "8": [
       {
-        "title": "Correr sin root, eliminar capabilities (--cap-drop=ALL) y --read-only",
-        "fragment": "tema-1-correr-sin-root-eliminar-capabilities-cap-drop-all-y-read-only"
+        "title": "El nombre completo de una imagen y las etiquetas",
+        "fragment": "tema-1-el-nombre-completo-de-una-imagen-y-las-etiquetas"
       },
       {
-        "title": "Escaneo de vulnerabilidades (CVE) y SBOM antes de publicar",
-        "fragment": "tema-2-escaneo-de-vulnerabilidades-cve-y-sbom-antes-de-publicar"
+        "title": "Un registro propio: push y pull",
+        "fragment": "tema-2-un-registro-propio-push-y-pull"
       },
       {
-        "title": "Aislamiento por Namespaces: cómo Linux crea la ilusión de una máquina propia",
-        "fragment": "tema-3-aislamiento-por-namespaces-como-linux-crea-la-ilusion-de-una-maquina-propia"
+        "title": "Digests: la huella inmutable de una imagen",
+        "fragment": "tema-3-digests-la-huella-inmutable-de-una-imagen"
+      },
+      {
+        "title": "Registros con autenticación: docker login, Docker Hub y GHCR",
+        "fragment": "tema-4-registros-con-autenticacion-docker-login-docker-hub-y-ghcr"
       }
     ],
     "9": [

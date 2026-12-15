@@ -422,37 +422,48 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Correr sin root, eliminar capabilities (--cap-drop=ALL) y --read-only",
+     "title": "El nombre completo de una imagen y las etiquetas",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-correr-sin-root-eliminar-capabilities-cap-drop-all-y-read-only"
+      "fragment": "tema-1-el-nombre-completo-de-una-imagen-y-las-etiquetas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Escaneo de vulnerabilidades (CVE) y SBOM antes de publicar",
+     "title": "Un registro propio: push y pull",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-escaneo-de-vulnerabilidades-cve-y-sbom-antes-de-publicar"
+      "fragment": "tema-2-un-registro-propio-push-y-pull"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Aislamiento por Namespaces: cómo Linux crea la ilusión de una máquina propia",
+     "title": "Digests: la huella inmutable de una imagen",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-aislamiento-por-namespaces-como-linux-crea-la-ilusion-de-una-maquina-propia"
+      "fragment": "tema-3-digests-la-huella-inmutable-de-una-imagen"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Registros con autenticación: docker login, Docker Hub y GHCR",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-registros-con-autenticacion-docker-login-docker-hub-y-ghcr"
      },
      "sources": [],
      "courseSources": []

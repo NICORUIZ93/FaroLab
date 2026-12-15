@@ -37,5 +37,11 @@
  },
  "7": {
   "antes": "pkill -f '[c]ompose watch'; docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f $(docker volume ls -q) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
+ },
+ "8": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm -f registro-datos >/dev/null 2>&1; docker rmi -f $(docker images -q 'aurora/web') $(docker images -q 'localhost:500*/aurora/web') >/dev/null 2>&1; docker logout localhost:5001 >/dev/null 2>&1; true",
+  "ignorar": [
+   "aurora:$2y$"
+  ]
  }
 }

@@ -96,7 +96,14 @@ def compara(esperado, real):
         else: pos = k + 1
     return faltan
 
+def sello(md):
+    """Huella de lo ejecutable (bloques de código y salidas): cambiar la prosa no obliga a verificar de nuevo."""
+    import hashlib
+    return hashlib.sha256('\n'.join(b['lang'] + b['prev'] + b['code'] for b in bloques(md)).encode()).hexdigest()
+
 def main():
+    if '--sello' in sys.argv:
+        print(sello(pathlib.Path(sys.argv[1]).read_text())); return
     md_path = pathlib.Path(sys.argv[1]); fill = '--fill' in sys.argv
     solo = int(sys.argv[sys.argv.index('--tema') + 1]) if '--tema' in sys.argv else None
     md = md_path.read_text(); bl = bloques(md)
@@ -136,6 +143,9 @@ def main():
         for b, txt in sorted(reemplazos, key=lambda x: -x[0]['start']):
             lines[b['start'] + 1:b['end']] = txt.split('\n')
         md_path.write_text('\n'.join(lines)); print(f'rellenadas {len(reemplazos)} salidas')
-    print('FALLOS:', fallos); sys.exit(1 if fallos else 0)
+    print('FALLOS:', fallos)
+    if not fallos:  # sello: ship.sh no repite la verificación si el capítulo no cambió desde aquí
+        (pathlib.Path('/tmp/vdock') / ('ok-' + sello(md))).write_text('')
+    sys.exit(1 if fallos else 0)
 
 if __name__ == '__main__': main()
