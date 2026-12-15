@@ -18,6 +18,8 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 a06-interpolacion
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono»](./figures/m06-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

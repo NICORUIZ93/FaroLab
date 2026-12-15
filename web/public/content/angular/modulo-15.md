@@ -18,6 +18,8 @@ Un **servicio** es una clase que guarda datos y funciones que varios componentes
 a15-service
 ```
 
+![Captura real (ejemplo 2 del tema 1), después de tocar «Agregar pan de bono» dos veces: la página muestra «Agregar pan de bono · En el carrito: 2»](./figures/m15-tema1-ej2.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

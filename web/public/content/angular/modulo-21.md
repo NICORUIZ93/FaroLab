@@ -18,6 +18,8 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 a21-form
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Ana pide 1 · El campo nombre vale: Ana»](./figures/m21-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

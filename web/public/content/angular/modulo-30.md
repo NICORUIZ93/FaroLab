@@ -20,6 +20,8 @@ El **HTML semántico** es usar la etiqueta que dice qué es cada cosa: `<button>
 a30-semantico
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono · Agregar · Unidades: 1»](./figures/m30-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

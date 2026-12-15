@@ -18,6 +18,8 @@ Un signal tiene un valor ahora. Un **Observable** es un **flujo** (stream): entr
 a12-observable
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Llegaron: 2500, 2200, 3000»](./figures/m12-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

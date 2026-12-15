@@ -135,6 +135,8 @@ def form_acc(li):
     m=re.match(r'^Después de escribir «([^»]+)»,? y (?:el [a-záéíóúñ]+ )?«([^»]+)»:$',li)
     if m: return [['campo',0,m.group(1)],['campo',1,m.group(2)],['afuera']]
     return None
+def _shot_ok(line):
+    return os.environ.get('SHOTS') and os.path.exists(os.path.join(os.environ['SHOTS'],f'L{line}.png'))
 ok=fail=0;pend=[]
 pendientes=[]
 last_build=''
@@ -332,8 +334,9 @@ for it in items:
                     if re.search(r'ng (?:build|serve) admin',_ln) or _ln.startswith('`projects/admin/'): _urlbase='http://localhost:4302'; break
                     if _ln.startswith('`src/app/'): break
                 if ruta_ini and not ruta: ruta=ruta_ini
-                if acc or ruta:
-                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',_urlbase.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
+                _shot=[os.path.join(os.environ['SHOTS'],f'L{line}.png')] if os.environ.get('SHOTS') else []
+                if acc or ruta or _shot:
+                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',_urlbase.rstrip('/')+(ruta or '/'),json.dumps(acc)]+_shot,capture_output=True,text=True)
                     m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout+r.stderr
                 else:
                     got,raw=page_text(_urlbase.rstrip('/')+'/')
@@ -341,6 +344,8 @@ for it in items:
                     api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
             if not got and os.environ.get('DBG'): print('RAW:',raw[:700])
             exp=norm(txt)
+            if os.environ.get('UNA_CAPTURA') and _shot_ok(line):
+                print('CAPTURA', line, tema[:40], '|', got[:160]); sys.exit(0)
             gotn=re.sub(r'\s*\|\s*',' ',got)
             _ws=[w for w in re.findall(r'[\wáéíóúñÁÉÍÓÚÑ$.,:!¡¿?«»%-]+',exp) if not re.match(r'^\d{1,2}:\d{2}',w) and w not in ('p.','m.','a.')]
             good=all(w in gotn for w in _ws) if exp else True

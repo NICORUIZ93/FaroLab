@@ -18,6 +18,8 @@ Cada ejemplo trae el código completo de los archivos que necesita: cópialo en 
 a19-load-component
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «InicioProductos · Productos»](./figures/m19-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

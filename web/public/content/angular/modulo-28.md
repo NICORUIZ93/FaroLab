@@ -18,6 +18,8 @@ Cada fila de una lista es un elemento que el navegador guarda en memoria y dibuj
 a28-virtual-scroll
 ```
 
+![Captura real (ejemplo 1 del tema 1), lo primero que se ve (la lista sigue hacia abajo): la página muestra «Catálogo completo · Producto 1: 2000 · Producto 2: 2100 · Producto 3: 2200 · Producto 4: 2300 · Producto 5: 24…»](./figures/m28-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

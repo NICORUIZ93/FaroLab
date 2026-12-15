@@ -18,6 +18,8 @@
 ts-tipos
 ```
 
+![Captura real de la terminal: salida de `node ejemplo.ts` ejecutado en el laboratorio](./figures/m02-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

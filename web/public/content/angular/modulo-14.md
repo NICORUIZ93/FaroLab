@@ -18,6 +18,8 @@ Una **dependencia** es algo que una clase necesita para trabajar, como un servic
 a14-di
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono: 2500»](./figures/m14-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

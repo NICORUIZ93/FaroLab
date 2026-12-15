@@ -20,6 +20,8 @@ Está en **alfa** (versiones 0.x): sus autores avisan que su forma de uso puede 
 a33-que-es
 ```
 
+![Captura real de la terminal: salida de `npm ls` ejecutado en el laboratorio](./figures/m33-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

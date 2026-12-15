@@ -1,6 +1,6 @@
 // uso: node act.mjs <url> '<acciones JSON>'  acciones: [["escribir","Lucía"],["tocar","Guardar",3],["enter"]]
 import { chromium } from '../../web/node_modules/playwright/index.mjs';
-const [url, acc] = process.argv.slice(2);
+const [url, acc, shot] = process.argv.slice(2);
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 900, height: 500 } }); const p = await ctx.newPage();
 const logs=[]; p.on('console', m => logs.push(m.type()+': '+m.text().split('\n')[0])); p.on('dialog', d => { logs.push('dialog: '+d.message()); d.dismiss(); }); p.on('pageerror', e => logs.push('pageerror: '+e.message.split('\n')[0]));
 const pre = JSON.parse(acc || '[]').filter(a => a[0] === 'lento'); for (const [, v] of pre) await p.route('**/chunk-*.js', async r => { await new Promise(z => setTimeout(z, v)); await r.continue(); });
@@ -38,4 +38,5 @@ try { for (const [tipo, valor, veces] of JSON.parse(acc || '[]')) {
 }
 } catch (e) { logs.push('accion-fallo: '+e.message.split('\n')[0]); }
 if (!JSON.parse(acc||'[]').some(a=>a[0].startsWith('esperar'))) await p.waitForTimeout(300);
+if (shot) { await p.setViewportSize({ width: 900, height: Math.min(700, Math.max(260, await p.evaluate(() => document.body.scrollHeight + 24))) }); await p.screenshot({ path: shot }); }
 console.log('TEXTO:', ((await p.innerText('body')) + ' ' + (await Promise.all(p.frames().slice(1).map(f => f.innerText('body').catch(() => '')))).join(' ')).replace(/\n+/g,' | ').slice(0,300)); console.log(logs.join('\n')); await b.close();

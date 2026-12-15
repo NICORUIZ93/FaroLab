@@ -18,6 +18,8 @@ Un **linkedSignal** (signal enlazado) es un signal que se puede cambiar con `set
 a11-linked-signal
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Elegido: Almojábana» y los botones «Elegir mantecada» y «Se acabó el pan de bono»](./figures/m11-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

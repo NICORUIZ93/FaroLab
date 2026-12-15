@@ -18,6 +18,8 @@ Cambiar un dato en la clase no cambia la página por sí solo. La **detección d
 a13-deteccion
 ```
 
+![Captura real (ejemplo 1 del tema 1), después de tocar «Sumar» tres veces: la página muestra «Sumar · Clics: 3»](./figures/m13-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

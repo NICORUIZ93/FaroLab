@@ -20,6 +20,8 @@ Los verás en casi todos los proyectos que ya existen. En el capítulo 21 conoce
 a20-formcontrol
 ```
 
+![Captura real (ejemplo 1 del tema 1), después de escribir «Ana» en el campo: la página muestra «Hola, Ana»](./figures/m20-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

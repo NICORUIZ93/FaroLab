@@ -18,6 +18,8 @@ Primero el esqueleto: las páginas vacías, las rutas y el menú. Las páginas q
 a34-rutas
 ```
 
+![Captura real (ejemplo 2 del tema 1): la página muestra «La Espiga · InicioProductos · Panadería La Espiga · Pan fresco todos los días.»](./figures/m34-tema1-ej2.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

@@ -20,6 +20,8 @@ Para este capítulo, el servidor de práctica del capítulo 16 tiene `/api/pedid
 a17-que-es
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Ver pedidos · Error 401»](./figures/m17-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

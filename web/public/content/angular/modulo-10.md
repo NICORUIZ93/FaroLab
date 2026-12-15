@@ -18,6 +18,8 @@ Un **signal** (señal) es una caja que guarda un valor y avisa cuando ese valor 
 a10-signal
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Productos en el carrito: 0»](./figures/m10-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

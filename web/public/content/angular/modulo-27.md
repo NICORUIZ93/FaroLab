@@ -18,6 +18,8 @@ Con cinco componentes, una carpeta `src/app` basta. Con cincuenta, encontrar alg
 a27-carpetas
 ```
 
+![Captura real (ejemplo 2 del tema 1): la página muestra «Panadería La Espiga · Ofertas de hoy · Mantecada: 2 por $ 5.000»](./figures/m27-tema1-ej2.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

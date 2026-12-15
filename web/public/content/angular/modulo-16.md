@@ -20,6 +20,8 @@ En Angular 22 cambió: `HttpClient` ya viene registrado y usa fetch por defecto,
 a16-provide-http-client
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «HttpClient está listo»](./figures/m16-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

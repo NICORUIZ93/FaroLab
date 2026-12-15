@@ -18,6 +18,8 @@ Un componente se puede reusar si los datos le llegan de afuera. Un **input** (en
 a08-input
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono: 2500 · Producto: 0»](./figures/m08-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

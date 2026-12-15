@@ -18,6 +18,8 @@ Una **prueba E2E** (end to end, de punta a punta) abre la aplicación completa e
 a23-e2e
 ```
 
+![Captura real de la terminal: salida de `npx playwright test e2e/tienda.spec.ts` ejecutado en el laboratorio](./figures/m23-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

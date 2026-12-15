@@ -18,6 +18,8 @@ Una aplicación Angular es una sola página HTML que cambia lo que muestra segú
 a18-provide-router
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Productos»](./figures/m18-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

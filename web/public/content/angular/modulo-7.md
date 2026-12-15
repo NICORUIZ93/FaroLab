@@ -18,6 +18,8 @@ El **control de flujo** (control flow) son bloques que empiezan con `@` y decide
 a07-if
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «Tu carrito está vacío»](./figures/m07-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

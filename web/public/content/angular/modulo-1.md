@@ -18,6 +18,8 @@ Una **variable** es un nombre que guarda un valor. `const` (constante) guarda un
 js-let-const
 ```
 
+![Captura real de la terminal: salida de `node ejemplo.js` ejecutado en el laboratorio](./figures/m01-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

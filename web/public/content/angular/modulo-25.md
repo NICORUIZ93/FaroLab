@@ -18,6 +18,8 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 a25-ng-build
 ```
 
+![Captura real de la terminal: salida de `ng build` ejecutado en el laboratorio](./figures/m25-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

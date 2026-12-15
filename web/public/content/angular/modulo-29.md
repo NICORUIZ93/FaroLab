@@ -73,6 +73,8 @@ Por seguridad, el servidor solo responde a los nombres de dominio que pongas en 
 a29-servir
 ```
 
+![Captura real (ejemplo 3 del tema 2): la página muestra «Panadería La Espiga · Pan de bono recién horneado.»](./figures/m29-tema2-ej3.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

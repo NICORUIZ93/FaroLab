@@ -127,6 +127,8 @@ Para practicar sin internet, un **servidor local** hecho con Node hace de backen
 a24-login
 ```
 
+![Captura real (ejemplo 3 del tema 2), después de tocar «Entrar»: la página muestra «EntrarClave mala · Token recibido: eyJhbGciOiJIUzI1NiIs…»](./figures/m24-tema2-ej3.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

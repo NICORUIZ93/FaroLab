@@ -20,6 +20,8 @@ En la CLI, la lista de proyectos vive en `angular.json`, dentro de `projects`. S
 a32-monorepo
 ```
 
+![Captura real de la terminal: salida de `ng new espiga --no-create-application` ejecutado en el laboratorio](./figures/m32-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

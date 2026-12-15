@@ -18,6 +18,8 @@ El **estado** son los datos que la aplicación recuerda mientras está abierta: 
 a26-problema
 ```
 
+![Captura real (ejemplo 1 del tema 1), después de tocar «Pan de bono» dos veces: la página muestra «Panadería La Espiga · Carrito: 0 productos · Pan de bono · En el catálogo: 2»](./figures/m26-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

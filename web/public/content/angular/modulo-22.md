@@ -20,6 +20,8 @@ Cada prueba vive al lado de lo que prueba, con `.spec.ts` al final: `carrito.ts`
 a22-vitest
 ```
 
+![Captura real de la terminal: salida de `ng test --watch=false` ejecutado en el laboratorio](./figures/m22-tema1-terminal.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |

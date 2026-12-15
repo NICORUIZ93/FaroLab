@@ -20,6 +20,8 @@ Angular trata todo dato como **no confiable** por defecto. La **interpolación**
 a31-interpolacion
 ```
 
+![Captura real (ejemplo 1 del tema 1): la página muestra «<b>¡Buen producto!</b><img src="x" onerror="alert(1)">»](./figures/m31-tema1-ej1.png)
+
 **Entiende cada pieza antes de programar:**
 
 | Pieza | Por qué existe | Qué se rompe si falta |
