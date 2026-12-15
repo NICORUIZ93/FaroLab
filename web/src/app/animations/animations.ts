@@ -161,6 +161,7 @@ import { DK15_BALANCEO, DK15_ENDURECER, DK15_PROXY, DK15_TLS } from './codigo-vi
 import { DK16_DAEMON, DK16_LOGS, DK16_REINICIOS, DK16_SECRETOS } from './codigo-vivo/docker-m16';
 import { DK17_CGROUPS, DK17_NAMESPACES, DK17_OCI, DK17_OVERLAY } from './codigo-vivo/docker-m17';
 import { DK18_CODIGOS, DK18_DISCO, DK18_RED, DK18_ROLLBACK } from './codigo-vivo/docker-m18';
+import { DK19_ARQUITECTURA, DK19_COMPOSE, DK19_RESPALDO, DK19_VERIFICAR } from './codigo-vivo/docker-m19';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1104,4 +1105,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk18-red': { title: ANIMATION_TITLES['dk18-red'], component: CodigoVivoComponent, inputs: { config: DK18_RED } },
   'dk18-disco': { title: ANIMATION_TITLES['dk18-disco'], component: CodigoVivoComponent, inputs: { config: DK18_DISCO } },
   'dk18-rollback': { title: ANIMATION_TITLES['dk18-rollback'], component: CodigoVivoComponent, inputs: { config: DK18_ROLLBACK } },
+  'dk19-arquitectura': { title: ANIMATION_TITLES['dk19-arquitectura'], component: CodigoVivoComponent, inputs: { config: DK19_ARQUITECTURA } },
+  'dk19-compose': { title: ANIMATION_TITLES['dk19-compose'], component: CodigoVivoComponent, inputs: { config: DK19_COMPOSE } },
+  'dk19-verificar': { title: ANIMATION_TITLES['dk19-verificar'], component: CodigoVivoComponent, inputs: { config: DK19_VERIFICAR } },
+  'dk19-respaldo': { title: ANIMATION_TITLES['dk19-respaldo'], component: CodigoVivoComponent, inputs: { config: DK19_RESPALDO } },
 };

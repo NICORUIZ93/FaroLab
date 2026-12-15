@@ -3871,6 +3871,24 @@
         "title": "Actualizar sin sustos: versiones fijas, recreación y vuelta atrás",
         "fragment": "tema-4-actualizar-sin-sustos-versiones-fijas-recreacion-y-vuelta-atras"
       }
+    ],
+    "19": [
+      {
+        "title": "La arquitectura y la API",
+        "fragment": "tema-1-la-arquitectura-y-la-api"
+      },
+      {
+        "title": "El compose.yaml de producción",
+        "fragment": "tema-2-el-compose-yaml-de-produccion"
+      },
+      {
+        "title": "Verificación automática de la pila",
+        "fragment": "tema-3-verificacion-automatica-de-la-pila"
+      },
+      {
+        "title": "Respaldo, recuperación y cierre del proyecto",
+        "fragment": "tema-4-respaldo-recuperacion-y-cierre-del-proyecto"
+      }
     ]
   },
   "ecuaciones-diferenciales": {

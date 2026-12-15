@@ -90,5 +90,8 @@
  },
  "18": {
   "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker network prune -f >/dev/null; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
+ },
+ "19": {
+  "antes": "cd ~/labs/docker/aurora/final 2>/dev/null && docker compose down -v >/dev/null 2>&1; docker rm -f $(docker ps -aq) >/dev/null 2>&1; docker volume rm aurora-final_datos-db >/dev/null 2>&1; /home/claude/farolab/tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null"
  }
 }

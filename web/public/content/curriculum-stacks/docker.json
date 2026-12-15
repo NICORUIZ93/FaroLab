@@ -989,6 +989,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "19",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "La arquitectura y la API",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 1,
+      "fragment": "tema-1-la-arquitectura-y-la-api"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El compose.yaml de producción",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 2,
+      "fragment": "tema-2-el-compose-yaml-de-produccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Verificación automática de la pila",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 3,
+      "fragment": "tema-3-verificacion-automatica-de-la-pila"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Respaldo, recuperación y cierre del proyecto",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-respaldo-recuperacion-y-cierre-del-proyecto"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

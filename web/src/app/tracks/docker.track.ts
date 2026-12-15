@@ -134,4 +134,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿Qué diferencia hay entre los códigos 126, 127 y 137?', '¿Por qué una API que escucha en 127.0.0.1 no responde por el puerto publicado?'],
     ['exit codes', 'netstat', 'prune', 'rollback', 'compose --wait'],
     'Diagnóstico de fallas reales y despliegue con vuelta atrás de la Tienda Aurora'),
+  m(19, 'Proyecto final master: la Tienda Aurora en producción', 'Proyecto final', 'Experto', '3 h 10 min', '#475569',
+    'Construye y verifica la pila completa: API Node con PostgreSQL en imagen multi-stage sin root ni npm, Nginx sin privilegios con HTTPS, redes segmentadas con una red interna para los datos, secretos, límites, solo lectura, registros con rotación, una verificación automática de 10 comprobaciones y un simulacro de respaldo y recuperación.',
+    ['La arquitectura y la API', 'El compose.yaml de producción', 'Verificación automática de la pila', 'Respaldo, recuperación y cierre del proyecto'],
+    ['Levanta la pila con compose up --wait y deja la verificación en 10 de 10', 'Haz el simulacro: respalda, borra la tabla, restaura y verifica'],
+    ['¿Por qué la red datos es internal y el proxy no está en ella?', '¿Por qué un respaldo que nunca se restauró no cuenta como respaldo?'],
+    ['Compose', 'TLS', 'redes internas', 'secretos', 'pg_dump'],
+    'Pila Tienda Aurora en producción verificada (10 de 10) con respaldo probado'),
 ];

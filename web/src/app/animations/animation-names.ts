@@ -934,4 +934,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk18-red': 'Docker: «está corriendo pero no responde»',
   'dk18-disco': 'Docker: medir y limpiar con filtros',
   'dk18-rollback': 'Docker: actualizar y volver atrás',
+  'dk19-arquitectura': 'Docker: la API del proyecto final',
+  'dk19-compose': 'Docker: el compose.yaml de producción',
+  'dk19-verificar': 'Docker: verificación automática de la pila',
+  'dk19-respaldo': 'Docker: respaldo y simulacro de recuperación',
 };
