@@ -3,6 +3,8 @@ name: CD Orange Pi
 # 1) GitHub compila y prueba la imagen de la página (arm64 + amd64) y la publica en GHCR.
 # 2) La Orange Pi (ejecutor propio) solo descarga la imagen y reinicia la pila: no compila nada,
 #    así no se calienta (la placa no tiene ventilador).
+# 3) En paralelo, GitHub copia los archivos de ESA MISMA imagen a AWS (S3 + CloudFront) para ver la
+#    página fuera de casa, con usuario y contraseña. No depende de que la placa esté prendida.
 
 on:
   # Solo despliega lo que ya pasó el CI completo (unitarias, E2E, backend y móvil) en main.
@@ -14,6 +16,13 @@ on:
 
 env:
   IMAGEN: ghcr.io/${{ github.repository_owner }}/farolab-web
+  # Copia en AWS (cuenta con créditos). No son secretos: el bucket es privado, la página pide
+  # contraseña y el rol solo lo puede asumir este repositorio desde main (OIDC, sin claves guardadas).
+  AWS_REGION: us-east-1
+  AWS_ROLE_ARN: arn:aws:iam::435472314540:role/farolab-github-deploy
+  AWS_S3_BUCKET: farolab-web-435472314540
+  AWS_CLOUDFRONT_ID: ELD9E461QZSII
+  AWS_URL: https://d4jurya40mi1o.cloudfront.net
 
 jobs:
   imagen:
@@ -152,3 +161,68 @@ jobs:
           base="${WEB_IMAGE%:*}"
           docker images "$base" --format '{{.Repository}}:{{.Tag}}' | grep -v ':latest$' | tail -n +4 | xargs -r docker rmi || true
           docker image prune -f
+
+  aws:
+    name: Publicar copia en AWS (S3 + CloudFront)
+    needs: imagen
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: aws-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Sacar los archivos de la misma imagen que usa la placa
+        env:
+          IMG: ${{ needs.imagen.outputs.imagen }}
+        run: |
+          docker pull --platform linux/amd64 "$IMG"
+          id=$(docker create --platform linux/amd64 "$IMG")
+          docker cp "$id:/usr/share/nginx/html" sitio
+          docker rm "$id"
+          ls sitio | head
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Subir a S3 con la misma caché que Nginx
+        working-directory: sitio
+        run: |
+          B="s3://$AWS_S3_BUCKET"
+          # 1) JS, CSS y fuentes con hash: caché de un año (igual que nginx/default.conf).
+          aws s3 sync . "$B" --only-show-errors --exclude "*" \
+            --include "*.js" --include "*.css" --include "*.woff" --include "*.woff2" --include "*.ttf" --include "*.eot" \
+            --exclude "ngsw-worker.js" --exclude "content/*" \
+            --cache-control "public, max-age=31536000, immutable"
+          # 2) Contenido de los cursos: 10 minutos.
+          aws s3 sync content "$B/content" --only-show-errors --cache-control "public, max-age=600, must-revalidate"
+          # 3) Todo lo demás (index.html, service worker, imágenes...) sin caché: cada despliegue se ve al instante.
+          aws s3 sync . "$B" --only-show-errors --exclude "content/*" \
+            --exclude "*.js" --exclude "*.css" --exclude "*.woff" --exclude "*.woff2" --exclude "*.ttf" --exclude "*.eot" \
+            --include "ngsw-worker.js" --cache-control "no-cache"
+          # 4) Borrar lo que ya no existe en esta versión.
+          aws s3 sync . "$B" --only-show-errors --delete --size-only
+
+      - name: Refrescar CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "$AWS_CLOUDFRONT_ID" --paths "/*" --query Invalidation.Id --output text
+
+      - name: Prueba de humo
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS "$AWS_URL/healthz" | grep -q ok \
+               && [ "$(curl -s -o /dev/null -w '%{http_code}' "$AWS_URL/")" = "401" ]; then
+              echo "AWS responde y pide contraseña ($i)"; exit 0
+            fi
+            sleep 6
+          done
+          echo "CloudFront no respondió como se esperaba"; exit 1

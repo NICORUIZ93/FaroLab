@@ -93,6 +93,16 @@ Edita `GRAFANA_ADMIN_PASSWORD` en `~/.config/farolab/.env`, en la cuenta que eje
 - **Dónde:** `.github/workflows/cd-orangepi.yml` (despliegue en placa) y `.github/workflows/ci.yml` (pruebas en la nube de GitHub).
 - **Ejemplo:** Si quieres que el despliegue también envíe una notificación al terminar, añade un *step* después de `Prueba de humo (Caddy → Nginx)`. Evita ejecutar pruebas pesadas en la placa: el build y las pruebas actuales corren en GitHub.
 
+### Caso 8 · Copia en AWS para verla fuera de casa (S3 + CloudFront)
+
+El job `aws` de `cd-orangepi.yml` corre en GitHub (no en la placa), en paralelo al despliegue de la Orange Pi. Saca los archivos estáticos de **la misma imagen** que se desplegó en la placa, los sube a S3 con la misma caché que Nginx, refresca CloudFront y prueba que `/healthz` responda y que `/` pida contraseña.
+
+- **Dirección:** `https://d4jurya40mi1o.cloudfront.net` (usuario `nicolas`; la contraseña no está en el repositorio).
+- **Recursos (us-east-1):** bucket privado `farolab-web-435472314540` (solo CloudFront lo lee, con OAC), distribución `ELD9E461QZSII`, función CloudFront `farolab-acceso` (usuario y contraseña, rutas de Angular a `index.html`, `/libros/` responde 404 porque los libros solo se ven en casa) y rol `farolab-github-deploy` (OIDC: solo este repositorio desde `main` puede asumirlo; no hay claves guardadas en GitHub).
+- **Costo:** prácticamente $0 al mes (nivel gratis de CloudFront); lo cubre el crédito de AWS. El presupuesto `alerta-1-usd-mes` manda un correo si el gasto real pasa de US$1 en un mes.
+- **Cambiar la contraseña:** en la consola de CloudFront → Funciones → `farolab-acceso`, reemplaza el texto después de `Basic ` por el resultado de `printf 'nicolas:NUEVA' | base64`, guarda y publica la función.
+- **Si la placa está apagada:** la copia de AWS sigue funcionando y se actualiza igual en cada push a `main`.
+
 ---
 
 ## 5. Operación diaria y solución de fallos (Runbook)
