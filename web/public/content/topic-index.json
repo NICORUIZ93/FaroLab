@@ -3694,16 +3694,20 @@
     ],
     "9": [
       {
-        "title": "BuildKit: cache mounts y secret mounts sin dejar rastros en la imagen",
-        "fragment": "tema-1-buildkit-cache-mounts-y-secret-mounts-sin-dejar-rastros-en-la-imagen"
+        "title": "Límites de memoria y OOMKilled",
+        "fragment": "tema-1-limites-de-memoria-y-oomkilled"
       },
       {
-        "title": "Imágenes multi-arquitectura (linux/amd64 y linux/arm64) con Buildx",
-        "fragment": "tema-2-imagenes-multi-arquitectura-linux-amd64-y-linux-arm64-con-buildx"
+        "title": "Límites de CPU y docker stats",
+        "fragment": "tema-2-limites-de-cpu-y-docker-stats"
       },
       {
-        "title": "Optimización de caché remota en CI (GHA cache / registry cache)",
-        "fragment": "tema-3-optimizacion-de-cache-remota-en-ci-gha-cache-registry-cache"
+        "title": "Registros: drivers y rotación",
+        "fragment": "tema-3-registros-drivers-y-rotacion"
+      },
+      {
+        "title": "docker events e inspect: reconstruir qué pasó",
+        "fragment": "tema-4-docker-events-e-inspect-reconstruir-que-paso"
       }
     ],
     "10": [

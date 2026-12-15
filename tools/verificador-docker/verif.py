@@ -142,7 +142,7 @@ def main():
         lines = md.split('\n')
         for b, txt in sorted(reemplazos, key=lambda x: -x[0]['start']):
             lines[b['start'] + 1:b['end']] = txt.split('\n')
-        md_path.write_text('\n'.join(lines)); print(f'rellenadas {len(reemplazos)} salidas')
+        md_path.write_text('\n'.join(lines)); md = md_path.read_text(); print(f'rellenadas {len(reemplazos)} salidas')
     print('FALLOS:', fallos)
     if not fallos:  # sello: ship.sh no repite la verificación si el capítulo no cambió desde aquí
         (pathlib.Path('/tmp/vdock') / ('ok-' + sello(md))).write_text('')

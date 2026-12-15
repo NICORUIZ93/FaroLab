@@ -474,37 +474,48 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "BuildKit: cache mounts y secret mounts sin dejar rastros en la imagen",
+     "title": "Límites de memoria y OOMKilled",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-buildkit-cache-mounts-y-secret-mounts-sin-dejar-rastros-en-la-imagen"
+      "fragment": "tema-1-limites-de-memoria-y-oomkilled"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Imágenes multi-arquitectura (linux/amd64 y linux/arm64) con Buildx",
+     "title": "Límites de CPU y docker stats",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-imagenes-multi-arquitectura-linux-amd64-y-linux-arm64-con-buildx"
+      "fragment": "tema-2-limites-de-cpu-y-docker-stats"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Optimización de caché remota en CI (GHA cache / registry cache)",
+     "title": "Registros: drivers y rotación",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-optimizacion-de-cache-remota-en-ci-gha-cache-registry-cache"
+      "fragment": "tema-3-registros-drivers-y-rotacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "docker events e inspect: reconstruir qué pasó",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-docker-events-e-inspect-reconstruir-que-paso"
      },
      "sources": [],
      "courseSources": []

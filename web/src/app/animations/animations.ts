@@ -151,6 +151,7 @@ import { DK05_AISLAMIENTO, DK05_BRIDGE, DK05_DIAGNOSTICO, DK05_DNS } from './cod
 import { DK06_COMANDOS, DK06_COMPOSE, DK06_HEALTHCHECK, DK06_VARIABLES } from './codigo-vivo/docker-m06';
 import { DK07_PERFILES, DK07_SALUD_API, DK07_SECRETOS, DK07_WATCH } from './codigo-vivo/docker-m07';
 import { DK08_DIGEST, DK08_LOGIN, DK08_NOMBRES, DK08_REGISTRO } from './codigo-vivo/docker-m08';
+import { DK09_CPU, DK09_EVENTOS, DK09_MEMORIA, DK09_REGISTROS } from './codigo-vivo/docker-m09';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1054,4 +1055,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk08-registro': { title: ANIMATION_TITLES['dk08-registro'], component: CodigoVivoComponent, inputs: { config: DK08_REGISTRO } },
   'dk08-digest': { title: ANIMATION_TITLES['dk08-digest'], component: CodigoVivoComponent, inputs: { config: DK08_DIGEST } },
   'dk08-login': { title: ANIMATION_TITLES['dk08-login'], component: CodigoVivoComponent, inputs: { config: DK08_LOGIN } },
+  'dk09-memoria': { title: ANIMATION_TITLES['dk09-memoria'], component: CodigoVivoComponent, inputs: { config: DK09_MEMORIA } },
+  'dk09-cpu': { title: ANIMATION_TITLES['dk09-cpu'], component: CodigoVivoComponent, inputs: { config: DK09_CPU } },
+  'dk09-registros': { title: ANIMATION_TITLES['dk09-registros'], component: CodigoVivoComponent, inputs: { config: DK09_REGISTROS } },
+  'dk09-eventos': { title: ANIMATION_TITLES['dk09-eventos'], component: CodigoVivoComponent, inputs: { config: DK09_EVENTOS } },
 };

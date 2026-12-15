@@ -151,6 +151,7 @@ for (const file of fs.readdirSync(tracksSrcDir).filter(f => f.endsWith('.track.t
 const mdImgRe = /!\[[^\]]*\]\(([^)]+)\)|<(?:img|source|iframe)\b[^>]*src=["']([^"']+)["']/g;
 const LIBRO_IDS = new Set([...fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../src/app/libros.ts'), 'utf8').matchAll(/^\s*'([a-z0-9-]+)': \{ titulo:/gm)].map(m => m[1]));
 const ANIMATION_NAMES = new Set([...fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../src/app/animations/animation-names.ts'), 'utf8').matchAll(/^\s*'([a-z0-9-]+)':/gm)].map(m => m[1]));
+const AUTONOMIA_PENDIENTES = new Set(fs.readFileSync(path.join(webDir, '..', 'docs', 'autonomia-pendientes.txt'), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')));
 const ANIMATION_BLOCK_RE = /^```animacion\s*\n\s*([^\n]*?)\s*\n```/gm;
 const VIDEO_BLOCK_RE = /^```video\s*\n([\s\S]*?)^```/gm;
 const mdLinkRe = /(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
@@ -237,6 +238,13 @@ for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
     }
 
     // /Volumes/ (discos de macOS) va sin /i: /var/lib/docker/volumes/ es una ruta real de Docker, no personal
+    // Autonomía: ningún curso depende de proyectos, carpetas, imágenes o instalaciones hechas en OTRO curso
+    const DEP_OTRO_CURSO = /(?:del|en el) curso (?:de|anterior)\b[^.\n]*?(?:construiste|creaste|hiciste|instal|carpeta|proyecto|imagen)|(?:construiste|creaste|hiciste|instalad[oa]s?)[^.\n]*?(?:del|en el) curso de\b|(?:carpeta|proyecto|imagen) [`\w-]+ del curso de\b|cap[ií]tulo \d+ de (?:Spring Boot|Docker|Java|Angular|Kubernetes|Linux|SQL|Flutter|Clean Code)\b/i;
+    if (!AUTONOMIA_PENDIENTES.has(`${entry.name}/${file}`)) {
+      const lineaDep = proseNoInlineCode.split('\n').find(l => DEP_OTRO_CURSO.test(l) && !/^\*\*(?:Para ir más allá|Opcional)/.test(l.trim()));
+      if (lineaDep) errors.push(`Depende de otro curso (cada curso debe empezar desde cero, ver ESTANDAR.md) en ${entry.name}/${file}: «${lineaDep.trim().slice(0, 90)}»`);
+    }
+
     if (/\/Users\/nicolasruiz\b|\/home\/estudiante\/|\/tmp\/(?:stage|ngp)\//i.test(raw) || /\/Volumes\//.test(raw)) {
       errors.push(`Ruta personal o de entorno fantasma filtrada en ${entry.name}/${file}`);
     }

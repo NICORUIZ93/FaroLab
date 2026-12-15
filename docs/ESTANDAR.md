@@ -44,6 +44,23 @@ Todo capítulo nuevo o migrado aplica la metodología validada en `FaroLogístic
 El contenido debe poder entenderse dentro de la página y funcionar sin conexión. Los enlaces externos se reservan
 para una línea `**Para ir más allá:**`. No agregues ejercicios, preguntas o retos como secciones independientes.
 
+## Autonomía de cada curso y de cada capítulo
+
+Un estudiante puede abrir **cualquier curso** sin haber hecho otro, y empezar en una carpeta vacía.
+
+1. **Ningún curso depende de otro.** El capítulo 0 de cada curso instala todo lo necesario y crea desde cero
+   los proyectos, imágenes y datos que el curso usa. Se puede **mencionar** otro curso para profundizar
+   («si quieres saber más, mira el curso de Docker»), pero nunca exigir lo que se hizo allá: carpetas,
+   proyectos, imágenes ni instalaciones «como en el capítulo N de otro curso». El validador lo rechaza; los
+   casos aún pendientes están en [`autonomia-pendientes.txt`](autonomia-pendientes.txt).
+2. **Dentro de un curso, el orden puede ser lineal**, pero cada capítulo que usa trabajo de uno anterior abre
+   con un bloque **`**Punto de partida:**`** que dice exactamente qué necesita y cómo tenerlo desde cero:
+   - proyectos pequeños (Docker, Kubernetes, Linux, SQL): los archivos completos en la propia lección;
+   - proyectos grandes (Spring Boot, Angular, Microservices, Flutter, iOS): el proyecto del final del
+     capítulo anterior para descargar, generado a partir del estado ya verificado, más un resumen en la página.
+3. **Verificación en frío:** cada capítulo se ejecuta partiendo de una carpeta vacía antes de publicarse. La
+   auditoría de todo el catálogo se obtiene con `python3 tools/auditoria/autonomia.py --md informe.md`.
+
 ## Calidad técnica y didáctica
 
 - Cubre cada concepto anunciado en el título y el temario, con ejemplos que correspondan a su tecnología.

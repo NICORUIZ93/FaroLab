@@ -894,4 +894,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk08-registro': 'Docker: push y pull con un registro propio',
   'dk08-digest': 'Docker: el digest no se mueve aunque la etiqueta cambie',
   'dk08-login': 'Docker: docker login con --password-stdin',
+  'dk09-memoria': 'Docker: --memory, OOMKilled y el código 137',
+  'dk09-cpu': 'Docker: --cpus y docker stats',
+  'dk09-registros': 'Docker: rotación de registros con max-size y max-file',
+  'dk09-eventos': 'Docker: events e inspect para reconstruir una caída',
 };
