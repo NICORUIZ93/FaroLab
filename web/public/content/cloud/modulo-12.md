@@ -1,225 +1,499 @@
-# Módulo 12: Bases de datos relacionales con RDS (PostgreSQL real)
+# Módulo 12: RDS y ElastiCache: bases de datos y cachés administradas
+
+**Objetivo:** aprender **RDS** (una base de datos **PostgreSQL de verdad** que la nube crea y mantiene por ti) y **ElastiCache** (una **caché Redis** para respuestas rápidas), y juntarlas en el patrón más usado: mirar primero en la caché y solo si no está, ir a la base de datos.
+
+Necesitas Docker, la AWS CLI v2 y dos clientes de línea de comandos: `psql` (PostgreSQL) y `redis-cli`. Instalación: en Mac `brew install libpq redis` (y `brew link --force libpq`); en Ubuntu/Debian `sudo apt install postgresql-client redis-tools`. Trabajas en `~/labs/cloud/aurora/bases`. Cada salida es la que dio Floci 2.7.0 al ejecutar el ejemplo.
+
+> **Qué hace Floci aquí y qué no:** esta vez no hay simulación: Floci **arranca un PostgreSQL real** (y un Valkey, compatible con Redis) dentro de un contenedor Docker, así que tus `psql` y `redis-cli` hablan con motores de verdad. Por eso el archivo de Compose de este módulo **publica además los puertos 7001–7099 (bases de datos) y 6379–6399 (cachés)**, y por eso la primera vez Docker puede tardar en descargar las imágenes. Floci es más permisivo que AWS en algunas cosas que verás marcadas: no exige una instantánea final al borrar y no valida el largo de la contraseña.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci con los puertos y las variables. `PGPASSWORD` es la contraseña de la base que usará `psql` para no preguntártela cada vez.
+
+`bases/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+      - "6379-6399:6379-6399"
+      - "7001-7099:7001-7099"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/bases
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test PGPASSWORD=secreto123
+aws sts get-caller-identity --query Account --output text
+psql --version | cut -d' ' -f1-2
+redis-cli --version | cut -d' ' -f1
+```
+
+```salida
+000000000000
+psql (PostgreSQL)
+redis-cli
+```
+
+La cuenta de Floci y los dos clientes responden: puedes seguir. Si falta alguno, instálalo como se indicó arriba.
 
 ## Aprende construyendo
 
-### Tema 1: RDS Instance y cuándo elegir SQL sobre NoSQL · Avanzado · 45 min
+### Tema 1: Una base de datos PostgreSQL con RDS · Básico · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
+Instalar una base de datos, actualizarla, hacer copias y vigilarla es mucho trabajo. **RDS** (*Relational Database Service*) lo hace por ti: tú pides «una base PostgreSQL» y la nube te da una dirección y un puerto para conectarte como a cualquier PostgreSQL. Conceptos:
 
-Al finalizar este tema podrás:
+- **Instancia** (`db-instance`): la base de datos en marcha, con un nombre (`tienda-db`).
+- **Clase** (`db.t3.micro`): el tamaño de la máquina (más grande = más memoria y más caro).
+- **Motor** (`--engine postgres`): qué base de datos es (PostgreSQL, MySQL...).
+- **Usuario y contraseña maestros**: con los que entras la primera vez.
+- **Endpoint**: dirección y puerto para conectarte. En Floci es `localhost` con el puerto 7001, 7002...
 
-- Aprovisionar una instancia relacional de PostgreSQL en Amazon RDS y esperar a que pase a estado disponible (`db-instance-available`).
-- Diseñar y crear el esquema relacional de facturación de Reparto (`clientes`, `facturas` y `pagos`) con llaves foráneas que garanticen integridad referencial.
-- Justificar técnicamente cuándo elegir RDS (SQL con transacciones ACID y joins) frente a DynamoDB (NoSQL con patrones de acceso acotados).
+Crear una instancia **tarda**: pasa por los estados `creating` y luego `available` (disponible). Se espera con `aws rds wait`.
 
-*Prerrequisitos: Módulo 4 completo.*
+#### Ejemplos
 
-**Problema real:** El equipo de finanzas de Reparto necesita conciliar pagos parciales contra facturas y cruzar montos por cliente en reportes mensuales ad hoc. Intentar modelar esto en DynamoDB obligaría a duplicar datos manualmente, hacer múltiples escaneos costosos y arriesgar inconsistencias si un pago se registra sin actualizar el saldo de su factura.
-
-**Modelo mental:** DynamoDB es un casillero ultrarrápido donde siempre sabes exactamente en qué cajón buscar; RDS (PostgreSQL) es una contabilidad relacional con reglas estrictas donde el motor impide registrar una factura de un cliente inexistente y te permite cruzar tablas con total flexibilidad.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    A["RDS (SQL)"] --> A1["relaciones complejas, joins, transacciones ACID multi-fila, consultas ad hoc"]
-    B["DynamoDB (NoSQL)"] --> B1["patrón de acceso conocido y simple, escala horizontal ilimitada"]
+```animacion
+fl12-rds
 ```
 
-1. **RDS (SQL) para integridad relacional:** Elige una base relacional gestionada cuando tus datos tienen relaciones complejas, necesitas `JOIN` frecuentes, consultas exploratorias *ad hoc* o transacciones ACID que modifican varias tablas de forma atómica (como facturación).
-2. **DynamoDB (NoSQL) para escala predecible:** Elige NoSQL cuando conoces de antemano tus patrones de acceso por clave y necesitas latencia constante de un dígito de milisegundo con escalado horizontal prácticamente ilimitado.
-3. **Criterio arquitectónico:** No es una guerra de tecnologías sino de patrones de acceso; muchos sistemas reales combinan DynamoDB para eventos de alto tráfico y RDS para contabilidad.
+![Captura real: create-db-instance, espera a available y una sesión de psql que crea una tabla, inserta una fila y la consulta](./figures/m12-tema1-terminal.png)
 
-#### Conceptos clave
-- **Amazon RDS:** Servicio gestionado de bases de datos relacionales (como PostgreSQL o MySQL) que automatiza aprovisionamiento, parches, respaldos y recuperación.
-- **Integridad referencial (`REFERENCES`):** Restricción declarada mediante llaves foráneas que impide insertar registros huérfanos (por ejemplo, una factura sin un cliente válido en `clientes`).
-- **Transacción ACID:** Conjunto de operaciones que se ejecutan de forma atómica, consistente, aislada y durable, garantizando que cambios multi-tabla (como registrar un pago y actualizar una factura) se completen juntos o se reviertan por completo.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Identificador | Nombre único de la instancia | No puedes referirte a ella |
+| Usuario y contraseña maestros | Entrada inicial a la base | Nadie puede conectarse |
+| `--db-name` | Crea la base de datos inicial | Hay que crearla a mano después |
+| `wait db-instance-available` | Espera a que esté lista | Te conectas antes de tiempo y falla |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · Pedir la instancia**
 
 ```bash
-aws rds create-db-instance --db-instance-identifier mi-postgres --db-instance-class db.t3.micro --engine postgres --master-username admin --master-user-password admin123 --allocated-storage 20
-aws rds wait db-instance-available --db-instance-identifier mi-postgres
+aws rds create-db-instance --db-instance-identifier tienda-db --db-instance-class db.t3.micro --engine postgres --master-username admin --master-user-password secreto123 --allocated-storage 20 --db-name tienda --query 'DBInstance.DBInstanceStatus' --output text
 ```
+
+```salida
+creating
+```
+
+La respuesta es inmediata: la instancia está en `creating`. `--allocated-storage 20` son 20 GB de disco.
+
+**Ejemplo 2 · Esperar y ver el endpoint**
 
 ```bash
-aws rds create-db-instance --db-instance-identifier reparto-facturacion --db-instance-class db.t3.micro \
-  --engine postgres --master-username admin --master-user-password admin123 --allocated-storage 20
-aws rds wait db-instance-available --db-instance-identifier reparto-facturacion
-psql -h localhost -U admin -d postgres -c "
-CREATE TABLE clientes (id SERIAL PRIMARY KEY, nombre TEXT);
-CREATE TABLE facturas (id SERIAL PRIMARY KEY, cliente_id INT REFERENCES clientes(id), shipment_id TEXT, monto NUMERIC);
-CREATE TABLE pagos (id SERIAL PRIMARY KEY, factura_id INT REFERENCES facturas(id), monto NUMERIC);
-"
+aws rds wait db-instance-available --db-instance-identifier tienda-db
+aws rds describe-db-instances --db-instance-identifier tienda-db --query 'DBInstances[0].[DBInstanceStatus,Engine,DBName,Endpoint.Port]' --output text
 ```
 
-> **Trampa común:** Intentar conectarse con `psql` inmediatamente después de ejecutar `create-db-instance` sin esperar a `aws rds wait db-instance-available`, o usar tipos de punto flotante (`FLOAT`) en lugar de `NUMERIC` para montos monetarios, lo que introduce errores de redondeo en facturación.
-
-#### Ejercicio verificable 1
-
-En el esquema creado en `reparto-facturacion`, ¿qué ocurre si intentas insertar una fila en `facturas` con `cliente_id = 999` cuando la tabla `clientes` está vacía, y qué ventaja ofrece esto respecto a almacenar el mismo documento en DynamoDB?
-
-**Respuesta esperada:** PostgreSQL rechaza el `INSERT` con un error de violación de llave foránea (`foreign key constraint`) porque el cliente `999` no existe en `clientes`. Esto garantiza integridad referencial a nivel de motor de base de datos, evitando facturas huérfanas sin depender de validaciones frágiles en cada microservicio, algo que DynamoDB no impone de forma nativa.
-
-</details>
-
-### Tema 2: Snapshots y restore · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Crear un snapshot manual de la instancia `reparto-facturacion` y esperar su disponibilidad con `aws rds wait db-snapshot-available`.
-- Restaurar un snapshot en una instancia nueva e independiente (`reparto-facturacion-restaurada`) sin alterar la instancia original.
-- Verificar mediante `psql` que los datos de `facturas` se conservan intactos tras la restauración.
-
-*Prerrequisitos: Tema 1 de este módulo.*
-
-**Problema real:** Durante una tarea de soporte, un operador ejecuta un `DELETE FROM facturas` olvidando la cláusula `WHERE` en producción. Sin un snapshot reciente y un procedimiento ensayado de restore, el equipo no puede recuperar el histórico de facturación ni aislar los datos borrados sin arriesgarse a sobrescribir transacciones legítimas posteriores.
-
-**Modelo mental:** Un snapshot de RDS es una fotografía inmutable del volumen de la base de datos en un instante preciso; restaurarlo nunca "rebobina" la base original en sitio, sino que levanta un clon independiente donde puedes inspeccionar, rescatar filas o promoverlo como nueva instancia principal.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    I["reparto-facturacion
-(instancia original)"] -->|"create-db-snapshot"| S["snap-facturacion-001"]
-    S -->|"restore-db-instance-from-db-snapshot"| R["reparto-facturacion-restaurada
-(instancia NUEVA, independiente)"]
-    I -.->|"nunca se toca durante el restore"| I
+```salida
+available	postgres	tienda	7001
 ```
 
-1. **Captura puntual con `create-db-snapshot`:** RDS toma una instantánea consistente (`snap-facturacion-001`) del almacenamiento de `reparto-facturacion` en un momento dado y la guarda de forma duradera.
-2. **Restauración no destructiva:** Al ejecutar `restore-db-instance-from-db-snapshot`, RDS no sobrescribe la base en producción; crea una instancia completamente nueva e independiente (`reparto-facturacion-restaurada`).
-3. **Seguridad operativa:** Porque la instancia original nunca se toca durante el restore, puedes verificar datos, auditar incidentes o probar migraciones sobre la copia antes de decidir si conmutas la aplicación al nuevo endpoint.
+Ya está `available`, con el motor `postgres`, la base `tienda` y el puerto `7001`. Nos conectamos a `localhost:7001`.
 
-#### Conceptos clave
-- **DB Snapshot:** Copia puntual e inmutable del almacenamiento completo de una instancia RDS, conservada de forma independiente del ciclo de vida de la instancia si se crea manualmente.
-- **Restore fuera de sitio (out-of-place):** Mecanismo de RDS por el cual `restore-db-instance-from-db-snapshot` siempre crea una instancia nueva con un identificador y endpoint propios, dejando intacta la instancia original.
-- **RPO (Recovery Point Objective):** Cantidad máxima de datos (medida en tiempo) que una organización tolera perder entre el último respaldo válido y el momento de un incidente.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
+**Ejemplo 3 · Conectarte y usar SQL**
 
 ```bash
-aws rds create-db-snapshot --db-instance-identifier mi-postgres --db-snapshot-identifier snap-001
-aws rds restore-db-instance-from-db-snapshot --db-instance-identifier mi-postgres-2 --db-snapshot-identifier snap-001
+psql -h localhost -p 7001 -U admin -d tienda -tAc "create table pedidos(id int primary key, texto text)"
+psql -h localhost -p 7001 -U admin -d tienda -tAc "insert into pedidos values (1, 'hola')"
+psql -h localhost -p 7001 -U admin -d tienda -tAc "select * from pedidos"
 ```
+
+```salida
+CREATE TABLE
+INSERT 0 1
+1|hola
+```
+
+Es un PostgreSQL de verdad: SQL normal. `-tA` pide la salida simple (sin adornos) y `-c` ejecuta una instrucción.
+
+**Ejemplo 4 · Contraseña equivocada**
 
 ```bash
-aws rds create-db-snapshot --db-instance-identifier mi-postgres --db-snapshot-identifier snap-001
-aws rds restore-db-instance-from-db-snapshot --db-instance-identifier mi-postgres-2 --db-snapshot-identifier snap-001
-# mi-postgres-2 es una instancia NUEVA e independiente; mi-postgres original permanece intacta
+PGPASSWORD=mala psql -h localhost -p 7001 -U admin -d tienda -tAc "select 1" 2>&1 | grep -o "password authentication failed"
 ```
+
+```salida
+password authentication failed
+password authentication failed
+```
+
+La base **rechaza** la contraseña incorrecta, como cualquier PostgreSQL.
+
+#### Comprueba que funciona
+
+1. Inserta una segunda fila en `pedidos` y comprueba con `select count(*)` que hay 2.
+2. Mira el estado de la instancia con `describe-db-instances`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si te conectas con un usuario que no existe (`-U nadie`). PostgreSQL responde con un error de autenticación y no entras. Compruébalo.
+
+**Si no ves eso:** si `psql` dice «Connection refused», la instancia aún no está `available` o el Compose no publica los puertos 7001–7099 (revisa el archivo y haz `docker compose up -d` de nuevo); la primera vez, Docker descarga la imagen de PostgreSQL y puede tardar un par de minutos.
+
+### Tema 2: Instantáneas, restaurar y apagar · Intermedio · 55 min
+
+#### Explicación
+
+Lo que distingue a una base administrada es lo que haces **sin pelearte con el motor**:
+
+- **Instantánea** (*snapshot*): una copia de la base en un momento dado.
+- **Restaurar**: crear una instancia **nueva** a partir de una instantánea. La original no se toca.
+- **Parar y arrancar** (`stop` / `start`): apagas la base para no gastar cuando no la usas; los **datos se conservan**.
+- **Borrar** (`delete-db-instance`): elimina la instancia. En AWS real exige además decidir si se guarda una **instantánea final** (`--final-db-snapshot-identifier`) o se omite (`--skip-final-snapshot`).
+
+Es la red de seguridad de producción: «el martes a las 3 hubo un error en los datos, vuelvo al lunes».
+
+#### Ejemplos
+
+```animacion
+fl12-instantaneas
+```
+
+![Captura real: la instantánea guarda 1 fila; después se inserta otra y la instancia restaurada solo tiene 1; al parar la base no hay conexión y al arrancar los datos siguen](./figures/m12-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Instantánea | Punto al que volver | Un error en los datos es irreversible |
+| Restaurar a instancia nueva | Recuperas sin tocar la original | Pisarías datos buenos |
+| `stop` / `start` | No pagar por una base que no usas | Dejarías la base encendida siempre |
+| Instantánea final | Último respaldo antes de borrar | Borrar por error sería definitivo |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Una instantánea**
+
+La base tiene la fila 1 del tema anterior. Tomamos la instantánea:
 
 ```bash
-aws rds create-db-snapshot --db-instance-identifier reparto-facturacion --db-snapshot-identifier snap-facturacion-001
-aws rds wait db-snapshot-available --db-snapshot-identifier snap-facturacion-001
-aws rds restore-db-instance-from-db-snapshot --db-instance-identifier reparto-facturacion-restaurada --db-snapshot-identifier snap-facturacion-001
-aws rds wait db-instance-available --db-instance-identifier reparto-facturacion-restaurada
-psql -h localhost -U admin -d postgres -c "SELECT count(*) FROM facturas;"
+aws rds create-db-snapshot --db-instance-identifier tienda-db --db-snapshot-identifier lunes > /dev/null
+aws rds wait db-snapshot-available --db-snapshot-identifier lunes
+aws rds describe-db-snapshots --query 'DBSnapshots[].[DBSnapshotIdentifier,Status]' --output text
 ```
 
-> **Trampa común:** Intentar pasar el mismo `--db-instance-identifier` de la instancia original al comando `restore-db-instance-from-db-snapshot` pensando que la sobrescribirá. RDS rechaza identificadores duplicados; además, en AWS real, una instancia restaurada adopta el security group por defecto si no se especifica explícitamente el de producción.
-
-#### Ejercicio verificable 2
-
-Tras restaurar `snap-facturacion-001` en `reparto-facturacion-restaurada`, ¿qué sucede con las facturas insertadas en `reparto-facturacion` después de tomar el snapshot y cómo afecta el restore a la instancia original?
-
-**Respuesta esperada:** La instancia original `reparto-facturacion` no se modifica ni se reinicia durante el restore; sigue teniendo las facturas nuevas. En cambio, `reparto-facturacion-restaurada` contiene exactamente el estado que existía en el momento en que se creó `snap-facturacion-001`, por lo que no incluye las inserciones posteriores al snapshot.
-
-</details>
-
-### Tema 3: Migrations · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Evolucionar el esquema de `facturas` agregando la columna `estado_pago` mediante una migración SQL versionada (`V1__agregar_estado_pago.sql`).
-- Registrar las migraciones aplicadas en una tabla de control (`migraciones_aplicadas`) para evitar ejecuciones duplicadas.
-- Verificar la idempotencia del script comprobando qué ocurre cuando se vuelve a ejecutar por accidente en el mismo entorno.
-
-*Prerrequisitos: Tema 1 de este módulo.*
-
-**Problema real:** Un desarrollador ejecuta un `ALTER TABLE` manual en su entorno local y en staging, pero olvida correrlo en producción antes del despliegue. Al subir la nueva versión de Reparto, todas las consultas de facturación fallan con `column "estado_pago" does not exist`, provocando una caída inmediata del servicio.
-
-**Modelo mental:** Las migraciones son el historial de commits de tu esquema de base de datos: cada archivo numerado (`V1`, `V2`, ...) se aplica una sola vez en orden estricto y queda anotado en una tabla de auditoría para que dev, staging y producción tengan exactamente la misma estructura.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    V1["V1__agregar_estado_pago.sql"] --> D1["aplicado en dev, staging, producción, en ese orden rastreado"]
-    D1 --> V2["V2__agregar_fecha_pago.sql"] --> D2["aplicado consistentemente después de V1 en cada entorno"]
+```salida
+lunes	available
 ```
 
-1. **Cambios de esquema versionados en orden:** Cada alteración SQL vive en un archivo inmutable numerado (`V1__agregar_estado_pago.sql`, luego `V2__agregar_fecha_pago.sql`) y la herramienta de migraciones registra en una tabla de control cuáles ya se aplicaron.
-2. **Ejecución idéntica en todos los entornos:** `V1` se ejecuta exactamente igual en `dev`, `staging` y `producción`, y `V2` siempre corre después de `V1`, eliminando columnas faltantes por cambios hechos a mano en consola.
-3. **Causa y efecto en despliegues:** Automatizar las migraciones garantiza que el código desplegado y el esquema de la base de datos evolucionen sincronizados y sean reproducibles desde cero.
+(Si empiezas aquí sin el tema 1, crea la instancia `tienda-db` y la tabla `pedidos` con la fila 1.)
 
-#### Conceptos clave
-- **Migración de esquema:** Script SQL versionado e inmutable que describe una transición incremental de la estructura de la base de datos (tablas, columnas, índices o restricciones).
-- **Tabla de control de migraciones:** Tabla interna (como `migraciones_aplicadas`, o `flyway_schema_history` en Flyway) que registra qué versiones ya se ejecutaron en ese entorno para no repetirlas.
-- **Idempotencia (en migraciones):** Propiedad que garantiza que ejecutar el proceso de migración múltiples veces produce el mismo estado final sin fallar ni corromper datos.
+**Ejemplo 2 · Cambiar los datos y restaurar**
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```sql
--- V1__agregar_estado_pago.sql
-ALTER TABLE facturas ADD COLUMN estado_pago TEXT DEFAULT 'pendiente';
-```
+Después de la instantánea añadimos una fila; luego restauramos «el lunes» en una instancia nueva:
 
 ```bash
-mkdir ejemplo && cd ejemplo && floci start
+psql -h localhost -p 7001 -U admin -d tienda -tAc "insert into pedidos values (2, 'despues')"
+aws rds restore-db-instance-from-db-snapshot --db-instance-identifier tienda-lunes --db-snapshot-identifier lunes > /dev/null
+aws rds wait db-instance-available --db-instance-identifier tienda-lunes
+aws rds describe-db-instances --query 'DBInstances[].[DBInstanceIdentifier,Endpoint.Port]' --output text | sort
 ```
+
+```salida
+INSERT 0 1
+tienda-db	7001
+tienda-lunes	7002
+```
+
+(`INSERT 0 1` confirma la fila nueva.) Hay dos instancias: la original en el puerto 7001 y la restaurada en el 7002.
+
+**Ejemplo 3 · Comparar los datos**
 
 ```bash
-psql -h localhost -U admin -d postgres -c "
-CREATE TABLE IF NOT EXISTS migraciones_aplicadas (version INT PRIMARY KEY, aplicada_en TIMESTAMP DEFAULT now());
-"
-psql -h localhost -U admin -d postgres -c "
-DO \$\$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM migraciones_aplicadas WHERE version = 1) THEN
-    ALTER TABLE facturas ADD COLUMN estado_pago TEXT DEFAULT 'pendiente';
-    INSERT INTO migraciones_aplicadas (version) VALUES (1);
-  END IF;
-END \$\$;
-"
+psql -h localhost -p 7001 -U admin -d tienda -tAc "select count(*) from pedidos"
+psql -h localhost -p 7002 -U admin -d tienda -tAc "select count(*) from pedidos"
 ```
 
-**Trampa común:** Editar un archivo de migración ya aplicado en producción (`V1__...`) en lugar de crear una nueva versión (`V2__...`). En entornos donde `V1` ya figura en la tabla de control, los cambios editados nunca se aplican, generando divergencia silenciosa entre entornos (schema drift).
+```salida
+2
+1
+```
 
-#### Ejercicio verificable 3
+La original tiene **2** filas; la restaurada solo **1**: volvió al momento de la instantánea. Así se recupera una base «hasta antes del error».
 
-¿Qué ocurre si ejecutas exactamente dos veces el bloque `DO $$ ... END $$;` de la migración versión `1` sobre `reparto-facturacion`, y qué pasaría si en su lugar corrieras dos veces el `ALTER TABLE` suelto sin la tabla `migraciones_aplicadas`?
+**Ejemplo 4 · Parar, arrancar y limpiar**
 
-**Respuesta esperada:** Con el bloque `DO $$ ... END $$;`, la primera ejecución agrega la columna `estado_pago` e inserta `version = 1` en `migraciones_aplicadas`; la segunda ejecución detecta que `version = 1` ya existe y termina sin error ni cambios (idempotente). Si corrieras el `ALTER TABLE` suelto dos veces, la segunda fallaría con un error de PostgreSQL indicando que la columna `estado_pago` ya existe.
+```bash
+aws rds stop-db-instance --db-instance-identifier tienda-db > /dev/null
+for i in $(seq 30); do s=$(aws rds describe-db-instances --db-instance-identifier tienda-db --query 'DBInstances[0].DBInstanceStatus' --output text); [ "$s" = stopped ] && break; sleep 2; done; echo $s
+psql -h localhost -p 7001 -U admin -d tienda -tAc "select 1" > /dev/null 2>&1 && echo conecta || echo sin conexion
+aws rds start-db-instance --db-instance-identifier tienda-db > /dev/null
+aws rds wait db-instance-available --db-instance-identifier tienda-db
+for i in $(seq 30); do psql -h localhost -p 7001 -U admin -d tienda -tAc "select count(*) from pedidos" 2>/dev/null && break; sleep 1; done
+```
 
-</details>
+```salida
+stopped
+sin conexion
+2
+```
 
-#### Detecta el error
-Un bucket de almacenamiento o base de datos se crea con acceso público (`0.0.0.0/0`) durante pruebas y nunca se restringe a la subred privada.
+Parada, la base no acepta conexiones; al arrancar de nuevo, las **2 filas siguen ahí**. Para terminar el tema, borramos las dos instancias y la instantánea:
 
+```bash
+aws rds delete-db-instance --db-instance-identifier tienda-lunes --skip-final-snapshot > /dev/null
+aws rds delete-db-instance --db-instance-identifier tienda-db --skip-final-snapshot > /dev/null
+aws rds delete-db-snapshot --db-snapshot-identifier lunes > /dev/null
+for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInstances)' --output text); [ "$n" = 0 ] && break; sleep 2; done; echo $n
+```
+
+```salida
+0
+```
+
+#### Comprueba que funciona
+
+1. Crea una instantánea llamada `martes` y comprueba que aparece en la lista (con una instancia nueva; la del ejemplo ya se borró).
+2. Restaura `martes` en una instancia nueva y consulta sus datos.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si borras una instancia **sin** `--skip-final-snapshot` ni `--final-db-snapshot-identifier`. En AWS real **te lo impediría**; Floci es permisivo y la borra **sin guardar ninguna instantánea final**. Compruébalo con `describe-db-snapshots`: no queda nada. Por eso, en AWS real, pide siempre la instantánea final salvo que la base sea de pruebas.
+
+**Si no ves eso:** si `wait db-snapshot-available` o `restore` fallan, comprueba que el identificador de la instantánea está bien escrito; si `psql` no conecta tras `start`, espera unos segundos más (el bucle `for` reintenta).
+
+### Tema 3: Caché con ElastiCache y Redis · Intermedio · 45 min
+
+#### Explicación
+
+Una base de datos es **fiable**, pero cada consulta cuesta tiempo. Si mil usuarios piden el mismo dato (los productos más vistos), no tiene sentido preguntar mil veces a la base. Una **caché** guarda las respuestas **en memoria**, mucho más rápida. **ElastiCache** te da una caché administrada con **Redis** (o Valkey, su descendiente compatible); Floci arranca un Valkey real que responde a `redis-cli`.
+
+Redis es un almacén de **clave → valor**. Comandos básicos:
+
+- `SET clave valor` y `GET clave`: guardar y leer.
+- `SETEX clave segundos valor`: guardar **con caducidad** (TTL): pasado el tiempo, el dato desaparece solo. Es clave: una caché que nunca caduca sirve datos viejos.
+- `TTL clave`: cuántos segundos le quedan.
+- `INCR clave`: suma 1 (ideal para contadores como visitas).
+
+#### Ejemplos
+
+```animacion
+fl12-redis
+```
+
+![Captura real: se crea el clúster, redis-cli guarda y lee una clave, un dato con caducidad muestra su TTL y INCR cuenta visitas](./figures/m12-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clúster de caché | El servidor Redis administrado | No hay dónde guardar en memoria |
+| `SET` / `GET` | Guardar y leer rápido | No hay caché |
+| TTL / `SETEX` | Caducidad automática | La caché sirve datos viejos para siempre |
+| `INCR` | Contador atómico | Dos usuarios a la vez pisan la cuenta |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Crear el clúster**
+
+```bash
+aws elasticache create-cache-cluster --cache-cluster-id cache1 --engine redis --cache-node-type cache.t3.micro --num-cache-nodes 1 --query 'CacheCluster.Engine' --output text
+aws elasticache wait cache-cluster-available --cache-cluster-id cache1
+aws elasticache describe-cache-clusters --cache-cluster-id cache1 --show-cache-node-info --query 'CacheClusters[0].[CacheClusterStatus,CacheNodes[0].Endpoint.Port]' --output text
+```
+
+```salida
+redis
+available	6379
+```
+
+Un nodo, disponible, en el puerto 6379 (el puerto normal de Redis).
+
+**Ejemplo 2 · Guardar y leer**
+
+```bash
+redis-cli -p 6379 ping
+redis-cli -p 6379 set producto:1 "Camiseta"
+redis-cli -p 6379 get producto:1
+redis-cli -p 6379 get producto:99
+```
+
+```salida
+PONG
+OK
+Camiseta
+```
+
+`PONG` confirma que responde. Leer una clave que **no existe** devuelve vacío (la línea en blanco): eso es un **fallo de caché** (*cache miss*).
+
+**Ejemplo 3 · Caducidad**
+
+```bash
+redis-cli -p 6379 setex oferta 60 "20 por ciento"
+redis-cli -p 6379 ttl oferta | awk '{ if ($1 > 0 && $1 <= 60) print "caduca en menos de 60 s"; else print "otro" }'
+redis-cli -p 6379 get oferta
+```
+
+```salida
+OK
+caduca en menos de 60 s
+20 por ciento
+```
+
+La oferta se guardó con vida de 60 segundos; mientras no caduque, `GET` la devuelve. Pasado el minuto, `GET` devolvería vacío sola.
+
+**Ejemplo 4 · Un contador**
+
+```bash
+redis-cli -p 6379 incr visitas
+redis-cli -p 6379 incr visitas
+redis-cli -p 6379 incr visitas
+```
+
+```salida
+1
+2
+3
+```
+
+Cada `INCR` (que responde con el valor nuevo) suma 1 de forma **atómica**: aunque lleguen mil visitas a la vez, ninguna se pierde. Terminamos borrando el clúster:
+
+```bash
+aws elasticache delete-cache-cluster --cache-cluster-id cache1 > /dev/null
+for i in $(seq 30); do n=$(aws elasticache describe-cache-clusters --query 'length(CacheClusters)' --output text); [ "$n" = 0 ] && break; sleep 2; done; echo $n
+```
+
+```salida
+0
+```
+
+#### Comprueba que funciona
+
+1. Crea el clúster `cache2`, guarda `usuario:1` con el valor `ana` y léelo.
+2. Guarda una clave con `SETEX` de 2 segundos, espera 3 y comprueba que `GET` devuelve vacío.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con `redis-cli` si el clúster está **borrado**. No conecta (`Connection refused` o `Connection reset`) y los datos desaparecieron con él: una caché **no es una base de datos**, no guarda nada importante. Compruébalo tras `delete-cache-cluster`.
+
+**Si no ves eso:** si `redis-cli` no conecta, el clúster no está `available` o el Compose no publica los puertos 6379–6399; si el puerto no es 6379, mira el valor de `Endpoint.Port` en `describe-cache-clusters`.
+
+### Tema 4: El patrón clásico: caché delante de la base de datos · Experto · 60 min
+
+#### Explicación
+
+Juntamos las dos piezas con el patrón **cache-aside** («caché a un lado»), el más usado del mundo:
+
+1. La aplicación pide un dato: **primero mira en la caché**.
+2. Si está (*hit*): lo devuelve. Rapidísimo, la base ni se entera.
+3. Si no está (*miss*): lo lee de **la base de datos**, lo **guarda en la caché con caducidad** y lo devuelve.
+
+La primera consulta es lenta; las siguientes son instantáneas. El precio es un problema clásico: **datos viejos**. Si la base cambia pero la caché aún guarda el valor anterior, la aplicación enseña el dato desactualizado hasta que caduque o lo **invalidas** (borras la clave).
+
+#### Ejemplos
+
+```animacion
+fl12-cache-aside
+```
+
+![Captura real: la primera búsqueda lee la base de datos y llena la caché; la segunda responde desde la caché; tras cambiar la base, la caché sigue con el valor viejo hasta invalidarla](./figures/m12-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Mirar primero la caché | Evitar la consulta lenta | Cada petición golpea la base de datos |
+| Guardar tras un miss | La próxima vez será un hit | La caché nunca se llena |
+| TTL | Limitar cuánto dura un dato viejo | Datos desactualizados indefinidamente |
+| Invalidar al cambiar | Evitar datos viejos tras un cambio | La caché miente hasta que caduque |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Preparar la base y la caché**
+
+Una base nueva (el puerto vuelve a ser 7001) con un pedido, y un clúster nuevo:
+
+```bash
+aws rds create-db-instance --db-instance-identifier tienda-db --db-instance-class db.t3.micro --engine postgres --master-username admin --master-user-password secreto123 --allocated-storage 20 --db-name tienda > /dev/null
+aws rds wait db-instance-available --db-instance-identifier tienda-db
+aws elasticache create-cache-cluster --cache-cluster-id cache1 --engine redis --cache-node-type cache.t3.micro --num-cache-nodes 1 > /dev/null
+aws elasticache wait cache-cluster-available --cache-cluster-id cache1
+for i in $(seq 30); do psql -h localhost -p 7001 -U admin -d tienda -tAc "create table pedidos(id int primary key, texto text)" 2>/dev/null && break; sleep 1; done
+psql -h localhost -p 7001 -U admin -d tienda -tAc "insert into pedidos values (1, 'camiseta roja')"
+```
+
+```salida
+CREATE TABLE
+INSERT 0 1
+```
+
+**Ejemplo 2 · El programa de búsqueda**
+
+`bases/buscar.sh`
+
+```bash
+#!/bin/bash
+# Uso: ./buscar.sh <id>   -> mira primero la caché y, si falta, la base de datos
+id=$1
+valor=$(redis-cli -p 6379 get "pedido:$id")
+if [ -n "$valor" ]; then
+  echo "cache: $valor"
+  exit 0
+fi
+valor=$(psql -h localhost -p 7001 -U admin -d tienda -tAc "select texto from pedidos where id=$id")
+redis-cli -p 6379 setex "pedido:$id" 30 "$valor" > /dev/null
+echo "base de datos: $valor"
+```
+
+Mira la caché; si hay valor, lo imprime y termina. Si no, consulta PostgreSQL, guarda el resultado 30 segundos y lo imprime.
+
+**Ejemplo 3 · Miss y luego hit**
+
+```bash
+chmod +x buscar.sh
+./buscar.sh 1
+./buscar.sh 1
+redis-cli -p 6379 ttl pedido:1 | awk '{ print ($1 > 0 && $1 <= 30) ? "con caducidad" : "otro" }'
+```
+
+```salida
+base de datos: camiseta roja
+cache: camiseta roja
+con caducidad
+```
+
+La primera búsqueda fue a la **base de datos** y llenó la caché; la segunda salió de la **caché**, y la clave tiene caducidad (30 s).
+
+**Ejemplo 4 · El problema de los datos viejos**
+
+Cambiamos el pedido directamente en la base:
+
+```bash
+psql -h localhost -p 7001 -U admin -d tienda -tAc "update pedidos set texto='camiseta azul' where id=1"
+./buscar.sh 1
+redis-cli -p 6379 del pedido:1
+./buscar.sh 1
+```
+
+```salida
+UPDATE 1
+cache: camiseta roja
+1
+base de datos: camiseta azul
+```
+
+(`UPDATE 1` confirma el cambio y el `1` es lo que responde `del`: borró una clave.) Tras el cambio, la búsqueda sigue diciendo **«camiseta roja»**: la caché guarda el valor viejo. Al **invalidar** (`del`), la siguiente búsqueda vuelve a la base y trae «camiseta azul». Por eso las aplicaciones reales borran la clave de la caché **cada vez que cambian el dato**. Para terminar, limpiamos:
+
+```bash
+aws rds delete-db-instance --db-instance-identifier tienda-db --skip-final-snapshot > /dev/null
+aws elasticache delete-cache-cluster --cache-cluster-id cache1 > /dev/null
+for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInstances)' --output text); [ "$n" = 0 ] && break; sleep 2; done; echo $n
+```
+
+```salida
+0
+```
+
+#### Comprueba que funciona
+
+1. Busca un `id` que no existe (`./buscar.sh 99`) y observa qué guarda la caché (una cadena vacía): piensa qué problema tendría guardar «no existe».
+2. Cambia el TTL del programa a 2 segundos, busca dos veces seguidas y, tras 3 segundos, otra vez: debe volver a ir a la base.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si apagas la caché (`delete-cache-cluster`) y buscas. `redis-cli` muestra errores de conexión, pero como `get` devuelve vacío el programa cae a la base de datos y **responde igual** (`base de datos: ...`): la aplicación sigue funcionando, solo más lenta y con ruido en pantalla. En una aplicación real se decide a propósito qué hacer cuando la caché cae; lo normal es **ir directo a la base de datos** y no romper la aplicación. Compruébalo.
+
+**Si no ves eso:** si `buscar.sh` dice «Permission denied», faltó `chmod +x`; si siempre responde «base de datos», la caché no está guardando (revisa que el clúster está `available` y usa el puerto de `describe-cache-clusters`).
+
+**Para ir más allá:** [Guía de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) · [Instantáneas de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html) · [Guía de ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) · [Estrategias de caché](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html)

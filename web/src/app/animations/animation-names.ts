@@ -1066,4 +1066,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl11-decisiones': 'Step Functions: decisiones, esperas y errores',
   'fl11-lambda-reintentos': 'Step Functions: Lambda, Retry y Catch',
   'fl11-paralelo-map': 'Step Functions: Parallel, Map e integraciones directas',
+  'fl12-rds': 'RDS: una base PostgreSQL administrada',
+  'fl12-instantaneas': 'RDS: instantáneas, restaurar y parar',
+  'fl12-redis': 'ElastiCache: Redis para respuestas rápidas',
+  'fl12-cache-aside': 'Caché delante de la base de datos',
 };

@@ -2584,16 +2584,20 @@
     ],
     "12": [
       {
-        "title": "RDS Instance y cuándo elegir SQL sobre NoSQL",
-        "fragment": "tema-1-rds-instance-y-cuando-elegir-sql-sobre-nosql"
+        "title": "Una base de datos PostgreSQL con RDS",
+        "fragment": "tema-1-una-base-de-datos-postgresql-con-rds"
       },
       {
-        "title": "Snapshots y restore",
-        "fragment": "tema-2-snapshots-y-restore"
+        "title": "Instantáneas, restaurar y apagar",
+        "fragment": "tema-2-instantaneas-restaurar-y-apagar"
       },
       {
-        "title": "Migrations",
-        "fragment": "tema-3-migrations"
+        "title": "Caché con ElastiCache y Redis",
+        "fragment": "tema-3-cache-con-elasticache-y-redis"
+      },
+      {
+        "title": "El patrón clásico: caché delante de la base de datos",
+        "fragment": "tema-4-el-patron-clasico-cache-delante-de-la-base-de-datos"
       }
     ],
     "13": [

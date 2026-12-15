@@ -608,37 +608,48 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "RDS Instance y cuándo elegir SQL sobre NoSQL",
+     "title": "Una base de datos PostgreSQL con RDS",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-rds-instance-y-cuando-elegir-sql-sobre-nosql"
+      "fragment": "tema-1-una-base-de-datos-postgresql-con-rds"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Snapshots y restore",
+     "title": "Instantáneas, restaurar y apagar",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-snapshots-y-restore"
+      "fragment": "tema-2-instantaneas-restaurar-y-apagar"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Migrations",
+     "title": "Caché con ElastiCache y Redis",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-migrations"
+      "fragment": "tema-3-cache-con-elasticache-y-redis"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El patrón clásico: caché delante de la base de datos",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-el-patron-clasico-cache-delante-de-la-base-de-datos"
      },
      "sources": [],
      "courseSources": []
