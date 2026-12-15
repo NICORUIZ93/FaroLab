@@ -1038,4 +1038,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl04-filtros': 'SNS: filtros y entrega cruda',
   'fl04-eventbridge': 'EventBridge: bus, regla y destino',
   'fl04-patrones': 'EventBridge: probar patrones',
+  'fl05-usuarios': 'IAM: usuarios, grupos y claves',
+  'fl05-politicas': 'IAM: políticas y simulador',
+  'fl05-roles': 'STS: asumir un rol',
+  'fl05-kms': 'KMS: cifrar y descifrar',
 };

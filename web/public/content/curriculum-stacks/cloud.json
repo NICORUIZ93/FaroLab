@@ -266,59 +266,48 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Objetos, buckets y su nomenclatura",
+     "title": "IAM: usuarios, grupos y claves de acceso",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-objetos-buckets-y-su-nomenclatura"
+      "fragment": "tema-1-iam-usuarios-grupos-y-claves-de-acceso"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Claves y metadatos",
+     "title": "Políticas: permitir y denegar",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-claves-y-metadatos"
+      "fragment": "tema-2-politicas-permitir-y-denegar"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Versionado y ciclo de vida",
+     "title": "Roles y STS: permisos temporales",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-versionado-y-ciclo-de-vida"
+      "fragment": "tema-3-roles-y-sts-permisos-temporales"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Transición entre capas de almacenamiento",
+     "title": "KMS: cifrar con claves administradas",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 4,
-      "fragment": "tema-4-transicion-entre-capas-de-almacenamiento"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Políticas de bucket, ACL y URLs pre-firmadas",
-     "status": "actual",
-     "current": {
-      "module": "5",
-      "order": 5,
-      "fragment": "tema-5-politicas-de-bucket-acl-y-urls-pre-firmadas"
+      "fragment": "tema-4-kms-cifrar-con-claves-administradas"
      },
      "sources": [],
      "courseSources": []

@@ -187,6 +187,7 @@ import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './
 import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
 import { FL03_DLQ, FL03_FIFO, FL03_MENSAJES, FL03_VISIBILIDAD } from './codigo-vivo/cloud-m03';
 import { FL04_EVENTBRIDGE, FL04_FILTROS, FL04_PATRONES, FL04_SNS } from './codigo-vivo/cloud-m04';
+import { FL05_KMS, FL05_POLITICAS, FL05_ROLES, FL05_USUARIOS } from './codigo-vivo/cloud-m05';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1234,4 +1235,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl04-filtros': { title: ANIMATION_TITLES['fl04-filtros'], component: CodigoVivoComponent, inputs: { config: FL04_FILTROS } },
   'fl04-eventbridge': { title: ANIMATION_TITLES['fl04-eventbridge'], component: CodigoVivoComponent, inputs: { config: FL04_EVENTBRIDGE } },
   'fl04-patrones': { title: ANIMATION_TITLES['fl04-patrones'], component: CodigoVivoComponent, inputs: { config: FL04_PATRONES } },
+  'fl05-usuarios': { title: ANIMATION_TITLES['fl05-usuarios'], component: CodigoVivoComponent, inputs: { config: FL05_USUARIOS } },
+  'fl05-politicas': { title: ANIMATION_TITLES['fl05-politicas'], component: CodigoVivoComponent, inputs: { config: FL05_POLITICAS } },
+  'fl05-roles': { title: ANIMATION_TITLES['fl05-roles'], component: CodigoVivoComponent, inputs: { config: FL05_ROLES } },
+  'fl05-kms': { title: ANIMATION_TITLES['fl05-kms'], component: CodigoVivoComponent, inputs: { config: FL05_KMS } },
 };

@@ -1,570 +1,528 @@
-# Módulo 5: Almacenamiento en la nube con S3
+# Módulo 5: IAM, STS y KMS: identidad, permisos y cifrado
+
+**Objetivo:** aprender a **controlar quién puede hacer qué** en la nube con **IAM** (usuarios, grupos, políticas), a dar permisos **temporales** con **roles y STS**, y a **cifrar datos** con **KMS**, incluida la técnica de la clave de datos (*envelope encryption*).
+
+Necesitas Docker y la AWS CLI v2 (capítulo 0). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/seguridad`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.
+
+`seguridad/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/seguridad
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Objetos, buckets y su nomenclatura · Intermedio · 30 min
+### Tema 1: IAM: usuarios, grupos y claves de acceso · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al finalizar este tema podrás: crear un bucket S3 con nomenclatura válida, almacenar un objeto desde cero y verificar su integridad local. Prerrequisitos: Docker y AWS CLI; verifica `aws --version`.
+**IAM** (*Identity and Access Management*) es el servicio que responde dos preguntas en cada llamada a la nube: **¿quién eres?** (autenticación) y **¿puedes hacer esto?** (autorización). Sus piezas básicas:
 
-**Problema real:** En AWS real, los nombres de buckets S3 son globales entre todas las cuentas del mundo; usar nombres genéricos como `imagenes` o `backups` falla con `BucketAlreadyExists`, y subir objetos a un bucket inexistente o mal nombrado rompe pipelines de despliegue con `NoSuchBucket`.
+- **Usuario**: una identidad permanente para una persona o programa (`ana`). Tiene un **ARN**, su nombre único: `arn:aws:iam::000000000000:user/ana`.
+- **Grupo**: un conjunto de usuarios (`analistas`). Los permisos se dan al grupo y todos sus miembros los heredan; así no se asignan uno por uno.
+- **Clave de acceso** (*access key*): el par **ID + secreto** con el que un programa se identifica. Es como un usuario y contraseña para la CLI y el código. El **secreto se muestra una sola vez**, al crearla.
+- **Cuenta**: el contenedor de todo, identificada por 12 dígitos (`000000000000` en Floci).
 
-**Modelo mental:** S3 no es un sistema de archivos jerárquico con carpetas reales, sino un almacén plano clave-valor distribuido: el bucket es el contenedor raíz global y la clave (`fotos/2024/viaje.jpg`) es el identificador único del objeto donde las `/` son solo un prefijo visual.
+Un usuario recién creado **no puede hacer nada**: en IAM todo está denegado hasta que una política lo permita (tema 2).
 
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    B["Bucket: mi-bucket"]
-    B --> K1["hola.txt"] --> O1["objeto A"]
-    B --> K2["fotos/2024/viaje.jpg"] --> O2["objeto B"]
-    B --> K3["fotos/2024/playa.jpg"] --> O3["objeto C"]
-    B --> K4["backups/db.sql"] --> O4["objeto D"]
+#### Ejemplos
+
+```animacion
+fl05-usuarios
 ```
 
-1. **Contenedor plano de objetos:** El bucket `mi-bucket` actúa como un espacio de nombres plano donde cada clave (`hola.txt`, `fotos/2024/viaje.jpg`, `backups/db.sql`) apunta directamente a su objeto binario.
-2. **Prefijos en lugar de carpetas reales:** Aunque `fotos/2024/viaje.jpg` y `fotos/2024/playa.jpg` se vean agrupados visualmente, S3 no crea directorios físicos; las barras `/` son solo caracteres dentro de la clave que permiten filtrar por prefijo.
-3. **Causa y efecto en diseño:** Porque el acceso se resuelve por clave completa (y no recorriendo un árbol de inodos), S3 escala a millones de objetos en un mismo bucket sin degradar el rendimiento de búsqueda.
+![Captura real: se crea el usuario ana, el grupo analistas, se añade ana y se crea su clave de acceso](./figures/m05-tema1-terminal.png)
 
-#### Conceptos clave
-- **Bucket:** Contenedor lógico raíz de S3 cuyo nombre debe ser globalmente único, en minúsculas, sin espacios ni guiones bajos (`_`).
-- **Objeto:** Unidad básica almacenada en S3 compuesta por los bytes del archivo, su clave única y sus metadatos asociados.
-- **Prefijo:** Porción inicial de una clave separada por `/` (como `envio-4471/`) que simula carpetas para filtrar y organizar listados.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Usuario | Identifica a quien llama | Todo se haría con la cuenta raíz, sin control |
+| Grupo | Reparte permisos a muchos de una vez | Habría que repetir los permisos usuario por usuario |
+| Clave de acceso | Permite que un programa se identifique | El código no puede firmar sus llamadas |
+| ARN | Nombre único que aparece en las políticas | No se puede referir a un recurso concreto |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · Saber quién eres**
 
-> **Trampa común:** Nombrar un bucket con mayúsculas o guiones bajos (`Pruebas_Entrega`) o intentar `aws s3 cp` sin crear primero el bucket provoca `InvalidBucketName` o `NoSuchBucket`; además, olvidar `--endpoint-url` o `eval $(floci env)` envía la petición a AWS real.
-
-```error-output
-An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist
-```
+`get-caller-identity` es el «¿quién soy?» de la nube: lo primero que se ejecuta cuando algo no funciona.
 
 ```bash
-# ❌ INCORRECTO: bucket no existe
-aws s3 cp entrega-001.jpg s3://pruebas-entrega-inexistente/envio-4471/entrega-001.jpg
-# NoSuchBucket error
-
-# ✅ CORRECTO: crear bucket primero
-aws s3 mb s3://pruebas-entrega  # make bucket
-aws s3 cp entrega-001.jpg s3://pruebas-entrega/envio-4471/entrega-001.jpg
+aws sts get-caller-identity --query '[Account,Arn]' --output text
 ```
+
+```salida
+000000000000	arn:aws:iam::000000000000:root
+```
+
+Hasta ahora has usado la cuenta **raíz** (el dueño de todo). En AWS real se evita usarla a diario.
+
+**Ejemplo 2 · Crear un usuario y un grupo**
 
 ```bash
-# 1. Revisar si bucket existe
-aws s3 ls | grep pruebas-entrega
-
-# 2. Si no existe, crearlo
-aws s3 mb s3://pruebas-entrega
-
-# 3. Luego sí, subir
-aws s3 cp entrega-001.jpg s3://pruebas-entrega/envio-4471/entrega-001.jpg
+aws iam create-user --user-name ana --query 'User.[UserName,Arn]' --output text
+aws iam create-group --group-name analistas --query Group.GroupName --output text
+aws iam add-user-to-group --user-name ana --group-name analistas && echo anadida
+aws iam get-group --group-name analistas --query 'Users[].UserName' --output text
 ```
+
+```salida
+ana	arn:aws:iam::000000000000:user/ana
+analistas
+anadida
+ana
+```
+
+**Ejemplo 3 · Crear una clave de acceso**
+
+La respuesta trae el ID y el secreto. Aquí solo mostramos su largo y su estado, porque **un secreto nunca se pega en un chat ni en un repositorio**:
 
 ```bash
-mkdir ejemplo-s3 && cd ejemplo-s3
-printf 'entrega 001 firmada
-' > entrega-001.txt
-aws s3 mb s3://pruebas-entrega
-aws s3 cp entrega-001.txt s3://pruebas-entrega/envio-4471/entrega-001.txt
-aws s3 ls s3://pruebas-entrega/envio-4471/
-aws s3 cp s3://pruebas-entrega/envio-4471/entrega-001.txt descargada.txt
-diff entrega-001.txt descargada.txt && echo "contenido idéntico"
+aws iam create-access-key --user-name ana --query 'AccessKey.[length(AccessKeyId),length(SecretAccessKey),Status]' --output text
+aws iam list-access-keys --user-name ana --query 'AccessKeyMetadata[].Status' --output text
 ```
 
-#### Ejercicio verificable 1
-Crea un bucket nuevo con nombre válido `evidencias-reparto-01`, sube el archivo `entrega-001.txt` bajo la clave `ruta-norte/entrega-001.txt`, descárgalo con otro nombre y comprueba que los bytes coinciden exactamente.
-
-**Respuesta esperada:** `aws s3 ls s3://evidencias-reparto-01/ruta-norte/` lista `entrega-001.txt` y `diff entrega-001.txt ...` termina con código de salida `0` imprimiendo `contenido idéntico`.
-
-</details>
-
-### Tema 2: Claves y metadatos · Intermedio · 30 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: subir un objeto con metadatos del sistema y personalizados, inspeccionarlos sin descargar el cuerpo y comprender por qué el `Content-Type` determina cómo lo interpretan navegadores y clientes. Prerrequisitos: Módulo 1 (`floci start`, `eval $(floci env)`).
-
-**Problema real:** Subir imágenes, PDFs o paquetes CSS/JS a S3 sin fijar `--content-type` hace que queden registrados como `binary/octet-stream` o un tipo genérico; al abrirlos en el navegador del cliente, en lugar de mostrarse en pantalla se descargan como archivo desconocido.
-
-**Modelo mental:** Cada objeto S3 viaja acompañado de un diccionario de cabeceras HTTP inmutables tras la subida: metadatos gestionados por el sistema (`Content-Type`, `ETag`, `Content-Length`) y metadatos de usuario con prefijo `x-amz-meta-*` consultables con una petición `HEAD`.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart TD
-    O["Objeto con clave &quot;facturas/2024/factura-001.pdf&quot;"]
-    O --> SYS["Metadatos del sistema
-(S3 los gestiona)"]
-    SYS --> S1["Content-Type: application/pdf"]
-    SYS --> S2["Content-Length: 245678"]
-    SYS --> S3E["ETag: &quot;9bd8a...&quot;"]
-    SYS --> S4["Last-Modified: 2026-03-10T14:22:00Z"]
-    O --> CUS["Metadatos personalizados
-(tú los defines)"]
-    CUS --> C1["x-amz-meta-usuario-id: u-4471"]
-    CUS --> C2["x-amz-meta-categoria: factura"]
+```salida
+20	40	Active
+Active
 ```
 
-1. **Metadatos del sistema gestionados por S3:** Al subir `facturas/2024/factura-001.pdf`, S3 registra automáticamente `Content-Type`, `Content-Length`, `ETag` (huella de integridad) y `Last-Modified` para que navegadores, cachés y clientes sepan cómo interpretar y validar el objeto.
-2. **Metadatos personalizados definidos por ti:** En la misma subida puedes adjuntar pares clave-valor con el prefijo `x-amz-meta-` (como `usuario-id` o `categoria`), que S3 almacena junto al objeto y devuelve en una consulta ligera `head-object`.
-3. **Impacto práctico:** Puedes inspeccionar a quién pertenece la factura o verificar si cambió (`ETag`) sin descargar los 245 KB del PDF, y si necesitas cambiar un metadato personalizado deberás sobrescribir o copiar el objeto sobre sí mismo.
+El ID mide 20 caracteres y el secreto 40. Las claves se pueden desactivar (`update-access-key --status Inactive`) y borrar sin eliminar al usuario. `list-access-keys` nunca vuelve a mostrar el secreto: si lo pierdes, creas otra clave.
 
-#### Conceptos clave
-- **`Content-Type`:** Cabecera MIME (`image/jpeg`, `application/pdf`, `application/json`) que indica al cliente HTTP cómo interpretar los bytes del objeto.
-- **`head-object`:** Operación de bajo costo que devuelve exclusivamente los metadatos del objeto sin transferir su contenido binario.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Intentar modificar los metadatos de un objeto existente sin volver a copiarlo/subirlo (`put-object` o `copy-object --metadata-directive REPLACE`), o buscar claves personalizadas esperando mayúsculas cuando S3 normaliza los nombres de metadatos a minúsculas (`envioid`).
+**Ejemplo 4 · Una segunda clave**
 
 ```bash
-aws s3 mb s3://pruebas-entrega
-echo "contenido-simulado-de-foto" > entrega-001.jpg
-aws s3 cp entrega-001.jpg s3://pruebas-entrega/envio-4471/entrega-001.jpg \
-  --content-type image/jpeg --metadata conductor=c-891,envioId=4471
-aws s3api head-object --bucket pruebas-entrega --key envio-4471/entrega-001.jpg
+aws iam create-access-key --user-name ana --query AccessKey.Status --output text
+aws iam list-access-keys --user-name ana --query 'length(AccessKeyMetadata)' --output text
 ```
 
-```bash
-aws s3 cp entrega-001.jpg s3://pruebas-entrega/envio-4471/entrega-001-sin-tipo.jpg
-aws s3api head-object --bucket pruebas-entrega --key envio-4471/entrega-001-sin-tipo.jpg
+```salida
+Active
+2
 ```
 
-#### Ejercicio verificable 2
-Sube un archivo JSON llamado `manifiesto.json` a `s3://pruebas-entrega/envio-4471/manifiesto.json` especificando `--content-type application/json` y el metadato `--metadata origen=bodega-norte`, y consulta sus cabeceras con `head-object`.
+Un usuario puede tener como máximo **dos** claves a la vez, para poder rotarlas (crear la nueva, cambiar el programa, borrar la vieja).
 
-**Respuesta esperada:** La salida JSON de `aws s3api head-object` muestra `"ContentType": "application/json"` y dentro de `"Metadata"` aparece `"origen": "bodega-norte"`.
+#### Comprueba que funciona
 
-</details>
+1. Crea el usuario `luis` y añádelo al grupo `analistas`; comprueba con `get-group` que ahora son dos.
+2. Crea una clave de acceso para `luis` y comprueba que su estado es `Active`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear un usuario con un nombre que ya existe. IAM lo rechaza con `EntityAlreadyExists`. Los nombres de usuario son únicos dentro de la cuenta.
 
-### Tema 3: Versionado y ciclo de vida · Intermedio · 30 min
+**Si no ves eso:** si `add-user-to-group` dice `NoSuchEntity`, el usuario o el grupo no existe (revisa con `list-users` y `list-groups`); si `create-access-key` dice `LimitExceeded`, el usuario ya tiene dos claves: borra una con `delete-access-key`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+### Tema 2: Políticas: permitir y denegar · Intermedio · 50 min
 
-#### Objetivos
-Al finalizar este tema podrás: activar el versionado en un bucket S3, listar el historial de versiones de una clave y recuperar una versión anterior reemplazada o marcada como eliminada por error. Prerrequisitos: Tema 2 completo (el bucket `pruebas-entrega` ya existe).
+#### Explicación
 
-**Problema real:** Un script de despliegue o un operador sobrescribe por error un archivo de configuración o borra evidencias legales de entrega; sin versionado activo, la versión previa desaparece instantáneamente y no hay punto de restauración.
+Una **política** es un documento JSON que dice qué se permite o se deniega. Cada regla (*statement*) tiene cuatro campos:
 
-**Modelo mental:** Con versionado activo, cada clave se convierte en una pila cronológica de versiones inmutables con su `VersionId`: subir no destruye lo anterior sino que apila una versión nueva al frente, y borrar simplemente apila un marcador de borrado (`DeleteMarker`) que oculta las versiones previas hasta que lo retiras.
+- **`Effect`**: `Allow` (permitir) o `Deny` (denegar).
+- **`Action`**: qué operaciones, con el formato `servicio:operación` (`s3:GetObject`). El comodín `*` abarca varias (`s3:*`).
+- **`Resource`**: sobre qué recursos, por su ARN (`arn:aws:s3:::reportes/*`).
+- Opcionalmente **`Condition`**: cuándo aplica la regla.
 
-#### LA ANALOGÍA
-Versionar es conservar cada edición con su propio identificador, no sobrescribir la historia.
+Tres reglas para razonar cualquier política:
 
-**Conceptos clave:** versionado, ID de versión, marcador de borrado (delete marker), reglas de ciclo de vida (lifecycle rules).
+1. **Por defecto todo está denegado** (denegación implícita).
+2. Un `Allow` lo permite.
+3. Un `Deny` **explícito gana siempre**, aunque otra política permita.
 
-**Definición.** Por defecto, al subir un objeto bajo una clave ya existente, S3 sobrescribe el contenido anterior sin conservar rastro: la versión previa se pierde de forma irrecuperable. El versionado modifica este comportamiento: una vez activado sobre un bucket, cada subida a una clave existente conserva ambas versiones —la anterior y la nueva—, identificadas cada una por un ID de versión único, en lugar de sobrescribir. El mecanismo permite listar el historial completo de versiones de una clave, recuperar cualquier versión anterior, o restaurar una versión antigua como versión "actual" mediante una nueva subida.
+Las políticas se **adjuntan** a usuarios, grupos o roles. El **principio del mínimo privilegio** dice: da solo lo que hace falta, sobre los recursos que hacen falta, y nada más.
 
-Con el versionado activo, eliminar un objeto tampoco lo elimina físicamente de forma inmediata: S3 inserta un marcador de borrado (*delete marker*) como versión más reciente de esa clave. El objeto deja de aparecer en un listado estándar —el marcador oculta las versiones anteriores en las operaciones habituales—, pero el contenido real permanece almacenado y es recuperable eliminando ese marcador. Este mecanismo añade una capa de protección frente a borrados accidentales, con dos implicaciones directas: el versionado, una vez activado sobre un bucket, no admite desactivación completa —únicamente suspensión—, y un bucket versionado incrementa su consumo de almacenamiento al conservar cada versión histórica.
+> **Dónde termina el parecido con AWS:** en AWS real, un usuario sin permiso recibe `AccessDenied`. **Floci 2.7.0 no aplica los permisos al ejecutar**: acepta la llamada aunque la política no la permita. Lo que sí hace bien es **evaluar** una política con `simulate-principal-policy`, y es lo que usamos para aprender: te dice si una acción **sería** permitida o denegada.
 
-El ciclo de vida (*lifecycle*) de un objeto se gestiona mediante reglas que S3 aplica automáticamente con el transcurso del tiempo, sin intervención manual. Una regla de ciclo de vida puede, por ejemplo, trasladar objetos con más de 30 días de antigüedad a una capa de almacenamiento de coste reducido para acceso infrecuente, eliminar versiones con más de 90 días de antigüedad, o retirar marcadores de borrado huérfanos. Estas reglas se definen sobre un bucket completo o sobre un prefijo de claves específico —por ejemplo, únicamente `logs/`— y se evalúan de forma asíncrona en segundo plano por el propio servicio.
+#### Ejemplos
 
-La combinación de versionado con reglas de ciclo de vida constituye un patrón habitual en producción: el versionado protege frente a sobrescrituras y borrados accidentales, mientras que una regla de ciclo de vida asociada elimina automáticamente versiones que superan cierta antigüedad, acotando el crecimiento del coste de almacenamiento que implicaría conservar indefinidamente cada versión histórica.
-
-**¿Por qué es importante?** El versionado constituye la defensa más simple y efectiva frente al error operativo más frecuente al trabajar con almacenamiento: la sobrescritura o eliminación accidental del archivo equivocado. Todo bucket que almacene datos cuya pérdida resulte inaceptable —copias de seguridad, documentos de usuario, artefactos de código empaquetado— debería, como práctica estándar de la industria, tener el versionado activo desde su creación.
-
-**Diagrama:**
-
-```mermaid
-flowchart LR
-    subgraph K["Clave: informe.pdf — versionado ACTIVO"]
-        S1["Subida 1"] --> V1["versión v1
-(contenido A)"]
-        V1 --> S2["Subida 2"] --> V2["versión v2
-(contenido B)
-← versión actual"]
-        V2 --> BR["Borrado"] --> DM["marcador de borrado
-← versión actual
-(oculta v1 y v2 del listado normal)"]
-    end
+```animacion
+fl05-politicas
 ```
 
-v1 y v2 siguen existiendo y son recuperables eliminando el marcador de borrado.
+![Captura real: se crea una política de solo lectura, se adjunta a ana y el simulador permite GetObject pero deniega PutObject](./figures/m05-tema2-terminal.png)
 
-En el proyecto integrador Reparto puedes declarar este mismo comportamiento en código, no solo
-ejecutarlo por CLI: escribe en tu propio `template.yaml` el bucket `PruebasEntrega` con
-`VersioningConfiguration: { Status: Enabled }`. Así, cualquier entorno desplegado desde esa
-plantilla nace con el versionado activo que acabás de probar a mano.
+**Entiende cada pieza antes de programar:**
 
-#### CÓMO FUNCIONA
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Effect` | Decide si la regla permite o deniega | La regla no tiene sentido |
+| `Action` | Limita las operaciones | Permitirías todo el servicio sin querer |
+| `Resource` | Limita sobre qué recursos | La regla valdría para todos los buckets |
+| Denegación implícita | Seguridad por defecto | Un usuario nuevo podría hacer de todo |
+| `Deny` explícito | Cierra una puerta sin importar otros permisos | No hay forma de garantizar una prohibición |
 
-1. **Historial inmutable por subida:** Con el versionado activo sobre la clave `informe.pdf`, la primera subida crea `v1` (contenido A) y la segunda no la destruye, sino que añade `v2` (contenido B) como versión actual.
-2. **Borrado reversible mediante marcador:** Al ejecutar un borrado sin `VersionId`, S3 inserta un *delete marker* encima de `v2`; un listado o `get-object` normal devuelve `404`, pero `v1` y `v2` siguen intactas y vuelven a ser visibles si eliminas ese marcador.
-3. **Control de costos con ciclo de vida:** Como cada versión histórica ocupa almacenamiento facturable, combinar el versionado con reglas de *lifecycle* garantiza recuperación ante errores humanos sin acumular versiones obsoletas indefinidamente.
+Más ejemplos, de a un escalón:
 
-#### Conceptos clave
-- **`VersionId`:** Identificador único asignado por S3 a cada revisión guardada de una misma clave cuando el versionado está habilitado.
-- **Marcador de borrado (`DeleteMarker`):** Registro especial sin cuerpo que ocupa la posición más reciente tras un `delete-object`, haciendo que `get-object` sin `VersionId` responda `404`.
-- **Suspensión de versionado:** Estado que detiene la creación de nuevas versiones con ID (usa `null` para nuevas subidas), pero conserva intactas las versiones históricas ya existentes.
+**Ejemplo 1 · Escribir una política de solo lectura**
 
-</details>
+Permite leer y listar **solo** el bucket `reportes`. Para listar se necesita el ARN del bucket; para leer objetos, el de su contenido (`/*`):
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Asumir que ejecutar `aws s3 rm` sobre un bucket versionado libera espacio de almacenamiento y reduce la factura; en realidad crea un `DeleteMarker` y sigues pagando por todas las versiones anteriores hasta que una regla de ciclo de vida las expire definitivamente.
-
-```bash
-aws s3api put-bucket-versioning --bucket pruebas-entrega --versioning-configuration Status=Enabled
-echo "foto-correcta-envio-4471" > correcta.jpg
-aws s3 cp correcta.jpg s3://pruebas-entrega/envio-4471/entrega-001.jpg
-echo "foto-equivocada-de-otro-envio" > equivocada.jpg
-aws s3 cp equivocada.jpg s3://pruebas-entrega/envio-4471/entrega-001.jpg
-aws s3api list-object-versions --bucket pruebas-entrega --prefix envio-4471/entrega-001.jpg
-```
-
-```bash
-aws s3api get-object --bucket pruebas-entrega --key envio-4471/entrega-001.jpg \
-  --version-id <VersionId-de-la-correcta> recuperada.jpg
-cat recuperada.jpg
-```
-
-#### Ejercicio verificable 3
-Elimina la clave `envio-4471/entrega-001.jpg` con `aws s3 rm s3://pruebas-entrega/envio-4471/entrega-001.jpg`, verifica con `list-object-versions` que apareció un `DeleteMarker` y vuelve a descargar la versión `correcta.jpg` usando su `VersionId`.
-
-**Respuesta esperada:** `list-object-versions` incluye la sección `"DeleteMarkers"` con `IsLatest: true`, y `get-object --version-id ...` recupera el archivo con el contenido exacto `foto-correcta-envio-4471`.
-
-</details>
-
-### Tema 4: Transición entre capas de almacenamiento · Intermedio · 30 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: configurar y verificar una regla de ciclo de vida en S3 para automatizar la transición de objetos hacia capas de almacenamiento más económicas según su antigüedad y prefijo. Prerrequisitos: Tema 3 completo.
-
-**Problema real:** Conservar millones de fotografías de entregas o logs históricos indefinidamente en clase `Standard` dispara la factura mensual de almacenamiento cuando el 95 % de esos archivos deja de consultarse después del primer mes.
-
-**Modelo mental:** Las reglas de ciclo de vida son políticas declarativas que S3 evalúa periódicamente por prefijo o etiqueta: a medida que un objeto envejece, el servicio cambia automáticamente su clase física (de acceso frecuente a infrecuente o archivo profundo) o lo expira sin tocar el código de tu aplicación.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    D0["Día 0\nStandard
-(rápido, caro)"] --> D30["Día 30\nAcceso infrecuente
-(más barato, algo más de coste por acceso)"]
-    D30 --> D90["Día 90\nArchivo profundo
-(muy barato, recuperación en horas, no ms)"]
-```
-
-1. **Día 0 en Standard:** Los archivos recién creados suelen consultarse con frecuencia, por eso nacen en almacenamiento Standard con acceso en milisegundos y sin penalización por recuperación.
-2. **Día 30 a Acceso Infrecuente:** Cuando baja la probabilidad de lectura, una regla automática mueve el objeto a una clase más barata por gigabyte almacenado, a cambio de un pequeño recargo cada vez que sí se lee.
-3. **Día 90 a Archivo Profundo:** Los datos históricos o regulatorios pasan a almacenamiento frío de costo mínimo donde recuperar un objeto toma horas en vez de milisegundos, ajustando el gasto al valor operativo real de cada etapa.
-
-#### Conceptos clave
-- **Clase de almacenamiento (`StorageClass`):** Nivel tarifario y de disponibilidad de S3 (`STANDARD`, `STANDARD_IA`, `GLACIER_IR`, `DEEP_ARCHIVE`) optimizado según frecuencia de lectura.
-- **Transición (`Transitions`):** Regla que mueve automáticamente un objeto a una clase más económica al cumplirse `Days` días desde su creación.
-- **Expiración (`Expiration`):** Acción de ciclo de vida que elimina definitivamente objetos o versiones antiguas (`NoncurrentVersionExpiration`) tras un umbral de días.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Mover objetos muy pequeños (< 128 KB) a `STANDARD_IA` o leer frecuentemente objetos en archivo profundo; en AWS real, `STANDARD_IA` cobra un mínimo de 128 KB por objeto y 30 días de retención, además de cargos por recuperación de datos.
-
-Crea el archivo `lifecycle.json`:
+`seguridad/politica.json`
 
 ```json
 {
-  "Rules": [{
-    "ID": "mover-pruebas-entrega-a-infrecuente",
-    "Status": "Enabled",
-    "Filter": { "Prefix": "envio-" },
-    "Transitions": [{ "Days": 30, "StorageClass": "STANDARD_IA" }]
-  }]
-}
-```
-
-```bash
-aws s3api put-bucket-lifecycle-configuration --bucket pruebas-entrega --lifecycle-configuration file://lifecycle.json
-aws s3api get-bucket-lifecycle-configuration --bucket pruebas-entrega
-```
-
-#### Ejercicio verificable 4
-Modifica `lifecycle.json` añadiendo dentro de la regla una expiración de versiones no actuales (`"NoncurrentVersionExpiration": { "NoncurrentDays": 90 }`), aplícala con `put-bucket-lifecycle-configuration` y léela de vuelta con `get-bucket-lifecycle-configuration`.
-
-**Respuesta esperada:** El JSON devuelto por `get-bucket-lifecycle-configuration` muestra `"Status": "Enabled"`, la transición a `"STANDARD_IA"` a los `30` días y `"NoncurrentDays": 90`.
-
-</details>
-
-### Tema 5: Políticas de bucket, ACL y URLs pre-firmadas · Intermedio · 30 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: diferenciar políticas de bucket, ACLs y URLs pre-firmadas, y generar un enlace temporal firmado para compartir un objeto privado sin abrir el bucket al público. Prerrequisitos: Tema 2 completo (objeto `envio-4471/entrega-001.jpg` existente).
-
-**Problema real:** Abrir un bucket completo como público (`public-read`) para que un usuario vea su foto de entrega expone los documentos de todos los clientes a cualquiera que adivine o enumere las claves, provocando brechas graves de privacidad.
-
-**Modelo mental:** Una URL pre-firmada es un pase temporal criptográfico: tu backend o CLI usa sus credenciales IAM para firmar una petición específica (`GET` o `PUT` a una clave exacta) con fecha de expiración; quien recibe la URL puede usarla directamente contra S3 hasta que caduca, sin poseer credenciales AWS ni exponer el bucket.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    A["Política de bucket
-(reglas JSON sobre el bucket completo,\nauditable, flexible)"]
-    B["ACL
-(permisos directos a un objeto/bucket,\nmenos recomendado)"]
-    C["URL pre-firmada
-(acceso temporal, sin credenciales,\nexpira en el tiempo)"]
-```
-
-1. **Política de bucket (control centralizado):** Es un documento JSON adjunto al bucket que define quién puede ejecutar qué acciones y sobre qué prefijos, ideal para auditoría y reglas a escala de toda la aplicación.
-2. **ACL (mecanismo heredado):** Asigna permisos básicos directamente a un objeto o bucket puntual; suele desactivarse hoy en día porque fragmenta la seguridad y dificulta saber quién tiene acceso.
-3. **URL pre-firmada (acceso temporal acotado):** El backend firma con sus credenciales un enlace HTTP con fecha de expiración exacta, permitiendo que un cliente descargue o suba un único objeto directo a S3 sin recibir credenciales IAM ni hacer público el bucket.
-
-#### Conceptos clave
-- **Política de bucket (Bucket Policy):** Documento JSON basado en recursos que define qué identidades pueden ejecutar qué acciones sobre el bucket y sus prefijos.
-- **URL pre-firmada (`presign`):** Enlace HTTPS con firma SigV4 y parámetro `X-Amz-Expires` que delega temporalmente una operación puntual sobre un único objeto.
-- **Block Public Access:** Salvaguarda de S3 que bloquea políticas y ACLs públicas por defecto para evitar exposiciones accidentales de datos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Configurar un tiempo de expiración (`--expires-in`) demasiado largo en URLs compartidas por correo o chat, o generar la URL con un rol temporal cuya propia sesión expira antes que la firma de la URL (haciendo que el enlace deje de funcionar prematuramente).
-
-```bash
-mkdir ejemplo && cd ejemplo && floci start
-```
-
-```bash
-aws s3 presign s3://pruebas-entrega/envio-4471/entrega-001.jpg --expires-in 120
-```
-
-#### Ejercicio verificable 5
-Genera una URL pre-firmada con expiración de `60` segundos para `s3://pruebas-entrega/envio-4471/entrega-001.jpg`, guárdala en una variable `URL` y descárgala directamente usando `curl -i "$URL"` sin pasar credenciales AWS adicionales.
-
-**Respuesta esperada:** La URL generada contiene parámetros de firma (`X-Amz-Algorithm`, `X-Amz-Expires=60`, `X-Amz-Signature`) y `curl -i "$URL"` responde `HTTP/1.1 200 OK` devolviendo el contenido del objeto.
-
-</details>
-
-#### Antes de escribir código: crea tu propio proyecto
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### CÓMO FUNCIONA
-```mermaid
-sequenceDiagram
-    actor Estudiante
-    participant SDK as "SDK AWS"
-    participant Floci as "Floci :4566"
-    participant S3 as "Servicio S3 local"
-    Estudiante->>SDK: Ejecuta el cliente que escribió
-    SDK->>Floci: ListBuckets + credenciales test
-    Floci->>S3: Enruta la operación
-    S3-->>Floci: Buckets[]
-    Floci-->>SDK: Respuesta compatible con AWS
-    SDK-->>Estudiante: Nombre y fecha de cada bucket
-```
-
-1. **Llamada firmada desde tu SDK:** Tu script invoca `ListBuckets` a través del SDK oficial de AWS usando credenciales de prueba (`test`) y apuntando el endpoint hacia `Floci :4566` en lugar de los servidores públicos de AWS.
-2. **Enrutamiento en Floci hacia S3 local:** Floci recibe la petición HTTP compatible con el protocolo de AWS y la despacha internamente al motor local de S3.
-3. **Respuesta idéntica a la nube real:** S3 devuelve la lista `Buckets[]` en el mismo formato XML/JSON que AWS, por lo que el SDK la deserializa y muestra el nombre y fecha de cada bucket sin que tu código necesite ramas especiales para desarrollo local.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Código y verificación
-```bash
-mkdir s3-sdk-lab
-cd s3-sdk-lab
-```
-
-```text
-s3-sdk-lab/                 # elige UNA de estas dos estructuras
-├── package.json            # opción JavaScript
-├── s3-list-buckets.js
-├── build.gradle.kts        # opción Java
-└── src/main/java/S3ListBuckets.java
-```
-
-</details>
-
-#### Opción A — JavaScript con AWS SDK v3
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Código y verificación
-```bash
-npm init -y
-npm pkg set type=module
-npm install @aws-sdk/client-s3
-```
-
-```js
-import { S3Client, ListBucketsCommand } from '@aws-sdk/client-s3';
-
-const client = new S3Client({
-  region: 'us-east-1',
-  endpoint: 'http://localhost:4566',
-  forcePathStyle: true,
-  credentials: { accessKeyId: 'test', secretAccessKey: 'test' }
-});
-
-try {
-  const result = await client.send(new ListBucketsCommand({}));
-  const buckets = result.Buckets ?? [];
-  if (buckets.length === 0) {
-    console.log('No hay buckets todavía. Crea uno con: aws s3 mb s3://mi-bucket');
-  } else {
-    console.log('Buckets:');
-    for (const bucket of buckets) {
-      console.log(`  - ${bucket.Name} (creado ${bucket.CreationDate?.toISOString()})`);
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::reportes", "arn:aws:s3:::reportes/*"]
     }
-  }
-} catch (error) {
-  console.error('No se pudo consultar S3 local:', error.message);
-  process.exitCode = 1;
+  ]
 }
 ```
 
 ```bash
-node s3-list-buckets.js
+pa=$(aws iam create-policy --policy-name SoloLeerReportes --policy-document file://politica.json --query Policy.Arn --output text)
+echo $pa
+aws iam attach-user-policy --user-name ana --policy-arn $pa && echo adjuntada
+aws iam list-attached-user-policies --user-name ana --query 'AttachedPolicies[].PolicyName' --output text
 ```
 
-```text
-No hay buckets todavía. Crea uno con: aws s3 mb s3://mi-bucket
+```salida
+arn:aws:iam::000000000000:policy/SoloLeerReportes
+adjuntada
+SoloLeerReportes
 ```
 
-```text
-Buckets:
-  - mi-bucket (creado 2026-07-19T14:20:00.000Z)
+(Si saltaste el tema 1, crea antes el usuario: `aws iam create-user --user-name ana`.)
+
+**Ejemplo 2 · Preguntar al simulador**
+
+`simulate-principal-policy` responde, para un usuario, qué pasaría con cada acción:
+
+```bash
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::000000000000:user/ana --action-names s3:GetObject s3:PutObject s3:DeleteObject --resource-arns arn:aws:s3:::reportes/informe.pdf --query 'EvaluationResults[].[EvalActionName,EvalDecision]' --output text
 ```
 
-</details>
-
-#### Opción B — Java con AWS SDK v2
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-El SDK v2 de Java se divide en un módulo por servicio; el BOM fija la misma versión para todos. `endpointOverride`
-manda las llamadas a Floci en lugar de a AWS, y `forcePathStyle` pone el bucket en la ruta
-(`localhost:4566/mi-bucket`) porque un emulador local no tiene un subdominio por bucket.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Código y verificación
-Crea `build.gradle.kts`:
-
-```kotlin
-plugins { application }
-
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
-
-repositories { mavenCentral() }
-
-dependencies {
-    implementation(platform("software.amazon.awssdk:bom:2.55.6"))
-    implementation("software.amazon.awssdk:s3")
-    runtimeOnly("org.slf4j:slf4j-nop:2.0.17")   // silencia el aviso de logging del SDK
-}
-
-application { mainClass = "S3ListBuckets" }
+```salida
+s3:GetObject	allowed
+s3:PutObject	implicitDeny
+s3:DeleteObject	implicitDeny
 ```
 
-Crea `src/main/java/S3ListBuckets.java`:
+`GetObject` se permite porque la política lo dice. `PutObject` y `DeleteObject` son **`implicitDeny`**: nadie los permitió. Con esta herramienta compruebas tus políticas **antes** de usarlas.
 
-```java
-import java.net.URI;
-import java.util.List;
+**Ejemplo 3 · Otro recurso, otra respuesta**
 
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
-import software.amazon.awssdk.core.exception.SdkException;
-import software.amazon.awssdk.regions.Region;
-import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.Bucket;
+La política solo habla del bucket `reportes`. Si ana lee en otro bucket:
 
-public class S3ListBuckets {
-    public static void main(String[] args) {
-        try (S3Client client = S3Client.builder()
-                .region(Region.US_EAST_1)
-                .endpointOverride(URI.create("http://localhost:4566"))
-                .forcePathStyle(true)
-                .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create("test", "test")))
-                .build()) {
-            List<Bucket> buckets = client.listBuckets().buckets();
-            if (buckets.isEmpty()) {
-                System.out.println("No hay buckets todavía. Crea uno con: aws s3 mb s3://mi-bucket");
-            } else {
-                System.out.println("Buckets:");
-                for (Bucket bucket : buckets) {
-                    System.out.println("  - " + bucket.name() + " (creado " + bucket.creationDate() + ")");
-                }
-            }
-        } catch (SdkException error) {
-            System.err.println("No se pudo consultar S3 local: " + error.getMessage());
-            System.exit(1);
-        }
+```bash
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::000000000000:user/ana --action-names s3:GetObject --resource-arns arn:aws:s3:::finanzas/balance.xlsx --query 'EvaluationResults[].EvalDecision' --output text
+```
+
+```salida
+implicitDeny
+```
+
+El mismo permiso (`GetObject`) pero sobre `finanzas` se deniega: el `Resource` lo acota.
+
+**Ejemplo 4 · Un Deny explícito gana**
+
+Añadimos al grupo una política que **prohíbe** leer un archivo concreto, aunque otra política lo permita:
+
+`seguridad/prohibir.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Deny",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::reportes/secreto.pdf"
     }
+  ]
 }
 ```
 
 ```bash
-touch settings.gradle.kts          # proyecto de un solo módulo
-gradle wrapper
-./gradlew -q run
+aws iam put-user-policy --user-name ana --policy-name ProhibirSecreto --policy-document file://prohibir.json
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::000000000000:user/ana --action-names s3:GetObject --resource-arns arn:aws:s3:::reportes/secreto.pdf --query 'EvaluationResults[].EvalDecision' --output text
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::000000000000:user/ana --action-names s3:GetObject --resource-arns arn:aws:s3:::reportes/informe.pdf --query 'EvaluationResults[].EvalDecision' --output text
 ```
 
-La salida es la misma que la de la opción A. `creationDate()` es un `Instant`, que se imprime en ISO-8601:
-`  - mi-bucket (creado 2026-07-19T14:20:00Z)`.
+```salida
+explicitDeny
+allowed
+```
 
-</details>
+`secreto.pdf` queda en **`explicitDeny`** aunque la primera política permitía leer todo `reportes/*`. `informe.pdf` sigue permitido. `put-user-policy` crea una política **en línea** (*inline*): vive dentro del usuario y desaparece con él, a diferencia de la política administrada del ejemplo 1, que se puede adjuntar a muchos.
 
-#### Provoca un fallo útil y practica CRUD + Versionado S3
+#### Comprueba que funciona
 
-Comprueba en Floci (`$AWS_ENDPOINT_URL`) el comportamiento real de S3 ante una llave inexistente, operaciones CRUD y múltiples versiones de un mismo objeto:
+1. Crea una política que permita solo `s3:ListBucket` sobre el bucket `reportes` y adjúntala a `luis`.
+2. Con el simulador, comprueba que `luis` puede listar pero no leer objetos.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si en `Action` pones `"s3:*"` y en `Resource` pones `"*"`. El simulador responde `allowed` para `s3:PutObject`, `s3:DeleteBucket` y toda otra acción de S3 sobre cualquier recurso (y `implicitDeny` para `ec2:RunInstances`, que no mencionaste): es el permiso total sobre S3, lo contrario del mínimo privilegio. Compruébalo y, después, vuelve a una política acotada.
+
+**Si no ves eso:** si el simulador responde `implicitDeny` y esperabas `allowed`, revisa que el `Resource` coincida con el recurso consultado (el bucket y su contenido llevan ARN distintos) y que la política esté adjunta (`list-attached-user-policies`); si `create-policy` dice `MalformedPolicyDocument`, el JSON tiene un error de sintaxis o falta `Version`.
+
+### Tema 3: Roles y STS: permisos temporales · Experto · 50 min
+
+#### Explicación
+
+Las claves de acceso de un usuario **duran para siempre**: si se filtran, sirven hasta que alguien las revoque. Para que un programa o una persona tenga permisos **solo por un rato**, AWS usa **roles**.
+
+Un **rol** es una identidad **sin contraseña ni claves** a la que otros pueden **asumir** (ponerse su sombrero) temporalmente. Tiene dos políticas distintas:
+
+- **Política de confianza** (*trust policy*): dice **quién puede asumir** el rol. Es una política con `Principal` (por ejemplo, el servicio Lambda, o tu cuenta).
+- **Políticas de permisos**: dicen **qué puede hacer** quien lo asume (como en el tema 2).
+
+Para asumir un rol se llama a **STS** (*Security Token Service*) con `assume-role`. Devuelve **credenciales temporales**: ID, secreto y un **token de sesión**, que **caducan** (de 15 minutos a 12 horas). Cuando vencen dejan de servir solas; no hay nada que revocar.
+
+Los roles son la forma correcta de dar permisos a servicios de AWS: una función Lambda no lleva claves, **asume un rol** (módulo 7).
+
+#### Ejemplos
+
+```animacion
+fl05-roles
+```
+
+![Captura real: se crea el rol auditor con su política de confianza y assume-role devuelve credenciales temporales y el ARN de la sesión](./figures/m05-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Política de confianza | Dice quién puede asumir el rol | Cualquiera, o nadie, podría asumirlo |
+| Política de permisos | Dice qué puede hacer el rol | Asumirlo no serviría de nada |
+| `assume-role` | Entrega credenciales temporales | Habría que repartir claves permanentes |
+| Token de sesión | Acompaña a las credenciales temporales | Las credenciales temporales no se aceptan |
+| Caducidad | Limita el daño si se filtran | Una filtración dura para siempre |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Crear un rol para un servicio**
+
+La política de confianza dice que **el servicio Lambda** puede asumir este rol:
+
+`seguridad/confianza-lambda.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
 
 ```bash
-# 1. Fallo controlado: leer una clave inexistente devuelve NoSuchKey (exit != 0)
-aws s3 cp s3://reparto-evidencias/no-existe.txt - || echo "Error esperado: clave ausente"
-
-# 2. Parte 1 — CRUD básico
-echo '{"estado":"recibido"}' > guia.json
-aws s3 mb s3://reparto-evidencias
-aws s3 cp guia.json s3://reparto-evidencias/guias/g-101.json
-aws s3 ls s3://reparto-evidencias/guias/
-
-# 3. Parte 2 — Habilitar versionado y comparar versiones v1 vs v2
-aws s3api put-bucket-versioning --bucket reparto-evidencias --versioning-configuration Status=Enabled
-echo '{"estado":"en-ruta"}' > guia.json
-aws s3 cp guia.json s3://reparto-evidencias/guias/g-101.json
-aws s3api list-object-versions --bucket reparto-evidencias --prefix guias/g-101.json
+aws iam create-role --role-name rol-lambda --assume-role-policy-document file://confianza-lambda.json --query Role.Arn --output text
+aws iam attach-role-policy --role-name rol-lambda --policy-arn arn:aws:iam::000000000000:policy/SoloLeerReportes && echo adjuntada
+aws iam list-attached-role-policies --role-name rol-lambda --query 'AttachedPolicies[].PolicyName' --output text
 ```
 
-#### Detecta el error
-No se configuran presupuestos ni alertas de facturación, y un bucle o recurso olvidado multiplica la factura mensual.
+```salida
+arn:aws:iam::000000000000:role/rol-lambda
+adjuntada
+SoloLeerReportes
+```
 
+Este es el rol que usará una función Lambda para leer el bucket `reportes`, y nada más.
+
+**Ejemplo 2 · Un rol que puede asumir la propia cuenta**
+
+Para practicar `assume-role` creamos un rol cuya confianza es **la cuenta** (cualquier identidad de ella, con permiso para asumir):
+
+`seguridad/confianza-cuenta.json`
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::000000000000:root" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+```bash
+aws iam create-role --role-name auditor --assume-role-policy-document file://confianza-cuenta.json --query Role.RoleName --output text
+aws iam list-roles --query 'Roles[].RoleName' --output text | tr '\t' '\n' | sort
+```
+
+```salida
+auditor
+auditor
+rol-lambda
+```
+
+**Ejemplo 3 · Asumir el rol**
+
+`assume-role` pide el ARN del rol y un nombre para la sesión (se usa para saber quién actuó, en los registros):
+
+```bash
+aws sts assume-role --role-arn arn:aws:iam::000000000000:role/auditor --role-session-name sesion-prueba --duration-seconds 900 --query '[length(Credentials.AccessKeyId),length(Credentials.SessionToken)>`0`,AssumedRoleUser.Arn]' --output text
+```
+
+```salida
+20	True	arn:aws:sts::000000000000:assumed-role/auditor/sesion-prueba
+```
+
+Recibiste un ID de 20 caracteres, un token de sesión y un ARN nuevo: `assumed-role/auditor/sesion-prueba`. Esa es la identidad temporal.
+
+**Ejemplo 4 · Usar las credenciales temporales**
+
+Las tres credenciales (ID, secreto, token) se exportan y la CLI pasa a actuar como el rol:
+
+```bash
+cred=$(aws sts assume-role --role-arn arn:aws:iam::000000000000:role/auditor --role-session-name sesion-dos --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text)
+AWS_ACCESS_KEY_ID=$(echo "$cred" | cut -f1) AWS_SECRET_ACCESS_KEY=$(echo "$cred" | cut -f2) AWS_SESSION_TOKEN=$(echo "$cred" | cut -f3) aws sts get-caller-identity --query Arn --output text
+aws sts get-caller-identity --query Arn --output text
+```
+
+```salida
+arn:aws:sts::000000000000:assumed-role/auditor/sesion-dos
+arn:aws:iam::000000000000:root
+```
+
+La primera llamada, con las credenciales temporales, dice que eres el rol `auditor` (sesión `sesion-dos`). La segunda, sin ellas, vuelve a ser la cuenta raíz. En AWS real, esas credenciales dejan de funcionar solas al caducar.
+
+#### Comprueba que funciona
+
+1. Crea un rol `lector` cuya política de confianza permita a tu cuenta asumirlo.
+2. Asúmelo con `assume-role` y comprueba con `get-caller-identity` que actúas como `assumed-role/lector/…`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si asumes un rol que no existe. STS responde `AccessDenied` y no entrega credenciales. Compruébalo con `--role-arn arn:aws:iam::000000000000:role/fantasma --role-session-name sesion`.
+
+**Si no ves eso:** si `assume-role` falla, revisa que el ARN del rol esté bien escrito y que la política de confianza permita a tu identidad (el `Principal`); si `get-caller-identity` sigue mostrando `root`, las variables temporales no se aplicaron al comando: deben ir en la **misma línea**, antes de `aws`.
+
+### Tema 4: KMS: cifrar con claves administradas · Experto · 50 min
+
+#### Explicación
+
+**Cifrar** es convertir datos legibles en un galimatías que solo se puede leer con una **clave**. **KMS** (*Key Management Service*) es el servicio que **crea y guarda las claves de cifrado**, de modo que **nunca salen** de él: tu programa le pasa los datos, KMS cifra o descifra y devuelve el resultado. Quien no tenga permiso sobre la clave (tema 2) no puede descifrar, aunque robe los datos.
+
+Conceptos:
+
+- **Clave KMS** (*CMK*): la clave maestra. Se identifica por un **ID** (un UUID de 36 caracteres) y se le pueden poner **alias** legibles (`alias/tienda`).
+- **`encrypt` / `decrypt`**: cifran y descifran datos pequeños (hasta 4 KB). Sirven para secretos cortos.
+- **Clave de datos** (*data key*) y **cifrado de sobre** (*envelope encryption*): para archivos grandes no se manda todo a KMS. Se pide una **clave de datos**: KMS entrega dos copias, una **en claro** y otra **cifrada** con tu clave maestra. Cifras el archivo localmente con la copia en claro, la **tiras**, y guardas junto al archivo la copia cifrada. Para leerlo, KMS descifra la clave de datos y con ella abres el archivo.
+- Una clave se puede **desactivar** (se deja de poder usar, reversible) o programar su **borrado** (con un plazo de 7 a 30 días antes de ser definitivo).
+
+#### Ejemplos
+
+```animacion
+fl05-kms
+```
+
+![Captura real: se crea la clave con alias, se cifra un texto, se descifra y se pide una clave de datos de 32 bytes](./figures/m05-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clave KMS | Guarda la clave maestra fuera de tu código | La clave viviría en tu programa y podría filtrarse |
+| Alias | Nombre estable y legible | Habría que recordar un UUID |
+| Clave de datos | Permite cifrar archivos grandes localmente | Todo el archivo viajaría a KMS (límite 4 KB) |
+| Copia cifrada de la clave | Se guarda junto al archivo | No podrías recuperar la clave para abrirlo |
+| Desactivar la clave | Corta el acceso sin borrar | La única opción sería el borrado |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Crear una clave con alias**
+
+```bash
+k=$(aws kms create-key --description "clave de la tienda" --query KeyMetadata.KeyId --output text)
+echo ${#k}
+aws kms create-alias --alias-name alias/tienda --target-key-id $k && echo alias-creado
+aws kms list-aliases --query "Aliases[?AliasName=='alias/tienda'].AliasName" --output text
+```
+
+```salida
+36
+alias-creado
+alias/tienda
+```
+
+`${#k}` cuenta los caracteres del ID: 36, un UUID. Ya puedes llamar a la clave por su alias.
+
+**Ejemplo 2 · Cifrar y descifrar**
+
+`encrypt` recibe los datos (en un archivo, con `fileb://`, que significa «binario») y devuelve el texto cifrado en base64. `decrypt` lo revierte; no hay que decirle qué clave usar, porque el texto cifrado ya la lleva dentro:
+
+```bash
+printf 'secreto123' > texto.txt
+aws kms encrypt --key-id alias/tienda --plaintext fileb://texto.txt --query CiphertextBlob --output text | base64 -d > texto.enc
+aws kms decrypt --ciphertext-blob fileb://texto.enc --query Plaintext --output text | base64 -d; echo
+wc -c < texto.txt | tr -d ' '
+```
+
+```salida
+secreto123
+10
+```
+
+Se cifró `secreto123` (10 bytes) y se recuperó idéntico. El archivo `texto.enc` es ilegible: sin acceso a la clave no se puede abrir.
+
+**Ejemplo 3 · Una clave de datos (cifrado de sobre)**
+
+```bash
+aws kms generate-data-key --key-id alias/tienda --key-spec AES_256 --query '[length(Plaintext),length(CiphertextBlob)]' --output text
+```
+
+```salida
+44	188
+```
+
+Devuelve **dos copias** de una clave AES de 256 bits (32 bytes): la de `Plaintext` (44 caracteres en base64) para cifrar tu archivo y tirarla, y la `CiphertextBlob` (cifrada por KMS) para guardarla junto al archivo. Con este patrón, KMS maneja claves pequeñas y tú cifras archivos de cualquier tamaño.
+
+**Ejemplo 4 · Desactivar la clave**
+
+```bash
+aws kms disable-key --key-id $k && echo desactivada
+aws kms encrypt --key-id alias/tienda --plaintext fileb://texto.txt 2>&1 | grep -o "DisabledException"
+aws kms enable-key --key-id $k && echo reactivada
+aws kms encrypt --key-id alias/tienda --plaintext fileb://texto.txt --query 'length(CiphertextBlob)>`0`' --output text
+```
+
+```salida
+desactivada
+DisabledException
+reactivada
+True
+```
+
+`disable-key` y `enable-key` piden el **ID** de la clave, no el alias. Con la clave desactivada, nadie cifra con ella: `DisabledException`. Es reversible. Esto es útil si sospechas que una clave está en riesgo: la apagas, investigas y decides. El borrado definitivo (`schedule-key-deletion`) exige esperar 7 días como mínimo.
+
+#### Comprueba que funciona
+
+1. Crea una clave con alias `alias/respaldos` y cifra un archivo de texto pequeño.
+2. Descífralo y comprueba que el contenido es idéntico con `diff`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si modificas un solo byte del archivo cifrado y lo descifras. KMS lo rechaza (`InvalidCiphertextException`): el texto cifrado está protegido contra alteraciones. Compruébalo con `printf 'x' >> texto.enc`.
+
+**Si no ves eso:** si `encrypt` dice `NotFoundException`, el alias no existe o está mal escrito (debe empezar por `alias/`); si `decrypt` imprime algo ilegible, olvidaste el `| base64 -d` final (KMS devuelve el texto en base64).
+
+**Para ir más allá:** [Guía de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) · [Elementos de una política](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) · [Roles y STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Guía de KMS](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
