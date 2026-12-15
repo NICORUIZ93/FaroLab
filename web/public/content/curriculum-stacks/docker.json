@@ -526,37 +526,48 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Etiquetado inmutable (git SHA + SemVer) y flujo de promoción sin recompilar",
+     "title": "No correr como root",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-etiquetado-inmutable-git-sha-semver-y-flujo-de-promocion-sin-recompilar"
+      "fragment": "tema-1-no-correr-como-root"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pruebas de humo automatizadas (smoke tests) sobre la imagen compilada",
+     "title": "Capabilities: solo los privilegios que usas",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-pruebas-de-humo-automatizadas-smoke-tests-sobre-la-imagen-compilada"
+      "fragment": "tema-2-capabilities-solo-los-privilegios-que-usas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Pipeline completo de imagen Docker en GitHub Actions",
+     "title": "Sistema de archivos de solo lectura",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 3,
-      "fragment": "tema-3-pipeline-completo-de-imagen-docker-en-github-actions"
+      "fragment": "tema-3-sistema-de-archivos-de-solo-lectura"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "no-new-privileges, el socket de Docker y --privileged",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-no-new-privileges-el-socket-de-docker-y-privileged"
      },
      "sources": [],
      "courseSources": []

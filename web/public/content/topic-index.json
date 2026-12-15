@@ -3712,16 +3712,20 @@
     ],
     "10": [
       {
-        "title": "Etiquetado inmutable (git SHA + SemVer) y flujo de promoción sin recompilar",
-        "fragment": "tema-1-etiquetado-inmutable-git-sha-semver-y-flujo-de-promocion-sin-recompilar"
+        "title": "No correr como root",
+        "fragment": "tema-1-no-correr-como-root"
       },
       {
-        "title": "Pruebas de humo automatizadas (smoke tests) sobre la imagen compilada",
-        "fragment": "tema-2-pruebas-de-humo-automatizadas-smoke-tests-sobre-la-imagen-compilada"
+        "title": "Capabilities: solo los privilegios que usas",
+        "fragment": "tema-2-capabilities-solo-los-privilegios-que-usas"
       },
       {
-        "title": "Pipeline completo de imagen Docker en GitHub Actions",
-        "fragment": "tema-3-pipeline-completo-de-imagen-docker-en-github-actions"
+        "title": "Sistema de archivos de solo lectura",
+        "fragment": "tema-3-sistema-de-archivos-de-solo-lectura"
+      },
+      {
+        "title": "no-new-privileges, el socket de Docker y --privileged",
+        "fragment": "tema-4-no-new-privileges-el-socket-de-docker-y-privileged"
       }
     ],
     "11": [

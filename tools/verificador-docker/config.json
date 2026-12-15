@@ -55,5 +55,8 @@
    "de 2000 líneas",
    "pedido 18"
   ]
+ },
+ "10": {
+  "antes": "docker rm -f $(docker ps -aq) >/dev/null 2>&1; true"
  }
 }

@@ -152,6 +152,7 @@ import { DK06_COMANDOS, DK06_COMPOSE, DK06_HEALTHCHECK, DK06_VARIABLES } from '.
 import { DK07_PERFILES, DK07_SALUD_API, DK07_SECRETOS, DK07_WATCH } from './codigo-vivo/docker-m07';
 import { DK08_DIGEST, DK08_LOGIN, DK08_NOMBRES, DK08_REGISTRO } from './codigo-vivo/docker-m08';
 import { DK09_CPU, DK09_EVENTOS, DK09_MEMORIA, DK09_REGISTROS } from './codigo-vivo/docker-m09';
+import { DK10_CAPABILITIES, DK10_PRIVILEGIOS, DK10_SIN_ROOT, DK10_SOLO_LECTURA } from './codigo-vivo/docker-m10';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1059,4 +1060,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk09-cpu': { title: ANIMATION_TITLES['dk09-cpu'], component: CodigoVivoComponent, inputs: { config: DK09_CPU } },
   'dk09-registros': { title: ANIMATION_TITLES['dk09-registros'], component: CodigoVivoComponent, inputs: { config: DK09_REGISTROS } },
   'dk09-eventos': { title: ANIMATION_TITLES['dk09-eventos'], component: CodigoVivoComponent, inputs: { config: DK09_EVENTOS } },
+  'dk10-sin-root': { title: ANIMATION_TITLES['dk10-sin-root'], component: CodigoVivoComponent, inputs: { config: DK10_SIN_ROOT } },
+  'dk10-capabilities': { title: ANIMATION_TITLES['dk10-capabilities'], component: CodigoVivoComponent, inputs: { config: DK10_CAPABILITIES } },
+  'dk10-solo-lectura': { title: ANIMATION_TITLES['dk10-solo-lectura'], component: CodigoVivoComponent, inputs: { config: DK10_SOLO_LECTURA } },
+  'dk10-privilegios': { title: ANIMATION_TITLES['dk10-privilegios'], component: CodigoVivoComponent, inputs: { config: DK10_PRIVILEGIOS } },
 };

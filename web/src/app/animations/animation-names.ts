@@ -898,4 +898,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk09-cpu': 'Docker: --cpus y docker stats',
   'dk09-registros': 'Docker: rotación de registros con max-size y max-file',
   'dk09-eventos': 'Docker: events e inspect para reconstruir una caída',
+  'dk10-sin-root': 'Docker: USER para no correr como root',
+  'dk10-capabilities': 'Docker: --cap-drop ALL y devolver solo lo justo',
+  'dk10-solo-lectura': 'Docker: --read-only con tmpfs donde hace falta',
+  'dk10-privilegios': 'Docker: no-new-privileges, docker.sock y --privileged',
 };
