@@ -1026,4 +1026,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl01-prefijos': 'S3: prefijos y sync',
   'fl01-versionado': 'S3: versionado y recuperación',
   'fl01-compartir': 'S3: compartir y publicar',
+  'fl02-items': 'DynamoDB: tablas e ítems',
+  'fl02-query': 'DynamoDB: query frente a scan',
+  'fl02-escrituras': 'DynamoDB: escrituras seguras',
+  'fl02-indices': 'DynamoDB: índices secundarios',
 };

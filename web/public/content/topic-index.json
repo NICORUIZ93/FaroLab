@@ -2412,48 +2412,20 @@
     ],
     "2": [
       {
-        "title": "Instalación en macOS, Linux y Windows",
-        "fragment": "tema-1-instalacion-en-macos-linux-y-windows"
+        "title": "Tablas, claves e ítems",
+        "fragment": "tema-1-tablas-claves-e-items"
       },
       {
-        "title": "Modelo mental de la plataforma",
-        "fragment": "tema-2-modelo-mental-de-la-plataforma"
+        "title": "Clave de ordenación: consultar con Query",
+        "fragment": "tema-2-clave-de-ordenacion-consultar-con-query"
       },
       {
-        "title": "AWS CLI y SDK, Azure CLI y SDK, GCP CLI y SDK",
-        "fragment": "tema-3-aws-cli-y-sdk-azure-cli-y-sdk-gcp-cli-y-sdk"
+        "title": "Escrituras seguras: update, condiciones y transacciones",
+        "fragment": "tema-3-escrituras-seguras-update-condiciones-y-transacciones"
       },
       {
-        "title": "Configuración avanzada y ciclo de vida",
-        "fragment": "tema-4-configuracion-avanzada-y-ciclo-de-vida"
-      },
-      {
-        "title": "Automatización, UI y agentes",
-        "fragment": "tema-5-automatizacion-ui-y-agentes"
-      },
-      {
-        "title": "Servicios AWS incorporados en la documentación actual",
-        "fragment": "tema-6-servicios-aws-incorporados-en-la-documentacion-actual"
-      },
-      {
-        "title": "Servicios Azure que completan el recorrido",
-        "fragment": "tema-7-servicios-azure-que-completan-el-recorrido"
-      },
-      {
-        "title": "Servicios GCP que completan el recorrido",
-        "fragment": "tema-8-servicios-gcp-que-completan-el-recorrido"
-      },
-      {
-        "title": "floci-ui — explorador visual multi-nube",
-        "fragment": "tema-9-floci-ui-explorador-visual-multi-nube"
-      },
-      {
-        "title": "Laboratorios oficiales reconstruidos en español",
-        "fragment": "tema-10-laboratorios-oficiales-reconstruidos-en-espanol"
-      },
-      {
-        "title": "Límites y transferencia a producción",
-        "fragment": "tema-11-limites-y-transferencia-a-produccion"
+        "title": "Índices secundarios y diseño de tablas",
+        "fragment": "tema-4-indices-secundarios-y-diseno-de-tablas"
       }
     ],
     "3": [

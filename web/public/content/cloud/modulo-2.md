@@ -1,658 +1,557 @@
-# Módulo 2: Floci oficial completo — plataforma, servicios y laboratorios
+# Módulo 2: DynamoDB: bases de datos que escalan
 
-## Qué construirás y por qué importa
+**Objetivo:** aprender **DynamoDB**, la base de datos NoSQL de AWS: crear tablas y entender las claves, guardar y leer ítems, consultar con la clave de ordenación, actualizar de forma segura con condiciones y transacciones, y buscar por otros campos con índices secundarios.
 
-Crearás un laboratorio local multi-nube reproducible. Al terminar podrás instalar Floci desde cero, iniciar los tres proveedores, inspeccionarlos visualmente, conservar o aislar estado, ejecutar pruebas automatizadas y explicar con precisión qué valida el emulador y qué todavía debe comprobarse en una cuenta real.
+Necesitas Docker y la AWS CLI (capítulo 0). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/dynamodb`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
 
-Las fuentes principales son la [portada multi-nube](https://floci.io/), [Floci AWS](https://floci.io/aws/), [Floci Azure](https://floci.io/az/), [Floci GCP](https://floci.io/gcp/) y los [laboratorios 101](https://floci.io/labs/). También se consultan los repositorios mantenidos por `floci`, `floci-az`, `floci-gcp`, `floci-cli` y `floci-ui`. Esta lección no copia sus textos: reorganiza y explica sus capacidades en español con un recorrido educativo propio.
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.
+
+`dynamodb/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/dynamodb
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Instalación en macOS, Linux y Windows · Avanzado · 45 min
+### Tema 1: Tablas, claves e ítems · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al finalizar este tema podrás: instalar `floci` desde cero en macOS, Linux o Windows, validar la disponibilidad del daemon de Docker y ejecutar el diagnóstico inicial del entorno (`floci doctor`). Prerrequisitos: Docker y terminal; verifica `docker --version`.
+Una base de datos **relacional** (SQL) guarda filas en tablas con columnas fijas y las une con `JOIN`. **DynamoDB** es **NoSQL** y funciona distinto:
 
-**Problema real:** Gran parte del tiempo perdido al montar laboratorios cloud locales se debe a diferencias de arquitectura (ARM64 vs x86_64), sockets de Docker inaccesibles o versiones desactualizadas de la CLI que impiden levantar los contenedores antes de escribir una sola línea de código.
+- Una **tabla** guarda **ítems** (lo que en SQL sería una fila). Cada ítem es un conjunto de **atributos** (`nombre: valor`), y **dos ítems de la misma tabla pueden tener atributos distintos**: solo la clave es obligatoria.
+- Cada ítem se identifica por su **clave primaria**, que se elige al crear la tabla y no cambia. DynamoDB reparte los ítems entre servidores usando esa clave, y por eso encuentra un ítem por su clave en milisegundos, sea cual sea el tamaño de la tabla.
+- No hay `JOIN` ni consultas libres: se piensa **primero cómo vas a leer los datos** y se diseña la tabla para eso (temas 2 y 4).
 
-**Modelo mental:** Floci separa el CLI de orquestación (`floci-cli` en el host) del motor de emulación que corre dentro de Docker; `floci doctor` verifica esa frontera host-contenedor (daemon, puertos disponibles y conectividad del socket) antes de arrancar servicios.
+Cada valor lleva su **tipo** escrito delante, porque la API lo exige: `S` texto (*string*), `N` número (se envía como texto), `BOOL` verdadero o falso, `L` lista y `M` mapa (un objeto). Así, `{"precio": {"N": "189900"}}` es el número 189900.
 
-#### Conceptos clave
-- **Docker Daemon:** Servicio en segundo plano que gestiona la descarga de imágenes, redes locales y ciclo de vida de los contenedores donde corre Floci.
-- **`floci doctor`:** Subcomando de pre-vuelo que comprueba requisitos del sistema operativo, permisos sobre el socket de Docker y puertos requeridos antes de iniciar el emulador.
-- **Socket de Docker:** Interfaz local (`/var/run/docker.sock` o pipe en Windows) mediante la cual la CLI de Floci solicita al motor de contenedores crear y administrar runtimes.
+Al crear la tabla eliges el **modo de cobro**: `PAY_PER_REQUEST` (pagas por cada lectura o escritura, sin planificar nada) o `PROVISIONED` (reservas capacidad). En este curso usamos siempre el primero, el más sencillo.
 
-</details>
+#### Ejemplos
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Instalar `floci` en Windows fuera de WSL2 o ejecutar `floci doctor` cuando Docker Desktop está cerrado, obteniendo errores de conexión al daemon que parecen fallos de instalación de Floci.
-```bash
-mkdir floci-install && cd floci-install
-# guarda aquí el bloque «Practícalo tú» como tema-1-diagnostico.sh
-bash tema-1-diagnostico.sh | tee install.md
+```animacion
+fl02-items
 ```
 
-```bash
-# archivo: tema-1-diagnostico.sh — ejecutar con: bash tema-1-diagnostico.sh
-docker version --format '{{.Server.Version}}'
-floci version
-floci doctor
-```
+![Captura real: se crea la tabla Productos, se guarda un ítem con atributos de varios tipos y get-item lo devuelve](./figures/m02-tema1-terminal.png)
 
-#### Ejercicio verificable 1
-Ejecuta `bash tema-1-diagnostico.sh | tee install.md` y confirma que los tres comandos (`docker version`, `floci version` y `floci doctor`) terminan con código de salida `0` registrando la evidencia en `install.md`.
+**Entiende cada pieza antes de programar:**
 
-**Respuesta esperada:** El archivo `install.md` muestra la versión del servidor Docker, la versión instalada de `floci` y un diagnóstico limpio de `floci doctor` sin advertencias bloqueantes de daemon o puertos ocupados.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clave primaria | Identifica cada ítem y decide en qué servidor vive | No hay forma de pedir un ítem concreto |
+| Tipos (`S`, `N`, `BOOL`…) | La API necesita saber cómo interpretar cada valor | Un número se guardaría como texto y no se podría sumar |
+| Modo `PAY_PER_REQUEST` | Cobra por uso sin reservar capacidad | Con `PROVISIONED` hay que calcular cuánto reservar |
 
-</details>
+Más ejemplos, de a un escalón:
 
-### Tema 2: Modelo mental de la plataforma · Avanzado · 45 min
+**Ejemplo 1 · Tu primera tabla**
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: explicar la arquitectura interna de Floci distinguiendo entre el plano de control (gestión de recursos), el plano de datos (mensajería y almacenamiento), el runtime de Lambda y los motores reales en Docker (PostgreSQL, Redis, Kafka, OpenSearch). Prerrequisitos: Docker y terminal; verifica `docker --version`.
-
-**Problema real:** Tratar un emulador cloud como una caja negra monolítica confunde errores de protocolo HTTP/SigV4 con fallos de estado en el motor subyacente o con problemas de red hacia puertos multi-nube (`4566`, `4577`, `4588`).
-
-**Modelo mental:** Floci actúa como un enrutador de protocolos cloud por puerto (`:4566` AWS, `:4577` Azure, `:4588` GCP) que traduce peticiones firmadas (como SigV4) hacia estado local en memoria/disco o hacia motores Docker reales para bases de datos, colas y ejecución de funciones.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  Client["AWS CLI o SDK"] -->|"SigV4 + protocolo AWS"| Floci["Floci :4566"]
-  Floci --> Control["Estado del plano de control"]
-  Floci --> Runtime["Runtime Lambda"]
-  Floci --> SQL["PostgreSQL / MySQL"]
-  Floci --> Redis["Redis / Valkey"]
-  Floci --> Kafka["Redpanda / Kafka"]
-  Floci --> Search["OpenSearch"]
-```
-
-1. **Frontera única compatible con AWS:** `AWS CLI` o cualquier SDK firma sus peticiones con `SigV4` usando el protocolo oficial y las envía a `Floci :4566` sin cambiar el código de tu aplicación.
-2. **Plano de control y motores reales delegados:** Floci gestiona el estado del plano de control (metadatos de recursos, IAM, colas) y orquesta los motores subyacentes reales según el servicio invocado: contenedores para `Runtime Lambda`, `PostgreSQL / MySQL`, `Redis / Valkey`, `Redpanda / Kafka` y `OpenSearch`.
-3. **Por qué importa este modelo mental:** Entender qué vive en el plano de control de Floci y qué corre en motores dedicados te permite diagnosticar puertos, volúmenes y logs en segundos cuando algo falla.
-
-#### Conceptos clave
-- **Plano de control:** Conjunto de operaciones de administración que crean, describen o eliminan infraestructura (por ejemplo `sqs:CreateQueue`).
-- **Plano de datos:** Operaciones de lectura y escritura sobre los recursos que creas ahora en tiempo de ejecución (como `sqs:SendMessage` y `ReceiveMessage`).
-- **Firma SigV4:** Mecanismo criptográfico de autenticación que los SDK y la CLI de AWS adjuntan en cabeceras HTTP para identificar región, servicio y fecha de la petición.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Olvidar cargar `eval "$(floci env)"` en la terminal actual antes de invocar el plano de control o de datos, provocando que `aws sqs create-queue` intente autenticarse contra AWS real con credenciales falsas.
-
-```mermaid
-flowchart LR
-  U[CLI, SDK, Terraform o tests] --> C[floci-cli]
-  C --> A[AWS :4566]
-  C --> Z[Azure :4577]
-  C --> G[GCP :4588]
-  UI[floci-ui] --> A
-  UI --> Z
-  UI --> G
-  A --> D[(Estado local o motores Docker reales)]
-  Z --> D
-  G --> D
-```
+`--attribute-definitions` declara **solo los atributos que son clave**, con su tipo; `--key-schema` dice cuál es la clave y de qué clase (`HASH` es la clave de partición).
 
 ```bash
-mkdir floci-model && cd floci-model
-eval "$(floci env)"
-QUEUE_URL=$(aws sqs create-queue --queue-name modelo-mental --query QueueUrl --output text)   # plano de gestión
-aws sqs send-message --queue-url "$QUEUE_URL" --message-body "hola desde el plano de datos"  # plano de datos
-aws sqs receive-message --queue-url "$QUEUE_URL" --query 'Messages[0].Body' --output text
+aws dynamodb create-table --table-name Productos \
+  --attribute-definitions AttributeName=sku,AttributeType=S \
+  --key-schema AttributeName=sku,KeyType=HASH \
+  --billing-mode PAY_PER_REQUEST \
+  --query 'TableDescription.[TableName,TableStatus]' --output text
+aws dynamodb list-tables --query TableNames --output text
 ```
 
-#### Ejercicio verificable 2
-Verifica que la cola `modelo-mental` existe en el plano de control ejecutando `aws sqs list-queues --queue-name-prefix modelo-mental` y envía un segundo mensaje comprobando que `ReceiveMessage` devuelve el nuevo cuerpo sin errores de firma.
-
-**Respuesta esperada:** `list-queues` incluye la URL local `http://localhost:4566/.../modelo-mental` y `receive-message` imprime en texto plano `"hola desde el plano de datos"` (y el cuerpo de tu segundo mensaje al consumirlo).
-
-</details>
-
-### Tema 3: AWS CLI y SDK, Azure CLI y SDK, GCP CLI y SDK · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: configurar y verificar en una misma sesión de terminal que las tres CLI oficiales (`aws`, `az` y `gcloud`) redirigen sus peticiones exclusivamente a los puertos locales de Floci (`4566`, `4577`, `4588`) y nunca a la nube pública. Prerrequisitos: Módulo 0 completo.
-
-**Problema real:** Un desarrollador que cambia entre cuentas corporativas y laboratorios locales puede olvidar una variable de perfil (`AWS_PROFILE`) o una configuración activa de `gcloud`, ejecutando comandos destructivos o creando buckets con costo real en producción.
-
-**Modelo mental:** Cada proveedor oficial tiene su propio mecanismo de redirección de endpoint: AWS CLI lee `AWS_ENDPOINT_URL`, Azure CLI usa la cadena de conexión con `BlobEndpoint=...` y GCP usa overrides explícitos (`STORAGE_EMULATOR_HOST` / `CLOUDSDK_API_ENDPOINT_OVERRIDES_*`); `floci env`, `floci az env` y `floci gcp env` emiten esas variables de entorno para la shell actual.
-
-#### Conceptos clave
-- **`AWS_ENDPOINT_URL`:** Variable estándar reconocida por AWS CLI v2 y SDKs modernos para desviar todas las llamadas de API desde `amazonaws.com` hacia un emulador local.
-- **Connection String (Azure):** Cadena clave-valor que encapsula cuenta, clave y endpoints explícitos (`BlobEndpoint`, `QueueEndpoint`) usados por `az storage` y los SDK de Azure.
-- **Override de endpoint (GCP):** Variable de configuración de `gcloud` que reemplaza la URL base de un servicio específico hacia un host de emulación local.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Ejecutar `eval "$(floci env)"` en una pestaña de terminal y luego abrir otra pestaña esperando que siga apuntando a Floci: las variables exportadas solo viven en el proceso de shell donde se ejecutó `eval`.
-
-```bash
-mkdir ejemplo && cd ejemplo && floci start
+```salida
+Productos	ACTIVE
+Productos
 ```
 
+La tabla queda `ACTIVE` y lista para usar. En AWS real tarda unos segundos en pasar de `CREATING` a `ACTIVE`.
+
+**Ejemplo 2 · Guardar un ítem**
+
+`put-item` crea el ítem, o **reemplaza** el que tenga la misma clave. El ítem va en JSON con los tipos:
+
 ```bash
-eval "$(floci env)"
-echo "AWS -> $AWS_ENDPOINT_URL"
-eval "$(floci az env)"
-echo "Azure -> $AZURE_STORAGE_CONNECTION_STRING" | grep -o 'BlobEndpoint=[^;]*'
-eval "$(floci gcp env)"
-echo "GCP storage -> $STORAGE_EMULATOR_HOST"
+aws dynamodb put-item --table-name Productos --item '{
+  "sku": {"S": "ZA-40"},
+  "nombre": {"S": "Zapatilla Aurora"},
+  "precio": {"N": "189900"},
+  "disponible": {"BOOL": true},
+  "tallas": {"L": [{"N": "39"}, {"N": "40"}, {"N": "41"}]},
+  "detalle": {"M": {"color": {"S": "azul"}, "material": {"S": "malla"}}}
+}'
+aws dynamodb put-item --table-name Productos --item '{"sku": {"S": "CA-M"}, "nombre": {"S": "Camiseta Faro"}, "precio": {"N": "59900"}}'
+aws dynamodb scan --table-name Productos --select COUNT --query Count
 ```
 
-```bash
-# archivo: tema-3-tres-clis.sh — ejecutar con: bash tema-3-tres-clis.sh
-eval "$(floci env)"
-echo "AWS -> $AWS_ENDPOINT_URL"
-eval "$(floci az env)"
-echo "Azure -> $AZURE_STORAGE_CONNECTION_STRING" | grep -o 'BlobEndpoint=[^;]*'
-eval "$(floci gcp env)"
-echo "GCP storage -> $STORAGE_EMULATOR_HOST"
+```salida
+2
 ```
 
-#### Ejercicio verificable 3
-Ejecuta `bash tema-3-tres-clis.sh` y comprueba además con `env | grep -E 'AWS_ENDPOINT_URL|AZURE_STORAGE|STORAGE_EMULATOR_HOST'` que ninguna de las tres salidas apunta a dominios `.amazonaws.com`, `.core.windows.net` o `.googleapis.com`.
+Los dos ítems comparten tabla pero **no** los mismos atributos: la camiseta no tiene `tallas` ni `detalle`. En SQL eso exigiría columnas vacías; aquí no.
 
-**Respuesta esperada:** El script imprime las tres rutas locales (`http://localhost:4566`, `http://localhost:4577/...` en `BlobEndpoint` y `http://localhost:4588` en `STORAGE_EMULATOR_HOST`) confirmando el aislamiento local multi-nube.
-
-</details>
-
-### Tema 4: Configuración avanzada y ciclo de vida · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: administrar la persistencia de datos de Floci entre reinicios mediante `--persist` y capturar o restaurar puntos de estado reproducibles con `floci snapshot save`. Prerrequisitos: Docker y terminal; verifica `docker --version`.
-
-**Problema real:** Por defecto, detener un contenedor emulador borra todo su estado en memoria, obligando a recrear decenas de tablas, colas y secretos en cada arranque o impidiendo reproducir el estado exacto previo a una migración fallida.
-
-**Modelo mental:** `--persist <ruta>` monta almacenamiento durable en el host para sobrevivir a ciclos `stop`/`start`, mientras que `floci snapshot save` congela una fotografía nombrada del estado para restaurar escenarios de prueba deterministas antes o después de un experimento.
-
-#### Conceptos clave
-- **Persistencia en host (`--persist`):** Mapeo de un directorio local dentro del contenedor de Floci para conservar metadatos y objetos entre reinicios.
-- **Snapshot de estado:** Copia nombrada del estado completo del emulador en un instante dado que permite volver rápidamente a una línea base conocida.
-- **Ciclo de vida efímero:** Modo de ejecución sin persistencia ideal para CI/CD donde cada suite de pruebas requiere un entorno limpio desde cero.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Iniciar primero sin `--persist` creando recursos y luego reiniciar esperando encontrarlos en `./data`, o pasar rutas relativas distintas al volver a ejecutar `floci start --persist`, montando un directorio vacío diferente.
+**Ejemplo 3 · Leer un ítem por su clave**
 
 ```bash
-# archivo: tema-4-persistencia.sh — ejecutar con: bash tema-4-persistencia.sh
-floci start --persist ./data
-aws s3 mb s3://demo-persistente
-floci snapshot save antes-de-reiniciar
-floci stop && floci start --persist ./data
-aws s3 ls | grep demo-persistente
+aws dynamodb get-item --table-name Productos --key '{"sku": {"S": "ZA-40"}}' --query 'Item.[nombre.S, precio.N, detalle.M.color.S]' --output text
+aws dynamodb get-item --table-name Productos --key '{"sku": {"S": "no-existe"}}' --query Item
+```
+
+```salida
+Zapatilla Aurora	189900	azul
+null
+```
+
+`--query` navega la respuesta (`nombre.S` es «el texto del atributo `nombre`»). Pedir una clave que no existe **no es un error**: devuelve `null`.
+
+**Ejemplo 4 · Borrar y los números como texto**
+
+```bash
+aws dynamodb delete-item --table-name Productos --key '{"sku": {"S": "CA-M"}}' --return-values ALL_OLD --query 'Attributes.nombre.S' --output text
+aws dynamodb get-item --table-name Productos --key '{"sku": {"S": "ZA-40"}}' --query Item.precio
+```
+
+```salida
+Camiseta Faro
+{
+    "N": "189900"
+}
+```
+
+`--return-values ALL_OLD` devuelve cómo era el ítem justo antes de borrarlo. Fíjate en el precio: `{"N": "189900"}`. DynamoDB envía los números **como texto** para no perder precisión; tu código los convierte.
+
+#### Comprueba que funciona
+
+1. Crea una tabla `Clientes` con clave `email` (texto) y guarda dos ítems con atributos distintos.
+2. Lee uno con `get-item` y comprueba que `--query` extrae el atributo que quieres.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si guardas un ítem **sin** la clave primaria (`put-item` con `{"nombre": {"S": "x"}}`). Ejecútalo: DynamoDB rechaza el ítem con `ValidationException … Missing the key sku`. La clave es lo único obligatorio.
+
+**Si no ves eso:** si `create-table` dice `ResourceInUseException`, la tabla ya existe (bórrala con `aws dynamodb delete-table --table-name Productos`); si el JSON da error de sintaxis, revisa las comillas simples exteriores y las dobles interiores.
+
+### Tema 2: Clave de ordenación: consultar con Query · Intermedio · 50 min
+
+#### Explicación
+
+La clave primaria puede tener **dos partes**:
+
+- **Clave de partición** (`HASH`): decide en qué servidor vive el ítem. Se busca siempre **por igualdad**.
+- **Clave de ordenación** (`RANGE`): ordena los ítems que comparten partición y permite pedir **rangos** (`>=`, `BETWEEN`, `begins_with`).
+
+Ejemplo: en una tabla de pedidos, la partición es el `cliente` y la ordenación la `fecha`. Todos los pedidos de Ana quedan juntos y ordenados por fecha.
+
+Hay dos formas de leer varios ítems, y la diferencia es de las más importantes de DynamoDB:
+
+- **`query`**: pide los ítems de **una partición**, opcionalmente en un rango de la clave de ordenación. Es rápida y barata: solo toca esa partición.
+- **`scan`**: recorre **toda la tabla** y filtra después. Funciona, pero lee (y cobra) todo, aunque el filtro devuelva un ítem. Se evita en tablas grandes.
+
+Una regla de oro: **un `query` siempre necesita la clave de partición con `=`**.
+
+#### Ejemplos
+
+```animacion
+fl02-query
+```
+
+![Captura real: query de los pedidos de Ana desde febrero, ordenados de más nuevo a más viejo, frente a un scan que lee toda la tabla](./figures/m02-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Clave de partición | Agrupa y reparte los ítems | No se puede consultar por cliente |
+| Clave de ordenación | Ordena dentro de la partición y permite rangos | Pedir «los de este mes» exige leer todos |
+| `query` | Lee solo una partición | Con `scan` lees (y pagas) la tabla entera |
+| Expression attribute values (`:c`) | Separan el valor de la expresión | Mezclar valores en el texto abre la puerta a errores |
+
+**Ejemplo 1 · Una tabla con dos claves**
+
+```bash
+aws dynamodb create-table --table-name Pedidos \
+  --attribute-definitions AttributeName=cliente,AttributeType=S AttributeName=fecha,AttributeType=S \
+  --key-schema AttributeName=cliente,KeyType=HASH AttributeName=fecha,KeyType=RANGE \
+  --billing-mode PAY_PER_REQUEST --query 'TableDescription.KeySchema[].[AttributeName,KeyType]' --output text
+```
+
+```salida
+cliente	HASH
+fecha	RANGE
+```
+
+**Ejemplo 2 · Cargar pedidos con una sola llamada**
+
+`batch-write-item` guarda hasta 25 ítems por llamada. `pedidos.json` declara los ítems de la tabla:
+
+`dynamodb/pedidos.json`
+
+```json
+{
+  "Pedidos": [
+    {"PutRequest": {"Item": {"cliente": {"S": "ana"}, "fecha": {"S": "2026-01-02"}, "estado": {"S": "PAGADO"}, "monto": {"N": "150000"}}}},
+    {"PutRequest": {"Item": {"cliente": {"S": "ana"}, "fecha": {"S": "2026-02-03"}, "estado": {"S": "ENVIADO"}, "monto": {"N": "80000"}}}},
+    {"PutRequest": {"Item": {"cliente": {"S": "ana"}, "fecha": {"S": "2026-03-10"}, "estado": {"S": "PAGADO"}, "monto": {"N": "45000"}}}},
+    {"PutRequest": {"Item": {"cliente": {"S": "luis"}, "fecha": {"S": "2026-01-05"}, "estado": {"S": "PAGADO"}, "monto": {"N": "20000"}}}},
+    {"PutRequest": {"Item": {"cliente": {"S": "marta"}, "fecha": {"S": "2026-02-14"}, "estado": {"S": "ENVIADO"}, "monto": {"N": "310000"}}}}
+  ]
+}
 ```
 
 ```bash
-mkdir floci-lifecycle && cd floci-lifecycle
-eval "$(floci env)"
-# guarda aquí el bloque «Practícalo tú» como tema-4-persistencia.sh
-bash tema-4-persistencia.sh | tee lifecycle.md
+aws dynamodb batch-write-item --request-items file://pedidos.json --query UnprocessedItems
+aws dynamodb scan --table-name Pedidos --select COUNT --query Count
 ```
 
-#### Ejercicio verificable 4
-Tras ejecutar `tema-4-persistencia.sh`, crea un segundo bucket `s3://demo-temporal`, verifica su presencia con `aws s3 ls` y luego restaura el snapshot `antes-de-reiniciar` (o inspecciona `floci snapshot list`) para confirmar el manejo de instantáneas.
-
-**Respuesta esperada:** El archivo `lifecycle.md` registra `demo-persistente` presente tras el reinicio (`floci stop && floci start --persist ./data`) y `floci snapshot list` lista el snapshot `antes-de-reiniciar` guardado correctamente.
-
-</details>
-
-### Tema 5: Automatización, UI y agentes · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: entregar a un agente de programación un sandbox local aislado con variables `.env` seguras (`test`/`test` apuntando a `http://localhost:4566`) y un contrato de verificación previo que impide tocar infraestructura real. Prerrequisitos: Tema 3 de este módulo.
-
-**Problema real:** Darle a un asistente o agente autónomo acceso a una shell con credenciales AWS reales puede terminar en recursos costosos creados sin control o en borrado accidental de buckets de staging o producción al probar scripts generados.
-
-**Modelo mental:** La seguridad para agentes autónomos no se logra pidiéndoles "por favor no toques producción", sino construyendo un cerco técnico determinista: variables de entorno fijas con credenciales ficticias `test`, validación explícita `test "$AWS_ENDPOINT_URL" = "http://localhost:4566"` y criterios automáticos de éxito/fallo sobre el estado emulado.
-
-#### CÓMO FUNCIONA
-```mermaid
-sequenceDiagram
-  actor Persona as "Estudiante"
-  participant Agent as "Agente de programación"
-  participant Repo as "Código y pruebas"
-  participant Floci as "Floci local"
-  Persona->>Agent: Objetivo + límites + criterio verificable
-  Agent->>Repo: Modifica código
-  Agent->>Floci: Ejecuta CLI, SDK o IaC con claves test
-  Floci-->>Agent: Estado y errores reales del contrato
-  Agent->>Repo: Ejecuta pruebas y guarda evidencia
-  Persona->>Repo: Revisa diff, seguridad y resultado
+```salida
+5
 ```
 
-1. **Delegación con contrato verificable:** El estudiante entrega al agente de programación un objetivo claro, límites explícitos y criterios de aceptación comprobables, no una orden ambigua.
-2. **Bucle de verificación real contra Floci:** El agente edita el código, ejecuta CLI/SDK o IaC contra `Floci local` con credenciales `test`, recibe errores reales del protocolo si algo está mal y guarda la evidencia al correr las pruebas.
-3. **Supervisión humana obligatoria:** El estudiante cierra el ciclo revisando el `diff`, la seguridad (permisos, secretos) y los resultados reales, manteniendo siempre la responsabilidad técnica del cambio.
+`UnprocessedItems` vacío (`{}`) significa que todo se guardó. Si DynamoDB no alcanza a procesar algo, lo devuelve ahí y debes reintentarlo.
 
-#### Conceptos clave
-- **Sandbox local:** Entorno aislado y desechable donde código o agentes pueden crear, modificar y destruir recursos cloud emulados sin riesgo financiero ni operativo.
-- **Aserción de entorno:** Comprobación programática ejecutada al inicio de un script (`test "$AWS_ENDPOINT_URL" = ...`) que aborta la ejecución si el destino no es el emulador esperado.
-- **Contrato verificable:** Definición explícita de precondiciones y comandos de validación (`head-bucket`, tests unitarios) que determinan objetivamente si el cambio del agente funcionó.
+**Ejemplo 3 · Query: los pedidos de un cliente**
 
-</details>
+```bash
+aws dynamodb query --table-name Pedidos \
+  --key-condition-expression "cliente = :c" \
+  --expression-attribute-values '{":c": {"S": "ana"}}' \
+  --query 'Items[].[fecha.S, estado.S, monto.N]' --output text
+```
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```salida
+2026-01-02	PAGADO	150000
+2026-02-03	ENVIADO	80000
+2026-03-10	PAGADO	45000
+```
 
-#### Implementación paso a paso
+Salen los tres pedidos de Ana **ordenados por fecha** (la clave de ordenación). `:c` es un marcador cuyo valor va aparte, en `--expression-attribute-values`.
 
-**Trampa común:** Guardar archivos `.env` de laboratorio en la raíz sin incluirlos en `.gitignore` o combinar `AWS_PROFILE` de producción en la misma sesión donde se carga `floci env`, provocando ambigüedad en la resolución de credenciales del SDK.
+**Ejemplo 4 · Rangos, orden inverso y límite**
 
-```dotenv
-AWS_ENDPOINT_URL=http://localhost:4566
-AWS_DEFAULT_REGION=us-east-1
-AWS_ACCESS_KEY_ID=test
-AWS_SECRET_ACCESS_KEY=test
+```bash
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c AND fecha >= :f" \
+  --expression-attribute-values '{":c": {"S": "ana"}, ":f": {"S": "2026-02-01"}}' --query 'Items[].fecha.S' --output text
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c" \
+  --expression-attribute-values '{":c": {"S": "ana"}}' --no-scan-index-forward --limit 1 --query 'Items[0].fecha.S' --output text
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c AND begins_with(fecha, :m)" \
+  --expression-attribute-values '{":c": {"S": "ana"}, ":m": {"S": "2026-03"}}' --query 'Items[].fecha.S' --output text
+```
+
+```salida
+2026-02-03	2026-03-10
+2026-03-10
+2026-03-10
+```
+
+La primera consulta pide «desde el 1 de febrero»; la segunda, con `--no-scan-index-forward`, invierte el orden y con `--limit 1` trae solo **el pedido más reciente**; la tercera usa `begins_with` para «los de marzo». Estas tres preguntas se responden sin leer toda la tabla: por eso la clave de ordenación se elige pensando en ellas.
+
+**Ejemplo 5 · Query frente a Scan**
+
+```bash
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c" \
+  --expression-attribute-values '{":c": {"S": "luis"}}' --query '[Count, ScannedCount]' --output text
+aws dynamodb scan --table-name Pedidos --filter-expression "cliente = :c" \
+  --expression-attribute-values '{":c": {"S": "luis"}}' --query '[Count, ScannedCount]' --output text
+```
+
+```salida
+1	1
+1	5
+```
+
+Los dos devuelven **1** ítem, pero el `scan` **examinó 5** (toda la tabla) y descartó 4 después. `ScannedCount` es el costo real. Con cinco ítems da igual; con cien millones, el `scan` es inviable.
+
+#### Comprueba que funciona
+
+1. Consulta los pedidos de `marta` y los de un cliente que no existe: el segundo devuelve una lista vacía, sin error.
+2. Pide los pedidos de `ana` entre `2026-01-01` y `2026-02-28` con `fecha BETWEEN :a AND :b`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si haces un `query` **sin** la clave de partición (`--key-condition-expression "fecha >= :f"`). Ejecútalo: DynamoDB lo rechaza con `ValidationException … Query condition missed key schema element: cliente`. Un `query` siempre empieza por la partición.
+
+**Si no ves eso:** si la CLI dice `Invalid KeyConditionExpression`, revisa que cada marcador (`:c`) esté definido en `--expression-attribute-values`; si el resultado sale vacío, comprueba que el tipo del valor coincide con el de la clave (`S` frente a `N`).
+
+### Tema 3: Escrituras seguras: update, condiciones y transacciones · Experto · 50 min
+
+#### Explicación
+
+`put-item` reemplaza el ítem entero. Para cambiar **un solo atributo** sin tocar el resto (y sin leerlo antes) se usa `update-item` con una **expresión de actualización**:
+
+- `SET atributo = valor` crea o cambia un atributo; `SET total = total + :n` suma.
+- `REMOVE atributo` lo elimina.
+- `ADD contador :n` suma a un número (y lo crea si no existe).
+
+Varias personas o procesos pueden escribir al mismo tiempo. Para que no se pisen existen las **condiciones**: `--condition-expression` hace que la escritura **solo ocurra si** se cumple algo (por ejemplo, «solo si el pedido sigue PAGADO»). Si no se cumple, falla con `ConditionalCheckFailedException` y no cambia nada.
+
+Cuando varias escrituras deben ocurrir **todas o ninguna** (restar stock y crear el pedido), se usa una **transacción** (`transact-write-items`).
+
+Un detalle que sorprende: DynamoDB tiene una lista de **palabras reservadas** (`total`, `name`, `status`, `date`…). Si tu atributo se llama así, no puedes escribirlo directo en una expresión: lo renombras con un marcador `#nombre` declarado en `--expression-attribute-names`.
+
+#### Ejemplos
+
+```animacion
+fl02-escrituras
+```
+
+![Captura real: una actualización condicional falla con ConditionalCheckFailedException y una transacción escribe dos ítems a la vez](./figures/m02-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `update-item` | Cambia un atributo sin reescribir el ítem | Tendrías que leer, modificar y reescribir (y otro proceso podría pisarte) |
+| Condición | Hace la escritura segura ante concurrencia | Dos procesos sobrescriben el trabajo del otro |
+| Transacción | Todas las escrituras o ninguna | Un fallo a la mitad deja los datos incoherentes |
+| `#nombre` | Escribe atributos que son palabras reservadas | DynamoDB rechaza la expresión |
+
+**Ejemplo 1 · Actualizar un atributo**
+
+```bash
+aws dynamodb update-item --table-name Pedidos \
+  --key '{"cliente": {"S": "ana"}, "fecha": {"S": "2026-03-10"}}' \
+  --update-expression "SET estado = :e" --expression-attribute-values '{":e": {"S": "ENVIADO"}}' \
+  --return-values ALL_NEW --query 'Attributes.[estado.S, monto.N]' --output text
+```
+
+```salida
+ENVIADO	45000
+```
+
+Cambió `estado` y el resto del ítem (`monto`) quedó intacto. `ALL_NEW` devuelve cómo quedó el ítem tras el cambio.
+
+**Ejemplo 2 · Una palabra reservada**
+
+```bash
+aws dynamodb update-item --table-name Pedidos \
+  --key '{"cliente": {"S": "luis"}, "fecha": {"S": "2026-01-05"}}' \
+  --update-expression "SET status = :s" --expression-attribute-values '{":s": {"S": "ENVIADO"}}' 2>&1 | sed -E 's/.*ValidationException\) when calling the UpdateItem operation: //' | cut -c1-110
+aws dynamodb update-item --table-name Pedidos \
+  --key '{"cliente": {"S": "luis"}, "fecha": {"S": "2026-01-05"}}' \
+  --update-expression "SET #s = :s" --expression-attribute-names '{"#s": "status"}' --expression-attribute-values '{":s": {"S": "ENVIADO"}}'
+aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "luis"}, "fecha": {"S": "2026-01-05"}}' --query Item.status.S --output text
+```
+
+```salida
+
+1 validation error detected: Invalid UpdateExpression: Attribute name is a reserved keyword; reserved keyword:
+ENVIADO
+```
+
+`status` es palabra reservada y DynamoDB la rechaza; con el alias `#s` (declarado en `--expression-attribute-names`) funciona. Es uno de los errores más frecuentes al empezar.
+
+**Ejemplo 3 · Sumar con ADD y un contador atómico**
+
+```bash
+for i in 1 2 3; do aws dynamodb update-item --table-name Pedidos --key '{"cliente": {"S": "marta"}, "fecha": {"S": "2026-02-14"}}' --update-expression "ADD visitas :uno" --expression-attribute-values '{":uno": {"N": "1"}}'; done
+aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "marta"}, "fecha": {"S": "2026-02-14"}}' --query Item.visitas.N --output text
+```
+
+```salida
+3
+```
+
+`ADD` crea `visitas` en la primera llamada y suma en las siguientes. Como la suma ocurre **dentro de DynamoDB**, dos procesos sumando a la vez no se pierden ninguna.
+
+**Ejemplo 4 · Solo si se cumple la condición**
+
+```bash
+aws dynamodb put-item --table-name Pedidos \
+  --item '{"cliente": {"S": "ana"}, "fecha": {"S": "2026-01-02"}, "estado": {"S": "PISADO"}}' \
+  --condition-expression "attribute_not_exists(cliente)" 2>&1 | sed -E 's/.*\(ConditionalCheckFailedException\) when calling the PutItem operation: //'
+aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "ana"}, "fecha": {"S": "2026-01-02"}}' --query Item.estado.S --output text
+```
+
+```salida
+
+The conditional request failed
+PAGADO
+```
+
+La condición `attribute_not_exists(cliente)` significa «solo crea si **no existe** ya un ítem con esa clave». Como existía, la escritura se rechazó y el pedido de Ana sigue `PAGADO`. Es la forma de crear algo sin pisar a nadie.
+
+**Ejemplo 5 · Una transacción**
+
+`dynamodb/transaccion.json`
+
+```json
+[
+  {"Put": {"TableName": "Pedidos", "Item": {"cliente": {"S": "zoe"}, "fecha": {"S": "2026-04-01"}, "estado": {"S": "NUEVO"}}}},
+  {"Put": {"TableName": "Pedidos", "Item": {"cliente": {"S": "zoe"}, "fecha": {"S": "2026-04-02"}, "estado": {"S": "NUEVO"}}}},
+  {"ConditionCheck": {"TableName": "Pedidos", "Key": {"cliente": {"S": "luis"}, "fecha": {"S": "2026-01-05"}}, "ConditionExpression": "attribute_exists(cliente)"}}
+]
 ```
 
 ```bash
-floci start
-eval "$(floci env)"
-test "$AWS_ENDPOINT_URL" = "http://localhost:4566"
-aws s3 mb s3://agente-seguro
-aws s3api head-bucket --bucket agente-seguro
+aws dynamodb transact-write-items --transact-items file://transaccion.json && echo "transacción aplicada"
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c" --expression-attribute-values '{":c": {"S": "zoe"}}' --select COUNT --query Count
+sed -i.bak 's/"luis"/"nadie"/; s/2026-04-01/2026-04-09/' transaccion.json && rm transaccion.json.bak
+aws dynamodb transact-write-items --transact-items file://transaccion.json 2>&1 | sed -E 's/.*\(TransactionCanceledException\) when calling the TransactWriteItems operation: //' | cut -c1-120
+aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "zoe"}, "fecha": {"S": "2026-04-09"}}' --query Item
 ```
+
+```salida
+transacción aplicada
+2
+
+Transaction cancelled, please refer cancellation reasons for specific reasons [None, None, ConditionalCheckFailed]
+null
+```
+
+Las dos escrituras y la comprobación se aplican **juntas**. En el último intento la comprobación falla (`nadie` no existe) y la transacción se cancela entera: el pedido nuevo de `zoe` (`2026-04-09`) tampoco se crea y `get-item` devuelve `null`. Todo o nada.
+
+#### Comprueba que funciona
+
+1. Cambia el `estado` de un pedido con `update-item` y confirma con `get-item` que `monto` no cambió.
+2. Intenta crear dos veces el mismo ítem con `attribute_not_exists(cliente)`: la segunda falla.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si usas `SET total = :t` (la palabra reservada `total`). Ejecútalo y lee el error `Attribute name is a reserved keyword`. Arréglalo con `#t` en `--expression-attribute-names`.
+
+**Si no ves eso:** si `update-item` crea un ítem nuevo en lugar de cambiar el existente, la clave que enviaste no coincide (revisa mayúsculas y tipos); si una transacción falla sin explicación, el error `TransactionCanceledException` lista el motivo de cada operación.
+
+### Tema 4: Índices secundarios y diseño de tablas · Experto · 50 min
+
+#### Explicación
+
+Con la clave `cliente` + `fecha` sabes buscar los pedidos de un cliente. Pero ¿y «todos los pedidos ENVIADOS»? Con la tabla tal cual solo puedes hacer un `scan`. La solución es un **índice secundario global** (*GSI*): una **segunda vista** de la tabla con **otra clave** de partición y ordenación. DynamoDB la mantiene sola cada vez que escribes.
+
+- Se declara al crear la tabla (o después) con su propia clave (`estado` + `fecha`).
+- Se consulta con `query --index-name …`, igual que la tabla.
+- `Projection` decide qué atributos copia el índice: `ALL` (todo), `KEYS_ONLY` o una lista.
+- Las lecturas del índice son **eventualmente consistentes**: un cambio tarda unos milisegundos en aparecer.
+
+Reglas de diseño que resumen el módulo:
+
+1. **Primero las preguntas**, luego las claves: lista cómo vas a leer los datos y elige la clave para la más frecuente.
+2. Para cada otra pregunta, un **índice**; nunca un `scan`.
+3. Sin `JOIN`: se **duplican** datos si hace falta, porque guardar es barato y leer lento es caro.
+
+Por último, **TTL** (*time to live*): si un atributo numérico contiene una fecha (en segundos desde 1970), DynamoDB puede borrar el ítem cuando esa fecha pase. Sirve para sesiones, cachés y datos temporales.
+
+#### Ejemplos
+
+```animacion
+fl02-indices
+```
+
+![Captura real: query al índice por-estado devuelve los pedidos enviados de todos los clientes sin hacer scan](./figures/m02-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| GSI | Permite otra forma de buscar sin `scan` | La segunda pregunta sobre los datos exige leer toda la tabla |
+| `Projection` | Controla cuánto se copia al índice | Copiar todo cuesta almacenamiento; copiar poco obliga a leer la tabla |
+| TTL | Borra datos caducados sin código | Los datos temporales se acumulan |
+
+**Ejemplo 1 · Añadir un índice a una tabla existente**
 
 ```bash
-mkdir ejemplo && cd ejemplo && floci start
+aws dynamodb update-table --table-name Pedidos \
+  --attribute-definitions AttributeName=estado,AttributeType=S AttributeName=fecha,AttributeType=S \
+  --global-secondary-index-updates '[{"Create": {"IndexName": "por-estado", "KeySchema": [{"AttributeName": "estado", "KeyType": "HASH"}, {"AttributeName": "fecha", "KeyType": "RANGE"}], "Projection": {"ProjectionType": "ALL"}}}]' \
+  --query 'TableDescription.GlobalSecondaryIndexes[0].IndexName' --output text
+aws dynamodb describe-table --table-name Pedidos --query 'Table.GlobalSecondaryIndexes[0].[IndexName, IndexStatus]' --output text
 ```
+
+```salida
+por-estado
+por-estado	ACTIVE
+```
+
+Un índice se puede añadir a una tabla ya creada: DynamoDB lo llena con los ítems que ya existen.
+
+**Ejemplo 2 · Consultar por otra clave**
 
 ```bash
-floci start
-eval "$(floci env)"
-test "$AWS_ENDPOINT_URL" = "http://localhost:4566"
-aws s3 mb s3://agente-seguro
-aws s3api head-bucket --bucket agente-seguro
+aws dynamodb query --table-name Pedidos --index-name por-estado \
+  --key-condition-expression "estado = :e" --expression-attribute-values '{":e": {"S": "ENVIADO"}}' \
+  --query 'Items[].[cliente.S, fecha.S]' --output text
 ```
 
-#### Ejercicio verificable 5
-Guarda el bloque `.env` anterior junto con un script que valide primero que `AWS_ACCESS_KEY_ID=test` y `AWS_ENDPOINT_URL=http://localhost:4566`, y luego ejecute `aws s3api head-bucket --bucket agente-seguro`.
+```salida
+ana	2026-02-03
+marta	2026-02-14
+ana	2026-03-10
+```
 
-**Respuesta esperada:** La aserción de entorno pasa sin errores y `aws s3api head-bucket --bucket agente-seguro` finaliza con código de salida `0` y sin mensajes de error de acceso o región.
+Una sola consulta devuelve los pedidos enviados **de todos los clientes**, ordenados por fecha, sin leer los demás. Eso era imposible de forma eficiente con la clave de la tabla.
 
-</details>
-
-### Tema 6: Servicios AWS incorporados en la documentación actual · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: operar un servicio AWS adicional soportado por Floci que no fue cubierto en módulos previos (AWS Batch), aplicando el patrón uniforme crear -> describir para validar su ciclo de vida local. Prerrequisitos: Módulo 14 completo.
-
-**Problema real:** Cuando un proyecto necesita incorporar un servicio AWS nuevo (como AWS Batch para trabajos por lotes), los equipos suelen asumir que deben probar todo directamente en una cuenta cloud real, encareciendo y ralentizando las iteraciones tempranas de configuración.
-
-**Modelo mental:** Todos los servicios del catálogo AWS en Floci comparten la misma disciplina de API orientada a recursos: un comando mutador (`create-compute-environment`) registra la definición en el plano de control local y un comando de lectura (`describe-compute-environments`) permite auditar su estado inmediatamente.
-
-#### Conceptos clave
-- **AWS Batch:** Servicio gestionado para ejecutar cargas de trabajo por lotes en contenedores escalando entornos de cómputo bajo demanda.
-- **Compute Environment:** Definición en AWS Batch que especifica si la capacidad de ejecución es administrada (`MANAGED`) o autogestionada y su estado operativo (`ENABLED`/`DISABLED`).
-- **Patrón crear-describir:** Flujo sistemático de verificación en IaC y CLI donde toda creación de recurso se comprueba inmediatamente con una consulta de estado estructurada (`--query`).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Asumir que crear un `compute-environment` en estado `ENABLED` basta para lanzar trabajos sin haber creado todavía una `job-queue` ni una `job-definition` asociadas.
+**Ejemplo 3 · El índice se mantiene solo**
 
 ```bash
-# archivo: tema-6-servicio-nuevo.sh — ejecutar con: bash tema-6-servicio-nuevo.sh
-aws batch create-compute-environment --compute-environment-name demo-batch \
-  --type MANAGED --state ENABLED
-aws batch describe-compute-environments --compute-environments demo-batch \
-  --query 'computeEnvironments[0].state'
+aws dynamodb put-item --table-name Pedidos --item '{"cliente": {"S": "luis"}, "fecha": {"S": "2026-05-01"}, "estado": {"S": "ENVIADO"}, "monto": {"N": "9000"}}'
+aws dynamodb query --table-name Pedidos --index-name por-estado \
+  --key-condition-expression "estado = :e" --expression-attribute-values '{":e": {"S": "ENVIADO"}}' \
+  --select COUNT --query Count
+aws dynamodb query --table-name Pedidos --index-name por-estado \
+  --key-condition-expression "estado = :e AND fecha >= :f" --expression-attribute-values '{":e": {"S": "ENVIADO"}, ":f": {"S": "2026-03-01"}}' \
+  --query 'Items[].cliente.S' --output text
 ```
+
+```salida
+4
+ana	luis
+```
+
+El pedido nuevo apareció en el índice sin que hicieras nada, y el índice también admite rangos sobre su clave de ordenación (`fecha`).
+
+**Ejemplo 4 · Ítems que caducan solos (TTL)**
 
 ```bash
-aws batch create-compute-environment --compute-environment-name demo-batch \
-  --type MANAGED --state ENABLED
-aws batch describe-compute-environments --compute-environments demo-batch \
-  --query 'computeEnvironments[0].state'
+aws dynamodb update-time-to-live --table-name Pedidos --time-to-live-specification Enabled=true,AttributeName=expira > /dev/null
+aws dynamodb describe-time-to-live --table-name Pedidos --query 'TimeToLiveDescription.[AttributeName, TimeToLiveStatus]' --output text
+aws dynamodb put-item --table-name Pedidos --item '{"cliente": {"S": "sesion-1"}, "fecha": {"S": "2026-06-01"}, "expira": {"N": "1893456000"}}'
+aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "sesion-1"}, "fecha": {"S": "2026-06-01"}}' --query Item.expira.N --output text
 ```
 
-#### Ejercicio verificable 6
-Ejecuta `bash tema-6-servicio-nuevo.sh` y luego consulta el campo `status` además de `state` con `aws batch describe-compute-environments --compute-environments demo-batch --query 'computeEnvironments[0].{Estado:state,Status:status,Tipo:type}'`.
+```salida
+expira	ENABLED
+1893456000
+```
 
-**Respuesta esperada:** La consulta devuelve un objeto JSON con `"Estado": "ENABLED"`, `"Tipo": "MANAGED"` y un `"Status"` válido (`"VALID"`), demostrando la respuesta del plano de control de AWS Batch en Floci.
+`expira` guarda una fecha en **segundos desde 1970** (1893456000 es el 1 de enero de 2030). En AWS real, DynamoDB borra el ítem poco después de esa fecha, gratis. Floci guarda la configuración, pero **no ejecuta el borrado**: no esperes ver desaparecer el ítem.
 
-</details>
-
-### Tema 7: Servicios Azure que completan el recorrido · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: crear contenedores, subir archivos JSON y verificar integridad binaria en Azure Blob Storage emulado localmente en Floci (`:4577`) usando la CLI oficial `az storage`. Prerrequisitos: Módulo 8 completo.
-
-**Problema real:** Desarrollar funcionalidades multi-nube de almacenamiento de evidencias en Azure suele obligar a mantener suscripciones de desarrollo pagas o a usar emuladores separados incompatibles con el resto del stack local de AWS y GCP.
-
-**Modelo mental:** Azure Blob Storage organiza los objetos en jerarquía Cuenta -> Contenedor (`evidencias`) -> Blob (`RF-101.json`); al exportar `floci az env`, la variable `AZURE_STORAGE_CONNECTION_STRING` apunta `az storage` al puerto `4577` de Floci manteniendo exactamente los mismos subcomandos y códigos de integridad que Azure real.
-
-#### Conceptos clave
-- **Azure Blob Storage:** Servicio de almacenamiento de objetos de Microsoft Azure optimizado para guardar archivos no estructurados, JSON e imágenes.
-- **Contenedor (Azure):** Agrupación lógica dentro de una cuenta de almacenamiento equivalente conceptualmente a un bucket en S3, donde residen los blobs.
-- **Integridad byte a byte (`cmp`):** Comprobación determinista que compara el archivo original subido contra el archivo descargado para garantizar que no hubo truncamiento ni alteración de codificación.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Ejecutar `az storage container create` sin pasar `--connection-string "$AZURE_STORAGE_CONNECTION_STRING"` o sin haber cargado `eval "$(floci az env)"`, lo que provoca que Azure CLI exija `az login` interactivo contra Entra ID real.
+**Ejemplo 5 · Cuánto se «lee» de verdad y limpiar**
 
 ```bash
-mkdir azure-blob
-cd azure-blob
-printf '{"envio":"RF-101","estado":"recibido"}
-' > evidencia.json
-az storage container create --name evidencias --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-az storage blob upload --container-name evidencias --name RF-101.json --file evidencia.json --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-az storage blob download --container-name evidencias --name RF-101.json --file recuperada.json --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-cmp evidencia.json recuperada.json
+aws dynamodb query --table-name Pedidos --key-condition-expression "cliente = :c" --expression-attribute-values '{":c": {"S": "ana"}}' --select COUNT --return-consumed-capacity TOTAL --query 'ConsumedCapacity.CapacityUnits'
+aws dynamodb delete-table --table-name Pedidos --query TableDescription.TableStatus --output text
+aws dynamodb delete-table --table-name Productos --query TableDescription.TableStatus --output text
+aws dynamodb list-tables --query 'length(TableNames)'
+docker compose down > /dev/null 2>&1; true
 ```
 
-```bash
-mkdir ejemplo && cd ejemplo && floci start
+```salida
+0.5
+DELETING
+DELETING
+0
 ```
 
-```bash
-eval "$(floci az env)"
-mkdir azure-blob && cd azure-blob
-printf '{"envio":"RF-101","estado":"recibido"}
-' > evidencia.json
-az storage container create --name evidencias --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-az storage blob upload --container-name evidencias --name RF-101.json --file evidencia.json --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-az storage blob download --container-name evidencias --name RF-101.json --file recuperada.json --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
-cmp evidencia.json recuperada.json
-```
+`ConsumedCapacity` mide el costo de la consulta en unidades de lectura: es lo que se paga en `PAY_PER_REQUEST`. Verlo antes de poner algo en producción evita sorpresas en la factura.
 
-#### Ejercicio verificable 7
-Lista los blobs existentes dentro del contenedor `evidencias` con `az storage blob list --container-name evidencias --connection-string "$AZURE_STORAGE_CONNECTION_STRING" --query '[].name'` y verifica el código de salida de `cmp evidencia.json recuperada.json`.
+#### Comprueba que funciona
 
-**Respuesta esperada:** `az storage blob list` incluye `"RF-101.json"` en el arreglo devuelto y `cmp evidencia.json recuperada.json` termina sin salida y con código de retorno `0`.
+1. Consulta `por-estado` con `PAGADO` y compara con los pedidos que sabes que tienen ese estado.
+2. Cambia el estado de un pedido con `update-item` y vuelve a consultar el índice: el pedido cambió de grupo.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si consultas el índice con `--key-condition-expression "cliente = :c"`. Ejecútalo: DynamoDB dice que la condición no usa la clave del índice (`estado`). Un índice solo se consulta por **su** clave.
 
-</details>
+**Si no ves eso:** si `update-table` falla con `One or more parameter values were invalid`, declara en `--attribute-definitions` **todos** los atributos que son clave del índice; si el índice no devuelve ítems recién escritos, espera un instante y repite (consistencia eventual).
 
-### Tema 8: Servicios GCP que completan el recorrido · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: crear buckets y manipular objetos en Google Cloud Storage emulado localmente en Floci (`:4588`) mediante `gcloud storage`, configurando explícitamente el override de endpoint y el token local para evitar autenticaciones reales contra Google Cloud. Prerrequisitos: Módulo 8 completo.
-
-**Problema real:** Aunque muchos SDK de GCP respetan `STORAGE_EMULATOR_HOST`, la CLI moderna `gcloud storage` lo ignora y exige OAuth2 contra Google si no se fijan explícitamente `CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE`, `CLOUDSDK_CORE_PROJECT` y `CLOUDSDK_AUTH_ACCESS_TOKEN`.
-
-**Modelo mental:** Al trabajar con GCP emulado en Floci, el cliente SDK y la CLI `gcloud` tienen rutas de configuración distintas: `floci gcp env` prepara `STORAGE_EMULATOR_HOST` para aplicaciones, mientras que `CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE=http://localhost:4588/` redirige la CLI `gcloud storage` hacia el mismo puerto local.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  Mobile["Aplicación del repartidor"] -->|"evidencia.json"| Storage["Blob Storage o Cloud Storage"]
-  Storage -->|"URI + id del envío"| Event["Service Bus o Pub/Sub"]
-  Event --> Worker["Procesador"]
-  Worker --> Verify["Hash, metadatos y estado"]
-```
-
-1. **Subida de evidencia a almacenamiento de objetos:** La aplicación móvil del repartidor deposita `evidencia.json` en `Blob Storage` (Azure) o `Cloud Storage` (GCP), desacoplando el almacenamiento del archivo del resto del flujo.
-2. **Notificación por mensajería ligera:** En lugar de enviar el archivo entero por la cola, se publica un evento liviano con la `URI` y el `id del envío` hacia `Service Bus` o `Pub/Sub`.
-3. **Procesamiento y verificación asíncrona:** El procesador consume el evento, recupera la evidencia desde la URI y valida su hash, metadatos y transición de estado, demostrando el mismo patrón cloud con servicios equivalentes en Azure y GCP.
-
-#### Conceptos clave
-- **Google Cloud Storage (GCS):** Servicio de almacenamiento de objetos de GCP donde los recursos globales se direccionan mediante URIs `gs://<bucket>/<ruta>`.
-- **`CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE`:** Variable de entorno de `gcloud` que sobrescribe la URL de API de Cloud Storage para apuntar a un servidor local.
-- **Proyecto local (`CLOUDSDK_CORE_PROJECT`):** Identificador lógico requerido por GCP para agrupar buckets y cuotas dentro de la sesión de trabajo emulada.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Exportar únicamente `eval "$(floci gcp env)"` sin `CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE` ni `CLOUDSDK_AUTH_ACCESS_TOKEN`, provocando que `gcloud storage buckets create` abra el navegador pidiendo login OAuth de Google o falle por falta de facturación en un proyecto real.
-
-```bash
-export CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE=http://localhost:4588/   # gcloud ignora STORAGE_EMULATOR_HOST
-export CLOUDSDK_CORE_PROJECT=floci-local CLOUDSDK_AUTH_ACCESS_TOKEN=floci
-mkdir gcp-storage
-cd gcp-storage
-printf '{"envio":"RF-102","estado":"en-ruta"}
-' > evento.json
-gcloud storage buckets create gs://demo-local
-gcloud storage cp evento.json gs://demo-local/eventos/RF-102.json
-gcloud storage ls gs://demo-local/eventos/
-gcloud storage cp gs://demo-local/eventos/RF-102.json recuperado.json
-cmp evento.json recuperado.json
-```
-
-```bash
-eval "$(floci gcp env)"
-export CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE=http://localhost:4588/   # gcloud ignora STORAGE_EMULATOR_HOST
-export CLOUDSDK_CORE_PROJECT=floci-local CLOUDSDK_AUTH_ACCESS_TOKEN=floci
-mkdir gcp-storage && cd gcp-storage
-printf '{"envio":"RF-102","estado":"en-ruta"}
-' > evento.json
-gcloud storage buckets create gs://demo-local
-gcloud storage cp evento.json gs://demo-local/eventos/RF-102.json
-gcloud storage cp gs://demo-local/eventos/RF-102.json recuperado.json
-cmp evento.json recuperado.json
-```
-
-#### Ejercicio verificable 8
-Ejecuta `gcloud storage ls gs://demo-local/eventos/` y `gcloud storage cat gs://demo-local/eventos/RF-102.json` tras completar la subida y descarga en `gcp-storage`.
-
-**Respuesta esperada:** `gcloud storage ls` lista `gs://demo-local/eventos/RF-102.json`, `gcloud storage cat` imprime `{"envio":"RF-102","estado":"en-ruta"}` y `cmp evento.json recuperado.json` retorna código `0`.
-
-</details>
-
-### Tema 9: floci-ui — explorador visual multi-nube · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: desplegar `floci-ui` como interfaz visual complementaria conectada al runtime local de Floci (`4566`/`4577`/`4588`), crear un secreto mediante CLI en Secrets Manager y modificarlo desde el editor JSON clave-valor de la UI verificando que ambos comparten el mismo estado vivo. Prerrequisitos: Temas 1 a 3 de este módulo.
-
-**Problema real:** Depurar pipelines locales únicamente con comandos `aws ... list` y `describe` vuelve lento inspeccionar colas, secretos JSON o ítems DynamoDB cuando varios microservicios escriben datos simultáneamente.
-
-**Modelo mental:** `floci-ui` es un cliente visual desacoplado (sin base de datos propia) que consulta las mismas APIs locales de Floci que usa la CLI, Terraform o tu SDK; cualquier cambio efectuado en la interfaz gráfica modifica el estado real en tiempo real y viceversa.
-
-#### LA IDEA EN UNA FRASE
-**Al finalizar vas a conectar floci-ui (el panel oficial, un repositorio separado del propio Floci) al runtime local que ya tenés corriendo, crear un secreto en Secrets Manager desde CLI, y editarlo visualmente con el editor JSON clave-valor de la UI — confirmando que ambas vías operan sobre el mismo estado real, no datos de muestra.**
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-  CLI["AWS CLI / SDK / Terraform"] --> F["Floci (puerto 4566)"]
-  UI["floci-ui (proyecto aparte)"] --> F
-  F --> E["Mismo estado real: buckets, tablas, secretos, colas"]
-```
-
-1. **Mismo servidor, dos interfaces de acceso:** Tanto tus comandos de `AWS CLI / SDK / Terraform` como la aplicación visual `floci-ui` (ejecutada como proyecto aparte) apuntan al mismo servidor `Floci` en el puerto `4566`.
-2. **Fuente única de verdad:** No existe sincronización ni estado duplicado: cualquier bucket, tabla DynamoDB, secreto o cola SQS que creas por CLI aparece inmediatamente al refrescar `floci-ui`, y viceversa.
-3. **Utilidad didáctica y de depuración:** Puedes automatizar la creación con Terraform o scripts mientras inspeccionas visualmente mensajes, items y metadatos sin memorizar decenas de flags de consulta.
-
-#### Conceptos clave
-- **`floci-ui`:** Panel web independiente del núcleo de Floci que ofrece exploración visual y edición interactiva sobre los recursos emulados en ejecución.
-- **Secrets Manager:** Servicio AWS destinado a almacenar, rotar y auditar credenciales o claves de API en formato de cadena o JSON estructurado.
-- **Fuente única de verdad (Single Source of Truth):** Principio por el cual CLI, SDK y UI leen y escriben sobre el mismo almacén de estado sin copias caché divergentes.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Clonar `floci-ui` dentro del mismo directorio de trabajo de otro proyecto Git o levantar `docker compose up` antes de haber iniciado `floci start`, obteniendo una UI vacía incapaz de conectarse al puerto `4566`.
-
-```bash
-# en una carpeta aparte, fuera de este repo
-git clone https://github.com/floci-io/floci-ui
-cd floci-ui
-docker compose up
-```
-
-```bash
-aws secretsmanager create-secret --name reparto/api-key --secret-string '{"key":"valor-inicial"}'
-```
-
-#### Ejercicio verificable 9
-Tras crear el secreto `reparto/api-key` por CLI, ábrelo en `floci-ui`, cambia el valor de `"key"` a `"valor-editado-ui"`, guarda y consulta de nuevo desde la terminal con `aws secretsmanager get-secret-value --secret-id reparto/api-key --query SecretString --output text`.
-
-**Respuesta esperada:** La CLI imprime `{"key":"valor-editado-ui"}`, confirmando de forma verificable que la edición en `floci-ui` actualizó el mismo estado consultado por AWS CLI.
-
-</details>
-
-### Tema 10: Laboratorios oficiales reconstruidos en español · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: ejecutar un laboratorio práctico completo estilo 101 en español creando un bucket, subiendo un manifiesto, generando una URL prefirmada de S3 con expiración corta (`30` segundos) y validando con `curl` su transición de acceso permitido a expirado, dejando el entorno limpio al finalizar. Prerrequisitos: Docker y terminal; verifica `docker --version`.
-
-**Problema real:** Compartir objetos privados de S3 abriendo el bucket al público expone datos sensibles de clientes; sin embargo, generar URLs prefirmadas sin probar su tiempo real de expiración deja enlaces válidos más tiempo del necesario o falla por desfase de reloj.
-
-**Modelo mental:** Una URL prefirmada (`presign`) delega temporalmente los permisos de quien la firma dentro de parámetros criptográficos en la query string (`X-Amz-Expires`), de modo que S3 permite un `GET` HTTP anónimo únicamente mientras la ventana temporal siga vigente.
-
-#### Conceptos clave
-- **URL prefirmada (Presigned URL):** Enlace HTTP temporal firmado con credenciales IAM que otorga acceso acotado de lectura o escritura a un objeto privado de S3 sin hacer público el bucket.
-- **`--expires-in`:** Parámetro de `aws s3 presign` que fija en segundos la validez exacta de la firma desde el momento de su generación.
-- **Limpieza idempotente (`rb --force`):** Eliminación completa de un bucket junto con todos sus objetos al concluir una prueba para no contaminar laboratorios posteriores.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Envolver un script de prueba sin bloque de limpieza o probar una URL prefirmada con `--expires-in 30` después de más de 30 segundos de pausa en terminal, confundiendo una expiración normal (`403`) con un error de conectividad en Floci.
-
-```bash
-mkdir floci-lab && cd floci-lab
-eval "$(floci env)"
-# guarda aquí el bloque «Practícalo tú» como tema-10-s3-101.sh
-bash tema-10-s3-101.sh | tee lab.md
-aws s3 rb s3://demo-101 --force   # limpieza
-```
-
-```bash
-# archivo: tema-10-s3-101.sh — ejecutar con: bash tema-10-s3-101.sh
-aws s3 mb s3://demo-101
-echo "manifiesto de prueba" > manifiesto.txt
-aws s3 cp manifiesto.txt s3://demo-101/
-URL=$(aws s3 presign s3://demo-101/manifiesto.txt --expires-in 30)
-curl -s -o /dev/null -w "%{http_code}
-" "$URL"
-sleep 31
-curl -s -o /dev/null -w "%{http_code}
-" "$URL"
-```
-
-#### Ejercicio verificable 10
-Ejecuta `bash tema-10-s3-101.sh | tee lab.md`, revisa los dos códigos HTTP registrados en `lab.md` y ejecuta al final `aws s3 rb s3://demo-101 --force` confirmando con `aws s3 ls` que el bucket fue eliminado.
-
-**Respuesta esperada:** El archivo `lab.md` muestra primero código `200` antes de los 30 segundos y código `403` tras el `sleep 31`, y `aws s3 ls` ya no lista `demo-101`.
-
-</details>
-
-### Tema 11: Límites y transferencia a producción · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: construir una matriz técnica de límites para decidir con rigor qué aspectos de una arquitectura se validan por completo en Floci (contratos SDK/CLI) y cuáles exigen validación obligatoria en una cuenta cloud real (latencia multi-región, SCPs organizacionales y facturación). Prerrequisitos: Docker y Node.js; verifica `node --version`.
-
-**Problema real:** Confiar ciegamente en que "todo pasa en el emulador local, así que funcionará igual en producción" oculta fallos graves de permisos IAM reales, límites de cuotas de servicio, propagación DNS multi-región o costos ocultos de transferencia.
-
-**Modelo mental:** Un emulador local valida la **sintaxis, contratos de API e integración funcional** rápida y gratuitamente; la cuenta cloud real valida la **física de red, políticas organizacionales (SCPs), límites de cuota y facturación real**. Ambos niveles se complementan, no se sustituyen.
-
-#### Conceptos clave
-- **Paridad funcional:** Grado en que un emulador reproduce exactamente las peticiones, validaciones y respuestas de la API real de un proveedor cloud.
-- **SCP (Service Control Policy):** Política organizacional de AWS Organizations que impone límites máximos de permisos sobre cuentas miembro completas, difícil de emular fielmente en local.
-- **Matriz de riesgo de transferencia:** Tabla de decisión que clasifica cada capacidad técnica según si queda cubierta localmente o requiere prueba en nube real y el impacto de omitirla.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Promover código a producción sin probar nunca políticas IAM restrictivas reales o límites de tamaño de payload/latencia en nube real, porque el emulador local suele ser más permisivo con credenciales `test` y latencias de `localhost`.
-
-```bash
-mkdir floci-limits && cd floci-limits
-# guarda aquí el bloque «Practícalo tú» como tema-11-matriz-de-limites.sh
-bash tema-11-matriz-de-limites.sh
-```
-
-```bash
-# archivo: tema-11-matriz-de-limites.sh — ejecutar con: bash tema-11-matriz-de-limites.sh
-cat <<'EOF' > matriz-limites.md
-| Capacidad | Validado localmente | Requiere nube real | Riesgo si se omite |
-|---|---|---|---|
-| Contrato SDK/CLI de S3 | Sí | No | Bajo |
-| Latencia multi-región | No | Sí | Medio |
-| IAM organizacional y SCPs | No | Sí | Alto |
-| Facturación real | No | Sí | Alto |
-EOF
-cat matriz-limites.md
-```
-
-#### Ejercicio verificable 11
-Amplía `tema-11-matriz-de-limites.sh` añadiendo dos filas propias de tu arquitectura Reparto (por ejemplo `Políticas IAM de mínimo privilegio` y `Flujo SQS + Lambda local`) y vuelve a ejecutar el script generando `matriz-limites.md`.
-
-**Respuesta esperada:** `cat matriz-limites.md` imprime la tabla Markdown completa con 6 filas de capacidades, indicando claramente para cada una si se valida localmente, si requiere nube real y su nivel de riesgo asociado.
-
-</details>
-
-#### Detecta el error
-No se configuran presupuestos ni alertas de facturación, y un bucle o recurso olvidado multiplica la factura mensual.
-
+**Para ir más allá:** [Guía de DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Palabras reservadas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html) · [Diseño con claves](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html) · [Índices secundarios](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)

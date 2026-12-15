@@ -110,125 +110,48 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 11,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Instalación en macOS, Linux y Windows",
+     "title": "Tablas, claves e ítems",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-instalacion-en-macos-linux-y-windows"
+      "fragment": "tema-1-tablas-claves-e-items"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Modelo mental de la plataforma",
+     "title": "Clave de ordenación: consultar con Query",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-modelo-mental-de-la-plataforma"
+      "fragment": "tema-2-clave-de-ordenacion-consultar-con-query"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "AWS CLI y SDK, Azure CLI y SDK, GCP CLI y SDK",
+     "title": "Escrituras seguras: update, condiciones y transacciones",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-aws-cli-y-sdk-azure-cli-y-sdk-gcp-cli-y-sdk"
+      "fragment": "tema-3-escrituras-seguras-update-condiciones-y-transacciones"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Configuración avanzada y ciclo de vida",
+     "title": "Índices secundarios y diseño de tablas",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 4,
-      "fragment": "tema-4-configuracion-avanzada-y-ciclo-de-vida"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Automatización, UI y agentes",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 5,
-      "fragment": "tema-5-automatizacion-ui-y-agentes"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Servicios AWS incorporados en la documentación actual",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 6,
-      "fragment": "tema-6-servicios-aws-incorporados-en-la-documentacion-actual"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Servicios Azure que completan el recorrido",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 7,
-      "fragment": "tema-7-servicios-azure-que-completan-el-recorrido"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Servicios GCP que completan el recorrido",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 8,
-      "fragment": "tema-8-servicios-gcp-que-completan-el-recorrido"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "floci-ui — explorador visual multi-nube",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 9,
-      "fragment": "tema-9-floci-ui-explorador-visual-multi-nube"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Laboratorios oficiales reconstruidos en español",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 10,
-      "fragment": "tema-10-laboratorios-oficiales-reconstruidos-en-espanol"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Límites y transferencia a producción",
-     "status": "actual",
-     "current": {
-      "module": "2",
-      "order": 11,
-      "fragment": "tema-11-limites-y-transferencia-a-produccion"
+      "fragment": "tema-4-indices-secundarios-y-diseno-de-tablas"
      },
      "sources": [],
      "courseSources": []

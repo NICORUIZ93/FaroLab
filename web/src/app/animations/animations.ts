@@ -184,6 +184,7 @@ import { KM18_APPLICATION, KM18_CICLO, KM18_INSTALAR, KM18_REVERTIR } from './co
 import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/kubernetes-m19';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
+import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1219,4 +1220,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl01-prefijos': { title: ANIMATION_TITLES['fl01-prefijos'], component: CodigoVivoComponent, inputs: { config: FL01_PREFIJOS } },
   'fl01-versionado': { title: ANIMATION_TITLES['fl01-versionado'], component: CodigoVivoComponent, inputs: { config: FL01_VERSIONADO } },
   'fl01-compartir': { title: ANIMATION_TITLES['fl01-compartir'], component: CodigoVivoComponent, inputs: { config: FL01_COMPARTIR } },
+  'fl02-items': { title: ANIMATION_TITLES['fl02-items'], component: CodigoVivoComponent, inputs: { config: FL02_ITEMS } },
+  'fl02-query': { title: ANIMATION_TITLES['fl02-query'], component: CodigoVivoComponent, inputs: { config: FL02_QUERY } },
+  'fl02-escrituras': { title: ANIMATION_TITLES['fl02-escrituras'], component: CodigoVivoComponent, inputs: { config: FL02_ESCRITURAS } },
+  'fl02-indices': { title: ANIMATION_TITLES['fl02-indices'], component: CodigoVivoComponent, inputs: { config: FL02_INDICES } },
 };
