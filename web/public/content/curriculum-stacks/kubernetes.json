@@ -214,37 +214,48 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "startupProbe, readinessProbe y livenessProbe: qué hace exactamente cada una",
+     "title": "ConfigMaps como variables de entorno",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 1,
-      "fragment": "tema-1-startupprobe-readinessprobe-y-livenessprobe-que-hace-exactamente-cada-una"
+      "fragment": "tema-1-configmaps-como-variables-de-entorno"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Requests, Limits y clases QoS (Guaranteed, Burstable, BestEffort)",
+     "title": "ConfigMaps como archivos y cambios en caliente",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-requests-limits-y-clases-qos-guaranteed-burstable-besteffort"
+      "fragment": "tema-2-configmaps-como-archivos-y-cambios-en-caliente"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Apagado sin cortes (Zero-Downtime): preStop hook y terminationGracePeriodSeconds",
+     "title": "Secrets: datos sensibles y sus límites reales",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-apagado-sin-cortes-zero-downtime-prestop-hook-y-terminationgraceperiodseconds"
+      "fragment": "tema-3-secrets-datos-sensibles-y-sus-limites-reales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Configuración inmutable y actualizaciones seguras",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-configuracion-inmutable-y-actualizaciones-seguras"
      },
      "sources": [],
      "courseSources": []

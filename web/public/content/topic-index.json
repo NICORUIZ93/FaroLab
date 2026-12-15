@@ -5538,16 +5538,20 @@
     ],
     "4": [
       {
-        "title": "startupProbe, readinessProbe y livenessProbe: qué hace exactamente cada una",
-        "fragment": "tema-1-startupprobe-readinessprobe-y-livenessprobe-que-hace-exactamente-cada-una"
+        "title": "ConfigMaps como variables de entorno",
+        "fragment": "tema-1-configmaps-como-variables-de-entorno"
       },
       {
-        "title": "Requests, Limits y clases QoS (Guaranteed, Burstable, BestEffort)",
-        "fragment": "tema-2-requests-limits-y-clases-qos-guaranteed-burstable-besteffort"
+        "title": "ConfigMaps como archivos y cambios en caliente",
+        "fragment": "tema-2-configmaps-como-archivos-y-cambios-en-caliente"
       },
       {
-        "title": "Apagado sin cortes (Zero-Downtime): preStop hook y terminationGracePeriodSeconds",
-        "fragment": "tema-3-apagado-sin-cortes-zero-downtime-prestop-hook-y-terminationgraceperiodseconds"
+        "title": "Secrets: datos sensibles y sus límites reales",
+        "fragment": "tema-3-secrets-datos-sensibles-y-sus-limites-reales"
+      },
+      {
+        "title": "Configuración inmutable y actualizaciones seguras",
+        "fragment": "tema-4-configuracion-inmutable-y-actualizaciones-seguras"
       }
     ],
     "5": [

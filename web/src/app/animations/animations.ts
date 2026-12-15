@@ -166,6 +166,7 @@ import { KM00_CLUSTER, KM00_PRIMER_DESPLIEGUE, KM00_QUE_ES, KM00_RECONCILIACION 
 import { KM01_CICLO, KM01_INTERACTUAR, KM01_MULTICONTENEDOR, KM01_POD } from './codigo-vivo/kubernetes-m01';
 import { KM02_ESTRATEGIAS, KM02_REPLICASET, KM02_ROLLBACK, KM02_ROLLING } from './codigo-vivo/kubernetes-m02';
 import { KM03_CLUSTERIP, KM03_DEPURAR, KM03_DNS, KM03_EXTERNO } from './codigo-vivo/kubernetes-m03';
+import { KM04_CONFIGMAP_ARCHIVOS, KM04_CONFIGMAP_ENV, KM04_INMUTABLE, KM04_SECRETS } from './codigo-vivo/kubernetes-m04';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1129,4 +1130,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km03-dns': { title: ANIMATION_TITLES['km03-dns'], component: CodigoVivoComponent, inputs: { config: KM03_DNS } },
   'km03-externo': { title: ANIMATION_TITLES['km03-externo'], component: CodigoVivoComponent, inputs: { config: KM03_EXTERNO } },
   'km03-depurar': { title: ANIMATION_TITLES['km03-depurar'], component: CodigoVivoComponent, inputs: { config: KM03_DEPURAR } },
+  'km04-configmap-env': { title: ANIMATION_TITLES['km04-configmap-env'], component: CodigoVivoComponent, inputs: { config: KM04_CONFIGMAP_ENV } },
+  'km04-configmap-archivos': { title: ANIMATION_TITLES['km04-configmap-archivos'], component: CodigoVivoComponent, inputs: { config: KM04_CONFIGMAP_ARCHIVOS } },
+  'km04-secrets': { title: ANIMATION_TITLES['km04-secrets'], component: CodigoVivoComponent, inputs: { config: KM04_SECRETS } },
+  'km04-inmutable': { title: ANIMATION_TITLES['km04-inmutable'], component: CodigoVivoComponent, inputs: { config: KM04_INMUTABLE } },
 };

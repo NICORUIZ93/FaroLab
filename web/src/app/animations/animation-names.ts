@@ -954,4 +954,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km03-dns': 'Kubernetes: DNS del clúster y headless',
   'km03-externo': 'Kubernetes: NodePort y LoadBalancer',
   'km03-depurar': 'Kubernetes: depurar un Service',
+  'km04-configmap-env': 'Kubernetes: ConfigMap como variables de entorno',
+  'km04-configmap-archivos': 'Kubernetes: ConfigMap como archivos',
+  'km04-secrets': 'Kubernetes: Secrets y sus límites',
+  'km04-inmutable': 'Kubernetes: configuración inmutable con rollback',
 };
