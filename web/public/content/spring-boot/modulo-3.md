@@ -2,6 +2,8 @@
 
 **Objetivo:** guardar los pedidos de `reparto-api` en PostgreSQL: levantar la base con Docker Compose desde Spring Boot, conectarte con `DataSource` y `JdbcClient`, crear las tablas con migraciones de Flyway, escribir un repositorio con SQL y deshacer cambios con `@Transactional`.
 
+**Punto de partida:** si vienes del capítulo 2, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap2.zip`](/starters/reparto-api-cap2.zip) (el proyecto tal como queda al final del capítulo 2, compilado y comprobado), descomprímelo con `unzip reparto-api-cap2.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1).
+
 **Para practicar:** sigue en `~/reparto-api` (capítulo 2). Necesitas Docker: instala **Docker Desktop** (Windows y macOS) o Docker Engine con el plugin de Compose (Linux) y comprueba con `docker compose version`. Docker debe estar abierto cuando arranques la aplicación.
 
 ## Aprende construyendo

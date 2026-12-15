@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir un job de Spring Batch que lea un archivo CSV de pedidos, calcule la tarifa de cada uno, los guarde en la base de datos por chunks, se reinicie desde donde falló y entender por qué un job terminado no se vuelve a ejecutar con los mismos parámetros.
 
+**Punto de partida:** este capítulo empieza un proyecto nuevo desde cero (tema 1), así que no necesitas los capítulos anteriores. Necesitas JDK 25 (capítulo 0, tema 1) y Docker (capítulo 3).
+
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1, para que el lote no se mezcle con la API web; guarda el del capítulo 12 en otra carpeta. En el capítulo 18 todo se junta. Las líneas del log son largas: aquí se muestran solo las que importan, copiadas tal cual.
 
 ## Aprende construyendo

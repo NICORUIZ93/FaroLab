@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir el esquema GraphQL de los pedidos, responder consultas con `@QueryMapping`, resolver campos con `@SchemaMapping`, crear pedidos con `@MutationMapping`, evitar el problema N+1 con `@BatchMapping` y reconocer el error de pedir un campo que no está en el esquema.
 
+**Punto de partida:** este capítulo empieza un proyecto nuevo desde cero (tema 1), así que no necesitas los capítulos anteriores. Necesitas JDK 25 (capítulo 0, tema 1) y Docker (capítulo 3).
+
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Deja la aplicación corriendo (`./gradlew bootRun`) y ejecuta los `curl` en otra terminal; después de cambiar un archivo, reiníciala. Los pedidos viven en memoria: al reiniciar vuelven a ser los tres del principio.
 
 ## Aprende construyendo

@@ -2,6 +2,8 @@
 
 **Objetivo:** leer la configuración de `reparto-api` en un record tipado y validado, y ver por dentro la aplicación encendida: su salud y su información con Actuator, sus métricas con Micrometer (incluido un contador propio) y sus logs en formato JSON.
 
+**Punto de partida:** si vienes del capítulo 6, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap6.zip`](/starters/reparto-api-cap6.zip) (el proyecto tal como queda al final del capítulo 6, compilado y comprobado), descomprímelo con `unzip reparto-api-cap6.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` tal como quedó en el capítulo 6. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa, detén la aplicación con Ctrl+C, vuelve a arrancarla con `./gradlew bootRun --args='--spring.profiles.active=dev'` (el perfil `dev` del capítulo 6) y, en otra terminal, ejecuta los `curl` del ejemplo. Las rutas protegidas llevan `-u operador:operador123`: el usuario de HTTP Basic del capítulo 6. Los números de pedido y las horas serán otros en tu equipo.
 
 ## Aprende construyendo

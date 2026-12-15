@@ -2,6 +2,8 @@
 
 **Objetivo:** construir la API de pedidos de `reparto-api` con Spring Web MVC: rutas con `@RequestMapping`, datos en la URL con `@PathVariable` y `@RequestParam`, pedidos nuevos con `@RequestBody` y records, códigos de estado con `ResponseEntity`, validación con `@Valid` y errores claros con `ProblemDetail`.
 
+**Punto de partida:** si vienes del capítulo 1, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap1.zip`](/starters/reparto-api-cap1.zip) (el proyecto tal como queda al final del capítulo 1, compilado y comprobado), descomprímelo con `unzip reparto-api-cap1.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1).
+
 **Para practicar:** sigue en `~/reparto-api` (capítulo 1). Arranca siempre con el perfil `dev` para tener los pedidos de ejemplo: `./gradlew bootRun --args='--spring.profiles.active=dev'`. Los `curl` van en otra terminal. En Windows (PowerShell), escribe `curl.exe` y cambia las comillas simples del JSON por comillas dobles escapadas, o usa Git Bash.
 
 ## Aprende construyendo

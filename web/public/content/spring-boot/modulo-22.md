@@ -2,6 +2,8 @@
 
 **Objetivo:** organizar `reparto-api` en módulos por paquete con Spring Modulith, comprobar sus reglas con `ApplicationModules.verify()`, comunicar módulos con eventos, empaquetar la aplicación en una imagen Docker por capas, arrancarla más rápido con CDS y reconocer el error de usar una clase interna de otro módulo.
 
+**Punto de partida:** este capítulo empieza un proyecto nuevo desde cero (tema 1), así que no necesitas los capítulos anteriores. Necesitas JDK 25 (capítulo 0, tema 1) y Docker (capítulo 3).
+
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Para los temas 5 y 6 necesitas Docker instalado y corriendo. La arquitectura hexagonal, otra forma de separar el código, se estudia en el curso Clean Code; aquí los módulos son simplemente paquetes.
 
 ## Aprende construyendo

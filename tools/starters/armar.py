@@ -24,8 +24,8 @@ for n in range(desde, hasta + 1):
                 escritos[m.group(1)] = ('\n'.join(lineas[j + 1:k]) + '\n', n)
                 i = k
         i += 1
-for n, r in borrados: print(f'  cap. {n:>2}  borrado: {r}')
 for ruta, (codigo, n) in escritos.items():
     p = destino / ruta; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(codigo)
+for n, r in borrados: print(f'  cap. {n:>2}  borrado: {r}')
 print(f'{len(escritos)} archivos aplicados en {destino}')
 for ruta, (_, n) in sorted(escritos.items()): print(f'  cap. {n:>2}  {ruta}')

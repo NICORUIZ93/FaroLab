@@ -2,6 +2,8 @@
 
 **Objetivo:** proteger `reparto-api` con Spring Security: reglas con `SecurityFilterChain`, usuarios con claves en BCrypt, HTTP Basic, tokens JWT firmados por la misma aplicación con el resource server de OAuth2, CSRF y CORS bien configurados, y saber leer la diferencia entre un `401` y un `403`.
 
+**Punto de partida:** si vienes del capítulo 5, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap5.zip`](/starters/reparto-api-cap5.zip) (el proyecto tal como queda al final del capítulo 5, compilado y comprobado), descomprímelo con `unzip reparto-api-cap5.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** sigue en `~/reparto-api` (capítulo 5), con Docker abierto. En el tema 6 se usa `jq` para sacar el token del JSON (instálalo con `winget install jqlang.jq`, `brew install jq` o `sudo apt install jq`).
 
 ## Aprende construyendo

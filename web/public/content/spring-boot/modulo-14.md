@@ -2,6 +2,8 @@
 
 **Objetivo:** entender `Mono` y `Flux`, escribir controladores reactivos, llamar a otro servicio con `WebClient` (con timeout y respuesta de respaldo), guardar pedidos con R2DBC y reconocer el error de bloquear dentro del flujo reactivo.
 
+**Punto de partida:** este capítulo empieza un proyecto nuevo desde cero (tema 1), así que no necesitas los capítulos anteriores. Necesitas JDK 25 (capítulo 0, tema 1) y Docker (capítulo 3).
+
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Deja la aplicación corriendo en una terminal (`./gradlew bootRun`) y ejecuta los `curl` en otra. Después de cambiar un archivo, detén la aplicación con Ctrl+C y vuelve a arrancarla.
 
 ## Aprende construyendo

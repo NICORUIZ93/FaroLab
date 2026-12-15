@@ -3,6 +3,8 @@
 **Objetivo:** llamar a otro servicio por HTTP con `RestClient`, ponerle límites de tiempo, reintentar cuando falla con `@Retryable` de Spring Framework 7, guardar las respuestas en caché con `@Cacheable` y `@CacheEvict`, mover esa caché a Redis en Docker y reconocer el error del timeout que nunca llega.
 
 
+**Punto de partida:** si vienes del capítulo 8, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap8.zip`](/starters/reparto-api-cap8.zip) (el proyecto tal como queda al final del capítulo 8, compilado y comprobado), descomprímelo con `unzip reparto-api-cap8.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del capítulo 8 y una carpeta nueva, `servicio-zonas`, al lado de `reparto-api`. Necesitas tres terminales: una para el servicio de zonas, otra para `./gradlew bootRun` y otra para los `curl`. Cuando un ejemplo dice `java ServicioZonas.java lento 5`, detén el servicio con Ctrl+C y vuelve a arrancarlo así.
 
 ## Aprende construyendo

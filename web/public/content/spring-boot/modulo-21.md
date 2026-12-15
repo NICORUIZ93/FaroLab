@@ -2,6 +2,8 @@
 
 **Objetivo:** entender OAuth2 y OpenID Connect, levantar un servidor de autorización propio con Spring Authorization Server, proteger `reparto-api` como resource server que valida sus tokens, controlar cada método con `@PreAuthorize`, sacar los secretos del código y reconocer el error de un `issuer-uri` que no coincide.
 
+**Punto de partida:** este capítulo empieza un proyecto nuevo desde cero (tema 1), así que no necesitas los capítulos anteriores. Necesitas JDK 25 (capítulo 0, tema 1) y Docker (capítulo 3).
+
 **Para practicar:** dos proyectos nuevos, uno al lado del otro: `reparto-auth` (el servidor de autorización) y `reparto-api` (la API, mismo nombre y paquete del curso), generados como dice el tema 1; guarda el `reparto-api` del capítulo 12 en otra carpeta. Usa tres terminales: una por aplicación (`./gradlew bootRun` en cada carpeta) y otra para los `curl`. El token dura 5 minutos: si te sale 401 sin razón, pide otro.
 
 ## Aprende construyendo

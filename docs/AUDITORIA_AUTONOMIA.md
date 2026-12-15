@@ -1,6 +1,6 @@
 # Auditoría de autonomía de los cursos
 
-97 hallazgos.
+78 hallazgos (sin contar el encabezado). Spring Boot: capítulos 1–15, 21, 22 y 27 ya tienen «Punto de partida»; los 16–20 y 23–26 no dicen de qué proyecto parten y quedan por revisar a mano.
 
 Generado con `python3 tools/auditoria/autonomia.py --md docs/AUDITORIA_AUTONOMIA.md`. «sin punto de partida» es una sospecha del detector: cada caso se revisa a mano. Casos confirmados que el detector no ve: `kubernetes/modulo-1.md` construye `aurora-api` sin dar su código ni su Dockerfile.
 
@@ -74,30 +74,11 @@ Generado con `python3 tools/auditoria/autonomia.py --md docs/AUDITORIA_AUTONOMIA
 | matematicas-base | 7 | sin punto de partida | Así, \(r\angle\theta = r\,e^{j\theta}\). Ahora la regla del producto es la ley de exponentes del Capítulo 1: \(e^{j\theta_1}e^{j\theta_2} =  |
 | matematicas-base | 8 | sin punto de partida | Las identidades son igualdades que se cumplen para **cualquier** ángulo. No son una lista para memorizar: casi todas salen de la fórmula de  |
 | senales-sistemas | 12 | sin punto de partida | Ya tienes toda la base matemática, física, de circuitos y de transformadas. Continúa ahora con el curso principal: [Control 1 (Ogata), módul |
-| spring-boot | 1 | sin punto de partida | **Para practicar:** sigue en el proyecto `~/reparto-api` del capítulo 0. En cada ejemplo, escribe o reemplaza los archivos que aparecen con  |
-| spring-boot | 2 | sin punto de partida | 1. Arranca el proyecto del capítulo 1 con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `The following 1 profile is  |
-| spring-boot | 3 | sin punto de partida | 1. Arranca el proyecto del capítulo 2 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea el pedido de Marta Ruiz con el `P |
-| spring-boot | 4 | sin punto de partida | **Para practicar:** sigue en `~/reparto-api` (capítulo 3), con Docker abierto. La base conserva los pedidos del capítulo 3; si tus números d |
-| spring-boot | 5 | sin punto de partida | 1. Con Docker abierto, arranca el proyecto del capítulo 4 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta `curl -s l |
-| spring-boot | 6 | sin punto de partida | 1. Con Docker abierto, ejecuta `./gradlew test` en el proyecto del capítulo 5. Debes ver: las doce pruebas con `PASSED` y `BUILD SUCCESSFUL` |
-| spring-boot | 7 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` tal como quedó en el capítulo 6. En cada ejemplo, escribe o reemplaza los archivos que aparece |
-| spring-boot | 8 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` del capítulo 7. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta com |
-| spring-boot | 9 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` del capítulo 8 y una carpeta nueva, `servicio-zonas`, al lado de `reparto-api`. Necesitas tres |
-| spring-boot | 10 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` del capítulo 9 y, para el tema 4, el servicio de zonas en otra terminal. En cada ejemplo, escr |
-| spring-boot | 11 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` del capítulo 10. RabbitMQ corre en Docker: lo agregas a `compose.yaml` y Spring Boot lo arranc |
-| spring-boot | 12 | sin punto de partida | **Para practicar:** el proyecto `reparto-api` del capítulo 11. Kafka se agrega a `compose.yaml`; las herramientas de línea de comandos de Ka |
-| spring-boot | 13 | sin punto de partida | **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1, para que el lote |
-| spring-boot | 14 | sin punto de partida | **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del ca |
-| spring-boot | 15 | sin punto de partida | **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del ca |
-| spring-boot | 21 | sin punto de partida | **Para practicar:** dos proyectos nuevos, uno al lado del otro: `reparto-auth` (el servidor de autorización) y `reparto-api` (la API, mismo  |
-| spring-boot | 22 | sin punto de partida | **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del ca |
-| spring-boot | 27 | sin punto de partida | **Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). |
-| spring-microservices | 0 | OTRO CURSO | **Para practicar:** la carpeta `reparto-api` del curso de Spring Boot (solo para mirarla) y una carpeta nueva, `reparto-ms`, al lado de ella |
+| spring-microservices | 0 | OTRO CURSO | 3. **Descarga el proyecto de partida, [`reparto-api.zip`](/starters/reparto-api.zip)**, y descomprímelo en una carpeta de trabajo, por ejemp |
 | spring-microservices | 1 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 0, con Docker corriendo. El `compose.yaml` va en la raíz de `reparto-ms`; los coma |
 | spring-microservices | 2 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 1, con `docker compose up -d` hecho. Necesitas tres terminales en la raíz de `repa |
 | spring-microservices | 3 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 2. Kafka se agrega al `compose.yaml` de la raíz; sus herramientas vienen dentro de |
 | spring-microservices | 4 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 3, con `docker compose up -d` hecho. Desde este capítulo hay cinco procesos: empaq |
-| spring-microservices | 5 | OTRO CURSO | **Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá el `reparto-api` del curso anterior) |
 | spring-microservices | 5 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 4, con `docker compose up -d`, `config-server`, `eureka-server`, `conductores-serv |
 | spring-microservices | 6 | sin punto de partida | **Para practicar:** el proyecto `reparto-ms` del capítulo 5, con `docker compose up -d` en la raíz. Usa tres terminales en la carpeta `repar |
 | spring-microservices | 12 | sin punto de partida | 2. Observa qué pasa si por error el script reenvía dos veces esos 10 mensajes: gracias a la tabla `eventos_procesados` del módulo 10, los du |

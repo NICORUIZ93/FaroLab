@@ -2,6 +2,8 @@
 
 **Objetivo:** probar `reparto-api` en todas sus capas: reglas con JUnit 6 y AssertJ, la aplicación completa con `@SpringBootTest` y una base real de Testcontainers, los controladores con `@WebMvcTest`, `MockMvcTester` y `@MockitoBean`, y los repositorios con `@DataJpaTest`.
 
+**Punto de partida:** si vienes del capítulo 4, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap4.zip`](/starters/reparto-api-cap4.zip) (el proyecto tal como queda al final del capítulo 4, compilado y comprobado), descomprímelo con `unzip reparto-api-cap4.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** sigue en `~/reparto-api` (capítulo 4), con Docker abierto: Testcontainers lo usa para crear una base de datos nueva en cada ejecución de las pruebas. Las pruebas van en `src/test/java`, en el mismo paquete que la clase que prueban.
 
 ## Aprende construyendo

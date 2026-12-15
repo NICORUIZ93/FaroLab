@@ -2,6 +2,8 @@
 
 **Objetivo:** entender el proxy que Spring pone delante de tus beans, escribir un aspecto con `@Around` que mide el tiempo de los métodos, avisar que se creó un pedido con eventos (`@EventListener` y `@TransactionalEventListener`), programar una revisión periódica con `@Scheduled` y reconocer cuándo la autoinvocación salta el proxy.
 
+**Punto de partida:** si vienes del capítulo 7, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap7.zip`](/starters/reparto-api-cap7.zip) (el proyecto tal como queda al final del capítulo 7, compilado y comprobado), descomprímelo con `unzip reparto-api-cap7.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del capítulo 7. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa, reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta los `curl` en otra terminal (con `-u operador:operador123`, como en el capítulo 7). De los logs de `bootRun` se muestran solo las líneas que importan.
 
 ## Aprende construyendo

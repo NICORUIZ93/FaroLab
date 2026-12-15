@@ -3,6 +3,8 @@
 **Objetivo:** mandar los pedidos nuevos a otra parte del sistema por medio de RabbitMQ: declarar colas, exchanges y bindings, enviar con `RabbitTemplate`, recibir con `@RabbitListener`, mandar los mensajes en JSON, apartar los que no se pueden procesar en una cola de mensajes muertos y evitar el mensaje que se reintenta sin fin.
 
 
+**Punto de partida:** si vienes del capítulo 10, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap10.zip`](/starters/reparto-api-cap10.zip) (el proyecto tal como queda al final del capítulo 10, compilado y comprobado), descomprímelo con `unzip reparto-api-cap10.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del capítulo 10. RabbitMQ corre en Docker: lo agregas a `compose.yaml` y Spring Boot lo arranca con la aplicación. Los comandos `docker compose exec rabbitmq rabbitmqctl …` se ejecutan desde la carpeta `reparto-api`, con la aplicación encendida (`./gradlew bootRun --args='--spring.profiles.active=dev'`).
 
 ## Aprende construyendo

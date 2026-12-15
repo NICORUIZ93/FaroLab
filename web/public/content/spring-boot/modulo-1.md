@@ -2,6 +2,8 @@
 
 **Objetivo:** entender qué hace el contenedor de Spring, declarar beans con `@Component`, `@Service`, `@Configuration` y `@Bean`, recibirlos por el constructor, elegir entre dos con `@Primary` y `@Qualifier`, y configurar `reparto-api` con `application.yml` y perfiles.
 
+**Punto de partida:** si vienes del capítulo 0, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap0.zip`](/starters/reparto-api-cap0.zip) (el proyecto tal como queda al final del capítulo 0, compilado y comprobado), descomprímelo con `unzip reparto-api-cap0.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1).
+
 **Para practicar:** sigue en el proyecto `~/reparto-api` del capítulo 0. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y ejecuta los comandos desde esa carpeta. Para que un cambio se vea, detén la aplicación (`Ctrl+C`) y vuelve a arrancarla.
 
 ## Aprende construyendo

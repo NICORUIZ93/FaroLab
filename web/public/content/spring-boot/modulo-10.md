@@ -3,6 +3,8 @@
 **Objetivo:** sacar el trabajo lento de la petición con `@Async`, encender los hilos virtuales de Java 25 con una propiedad, consultar varias zonas en paralelo con `CompletableFuture`, llevar el MDC de los logs a los hilos de las tareas y reconocer por qué `@Async` no funciona dentro del mismo bean.
 
 
+**Punto de partida:** si vienes del capítulo 9, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap9.zip`](/starters/reparto-api-cap9.zip) (el proyecto tal como queda al final del capítulo 9, compilado y comprobado), descomprímelo con `unzip reparto-api-cap9.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del capítulo 9 y, para el tema 4, el servicio de zonas en otra terminal. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Mira con cuidado el nombre del hilo en cada log: es lo que este capítulo cambia.
 
 ## Aprende construyendo

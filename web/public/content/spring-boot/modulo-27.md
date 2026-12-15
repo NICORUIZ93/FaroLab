@@ -2,6 +2,8 @@
 
 **Objetivo:** terminar `reparto-api` con el flujo completo de un domicilio (crear, listar, asignar y entregar pedidos) con seguridad, persistencia en PostgreSQL, un evento al entregar y una prueba de punta a punta; ver `./gradlew test` en verde, recorrer todo el flujo con `bootRun` y `curl`, y correr la aplicación como imagen Docker.
 
+**Punto de partida:** si vienes del capítulo 12, sigue con tu proyecto (los capítulos 13 a 26 usan proyectos o ejemplos aparte). Si empiezas aquí, descarga [`reparto-api-cap12.zip`](/starters/reparto-api-cap12.zip) (el proyecto al final del capítulo 12, compilado y comprobado), descomprímelo con `unzip reparto-api-cap12.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (la base de datos de desarrollo y las pruebas lo usan). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los comandos desde la carpeta del proyecto.
 
 ## Aprende construyendo

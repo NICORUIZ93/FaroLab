@@ -3,6 +3,8 @@
 **Objetivo:** publicar los eventos de pedidos en Apache Kafka: crear un tópico con particiones, enviar con `KafkaTemplate`, leer con `@KafkaListener` en grupos de consumidores distintos, hacer un consumidor idempotente que no factura dos veces, no perder eventos con el patrón Transactional Outbox y sobrevivir a un mensaje que no se puede deserializar.
 
 
+**Punto de partida:** si vienes del capítulo 11, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap11.zip`](/starters/reparto-api-cap11.zip) (el proyecto tal como queda al final del capítulo 11, compilado y comprobado), descomprímelo con `unzip reparto-api-cap11.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** el proyecto `reparto-api` del capítulo 11. Kafka se agrega a `compose.yaml`; las herramientas de línea de comandos de Kafka vienen dentro del contenedor y se ejecutan con `docker compose exec kafka /opt/kafka/bin/...` desde la carpeta `reparto-api`.
 
 ## Aprende construyendo

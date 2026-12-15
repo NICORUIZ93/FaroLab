@@ -2,6 +2,8 @@
 
 **Objetivo:** cambiar el SQL escrito a mano por Spring Data JPA: mapear `Pedido` y `Conductor` como entidades, usar `JpaRepository`, consultas derivadas y `@Query`, paginar con `Pageable`, relacionar pedidos con conductores, detectar el problema N+1 contando las consultas y entender la `LazyInitializationException`.
 
+**Punto de partida:** si vienes del capítulo 3, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap3.zip`](/starters/reparto-api-cap3.zip) (el proyecto tal como queda al final del capítulo 3, compilado y comprobado), descomprímelo con `unzip reparto-api-cap3.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
+
 **Para practicar:** sigue en `~/reparto-api` (capítulo 3), con Docker abierto. La base conserva los pedidos del capítulo 3; si tus números de pedido son distintos, usa los tuyos en los `curl`.
 
 ## Aprende construyendo
