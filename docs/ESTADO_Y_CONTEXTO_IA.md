@@ -100,18 +100,18 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
 | **`angular`** | 35 / 35 | 272 | 44 (todos los capítulos menos M3–M5 tienen al menos una; M0, M3, M4, M5 con varias) | 87 % (796/915) | Migración v4 completa en M0–M34 (14 dic 2026): todos los ejemplos ejecutados en Angular 22.3.1 con build de producción y navegador real (M7 18/18, M8 19/19, M9 22/22, M10 18/18, M11 18/18, M12 19/19, M13 12/12, M14 19/19, M15 15/15, M16 19/19, M17 13/13, M18 23/23, M19 11/11, M20 22/22, M21 23/23, M22 21/21 con ng test, M23 10 pruebas Playwright + 3/3, M24 11/11 con login real, M25 4/4 + nginx en Docker, M26 17/17 con NgRx, M27 13/13, M28 12/12 con CDK, M29 9/9 con SSR real, M30 13/13 con teclado, M31 19/19, M32 con Nx 24.1.1 y Native Federation 22.3.0 reales, M33 14/14 en proyecto Expo, M34 15/15 + 5/5 pruebas). Todos con tablas «Entiende cada pieza». «Rompe y comprueba» en M13–M34 (M33 usa su tema 8). Capturas reales en todos los capítulos (14 dic). Comentarios de intención en M30–M34 (14 dic; 139 bloques, verificados de nuevo sin cambios). Herramientas de empresa (Regla 10) agregadas y probadas: ESLint/Prettier (M25 tema 8), cliente OpenAPI con ng-openapi-gen (M16 tema 7) y Storybook 11 (M27 tema 8). Pendiente menor: 145 bloques cortos sin comentario en M1–M29. Herramienta en `tools/verificador-angular/` |
 | **`docker`** | 20 / 20 | 80 | 80 (4 por capítulo) | — | Migración v4 completa en M0–M19 (15 dic 2026), de cero a nivel master: cada salida ejecutada con Docker Engine 29.10.1 (Compose 5.8, BuildKit 0.35) con `tools/verificador-docker/verif.py`; «Rompe y comprueba» probados. Curso autónomo: todo vive en `~/labs/docker/aurora`. M14 (GitHub Actions): los flujos se revisaron con actionlint y los scripts que llaman se ejecutaron; la ejecución dentro de GitHub no se pudo correr aquí. M16 tema 4 y M17 se verificaron en un motor con cgroup v1 (el script de M17 cubre v1 y v2) |
+| **`kubernetes`** | 20 / 20 | 80 | 80 (4 por capítulo) | — | Migración v4 completa en M0–M19 (15 dic 2026), de cero a nivel master: cada salida ejecutada en un clúster k3s v1.37.3 (un nodo, Traefik 3.7, metrics-server, local-path) con `tools/verificador-docker/verif.py`; Helm 4.3.3, cert-manager 1.21.3, Argo CD 3.6.6 (chart 10.20.12), Gitea 28.4, PostgreSQL 18 y PostgREST 16.8 reales. «Rompe y comprueba» probados. Curso autónomo: todo vive en `~/labs/kubernetes/aurora`. Nota honesta: el clúster de verificación corre en el espacio de trabajo en la nube (host con cgroup v1), no en Docker Desktop del Mac; los capítulos indican qué cambia en Docker Desktop/k3d (dirección de entrada, metrics-server). La imagen de redis de Argo CD se trajo por el espejo de Docker Hub porque ecr-public limitaba las descargas desde este entorno |
 
 ### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
 
 Divididos en dos bloques muy claros para priorizar:
 
-1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` ya migrado):**
+1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` y `kubernetes` ya migrados):**
    - `cloud` (36 módulos, 25 % comentados, 3 imgs)
    - `ciberseguridad` (16 módulos, promedio 623 palabras — demasiado corto, sin v4 ni capturas)
    - `ios` (15 módulos, 81 % comentados, 98 imgs — texto muy largo ~16.8k palabras/módulo sin formato v4)
    - `sql` (14 módulos, 5 % comentados, 0 imgs)
    - `linux` (13 módulos, 0 imgs)
-   - `kubernetes` (12 módulos, 24 % comentados, 0 imgs)
    - *Por qué importan:* aquí faltan laboratorios ejecutados reales (Floci, Docker Compose real, PostgreSQL/SQLite vivo, Kind/k3d, Swift/XCTest), Código Vivo y las 10 reglas de `ESTANDAR.md`.
 
 2. **Matemáticas, Física, Circuitos, Electrónica y Control (12 cursos — 119 módulos):**
@@ -127,7 +127,7 @@ Divididos en dos bloques muy claros para priorizar:
 | **P0 (Hecho hoy)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
 | **P1** | **Capturas + pruebas en caliente de `clean-code`** (Angular cerrado el 14 dic: M0–M34 verificado, «Rompe y comprueba», capturas, comentarios M30–M34 y herramientas de empresa) | clean-code tiene comentarios al 100 % pero 0 capturas |
 | **P1.5** | **Agregar capturas reales (`figures/*.png`) y re-verificar M3–M18 en `java`, `spring-boot` y `spring-microservices`** | Tienen 0 imágenes reales frente a `farologistica-360` y `flutter`; el alumno necesita ver evidencia visual de Swagger, métricas y endpoints vivos |
-| **P2** | **Migrar Software/Infra (`docker`, `sql`, `kubernetes`, `linux`, `cloud`, `ciberseguridad`, `ios`) a v4 real** | Cursos técnicos centrales con promedio bajo (ej. `ciberseguridad` 623 palabras) y sin `animacion` ni laboratorio probado paso a paso |
+| **P2** | **Migrar Software/Infra (`sql`, `linux`, `cloud`, `ciberseguridad`, `ios`; `docker` y `kubernetes` ya hechos) a v4 real** | Cursos técnicos centrales con promedio bajo (ej. `ciberseguridad` 623 palabras) y sin `animacion` ni laboratorio probado paso a paso |
 | **P3** | **Completar visual/práctica en Matemáticas, Circuitos, Electrónica y Control** (los visuales HTML ya están depurados: quedan 15 y todos enlazados) | Unificar la experiencia de talleres y cálculos verificados con Python/KaTeX sin romper las pruebas existentes de `academy.spec.ts` |
 
 ---
