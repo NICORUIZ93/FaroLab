@@ -3550,16 +3550,20 @@
     ],
     "1": [
       {
-        "title": "Crear la mini API de Tienda Aurora para contenerizar",
-        "fragment": "tema-1-crear-la-mini-api-de-tienda-aurora-para-contenerizar"
+        "title": "Los estados de un contenedor",
+        "fragment": "tema-1-los-estados-de-un-contenedor"
       },
       {
-        "title": "Escribir tu primer Dockerfile y entender cada instrucción (FROM, WORKDIR, COPY, CMD)",
-        "fragment": "tema-2-escribir-tu-primer-dockerfile-y-entender-cada-instruccion-from-workdir-copy-cmd"
+        "title": "Mirar adentro: logs, exec, top e inspect",
+        "fragment": "tema-2-mirar-adentro-logs-exec-top-e-inspect"
       },
       {
-        "title": "Proteger tu build con .dockerignore y probar tu imagen viva",
-        "fragment": "tema-3-proteger-tu-build-con-dockerignore-y-probar-tu-imagen-viva"
+        "title": "Copiar archivos y ver qué cambió: cp y diff",
+        "fragment": "tema-3-copiar-archivos-y-ver-que-cambio-cp-y-diff"
+      },
+      {
+        "title": "Reinicio automático y limpieza",
+        "fragment": "tema-4-reinicio-automatico-y-limpieza"
       }
     ],
     "2": [

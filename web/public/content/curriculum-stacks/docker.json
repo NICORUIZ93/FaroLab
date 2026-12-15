@@ -58,37 +58,48 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Crear la mini API de Tienda Aurora para contenerizar",
+     "title": "Los estados de un contenedor",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-crear-la-mini-api-de-tienda-aurora-para-contenerizar"
+      "fragment": "tema-1-los-estados-de-un-contenedor"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Escribir tu primer Dockerfile y entender cada instrucción (FROM, WORKDIR, COPY, CMD)",
+     "title": "Mirar adentro: logs, exec, top e inspect",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-escribir-tu-primer-dockerfile-y-entender-cada-instruccion-from-workdir-copy-cmd"
+      "fragment": "tema-2-mirar-adentro-logs-exec-top-e-inspect"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Proteger tu build con .dockerignore y probar tu imagen viva",
+     "title": "Copiar archivos y ver qué cambió: cp y diff",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-proteger-tu-build-con-dockerignore-y-probar-tu-imagen-viva"
+      "fragment": "tema-3-copiar-archivos-y-ver-que-cambio-cp-y-diff"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reinicio automático y limpieza",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-reinicio-automatico-y-limpieza"
      },
      "sources": [],
      "courseSources": []

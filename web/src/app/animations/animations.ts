@@ -143,6 +143,7 @@ import { FL21_BIOMETRIA_GATE, FL21_OAUTH_PKCE, FL21_REFRESH_MUTEX, FL21_SECURE_S
 import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LOCAL_CHANNELS } from './codigo-vivo/flutter-22';
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
+import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1014,4 +1015,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk00-hello-world': { title: ANIMATION_TITLES['dk00-hello-world'], component: CodigoVivoComponent, inputs: { config: DK00_HELLO_WORLD } },
   'dk00-interactivo': { title: ANIMATION_TITLES['dk00-interactivo'], component: CodigoVivoComponent, inputs: { config: DK00_INTERACTIVO } },
   'dk00-servidor': { title: ANIMATION_TITLES['dk00-servidor'], component: CodigoVivoComponent, inputs: { config: DK00_SERVIDOR } },
+  'dk01-estados': { title: ANIMATION_TITLES['dk01-estados'], component: CodigoVivoComponent, inputs: { config: DK01_ESTADOS } },
+  'dk01-mirar-adentro': { title: ANIMATION_TITLES['dk01-mirar-adentro'], component: CodigoVivoComponent, inputs: { config: DK01_MIRAR_ADENTRO } },
+  'dk01-cp-diff': { title: ANIMATION_TITLES['dk01-cp-diff'], component: CodigoVivoComponent, inputs: { config: DK01_CP_DIFF } },
+  'dk01-reinicio': { title: ANIMATION_TITLES['dk01-reinicio'], component: CodigoVivoComponent, inputs: { config: DK01_REINICIO } },
 };

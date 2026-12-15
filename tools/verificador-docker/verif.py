@@ -72,6 +72,8 @@ VOL = [
     (re.compile(r'\b\d+(\.\d+)?\s?(kB|MB|GB|B|KiB|MiB|GiB)\b'), '<TAM>'),
     (re.compile(r'\b(172|10)\.\d+\.\d+\.\d+\b'), '<IP>'),
     (re.compile(r'\[\d+/\w+/\d{4}:[\d:]+ [+-]\d{4}\]'), '<FECHA>'),
+    (re.compile(r'\d{4}/\d\d/\d\d \d\d:\d\d:\d\d'), '<FECHA>'), (re.compile(r'\b\d+#\d+'), '<N#N>'),
+    (re.compile(r'\b\d\d:\d\d:\d\d\b'), '<HORA>'), (re.compile(r'^\d{2,}(?=\s)'), '<PID>'),
     (re.compile(r'\s+'), ' '),
 ]
 def norm(s):
@@ -85,7 +87,9 @@ def compara(esperado, real):
     for l in esperado.split('\n'):
         if not l.strip() or l.strip() in ('...', '…') or any(x in l for x in IGNORAR): continue
         n = norm(l)
-        k = next((j for j in range(pos, len(reales)) if reales[j] == n or (len(n) > 25 and n in reales[j])), None)
+        ok = lambda j: reales[j] == n or (len(n) > 25 and n in reales[j])
+        k = next((j for j in range(pos, len(reales)) if ok(j)), None)
+        if k is None and any(ok(j) for j in range(len(reales))): continue  # mismo contenido, otro orden (stdout/stderr)
         if k is None: faltan.append(l)
         else: pos = k + 1
     return faltan

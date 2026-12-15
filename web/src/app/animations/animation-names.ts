@@ -862,4 +862,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk00-hello-world': 'Docker: docker run hello-world, primero descarga y luego usa la caché',
   'dk00-interactivo': 'Docker: entrar a un contenedor con -it y salir con exit',
   'dk00-servidor': 'Docker: Nginx en segundo plano con -d y el puerto publicado con -p',
+  'dk01-estados': 'Docker: Created, Up, Exited y borrado',
+  'dk01-mirar-adentro': 'Docker: logs, exec, top e inspect en un contenedor vivo',
+  'dk01-cp-diff': 'Docker: docker cp y docker diff',
+  'dk01-reinicio': 'Docker: --restart on-failure y unless-stopped',
 };

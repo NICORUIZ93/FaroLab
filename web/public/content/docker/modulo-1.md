@@ -1,224 +1,436 @@
-# Módulo 1: Tu propia imagen con Dockerfile y la aplicación Tienda Aurora
+# Módulo 1: Ciclo de vida: `ps`, `logs`, `exec`, `inspect`, `stop` y `rm`
+
+**Objetivo:** manejar un contenedor durante toda su vida: crearlo, arrancarlo, mirar qué hace por dentro, copiarle archivos, apagarlo, reiniciarlo solo cuando se cae y limpiarlo sin dejar basura.
+
+Trabajas en `~/labs/docker/aurora`, la carpeta del curso (capítulo 0). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los identificadores y las horas de tu máquina serán otros.
 
 ## Aprende construyendo
 
-### Tema 1: Crear la mini API de Tienda Aurora para contenerizar · Básico · 35 min
+### Tema 1: Los estados de un contenedor · Fundamentos · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear la carpeta `app/` dentro de `~/labs/docker/aurora-ops`: Mantiene tu código separado de scripts y manifiestos
-- escribir `app/package.json` y `app/server.mjs`: Responde `/health` y `/productos` en el puerto `PORT` (por defecto `3000`)
-- escuchar en `0.0.0.0` (no solo `127.0.0.1`): Imprescindible para que el tráfico que entra al contenedor llegue a tu app
+En el capítulo 0, `docker run` hizo todo de una vez. En realidad son varios pasos, y cada uno deja al contenedor en un **estado** distinto:
 
-**Problema real:** Aprender Docker solo corriendo `nginx` prefabricado no te enseña a empaquetar tu propio código ni sus dependencias.
+| Estado | Qué significa | Cómo se llega |
+|---|---|---|
+| `Created` | Existe (tiene nombre, capa escribible y configuración) pero su proceso nunca arrancó | `docker create` |
+| `Up` (running) | Su proceso principal está corriendo | `docker start` (o `docker run`) |
+| `Exited (N)` | Su proceso terminó; `N` es el **código de salida**: 0 = bien, otro número = error | El proceso acabó, o `docker stop` |
+| Borrado | Ya no existe; su capa escribible se perdió | `docker rm` |
 
-#### Cómo funciona
+`docker run` = `docker create` + `docker start` (y un `pull` antes si hace falta). Separarlos sirve cuando quieres preparar el contenedor ahora y arrancarlo después.
 
-```mermaid
-flowchart LR
-  Code["app/server.mjs"] --> Build["docker build"] --> Img["Imagen aurora/api:1.0"]
+Un contenedor detenido **no se pierde**: conserva su nombre, su configuración y los archivos que escribió. `docker start` lo vuelve a arrancar con todo eso. Solo `docker rm` lo borra de verdad.
+
+¿Cómo apaga Docker un contenedor? `docker stop` le envía al proceso principal la señal **SIGTERM** («termina, por favor»), le da 10 segundos para cerrar ordenado y, si no terminó, le manda **SIGKILL** (lo mata sin aviso). `docker kill` manda SIGKILL de una. Por eso `stop` es lo normal: deja que un servidor termine las peticiones en curso.
+
+#### Ejemplos
+
+```animacion
+dk01-estados
 ```
 
-1. **Crear la carpeta `app/` dentro de `~/labs/docker/aurora-ops`:** Mantiene tu código separado de scripts y manifiestos.
-2. **Escribir `app/package.json` y `app/server.mjs`:** Responde `/health` y `/productos` en el puerto `PORT` (por defecto `3000`).
-3. **Escuchar en `0.0.0.0` (no solo `127.0.0.1`):** Imprescindible para que el tráfico que entra al contenedor llegue a tu app.
+![Captura real: docker ps -a muestra el mismo contenedor «aurora-web» pasando por Created, Up y Exited (0)](./figures/m01-tema1-terminal.png)
 
-#### Conceptos clave
-- **`0.0.0.0`:** Indica al servidor que escuche en todas las interfaces de red del contenedor, no solo en su loopback privado.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `docker create` | Prepara el contenedor sin arrancarlo | Nada se rompe: `run` lo hace por ti, pero no puedes revisarlo antes de encenderlo |
+| `docker ps -a` | `ps` solo muestra los encendidos; `-a` muestra todos | Los contenedores detenidos parecen haber desaparecido |
+| Código de salida | Dice si el proceso terminó bien (0) o con error | No sabes si un contenedor `Exited` falló o simplemente acabó |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
-
-**Paso 1 — Prepara la carpeta o dependencia** (ejecuta en tu terminal):
+**Ejemplo 1 · Crear sin arrancar**
 
 ```bash
-mkdir -p app && echo '{"name":"aurora-api","type":"module"}' > app/package.json
+cd ~/labs/docker/aurora
+# create prepara el contenedor pero no lo arranca
+docker create --name aurora-web -p 8080:80 nginx:1.30-alpine
+docker ps -a --filter name=aurora-web --format '{{.Names}} · {{.Status}}'
 ```
 
-**Paso 2 — Escribe `app/server.mjs`** dentro de `~/labs/docker/aurora-ops`:
-
-```js
-import http from 'node:http';
-const port = Number(process.env.PORT ?? 3000);
-const server = http.createServer((req, res) => {
-  res.setHeader('Content-Type', 'application/json');
-  if (req.url === '/health') return res.end(JSON.stringify({ ok: true, app: 'aurora-ops' }));
-  res.end(JSON.stringify([{ sku: 'CAF-001', nombre: 'Cafe Origen', precio: 1490 }]));
-});
-server.listen(port, '0.0.0.0', () => console.log('Aurora API escuchando en :' + port));
+```salida
+1361af5c6ada1c5bd242c94622d7820903d52d3c13f67ac17a40422e1f75ad83
+aurora-web · Created
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+`docker create` devuelve el identificador del contenedor nuevo. Su estado es `Created`: existe, pero Nginx no está corriendo y el puerto 8080 todavía no responde.
+
+**Ejemplo 2 · Arrancar, detener y volver a arrancar**
 
 ```bash
-node --check app/server.mjs
+docker start aurora-web
+docker ps -a --filter name=aurora-web --format '{{.Names}} · {{.Status}}'
+# stop manda SIGTERM y espera a que Nginx cierre ordenado
+docker stop aurora-web
+docker ps -a --filter name=aurora-web --format '{{.Names}} · {{.Status}}'
+docker start aurora-web
+docker ps --filter name=aurora-web --format '{{.Names}} · {{.Status}}'
 ```
 
-Esta pequeña API será el corazón de tus Dockerfiles, volúmenes, redes, Compose y hardening durante todo el resto del curso.
-
-**Salida esperada:**
-```text
-Sin errores de sintaxis en app/server.mjs
+```salida
+aurora-web
+aurora-web · Up Less than a second
+aurora-web
+aurora-web · Exited (0) Less than a second ago
+aurora-web
+aurora-web · Up Less than a second
 ```
 
-> **Trampa común:** Escuchar únicamente en `127.0.0.1` dentro del contenedor: `docker run -p 3000:3000` fallará con conexión rechazada desde tu navegador.
+`start` y `stop` responden con el nombre del contenedor. Después del `stop`, el contenedor sigue en la lista (`Exited (0)`); el segundo `start` lo vuelve a encender, con el mismo nombre y el mismo puerto.
 
-**Si algo falla:**
-- **No tienes Node instalado en el host:** No pasa nada; en el siguiente tema Docker correrá `app/server.mjs` dentro de `node:22-alpine` sin necesitar Node en tu portátil.
+**Ejemplo 3 · Un contenedor que termina con error**
 
-#### Ejercicio verificable 1
-¿Por qué tu servidor dentro de un contenedor debe escuchar en `0.0.0.0` en lugar de `127.0.0.1`?
-
-**Respuesta esperada:** Para aceptar conexiones entrantes desde fuera del contenedor a través del puerto publicado con -p
-
-</details>
-
-### Tema 2: Escribir tu primer Dockerfile y entender cada instrucción (FROM, WORKDIR, COPY, CMD) · Básico · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- elegir imagen base mínima (`node:22-alpine`): Arranca rápido y ocupa poco espacio
-- definir `workdir /app`: Evita copiar archivos sueltos en la raíz `/`
-- compilar con `docker build -t aurora/api:1.0 ./app`: Genera tu propia imagen reutilizable
-
-**Problema real:** Meter archivos manualmente con `docker commit` crea imágenes imposibles de reproducir o auditar.
-
-#### Cómo funciona
-
-```mermaid
-flowchart TD
-  F["FROM node:22-alpine"] --> W["WORKDIR /app"] --> C["COPY package.json y server.mjs"] --> E["CMD ['node', 'server.mjs']"]
-```
-
-1. **Elegir imagen base mínima (`node:22-alpine`):** Arranca rápido y ocupa poco espacio.
-2. **Definir `WORKDIR /app`:** Evita copiar archivos sueltos en la raíz `/`.
-3. **Compilar con `docker build -t aurora/api:1.0 ./app`:** Genera tu propia imagen reutilizable.
-
-#### Conceptos clave
-- **`Dockerfile`:** Archivo de texto con instrucciones declarativas para construir una imagen Docker reproducible.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `app/Dockerfile`:
-
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package.json ./
-COPY server.mjs ./
-EXPOSE 3000
-CMD ["node", "server.mjs"]
-```
-
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+`sh -c 'exit 3'` es un programa que termina enseguida con el código 3. `docker inspect` lee el código exacto.
 
 ```bash
-docker build -t aurora/api:1.0 ./app
+docker run --name falla alpine:3.25 sh -c 'echo "algo salió mal"; exit 3'
+docker ps -a --filter name=falla --format '{{.Names}} · {{.Status}}'
+docker inspect falla --format 'Código de salida: {{.State.ExitCode}}'
+docker rm falla
 ```
 
-Observa que `COPY package.json ./` va separado antes del código fuente: cuando añadas librerías, Docker reutilizará esa capa en caché si `package.json` no cambió.
-
-**Salida esperada:**
-```text
-naming to docker.io/aurora/api:1.0 done
+```salida
+algo salió mal
+falla · Exited (3) Less than a second ago
+Código de salida: 3
+falla
 ```
 
-> **Trampa común:** Copiar todo con `COPY . .` sin `.dockerignore`: mete `.git`, `node_modules` locales y archivos `.env` secretos dentro de la imagen.
+`Exited (3)`: el contenedor no «se cayó» por culpa de Docker; su programa terminó con error. Ese número es lo primero que miras cuando algo no arranca.
 
-**Si algo falla:**
-- **Error `failed to solve: unable to evaluate symlinks in Dockerfile path`:** Asegúrate de pasar `./app` al final de `docker build` (ese es el contexto de compilación).
+#### Comprueba que funciona
 
-#### Ejercicio verificable 2
-¿Por qué conviene copiar `package.json` (o `pom.xml`/`requirements.txt`) ANTES que el código fuente en un Dockerfile?
+1. Ejecuta el ejemplo 2 completo y comprueba que el estado pasa de `Up` a `Exited (0)` y otra vez a `Up`.
+2. Con `aurora-web` encendido, abre `http://localhost:8080`: responde Nginx. Haz `docker stop aurora-web` y recarga: el navegador ya no llega.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas borrar un contenedor encendido. Ejecuta `docker rm aurora-web` con el contenedor en `Up`. Verás `cannot remove container "aurora-web": container is running: stop the container before removing or force remove`. Docker te protege de borrar algo vivo: deténlo primero o usa `docker rm -f` si de verdad quieres matarlo y borrarlo.
 
-**Respuesta esperada:** Para aprovechar la caché de capas de Docker y no reinstalar dependencias cada vez que cambias una línea de código
+**Si no ves eso:** si `docker create` dice `Conflict. The container name "/aurora-web" is already in use`, quedó uno de antes: bórralo con `docker rm -f aurora-web` y repite.
 
-</details>
+---
 
-### Tema 3: Proteger tu build con .dockerignore y probar tu imagen viva · Básico · 40 min
+### Tema 2: Mirar adentro: `logs`, `exec`, `top` e `inspect` · Fundamentos · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear `app/.dockerignore` excluyendo `.git`, `node_modules`, `.env*`: Builds más rápidos y cero fugas de secretos
-- reconstruir y ejecutar un smoke test real: Levanta `aurora/api:1.0` y verifica su respuesta
-- distinguir `cmd` frente a `entrypoint`: `ENTRYPOINT` fija el ejecutable principal; `CMD` define los argumentos por defecto sobrescribibles
+Un contenedor en segundo plano no se ve. Estas cuatro herramientas te dejan saber qué hace:
 
-**Problema real:** Una imagen incluye accidentalmente `.env` con contraseñas de producción y la carpeta `.git` de 400 MB.
+- **`docker logs`**: todo lo que el proceso principal escribió en su salida estándar y de error. Por eso las imágenes oficiales envían sus registros a la pantalla y no a archivos. Opciones útiles: `--tail N` (últimas N líneas), `-f` (seguir en vivo, como `tail -f`; sales con Ctrl+C), `--since 5m` (solo los últimos 5 minutos) y `-t` (con la hora de cada línea).
+- **`docker exec`**: ejecuta un comando **adicional** dentro de un contenedor que ya está corriendo. `docker exec aurora-web ls /etc/nginx` lista una carpeta; `docker exec -it aurora-web sh` abre una consola adentro. Al salir de esa consola el contenedor **sigue vivo**, porque su proceso principal es Nginx, no tu `sh`.
+- **`docker top`**: los procesos que corren dentro del contenedor, vistos desde tu máquina.
+- **`docker inspect`**: toda la configuración y el estado en JSON: IP, puertos, variables de entorno, montajes, comando, fecha de arranque. Con `--format` sacas un dato puntual usando plantillas de Go: `{{.State.Status}}`, `{{.NetworkSettings.Networks.bridge.IPAddress}}`, `{{json .Config.Env}}`.
 
-#### Cómo funciona
+Diferencia clave: `docker run` crea un contenedor **nuevo**; `docker exec` entra a uno **existente**.
 
-```mermaid
-flowchart LR
-  Dir["Carpeta app/"] -->|"Filtra .dockerignore"| Ctx["Contexto limpio"] --> Build["docker build rápido y seguro"]
+#### Ejemplos
+
+```animacion
+dk01-mirar-adentro
 ```
 
-1. **Crear `app/.dockerignore` excluyendo `.git`, `node_modules`, `.env*`:** Builds más rápidos y cero fugas de secretos.
-2. **Reconstruir y ejecutar un smoke test real:** Levanta `aurora/api:1.0` y verifica su respuesta.
-3. **Distinguir `CMD` frente a `ENTRYPOINT`:** `ENTRYPOINT` fija el ejecutable principal; `CMD` define los argumentos por defecto sobrescribibles.
+![Captura real: docker exec abre una consola dentro de aurora-web y ps muestra el proceso maestro de Nginx con PID 1 y sus trabajadores](./figures/m01-tema2-terminal.png)
 
-#### Conceptos clave
-- **`.dockerignore`:** Archivo que excluye rutas del contexto de `docker build`, similar a `.gitignore`.
+**Entiende cada pieza antes de programar:**
 
-</details>
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `docker logs` | Muestra lo que el proceso imprimió | Depuras a ciegas: no ves el error con el que se cayó |
+| `docker exec` | Corre un comando dentro de un contenedor vivo | Tendrías que crear otro contenedor, que no ve los archivos del primero |
+| `inspect --format` | Saca un dato exacto de la configuración | Buscas a ojo en cientos de líneas de JSON |
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+Más ejemplos, de a un escalón:
 
-#### Implementación paso a paso
+**Ejemplo 1 · Los registros de Nginx**
 
-Asegúrate de estar dentro de `~/labs/docker/aurora-ops` y crea o actualiza `app/.dockerignore`:
-
-```text
-node_modules
-.git
-.env
-.env.*
-*.log
-```
-
-Ejecuta en tu terminal dentro de `~/labs/docker/aurora-ops`:
+Arrancamos Nginx limpio, le hacemos dos peticiones (una a una página que no existe) y leemos el registro.
 
 ```bash
-docker build -t aurora/api:1.0 ./app && docker run --rm aurora/api:1.0 node -e "console.log('Imagen lista')"
+docker rm -f aurora-web >/dev/null 2>&1 || true
+docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/no-existe
+docker logs --tail 3 aurora-web
 ```
 
-Sobrescribir el `CMD` por defecto con `node -e ...` te permite ejecutar diagnósticos puntuales sobre la imagen sin modificarla.
-
-**Salida esperada:**
-```text
-Imagen lista
+```salida
+b87d40ee7af27f97a58144fa433b60f4693cdeb3317883935aeb8aa8120c4c8c
+200
+404
+172.17.0.1 - - [15/Dec/2026:01:58:04 +0000] "GET / HTTP/1.1" 200 896 "-" "curl/8.5.0" "-"
+172.17.0.1 - - [15/Dec/2026:01:58:04 +0000] "GET /no-existe HTTP/1.1" 404 153 "-" "curl/8.5.0" "-"
+2026/12/15 01:58:04 [error] 21#21: *2 open() "/usr/share/nginx/html/no-existe" failed (2: No such file or directory), client: 172.17.0.1, server: localhost, request: "GET /no-existe HTTP/1.1", host: "localhost:8080"
 ```
 
-**Trampa común:** Excluir archivos en `.gitignore` pensando que Docker también los ignora: Docker lee exclusivamente `.dockerignore`.
+`-w '%{http_code}'` hace que `curl` imprima solo el código HTTP. En el registro aparecen las dos peticiones con su código, y la línea `[error]` cuenta que Nginx no encontró el archivo `no-existe`. Ese registro llegó a `docker logs` porque la imagen oficial manda sus registros a la pantalla.
 
-**Si algo falla:**
-- **Cambios en `.dockerignore` no aplican:** Verifica que el archivo está dentro de la carpeta pasada como contexto (`./app/.dockerignore`).
+**Ejemplo 2 · Ejecutar comandos dentro**
 
-#### Ejercicio verificable 3
-¿Qué diferencia hay entre `ARG` y `ENV` dentro de un Dockerfile?
+```bash
+docker exec aurora-web nginx -v
+docker exec aurora-web ls /usr/share/nginx/html
+docker exec aurora-web sh -c 'echo "<h1>Tienda Aurora</h1>" > /usr/share/nginx/html/index.html'
+curl -s http://localhost:8080/
+```
 
-**Respuesta esperada:** ARG solo existe durante docker build, mientras ENV queda disponible como variable de entorno dentro del contenedor en ejecución
+```salida
+nginx version: nginx/1.30.9
+50x.html
+index.html
+<h1>Tienda Aurora</h1>
+```
 
-</details>
+Con `exec` cambiamos la página de bienvenida por la nuestra, en caliente, sin reiniciar nada. Ojo: ese cambio vive en la capa escribible de **este** contenedor; si lo borras, se pierde. En el capítulo 2 lo meterás en una imagen propia, que es la forma correcta.
 
-#### Detecta el error
-Un `Dockerfile` hace `COPY . .` antes de `RUN npm install` / `mvn dependency:go-offline`, invalidando la caché en cada cambio de código. Reordena las capas.
+**Ejemplo 3 · Procesos y datos de configuración**
 
+```bash
+docker top aurora-web -o pid,comm
+docker inspect aurora-web --format 'Estado: {{.State.Status}} · Inicio: {{.State.StartedAt}}'
+docker inspect aurora-web --format 'Comando: {{json .Config.Cmd}} · Puertos: {{json .HostConfig.PortBindings}}'
+```
+
+```salida
+PID                 COMMAND
+28996               nginx
+29039               nginx
+29040               nginx
+Estado: running · Inicio: 2026-12-15T01:58:03.324211861Z
+Comando: ["nginx","-g","daemon off;"] · Puertos: {"80/tcp":[{"HostIp":"","HostPort":"8080"}]}
+```
+
+`docker top` muestra el proceso maestro de Nginx y sus trabajadores, con los números de proceso **de tu máquina** (adentro, el maestro es el PID 1). `inspect` confirma el comando que arrancó (`nginx -g daemon off;`, el que trae la imagen) y el puerto publicado.
+
+#### Comprueba que funciona
+
+1. Recarga `http://localhost:8080` en el navegador tres veces y ejecuta `docker logs --tail 3 aurora-web`: deben salir tres líneas `GET /`.
+2. Abre una consola adentro con `docker exec -it aurora-web sh`, ejecuta `ps` y sal con `exit`. Luego `docker ps --filter name=aurora-web`: el contenedor sigue `Up`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si haces `exec` en un contenedor detenido. Ejecuta `docker stop aurora-web` y luego `docker exec aurora-web ls`. Verás `Error response from daemon: container … is not running`: `exec` necesita un proceso principal vivo donde meterse. Arráncalo con `docker start aurora-web` y vuelve a funcionar.
+
+**Si no ves eso:** si `docker exec -it aurora-web bash` dice `exec: "bash": executable file not found in $PATH`, esa imagen no trae `bash` (las imágenes Alpine solo traen `sh`). Usa `sh`.
+
+---
+
+### Tema 3: Copiar archivos y ver qué cambió: `cp` y `diff` · Fundamentos · 30 min
+
+#### Explicación
+
+A veces necesitas sacar un archivo de un contenedor (un registro, un reporte) o meterle uno (una configuración de prueba). **`docker cp`** copia en las dos direcciones, como `cp` pero con el nombre del contenedor delante de la ruta:
+
+- De tu máquina al contenedor: `docker cp archivo.txt aurora-web:/ruta/adentro/`
+- Del contenedor a tu máquina: `docker cp aurora-web:/ruta/adentro/archivo.txt .`
+
+Funciona aunque el contenedor esté detenido, porque solo toca su capa escribible.
+
+**`docker diff`** lista qué archivos cambiaron en la capa escribible frente a la imagen: `A` = agregado, `C` = cambiado, `D` = borrado. Es la forma rápida de saber qué tocó alguien a mano dentro de un contenedor, o qué escribe un programa en disco.
+
+Por qué importa: cada cambio que ves en `docker diff` se pierde al borrar el contenedor. Si el cambio es configuración, va en la imagen (capítulo 2); si son datos, van en un volumen (capítulo 4).
+
+#### Ejemplos
+
+```animacion
+dk01-cp-diff
+```
+
+![Captura real: docker diff aurora-web marca con C la página index.html cambiada y con A la configuración copiada](./figures/m01-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `docker cp` hacia adentro | Mete un archivo sin reconstruir la imagen | Tendrías que pegar el contenido con `exec` y `echo` |
+| `docker cp` hacia afuera | Saca reportes y configuraciones para revisarlos | El archivo se pierde al borrar el contenedor |
+| `docker diff` | Muestra lo que cambió frente a la imagen | No sabes qué perderás al borrar el contenedor |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Meter una página nueva**
+
+Creamos una página en tu carpeta y la copiamos al contenedor.
+
+`ofertas.html`
+
+```html
+<!-- Página de prueba: la copiamos al contenedor con docker cp -->
+<h1>Ofertas de la semana</h1>
+<p>Café de Huila 500 g: $18.900</p>
+```
+
+```bash
+docker rm -f aurora-web >/dev/null 2>&1 || true
+docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine
+docker cp ofertas.html aurora-web:/usr/share/nginx/html/
+curl -s http://localhost:8080/ofertas.html
+```
+
+```salida
+d9f7790e51fa131684bf2dac91548260b4275f43ff65b0f2bd2ddd648adf2855
+<!-- Página de prueba: la copiamos al contenedor con docker cp -->
+<h1>Ofertas de la semana</h1>
+<p>Café de Huila 500 g: $18.900</p>
+```
+
+En un script `docker cp` no imprime nada si todo salió bien; en tu terminal además verás `Successfully copied …` con los bytes copiados. Nginx sirve el archivo de inmediato: lee la carpeta en cada petición.
+
+**Ejemplo 2 · Sacar la configuración de Nginx**
+
+```bash
+docker cp aurora-web:/etc/nginx/conf.d/default.conf ./nginx-default.conf
+grep -m 2 -E '^\s+(listen|root)' nginx-default.conf
+```
+
+```salida
+    listen       80;
+        root   /usr/share/nginx/html;
+```
+
+Ahora tienes la configuración real de la imagen en tu carpeta: dice que Nginx escucha en el puerto 80 y sirve `/usr/share/nginx/html`. La usarás como punto de partida en el capítulo 15.
+
+**Ejemplo 3 · Qué cambió dentro**
+
+```bash
+docker exec aurora-web sh -c 'echo "<h1>Tienda Aurora</h1>" > /usr/share/nginx/html/index.html'
+docker diff aurora-web | grep html
+```
+
+```salida
+C /usr/share/nginx/html
+C /usr/share/nginx/html/index.html
+A /usr/share/nginx/html/ofertas.html
+```
+
+`C` sobre la carpeta `html` (algo cambió adentro), `C` sobre `index.html` (lo cambiamos con `exec`) y `A` sobre `ofertas.html` (la agregamos con `cp`). Todo eso desaparece con `docker rm`.
+
+#### Comprueba que funciona
+
+1. Copia `ofertas.html` y ábrela en `http://localhost:8080/ofertas.html`.
+2. Ejecuta `docker diff aurora-web` y encuentra la línea `A /usr/share/nginx/html/ofertas.html`.
+3. **Rompe y comprueba · 2 min:** predice si la página sobrevive a un contenedor nuevo. Ejecuta `docker rm -f aurora-web`, vuelve a crearlo con el mismo `docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine` y pide `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/ofertas.html`. Responde `404`: el contenedor nuevo arrancó limpio desde la imagen. Por eso los cambios a mano no sirven para producción.
+
+**Si no ves eso:** si `docker cp` dice `Could not find the file … in container`, revisa la ruta de adentro con `docker exec aurora-web ls /ruta`: debe ser absoluta y existir.
+
+---
+
+### Tema 4: Reinicio automático y limpieza · Fundamentos · 35 min
+
+#### Explicación
+
+Un servidor de verdad no puede quedarse apagado porque su programa se cayó una vez a las 3 a. m. La bandera **`--restart`** le dice al motor qué hacer cuando el proceso principal termina:
+
+| Política | Qué hace |
+|---|---|
+| `no` (por defecto) | Nada: el contenedor queda `Exited` |
+| `on-failure[:N]` | Lo reinicia solo si terminó con error (código distinto de 0), hasta N veces |
+| `always` | Lo reinicia siempre; también al reiniciar el motor de Docker o el computador |
+| `unless-stopped` | Como `always`, pero no lo revive si tú lo detuviste con `docker stop` |
+
+Para servidores se usa `unless-stopped`: sobrevive a fallas y reinicios de la máquina, pero respeta cuando tú lo apagas a propósito. Docker espera cada vez un poco más entre reintentos (100 ms, 200 ms, 400 ms…) para no saturar la máquina con un programa que falla en bucle.
+
+**Limpieza.** Contenedores detenidos, imágenes viejas y caché de compilación se acumulan y llenan el disco. Las herramientas:
+
+- `docker rm -f NOMBRE`: detiene y borra uno.
+- `docker container prune -f`: borra **todos** los contenedores detenidos.
+- `docker image prune -f`: borra las imágenes «colgantes» (sin etiqueta, sobras de compilaciones).
+- `docker system df`: cuánto espacio usa cada cosa. Lo verás a fondo en el capítulo 18.
+
+#### Ejemplos
+
+```animacion
+dk01-reinicio
+```
+
+![Captura real: un contenedor con --restart on-failure:3 se reinicia tres veces y queda Exited (1) con RestartCount 3](./figures/m01-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `--restart unless-stopped` | Revive el servidor cuando se cae o se reinicia la máquina | Tras un corte de luz el sitio queda caído hasta que alguien lo arranque |
+| `on-failure:3` | Reintenta un número limitado de veces | Un programa roto se reiniciaría para siempre |
+| `prune` | Borra en bloque lo que ya no se usa | El disco se llena de contenedores e imágenes viejos |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Un programa que falla y se reintenta**
+
+El contenedor imprime la hora y termina con error. Con `on-failure:3` el motor lo reintenta tres veces.
+
+```bash
+docker run -d --name inestable --restart on-failure:3 alpine:3.25 sh -c 'echo "arranco $(date +%T)"; exit 1'
+sleep 4
+docker logs inestable
+docker inspect inestable --format 'Reinicios: {{.RestartCount}} · Estado: {{.State.Status}} · Código: {{.State.ExitCode}}'
+docker rm -f inestable
+```
+
+```salida
+da5e2f5d599078f0d770306ebe22509d04402c03e5985d3eb8ec03132df13b39
+arranco 01:58:07
+arranco 01:58:07
+arranco 01:58:08
+arranco 01:58:08
+Reinicios: 3 · Estado: exited · Código: 1
+inestable
+```
+
+Cuatro arranques: el original y tres reintentos, todos en un par de segundos. Después el motor se rinde y lo deja `exited` con código 1. Si el programa siguiera fallando sin límite, el motor iría espaciando cada vez más los reintentos.
+
+**Ejemplo 2 · `unless-stopped` respeta tu `stop`**
+
+Matamos el proceso maestro de Nginx desde adentro para simular una caída; luego lo detenemos nosotros.
+
+```bash
+docker rm -f aurora-web >/dev/null 2>&1 || true
+docker run -d --name aurora-web --restart unless-stopped -p 8080:80 nginx:1.30-alpine
+# Simula una caída: termina el proceso principal (PID 1) del contenedor
+docker exec aurora-web kill 1
+sleep 2
+docker inspect aurora-web --format 'Tras la caída → Reinicios: {{.RestartCount}} · Estado: {{.State.Status}}'
+docker stop aurora-web
+sleep 2
+docker inspect aurora-web --format 'Tras docker stop → Estado: {{.State.Status}}'
+```
+
+```salida
+ab197b3480a85b664431ef0a5abcb614d5b9501b8e0b7dd637f3ed2ed3bd2ab2
+Tras la caída → Reinicios: 1 · Estado: running
+aurora-web
+Tras docker stop → Estado: exited
+```
+
+Tras la caída, el motor lo levantó solo (1 reinicio, `running`). Tras tu `docker stop`, lo respetó y lo dejó `exited`.
+
+**Ejemplo 3 · Limpiar**
+
+```bash
+docker run --name temporal-1 alpine:3.25 true
+docker run --name temporal-2 alpine:3.25 true
+docker ps -a --filter name=temporal --format '{{.Names}} · {{.Status}}'
+docker container prune -f
+docker ps -a --filter name=temporal --format '{{.Names}} · {{.Status}}'
+```
+
+```salida
+temporal-2 · Exited (0) Less than a second ago
+temporal-1 · Exited (0) Less than a second ago
+Deleted Containers:
+f4e7cac6a71727c5b11eafe45beb90640d8e53aa275b374f24023b849687c81c
+2b95b1d5706459d61de790673cd3bf3ff512c12c830f9a6d296b950fc965c52c
+ab197b3480a85b664431ef0a5abcb614d5b9501b8e0b7dd637f3ed2ed3bd2ab2
+
+Total reclaimed space: 57.34kB
+```
+
+`true` es un programa que no hace nada y termina bien. `prune` borró los dos `temporal` y también a `aurora-web`, que estaba detenido: **prune borra todo lo detenido**, sin preguntar cuál. En una máquina compartida, revisa antes con `docker ps -a`.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 1 y confirma `Reinicios: 3` en `inspect`.
+2. Ejecuta el ejemplo 2 y comprueba que, después de `kill 1`, `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080` vuelve a responder `200` sin que hagas nada.
+3. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
+
+**Si no ves eso:** si `RestartCount` se queda en 0 en el ejemplo 1, espera unos segundos más antes del `inspect`: los reintentos llegan cada vez más espaciados.
+
+**Para ir más allá:** [Referencia de la CLI de Docker](https://docs.docker.com/reference/cli/docker/) · [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/)
