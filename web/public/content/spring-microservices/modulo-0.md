@@ -2,9 +2,17 @@
 
 **Objetivo:** entender qué es un microservicio frente a un monolito (y al monolito modular), encontrar los contextos delimitados de Reparto, dibujar el mapa de servicios y crear los dos primeros servicios, `pedidos-service` y `conductores-service`, dentro de un proyecto Gradle multiproyecto llamado `reparto-ms`.
 
-**Para practicar:** la carpeta `reparto-api` del curso de Spring Boot (solo para mirarla) y una carpeta nueva, `reparto-ms`, al lado de ella. Cada ejemplo dice desde qué carpeta se ejecuta cada comando.
+**Punto de partida (este curso empieza aquí, no necesitas ningún otro):**
 
-**Antes de empezar:** necesitas JDK 25 y Docker, instalados como en el capítulo 0 de Spring Boot. Los comandos son los mismos en Windows, macOS y Linux; en Windows escribe `gradlew.bat` donde aquí dice `./gradlew`.
+1. **Instala JDK 25** y comprueba con `java -version` que la primera línea diga `25`:
+   - Windows: abre PowerShell y escribe `winget install EclipseAdoptium.Temurin.25.JDK`.
+   - macOS: con Homebrew, escribe `brew install --cask temurin@25`.
+   - Linux (Ubuntu o Debian): escribe `sudo apt install openjdk-25-jdk`.
+2. **Instala Docker:** Docker Desktop en Windows y macOS (`winget install -e --id Docker.DockerDesktop` o `brew install --cask docker`), o Docker Engine con el plugin de Compose en Linux. Comprueba con `docker compose version` y deja Docker abierto.
+3. **Descarga el proyecto de partida, [`reparto-api.zip`](/starters/reparto-api.zip)**, y descomprímelo en una carpeta de trabajo, por ejemplo `~/microservicios`: `unzip reparto-api.zip -d ~/microservicios`. Es `reparto-api`, una API de domicilios hecha con Spring Boot 4.2: pedidos, conductores, facturación, notificaciones y eventos en una sola aplicación. Es el mismo proyecto con el que termina el capítulo 12 del curso de Spring Boot de FaroLab, pero aquí lo recibes completo y no necesitas haber hecho ese curso.
+4. Al lado de `reparto-api` vas a crear una carpeta nueva, `reparto-ms`. Cada ejemplo dice desde qué carpeta se ejecuta cada comando.
+
+Los comandos son los mismos en Windows, macOS y Linux; en Windows escribe `gradlew.bat` donde aquí dice `./gradlew`. La primera vez que ejecutes `./gradlew`, Gradle descarga sus dependencias: tarda unos minutos.
 
 ## Aprende construyendo
 
@@ -12,7 +20,7 @@
 
 #### Explicación
 
-En el curso de Spring Boot construiste `reparto-api`: una sola aplicación que crea pedidos, guarda conductores, factura, manda notificaciones y publica eventos. Todo vive en un solo proyecto y corre en un solo proceso. En este curso vas a partir esa aplicación en varios servicios pequeños que se hablan por la red. Este capítulo crea los dos primeros.
+`reparto-api`, el proyecto que descargaste en el punto de partida, es una sola aplicación que crea pedidos, guarda conductores, factura, manda notificaciones y publica eventos. Todo vive en un solo proyecto y corre en un solo proceso. En este curso vas a partir esa aplicación en varios servicios pequeños que se hablan por la red. Este capítulo crea los dos primeros.
 
 ```mermaid
 flowchart LR
@@ -451,7 +459,7 @@ Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los ca
 1. En `reparto-api`, ejecuta el `grep` del ejemplo 1. Debes ver: `@RequestMapping("/conductores")` y `@RequestMapping("/pedidos")` en la lista.
 2. Ejecuta el `grep -hi 'create table'` del ejemplo 2. Debes ver: cuatro líneas, de `create table pedidos (` a `CREATE TABLE outbox_eventos (`.
 
-**Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, tu `reparto-api` es de un capítulo anterior al 12 del curso de Spring Boot: el mapa sirve igual con las tablas que tengas.
+**Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 
 ### Tema 5: El primer servicio: pedidos-service · Básico · 20 min
 

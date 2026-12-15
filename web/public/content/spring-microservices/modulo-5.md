@@ -137,7 +137,7 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 2. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: el mismo JSON que en `curl -s localhost:8081/pedidos/1`.
 3. Ejecuta `curl -s localhost:8080/conductores`. Debes ver: `"status":404,"error":"Not Found"` con un campo `requestId`.
 
-**Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá el `reparto-api` del curso anterior): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
+**Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá `reparto-api`, el proyecto de partida del capítulo 0): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
 
 ### Tema 3: Rutas y predicados · Intermedio · 20 min
 

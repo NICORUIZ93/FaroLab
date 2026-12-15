@@ -1,5 +1,2 @@
 # Capítulos que todavía dependen de OTRO curso (regla «Autonomía de cada curso», docs/ESTANDAR.md).
 # El validador los tolera solo mientras estén en esta lista; al corregir uno, bórralo de aquí.
-spring-microservices/modulo-0.md
-spring-microservices/modulo-5.md
-spring-microservices/modulo-18.md
