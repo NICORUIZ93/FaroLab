@@ -1,3 +1,16 @@
 {
-  "0": {"antes": "docker rmi -f hello-world >/dev/null 2>&1", "ignorar": ["Contenedores:", ": Download complete", ": Pulling fs layer"]}
+ "0": {
+  "antes": "docker rmi -f hello-world >/dev/null 2>&1",
+  "ignorar": [
+   "Contenedores:",
+   ": Download complete",
+   ": Pulling fs layer"
+  ]
+ },
+ "2": {
+  "ignorar": [
+   "-rw-r--r--",
+   "#"
+  ]
+ }
 }

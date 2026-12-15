@@ -3,7 +3,7 @@
 Ejecuta de verdad cada ejemplo de `web/public/content/docker/modulo-N.md` en `~/labs/docker/aurora` (la carpeta
 viva única del curso, que se vacía antes de cada corrida) y compara con sus bloques `salida`.
 
-- `verif.py <modulo.md>`: escribe cada archivo declarado con una línea `` `ruta` `` antes de su bloque, ejecuta los
+- `verif.py <modulo.md>`: escribe cada archivo declarado con una línea `` `ruta` `` antes de su bloque (ruta desde `~/labs/docker/aurora`), ejecuta los
   `bash` línea a línea (cd y variables persistentes) y compara cada `salida` sin fijarse en identificadores,
   tiempos, tamaños, IP ni fechas. `--fill` rellena las salidas que dicen `PENDIENTE`; `--refill`, todas.
   Los bloques `text` no se ejecutan (sesiones interactivas, que se graban aparte con `script`).

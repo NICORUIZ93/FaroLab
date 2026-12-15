@@ -127,7 +127,7 @@ def main():
             ultimo = salida; continue
         nom = nombre_archivo(b['prev'])
         if nom:
-            p = pathlib.Path(sh.cwd) / nom; p.parent.mkdir(parents=True, exist_ok=True)
+            p = base / nom; p.parent.mkdir(parents=True, exist_ok=True)  # rutas desde la carpeta del curso
             p.write_text(b['code'] + '\n')
     if reemplazos:
         lines = md.split('\n')

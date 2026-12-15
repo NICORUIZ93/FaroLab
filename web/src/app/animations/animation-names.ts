@@ -866,4 +866,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk01-mirar-adentro': 'Docker: logs, exec, top e inspect en un contenedor vivo',
   'dk01-cp-diff': 'Docker: docker cp y docker diff',
   'dk01-reinicio': 'Docker: --restart on-failure y unless-stopped',
+  'dk02-primera-imagen': 'Docker: FROM, RUN y CMD en tu primera imagen',
+  'dk02-api-aurora': 'Docker: la API de la Tienda Aurora en una imagen',
+  'dk02-env-arg': 'Docker: ENV, ARG y LABEL para configurar la imagen',
+  'dk02-pid1': 'Docker: forma exec, SIGTERM y ENTRYPOINT',
 };

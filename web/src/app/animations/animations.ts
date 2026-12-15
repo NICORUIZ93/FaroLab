@@ -144,6 +144,7 @@ import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LO
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
+import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1019,4 +1020,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk01-mirar-adentro': { title: ANIMATION_TITLES['dk01-mirar-adentro'], component: CodigoVivoComponent, inputs: { config: DK01_MIRAR_ADENTRO } },
   'dk01-cp-diff': { title: ANIMATION_TITLES['dk01-cp-diff'], component: CodigoVivoComponent, inputs: { config: DK01_CP_DIFF } },
   'dk01-reinicio': { title: ANIMATION_TITLES['dk01-reinicio'], component: CodigoVivoComponent, inputs: { config: DK01_REINICIO } },
+  'dk02-primera-imagen': { title: ANIMATION_TITLES['dk02-primera-imagen'], component: CodigoVivoComponent, inputs: { config: DK02_PRIMERA_IMAGEN } },
+  'dk02-api-aurora': { title: ANIMATION_TITLES['dk02-api-aurora'], component: CodigoVivoComponent, inputs: { config: DK02_API_AURORA } },
+  'dk02-env-arg': { title: ANIMATION_TITLES['dk02-env-arg'], component: CodigoVivoComponent, inputs: { config: DK02_ENV_ARG } },
+  'dk02-pid1': { title: ANIMATION_TITLES['dk02-pid1'], component: CodigoVivoComponent, inputs: { config: DK02_PID1 } },
 };

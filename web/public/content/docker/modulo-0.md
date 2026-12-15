@@ -35,7 +35,7 @@ dk00-imagen-contenedor
 | Pieza | Por qué existe | Qué se rompe si falta |
 |---|---|---|
 | Cliente `docker` | Es el comando con el que le das órdenes al motor | No tienes cómo pedir nada: `command not found` |
-| Motor `dockerd` | Descarga imágenes y crea y vigila contenedores | `failed to connect to the docker API`: el cliente no tiene a quién hablarle |
+| Motor `dockerd` | Descarga imágenes y crea y vigila contenedores | `Cannot connect to the Docker daemon`: el cliente no tiene a quién hablarle |
 | Imagen | Es el molde con todo lo que la aplicación necesita | No hay de dónde arrancar un contenedor |
 
 Más ejemplos, de a un escalón:
@@ -86,7 +86,7 @@ Los dos nombres son identificadores aleatorios que Docker le da a cada contenedo
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker version`. Debes ver un bloque **Client** y otro **Server**. Si solo aparece Client y al final dice `failed to connect to the docker API … check if the path is correct and if the daemon is running`, el motor está apagado: abre Docker Desktop (Windows y macOS) o enciéndelo con `sudo systemctl start docker` (Linux).
+1. Ejecuta `docker version`. Debes ver un bloque **Client** y otro **Server**. Si solo aparece Client y al final dice `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`, el motor está apagado: abre Docker Desktop (Windows y macOS) o enciéndelo con `sudo systemctl start docker` (Linux).
 2. Ejecuta dos veces `docker run --rm alpine:3.25 hostname` y comprueba que salen dos nombres distintos.
 3. **Rompe y comprueba · 2 min:** predice qué pasa si le pides una imagen que no existe. Ejecuta `docker run --rm alpine:9.99 hostname`. Verás `Unable to find image 'alpine:9.99' locally` y luego un `Error response from daemon`: el motor buscó en tu caché, fue al registro, no encontró esa etiqueta y no pudo crear nada. Vuelve a `alpine:3.25` y funciona otra vez.
 

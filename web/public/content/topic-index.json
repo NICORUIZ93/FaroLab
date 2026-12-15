@@ -3568,16 +3568,20 @@
     ],
     "2": [
       {
-        "title": "Cómo funciona el caché de capas e inspeccionar tamaños con docker history",
-        "fragment": "tema-1-como-funciona-el-cache-de-capas-e-inspeccionar-tamanos-con-docker-history"
+        "title": "Qué es un Dockerfile y tu primera imagen",
+        "fragment": "tema-1-que-es-un-dockerfile-y-tu-primera-imagen"
       },
       {
-        "title": "Builds multi-stage: compilar en grande, publicar en pequeño",
-        "fragment": "tema-2-builds-multi-stage-compilar-en-grande-publicar-en-pequeno"
+        "title": "Contenerizar la API de la Tienda Aurora",
+        "fragment": "tema-2-contenerizar-la-api-de-la-tienda-aurora"
       },
       {
-        "title": "Variables de entorno y configuración limpia en tiempo de ejecución",
-        "fragment": "tema-3-variables-de-entorno-y-configuracion-limpia-en-tiempo-de-ejecucion"
+        "title": "Configurar la imagen: ENV, ARG, LABEL y EXPOSE",
+        "fragment": "tema-3-configurar-la-imagen-env-arg-label-y-expose"
+      },
+      {
+        "title": "CMD, ENTRYPOINT y el proceso PID 1",
+        "fragment": "tema-4-cmd-entrypoint-y-el-proceso-pid-1"
       }
     ],
     "3": [

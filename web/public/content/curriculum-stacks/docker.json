@@ -110,37 +110,48 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Cómo funciona el caché de capas e inspeccionar tamaños con docker history",
+     "title": "Qué es un Dockerfile y tu primera imagen",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-como-funciona-el-cache-de-capas-e-inspeccionar-tamanos-con-docker-history"
+      "fragment": "tema-1-que-es-un-dockerfile-y-tu-primera-imagen"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Builds multi-stage: compilar en grande, publicar en pequeño",
+     "title": "Contenerizar la API de la Tienda Aurora",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-builds-multi-stage-compilar-en-grande-publicar-en-pequeno"
+      "fragment": "tema-2-contenerizar-la-api-de-la-tienda-aurora"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Variables de entorno y configuración limpia en tiempo de ejecución",
+     "title": "Configurar la imagen: ENV, ARG, LABEL y EXPOSE",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-variables-de-entorno-y-configuracion-limpia-en-tiempo-de-ejecucion"
+      "fragment": "tema-3-configurar-la-imagen-env-arg-label-y-expose"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CMD, ENTRYPOINT y el proceso PID 1",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-cmd-entrypoint-y-el-proceso-pid-1"
      },
      "sources": [],
      "courseSources": []
