@@ -18,6 +18,7 @@ env:
   IMAGEN: ghcr.io/${{ github.repository_owner }}/farolab-web
   # Copia en AWS (cuenta con créditos). No son secretos: el bucket es privado, la página pide
   # contraseña y el rol solo lo puede asumir este repositorio desde main (OIDC, sin claves guardadas).
+  # Ojo: GitHub firma el «sub» del token con IDs: repo:NICORUIZ93@57790779/FaroLab@1261770934:ref:refs/heads/main
   AWS_REGION: us-east-1
   AWS_ROLE_ARN: arn:aws:iam::435472314540:role/farolab-github-deploy
   AWS_S3_BUCKET: farolab-web-435472314540
@@ -189,11 +190,6 @@ jobs:
           docker cp "$id:/usr/share/nginx/html" sitio
           docker rm "$id"
           ls sitio | head
-
-      - name: Diagnóstico temporal del token OIDC (solo muestra sub y aud, no el token)
-        run: |
-          t=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
-          echo "$t" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null | jq '{sub, aud, repository, ref, event_name}' || true
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
