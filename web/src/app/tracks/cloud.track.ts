@@ -16,30 +16,13 @@ const m = createModule;
 // (plataforma, seguridad, datos y FinOps en dos partes) y el cierre DevOps +
 // Cloud. El track tiene 36 módulos (0-35).
 export const CLOUD_MODULES: CourseModule[] = [
-  m(0,
-    'Introducción y preparación',
-    'Introducción',
-    'Fundamentos', '1 h', '#137c8b',
-    'Presentación del curso, qué es Floci y cómo se compara con LocalStack, e instalación de todo lo que necesitas antes del primer laboratorio.',[
-      'Fundamentos absolutos — qué es una terminal, un comando y un sistema operativo',
-      'Fundamentos de redes — direcciones IP, puertos, HTTP y APIs',
-      'Qué vas a aprender y cómo está estructurado el curso',
-      'Qué es Floci — definición, propósito y comparativa con LocalStack',
-      'Servicios que emula Floci — AWS, Azure y GCP',
-      'Ventajas y limitaciones de practicar con un emulador local',
-      'Metodología de estudio — teoría, laboratorio y evaluación en cada módulo',
-      'Modelos de servicio (IaaS, PaaS, SaaS), regiones y zonas de disponibilidad'
-    ],
-    [
-      'Instala Docker (Desktop en Windows/Mac, Docker Engine en Linux) y verifica con docker --version',
-      'Instala AWS CLI y verifica con aws --version',
-      'Instala Python 3 y Node.js — los usarás en los ejemplos de este curso',
-      'Configura las variables de entorno AWS_ACCESS_KEY_ID=test, AWS_SECRET_ACCESS_KEY=test y AWS_DEFAULT_REGION=us-east-1',
-      'Escribe en una nota qué diferencia esperas encontrar entre Floci y una cuenta real de AWS',
-    ],
-    ['¿Qué problema resuelve un emulador de nube local como Floci frente a usar una cuenta cloud real?', '¿Qué limitaciones tiene practicar solo con un emulador local antes de pasar a producción?'],
-    ['AWS CLI'],
-    'Docker, AWS CLI, Python y Node.js instalados y verificados; variables de entorno configuradas.',
+  m(0, 'La nube en tu computador: Floci, AWS CLI y tu primer servicio', 'Primeros pasos', 'Fundamentos', '2 h 30 min', '#137c8b',
+    'Empieza la nube de cero: qué es AWS y qué hace Floci, cómo levantarlo con Docker, cómo hablarle con la AWS CLI y credenciales de mentira, cómo dejar tus datos persistentes con Docker Compose y cómo diagnosticar un fallo con los logs, la salud y la consola web.',
+    ['Qué es la nube y qué es Floci', 'La AWS CLI y las credenciales de mentira', 'Docker Compose y datos que sobreviven', 'La consola web, los logs y cómo diagnosticar'],
+    ['Levanta Floci con Compose en modo persistente y comprueba que un bucket sobrevive a un reinicio', 'Provoca un NoSuchBucket y encuentra la llamada en los logs'],
+    ['¿Qué variable evita que la AWS CLI llame a AWS real?', '¿Qué diferencia hay entre el modo memory y el modo persistent de Floci?'],
+    ['Floci', 'AWS CLI', 'Docker Compose', 'endpoint'],
+    'Floci 2.7.0 funcionando con docker-compose.yml y datos persistentes en ~/labs/cloud/aurora',
     ['aws']
   ),
   m(1, 'Laboratorio DevOps con Floci: ejercicios verificables', 'Laboratorio Floci', 'Fundamentos', '7 h', '#475569',

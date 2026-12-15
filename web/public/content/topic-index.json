@@ -2376,36 +2376,20 @@
   "cloud": {
     "0": [
       {
-        "title": "Fundamentos absolutos — qué es una terminal, un comando y un sistema operativo",
-        "fragment": "tema-1-fundamentos-absolutos-que-es-una-terminal-un-comando-y-un-sistema-operativo"
+        "title": "Qué es la nube y qué es Floci",
+        "fragment": "tema-1-que-es-la-nube-y-que-es-floci"
       },
       {
-        "title": "Fundamentos de redes — direcciones IP, puertos, HTTP y APIs",
-        "fragment": "tema-2-fundamentos-de-redes-direcciones-ip-puertos-http-y-apis"
+        "title": "La AWS CLI y las credenciales de mentira",
+        "fragment": "tema-2-la-aws-cli-y-las-credenciales-de-mentira"
       },
       {
-        "title": "Qué vas a aprender y cómo está estructurado el curso",
-        "fragment": "tema-3-que-vas-a-aprender-y-como-esta-estructurado-el-curso"
+        "title": "Docker Compose y datos que sobreviven",
+        "fragment": "tema-3-docker-compose-y-datos-que-sobreviven"
       },
       {
-        "title": "Qué es Floci — definición, propósito y comparativa con LocalStack",
-        "fragment": "tema-4-que-es-floci-definicion-proposito-y-comparativa-con-localstack"
-      },
-      {
-        "title": "Servicios que emula Floci — AWS, Azure y GCP",
-        "fragment": "tema-5-servicios-que-emula-floci-aws-azure-y-gcp"
-      },
-      {
-        "title": "Ventajas y limitaciones de practicar con un emulador local",
-        "fragment": "tema-6-ventajas-y-limitaciones-de-practicar-con-un-emulador-local"
-      },
-      {
-        "title": "Metodología de estudio — teoría, laboratorio y evaluación en cada módulo",
-        "fragment": "tema-7-metodologia-de-estudio-teoria-laboratorio-y-evaluacion-en-cada-modulo"
-      },
-      {
-        "title": "Modelos de servicio (IaaS, PaaS, SaaS), regiones y zonas de disponibilidad",
-        "fragment": "tema-8-modelos-de-servicio-iaas-paas-saas-regiones-y-zonas-de-disponibilidad"
+        "title": "La consola web, los logs y cómo diagnosticar",
+        "fragment": "tema-4-la-consola-web-los-logs-y-como-diagnosticar"
       }
     ],
     "1": [

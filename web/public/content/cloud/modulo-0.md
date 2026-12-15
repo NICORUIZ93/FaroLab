@@ -1,525 +1,472 @@
-# Módulo 0: Introducción y preparación
+# Módulo 0: La nube en tu computador: Floci, AWS CLI y tu primer servicio
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Git (`git`), Linux (`linux`), SQL (`sql`), Seguridad JWT/OAuth2 (`seguridad`), Mensajería Kafka/RabbitMQ (`mensajeria`) ni Observabilidad (`observabilidad`): consulta los cursos dueños.
+**Objetivo:** entender qué es la nube y qué problema resuelve **Floci** (un emulador gratuito de AWS que corre en tu computador), levantarlo con Docker, hablarle con la AWS CLI usando credenciales de mentira, y dejarlo configurado para que tus datos sobrevivan a un reinicio. Es el punto de partida del curso: todo lo demás usa este laboratorio.
 
-## Antes de comenzar (sin requisitos ocultos)
-
-- Para empezar el Tema 1 no necesitas instalar nada: basta abrir Terminal (macOS/Linux) o PowerShell (Windows).
-- A medida que avances necesitarás **Node.js LTS**, **Docker** y **AWS CLI** (cada herramienta se prepara justo en el tema que la usa).
-- Usa siempre las credenciales ficticias de laboratorio local indicadas en los ejemplos; nunca pegues llaves reales de producción.
+No necesitas cuenta de AWS, tarjeta de crédito ni conocimientos previos de nube. Necesitas **Docker** (Docker Desktop en Windows y macOS, Docker Engine en Linux) y una terminal. Trabajas en `~/labs/cloud/aurora`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
 
 ## Aprende construyendo
 
-### Tema 1: Fundamentos absolutos — qué es una terminal, un comando y un sistema operativo · Básico · 20 min
+### Tema 1: Qué es la nube y qué es Floci · Básico · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al finalizar este tema podrás: navegar entre directorios desde la línea de comandos, crear carpetas y escribir archivos de texto verificando tu ubicación actual. Conocimiento previo: ninguno. Abre Terminal en macOS/Linux o PowerShell en Windows. No necesitas saber programar ni instalar Docker.
+**La nube** es alquilar computación por internet en lugar de comprar servidores: pides una base de datos, un disco o una cola de mensajes con una llamada a una **API** (una dirección web a la que le mandas órdenes) y la tienes en segundos. **AWS** (Amazon Web Services) es el proveedor más grande. Sus piezas se llaman **servicios**: S3 guarda archivos, DynamoDB guarda registros, SQS guarda mensajes en fila, Lambda ejecuta funciones, y así hasta más de doscientos.
 
-**Problema real:** En operación cloud, el 90 % de los despliegues, depuraciones en contenedores y consultas a AWS/Azure/GCP ocurren en servidores Linux sin interfaz gráfica; equivocarse de directorio de trabajo provoca errores como subir configuraciones vacías o ejecutar scripts en la ruta incorrecta.
+Practicar en la nube real tiene dos problemas: **cuesta dinero** (un olvido cobra al final del mes) y **necesita conexión y una cuenta**. **Floci** resuelve ambos: es un programa que **imita la API de AWS** en tu computador. Tus comandos y tu código le hablan igual que a AWS, pero todo ocurre en tu máquina, gratis y sin cuenta.
 
-**Modelo mental:** La terminal es un intérprete de texto que ejecuta comandos dentro de un directorio de trabajo actual (`pwd` / `Get-Location`) proporcionado por el sistema operativo; cada comando lee entradas, opera sobre el sistema de archivos y devuelve texto o códigos de salida.
+Tres ideas que sostienen todo el curso:
 
-#### Conceptos clave
-- **Shell (intérprete de comandos):** Programa (como `zsh`, `bash` o PowerShell) que lee tus instrucciones escritas y las traduce en llamadas al sistema operativo.
-- **Directorio de trabajo (`pwd`):** Carpeta exacta en la que está posicionada tu sesión de terminal y desde donde se resuelven las rutas relativas.
-- **Redirección de salida (`>`):** Operador que toma el texto generado por un comando y lo guarda en un archivo nuevo o sobrescribe uno existente.
+1. **Endpoint**: la dirección a la que se envían las órdenes. AWS real usa `https://s3.us-east-1.amazonaws.com`; Floci usa `http://localhost:4566`, **una sola puerta para todos los servicios**.
+2. **Credenciales**: AWS exige una *access key* y una *secret key* para saber quién eres. Floci no valida contraseñas: acepta cualquier valor, y por convención usamos `test`.
+3. **Emulador, no copia exacta**: Floci imita lo que importa para aprender y probar (las llamadas, las respuestas, los errores). No reproduce el rendimiento ni la seguridad de AWS real; en los módulos avanzados te digo dónde termina el parecido.
 
-#### Instalación del ambiente desde cero (Windows, macOS y Linux)
+Floci es de código abierto (licencia MIT), arranca en milisegundos y funciona con las mismas herramientas de AWS: la CLI, los SDK de cualquier lenguaje, Terraform y CloudFormation. Lo que aprendas aquí lo reutilizas tal cual contra AWS real cambiando solo el endpoint y las credenciales.
 
-No damos por instalada ninguna herramienta en tu equipo. Instala **Docker + Compose (para correr Floci local), AWS CLI v2, jq y curl** según tu sistema operativo:
+#### Ejemplos
 
-| Sistema Operativo | Comando oficial de instalación |
-|---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id Docker.DockerDesktop Amazon.AWSCLI jqlang.jq` |
-| **macOS** (Terminal + Homebrew) | `brew install awscli jq curl && brew install --cask docker` |
-| **Linux** (Ubuntu / Debian) | `sudo apt update && sudo apt install -y docker.io docker-compose-v2 awscli jq curl` |
-
-**Verificación rápida en tu terminal:**
-```bash
-docker --version && aws --version && jq --version
+```animacion
+fl00-primer-servicio
 ```
 
-**Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
+![Captura real: docker run levanta Floci y el endpoint de salud responde UP con la lista de servicios](./figures/m00-tema1-terminal.png)
 
-**Crea desde cero tu `docker-compose.yml` local para levantar Floci (cero archivos previos asumidos):**
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Docker | Empaqueta Floci con todo lo que necesita, igual en cualquier sistema | Tendrías que instalar y configurar Floci a mano en cada máquina |
+| Puerto `4566` | La puerta única por la que entran todas las llamadas | Tus comandos no encuentran a Floci |
+| `/_floci/health` | Una página propia de Floci que dice si está vivo | No sabes si el fallo es tuyo o de Floci |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Levantar Floci**
+
+`docker run` crea un contenedor a partir de la imagen `floci/floci`. La versión se fija (`2.7.0`) para que este curso te funcione igual hoy y dentro de un año.
+
 ```bash
-mkdir -p ~/labs/cloud/aurora-cloud && cd ~/labs/cloud/aurora-cloud
-cat << 'EOF' > docker-compose.yml
+mkdir -p ~/labs/cloud/aurora && cd ~/labs/cloud/aurora
+docker run -d --name floci -p 4566:4566 floci/floci:2.7.0 > /dev/null
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+docker ps --filter name=floci --format '{{.Names}} · {{.Image}}'
+```
+
+```salida
+floci · floci/floci:2.7.0
+```
+
+`-d` lo deja corriendo en segundo plano, `--name floci` le pone nombre y `-p 4566:4566` conecta el puerto 4566 de tu computador con el del contenedor. El `for` espera hasta que Floci responda (tarda menos de un segundo, pero la primera vez Docker puede descargar la imagen antes).
+
+**Ejemplo 2 · Preguntarle si está vivo**
+
+```bash
+curl -s localhost:4566/_floci/health | python3 -c "import json, sys; d = json.load(sys.stdin); print('estado:', d['status'], '· versión:', d['version'], '· servicios:', len(d['services']))"
+curl -s localhost:4566/_floci/health | python3 -c "import json, sys; s = json.load(sys.stdin)['services']; print({k: s[k] for k in ('s3', 'sqs', 'dynamodb', 'lambda')})"
+```
+
+```salida
+estado: UP · versión: 2.7.0 · servicios: 139
+{'s3': 'running', 'sqs': 'running', 'dynamodb': 'running', 'lambda': 'running'}
+```
+
+La respuesta es un **JSON** (datos con formato `clave: valor`): el estado general, la versión y el estado de cada servicio emulado. Floci 2.7.0 trae más de cien; en este curso usas los más importantes.
+
+**Ejemplo 3 · Qué hay dentro del contenedor**
+
+```bash
+docker logs floci 2>&1 | grep -E "Emulator Ready" | sed -E 's/^[0-9-]+ [0-9:,]+ //'
+```
+
+```salida
+INFO  [io.flo.aws.lif.EmulatorLifecycle] === AWS Local Emulator Ready ===
+```
+
+Los **logs** son el diario de Floci: cada llamada que recibe queda anotada. Cuando algo falle en los próximos módulos, `docker logs floci` es lo primero que se mira.
+
+```bash
+docker rm -f floci > /dev/null
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `curl -s localhost:4566/_floci/health` y confirma que aparece `"status":"UP"`.
+2. Ejecuta `docker logs floci` y encuentra la línea que dice que el emulador está listo.
+3. **Rompe y comprueba · 2 min:** predice qué hace `docker run` si lo repites con el contenedor ya creado. Ejecútalo y lee el error: Docker no permite dos contenedores con el nombre `floci`. Bórralo con `docker rm -f floci` y vuelve a crearlo.
+
+**Si no ves eso:** si `curl` no conecta, mira `docker ps`: si `floci` no aparece, el contenedor se cayó (`docker logs floci` dice por qué); si dice *port is already allocated*, otro programa usa el 4566 (cámbialo con `-p 4567:4566` y usa ese puerto en todo el curso).
+
+### Tema 2: La AWS CLI y las credenciales de mentira · Básico · 40 min
+
+#### Explicación
+
+La **AWS CLI** (*Command Line Interface*) es el programa `aws`: convierte un comando de texto en una llamada a la API. Un comando tiene siempre la forma:
+
+```text
+aws <servicio> <operación> --opción valor
+```
+
+Por ejemplo `aws s3 mb s3://tienda` es «servicio S3, operación *make bucket*, nombre `tienda`». Para que sepa **a dónde** y **como quién** llamar, la CLI lee cuatro variables de entorno (valores que el programa consulta al arrancar):
+
+| Variable | Qué dice | Valor en este curso |
+|---|---|---|
+| `AWS_ENDPOINT_URL` | A qué servidor hablar | `http://localhost:4566` |
+| `AWS_DEFAULT_REGION` | En qué región trabajar | `us-east-1` |
+| `AWS_ACCESS_KEY_ID` | Quién soy (el «usuario») | `test` |
+| `AWS_SECRET_ACCESS_KEY` | La «contraseña» | `test` |
+
+Una **región** es un grupo de centros de datos en una zona del mundo (`us-east-1` es Virginia). Los recursos viven en una región: un bucket creado en `us-east-1` no aparece al mirar `eu-west-1`.
+
+Sin `AWS_ENDPOINT_URL`, la CLI apunta a **AWS real**. Esa variable es la que te protege: con ella puesta, es imposible gastar dinero por error.
+
+Instalación de la AWS CLI (versión 2) y de las herramientas del curso:
+
+```text
+Windows (PowerShell):  winget install -e --id Amazon.AWSCLI
+macOS (Terminal):      brew install awscli
+Linux (Ubuntu):        sudo snap install aws-cli --classic
+Comprobar:             aws --version
+```
+
+Si la terminal dice «comando no encontrado», cierra y abre una terminal nueva: el `PATH` (la lista de carpetas donde se buscan programas) se lee al abrirla.
+
+#### Ejemplos
+
+```animacion
+fl00-credenciales
+```
+
+![Captura real: sts get-caller-identity responde con la cuenta 000000000000 y el usuario root de Floci](./figures/m00-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `AWS_ENDPOINT_URL` | Desvía todos los comandos a Floci | La CLI llama a AWS real y falla por credenciales falsas |
+| `AWS_DEFAULT_REGION` | Los recursos viven en una región | La CLI pide que indiques una región |
+| `test` / `test` | La CLI exige credenciales para firmar la llamada | La CLI se queja de que no encuentra credenciales |
+
+**Ejemplo 1 · Preparar tu terminal**
+
+```bash
+docker run -d --name floci -p 4566:4566 floci/floci:2.7.0 > /dev/null
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
+env | grep -E "^AWS_(ENDPOINT_URL|DEFAULT_REGION|ACCESS_KEY_ID)=" | sort
+```
+
+```salida
+AWS_ACCESS_KEY_ID=test
+AWS_DEFAULT_REGION=us-east-1
+AWS_ENDPOINT_URL=http://localhost:4566
+```
+
+`export` deja la variable disponible para los programas que lances después, **solo en esa terminal**: si abres otra, repite los `export` (o ponlos en `~/.zshrc` / `~/.bashrc`). Ocultamos `SECRET` por costumbre: en AWS real esa clave jamás se muestra ni se sube a un repositorio.
+
+**Ejemplo 2 · Tu primera llamada: ¿quién soy?**
+
+`sts get-caller-identity` es la pregunta más básica de AWS: «¿con qué identidad me estás viendo?».
+
+```bash
+aws sts get-caller-identity
+```
+
+```salida
+{
+    "UserId": "000000000000",
+    "Account": "000000000000",
+    "Arn": "arn:aws:iam::000000000000:root"
+}
+```
+
+Tres datos: `Account` (el número de cuenta, 12 dígitos), `UserId` y `Arn` (*Amazon Resource Name*: el nombre único de cualquier recurso, con la forma `arn:aws:servicio:región:cuenta:recurso`). Floci te hace pasar por el usuario `root` de la cuenta `000000000000`.
+
+**Ejemplo 3 · Elegir tu número de cuenta**
+
+Si la *access key* tiene exactamente 12 dígitos, Floci la usa como número de cuenta. Sirve para simular **varias cuentas** en la misma máquina:
+
+```bash
+aws sts get-caller-identity --query Account --output text
+AWS_ACCESS_KEY_ID=123456789012 aws sts get-caller-identity --query Account --output text
+AWS_ACCESS_KEY_ID=210987654321 aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+123456789012
+210987654321
+```
+
+`--query` filtra la respuesta con una expresión (JMESPath) y `--output text` quita el formato JSON. Poner una variable **antes** del comando (`VARIABLE=valor comando`) la cambia solo para esa línea.
+
+**Ejemplo 4 · Una llamada de verdad: crear y listar**
+
+```bash
+aws s3 mb s3://hola-floci
+aws s3 ls
+aws s3api create-bucket --bucket otra-region --region eu-west-1 --create-bucket-configuration LocationConstraint=eu-west-1 > /dev/null
+aws s3api get-bucket-location --bucket otra-region --query LocationConstraint --output text
+```
+
+```salida
+make_bucket: hola-floci
+2026-12-15 16:01:04 hola-floci
+eu-west-1
+```
+
+Un **bucket** es una carpeta de primer nivel de S3 (módulo 1). Aquí solo importa ver que la CLI y Floci se entienden: creaste dos buckets, el segundo en otra región.
+
+```bash
+docker rm -f floci > /dev/null
+```
+
+#### Comprueba que funciona
+
+1. Con Floci levantado y las cuatro variables puestas, `aws sts get-caller-identity` muestra la cuenta `000000000000`.
+2. Abre una terminal nueva (sin los `export`) y ejecuta el mismo comando: verás que falla. Entiende por qué: las variables viven en la terminal donde las pusiste.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si cambias `AWS_ENDPOINT_URL` a `http://localhost:4999` (un puerto donde no hay nada). Ejecuta `aws s3 ls` y lee el error: la CLI dice `Could not connect to the endpoint URL`. Arréglalo devolviendo el puerto 4566.
+
+**Si no ves eso:** si la CLI dice `Unable to locate credentials`, falta `AWS_ACCESS_KEY_ID` o `AWS_SECRET_ACCESS_KEY`; si dice `You must specify a region`, falta `AWS_DEFAULT_REGION`.
+
+### Tema 3: Docker Compose y datos que sobreviven · Intermedio · 40 min
+
+#### Explicación
+
+Un `docker run` largo es difícil de recordar y de compartir. **Docker Compose** guarda la configuración en un archivo `docker-compose.yml` y la levanta con `docker compose up -d`. Es la forma estándar de dejar Floci listo.
+
+Hay un detalle que decide si pierdes tu trabajo: **dónde guarda Floci los datos**. Se controla con `FLOCI_STORAGE_MODE`:
+
+| Modo | Qué hace | Cuándo usarlo |
+|---|---|---|
+| `memory` (por defecto) | Todo en la memoria RAM: al reiniciar Floci, desaparece | Pruebas automáticas y ejercicios rápidos |
+| `persistent` | Escribe en disco, en `/app/data` dentro del contenedor | Tu laboratorio de estudio |
+
+En modo `persistent` el disco del contenedor se borra con el contenedor, así que además se monta una carpeta de tu computador (un **volumen**, `./data:/app/data`): lo que Floci escribe queda en tu carpeta `data`.
+
+Floci también necesita hablar con Docker para los servicios que **ejecutan programas de verdad** (Lambda, bases de datos RDS, cachés): arranca un contenedor por cada uno. Para eso se le monta el *socket* de Docker, `/var/run/docker.sock`, el archivo por el que Docker recibe órdenes. Sin él, S3, SQS o DynamoDB funcionan igual, pero Lambda o RDS no.
+
+#### Ejemplos
+
+```animacion
+fl00-compose
+```
+
+![Captura real: tras docker compose restart el bucket creado antes sigue en la lista](./figures/m00-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `FLOCI_STORAGE_MODE: persistent` | Guarda los datos en disco | Cada reinicio deja el laboratorio vacío |
+| `./data:/app/data` | Conserva esos datos fuera del contenedor | Borrar el contenedor borra los datos |
+| `/var/run/docker.sock` | Deja que Floci lance contenedores | Lambda, RDS y ElastiCache fallan |
+
+**Ejemplo 1 · El archivo de Compose**
+
+`docker-compose.yml`
+
+```yaml
 services:
   floci:
-    image: hectorvent/floci:latest
-    container_name: floci-local
+    image: floci/floci:2.7.0
+    container_name: floci
     ports:
-      - "127.0.0.1:4566:4566"
+      - "4566:4566"                              # la puerta única de todos los servicios
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # para Lambda, RDS, ElastiCache…
+      - ./data:/app/data                         # tus datos quedan en ./data
     environment:
-      - FLOCI_STORAGE_MODE=memory
-    restart: unless-stopped
-EOF
-docker compose up -d && curl -s http://localhost:4566/_floci/health
-```
-
-[Laboratorio visual interactivo: Flujo Event-Driven en Floci Local (S3 → SQS → Lambda → DynamoDB)](/visuals/temas/cloud/floci-flujo-aws-lab.html)
-
-#### Floci vs `aws/aws-emulator` y Mapa AWS 2026
-- **Emulación local sin costos:** **Floci** te ofrece emulación multi-nube local (AWS, Azure y GCP en un solo contenedor Docker); como complemento emergente, AWS publicó el emulador open-source **`aws/aws-emulator`** (escrito en Rust, licencia CC0) enfocado en fidelidad de contratos para servicios puntuales como SQS, S3 y Secrets Manager. Practicar con ambos fortalece tu criterio sin gastar un centavo.
-- **Mapa AWS 2026 (14 estaciones y 6 rutas):** organiza tu carrera por bloques (Identidad IAM/Cognito → Red VPC/Route53 → Cómputo EC2/ECS/EKS/Lambda → Datos S3/RDS/DynamoDB → Mensajería SQS/SNS/EventBridge → Observabilidad CloudWatch/IaC) evitando los 3 errores más costosos en cuenta real: dejar la cuenta *root* sin MFA, olvidar un NAT Gateway encendido 24/7 y no configurar *AWS Budgets* con alertas desde el día 1.
-
-![Arquitectura animada Serverless y servicios cloud](content/figures/animados/serverless-aws.svg)
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-#### Paso 0 — Prepara tu carpeta viva de laboratorio Cloud (solo la primera vez)
-
-```bash
-mkdir -p ~/labs/cloud/aurora-cloud && cd ~/labs/cloud/aurora-cloud
-pwd
-```
-
-**Verificación:** Confirmaste tu ubicación actual dentro de `~/labs/cloud/aurora-cloud`. Todos los ejercicios y despliegues locales de este curso viven ordenadamente aquí.
-
-> **Trampa común:** Ejecutar `mkdir` o crear archivos sin entrar primero con `cd` ni verificar con `pwd` deja los archivos dispersos en `$HOME` o en `C:\Users\tu-usuario`, rompiendo rutas relativas de scripts posteriores; además, `>` sobrescribe el contenido previo del archivo sin pedir confirmación.
-
-```bash
-mkdir ejemplo-terminal
-cd ejemplo-terminal
+      FLOCI_STORAGE_MODE: persistent
 ```
 
 ```bash
-printf 'Hola, ya estoy en mi carpeta
-' > saludo.txt
-pwd
-cat saludo.txt
+docker compose up -d 2>&1 | grep -E "Started|Running"
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+docker compose ps --format '{{.Name}} · {{.Service}} · {{.State}}'
 ```
 
-```powershell
-"Hola, ya estoy en mi carpeta" | Set-Content saludo.txt
-Get-Location
-Get-Content saludo.txt
+```salida
+ Container floci Started 
+floci · floci · running
 ```
+
+**Ejemplo 2 · Crear datos y reiniciar**
 
 ```bash
-echo 'Mi primer archivo' > nota.txt
-cat nota.txt
+aws s3 mb s3://tienda-aurora
+echo "hola desde la nube local" > saludo.txt
+aws s3 cp saludo.txt s3://tienda-aurora/saludo.txt
+docker compose restart 2>&1 | grep -c Started
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+aws s3 ls
+aws s3 ls s3://tienda-aurora/
 ```
 
-```powershell
-'Mi primer archivo' | Set-Content nota.txt
-Get-Content nota.txt
+```salida
+make_bucket: tienda-aurora
+Completed 25 Bytes/25 Bytes (988 Bytes/s) with 1 file(s) remaining
+upload: ./saludo.txt to s3://tienda-aurora/saludo.txt             
+1
+2026-12-15 16:01:09 tienda-aurora
+2026-12-15 16:01:10         25 saludo.txt
 ```
 
-#### Ejercicio verificable 1
-Desde la carpeta `ejemplo-terminal`, crea una subcarpeta llamada `logs`, entra en ella, guarda un archivo `estado.txt` con el texto `ok` y muestra en pantalla la ruta absoluta actual junto con el contenido del archivo.
+Tras el reinicio, el bucket y el archivo siguen ahí: están en la carpeta `data` de tu computador.
 
-**Respuesta esperada:** `pwd` (o `Get-Location`) termina en `/ejemplo-terminal/logs` (o `\ejemplo-terminal\logs` en Windows) y `cat estado.txt` (o `Get-Content estado.txt`) imprime exactamente `ok`.
-
-</details>
-
-### Tema 2: Fundamentos de redes — direcciones IP, puertos, HTTP y APIs · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: distinguir entre un servidor apagado (conexión rechazada) y una ruta inexistente (`404 Not Found`) analizando peticiones HTTP locales por IP y puerto. Prerrequisitos: Node.js instalado y una terminal. Comprueba `node --version`; en Windows usa `curl.exe`. Este ejemplo independiente empieza en una carpeta vacía.
-
-**Problema real:** Cuando un microservicio en la nube falla en producción, el equipo suele confundir un puerto cerrado o proceso caído (`ECONNREFUSED`) con un endpoint mal escrito o sin registrar (`HTTP 404`), perdiendo tiempo revisando firewalls cuando el problema está en el enrutador de la aplicación.
-
-**Modelo mental:** Una IP (`127.0.0.1`) identifica la máquina en la red, un puerto (`3000`) identifica el proceso que escucha en esa máquina y HTTP define el contrato de petición (método + ruta) y respuesta (código de estado + cabeceras + cuerpo JSON).
-
-#### Conceptos clave
-- **Loopback (`127.0.0.1` / `localhost`):** Dirección IP reservada que apunta a tu propia máquina sin salir a la red física ni a internet.
-- **Puerto TCP:** Número de 16 bits (por ejemplo `3000` o `4566`) que permite que múltiples procesos servidores convivan en la misma IP sin colisionar.
-- **Código de estado HTTP:** Número de tres dígitos (`200 OK`, `404 Not Found`, `500 Internal Server Error`) que resume si una petición fue atendida con éxito o por qué falló.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-> **Trampa común:** Dejar el servidor escuchando únicamente en `127.0.0.1` dentro de un contenedor Docker o confundir `curl` de PowerShell (que es un alias de `Invoke-WebRequest`) con `curl.exe`, lo que cambia las banderas y el formato de salida al inspeccionar cabeceras `-i`.
+**Ejemplo 3 · La prueba contraria: modo memoria**
 
 ```bash
-mkdir ejemplo-red
-cd ejemplo-red
+docker run -d --name floci-memoria -p 4577:4566 floci/floci:2.7.0 > /dev/null
+for i in $(seq 30); do curl -sf localhost:4577/_floci/health > /dev/null && break; sleep 1; done
+aws --endpoint-url http://localhost:4577 s3 mb s3://efimero
+docker restart floci-memoria > /dev/null
+for i in $(seq 30); do curl -sf localhost:4577/_floci/health > /dev/null && break; sleep 1; done
+echo "buckets tras reiniciar: $(aws --endpoint-url http://localhost:4577 s3 ls | wc -l)"
+docker rm -f floci-memoria > /dev/null
 ```
 
-```js
-import { createServer } from 'node:http';
-
-const server = createServer((request, response) => {
-  const existe = request.method === 'GET' && request.url === '/salud';
-  response.writeHead(existe ? 200 : 404, {
-    'Content-Type': 'application/json'
-  });
-  const body = existe
-    ? { estado: 'listo' }
-    : { error: 'Prueba la ruta /salud' };
-  response.end(JSON.stringify(body));
-});
-
-server.listen(3000, '127.0.0.1', () => {
-  console.log('Listo en http://127.0.0.1:3000');
-});
+```salida
+make_bucket: efimero
+buckets tras reiniciar: 0
 ```
+
+Sin volumen ni modo persistente, el reinicio lo borra todo. Es útil en pruebas automáticas (cada prueba empieza limpia) y peligroso si lo olvidas en tu laboratorio.
+
+**Ejemplo 4 · Empezar de cero a propósito**
 
 ```bash
-node server.mjs
+docker compose down 2>&1 | grep -c Removed
+ls data | head -3
+rm -rf data
+docker compose up -d 2>&1 | grep -c Started
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+echo "buckets tras borrar data: $(aws s3 ls | wc -l)"
+docker compose down > /dev/null 2>&1; true
 ```
 
-```bash
-curl -i http://127.0.0.1:3000/salud
-curl -i http://127.0.0.1:3000/otra
+```salida
+2
+amazonmq-brokers.json
+apigateway-account.json
+apigateway-apikeys.json
+1
+buckets tras borrar data: 0
 ```
 
-```js
-const existe = request.method === 'GET' &&
-  (request.url === '/salud' || request.url === '/version');
-const body = existe
-  ? request.url === '/version' ? { version: '1' } : { estado: 'listo' }
-  : { error: 'Prueba /salud o /version' };
+Para «resetear» el laboratorio basta con apagar Floci y borrar la carpeta `data`.
+
+#### Comprueba que funciona
+
+1. Después de `docker compose up -d`, crea un bucket, ejecuta `docker compose restart` y confirma con `aws s3 ls` que sigue ahí.
+2. Mira la carpeta `data`: contiene los archivos con los que Floci guarda su estado.
+3. **Rompe y comprueba · 2 min:** quita la línea del volumen (`./data:/app/data`) de tu `docker-compose.yml`, haz `docker compose down` y `docker compose up -d` y crea un bucket. Luego `docker compose down` y `up -d` otra vez: el bucket ya no está, porque el disco del contenedor se borró con él. Devuelve la línea.
+
+**Si no ves eso:** si Compose dice `docker.sock: permission denied` en Linux, agrega tu usuario al grupo `docker` (`sudo usermod -aG docker $USER`) y abre una sesión nueva; si en Windows el montaje del socket falla, usa Docker Desktop con WSL 2.
+
+### Tema 4: La consola web, los logs y cómo diagnosticar · Intermedio · 35 min
+
+#### Explicación
+
+Floci trae tres ventanas para ver qué pasa por dentro. Conocerlas te ahorra horas cuando algo falla:
+
+- **Salud** (`/_floci/health`): ¿qué servicios están vivos? Es lo primero que se consulta.
+- **Logs** (`docker logs floci`): una línea por cada llamada recibida, con el servicio y la operación. Si tu comando «no hace nada», aquí ves si Floci siquiera lo recibió.
+- **Consola web** (`http://localhost:4566/_floci/ui`): una página para ver y manejar recursos con el mouse, parecida a la consola de AWS.
+
+Cuando un comando falla, el método es siempre el mismo y lo repetirás en todo el curso:
+
+1. Lee el **mensaje de error completo** de la CLI: casi siempre nombra el problema (`NoSuchBucket`, `Could not connect`).
+2. Mira `docker logs floci --tail 20` para ver qué recibió Floci.
+3. Comprueba la **salud** del servicio.
+
+#### Ejemplos
+
+```animacion
+fl00-diagnostico
 ```
 
-#### Ejercicio verificable 2
-Con `server.mjs` actualizado para responder `/version`, ejecuta `curl -i http://127.0.0.1:3000/version`, luego detén el proceso Node.js con `Ctrl+C` y vuelve a ejecutar `curl -i http://127.0.0.1:3000/salud` para comparar ambos comportamientos.
+![Captura real: los logs de Floci muestran la operación S3 que acaba de hacer la CLI](./figures/m00-tema4-terminal.png)
 
-**Respuesta esperada:** Con el servidor encendido, `/version` devuelve `HTTP/1.1 200 OK`, `Content-Type: application/json` y cuerpo `{"version":"1"}`; con el servidor apagado, `curl` falla inmediatamente con `Connection refused` (sin código HTTP).
+**Entiende cada pieza antes de programar:**
 
-</details>
-
-### Tema 3: Qué vas a aprender y cómo está estructurado el curso · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: organizar tu aprendizaje cloud en una bitácora técnica estructurada para registrar comandos, resultados, errores resueltos y próximos pasos. Conocimiento previo: ninguno. No necesitas memorizar los servicios antes de comenzar.
-
-**Problema real:** En plataformas cloud con decenas de servicios (IAM, S3, SQS, DynamoDB, Lambda), los ingenieros que solo copian comandos sin documentar errores ni criterios de verificación olvidan qué configuración arregló un fallo de permisos o red semanas después.
-
-**Modelo mental:** La arquitectura de la nube se aprende por capas progresivas (fundamentos de sistema y red, servicios de aplicación desacoplados, integración por eventos y operación experta), consolidando cada módulo sobre evidencia reproducible en texto plano.
-
-#### Conceptos clave
-- **Bitácora técnica (Runbook de aprendizaje):** Registro conciso con contexto, comando ejecutado, salida observada y error corregido que permite reproducir pruebas sin depender de la memoria.
-- **Arquitectura por capas:** Progresión de diseño donde los servicios de almacenamiento, colas y bases de datos se conectan primero por separado antes de orquestarlos con funciones y APIs.
-- **Evidencia verificable:** Salida concreta de consola o archivo resultante que demuestra objetivamente que una prueba funcionó.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Guardar comandos sueltos sin anotar las variables de entorno activas ni el error exacto que se corrigió; cuando repites el ejercicio días después en otra terminal sin esas variables, el comando falla y no sabes por qué antes funcionaba.
-
-```bash
-mkdir mi-ruta
-cd mi-ruta
-```
-
-```markdown
-# Mi bitácora
-
-Tema: terminal
-Archivo: ejemplo-terminal/saludo.txt
-Comando: cat saludo.txt (o Get-Content saludo.txt)
-Resultado: Hola, ya estoy en mi carpeta
-Error que corregí: escribí mal el nombre
-Siguiente paso: probar una petición HTTP
-```
-
-```bash
-cd mi-ruta
-cat bitacora.md
-```
-
-#### Ejercicio verificable 3
-Agrega una nueva entrada al final de `mi-ruta/bitacora.md` registrando el puerto del servidor HTTP probado en el Tema 2 (`3000`) y verifica el contenido completo del archivo desde la terminal.
-
-**Respuesta esperada:** `cat bitacora.md` (o `Get-Content bitacora.md`) muestra las líneas originales más la nueva entrada con el puerto `3000` sin haber sobrescrito las notas previas.
-
-</details>
-
-### Tema 4: Qué es Floci — definición, propósito y comparativa con LocalStack · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: explicar el propósito de Floci como emulador cloud local frente a LocalStack, iniciar su contenedor y comprobar su endpoint de salud vía HTTP y JavaScript. Necesitas Docker Desktop abierto y una terminal. En tu carpeta de laboratorio ejecuta `docker --version`.
-
-**Problema real:** Desarrollar y probar integraciones contra AWS real implica latencia de red, riesgo de facturación accidental por recursos olvidados y bloqueo entre desarrolladores que comparten una misma cuenta sandbox.
-
-**Modelo mental:** Floci actúa como un plano de control y datos compatible con las APIs oficiales de AWS, Azure y GCP corriendo dentro de Docker en tu máquina; tus SDKs y CLIs hablan el mismo protocolo HTTP, solo cambia el `endpoint` de destino.
-
-#### Conceptos clave
-- **Emulador cloud local:** Servicio que implementa localmente las APIs HTTP de un proveedor nube para desarrollar y ejecutar pruebas sin costos ni conexión a internet.
-- **Endpoint de salud (`/_floci/health`):** Ruta HTTP de diagnóstico que confirma si el motor del emulador ya arrancó y está listo para recibir peticiones de SDK o CLI.
-- **Contenedor (`aws-local`):** Instancia aislada definida en `docker-compose.yml` que empaqueta Floci con sus puertos y estado sin ensuciar tu sistema operativo anfitrión.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Lanzar comandos `aws` o scripts Node.js inmediatamente después de `docker compose up -d` antes de que el contenedor termine de inicializar su servidor HTTP, o olvidar que Docker Desktop debe estar ejecutándose en segundo plano.
-
-```bash
-docker compose up -d aws-local
-docker compose ps aws-local
-curl -i http://localhost:4566/_floci/health
-```
-
-```js
-const respuesta = await fetch("http://localhost:4566/_floci/health");
-
-console.log(`Floci respondió: ${respuesta.status}`);
-```
-
-```bash
-docker compose stop aws-local
-curl -i http://localhost:4566/_floci/health
-```
-
-#### Ejercicio verificable 4
-Vuelve a iniciar `aws-local` con `docker compose up -d aws-local`, consulta `http://localhost:4566/_floci/health` con `curl -i` y ejecuta el snippet de JavaScript (`fetch`) para confirmar que ambos devuelven estado exitoso.
-
-**Respuesta esperada:** `curl -i http://localhost:4566/_floci/health` responde `HTTP/1.1 200 OK` (con cuerpo JSON de estado del emulador) y el script imprime `Floci respondió: 200`.
-
-</details>
-
-### Tema 5: Servicios que emula Floci — AWS, Azure y GCP · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: identificar los servicios multi-nube emulados por Floci (AWS, Azure y GCP) y mapear qué proveedor y puerto atiende cada servicio en el Compose del proyecto. No necesitas instalar tres herramientas: el archivo `docker-compose.yml` que creas en el Módulo 0 describe los tres servicios.
-
-**Problema real:** En arquitecturas multi-nube o equipos con múltiples emuladores levantados simultáneamente, enviar peticiones de Azure Blob o Cloud Storage al puerto de AWS S3 (`4566`) produce errores de firma o formato difíciles de diagnosticar si no tienes claro el mapa de puertos.
-
-**Modelo mental:** Cada proveedor cloud expone una familia distinta de protocolos y puertos mapeados en `docker-compose.yml`: AWS en `4566`, Azure en `4577` y Google Cloud en `4588`, compartiendo una misma estrategia de desarrollo local.
-
-#### Conceptos clave
-- **Multi-nube (Multi-cloud):** Estrategia o entorno donde una organización combina servicios de más de un proveedor (AWS, Azure, GCP) según necesidades técnicas o regulatorias.
-- **Mapeo de puertos en Compose:** Declaración que conecta un puerto interno del contenedor con un puerto accesible en `localhost` (por ejemplo `4566`, `4577`, `4588`).
-- **Almacenamiento de objetos equivalente:** Servicios equivalentes entre proveedores para guardar blobs o archivos por clave: S3 en AWS, Blob Storage en Azure y Cloud Storage en GCP.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Asumir que el puerto `4566` responde automáticamente con la API de Azure Blob Storage o Google Cloud Storage; cada cliente o CLI debe apuntar al puerto específico asignado a su proveedor en el archivo Compose.
-
-```bash
-docker compose config --services
-```
-
-```text
-AWS: S3 — puerto 4566
-Azure: Blob Storage — puerto 4577
-Google Cloud: Cloud Storage — puerto 4588
-```
-
-#### Ejercicio verificable 5
-Ejecuta `docker compose config --services` y verifica también los puertos publicados de cada servicio con `docker compose config | grep -E "4566|4577|4588"` para confirmar la correspondencia exacta entre servicio y puerto.
-
-**Respuesta esperada:** La salida lista los servicios definidos en el Compose y muestra los puertos `4566` (AWS), `4577` (Azure) y `4588` (GCP) mapeados sin colisiones.
-
-</details>
-
-### Tema 6: Ventajas y limitaciones de practicar con un emulador local · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: distinguir qué comportamientos valida fielmente un emulador local (contratos de API, rutas, serialización) y qué aspectos requieren validación en la nube real (IAM estricto, latencia de red, límites y facturación). Necesitas tu carpeta de laboratorio y puedes hacer el ejercicio aunque Docker no esté instalado.
-
-**Problema real:** Confiar ciegamente en que "funcionó en local" lleva a fallos en producción cuando una política IAM deniega un `PutObject`, un cold start supera el timeout del cliente o un volumen de datos real dispara costos inesperados de transferencia.
-
-**Modelo mental:** Un emulador local es un simulador de contratos funcionales (rápido, gratuito y determinista), pero no replica la física de red distribuida, la evaluación exhaustiva de permisos ni los medidores de facturación del proveedor real.
-
-#### Conceptos clave
-- **Paridad funcional vs paridad operativa:** Grado en que un emulador reproduce la forma de las peticiones/respuestas de la API frente a cómo reproduce límites, latencia y seguridad de producción.
-- **Contrato de API:** Estructura exacta de parámetros, cabeceras, códigos HTTP y payloads JSON/XML que espera un servicio cloud.
-- **Límite de servicio (Quota):** Tope máximo impuesto por el proveedor real (por ejemplo solicitudes por segundo, tamaño de payload o roles permitidos) que normalmente no aplica en local.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Dar por probada la seguridad IAM o los tiempos de respuesta bajo carga porque el flujo pasó contra `localhost:4566`; en local muchas validaciones de permisos o cuotas son permisivas por defecto.
-
-```bash
-curl -i http://localhost:4566/_floci/health
-```
-
-#### Ejercicio verificable 6
-Ejecuta `curl -i http://localhost:4566/_floci/health` y redacta en `mi-ruta/bitacora.md` una tabla de 2 filas indicando un aspecto que este chequeo local sí confirma y un aspecto (como políticas IAM estrictas o latencia entre regiones) que solo puede validarse en la nube real.
-
-**Respuesta esperada:** El endpoint responde `HTTP/1.1 200 OK` confirmando disponibilidad del emulador local, y `bitacora.md` contiene la distinción clara entre contrato de API local y comportamiento operativo en producción.
-
-</details>
-
-### Tema 7: Metodología de estudio — teoría, laboratorio y evaluación en cada módulo · Básico · 20 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: aplicar en cada módulo el ciclo teoría-laboratorio-evaluación registrando avances versionados en Git y verificando la identidad configurada contra el emulador local. Conceptos clave: ciclo teoría-práctica-evaluación, entregable verificable, autoevaluación con criterios de éxito. Prerrequisitos: una terminal con Git y AWS CLI disponibles.
-
-**Problema real:** Saltarse la fase teórica para copiar comandos o terminar un laboratorio sin validar criterios de éxito genera una falsa sensación de dominio que se rompe al primer cambio de requisitos o incidente real.
-
-**Modelo mental:** Cada módulo sigue un bucle cerrado de ingeniería: comprender el modelo mental del servicio (Capa 1), construir e instrumentar en local con verificación inmediata (Capa 2) y consolidar evidencia reproducible en control de versiones.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    A["Teoría
-(entender)"] --> B["Laboratorio
-(paso a paso + verificación)"]
-    B --> C["Ejercicios
-(sin ayuda, autoevaluado)"]
-    C --> D["Resumen
-(checklist final)"]
-```
-
-1. **Teoría primero:** Comprendes el modelo mental del servicio cloud y sus garantías antes de escribir comandos, para saber qué resultado esperar y por qué.
-2. **Laboratorio guiado con verificación:** Ejecutas cada operación contra tu entorno Floci local y compruebas la salida real; ver el cambio en el servicio fija el concepto mucho mejor que solo leerlo.
-3. **Ejercicios sin ayuda y resumen:** Resuelves los retos de forma autónoma y cierras con el checklist final, convirtiendo la exposición pasiva en habilidad reproducible.
-
-#### Conceptos clave
-- **Ciclo teoría-práctica-evaluación:** Método iterativo donde cada concepto se estudia primero, se implementa en laboratorio después y se comprueba mediante una salida verificable.
-- **Control de versiones (`git`):** Sistema que guarda instantáneas inmutables de tus archivos y bitácoras para rastrear cambios y revertir errores.
-- **Identidad de llamada (`sts get-caller-identity`):** Operación de solo lectura que confirma qué credenciales y cuenta están activas antes de ejecutar comandos destructivos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Ejecutar comandos `aws` sin pasar `--endpoint-url http://localhost:4566` (ni tener `AWS_ENDPOINT_URL` exportado), lo que intenta conectarse a AWS real y falla con `InvalidClientTokenId` o toca recursos equivocados si hay un perfil real configurado.
-
-```bash
-mkdir -p academia-cloud/src && cd academia-cloud
-git init -q
-printf '# Bitácora
-
-## Módulo 0
-- Teoría: leí los temas 1-7
-- Laboratorio: pendiente
-- Evaluación: pendiente
-' > src/study-log.md
-git add src/study-log.md && git commit -qm "bitácora: inicia módulo 0"
-git log --oneline -1
-```
-
-```bash
-aws --endpoint-url http://localhost:4566 sts get-caller-identity
-```
-
-#### Ejercicio verificable 7
-Actualiza `src/study-log.md` marcando `- Laboratorio: completado`, haz un segundo commit con `git commit -am "bitácora: completa laboratorio módulo 0"` y ejecuta `aws --endpoint-url http://localhost:4566 sts get-caller-identity` con credenciales `test`.
-
-**Respuesta esperada:** `git log --oneline -2` muestra dos commits en la bitácora y `sts get-caller-identity` devuelve un JSON con `Account`, `UserId` y `Arn` de prueba sin errores de conexión.
-
-</details>
-
-### Tema 8: Modelos de servicio (IaaS, PaaS, SaaS), regiones y zonas de disponibilidad · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al finalizar este tema podrás: distinguir los modelos de servicio IaaS, PaaS y SaaS y consultar regiones y zonas de disponibilidad para fundamentar decisiones de latencia, costo y residencia de datos. Prerrequisitos: ten a mano la AWS CLI configurada contra el emulador local del curso (levántalo con `docker compose up -d aws-local` desde tu carpeta de laboratorio y exporta `AWS_ENDPOINT_URL=http://localhost:4566` junto con las credenciales `test` del laboratorio de este módulo) o una cuenta real en modo solo lectura.
-
-**Problema real:** Desplegar una aplicación en una sola Zona de Disponibilidad o elegir `us-east-1` por costumbre cuando tus usuarios y regulaciones exigen `sa-east-1` provoca caídas totales ante el fallo de un centro de datos o multas por residencia de datos.
-
-**Modelo mental:** IaaS, PaaS y SaaS mueven la frontera de responsabilidad entre tú y el proveedor (desde administrar el sistema operativo hasta solo consumir el software), mientras que una Región agrupa geográficamente múltiples Zonas de Disponibilidad aisladas físicamente entre sí para tolerar fallos.
-
-#### LA IDEA EN UNA FRASE
-**Ten a mano la AWS CLI configurada contra el emulador local del curso (levántalo con docker compose up -d aws-local desde tu carpeta de laboratorio y exporta AWS_ENDPOINT_URL=http://localhost:4566 junto con las credenciales test del laboratorio de este módulo) o una cuenta real en modo solo lectura.**
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart TB
-    R["Región sa-east-1"] --> A["AZ a: app + base primaria"]
-    R --> B["AZ b: app + réplica"]
-    R --> C["AZ c: app"]
-    U["usuarios en Colombia"] -->|"latencia baja"| R
-```
-
-1. **Selección de región por proximidad:** Los usuarios en Colombia llegan a la región `sa-east-1` con menor latencia de red porque los paquetes recorren menos distancia física que hasta otro continente.
-2. **Aislamiento de fallos entre AZ:** Dentro de esa región, la aplicación se replica en las zonas de disponibilidad `a`, `b` y `c`, mientras la base primaria vive en `AZ a` y su réplica sincronizada en `AZ b`.
-3. **Causa y efecto ante una caída:** Si `AZ a` sufre un corte eléctrico o de red, el tráfico sigue atendiéndose en `AZ b` y `AZ c` y la réplica puede promoverse a primaria sin tumbar el servicio completo.
-
-#### Conceptos clave
-- **IaaS / PaaS / SaaS:** Modelos que definen cuánta infraestructura gestionas: servidores virtuales (IaaS), plataforma de ejecución sin parchear el SO (PaaS) o aplicación lista para usar (SaaS).
-- **Región:** Ubicación geográfica independiente (como `us-east-1` o `sa-east-1`) que aísla datos, precios y disponibilidad de servicios.
-- **Zona de Disponibilidad (AZ):** Uno o más centros de datos físicamente separados dentro de una misma región, con energía y red independientes pero conectados por enlaces de baja latencia.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Trampa común:** Crear recursos en una región distinta a la configurada en `AWS_DEFAULT_REGION` y luego creer que "desaparecieron" porque las consultas posteriores apuntan a otra región, o no considerar que los precios y servicios disponibles varían de una región a otra.
-
-```markdown
-# Decisión de región para Reparto
-| Criterio | us-east-1 | sa-east-1 |
+| Pieza | Por qué existe | Qué se rompe si falta |
 |---|---|---|
-| Latencia medida desde Bogotá (ms) | (medir) | (medir) |
-| ¿Tiene todos los servicios que usamos? | sí | revisar |
-| Costo relativo de cómputo | menor | mayor |
-| Requisito legal de residencia | revisar con legal | revisar con legal |
-Decisión: ... · Zonas: al menos 2 AZ para la API y la base.
-```
+| Logs | Muestran lo que Floci recibió de verdad | Adivinas si el fallo está en tu comando o en Floci |
+| Consola web | Ver recursos sin escribir comandos | Todo se mira solo por terminal |
+| `--debug` de la CLI | Muestra la llamada HTTP exacta | No ves qué envía la CLI |
+
+**Ejemplo 1 · Seguir una llamada hasta los logs**
 
 ```bash
-export AWS_ENDPOINT_URL=http://localhost:4566   # omítelo si usas tu perfil de AWS en modo lectura
-export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
-aws ec2 describe-regions --query "Regions[].RegionName" --output text
-aws ec2 describe-availability-zones --region us-east-1 --query "AvailabilityZones[].ZoneName" --output text
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+aws s3 mb s3://rastro > /dev/null
+docker logs floci --tail 40 2>&1 | grep -iE "rastro" | sed -E 's/^[0-9-]+ [0-9:,]+ //' | cut -c1-120 | head -3
 ```
 
-```text
-describe-regions devuelve una lista como: us-east-1 us-east-2 us-west-2 sa-east-1 eu-west-1 ...
-describe-availability-zones devuelve varias zonas: us-east-1a us-east-1b us-east-1c ...
+```salida
+INFO  [io.flo.aws.ser.s3.S3Service] Created bucket: rastro in region: us-east-1
 ```
 
-#### Ejercicio verificable 8
-Con las variables `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` y `AWS_DEFAULT_REGION` exportadas, ejecuta `aws ec2 describe-availability-zones --region sa-east-1 --query "AvailabilityZones[].ZoneName" --output text` y completa la matriz de decisión de región para Reparto eligiendo al menos 2 AZs.
+Cada vez que la CLI hace algo, Floci lo anota. Así comprobaste que tu comando llegó y qué hizo.
 
-**Respuesta esperada:** La CLI devuelve los nombres de zonas de disponibilidad (por ejemplo `sa-east-1a sa-east-1b sa-east-1c`) y tu documento de decisión justifica la región elegida con mínimo 2 AZs para alta disponibilidad.
+**Ejemplo 2 · Un error y cómo leerlo**
 
-</details>
+```bash
+aws s3 ls s3://no-existe 2>&1 | cut -c1-120
+aws s3api head-bucket --bucket no-existe 2>&1 | cut -c1-120
+```
 
-#### Detecta el error
-Un bucket de almacenamiento o base de datos se crea con acceso público (`0.0.0.0/0`) durante pruebas y nunca se restringe a la subred privada.
+```salida
 
+An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+
+An error occurred (404) when calling the HeadBucket operation: Not Found
+```
+
+`NoSuchBucket` es el nombre del error: sirve para buscarlo en la documentación y para que un programa distinga «no existe» de otros fallos. Es el mismo error que daría AWS real.
+
+**Ejemplo 3 · Ver la llamada HTTP**
+
+Debajo de la CLI hay una petición web normal. `--debug` la muestra:
+
+```bash
+aws s3 ls --debug 2>&1 | grep -E "Sending http request" | sed -E 's/.*method=([A-Z]+), url=([^,]+),.*/\1 \2/' | head -1
+```
+
+```salida
+GET http://localhost:4566/
+```
+
+La CLI envía un `GET` a `localhost:4566`: es lo que Floci entiende. Por eso mismo funcionan los SDK de cualquier lenguaje.
+
+**Ejemplo 4 · La consola web**
+
+```bash
+curl -s -o /dev/null -w "consola web: HTTP %{http_code}\n" localhost:4566/_floci/ui
+curl -s localhost:4566/_floci/ui | grep -o "<title>[^<]*</title>"
+```
+
+```salida
+consola web: HTTP 200
+<title>floci-aws: local AWS emulator</title>
+```
+
+Abre `http://localhost:4566/_floci/ui` en el navegador para verla: lista tus recursos (el bucket `rastro` aparece en S3). Úsala para mirar; los comandos te enseñan más.
+
+```bash
+docker compose down > /dev/null 2>&1; rm -rf data; true
+```
+
+#### Comprueba que funciona
+
+1. Crea un bucket con la CLI y encuéntralo en la consola web, en `http://localhost:4566/_floci/ui`.
+2. Ejecuta `aws s3 ls s3://no-existe` y localiza en los logs la línea de esa llamada.
+3. **Rompe y comprueba · 2 min:** detén Floci con `docker compose stop`, ejecuta `aws s3 ls` y lee el error de conexión. Vuelve con `docker compose start`. Así se ve un Floci caído: el comando falla antes de llegar a ningún servicio.
+
+**Si no ves eso:** si la consola web no carga, comprueba que usas el puerto 4566 y que Floci está arriba; si un servicio aparece como no disponible en `/_floci/health`, mira los logs de arranque.
+
+**Para ir más allá:** [Floci en GitHub](https://github.com/floci-io/floci) · [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/) · [Qué es AWS](https://aws.amazon.com/what-is-aws/) · [Docker Compose](https://docs.docker.com/compose/)

@@ -1018,4 +1018,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km19-api': 'Proyecto final: la API',
   'km19-produccion': 'Proyecto final: endurecer',
   'km19-operar': 'Proyecto final: operar',
+  'fl00-primer-servicio': 'Floci: tu primer servicio de nube',
+  'fl00-credenciales': 'AWS CLI: a dónde llamar y como quién',
+  'fl00-compose': 'Compose y persistencia',
+  'fl00-diagnostico': 'Floci: cómo diagnosticar un fallo',
 };
