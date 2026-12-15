@@ -120,4 +120,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿Por qué Node como PID 1 no se detiene con docker stop?', '¿Qué ventaja tiene `POSTGRES_PASSWORD_FILE` sobre `POSTGRES_PASSWORD`?'],
     ['restart', 'SIGTERM', 'logging', 'secrets', 'daemon.json'],
     'API con cierre ordenado y registros JSON rotados, y PostgreSQL con su contraseña como secreto'),
+  m(17, 'Docker por dentro: namespaces, cgroups, overlayfs, OCI y containerd', 'Por dentro', 'Experto', '2 h 40 min', '#475569',
+    'Mira qué es de verdad un contenedor: un proceso con namespaces que aíslan lo que ve, cgroups que limitan lo que usa, un sistema de archivos overlay que copia al escribir, una imagen en formato OCI y la cadena dockerd, containerd, shim y runc que lo arranca.',
+    ['Namespaces: la vista aislada de un proceso', 'cgroups: el techo de recursos', 'Imágenes por capas y overlayfs: copiar al escribir', 'OCI, containerd y runc: quién arranca tu contenedor'],
+    ['Lee los límites de un contenedor desde sus archivos de cgroups', 'Recorre una imagen OCI exportada con docker save hasta su config y sus capas'],
+    ['¿En qué se diferencia un contenedor de una máquina virtual?', '¿Por qué reiniciar dockerd con live-restore no detiene los contenedores?'],
+    ['namespaces', 'cgroups', 'overlayfs', 'OCI', 'containerd'],
+    'Script de cgroups y explorador de imágenes OCI que muestran un contenedor por dentro'),
 ];

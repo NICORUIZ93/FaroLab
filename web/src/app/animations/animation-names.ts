@@ -926,4 +926,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk16-logs': 'Docker: registros con rotación y en formato JSON',
   'dk16-secretos': 'Docker: secretos en lugar de variables de entorno',
   'dk16-daemon': 'Docker: el motor configurado para producción',
+  'dk17-namespaces': 'Docker: namespaces, la vista aislada de un proceso',
+  'dk17-cgroups': 'Docker: cgroups, los límites escritos en archivos',
+  'dk17-overlay': 'Docker: overlayfs y copiar al escribir',
+  'dk17-oci': 'Docker: OCI, containerd y runc',
 };

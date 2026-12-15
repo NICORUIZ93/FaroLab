@@ -3835,6 +3835,24 @@
         "title": "El motor en producción: daemon.json, live-restore y modo rootless",
         "fragment": "tema-4-el-motor-en-produccion-daemon-json-live-restore-y-modo-rootless"
       }
+    ],
+    "17": [
+      {
+        "title": "Namespaces: la vista aislada de un proceso",
+        "fragment": "tema-1-namespaces-la-vista-aislada-de-un-proceso"
+      },
+      {
+        "title": "cgroups: el techo de recursos",
+        "fragment": "tema-2-cgroups-el-techo-de-recursos"
+      },
+      {
+        "title": "Imágenes por capas y overlayfs: copiar al escribir",
+        "fragment": "tema-3-imagenes-por-capas-y-overlayfs-copiar-al-escribir"
+      },
+      {
+        "title": "OCI, containerd y runc: quién arranca tu contenedor",
+        "fragment": "tema-4-oci-containerd-y-runc-quien-arranca-tu-contenedor"
+      }
     ]
   },
   "ecuaciones-diferenciales": {

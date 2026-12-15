@@ -159,6 +159,7 @@ import { DK13_ANGULAR, DK13_COMPOSE, DK13_JAVA, DK13_PYTHON } from './codigo-viv
 import { DK14_CI, DK14_ESCANEO, DK14_PUBLICAR, DK14_RELEASE } from './codigo-vivo/docker-m14';
 import { DK15_BALANCEO, DK15_ENDURECER, DK15_PROXY, DK15_TLS } from './codigo-vivo/docker-m15';
 import { DK16_DAEMON, DK16_LOGS, DK16_REINICIOS, DK16_SECRETOS } from './codigo-vivo/docker-m16';
+import { DK17_CGROUPS, DK17_NAMESPACES, DK17_OCI, DK17_OVERLAY } from './codigo-vivo/docker-m17';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1094,4 +1095,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk16-logs': { title: ANIMATION_TITLES['dk16-logs'], component: CodigoVivoComponent, inputs: { config: DK16_LOGS } },
   'dk16-secretos': { title: ANIMATION_TITLES['dk16-secretos'], component: CodigoVivoComponent, inputs: { config: DK16_SECRETOS } },
   'dk16-daemon': { title: ANIMATION_TITLES['dk16-daemon'], component: CodigoVivoComponent, inputs: { config: DK16_DAEMON } },
+  'dk17-namespaces': { title: ANIMATION_TITLES['dk17-namespaces'], component: CodigoVivoComponent, inputs: { config: DK17_NAMESPACES } },
+  'dk17-cgroups': { title: ANIMATION_TITLES['dk17-cgroups'], component: CodigoVivoComponent, inputs: { config: DK17_CGROUPS } },
+  'dk17-overlay': { title: ANIMATION_TITLES['dk17-overlay'], component: CodigoVivoComponent, inputs: { config: DK17_OVERLAY } },
+  'dk17-oci': { title: ANIMATION_TITLES['dk17-oci'], component: CodigoVivoComponent, inputs: { config: DK17_OCI } },
 };

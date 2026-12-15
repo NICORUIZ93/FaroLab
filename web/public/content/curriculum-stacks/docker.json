@@ -885,6 +885,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "17",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Namespaces: la vista aislada de un proceso",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 1,
+      "fragment": "tema-1-namespaces-la-vista-aislada-de-un-proceso"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "cgroups: el techo de recursos",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 2,
+      "fragment": "tema-2-cgroups-el-techo-de-recursos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Imágenes por capas y overlayfs: copiar al escribir",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 3,
+      "fragment": "tema-3-imagenes-por-capas-y-overlayfs-copiar-al-escribir"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "OCI, containerd y runc: quién arranca tu contenedor",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-oci-containerd-y-runc-quien-arranca-tu-contenedor"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
