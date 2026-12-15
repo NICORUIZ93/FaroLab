@@ -870,4 +870,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk02-api-aurora': 'Docker: la API de la Tienda Aurora en una imagen',
   'dk02-env-arg': 'Docker: ENV, ARG y LABEL para configurar la imagen',
   'dk02-pid1': 'Docker: forma exec, SIGTERM y ENTRYPOINT',
+  'dk03-capas': 'Docker: borrar en otro RUN no achica la imagen',
+  'dk03-cache': 'Docker: el orden del Dockerfile decide qué sale de la caché',
+  'dk03-dockerignore': 'Docker: .dockerignore deja fuera node_modules y secretos',
+  'dk03-multistage': 'Docker: multi-stage, compilar en grande y publicar en pequeño',
 };

@@ -162,37 +162,48 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Por qué el disco del contenedor es efímero y cómo crear un volumen nombrado",
+     "title": "Las capas de una imagen y docker history",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-por-que-el-disco-del-contenedor-es-efimero-y-como-crear-un-volumen-nombrado"
+      "fragment": "tema-1-las-capas-de-una-imagen-y-docker-history"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Bind mounts para desarrollo en vivo y bandera :ro (solo lectura)",
+     "title": "La caché de construcción y el orden de las instrucciones",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-bind-mounts-para-desarrollo-en-vivo-y-bandera-ro-solo-lectura"
+      "fragment": "tema-2-la-cache-de-construccion-y-el-orden-de-las-instrucciones"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Backup y restauración reproducible de un volumen Docker",
+     "title": "El contexto de construcción y .dockerignore",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-backup-y-restauracion-reproducible-de-un-volumen-docker"
+      "fragment": "tema-3-el-contexto-de-construccion-y-dockerignore"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Builds multi-stage: compilar en grande, publicar en pequeño",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-builds-multi-stage-compilar-en-grande-publicar-en-pequeno"
      },
      "sources": [],
      "courseSources": []

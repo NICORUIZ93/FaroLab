@@ -64,6 +64,7 @@ def comandos(code):
     return cmds
 
 VOL = [
+    (re.compile(r'^#\d+ '), '#N '),
     (re.compile(r'sha256:[0-9a-f]{12,64}'), '<SHA>'),
     (re.compile(r'\b[0-9a-f]{64}\b'), '<ID>'), (re.compile(r'\b[0-9a-f]{12}\b'), '<ID>'),
     (re.compile(r'\b\d+(\.\d+)?\s?(seconds?|minutes?|hours?|days?|ms|s)\b( ago)?'), '<T>'),
@@ -118,7 +119,7 @@ def main():
                     print('  REAL:\n    ' + '\n    '.join(ultimo.split('\n')[:40]))
                 else: print(f'✓ Tema {b["tema"]} línea {b["start"]+1}')
             ultimo = None; continue
-        if b['lang'] in ('bash', 'sh') and 'no-ejecutar' not in b['prev']:
+        if b['lang'] in ('bash', 'sh') and not nombre_archivo(b['prev']):
             salida = ''
             for c in comandos(b['code']):
                 o = sh.run(c)

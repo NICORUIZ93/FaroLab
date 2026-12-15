@@ -12,5 +12,12 @@
    "-rw-r--r--",
    "#"
   ]
+ },
+ "3": {
+  "antes": "docker builder prune -af >/dev/null; docker rmi -f $(docker images -q 'aurora/*') >/dev/null 2>&1; tools/verificador-docker/ca-base.sh node:26-alpine >/dev/null",
+  "ignorar": [
+   "npm notice",
+   "up to date"
+  ]
  }
 }
