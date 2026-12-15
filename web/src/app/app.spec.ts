@@ -54,7 +54,7 @@ describe('App', () => {
     expect(harness.routeNativeElement?.querySelectorAll('.card').length).toBeGreaterThanOrEqual(20);
     expect(harness.routeNativeElement?.querySelectorAll('.trace .node').length).toBeGreaterThanOrEqual(20);
     expect(text).toContain('Java: fundamentos y temas avanzados');
-    expect(text).toContain('Cloud Local — AWS, Azure y GCP');
+    expect(text).toContain('Cloud Local — AWS con Floci');
     expect(text).toContain('Microservicios con Spring Boot');
     expect(text).toContain('Circuitos Eléctricos I (DC)');
     expect(text).toContain('Para empezar');

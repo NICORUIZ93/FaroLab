@@ -241,12 +241,12 @@ test('accesibilidad y respaldo: exporta y restaura progreso desde controles etiq
 test('curso cloud: abre primero el mapa de ruta y después el contenido base de Floci', async ({ page }) => {
   await page.goto('/curso/cloud');
 
-  await expect(page.locator('.overview-page')).toContainText('Cloud Local — AWS, Azure y GCP');
-  await expect(page.locator('.module-row').first()).toContainText('Introducción');
-  await expect(page.locator('.module-row').nth(1)).toContainText('Laboratorio Floci');
+  await expect(page.locator('.overview-page')).toContainText('Cloud Local — AWS con Floci');
+  await expect(page.locator('.module-row').first()).toContainText('Primeros pasos');
+  await expect(page.locator('.module-row').nth(1)).toContainText('Archivos en S3');
   await page.locator('.module-row').first().getByRole('link', { name: /Abrir módulo 0/ }).click();
   await expect(page).toHaveURL(/\/curso\/cloud\/0$/);
-  await expect(page.locator('body')).toContainText('Introducción y preparación');
+  await expect(page.locator('body')).toContainText('La nube en tu computador');
 });
 
 test('ruta antigua de laboratorio vuelve al inicio nuevo', async ({ page }) => {
@@ -519,7 +519,7 @@ test('modo libro: portada, temas y cierre conservan todo el capítulo', async ({
 
 test('modo libro: el objetivo viene del texto ya escrito y las flechas cambian de página', async ({ page }) => {
   await enableBookMode(page);
-  await page.goto('/curso/cloud/1');
+  await page.goto('/curso/ios/1');
   await expect(page.locator('.chapter-topic-strip-list a').first()).toBeVisible();
 
   await page.locator('.chapter-topic-strip-list a').first().click();

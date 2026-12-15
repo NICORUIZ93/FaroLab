@@ -132,7 +132,7 @@ export const TRACKS: Track[] = [
   // 05 · Infraestructura y Cloud
   { id: 'docker', name: 'Docker y contenedores', shortName: 'Docker', tagline: 'Imágenes, BuildKit, redes, volúmenes, Compose y seguridad de contenedores.', color: '#0369a1', icon: 'container', modules: DOCKER_MODULES },
   { id: 'kubernetes', name: 'Kubernetes', shortName: 'Kubernetes', tagline: 'Pods, servicios, estrategias de despliegue, Helm, Ingress y operación del clúster.', color: '#1e3a8a', icon: 'ship', modules: KUBERNETES_MODULES },
-  { id: 'cloud', name: 'Cloud Local — AWS, Azure y GCP', shortName: 'Cloud', tagline: 'Servicios cloud reales en local con Floci, sin pagar ni crear cuentas, más laboratorios DevOps.', color: '#3f6212', icon: 'cloud-cog', modules: CLOUD_MODULES },
+  { id: 'cloud', name: 'Cloud Local — AWS con Floci', shortName: 'Cloud', tagline: 'AWS real en tu computador con Floci, sin pagar ni crear cuentas: de S3 a un proyecto final.', color: '#3f6212', icon: 'cloud-cog', modules: CLOUD_MODULES },
   // 06 · Seguridad y Ciberseguridad
   { id: 'ciberseguridad', name: 'Ciberseguridad — Red Team y Blue Team desde cero', shortName: 'Ciberseguridad', tagline: 'Redes, laboratorio aislado, pentesting ético, Nmap, logs SOC, SIEM, MITRE ATT&CK, hardening y forense.', color: '#0f766e', icon: 'shield', modules: CIBERSEGURIDAD_MODULES },
   // 07 · Ingeniería: De cero a Ogata
