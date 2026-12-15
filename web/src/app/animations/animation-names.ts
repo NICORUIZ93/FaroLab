@@ -1058,4 +1058,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl09-buscar': 'CloudWatch Logs: buscar',
   'fl09-metricas': 'CloudWatch: métricas',
   'fl09-alarmas': 'CloudWatch: alarmas',
+  'fl10-primera-pila': 'CloudFormation: tu primera pila',
+  'fl10-parametros': 'CloudFormation: parámetros y exportaciones',
+  'fl10-cambios': 'CloudFormation: conjuntos de cambios',
+  'fl10-condiciones': 'CloudFormation: condiciones, mapeos y rollback',
 };

@@ -1,810 +1,547 @@
-# Módulo 10: Serverless con Lambda
+# Módulo 10: CloudFormation: tu infraestructura escrita en un archivo
+
+**Objetivo:** aprender **CloudFormation**, el servicio que crea **recursos de la nube a partir de un archivo**: en vez de teclear diez comandos `aws ...` y acordarte de ellos, escribes una **plantilla** y CloudFormation crea, cambia y borra todo junto como una unidad llamada **pila** (*stack*).
+
+Necesitas Docker y la AWS CLI v2 (capítulo 0). El «Punto de partida» levanta Floci desde cero, así que puedes empezar este módulo sin haber hecho otro. Trabajas en `~/labs/cloud/aurora/plantillas`. Cada salida es la que dio Floci 2.7.0 al ejecutar el ejemplo.
+
+> **Qué hace Floci aquí y qué no:** Floci interpreta las plantillas de verdad: crea los recursos (colas, tablas, buckets, temas, parámetros), resuelve `!Ref`, `!Sub`, `!GetAtt`, `!ImportValue`, condiciones y mapeos, reemplaza lo que haya que reemplazar y hace **rollback** si algo falla. Es más permisivo que AWS en dos cosas que verás: no valida `AllowedValues` de un parámetro y no se queja de una referencia a algo que no existe. En AWS real ambas darían error: valida siempre tus plantillas allí.
+
+## Punto de partida
+
+Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI.
+
+`plantillas/docker-compose.yml`
+
+```yaml
+services:
+  floci:
+    image: floci/floci:2.7.0
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+```bash
+cd ~/labs/cloud/aurora/plantillas
+docker compose up -d > /dev/null 2>&1
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
+aws sts get-caller-identity --query Account --output text
+```
+
+```salida
+000000000000
+```
+
+`000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Qué es serverless — ventajas y desventajas · Avanzado · 25 min
+### Tema 1: Tu primera plantilla y tu primera pila · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
+Imagina que montas un entorno: un bucket para archivos, una tabla para clientes y una cola para tareas. Con comandos sueltos tienes que recordar el orden, los nombres y cómo deshacerlo. Con CloudFormation lo describes **una vez** en un archivo YAML:
 
-Al finalizar este tema podrás:
+- **Plantilla**: el archivo que dice *qué quieres* (no *cómo* hacerlo).
+- **Pila** (*stack*): lo que CloudFormation crea al leer la plantilla: todos los recursos juntos, con un nombre.
+- **Recurso**: cada pieza, con un **nombre lógico** (`Bucket`), un **tipo** (`AWS::S3::Bucket`) y sus **propiedades**.
+- **Salidas** (*Outputs*): valores que la pila te devuelve al terminar, como el nombre del bucket.
 
-- Desplegar la función `confirmar-entrega` del proyecto integrador Reparto empaquetada correctamente en formato ZIP.
-- Medir con `time` la diferencia real entre una primera invocación (cold start) y las invocaciones subsecuentes (warm start).
-- Evaluar cuándo serverless con Lambda es ventajoso frente a servidores dedicados y cuándo conviene elegir runtimes compilados o concurrencia aprovisionada.
+La gran ventaja: **borrar la pila borra todos sus recursos**, y crear la misma plantilla otra vez recrea el mismo entorno. Eso se llama *infraestructura como código*.
 
-*Prerrequisitos: Módulo 1 (`floci start`, `eval $(floci env)`).*
+#### Ejemplos
 
-**Problema real:** Un equipo de Reparto evalúa mover `api-rastreo` —un endpoint síncrono que los clientes consultan en vivo esperando respuestas menores a 100 ms— a Lambda en Node.js sin concurrencia aprovisionada. En horas valle, cada primera petición sufre un cold start de varios cientos de milisegundos, degradando la experiencia percibida.
-
-**Modelo mental:** Serverless es como pedir un taxi bajo demanda en lugar de alquilar un coche las 24 horas: solo pagas por el tiempo exacto de viaje, pero el primer viaje después de un rato sin coches cerca tiene una pequeña espera de arranque (cold start) mientras llega el vehículo.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    RuntimeChoice["Runtime elegido"]
-    RuntimeChoice -->|"Cold start <100ms<br/>Usuarios esperando"| Go["Go + Provisioned"]
-    RuntimeChoice -->|"Cold start aceptable<br/>Eventos asíncrono"| NodeJS["Node.js (sin provisioned)"]
+```animacion
+fl10-primera-pila
 ```
 
-1. **Rama de baja latencia interactiva:** Cuando hay usuarios esperando una respuesta HTTP y el arranque en frío (*cold start*) debe mantenerse por debajo de 100 ms, combinar un runtime compilado ligero como Go con *Provisioned Concurrency* mantiene entornos precalentados listos al instante.
-2. **Rama asíncrona orientada a eventos:** Cuando la función procesa colas SQS o eventos en segundo plano donde unos cientos de milisegundos de inicialización no afectan la experiencia, usar Node.js bajo demanda (sin *Provisioned*) maximiza el ahorro al escalar a cero.
-3. **Causa y efecto en arquitectura:** Elegir el runtime y el aprovisionamiento según la sensibilidad a la latencia evita pagar por capacidad ociosa donde no hace falta, sin sacrificar velocidad en rutas críticas.
+![Captura real: create-stack crea bucket, tabla y cola; describe-stack-resources lista los tres recursos](./figures/m10-tema1-terminal.png)
 
-#### CUÁNDO NO USAR ESTO
-Escenario: Reparto considera cambiar confirmar-entrega de Node.js a Go para reducir cold start en una nueva función: "api-rastreo" que usuarios llaman directamente (esperan &lt;100ms).
+**Entiende cada pieza antes de programar:**
 
-#### Conceptos clave
-- **Serverless (FaaS):** Modelo de ejecución donde el proveedor aprovisiona, escala y cobra el cómputo únicamente durante la ejecución de cada función, sin capacidad reservada 24/7.
-- **Cold start:** Latencia adicional de la primera invocación cuando Lambda debe inicializar un entorno de ejecución nuevo, cargar el runtime y evaluar el código fuera del handler.
-- **Provisioned Concurrency:** Configuración que mantiene entornos de ejecución pre-inicializados para eliminar cold starts en rutas críticas sensibles a latencia, a cambio de un coste fijo base.
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Resources` | Lista lo que quieres crear | Una plantilla sin recursos no hace nada |
+| Nombre lógico (`Bucket`) | Identifica el recurso dentro de la plantilla | No puedes referirte a él desde otros recursos o salidas |
+| `Type` | Dice qué servicio y qué clase de recurso es | CloudFormation no sabe qué crear |
+| `Outputs` | Devuelve datos útiles de la pila | Tendrías que buscar los nombres a mano |
 
-</details>
+Más ejemplos, de a un escalón:
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+**Ejemplo 1 · Escribir la plantilla**
 
-#### Implementación paso a paso
+`plantillas/tienda.yaml`
 
-```error-output
-{
-  "errorMessage": "index.handler is undefined or not exported",
-  "errorType": "Runtime.HandlerNotFound",
-  "stackTrace": []
-}
+```yaml
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: datos-tienda
+  Tabla:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: clientes
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: tareas
+Outputs:
+  NombreBucket:
+    Value: !Ref Bucket
+  ArnTabla:
+    Value: !GetAtt Tabla.Arn
+```
+
+`!Ref Bucket` devuelve el nombre del bucket; `!GetAtt Tabla.Arn` devuelve un atributo (el ARN, la «dirección» completa de la tabla).
+
+**Ejemplo 2 · Crear la pila**
+
+```bash
+aws cloudformation create-stack --stack-name tienda --template-body file://tienda.yaml --query 'length(StackId)>`0`' --output text
+aws cloudformation wait stack-create-complete --stack-name tienda
+aws cloudformation describe-stacks --stack-name tienda --query 'Stacks[0].StackStatus' --output text
+```
+
+```salida
+True
+CREATE_COMPLETE
+```
+
+`create-stack` empieza a crear y devuelve enseguida; `wait` espera hasta que termina. El estado `CREATE_COMPLETE` significa que todo se creó.
+
+**Ejemplo 3 · Ver lo que se creó**
+
+```bash
+aws cloudformation describe-stack-resources --stack-name tienda --query 'StackResources[].[LogicalResourceId,ResourceType,ResourceStatus]' --output text
+aws cloudformation describe-stacks --stack-name tienda --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output text
+```
+
+```salida
+Bucket	AWS::S3::Bucket	CREATE_COMPLETE
+Tabla	AWS::DynamoDB::Table	CREATE_COMPLETE
+Cola	AWS::SQS::Queue	CREATE_COMPLETE
+NombreBucket	datos-tienda
+ArnTabla	arn:aws:dynamodb:us-east-1:000000000000:table/clientes
+```
+
+Tres recursos creados y dos salidas. Los recursos existen de verdad: puedes usarlos con los comandos de los módulos 1 a 3.
+
+**Ejemplo 4 · Comprobar los recursos y borrar la pila**
+
+```bash
+aws s3 ls | awk '{print $3}'
+aws dynamodb list-tables --query 'TableNames' --output text
+aws sqs list-queues --query 'QueueUrls' --output text
+aws cloudformation delete-stack --stack-name tienda
+aws cloudformation wait stack-delete-complete --stack-name tienda
+aws dynamodb list-tables --query 'length(TableNames)' --output text
+```
+
+```salida
+datos-tienda
+clientes
+http://localhost:4566/000000000000/tareas
+0
+```
+
+Un solo `delete-stack` borró bucket, tabla y cola. Sin CloudFormation habrías tenido que borrarlos uno a uno y sin olvidar ninguno.
+
+#### Comprueba que funciona
+
+1. Crea una pila `prueba` con una plantilla de **una sola cola** y comprueba que la cola existe.
+2. Mira las salidas de la pila `tienda` (créala de nuevo si la borraste).
+3. **Rompe y comprueba · 2 min:** predice qué pasa si creas una pila con un nombre que ya existe. CloudFormation responde `AlreadyExistsException`: el nombre de una pila es único. Compruébalo repitiendo `create-stack` con `--stack-name tienda` mientras exista.
+
+**Si no ves eso:** si `describe-stacks` dice que la pila no existe, el nombre está mal escrito; si el estado es `ROLLBACK_COMPLETE`, algo falló al crear (el tema 4 enseña a diagnosticarlo).
+
+### Tema 2: Parámetros y salidas: la misma plantilla en varios entornos · Intermedio · 50 min
+
+#### Explicación
+
+Hay una regla de oro: **no copies la plantilla** para cada entorno (`dev`, `prod`). Escribe **una** plantilla con **parámetros** y crea una pila distinta por entorno. Piezas nuevas:
+
+- **`Parameters`**: valores que decides al crear la pila (`Entorno=prod`), con un valor por defecto opcional.
+- **`!Sub "pedidos-${Entorno}"`**: sustituye variables dentro de un texto.
+- **`!Ref Parametro`**: el valor del parámetro (o el identificador de un recurso).
+- **Exportaciones** (`Export`): una pila publica un valor con un nombre; otra pila lo lee con **`!ImportValue`**. Así una pila de «redes» puede ser usada por una de «aplicación».
+- **Pseudoparámetros**: valores que da CloudFormation, como `${AWS::StackName}`, el nombre de la pila.
+
+#### Ejemplos
+
+```animacion
+fl10-parametros
+```
+
+![Captura real: la misma plantilla crea pedidos-dev y pedidos-prod; la segunda pila importa la cola de la primera](./figures/m10-tema2-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Parameters` | Una plantilla sirve para varios entornos | Hay que copiar y editar el archivo cada vez |
+| `!Sub` | Pone el entorno dentro de los nombres | Los nombres chocarían entre entornos |
+| `Export` / `!ImportValue` | Comparte datos entre pilas | Habría que copiar ARN a mano |
+| `${AWS::StackName}` | Nombres de exportación únicos por pila | Dos pilas exportarían el mismo nombre |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Una plantilla con parámetro**
+
+`plantillas/pedidos.yaml`
+
+```yaml
+Parameters:
+  Entorno:
+    Type: String
+    Default: dev
+Resources:
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "pedidos-${Entorno}"
+  Tema:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub "avisos-${Entorno}"
+Outputs:
+  Cola:
+    Value: !GetAtt Cola.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}-cola"
+```
+
+**Ejemplo 2 · Dos pilas, una plantilla**
+
+```bash
+aws cloudformation create-stack --stack-name web-dev --template-body file://pedidos.yaml > /dev/null
+aws cloudformation create-stack --stack-name web-prod --template-body file://pedidos.yaml --parameters ParameterKey=Entorno,ParameterValue=prod > /dev/null
+aws cloudformation wait stack-create-complete --stack-name web-dev
+aws cloudformation wait stack-create-complete --stack-name web-prod
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort
+aws sns list-topics --query 'Topics[].TopicArn' --output text | tr '\t' '\n' | sort
+```
+
+```salida
+http://localhost:4566/000000000000/pedidos-dev
+http://localhost:4566/000000000000/pedidos-prod
+arn:aws:sns:us-east-1:000000000000:avisos-dev
+arn:aws:sns:us-east-1:000000000000:avisos-prod
+```
+
+La pila `web-dev` usó el valor por defecto (`dev`) y `web-prod` recibió `prod`. Mismo archivo, dos entornos separados.
+
+**Ejemplo 3 · Ver lo exportado**
+
+```bash
+aws cloudformation list-exports --query 'Exports[].[Name,Value]' --output text | sort
+```
+
+```salida
+web-dev-cola	arn:aws:sqs:us-east-1:000000000000:pedidos-dev
+web-prod-cola	arn:aws:sqs:us-east-1:000000000000:pedidos-prod
+```
+
+Cada pila exportó su cola con un nombre propio (`web-dev-cola`, `web-prod-cola`) gracias a `${AWS::StackName}`.
+
+**Ejemplo 4 · Usar lo exportado desde otra pila**
+
+`plantillas/consumidor.yaml`
+
+```yaml
+Resources:
+  Consumidor:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: consumidor
+      Tags:
+        - Key: origen
+          Value: !ImportValue web-dev-cola
 ```
 
 ```bash
-# ❌ INCORRECTO: ZIP vacío
-zip funcion-vacio.zip
-# Sin agregar index.js
-
-aws lambda create-function --function-name confirmar-entrega \
-  --runtime nodejs24.x \
-  --handler index.handler \
-  --zip-file fileb://funcion-vacio.zip \
-  --role arn:aws:iam::000000000000:role/lambda-role
-
-# create-function FUNCIONA (sin error)
-# Pero invoke FALLA con Runtime.HandlerNotFound
-
-aws lambda invoke --function-name confirmar-entrega salida.json
-# → Runtime.HandlerNotFound en salida.json
+aws cloudformation create-stack --stack-name uso --template-body file://consumidor.yaml > /dev/null
+aws cloudformation wait stack-create-complete --stack-name uso
+aws sqs list-queue-tags --queue-url http://localhost:4566/000000000000/consumidor --query Tags.origen --output text
 ```
+
+```salida
+arn:aws:sqs:us-east-1:000000000000:pedidos-dev
+```
+
+La pila `uso` leyó el ARN de la cola de `web-dev` sin que lo copiaras a mano. En AWS real, una pila no se puede borrar mientras otra importe uno de sus valores exportados.
+
+#### Comprueba que funciona
+
+1. Crea una tercera pila `web-qa` con `Entorno=qa` y comprueba que aparece su cola `pedidos-qa`.
+2. Lista las exportaciones y comprueba que hay tres (`web-dev-cola`, `web-prod-cola`, `web-qa-cola`).
+3. **Rompe y comprueba · 2 min:** predice qué pasa si borras `web-dev` mientras `uso` importa su cola. Floci la borra sin quejarse: la cola `pedidos-dev` y la exportación `web-dev-cola` desaparecen. **En AWS real no te dejaría**: una pila no puede borrarse mientras otra use sus exportaciones. Compruébalo con `list-exports` y `list-queues`; por eso, en AWS real, se borra primero la pila que **usa** y después la que **exporta**.
+
+**Si no ves eso:** si falta una cola, espera con `wait stack-create-complete`; si `!ImportValue` falla, la pila exportadora aún no existe o el nombre de la exportación no coincide letra por letra.
+
+### Tema 3: Cambiar una pila: actualizaciones y conjuntos de cambios · Intermedio · 50 min
+
+#### Explicación
+
+Tu infraestructura **cambia**: añades un recurso, quitas otro, renombras algo. Con CloudFormation editas la plantilla y se la entregas a la pila, que calcula **qué hay que cambiar**:
+
+- **`update-stack`**: aplica la plantilla nueva directamente.
+- **Conjunto de cambios** (*change set*): una **vista previa** antes de aplicar. Te dice qué se va a **Add** (añadir), **Modify** (modificar) o **Remove** (quitar), y si un cambio exige **reemplazar** el recurso (borrarlo y crearlo de nuevo con otro nombre). Se revisa y, si todo está bien, se **ejecuta**.
+- **Reemplazo**: algunas propiedades (como el **nombre de una cola**) no se pueden cambiar en sitio; para cambiarlas hay que crear un recurso nuevo y borrar el viejo. Con datos dentro, eso puede significar **perderlos**: por eso existe la vista previa.
+
+#### Ejemplos
+
+```animacion
+fl10-cambios
+```
+
+![Captura real: el conjunto de cambios anuncia Cola Modify, Reg Add, Tema Remove; al ejecutarlo la cola se renombra y el tema desaparece](./figures/m10-tema3-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Conjunto de cambios | Muestra el efecto antes de aplicarlo | Puedes borrar algo importante sin darte cuenta |
+| `Replacement: True` | Avisa de que el recurso se recreará | Pierdes datos por sorpresa |
+| `execute-change-set` | Aplica lo revisado | El cambio queda solo como propuesta |
+| Plantilla en control de versiones | Historial de cambios de infraestructura | No sabes quién cambió qué ni cuándo |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · La plantilla nueva**
+
+Usamos las pilas del tema 2. La versión 2 cambia el nombre de la cola, **quita** el tema y **añade** un parámetro de SSM (módulo 6):
+
+`plantillas/pedidos-v2.yaml`
+
+```yaml
+Parameters:
+  Entorno:
+    Type: String
+    Default: dev
+Resources:
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "pedidos2-${Entorno}"
+  Reg:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /web/modo
+      Type: String
+      Value: v1
+Outputs:
+  Cola:
+    Value: !GetAtt Cola.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}-cola"
+```
+
+**Ejemplo 2 · Crear la vista previa**
 
 ```bash
-# ✅ CORRECTO: Crear el archivo ANTES del ZIP
-echo 'exports.handler = async () => ({ mensaje: "ok" });' > index.js
-zip funcion.zip index.js
-# Ahora sí la estructura es válida
+aws cloudformation create-change-set --stack-name web-dev --change-set-name v2 --template-body file://pedidos-v2.yaml --query 'length(Id)>`0`' --output text
+aws cloudformation wait change-set-create-complete --stack-name web-dev --change-set-name v2
+aws cloudformation describe-change-set --stack-name web-dev --change-set-name v2 --query 'Changes[].ResourceChange.[LogicalResourceId,Action,Replacement]' --output text | sort
 ```
+
+```salida
+True
+Cola	Modify	True
+Reg	Add	None
+Tema	Remove	None
+```
+
+La vista previa dice: `Cola` se **modifica** con reemplazo (nombre nuevo), `Reg` se **añade**, `Tema` se **quita**. **Todavía no ha cambiado nada:** comprobémoslo.
+
+**Ejemplo 3 · Nada ha cambiado aún**
 
 ```bash
-   time aws lambda invoke --function-name confirmar-entrega ... salida.json
-   ```
-
-```mermaid
-flowchart LR
-    A["Servidor tradicional\nCapacidad reservada 24/7, coste fijo\naunque no haya tráfico"]
-    B["Serverless (Lambda)\nSin capacidad reservada\nSe aprovisiona por invocación,\ncoste solo mientras se ejecuta"]
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort | grep dev
+aws sns list-topics --query 'Topics[].TopicArn' --output text | tr '\t' '\n' | sort | grep dev
 ```
 
-> **Trampa común:** Comprimir la carpeta contenedora en lugar del archivo `index.js` en la raíz del ZIP, o subir un ZIP vacío. `create-function` acepta el archivo sin validar el export y el fallo `Runtime.HandlerNotFound` solo aparece hasta el primer `invoke`.
+```salida
+http://localhost:4566/000000000000/pedidos-dev
+arn:aws:sns:us-east-1:000000000000:avisos-dev
+```
 
-#### Ejercicio verificable 1
+Sigue la cola vieja (`pedidos-dev`) y el tema `avisos-dev`. El conjunto de cambios es solo una propuesta.
 
-Si `aws lambda create-function` termina con éxito para `confirmar-entrega`, pero al ejecutar `aws lambda invoke` aparece `Runtime.HandlerNotFound` con `index.handler is undefined or not exported`, ¿cuál es la causa más probable y cómo la verificas en el ZIP?
-
-**Respuesta esperada:** El archivo `index.js` no está en la raíz del ZIP (o el ZIP está vacío, o no exporta `handler` como `exports.handler`). Se verifica listando el contenido del paquete con `unzip -l funcion.zip` para confirmar que `index.js` aparece en la raíz y exporta `handler`.
-
-</details>
-
-### Tema 2: Estructura de una función Lambda · Avanzado · 25 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Implementar el handler `exports.handler = async (event) => { ... }` de `confirmar-entrega` para validar el contrato `shipmentId` + `recipientPin` (6 dígitos).
-- Distinguir la función de `event` (datos de negocio de la invocación) frente a `context` (metadatos de ejecución) y el carácter efímero de la memoria en Lambda.
-- Validar localmente la lógica del handler con pruebas unitarias en Jest antes de empaquetar y desplegar con `update-function-code`.
-
-*Prerrequisitos: Tema 1 de este módulo.*
-
-**Problema real:** Un desarrollador guarda en una variable global en memoria un mapa de entregas recién confirmadas asumiendo que sobrevivirá entre peticiones. Cuando Lambda escala a múltiples instancias o recicla el contenedor, las invocaciones siguientes pierden ese estado de forma aleatoria y producen errores difíciles de reproducir.
-
-**Modelo mental:** Una función Lambda es una función pura con efecto controlado: recibe un `event`, consulta metadatos en `context` si los necesita y devuelve un resultado; cualquier estado que deba sobrevivir más allá de esa ejecución debe persistirse fuera (DynamoDB, S3, RDS).
-
-#### Conceptos clave
-- **Handler:** Punto de entrada exportado (ej. `index.handler`) que el runtime de Lambda invoca cada vez que llega una petición o evento.
-- **Event:** Objeto JSON deserializado que contiene los datos de negocio específicos de la invocación actual (por ejemplo, `shipmentId` y `recipientPin`).
-- **Ejecución sin estado (stateless):** Principio por el cual una función Lambda no debe depender de variables en memoria local entre invocaciones, ya que los entornos pueden crearse, escalarse o destruirse en cualquier momento.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
+**Ejemplo 4 · Ejecutar el cambio**
 
 ```bash
-npm init -y
-npm install --save-dev jest
+aws cloudformation execute-change-set --stack-name web-dev --change-set-name v2
+aws cloudformation wait stack-update-complete --stack-name web-dev
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort | grep dev
+aws sns list-topics --query 'Topics[].TopicArn' --output text | tr '\t' '\n' | sort | grep -c dev
+aws ssm get-parameter --name /web/modo --query Parameter.Value --output text
 ```
 
-Crea el archivo `index.test.js`:
-
-```js
-const { handler } = require('./index');
-
-describe('confirmar-entrega handler', () => {
-  test('acepta shipmentId + PIN válido de 6 dígitos', async () => {
-    const result = await handler({
-      shipmentId: 'env-4471',
-      recipientPin: '837201'
-    });
-    expect(result.shipmentId).toBe('env-4471');
-    expect(result.status).toBe('delivered');
-  });
-
-  test('rechaza PIN corto (< 6 dígitos)', async () => {
-    const promise = handler({
-      shipmentId: 'env-4471',
-      recipientPin: '1234'
-    });
-    await expect(promise).rejects.toThrow('comando de entrega inválido');
-  });
-
-  test('rechaza shipmentId faltante', async () => {
-    const promise = handler({
-      recipientPin: '837201'
-    });
-    await expect(promise).rejects.toThrow('comando de entrega inválido');
-  });
-
-  test('rechaza PIN no-numérico', async () => {
-    const promise = handler({
-      shipmentId: 'env-4471',
-      recipientPin: 'abcdef'
-    });
-    await expect(promise).rejects.toThrow('comando de entrega inválido');
-  });
-});
+```salida
+http://localhost:4566/000000000000/pedidos2-dev
+0
+v1
 ```
+
+Ahora existe `pedidos2-dev` (la vieja desapareció), el tema `avisos-dev` ya no está (cuenta 0) y apareció el parámetro `/web/modo`. Todo salió de editar un archivo.
+
+#### Comprueba que funciona
+
+1. Crea otro conjunto de cambios que **solo cambie el valor** de `/web/modo` a `v2`: la acción debería ser `Modify` **sin** reemplazo.
+2. Ejecútalo y comprueba el nuevo valor con `ssm get-parameter`.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con los recursos de `web-prod`, que **no** tocaste. No cambian: cada pila es independiente. Compruébalo listando las colas: `pedidos-prod` sigue igual.
+
+**Si no ves eso:** si `execute-change-set` falla, el conjunto de cambios aún no está listo (usa `wait change-set-create-complete`); si no ves un reemplazo donde lo esperabas, mira la columna `Replacement`: solo es `True` cuando la propiedad no se puede cambiar en sitio.
+
+### Tema 4: Condiciones, mapeos y qué hacer cuando algo falla · Experto · 55 min
+
+#### Explicación
+
+Plantillas de verdad necesitan decisiones y gestionar fallos:
+
+- **Mapeos** (`Mappings`): una tabla de valores fija dentro de la plantilla (`dev` → 120, `prod` → 600), que se lee con `!FindInMap`.
+- **Condiciones** (`Conditions`): decisiones de sí/no a partir de parámetros (`EsProd`). Un recurso con `Condition: EsProd` **solo se crea en producción**.
+- **Rollback**: si **un solo recurso** falla al crear la pila, CloudFormation **deshace todo** lo que ya había creado y deja la pila en `ROLLBACK_COMPLETE`. Nunca queda una pila a medias.
+- Una pila en `ROLLBACK_COMPLETE` **no se puede reutilizar**: hay que borrarla y crearla de nuevo con la plantilla corregida.
+
+#### Ejemplos
+
+```animacion
+fl10-condiciones
+```
+
+![Captura real: la pila en dev crea una cola y en prod crea además extra-prod; una plantilla con una cola inválida termina en ROLLBACK_COMPLETE](./figures/m10-tema4-terminal.png)
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `Mappings` | Valores distintos por entorno sin repetir código | Valores a mano que se desincronizan |
+| `Conditions` | Recursos solo en ciertos entornos | Pagas servicios caros también en desarrollo |
+| Rollback automático | Evita infraestructura a medias | Quedarían recursos huérfanos tras un fallo |
+| `describe-stack-events` | Explica **qué** falló | Fallas sin causa visible |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Plantilla con mapeo y condición**
+
+`plantillas/entornos.yaml`
+
+```yaml
+Parameters:
+  Entorno:
+    Type: String
+Conditions:
+  EsProd: !Equals [!Ref Entorno, prod]
+Mappings:
+  Retencion:
+    dev:
+      Segundos: 120
+    prod:
+      Segundos: 600
+Resources:
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "q-${Entorno}"
+      MessageRetentionPeriod: !FindInMap [Retencion, !Ref Entorno, Segundos]
+  Extra:
+    Type: AWS::SQS::Queue
+    Condition: EsProd
+    Properties:
+      QueueName: extra-prod
+```
+
+`MessageRetentionPeriod` es cuánto tiempo guarda la cola los mensajes; su valor sale del mapeo según el entorno.
+
+**Ejemplo 2 · En desarrollo**
 
 ```bash
-# Ejecuta las pruebas
-npm test
-
-# Resultado esperado:
-# PASS  ./index.test.js
-#   confirmar-entrega handler
-#     ✓ acepta shipmentId + PIN válido de 6 dígitos (5ms)
-#     ✓ rechaza PIN corto (2ms)
-#     ✓ rechaza shipmentId faltante (1ms)
-#     ✓ rechaza PIN no-numérico (1ms)
-# 
-# Test Suites: 1 passed, 1 total
-# Tests:       4 passed, 4 total
+aws cloudformation create-stack --stack-name ent --template-body file://entornos.yaml --parameters ParameterKey=Entorno,ParameterValue=dev > /dev/null
+aws cloudformation wait stack-create-complete --stack-name ent
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort | grep -E 'q-|extra'
+aws sqs get-queue-attributes --queue-url http://localhost:4566/000000000000/q-dev --attribute-names MessageRetentionPeriod --query Attributes.MessageRetentionPeriod --output text
 ```
+
+```salida
+http://localhost:4566/000000000000/q-dev
+120
+```
+
+En `dev` solo existe `q-dev`, con retención 120 (el valor del mapeo). La condición `EsProd` es falsa, así que `extra-prod` **no se creó**.
+
+**Ejemplo 3 · Pasar a producción**
 
 ```bash
-aws lambda invoke --function-name confirmar-entrega \
-  --payload '{"shipmentId":"env-4471","recipientPin":"1234"}' \
-  --cli-binary-format raw-in-base64-out salida.json
-
-cat salida.json
-# {"errorType":"TypeError","errorMessage":"comando de entrega inválido"}
-
-# Pero también en CloudWatch:
-# [ERROR] TypeError: comando de entrega inválido
-#     at Runtime.exports.handler (/var/task/index.js:7:5)
+aws cloudformation update-stack --stack-name ent --template-body file://entornos.yaml --parameters ParameterKey=Entorno,ParameterValue=prod > /dev/null
+aws cloudformation wait stack-update-complete --stack-name ent
+aws sqs list-queues --query 'QueueUrls' --output text | tr '\t' '\n' | sort | grep -E 'q-|extra'
 ```
 
-```
-Invocación de una Lambda
-┌──────────────────────────────────────────────┐
-│  handler(event, context)                        │
-│    event:   datos de negocio de ESTA invocación   │
-│    context: metadatos de ESTA ejecución            │
-│                                                    │
-│  return { ... }  ← se devuelve al invocador        │
-│                                                    │
-│  (nada garantiza que una variable en memoria        │
-│   sobreviva hasta la siguiente invocación)          │
-└──────────────────────────────────────────────┘
+```salida
+http://localhost:4566/000000000000/extra-prod
+http://localhost:4566/000000000000/q-prod
 ```
 
-Crea el archivo `index.js`:
+Con `Entorno=prod` la condición es verdadera: aparece `extra-prod`, y la cola principal se reemplaza por `q-prod`. Una sola plantilla, dos formas.
 
-```js
-exports.handler = async (event) => {
-  if (!event.shipmentId || !/^\d{6}$/.test(event.recipientPin)) {
-    throw new TypeError('comando de entrega inválido');
-  }
-  return { shipmentId: event.shipmentId, status: 'delivered' };
-};
+**Ejemplo 4 · Cuando falla: rollback**
+
+`plantillas/mala.yaml`
+
+```yaml
+Resources:
+  Cola:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: mala
+      MessageRetentionPeriod: 5
 ```
+
+La retención mínima de una cola es 60 segundos, así que `5` es inválido:
 
 ```bash
-zip funcion.zip index.js
-aws lambda update-function-code --function-name confirmar-entrega --zip-file fileb://funcion.zip
-aws lambda invoke --function-name confirmar-entrega --payload '{"shipmentId":"env-4471","recipientPin":"837201"}' \
-  --cli-binary-format raw-in-base64-out salida.json && cat salida.json
+aws cloudformation create-stack --stack-name falla --template-body file://mala.yaml > /dev/null
+for i in $(seq 20); do s=$(aws cloudformation describe-stacks --stack-name falla --query 'Stacks[0].StackStatus' --output text); [ "$s" = ROLLBACK_COMPLETE ] && break; sleep 1; done; echo $s
+aws cloudformation describe-stack-events --stack-name falla --query 'StackEvents[?ResourceStatus==`CREATE_FAILED`].ResourceStatusReason' --output text
+aws sqs list-queues --query 'length(QueueUrls || `[]`)' --output text | grep -c mala
 ```
 
-> **Trampa común:** Olvidar re-empaquetar `funcion.zip` y ejecutar `aws lambda update-function-code` después de editar `index.js`, o pasar `--payload` sin `--cli-binary-format raw-in-base64-out` en AWS CLI v2. En el primer caso pruebas código viejo; en el segundo, el CLI rechaza el JSON plano.
-
-#### Ejercicio verificable 2
-
-¿Qué devuelve `confirmar-entrega` cuando se invoca con `{"shipmentId":"env-4471","recipientPin":"1234"}` frente a `{"shipmentId":"env-4471","recipientPin":"837201"}`, y por qué las pruebas con Jest ahorran tiempo antes de ejecutar `update-function-code`?
-
-**Respuesta esperada:** Con `"1234"` lanza un `TypeError` (`{"errorType":"TypeError","errorMessage":"comando de entrega inválido"}`) porque el PIN no cumple `/^\d{6}$/`; con `"837201"` devuelve `{"shipmentId":"env-4471","status":"delivered"}`. Ejecutar Jest valida los cuatro casos en milisegundos sin necesidad de comprimir el ZIP ni redesplegar la Lambda en cada cambio.
-
-</details>
-
-### Tema 3: Runtimes — Node.js, Python, Java, Go · Avanzado · 25 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Explicar cómo el runtime de Lambda traduce eventos entrantes al lenguaje elegido y ejecuta tu handler.
-- Integrar una dependencia real (`@aws-sdk/client-dynamodb`) en `confirmar-entrega` para persistir entregas en la tabla `ShipmentEvents`.
-- Empaquetar correctamente `index.js` junto con `node_modules/` en el ZIP de despliegue y diferenciar errores de cliente (4xx) frente a fallos de infraestructura (5xx).
-
-*Prerrequisitos: Tema 2 de este módulo.*
-
-**Problema real:** Un desarrollador prueba su handler en local donde `@aws-sdk/client-dynamodb` está instalado globalmente o en un directorio padre, pero al desplegar solo comprime `index.js` sin `node_modules/`. Al llegar tráfico en producción, todas las invocaciones explotan con `Cannot find module '@aws-sdk/client-dynamodb'`.
-
-**Modelo mental:** El runtime de Lambda te da el intérprete del lenguaje (Node.js, Python, Java, Go) y el puente de eventos, pero tu ZIP es la maleta autocontenida que debe llevar tu código y cualquier librería externa que necesite para correr en un contenedor aislado.
-
-#### Conceptos clave
-- **Runtime de Lambda:** Entorno de ejecución gestionado específico de un lenguaje y versión (ej. `nodejs24.x`, `python3.12`) que recibe eventos, invoca tu handler y serializa la respuesta.
-- **Deployment package (ZIP):** Archivo comprimido autocontenido que incluye el código del handler y sus dependencias (`node_modules/` en Node.js) en la estructura esperada por el runtime.
-- **Inicialización fuera del handler:** Patrón recomendado de instanciar clientes SDK (como `DynamoDBClient`) fuera de `exports.handler` para reutilizar conexiones TCP entre invocaciones cálidas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
+```salida
+ROLLBACK_COMPLETE
+Invalid value for the parameter MessageRetentionPeriod.
+0
 ```
-Tu código (handler + dependencias)
-          │
-          ▼
-┌───────────────────────────────────┐
-│  Runtime de Lambda (Node.js/Python/ │
-│  Java/Go/...) traduce el evento      │
-│  entrante a tu lenguaje, invoca tu    │
-│  handler, y traduce tu respuesta       │
-│  de vuelta al formato esperado         │
-└───────────────────────────────────┘
-```
+
+`describe-stack-events` dice la causa exacta del fallo. La cola `mala` no existe: el rollback lo deshizo todo. Para corregir, **borra la pila** y créala otra vez con la plantilla arreglada:
 
 ```bash
-# Primero, crea el handler que SÍ ESCRIBE EN DYNAMODB (como Reparto real)
+aws cloudformation delete-stack --stack-name falla
+aws cloudformation wait stack-delete-complete --stack-name falla
+aws cloudformation list-stacks --stack-status-filter ROLLBACK_COMPLETE --query 'length(StackSummaries)' --output text
 ```
 
-Crea el archivo `index.js`:
-
-```js
-const { DynamoDBClient, PutItemCommand } = require("@aws-sdk/client-dynamodb");
-
-// El cliente usa variables de entorno que Floci configura automáticamente
-const client = new DynamoDBClient({
-  endpoint: process.env.AWS_ENDPOINT_URL,
-  region: 'us-east-1'
-});
-
-exports.handler = async (event) => {
-  if (!event.shipmentId || !/^\d{6}$/.test(event.recipientPin)) {
-    throw new TypeError('comando de entrega inválido');
-  }
-  
-  // Escribe en ShipmentEvents — la misma tabla de Módulo 4
-  try {
-    await client.send(new PutItemCommand({
-      TableName: 'ShipmentEvents',
-      Item: {
-        shipmentId: { S: event.shipmentId },
-        sequence: { N: String(Date.now()) },
-        tipo: { S: 'entregado' },
-        recipientPin: { S: event.recipientPin },
-        timestamp: { S: new Date().toISOString() }
-      }
-    }));
-  } catch (error) {
-    if (error.name === 'ValidationException' || error.name === 'ResourceNotFoundException') {
-      return { statusCode: 400, errorType: 'ClientError', errorMessage: error.message };
-    }
-    throw error;  // Re-lanza errores de infraestructura (5xx)
-  }
-  
-  return { shipmentId: event.shipmentId, status: 'delivered' };
-};
+```salida
+0
 ```
 
-```bash
-# Inicializa npm e instala la dependencia REAL
-npm init -y
-npm install @aws-sdk/client-dynamodb
+#### Comprueba que funciona
 
-# Empaqueta código + dependencias
-zip funcion.zip index.js
-zip -r funcion.zip node_modules/
+1. Borra la pila `ent`, créala de nuevo con `Entorno=prod` y comprueba que existen **dos** colas (`q-prod` y `extra-prod`) en `list-queues`.
+2. Cambia `Segundos` de `dev` a 300 en la plantilla y haz un conjunto de cambios sobre `ent`: mira qué propiedad dice que cambia.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si borras la pila `ent` con `delete-stack`. Se borran **todos** sus recursos (`q-prod`, `extra-prod`) y desaparece la pila. Compruébalo con `list-queues`.
 
-# Actualiza la función y prueba
-aws lambda update-function-code --function-name confirmar-entrega --zip-file fileb://funcion.zip
-aws lambda invoke --function-name confirmar-entrega \
-  --payload '{"shipmentId":"env-4471","recipientPin":"837201"}' \
-  --cli-binary-format raw-in-base64-out salida.json && cat salida.json
-```
+**Si no ves eso:** si una pila queda en `ROLLBACK_COMPLETE`, lee la causa en `describe-stack-events` (busca `CREATE_FAILED`), corrige la plantilla, borra la pila y créala de nuevo; si una condición no se cumple, comprueba que el parámetro llega con el valor exacto (`prod`, en minúsculas).
 
-**Trampa común:** Incluir `devDependencies` pesadas (como `jest` y todo su árbol) en `node_modules/` dentro del ZIP de producción, lo que dispara el tamaño del paquete y alarga los cold starts. Usa `npm ci --omit=dev` o un bundler antes de comprimir para producción.
-
-#### Ejercicio verificable 3
-
-En el `index.js` con `DynamoDBClient`, ¿por qué el `client` se instancia fuera de `exports.handler`, y qué ocurre en el bloque `catch` si la tabla `ShipmentEvents` no existe (`ResourceNotFoundException`) frente a un fallo de red inesperado?
-
-**Respuesta esperada:** Instanciar `DynamoDBClient` fuera del handler permite reutilizar el cliente y sus conexiones entre invocaciones cálidas, reduciendo latencia. Si la tabla no existe (`ResourceNotFoundException`), el `catch` captura el error y devuelve `{ statusCode: 400, errorType: 'ClientError', ... }`; ante un fallo de red o infraestructura distinto, `throw error` lo re-lanza para que Lambda lo marque como fallo 5xx y permita reintentos.
-
-</details>
-
-### Tema 4: Payload de entrada y respuesta · Avanzado · 25 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Adaptar la salida de `confirmar-entrega` al contrato HTTP proxy que exige API Gateway (`statusCode` + `body` serializado como string JSON).
-- Separar errores de validación del cliente (`400` con lista detallada de campos) de errores internos del servidor (`500` con respuesta genérica y trazas completas solo en logs).
-- Verificar con `aws lambda invoke` que el payload devuelto cumple exactamente la estructura esperada por API Gateway.
-
-*Prerrequisitos: Temas 2-3 de este módulo.*
-
-**Problema real:** Tras conectar `confirmar-entrega` detrás de API Gateway, todas las peticiones empiezan a responder `502 Bad Gateway` porque la Lambda devolvía un objeto plano `{ shipmentId, status }` o un `body` como objeto JavaScript sin `JSON.stringify`, violando el contrato de integración proxy.
-
-**Modelo mental:** En una invocación directa, tu Lambda devuelve cualquier JSON libre; detrás de API Gateway en modo proxy, tu Lambda debe devolver un sobre HTTP estructurado (`statusCode`, `headers` opcional y `body` siempre como cadena de texto) para que el gateway sepa exactamente qué código HTTP y cuerpo enviar al cliente.
-
-#### Conceptos clave
-- **Integración proxy (API Gateway):** Modo en el que API Gateway pasa la petición HTTP completa en `event` y espera que la Lambda devuelva `{ statusCode, headers, body }` donde `body` es un string.
-- **Error 4xx vs. 5xx:** Convención HTTP donde `400` indica un problema en los datos enviados por el cliente (no debe reintentarse igual) y `500` indica un fallo interno del servidor (sin exponer stack traces al exterior).
-- **Serialización de `body`:** Conversión explícita del objeto de respuesta a cadena JSON mediante `JSON.stringify(...)` requerida por el contrato de respuesta HTTP de API Gateway.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```javascript
-exports.handler = async (event) => {
-  const errors = [];
-  
-  // Validación: el cliente mandó mal el request
-  if (!event.shipmentId) {
-    errors.push({ field: 'shipmentId', reason: 'requerido' });
-  }
-  if (!event.recipientPin) {
-    errors.push({ field: 'recipientPin', reason: 'requerido' });
-  } else if (!/^\d{6}$/.test(event.recipientPin)) {
-    errors.push({ 
-      field: 'recipientPin', 
-      reason: 'debe ser 6 dígitos, recibido: ' + event.recipientPin 
-    });
-  }
-  
-  // Si hay errores de validación, responde 400 (culpa del cliente)
-  if (errors.length > 0) {
-    return {
-      statusCode: 400,
-      body: JSON.stringify({
-        error: 'validación fallida',
-        details: errors,
-        timestamp: new Date().toISOString(),
-        requestId: event.requestId || 'unknown'
-      })
-    };
-  }
-  
-  try {
-    // Lógica de negocio aquí
-    return { 
-      statusCode: 200, 
-      body: JSON.stringify({ 
-        shipmentId: event.shipmentId, 
-        status: 'delivered' 
-      }) 
-    };
-  } catch (error) {
-    // Error interno: loguea contexto pero NO devuelves detalles internos
-    console.error('Error procesando entrega:', {
-      shipmentId: event.shipmentId,
-      error: error.message,
-      stack: error.stack,
-      timestamp: new Date().toISOString()
-    });
-    
-    // Responde genérico (no reveles secretos ni stack traces)
-    return {
-      statusCode: 500,
-      body: JSON.stringify({
-        error: 'error interno del servidor',
-        requestId: event.requestId || 'unknown'
-      })
-    };
-  }
-};
-```
-
-```
-Invocación directa:                    Vía API Gateway (proxy):
-event = {"nombre": "Ana"}              event = { httpMethod, path,
-    │                                            headers, body, ... }
-    ▼                                      │
-return {"saludo": "Hola Ana"}              ▼
-                                        return {
-                                          "statusCode": 200,
-                                          "headers": {...},
-                                          "body": "{\"saludo\":\"Hola Ana\"}"
-                                        }
-```
-
-Crea el archivo `index.js`:
-
-```js
-exports.handler = async (event) => {
-  if (!event.shipmentId || !/^\d{6}$/.test(event.recipientPin || '')) {
-    return { statusCode: 400, body: JSON.stringify({ error: 'comando inválido' }) };
-  }
-  return { statusCode: 200, body: JSON.stringify({ shipmentId: event.shipmentId, status: 'delivered' }) };
-};
-```
-
-```bash
-zip funcion.zip index.js
-aws lambda update-function-code --function-name confirmar-entrega --zip-file fileb://funcion.zip
-aws lambda invoke --function-name confirmar-entrega --payload '{"shipmentId":"env-4471","recipientPin":"837201"}' \
-  --cli-binary-format raw-in-base64-out salida.json && cat salida.json
-```
-
-**Trampa común:** Devolver `body: { shipmentId: ... }` como objeto literal en vez de `JSON.stringify(...)`, o devolver `error.stack` en la respuesta `500`. Lo primero provoca `502 Bad Gateway` en API Gateway; lo segundo filtra rutas internas y detalles de infraestructura a clientes externos.
-
-#### Ejercicio verificable 4
-
-Si invocas el handler con `{"shipmentId":"env-4471"}` (sin `recipientPin`), ¿qué `statusCode` y qué estructura en `body` devuelve la función, y por qué no deberías devolver un `500` en ese caso?
-
-**Respuesta esperada:** Devuelve `statusCode: 400` y un `body` serializado con `JSON.stringify` indicando que `recipientPin` es requerido (o `{"error":"comando inválido"}` en la versión compacta). No debe devolverse `500` porque el fallo proviene de datos incompletos enviados por el cliente, no de una avería interna del servidor.
-
-</details>
-
-### Tema 5: Versionado y alias · Avanzado · 25 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Publicar versiones inmutables de `confirmar-entrega` a partir de `$LATEST` mediante `aws lambda publish-version`.
-- Crear y apuntar alias estables (`produccion`, `canary`) hacia versiones numeradas para desacoplar a los invocadores del número de versión.
-- Configurar tráfico ponderado (canary) o ejecutar un rollback instantáneo redirigiendo el alias sin modificar código ni reempaquetar ZIPs.
-
-*Prerrequisitos: Temas 1-4 de este módulo.*
-
-**Problema real:** Un equipo apunta API Gateway directamente a `$LATEST` en producción. Cuando alguien sube un cambio en pruebas con `update-function-code`, el nuevo código entra inmediatamente a todos los usuarios sin validación; al detectar un bug crítico, el equipo tarda minutos buscando el ZIP anterior para revertirlo.
-
-**Modelo mental:** `$LATEST` es tu borrador editable; cada versión publicada (`1`, `2`, `3`) es una copia sellada e inmutable en archivo; un alias (`produccion`) es un letrero móvil que apunta a una versión sellada y te permite cambiar de versión o hacer rollback en un segundo.
-
-#### Conceptos clave
-- **`$LATEST`:** Puntero mutable que siempre refleja el último código y configuración subidos a una función Lambda; no debe usarse como destino directo de producción.
-- **Versión publicada:** Instantánea numerada (`1`, `2`, ...) e inmutable del código y configuración de una Lambda en el momento de ejecutar `publish-version`.
-- **Alias (y routing ponderado):** Puntero con nombre (ej. `produccion` o `canary`) hacia una versión publicada, que opcionalmente reparte un porcentaje de tráfico (`AdditionalVersionWeight`) hacia una segunda versión para despliegues progresivos.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-aws lambda publish-version --function-name confirmar-entrega
-# Devuelve: "Version": "2"
-
-aws lambda create-alias --function-name confirmar-entrega \
-  --name canary --function-version 1 \
-  --routing-config AdditionalVersionWeight={"2"=0.10}
-```
-
-```
-$LATEST (mutable, cambia con cada actualización de código)
-   │
-   │  publish-version
-   ▼
-Versión 1 (fija)   Versión 2 (fija)   Versión 3 (fija, la más reciente publicada)
-                                             ▲
-                            alias "produccion" apunta aquí
-                            (se puede mover a otra versión
-                             en cualquier momento)
-```
-
-```bash
-aws lambda publish-version --function-name confirmar-entrega --description "payload con statusCode/body"
-aws lambda create-alias --function-name confirmar-entrega --name produccion --function-version 1
-aws lambda invoke --function-name confirmar-entrega:produccion \
-  --payload '{"shipmentId":"env-4471","recipientPin":"837201"}' \
-  --cli-binary-format raw-in-base64-out salida.json && cat salida.json
-```
-
-**Trampa común:** Actualizar `$LATEST` con `update-function-code` y asumir que el alias `produccion` ya ejecuta el código nuevo. Un alias apunta a una versión inmutable (por ejemplo, `1`); para que `produccion` reciba los cambios debes publicar una nueva versión y luego mover el alias con `update-alias`.
-
-#### Ejercicio verificable 5
-
-Si el alias `canary` apunta a la versión `1` con `AdditionalVersionWeight={"2"=0.10}` y detectas errores en la versión `2`, ¿qué porcentaje de tráfico estaba yendo a la versión `2` y qué comando conceptual necesitas para revertir el 100 % del tráfico a la versión `1`?
-
-**Respuesta esperada:** El 10 % del tráfico iba a la versión `2` y el 90 % restante a la versión `1`. Para revertir el 100 % a la versión `1` de forma instantánea, actualizas el alias con `aws lambda update-alias` apuntando `--function-version 1` y limpiando `--routing-config AdditionalVersionWeights={}`, sin necesidad de reempaquetar código.
-
-</details>
-
-### Tema 6: Integración con S3, DynamoDB Streams y API Gateway · Avanzado · 25 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Distinguir los modelos de invocación síncrona (API Gateway), asíncrona (S3) y basada en sondeo / event source mapping (SQS y DynamoDB Streams).
-- Conectar la cola `DeliveryCommands` con `confirmar-entrega` mediante `create-event-source-mapping` para procesar entregas automáticamente sin invocación manual.
-- Configurar `ReportBatchItemFailures` y una Dead Letter Queue (`DeliveryCommands-DLQ`) para aislar mensajes envenenados sin perder el resto del lote.
-
-*Prerrequisitos: Módulo 3 completo, Temas 1-5 de este módulo.*
-
-**Problema real:** En un lote de 5 mensajes enviados desde `DeliveryCommands`, el tercer mensaje tiene un JSON corrupto que hace fallar `confirmar-entrega`. Sin `ReportBatchItemFailures` ni DLQ, Lambda reintenta los 5 mensajes completos una y otra vez, reprocesando entregas ya confirmadas hasta que el lote completo caduca.
-
-**Modelo mental:** Un event source mapping es un recolector automático que vigila la cola SQS o el stream de DynamoDB, agrupa registros en lotes (`--batch-size`) y se los entrega a tu Lambda; la DLQ es la bandeja de cuarentena donde terminan únicamente los mensajes que fallan repetidamente.
-
-#### Conceptos clave
-- **Event Source Mapping:** Recurso gestionado de Lambda que lee continuamente registros de fuentes basadas en sondeo (como SQS o DynamoDB Streams) e invoca tu función con lotes de eventos.
-- **ReportBatchItemFailures:** Modo de respuesta en event source mappings que permite a la Lambda reportar solo los IDs de mensajes fallidos dentro de un lote, confirmando los exitosos.
-- **Dead Letter Queue (DLQ):** Cola secundaria donde se redirigen mensajes que no pudieron procesarse tras agotar sus reintentos, preservándolos para diagnóstico sin bloquear la cola principal.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```bash
-aws sqs create-queue --queue-name DeliveryCommands-DLQ
-# Obtén DLQ ARN, configura el mapping:
-aws lambda update-event-source-mapping --uuid <mapping-uuid> \
-  --function-response-types ReportBatchItemFailures \
-  --on-failure '{"Destination":"arn:aws:sqs:...DeliveryCommands-DLQ"}'
-```
-
-```text
-Trigger S3 (asíncrono)          DynamoDB Streams (asíncrono)     API Gateway (síncrono)
-┌───────────────┐              ┌───────────────────┐          ┌──────────────────┐
-│ Sube archivo     │             │ Item modificado      │          │ Petición HTTP        │
-│      │           │             │      │               │          │      │               │
-│      ▼           │             │      ▼               │          │      ▼               │
-│ Invoca Lambda     │             │ Invoca Lambda con     │          │ Invoca Lambda,        │
-│ (sin esperar        │           │ lote de cambios         │          │ ESPERA la respuesta    │
-│  respuesta directa)  │          │ (sin esperar respuesta)  │         │ (statusCode/body)       │
-└───────────────┘              └───────────────────┘          └──────────────────┘
-```
-
-```bash
-QUEUE_ARN=$(aws sqs get-queue-attributes --queue-url "$QUEUE_URL" --attribute-names QueueArn --query Attributes.QueueArn --output text)
-aws lambda create-event-source-mapping --function-name confirmar-entrega --event-source-arn "$QUEUE_ARN" --batch-size 5
-aws sqs send-message --queue-url "$QUEUE_URL" --message-body '{"shipmentId":"env-4471","recipientPin":"837201"}'
-sleep 2
-aws dynamodb query --table-name ShipmentEvents --key-condition-expression "shipmentId = :id" \
-  --expression-attribute-values '{":id":{"S":"env-4471"}}'
-```
-
-**Trampa común:** Esperar que `event.shipmentId` venga en la raíz del evento cuando la Lambda es disparada por SQS. En un trigger de SQS, Lambda recibe `{ Records: [ { body: "{\"shipmentId\":...}" } ] }`, por lo que el handler debe iterar `event.Records` y hacer `JSON.parse(record.body)`.
-
-#### Ejercicio verificable 6
-
-¿Qué diferencia operativa existe entre invocar `confirmar-entrega` desde API Gateway frente a conectarla a `DeliveryCommands` (SQS) con `--batch-size 5`, y por qué conviene habilitar `ReportBatchItemFailures` en este último caso?
-
-**Respuesta esperada:** API Gateway invoca la Lambda de forma síncrona esperando una respuesta HTTP (`statusCode`/`body`) por cada petición individual, mientras SQS usa un event source mapping que agrupa hasta 5 mensajes en `event.Records` de manera asíncrona. Habilitar `ReportBatchItemFailures` evita que un solo mensaje inválido obligue a reintentar los otros 4 mensajes válidos del mismo lote.
-
-</details>
-
-### Tema 7: Deprecaciones en la nube: encontrar a tiempo runtimes y versiones que dejan de tener soporte · Avanzado · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-
-Al finalizar este tema podrás:
-
-- Cruzar un inventario de funciones Lambda (`inventario.json`) contra un calendario de fin de soporte (`calendario.json`) usando `jq`.
-- Clasificar automáticamente cada función por nivel de urgencia (`DESCONOCIDO`, `VENCIDO`, ventana de aviso `<= 180 días` y `ok`).
-- Integrar una auditoría reproducible de deprecaciones para planificar migraciones de runtime antes de que AWS bloquee actualizaciones de funciones obsoletas.
-
-*Prerrequisitos: Necesitas `jq` 1.6 o superior (`brew install jq` o `apt install jq`). Crea `academia-labs/cloud/deprecaciones`. En una cuenta real, el inventario sale de `aws lambda list-functions` y el calendario de la tabla oficial de runtimes de Lambda.*
-
-**Problema real:** Un equipo intenta desplegar un parche de seguridad urgente en `cotizar-envio`, pero AWS rechaza `update-function-code` porque el runtime `nodejs18.x` superó su fecha de bloqueo de actualizaciones. Lo que debía ser un hotfix de 10 minutos se convierte en una migración de emergencia bajo presión.
-
-**Modelo mental:** Controlar deprecaciones en la nube es como llevar el vencimiento de pasaportes de todo un equipo: no esperas al día del vuelo para revisarlos; cruzas periódicamente tu inventario contra el calendario oficial y disparas una alerta con seis meses de margen.
-
-#### CÓMO FUNCIONA
-```mermaid
-flowchart LR
-    I["inventario de funciones"] --> C["cruce con el calendario oficial"]
-    C --> V["VENCIDO: migrar ya"]
-    C --> P["vence en <= 180 días: planear"]
-    C --> O["ok"]
-```
-
-1. **Inventario y cruce automático:** Primero recolectas todas las funciones Lambda desplegadas con su runtime actual y las cruzas contra el calendario oficial de fin de soporte del proveedor.
-2. **Clasificación accionable por riesgo:** El cruce separa inmediatamente las funciones en tres cubetas: `VENCIDO` (requieren migración urgente porque pierden parches y bloquean actualizaciones), `<= 180 días` (se planifican en el roadmap con margen para pruebas) y `ok`.
-3. **Efecto preventivo:** Detectar deprecaciones antes de la fecha límite evita emergencias en producción cuando el proveedor impide desplegar cambios sobre un runtime obsoleto.
-
-#### Conceptos clave
-- **Deprecación de runtime:** Proceso escalonado en AWS Lambda donde un runtime deja de recibir parches de seguridad y posteriormente bloquea la creación y actualización de funciones que lo usan.
-- **Ventana de aviso (`AVISO_DIAS`):** Margen preventivo (por ejemplo, 180 días) antes de la fecha de fin de soporte para planificar, probar y migrar funciones sin urgencias.
-- **Inventario automatizado:** Extracción periódica de metadatos reales (`aws lambda list-functions`) para detectar drift de versiones sin depender de hojas de cálculo manuales.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-```json
-{
-  "_fuente": "Copia las fechas de la tabla oficial de runtimes de AWS Lambda; estas son de ejemplo para el ejercicio.",
-  "nodejs18.x": "2025-09-01",
-  "python3.9": "2025-12-15",
-  "python3.12": "2028-10-31",
-  "java21": "2029-06-30",
-  "nodejs22.x": "2027-04-30"
-}
-```
-
-```json
-[
-  {
-    "funcion": "cotizar-envio",
-    "runtime": "nodejs18.x"
-  },
-  {
-    "funcion": "generar-guia",
-    "runtime": "python3.9"
-  },
-  {
-    "funcion": "notificar-cliente",
-    "runtime": "nodejs22.x"
-  },
-  {
-    "funcion": "procesar-foto",
-    "runtime": "python3.12"
-  },
-  {
-    "funcion": "liquidar",
-    "runtime": "java21"
-  }
-]
-```
-
-Crea `deprecaciones.sh`. `jq` lee los dos JSON y calcula los días con `strptime` y `mktime`:
-
-```bash
-#!/usr/bin/env bash
-# deprecaciones.sh — qué funciones usan un runtime vencido o por vencer, ordenadas por urgencia
-HOY=2026-11-18     # fija para que el ejercicio sea reproducible; en producción: HOY=$(date +%F)
-AVISO_DIAS=180     # avisar con seis meses de anticipación
-jq -r --arg hoy "$HOY" --argjson aviso "$AVISO_DIAS" --slurpfile cal calendario.json '
-  def dias($fecha): (($fecha | strptime("%Y-%m-%d") | mktime) - ($hoy | strptime("%Y-%m-%d") | mktime)) / 86400 | floor;
-  def estado($runtime):
-    ($cal[0][$runtime]) as $fin
-    | if $fin == null then [0, "DESCONOCIDO: agrégalo al calendario"]
-      else dias($fin) as $d
-        | if $d < 0 then [1, "VENCIDO hace \(-$d) días"]
-          elif $d <= $aviso then [2, "vence en \($d) días: planear migración"]
-          else [3, "ok hasta \($fin)"] end
-      end;
-  sort_by(estado(.runtime)[0])[]
-  | "\(.funcion | . + " " * (18 - length)) \(.runtime | . + " " * (12 - length)) \(estado(.runtime)[1])"
-' inventario.json
-```
-
-```bash
-cd academia-labs/cloud/deprecaciones
-# en una cuenta real, genera el inventario así:
-# aws lambda list-functions --query "Functions[].{funcion:FunctionName,runtime:Runtime}" > inventario.json
-chmod +x deprecaciones.sh
-./deprecaciones.sh
-```
-
-```text
-cotizar-envio      nodejs18.x   VENCIDO hace 443 días
-generar-guia       python3.9    VENCIDO hace 338 días
-notificar-cliente  nodejs22.x   vence en 163 días: planear migración
-procesar-foto      python3.12   ok hasta 2028-10-31
-liquidar           java21       ok hasta 2029-06-30
-```
-
-**Trampa común:** Ignorar runtimes que no aparecen en `calendario.json` en lugar de marcarlos con máxima prioridad (`0: DESCONOCIDO`). Si un equipo adopta un runtime nuevo o antiguo que no está en tu tabla local y el script lo trata como `ok`, las funciones quedan fuera de radar hasta que vencen.
-
-#### Ejercicio verificable 7
-
-Según la salida de `./deprecaciones.sh` con `HOY=2026-11-18` y `AVISO_DIAS=180`, ¿por qué `notificar-cliente` (`nodejs22.x`) aparece con aviso de migración mientras `procesar-foto` (`python3.12`) aparece como `ok`, y en qué posición saldría una función con runtime `ruby3.2` que no esté en `calendario.json`?
-
-**Respuesta esperada:** `notificar-cliente` vence en `163` días (`2027-04-30`), que es menor o igual a `AVISO_DIAS=180`, por lo que entra en prioridad `2` ("planear migración"), mientras `python3.12` vence en `2028-10-31` (más de 180 días, prioridad `3`). Una función con `ruby3.2` ausente en `calendario.json` recibiría prioridad `0` (`DESCONOCIDO: agrégalo al calendario`) y aparecería al principio de la lista, incluso antes que las vencidas.
-
-</details>
-
-#### Laboratorio 5.1 y 5.2 — Desplegar, invocar y actualizar una Lambda
-
-Empaqueta la función Node.js 24, créala en Floci, invócala verificando el payload JSON y actualiza su variable de entorno sin reescribir el ZIP:
-
-```bash
-cat <<'EOF' > index.mjs
-export const handler = async (event) => ({
-  statusCode: 200,
-  env: process.env.RUTA_ENV ?? "local",
-  recibido: event.envioId ?? null,
-});
-EOF
-zip -q funcion.zip index.mjs
-
-aws lambda create-function --function-name validar-envio \
-  --runtime nodejs24.x --role arn:aws:iam::000000000000:role/lambda-exec \
-  --handler index.handler --zip-file fileb://funcion.zip
-
-aws lambda invoke --function-name validar-envio --payload '{"envioId":"RF-501"}' out.json && cat out.json
-aws lambda update-function-configuration --function-name validar-envio \
-  --environment 'Variables={RUTA_ENV=staging}'
-```
-
-#### Desafío integrado — Índice GSI y Lambda de consulta por estado
-
-Implementa un índice secundario global (`EstadoReparto`, PK `estado`, SK `timestamp`) sobre `Envios` para reemplazar `Scan` por `Query` acotado:
-
-1. **El problema:** consultar envíos `"en_ruta"` con `Scan` degrada el p95 cuando la tabla crece.
-2. **Tu tarea:** agrega el GSI `EstadoReparto` y haz que `obtener-envios-en-ruta` consulte con `KeyConditionExpression: "estado = :e"` y límite configurable (`Limit: 100`).
-3. **Solución esperada y por qué importa:**
-
-```text
-GSI: "EstadoReparto"
-  HASH: estado (ej. "en_ruta")
-  RANGE: timestamp (ISO 8601)
-
-Lambda: obtener-envios-en-ruta
-  Input: { estado: "en_ruta", limit: 100 }
-  Output: { count: 45, envios: [...], queryTime: "45ms" }
-  Errores: 400 si estado inválido, 500 si DynamoDB falla
-```
-
-Consultar por GSI mantiene la latencia predecible independientemente del volumen histórico acumulado en estados terminados.
-
-#### Detecta el error
-Se otorga permiso `AdministratorAccess` (`*:*`) a una función o instancia cuando solo necesitaba leer un bucket concreto (violando mínimo privilegio).
-
+**Para ir más allá:** [Guía de CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) · [Referencia de tipos de recursos](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) · [Funciones intrínsecas](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html) · [Conjuntos de cambios](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)

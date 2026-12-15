@@ -2556,32 +2556,20 @@
     ],
     "10": [
       {
-        "title": "Qué es serverless — ventajas y desventajas",
-        "fragment": "tema-1-que-es-serverless-ventajas-y-desventajas"
+        "title": "Tu primera plantilla y tu primera pila",
+        "fragment": "tema-1-tu-primera-plantilla-y-tu-primera-pila"
       },
       {
-        "title": "Estructura de una función Lambda",
-        "fragment": "tema-2-estructura-de-una-funcion-lambda"
+        "title": "Parámetros y salidas: la misma plantilla en varios entornos",
+        "fragment": "tema-2-parametros-y-salidas-la-misma-plantilla-en-varios-entornos"
       },
       {
-        "title": "Runtimes — Node.js, Python, Java, Go",
-        "fragment": "tema-3-runtimes-node-js-python-java-go"
+        "title": "Cambiar una pila: actualizaciones y conjuntos de cambios",
+        "fragment": "tema-3-cambiar-una-pila-actualizaciones-y-conjuntos-de-cambios"
       },
       {
-        "title": "Payload de entrada y respuesta",
-        "fragment": "tema-4-payload-de-entrada-y-respuesta"
-      },
-      {
-        "title": "Versionado y alias",
-        "fragment": "tema-5-versionado-y-alias"
-      },
-      {
-        "title": "Integración con S3, DynamoDB Streams y API Gateway",
-        "fragment": "tema-6-integracion-con-s3-dynamodb-streams-y-api-gateway"
-      },
-      {
-        "title": "Deprecaciones en la nube: encontrar a tiempo runtimes y versiones que dejan de tener soporte",
-        "fragment": "tema-7-deprecaciones-en-la-nube-encontrar-a-tiempo-runtimes-y-versiones-que-dejan-de-tener-soporte"
+        "title": "Condiciones, mapeos y qué hacer cuando algo falla",
+        "fragment": "tema-4-condiciones-mapeos-y-que-hacer-cuando-algo-falla"
       }
     ],
     "11": [

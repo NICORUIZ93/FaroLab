@@ -192,6 +192,7 @@ import { FL06_APLICACION, FL06_PARAMETROS, FL06_SECRETOS, FL06_VERSIONES } from 
 import { FL07_CONFIGURACION, FL07_DISPARADORES, FL07_FUNCION, FL07_VERSIONES } from './codigo-vivo/cloud-m07';
 import { FL08_API, FL08_PRODUCTOS, FL08_REST_CORS, FL08_RUTAS } from './codigo-vivo/cloud-m08';
 import { FL09_ALARMAS, FL09_BUSCAR, FL09_METRICAS, FL09_REGISTROS } from './codigo-vivo/cloud-m09';
+import { FL10_CAMBIOS, FL10_CONDICIONES, FL10_PARAMETROS, FL10_PRIMERA_PILA } from './codigo-vivo/cloud-m10';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1259,4 +1260,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl09-buscar': { title: ANIMATION_TITLES['fl09-buscar'], component: CodigoVivoComponent, inputs: { config: FL09_BUSCAR } },
   'fl09-metricas': { title: ANIMATION_TITLES['fl09-metricas'], component: CodigoVivoComponent, inputs: { config: FL09_METRICAS } },
   'fl09-alarmas': { title: ANIMATION_TITLES['fl09-alarmas'], component: CodigoVivoComponent, inputs: { config: FL09_ALARMAS } },
+  'fl10-primera-pila': { title: ANIMATION_TITLES['fl10-primera-pila'], component: CodigoVivoComponent, inputs: { config: FL10_PRIMERA_PILA } },
+  'fl10-parametros': { title: ANIMATION_TITLES['fl10-parametros'], component: CodigoVivoComponent, inputs: { config: FL10_PARAMETROS } },
+  'fl10-cambios': { title: ANIMATION_TITLES['fl10-cambios'], component: CodigoVivoComponent, inputs: { config: FL10_CAMBIOS } },
+  'fl10-condiciones': { title: ANIMATION_TITLES['fl10-condiciones'], component: CodigoVivoComponent, inputs: { config: FL10_CONDICIONES } },
 };

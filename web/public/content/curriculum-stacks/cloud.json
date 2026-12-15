@@ -526,81 +526,48 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Qué es serverless — ventajas y desventajas",
+     "title": "Tu primera plantilla y tu primera pila",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-que-es-serverless-ventajas-y-desventajas"
+      "fragment": "tema-1-tu-primera-plantilla-y-tu-primera-pila"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Estructura de una función Lambda",
+     "title": "Parámetros y salidas: la misma plantilla en varios entornos",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-estructura-de-una-funcion-lambda"
+      "fragment": "tema-2-parametros-y-salidas-la-misma-plantilla-en-varios-entornos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Runtimes — Node.js, Python, Java, Go",
+     "title": "Cambiar una pila: actualizaciones y conjuntos de cambios",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 3,
-      "fragment": "tema-3-runtimes-node-js-python-java-go"
+      "fragment": "tema-3-cambiar-una-pila-actualizaciones-y-conjuntos-de-cambios"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Payload de entrada y respuesta",
+     "title": "Condiciones, mapeos y qué hacer cuando algo falla",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 4,
-      "fragment": "tema-4-payload-de-entrada-y-respuesta"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Versionado y alias",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 5,
-      "fragment": "tema-5-versionado-y-alias"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Integración con S3, DynamoDB Streams y API Gateway",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 6,
-      "fragment": "tema-6-integracion-con-s3-dynamodb-streams-y-api-gateway"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "Deprecaciones en la nube: encontrar a tiempo runtimes y versiones que dejan de tener soporte",
-     "status": "actual",
-     "current": {
-      "module": "10",
-      "order": 7,
-      "fragment": "tema-7-deprecaciones-en-la-nube-encontrar-a-tiempo-runtimes-y-versiones-que-dejan-de-tener-soporte"
+      "fragment": "tema-4-condiciones-mapeos-y-que-hacer-cuando-algo-falla"
      },
      "sources": [],
      "courseSources": []
