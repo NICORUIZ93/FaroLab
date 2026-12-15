@@ -2554,7 +2554,7 @@
    "id": "27",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Las carpetas core, shared y features",
@@ -2629,6 +2629,17 @@
       "module": "27",
       "order": 7,
       "fragment": "tema-7-un-componente-una-responsabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Storybook para los componentes de shared",
+     "status": "actual",
+     "current": {
+      "module": "27",
+      "order": 8,
+      "fragment": "tema-8-storybook-para-los-componentes-de-shared"
      },
      "sources": [],
      "courseSources": []

@@ -42,7 +42,7 @@ while i<len(L):
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif lang=='json' and title=='tsconfig.json':
             items.append(('file',tema,ej,title,lang,body,i+1))
-        elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/') or title.startswith('projects/')):
+        elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and not title.endswith('.stories.ts') and ('src/' in title or 'public/' in title or title.startswith('api/') or title.startswith('projects/')):
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
         elif lang=='salida':

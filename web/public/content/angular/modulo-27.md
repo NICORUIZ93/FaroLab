@@ -1029,3 +1029,89 @@ La página se ve igual que en el ejemplo 1, pero ahora cada pieza hace un trabaj
 3. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `PrecioPipe`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'precio'.` Un pipe se importa igual que un componente. Vuelve a ponerlo.
 
 **Si no ves eso:** el build dice que no encuentra el pipe `precio` → falta `PrecioPipe` en el `imports` de `app.ts`, o en `@Pipe` el nombre no es `'precio'`. Los precios salen con otro separador → revisa que diga `toLocaleString('es-CO')`.
+
+### Tema 8: Storybook para los componentes de shared · Intermedio · 20 min
+
+#### Explicación
+
+Los componentes de `shared/` (tema 2) se usan en muchas pantallas. **Storybook** es una herramienta que los muestra **solos**, fuera de la aplicación, cada uno con varios casos guardados: el normal, el de nombre muy largo, el vacío. Cada caso se llama **historia** (*story*) y vive en un archivo `.stories.ts` al lado del componente.
+
+Sirve para revisar cómo se ve un componente sin navegar hasta la pantalla donde aparece, para que diseño y desarrollo hablen sobre la misma pieza y para documentar los componentes del equipo. En la parte de abajo, **Controls** deja cambiar los `input()` en vivo y **Actions** muestra cada `output()` que se emite.
+
+#### Ejemplos
+
+```animacion
+a27-storybook
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `npx storybook init` | Instala Storybook y crea `.storybook` | — |
+| `*.stories.ts` junto al componente | Guarda los casos del componente | Hay que navegar la app para ver cada caso |
+| `meta` (`title`, `component`, `args`) | Qué se muestra y dónde va en el menú | La historia no aparece |
+| `fn()` en un output | Registra cada emisión en Actions | No se sabe si el botón avisó algo |
+
+
+![Captura real: Storybook con la historia «Pan De Bono» de Shared/TarjetaProducto, el input nombre en Controls y 1 acción registrada después de tocar «Agregar»](./figures/m27-tema8-storybook.png)
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Instalar Storybook**
+
+En la carpeta del proyecto. El asistente detecta que es Angular, instala Storybook 11 y agrega dos comandos a `package.json`.
+
+```salida
+$ npx storybook@latest init --yes
+...
+|  To run Storybook, run ng run mi-primera-app:storybook. CTRL+C to stop.
+```
+
+Quedan la carpeta `.storybook` (su configuración), unos ejemplos en `src/stories` que puedes borrar, y en `package.json` los comandos `npm run storybook` (lo abre en `http://localhost:6006`) y `npm run build-storybook` (lo construye en la carpeta `storybook-static`). `.storybook/main.ts` busca las historias en cualquier archivo `src/**/*.stories.ts`.
+
+**Ejemplo 2 · La historia de la tarjeta**
+
+La `TarjetaProducto` del tema 2 y, a su lado, su archivo de historias.
+
+`src/app/shared/tarjeta-producto.stories.ts`
+
+```ts
+import preview from '../../../.storybook/preview';
+import { fn } from 'storybook/test';
+import { TarjetaProducto } from './tarjeta-producto';
+
+// meta: el componente y lo que comparten todas sus historias
+const meta = preview.meta({
+  // Ruta en el menú de la izquierda: carpeta Shared, entrada TarjetaProducto
+  title: 'Shared/TarjetaProducto',
+  component: TarjetaProducto,
+  // fn() registra cada vez que el output agregar se emite (pestaña Actions)
+  args: { agregar: fn() },
+});
+
+// Cada historia es un caso con sus propios valores para los inputs
+export const PanDeBono = meta.story({
+  args: { nombre: 'Pan de bono' },
+});
+
+// Un caso difícil: así se ve si el nombre no cabe
+export const NombreLargo = meta.story({
+  args: { nombre: 'Almojábana rellena de bocadillo con queso campesino' },
+});
+```
+
+```salida
+$ npm run build-storybook
+—  Storybook build completed successfully
+```
+
+Abre `npm run storybook`. En el menú aparecen **Shared → TarjetaProducto → Pan De Bono** y **Nombre Largo**. Al elegir «Pan De Bono», la vista muestra «Pan de bono» y el botón «Agregar»; al tocarlo, la pestaña **Actions** pasa a decir **1**. En **Controls**, cambiar el texto de `nombre` cambia la tarjeta al instante, sin recargar.
+
+#### Comprueba que funciona
+
+1. Ejecuta `npx storybook@latest init --yes` en tu proyecto. Debes ver: la carpeta `.storybook` y en `package.json` los comandos `storybook` y `build-storybook`.
+2. Crea `tarjeta-producto.stories.ts` del ejemplo 2 junto a la tarjeta, ejecuta `npm run storybook` y abre «Shared → TarjetaProducto → Pan De Bono». Debes ver: «Pan de bono» y el botón «Agregar»; al tocarlo, «Actions» muestra 1.
+3. **Rompe y comprueba · 2 min:** agrega al final una historia sin nombre, `export const SinNombre = meta.story({});`, y ábrela. Debes ver: la tarjeta solo con «Agregar» y en la consola (F12) `RuntimeError: NG0950`: el `input.required` no recibió valor. Las historias también sirven para encontrar estos casos. Borra esa historia.
+
+**Si no ves eso:** el menú no muestra «Shared» → el archivo no termina en `.stories.ts` o no está dentro de `src`. Sale un error de importación en `preview` → la ruta `'../../../.storybook/preview'` depende de la carpeta: desde `src/app/shared` son tres niveles hacia arriba.

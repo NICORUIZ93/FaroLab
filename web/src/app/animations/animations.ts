@@ -15,7 +15,7 @@ import { A31_BYPASS, A31_CSP_NONCE, A31_INNERHTML, A31_INTERPOLACION, A31_NG0904
 import { A30_ANGULAR_ARIA, A30_AXE, A30_BOTON_SIN_NOMBRE, A30_FOCO_RUTA, A30_LIVE_ANNOUNCER, A30_SEMANTICO, A30_TECLADO, A30_TRAP_FOCUS } from './codigo-vivo/angular-a30';
 import { A29_HIDRATACION, A29_HYDRATE_ON, A29_LOCALSTORAGE, A29_NG_ADD, A29_RENDER_MODE, A29_SERVIR, A29_TRANSFER_CACHE, A29_TRANSFER_STATE } from './codigo-vivo/angular-a29';
 import { A28_MEDIR_NAVEGADOR, A28_DEFER, A28_ERROR_VIRTUAL, A28_MEDIR, A28_NG_OPTIMIZED_IMAGE, A28_TRACK, A28_VIRTUAL_SCROLL } from './codigo-vivo/angular-a28';
-import { A27_CARPETAS, A27_CIRCULAR, A27_LOAD_CHILDREN, A27_PATHS, A27_QUE_VA, A27_REGLAS, A27_RESPONSABILIDAD } from './codigo-vivo/angular-a27';
+import { A27_CARPETAS, A27_CIRCULAR, A27_LOAD_CHILDREN, A27_PATHS, A27_QUE_VA, A27_REGLAS, A27_RESPONSABILIDAD, A27_STORYBOOK } from './codigo-vivo/angular-a27';
 import { A26_ACCIONES, A26_CUANDO_NGRX, A26_EFFECTS, A26_MUTAR, A26_PROBLEMA, A26_REDUCER, A26_SERVICIO, A26_SIGNAL_STORE, A26_STORE } from './codigo-vivo/angular-a26';
 import { A25_NG_UPDATE, A25_NGINX, A25_BUDGETS, A25_BUDGET_ERROR, A25_ENVIRONMENTS, A25_GITHUB_ACTIONS, A25_INITIAL_LAZY, A25_LINT, A25_NG_BUILD } from './codigo-vivo/angular-a25';
 import { A24_CERRAR_401, A24_GUARD, A24_INTERCEPTOR, A24_JWT, A24_LOGIN, A24_SESION, A24_SIN_INTERCEPTOR } from './codigo-vivo/angular-a24';
@@ -376,6 +376,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'a27-paths': { title: ANIMATION_TITLES['a27-paths'], component: CodigoVivoComponent, inputs: { config: A27_PATHS } },
   'a27-circular': { title: ANIMATION_TITLES['a27-circular'], component: CodigoVivoComponent, inputs: { config: A27_CIRCULAR } },
   'a27-responsabilidad': { title: ANIMATION_TITLES['a27-responsabilidad'], component: CodigoVivoComponent, inputs: { config: A27_RESPONSABILIDAD } },
+  'a27-storybook': { title: ANIMATION_TITLES['a27-storybook'], component: CodigoVivoComponent, inputs: { config: A27_STORYBOOK } },
   'a28-virtual-scroll': { title: ANIMATION_TITLES['a28-virtual-scroll'], component: CodigoVivoComponent, inputs: { config: A28_VIRTUAL_SCROLL } },
   'a28-ng-optimized-image': { title: ANIMATION_TITLES['a28-ng-optimized-image'], component: CodigoVivoComponent, inputs: { config: A28_NG_OPTIMIZED_IMAGE } },
   'a28-defer': { title: ANIMATION_TITLES['a28-defer'], component: CodigoVivoComponent, inputs: { config: A28_DEFER } },

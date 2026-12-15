@@ -192,7 +192,7 @@ export const ANGULAR_MODULES: CourseModule[] = [
     'Dominar: Gestión de estado global.'),
   m(27, 'Arquitectura por features', 'Arquitectura', 'Experto', '1 h 40 min', '#dd0031',
     'Ordenar una aplicación que crece en las carpetas core/, shared/ y features/, cargar cada feature con sus propias rutas, respetar las reglas de importación, usar alias en tsconfig.json, detectar dependencias circulares y dividir componentes que hacen demasiado.',
-    ['Las carpetas core, shared y features', 'Qué va en cada carpeta', 'Rutas por feature con loadChildren', 'Reglas de importación', 'Alias de rutas en tsconfig (paths)', 'Dependencias circulares', 'Un componente, una responsabilidad'],
+    ['Las carpetas core, shared y features', 'Qué va en cada carpeta', 'Rutas por feature con loadChildren', 'Reglas de importación', 'Alias de rutas en tsconfig (paths)', 'Dependencias circulares', 'Un componente, una responsabilidad', 'Storybook para los componentes de shared'],
     ['Repite los ejemplos en tu aplicación'],
     [],
     ['Angular'],

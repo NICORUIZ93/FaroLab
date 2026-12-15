@@ -225,6 +225,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'a27-paths': 'Angular: alias de rutas en tsconfig (paths)',
   'a27-circular': 'Angular: dependencias circulares',
   'a27-responsabilidad': 'Angular: un componente, una responsabilidad',
+  'a27-storybook': 'Angular: Storybook para los componentes de shared',
   'a28-virtual-scroll': 'Angular: virtualización con cdk-virtual-scroll-viewport',
   'a28-ng-optimized-image': 'Angular: NgOptimizedImage, ngSrc, width, height y priority',
   'a28-defer': 'Angular: @defer con el catálogo virtual',

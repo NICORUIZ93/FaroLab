@@ -697,3 +697,72 @@ export const A27_RESPONSABILIDAD: LiveCodeConfig = {
     },
   ],
 };
+
+// Tema 8: Storybook. Probado el 14 dic 2026 con Storybook 11.0.5 (@storybook/angular-vite) en un
+// proyecto de ng new (Angular 22.3): init, historias PanDeBono y NombreLargo de TarjetaProducto,
+// build-storybook, vista con Playwright (Actions 1 al tocar «Agregar») y la historia sin nombre
+// (NG0950 en la consola).
+const TARJETA_SB = { name: 'tarjeta-producto.ts', code: [
+  "import { Component, input, output } from '@angular/core';",
+  '',
+  '@Component({',
+  "  selector: 'app-tarjeta-producto',",
+  '  template: `',
+  '    <p>{{ nombre() }}</p>',
+  '    <button (click)="agregar.emit(nombre())">Agregar</button>',
+  '  `,',
+  '})',
+  'export class TarjetaProducto {',
+  '  nombre = input.required<string>();',
+  '  agregar = output<string>();',
+  '}',
+].join('\n') };
+const HISTORIAS = (extra: boolean) => ({ name: 'tarjeta-producto.stories.ts', code: [
+  "import preview from '../../../.storybook/preview';",
+  "import { fn } from 'storybook/test';",
+  "import { TarjetaProducto } from './tarjeta-producto';",
+  '',
+  'const meta = preview.meta({',
+  "  title: 'Shared/TarjetaProducto',",
+  '  component: TarjetaProducto,',
+  '  args: { agregar: fn() },',
+  '});',
+  '',
+  'export const PanDeBono = meta.story({',
+  "  args: { nombre: 'Pan de bono' },",
+  '});',
+  ...(extra ? ['', 'export const SinNombre = meta.story({});'] : []),
+].join('\n') });
+
+export const A27_STORYBOOK: LiveCodeConfig = {
+  title: 'Un componente, solo, con sus casos',
+  steps: [
+    {
+      caption: 'Error típico: para ver la tarjeta hay que abrir la tienda y navegar hasta el catálogo. El componente solo recibe nombre y emite agregar.',
+      files: [TARJETA_SB],
+      active: 'tarjeta-producto.ts',
+      highlight: [10, 11],
+    },
+    {
+      caption: 'Solución: una historia. meta dice qué componente y dónde va en el menú (línea 6); PanDeBono le da un valor al input (línea 12).',
+      files: [TARJETA_SB, HISTORIAS(false)],
+      active: 'tarjeta-producto.stories.ts',
+      highlight: [5, 6, 7, 10, 11],
+      preview: '<p>Pan de bono</p><button>Agregar</button>',
+    },
+    {
+      caption: 'fn() (línea 8) registra cada agregar: al tocar «Agregar», la pestaña Actions de Storybook pasa a 1.',
+      files: [TARJETA_SB, HISTORIAS(false)],
+      active: 'tarjeta-producto.stories.ts',
+      highlight: [7],
+      output: { cmd: 'npm run build-storybook', lines: ['—  Storybook build completed successfully'] },
+    },
+    {
+      caption: 'Un caso olvidado: una historia sin nombre (línea 15). La tarjeta sale vacía y la consola avisa NG0950: falta el input requerido.',
+      files: [TARJETA_SB, HISTORIAS(true)],
+      active: 'tarjeta-producto.stories.ts',
+      highlight: [14],
+      preview: '<p></p><button>Agregar</button>',
+    },
+  ],
+};
