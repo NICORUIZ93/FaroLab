@@ -2,6 +2,8 @@
 
 **Objetivo:** conectar el servicio de Reparto con HTTP: agregar Spring Web, escribir `PedidoController` con `@RestController`, separar el JSON del dominio con records de request y response, traducir los errores del dominio a respuestas HTTP con `ProblemDetail` y probar todo con `curl`.
 
+**Punto de partida:** si vienes del capítulo 12, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap12.zip`](/starters/clean-code-reparto-cap12.zip) (la carpeta `reparto` tal como queda al final del capítulo 12, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap12.zip -d ~`. Necesitas JDK 25 (capítulo 0).
+
 **Para practicar:** el proyecto `reparto` del capítulo 12. Cada ejemplo muestra los archivos completos que cambian. Después de guardarlos, detén la aplicación con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y, en otra terminal, la petición `curl` del ejemplo. Tu id será distinto: es un UUID nuevo en cada pedido.
 
 ## Aprende construyendo

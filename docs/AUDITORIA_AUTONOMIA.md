@@ -1,20 +1,15 @@
 # Auditoría de autonomía de los cursos
 
-78 hallazgos (sin contar el encabezado). Spring Boot: capítulos 1–15, 21, 22 y 27 ya tienen «Punto de partida»; los 16–20 y 23–26 no dicen de qué proyecto parten y quedan por revisar a mano.
+
+64 sospechas del detector. Revisadas a mano: Spring Microservices (sin dependencia de otro curso: descarga reparto-api.zip), Spring Boot 1–15, 21, 22 y 27, Clean Code 9–18 y Angular (28 capítulos) ya tienen «Punto de partida» o dicen cómo empezar ahí; las sospechas que quedan en Angular y Clean Code son menciones de otros capítulos, no dependencias. Por revisar: Spring Boot 16–20 y 23–26 (fragmentos sin proyecto definido: necesitan reescritura), iOS, Cloud, matemáticas y el resto de la tabla.
 
 Generado con `python3 tools/auditoria/autonomia.py --md docs/AUDITORIA_AUTONOMIA.md`. «sin punto de partida» es una sospecha del detector: cada caso se revisa a mano. Casos confirmados que el detector no ve: `kubernetes/modulo-1.md` construye `aurora-api` sin dar su código ni su Dockerfile.
 
 | Curso | Cap. | Tipo | Ejemplo |
 |---|---|---|---|
 | algebra-lineal | 4 | sin punto de partida | **Para qué sirve:** saber si unas ecuaciones, sensores o actuadores aportan información nueva o repiten la que ya tienes. |
-| angular | 5 | sin punto de partida | La tarjeta del capítulo 4 lee `--color-marca` con respaldo café; `App` la cambia a verde en una sola tarjeta. Quita lo que agregaste a `styl |
 | angular | 9 | OTRO CURSO | **Si no ves eso:** en el paso 1 el cursor no aparece → el nombre de `#buscador` no coincide con el de `viewChild.required('buscador')`, o hi |
-| angular | 10 | sin punto de partida | Hay un tercer caso: un dato que depende de otro pero que la persona también cambia, como la cantidad que vuelve a 1 al cambiar de producto.  |
-| angular | 17 | sin punto de partida | Cada ejemplo trae el código completo de los archivos que necesita: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu pág |
 | angular | 23 | sin punto de partida | Una **prueba E2E** (end to end, de punta a punta) abre la aplicación completa en un navegador de verdad y la usa como una persona: entra a l |
-| angular | 24 | sin punto de partida | 3. Abre `localhost:4200/`. Debes ver: «Mis pedidos», porque la ruta vacía redirige a `pedidos` y ya tienes sesión. |
-| angular | 25 | sin punto de partida | Cada línea dice dónde (`fila:columna`), qué pasa y, al final, el nombre de la regla. Los dos últimos son los del capítulo 30 (accesibilidad) |
-| angular | 29 | sin punto de partida | 1. Abre la terminal en la carpeta de tu aplicación (la del capítulo 0). |
 | angular | 32 | sin punto de partida | **Si no ves eso:** en el paso 1 aparece `projects` en tu tienda → ya creaste ahí las aplicaciones de este capítulo; mira tu proyecto origina |
 | angular | 33 | sin punto de partida | `<view>` llegó como `View` y cada `<text>` como `Paragraph`. `count = signal(0)` y `{{ count() }}` son los del capítulo 10: el mismo Angular |
 | calculo | 5 | sin punto de partida | Compara con el Taller 4: \(\frac{2}{s + 1}\) era la transformada de \(2e^{-t}\). Ya tienes las dos piezas de la tabla de Laplace que más se  |
@@ -24,16 +19,8 @@ Generado con `python3 tools/auditoria/autonomia.py --md docs/AUDITORIA_AUTONOMIA
 | clean-code | 1 | sin punto de partida | **Si no ves eso:** si F2 no hace nada en VS Code, falta la extensión de Java → instala «Extension Pack for Java» (tema 5 del módulo 0). Si e |
 | clean-code | 7 | sin punto de partida | **Para practicar:** los temas 1 a 4, 6 y 7 usan `Reparto.java` en tu carpeta `reparto`: copia el código completo de cada ejemplo y ejecuta ` |
 | clean-code | 8 | sin punto de partida | Este capítulo todavía no construye el servicio de la salida de arriba: eso llega en los capítulos 12 a 18. Antes de seguir, comprueba que lo |
-| clean-code | 9 | sin punto de partida | 1. Antes de empezar, en tu carpeta `hexagonal-idea` del capítulo 8 ejecuta `java Main.java`. Debes ver: `[SMS a 300 123 4567] Tu pedido fue  |
-| clean-code | 10 | sin punto de partida | 1. Antes de seguir, en la carpeta `hexagonal` del capítulo 9 (con el arreglo del tema 6, donde el servicio recibe el puerto) ejecuta `java R |
-| clean-code | 11 | sin punto de partida | Crea la carpeta `reparto-nucleo` con `settings.gradle`, `build.gradle` y el wrapper de Gradle (copia `gradlew`, `gradlew.bat` y la carpeta ` |
-| clean-code | 12 | sin punto de partida | **Objetivo:** crear el proyecto de Spring Boot 4.2 con start.spring.io, mover a él el dominio, los puertos y los adaptadores del capítulo 11 |
-| clean-code | 13 | sin punto de partida | **Para practicar:** el proyecto `reparto` del capítulo 12. Cada ejemplo muestra los archivos completos que cambian. Después de guardarlos, d |
-| clean-code | 14 | sin punto de partida | Con el proyecto del capítulo 13, crea un pedido: |
-| clean-code | 15 | sin punto de partida | 1. Con el proyecto del capítulo 14 (con `PedidoPersistenceAdapter` y sin el `@Bean` del repositorio en memoria), ejecuta `./gradlew bootRun` |
-| clean-code | 16 | sin punto de partida | 1. Con el proyecto del capítulo 15, ejecuta `./gradlew bootRun`, crea, asigna y entrega un pedido. Debes ver: `"estado":"ENTREGADO"` y en el |
-| clean-code | 17 | sin punto de partida | **Para practicar:** el proyecto `reparto` de tres módulos del capítulo 16. Las pruebas van en `src/test/java` del módulo de la pieza que pru |
-| clean-code | 18 | sin punto de partida | Tres módulos, cada paquete en su lugar. Los archivos de `src/main` son exactamente los que escribiste en los capítulos 10 a 16; los de `src/ |
+| clean-code | 9 | sin punto de partida | 1. Si vienes del capítulo 8, antes de empezar ejecuta `java Main.java` en tu carpeta `hexagonal-idea` (si empiezas aquí, sáltate este paso:  |
+| clean-code | 10 | sin punto de partida | 1. Si vienes del capítulo 9, antes de seguir ejecuta `java Reparto.java` en tu carpeta `hexagonal` (con el arreglo del tema 6, donde el serv |
 | cloud | 14 | sin punto de partida | **Modifica esto:** registra una instancia real del Módulo 21 con `register-targets` y confirma con `describe-target-groups` que aparece asoc |
 | cloud | 16 | sin punto de partida | Al finalizar este tema podrás: justificar, con el límite real de Lambda del Módulo 5, por qué el planificador de rutas tiene que ser un cont |
 | cloud | 21 | sin punto de partida | Al finalizar este tema podrás: comparar, con comandos reales, el stream de ubicaciones particionado del Módulo 17 (que tú consumes con códig |

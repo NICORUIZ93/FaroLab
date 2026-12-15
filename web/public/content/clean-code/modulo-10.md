@@ -57,7 +57,7 @@ Desde Java 22, `java Main.java` también compila los otros archivos `.java` que 
 
 #### Comprueba que funciona
 
-1. Antes de seguir, en la carpeta `hexagonal` del capítulo 9 (con el arreglo del tema 6, donde el servicio recibe el puerto) ejecuta `java Reparto.java`. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
+1. Si vienes del capítulo 9, antes de seguir ejecuta `java Reparto.java` en tu carpeta `hexagonal` (con el arreglo del tema 6, donde el servicio recibe el puerto); si empiezas aquí, sáltate este paso: este capítulo crea su propia carpeta. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
 2. Crea la carpeta `dominio` con sus subcarpetas `co/reparto/pedidos/domain`, guarda `Main.java` directo en `dominio` y, desde ahí, ejecuta `java Main.java`. Debes ver: `Dominio de Reparto: listo`.
 
 **Si no ves eso:** si en el paso 1 sale `cannot find symbol` con `PedidoRepositoryEnMemoria`, quedó la versión rota del tema 6 → vuelve al código del tema 4, ejemplo 1. Si en el paso 2 Java no encuentra `Main.java`, la guardaste dentro de `co/...` → muévela a la carpeta `dominio`.

@@ -2,6 +2,8 @@
 
 **Objetivo:** que cada página se descargue solo cuando alguien la visita, y controlar quién entra o sale de una ruta: pedir sesión antes de ver la cuenta, avisar de cambios sin guardar, esconder el panel del administrador y tener los datos listos antes de mostrar una página.
 
+**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+
 Cada ejemplo trae el código completo de los archivos que necesita: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como en el recuadro «Así se ve». Como en el capítulo 18, cada página lleva su HTML dentro del componente, con `template`. Cada componente nuevo se crea con `ng g c <nombre>`.
 
 ## Aprende construyendo

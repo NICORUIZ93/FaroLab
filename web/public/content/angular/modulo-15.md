@@ -2,6 +2,8 @@
 
 **Objetivo:** crear servicios con `@Service()` (y reconocer `@Injectable({ providedIn: 'root' })`), guardar en ellos el estado que comparten varios componentes con signals que solo el servicio puede cambiar, y hacer que ese estado sobreviva a recargar la página.
 
+**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como el resultado. Los componentes de este capítulo tienen la plantilla dentro del mismo archivo, en `template`.
 
 ## Aprende construyendo

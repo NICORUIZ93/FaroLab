@@ -2,6 +2,8 @@
 
 **Objetivo:** pedirle datos a un servidor y enviarle cambios (crear, actualizar y borrar productos) con `HttpClient` y con `httpResource()`, mostrar «Cargando…» mientras llegan y explicarle a la persona qué pasó cuando algo falla.
 
+**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+
 Cada ejemplo trae el código completo de los archivos que necesita: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como en el recuadro «Así se ve». Desde el tema 2, deja encendido el servidor de práctica en otra terminal (`node api/servidor.mjs`).
 
 ## Aprende construyendo

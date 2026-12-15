@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir una prueba adecuada para cada pieza de Reparto: el dominio con JUnit puro, el servicio con adaptadores falsos, el adaptador web con `@WebMvcTest`, el de persistencia con `@DataJpaTest`, el notificador HTTP con `MockRestServiceServer` y el adaptador de persistencia contra un PostgreSQL de verdad con Testcontainers.
 
+**Punto de partida:** si vienes del capítulo 16, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap16.zip`](/starters/clean-code-reparto-cap16.zip) (la carpeta `reparto` tal como queda al final del capítulo 16, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap16.zip -d ~`. Las pruebas de PostgreSQL (capítulo 17) necesitan Docker abierto. Necesitas JDK 25 (capítulo 0).
+
 **Para practicar:** el proyecto `reparto` de tres módulos del capítulo 16. Las pruebas van en `src/test/java` del módulo de la pieza que prueban. Para el tema 7 necesitas Docker instalado y encendido (`docker info` debe responder).
 
 ## Aprende construyendo

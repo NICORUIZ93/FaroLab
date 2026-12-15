@@ -55,7 +55,7 @@ Si ves el mensaje, Java 25 ejecuta el archivo directamente, sin compilar aparte 
 
 #### Comprueba que funciona
 
-1. Antes de empezar, en tu carpeta `hexagonal-idea` del capítulo 8 ejecuta `java Main.java`. Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`. Esa es la versión con las flechas hacia adentro.
+1. Si vienes del capítulo 8, antes de empezar ejecuta `java Main.java` en tu carpeta `hexagonal-idea` (si empiezas aquí, sáltate este paso: este capítulo crea su propia carpeta). Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`. Esa es la versión con las flechas hacia adentro.
 2. Crea la carpeta `hexagonal`, guarda dentro `Reparto.java` con el código del ejemplo 1 y, desde esa carpeta, ejecuta `java Reparto.java`. Debes ver: `Reparto: aquí va a vivir nuestro hexágono`.
 
 **Si no ves eso:** si en el paso 1 sale `cannot find symbol` con `enviar`, quedó la versión rota del capítulo 8 → copia los cuatro archivos de su tema 6, ejemplo 3. Si en el paso 2 Java no encuentra `Reparto.java`, la terminal sigue en `hexagonal-idea` → entra a `hexagonal` con `cd`.

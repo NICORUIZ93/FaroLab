@@ -4,9 +4,11 @@ capítulos <desde>..<hasta> del curso (línea `ruta` antes del bloque de código
 Sirve para generar el proyecto de partida («Punto de partida») de un capítulo o de otro curso."""
 import re, sys, pathlib
 curso, desde, hasta, destino = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), pathlib.Path(sys.argv[4])
+# --excluir cap:ruta,…: bloques que la lección muestra como DEMOSTRACIÓN de un error (no son el estado final)
+excluir = set(sys.argv[sys.argv.index('--excluir') + 1].split(',')) if '--excluir' in sys.argv else set()
 raiz = pathlib.Path(__file__).resolve().parents[2] / 'web/public/content' / curso
 RUTA = re.compile(r'^`([\w./-]+\.[\w]+|[\w./-]*(?:Dockerfile|gradlew)[\w.-]*)`(?:\s*<!--.*-->)?\s*$')
-escritos = {}; borrados = []
+escritos = {}; borrados = []; omitidos = []
 for n in range(desde, hasta + 1):
     lineas = (raiz / f'modulo-{n}.md').read_text().split('\n'); i = 0
     while i < len(lineas):
@@ -21,11 +23,17 @@ for n in range(desde, hasta + 1):
             if j < len(lineas) and re.match(r'^```\w+\s*$', lineas[j]):
                 k = j + 1
                 while k < len(lineas) and lineas[k] != '```': k += 1
-                escritos[m.group(1)] = ('\n'.join(lineas[j + 1:k]) + '\n', n)
+                codigo = '\n'.join(lineas[j + 1:k])
+                # Demostraciones de error: el bloque lo dice (✘, «intencional») o la salida que lo sigue falla
+                sigue = '\n'.join(lineas[k + 1:k + 12])
+                demo = re.search(r'✘|intencional|provocar el error', codigo) or re.search(r'```salida[\s\S]*?(FAILED|\berror:|Exception in thread)', sigue)
+                if f'{n}:{m.group(1)}' in excluir or demo: omitidos.append((n, m.group(1)))
+                else: escritos[m.group(1)] = (codigo + '\n', n)
                 i = k
         i += 1
 for ruta, (codigo, n) in escritos.items():
     p = destino / ruta; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(codigo)
 for n, r in borrados: print(f'  cap. {n:>2}  borrado: {r}')
+for n, r in omitidos: print(f'  cap. {n:>2}  omitido (demostración de error): {r}')
 print(f'{len(escritos)} archivos aplicados en {destino}')
 for ruta, (_, n) in sorted(escritos.items()): print(f'  cap. {n:>2}  {ruta}')

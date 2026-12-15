@@ -2,6 +2,8 @@
 
 **Objetivo:** decidir qué partes del HTML existen con `@if`, `@else if` y `@else`, repetir un elemento por cada dato de una lista con `@for` y `track`, usar `$index` y sus compañeros, mostrar un aviso con `@empty` cuando la lista está vacía y elegir entre varios casos con `@switch`.
 
+**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse igual que en «Así se ve».
 
 ## Aprende construyendo

@@ -2,6 +2,8 @@
 
 **Objetivo:** crear el proyecto de Spring Boot 4.2 con start.spring.io, mover a él el dominio, los puertos y los adaptadores del capítulo 11 sin cambiarlos, conectarlos con `@Configuration` y `@Bean` sin poner Spring en el dominio, y ver el servicio funcionando con `./gradlew bootRun`.
 
+**Punto de partida:** si vienes del capítulo 11, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-nucleo-cap11.zip`](/starters/clean-code-nucleo-cap11.zip) (la carpeta `reparto-nucleo` tal como queda al final del capítulo 11, compilada y comprobada) y descomprímela con `unzip clean-code-nucleo-cap11.zip -d ~`. El proyecto `reparto` de este capítulo se crea nuevo, al lado. Necesitas JDK 25 (capítulo 0).
+
 **Para practicar:** genera el proyecto `reparto` como dice el tema 2, junto a la carpeta `reparto-nucleo` del capítulo 11. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y ejecuta los comandos desde la carpeta `reparto` (en Windows, `gradlew` en vez de `./gradlew`).
 
 ## Aprende construyendo
