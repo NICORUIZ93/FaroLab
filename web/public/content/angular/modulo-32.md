@@ -20,6 +20,15 @@ En la CLI, la lista de proyectos vive en `angular.json`, dentro de `projects`. S
 a32-monorepo
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Monorepo | Varios proyectos, un solo repo y un solo `node_modules` | Versiones de Angular distintas por proyecto |
+| `ng new espiga --no-create-application` | Workspace vacío, listo para varios | — |
+| `newProjectRoot` | Dónde caen los proyectos nuevos (`projects/`) | — |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un workspace vacío, listo para varios proyectos**
@@ -100,6 +109,14 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 ```animacion
 a32-ng-g-application
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng g application admin` | Otra app en `projects/admin` | Otro repo con otro package.json |
+| `ng build admin` / `ng serve admin --port 4201` | Cada app se construye y sirve por nombre | El puerto 4200 ya está ocupado por la tienda |
+
 
 Más ejemplos, de a un escalón:
 
@@ -204,6 +221,15 @@ Su archivo **public-api.ts** es la puerta de entrada: solo lo que se exporta ah�
 ```animacion
 a32-ng-g-library
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng g library ui-espiga` | Librería compartida en `projects/ui-espiga` | Componentes copiados en cada app |
+| `public-api.ts` | Lo que la librería expone | — |
+| Prefijo `lib-` | Sus selectores no chocan con los de las apps | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -332,6 +358,14 @@ La CLI agregó en `tsconfig.json` un **alias de ruta** (paths): `"ui-espiga": ["
 a32-usar-libreria
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `paths` en `tsconfig.json` | `import … from 'ui-espiga'` como un paquete | Rutas relativas larguísimas |
+| Apunta a `dist/ui-espiga` | Primero `ng build ui-espiga`, después la app | `Could not resolve "ui-espiga"` |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: usarla sin construirla**
@@ -441,29 +475,38 @@ En Nx las aplicaciones van en `apps/` y las librerías en `libs/`. Su alias apun
 a32-nx
 ```
 
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Nx | Caché, `affected` y grafo sobre los builders de Angular | Construirlo todo en cada cambio |
+| `create-nx-workspace` hoy | Baja una plantilla (`shop`, `api`); el alias es `@org/<lib>` | — |
+| `nx run-many -t build` dos veces | La segunda sale de la caché (3/3) | — |
+| `nx show projects --affected` | Compara contra el último commit de Git | Con todo confirmado responde `[]` |
+
+
 Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un workspace de Nx con la tienda**
 
-`create-nx-workspace` crea el workspace, instala todo y genera la aplicación `tienda` en `apps/`.
+`create-nx-workspace` crea el workspace e instala todo. Ojo: hoy ya no genera una app con tu `--appName`: descarga una plantilla (`nrwl/angular-template`) que trae las apps `shop`, `api` y `shop-e2e` en `apps/`. El nombre que pongas (`espiga-nx`) es solo la carpeta del workspace.
 
 ```salida
 $ npx create-nx-workspace@24.1.1 espiga-nx --preset=angular-monorepo --appName=tienda --style=css --bundler=esbuild --e2eTestRunner=none --unitTestRunner=vitest --ssr=false --nxCloud=skip --interactive=false --aiAgents=none --linter=none --formatter=none
 
- NX   Creating your v24.1.1 workspace.
-
-✔ Installing dependencies with npm
-✔ Successfully created the workspace: espiga-nx
+{"stage":"installing","message":"Installing dependencies with npm..."}
+{"stage":"configuring","message":"Successfully created the workspace: /tmp/espiga-nx"}
+{"stage":"complete","success":true,"result":{"title":"Nx Workspace Created Successfully","workspaceName":"espiga-nx","template":"nrwl/angular-template"}}
 ```
 
-Las opciones responden de una vez las preguntas que haría. Ojo: Nx 24.1.1 instaló Angular `~22.2.0`, no la 22.3 del curso; Nx trae la versión de Angular que él soporta.
+Las opciones responden de una vez las preguntas que haría. Dos cosas para saber: Nx 24.1.1 instala Angular `~22.2.0`, no la 22.3 del curso (Nx trae la versión que él soporta), y `ls apps` muestra `api`, `shop` y `shop-e2e`, las apps de la plantilla.
 
 **Ejemplo 2 · La administración y la librería**
 
 Los generadores de Nx hacen lo mismo que `ng generate`, en `apps/` y `libs/`.
 
 ```salida
-$ npx nx g @nx/angular:application apps/admin --unitTestRunner=none
+$ npx nx g @nx/angular:application apps/admin
  NX  Generating @nx/angular:application
 CREATE apps/admin/project.json
 CREATE apps/admin/src/app/app.ts
@@ -500,7 +543,7 @@ export class TarjetaProducto {
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from '@espiga-nx/ui-espiga';
+import { TarjetaProducto } from '@org/ui-espiga';
 
 @Component({
   selector: 'app-root',
@@ -518,7 +561,7 @@ export class App {}
 <article class="tarjeta"><h2>Pan de bono</h2><p>2500</p></article>
 ```
 
-`--unitTestRunner=none` hizo falta: sin él, el generador falla con `Property 'unitTestRunner' does not match the schema. 'vitest' should be one of vitest-angular,vitest-analog,jest,none.`, porque el `nx.json` que creó el ejemplo 1 guardó `vitest`. El alias `@espiga-nx/ui-espiga` apunta a `libs/ui-espiga/src/index.ts`.
+La página de `admin` se abre con `npx nx serve admin` (o se construye con `npx nx build admin`). El alias que crea la plantilla es `@org/ui-espiga` (su *scope* de npm es `@org`, no el nombre del workspace) y apunta a `libs/ui-espiga/src/index.ts`: al código fuente, sin construir la librería primero.
 
 **Ejemplo 3 · La caché y affected**
 
@@ -526,26 +569,24 @@ Construir dos veces, y preguntar qué proyectos toca un cambio en la librería.
 
 ```salida
 $ npx nx run-many -t build
- NX   2 tasks: 2 succeeded
-  Cache:             0/2 hit (0%)
-$ npx nx run-many -t build --output-style=static
-> nx run tienda:build:production  [local cache]
- NX   Successfully ran target build for 2 projects
-Nx read the output from the cache instead of running the command for 2 out of 2 tasks.
-  Run duration:      47ms
+ NX   3 tasks: 3 succeeded
+  Cache:             0/3 hit (0%)
+$ npx nx run-many -t build
+ NX   3 tasks: 3 succeeded, 3 cached
+  Cache:             3/3 hit (100%)
 $ npx nx show projects --affected
-["ui-espiga","tienda","admin"]
+["ui-espiga","admin","admin-e2e"]
 ```
 
-La segunda construcción tardó 47 ms: nada cambió, así que Nx copió el resultado guardado. El último comando se corrió con un cambio en la tarjeta todavía sin commit en Git: como `tienda` y `admin` dependen de `ui-espiga`, las tres quedan afectadas. Con un cambio solo en `apps/admin`, la respuesta fue `["admin"]`.
+La segunda construcción terminó en milisegundos: nada cambió, así que Nx copió el resultado guardado de las tres apps (`shop`, `api` y `admin`). `affected` compara contra el último commit de Git: con todo confirmado responde `[]`; el `["ui-espiga","admin","admin-e2e"]` salió con un cambio sin commit en la tarjeta, porque `admin` (y su e2e) usan la librería y `shop` no. Con un cambio solo en `apps/admin`, la respuesta fue `["admin","admin-e2e"]`.
 
 #### Comprueba que funciona
 
 1. En una carpeta aparte, ejecuta el `npx create-nx-workspace@24.1.1 espiga-nx …` del ejemplo 1. Debes ver: `✔ Successfully created the workspace: espiga-nx`.
-2. Dentro de `espiga-nx`, corre los dos generadores del ejemplo 2 con `--unitTestRunner=none` y guarda la tarjeta y el `app.ts` de `admin`. Debes ver: `CREATE libs/ui-espiga/src/index.ts`, `UPDATE tsconfig.base.json` y, al abrir `admin`, «Administración» con «Pan de bono» y «2500».
-3. Ejecuta dos veces `npx nx run-many -t build`. Debes ver: la primera vez, `Cache:             0/2 hit (0%)`; la segunda, `Nx read the output from the cache instead of running the command for 2 out of 2 tasks.`
+2. Dentro de `espiga-nx`, corre los dos generadores del ejemplo 2, guarda la tarjeta y el `app.ts` de `admin`, y abre `admin` con `npx nx serve admin`. Debes ver: «Administración» con «Pan de bono» y «2500».
+3. Ejecuta dos veces `npx nx run-many -t build`. Debes ver: la primera vez, `Cache: 0/3 hit (0%)`; la segunda, `3 cached` y `Cache: 3/3 hit (100%)`.
 
-**Si no ves eso:** el generador falla con `Property 'unitTestRunner' does not match the schema.` → te faltó `--unitTestRunner=none`. La segunda construcción no usa la caché → cambiaste algún archivo entre las dos; corre el comando una tercera vez sin tocar nada.
+**Si no ves eso:** el import no compila → el alias de la plantilla es `@org/ui-espiga`; míralo en `tsconfig.base.json`. La segunda construcción no usa la caché → cambiaste algún archivo entre las dos; corre el comando una tercera vez sin tocar nada.
 
 ### Tema 6: Microfrontends y Native Federation · Avanzado · 20 min
 
@@ -560,6 +601,16 @@ Un **microfrontend** es un pedazo de la aplicación que un equipo construye y **
 ```animacion
 a32-native-federation
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Native Federation | Microfrontends con módulos ES y mapas de importación | — |
+| `remoteEntry.json` | Lo que el remoto publica | — |
+| `federation.manifest.json` | Le dice al host dónde vive cada remoto | `NFError: Failed to load module` si el remoto está apagado |
+| `loadRemoteModule('pedidos','./Component')` | El host carga la ruta desde otro servidor | — |
+
 
 Más ejemplos, de a un escalón:
 
@@ -601,8 +652,10 @@ En `federation.config.mjs`, el esquema ya dejó `exposes: { './Component': './pr
 
 La tienda se convierte en host y carga `pedidos` en `/pedidos`.
 
+También con `ng add` (no con `ng g …:init`: el `ng add` del remoto deja instalado el orquestador, no la colección de schematics, y el `ng g` termina en `Collection "@angular-architects/native-federation" cannot be resolved.`). `--project` lleva el nombre de tu aplicación en `angular.json` (en el curso, `mi-primera-app`).
+
 ```salida
-$ ng g @angular-architects/native-federation:init --project tienda --port 4200 --type dynamic-host
+$ ng add @angular-architects/native-federation@22.3.0 --project mi-primera-app --port 4200 --type dynamic-host
 CREATE public/federation.manifest.json (56 bytes)
 CREATE tsconfig.federation.json (78 bytes)
 CREATE federation.config.mjs (735 bytes)
@@ -683,7 +736,7 @@ La tienda sigue funcionando, pero la ruta `/pedidos` no abre: el clic no lleva a
 
 1. En la tienda, crea `pedidos` con `ng generate application pedidos` y ejecuta el `ng add @angular-architects/native-federation@22.3.0 --project pedidos --port 4201 --type remote`. Debes ver: `CREATE projects/pedidos/federation.config.mjs` y `√ Packages installed successfully.`
 2. Guarda el `app.ts` de `pedidos`, ejecuta `ng build pedidos` y mira `dist/pedidos/browser`. Debes ver: el archivo `remoteEntry.json`.
-3. Convierte la tienda en host como en el ejemplo 2, sirve `dist/pedidos/browser` en el puerto 4201, abre la tienda y toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
+3. Convierte la tienda en host como en el ejemplo 2 y construye (`ng build`). Sirve `dist/pedidos/browser` en el 4201 con CORS (`npx http-server dist/pedidos/browser -p 4201 --cors`, porque el host lo pide desde otro puerto) y `dist/mi-primera-app/browser` en el 4200. Toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
 
 **Si no ves eso:** sale `ERR_CONNECTION_REFUSED` con el remoto encendido → el puerto del manifiesto (`http://localhost:4201/remoteEntry.json`) no es el mismo en que sirves `pedidos`. El host no encuentra `./Component` → el nombre en `loadRemoteModule('pedidos', './Component')` debe ser igual al de `exposes` en `federation.config.mjs`.
 
@@ -698,6 +751,14 @@ Partir la aplicación antes de tiempo. Los microfrontends resuelven un problema 
 ```animacion
 a32-criterio
 ```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Microfrontends | Resuelven organización (equipos), no código | Servidores y versiones de más sin necesidad |
+| Un solo equipo | Monorepo con librerías basta | — |
+
 
 Más ejemplos, de a un escalón:
 

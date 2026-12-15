@@ -23,7 +23,7 @@ while i<len(L):
     if l.startswith('### Tema'): tema=l[4:60]; ej=''
     m=re.match(r'^\*\*Ejemplo (\d+)',l)
     if m: ej=m.group(1)
-    for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)`',l):
+    for cmd in re.findall(r'`(ng (?:g|generate) (?:c|component|environments|interceptor|s|service|application|library)(?: [\w/-]+)?(?: --[\w-]+)*)`',l):
         if '--dry-run' not in cmd: items.append(('cmd',tema,ej,cmd,'',[],i+1))
     if '\"security\": { \"allowedHosts\": [\"localhost\"] }' in l: items.append(('hosts',tema,ej,'','',[],i+1))
     mdel=re.search(r'[Bb]orra `(src/[\w./-]+\.ts)`',l)
@@ -40,12 +40,12 @@ while i<len(L):
             if t: title=t.group(1); break
         if lang=='json' and title=='tsconfig.json':
             items.append(('file',tema,ej,title,lang,body,i+1))
-        elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/')):
+        elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/') or title.startswith('projects/')):
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif lang=='resultado': items.append(('res',tema,ej,'','',body,i+1))
         elif lang=='salida':
             for b in body:
-                mc=re.match(r'^\$ (ng (?:g|generate) (?:c|component|environments|interceptor|s|service)(?: [\w/-]+)?(?: --[\w-]+)*)\s*$',b)
+                mc=re.match(r'^\$ (ng (?:g|generate) (?:c|component|environments|interceptor|s|service|application|library)(?: [\w/-]+)?(?: --[\w-]+)*)\s*$',b)
                 if mc and '--dry-run' not in mc.group(1): items.append(('cmd',tema,ej,mc.group(1),'',[],i+1))
             items.append(('sal',tema,ej,'','',body,i+1))
         i=j
@@ -60,10 +60,26 @@ if 'localhost:4416' in '\n'.join(L) and not any(it[0]=='file' and it[3].startswi
 # Temas que la lección pide hacer en un proyecto aparte: no tocan el proyecto principal
 _sec=re.split(r'\n(?=### Tema )','\n'.join(L)); _aparte={x.split('\n')[0][4:60] for x in _sec if x.startswith('### Tema') and 'proyecto aparte' in x}
 items=[it for it in items if it[1] not in _aparte]
+apps=set()
+def build_proj(n):
+    r=subprocess.run('npx ng build '+n,shell=True,cwd=proj,capture_output=True,text=True)
+    return re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr), r.returncode
+srv2=None
+def serve_admin():
+    global srv2
+    if srv2: srv2.kill()
+    for n in ('admin','pedidos'):
+        if os.path.isdir(os.path.join(proj,'dist',n,'browser')):
+            srv2=subprocess.Popen(['node','/home/claude/farolab/tools/verificador-angular/spa.mjs',os.path.join(proj,'dist',n,'browser'),'4302'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); atexit.register(srv2.kill); time.sleep(0.6); return
 def build():
     global srv
+    _extra=''
+    for n in ('ui-espiga','admin','pedidos'):
+        if os.path.isdir(os.path.join(proj,'projects',n)):
+            _o,_rc=build_proj(n); _extra+=_o
+    serve_admin()
     r=subprocess.run('npx ng build --configuration '+os.environ.get('CONF','development'),shell=True,cwd=proj,capture_output=True,text=True)
-    out=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
+    out=_extra+re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
     if os.path.exists(os.path.join(proj,'src','server.ts')):
         global _ssr
         try: _ssr.kill()
@@ -80,8 +96,8 @@ def wait_build(t0):
         log=open('/tmp/ngserve.log',errors='ignore').read()
         if log.rfind('Application bundle generation complete')>t0 or log.rfind('ERROR')>t0: time.sleep(1.5); return log[t0:]
     return open('/tmp/ngserve.log',errors='ignore').read()[t0:]
-def page_text():
-    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',url],capture_output=True,text=True)
+def page_text(u=None):
+    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',u or url],capture_output=True,text=True)
     m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout+r.stderr
 norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
 def form_acc(li):
@@ -151,7 +167,7 @@ for it in items:
         txt='\n'.join(body)
         if kind=='res':
             ctx=' '.join(L[max(0,line-12):line])
-            if 'localhost:8080' in ctx or 'Nginx' in tema:
+            if 'localhost:8080' in ctx or 'Nginx' in tema or 'Native Federation' in tema or ': Nx ' in tema:
                 print(f'SKIP L{line} {tema[:28]} ej{ej} (nginx/Docker: comprobado aparte)'); continue
             mu=re.search(r'http://localhost:4200(/[\w./-]+\.txt)',ctx)
             mapi=re.search(r'[Aa]bre `(http://localhost:4416/[^`]+)`',L[line-3] if line>=3 else '')
@@ -298,11 +314,15 @@ for it in items:
                 if acc: ultimas_acc=list(acc)
                 for a in acc:
                     if a[0]=='tocar': ultimo_clic=a[1]
+                _urlbase=url
+                for _ln in reversed(L[max(0,line-45):line]):
+                    if re.search(r'ng (?:build|serve) admin',_ln) or _ln.startswith('`projects/admin/'): _urlbase='http://localhost:4302'; break
+                    if _ln.startswith('`src/app/'): break
                 if acc or ruta:
-                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',url.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
+                    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/act.mjs',_urlbase.rstrip('/')+(ruta or '/'),json.dumps(acc)],capture_output=True,text=True)
                     m2=re.search(r'TEXTO: (.*)',r.stdout); got=m2.group(1) if m2 else ''; raw=r.stdout+r.stderr
                 else:
-                    got,raw=page_text()
+                    got,raw=page_text(_urlbase.rstrip('/')+'/')
                 if apagado:
                     api=subprocess.Popen(['node','api/servidor.mjs'],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
             if not got and os.environ.get('DBG'): print('RAW:',raw[:700])
@@ -313,7 +333,20 @@ for it in items:
             print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} resultado', '' if good else f'\n     esperado: {exp[:150]}\n     obtenido: {gotn[:150]}\n     build: '+' / '.join(l for l in last_build.splitlines() if 'ERROR' in l)[:300])
             ok+=good; fail+=not good
         else:
+            mcb=re.search(r'^\$ ng build (\w[\w-]*)$',txt,re.M)
             codes=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',txt))
+            if codes and mcb and mcb.group(1) not in ('ui-espiga',):
+                if re.search(r'todavía no existe','\n'.join(L[max(0,line-30):line])):
+                    import shutil; shutil.rmtree(os.path.join(proj,'dist','ui-espiga'),ignore_errors=True)
+                _o,_rc=build_proj(mcb.group(1)); got=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',_o))
+                good=codes<=got
+                print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} salida-build {sorted(codes)}', '' if good else f'obtenido {sorted(got)}')
+                ok+=good; fail+=not good; continue
+            if not codes:
+                for m_ in re.finditer(r'^\$ ng build(?: (\w[\w-]*))?$',txt,re.M):
+                    if m_.group(1): build_proj(m_.group(1))
+                    else: pendientes.append(0)
+                if re.search(r'^\$ ng build',txt,re.M): serve_admin()
             if codes and 'ng serve' in txt:
                 _c=os.environ.get('CONF'); os.environ['CONF']='development'; build(); os.environ['CONF']=_c or 'production'
                 _acc=[['tocar',m_.group(1),1] for m_ in re.finditer(r'\(se toca «([^»]+)»\)',txt)]
