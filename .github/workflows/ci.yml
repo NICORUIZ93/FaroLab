@@ -112,7 +112,15 @@ jobs:
           bash scripts/bootstrap-cloud-local.sh
 
       - name: Start FaroLogistica 360 stack
-        run: docker compose --profile app --profile cloud up -d --build
+        # Maven Central a veces responde 429 (Too Many Requests) a los runners de GitHub: si la
+        # construcción falla, se espera y se reintenta (la caché de Gradle conserva lo ya bajado).
+        run: |
+          for intento in 1 2 3; do
+            if docker compose --profile app --profile cloud up -d --build; then exit 0; fi
+            echo "Intento $intento falló; reintentando en $((intento * 30)) s..." >&2
+            sleep $((intento * 30))
+          done
+          exit 1
 
       - name: Wait for Keycloak and backend services
         run: |

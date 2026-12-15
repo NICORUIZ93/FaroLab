@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /workspace
@@ -7,7 +8,11 @@ COPY gradle ./gradle
 COPY conductores-service/build.gradle.kts ./conductores-service/
 COPY pedidos-service/build.gradle.kts ./pedidos-service/
 COPY . .
-RUN chmod +x ./gradlew && ./gradlew ":${MODULE}:bootJar" --no-daemon
+# Caché de Gradle compartida entre las imágenes que Compose construye a la vez (pedidos, conductores,
+# evidence-worker). «locked» hace que una espere a la otra y reutilice lo ya descargado: así no se piden
+# las mismas dependencias tres veces a Maven Central, que responde 429 (Too Many Requests) en CI.
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
+    chmod +x ./gradlew && ./gradlew ":${MODULE}:bootJar" --no-daemon
 
 FROM eclipse-temurin:25-jre
 
