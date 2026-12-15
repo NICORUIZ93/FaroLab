@@ -36,9 +36,11 @@ while i<len(L):
         lang=mb.group(1); body=L[i+1:j]
         title=''
         for k in range(i-1,max(i-4,-1),-1):
-            t=re.match(r'^`([^`]+\.(ts|html|css|json|txt|mjs))`',L[k].strip())
+            t=re.match(r'^`([^`]+\.(ts|html|css|json|txt|mjs|yaml))`',L[k].strip())
             if t: title=t.group(1); break
-        if lang=='json' and title=='tsconfig.json':
+        if lang=='yaml' and title.startswith('api/'):
+            items.append(('file',tema,ej,title,lang,body,i+1))
+        elif lang=='json' and title=='tsconfig.json':
             items.append(('file',tema,ej,title,lang,body,i+1))
         elif (lang in('ts','html','css','js') or (lang in('text','txt') and title.endswith('.txt')) or (lang=='json' and title.startswith('public/'))) and title and not title.startswith(('e2e/','cypress/')) and ('src/' in title or 'public/' in title or title.startswith('api/') or title.startswith('projects/')):
             items.append(('file',tema,ej,title,lang,body,i+1))
@@ -165,7 +167,7 @@ for it in items:
         path=os.path.join(proj,title); os.makedirs(os.path.dirname(path),exist_ok=True)
         t0=0
         open(path,'w').write('\n'.join(strip_comments(lang,body))+'\n')
-        if title.startswith('api/'):
+        if title.startswith('api/') and title.endswith('.mjs'):
             subprocess.run('pkill -f "node api/servidor.mjs"',shell=True); time.sleep(0.5)
             api=subprocess.Popen(['node',title],cwd=proj,stdout=open('/tmp/api.log','a'),stderr=subprocess.STDOUT); atexit.register(api.kill); time.sleep(1)
         pendientes.append(t0)
@@ -352,6 +354,8 @@ for it in items:
             print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} resultado', '' if good else f'\n     esperado: {exp[:150]}\n     obtenido: {gotn[:150]}\n     build: '+' / '.join(l for l in last_build.splitlines() if 'ERROR' in l)[:300])
             ok+=good; fail+=not good
         else:
+            if 'OpenAPI' in tema and 'valor' in '\n'.join(L[max(0,line-8):line]):
+                print(f'SKIP L{line} {tema[:28]} ej{ej} (contrato cambiado: comprobado aparte)'); continue
             mcb=re.search(r'^\$ ng build (\w[\w-]*)$',txt,re.M)
             codes=set(re.findall(r'\b(NG\d{4,5}|TS\d{4})\b',txt))
             if codes and mcb and mcb.group(1) not in ('ui-espiga',):
@@ -361,6 +365,8 @@ for it in items:
                 good=codes<=got
                 print(('OK  ' if good else 'DIF ')+f'L{line} {tema[:28]} ej{ej} salida-build {sorted(codes)}', '' if good else f'obtenido {sorted(got)}')
                 ok+=good; fail+=not good; continue
+            for m_ in re.finditer(r'^\$ (npx ng-openapi-gen [^\n]+)$',txt,re.M):
+                subprocess.run(m_.group(1),shell=True,cwd=proj,capture_output=True); pendientes.append(0)
             if not codes:
                 for m_ in re.finditer(r'^\$ ng build(?: (\w[\w-]*))?$',txt,re.M):
                     if m_.group(1): build_proj(m_.group(1))

@@ -133,6 +133,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'a16-http-resource': 'Angular: httpResource(), isLoading, error, hasValue, value y reload',
   'a16-resource-signal': 'Angular: un httpResource que depende de un signal',
   'a16-http-error': 'Angular: manejo de errores con HttpErrorResponse',
+  'a16-openapi': 'Angular: un cliente generado desde el contrato OpenAPI',
   'a16-url-mal': 'Angular: el error de una dirección mal escrita',
   'a17-que-es': 'Angular: qué es un interceptor, una parada en el camino de cada petición',
   'a17-ng-g-interceptor': 'Angular: ng g interceptor, lo que crea de verdad',

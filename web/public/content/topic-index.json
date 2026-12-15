@@ -628,8 +628,12 @@
         "fragment": "tema-6-manejo-de-errores-httperrorresponse"
       },
       {
+        "title": "Cliente generado desde OpenAPI",
+        "fragment": "tema-7-cliente-generado-desde-openapi"
+      },
+      {
         "title": "El error más común: una dirección mal escrita",
-        "fragment": "tema-7-el-error-mas-comun-una-direccion-mal-escrita"
+        "fragment": "tema-8-el-error-mas-comun-una-direccion-mal-escrita"
       }
     ],
     "17": [

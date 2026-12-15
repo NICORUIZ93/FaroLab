@@ -115,7 +115,7 @@ export const ANGULAR_MODULES: CourseModule[] = [
     'Dominar: Servicios y estado compartido.'),
   m(16, 'HttpClient y httpResource', 'HTTP', 'Aplicación', '1 h 45 min', '#dd0031',
     'Pedirle datos a un servidor y enviarle cambios (crear, actualizar y borrar productos) con HttpClient y con httpResource(), mostrar «Cargando…» mientras llegan y explicarle a la persona qué pasó cuando algo falla.',
-    ['provideHttpClient y withFetch()', 'GET con HttpClient y toSignal', 'POST, PUT y DELETE', 'httpResource()', 'httpResource que depende de un signal', 'Manejo de errores: HttpErrorResponse', 'El error más común: una dirección mal escrita'],
+    ['provideHttpClient y withFetch()', 'GET con HttpClient y toSignal', 'POST, PUT y DELETE', 'httpResource()', 'httpResource que depende de un signal', 'Manejo de errores: HttpErrorResponse', 'Cliente generado desde OpenAPI', 'El error más común: una dirección mal escrita'],
     ['Repite los ejemplos en tu aplicación'],
     [],
     ['Angular'],

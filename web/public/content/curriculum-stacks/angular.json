@@ -1465,7 +1465,7 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "provideHttpClient y withFetch()",
@@ -1534,12 +1534,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: una dirección mal escrita",
+     "title": "Cliente generado desde OpenAPI",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-una-direccion-mal-escrita"
+      "fragment": "tema-7-cliente-generado-desde-openapi"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: una dirección mal escrita",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 8,
+      "fragment": "tema-8-el-error-mas-comun-una-direccion-mal-escrita"
      },
      "sources": [],
      "courseSources": []

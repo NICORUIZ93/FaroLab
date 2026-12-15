@@ -26,7 +26,7 @@ import { A20_ERRORES, A20_FORMARRAY, A20_FORMBUILDER, A20_FORMCONTROL, A20_FORMG
 import { A19_CAN_ACTIVATE, A19_CAN_DEACTIVATE, A19_CAN_MATCH, A19_LAZY_CHUNKS, A19_LAZY_ROTO, A19_LOAD_CHILDREN, A19_LOAD_COMPONENT, A19_NG_G_GUARD, A19_RESOLVER } from './codigo-vivo/angular-a19';
 import { A18_CHILDREN, A18_NAVIGATE, A18_PARAMETRO_ID, A18_PROVIDE_ROUTER, A18_QUERY_PARAMS, A18_REDIRECT, A18_ROUTER_LINK, A18_ROUTER_OUTLET, A18_RUTA_404 } from './codigo-vivo/angular-a18';
 import { A17_AUTH, A17_ERRORES, A17_NG_G, A17_ORDEN, A17_QUE_ES, A17_REGISTRO, A17_SIN_CLONE, A17_WITH_INTERCEPTORS } from './codigo-vivo/angular-a17';
-import { A16_GET, A16_HTTP_ERROR, A16_HTTP_RESOURCE, A16_POST_PUT_DELETE, A16_PROVIDE_HTTP, A16_RESOURCE_SIGNAL, A16_URL_MAL } from './codigo-vivo/angular-a16';
+import { A16_GET, A16_HTTP_ERROR, A16_HTTP_RESOURCE, A16_POST_PUT_DELETE, A16_PROVIDE_HTTP, A16_OPENAPI, A16_RESOURCE_SIGNAL, A16_URL_MAL } from './codigo-vivo/angular-a16';
 import { A15_ASREADONLY, A15_COMPUTED, A15_INJECTABLE, A15_LOCALSTORAGE, A15_METODOS, A15_SERVICE, A15_SOLO_LECTURA } from './codigo-vivo/angular-a15';
 import { A14_CONSTRUCTOR, A14_DI, A14_FACTORY, A14_INJECT, A14_JERARQUIA, A14_NG0203, A14_TOKEN, A14_USECLASS } from './codigo-vivo/angular-a14';
 import { A13_DETECCION, A13_EAGER, A13_NO_ACTUALIZA, A13_ONPUSH, A13_ZONEJS, A13_ZONELESS } from './codigo-vivo/angular-a13';
@@ -284,6 +284,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'a16-http-resource': { title: ANIMATION_TITLES['a16-http-resource'], component: CodigoVivoComponent, inputs: { config: A16_HTTP_RESOURCE } },
   'a16-resource-signal': { title: ANIMATION_TITLES['a16-resource-signal'], component: CodigoVivoComponent, inputs: { config: A16_RESOURCE_SIGNAL } },
   'a16-http-error': { title: ANIMATION_TITLES['a16-http-error'], component: CodigoVivoComponent, inputs: { config: A16_HTTP_ERROR } },
+  'a16-openapi': { title: ANIMATION_TITLES['a16-openapi'], component: CodigoVivoComponent, inputs: { config: A16_OPENAPI } },
   'a16-url-mal': { title: ANIMATION_TITLES['a16-url-mal'], component: CodigoVivoComponent, inputs: { config: A16_URL_MAL } },
   'a17-que-es': { title: ANIMATION_TITLES['a17-que-es'], component: CodigoVivoComponent, inputs: { config: A17_QUE_ES } },
   'a17-ng-g-interceptor': { title: ANIMATION_TITLES['a17-ng-g-interceptor'], component: CodigoVivoComponent, inputs: { config: A17_NG_G } },
