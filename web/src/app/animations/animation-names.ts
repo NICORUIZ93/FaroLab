@@ -990,4 +990,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km12-role': 'Kubernetes: Role y RoleBinding',
   'km12-clusterrole': 'Kubernetes: ClusterRoles',
   'km12-minimo': 'Kubernetes: mínimo privilegio',
+  'km13-contexto': 'Kubernetes: securityContext',
+  'km13-psa': 'Kubernetes: Pod Security Admission',
+  'km13-entrada': 'Kubernetes: NetworkPolicies de entrada',
+  'km13-salida': 'Kubernetes: salida y namespaces',
 };

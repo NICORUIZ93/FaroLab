@@ -5697,6 +5697,24 @@
         "title": "Mínimo privilegio en la práctica",
         "fragment": "tema-4-minimo-privilegio-en-la-practica"
       }
+    ],
+    "13": [
+      {
+        "title": "securityContext: contenedores sin root ni privilegios",
+        "fragment": "tema-1-securitycontext-contenedores-sin-root-ni-privilegios"
+      },
+      {
+        "title": "Pod Security Admission: que el clúster rechace lo inseguro",
+        "fragment": "tema-2-pod-security-admission-que-el-cluster-rechace-lo-inseguro"
+      },
+      {
+        "title": "NetworkPolicies de entrada: quién puede llamar a quién",
+        "fragment": "tema-3-networkpolicies-de-entrada-quien-puede-llamar-a-quien"
+      },
+      {
+        "title": "Salida y namespaces: cerrar el resto del camino",
+        "fragment": "tema-4-salida-y-namespaces-cerrar-el-resto-del-camino"
+      }
     ]
   },
   "linux": {

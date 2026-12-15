@@ -677,6 +677,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "13",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "securityContext: contenedores sin root ni privilegios",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 1,
+      "fragment": "tema-1-securitycontext-contenedores-sin-root-ni-privilegios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pod Security Admission: que el clúster rechace lo inseguro",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 2,
+      "fragment": "tema-2-pod-security-admission-que-el-cluster-rechace-lo-inseguro"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "NetworkPolicies de entrada: quién puede llamar a quién",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 3,
+      "fragment": "tema-3-networkpolicies-de-entrada-quien-puede-llamar-a-quien"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Salida y namespaces: cerrar el resto del camino",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-salida-y-namespaces-cerrar-el-resto-del-camino"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

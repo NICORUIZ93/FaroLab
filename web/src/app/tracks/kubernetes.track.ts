@@ -92,4 +92,11 @@ export const KUBERNETES_MODULES: CourseModule[] = [
     ['¿Qué diferencia hay entre autenticar y autorizar una petición?', '¿Por qué create pods es un permiso sensible aunque no incluya leer Secrets?'],
     ['RBAC', 'ServiceAccount', 'Role', 'ClusterRole', 'Seguridad'],
     'Identidades y permisos mínimos de la Tienda Aurora en ~/labs/kubernetes/aurora/rbac'),
+  m(13, 'Seguridad II: Pod Security y NetworkPolicies', 'Pod Security y NetworkPolicies', 'Experto', '2 h 50 min', '#475569',
+    'Endurece Pods y red: contenedores sin root, de solo lectura y sin capabilities con securityContext, namespaces que rechazan lo inseguro con Pod Security Admission, y NetworkPolicies de entrada y de salida que dejan pasar solo el tráfico necesario, también entre namespaces.',
+    ['securityContext: contenedores sin root ni privilegios', 'Pod Security Admission: que el clúster rechace lo inseguro', 'NetworkPolicies de entrada: quién puede llamar a quién', 'Salida y namespaces: cerrar el resto del camino'],
+    ['Haz que el namespace de la tienda exija restricted y deja la web funcionando', 'Deniega todo el tráfico y abre solo frontend → web y el DNS'],
+    ['¿Por qué una política de salida debe permitir el puerto 53?', '¿Qué cambia entre poner namespaceSelector y podSelector en el mismo elemento o en dos?'],
+    ['Pod Security', 'securityContext', 'NetworkPolicy', 'Seguridad'],
+    'Pods endurecidos y red de mínimo acceso de la Tienda Aurora en ~/labs/kubernetes/aurora/seguridad'),
 ];
