@@ -6312,28 +6312,28 @@
     ],
     "16": [
       {
-        "title": "Dónde estamos",
-        "fragment": "tema-1-donde-estamos"
+        "title": "Dónde estamos: un proyecto nuevo",
+        "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
       },
       {
-        "title": "Configurar el broker STOMP en Spring Boot (/ws-reparto)",
-        "fragment": "tema-2-configurar-el-broker-stomp-en-spring-boot-ws-reparto"
+        "title": "Configurar el servidor STOMP (/ws-reparto)",
+        "fragment": "tema-2-configurar-el-servidor-stomp-ws-reparto"
       },
       {
-        "title": "@MessageMapping y @SendTo: telemetría GPS en vivo",
-        "fragment": "tema-3-messagemapping-y-sendto-telemetria-gps-en-vivo"
+        "title": "@MessageMapping y @SendTo: la telemetría GPS",
+        "fragment": "tema-3-messagemapping-y-sendto-la-telemetria-gps"
       },
       {
-        "title": "Prueba en caliente: ./gradlew bootRun y cliente en el navegador",
-        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-cliente-en-el-navegador"
+        "title": "Prueba en caliente: observadores y conductor reales",
+        "fragment": "tema-4-prueba-en-caliente-observadores-y-conductor-reales"
       },
       {
-        "title": "Prueba automatizada de regresión con WebSocketStompClient",
-        "fragment": "tema-5-prueba-automatizada-de-regresion-con-websocketstompclient"
+        "title": "Prueba automática de regresión con WebSocketStompClient",
+        "fragment": "tema-5-prueba-automatica-de-regresion-con-websocketstompclient"
       },
       {
-        "title": "El error más común: dejar CORS abierto (*) en WebSockets",
-        "fragment": "tema-6-el-error-mas-comun-dejar-cors-abierto-en-websockets"
+        "title": "El error más común: aceptar cualquier origen (*)",
+        "fragment": "tema-6-el-error-mas-comun-aceptar-cualquier-origen"
       }
     ],
     "17": [
