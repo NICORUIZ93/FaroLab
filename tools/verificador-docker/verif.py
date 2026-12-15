@@ -90,6 +90,7 @@ def norm(s):
     return s.strip()
 
 IGNORAR = []
+QUITAR = []  # líneas que se descartan de la salida real (ruido del entorno, p. ej. «Picked up JAVA_TOOL_OPTIONS»)
 def compara(esperado, real):
     reales = [norm(l) for l in real.split('\n') if l.strip()]
     pos = 0; faltan = []
@@ -120,7 +121,7 @@ def main():
     subprocess.run(['bash', '-c', f'docker rm -f $(docker ps -aq --filter label=farolab.limpiar) 2>/dev/null; rm -rf {base}; mkdir -p {base}'])
     import json; cfg = json.load(open(pathlib.Path(__file__).with_name('config.json' if curso == 'docker' else f'config-{curso}.json'))).get(str(int(mod)), {})
     aqui = str(pathlib.Path(__file__).resolve().parent)  # la config usa <AQUI> para esta carpeta: sirve en cualquier máquina
-    IGNORAR.extend(cfg.get('ignorar', [])); subprocess.run(['bash', '-c', cfg.get('antes', 'true').replace('<AQUI>', aqui)])
+    IGNORAR.extend(cfg.get('ignorar', [])); QUITAR.extend(cfg.get('quitar', [])); subprocess.run(['bash', '-c', cfg.get('antes', 'true').replace('<AQUI>', aqui)])
     sh = Shell(str(base)); fallos = 0; reemplazos = []
     ultimo = None
     for b in bl:
@@ -140,6 +141,7 @@ def main():
             salida = ''
             for c in comandos(b['code']):
                 o = sh.run(c, timeout=900 if re.search(r"helm (install|upgrade)", c) else 240)
+                if QUITAR: o = ''.join(l for l in o.splitlines(True) if not any(q in l for q in QUITAR))
                 salida += o if o.endswith('\n') or not o else o + '\n'
                 if re.search(r'docker (run|start|restart)\b.*\s-d\b|compose .*up\b.*-d', c): time.sleep(1.5)
             ultimo = salida; continue

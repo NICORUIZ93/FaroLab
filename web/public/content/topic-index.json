@@ -6338,28 +6338,28 @@
     ],
     "17": [
       {
-        "title": "Dónde estamos",
-        "fragment": "tema-1-donde-estamos"
+        "title": "Dónde estamos: un proyecto nuevo",
+        "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
       },
       {
-        "title": "SseEmitter y limpieza segura en SeguimientoSseService",
-        "fragment": "tema-2-sseemitter-y-limpieza-segura-en-seguimientosseservice"
+        "title": "SseEmitter y la lista de quién está mirando",
+        "fragment": "tema-2-sseemitter-y-la-lista-de-quien-esta-mirando"
       },
       {
-        "title": "Exponer /pedidos/{id}/stream y publicar cambios de estado",
-        "fragment": "tema-3-exponer-pedidos-id-stream-y-publicar-cambios-de-estado"
+        "title": "Exponer el stream y publicar cambios de estado",
+        "fragment": "tema-3-exponer-el-stream-y-publicar-cambios-de-estado"
       },
       {
-        "title": "Prueba en caliente: bootRun + dos terminales reales con curl -N",
-        "fragment": "tema-4-prueba-en-caliente-bootrun-dos-terminales-reales-con-curl-n"
+        "title": "Prueba en caliente: dos terminales y curl -N",
+        "fragment": "tema-4-prueba-en-caliente-dos-terminales-y-curl-n"
       },
       {
-        "title": "Cliente navegador con EventSource y criterio REST vs SSE vs WebSocket",
-        "fragment": "tema-5-cliente-navegador-con-eventsource-y-criterio-rest-vs-sse-vs-websocket"
+        "title": "Una página en el navegador con EventSource",
+        "fragment": "tema-5-una-pagina-en-el-navegador-con-eventsource"
       },
       {
-        "title": "El error más común: fugas de memoria y apagado colgado por SseEmitter",
-        "fragment": "tema-6-el-error-mas-comun-fugas-de-memoria-y-apagado-colgado-por-sseemitter"
+        "title": "El error más común: conexiones fantasma y apagado colgado",
+        "fragment": "tema-6-el-error-mas-comun-conexiones-fantasma-y-apagado-colgado"
       }
     ],
     "18": [

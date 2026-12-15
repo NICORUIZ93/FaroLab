@@ -1,0 +1,602 @@
+{
+ "0": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "1": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "2": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "3": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "4": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "5": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "6": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "7": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "8": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "9": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "10": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "11": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "12": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "13": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "14": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "15": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "16": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "17": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "18": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "19": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "20": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "21": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "22": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "23": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "24": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "25": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "26": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "27": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "28": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "29": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "30": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "31": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "32": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "33": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "34": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "35": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "36": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "37": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "38": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ },
+ "39": {
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "ignorar": [
+   "Picked up",
+   "Starting a Gradle Daemon",
+   "Daemon will be stopped",
+   "Downloading",
+   "Welcome to Gradle",
+   "Unzipping",
+   "...."
+  ],
+  "quitar": [
+   "Picked up"
+  ]
+ }
+}

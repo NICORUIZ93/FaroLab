@@ -61,7 +61,8 @@ function revisarComun(md, problemas) {
     const n = palabras(p);
     if (n > MAX_PALABRAS_PARRAFO) problemas.push(`párrafo de ${n} palabras (máximo ${MAX_PALABRAS_PARRAFO}): «${p.slice(0, 60)}…»`);
     const clave = p.toLowerCase().replace(/\s+/g, ' ');
-    if (clave.length > 60) {
+    // Una línea que solo declara el archivo de un bloque (`ruta/archivo`) puede repetirse: el archivo se reescribe.
+    if (clave.length > 60 && !/^`[^`\s]+`:?$/.test(clave)) {
       if (vistos.has(clave)) problemas.push(`párrafo repetido: «${p.slice(0, 60)}…»`);
       vistos.set(clave, true);
     }
