@@ -938,8 +938,12 @@
         "fragment": "tema-7-actualizar-con-ng-update"
       },
       {
+        "title": "ESLint y Prettier: ng lint y formato automático",
+        "fragment": "tema-8-eslint-y-prettier-ng-lint-y-formato-automatico"
+      },
+      {
         "title": "El error más común: bundle initial exceeded maximum budget",
-        "fragment": "tema-8-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+        "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
       }
     ],
     "26": [

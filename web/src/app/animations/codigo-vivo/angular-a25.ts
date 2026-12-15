@@ -549,3 +549,97 @@ export const A25_NG_UPDATE: LiveCodeConfig = {
     },
   ],
 };
+
+// ---------- Tema 8: ESLint y Prettier ----------
+// Probado el 14 dic 2026 con angular-eslint 22.8.0, ESLint 10.14 y Prettier 3.10.3 en un proyecto
+// de ng new (Angular 22.3): ng add angular-eslint, ng lint con 5 errores reales, ng lint --fix (4)
+// y prettier --check / --write sobre un archivo en una sola línea.
+const OFERTA_MAL = f('oferta.ts',
+  "import { Component } from '@angular/core';",
+  '',
+  '@Component({',
+  "  selector: 'oferta-del-dia',",
+  '  template: `<div (click)="ver()">Ver oferta</div>`,',
+  '})',
+  'export class Oferta {',
+  '  datos: any;',
+  '  ver() {',
+  '    let precio = 2500;',
+  '    console.log(precio);',
+  '  }',
+  '}',
+);
+const OFERTA_BIEN = f('oferta.ts',
+  "import { Component } from '@angular/core';",
+  '',
+  '@Component({',
+  "  selector: 'app-oferta',",
+  '  template: `<button (click)="ver()">Ver oferta</button>`,',
+  '})',
+  'export class Oferta {',
+  '  datos?: string;',
+  '  ver() {',
+  '    const precio = 2500;',
+  '    console.log(precio);',
+  '  }',
+  '}',
+);
+const AVISO_MAL = f('aviso.ts',
+  "import { Component } from '@angular/core';",
+  "@Component({selector:'app-aviso',template:`<p>Pan fresco</p>`})",
+  'export class Aviso {mensaje="hola"}',
+);
+const AVISO_BIEN = f('aviso.ts',
+  "import { Component } from '@angular/core';",
+  "@Component({ selector: 'app-aviso', template: `<p>Pan fresco</p>` })",
+  'export class Aviso {',
+  "  mensaje = 'hola';",
+  '}',
+);
+
+export const A25_LINT: LiveCodeConfig = {
+  title: 'ESLint revisa, Prettier ordena',
+  steps: [
+    {
+      caption: 'Error típico: compila, pero tiene cinco problemas. ng lint los encuentra todos sin abrir el navegador.',
+      files: [OFERTA_MAL],
+      active: 'oferta.ts',
+      highlight: [3, 4, 7, 9],
+      output: {
+        cmd: 'ng lint',
+        lines: [
+          '   4:13  error  The selector should start with one of these prefixes: "app"',
+          '   8:10  error  Unexpected any. Specify a different type',
+          "  10:9   error  'precio' is never reassigned. Use 'const' instead",
+          '   5:14  error  click must be accompanied by either keyup, keydown or keypress event',
+          '   5:14  error  Elements with interaction handlers must be focusable',
+          '✖ 5 problems (5 errors, 0 warnings)',
+        ],
+      },
+    },
+    {
+      caption: 'Solución: prefijo app (línea 4), un button (línea 5), un tipo real (línea 8) y const (línea 10, eso lo hizo ng lint --fix).',
+      files: [OFERTA_BIEN],
+      active: 'oferta.ts',
+      highlight: [3, 4, 7, 9],
+      output: { cmd: 'ng lint', lines: ['Linting "mi-primera-app"...', 'All files pass linting.'] },
+    },
+    {
+      caption: 'Prettier no busca errores: ordena. Este archivo funciona, pero está todo apretado y con comillas dobles.',
+      files: [AVISO_MAL],
+      active: 'aviso.ts',
+      highlight: [1, 2],
+      output: {
+        cmd: 'npx prettier --check src/app/aviso.ts',
+        lines: ['Checking formatting...', '[warn] src/app/aviso.ts', '[warn] Code style issues found in the above file. Run Prettier with --write to fix.'],
+      },
+    },
+    {
+      caption: 'Con --write queda como dice .prettierrc: espacios, una propiedad por línea y comillas simples (línea 4).',
+      files: [AVISO_BIEN],
+      active: 'aviso.ts',
+      highlight: [1, 2, 3],
+      output: { cmd: 'npx prettier --check src/app/aviso.ts', lines: ['Checking formatting...', 'All matched files use Prettier code style!'] },
+    },
+  ],
+};

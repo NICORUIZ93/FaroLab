@@ -204,6 +204,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'a25-budgets': 'Angular: budgets, un límite de peso para la aplicación',
   'a25-environments': 'Angular: entornos con ng g environments y fileReplacements',
   'a25-github-actions': 'Angular: un pipeline de GitHub Actions',
+  'a25-lint': 'Angular: ESLint y Prettier en el proyecto',
   'a25-budget-error': 'Angular: el error de pasarse del budget',
   'a25-nginx': 'Angular: Nginx, el 404 al recargar y el respaldo a index.html',
   'a25-ng-update': 'Angular: ng update, de Angular 21 a Angular 22',

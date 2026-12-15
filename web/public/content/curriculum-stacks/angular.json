@@ -2329,7 +2329,7 @@
    "id": "25",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 9,
    "topics": [
     {
      "title": "ng build y la carpeta dist/<app>/browser",
@@ -2409,12 +2409,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: bundle initial exceeded maximum budget",
+     "title": "ESLint y Prettier: ng lint y formato automático",
      "status": "actual",
      "current": {
       "module": "25",
       "order": 8,
-      "fragment": "tema-8-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+      "fragment": "tema-8-eslint-y-prettier-ng-lint-y-formato-automatico"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: bundle initial exceeded maximum budget",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 9,
+      "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
      },
      "sources": [],
      "courseSources": []

@@ -906,7 +906,182 @@ En Angular 22 los componentes ya no se revisan en cada ciclo por defecto; `Eager
 
 **Si no ves eso:** `ng update` responde `everything seems to be in order. Good work!` → tu proyecto ya está en la versión nueva; no hay nada que migrar. Sigue el error del paso 2 después del commit → quedan archivos nuevos sin `git add`; mira con `git status`.
 
-### Tema 8: El error más común: bundle initial exceeded maximum budget · Básico · 10 min
+### Tema 8: ESLint y Prettier: ng lint y formato automático · Básico · 20 min
+
+#### Explicación
+
+En un equipo, el código tiene que verse igual y evitar errores conocidos aunque lo escriban diez personas. Para eso hay dos herramientas que piden en casi todas las empresas:
+
+- **ESLint** (un *linter*) lee tu código y avisa de malas prácticas: un `any`, un `let` que nunca cambia, un selector sin el prefijo del proyecto o un `div` con `(click)` que no se puede usar con teclado. En Angular se instala con `ng add angular-eslint` y se corre con `ng lint`.
+- **Prettier** (un *formateador*) acomoda espacios, comillas y saltos de línea siempre igual. `ng new` ya deja su configuración en `.prettierrc`; solo hay que instalarlo con `npm install -D prettier`.
+
+ESLint dice **qué está mal**; Prettier decide **cómo se ve**. Los dos se corren en la terminal y también en el pipeline de CI (tema 6), para que nada desordenado llegue a `main`.
+
+#### Ejemplos
+
+```animacion
+a25-lint
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `ng add angular-eslint` | Instala ESLint con las reglas de Angular y crea `eslint.config.js` | `ng lint` dice `Cannot find "lint" target` |
+| `ng lint` | Revisa malas prácticas: `any`, `let` sin cambios, prefijos, accesibilidad | Los errores llegan a `main` sin que nadie los vea |
+| `ng lint --fix` | Arregla solo lo seguro, como `let` → `const` | — |
+| Prettier + `.prettierrc` | Mismo formato para todo el equipo | Cada persona formatea a su manera y los cambios se mezclan |
+
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Instalar ESLint**
+
+`ng add` instala los paquetes, crea `eslint.config.js` y agrega el comando `lint` a `angular.json` y `package.json`.
+
+```salida
+$ ng add angular-eslint
+    angular-eslint v22 matches this workspace's Angular v22.
+CREATE eslint.config.js (1004 bytes)
+UPDATE package.json (934 bytes)
+UPDATE angular.json (2211 bytes)
+√ Packages installed successfully.
+$ ng lint
+Linting "mi-primera-app"...
+
+All files pass linting.
+```
+
+`eslint.config.js` junta tres grupos de reglas: las de JavaScript (`eslint.configs.recommended`), las de TypeScript (`tseslint.configs.recommended`) y las de Angular (`angular.configs.tsRecommended`, y para las plantillas `templateRecommended` y `templateAccessibility`). Además exige que componentes y directivas empiecen por `app`. Un proyecto recién creado pasa limpio.
+
+**Ejemplo 2 · Un componente con cinco problemas**
+
+Un componente nuevo, escrito con prisa. Compila sin errores, pero `ng lint` no lo deja pasar.
+
+`src/app/oferta.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  // Error a propósito: el selector no empieza por app
+  selector: 'oferta-del-dia',
+  // Error a propósito: un div con (click) no se puede usar con teclado
+  template: `<div (click)="ver()">Ver oferta</div>`,
+})
+export class Oferta {
+  // Error a propósito: any apaga la revisión de tipos
+  datos: any;
+  ver() {
+    // Error a propósito: precio nunca cambia, debería ser const
+    let precio = 2500;
+    console.log(precio);
+  }
+}
+```
+
+```salida
+$ ng lint
+Linting "mi-primera-app"...
+
+~/tienda/src/app/oferta.ts
+   5:13  error  The selector should start with one of these prefixes: "app" (https://angular.dev/style-guide#choosing-component-selectors)  @angular-eslint/component-selector
+  11:10  error  Unexpected any. Specify a different type                                                                                    @typescript-eslint/no-explicit-any
+  14:9   error  'precio' is never reassigned. Use 'const' instead                                                                           prefer-const
+   7:14  error  click must be accompanied by either keyup, keydown or keypress event for accessibility                                      @angular-eslint/template/click-events-have-key-events
+   7:14  error  Elements with interaction handlers must be focusable                                                                        @angular-eslint/template/interactive-supports-focus
+
+✖ 5 problems (5 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+Lint errors found in the listed files.
+```
+
+Cada línea dice dónde (`fila:columna`), qué pasa y, al final, el nombre de la regla. Los dos últimos son los del capítulo 30 (accesibilidad): ESLint los encuentra sin abrir el navegador.
+
+**Ejemplo 3 · Arreglarlo: --fix y a mano**
+
+`ng lint --fix` arregla solo lo que es seguro: cambió `let` por `const` y quedaron 4 errores. Los demás piden decidir, así que se arreglan a mano.
+
+```salida
+$ ng lint --fix
+✖ 4 problems (4 errors, 0 warnings)
+```
+
+`src/app/oferta.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  // Con el prefijo del proyecto
+  selector: 'app-oferta',
+  // Un button de verdad: se alcanza con Tab y responde a Enter
+  template: `<button (click)="ver()">Ver oferta</button>`,
+})
+export class Oferta {
+  // Un tipo real en vez de any
+  datos?: string;
+  ver() {
+    // Esto lo cambió ng lint --fix
+    const precio = 2500;
+    console.log(precio);
+  }
+}
+```
+
+```salida
+$ ng lint
+Linting "mi-primera-app"...
+
+All files pass linting.
+```
+
+**Ejemplo 4 · Prettier: revisar y formatear**
+
+Un archivo escrito todo en una línea, con comillas dobles.
+
+`src/app/aviso.ts`
+
+```ts
+import { Component } from '@angular/core';
+@Component({selector:'app-aviso',template:`<p>Pan fresco</p>`})
+export class Aviso {mensaje="hola"}
+```
+
+```salida
+$ npm install -D prettier
+$ npx prettier --check src/app/aviso.ts
+Checking formatting...
+[warn] src/app/aviso.ts
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+$ npx prettier --write src/app/aviso.ts
+src/app/aviso.ts 48ms
+```
+
+Así queda después del `--write`:
+
+```ts
+import { Component } from '@angular/core';
+@Component({ selector: 'app-aviso', template: `<p>Pan fresco</p>` })
+export class Aviso {
+  mensaje = 'hola';
+}
+```
+
+Prettier siguió el `.prettierrc` que dejó `ng new`: comillas simples (`"singleQuote": true`) y líneas de hasta 100 caracteres (`"printWidth": 100`). Ojo: en un proyecto recién creado, `npx prettier --check "src/**/*.{ts,html,css}"` marca 5 archivos que `ng new` no dejó formateados (`main.ts`, `index.html`, `app.html`, `app.config.ts`, `app.spec.ts`); un `--write` sobre `src` los deja listos.
+
+#### Comprueba que funciona
+
+1. En tu proyecto ejecuta `ng add angular-eslint` y después `ng lint`. Debes ver: `CREATE eslint.config.js` y `All files pass linting.`
+2. Crea `src/app/oferta.ts` del ejemplo 2 y ejecuta `ng lint`. Debes ver: `✖ 5 problems (5 errors, 0 warnings)`.
+3. Ejecuta `ng lint --fix`, cambia `oferta.ts` por el del ejemplo 3 y ejecuta `ng lint`. Debes ver: `All files pass linting.`
+4. Instala Prettier (`npm install -D prettier`), crea `aviso.ts` del ejemplo 4 y ejecuta `npx prettier --check src/app/aviso.ts` y luego `--write`. Debes ver: primero `Code style issues found`, y después el archivo ordenado como en el ejemplo.
+5. **Rompe y comprueba · 2 min:** en `.prettierrc` cambia `"singleQuote": true` por `false` y ejecuta `npx prettier --check src/app/aviso.ts`. Debes ver: `[warn] src/app/aviso.ts`: ahora Prettier quiere comillas dobles, porque el estilo lo decide la configuración del equipo, no cada persona. Vuelve a `true`.
+
+**Si no ves eso:** `ng lint` dice `Cannot find "lint" target for the specified project.` → no corriste `ng add angular-eslint` o falló la instalación; vuelve a correrlo. Prettier dice `command not found` o descarga algo nuevo cada vez → no lo instalaste en el proyecto: ejecuta `npm install -D prettier` en la carpeta que tiene `package.json`.
+
+### Tema 9: El error más común: bundle initial exceeded maximum budget · Básico · 10 min
 
 #### Explicación
 

@@ -178,7 +178,7 @@ export const ANGULAR_MODULES: CourseModule[] = [
     'Dominar: Autenticación.'),
   m(25, 'Despliegue y CI/CD', 'Despliegue y CI/CD', 'Integración', '2 h 5 min', '#dd0031',
     'Construir la aplicación para producción y leer lo que dice ng build, poner límites de peso, usar entornos, publicarla en Nginx sin el 404 al recargar, automatizar pruebas y construcción con GitHub Actions y actualizar Angular con ng update.',
-    ['ng build y la carpeta dist/<app>/browser', 'Initial chunk files y Lazy chunk files', 'Budgets', 'Entornos: ng g environments y fileReplacements', 'Servir con Nginx: try_files y el respaldo a index.html', 'GitHub Actions: un pipeline de CI', 'Actualizar con ng update', 'El error más común: bundle initial exceeded maximum budget'],
+    ['ng build y la carpeta dist/<app>/browser', 'Initial chunk files y Lazy chunk files', 'Budgets', 'Entornos: ng g environments y fileReplacements', 'Servir con Nginx: try_files y el respaldo a index.html', 'GitHub Actions: un pipeline de CI', 'Actualizar con ng update', 'ESLint y Prettier: ng lint y formato automático', 'El error más común: bundle initial exceeded maximum budget'],
     ['Repite los ejemplos en tu aplicación'],
     [],
     ['Angular'],
