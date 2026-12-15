@@ -3817,6 +3817,24 @@
         "title": "Endurecer el proxy: límite de peticiones, compresión y cabeceras",
         "fragment": "tema-4-endurecer-el-proxy-limite-de-peticiones-compresion-y-cabeceras"
       }
+    ],
+    "16": [
+      {
+        "title": "Políticas de reinicio y apagado ordenado",
+        "fragment": "tema-1-politicas-de-reinicio-y-apagado-ordenado"
+      },
+      {
+        "title": "Registros en producción: controladores, rotación y formato JSON",
+        "fragment": "tema-2-registros-en-produccion-controladores-rotacion-y-formato-json"
+      },
+      {
+        "title": "Secretos y configuración: fuera de las variables de entorno",
+        "fragment": "tema-3-secretos-y-configuracion-fuera-de-las-variables-de-entorno"
+      },
+      {
+        "title": "El motor en producción: daemon.json, live-restore y modo rootless",
+        "fragment": "tema-4-el-motor-en-produccion-daemon-json-live-restore-y-modo-rootless"
+      }
     ]
   },
   "ecuaciones-diferenciales": {

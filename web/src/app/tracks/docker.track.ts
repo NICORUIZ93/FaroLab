@@ -113,4 +113,11 @@ export const DOCKER_MODULES: CourseModule[] = [
     ['¿Por qué Nginx no ve las réplicas nuevas sin `resolve`?', '¿Qué protege la cabecera HSTS que no protege la redirección 301?'],
     ['Nginx', 'proxy inverso', 'balanceo', 'TLS', 'limit_req'],
     'Proxy Nginx con HTTPS delante de tres réplicas de la API, con límite de peticiones y compresión'),
+  m(16, 'Producción: reinicios, apagado ordenado, logs, secretos y el motor', 'Producción', 'Experto', '2 h 40 min', '#475569',
+    'Prepara los contenedores para un servidor real: políticas de reinicio, cierre ordenado con SIGTERM e init, registros con rotación y en JSON, secretos de Compose en lugar de variables de entorno, y el motor configurado con daemon.json, live-restore y modo rootless.',
+    ['Políticas de reinicio y apagado ordenado', 'Registros en producción: controladores, rotación y formato JSON', 'Secretos y configuración: fuera de las variables de entorno', 'El motor en producción: daemon.json, live-restore y modo rootless'],
+    ['Haz que docker stop termine la API en menos de un segundo con código 0', 'Pasa la contraseña de PostgreSQL como secreto y compruébalo con docker inspect'],
+    ['¿Por qué Node como PID 1 no se detiene con docker stop?', '¿Qué ventaja tiene `POSTGRES_PASSWORD_FILE` sobre `POSTGRES_PASSWORD`?'],
+    ['restart', 'SIGTERM', 'logging', 'secrets', 'daemon.json'],
+    'API con cierre ordenado y registros JSON rotados, y PostgreSQL con su contraseña como secreto'),
 ];

@@ -833,6 +833,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "16",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Políticas de reinicio y apagado ordenado",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 1,
+      "fragment": "tema-1-politicas-de-reinicio-y-apagado-ordenado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Registros en producción: controladores, rotación y formato JSON",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 2,
+      "fragment": "tema-2-registros-en-produccion-controladores-rotacion-y-formato-json"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Secretos y configuración: fuera de las variables de entorno",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 3,
+      "fragment": "tema-3-secretos-y-configuracion-fuera-de-las-variables-de-entorno"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El motor en producción: daemon.json, live-restore y modo rootless",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 4,
+      "fragment": "tema-4-el-motor-en-produccion-daemon-json-live-restore-y-modo-rootless"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

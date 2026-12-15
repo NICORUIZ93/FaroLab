@@ -158,6 +158,7 @@ import { DK12_BAKE, DK12_CACHE_MOUNT, DK12_MULTIPLATAFORMA, DK12_SECRETOS } from
 import { DK13_ANGULAR, DK13_COMPOSE, DK13_JAVA, DK13_PYTHON } from './codigo-vivo/docker-m13';
 import { DK14_CI, DK14_ESCANEO, DK14_PUBLICAR, DK14_RELEASE } from './codigo-vivo/docker-m14';
 import { DK15_BALANCEO, DK15_ENDURECER, DK15_PROXY, DK15_TLS } from './codigo-vivo/docker-m15';
+import { DK16_DAEMON, DK16_LOGS, DK16_REINICIOS, DK16_SECRETOS } from './codigo-vivo/docker-m16';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1089,4 +1090,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dk15-balanceo': { title: ANIMATION_TITLES['dk15-balanceo'], component: CodigoVivoComponent, inputs: { config: DK15_BALANCEO } },
   'dk15-tls': { title: ANIMATION_TITLES['dk15-tls'], component: CodigoVivoComponent, inputs: { config: DK15_TLS } },
   'dk15-endurecer': { title: ANIMATION_TITLES['dk15-endurecer'], component: CodigoVivoComponent, inputs: { config: DK15_ENDURECER } },
+  'dk16-reinicios': { title: ANIMATION_TITLES['dk16-reinicios'], component: CodigoVivoComponent, inputs: { config: DK16_REINICIOS } },
+  'dk16-logs': { title: ANIMATION_TITLES['dk16-logs'], component: CodigoVivoComponent, inputs: { config: DK16_LOGS } },
+  'dk16-secretos': { title: ANIMATION_TITLES['dk16-secretos'], component: CodigoVivoComponent, inputs: { config: DK16_SECRETOS } },
+  'dk16-daemon': { title: ANIMATION_TITLES['dk16-daemon'], component: CodigoVivoComponent, inputs: { config: DK16_DAEMON } },
 };

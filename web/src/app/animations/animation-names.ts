@@ -922,4 +922,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'dk15-balanceo': 'Docker: balanceo entre réplicas con upstream y resolve',
   'dk15-tls': 'Docker: HTTPS con una CA propia',
   'dk15-endurecer': 'Docker: límite de peticiones, gzip y cabeceras de seguridad',
+  'dk16-reinicios': 'Docker: reinicios y apagado ordenado',
+  'dk16-logs': 'Docker: registros con rotación y en formato JSON',
+  'dk16-secretos': 'Docker: secretos en lugar de variables de entorno',
+  'dk16-daemon': 'Docker: el motor configurado para producción',
 };
