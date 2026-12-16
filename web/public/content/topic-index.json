@@ -6502,24 +6502,28 @@
     ],
     "23": [
       {
-        "title": "Por qué OpenAPI 3 reemplaza documentos Word/Postman y alta de springdoc-openapi 3",
-        "fragment": "tema-1-por-que-openapi-3-reemplaza-documentos-word-postman-y-alta-de-springdoc-openapi-3"
+        "title": "Dónde estamos: un proyecto nuevo",
+        "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
       },
       {
-        "title": "Metadatos globales (@OpenAPIDefinition) y contratos con @Tag, @Operation y @Schema",
-        "fragment": "tema-2-metadatos-globales-openapidefinition-y-contratos-con-tag-operation-y-schema"
+        "title": "La API de pedidos, con usuario y contraseña",
+        "fragment": "tema-2-la-api-de-pedidos-con-usuario-y-contrasena"
       },
       {
-        "title": "Seguridad Bearer JWT en Swagger UI y desactivación segura en producción",
-        "fragment": "tema-3-seguridad-bearer-jwt-en-swagger-ui-y-desactivacion-segura-en-produccion"
+        "title": "El primer contrato: automático y bloqueado por la seguridad",
+        "fragment": "tema-3-el-primer-contrato-automatico-y-bloqueado-por-la-seguridad"
       },
       {
-        "title": "Prueba en caliente: ./gradlew bootRun, /v3/api-docs y /swagger-ui/index.html",
-        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-v3-api-docs-y-swagger-ui-index-html"
+        "title": "Un contrato bien descrito: @OpenAPIDefinition, @Tag, @Operation, @Schema",
+        "fragment": "tema-4-un-contrato-bien-descrito-openapidefinition-tag-operation-schema"
       },
       {
-        "title": "El error más común: olvidar permitir /v3/api-docs en SecurityFilterChain o exponer entidades JPA",
-        "fragment": "tema-5-el-error-mas-comun-olvidar-permitir-v3-api-docs-en-securityfilterchain-o-exponer-entidades-jpa"
+        "title": "El contrato como red de seguridad: pruebas automáticas",
+        "fragment": "tema-5-el-contrato-como-red-de-seguridad-pruebas-automaticas"
+      },
+      {
+        "title": "Cerrar la documentación en producción",
+        "fragment": "tema-6-cerrar-la-documentacion-en-produccion"
       }
     ],
     "24": [

@@ -1961,59 +1961,70 @@
    "id": "23",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Por qué OpenAPI 3 reemplaza documentos Word/Postman y alta de springdoc-openapi 3",
+     "title": "Dónde estamos: un proyecto nuevo",
      "status": "actual",
      "current": {
       "module": "23",
       "order": 1,
-      "fragment": "tema-1-por-que-openapi-3-reemplaza-documentos-word-postman-y-alta-de-springdoc-openapi-3"
+      "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Metadatos globales (@OpenAPIDefinition) y contratos con @Tag, @Operation y @Schema",
+     "title": "La API de pedidos, con usuario y contraseña",
      "status": "actual",
      "current": {
       "module": "23",
       "order": 2,
-      "fragment": "tema-2-metadatos-globales-openapidefinition-y-contratos-con-tag-operation-y-schema"
+      "fragment": "tema-2-la-api-de-pedidos-con-usuario-y-contrasena"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Seguridad Bearer JWT en Swagger UI y desactivación segura en producción",
+     "title": "El primer contrato: automático y bloqueado por la seguridad",
      "status": "actual",
      "current": {
       "module": "23",
       "order": 3,
-      "fragment": "tema-3-seguridad-bearer-jwt-en-swagger-ui-y-desactivacion-segura-en-produccion"
+      "fragment": "tema-3-el-primer-contrato-automatico-y-bloqueado-por-la-seguridad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: ./gradlew bootRun, /v3/api-docs y /swagger-ui/index.html",
+     "title": "Un contrato bien descrito: @OpenAPIDefinition, @Tag, @Operation, @Schema",
      "status": "actual",
      "current": {
       "module": "23",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-v3-api-docs-y-swagger-ui-index-html"
+      "fragment": "tema-4-un-contrato-bien-descrito-openapidefinition-tag-operation-schema"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: olvidar permitir /v3/api-docs en SecurityFilterChain o exponer entidades JPA",
+     "title": "El contrato como red de seguridad: pruebas automáticas",
      "status": "actual",
      "current": {
       "module": "23",
       "order": 5,
-      "fragment": "tema-5-el-error-mas-comun-olvidar-permitir-v3-api-docs-en-securityfilterchain-o-exponer-entidades-jpa"
+      "fragment": "tema-5-el-contrato-como-red-de-seguridad-pruebas-automaticas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cerrar la documentación en producción",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 6,
+      "fragment": "tema-6-cerrar-la-documentacion-en-produccion"
      },
      "sources": [],
      "courseSources": []
