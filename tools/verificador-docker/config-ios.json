@@ -1,0 +1,7 @@
+{
+  "0": {
+    "antes": "true",
+    "ignorar": ["Picked up", "Fetching", "Computing", "Building", "Compiling", "Build complete"],
+    "quitar": ["Picked up"]
+  }
+}
