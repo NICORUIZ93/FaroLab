@@ -1104,4 +1104,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios05-errores': 'URLSession: errores de red y HTTP con nombre propio',
   'ios05-reintentos': 'URLSession: tiempo máximo, reintentos y cancelación',
   'ios05-pantalla': 'SwiftUI: la pantalla con estados cargando, datos y error',
+  'ios06-model-context': 'SwiftData: insertar, guardar y reabrir',
+  'ios06-consultas': 'SwiftData: consultas con #Predicate y @Query',
+  'ios06-relaciones': 'SwiftData: relaciones y reglas de borrado',
+  'ios06-migraciones': 'SwiftData: migrar de la versión 1 a la 2',
 };

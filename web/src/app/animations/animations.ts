@@ -203,6 +203,7 @@ import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from 
 import { IOS03_ENLACES, IOS03_HOJAS, IOS03_STACK, IOS03_TABVIEW } from './codigo-vivo/ios-m03';
 import { IOS04_ACTORES, IOS04_ASYNC_AWAIT, IOS04_GRUPOS, IOS04_SENDABLE, IOS04_STREAMS } from './codigo-vivo/ios-m04';
 import { IOS05_ERRORES, IOS05_GET_CODABLE, IOS05_PANTALLA, IOS05_REINTENTOS } from './codigo-vivo/ios-m05';
+import { IOS06_CONSULTAS, IOS06_MIGRACIONES, IOS06_MODEL_CONTEXT, IOS06_RELACIONES } from './codigo-vivo/ios-m06';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1316,4 +1317,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios05-errores': { title: ANIMATION_TITLES['ios05-errores'], component: CodigoVivoComponent, inputs: { config: IOS05_ERRORES } },
   'ios05-reintentos': { title: ANIMATION_TITLES['ios05-reintentos'], component: CodigoVivoComponent, inputs: { config: IOS05_REINTENTOS } },
   'ios05-pantalla': { title: ANIMATION_TITLES['ios05-pantalla'], component: CodigoVivoComponent, inputs: { config: IOS05_PANTALLA } },
+  'ios06-model-context': { title: ANIMATION_TITLES['ios06-model-context'], component: CodigoVivoComponent, inputs: { config: IOS06_MODEL_CONTEXT } },
+  'ios06-consultas': { title: ANIMATION_TITLES['ios06-consultas'], component: CodigoVivoComponent, inputs: { config: IOS06_CONSULTAS } },
+  'ios06-relaciones': { title: ANIMATION_TITLES['ios06-relaciones'], component: CodigoVivoComponent, inputs: { config: IOS06_RELACIONES } },
+  'ios06-migraciones': { title: ANIMATION_TITLES['ios06-migraciones'], component: CodigoVivoComponent, inputs: { config: IOS06_MIGRACIONES } },
 };
