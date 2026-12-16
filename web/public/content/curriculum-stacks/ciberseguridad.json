@@ -290,26 +290,37 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "De la versión al CVE, escala CVSS y priorización por riesgo real",
+     "title": "La escala CVSS y de dónde sale la nota",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-de-la-version-al-cve-escala-cvss-y-priorizacion-por-riesgo-real"
+      "fragment": "tema-1-la-escala-cvss-y-de-donde-sale-la-nota"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios prácticos Red Team / Blue Team",
+     "title": "Priorización por riesgo efectivo",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+      "fragment": "tema-2-priorizacion-por-riesgo-efectivo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Falsos positivos y cruce con la base de CVE",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-falsos-positivos-y-cruce-con-la-base-de-cve"
      },
      "sources": [],
      "courseSources": []

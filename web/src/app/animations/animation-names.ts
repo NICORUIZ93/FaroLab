@@ -1149,4 +1149,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber7-estados': 'Estados de puerto: open frente a closed',
   'ciber7-version': 'Banners: la versión que el servicio anuncia',
   'ciber7-evidencia': 'Evidencia reproducible y matriz de servicios',
+  'ciber8-cvss': 'CVSS: de dónde sale la nota de severidad',
+  'ciber8-prioridad': 'Priorizar por riesgo efectivo, no solo por la nota',
+  'ciber8-cve': 'Cruzar versiones con la base de CVE sin falsos positivos',
 };

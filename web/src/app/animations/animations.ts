@@ -215,6 +215,7 @@ import { IOS14_DATOS, IOS14_DOMINIO, IOS14_INTERFAZ, IOS14_PRESENTACION } from '
 import { CIBER5_ALCANCE, CIBER5_BITACORA, CIBER5_LABORATORIO } from './codigo-vivo/ciberseguridad-m05';
 import { CIBER6_DNS, CIBER6_HUELLA, CIBER6_SUPERFICIE } from './codigo-vivo/ciberseguridad-m06';
 import { CIBER7_ESTADOS, CIBER7_EVIDENCIA, CIBER7_VERSION } from './codigo-vivo/ciberseguridad-m07';
+import { CIBER8_CVE, CIBER8_CVSS, CIBER8_PRIORIDAD } from './codigo-vivo/ciberseguridad-m08';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1373,4 +1374,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber7-estados': { title: ANIMATION_TITLES['ciber7-estados'], component: CodigoVivoComponent, inputs: { config: CIBER7_ESTADOS } },
   'ciber7-version': { title: ANIMATION_TITLES['ciber7-version'], component: CodigoVivoComponent, inputs: { config: CIBER7_VERSION } },
   'ciber7-evidencia': { title: ANIMATION_TITLES['ciber7-evidencia'], component: CodigoVivoComponent, inputs: { config: CIBER7_EVIDENCIA } },
+  'ciber8-cvss': { title: ANIMATION_TITLES['ciber8-cvss'], component: CodigoVivoComponent, inputs: { config: CIBER8_CVSS } },
+  'ciber8-prioridad': { title: ANIMATION_TITLES['ciber8-prioridad'], component: CodigoVivoComponent, inputs: { config: CIBER8_PRIORIDAD } },
+  'ciber8-cve': { title: ANIMATION_TITLES['ciber8-cve'], component: CodigoVivoComponent, inputs: { config: CIBER8_CVE } },
 };
