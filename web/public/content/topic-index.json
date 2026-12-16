@@ -6572,24 +6572,24 @@
     ],
     "26": [
       {
-        "title": "Por qué las revisiones manuales fallan sin guardianes automáticos en ./gradlew check",
-        "fragment": "tema-1-por-que-las-revisiones-manuales-fallan-sin-guardianes-automaticos-en-gradlew-check"
+        "title": "Un proyecto nuevo y por qué check solo no basta",
+        "fragment": "tema-1-un-proyecto-nuevo-y-por-que-check-solo-no-basta"
       },
       {
-        "title": "Formato automático determinista con Spotless (spotlessCheck y spotlessApply)",
-        "fragment": "tema-2-formato-automatico-determinista-con-spotless-spotlesscheck-y-spotlessapply"
+        "title": "Spotless: un solo formato, aplicado por una máquina",
+        "fragment": "tema-2-spotless-un-solo-formato-aplicado-por-una-maquina"
       },
       {
-        "title": "Reglas de estilo y complejidad con Checkstyle (config/checkstyle/checkstyle.xml)",
-        "fragment": "tema-3-reglas-de-estilo-y-complejidad-con-checkstyle-config-checkstyle-checkstyle-xml"
+        "title": "Checkstyle: reglas de estilo y complejidad sin tolerar avisos",
+        "fragment": "tema-3-checkstyle-reglas-de-estilo-y-complejidad-sin-tolerar-avisos"
       },
       {
-        "title": "Análisis estático continuo y Quality Gates con SonarQube / SonarCloud en GitHub Actions",
-        "fragment": "tema-4-analisis-estatico-continuo-y-quality-gates-con-sonarqube-sonarcloud-en-github-actions"
+        "title": "SonarQube/SonarCloud y el flujo en GitHub Actions",
+        "fragment": "tema-4-sonarqube-sonarcloud-y-el-flujo-en-github-actions"
       },
       {
-        "title": "Prueba en caliente: romper formato/reglas, ver fallar ./gradlew check y repararlo en vivo",
-        "fragment": "tema-5-prueba-en-caliente-romper-formato-reglas-ver-fallar-gradlew-check-y-repararlo-en-vivo"
+        "title": "El flujo diario: de la máquina al repositorio",
+        "fragment": "tema-5-el-flujo-diario-de-la-maquina-al-repositorio"
       }
     ],
     "27": [

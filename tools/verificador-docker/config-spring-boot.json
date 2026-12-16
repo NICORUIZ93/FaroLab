@@ -402,7 +402,7 @@
   ],
   "quitar": [
    "Picked up"
-  ]
+  , "Sharing is only supported"]
  },
  "27": {
   "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
