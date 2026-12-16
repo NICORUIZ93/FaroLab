@@ -6528,24 +6528,24 @@
     ],
     "24": [
       {
-        "title": "Por qué Lombok sigue en repos corporativos y cuándo preferir record de Java 25",
-        "fragment": "tema-1-por-que-lombok-sigue-en-repos-corporativos-y-cuando-preferir-record-de-java-25"
+        "title": "Un proyecto nuevo y la misma clase de tres maneras",
+        "fragment": "tema-1-un-proyecto-nuevo-y-la-misma-clase-de-tres-maneras"
       },
       {
-        "title": "Configurar Lombok 1.18.42+ en Gradle con compileOnly y annotationProcessor",
-        "fragment": "tema-2-configurar-lombok-1-18-42-en-gradle-con-compileonly-y-annotationprocessor"
+        "title": "Configurar Lombok en Gradle: compileOnly y annotationProcessor",
+        "fragment": "tema-2-configurar-lombok-en-gradle-compileonly-y-annotationprocessor"
       },
       {
-        "title": "Anotaciones seguras en servicios: @Slf4j, @RequiredArgsConstructor y @Builder",
-        "fragment": "tema-3-anotaciones-seguras-en-servicios-slf4j-requiredargsconstructor-y-builder"
+        "title": "Anotaciones seguras en un servicio: @Slf4j, @RequiredArgsConstructor, @Builder",
+        "fragment": "tema-3-anotaciones-seguras-en-un-servicio-slf4j-requiredargsconstructor-builder"
       },
       {
-        "title": "La trampa mortal: por qué nunca poner @Data en una @Entity JPA",
-        "fragment": "tema-4-la-trampa-mortal-por-que-nunca-poner-data-en-una-entity-jpa"
+        "title": "La trampa: @Data en una entidad JPA",
+        "fragment": "tema-4-la-trampa-data-en-una-entidad-jpa"
       },
       {
-        "title": "Prueba en caliente: inspeccionar el bytecode con javap y ejecutar bootRun + curl",
-        "fragment": "tema-5-prueba-en-caliente-inspeccionar-el-bytecode-con-javap-y-ejecutar-bootrun-curl"
+        "title": "Mirar el código que Lombok escribió: javap",
+        "fragment": "tema-5-mirar-el-codigo-que-lombok-escribio-javap"
       }
     ],
     "25": [

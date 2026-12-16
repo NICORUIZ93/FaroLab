@@ -2038,56 +2038,56 @@
    "topicCount": 5,
    "topics": [
     {
-     "title": "Por qué Lombok sigue en repos corporativos y cuándo preferir record de Java 25",
+     "title": "Un proyecto nuevo y la misma clase de tres maneras",
      "status": "actual",
      "current": {
       "module": "24",
       "order": 1,
-      "fragment": "tema-1-por-que-lombok-sigue-en-repos-corporativos-y-cuando-preferir-record-de-java-25"
+      "fragment": "tema-1-un-proyecto-nuevo-y-la-misma-clase-de-tres-maneras"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Configurar Lombok 1.18.42+ en Gradle con compileOnly y annotationProcessor",
+     "title": "Configurar Lombok en Gradle: compileOnly y annotationProcessor",
      "status": "actual",
      "current": {
       "module": "24",
       "order": 2,
-      "fragment": "tema-2-configurar-lombok-1-18-42-en-gradle-con-compileonly-y-annotationprocessor"
+      "fragment": "tema-2-configurar-lombok-en-gradle-compileonly-y-annotationprocessor"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Anotaciones seguras en servicios: @Slf4j, @RequiredArgsConstructor y @Builder",
+     "title": "Anotaciones seguras en un servicio: @Slf4j, @RequiredArgsConstructor, @Builder",
      "status": "actual",
      "current": {
       "module": "24",
       "order": 3,
-      "fragment": "tema-3-anotaciones-seguras-en-servicios-slf4j-requiredargsconstructor-y-builder"
+      "fragment": "tema-3-anotaciones-seguras-en-un-servicio-slf4j-requiredargsconstructor-builder"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "La trampa mortal: por qué nunca poner @Data en una @Entity JPA",
+     "title": "La trampa: @Data en una entidad JPA",
      "status": "actual",
      "current": {
       "module": "24",
       "order": 4,
-      "fragment": "tema-4-la-trampa-mortal-por-que-nunca-poner-data-en-una-entity-jpa"
+      "fragment": "tema-4-la-trampa-data-en-una-entidad-jpa"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: inspeccionar el bytecode con javap y ejecutar bootRun + curl",
+     "title": "Mirar el código que Lombok escribió: javap",
      "status": "actual",
      "current": {
       "module": "24",
       "order": 5,
-      "fragment": "tema-5-prueba-en-caliente-inspeccionar-el-bytecode-con-javap-y-ejecutar-bootrun-curl"
+      "fragment": "tema-5-mirar-el-codigo-que-lombok-escribio-javap"
      },
      "sources": [],
      "courseSources": []
