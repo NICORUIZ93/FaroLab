@@ -202,6 +202,7 @@ import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, I
 import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from './codigo-vivo/ios-m02';
 import { IOS03_ENLACES, IOS03_HOJAS, IOS03_STACK, IOS03_TABVIEW } from './codigo-vivo/ios-m03';
 import { IOS04_ACTORES, IOS04_ASYNC_AWAIT, IOS04_GRUPOS, IOS04_SENDABLE, IOS04_STREAMS } from './codigo-vivo/ios-m04';
+import { IOS05_ERRORES, IOS05_GET_CODABLE, IOS05_PANTALLA, IOS05_REINTENTOS } from './codigo-vivo/ios-m05';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1311,4 +1312,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios04-actores': { title: ANIMATION_TITLES['ios04-actores'], component: CodigoVivoComponent, inputs: { config: IOS04_ACTORES } },
   'ios04-sendable': { title: ANIMATION_TITLES['ios04-sendable'], component: CodigoVivoComponent, inputs: { config: IOS04_SENDABLE } },
   'ios04-streams': { title: ANIMATION_TITLES['ios04-streams'], component: CodigoVivoComponent, inputs: { config: IOS04_STREAMS } },
+  'ios05-get-codable': { title: ANIMATION_TITLES['ios05-get-codable'], component: CodigoVivoComponent, inputs: { config: IOS05_GET_CODABLE } },
+  'ios05-errores': { title: ANIMATION_TITLES['ios05-errores'], component: CodigoVivoComponent, inputs: { config: IOS05_ERRORES } },
+  'ios05-reintentos': { title: ANIMATION_TITLES['ios05-reintentos'], component: CodigoVivoComponent, inputs: { config: IOS05_REINTENTOS } },
+  'ios05-pantalla': { title: ANIMATION_TITLES['ios05-pantalla'], component: CodigoVivoComponent, inputs: { config: IOS05_PANTALLA } },
 };

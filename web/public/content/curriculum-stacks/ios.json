@@ -324,12 +324,12 @@
      "courseSources": []
     },
     {
-     "title": "La pantalla con estados, en el simulador",
+     "title": "La pantalla con estados: cargando, datos y error",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 4,
-      "fragment": "tema-4-la-pantalla-con-estados-en-el-simulador"
+      "fragment": "tema-4-la-pantalla-con-estados-cargando-datos-y-error"
      },
      "sources": [],
      "courseSources": []

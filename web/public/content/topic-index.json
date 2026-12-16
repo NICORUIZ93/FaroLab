@@ -4428,8 +4428,8 @@
         "fragment": "tema-3-tiempo-de-espera-reintentos-y-cancelacion"
       },
       {
-        "title": "La pantalla con estados, en el simulador",
-        "fragment": "tema-4-la-pantalla-con-estados-en-el-simulador"
+        "title": "La pantalla con estados: cargando, datos y error",
+        "fragment": "tema-4-la-pantalla-con-estados-cargando-datos-y-error"
       }
     ],
     "6": [

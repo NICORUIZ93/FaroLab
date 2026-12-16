@@ -1100,4 +1100,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios04-actores': 'Swift: actores y reentrancia',
   'ios04-sendable': 'Swift 6: Sendable y @MainActor',
   'ios04-streams': 'Swift: AsyncStream, valores que llegan con el tiempo',
+  'ios05-get-codable': 'URLSession: de los bytes a las struct con Codable',
+  'ios05-errores': 'URLSession: errores de red y HTTP con nombre propio',
+  'ios05-reintentos': 'URLSession: tiempo máximo, reintentos y cancelación',
+  'ios05-pantalla': 'SwiftUI: la pantalla con estados cargando, datos y error',
 };

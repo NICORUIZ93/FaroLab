@@ -68,5 +68,19 @@
   "quitar": [
    "Picked up"
   ]
+ },
+ "5": {
+  "antes": "pkill -f 'python3 servidor.py' || true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Computing",
+   "Building",
+   "Compiling",
+   "Build complete"
+  ],
+  "quitar": [
+   "Picked up"
+  ]
  }
 }
