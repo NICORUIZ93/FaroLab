@@ -1132,4 +1132,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios12-pinning': 'Fijar el certificado del servidor',
   'ios12-registro': 'os.Logger: dejar rastro que se pueda leer',
   'ios12-sync': 'Cola de salida con retroceso e idempotencia',
+  'ios13-animacion': 'Medir una animación en lugar de verla',
+  'ios13-layout': 'Un Layout propio medido con ImageRenderer',
+  'ios13-representable': 'UITextView dentro de SwiftUI: dos direcciones',
+  'ios13-uikit': 'UIKit y SwiftUI mezclados sin romper el ciclo de vida',
 };

@@ -210,6 +210,7 @@ import { IOS09_CAPTURAS, IOS09_DOBLES, IOS09_DOS_MARCOS, IOS09_PARAMETRIZADAS } 
 import { IOS10_CONTRASTE, IOS10_DYNAMIC_TYPE, IOS10_MEDICION, IOS10_VOICEOVER } from './codigo-vivo/ios-m10';
 import { IOS11_FIRMA, IOS11_ICONO, IOS11_PRIVACIDAD, IOS11_VERSIONES } from './codigo-vivo/ios-m11';
 import { IOS12_LLAVERO, IOS12_PINNING, IOS12_REGISTRO, IOS12_SYNC } from './codigo-vivo/ios-m12';
+import { IOS13_ANIMACION, IOS13_LAYOUT, IOS13_REPRESENTABLE, IOS13_UIKIT } from './codigo-vivo/ios-m13';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1351,4 +1352,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios12-pinning': { title: ANIMATION_TITLES['ios12-pinning'], component: CodigoVivoComponent, inputs: { config: IOS12_PINNING } },
   'ios12-registro': { title: ANIMATION_TITLES['ios12-registro'], component: CodigoVivoComponent, inputs: { config: IOS12_REGISTRO } },
   'ios12-sync': { title: ANIMATION_TITLES['ios12-sync'], component: CodigoVivoComponent, inputs: { config: IOS12_SYNC } },
+  'ios13-animacion': { title: ANIMATION_TITLES['ios13-animacion'], component: CodigoVivoComponent, inputs: { config: IOS13_ANIMACION } },
+  'ios13-layout': { title: ANIMATION_TITLES['ios13-layout'], component: CodigoVivoComponent, inputs: { config: IOS13_LAYOUT } },
+  'ios13-representable': { title: ANIMATION_TITLES['ios13-representable'], component: CodigoVivoComponent, inputs: { config: IOS13_REPRESENTABLE } },
+  'ios13-uikit': { title: ANIMATION_TITLES['ios13-uikit'], component: CodigoVivoComponent, inputs: { config: IOS13_UIKIT } },
 };
