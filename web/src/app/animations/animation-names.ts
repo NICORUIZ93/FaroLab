@@ -1152,4 +1152,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber8-cvss': 'CVSS: de dónde sale la nota de severidad',
   'ciber8-prioridad': 'Priorizar por riesgo efectivo, no solo por la nota',
   'ciber8-cve': 'Cruzar versiones con la base de CVE sin falsos positivos',
+  'ciber9-comandos': 'Inyección de comandos: el fallo y su corrección',
+  'ciber9-sql': 'Inyección SQL: del bypass a la consulta parametrizada',
+  'ciber9-credenciales': 'Credenciales débiles: diccionario y bloqueo',
 };

@@ -216,6 +216,7 @@ import { CIBER5_ALCANCE, CIBER5_BITACORA, CIBER5_LABORATORIO } from './codigo-vi
 import { CIBER6_DNS, CIBER6_HUELLA, CIBER6_SUPERFICIE } from './codigo-vivo/ciberseguridad-m06';
 import { CIBER7_ESTADOS, CIBER7_EVIDENCIA, CIBER7_VERSION } from './codigo-vivo/ciberseguridad-m07';
 import { CIBER8_CVE, CIBER8_CVSS, CIBER8_PRIORIDAD } from './codigo-vivo/ciberseguridad-m08';
+import { CIBER9_COMANDOS, CIBER9_CREDENCIALES, CIBER9_SQL } from './codigo-vivo/ciberseguridad-m09';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1377,4 +1378,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber8-cvss': { title: ANIMATION_TITLES['ciber8-cvss'], component: CodigoVivoComponent, inputs: { config: CIBER8_CVSS } },
   'ciber8-prioridad': { title: ANIMATION_TITLES['ciber8-prioridad'], component: CodigoVivoComponent, inputs: { config: CIBER8_PRIORIDAD } },
   'ciber8-cve': { title: ANIMATION_TITLES['ciber8-cve'], component: CodigoVivoComponent, inputs: { config: CIBER8_CVE } },
+  'ciber9-comandos': { title: ANIMATION_TITLES['ciber9-comandos'], component: CodigoVivoComponent, inputs: { config: CIBER9_COMANDOS } },
+  'ciber9-sql': { title: ANIMATION_TITLES['ciber9-sql'], component: CodigoVivoComponent, inputs: { config: CIBER9_SQL } },
+  'ciber9-credenciales': { title: ANIMATION_TITLES['ciber9-credenciales'], component: CodigoVivoComponent, inputs: { config: CIBER9_CREDENCIALES } },
 };

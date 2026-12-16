@@ -331,26 +331,37 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Command Injection reproducible, corrección segura y anatomía de shells",
+     "title": "Inyección de comandos y su corrección",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-command-injection-reproducible-correccion-segura-y-anatomia-de-shells"
+      "fragment": "tema-1-inyeccion-de-comandos-y-su-correccion"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios prácticos Red Team / Blue Team",
+     "title": "Inyección SQL y consultas parametrizadas",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+      "fragment": "tema-2-inyeccion-sql-y-consultas-parametrizadas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Credenciales débiles y cómo frenarlas",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 3,
+      "fragment": "tema-3-credenciales-debiles-y-como-frenarlas"
      },
      "sources": [],
      "courseSources": []
