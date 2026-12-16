@@ -43,7 +43,7 @@ export const IOS14_PRESENTACION: LiveCodeConfig = {
       caption: 'El modelo traduce cada resultado o error al estado que toca, con un mensaje claro.',
       files: [{ name: 'PantallaRutaModelo.swift', code: 'enum Estado: Equatable {\n    case cargando\n    case vacio\n    case lista([Envio], desdeCopia: Bool)\n    case error(String)\n}' }],
       active: 'PantallaRutaModelo.swift',
-      output: { cmd: 'cat salida-modelo-2.txt', lines: ['sin envíos → vacío', 'sin conexión → error: Sin conexión y sin datos guardados.', 'servidor 503 → error: El servidor respondió con el código 503.'] },
+      captura: '/capturas/ios/m14/m14-vacio.png',
     },
     {
       caption: 'Tras un error, un reintento exitoso reemplaza el estado: no se queda atascado.',
@@ -61,13 +61,13 @@ export const IOS14_INTERFAZ: LiveCodeConfig = {
       caption: 'Cada estado se dibuja y se mide en el simulador; la copia añade una línea de aviso.',
       files: [{ name: 'PantallaRuta.swift', code: 'switch estado {\ncase .cargando: …\ncase .vacio: …\ncase .error(let mensaje): …\ncase .lista(let envios, _): …\n}' }],
       active: 'PantallaRuta.swift',
-      output: { cmd: 'cat salida-interfaz-1.txt', lines: ['cargando: alto 53', 'error: alto 82', 'lista: alto 169', 'lista desde copia: alto 193'] },
+      captura: '/capturas/ios/m14/m14-lista.png',
     },
     {
       caption: 'Sin red y sin copia hay error; al volver la red, un reintento lo reemplaza por la lista.',
       files: [{ name: 'InterfazTests.swift', code: 'Falso.respuesta = { (200, jsonDeEnvios) }\nawait modelo.cargar()' }],
       active: 'InterfazTests.swift',
-      output: { cmd: 'cat salida-interfaz-3.txt', lines: ['sin red: error: Sin conexión y sin datos guardados.', 'al reintentar: lista de 3 (EN-4471, EN-4472, EN-4473), desde copia: false', 'otra vez sin red: lista de 3 (…), desde copia: true'] },
+      captura: '/capturas/ios/m14/m14-copia.png',
     },
   ],
 };

@@ -61,13 +61,13 @@ export const IOS05_PANTALLA: LiveCodeConfig = {
       caption: 'Un enum con un caso por situación: nunca «cargando y con error» a la vez.',
       files: [{ name: 'Pantalla.swift', code: 'enum EstadoPantalla {\n    case cargando\n    case datos([Envio])\n    case error(ErrorDeRed)\n}' }],
       active: 'Pantalla.swift',
-      output: { cmd: 'swift run -q', lines: ['pantalla: cargando', 'pantalla: 3 envíos', 'pantalla: cargando', 'pantalla: error http(500)'] },
+      captura: '/capturas/ios/m05/m05-datos.png',
     },
     {
       caption: 'Reintentar es volver a llamar a cargar: el estado vuelve a cargando y luego a datos.',
       files: [{ name: 'main.swift', code: 'await modelo.cargar("falla")\n// el usuario toca «Reintentar»\nawait modelo.cargar("envios")' }],
       active: 'main.swift',
-      output: { cmd: 'swift run -q', lines: ['pantalla: error http(500)', 'pantalla: cargando', 'pantalla: 3 envíos'] },
+      captura: '/capturas/ios/m05/m05-error.png',
     },
   ],
 };
