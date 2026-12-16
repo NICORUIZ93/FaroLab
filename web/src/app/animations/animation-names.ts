@@ -1136,4 +1136,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios13-layout': 'Un Layout propio medido con ImageRenderer',
   'ios13-representable': 'UITextView dentro de SwiftUI: dos direcciones',
   'ios13-uikit': 'UIKit y SwiftUI mezclados sin romper el ciclo de vida',
+  'ios14-dominio': 'El dominio: reglas puras que se prueban en segundos',
+  'ios14-datos': 'Datos: tres fallos, tres errores, y la copia local',
+  'ios14-presentacion': 'Presentación: un estado por situación',
+  'ios14-interfaz': 'De la red a la pantalla, con las cuatro capas',
 };
