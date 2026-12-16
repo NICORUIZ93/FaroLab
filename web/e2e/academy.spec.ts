@@ -233,7 +233,7 @@ test('accesibilidad y respaldo: exporta y restaura progreso desde controles etiq
   // El porcentaje se deriva del número real de capítulos del curso, no de una
   // cifra fija que envejezca cuando el curso crece.
   const meta = await javaCard.locator('.node-stat').innerText();
-  const totalModules = Number(meta.match(/(\d+) cap/)?.[1]);
+  const totalModules = Number(meta.match(/(\d+) cap/i)?.[1]);
   expect(totalModules).toBeGreaterThan(0);
   await expect(javaCard.locator('.node-percent')).toHaveText(`${Math.round(100 / totalModules)} %`);
 });
