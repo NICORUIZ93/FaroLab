@@ -1338,7 +1338,7 @@
 .lesson-markdown ::ng-deep li.nas-card-item {
   border-radius: 10px;
   padding: 11px 14px;
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid var(--accent-strong);
   background: #f8fafc;
   color: #0f172a;
   line-height: 1.55;
@@ -1369,9 +1369,9 @@
 }
 
 .lesson-markdown ::ng-deep li.nas-card-item.nas-step {
-  border-left-color: #2563eb;
+  border-left-color: var(--accent-strong);
   background: #eff6ff;
-  & > strong:first-child { background: #2563eb; color: #ffffff; }
+  & > strong:first-child { background: var(--accent-strong); color: var(--accent-contrast); }
 }
 
 .lesson-markdown ::ng-deep li.nas-card-item.nas-check {
@@ -1384,9 +1384,9 @@
   td:first-child {
     font-weight: 700;
     white-space: nowrap;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid var(--accent-strong);
   }
-  tr[data-q-index="0"] td:first-child { border-left-color: #2563eb; color: #1d4ed8; }
+  tr[data-q-index="0"] td:first-child { border-left-color: var(--accent-strong); color: var(--accent); }
   tr[data-q-index="1"] td:first-child { border-left-color: #0f766e; color: #0f766e; }
   tr[data-q-index="2"] td:first-child { border-left-color: #7c3aed; color: #6d28d9; }
   tr[data-q-index="3"] td:first-child { border-left-color: #d97706; color: #b45309; }
@@ -1398,12 +1398,12 @@
   box-shadow: none;
   &.nas-mapa { background: rgba(15, 118, 110, 0.16); border-left-color: #2dd4bf; }
   &.nas-concept { background: rgba(217, 119, 6, 0.16); border-left-color: #fbbf24; }
-  &.nas-step { background: rgba(37, 99, 235, 0.16); border-left-color: #60a5fa; }
+  &.nas-step { background: var(--accent-soft); border-left-color: var(--accent); }
   &.nas-check { background: rgba(21, 128, 61, 0.18); border-left-color: #4ade80; }
 }
 
 :host-context([data-theme="dark"]) .lesson-markdown ::ng-deep table.nas-five-q-table {
-  tr[data-q-index="0"] td:first-child { color: #60a5fa; }
+  tr[data-q-index="0"] td:first-child { color: var(--accent); }
   tr[data-q-index="1"] td:first-child { color: #2dd4bf; }
   tr[data-q-index="2"] td:first-child { color: #c084fc; }
   tr[data-q-index="3"] td:first-child { color: #fbbf24; }
@@ -1700,7 +1700,7 @@
   color: $i3;
   font: 700 14px/1 $sans;
 }
-.lesson-markdown ::ng-deep .paso:last-child:not([hidden])::before { background: var(--accent-strong); color: #fff; }
+.lesson-markdown ::ng-deep .paso:last-child:not([hidden])::before { background: var(--accent-strong); color: var(--accent-contrast); }
 .lesson-markdown ::ng-deep .paso-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
 .lesson-markdown ::ng-deep .paso-text { flex: 1 1 280px; color: $ink; }
 .lesson-markdown ::ng-deep .paso-rule {
@@ -1719,7 +1719,7 @@
 .lesson-markdown ::ng-deep .pasos-count { font: 600 14px/1 $sans; }
 .lesson-markdown ::ng-deep .pasos-next,
 .lesson-markdown ::ng-deep .pasos-all { min-height: 42px; padding: 0 18px; border-radius: 10px; font: 700 15px/1 $sans; }
-.lesson-markdown ::ng-deep .pasos-next { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+.lesson-markdown ::ng-deep .pasos-next { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--accent-contrast); }
 .lesson-markdown ::ng-deep .pasos-card--sol { margin: 10px 0 0; padding: 4px 16px 12px; border: 1px solid $bd; background: $wh; }
 .lesson-markdown ::ng-deep .pasos-card--sol .paso { font-size: 16px; }
 
@@ -1739,7 +1739,7 @@
 .lesson-markdown ::ng-deep .practica-label { margin-bottom: 10px; color: $mu; font: 600 14px/1.3 $sans; letter-spacing: 0; text-transform: none; }
 .lesson-markdown ::ng-deep .practica-q { font: 500 17px/1.6 $sans; }
 .lesson-markdown ::ng-deep .practica-controls input { min-height: 48px; padding: 0 14px; border-radius: 10px; font: 500 17px/1 $sans; }
-.lesson-markdown ::ng-deep .practica-check { min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--accent-strong); color: #fff; font: 700 16px/1 $sans; }
+.lesson-markdown ::ng-deep .practica-check { min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--accent-strong); color: var(--accent-contrast); font: 700 16px/1 $sans; }
 .lesson-markdown ::ng-deep .practica-feedback { font: 600 15px/1.5 $sans; }
 .lesson-markdown ::ng-deep .practica-link { font: 600 15px/1.6 $sans; }
 .lesson-markdown ::ng-deep .practica-hint,

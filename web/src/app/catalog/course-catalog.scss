@@ -224,7 +224,7 @@ lucide-icon { display: inline-grid; width: 16px; height: 16px; flex-shrink: 0; }
   padding: 9px 16px;
   border-radius: 9px;
   background: var(--accent-strong);
-  color: #fff;
+  color: var(--accent-contrast);
   font: 600 13.5px/1 $sans;
 }
 
@@ -363,7 +363,7 @@ lucide-icon { display: inline-grid; width: 16px; height: 16px; flex-shrink: 0; }
 .cat-tab.active {
   border-color: var(--accent-strong);
   background: var(--accent-strong);
-  color: #fff;
+  color: var(--accent-contrast);
   font-weight: 600;
 }
 
