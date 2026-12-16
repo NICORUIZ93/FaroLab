@@ -413,26 +413,37 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Estructura del informe, anatomía de un hallazgo y retest",
+     "title": "La anatomía de un hallazgo completo",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-estructura-del-informe-anatomia-de-un-hallazgo-y-retest"
+      "fragment": "tema-1-la-anatomia-de-un-hallazgo-completo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios prácticos Red Team / Blue Team",
+     "title": "El resumen ejecutivo sin jerga",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+      "fragment": "tema-2-el-resumen-ejecutivo-sin-jerga"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El retest y la tasa de cierre",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-el-retest-y-la-tasa-de-cierre"
      },
      "sources": [],
      "courseSources": []

@@ -1626,12 +1626,16 @@
     ],
     "11": [
       {
-        "title": "Estructura del informe, anatomía de un hallazgo y retest",
-        "fragment": "tema-1-estructura-del-informe-anatomia-de-un-hallazgo-y-retest"
+        "title": "La anatomía de un hallazgo completo",
+        "fragment": "tema-1-la-anatomia-de-un-hallazgo-completo"
       },
       {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+        "title": "El resumen ejecutivo sin jerga",
+        "fragment": "tema-2-el-resumen-ejecutivo-sin-jerga"
+      },
+      {
+        "title": "El retest y la tasa de cierre",
+        "fragment": "tema-3-el-retest-y-la-tasa-de-cierre"
       }
     ],
     "12": [

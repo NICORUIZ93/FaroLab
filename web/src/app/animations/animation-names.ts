@@ -1158,4 +1158,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber10-sudo': 'Sudo: reglas que llevan a root',
   'ciber10-permisos': 'SUID, permisos y cron: escaladas silenciosas',
   'ciber10-informe': 'Informe de escalada ordenado por severidad',
+  'ciber11-hallazgo': 'Anatomía de un hallazgo completo',
+  'ciber11-resumen': 'Resumen ejecutivo sin jerga',
+  'ciber11-retest': 'Retest y tasa de cierre',
 };

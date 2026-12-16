@@ -1,77 +1,317 @@
 # Módulo 11: Informe profesional de pentest y comunicación de hallazgos
 
-## Objetivos de aprendizaje
-- Separar la narrativa ejecutiva (riesgo de negocio, sin jerga) del detalle técnico reproducible.
-- Redactar hallazgos completos con severidad CVSS, activo afectado, pasos reproducibles, evidencia y remediación.
-- Planificar el retest para confirmar el cierre efectivo de cada vulnerabilidad.
+**Objetivo:** convertir todo lo encontrado en un informe que de verdad se arregle. Vas a dar forma a un hallazgo completo y comprobar que no le falta nada, generar un resumen ejecutivo sin jerga a partir de los hallazgos, y llevar un retest que mide cuánto se cerró de verdad. Todo con scripts en Python que producen el informe.
+
+**Punto de partida:** los Módulos 5 a 10, con Python 3. Un hallazgo sin pasos reproducibles ni remediación rebota entre equipos y el fallo sigue abierto meses: el informe es lo que cierra el trabajo.
+
+**Para practicar:** una estructura de hallazgo con su validador, un generador de resumen ejecutivo y un seguimiento de retest, todo en Python. Cada salida se ejecutó de verdad.
 
 ## Aprende construyendo
 
-### Tema 1: Estructura del informe, anatomía de un hallazgo y retest · Avanzado · 40 min
+### Tema 1: La anatomía de un hallazgo completo · Avanzado · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-**Problema real:** Un reporte que solo dice "hay SQLi en el login" sin pasos exactos ni solución priorizada rebota entre equipos y el fallo sigue abierto meses.
+Un reporte que solo dice «hay SQLi en el login» no se arregla: falta cómo reproducirlo, qué activo afecta, la evidencia y la solución. Un hallazgo incompleto es trabajo para quien lo recibe.
 
-**Modelo mental:** El informe tiene dos lectores con objetivos distintos: **Dirección** quiere saber *"¿qué riesgo tenemos y qué arreglamos primero?"*; **Ingeniería** quiere *"cómo lo reproduzco en 2 minutos y qué línea cambio"*.
+**Para qué sirve:** asegurar que cada hallazgo trae todo lo necesario para entenderlo, reproducirlo y cerrarlo, antes de publicar el informe.
 
-#### Cómo funciona
+**Cómo se hace:** se define qué campos son obligatorios (id, título, activo, severidad CVSS, pasos, evidencia, remediación) y un validador comprueba que ninguno falte. Si falta alguno, el hallazgo no es publicable.
 
-Un informe profesional incluye: portada con clasificación `CONFIDENCIAL`, **Resumen Ejecutivo** (1–2 páginas sin jerga), **Alcance y Metodología**, **Tabla Resumen de Hallazgos** ordenada de Crítica a Baja, fichas técnicas individuales y **Plan de Remediación** a 48 h / 7 d / 30 d.
+**Por qué funciona:** los pasos reproducibles y la evidencia convierten una afirmación en un hecho que ingeniería puede verificar en dos minutos; la remediación les dice qué cambiar. Validar antes de publicar evita el ida y vuelta que deja los fallos abiertos.
 
-```mermaid
-flowchart LR
-  Exec["1. Resumen Ejecutivo (riesgo negocio)"] --> Scope["2. Alcance y Metodología"]
-  Scope --> Find["3. Hallazgos (CVSS + Pasos + Evidencia)"]
-  Find --> Fix["4. Remediación + Retest"]
+#### Ejemplos
+
+```animacion
+ciber11-hallazgo
 ```
 
-> **Trampa común:** Entregar el informe sin programar una fase de **retest** para comprobar que el parche realmente cerró el hallazgo.
+**Ejemplo 1 · El validador de hallazgos**
 
-#### Conceptos clave
-- **Resumen ejecutivo:** Síntesis orientada a negocio que traduce vulnerabilidades técnicas en impacto, urgencia y plan de acción.
-- **Retest:** Verificación posterior al parcheo donde se repite la prueba original para confirmar el cierre del hallazgo.
+`hallazgo.py`
 
-</details>
+```python
+CAMPOS = ["id", "titulo", "activo", "cvss", "pasos", "evidencia", "remediacion"]
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+H1 = {
+    "id": "H-01",
+    "titulo": "Inyección SQL en el login",
+    "activo": "app-web (127.0.0.1:8085)",
+    "cvss": 9.8,
+    "pasos": ["enviar ' OR '1'='1 en el campo clave", "el login devuelve el usuario admin"],
+    "evidencia": "salidas/sqli-01.txt",
+    "remediacion": "usar consultas parametrizadas (marcadores ?)",
+}
 
-#### Implementación paso a paso
+H2 = {"id": "H-02", "titulo": "Cookie de sesión sin flag Secure", "activo": "app-web", "cvss": 5.3}
 
-**Paso 1 — Genera tu plantilla profesional completa en `docs/informe-pentest.md`:**
+def faltantes(h):
+    return [c for c in CAMPOS if not h.get(c)]
+
+if __name__ == "__main__":
+    print("H-01 faltan:", faltantes(H1) or "nada, publicable")
+    print("H-02 faltan:", faltantes(H2))
+```
+
 ```bash
-cd ~/labs/ciberseguridad/aurora-cyber
-cat << 'EOF' > docs/informe-pentest.md
-# Informe de Pruebas de Penetración — Laboratorio Aurora Cyber
-- **Alcance:** 127.0.0.1 (entorno local aislado)
-- **Clasificación:** CONFIDENCIAL
-
-## 1. Resumen Ejecutivo
-Durante la auditoría controlada se identificaron 1 hallazgo Crítico y 1 hallazgo Bajo. Corregir la validación de entrada en el endpoint de diagnóstico elimina el riesgo de ejecución de comandos en menos de 48 horas.
-
-## 2. Hallazgo H-01 — Inyección de comandos en diagnóstico de red
-- **Gravedad:** Crítica (CVSS 9.8)
-- **Activo afectado:** `src/cmd_injection_lab.py`
-- **Pasos para reproducir:** Enviar `127.0.0.1; whoami` en el parámetro `host`.
-- **Remediación:** Validar con `ipaddress.ip_address()` y ejecutar con `shell=False`.
-- **Estado Retest:** Cerrado y verificado.
-EOF
-cat docs/informe-pentest.md
+python3 hallazgo.py
 ```
 
-#### Ejercicio verificable 1
+```salida
+H-01 faltan: nada, publicable
+H-02 faltan: ['pasos', 'evidencia', 'remediacion']
+```
 
-Revisa `docs/informe-pentest.md`. ¿Qué cuatro campos obligatorios permiten al equipo de ingeniería reproducir y cerrar el hallazgo `H-01`?
+El `H-01` está completo y es publicable. El `H-02` tiene título y severidad, pero le faltan los pasos, la evidencia y la remediación: así no sirve.
 
-**Respuesta esperada:** Gravedad (CVSS), activo afectado, pasos exactos para reproducir (con evidencia) y remediación concreta verificable en retest.
+**Ejemplo 2 · Dar forma a un hallazgo en Markdown**
 
-</details>
+`formato.py`
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
+```python
+from hallazgo import H1
 
-## Bibliografía recomendada para profundizar
-- **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 10 (Documentación e informes profesionales).
-- **Kali Linux para hackers** — Cap. 9 (Redacción de reportes ejecutivos y técnicos).
+def a_markdown(h):
+    lineas = [
+        f"### {h['id']} · {h['titulo']} (CVSS {h['cvss']})",
+        f"**Activo:** {h['activo']}",
+        "**Pasos para reproducir:**",
+    ]
+    for i, paso in enumerate(h["pasos"], 1):
+        lineas.append(f"{i}. {paso}")
+    lineas.append(f"**Evidencia:** {h['evidencia']}")
+    lineas.append(f"**Remediación:** {h['remediacion']}")
+    return "\n".join(lineas)
 
+if __name__ == "__main__":
+    print(a_markdown(H1))
+```
+
+```bash
+python3 formato.py
+```
+
+```salida
+### H-01 · Inyección SQL en el login (CVSS 9.8)
+**Activo:** app-web (127.0.0.1:8085)
+**Pasos para reproducir:**
+1. enviar ' OR '1'='1 en el campo clave
+2. el login devuelve el usuario admin
+**Evidencia:** salidas/sqli-01.txt
+**Remediación:** usar consultas parametrizadas (marcadores ?)
+```
+
+El mismo hallazgo, ya con forma de informe: título con severidad, activo, pasos numerados, evidencia y remediación. Cualquiera puede reproducirlo y cerrarlo con esto.
+
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| Lista `CAMPOS` | Define qué es un hallazgo completo | Cada quien reporta distinto |
+| `faltantes` | Bloquea lo que no está listo | Se publica un hallazgo inútil |
+| Pasos para reproducir | Convierten la afirmación en hecho | Ingeniería no puede verificar |
+| Remediación | Dice qué cambiar | El fallo sigue abierto |
+
+**Ejemplo 3 · Rompe y comprueba: un hallazgo sin pasos no es publicable**
+
+```bash
+python3 -c "from hallazgo import H1, faltantes; h=dict(H1); h['pasos']=[]; print('faltan:', faltantes(h))"
+```
+
+```salida
+faltan: ['pasos']
+```
+
+Al quitarle los pasos al `H-01`, el validador lo marca como incompleto: sin pasos reproducibles, un hallazgo no se puede publicar por crítico que sea.
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: `H-01 faltan: nada, publicable` y `H-02 faltan: ['pasos', 'evidencia', 'remediacion']`.
+2. Ejecuta el Ejemplo 2. Debes ver: el hallazgo en Markdown con pasos numerados.
+3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `faltan: ['pasos']`.
+
+**Si no ves eso:** si `H-02` sale como publicable, revisa que `faltantes` usa `not h.get(c)` para campos ausentes o vacíos. Si falla la importación, confirma que `hallazgo.py` está en la misma carpeta.
+
+### Tema 2: El resumen ejecutivo sin jerga · Avanzado · 35 min
+
+#### Explicación
+
+Dirección no lee los pasos de reproducción: quiere saber qué riesgo hay y qué se arregla primero. El resumen ejecutivo traduce lo técnico a decisiones.
+
+**Para qué sirve:** generar, a partir de los hallazgos, un resumen corto con el conteo por severidad y una frase de riesgo que cualquiera entienda.
+
+**Cómo se hace:** se agrupan los hallazgos por franja de severidad (según su CVSS) y se redacta una frase que resume el estado. El detalle técnico queda en el cuerpo del informe; el resumen va primero y sin jerga.
+
+**Por qué funciona:** separar los dos lectores (dirección e ingeniería) hace que cada uno encuentre lo suyo. Un resumen que dice «2 hallazgos críticos exponen datos de clientes» mueve a la acción mejor que una tabla de CVSS.
+
+#### Ejemplos
+
+```animacion
+ciber11-resumen
+```
+
+**Ejemplo 1 · El resumen por severidad**
+
+`resumen.py`
+
+```python
+HALLAZGOS = [
+    {"id": "H-01", "cvss": 9.8},
+    {"id": "H-02", "cvss": 7.5},
+    {"id": "H-03", "cvss": 9.1},
+    {"id": "H-04", "cvss": 4.2},
+    {"id": "H-05", "cvss": 3.1},
+]
+
+def franja(cvss):
+    if cvss >= 9.0: return "critica"
+    if cvss >= 7.0: return "alta"
+    if cvss >= 4.0: return "media"
+    return "baja"
+
+def resumen(hallazgos):
+    conteo = {"critica": 0, "alta": 0, "media": 0, "baja": 0}
+    for h in hallazgos:
+        conteo[franja(h["cvss"])] += 1
+    print(f"Hallazgos: {len(hallazgos)} "
+          f"({conteo['critica']} críticos, {conteo['alta']} altos, "
+          f"{conteo['media']} medios, {conteo['baja']} bajos)")
+    if conteo["critica"]:
+        print(f"Riesgo: {conteo['critica']} hallazgos críticos requieren acción en 24-48 horas.")
+    else:
+        print("Riesgo: sin hallazgos críticos; remediación programable.")
+
+if __name__ == "__main__":
+    resumen(HALLAZGOS)
+```
+
+```bash
+python3 resumen.py
+```
+
+```salida
+Hallazgos: 5 (2 críticos, 1 altos, 1 medios, 1 bajos)
+Riesgo: 2 hallazgos críticos requieren acción en 24-48 horas.
+```
+
+El resumen cuenta por franja y escribe la frase de riesgo: dos críticos piden acción inmediata. Dirección lee esto y decide, sin tocar un solo CVSS.
+
+**Ejemplo 2 · Rompe y comprueba: sin críticos cambia el mensaje**
+
+```bash
+python3 -c "from resumen import resumen; resumen([{'id':'H-1','cvss':5.0},{'id':'H-2','cvss':3.0}])"
+```
+
+```salida
+Hallazgos: 2 (0 críticos, 0 altos, 1 medios, 1 bajos)
+Riesgo: sin hallazgos críticos; remediación programable.
+```
+
+Con hallazgos pero ninguno crítico, la frase de riesgo cambia a «remediación programable»: el mensaje se ajusta a la gravedad real en vez de alarmar siempre igual.
+
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| `franja` | Traduce el CVSS a una categoría | Dirección lee números sueltos |
+| Conteo por severidad | Resume el estado de un vistazo | Hay que contar a mano |
+| Frase de riesgo | Convierte datos en decisión | El informe no mueve a actuar |
+| Mensaje condicional | Se ajusta a la gravedad real | Alarma igual con y sin críticos |
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: `Hallazgos: 5 (2 críticos, 1 altos, 1 medios, 1 bajos)` y la frase de riesgo de 24-48 horas.
+2. Confirma que el conteo suma 5 y coincide con los CVSS de la lista.
+3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `Riesgo: sin hallazgos críticos; remediación programable.`
+
+**Si no ves eso:** si el conteo no cuadra, revisa los umbrales de `franja`. Si la frase no cambia, confirma que el mensaje depende de `conteo["critica"]`.
+
+### Tema 3: El retest y la tasa de cierre · Avanzado · 35 min
+
+#### Explicación
+
+El informe no termina cuando se entrega: termina cuando los fallos se cierran. El retest vuelve a probar cada hallazgo y mide cuánto se arregló de verdad.
+
+**Para qué sirve:** llevar el estado de cada hallazgo (abierto o cerrado) y calcular la tasa de cierre, que es la métrica que dice si el trabajo sirvió.
+
+**Cómo se hace:** cada hallazgo guarda su estado tras el retest. Un script cuenta cuántos se cerraron y calcula el porcentaje. Un hallazgo solo pasa a «cerrado» si el retest confirma que ya no se reproduce.
+
+**Por qué funciona:** «lo arreglamos» no es evidencia; volver a ejecutar los pasos y no reproducir el fallo, sí. La tasa de cierre convierte el seguimiento en un número que dirección puede exigir y verificar.
+
+#### Ejemplos
+
+```animacion
+ciber11-retest
+```
+
+**Ejemplo 1 · La tasa de cierre tras el retest**
+
+`retest.py`
+
+```python
+def tasa_cierre(hallazgos):
+    cerrados = sum(1 for h in hallazgos if h["estado"] == "cerrado")
+    total = len(hallazgos)
+    pct = round(100 * cerrados / total) if total else 0
+    for h in hallazgos:
+        print(f"{h['id']}: {h['estado']}")
+    print(f"cierre: {cerrados}/{total} ({pct}%)")
+    return pct
+
+RETEST = [
+    {"id": "H-01", "estado": "cerrado"},
+    {"id": "H-02", "estado": "cerrado"},
+    {"id": "H-03", "estado": "abierto"},
+    {"id": "H-04", "estado": "cerrado"},
+]
+
+if __name__ == "__main__":
+    tasa_cierre(RETEST)
+```
+
+```bash
+python3 retest.py
+```
+
+```salida
+H-01: cerrado
+H-02: cerrado
+H-03: abierto
+H-04: cerrado
+cierre: 3/4 (75%)
+```
+
+Tres de cuatro hallazgos se cerraron: 75 % de cierre. El `H-03` sigue abierto y es lo único que queda por rematar. El número dice exactamente dónde está el trabajo.
+
+**Ejemplo 2 · Rompe y comprueba: un cierre sin evidencia se reabre**
+
+```bash
+python3 -c "from retest import tasa_cierre; r=[{'id':'H-03','estado':'abierto'},{'id':'H-05','estado':'cerrado'}]; tasa_cierre(r)"
+```
+
+```salida
+H-03: abierto
+H-05: cerrado
+cierre: 1/2 (50%)
+```
+
+Si el retest no reproduce el fallo, el hallazgo queda cerrado; si lo reproduce, vuelve a «abierto» y cuenta como no cerrado. Aquí uno de los dos sigue abierto, así que el cierre es del 50 %: la métrica solo sube con evidencia real.
+
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| Estado por hallazgo | Marca abierto o cerrado | No se sabe qué queda |
+| `tasa_cierre` | Mide el avance con un número | El seguimiento es una opinión |
+| Cierre con evidencia | Solo cierra lo verificado | Se dan por cerrados fallos vivos |
+| Porcentaje | Métrica exigible por dirección | Falta el indicador de éxito |
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: el estado de los cuatro hallazgos y `cierre: 3/4 (75%)`.
+2. Confirma que el `H-03`, el único abierto, es lo que resta.
+3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `cierre: 1/2 (50%)`.
+
+**Si no ves eso:** si el porcentaje sale mal, revisa la división `100 * cerrados / total` y el redondeo. Si cuenta un abierto como cerrado, confirma que compara con la cadena `"cerrado"`.
+
+**Para ir más allá:** [Guía de reporte de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · [Estándar de ejecución de pentest (PTES): informe](http://www.pentest-standard.org/index.php/Reporting) · [NIST SP 800-115: pruebas de seguridad](https://csrc.nist.gov/publications/detail/sp/800-115/final) · [Plantillas de informe de pentest](https://github.com/juliocesarfort/public-pentesting-reports)
