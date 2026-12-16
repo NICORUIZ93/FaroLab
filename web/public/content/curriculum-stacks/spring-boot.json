@@ -1646,67 +1646,67 @@
    "topicCount": 6,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "Dónde estamos: un proyecto nuevo",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Contrato XSD (guias.xsd) y publicación de /ws/guias.wsdl",
+     "title": "El contrato XSD y el WSDL que se publica solo",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 2,
-      "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
+      "fragment": "tema-2-el-contrato-xsd-y-el-wsdl-que-se-publica-solo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "@Endpoint y @PayloadRoot: XML tipado sin concatenar Strings",
+     "title": "El @Endpoint: XML tipado sin concatenar Strings",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 3,
-      "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
+      "fragment": "tema-3-el-endpoint-xml-tipado-sin-concatenar-strings"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Errores de negocio con @SoapFault(FaultCode.CLIENT)",
+     "title": "Errores de negocio con @SoapFault",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 4,
-      "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
+      "fragment": "tema-4-errores-de-negocio-con-soapfault"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente (bootRun + curl) y regresión con MockWebServiceClient",
+     "title": "Pruebas automáticas con MockWebServiceClient",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 5,
-      "fragment": "tema-5-prueba-en-caliente-bootrun-curl-y-regresion-con-mockwebserviceclient"
+      "fragment": "tema-5-pruebas-automaticas-con-mockwebserviceclient"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: targetNamespace desigual y acoplamiento a EJB",
+     "title": "Los dos errores clásicos: hijos sin espacio de nombres y namespace distinto",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
+      "fragment": "tema-6-los-dos-errores-clasicos-hijos-sin-espacio-de-nombres-y-namespace-distinto"
      },
      "sources": [],
      "courseSources": []

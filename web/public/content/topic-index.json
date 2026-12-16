@@ -6390,28 +6390,28 @@
     ],
     "19": [
       {
-        "title": "Dónde estamos",
-        "fragment": "tema-1-donde-estamos"
+        "title": "Dónde estamos: un proyecto nuevo",
+        "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
       },
       {
-        "title": "Contrato XSD (guias.xsd) y publicación de /ws/guias.wsdl",
-        "fragment": "tema-2-contrato-xsd-guias-xsd-y-publicacion-de-ws-guias-wsdl"
+        "title": "El contrato XSD y el WSDL que se publica solo",
+        "fragment": "tema-2-el-contrato-xsd-y-el-wsdl-que-se-publica-solo"
       },
       {
-        "title": "@Endpoint y @PayloadRoot: XML tipado sin concatenar Strings",
-        "fragment": "tema-3-endpoint-y-payloadroot-xml-tipado-sin-concatenar-strings"
+        "title": "El @Endpoint: XML tipado sin concatenar Strings",
+        "fragment": "tema-3-el-endpoint-xml-tipado-sin-concatenar-strings"
       },
       {
-        "title": "Errores de negocio con @SoapFault(FaultCode.CLIENT)",
-        "fragment": "tema-4-errores-de-negocio-con-soapfault-faultcode-client"
+        "title": "Errores de negocio con @SoapFault",
+        "fragment": "tema-4-errores-de-negocio-con-soapfault"
       },
       {
-        "title": "Prueba en caliente (bootRun + curl) y regresión con MockWebServiceClient",
-        "fragment": "tema-5-prueba-en-caliente-bootrun-curl-y-regresion-con-mockwebserviceclient"
+        "title": "Pruebas automáticas con MockWebServiceClient",
+        "fragment": "tema-5-pruebas-automaticas-con-mockwebserviceclient"
       },
       {
-        "title": "El error más común: targetNamespace desigual y acoplamiento a EJB",
-        "fragment": "tema-6-el-error-mas-comun-targetnamespace-desigual-y-acoplamiento-a-ejb"
+        "title": "Los dos errores clásicos: hijos sin espacio de nombres y namespace distinto",
+        "fragment": "tema-6-los-dos-errores-clasicos-hijos-sin-espacio-de-nombres-y-namespace-distinto"
       }
     ],
     "20": [
