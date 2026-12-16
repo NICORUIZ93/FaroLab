@@ -208,6 +208,7 @@ import { IOS07_MEMORIA, IOS07_OPERADORES, IOS07_PUBLICADORES, IOS07_PUENTES } fr
 import { IOS08_CAPAS, IOS08_COMPOSICION, IOS08_DOMINIO, IOS08_VIEW_MODEL } from './codigo-vivo/ios-m08';
 import { IOS09_CAPTURAS, IOS09_DOBLES, IOS09_DOS_MARCOS, IOS09_PARAMETRIZADAS } from './codigo-vivo/ios-m09';
 import { IOS10_CONTRASTE, IOS10_DYNAMIC_TYPE, IOS10_MEDICION, IOS10_VOICEOVER } from './codigo-vivo/ios-m10';
+import { IOS11_FIRMA, IOS11_ICONO, IOS11_PRIVACIDAD, IOS11_VERSIONES } from './codigo-vivo/ios-m11';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1341,4 +1342,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios10-voiceover': { title: ANIMATION_TITLES['ios10-voiceover'], component: CodigoVivoComponent, inputs: { config: IOS10_VOICEOVER } },
   'ios10-dynamic-type': { title: ANIMATION_TITLES['ios10-dynamic-type'], component: CodigoVivoComponent, inputs: { config: IOS10_DYNAMIC_TYPE } },
   'ios10-contraste': { title: ANIMATION_TITLES['ios10-contraste'], component: CodigoVivoComponent, inputs: { config: IOS10_CONTRASTE } },
+  'ios11-versiones': { title: ANIMATION_TITLES['ios11-versiones'], component: CodigoVivoComponent, inputs: { config: IOS11_VERSIONES } },
+  'ios11-icono': { title: ANIMATION_TITLES['ios11-icono'], component: CodigoVivoComponent, inputs: { config: IOS11_ICONO } },
+  'ios11-firma': { title: ANIMATION_TITLES['ios11-firma'], component: CodigoVivoComponent, inputs: { config: IOS11_FIRMA } },
+  'ios11-privacidad': { title: ANIMATION_TITLES['ios11-privacidad'], component: CodigoVivoComponent, inputs: { config: IOS11_PRIVACIDAD } },
 };

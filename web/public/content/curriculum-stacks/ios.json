@@ -603,12 +603,12 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Versiones, número de compilación y entornos con .xcconfig",
+     "title": "Versiones, número de compilación y entornos",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-versiones-numero-de-compilacion-y-entornos-con-xcconfig"
+      "fragment": "tema-1-versiones-numero-de-compilacion-y-entornos"
      },
      "sources": [],
      "courseSources": []

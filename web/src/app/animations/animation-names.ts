@@ -1124,4 +1124,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios10-voiceover': 'VoiceOver: una fila, un elemento',
   'ios10-dynamic-type': 'Dynamic Type medido en el simulador',
   'ios10-contraste': 'Contraste medido en los dos modos',
+  'ios11-versiones': 'Versión de marketing y número de compilación',
+  'ios11-icono': 'Ícono de 1024 píxeles sin transparencia',
+  'ios11-firma': 'Archivar sin cuenta: hasta dónde se llega',
+  'ios11-privacidad': 'Manifiesto de privacidad validado',
 };
