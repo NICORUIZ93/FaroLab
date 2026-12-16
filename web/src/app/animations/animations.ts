@@ -198,6 +198,7 @@ import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './cod
 import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
 import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './codigo-vivo/cloud-m14';
 import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00_OWNERSHIP, IOS00_STRUCT_CLASS } from './codigo-vivo/ios-m00';
+import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, IOS01_VIEW_COMPOSICION } from './codigo-vivo/ios-m01';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1290,4 +1291,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios00-enum-protocolo': { title: ANIMATION_TITLES['ios00-enum-protocolo'], component: CodigoVivoComponent, inputs: { config: IOS00_ENUM_PROTOCOLO } },
   'ios00-closures-genericos': { title: ANIMATION_TITLES['ios00-closures-genericos'], component: CodigoVivoComponent, inputs: { config: IOS00_CLOSURES_GENERICOS } },
   'ios00-ownership': { title: ANIMATION_TITLES['ios00-ownership'], component: CodigoVivoComponent, inputs: { config: IOS00_OWNERSHIP } },
+  'ios01-view-composicion': { title: ANIMATION_TITLES['ios01-view-composicion'], component: CodigoVivoComponent, inputs: { config: IOS01_VIEW_COMPOSICION } },
+  'ios01-orden-modificadores': { title: ANIMATION_TITLES['ios01-orden-modificadores'], component: CodigoVivoComponent, inputs: { config: IOS01_ORDEN_MODIFICADORES } },
+  'ios01-pilas-spacer-frame': { title: ANIMATION_TITLES['ios01-pilas-spacer-frame'], component: CodigoVivoComponent, inputs: { config: IOS01_PILAS_SPACER_FRAME } },
+  'ios01-lazy-grid': { title: ANIMATION_TITLES['ios01-lazy-grid'], component: CodigoVivoComponent, inputs: { config: IOS01_LAZY_GRID } },
 };

@@ -1083,4 +1083,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios00-enum-protocolo': 'Swift: enums con valores asociados y switch exhaustivo',
   'ios00-closures-genericos': 'Swift: closures, colecciones y genéricos con restricción',
   'ios00-ownership': 'Swift: ~Copyable, borrowing y consuming',
+  'ios01-view-composicion': 'SwiftUI: una vista es una struct con body',
+  'ios01-orden-modificadores': 'SwiftUI: el orden de los modificadores cambia el resultado',
+  'ios01-pilas-spacer-frame': 'SwiftUI: pilas, Spacer y marcos: filas que no se rompen',
+  'ios01-lazy-grid': 'SwiftUI: pilas perezosas y cuadrículas',
 };
