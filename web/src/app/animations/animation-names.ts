@@ -1087,4 +1087,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios01-orden-modificadores': 'SwiftUI: el orden de los modificadores cambia el resultado',
   'ios01-pilas-spacer-frame': 'SwiftUI: pilas, Spacer y marcos: filas que no se rompen',
   'ios01-lazy-grid': 'SwiftUI: pilas perezosas y cuadrículas',
+  'ios02-state': 'SwiftUI: @State guarda el dato fuera de la struct',
+  'ios02-binding': 'SwiftUI: @Binding comparte un dato, una copia no',
+  'ios02-observable': 'SwiftUI: @Observable avisa solo a quien leyó lo que cambió',
+  'ios02-environment': 'SwiftUI: @Environment baja un dato a todo el subárbol',
 };
