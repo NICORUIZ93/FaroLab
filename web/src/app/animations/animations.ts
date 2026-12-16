@@ -209,6 +209,7 @@ import { IOS08_CAPAS, IOS08_COMPOSICION, IOS08_DOMINIO, IOS08_VIEW_MODEL } from 
 import { IOS09_CAPTURAS, IOS09_DOBLES, IOS09_DOS_MARCOS, IOS09_PARAMETRIZADAS } from './codigo-vivo/ios-m09';
 import { IOS10_CONTRASTE, IOS10_DYNAMIC_TYPE, IOS10_MEDICION, IOS10_VOICEOVER } from './codigo-vivo/ios-m10';
 import { IOS11_FIRMA, IOS11_ICONO, IOS11_PRIVACIDAD, IOS11_VERSIONES } from './codigo-vivo/ios-m11';
+import { IOS12_LLAVERO, IOS12_PINNING, IOS12_REGISTRO, IOS12_SYNC } from './codigo-vivo/ios-m12';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1346,4 +1347,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios11-icono': { title: ANIMATION_TITLES['ios11-icono'], component: CodigoVivoComponent, inputs: { config: IOS11_ICONO } },
   'ios11-firma': { title: ANIMATION_TITLES['ios11-firma'], component: CodigoVivoComponent, inputs: { config: IOS11_FIRMA } },
   'ios11-privacidad': { title: ANIMATION_TITLES['ios11-privacidad'], component: CodigoVivoComponent, inputs: { config: IOS11_PRIVACIDAD } },
+  'ios12-llavero': { title: ANIMATION_TITLES['ios12-llavero'], component: CodigoVivoComponent, inputs: { config: IOS12_LLAVERO } },
+  'ios12-pinning': { title: ANIMATION_TITLES['ios12-pinning'], component: CodigoVivoComponent, inputs: { config: IOS12_PINNING } },
+  'ios12-registro': { title: ANIMATION_TITLES['ios12-registro'], component: CodigoVivoComponent, inputs: { config: IOS12_REGISTRO } },
+  'ios12-sync': { title: ANIMATION_TITLES['ios12-sync'], component: CodigoVivoComponent, inputs: { config: IOS12_SYNC } },
 };

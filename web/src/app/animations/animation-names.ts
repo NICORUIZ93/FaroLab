@@ -1128,4 +1128,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios11-icono': 'Ícono de 1024 píxeles sin transparencia',
   'ios11-firma': 'Archivar sin cuenta: hasta dónde se llega',
   'ios11-privacidad': 'Manifiesto de privacidad validado',
+  'ios12-llavero': 'Llavero: guardar, leer y borrar un secreto',
+  'ios12-pinning': 'Fijar el certificado del servidor',
+  'ios12-registro': 'os.Logger: dejar rastro que se pueda leer',
+  'ios12-sync': 'Cola de salida con retroceso e idempotencia',
 };

@@ -170,5 +170,21 @@
   "quitar": [
    "Picked up"
   ]
+ },
+ "12": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Computing",
+   "Building",
+   "Compiling",
+   "Build complete",
+   "Test Case",
+   "Testing started"
+  ],
+  "quitar": [
+   "Picked up"
+  ]
  }
 }
