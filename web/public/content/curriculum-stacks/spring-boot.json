@@ -1720,67 +1720,67 @@
    "topicCount": 6,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "Dónde estamos: un proyecto nuevo",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-donde-estamos-un-proyecto-nuevo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Configurar RestClient hacia Ollama con timeouts explícitos",
+     "title": "Un RestClient con tiempos máximos",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 2,
-      "fragment": "tema-2-configurar-restclient-hacia-ollama-con-timeouts-explicitos"
+      "fragment": "tema-2-un-restclient-con-tiempos-maximos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Salida JSON estructurada y parseo con Jackson 3",
+     "title": "Salida estructurada, validación y plan B",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 3,
-      "fragment": "tema-3-salida-json-estructurada-y-parseo-con-jackson-3"
+      "fragment": "tema-3-salida-estructurada-validacion-y-plan-b"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente con Ollama y fallback determinista",
+     "title": "Prueba en caliente con un simulador de Ollama",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-con-ollama-y-fallback-determinista"
+      "fragment": "tema-4-prueba-en-caliente-con-un-simulador-de-ollama"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Seguridad con LLMs: prompt injection y validación de salida",
+     "title": "Pruebas automáticas: servidor simulado en memoria",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 5,
-      "fragment": "tema-5-seguridad-con-llms-prompt-injection-y-validacion-de-salida"
+      "fragment": "tema-5-pruebas-automaticas-servidor-simulado-en-memoria"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: bloquear hilos de Tomcat o fallar al capturar excepciones",
+     "title": "Con un modelo de verdad (y por qué la validación importa)",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-bloquear-hilos-de-tomcat-o-fallar-al-capturar-excepciones"
+      "fragment": "tema-6-con-un-modelo-de-verdad-y-por-que-la-validacion-importa"
      },
      "sources": [],
      "courseSources": []

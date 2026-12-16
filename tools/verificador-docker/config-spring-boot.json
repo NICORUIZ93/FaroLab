@@ -300,7 +300,7 @@
   ]
  },
  "20": {
-  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; true",
+  "antes": "pkill -f RepartoApiApplication; pkill -f 'Gradle Test Executor'; sleep 1; pkill -f '[s]imulador-ollama'; true",
   "ignorar": [
    "Picked up",
    "Starting a Gradle Daemon",
