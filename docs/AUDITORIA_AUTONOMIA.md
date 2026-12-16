@@ -1,7 +1,7 @@
 # Auditoría de autonomía de los cursos
 
 
-64 sospechas del detector. Revisadas a mano: Spring Microservices (sin dependencia de otro curso: descarga reparto-api.zip), Spring Boot 1–15, 21, 22 y 27, Clean Code 9–18 y Angular (28 capítulos) ya tienen «Punto de partida» o dicen cómo empezar ahí; las sospechas que quedan en Angular y Clean Code son menciones de otros capítulos, no dependencias. Por revisar: Spring Boot 16–20 y 23–26 (fragmentos sin proyecto definido: necesitan reescritura), iOS, Cloud, matemáticas y el resto de la tabla.
+64 sospechas del detector. Revisadas a mano: Spring Microservices (sin dependencia de otro curso: descarga reparto-api.zip), Spring Boot 1–27 (16–20 y 23–26 reescritos el 15 de diciembre de 2026 como módulos con proyecto propio desde start.spring.io, salidas ejecutadas), Clean Code 9–18 y Angular (28 capítulos) ya tienen «Punto de partida» o dicen cómo empezar ahí; las sospechas que quedan en Angular y Clean Code son menciones de otros capítulos, no dependencias. Por revisar: iOS, Cloud, matemáticas y el resto de la tabla.
 
 Generado con `python3 tools/auditoria/autonomia.py --md docs/AUDITORIA_AUTONOMIA.md`. «sin punto de partida» es una sospecha del detector: cada caso se revisa a mano. Casos confirmados que el detector no ve: `kubernetes/modulo-1.md` construye `aurora-api` sin dar su código ni su Dockerfile.
 
