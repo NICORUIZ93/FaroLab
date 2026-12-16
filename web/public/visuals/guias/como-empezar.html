@@ -41,6 +41,12 @@
   .tabs button.on{color:var(--text);border-bottom-color:var(--panel);background:var(--code)}
   .panel{border:1px solid var(--border);border-radius:0 10px 10px 10px;padding:4px 18px 14px;background:var(--code)}
   .panel[hidden]{display:none}
+  .stabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+  .stabs button{background:var(--panel);color:var(--muted);border:1px solid var(--border);
+    border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer;font-size:.92rem;font-weight:600}
+  .stabs button.on{color:var(--text);border-bottom-color:var(--code);background:var(--code)}
+  .spanel{border:1px solid var(--border);border-radius:0 10px 10px 10px;padding:4px 18px 16px;background:var(--code)}
+  .spanel[hidden]{display:none}
   table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
   th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
   th{background:var(--panel);color:var(--accent2)}
@@ -129,33 +135,78 @@ Nada más. Vamos paso a paso.
 </div>
 <div class="tip">Comandos útiles en cualquier sistema: <code>ls</code> (o <code>dir</code> en PowerShell) lista los archivos de la carpeta actual; <code>cd ..</code> sube un nivel; escribe las primeras letras de un nombre y pulsa <kbd>Tab</kbd> para que se complete solo.</div>
 
-<h2>Paso 4 · Tu primer programa, de principio a fin</h2>
-<p>Vamos a escribir y ejecutar un programa de Python de una línea. (Para seguirlo necesitas Python instalado; cada curso que use Python te dice cómo instalarlo en su Módulo 0.)</p>
-<div class="step"><div class="num">1</div><div>En VS Code, crea el archivo <code>hola.py</code> como en el Paso 2.</div></div>
-<div class="step"><div class="num">2</div><div>Escribe exactamente esto dentro y guarda:
-<pre><code>print("Hola, mundo")</code></pre></div></div>
-<div class="step"><div class="num">3</div><div>Abre la terminal en VS Code (<em>Terminal → Nueva terminal</em>) y escribe:
-<pre><code>python3 hola.py</code></pre>
-En Windows, si <code>python3</code> no funciona, prueba <code>python hola.py</code>.</div></div>
-<div class="step"><div class="num">4</div><div>Pulsa <kbd>Enter</kbd>. Debes ver en la terminal:
-<pre><code>Hola, mundo</code></pre>
-¡Eso es ejecutar un programa! Escribiste una instrucción, la guardaste en un archivo con su extensión, y la terminal la corrió.</div></div>
-<div class="tip">El patrón es siempre el mismo: <strong>escribes</strong> en el editor → <strong>guardas</strong> → <strong>ejecutas</strong> en la terminal con el comando del lenguaje (<code>python3</code> para Python, <code>node</code> para JavaScript, etc.). Cada curso te da el comando exacto.</div>
+<h2>Paso 4 · Tu primer arranque (NO es igual en todos los cursos)</h2>
+<p>Aquí está la parte que confunde a todos: cada lenguaje arranca distinto. En Python un archivo ya es un programa que corres; en Java necesitas una clase con un método <code>main</code>; en Angular, Flutter o iOS <strong>no corres un archivo suelto</strong>, trabajas dentro de un proyecto. Elige tu caso:</p>
+<div class="stabs">
+  <button class="on" data-stack="py">Python</button>
+  <button data-stack="java">Java</button>
+  <button data-stack="web">Web (Angular)</button>
+  <button data-stack="flutter">Flutter</button>
+  <button data-stack="sql">SQL</button>
+  <button data-stack="term">Terminal / nube</button>
+  <button data-stack="ios">iOS</button>
+  <button data-stack="mate">Matemáticas</button>
+</div>
 
-<h2>Según tu curso: herramienta y cómo ejecutar</h2>
-<p>Todos los cursos se escriben en VS Code (salvo iOS). Lo que cambia es la extensión del archivo y el comando para ejecutar:</p>
-<table>
-<tr><th>Tipo de curso</th><th>Archivos</th><th>Cómo se ejecuta</th></tr>
-<tr><td>Python (ciberseguridad, cálculo, física, circuitos I…)</td><td><code>.py</code></td><td><code>python3 archivo.py</code> en la terminal</td></tr>
-<tr><td>Terminal / nube (Linux, Docker, Kubernetes, Cloud)</td><td><code>.sh</code>, <code>.yaml</code></td><td>comandos directos en la terminal</td></tr>
-<tr><td>Bases de datos (SQL)</td><td><code>.sql</code></td><td>un cliente como <a href="https://sqlitebrowser.org/" target="_blank" rel="noopener">DB Browser for SQLite</a>, o <code>sqlite3</code> en la terminal</td></tr>
-<tr><td>Java (Java, Clean Code, Spring)</td><td><code>.java</code></td><td>el JDK; en Spring, con <code>mvn</code> o <code>./gradlew</code>. Muchos usan <a href="https://www.jetbrains.com/idea/" target="_blank" rel="noopener">IntelliJ IDEA</a> en vez de VS Code</td></tr>
-<tr><td>Web (Angular)</td><td><code>.ts</code>, <code>.html</code></td><td>Node.js; se levanta con <code>ng serve</code></td></tr>
-<tr><td>Apps móviles (Flutter)</td><td><code>.dart</code></td><td>el SDK de Flutter; se corre con <code>flutter run</code></td></tr>
-<tr><td>iOS</td><td><code>.swift</code></td><td><strong>Xcode</strong> (solo en Mac); se ejecuta con el botón ▶ de Xcode</td></tr>
-<tr><td>Matemáticas y electrónica teórica</td><td>papel y lápiz</td><td>no se programa: se resuelve con lápiz, papel y una calculadora científica</td></tr>
-</table>
-<p>El Módulo 0 de cada curso te dice exactamente qué instalar para ese curso y cómo comprobarlo.</p>
+<div class="spanel" data-stack="py">
+  <p><strong>Cursos:</strong> ciberseguridad, cálculo, física, circuitos I. Un archivo ya es un programa.</p>
+  <p>1. Crea <code>hola.py</code>. 2. Escribe <code>print("Hola, mundo")</code> y guarda. 3. En la terminal:</p>
+  <pre><code>python3 hola.py</code></pre>
+  <p>Debes ver <code>Hola, mundo</code>. (En Windows, si <code>python3</code> no sirve, usa <code>python hola.py</code>.)</p>
+</div>
+
+<div class="spanel" data-stack="java" hidden>
+  <p><strong>Cursos:</strong> Java, Clean Code. Java <strong>no</strong> corre un archivo suelto como Python: necesita una clase con un método <code>main</code>, y el nombre del archivo debe coincidir con el de la clase.</p>
+  <p>1. Crea <code>Hola.java</code> con esto dentro y guarda:</p>
+  <pre><code>public class Hola {
+    public static void main(String[] args) {
+        System.out.println("Hola, mundo");
+    }
+}</code></pre>
+  <p>2. En la terminal, con un JDK moderno (17+), lo ejecutas directo:</p>
+  <pre><code>java Hola.java</code></pre>
+  <p>Debes ver <code>Hola, mundo</code>. En Spring Boot no se corre un archivo suelto: es un proyecto que levantas con <code>./mvnw spring-boot:run</code> y se abre en <code>http://localhost:8080</code>. Muchos usan <a href="https://www.jetbrains.com/idea/" target="_blank" rel="noopener">IntelliJ IDEA</a> en vez de VS Code.</p>
+</div>
+
+<div class="spanel" data-stack="web" hidden>
+  <p><strong>Curso:</strong> Angular. Una app web <strong>no</strong> es un archivo que corres: es un proyecto que se sirve en el navegador.</p>
+  <p>1. El proyecto se crea una sola vez: <code>ng new mi-app</code>. 2. Entras: <code>cd mi-app</code>. 3. Lo levantas:</p>
+  <pre><code>ng serve</code></pre>
+  <p>Abre <code>http://localhost:4200</code> en el navegador. Editas los archivos <code>.ts</code> y <code>.html</code> dentro del proyecto y la página se actualiza sola.</p>
+</div>
+
+<div class="spanel" data-stack="flutter" hidden>
+  <p><strong>Curso:</strong> Flutter. También es un proyecto, no un archivo suelto.</p>
+  <p>1. <code>flutter create mi_app</code>. 2. <code>cd mi_app</code>. 3. Con un emulador abierto o tu teléfono conectado:</p>
+  <pre><code>flutter run</code></pre>
+  <p>Editas <code>lib/main.dart</code> dentro del proyecto. Se trabaja en VS Code o Android Studio.</p>
+</div>
+
+<div class="spanel" data-stack="sql" hidden>
+  <p><strong>Curso:</strong> SQL. No escribes un programa: escribes <em>consultas</em> a una base de datos.</p>
+  <p>1. Abre <a href="https://sqlitebrowser.org/" target="_blank" rel="noopener">DB Browser for SQLite</a> (o <code>sqlite3</code> en la terminal). 2. En la pestaña de ejecutar SQL, escribe:</p>
+  <pre><code>SELECT 'Hola, mundo';</code></pre>
+  <p>3. Pulsa el botón de ejecutar (▶). El resultado aparece en una tabla.</p>
+</div>
+
+<div class="spanel" data-stack="term" hidden>
+  <p><strong>Cursos:</strong> Linux, Docker, Kubernetes, Cloud. Aquí no escribes un archivo para correr: escribes <strong>comandos directo en la terminal</strong>.</p>
+  <p>Tu primer paso es un comando que imprime texto:</p>
+  <pre><code>echo "Hola, mundo"</code></pre>
+  <p>Los archivos de configuración (<code>.yaml</code>, <code>.json</code>) los editas en VS Code, y cada comando los usa. El Módulo 0 te dice qué instalar (Docker, kubectl, etc.).</p>
+</div>
+
+<div class="spanel" data-stack="ios" hidden>
+  <p><strong>Curso:</strong> iOS. Se trabaja en <strong>Xcode</strong> (solo en Mac), no en VS Code ni en la terminal.</p>
+  <p>1. Abre Xcode → <em>Create New Project</em> → <em>App</em>. 2. Pulsa el botón de reproducir (▶) arriba a la izquierda. La app arranca en el simulador de iPhone. El código Swift (<code>.swift</code>) vive dentro del proyecto.</p>
+</div>
+
+<div class="spanel" data-stack="mate" hidden>
+  <p><strong>Cursos:</strong> matemáticas, ecuaciones diferenciales, señales, control, electrónica teórica. Aquí <strong>no se programa</strong>.</p>
+  <p>No instalas ningún editor: se resuelve con lápiz, papel y una calculadora científica. Esta guía te servirá cuando pases a un curso que sí use código.</p>
+</div>
+
+<div class="tip">La idea de fondo: Python y Java son «un archivo que ejecutas»; web, móvil e iOS son «un proyecto que levantas»; SQL son «consultas que ejecutas»; y Linux/nube son «comandos que escribes». El Módulo 0 de cada curso te dice exactamente qué instalar y cómo comprobarlo.</div>
 
 <h2>Si algo falla</h2>
 <table>
@@ -179,6 +230,13 @@ En Windows, si <code>python3</code> no funciona, prueba <code>python hola.py</co
         document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.os === os); });
         document.querySelectorAll('.panel[data-os]').forEach(function(p){ p.hidden = (p.dataset.os !== os); });
       });
+    });
+  });
+  document.querySelectorAll('.stabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.dataset.stack;
+      document.querySelectorAll('.stabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.stack === k); });
+      document.querySelectorAll('.spanel[data-stack]').forEach(function(p){ p.hidden = (p.dataset.stack !== k); });
     });
   });
 </script>
