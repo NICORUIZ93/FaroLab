@@ -1140,4 +1140,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios14-datos': 'Datos: tres fallos, tres errores, y la copia local',
   'ios14-presentacion': 'Presentación: un estado por situación',
   'ios14-interfaz': 'De la red a la pantalla, con las cuatro capas',
+  'ciber5-laboratorio': 'Laboratorio víctima aislado solo en tu equipo',
+  'ciber5-bitacora': 'Bitácora con alcance y evidencia cruda',
+  'ciber5-alcance': 'El alcance como código: un guardián que frena',
 };

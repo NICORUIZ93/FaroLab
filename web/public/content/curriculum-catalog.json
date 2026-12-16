@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1634,
+  "currentTopics": 1635,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1634,
+  "provisionalTopics": 1635,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -362,11 +362,11 @@
    "id": "ciberseguridad",
    "asset": "content/curriculum-stacks/ciberseguridad.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 33,
+   "currentTopicCount": 34,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 33,
+   "topicCount": 34,
    "moduleCount": 16,
    "bookCount": 0,
    "courseCount": 0,
@@ -406,7 +406,7 @@
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "6",

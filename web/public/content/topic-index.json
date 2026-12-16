@@ -1542,12 +1542,16 @@
     ],
     "5": [
       {
-        "title": "Metodología de 5 fases, bitácora y entorno víctima en Docker Compose",
-        "fragment": "tema-1-metodologia-de-5-fases-bitacora-y-entorno-victima-en-docker-compose"
+        "title": "Metodología de 5 fases, alcance y laboratorio víctima aislado",
+        "fragment": "tema-1-metodologia-de-5-fases-alcance-y-laboratorio-victima-aislado"
       },
       {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+        "title": "Bitácora reproducible y manejo de evidencias",
+        "fragment": "tema-2-bitacora-reproducible-y-manejo-de-evidencias"
+      },
+      {
+        "title": "Reglas de combate y un guardián de alcance en Python",
+        "fragment": "tema-3-reglas-de-combate-y-un-guardian-de-alcance-en-python"
       }
     ],
     "6": [

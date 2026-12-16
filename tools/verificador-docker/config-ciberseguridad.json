@@ -1,0 +1,354 @@
+{
+ "0": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "1": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "2": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "3": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "4": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "5": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "6": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "7": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "8": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "9": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "10": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "11": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "12": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "13": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "14": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "15": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ }
+}
