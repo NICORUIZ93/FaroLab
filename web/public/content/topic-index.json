@@ -6550,24 +6550,24 @@
     ],
     "25": [
       {
-        "title": "Por qué MapStruct evita copiar 20 campos a mano sin penalizar con reflexión",
-        "fragment": "tema-1-por-que-mapstruct-evita-copiar-20-campos-a-mano-sin-penalizar-con-reflexion"
+        "title": "Un proyecto nuevo y el problema: copiar campo por campo",
+        "fragment": "tema-1-un-proyecto-nuevo-y-el-problema-copiar-campo-por-campo"
       },
       {
-        "title": "Configurar MapStruct 1.6.3 y lombok-mapstruct-binding en el orden correcto en Gradle",
-        "fragment": "tema-2-configurar-mapstruct-1-6-3-y-lombok-mapstruct-binding-en-el-orden-correcto-en-gradle"
+        "title": "Instalar MapStruct junto a Lombok: el orden importa",
+        "fragment": "tema-2-instalar-mapstruct-junto-a-lombok-el-orden-importa"
       },
       {
-        "title": "@Mapper(componentModel = \"spring\") y @Mapping entre dominio y record DTO",
-        "fragment": "tema-3-mapper-componentmodel-spring-y-mapping-entre-dominio-y-record-dto"
+        "title": "@Mapping y un controlador que usa el mapper",
+        "fragment": "tema-3-mapping-y-un-controlador-que-usa-el-mapper"
       },
       {
-        "title": "Regla de oro: unmappedTargetPolicy = ReportingPolicy.ERROR y mapeos personalizados",
-        "fragment": "tema-4-regla-de-oro-unmappedtargetpolicy-reportingpolicy-error-y-mapeos-personalizados"
+        "title": "La regla de oro: unmappedTargetPolicy = ERROR",
+        "fragment": "tema-4-la-regla-de-oro-unmappedtargetpolicy-error"
       },
       {
-        "title": "Prueba en caliente: inspeccionar PedidoMapperImpl generado, ./gradlew test y bootRun + curl",
-        "fragment": "tema-5-prueba-en-caliente-inspeccionar-pedidomapperimpl-generado-gradlew-test-y-bootrun-curl"
+        "title": "Mirar el código generado y pruebas del mapper",
+        "fragment": "tema-5-mirar-el-codigo-generado-y-pruebas-del-mapper"
       }
     ],
     "26": [
