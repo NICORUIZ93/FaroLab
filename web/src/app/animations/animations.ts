@@ -206,6 +206,7 @@ import { IOS05_ERRORES, IOS05_GET_CODABLE, IOS05_PANTALLA, IOS05_REINTENTOS } fr
 import { IOS06_CONSULTAS, IOS06_MIGRACIONES, IOS06_MODEL_CONTEXT, IOS06_RELACIONES } from './codigo-vivo/ios-m06';
 import { IOS07_MEMORIA, IOS07_OPERADORES, IOS07_PUBLICADORES, IOS07_PUENTES } from './codigo-vivo/ios-m07';
 import { IOS08_CAPAS, IOS08_COMPOSICION, IOS08_DOMINIO, IOS08_VIEW_MODEL } from './codigo-vivo/ios-m08';
+import { IOS09_CAPTURAS, IOS09_DOBLES, IOS09_DOS_MARCOS, IOS09_PARAMETRIZADAS } from './codigo-vivo/ios-m09';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1331,4 +1332,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios08-dominio': { title: ANIMATION_TITLES['ios08-dominio'], component: CodigoVivoComponent, inputs: { config: IOS08_DOMINIO } },
   'ios08-capas': { title: ANIMATION_TITLES['ios08-capas'], component: CodigoVivoComponent, inputs: { config: IOS08_CAPAS } },
   'ios08-composicion': { title: ANIMATION_TITLES['ios08-composicion'], component: CodigoVivoComponent, inputs: { config: IOS08_COMPOSICION } },
+  'ios09-dos-marcos': { title: ANIMATION_TITLES['ios09-dos-marcos'], component: CodigoVivoComponent, inputs: { config: IOS09_DOS_MARCOS } },
+  'ios09-parametrizadas': { title: ANIMATION_TITLES['ios09-parametrizadas'], component: CodigoVivoComponent, inputs: { config: IOS09_PARAMETRIZADAS } },
+  'ios09-dobles': { title: ANIMATION_TITLES['ios09-dobles'], component: CodigoVivoComponent, inputs: { config: IOS09_DOBLES } },
+  'ios09-capturas': { title: ANIMATION_TITLES['ios09-capturas'], component: CodigoVivoComponent, inputs: { config: IOS09_CAPTURAS } },
 };

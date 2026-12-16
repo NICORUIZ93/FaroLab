@@ -1116,4 +1116,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios08-dominio': 'Dominio: el caso de uso aplica la regla',
   'ios08-capas': 'Capas como módulos y prueba de arquitectura',
   'ios08-composicion': 'Raíz de composición y estados de la vista',
+  'ios09-dos-marcos': 'Swift Testing y XCTest: la misma regla',
+  'ios09-parametrizadas': 'Pruebas parametrizadas, rasgos y async',
+  'ios09-dobles': 'Dobles de prueba: stub, fake, spy y mock',
+  'ios09-capturas': 'Capturas comparadas de una vista',
 };

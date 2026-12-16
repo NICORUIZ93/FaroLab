@@ -532,12 +532,12 @@
      "courseSources": []
     },
     {
-     "title": "Pruebas de vistas: capturas comparadas y XCUITest",
+     "title": "Pruebas de vistas: capturas comparadas",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 4,
-      "fragment": "tema-4-pruebas-de-vistas-capturas-comparadas-y-xcuitest"
+      "fragment": "tema-4-pruebas-de-vistas-capturas-comparadas"
      },
      "sources": [],
      "courseSources": []

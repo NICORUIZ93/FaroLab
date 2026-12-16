@@ -4500,8 +4500,8 @@
         "fragment": "tema-3-dobles-de-prueba-stub-fake-spy-mock-y-una-red-falsa"
       },
       {
-        "title": "Pruebas de vistas: capturas comparadas y XCUITest",
-        "fragment": "tema-4-pruebas-de-vistas-capturas-comparadas-y-xcuitest"
+        "title": "Pruebas de vistas: capturas comparadas",
+        "fragment": "tema-4-pruebas-de-vistas-capturas-comparadas"
       }
     ],
     "10": [
