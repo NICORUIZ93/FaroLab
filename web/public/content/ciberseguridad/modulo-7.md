@@ -1,74 +1,278 @@
 # Módulo 7: Escaneo de puertos y enumeración de servicios con Nmap
 
-## Objetivos de aprendizaje
-- Aplicar las cuatro preguntas del escaneo profesional: ¿está vivo?, ¿qué puertos escucha?, ¿qué versión corre?, ¿qué expone cada servicio?
-- Dominar los flags esenciales de Nmap (`-sS`, `-sV`, `-sC`, `-p-`, `-oA`) y leer salidas reales.
-- Diferenciar puertos `open`, `closed` y `filtered` y priorizar servicios expuestos.
+**Objetivo:** aprender a escanear con método. Vas a descubrir si un objetivo está vivo, qué puertos tiene abiertos, qué servicio y versión corre en cada uno, y a guardar la evidencia para el informe. Todo con Nmap contra servicios que levantas en tu propio equipo.
+
+**Punto de partida:** los Módulos 5 y 6, con Nmap y Python 3 instalados. El escaneo es reconocimiento activo: deja rastro en el objetivo, así que solo se hace sobre lo autorizado, aquí tu laboratorio en `127.0.0.1`.
+
+**Para practicar:** servicios locales que levantas en segundo plano (un servidor web y uno que anuncia un banner) y los escaneas con Nmap. Cada ejemplo usa su propio puerto y apaga su servicio al terminar. Cada salida se filtró a las líneas estables y se ejecutó de verdad.
 
 ## Aprende construyendo
 
-### Tema 1: Las 4 preguntas del escaneo, flags de Nmap y lectura de resultados · Intermedio · 45 min
+### Tema 1: Las cuatro preguntas y los estados de puerto · Aplicación · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-**Problema real:** Ejecutar `nmap` sin método o sin guardar salida obliga a repetir escaneos lentos y deja puertos altos (`>1024`) sin descubrir.
+Escanear sin método es lento y deja puertos sin ver. El escaneo profesional responde cuatro preguntas en orden: ¿está vivo el objetivo?, ¿qué puertos escucha?, ¿qué versión corre?, ¿qué expone cada servicio?
 
-**Modelo mental:** Escanea en dos pasadas como un médico: primero un chequeo rápido de signos vitales (puertos comunes), y luego un examen detallado (`-sV -sC`) solo sobre los puertos que respondieron.
+**Para qué sirve:** saber exactamente qué hay al otro lado antes de tocar nada más, y distinguir un puerto realmente abierto de uno cerrado o filtrado.
 
-#### Cómo funciona
+**Cómo se hace:** Nmap envía sondas a cada puerto. `-sn` solo comprueba si el host responde; `-p` elige puertos; sin `-p` escanea los 1000 más comunes. Cada puerto queda en un estado: `open` (algo escucha), `closed` (nadie escucha pero el host responde) o `filtered` (un cortafuegos traga la sonda y no se sabe).
 
-Nmap prueba puertos enviando sondas TCP/UDP. `-sV` analiza el banner y comportamiento del servicio para identificar software y versión exacta; `-sC` ejecuta scripts NSE seguros por defecto; `-oA salidas/scan` guarda simultáneamente formato normal (`.nmap`), greppable (`.gnmap`) y XML (`.xml`).
+**Por qué funciona:** la diferencia entre `closed` y `filtered` es información. `closed` dice «el host está vivo y ese puerto no tiene servicio»; `filtered` dice «hay un cortafuegos en medio». Leer bien el estado evita conclusiones falsas sobre lo que está o no expuesto.
 
-```mermaid
-flowchart LR
-  Q1["1. ¿Host vivo? (-sn)"] --> Q2["2. ¿Puertos abiertos? (-p-)"]
-  Q2 --> Q3["3. ¿Qué versión? (-sV)"]
-  Q3 --> Q4["4. ¿Qué expone? (-sC / NSE)"]
-  Q4 --> Save["Guardar evidencia (-oA)"]
+#### Ejemplos
+
+```animacion
+ciber7-estados
 ```
 
-| Flag Nmap | Qué hace | Cuándo usarlo |
-|---|---|---|
-| `-sV` | Detecta software y versión del servicio | Siempre sobre puertos abiertos |
-| `-sC` | Ejecuta scripts NSE seguros por defecto | Enumeración inicial limpia |
-| `-p 80,443,8085` | Escanea puertos específicos | Validación rápida y dirigida |
-| `-Pn` | Omite ping previo (asume host vivo) | Cuando el firewall bloquea ICMP |
-| `-oN archivo.txt` | Guarda la salida exacta en texto | Evidencia reproducible de auditoría |
+**Ejemplo 1 · ¿Está vivo el objetivo?**
 
-[Laboratorio visual interactivo: Simulador Nmap y Hardening de Puertos](/visuals/temas/ciberseguridad/pentest-soc-lab.html)
-
-> **Trampa común:** Confiar solo en los 1000 puertos por defecto: muchos paneles de administración y APIs viven en puertos altos como `8085`, `9000` o `9200`.
-
-#### Conceptos clave
-- **Banner grabbing:** Lectura del texto o firma inicial que devuelve un servicio al conectarse, revelando nombre y versión.
-- **NSE (Nmap Scripting Engine):** Colección de scripts de Nmap para enumeración y validación segura de servicios.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Ejecuta un escaneo controlado sobre tu propio equipo `127.0.0.1` y guarda la evidencia:**
 ```bash
-cd ~/labs/ciberseguridad/aurora-cyber
-nmap -sV -p 22,80,443,8085 127.0.0.1 -oN salidas/scan_local.nmap
-cat salidas/scan_local.nmap
+nmap -sn 127.0.0.1 | grep -o "Host is up"
 ```
 
-#### Ejercicio verificable 1
+```salida
+Host is up
+```
 
-Revisa `salidas/scan_local.nmap`. ¿Qué bandera de Nmap añade detección de versiones y qué bandera guarda todos los formatos de salida a la vez?
+La pregunta uno: `-sn` hace un sondeo sin escanear puertos y confirma que el host responde. Si no estuviera vivo, no tendría sentido seguir.
 
-**Respuesta esperada:** `-sV` detecta versiones de servicio y `-oA <prefijo>` guarda salida normal, greppable y XML simultáneamente.
+**Ejemplo 2 · Puerto abierto frente a puerto cerrado**
 
-</details>
+```bash
+pkill -f "http.server 8101" 2>/dev/null; sleep 1
+python3 -m http.server 8101 --bind 127.0.0.1 >/dev/null 2>&1 &
+sleep 2
+nmap -n -T4 --max-retries 1 -p 8101,8200 127.0.0.1 | grep -E "^[0-9]+/tcp"
+```
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
+```salida
+8101/tcp open   ldoms-migr
+8200/tcp closed trivnet1
+```
 
-## Bibliografía recomendada para profundizar
-- **Kali Linux para hackers** — Cap. 4 (Escaneo de redes y enumeración avanzada con Nmap).
-- **Hacking ético de redes y comunicaciones** — Cap. 4 (Descubrimiento de hosts y fingerprinting).
+Con un servidor escuchando en 8101, ese puerto sale `open`; el 8200, donde no hay nada, sale `closed`. La diferencia la marca que haya o no un servicio detrás.
 
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| `-sn` | Comprueba si el host está vivo | Se escanea un objetivo apagado |
+| `-p 8101,8200` | Escanea puertos concretos | Nmap tarda en mirar los 1000 |
+| estado `open` | Hay un servicio escuchando | — |
+| estado `closed` | El host responde, nadie escucha | Se confunde con filtrado |
+| `-T4 --max-retries 1` | Escaneo rápido, pocos reintentos | El escaneo tarda de más |
+
+**Ejemplo 3 · Rompe y comprueba: apaga el servicio y vuelve a escanear**
+
+```bash
+pkill -f "http.server 8101" 2>/dev/null; sleep 1
+nmap -n -T4 --max-retries 1 -p 8101 127.0.0.1 | grep -E "^[0-9]+/tcp"
+```
+
+```salida
+8101/tcp closed ldoms-migr
+```
+
+Al apagar el servidor del puerto 8101 y volver a escanear, ya no hay nada detrás y Nmap lo reporta `closed`. El estado de un puerto describe el momento del escaneo, no una verdad permanente.
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: `Host is up`.
+2. Ejecuta el Ejemplo 2. Debes ver: `8101/tcp open` y `8200/tcp closed`.
+3. Rompe y comprueba: ejecuta el Ejemplo 3 con el servidor ya apagado. Debes ver: `8101/tcp closed`.
+
+**Si no ves eso:** si el 8101 sale `closed` en el Ejemplo 2, el servidor no alcanzó a arrancar: sube el `sleep`. Si Nmap pide privilegios para algún tipo de escaneo, usa los de estos ejemplos, que no los requieren.
+
+### Tema 2: Detección de versión y banners · Aplicación · 40 min
+
+#### Explicación
+
+Saber que un puerto está abierto es poco. Lo que importa es qué software corre y en qué versión, porque de ahí salen los fallos conocidos.
+
+**Para qué sirve:** identificar el servicio exacto detrás de un puerto, para buscar después sus vulnerabilidades concretas.
+
+**Cómo se hace:** `-sV` hace que Nmap interrogue al servicio y lea su «banner», el texto de presentación que muchos servicios envían al conectarse. Si el servicio se presenta, Nmap muestra nombre y versión; si no suelta nada útil, lo marca como `tcpwrapped`.
+
+**Por qué funciona:** muchos servicios anuncian su versión en el banner por costumbre. Esa línea le ahorra al atacante adivinar, y por eso ocultarla o falsearla es una medida defensiva. Un puerto abierto que no revela su servicio es, en sí, un hallazgo: acepta conexión pero no dice qué es.
+
+#### Ejemplos
+
+```animacion
+ciber7-version
+```
+
+**Ejemplo 1 · Un servicio que anuncia su versión en el banner**
+
+`servidor_banner.py`
+
+```python
+import socketserver, sys
+
+class Banner(socketserver.BaseRequestHandler):
+    def handle(self):
+        self.request.sendall(b"220 AuroraFTP 2.3.4 listo\r\n")
+
+class Servidor(socketserver.TCPServer):
+    allow_reuse_address = True
+
+if __name__ == "__main__":
+    puerto = int(sys.argv[1]) if len(sys.argv) > 1 else 8099
+    Servidor(("127.0.0.1", puerto), Banner).serve_forever()
+```
+
+```bash
+pkill -f "servidor_banner.py 8102" 2>/dev/null; sleep 1
+python3 servidor_banner.py 8102 >/dev/null 2>&1 &
+sleep 1
+printf '' | nc -w 2 127.0.0.1 8102
+nmap -sV --version-intensity 2 -n -T4 --max-retries 1 --host-timeout 20s -p 8102 127.0.0.1 | grep -E "^[0-9]+/tcp"
+pkill -f "servidor_banner.py 8102" 2>/dev/null
+```
+
+```salida
+220 AuroraFTP 2.3.4 listo
+8102/tcp open  ftp
+```
+
+Al conectarte con `nc`, el servicio suelta su banner `220 AuroraFTP 2.3.4 listo`: ahí está, a la vista, la versión. Y Nmap reconoce ese saludo `220` como el de un servicio FTP, así que marca el puerto como `ftp`.
+
+**Ejemplo 2 · Un servicio que no suelta banner útil**
+
+```bash
+pkill -f "http.server 8103" 2>/dev/null; sleep 1
+python3 -m http.server 8103 --bind 127.0.0.1 >/dev/null 2>&1 &
+sleep 2
+nmap -sV --version-intensity 2 -n -T4 --max-retries 1 --host-timeout 20s -p 8103 127.0.0.1 | grep -E "^[0-9]+/tcp"
+pkill -f "http.server 8103" 2>/dev/null
+```
+
+```salida
+8103/tcp open  unknown
+```
+
+El servidor web no suelta un saludo reconocible ante las sondas rápidas de Nmap, así que el puerto queda `open` pero con el servicio `unknown`: hay algo escuchando, pero no dijo qué es. Esa falta de banner también es un dato para el informe.
+
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| `-sV` | Interroga al servicio y lee su banner | Solo se sabe el número de puerto |
+| Banner | Texto de presentación con la versión | Nmap no puede identificar el software |
+| `--version-intensity 2` | Sondeo de versión rápido | El escaneo tarda mucho más |
+| `allow_reuse_address` | Permite reusar el puerto al reiniciar | El puerto queda ocupado un rato |
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: el banner `220 AuroraFTP 2.3.4 listo` y el puerto `8102/tcp open  ftp`.
+2. Observa que la versión salió del banner, y que Nmap clasificó el servicio como `ftp` por su saludo.
+3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open` sin una versión identificada.
+
+**Si no ves eso:** si no aparece el banner, el servidor no arrancó a tiempo: sube el `sleep`. Si `nc` no termina, el `-w 2` le pone un límite de espera; confirma que está en el comando.
+
+### Tema 3: Evidencia reproducible y matriz de servicios · Aplicación · 35 min
+
+#### Explicación
+
+Un escaneo que no se guarda hay que repetirlo, y repetir escaneos lentos sobre un objetivo real molesta y levanta alarmas. La evidencia se guarda una vez y se cita muchas.
+
+**Para qué sirve:** dejar el resultado del escaneo en un archivo con formato fijo, para construir con él una matriz de servicios que priorice el siguiente paso.
+
+**Cómo se hace:** `-oN` guarda la salida en texto legible y `-oG` en un formato pensado para `grep`. Con el formato greppable, una línea de `grep` o un script corto extrae los puertos abiertos y arma la matriz sin volver a escanear.
+
+**Por qué funciona:** separar el escaneo (lento, ruidoso) de su análisis (rápido, repetible) es el mismo principio del Módulo 5: la evidencia cruda vive en su archivo y el informe se construye leyéndola. Así un escaneo basta para todo el análisis posterior.
+
+#### Ejemplos
+
+```animacion
+ciber7-evidencia
+```
+
+**Ejemplo 1 · Guardar el escaneo en dos formatos**
+
+```bash
+mkdir -p salidas
+pkill -f "servidor_banner.py 8104" 2>/dev/null; sleep 1
+python3 servidor_banner.py 8104 >/dev/null 2>&1 &
+sleep 1
+nmap -sV --version-intensity 2 -n -T4 --max-retries 1 --host-timeout 20s -p 8104,8200 127.0.0.1 -oN salidas/scan.nmap -oG salidas/scan.gnmap >/dev/null
+pkill -f "servidor_banner.py 8104" 2>/dev/null
+ls salidas
+grep -E "^[0-9]+/tcp" salidas/scan.nmap
+```
+
+```salida
+scan.gnmap
+scan.nmap
+8104/tcp open   ftp
+8200/tcp closed trivnet1
+```
+
+Un solo escaneo deja dos archivos: `scan.nmap` para leer y `scan.gnmap` para filtrar. La evidencia queda guardada sin repetir el escaneo.
+
+**Ejemplo 2 · La matriz de servicios desde el formato greppable**
+
+`matriz.py`
+
+```python
+import sys
+
+def matriz(ruta):
+    with open(ruta) as f:
+        for linea in f:
+            if "Ports:" not in linea:
+                continue
+            host = linea.split()[1]
+            puertos = linea.split("Ports:")[1]
+            for p in puertos.split(","):
+                campos = p.strip().split("/")
+                if campos[1] == "open":
+                    servicio = campos[4] or "desconocido"
+                    print(f"{host}:{campos[0]} abierto -> servicio {servicio}")
+
+if __name__ == "__main__":
+    matriz(sys.argv[1])
+```
+
+```bash
+python3 matriz.py salidas/scan.gnmap
+```
+
+```salida
+127.0.0.1:8104 abierto -> servicio ftp
+```
+
+La matriz lee el archivo greppable y lista solo los puertos abiertos con su servicio. De ese archivo salen las prioridades, sin tocar otra vez el objetivo.
+
+Entiende cada pieza antes de seguir:
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| `-oN` | Guarda la salida legible | Hay que recordar lo que se vio |
+| `-oG` | Guarda un formato para `grep` | El análisis se hace a mano |
+| `matriz.py` | Convierte el escaneo en prioridades | La lista de puertos no guía nada |
+| Separar escaneo y análisis | Un escaneo sirve muchas veces | Se repiten escaneos lentos |
+
+**Ejemplo 3 · Rompe y comprueba: analizar sin haber guardado**
+
+```bash
+rm -f salidas/scan.gnmap
+python3 matriz.py salidas/scan.gnmap 2>/dev/null && echo "resultado: la matriz analizó la evidencia" || echo "resultado: sin evidencia que leer, la matriz no pudo analizar"
+```
+
+```salida
+resultado: sin evidencia que leer, la matriz no pudo analizar
+```
+
+Sin el archivo de evidencia, la matriz no tiene qué leer y falla: no se puede analizar lo que no se guardó. Por eso el `-oG` del Ejemplo 1 va siempre en el mismo comando del escaneo.
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. Debes ver: `scan.gnmap` y `scan.nmap` en `salidas`, y una línea `8104/tcp open`.
+2. Ejecuta el Ejemplo 2. Debes ver: `127.0.0.1:8104 abierto -> servicio ...`.
+3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `resultado: sin evidencia que leer, la matriz no pudo analizar`.
+
+**Si no ves eso:** si `matriz.py` no imprime nada en el Ejemplo 2, revisa que el escaneo del Ejemplo 1 encontró al menos un puerto abierto. Si el Ejemplo 3 dice que analizó, confirma que borraste `salidas/scan.gnmap`.
+
+**Para ir más allá:** [Referencia de Nmap](https://nmap.org/book/man.html) · [Estados de puerto en Nmap](https://nmap.org/book/man-port-scanning-basics.html) · [Detección de versiones (-sV)](https://nmap.org/book/vscan.html) · [Formatos de salida de Nmap](https://nmap.org/book/output.html)

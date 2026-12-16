@@ -1570,12 +1570,16 @@
     ],
     "7": [
       {
-        "title": "Las 4 preguntas del escaneo, flags de Nmap y lectura de resultados",
-        "fragment": "tema-1-las-4-preguntas-del-escaneo-flags-de-nmap-y-lectura-de-resultados"
+        "title": "Las cuatro preguntas y los estados de puerto",
+        "fragment": "tema-1-las-cuatro-preguntas-y-los-estados-de-puerto"
       },
       {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+        "title": "Detección de versión y banners",
+        "fragment": "tema-2-deteccion-de-version-y-banners"
+      },
+      {
+        "title": "Evidencia reproducible y matriz de servicios",
+        "fragment": "tema-3-evidencia-reproducible-y-matriz-de-servicios"
       }
     ],
     "8": [

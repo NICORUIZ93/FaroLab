@@ -1146,4 +1146,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber6-huella': 'Huella tecnológica: la versión que el servidor regala',
   'ciber6-dns': 'DNS: detectar un dominio suplantable por correo',
   'ciber6-superficie': 'Mapa de superficie: la ruta sensible que quedó abierta',
+  'ciber7-estados': 'Estados de puerto: open frente a closed',
+  'ciber7-version': 'Banners: la versión que el servicio anuncia',
+  'ciber7-evidencia': 'Evidencia reproducible y matriz de servicios',
 };
