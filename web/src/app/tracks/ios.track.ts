@@ -1,18 +1,13 @@
 import { CourseModule, createModule as m } from '../course-module.model';
 
 export const IOS_MODULES: CourseModule[] = [
-  m(0, 'Fundamentos de Swift', 'Fundamentos', 'Fundamentos', '2 h 30 min', '#0a84ff',
-    'Swift es un lenguaje moderno con tipado fuerte y seguridad ante nil incorporada desde el diseño.',['Optionals y unwrapping seguro', 'struct vs class', 'Protocolos y enums con valores asociados', 'Closures, colecciones y genéricos con propósito', 'Ownership en Swift: borrowing, consuming y tipos ~Copyable'],
-    [
-      'Declara una variable opcional (String?) e intenta usarla sin desenvolverla — observa el error del compilador',
-      'Desenvuelve un optional de forma segura con if let, guard let y el operador ?? (nil coalescing)',
-      'Crea un struct Punto y una class Contador, modifica una copia de cada uno y observa la diferencia (value type vs reference type)',
-      'Define un protocolo Describible con un método describir() y haz que dos tipos distintos lo implementen',
-      'Modela un estado con un enum con valores asociados: enum Resultado { case exito(String); case error(String) }',
-    ],
-    ['¿Qué problema de NullPointerException previene el sistema de optionals de Swift?', '¿Cuándo elegirías struct sobre class para un modelo de datos?'],
-    ['Swift'],
-    'Modelo de dominio usando structs, enums con valores asociados y sin force-unwrap.'),
+  m(0, 'Fundamentos de Swift', 'Fundamentos', 'Fundamentos', '3 h', '#0a84ff',
+    'Las piezas de Swift que sostienen todo lo demás, construidas en la terminal con un lector de la ruta del día de una bodega: opcionales, struct y class, enums con valores asociados y protocolos, closures y genéricos, y propiedad de valores (borrowing, consuming, ~Copyable).',
+    ['Opcionales: datos que pueden faltar, sin forzar nada', 'struct frente a class: copiar o compartir', 'Enums con valores asociados y protocolos', 'Closures, colecciones y genéricos con propósito', 'Propiedad de valores: borrowing, consuming y tipos ~Copyable'],
+    ['Lee líneas de una ruta con datos faltantes y erróneos, y rompe cada regla (forzar un nil, mutar un let, olvidar un caso, consumir dos veces) para ver el aviso del compilador'],
+    [],
+    ['Swift 6', 'Swift Package Manager', 'Terminal'],
+    'Lector de la ruta del día en Swift, sin force-unwrap, con errores tipados y estados modelados con enums.'),
   m(1, 'SwiftUI: vistas y layout declarativo', 'SwiftUI', 'Fundamentos', '3 h', '#0a84ff',
     'Describe la UI como una función del estado, con la sintaxis declarativa nativa de Apple.',['El protocolo View y composición', 'Orden de modificadores y layout con stacks', 'Previews, LazyVGrid/ScrollView y property wrappers'],
     [

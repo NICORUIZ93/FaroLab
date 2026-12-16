@@ -197,6 +197,7 @@ import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMER
 import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './codigo-vivo/cloud-m12';
 import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
 import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './codigo-vivo/cloud-m14';
+import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00_OWNERSHIP, IOS00_STRUCT_CLASS } from './codigo-vivo/ios-m00';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1284,4 +1285,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl14-funciones': { title: ANIMATION_TITLES['fl14-funciones'], component: CodigoVivoComponent, inputs: { config: FL14_FUNCIONES } },
   'fl14-api': { title: ANIMATION_TITLES['fl14-api'], component: CodigoVivoComponent, inputs: { config: FL14_API } },
   'fl14-observabilidad': { title: ANIMATION_TITLES['fl14-observabilidad'], component: CodigoVivoComponent, inputs: { config: FL14_OBSERVABILIDAD } },
+  'ios00-opcionales': { title: ANIMATION_TITLES['ios00-opcionales'], component: CodigoVivoComponent, inputs: { config: IOS00_OPCIONALES } },
+  'ios00-struct-class': { title: ANIMATION_TITLES['ios00-struct-class'], component: CodigoVivoComponent, inputs: { config: IOS00_STRUCT_CLASS } },
+  'ios00-enum-protocolo': { title: ANIMATION_TITLES['ios00-enum-protocolo'], component: CodigoVivoComponent, inputs: { config: IOS00_ENUM_PROTOCOLO } },
+  'ios00-closures-genericos': { title: ANIMATION_TITLES['ios00-closures-genericos'], component: CodigoVivoComponent, inputs: { config: IOS00_CLOSURES_GENERICOS } },
+  'ios00-ownership': { title: ANIMATION_TITLES['ios00-ownership'], component: CodigoVivoComponent, inputs: { config: IOS00_OWNERSHIP } },
 };

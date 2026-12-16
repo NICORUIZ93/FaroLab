@@ -53,12 +53,12 @@
      "courseSources": []
     },
     {
-     "title": "Ownership: borrowing, consuming y tipos ~Copyable",
+     "title": "Propiedad de valores: borrowing, consuming y tipos ~Copyable",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 5,
-      "fragment": "tema-5-ownership-borrowing-consuming-y-tipos-copyable"
+      "fragment": "tema-5-propiedad-de-valores-borrowing-consuming-y-tipos-copyable"
      },
      "sources": [],
      "courseSources": []

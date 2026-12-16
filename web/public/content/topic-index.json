@@ -4334,8 +4334,8 @@
         "fragment": "tema-4-closures-colecciones-y-genericos-con-proposito"
       },
       {
-        "title": "Ownership: borrowing, consuming y tipos ~Copyable",
-        "fragment": "tema-5-ownership-borrowing-consuming-y-tipos-copyable"
+        "title": "Propiedad de valores: borrowing, consuming y tipos ~Copyable",
+        "fragment": "tema-5-propiedad-de-valores-borrowing-consuming-y-tipos-copyable"
       }
     ],
     "1": [

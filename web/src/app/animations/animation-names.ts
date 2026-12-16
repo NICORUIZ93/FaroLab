@@ -1078,4 +1078,9 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'fl14-funciones': 'Proyecto final: las dos funciones',
   'fl14-api': 'Proyecto final: la API y la prueba de punta a punta',
   'fl14-observabilidad': 'Proyecto final: vigilar y limpiar',
+  'ios00-opcionales': 'Swift: opcionales, de lo que puede faltar a lo que no',
+  'ios00-struct-class': 'Swift: struct copia, class comparte',
+  'ios00-enum-protocolo': 'Swift: enums con valores asociados y switch exhaustivo',
+  'ios00-closures-genericos': 'Swift: closures, colecciones y genéricos con restricción',
+  'ios00-ownership': 'Swift: ~Copyable, borrowing y consuming',
 };
