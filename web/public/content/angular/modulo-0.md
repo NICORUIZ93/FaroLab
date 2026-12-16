@@ -4,6 +4,12 @@
 
 En cada ejemplo ves, en orden, lo que haces y lo que responde la terminal. En tu computador los números de versión pueden ser más nuevos y el tiempo de cada comando cambia.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Angular (TypeScript)**. Escribes el código en **VS Code**, en archivos `.ts` y `.html` (nunca `.txt`), y levantas la app con `ng serve` desde la terminal. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Node.js y npm · Básico · 15 min

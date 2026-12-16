@@ -3,6 +3,12 @@
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** **Es dueño único de SQL y modelado relacional.**
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **SQL**. Escribes las consultas en archivos `.sql` desde un editor como VS Code y las ejecutas en un cliente como **DB Browser for SQLite** o con `sqlite3` en la terminal. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es una tabla, una fila y una columna (tu primera libreta digital) · Básico · 35 min

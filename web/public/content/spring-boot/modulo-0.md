@@ -4,6 +4,12 @@
 
 **Para practicar:** todo el curso construye un solo proyecto, `reparto-api`: la API de pedidos de una empresa de domicilios. Lo creas en el tema 4 dentro de tu carpeta personal (`~/reparto-api`). Ejecuta los comandos desde esa carpeta (en Windows, `gradlew` en vez de `./gradlew`).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en archivos `.java`, y el proyecto se ejecuta con `mvn` o `./gradlew`. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

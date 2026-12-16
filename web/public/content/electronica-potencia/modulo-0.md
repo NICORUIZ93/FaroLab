@@ -7,6 +7,12 @@
 
 ---
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
+
 ## Mapa del curso (M1–M9)
 
 La electrónica de potencia procesa energía eléctrica mediante **conmutación** (estados ON/OFF de baja pérdida) y **almacenamiento temporal** en inductores y capacitores. Este curso avanza desde el dispositivo físico hasta un proyecto integrador completo:

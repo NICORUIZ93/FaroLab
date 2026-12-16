@@ -137,6 +137,12 @@ Energía infinita, pero potencia media finita (\(A^2/2\)).
 #### Detecta el error
 Un compañero calculó la energía de \(u(t)\) integrando solo de \(0\) a \(1\). Explica por qué el escalón es señal de potencia, no de energía.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
+
 ## Resumen de fórmulas
 \(E = \int_{-\infty}^\infty \lvert x(t)\rvert^2\,dt\), \(P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}\lvert x(t)\rvert^2\,dt\).
 

@@ -2,6 +2,12 @@
 
 **Objetivo:** pasar de cero experiencia a escribir, compilar y ejecutar programas reales en **Java 25 LTS** que guardan datos tipados, operan dinero con exactitud en centavos, toman decisiones limpias, repiten tareas con bucles, organizan lógica en métodos reutilizables y protegen arreglos contra mutaciones accidentales.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en archivos `.java` (nunca `.txt`), y lo compilas y ejecutas con el JDK. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es un programa y tu primer saludo en pantalla · Fundamentos · 35 min

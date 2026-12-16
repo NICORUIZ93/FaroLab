@@ -1,5 +1,12 @@
 # Módulo 0: Tus primeros pasos en Dart: hablar con la computadora desde cero
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Flutter (Dart)**. Escribes el código en **VS Code** o **Android Studio**, en archivos `.dart`, y corres la app con `flutter run`. Lo que debes instalar está más abajo en este módulo.
+
+
 > **Objetivo del módulo:** Instalar **Flutter 3.50.1 + Dart 3.14.0** desde cero, crear la carpeta viva del curso `~/labs/flutter/aurora-app` y dominar variables, colecciones, funciones con etiquetas y **Null Safety** sin congelarse en errores básicos.
 
 ---

@@ -4,6 +4,12 @@
 
 **Para practicar:** crea una carpeta `reparto` en tu escritorio, ábrela en tu editor, crea el archivo que diga cada ejemplo (por ejemplo `Reparto.java`), copia el código completo y en la terminal ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. El tema 5 explica cómo instalar Java 25 si aún no lo tienes.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en archivos `.java` (nunca `.txt`), y lo compilas y ejecutas con el JDK. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Código limpio (clean code) · Básico · 15 min

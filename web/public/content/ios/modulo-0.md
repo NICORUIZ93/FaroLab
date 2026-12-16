@@ -6,6 +6,12 @@
 
 **Para practicar:** un paquete nuevo `ruta-bodega` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Swift** y se trabaja en **Xcode** (solo en Mac), no en VS Code. El código va en archivos `.swift` y se ejecuta con el botón de reproducir de Xcode. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Opcionales: datos que pueden faltar, sin forzar nada · Básico · 45 min

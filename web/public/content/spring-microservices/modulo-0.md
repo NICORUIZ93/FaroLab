@@ -14,6 +14,12 @@
 
 Los comandos son los mismos en Windows, macOS y Linux; en Windows escribe `gradlew.bat` donde aquí dice `./gradlew`. La primera vez que ejecutes `./gradlew`, Gradle descarga sus dependencias: tarda unos minutos.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en archivos `.java`, y el proyecto se ejecuta con `mvn` o `./gradlew`. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

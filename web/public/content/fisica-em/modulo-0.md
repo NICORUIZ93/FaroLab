@@ -8,6 +8,12 @@ Todo lo eléctrico empieza aquí: unas partículas tienen una propiedad llamada 
 
 > 📖 **Lee en tu libro:** capítulo 1 (en el PDF, capítulo 23), secciones 1.1 a 1.7, páginas 2–24 del índice (**PDF 10–32**).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca código, es **Python**: lo escribes en VS Code en archivos `.py` y lo ejecutas con `python3 archivo.py`.
+
 ## Aprende construyendo
 
 ### Tema 1: La carga eléctrica y cómo se mueve en los materiales · Básico · 30 min

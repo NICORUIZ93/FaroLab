@@ -3,6 +3,12 @@
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña fundamentos de Python (`python`) ni administración básica Linux (`linux`).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se trabaja en la **terminal** y con **Python**. Los scripts van en un editor como VS Code, en archivos `.py` (nunca `.txt`), y se ejecutan con `python3 archivo.py`; los comandos de laboratorio (Nmap, Docker) van directo en la terminal. Lo que debes instalar está más abajo en este módulo.
+
 ## Objetivos de aprendizaje
 - Instalar desde cero Python 3, curl, Nmap y Docker en Windows, macOS o Linux y comprobar su funcionamiento.
 - Entender cómo representa el computador los datos (bits, bytes, binario, hexadecimal), procesos y permisos Linux.

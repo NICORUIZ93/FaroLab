@@ -20,6 +20,12 @@ Si el comando de comprobación imprime un número de versión (por ejemplo `2.x.
 
 > 📖 **Lee en tu libro:** Lay, capítulo 1, sección 1.3, y capítulo 6, secciones 6.1 y 6.2 (PDF 42–51 y 348–364).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca código, es **Python**: lo escribes en VS Code en archivos `.py` y lo ejecutas con `python3 archivo.py`.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es un vector y cómo se opera · Básico · 35 min

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo empezar a programar desde cero</title>
+<style>
+  :root{
+    --bg:#030711; --panel:#0b1324; --border:#1d3350; --text:#e5edf7; --muted:#9fb3cc;
+    --accent:#34d399; --accent2:#38bdf8; --warn:#fbbf24; --code:#0a1830; --codebd:#1e3a5f;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f6fb; --panel:#ffffff; --border:#d7deea; --text:#111827; --muted:#52627a;
+           --accent:#059669; --accent2:#0369a1; --warn:#b45309; --code:#0f172a; --codebd:#1e293b; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:16px}
+  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .1em}
+  .sub{color:var(--muted);font-size:1.05rem;margin:0 0 28px}
+  h2{font-size:1.35rem;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--border)}
+  h3{font-size:1.08rem;margin:22px 0 6px;color:var(--accent2)}
+  p{margin:10px 0}
+  a{color:var(--accent2)}
+  code{background:var(--code);color:#e8f0ff;border:1px solid var(--codebd);border-radius:5px;
+    padding:1px 6px;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+  pre{background:var(--code);border:1px solid var(--codebd);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:none;padding:0;color:#dbe7ff;font-size:.88rem;line-height:1.5}
+  .step{display:flex;gap:14px;margin:18px 0;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#04120b;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+  .step > div{flex:1;min-width:0}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .tip{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:14px 0}
+  .warn{border-left:3px solid var(--warn);padding:10px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:14px 0}
+  .tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+  .tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--border);
+    border-radius:8px 8px 0 0;padding:8px 16px;cursor:pointer;font-size:.95rem;font-weight:600}
+  .tabs button.on{color:var(--text);border-bottom-color:var(--panel);background:var(--code)}
+  .panel{border:1px solid var(--border);border-radius:0 10px 10px 10px;padding:4px 18px 14px;background:var(--code)}
+  .panel[hidden]{display:none}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel);color:var(--accent2)}
+  ul{margin:8px 0;padding-left:22px} li{margin:4px 0}
+  .big{font-size:1.05rem}
+  kbd{background:var(--panel);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Cómo empezar a programar desde cero</h1>
+<p class="sub">Si nunca has escrito código, empieza aquí. Esta guía te deja listo para seguir cualquier curso: qué programa usar, cómo escribir y guardar tu código, y cómo ejecutarlo. Sirve para Windows, macOS y Linux.</p>
+
+<div class="card big">
+Para programar solo necesitas <strong>dos cosas</strong>:
+<ul>
+<li><strong>Un editor de código:</strong> el programa donde escribes. Es como un procesador de texto, pero pensado para código.</li>
+<li><strong>Una terminal:</strong> una ventana donde escribes comandos para que el computador <em>ejecute</em> lo que programaste.</li>
+</ul>
+Nada más. Vamos paso a paso.
+</div>
+
+<h2>Lo primero: tu código NO va en un «.txt»</h2>
+<p>Un archivo de código es un archivo de texto, sí, pero con una <strong>extensión</strong> especial que le dice al computador en qué lenguaje está escrito. La extensión son las letras después del punto en el nombre del archivo:</p>
+<ul>
+<li><code>hola<strong>.py</strong></code> → un programa de <strong>Python</strong></li>
+<li><code>app<strong>.js</strong></code> → <strong>JavaScript</strong>; <code>App<strong>.java</strong></code> → <strong>Java</strong>; <code>main<strong>.swift</strong></code> → <strong>Swift</strong> (iOS)</li>
+<li><code>notas<strong>.md</strong></code> → texto con formato (Markdown); <code>config<strong>.yaml</strong></code> → configuración</li>
+</ul>
+<div class="warn"><strong>Por eso un <code>.txt</code> no sirve:</strong> el computador no sabría que es un programa. Si guardas tu código como <code>hola.txt</code>, al intentar ejecutarlo no funcionará. Siempre usa la extensión del lenguaje del curso. El editor que instalarás guarda con la extensión correcta sin que tengas que preocuparte.</div>
+
+<h2>Paso 1 · Instala tu editor</h2>
+<p>Para casi todos los cursos usarás <strong>Visual Studio Code</strong> (VS Code). Es gratis, de Microsoft, y el más usado del mundo. (La excepción es iOS, que usa <strong>Xcode</strong>; lo verás en la tabla del final.)</p>
+<div class="tabs" data-group="os">
+  <button class="on" data-os="win">Windows</button>
+  <button data-os="mac">macOS</button>
+  <button data-os="lin">Linux</button>
+</div>
+<div class="panel" data-os="win">
+  <p>Entra a <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>, descarga el instalador de Windows y ábrelo. Deja todas las opciones por defecto y, cuando aparezca, marca la casilla <em>«Agregar a PATH»</em>. Al terminar, busca «Visual Studio Code» en el menú Inicio.</p>
+</div>
+<div class="panel" data-os="mac" hidden>
+  <p>Entra a <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>, descarga la versión para Mac, descomprime el archivo y arrastra <strong>Visual Studio Code</strong> a tu carpeta <em>Aplicaciones</em>. Ábrelo desde Launchpad.</p>
+</div>
+<div class="panel" data-os="lin" hidden>
+  <p>En Ubuntu/Debian puedes instalarlo desde la terminal (más abajo verás cómo abrirla):</p>
+  <pre><code>sudo snap install code --classic</code></pre>
+  <p>O descarga el paquete <code>.deb</code> desde <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> y ábrelo con doble clic.</p>
+</div>
+<p>Al abrir VS Code por primera vez verás un panel de bienvenida. No necesitas configurar nada todavía.</p>
+
+<h2>Paso 2 · Crea tu carpeta y tu primer archivo</h2>
+<div class="step"><div class="num">1</div><div>
+  <strong>Crea una carpeta para tu trabajo.</strong> En tu computador, crea una carpeta nueva, por ejemplo <code>cursos</code>, en tu escritorio o en tu carpeta de documentos. Ahí vivirá todo tu código.
+</div></div>
+<div class="step"><div class="num">2</div><div>
+  <strong>Ábrela en VS Code.</strong> En VS Code: menú <em>Archivo → Abrir carpeta…</em> (o <em>File → Open Folder…</em>) y elige la carpeta que creaste. Verás su nombre en la barra lateral izquierda.
+</div></div>
+<div class="step"><div class="num">3</div><div>
+  <strong>Crea el archivo.</strong> En esa barra lateral, pasa el mouse sobre el nombre de la carpeta y haz clic en el icono de «archivo nuevo» (una hoja con un +). Escribe el nombre <em>con su extensión</em>, por ejemplo <code>hola.py</code>, y pulsa <kbd>Enter</kbd>.
+</div></div>
+<div class="step"><div class="num">4</div><div>
+  <strong>Escribe y guarda.</strong> Escribe tu código en el panel grande de la derecha. Guarda con <kbd>Ctrl</kbd>+<kbd>S</kbd> (en Mac <kbd>⌘</kbd>+<kbd>S</kbd>). Un punto al lado del nombre del archivo significa «sin guardar».
+</div></div>
+
+<h2>Paso 3 · La terminal: dónde ejecutas tu código</h2>
+<p>La terminal es una ventana donde escribes comandos de texto. Escribir el código no lo ejecuta; la terminal es la que lo pone a correr. Lo más cómodo es usar la terminal <strong>que viene dentro de VS Code</strong>: menú <em>Terminal → Nueva terminal</em> (o <em>Terminal → New Terminal</em>). Se abre abajo, ya ubicada en tu carpeta.</p>
+<p>También puedes abrir la terminal del sistema por separado:</p>
+<div class="tabs" data-group="os">
+  <button class="on" data-os="win">Windows</button>
+  <button data-os="mac">macOS</button>
+  <button data-os="lin">Linux</button>
+</div>
+<div class="panel" data-os="win">
+  <p>Pulsa <kbd>Win</kbd>, escribe <strong>PowerShell</strong> y ábrelo. Para moverte a tu carpeta usa <code>cd</code> (del inglés <em>change directory</em>, «cambiar de carpeta»):</p>
+  <pre><code>cd Desktop\cursos</code></pre>
+</div>
+<div class="panel" data-os="mac" hidden>
+  <p>Abre <strong>Spotlight</strong> con <kbd>⌘</kbd>+<kbd>Espacio</kbd>, escribe <strong>Terminal</strong> y ábrela. Para moverte a tu carpeta:</p>
+  <pre><code>cd Desktop/cursos</code></pre>
+</div>
+<div class="panel" data-os="lin" hidden>
+  <p>Abre <strong>Terminal</strong> desde tus aplicaciones (o con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). Para moverte a tu carpeta:</p>
+  <pre><code>cd Escritorio/cursos</code></pre>
+</div>
+<div class="tip">Comandos útiles en cualquier sistema: <code>ls</code> (o <code>dir</code> en PowerShell) lista los archivos de la carpeta actual; <code>cd ..</code> sube un nivel; escribe las primeras letras de un nombre y pulsa <kbd>Tab</kbd> para que se complete solo.</div>
+
+<h2>Paso 4 · Tu primer programa, de principio a fin</h2>
+<p>Vamos a escribir y ejecutar un programa de Python de una línea. (Para seguirlo necesitas Python instalado; cada curso que use Python te dice cómo instalarlo en su Módulo 0.)</p>
+<div class="step"><div class="num">1</div><div>En VS Code, crea el archivo <code>hola.py</code> como en el Paso 2.</div></div>
+<div class="step"><div class="num">2</div><div>Escribe exactamente esto dentro y guarda:
+<pre><code>print("Hola, mundo")</code></pre></div></div>
+<div class="step"><div class="num">3</div><div>Abre la terminal en VS Code (<em>Terminal → Nueva terminal</em>) y escribe:
+<pre><code>python3 hola.py</code></pre>
+En Windows, si <code>python3</code> no funciona, prueba <code>python hola.py</code>.</div></div>
+<div class="step"><div class="num">4</div><div>Pulsa <kbd>Enter</kbd>. Debes ver en la terminal:
+<pre><code>Hola, mundo</code></pre>
+¡Eso es ejecutar un programa! Escribiste una instrucción, la guardaste en un archivo con su extensión, y la terminal la corrió.</div></div>
+<div class="tip">El patrón es siempre el mismo: <strong>escribes</strong> en el editor → <strong>guardas</strong> → <strong>ejecutas</strong> en la terminal con el comando del lenguaje (<code>python3</code> para Python, <code>node</code> para JavaScript, etc.). Cada curso te da el comando exacto.</div>
+
+<h2>Según tu curso: herramienta y cómo ejecutar</h2>
+<p>Todos los cursos se escriben en VS Code (salvo iOS). Lo que cambia es la extensión del archivo y el comando para ejecutar:</p>
+<table>
+<tr><th>Tipo de curso</th><th>Archivos</th><th>Cómo se ejecuta</th></tr>
+<tr><td>Python (ciberseguridad, cálculo, física, circuitos I…)</td><td><code>.py</code></td><td><code>python3 archivo.py</code> en la terminal</td></tr>
+<tr><td>Terminal / nube (Linux, Docker, Kubernetes, Cloud)</td><td><code>.sh</code>, <code>.yaml</code></td><td>comandos directos en la terminal</td></tr>
+<tr><td>Bases de datos (SQL)</td><td><code>.sql</code></td><td>un cliente como <a href="https://sqlitebrowser.org/" target="_blank" rel="noopener">DB Browser for SQLite</a>, o <code>sqlite3</code> en la terminal</td></tr>
+<tr><td>Java (Java, Clean Code, Spring)</td><td><code>.java</code></td><td>el JDK; en Spring, con <code>mvn</code> o <code>./gradlew</code>. Muchos usan <a href="https://www.jetbrains.com/idea/" target="_blank" rel="noopener">IntelliJ IDEA</a> en vez de VS Code</td></tr>
+<tr><td>Web (Angular)</td><td><code>.ts</code>, <code>.html</code></td><td>Node.js; se levanta con <code>ng serve</code></td></tr>
+<tr><td>Apps móviles (Flutter)</td><td><code>.dart</code></td><td>el SDK de Flutter; se corre con <code>flutter run</code></td></tr>
+<tr><td>iOS</td><td><code>.swift</code></td><td><strong>Xcode</strong> (solo en Mac); se ejecuta con el botón ▶ de Xcode</td></tr>
+<tr><td>Matemáticas y electrónica teórica</td><td>papel y lápiz</td><td>no se programa: se resuelve con lápiz, papel y una calculadora científica</td></tr>
+</table>
+<p>El Módulo 0 de cada curso te dice exactamente qué instalar para ese curso y cómo comprobarlo.</p>
+
+<h2>Si algo falla</h2>
+<table>
+<tr><th>Lo que ves</th><th>Qué significa y qué hacer</th></tr>
+<tr><td><code>command not found</code> / <code>no se reconoce como comando</code></td><td>El programa (Python, Node…) no está instalado o no está en el PATH. Reinstala siguiendo el Módulo 0 y <strong>cierra y vuelve a abrir la terminal</strong> después de instalar.</td></tr>
+<tr><td><code>No such file or directory</code> / <code>no se encuentra el archivo</code></td><td>No estás en la carpeta del archivo, o escribiste mal el nombre. Usa <code>ls</code> (o <code>dir</code>) para ver qué archivos hay, y <code>cd</code> para entrar a la carpeta correcta.</td></tr>
+<tr><td>El programa no hace nada / error de sintaxis</td><td>Revisa que copiaste el código tal cual, sin cambiar comillas, sangrías ni mayúsculas. En Python la sangría (los espacios al inicio de la línea) importa.</td></tr>
+<tr><td>Guardaste pero no cambia nada al ejecutar</td><td>Seguramente no guardaste: pulsa <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>S</kbd>. Si el nombre del archivo tiene un punto al lado, está sin guardar.</td></tr>
+</table>
+
+<div class="card" style="margin-top:34px">
+<strong>En resumen:</strong> instala VS Code, crea una carpeta y ábrela, crea tu archivo con la extensión del lenguaje (no <code>.txt</code>), escribe y guarda, y ejecútalo desde la terminal con el comando del curso. A partir de ahí, cada módulo te dice qué escribir y qué deberías ver.
+</div>
+
+</div>
+<script>
+  document.querySelectorAll('.tabs').forEach(function(tabs){
+    tabs.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var os = btn.dataset.os;
+        document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.os === os); });
+        document.querySelectorAll('.panel[data-os]').forEach(function(p){ p.hidden = (p.dataset.os !== os); });
+      });
+    });
+  });
+</script>
+</body>
+</html>

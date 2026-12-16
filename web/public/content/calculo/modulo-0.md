@@ -20,6 +20,12 @@ El límite es la herramienta que permite hablar de «instantáneo» y de «infin
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), capítulo 1 completo (PDF 60–110), la sección 3.5 (PDF 216–226) y el límite del número e en 5.5 (PDF 384).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca código, es **Python**: lo escribes en VS Code en archivos `.py` y lo ejecutas con `python3 archivo.py`.
+
 ## Aprende construyendo
 
 ### Tema 1: Del problema de la velocidad instantánea al límite · Básico · 25 min

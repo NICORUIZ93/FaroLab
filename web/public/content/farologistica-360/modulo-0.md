@@ -1,5 +1,12 @@
 # Módulo 0: Producto, operación y alcance
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este proyecto integra **Java** (backend) y **Dart/Flutter** (app). El código va en VS Code o IntelliJ, en archivos `.java` y `.dart`. Lo que debes instalar está más abajo en este módulo.
+
+
 > **Avance del proyecto: 0 % → 10 %** — Partes de una carpeta vacía, preparas todas las herramientas en tu equipo, creas el espacio de trabajo Gradle y dejas lista la máquina de estados del pedido (`EstadoPedido`).
 
 ### Tema 1: Personas usuarias y límites de acceso · Fundamentos · 25 min

@@ -4,6 +4,12 @@
 
 No necesitas cuenta de AWS, tarjeta de crédito ni conocimientos previos de nube. Necesitas **Docker** (Docker Desktop en Windows y macOS, Docker Engine en Linux) y una terminal. Trabajas en `~/labs/cloud/aurora`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se trabaja en la **terminal** con sus comandos; los archivos de configuración (`.yaml`, `.json`) se editan en VS Code. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es la nube y qué es Floci · Básico · 35 min

@@ -54,6 +54,12 @@ pista: Es el área de un rectángulo de altura 2 y base 3.
 solucion: \(2 \cdot (3 - 0) = 6\).
 ```
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca código, es **Python**: lo escribes en VS Code en archivos `.py` y lo ejecutas con `python3 archivo.py`.
+
 ## Aprende construyendo
 
 ### Tema 1: Sistemas de unidades y prefijos · Básico · 20 min

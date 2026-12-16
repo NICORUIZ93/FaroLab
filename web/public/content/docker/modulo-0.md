@@ -4,6 +4,12 @@
 
 Todo el curso está probado con **Docker Engine 29.10** y **Docker Compose v5.8**. Todo el curso trabaja en una sola carpeta, `~/labs/docker/aurora`, donde irás armando la pila de la **Tienda Aurora** (una tienda en línea de ejemplo): una API, su base de datos y un servidor web. Cada salida que ves aquí es la que dio la terminal al ejecutar el ejemplo.
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se trabaja en la **terminal** con sus comandos; los archivos de configuración (`.yaml`, `.json`) se editan en VS Code. Lo que debes instalar está más abajo en este módulo.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es Docker: imagen, contenedor y motor · Fundamentos · 30 min

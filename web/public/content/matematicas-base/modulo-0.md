@@ -20,6 +20,12 @@ En este capítulo dominas las cuatro operaciones con números negativos y con fr
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 2, secciones 2.1, 2.2 y 2.8 (PDF 64–79 y 114–122).
 
+## Cómo empezar aquí
+
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+
+Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
+
 ## Aprende construyendo
 
 ### Tema 1: Números negativos y la recta real · Básico · 30 min
