@@ -1108,4 +1108,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios06-consultas': 'SwiftData: consultas con #Predicate y @Query',
   'ios06-relaciones': 'SwiftData: relaciones y reglas de borrado',
   'ios06-migraciones': 'SwiftData: migrar de la versión 1 a la 2',
+  'ios07-publicadores': 'Combine: publicador, suscriptor y cancelable',
+  'ios07-operadores': 'Combine: debounce y switchToLatest',
+  'ios07-memoria': 'Combine: referencias circulares y [weak self]',
+  'ios07-puentes': 'Combine y async/await: los dos puentes',
 };

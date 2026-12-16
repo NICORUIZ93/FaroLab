@@ -96,5 +96,19 @@
   "quitar": [
    "Picked up"
   ]
+ },
+ "7": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Computing",
+   "Building",
+   "Compiling",
+   "Build complete"
+  ],
+  "quitar": [
+   "Picked up"
+  ]
  }
 }
