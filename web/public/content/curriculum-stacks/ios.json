@@ -480,12 +480,12 @@
      "courseSources": []
     },
     {
-     "title": "Composición y vistas, en el simulador",
+     "title": "Composición y vistas: cada estado de la pantalla",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 4,
-      "fragment": "tema-4-composicion-y-vistas-en-el-simulador"
+      "fragment": "tema-4-composicion-y-vistas-cada-estado-de-la-pantalla"
      },
      "sources": [],
      "courseSources": []

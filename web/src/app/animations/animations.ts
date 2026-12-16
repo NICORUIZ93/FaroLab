@@ -205,6 +205,7 @@ import { IOS04_ACTORES, IOS04_ASYNC_AWAIT, IOS04_GRUPOS, IOS04_SENDABLE, IOS04_S
 import { IOS05_ERRORES, IOS05_GET_CODABLE, IOS05_PANTALLA, IOS05_REINTENTOS } from './codigo-vivo/ios-m05';
 import { IOS06_CONSULTAS, IOS06_MIGRACIONES, IOS06_MODEL_CONTEXT, IOS06_RELACIONES } from './codigo-vivo/ios-m06';
 import { IOS07_MEMORIA, IOS07_OPERADORES, IOS07_PUBLICADORES, IOS07_PUENTES } from './codigo-vivo/ios-m07';
+import { IOS08_CAPAS, IOS08_COMPOSICION, IOS08_DOMINIO, IOS08_VIEW_MODEL } from './codigo-vivo/ios-m08';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1326,4 +1327,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios07-operadores': { title: ANIMATION_TITLES['ios07-operadores'], component: CodigoVivoComponent, inputs: { config: IOS07_OPERADORES } },
   'ios07-memoria': { title: ANIMATION_TITLES['ios07-memoria'], component: CodigoVivoComponent, inputs: { config: IOS07_MEMORIA } },
   'ios07-puentes': { title: ANIMATION_TITLES['ios07-puentes'], component: CodigoVivoComponent, inputs: { config: IOS07_PUENTES } },
+  'ios08-view-model': { title: ANIMATION_TITLES['ios08-view-model'], component: CodigoVivoComponent, inputs: { config: IOS08_VIEW_MODEL } },
+  'ios08-dominio': { title: ANIMATION_TITLES['ios08-dominio'], component: CodigoVivoComponent, inputs: { config: IOS08_DOMINIO } },
+  'ios08-capas': { title: ANIMATION_TITLES['ios08-capas'], component: CodigoVivoComponent, inputs: { config: IOS08_CAPAS } },
+  'ios08-composicion': { title: ANIMATION_TITLES['ios08-composicion'], component: CodigoVivoComponent, inputs: { config: IOS08_COMPOSICION } },
 };

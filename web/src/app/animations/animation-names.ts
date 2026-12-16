@@ -1112,4 +1112,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios07-operadores': 'Combine: debounce y switchToLatest',
   'ios07-memoria': 'Combine: referencias circulares y [weak self]',
   'ios07-puentes': 'Combine y async/await: los dos puentes',
+  'ios08-view-model': 'MVVM: el view model se prueba sin vista',
+  'ios08-dominio': 'Dominio: el caso de uso aplica la regla',
+  'ios08-capas': 'Capas como módulos y prueba de arquitectura',
+  'ios08-composicion': 'Raíz de composición y estados de la vista',
 };
