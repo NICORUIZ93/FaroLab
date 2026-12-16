@@ -4402,8 +4402,8 @@
         "fragment": "tema-2-concurrencia-estructurada-grupos-cancelacion-y-tiempo-limite"
       },
       {
-        "title": "Actores: carreras de datos, ThreadSanitizer y reentrancia",
-        "fragment": "tema-3-actores-carreras-de-datos-threadsanitizer-y-reentrancia"
+        "title": "Actores: carreras de datos y reentrancia",
+        "fragment": "tema-3-actores-carreras-de-datos-y-reentrancia"
       },
       {
         "title": "Sendable, @MainActor y la concurrencia estricta de Swift 6",

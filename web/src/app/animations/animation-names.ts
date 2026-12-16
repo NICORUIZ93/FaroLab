@@ -1095,4 +1095,9 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios03-hojas': 'SwiftUI: hojas y avisos que dependen de un dato',
   'ios03-tabview': 'SwiftUI: TabView con una pila por pestaña',
   'ios03-enlaces': 'SwiftUI: de una URL a un camino de navegación',
+  'ios04-async-await': 'Swift: async/await, una tras otra y a la vez',
+  'ios04-grupos': 'Swift: grupos de tareas, cancelación y tiempo límite',
+  'ios04-actores': 'Swift: actores y reentrancia',
+  'ios04-sendable': 'Swift 6: Sendable y @MainActor',
+  'ios04-streams': 'Swift: AsyncStream, valores que llegan con el tiempo',
 };

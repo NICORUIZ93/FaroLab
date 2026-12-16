@@ -250,12 +250,12 @@
      "courseSources": []
     },
     {
-     "title": "Actores: carreras de datos, ThreadSanitizer y reentrancia",
+     "title": "Actores: carreras de datos y reentrancia",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-actores-carreras-de-datos-threadsanitizer-y-reentrancia"
+      "fragment": "tema-3-actores-carreras-de-datos-y-reentrancia"
      },
      "sources": [],
      "courseSources": []

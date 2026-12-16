@@ -201,6 +201,7 @@ import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00
 import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, IOS01_VIEW_COMPOSICION } from './codigo-vivo/ios-m01';
 import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from './codigo-vivo/ios-m02';
 import { IOS03_ENLACES, IOS03_HOJAS, IOS03_STACK, IOS03_TABVIEW } from './codigo-vivo/ios-m03';
+import { IOS04_ACTORES, IOS04_ASYNC_AWAIT, IOS04_GRUPOS, IOS04_SENDABLE, IOS04_STREAMS } from './codigo-vivo/ios-m04';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1305,4 +1306,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios03-hojas': { title: ANIMATION_TITLES['ios03-hojas'], component: CodigoVivoComponent, inputs: { config: IOS03_HOJAS } },
   'ios03-tabview': { title: ANIMATION_TITLES['ios03-tabview'], component: CodigoVivoComponent, inputs: { config: IOS03_TABVIEW } },
   'ios03-enlaces': { title: ANIMATION_TITLES['ios03-enlaces'], component: CodigoVivoComponent, inputs: { config: IOS03_ENLACES } },
+  'ios04-async-await': { title: ANIMATION_TITLES['ios04-async-await'], component: CodigoVivoComponent, inputs: { config: IOS04_ASYNC_AWAIT } },
+  'ios04-grupos': { title: ANIMATION_TITLES['ios04-grupos'], component: CodigoVivoComponent, inputs: { config: IOS04_GRUPOS } },
+  'ios04-actores': { title: ANIMATION_TITLES['ios04-actores'], component: CodigoVivoComponent, inputs: { config: IOS04_ACTORES } },
+  'ios04-sendable': { title: ANIMATION_TITLES['ios04-sendable'], component: CodigoVivoComponent, inputs: { config: IOS04_SENDABLE } },
+  'ios04-streams': { title: ANIMATION_TITLES['ios04-streams'], component: CodigoVivoComponent, inputs: { config: IOS04_STREAMS } },
 };
