@@ -2,7 +2,7 @@
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este proyecto integra **Java** (backend) y **Dart/Flutter** (app). El código va en VS Code o IntelliJ, en archivos `.java` y `.dart`. Lo que debes instalar está más abajo en este módulo.
 

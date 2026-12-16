@@ -232,13 +232,17 @@ Nada más. Vamos paso a paso.
       });
     });
   });
+  function abrirStack(k){
+    if (!document.querySelector('.stabs button[data-stack="'+k+'"]')) return;
+    document.querySelectorAll('.stabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.stack === k); });
+    document.querySelectorAll('.spanel[data-stack]').forEach(function(p){ p.hidden = (p.dataset.stack !== k); });
+  }
   document.querySelectorAll('.stabs button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var k = btn.dataset.stack;
-      document.querySelectorAll('.stabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.stack === k); });
-      document.querySelectorAll('.spanel[data-stack]').forEach(function(p){ p.hidden = (p.dataset.stack !== k); });
-    });
+    btn.addEventListener('click', function(){ abrirStack(btn.dataset.stack); });
   });
+  // Abrir la pestaña que pida la URL (#java, #py, …) y llevar la vista al bloque.
+  var hash = (location.hash || '').replace('#','');
+  if (hash){ abrirStack(hash); var sec = document.querySelector('.stabs'); if (sec) sec.scrollIntoView({block:'start'}); }
 </script>
 </body>
 </html>

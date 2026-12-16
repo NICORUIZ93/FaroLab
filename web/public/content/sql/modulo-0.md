@@ -5,7 +5,7 @@
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#sql)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso usa **SQL**. Escribes las consultas en archivos `.sql` desde un editor como VS Code y las ejecutas en un cliente como **DB Browser for SQLite** o con `sqlite3` en la terminal. Lo que debes instalar está más abajo en este módulo.
 

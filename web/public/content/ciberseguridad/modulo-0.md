@@ -5,7 +5,7 @@
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#py)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso se trabaja en la **terminal** y con **Python**. Los scripts van en un editor como VS Code, en archivos `.py` (nunca `.txt`), y se ejecutan con `python3 archivo.py`; los comandos de laboratorio (Nmap, Docker) van directo en la terminal. Lo que debes instalar está más abajo en este módulo.
 

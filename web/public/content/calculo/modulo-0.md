@@ -22,7 +22,7 @@ El límite es la herramienta que permite hablar de «instantáneo» y de «infin
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#py)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca código, es **Python**: lo escribes en VS Code en archivos `.py` y lo ejecutas con `python3 archivo.py`.
 

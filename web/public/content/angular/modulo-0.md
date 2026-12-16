@@ -6,7 +6,7 @@ En cada ejemplo ves, en orden, lo que haces y lo que responde la terminal. En tu
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#web)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso usa **Angular (TypeScript)**. Escribes el código en **VS Code**, en archivos `.ts` y `.html` (nunca `.txt`), y levantas la app con `ng serve` desde la terminal. Lo que debes instalar está más abajo en este módulo.
 

@@ -2,7 +2,7 @@
 
 ## Cómo empezar aquí
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#flutter)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso usa **Flutter (Dart)**. Escribes el código en **VS Code** o **Android Studio**, en archivos `.dart`, y corres la app con `flutter run`. Lo que debes instalar está más abajo en este módulo.
 
