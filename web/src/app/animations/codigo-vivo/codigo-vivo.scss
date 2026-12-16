@@ -103,6 +103,14 @@
 .cv-salida-text { flex: 1; margin: 0; padding: 14px 16px; color: #e6ebf3; font: 400 14px/1.6 var(--font-mono, ui-monospace, monospace); font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cv-salida-cmd { color: #7ee0b0; }
 .cv-salida-err { color: #ff8f8f; }
+
+// Panel de captura real del simulador de iPhone
+.cv-iphone { display: flex; flex-direction: column; border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; background: var(--bg-subtle, #f3f5f8); }
+.cv-iphone-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--cv-line); background: var(--bg-elevated, #fff); }
+.cv-iphone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent, #5b4df0); flex: none; }
+.cv-iphone-title { color: var(--text-secondary, #55607a); font: 600 12.5px/1.2 var(--font-sans, system-ui, sans-serif); }
+.cv-iphone-screen { flex: 1; display: grid; place-items: center; padding: 20px; }
+.cv-iphone-shot { max-width: 100%; max-height: 440px; width: auto; height: auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(18, 20, 36, 0.14); background: #fff; }
 .cv-empty { flex: 1; display: grid; place-items: center; padding: 18px; color: #6b7486; font-size: 15px; text-align: center; }
 
 .cv-caption { margin: 0; min-height: 3em; font: 500 17px/1.5 var(--font-sans, sans-serif); }

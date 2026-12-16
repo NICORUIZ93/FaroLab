@@ -64,6 +64,12 @@ export interface LiveStep {
    * la terminal con el comando y lo que imprimió, en vez del navegador.
    */
   output?: { cmd: string; lines: string[] };
+  /**
+   * Captura real de la pantalla (simulador de iPhone): a la derecha se ve el
+   * resultado renderizado dentro de un marco de iPhone, en vez de la terminal.
+   * `caption` describe qué se observa.
+   */
+  captura?: string;
 }
 
 export interface LiveCodeConfig {

@@ -9,7 +9,17 @@
       <pre class="cv-code" [attr.aria-label]="'Contenido de ' + step().active"><code>@for (line of lines(); track $index) {<span class="cv-line" [class.changed]="line.changed"><span class="cv-n" aria-hidden="true">{{ isTerminal() ? '' : line.n }}</span>@if (line.edit) {<span class="cv-text">{{ line.edit.prefix }}<input class="cv-input" type="text" [value]="value()" (input)="onInput($event)" [attr.maxlength]="step().edit?.maxLength ?? 40" [attr.aria-label]="step().edit?.label" [style.width.ch]="value().length + 1" spellcheck="false" autocomplete="off" />{{ line.edit.suffix }}</span>} @else if (isTerminal()) {<span class="cv-text">{{ line.text }}</span>} @else {<span class="cv-text" [innerHTML]="line.html"></span>}</span>}</code></pre>
     </div>
 
-    @if (step().output; as out) {
+    @if (step().captura; as cap) {
+    <div class="cv-iphone" aria-label="Lo que se ve en el iPhone">
+      <div class="cv-iphone-bar" aria-hidden="true">
+        <span class="cv-iphone-dot"></span>
+        <span class="cv-iphone-title">Simulador · iPhone</span>
+      </div>
+      <div class="cv-iphone-screen">
+        <img class="cv-iphone-shot" [src]="cap" alt="Pantalla del simulador de iPhone con el resultado de este paso" loading="lazy" />
+      </div>
+    </div>
+    } @else if (step().output; as out) {
     <div class="cv-salida" aria-label="Lo que se ve en la terminal">
       <div class="cv-salida-bar" aria-hidden="true">Terminal</div>
       <pre class="cv-salida-text"><span class="cv-salida-cmd">$ {{ out.cmd }}</span>@for (l of out.lines; track $index) {
