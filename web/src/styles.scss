@@ -43,9 +43,9 @@
   --grad: #171717;
   --transition: 0.15s ease;
 
-  --font-display: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
   --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
   --font-reading: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
@@ -133,8 +133,9 @@ body {
 
 h1, h2, h3, h4, .serif {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 code, kbd, samp, pre, .mono { font-family: var(--font-mono); }
