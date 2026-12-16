@@ -109,11 +109,14 @@ jobs:
       # Autenticar en Docker Hub (si hay secretos) evita el bloqueo por límite de
       # descargas de la IP compartida del runner al bajar la imagen de Floci.
       - name: Iniciar sesión en Docker Hub
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' }}
+        env:
+          DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        if: ${{ env.DH_USER != '' }}
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username: ${{ env.DH_USER }}
+          password: ${{ env.DH_TOKEN }}
 
       - name: Start Floci and bootstrap local cloud resources
         run: |
