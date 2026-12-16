@@ -31,7 +31,7 @@
   .step{display:flex;gap:14px;margin:18px 0;align-items:flex-start}
   .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#04120b;
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
-  .step > div{flex:1;min-width:0}
+  .step > div:last-child{flex:1;min-width:0}
   .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
   .tip{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:14px 0}
   .warn{border-left:3px solid var(--warn);padding:10px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:14px 0}
@@ -52,7 +52,12 @@
   th{background:var(--panel);color:var(--accent2)}
   ul{margin:8px 0;padding-left:22px} li{margin:4px 0}
   .big{font-size:1.05rem}
-  kbd{background:var(--panel);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:.85em}
+  kbd{background:#1b2a44;color:#e9f1ff;border:1px solid #33507d;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:.85em}
+  /* Los paneles de pestañas tienen fondo oscuro en los dos modos: el texto va claro siempre. */
+  .panel, .spanel{color:#dce7f7}
+  .panel strong, .spanel strong{color:#ffffff}
+  .panel a, .spanel a{color:#7cc4ff}
+  .tabs button.on, .stabs button.on{color:#eaf2ff}
 </style>
 </head>
 <body>
