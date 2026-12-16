@@ -551,23 +551,23 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Medir antes de optimizar: reloj, measure y signposts",
+     "title": "Medir antes de optimizar: reloj y measure",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-medir-antes-de-optimizar-reloj-measure-y-signposts"
+      "fragment": "tema-1-medir-antes-de-optimizar-reloj-y-measure"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "VoiceOver: etiquetas, elementos combinados y auditoría automática",
+     "title": "VoiceOver: etiquetas, elementos combinados y cómo comprobarlos",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-voiceover-etiquetas-elementos-combinados-y-auditoria-automatica"
+      "fragment": "tema-2-voiceover-etiquetas-elementos-combinados-y-como-comprobarlos"
      },
      "sources": [],
      "courseSources": []

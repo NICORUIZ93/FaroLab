@@ -1120,4 +1120,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios09-parametrizadas': 'Pruebas parametrizadas, rasgos y async',
   'ios09-dobles': 'Dobles de prueba: stub, fake, spy y mock',
   'ios09-capturas': 'Capturas comparadas de una vista',
+  'ios10-medicion': 'Medir antes de optimizar',
+  'ios10-voiceover': 'VoiceOver: una fila, un elemento',
+  'ios10-dynamic-type': 'Dynamic Type medido en el simulador',
+  'ios10-contraste': 'Contraste medido en los dos modos',
 };

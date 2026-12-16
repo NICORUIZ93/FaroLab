@@ -2,7 +2,7 @@
 
 **Objetivo:** aprender las piezas de Swift que sostienen todo lo demás (opcionales, `struct` y `class`, enums con valores asociados, protocolos, closures, genéricos y propiedad de valores) construyendo, paso a paso, el lector de la ruta del día de una bodega de envíos. Todo se ejecuta en la terminal con Swift Package Manager: todavía no hace falta Xcode.
 
-**Punto de partida:** este capítulo es el primero del curso y empieza desde cero. Necesitas un Mac (o Linux) con **Swift 6** instalado: en macOS viene con Xcode o con las Herramientas de Línea de Comandos (`xcode-select --install`). Compruébalo con `swift --version`.
+**Punto de partida:** este capítulo es el primero del curso y empieza desde cero. Necesitas un Mac (o Linux) con **Swift 6** instalado: en macOS viene con Xcode o con las Herramientas de Línea de Comandos (`xcode-select --install`). Compruébalo con `swift --version`. En Windows no se puede compilar una app de iPhone (Xcode solo existe para macOS): ahí hace falta un Mac, físico o alquilado en la nube; en Linux sí funciona el lenguaje, pero no SwiftUI ni el simulador.
 
 **Para practicar:** un paquete nuevo `ruta-bodega` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.
 

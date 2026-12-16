@@ -207,6 +207,7 @@ import { IOS06_CONSULTAS, IOS06_MIGRACIONES, IOS06_MODEL_CONTEXT, IOS06_RELACION
 import { IOS07_MEMORIA, IOS07_OPERADORES, IOS07_PUBLICADORES, IOS07_PUENTES } from './codigo-vivo/ios-m07';
 import { IOS08_CAPAS, IOS08_COMPOSICION, IOS08_DOMINIO, IOS08_VIEW_MODEL } from './codigo-vivo/ios-m08';
 import { IOS09_CAPTURAS, IOS09_DOBLES, IOS09_DOS_MARCOS, IOS09_PARAMETRIZADAS } from './codigo-vivo/ios-m09';
+import { IOS10_CONTRASTE, IOS10_DYNAMIC_TYPE, IOS10_MEDICION, IOS10_VOICEOVER } from './codigo-vivo/ios-m10';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1336,4 +1337,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios09-parametrizadas': { title: ANIMATION_TITLES['ios09-parametrizadas'], component: CodigoVivoComponent, inputs: { config: IOS09_PARAMETRIZADAS } },
   'ios09-dobles': { title: ANIMATION_TITLES['ios09-dobles'], component: CodigoVivoComponent, inputs: { config: IOS09_DOBLES } },
   'ios09-capturas': { title: ANIMATION_TITLES['ios09-capturas'], component: CodigoVivoComponent, inputs: { config: IOS09_CAPTURAS } },
+  'ios10-medicion': { title: ANIMATION_TITLES['ios10-medicion'], component: CodigoVivoComponent, inputs: { config: IOS10_MEDICION } },
+  'ios10-voiceover': { title: ANIMATION_TITLES['ios10-voiceover'], component: CodigoVivoComponent, inputs: { config: IOS10_VOICEOVER } },
+  'ios10-dynamic-type': { title: ANIMATION_TITLES['ios10-dynamic-type'], component: CodigoVivoComponent, inputs: { config: IOS10_DYNAMIC_TYPE } },
+  'ios10-contraste': { title: ANIMATION_TITLES['ios10-contraste'], component: CodigoVivoComponent, inputs: { config: IOS10_CONTRASTE } },
 };

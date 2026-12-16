@@ -4506,12 +4506,12 @@
     ],
     "10": [
       {
-        "title": "Medir antes de optimizar: reloj, measure y signposts",
-        "fragment": "tema-1-medir-antes-de-optimizar-reloj-measure-y-signposts"
+        "title": "Medir antes de optimizar: reloj y measure",
+        "fragment": "tema-1-medir-antes-de-optimizar-reloj-y-measure"
       },
       {
-        "title": "VoiceOver: etiquetas, elementos combinados y auditoría automática",
-        "fragment": "tema-2-voiceover-etiquetas-elementos-combinados-y-auditoria-automatica"
+        "title": "VoiceOver: etiquetas, elementos combinados y cómo comprobarlos",
+        "fragment": "tema-2-voiceover-etiquetas-elementos-combinados-y-como-comprobarlos"
       },
       {
         "title": "Dynamic Type: un diseño que crece con el texto",
