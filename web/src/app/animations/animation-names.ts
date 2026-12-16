@@ -1143,4 +1143,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber5-laboratorio': 'Laboratorio víctima aislado solo en tu equipo',
   'ciber5-bitacora': 'Bitácora con alcance y evidencia cruda',
   'ciber5-alcance': 'El alcance como código: un guardián que frena',
+  'ciber6-huella': 'Huella tecnológica: la versión que el servidor regala',
+  'ciber6-dns': 'DNS: detectar un dominio suplantable por correo',
+  'ciber6-superficie': 'Mapa de superficie: la ruta sensible que quedó abierta',
 };

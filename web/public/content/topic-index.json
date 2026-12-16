@@ -1556,12 +1556,16 @@
     ],
     "6": [
       {
-        "title": "OSINT pasivo vs reconocimiento activo y huella tecnológica",
-        "fragment": "tema-1-osint-pasivo-vs-reconocimiento-activo-y-huella-tecnologica"
+        "title": "Reconocimiento activo y huella tecnológica HTTP",
+        "fragment": "tema-1-reconocimiento-activo-y-huella-tecnologica-http"
       },
       {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+        "title": "Enumeración DNS y correo suplantable",
+        "fragment": "tema-2-enumeracion-dns-y-correo-suplantable"
+      },
+      {
+        "title": "Mapa de superficie de ataque",
+        "fragment": "tema-3-mapa-de-superficie-de-ataque"
       }
     ],
     "7": [

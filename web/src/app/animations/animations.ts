@@ -213,6 +213,7 @@ import { IOS12_LLAVERO, IOS12_PINNING, IOS12_REGISTRO, IOS12_SYNC } from './codi
 import { IOS13_ANIMACION, IOS13_LAYOUT, IOS13_REPRESENTABLE, IOS13_UIKIT } from './codigo-vivo/ios-m13';
 import { IOS14_DATOS, IOS14_DOMINIO, IOS14_INTERFAZ, IOS14_PRESENTACION } from './codigo-vivo/ios-m14';
 import { CIBER5_ALCANCE, CIBER5_BITACORA, CIBER5_LABORATORIO } from './codigo-vivo/ciberseguridad-m05';
+import { CIBER6_DNS, CIBER6_HUELLA, CIBER6_SUPERFICIE } from './codigo-vivo/ciberseguridad-m06';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1365,4 +1366,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber5-laboratorio': { title: ANIMATION_TITLES['ciber5-laboratorio'], component: CodigoVivoComponent, inputs: { config: CIBER5_LABORATORIO } },
   'ciber5-bitacora': { title: ANIMATION_TITLES['ciber5-bitacora'], component: CodigoVivoComponent, inputs: { config: CIBER5_BITACORA } },
   'ciber5-alcance': { title: ANIMATION_TITLES['ciber5-alcance'], component: CodigoVivoComponent, inputs: { config: CIBER5_ALCANCE } },
+  'ciber6-huella': { title: ANIMATION_TITLES['ciber6-huella'], component: CodigoVivoComponent, inputs: { config: CIBER6_HUELLA } },
+  'ciber6-dns': { title: ANIMATION_TITLES['ciber6-dns'], component: CodigoVivoComponent, inputs: { config: CIBER6_DNS } },
+  'ciber6-superficie': { title: ANIMATION_TITLES['ciber6-superficie'], component: CodigoVivoComponent, inputs: { config: CIBER6_SUPERFICIE } },
 };
