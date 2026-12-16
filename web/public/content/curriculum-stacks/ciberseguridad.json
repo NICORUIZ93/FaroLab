@@ -372,26 +372,37 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Enumeración local y auditoría de vectores SUID, sudoers y cron",
+     "title": "Auditoría de sudo y binarios que escalan",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-enumeracion-local-y-auditoria-de-vectores-suid-sudoers-y-cron"
+      "fragment": "tema-1-auditoria-de-sudo-y-binarios-que-escalan"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios prácticos Red Team / Blue Team",
+     "title": "SUID, permisos de archivo y cron de root",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+      "fragment": "tema-2-suid-permisos-de-archivo-y-cron-de-root"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Enumeración ordenada y el informe de hallazgos",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-enumeracion-ordenada-y-el-informe-de-hallazgos"
      },
      "sources": [],
      "courseSources": []

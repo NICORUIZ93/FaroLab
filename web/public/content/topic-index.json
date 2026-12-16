@@ -1612,12 +1612,16 @@
     ],
     "10": [
       {
-        "title": "Enumeración local y auditoría de vectores SUID, sudoers y cron",
-        "fragment": "tema-1-enumeracion-local-y-auditoria-de-vectores-suid-sudoers-y-cron"
+        "title": "Auditoría de sudo y binarios que escalan",
+        "fragment": "tema-1-auditoria-de-sudo-y-binarios-que-escalan"
       },
       {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
+        "title": "SUID, permisos de archivo y cron de root",
+        "fragment": "tema-2-suid-permisos-de-archivo-y-cron-de-root"
+      },
+      {
+        "title": "Enumeración ordenada y el informe de hallazgos",
+        "fragment": "tema-3-enumeracion-ordenada-y-el-informe-de-hallazgos"
       }
     ],
     "11": [

@@ -1155,4 +1155,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber9-comandos': 'Inyección de comandos: el fallo y su corrección',
   'ciber9-sql': 'Inyección SQL: del bypass a la consulta parametrizada',
   'ciber9-credenciales': 'Credenciales débiles: diccionario y bloqueo',
+  'ciber10-sudo': 'Sudo: reglas que llevan a root',
+  'ciber10-permisos': 'SUID, permisos y cron: escaladas silenciosas',
+  'ciber10-informe': 'Informe de escalada ordenado por severidad',
 };
