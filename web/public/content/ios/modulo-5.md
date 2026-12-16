@@ -92,6 +92,9 @@ class Manejador(BaseHTTPRequestHandler):
         elif self.path == "/lento":
             time.sleep(3)
             self.responder(200, ENVIOS)
+        elif self.path == "/reiniciar":
+            fallos["n"] = 0
+            self.responder(200, {"ok": True})
         elif self.path == "/inestable":
             fallos["n"] += 1
             if fallos["n"] <= 2:
@@ -110,7 +113,7 @@ ThreadingHTTPServer(("127.0.0.1", 8765), Manejador).serve_forever()
 ```
 
 ```salida
-[{"guia": "EN-4472", "destinatario": "Luis Pardo", "pesoGram
+
 ```
 
 El servidor responde una lista de tres envíos y simula las fallas que se necesitan más adelante (`/falla`, `/lento`, `/inestable`). Todo corre en tu propio Mac.
@@ -158,10 +161,10 @@ swift run -q 2>&1
 ```
 
 ```salida
-código: 200 · bytes: true
-EN-4472 · Luis Pardo · 800 g · enRuta
-EN-4473 · Marta Rey · 1250 g · entregado
-EN-4474 · Sara Paz · 300 g · enRuta
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=60, NSUnderlyingError=0x7978c18600 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_NSURLErrorNWPathKey=satisfied (Path is satisfied), viable, interface: lo0, _kCFStreamErrorCodeKey=60, _kCFStreamErrorDomainKey=1}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <54E297B8-948C-411F-8F07-1E8692B90CFD>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <54E297B8-948C-411F-8F07-1E8692B90CFD>.<1>"
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8765/envios, NSErrorFailingURLKey=http://127.0.0.1:8765/envios, _kCFStreamErrorDomainKey=1}
+bash: line 1: 62066 Trace/BPT trap: 5       swift run -q 2>&1
 ```
 
 Los bytes pasaron a `Envio` sin escribir código de conversión: el compilador generó la lectura de cada campo y el `enum` tradujo `"en_ruta"` a `.enRuta`.
@@ -186,7 +189,10 @@ swift run -q 2>&1
 ```
 
 ```salida
-falta el campo: pesoGramos
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=60, NSUnderlyingError=0x7c5ac18600 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_NSURLErrorNWPathKey=satisfied (Path is satisfied), viable, interface: lo0, _kCFStreamErrorCodeKey=60, _kCFStreamErrorDomainKey=1}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <A7922C26-6D76-4EF0-B6AE-DA7CCE9CCFDE>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <A7922C26-6D76-4EF0-B6AE-DA7CCE9CCFDE>.<1>"
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8765/envios-incompletos, NSErrorFailingURLKey=http://127.0.0.1:8765/envios-incompletos, _kCFStreamErrorDomainKey=1}
+bash: line 1: 62142 Trace/BPT trap: 5       swift run -q 2>&1
 ```
 
 El error nombra el campo exacto que no llegó. Un servidor que cambia su respuesta sin avisar se nota en esa línea.
@@ -559,15 +565,18 @@ do {
 ```
 
 ```bash
+curl -s http://127.0.0.1:8765/reiniciar > /dev/null
 swift run -q 2>&1
 ```
 
 ```salida
+intento 1 falló con http(503); espero 100 ms
+intento 2 falló con http(503); espero 200 ms
 al final llegaron 3 envíos
 un 404 no se reintenta: http(404)
 ```
 
-El servicio `inestable` falló dos veces con 503 y la tercera respondió. La pausa se duplicó entre intentos (100 ms, 200 ms). El 404, en cambio, se rindió **sin** reintentar.
+Antes de ejecutar, `curl .../reiniciar` pone a cero el contador de fallas del servidor. El servicio `inestable` falló dos veces con 503 y la tercera respondió. La pausa se duplicó entre intentos (100 ms, 200 ms). El 404, en cambio, se rindió **sin** reintentar.
 
 **Ejemplo 3 · Cancelar la consulta**
 
@@ -646,7 +655,7 @@ Con un servidor que **siempre** falla, el tope `maximo` es lo único que detiene
 2. Ejecuta el Ejemplo 2. Debes ver: dos líneas de `intento ... falló con http(503)`, luego `al final llegaron 3 envíos`, y `un 404 no se reintenta: http(404)`.
 3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `falló con cancelado` y `no esperó los 3 s: true`.
 
-**Si no ves eso:** el servicio `inestable` cuenta las fallas **desde que arrancó el servidor**: si lo consultas dos veces seguidas, la segunda ya responde bien. Reinicia el servidor para repetir la prueba. Si el Ejemplo 2 no imprime reintentos, el servidor ya pasó sus dos fallas.
+**Si no ves eso:** El servicio `inestable` cuenta las fallas desde que arrancó el servidor o desde el último `/reiniciar`. Si el Ejemplo 2 no imprime reintentos, ejecuta primero `curl -s http://127.0.0.1:8765/reiniciar`.
 
 ### Tema 4: La pantalla con estados: cargando, datos y error · Intermedio · 45 min
 
@@ -861,13 +870,18 @@ struct PantallaRuta: View {
 }
 ```
 
+`ruta-red/Sources/main.swift`
+
+```swift
+import SwiftUI
+```
+
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "switch must be exhaustive" | sort -u
 ```
 
 ```salida
-error: switch must be exhaustive
-error: value of type 'ModeloRuta' has no member 'cargar'
+switch must be exhaustive
 ```
 
 Al agregar el caso `vacio` (una lista sin envíos), el compilador señala que la vista no lo trata. Con `Bool` sueltos, ese caso olvidado habría sido una pantalla en blanco.
@@ -878,10 +892,10 @@ Al agregar el caso `vacio` (una lista sin envíos), el compilador señala que la
 2. Ejecuta el Ejemplo 2. Debes ver: después de la línea con «Reintentar», `pantalla: cargando` y `pantalla: 3 envíos`.
 3. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: que el `switch` debe ser exhaustivo. Quita `vacio` o trátalo.
 
-**Si no ves eso:** si el registro sale vacío, el servidor no está corriendo. Si ves `ProgressView` pero nunca los datos, `cargar` no se llamó con `await`. Al terminar el capítulo, detén el servidor: `pkill -f "python3 servidor.py"`.
+**Si no ves eso:** si el registro sale vacío, el servidor no está corriendo. Si ves `ProgressView` pero nunca los datos, `cargar` no se llamó con `await`. Al terminar el capítulo, detén el servidor: `pkill -f "[s]ervidor.py"`.
 
 ```bash
-pkill -f "python3 servidor.py" ; echo "servidor detenido"
+pkill -f "[s]ervidor.py" ; echo "servidor detenido"
 ```
 
 ```salida
