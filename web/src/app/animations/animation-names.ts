@@ -1091,4 +1091,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios02-binding': 'SwiftUI: @Binding comparte un dato, una copia no',
   'ios02-observable': 'SwiftUI: @Observable avisa solo a quien leyó lo que cambió',
   'ios02-environment': 'SwiftUI: @Environment baja un dato a todo el subárbol',
+  'ios03-stack': 'SwiftUI: el camino de navegación es un arreglo',
+  'ios03-hojas': 'SwiftUI: hojas y avisos que dependen de un dato',
+  'ios03-tabview': 'SwiftUI: TabView con una pila por pestaña',
+  'ios03-enlaces': 'SwiftUI: de una URL a un camino de navegación',
 };

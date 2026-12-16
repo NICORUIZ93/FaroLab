@@ -200,6 +200,7 @@ import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './co
 import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00_OWNERSHIP, IOS00_STRUCT_CLASS } from './codigo-vivo/ios-m00';
 import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, IOS01_VIEW_COMPOSICION } from './codigo-vivo/ios-m01';
 import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from './codigo-vivo/ios-m02';
+import { IOS03_ENLACES, IOS03_HOJAS, IOS03_STACK, IOS03_TABVIEW } from './codigo-vivo/ios-m03';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1300,4 +1301,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ios02-binding': { title: ANIMATION_TITLES['ios02-binding'], component: CodigoVivoComponent, inputs: { config: IOS02_BINDING } },
   'ios02-observable': { title: ANIMATION_TITLES['ios02-observable'], component: CodigoVivoComponent, inputs: { config: IOS02_OBSERVABLE } },
   'ios02-environment': { title: ANIMATION_TITLES['ios02-environment'], component: CodigoVivoComponent, inputs: { config: IOS02_ENVIRONMENT } },
+  'ios03-stack': { title: ANIMATION_TITLES['ios03-stack'], component: CodigoVivoComponent, inputs: { config: IOS03_STACK } },
+  'ios03-hojas': { title: ANIMATION_TITLES['ios03-hojas'], component: CodigoVivoComponent, inputs: { config: IOS03_HOJAS } },
+  'ios03-tabview': { title: ANIMATION_TITLES['ios03-tabview'], component: CodigoVivoComponent, inputs: { config: IOS03_TABVIEW } },
+  'ios03-enlaces': { title: ANIMATION_TITLES['ios03-enlaces'], component: CodigoVivoComponent, inputs: { config: IOS03_ENLACES } },
 };
