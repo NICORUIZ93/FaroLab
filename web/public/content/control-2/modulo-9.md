@@ -68,3 +68,17 @@ Con \(P=2\) y \(R_k=2\), halla \(K_k\) e interpreta.
 \(K_k = 2/(2+2) = 0{,}5\): la incertidumbre del modelo y la del sensor son iguales, así que el filtro pondera ambos por igual. \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-kalman
+pregunta: El filtro de Kalman combina el modelo y la medición. Si la medición es muy ruidosa, la ganancia de Kalman... (1 = baja y confía en el modelo, 0 = sube)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Con medición ruidosa conviene confiar más en la predicción del modelo.
+solucion: La ganancia baja (1).
+```

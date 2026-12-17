@@ -90,3 +90,27 @@ Para el mismo \((A,C)\), diseña \(L\) para polos del observador en \(-6\) y \(-
 - **Resultado:** \(L=\begin{pmatrix}12\\24\end{pmatrix}\). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-observador
+pregunta: Para un sistema de orden \(n=2\) observable, ¿cuántos autovalores del observador \((A-LC)\) puedes ubicar libremente?
+respuesta: 2
+unidad: 
+tolerancia: 0
+pista: Tantos como el orden del sistema.
+solucion: \(n=2\Rightarrow 2\) autovalores.
+```
+
+```practica
+id: c2-separacion
+pregunta: El principio de separación permite diseñar controlador y observador... (1 = por separado, 0 = solo juntos)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Los polos del controlador y del observador no se afectan entre sí.
+solucion: Por separado (1).
+```

@@ -80,3 +80,17 @@ Enumera las cuatro comprobaciones mínimas antes de dar por válido un diseño L
 1. Tiempo de establecimiento dentro del objetivo. 2. \(u[k]\) dentro de los límites del actuador. 3. Error de estimación acotado ante ruido. 4. Comportamiento estable ante una perturbación de carga (con anti-windup si satura). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-zoh-estab
+pregunta: Un sistema continuo estable, discretizado con ZOH y muestreo suficientemente rápido... (1 = sigue estable, 0 = se vuelve inestable)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Los polos mapean \(z=e^{sT}\); si \(\text{Re}(s)<0\) entonces \(|z|<1\).
+solucion: Sigue estable (1).
+```

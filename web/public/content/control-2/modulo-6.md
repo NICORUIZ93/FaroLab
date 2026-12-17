@@ -101,3 +101,27 @@ Para el mismo \((A,B)\), diseña \(K\) para polos en \(-5\) y \(-5\) (dobles).
 - **Resultado:** \(K=[25\ \ 8]\). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-K
+pregunta: Planta \(A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(B=\begin{pmatrix}0\\1\end{pmatrix}\). Para polos deseados \(-2,-3\), \(u=-Kx\) con \(K=[k_1\ k_2]\). ¿Cuánto vale \(k_1\)?
+respuesta: 6
+unidad: 
+tolerancia: 1%
+pista: El lazo cerrado da \(s^2+k_2 s+k_1=(s+2)(s+3)=s^2+5s+6\).
+solucion: \(k_1=6\) (y \(k_2=5\)).
+```
+
+```practica
+id: c2-k2
+pregunta: En ese mismo problema, ¿cuánto vale \(k_2\)?
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: Compara coeficientes: \(k_2\) es el término en \(s\).
+solucion: \(k_2=5\).
+```

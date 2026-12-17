@@ -98,3 +98,27 @@ Un polo discreto está en \(z = -0{,}8\). Escribe los primeros cuatro valores de
 \(1,\ -0{,}8,\ 0{,}64,\ -0{,}512\). Alterna de signo y la amplitud baja; como \(|-0{,}8|<1\), tiende a 0: **estable** (con oscilación a frecuencia de Nyquist). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-estable-z
+pregunta: Un sistema discreto tiene un polo en \(z=0{,}5\). ¿Es estable? (1 = sí, 0 = no)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Estable si todos los polos están dentro del círculo unitario \(|z|<1\).
+solucion: \(|0{,}5|<1\): estable.
+```
+
+```practica
+id: c2-inestable-z
+pregunta: Otro sistema tiene un polo en \(z=1{,}2\). ¿Es estable? (1 = sí, 0 = no)
+respuesta: 0
+unidad: 
+tolerancia: 0
+pista: \(|z|>1\) está fuera del círculo unitario.
+solucion: \(|1{,}2|>1\): inestable.
+```

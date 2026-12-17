@@ -68,3 +68,17 @@ Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 - **Igualar:** \(1+k_p = 6 \Rightarrow k_p = 5\); \(k_i = 10\). Controlador \(C(s) = (5s+10)/s\). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-diofantica
+pregunta: Para ubicar los polos de una planta de orden 2 por el método polinomial, el polinomio característico deseado tiene grado...
+respuesta: 2
+unidad: 
+tolerancia: 0
+pista: El grado del característico iguala el orden del sistema (más el del controlador, si lo hay).
+solucion: Grado 2 para la parte de la planta.
+```

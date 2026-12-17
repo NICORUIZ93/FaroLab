@@ -124,3 +124,27 @@ Con \(K_p=1,\ K_i=2,\ K_d=0,\ T_s=0{,}1\) y errores \(e[k]=2,\ e[k-1]=1\), halla
 \(\Delta u = 1(2-1) + 2\cdot 0{,}1\cdot 2 + 0 = 1 + 0{,}4 = 1{,}4\). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-tustin
+pregunta: La transformación de Tustin mapea \(s=0\) (DC) al punto \(z=?\) del plano z.
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: \(s=\tfrac{2}{T}\tfrac{z-1}{z+1}=0\Rightarrow z-1=0\).
+solucion: \(z=1\): la DC del continuo va a \(z=1\).
+```
+
+```practica
+id: c2-euler
+pregunta: Euler hacia adelante usa \(z=1+sT_s\). Para \(s=0\), ¿cuánto vale \(z\)?
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Sustituye \(s=0\).
+solucion: \(z=1+0=1\).
+```

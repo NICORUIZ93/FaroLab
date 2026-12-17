@@ -79,3 +79,27 @@ Para \(\dot{x}=u\), \(Q=1\), halla \(K\) con \(R=0{,}25\) e interpreta.
 \(P=\sqrt{0{,}25}=0{,}5\); \(K = P/R = 0{,}5/0{,}25 = 2\). Lazo cerrado \(\dot{x}=-2x\): más rápido, porque penalizar poco el actuador (\(R\) pequeño) permite ganancias altas. \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-lqr-estable
+pregunta: Si \((A,B)\) es controlable, el LQR da un lazo cerrado... (1 = siempre estable, 0 = puede ser inestable)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: El LQR minimiza un costo cuadrático y garantiza estabilidad bajo controlabilidad.
+solucion: Siempre estable (1).
+```
+
+```practica
+id: c2-lqr-R
+pregunta: En LQR, si aumentas el peso \(R\) (que penaliza el esfuerzo de control), el control se vuelve... (1 = más suave/pequeño, 0 = más agresivo)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Penalizar más el control lo encarece, así que el óptimo usa menos.
+solucion: Más suave (1).
+```

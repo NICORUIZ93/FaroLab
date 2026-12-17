@@ -100,3 +100,27 @@ Pasa \(\ddot{y} + 3\dot{y} + 2y = u\) a espacio de estados y halla sus autovalor
 - **Autovalores:** \(-1\) y \(-2\) (= polos de \(G(s)=1/(s^2+3s+2)\)). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-companion
+pregunta: Para \(G(s)=\dfrac{1}{s^2+3s+2}\), la matriz \(A\) en forma canónica tiene autovalores iguales a los polos. Uno es \(-1\). ¿El otro?
+respuesta: -2
+unidad: 
+tolerancia: 0
+pista: Los polos son las raíces de \(s^2+3s+2=(s+1)(s+2)\).
+solucion: \(-1\) y \(-2\).
+```
+
+```practica
+id: c2-estable-cont
+pregunta: Un sistema continuo con autovalores \(-2\) y \(-5\). ¿Es estable? (1 = sí, 0 = no)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Estable si todos tienen parte real negativa.
+solucion: Ambos negativos: estable.
+```

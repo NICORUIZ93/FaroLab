@@ -135,3 +135,27 @@ Obtén \(G(z)\) con ZOH para \(G_p(s) = 1/(s+2)\) con \(T_s = 0{,}1\,\text{s}\).
 - **Resultado:** \(G(z) = \dfrac{0{,}1813}{z - 0{,}8187}\). Polo dentro del círculo → estable. \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-nyquist
+pregunta: Una señal con frecuencia máxima de 10 Hz. ¿Frecuencia mínima de muestreo (Nyquist) en Hz?
+respuesta: 20
+unidad: Hz
+tolerancia: 1%
+pista: \(f_s>2f_{max}\).
+solucion: \(2\times10=20\ \text{Hz}\).
+```
+
+```practica
+id: c2-ts
+pregunta: Si el periodo de muestreo es \(T_s=0{,}1\ \text{s}\), ¿cuál es la frecuencia de muestreo \(f_s\) en Hz?
+respuesta: 10
+unidad: Hz
+tolerancia: 1%
+pista: \(f_s=1/T_s\).
+solucion: \(1/0{,}1=10\ \text{Hz}\).
+```

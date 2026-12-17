@@ -107,3 +107,27 @@ Para \(A = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}\), verifica que \(\Phi(t)\P
 \(\Phi(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix}\), \(\Phi(-t)=\begin{pmatrix}1&-t\\0&1\end{pmatrix}\). Su producto: \(\begin{pmatrix}1 & t-t\\ 0 & 1\end{pmatrix} = I\). \(\checkmark\)
 
 </details>
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: c2-traza
+pregunta: Una matriz de estados \(A=\text{diag}(-2,-5)\). La traza (suma de la diagonal) es...
+respuesta: -7
+unidad: 
+tolerancia: 1%
+pista: Traza \(=\) suma de la diagonal.
+solucion: \(-2+(-5)=-7\) (y es la suma de autovalores).
+```
+
+```practica
+id: c2-eat0
+pregunta: La matriz de transición \(e^{At}\) en \(t=0\) es la matriz identidad. ¿Cuánto vale su entrada \((1,1)\)?
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: \(e^{A\cdot0}=I\).
+solucion: La identidad tiene \(1\) en la diagonal.
+```
