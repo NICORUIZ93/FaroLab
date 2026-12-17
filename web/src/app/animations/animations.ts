@@ -153,6 +153,9 @@ import { LX06_PUERTOS, LX06_CURL, LX06_DNS } from './codigo-vivo/linux-m06';
 import { LX07_SSHCONFIG, LX07_RSYNC, LX07_TUNEL } from './codigo-vivo/linux-m07';
 import { LX08_ESTRICTO, LX08_TRAP, LX08_SALIDA } from './codigo-vivo/linux-m08';
 import { LX09_SERVICE, LX09_JOURNAL } from './codigo-vivo/linux-m09';
+import { LX10_CRON, LX10_TIMER, LX10_RETENCION } from './codigo-vivo/linux-m10';
+import { LX11_FIREWALL, LX11_AUDITORIA, LX11_DIAGNOSTICO } from './codigo-vivo/linux-m11';
+import { LX12_OPSMASTER, LX12_TRIAJE } from './codigo-vivo/linux-m12';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -266,6 +269,14 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'lx08-salida': { title: ANIMATION_TITLES['lx08-salida'], component: CodigoVivoComponent, inputs: { config: LX08_SALIDA } },
   'lx09-service': { title: ANIMATION_TITLES['lx09-service'], component: CodigoVivoComponent, inputs: { config: LX09_SERVICE } },
   'lx09-journal': { title: ANIMATION_TITLES['lx09-journal'], component: CodigoVivoComponent, inputs: { config: LX09_JOURNAL } },
+  'lx10-cron': { title: ANIMATION_TITLES['lx10-cron'], component: CodigoVivoComponent, inputs: { config: LX10_CRON } },
+  'lx10-timer': { title: ANIMATION_TITLES['lx10-timer'], component: CodigoVivoComponent, inputs: { config: LX10_TIMER } },
+  'lx10-retencion': { title: ANIMATION_TITLES['lx10-retencion'], component: CodigoVivoComponent, inputs: { config: LX10_RETENCION } },
+  'lx11-firewall': { title: ANIMATION_TITLES['lx11-firewall'], component: CodigoVivoComponent, inputs: { config: LX11_FIREWALL } },
+  'lx11-auditoria': { title: ANIMATION_TITLES['lx11-auditoria'], component: CodigoVivoComponent, inputs: { config: LX11_AUDITORIA } },
+  'lx11-diagnostico': { title: ANIMATION_TITLES['lx11-diagnostico'], component: CodigoVivoComponent, inputs: { config: LX11_DIAGNOSTICO } },
+  'lx12-opsmaster': { title: ANIMATION_TITLES['lx12-opsmaster'], component: CodigoVivoComponent, inputs: { config: LX12_OPSMASTER } },
+  'lx12-triaje': { title: ANIMATION_TITLES['lx12-triaje'], component: CodigoVivoComponent, inputs: { config: LX12_TRIAJE } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },

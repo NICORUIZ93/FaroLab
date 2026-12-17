@@ -32,6 +32,12 @@ flowchart LR
 - **Orquestación operativa:** Script maestro que encadena validaciones, reportes y respaldos fallando rápido si alguna etapa se rompe.
 - **Idempotencia operativa:** Propiedad de un script que puede ejecutarse repetidamente sin corromper datos ni duplicar efectos.
 
+#### Míralo en vivo
+
+```animacion
+lx12-opsmaster
+```
+
 </details>
 
 <details>
@@ -182,6 +188,12 @@ flowchart LR
 #### Conceptos clave
 - **Triaje (Triage):** Evaluación rápida y ordenada de síntomas para aislar la causa de un incidente y priorizar la mitigación.
 - **Causa raíz:** Origen subyacente real de un fallo que debe corregirse para evitar que vuelva a ocurrir.
+
+#### Míralo en vivo
+
+```animacion
+lx12-triaje
+```
 
 </details>
 

@@ -33,6 +33,12 @@ flowchart LR
 - **UFW / nftables:** Herramientas de firewall del kernel Linux (`nftables` es el motor moderno; `ufw` su interfaz sencilla en Ubuntu/Debian).
 - **Default Deny:** Postura de seguridad donde todo tráfico entrante no permitido explícitamente queda bloqueado.
 
+#### Míralo en vivo
+
+```animacion
+lx11-firewall
+```
+
 </details>
 
 <details>
@@ -106,6 +112,12 @@ flowchart LR
 #### Conceptos clave
 - **Superficie de ataque:** Suma de todos los puertos, servicios, usuarios y archivos expuestos que un atacante podría explotar.
 - **`Lynis`:** Herramienta open-source de auditoría de seguridad que evalúa configuraciones de hardening en Linux.
+
+#### Míralo en vivo
+
+```animacion
+lx11-auditoria
+```
 
 </details>
 
@@ -182,6 +194,12 @@ flowchart LR
 #### Conceptos clave
 - **`strace`:** Herramienta de diagnóstico de Linux que intercepta y muestra las llamadas al sistema (*syscalls*) de un proceso.
 - **`dmesg`:** Muestra el búfer de mensajes del kernel (hardware, discos, red y OOM killer).
+
+#### Míralo en vivo
+
+```animacion
+lx11-diagnostico
+```
 
 </details>
 

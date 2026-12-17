@@ -32,6 +32,12 @@ flowchart LR
 - **`crontab -e`:** Abre de forma segura la tabla de tareas programadas del usuario actual.
 - **`flock -n`:** Adquiere un bloqueo no bloqueante sobre un archivo lock para impedir ejecuciones concurrentes de un mismo cron.
 
+#### Míralo en vivo
+
+```animacion
+lx10-cron
+```
+
 </details>
 
 <details>
@@ -101,6 +107,12 @@ flowchart LR
 #### Conceptos clave
 - **`systemd timer`:** Unidad de calendario de systemd que dispara un servicio `oneshot` con trazabilidad completa en `journalctl`.
 - **`RandomizedDelaySec`:** Retraso aleatorio (jitter) que evita tormentas sincronizadas de tareas en múltiples servidores.
+
+#### Míralo en vivo
+
+```animacion
+lx10-timer
+```
 
 </details>
 
@@ -178,6 +190,12 @@ flowchart LR
 #### Conceptos clave
 - **Política de retención:** Regla que define cuántos respaldos diarios, semanales o mensuales se conservan antes de purgar antiguos.
 - **Regla 3-2-1 de backups:** 3 copias de tus datos, en 2 medios distintos y al menos 1 copia fuera del sitio/región principal.
+
+#### Míralo en vivo
+
+```animacion
+lx10-retencion
+```
 
 </details>
 
