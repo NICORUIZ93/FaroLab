@@ -1,43 +1,126 @@
-# Módulo 3: Discretización (Euler, Tustin) y PID digital con Anti-Windup
+# Módulo 3: Discretización (Euler, Tustin) y PID digital con anti-windup
 
-**Objetivo:** Aproximación hacia atrás, transformación bilineal de Tustin y algoritmo PID incremental/posicional con anti-windup.
+**Objetivo:** convertir un controlador continuo a ecuación en diferencias con Euler hacia atrás y con Tustin, implementar el PID digital (posicional e incremental) y evitar el *windup* integral con anti-windup por *clamping*.
 
-#### Problema de apertura
-Convierte un integrador \(K_i / s\) a ecuación en diferencias con Euler hacia atrás.
+**Vienes de:** [Módulo 2: Estabilidad en el plano z y Jury](/curso/control-2/2).
 
-#### Marco teórico y modelo mental
-La transformación bilineal (Tustin) \(s \approx \frac{2}{T_s}\frac{z-1}{z+1}\) mapea todo el semiplano izquierdo estable en el interior exacto del círculo unitario.
+**Necesitas:** el [módulo 1](/curso/control-2/1) (plano z) y el PID continuo ([Control 1](/curso/control-1/0)).
 
-### Tema 1: Discretización (Euler, Tustin) y PID digital con Anti-Windup · Aplicación · 2,5 h
+**Al terminar podrás:**
+- Discretizar un integrador con Euler hacia atrás.
+- Aplicar la transformación bilineal de Tustin y decir por qué preserva la estabilidad.
+- Escribir el PID digital posicional e incremental como ecuación en diferencias.
+- Explicar e implementar el anti-windup por *clamping*.
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-**Paso 1:** Sustituye \(s \approx \frac{1 - z^{-1}}{T_s}\). **Paso 2:** \(U(z)/E(z) = \frac{K_i T_s}{1 - z^{-1}} \implies u[k] = u[k-1] + K_i T_s e[k]\).
+### Tema 1: Euler hacia atrás · Aplicación · 40 min
 
-#### Práctica guiada (predice antes de desplegar)
-¿Por qué se congela la suma integral (*clamping*) cuando el actuador alcanza saturación?
+#### Marco teórico
 
-<details>
-<summary>Comprobar predicción</summary>
+La forma más simple de discretizar es sustituir la derivada por una diferencia. **Euler hacia atrás** usa
 
-Para evitar *windup integral*, impidiendo que el integrador acumule error inútil durante la saturación.
+\[
+s \approx \frac{1 - z^{-1}}{T_s}.
+\]
 
-</details>
+#### Ejemplos
+
+```pasos
+titulo: Discretizar un integrador \(K_i/s\) con Euler hacia atrás
+paso: **Sustituir \(s\).** \(\dfrac{U(z)}{E(z)} = \dfrac{K_i}{(1 - z^{-1})/T_s} = \dfrac{K_i T_s}{1 - z^{-1}}\).
+paso: **Pasar a ecuación en diferencias.** Multiplicando en cruz: \(U(z)(1 - z^{-1}) = K_i T_s\,E(z)\).
+paso: **Antitransformar.** \(u[k] - u[k-1] = K_i T_s\,e[k]\).
+paso: **Resultado.** \(u[k] = u[k-1] + K_i T_s\,e[k]\): el integrador discreto acumula el error muestra a muestra.
+```
 
 #### Detecta el error
-Un desarrollador cambia \(T_s\) en firmware sin reescalar los coeficientes integral y derivativo.
+
+Un desarrollador cambia \(T_s\) en el firmware sin reescalar los coeficientes integral y derivativo. Como \(K_i T_s\) y \(K_d/T_s\) dependen de \(T_s\), el PID queda mal sintonizado.
+
+### Tema 2: La transformación bilineal de Tustin · Aplicación · 45 min
+
+#### Marco teórico
+
+**Tustin** (bilineal) es más precisa que Euler porque mapea **todo** el semiplano izquierdo estable al **interior exacto** del círculo unitario, sin que un sistema estable se vuelva inestable al discretizar:
+
+\[
+\boxed{s \approx \frac{2}{T_s}\,\frac{z-1}{z+1}}
+\]
+
+#### Ejemplos
+
+```pasos
+titulo: Discretizar \(G(s) = 1/(s+1)\) con Tustin, \(T_s = 0{,}1\)
+paso: **Sustituir \(s\).** \(s = \dfrac{2}{0{,}1}\dfrac{z-1}{z+1} = 20\dfrac{z-1}{z+1}\).
+paso: **Reemplazar en \(1/(s+1)\).** \(G(z) = \dfrac{1}{20\frac{z-1}{z+1} + 1}\).
+paso: **Multiplicar numerador y denominador por \((z+1)\).** \(G(z) = \dfrac{z+1}{20(z-1) + (z+1)} = \dfrac{z+1}{21z - 19}\).
+paso: **Polo.** \(z = 19/21 \approx 0{,}9048\): dentro del círculo, estable (como el continuo en \(s=-1\)). ✓
+```
+
+### Tema 3: El PID digital · Aplicación · 50 min
+
+#### Marco teórico
+
+Discretizando los tres términos, el **PID posicional** calcula la salida completa cada muestra:
+
+\[
+u[k] = K_p\,e[k] + K_i T_s \sum_{j=0}^{k} e[j] + \frac{K_d}{T_s}\big(e[k] - e[k-1]\big).
+\]
+
+El **PID incremental** (de velocidad) calcula solo el **cambio** \(\Delta u[k] = u[k] - u[k-1]\), lo que evita guardar la suma acumulada:
+
+\[
+\boxed{\Delta u[k] = K_p\big(e[k]-e[k-1]\big) + K_i T_s\,e[k] + \frac{K_d}{T_s}\big(e[k] - 2e[k-1] + e[k-2]\big)}
+\]
+
+#### Ejemplos
+
+```pasos
+titulo: Un paso del PID incremental con \(K_p=2,\ K_i=1,\ K_d=0{,}1,\ T_s=0{,}1\)
+paso: **Errores.** \(e[k]=1,\ e[k-1]=0{,}5,\ e[k-2]=0\).
+paso: **Término proporcional.** \(K_p(e[k]-e[k-1]) = 2(1-0{,}5) = 1\).
+paso: **Término integral.** \(K_i T_s\,e[k] = 1\cdot 0{,}1\cdot 1 = 0{,}1\).
+paso: **Término derivativo.** \(\dfrac{K_d}{T_s}(e[k]-2e[k-1]+e[k-2]) = 1\cdot(1 - 1 + 0) = 0\).
+paso: **Suma.** \(\Delta u[k] = 1 + 0{,}1 + 0 = 1{,}1\). ✓
+```
+
+### Tema 4: Anti-windup por clamping · Aplicación · 35 min
+
+#### Marco teórico
+
+Cuando el actuador **se satura** (llega a su límite físico), el integrador sigue acumulando error aunque la salida ya no pueda crecer: eso es **windup integral**, y provoca un sobrepico grande al desaturar. El **anti-windup por *clamping*** congela la suma integral mientras el actuador esté saturado.
+
+#### Práctica guiada
+
+¿Por qué se congela la suma integral cuando el actuador alcanza la saturación?
+
+<details>
+<summary>Comprobar</summary>
+
+Para evitar el *windup*: si el integrador siguiera acumulando durante la saturación, al salir de ella tardaría en "descargarse" y causaría un sobrepico. Congelarlo mantiene el lazo listo para responder. \(\checkmark\)
+
+</details>
 
 ### Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Discretización (Euler, Tustin) y PID digital con Anti-Windup**.
+Discretiza un derivador \(K_d\,s\) con Euler hacia atrás.
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Estrategia anti-windup por *clamping* cuando la señal de mando alcanza los límites físicos del actuador.
-- **Desarrollo paso a paso:** Para evitar *windup integral*, impidiendo que el integrador acumule error inútil durante la saturación y provoque un sobrepico excesivo al salir de ella.
-- **Comprobación:** Al desaturar el actuador, la salida vuelve a seguir el lazo lineal sin el retraso causado por un acumulador integral inflado. \(\checkmark\)
+- **Sustituir:** \(U(z)/E(z) = K_d\,\dfrac{1-z^{-1}}{T_s}\).
+- **Diferencias:** \(u[k] = \dfrac{K_d}{T_s}\big(e[k]-e[k-1]\big)\). \(\checkmark\)
 
 </details>
 
+#### Ejercicio 2 (Nivel 2 · Aplicación)
+Con \(K_p=1,\ K_i=2,\ K_d=0,\ T_s=0{,}1\) y errores \(e[k]=2,\ e[k-1]=1\), halla \(\Delta u[k]\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(\Delta u = 1(2-1) + 2\cdot 0{,}1\cdot 2 + 0 = 1 + 0{,}4 = 1{,}4\). \(\checkmark\)
+
+</details>
