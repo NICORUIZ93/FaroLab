@@ -268,3 +268,37 @@ Capítulo 5 (PDF 27): problemas desde la **página 146 del PDF**. Capítulo 6 (P
 | 28.3 Leyes de Kirchhoff | 22–33 | 23, 25, 27, 29 |
 | 28.4 Circuitos RC | 34–40 | 35, 37, 39 |
 | 28.5 Cableado y seguridad | 41–48 | 41 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-ohm
+pregunta: Con \(V=12\ \text{V}\) y \(R=4\ \Omega\), ¿corriente \(I\)?
+respuesta: 3
+unidad: A
+tolerancia: 1%
+pista: \(I=V/R\).
+solucion: \(12/4=3\ \text{A}\).
+```
+
+```practica
+id: em-pot
+pregunta: Potencia disipada con \(I=3\ \text{A}\) en \(R=4\ \Omega\): \(P=I^2R\). ¿Cuánto (W)?
+respuesta: 36
+unidad: W
+tolerancia: 1%
+pista: \(P=I^2R\).
+solucion: \(3^2\cdot4=36\ \text{W}\).
+```
+
+```practica
+id: em-paralelo
+pregunta: Dos resistencias de \(4\ \Omega\) en paralelo. ¿Resistencia equivalente?
+respuesta: 2
+unidad: Ω
+tolerancia: 1%
+pista: \(R_{eq}=R/2\) para dos iguales en paralelo.
+solucion: \((4\cdot4)/(4+4)=2\ \Omega\).
+```

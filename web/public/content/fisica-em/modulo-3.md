@@ -227,3 +227,27 @@ Empiezan en la **página 121 del PDF**; respuestas de los impares desde la **378
 | 26.7 Descripción atómica | 53 | — |
 | Problemas adicionales | 54–71 | 55, 57 |
 | Problemas de desafío | 72–75 | cuando termines el curso |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-carga
+pregunta: Un capacitor \(C=2\ \mu\text{F}\) a \(V=10\ \text{V}\). ¿Carga almacenada \(Q\) en \(\mu\text{C}\)?
+respuesta: 20
+unidad: µC
+tolerancia: 1%
+pista: \(Q=CV\).
+solucion: \(2\ \mu\text{F}\cdot10\ \text{V}=20\ \mu\text{C}\).
+```
+
+```practica
+id: em-energia-c
+pregunta: Energía en ese capacitor: \(E=\tfrac12 CV^2\). ¿Cuánto (en \(10^{-4}\ \text{J}\), escribe 1)?
+respuesta: 1
+unidad: 
+tolerancia: 5%
+pista: \(E=\tfrac12 CV^2=\tfrac12(2\times10^{-6})(100)\).
+solucion: \(=1\times10^{-4}\ \text{J}\).
+```

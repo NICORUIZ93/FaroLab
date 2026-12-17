@@ -220,3 +220,17 @@ Los problemas de este capítulo empiezan en la **página 60 del PDF**; las respu
 | 24.4 Conductores en equilibrio | 30–39 | 31, 33, 35 |
 | Problemas adicionales | 40–54 | 41, 43 |
 | Problemas de desafío | 55–66 | cuando termines el curso |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-gauss
+pregunta: Flujo eléctrico por una superficie cerrada que encierra \(Q=8{,}85\ \text{nC}\): \(\Phi=Q/\varepsilon_0\) con \(\varepsilon_0=8{,}85\times10^{-12}\). ¿Cuánto (N·m²/C)?
+respuesta: 1000
+unidad: 
+tolerancia: 3%
+pista: \(\Phi=Q_{enc}/\varepsilon_0\); solo depende de la carga encerrada.
+solucion: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
+```

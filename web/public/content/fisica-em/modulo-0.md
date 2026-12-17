@@ -264,3 +264,27 @@ Resuélvelos en tu cuaderno con el PDF; los **impares tienen respuesta** desde l
 | Problemas de desafío | 80–87 | cuando termines el curso |
 
 **Cómo usar las respuestas:** resuelve primero, luego compara. Si no coincide, rehaz el dibujo: casi todos los errores de este capítulo son de dirección, no de cuentas.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-campo
+pregunta: Campo eléctrico de una carga \(Q=1\ \mu\text{C}\) a \(r=1\ \text{m}\), con \(k=9\times10^9\). \(E=kQ/r^2\). ¿Cuánto (N/C)?
+respuesta: 9000
+unidad: N/C
+tolerancia: 1%
+pista: \(E=kQ/r^2\).
+solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{N/C}\).
+```
+
+```practica
+id: em-coulomb
+pregunta: Fuerza entre dos cargas de \(1\ \mu\text{C}\) separadas \(1\ \text{m}\) (\(k=9\times10^9\)). ¿Cuánto (N)?
+respuesta: 0.009
+unidad: N
+tolerancia: 3%
+pista: \(F=kq_1q_2/r^2\).
+solucion: \(9\times10^9\cdot(10^{-6})^2/1=9\times10^{-3}\ \text{N}\).
+```

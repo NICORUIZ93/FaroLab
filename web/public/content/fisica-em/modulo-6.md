@@ -256,3 +256,27 @@ Capítulo 9 (PDF 31): desde la **página 278 del PDF**. Capítulo 10 (PDF 32): d
 | 32.3 Energía magnética | 33–39 | 33, 35 |
 | 32.4 Inductancia mutua | 40–47 | 41 |
 | 32.6 Circuito RLC | 48–53 | 49, 51 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-faraday
+pregunta: Un flujo magnético cambia \(6\ \text{Wb}\) en \(2\ \text{s}\). FEM inducida \(|\varepsilon|=\Delta\Phi/\Delta t\). ¿Cuánto (V)?
+respuesta: 3
+unidad: V
+tolerancia: 1%
+pista: Ley de Faraday: \(|\varepsilon|=\Delta\Phi/\Delta t\).
+solucion: \(6/2=3\ \text{V}\).
+```
+
+```practica
+id: em-inductor
+pregunta: Tensión en un inductor \(L=2\ \text{H}\) cuando \(di/dt=3\ \text{A/s}\): \(v=L\,di/dt\). ¿Cuánto (V)?
+respuesta: 6
+unidad: V
+tolerancia: 1%
+pista: \(v=L\,di/dt\).
+solucion: \(2\cdot3=6\ \text{V}\).
+```

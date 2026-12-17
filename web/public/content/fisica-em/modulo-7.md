@@ -265,3 +265,27 @@ Capítulo 11 (PDF 33): desde la **página 343 del PDF**. Capítulo 12 (PDF 34): 
 | 34.7 El espectro | 45–53 | 45, 47 |
 
 ¡Terminaste Serway! Con este curso tienes la base física de Circuitos I y II, Electrónica, Máquinas Eléctricas y Señales.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-onda
+pregunta: Una onda electromagnética de \(\lambda=3\ \text{m}\) en el vacío (\(c=3\times10^8\)): \(f=c/\lambda\). ¿Frecuencia (en \(10^8\ \text{Hz}\), escribe 1)?
+respuesta: 1
+unidad: 
+tolerancia: 2%
+pista: \(f=c/\lambda\).
+solucion: \(3\times10^8/3=1\times10^8\ \text{Hz}\).
+```
+
+```practica
+id: em-xl
+pregunta: Reactancia inductiva \(X_L=\omega L\) con \(\omega=377\) y \(L=0{,}1\ \text{H}\). ¿Cuánto (Ω)?
+respuesta: 37.7
+unidad: Ω
+tolerancia: 1%
+pista: \(X_L=\omega L\).
+solucion: \(377\cdot0{,}1=37{,}7\ \Omega\).
+```

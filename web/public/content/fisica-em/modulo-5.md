@@ -260,3 +260,17 @@ Capítulo 7 (PDF 29): desde la **página 214 del PDF**. Capítulo 8 (PDF 30): de
 | 30.3 Ley de Ampère | 26–35 | 27, 29, 31 |
 | 30.4 Solenoide | 36–45 | 37, 39 |
 | 30.5 Gauss del magnetismo | 46–47 | 47 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-lorentz
+pregunta: Fuerza magnética sobre una carga \(q=1\ \text{C}\) con \(v=2\ \text{m/s}\) y \(B=3\ \text{T}\) (perpendiculares): \(F=qvB\). ¿Cuánto (N)?
+respuesta: 6
+unidad: N
+tolerancia: 1%
+pista: \(F=qvB\) cuando \(v\perp B\).
+solucion: \(1\cdot2\cdot3=6\ \text{N}\).
+```

@@ -217,3 +217,17 @@ Los problemas de este capítulo empiezan en la **página 89 del PDF**; respuesta
 | 25.6 Conductor con carga | 48–51 | 49 |
 | 25.8 Aplicaciones, adicionales | 52–70 | 53, 55 |
 | Problemas de desafío | 71–76 | cuando termines el curso |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: em-potencial
+pregunta: Potencial de \(Q=1\ \mu\text{C}\) a \(r=1\ \text{m}\) (\(k=9\times10^9\)): \(V=kQ/r\). ¿Cuánto (V)?
+respuesta: 9000
+unidad: V
+tolerancia: 1%
+pista: \(V=kQ/r\) (ojo: \(r\), no \(r^2\)).
+solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
+```
