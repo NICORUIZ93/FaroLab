@@ -125,7 +125,7 @@ Con \(K_p=1,\ K_i=2,\ K_d=0,\ T_s=0{,}1\) y errores \(e[k]=2,\ e[k-1]=1\), halla
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

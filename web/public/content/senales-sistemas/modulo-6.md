@@ -127,7 +127,7 @@ Un compañero aplicó el Teorema del Valor Final a un polo en \(s = +1\) obtenie
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.2–2.3.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

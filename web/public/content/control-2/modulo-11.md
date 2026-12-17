@@ -81,7 +81,7 @@ Enumera las cuatro comprobaciones mínimas antes de dar por válido un diseño L
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

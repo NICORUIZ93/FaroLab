@@ -490,7 +490,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 5.1 Logaritmo natural: derivación | 349 | 47–76 derivar · 101–106 derivación logarítmica | 47–75 impares | 777 |
 | 5.4 Exponenciales: derivación e integración | 376 | 39–60 derivar · 99–116 integrar | 39–59 impares | 781 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

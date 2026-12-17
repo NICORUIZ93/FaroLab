@@ -189,7 +189,7 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) diciendo \(Z = 7\,\Omega
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 9.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

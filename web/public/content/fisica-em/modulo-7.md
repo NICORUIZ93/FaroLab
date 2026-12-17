@@ -266,7 +266,7 @@ Capítulo 11 (PDF 33): desde la **página 343 del PDF**. Capítulo 12 (PDF 34): 
 
 ¡Terminaste Serway! Con este curso tienes la base física de Circuitos I y II, Electrónica, Máquinas Eléctricas y Señales.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

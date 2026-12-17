@@ -327,7 +327,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 6.1 Producto interior y ortogonalidad | 354 | 1–8 productos y normas · 9–12 vectores unitarios · 13–18 distancia y ortogonalidad | 1–17 impares | 554 |
 | 6.2 Conjuntos ortogonales | 362 | 1–6 ¿ortogonales? · 11–12 proyección sobre una recta | 1–5 y 11 | 554 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

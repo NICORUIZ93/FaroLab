@@ -108,7 +108,7 @@ Para \(A = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}\), verifica que \(\Phi(t)\P
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

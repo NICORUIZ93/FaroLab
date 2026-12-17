@@ -295,7 +295,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 3.3 Ecuaciones cuadráticas | 152 | 1–16 factorizando · 17–22 raíz cuadrada · 27–34 completando el cuadrado · 35–46 fórmula general · 57–62 aplicaciones | 1–15, 27–33 y 35–45 impares | 732 |
 | 3.4 Números complejos | 160 | 1–10 potencias de i · 11–56 operar · 57–76 ecuaciones | 1–9 y 11–55 impares | 732 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

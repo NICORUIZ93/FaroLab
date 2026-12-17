@@ -272,7 +272,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 11.2 La elipse | 510 | 1–20 elementos · 21–40 deducir la ecuación | 1–11 y 21–31 impares | 753 |
 | 11.3 La hipérbola | 519 | 1–20 elementos y asíntotas · 21–44 deducir la ecuación | 1–11 y 21–31 impares | 754 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -52,7 +52,7 @@ Calcula \(Q_C\) para llevar una carga de \(5\,\text{kW}\) desde \(\text{FP}=0.7\
 #### Puente al siguiente módulo
 Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **Electrónica I** y **Máquinas Eléctricas**.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -136,7 +136,7 @@ Obtén \(G(z)\) con ZOH para \(G_p(s) = 1/(s+2)\) con \(T_s = 0{,}1\,\text{s}\).
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

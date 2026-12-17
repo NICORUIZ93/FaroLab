@@ -520,7 +520,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.5 Límites infinitos | 106 | 13–32 asíntotas verticales · 37–54 límites infinitos | 13–31 y 37–53 impares | 748 |
 | 3.5 Límites al infinito | 223 | 15–38 límites al infinito · 59–76 graficar con asíntotas | 19–37 impares | 763 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

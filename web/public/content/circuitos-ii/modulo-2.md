@@ -165,7 +165,7 @@ En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 10.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

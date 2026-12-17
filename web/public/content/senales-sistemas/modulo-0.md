@@ -171,7 +171,7 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**: aqu�
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

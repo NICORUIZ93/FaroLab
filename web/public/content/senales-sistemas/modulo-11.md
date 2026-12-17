@@ -110,7 +110,7 @@ Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) creyend
 ## Bibliografía
 - Ogata, K. *Sistemas de control en tiempo discreto*, Pearson, Caps. 1–2.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

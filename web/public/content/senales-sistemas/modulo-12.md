@@ -121,7 +121,7 @@ Ya tienes toda la base matemática, física, de circuitos y de transformadas. Co
 
 
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

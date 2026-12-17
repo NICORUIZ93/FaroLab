@@ -265,7 +265,7 @@ Resuélvelos en tu cuaderno con el PDF; los **impares tienen respuesta** desde l
 
 **Cómo usar las respuestas:** resuelve primero, luego compara. Si no coincide, rehaz el dibujo: casi todos los errores de este capítulo son de dirección, no de cuentas.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -196,7 +196,7 @@ Un compañero calculó \(P = \frac{V_m^2}{R}\) usando el voltaje **pico** en lug
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 11.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

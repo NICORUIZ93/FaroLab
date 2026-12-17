@@ -318,7 +318,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.2 Reducción por filas | 39 | 1–4 formas escalonadas · 7–14 solución general · 15–20 existencia y valores de h | 1–19 impares | 527 |
 | 1.5 Conjuntos solución | 65 | 1–12 sistemas homogéneos y forma paramétrica | 1–11 impares | 529 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

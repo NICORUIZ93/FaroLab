@@ -109,7 +109,7 @@ Un compañero olvidó las fuentes equivalentes de condición inicial \(L i_L(0^-
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

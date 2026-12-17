@@ -297,7 +297,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 2.2 La inversa de una matriz | 127 | 1–8 inversas de 2×2 y resolver con ellas · 29–32 algoritmo con \([A \mid I]\) | 1–7 y 29–31 impares | 535 |
 | 2.3 Matrices invertibles | 133 | 1–10 ¿invertible? · 41–45 [M] número de condición | 1–9, 41 y 43 | 535 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

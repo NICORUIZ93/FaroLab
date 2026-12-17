@@ -91,7 +91,7 @@ Para el mismo \((A,C)\), diseña \(L\) para polos del observador en \(-6\) y \(-
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

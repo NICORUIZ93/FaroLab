@@ -257,7 +257,7 @@ Capítulo 9 (PDF 31): desde la **página 278 del PDF**. Capítulo 10 (PDF 32): d
 | 32.4 Inductancia mutua | 40–47 | 41 |
 | 32.6 Circuito RLC | 48–53 | 49, 51 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

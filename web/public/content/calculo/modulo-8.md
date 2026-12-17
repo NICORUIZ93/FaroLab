@@ -473,7 +473,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | Zill EDO 8.2 Sistemas homogéneos | 340 | 1–14 valores propios distintos · 19–30 repetidos · 33–46 complejos | 1–13, 19–27 y 33–43 impares | 415 |
 | Zill EDO 5.1 Modelos lineales (RLC) | 210 | 47–48 carga en el capacitor de un RLC | 47 | 409 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

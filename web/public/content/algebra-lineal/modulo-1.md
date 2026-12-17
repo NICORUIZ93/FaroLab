@@ -308,7 +308,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.9 Matriz de una transformación | 96 | 1–14 matriz estándar · 15–20 completar y comprobar | 1–13 impares | 532 |
 | 2.1 Operaciones de matrices | 118 | 1–12 sumas, productos y tamaños | 1–11 impares | 534 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

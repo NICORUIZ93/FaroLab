@@ -181,7 +181,7 @@ Un alumno olvidó el factor \(\sqrt{3}\) y escribió \(P_{3\phi} = V_L I_L\cos\t
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 12.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

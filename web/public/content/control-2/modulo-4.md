@@ -101,7 +101,7 @@ Pasa \(\ddot{y} + 3\dot{y} + 2y = u\) a espacio de estados y halla sus autovalor
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

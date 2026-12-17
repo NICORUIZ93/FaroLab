@@ -102,7 +102,7 @@ Para el mismo \((A,B)\), diseña \(K\) para polos en \(-5\) y \(-5\) (dobles).
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

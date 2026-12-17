@@ -306,7 +306,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 8.7 Regla de L'Hôpital | 594 | 5–10 con y sin L'Hôpital · 11–44 evaluar el límite | 5–43 impares | 803 |
 | 3.9 Diferenciales | 258 | 1–6 recta tangente · 11–20 diferencial dy · 21–26 aproximar errores | 1–25 impares | 769 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

@@ -443,7 +443,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 4.4 Teorema fundamental del cálculo | 311 | 5–34 integrales definidas · 35–44 áreas · 81–86 segundo teorema | 5–43 y 81–85 impares | 774 |
 | 7.1 Área entre dos curvas | 472 | 1–6 plantear la integral · 19–36 trazar y calcular | 1–5 y 19–35 impares | 792 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

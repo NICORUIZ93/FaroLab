@@ -106,7 +106,7 @@ Un compañero evaluó \(X(s)\) en \(s = j\omega\) para un sistema inestable con 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 4.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

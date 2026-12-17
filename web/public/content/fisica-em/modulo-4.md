@@ -269,7 +269,7 @@ Capítulo 5 (PDF 27): problemas desde la **página 146 del PDF**. Capítulo 6 (P
 | 28.4 Circuitos RC | 34–40 | 35, 37, 39 |
 | 28.5 Cableado y seguridad | 41–48 | 41 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -272,7 +272,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 3.2 Traducción de palabras en una ecuación | 141 | 1–46 plantear y resolver | 1–25 impares | 732 |
 | 3.3 Ecuaciones cuadráticas | 152 | 23–26 despejar x en fórmulas | 23, 25 | 732 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

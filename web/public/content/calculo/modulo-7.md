@@ -450,7 +450,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | Zill EDO 4.3 Coeficientes constantes | 154 | 1–28 solución general · 29–40 valores iniciales | 1–39 impares | 406 |
 | Zill EDO 4.4 Coeficientes indeterminados | 164 | 1–26 resolver · 27–40 valores iniciales | 1–39 impares | 407 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

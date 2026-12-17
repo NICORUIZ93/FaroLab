@@ -69,7 +69,7 @@ Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -406,7 +406,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 8.4 Sustituciones trigonométricas | 569 | 1–16 elegir la sustitución · 21–42 integrar | 5–15 y 21–41 impares | 801 |
 | 8.5 Fracciones parciales | 579 | 1–6 forma de la descomposición · 7–28 integrar · 29–32 definidas | 1–31 impares | 801 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

@@ -111,7 +111,7 @@ Un alumno escribió \(a_0 = 0\) para un tren de pulsos que vale \(+5\,\text{V}\)
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 3.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

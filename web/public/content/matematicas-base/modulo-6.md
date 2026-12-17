@@ -345,7 +345,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 7.3 Ecuaciones exponenciales y logarítmicas | 353 | 1–20 exponenciales · 21–40 logarítmicas · 41–50 con fórmula cuadrática | 1–39 impares | 744 |
 | 7.4 Modelos exponenciales y logarítmicos | 362 | aplicaciones: crecimiento, decaimiento, enfriamiento, pH; el 52 es de decibeles | 1–11 impares y el 52 | 744 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

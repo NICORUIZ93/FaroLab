@@ -99,7 +99,7 @@ Un polo discreto está en \(z = -0{,}8\). Escribe los primeros cuatro valores de
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

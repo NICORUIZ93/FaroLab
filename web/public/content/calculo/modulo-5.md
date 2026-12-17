@@ -450,7 +450,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 9.7 Polinomios de Taylor | 676 | 13–24 Maclaurin · 25–30 Taylor · 45–48 error | 13–29 impares | 809 |
 | 9.10 Series de Taylor y Maclaurin | 705 | 1–12 por definición · 27–44 Maclaurin a partir de las básicas | 1–11 y 27–43 impares | 812 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

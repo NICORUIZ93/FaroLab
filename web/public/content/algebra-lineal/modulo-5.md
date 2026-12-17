@@ -343,7 +343,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 5.5 Valores propios complejos | 318 | 1–6 valores y vectores complejos · 7–12 rotación y escala | 1–11 impares | 551 |
 | 5.7 Aplicaciones a ecuaciones diferenciales | 335 | 1–6 problemas de valor inicial · 9–18 solución general | 1–17 impares | 552 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

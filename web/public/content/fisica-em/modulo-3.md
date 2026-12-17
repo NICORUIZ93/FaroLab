@@ -228,7 +228,7 @@ Empiezan en la **página 121 del PDF**; respuestas de los impares desde la **378
 | Problemas adicionales | 54–71 | 55, 57 |
 | Problemas de desafío | 72–75 | cuando termines el curso |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

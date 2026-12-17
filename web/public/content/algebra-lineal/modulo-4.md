@@ -299,7 +299,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 4.4 Sistemas de coordenadas | 240 | 1–8 vectores de coordenadas · 9–12 cambio de coordenadas | 1–11 impares | 545 |
 | 4.6 Rango | 254 | 1–4 bases de fila, columna y nulo · 5–16 teorema del rango | 1–15 impares | 546 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -261,7 +261,7 @@ Capítulo 7 (PDF 29): desde la **página 214 del PDF**. Capítulo 8 (PDF 30): de
 | 30.4 Solenoide | 36–45 | 37, 39 |
 | 30.5 Gauss del magnetismo | 46–47 | 47 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

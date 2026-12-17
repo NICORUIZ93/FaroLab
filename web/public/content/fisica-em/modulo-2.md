@@ -218,7 +218,7 @@ Los problemas de este capítulo empiezan en la **página 89 del PDF**; respuesta
 | 25.8 Aplicaciones, adicionales | 52–70 | 53, 55 |
 | Problemas de desafío | 71–76 | cuando termines el curso |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

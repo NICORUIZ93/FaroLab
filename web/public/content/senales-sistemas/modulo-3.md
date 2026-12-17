@@ -143,7 +143,7 @@ Un alumno olvidó voltear \(h(-\tau)\) al hacer la convolución gráfica. Explic
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 2.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

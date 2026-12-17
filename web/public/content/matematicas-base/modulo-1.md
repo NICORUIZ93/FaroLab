@@ -303,7 +303,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.4 Radicales | 93 | 1–32 evaluar · 33–48 racionalizar · 49–56 combinar radicales | 1–15, 33–47 y 49–55 impares | 730 |
 | 2.5 Exponentes racionales | 98 | 1–16 pasar entre radical y exponente · 17–48 calcular y simplificar · 57–60 notación científica | 1–15 y 23–47 impares | 731 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

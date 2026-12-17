@@ -298,7 +298,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 13.5 Regla de la cadena | 255 | 1–10 dw/dt · 15–26 parciales con la cadena | 1–9 y 15–25 impares | 506 |
 | 13.7 Planos tangentes | 275 | 17–40 ecuación del plano tangente | 17–39 impares | 507 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
 

@@ -300,7 +300,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 13.1 Sistemas de ecuaciones lineales | 583 | 1–26 resolver · 27–30 sistemas especiales · aplicaciones al final | 1–25 impares | 759 |
 | 14.7 Sistemas lineales: determinantes | 661 | 1–14 regla de Cramer | 1–13 impares | 762 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

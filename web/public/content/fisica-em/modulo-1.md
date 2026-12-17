@@ -221,7 +221,7 @@ Los problemas de este capítulo empiezan en la **página 60 del PDF**; las respu
 | Problemas adicionales | 40–54 | 41, 43 |
 | Problemas de desafío | 55–66 | cuando termines el curso |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

@@ -328,7 +328,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 9.4 Identidades especiales | 438 | 1–8 pitagórica · 9–30 suma y diferencia · 31–40 ángulo doble · 41–54 mitad de ángulo | 1–7, 9–29, 31–39 y 41–47 impares | 749 |
 | 10.5 Movimiento armónico simple | 483 | 1–6 sumar seno y coseno | 1–5 impares | 751 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

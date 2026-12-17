@@ -184,7 +184,7 @@ Un compañero leyó \(-3\,\text{dB}\) pensando que la amplitud cae a la mitad (0
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 14.
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

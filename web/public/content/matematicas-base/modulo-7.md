@@ -328,7 +328,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 10.6 Forma trigonométrica de los complejos | 488 | 1–22 módulo y argumento · 23–42 cambiar de forma · 43–48 producto y cociente | 11–47 impares | 751 |
 | 10.7 Potencias y raíces de complejos | 492 | 13–24 De Moivre · 25–36 raíces · 39–42 ecuaciones | 13–41 impares | 751 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

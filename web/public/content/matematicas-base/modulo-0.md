@@ -383,7 +383,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.2 La recta real | 79 | 1–22 ubicar y comparar · 23–56 valor absoluto · 57–72 distancia y punto medio | 23–43 y 57–63 impares | 730 |
 | 2.8 Expresiones racionales | 121 | 1–8 simplificar · 9–16 mínimo común denominador · 17–42 sumar y restar · 43–64 fracciones compuestas | 9, 13, 17–29 y 43–51 impares | 731 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

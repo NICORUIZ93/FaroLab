@@ -301,7 +301,7 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.7 Factorización | 114 | 1–10 factor común y agrupación · 11–22 fórmulas · 23–42 trinomios · 43–60 cualquier método | todos los impares de 1 a 59 | 731 |
 | 2.8 Expresiones racionales | 121 | 1–8 simplificar · 17–42 sumar y restar · 43–64 fracciones compuestas | 1–7, 17–41 impares | 731 |
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 

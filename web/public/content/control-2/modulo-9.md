@@ -69,7 +69,7 @@ Con \(P=2\) y \(R_k=2\), halla \(K_k\) e interpreta.
 
 </details>
 
-## Practica del capítulo
+## Autoevaluación del capítulo
 
 Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
