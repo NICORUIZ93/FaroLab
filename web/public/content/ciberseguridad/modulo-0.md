@@ -48,6 +48,12 @@ flowchart LR
 - **PATH:** Lista de carpetas donde la terminal busca programas cuando escribes un comando.
 - **Laboratorio aislado:** Entorno local (contenedores o VMs en red privada) donde practicar ataques y defensas sin afectar a terceros.
 
+#### Míralo en vivo
+
+```animacion
+ciber0-entorno
+```
+
 </details>
 
 <details>
@@ -145,6 +151,12 @@ flowchart LR
 #### Conceptos clave
 - **Byte:** Unidad básica de 8 bits capaz de representar valores de 0 a 255 (`0x00` a `0xFF`).
 - **Proceso (PID):** Instancia de un programa en ejecución en memoria con su propio identificador y usuario efectivo.
+
+#### Míralo en vivo
+
+```animacion
+ciber0-bytes
+```
 
 </details>
 

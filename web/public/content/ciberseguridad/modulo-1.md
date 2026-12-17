@@ -34,6 +34,12 @@ flowchart LR
 - **DNS (Domain Name System):** Sistema jerárquico que traduce nombres de dominio legibles a direcciones IP.
 - **Loopback (127.0.0.1):** Interfaz virtual interna del propio equipo; inaccesible desde otros dispositivos de la red.
 
+#### Míralo en vivo
+
+```animacion
+ciber1-dns
+```
+
 </details>
 
 <details>
@@ -96,6 +102,12 @@ sequenceDiagram
 #### Conceptos clave
 - **3-way handshake:** Secuencia SYN, SYN-ACK y ACK con la que TCP establece una conexión fiable.
 - **Puerto filtrado:** Puerto cuyos paquetes de prueba son bloqueados por un firewall sin devolver respuesta.
+
+#### Míralo en vivo
+
+```animacion
+ciber1-tcp
+```
 
 </details>
 

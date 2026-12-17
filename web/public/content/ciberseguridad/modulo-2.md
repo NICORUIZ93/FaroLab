@@ -40,6 +40,12 @@ flowchart LR
 - **HttpOnly:** Atributo de cookie que impide su lectura desde `document.cookie` en JavaScript.
 - **Frontera de confianza:** Límite arquitectónico donde los datos que entran dejan de considerarse confiables y deben validarse.
 
+#### Míralo en vivo
+
+```animacion
+ciber2-http
+```
+
 </details>
 
 <details>
@@ -89,4 +95,10 @@ Ejecuta `python3 src/mini_http_lab.py` y verifica qué tres banderas defensivas 
 ## Bibliografía recomendada para profundizar
 - **Seguridad en aplicaciones Web Java** — Cap. 1–2 (Protocolo HTTP, sesiones y superficie de ataque web).
 - **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 6 (Arquitectura y seguridad web).
+
+#### Míralo en vivo
+
+```animacion
+ciber2-headers
+```
 
