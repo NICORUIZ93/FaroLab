@@ -405,3 +405,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 8.3 Integrales trigonométricas | 560 | 5–18 potencias de seno y coseno · 57–66 más integrales | 5–17 y 57–65 impares | 800 |
 | 8.4 Sustituciones trigonométricas | 569 | 1–16 elegir la sustitución · 21–42 integrar | 5–15 y 21–41 impares | 801 |
 | 8.5 Fracciones parciales | 579 | 1–6 forma de la descomposición · 7–28 integrar · 29–32 definidas | 1–31 impares | 801 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: partes-xex
+pregunta: Calcula \(\displaystyle\int_0^1 x e^{x}\,dx\).
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: Por partes: \(u=x,\ dv=e^x dx\Rightarrow (x-1)e^x\).
+solucion: \((1-1)e^1-(0-1)e^0=0+1=1\).
+```
+
+```practica
+id: sust-log
+pregunta: Calcula \(\displaystyle\int_0^1 \frac{2x}{x^2+1}\,dx\).
+respuesta: 0.693
+unidad: 
+tolerancia: 1%
+pista: Sustituye \(u=x^2+1\Rightarrow du=2x\,dx\): queda \(\int du/u=\ln u\).
+solucion: \(\ln 2-\ln 1=\ln 2=0{,}693\).
+```

@@ -489,3 +489,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 2.5 Derivación implícita | 164 | 1–16 dy/dx implícita · 33–40 rectas tangentes | 1–15 y 33–39 impares | 755 |
 | 5.1 Logaritmo natural: derivación | 349 | 47–76 derivar · 101–106 derivación logarítmica | 47–75 impares | 777 |
 | 5.4 Exponenciales: derivación e integración | 376 | 39–60 derivar · 99–116 integrar | 39–59 impares | 781 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: der-pot
+pregunta: Si \(f(x)=x^5\), ¿cuánto vale \(f'(2)\)?
+respuesta: 80
+unidad: 
+tolerancia: 1%
+pista: Regla de la potencia: \(f'(x)=5x^4\).
+solucion: \(f'(2)=5\cdot 2^4=5\cdot 16=80\).
+```
+
+```practica
+id: der-sin0
+pregunta: Si \(f(x)=\sin x\), ¿cuánto vale \(f'(0)\)?
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: \(\frac{d}{dx}\sin x=\cos x\).
+solucion: \(f'(0)=\cos 0=1\).
+```
+
+```practica
+id: der-cadena
+pregunta: Si \(f(x)=(3x+1)^4\), ¿cuánto vale \(f'(0)\)?
+respuesta: 12
+unidad: 
+tolerancia: 1%
+pista: Regla de la cadena: \(f'(x)=4(3x+1)^3\cdot 3\).
+solucion: En \(x=0\): \(4(1)^3\cdot 3=12\).
+```

@@ -449,3 +449,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | Zill EDO 3.1 Modelos lineales | 105 | 29–34 circuitos en serie | 29–33 impares | 405 |
 | Zill EDO 4.3 Coeficientes constantes | 154 | 1–28 solución general · 29–40 valores iniciales | 1–39 impares | 406 |
 | Zill EDO 4.4 Coeficientes indeterminados | 164 | 1–26 resolver · 27–40 valores iniciales | 1–39 impares | 407 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: edo-sep
+pregunta: Resuelve \(y'+2y=0\) con \(y(0)=5\). ¿Cuánto vale \(y\) en \(t=0\)? (comprueba la condición inicial)
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: La solución es \(y=5e^{-2t}\); evalúa en \(t=0\).
+solucion: \(y(0)=5e^0=5\) ✓. La solución decae desde 5.
+```
+
+```practica
+id: edo-caracteristica
+pregunta: Para \(y''-5y'+6y=0\), una raíz de la ecuación característica \(r^2-5r+6=0\) es \(r=2\). ¿Cuál es la otra?
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: Factoriza \(r^2-5r+6=(r-2)(r-3)\).
+solucion: La otra raíz es \(r=3\); \(y=C_1e^{2t}+C_2e^{3t}\).
+```

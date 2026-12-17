@@ -442,3 +442,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 4.3 Sumas de Riemann | 296 | 3–12 integral como límite · 33–40 propiedades | 3–11 y 33–39 impares | 773 |
 | 4.4 Teorema fundamental del cálculo | 311 | 5–34 integrales definidas · 35–44 áreas · 81–86 segundo teorema | 5–43 y 81–85 impares | 774 |
 | 7.1 Área entre dos curvas | 472 | 1–6 plantear la integral · 19–36 trazar y calcular | 1–5 y 19–35 impares | 792 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: int-x2
+pregunta: Calcula \(\displaystyle\int_0^2 x^2\,dx\).
+respuesta: 2.667
+unidad: 
+tolerancia: 1%
+pista: Antiderivada \(x^3/3\), evaluada de 0 a 2.
+solucion: \(\frac{2^3}{3}-0=\frac{8}{3}=2{,}667\).
+```
+
+```practica
+id: int-sin
+pregunta: Calcula \(\displaystyle\int_0^\pi \sin x\,dx\).
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: Antiderivada \(-\cos x\).
+solucion: \(-\cos\pi-(-\cos 0)=1+1=2\).
+```
+
+```practica
+id: rms-sin
+pregunta: El valor eficaz (RMS) de \(\sin t\) sobre un periodo es \(1/\sqrt2\). ¿Cuánto es numéricamente?
+respuesta: 0.707
+unidad: 
+tolerancia: 1%
+pista: \(\text{RMS}=\sqrt{\frac{1}{2\pi}\int_0^{2\pi}\sin^2 t\,dt}\).
+solucion: El promedio de \(\sin^2\) es \(1/2\), así que RMS \(=1/\sqrt2=0{,}707\).
+```

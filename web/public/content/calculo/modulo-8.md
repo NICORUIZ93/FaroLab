@@ -472,3 +472,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | Zill EDO 8.1 Teoría de sistemas lineales | 326 | 1–10 entre notación matricial y escalar · 11–16 comprobar soluciones | 1–15 impares | 415 |
 | Zill EDO 8.2 Sistemas homogéneos | 340 | 1–14 valores propios distintos · 19–30 repetidos · 33–46 complejos | 1–13, 19–27 y 33–43 impares | 415 |
 | Zill EDO 5.1 Modelos lineales (RLC) | 210 | 47–48 carga en el capacitor de un RLC | 47 | 409 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: autoval
+pregunta: La matriz \(A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}\) tiene un autovalor \(\lambda=-1\). ¿Cuál es el otro?
+respuesta: -2
+unidad: 
+tolerancia: 0
+pista: Resuelve \(\det(A-\lambda I)=\lambda^2+3\lambda+2=0\).
+solucion: \((\lambda+1)(\lambda+2)=0\Rightarrow\lambda=-1,-2\).
+```
+
+```practica
+id: sistema-orden
+pregunta: Para convertir \(y''+3y'+2y=0\) en un sistema de primer orden se define \(x_1=y\) y \(x_2=y'\). ¿Cuántas ecuaciones de primer orden resultan?
+respuesta: 2
+unidad: 
+tolerancia: 0
+pista: Una por cada variable de estado.
+solucion: \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\): 2 ecuaciones.
+```

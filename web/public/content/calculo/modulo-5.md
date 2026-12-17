@@ -449,3 +449,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 9.6 Criterio del cociente | 665 | 13–34 criterio del cociente | 13–33 impares | 809 |
 | 9.7 Polinomios de Taylor | 676 | 13–24 Maclaurin · 25–30 Taylor · 45–48 error | 13–29 impares | 809 |
 | 9.10 Series de Taylor y Maclaurin | 705 | 1–12 por definición · 27–44 Maclaurin a partir de las básicas | 1–11 y 27–43 impares | 812 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: impropia
+pregunta: Calcula \(\displaystyle\int_1^\infty \frac{1}{x^2}\,dx\).
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: Antiderivada \(-1/x\), evaluada de 1 a \(\infty\).
+solucion: \(0-(-1)=1\): converge.
+```
+
+```practica
+id: geometrica
+pregunta: Suma la serie \(\displaystyle\sum_{n=0}^{\infty}\left(\tfrac12\right)^n\).
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: Serie geométrica con \(r=1/2\): suma \(=1/(1-r)\).
+solucion: \(1/(1-\tfrac12)=1/\tfrac12=2\).
+```

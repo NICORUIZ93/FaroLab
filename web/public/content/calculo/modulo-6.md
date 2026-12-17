@@ -297,3 +297,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 13.4 Diferenciales | 247 | 1–10 diferencial total · 17–20 aproximar con la diferencial | 1–9 y 17–19 impares | 506 |
 | 13.5 Regla de la cadena | 255 | 1–10 dw/dt · 15–26 parciales con la cadena | 1–9 y 15–25 impares | 506 |
 | 13.7 Planos tangentes | 275 | 17–40 ecuación del plano tangente | 17–39 impares | 507 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: parcial-x
+pregunta: Para \(f(x,y)=x^2 y\), ¿cuánto vale \(\partial f/\partial x\) en \((2,3)\)?
+respuesta: 12
+unidad: 
+tolerancia: 1%
+pista: Deriva respecto a \(x\) tratando \(y\) como constante: \(2xy\).
+solucion: \(2(2)(3)=12\).
+```
+
+```practica
+id: parcial-y
+pregunta: Para \(f(x,y)=x^2 y\), ¿cuánto vale \(\partial f/\partial y\) en \((2,3)\)?
+respuesta: 4
+unidad: 
+tolerancia: 1%
+pista: Deriva respecto a \(y\) tratando \(x\) como constante: \(x^2\).
+solucion: \(2^2=4\).
+```

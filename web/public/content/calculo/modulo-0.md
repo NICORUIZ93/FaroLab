@@ -519,3 +519,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.4 Continuidad y límites laterales | 96 | 7–26 límites laterales · 27–60 continuidad · 87–94 valor intermedio | 7–25, 35–59 y 87–93 impares | 747 |
 | 1.5 Límites infinitos | 106 | 13–32 asíntotas verticales · 37–54 límites infinitos | 13–31 y 37–53 impares | 748 |
 | 3.5 Límites al infinito | 223 | 15–38 límites al infinito · 59–76 graficar con asíntotas | 19–37 impares | 763 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: lim-factor
+pregunta: Calcula \(\displaystyle\lim_{x\to 2}\frac{x^2-4}{x-2}\).
+respuesta: 4
+unidad: 
+tolerancia: 2%
+pista: Factoriza el numerador: \(x^2-4=(x-2)(x+2)\) y cancela \((x-2)\).
+solucion: \(\frac{(x-2)(x+2)}{x-2}=x+2\to 2+2=4\).
+```
+
+```practica
+id: lim-inf
+pregunta: Calcula \(\displaystyle\lim_{x\to\infty}\frac{3x^2+1}{x^2-5}\).
+respuesta: 3
+unidad: 
+tolerancia: 2%
+pista: Divide numerador y denominador por \(x^2\).
+solucion: Los términos con \(1/x^2\) tienden a 0: queda \(3/1=3\).
+```
+
+```practica
+id: lim-senx
+pregunta: ¿Cuánto vale \(\displaystyle\lim_{x\to 0}\frac{\sin x}{x}\)?
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: Es el límite notable deducido geométricamente en el Tema 7.
+solucion: \(\lim_{x\to0}\frac{\sin x}{x}=1\).
+```

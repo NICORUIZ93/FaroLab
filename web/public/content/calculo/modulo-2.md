@@ -305,3 +305,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 3.7 Problemas de optimización | 241 | 3–16 números, rectángulos y distancias · resto: aplicaciones | 3–29 impares | 767 |
 | 8.7 Regla de L'Hôpital | 594 | 5–10 con y sin L'Hôpital · 11–44 evaluar el límite | 5–43 impares | 803 |
 | 3.9 Diferenciales | 258 | 1–6 recta tangente · 11–20 diferencial dy · 21–26 aproximar errores | 1–25 impares | 769 |
+
+## Practica del capítulo
+
+Resuelve y comprueba tu respuesta al instante. Si fallas, la pista y la solución paso a paso te guían.
+
+```practica
+id: lhopital
+pregunta: Calcula \(\displaystyle\lim_{x\to 0}\frac{e^x-1}{x}\).
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: Es \(0/0\): aplica L'Hôpital derivando arriba y abajo.
+solucion: \(\frac{e^x}{1}\to e^0=1\).
+```
+
+```practica
+id: optim-area
+pregunta: Un rectángulo tiene perímetro 20. ¿Cuál es su área máxima?
+respuesta: 25
+unidad: 
+tolerancia: 1%
+pista: Con perímetro fijo, el área máxima es un cuadrado: lado \(=20/4=5\).
+solucion: Área \(=5\times 5=25\).
+```
+
+```practica
+id: lineal-raiz
+pregunta: Usa linealización de \(\sqrt{x}\) en \(x=4\) para estimar \(\sqrt{4{,}1}\).
+respuesta: 2.025
+unidad: 
+tolerancia: 0.5%
+pista: \(\sqrt{x}\approx 2+\frac{1}{4}(x-4)\) cerca de 4.
+solucion: \(2+\frac14(0{,}1)=2{,}025\).
+```
