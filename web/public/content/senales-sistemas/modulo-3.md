@@ -142,3 +142,27 @@ Un alumno olvidó voltear \(h(-\tau)\) al hacer la convolución gráfica. Explic
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 2.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-conv-pico
+pregunta: Convolución de dos pulsos rectangulares de ancho 1 y amplitud 1: da un triángulo. ¿Cuál es su valor pico?
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: El pico ocurre con solape total de los pulsos.
+solucion: El área de solape máxima es \(1\times1=1\).
+```
+
+```practica
+id: ss-conv-delta
+pregunta: \(x(t)*\delta(t)=\) ? (1 = x(t), 0 = 0)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Convolucionar con el impulso no cambia la señal.
+solucion: \(x(t)*\delta(t)=x(t)\).
+```

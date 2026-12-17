@@ -121,3 +121,27 @@ Sistema **LTI** = Lineal + Invariante en el tiempo.
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.5–1.6.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-lineal
+pregunta: Un sistema \(y=3x\). Si \(x=4\), ¿cuánto vale \(y\)? (y comprueba que es lineal)
+respuesta: 12
+unidad: 
+tolerancia: 1%
+pista: Multiplica la entrada por la ganancia.
+solucion: \(y=3\cdot4=12\); es lineal porque cumple superposición.
+```
+
+```practica
+id: ss-causal
+pregunta: Un sistema \(y(t)=x(t-1)\) (retardo). ¿Es causal? (1 = sí, 0 = no)
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Causal: la salida solo depende del presente y pasado.
+solucion: Usa \(x(t-1)\), que es pasado: es causal (1).
+```

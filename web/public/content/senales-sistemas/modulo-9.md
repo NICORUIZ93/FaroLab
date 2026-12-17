@@ -110,3 +110,27 @@ Un alumno escribió \(a_0 = 0\) para un tren de pulsos que vale \(+5\,\text{V}\)
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 3.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-cuadrada
+pregunta: La amplitud del armónico fundamental de una onda cuadrada de amplitud 1 es \(4/\pi\). ¿Cuánto en decimal?
+respuesta: 1.273
+unidad: 
+tolerancia: 1%
+pista: \(4/\pi\).
+solucion: \(\approx1{,}273\).
+```
+
+```practica
+id: ss-dc
+pregunta: Una onda cuadrada simétrica (igual tiempo arriba que abajo, de \(-1\) a \(+1\)) tiene componente DC (promedio) igual a...
+respuesta: 0
+unidad: 
+tolerancia: 0
+pista: El promedio sobre un periodo.
+solucion: Sube y baja lo mismo: DC \(=0\).
+```

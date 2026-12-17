@@ -129,3 +129,27 @@ Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.2.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-laplace-exp
+pregunta: \(\mathcal{L}\{e^{-2t}\}=\dfrac{1}{s+2}\). ¿En qué valor de \(s\) está el polo?
+respuesta: -2
+unidad: 
+tolerancia: 0
+pista: El polo anula el denominador \(s+2=0\).
+solucion: \(s=-2\).
+```
+
+```practica
+id: ss-laplace-u
+pregunta: \(\mathcal{L}\{u(t)\}=1/s\). ¿Dónde está el polo?
+respuesta: 0
+unidad: 
+tolerancia: 0
+pista: \(s=0\) anula el denominador.
+solucion: Polo en \(s=0\).
+```

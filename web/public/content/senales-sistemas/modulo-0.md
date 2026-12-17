@@ -170,3 +170,27 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**: aqu�
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-energia
+pregunta: Energía de un pulso \(x(t)=1\) para \(0<t<2\): \(E=\int_0^2 1^2\,dt\). ¿Cuánto?
+respuesta: 2
+unidad: J
+tolerancia: 1%
+pista: \(E=\int |x|^2 dt\).
+solucion: \(\int_0^2 1\,dt=2\).
+```
+
+```practica
+id: ss-potencia
+pregunta: Potencia media de \(x(t)=2\cos(\omega t)\): \(P=A^2/2\). ¿Cuánto?
+respuesta: 2
+unidad: W
+tolerancia: 1%
+pista: Para una senoide, \(P=A^2/2\).
+solucion: \(2^2/2=2\).
+```

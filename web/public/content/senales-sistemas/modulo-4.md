@@ -104,3 +104,17 @@ Un compañero calculó la respuesta al escalón de un sistema no lineal sumando 
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 2.4.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-caracteristica
+pregunta: Para \(y''+3y'+2y=x\), la ecuación característica \(s^2+3s+2=0\) tiene una raíz \(-1\). ¿La otra?
+respuesta: -2
+unidad: 
+tolerancia: 0
+pista: Factoriza \((s+1)(s+2)\).
+solucion: \(s=-1,-2\).
+```

@@ -105,3 +105,17 @@ Un compañero evaluó \(X(s)\) en \(s = j\omega\) para un sistema inestable con 
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 4.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-ft-delta
+pregunta: La transformada de Fourier de \(\delta(t)\) es una constante igual a...
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: El impulso contiene todas las frecuencias por igual.
+solucion: \(\mathcal{F}\{\delta(t)\}=1\).
+```

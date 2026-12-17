@@ -109,3 +109,27 @@ Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) creyend
 
 ## Bibliografía
 - Ogata, K. *Sistemas de control en tiempo discreto*, Pearson, Caps. 1–2.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-nyquist
+pregunta: Una señal con frecuencia máxima de 4 kHz. ¿Frecuencia mínima de muestreo (Nyquist) en kHz?
+respuesta: 8
+unidad: kHz
+tolerancia: 1%
+pista: \(f_s>2f_{max}\).
+solucion: \(2\times4=8\ \text{kHz}\).
+```
+
+```practica
+id: ss-z
+pregunta: En la transformada Z, un retardo de una muestra \(x[n-1]\) corresponde a multiplicar por \(z^{-k}\). ¿Cuánto vale \(k\)?
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Un retardo de una muestra.
+solucion: \(z^{-1}\Rightarrow k=1\).
+```

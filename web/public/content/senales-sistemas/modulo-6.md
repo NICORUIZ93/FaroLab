@@ -126,3 +126,27 @@ Un compañero aplicó el Teorema del Valor Final a un polo en \(s = +1\) obtenie
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.2–2.3.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-deriv
+pregunta: Por la propiedad de la derivada, \(\mathcal{L}\{f'\}=sF(s)-f(0)\). Si \(f(0)=3\) y \(F(s)\) es conocido, el término que resta es...
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: Es \(f(0)\).
+solucion: Resta \(f(0)=3\).
+```
+
+```practica
+id: ss-finalvalue
+pregunta: Teorema del valor final: \(\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)\). Para \(F(s)=\dfrac{2}{s(s+1)}\), ¿el valor final?
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: Calcula \(\lim_{s\to0}s\cdot\frac{2}{s(s+1)}\).
+solucion: \(\lim_{s\to0}\frac{2}{s+1}=2\).
+```

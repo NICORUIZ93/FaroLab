@@ -120,3 +120,17 @@ Ya tienes toda la base matemática, física, de circuitos y de transformadas. Co
 **Ejemplo integrador.** Dado \(H(s)=\dfrac{1}{s^2+3s+2}\): factoriza el denominador \((s+1)(s+2)\), identifica **polos** en \(-1\) y \(-2\) (ambos con parte real negativa → **estable**), y antitransforma la respuesta al impulso \(h(t)=(e^{-t}-e^{-2t})u(t)\). Con esto pasas a Control 1: el mismo \(H(s)\) se analiza con lugar de raíces y Bode (Ogata).
 
 
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-bloques
+pregunta: Dos bloques en cascada con funciones de transferencia \(H_1=2\) y \(H_2=3\). ¿La función de transferencia total?
+respuesta: 6
+unidad: 
+tolerancia: 1%
+pista: En cascada se multiplican.
+solucion: \(H=H_1 H_2=2\cdot3=6\).
+```

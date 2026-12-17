@@ -139,3 +139,27 @@ Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. Corrige el
 
 ## Bibliografía
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.2–1.4.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-escalon
+pregunta: El escalón unitario \(u(t)\) vale 1 para \(t>0\) y 0 para \(t<0\). ¿Cuánto vale \(u(5)\)?
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: \(5>0\).
+solucion: \(u(5)=1\).
+```
+
+```practica
+id: ss-impulso
+pregunta: La integral del impulso \(\int_{-\infty}^{\infty}\delta(t)\,dt\) vale...
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: El área del impulso unitario es 1 por definición.
+solucion: \(=1\).
+```

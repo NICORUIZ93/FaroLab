@@ -127,3 +127,17 @@ Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). Corrige con el facto
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.3.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-inversa
+pregunta: \(\mathcal{L}^{-1}\{1/(s+2)\}=e^{at}\). ¿Cuánto vale \(a\)?
+respuesta: -2
+unidad: 
+tolerancia: 0
+pista: \(1/(s-a)\to e^{at}\); aquí \(s+2=s-(-2)\).
+solucion: \(a=-2\): da \(e^{-2t}\).
+```

@@ -108,3 +108,17 @@ Un compañero olvidó las fuentes equivalentes de condición inicial \(L i_L(0^-
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ss-zc
+pregunta: La impedancia de un capacitor en el dominio \(s\) es \(Z_C=1/(sC)\). Para \(C=0{,}5\ \text{F}\), \(Z_C=k/s\). ¿Cuánto vale \(k\)?
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: \(k=1/C\).
+solucion: \(1/0{,}5=2\), así \(Z_C=2/s\).
+```
