@@ -32,6 +32,18 @@ flowchart LR
 - **`tar`:** Utilidad estándar de archivado en Unix/Linux que agrupa directorios conservando permisos y enlaces.
 - **Checksum SHA-256:** Huella criptográfica única usada para verificar que un archivo descargado o respaldado está íntegro.
 
+#### Míralo en vivo
+
+```animacion
+lx05-tar
+```
+
+#### Míralo en vivo
+
+```animacion
+lx05-restore
+```
+
 </details>
 
 <details>

@@ -33,6 +33,12 @@ flowchart LR
 - **`SIGTERM` (15) vs `SIGKILL` (9):** `SIGTERM` puede ser capturada por el programa para cerrar limpio; `SIGKILL` termina el proceso desde el kernel inmediatamente.
 - **`$!`:** Variable especial de Bash que guarda el PID del último proceso lanzado en segundo plano.
 
+#### Míralo en vivo
+
+```animacion
+lx04-procesos
+```
+
 </details>
 
 <details>
@@ -111,6 +117,12 @@ flowchart LR
 #### Conceptos clave
 - **Load Average:** Promedio de procesos ejecutándose o esperando CPU/I/O en los últimos 1, 5 y 15 minutos.
 - **Inodo:** Estructura que almacena los metadatos de cada archivo; si un disco llega al 100 % de inodos no puede crear más archivos aunque sobren GB.
+
+#### Míralo en vivo
+
+```animacion
+lx04-recursos
+```
 
 </details>
 

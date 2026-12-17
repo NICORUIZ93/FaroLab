@@ -32,6 +32,12 @@ flowchart LR
 - **`ss -tulpn`:** Muestra sockets TCP/UDP en escucha (`l`), sin resolver DNS (`n`) y con el proceso propietario (`p`).
 - **`127.0.0.1` vs `0.0.0.0`:** `127.0.0.1` acepta solo conexiones desde la misma máquina; `0.0.0.0` escucha en todas las tarjetas de red.
 
+#### Míralo en vivo
+
+```animacion
+lx06-puertos
+```
+
 </details>
 
 <details>
@@ -106,6 +112,12 @@ flowchart LR
 - **`curl -f` (`--fail`):** Hace que `curl` termine con código de error distinto de 0 cuando recibe respuestas HTTP `4xx` o `5xx`.
 - **`-w` (`--write-out`):** Imprime métricas precisas como `http_code`, `time_namelookup` y `time_total`.
 
+#### Míralo en vivo
+
+```animacion
+lx06-curl
+```
+
 </details>
 
 <details>
@@ -177,6 +189,12 @@ flowchart LR
 #### Conceptos clave
 - **TTL (Time To Live):** Segundos durante los cuales un registro DNS puede mantenerse en caché antes de volver a consultarse.
 - **`dig`:** Herramienta profesional para consultar registros DNS (`A`, `AAAA`, `CNAME`, `MX`, `TXT`).
+
+#### Míralo en vivo
+
+```animacion
+lx06-dns
+```
 
 </details>
 
