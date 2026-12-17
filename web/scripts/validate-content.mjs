@@ -356,8 +356,11 @@ for (const { courseId, ids } of trackEntries) {
       errors.push(`Módulo prácticamente vacío (<400 chars) en ${courseId}/modulo-${id}.md`);
     }
     totalSvgFigs += (raw.match(/!\[[^\]]*\]\([^)]+\.(?:svg|png|webp|jpg)\)/gi) || []).length;
-    totalLivePreviews += (raw.match(/```preview\b/gi) || []).length;
+    // Interactivos: tanto los previews en vivo como las animaciones de código vivo.
+    totalLivePreviews += (raw.match(/```(?:preview|animacion)\b/gi) || []).length;
+    // Ejemplos resueltos: encabezados «Ejemplo N»/«Problema resuelto» y los bloques `pasos` (paso a paso).
     totalSolvedExamples += (raw.match(/^#{2,4}\s*(?:Ejemplo\s+\d|Problema resuelto)/gmi) || []).length;
+    totalSolvedExamples += (raw.match(/```pasos\b/gi) || []).length;
     if (/^##\s*(?:Ejercicios|Pr[áa]ctica|Banco de parciales)|####\s*(?:Ejercicio|Problema\s+1|Pr[áa]ctica)/mi.test(raw)) {
       totalExerciseSections += 1;
     }
@@ -374,7 +377,7 @@ for (const { courseId, ids } of trackEntries) {
 }
 const avgCallouts = totalModules ? (totalCallouts / totalModules).toFixed(1) : '0.0';
 console.log(
-  `Calidad Libro de Texto (${totalModules} módulos): FigurasSVG/Img=${totalSvgFigs}, PreviewsVivos=${totalLivePreviews}, EjemplosResueltos=${totalSolvedExamples}, ModConEjercicios=${totalExerciseSections}/${totalModules}, Callouts/Mod=${avgCallouts}.`
+  `Calidad Libro de Texto (${totalModules} módulos): FigurasSVG/Img=${totalSvgFigs}, Interactivos=${totalLivePreviews}, EjemplosResueltos=${totalSolvedExamples}, ModConEjercicios=${totalExerciseSections}/${totalModules}, Callouts/Mod=${avgCallouts}.`
 );
 
 // 6. Cobertura de instalación desde cero (solo cursos de software/herramientas) y visuales interactivos
