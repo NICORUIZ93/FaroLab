@@ -112,6 +112,7 @@ export const FL16_PANTALLA_SUSCRIPCION: LiveCodeConfig = {
         code: "// Muestra el precio localizado entregado por la tienda y evita pulsaciones dobles\nText('$precioLocalizado / mes · Renovación automática. Cancela cuando quieras.'),\nFilledButton(\n  onPressed: cargando ? null : onSuscribirse,\n  child: Text(cargando ? 'Verificando...' : 'Suscribirme ahora'),\n),\nTextButton(onPressed: cargando ? null : onRestaurar, child: const Text('Restaurar compras')),",
       }],
       active: 'paywall_card.dart',
+      captura: '/capturas/flutter/m16/suscripcion.png',
       output: {
         cmd: 'Checklist App Review / Play Console',
         lines: ['✔ Precio localizado, términos claros y restauración verificada'],

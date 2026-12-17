@@ -52,6 +52,7 @@ export const FL12_FLUTTER_MAP: LiveCodeConfig = {
         code: "FlutterMap(\n  options: MapOptions(initialCenter: LatLng(coord.latitud, coord.longitud), initialZoom: 15),\n  children: [\n    TileLayer(\n      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',\n      userAgentPackageName: 'com.aurora.app',\n    ),\n    MarkerLayer(markers: [Marker(point: LatLng(coord.latitud, coord.longitud), child: const Icon(Icons.delivery_dining))]),\n  ],\n)",
       }],
       active: 'mapa_entrega_page.dart',
+      captura: '/capturas/flutter/m12/mapa.png',
       output: {
         cmd: 'Renderizado de mapa en aurora_app',
         lines: ['✔ Teselas OSM cargadas y marcador de repartidor posicionado'],

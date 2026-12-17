@@ -52,6 +52,7 @@ export const FL03_SELECTOR_SETSTATE: LiveCodeConfig = {
         code: "void _actualizar(int delta) {\n  final nueva = (_cantidad + delta).clamp(1, 10);\n  if (nueva == _cantidad) return;\n  // Marca este widget como sucio para re-ejecutar build() en el siguiente frame\n  setState(() => _cantidad = nueva);\n  widget.alCambiar(_cantidad);\n}",
       }],
       active: 'selector_cantidad.dart',
+      captura: '/capturas/flutter/m03/selector.png',
       output: {
         cmd: 'flutter test',
         lines: ['00:00 +3: M3: SelectorCantidad eleva estado y actualiza subtotal derivado'],
@@ -82,6 +83,7 @@ export const FL03_FORM_GLOBALKEY: LiveCodeConfig = {
         code: "void _enviar() {\n  // Ejecuta todos los validator() y muestra errores debajo de cada TextFormField\n  if (!(_formKey.currentState?.validate() ?? false)) return;\n  final producto = Producto(\n    sku: _skuCtrl.text.trim().toUpperCase(),\n    nombre: _nombreCtrl.text.trim(),\n    precioCentavos: int.parse(_precioCtrl.text.trim()),\n  );\n  widget.alGuardar(producto);\n}",
       }],
       active: 'nuevo_producto_screen.dart',
+      captura: '/capturas/flutter/m03/form.png',
       output: {
         cmd: 'flutter test',
         lines: ['00:00 +4: M3: Form rechaza campos vacíos y guarda producto válido en el catálogo'],

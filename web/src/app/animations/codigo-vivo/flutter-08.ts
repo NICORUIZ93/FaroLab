@@ -22,6 +22,7 @@ export const FL08_COLOR_SCHEME_SEED: LiveCodeConfig = {
         code: "final esquema = ColorScheme.fromSeed(\n  seedColor: const Color(0xFF3949AB),\n  brightness: Brightness.light,\n);\n// esquema.primary y esquema.onPrimary garantizan lectura nítida",
       }],
       active: 'aurora_theme.dart',
+      captura: '/capturas/flutter/m08/claro.png',
       output: {
         cmd: 'flutter analyze && flutter test test/aurora_m8_theme_a11y_test.dart',
         lines: ['Analyzing aurora_app... No issues found!'],
@@ -52,6 +53,7 @@ export const FL08_TEMA_OSCURO: LiveCodeConfig = {
         code: "final esquema = Theme.of(context).colorScheme;\n// Adapta superficie y texto automáticamente entre tema claro y oscuro\nFilledButton(\n  style: FilledButton.styleFrom(backgroundColor: esquema.primary, foregroundColor: esquema.onPrimary),\n  onPressed: alPresionar,\n  child: Text(etiqueta),\n)",
       }],
       active: 'boton_accesible.dart',
+      captura: '/capturas/flutter/m08/oscuro.png',
       output: {
         cmd: 'flutter test test/aurora_m8_theme_a11y_test.dart',
         lines: ['✔ Contraste adaptativo verificado en ambos esquemas'],
@@ -82,6 +84,7 @@ export const FL08_ACCESIBILIDAD_SEMANTICS: LiveCodeConfig = {
         code: "Semantics(\n  button: true,\n  label: etiqueta,\n  child: ConstrainedBox(\n    constraints: const BoxConstraints(minWidth: 48, minHeight: 48),\n    child: FilledButton(onPressed: alPresionar, child: Text(etiqueta)),\n  ),\n)",
       }],
       active: 'boton_accesible.dart',
+      captura: '/capturas/flutter/m08/a11y.png',
       output: {
         cmd: 'flutter test test/aurora_m8_theme_a11y_test.dart',
         lines: ['✔ androidTapTargetGuideline y labeledTapTargetGuideline en verde'],

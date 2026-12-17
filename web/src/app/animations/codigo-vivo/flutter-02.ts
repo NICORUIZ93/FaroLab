@@ -52,6 +52,7 @@ export const FL02_TARJETA_PRODUCTO: LiveCodeConfig = {
         code: "class TarjetaProducto extends StatelessWidget {\n  final Producto producto;\n  final VoidCallback? alSeleccionar;\n  const TarjetaProducto({super.key, required this.producto, this.alSeleccionar});\n  @override\n  Widget build(BuildContext context) => Card(\n    child: InkWell(onTap: alSeleccionar, borderRadius: BorderRadius.circular(12), child: /* Row */ const SizedBox()),\n  );\n}",
       }],
       active: 'tarjeta_producto.dart',
+      captura: '/capturas/flutter/m02/tarjeta.png',
       output: {
         cmd: 'flutter analyze',
         lines: ['Analyzing aurora_app... No issues found!'],
@@ -82,6 +83,7 @@ export const FL02_LISTVIEW_BUILDER: LiveCodeConfig = {
         code: "Expanded(\n  // itemBuilder solo instancia los elementos visibles en el viewport actual\n  child: ListView.builder(\n    itemCount: widget.productos.length,\n    itemBuilder: (_, i) => TarjetaProducto(producto: widget.productos[i]),\n  ),\n)",
       }],
       active: 'catalogo_screen.dart',
+      captura: '/capturas/flutter/m02/lista.png',
       output: {
         cmd: 'flutter test',
         lines: ['✔ Render perezoso a 60 FPS independientemente del largo del catálogo'],
@@ -112,6 +114,7 @@ export const FL02_LAYOUT_BUILDER: LiveCodeConfig = {
         code: "LayoutBuilder(builder: (context, constraints) {\n  if (constraints.maxWidth >= 700) {\n    return GridView.builder(\n      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisExtent: 92),\n      itemCount: widget.productos.length,\n      itemBuilder: (_, i) => TarjetaProducto(producto: widget.productos[i]),\n    );\n  }\n  return ListView.builder(itemCount: widget.productos.length, itemBuilder: (_, i) => TarjetaProducto(producto: widget.productos[i]));\n})",
       }],
       active: 'catalogo_screen.dart',
+      captura: '/capturas/flutter/m02/grid.png',
       output: {
         cmd: 'flutter test',
         lines: ['00:00 +2: M2: LayoutBuilder cambia de ListView en 390px a GridView en 900px'],

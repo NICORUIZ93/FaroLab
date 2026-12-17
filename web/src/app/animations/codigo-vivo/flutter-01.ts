@@ -124,6 +124,7 @@ export const FL01_PRIMERA_APP_SCAFFOLD: LiveCodeConfig = {
         code: "import 'package:material_ui/material_ui.dart';\n\nvoid main() {\n  // MaterialApp aporta navegación, idioma, MediaQuery y tema Material 3\n  runApp(const AuroraApp());\n}\n\nclass AuroraApp extends StatefulWidget {\n  const AuroraApp({super.key});\n  @override\n  State<AuroraApp> createState() => _AuroraAppState();\n}",
       }],
       active: 'main.dart',
+      captura: '/capturas/flutter/m01/catalogo.png',
       output: {
         cmd: 'flutter analyze && flutter test',
         lines: ['No issues found!', '✔ M1: AuroraApp renderiza MaterialApp, AppBar y catálogo inicial'],
