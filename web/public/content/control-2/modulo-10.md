@@ -1,43 +1,70 @@
-# Módulo 10: Método algebraico y asignación polinomial (Ecuación Diofántica)
+# Módulo 10: Método algebraico y asignación polinomial (ecuación diofántica)
 
-**Objetivo:** Diseño de controladores \(C(s) = B_c(s)/A_c(s)\) igualando coeficientes con un polinomio deseado.
+**Objetivo:** diseñar un controlador \(C(s) = B_c(s)/A_c(s)\) resolviendo la ecuación diofántica \(A(s)A_c(s) + B(s)B_c(s) = A_{\text{des}}(s)\) para fijar todos los polos de lazo cerrado.
 
-#### Problema de apertura
-¿Qué condición exige la ecuación diofántica sobre \(A(s)\) y \(B(s)\)?
+**Vienes de:** [Módulo 9: Filtro de Kalman](/curso/control-2/9).
 
-#### Marco teórico y modelo mental
-Cuando planta \(B(s)/A(s)\) es coprima, resolver \(A(s)A_c(s) + B(s)B_c(s) = A_{\text{des}}(s)\) fija exactamente todos los polos en lazo cerrado.
+**Necesitas:** el [módulo 6](/curso/control-2/6) (ubicación de polos) y operar con polinomios ([Matemáticas Base](/curso/matematicas-base/2)).
 
-### Tema 1: Método algebraico y asignación polinomial (Ecuación Diofántica) · Experto · 2 h
+**Al terminar podrás:**
+- Plantear la ecuación diofántica para una planta \(B(s)/A(s)\).
+- Igualar coeficientes con un polinomio deseado y despejar el controlador.
+- Explicar la condición de coprimalidad.
+- Reconocer por qué no se cancela un polo inestable con un cero.
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-Deben ser **coprimos** (sin polos y ceros comunes que se cancelen).
+### Tema 1: La ecuación diofántica · Experto · 45 min
 
-#### Práctica guiada (predice antes de desplegar)
+#### Marco teórico
+
+Para una planta \(G(s) = B(s)/A(s)\) y un controlador \(C(s)=B_c(s)/A_c(s)\) en realimentación, el denominador de lazo cerrado es \(A(s)A_c(s) + B(s)B_c(s)\). Para colocar **todos** los polos donde se quiera, se iguala a un polinomio deseado \(A_{\text{des}}(s)\):
+
+\[
+\boxed{A(s)\,A_c(s) + B(s)\,B_c(s) = A_{\text{des}}(s)}
+\]
+
+Esta **ecuación diofántica** (o de Bézout) tiene solución siempre que \(A(s)\) y \(B(s)\) sean **coprimos** (sin raíces comunes). Se resuelve igualando coeficientes de cada potencia de \(s\).
+
+#### Ejemplos
+
+```pasos
+titulo: Diseñar un controlador PI para \(G(s) = 1/(s+2)\) con polos deseados en \(-2 \pm 2j\)
+paso: **Planta.** \(A(s) = s+2\), \(B(s) = 1\).
+paso: **Elegir estructura del controlador.** PI: \(C(s) = \dfrac{k_p s + k_i}{s}\), es decir \(A_c = s\), \(B_c = k_p s + k_i\).
+paso: **Polinomio deseado.** \((s+2)^2 + 2^2 = s^2 + 4s + 8\) (polos \(-2\pm 2j\)).
+paso: **Diofántica.** \((s+2)\,s + 1\,(k_p s + k_i) = s^2 + (2+k_p)s + k_i\).
+paso: **Igualar coeficientes.** \(2 + k_p = 4 \Rightarrow k_p = 2\); \(k_i = 8\).
+paso: **Controlador.** \(C(s) = \dfrac{2s + 8}{s}\). ✓
+```
+
+### Tema 2: Coprimalidad y estabilidad interna · Experto · 40 min
+
+#### Marco teórico
+
+La solución existe solo si planta y controlador no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
+
+#### Práctica guiada
+
 ¿Qué pasa si intentas cancelar un polo inestable de la planta con un cero del controlador?
 
 <details>
-<summary>Comprobar predicción</summary>
+<summary>Comprobar</summary>
 
-El modo inestable queda oculto internamente (sistema internamente inestable) y diverge ante cualquier perturbación.
+El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias internas (desde perturbaciones o ruido hacia \(U\)): el sistema es **internamente inestable** y diverge ante cualquier perturbación.
 
 </details>
-
-#### Detecta el error
-Un diseño cancela polos en el semiplano derecho.
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Método algebraico y asignación polinomial (Ecuación Diofántica)**.
+#### Ejercicio 1 (Nivel 3 · Integración)
+Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Criterio de estabilidad interna en lazo cerrado: todas las funciones de transferencia internas (no solo \(Y/R\)) deben ser estables.
-- **Desarrollo paso a paso:** El modo inestable queda oculto en la función entrada-salida \(Y(s)/R(s)\), pero aparece en las transferencias internas desde perturbaciones o ruido hacia la señal de control \(U(s)/D(s)\), haciendo divergir el sistema.
-- **Comprobación:** Si \(A(s)\) y \(B_c(s)\) comparten una raíz en \(\operatorname{Re}(s)\ge 0\), esa raíz es un factor común no cancelable de \(A_{\text{des}}(s)\) que vuelve el lazo internamente inestable. \(\checkmark\)
+- **Deseado:** \((s+3)^2 + 1 = s^2 + 6s + 10\).
+- **Diofántica:** \((s+1)s + (k_p s + k_i) = s^2 + (1+k_p)s + k_i\).
+- **Igualar:** \(1+k_p = 6 \Rightarrow k_p = 5\); \(k_i = 10\). Controlador \(C(s) = (5s+10)/s\). \(\checkmark\)
 
 </details>
-

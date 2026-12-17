@@ -1,43 +1,70 @@
-# Módulo 9: Estimación Óptima y Filtro de Kalman
+# Módulo 9: Estimación óptima y filtro de Kalman
 
-**Objetivo:** Fusión de modelo dinámico con mediciones ruidosas mediante covarianzas de proceso \(Q_k\) y medición \(R_k\).
+**Objetivo:** fusionar un modelo dinámico con mediciones ruidosas mediante las covarianzas de proceso \(Q_k\) y de medición \(R_k\), el ciclo predicción-actualización y la ganancia de Kalman.
 
-#### Problema de apertura
-Si el ruido de medición del sensor \(R_k\) es enorme comparado con \(Q_k\), ¿en quién confía más el Filtro de Kalman?
+**Vienes de:** [Módulo 8: Control óptimo LQR](/curso/control-2/8).
 
-#### Marco teórico y modelo mental
-El Filtro de Kalman es el observador óptimo frente a ruido gaussiano: alterna **Predicción** (propagar estado y covarianza \(P\)) y **Actualización** (ponderar predicción vs sensor mediante la ganancia de Kalman \(K_k\)).
+**Necesitas:** el [módulo 7](/curso/control-2/7) (observadores) y nociones de media y varianza ([Matemáticas Base](/curso/matematicas-base/0)).
 
-### Tema 1: Estimación Óptima y Filtro de Kalman · Experto · 2,5 h
+**Al terminar podrás:**
+- Describir el ciclo de predicción y actualización del filtro.
+- Interpretar la ganancia de Kalman como un balance entre modelo y sensor.
+- Predecir el efecto de \(R_k\) grande o pequeño.
+- Reconocer la estructura LQG (LQR + Kalman).
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-**Paso 1:** \(K_k \propto P / (P + R_k)\). **Paso 2:** Al crecer \(R_k\), \(K_k \to 0\): el filtro confía más en la predicción del modelo que en el sensor ruidoso.
+### Tema 1: El ciclo predicción-actualización · Experto · 50 min
 
-#### Práctica guiada (predice antes de desplegar)
-¿Qué combinación forma un controlador **LQG**?
+#### Marco teórico
+
+El **filtro de Kalman** es el observador óptimo cuando el ruido es gaussiano. Alterna dos fases en cada muestra:
+- **Predicción:** propaga el estado y su incertidumbre (covarianza \(P\)) con el modelo, usando la covarianza del ruido de proceso \(Q_k\).
+- **Actualización:** corrige con la medición, ponderando predicción y sensor mediante la **ganancia de Kalman** \(K_k\), que crece o decrece según la covarianza del ruido de medición \(R_k\).
+
+En forma escalar, la ganancia es
+
+\[
+\boxed{K_k = \frac{P}{P + R_k}}
+\]
+
+#### Ejemplos
+
+```pasos
+titulo: ¿En quién confía el filtro según \(R_k\)? (con \(P = 1\))
+paso: **Sensor tan bueno como el modelo (\(R_k = 1\)).** \(K_k = 1/(1+1) = 0{,}5\): mitad y mitad.
+paso: **Sensor muy ruidoso (\(R_k = 9\)).** \(K_k = 1/(1+9) = 0{,}1\): confía casi todo en la predicción del modelo.
+paso: **Sensor muy preciso (\(R_k = 0{,}01\)).** \(K_k = 1/(1+0{,}01) \approx 0{,}99\): confía casi todo en la medición.
+paso: **Conclusión.** \(R_k\) grande → \(K_k\) pequeño (fía del modelo); \(R_k\) pequeño → \(K_k\) cercano a 1 (fía del sensor).
+```
+
+#### Práctica guiada
+
+Si el ruido de medición \(R_k\) es enorme comparado con \(Q_k\), ¿en quién confía más el filtro?
 
 <details>
-<summary>Comprobar predicción</summary>
+<summary>Comprobar</summary>
 
-Un regulador **LQR** conectado en serie con un estimador **Kalman** (principio de separación estocástico).
+En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la medición ruidosa casi no corrige el estado estimado.
 
 </details>
 
-#### Detecta el error
-Un alumno fija la matriz de covarianza de medición \(R_k = 0\) causando división por cero o seguimiento ciego del ruido.
+> **Error común:** fijar \(R_k = 0\). Da división por cero o hace que el filtro siga ciegamente el ruido del sensor.
+
+### Tema 2: LQG = LQR + Kalman · Experto · 40 min
+
+#### Marco teórico
+
+Juntar un **LQR** (control óptimo, módulo 8) con un **filtro de Kalman** (estimación óptima) da un controlador **LQG**. Por el **principio de separación estocástico**, el diseño de la ganancia de control \(K\) (con \(Q,R\)) y el de la ganancia del filtro \(K_k\) (con \(Q_k,R_k\)) se resuelven por **ecuaciones de Riccati independientes**: es el análogo óptimo del principio de separación del módulo 7.
 
 ### Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Estimación Óptima y Filtro de Kalman**.
+Con \(P=2\) y \(R_k=2\), halla \(K_k\) e interpreta.
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Principio de separación estocástico para sistemas lineales con ruido gaussiano (LQG).
-- **Desarrollo paso a paso:** Un regulador **LQR** conectado en serie con un estimador **Kalman** que provee \(\hat{\mathbf{x}}[k]\) para la ley de control \(u[k] = -K\hat{\mathbf{x}}[k]\).
-- **Comprobación:** El diseño de \(K\) (con \(Q, R\)) y el de \(K_k\) (con \(Q_k, R_k\)) se resuelven por dualidad mediante ecuaciones de Riccati independientes. \(\checkmark\)
+\(K_k = 2/(2+2) = 0{,}5\): la incertidumbre del modelo y la del sensor son iguales, así que el filtro pondera ambos por igual. \(\checkmark\)
 
 </details>
-

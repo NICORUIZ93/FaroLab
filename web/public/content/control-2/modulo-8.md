@@ -1,43 +1,81 @@
-# Módulo 8: Control Óptimo Cuadrático (LQR)
+# Módulo 8: Control óptimo cuadrático (LQR)
 
-**Objetivo:** Función de costo \(J = \int_0^\infty (\mathbf{x}^T Q\mathbf{x} + \mathbf{u}^T R\mathbf{u})\,dt\) y ecuación algebraica de Riccati.
+**Objetivo:** plantear el costo cuadrático \(J = \int_0^\infty (\mathbf{x}^T Q\mathbf{x} + \mathbf{u}^T R\mathbf{u})\,dt\), entender la ecuación de Riccati y la ganancia óptima \(K = R^{-1}B^T P\), y el compromiso entre error y esfuerzo de control.
 
-#### Problema de apertura
-Si aumentas el peso \(R\) manteniendo fijo \(Q\), ¿qué ocurre con la respuesta y la señal de control \(u\)?
+**Vienes de:** [Módulo 7: Observadores](/curso/control-2/7).
 
-#### Marco teórico y modelo mental
-En vez de adivinar polos a mano, **LQR** encuentra la ganancia óptima \(K = R^{-1}B^T P\) que equilibra el error de estado (penalizado por \(Q\)) frente al gasto de energía/actuador (penalizado por \(R\)).
+**Necesitas:** el [módulo 6](/curso/control-2/6) (realimentación de estados) y matrices definidas positivas ([Álgebra Lineal](/curso/algebra-lineal/0)).
 
-### Tema 1: Control Óptimo Cuadrático (LQR) · Experto · 2,5 h
+**Al terminar podrás:**
+- Interpretar las matrices de peso \(Q\) (error) y \(R\) (esfuerzo).
+- Escribir la ganancia óptima \(K = R^{-1}B^T P\) con \(P\) de la ecuación de Riccati.
+- Predecir el efecto de subir \(R\) o \(Q\).
+- Enunciar las garantías de robustez del LQR.
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-**Paso 1:** Penalizar más \(R\) encarece el esfuerzo de control. **Paso 2:** El LQR produce ganancias \(K\) menores, actuador más suave y respuesta algo más lenta.
+### Tema 1: El costo cuadrático y la ecuación de Riccati · Experto · 50 min
 
-#### Práctica guiada (predice antes de desplegar)
-¿Qué propiedad de robustez clásica garantiza el LQR SISO?
+#### Marco teórico
+
+En vez de adivinar polos a mano (módulo 6), el **LQR** elige la ganancia que minimiza un costo que equilibra dos cosas: que el estado llegue rápido a cero (penalizado por \(Q\)) y que no se gaste demasiado actuador (penalizado por \(R\)):
+
+\[
+J = \int_0^\infty \big(\mathbf{x}^T Q\,\mathbf{x} + \mathbf{u}^T R\,\mathbf{u}\big)\,dt .
+\]
+
+La solución es \(u = -K\mathbf{x}\) con
+
+\[
+\boxed{K = R^{-1}B^T P}
+\]
+
+donde \(P\) (simétrica, definida positiva) resuelve la **ecuación algebraica de Riccati**:
+
+\[
+A^T P + P A - P B R^{-1} B^T P + Q = 0 .
+\]
+
+\(Q\) debe ser semidefinida positiva y \(R\) definida positiva; si no, Riccati no converge.
+
+#### Ejemplos
+
+```pasos
+titulo: LQR escalar para el integrador \(\dot{x} = u\) (A=0, B=1), con \(Q=1\)
+paso: **Riccati escalar.** \(0 + 0 - P^2/R + 1 = 0 \Rightarrow P = \sqrt{R}\).
+paso: **Ganancia.** \(K = P/R = 1/\sqrt{R}\).
+paso: **Caso \(R=1\).** \(K = 1\); lazo cerrado \(\dot{x} = -x\) (rápido).
+paso: **Caso \(R=4\) (actuador caro).** \(K = 0{,}5\); lazo cerrado \(\dot{x} = -0{,}5x\): más suave y lento.
+paso: **Conclusión.** Subir \(R\) baja \(K\): control más suave y respuesta más lenta. ✓
+```
+
+#### Práctica guiada
+
+Si aumentas \(R\) manteniendo \(Q\) fijo, ¿qué ocurre con la respuesta y la señal de control?
 
 <details>
-<summary>Comprobar predicción</summary>
+<summary>Comprobar</summary>
 
-Margen de fase de al menos \(60^\circ\) y margen de ganancia infinito hacia arriba.
+El LQR produce ganancias \(K\) menores: el actuador se mueve menos (control más suave) y la respuesta es algo más lenta. Subir \(Q\) hace lo contrario: respuesta más rápida a costa de más esfuerzo.
 
 </details>
 
-#### Detecta el error
-Un ingeniero elige matrices \(Q\) o \(R\) no definidas positivas rompiendo la convergencia de Riccati.
+### Tema 2: Robustez del LQR · Experto · 40 min
+
+#### Marco teórico
+
+El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos \(60^\circ\)** y **margen de ganancia infinito** hacia arriba (y hasta \(-6\,\text{dB}\) hacia abajo). Geométricamente, el Nyquist de \(K(sI-A)^{-1}B\) nunca entra en el círculo unitario centrado en \(-1\).
+
+> **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
 
 ### Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Control Óptimo Cuadrático (LQR)**.
+Para \(\dot{x}=u\), \(Q=1\), halla \(K\) con \(R=0{,}25\) e interpreta.
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Propiedad de optimalidad del regulador LQR en el dominio de la frecuencia (desigualdad de Kalman).
-- **Desarrollo paso a paso:** Margen de fase de al menos \(60^\circ\), margen de ganancia infinito hacia arriba y reducción de ganancia de hasta \(-6\,\text{dB}\) (\(1/2\)) sin perder estabilidad.
-- **Comprobación:** El diagrama de Nyquist de \(K(sI-A)^{-1}B\) nunca entra en el círculo unitario centrado en \(-1+j0\). \(\checkmark\)
+\(P=\sqrt{0{,}25}=0{,}5\); \(K = P/R = 0{,}5/0{,}25 = 2\). Lazo cerrado \(\dot{x}=-2x\): más rápido, porque penalizar poco el actuador (\(R\) pequeño) permite ganancias altas. \(\checkmark\)
 
 </details>
-
