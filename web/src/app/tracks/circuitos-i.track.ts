@@ -28,5 +28,19 @@ export const CIRCUITOS_I_MODULES: CourseModule[] = [
     ['Completa el Taller 3: El equivalente que lo resume todo', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
     [],
     ['Cuaderno', 'Alexander y Sadiku', 'Python', 'NumPy'],
-    'Thévenin, Norton y máxima transferencia comprobados contra la red completa')
+    'Thévenin, Norton y máxima transferencia comprobados contra la red completa'),
+  m(4, 'Capacitores e inductores', 'Capacitores e inductores', 'Aplicación', '3 h', '#0f766e',
+    'Hasta aquí todo era resistivo. El capacitor almacena energía en un campo eléctrico (i = C dv/dt) y el inductor en uno magnético (v = L di/dt). Aprendes sus relaciones corriente-tensión, la energía que guardan, cómo se combinan en serie y paralelo (al revés que los resistores) y qué hacen en CC: el capacitor abre, el inductor cortocircuita.',
+    ['El capacitor', 'El inductor', 'Combinaciones en serie y en paralelo'],
+    ['Completa el Taller 4: capacitores e inductores', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
+    [],
+    ['Cuaderno', 'Alexander y Sadiku', 'Python'],
+    'Energías y combinaciones serie/paralelo de C y L calculadas y comprobadas'),
+  m(5, 'Circuitos de primer orden (RC y RL): respuesta natural y al escalón', 'Primer orden RC y RL', 'Aplicación', '3 h 30 min', '#0f766e',
+    'Un capacitor con un resistor, o un inductor con un resistor, forman un circuito de primer orden cuyo comportamiento en el tiempo es una exponencial. Aprendes la constante de tiempo (RC y L/R), la respuesta natural (sin fuente) y la respuesta al escalón con la fórmula general, y el método de tres pasos (valor inicial, valor final y tau).',
+    ['La constante de tiempo y la respuesta natural', 'La respuesta al escalón', 'Reconocer y resolver un circuito de primer orden'],
+    ['Completa el Taller 5: transitorios RC y RL', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
+    [],
+    ['Cuaderno', 'Alexander y Sadiku', 'Python'],
+    'Transitorios RC y RL resueltos con la fórmula general y comprobados')
 ];
