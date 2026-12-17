@@ -2,6 +2,8 @@
 
 **Objetivo:** sacarle todo a **BuildKit**, el motor de construcción de Docker: reutilizar la caché de `npm` entre construcciones con montajes de caché, usar un token solo durante la construcción sin que quede en la imagen, construir una misma imagen para Intel/AMD (`amd64`) y para ARM (`arm64`, como los Mac con Apple Silicon y los servidores Graviton), y describir todas tus construcciones en un archivo con `docker buildx bake`.
 
+**Vienes de:** [Módulo 11: Seguridad II: vulnerabilidades, SBOM, Hadolint y firma](/curso/docker/11).
+
 Trabajas en `~/labs/docker/aurora/buildkit`; todos los archivos están completos aquí. Cada salida es la que dio Docker Engine 29.10 con **Buildx 0.39** y **BuildKit 0.35** al ejecutar el ejemplo; los tiempos de tu máquina serán otros.
 
 ## Aprende construyendo

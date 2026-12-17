@@ -2,6 +2,8 @@
 
 **Objetivo:** usar excepciones en vez de códigos de error, crear excepciones propias del dominio de Reparto, evitar `null` con `Optional` y `Objects.requireNonNull`, cerrar recursos con try-with-resources y escribir mensajes de error que digan qué pasó.
 
+**Vienes de:** [Módulo 3: Comentarios y formato](/curso/clean-code/3).
+
 **Para practicar:** en tu carpeta `reparto`, copia el código completo de cada ejemplo en `Reparto.java` y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida, también cuando la salida es una excepción. Las líneas `at ...` de una traza dicen en qué método y en qué línea ocurrió el error.
 
 ## Aprende construyendo

@@ -2,6 +2,8 @@
 
 **Objetivo:** construir, en un solo archivo de Java y sin Spring, una regla del negocio, un puerto de salida con su adaptador, un puerto de entrada con su servicio, y cambiar el adaptador sin tocar las reglas.
 
+**Vienes de:** [Módulo 8: Qué es la arquitectura hexagonal (desde cero)](/curso/clean-code/8).
+
 **Para practicar:** crea la carpeta `hexagonal` con el archivo `Reparto.java`. En cada ejemplo reemplaza todo el contenido del archivo y ejecuta `java Reparto.java` desde esa carpeta. No necesitas Spring, Gradle ni internet.
 
 ## Aprende construyendo

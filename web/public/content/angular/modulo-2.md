@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir el TypeScript de Angular: tipos e inferencia, `interface` y `type`, uniones, clases, genéricos, tipos utilitarios (`Partial`, `Pick`, `Omit`, `Record`), decoradores y `async`/`await` con `Promise<T>`.
 
+**Vienes de:** [Módulo 1: JavaScript moderno (ES2022+)](/curso/angular/1).
+
 **Para practicar:** en una carpeta nueva abierta en VS Code, ejecuta `npm init -y` y luego `npm install typescript`. Escribe cada ejemplo completo en `ejemplo.ts` y usa el comando que muestra su terminal: `node ejemplo.ts` lo ejecuta (Node 22.18 o más nuevo quita los tipos solo) y `npx tsc --noEmit ejemplo.ts` revisa los tipos sin ejecutar. Si `tsc` no imprime nada, no hay errores.
 
 ## Aprende construyendo

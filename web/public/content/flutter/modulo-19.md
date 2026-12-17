@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Dominar **`flutter_bloc 9.1.3`** y **`bloc_test 10.0.2`** en `aurora_app`, implementando `FiltroCatalogoCubit` y **`PedidoBloc`** con eventos trazables, estados inmutables con **`Equatable`** / `sealed class` y criterio arquitectónico frente a Riverpod 3.
 
+**Vienes de:** [Módulo 18: Producción y publicación: entornos (`--dart-define-from-file`), Sentry, ofuscación y firma](/curso/flutter/18).
+
 ---
 
 ### Tema 1: Cubit frente a BLoC: flujos unidireccionales y eventos trazables · Experto · 45 min

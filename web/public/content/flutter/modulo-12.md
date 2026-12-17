@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Integrar mapas en vivo en `aurora_app` sobre **Flutter 3.50.1** y **Dart 3.14.0**: modelar estados de permiso GPS con **`sealed class`**, renderizar teselas OpenStreetMap con **`flutter_map`** y **`MarkerLayer`**, consumir tramas JSON por **`WebSocket`** con cierre garantizado y reconectar usando **`BackoffExponencial`** acotado a `30 s`.
 
+**Vienes de:** [Módulo 11: Integración nativa: `MethodChannel`, `EventChannel` y contratos tipados con Pigeon](/curso/flutter/11).
+
 ---
 
 ### Tema 1: Permisos de ubicación responsables y modelo sellado de GPS · Experto · 45 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** aplicar encapsulación fuerte con **JPMS** (`module-info.java`: `exports`, `requires`, `uses`, `provides ... with ...`), compilar y empaquetar JARs modulares ejecutados con `--module-path` y cargar plugins en caliente mediante **`ServiceLoader`** sin recompilar el núcleo de **Tienda Aurora**.
 
+**Vienes de:** [Módulo 12: Patrones de diseño y evolución de APIs en Java moderno](/curso/java/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de module-info.java: requires, exports y encapsulación fuerte · Experto · 65 min

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Sustituir las transiciones imperativas sueltas por un enrutador declarativo con **`go_router 18.2.0`**, pasar parámetros tipados por URL (`/catalogo/producto/:sku`), conservar pestañas activas con **`StatefulShellRoute.indexedStack`** y proteger rutas privadas mediante guardas **`redirect`**.
 
+**Vienes de:** [Módulo 3: Estado local e interacción: StatefulWidget, setState y formularios](/curso/flutter/3).
+
 ---
 
 ### Tema 1: `Navigator` básico frente a rutas declarativas con `go_router` · Aplicación · 40 min

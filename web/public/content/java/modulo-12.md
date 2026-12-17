@@ -2,6 +2,8 @@
 
 **Objetivo:** aplicar los patrones de diseño que realmente aportan claridad en **Java 25** (**Builder** con validación en `build()`, **Strategy + Factory** con `Map` y lambdas, **Decorator** componible), ocultar detalles internos detrás de fábricas y evolucionar interfaces públicas sin romper clientes existentes mediante `default` methods y `@Deprecated(since, forRemoval)`.
 
+**Vienes de:** [Módulo 11: Programación de red y APIs HTTP con java.net.http.HttpClient](/curso/java/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Builder fluido con validación de invariantes en build() · Experto · 60 min

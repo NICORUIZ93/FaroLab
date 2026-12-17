@@ -2,6 +2,8 @@
 
 **Objetivo:** entender qué es de verdad un contenedor, viéndolo con tus propios ojos: un proceso normal de Linux al que el núcleo le da una **vista aislada** (namespaces), un **techo de recursos** (cgroups) y un **sistema de archivos por capas** (overlayfs); empaquetado en un formato estándar (**OCI**) y arrancado por una cadena de programas (**dockerd → containerd → runc**). Con esto, cualquier comportamiento raro de Docker deja de ser magia.
 
+**Vienes de:** [Módulo 16: Producción: reinicios, apagado ordenado, logs, secretos y el motor](/curso/docker/16).
+
 Trabajas en `~/labs/docker/aurora/dentro`. Todo se inspecciona **desde contenedores**, así que funciona igual en Linux y en Docker Desktop (Mac o Windows, donde Docker corre dentro de una máquina virtual Linux). Cada salida es la que dio Docker Engine 29.10 (containerd 2.4, runc 1.5) al ejecutar el ejemplo.
 
 ## Aprende construyendo

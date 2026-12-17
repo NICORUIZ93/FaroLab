@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Preparar `aurora_app` para múltiples idiomas y mercados usando archivos **ARB** con plurales **ICU**, formateo regional de moneda con **`intl 0.20.3`**, reglas estrictas de tipado en **`analysis_options.yaml`** y puerta automática en **CI** sobre **Flutter 3.50.1** y **Dart 3.14.0**.
 
+**Vienes de:** [Módulo 13: Generación de código (`build_runner`, `freezed`, `json_serializable`) y arquitectura por features](/curso/flutter/13).
+
 ---
 
 ### Tema 1: Traducciones tipadas con archivos ARB y plurales ICU · Experto · 45 min

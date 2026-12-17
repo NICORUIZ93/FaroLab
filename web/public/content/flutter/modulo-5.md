@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Compartir el carrito y el catálogo remoto en `aurora_app` sin prop drilling mediante **`flutter_riverpod 3.5.0`**: aislar estado en **`ProviderScope`**, escribir **`Notifier`** inmutable, manejar peticiones con **`AsyncNotifier`** y optimizar repintados con **`.select(...)`**.
 
+**Vienes de:** [Módulo 4: Navegación moderna con Navigator y `go_router`](/curso/flutter/4).
+
 ---
 
 ### Tema 1: Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read` · Aplicación · 40 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** aprender dónde vive cada dato en una app SwiftUI y **qué vistas se vuelven a evaluar** cuando cambia, usando `@State`, `@Binding`, `@Observable` y `@Environment` en la pantalla de la ruta de una bodega. Nada se supone: cada vista anota en un registro cuándo se evalúa su `body`, y el registro se imprime.
 
+**Vienes de:** [Módulo 1: SwiftUI: vistas y modificadores](/curso/ios/1).
+
 **Punto de partida:** los Módulos 0 y 1 (Swift y vistas de SwiftUI) y un Mac con Xcode 16 o posterior. Como en el Módulo 1 no hace falta una app: un paquete de terminal monta las vistas en una ventana oculta, deja que SwiftUI trabaje unas décimas de segundo y muestra lo que pasó.
 
 **Para practicar:** un paquete nuevo `ruta-estado` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

@@ -2,6 +2,8 @@
 
 **Objetivo:** aprender a hacer varias cosas a la vez sin bloquear la app y sin corromper datos: `async`/`await`, tareas, grupos de tareas, cancelación, actores, `Sendable`, `@MainActor` y flujos asíncronos (`AsyncStream`). Todo con el consultor de estados de una bodega de envíos, y todo **medido**: tiempos, conteos y los errores exactos que da el compilador de Swift 6.
 
+**Vienes de:** [Módulo 3: Navegación](/curso/ios/3).
+
 **Punto de partida:** el Módulo 0 (Swift) y un Mac con Xcode 16 o posterior (Swift 6). No usa SwiftUI: es un paquete de terminal.
 
 **Para practicar:** un paquete nuevo `ruta-concurrencia` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

@@ -2,6 +2,8 @@
 
 **Objetivo:** unir lo aprendido en una sola app, «Ruta de hoy», construida por capas que se prueban por separado y juntas: un dominio puro, una capa de datos con red y copia local, un modelo de pantalla con estados y una interfaz de SwiftUI. Cada capa se verifica con pruebas que se ejecutan de verdad en tu Mac.
 
+**Vienes de:** [Módulo 13: SwiftUI avanzado — animación, diseño propio con `Layout` e interoperabilidad con UIKit](/curso/ios/13).
+
 **Punto de partida:** los Módulos 0 a 13, un Mac con Xcode 16 o posterior y el simulador «iPhone 17».
 
 **Para practicar:** un paquete nuevo `ruta-final` con cuatro destinos (`Dominio`, `Datos`, `Presentacion`, `Interfaz`) y una carpeta de pruebas. No hay servidor real: la red se sustituye por una falsa que decide qué responder, para poder probar también los casos de error. Eso significa que **no se probó** contra un servidor de verdad ni se revisó el aspecto visual con ojos humanos.

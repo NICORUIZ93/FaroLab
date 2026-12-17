@@ -2,6 +2,8 @@
 
 **Objetivo:** aprender a guardar datos en el dispositivo con SwiftData (`@Model`, `ModelContainer`, `ModelContext`, consultas con `#Predicate`, relaciones con reglas de borrado y migraciones de esquema) para que la ruta de una bodega sobreviva a cerrar la app. Cada afirmación se **comprueba contra un almacén real**: se escribe, se cierra, se vuelve a abrir y se cuenta.
 
+**Vienes de:** [Módulo 5: Red con URLSession](/curso/ios/5).
+
 **Punto de partida:** los Módulos 0 a 5 (Swift, SwiftUI, estado, concurrencia y red) y un Mac con Xcode 16 o posterior. Como en los capítulos anteriores no hace falta una app: un paquete de terminal usa SwiftData directamente.
 
 **Para practicar:** un paquete nuevo `ruta-datos` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Elegir el almacén móvil correcto (`shared_preferences` vs `SecureStorage` vs SQLite), gestionar esquemas y migraciones **`onUpgrade`** con **`sqflite 2.4.7`** + **`sqflite_common_ffi 2.4.8`**, guardar catálogos de forma atómica con transacciones y sincronizar pedidos pendientes solo tras confirmar **HTTP 2xx** usando **`Idempotency-Key`**.
 
+**Vienes de:** [Módulo 6: Networking y APIs REST con `Dio`, JSON seguro y errores tipados](/curso/flutter/6).
+
 ---
 
 ### Tema 1: Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite · Integración · 35 min

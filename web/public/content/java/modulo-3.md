@@ -2,6 +2,8 @@
 
 **Objetivo:** transformar colecciones de manera declarativa y legible en **Java 25** usando expresiones **lambda** con las interfaces estándar de `java.util.function`, composición funcional (`and`, `negate`, `andThen`), tuberías **`Stream`** de un solo uso, agregaciones estadísticas con **`Collectors`** y retornos seguros con **`Optional`** (`orElse` vs `orElseGet`).
 
+**Vienes de:** [Módulo 2: Colecciones, genéricos y manejo de errores](/curso/java/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Lambdas e interfaces funcionales: Predicate, Function, Consumer y Supplier · Integración · 40 min

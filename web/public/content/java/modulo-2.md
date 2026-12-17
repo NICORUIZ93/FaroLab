@@ -2,6 +2,8 @@
 
 **Objetivo:** dominar las estructuras esenciales del Java Collections Framework (`List`, `Set` y `Map`), proteger los mapas contra claves mutables (`equals`/`hashCode`), diseñar excepciones propias de dominio con cierre automático (`try-with-resources`), y escribir código reutilizable con genéricos y comodines PECS (`? extends` / `? super`) en **Java 25**.
 
+**Vienes de:** [Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum](/curso/java/1).
+
 ## Aprende construyendo
 
 ### Tema 1: Elegir entre List, Set y Map según el acceso real · Aplicación · 45 min

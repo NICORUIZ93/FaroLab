@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Dominar el algoritmo de layout de Flutter (**Constraints go down, Sizes go up**), crear el componente reutilizable `TarjetaProducto` sin `RenderFlex overflow`, renderizar catálogos con `ListView.builder` y adaptar la interfaz entre móvil y tablet con `LayoutBuilder`.
 
+**Vienes de:** [Módulo 1: Dart orientado a objetos, async/await y tu primera pantalla Flutter](/curso/flutter/1).
+
 ---
 
 ### Tema 1: La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded` · Fundamentos · 45 min

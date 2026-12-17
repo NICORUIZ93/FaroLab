@@ -2,6 +2,8 @@
 
 **Objetivo:** contenerizar como en una empresa los tres tipos de aplicación más comunes: una API **Java con Spring Boot** (con capas de dependencias separadas del código), una aplicación web **Angular** servida por Nginx sin privilegios, y una API **Python con FastAPI** en un entorno virtual. Al final las pones a correr juntas con Compose y ajustas la memoria de la JVM al límite del contenedor.
 
+**Vienes de:** [Módulo 12: BuildKit: caché, secretos, multiplataforma y `bake`](/curso/docker/12).
+
 Trabajas en `~/labs/docker/aurora/imagenes`. No necesitas Java, Maven, Node ni Python en tu máquina: **todo se compila dentro de Docker**. Cada salida es la que dio Docker Engine 29.10 con Spring Boot 4.2.0, Angular 22.3, FastAPI 0.168 y Python 3.14 al ejecutar el ejemplo.
 
 ## Aprende construyendo

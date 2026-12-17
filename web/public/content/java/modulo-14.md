@@ -2,6 +2,8 @@
 
 **Objetivo:** operar aplicaciones **Java 25** con criterio clínico en producción: controlar memoria (`Stack`, `Heap`, `Metaspace`, `-Xmx`, `-XX:+HeapDumpOnOutOfMemoryError`), distinguir recolectores (`G1GC` vs `ZGC`), diagnosticar procesos vivos con **`jcmd`** y **`jfr`**, manejar apagado limpio **`SIGTERM`**, entender por qué medir con **JMH** y empaquetar runtimes mínimos de **42 MB** con **`jdeps` y `jlink`**.
 
+**Vienes de:** [Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader](/curso/java/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump) · Experto · 65 min

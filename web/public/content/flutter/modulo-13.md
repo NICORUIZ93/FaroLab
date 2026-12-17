@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Escalar `aurora_app` con modelos inmutables de igualdad por valor (**`freezed`** / **`copyWith`** + **`Object.hash`**), contratos JSON **`snake_case`** seguros (**`json_serializable`**) y arquitectura ***feature-first*** con una capa **`domain/`** 100 % Dart puro validada en **Flutter 3.50.1** y **Dart 3.14.0**.
 
+**Vienes de:** [Módulo 12: Mapas interactivos (`flutter_map`), permisos GPS y tiempo real con WebSockets](/curso/flutter/12).
+
 ---
 
 ### Tema 1: Modelos inmutables, `copyWith` e igualdad por valor con `freezed` · Experto · 45 min

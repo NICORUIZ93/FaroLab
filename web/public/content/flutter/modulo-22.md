@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Profesionalizar `aurora_app` para equipos de ingeniería reales configurando **Flavors (`dev`, `staging`, `prod`)** aislados en Android/iOS, gestionando dependencias con **`get_it 9.3.0`** y **`injectable`** con limpieza hermética (`sl.reset()`) y automatizando entregas beta/tiendas con **GitHub Actions + Fastlane**.
 
+**Vienes de:** [Módulo 21: Notificaciones Push (FCM + Local Notifications) y Deep Linking nativo](/curso/flutter/21).
+
 ---
 
 ### Tema 1: Flavors reales (`dev`, `staging`, `prod`) en Android `productFlavors` y Xcode Schemes · Experto · 45 min

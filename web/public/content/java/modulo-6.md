@@ -2,6 +2,8 @@
 
 **Objetivo:** blindar el submódulo `:dominio` de **Tienda Aurora** con pruebas automáticas rápidas y expresivas en **JUnit 5** (Jupiter), dominando Arrange-Act-Assert, ciclo de vida sin estado compartido, `assertAll`, `assertThrows`, agrupación `@Nested` y pruebas parametrizadas con `@ValueSource` y `@CsvSource`.
 
+**Vienes de:** [Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)](/curso/java/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform · Integración · 60 min

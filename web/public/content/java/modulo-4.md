@@ -2,6 +2,8 @@
 
 **Objetivo:** manipular archivos de texto en **Java 25** sin depender de la codificación del sistema operativo (**NIO.2 + UTF-8**), procesar archivos grandes en memoria constante con `Files.lines`, generar contratos JSON sin romperse por comillas, calcular zonas horarias exactas con **`java.time`**, operar montos decimales con **`BigDecimal`** y validar formatos eficientemente con **`Pattern`** precompilado.
 
+**Vienes de:** [Módulo 3: Lambdas, Streams y Optional](/curso/java/3).
+
 ## Aprende construyendo
 
 ### Tema 1: NIO.2 moderno: Path, Files y UTF-8 explícito · Integración · 35 min

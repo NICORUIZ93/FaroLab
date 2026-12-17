@@ -2,6 +2,8 @@
 
 **Objetivo:** consolidar todo lo aprendido en **Java 25 (M0–M14)** dentro de **`TiendaAuroraFinalApp`**: dominio inmutable y sellado (`record` + `sealed interface`), persistencia transaccional en **H2 2.5**, cero sobreventa bajo concurrencia de **Virtual Threads**, API HTTP real en vivo probada con **`curl`**, empaquetado ejecutable (`jar --main-class`) e inspección con **`jcmd`** y **`SIGTERM`**, dejando el puente directo hacia **Spring Boot**.
 
+**Vienes de:** [Módulo 14: La JVM en producción: memoria, GC, diagnóstico y empaquetado](/curso/java/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura · Experto · 60 min

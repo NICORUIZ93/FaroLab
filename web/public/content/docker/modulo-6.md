@@ -2,6 +2,8 @@
 
 **Objetivo:** dejar atrás los `docker run` larguísimos y describir toda la pila de la Tienda Aurora (API, base de datos, red y volumen) en un archivo `compose.yaml`; manejarla con `docker compose up`, `ps`, `logs`, `exec` y `down`; arrancar los servicios en el orden correcto con `depends_on` y un `healthcheck`, y configurarla con `.env` y archivos override.
 
+**Vienes de:** [Módulo 5: Redes: bridge, DNS interno y puertos](/curso/docker/5).
+
 Trabajas en `~/labs/docker/aurora/tienda`. Cada salida es la que dio Docker Engine 29.10 con **Docker Compose v5.8** al ejecutar el ejemplo.
 
 ## Aprende construyendo

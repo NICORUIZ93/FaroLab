@@ -2,6 +2,8 @@
 
 **Objetivo:** ordenar una aplicación que crece en las carpetas `core/`, `shared/` y `features/`, cargar cada feature con sus propias rutas, respetar las reglas de importación, usar alias en `tsconfig.json`, detectar dependencias circulares y dividir componentes que hacen demasiado.
 
+**Vienes de:** [Módulo 26: Gestión de estado global](/curso/angular/26).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse igual al resultado.

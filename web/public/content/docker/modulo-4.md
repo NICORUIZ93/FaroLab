@@ -2,6 +2,8 @@
 
 **Objetivo:** guardar datos que sobrevivan a los contenedores. Crear y usar **volúmenes** nombrados, correr PostgreSQL 18 sin perder la base al borrar el contenedor, editar archivos en vivo con **bind mounts**, usar memoria temporal con **tmpfs** y respaldar y restaurar un volumen.
 
+**Vienes de:** [Módulo 3: Capas, caché, `.dockerignore` y multi-stage](/curso/docker/3).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

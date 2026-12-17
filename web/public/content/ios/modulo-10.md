@@ -2,6 +2,8 @@
 
 **Objetivo:** medir antes de optimizar (reloj, `measure` y comprobar que lo «optimizado» sigue dando el mismo resultado) y construir interfaces que se pueden usar con VoiceOver, con texto grande y en modo oscuro, comprobando con pruebas reales en el simulador de iPhone lo que se puede comprobar, y diciendo con claridad lo que solo se puede revisar con las herramientas de Apple a mano.
 
+**Vienes de:** [Módulo 9: Pruebas automatizadas](/curso/ios/9).
+
 **Punto de partida:** los Módulos 0 a 9 y un Mac con Xcode 16 o posterior que tenga un simulador de iPhone instalado (`xcrun simctl list devices available`). El Tema 1 corre con `swift test` en el Mac; los Temas 2 a 4 corren con `xcodebuild test` en el simulador, porque Dynamic Type y el modo oscuro no se comportan igual en macOS.
 
 **Para practicar:** dos paquetes nuevos dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`: `ruta-medicion` (Tema 1) y `ruta-ios` (Temas 2 a 4).

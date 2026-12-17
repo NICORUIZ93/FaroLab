@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Construir un sistema visual coherente en `aurora_app` usando **`ColorScheme.fromSeed`**, soportar tema claro y oscuro sin colores rígidos, garantizar accesibilidad real (**`>= 48 dp`** y **`Semantics`**) y definir tokens corporativos con **`ThemeExtension<T>`**.
 
+**Vienes de:** [Módulo 7: Persistencia local y arquitectura offline-first con SQLite](/curso/flutter/7).
+
 ---
 
 ### Tema 1: Tema Material 3 coherente con `ColorScheme.fromSeed` · Integración · 35 min

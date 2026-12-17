@@ -2,6 +2,8 @@
 
 **Objetivo:** publicar tus imágenes para que otras máquinas las descarguen: entender el nombre completo de una imagen, etiquetar versiones con criterio, subir y bajar imágenes de un **registro** propio, fijar una imagen por su **digest** inmutable e iniciar sesión en registros con autenticación, como Docker Hub y GitHub Container Registry.
 
+**Vienes de:** [Módulo 7: Compose avanzado: salud, secretos, perfiles y `watch`](/curso/docker/7).
+
 Trabajas en `~/labs/docker/aurora/registro`. Los ejemplos usan un registro que corre en tu máquina (`localhost:5000`), así que no necesitas cuenta en ningún servicio; al final verás los mismos comandos para Docker Hub y GHCR. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

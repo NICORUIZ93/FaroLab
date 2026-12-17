@@ -2,6 +2,8 @@
 
 **Objetivo:** comprender cómo **Jakarta Persistence (JPA)** e **Hibernate 7** mapean tablas SQL a grafos de objetos en **Java 25** sobre H2 real, distinguiendo cuándo usar clases `@Entity` mutables frente a `record` DTO, dominando el ciclo de vida del `EntityManager`, la carga perezosa `LAZY` y la eliminación real del **problema N+1** con `JOIN FETCH`.
 
+**Vienes de:** [Módulo 8: Persistencia SQL directa con JDBC y transacciones ACID](/curso/java/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Entidades @Entity, @Id y por qué JPA no usa record para entidades mutables · Integración · 65 min

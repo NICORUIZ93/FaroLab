@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir pruebas de punta a punta con Playwright que abren la tienda en un navegador de verdad, agregan productos al carrito y revisan el total, buscando los elementos por su rol y sin esperas fijas.
 
+**Vienes de:** [Módulo 22: Testing con Vitest](/curso/angular/22).
+
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app` para la tienda, carpeta `e2e` para las pruebas), enciende la tienda con `ng serve` y corre el mismo comando en otra terminal.
 
 ## Aprende construyendo

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Conectar `aurora_app` a `aurora-api` usando **`dio 5.11.1`** con timeouts estrictos en `BaseOptions`, interceptores de autenticación, deserialización estricta **`factory ProductoDto.fromJson`** y traducción sellada de **`DioException`** más cancelación con **`CancelToken`**.
 
+**Vienes de:** [Módulo 5: Gestión de estado escalable con `Notifier` y Riverpod 3](/curso/flutter/5).
+
 ---
 
 ### Tema 1: Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`) · Aplicación · 40 min

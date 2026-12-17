@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Blindar `aurora_app` con la pirámide completa de pruebas sobre Dart 3.14 y Flutter 3.50: lógica de negocio con **`mocktail 1.0.5`**, providers aislados con **`ProviderContainer`**, interfaz real con **`WidgetTester`** y medición objetiva con **`flutter test --coverage`** (`coverage/lcov.info`).
 
+**Vienes de:** [Módulo 9: Animaciones fluidas (implícitas, Hero, explícitas) y rendimiento a 60 fps](/curso/flutter/9).
+
 ---
 
 ### Tema 1: Pruebas unitarias de negocio y dobles tipados con `mocktail` · Integración · 45 min

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Aportar fluidez visual en `aurora_app` sin sacrificar FPS: usar animaciones implícitas (`AnimatedContainer` y `AnimatedSwitcher` con `ValueKey`), transiciones compartidas **`Hero`**, animaciones explícitas con **`AnimationController`** + **`dispose()`**, y aislar repintados con **`RepaintBoundary`** midiendo siempre en modo **`--profile`**.
 
+**Vienes de:** [Módulo 8: Diseño Material 3, temas claro/oscuro y accesibilidad real](/curso/flutter/8).
+
 ---
 
 ### Tema 1: Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey` · Integración · 40 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir el dominio de Reparto pieza por pieza: la entidad `Pedido` con su identidad `PedidoId`, los objetos de valor `Dinero` y `Direccion`, las invariantes, el estado del pedido y las excepciones del dominio, ejecutando cada paso.
 
+**Vienes de:** [Módulo 9: Tu primera hexagonal en un solo archivo](/curso/clean-code/9).
+
 **Para practicar:** crea la carpeta `dominio`. `Main.java` va directo en ella y las clases del dominio en `dominio/co/reparto/pedidos/domain/`. Cada ejemplo dice qué archivos cambian; ejecuta `java Main.java` desde la carpeta `dominio`. Al final del capítulo tendrás los siete archivos que el capítulo 11 lleva a Gradle.
 
 ## Aprende construyendo

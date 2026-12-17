@@ -2,6 +2,8 @@
 
 **Objetivo:** separar una app en capas con responsabilidades claras (vista, view model, dominio, datos) usando la pantalla de envíos de una ruta de reparto, y comprobar con programas reales que cada capa se prueba sola y que nadie rompe la separación: el view model sin vista, el caso de uso sin view model, las capas como módulos de Swift y un revisor de `import`.
 
+**Vienes de:** [Módulo 7: Combine: flujos de datos reactivos](/curso/ios/7).
+
 **Punto de partida:** los Módulos 0 a 7 y un Mac con Xcode 16 o posterior. Se trabaja con un paquete de terminal; la vista se mide con `ImageRenderer`, sin abrir el simulador.
 
 **Para practicar:** un paquete nuevo `ruta-mvvm` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Modelar productos de Tienda Aurora con clases inmutables **`const`** y **`copyWith`**, representar estados de pantalla sin huecos con **`sealed class`**, esperar peticiones con **`async`/`await`** y levantar la app Flutter real **`aurora_app`** probada con `flutter analyze` y `flutter test`.
 
+**Vienes de:** [Módulo 0: Tus primeros pasos en Dart: hablar con la computadora desde cero](/curso/flutter/0).
+
 ---
 
 ### Tema 1: Clases Dart inmutables, constructores `const` y `copyWith` · Fundamentos · 40 min

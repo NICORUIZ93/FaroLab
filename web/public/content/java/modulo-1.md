@@ -2,6 +2,8 @@
 
 **Objetivo:** modelar el negocio de la Tienda Aurora con tipos sólidos en **Java 25**: clases encapsuladas que protegen invariantes, `record` inmutables, composición con interfaces, jerarquías cerradas (`sealed`), *pattern matching* con guardas `when`, `enum` con reglas de negocio, copias defensivas y clases anidadas estáticas sin fugas de memoria.
 
+**Vienes de:** [Módulo 0: Tus primeros programas: variables, decisiones, bucles y métodos](/curso/java/0).
+
 ## Aprende construyendo
 
 ### Tema 1: Clases, objetos, constructores y encapsulación real · Aplicación · 45 min

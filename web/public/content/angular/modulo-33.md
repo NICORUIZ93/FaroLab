@@ -2,6 +2,8 @@
 
 **Objetivo:** conocer Angular Native, un proyecto que dibuja componentes Angular como vistas nativas de iOS y Android, crear una aplicación con su plantilla, cambiarla y probarla sin teléfono, y saber qué cambia respecto a Angular en el navegador.
 
+**Vienes de:** [Módulo 32: Monorepos y microfrontends](/curso/angular/32).
+
 Cada ejemplo trae el código completo de cada archivo: cópialo en el proyecto creado con la plantilla (carpeta `src/app`), guarda y corre el mismo comando: tu terminal debe verse igual.
 
 ## Aprende construyendo

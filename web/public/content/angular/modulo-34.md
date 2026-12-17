@@ -2,6 +2,8 @@
 
 **Objetivo:** construir de principio a fin la tienda de la Panadería La Espiga uniendo todo el curso: componentes, maquetación responsive, signals, servicios, `httpResource` contra un JSON, rutas con carga perezosa y un guard, el formulario de pedido con Signal Forms, un interceptor, pruebas y la construcción para publicarla.
 
+**Vienes de:** [Módulo 33: Angular Native (opcional)](/curso/angular/33).
+
 Cada tema agrega una parte a la misma aplicación. Cada ejemplo trae el código completo de los archivos que cambian; los demás quedan como en el ejemplo anterior. Cópialos en tu proyecto, guarda y tu página debe verse como el resultado.
 
 ## Aprende construyendo

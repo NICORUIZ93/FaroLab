@@ -2,6 +2,8 @@
 
 **Objetivo:** que cada `git push` construya tu imagen, la pruebe, la escanee y, si todo pasa, la publique sola en **GitHub Container Registry** (`ghcr.io`) con etiquetas automáticas: la rama, el commit y la versión. Es lo que en una empresa se llama **CI/CD**: integración continua (*CI*: cada cambio se construye y se prueba) y entrega continua (*CD*: lo que pasa las pruebas queda listo para desplegar).
 
+**Vienes de:** [Módulo 13: Imágenes reales: Java/Spring Boot, Angular y Python](/curso/docker/13).
+
 Trabajas en `~/labs/docker/aurora/ci`, con una API pequeña que creas aquí mismo. Necesitas `git` y `curl` además de Docker.
 
 **Cómo está verificado este capítulo:** los flujos de GitHub Actions corren en los servidores de GitHub, así que aquí no se muestra la ejecución de GitHub. Lo que sí se ejecutó de verdad: cada archivo de flujo pasó por **actionlint** (el revisor de flujos de GitHub Actions, que conoce las entradas de cada acción) y cada **script** que el flujo llama se ejecutó en local con Docker Engine 29.10. Ese es el método profesional: la lógica vive en scripts que corren igual en tu máquina y en CI.

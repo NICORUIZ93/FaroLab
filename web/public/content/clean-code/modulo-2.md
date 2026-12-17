@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir métodos cortos que hagan una sola cosa, con un solo nivel de abstracción, pocos parámetros y sin efectos escondidos; separar comandos de consultas y extraer métodos sin cambiar lo que hace el programa.
 
+**Vienes de:** [Módulo 1: Nombres que revelan intención](/curso/clean-code/1).
+
 **Para practicar:** en tu carpeta `reparto`, copia el código completo de cada ejemplo en `Reparto.java` y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. En los ejemplos de «antes» y «después», la salida es la misma: mover código a un método nuevo no cambia lo que hace el programa.
 
 ## Aprende construyendo

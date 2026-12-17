@@ -2,6 +2,8 @@
 
 **Objetivo:** recorrer, con una app real que se compila en tu Mac, todo lo que se puede comprobar **antes** de subir a la tienda: versión y número de compilación, ícono, archivo (`.xcarchive`), firma y manifiesto de privacidad. Lo que exige una cuenta de pago de Apple (perfiles, TestFlight, revisión) se explica con claridad como **no ejecutado aquí**.
 
+**Vienes de:** [Módulo 10: Rendimiento y accesibilidad](/curso/ios/10).
+
 **Punto de partida:** los Módulos 0 a 10 y un Mac con Xcode 16 o posterior. No hace falta una cuenta de desarrollador de pago para nada de lo que se ejecuta en este módulo.
 
 **Para practicar:** un paquete nuevo `ruta-tienda` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`. Es una app de iPhone con un proyecto de Xcode mínimo escrito a mano, que `xcodebuild` compila sin abrir Xcode.

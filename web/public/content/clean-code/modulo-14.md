@@ -2,6 +2,8 @@
 
 **Objetivo:** guardar los pedidos de Reparto en una base de datos con Spring Data JPA y H2: escribir `PedidoJpaEntity` separada de `Pedido`, el repositorio de Spring Data, el adaptador `PedidoPersistenceAdapter` con su mapeo, y cambiar el adaptador en memoria por el de JPA sin tocar el dominio ni el servicio.
 
+**Vienes de:** [Módulo 13: El adaptador web paso a paso](/curso/clean-code/13).
+
 **Punto de partida:** si vienes del capítulo 13, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap13.zip`](/starters/clean-code-reparto-cap13.zip) (la carpeta `reparto` tal como queda al final del capítulo 13, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap13.zip -d ~`. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` como quedó en el capítulo 13. Cada ejemplo muestra los archivos completos que cambian; reinicia `./gradlew bootRun` después de guardarlos.

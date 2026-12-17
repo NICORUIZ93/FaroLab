@@ -2,6 +2,8 @@
 
 **Objetivo:** dejar tus contenedores listos para un servidor real: que se levanten solos tras una falla o un reinicio, que se apaguen sin cortar peticiones, que sus registros no llenen el disco y se puedan consultar, que las contraseñas no queden a la vista en `docker inspect`, y que el propio motor de Docker esté configurado para producción (`daemon.json`, `live-restore`, modo *rootless*).
 
+**Vienes de:** [Módulo 15: Proxy inverso con Nginx, balanceo de carga y TLS](/curso/docker/15).
+
 Trabajas en `~/labs/docker/aurora/produccion`, con una API pequeña que creas aquí mismo. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

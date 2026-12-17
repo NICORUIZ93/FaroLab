@@ -2,6 +2,8 @@
 
 **Objetivo:** crear componentes con `@Component`, decidir dónde va su HTML y su CSS, usarlos unos dentro de otros con `imports`, entender por qué el CSS de un componente no toca a los demás y leer el error NG8001.
 
+**Vienes de:** [Módulo 3: Angular CLI y estructura del workspace standalone](/curso/angular/3).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 Cada ejemplo trae el código completo de cada archivo que cambia: cópialo en tu proyecto `mi-primera-app` (capítulo 0), guarda y tu página debe verse como el resultado.

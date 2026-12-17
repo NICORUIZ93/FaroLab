@@ -2,6 +2,8 @@
 
 **Objetivo:** ejecutar trabajo paralelo en **Java 25** sin fugas de hilos, bloqueos infinitos ni condiciones de carrera: cerrar ordenadamente `ExecutorService`, acotar `CompletableFuture` con timeouts, escalar miles de esperas de E/S con **Virtual Threads**, distinguir visibilidad (`volatile`) de atomicidad (`AtomicInteger`, `ConcurrentHashMap`) y proteger invariantes compuestas.
 
+**Vienes de:** [Módulo 9: Mapeo objeto-relacional con JPA e Hibernate](/curso/java/9).
+
 ## Aprende construyendo
 
 ### Tema 1: ExecutorService y cierre ordenado (shutdown / awaitTermination) sin fugas · Experto · 70 min

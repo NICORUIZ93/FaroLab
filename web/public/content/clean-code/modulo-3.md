@@ -2,6 +2,8 @@
 
 **Objetivo:** saber cuándo un comentario sobra y cuándo sí vale (el porqué, las advertencias, el Javadoc de la API pública), borrar el código comentado sin miedo y dar formato vertical y horizontal al código, a mano y con un formateador automático.
 
+**Vienes de:** [Módulo 2: Funciones (métodos) pequeñas](/curso/clean-code/2).
+
 **Para practicar:** los temas 1 a 7 usan `Reparto.java` (o `Tarifas.java`) en tu carpeta `reparto`: copia el código completo de cada ejemplo y ejecuta el comando que aparece en su bloque de salida. El tema 8 usa un proyecto Gradle pequeño con los archivos completos que muestra el ejemplo; el capítulo 6 explica Gradle desde cero.
 
 ## Aprende construyendo

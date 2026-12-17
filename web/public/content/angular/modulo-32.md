@@ -2,6 +2,8 @@
 
 **Objetivo:** tener varias aplicaciones y una librería compartida en un mismo workspace con la CLI de Angular, saber qué agregan Nx y Native Federation, y decidir con criterio cuándo vale la pena cada cosa.
 
+**Vienes de:** [Módulo 31: Seguridad](/curso/angular/31).
+
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu workspace, guarda y tu página o tu terminal deben verse como el resultado.
 
 ## Aprende construyendo

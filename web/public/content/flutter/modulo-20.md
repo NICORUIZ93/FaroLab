@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Blindar la autenticación corporativa de `aurora_app` generando retos **OAuth 2.0 + PKCE (`SHA-256`)** reales con `crypto 3.0.8`, encapsulando bóvedas cifradas (**Keychain/Keystore**), evitando carreras en renovación de tokens con **`Completer`** e integrando biometría resiliente (`local_auth`).
 
+**Vienes de:** [Módulo 19: Gestión de estado corporativa con BLoC y Cubit (`flutter_bloc` y `bloc_test`)](/curso/flutter/19).
+
 ---
 
 ### Tema 1: Flujo OAuth 2.0 + PKCE con `code_verifier` y `code_challenge` (`SHA-256`) · Experto · 45 min

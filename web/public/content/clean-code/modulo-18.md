@@ -2,6 +2,8 @@
 
 **Objetivo:** recorrer el servicio de pedidos de Reparto terminado (dominio, casos de uso, adaptadores, módulos y pruebas), usarlo de punta a punta con `./gradlew :adapters:bootRun` y `curl`, ver sus reglas desde HTTP, y reconocer la hexagonal de mentira y los casos en que no conviene usar arquitectura hexagonal.
 
+**Vienes de:** [Módulo 17: Probar cada capa](/curso/clean-code/17).
+
 **Punto de partida:** si vienes del capítulo 17, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap17.zip`](/starters/clean-code-reparto-cap17.zip) (la carpeta `reparto` tal como queda al final del capítulo 17, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap17.zip -d ~`. Las pruebas de PostgreSQL (capítulo 17) necesitan Docker abierto. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` como quedó en el capítulo 17. Los ejemplos de la hexagonal de mentira y de las capas que pasan datos son archivos sueltos: guárdalos en cualquier carpeta y ejecútalos con `java Mentira.java` o `java Mapeos.java`.

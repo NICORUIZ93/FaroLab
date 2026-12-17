@@ -2,6 +2,8 @@
 
 **Objetivo:** hacer que Reparto avise al cliente cuando su pedido se entrega: el servicio llama al puerto `Notificador`, `NotificadorEnConsola` escribe el aviso en el log, `NotificadorRestClient` lo envía a otro servicio por HTTP con `RestClient`, y un `@Bean` elige uno u otro con una propiedad.
 
+**Vienes de:** [Módulo 14: El adaptador de persistencia paso a paso](/curso/clean-code/14).
+
 **Punto de partida:** si vienes del capítulo 14, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap14.zip`](/starters/clean-code-reparto-cap14.zip) (la carpeta `reparto` tal como queda al final del capítulo 14, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap14.zip -d ~`. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` como quedó en el capítulo 14. Para el servicio de mensajes de prueba necesitas Python 3 (el ejemplo 1 del tema 4 trae el archivo).

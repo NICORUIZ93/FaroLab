@@ -2,6 +2,8 @@
 
 **Objetivo:** poner delante de tu API un **proxy inverso** Nginx como en producción: una sola puerta de entrada, varias réplicas de la API repartiéndose el tráfico, **HTTPS** con certificados que tú mismo generas, redirección de HTTP a HTTPS y las protecciones de un servidor público (límite de peticiones, compresión y cabeceras de seguridad).
 
+**Vienes de:** [Módulo 14: CI/CD con GitHub Actions: probar, escanear y publicar imágenes](/curso/docker/14).
+
 Trabajas en `~/labs/docker/aurora/proxy` con una API pequeña que creas aquí mismo; no necesitas nada de capítulos anteriores. Cada salida es la que dio Docker Engine 29.10 con Nginx 1.30 y OpenSSL 3.5 al ejecutar el ejemplo.
 
 ## Aprende construyendo

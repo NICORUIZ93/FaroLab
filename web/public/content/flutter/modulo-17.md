@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Integrar publicidad responsable en `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0**: flujo previo de consentimiento **UMP / ATT**, selección automática de **IDs de prueba en Debug**, reserva de altura fija (`50 dp`) para evitar saltos visuales, control de frecuencia en intersticiales y eliminación instantánea para miembros **Aurora Club**.
 
+**Vienes de:** [Módulo 16: Compras dentro de la app (`in_app_purchase`), suscripciones y verificación en servidor](/curso/flutter/16).
+
 ---
 
 ### Tema 1: Consentimiento de privacidad (UMP / ATT) e IDs de prueba seguros en Debug · Experto · 45 min

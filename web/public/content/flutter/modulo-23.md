@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Consolidar `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0** ensamblando **`AuroraBootstrapApp`** como *Composition Root* tras completar tanto los fundamentos (`M0–M18`) como el bloque corporativo (`M19–M22`: BLoC, PKCE/Biometría, Push/Deep Links y Flavors), pasando la auditoría completa (`flutter analyze` y **`39/39` pruebas en verde**) y conectando con **FaroLogística 360**.
 
+**Vienes de:** [Módulo 22: Flavors (`dev`/`staging`/`prod`), DI con `get_it`/`injectable` y CI/CD móvil](/curso/flutter/22).
+
 ---
 
 ### Tema 1: Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque · Experto · 50 min

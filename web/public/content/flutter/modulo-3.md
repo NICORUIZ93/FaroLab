@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Dar vida a `aurora_app` gestionando ciclo de vida (`initState` y `dispose`), actualizar contadores sin romper el rendimiento mediante `setState`, validar altas reales con `Form` + `GlobalKey<FormState>` y elevar estado (*Lifting State Up*) manteniendo totales derivados sin duplicación.
 
+**Vienes de:** [Módulo 2: Widgets y Layout responsive: restricciones, Row/Column y ListView](/curso/flutter/2).
+
 ---
 
 ### Tema 1: `StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`) · Aplicación · 40 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir pruebas que fallen cuando hay un error real y pasen cuando no, con **Swift Testing** y **XCTest**, usando el cálculo de la tarifa de un envío: pruebas parametrizadas, rasgos, código asíncrono, dobles de prueba (stub, fake, spy, mock y una red falsa) y capturas comparadas de una vista. Cada prueba se ejecuta con `swift test`, y cada mensaje de fallo que se cita es el que el Mac imprimió.
 
+**Vienes de:** [Módulo 8: Arquitectura MVVM y capas](/curso/ios/8).
+
 **Punto de partida:** los Módulos 0 a 8 y un Mac con Xcode 16 o posterior. Todo corre en la terminal con `swift test`; las pruebas de interfaz que necesitan un simulador (XCUITest) quedan fuera, porque exigen un proyecto de app.
 
 **Para practicar:** un paquete nuevo `ruta-pruebas` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

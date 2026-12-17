@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Conectar Dart con código nativo Kotlin (Android) y Swift (iOS) cuando no existe un plugin listo: llamadas asíncronas con **`MethodChannel`**, manejo seguro de **`PlatformException`** / **`MissingPluginException`**, flujos continuos con **`EventChannel`** y contratos tipados estilo **Pigeon** probados contra el **`BinaryMessenger`** real.
 
+**Vienes de:** [Módulo 10: Testing completo en Flutter: unitarias, `testWidgets`, `mocktail` y cobertura](/curso/flutter/10).
+
 ---
 
 ### Tema 1: Arquitectura de Platform Channels y llamadas con `MethodChannel` · Experto · 45 min

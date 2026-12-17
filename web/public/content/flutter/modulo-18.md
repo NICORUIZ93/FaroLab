@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Preparar `aurora_app` para tiendas reales sobre **Flutter 3.50.1 + Dart 3.14.0**: configuración por entornos con **`--dart-define-from-file=env/dev.json`**, captura global de errores hacia **Sentry / Crashlytics**, ofuscación con respaldo de símbolos y firma criptográfica de `.aab` e `.ipa`.
 
+**Vienes de:** [Módulo 17: Monetización responsable: anuncios (`google_mobile_ads`), espacio reservado y consentimiento](/curso/flutter/17).
+
 ---
 
 ### Tema 1: Entornos aislados con `--dart-define-from-file` sin secretos en el binario · Experto · 45 min

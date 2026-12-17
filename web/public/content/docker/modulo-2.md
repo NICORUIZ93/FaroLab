@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir tus propias imágenes con un `Dockerfile`: entender cada instrucción (`FROM`, `RUN`, `WORKDIR`, `COPY`, `ENV`, `ARG`, `LABEL`, `EXPOSE`, `CMD`, `ENTRYPOINT`), empaquetar la API de la Tienda Aurora y hacer que se apague bien con `docker stop`.
 
+**Vienes de:** [Módulo 1: Ciclo de vida: `ps`, `logs`, `exec`, `inspect`, `stop` y `rm`](/curso/docker/1).
+
 Trabajas en `~/labs/docker/aurora`. Las rutas de los archivos son desde esa carpeta (por ejemplo, `api/server.mjs` es `~/labs/docker/aurora/api/server.mjs`). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

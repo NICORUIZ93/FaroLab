@@ -2,6 +2,8 @@
 
 **Objetivo:** acomodar el contenido de tus componentes con CSS: medir cajas con el modelo de caja, poner elementos en fila o en columna con Flexbox, armar cuadrículas con CSS Grid, adaptar la página al celular con unidades y media queries, y reutilizar valores con variables CSS.
 
+**Vienes de:** [Módulo 4: Componentes Standalone](/curso/angular/4).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 Cada ejemplo trae el código completo de cada archivo que cambia: cópialo en tu proyecto `mi-primera-app` (capítulo 0), guarda y tu página debe verse como el resultado. El resultado muestra el contenido; el texto de abajo dice cómo queda acomodado, porque eso lo decide el CSS.

@@ -2,6 +2,8 @@
 
 **Objetivo:** aprender a construir interfaz con SwiftUI (vistas, composición, modificadores, pilas, marcos y listas perezosas) armando las tarjetas de la ruta de una bodega de envíos, y **comprobar con números** lo que cada decisión de diseño produce: el tipo de la vista, su tamaño y el color de un píxel concreto.
 
+**Vienes de:** [Módulo 0: Fundamentos de Swift](/curso/ios/0).
+
 **Punto de partida:** el Módulo 0 (Swift: opcionales, `struct`, enums, closures) y un Mac con Xcode 16 o posterior. Este capítulo no necesita un proyecto de app: usa un paquete de Swift Package Manager que **dibuja las vistas en memoria** con `ImageRenderer` y mide el resultado. El código de las vistas es exactamente el que pondrías en una app de iOS.
 
 **Para practicar:** un paquete nuevo `ruta-vistas` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

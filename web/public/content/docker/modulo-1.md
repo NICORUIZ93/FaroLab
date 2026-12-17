@@ -2,6 +2,8 @@
 
 **Objetivo:** manejar un contenedor durante toda su vida: crearlo, arrancarlo, mirar qué hace por dentro, copiarle archivos, apagarlo, reiniciarlo solo cuando se cae y limpiarlo sin dejar basura.
 
+**Vienes de:** [Módulo 0: Qué es un contenedor, instalación y tu primer `docker run`](/curso/docker/0).
+
 Trabajas en `~/labs/docker/aurora`, la carpeta del curso (capítulo 0). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los identificadores y las horas de tu máquina serán otros.
 
 ## Aprende construyendo

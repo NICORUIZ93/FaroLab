@@ -2,6 +2,8 @@
 
 **Objetivo:** resolver con método los problemas que de verdad aparecen en producción: un contenedor que no arranca (y qué significa cada código de salida), una API que «está corriendo» pero no responde, dos servicios que no se encuentran por la red, un disco que se llena; y mantener los servicios al día con actualizaciones y vuelta atrás (*rollback*) sin sustos.
 
+**Vienes de:** [Módulo 17: Docker por dentro: namespaces, cgroups, overlayfs, OCI y containerd](/curso/docker/17).
+
 Trabajas en `~/labs/docker/aurora/diagnostico`, con todo lo necesario creado aquí. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; cada problema se provoca a propósito para verlo y arreglarlo.
 
 ## Aprende construyendo

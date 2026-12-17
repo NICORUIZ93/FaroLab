@@ -2,6 +2,8 @@
 
 **Objetivo:** construir de principio a fin la pila completa de la Tienda Aurora tal como la pondrías en un servidor real, integrando lo esencial del curso: una API en Node con PostgreSQL, imagen multi-stage sin `root` y sin npm, HTTPS con Nginx sin privilegios, **redes segmentadas** (la base de datos no es alcanzable desde el proxy), secretos, healthchecks, límites, registros con rotación, contenedores de solo lectura, una **verificación automática** de todo lo anterior, y un simulacro de **respaldo y recuperación**.
 
+**Vienes de:** [Módulo 18: Diagnóstico avanzado y mantenimiento](/curso/docker/18).
+
 Este capítulo es autónomo: trabajas en `~/labs/docker/aurora/final` y todos los archivos están completos aquí. Solo necesitas Docker, `curl` y conexión a internet para descargar las imágenes. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Mantener la interfaz de `aurora_app` fluida a 60/120 FPS sobre **Flutter 3.50.1** y **Dart 3.14.0**: mover decodificación JSON pesada a otro núcleo con **`Isolate.run`**, orquestar workers con **`Isolate.spawn`**, operar memoria nativa C sin fugas con **`dart:ffi`** + **`ffi 2.2.0`** (`calloc` / `free`) y perfilar en modo **`--profile`**.
 
+**Vienes de:** [Módulo 14: Internacionalización (ARB, plurales, `intl`) y calidad estricta (`analysis_options.yaml`)](/curso/flutter/14).
+
 ---
 
 ### Tema 1: Concurrencia sin bloqueos de UI con `Isolate.run` · Experto · 45 min

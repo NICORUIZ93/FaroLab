@@ -2,6 +2,8 @@
 
 **Objetivo:** controlar cuánta memoria y CPU puede gastar cada contenedor, reconocer cuándo el núcleo mató a uno por falta de memoria (`OOMKilled`, código 137), medir el consumo en vivo con `docker stats`, evitar que los registros llenen el disco con la rotación de logs y reconstruir qué pasó con `docker events` e `inspect`.
 
+**Vienes de:** [Módulo 8: Registros: etiquetas, digests y `push`](/curso/docker/8).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los números de memoria y CPU de tu máquina serán otros.
 
 ## Aprende construyendo

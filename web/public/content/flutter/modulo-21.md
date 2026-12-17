@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Dominar el ciclo completo de notificaciones Push en Flutter (**foreground, background y terminated**), configurar canales Android con **`flutter_local_notifications`**, habilitar enlaces verificados (**App Links / Universal Links**) y blindar cada destino antes de enviarlo a **`go_router`**.
 
+**Vienes de:** [Módulo 20: Seguridad móvil: OAuth 2.0 + PKCE, `flutter_secure_storage` y biometría (`local_auth`)](/curso/flutter/20).
+
 ---
 
 ### Tema 1: Arquitectura de notificaciones Push (FCM) en foreground, background y terminated · Experto · 45 min

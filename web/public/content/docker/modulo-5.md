@@ -2,6 +2,8 @@
 
 **Objetivo:** conectar contenedores entre sí por su **nombre**, sin direcciones IP fijas; entender la red `bridge` por defecto y por qué conviene crear la tuya; separar la base de datos del resto con redes internas; publicar puertos solo donde hace falta y diagnosticar cuando dos contenedores no se ven.
 
+**Vienes de:** [Módulo 4: Datos: volúmenes, bind mounts y tmpfs](/curso/docker/4).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; las direcciones IP de tu máquina pueden ser otras.
 
 ## Aprende construyendo

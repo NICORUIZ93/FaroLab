@@ -2,6 +2,8 @@
 
 **Objetivo:** endurecer los contenedores de la Tienda Aurora como en una auditoría real: que no corran como `root`, que solo tengan los privilegios de Linux (capabilities) que de verdad usan, que su sistema de archivos sea de solo lectura y que no puedan ganar privilegios nuevos; y entender por qué montar el socket de Docker en un contenedor equivale a darle el control de la máquina.
 
+**Vienes de:** [Módulo 9: Depuración y recursos: memoria, CPU, registros y eventos](/curso/docker/9).
+
 Trabajas en `~/labs/docker/aurora/seguridad`; todos los archivos están completos aquí, así que puedes empezar con la carpeta vacía. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

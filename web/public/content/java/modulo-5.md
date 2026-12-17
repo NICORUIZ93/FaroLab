@@ -2,6 +2,8 @@
 
 **Objetivo:** organizar el código de **Tienda Aurora** en un proyecto multi-módulo real con **Gradle 9** (`Kotlin DSL`) y **Java 25**, garantizar compilaciones reproducibles con `./gradlew`, ejecutar la aplicación en caliente desde la terminal y comprender la equivalencia exacta frente a **Maven** (`pom.xml`).
 
+**Vienes de:** [Módulo 4: Archivos, fechas, dinero y texto con la librería estándar](/curso/java/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Estructura estándar de proyecto y build.gradle.kts desde cero · Integración · 60 min

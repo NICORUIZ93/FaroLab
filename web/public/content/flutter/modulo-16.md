@@ -2,6 +2,8 @@
 
 > **Objetivo del módulo:** Implementar compras integradas y la suscripción **Aurora Club** en `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0**: escucha temprana de transacciones, confirmación obligatoria (`completePurchase`), verificación de recibos contra servidor mediante **Dio** y pantalla de suscripción transparente conforme a App Store y Google Play.
 
+**Vienes de:** [Módulo 15: Rendimiento nativo: `Isolate.run`, `Isolate.spawn`, `dart:ffi` y perfilado 60/120 FPS](/curso/flutter/15).
+
 ---
 
 ### Tema 1: Ciclo asíncrono de `purchaseStream` y modelado de estados de compra · Experto · 45 min

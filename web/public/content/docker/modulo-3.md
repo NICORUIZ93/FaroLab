@@ -2,6 +2,8 @@
 
 **Objetivo:** entender de qué está hecha una imagen (capas), ordenar el `Dockerfile` para que la caché te ahorre minutos en cada construcción, dejar fuera del contexto lo que no debe entrar con `.dockerignore` y separar la compilación de la ejecución con builds **multi-stage** para publicar imágenes pequeñas.
 
+**Vienes de:** [Módulo 2: Tu primer Dockerfile desde cero](/curso/docker/2).
+
 Trabajas en `~/labs/docker/aurora`. En este capítulo la API de la Tienda Aurora pasa a **TypeScript** (la carpeta `api-ts/`): ahora hay que instalar dependencias y compilar, que es justo donde las capas y la caché importan. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

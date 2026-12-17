@@ -2,6 +2,8 @@
 
 **Objetivo:** aislar dependencias externas lentas o no deterministas (`PasarelaPago`, `NotificadorCliente`) en las pruebas unitarias de **Tienda Aurora** mediante **Mockito 5**, aplicando stubbing estricto (`when/thenReturn`, `thenThrow`), verificación de efectos secundarios (`verify`, `never`, `ArgumentCaptor`) y criterio profesional para decidir qué se mockea y qué permanece real.
 
+**Vienes de:** [Módulo 6: Pruebas unitarias modernas con JUnit 5](/curso/java/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Por qué aislar fronteras externas y configurar @ExtendWith(MockitoExtension.class) · Integración · 65 min

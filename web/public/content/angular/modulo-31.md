@@ -2,6 +2,8 @@
 
 **Objetivo:** entender cómo Angular te protege del ataque XSS, cuándo esa protección se puede apagar (y por qué casi nunca conviene), y cómo sumar capas del servidor: Content Security Policy con nonce, Trusted Types y la protección XSRF de HttpClient.
 
+**Vienes de:** [Módulo 30: Accesibilidad (a11y)](/curso/angular/30).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta `src/app`, capítulo 0) y guarda; tu página debe verse igual.

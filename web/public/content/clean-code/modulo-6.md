@@ -2,6 +2,8 @@
 
 **Objetivo:** crear un proyecto Gradle con JUnit 5 y AssertJ, escribir pruebas con la estructura Dado-Cuando-Entonces y nombres que explican, usar pruebas parametrizadas, construir un cálculo de tarifa con TDD (rojo, verde, refactor) y lograr que las pruebas no dependan unas de otras.
 
+**Vienes de:** [Módulo 5: Clases y principios SOLID](/curso/clean-code/5).
+
 **Para practicar:** crea el proyecto `reparto-pruebas` del tema 1. El código va en `src/main/java/co/reparto/` y las pruebas en `src/test/java/co/reparto/`. Copia los archivos completos de cada ejemplo (la ruta de arriba de cada bloque dice dónde va) y ejecuta `./gradlew test` en macOS y Linux, o `gradlew test` en Windows. Debe salir lo mismo que en el bloque de salida (solo cambian los segundos).
 
 ## Aprende construyendo

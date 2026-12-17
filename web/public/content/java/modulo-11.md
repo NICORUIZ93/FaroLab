@@ -2,6 +2,8 @@
 
 **Objetivo:** consumir APIs REST con **`java.net.http.HttpClient`** en **Java 25** reutilizando conexiones HTTP/1.1 o HTTP/2 con timeouts estrictos, validar códigos de respuesta en peticiones `GET`/`POST` JSON, paralelizar consultas con Virtual Threads y verificarlo todo en caliente levantando un servidor `HttpServer` real probado con **`ClienteAuroraHttp` y `curl`**.
 
+**Vienes de:** [Módulo 10: Concurrencia moderna: hilos, sincronización y Virtual Threads](/curso/java/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición · Experto · 65 min

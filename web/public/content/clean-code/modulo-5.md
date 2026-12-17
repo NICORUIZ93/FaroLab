@@ -2,6 +2,8 @@
 
 **Objetivo:** escribir clases pequeñas y cohesivas, modelar valores con records inmutables y aplicar los cinco principios SOLID (SRP, OCP, LSP, ISP y DIP) y la composición sobre herencia, viendo en cada uno el error real que evita en el código de Reparto.
 
+**Vienes de:** [Módulo 4: Manejo de errores](/curso/clean-code/4).
+
 **Para practicar:** en tu carpeta `reparto`, copia el código completo de cada ejemplo en `Reparto.java` (todas las clases del ejemplo van en ese mismo archivo) y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. En los ejemplos de «antes» y «después», la salida es la misma: se reorganizó el código, no lo que hace.
 
 ## Aprende construyendo

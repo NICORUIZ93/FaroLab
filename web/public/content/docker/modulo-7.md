@@ -2,6 +2,8 @@
 
 **Objetivo:** llevar la pila de la Tienda Aurora a nivel profesional: que la API declare su propio estado de salud y se reinicie sola, que la contraseña de la base viaje como **secreto** y no como variable, que las herramientas auxiliares (Adminer, respaldos) solo se enciendan cuando las pides con **perfiles**, y que tus cambios de código lleguen al contenedor solos con **Compose Watch**.
 
+**Vienes de:** [Módulo 6: Compose básico: la API y PostgreSQL con un solo comando](/curso/docker/6).
+
 Trabajas en `~/labs/docker/aurora/tienda`, la carpeta del capítulo 6. Aquí tienes todos los archivos completos, así que puedes empezar con la carpeta vacía. Cada salida es la que dio Docker Engine 29.10 con Docker Compose v5.8 al ejecutar el ejemplo.
 
 ## Aprende construyendo

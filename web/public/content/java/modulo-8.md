@@ -2,6 +2,8 @@
 
 **Objetivo:** conectar **Java 25** directamente con una base de datos relacional real (**H2 2.5** / PostgreSQL) mediante **JDBC**, cerrar conexiones sin fugas, bloquear inyecciones SQL con `PreparedStatement`, encapsular el SQL dentro de un DAO y ejecutar transacciones atómicas (`commit` y `rollback`) en vivo.
 
+**Vienes de:** [Módulo 7: Dobles de prueba y aislamiento con Mockito](/curso/java/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Conexión JDBC (DriverManager/DataSource) y cierre seguro de recursos · Integración · 60 min

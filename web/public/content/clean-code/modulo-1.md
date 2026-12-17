@@ -2,6 +2,8 @@
 
 **Objetivo:** elegir nombres de variables, métodos, clases y booleanos que expliquen el código sin comentarios, cambiar números mágicos por constantes con nombre y seguir las convenciones de nombres de Java.
 
+**Vienes de:** [Módulo 0: Por qué código limpio](/curso/clean-code/0).
+
 **Para practicar:** en tu carpeta `reparto`, crea `Reparto.java`, copia el código completo de cada ejemplo y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. Cuando un ejemplo muestra un «antes» y un «después», la salida de los dos es la misma: cambiar un nombre no cambia lo que hace el programa.
 
 ## Aprende construyendo

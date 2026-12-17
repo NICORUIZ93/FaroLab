@@ -2,6 +2,8 @@
 
 **Objetivo:** medir una animación con números en lugar de «verla», escribir un contenedor propio con el protocolo `Layout`, envolver una vista de UIKit dentro de SwiftUI con un coordinador, y mezclar UIKit y SwiftUI en las dos direcciones sin romper el ciclo de vida. Todo se ejecuta en el simulador de iPhone de tu Mac.
 
+**Vienes de:** [Módulo 12: iOS en producción — secretos, red segura, registro y sincronización](/curso/ios/12).
+
 **Punto de partida:** los Módulos 0 a 12, un Mac con Xcode 16 o posterior y el simulador «iPhone 17» (se comprueba en el Tema 1).
 
 **Para practicar:** un paquete nuevo `ruta-avanzado`, con un destino de código `Ruta` y pruebas que se ejecutan con `xcodebuild test`. Lo que ocurre **en pantalla** (fluidez, cómo se ve un resorte) no se puede juzgar desde una prueba: cada tema dice qué se midió y qué quedó sin comprobar.
