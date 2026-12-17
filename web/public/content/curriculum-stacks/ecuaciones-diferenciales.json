@@ -431,6 +431,99 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Qué es y para qué sirve",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-que-es-y-para-que-sirve"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La tabla básica y la linealidad",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-la-tabla-basica-y-la-linealidad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La transformada de una derivada",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-la-transformada-de-una-derivada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La transformada inversa",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-la-transformada-inversa"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "El método de Laplace en cuatro pasos",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 1,
+      "fragment": "tema-1-el-metodo-de-laplace-en-cuatro-pasos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Fracciones parciales para antitransformar",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 2,
+      "fragment": "tema-2-fracciones-parciales-para-antitransformar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La función de transferencia H(s)",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-la-funcion-de-transferencia-h-s"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

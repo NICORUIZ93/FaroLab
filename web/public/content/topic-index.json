@@ -3695,6 +3695,38 @@
         "title": "El caso de traslape (multiplicar por x)",
         "fragment": "tema-4-el-caso-de-traslape-multiplicar-por-x"
       }
+    ],
+    "7": [
+      {
+        "title": "Qué es y para qué sirve",
+        "fragment": "tema-1-que-es-y-para-que-sirve"
+      },
+      {
+        "title": "La tabla básica y la linealidad",
+        "fragment": "tema-2-la-tabla-basica-y-la-linealidad"
+      },
+      {
+        "title": "La transformada de una derivada",
+        "fragment": "tema-3-la-transformada-de-una-derivada"
+      },
+      {
+        "title": "La transformada inversa",
+        "fragment": "tema-4-la-transformada-inversa"
+      }
+    ],
+    "8": [
+      {
+        "title": "El método de Laplace en cuatro pasos",
+        "fragment": "tema-1-el-metodo-de-laplace-en-cuatro-pasos"
+      },
+      {
+        "title": "Fracciones parciales para antitransformar",
+        "fragment": "tema-2-fracciones-parciales-para-antitransformar"
+      },
+      {
+        "title": "La función de transferencia H(s)",
+        "fragment": "tema-3-la-funcion-de-transferencia-h-s"
+      }
     ]
   },
   "electronica-i": {
