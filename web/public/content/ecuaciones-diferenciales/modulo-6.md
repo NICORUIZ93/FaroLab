@@ -1,0 +1,106 @@
+# Módulo 6: Ecuaciones no homogéneas y coeficientes indeterminados
+
+**Objetivo:** resolver \(a y'' + b y' + c y = f(x)\) combinando la solución homogénea \(y_h\) con una solución particular \(y_p\) hallada por coeficientes indeterminados, incluyendo el caso de traslape con la homogénea.
+
+**Vienes de:** [Módulo 5: Ecuaciones homogéneas de segundo orden](/curso/ecuaciones-diferenciales/5).
+
+> 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), sección 4.4 «Coeficientes indeterminados». (Los ejemplos de abajo están verificados con cálculo simbólico.)
+
+**Necesitas:** resolver la ecuación homogénea de segundo orden ([capítulo 5](/curso/ecuaciones-diferenciales/5)) y derivar polinomios, exponenciales y senos/cosenos.
+
+**Al terminar podrás:**
+- Explicar por qué la solución general es \(y = y_h + y_p\).
+- Elegir la forma correcta de \(y_p\) según el término \(f(x)\).
+- Hallar los coeficientes sustituyendo \(y_p\) en la ecuación.
+- Reconocer y corregir el caso de traslape multiplicando por \(x\).
+
+## Aprende construyendo
+
+### Tema 1: La estructura de la solución · Intermedio · 20 min
+
+#### Explicación
+
+Para una ecuación **no homogénea** \(a y'' + b y' + c y = f(x)\) (con \(f(x)\neq 0\)), la solución general es la suma de dos partes (Zill, sección 4.4):
+
+\[
+y = y_h + y_p
+\]
+
+donde \(y_h\) es la solución general de la ecuación homogénea asociada (la del capítulo 5, con \(f=0\)) y \(y_p\) es **una** solución particular cualquiera de la ecuación completa. La razón: al sustituir \(y_h+y_p\), la parte \(y_h\) aporta \(0\) y \(y_p\) aporta \(f(x)\).
+
+#### Comprueba que funciona
+
+Para \(y'' - 3y' + 2y = e^{3x}\), primero halla \(y_h\): la característica \(r^2-3r+2=0\) da \(r=1,2\), así \(y_h = C_1 e^{x} + C_2 e^{2x}\). Falta solo \(y_p\).
+
+### Tema 2: Elegir la forma de la solución particular · Intermedio · 30 min
+
+#### Explicación
+
+El método de **coeficientes indeterminados** propone para \(y_p\) una forma del mismo «tipo» que \(f(x)\), con coeficientes por determinar:
+
+| \(f(x)\) | Forma propuesta de \(y_p\) |
+|---|---|
+| polinomio de grado \(n\) | \(A_n x^n + \dots + A_1 x + A_0\) |
+| \(e^{kx}\) | \(A e^{kx}\) |
+| \(\sin kx\) o \(\cos kx\) | \(A \cos kx + B \sin kx\) |
+
+Se sustituye la forma en la ecuación y se igualan coeficientes para hallar las constantes.
+
+#### Comprueba que funciona
+
+Si \(f(x) = 4x^{2}\), propón \(y_p = Ax^{2} + Bx + C\) (polinomio completo de grado 2, aunque falten términos en \(f\)). Si \(f(x)=e^{3x}\), propón \(y_p = Ae^{3x}\).
+
+### Tema 3: Resolver paso a paso · Intermedio · 40 min
+
+#### Ejemplos
+
+```pasos
+titulo: Resolver \(y'' - 3y' + 2y = e^{3x}\)
+paso: **Homogénea.** \(r^{2}-3r+2=0 \Rightarrow r=1,2\); \(y_h = C_1 e^{x} + C_2 e^{2x}\).
+paso: **Proponer \(y_p\).** Como \(f = e^{3x}\) y \(3\) no es raíz, \(y_p = A e^{3x}\).
+paso: **Derivar.** \(y_p' = 3A e^{3x}\), \(y_p'' = 9A e^{3x}\).
+paso: **Sustituir.** \(9A e^{3x} - 3(3A e^{3x}) + 2(A e^{3x}) = (9A - 9A + 2A)e^{3x} = 2A e^{3x}\).
+paso: **Igualar a \(e^{3x}\).** \(2A = 1 \Rightarrow A = \tfrac{1}{2}\).
+paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} + \tfrac{1}{2}e^{3x}\). ✓
+```
+
+```pasos
+titulo: Resolver \(y'' - 3y' + 2y = 4x^{2}\)
+paso: **Homogénea.** \(y_h = C_1 e^{x} + C_2 e^{2x}\).
+paso: **Proponer \(y_p\).** Polinomio de grado 2: \(y_p = Ax^{2}+Bx+C\).
+paso: **Derivar.** \(y_p' = 2Ax+B\), \(y_p'' = 2A\).
+paso: **Sustituir y agrupar.** \(2A - 3(2Ax+B) + 2(Ax^{2}+Bx+C) = 2Ax^{2} + (-6A+2B)x + (2A-3B+2C)\).
+paso: **Igualar coeficientes con \(4x^{2}\).** \(2A=4\Rightarrow A=2\); \(-6A+2B=0\Rightarrow B=6\); \(2A-3B+2C=0\Rightarrow 4-18+2C=0\Rightarrow C=7\).
+paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} + 2x^{2} + 6x + 7\). ✓
+```
+
+#### Comprueba que funciona
+
+Resuelve \(y'' - y = 3\) (constante). Propón \(y_p = A\): \(0 - A = 3 \Rightarrow A = -3\); con \(y_h = C_1 e^{x}+C_2 e^{-x}\), la general es \(y = C_1 e^{x} + C_2 e^{-x} - 3\).
+
+### Tema 4: El caso de traslape (multiplicar por x) · Avanzado · 30 min
+
+#### Explicación
+
+Si la forma propuesta para \(y_p\) **ya aparece** en \(y_h\), sustituirla daría \(0 = f(x)\), un absurdo. La corrección: multiplicar la forma propuesta por \(x\) (o por \(x^{2}\) si aún coincide por una raíz doble).
+
+#### Ejemplos
+
+```pasos
+titulo: Resolver \(y'' - 3y' + 2y = e^{x}\) (traslape)
+paso: **Homogénea.** \(y_h = C_1 e^{x} + C_2 e^{2x}\).
+paso: **Detectar el traslape.** \(f = e^{x}\) y \(e^{x}\) ya está en \(y_h\) (porque \(1\) es raíz). Proponer \(A e^{x}\) fallaría.
+paso: **Corregir.** Multiplicar por \(x\): \(y_p = A x e^{x}\).
+paso: **Derivar.** \(y_p' = A e^{x}(1+x)\), \(y_p'' = A e^{x}(2+x)\).
+paso: **Sustituir.** \(A e^{x}(2+x) - 3A e^{x}(1+x) + 2A x e^{x} = A e^{x}\big[(2+x) - 3(1+x) + 2x\big] = A e^{x}(-1)\).
+paso: **Igualar a \(e^{x}\).** \(-A = 1 \Rightarrow A = -1\).
+paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} - x e^{x}\). ✓
+```
+
+#### Comprueba que funciona
+
+Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está entre las soluciones homogéneas, multiplica por \(x\) antes de sustituir.
+
+## Problemas de tu libro
+
+Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polinomio, exponencial y trigonométrico, incluyendo casos de traslape. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
