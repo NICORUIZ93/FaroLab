@@ -164,3 +164,27 @@ En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 10.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-zmag
+pregunta: Una impedancia \(Z=3+j4\ \Omega\). ¿Cuál es \(|Z|\)?
+respuesta: 5
+unidad: Ω
+tolerancia: 1%
+pista: \(|Z|=\sqrt{R^2+X^2}\).
+solucion: \(\sqrt{9+16}=5\ \Omega\).
+```
+
+```practica
+id: ac-imag
+pregunta: Con \(|V|=10\ \text{V}\) y \(|Z|=5\ \Omega\), ¿cuál es \(|I|\)?
+respuesta: 2
+unidad: A
+tolerancia: 1%
+pista: Ley de Ohm fasorial: \(|I|=|V|/|Z|\).
+solucion: \(10/5=2\ \text{A}\).
+```

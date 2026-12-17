@@ -180,3 +180,27 @@ Un alumno olvidó el factor \(\sqrt{3}\) y escribió \(P_{3\phi} = V_L I_L\cos\t
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 12.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-vl
+pregunta: En conexión estrella con \(V_{fase}=120\ \text{V}\), ¿la tensión de línea \(V_L\)?
+respuesta: 207.8
+unidad: V
+tolerancia: 1%
+pista: \(V_L=\sqrt3\,V_{fase}\).
+solucion: \(\sqrt3\cdot120=207{,}8\ \text{V}\).
+```
+
+```practica
+id: ac-p3f
+pregunta: Potencia trifásica con \(V_L=208\), \(I_L=10\), \(fp=0{,}8\): \(P=\sqrt3\,V_L I_L\cos\theta\). ¿Cuánto (W)?
+respuesta: 2882
+unidad: W
+tolerancia: 2%
+pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
+solucion: \(\sqrt3\cdot208\cdot10\cdot0{,}8\approx2882\ \text{W}\).
+```

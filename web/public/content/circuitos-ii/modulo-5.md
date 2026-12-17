@@ -183,3 +183,37 @@ Un compañero leyó \(-3\,\text{dB}\) pensando que la amplitud cae a la mitad (0
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 14.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-f0
+pregunta: Un RLC con \(L=1\ \text{mH}\) y \(C=1\ \mu\text{F}\). ¿Frecuencia de resonancia \(f_0\) (Hz)?
+respuesta: 5033
+unidad: Hz
+tolerancia: 2%
+pista: \(f_0=1/(2\pi\sqrt{LC})\).
+solucion: \(1/(2\pi\sqrt{10^{-3}\cdot10^{-6}})\approx5033\ \text{Hz}\).
+```
+
+```practica
+id: ac-res-z
+pregunta: En resonancia, la reactancia se cancela y la impedancia del RLC serie es puramente... (escribe el valor de \(Z/R\))
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: En \(f_0\), \(X_L=X_C\) así que \(Z=R\).
+solucion: \(Z=R\Rightarrow Z/R=1\): la corriente es máxima.
+```
+
+```practica
+id: ac-q
+pregunta: Factor de calidad \(Q=\omega_0 L/R\) con \(L=1\ \text{mH}\), \(C=1\ \mu\text{F}\), \(R=10\ \Omega\). ¿Cuánto vale \(Q\)?
+respuesta: 3.2
+unidad: 
+tolerancia: 3%
+pista: \(\omega_0=1/\sqrt{LC}\), luego \(Q=\omega_0 L/R\).
+solucion: \(\omega_0=31623\Rightarrow Q=31623\cdot10^{-3}/10=3{,}2\).
+```

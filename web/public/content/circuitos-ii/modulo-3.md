@@ -195,3 +195,37 @@ Un compañero calculó \(P = \frac{V_m^2}{R}\) usando el voltaje **pico** en lug
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 11.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-p
+pregunta: Con \(V_{rms}=120\), \(I_{rms}=5\) y factor de potencia \(0{,}8\), ¿la potencia media \(P\)?
+respuesta: 480
+unidad: W
+tolerancia: 1%
+pista: \(P=V_{rms}I_{rms}\cos\theta\).
+solucion: \(120\cdot5\cdot0{,}8=480\ \text{W}\).
+```
+
+```practica
+id: ac-s
+pregunta: Con esos mismos \(V_{rms}=120\), \(I_{rms}=5\), ¿la potencia aparente \(S\)?
+respuesta: 600
+unidad: VA
+tolerancia: 1%
+pista: \(S=V_{rms}I_{rms}\).
+solucion: \(120\cdot5=600\ \text{VA}\).
+```
+
+```practica
+id: ac-q
+pregunta: Con \(S=600\) y \(P=480\), ¿la potencia reactiva \(Q\)?
+respuesta: 360
+unidad: VAR
+tolerancia: 1%
+pista: \(Q=\sqrt{S^2-P^2}\).
+solucion: \(\sqrt{600^2-480^2}=360\ \text{VAR}\).
+```

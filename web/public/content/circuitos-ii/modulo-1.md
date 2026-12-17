@@ -188,3 +188,37 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) diciendo \(Z = 7\,\Omega
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 9.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-vrms
+pregunta: Si la tensión pico es \(V_m=170\ \text{V}\), ¿cuánto vale \(V_{rms}\)?
+respuesta: 120.2
+unidad: V
+tolerancia: 1%
+pista: \(V_{rms}=V_m/\sqrt2\).
+solucion: \(170/\sqrt2=120{,}2\ \text{V}\) (la red de 120 V).
+```
+
+```practica
+id: ac-zl
+pregunta: Un inductor \(L=0{,}1\ \text{H}\) a \(\omega=377\ \text{rad/s}\). ¿Magnitud de su impedancia \(|Z_L|\)?
+respuesta: 37.7
+unidad: Ω
+tolerancia: 1%
+pista: \(Z_L=j\omega L\), magnitud \(\omega L\).
+solucion: \(377\times0{,}1=37{,}7\ \Omega\).
+```
+
+```practica
+id: ac-zc
+pregunta: Un capacitor \(C=100\ \mu\text{F}\) a \(\omega=377\). ¿Magnitud \(|Z_C|\)?
+respuesta: 26.5
+unidad: Ω
+tolerancia: 1%
+pista: \(|Z_C|=1/(\omega C)\).
+solucion: \(1/(377\cdot100\times10^{-6})=26{,}5\ \Omega\).
+```

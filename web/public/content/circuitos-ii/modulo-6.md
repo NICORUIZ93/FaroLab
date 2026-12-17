@@ -51,3 +51,17 @@ Calcula \(Q_C\) para llevar una carga de \(5\,\text{kW}\) desde \(\text{FP}=0.7\
 
 #### Puente al siguiente módulo
 Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **Electrónica I** y **Máquinas Eléctricas**.
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ac-fp-corr
+pregunta: Corregir el factor de potencia de 0,8 a 1 reduce la corriente de línea. Si la carga consume \(P=480\ \text{W}\) a 120 V, con \(fp=1\) la corriente es \(P/V\). ¿Cuánto (A)?
+respuesta: 4
+unidad: A
+tolerancia: 1%
+pista: Con \(fp=1\): \(I=P/V\).
+solucion: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
+```
