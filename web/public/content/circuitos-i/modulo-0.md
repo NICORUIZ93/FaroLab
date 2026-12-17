@@ -2,7 +2,7 @@
 
 > **Contrato del curso:** Circuitos I cubre los circuitos de corriente directa: leyes básicas, métodos de análisis y teoremas. No cubre condensadores, bobinas ni corriente alterna (eso es `circuitos-ii` y `electronica-i`), ni el amplificador operacional (`electronica-i`).
 
-> 📖 **Tu libro de texto:** Alexander y Sadiku, *Fundamentos de circuitos eléctricos* (5.ª ed.), en tu NAS (`53_Libros/Electrónica/Circuitos eléctricos`). Cada capítulo de este curso sigue un capítulo del libro, en el mismo orden y con la misma notación. Las páginas son las del **visor de PDF**: página del índice + 22. Las respuestas de los problemas impares están en el Apéndice D, desde la **página 829 del PDF**. Si quieres más práctica, en la misma carpeta tienes Hayt, Dorf, Boylestad y el Schaum de Edminister.
+> 📖 **Tu libro de texto:** Alexander y Sadiku, *Fundamentos de circuitos eléctricos* (5.ª ed.), en tu biblioteca (`53_Libros/Electrónica/Circuitos eléctricos`, en Drive o el disco Toshiba). Cada capítulo de este curso sigue un capítulo del libro, en el mismo orden y con la misma notación. Las páginas son las del **visor de PDF**: página del índice + 22. Las respuestas de los problemas impares están en el Apéndice D, desde la **página 829 del PDF**. Si quieres más práctica, en la misma carpeta tienes Hayt, Dorf, Boylestad y el Schaum de Edminister.
 
 Todo circuito, desde el cargador del celular hasta un tablero de planta, se describe con cinco magnitudes: carga, corriente, tensión, potencia y energía. En este capítulo aprendes qué mide cada una, en qué unidad, y la regla de signos que evita el error más común de todo el curso: no saber si un elemento entrega o consume energía. Cierra con el **Taller 0**: comprobar un balance de potencia y calcular tu factura de luz.
 
