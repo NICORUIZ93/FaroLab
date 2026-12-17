@@ -144,6 +144,9 @@ import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LO
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
 import { LX00_UBICACION, LX00_ARCHIVOS, LX00_LEER } from './codigo-vivo/linux-m00';
+import { LX01_REDIRECCIONES, LX01_PIPES, LX01_FIND } from './codigo-vivo/linux-m01';
+import { LX02_GREP, LX02_SED, LX02_AWK } from './codigo-vivo/linux-m02';
+import { LX03_PERMISOS, LX03_IDENTIDAD, LX03_SYMLINK } from './codigo-vivo/linux-m03';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -233,6 +236,15 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'lx00-ubicacion': { title: ANIMATION_TITLES['lx00-ubicacion'], component: CodigoVivoComponent, inputs: { config: LX00_UBICACION } },
   'lx00-archivos': { title: ANIMATION_TITLES['lx00-archivos'], component: CodigoVivoComponent, inputs: { config: LX00_ARCHIVOS } },
   'lx00-leer': { title: ANIMATION_TITLES['lx00-leer'], component: CodigoVivoComponent, inputs: { config: LX00_LEER } },
+  'lx01-redirecciones': { title: ANIMATION_TITLES['lx01-redirecciones'], component: CodigoVivoComponent, inputs: { config: LX01_REDIRECCIONES } },
+  'lx01-pipes': { title: ANIMATION_TITLES['lx01-pipes'], component: CodigoVivoComponent, inputs: { config: LX01_PIPES } },
+  'lx01-find': { title: ANIMATION_TITLES['lx01-find'], component: CodigoVivoComponent, inputs: { config: LX01_FIND } },
+  'lx02-grep': { title: ANIMATION_TITLES['lx02-grep'], component: CodigoVivoComponent, inputs: { config: LX02_GREP } },
+  'lx02-sed': { title: ANIMATION_TITLES['lx02-sed'], component: CodigoVivoComponent, inputs: { config: LX02_SED } },
+  'lx02-awk': { title: ANIMATION_TITLES['lx02-awk'], component: CodigoVivoComponent, inputs: { config: LX02_AWK } },
+  'lx03-permisos': { title: ANIMATION_TITLES['lx03-permisos'], component: CodigoVivoComponent, inputs: { config: LX03_PERMISOS } },
+  'lx03-identidad': { title: ANIMATION_TITLES['lx03-identidad'], component: CodigoVivoComponent, inputs: { config: LX03_IDENTIDAD } },
+  'lx03-symlink': { title: ANIMATION_TITLES['lx03-symlink'], component: CodigoVivoComponent, inputs: { config: LX03_SYMLINK } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },

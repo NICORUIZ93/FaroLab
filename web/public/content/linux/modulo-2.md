@@ -32,6 +32,12 @@ flowchart LR
 
 [Laboratorio visual interactivo: Permisos chmod 755, 644 y 600 en tiempo real](/visuals/temas/linux/permisos-chmod-pipes.html)
 
+#### Míralo en vivo
+
+```animacion
+lx02-grep
+```
+
 </details>
 
 <details>
@@ -102,6 +108,12 @@ flowchart LR
 - **`sed`:** Editor de flujo no interactivo ideal para sustituciones y filtrado de líneas por rango.
 - **Delimitador alternativo (`s|...|...|g`):** Permite elegir `|` o `#` en vez de `/` cuando sustituyes rutas de archivos o URLs.
 
+#### Míralo en vivo
+
+```animacion
+lx02-sed
+```
+
 </details>
 
 <details>
@@ -169,6 +181,12 @@ flowchart LR
 #### Conceptos clave
 - **`awk`:** Lenguaje de procesamiento de texto por columnas (`$1`, `$2`...) integrado en todo sistema Unix/Linux.
 - **`NR` y `NF`:** Variables integradas de `awk`: número de línea actual (`NR`) y cantidad de campos en la línea (`NF`).
+
+#### Míralo en vivo
+
+```animacion
+lx02-awk
+```
 
 </details>
 

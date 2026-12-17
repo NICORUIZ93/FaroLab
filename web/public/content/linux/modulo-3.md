@@ -34,6 +34,12 @@ flowchart LR
 - **`chmod`:** Cambia los permisos de lectura (`r`), escritura (`w`) y ejecución (`x`) de archivos o directorios.
 - **Permiso `x` en una carpeta:** En un directorio, `x` significa permiso para **entrar (`cd`)** y atravesarlo; sin `x` no puedes abrir archivos dentro.
 
+#### Míralo en vivo
+
+```animacion
+lx03-permisos
+```
+
 </details>
 
 <details>
@@ -106,6 +112,12 @@ flowchart LR
 - **`UID 0` (`root`):** Superusuario con control absoluto sobre todo el sistema Linux.
 - **`umask`:** Máscara que resta permisos por defecto a los archivos y carpetas recién creados.
 
+#### Míralo en vivo
+
+```animacion
+lx03-identidad
+```
+
 </details>
 
 <details>
@@ -177,6 +189,12 @@ flowchart LR
 #### Conceptos clave
 - **Enlace simbólico (`ln -s`):** Archivo ligero que apunta por nombre a otra ruta (como un acceso directo potente).
 - **Hard link (`ln`):** Segundo nombre apuntando al mismo inodo físico en el mismo disco.
+
+#### Míralo en vivo
+
+```animacion
+lx03-symlink
+```
 
 </details>
 

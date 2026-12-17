@@ -31,6 +31,12 @@ flowchart LR
 - **`stdout` / `stderr`:** Canales estándar de salida normal (descriptor 1) y mensajes de error (descriptor 2).
 - **`/dev/null`:** Dispositivo especial que descarta silenciosamente todo lo que se le escribe.
 
+#### Míralo en vivo
+
+```animacion
+lx01-redirecciones
+```
+
 </details>
 
 <details>
@@ -102,6 +108,12 @@ flowchart LR
 - **Pipe (`|`):** Conecta `stdout` de un comando directamente al `stdin` del siguiente en memoria sin archivos temporales.
 - **`sort | uniq -c`:** Combinación clásica para contar frecuencias de valores en texto o logs.
 
+#### Míralo en vivo
+
+```animacion
+lx01-pipes
+```
+
 </details>
 
 <details>
@@ -171,6 +183,12 @@ flowchart LR
 #### Conceptos clave
 - **`find`:** Utilidad estándar para localizar archivos y directorios por nombre, tamaño (`-size`), permisos o fecha (`-mtime`).
 - **`xargs`:** Construye y ejecuta comandos usando líneas recibidas por entrada estándar.
+
+#### Míralo en vivo
+
+```animacion
+lx01-find
+```
 
 </details>
 
