@@ -143,6 +143,7 @@ import { FL21_BIOMETRIA_GATE, FL21_OAUTH_PKCE, FL21_REFRESH_MUTEX, FL21_SECURE_S
 import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LOCAL_CHANNELS } from './codigo-vivo/flutter-22';
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
+import { LX00_UBICACION, LX00_ARCHIVOS, LX00_LEER } from './codigo-vivo/linux-m00';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -229,6 +230,9 @@ import { CIBER11_HALLAZGO, CIBER11_RESUMEN, CIBER11_RETEST } from './codigo-vivo
  */
 export const ANIMATIONS: Record<string, { title: string; component: Type<unknown>; inputs?: Record<string, unknown> }> = {
   'carga-capacitor': { title: ANIMATION_TITLES['carga-capacitor'], component: RcAnimationComponent },
+  'lx00-ubicacion': { title: ANIMATION_TITLES['lx00-ubicacion'], component: CodigoVivoComponent, inputs: { config: LX00_UBICACION } },
+  'lx00-archivos': { title: ANIMATION_TITLES['lx00-archivos'], component: CodigoVivoComponent, inputs: { config: LX00_ARCHIVOS } },
+  'lx00-leer': { title: ANIMATION_TITLES['lx00-leer'], component: CodigoVivoComponent, inputs: { config: LX00_LEER } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },

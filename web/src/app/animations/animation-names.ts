@@ -1,6 +1,9 @@
 /** Nombres de las animaciones que se pueden insertar en una lección (sin cargar sus componentes). */
 export const ANIMATION_TITLES: Record<string, string> = {
   'carga-capacitor': 'Carga y descarga de un capacitor',
+  'lx00-ubicacion': 'Linux: saber siempre dónde estás con pwd, ls y cd',
+  'lx00-archivos': 'Linux: copiar, mover y borrar con cp, mv y rm sin accidentes',
+  'lx00-leer': 'Linux: leer archivos con cat, head, tail y pedir ayuda con man',
   'campo-xy': 'Campo de direcciones de dy/dx = x·y',
   'ng-instalar': 'Angular: crear la aplicación en tu computador',
   'ng-output': 'Angular: output(), avisarle algo al componente de afuera',

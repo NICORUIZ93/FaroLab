@@ -58,6 +58,12 @@ uname -a && bash --version | head -n 1
 
 [Laboratorio visual interactivo: Calculadora visual de permisos chmod (rwx y octal)](/visuals/temas/linux/permisos-chmod-pipes.html)
 
+#### Míralo en vivo
+
+```animacion
+lx00-ubicacion
+```
+
 </details>
 
 <details>
@@ -134,6 +140,12 @@ flowchart LR
 - **`cp -r`:** Copia carpetas completas de forma recursiva.
 - **`mv origen destino`:** Mueve un archivo a otra carpeta o cambia su nombre si ambos están en el mismo directorio.
 
+#### Míralo en vivo
+
+```animacion
+lx00-archivos
+```
+
 </details>
 
 <details>
@@ -205,6 +217,12 @@ flowchart LR
 #### Conceptos clave
 - **`tail -f <archivo>`:** Sigue un archivo de log en tiempo real mostrando cada línea nueva apenas aparece.
 - **`wc -l`:** Cuenta el número exacto de líneas de un archivo o flujo de texto.
+
+#### Míralo en vivo
+
+```animacion
+lx00-leer
+```
 
 </details>
 
