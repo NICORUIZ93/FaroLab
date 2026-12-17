@@ -35,6 +35,12 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 
 #### Procedimiento y ejemplo resuelto paso a paso (Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos)
 
+**Ejemplo.** Deduce \(\mathcal{L}\{e^{-at}u(t)\}\) desde la definición:
+- \(F(s)=\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s+a)t}\,dt = \left[\dfrac{-e^{-(s+a)t}}{s+a}\right]_0^\infty\).
+- Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
+- Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 > **Guía de lectura en Laplace bilateral/unilateral:** (1) Factoriza el denominador para ubicar todos los polos; (2) Si existen polos repetidos \((s-p)^k\), incluye **todas** las potencias desde \(1\) hasta \(k\); (3) Verifica la Región de Convergencia (ROC): un sistema causal y estable exige que todos los polos estén estrictamente en \(\operatorname{Re}\{s\} < 0\).

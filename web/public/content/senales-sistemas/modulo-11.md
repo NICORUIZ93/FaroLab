@@ -25,6 +25,11 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 
 #### Procedimiento y ejemplo resuelto paso a paso (Nyquist-Shannon, Transformada Z y plano s → plano z)
 
+**Ejemplo.** Una señal con componente máxima de \(50\) Hz debe muestrearse a \(f_s>2(50)=100\) Hz (Nyquist). Y un polo continuo se mapea al plano \(z\) con \(z=e^{sT_s}\):
+- Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
+- El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)

@@ -31,6 +31,11 @@ Aplicándolo dos veces: \(\boxed{\,\mathcal{L}\{f''(t)\} = s^2 F(s) - s f(0^-) -
 
 #### Procedimiento y ejemplo resuelto paso a paso (Propiedades demostradas (derivada, integral, desplazamiento y valor final))
 
+**Ejemplo.** Usa la propiedad de la derivada \(\mathcal{L}\{f'\}=sF(s)-f(0)\) y el teorema del valor final \(\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)\):
+- Para \(F(s)=\dfrac{1}{s(s+2)}\): \(sF(s)=\dfrac{1}{s+2}\), y en \(s\to 0\) da \(\tfrac{1}{2}\).
+- Así \(f(\infty)=\tfrac{1}{2}\) sin invertir la transformada (coincide con \(f(t)=\tfrac12(1-e^{-2t})\)).
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)

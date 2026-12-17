@@ -25,6 +25,12 @@ Para un sistema \(\tau \dot{y} + y = K\,u(t)\) en reposo inicial, si \(u(t) = \d
 
 #### Procedimiento y ejemplo resuelto paso a paso (Entrada cero, estado cero y respuesta al impulso)
 
+**Ejemplo.** Para el sistema \(y''+3y'+2y=x(t)\), la respuesta al impulso sale de \(H(s)=\dfrac{1}{s^2+3s+2}=\dfrac{1}{(s+1)(s+2)}\):
+- Fracciones parciales: \(\dfrac{1}{(s+1)(s+2)}=\dfrac{1}{s+1}-\dfrac{1}{s+2}\).
+- \(h(t)=\mathcal{L}^{-1}\{H(s)\}=\mathbf{(e^{-t}-e^{-2t})\,u(t)}\).
+- La **respuesta a entrada cero** depende de las condiciones iniciales; la de **estado cero** es \(x*h\).
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)

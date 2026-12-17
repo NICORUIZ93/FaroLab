@@ -31,6 +31,11 @@ Y(s)\bigl[1 + G(s)H(s)\bigr] &= G(s)R(s) \implies \boxed{\,\frac{Y(s)}{R(s)} = \
 
 #### Procedimiento y ejemplo resuelto paso a paso (Sistemas mecánicos, motor DC y lazo cerrado deducido)
 
+**Ejemplo.** Sistema masa-resorte-amortiguador \(m\ddot{x}+b\dot{x}+kx=F(t)\). En el dominio \(s\) (condiciones iniciales nulas):
+- \((ms^2+bs+k)X(s)=F(s)\Rightarrow H(s)=\dfrac{X(s)}{F(s)}=\dfrac{1}{ms^2+bs+k}\).
+- Es un sistema de segundo orden; sus polos (raíces de \(ms^2+bs+k\)) fijan la frecuencia natural \(\omega_n=\sqrt{k/m}\) y el amortiguamiento. Este \(H(s)\) es la puerta de entrada a Control 1 (Ogata).
+
+
 ### Tema 2: Simulacro integrador y paso a Control 1 (Ogata) · Aplicación · 60 min
 
 #### Ejercicio 1 (Examen · Mecánica)
@@ -111,4 +116,7 @@ Ya tienes toda la base matemática, física, de circuitos y de transformadas. Co
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Caps. 2–3.
 
 #### Procedimiento y ejemplo resuelto paso a paso (Simulacro integrador y paso a Control 1 (Ogata))
+
+**Ejemplo integrador.** Dado \(H(s)=\dfrac{1}{s^2+3s+2}\): factoriza el denominador \((s+1)(s+2)\), identifica **polos** en \(-1\) y \(-2\) (ambos con parte real negativa → **estable**), y antitransforma la respuesta al impulso \(h(t)=(e^{-t}-e^{-2t})u(t)\). Con esto pasas a Control 1: el mismo \(H(s)\) se analiza con lugar de raíces y Bode (Ogata).
+
 

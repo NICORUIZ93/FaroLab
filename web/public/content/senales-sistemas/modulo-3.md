@@ -29,6 +29,12 @@ El error más frecuente al evaluar \(\int_{-\infty}^{\infty} x(\tau) h(t - \tau)
 
 #### Procedimiento y ejemplo resuelto paso a paso (De dónde sale la integral de convolución)
 
+**Ejemplo.** Respuesta al escalón de un sistema con \(h(t)=e^{-t}u(t)\): convoluciona \(x(t)=u(t)\) con \(h\):
+- \(y(t)=\int_0^t e^{-(t-\tau)}\,d\tau\) para \(t\ge 0\).
+- \(= e^{-t}\int_0^t e^{\tau}\,d\tau = e^{-t}(e^{t}-1) = \mathbf{(1-e^{-t})\,u(t)}\).
+- Tiende a 1 cuando \(t\to\infty\): el sistema de primer orden carga hacia su valor final.
+
+
 ### Tema 2: Convolución gráfica y estabilidad BIBO · Aplicación · 35 min
 
 **Fundamento teórico:** La integral de convolución \(y(t) = \int_{-\infty}^{\infty} x(\tau)h(t-\tau)\,d\tau\) se interpreta gráficamente en cuatro pasos: (1) refleja \(h(\tau)\) para obtener \(h(-\tau)\), (2) desplázala en \(t\) para tener \(h(t-\tau)\), (3) multiplica punto a punto con \(x(\tau)\) e (4) integra el área de traslape. Un sistema LTI es BIBO estable si y solo si su respuesta al impulso es absolutamente integrable: \(\int_{-\infty}^\infty |h(t)|\,dt < \infty\).

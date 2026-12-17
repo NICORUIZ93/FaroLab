@@ -29,6 +29,12 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 
 #### Procedimiento y ejemplo resuelto paso a paso (Ortogonalidad y deducción de los coeficientes de Fourier)
 
+**Ejemplo.** Serie de Fourier de una onda cuadrada impar de amplitud 1 y periodo \(2\pi\):
+- Por ser impar, solo hay senos; usando la ortogonalidad, \(b_n=\dfrac{2}{\pi}\int_0^\pi \sin(nt)\,dt=\dfrac{2(1-(-1)^n)}{\pi n}\).
+- Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
+- Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)

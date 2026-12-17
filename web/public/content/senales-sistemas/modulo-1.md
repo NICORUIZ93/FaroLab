@@ -17,6 +17,12 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 
 #### Procedimiento y ejemplo resuelto paso a paso (Desplazamiento, escalamiento e inversión en el tiempo)
 
+**Ejemplo.** Sea \(x(t)=u(t)-u(t-2)\) (un pulso activo en \([0,2]\)). ¿Dónde es distinto de cero \(x(2t-1)\)?
+- El argumento debe caer en el soporte original: \(0 \le 2t-1 \le 2\).
+- Despejando: \(1 \le 2t \le 3 \implies \tfrac{1}{2} \le t \le \tfrac{3}{2}\).
+- El factor \(a=2\) **comprime** el pulso a la mitad de ancho (de 2 s a 1 s) y el \(-1\) lo **desplaza**.
+
+
 ### Tema 2: Escalón, rampa e impulso de Dirac · Básico · 35 min
 
 **Fundamento teórico:** El escalón unitario \(u(t)\) enciende una señal en \(t=0\); su derivada formal es el impulso de Dirac \(\delta(t)\), una distribución ideal de área unitaria concentrada en un instante de duración nula. Su propiedad más útil es el **muestreo**: \(\int_{-\infty}^{\infty} f(t)\delta(t-t_0)\,dt = f(t_0)\), que extrae el valor puntual de cualquier señal continua.
@@ -31,6 +37,11 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 ![Señales elementales: impulso, escalón, rampa y exponencial](/content/figures/senales/senales-elementales.svg)
 
 #### Procedimiento y ejemplo resuelto paso a paso (Escalón, rampa e impulso de Dirac)
+
+**Ejemplo.** Evalúa \(\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-3)\,dt\) con la propiedad de muestreo:
+- \(\int f(t)\delta(t-t_0)\,dt = f(t_0)\), aquí \(t_0=3\).
+- \(f(3)=3^2+1=\mathbf{10}\).
+
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 

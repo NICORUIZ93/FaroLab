@@ -23,6 +23,11 @@ Las raíces del numerador son los **ceros**, las del denominador son los **polos
 
 #### Procedimiento y ejemplo resuelto paso a paso (Circuitos en s, función de transferencia, polos y ceros)
 
+**Ejemplo.** Filtro RC pasa-bajas (entrada en R+C, salida en C). En el dominio \(s\), el capacitor es \(1/(sC)\) y por divisor de tensión:
+- \(H(s)=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac{1}{1+RCs}\).
+- **Polo** en \(s=-1/(RC)\) (y sin ceros finitos). Con \(R=1\,\text{k}\Omega\), \(C=1\,\mu\text{F}\): polo en \(s=-1000\,\text{rad/s}\), la frecuencia de corte.
+
+
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
