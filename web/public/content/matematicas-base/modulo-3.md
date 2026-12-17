@@ -271,3 +271,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 3.1 Ecuaciones | 133 | 1–6 ecuaciones equivalentes · 7–48 resolver · 55–66 despejar la variable indicada | 7–47 y 55–65 impares | 732 |
 | 3.2 Traducción de palabras en una ecuación | 141 | 1–46 plantear y resolver | 1–25 impares | 732 |
 | 3.3 Ecuaciones cuadráticas | 152 | 23–26 despejar x en fórmulas | 23, 25 | 732 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: ec-lineal
+pregunta: Resuelve \(2x+3=11\).
+respuesta: 4
+unidad: 
+tolerancia: 0
+pista: Resta 3 y divide entre 2.
+solucion: \(2x=8\Rightarrow x=4\).
+```
+
+```practica
+id: despeje
+pregunta: De \(V=IR\), despeja \(R\) con \(V=12\), \(I=3\).
+respuesta: 4
+unidad: 
+tolerancia: 1%
+pista: \(R=V/I\).
+solucion: \(R=12/3=4\).
+```

@@ -299,3 +299,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 |---|---|---|---|---|
 | 13.1 Sistemas de ecuaciones lineales | 583 | 1–26 resolver · 27–30 sistemas especiales · aplicaciones al final | 1–25 impares | 759 |
 | 14.7 Sistemas lineales: determinantes | 661 | 1–14 regla de Cramer | 1–13 impares | 762 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: sist-2x2
+pregunta: Resuelve \(x+y=10\), \(x-y=4\). ¿Cuánto vale \(x\)?
+respuesta: 7
+unidad: 
+tolerancia: 0
+pista: Suma las ecuaciones: \(2x=14\).
+solucion: \(x=7\), \(y=3\).
+```
+
+```practica
+id: cramer
+pregunta: En \(\begin{cases}x+y=10\\x-y=4\end{cases}\), ¿cuánto vale \(y\)?
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: Resta las ecuaciones: \(2y=6\).
+solucion: \(y=3\).
+```

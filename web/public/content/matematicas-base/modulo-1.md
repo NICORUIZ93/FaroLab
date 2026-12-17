@@ -302,3 +302,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.3 Exponentes enteros | 85 | 1–8 exponentes positivos y negativos · 15–26 evaluar · 27–50 simplificar · 63–76 notación científica | 27–49 y 63–75 impares | 730 |
 | 2.4 Radicales | 93 | 1–32 evaluar · 33–48 racionalizar · 49–56 combinar radicales | 1–15, 33–47 y 49–55 impares | 730 |
 | 2.5 Exponentes racionales | 98 | 1–16 pasar entre radical y exponente · 17–48 calcular y simplificar · 57–60 notación científica | 1–15 y 23–47 impares | 731 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: exp-prod
+pregunta: Calcula \(2^3\cdot 2^4\).
+respuesta: 128
+unidad: 
+tolerancia: 0
+pista: Misma base: se suman exponentes \(2^{3+4}\).
+solucion: \(2^7=128\).
+```
+
+```practica
+id: raiz-cubica
+pregunta: Calcula \(\sqrt[3]{8}\).
+respuesta: 2
+unidad: 
+tolerancia: 0
+pista: \(8=2^3\).
+solucion: \(8^{1/3}=2\).
+```
+
+```practica
+id: notacion
+pregunta: \((3\times10^2)(2\times10^3)=6\times10^{?}\). ¿Cuál es el exponente?
+respuesta: 5
+unidad: 
+tolerancia: 0
+pista: Suma exponentes: \(2+3\).
+solucion: \(6\times10^5=600\,000\).
+```

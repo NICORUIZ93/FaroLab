@@ -300,3 +300,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.6 Polinomios y productos notables | 107 | 1–16 evaluar y reconocer · 17–38 operar · 39–80 productos (notables incluidos) | 17–37 y 39–79 impares | 731 |
 | 2.7 Factorización | 114 | 1–10 factor común y agrupación · 11–22 fórmulas · 23–42 trinomios · 43–60 cualquier método | todos los impares de 1 a 59 | 731 |
 | 2.8 Expresiones racionales | 121 | 1–8 simplificar · 17–42 sumar y restar · 43–64 fracciones compuestas | 1–7, 17–41 impares | 731 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: prod-notable
+pregunta: Desarrolla \((x+2)^2\). ¿Cuál es el término independiente (constante)?
+respuesta: 4
+unidad: 
+tolerancia: 0
+pista: \((a+b)^2=a^2+2ab+b^2\).
+solucion: \(x^2+4x+4\): la constante es 4.
+```
+
+```practica
+id: factor
+pregunta: Factoriza \(x^2+5x+6=(x+2)(x+?)\). ¿Qué número va?
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: Dos números que multiplican 6 y suman 5.
+solucion: \(2\times3=6,\ 2+3=5\Rightarrow(x+2)(x+3)\).
+```

@@ -382,3 +382,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 2.1 Los números reales | 73 | 1–8 conjuntos · 17–44 propiedades de los reales · 45–50 simplificar · 53–68 verdadero/falso | 17–31 y 45–49 impares | 730 |
 | 2.2 La recta real | 79 | 1–22 ubicar y comparar · 23–56 valor absoluto · 57–72 distancia y punto medio | 23–43 y 57–63 impares | 730 |
 | 2.8 Expresiones racionales | 121 | 1–8 simplificar · 9–16 mínimo común denominador · 17–42 sumar y restar · 43–64 fracciones compuestas | 9, 13, 17–29 y 43–51 impares | 731 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: signo-prod
+pregunta: Calcula \((-3)\times(-4)\).
+respuesta: 12
+unidad: 
+tolerancia: 0
+pista: Negativo por negativo da positivo.
+solucion: \((-3)(-4)=+12\).
+```
+
+```practica
+id: frac-suma
+pregunta: Calcula \(\tfrac12+\tfrac13\) (en decimal).
+respuesta: 0.833
+unidad: 
+tolerancia: 1%
+pista: Común denominador 6: \(3/6+2/6\).
+solucion: \(=5/6=0{,}833\).
+```
+
+```practica
+id: pot-neg
+pregunta: Calcula \((-2)^3\).
+respuesta: -8
+unidad: 
+tolerancia: 0
+pista: Exponente impar conserva el signo.
+solucion: \((-2)(-2)(-2)=-8\).
+```

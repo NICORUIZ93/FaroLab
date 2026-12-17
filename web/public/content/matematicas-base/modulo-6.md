@@ -344,3 +344,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 7.2 Funciones logarítmicas | 346 | 1–22 pasar entre forma exponencial y logarítmica · 43–64 leyes de los logaritmos | 1–21 y 43–63 impares | 744 |
 | 7.3 Ecuaciones exponenciales y logarítmicas | 353 | 1–20 exponenciales · 21–40 logarítmicas · 41–50 con fórmula cuadrática | 1–39 impares | 744 |
 | 7.4 Modelos exponenciales y logarítmicos | 362 | aplicaciones: crecimiento, decaimiento, enfriamiento, pH; el 52 es de decibeles | 1–11 impares y el 52 | 744 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: log
+pregunta: Calcula \(\log_{10}(1000)\).
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: ¿A qué potencia elevas 10 para obtener 1000?
+solucion: \(10^3=1000\Rightarrow 3\).
+```
+
+```practica
+id: pendiente
+pregunta: Pendiente de la recta por \((0,1)\) y \((2,5)\).
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: \(m=\Delta y/\Delta x\).
+solucion: \((5-1)/(2-0)=4/2=2\).
+```
+
+```practica
+id: db
+pregunta: Una ganancia de tensión de 10 en decibeles es \(20\log_{10}(10)\). ¿Cuántos dB?
+respuesta: 20
+unidad: 
+tolerancia: 1%
+pista: \(20\log_{10}(10)=20\cdot1\).
+solucion: \(=20\ \text{dB}\).
+```

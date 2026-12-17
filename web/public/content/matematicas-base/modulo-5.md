@@ -294,3 +294,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 |---|---|---|---|---|
 | 3.3 Ecuaciones cuadráticas | 152 | 1–16 factorizando · 17–22 raíz cuadrada · 27–34 completando el cuadrado · 35–46 fórmula general · 57–62 aplicaciones | 1–15, 27–33 y 35–45 impares | 732 |
 | 3.4 Números complejos | 160 | 1–10 potencias de i · 11–56 operar · 57–76 ecuaciones | 1–9 y 11–55 impares | 732 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: cuad-raiz
+pregunta: Resuelve \(x^2-5x+6=0\). ¿Cuál es la raíz mayor?
+respuesta: 3
+unidad: 
+tolerancia: 0
+pista: Factoriza \((x-2)(x-3)=0\).
+solucion: Raíces 2 y 3; la mayor es 3.
+```
+
+```practica
+id: j2
+pregunta: ¿Cuánto vale \(j^2\) (unidad imaginaria)?
+respuesta: -1
+unidad: 
+tolerancia: 0
+pista: Por definición \(j=\sqrt{-1}\).
+solucion: \(j^2=-1\).
+```
+
+```practica
+id: mod-complejo
+pregunta: ¿Cuál es el módulo \(|3+4j|\)?
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(|a+bj|=\sqrt{a^2+b^2}\).
+solucion: \(\sqrt{9+16}=5\).
+```

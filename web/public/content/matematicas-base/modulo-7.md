@@ -327,3 +327,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 10.5 Movimiento armónico simple | 483 | 1–6 sumar seno y coseno · 7–10 movimiento | 1–9 impares | 751 |
 | 10.6 Forma trigonométrica de los complejos | 488 | 1–22 módulo y argumento · 23–42 cambiar de forma · 43–48 producto y cociente | 11–47 impares | 751 |
 | 10.7 Potencias y raíces de complejos | 492 | 13–24 De Moivre · 25–36 raíces · 39–42 ecuaciones | 13–41 impares | 751 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: sin30
+pregunta: ¿Cuánto vale \(\sin 30^\circ\)?
+respuesta: 0.5
+unidad: 
+tolerancia: 1%
+pista: Valor notable del círculo unitario.
+solucion: \(\sin30^\circ=1/2=0{,}5\).
+```
+
+```practica
+id: polar-mod
+pregunta: Un fasor \(3+4j\) en forma polar tiene módulo...
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(\sqrt{a^2+b^2}\).
+solucion: \(\sqrt{9+16}=5\).
+```
+
+```practica
+id: euler
+pregunta: Por la fórmula de Euler, \(e^{j\pi}=\cos\pi+j\sin\pi\). ¿Cuál es su parte real?
+respuesta: -1
+unidad: 
+tolerancia: 1%
+pista: \(\cos\pi\).
+solucion: \(\cos\pi=-1\) (y \(\sin\pi=0\)).
+```

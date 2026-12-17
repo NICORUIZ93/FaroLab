@@ -271,3 +271,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 | 11.1 La parábola | 504 | 1–24 vértice, foco y directriz · 25–44 deducir la ecuación | 1–11 y 25–35 impares | 752 |
 | 11.2 La elipse | 510 | 1–20 elementos · 21–40 deducir la ecuación | 1–11 y 21–31 impares | 753 |
 | 11.3 La hipérbola | 519 | 1–20 elementos y asíntotas · 21–44 deducir la ecuación | 1–11 y 21–31 impares | 754 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: distancia
+pregunta: Distancia entre \((0,0)\) y \((3,4)\).
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(\sqrt{(\Delta x)^2+(\Delta y)^2}\).
+solucion: \(\sqrt{9+16}=5\).
+```
+
+```practica
+id: circulo
+pregunta: La circunferencia \(x^2+y^2=25\) tiene radio...
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(x^2+y^2=r^2\).
+solucion: \(r=\sqrt{25}=5\).
+```
