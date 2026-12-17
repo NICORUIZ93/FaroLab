@@ -524,6 +524,129 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "9",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Un sistema en forma matricial",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 1,
+      "fragment": "tema-1-un-sistema-en-forma-matricial"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Solución con autovalores y autovectores",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 2,
+      "fragment": "tema-2-solucion-con-autovalores-y-autovectores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El plano de fase y la estabilidad",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 3,
+      "fragment": "tema-3-el-plano-de-fase-y-la-estabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "La idea de proponer una serie",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 1,
+      "fragment": "tema-1-la-idea-de-proponer-una-serie"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La relación de recurrencia",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 2,
+      "fragment": "tema-2-la-relacion-de-recurrencia"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reconocer la función de la serie",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-reconocer-la-funcion-de-la-serie"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "El método de Euler",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 1,
+      "fragment": "tema-1-el-metodo-de-euler"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El método de Euler mejorado",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 2,
+      "fragment": "tema-2-el-metodo-de-euler-mejorado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Runge-Kutta de cuarto orden",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-runge-kutta-de-cuarto-orden"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

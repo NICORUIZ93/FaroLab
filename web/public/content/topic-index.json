@@ -3727,6 +3727,48 @@
         "title": "La función de transferencia H(s)",
         "fragment": "tema-3-la-funcion-de-transferencia-h-s"
       }
+    ],
+    "9": [
+      {
+        "title": "Un sistema en forma matricial",
+        "fragment": "tema-1-un-sistema-en-forma-matricial"
+      },
+      {
+        "title": "Solución con autovalores y autovectores",
+        "fragment": "tema-2-solucion-con-autovalores-y-autovectores"
+      },
+      {
+        "title": "El plano de fase y la estabilidad",
+        "fragment": "tema-3-el-plano-de-fase-y-la-estabilidad"
+      }
+    ],
+    "10": [
+      {
+        "title": "La idea de proponer una serie",
+        "fragment": "tema-1-la-idea-de-proponer-una-serie"
+      },
+      {
+        "title": "La relación de recurrencia",
+        "fragment": "tema-2-la-relacion-de-recurrencia"
+      },
+      {
+        "title": "Reconocer la función de la serie",
+        "fragment": "tema-3-reconocer-la-funcion-de-la-serie"
+      }
+    ],
+    "11": [
+      {
+        "title": "El método de Euler",
+        "fragment": "tema-1-el-metodo-de-euler"
+      },
+      {
+        "title": "El método de Euler mejorado",
+        "fragment": "tema-2-el-metodo-de-euler-mejorado"
+      },
+      {
+        "title": "Runge-Kutta de cuarto orden",
+        "fragment": "tema-3-runge-kutta-de-cuarto-orden"
+      }
     ]
   },
   "electronica-i": {
