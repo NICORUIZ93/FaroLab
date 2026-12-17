@@ -49,5 +49,12 @@ export const CIRCUITOS_I_MODULES: CourseModule[] = [
     ['Completa el Taller 6: amplificadores operacionales', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
     [],
     ['Cuaderno', 'Alexander y Sadiku', 'Python'],
-    'Ganancias de inversor, no inversor, sumador y diferencia calculadas y comprobadas')
+    'Ganancias de inversor, no inversor, sumador y diferencia calculadas y comprobadas'),
+  m(7, 'Circuitos de segundo orden (RLC): respuesta natural y al escalón', 'Segundo orden RLC', 'Aplicación', '3 h 30 min', '#0f766e',
+    'Un circuito con una L y una C tiene dos elementos almacenadores y produce una ecuación diferencial de segundo orden. Aprendes a plantear la ecuación característica (s² + 2αs + ω₀² = 0), a calcular el factor de amortiguamiento α y la frecuencia resonante ω₀, y a clasificar la respuesta en sobreamortiguada, críticamente amortiguada o subamortiguada (la que oscila), tanto para la respuesta natural como para la respuesta al escalón.',
+    ['La ecuación característica y los tres casos', 'La respuesta natural subamortiguada', 'La respuesta al escalón'],
+    ['Completa el Taller 7: segundo orden RLC', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
+    [],
+    ['Cuaderno', 'Alexander y Sadiku', 'Python'],
+    'Los tres casos de amortiguamiento de un RLC serie clasificados y comprobados con cálculo')
 ];

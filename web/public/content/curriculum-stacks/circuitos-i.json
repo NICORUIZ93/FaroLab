@@ -387,6 +387,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "La ecuación característica y los tres casos",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-la-ecuacion-caracteristica-y-los-tres-casos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La respuesta natural subamortiguada",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-la-respuesta-natural-subamortiguada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La respuesta al escalón",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-la-respuesta-al-escalon"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

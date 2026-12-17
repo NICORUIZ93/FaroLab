@@ -1813,6 +1813,20 @@
         "title": "Sumador y amplificador de diferencia",
         "fragment": "tema-4-sumador-y-amplificador-de-diferencia"
       }
+    ],
+    "7": [
+      {
+        "title": "La ecuación característica y los tres casos",
+        "fragment": "tema-1-la-ecuacion-caracteristica-y-los-tres-casos"
+      },
+      {
+        "title": "La respuesta natural subamortiguada",
+        "fragment": "tema-2-la-respuesta-natural-subamortiguada"
+      },
+      {
+        "title": "La respuesta al escalón",
+        "fragment": "tema-3-la-respuesta-al-escalon"
+      }
     ]
   },
   "circuitos-ii": {
