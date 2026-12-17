@@ -1,43 +1,103 @@
-# Módulo 6: Controlabilidad, observabilidad y ubicación de polos (Ackermann)
+# Módulo 6: Controlabilidad, observabilidad y ubicación de polos
 
-**Objetivo:** Criterio de Kalman \(\mathcal{C}, \mathcal{O}\) y diseño de realimentación de estados \(u = -K\mathbf{x}\).
+**Objetivo:** aplicar los criterios de Kalman de controlabilidad y observabilidad, y diseñar una realimentación de estados \(u = -K\mathbf{x}\) que ubique los polos de lazo cerrado donde se quiera.
 
-#### Problema de apertura
-Para \(A=\begin{pmatrix}0 & 1\\ 0 & -2\end{pmatrix}, B=\begin{pmatrix}0\\ 1\end{pmatrix}\), verifica controlabilidad y halla \(K\) para polos en \(-3, -4\).
+**Vienes de:** [Módulo 5: Matriz de transición](/curso/control-2/5).
 
-#### Marco teórico y modelo mental
-Puedes reubicar todos los polos de \((A - BK)\) arbitrariamente si y solo si la matriz de controlabilidad \(\mathcal{C} = [B\; AB\; \dots\; A^{n-1}B]\) tiene rango completo \(n\).
+**Necesitas:** el [módulo 4](/curso/control-2/4) (espacio de estados), rango y determinante de matrices ([Álgebra Lineal](/curso/algebra-lineal/2)).
 
-### Tema 1: Controlabilidad, observabilidad y ubicación de polos (Ackermann) · Integración · 2,5 h
+**Al terminar podrás:**
+- Construir la matriz de controlabilidad y decidir si el sistema es controlable.
+- Construir la matriz de observabilidad y decidir si es observable.
+- Diseñar \(K\) para ubicar los polos de \((A-BK)\) en un polinomio deseado.
+- Explicar qué modos no se pueden mover si el sistema no es controlable.
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-**Paso 1:** \(\mathcal{C} = \begin{pmatrix}0 & 1\\ 1 & -2\end{pmatrix}\), \(\det\mathcal{C} = -1 \neq 0\) (controlable). **Paso 2:** Polinomio deseado \(s^2+7s+12\); polinomio de \(A-BK\) es \(s^2+(2+k_2)s+k_1\). **Resultado:** \(K = [12\;\; 5]\).
+### Tema 1: Controlabilidad · Integración · 45 min
 
-#### Práctica guiada (predice antes de desplegar)
-¿Si un sistema es no controlable, qué modos no puedes mover con \(u=-K\mathbf{x}\)?
+#### Marco teórico
+
+Un sistema es **controlable** si la entrada puede llevar el estado desde cualquier punto a cualquier otro en tiempo finito. El criterio de **Kalman**: se forma la matriz de controlabilidad
+
+\[
+\boxed{\mathcal{C} = \big[\,B \;\; AB \;\; A^{2}B \;\; \dots \;\; A^{n-1}B\,\big]}
+\]
+
+y el sistema es controlable **si y solo si \(\mathcal{C}\) tiene rango completo \(n\)** (para una entrada, equivale a \(\det\mathcal{C}\neq 0\)).
+
+#### Ejemplos
+
+```pasos
+titulo: ¿Es controlable \(A=\begin{pmatrix}0&1\\0&-2\end{pmatrix}\), \(B=\begin{pmatrix}0\\1\end{pmatrix}\)?
+paso: **Calcular \(AB\).** \(AB = \begin{pmatrix}0&1\\0&-2\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix}1\\-2\end{pmatrix}\).
+paso: **Formar \(\mathcal{C}\).** \(\mathcal{C} = [B\ \ AB] = \begin{pmatrix}0 & 1\\ 1 & -2\end{pmatrix}\).
+paso: **Rango.** \(\det\mathcal{C} = (0)(-2)-(1)(1) = -1 \neq 0\): rango 2 = \(n\).
+paso: **Conclusión.** **Controlable.** ✓
+```
+
+### Tema 2: Observabilidad · Integración · 40 min
+
+#### Marco teórico
+
+Un sistema es **observable** si, midiendo solo la salida \(y\) durante un rato, se puede reconstruir todo el estado interno. La matriz de observabilidad es
+
+\[
+\boxed{\mathcal{O} = \begin{pmatrix} C \\ CA \\ CA^{2} \\ \vdots \\ CA^{n-1}\end{pmatrix}}
+\]
+
+y el sistema es observable si y solo si \(\mathcal{O}\) tiene rango completo \(n\). Es el concepto **dual** de la controlabilidad (cambiando \(A\to A^T\), \(B\to C^T\)).
+
+#### Ejemplos
+
+```pasos
+titulo: ¿Es observable el mismo sistema con \(C=\begin{pmatrix}1&0\end{pmatrix}\)?
+paso: **Calcular \(CA\).** \(CA = \begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}0&1\\0&-2\end{pmatrix} = \begin{pmatrix}0&1\end{pmatrix}\).
+paso: **Formar \(\mathcal{O}\).** \(\mathcal{O} = \begin{pmatrix}C\\ CA\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I\).
+paso: **Rango.** \(\det\mathcal{O} = 1 \neq 0\): rango 2.
+paso: **Conclusión.** **Observable.** ✓
+```
+
+### Tema 3: Ubicación de polos por realimentación de estados · Integración · 50 min
+
+#### Marco teórico
+
+Si el sistema es controlable, la realimentación \(u = -K\mathbf{x}\) cambia la dinámica a \(\dot{\mathbf{x}} = (A - BK)\mathbf{x}\), y se pueden poner los polos de \((A-BK)\) **donde se quiera**. El método: igualar \(\det(sI - (A-BK))\) al polinomio deseado y despejar \(K\) (fórmula de Ackermann para el caso general).
+
+> **Error común:** pedir polos extremadamente rápidos (p. ej. \(s=-200\)). El actuador real se satura de inmediato; hay que elegir polos realistas según el ancho de banda físico.
+
+#### Ejemplos
+
+```pasos
+titulo: Diseñar \(K\) para polos en \(-3\) y \(-4\)
+paso: **Polinomio deseado.** \((s+3)(s+4) = s^{2} + 7s + 12\).
+paso: **Forma de \(A-BK\).** Con \(K=[k_1\ k_2]\): \(A-BK = \begin{pmatrix}0 & 1\\ -k_1 & -2-k_2\end{pmatrix}\).
+paso: **Polinomio característico.** \(\det(sI-(A-BK)) = s^{2} + (2+k_2)s + k_1\).
+paso: **Igualar coeficientes.** \(2 + k_2 = 7 \Rightarrow k_2 = 5\); \(k_1 = 12\).
+paso: **Resultado.** \(K = [\,12 \quad 5\,]\). ✓
+```
+
+#### Práctica guiada
+
+Si un sistema es **no** controlable, ¿qué modos no puedes mover con \(u=-K\mathbf{x}\)?
 
 <details>
-<summary>Comprobar predicción</summary>
+<summary>Comprobar</summary>
 
-Los autovalores asociados al subespacio no controlable.
+Los autovalores asociados al subespacio **no controlable**: por el test PBH, si un autovector izquierdo \(\mathbf{v}^T\) cumple \(\mathbf{v}^T B = 0\), entonces \(\mathbf{v}^T(A-BK)=\lambda\mathbf{v}^T\) sin importar \(K\): ese polo no se mueve.
 
 </details>
-
-#### Detecta el error
-Un diseñador asigna polos extremadamente rápidos (\(s=-200\)) saturando inmediatamente el actuador físico.
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Controlabilidad, observabilidad y ubicación de polos (Ackermann)**.
+#### Ejercicio 1 (Nivel 3 · Integración)
+Para el mismo \((A,B)\), diseña \(K\) para polos en \(-5\) y \(-5\) (dobles).
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Criterio de rango de la matriz de controlabilidad \(\mathcal{C}\) y descomposición de Kalman.
-- **Desarrollo paso a paso:** Los autovalores asociados al subespacio no controlable permanecen invariantes en \(\det(sI-(A-BK))\) sin importar la ganancia \(K\).
-- **Comprobación:** Por el test PBH, si \(\mathbf{v}^T B = 0\) para un autovector izquierdo \(\mathbf{v}^T A = \lambda \mathbf{v}^T\), entonces \(\mathbf{v}^T (A-BK) = \lambda \mathbf{v}^T\) y el polo \(\lambda\) no se mueve. \(\checkmark\)
+- **Deseado:** \((s+5)^2 = s^2 + 10s + 25\).
+- **Igualar** a \(s^2+(2+k_2)s+k_1\): \(2+k_2=10\Rightarrow k_2=8\); \(k_1=25\).
+- **Resultado:** \(K=[25\ \ 8]\). \(\checkmark\)
 
 </details>
-

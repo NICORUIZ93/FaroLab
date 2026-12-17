@@ -1,43 +1,92 @@
-# Módulo 7: Observadores de estado y Principio de Separación
+# Módulo 7: Observadores de estado y principio de separación
 
-**Objetivo:** Estimador de Luenberger \(\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + L(y - C\hat{\mathbf{x}})\) y diseño de \(L\).
+**Objetivo:** diseñar un observador de Luenberger \(\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + L(y - C\hat{\mathbf{x}})\) para estimar el estado cuando solo se mide la salida, y combinarlo con la realimentación por el principio de separación.
 
-#### Problema de apertura
-¿Qué tan rápidos deben elegirse los polos del observador respecto a los polos del controlador?
+**Vienes de:** [Módulo 6: Controlabilidad y ubicación de polos](/curso/control-2/6).
 
-#### Marco teórico y modelo mental
-Cuando solo mides la salida \(y\), el observador corrige el modelo interno con la innovación \((y - C\hat{\mathbf{x}})\). Por el **Principio de Separación**, los polos del sistema completo son la unión independiente de los polos de \((A-BK)\) y \((A-LC)\).
+**Necesitas:** el [módulo 6](/curso/control-2/6) (ubicación de polos y observabilidad).
 
-### Tema 1: Observadores de estado y Principio de Separación · Integración · 2,5 h
+**Al terminar podrás:**
+- Explicar qué hace el término de innovación \(L(y - C\hat{\mathbf{x}})\).
+- Diseñar \(L\) ubicando los polos del error \((A-LC)\).
+- Elegir la rapidez del observador respecto al controlador.
+- Enunciar y usar el principio de separación.
 
-#### Procedimiento y ejemplo resuelto paso a paso
+## Aprende construyendo
 
-Entre **2 y 5 veces más rápidos** (más a la izquierda en \(s\)) para que el error de estimación desaparezca pronto sin amplificar demasiado el ruido.
+### Tema 1: El observador de Luenberger · Integración · 45 min
 
-#### Práctica guiada (predice antes de desplegar)
+#### Marco teórico
+
+La realimentación \(u=-K\mathbf{x}\) necesita **todo** el estado, pero normalmente solo se mide la salida \(y\). El **observador** mantiene una copia del modelo y la corrige con la diferencia entre lo medido y lo estimado (la **innovación**):
+
+\[
+\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + Bu + L\,(y - C\hat{\mathbf{x}}).
+\]
+
+El **error de estimación** \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\) evoluciona como
+
+\[
+\boxed{\dot{\mathbf{e}} = (A - LC)\,\mathbf{e}}
+\]
+
+así que si los autovalores de \((A-LC)\) tienen parte real negativa, el error tiende a cero: el estimado alcanza al real.
+
+### Tema 2: Diseñar L · Integración · 45 min
+
+#### Marco teórico
+
+Ubicar los polos de \((A-LC)\) es el **dual** de ubicar los de \((A-BK)\): mismo método, cambiando \(A\to A^T\) y \(B\to C^T\). Se requiere que el sistema sea **observable**.
+
+**Qué tan rápido:** el observador se elige **de 2 a 5 veces más rápido** (polos más a la izquierda) que el controlador, para que el error se extinga pronto sin amplificar demasiado el ruido de medición.
+
+> **Error común:** diseñar el observador más lento que el controlador. Entonces el control actúa sobre un estado estimado que aún no ha convergido, y el desempeño se degrada.
+
+#### Ejemplos
+
+```pasos
+titulo: Diseñar \(L\) para polos del observador en \(-10\) y \(-12\)
+paso: **Sistema.** \(A=\begin{pmatrix}0&1\\0&-2\end{pmatrix}\), \(C=\begin{pmatrix}1&0\end{pmatrix}\) (observable, módulo 6).
+paso: **Forma de \(A-LC\).** Con \(L=\begin{pmatrix}l_1\\ l_2\end{pmatrix}\): \(A-LC = \begin{pmatrix}-l_1 & 1\\ -l_2 & -2\end{pmatrix}\).
+paso: **Polinomio característico.** \(\det(sI-(A-LC)) = s^{2} + (l_1+2)s + (2l_1 + l_2)\).
+paso: **Polinomio deseado.** \((s+10)(s+12) = s^{2} + 22s + 120\).
+paso: **Igualar.** \(l_1 + 2 = 22 \Rightarrow l_1 = 20\); \(2(20) + l_2 = 120 \Rightarrow l_2 = 80\).
+paso: **Resultado.** \(L = \begin{pmatrix}20\\ 80\end{pmatrix}\). ✓
+```
+
+### Tema 3: El principio de separación · Integración · 30 min
+
+#### Marco teórico
+
+Al unir controlador y observador (se usa \(u = -K\hat{\mathbf{x}}\) con el estado **estimado**), el sistema aumentado \([\mathbf{x},\,\mathbf{e}]^T\) resulta triangular por bloques, y sus autovalores son la **unión** de los dos diseños:
+
+\[
+\boxed{\operatorname{eig}(\text{total}) = \operatorname{eig}(A-BK)\ \cup\ \operatorname{eig}(A-LC)}
+\]
+
+Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separado** y al juntarlos cada uno conserva sus polos.
+
+#### Práctica guiada
+
 ¿Cambia el diseño de \(K\) si cambias la matriz \(L\) del observador?
 
 <details>
-<summary>Comprobar predicción</summary>
+<summary>Comprobar</summary>
 
-**No.** En sistemas lineales, controlador y observador se diseñan por separado.
+**No.** En sistemas lineales, el error \(\dot{\mathbf{e}} = (A-LC)\mathbf{e}\) no depende de \(K\) ni de \(u\), y los polos totales son la unión de \(\operatorname{eig}(A-BK)\) y \(\operatorname{eig}(A-LC)\): controlador y observador se diseñan por separado.
 
 </details>
-
-#### Detecta el error
-Un estudiante diseña el observador más lento que el controlador.
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
-Resuelve el caso planteado en *Práctica guiada* para **Observadores de estado y Principio de Separación**.
+#### Ejercicio 1 (Nivel 3 · Integración)
+Para el mismo \((A,C)\), diseña \(L\) para polos del observador en \(-6\) y \(-8\).
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver solución</summary>
 
-- **Regla aplicada y por qué:** Principio de Separación en sistemas lineales: la matriz de estado aumentada \([\mathbf{x},\, \mathbf{e}]^T\) es triangular por bloques.
-- **Desarrollo paso a paso:** **No.** En sistemas lineales, los autovalores totales son la unión de \(\operatorname{eig}(A-BK)\) y \(\operatorname{eig}(A-LC)\), por lo que controlador y observador se diseñan por separado.
-- **Comprobación:** El error de estimación \(\dot{\mathbf{e}}=(A-LC)\mathbf{e}\) no depende de \(K\) ni de \(u\). \(\checkmark\)
+- **Deseado:** \((s+6)(s+8) = s^2 + 14s + 48\).
+- **Igualar** a \(s^2+(l_1+2)s+(2l_1+l_2)\): \(l_1+2=14\Rightarrow l_1=12\); \(2(12)+l_2=48\Rightarrow l_2=24\).
+- **Resultado:** \(L=\begin{pmatrix}12\\24\end{pmatrix}\). \(\checkmark\)
 
 </details>
-
