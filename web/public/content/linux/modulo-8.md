@@ -34,6 +34,12 @@ flowchart LR
 - **`set -euo pipefail`:** Modo estricto no oficial de Bash que falla rápido ante errores, variables vacías y tuberías rotas.
 - **Word splitting:** División indeseada de una variable sin comillas cuando contiene espacios en blanco.
 
+#### Míralo en vivo
+
+```animacion
+lx08-estricto
+```
+
 </details>
 
 <details>
@@ -110,6 +116,12 @@ flowchart LR
 #### Conceptos clave
 - **`trap "..." EXIT`:** Registra un comando de limpieza que Bash ejecuta automáticamente al salir del script por éxito, error o señal.
 - **`local`:** Restringe el alcance de una variable al interior de una función Bash.
+
+#### Míralo en vivo
+
+```animacion
+lx08-trap
+```
 
 </details>
 
@@ -190,6 +202,12 @@ flowchart LR
 #### Conceptos clave
 - **Código de salida (`$?`):** Entero `0` (éxito) o distinto de `0` (error) que devuelve cada proceso al terminar.
 - **`jq`:** Procesador de línea de comandos para filtrar, transformar y generar JSON de forma segura.
+
+#### Míralo en vivo
+
+```animacion
+lx08-salida
+```
 
 </details>
 

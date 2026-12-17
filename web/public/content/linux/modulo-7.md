@@ -32,6 +32,12 @@ flowchart LR
 - **`sshd -t`:** Prueba la sintaxis de `/etc/ssh/sshd_config` sin reiniciar el servicio todavía.
 - **`ProxyJump` (`-J`):** Salta de forma segura a un servidor privado a través de un bastión sin copiar tu llave privada al bastión.
 
+#### Míralo en vivo
+
+```animacion
+lx07-sshconfig
+```
+
 </details>
 
 <details>
@@ -105,6 +111,12 @@ flowchart LR
 - **`rsync -avz`:** Sincronización incremental en modo archivo (`-a`), detallado (`-v`) y comprimido en tránsito (`-z`).
 - **`--dry-run` (`-n`):** Simula exactamente qué copiaría o borraría `rsync` sin tocar ningún archivo real.
 
+#### Míralo en vivo
+
+```animacion
+lx07-rsync
+```
+
 </details>
 
 <details>
@@ -176,6 +188,12 @@ flowchart LR
 #### Conceptos clave
 - **Local Port Forwarding (`-L`):** Reenvío de un puerto local hacia un servicio interno remoto a través de una conexión SSH cifrada.
 - **Bastion / Jump Host:** Servidor endurecido único por el que entran las conexiones SSH hacia una red privada.
+
+#### Míralo en vivo
+
+```animacion
+lx07-tunel
+```
 
 </details>
 

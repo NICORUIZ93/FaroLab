@@ -32,6 +32,12 @@ flowchart LR
 - **`systemd`:** Sistema de inicio y gestor de servicios estándar de casi todas las distribuciones Linux modernas.
 - **`systemctl enable --now`:** Habilita el arranque automático al encender la máquina Y arranca el servicio inmediatamente.
 
+#### Míralo en vivo
+
+```animacion
+lx09-service
+```
+
 </details>
 
 <details>
@@ -123,6 +129,12 @@ flowchart LR
 #### Conceptos clave
 - **`journalctl`:** Herramienta oficial para consultar y filtrar los logs gestionados por `systemd-journald`.
 - **`-b -1`:** Muestra los logs del arranque inmediatamente anterior al reinicio actual.
+
+#### Míralo en vivo
+
+```animacion
+lx09-journal
+```
 
 </details>
 

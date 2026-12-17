@@ -150,6 +150,9 @@ import { LX03_PERMISOS, LX03_IDENTIDAD, LX03_SYMLINK } from './codigo-vivo/linux
 import { LX04_PROCESOS, LX04_RECURSOS } from './codigo-vivo/linux-m04';
 import { LX05_TAR, LX05_RESTORE } from './codigo-vivo/linux-m05';
 import { LX06_PUERTOS, LX06_CURL, LX06_DNS } from './codigo-vivo/linux-m06';
+import { LX07_SSHCONFIG, LX07_RSYNC, LX07_TUNEL } from './codigo-vivo/linux-m07';
+import { LX08_ESTRICTO, LX08_TRAP, LX08_SALIDA } from './codigo-vivo/linux-m08';
+import { LX09_SERVICE, LX09_JOURNAL } from './codigo-vivo/linux-m09';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -255,6 +258,14 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'lx06-puertos': { title: ANIMATION_TITLES['lx06-puertos'], component: CodigoVivoComponent, inputs: { config: LX06_PUERTOS } },
   'lx06-curl': { title: ANIMATION_TITLES['lx06-curl'], component: CodigoVivoComponent, inputs: { config: LX06_CURL } },
   'lx06-dns': { title: ANIMATION_TITLES['lx06-dns'], component: CodigoVivoComponent, inputs: { config: LX06_DNS } },
+  'lx07-sshconfig': { title: ANIMATION_TITLES['lx07-sshconfig'], component: CodigoVivoComponent, inputs: { config: LX07_SSHCONFIG } },
+  'lx07-rsync': { title: ANIMATION_TITLES['lx07-rsync'], component: CodigoVivoComponent, inputs: { config: LX07_RSYNC } },
+  'lx07-tunel': { title: ANIMATION_TITLES['lx07-tunel'], component: CodigoVivoComponent, inputs: { config: LX07_TUNEL } },
+  'lx08-estricto': { title: ANIMATION_TITLES['lx08-estricto'], component: CodigoVivoComponent, inputs: { config: LX08_ESTRICTO } },
+  'lx08-trap': { title: ANIMATION_TITLES['lx08-trap'], component: CodigoVivoComponent, inputs: { config: LX08_TRAP } },
+  'lx08-salida': { title: ANIMATION_TITLES['lx08-salida'], component: CodigoVivoComponent, inputs: { config: LX08_SALIDA } },
+  'lx09-service': { title: ANIMATION_TITLES['lx09-service'], component: CodigoVivoComponent, inputs: { config: LX09_SERVICE } },
+  'lx09-journal': { title: ANIMATION_TITLES['lx09-journal'], component: CodigoVivoComponent, inputs: { config: LX09_JOURNAL } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },
