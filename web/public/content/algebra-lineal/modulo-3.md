@@ -296,3 +296,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 3.3 Regla de Cramer y áreas | 202 | 1–6 Cramer · 11–16 inversa por adjunta · 19–22 áreas | 1–5 y 19–21 impares | 541 |
 | 2.2 La inversa de una matriz | 127 | 1–8 inversas de 2×2 y resolver con ellas · 29–32 algoritmo con \([A \mid I]\) | 1–7 y 29–31 impares | 535 |
 | 2.3 Matrices invertibles | 133 | 1–10 ¿invertible? · 41–45 [M] número de condición | 1–9, 41 y 43 | 535 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: det-1
+pregunta: Calcula \(\det\begin{pmatrix}2&1\\1&3\end{pmatrix}\).
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(ad-bc\).
+solucion: \(2\cdot3-1\cdot1=6-1=5\).
+```
+
+```practica
+id: det-2
+pregunta: Calcula \(\det\begin{pmatrix}1&2\\3&4\end{pmatrix}\).
+respuesta: -2
+unidad: 
+tolerancia: 1%
+pista: \(ad-bc\).
+solucion: \(1\cdot4-2\cdot3=4-6=-2\).
+```
+
+```practica
+id: det-inv
+pregunta: Si \(\det A=5\) (distinto de 0), ¿cuántas inversas tiene \(A\)? 
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: Una matriz con determinante no nulo es invertible.
+solucion: Tiene exactamente 1 inversa; si \(\det=0\) no tendría.
+```

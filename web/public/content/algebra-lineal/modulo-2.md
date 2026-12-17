@@ -317,3 +317,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.1 Sistemas de ecuaciones lineales | 28 | 5–10 leer la matriz aumentada · 11–16 resolver y ver si es consistente · 19–22 valores de h | 11–21 impares | 527 |
 | 1.2 Reducción por filas | 39 | 1–4 formas escalonadas · 7–14 solución general · 15–20 existencia y valores de h | 1–19 impares | 527 |
 | 1.5 Conjuntos solución | 65 | 1–12 sistemas homogéneos y forma paramétrica | 1–11 impares | 529 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: gauss-2x2
+pregunta: Resuelve \(x+y=5\), \(x-y=1\). ¿Cuánto vale \(x\)?
+respuesta: 3
+unidad: 
+tolerancia: 1%
+pista: Suma las dos ecuaciones: \(2x=6\).
+solucion: \(x=3\) y entonces \(y=2\).
+```
+
+```practica
+id: gauss-clasif
+pregunta: Un sistema \(2\times2\) cuyas dos rectas son paralelas y distintas tiene... (0 = sin solución, 1 = una, 2 = infinitas)
+respuesta: 0
+unidad: 
+tolerancia: 0
+pista: Rectas paralelas distintas no se cruzan.
+solucion: No hay solución (sistema incompatible).
+```

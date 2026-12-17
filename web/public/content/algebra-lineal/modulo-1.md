@@ -307,3 +307,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.8 Transformaciones lineales | 86 | 1–12 imágenes T(x) = Ax y buscar x · 13–16 efecto geométrico | 1–15 impares | 531 |
 | 1.9 Matriz de una transformación | 96 | 1–14 matriz estándar · 15–20 completar y comprobar | 1–13 impares | 532 |
 | 2.1 Operaciones de matrices | 118 | 1–12 sumas, productos y tamaños | 1–11 impares | 534 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: mat-vec
+pregunta: Para \(A=\begin{pmatrix}2&0\\0&3\end{pmatrix}\), ¿cuál es la primera componente de \(A\begin{pmatrix}1\\1\end{pmatrix}\)?
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: Fila 1 por el vector: \(2\cdot1+0\cdot1\).
+solucion: \(=2\).
+```
+
+```practica
+id: mat-rot
+pregunta: La rotación de 90° es \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\). ¿Cuál es la componente \(y\) de aplicarla a \((1,0)\)?
+respuesta: 1
+unidad: 
+tolerancia: 1%
+pista: Fila 2 por el vector: \(1\cdot1+0\cdot0\).
+solucion: \((1,0)\to(0,1)\): la \(y\) es 1.
+```
+
+```practica
+id: mat-prod
+pregunta: Para \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}\), ¿cuánto vale la entrada \((1,1)\) del producto?
+respuesta: 2
+unidad: 
+tolerancia: 1%
+pista: Fila 1 de la primera por columna 1 de la segunda.
+solucion: \(1\cdot1+1\cdot1=2\).
+```

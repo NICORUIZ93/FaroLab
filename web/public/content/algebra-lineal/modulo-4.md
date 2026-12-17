@@ -298,3 +298,27 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 4.3 Conjuntos independientes; bases | 231 | 1–12 ¿es base? · 13–18 bases de espacios generados | 1–17 impares | 544 |
 | 4.4 Sistemas de coordenadas | 240 | 1–8 vectores de coordenadas · 9–12 cambio de coordenadas | 1–11 impares | 545 |
 | 4.6 Rango | 254 | 1–4 bases de fila, columna y nulo · 5–16 teorema del rango | 1–15 impares | 546 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: rank-dep
+pregunta: ¿Cuál es el rango de \(\begin{pmatrix}1&2\\2&4\end{pmatrix}\)?
+respuesta: 1
+unidad: 
+tolerancia: 0
+pista: La fila 2 es el doble de la fila 1: son dependientes.
+solucion: Rango 1: solo una fila independiente.
+```
+
+```practica
+id: rank-ind
+pregunta: ¿Cuál es el rango de \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\)?
+respuesta: 2
+unidad: 
+tolerancia: 0
+pista: Las dos filas son independientes.
+solucion: Rango 2: base de \(\mathbb{R}^2\).
+```

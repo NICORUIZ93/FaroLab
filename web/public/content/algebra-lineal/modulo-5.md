@@ -342,3 +342,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 5.3 Diagonalización | 304 | 1–6 usar \(A = PDP^{-1}\) · 7–20 diagonalizar | 1–19 impares | 550 |
 | 5.5 Valores propios complejos | 318 | 1–6 valores y vectores complejos · 7–12 rotación y escala | 1–11 impares | 551 |
 | 5.7 Aplicaciones a ecuaciones diferenciales | 335 | 1–6 problemas de valor inicial · 9–18 solución general | 1–17 impares | 552 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: eig-diag
+pregunta: La matriz \(\begin{pmatrix}2&0\\0&5\end{pmatrix}\) tiene autovalores en la diagonal. ¿Cuál es el mayor?
+respuesta: 5
+unidad: 
+tolerancia: 0
+pista: En una matriz diagonal los autovalores son las entradas de la diagonal.
+solucion: Son 2 y 5; el mayor es 5.
+```
+
+```practica
+id: eig-car
+pregunta: Para \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\), un autovalor es \(-2\). ¿Cuál es el otro?
+respuesta: -3
+unidad: 
+tolerancia: 0
+pista: \(\det(A-\lambda I)=\lambda^2+5\lambda+6=0\).
+solucion: \((\lambda+2)(\lambda+3)=0\Rightarrow\lambda=-2,-3\).
+```
+
+```practica
+id: eig-pot
+pregunta: Para \(A=\begin{pmatrix}2&0\\0&3\end{pmatrix}\), ¿cuánto vale la entrada \((1,1)\) de \(A^2\)?
+respuesta: 4
+unidad: 
+tolerancia: 0
+pista: En una diagonal, \(A^n\) eleva cada entrada: \(2^2\).
+solucion: \(2^2=4\) (y la otra sería \(3^2=9\)).
+```

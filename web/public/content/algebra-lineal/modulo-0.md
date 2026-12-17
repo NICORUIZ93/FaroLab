@@ -326,3 +326,37 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 | 1.3 Ecuaciones vectoriales | 50 | 1–4 operar y dibujar · 5–12 vectores y sistemas · 13–18 combinaciones lineales | 1–17 impares | 528 |
 | 6.1 Producto interior y ortogonalidad | 354 | 1–8 productos y normas · 9–12 vectores unitarios · 13–18 distancia y ortogonalidad | 1–17 impares | 554 |
 | 6.2 Conjuntos ortogonales | 362 | 1–6 ¿ortogonales? · 11–12 proyección sobre una recta | 1–5 y 11 | 554 |
+
+## Practica del capítulo
+
+Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
+
+```practica
+id: vec-norma
+pregunta: Si \(\vec v=(3,4)\), ¿cuánto vale su norma \(\|\vec v\|\)?
+respuesta: 5
+unidad: 
+tolerancia: 1%
+pista: \(\|\vec v\|=\sqrt{v_x^2+v_y^2}\).
+solucion: \(\sqrt{3^2+4^2}=\sqrt{25}=5\).
+```
+
+```practica
+id: vec-punto
+pregunta: Calcula el producto punto \((1,2)\cdot(3,4)\).
+respuesta: 11
+unidad: 
+tolerancia: 1%
+pista: Multiplica componente a componente y suma.
+solucion: \(1\cdot3+2\cdot4=3+8=11\).
+```
+
+```practica
+id: vec-perp
+pregunta: ¿Cuánto vale \((1,2)\cdot(2,-1)\)? (si da 0, son perpendiculares)
+respuesta: 0
+unidad: 
+tolerancia: 1%
+pista: Producto punto; si es 0 el ángulo es 90°.
+solucion: \(1\cdot2+2\cdot(-1)=2-2=0\): son perpendiculares.
+```
