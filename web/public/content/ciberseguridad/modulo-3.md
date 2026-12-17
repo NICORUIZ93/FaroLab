@@ -33,6 +33,12 @@ flowchart LR
 - **connect_ex():** Método de `socket` en Python que devuelve `0` si la conexión TCP tuvo éxito en lugar de lanzar excepción.
 - **Timeout:** Tiempo máximo de espera antes de cancelar un intento de conexión para evitar bloqueos.
 
+#### Míralo en vivo
+
+```animacion
+ciber3-audit
+```
+
 </details>
 
 <details>

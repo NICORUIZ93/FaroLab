@@ -41,6 +41,12 @@ flowchart LR
 - **Efecto avalancha:** Propiedad criptográfica donde un cambio mínimo en la entrada cambia radicalmente el hash de salida.
 - **HMAC:** Código de autenticación de mensajes que combina una función hash con una clave secreta.
 
+#### Míralo en vivo
+
+```animacion
+ciber4-cripto
+```
+
 </details>
 
 <details>

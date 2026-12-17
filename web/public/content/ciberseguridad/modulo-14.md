@@ -42,6 +42,12 @@ flowchart LR
 - **Hardening (Bastionado):** Proceso de reducir la superficie de ataque eliminando servicios innecesarios y endureciendo configuraciones.
 - **Zero Trust:** Arquitectura que elimina la confianza implícita por ubicación de red y autentica/autoriza cada solicitud.
 
+#### Míralo en vivo
+
+```animacion
+ciber14-hardening
+```
+
 </details>
 
 <details>

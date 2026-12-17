@@ -42,6 +42,12 @@ flowchart LR
 - **Event ID 4625:** Código del registro de seguridad de Windows que registra un intento fallido de inicio de sesión.
 - **NTP:** Network Time Protocol; sincroniza los relojes de todos los servidores para correlacionar logs con precisión.
 
+#### Míralo en vivo
+
+```animacion
+ciber12-logs
+```
+
 </details>
 
 <details>

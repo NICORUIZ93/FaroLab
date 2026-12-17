@@ -159,6 +159,12 @@ import { LX12_OPSMASTER, LX12_TRIAJE } from './codigo-vivo/linux-m12';
 import { CIBER0_ENTORNO, CIBER0_BYTES } from './codigo-vivo/ciberseguridad-m00';
 import { CIBER1_DNS, CIBER1_TCP } from './codigo-vivo/ciberseguridad-m01';
 import { CIBER2_HTTP, CIBER2_HEADERS } from './codigo-vivo/ciberseguridad-m02';
+import { CIBER3_AUDIT } from './codigo-vivo/ciberseguridad-m03';
+import { CIBER4_CRIPTO } from './codigo-vivo/ciberseguridad-m04';
+import { CIBER12_LOGS } from './codigo-vivo/ciberseguridad-m12';
+import { CIBER13_SIEM } from './codigo-vivo/ciberseguridad-m13';
+import { CIBER14_HARDENING } from './codigo-vivo/ciberseguridad-m14';
+import { CIBER15_CAPSTONE } from './codigo-vivo/ciberseguridad-m15';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -286,6 +292,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber1-tcp': { title: ANIMATION_TITLES['ciber1-tcp'], component: CodigoVivoComponent, inputs: { config: CIBER1_TCP } },
   'ciber2-http': { title: ANIMATION_TITLES['ciber2-http'], component: CodigoVivoComponent, inputs: { config: CIBER2_HTTP } },
   'ciber2-headers': { title: ANIMATION_TITLES['ciber2-headers'], component: CodigoVivoComponent, inputs: { config: CIBER2_HEADERS } },
+  'ciber3-audit': { title: ANIMATION_TITLES['ciber3-audit'], component: CodigoVivoComponent, inputs: { config: CIBER3_AUDIT } },
+  'ciber4-cripto': { title: ANIMATION_TITLES['ciber4-cripto'], component: CodigoVivoComponent, inputs: { config: CIBER4_CRIPTO } },
+  'ciber12-logs': { title: ANIMATION_TITLES['ciber12-logs'], component: CodigoVivoComponent, inputs: { config: CIBER12_LOGS } },
+  'ciber13-siem': { title: ANIMATION_TITLES['ciber13-siem'], component: CodigoVivoComponent, inputs: { config: CIBER13_SIEM } },
+  'ciber14-hardening': { title: ANIMATION_TITLES['ciber14-hardening'], component: CodigoVivoComponent, inputs: { config: CIBER14_HARDENING } },
+  'ciber15-capstone': { title: ANIMATION_TITLES['ciber15-capstone'], component: CodigoVivoComponent, inputs: { config: CIBER15_CAPSTONE } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },

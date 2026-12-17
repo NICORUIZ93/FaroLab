@@ -42,6 +42,12 @@ flowchart LR
 - **SIEM:** Security Information and Event Management: plataforma que recopila, normaliza y correlaciona logs de toda la organización.
 - **MITRE ATT&CK:** Base de conocimiento pública de tácticas y técnicas reales usadas por adversarios, estándar en Red y Blue Team.
 
+#### Míralo en vivo
+
+```animacion
+ciber13-siem
+```
+
 </details>
 
 <details>

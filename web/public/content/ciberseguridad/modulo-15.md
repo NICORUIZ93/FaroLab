@@ -35,6 +35,12 @@ flowchart LR
 - **Cadena de custodia:** Registro cronológico verificable de quién recolectó, custodió y analizó cada evidencia digital, respaldado por hashes criptográficos.
 - **Purple Team:** Colaboración directa entre Red Team y Blue Team donde cada ataque controlado mejora de inmediato las reglas de detección y hardening.
 
+#### Míralo en vivo
+
+```animacion
+ciber15-capstone
+```
+
 </details>
 
 <details>
