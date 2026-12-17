@@ -335,6 +335,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "El op-amp ideal y sus dos reglas",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-el-op-amp-ideal-y-sus-dos-reglas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Amplificador inversor",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-amplificador-inversor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Amplificador no inversor y seguidor",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-amplificador-no-inversor-y-seguidor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sumador y amplificador de diferencia",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-sumador-y-amplificador-de-diferencia"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

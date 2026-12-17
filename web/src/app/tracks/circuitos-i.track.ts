@@ -42,5 +42,12 @@ export const CIRCUITOS_I_MODULES: CourseModule[] = [
     ['Completa el Taller 5: transitorios RC y RL', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
     [],
     ['Cuaderno', 'Alexander y Sadiku', 'Python'],
-    'Transitorios RC y RL resueltos con la fórmula general y comprobados')
+    'Transitorios RC y RL resueltos con la fórmula general y comprobados'),
+  m(6, 'Amplificadores operacionales (op-amps)', 'Op-amps', 'Aplicación', '3 h', '#0f766e',
+    'El op-amp es el bloque básico de la electrónica analógica. Con las dos reglas del op-amp ideal (no entra corriente y las entradas quedan a la misma tensión) analizas las configuraciones inversora, no inversora, seguidor, sumador y amplificador de diferencia, calculando la ganancia solo con resistencias.',
+    ['El op-amp ideal y sus dos reglas', 'Amplificador inversor', 'Amplificador no inversor y seguidor', 'Sumador y amplificador de diferencia'],
+    ['Completa el Taller 6: amplificadores operacionales', 'Resuelve las prácticas del capítulo y los problemas asignados de Alexander y Sadiku'],
+    [],
+    ['Cuaderno', 'Alexander y Sadiku', 'Python'],
+    'Ganancias de inversor, no inversor, sumador y diferencia calculadas y comprobadas')
 ];

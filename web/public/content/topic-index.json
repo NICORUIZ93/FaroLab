@@ -1795,6 +1795,24 @@
         "title": "Reconocer y resolver un circuito de primer orden",
         "fragment": "tema-3-reconocer-y-resolver-un-circuito-de-primer-orden"
       }
+    ],
+    "6": [
+      {
+        "title": "El op-amp ideal y sus dos reglas",
+        "fragment": "tema-1-el-op-amp-ideal-y-sus-dos-reglas"
+      },
+      {
+        "title": "Amplificador inversor",
+        "fragment": "tema-2-amplificador-inversor"
+      },
+      {
+        "title": "Amplificador no inversor y seguidor",
+        "fragment": "tema-3-amplificador-no-inversor-y-seguidor"
+      },
+      {
+        "title": "Sumador y amplificador de diferencia",
+        "fragment": "tema-4-sumador-y-amplificador-de-diferencia"
+      }
     ]
   },
   "circuitos-ii": {
