@@ -38,6 +38,14 @@ F(x,y) = C .
 \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.
 \]
 
+#### Ejemplos
+
+```pasos
+titulo: Aplicar la prueba \(M_y = N_x\)
+paso: Para \((2xy+3)\,dx+(x^{2}-1)\,dy=0\): \(M_y = 2x\), \(N_x = 2x\). Iguales → exacta.
+paso: Para \(y\,dx + 2x\,dy = 0\): \(M_y = 1\), \(N_x = 2\). Distintos → no exacta.
+```
+
 #### Comprueba que funciona
 
 Para \((2xy+3)\,dx + (x^{2}-1)\,dy = 0\): calcula \(\partial M/\partial y = 2x\) y \(\partial N/\partial x = 2x\). Son iguales, así que es exacta.

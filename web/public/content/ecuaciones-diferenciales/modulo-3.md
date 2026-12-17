@@ -35,6 +35,14 @@ donde \(P(x)\) y \(f(x)\) dependen solo de \(x\) (pueden ser constantes). Lo que
 | \(y' = x\,y\) | Sí (y también separable) | \(y' - x\,y = 0\), con \(P(x)=-x\), \(f(x)=0\) |
 | \(y' + y^2 = x\) | No | aparece \(y^2\) |
 
+#### Ejemplos
+
+```pasos
+titulo: Llevar \(x\,y' + y = x^{2}\) a forma estándar
+paso: **Dividir entre \(x\).** \(y' + \dfrac{1}{x}y = x\).
+paso: **Identificar.** \(P(x) = \dfrac{1}{x}\) y \(f(x) = x\): es lineal.
+```
+
 #### Comprueba que funciona
 
 Para cada ecuación, intenta escribirla como \(y' + P(x)y = f(x)\). Si lo logras sin que aparezca \(y^2\), \(y\,y'\) u otra potencia de \(y\), es lineal; identifica \(P(x)\) y \(f(x)\).
@@ -62,6 +70,14 @@ Al multiplicar \(y' + P(x)y = f(x)\) por \(\mu\), el lado izquierdo se convierte
 \]
 
 y se resuelve integrando los dos lados y despejando \(y\).
+
+#### Ejemplos
+
+```pasos
+titulo: Calcular el factor integrante
+paso: Para \(y' + y = x\): \(\mu = e^{\int 1\,dx} = e^{x}\).
+paso: Para \(y' + \tfrac{1}{x}y = x\): \(\mu = e^{\int \frac{1}{x}dx} = e^{\ln x} = x\).
+```
 
 #### Comprueba que funciona
 

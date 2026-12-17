@@ -1767,6 +1767,34 @@
         "title": "Máxima transferencia de potencia",
         "fragment": "tema-5-maxima-transferencia-de-potencia"
       }
+    ],
+    "4": [
+      {
+        "title": "El capacitor",
+        "fragment": "tema-1-el-capacitor"
+      },
+      {
+        "title": "El inductor",
+        "fragment": "tema-2-el-inductor"
+      },
+      {
+        "title": "Combinaciones en serie y en paralelo",
+        "fragment": "tema-3-combinaciones-en-serie-y-en-paralelo"
+      }
+    ],
+    "5": [
+      {
+        "title": "La constante de tiempo y la respuesta natural",
+        "fragment": "tema-1-la-constante-de-tiempo-y-la-respuesta-natural"
+      },
+      {
+        "title": "La respuesta al escalón",
+        "fragment": "tema-2-la-respuesta-al-escalon"
+      },
+      {
+        "title": "Reconocer y resolver un circuito de primer orden",
+        "fragment": "tema-3-reconocer-y-resolver-un-circuito-de-primer-orden"
+      }
     ]
   },
   "circuitos-ii": {
@@ -2986,68 +3014,140 @@
     ],
     "1": [
       {
-        "title": "Muestreo, retención ZOH y función de transferencia discreta G(z) · Fundamentos · 2,5 h",
-        "fragment": "tema-1-muestreo-retencion-zoh-y-funcion-de-transferencia-discreta-g-z-fundamentos-2-5-h"
+        "title": "Muestreo y el teorema de Nyquist",
+        "fragment": "tema-1-muestreo-y-el-teorema-de-nyquist"
+      },
+      {
+        "title": "El retenedor de orden cero (ZOH)",
+        "fragment": "tema-2-el-retenedor-de-orden-cero-zoh"
+      },
+      {
+        "title": "El mapeo \\(z = e^{sT_s}\\) y la estabilidad",
+        "fragment": "tema-3-el-mapeo-z-e-st-s-y-la-estabilidad"
+      },
+      {
+        "title": "Obtener \\(G(z)\\) paso a paso",
+        "fragment": "tema-4-obtener-g-z-paso-a-paso"
       }
     ],
     "2": [
       {
-        "title": "Estabilidad en el plano z y Criterio de Jury",
-        "fragment": "tema-1-estabilidad-en-el-plano-z-y-criterio-de-jury"
+        "title": "Qué dice la posición de un polo discreto",
+        "fragment": "tema-1-que-dice-la-posicion-de-un-polo-discreto"
+      },
+      {
+        "title": "El criterio de Jury para grado 2",
+        "fragment": "tema-2-el-criterio-de-jury-para-grado-2"
       }
     ],
     "3": [
       {
-        "title": "Discretización (Euler, Tustin) y PID digital con Anti-Windup · Aplicación · 2,5 h",
-        "fragment": "tema-1-discretizacion-euler-tustin-y-pid-digital-con-anti-windup-aplicacion-2-5-h"
+        "title": "Euler hacia atrás",
+        "fragment": "tema-1-euler-hacia-atras"
+      },
+      {
+        "title": "La transformación bilineal de Tustin",
+        "fragment": "tema-2-la-transformacion-bilineal-de-tustin"
+      },
+      {
+        "title": "El PID digital",
+        "fragment": "tema-3-el-pid-digital"
+      },
+      {
+        "title": "Anti-windup por clamping",
+        "fragment": "tema-4-anti-windup-por-clamping"
       }
     ],
     "4": [
       {
-        "title": "Espacio de estados continuo y discreto (A, B, C, D) · Aplicación · 2,5 h",
-        "fragment": "tema-1-espacio-de-estados-continuo-y-discreto-a-b-c-d-aplicacion-2-5-h"
+        "title": "Variables de estado",
+        "fragment": "tema-1-variables-de-estado"
+      },
+      {
+        "title": "De (A,B,C,D) a G(s) y los autovalores",
+        "fragment": "tema-2-de-a-b-c-d-a-g-s-y-los-autovalores"
+      },
+      {
+        "title": "El modelo discreto",
+        "fragment": "tema-3-el-modelo-discreto"
       }
     ],
     "5": [
       {
-        "title": "Solución temporal y matriz de transición de estados \\(e^{At}\\)",
-        "fragment": "tema-1-solucion-temporal-y-matriz-de-transicion-de-estados-e-at"
+        "title": "Qué es la matriz de transición",
+        "fragment": "tema-1-que-es-la-matriz-de-transicion"
+      },
+      {
+        "title": "Calcular \\(e^{At}\\)",
+        "fragment": "tema-2-calcular-e-at"
+      },
+      {
+        "title": "La matriz de transición discreta",
+        "fragment": "tema-3-la-matriz-de-transicion-discreta"
       }
     ],
     "6": [
       {
-        "title": "Controlabilidad, observabilidad y ubicación de polos (Ackermann) · Integración · 2,5 h",
-        "fragment": "tema-1-controlabilidad-observabilidad-y-ubicacion-de-polos-ackermann-integracion-2-5-h"
+        "title": "Controlabilidad",
+        "fragment": "tema-1-controlabilidad"
+      },
+      {
+        "title": "Observabilidad",
+        "fragment": "tema-2-observabilidad"
+      },
+      {
+        "title": "Ubicación de polos por realimentación de estados",
+        "fragment": "tema-3-ubicacion-de-polos-por-realimentacion-de-estados"
       }
     ],
     "7": [
       {
-        "title": "Observadores de estado y Principio de Separación · Integración · 2,5 h",
-        "fragment": "tema-1-observadores-de-estado-y-principio-de-separacion-integracion-2-5-h"
+        "title": "El observador de Luenberger",
+        "fragment": "tema-1-el-observador-de-luenberger"
+      },
+      {
+        "title": "Diseñar L",
+        "fragment": "tema-2-disenar-l"
+      },
+      {
+        "title": "El principio de separación",
+        "fragment": "tema-3-el-principio-de-separacion"
       }
     ],
     "8": [
       {
-        "title": "Control Óptimo Cuadrático (LQR) · Experto · 2,5 h",
-        "fragment": "tema-1-control-optimo-cuadratico-lqr-experto-2-5-h"
+        "title": "El costo cuadrático y la ecuación de Riccati",
+        "fragment": "tema-1-el-costo-cuadratico-y-la-ecuacion-de-riccati"
+      },
+      {
+        "title": "Robustez del LQR",
+        "fragment": "tema-2-robustez-del-lqr"
       }
     ],
     "9": [
       {
-        "title": "Estimación Óptima y Filtro de Kalman · Experto · 2,5 h",
-        "fragment": "tema-1-estimacion-optima-y-filtro-de-kalman-experto-2-5-h"
+        "title": "El ciclo predicción-actualización",
+        "fragment": "tema-1-el-ciclo-prediccion-actualizacion"
+      },
+      {
+        "title": "LQG = LQR + Kalman",
+        "fragment": "tema-2-lqg-lqr-kalman"
       }
     ],
     "10": [
       {
-        "title": "Método algebraico y asignación polinomial (Ecuación Diofántica)",
-        "fragment": "tema-1-metodo-algebraico-y-asignacion-polinomial-ecuacion-diofantica"
+        "title": "La ecuación diofántica",
+        "fragment": "tema-1-la-ecuacion-diofantica"
+      },
+      {
+        "title": "Coprimalidad y estabilidad interna",
+        "fragment": "tema-2-coprimalidad-y-estabilidad-interna"
       }
     ],
     "11": [
       {
-        "title": "Proyecto integrador de Control Digital y Moderno",
-        "fragment": "tema-1-proyecto-integrador-de-control-digital-y-moderno"
+        "title": "El ciclo completo de validación",
+        "fragment": "tema-1-el-ciclo-completo-de-validacion"
       }
     ]
   },
@@ -3482,6 +3582,86 @@
       {
         "title": "Practicar con ejercicios de Zill",
         "fragment": "tema-6-practicar-con-ejercicios-de-zill"
+      }
+    ],
+    "3": [
+      {
+        "title": "Qué es una ecuación lineal de primer orden",
+        "fragment": "tema-1-que-es-una-ecuacion-lineal-de-primer-orden"
+      },
+      {
+        "title": "El factor integrante y por qué funciona",
+        "fragment": "tema-2-el-factor-integrante-y-por-que-funciona"
+      },
+      {
+        "title": "Resolver paso a paso",
+        "fragment": "tema-3-resolver-paso-a-paso"
+      },
+      {
+        "title": "Problemas con valor inicial",
+        "fragment": "tema-4-problemas-con-valor-inicial"
+      },
+      {
+        "title": "Aplicación real — circuito RL y reconocer el método",
+        "fragment": "tema-5-aplicacion-real-circuito-rl-y-reconocer-el-metodo"
+      }
+    ],
+    "4": [
+      {
+        "title": "Qué es una ecuación exacta y la prueba de exactitud",
+        "fragment": "tema-1-que-es-una-ecuacion-exacta-y-la-prueba-de-exactitud"
+      },
+      {
+        "title": "Construir la función potencial paso a paso",
+        "fragment": "tema-2-construir-la-funcion-potencial-paso-a-paso"
+      },
+      {
+        "title": "Problemas con valor inicial exactos",
+        "fragment": "tema-3-problemas-con-valor-inicial-exactos"
+      },
+      {
+        "title": "Reconocer cuándo NO es exacta",
+        "fragment": "tema-4-reconocer-cuando-no-es-exacta"
+      }
+    ],
+    "5": [
+      {
+        "title": "La ecuación característica",
+        "fragment": "tema-1-la-ecuacion-caracteristica"
+      },
+      {
+        "title": "Caso 1 — raíces reales distintas",
+        "fragment": "tema-2-caso-1-raices-reales-distintas"
+      },
+      {
+        "title": "Caso 2 — raíz real repetida",
+        "fragment": "tema-3-caso-2-raiz-real-repetida"
+      },
+      {
+        "title": "Caso 3 — raíces complejas conjugadas",
+        "fragment": "tema-4-caso-3-raices-complejas-conjugadas"
+      },
+      {
+        "title": "Problemas con dos condiciones iniciales",
+        "fragment": "tema-5-problemas-con-dos-condiciones-iniciales"
+      }
+    ],
+    "6": [
+      {
+        "title": "La estructura de la solución",
+        "fragment": "tema-1-la-estructura-de-la-solucion"
+      },
+      {
+        "title": "Elegir la forma de la solución particular",
+        "fragment": "tema-2-elegir-la-forma-de-la-solucion-particular"
+      },
+      {
+        "title": "Resolver paso a paso",
+        "fragment": "tema-3-resolver-paso-a-paso"
+      },
+      {
+        "title": "El caso de traslape (multiplicar por x)",
+        "fragment": "tema-4-el-caso-de-traslape-multiplicar-por-x"
       }
     ]
   },

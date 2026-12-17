@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1641,
+  "currentTopics": 1683,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1641,
+  "provisionalTopics": 1683,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -474,12 +474,12 @@
    "id": "circuitos-i",
    "asset": "content/curriculum-stacks/circuitos-i.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 20,
+   "currentTopicCount": 26,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 20,
-   "moduleCount": 4,
+   "topicCount": 26,
+   "moduleCount": 6,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -507,6 +507,18 @@
      "kind": "current",
      "title": null,
      "topicCount": 5
+    },
+    {
+     "id": "4",
+     "kind": "current",
+     "title": null,
+     "topicCount": 3
+    },
+    {
+     "id": "5",
+     "kind": "current",
+     "title": null,
+     "topicCount": 3
     }
    ]
   },
@@ -950,11 +962,11 @@
    "id": "control-2",
    "asset": "content/curriculum-stacks/control-2.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 12,
+   "currentTopicCount": 30,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 12,
+   "topicCount": 30,
    "moduleCount": 12,
    "bookCount": 0,
    "courseCount": 0,
@@ -970,61 +982,61 @@
      "id": "1",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 4
     },
     {
      "id": "2",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 4
     },
     {
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 3
     },
     {
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 3
     },
     {
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 3
     },
     {
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 3
     },
     {
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "9",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "11",
@@ -1174,12 +1186,12 @@
    "id": "ecuaciones-diferenciales",
    "asset": "content/curriculum-stacks/ecuaciones-diferenciales.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 16,
+   "currentTopicCount": 34,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 16,
-   "moduleCount": 3,
+   "topicCount": 34,
+   "moduleCount": 7,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -1201,6 +1213,30 @@
      "kind": "current",
      "title": null,
      "topicCount": 6
+    },
+    {
+     "id": "3",
+     "kind": "current",
+     "title": null,
+     "topicCount": 5
+    },
+    {
+     "id": "4",
+     "kind": "current",
+     "title": null,
+     "topicCount": 4
+    },
+    {
+     "id": "5",
+     "kind": "current",
+     "title": null,
+     "topicCount": 5
+    },
+    {
+     "id": "6",
+     "kind": "current",
+     "title": null,
+     "topicCount": 4
     }
    ]
   },

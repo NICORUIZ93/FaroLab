@@ -28,6 +28,14 @@ y = y_h + y_p
 
 donde \(y_h\) es la solución general de la ecuación homogénea asociada (la del capítulo 5, con \(f=0\)) y \(y_p\) es **una** solución particular cualquiera de la ecuación completa. La razón: al sustituir \(y_h+y_p\), la parte \(y_h\) aporta \(0\) y \(y_p\) aporta \(f(x)\).
 
+#### Ejemplos
+
+```pasos
+titulo: Separar homogénea y particular
+paso: Para \(y'' - 3y' + 2y = e^{3x}\): homogénea \(r^{2}-3r+2=0 \to r=1,2\), así \(y_h = C_1 e^{x} + C_2 e^{2x}\).
+paso: Falta sumar una particular \(y_p\) (tema siguiente): \(y = y_h + y_p\).
+```
+
 #### Comprueba que funciona
 
 Para \(y'' - 3y' + 2y = e^{3x}\), primero halla \(y_h\): la característica \(r^2-3r+2=0\) da \(r=1,2\), así \(y_h = C_1 e^{x} + C_2 e^{2x}\). Falta solo \(y_p\).
@@ -46,11 +54,23 @@ El método de **coeficientes indeterminados** propone para \(y_p\) una forma del
 
 Se sustituye la forma en la ecuación y se igualan coeficientes para hallar las constantes.
 
+#### Ejemplos
+
+```pasos
+titulo: Proponer la forma de \(y_p\)
+paso: Si \(f(x) = 4x^{2}\): \(y_p = Ax^{2} + Bx + C\).
+paso: Si \(f(x) = e^{3x}\) y 3 no es raíz: \(y_p = A e^{3x}\).
+```
+
 #### Comprueba que funciona
 
 Si \(f(x) = 4x^{2}\), propón \(y_p = Ax^{2} + Bx + C\) (polinomio completo de grado 2, aunque falten términos en \(f\)). Si \(f(x)=e^{3x}\), propón \(y_p = Ae^{3x}\).
 
 ### Tema 3: Resolver paso a paso · Intermedio · 40 min
+
+#### Explicación
+
+Con la solución homogénea ya hallada, se propone \(y_p\) del tipo de \(f(x)\), se sustituye en la ecuación completa y se despejan los coeficientes igualando término a término.
 
 #### Ejemplos
 

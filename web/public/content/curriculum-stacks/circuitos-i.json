@@ -253,6 +253,88 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "El capacitor",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-el-capacitor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El inductor",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-el-inductor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Combinaciones en serie y en paralelo",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-combinaciones-en-serie-y-en-paralelo"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "La constante de tiempo y la respuesta natural",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-la-constante-de-tiempo-y-la-respuesta-natural"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La respuesta al escalón",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-la-respuesta-al-escalon"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reconocer y resolver un circuito de primer orden",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-reconocer-y-resolver-un-circuito-de-primer-orden"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

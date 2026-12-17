@@ -25,15 +25,48 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Muestreo, retención ZOH y función de transferencia discreta G(z) · Fundamentos · 2,5 h",
+     "title": "Muestreo y el teorema de Nyquist",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-muestreo-retencion-zoh-y-funcion-de-transferencia-discreta-g-z-fundamentos-2-5-h"
+      "fragment": "tema-1-muestreo-y-el-teorema-de-nyquist"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El retenedor de orden cero (ZOH)",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 2,
+      "fragment": "tema-2-el-retenedor-de-orden-cero-zoh"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El mapeo \\(z = e^{sT_s}\\) y la estabilidad",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-el-mapeo-z-e-st-s-y-la-estabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Obtener \\(G(z)\\) paso a paso",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-obtener-g-z-paso-a-paso"
      },
      "sources": [],
      "courseSources": []
@@ -44,15 +77,26 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Estabilidad en el plano z y Criterio de Jury",
+     "title": "Qué dice la posición de un polo discreto",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-estabilidad-en-el-plano-z-y-criterio-de-jury"
+      "fragment": "tema-1-que-dice-la-posicion-de-un-polo-discreto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El criterio de Jury para grado 2",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-el-criterio-de-jury-para-grado-2"
      },
      "sources": [],
      "courseSources": []
@@ -63,15 +107,48 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Discretización (Euler, Tustin) y PID digital con Anti-Windup · Aplicación · 2,5 h",
+     "title": "Euler hacia atrás",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-discretizacion-euler-tustin-y-pid-digital-con-anti-windup-aplicacion-2-5-h"
+      "fragment": "tema-1-euler-hacia-atras"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La transformación bilineal de Tustin",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-la-transformacion-bilineal-de-tustin"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El PID digital",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-el-pid-digital"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Anti-windup por clamping",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-anti-windup-por-clamping"
      },
      "sources": [],
      "courseSources": []
@@ -82,15 +159,37 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Espacio de estados continuo y discreto (A, B, C, D) · Aplicación · 2,5 h",
+     "title": "Variables de estado",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 1,
-      "fragment": "tema-1-espacio-de-estados-continuo-y-discreto-a-b-c-d-aplicacion-2-5-h"
+      "fragment": "tema-1-variables-de-estado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "De (A,B,C,D) a G(s) y los autovalores",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-de-a-b-c-d-a-g-s-y-los-autovalores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El modelo discreto",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-el-modelo-discreto"
      },
      "sources": [],
      "courseSources": []
@@ -101,15 +200,37 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Solución temporal y matriz de transición de estados \\(e^{At}\\)",
+     "title": "Qué es la matriz de transición",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-solucion-temporal-y-matriz-de-transicion-de-estados-e-at"
+      "fragment": "tema-1-que-es-la-matriz-de-transicion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Calcular \\(e^{At}\\)",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-calcular-e-at"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La matriz de transición discreta",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-la-matriz-de-transicion-discreta"
      },
      "sources": [],
      "courseSources": []
@@ -120,15 +241,37 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Controlabilidad, observabilidad y ubicación de polos (Ackermann) · Integración · 2,5 h",
+     "title": "Controlabilidad",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-controlabilidad-observabilidad-y-ubicacion-de-polos-ackermann-integracion-2-5-h"
+      "fragment": "tema-1-controlabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Observabilidad",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-observabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ubicación de polos por realimentación de estados",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-ubicacion-de-polos-por-realimentacion-de-estados"
      },
      "sources": [],
      "courseSources": []
@@ -139,15 +282,37 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Observadores de estado y Principio de Separación · Integración · 2,5 h",
+     "title": "El observador de Luenberger",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-observadores-de-estado-y-principio-de-separacion-integracion-2-5-h"
+      "fragment": "tema-1-el-observador-de-luenberger"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Diseñar L",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-disenar-l"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El principio de separación",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-el-principio-de-separacion"
      },
      "sources": [],
      "courseSources": []
@@ -158,15 +323,26 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Control Óptimo Cuadrático (LQR) · Experto · 2,5 h",
+     "title": "El costo cuadrático y la ecuación de Riccati",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-control-optimo-cuadratico-lqr-experto-2-5-h"
+      "fragment": "tema-1-el-costo-cuadratico-y-la-ecuacion-de-riccati"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Robustez del LQR",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 2,
+      "fragment": "tema-2-robustez-del-lqr"
      },
      "sources": [],
      "courseSources": []
@@ -177,15 +353,26 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Estimación Óptima y Filtro de Kalman · Experto · 2,5 h",
+     "title": "El ciclo predicción-actualización",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-estimacion-optima-y-filtro-de-kalman-experto-2-5-h"
+      "fragment": "tema-1-el-ciclo-prediccion-actualizacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "LQG = LQR + Kalman",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 2,
+      "fragment": "tema-2-lqg-lqr-kalman"
      },
      "sources": [],
      "courseSources": []
@@ -196,15 +383,26 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Método algebraico y asignación polinomial (Ecuación Diofántica)",
+     "title": "La ecuación diofántica",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-metodo-algebraico-y-asignacion-polinomial-ecuacion-diofantica"
+      "fragment": "tema-1-la-ecuacion-diofantica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Coprimalidad y estabilidad interna",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 2,
+      "fragment": "tema-2-coprimalidad-y-estabilidad-interna"
      },
      "sources": [],
      "courseSources": []
@@ -218,12 +416,12 @@
    "topicCount": 1,
    "topics": [
     {
-     "title": "Proyecto integrador de Control Digital y Moderno",
+     "title": "El ciclo completo de validación",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-proyecto-integrador-de-control-digital-y-moderno"
+      "fragment": "tema-1-el-ciclo-completo-de-validacion"
      },
      "sources": [],
      "courseSources": []

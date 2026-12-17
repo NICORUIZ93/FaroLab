@@ -34,6 +34,14 @@ a r^{2} + b r + c = 0 .
 
 Sus raíces \(r\) deciden la forma de la solución. Hay **tres casos** según el discriminante \(b^{2}-4ac\): dos raíces reales distintas, una raíz real repetida, o dos raíces complejas conjugadas.
 
+#### Ejemplos
+
+```pasos
+titulo: Escribir la ecuación característica
+paso: \(y'' - 5y' + 6y = 0 \;\to\; r^{2} - 5r + 6 = 0\).
+paso: \(y'' + 4y = 0 \;\to\; r^{2} + 4 = 0\).
+```
+
 #### Comprueba que funciona
 
 Para \(y'' - 5y' + 6y = 0\), escribe la característica \(r^{2} - 5r + 6 = 0\). Para \(y'' + 4y = 0\), es \(r^{2} + 4 = 0\).

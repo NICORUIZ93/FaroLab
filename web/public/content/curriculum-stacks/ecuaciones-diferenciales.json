@@ -201,6 +201,236 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "3",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Qué es una ecuación lineal de primer orden",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 1,
+      "fragment": "tema-1-que-es-una-ecuacion-lineal-de-primer-orden"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El factor integrante y por qué funciona",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-el-factor-integrante-y-por-que-funciona"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Resolver paso a paso",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-resolver-paso-a-paso"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Problemas con valor inicial",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-problemas-con-valor-inicial"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Aplicación real — circuito RL y reconocer el método",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 5,
+      "fragment": "tema-5-aplicacion-real-circuito-rl-y-reconocer-el-metodo"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Qué es una ecuación exacta y la prueba de exactitud",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-que-es-una-ecuacion-exacta-y-la-prueba-de-exactitud"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Construir la función potencial paso a paso",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-construir-la-funcion-potencial-paso-a-paso"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Problemas con valor inicial exactos",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-problemas-con-valor-inicial-exactos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Reconocer cuándo NO es exacta",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-reconocer-cuando-no-es-exacta"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "La ecuación característica",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-la-ecuacion-caracteristica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Caso 1 — raíces reales distintas",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-caso-1-raices-reales-distintas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Caso 2 — raíz real repetida",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-caso-2-raiz-real-repetida"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Caso 3 — raíces complejas conjugadas",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-caso-3-raices-complejas-conjugadas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Problemas con dos condiciones iniciales",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-problemas-con-dos-condiciones-iniciales"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "La estructura de la solución",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-la-estructura-de-la-solucion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Elegir la forma de la solución particular",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-elegir-la-forma-de-la-solucion-particular"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Resolver paso a paso",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-resolver-paso-a-paso"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El caso de traslape (multiplicar por x)",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-el-caso-de-traslape-multiplicar-por-x"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
