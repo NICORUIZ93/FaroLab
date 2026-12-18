@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 5, con `docker compose up -d` en la raíz. Usa tres terminales en la carpeta `reparto-ms`: una para `./gradlew :conductores-service:bootRun --args='--spring.profiles.active=caos'`, otra para `./gradlew :pedidos-service:bootRun` y otra para los `curl`. Cada vez que cambies un archivo de `pedidos-service`, detén ese servicio con Ctrl+C y vuelve a arrancarlo.
 
+**Vienes de:** [Módulo 5: API Gateway](/curso/spring-microservices/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

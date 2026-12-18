@@ -2,6 +2,8 @@
 
 **Objetivo:** blindar `reparto-ms` (`pedidos-service` y `conductores-service`) con arquitectura **Zero-Trust** en **Spring Boot 4.2** y **Java 25**: cada microservicio valida su propio JWT con JWKS, bloquea lecturas cruzadas entre usuarios (BOLA), propaga el token con Token Relay en `RestClient` y cifra el tráfico interno con mTLS recargable en caliente.
 
+**Vienes de:** [Módulo 6: Resiliencia](/curso/spring-microservices/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Integración · 20 min

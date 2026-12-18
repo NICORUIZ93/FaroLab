@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Para los temas 5 y 6 necesitas Docker instalado y corriendo. La arquitectura hexagonal, otra forma de separar el código, se estudia en el curso Clean Code; aquí los módulos son simplemente paquetes.
 
+**Vienes de:** [Módulo 21: Spring Security II](/curso/spring-boot/21).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

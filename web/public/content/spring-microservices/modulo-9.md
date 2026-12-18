@@ -2,6 +2,8 @@
 
 **Objetivo:** eliminar las escrituras duales entre PostgreSQL y Kafka en `pedidos-service` (`reparto-ms`) con **Spring Boot 4.2** y **Java 25**, guardando el pedido y su evento en una sola transacción local (**Transactional Outbox**), probándolo **en caliente** con `./gradlew bootRun` + `curl`, y publicando cambios desde el WAL de PostgreSQL con **Debezium CDC** sin desbordar el disco.
 
+**Vienes de:** [Módulo 8: Observabilidad distribuida: métricas, trazas y logs](/curso/spring-microservices/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

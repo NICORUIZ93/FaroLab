@@ -4,6 +4,8 @@
 
 Necesitas un clúster local con un controlador de Ingress (capítulo 10, tema 1) y `kubectl`. Instalas **Helm** en el tema 1. Trabajas en `~/labs/kubernetes/aurora/tls`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3, Traefik 3.7, Helm 4.3 y cert-manager 1.21 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 10: Ingress y Gateway API: una entrada HTTP para todo el clúster](/curso/kubernetes/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Instalar cert-manager con Helm · Intermedio · 35 min

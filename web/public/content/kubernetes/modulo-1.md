@@ -4,6 +4,8 @@
 
 Necesitas un clúster local funcionando y `kubectl` (capítulo 0, tema 2). Trabajas en `~/labs/kubernetes/aurora/pods`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 0: Qué es Kubernetes, tu clúster local y tu primer despliegue](/curso/kubernetes/0).
+
 ## Aprende construyendo
 
 ### Tema 1: El Pod y su manifiesto · Básico · 40 min

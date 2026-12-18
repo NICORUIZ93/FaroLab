@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/organizar`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 5: Probes, recursos y QoS: Pods sanos y bien dimensionados](/curso/kubernetes/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Namespaces: espacios separados dentro del clúster · Básico · 35 min

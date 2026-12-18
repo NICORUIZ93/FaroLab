@@ -1,5 +1,7 @@
 # Módulo 6: Subconsultas, EXISTS y consultas legibles con CTEs (WITH y recursivas)
 
+**Vienes de:** [Módulo 5: Combinar tablas a fondo: INNER JOIN, LEFT JOIN, self-join y trampas de multiplicación](/curso/sql/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Subconsultas con EXISTS frente a IN (y la trampa de NOT IN con NULL) · Intermedio · 45 min

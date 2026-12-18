@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/entrada`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 (k3s, con su controlador **Traefik 3.7**) al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 9: Jobs, CronJobs, DaemonSets, contenedores init y sidecars](/curso/kubernetes/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Ingress: rutas por dominio y por ruta · Intermedio · 45 min

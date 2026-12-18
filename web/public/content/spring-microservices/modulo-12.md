@@ -2,6 +2,8 @@
 
 **Objetivo:** evolucionar APIs HTTP y eventos Kafka en **`reparto-ms`** sin caídas ni despliegues sincronizados mediante el patrón **Expand & Contract** en **Spring Boot 4.2** y **Java 25**, probándolo **en caliente** con `./gradlew bootRun` + `curl`, y operar un protocolo seguro de reproceso (*Replay*) desde una **Dead Letter Topic (DLT)**.
 
+**Vienes de:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

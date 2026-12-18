@@ -1,5 +1,7 @@
 # Módulo 12: Seguridad SQL, backups verificados y migraciones sin caídas (Expand & Contract)
 
+**Vienes de:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Prevenir SQL Injection y aplicar principio de mínimo privilegio · Avanzado · 45 min

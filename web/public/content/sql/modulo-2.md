@@ -1,5 +1,7 @@
 # Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE
 
+**Vienes de:** [Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT](/curso/sql/1).
+
 ## Aprende construyendo
 
 ### Tema 1: Entender NULL: por qué = NULL nunca funciona y cómo usar IS NULL y COALESCE · Básico · 40 min

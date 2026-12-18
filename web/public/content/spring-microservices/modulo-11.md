@@ -2,6 +2,8 @@
 
 **Objetivo:** coordinar transacciones de negocio que cruzan `pedidos-service`, `conductores-service` y `pagos-service` en **`reparto-ms`** con **Spring Boot 4.2** y **Java 25** mediante el patrón **Saga**, diseñando acciones compensatorias idempotentes que liberen al conductor reservado cuando un cobro falla y probándolo **en caliente** con `./gradlew bootRun` + `curl`.
 
+**Vienes de:** [Módulo 10: Consumidores idempotentes y deduplicación transaccional](/curso/spring-microservices/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

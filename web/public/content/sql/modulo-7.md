@@ -1,5 +1,7 @@
 # Módulo 7: Funciones de ventana (Window Functions): ranking, acumulados y LAG/LEAD
 
+**Vienes de:** [Módulo 6: Subconsultas, EXISTS y consultas legibles con CTEs (WITH y recursivas)](/curso/sql/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es OVER (PARTITION BY): calcular agregados sin colapsar filas · Avanzado · 50 min

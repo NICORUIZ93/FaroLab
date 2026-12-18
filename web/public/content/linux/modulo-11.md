@@ -1,5 +1,7 @@
 # Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría
 
+**Vienes de:** [Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos](/curso/linux/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Firewall en Linux (ufw y nftables): política «denegar todo por defecto» · Avanzado · 40 min

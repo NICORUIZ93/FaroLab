@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en `~/reparto-api` (capítulo 5), con Docker abierto. En el tema 6 se usa `jq` para sacar el token del JSON (instálalo con `winget install jqlang.jq`, `brew install jq` o `sudo apt install jq`).
 
+**Vienes de:** [Módulo 5: Pruebas en Spring Boot](/curso/spring-boot/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

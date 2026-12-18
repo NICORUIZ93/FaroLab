@@ -6,6 +6,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 7. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa, reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta los `curl` en otra terminal (con `-u operador:operador123`, como en el capítulo 7). De los logs de `bootRun` se muestran solo las líneas que importan.
 
+**Vienes de:** [Módulo 7: Configuración tipada y observabilidad](/curso/spring-boot/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

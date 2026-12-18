@@ -1,5 +1,7 @@
 # Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT
 
+**Vienes de:** [Módulo 0: Qué es una base de datos, tablas y tus primeros datos en SQLite](/curso/sql/0).
+
 ## Aprende construyendo
 
 ### Tema 1: Condiciones con WHERE, AND, OR y paréntesis obligatorios · Básico · 40 min

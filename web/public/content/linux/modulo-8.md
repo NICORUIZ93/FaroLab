@@ -1,5 +1,7 @@
 # Módulo 8: Scripting Bash profesional: variables, funciones, bucles y modo estricto
 
+**Vienes de:** [Módulo 7: SSH profesional: llaves Ed25519, ~/.ssh/config, SCP/rsync y túneles seguros](/curso/linux/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Modo estricto (set -euo pipefail) y entrecomillado seguro "$var" · Intermedio · 45 min

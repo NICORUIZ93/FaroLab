@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 2. Kafka se agrega al `compose.yaml` de la raíz; sus herramientas vienen dentro del contenedor y se ejecutan con `docker compose exec kafka /opt/kafka/bin/...` desde la raíz de `reparto-ms`.
 
+**Vienes de:** [Módulo 2: Comunicación síncrona](/curso/spring-microservices/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

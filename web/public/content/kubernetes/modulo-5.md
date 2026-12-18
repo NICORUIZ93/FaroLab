@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/salud`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 4: ConfigMaps y Secrets: la configuración fuera de la imagen](/curso/kubernetes/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Readiness: recibir tráfico solo cuando está listo · Intermedio · 40 min

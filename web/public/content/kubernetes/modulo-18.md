@@ -4,6 +4,8 @@
 
 Necesitas un clúster local, `kubectl`, Helm (capítulo 15), Kustomize (capítulo 16) y `git`. Trabajas en `~/labs/kubernetes/aurora/gitops`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3, Argo CD 3.6.6 y Gitea 28.4 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 17: Observabilidad y depuración](/curso/kubernetes/17).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es GitOps e instalar Argo CD · Intermedio · 40 min

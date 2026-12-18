@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en el proyecto `~/reparto-api` del capítulo 0. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y ejecuta los comandos desde esa carpeta. Para que un cambio se vea, detén la aplicación (`Ctrl+C`) y vuelve a arrancarla.
 
+**Vienes de:** [Módulo 0: Spring Boot desde cero](/curso/spring-boot/0).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

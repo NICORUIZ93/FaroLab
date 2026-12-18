@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/datos`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 (k3s) al ejecutar el ejemplo; el nombre de la StorageClass por defecto cambia según tu clúster.
 
+**Vienes de:** [Módulo 6: Namespaces, etiquetas, cuotas y límites: ordenar un clúster compartido](/curso/kubernetes/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Volúmenes efímeros: lo que muere con el Pod · Básico · 35 min

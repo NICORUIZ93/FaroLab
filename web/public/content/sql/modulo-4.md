@@ -1,5 +1,7 @@
 # Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas
 
+**Vienes de:** [Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING](/curso/sql/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Por qué no meter todo en una tabla gigante (1FN, 2FN y 3FN sin fórmulas raras) · Intermedio · 50 min

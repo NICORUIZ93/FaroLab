@@ -6,6 +6,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (la base de datos de desarrollo y las pruebas lo usan). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los comandos desde la carpeta del proyecto.
 
+**Vienes de:** [Módulo 26: Calidad automática: Spotless, Checkstyle y SonarQube en CI](/curso/spring-boot/26).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

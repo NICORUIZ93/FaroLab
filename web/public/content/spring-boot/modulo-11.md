@@ -7,6 +7,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 10. RabbitMQ corre en Docker: lo agregas a `compose.yaml` y Spring Boot lo arranca con la aplicación. Los comandos `docker compose exec rabbitmq rabbitmqctl …` se ejecutan desde la carpeta `reparto-api`, con la aplicación encendida (`./gradlew bootRun --args='--spring.profiles.active=dev'`).
 
+**Vienes de:** [Módulo 10: Concurrencia](/curso/spring-boot/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

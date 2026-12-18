@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 93 % → 100 %** — Cierras el sistema completo con el `Dockerfile` no-root, el archivo `docker-compose.yml` completo, la secuencia completa de arranque, un runbook seguro de datos y los controles obligatorios antes de evaluar AWS.
 
+**Vienes de:** [Módulo 6: Integración, pruebas y CI](/curso/farologistica-360/6).
+
 ### Tema 1: Arquitectura local con Floci · Experto · 40 min
 
 #### Explicación

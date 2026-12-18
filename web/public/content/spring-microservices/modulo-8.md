@@ -2,6 +2,8 @@
 
 **Objetivo:** diagnosticar latencias y fallos a través de `gateway-service`, `pedidos-service` y `conductores-service` en **`reparto-ms`** con **Spring Boot 4.2** y **Java 25**, uniendo trazas distribuidas OpenTelemetry (`traceparent` W3C), métricas RED y de negocio con cardinalidad acotada, y logs ECS JSON con alertas basadas en SLO.
 
+**Vienes de:** [Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS](/curso/spring-microservices/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Integración · 15 min

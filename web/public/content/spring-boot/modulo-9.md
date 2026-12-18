@@ -7,6 +7,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 8 y una carpeta nueva, `servicio-zonas`, al lado de `reparto-api`. Necesitas tres terminales: una para el servicio de zonas, otra para `./gradlew bootRun` y otra para los `curl`. Cuando un ejemplo dice `java ServicioZonas.java lento 5`, detén el servicio con Ctrl+C y vuelve a arrancarlo así.
 
+**Vienes de:** [Módulo 8: AOP, eventos y tareas programadas](/curso/spring-boot/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

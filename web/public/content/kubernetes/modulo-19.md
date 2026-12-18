@@ -4,6 +4,8 @@
 
 Necesitas un clúster local con controlador de Ingress y metrics-server, `kubectl` (capítulos 0, 10 y 14) y `curl`. Trabajas en `~/labs/kubernetes/aurora/final`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 (k3s con Traefik) al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 18: GitOps con Argo CD](/curso/kubernetes/18).
+
 ## Aprende construyendo
 
 ### Tema 1: La arquitectura y la base de datos · Experto · 50 min

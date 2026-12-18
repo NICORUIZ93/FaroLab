@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/rbac`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 11: TLS automático con cert-manager](/curso/kubernetes/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Identidad: usuarios, ServiceAccounts y tokens · Intermedio · 40 min

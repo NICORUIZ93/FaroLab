@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2, `jq` y `zip` (capítulo 0 y módulo 4). El «Pu
 
 > **Dos cosas que debes saber de Lambda en Floci:** cada función corre en **su propio contenedor Docker** (por eso el archivo de Compose monta el socket de Docker), y la **primera** vez que se invoca una función tarda unos segundos mientras Floci descarga la imagen del lenguaje y arranca el contenedor. Las siguientes llamadas son rápidas. En AWS real pasa algo parecido, y se llama **arranque en frío** (*cold start*).
 
+**Vienes de:** [Módulo 6: Secrets Manager y SSM: secretos y configuración](/curso/cloud/6).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está. El bloque también crea el **rol** que usarán las funciones (módulo 5): Lambda exige uno para ejecutar tu código.

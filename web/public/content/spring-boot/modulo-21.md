@@ -6,6 +6,8 @@
 
 **Para practicar:** dos proyectos nuevos, uno al lado del otro: `reparto-auth` (el servidor de autorización) y `reparto-api` (la API, mismo nombre y paquete del curso), generados como dice el tema 1; guarda el `reparto-api` del capítulo 12 en otra carpeta. Usa tres terminales: una por aplicación (`./gradlew bootRun` en cada carpeta) y otra para los `curl`. El token dura 5 minutos: si te sale 401 sin razón, pide otro.
 
+**Vienes de:** [Módulo 20: Integración con IA y modelos LLM locales (Ollama)](/curso/spring-boot/20).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

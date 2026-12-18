@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en `~/reparto-api` (capítulo 4), con Docker abierto: Testcontainers lo usa para crear una base de datos nueva en cada ejecución de las pruebas. Las pruebas van en `src/test/java`, en el mismo paquete que la clase que prueban.
 
+**Vienes de:** [Módulo 4: Spring Data JPA](/curso/spring-boot/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

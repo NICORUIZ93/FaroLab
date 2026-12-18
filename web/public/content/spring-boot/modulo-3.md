@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en `~/reparto-api` (capítulo 2). Necesitas Docker: instala **Docker Desktop** (Windows y macOS) o Docker Engine con el plugin de Compose (Linux) y comprueba con `docker compose version`. Docker debe estar abierto cuando arranques la aplicación.
 
+**Vienes de:** [Módulo 2: Spring Web MVC](/curso/spring-boot/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2, `jq` y `zip` (capítulo 0 y módulo 4). El «Pu
 
 > **La dirección de la API en Floci:** en AWS real la API vive en `https://<id>.execute-api.<región>.amazonaws.com/<ruta>`. En Floci se usa una dirección equivalente que no necesita configurar nombres de dominio: `http://localhost:4566/restapis/<id>/<etapa>/_user_request_/<ruta>`. Todo lo demás (rutas, integraciones, etapas) funciona igual que en AWS.
 
+**Vienes de:** [Módulo 7: Lambda: funciones sin servidores](/curso/cloud/7).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci, las cuatro variables de la AWS CLI y el **rol** que usarán las funciones (módulo 5).

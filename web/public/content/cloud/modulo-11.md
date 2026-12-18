@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2 y `zip` (capítulo 0). El «Punto de partida» l
 
 > **Qué hace Floci aquí y qué no:** Floci ejecuta de verdad los estados `Pass`, `Choice`, `Wait`, `Succeed`, `Fail`, `Task` (con Lambda y con las integraciones de SQS y DynamoDB), `Parallel` y `Map`, con `Retry` y `Catch`, y guarda el historial de cada ejecución. Valida la estructura de la definición (rechaza una transición a un estado que no existe) pero **no comprueba** que el rol exista: AWS real sí lo haría.
 
+**Vienes de:** [Módulo 10: CloudFormation: tu infraestructura escrita en un archivo](/curso/cloud/10).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, Floci, las cuatro variables de la AWS CLI y **dos roles** (módulo 5): uno que Step Functions asume para ejecutar el flujo y otro para las funciones Lambda.

@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 85 % → 93 %** — Escribes la suite completa de pruebas automatizadas en Java y Flutter, implementas los dos scripts de aceptación en vivo contra contenedores reales (`verify-live.sh` y `verify-cloud-local.sh`) y configuras el pipeline CI completo.
 
+**Vienes de:** [Módulo 5: Evidencias y procesamiento con S3, SQS y Floci](/curso/farologistica-360/5).
+
 ### Tema 1: Pruebas de contrato e integración · Integración · 40 min
 
 #### Explicación

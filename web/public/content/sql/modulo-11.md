@@ -1,5 +1,7 @@
 # Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento
 
+**Vienes de:** [Módulo 10: Vistas (VIEW), Triggers de auditoría y funciones/procedimientos](/curso/sql/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Columnas JSON / JSONB para atributos variables de productos · Avanzado · 50 min

@@ -1,5 +1,7 @@
 # Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)
 
+**Vienes de:** [Módulo 4: Procesos, señales, memoria y monitoreo en tiempo real](/curso/linux/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Empaquetar y verificar respaldos con tar y huellas SHA-256 · Intermedio · 40 min

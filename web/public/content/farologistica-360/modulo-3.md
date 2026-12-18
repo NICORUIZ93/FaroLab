@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 45 % → 60 %** — Creas desde cero la aplicación Angular `farologistica-portal`, conectas Keycloak con `keycloak-js` (`PKCE S256`), implementas señales reactivas para carga/error/vacío y construyes el tablero accesible completo para crear y asignar pedidos en pantalla.
 
+**Vienes de:** [Módulo 2: Backend seguro con Spring Boot y PostgreSQL](/curso/farologistica-360/2).
+
 ### Tema 1: Tablero de despacho y búsqueda · Aplicación · 40 min
 
 #### Explicación

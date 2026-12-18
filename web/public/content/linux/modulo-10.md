@@ -1,5 +1,7 @@
 # Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos
 
+**Vienes de:** [Módulo 9: systemd, servicios en producción y logs centralizados con journalctl](/curso/linux/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs · Intermedio · 40 min

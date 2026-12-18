@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/config`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 3: Services y DNS: una dirección estable para Pods que cambian](/curso/kubernetes/3).
+
 ## Aprende construyendo
 
 ### Tema 1: ConfigMaps como variables de entorno · Básico · 40 min

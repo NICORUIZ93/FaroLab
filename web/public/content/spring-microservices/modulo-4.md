@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 3, con `docker compose up -d` hecho. Desde este capítulo hay cinco procesos: empaqueta todo con `./gradlew bootJar` y arranca cada uno con `java -jar` en su propia terminal, siempre desde la raíz de `reparto-ms`.
 
+**Vienes de:** [Módulo 3: Comunicación asíncrona con eventos](/curso/spring-microservices/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

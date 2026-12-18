@@ -2,6 +2,8 @@
 
 **Objetivo:** automatizar las reglas de arquitectura de `reparto-ms` con **ArchUnit 1.4.1** sobre **Java 25** y **Spring Boot 4.2** para impedir en cada ejecución de CI que el dominio importe capas web o que un controlador salte al repositorio JPA, verificando en vivo una violación real provocada.
 
+**Vienes de:** [Módulo 14: Decisiones de arquitectura (ADR) y diagramas C4 en Git](/curso/spring-microservices/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

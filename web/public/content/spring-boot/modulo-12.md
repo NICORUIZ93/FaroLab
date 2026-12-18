@@ -7,6 +7,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 11. Kafka se agrega a `compose.yaml`; las herramientas de línea de comandos de Kafka vienen dentro del contenedor y se ejecutan con `docker compose exec kafka /opt/kafka/bin/...` desde la carpeta `reparto-api`.
 
+**Vienes de:** [Módulo 11: Mensajería con RabbitMQ](/curso/spring-boot/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

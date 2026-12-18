@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 10 % → 25 %** — Implementas el dominio completo en JPA, las tablas de auditoría e idempotencia, el microservicio mínimo de conductores, los DTOs REST y la traducción centralizada de errores HTTP.
 
+**Vienes de:** [Módulo 0: Producto, operación y alcance](/curso/farologistica-360/0).
+
 ### Tema 1: Modelo de dominio y propiedad de datos · Fundamentos · 35 min
 
 #### Explicación

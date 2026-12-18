@@ -1,5 +1,7 @@
 # Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks
 
+**Vienes de:** [Módulo 8: Índices B-Tree, compuestos, covering y lectura de EXPLAIN QUERY PLAN](/curso/sql/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Propiedades ACID y transacciones atómicas (BEGIN / COMMIT / ROLLBACK) · Intermedio · 50 min

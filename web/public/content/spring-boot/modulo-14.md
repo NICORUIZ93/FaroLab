@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Deja la aplicación corriendo en una terminal (`./gradlew bootRun`) y ejecuta los `curl` en otra. Después de cambiar un archivo, detén la aplicación con Ctrl+C y vuelve a arrancarla.
 
+**Vienes de:** [Módulo 13: Spring Batch](/curso/spring-boot/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

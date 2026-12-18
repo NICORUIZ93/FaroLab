@@ -1,5 +1,7 @@
 # Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING
 
+**Vienes de:** [Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE](/curso/sql/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Funciones de agregación: COUNT, SUM, AVG, MIN y MAX · Intermedio · 45 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** construir consumidores **100 % idempotentes** en `pagos-service` (`reparto-ms`) con **Spring Boot 4.2** y **Java 25** para evitar cobros o asignaciones duplicadas ante reentregas *at-least-once* de Kafka o reintentos HTTP, probándolo **en caliente** con `./gradlew bootRun` + `curl` enviando el mismo `eventId` varias veces.
 
+**Vienes de:** [Módulo 9: Patrón Transactional Outbox y Debezium CDC](/curso/spring-microservices/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

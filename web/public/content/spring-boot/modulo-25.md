@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (paquete `co.reparto.api`) dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/spring-boot/aurora`.
 
+**Vienes de:** [Módulo 24: Lombok con criterio: qué genera, cuándo usarlo y cuándo preferir un record](/curso/spring-boot/24).
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y el problema: copiar campo por campo · Básico · 20 min

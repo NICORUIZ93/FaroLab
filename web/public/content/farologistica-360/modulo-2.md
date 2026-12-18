@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 25 % → 45 %** — Construyes los archivos `build.gradle.kts`, las clases principales, `PedidoController`, la configuración completa de Keycloak (`reparto-realm.json`), la seguridad por scopes y la comunicación mTLS entre servicios hasta ver responder las APIs en vivo.
 
+**Vienes de:** [Módulo 1: Dominio y contrato de la API](/curso/farologistica-360/1).
+
 ### Tema 1: Límites de servicio y persistencia · Aplicación · 45 min
 
 #### Explicación

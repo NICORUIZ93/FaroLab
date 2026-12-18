@@ -1,5 +1,7 @@
 # Módulo 6: Redes desde la terminal: puertos, DNS, HTTP con curl y diagnóstico
 
+**Vienes de:** [Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)](/curso/linux/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Puertos en escucha (ss / lsof) e interfaces de red (ip addr) · Intermedio · 40 min

@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/helm`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 y Helm 4.3.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 14: Escalado y ubicación: HPA, PDB, afinidad y taints](/curso/kubernetes/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es Helm: charts, repositorios y releases · Intermedio · 40 min

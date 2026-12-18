@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0); Kustomize viene incluido en `kubectl`. Trabajas en `~/labs/kubernetes/aurora/kustomize`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 (Kustomize 5.8) al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 15: Helm: paquetes de Kubernetes](/curso/kubernetes/15).
+
 ## Aprende construyendo
 
 ### Tema 1: La base: YAML normal y un kustomization.yaml · Intermedio · 35 min

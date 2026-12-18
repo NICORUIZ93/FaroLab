@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/spring-boot/aurora`.
 
+**Vienes de:** [Módulo 22: Spring Modulith y despliegue](/curso/spring-boot/22).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

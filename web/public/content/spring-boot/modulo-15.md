@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1; guarda el del capítulo 12 en otra carpeta. Deja la aplicación corriendo (`./gradlew bootRun`) y ejecuta los `curl` en otra terminal; después de cambiar un archivo, reiníciala. Los pedidos viven en memoria: al reiniciar vuelven a ser los tres del principio.
 
+**Vienes de:** [Módulo 14: Spring WebFlux](/curso/spring-boot/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

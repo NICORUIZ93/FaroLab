@@ -6,6 +6,8 @@ Necesitas Docker y la AWS CLI v2 (capítulo 0). El «Punto de partida» levanta 
 
 > **Qué hace Floci aquí y qué no:** Floci interpreta las plantillas de verdad: crea los recursos (colas, tablas, buckets, temas, parámetros), resuelve `!Ref`, `!Sub`, `!GetAtt`, `!ImportValue`, condiciones y mapeos, reemplaza lo que haya que reemplazar y hace **rollback** si algo falla. Es más permisivo que AWS en dos cosas que verás: no valida `AllowedValues` de un parámetro y no se queja de una referencia a algo que no existe. En AWS real ambas darían error: valida siempre tus plantillas allí.
 
+**Vienes de:** [Módulo 9: CloudWatch: registros, métricas y alarmas](/curso/cloud/9).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI.

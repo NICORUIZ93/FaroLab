@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 75 % → 85 %** — Implementas el aprovisionamiento completo de Floci (`bootstrap-cloud-local.sh`), `AwsLocalConfiguration`, el modelo Outbox (`EvidenciaPedido` + `EventoOutbox`), `EvidenciaService` con validación binaria real y el worker idempotente SQS.
 
+**Vienes de:** [Módulo 4: Aplicación Flutter para conductores](/curso/farologistica-360/4).
+
 ### Tema 1: Carga autorizada de evidencia en S3 · Integración · 45 min
 
 #### Explicación

@@ -4,6 +4,8 @@
 
 Necesitas Docker, la AWS CLI v2, `jq`, `zip` y `curl`. El «Punto de partida» levanta Floci desde cero, así que no necesitas haber hecho los módulos anteriores, pero **sí conviene haberlos entendido**: aquí no se explica cada pieza desde cero, se **reutilizan**. Cada tema te dice a qué módulo volver si algo no te suena. Trabajas en `~/labs/cloud/aurora/final`. Cada salida es la que dio Floci 2.7.0 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 13: Cognito: usuarios, inicio de sesión y tokens](/curso/cloud/13).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, Floci y las variables.

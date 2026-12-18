@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/despliegues`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 1: Pods: la unidad mínima, su ciclo de vida y cómo depurarlos](/curso/kubernetes/1).
+
 ## Aprende construyendo
 
 ### Tema 1: ReplicaSet y Deployment: quién mantiene vivas las réplicas · Básico · 40 min

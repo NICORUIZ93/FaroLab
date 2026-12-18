@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en `~/reparto-api` (capítulo 3), con Docker abierto. La base conserva los pedidos del capítulo 3; si tus números de pedido son distintos, usa los tuyos en los `curl`.
 
+**Vienes de:** [Módulo 3: Persistencia SQL con JdbcClient](/curso/spring-boot/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

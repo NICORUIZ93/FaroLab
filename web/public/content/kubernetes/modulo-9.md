@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/tareas`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 8: StatefulSets: identidad estable, disco por Pod y PostgreSQL](/curso/kubernetes/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Jobs: tareas que terminan · Intermedio · 40 min

@@ -6,6 +6,8 @@
 
 **Para practicar:** sigue en `~/reparto-api` (capítulo 1). Arranca siempre con el perfil `dev` para tener los pedidos de ejemplo: `./gradlew bootRun --args='--spring.profiles.active=dev'`. Los `curl` van en otra terminal. En Windows (PowerShell), escribe `curl.exe` y cambia las comillas simples del JSON por comillas dobles escapadas, o usa Git Bash.
 
+**Vienes de:** [Módulo 1: Inversión de control (IoC) y beans](/curso/spring-boot/1).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

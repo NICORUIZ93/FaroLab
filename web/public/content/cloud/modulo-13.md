@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2, `jq` y `zip` (capítulo 0). El «Punto de parti
 
 > **Qué hace Floci aquí y qué no:** Floci implementa Cognito de verdad: aplica la política de contraseñas, exige confirmar la cuenta, rechaza contraseñas malas, emite tokens JWT reales (con `email`, `sub` y `cognito:groups`), refresca sesiones, revoca tokens al cerrar sesión y publica las claves públicas (JWKS). **Una limitación:** el *autorizador JWT* de API Gateway (el que debería filtrar rutas solo con configurarlo) rechazó en las pruebas **incluso tokens válidos**, así que en este módulo la función Lambda comprueba el token ella misma preguntando a Cognito: es un patrón válido también en AWS real.
 
+**Vienes de:** [Módulo 12: RDS y ElastiCache: bases de datos y cachés administradas](/curso/cloud/12).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las variables.

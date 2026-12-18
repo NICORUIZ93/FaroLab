@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 1, con `docker compose up -d` hecho. Necesitas tres terminales en la raíz de `reparto-ms`: una por servicio y otra para los `curl`.
 
+**Vienes de:** [Módulo 1: Una base de datos por servicio](/curso/spring-microservices/1).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

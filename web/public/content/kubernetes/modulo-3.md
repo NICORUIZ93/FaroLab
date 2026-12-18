@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/servicios`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 (k3s) al ejecutar el ejemplo; las IP de tu clúster serán otras.
 
+**Vienes de:** [Módulo 2: ReplicaSets y Deployments: escalar, actualizar sin cortes y volver atrás](/curso/kubernetes/2).
+
 ## Aprende construyendo
 
 ### Tema 1: `ClusterIP`: la dirección estable dentro del clúster · Básico · 40 min

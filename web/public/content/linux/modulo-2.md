@@ -1,5 +1,7 @@
 # Módulo 2: Filtrar y transformar texto como un cirujano: grep, sed y awk
 
+**Vienes de:** [Módulo 1: Tuberías (pipes), redirecciones y la filosofía Unix](/curso/linux/1).
+
 ## Aprende construyendo
 
 ### Tema 1: Buscar patrones en logs y código con grep y expresiones regulares · Básico · 40 min

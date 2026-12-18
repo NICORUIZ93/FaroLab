@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/estado`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 7: Almacenamiento: volúmenes, PersistentVolumes, PVC y StorageClass](/curso/kubernetes/7).
+
 ## Aprende construyendo
 
 ### Tema 1: El StatefulSet: nombres estables, orden y DNS por Pod · Intermedio · 40 min

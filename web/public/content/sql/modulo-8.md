@@ -1,5 +1,7 @@
 # Módulo 8: Índices B-Tree, compuestos, covering y lectura de EXPLAIN QUERY PLAN
 
+**Vienes de:** [Módulo 7: Funciones de ventana (Window Functions): ranking, acumulados y LAG/LEAD](/curso/sql/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Cómo funciona un índice B-Tree y cómo leer EXPLAIN QUERY PLAN · Avanzado · 50 min

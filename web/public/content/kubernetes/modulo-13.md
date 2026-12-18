@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/seguridad`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 12: Seguridad I: ServiceAccounts y RBAC](/curso/kubernetes/12).
+
 ## Aprende construyendo
 
 ### Tema 1: securityContext: contenedores sin root ni privilegios · Intermedio · 40 min

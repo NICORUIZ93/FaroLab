@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms`. Todos los comandos se ejecutan desde la carpeta `reparto-ms`. Antes de empezar, cierra los servicios que tengas abiertos con `java -jar` en otras terminales.
 
+**Vienes de:** [Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT](/curso/spring-microservices/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

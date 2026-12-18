@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2 y dos clientes de línea de comandos: `psql` (Po
 
 > **Qué hace Floci aquí y qué no:** esta vez no hay simulación: Floci **arranca un PostgreSQL real** (y un Valkey, compatible con Redis) dentro de un contenedor Docker, así que tus `psql` y `redis-cli` hablan con motores de verdad. Por eso el archivo de Compose de este módulo **publica además los puertos 7001–7099 (bases de datos) y 6379–6399 (cachés)**, y por eso la primera vez Docker puede tardar en descargar las imágenes. Floci es más permisivo que AWS en algunas cosas que verás marcadas: no exige una instantánea final al borrar y no valida el largo de la contraseña.
 
+**Vienes de:** [Módulo 11: Step Functions: flujos de trabajo con pasos, decisiones y reintentos](/curso/cloud/11).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci con los puertos y las variables. `PGPASSWORD` es la contraseña de la base que usará `psql` para no preguntártela cada vez.

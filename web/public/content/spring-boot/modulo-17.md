@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/spring-boot/aurora`; guarda el `reparto-api` de otros capítulos en otra carpeta. Usarás tres terminales: una para la aplicación, una para escuchar y una para enviar cambios.
 
+**Vienes de:** [Módulo 16: WebSockets bidireccionales con STOMP](/curso/spring-boot/16).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

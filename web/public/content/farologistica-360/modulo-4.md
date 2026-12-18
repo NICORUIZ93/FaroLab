@@ -2,6 +2,8 @@
 
 > **Avance del proyecto: 60 % → 75 %** — Creas desde cero la aplicación móvil Flutter (`mobile/`), implementas PKCE con `flutter_appauth` y `FlutterSecureStorage`, construyes el almacén offline cifrado con AES-GCM (`OfflineStore`) y la pantalla completa del conductor.
 
+**Vienes de:** [Módulo 3: Portal de operaciones con Angular](/curso/farologistica-360/3).
+
 ### Tema 1: Flujo de entrega en el móvil · Integración · 40 min
 
 #### Explicación

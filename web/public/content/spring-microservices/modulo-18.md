@@ -2,6 +2,8 @@
 
 **Objetivo:** integrar toda la arquitectura de **`reparto-ms`** en un despliegue reproducible (`compose.yaml`), publicar **únicamente** `gateway-service` (`:8080`) al tráfico externo, verificar de punta a punta en caliente **Outbox, Idempotencia, Saga y Expand**, ejecutar una **prueba de caos real** deteniendo un servicio para validar caída y recuperación, y completar la auditoría final de portafolio.
 
+**Vienes de:** [Módulo 17: Anti-patrones y migración incremental con Strangler Fig](/curso/spring-microservices/17).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

@@ -4,6 +4,8 @@
 
 Necesitas un clúster local con metrics-server y `kubectl` (capítulos 0 y 14). Trabajas en `~/labs/kubernetes/aurora/observar`; todos los archivos están completos aquí. Cada salida es la que dio un clúster con Kubernetes 1.37.3 al ejecutar el ejemplo.
 
+**Vienes de:** [Módulo 16: Kustomize: una base y un ajuste por entorno](/curso/kubernetes/16).
+
 ## Aprende construyendo
 
 ### Tema 1: Registros y eventos · Intermedio · 40 min

@@ -1,5 +1,7 @@
 # Módulo 13: Proyecto final master SQL: tablero analítico completo y auditoría de rendimiento
 
+**Vienes de:** [Módulo 12: Seguridad SQL, backups verificados y migraciones sin caídas (Expand & Contract)](/curso/sql/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Tablero ejecutivo integral: ingresos, ticket medio y participación por categoría · Avanzado · 60 min

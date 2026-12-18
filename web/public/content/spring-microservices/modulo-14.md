@@ -2,6 +2,8 @@
 
 **Objetivo:** dejar por escrito el porqué de cada decisión técnica de `reparto-ms` con **ADRs inmutables** y diagramas **C4 como código (Mermaid)**, versionados en Git junto al código y revisados en los mismos Pull Requests, verificando todo con comandos `git` reales.
 
+**Vienes de:** [Módulo 13: Contenedores y Docker Compose](/curso/spring-microservices/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

@@ -1,5 +1,7 @@
 # Módulo 12: Proyecto final master Linux: suite operativa completa de administración de servidor
 
+**Vienes de:** [Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría](/curso/linux/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Construir el tablero operativo maestro scripts/23_ops_master.sh · Avanzado · 60 min

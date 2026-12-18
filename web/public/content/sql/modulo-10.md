@@ -1,5 +1,7 @@
 # Módulo 10: Vistas (VIEW), Triggers de auditoría y funciones/procedimientos
 
+**Vienes de:** [Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks](/curso/sql/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Vistas (VIEW): simplificar consultas repetitivas y proteger columnas sensibles · Intermedio · 45 min

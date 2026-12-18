@@ -2,6 +2,8 @@
 
 **Objetivo:** evitar los errores arquitectónicos que convierten a `reparto-ms` en un monolito distribuido (BD compartida, nano-servicios, despliegues acoplados), extraer capacidades desde un monolito legado sin caídas usando **Strangler Fig** con **Spring Cloud Gateway (`2026.0.0`)** sobre **Spring Boot 4.2** y **Java 25**, probar en vivo el desvío ponderado (`10/90`) y el rollback (`0/100`) con `curl`, y asegurar un único dueño de escritura durante la transición.
 
+**Vienes de:** [Módulo 16: FinOps en microservicios: Right-Sizing y Tail Sampling](/curso/spring-microservices/16).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

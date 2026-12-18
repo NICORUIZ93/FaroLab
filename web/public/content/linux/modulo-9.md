@@ -1,5 +1,7 @@
 # Módulo 9: systemd, servicios en producción y logs centralizados con journalctl
 
+**Vienes de:** [Módulo 8: Scripting Bash profesional: variables, funciones, bucles y modo estricto](/curso/linux/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de un servicio systemd (.service) y comandos systemctl · Avanzado · 45 min

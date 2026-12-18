@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 4, con `docker compose up -d`, `config-server`, `eureka-server`, `conductores-service` y `pedidos-service` arriba. El `gateway` es un proceso más: después de cada cambio, `./gradlew :gateway:bootJar` y `java -jar gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar` desde la raíz.
 
+**Vienes de:** [Módulo 4: Service Discovery y configuración centralizada](/curso/spring-microservices/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

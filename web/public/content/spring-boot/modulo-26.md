@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (paquete `co.reparto.api`) dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/spring-boot/aurora`.
 
+**Vienes de:** [Módulo 25: MapStruct: convertir objetos internos en respuestas HTTP sin escribir cada campo](/curso/spring-boot/25).
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y por qué `check` solo no basta · Básico · 20 min

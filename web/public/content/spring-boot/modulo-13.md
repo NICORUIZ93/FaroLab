@@ -6,6 +6,8 @@
 
 **Para practicar:** un proyecto nuevo `reparto-api` (mismo nombre y paquete `co.reparto.api`) generado como dice el tema 1, para que el lote no se mezcle con la API web; guarda el del capítulo 12 en otra carpeta. En el capítulo 18 todo se junta. Las líneas del log son largas: aquí se muestran solo las que importan, copiadas tal cual.
 
+**Vienes de:** [Módulo 12: Eventos con Apache Kafka](/curso/spring-boot/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

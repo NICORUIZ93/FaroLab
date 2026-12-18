@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` del capítulo 0, con Docker corriendo. El `compose.yaml` va en la raíz de `reparto-ms`; los comandos `docker compose` y `./gradlew` se ejecutan desde esa raíz.
 
+**Vienes de:** [Módulo 0: Qué es un microservicio](/curso/spring-microservices/0).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

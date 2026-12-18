@@ -1,5 +1,7 @@
 # Módulo 4: Procesos, señales, memoria y monitoreo en tiempo real
 
+**Vienes de:** [Módulo 3: Usuarios, grupos y permisos Linux: rwx, chmod, chown y principio de mínimo privilegio](/curso/linux/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Procesos, PID, PPID y señales (SIGTERM vs SIGKILL) · Intermedio · 40 min

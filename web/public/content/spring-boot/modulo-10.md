@@ -7,6 +7,8 @@
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 9 y, para el tema 4, el servicio de zonas en otra terminal. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Mira con cuidado el nombre del hilo en cada log: es lo que este capítulo cambia.
 
+**Vienes de:** [Módulo 9: Clientes HTTP y caché](/curso/spring-boot/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

@@ -2,6 +2,8 @@
 
 **Objetivo:** controlar los costes reales de cómputo y observabilidad de `reparto-ms` con prácticas **FinOps** en **Spring Boot 4.2** y **Java 25**: medir consumo real de heap y CPU en caliente vía Actuator, ajustar contenedores con `-XX:MaxRAMPercentage` (**Right-Sizing**) y recortar el **Observability Tax** usando **Tail Sampling** en el OpenTelemetry Collector.
 
+**Vienes de:** [Módulo 15: Fitness Functions en CI con ArchUnit](/curso/spring-microservices/15).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

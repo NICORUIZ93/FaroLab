@@ -4,6 +4,8 @@
 
 Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kubernetes/aurora/escalar`; todos los archivos están completos aquí. Cada salida es la que dio un clúster de un nodo con Kubernetes 1.37.3 al ejecutar el ejemplo; en el tuyo cambian el nombre del nodo y los nombres de los Pods.
 
+**Vienes de:** [Módulo 13: Seguridad II: Pod Security y NetworkPolicies](/curso/kubernetes/13).
+
 ## Aprende construyendo
 
 ### Tema 1: HorizontalPodAutoscaler: más réplicas cuando sube la carga · Experto · 45 min
