@@ -2,6 +2,10 @@
 
 La derivada mide qué tan rápido cambia algo en un instante: la velocidad a partir de la posición, la corriente a partir de la carga. Aquí la defines como límite, deduces las reglas de derivación (sin memorizarlas) y las aplicas a exponenciales y senoides. Cierra con el **Taller 1**: calcular la corriente de un condensador y la tensión de una bobina con derivadas.
 
+**Vienes de:** [Módulo 0: Límites y continuidad](/curso/calculo/0).
+
+**Sigues con:** [Módulo 2: Aplicaciones de la derivada](/curso/calculo/2).
+
 **Al terminar podrás:**
 - Interpretar la derivada como pendiente de la recta tangente y como razón de cambio instantánea.
 - Calcular derivadas por definición para constantes, potencias \(x^n\) y raíces.
@@ -18,33 +22,66 @@ La derivada mide qué tan rápido cambia algo en un instante: la velocidad a par
 
 > 📖 Larson 2.1 (PDF 114–117). Estudia los **Ejemplos 2.1.1–2.1.2** (pendiente de la tangente como límite).
 
-**Fundamento teórico:** Una recta secante une dos puntos reales de la curva, \((a,f(a))\) y \((a+h,f(a+h))\), y mide la tasa de cambio *promedio* en el intervalo \([a,a+h]\). Al hacer \(h\to 0\), el segundo punto se desliza sobre la curva hacia el primero y la secante gira hasta volverse la **recta tangente**, cuya pendiente mide la tasa de cambio *instantánea* en \(x=a\).
+#### Explicación
 
-#### Problema de apertura
-Tienes la gráfica de la carga \(q(t) = 3t^2 + 2t\). ¿Cómo pasas de la corriente promedio en un intervalo a la corriente instantánea en \(t = 2\,\text{s}\)?
+Una recta secante une dos puntos reales de la curva, \((a,f(a))\) y \((a+h,f(a+h))\), y mide la tasa de cambio *promedio* en el intervalo \([a,a+h]\). Al hacer \(h\to 0\), el segundo punto se desliza sobre la curva hacia el primero y la secante gira hasta volverse la **recta tangente**, cuya pendiente mide la tasa de cambio *instantánea* en \(x=a\).
 
-#### Idea intuitiva
-Una recta secante corta la curva \(y = f(x)\) en dos puntos: \((x, f(x))\) y \((x+h, f(x+h))\). Su pendiente es el cociente \(\frac{f(x+h) - f(x)}{h}\). Cuando acercamos el segundo punto al primero haciendo \(h \to 0\), la secante gira hasta convertirse en la **recta tangente** en \(x\).
+Su pendiente es el cociente \(\frac{f(x+h) - f(x)}{h}\). Cuando acercamos el segundo punto al primero haciendo \(h \to 0\), ese cociente se convierte en la pendiente de la **recta tangente** en \(x\): el paso de lo promedio a lo instantáneo.
 
 ![Rectas secantes convergiendo a la tangente](/content/figures/calculo/m02-secante-tangente.svg)
+
+#### Ejemplos
+
+Tienes la carga \(q(t) = 3t^2 + 2t\) y quieres pasar de la corriente promedio en un intervalo a la corriente instantánea en \(t = 2\,\text{s}\).
+
+```pasos
+titulo: De la corriente promedio a la instantánea en t=2
+paso: La corriente promedio en \([2,\,2+h]\) es \(\frac{q(2+h)-q(2)}{h}\).
+paso: Con \(q(t)=3t^2+2t\), el numerador se simplifica a \(14h+3h^2\).
+paso: El cociente queda \(14+3h\).
+paso: Al hacer \(h\to 0\), la corriente instantánea en \(t=2\) es \(14\,\text{A}\).
+```
+
+#### Comprueba que funciona
+
+La pendiente instantánea en \(t=2\) es \(14\,\text{A}\). Coincide con derivar directamente \(q(t)=3t^2+2t\) (lo verás en el Tema 3): \(i=6t+2\), así que \(i(2)=14\,\text{A}\).
 
 ### Tema 2: Definición formal f'(x) = lim (f(x+h)-f(x))/h · Básico · 30 min
 
 > 📖 Larson 2.1 (PDF 117–120). Estudia los **Ejemplos 2.1.3–2.1.5** (derivada por el proceso de límite) y **2.1.6–2.1.7** (dónde no hay derivada).
 
-**Fundamento teórico:** La derivada se define como \(f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\), siempre que dicho límite exista y sea finito. Observa que siempre parte de una forma indeterminada \(0/0\): el numerador mide el cambio infinitesimal en altura (\(\Delta y\)) y el denominador el paso horizontal (\(\Delta x = h\)). Simplificar algebraicamente el factor \(h\) del denominador antes de evaluar \(h=0\) es el corazón del cálculo diferencial.
+#### Explicación
 
-Definimos la **derivada** de \(f\) respecto a \(x\) como:
+La derivada se define como el límite del cociente incremental, siempre que exista y sea finito:
 
 \[
 \boxed{\,f'(x) = \frac{df}{dx} = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}\,}
 \]
 
+Siempre parte de una forma indeterminada \(0/0\): el numerador mide el cambio infinitesimal en altura (\(\Delta y\)) y el denominador el paso horizontal (\(\Delta x = h\)). Simplificar algebraicamente el factor \(h\) del denominador antes de evaluar \(h=0\) es el corazón del cálculo diferencial.
+
+#### Ejemplos
+
+Deriva \(f(x)=x^2\) usando solo la definición.
+
+```pasos
+titulo: Derivada de x² por definición
+paso: Escribe el cociente \(\frac{(x+h)^2-x^2}{h}\).
+paso: Desarrolla el numerador a \(2xh+h^2\).
+paso: Simplifica el cociente a \(2x+h\).
+paso: Al hacer \(h\to 0\), queda \(f'(x)=2x\).
+```
+
+#### Comprueba que funciona
+
+En \(x=3\), la fórmula da \(f'(3)=2(3)=6\): la pendiente de la tangente a \(y=x^2\) en ese punto. Más adelante la regla de la potencia dará el mismo \(2x\) sin pasar por el límite.
+
 ### Tema 3: Derivadas por definición: constante, x^n, raíz · Intermedio · 40 min
 
 > 📖 Larson 2.2 (PDF 125–129). Estudia los **Ejemplos 2.2.1–2.2.5** (constante, potencia y múltiplo constante).
 
-#### De dónde sale \(\frac{d}{dx}(x^n) = n\,x^{n-1}\)
+#### Explicación
+
 Para una constante \(f(x) = c\), \(f(x+h)-f(x) = c - c = 0\), luego \(c' = 0\). Para \(f(x) = x^n\) (\(n \in \mathbb{N}\)), expandiendo \((x+h)^n = x^n + n x^{n-1} h + \binom{n}{2}x^{n-2}h^2 + \dots + h^n\):
 
 \[
@@ -54,10 +91,9 @@ Para una constante \(f(x) = c\), \(f(x+h)-f(x) = c - c = 0\), luego \(c' = 0\). 
 \end{aligned}
 \]
 
-#### Ejemplo resuelto 3.1: Derivada por definición de \(\sqrt{x}\)
-Deduce la derivada de \(f(x) = \sqrt{x}\) (\(x > 0\)) usando la definición.
+#### Ejemplos
 
-**Solución paso a paso:**
+Deduce la derivada de \(f(x) = \sqrt{x}\) (\(x > 0\)) usando la definición. El truco es multiplicar por el conjugado:
 
 \[
 \begin{aligned}
@@ -66,27 +102,43 @@ f'(x) &= \lim_{h \to 0} \frac{\sqrt{x + h} - \sqrt{x}}{h} \cdot \frac{\sqrt{x + 
 \end{aligned}
 \]
 
-(Observa que coincide con la regla de la potencia \(x^{1/2} \to \frac{1}{2}x^{-1/2}\).)
+#### Comprueba que funciona
+
+El resultado coincide con la regla de la potencia aplicada a \(x^{1/2}\): \(\tfrac{1}{2}x^{-1/2}=\tfrac{1}{2\sqrt{x}}\). Así, la definición y la regla dan lo mismo; la regla solo te ahorra el límite.
 
 ### Tema 4: La derivada como razón de cambio (velocidad, corriente i = dq/dt) · Básico · 25 min
 
 > 📖 Larson 2.2, final (PDF 131–133): razones de cambio. Estudia los **Ejemplos 2.2.9–2.2.10** (velocidad).
 
-**Fundamento teórico:** En física e ingeniería, la derivada traduce cualquier variación instantánea: la velocidad es \(v(t) = dx/dt\), la aceleración es \(a(t) = dv/dt\) y la corriente eléctrica es \(i(t) = dq/dt\) (cuántos culombios cruzan una sección por segundo). Las unidades de \(dy/dx\) siempre son las unidades de \(y\) divididas entre las de \(x\), lo que permite verificar dimensionalmente cualquier resultado.
+#### Explicación
 
-En física e ingeniería eléctrica, la derivada mide **qué tan rápido cambia** una magnitud respecto al tiempo:
+En física e ingeniería, la derivada traduce cualquier variación instantánea. Las unidades de \(dy/dx\) siempre son las de \(y\) divididas entre las de \(x\), lo que permite verificar dimensionalmente cualquier resultado. Mide **qué tan rápido cambia** una magnitud respecto al tiempo:
+
 - Velocidad instantánea: \(v(t) = \dfrac{dx}{dt}\) (en \(\text{m/s}\)).
 - Aceleración: \(a(t) = \dfrac{dv}{dt}\) (en \(\text{m/s}^2\)).
 - **Corriente eléctrica:** rapidez con la que fluye la carga \(q(t)\): \(i(t) = \dfrac{dq}{dt}\) (en \(\text{C/s} = \text{A}\)).
+
+#### Ejemplos
+
+La posición de una partícula es \(s(t) = t^3 - 6t^2 + 9t\) (en metros). Halla su velocidad inicial.
+
+```pasos
+titulo: Velocidad a partir de la posición
+paso: La velocidad es la derivada \(v(t)=s'(t)\).
+paso: Deriva término a término: \(v(t)=3t^2-12t+9\).
+paso: Evalúa en \(t=0\): \(v(0)=9\,\text{m/s}\).
+```
+
+#### Comprueba que funciona
+
+La derivada hereda las unidades del cociente: \(i=dq/dt\) sale en \(\text{C/s}=\text{A}\) y \(v=dx/dt\) en \(\text{m/s}\). Si un resultado no cuadra dimensionalmente, hay un error en el cálculo.
 
 ### Tema 5: Regla de la suma, producto y cociente (demostradas) · Básico · 35 min
 
 > 📖 Larson 2.3 (PDF 137–141). Estudia los **Ejemplos 2.3.1–2.3.5** (producto y cociente).
 
-#### Problema de apertura
-Necesitas la derivada de \(x^3 e^x\) y de \(e^{-2t}\cos(3t)\). ¿Por qué NO basta derivar cada factor por separado y multiplicar?
+#### Explicación
 
-#### De dónde salen las reglas del producto y del cociente
 La suma sale directo de la linealidad del límite: \((f + g)' = f' + g'\). Para el **producto** \(f(x)g(x)\), sumamos y restamos \(f(x+h)g(x)\) en el numerador del límite:
 
 \[
@@ -97,48 +149,92 @@ La suma sale directo de la linealidad del límite: \((f + g)' = f' + g'\). Para 
 \end{aligned}
 \]
 
-Si aplicamos la definición (o la regla del producto sobre \(f = q \cdot g\)) a \(q(x) = \frac{f(x)}{g(x)}\), resulta \(f' = q' g + q g'\), de donde despejamos \(q'\):
+Si aplicamos la regla del producto sobre \(f = q \cdot g\) a \(q(x) = \frac{f(x)}{g(x)}\), resulta \(f' = q' g + q g'\), de donde despejamos \(q'\):
 
 \[
 \boxed{\,\frac{d}{dx}\left(\frac{f}{g}\right) = \frac{f' g - f g'}{g^2}\,}
 \]
 
+#### Ejemplos
+
+Necesitas la derivada de \(x^3 e^x\). No basta derivar cada factor por separado y multiplicar: hay que usar la regla del producto.
+
+```pasos
+titulo: Derivar x³·eˣ con la regla del producto
+paso: Identifica \(f=x^3\) (con \(f'=3x^2\)) y \(g=e^x\) (con \(g'=e^x\)).
+paso: Aplica \(f'g+fg'\): \(3x^2 e^x + x^3 e^x\).
+paso: Factoriza: \(x^2(3+x)e^x\).
+```
+
+#### Comprueba que funciona
+
+Si derivar cada factor por separado funcionara, \((x\cdot x)'\) daría \(1\cdot 1=1\); pero la regla del producto da \(x^2{}'=2x\), que es lo correcto. Derivar factores por separado está mal.
+
 ### Tema 6: Regla de la cadena · Intermedio · 30 min
 
 > 📖 Larson 2.4 (PDF 148–154). Estudia los **Ejemplos 2.4.1–2.4.6** y **2.4.10–2.4.12** (cadena con funciones trigonométricas).
 
-**Fundamento teórico:** Cuando compones dos procesos \(y = f(g(x))\), un cambio \(\Delta x\) provoca primero un cambio \(\Delta u \approx g'(x)\Delta x\) en la función interna, y este a su vez produce \(\Delta y \approx f'(u)\Delta u\). Al multiplicar ambas razones de cambio (\(\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}\)) obtienes la **regla de la cadena**: derivar de afuera hacia adentro evaluando en lo de adentro.
+#### Explicación
 
-#### Idea intuitiva
-Si \(y = f(u)\) y \(u = g(x)\), al cambiar \(x\) en \(\Delta x\), \(u\) cambia en \(\Delta u \approx g'(x)\Delta x\), y por eso \(y\) cambia en \(\Delta y \approx f'(u)\Delta u \approx f'(g(x))g'(x)\Delta x\). Multiplicando ambas razones de cambio:
+Cuando compones dos procesos \(y = f(g(x))\), un cambio \(\Delta x\) provoca primero un cambio \(\Delta u \approx g'(x)\Delta x\) en la función interna, y este a su vez produce \(\Delta y \approx f'(u)\Delta u\). Al multiplicar ambas razones de cambio (\(\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}\)) obtienes la **regla de la cadena**: derivar de afuera hacia adentro evaluando en lo de adentro.
 
 \[
 \boxed{\,\frac{d}{dx}\bigl[f(g(x))\bigr] = f'(g(x)) \cdot g'(x)\,}
 \]
 
+#### Ejemplos
+
+Deriva \(f(x)=(3x+1)^4\) y evalúa en \(x=0\).
+
+```pasos
+titulo: Regla de la cadena en (3x+1)⁴
+paso: La función externa es \(u^4\) (derivada \(4u^3\)); la interna es \(u=3x+1\) (derivada \(3\)).
+paso: Multiplica: \(f'(x)=4(3x+1)^3\cdot 3\).
+paso: Evalúa en \(x=0\): \(4(1)^3\cdot 3=12\).
+```
+
+#### Comprueba que funciona
+
+Sin la cadena, derivar \(\operatorname{sen}(5t)\) daría \(\cos(5t)\); con la cadena da \(5\cos(5t)\), porque la derivada interna de \(5t\) es \(5\). Olvidar ese factor es el error más común.
+
 ### Tema 7: Derivadas de e^x y ln x deducidas · Intermedio · 30 min
 
 > 📖 Larson 5.1 (PDF 342–348) y 5.4 (PDF 370–373). Estudia los **Ejemplos 5.1.3** y **5.1.6** (derivación logarítmica) y **5.4.3** (derivadas de exponenciales).
 
-**Fundamento teórico:** La función \(e^x\) es única porque su tasa de crecimiento instantánea iguala exactamente su valor actual: \(\frac{d}{dx}(e^x) = e^x\). Como \(\ln x\) es su función inversa (\(e^{\ln x} = x\)), al derivar ambos lados con la regla de la cadena resulta \(e^{\ln x}\cdot \frac{d}{dx}(\ln x) = 1 \implies \frac{d}{dx}(\ln x) = \frac{1}{x}\) para \(x>0\).
+#### Explicación
 
-Para \(f(x) = e^x\):
+La función \(e^x\) es única porque su tasa de crecimiento instantánea iguala exactamente su valor actual: \(\frac{d}{dx}(e^x) = e^x\). Partiendo de la definición:
 
 \[
 \frac{d}{dx}(e^x) = \lim_{h\to 0} \frac{e^{x+h} - e^x}{h} = e^x \lim_{h\to 0} \frac{e^h - 1}{h} = e^x \cdot 1 = \boxed{\,e^x\,}
 \]
 
-(Porque haciendo \(e^h - 1 = \frac{1}{n}\), \(h = \ln(1+1/n)\), luego \(\frac{e^h - 1}{h} = \frac{1}{\ln(1+1/n)^n} \to \frac{1}{\ln e} = 1\).)
-
-Para \(y = \ln x\) (\(x > 0\)), sabemos que \(e^y = x\). Derivamos ambos lados respecto a \(x\) usando la regla de la cadena:
+Como \(\ln x\) es su inversa (\(e^{\ln x} = x\)), para \(y = \ln x\) (\(x > 0\)) sabemos que \(e^y = x\). Derivamos ambos lados con la regla de la cadena:
 
 \[
 e^y \frac{dy}{dx} = 1 \implies \frac{dy}{dx} = \frac{1}{e^y} = \boxed{\,\frac{1}{x}\,}
 \]
 
+#### Ejemplos
+
+Deriva \(y=\ln(x^2+4x+5)\) combinando la derivada del logaritmo con la regla de la cadena.
+
+```pasos
+titulo: Derivar un logaritmo compuesto
+paso: La derivada de \(\ln u\) es \(u'/u\).
+paso: Aquí \(u=x^2+4x+5\), con \(u'=2x+4\).
+paso: El resultado es \(\dfrac{2x+4}{x^2+4x+5}\).
+```
+
+#### Comprueba que funciona
+
+La exponencial es la única función (salvo constante) que es su propia derivada: por eso aparece en todo lo que crece o decae en el tiempo, como la carga de un condensador. Deriva \(e^x\) y obtienes \(e^x\) otra vez.
+
 ### Tema 8: Derivadas de seno y coseno deducidas · Intermedio · 30 min
 
 > 📖 Larson 2.2 (PDF 130) y 2.3 (PDF 142). Estudia los **Ejemplos 2.2.8** y **2.3.8** (derivadas de funciones trigonométricas).
+
+#### Explicación
 
 Usando \(\operatorname{sen}(x+h) = \operatorname{sen} x \cos h + \cos x \operatorname{sen} h\) ([Matemáticas Base, capítulo 8](/curso/matematicas-base/8)) y los límites notables del [capítulo 0](/curso/calculo/0):
 
@@ -151,18 +247,43 @@ Usando \(\operatorname{sen}(x+h) = \operatorname{sen} x \cos h + \cos x \operato
 
 De forma análoga se obtiene \(\boxed{\,\frac{d}{dx}(\cos x) = -\operatorname{sen} x\,}\).
 
-#### Ejemplo resuelto 4.1: Tensión en un inductor con corriente senoidal
-Si \(i(t) = 2\operatorname{sen}(100\pi t)\,\text{A}\) circula por un inductor de \(L = 0.05\,\text{H}\), calcula \(v_L(t) = L\frac{di}{dt}\).
+#### Ejemplos
 
-**Solución paso a paso:** Por regla de la cadena, \(\frac{di}{dt} = 2\cos(100\pi t) \cdot (100\pi) = 200\pi\cos(100\pi t)\). Luego \(v_L(t) = 0.05 \cdot 200\pi \cos(100\pi t) = \mathbf{10\pi \cos(100\pi t)\,\text{V}}\).
+Si \(i(t) = 2\operatorname{sen}(100\pi t)\,\text{A}\) circula por un inductor de \(L = 0.05\,\text{H}\), calcula la tensión \(v_L(t) = L\frac{di}{dt}\).
+
+```pasos
+titulo: Tensión en un inductor con corriente senoidal
+paso: Deriva la corriente con la regla de la cadena: \(\frac{di}{dt}=2\cos(100\pi t)\cdot(100\pi)\).
+paso: Simplifica: \(\frac{di}{dt}=200\pi\cos(100\pi t)\).
+paso: Multiplica por \(L\): \(v_L(t)=0{,}05\cdot 200\pi\cos(100\pi t)=10\pi\cos(100\pi t)\,\text{V}\).
+```
+
+#### Comprueba que funciona
+
+Al derivar una senoide aparece un coseno: la tensión va 90° adelantada respecto a la corriente. Es el mismo desfase de \(90°\) que da el \(j\) de la impedancia de un inductor.
 
 ### Tema 9: Derivación implícita y derivadas de orden superior · Intermedio · 25 min
 
 > 📖 Larson 2.5 (PDF 159–164) y 2.3 (PDF 143–144). Estudia los **Ejemplos 2.5.1–2.5.4** (derivación implícita) y **2.3.10** (segunda derivada como aceleración).
 
-**Fundamento teórico:** Muchas curvas (como \(x^2+y^2=25\)) vinculan \(x\) e \(y\) sin que puedas despejar \(y\) como una sola función explícita. En derivación implícita asumes localmente que \(y = y(x)\), derivas toda la ecuación respecto a \(x\) aplicando regla de la cadena a cada término con \(y\) (generando un factor \(y'\)) y luego despejas \(y'\). Para \(y''\), derivas \(y'\) de nuevo y sustituyes el \(y'\) ya hallado.
+#### Explicación
 
-Cuando \(x\) e \(y\) están ligadas sin despejar (p. ej. \(x^2 + y^2 = 25\)), derivamos término a término respecto a \(x\) recordando que \(y\) es función de \(x\) (regla de la cadena): \(2x + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x}{y}\). La **segunda derivada** \(f''(x) = \frac{d^2 f}{dx^2}\) es simplemente la derivada de \(f'(x)\).
+Muchas curvas (como \(x^2+y^2=25\)) vinculan \(x\) e \(y\) sin que puedas despejar \(y\) como una sola función explícita. En derivación implícita asumes localmente que \(y = y(x)\), derivas toda la ecuación respecto a \(x\) aplicando la regla de la cadena a cada término con \(y\) (generando un factor \(y'\)) y luego despejas \(y'\). La **segunda derivada** \(f''(x) = \frac{d^2 f}{dx^2}\) es simplemente la derivada de \(f'(x)\).
+
+#### Ejemplos
+
+Halla \(\dfrac{dy}{dx}\) para el círculo \(x^2 + y^2 = 25\).
+
+```pasos
+titulo: Derivación implícita de un círculo
+paso: Deriva cada término respecto a \(x\), tratando \(y\) como \(y(x)\): \(2x + 2y\,y' = 0\).
+paso: Despeja: \(y' = -\dfrac{x}{y}\).
+paso: En el punto \((3,4)\): \(y'=-\tfrac{3}{4}\).
+```
+
+#### Comprueba que funciona
+
+En \((3,4)\) la pendiente de la tangente es \(-3/4\), perpendicular al radio (que tiene pendiente \(4/3\)): como debe ser en un círculo. La derivación implícita acierta sin despejar \(y\).
 
 ## Taller 1: Corriente en un condensador y tensión en una bobina
 
@@ -263,7 +384,7 @@ La última línea es la **definición** de derivada con un \(h\) pequeño (\(10^
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+### Ejercicio 1 (Nivel 1 · Básico)
 
 Usa la definición de límite para hallar \(f'(x)\) si \(f(x) = 5x - 3\).
 
@@ -274,7 +395,7 @@ Usa la definición de límite para hallar \(f'(x)\) si \(f(x) = 5x - 3\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+### Ejercicio 2 (Nivel 1 · Básico)
 
 Calcula \(f'(x)\) por definición para \(f(x) = 2x^2 + 3x\).
 
@@ -285,7 +406,7 @@ Calcula \(f'(x)\) por definición para \(f(x) = 2x^2 + 3x\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+### Ejercicio 3 (Nivel 1 · Básico)
 
 Halla la ecuación de la recta tangente a \(f(x) = x^2\) en \(x = 3\).
 
@@ -296,7 +417,7 @@ Halla la ecuación de la recta tangente a \(f(x) = x^2\) en \(x = 3\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+### Ejercicio 4 (Nivel 2 · Intermedio)
 
 Deduce por definición la derivada de \(f(x) = \dfrac{1}{x}\).
 
@@ -307,7 +428,7 @@ Deduce por definición la derivada de \(f(x) = \dfrac{1}{x}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+### Ejercicio 5 (Nivel 2 · Intermedio)
 
 La carga que entra a un elemento es \(q(t) = 3t^2 + 2t\,\text{C}\). Calcula la corriente en \(t = 2\,\text{s}\).
 
@@ -318,7 +439,7 @@ La carga que entra a un elemento es \(q(t) = 3t^2 + 2t\,\text{C}\). Calcula la c
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+### Ejercicio 6 (Nivel 2 · Intermedio)
 
 ¿Es derivable \(f(x) = \lvert x \rvert\) en \(x = 0\)? Justifica con límites laterales.
 
@@ -329,7 +450,7 @@ La carga que entra a un elemento es \(q(t) = 3t^2 + 2t\,\text{C}\). Calcula la c
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+### Ejercicio 7 (Nivel 3 · Examen)
 
 La posición de una partícula es \(s(t) = t^3 - 6t^2 + 9t\,\text{m}\). ¿En qué instantes está en reposo (\(v = 0\))?
 
@@ -341,7 +462,7 @@ La posición de una partícula es \(s(t) = t^3 - 6t^2 + 9t\,\text{m}\). ¿En qu�
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+### Práctica guiada (predice antes de desplegar)
 Predice la pendiente de la tangente a \(f(x)=x^2\) en \(x=3\) observando secantes cercanas.
 
 <details>
@@ -351,10 +472,10 @@ Predice la pendiente de la tangente a \(f(x)=x^2\) en \(x=3\) observando secante
 
 </details>
 
-#### Detecta el error
+### Detecta el error
 Un compañero dijo que \(f(x)=\lvert x\rvert\) es derivable en \(x=0\) porque es continua allí. Demuestra con límites laterales por qué falla.
 
-#### Ejercicio 8 (Nivel 1 · Básico)
+### Ejercicio 8 (Nivel 1 · Básico)
 
 Deriva \(y = x^3 e^x\).
 
@@ -365,7 +486,7 @@ Deriva \(y = x^3 e^x\).
 
 </details>
 
-#### Ejercicio 9 (Nivel 1 · Básico)
+### Ejercicio 9 (Nivel 1 · Básico)
 
 Deriva \(f(t) = \dfrac{t^2 + 1}{t - 2}\).
 
@@ -376,7 +497,7 @@ Deriva \(f(t) = \dfrac{t^2 + 1}{t - 2}\).
 
 </details>
 
-#### Ejercicio 10 (Nivel 1 · Básico)
+### Ejercicio 10 (Nivel 1 · Básico)
 
 Deriva \(g(t) = e^{-5t}\cos(2t)\).
 
@@ -387,7 +508,7 @@ Deriva \(g(t) = e^{-5t}\cos(2t)\).
 
 </details>
 
-#### Ejercicio 11 (Nivel 2 · Intermedio)
+### Ejercicio 11 (Nivel 2 · Intermedio)
 
 Deriva \(y = \ln(x^2 + 4x + 5)\).
 
@@ -398,7 +519,7 @@ Deriva \(y = \ln(x^2 + 4x + 5)\).
 
 </details>
 
-#### Ejercicio 12 (Nivel 2 · Intermedio)
+### Ejercicio 12 (Nivel 2 · Intermedio)
 
 Usa la regla del cociente sobre \(\tan x = \dfrac{\operatorname{sen} x}{\cos x}\) para demostrar su derivada.
 
@@ -409,7 +530,7 @@ Usa la regla del cociente sobre \(\tan x = \dfrac{\operatorname{sen} x}{\cos x}\
 
 </details>
 
-#### Ejercicio 13 (Nivel 2 · Intermedio)
+### Ejercicio 13 (Nivel 2 · Intermedio)
 
 Halla \(\dfrac{dy}{dx}\) en \(x^2 y + y^3 = 10\) en el punto \((1, 2)\).
 
@@ -420,7 +541,7 @@ Halla \(\dfrac{dy}{dx}\) en \(x^2 y + y^3 = 10\) en el punto \((1, 2)\).
 
 </details>
 
-#### Ejercicio 14 (Nivel 3 · Examen)
+### Ejercicio 14 (Nivel 3 · Examen)
 
 Para \(y(t) = e^{-2t}\operatorname{sen}(3t)\), calcula \(y'(t)\) y \(y''(t)\) y verifica que cumple \(y'' + 4y' + 13y = 0\).
 
@@ -434,7 +555,7 @@ Para \(y(t) = e^{-2t}\operatorname{sen}(3t)\), calcula \(y'(t)\) y \(y''(t)\) y 
 
 </details>
 
-#### Ejercicio 15 (Nivel 3 · Examen)
+### Ejercicio 15 (Nivel 3 · Examen)
 
 Usa \(a^x = e^{x\ln a}\) para deducir \(\dfrac{d}{dx}(a^x)\).
 
@@ -446,7 +567,7 @@ Usa \(a^x = e^{x\ln a}\) para deducir \(\dfrac{d}{dx}(a^x)\).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+### Práctica guiada (predice antes de desplegar)
 Predice \((x\cdot x)'\) comparando \(1\cdot 1 = 1\) frente al resultado real \((x^2)' = 2x\).
 
 <details>
@@ -456,7 +577,7 @@ La derivada de un producto es \(f'g + fg'\), nunca \(f'g'\).
 
 </details>
 
-#### Detecta el error
+### Detecta el error
 Un alumno derivó \(\operatorname{sen}(5t)\) como \(\cos(5t)\), olvidando multiplicar por \(5\). Señala qué regla omitió (regla de la cadena).
 
 ## Resumen de fórmulas
@@ -501,7 +622,8 @@ respuesta: 80
 unidad: 
 tolerancia: 1%
 pista: Regla de la potencia: \(f'(x)=5x^4\).
-solucion: \(f'(2)=5\cdot 2^4=5\cdot 16=80\).
+paso: Aplica la regla de la potencia: \(f'(x)=5x^4\).
+paso: Evalúa en \(x=2\): \(5\cdot 2^4=5\cdot 16=80\).
 ```
 
 ```practica
@@ -511,7 +633,8 @@ respuesta: 1
 unidad: 
 tolerancia: 1%
 pista: \(\frac{d}{dx}\sin x=\cos x\).
-solucion: \(f'(0)=\cos 0=1\).
+paso: La derivada del seno es el coseno: \(f'(x)=\cos x\).
+paso: Evalúa en \(x=0\): \(\cos 0=1\).
 ```
 
 ```practica
@@ -521,5 +644,6 @@ respuesta: 12
 unidad: 
 tolerancia: 1%
 pista: Regla de la cadena: \(f'(x)=4(3x+1)^3\cdot 3\).
-solucion: En \(x=0\): \(4(1)^3\cdot 3=12\).
+paso: Deriva con la regla de la cadena: \(f'(x)=4(3x+1)^3\cdot 3\).
+paso: Evalúa en \(x=0\): \(4(1)^3\cdot 3=12\).
 ```
