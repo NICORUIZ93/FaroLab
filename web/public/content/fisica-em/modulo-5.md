@@ -4,6 +4,10 @@ Las cargas en **movimiento** sienten y producen una fuerza nueva: la magnética.
 
 > 📖 **Lee en tu libro:** Serway, capítulos 7 y 8 (en el PDF, capítulos 29 y 30), páginas 180–246 del índice (**PDF 188–254**).
 
+**Vienes de:** [Módulo 4: Corriente, resistencia y circuitos de corriente directa](/curso/fisica-em/4).
+
+**Sigues con:** [Módulo 6: Inducción electromagnética e inductancia](/curso/fisica-em/6).
+
 ## Aprende construyendo
 
 ### Tema 1: La fuerza magnética sobre una carga · Intermedio · 45 min

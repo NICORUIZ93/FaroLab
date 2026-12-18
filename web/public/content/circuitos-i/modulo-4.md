@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Teoremas de circuitos](/curso/circuitos-i/3).
 
+**Sigues con:** [Módulo 5: Circuitos de primer orden (RC y RL): respuesta natural y al escalón](/curso/circuitos-i/5).
+
 **Necesitas:** el [capítulo 0](/curso/circuitos-i/0) (corriente, tensión, energía), la derivada e integral ([Cálculo, capítulos 1 y 3](/curso/calculo/1)) y las reglas de serie/paralelo del [capítulo 1](/curso/circuitos-i/1).
 
 **Al terminar podrás:**

@@ -4,6 +4,10 @@ En Matemáticas Base resolviste sistemas 2×2 y 3×3 eliminando a mano. Aquí co
 
 > 📖 **Lee en tu libro:** Lay, capítulo 1, secciones 1.1, 1.2 y 1.5 (PDF 20–41 y 61–66).
 
+**Vienes de:** [Módulo 1: Matrices como transformaciones](/curso/algebra-lineal/1).
+
+**Sigues con:** [Módulo 3: Determinantes e inversa](/curso/algebra-lineal/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Matriz aumentada y operaciones elementales · Básico · 35 min

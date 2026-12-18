@@ -1,6 +1,8 @@
 # Módulo 1: Operaciones con señales y señales singulares
 
 **Vienes de:** [Señales y Sistemas, módulo 0](/curso/senales-sistemas/0).
+
+**Sigues con:** [Módulo 2: Sistemas y sus propiedades](/curso/senales-sistemas/2).
 **Necesitas:** Transformaciones de gráficas ([Matemáticas Base, capítulo 6](/curso/matematicas-base/6)) e integrales ([Cálculo, capítulo 3](/curso/calculo/3)).
 **Al terminar podrás:**
 - Desplazar, escalar e invertir señales en el tiempo sin errores de orden.

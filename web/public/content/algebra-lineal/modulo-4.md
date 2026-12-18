@@ -4,6 +4,10 @@ Este capítulo responde una pregunta que en Control decide si un diseño es posi
 
 > 📖 **Lee en tu libro:** Lay, capítulo 1, sección 1.7; capítulo 2, secciones 2.8 y 2.9, y capítulo 4, secciones 4.3, 4.4 y 4.6 (PDF 73–79, 164–177 y 226–256).
 
+**Vienes de:** [Módulo 3: Determinantes e inversa](/curso/algebra-lineal/3).
+
+**Sigues con:** [Módulo 5: Autovalores, autovectores y diagonalización](/curso/algebra-lineal/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Combinaciones lineales e independencia · Intermedio · 45 min

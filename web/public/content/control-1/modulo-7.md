@@ -10,6 +10,10 @@ Mides la respuesta al escalón de un tanque térmico: tarda \(12\,\text{s}\) en 
 #### Marco teórico y modelo mental
 Un sistema de primer orden \(G(s)=\frac{K}{\tau s+1}\) se caracteriza por su ganancia estática \(K\) y su constante de tiempo \(\tau\). Si existe un retardo de transporte \(e^{-Ts}\), la forma exponencial no cambia, pero la respuesta se desplaza \(T\) segundos y la fase cae linealmente con la frecuencia.
 
+**Vienes de:** [Módulo 6: Linealización](/curso/control-1/6).
+
+**Sigues con:** [Módulo 8: Sistemas de segundo orden](/curso/control-1/8).
+
 ### Tema 1: Forma estándar: \(K\) y \(\tau\)
 
 Todo primer orden se escribe

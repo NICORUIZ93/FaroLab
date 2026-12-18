@@ -10,6 +10,10 @@ Te piden simultáneamente \(K_v \ge 20\,\text{s}^{-1}\) y un margen de fase de a
 #### Marco teórico y modelo mental
 El diseño en frecuencia ajusta la curva de Bode de \(L(j\omega)\) para lograr simultáneamente precisión en baja frecuencia (\(K_v\)) y estabilidad relativa en el cruce de ganancia (margen de fase MF y pico de sensibilidad \(M_s\)). El compensador de adelanto inyecta fase positiva cerca de \(\omega_{gc}\), mientras que el de atraso eleva la ganancia DC sin perturbar el cruce.
 
+**Vienes de:** [Módulo 17: Criterio de Nyquist](/curso/control-1/17).
+
+**Sigues con:** [Módulo 19: Anexo de evaluación — Parciales resueltos](/curso/control-1/19).
+
 ### Tema 1: Adelanto por margen de fase
 
 Forma del adelanto:

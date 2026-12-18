@@ -4,6 +4,10 @@ Un circuito con varias mallas, una armadura con varias fuerzas o un balance de v
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 13, sección 13.1 (PDF 576–584), y capítulo 14, sección 14.7 (PDF 657–661).
 
+**Vienes de:** [Módulo 3: Ecuaciones y despeje de fórmulas](/curso/matematicas-base/3).
+
+**Sigues con:** [Módulo 5: Ecuación cuadrática y números complejos](/curso/matematicas-base/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Sistemas 2×2 por sustitución y eliminación · Básico · 45 min

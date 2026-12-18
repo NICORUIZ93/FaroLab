@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Resolver EDO con Laplace](/curso/ecuaciones-diferenciales/8).
 
+**Sigues con:** [Módulo 10: Soluciones en serie de potencias](/curso/ecuaciones-diferenciales/10).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), capítulo 8 «Sistemas de ecuaciones diferenciales lineales de primer orden». (Todos los resultados de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** los [autovalores y autovectores](/curso/algebra-lineal/5) y las [ecuaciones homogéneas de segundo orden](/curso/ecuaciones-diferenciales/5). Un sistema aparece cuando varias variables cambian a la vez y se influyen entre sí.

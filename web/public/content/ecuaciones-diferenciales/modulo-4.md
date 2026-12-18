@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Ecuaciones lineales de primer orden](/curso/ecuaciones-diferenciales/3).
 
+**Sigues con:** [Módulo 5: Ecuaciones lineales homogéneas de segundo orden con coeficientes constantes](/curso/ecuaciones-diferenciales/5).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), sección 2.4 «Ecuaciones exactas». (Los ejemplos de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** derivadas parciales e integración ([Cálculo](/curso/calculo/0)), y los métodos de los capítulos [2](/curso/ecuaciones-diferenciales/2) y [3](/curso/ecuaciones-diferenciales/3).

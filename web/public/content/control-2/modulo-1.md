@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Orientación y puerta de entrada](/curso/control-2/0).
 
+**Sigues con:** [Módulo 2: Estabilidad en el plano z y criterio de Jury](/curso/control-2/2).
+
 **Necesitas:** Transformada de Laplace y respuesta de sistemas continuos ([Señales y Sistemas](/curso/senales-sistemas/0)), y la exponencial compleja ([Matemáticas Base](/curso/matematicas-base/6)).
 
 **Al terminar podrás:**

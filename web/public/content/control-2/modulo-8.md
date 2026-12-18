@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Observadores](/curso/control-2/7).
 
+**Sigues con:** [Módulo 9: Estimación óptima y filtro de Kalman](/curso/control-2/9).
+
 **Necesitas:** el [módulo 6](/curso/control-2/6) (realimentación de estados) y matrices definidas positivas ([Álgebra Lineal](/curso/algebra-lineal/0)).
 
 **Al terminar podrás:**

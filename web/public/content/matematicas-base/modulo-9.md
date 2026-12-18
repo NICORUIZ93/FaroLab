@@ -4,6 +4,8 @@ La geometría analítica describe formas con ecuaciones: una circunferencia es \
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 4, secciones 4.1 a 4.3, y capítulo 11, secciones 11.1 a 11.3 (PDF 184–205 y 498–519).
 
+**Vienes de:** [Módulo 8: Identidades trigonométricas](/curso/matematicas-base/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Distancia, punto medio y rectas paralelas y perpendiculares · Básico · 40 min

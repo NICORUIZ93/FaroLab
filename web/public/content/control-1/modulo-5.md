@@ -10,6 +10,10 @@ Un servo motor mueve un brazo robótico a través de una caja reductora de relac
 #### Marco teórico y modelo mental
 Las leyes de conservación (Newton para traslación y rotación, Kirchhoff para circuitos, balance de energía para sistemas térmicos y balance de masa para hidráulicos) producen ecuaciones diferenciales análogas. Esto permite obtener \(G(s)\) de plantas reales y acoplar dominios, como la parte eléctrica y mecánica de un motor DC.
 
+**Vienes de:** [Módulo 4: Circuitos y amplificadores operacionales](/curso/control-1/4).
+
+**Sigues con:** [Módulo 6: Linealización](/curso/control-1/6).
+
 ### Tema 1: Mecánico de traslación
 
 Para una masa \(m\) sobre un resorte \(k\) y un amortiguador \(b\), la segunda ley de Newton da

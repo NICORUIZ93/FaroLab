@@ -10,6 +10,10 @@ Dos ingenieros modelan la misma suspensión automotriz con distintas condiciones
 #### Marco teórico y modelo mental
 Un sistema lineal e invariante en el tiempo (LTI) se modela en el dominio de Laplace mediante la razón \(G(s)=Y(s)/U(s)\) con condiciones iniciales nulas. Esta representación encapsula la dinámica interna (polos y ceros) independientemente de la señal de entrada aplicada.
 
+**Vienes de:** [Módulo 0: Cómo estudiar Control 1](/curso/control-1/0).
+
+**Sigues con:** [Módulo 2: Sistemas de control y diagramas de bloques](/curso/control-1/2).
+
 ### Tema 1: Qué es la función de transferencia
 
 **De la ecuación diferencial a \(G(s)\).** Un sistema lineal e invariante en el tiempo (LTI) se describe por una ecuación diferencial con coeficientes constantes:

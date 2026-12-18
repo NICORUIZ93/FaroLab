@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 2: Cálculo térmico, disipadores y circuitos de disparo (Gate Drivers)](/curso/electronica-potencia/2).
+
+**Sigues con:** [Módulo 4: Convertidor DC-DC Reductor (Buck) en modo continuo y discontinuo](/curso/electronica-potencia/4).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 ### 1.1 Rectificadores no controlados (puente de diodos)

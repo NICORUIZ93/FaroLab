@@ -4,6 +4,10 @@ Una ecuación es una pregunta: ¿qué valor hace verdadera esta igualdad? En ing
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 3, secciones 3.1 y 3.2 (PDF 128–143), y 3.3 para despejar con cuadrados.
 
+**Vienes de:** [Módulo 2: Expresiones algebraicas, productos notables y factorización](/curso/matematicas-base/2).
+
+**Sigues con:** [Módulo 4: Sistemas de ecuaciones 2×2 y 3×3](/curso/matematicas-base/4).
+
 ## Aprende construyendo
 
 ### Tema 1: La ecuación lineal y las operaciones que la conservan · Básico · 35 min

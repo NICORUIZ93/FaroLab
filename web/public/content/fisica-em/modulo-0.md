@@ -8,6 +8,8 @@ Todo lo eléctrico empieza aquí: unas partículas tienen una propiedad llamada 
 
 > 📖 **Lee en tu libro:** capítulo 1 (en el PDF, capítulo 23), secciones 1.1 a 1.7, páginas 2–24 del índice (**PDF 10–32**).
 
+**Sigues con:** [Módulo 1: Ley de Gauss](/curso/fisica-em/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#py)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

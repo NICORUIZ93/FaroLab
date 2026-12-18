@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Variables separables](/curso/ecuaciones-diferenciales/2).
 
+**Sigues con:** [Módulo 4: Ecuaciones exactas y la función potencial](/curso/ecuaciones-diferenciales/4).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), sección 2.3 «Ecuaciones lineales». (Los ejemplos de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** integración por partes y de exponenciales ([Cálculo](/curso/calculo/0)), y el método de separables del [capítulo 2](/curso/ecuaciones-diferenciales/2).

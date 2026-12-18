@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 1: Semiconductores de potencia: Diodos rápidos, MOSFET, IGBT y SiC/GaN](/curso/electronica-potencia/1).
+
+**Sigues con:** [Módulo 3: Rectificadores no controlados y controlados (Tiristores/SCR)](/curso/electronica-potencia/3).
+
 ## 1. Marco teórico y modelo térmico
 
 El límite real de corriente de un semiconductor de potencia no suele ser eléctrico, sino la **temperatura máxima de unión** (\(T_{J,\max}\), típicamente \(150^\circ\text{C}\) o \(175^\circ\text{C}\); en diseño conservador se limita a \(T_J \le 125^\circ\text{C}\)). En estado estacionario, el flujo de calor \(P_D\) (en vatios) desde la unión hasta el ambiente es análogo a la ley de Ohm:

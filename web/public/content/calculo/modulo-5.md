@@ -11,6 +11,10 @@ Las integrales con límite infinito dan origen a la transformada de Laplace; las
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), secciones 8.8 y 9.1, 9.2, 9.6, 9.7 y 9.10 (PDF 598–710).
 
+**Vienes de:** [Módulo 4: Técnicas de integración](/curso/calculo/4).
+
+**Sigues con:** [Módulo 6: Funciones de varias variables y linealización](/curso/calculo/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Límites de integración infinitos · Básico · 25 min

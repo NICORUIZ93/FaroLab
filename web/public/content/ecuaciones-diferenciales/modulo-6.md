@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Ecuaciones homogéneas de segundo orden](/curso/ecuaciones-diferenciales/5).
 
+**Sigues con:** [Módulo 7: La transformada de Laplace: definición, tabla y propiedades](/curso/ecuaciones-diferenciales/7).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), sección 4.4 «Coeficientes indeterminados». (Los ejemplos de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** resolver la ecuación homogénea de segundo orden ([capítulo 5](/curso/ecuaciones-diferenciales/5)) y derivar polinomios, exponenciales y senos/cosenos.

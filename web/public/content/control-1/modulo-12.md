@@ -10,6 +10,10 @@ Antes de mover una sola ganancia, necesitas dibujar en el plano \(s\) la zona do
 #### Marco teórico y modelo mental
 La ubicación de un polo \(s = \sigma \pm j\omega_d\) en el plano complejo \(s\) determina directamente su respuesta temporal: \(\sigma = -\zeta\omega_n\) fija la rapidez de decaimiento (\(t_s \approx 4/|\sigma|\)) y el ángulo con el eje real negativo (\(\cos\theta = \zeta\)) fija el sobreimpulso \(M_p\). Así, un pliego de especificaciones se traduce en una región geométrica de diseño.
 
+**Vienes de:** [Módulo 11: Estabilidad y criterio de Routh-Hurwitz](/curso/control-1/11).
+
+**Sigues con:** [Módulo 13: Lugar geométrico de las raíces](/curso/control-1/13).
+
 ### Tema 1: Geometría de un polo en el plano s
 
 **La ecuación de segundo orden.** Un sistema subamortiguado tiene la forma estándar:

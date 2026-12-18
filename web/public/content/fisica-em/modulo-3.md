@@ -4,6 +4,10 @@ Un **capacitor** (o condensador) son dos conductores separados por un aislante: 
 
 > 📖 **Lee en tu libro:** Serway, capítulo 4 (en el PDF, capítulo 26), secciones 4.1 a 4.7, páginas 89–119 del índice (**PDF 97–127**).
 
+**Vienes de:** [Módulo 2: Potencial eléctrico](/curso/fisica-em/2).
+
+**Sigues con:** [Módulo 4: Corriente, resistencia y circuitos de corriente directa](/curso/fisica-em/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es la capacitancia y cómo se calcula · Intermedio · 40 min

@@ -8,6 +8,8 @@ Una planta industrial opera con factor de potencia 0.72 inductivo y sufre penali
 #### Marco teórico y modelo mental
 La potencia activa \(P\) realiza trabajo útil; la reactiva \(Q\) oscila entre fuente y carga aumentando la corriente y pérdidas en cables. Añadir capacitores aporta \(Q_C < 0\) reduciendo \(S\).
 
+**Vienes de:** [Módulo 5: Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos](/curso/circuitos-ii/5).
+
 ### Tema 1: Corrección del factor de potencia e integración AC · Experto · 2,5 h
 
 #### Procedimiento y ejemplo resuelto paso a paso

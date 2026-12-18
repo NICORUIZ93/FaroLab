@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 7: Modulación por Ancho de Pulso (PWM) y control modo voltaje/corriente](/curso/electronica-potencia/7).
+
+**Sigues con:** [Módulo 9: Proyecto integrador: etapa Buck regulada y puente inversor](/curso/electronica-potencia/9).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 ### 1.1 Inversor monofásico en Puente H

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Controlabilidad y ubicación de polos](/curso/control-2/6).
 
+**Sigues con:** [Módulo 8: Control óptimo cuadrático (LQR)](/curso/control-2/8).
+
 **Necesitas:** el [módulo 6](/curso/control-2/6) (ubicación de polos y observabilidad).
 
 **Al terminar podrás:**

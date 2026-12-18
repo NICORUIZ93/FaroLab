@@ -1,5 +1,7 @@
 # Módulo 0: Cómo estudiar Control 1
 
+**Sigues con:** [Módulo 1: Ecuaciones diferenciales y función de transferencia](/curso/control-1/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#mate)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

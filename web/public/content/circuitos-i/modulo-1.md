@@ -12,6 +12,10 @@ Con solo dos leyes, la de Ohm y las de Kirchhoff, se puede analizar cualquier ci
 - Calcular resistencias equivalentes en serie y en paralelo, y aplicar los divisores de tensión y de corriente.
 - Reducir una red mixta y convertir estrella en delta y viceversa.
 
+**Vienes de:** [Módulo 0: Conceptos básicos: carga, corriente, tensión, potencia y energía](/curso/circuitos-i/0).
+
+**Sigues con:** [Módulo 2: Métodos de análisis: nodos y mallas](/curso/circuitos-i/2).
+
 ## Aprende construyendo
 
 ### Tema 1: La ley de Ohm · Básico · 30 min

@@ -1,6 +1,8 @@
 # Módulo 3: Potencia en AC: media, eficaz, compleja y factor de potencia
 
 **Vienes de:** [Circuitos, módulo 15](/curso/circuitos-ii/2) — ya resuelves circuitos AC con fasores.
+
+**Sigues con:** [Módulo 4: Circuitos trifásicos balanceados](/curso/circuitos-ii/4).
 **Necesitas:** Valor RMS ([Cálculo, capítulo 3](/curso/calculo/3)) e identidades trigonométricas ([Matemáticas Base, capítulo 8](/curso/matematicas-base/8)).
 **Al terminar podrás:**
 - Deducir la potencia media \(P = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)\) desde \(p(t) = v(t)i(t)\).

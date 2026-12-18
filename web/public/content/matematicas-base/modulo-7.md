@@ -4,6 +4,10 @@ La corriente de tu casa es una senoide: sube y baja 60 veces por segundo. Para d
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulos 8, 9 y 10 (PDF 372–422 y 479–492).
 
+**Vienes de:** [Módulo 6: Funciones: rectas, exponenciales, logaritmos y decibeles](/curso/matematicas-base/6).
+
+**Sigues con:** [Módulo 8: Identidades trigonométricas](/curso/matematicas-base/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Ángulos en radianes, Pitágoras y el círculo unitario · Básico · 40 min

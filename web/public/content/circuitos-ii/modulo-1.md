@@ -1,6 +1,8 @@
 # Módulo 1: Senoides y fasores
 
 **Vienes de:** [Circuitos, módulo 13](/curso/electronica-i/5) — ya dominas respuestas transitorias en el tiempo.
+
+**Sigues con:** [Módulo 2: Análisis de circuitos AC en estado estacionario](/curso/circuitos-ii/2).
 **Necesitas:** Fórmula de Euler y números complejos ([Matemáticas Base, capítulo 7](/curso/matematicas-base/7)) y derivadas de senoides ([Cálculo, capítulo 1](/curso/calculo/1)).
 **Al terminar podrás:**
 - Justificar por qué la representación fasorial \(v(t) = \operatorname{Re}\{\mathbf{V} e^{j\omega t}\}\) convierte derivadas en multiplicaciones por \(j\omega\).

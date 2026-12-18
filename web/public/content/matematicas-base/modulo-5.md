@@ -4,6 +4,10 @@ Este es el capítulo que conecta directamente con Control. Las raíces de un pol
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 3, secciones 3.3 y 3.4 (PDF 143–159).
 
+**Vienes de:** [Módulo 4: Sistemas de ecuaciones 2×2 y 3×3](/curso/matematicas-base/4).
+
+**Sigues con:** [Módulo 6: Funciones: rectas, exponenciales, logaritmos y decibeles](/curso/matematicas-base/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Ecuación cuadrática: factorizar, completar el cuadrado y fórmula general · Intermedio · 50 min

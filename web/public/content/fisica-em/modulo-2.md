@@ -4,6 +4,10 @@ El campo es un vector y a veces es engorroso. El **potencial** es su versión es
 
 > 📖 **Lee en tu libro:** Serway, capítulo 3 (en el PDF, capítulo 25), secciones 3.1 a 3.8, páginas 58–88 del índice (**PDF 66–96**).
 
+**Vienes de:** [Módulo 1: Ley de Gauss](/curso/fisica-em/1).
+
+**Sigues con:** [Módulo 3: Capacitancia y materiales dieléctricos](/curso/fisica-em/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Diferencia de potencial · Intermedio · 40 min

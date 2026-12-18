@@ -4,6 +4,10 @@ Una matriz es una tabla de números, pero lo importante es lo que **hace**: tran
 
 > 📖 **Lee en tu libro:** Lay, capítulo 1, secciones 1.4, 1.8 y 1.9, y capítulo 2, sección 2.1 (PDF 52–60, 80–97 y 110–119).
 
+**Vienes de:** [Módulo 0: Vectores y producto punto](/curso/algebra-lineal/0).
+
+**Sigues con:** [Módulo 2: Sistemas Ax = b y eliminación de Gauss](/curso/algebra-lineal/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Matrices y producto matriz por vector · Básico · 40 min

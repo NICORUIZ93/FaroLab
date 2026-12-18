@@ -10,6 +10,10 @@ Un radar debe seguir un avión que se mueve a velocidad constante sin acumular e
 #### Marco teórico y modelo mental
 El error en estado estacionario \(e_{ss}\) mide la diferencia entre la referencia y la salida cuando \(t\to\infty\). Si el lazo cerrado es estable, el Teorema del Valor Final determina \(e_{ss}\) a partir del tipo del sistema (número de integradores en \(s=0\) de la trayectoria directa) y las constantes de error \(K_p, K_v, K_a\).
 
+**Vienes de:** [Módulo 9: Polos dominantes, polos adicionales y ceros](/curso/control-1/9).
+
+**Sigues con:** [Módulo 11: Estabilidad y criterio de Routh-Hurwitz](/curso/control-1/11).
+
 ### Tema 1: Fórmula general del error
 
 Con realimentación unitaria, el error es \(E(s)=R(s)-Y(s)\). Como \(Y=GE\),

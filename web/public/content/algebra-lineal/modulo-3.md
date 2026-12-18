@@ -4,6 +4,10 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 
 > 📖 **Lee en tu libro:** Lay, capítulo 3, secciones 3.1 a 3.3, y capítulo 2, secciones 2.2 y 2.3 (PDF 120–134 y 182–202).
 
+**Vienes de:** [Módulo 2: Sistemas Ax = b y eliminación de Gauss](/curso/algebra-lineal/2).
+
+**Sigues con:** [Módulo 4: Rango, independencia lineal y bases](/curso/algebra-lineal/4).
+
 ## Aprende construyendo
 
 ### Tema 1: El determinante y lo que significa · Intermedio · 45 min

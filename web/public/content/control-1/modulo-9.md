@@ -10,6 +10,10 @@ Agregaste un compensador que introduce un cero cerca del origen o un tercer polo
 #### Marco teórico y modelo mental
 Un sistema de orden superior puede aproximarse por un segundo orden dominante cuando los polos adicionales están al menos 5 veces más lejos del eje imaginario que los polos dominantes. Sin embargo, un polo adicional cercano frena la respuesta y reduce el sobreimpulso, mientras que un cero cercano al origen puede incrementar fuertemente el sobreimpulso (o provocar respuesta inversa si está en el semiplano derecho).
 
+**Vienes de:** [Módulo 8: Sistemas de segundo orden](/curso/control-1/8).
+
+**Sigues con:** [Módulo 10: Error en estado estacionario](/curso/control-1/10).
+
 ### Tema 1: Polos dominantes
 
 En la descomposición en fracciones parciales, cada polo aporta un término \(A_i e^{s_i t}\). El que decae más lento domina la respuesta.

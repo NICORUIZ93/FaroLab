@@ -6,6 +6,8 @@
 
 Un vector es una cantidad con **tamaño y dirección**: una fuerza, una velocidad, la posición de un robot. También es una simple lista de números, como las variables de estado de un sistema \((v_C, i_L)\). En este capítulo aprendes a operarlos y a medir ángulos entre ellos con el producto punto. Cierra con el **Taller 0**: encontrar la fuerza que equilibra un nodo de una armadura y el trabajo de una fuerza.
 
+**Sigues con:** [Módulo 1: Matrices como transformaciones](/curso/algebra-lineal/1).
+
 ### Instalación del entorno desde cero (Windows, macOS y Linux)
 
 Todo se puede resolver a mano, y así debes hacerlo primero. Para **comprobar** tus resultados usarás Python con NumPy, la librería con la que se hace álgebra lineal en la industria.

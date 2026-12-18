@@ -10,6 +10,10 @@ Cuando una planta ya es inestable en lazo abierto (\(P > 0\)) o tiene un retardo
 #### Marco teórico y modelo mental
 El criterio de Nyquist relaciona el número de polos inestables en lazo cerrado \(Z\) con el número de polos inestables en lazo abierto \(P\) y el número de rodeos horarios \(N\) de \(L(j\omega)\) alrededor del punto crítico \(-1+j0\), mediante \(Z = N + P\). A diferencia de Routh o Bode básico, Nyquist aplica incluso con plantas inestables en lazo abierto (\(P>0\)) y retardos puros.
 
+**Vienes de:** [Módulo 16: Respuesta en frecuencia y diagramas de Bode](/curso/control-1/16).
+
+**Sigues con:** [Módulo 18: Compensación en el dominio de la frecuencia](/curso/control-1/18).
+
 ### Tema 1: Del Bode al diagrama polar
 
 El diagrama de Nyquist es el lugar de \(L(j\omega)\) en el plano complejo cuando \(\omega\) va de \(0\) a \(\infty\), completado con su simétrico para \(\omega<0\).

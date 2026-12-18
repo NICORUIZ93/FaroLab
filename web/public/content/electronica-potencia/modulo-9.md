@@ -4,6 +4,8 @@
 
 ---
 
+**Vienes de:** [Módulo 8: Inversores monofásicos y trifásicos (SPWM y SVPWM)](/curso/electronica-potencia/8).
+
 ## 1. Arquitectura del proyecto integrador
 
 Un sistema portátil de conversión de energía parte de una batería de \(48\ \text{V}\), regula un bus intermedio estable de \(24\ \text{V}\) mediante un **Buck síncrono** y alimenta una carga AC mediante un **inversor puente H SPWM**:

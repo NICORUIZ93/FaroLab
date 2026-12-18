@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Control óptimo LQR](/curso/control-2/8).
 
+**Sigues con:** [Módulo 10: Método algebraico y asignación polinomial (ecuación diofántica)](/curso/control-2/10).
+
 **Necesitas:** el [módulo 7](/curso/control-2/7) (observadores) y nociones de media y varianza ([Matemáticas Base](/curso/matematicas-base/0)).
 
 **Al terminar podrás:**

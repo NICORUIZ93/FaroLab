@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 0: Orientación y Puerta de Entrada](/curso/electronica-potencia/0).
+
+**Sigues con:** [Módulo 2: Cálculo térmico, disipadores y circuitos de disparo (Gate Drivers)](/curso/electronica-potencia/2).
+
 ## 1. Marco teórico y ecuaciones fundamentales
 
 En electrónica de potencia los semiconductores operan como **interruptores** (corte/bloqueo y conducción), nunca en zona lineal continua salvo en arranques suaves o protecciones. La potencia disipada total determina el tamaño del disipador y la eficiencia del convertidor:

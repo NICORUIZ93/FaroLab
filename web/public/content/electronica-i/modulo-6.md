@@ -1,6 +1,8 @@
 # Módulo 6: Semiconductores y diodos
 
 **Vienes de:** [Circuitos, módulo 18](/curso/circuitos-ii/5) — ya dominas circuitos lineales DC, AC y filtros pasivos.
+
+**Sigues con:** [Módulo 7: Transistor BJT: polarización en DC](/curso/electronica-i/7).
 **Necesitas:** Leyes de Kirchhoff ([capítulo 1](/curso/circuitos-i/1)) y Thévenin ([capítulo 3](/curso/circuitos-i/3)).
 **Al terminar podrás:**
 - Explicar la unión PN y la ecuación exponencial de Shockley del diodo.

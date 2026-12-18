@@ -11,6 +11,8 @@ Un sistema de orden alto se convierte en varias ecuaciones de primer orden escri
 
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), capítulo 8, secciones 8.1 y 8.2 (PDF 320–341), y el RLC de la sección 5.1 (PDF 208–209).
 
+**Vienes de:** [Módulo 7: Ecuaciones diferenciales de primer y segundo orden](/curso/calculo/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Convertir una EDO de orden n en un sistema de primer orden · Básico · 30 min

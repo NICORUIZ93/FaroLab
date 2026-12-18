@@ -10,6 +10,10 @@ En laboratorio no tienes las ecuaciones del motor, pero puedes inyectar senoides
 #### Marco teórico y modelo mental
 La respuesta en frecuencia evalúa \(G(s)\) sobre el eje imaginario \(s=j\omega\), expresando la magnitud en decibeles (\(20\log_{10}|G(j\omega)|\)) y la fase en grados sobre una escala logarítmica de frecuencia. El diagrama de Bode permite sumar factores elementales y leer directamente la estabilidad relativa mediante el margen de fase (MF) y el margen de ganancia (MG).
 
+**Vienes de:** [Módulo 15: Compensadores de adelanto y atraso](/curso/control-1/15).
+
+**Sigues con:** [Módulo 17: Criterio de Nyquist](/curso/control-1/17).
+
 ### Tema 1: Qué es la respuesta en frecuencia
 
 Si a un sistema LTI estable se le aplica \(u(t)=A\sin\omega t\), en régimen la salida es otra senoidal de la misma frecuencia:

@@ -2,6 +2,10 @@
 
 Dos parciales completos, con el mismo formato del examen. Resuelve cada punto en papel antes de abrir la solución.
 
+**Vienes de:** [Módulo 18: Compensación en el dominio de la frecuencia](/curso/control-1/18).
+
+**Sigues con:** [Módulo 20: Anexo de evaluación — Simulacro de examen final](/curso/control-1/20).
+
 ## Parcial 1
 
 **Objetivo:** Resolver ejercicios integradores de nivel parcial combinando modelado, reducción de bloques, Routh-Hurwitz, error estacionario y lugar de raíces.

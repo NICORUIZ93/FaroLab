@@ -1,5 +1,7 @@
 # Módulo 0: Orientación y Puerta de Entrada (Electrónica I)
 
+**Sigues con:** [Módulo 1: Amplificador operacional ideal](/curso/electronica-i/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#mate)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

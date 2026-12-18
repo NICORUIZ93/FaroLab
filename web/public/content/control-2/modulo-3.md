@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Estabilidad en el plano z y Jury](/curso/control-2/2).
 
+**Sigues con:** [Módulo 4: Espacio de estados continuo y discreto (A, B, C, D)](/curso/control-2/4).
+
 **Necesitas:** el [módulo 1](/curso/control-2/1) (plano z) y el PID continuo ([Control 1](/curso/control-1/0)).
 
 **Al terminar podrás:**

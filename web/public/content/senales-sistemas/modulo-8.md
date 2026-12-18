@@ -1,6 +1,8 @@
 # Módulo 8: Laplace aplicada: ecuaciones diferenciales y circuitos en el dominio s
 
 **Vienes de:** [Señales y Sistemas, módulo 7](/curso/senales-sistemas/7).
+
+**Sigues con:** [Módulo 9: Series de Fourier](/curso/senales-sistemas/9).
 **Necesitas:** Transitorios ([Circuitos, módulos 12–13](/curso/electronica-i/5)) y Laplace inversa ([Módulo 7](/curso/senales-sistemas/7)).
 **Al terminar podrás:**
 - Transformar circuitos RLC directamente al dominio \(s\) con impedancias \(sL\) y \(\frac{1}{sC}\) e incluir condiciones iniciales.

@@ -54,6 +54,8 @@ pista: Es el área de un rectángulo de altura 2 y base 3.
 solucion: \(2 \cdot (3 - 0) = 6\).
 ```
 
+**Sigues con:** [Módulo 1: Leyes básicas: Ohm, Kirchhoff, divisores y reducción de redes](/curso/circuitos-i/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#py)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

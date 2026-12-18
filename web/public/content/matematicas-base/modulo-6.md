@@ -4,6 +4,10 @@ Una función es una máquina que convierte una entrada en una salida: tiempo en 
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 4, sección 4.3; capítulo 5, sección 5.1, y capítulo 7, secciones 7.1 a 7.4 (PDF 199–205, 216–223 y 334–364).
 
+**Vienes de:** [Módulo 5: Ecuación cuadrática y números complejos](/curso/matematicas-base/5).
+
+**Sigues con:** [Módulo 7: Trigonometría, senoides y complejos en forma polar](/curso/matematicas-base/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es una función y cómo se lee su gráfica · Básico · 30 min

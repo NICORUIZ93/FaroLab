@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Sistemas de ecuaciones diferenciales](/curso/ecuaciones-diferenciales/9).
 
+**Sigues con:** [Módulo 11: Métodos numéricos (Euler y Runge-Kutta)](/curso/ecuaciones-diferenciales/11).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), capítulo 6 «Soluciones en serie de ecuaciones lineales». (Todas las series de abajo están verificadas con cálculo simbólico.)
 
 **Necesitas:** las [series de Taylor](/curso/calculo/5) y derivar término a término. Este método resuelve ecuaciones que los capítulos anteriores no alcanzan, cuando no hay una fórmula cerrada sencilla.

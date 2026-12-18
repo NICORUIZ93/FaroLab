@@ -10,6 +10,10 @@ Un levitador magnético o un péndulo invertido tiene términos con \(\sin\theta
 #### Marco teórico y modelo mental
 La linealización aproxima una ecuación diferencial no lineal alrededor de un punto de equilibrio \((x_0, u_0)\) mediante su expansión de Taylor de primer orden. El modelo en variables incrementales \(\Delta x = x - x_0\) solo es válido para desviaciones pequeñas cerca de ese punto de operación.
 
+**Vienes de:** [Módulo 5: Modelado de sistemas físicos](/curso/control-1/5).
+
+**Sigues con:** [Módulo 7: Sistemas de primer orden y retardo](/curso/control-1/7).
+
 ### Tema 1: La recta tangente como modelo
 
 Para una función de una variable, la aproximación de Taylor de primer orden alrededor de \(x_0\) es

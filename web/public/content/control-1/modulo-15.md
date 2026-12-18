@@ -10,6 +10,10 @@ El lugar de las raíces actual ni siquiera pasa por tu zona de polos deseada. ¿
 #### Marco teórico y modelo mental
 Cuando variar la ganancia \(K\) no alcanza para cumplir el pliego, se añade un compensador \(C(s)=K_c\frac{s+z}{s+p}\). Si \(p>z\), el compensador es de **adelanto** (aporta fase positiva y desplaza el lugar de las raíces hacia el semiplano izquierdo); si \(p<z\), es de **atraso** (aumenta la ganancia DC para reducir el error estacionario sin perturbar los polos dominantes).
 
+**Vienes de:** [Módulo 14: Acciones básicas de control: P, I, D](/curso/control-1/14).
+
+**Sigues con:** [Módulo 16: Respuesta en frecuencia y diagramas de Bode](/curso/control-1/16).
+
 ### Tema 1: Compensador de adelanto
 
 Un adelanto tiene la forma

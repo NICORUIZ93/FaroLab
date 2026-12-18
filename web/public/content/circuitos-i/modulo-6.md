@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Circuitos de primer orden RC y RL](/curso/circuitos-i/5).
 
+**Sigues con:** [Módulo 7: Circuitos de segundo orden (RLC): respuesta natural y al escalón](/curso/circuitos-i/7).
+
 **Necesitas:** la ley de Ohm y las de Kirchhoff ([capítulo 1](/curso/circuitos-i/1)) y los divisores de tensión ([capítulo 1](/curso/circuitos-i/1)).
 
 **Al terminar podrás:**

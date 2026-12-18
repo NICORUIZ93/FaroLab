@@ -1,6 +1,8 @@
 # Módulo 10: Transformada de Fourier
 
 **Vienes de:** [Señales y Sistemas, módulo 9](/curso/senales-sistemas/9).
+
+**Sigues con:** [Módulo 11: Muestreo, señales discretas y Transformada Z](/curso/senales-sistemas/11).
 **Necesitas:** Series de Fourier ([Módulo 9](/curso/senales-sistemas/9)) y Laplace ([Módulo 5](/curso/senales-sistemas/5)).
 **Al terminar podrás:**
 - Definir la Transformada de Fourier continua y calcular espectros de señales aperiódicas.

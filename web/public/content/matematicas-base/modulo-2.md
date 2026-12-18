@@ -4,6 +4,10 @@ Aquí pasas de calcular con números a razonar con **letras**. Es el salto que t
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 2, secciones 2.6 a 2.8 (PDF 99–122).
 
+**Vienes de:** [Módulo 1: Potencias, raíces y notación científica](/curso/matematicas-base/1).
+
+**Sigues con:** [Módulo 3: Ecuaciones y despeje de fórmulas](/curso/matematicas-base/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Variables, términos semejantes y propiedad distributiva · Básico · 35 min

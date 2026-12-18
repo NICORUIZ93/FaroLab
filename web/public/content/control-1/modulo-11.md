@@ -10,6 +10,10 @@ Tienes un polinomio característico de grado 5 con una ganancia variable \(K\). 
 #### Marco teórico y modelo mental
 Un sistema LTI es BIBO estable si todos los polos de su función de transferencia en lazo cerrado tienen parte real estrictamente negativa. El criterio de Routh-Hurwitz determina cuántas raíces hay en el semiplano derecho a partir de los cambios de signo en la primera columna de la tabla, sin necesidad de factorizar polinomios de grado alto.
 
+**Vienes de:** [Módulo 10: Error en estado estacionario](/curso/control-1/10).
+
+**Sigues con:** [Módulo 12: Plano s, estabilidad y zona de diseño](/curso/control-1/12).
+
 ### Tema 1: Estabilidad BIBO y polos
 
 Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotada. Para un sistema LTI con función de transferencia propia, eso equivale a que todos los polos estén en el semiplano izquierdo:

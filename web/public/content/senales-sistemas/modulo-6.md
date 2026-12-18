@@ -1,6 +1,8 @@
 # Módulo 6: Propiedades de la transformada de Laplace
 
 **Vienes de:** [Señales y Sistemas, módulo 5](/curso/senales-sistemas/5).
+
+**Sigues con:** [Módulo 7: Transformada inversa de Laplace](/curso/senales-sistemas/7).
 **Necesitas:** Integración por partes ([Cálculo, capítulo 4](/curso/calculo/4)).
 **Al terminar podrás:**
 - Demostrar las propiedades de desplazamiento en \(s\), desplazamiento en \(t\) y **transformada de la derivada** (incluyendo condiciones iniciales).

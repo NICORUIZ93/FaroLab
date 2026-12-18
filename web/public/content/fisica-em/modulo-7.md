@@ -4,6 +4,8 @@ Con resistencias, capacitores y bobinas alimentados por la tensión senoidal de 
 
 > 📖 **Lee en tu libro:** Serway, capítulos 11 y 12 (en el PDF, capítulos 33 y 34), páginas 310–364 del índice (**PDF 318–377**).
 
+**Vienes de:** [Módulo 6: Inducción electromagnética e inductancia](/curso/fisica-em/6).
+
 ## Aprende construyendo
 
 ### Tema 1: R, L y C en corriente alterna: la reactancia · Intermedio · 45 min

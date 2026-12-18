@@ -4,6 +4,10 @@ Las identidades son igualdades que se cumplen para **cualquier** ángulo. No son
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 9, sección 9.4 (PDF 430–439).
 
+**Vienes de:** [Módulo 7: Trigonometría, senoides y complejos en forma polar](/curso/matematicas-base/7).
+
+**Sigues con:** [Módulo 9: Geometría analítica: distancias, rectas y cónicas](/curso/matematicas-base/9).
+
 ## Aprende construyendo
 
 ### Tema 1: La identidad pitagórica y sus variantes · Básico · 30 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Ecuaciones no homogéneas y coeficientes indeterminados](/curso/ecuaciones-diferenciales/6).
 
+**Sigues con:** [Módulo 8: Resolver EDO con Laplace y la función de transferencia](/curso/ecuaciones-diferenciales/8).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), secciones 7.1 «Definición de la transformada de Laplace» y 7.2 «Transformadas inversas y transformadas de derivadas». (Las transformadas de abajo están verificadas con cálculo simbólico.)
 
 **Necesitas:** integrales impropias \(\int_0^\infty\) y derivar exponenciales, senos y cosenos. Nada de los capítulos anteriores es imprescindible: Laplace es una herramienta nueva que luego usarás para resolver EDO en el [capítulo 8](/curso/ecuaciones-diferenciales/8).

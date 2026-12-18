@@ -6,6 +6,10 @@
 
 **Cómo están escritos los pasos:** cada paso hace **una sola operación** y dice qué regla usa. Las reglas están en la tabla del Tema 1.
 
+**Vienes de:** [Módulo 1: Integración directa: cuando la derivada solo depende de x](/curso/ecuaciones-diferenciales/1).
+
+**Sigues con:** [Módulo 3: Ecuaciones lineales de primer orden y el factor integrante](/curso/ecuaciones-diferenciales/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Reglas necesarias para separar e integrar · Básico · 15 min

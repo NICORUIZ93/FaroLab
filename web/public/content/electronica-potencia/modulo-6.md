@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 5: Convertidor DC-DC Elevador (Boost) y Buck-Boost](/curso/electronica-potencia/5).
+
+**Sigues con:** [Módulo 7: Modulación por Ancho de Pulso (PWM) y control modo voltaje/corriente](/curso/electronica-potencia/7).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 El aislamiento galvánico de alta frecuencia (\(20\text{–}200\ \text{kHz}\)) reduce drásticamente el tamaño del núcleo respecto a los transformadores de \(50/60\ \text{Hz}\).

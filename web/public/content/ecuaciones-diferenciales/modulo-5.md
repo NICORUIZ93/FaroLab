@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Ecuaciones exactas](/curso/ecuaciones-diferenciales/4).
 
+**Sigues con:** [Módulo 6: Ecuaciones no homogéneas y coeficientes indeterminados](/curso/ecuaciones-diferenciales/6).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), secciones 4.1 «Teoría preliminar» y 4.3 «Ecuaciones lineales homogéneas con coeficientes constantes». (Los ejemplos de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** derivar exponenciales, senos y cosenos, y resolver ecuaciones cuadráticas ([Cálculo](/curso/calculo/0) y [Matemáticas Base](/curso/matematicas-base/0)); el factor integrante del [capítulo 3](/curso/ecuaciones-diferenciales/3).

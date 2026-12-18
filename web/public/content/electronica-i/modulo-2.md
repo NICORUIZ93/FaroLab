@@ -1,6 +1,8 @@
 # Módulo 2: Capacitores: campo eléctrico, i = C dv/dt y energía
 
 **Vienes de:** [Circuitos, módulo 9](/curso/electronica-i/1) — ya dominas circuitos resistivos DC y op-amps ideales.
+
+**Sigues con:** [Módulo 3: Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt](/curso/electronica-i/3).
 **Necesitas:** Derivada e integral ([Cálculo, capítulo 3](/curso/calculo/3)).
 **Al terminar podrás:**
 - Deducir \(i_C = C\frac{dv_C}{dt}\) desde la carga \(q = C v\) y la energía \(w_C = \frac{1}{2}Cv^2\) integrando la potencia.

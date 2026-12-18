@@ -9,6 +9,10 @@ Los sistemas reales dependen de varias variables a la vez: el caudal depende del
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 2* (9.ª ed.), capítulo 13, secciones 13.3 a 13.5 y 13.7 (PDF 232–256 y 269–277).
 
+**Vienes de:** [Módulo 5: Integrales impropias y series de Taylor](/curso/calculo/5).
+
+**Sigues con:** [Módulo 7: Ecuaciones diferenciales de primer y segundo orden](/curso/calculo/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Funciones de dos variables y derivadas parciales · Básico · 30 min

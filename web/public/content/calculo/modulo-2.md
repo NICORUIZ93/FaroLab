@@ -9,6 +9,10 @@ Con la derivada puedes encontrar el mejor valor posible de un diseño (máximos 
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), secciones 2.6, 3.1, 3.7, 3.9 y 8.7 (PDF 167–189, 236–262 y 587–597).
 
+**Vienes de:** [Módulo 1: La derivada y sus reglas](/curso/calculo/1).
+
+**Sigues con:** [Módulo 3: La integral: antiderivada, integral definida y Teorema Fundamental](/curso/calculo/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Tasas relacionadas · Básico · 25 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Filtro de Kalman](/curso/control-2/9).
 
+**Sigues con:** [Módulo 11: Proyecto integrador de control digital y moderno](/curso/control-2/11).
+
 **Necesitas:** el [módulo 6](/curso/control-2/6) (ubicación de polos) y operar con polinomios ([Matemáticas Base](/curso/matematicas-base/2)).
 
 **Al terminar podrás:**

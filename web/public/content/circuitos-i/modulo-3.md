@@ -12,6 +12,10 @@ Los métodos del capítulo 2 resuelven todo, pero a veces solo interesa una part
 - Obtener los equivalentes de Thévenin y de Norton, incluso con fuentes dependientes.
 - Calcular la carga que recibe la máxima potencia y cuánta potencia es.
 
+**Vienes de:** [Módulo 2: Métodos de análisis: nodos y mallas](/curso/circuitos-i/2).
+
+**Sigues con:** [Módulo 4: Capacitores e inductores](/curso/circuitos-i/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Linealidad y superposición · Intermedio · 45 min

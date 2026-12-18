@@ -10,6 +10,10 @@ El pliego técnico de un dron exige sobreimpulso menor al \(10\%\) y tiempo de e
 #### Marco teórico y modelo mental
 En un sistema de segundo orden en forma estándar \(G(s)=\frac{K\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}\), el factor de amortiguamiento \(\zeta\) fija el sobreimpulso \(M_p\) y la frecuencia natural \(\omega_n\) escala la rapidez temporal (\(t_p\), \(t_s\), \(t_r\)). Esto permite traducir directamente especificaciones de diseño a parámetros de la función de transferencia.
 
+**Vienes de:** [Módulo 7: Sistemas de primer orden y retardo](/curso/control-1/7).
+
+**Sigues con:** [Módulo 9: Polos dominantes, polos adicionales y ceros](/curso/control-1/9).
+
 ### Tema 1: Forma estándar: \(K\), \(\omega_n\) y \(\zeta\)
 
 Un segundo orden se normaliza así:

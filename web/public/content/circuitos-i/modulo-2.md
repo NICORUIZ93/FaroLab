@@ -12,6 +12,10 @@ Reducir redes funciona en circuitos sencillos, pero con varias fuentes deja de a
 - Escribir directamente la matriz de conductancias o de resistencias «por inspección».
 - Elegir el método que da menos ecuaciones y resolverlo con matrices.
 
+**Vienes de:** [Módulo 1: Leyes básicas: Ohm, Kirchhoff, divisores y reducción de redes](/curso/circuitos-i/1).
+
+**Sigues con:** [Módulo 3: Teoremas de circuitos: superposición, Thévenin, Norton y máxima potencia](/curso/circuitos-i/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Análisis nodal · Intermedio · 50 min

@@ -12,6 +12,10 @@ La integral es la operación inversa de la derivada y, a la vez, una suma infini
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), capítulo 4 (PDF 266–314) y la sección 7.1 (PDF 466–475).
 
+**Vienes de:** [Módulo 2: Aplicaciones de la derivada](/curso/calculo/2).
+
+**Sigues con:** [Módulo 4: Técnicas de integración](/curso/calculo/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Antiderivada como operación inversa de la derivada · Básico · 25 min

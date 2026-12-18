@@ -10,6 +10,10 @@ Quieres ver cómo se mueven todos los polos del lazo cerrado al variar la gananc
 #### Marco teórico y modelo mental
 El lugar geométrico de las raíces (LGR) traza la trayectoria de los polos de lazo cerrado en el plano \(s\) cuando varía una ganancia \(K \ge 0\). Todo punto del lugar satisface simultáneamente la condición de ángulo \(\angle G_0(s) = (2k+1)180^\circ\) y la condición de magnitud \(K = 1/|G_0(s)|\).
 
+**Vienes de:** [Módulo 12: Plano s, estabilidad y zona de diseño](/curso/control-1/12).
+
+**Sigues con:** [Módulo 14: Acciones básicas de control: P, I, D](/curso/control-1/14).
+
 ### Tema 1: Las dos condiciones
 
 El lazo cerrado con \(G(s)=KG_0(s)\) y realimentación unitaria tiene polinomio característico

@@ -4,6 +4,10 @@ Hasta ahora las cargas estaban quietas. Aquí se mueven: eso es la **corriente**
 
 > 📖 **Lee en tu libro:** Serway, capítulos 5 y 6 (en el PDF, capítulos 27 y 28), páginas 120–179 del índice (**PDF 128–187**).
 
+**Vienes de:** [Módulo 3: Capacitancia y materiales dieléctricos](/curso/fisica-em/3).
+
+**Sigues con:** [Módulo 5: El campo magnético y sus fuentes](/curso/fisica-em/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Corriente eléctrica y velocidad de arrastre · Intermedio · 35 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 1: Muestreo, ZOH y G(z)](/curso/control-2/1).
 
+**Sigues con:** [Módulo 3: Discretización (Euler, Tustin) y PID digital con anti-windup](/curso/control-2/3).
+
 **Necesitas:** el [módulo 1](/curso/control-2/1) (plano z y mapeo \(z=e^{sT_s}\)) y resolver ecuaciones cuadráticas ([Matemáticas Base](/curso/matematicas-base/3)).
 
 **Al terminar podrás:**

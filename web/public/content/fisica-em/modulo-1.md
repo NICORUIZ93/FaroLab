@@ -4,6 +4,10 @@ Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es labor
 
 > 📖 **Lee en tu libro:** Serway, capítulo 2 (en el PDF, capítulo 24), secciones 2.1 a 2.4, páginas 37–57 del índice (**PDF 45–65**).
 
+**Vienes de:** [Módulo 0: Carga eléctrica, ley de Coulomb y campo eléctrico](/curso/fisica-em/0).
+
+**Sigues con:** [Módulo 2: Potencial eléctrico](/curso/fisica-em/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Flujo eléctrico · Intermedio · 35 min

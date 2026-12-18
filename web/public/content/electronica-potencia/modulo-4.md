@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 3: Rectificadores no controlados y controlados (Tiristores/SCR)](/curso/electronica-potencia/3).
+
+**Sigues con:** [Módulo 5: Convertidor DC-DC Elevador (Boost) y Buck-Boost](/curso/electronica-potencia/5).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 ![Convertidor Buck síncrono](/content/figures/circuitos/electronica-potencia-m4-buck.svg)

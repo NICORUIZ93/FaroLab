@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Discretización y PID digital](/curso/control-2/3).
 
+**Sigues con:** [Módulo 5: Solución temporal y matriz de transición de estados \(e^{At}\)](/curso/control-2/5).
+
 **Necesitas:** matrices, determinante e inversa y autovalores ([Álgebra Lineal](/curso/algebra-lineal/0)), y la Transformada de Laplace ([Señales y Sistemas](/curso/senales-sistemas/0)).
 
 **Al terminar podrás:**

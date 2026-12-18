@@ -10,6 +10,10 @@ Un controlador puramente proporcional deja un error permanente del \(8\%\) y si 
 #### Marco teórico y modelo mental
 El controlador PID combina tres acciones sobre el error \(e(t)\): la acción proporcional (P) acelera la respuesta pero deja error estacionario ante escalón; la acción integral (I) añade un polo en \(s=0\) para anular el error estacionario a costa de menor margen de fase; y la acción derivativa (D) aporta anticipación para reducir el sobreimpulso, aunque amplifica el ruido de alta frecuencia.
 
+**Vienes de:** [Módulo 13: Lugar geométrico de las raíces](/curso/control-1/13).
+
+**Sigues con:** [Módulo 15: Compensadores de adelanto y atraso](/curso/control-1/15).
+
 ### Tema 1: La idea: presente, pasado y tendencia
 
 El controlador PID combina tres miradas sobre el error \(e(t)=r(t)-y(t)\):

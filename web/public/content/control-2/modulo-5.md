@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Espacio de estados](/curso/control-2/4).
 
+**Sigues con:** [Módulo 6: Controlabilidad, observabilidad y ubicación de polos](/curso/control-2/6).
+
 **Necesitas:** el [módulo 4](/curso/control-2/4) (matrices A, B, C, D), la Transformada inversa de Laplace ([Señales y Sistemas](/curso/senales-sistemas/0)) y la inversa de una matriz ([Álgebra Lineal](/curso/algebra-lineal/1)).
 
 **Al terminar podrás:**

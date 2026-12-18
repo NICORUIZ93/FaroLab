@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: La transformada de Laplace](/curso/ecuaciones-diferenciales/7).
 
+**Sigues con:** [Módulo 9: Sistemas de ecuaciones diferenciales](/curso/ecuaciones-diferenciales/9).
+
 > 📖 **Lee en tu libro:** Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), secciones 7.2 «Transformadas de derivadas» y 7.3 «Teoremas de traslación». (Todos los resultados de abajo están verificados con cálculo simbólico.)
 
 **Necesitas:** la [transformada de Laplace, su tabla y la transformada de derivadas](/curso/ecuaciones-diferenciales/7). Esto conecta directo con los [circuitos de segundo orden](/curso/circuitos-i/7) y con Control.

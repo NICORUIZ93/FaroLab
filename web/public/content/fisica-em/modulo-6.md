@@ -4,6 +4,10 @@ Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley d
 
 > 📖 **Lee en tu libro:** Serway, capítulos 9 y 10 (en el PDF, capítulos 31 y 32), páginas 247–309 del índice (**PDF 255–317**).
 
+**Vienes de:** [Módulo 5: El campo magnético y sus fuentes](/curso/fisica-em/5).
+
+**Sigues con:** [Módulo 7: Circuitos de corriente alterna y ondas electromagnéticas](/curso/fisica-em/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Ley de Faraday y ley de Lenz · Intermedio · 50 min

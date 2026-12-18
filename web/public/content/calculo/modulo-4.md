@@ -12,6 +12,10 @@ No todas las integrales salen con la tabla. Sustitución, partes, potencias trig
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), secciones 4.5 y 8.2 a 8.5 (PDF 315–328 y 545–580).
 
+**Vienes de:** [Módulo 3: La integral: antiderivada, integral definida y Teorema Fundamental](/curso/calculo/3).
+
+**Sigues con:** [Módulo 5: Integrales impropias y series de Taylor](/curso/calculo/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Sustitución deducida de la regla de la cadena · Básico · 30 min

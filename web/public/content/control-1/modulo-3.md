@@ -10,6 +10,10 @@ Cuando un diagrama tiene tres lazos traslapados y dos trayectorias directas, mov
 #### Marco teórico y modelo mental
 Cuando un diagrama tiene múltiples lazos acoplados, el álgebra de bloques (mover puntos de suma o derivación) y la fórmula de ganancia de Mason en grafos de flujo permiten hallar la función de transferencia equivalente sin omitir acoplamientos ni cometer errores de signo.
 
+**Vienes de:** [Módulo 2: Sistemas de control y diagramas de bloques](/curso/control-1/2).
+
+**Sigues con:** [Módulo 4: Circuitos y amplificadores operacionales](/curso/control-1/4).
+
 ### Tema 1: Reglas para mover bloques
 
 Mover un bloque cambia el dibujo, no la relación entre señales. Las dos reglas que más se usan:

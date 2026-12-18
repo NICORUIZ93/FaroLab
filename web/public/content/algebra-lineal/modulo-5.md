@@ -4,6 +4,8 @@ Casi todos los vectores cambian de dirección al aplicarles una matriz. Unos poc
 
 > 📖 **Lee en tu libro:** Lay, capítulo 5, secciones 5.1 a 5.3, 5.5 y 5.7 (PDF 284–305, 313–318 y 329–336).
 
+**Vienes de:** [Módulo 4: Rango, independencia lineal y bases](/curso/algebra-lineal/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Autovalores y autovectores · Intermedio · 50 min

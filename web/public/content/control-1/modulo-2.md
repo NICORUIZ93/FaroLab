@@ -10,6 +10,10 @@ Un horno industrial tiene una planta \(G_p(s)\), un controlador \(G_c(s)\), un s
 #### Marco teórico y modelo mental
 Un sistema de control en lazo cerrado mide la salida real, la compara con la referencia deseada y calcula una acción correctiva para reducir el error y rechazar perturbaciones sin volverse inestable. El álgebra de bloques permite reducir diagramas complejos a una única función de transferencia para referencia y perturbaciones.
 
+**Vienes de:** [Módulo 1: Ecuaciones diferenciales y función de transferencia](/curso/control-1/1).
+
+**Sigues con:** [Módulo 3: Reducción de diagramas de bloques y regla de Mason](/curso/control-1/3).
+
 ### Tema 1: Lazo abierto y lazo cerrado
 
 **Lazo abierto.** El controlador actúa sin medir la salida. Un temporizador que riega 5 minutos siempre riega igual en verano y en invierno: no corrige.

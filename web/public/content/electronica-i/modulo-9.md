@@ -1,6 +1,8 @@
 # Módulo 9: Transistores MOSFET
 
 **Vienes de:** [Circuitos, módulo 21](/curso/electronica-i/8) — ya dominas BJT en DC y pequeña señal.
+
+**Sigues con:** [Módulo 10: Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos](/curso/electronica-i/10).
 **Necesitas:** Ley de Ohm y análisis nodal ([capítulo 2](/curso/circuitos-i/2)).
 **Al terminar podrás:**
 - Distinguir corte, región óhmica (triodo) y saturación en un MOSFET de canal N.

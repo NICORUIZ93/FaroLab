@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Matriz de transición](/curso/control-2/5).
 
+**Sigues con:** [Módulo 7: Observadores de estado y principio de separación](/curso/control-2/7).
+
 **Necesitas:** el [módulo 4](/curso/control-2/4) (espacio de estados), rango y determinante de matrices ([Álgebra Lineal](/curso/algebra-lineal/2)).
 
 **Al terminar podrás:**

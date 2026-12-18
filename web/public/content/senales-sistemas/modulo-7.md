@@ -1,6 +1,8 @@
 # Módulo 7: Transformada inversa de Laplace
 
 **Vienes de:** [Señales y Sistemas, módulo 6](/curso/senales-sistemas/6).
+
+**Sigues con:** [Módulo 8: Laplace aplicada: ecuaciones diferenciales y circuitos en el dominio s](/curso/senales-sistemas/8).
 **Necesitas:** Fracciones parciales ([Cálculo, capítulo 4](/curso/calculo/4)).
 **Al terminar podrás:**
 - Invertir funciones racionales \(F(s)\) con polos reales distintos, repetidos y complejos conjugados.

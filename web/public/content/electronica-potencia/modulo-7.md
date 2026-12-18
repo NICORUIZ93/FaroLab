@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 6: Convertidores aislados: Flyback y Forward](/curso/electronica-potencia/6).
+
+**Sigues con:** [Módulo 8: Inversores monofásicos y trifásicos (SPWM y SVPWM)](/curso/electronica-potencia/8).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 ### 1.1 Modulador PWM

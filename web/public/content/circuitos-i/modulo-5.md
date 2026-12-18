@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Capacitores e inductores](/curso/circuitos-i/4).
 
+**Sigues con:** [Módulo 6: Amplificadores operacionales (op-amps)](/curso/circuitos-i/6).
+
 **Necesitas:** el [capítulo 4](/curso/circuitos-i/4) (capacitor e inductor) y la solución de \(y' + ay = b\) con factor integrante ([Ecuaciones Diferenciales, capítulo 3](/curso/ecuaciones-diferenciales/3)).
 
 **Al terminar podrás:**

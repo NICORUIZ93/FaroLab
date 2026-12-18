@@ -13,6 +13,10 @@ El caso más sencillo de todos: la ecuación te da la derivada como una función
 - Usar la condición inicial para calcular la constante.
 - Integrar dos veces una ecuación \(y'' = f(x)\) con dos condiciones.
 
+**Vienes de:** [Módulo 0: ¿Qué es una ecuación diferencial? Comprobar soluciones](/curso/ecuaciones-diferenciales/0).
+
+**Sigues con:** [Módulo 2: Variables separables](/curso/ecuaciones-diferenciales/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Para arrancar · Básico · 5 min

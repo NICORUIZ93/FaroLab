@@ -1,6 +1,8 @@
 # Módulo 4: Sistemas descritos por ecuaciones diferenciales
 
 **Vienes de:** [Señales y Sistemas, módulo 3](/curso/senales-sistemas/3).
+
+**Sigues con:** [Módulo 5: Transformada de Laplace: definición y pares básicos](/curso/senales-sistemas/5).
 **Necesitas:** EDO de 1.er y 2.º orden ([Cálculo, capítulo 7](/curso/calculo/7)).
 **Al terminar podrás:**
 - Separar la respuesta total en respuesta de **entrada cero** + **estado cero** (y natural + forzada).

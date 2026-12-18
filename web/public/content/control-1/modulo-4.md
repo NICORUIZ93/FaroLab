@@ -10,6 +10,10 @@ En un controlador analógico implementado con un op-amp inversor, conectas una r
 #### Marco teórico y modelo mental
 Modelar redes eléctricas en el dominio \(s\) permite reemplazar derivadas e integrales por impedancias algebraicas \(Z_R=R\), \(Z_L=sL\) y \(Z_C=1/(sC)\). Con amplificadores operacionales ideales en realimentación negativa, la tierra virtual convierte las relaciones de impedancias en controladores analógicos P, I, D y PI.
 
+**Vienes de:** [Módulo 3: Reducción de diagramas de bloques y regla de Mason](/curso/control-1/3).
+
+**Sigues con:** [Módulo 5: Modelado de sistemas físicos](/curso/control-1/5).
+
 ### Tema 1: Impedancias de resistencia, bobina y condensador en \(s\)
 
 Las leyes en el tiempo son

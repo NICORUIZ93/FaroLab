@@ -4,6 +4,10 @@ En ingeniería los números son o muy grandes (frecuencias de GHz) o muy pequeñ
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 2, secciones 2.3 a 2.5 (PDF 80–98).
 
+**Vienes de:** [Módulo 0: Números con signo y fracciones](/curso/matematicas-base/0).
+
+**Sigues con:** [Módulo 2: Expresiones algebraicas, productos notables y factorización](/curso/matematicas-base/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Potencias enteras y leyes de exponentes · Básico · 40 min

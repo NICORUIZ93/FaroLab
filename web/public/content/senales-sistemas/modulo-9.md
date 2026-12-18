@@ -1,6 +1,8 @@
 # Módulo 9: Series de Fourier
 
 **Vienes de:** [Señales y Sistemas, módulo 8](/curso/senales-sistemas/8).
+
+**Sigues con:** [Módulo 10: Transformada de Fourier](/curso/senales-sistemas/10).
 **Necesitas:** Integrales trigonométricas ([Cálculo, capítulo 3](/curso/calculo/3)).
 **Al terminar podrás:**
 - Deducir los coeficientes \(a_0, a_n, b_n\) de la Serie de Fourier mediante ortogonalidad.

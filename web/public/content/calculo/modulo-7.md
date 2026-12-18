@@ -12,6 +12,10 @@ Una ecuación diferencial relaciona una magnitud con su ritmo de cambio: es el l
 
 > 📖 **Lee en tu libro:** Larson, *Cálculo 1* (9.ª ed.), capítulo 6, secciones 6.2 a 6.4 (PDF 433–462), y Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), capítulo 4, secciones 4.3 y 4.4 (PDF 149–165).
 
+**Vienes de:** [Módulo 6: Funciones de varias variables y linealización](/curso/calculo/6).
+
+**Sigues con:** [Módulo 8: Sistemas de ecuaciones diferenciales y taller integrador](/curso/calculo/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es una ecuación diferencial y ecuaciones separables · Básico · 30 min

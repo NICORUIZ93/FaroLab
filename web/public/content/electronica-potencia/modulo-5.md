@@ -4,6 +4,10 @@
 
 ---
 
+**Vienes de:** [Módulo 4: Convertidor DC-DC Reductor (Buck) en modo continuo y discontinuo](/curso/electronica-potencia/4).
+
+**Sigues con:** [Módulo 6: Convertidores aislados: Flyback y Forward](/curso/electronica-potencia/6).
+
 ## 1. Marco teórico y ecuaciones exactas
 
 ### 1.1 Convertidor Elevador (Boost) en CCM

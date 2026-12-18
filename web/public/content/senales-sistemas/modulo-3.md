@@ -1,6 +1,8 @@
 # Módulo 3: Respuesta al impulso y convolución
 
 **Vienes de:** [Señales y Sistemas, módulo 2](/curso/senales-sistemas/2).
+
+**Sigues con:** [Módulo 4: Sistemas descritos por ecuaciones diferenciales](/curso/senales-sistemas/4).
 **Necesitas:** Propiedad de muestreo del impulso ([Módulo 1](/curso/senales-sistemas/1)) e integrales ([Cálculo, capítulo 3](/curso/calculo/3)).
 **Al terminar podrás:**
 - Deducir la integral de convolución \(y(t) = \int_{-\infty}^\infty x(\tau)h(t-\tau)\,d\tau\) desde la linealidad e invarianza.

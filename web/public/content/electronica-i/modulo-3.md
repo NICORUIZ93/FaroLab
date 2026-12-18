@@ -1,6 +1,8 @@
 # Módulo 3: Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt
 
 **Vienes de:** [Circuitos, módulo 10](/curso/electronica-i/2) — ya dominas capacitores y almacenamiento electrostático.
+
+**Sigues con:** [Módulo 4: Circuitos de primer orden RC y RL](/curso/electronica-i/4).
 **Necesitas:** Derivada e integral ([Cálculo, capítulo 3](/curso/calculo/3)).
 **Al terminar podrás:**
 - Calcular el campo magnético \(B\) generado por corrientes mediante la ley de Biot-Savart (incluida la captura real).

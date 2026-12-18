@@ -1,6 +1,8 @@
 # Módulo 5: Transformada de Laplace: definición y pares básicos
 
 **Vienes de:** [Señales y Sistemas, módulo 4](/curso/senales-sistemas/4).
+
+**Sigues con:** [Módulo 6: Propiedades de la transformada de Laplace](/curso/senales-sistemas/6).
 **Necesitas:** Integrales impropias ([Cálculo, capítulo 5](/curso/calculo/5)) e integral cíclica ([Cálculo, capítulo 4](/curso/calculo/4)).
 **Al terminar podrás:**
 - Definir la transformada unilateral de Laplace \(\mathcal{L}\{f(t)\}\) y su región de convergencia (ROC).
