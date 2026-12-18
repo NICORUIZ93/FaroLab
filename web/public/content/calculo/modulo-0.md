@@ -9,6 +9,8 @@ El límite es la herramienta que permite hablar de «instantáneo» y de «infin
 
 **Necesitas:** Matemáticas Base completo, sobre todo factorización ([capítulo 2](/curso/matematicas-base/2)), funciones y exponenciales ([capítulo 6](/curso/matematicas-base/6)).
 
+**Sigues con:** [Módulo 1: La derivada y sus reglas](/curso/calculo/1).
+
 **Al terminar podrás:**
 - Explicar qué significa \(\lim_{x \to a} f(x) = L\) aunque \(f(a)\) no exista.
 - Evaluar límites laterales y detectar cuándo un límite no existe.
@@ -32,40 +34,67 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 > 📖 Larson 1.1 (PDF 60–65): una mirada previa al cálculo, con el problema de la recta tangente y el del área.
 
-#### Problema de apertura
-¿Cómo calculas la velocidad exacta en un instante \(t = 2\) si \(s(t) = t^2\) y al dividir \(\Delta s / \Delta t\) con \(\Delta t = 0\) te da \(0/0\)?
+#### Explicación
 
-#### Idea intuitiva
-Si un vehículo recorre una distancia \(s(t) = t^2\) metros en \(t\) segundos, su velocidad promedio entre \(t = 2\) y \(t = 2 + h\) es \(\frac{(2+h)^2 - 4}{h} = \frac{4h + h^2}{h} = 4 + h\). Para hallar la **velocidad instantánea** en \(t = 2\), no podemos sustituir \(h = 0\) directamente porque aparece \(0/0\); en cambio, observamos a qué valor se acerca \(4 + h\) cuando \(h\) se aproxima tanto como queramos a \(0\) sin ser cero: se acerca a **\(4\,\text{m/s}\)**. Ese valor al que tiende la salida se llama **límite**.
+El problema de fondo: ¿cómo calculas la velocidad exacta en un instante \(t = 2\) si \(s(t) = t^2\) y al dividir \(\Delta s / \Delta t\) con \(\Delta t = 0\) te da \(0/0\)?
+
+La velocidad promedio entre \(t = 2\) y \(t = 2 + h\) es \(\frac{(2+h)^2 - 4}{h} = 4 + h\). No podemos sustituir \(h = 0\) directamente porque aparece \(0/0\); en cambio, observamos a qué valor se acerca \(4 + h\) cuando \(h\) se aproxima tanto como queramos a \(0\) sin ser cero. Ese valor al que tiende la salida se llama **límite**.
 
 ![Límite en x = 2 aunque exista un hueco](/content/figures/calculo/m00-limite-hueco.svg)
+
+#### Ejemplos
+
+Halla la velocidad instantánea en \(t=2\) para \(s(t)=t^2\).
+
+```pasos
+titulo: Velocidad instantánea como límite
+paso: La velocidad promedio en \([2,\,2+h]\) es \(\frac{(2+h)^2-4}{h}\).
+paso: Simplifica el numerador a \(4h+h^2\), así que el cociente es \(4+h\).
+paso: Al hacer \(h\to 0\), la velocidad instantánea es \(4\,\text{m/s}\).
+```
+
+#### Comprueba que funciona
+
+El límite da \(4\,\text{m/s}\) aunque en \(h=0\) la expresión era \(0/0\): ese es el poder del límite. Verás que coincide con derivar \(s(t)=t^2\) (da \(2t\), y \(2\cdot 2=4\)).
 
 ### Tema 2: Límites por tabla y por gráfica; límites laterales · Básico · 30 min
 
 > 📖 Larson 1.2 (PDF 66–76). Estudia los **Ejemplos 1.2.1–1.2.5** (límites por tabla y casos en que el límite no existe). La definición ε-δ (Ejemplos 1.2.6–1.2.8) es opcional en la primera lectura.
 
-**Fundamento teórico:** El límite \(\lim_{x\to a} f(x) = L\) describe el valor al que se acerca la *salida* \(f(x)\) cuando la *entrada* \(x\) se aproxima a \(a\) desde ambos lados, sin importar si \(f(a)\) está definida o vale algo distinto. Para que el límite bilateral exista, deben existir y coincidir el límite por la izquierda (\(x\to a^-\)) y el límite por la derecha (\(x\to a^+\)). Si ambos existen pero son diferentes, hay un salto y el límite no existe.
+#### Explicación
 
-#### Idea intuitiva
-Nos podemos acercar a \(x = a\) por la izquierda (\(x \to a^-\), valores menores que \(a\)) o por la derecha (\(x \to a^+\), valores mayores que \(a\)). El límite bilateral existe si y solo si ambos límites laterales existen y son iguales:
+El límite \(\lim_{x\to a} f(x) = L\) describe el valor al que se acerca la *salida* \(f(x)\) cuando la *entrada* \(x\) se aproxima a \(a\) desde ambos lados, sin importar si \(f(a)\) está definida o vale algo distinto. Nos acercamos por la izquierda (\(x \to a^-\)) o por la derecha (\(x \to a^+\)). El límite bilateral existe si y solo si ambos límites laterales existen y coinciden:
 
 \[
 \boxed{\,\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = L \;\text{ y }\; \lim_{x \to a^+} f(x) = L\,}
 \]
 
+#### Ejemplos
+
+Estudia \(\lim_{x\to 0}\frac{|x|}{x}\) con límites laterales.
+
+```pasos
+titulo: Un límite que no existe por salto
+paso: Por la derecha (\(x>0\)), \(\frac{|x|}{x}=\frac{x}{x}=1\).
+paso: Por la izquierda (\(x<0\)), \(\frac{|x|}{x}=\frac{-x}{x}=-1\).
+paso: Los laterales son \(1\) y \(-1\): no coinciden, así que el límite no existe.
+```
+
+#### Comprueba que funciona
+
+Como los dos laterales difieren (\(1\neq -1\)), hay un salto en \(x=0\) y el límite bilateral no existe. La regla «existe si y solo si coinciden» lo decide de inmediato.
+
 ### Tema 3: Leyes de los límites y cálculo algebraico (indeterminación 0/0) · Intermedio · 40 min
 
 > 📖 Larson 1.3 (PDF 77–84). Estudia los **Ejemplos 1.3.1–1.3.8**; los **1.3.7** (cancelación) y **1.3.8** (racionalización) son las dos técnicas para 0/0.
 
-#### Idea intuitiva
+#### Explicación
+
 El límite respeta sumas, productos y cocientes (si el denominador no tiende a cero). Cuando al sustituir \(x = a\) obtenemos \(\frac{0}{0}\), significa que numerador y denominador comparten el factor \((x - a)\) y se anulan en \(a\); para eliminarlo, **factorizamos** o **racionalizamos** (multiplicando por el conjugado).
 
-#### Ejemplo resuelto 3.1: Indeterminación \(0/0\) con raíz cuadrada
-Calcula \(L = \lim_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}\).
+#### Ejemplos
 
-**Planteamiento:** Al evaluar \(x = 4\) resulta \(0/0\). Multiplicamos numerador y denominador por el conjugado \(\sqrt{x} + 2\) aprovechando \((a-b)(a+b) = a^2 - b^2\).
-
-**Solución paso a paso:**
+Calcula \(L = \lim_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}\). Al evaluar \(x = 4\) resulta \(0/0\); multiplicamos por el conjugado \(\sqrt{x} + 2\) aprovechando \((a-b)(a+b) = a^2 - b^2\):
 
 \[
 \begin{aligned}
@@ -75,19 +104,21 @@ L &= \lim_{x \to 4} \frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)} \
 \end{aligned}
 \]
 
-**Comprobación:** Con \(x = 4.001\), \(\frac{\sqrt{4.001}-2}{0.001} \approx 0.24998 \approx 0.25\).
+#### Comprueba que funciona
+
+Con \(x = 4{,}001\), \(\frac{\sqrt{4{,}001}-2}{0{,}001} \approx 0{,}24998 \approx 0{,}25\): el valor numérico confirma el \(1/4\) exacto.
 
 ### Tema 4: Límites al infinito y asíntotas · Intermedio · 30 min
 
 > 📖 Larson 3.5 (PDF 216–222) y 1.5 (PDF 101–106). Estudia los **Ejemplos 3.5.1–3.5.4** (límites al infinito y asíntotas horizontales) y **1.5.2–1.5.3** (asíntotas verticales).
 
-**Fundamento teórico:** Un límite al infinito \(\lim_{x\to\pm\infty} f(x) = L\) responde qué altura estabiliza la gráfica cuando te alejas indefinidamente en el eje horizontal. En funciones racionales \(P(x)/Q(x)\), el término de mayor grado domina el crecimiento cuando \(|x|\) es enorme; por eso dividir numerador y denominador entre la mayor potencia de \(x\) del denominador convierte los términos menores en \(c/x^k \to 0\), revelando asíntotas horizontales u oblicuas.
+#### Explicación
 
-#### Idea intuitiva
-Cuando \(x \to \infty\), cualquier fracción del tipo \(\frac{c}{x^k}\) (con \(k > 0\)) tiende a \(0\). Dividiendo numerador y denominador entre la mayor potencia de \(x\) del denominador, se evalúa cualquier cociente de polinomios al instante.
+Un límite al infinito \(\lim_{x\to\pm\infty} f(x) = L\) responde qué altura estabiliza la gráfica cuando te alejas indefinidamente en el eje horizontal. En funciones racionales \(P(x)/Q(x)\), el término de mayor grado domina cuando \(|x|\) es enorme. Como cualquier fracción \(\frac{c}{x^k}\) (con \(k > 0\)) tiende a \(0\), dividir numerador y denominador entre la mayor potencia de \(x\) del denominador evalúa el cociente al instante y revela asíntotas horizontales.
 
-#### Ejemplo resuelto 4.1: Asíntota horizontal
-Calcula \(\lim_{x \to \infty} \dfrac{3x^2 - 5x + 1}{2x^2 + 7}\).
+#### Ejemplos
+
+Calcula \(\lim_{x \to \infty} \dfrac{3x^2 - 5x + 1}{2x^2 + 7}\) dividiendo entre \(x^2\):
 
 \[
 \begin{aligned}
@@ -95,17 +126,17 @@ Calcula \(\lim_{x \to \infty} \dfrac{3x^2 - 5x + 1}{2x^2 + 7}\).
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+El resultado \(3/2\) es el cociente de los coeficientes de mayor grado (\(3\) y \(2\)): cuando numerador y denominador tienen el mismo grado, la asíntota horizontal es siempre esa razón.
+
 ### Tema 5: Definición de continuidad y tipos de discontinuidad · Básico · 25 min
 
 > 📖 Larson 1.4 (PDF 88–95). Estudia los **Ejemplos 1.4.1–1.4.4** (continuidad, límites laterales y la función parte entera).
 
-**Fundamento teórico:** La continuidad formal exige tres condiciones simultáneas en \(x=a\): (1) \(f(a)\) existe, (2) \(\lim_{x\to a} f(x)\) existe y (3) ambos coinciden. Cuando falla (1) o (3) pero el límite existe, la discontinuidad es *evitable* (un hueco rellenable). Cuando los límites laterales difieren, es de *salto*; cuando alguno tiende a \(\pm\infty\), es *esencial/infinita*.
+#### Explicación
 
-#### Problema de apertura
-Un puente de función tiene un hueco en \(x=1\): \(\frac{\operatorname{sen}(x-1)}{2x^2-7x+5}\). ¿Cómo garantizas que no hay salto y evalúas el hueco?
-
-#### Idea intuitiva
-Una función \(f\) es **continua** en \(x = a\) si su gráfica no tiene saltos, huecos ni asíntotas verticales en \(a\):
+Una función \(f\) es **continua** en \(x = a\) si su gráfica no tiene saltos, huecos ni asíntotas verticales en \(a\). La continuidad exige tres condiciones simultáneas:
 
 \[
 \boxed{\,f(a) \text{ existe}, \qquad \lim_{x \to a} f(x) \text{ existe}, \qquad \lim_{x \to a} f(x) = f(a)\,}
@@ -113,19 +144,50 @@ Una función \(f\) es **continua** en \(x = a\) si su gráfica no tiene saltos, 
 
 Si el límite existe pero difiere de \(f(a)\) (un hueco), la discontinuidad es **evitable**; si los límites laterales son distintos, es **de salto**; si tiende a \(\pm\infty\), es **infinita**.
 
+#### Ejemplos
+
+Clasifica la discontinuidad de \(f(x)=\dfrac{x^2-1}{x-1}\) en \(x=1\).
+
+```pasos
+titulo: Discontinuidad evitable
+paso: En \(x=1\), \(f(1)\) no existe (da \(0/0\)): falla la condición (1).
+paso: Pero el límite sí existe: \(\frac{(x-1)(x+1)}{x-1}=x+1\to 2\).
+paso: El límite existe aunque \(f(1)\) no: la discontinuidad es evitable (un hueco en \((1,2)\)).
+```
+
+#### Comprueba que funciona
+
+Como el límite existe (\(=2\)) pero \(f(1)\) no está definida, el hueco se «rellena» definiendo \(f(1)=2\): por eso es evitable, no un salto ni una asíntota.
+
 ### Tema 6: Teorema del valor intermedio · Básico · 20 min
 
 > 📖 Larson 1.4, final (PDF 95–96): teorema del valor intermedio. Estudia el **Ejemplo 1.4.8**.
 
-**Fundamento teórico:** El Teorema del Valor Intermedio (TVI) garantiza que una función continua en un intervalo cerrado \([a,b]\) no puede saltar de una altura \(f(a)\) a otra \(f(b)\) sin atravesar **todos** los valores intermedios. Su aplicación más potente es el *Teorema de Bolzano*: si \(f\) es continua en \([a,b]\) y \(f(a)\cdot f(b) < 0\) (cambio de signo), existe al menos una raíz \(c\in(a,b)\) donde \(f(c)=0\).
+#### Explicación
 
-Si \(f\) es continua en un intervalo cerrado \([a, b]\) y \(f(a)\) y \(f(b)\) tienen signos opuestos, la gráfica **tiene que cruzar** el eje \(x\) al menos una vez: existe algún \(c \in (a, b)\) con \(f(c) = 0\).
+El Teorema del Valor Intermedio (TVI) garantiza que una función continua en un intervalo cerrado \([a,b]\) no puede saltar de una altura \(f(a)\) a otra \(f(b)\) sin atravesar **todos** los valores intermedios. Su aplicación más potente es el *Teorema de Bolzano*: si \(f\) es continua en \([a,b]\) y \(f(a)\) y \(f(b)\) tienen signos opuestos, la gráfica tiene que cruzar el eje \(x\) al menos una vez, así que existe algún \(c\in(a,b)\) con \(f(c)=0\).
+
+#### Ejemplos
+
+Demuestra que \(f(x)=x^3-x-1\) tiene una raíz en \([1,2]\).
+
+```pasos
+titulo: Existencia de raíz por Bolzano
+paso: Evalúa en los extremos: \(f(1)=1-1-1=-1\) (negativo).
+paso: Evalúa \(f(2)=8-2-1=5\) (positivo).
+paso: Hay cambio de signo y \(f\) es continua, así que existe una raíz en \((1,2)\).
+```
+
+#### Comprueba que funciona
+
+El TVI garantiza que la raíz **existe**, no dónde está exactamente. Es la base del método de bisección: partir el intervalo por la mitad y quedarte con el trozo que conserva el cambio de signo.
 
 ### Tema 7: El límite sen(x)/x = 1 demostrado geométricamente · Intermedio · 40 min
 
 > 📖 Larson 1.3 (PDF 83–84): recuadro *Límites trigonométricos especiales* con su demostración geométrica. Estudia los **Ejemplos 1.3.9–1.3.10**.
 
-#### Demostración con el Teorema del Sándwich
+#### Explicación
+
 En el círculo unitario (radio \(1\)), para \(0 < x < \frac{\pi}{2}\) radianes, comparamos el área del triángulo interior, el sector circular de ángulo \(x\) y el triángulo exterior (ver figura):
 
 ![Teorema del sándwich en el círculo unitario](/content/figures/calculo/m01-sandwich-senx.svg)
@@ -147,14 +209,13 @@ Cuando \(x \to 0\), \(\cos x \to 1\). Al quedar atrapada entre \(1\) y \(1\), la
 
 (La segunda se deduce multiplicando por \(1 + \cos x\): \(\frac{1-\cos^2 x}{x(1+\cos x)} = \frac{\operatorname{sen} x}{x}\cdot\frac{\operatorname{sen} x}{1+\cos x} \to 1 \cdot 0 = 0\).)
 
-#### Ejemplo resuelto 3.1: Límite notable — \(\lim_{x\to 1} \frac{\operatorname{sen}(x-1)}{2x^2 - 7x + 5}\)
-Calcula el límite trigonométrico de la gráfica:
+#### Ejemplos
+
+Calcula \(\lim_{x\to 1} \frac{\operatorname{sen}(x-1)}{2x^2 - 7x + 5}\) de la gráfica:
 
 ![Límite trigonométrico en x = 1](/content/figures/calculo/m01-limite-seno-cuadratica.svg)
 
-**Planteamiento:** Al sustituir \(x = 1\) obtenemos \(\frac{\operatorname{sen}(0)}{2 - 7 + 5} = \frac{0}{0}\). Factorizamos el denominador para aislar \((x - 1)\) y usar \(\lim_{u\to 0}\frac{\operatorname{sen} u}{u} = 1\) con \(u = x - 1\).
-
-**Solución paso a paso:**
+Al sustituir \(x = 1\) obtenemos \(\frac{\operatorname{sen}(0)}{2 - 7 + 5} = \frac{0}{0}\). Factorizamos el denominador para aislar \((x - 1)\) y usar \(\lim_{u\to 0}\frac{\operatorname{sen} u}{u} = 1\) con \(u = x - 1\):
 
 \[
 \begin{aligned}
@@ -164,19 +225,36 @@ Calcula el límite trigonométrico de la gráfica:
 \end{aligned}
 \]
 
-**Comprobación:** Para \(x = 1.001\), \(\frac{\operatorname{sen}(0.001)}{2(1.001)^2 - 7(1.001) + 5} = \frac{0.001}{-0.002998} \approx -0.3335 \approx -\frac{1}{3}\).
+#### Comprueba que funciona
+
+Para \(x = 1{,}001\), \(\frac{\operatorname{sen}(0{,}001)}{2(1{,}001)^2 - 7(1{,}001) + 5} = \frac{0{,}001}{-0{,}002998} \approx -0{,}3335 \approx -\frac{1}{3}\): el número confirma el límite exacto.
 
 ### Tema 8: El límite que define a e y límites exponenciales · Intermedio · 25 min
 
 > 📖 Larson 5.5, Teorema 5.15 (PDF 384): un límite que involucra al número e. Estudia el **Ejemplo 5.5.6** (interés compuesto).
 
-**Fundamento teórico:** La constante \(e = \lim_{n\to\infty}(1+1/n)^n \approx 2.71828\) surge al capitalizar un crecimiento de forma continua en lugar de hacerlo en pasos discretos. En general, \(\lim_{x\to\infty}(1 + a/x)^{bx} = e^{ab}\), porque cada incremento infinitesimal aporta una tasa proporcional al valor acumulado, base de toda dinámica exponencial y de las ecuaciones diferenciales lineales.
+#### Explicación
 
-Del estudio numérico del [Capítulo 6 de Matemáticas Base](/curso/matematicas-base/6), el límite fundamental exponencial es:
+La constante \(e = \lim_{n\to\infty}(1+1/n)^n \approx 2{,}71828\) surge al capitalizar un crecimiento de forma continua en lugar de hacerlo en pasos discretos. Cada incremento infinitesimal aporta una tasa proporcional al valor acumulado: es la base de toda dinámica exponencial. Del estudio numérico del [Capítulo 6 de Matemáticas Base](/curso/matematicas-base/6), el límite fundamental exponencial es:
 
 \[
 \boxed{\,\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e, \qquad \lim_{h \to 0} (1 + h)^{1/h} = e, \qquad \lim_{x \to \infty} \left(1 + \frac{k}{x}\right)^x = e^k\,}
 \]
+
+#### Ejemplos
+
+Un capital crece al 100 % anual capitalizado de forma continua. ¿En qué factor se multiplica en un año?
+
+```pasos
+titulo: Interés compuesto continuo
+paso: Con \(n\) capitalizaciones al año, el factor es \((1+1/n)^n\).
+paso: Al capitalizar de forma continua, \(n\to\infty\) y el factor tiende a \(e\).
+paso: El capital se multiplica por \(e\approx 2{,}718\) en un año.
+```
+
+#### Comprueba que funciona
+
+Con \(n=1000\), \((1+1/1000)^{1000}\approx 2{,}7169\), ya muy cerca de \(e=2{,}71828\): a más capitalizaciones, más se acerca al límite continuo.
 
 ## Taller 0: Límites que se ven en un circuito
 
@@ -283,7 +361,7 @@ python3 taller0.py
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+### Ejercicio 1 (Nivel 1 · Básico)
 
 Calcula \(\lim_{x \to 3} (2x^2 - 4x + 5)\).
 
@@ -294,7 +372,7 @@ Calcula \(\lim_{x \to 3} (2x^2 - 4x + 5)\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+### Ejercicio 2 (Nivel 1 · Básico)
 
 Calcula \(\lim_{x \to -2} \dfrac{x^2 - 4}{x^2 + 5x + 6}\).
 
@@ -305,7 +383,7 @@ Calcula \(\lim_{x \to -2} \dfrac{x^2 - 4}{x^2 + 5x + 6}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+### Ejercicio 3 (Nivel 1 · Básico)
 
 Para \(f(x) = \dfrac{\lvert x - 3\rvert}{x - 3}\), calcula \(\lim_{x \to 3^-} f(x)\), \(\lim_{x \to 3^+} f(x)\) y di si existe el límite bilateral.
 
@@ -316,7 +394,7 @@ Para \(f(x) = \dfrac{\lvert x - 3\rvert}{x - 3}\), calcula \(\lim_{x \to 3^-} f(
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+### Ejercicio 4 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{h \to 0} \dfrac{\sqrt{9 + h} - 3}{h}\).
 
@@ -328,7 +406,7 @@ Calcula \(\lim_{h \to 0} \dfrac{\sqrt{9 + h} - 3}{h}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+### Ejercicio 5 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{t \to \infty} \dfrac{5t^3 + 2t}{4t^3 - t^2 + 9}\).
 
@@ -339,7 +417,7 @@ Calcula \(\lim_{t \to \infty} \dfrac{5t^3 + 2t}{4t^3 - t^2 + 9}\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+### Ejercicio 6 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{x \to 2} \dfrac{\frac{1}{x} - \frac{1}{2}}{x - 2}\).
 
@@ -350,7 +428,7 @@ Calcula \(\lim_{x \to 2} \dfrac{\frac{1}{x} - \frac{1}{2}}{x - 2}\).
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+### Ejercicio 7 (Nivel 3 · Examen)
 
 Calcula \(\lim_{x \to \infty} \dfrac{4x - 1}{\sqrt{9x^2 + 5}}\)
 
@@ -362,7 +440,7 @@ Calcula \(\lim_{x \to \infty} \dfrac{4x - 1}{\sqrt{9x^2 + 5}}\)
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+### Ejercicio 8 (Nivel 3 · Examen)
 
 Calcula \(\lim_{s \to 1} \dfrac{s^3 - 1}{s^2 - 1}\).
 
@@ -375,7 +453,7 @@ Calcula \(\lim_{s \to 1} \dfrac{s^3 - 1}{s^2 - 1}\).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+### Práctica guiada (predice antes de desplegar)
 Predice a qué valor se acerca \(\frac{(2+h)^2 - 4}{h}\) cuando \(h = 0.01\) y \(h = 0.001\).
 
 <details>
@@ -385,10 +463,10 @@ Predice a qué valor se acerca \(\frac{(2+h)^2 - 4}{h}\) cuando \(h = 0.01\) y \
 
 </details>
 
-#### Detecta el error
+### Detecta el error
 Un compañero evaluó \(\lim_{x\to 2}\frac{x^2-4}{x-2}\) sustituyendo \(x=2\) y dijo «da \(0/0 = 1\)». Explica por qué \(0/0\) es indeterminado y factoriza.
 
-#### Ejercicio 9 (Nivel 1 · Básico)
+### Ejercicio 9 (Nivel 1 · Básico)
 
 Halla el valor de \(k\) para que \(f(x) = \begin{cases} x^2 + 1 & x \le 2 \\ kx - 1 & x > 2 \end{cases}\) sea continua en \(x = 2\).
 
@@ -399,7 +477,7 @@ Halla el valor de \(k\) para que \(f(x) = \begin{cases} x^2 + 1 & x \le 2 \\ kx 
 
 </details>
 
-#### Ejercicio 10 (Nivel 1 · Básico)
+### Ejercicio 10 (Nivel 1 · Básico)
 
 Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(5x)}{3x}\).
 
@@ -410,7 +488,7 @@ Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(5x)}{3x}\).
 
 </details>
 
-#### Ejercicio 11 (Nivel 1 · Básico)
+### Ejercicio 11 (Nivel 1 · Básico)
 
 Demuestra que la ecuación \(x^3 + x - 3 = 0\) tiene al menos una raíz real en \((1, 2)\).
 
@@ -421,7 +499,7 @@ Demuestra que la ecuación \(x^3 + x - 3 = 0\) tiene al menos una raíz real en 
 
 </details>
 
-#### Ejercicio 12 (Nivel 2 · Intermedio)
+### Ejercicio 12 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{x \to 0} \dfrac{\tan(4x)}{\operatorname{sen}(2x)}\).
 
@@ -432,7 +510,7 @@ Calcula \(\lim_{x \to 0} \dfrac{\tan(4x)}{\operatorname{sen}(2x)}\).
 
 </details>
 
-#### Ejercicio 13 (Nivel 2 · Intermedio)
+### Ejercicio 13 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{x \to 0} \dfrac{1 - \cos(2x)}{x^2}\).
 
@@ -444,7 +522,7 @@ Calcula \(\lim_{x \to 0} \dfrac{1 - \cos(2x)}{x^2}\).
 
 </details>
 
-#### Ejercicio 14 (Nivel 2 · Intermedio)
+### Ejercicio 14 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{x \to \infty} \left(1 + \dfrac{3}{x}\right)^{2x}\).
 
@@ -455,7 +533,7 @@ Calcula \(\lim_{x \to \infty} \left(1 + \dfrac{3}{x}\right)^{2x}\).
 
 </details>
 
-#### Ejercicio 15 (Nivel 3 · Examen)
+### Ejercicio 15 (Nivel 3 · Examen)
 
 Calcula \(\lim_{x \to \pi/2} \dfrac{\cos x}{x - \pi/2}\).
 
@@ -468,7 +546,7 @@ Calcula \(\lim_{x \to \pi/2} \dfrac{\cos x}{x - \pi/2}\).
 
 </details>
 
-#### Ejercicio 16 (Nivel 3 · Examen)
+### Ejercicio 16 (Nivel 3 · Examen)
 
 Halla \(a\) y \(b\) para que \(f(x) = \begin{cases} 2 & x \le -1 \\ ax + b & -1 < x < 3 \\ -2 & x \ge 3 \end{cases}\) sea continua en todo \(\mathbb{R}\).
 
@@ -480,7 +558,7 @@ Halla \(a\) y \(b\) para que \(f(x) = \begin{cases} 2 & x \le -1 \\ ax + b & -1 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+### Práctica guiada (predice antes de desplegar)
 Predice \(\lim_{x\to 0}\frac{\operatorname{sen}(4x)}{2x}\) antes de operar.
 
 <details>
@@ -490,7 +568,7 @@ Predice \(\lim_{x\to 0}\frac{\operatorname{sen}(4x)}{2x}\) antes de operar.
 
 </details>
 
-#### Detecta el error
+### Detecta el error
 Un alumno escribió \(\lim_{x\to 0}\frac{\operatorname{sen} x}{x} = 1\) usando \(x\) en **grados**. ¿Por qué falla? (En grados da \(\pi/180\)).
 
 ## Resumen de fórmulas
@@ -531,7 +609,9 @@ respuesta: 4
 unidad: 
 tolerancia: 2%
 pista: Factoriza el numerador: \(x^2-4=(x-2)(x+2)\) y cancela \((x-2)\).
-solucion: \(\frac{(x-2)(x+2)}{x-2}=x+2\to 2+2=4\).
+paso: Factoriza el numerador: \(x^2-4=(x-2)(x+2)\).
+paso: Cancela el factor \((x-2)\): queda \(x+2\).
+paso: Evalúa en \(x=2\): \(2+2=4\).
 ```
 
 ```practica
@@ -541,7 +621,8 @@ respuesta: 3
 unidad: 
 tolerancia: 2%
 pista: Divide numerador y denominador por \(x^2\).
-solucion: Los términos con \(1/x^2\) tienden a 0: queda \(3/1=3\).
+paso: Divide todo por \(x^2\): \(\frac{3+1/x^2}{1-5/x^2}\).
+paso: Los términos con \(1/x^2\) tienden a 0: queda \(3/1=3\).
 ```
 
 ```practica
@@ -551,5 +632,6 @@ respuesta: 1
 unidad: 
 tolerancia: 1%
 pista: Es el límite notable deducido geométricamente en el Tema 7.
-solucion: \(\lim_{x\to0}\frac{\sin x}{x}=1\).
+paso: Es el límite trigonométrico notable del Tema 7.
+paso: Su valor (en radianes) es exactamente \(1\).
 ```
