@@ -19,27 +19,38 @@ Con la derivada puedes encontrar el mejor valor posible de un diseño (máximos 
 
 > 📖 Larson 2.6 (PDF 167–172). Estudia los **Ejemplos 2.6.1–2.6.6** y el recuadro de estrategia para resolver problemas de razones relacionadas.
 
-**Fundamento teórico:** En tasas relacionadas varias magnitudes cambian simultáneamente respecto al tiempo \(t\) porque están atadas por una ley geométrica o física (Pitágoras, volumen de un cono, ley de Ohm). El error fatal es sustituir datos instantáneos *antes* de derivar: primero escribes la ecuación general válida para todo \(t\), luego derivas respecto a \(t\) con regla de la cadena y solo al final evalúas el instante concreto.
+#### Explicación
 
-#### Problema de apertura
-Tienes una fuente de \(24\,\text{V}\) con resistencia interna \(R_{\text{th}} = 6\,\Omega\). ¿Qué resistencia de carga \(R_L\) extrae la máxima potencia posible?
+En tasas relacionadas varias magnitudes cambian a la vez respecto al tiempo \(t\) porque están atadas por una ley geométrica o física (Pitágoras, volumen de un cono, ley de Ohm). Si dos variables \(x(t)\) e \(y(t)\) están conectadas por una ecuación, derivar ambos lados respecto a \(t\) con la regla de la cadena relaciona sus velocidades \(\frac{dx}{dt}\) y \(\frac{dy}{dt}\). El error fatal es sustituir datos instantáneos *antes* de derivar: primero escribes la ecuación general, luego derivas, y solo al final evalúas el instante concreto.
 
-#### Idea intuitiva
-Si dos variables \(x(t)\) e \(y(t)\) están conectadas por una ecuación geométrica o física, derivar ambos lados respecto al tiempo \(t\) mediante la regla de la cadena relaciona sus velocidades de cambio \(\frac{dx}{dt}\) y \(\frac{dy}{dt}\).
+#### Ejemplos
+
+Una escalera de \(5\,\text{m}\) resbala: su base se aleja de la pared a \(1\,\text{m/s}\). ¿A qué velocidad baja el tope cuando la base está a \(3\,\text{m}\)?
+
+```pasos
+titulo: Tasas relacionadas con Pitágoras
+paso: La ley que ata todo es \(x^2+y^2=25\) (válida para todo \(t\)).
+paso: Deriva respecto a \(t\): \(2x\,x'+2y\,y'=0\).
+paso: Con \(x=3\) es \(y=4\); sustituye \(x'=1\): \(y'=-\frac{x\,x'}{y}=-\frac{3}{4}=-0{,}75\,\text{m/s}\).
+```
+
+#### Comprueba que funciona
+
+El signo negativo indica que el tope **baja**, como debe ser. Fíjate que sustituimos \(x=3\) solo al final: si lo hiciéramos antes de derivar, el término cambiante desaparecería y el resultado sería erróneo.
 
 ### Tema 2: Máximos, mínimos y problemas de optimización · Intermedio · 40 min
 
 > 📖 Larson 3.1 (PDF 182–186) y 3.7 (PDF 236–240). Estudia los **Ejemplos 3.1.2–3.1.4** (extremos en un intervalo cerrado) y **3.7.1–3.7.5** (optimización).
 
-#### Idea intuitiva
+#### Explicación
+
 En un máximo o mínimo suave interior, la recta tangente es horizontal: \(f'(x) = 0\) (**punto crítico**). Si \(f''(x) < 0\) la curva es cóncava hacia abajo (máximo local); si \(f''(x) > 0\) es cóncava hacia arriba (mínimo local).
 
 ![Máxima transferencia de potencia y linealización](/content/figures/calculo/m04-optimizacion-lineal.svg)
 
-#### Ejemplo resuelto 2.1: Máxima transferencia de potencia en una carga \(R_L\)
-Una fuente de voltaje \(V_{\text{th}}\) con resistencia interna \(R_{\text{th}}\) alimenta una carga \(R_L\). La potencia entregada a la carga es \(P(R_L) = \dfrac{V_{\text{th}}^2 R_L}{(R_{\text{th}} + R_L)^2}\). Halla qué valor de \(R_L > 0\) maximiza la potencia.
+#### Ejemplos
 
-**Solución paso a paso:** Derivamos \(P(R_L)\) respecto a \(R_L\) con la regla del cociente e igualamos a \(0\):
+Una fuente \(V_{\text{th}}\) con resistencia interna \(R_{\text{th}}\) alimenta una carga \(R_L\), con potencia \(P(R_L) = \dfrac{V_{\text{th}}^2 R_L}{(R_{\text{th}} + R_L)^2}\). Halla el \(R_L>0\) que la maximiza. Derivamos con la regla del cociente e igualamos a \(0\):
 
 \[
 \begin{aligned}
@@ -48,31 +59,69 @@ Una fuente de voltaje \(V_{\text{th}}\) con resistencia interna \(R_{\text{th}}\
 \end{aligned}
 \]
 
-Como \(V_{\text{th}} \neq 0\), el numerador se anula únicamente cuando \(\boxed{\,R_L = R_{\text{th}}\,}\). Para \(R_L < R_{\text{th}}\), \(dP/dR_L > 0\) (crece); para \(R_L > R_{\text{th}}\), \(dP/dR_L < 0\) (decrece), confirmando un **máximo absoluto**.
+Como \(V_{\text{th}} \neq 0\), el numerador se anula únicamente cuando \(\boxed{\,R_L = R_{\text{th}}\,}\).
+
+#### Comprueba que funciona
+
+Para \(R_L < R_{\text{th}}\), \(dP/dR_L > 0\) (la potencia crece); para \(R_L > R_{\text{th}}\), \(dP/dR_L < 0\) (decrece): es un **máximo absoluto**. La máxima transferencia de potencia ocurre cuando la carga iguala la resistencia interna, resultado clave en Circuitos.
 
 ### Tema 3: Regla de L'Hôpital · Intermedio · 25 min
 
 > 📖 Larson 8.7 (PDF 587–593). Estudia los **Ejemplos 8.7.1–8.7.7**: una forma indeterminada distinta en cada uno.
 
-**Fundamento teórico:** Cuando \(\lim_{x\to a} f(x)/g(x)\) produce \(0/0\) o \(\infty/\infty\), ambas funciones se anulan o divergen juntas; la razón límite depende de qué función cambia más rápido cerca de \(a\), es decir, del cociente de sus pendientes \(f'(x)/g'(x)\). La regla de L'Hôpital es inválida si el cociente inicial no es indeterminado (por ejemplo, aplicarla a \(2/0\) o \(1/1\) da resultados falsos).
+#### Explicación
 
-Cuando un límite \(\lim_{x\to a} \frac{f(x)}{g(x)}\) produce una forma indeterminada \(\frac{0}{0}\) o \(\frac{\infty}{\infty}\), la razón entre los cambios instantáneos coincide con la razón de derivadas (si el límite derecho existe):
+Cuando \(\lim_{x\to a} f(x)/g(x)\) produce \(0/0\) o \(\infty/\infty\), ambas funciones se anulan o divergen juntas; la razón límite depende de qué función cambia más rápido cerca de \(a\), es decir, del cociente de sus derivadas (si el límite derecho existe):
 
 \[
 \boxed{\,\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}\,}
 \]
 
+La regla es inválida si el cociente inicial no es indeterminado: aplicarla a \(2/0\) o \(1/1\) da resultados falsos.
+
+#### Ejemplos
+
+Calcula \(\lim_{x\to 0}\dfrac{1-\cos x}{x^2}\), que es \(0/0\).
+
+```pasos
+titulo: L'Hôpital aplicada dos veces
+paso: Es \(0/0\); deriva arriba y abajo: \(\frac{\operatorname{sen} x}{2x}\).
+paso: Sigue siendo \(0/0\); vuelve a aplicar: \(\frac{\cos x}{2}\).
+paso: Ahora sustituye \(x=0\): \(\frac{\cos 0}{2}=\frac{1}{2}\).
+```
+
+#### Comprueba que funciona
+
+El límite es \(1/2\). Antes de cada paso confirmamos que el cociente era indeterminado (\(0/0\)): si lo aplicáramos a una forma ya definida, el resultado sería falso.
+
 ### Tema 4: Aproximación lineal (linealización) y diferenciales · Intermedio · 25 min
 
 > 📖 Larson 3.9 (PDF 253–257). Estudia los **Ejemplos 3.9.1–3.9.4** (aproximación por la recta tangente y estimación de errores).
 
-**Fundamento teórico:** Toda función derivable en \(x=a\) es localmente plana cuando haces zoom suficiente: su mejor aproximación lineal es la recta tangente \(L(x) = f(a) + f'(a)(x-a)\). Esta misma idea fundamenta los diferenciales \(dy = f'(a)\,dx\) para estimar propagación de errores experimentales y la linealización de sistemas físicos no lineales en Control.
+#### Explicación
 
-Cerca de un punto de operación \(x_0\), la curva \(f(x)\) se confunde con su recta tangente (**linealización**):
+Toda función derivable en \(x=a\) es localmente plana cuando haces zoom suficiente: cerca de un punto de operación \(x_0\), la curva \(f(x)\) se confunde con su recta tangente (**linealización**):
 
 \[
 \boxed{\,f(x) \approx L(x) = f(x_0) + f'(x_0)(x - x_0)\,}
 \]
+
+Esta misma idea fundamenta los diferenciales \(dy = f'(x_0)\,dx\) para estimar errores, y la linealización de sistemas no lineales en Control.
+
+#### Ejemplos
+
+Estima \(\sqrt{9{,}1}\) linealizando \(f(x)=\sqrt{x}\) en \(x_0=9\).
+
+```pasos
+titulo: Aproximación lineal de una raíz
+paso: La derivada es \(f'(x)=\frac{1}{2\sqrt{x}}\), así que \(f'(9)=\frac{1}{6}\).
+paso: La recta tangente es \(L(x)=3+\frac{1}{6}(x-9)\).
+paso: Evalúa en \(x=9{,}1\): \(3+\frac{0{,}1}{6}\approx 3{,}0167\).
+```
+
+#### Comprueba que funciona
+
+El valor real es \(\sqrt{9{,}1}=3{,}01662\ldots\): la linealización acierta cuatro cifras con solo una recta. Cuanto más cerca de \(x_0\), mejor la aproximación.
 
 ## Taller 2: Máxima transferencia de potencia y linealización
 
@@ -180,7 +229,7 @@ Fíjate en dos cosas. La tabla de potencias es **simétrica** alrededor de 8 Ω 
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+### Ejercicio 1 (Nivel 1 · Básico)
 
 Halla los máximos y mínimos locales de \(f(x) = x^3 - 3x^2 - 9x + 2\).
 
@@ -191,7 +240,7 @@ Halla los máximos y mínimos locales de \(f(x) = x^3 - 3x^2 - 9x + 2\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+### Ejercicio 2 (Nivel 1 · Básico)
 
 Calcula \(\lim_{x \to 0} \dfrac{e^{2x} - 1 - 2x}{x^2}\).
 
@@ -203,7 +252,7 @@ Calcula \(\lim_{x \to 0} \dfrac{e^{2x} - 1 - 2x}{x^2}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+### Ejercicio 3 (Nivel 1 · Básico)
 
 Linealiza \(f(x) = \sqrt{x}\) alrededor de \(x_0 = 9\) y úsala para estimar \(\sqrt{9.1}\).
 
@@ -214,7 +263,7 @@ Linealiza \(f(x) = \sqrt{x}\) alrededor de \(x_0 = 9\) y úsala para estimar \(\
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+### Ejercicio 4 (Nivel 2 · Intermedio)
 
 Un tanque cilíndrico de radio \(R = 2\,\text{m}\) se llena a razón de \(0.5\,\text{m}^3/\text{min}\). ¿Qué tan rápido sube el nivel \(h\)?
 
@@ -225,7 +274,7 @@ Un tanque cilíndrico de radio \(R = 2\,\text{m}\) se llena a razón de \(0.5\,\
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+### Ejercicio 5 (Nivel 2 · Intermedio)
 
 Con una lámina cuadrada de \(12\,\text{cm}\) de lado se recortan cuadrados de lado \(x\) en las esquinas para doblar una caja sin tapa. Halla \(x\) para volumen máximo.
 
@@ -236,7 +285,7 @@ Con una lámina cuadrada de \(12\,\text{cm}\) de lado se recortan cuadrados de l
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+### Ejercicio 6 (Nivel 2 · Intermedio)
 
 Calcula \(\lim_{x \to 0^+} x\ln x\).
 
@@ -248,7 +297,7 @@ Calcula \(\lim_{x \to 0^+} x\ln x\).
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+### Ejercicio 7 (Nivel 3 · Examen)
 
 Linealiza \(\tau(\theta) = m g L \operatorname{sen}\theta\) alrededor de \(\theta_0 = 0\) y alrededor de \(\theta_0 = \pi/3\).
 
@@ -261,7 +310,7 @@ Linealiza \(\tau(\theta) = m g L \operatorname{sen}\theta\) alrededor de \(\thet
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+### Ejercicio 8 (Nivel 3 · Examen)
 
 Si \(V_{\text{th}} = 24\,\text{V}\) y \(R_{\text{th}} = 6\,\Omega\), halla \(R_L\) óptimo y la potencia máxima disipada en la carga.
 
@@ -273,7 +322,7 @@ Si \(V_{\text{th}} = 24\,\text{V}\) y \(R_{\text{th}} = 6\,\Omega\), halla \(R_L
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+### Práctica guiada (predice antes de desplegar)
 Predice si conviene hacer \(R_L \to 0\) (corriente máxima, voltaje cero) o \(R_L \to \infty\) (voltaje máximo, corriente cero).
 
 <details>
@@ -283,7 +332,7 @@ Ningún extremo: el máximo ocurre exactamente en el punto medio \(\mathbf{R_L =
 
 </details>
 
-#### Detecta el error
+### Detecta el error
 Un compañero aplicó L'Hôpital a \(\lim_{x\to 1}\frac{x+2}{x+1}\) derivando arriba y abajo (\(1/1 = 1\)) cuando en realidad da \(3/2\). ¿Por qué no aplicaba L'Hôpital?
 
 ## Resumen de fórmulas
@@ -321,7 +370,8 @@ respuesta: 1
 unidad: 
 tolerancia: 1%
 pista: Es \(0/0\): aplica L'Hôpital derivando arriba y abajo.
-solucion: \(\frac{e^x}{1}\to e^0=1\).
+paso: Es \(0/0\); deriva numerador y denominador: \(\frac{e^x}{1}\).
+paso: Evalúa en \(x=0\): \(e^0=1\).
 ```
 
 ```practica
@@ -331,7 +381,8 @@ respuesta: 25
 unidad: 
 tolerancia: 1%
 pista: Con perímetro fijo, el área máxima es un cuadrado: lado \(=20/4=5\).
-solucion: Área \(=5\times 5=25\).
+paso: Con perímetro fijo, el área máxima la da el cuadrado: lado \(=20/4=5\).
+paso: El área es \(5\times 5=25\).
 ```
 
 ```practica
@@ -341,5 +392,6 @@ respuesta: 2.025
 unidad: 
 tolerancia: 0.5%
 pista: \(\sqrt{x}\approx 2+\frac{1}{4}(x-4)\) cerca de 4.
-solucion: \(2+\frac14(0{,}1)=2{,}025\).
+paso: Linealiza en \(x_0=4\): \(\sqrt{x}\approx 2+\frac{1}{4}(x-4)\).
+paso: Evalúa en \(x=4{,}1\): \(2+\frac14(0{,}1)=2{,}025\).
 ```
