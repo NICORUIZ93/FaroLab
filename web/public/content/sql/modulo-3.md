@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE](/curso/sql/2).
 
+**Sigues con:** [Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas](/curso/sql/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Funciones de agregación: COUNT, SUM, AVG, MIN y MAX · Intermedio · 45 min

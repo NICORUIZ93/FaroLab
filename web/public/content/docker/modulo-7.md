@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Compose básico: la API y PostgreSQL con un solo comando](/curso/docker/6).
 
+**Sigues con:** [Módulo 8: Registros: etiquetas, digests y `push`](/curso/docker/8).
+
 Trabajas en `~/labs/docker/aurora/tienda`, la carpeta del capítulo 6. Aquí tienes todos los archivos completos, así que puedes empezar con la carpeta vacía. Cada salida es la que dio Docker Engine 29.10 con Docker Compose v5.8 al ejecutar el ejemplo.
 
 ## Aprende construyendo

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 1: Dart orientado a objetos, async/await y tu primera pantalla Flutter](/curso/flutter/1).
 
+**Sigues con:** [Módulo 3: Estado local e interacción: StatefulWidget, setState y formularios](/curso/flutter/3).
+
 ---
 
 ### Tema 1: La regla de oro del layout (`Constraints go down, Sizes go up`) y `Expanded` · Fundamentos · 45 min

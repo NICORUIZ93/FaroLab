@@ -9,6 +9,8 @@
 
 **Vienes de:** [Módulo 9: Clientes HTTP y caché](/curso/spring-boot/9).
 
+**Sigues con:** [Módulo 11: Mensajería con RabbitMQ](/curso/spring-boot/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

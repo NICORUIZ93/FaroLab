@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 5: Probes, recursos y QoS: Pods sanos y bien dimensionados](/curso/kubernetes/5).
 
+**Sigues con:** [Módulo 7: Almacenamiento: volúmenes, PersistentVolumes, PVC y StorageClass](/curso/kubernetes/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Namespaces: espacios separados dentro del clúster · Básico · 35 min

@@ -3,6 +3,8 @@
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** **Es dueño único de SQL y modelado relacional.**
 
+**Sigues con:** [Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT](/curso/sql/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#sql)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

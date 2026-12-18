@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Registros: etiquetas, digests y `push`](/curso/docker/8).
 
+**Sigues con:** [Módulo 10: Seguridad I: sin root, capabilities y solo lectura](/curso/docker/10).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los números de memoria y CPU de tu máquina serán otros.
 
 ## Aprende construyendo

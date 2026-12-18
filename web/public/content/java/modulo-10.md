@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Mapeo objeto-relacional con JPA e Hibernate](/curso/java/9).
 
+**Sigues con:** [Módulo 11: Programación de red y APIs HTTP con java.net.http.HttpClient](/curso/java/11).
+
 ## Aprende construyendo
 
 ### Tema 1: ExecutorService y cierre ordenado (shutdown / awaitTermination) sin fugas · Experto · 70 min

@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 5: API Gateway](/curso/spring-microservices/5).
 
+**Sigues con:** [Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS](/curso/spring-microservices/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

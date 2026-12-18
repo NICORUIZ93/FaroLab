@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 17: Server-Sent Events (SSE) con `SseEmitter`](/curso/spring-boot/17).
 
+**Sigues con:** [Módulo 19: Web Services SOAP y WSDL con Spring-WS](/curso/spring-boot/19).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

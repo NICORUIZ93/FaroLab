@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Datos: volúmenes, bind mounts y tmpfs](/curso/docker/4).
 
+**Sigues con:** [Módulo 6: Compose básico: la API y PostgreSQL con un solo comando](/curso/docker/6).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; las direcciones IP de tu máquina pueden ser otras.
 
 ## Aprende construyendo

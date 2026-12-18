@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: Seguridad I: sin root, capabilities y solo lectura](/curso/docker/10).
 
+**Sigues con:** [Módulo 12: BuildKit: caché, secretos, multiplataforma y `bake`](/curso/docker/12).
+
 Trabajas en `~/labs/docker/aurora/cadena`; todos los archivos están completos aquí. Las herramientas corren como contenedores, así que no instalas nada. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo. **Ojo:** las bases de vulnerabilidades se actualizan a diario, así que los CVE y sus números que veas tú pueden ser otros; lo que importa es el método.
 
 ## Aprende construyendo

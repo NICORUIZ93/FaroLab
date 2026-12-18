@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 0: Tu primer contacto con la terminal Linux: sin miedo a la pantalla negra](/curso/linux/0).
 
+**Sigues con:** [Módulo 2: Filtrar y transformar texto como un cirujano: grep, sed y awk](/curso/linux/2).
+
 ## Aprende construyendo
 
 ### Tema 1: stdin (0), stdout (1) y stderr (2): redirigir salidas y errores · Básico · 40 min

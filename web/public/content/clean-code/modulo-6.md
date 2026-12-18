@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Clases y principios SOLID](/curso/clean-code/5).
 
+**Sigues con:** [Módulo 7: Refactorizar paso a paso](/curso/clean-code/7).
+
 **Para practicar:** crea el proyecto `reparto-pruebas` del tema 1. El código va en `src/main/java/co/reparto/` y las pruebas en `src/test/java/co/reparto/`. Copia los archivos completos de cada ejemplo (la ruta de arriba de cada bloque dice dónde va) y ejecuta `./gradlew test` en macOS y Linux, o `gradlew test` en Windows. Debe salir lo mismo que en el bloque de salida (solo cambian los segundos).
 
 ## Aprende construyendo

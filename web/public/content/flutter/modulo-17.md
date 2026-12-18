@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 16: Compras dentro de la app (`in_app_purchase`), suscripciones y verificación en servidor](/curso/flutter/16).
 
+**Sigues con:** [Módulo 18: Producción y publicación: entornos (`--dart-define-from-file`), Sentry, ofuscación y firma](/curso/flutter/18).
+
 ---
 
 ### Tema 1: Consentimiento de privacidad (UMP / ATT) e IDs de prueba seguros en Debug · Experto · 45 min

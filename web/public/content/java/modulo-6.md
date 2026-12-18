@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)](/curso/java/5).
 
+**Sigues con:** [Módulo 7: Dobles de prueba y aislamiento con Mockito](/curso/java/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform · Integración · 60 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 13: Generación de código (`build_runner`, `freezed`, `json_serializable`) y arquitectura por features](/curso/flutter/13).
 
+**Sigues con:** [Módulo 15: Rendimiento nativo: `Isolate.run`, `Isolate.spawn`, `dart:ffi` y perfilado 60/120 FPS](/curso/flutter/15).
+
 ---
 
 ### Tema 1: Traducciones tipadas con archivos ARB y plurales ICU · Experto · 45 min

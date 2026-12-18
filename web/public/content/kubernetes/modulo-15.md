@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 14: Escalado y ubicación: HPA, PDB, afinidad y taints](/curso/kubernetes/14).
 
+**Sigues con:** [Módulo 16: Kustomize: una base y un ajuste por entorno](/curso/kubernetes/16).
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es Helm: charts, repositorios y releases · Intermedio · 40 min

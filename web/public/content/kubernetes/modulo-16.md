@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0); Kustomize viene incluido 
 
 **Vienes de:** [Módulo 15: Helm: paquetes de Kubernetes](/curso/kubernetes/15).
 
+**Sigues con:** [Módulo 17: Observabilidad y depuración](/curso/kubernetes/17).
+
 ## Aprende construyendo
 
 ### Tema 1: La base: YAML normal y un kustomization.yaml · Intermedio · 35 min

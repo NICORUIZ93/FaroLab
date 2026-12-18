@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Navegación](/curso/ios/3).
 
+**Sigues con:** [Módulo 5: Red con URLSession](/curso/ios/5).
+
 **Punto de partida:** el Módulo 0 (Swift) y un Mac con Xcode 16 o posterior (Swift 6). No usa SwiftUI: es un paquete de terminal.
 
 **Para practicar:** un paquete nuevo `ruta-concurrencia` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

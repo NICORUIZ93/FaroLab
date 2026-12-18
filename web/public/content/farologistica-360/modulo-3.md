@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Backend seguro con Spring Boot y PostgreSQL](/curso/farologistica-360/2).
 
+**Sigues con:** [Módulo 4: Aplicación Flutter para conductores](/curso/farologistica-360/4).
+
 ### Tema 1: Tablero de despacho y búsqueda · Aplicación · 40 min
 
 #### Explicación

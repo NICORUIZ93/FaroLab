@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: Testing completo en Flutter: unitarias, `testWidgets`, `mocktail` y cobertura](/curso/flutter/10).
 
+**Sigues con:** [Módulo 12: Mapas interactivos (`flutter_map`), permisos GPS y tiempo real con WebSockets](/curso/flutter/12).
+
 ---
 
 ### Tema 1: Arquitectura de Platform Channels y llamadas con `MethodChannel` · Experto · 45 min

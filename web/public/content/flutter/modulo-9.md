@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Diseño Material 3, temas claro/oscuro y accesibilidad real](/curso/flutter/8).
 
+**Sigues con:** [Módulo 10: Testing completo en Flutter: unitarias, `testWidgets`, `mocktail` y cobertura](/curso/flutter/10).
+
 ---
 
 ### Tema 1: Animaciones implícitas: `AnimatedContainer` y `AnimatedSwitcher` con `ValueKey` · Integración · 40 min

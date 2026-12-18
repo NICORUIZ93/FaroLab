@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas](/curso/sql/4).
 
+**Sigues con:** [Módulo 6: Subconsultas, EXISTS y consultas legibles con CTEs (WITH y recursivas)](/curso/sql/6).
+
 ## Aprende construyendo
 
 ### Tema 1: INNER JOIN multi-tabla: reconstruir la factura completa de un pedido · Intermedio · 50 min

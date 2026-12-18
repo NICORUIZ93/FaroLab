@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 8: StatefulSets: identidad estable, disco por Pod y PostgreSQL](/curso/kubernetes/8).
 
+**Sigues con:** [Módulo 10: Ingress y Gateway API: una entrada HTTP para todo el clúster](/curso/kubernetes/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Jobs: tareas que terminan · Intermedio · 40 min

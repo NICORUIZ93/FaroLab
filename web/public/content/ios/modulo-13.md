@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 12: iOS en producción — secretos, red segura, registro y sincronización](/curso/ios/12).
 
+**Sigues con:** [Módulo 14: Proyecto integrador — una app completa por capas](/curso/ios/14).
+
 **Punto de partida:** los Módulos 0 a 12, un Mac con Xcode 16 o posterior y el simulador «iPhone 17» (se comprueba en el Tema 1).
 
 **Para practicar:** un paquete nuevo `ruta-avanzado`, con un destino de código `Ruta` y pruebas que se ejecutan con `xcodebuild test`. Lo que ocurre **en pantalla** (fluidez, cómo se ve un resorte) no se puede juzgar desde una prueba: cada tema dice qué se midió y qué quedó sin comprobar.

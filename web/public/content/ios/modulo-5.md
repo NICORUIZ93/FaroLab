@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Concurrencia en Swift](/curso/ios/4).
 
+**Sigues con:** [Módulo 6: Persistencia con SwiftData](/curso/ios/6).
+
 **Punto de partida:** los Módulos 0 a 4 (Swift, SwiftUI, estado y concurrencia), un Mac con Xcode 16 o posterior y `python3` (viene con las herramientas de Xcode o con Homebrew) para el servidor de pruebas.
 
 **Para practicar:** una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`, con el paquete `ruta-red` y el servidor `servidor.py` dentro.

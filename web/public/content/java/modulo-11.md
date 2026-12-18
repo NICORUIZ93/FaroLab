@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: Concurrencia moderna: hilos, sincronización y Virtual Threads](/curso/java/10).
 
+**Sigues con:** [Módulo 12: Patrones de diseño y evolución de APIs en Java moderno](/curso/java/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición · Experto · 65 min

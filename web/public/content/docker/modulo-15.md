@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 14: CI/CD con GitHub Actions: probar, escanear y publicar imágenes](/curso/docker/14).
 
+**Sigues con:** [Módulo 16: Producción: reinicios, apagado ordenado, logs, secretos y el motor](/curso/docker/16).
+
 Trabajas en `~/labs/docker/aurora/proxy` con una API pequeña que creas aquí mismo; no necesitas nada de capítulos anteriores. Cada salida es la que dio Docker Engine 29.10 con Nginx 1.30 y OpenSSL 3.5 al ejecutar el ejemplo.
 
 ## Aprende construyendo

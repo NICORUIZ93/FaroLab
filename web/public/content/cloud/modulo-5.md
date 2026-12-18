@@ -6,6 +6,8 @@ Necesitas Docker y la AWS CLI v2 (capítulo 0). El «Punto de partida» levanta 
 
 **Vienes de:** [Módulo 4: SNS y EventBridge: avisar a muchos a la vez](/curso/cloud/4).
 
+**Sigues con:** [Módulo 6: Secrets Manager y SSM: secretos y configuración](/curso/cloud/6).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.

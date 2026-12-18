@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 8: Scripting Bash profesional: variables, funciones, bucles y modo estricto](/curso/linux/8).
 
+**Sigues con:** [Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos](/curso/linux/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de un servicio systemd (.service) y comandos systemctl · Avanzado · 45 min

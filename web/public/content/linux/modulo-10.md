@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 9: systemd, servicios en producción y logs centralizados con journalctl](/curso/linux/9).
 
+**Sigues con:** [Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría](/curso/linux/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs · Intermedio · 40 min

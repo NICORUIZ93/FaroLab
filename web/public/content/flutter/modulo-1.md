@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Tus primeros pasos en Dart: hablar con la computadora desde cero](/curso/flutter/0).
 
+**Sigues con:** [Módulo 2: Widgets y Layout responsive: restricciones, Row/Column y ListView](/curso/flutter/2).
+
 ---
 
 ### Tema 1: Clases Dart inmutables, constructores `const` y `copyWith` · Fundamentos · 40 min

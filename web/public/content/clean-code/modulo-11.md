@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: El dominio paso a paso](/curso/clean-code/10).
 
+**Sigues con:** [Módulo 12: Llevarlo a Spring Boot](/curso/clean-code/12).
+
 **Punto de partida:** si vienes del capítulo 10, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-dominio-cap10.zip`](/starters/clean-code-dominio-cap10.zip) (la carpeta `dominio` tal como queda al final del capítulo 10, compilada y comprobada) y descomprímela con `unzip clean-code-dominio-cap10.zip -d ~`. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** crea el proyecto `reparto-nucleo` del tema 1 y, en cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa. Ejecuta los comandos desde la carpeta `reparto-nucleo` (en Windows, `gradlew` en vez de `./gradlew`). Al final tendrás el código que el capítulo 12 lleva a Spring Boot.

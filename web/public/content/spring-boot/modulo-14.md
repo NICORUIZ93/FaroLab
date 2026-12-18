@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 13: Spring Batch](/curso/spring-boot/13).
 
+**Sigues con:** [Módulo 15: Spring for GraphQL](/curso/spring-boot/15).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

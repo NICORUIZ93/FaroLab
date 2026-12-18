@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 16: WebSockets bidireccionales con STOMP](/curso/spring-boot/16).
 
+**Sigues con:** [Módulo 18: gRPC y Protocol Buffers sobre HTTP/2](/curso/spring-boot/18).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 16: Separar en módulos y vigilar las reglas](/curso/clean-code/16).
 
+**Sigues con:** [Módulo 18: Proyecto final y errores comunes](/curso/clean-code/18).
+
 **Punto de partida:** si vienes del capítulo 16, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap16.zip`](/starters/clean-code-reparto-cap16.zip) (la carpeta `reparto` tal como queda al final del capítulo 16, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap16.zip -d ~`. Las pruebas de PostgreSQL (capítulo 17) necesitan Docker abierto. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` de tres módulos del capítulo 16. Las pruebas van en `src/test/java` del módulo de la pieza que prueban. Para el tema 7 necesitas Docker instalado y encendido (`docker info` debe responder).

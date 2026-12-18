@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 13: Seguridad II: Pod Security y NetworkPolicies](/curso/kubernetes/13).
 
+**Sigues con:** [Módulo 15: Helm: paquetes de Kubernetes](/curso/kubernetes/15).
+
 ## Aprende construyendo
 
 ### Tema 1: HorizontalPodAutoscaler: más réplicas cuando sube la carga · Experto · 45 min

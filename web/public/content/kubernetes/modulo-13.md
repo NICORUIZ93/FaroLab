@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 12: Seguridad I: ServiceAccounts y RBAC](/curso/kubernetes/12).
 
+**Sigues con:** [Módulo 14: Escalado y ubicación: HPA, PDB, afinidad y taints](/curso/kubernetes/14).
+
 ## Aprende construyendo
 
 ### Tema 1: securityContext: contenedores sin root ni privilegios · Intermedio · 40 min

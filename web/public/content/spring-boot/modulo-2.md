@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 1: Inversión de control (IoC) y beans](/curso/spring-boot/1).
 
+**Sigues con:** [Módulo 3: Persistencia SQL con JdbcClient](/curso/spring-boot/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING](/curso/sql/3).
 
+**Sigues con:** [Módulo 5: Combinar tablas a fondo: INNER JOIN, LEFT JOIN, self-join y trampas de multiplicación](/curso/sql/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Por qué no meter todo en una tabla gigante (1FN, 2FN y 3FN sin fórmulas raras) · Intermedio · 50 min

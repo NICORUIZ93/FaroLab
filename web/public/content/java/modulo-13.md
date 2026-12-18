@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 12: Patrones de diseño y evolución de APIs en Java moderno](/curso/java/12).
 
+**Sigues con:** [Módulo 14: La JVM en producción: memoria, GC, diagnóstico y empaquetado](/curso/java/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de module-info.java: requires, exports y encapsulación fuerte · Experto · 65 min

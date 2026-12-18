@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Pruebas unitarias modernas con JUnit 5](/curso/java/6).
 
+**Sigues con:** [Módulo 8: Persistencia SQL directa con JDBC y transacciones ACID](/curso/java/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Por qué aislar fronteras externas y configurar @ExtendWith(MockitoExtension.class) · Integración · 65 min

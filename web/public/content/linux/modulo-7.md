@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 6: Redes desde la terminal: puertos, DNS, HTTP con curl y diagnóstico](/curso/linux/6).
 
+**Sigues con:** [Módulo 8: Scripting Bash profesional: variables, funciones, bucles y modo estricto](/curso/linux/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Configuración profesional de ~/.ssh/config y endurecimiento de sshd · Intermedio · 40 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 11: Integración nativa: `MethodChannel`, `EventChannel` y contratos tipados con Pigeon](/curso/flutter/11).
 
+**Sigues con:** [Módulo 13: Generación de código (`build_runner`, `freezed`, `json_serializable`) y arquitectura por features](/curso/flutter/13).
+
 ---
 
 ### Tema 1: Permisos de ubicación responsables y modelo sellado de GPS · Experto · 45 min

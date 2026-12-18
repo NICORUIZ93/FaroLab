@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 4: ConfigMaps y Secrets: la configuración fuera de la imagen](/curso/kubernetes/4).
 
+**Sigues con:** [Módulo 6: Namespaces, etiquetas, cuotas y límites: ordenar un clúster compartido](/curso/kubernetes/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Readiness: recibir tráfico solo cuando está listo · Intermedio · 40 min

@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 2: Comunicación síncrona](/curso/spring-microservices/2).
 
+**Sigues con:** [Módulo 4: Service Discovery y configuración centralizada](/curso/spring-microservices/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

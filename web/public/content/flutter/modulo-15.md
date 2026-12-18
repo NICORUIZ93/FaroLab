@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 14: Internacionalización (ARB, plurales, `intl`) y calidad estricta (`analysis_options.yaml`)](/curso/flutter/14).
 
+**Sigues con:** [Módulo 16: Compras dentro de la app (`in_app_purchase`), suscripciones y verificación en servidor](/curso/flutter/16).
+
 ---
 
 ### Tema 1: Concurrencia sin bloqueos de UI con `Isolate.run` · Experto · 45 min

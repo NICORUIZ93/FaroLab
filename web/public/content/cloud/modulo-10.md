@@ -8,6 +8,8 @@ Necesitas Docker y la AWS CLI v2 (capítulo 0). El «Punto de partida» levanta 
 
 **Vienes de:** [Módulo 9: CloudWatch: registros, métricas y alarmas](/curso/cloud/9).
 
+**Sigues con:** [Módulo 11: Step Functions: flujos de trabajo con pasos, decisiones y reintentos](/curso/cloud/11).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI.

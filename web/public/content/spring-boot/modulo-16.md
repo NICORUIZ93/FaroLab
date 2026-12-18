@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 15: Spring for GraphQL](/curso/spring-boot/15).
 
+**Sigues con:** [Módulo 17: Server-Sent Events (SSE) con `SseEmitter`](/curso/spring-boot/17).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Persistencia SQL directa con JDBC y transacciones ACID](/curso/java/8).
 
+**Sigues con:** [Módulo 10: Concurrencia moderna: hilos, sincronización y Virtual Threads](/curso/java/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Entidades @Entity, @Id y por qué JPA no usa record para entidades mutables · Integración · 65 min

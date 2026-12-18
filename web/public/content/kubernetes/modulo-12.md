@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 11: TLS automático con cert-manager](/curso/kubernetes/11).
 
+**Sigues con:** [Módulo 13: Seguridad II: Pod Security y NetworkPolicies](/curso/kubernetes/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Identidad: usuarios, ServiceAccounts y tokens · Intermedio · 40 min

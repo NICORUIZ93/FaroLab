@@ -6,6 +6,8 @@
 
 **Para practicar:** un paquete nuevo `ruta-bodega` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.
 
+**Sigues con:** [Módulo 1: SwiftUI: vistas y modificadores](/curso/ios/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#ios)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

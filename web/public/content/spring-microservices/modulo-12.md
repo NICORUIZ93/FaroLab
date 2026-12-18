@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).
 
+**Sigues con:** [Módulo 13: Contenedores y Docker Compose](/curso/spring-microservices/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

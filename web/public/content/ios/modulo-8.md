@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Combine: flujos de datos reactivos](/curso/ios/7).
 
+**Sigues con:** [Módulo 9: Pruebas automatizadas](/curso/ios/9).
+
 **Punto de partida:** los Módulos 0 a 7 y un Mac con Xcode 16 o posterior. Se trabaja con un paquete de terminal; la vista se mide con `ImageRenderer`, sin abrir el simulador.
 
 **Para practicar:** un paquete nuevo `ruta-mvvm` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

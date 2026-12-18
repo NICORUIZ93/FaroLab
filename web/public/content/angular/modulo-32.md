@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 31: Seguridad](/curso/angular/31).
 
+**Sigues con:** [Módulo 33: Angular Native (opcional)](/curso/angular/33).
+
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu workspace, guarda y tu página o tu terminal deben verse como el resultado.
 
 ## Aprende construyendo

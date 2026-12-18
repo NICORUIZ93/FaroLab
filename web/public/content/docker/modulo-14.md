@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 13: Imágenes reales: Java/Spring Boot, Angular y Python](/curso/docker/13).
 
+**Sigues con:** [Módulo 15: Proxy inverso con Nginx, balanceo de carga y TLS](/curso/docker/15).
+
 Trabajas en `~/labs/docker/aurora/ci`, con una API pequeña que creas aquí mismo. Necesitas `git` y `curl` además de Docker.
 
 **Cómo está verificado este capítulo:** los flujos de GitHub Actions corren en los servidores de GitHub, así que aquí no se muestra la ejecución de GitHub. Lo que sí se ejecutó de verdad: cada archivo de flujo pasó por **actionlint** (el revisor de flujos de GitHub Actions, que conoce las entradas de cada acción) y cada **script** que el flujo llama se ejecutó en local con Docker Engine 29.10. Ese es el método profesional: la lógica vive en scripts que corren igual en tu máquina y en CI.

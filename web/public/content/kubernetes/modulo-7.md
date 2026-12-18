@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 6: Namespaces, etiquetas, cuotas y límites: ordenar un clúster compartido](/curso/kubernetes/6).
 
+**Sigues con:** [Módulo 8: StatefulSets: identidad estable, disco por Pod y PostgreSQL](/curso/kubernetes/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Volúmenes efímeros: lo que muere con el Pod · Básico · 35 min

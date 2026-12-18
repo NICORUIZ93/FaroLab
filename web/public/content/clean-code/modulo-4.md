@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Comentarios y formato](/curso/clean-code/3).
 
+**Sigues con:** [Módulo 5: Clases y principios SOLID](/curso/clean-code/5).
+
 **Para practicar:** en tu carpeta `reparto`, copia el código completo de cada ejemplo en `Reparto.java` y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida, también cuando la salida es una excepción. Las líneas `at ...` de una traza dicen en qué método y en qué línea ocurrió el error.
 
 ## Aprende construyendo

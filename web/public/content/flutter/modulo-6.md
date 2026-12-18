@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Gestión de estado escalable con `Notifier` y Riverpod 3](/curso/flutter/5).
 
+**Sigues con:** [Módulo 7: Persistencia local y arquitectura offline-first con SQLite](/curso/flutter/7).
+
 ---
 
 ### Tema 1: Configurar `Dio` con `BaseOptions` y timeouts reales (`connectTimeout` / `receiveTimeout`) · Aplicación · 40 min

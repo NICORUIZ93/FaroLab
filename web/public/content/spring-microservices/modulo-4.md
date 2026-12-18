@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 3: Comunicación asíncrona con eventos](/curso/spring-microservices/3).
 
+**Sigues con:** [Módulo 5: API Gateway](/curso/spring-microservices/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

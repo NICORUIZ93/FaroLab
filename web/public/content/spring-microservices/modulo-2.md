@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 1: Una base de datos por servicio](/curso/spring-microservices/1).
 
+**Sigues con:** [Módulo 3: Comunicación asíncrona con eventos](/curso/spring-microservices/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

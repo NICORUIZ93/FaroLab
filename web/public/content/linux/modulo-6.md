@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)](/curso/linux/5).
 
+**Sigues con:** [Módulo 7: SSH profesional: llaves Ed25519, ~/.ssh/config, SCP/rsync y túneles seguros](/curso/linux/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Puertos en escucha (ss / lsof) e interfaces de red (ip addr) · Intermedio · 40 min

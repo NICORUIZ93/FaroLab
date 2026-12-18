@@ -9,6 +9,8 @@
 
 **Vienes de:** [Módulo 8: AOP, eventos y tareas programadas](/curso/spring-boot/8).
 
+**Sigues con:** [Módulo 10: Concurrencia](/curso/spring-boot/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

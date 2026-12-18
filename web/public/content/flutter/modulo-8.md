@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Persistencia local y arquitectura offline-first con SQLite](/curso/flutter/7).
 
+**Sigues con:** [Módulo 9: Animaciones fluidas (implícitas, Hero, explícitas) y rendimiento a 60 fps](/curso/flutter/9).
+
 ---
 
 ### Tema 1: Tema Material 3 coherente con `ColorScheme.fromSeed` · Integración · 35 min

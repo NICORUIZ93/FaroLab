@@ -6,6 +6,8 @@ Necesitas un clúster local con metrics-server y `kubectl` (capítulos 0 y 14). 
 
 **Vienes de:** [Módulo 16: Kustomize: una base y un ajuste por entorno](/curso/kubernetes/16).
 
+**Sigues con:** [Módulo 18: GitOps con Argo CD](/curso/kubernetes/18).
+
 ## Aprende construyendo
 
 ### Tema 1: Registros y eventos · Intermedio · 40 min

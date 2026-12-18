@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Evidencias y procesamiento con S3, SQS y Floci](/curso/farologistica-360/5).
 
+**Sigues con:** [Módulo 7: Operación y entrega responsable](/curso/farologistica-360/7).
+
 ### Tema 1: Pruebas de contrato e integración · Integración · 40 min
 
 #### Explicación

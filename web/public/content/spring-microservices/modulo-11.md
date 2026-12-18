@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: Consumidores idempotentes y deduplicación transaccional](/curso/spring-microservices/10).
 
+**Sigues con:** [Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT](/curso/spring-microservices/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

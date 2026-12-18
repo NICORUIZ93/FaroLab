@@ -8,6 +8,8 @@ Necesitas Docker, la AWS CLI v2 y `zip` (capítulo 0). El «Punto de partida» l
 
 **Vienes de:** [Módulo 10: CloudFormation: tu infraestructura escrita en un archivo](/curso/cloud/10).
 
+**Sigues con:** [Módulo 12: RDS y ElastiCache: bases de datos y cachés administradas](/curso/cloud/12).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, Floci, las cuatro variables de la AWS CLI y **dos roles** (módulo 5): uno que Step Functions asume para ejecutar el flujo y otro para las funciones Lambda.

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Capas, caché, `.dockerignore` y multi-stage](/curso/docker/3).
 
+**Sigues con:** [Módulo 5: Redes: bridge, DNS interno y puertos](/curso/docker/5).
+
 Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

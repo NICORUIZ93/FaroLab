@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 17: Monetización responsable: anuncios (`google_mobile_ads`), espacio reservado y consentimiento](/curso/flutter/17).
 
+**Sigues con:** [Módulo 19: Gestión de estado corporativa con BLoC y Cubit (`flutter_bloc` y `bloc_test`)](/curso/flutter/19).
+
 ---
 
 ### Tema 1: Entornos aislados con `--dart-define-from-file` sin secretos en el binario · Experto · 45 min

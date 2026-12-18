@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Refactorizar paso a paso](/curso/clean-code/7).
 
+**Sigues con:** [Módulo 9: Tu primera hexagonal en un solo archivo](/curso/clean-code/9).
+
 **Para practicar:** los ejemplos de Java puro van en una carpeta `hexagonal-idea`: crea el archivo que dice cada ejemplo (`Hexagono.java`, `Entregas.java` o `Main.java` con sus carpetas `adentro` y `afuera`) y ejecútalo con `java` y el nombre del archivo. El controlador de Spring y el servicio final solo se leen: se construyen en los capítulos 12 a 18.
 
 ## Aprende construyendo

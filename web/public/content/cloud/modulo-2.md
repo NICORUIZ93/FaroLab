@@ -6,6 +6,8 @@ Necesitas Docker y la AWS CLI (capítulo 0). El «Punto de partida» levanta Flo
 
 **Vienes de:** [Módulo 1: S3: guardar archivos en la nube](/curso/cloud/1).
 
+**Sigues con:** [Módulo 3: SQS: colas de mensajes](/curso/cloud/3).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.

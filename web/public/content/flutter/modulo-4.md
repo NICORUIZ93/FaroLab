@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Estado local e interacción: StatefulWidget, setState y formularios](/curso/flutter/3).
 
+**Sigues con:** [Módulo 5: Gestión de estado escalable con `Notifier` y Riverpod 3](/curso/flutter/5).
+
 ---
 
 ### Tema 1: `Navigator` básico frente a rutas declarativas con `go_router` · Aplicación · 40 min

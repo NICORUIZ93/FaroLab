@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 18: gRPC y Protocol Buffers sobre HTTP/2](/curso/spring-boot/18).
 
+**Sigues con:** [Módulo 20: Integración con IA y modelos LLM locales (Ollama)](/curso/spring-boot/20).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

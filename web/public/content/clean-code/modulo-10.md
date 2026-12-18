@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Tu primera hexagonal en un solo archivo](/curso/clean-code/9).
 
+**Sigues con:** [Módulo 11: Casos de uso y puertos paso a paso](/curso/clean-code/11).
+
 **Para practicar:** crea la carpeta `dominio`. `Main.java` va directo en ella y las clases del dominio en `dominio/co/reparto/pedidos/domain/`. Cada ejemplo dice qué archivos cambian; ejecuta `java Main.java` desde la carpeta `dominio`. Al final del capítulo tendrás los siete archivos que el capítulo 11 lleva a Gradle.
 
 ## Aprende construyendo

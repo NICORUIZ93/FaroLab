@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 19: Gestión de estado corporativa con BLoC y Cubit (`flutter_bloc` y `bloc_test`)](/curso/flutter/19).
 
+**Sigues con:** [Módulo 21: Notificaciones Push (FCM + Local Notifications) y Deep Linking nativo](/curso/flutter/21).
+
 ---
 
 ### Tema 1: Flujo OAuth 2.0 + PKCE con `code_verifier` y `code_challenge` (`SHA-256`) · Experto · 45 min

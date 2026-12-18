@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Por qué código limpio](/curso/clean-code/0).
 
+**Sigues con:** [Módulo 2: Funciones (métodos) pequeñas](/curso/clean-code/2).
+
 **Para practicar:** en tu carpeta `reparto`, crea `Reparto.java`, copia el código completo de cada ejemplo y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. Cuando un ejemplo muestra un «antes» y un «después», la salida de los dos es la misma: cambiar un nombre no cambia lo que hace el programa.
 
 ## Aprende construyendo

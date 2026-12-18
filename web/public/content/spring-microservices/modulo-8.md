@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS](/curso/spring-microservices/7).
 
+**Sigues con:** [Módulo 9: Patrón Transactional Outbox y Debezium CDC](/curso/spring-microservices/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Integración · 15 min

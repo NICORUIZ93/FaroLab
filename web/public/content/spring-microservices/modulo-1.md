@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 0: Qué es un microservicio](/curso/spring-microservices/0).
 
+**Sigues con:** [Módulo 2: Comunicación síncrona](/curso/spring-microservices/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

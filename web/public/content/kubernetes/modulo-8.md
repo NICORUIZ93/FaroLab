@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 7: Almacenamiento: volúmenes, PersistentVolumes, PVC y StorageClass](/curso/kubernetes/7).
 
+**Sigues con:** [Módulo 9: Jobs, CronJobs, DaemonSets, contenedores init y sidecars](/curso/kubernetes/9).
+
 ## Aprende construyendo
 
 ### Tema 1: El StatefulSet: nombres estables, orden y DNS por Pod · Intermedio · 40 min

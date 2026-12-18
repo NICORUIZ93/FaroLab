@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 24: Lombok con criterio: qué genera, cuándo usarlo y cuándo preferir un record](/curso/spring-boot/24).
 
+**Sigues con:** [Módulo 26: Calidad automática: Spotless, Checkstyle y SonarQube en CI](/curso/spring-boot/26).
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y el problema: copiar campo por campo · Básico · 20 min

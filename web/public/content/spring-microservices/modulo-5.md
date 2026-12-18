@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 4: Service Discovery y configuración centralizada](/curso/spring-microservices/4).
 
+**Sigues con:** [Módulo 6: Resiliencia](/curso/spring-microservices/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 10 min

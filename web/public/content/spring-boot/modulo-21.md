@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 20: Integración con IA y modelos LLM locales (Ollama)](/curso/spring-boot/20).
 
+**Sigues con:** [Módulo 22: Spring Modulith y despliegue](/curso/spring-boot/22).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

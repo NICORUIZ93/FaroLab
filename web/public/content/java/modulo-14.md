@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader](/curso/java/13).
 
+**Sigues con:** [Módulo 15: Proyecto final integrador: Tienda Aurora de cero a producción](/curso/java/15).
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump) · Experto · 65 min

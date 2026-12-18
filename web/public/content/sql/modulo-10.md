@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks](/curso/sql/9).
 
+**Sigues con:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Vistas (VIEW): simplificar consultas repetitivas y proteger columnas sensibles · Intermedio · 45 min

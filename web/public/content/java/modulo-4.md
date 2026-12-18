@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 3: Lambdas, Streams y Optional](/curso/java/3).
 
+**Sigues con:** [Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)](/curso/java/5).
+
 ## Aprende construyendo
 
 ### Tema 1: NIO.2 moderno: Path, Files y UTF-8 explícito · Integración · 35 min

@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 3: Usuarios, grupos y permisos Linux: rwx, chmod, chown y principio de mínimo privilegio](/curso/linux/3).
 
+**Sigues con:** [Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)](/curso/linux/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Procesos, PID, PPID y señales (SIGTERM vs SIGKILL) · Intermedio · 40 min

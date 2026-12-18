@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 3: Persistencia SQL con JdbcClient](/curso/spring-boot/3).
 
+**Sigues con:** [Módulo 5: Pruebas en Spring Boot](/curso/spring-boot/5).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

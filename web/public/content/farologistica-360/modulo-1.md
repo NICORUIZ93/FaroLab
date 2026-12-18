@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Producto, operación y alcance](/curso/farologistica-360/0).
 
+**Sigues con:** [Módulo 2: Backend seguro con Spring Boot y PostgreSQL](/curso/farologistica-360/2).
+
 ### Tema 1: Modelo de dominio y propiedad de datos · Fundamentos · 35 min
 
 #### Explicación

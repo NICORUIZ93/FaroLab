@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 11: Seguridad II: vulnerabilidades, SBOM, Hadolint y firma](/curso/docker/11).
 
+**Sigues con:** [Módulo 13: Imágenes reales: Java/Spring Boot, Angular y Python](/curso/docker/13).
+
 Trabajas en `~/labs/docker/aurora/buildkit`; todos los archivos están completos aquí. Cada salida es la que dio Docker Engine 29.10 con **Buildx 0.39** y **BuildKit 0.35** al ejecutar el ejemplo; los tiempos de tu máquina serán otros.
 
 ## Aprende construyendo

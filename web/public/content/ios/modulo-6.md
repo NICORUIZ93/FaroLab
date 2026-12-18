@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Red con URLSession](/curso/ios/5).
 
+**Sigues con:** [Módulo 7: Combine: flujos de datos reactivos](/curso/ios/7).
+
 **Punto de partida:** los Módulos 0 a 5 (Swift, SwiftUI, estado, concurrencia y red) y un Mac con Xcode 16 o posterior. Como en los capítulos anteriores no hace falta una app: un paquete de terminal usa SwiftData directamente.
 
 **Para practicar:** un paquete nuevo `ruta-datos` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

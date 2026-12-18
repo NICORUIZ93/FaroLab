@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Pruebas limpias con JUnit 5](/curso/clean-code/6).
 
+**Sigues con:** [Módulo 8: Qué es la arquitectura hexagonal (desde cero)](/curso/clean-code/8).
+
 **Para practicar:** los temas 1 a 4, 6 y 7 usan `Reparto.java` en tu carpeta `reparto`: copia el código completo de cada ejemplo y ejecuta `java Reparto.java`. Los temas 5 y 8 usan el proyecto `reparto-pruebas` del capítulo 6: cada archivo va en la ruta que dice arriba de su bloque, y se ejecuta `./gradlew test`. Debe salir lo mismo que en el bloque de salida.
 
 ## Aprende construyendo

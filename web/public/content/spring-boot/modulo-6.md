@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 5: Pruebas en Spring Boot](/curso/spring-boot/5).
 
+**Sigues con:** [Módulo 7: Configuración tipada y observabilidad](/curso/spring-boot/7).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

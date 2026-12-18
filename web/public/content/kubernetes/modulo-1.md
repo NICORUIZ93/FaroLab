@@ -6,6 +6,8 @@ Necesitas un clúster local funcionando y `kubectl` (capítulo 0, tema 2). Traba
 
 **Vienes de:** [Módulo 0: Qué es Kubernetes, tu clúster local y tu primer despliegue](/curso/kubernetes/0).
 
+**Sigues con:** [Módulo 2: ReplicaSets y Deployments: escalar, actualizar sin cortes y volver atrás](/curso/kubernetes/2).
+
 ## Aprende construyendo
 
 ### Tema 1: El Pod y su manifiesto · Básico · 40 min

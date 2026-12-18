@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 22: Testing con Vitest](/curso/angular/22).
 
+**Sigues con:** [Módulo 24: Autenticación](/curso/angular/24).
+
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app` para la tienda, carpeta `e2e` para las pruebas), enciende la tienda con `ng serve` y corre el mismo comando en otra terminal.
 
 ## Aprende construyendo

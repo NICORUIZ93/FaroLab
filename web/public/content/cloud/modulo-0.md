@@ -4,6 +4,8 @@
 
 No necesitas cuenta de AWS, tarjeta de crédito ni conocimientos previos de nube. Necesitas **Docker** (Docker Desktop en Windows y macOS, Docker Engine en Linux) y una terminal. Trabajas en `~/labs/cloud/aurora`; todos los archivos están completos aquí. Cada salida es la que dio Floci 2.7.0 con la AWS CLI al ejecutar el ejemplo.
 
+**Sigues con:** [Módulo 1: S3: guardar archivos en la nube](/curso/cloud/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#term)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

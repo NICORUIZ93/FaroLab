@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Preparar el entorno: Node.js, Angular CLI y VS Code](/curso/angular/0).
 
+**Sigues con:** [Módulo 2: TypeScript para Angular](/curso/angular/2).
+
 **Para practicar:** crea una carpeta `js` en tu escritorio y ábrela en VS Code (File → Open Folder). Cada ejemplo trae el archivo completo: créalo con ese nombre (casi siempre `ejemplo.js`), pega el código, guarda y, en la terminal de VS Code, escribe el comando que empieza con `$` (sin el `$`). Debes ver lo mismo.
 
 ## Aprende construyendo

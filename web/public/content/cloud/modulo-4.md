@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2 (capítulo 0) y `jq`, un programa pequeño para 
 
 **Vienes de:** [Módulo 3: SQS: colas de mensajes](/curso/cloud/3).
 
+**Sigues con:** [Módulo 5: IAM, STS y KMS: identidad, permisos y cifrado](/curso/cloud/5).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.

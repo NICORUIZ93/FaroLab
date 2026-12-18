@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 12: BuildKit: caché, secretos, multiplataforma y `bake`](/curso/docker/12).
 
+**Sigues con:** [Módulo 14: CI/CD con GitHub Actions: probar, escanear y publicar imágenes](/curso/docker/14).
+
 Trabajas en `~/labs/docker/aurora/imagenes`. No necesitas Java, Maven, Node ni Python en tu máquina: **todo se compila dentro de Docker**. Cada salida es la que dio Docker Engine 29.10 con Spring Boot 4.2.0, Angular 22.3, FastAPI 0.168 y Python 3.14 al ejecutar el ejemplo.
 
 ## Aprende construyendo

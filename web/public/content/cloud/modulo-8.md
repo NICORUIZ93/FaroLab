@@ -8,6 +8,8 @@ Necesitas Docker, la AWS CLI v2, `jq` y `zip` (capítulo 0 y módulo 4). El «Pu
 
 **Vienes de:** [Módulo 7: Lambda: funciones sin servidores](/curso/cloud/7).
 
+**Sigues con:** [Módulo 9: CloudWatch: registros, métricas y alarmas](/curso/cloud/9).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci, las cuatro variables de la AWS CLI y el **rol** que usarán las funciones (módulo 5).

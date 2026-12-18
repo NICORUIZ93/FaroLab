@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 11: Programación de red y APIs HTTP con java.net.http.HttpClient](/curso/java/11).
 
+**Sigues con:** [Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader](/curso/java/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Builder fluido con validación de invariantes en build() · Experto · 60 min

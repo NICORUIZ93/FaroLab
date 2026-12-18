@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 10: Rendimiento y accesibilidad](/curso/ios/10).
 
+**Sigues con:** [Módulo 12: iOS en producción — secretos, red segura, registro y sincronización](/curso/ios/12).
+
 **Punto de partida:** los Módulos 0 a 10 y un Mac con Xcode 16 o posterior. No hace falta una cuenta de desarrollador de pago para nada de lo que se ejecuta en este módulo.
 
 **Para practicar:** un paquete nuevo `ruta-tienda` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`. Es una app de iPhone con un proyecto de Xcode mínimo escrito a mano, que `xcodebuild` compila sin abrir Xcode.

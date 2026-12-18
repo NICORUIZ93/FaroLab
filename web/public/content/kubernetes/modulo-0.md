@@ -4,6 +4,8 @@
 
 Este curso empieza de cero y no depende de ningún otro: solo necesitas una terminal. Trabajas siempre en la carpeta `~/labs/kubernetes/aurora`. Cada salida de esta página es la que dio un clúster real con **Kubernetes 1.37.3** (distribución k3s) al ejecutar el ejemplo. En tu clúster local cambian los nombres del nodo, las IP y las edades; los comandos y el comportamiento son los mismos.
 
+**Sigues con:** [Módulo 1: Pods: la unidad mínima, su ciclo de vida y cómo depurarlos](/curso/kubernetes/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#term)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

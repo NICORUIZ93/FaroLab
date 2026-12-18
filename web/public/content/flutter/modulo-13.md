@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 12: Mapas interactivos (`flutter_map`), permisos GPS y tiempo real con WebSockets](/curso/flutter/12).
 
+**Sigues con:** [Módulo 14: Internacionalización (ARB, plurales, `intl`) y calidad estricta (`analysis_options.yaml`)](/curso/flutter/14).
+
 ---
 
 ### Tema 1: Modelos inmutables, `copyWith` e igualdad por valor con `freezed` · Experto · 45 min

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 1: Dominio y contrato de la API](/curso/farologistica-360/1).
 
+**Sigues con:** [Módulo 3: Portal de operaciones con Angular](/curso/farologistica-360/3).
+
 ### Tema 1: Límites de servicio y persistencia · Aplicación · 45 min
 
 #### Explicación

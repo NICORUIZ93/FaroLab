@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Qué es un contenedor, instalación y tu primer `docker run`](/curso/docker/0).
 
+**Sigues con:** [Módulo 2: Tu primer Dockerfile desde cero](/curso/docker/2).
+
 Trabajas en `~/labs/docker/aurora`, la carpeta del curso (capítulo 0). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los identificadores y las horas de tu máquina serán otros.
 
 ## Aprende construyendo

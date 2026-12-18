@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Depuración y recursos: memoria, CPU, registros y eventos](/curso/docker/9).
 
+**Sigues con:** [Módulo 11: Seguridad II: vulnerabilidades, SBOM, Hadolint y firma](/curso/docker/11).
+
 Trabajas en `~/labs/docker/aurora/seguridad`; todos los archivos están completos aquí, así que puedes empezar con la carpeta vacía. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

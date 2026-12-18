@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Arquitectura MVVM y capas](/curso/ios/8).
 
+**Sigues con:** [Módulo 10: Rendimiento y accesibilidad](/curso/ios/10).
+
 **Punto de partida:** los Módulos 0 a 8 y un Mac con Xcode 16 o posterior. Todo corre en la terminal con `swift test`; las pruebas de interfaz que necesitan un simulador (XCUITest) quedan fuera, porque exigen un proyecto de app.
 
 **Para practicar:** un paquete nuevo `ruta-pruebas` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

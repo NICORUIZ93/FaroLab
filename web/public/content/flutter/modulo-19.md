@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 18: Producción y publicación: entornos (`--dart-define-from-file`), Sentry, ofuscación y firma](/curso/flutter/18).
 
+**Sigues con:** [Módulo 20: Seguridad móvil: OAuth 2.0 + PKCE, `flutter_secure_storage` y biometría (`local_auth`)](/curso/flutter/20).
+
 ---
 
 ### Tema 1: Cubit frente a BLoC: flujos unidireccionales y eventos trazables · Experto · 45 min

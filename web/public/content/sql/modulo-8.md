@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 7: Funciones de ventana (Window Functions): ranking, acumulados y LAG/LEAD](/curso/sql/7).
 
+**Sigues con:** [Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks](/curso/sql/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Cómo funciona un índice B-Tree y cómo leer EXPLAIN QUERY PLAN · Avanzado · 50 min

@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 19: Web Services SOAP y WSDL con Spring-WS](/curso/spring-boot/19).
 
+**Sigues con:** [Módulo 21: Spring Security II](/curso/spring-boot/21).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

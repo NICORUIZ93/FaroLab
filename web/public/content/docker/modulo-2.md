@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 1: Ciclo de vida: `ps`, `logs`, `exec`, `inspect`, `stop` y `rm`](/curso/docker/1).
 
+**Sigues con:** [Módulo 3: Capas, caché, `.dockerignore` y multi-stage](/curso/docker/3).
+
 Trabajas en `~/labs/docker/aurora`. Las rutas de los archivos son desde esa carpeta (por ejemplo, `api/server.mjs` es `~/labs/docker/aurora/api/server.mjs`). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

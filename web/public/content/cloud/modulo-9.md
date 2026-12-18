@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2 y `jq` (capítulo 0 y módulo 4). El «Punto de 
 
 **Vienes de:** [Módulo 8: API Gateway: tu función como una API web](/curso/cloud/8).
 
+**Sigues con:** [Módulo 10: CloudFormation: tu infraestructura escrita en un archivo](/curso/cloud/10).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.

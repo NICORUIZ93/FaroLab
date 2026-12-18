@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Colecciones, genéricos y manejo de errores](/curso/java/2).
 
+**Sigues con:** [Módulo 4: Archivos, fechas, dinero y texto con la librería estándar](/curso/java/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Lambdas e interfaces funcionales: Predicate, Function, Consumer y Supplier · Integración · 40 min

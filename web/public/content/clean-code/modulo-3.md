@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Funciones (métodos) pequeñas](/curso/clean-code/2).
 
+**Sigues con:** [Módulo 4: Manejo de errores](/curso/clean-code/4).
+
 **Para practicar:** los temas 1 a 7 usan `Reparto.java` (o `Tarifas.java`) en tu carpeta `reparto`: copia el código completo de cada ejemplo y ejecuta el comando que aparece en su bloque de salida. El tema 8 usa un proyecto Gradle pequeño con los archivos completos que muestra el ejemplo; el capítulo 6 explica Gradle desde cero.
 
 ## Aprende construyendo

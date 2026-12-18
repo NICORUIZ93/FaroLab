@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 8: Observabilidad distribuida: métricas, trazas y logs](/curso/spring-microservices/8).
 
+**Sigues con:** [Módulo 10: Consumidores idempotentes y deduplicación transaccional](/curso/spring-microservices/10).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

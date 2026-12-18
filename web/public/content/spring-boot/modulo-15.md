@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 14: Spring WebFlux](/curso/spring-boot/14).
 
+**Sigues con:** [Módulo 16: WebSockets bidireccionales con STOMP](/curso/spring-boot/16).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

@@ -14,6 +14,8 @@
 
 Los comandos son los mismos en Windows, macOS y Linux; en Windows escribe `gradlew.bat` donde aquí dice `./gradlew`. La primera vez que ejecutes `./gradlew`, Gradle descarga sus dependencias: tarda unos minutos.
 
+**Sigues con:** [Módulo 1: Una base de datos por servicio](/curso/spring-microservices/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

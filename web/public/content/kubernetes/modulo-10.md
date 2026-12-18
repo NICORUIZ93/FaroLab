@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 9: Jobs, CronJobs, DaemonSets, contenedores init y sidecars](/curso/kubernetes/9).
 
+**Sigues con:** [Módulo 11: TLS automático con cert-manager](/curso/kubernetes/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Ingress: rutas por dominio y por ruta · Intermedio · 45 min

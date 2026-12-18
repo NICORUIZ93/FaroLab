@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Aplicación Flutter para conductores](/curso/farologistica-360/4).
 
+**Sigues con:** [Módulo 6: Integración, pruebas y CI](/curso/farologistica-360/6).
+
 ### Tema 1: Carga autorizada de evidencia en S3 · Integración · 45 min
 
 #### Explicación

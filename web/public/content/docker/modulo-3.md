@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Tu primer Dockerfile desde cero](/curso/docker/2).
 
+**Sigues con:** [Módulo 4: Datos: volúmenes, bind mounts y tmpfs](/curso/docker/4).
+
 Trabajas en `~/labs/docker/aurora`. En este capítulo la API de la Tienda Aurora pasa a **TypeScript** (la carpeta `api-ts/`): ahora hay que instalar dependencias y compilar, que es justo donde las capas y la caché importan. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 15: Fitness Functions en CI con ArchUnit](/curso/spring-microservices/15).
 
+**Sigues con:** [Módulo 17: Anti-patrones y migración incremental con Strangler Fig](/curso/spring-microservices/17).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

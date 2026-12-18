@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Tus primeros programas: variables, decisiones, bucles y métodos](/curso/java/0).
 
+**Sigues con:** [Módulo 2: Colecciones, genéricos y manejo de errores](/curso/java/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Clases, objetos, constructores y encapsulación real · Aplicación · 45 min

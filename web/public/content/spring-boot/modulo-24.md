@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 23: Documentación viva de APIs con OpenAPI 3 y Swagger UI](/curso/spring-boot/23).
 
+**Sigues con:** [Módulo 25: MapStruct: convertir objetos internos en respuestas HTTP sin escribir cada campo](/curso/spring-boot/25).
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y la misma clase de tres maneras · Básico · 20 min

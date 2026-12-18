@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Resiliencia](/curso/spring-microservices/6).
 
+**Sigues con:** [Módulo 8: Observabilidad distribuida: métricas, trazas y logs](/curso/spring-microservices/8).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Integración · 20 min

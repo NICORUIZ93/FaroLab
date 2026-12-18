@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 7: SSH profesional: llaves Ed25519, ~/.ssh/config, SCP/rsync y túneles seguros](/curso/linux/7).
 
+**Sigues con:** [Módulo 9: systemd, servicios en producción y logs centralizados con journalctl](/curso/linux/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Modo estricto (set -euo pipefail) y entrecomillado seguro "$var" · Intermedio · 45 min

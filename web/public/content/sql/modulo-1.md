@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 0: Qué es una base de datos, tablas y tus primeros datos en SQLite](/curso/sql/0).
 
+**Sigues con:** [Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE](/curso/sql/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Condiciones con WHERE, AND, OR y paréntesis obligatorios · Básico · 40 min

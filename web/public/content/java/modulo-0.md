@@ -2,6 +2,8 @@
 
 **Objetivo:** pasar de cero experiencia a escribir, compilar y ejecutar programas reales en **Java 25 LTS** que guardan datos tipados, operan dinero con exactitud en centavos, toman decisiones limpias, repiten tareas con bucles, organizan lógica en métodos reutilizables y protegen arreglos contra mutaciones accidentales.
 
+**Sigues con:** [Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum](/curso/java/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

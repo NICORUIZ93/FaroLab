@@ -1,5 +1,7 @@
 # Módulo 0: Producto, operación y alcance
 
+**Sigues con:** [Módulo 1: Dominio y contrato de la API](/curso/farologistica-360/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

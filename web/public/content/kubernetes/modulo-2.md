@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 1: Pods: la unidad mínima, su ciclo de vida y cómo depurarlos](/curso/kubernetes/1).
 
+**Sigues con:** [Módulo 3: Services y DNS: una dirección estable para Pods que cambian](/curso/kubernetes/3).
+
 ## Aprende construyendo
 
 ### Tema 1: ReplicaSet y Deployment: quién mantiene vivas las réplicas · Básico · 40 min

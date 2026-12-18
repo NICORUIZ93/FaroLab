@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Networking y APIs REST con `Dio`, JSON seguro y errores tipados](/curso/flutter/6).
 
+**Sigues con:** [Módulo 8: Diseño Material 3, temas claro/oscuro y accesibilidad real](/curso/flutter/8).
+
 ---
 
 ### Tema 1: Elegir almacenamiento correcto: `shared_preferences` vs `SecureStorage` vs SQLite · Integración · 35 min

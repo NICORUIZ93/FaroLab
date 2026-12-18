@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Widgets y Layout responsive: restricciones, Row/Column y ListView](/curso/flutter/2).
 
+**Sigues con:** [Módulo 4: Navegación moderna con Navigator y `go_router`](/curso/flutter/4).
+
 ---
 
 ### Tema 1: `StatelessWidget` vs `StatefulWidget` y ciclo de vida (`initState` / `dispose`) · Aplicación · 40 min

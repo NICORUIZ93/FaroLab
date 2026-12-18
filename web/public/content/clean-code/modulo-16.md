@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 15: Un adaptador hacia afuera: el notificador](/curso/clean-code/15).
 
+**Sigues con:** [Módulo 17: Probar cada capa](/curso/clean-code/17).
+
 **Punto de partida:** si vienes del capítulo 15, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap15.zip`](/starters/clean-code-reparto-cap15.zip) (la carpeta `reparto` tal como queda al final del capítulo 15, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap15.zip -d ~`. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` como quedó en el capítulo 15. En este capítulo los archivos de Java no cambian de contenido: cambian de carpeta. Cada ejemplo dice qué se mueve y muestra los `build.gradle` completos.

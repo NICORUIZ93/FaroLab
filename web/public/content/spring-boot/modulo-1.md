@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 0: Spring Boot desde cero](/curso/spring-boot/0).
 
+**Sigues con:** [Módulo 2: Spring Web MVC](/curso/spring-boot/2).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

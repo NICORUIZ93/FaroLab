@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 2: ReplicaSets y Deployments: escalar, actualizar sin cortes y volver atrás](/curso/kubernetes/2).
 
+**Sigues con:** [Módulo 4: ConfigMaps y Secrets: la configuración fuera de la imagen](/curso/kubernetes/4).
+
 ## Aprende construyendo
 
 ### Tema 1: `ClusterIP`: la dirección estable dentro del clúster · Básico · 40 min

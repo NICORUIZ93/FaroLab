@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Navegación moderna con Navigator y `go_router`](/curso/flutter/4).
 
+**Sigues con:** [Módulo 6: Networking y APIs REST con `Dio`, JSON seguro y errores tipados](/curso/flutter/6).
+
 ---
 
 ### Tema 1: Por qué Riverpod: `ProviderScope`, `ref.watch` frente a `ref.read` · Aplicación · 40 min

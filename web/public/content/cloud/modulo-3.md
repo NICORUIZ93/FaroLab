@@ -6,6 +6,8 @@ Necesitas Docker y la AWS CLI (capítulo 0). El «Punto de partida» levanta Flo
 
 **Vienes de:** [Módulo 2: DynamoDB: bases de datos que escalan](/curso/cloud/2).
 
+**Sigues con:** [Módulo 4: SNS y EventBridge: avisar a muchos a la vez](/curso/cloud/4).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variables de la AWS CLI. Si ya tienes Floci corriendo, el bloque no hace daño: Compose lo deja como está.

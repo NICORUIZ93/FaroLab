@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 15: Rendimiento nativo: `Isolate.run`, `Isolate.spawn`, `dart:ffi` y perfilado 60/120 FPS](/curso/flutter/15).
 
+**Sigues con:** [Módulo 17: Monetización responsable: anuncios (`google_mobile_ads`), espacio reservado y consentimiento](/curso/flutter/17).
+
 ---
 
 ### Tema 1: Ciclo asíncrono de `purchaseStream` y modelado de estados de compra · Experto · 45 min

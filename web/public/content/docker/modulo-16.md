@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 15: Proxy inverso con Nginx, balanceo de carga y TLS](/curso/docker/15).
 
+**Sigues con:** [Módulo 17: Docker por dentro: namespaces, cgroups, overlayfs, OCI y containerd](/curso/docker/17).
+
 Trabajas en `~/labs/docker/aurora/produccion`, con una API pequeña que creas aquí mismo. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
 ## Aprende construyendo

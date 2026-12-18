@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 7: Dobles de prueba y aislamiento con Mockito](/curso/java/7).
 
+**Sigues con:** [Módulo 9: Mapeo objeto-relacional con JPA e Hibernate](/curso/java/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Conexión JDBC (DriverManager/DataSource) y cierre seguro de recursos · Integración · 60 min

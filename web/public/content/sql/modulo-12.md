@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
 
+**Sigues con:** [Módulo 13: Proyecto final master SQL: tablero analítico completo y auditoría de rendimiento](/curso/sql/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Prevenir SQL Injection y aplicar principio de mínimo privilegio · Avanzado · 45 min

@@ -8,6 +8,8 @@ Necesitas Docker, la AWS CLI v2 y dos clientes de línea de comandos: `psql` (Po
 
 **Vienes de:** [Módulo 11: Step Functions: flujos de trabajo con pasos, decisiones y reintentos](/curso/cloud/11).
 
+**Sigues con:** [Módulo 13: Cognito: usuarios, inicio de sesión y tokens](/curso/cloud/13).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, el archivo de Compose de Floci con los puertos y las variables. `PGPASSWORD` es la contraseña de la base que usará `psql` para no preguntártela cada vez.

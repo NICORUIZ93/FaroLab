@@ -9,6 +9,8 @@
 
 **Vienes de:** [Módulo 11: Mensajería con RabbitMQ](/curso/spring-boot/11).
 
+**Sigues con:** [Módulo 13: Spring Batch](/curso/spring-boot/13).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

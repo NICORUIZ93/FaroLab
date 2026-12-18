@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 21: Spring Security II](/curso/spring-boot/21).
 
+**Sigues con:** [Módulo 23: Documentación viva de APIs con OpenAPI 3 y Swagger UI](/curso/spring-boot/23).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

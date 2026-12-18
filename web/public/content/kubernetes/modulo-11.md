@@ -6,6 +6,8 @@ Necesitas un clúster local con un controlador de Ingress (capítulo 10, tema 1)
 
 **Vienes de:** [Módulo 10: Ingress y Gateway API: una entrada HTTP para todo el clúster](/curso/kubernetes/10).
 
+**Sigues con:** [Módulo 12: Seguridad I: ServiceAccounts y RBAC](/curso/kubernetes/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Instalar cert-manager con Helm · Intermedio · 35 min

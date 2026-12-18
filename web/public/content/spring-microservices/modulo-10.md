@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Patrón Transactional Outbox y Debezium CDC](/curso/spring-microservices/9).
 
+**Sigues con:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

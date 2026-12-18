@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Persistencia con SwiftData](/curso/ios/6).
 
+**Sigues con:** [Módulo 8: Arquitectura MVVM y capas](/curso/ios/8).
+
 **Punto de partida:** los Módulos 0 a 6 y un Mac con Xcode 16 o posterior. Combine es un marco de Apple (macOS, iOS): no existe en Linux. Es un paquete de terminal, sin interfaz.
 
 **Para practicar:** un paquete nuevo `ruta-combine` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

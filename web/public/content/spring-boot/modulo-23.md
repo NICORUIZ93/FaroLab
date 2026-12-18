@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 22: Spring Modulith y despliegue](/curso/spring-boot/22).
 
+**Sigues con:** [Módulo 24: Lombok con criterio: qué genera, cuándo usarlo y cuándo preferir un record](/curso/spring-boot/24).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

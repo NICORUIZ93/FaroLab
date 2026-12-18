@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 2: Filtrar y transformar texto como un cirujano: grep, sed y awk](/curso/linux/2).
 
+**Sigues con:** [Módulo 4: Procesos, señales, memoria y monitoreo en tiempo real](/curso/linux/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Entender rwx y el sistema octal (644, 600, 755) de una vez por todas · Intermedio · 45 min

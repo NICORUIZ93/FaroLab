@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 2: Spring Web MVC](/curso/spring-boot/2).
 
+**Sigues con:** [Módulo 4: Spring Data JPA](/curso/spring-boot/4).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

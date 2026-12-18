@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 9: Animaciones fluidas (implícitas, Hero, explícitas) y rendimiento a 60 fps](/curso/flutter/9).
 
+**Sigues con:** [Módulo 11: Integración nativa: `MethodChannel`, `EventChannel` y contratos tipados con Pigeon](/curso/flutter/11).
+
 ---
 
 ### Tema 1: Pruebas unitarias de negocio y dobles tipados con `mocktail` · Integración · 45 min

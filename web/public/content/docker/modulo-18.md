@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 17: Docker por dentro: namespaces, cgroups, overlayfs, OCI y containerd](/curso/docker/17).
 
+**Sigues con:** [Módulo 19: Proyecto final master: la Tienda Aurora en producción](/curso/docker/19).
+
 Trabajas en `~/labs/docker/aurora/diagnostico`, con todo lo necesario creado aquí. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; cada problema se provoca a propósito para verlo y arreglarlo.
 
 ## Aprende construyendo

@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 4: Spring Data JPA](/curso/spring-boot/4).
 
+**Sigues con:** [Módulo 6: Spring Security I](/curso/spring-boot/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

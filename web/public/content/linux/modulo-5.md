@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 4: Procesos, señales, memoria y monitoreo en tiempo real](/curso/linux/4).
 
+**Sigues con:** [Módulo 6: Redes desde la terminal: puertos, DNS, HTTP con curl y diagnóstico](/curso/linux/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Empaquetar y verificar respaldos con tar y huellas SHA-256 · Intermedio · 40 min

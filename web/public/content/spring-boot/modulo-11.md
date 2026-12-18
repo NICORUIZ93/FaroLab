@@ -9,6 +9,8 @@
 
 **Vienes de:** [Módulo 10: Concurrencia](/curso/spring-boot/10).
 
+**Sigues con:** [Módulo 12: Eventos con Apache Kafka](/curso/spring-boot/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

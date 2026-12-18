@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 5: Redes: bridge, DNS interno y puertos](/curso/docker/5).
 
+**Sigues con:** [Módulo 7: Compose avanzado: salud, secretos, perfiles y `watch`](/curso/docker/7).
+
 Trabajas en `~/labs/docker/aurora/tienda`. Cada salida es la que dio Docker Engine 29.10 con **Docker Compose v5.8** al ejecutar el ejemplo.
 
 ## Aprende construyendo

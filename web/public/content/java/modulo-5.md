@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Archivos, fechas, dinero y texto con la librería estándar](/curso/java/4).
 
+**Sigues con:** [Módulo 6: Pruebas unitarias modernas con JUnit 5](/curso/java/6).
+
 ## Aprende construyendo
 
 ### Tema 1: Estructura estándar de proyecto y build.gradle.kts desde cero · Integración · 60 min

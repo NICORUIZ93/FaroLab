@@ -6,6 +6,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Vienes de:** [Módulo 3: Services y DNS: una dirección estable para Pods que cambian](/curso/kubernetes/3).
 
+**Sigues con:** [Módulo 5: Probes, recursos y QoS: Pods sanos y bien dimensionados](/curso/kubernetes/5).
+
 ## Aprende construyendo
 
 ### Tema 1: ConfigMaps como variables de entorno · Básico · 40 min

@@ -6,6 +6,8 @@
 
 **Vienes de:** [Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT](/curso/spring-microservices/12).
 
+**Sigues con:** [Módulo 14: Decisiones de arquitectura (ADR) y diagramas C4 en Git](/curso/spring-microservices/14).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

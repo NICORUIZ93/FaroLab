@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 11: Publicación en App Store](/curso/ios/11).
 
+**Sigues con:** [Módulo 13: SwiftUI avanzado — animación, diseño propio con `Layout` e interoperabilidad con UIKit](/curso/ios/13).
+
 **Punto de partida:** los Módulos 0 a 11, un Mac con Xcode y la terminal. No hace falta cuenta de pago de Apple.
 
 **Para practicar:** el paquete `ruta-seguridad` (Temas 1 a 3) y el paquete `ruta-sync` (Tema 4), dentro de una carpeta de trabajo vacía como `~/labs/ios/aurora`. Todo se ejecuta como programas de línea de comandos en macOS, que usa las mismas interfaces de Apple que iOS.

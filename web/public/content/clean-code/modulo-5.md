@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 4: Manejo de errores](/curso/clean-code/4).
 
+**Sigues con:** [Módulo 6: Pruebas limpias con JUnit 5](/curso/clean-code/6).
+
 **Para practicar:** en tu carpeta `reparto`, copia el código completo de cada ejemplo en `Reparto.java` (todas las clases del ejemplo van en ese mismo archivo) y ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. En los ejemplos de «antes» y «después», la salida es la misma: se reorganizó el código, no lo que hace.
 
 ## Aprende construyendo

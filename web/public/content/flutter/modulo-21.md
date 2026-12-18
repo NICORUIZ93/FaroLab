@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 20: Seguridad móvil: OAuth 2.0 + PKCE, `flutter_secure_storage` y biometría (`local_auth`)](/curso/flutter/20).
 
+**Sigues con:** [Módulo 22: Flavors (`dev`/`staging`/`prod`), DI con `get_it`/`injectable` y CI/CD móvil](/curso/flutter/22).
+
 ---
 
 ### Tema 1: Arquitectura de notificaciones Push (FCM) en foreground, background y terminated · Experto · 45 min

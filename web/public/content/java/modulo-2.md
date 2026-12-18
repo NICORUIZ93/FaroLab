@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum](/curso/java/1).
 
+**Sigues con:** [Módulo 3: Lambdas, Streams y Optional](/curso/java/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Elegir entre List, Set y Map según el acceso real · Aplicación · 45 min

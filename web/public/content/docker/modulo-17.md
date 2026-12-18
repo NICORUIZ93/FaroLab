@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 16: Producción: reinicios, apagado ordenado, logs, secretos y el motor](/curso/docker/16).
 
+**Sigues con:** [Módulo 18: Diagnóstico avanzado y mantenimiento](/curso/docker/18).
+
 Trabajas en `~/labs/docker/aurora/dentro`. Todo se inspecciona **desde contenedores**, así que funciona igual en Linux y en Docker Desktop (Mac o Windows, donde Docker corre dentro de una máquina virtual Linux). Cada salida es la que dio Docker Engine 29.10 (containerd 2.4, runc 1.5) al ejecutar el ejemplo.
 
 ## Aprende construyendo

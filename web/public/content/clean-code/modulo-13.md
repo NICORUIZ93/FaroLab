@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 12: Llevarlo a Spring Boot](/curso/clean-code/12).
 
+**Sigues con:** [Módulo 14: El adaptador de persistencia paso a paso](/curso/clean-code/14).
+
 **Punto de partida:** si vienes del capítulo 12, sigue con tu carpeta. Si empiezas aquí, descarga [`clean-code-reparto-cap12.zip`](/starters/clean-code-reparto-cap12.zip) (la carpeta `reparto` tal como queda al final del capítulo 12, compilada y comprobada) y descomprímela con `unzip clean-code-reparto-cap12.zip -d ~`. Necesitas JDK 25 (capítulo 0).
 
 **Para practicar:** el proyecto `reparto` del capítulo 12. Cada ejemplo muestra los archivos completos que cambian. Después de guardarlos, detén la aplicación con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y, en otra terminal, la petición `curl` del ejemplo. Tu id será distinto: es un UUID nuevo en cada pedido.

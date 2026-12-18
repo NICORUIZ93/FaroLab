@@ -8,6 +8,8 @@
 
 **Vienes de:** [Módulo 7: Configuración tipada y observabilidad](/curso/spring-boot/7).
 
+**Sigues con:** [Módulo 9: Clientes HTTP y caché](/curso/spring-boot/9).
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Básico · 5 min

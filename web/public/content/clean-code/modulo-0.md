@@ -4,6 +4,8 @@
 
 **Para practicar:** crea una carpeta `reparto` en tu escritorio, ábrela en tu editor, crea el archivo que diga cada ejemplo (por ejemplo `Reparto.java`), copia el código completo y en la terminal ejecuta `java Reparto.java`. Debe salir lo mismo que en el bloque de salida. El tema 5 explica cómo instalar Java 25 si aún no lo tienes.
 
+**Sigues con:** [Módulo 1: Nombres que revelan intención](/curso/clean-code/1).
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

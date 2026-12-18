@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 13: Change Detection y Zoneless](/curso/angular/13).
 
+**Sigues con:** [Módulo 15: Servicios y estado compartido](/curso/angular/15).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como el resultado. Para que se lean más fácil, los componentes de este capítulo tienen la plantilla dentro del mismo archivo, en `template`.

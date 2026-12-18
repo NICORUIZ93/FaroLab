@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 10: Vistas (VIEW), Triggers de auditoría y funciones/procedimientos](/curso/sql/10).
 
+**Sigues con:** [Módulo 12: Seguridad SQL, backups verificados y migraciones sin caídas (Expand & Contract)](/curso/sql/12).
+
 ## Aprende construyendo
 
 ### Tema 1: Columnas JSON / JSONB para atributos variables de productos · Avanzado · 50 min

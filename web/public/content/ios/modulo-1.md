@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 0: Fundamentos de Swift](/curso/ios/0).
 
+**Sigues con:** [Módulo 2: Estado y flujo de datos](/curso/ios/2).
+
 **Punto de partida:** el Módulo 0 (Swift: opcionales, `struct`, enums, closures) y un Mac con Xcode 16 o posterior. Este capítulo no necesita un proyecto de app: usa un paquete de Swift Package Manager que **dibuja las vistas en memoria** con `ImageRenderer` y mide el resultado. El código de las vistas es exactamente el que pondrías en una app de iOS.
 
 **Para practicar:** un paquete nuevo `ruta-vistas` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

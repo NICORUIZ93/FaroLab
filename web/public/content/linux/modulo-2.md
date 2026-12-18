@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 1: Tuberías (pipes), redirecciones y la filosofía Unix](/curso/linux/1).
 
+**Sigues con:** [Módulo 3: Usuarios, grupos y permisos Linux: rwx, chmod, chown y principio de mínimo privilegio](/curso/linux/3).
+
 ## Aprende construyendo
 
 ### Tema 1: Buscar patrones en logs y código con grep y expresiones regulares · Básico · 40 min

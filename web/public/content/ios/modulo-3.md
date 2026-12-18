@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 2: Estado y flujo de datos](/curso/ios/2).
 
+**Sigues con:** [Módulo 4: Concurrencia en Swift](/curso/ios/4).
+
 **Punto de partida:** los Módulos 0 a 2 (Swift, vistas y estado) y un Mac con Xcode 16 o posterior. Como en los capítulos anteriores no hace falta una app: un paquete de terminal monta las vistas en una ventana oculta, cambia los datos de navegación desde el código y lee el registro.
 
 **Para practicar:** un paquete nuevo `ruta-navegacion` dentro de una carpeta de trabajo vacía, por ejemplo `~/labs/ios/aurora`.

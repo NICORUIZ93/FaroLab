@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 6: Plantillas y Data Binding](/curso/angular/6).
 
+**Sigues con:** [Módulo 8: Comunicación entre componentes](/curso/angular/8).
+
 **Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
 
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse igual que en «Así se ve».
