@@ -761,3 +761,40 @@ A los 2,5 segundos:
 4. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita los paréntesis en `app.html` (`{{ mensaje }}`) y guarda. Debes ver: en la terminal el aviso `NG8109: mensaje is a function and should be invoked: mensaje()` y en la página «Pedido: [Signal (mensaje): Cargando…]». Vuelve a `{{ mensaje() }}`.
 
 **Si no ves eso:** con el signal sigue «Cargando…» → en `app.html` falta el paréntesis: debe decir `{{ mensaje() }}`. En el ejemplo 3, si la terminal marca que no encuentra `ChangeDetectorRef`, agrégalo al `import` de `@angular/core`.
+
+## Autoevaluación del capítulo
+
+Resuelve estos ejercicios antes de pasar al siguiente módulo. Cada uno tiene su solución paso a paso.
+
+```practica
+id: cd-onpush-mutacion
+pregunta: Un componente con OnPush recibe un objeto por @Input. El padre muta una propiedad del MISMO objeto (sin cambiar la referencia) 3 veces y no pasa nada más. ¿Cuántas veces se re-renderiza el hijo por esos cambios?
+respuesta: 0
+tolerancia: 0
+pista: OnPush solo reacciona a un cambio de REFERENCIA del @Input, no a mutaciones internas del mismo objeto.
+paso: OnPush ignora las mutaciones: compara la referencia del @Input, no su contenido.
+paso: Como la referencia no cambió en los 3 casos, el hijo no se marca para revisar.
+paso: Por lo tanto el número de re-renders causados por esos cambios es 0.
+```
+
+```practica
+id: cd-onpush-referencia
+pregunta: El mismo hijo OnPush, pero ahora el padre le pasa un objeto NUEVO (nueva referencia) 3 veces seguidas. ¿Cuántas veces se re-renderiza el hijo por esos cambios?
+respuesta: 3
+tolerancia: 0
+pista: Con OnPush, cada cambio de referencia del @Input marca el componente para revisión.
+paso: OnPush repinta cuando la referencia del @Input cambia.
+paso: El padre pasa una referencia nueva 3 veces, así que hay 3 cambios de referencia.
+paso: Cada uno marca el hijo para revisión: 3 re-renders.
+```
+
+```practica
+id: cd-zoneless-batch
+pregunta: En una app zoneless (sin zone.js), actualizas un mismo signal con set() dos veces de forma síncrona en el mismo tick. ¿Cuántas pasadas de detección de cambios agenda Angular para repintar?
+respuesta: 1
+tolerancia: 0
+pista: Angular agrupa (coalesce) los cambios de signals del mismo tick en una sola pasada.
+paso: Cada set() marca el signal como sucio y agenda una detección de cambios.
+paso: Angular agrupa las notificaciones del mismo tick en lugar de repintar por cada set.
+paso: Resultado: una sola pasada de detección de cambios, no dos.
+```

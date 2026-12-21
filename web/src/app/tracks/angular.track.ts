@@ -95,7 +95,7 @@ export const ANGULAR_MODULES: CourseModule[] = [
   m(13, 'Change Detection y Zoneless', 'Change Detection', 'Aplicación', '1 h 25 min', '#dd0031',
     'Entender cómo decide Angular cuándo actualizar la página, reconocer OnPush (el modo por defecto en Angular 22) y Eager, saber por qué ya no se usa zone.js y arreglar una página que no se actualiza.',
     ['Detección de cambios (change detection)', 'ChangeDetectionStrategy.OnPush', 'ChangeDetectionStrategy.Eager', 'Zoneless: provideZonelessChangeDetection()', 'Por qué zone.js ya no hace falta', 'El error más común: la página no se actualiza'],
-    ['Repite los ejemplos en tu aplicación'],
+    ['Convierte un componente a OnPush y comprueba que solo repinta al cambiar la referencia del @Input', 'Activa provideZonelessChangeDetection() y verifica que la UI sigue actualizándose con signals'],
     [],
     ['Angular'],
     'Dominar: Change Detection y Zoneless.'),
