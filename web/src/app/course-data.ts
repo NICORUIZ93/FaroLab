@@ -27,6 +27,7 @@ import { FISICA_EM_MODULES } from './tracks/fisica-em.track';
 import { FAROLOGISTICA_360_MODULES } from './tracks/farologistica-360.track';
 import { STACK_AURORA_MODULES } from './tracks/stack-aurora.track';
 import { MONGODB_MODULES } from './tracks/mongodb.track';
+import { REACT_MODULES } from './tracks/react.track';
 
 export type { CourseModule, Track };
 export { createModule };
@@ -136,6 +137,7 @@ export const TRACKS: Track[] = [
   { id: 'docker', name: 'Docker y contenedores', shortName: 'Docker', tagline: 'Imágenes, BuildKit, redes, volúmenes, Compose y seguridad de contenedores.', color: '#0369a1', icon: 'container', modules: DOCKER_MODULES },
   { id: 'kubernetes', name: 'Kubernetes', shortName: 'Kubernetes', tagline: 'Pods, servicios, estrategias de despliegue, Helm, Ingress y operación del clúster.', color: '#1e3a8a', icon: 'ship', modules: KUBERNETES_MODULES },
   { id: 'cloud', name: 'Cloud Local — AWS con Floci', shortName: 'Cloud', tagline: 'AWS real en tu computador con Floci, sin pagar ni crear cuentas: de S3 a un proyecto final.', color: '#3f6212', icon: 'cloud-cog', modules: CLOUD_MODULES },
+  { id: 'react', name: 'React: interfaces web con componentes', shortName: 'React', tagline: 'De cero a experto en React: componentes, estado, efectos, Redux Toolkit, rutas y testing.', color: '#0ea5e9', icon: 'code', modules: REACT_MODULES },
   { id: 'stack-aurora', name: 'Stack Aurora (Node, React, Flutter)', shortName: 'Stack Aurora', tagline: 'Un stack de producción moderno de punta a punta: microservicios Node.js + TypeScript, MongoDB, pasarelas de pago, Kafka, React y Flutter, desplegado en Kubernetes.', color: '#065f46', icon: 'layers', modules: STACK_AURORA_MODULES },
   // 06 · Seguridad y Ciberseguridad
   { id: 'ciberseguridad', name: 'Ciberseguridad — Red Team y Blue Team desde cero', shortName: 'Ciberseguridad', tagline: 'Redes, laboratorio aislado, pentesting ético, Nmap, logs SOC, SIEM, MITRE ATT&CK, hardening y forense.', color: '#0f766e', icon: 'shield', modules: CIBERSEGURIDAD_MODULES },
@@ -157,5 +159,5 @@ export const TRACKS: Track[] = [
 export const findTrack = (trackId: string): Track | undefined => TRACKS.find(t => t.id === trackId);
 
 /** Todos los cursos cuentan con logotipo SVG propio en public/brands/. */
-export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora', 'mongodb']);
+export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora', 'mongodb', 'react']);
 export const trackLogo = (trackId: string): string | null => TRACKS_WITHOUT_LOGO.has(trackId) ? null : `brands/${trackId}.svg`;

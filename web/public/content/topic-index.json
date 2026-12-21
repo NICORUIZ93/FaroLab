@@ -6081,6 +6081,112 @@
       }
     ]
   },
+  "react": {
+    "0": [
+      {
+        "title": "Orientación: React y el modelo de componentes",
+        "fragment": "tema-1-orientacion-react-y-el-modelo-de-componentes"
+      }
+    ],
+    "1": [
+      {
+        "title": "JSX y el primer componente",
+        "fragment": "tema-1-jsx-y-el-primer-componente"
+      },
+      {
+        "title": "Props",
+        "fragment": "tema-2-props"
+      },
+      {
+        "title": "Componer componentes",
+        "fragment": "tema-3-componer-componentes"
+      }
+    ],
+    "2": [
+      {
+        "title": "useState",
+        "fragment": "tema-1-usestate"
+      },
+      {
+        "title": "Eventos",
+        "fragment": "tema-2-eventos"
+      },
+      {
+        "title": "Actualización inmutable",
+        "fragment": "tema-3-actualizacion-inmutable"
+      }
+    ],
+    "3": [
+      {
+        "title": "Renderizado condicional",
+        "fragment": "tema-1-renderizado-condicional"
+      },
+      {
+        "title": "Listas con map",
+        "fragment": "tema-2-listas-con-map"
+      },
+      {
+        "title": "La importancia de key",
+        "fragment": "tema-3-la-importancia-de-key"
+      }
+    ],
+    "4": [
+      {
+        "title": "useEffect",
+        "fragment": "tema-1-useeffect"
+      },
+      {
+        "title": "Consumir la API con fetch",
+        "fragment": "tema-2-consumir-la-api-con-fetch"
+      },
+      {
+        "title": "Estados de carga y error",
+        "fragment": "tema-3-estados-de-carga-y-error"
+      }
+    ],
+    "5": [
+      {
+        "title": "El store y los slices",
+        "fragment": "tema-1-el-store-y-los-slices"
+      },
+      {
+        "title": "Acciones y reducers",
+        "fragment": "tema-2-acciones-y-reducers"
+      },
+      {
+        "title": "Leer y despachar desde componentes",
+        "fragment": "tema-3-leer-y-despachar-desde-componentes"
+      }
+    ],
+    "6": [
+      {
+        "title": "React Router",
+        "fragment": "tema-1-react-router"
+      },
+      {
+        "title": "Parámetros de ruta",
+        "fragment": "tema-2-parametros-de-ruta"
+      },
+      {
+        "title": "Formularios controlados",
+        "fragment": "tema-3-formularios-controlados"
+      }
+    ],
+    "7": [
+      {
+        "title": "Rendimiento y re-renders",
+        "fragment": "tema-1-rendimiento-y-re-renders"
+      },
+      {
+        "title": "Testing de componentes",
+        "fragment": "tema-2-testing-de-componentes"
+      },
+      {
+        "title": "Proyecto final",
+        "fragment": "tema-3-proyecto-final"
+      }
+    ]
+  },
   "senales-sistemas": {
     "0": [
       {

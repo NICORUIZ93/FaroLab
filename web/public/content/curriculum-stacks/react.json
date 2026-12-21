@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "stackId": "react",
+ "modules": [
+  {
+   "id": "0",
+   "kind": "current",
+   "title": null,
+   "topicCount": 1,
+   "topics": [
+    {
+     "title": "Orientación: React y el modelo de componentes",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 1,
+      "fragment": "tema-1-orientacion-react-y-el-modelo-de-componentes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "JSX y el primer componente",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 1,
+      "fragment": "tema-1-jsx-y-el-primer-componente"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Props",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 2,
+      "fragment": "tema-2-props"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Componer componentes",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-componer-componentes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "useState",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 1,
+      "fragment": "tema-1-usestate"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Eventos",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-eventos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Actualización inmutable",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-actualizacion-inmutable"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Renderizado condicional",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 1,
+      "fragment": "tema-1-renderizado-condicional"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Listas con map",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-listas-con-map"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La importancia de key",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-la-importancia-de-key"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "useEffect",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-useeffect"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consumir la API con fetch",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-consumir-la-api-con-fetch"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Estados de carga y error",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-estados-de-carga-y-error"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "El store y los slices",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-el-store-y-los-slices"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Acciones y reducers",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-acciones-y-reducers"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Leer y despachar desde componentes",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-leer-y-despachar-desde-componentes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "React Router",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-react-router"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Parámetros de ruta",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-parametros-de-ruta"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Formularios controlados",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-formularios-controlados"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Rendimiento y re-renders",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-rendimiento-y-re-renders"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Testing de componentes",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-testing-de-componentes"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Proyecto final",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-proyecto-final"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  }
+ ],
+ "books": [],
+ "courses": [],
+ "booksRequiringOcr": []
+}

@@ -189,6 +189,15 @@ const BOOTSTRAPS: Record<string, ProjectBootstrap> = {
     expected: 'Los documentos se insertan y las consultas devuelven los pedidos sin errores.',
     recovery: ['Si mongosh no conecta, revisa que el contenedor esté corriendo con docker ps.', 'Si el puerto 27017 está ocupado, cambia el mapeo a -p 27018:27017.'],
   },
+  react: {
+    workspace: 'academia-labs/react',
+    prerequisites: ['Node.js 22+ y npm', 'Un navegador moderno', 'Editor con soporte JSX (VS Code)'],
+    createCommands: ['npm create vite@latest tienda-react -- --template react', 'cd tienda-react', 'npm install', 'npm run dev'],
+    structure: ['src/componentes/', 'src/store/', 'src/rutas/', 'index.html'],
+    runCommand: 'npm run dev',
+    expected: 'Vite levanta el servidor en http://localhost:5173 y la app se ve en el navegador.',
+    recovery: ['Si el puerto 5173 está ocupado, Vite ofrece otro automáticamente.', 'Si npm install falla, borra node_modules y package-lock.json y reinstala.'],
+  },
   docker: {
     workspace: 'academia-labs/docker',
     prerequisites: ['Docker Desktop, Podman o Colima', 'JDK 21+ y Maven', 'Git'],

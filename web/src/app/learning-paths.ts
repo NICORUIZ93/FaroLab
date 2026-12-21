@@ -34,7 +34,7 @@ export const ACADEMY_STAGES: AcademyStage[] = [
   {
     id: 'apps', number: '05', title: 'Apps',
     description: 'Aplicaciones web con Angular y móviles con Flutter e iOS, y el stack fullstack Aurora de producción.',
-    trackIds: ['angular', 'flutter', 'ios', 'stack-aurora'],
+    trackIds: ['angular', 'react', 'flutter', 'ios', 'stack-aurora'],
   },
   {
     id: 'logistics', number: '06', title: 'FaroLogística 360 · Curso independiente',
@@ -64,6 +64,7 @@ export const TRACK_PREREQUISITES: Record<string, string[]> = {
   linux: [],
   sql: [],
   mongodb: [],
+  react: [],
   java: [],
   'spring-boot': ['java', 'sql'],
   'clean-code': ['java', 'spring-boot'],
@@ -91,7 +92,7 @@ export const LEARNING_ROUTES: LearningRoute[] = [
   { id: 'control', title: 'Ingeniería en Automatización y Control', description: 'Secuencia completa: matemáticas, física, circuitos, electrónica, señales y control, cada curso con su libro.', trackIds: ['matematicas-base', 'algebra-lineal', 'calculo', 'ecuaciones-diferenciales', 'fisica-em', 'circuitos-i', 'circuitos-ii', 'electronica-i', 'electronica-potencia', 'senales-sistemas', 'control-1', 'control-2'] },
   { id: 'backend-java', title: 'Backend Java y Microservicios Spring', description: 'De Linux, SQL y Java a microservicios Spring Boot en contenedores y nube local.', trackIds: ['linux', 'docker', 'sql', 'mongodb', 'java', 'spring-boot', 'clean-code', 'spring-microservices', 'kubernetes', 'cloud'] },
   { id: 'devops', title: 'Contenedores y Cloud', description: 'De la terminal a servicios en Kubernetes y una nube local con Floci.', trackIds: ['linux', 'docker', 'kubernetes', 'cloud'] },
-  { id: 'apps', title: 'Apps web y móviles', description: 'Angular para la web; Flutter e iOS para el móvil.', trackIds: ['angular', 'flutter', 'ios'] },
+  { id: 'apps', title: 'Apps web y móviles', description: 'Angular para la web; Flutter e iOS para el móvil.', trackIds: ['angular', 'react', 'flutter', 'ios'] },
   { id: 'seguridad-ruta', title: 'Ciberseguridad', description: 'De Linux y contenedores a un laboratorio de Red Team y Blue Team.', trackIds: ['linux', 'docker', 'ciberseguridad'] },
 ];
 
