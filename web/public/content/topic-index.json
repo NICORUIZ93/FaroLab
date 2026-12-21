@@ -7719,6 +7719,20 @@
         "title": "Tiempo real con WebSockets",
         "fragment": "tema-3-tiempo-real-con-websockets"
       }
+    ],
+    "6": [
+      {
+        "title": "Idempotencia: nunca cobrar dos veces",
+        "fragment": "tema-1-idempotencia-nunca-cobrar-dos-veces"
+      },
+      {
+        "title": "Webhooks firmados",
+        "fragment": "tema-2-webhooks-firmados"
+      },
+      {
+        "title": "Conciliación",
+        "fragment": "tema-3-conciliacion"
+      }
     ]
   }
 }

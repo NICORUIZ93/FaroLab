@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 4: Microservicios y sistemas distribuidos](/curso/stack-aurora/4).
 
+**Sigues con:** [Módulo 6: Pasarelas de pago (AuroraPay)](/curso/stack-aurora/6).
+
 Las llamadas HTTP del módulo anterior son **síncronas**: pedidos espera a que usuarios responda. Pero cuando un pago se confirma, varias cosas deben pasar a la vez (facturar, notificar, actualizar stock) sin que el servicio de pagos espere a todas. Para eso sirven los **eventos**: un servicio publica "pasó esto" y otros reaccionan por su cuenta. Y para empujar cambios al cliente al instante, usas **WebSockets**.
 
 **Necesitas:** los [microservicios del Módulo 4](/curso/stack-aurora/4).

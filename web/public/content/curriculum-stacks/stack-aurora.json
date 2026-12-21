@@ -225,6 +225,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Idempotencia: nunca cobrar dos veces",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-idempotencia-nunca-cobrar-dos-veces"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Webhooks firmados",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-webhooks-firmados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Conciliación",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-conciliacion"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

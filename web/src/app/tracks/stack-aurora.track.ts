@@ -43,4 +43,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Qué ventaja da publicar un evento frente a llamar a cada servicio?', '¿Por qué un WebSocket sirve mejor que HTTP para seguir algo en vivo?'],
     ['Node.js 22', 'socket.io', 'Kafka (concepto)', 'EventEmitter'],
     'Un evento con varios consumidores reaccionando y un seguimiento en tiempo real por WebSocket, todo ejecutado'),
+  m(6, 'Pasarelas de pago (AuroraPay)', 'Pagos', 'Integración', '2 h 15 min', '#065f46',
+    'Integra una pasarela de pago ficticia con las tres piezas de un cobro confiable: idempotencia (nunca cobrar dos veces), webhooks firmados con HMAC (enterarte del resultado de forma segura) y conciliación (cuadrar tus cobros con el reporte de la pasarela).',
+    ['Idempotencia: nunca cobrar dos veces', 'Webhooks firmados', 'Conciliación'],
+    ['Protege el endpoint de cobros con una clave de idempotencia', 'Verifica la firma de un webhook y concilia tus cobros contra el reporte de la pasarela'],
+    ['¿Para qué sirve la clave de idempotencia en un cobro?', '¿Cómo sabes que un webhook viene de verdad de la pasarela?'],
+    ['Node.js 22', 'Express', 'crypto (HMAC)', 'Idempotency-Key'],
+    'Un endpoint de cobros idempotente, verificación de webhooks firmados y un conciliador que detecta diferencias, todo ejecutado'),
 ];
