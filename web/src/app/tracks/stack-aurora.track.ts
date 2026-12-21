@@ -71,4 +71,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Por qué un log estructurado es mejor que un console.log de texto?', '¿Para qué sirve el request-id al depurar un fallo entre servicios?'],
     ['Node.js 22', 'pino', 'prom-client', 'OpenTelemetry (concepto)'],
     'Logs estructurados en JSON, métricas en formato Prometheus y trazas correlacionadas por request-id, todo ejecutado'),
+  m(10, 'Frontend con React', 'React', 'Experto', '2 h 10 min', '#065f46',
+    'Construye la interfaz web con React: componentes que reciben props y devuelven HTML, estado centralizado con Redux Toolkit, y consumo de un servicio del backend para renderizar una lista.',
+    ['Componentes', 'Estado con Redux Toolkit', 'Consumir la API'],
+    ['Escribe un componente que pinta una tarjeta a partir de props', 'Maneja un carrito con Redux Toolkit y renderiza la lista de pedidos del backend'],
+    ['¿Qué son las props y cómo cambian lo que pinta un componente?', '¿Por qué en Redux no se muta el estado a mano?'],
+    ['React', 'react-dom', '@reduxjs/toolkit', 'fetch'],
+    'Un componente renderizado a HTML, un store de Redux con sus transiciones de estado y una lista del backend renderizada, todo ejecutado'),
 ];

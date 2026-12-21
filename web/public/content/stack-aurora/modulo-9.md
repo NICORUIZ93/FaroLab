@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 8: Contenedores y despliegue en la nube](/curso/stack-aurora/8).
 
+**Sigues con:** [Módulo 10: Frontend con React](/curso/stack-aurora/10).
+
 Tus servicios ya corren en la nube. Cuando algo va mal a las 3 de la mañana, ¿cómo sabes **qué** servicio falló y **por qué**? La **observabilidad** es poder responder eso desde fuera, con tres señales: **logs** (qué pasó), **métricas** (cuánto y qué tan rápido) y **trazas** (el recorrido de una petición por varios servicios). Aquí las produces las tres, de verdad.
 
 **Necesitas:** cualquiera de los servicios anteriores. Usamos `pino` para logs y `prom-client` para métricas.

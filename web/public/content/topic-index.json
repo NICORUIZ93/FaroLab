@@ -7775,6 +7775,20 @@
         "title": "Trazas correlacionadas",
         "fragment": "tema-3-trazas-correlacionadas"
       }
+    ],
+    "10": [
+      {
+        "title": "Componentes",
+        "fragment": "tema-1-componentes"
+      },
+      {
+        "title": "Estado con Redux Toolkit",
+        "fragment": "tema-2-estado-con-redux-toolkit"
+      },
+      {
+        "title": "Consumir la API",
+        "fragment": "tema-3-consumir-la-api"
+      }
     ]
   }
 }

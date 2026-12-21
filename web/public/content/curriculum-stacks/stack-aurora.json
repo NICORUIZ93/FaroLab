@@ -389,6 +389,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "10",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Componentes",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 1,
+      "fragment": "tema-1-componentes"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Estado con Redux Toolkit",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 2,
+      "fragment": "tema-2-estado-con-redux-toolkit"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consumir la API",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-consumir-la-api"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
