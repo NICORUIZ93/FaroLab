@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 17: Anti-patrones y migración incremental con Strangler Fig](/curso/spring-microservices/17).
 
-**Sigues con:** [Módulo 19: Proyecto final: `reparto-ms` en producción y prueba de caos](/curso/spring-microservices/19).
+**Sigues con:** [Módulo 19: Capa anticorrupción (ACL): aislar sistemas externos](/curso/spring-microservices/19).
 
 En los módulos anteriores `pagos-service` cobraba "de mentira". Ahora lo conectas a una **pasarela de pago** externa (como Wompi, Stripe o Adyen) de forma confiable. Cobrar contra un tercero por red tiene tres riesgos clásicos, y este módulo los resuelve los tres: cobrar dos veces, aceptar un aviso falso de pago, y quedar descuadrado con la pasarela.
 

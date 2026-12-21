@@ -7540,6 +7540,20 @@
     ],
     "19": [
       {
+        "title": "El problema: el modelo externo se filtra",
+        "fragment": "tema-1-el-problema-el-modelo-externo-se-filtra"
+      },
+      {
+        "title": "El adaptador anticorrupción",
+        "fragment": "tema-2-el-adaptador-anticorrupcion"
+      },
+      {
+        "title": "El ACL como frontera comprobable",
+        "fragment": "tema-3-el-acl-como-frontera-comprobable"
+      }
+    ],
+    "20": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },
