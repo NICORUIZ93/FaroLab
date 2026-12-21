@@ -1371,13 +1371,54 @@
    "id": "18",
    "kind": "current",
    "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Cobro idempotente contra la pasarela",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 1,
+      "fragment": "tema-1-cobro-idempotente-contra-la-pasarela"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Webhooks firmados de la pasarela",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 2,
+      "fragment": "tema-2-webhooks-firmados-de-la-pasarela"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Conciliación de cobros",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 3,
+      "fragment": "tema-3-conciliacion-de-cobros"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "kind": "current",
+   "title": null,
    "topicCount": 6,
    "topics": [
     {
      "title": "Dónde estamos",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 1,
       "fragment": "tema-1-donde-estamos"
      },
@@ -1388,7 +1429,7 @@
      "title": "Orquestación segura de reparto-ms en compose.yaml (solo Gateway público)",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 2,
       "fragment": "tema-2-orquestacion-segura-de-reparto-ms-en-compose-yaml-solo-gateway-publico"
      },
@@ -1399,7 +1440,7 @@
      "title": "Flujo completo en caliente: Outbox, Idempotencia, Saga y Expand",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 3,
       "fragment": "tema-3-flujo-completo-en-caliente-outbox-idempotencia-saga-y-expand"
      },
@@ -1410,7 +1451,7 @@
      "title": "Prueba de caos en vivo: detener servicio y comprobar recuperación",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 4,
       "fragment": "tema-4-prueba-de-caos-en-vivo-detener-servicio-y-comprobar-recuperacion"
      },
@@ -1421,7 +1462,7 @@
      "title": "Auditoría final de portafolio: ArchUnit, ADRs, observabilidad y CI",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 5,
       "fragment": "tema-5-auditoria-final-de-portafolio-archunit-adrs-observabilidad-y-ci"
      },
@@ -1432,7 +1473,7 @@
      "title": "El error más común: exponer puertos internos saltándose el API Gateway",
      "status": "actual",
      "current": {
-      "module": "18",
+      "module": "19",
       "order": 6,
       "fragment": "tema-6-el-error-mas-comun-exponer-puertos-internos-saltandose-el-api-gateway"
      },

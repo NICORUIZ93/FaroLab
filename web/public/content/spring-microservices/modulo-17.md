@@ -4,7 +4,7 @@
 
 **Vienes de:** [Módulo 16: FinOps en microservicios: Right-Sizing y Tail Sampling](/curso/spring-microservices/16).
 
-**Sigues con:** [Módulo 18: Proyecto final: `reparto-ms` en producción y prueba de caos](/curso/spring-microservices/18).
+**Sigues con:** [Módulo 18: Integración de pasarela de pago en `pagos-service`](/curso/spring-microservices/18).
 
 ## Aprende construyendo
 

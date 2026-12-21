@@ -97,6 +97,7 @@ import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS
 import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
 import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
+import { MS18_COBRO_IDEMPOTENTE, MS18_WEBHOOK_FIRMADO, MS18_CONCILIACION } from './codigo-vivo/microservicios-18';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
 import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTABILIDAD, J01_PATTERN_MATCHING, J01_RECORD, J01_SEALED } from './codigo-vivo/java-01';
@@ -949,6 +950,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms15-orquestacion': { title: ANIMATION_TITLES['ms15-orquestacion'], component: CodigoVivoComponent, inputs: { config: MS15_ORQUESTACION } },
   'ms15-caos-controlado': { title: ANIMATION_TITLES['ms15-caos-controlado'], component: CodigoVivoComponent, inputs: { config: MS15_CAOS_CONTROLADO } },
   'ms15-auditoria-cierre': { title: ANIMATION_TITLES['ms15-auditoria-cierre'], component: CodigoVivoComponent, inputs: { config: MS15_AUDITORIA_CIERRE } },
+  'ms18-cobro-idempotente': { title: ANIMATION_TITLES['ms18-cobro-idempotente'], component: CodigoVivoComponent, inputs: { config: MS18_COBRO_IDEMPOTENTE } },
+  'ms18-webhook-firmado': { title: ANIMATION_TITLES['ms18-webhook-firmado'], component: CodigoVivoComponent, inputs: { config: MS18_WEBHOOK_FIRMADO } },
+  'ms18-conciliacion': { title: ANIMATION_TITLES['ms18-conciliacion'], component: CodigoVivoComponent, inputs: { config: MS18_CONCILIACION } },
   'fl00-arranque': { title: ANIMATION_TITLES['fl00-arranque'], component: CodigoVivoComponent, inputs: { config: FL00_ARRANQUE } },
   'fl01-dominio-api': { title: ANIMATION_TITLES['fl01-dominio-api'], component: CodigoVivoComponent, inputs: { config: FL01_DOMINIO_API } },
   'fl02-mtls-keycloak': { title: ANIMATION_TITLES['fl02-mtls-keycloak'], component: CodigoVivoComponent, inputs: { config: FL02_MTLS_KEYCLOAK } },

@@ -7420,6 +7420,20 @@
     ],
     "18": [
       {
+        "title": "Cobro idempotente contra la pasarela",
+        "fragment": "tema-1-cobro-idempotente-contra-la-pasarela"
+      },
+      {
+        "title": "Webhooks firmados de la pasarela",
+        "fragment": "tema-2-webhooks-firmados-de-la-pasarela"
+      },
+      {
+        "title": "Conciliación de cobros",
+        "fragment": "tema-3-conciliacion-de-cobros"
+      }
+    ],
+    "19": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },
