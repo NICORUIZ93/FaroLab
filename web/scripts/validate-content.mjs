@@ -18,7 +18,7 @@ const MATH_COURSES = new Set([
   'fisica-em', 'circuitos-i', 'circuitos-ii', 'control-1', 'control-2',
   'electronica-i', 'electronica-potencia', 'senales-sistemas',
 ]);
-const PROJECT_COURSES = new Set(['farologistica-360']);
+const PROJECT_COURSES = new Set(['farologistica-360', 'stack-aurora']);
 
 // 1. Paridad entre tracks/*.track.ts y modulo-N.md
 const trackEntries = getTrackEntries();

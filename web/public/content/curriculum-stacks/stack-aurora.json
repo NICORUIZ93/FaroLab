@@ -20,6 +20,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "1",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Tu primer servicio en Node.js + TypeScript",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 1,
+      "fragment": "tema-1-tu-primer-servicio-en-node-js-typescript"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Validación de contratos HTTP",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 2,
+      "fragment": "tema-2-validacion-de-contratos-http"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Manejo centralizado de errores",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-manejo-centralizado-de-errores"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

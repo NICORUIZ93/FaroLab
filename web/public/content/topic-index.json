@@ -7649,6 +7649,20 @@
         "title": "Orientación: el stack Aurora de punta a punta",
         "fragment": "tema-1-orientacion-el-stack-aurora-de-punta-a-punta"
       }
+    ],
+    "1": [
+      {
+        "title": "Tu primer servicio en Node.js + TypeScript",
+        "fragment": "tema-1-tu-primer-servicio-en-node-js-typescript"
+      },
+      {
+        "title": "Validación de contratos HTTP",
+        "fragment": "tema-2-validacion-de-contratos-http"
+      },
+      {
+        "title": "Manejo centralizado de errores",
+        "fragment": "tema-3-manejo-centralizado-de-errores"
+      }
     ]
   }
 }
