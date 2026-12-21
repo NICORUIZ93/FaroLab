@@ -180,6 +180,15 @@ const BOOTSTRAPS: Record<string, ProjectBootstrap> = {
     expected: 'Las tablas se crean sin errores y \\\\d las lista.',
     recovery: ['Si psql no conecta, revisa que el contenedor esté corriendo con docker ps.', 'Si el puerto 5432 está ocupado, cambia el mapeo a -p 5433:5432.'],
   },
+  mongodb: {
+    workspace: 'academia-labs/mongodb',
+    prerequisites: ['MongoDB 7+ o Docker', 'mongosh', 'Node.js 22+ para la parte con Mongoose'],
+    createCommands: ['mkdir -p academia-labs/mongodb', 'cd academia-labs/mongodb', 'docker run -d --name mongo -p 27017:27017 mongo:7', 'mongosh --eval "db.runCommand({ ping: 1 })"'],
+    structure: ['modelos/', 'consultas/', 'agregaciones/', 'README.md'],
+    runCommand: 'mongosh tienda --file consultas/crud.js',
+    expected: 'Los documentos se insertan y las consultas devuelven los pedidos sin errores.',
+    recovery: ['Si mongosh no conecta, revisa que el contenedor esté corriendo con docker ps.', 'Si el puerto 27017 está ocupado, cambia el mapeo a -p 27018:27017.'],
+  },
   docker: {
     workspace: 'academia-labs/docker',
     prerequisites: ['Docker Desktop, Podman o Colima', 'JDK 21+ y Maven', 'Git'],

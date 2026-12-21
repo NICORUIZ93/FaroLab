@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "stackId": "mongodb",
+ "modules": [
+  {
+   "id": "0",
+   "kind": "current",
+   "title": null,
+   "topicCount": 1,
+   "topics": [
+    {
+     "title": "Orientación: documentos frente a tablas",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 1,
+      "fragment": "tema-1-orientacion-documentos-frente-a-tablas"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Insertar y leer documentos",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 1,
+      "fragment": "tema-1-insertar-y-leer-documentos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Actualizar y borrar",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 2,
+      "fragment": "tema-2-actualizar-y-borrar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tipos de datos y _id",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-tipos-de-datos-y-id"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Incrustar (embebido)",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 1,
+      "fragment": "tema-1-incrustar-embebido"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Referenciar",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-referenciar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cómo decidir",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-como-decidir"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Operadores de comparación",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 1,
+      "fragment": "tema-1-operadores-de-comparacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Proyección",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-proyeccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Orden y paginación",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-orden-y-paginacion"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "$match y $group",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-match-y-group"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "$sort y acumuladores",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-sort-y-acumuladores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Unir con $lookup",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-unir-con-lookup"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Crear índices y leer explain",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-crear-indices-y-leer-explain"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Índices compuestos",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-indices-compuestos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cuándo no indexar",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-cuando-no-indexar"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Operaciones atómicas en un documento",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-operaciones-atomicas-en-un-documento"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Transacciones multi-documento",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-transacciones-multi-documento"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consistencia (y rollback)",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-consistencia-y-rollback"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Conjuntos de réplicas",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-conjuntos-de-replicas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sharding (escalado horizontal)",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-sharding-escalado-horizontal"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Proyecto final",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-proyecto-final"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  }
+ ],
+ "books": [],
+ "courses": [],
+ "booksRequiringOcr": []
+}

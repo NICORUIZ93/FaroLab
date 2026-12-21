@@ -5975,6 +5975,112 @@
       }
     ]
   },
+  "mongodb": {
+    "0": [
+      {
+        "title": "Orientación: documentos frente a tablas",
+        "fragment": "tema-1-orientacion-documentos-frente-a-tablas"
+      }
+    ],
+    "1": [
+      {
+        "title": "Insertar y leer documentos",
+        "fragment": "tema-1-insertar-y-leer-documentos"
+      },
+      {
+        "title": "Actualizar y borrar",
+        "fragment": "tema-2-actualizar-y-borrar"
+      },
+      {
+        "title": "Tipos de datos y _id",
+        "fragment": "tema-3-tipos-de-datos-y-id"
+      }
+    ],
+    "2": [
+      {
+        "title": "Incrustar (embebido)",
+        "fragment": "tema-1-incrustar-embebido"
+      },
+      {
+        "title": "Referenciar",
+        "fragment": "tema-2-referenciar"
+      },
+      {
+        "title": "Cómo decidir",
+        "fragment": "tema-3-como-decidir"
+      }
+    ],
+    "3": [
+      {
+        "title": "Operadores de comparación",
+        "fragment": "tema-1-operadores-de-comparacion"
+      },
+      {
+        "title": "Proyección",
+        "fragment": "tema-2-proyeccion"
+      },
+      {
+        "title": "Orden y paginación",
+        "fragment": "tema-3-orden-y-paginacion"
+      }
+    ],
+    "4": [
+      {
+        "title": "$match y $group",
+        "fragment": "tema-1-match-y-group"
+      },
+      {
+        "title": "$sort y acumuladores",
+        "fragment": "tema-2-sort-y-acumuladores"
+      },
+      {
+        "title": "Unir con $lookup",
+        "fragment": "tema-3-unir-con-lookup"
+      }
+    ],
+    "5": [
+      {
+        "title": "Crear índices y leer explain",
+        "fragment": "tema-1-crear-indices-y-leer-explain"
+      },
+      {
+        "title": "Índices compuestos",
+        "fragment": "tema-2-indices-compuestos"
+      },
+      {
+        "title": "Cuándo no indexar",
+        "fragment": "tema-3-cuando-no-indexar"
+      }
+    ],
+    "6": [
+      {
+        "title": "Operaciones atómicas en un documento",
+        "fragment": "tema-1-operaciones-atomicas-en-un-documento"
+      },
+      {
+        "title": "Transacciones multi-documento",
+        "fragment": "tema-2-transacciones-multi-documento"
+      },
+      {
+        "title": "Consistencia (y rollback)",
+        "fragment": "tema-3-consistencia-y-rollback"
+      }
+    ],
+    "7": [
+      {
+        "title": "Conjuntos de réplicas",
+        "fragment": "tema-1-conjuntos-de-replicas"
+      },
+      {
+        "title": "Sharding (escalado horizontal)",
+        "fragment": "tema-2-sharding-escalado-horizontal"
+      },
+      {
+        "title": "Proyecto final",
+        "fragment": "tema-3-proyecto-final"
+      }
+    ]
+  },
   "senales-sistemas": {
     "0": [
       {

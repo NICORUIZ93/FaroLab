@@ -26,6 +26,7 @@ import { ALGEBRA_LINEAL_MODULES } from './tracks/algebra-lineal.track';
 import { FISICA_EM_MODULES } from './tracks/fisica-em.track';
 import { FAROLOGISTICA_360_MODULES } from './tracks/farologistica-360.track';
 import { STACK_AURORA_MODULES } from './tracks/stack-aurora.track';
+import { MONGODB_MODULES } from './tracks/mongodb.track';
 
 export type { CourseModule, Track };
 export { createModule };
@@ -119,6 +120,7 @@ export const TRACKS: Track[] = [
   // 01 · Bases
   { id: 'linux', name: 'Linux y terminal', shortName: 'Linux', tagline: 'Shell, procesos, permisos, scripts y un servidor propio endurecido.', color: '#44403c', icon: 'terminal', modules: LINUX_MODULES },
   { id: 'sql', name: 'Bases de datos y SQL', shortName: 'SQL', tagline: 'Modelado, consultas, índices, transacciones y persistencia con PostgreSQL.', color: '#0e7490', icon: 'database', modules: SQL_MODULES },
+  { id: 'mongodb', name: 'MongoDB y bases de datos documentales', shortName: 'MongoDB', tagline: 'NoSQL documental de cero a experto: CRUD, modelado, agregaciones, índices, transacciones y escalado.', color: '#10803d', icon: 'database', modules: MONGODB_MODULES },
   // 02 · Lenguajes
   { id: 'java', name: 'Java: fundamentos y temas avanzados', shortName: 'Java', tagline: 'POO, colecciones, concurrencia y JVM moderna hasta Java 25 LTS.', color: '#92400e', icon: 'coffee', modules: JAVA_MODULES },
   // 03 · Aplicaciones (Backend, Web y Móvil)
@@ -155,5 +157,5 @@ export const TRACKS: Track[] = [
 export const findTrack = (trackId: string): Track | undefined => TRACKS.find(t => t.id === trackId);
 
 /** Todos los cursos cuentan con logotipo SVG propio en public/brands/. */
-export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora']);
+export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora', 'mongodb']);
 export const trackLogo = (trackId: string): string | null => TRACKS_WITHOUT_LOGO.has(trackId) ? null : `brands/${trackId}.svg`;
