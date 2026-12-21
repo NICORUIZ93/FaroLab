@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 1: Backend con Node.js + TypeScript](/curso/stack-aurora/1).
 
+**Sigues con:** [Módulo 3: Seguridad e identidad](/curso/stack-aurora/3).
+
 El servicio del módulo anterior guardaba los pedidos en un arreglo en memoria: al reiniciar, se pierden. Aquí los llevas a **MongoDB**, una base de datos de documentos. Modelas los pedidos con **Mongoose**, los consultas, los agregas para sacar métricas y aprendes a "borrar" sin perder el histórico.
 
 **Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1). Para las pruebas usamos MongoDB en memoria, así que no necesitas instalar nada aún.

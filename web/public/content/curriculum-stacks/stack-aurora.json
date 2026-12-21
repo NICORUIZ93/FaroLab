@@ -102,6 +102,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "3",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Autenticación con JWT",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 1,
+      "fragment": "tema-1-autenticacion-con-jwt"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Autorización por roles (RBAC)",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-autorizacion-por-roles-rbac"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Endurecimiento con Helmet y secretos",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-endurecimiento-con-helmet-y-secretos"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

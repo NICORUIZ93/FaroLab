@@ -7677,6 +7677,20 @@
         "title": "Soft-delete y trazabilidad",
         "fragment": "tema-3-soft-delete-y-trazabilidad"
       }
+    ],
+    "3": [
+      {
+        "title": "Autenticación con JWT",
+        "fragment": "tema-1-autenticacion-con-jwt"
+      },
+      {
+        "title": "Autorización por roles (RBAC)",
+        "fragment": "tema-2-autorizacion-por-roles-rbac"
+      },
+      {
+        "title": "Endurecimiento con Helmet y secretos",
+        "fragment": "tema-3-endurecimiento-con-helmet-y-secretos"
+      }
     ]
   }
 }

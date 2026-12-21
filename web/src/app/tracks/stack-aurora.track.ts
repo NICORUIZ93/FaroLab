@@ -22,4 +22,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Qué ventaja dan los subdocumentos frente a tablas separadas?', '¿Por qué un sistema con pagos usa soft-delete en vez de borrar?'],
     ['Node.js 22', 'MongoDB', 'Mongoose', 'mongodb-memory-server'],
     'Pedidos persistidos en MongoDB con modelo Mongoose, agregaciones verificadas y borrado lógico'),
+  m(3, 'Seguridad e identidad', 'Seguridad', 'Aplicación', '2 h 15 min', '#065f46',
+    'Cierra el servicio: autenticación con JWT (firma, verificación y expiración), autorización por roles (RBAC) y endurecimiento de cabeceras HTTP con Helmet, con el secreto fuera del código en variables de entorno.',
+    ['Autenticación con JWT', 'Autorización por roles (RBAC)', 'Endurecimiento con Helmet y secretos'],
+    ['Emite y verifica un JWT con rol y expiración', 'Bloquea una acción por rol insuficiente y añade las cabeceras de Helmet'],
+    ['¿Por qué un JWT no necesita sesiones guardadas en el servidor?', '¿Por qué el secreto del JWT nunca va escrito en el código?'],
+    ['Node.js 22', 'jsonwebtoken', 'Helmet', 'variables de entorno'],
+    'Servicio protegido con JWT, autorización por roles y cabeceras endurecidas, todo verificado'),
 ];
