@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 9: Observabilidad](/curso/stack-aurora/9).
 
+**Sigues con:** [Módulo 11: App móvil con Flutter](/curso/stack-aurora/11).
+
 Todo el backend está listo: servicios, pagos, pruebas, despliegue. Ahora construyes la cara visible: la **interfaz web** con **React**, que consume esos servicios. Aprendes las tres piezas de cualquier app React: **componentes** (la UI como funciones que devuelven HTML), **estado** (los datos que cambian y repintan la pantalla) y las **llamadas a la API** (traer datos del backend y mostrarlos).
 
 **Necesitas:** el servicio de pedidos del [Módulo 4](/curso/stack-aurora/4) como fuente de datos. Renderizamos los componentes a HTML con `react-dom/server` para ver su salida real, y manejamos el estado con Redux Toolkit.

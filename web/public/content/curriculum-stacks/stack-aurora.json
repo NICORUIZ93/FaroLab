@@ -430,6 +430,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "11",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Widgets",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 1,
+      "fragment": "tema-1-widgets"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Arquitectura limpia",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 2,
+      "fragment": "tema-2-arquitectura-limpia"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Estado reactivo y uso sin conexión",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-estado-reactivo-y-uso-sin-conexion"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

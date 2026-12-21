@@ -78,4 +78,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Qué son las props y cómo cambian lo que pinta un componente?', '¿Por qué en Redux no se muta el estado a mano?'],
     ['React', 'react-dom', '@reduxjs/toolkit', 'fetch'],
     'Un componente renderizado a HTML, un store de Redux con sus transiciones de estado y una lista del backend renderizada, todo ejecutado'),
+  m(11, 'App móvil con Flutter', 'Flutter', 'Experto', '2 h 10 min', '#065f46',
+    'Lleva el stack al móvil con Flutter: la UI como árbol de widgets, arquitectura limpia por capas (presentación, dominio, datos) y estado reactivo con persistencia local para uso sin conexión.',
+    ['Widgets', 'Arquitectura limpia', 'Estado reactivo y uso sin conexión'],
+    ['Escribe un widget que pinta una tarjeta de pedido', 'Separa la app en capas y maneja estado reactivo con persistencia local'],
+    ['¿Qué significa que en Flutter "todo es un widget"?', '¿Por qué en arquitectura limpia las dependencias apuntan hacia el dominio?'],
+    ['Flutter', 'Dart', 'MobX', 'ObjectBox'],
+    'Un widget de tarjeta, la app organizada en capas con un caso de uso independiente de la red y un store reactivo con persistencia local'),
 ];
