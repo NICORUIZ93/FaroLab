@@ -36,4 +36,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Por qué un servicio no accede a la base de datos de otro?', '¿Qué protege la capa anticorrupción cuando el sistema externo cambia?'],
     ['Node.js 22', 'Express', 'axios-retry', 'p-map'],
     'Servicios por dominio comunicados por HTTP, con reintentos, concurrencia limitada y un ACL, todo ejecutado'),
+  m(5, 'Eventos y tiempo real', 'Eventos', 'Integración', '2 h 10 min', '#065f46',
+    'Desacopla servicios con eventos (un productor, varios consumidores), entiende Kafka (topics y grupos de consumidores) y empuja actualizaciones al cliente en tiempo real con WebSockets.',
+    ['Arquitectura orientada a eventos', 'Kafka: topics y grupos de consumidores', 'Tiempo real con WebSockets'],
+    ['Publica un evento pedido.pagado y haz que dos consumidores reaccionen', 'Sigue un pedido en vivo por WebSocket empujando sus cambios de estado'],
+    ['¿Qué ventaja da publicar un evento frente a llamar a cada servicio?', '¿Por qué un WebSocket sirve mejor que HTTP para seguir algo en vivo?'],
+    ['Node.js 22', 'socket.io', 'Kafka (concepto)', 'EventEmitter'],
+    'Un evento con varios consumidores reaccionando y un seguimiento en tiempo real por WebSocket, todo ejecutado'),
 ];

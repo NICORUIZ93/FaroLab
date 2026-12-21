@@ -7705,6 +7705,20 @@
         "title": "Capa anticorrupción (ACL)",
         "fragment": "tema-3-capa-anticorrupcion-acl"
       }
+    ],
+    "5": [
+      {
+        "title": "Arquitectura orientada a eventos",
+        "fragment": "tema-1-arquitectura-orientada-a-eventos"
+      },
+      {
+        "title": "Kafka: topics y grupos de consumidores",
+        "fragment": "tema-2-kafka-topics-y-grupos-de-consumidores"
+      },
+      {
+        "title": "Tiempo real con WebSockets",
+        "fragment": "tema-3-tiempo-real-con-websockets"
+      }
     ]
   }
 }

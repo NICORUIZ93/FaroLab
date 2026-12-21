@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 3: Seguridad e identidad](/curso/stack-aurora/3).
 
+**Sigues con:** [Módulo 5: Eventos y tiempo real](/curso/stack-aurora/5).
+
 Hasta ahora tenías **un** servicio. Un sistema real se parte en **microservicios** por dominio (usuarios, pedidos, pagos) que se despliegan por separado y se hablan por la red. Eso trae un problema nuevo: la red falla. Aquí aprendes a dividir por dominio, a comunicar servicios y a hacerlo **resiliente**, y a aislar sistemas externos con una capa anticorrupción.
 
 **Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1). Para las pruebas levantamos varios servicios Express en puertos distintos.

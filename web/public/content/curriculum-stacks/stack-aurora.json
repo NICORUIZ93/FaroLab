@@ -184,6 +184,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Arquitectura orientada a eventos",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-arquitectura-orientada-a-eventos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Kafka: topics y grupos de consumidores",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-kafka-topics-y-grupos-de-consumidores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tiempo real con WebSockets",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-tiempo-real-con-websockets"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
