@@ -7691,6 +7691,20 @@
         "title": "Endurecimiento con Helmet y secretos",
         "fragment": "tema-3-endurecimiento-con-helmet-y-secretos"
       }
+    ],
+    "4": [
+      {
+        "title": "Diseño por dominio y comunicación entre servicios",
+        "fragment": "tema-1-diseno-por-dominio-y-comunicacion-entre-servicios"
+      },
+      {
+        "title": "Resiliencia: reintentos y concurrencia",
+        "fragment": "tema-2-resiliencia-reintentos-y-concurrencia"
+      },
+      {
+        "title": "Capa anticorrupción (ACL)",
+        "fragment": "tema-3-capa-anticorrupcion-acl"
+      }
     ]
   }
 }

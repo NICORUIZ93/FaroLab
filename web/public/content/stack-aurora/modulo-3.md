@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 2: Persistencia NoSQL (MongoDB)](/curso/stack-aurora/2).
 
+**Sigues con:** [Módulo 4: Microservicios y sistemas distribuidos](/curso/stack-aurora/4).
+
 Hasta ahora cualquiera podía crear o ver pedidos. Aquí cierras el servicio: **autenticas** quién hace la petición con un token **JWT**, **autorizas** según su rol (RBAC) y **endureces** las cabeceras HTTP con Helmet. Es la diferencia entre un prototipo y un servicio que puede tocar pagos.
 
 **Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1) y los [documentos de usuario del Módulo 2](/curso/stack-aurora/2).

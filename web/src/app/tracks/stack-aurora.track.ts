@@ -29,4 +29,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Por qué un JWT no necesita sesiones guardadas en el servidor?', '¿Por qué el secreto del JWT nunca va escrito en el código?'],
     ['Node.js 22', 'jsonwebtoken', 'Helmet', 'variables de entorno'],
     'Servicio protegido con JWT, autorización por roles y cabeceras endurecidas, todo verificado'),
+  m(4, 'Microservicios y sistemas distribuidos', 'Microservicios', 'Integración', '2 h 30 min', '#065f46',
+    'Parte el sistema en servicios por dominio que se comunican por HTTP, haz esas llamadas resilientes con reintentos (axios-retry) y concurrencia limitada (p-map), y aísla sistemas externos con una capa anticorrupción (ACL).',
+    ['Diseño por dominio y comunicación entre servicios', 'Resiliencia: reintentos y concurrencia', 'Capa anticorrupción (ACL)'],
+    ['Haz que el servicio de pedidos consuma al de usuarios por HTTP', 'Añade reintentos y límite de concurrencia, y adapta un pago externo con un ACL'],
+    ['¿Por qué un servicio no accede a la base de datos de otro?', '¿Qué protege la capa anticorrupción cuando el sistema externo cambia?'],
+    ['Node.js 22', 'Express', 'axios-retry', 'p-map'],
+    'Servicios por dominio comunicados por HTTP, con reintentos, concurrencia limitada y un ACL, todo ejecutado'),
 ];

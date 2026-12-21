@@ -143,6 +143,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Diseño por dominio y comunicación entre servicios",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-diseno-por-dominio-y-comunicacion-entre-servicios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Resiliencia: reintentos y concurrencia",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-resiliencia-reintentos-y-concurrencia"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Capa anticorrupción (ACL)",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-capa-anticorrupcion-acl"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
