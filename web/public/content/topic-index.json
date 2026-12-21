@@ -7747,6 +7747,20 @@
         "title": "Regresiones y cobertura",
         "fragment": "tema-3-regresiones-y-cobertura"
       }
+    ],
+    "8": [
+      {
+        "title": "Contenedores con Docker",
+        "fragment": "tema-1-contenedores-con-docker"
+      },
+      {
+        "title": "Configuración por entorno",
+        "fragment": "tema-2-configuracion-por-entorno"
+      },
+      {
+        "title": "Despliegue a escala con Kubernetes",
+        "fragment": "tema-3-despliegue-a-escala-con-kubernetes"
+      }
     ]
   }
 }

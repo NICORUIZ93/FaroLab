@@ -57,4 +57,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Qué diferencia una prueba unitaria de una de integración?', '¿Qué pasa en CI cuando una prueba falla?'],
     ['Node.js 22', 'node --test', 'supertest', 'assert'],
     'Pruebas unitarias y de integración verdes y una regresión atrapada por una prueba, todo ejecutado'),
+  m(8, 'Contenedores y despliegue en la nube', 'Contenedores', 'Integración', '2 h 15 min', '#065f46',
+    'Empaqueta el servicio en una imagen Docker y ejecútalo, configúralo por entorno con variables (12-factor) sin tocar el código, y lee un manifiesto de Kubernetes para entender cómo escala y se recupera el servicio en la nube.',
+    ['Contenedores con Docker', 'Configuración por entorno', 'Despliegue a escala con Kubernetes'],
+    ['Escribe un Dockerfile, construye la imagen y corre el contenedor', 'Configura la misma imagen por entorno y declara un Deployment de 3 réplicas'],
+    ['¿Por qué un contenedor corre igual en tu máquina y en la nube?', '¿Qué mantiene Kubernetes cuando un pod se cae?'],
+    ['Docker', 'node:22-alpine', 'variables de entorno', 'Kubernetes'],
+    'Una imagen Docker construida y corriendo, configuración por entorno y un manifiesto de Kubernetes de 3 réplicas, verificado'),
 ];

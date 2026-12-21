@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 6: Pasarelas de pago (AuroraPay)](/curso/stack-aurora/6).
 
+**Sigues con:** [Módulo 8: Contenedores y despliegue en la nube](/curso/stack-aurora/8).
+
 Ya tienes cobros, eventos y seguridad. ¿Cómo sabes que siguen funcionando después del próximo cambio? Con **pruebas automáticas**: código que ejercita tu código y falla ruidosamente cuando algo se rompe. Aquí escribes pruebas **unitarias** (una función aislada), **de integración** (un endpoint completo con HTTP) y aprendes cómo una prueba atrapa una **regresión** antes de que llegue a producción.
 
 **Necesitas:** el endpoint de cobros y el ACL de los módulos anteriores. Usamos el runner de pruebas que trae Node (`node --test`) y `supertest` para las peticiones HTTP.

@@ -307,6 +307,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "8",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Contenedores con Docker",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 1,
+      "fragment": "tema-1-contenedores-con-docker"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Configuración por entorno",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 2,
+      "fragment": "tema-2-configuracion-por-entorno"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Despliegue a escala con Kubernetes",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-despliegue-a-escala-con-kubernetes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
