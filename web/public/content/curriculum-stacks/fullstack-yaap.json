@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "stackId": "fullstack-yaap",
+ "modules": [
+  {
+   "id": "0",
+   "kind": "current",
+   "title": null,
+   "topicCount": 1,
+   "topics": [
+    {
+     "title": "Orientación: el stack YAAP de punta a punta",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 1,
+      "fragment": "tema-1-orientacion-el-stack-yaap-de-punta-a-punta"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  }
+ ],
+ "books": [],
+ "courses": [],
+ "booksRequiringOcr": []
+}

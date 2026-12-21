@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1706,
+  "currentTopics": 1707,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1706,
+  "provisionalTopics": 1707,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1725,6 +1725,28 @@
      "kind": "current",
      "title": null,
      "topicCount": 4
+    }
+   ]
+  },
+  {
+   "id": "fullstack-yaap",
+   "asset": "content/curriculum-stacks/fullstack-yaap.json",
+   "hasCurrentTrack": true,
+   "currentTopicCount": 1,
+   "exactBookEvidenceTopicCount": 0,
+   "bookCandidateCount": 0,
+   "courseCandidateCount": 0,
+   "topicCount": 1,
+   "moduleCount": 1,
+   "bookCount": 0,
+   "courseCount": 0,
+   "booksRequiringOcr": 0,
+   "modules": [
+    {
+     "id": "0",
+     "kind": "current",
+     "title": null,
+     "topicCount": 1
     }
    ]
   },
