@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1731,
+  "currentTopics": 1734,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1731,
+  "provisionalTopics": 1734,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2764,12 +2764,12 @@
    "id": "stack-aurora",
    "asset": "content/curriculum-stacks/stack-aurora.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 25,
+   "currentTopicCount": 28,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 25,
-   "moduleCount": 9,
+   "topicCount": 28,
+   "moduleCount": 10,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2824,6 +2824,12 @@
     },
     {
      "id": "8",
+     "kind": "current",
+     "title": null,
+     "topicCount": 3
+    },
+    {
+     "id": "9",
      "kind": "current",
      "title": null,
      "topicCount": 3

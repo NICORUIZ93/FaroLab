@@ -7761,6 +7761,20 @@
         "title": "Despliegue a escala con Kubernetes",
         "fragment": "tema-3-despliegue-a-escala-con-kubernetes"
       }
+    ],
+    "9": [
+      {
+        "title": "Logs estructurados",
+        "fragment": "tema-1-logs-estructurados"
+      },
+      {
+        "title": "Métricas",
+        "fragment": "tema-2-metricas"
+      },
+      {
+        "title": "Trazas correlacionadas",
+        "fragment": "tema-3-trazas-correlacionadas"
+      }
     ]
   }
 }

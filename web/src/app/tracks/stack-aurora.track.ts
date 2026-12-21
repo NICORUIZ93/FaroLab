@@ -64,4 +64,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Por qué un contenedor corre igual en tu máquina y en la nube?', '¿Qué mantiene Kubernetes cuando un pod se cae?'],
     ['Docker', 'node:22-alpine', 'variables de entorno', 'Kubernetes'],
     'Una imagen Docker construida y corriendo, configuración por entorno y un manifiesto de Kubernetes de 3 réplicas, verificado'),
+  m(9, 'Observabilidad', 'Observabilidad', 'Experto', '2 h 10 min', '#065f46',
+    'Haz tu sistema observable en producción con las tres señales: logs estructurados en JSON (pino), métricas para Prometheus (prom-client) y trazas correlacionadas por request-id para seguir una petición entre servicios.',
+    ['Logs estructurados', 'Métricas', 'Trazas correlacionadas'],
+    ['Emite logs JSON con niveles y expón un contador de métricas', 'Propaga un request-id por varios servicios y reconstruye el recorrido'],
+    ['¿Por qué un log estructurado es mejor que un console.log de texto?', '¿Para qué sirve el request-id al depurar un fallo entre servicios?'],
+    ['Node.js 22', 'pino', 'prom-client', 'OpenTelemetry (concepto)'],
+    'Logs estructurados en JSON, métricas en formato Prometheus y trazas correlacionadas por request-id, todo ejecutado'),
 ];

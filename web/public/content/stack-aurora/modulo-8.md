@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 7: Pruebas automáticas](/curso/stack-aurora/7).
 
+**Sigues con:** [Módulo 9: Observabilidad](/curso/stack-aurora/9).
+
 Tu aplicación corre en tu máquina. ¿Cómo la llevas a la nube de forma que corra **igual** en todos lados? Con un **contenedor**: un paquete que lleva tu código y todo lo que necesita para ejecutarse. Aquí empaquetas el servicio en una imagen Docker, la configuras por entorno (desarrollo vs producción) sin tocar el código, y ves cómo se despliega a escala con Kubernetes.
 
 **Necesitas:** cualquiera de los servicios de los módulos anteriores. Las pruebas usan Docker; para Kubernetes mostramos el manifiesto (correrlo necesita un clúster).

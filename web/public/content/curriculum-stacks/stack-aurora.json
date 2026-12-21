@@ -348,6 +348,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "9",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Logs estructurados",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 1,
+      "fragment": "tema-1-logs-estructurados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Métricas",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 2,
+      "fragment": "tema-2-metricas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Trazas correlacionadas",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 3,
+      "fragment": "tema-3-trazas-correlacionadas"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
