@@ -266,6 +266,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Pruebas unitarias",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-pruebas-unitarias"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pruebas de integración",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-pruebas-de-integracion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Regresiones y cobertura",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-regresiones-y-cobertura"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

@@ -7733,6 +7733,20 @@
         "title": "Conciliación",
         "fragment": "tema-3-conciliacion"
       }
+    ],
+    "7": [
+      {
+        "title": "Pruebas unitarias",
+        "fragment": "tema-1-pruebas-unitarias"
+      },
+      {
+        "title": "Pruebas de integración",
+        "fragment": "tema-2-pruebas-de-integracion"
+      },
+      {
+        "title": "Regresiones y cobertura",
+        "fragment": "tema-3-regresiones-y-cobertura"
+      }
     ]
   }
 }

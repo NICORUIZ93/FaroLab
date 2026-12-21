@@ -50,4 +50,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Para qué sirve la clave de idempotencia en un cobro?', '¿Cómo sabes que un webhook viene de verdad de la pasarela?'],
     ['Node.js 22', 'Express', 'crypto (HMAC)', 'Idempotency-Key'],
     'Un endpoint de cobros idempotente, verificación de webhooks firmados y un conciliador que detecta diferencias, todo ejecutado'),
+  m(7, 'Pruebas automáticas', 'Testing', 'Integración', '2 h 10 min', '#065f46',
+    'Escribe pruebas unitarias de funciones puras y de integración de endpoints con supertest, y entiende cómo una prueba atrapa una regresión y bloquea el despliegue en CI.',
+    ['Pruebas unitarias', 'Pruebas de integración', 'Regresiones y cobertura'],
+    ['Prueba el ACL de forma aislada con un assert', 'Prueba el endpoint de cobros con supertest y comprueba que una prueba atrapa un bug'],
+    ['¿Qué diferencia una prueba unitaria de una de integración?', '¿Qué pasa en CI cuando una prueba falla?'],
+    ['Node.js 22', 'node --test', 'supertest', 'assert'],
+    'Pruebas unitarias y de integración verdes y una regresión atrapada por una prueba, todo ejecutado'),
 ];

@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 5: Eventos y tiempo real](/curso/stack-aurora/5).
 
+**Sigues con:** [Módulo 7: Pruebas automáticas](/curso/stack-aurora/7).
+
 Cobrar es el momento más delicado de un sistema: si algo falla, puedes cobrar dos veces o no enterarte de que un pago se aprobó. Aquí integras una pasarela de pago ficticia, **AuroraPay**, con las tres piezas que hacen un cobro confiable: **idempotencia** (nunca cobrar dos veces), **webhooks firmados** (enterarte del resultado de forma segura) y **conciliación** (cuadrar tus registros con los de la pasarela). Usas el patrón anticorrupción del [Módulo 4](/curso/stack-aurora/4).
 
 **Necesitas:** el [servicio seguro del Módulo 3](/curso/stack-aurora/3) y el ACL del [Módulo 4](/curso/stack-aurora/4).
