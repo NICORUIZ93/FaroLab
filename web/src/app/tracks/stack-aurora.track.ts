@@ -15,4 +15,11 @@ export const STACK_AURORA_MODULES: CourseModule[] = [
     ['¿Por qué se valida el cuerpo antes de tocar la base de datos?', '¿Qué ventaja da centralizar los errores en un solo middleware?'],
     ['Node.js 22', 'TypeScript', 'Express', 'express-validator'],
     'Un servicio de pedidos en Node.js + TypeScript con rutas JSON, validación de contratos y errores centralizados, probado con curl'),
+  m(2, 'Persistencia NoSQL (MongoDB)', 'MongoDB', 'Aplicación', '2 h 15 min', '#065f46',
+    'Lleva los pedidos a MongoDB con Mongoose: modela documentos con tipos y subdocumentos, consulta y agrega datos con pipelines ($match/$group/$sort) y aplica borrado lógico (soft-delete) para conservar el histórico.',
+    ['Modelar documentos con Mongoose', 'Consultas y pipelines de agregación', 'Soft-delete y trazabilidad'],
+    ['Modela el pedido y guárdalo en MongoDB', 'Saca el gasto total por cliente con un pipeline de agregación'],
+    ['¿Qué ventaja dan los subdocumentos frente a tablas separadas?', '¿Por qué un sistema con pagos usa soft-delete en vez de borrar?'],
+    ['Node.js 22', 'MongoDB', 'Mongoose', 'mongodb-memory-server'],
+    'Pedidos persistidos en MongoDB con modelo Mongoose, agregaciones verificadas y borrado lógico'),
 ];

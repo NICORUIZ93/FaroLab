@@ -61,6 +61,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "2",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Modelar documentos con Mongoose",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 1,
+      "fragment": "tema-1-modelar-documentos-con-mongoose"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consultas y pipelines de agregación",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-consultas-y-pipelines-de-agregacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Soft-delete y trazabilidad",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-soft-delete-y-trazabilidad"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

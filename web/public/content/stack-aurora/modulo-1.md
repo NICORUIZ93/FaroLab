@@ -2,6 +2,8 @@
 
 **Vienes de:** [Módulo 0: Orientación: el stack Aurora de punta a punta](/curso/stack-aurora/0).
 
+**Sigues con:** [Módulo 2: Persistencia NoSQL (MongoDB)](/curso/stack-aurora/2).
+
 Levantas el primer servicio del backend desde cero: un servidor HTTP con **Express** escrito en **TypeScript**, con rutas que devuelven JSON, validación de los datos que entran y un manejo de errores ordenado. Es la base sobre la que se montan todos los microservicios del stack Aurora.
 
 **Necesitas:** Node.js 22 instalado (ver el [Módulo 0](/curso/stack-aurora/0)) y saber qué es una petición HTTP.

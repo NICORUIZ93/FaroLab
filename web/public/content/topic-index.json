@@ -7663,6 +7663,20 @@
         "title": "Manejo centralizado de errores",
         "fragment": "tema-3-manejo-centralizado-de-errores"
       }
+    ],
+    "2": [
+      {
+        "title": "Modelar documentos con Mongoose",
+        "fragment": "tema-1-modelar-documentos-con-mongoose"
+      },
+      {
+        "title": "Consultas y pipelines de agregación",
+        "fragment": "tema-2-consultas-y-pipelines-de-agregacion"
+      },
+      {
+        "title": "Soft-delete y trazabilidad",
+        "fragment": "tema-3-soft-delete-y-trazabilidad"
+      }
     ]
   }
 }
