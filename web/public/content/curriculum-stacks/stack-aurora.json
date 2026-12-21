@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "stackId": "fullstack-yaap",
+ "stackId": "stack-aurora",
  "modules": [
   {
    "id": "0",
@@ -9,12 +9,12 @@
    "topicCount": 1,
    "topics": [
     {
-     "title": "Orientación: el stack YAAP de punta a punta",
+     "title": "Orientación: el stack Aurora de punta a punta",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-orientacion-el-stack-yaap-de-punta-a-punta"
+      "fragment": "tema-1-orientacion-el-stack-aurora-de-punta-a-punta"
      },
      "sources": [],
      "courseSources": []

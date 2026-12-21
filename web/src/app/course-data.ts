@@ -25,7 +25,7 @@ import { CLOUD_MODULES } from './tracks/cloud.track';
 import { ALGEBRA_LINEAL_MODULES } from './tracks/algebra-lineal.track';
 import { FISICA_EM_MODULES } from './tracks/fisica-em.track';
 import { FAROLOGISTICA_360_MODULES } from './tracks/farologistica-360.track';
-import { FULLSTACK_YAAP_MODULES } from './tracks/fullstack-yaap.track';
+import { STACK_AURORA_MODULES } from './tracks/stack-aurora.track';
 
 export type { CourseModule, Track };
 export { createModule };
@@ -134,7 +134,7 @@ export const TRACKS: Track[] = [
   { id: 'docker', name: 'Docker y contenedores', shortName: 'Docker', tagline: 'Imágenes, BuildKit, redes, volúmenes, Compose y seguridad de contenedores.', color: '#0369a1', icon: 'container', modules: DOCKER_MODULES },
   { id: 'kubernetes', name: 'Kubernetes', shortName: 'Kubernetes', tagline: 'Pods, servicios, estrategias de despliegue, Helm, Ingress y operación del clúster.', color: '#1e3a8a', icon: 'ship', modules: KUBERNETES_MODULES },
   { id: 'cloud', name: 'Cloud Local — AWS con Floci', shortName: 'Cloud', tagline: 'AWS real en tu computador con Floci, sin pagar ni crear cuentas: de S3 a un proyecto final.', color: '#3f6212', icon: 'cloud-cog', modules: CLOUD_MODULES },
-  { id: 'fullstack-yaap', name: 'Stack Fullstack YAAP (Node, React, Flutter)', shortName: 'YAAP', tagline: 'El stack real de producción: microservicios Node.js + TypeScript, MongoDB, pasarelas de pago, Kafka, React y Flutter, desplegado en AWS EKS.', color: '#065f46', icon: 'layers', modules: FULLSTACK_YAAP_MODULES },
+  { id: 'stack-aurora', name: 'Stack Aurora (Node, React, Flutter)', shortName: 'Stack Aurora', tagline: 'Un stack de producción moderno de punta a punta: microservicios Node.js + TypeScript, MongoDB, pasarelas de pago, Kafka, React y Flutter, desplegado en Kubernetes.', color: '#065f46', icon: 'layers', modules: STACK_AURORA_MODULES },
   // 06 · Seguridad y Ciberseguridad
   { id: 'ciberseguridad', name: 'Ciberseguridad — Red Team y Blue Team desde cero', shortName: 'Ciberseguridad', tagline: 'Redes, laboratorio aislado, pentesting ético, Nmap, logs SOC, SIEM, MITRE ATT&CK, hardening y forense.', color: '#0f766e', icon: 'shield', modules: CIBERSEGURIDAD_MODULES },
   // 07 · Ingeniería: De cero a Ogata
@@ -155,5 +155,5 @@ export const TRACKS: Track[] = [
 export const findTrack = (trackId: string): Track | undefined => TRACKS.find(t => t.id === trackId);
 
 /** Todos los cursos cuentan con logotipo SVG propio en public/brands/. */
-export const TRACKS_WITHOUT_LOGO = new Set<string>(['fullstack-yaap']);
+export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora']);
 export const trackLogo = (trackId: string): string | null => TRACKS_WITHOUT_LOGO.has(trackId) ? null : `brands/${trackId}.svg`;

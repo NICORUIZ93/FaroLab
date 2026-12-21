@@ -1729,28 +1729,6 @@
    ]
   },
   {
-   "id": "fullstack-yaap",
-   "asset": "content/curriculum-stacks/fullstack-yaap.json",
-   "hasCurrentTrack": true,
-   "currentTopicCount": 1,
-   "exactBookEvidenceTopicCount": 0,
-   "bookCandidateCount": 0,
-   "courseCandidateCount": 0,
-   "topicCount": 1,
-   "moduleCount": 1,
-   "bookCount": 0,
-   "courseCount": 0,
-   "booksRequiringOcr": 0,
-   "modules": [
-    {
-     "id": "0",
-     "kind": "current",
-     "title": null,
-     "topicCount": 1
-    }
-   ]
-  },
-  {
    "id": "ios",
    "asset": "content/curriculum-stacks/ios.json",
    "hasCurrentTrack": true,
@@ -2779,6 +2757,28 @@
      "kind": "current",
      "title": null,
      "topicCount": 3
+    }
+   ]
+  },
+  {
+   "id": "stack-aurora",
+   "asset": "content/curriculum-stacks/stack-aurora.json",
+   "hasCurrentTrack": true,
+   "currentTopicCount": 1,
+   "exactBookEvidenceTopicCount": 0,
+   "bookCandidateCount": 0,
+   "courseCandidateCount": 0,
+   "topicCount": 1,
+   "moduleCount": 1,
+   "bookCount": 0,
+   "courseCount": 0,
+   "booksRequiringOcr": 0,
+   "modules": [
+    {
+     "id": "0",
+     "kind": "current",
+     "title": null,
+     "topicCount": 1
     }
    ]
   }

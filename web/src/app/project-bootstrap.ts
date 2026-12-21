@@ -231,6 +231,15 @@ const BOOTSTRAPS: Record<string, ProjectBootstrap> = {
     expected: 'Todas las herramientas aparecen detectadas en el PATH y el entorno de laboratorio aislado queda listo.',
     recovery: ['Si nmap o python3 no responden, reinicia la terminal tras instalar y revisa tu PATH.', 'Asegúrate de enlazar tus contenedores víctima únicamente a 127.0.0.1.'],
   },
+  'stack-aurora': {
+    workspace: '~/labs/stack-aurora/aurora-stack',
+    prerequisites: ['Node.js 22 LTS', 'npm o pnpm', 'Docker', 'Git'],
+    createCommands: ['mkdir -p ~/labs/stack-aurora/aurora-stack', 'cd ~/labs/stack-aurora/aurora-stack', 'git init', 'npm init -y', 'npm i -D typescript tsx @types/node && npx tsc --init'],
+    structure: ['src/', 'src/index.ts', 'src/routes/', 'tsconfig.json', 'package.json', 'compose.yaml'],
+    runCommand: 'npx tsx src/index.ts',
+    expected: 'El servicio Node.js + TypeScript arranca y responde en localhost:3000.',
+    recovery: ['Si falla la compilación, revisa que tsconfig.json tenga "strict": true y la versión de TypeScript con npx tsc -v.', 'Si el puerto 3000 está ocupado, cámbialo con la variable PORT antes de arrancar.'],
+  },
   'matematicas-base': {
     workspace: '~/labs/matematicas-base/aurora-math',
     prerequisites: ['Python 3', 'Git', 'Visual Studio Code'],

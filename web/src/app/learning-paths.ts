@@ -33,8 +33,8 @@ export const ACADEMY_STAGES: AcademyStage[] = [
   },
   {
     id: 'apps', number: '05', title: 'Apps',
-    description: 'Aplicaciones web con Angular y móviles con Flutter e iOS.',
-    trackIds: ['angular', 'flutter', 'ios'],
+    description: 'Aplicaciones web con Angular y móviles con Flutter e iOS, y el stack fullstack Aurora de producción.',
+    trackIds: ['angular', 'flutter', 'ios', 'stack-aurora'],
   },
   {
     id: 'logistics', number: '06', title: 'FaroLogística 360 · Curso independiente',
@@ -75,6 +75,7 @@ export const TRACK_PREREQUISITES: Record<string, string[]> = {
   ios: [],
   'farologistica-360': [],
   ciberseguridad: ['linux'],
+  'stack-aurora': [],
 };
 
 /** Rutas: recorridos que encadenan cursos en orden. No tienen contenido propio. */
