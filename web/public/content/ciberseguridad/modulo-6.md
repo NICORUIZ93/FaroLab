@@ -458,3 +458,33 @@ Al cambiar `/backup` a 403 en el servidor, el mismo inventario deja de marcar ru
 **Si no ves eso:** si todos los códigos son 404, revisa que las rutas de `RUTAS` empiezan por `/`. Si `inventario.py` no importa `rutas`, confirma que ambos archivos están en la misma carpeta.
 
 **Para ir más allá:** [OWASP: cabeceras seguras](https://owasp.org/www-project-secure-headers/) · [SPF, DKIM y DMARC explicados](https://www.cloudflare.com/learning/dns/dns-records/dns-dmarc-record/) · [crt.sh, transparencia de certificados](https://crt.sh/) · [Guía de reconocimiento de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy6-pasivo
+pregunta: El reconocimiento PASIVO (OSINT) se diferencia del activo en que...
+opciones:
+- Es más rápido
+- [x] No toca directamente los sistemas del objetivo; usa fuentes públicas
+- Usa Nmap
+- Requiere credenciales
+pista: Pasivo = no dejas huella en el objetivo.
+paso: El activo envía paquetes al objetivo (deja rastro).
+paso: El pasivo recopila de fuentes públicas sin tocar sus sistemas.
+```
+
+```practica
+id: cy6-superficie
+pregunta: La "superficie de ataque" es...
+opciones:
+- El informe final
+- [x] El conjunto de puntos expuestos (servicios, dominios, puertos) por donde se podría entrar
+- Un tipo de malware
+- Una contraseña
+pista: Todo lo que da hacia afuera.
+paso: Cada servicio o dominio expuesto es una posible vía de entrada.
+paso: La suma de todos ellos es la superficie de ataque.
+```

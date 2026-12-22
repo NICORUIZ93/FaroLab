@@ -315,3 +315,33 @@ Entiende cada pieza antes de seguir:
 **Si no ves eso:** si el porcentaje sale mal, revisa la división `100 * cerrados / total` y el redondeo. Si cuenta un abierto como cerrado, confirma que compara con la cadena `"cerrado"`.
 
 **Para ir más allá:** [Guía de reporte de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · [Estándar de ejecución de pentest (PTES): informe](http://www.pentest-standard.org/index.php/Reporting) · [NIST SP 800-115: pruebas de seguridad](https://csrc.nist.gov/publications/detail/sp/800-115/final) · [Plantillas de informe de pentest](https://github.com/juliocesarfort/public-pentesting-reports)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy11-ejecutivo
+pregunta: El resumen ejecutivo de un informe de pentest debe estar escrito para...
+opciones:
+- Otros hackers, con toda la jerga técnica
+- [x] Directivos sin perfil técnico: riesgo e impacto al negocio, sin jerga
+- El compilador
+- Nadie, es opcional
+pista: Lo leen quienes deciden presupuesto, no técnicos.
+paso: El detalle técnico va en el cuerpo del informe.
+paso: El resumen ejecutivo traduce el riesgo a impacto de negocio, sin jerga.
+```
+
+```practica
+id: cy11-retest
+pregunta: ¿Qué es el "retest" tras un pentest?
+opciones:
+- Repetir todo el pentest desde cero
+- [x] Volver a probar los hallazgos para confirmar que las correcciones funcionaron
+- Borrar el informe
+- Un nuevo contrato
+pista: Verifica que lo reportado quedó cerrado.
+paso: El cliente corrige los hallazgos reportados.
+paso: El retest comprueba que esas correcciones realmente cerraron la vulnerabilidad.
+```

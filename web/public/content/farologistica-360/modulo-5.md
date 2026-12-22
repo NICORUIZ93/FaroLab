@@ -878,3 +878,33 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias
 
 1. **Predice:** si envías un archivo de texto plano (`echo "hola" > falso.png`) a `POST /pedidos/{id}/evidencias` declarando `type=image/png`, ¿qué código HTTP responde `EvidenciaService`?
 2. **Comprueba:** revisa el test `rechazaReutilizarClaveConOtroArchivoYTiposNoPermitidos()` en `PedidoAccessTest` y confirma que el servidor devuelve exactamente `415 Unsupported Media Type`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa5-s3
+pregunta: La evidencia (fotos de entrega) se sube a S3 de forma autorizada usando...
+opciones:
+- La clave maestra de AWS en la app
+- [x] Una URL prefirmada (presigned) temporal, sin exponer credenciales en el cliente
+- FTP
+- Correo
+pista: El cliente no debe llevar credenciales de AWS.
+paso: Poner credenciales de AWS en la app las expone.
+paso: Una URL prefirmada permite subir a S3 por un tiempo limitado, sin credenciales.
+```
+
+```practica
+id: fa5-dlq
+pregunta: Si un mensaje de SQS falla al procesarse una y otra vez, debe ir a...
+opciones:
+- La base de datos principal
+- [x] Una cola de fallos (Dead Letter Queue) para revisarlo sin bloquear la cola
+- Un correo al conductor
+- Un archivo de texto
+pista: No debe bloquear el procesamiento del resto.
+paso: Un mensaje envenenado reintentado sin fin bloquea la cola.
+paso: Tras N intentos se envía a la DLQ para analizarlo aparte.
+```

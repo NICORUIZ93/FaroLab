@@ -126,3 +126,33 @@ Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polinomio, exponencial y trigonométrico, incluyendo casos de traslape. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: edo6-forma
+pregunta: Por coeficientes indeterminados, para \(y''+y=3x\) la forma de la solución particular \(y_p\) es...
+opciones:
+- \(A e^{x}\)
+- [x] \(Ax+B\)
+- \(A\cos x\)
+- \(Ax^{2}\)
+pista: \(y_p\) imita la forma del término no homogéneo (aquí, un polinomio de grado 1).
+paso: El lado derecho \(3x\) es un polinomio de grado 1.
+paso: Se propone \(y_p=Ax+B\) (polinomio del mismo grado).
+```
+
+```practica
+id: edo6-resonancia
+pregunta: Si el término no homogéneo YA es solución de la homogénea, la \(y_p\) propuesta se debe...
+opciones:
+- Dejar igual
+- [x] Multiplicar por \(x\) (o \(x^2\)) para evitar la duplicación (resonancia)
+- Cambiar a cero
+- Derivar dos veces
+pista: Si no, \(y_p\) se anularía al sustituir.
+paso: Si la forma propuesta ya resuelve la homogénea, no aporta nada nuevo.
+paso: Se multiplica por \(x\) (las veces necesarias) para independizarla.
+```

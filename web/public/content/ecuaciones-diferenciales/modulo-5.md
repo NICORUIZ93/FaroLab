@@ -156,3 +156,27 @@ Con \(y = C_1 \cos 2x + C_2 \sin 2x\) (de \(y''+4y=0\)) y las condiciones \(y(0)
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 4.3, resolviendo ecuaciones homogéneas en los tres casos y los problemas con valores iniciales. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: edo5-raices
+pregunta: Para \(y''-5y'+6y=0\), ¿cuál es el PRODUCTO de las raíces de su ecuación característica?
+respuesta: 6
+tolerancia: 0
+pista: La característica es \(r^{2}-5r+6=0\); el producto es el término independiente.
+paso: La ecuación característica es \(r^{2}-5r+6=0\), con raíces \(2\) y \(3\).
+paso: Su producto es \(2\cdot 3 = 6\).
+```
+
+```practica
+id: edo5-suma
+pregunta: Para esa misma ecuación, ¿cuál es la SUMA de las raíces características?
+respuesta: 5
+tolerancia: 0
+pista: La suma de raíces de \(r^2-5r+6\) es el opuesto del coeficiente de \(r\).
+paso: Las raíces son \(2\) y \(3\).
+paso: Su suma es \(5\).
+```

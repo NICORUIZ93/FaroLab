@@ -304,3 +304,33 @@ Como texto, `1.9.0` sale *mayor* que `1.18.0` (porque `9` va después de `1`), l
 **Si no ves eso:** si una versión dentro de rango no se marca, revisa que `tupla` extrae bien los números con la expresión regular. Si `cruzar.py` no abre la base, confirma que `cvedb.json` está en la misma carpeta y es JSON válido.
 
 **Para ir más allá:** [Calculadora oficial de CVSS 3.1](https://www.first.org/cvss/calculator/3.1) · [Base de datos nacional de vulnerabilidades (NVD)](https://nvd.nist.gov/) · [Lista CVE de MITRE](https://cve.mitre.org/) · [CWE: tipos de debilidad](https://cwe.mitre.org/)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy8-cvss
+pregunta: ¿En qué rango va la nota base de CVSS?
+opciones:
+- 0 a 1
+- [x] 0.0 a 10.0
+- 1 a 100
+- A, B, C
+pista: Diez es lo más crítico.
+paso: CVSS puntúa la severidad de una vulnerabilidad.
+paso: Su escala base va de 0.0 (nula) a 10.0 (crítica).
+```
+
+```practica
+id: cy8-riesgo
+pregunta: Una CVE con CVSS 9.8 pero en un servicio NO expuesto y sin datos sensibles...
+opciones:
+- Siempre es la máxima prioridad
+- [x] Puede tener menor riesgo EFECTIVO que una 7.0 expuesta a internet con datos críticos
+- No se reporta
+- Es un falso positivo seguro
+pista: El contexto (exposición, impacto real) ajusta la prioridad.
+paso: CVSS mide severidad teórica, no el contexto del activo.
+paso: El riesgo efectivo pondera exposición e impacto real, y puede reordenar prioridades.
+```

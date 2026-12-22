@@ -276,3 +276,33 @@ Sin el archivo de evidencia, la matriz no tiene qué leer y falla: no se puede a
 **Si no ves eso:** si `matriz.py` no imprime nada en el Ejemplo 2, revisa que el escaneo del Ejemplo 1 encontró al menos un puerto abierto. Si el Ejemplo 3 dice que analizó, confirma que borraste `salidas/scan.gnmap`.
 
 **Para ir más allá:** [Referencia de Nmap](https://nmap.org/book/man.html) · [Estados de puerto en Nmap](https://nmap.org/book/man-port-scanning-basics.html) · [Detección de versiones (-sV)](https://nmap.org/book/vscan.html) · [Formatos de salida de Nmap](https://nmap.org/book/output.html)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy7-estados
+pregunta: En Nmap, un puerto "filtered" significa que...
+opciones:
+- Está abierto y responde
+- [x] Un firewall bloquea o descarta la sonda, y Nmap no puede determinar si está abierto
+- Está cerrado con certeza
+- No existe
+pista: Hay algo filtrando entre tú y el puerto.
+paso: open responde; closed rechaza claramente.
+paso: filtered indica que un firewall descarta la sonda, sin respuesta clara.
+```
+
+```practica
+id: cy7-version
+pregunta: ¿Para qué sirve la detección de versión (-sV) de Nmap?
+opciones:
+- Para abrir puertos
+- [x] Para identificar qué servicio y versión corre en cada puerto, y así buscar sus CVE
+- Para explotar
+- Para cerrar el firewall
+pista: Saber la versión lleva a las vulnerabilidades conocidas.
+paso: Un puerto abierto no dice qué software corre.
+paso: -sV identifica servicio y versión, base para buscar CVE aplicables.
+```

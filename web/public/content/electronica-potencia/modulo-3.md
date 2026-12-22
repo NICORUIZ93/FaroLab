@@ -148,3 +148,30 @@ Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \tex
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Caps. 3 y 10).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Caps. 3 y 4).
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Cap. 18: *Rectifiers*).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep3-rectificador
+pregunta: En un rectificador monofásico de ONDA COMPLETA no controlado con tensión pico Vm=311 V, el voltaje medio de salida \(V_{dc}=2V_m/\pi\) es (en V, aprox)...
+respuesta: 198
+tolerancia: 2%
+pista: \(V_{dc}=2\cdot 311/\pi\).
+paso: \(V_{dc}=2V_m/\pi = 2\cdot 311/3.1416\).
+paso: Da aproximadamente 198 V.
+```
+
+```practica
+id: ep3-scr
+pregunta: En un rectificador CONTROLADO con tiristores, ¿qué parámetro ajusta el voltaje medio de salida?
+opciones:
+- La frecuencia de red
+- [x] El ángulo de disparo (alfa) del tiristor
+- El color del disipador
+- El número de diodos
+pista: Se retrasa el encendido del tiristor.
+paso: El tiristor conduce desde que se dispara hasta el cruce por cero.
+paso: Variando el ángulo de disparo alfa se controla el voltaje medio.
+```

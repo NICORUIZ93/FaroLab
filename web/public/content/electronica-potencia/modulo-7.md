@@ -129,3 +129,33 @@ Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuenc
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Caps. 7, 9 y 12).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 6).
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 5).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep7-duty
+pregunta: El ciclo de trabajo (duty cycle) D de una señal PWM es...
+opciones:
+- Su frecuencia
+- [x] La fracción del periodo en que la señal está en ALTO (0 a 1, o 0 a 100%)
+- Su amplitud
+- Su fase
+pista: Tiempo en alto dividido por el periodo.
+paso: La PWM alterna alto y bajo en cada periodo.
+paso: D es la fracción del periodo en alto; controla el valor medio entregado.
+```
+
+```practica
+id: ep7-modos
+pregunta: La diferencia entre control modo VOLTAJE y modo CORRIENTE es que el modo corriente...
+opciones:
+- No usa realimentación
+- [x] Realimenta también la corriente del inductor, con mejor respuesta y protección
+- Es más lento
+- No controla el voltaje
+pista: Añade un lazo de corriente al de voltaje.
+paso: El modo voltaje solo realimenta el voltaje de salida.
+paso: El modo corriente añade el lazo de corriente del inductor, mejorando respuesta y protección.
+```

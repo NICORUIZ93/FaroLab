@@ -177,3 +177,27 @@ Para el mismo circuito con \(i(0) = 10\,\text{A}\): la solución general es \(i 
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 2.3, ejercicios de los primeros bloques (resolver la ecuación lineal y los problemas con valor inicial). Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: edo3-fi
+pregunta: Para \(y' + 2y = e^{x}\), el factor integrante es \(\mu = e^{kx}\). ¿Cuánto vale \(k\)?
+respuesta: 2
+tolerancia: 0
+pista: El factor integrante es \(e^{\int P\,dx}\) con \(P\) el coeficiente de \(y\).
+paso: La ecuación está en forma estándar con \(P(x)=2\).
+paso: \(\mu=e^{\int 2\,dx}=e^{2x}\), así que \(k=2\).
+```
+
+```practica
+id: edo3-valor
+pregunta: La solución de \(y' + y = 0\) con \(y(0)=5\) es \(y=5e^{-x}\). ¿Cuánto vale \(y(\ln 2)\)?
+respuesta: 2.5
+tolerancia: 1%
+pista: \(e^{-\ln 2}=1/2\).
+paso: \(y(\ln 2)=5e^{-\ln 2}=5\cdot\tfrac{1}{2}\).
+paso: Da \(2.5\).
+```

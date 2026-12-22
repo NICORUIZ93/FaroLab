@@ -131,3 +131,33 @@ Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\),
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Caps. 6 y 13–15).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 7).
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 5).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep6-flyback
+pregunta: ¿Qué aporta un convertidor AISLADO como el Flyback frente a un Buck/Boost?
+opciones:
+- Mayor velocidad
+- [x] Aislamiento galvánico entre entrada y salida (por el transformador), por seguridad
+- Menos componentes
+- No necesita control
+pista: El transformador separa eléctricamente los dos lados.
+paso: Buck/Boost comparten referencia entre entrada y salida.
+paso: El Flyback usa un transformador que aísla galvánicamente ambos lados.
+```
+
+```practica
+id: ep6-transformador
+pregunta: En el Flyback, la relación de vueltas del transformador sirve para...
+opciones:
+- Medir temperatura
+- [x] Escalar el voltaje y ajustar el rango de salida además del ciclo de trabajo
+- Rectificar
+- Disipar calor
+pista: El transformador multiplica/divide el voltaje según sus vueltas.
+paso: Además de D, la relación de vueltas escala el voltaje.
+paso: Permite salidas muy distintas a la entrada y múltiples salidas.
+```

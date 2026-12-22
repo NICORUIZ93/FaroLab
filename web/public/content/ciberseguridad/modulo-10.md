@@ -388,3 +388,29 @@ Con la lista de hallazgos vacía (todo ya corregido en los temas anteriores), el
 **Si no ves eso:** si el orden no es por severidad, revisa el diccionario `ORDEN`. Si el conteo de críticos falla, confirma que compara con la cadena `"CRITICO"`.
 
 **Para ir más allá:** [GTFOBins: binarios que escalan](https://gtfobins.github.io/) · [Guía de endurecimiento de Linux (CIS)](https://www.cisecurity.org/benchmark/distribution_independent_linux) · [Permisos y bit SUID](https://www.kernel.org/doc/html/latest/filesystems/) · [Buenas prácticas de sudoers](https://www.sudo.ws/docs/man/sudoers.man/)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy10-suid
+pregunta: Un binario con bit SUID de root puede ser peligroso porque...
+opciones:
+- Ocupa más disco
+- [x] Se ejecuta con los privilegios del dueño (root), y si es explotable permite escalar privilegios
+- No se puede borrar
+- Es más lento
+pista: Corre como su dueño, no como quien lo ejecuta.
+paso: Un SUID root corre con privilegios de root.
+paso: Si ese binario es explotable, el atacante escala a root.
+```
+
+```practica
+id: cy10-sudo
+pregunta: Al auditar escalada de privilegios en Linux, ¿qué comando revela qué puede ejecutar el usuario como root?
+texto: sudo -l
+pista: Lista los permisos sudo del usuario actual.
+paso: Un sudo mal configurado permite escalar.
+paso: sudo -l muestra qué comandos puede correr el usuario como root.
+```

@@ -140,3 +140,30 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Caps. 2, 3 y 5).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 6).
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 5).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep4-buck
+pregunta: Un convertidor Buck en modo continuo con \(V_{in}=24\) V y ciclo de trabajo \(D=0.4\) entrega \(V_{out}=D\cdot V_{in}\) = ... (V)
+respuesta: 9.6
+tolerancia: 1%
+pista: \(V_{out}=D\,V_{in}\).
+paso: \(V_{out}=0.4\times 24\).
+paso: Da 9.6 V.
+```
+
+```practica
+id: ep4-reductor
+pregunta: El Buck es un convertidor...
+opciones:
+- Elevador (sube el voltaje)
+- [x] Reductor: su salida es siempre menor o igual que la entrada
+- Inversor de AC
+- Aislado
+pista: \(V_{out}=D\,V_{in}\) con \(0\le D\le 1\).
+paso: Como \(D\) está entre 0 y 1, \(V_{out}\le V_{in}\).
+paso: Por eso el Buck es reductor.
+```

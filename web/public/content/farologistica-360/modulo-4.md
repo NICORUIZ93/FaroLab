@@ -1820,3 +1820,33 @@ La prueba visual final en Android Emulator o iOS Simulator la ejecutas directame
 
 1. **Predice:** si en `_synchronize()` eliminas el `break;` cuando una acción falla, ¿qué pasaría si la acción 1 era `EN_RUTA` y la acción 2 era `ENTREGADO`?
 2. **Comprueba:** la acción 2 llegaría antes que la 1 y el servidor devolvería `409 Conflict` por salto de estado; corre `flutter test` en `mobile/` para ver cómo las pruebas protegen esta secuencia.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa4-offline
+pregunta: La app del conductor debe funcionar con mala señal, así que los cambios...
+opciones:
+- Se pierden si no hay red
+- [x] Se guardan localmente y se sincronizan de forma idempotente al reconectar
+- Requieren siempre internet
+- Se mandan por correo
+pista: Offline-first con sincronización idempotente.
+paso: El conductor trabaja en zonas sin cobertura.
+paso: Los cambios se guardan local y se sincronizan sin duplicar al volver la red.
+```
+
+```practica
+id: fa4-ubicacion
+pregunta: Antes de usar la ubicación del conductor, la app debe...
+opciones:
+- Usarla sin avisar
+- [x] Pedir permiso explícito y manejar que lo niegue
+- Comprar una licencia
+- Reiniciar el teléfono
+pista: La privacidad exige consentimiento.
+paso: La ubicación es un dato sensible.
+paso: La app pide permiso explícito y sigue funcionando si lo niegan.
+```

@@ -123,3 +123,33 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer.
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill.
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep9-buck-proyecto
+pregunta: En el proyecto, la etapa Buck regulada debe mantener su salida fija aunque varíe la carga. ¿Qué lo logra?
+opciones:
+- Un valor fijo de D
+- [x] Un lazo de realimentación que ajusta D según el voltaje de salida medido
+- Un disipador más grande
+- Un transformador
+pista: Regular = corregir con realimentación.
+paso: Con D fijo, la salida varía al cambiar la carga.
+paso: El lazo mide la salida y ajusta D para mantenerla en el valor deseado.
+```
+
+```practica
+id: ep9-inversor-proyecto
+pregunta: Para que el puente inversor entregue una senoidal de buena calidad a la salida, se combina SPWM con...
+opciones:
+- Nada más
+- [x] Un filtro LC que suaviza la conmutación de alta frecuencia
+- Un rectificador
+- Un segundo inversor
+pista: Hay que quitar la portadora de alta frecuencia.
+paso: SPWM deja una señal conmutada de alta frecuencia.
+paso: Un filtro LC la suaviza hasta la senoidal deseada.
+```

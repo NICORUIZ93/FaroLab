@@ -1068,3 +1068,33 @@ Pedido probado: 1
 
 1. **Predice:** si ejecutas `curl -k https://localhost:8082/actuator/health` **sin** pasar `--cert` ni `--key`, ¿responderá `401` HTTP o cortará antes la conexión TLS?
 2. **Comprueba:** corre el comando con el stack encendido y observa que TLS rechaza el handshake antes siquiera de llegar a Spring MVC.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa2-oidc
+pregunta: OIDC (OpenID Connect) se usa en el inicio de sesión para...
+opciones:
+- Guardar archivos
+- [x] Autenticar al usuario y obtener su identidad mediante tokens estándar
+- Balancear carga
+- Cifrar la base de datos
+pista: Capa de identidad sobre OAuth 2.0.
+paso: El login necesita verificar quién es el usuario de forma estándar y segura.
+paso: OIDC autentica y entrega tokens con la identidad.
+```
+
+```practica
+id: fa2-recurso
+pregunta: La "autorización por recurso" asegura que un conductor...
+opciones:
+- Vea todos los pedidos
+- [x] Solo acceda a SUS pedidos asignados, no a los de otros (evita el fallo BOLA)
+- No inicie sesión
+- Use HTTP
+pista: Autenticado no basta: hay que validar la pertenencia del dato.
+paso: Verificar solo que esté logueado permitiría ver pedidos ajenos.
+paso: La autorización por recurso comprueba que el pedido le pertenece.
+```

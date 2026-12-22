@@ -141,3 +141,33 @@ Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta 
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 17: *Thermal Design and Gate Drives*).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 10: *Snubber Circuits and Thermal Considerations*).
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Cap. 4).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep2-termica
+pregunta: La resistencia térmica (°C/W) de un disipador indica...
+opciones:
+- Cuánta corriente aguanta
+- [x] Cuántos °C sube la temperatura por cada vatio disipado (menor es mejor)
+- Su peso
+- Su voltaje
+pista: Relaciona potencia disipada con subida de temperatura.
+paso: Un dispositivo disipa potencia como calor.
+paso: La resistencia térmica dice cuánto sube la temperatura por vatio; menor = mejor refrigeración.
+```
+
+```practica
+id: ep2-gatedriver
+pregunta: ¿Para qué sirve un gate driver (circuito de disparo)?
+opciones:
+- Para medir corriente
+- [x] Para entregar la corriente y el voltaje que la puerta necesita para conmutar rápido y seguro
+- Para rectificar
+- Para almacenar energía
+pista: El microcontrolador no puede excitar la puerta directamente.
+paso: La puerta necesita cargar/descargar rápido con cierta corriente.
+paso: El gate driver amplifica y aísla esa señal para conmutar bien.
+```

@@ -307,3 +307,30 @@ Tras tres fallos la cuenta queda `BLOQUEADO`, y el intento siguiente ni siquiera
 **Si no ves eso:** si la contraseña fuerte aparece como adivinada, revisa que no esté en el `DICCIONARIO`. Si el bloqueo no salta, confirma que `max_intentos` es 3 y que `probar` incrementa `self.fallos`.
 
 **Para ir más allá:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Inyección SQL (OWASP)](https://owasp.org/www-community/attacks/SQL_Injection) · [Inyección de comandos (OWASP)](https://owasp.org/www-community/attacks/Command_Injection) · [Hoja de referencia de autenticación (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy9-sqli
+pregunta: ¿Cuál es la defensa correcta contra la inyección SQL?
+texto: consultas parametrizadas
+texto: prepared statements
+pista: Nunca concatenar la entrada en el SQL.
+paso: Concatenar la entrada del usuario permite inyectar SQL.
+paso: Las consultas parametrizadas envían los datos aparte, no como código SQL.
+```
+
+```practica
+id: cy9-credenciales
+pregunta: Ante credenciales débiles, ¿qué medida las frena mejor?
+opciones:
+- Cambiar el puerto
+- [x] Políticas de contraseña fuerte, bloqueo por intentos y MFA
+- Ocultar el formulario
+- Usar HTTP
+pista: Dificultar el adivinado y el ataque por fuerza bruta.
+paso: Una contraseña débil se adivina o se fuerza fácil.
+paso: Contraseñas fuertes, bloqueo por intentos y MFA cierran esa vía.
+```

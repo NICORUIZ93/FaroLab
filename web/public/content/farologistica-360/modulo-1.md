@@ -607,3 +607,33 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 
 1. **Predice:** si comentas el `if (this.conductorId != null)` en `Pedido.java` y corres `./gradlew :pedidos-service:test`, ¿qué prueba exacta de `PedidoAccessTest` debe ponerse en rojo?
 2. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa fallar `devuelve409AlReasignarY404SiConductorNoExiste()` y restaura la línea con `git checkout`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa1-idempotencia
+pregunta: ¿Por qué la creación/actualización de pedidos debe ser idempotente?
+opciones:
+- Para ir más rápido
+- [x] Porque el móvil puede reintentar por mala señal, y no debe duplicar el pedido
+- Para ahorrar disco
+- Por estética
+pista: Reintentos sin duplicar.
+paso: Con mala conexión, el cliente reintenta la misma operación.
+paso: La idempotencia hace que el reintento no cree un segundo pedido.
+```
+
+```practica
+id: fa1-contrato
+pregunta: El "contrato REST" para los clientes define...
+opciones:
+- La base de datos interna
+- [x] Las rutas, formatos de entrada/salida y códigos de estado que web y móvil pueden esperar
+- El diseño visual
+- El pipeline de CI
+pista: Es el acuerdo entre backend y clientes.
+paso: Web y móvil necesitan saber qué pedir y qué recibir.
+paso: El contrato REST fija rutas, formatos y códigos, estable para los clientes.
+```

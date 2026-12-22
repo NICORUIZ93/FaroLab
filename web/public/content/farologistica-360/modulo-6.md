@@ -862,3 +862,33 @@ curl -fsS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key
 
 1. **Predice:** si en `PedidoAccessTest` quitas el token `jwt()` de una prueba que espera `201 Created`, ¿falla con `401` o con `403`?
 2. **Comprueba:** ejecuta `./gradlew :pedidos-service:test`, verifica la diferencia entre **no autenticado (`401`)** y **autenticado sin permiso (`403`)**, y deja el test restaurado.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa6-contrato
+pregunta: Una prueba de CONTRATO verifica que...
+opciones:
+- La base de datos es rápida
+- [x] La API cumple el formato acordado, para que los clientes (web/móvil) no se rompan
+- El servidor tiene memoria
+- El diseño es bonito
+pista: Protege el acuerdo entre backend y clientes.
+paso: Si la API cambia su formato, los clientes fallan.
+paso: La prueba de contrato detecta ese cambio antes de romper a los clientes.
+```
+
+```practica
+id: fa6-ci
+pregunta: Que el pipeline de CI sea "reproducible" significa que...
+opciones:
+- Corre solo una vez
+- [x] Da el mismo resultado en cualquier máquina, con versiones y pasos fijos
+- No usa pruebas
+- Despliega sin probar
+pista: Mismo resultado en todos lados.
+paso: Un pipeline que depende de la máquina da resultados distintos.
+paso: Fijar versiones y pasos lo hace reproducible en cualquier entorno.
+```

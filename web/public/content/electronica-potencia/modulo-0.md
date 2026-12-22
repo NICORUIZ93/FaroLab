@@ -247,3 +247,33 @@ Un filtro pasa-bajos LC de salida en un convertidor Buck tiene \(L = 47\ \mu\tex
 - **8–10 aciertos:** Dominas las bases de circuitos y semiconductores. Avanza al [Módulo 1: Semiconductores de potencia](/curso/electronica-potencia/1).
 - **5–7 aciertos:** Repasa las preguntas falladas con las rutas de retorno indicadas antes de iniciar el Módulo 1.
 - **0–4 aciertos:** Refuerza primero [Circuitos II](/curso/circuitos-ii/0) y Electrónica Analógica.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep0-que
+pregunta: ¿De qué se ocupa la electrónica de potencia?
+opciones:
+- De procesar señales de audio
+- [x] De convertir y controlar energía eléctrica (AC/DC, niveles de voltaje) con alta eficiencia
+- De programar microcontroladores
+- De diseñar antenas
+pista: Convertir y controlar ENERGÍA, no información.
+paso: La electrónica de señal procesa información a baja potencia.
+paso: La de potencia convierte y controla energía (fuentes, inversores) con eficiencia.
+```
+
+```practica
+id: ep0-eficiencia
+pregunta: ¿Por qué los interruptores de potencia trabajan en conmutación (encendido/apagado) y no en zona lineal?
+opciones:
+- Porque es más barato
+- [x] Para minimizar la disipación: en corte no hay corriente y en saturación la caída es mínima
+- Porque es más lento
+- Por estética
+pista: La pérdida es V por I; en los extremos uno de los dos es casi cero.
+paso: En zona lineal hay V e I altos a la vez: mucha pérdida de calor.
+paso: Conmutando, en corte I≈0 y en conducción V≈0, minimizando la disipación.
+```

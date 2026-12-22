@@ -357,3 +357,33 @@ FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
 
 1. **Predice:** si detienes el stack con `docker compose --profile app --profile cloud stop` y luego lo levantas con `up -d`, ¿tienes que volver a correr `bootstrap-cloud-local.sh`?
 2. **Comprueba:** verifica que los volúmenes `postgres-data` y `floci-data` sobreviven intactos a `stop`, y que solo necesitas `bootstrap-cloud-local.sh` después de un `down -v`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa7-observabilidad
+pregunta: Para operar FaroLogística con responsabilidad, ¿qué permite reaccionar a tiempo ante un problema?
+opciones:
+- Solo mirar la app a ojo
+- [x] Logs, métricas y alarmas que avisan cuando algo se sale de lo normal
+- Nada, se espera a que el usuario reclame
+- Reiniciar cada noche
+pista: Observabilidad = ver y ser avisado.
+paso: Sin señales, un fallo se descubre tarde (por el usuario).
+paso: Logs, métricas y alarmas avisan a tiempo para reaccionar.
+```
+
+```practica
+id: fa7-reversion
+pregunta: Al desplegar en AWS con responsabilidad, además de un presupuesto, hay que tener...
+opciones:
+- Más servidores siempre
+- [x] Un plan de reversión (rollback) para volver atrás si el despliegue falla
+- Un solo entorno
+- Acceso root para todos
+pista: Poder deshacer un despliegue malo.
+paso: Un despliegue puede introducir fallos en producción.
+paso: El plan de reversión permite volver a la versión anterior rápido.
+```

@@ -331,3 +331,33 @@ En el primer caso el guardián deja pasar y el escaneo se ejecutaría; en el seg
 **Si no ves eso:** si el guardián siempre deja pasar, revisa que `alcance.txt` tiene un objetivo por línea y que lo comparas con el mismo formato `ip:puerto`. Si `python3` no encuentra `alcance.txt`, confirma que estás en la misma carpeta donde lo creaste.
 
 **Para ir más allá:** [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) · [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) · [Reglas de enfrentamiento en pentest (PTES)](http://www.pentest-standard.org/) · [Documentación de Nmap](https://nmap.org/book/man.html)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy5-alcance
+pregunta: ¿Qué documento autoriza y DELIMITA legalmente qué puedes atacar en un pentest?
+opciones:
+- El informe final
+- [x] El alcance y las reglas de combate (Rules of Engagement) acordados por escrito
+- El escaneo de Nmap
+- La bitácora
+pista: Define qué sí y qué no, antes de empezar.
+paso: Atacar fuera de lo autorizado es ilegal.
+paso: El alcance y las reglas de combate fijan por escrito los límites permitidos.
+```
+
+```practica
+id: cy5-lab
+pregunta: ¿Por qué el laboratorio víctima debe estar AISLADO de la red real?
+opciones:
+- Para ir más rápido
+- [x] Para no afectar sistemas de producción ni a terceros al practicar explotación
+- Para ahorrar memoria
+- Por estética
+pista: La explotación puede causar daño.
+paso: Practicar exploits contra producción puede tumbar servicios reales.
+paso: Un laboratorio aislado contiene cualquier daño al propio entorno.
+```

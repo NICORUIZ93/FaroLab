@@ -159,3 +159,29 @@ Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecu
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Caps. 1, 2 y 4).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 1).
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Cap. 4: *Switch Realization*).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep1-sic
+pregunta: ¿Qué ventaja dan los semiconductores de banda ancha (SiC/GaN) frente al silicio?
+opciones:
+- Son más baratos
+- [x] Conmutan más rápido y soportan mayor temperatura y voltaje, con menos pérdidas
+- Pesan menos
+- No necesitan disipador nunca
+pista: "Wide bandgap": mejores prestaciones eléctricas y térmicas.
+paso: El silicio tiene límites de temperatura, voltaje y velocidad.
+paso: SiC/GaN conmutan más rápido y aguantan más, reduciendo pérdidas y tamaño.
+```
+
+```practica
+id: ep1-igbt
+pregunta: Para alta potencia y frecuencias moderadas, ¿qué dispositivo combina fácil manejo de puerta y baja caída en conducción?
+texto: IGBT
+pista: Mezcla lo mejor del MOSFET (puerta) y del BJT (conducción).
+paso: El MOSFET brilla en alta frecuencia; el BJT, en conducción.
+paso: El IGBT combina puerta de MOSFET con baja caída, ideal en alta potencia.
+```

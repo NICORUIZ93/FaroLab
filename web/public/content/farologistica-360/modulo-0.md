@@ -311,3 +311,33 @@ Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazar�
 
 1. **Predice:** si detienes Docker Desktop y corres `docker ps`, ¿falla Java o falla el demonio de contenedores?
 2. **Prueba:** ejecuta `docker info >/dev/null && echo "Docker activo"`; luego verifica qué pasa si cambias el puerto `:8081` en un solo archivo sin actualizar el resto (el portal no encontrará la API).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa0-acceso
+pregunta: ¿Por qué se definen "límites de acceso" por tipo de usuario (operador, conductor) desde el inicio?
+opciones:
+- Por estética
+- [x] Para que cada rol vea y haga solo lo que le corresponde (mínimo privilegio)
+- Para ir más rápido
+- Para usar menos base de datos
+pista: Un conductor no debe ver el panel de operaciones completo.
+paso: Dar a todos acceso total es un riesgo.
+paso: Definir límites por rol aplica el mínimo privilegio desde el diseño.
+```
+
+```practica
+id: fa0-ciclo
+pregunta: Definir el "ciclo de vida de un pedido" (sus estados y transiciones) sirve para...
+opciones:
+- Decorar la documentación
+- [x] Acordar un modelo común y validar qué transiciones son legales (no saltarse estados)
+- Elegir el color de la app
+- Nada
+pista: Los estados ordenan toda la lógica.
+paso: Sin estados claros, cada parte interpreta el pedido distinto.
+paso: El ciclo de vida fija los estados y qué transiciones se permiten.
+```

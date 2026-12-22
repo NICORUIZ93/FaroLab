@@ -120,3 +120,30 @@ Antes de intentar reconstruir \(F\), siempre aplica primero la prueba \(M_y = N_
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 2.4, los ejercicios de verificación de exactitud y de solución por función potencial. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: edo4-exacta
+pregunta: ¿Es exacta la ecuación \((2xy)\,dx + (x^{2}+1)\,dy = 0\)?
+opciones:
+- No
+- [x] Sí, porque \(\partial M/\partial y = \partial N/\partial x = 2x\)
+- Solo si \(x=0\)
+- Faltan datos
+pista: Una ecuación es exacta si \(\partial M/\partial y = \partial N/\partial x\).
+paso: \(M=2xy\Rightarrow \partial M/\partial y = 2x\).
+paso: \(N=x^{2}+1\Rightarrow \partial N/\partial x = 2x\); coinciden, es exacta.
+```
+
+```practica
+id: edo4-potencial
+pregunta: Para esa ecuación exacta, la función potencial es \(F(x,y)=x^{2}y+y+C\). ¿Cuánto vale \(F(1,2)\) con \(C=0\)?
+respuesta: 4
+tolerancia: 0
+pista: Sustituye \(x=1,\ y=2\).
+paso: \(F=x^{2}y+y = (1)(2)+2\).
+paso: \(=2+2=4\).
+```

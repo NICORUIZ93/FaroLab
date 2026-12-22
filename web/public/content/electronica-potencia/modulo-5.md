@@ -135,3 +135,27 @@ Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Caps. 2, 3 y 8).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 6).
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 5).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep5-boost
+pregunta: Un convertidor Boost con \(V_{in}=12\) V y \(D=0.5\) entrega \(V_{out}=V_{in}/(1-D)\) = ... (V)
+respuesta: 24
+tolerancia: 1%
+pista: \(V_{out}=V_{in}/(1-D)\).
+paso: \(V_{out}=12/(1-0.5)=12/0.5\).
+paso: Da 24 V.
+```
+
+```practica
+id: ep5-buckboost
+pregunta: Un Buck-Boost con \(V_{in}=10\) V y \(D=0.6\) da \(|V_{out}|=V_{in}\,D/(1-D)\) = ... (V)
+respuesta: 15
+tolerancia: 2%
+pista: \(|V_{out}|=V_{in}\,D/(1-D)\).
+paso: \(=10\times 0.6/(1-0.6)=6/0.4\).
+paso: Da 15 V (con polaridad invertida).
+```

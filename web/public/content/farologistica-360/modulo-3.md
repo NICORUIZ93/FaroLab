@@ -1201,3 +1201,33 @@ Application bundle generation complete. [1.716 seconds]
 
 1. **Predice:** si en `auth.interceptor.ts` cambias temporalmente el prefijo `/api` por `/otro`, ¿qué código HTTP devolverá el backend al cargar el portal?
 2. **Comprueba:** corre `npm --prefix web run test:farologistica` tras el cambio, observa el fallo controlado y revierte la línea para volver a verde.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fa3-estados
+pregunta: Un tablero profesional debe manejar SIEMPRE tres estados de la UI. ¿Cuáles?
+opciones:
+- Rojo, verde, azul
+- [x] Cargando, error y vacío (además del estado con datos)
+- Inicio, medio, fin
+- Alta, media, baja
+pista: Nunca dejar la pantalla en blanco.
+paso: Una petición puede estar cargando, fallar o no traer datos.
+paso: La UI muestra cargando, error o vacío según el caso, no una pantalla en blanco.
+```
+
+```practica
+id: fa3-a11y
+pregunta: Para accesibilidad en el tablero, ¿qué es imprescindible?
+opciones:
+- Muchos colores
+- [x] HTML semántico, contraste suficiente y navegación por teclado
+- Animaciones
+- Imágenes grandes
+pista: Que lo use cualquiera, también con teclado o lector.
+paso: Un tablero inaccesible excluye a parte de los usuarios.
+paso: Semántica, contraste y teclado lo hacen usable para todos.
+```

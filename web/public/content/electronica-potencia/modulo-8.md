@@ -126,3 +126,33 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson (Cap. 6).
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill (Cap. 8).
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer (Cap. 4).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ep8-inversor
+pregunta: ¿Qué hace un inversor?
+opciones:
+- Convierte AC en DC
+- [x] Convierte DC en AC (por ejemplo, de una batería a 120/230 V alternos)
+- Sube la frecuencia de red
+- Rectifica
+pista: Lo contrario de un rectificador.
+paso: El rectificador va de AC a DC.
+paso: El inversor va de DC a AC, generando una onda alterna.
+```
+
+```practica
+id: ep8-spwm
+pregunta: La modulación SPWM (PWM senoidal) sirve para que la salida del inversor...
+opciones:
+- Sea DC pura
+- [x] Se aproxime a una senoidal, concentrando los armónicos en frecuencias altas fáciles de filtrar
+- Tenga más armónicos bajos
+- No necesite filtro
+pista: Compara una senoidal con una portadora triangular.
+paso: Una onda cuadrada tiene muchos armónicos de baja frecuencia.
+paso: SPWM empuja los armónicos a alta frecuencia, filtrables, dejando una senoidal limpia.
+```
