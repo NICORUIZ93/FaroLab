@@ -719,3 +719,34 @@ Entiende cada pieza antes de seguir:
 **Si no ves eso:** `cannot find symbol: class PedidoMapperImpl` en la prueba → compila primero (`./gradlew compileJava`) para que exista el archivo generado. Las pruebas dan `NullPointerException` → faltaba `new PedidoMapperImpl()`: el campo `mapper` de la prueba no lo inyecta nadie.
 
 **Para ir más allá:** [Documentación de MapStruct](https://mapstruct.org/documentation/stable/reference/html/) · [Integración con Lombok](https://mapstruct.org/faq/#can-i-use-mapstruct-together-with-project-lombok) · [lombok-mapstruct-binding](https://github.com/projectlombok/lombok-mapstruct-binding)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb25-mapstruct
+pregunta: ¿Qué hace MapStruct?
+opciones:
+- Mapea URLs a controladores
+- [x] Genera en compilación el código que convierte un objeto en otro (p. ej. entidad a DTO)
+- Conecta a Kafka
+- Cachea respuestas
+pista: Evita escribir a mano la copia campo por campo.
+paso: Convertir entidad a DTO a mano es tedioso y propenso a errores.
+paso: MapStruct genera ese mapeo en compilación, con seguridad de tipos.
+```
+
+```practica
+id: sb25-compilacion
+pregunta: Una ventaja de MapStruct frente a mapear por reflexión en tiempo de ejecución es...
+opciones:
+- Que es más lento
+- [x] Que el código se genera en compilación: es rápido y los errores se ven al compilar
+- Que no necesita DTOs
+- Que usa menos clases
+pista: Lo que falla, falla al compilar, no en producción.
+paso: La reflexión en runtime es más lenta y esconde errores hasta ejecutar.
+paso: MapStruct genera código normal en compilación: veloz y verificado.
+```

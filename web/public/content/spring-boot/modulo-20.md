@@ -747,3 +747,34 @@ Esa es la lección del capítulo: la validación atrapa los errores *de forma* (
 **Si no ves eso:** `port is already allocated` → ya tienes otro programa en el 11434 (por ejemplo, Ollama instalado directamente): ciérralo o cambia el puerto del contenedor y la propiedad `reparto.ollama.url`. `model "qwen2.5:0.5b" not found` → no terminó el `pull`. Respuestas muy lentas la primera vez → el modelo se está cargando en memoria; si pasan de 8 segundos el servicio responde con la regla, que es justo el diseño.
 
 **Para ir más allá:** [Documentación de Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md) · [Los 10 riesgos principales para aplicaciones con LLM (OWASP)](https://owasp.org/www-project-top-10-for-large-language-model-applications/) · [RestClient en Spring](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb20-ollama
+pregunta: ¿Qué permite Ollama en este capítulo?
+opciones:
+- Desplegar en la nube
+- [x] Ejecutar modelos LLM en tu propia máquina (local), sin enviar datos a un tercero
+- Cifrar la base de datos
+- Generar entidades JPA
+pista: "Local": el modelo corre en tu equipo.
+paso: Usar un LLM en la nube envía los datos a un proveedor.
+paso: Ollama corre el modelo localmente, manteniendo los datos en casa.
+```
+
+```practica
+id: sb20-springai
+pregunta: Spring AI aporta...
+opciones:
+- Un modelo propio de IA
+- [x] Una abstracción común para hablar con distintos modelos (Ollama, OpenAI) desde Spring
+- Una base de datos vectorial obligatoria
+- Un servidor web
+pista: Una API uniforme por encima de varios proveedores.
+paso: Cada proveedor de IA tiene su propio cliente.
+paso: Spring AI unifica el acceso para no acoplarte a uno.
+```

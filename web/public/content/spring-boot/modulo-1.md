@@ -1262,3 +1262,31 @@ La prueba pasa y la aplicación arranca con el perfil `dev`. Este es el proyecto
 4. Arranca con el perfil `dev` y ejecuta `curl -s localhost:8080/pedidos`. Debes ver: los dos pedidos con la hora, como `"Pedido 1: Ana Gómez (22:59)"`.
 
 **Si no ves eso:** la prueba no muestra `PASSED` ni `FAILED` → falta el bloque `testLogging` dentro de `tasks.withType<Test>`. Con `@Service` puesto sigue fallando → falta `import org.springframework.stereotype.Service`; sin él la clase no compila.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb1-ioc
+pregunta: Con Inversión de Control (IoC), ¿quién crea y conecta los objetos (beans)?
+opciones:
+- Tú, con new en cada clase
+- [x] El contenedor de Spring, que los crea e inyecta donde se necesitan
+- La base de datos
+- El navegador
+pista: "Inversión": dejas de crear tú los objetos.
+paso: Sin IoC, cada clase crea sus dependencias con new y queda acoplada.
+paso: Con IoC, el contenedor las crea y las inyecta.
+```
+
+```practica
+id: sb1-component
+pregunta: ¿Qué anotación marca una clase para que Spring la gestione como bean automáticamente?
+texto: @Component
+texto: Component
+pista: También existen sus variantes @Service y @Repository.
+paso: Spring escanea el paquete buscando clases anotadas.
+paso: @Component (y sus especializaciones) las registra como beans.
+```

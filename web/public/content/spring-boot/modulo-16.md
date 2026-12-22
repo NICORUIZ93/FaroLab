@@ -560,3 +560,34 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 **Si no ves eso:** el origen ajeno da `101` con la lista cerrada → olvidaste reiniciar la aplicación después de cambiar la configuración. En producción la lista debe tener los dominios reales con `https`, nunca `*`.
 
 **Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb16-websocket
+pregunta: Un WebSocket (con STOMP) se diferencia de HTTP normal en que...
+opciones:
+- Es más lento
+- [x] Mantiene un canal bidireccional abierto: el servidor puede empujar mensajes al cliente
+- Solo sirve imágenes
+- No necesita servidor
+pista: Doble vía y persistente.
+paso: HTTP es pregunta-respuesta y se cierra.
+paso: El WebSocket deja un canal abierto donde el servidor también empuja.
+```
+
+```practica
+id: sb16-stomp
+pregunta: STOMP sobre WebSocket aporta...
+opciones:
+- Cifrado
+- [x] Un protocolo de mensajería con destinos (suscribirse a /topic/...) sobre el canal
+- Persistencia en base de datos
+- Balanceo de carga
+pista: Da estructura de "temas" al canal crudo.
+paso: Un WebSocket crudo solo pasa bytes.
+paso: STOMP añade destinos y suscripciones, como una mensajería.
+```

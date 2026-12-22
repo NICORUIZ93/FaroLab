@@ -791,3 +791,31 @@ Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0
 3. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
 
 **Si no ves eso:** sigue `The iss claim is not valid` → reiniciaste solo una aplicación o el token es viejo; reinicia las dos y pide un token nuevo. Sale con `/` al final en un lado y sin ella en el otro → copia el `issuer` exacto del documento de descubrimiento.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb21-preauthorize
+pregunta: ¿Qué anotación autoriza un método según el rol o permiso del usuario?
+texto: @PreAuthorize
+texto: PreAuthorize
+pista: Se evalúa ANTES de ejecutar el método.
+paso: La seguridad por método evita repetir checks en el código.
+paso: @PreAuthorize("hasRole('ADMIN')") bloquea el método si no cumple.
+```
+
+```practica
+id: sb21-jwt
+pregunta: Con JWT, el servidor valida al usuario en cada petición...
+opciones:
+- Consultando la base de datos siempre
+- [x] Verificando la firma del token, sin guardar sesión en el servidor (stateless)
+- Pidiendo la contraseña otra vez
+- Con una cookie de sesión obligatoria
+pista: El token lleva la identidad firmada.
+paso: El token firmado viaja en cada petición.
+paso: El servidor verifica la firma sin mantener estado de sesión.
+```

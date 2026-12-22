@@ -812,3 +812,30 @@ Una sola letra de diferencia (`guia` en vez de `guias`) y la respuesta es un `40
 **Si no ves eso:** el primer caso da `200` sin `package-info.java` → el servidor sigue corriendo la versión anterior; detén y arranca otra vez. Para ver la causa real de un `Server` fault, mira `../app.log`: Spring-WS registra la excepción completa. Cuando algo «no responde» en SOAP, compara letra por letra el espacio de nombres del sobre con el del `.xsd`.
 
 **Para ir más allá:** [Documentación de Spring Web Services](https://docs.spring.io/spring-ws/docs/current/reference/html/) · [Especificación SOAP 1.1 (faults)](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383507)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb19-soap
+pregunta: Un servicio SOAP define su contrato (operaciones y tipos) en un documento...
+texto: WSDL
+pista: Web Services Description Language.
+paso: SOAP es un protocolo basado en XML.
+paso: Su contrato formal se describe en un WSDL.
+```
+
+```practica
+id: sb19-cuando-soap
+pregunta: Hoy, ¿cuándo te toparás con SOAP?
+opciones:
+- En APIs nuevas y modernas
+- [x] Al integrarte con sistemas antiguos o empresariales (bancos, gobierno) que aún lo usan
+- En aplicaciones móviles nuevas
+- En GraphQL
+pista: Es tecnología heredada, pero vigente en ciertos sectores.
+paso: Las APIs nuevas usan REST o GraphQL.
+paso: SOAP persiste en sistemas legados empresariales que hay que integrar.
+```

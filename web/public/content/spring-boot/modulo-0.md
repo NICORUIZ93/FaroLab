@@ -654,3 +654,34 @@ Las dos copias responden: una en el 8080 y otra en el 8081. En el capítulo 1 ve
 4. Detén las dos copias con `Ctrl+C`. Debes ver: que `curl -s localhost:8080/hola` ya no responde.
 
 **Si no ves eso:** el error sale aunque no tienes otra terminal abierta → quedó un `bootRun` vivo en una pestaña o en el IDE; ciérralo allí. El puerto sigue en `8080` → escribiste `--args` sin las comillas simples; cópialo igual al ejemplo.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb0-autoconfig
+pregunta: ¿Qué hace que Spring Boot configure gran parte de la aplicación por ti según las dependencias presentes?
+opciones:
+- Un archivo XML enorme
+- [x] La autoconfiguración (auto-configuration)
+- Escribir cada bean a mano
+- El compilador de Java
+pista: Boot "asume" configuración sensata según lo que encuentra en el classpath.
+paso: Spring puro exige configurar casi todo a mano.
+paso: Spring Boot detecta las dependencias y autoconfigura valores por defecto.
+```
+
+```practica
+id: sb0-starter
+pregunta: Una dependencia como spring-boot-starter-web, ¿qué es?
+opciones:
+- Un servidor externo
+- [x] Un "starter": un paquete que agrupa las dependencias típicas de una tarea
+- Un plugin de Gradle
+- Un archivo de configuración
+pista: Agrupa librerías que normalmente van juntas.
+paso: Sin starters habría que listar muchas librerías compatibles a mano.
+paso: Un starter las agrupa (web, JSON, servidor) en una sola dependencia.
+```

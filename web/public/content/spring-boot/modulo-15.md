@@ -927,3 +927,31 @@ El reporte queda vacío y la consulta trae el teléfono. Regla: cada campo del e
 3. Agrega `telefono` al record y al repositorio, reinicia y repite la consulta. Debes ver: `Unmapped fields: {}` en el log y `"conductor":{"nombre":"Jorge Díaz","telefono":"3001234567"}`.
 
 **Si no ves eso:** sigue el `FieldUndefined` → el campo quedó en otro tipo del esquema (por ejemplo en `Pedido`) o no reiniciaste. Sigue el error de `non null type` → el campo del record se llama distinto del esquema (`telefono`, sin tilde ni mayúsculas), o el repositorio no llena el teléfono.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb15-graphql
+pregunta: ¿Qué ventaja clave tiene GraphQL frente a REST para el cliente?
+opciones:
+- Es más seguro por defecto
+- [x] El cliente pide exactamente los campos que necesita, en una sola consulta
+- No usa HTTP
+- No necesita servidor
+pista: Evita traer de más (overfetching) o hacer muchas llamadas.
+paso: En REST, un endpoint devuelve una forma fija de datos.
+paso: En GraphQL el cliente especifica los campos y los trae en una consulta.
+```
+
+```practica
+id: sb15-schema
+pregunta: En GraphQL, el contrato que define tipos y consultas disponibles se llama...
+texto: schema
+texto: esquema
+pista: Es el "esquema" del API.
+paso: El servidor declara qué tipos y operaciones existen.
+paso: Ese contrato es el schema de GraphQL.
+```

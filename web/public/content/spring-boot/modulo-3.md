@@ -1064,3 +1064,34 @@ Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: u
 3. Consulta `flyway_schema_history` con el comando del Ejemplo 2. Debes ver: `1 | crear pedidos | t` y `2 | indice estado | t`.
 
 **Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb3-params
+pregunta: Con JdbcClient, para evitar SQL Injection, los datos del usuario se pasan como...
+opciones:
+- Texto concatenado en el SQL
+- [x] Parámetros (placeholders), no concatenados en la cadena SQL
+- Comentarios
+- Variables globales
+pista: Nunca pegar la entrada del usuario dentro del SQL.
+paso: Concatenar la entrada permite inyectar SQL malicioso.
+paso: Los parámetros se envían aparte, así el texto nunca se interpreta como SQL.
+```
+
+```practica
+id: sb3-jdbcclient
+pregunta: JdbcClient frente a un ORM como JPA, ¿qué ofrece?
+opciones:
+- Mapeo automático de entidades
+- [x] Control directo del SQL que escribes tú, con una API fluida
+- Migraciones automáticas
+- Caché de segundo nivel
+pista: Es SQL directo, no mapeo objeto-relacional.
+paso: JPA genera el SQL por ti a partir de entidades.
+paso: JdbcClient te deja escribir el SQL y mapear el resultado a mano.
+```

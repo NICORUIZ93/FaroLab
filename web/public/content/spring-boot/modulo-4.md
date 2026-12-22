@@ -2084,3 +2084,31 @@ Responde bien con una consulta para los conductores. Regla práctica: recorre la
 3. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `"conductor":"Carlos Rojas"`.
 
 **Si no ves eso:** el error no sale en el paso 1 → `open-in-view` no está en `false` en `application.yml`, y la sesión sigue abierta; revísalo (tema 2). Sigue el `500` después del arreglo → el `import` de `@Transactional` es de `jakarta.transaction` y no de `org.springframework.transaction.annotation`; cámbialo.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb4-jparepository
+pregunta: Al extender JpaRepository, ¿de dónde salen métodos como findByEmail(...) sin que los implementes?
+opciones:
+- De copiar y pegar
+- [x] Spring Data los deriva del NOMBRE del método en tiempo de ejecución
+- De la base de datos
+- De un archivo XML
+pista: El nombre del método describe la consulta.
+paso: Spring Data analiza el nombre findByEmail.
+paso: Genera la consulta "where email = ?" automáticamente.
+```
+
+```practica
+id: sb4-entity
+pregunta: ¿Qué anotación marca una clase como entidad persistente de JPA?
+texto: @Entity
+texto: Entity
+pista: Representa una tabla.
+paso: JPA mapea clases a tablas.
+paso: @Entity marca la clase; @Id marca su clave primaria.
+```

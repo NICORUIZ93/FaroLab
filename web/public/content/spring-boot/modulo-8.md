@@ -1450,3 +1450,31 @@ BUILD SUCCESSFUL in 8s
 3. Ejecuta `./gradlew test --tests PedidoControllerTest`. Debes ver: `6 tests completed, 6 failed` con `No qualifying bean of type 'co.reparto.api.pedido.PedidoLoteService'`; agrega el mock del Ejemplo 3, repite y debes ver `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb8-scheduled
+pregunta: ¿Qué anotación ejecuta un método de forma periódica (una tarea programada)?
+texto: @Scheduled
+texto: Scheduled
+pista: Acepta fixedRate o una expresión cron.
+paso: Una tarea periódica no la dispara una petición.
+paso: @Scheduled la ejecuta según un intervalo o un cron.
+```
+
+```practica
+id: sb8-aop
+pregunta: La Programación Orientada a Aspectos (AOP) sirve para...
+opciones:
+- Acelerar la base de datos
+- [x] Aplicar lógica transversal (logging, métricas, seguridad) sin repetirla en cada método
+- Reemplazar los controladores
+- Generar entidades
+pista: "Transversal": cruza muchas clases.
+paso: Repetir logging en cada método ensucia el código.
+paso: Un aspecto lo aplica alrededor de los métodos, sin tocarlos.
+```

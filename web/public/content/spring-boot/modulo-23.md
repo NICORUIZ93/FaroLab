@@ -759,3 +759,34 @@ Si alguien borra `application-prod.properties` por error, esta prueba falla ante
 **Si no ves eso:** el perfil `prod` no se activa → el nombre del archivo debe ser exactamente `application-prod.properties` y la variable `SPRING_PROFILES_ACTIVE` debe estar en el mismo comando que arranca la aplicación. Aparece `profile is active: "prod"` en `../prod.log` cuando sí se activó.
 
 **Para ir más allá:** [Documentación de springdoc-openapi](https://springdoc.org/) · [Especificación OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) · [Swagger UI](https://swagger.io/tools/swagger-ui/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb23-openapi
+pregunta: ¿Qué genera Swagger UI a partir de OpenAPI en una API Spring?
+opciones:
+- La base de datos
+- [x] Documentación interactiva donde se pueden probar los endpoints desde el navegador
+- El código de los controladores
+- Las entidades JPA
+pista: Documentación "viva" que se prueba en el navegador.
+paso: OpenAPI describe la API en un formato estándar.
+paso: Swagger UI lo muestra como documentación navegable y probable.
+```
+
+```practica
+id: sb23-viva
+pregunta: ¿Por qué se llama documentación "viva"?
+opciones:
+- Porque tiene animaciones
+- [x] Porque se genera del código real, así no se desactualiza como un documento aparte
+- Porque la escribe un humano cada día
+- Porque usa IA
+pista: Nace del código, no de un Word paralelo.
+paso: Un documento manual se desactualiza cuando el código cambia.
+paso: La doc viva se genera del código, siempre reflejando la API real.
+```

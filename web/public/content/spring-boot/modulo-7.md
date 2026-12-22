@@ -1630,3 +1630,31 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 3. Manda el `POST` con `{"configuredLevel":"DEBUG"}` del Ejemplo 2 y consulta otra vez. Debes ver: `HTTP/1.1 204` y después `{"configuredLevel":"DEBUG","effectiveLevel":"DEBUG"}`, sin reiniciar.
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb7-configprops
+pregunta: Para leer un grupo de propiedades de configuración en un objeto tipado, ¿qué anotación usas?
+texto: @ConfigurationProperties
+texto: ConfigurationProperties
+pista: Enlaza un prefijo de properties a los campos de una clase.
+paso: @Value lee una propiedad suelta.
+paso: @ConfigurationProperties enlaza un grupo entero a un objeto tipado.
+```
+
+```practica
+id: sb7-actuator
+pregunta: ¿Qué módulo expone endpoints de salud, métricas e información de la app (observabilidad)?
+opciones:
+- Spring Data
+- [x] Spring Boot Actuator
+- Spring Security
+- Lombok
+pista: /actuator/health es su endpoint más conocido.
+paso: Observabilidad = ver el estado de la app desde afuera.
+paso: Actuator expone health, metrics e info listos para monitoreo.
+```

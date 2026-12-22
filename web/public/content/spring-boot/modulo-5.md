@@ -834,3 +834,31 @@ Las doce pruebas pasan. Este es el proyecto con el que empieza el capítulo 6, d
 3. Ejecuta `./gradlew test`. Debes ver: doce líneas `PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** al agregar el mock sigue el mismo error → el campo es del tipo equivocado (por ejemplo `ConductorRepository`); debe ser `ConductorService`. Fallan las pruebas con base de datos → Docker está cerrado; ábrelo y repite.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb5-slice
+pregunta: Para probar SOLO la capa web sin levantar toda la aplicación, ¿qué anotación usas?
+texto: @WebMvcTest
+texto: WebMvcTest
+pista: Es una "slice test" (prueba de rebanada).
+paso: @SpringBootTest levanta todo el contexto (lento).
+paso: @WebMvcTest carga solo la capa web, más rápido y enfocado.
+```
+
+```practica
+id: sb5-springboottest
+pregunta: @SpringBootTest, ¿qué levanta?
+opciones:
+- Solo un controlador
+- [x] El contexto completo de la aplicación (integración real)
+- Nada, es un mock
+- Solo la base de datos
+pista: Es la prueba de integración más amplia.
+paso: Las slice tests cargan una parte.
+paso: @SpringBootTest arranca todo el contexto para pruebas de integración.
+```

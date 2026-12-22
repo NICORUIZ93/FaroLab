@@ -939,3 +939,31 @@ La respuesta vuelve en milisegundos y el SMS sale en `task-1`. La regla para rec
 2. Crea `AvisoService.java`, guarda el listener del ejemplo 2, reinicia y repite. Debes ver: un `real` de menos de un segundo y `Enviando SMS…` en el hilo `task-1`.
 
 **Si no ves eso:** si en el paso 2 sigue tardando 2 segundos, el listener todavía llama a su propio método: debe llamar a `avisos.enviarSms(evento)`, el bean que recibe por constructor.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb10-async
+pregunta: ¿Qué anotación hace que un método se ejecute en otro hilo, sin bloquear al que lo llamó?
+texto: @Async
+texto: Async
+pista: Requiere habilitar el soporte asíncrono.
+paso: Un método normal corre en el hilo que lo llama y lo bloquea.
+paso: @Async lo ejecuta en un hilo aparte y devuelve el control enseguida.
+```
+
+```practica
+id: sb10-carrera
+pregunta: Cuando dos hilos cambian el mismo dato a la vez sin control, ocurre...
+opciones:
+- Un error de compilación
+- [x] Una condición de carrera (race condition): el resultado depende del orden y puede corromperse
+- Más velocidad siempre
+- Nada
+pista: El resultado se vuelve impredecible.
+paso: Sin sincronización, dos hilos leen y escriben pisándose.
+paso: Eso es una condición de carrera y produce datos incorrectos.
+```

@@ -1166,3 +1166,34 @@ Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos 
 3. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
 
 **Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb27-integra
+pregunta: El proyecto final integra las piezas del curso. ¿Qué capa NO debe depender de Spring ni de la base de datos?
+opciones:
+- El controlador web
+- [x] El dominio (las reglas de negocio)
+- El adaptador de persistencia
+- La configuración
+pista: El núcleo se mantiene independiente del framework.
+paso: Controladores y adaptadores son infraestructura y sí usan Spring.
+paso: El dominio queda limpio, para probarse y evolucionar sin atarse al framework.
+```
+
+```practica
+id: sb27-stateless
+pregunta: Para que una API REST escale horizontalmente (varias instancias), conviene que sea...
+opciones:
+- Con sesión guardada en memoria del servidor
+- [x] Stateless: no guardar estado de sesión en el servidor (p. ej. usar JWT)
+- Con una sola instancia
+- Sin seguridad
+pista: Si no hay estado pegado a una instancia, cualquier instancia atiende.
+paso: La sesión en memoria ata al usuario a una instancia concreta.
+paso: Sin estado (stateless), cualquier instancia atiende cualquier petición.
+```

@@ -1485,3 +1485,34 @@ Las 15 pruebas del capítulo 5 siguen en verde. `@ServiceConnection(name = "redi
 3. Agrega las dependencias y los contenedores de `TestcontainersConfiguration` y ejecuta `./gradlew test` (con Docker encendido). Debes ver: `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si el error sigue repitiéndose, la propiedad `spring.deserializer.value.delegate.class` quedó fuera de `properties` o mal escrita. Si la aplicación no arranca, revisa el nombre completo `org.springframework.kafka.support.serializer.JacksonJsonDeserializer`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb12-topic
+pregunta: En Apache Kafka, los mensajes se publican en...
+opciones:
+- Tablas
+- [x] Topics (temas), de los que leen los grupos de consumidores
+- Archivos CSV
+- Vistas SQL
+pista: Es la unidad de organización de Kafka.
+paso: Un productor escribe en un topic con nombre.
+paso: Los grupos de consumidores leen de ese topic.
+```
+
+```practica
+id: sb12-grupo
+pregunta: Dentro del MISMO grupo de consumidores, cada mensaje de un topic lo procesa...
+opciones:
+- Todos los consumidores
+- [x] Una sola instancia del grupo (reparto de carga)
+- Ninguno
+- El productor
+pista: Mismo grupo = reparto; grupos distintos = todos reciben.
+paso: Dentro de un grupo, Kafka reparte las particiones entre instancias.
+paso: Así cada mensaje lo procesa una sola instancia del grupo.
+```

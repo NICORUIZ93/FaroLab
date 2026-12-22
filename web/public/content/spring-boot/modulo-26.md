@@ -763,3 +763,34 @@ Por eso el gancho es una comodidad y la integración continua es la garantía: u
 **Si no ves eso:** `git: command not found` → instala Git. `src refspec main does not match any` → no hiciste ningún commit antes del `push`. Si el gancho no se ejecuta, revisa que `.git/hooks/pre-push` exista y tenga permiso de ejecución.
 
 **Para ir más allá:** [Spotless para Gradle](https://github.com/diffplug/spotless/tree/main/plugin-gradle) · [Checkstyle: lista de reglas](https://checkstyle.org/checks.html) · [SonarCloud con Gradle](https://docs.sonarsource.com/sonarqube-cloud/advanced-setup/ci-based-analysis/sonarscanner-for-gradle/) · [GitHub Actions: setup-java](https://github.com/actions/setup-java)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb26-spotless
+pregunta: En un pipeline de CI, ¿para qué sirven herramientas como Spotless o Checkstyle?
+opciones:
+- Desplegar a producción
+- [x] Verificar automáticamente el formato y el estilo del código, y fallar si no cumplen
+- Ejecutar la base de datos
+- Generar documentación
+pista: Guardianes automáticos de estilo.
+paso: Revisar estilo a mano en cada PR es lento e inconsistente.
+paso: Spotless/Checkstyle lo verifican en CI y bloquean lo que no cumple.
+```
+
+```practica
+id: sb26-sonar
+pregunta: SonarQube aporta en CI...
+opciones:
+- Un servidor web
+- [x] Análisis de calidad: bugs, vulnerabilidades, code smells y cobertura, con un umbral que puede fallar el build
+- Una base de datos
+- Un cliente HTTP
+pista: Mide la salud del código y pone una puerta de calidad.
+paso: Analiza el código buscando bugs, vulnerabilidades y smells.
+paso: Si no pasa el umbral (quality gate), hace fallar el pipeline.
+```

@@ -1430,3 +1430,28 @@ BUILD SUCCESSFUL in 11s
 4. Ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** en Windows (PowerShell) el JSON llega roto → escribe `curl.exe` y comillas dobles escapadas, o usa Git Bash, como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb2-mapping
+pregunta: ¿Qué anotación mapea un método a una petición HTTP GET?
+texto: @GetMapping
+texto: GetMapping
+pista: Hay una por verbo HTTP: GET, POST, PUT, DELETE.
+paso: @RequestMapping es genérica; las específicas son más claras.
+paso: @GetMapping atiende peticiones GET en una ruta.
+```
+
+```practica
+id: sb2-restcontroller
+pregunta: ¿Qué anotación hace que los métodos devuelvan el cuerpo de la respuesta (JSON) en vez de una vista?
+texto: @RestController
+texto: RestController
+pista: Combina @Controller y @ResponseBody.
+paso: @Controller devuelve nombres de vista.
+paso: @RestController escribe el valor devuelto directo en el cuerpo (JSON).
+```

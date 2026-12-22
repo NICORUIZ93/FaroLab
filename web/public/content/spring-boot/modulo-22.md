@@ -1116,3 +1116,34 @@ Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con ev
 3. Arranca y crea el pedido de Marta Ríos con `"pesoKg":3`. Debes ver: `Aviso para Marta Ríos: Tu pedido 1 fue creado. Tarifa: $11000`.
 
 **Si no ves eso:** sigue el error de `non-exposed type` → quedó un `import co.reparto.api.pedido.internal…` en `AvisoDePedidos`; bórralo. No compila `PedidoModuloTest` → la llamada a `crear` aún tiene dos argumentos; agrega el peso (`2`).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb22-modulith
+pregunta: Spring Modulith ayuda a...
+opciones:
+- Partir la app en microservicios desde el día uno
+- [x] Organizar un monolito en módulos con fronteras claras y verificables
+- Eliminar la base de datos
+- Reemplazar Gradle
+pista: Un "monolito modular": las ventajas del monolito con orden interno.
+paso: Un monolito sin fronteras se vuelve un enredo.
+paso: Modulith define módulos y verifica que no se violen sus límites.
+```
+
+```practica
+id: sb22-jar
+pregunta: Spring Boot empaqueta la app para desplegar como...
+opciones:
+- Un conjunto de archivos sueltos
+- [x] Un JAR ejecutable autocontenido (con el servidor embebido)
+- Un WAR obligatorio en un servidor externo
+- Un contenedor Docker siempre
+pista: java -jar app.jar y listo.
+paso: Boot embebe el servidor (Tomcat) dentro del JAR.
+paso: Se despliega con java -jar, sin instalar un servidor aparte.
+```

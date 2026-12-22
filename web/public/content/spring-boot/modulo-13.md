@@ -1245,3 +1245,34 @@ La nueva instancia leyó las 5 líneas otra vez y la tabla sigue con 6 pedidos, 
 3. Cambia el escritor para que no duplique y ejecuta con `archivo=data/pedidos-dic.csv fecha=2026-12-09`. Debes ver: `cargarPedidos: leídos=5 filtrados=1 escritos=4 commits=2` y la lista con los mismos 6 pedidos, sin duplicados.
 
 **Si no ves eso:** con `fecha` sale `DuplicateKeyException` → el escritor todavía usa `insert`; cámbialo por la versión del Ejemplo 3. El error del paso 1 no sale y el job corre → la base volvió a estar en memoria; revisa `application.properties` del tema 7.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb13-batch
+pregunta: Spring Batch está pensado para...
+opciones:
+- Responder peticiones web en milisegundos
+- [x] Procesar grandes volúmenes de datos por lotes (leer-procesar-escribir en chunks)
+- Enviar correos
+- Servir imágenes
+pista: Batch = por lotes, no en tiempo real.
+paso: Un Job se divide en Steps.
+paso: Cada Step lee, procesa y escribe en chunks, ideal para grandes volúmenes.
+```
+
+```practica
+id: sb13-chunk
+pregunta: El procesamiento por "chunks" en Spring Batch significa...
+opciones:
+- Procesar todo de una vez en memoria
+- [x] Procesar y confirmar de a bloques (por ejemplo 100 registros), no uno por uno ni todo junto
+- Procesar en orden aleatorio
+- No usar transacciones
+pista: Equilibrio entre memoria y rendimiento.
+paso: Uno por uno es lento; todo junto agota la memoria.
+paso: El chunk procesa y confirma en bloques de tamaño fijo.
+```

@@ -836,3 +836,30 @@ el apagado tardó menos de 5 segundos
 **Si no ves eso:** tras irte, `suscriptores` baja a `0` en el primer `POST` → tu red cerró la conexión más rápido que la mía; no es un error, es el mismo mecanismo (el servidor se entera al escribir). En producción no se espera a escribir: se manda un comentario de latido (`:ping`) cada 15–30 segundos para detectar a los muertos pronto.
 
 **Para ir más allá:** [`SseEmitter` en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-sse) · [El formato `text/event-stream` (MDN)](https://developer.mozilla.org/es/docs/Web/API/Server-sent_events/Using_server-sent_events) · [`EventSource` (MDN)](https://developer.mozilla.org/es/docs/Web/API/EventSource)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb17-sse
+pregunta: Server-Sent Events (SSE) permite que...
+opciones:
+- El cliente y el servidor hablen en dos direcciones
+- [x] El servidor envíe un flujo de eventos al cliente, en UNA sola dirección sobre HTTP
+- El cliente envíe archivos
+- No haya conexión
+pista: Unidireccional: servidor hacia cliente.
+paso: El WebSocket es bidireccional; SSE no.
+paso: SSE abre un flujo del servidor al cliente sobre HTTP, para notificaciones.
+```
+
+```practica
+id: sb17-emitter
+pregunta: ¿Qué clase de Spring se usa para emitir eventos SSE desde un controlador?
+texto: SseEmitter
+pista: "SSE emitter".
+paso: El controlador necesita ir enviando eventos con el tiempo.
+paso: SseEmitter mantiene la conexión y emite cada evento.
+```

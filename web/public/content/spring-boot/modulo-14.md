@@ -1166,3 +1166,34 @@ Regla para recordar: si la función devuelve un valor normal, usa `map`; si devu
 3. Ejecuta `curl -s localhost:8080/pedidos/2/tarifa`. Debes ver: `Luis Peña paga $15000`.
 
 **Si no ves eso:** no compila con `flatMap` → la función que le pasas devuelve un número y no un `Mono`; usa el `Mono` de `TarifaCliente` como en el ejemplo. Sigue el `500` → no reiniciaste o quedó un `block()` en otro lugar del método.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb14-reactivo
+pregunta: Spring WebFlux es un modelo...
+opciones:
+- Bloqueante, un hilo por petición
+- [x] Reactivo y no bloqueante, que escala muchas peticiones con pocos hilos
+- Solo para pruebas
+- Sin HTTP
+pista: No bloquea el hilo esperando E/S.
+paso: El MVC clásico usa un hilo por petición, que se bloquea esperando.
+paso: WebFlux es no bloqueante: pocos hilos atienden muchas peticiones.
+```
+
+```practica
+id: sb14-monoflux
+pregunta: En WebFlux, un valor único asíncrono es Mono<T>; ¿qué representa Flux<T>?
+opciones:
+- Un error
+- [x] Un flujo de 0 a N elementos asíncronos
+- Una sola petición
+- Una entidad JPA
+pista: Mono = 0..1; Flux = 0..N.
+paso: Mono<T> emite como mucho un elemento.
+paso: Flux<T> emite una secuencia de 0 a muchos elementos.
+```

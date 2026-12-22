@@ -1405,3 +1405,27 @@ En unos 3 segundos (el límite de lectura de 2 más el arranque de la conexión)
 3. Vuelve a poner el bloque, reinicia y pide la tarifa con `time curl -si`. Debes ver: `HTTP/1.1 500` en unos 3 segundos.
 
 **Si no ves eso:** si en el paso 2 la tarifa responde enseguida con `"valor":11000`, la zona salió de Redis: vacíala con `flushall` antes de pedirla.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb9-cacheable
+pregunta: ¿Qué anotación guarda el resultado de un método para no recalcularlo en llamadas iguales?
+texto: @Cacheable
+texto: Cacheable
+pista: "Cacheable" = cacheable.
+paso: Recalcular lo mismo una y otra vez desperdicia recursos.
+paso: @Cacheable guarda el resultado por sus argumentos y lo reutiliza.
+```
+
+```practica
+id: sb9-restclient
+pregunta: ¿Cuál es el cliente HTTP síncrono moderno recomendado en Spring para llamar a otras APIs?
+texto: RestClient
+pista: Reemplazó a RestTemplate como opción moderna síncrona.
+paso: RestTemplate está en mantenimiento.
+paso: RestClient es la API fluida moderna para peticiones síncronas.
+```

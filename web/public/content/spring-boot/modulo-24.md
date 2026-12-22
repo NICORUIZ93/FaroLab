@@ -810,3 +810,30 @@ Una regla simple, sacada de lo que acabas de comprobar:
 **Si no ves eso:** `javap: command not found` → `JAVA_HOME` no apunta al JDK (con un JRE no viene `javap`). `class not found` → compila antes (`./gradlew compileJava`) y revisa el nombre completo con el paquete.
 
 **Para ir más allá:** [Lombok: lista de anotaciones](https://projectlombok.org/features/) · [Records en Java](https://docs.oracle.com/en/java/javase/25/language/records.html) · [Lombok y JPA: `@EqualsAndHashCode`](https://projectlombok.org/features/EqualsAndHashCode)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb24-lombok
+pregunta: ¿Qué hace Lombok con anotaciones como @Getter o @Data?
+opciones:
+- Ejecuta la app
+- [x] Genera en compilación el código repetitivo (getters, setters, equals, etc.)
+- Conecta a la base de datos
+- Crea endpoints
+pista: Menos boilerplate escrito a mano.
+paso: Escribir getters/setters/equals a mano es repetitivo.
+paso: Lombok los genera en tiempo de compilación a partir de anotaciones.
+```
+
+```practica
+id: sb24-record
+pregunta: Para un objeto de datos INMUTABLE, ¿qué conviene preferir antes que Lombok?
+texto: record
+pista: Java ya trae la herramienta nativa para inmutables.
+paso: Lombok @Data genera setters (mutable), menos ideal para inmutables.
+paso: Un record nativo ya da inmutabilidad, equals y toString sin Lombok.
+```

@@ -964,3 +964,34 @@ Ahora el pedido de Shakira se despacha. El orden correcto es: siempre un límite
 3. Arregla el apellido como en el ejemplo 3 y crea otra vez el pedido de Shakira. Debes ver: `Despacho recibió el pedido … para Shakira ((sin apellido))`.
 
 **Si no ves eso:** si el error sigue repitiéndose con el bloque `retry`, el bloque quedó bajo `spring.rabbitmq.listener.direct` o con otra sangría: debe ser `spring.rabbitmq.listener.simple.retry`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb11-cola
+pregunta: En mensajería con RabbitMQ, ¿qué desacopla al productor del consumidor?
+opciones:
+- Una llamada HTTP directa
+- [x] Una cola: el productor publica y el consumidor procesa a su ritmo
+- Una tabla SQL
+- Un archivo
+pista: El productor no espera al consumidor.
+paso: Con una llamada directa, el productor espera la respuesta.
+paso: La cola guarda el mensaje; el consumidor lo toma cuando puede.
+```
+
+```practica
+id: sb11-ack
+pregunta: El "acuse de recibo" (ack) en una cola sirve para...
+opciones:
+- Acelerar el envío
+- [x] Confirmar que el mensaje se procesó; si no, la cola puede reintregarlo
+- Borrar la cola
+- Cifrar el mensaje
+pista: Sin confirmación, un mensaje podría perderse si el consumidor cae.
+paso: El consumidor confirma (ack) tras procesar con éxito.
+paso: Sin ack, el broker reentrega el mensaje para no perderlo.
+```

@@ -1340,3 +1340,34 @@ Quince pruebas en verde, incluidas las que demuestran el `401` y el `403`. Este 
 4. Agrega `@Import(SeguridadConfig.class)` y `@WithMockUser` como en el Ejemplo 3 y ejecuta `./gradlew test`. Debes ver: `sinCredencialesResponde401() PASSED`, `unOperadorNoPuedeBorrarPedidos() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** el admin también recibe `403` → escribiste `hasRole("ROLE_ADMIN")`; `hasRole` agrega `ROLE_` solo. Las pruebas `POST` siguen en `403` → falta `@Import(SeguridadConfig.class)` y la prueba usa la seguridad por defecto, con CSRF activo.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb6-filter
+pregunta: En Spring Security, las peticiones pasan primero por...
+opciones:
+- El controlador directamente
+- [x] Una cadena de filtros de seguridad que autentica y autoriza antes de llegar al controlador
+- La base de datos
+- La vista
+pista: La seguridad actúa antes que tu código de negocio.
+paso: Cada petición cruza la cadena de filtros de seguridad.
+paso: Allí se autentica y autoriza antes de llegar al controlador.
+```
+
+```practica
+id: sb6-authn-authz
+pregunta: ¿Qué diferencia hay entre autenticación y autorización?
+opciones:
+- Son lo mismo
+- [x] Autenticación es QUIÉN eres; autorización es QUÉ puedes hacer
+- Autenticación es más rápida
+- La autorización va primero
+pista: Primero te identificas, luego se decide qué permisos tienes.
+paso: Autenticar verifica la identidad (login).
+paso: Autorizar decide, ya identificado, a qué recursos puedes acceder.
+```

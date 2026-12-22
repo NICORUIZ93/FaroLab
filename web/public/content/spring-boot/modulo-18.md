@@ -577,3 +577,34 @@ servidor detenido
 **Si no ves eso:** el cliente viejo falla tras el cambio → regeneraste su código con otro `.proto`; usa el mismo archivo que usaste al principio. Si necesitas quitar un campo, no reutilices su número: márcalo como `reserved 2;` dentro del `message`.
 
 **Para ir más allá:** [Introducción a gRPC](https://grpc.io/docs/what-is-grpc/introduction/) · [Guía del lenguaje Protocol Buffers 3](https://protobuf.dev/programming-guides/proto3/) · [Spring gRPC](https://docs.spring.io/spring-grpc/reference/index.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb18-grpc
+pregunta: gRPC usa para su contrato y serialización...
+opciones:
+- XML
+- [x] Protocol Buffers (un formato binario definido en archivos .proto)
+- CSV
+- HTML
+pista: Binario y tipado, sobre HTTP/2.
+paso: El contrato se define en un .proto.
+paso: Protocol Buffers serializa en binario, más compacto que JSON.
+```
+
+```practica
+id: sb18-http2
+pregunta: gRPC se apoya en HTTP/2 principalmente para...
+opciones:
+- Mostrar páginas web
+- [x] Multiplexar varias llamadas y usar streaming eficiente sobre una conexión
+- Cifrar contraseñas
+- Guardar cookies
+pista: HTTP/2 permite varios flujos en una conexión.
+paso: HTTP/1 abre una conexión por petición.
+paso: HTTP/2 multiplexa y habilita streaming, ideal para gRPC.
+```
