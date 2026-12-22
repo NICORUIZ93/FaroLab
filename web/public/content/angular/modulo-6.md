@@ -1256,3 +1256,46 @@ La página se construye otra vez y el botón sale apagado, porque el stock es 0.
 2. Cambia a `[disabled]` como en el ejemplo 2 y guarda. Debes ver: el error desaparece y el botón «Comprar» sale apagado.
 
 **Si no ves eso:** sigue el error con otro nombre → corrige exactamente la propiedad que nombra el mensaje, entre comillas simples después de `Can't bind to`. El botón sale encendido → `stock` no empieza en 0 en `app.ts`; debe ser `signal(0)`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng6-event
+pregunta: ¿Qué sintaxis de plantilla ejecuta código cuando el usuario hace clic en un elemento?
+opciones:
+- [x] (click)="..."
+- [click]="..."
+- {{ click }}
+- #click
+pista: Los eventos se enlazan con paréntesis.
+paso: El event binding usa paréntesis alrededor del nombre del evento.
+paso: Para el clic queda (click)="...".
+```
+
+```practica
+id: ng6-property
+pregunta: Para mantener la propiedad disabled de un botón igual a un dato de la clase, ¿qué sintaxis usas?
+opciones:
+- (disabled)="..."
+- [x] [disabled]="..."
+- {{ disabled }}
+- attr.disabled
+pista: El property binding usa corchetes.
+paso: El property binding enlaza una propiedad del elemento con corchetes.
+paso: Queda [disabled]="expresión".
+```
+
+```practica
+id: ng6-attr
+pregunta: colspan no tiene propiedad con ese nombre en el elemento. ¿Qué sintaxis lo escribe sin romper la compilación?
+opciones:
+- [colspan]="2"
+- [x] [attr.colspan]="2"
+- (colspan)="2"
+- colspan="{{2}}"
+pista: Cuando no hay propiedad, se escribe el atributo con attr.
+paso: Sin propiedad equivalente, [colspan] da el error NG8002.
+paso: Se usa el attribute binding [attr.colspan].
+```

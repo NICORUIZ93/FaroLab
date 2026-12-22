@@ -974,3 +974,43 @@ Angular no conoce ninguna etiqueta con ese nombre, y además avisa que `TarjetaP
 3. Quita la «c» de la etiqueta como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG8001: 'app-tarjeta-produto' is not a known element`. Corrige la etiqueta y el error se va.
 
 **Si no ves eso:** el error sigue después del paso 2 → la página aún usa una etiqueta que no coincide con el selector; cópiala tal cual desde `tarjeta-producto.ts`. Sale además que no encuentra `TarjetaProducto` → falta la línea `import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';` arriba del archivo.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng4-decorador
+pregunta: ¿Qué decorador se escribe encima de una clase para que Angular la trate como componente?
+texto: @Component
+texto: Component
+pista: Lleva arroba y describe la pieza visual.
+paso: Un componente es una clase con un decorador encima.
+paso: Ese decorador es @Component.
+```
+
+```practica
+id: ng4-estilos-globales
+pregunta: ¿Dónde van los estilos que deben afectar a TODO el sitio (como la letra general)?
+opciones:
+- En el styleUrl de cada componente
+- [x] En src/styles.css
+- Dentro de @Component en styles
+- En index.html
+pista: El CSS de un componente solo toca su propio HTML; lo global vive aparte.
+paso: El styleUrl de un componente queda encapsulado a ese componente.
+paso: Lo que afecta a todo el sitio va en src/styles.css.
+```
+
+```practica
+id: ng4-usar-componente
+pregunta: Para usar un componente hijo dentro de otro standalone, además de escribir su etiqueta, ¿qué hay que hacer en el .ts del padre?
+opciones:
+- Registrarlo en un NgModule
+- [x] Importar su clase y agregarla a la lista imports de @Component
+- Nada más, basta la etiqueta
+- Declararlo en app.config.ts
+pista: En standalone cada componente declara lo que usa.
+paso: El padre importa la clase del hijo con import.
+paso: Luego la agrega a la lista imports de su @Component.
+```

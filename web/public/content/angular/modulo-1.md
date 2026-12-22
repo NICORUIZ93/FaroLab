@@ -895,3 +895,40 @@ Si la promesa se rechaza, el programa salta al `catch`. `error.message` es el te
 4. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita el `try { … } catch (error) { … }` y deja solo las dos líneas de adentro. Guarda y ejecuta. Debes ver: un segundo después, `Error: Se acabó el pan` y el programa se detiene sin escribir `Falló:`. Vuelve a poner `try`/`catch` y sale otra vez `Falló: Se acabó el pan`.
 
 **Si no ves eso:** en el paso 2 sale `Promise { <pending> }` → olvidaste el `await` antes de `pedirPan()`. Sale `SyntaxError` por `await` → la función no tiene `async`; escribe `const atender = async () => { … }`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng1-reduce
+pregunta: ¿Cuánto da [1, 2, 3, 4].reduce((a, b) => a + b, 0)?
+respuesta: 10
+tolerancia: 0
+pista: reduce acumula: empieza en 0 y va sumando cada elemento.
+paso: Parte del valor inicial 0 y le suma 1, luego 2, luego 3, luego 4.
+paso: 0+1+2+3+4 da 10.
+```
+
+```practica
+id: ng1-filter
+pregunta: ¿Cuántos elementos tiene el arreglo que devuelve [1, 2, 3, 4, 5, 6].filter(x => x % 2 === 0)?
+respuesta: 3
+tolerancia: 0
+pista: filter conserva solo los que cumplen la condición (los pares).
+paso: Los pares entre 1 y 6 son 2, 4 y 6.
+paso: Son 3 elementos.
+```
+
+```practica
+id: ng1-const
+pregunta: ¿Cuál declaración NO permite volver a asignar la variable después?
+opciones:
+- [x] const
+- let
+- var
+- Ninguna lo impide
+pista: Una de ellas declara un valor que no se reasigna.
+paso: const guarda un valor que no se vuelve a asignar.
+paso: let y var sí permiten reasignar, por eso la respuesta es const.
+```

@@ -1029,3 +1029,40 @@ Dentro de un `display: flex` (o `grid`), cada hijo pasa a ser una caja: la tarje
 3. Quita `display: block` y pon la tarjeta dentro de `.fila` como en el ejemplo 3. Debes ver: una sola caja otra vez, aunque falte `display: block`.
 
 **Si no ves eso:** la consola responde `null` o un error al leer → la etiqueta no está en la página o se llama distinto; revisa `<app-tarjeta-producto />` en `app.html`. Nada cambia en el paso 2 → `tarjeta-producto.css` no se guardó.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng5-rem
+pregunta: Si el tamaño de letra base es 16px, ¿a cuántos px equivale 1.5rem?
+respuesta: 24
+tolerancia: 0
+pista: rem multiplica por el tamaño base de la página.
+paso: 1rem es 16px.
+paso: 1.5 por 16 da 24px.
+```
+
+```practica
+id: ng5-boxmodel
+pregunta: En el modelo de caja, ¿qué mide la propiedad width por sí sola?
+opciones:
+- El contenido más el padding más el borde
+- [x] Solo el contenido
+- El margen exterior
+- Toda la ventana
+pista: El padding y el borde se SUMAN aparte al ancho total.
+paso: width mide únicamente la capa de contenido.
+paso: El padding y el borde se agregan por fuera de ese ancho.
+```
+
+```practica
+id: ng5-grid-fr
+pregunta: Con grid-template-columns: 2fr 1fr, ¿cuántas veces más ancha es la primera columna que la segunda?
+respuesta: 2
+tolerancia: 0
+pista: fr reparte el espacio libre en proporción a sus números.
+paso: 2fr toma dos partes y 1fr toma una parte.
+paso: La primera columna es 2 veces la segunda.
+```

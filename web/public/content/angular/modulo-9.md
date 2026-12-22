@@ -1079,3 +1079,43 @@ Como la página es corta, el placeholder ya está en pantalla al abrir, así que
 2. Agrega el `@placeholder` del ejemplo 2 y guarda. Debes ver: el error desaparece y, al abrir, los comentarios de Ana y Luis.
 
 **Si no ves eso:** el error sigue → el `@placeholder` no quedó pegado a la llave de cierre del `@defer`: debe ser `} @placeholder {`. Ves arriba un error largo que empieza con `Angular compilation emit failed` → es parte del mismo problema; lee la línea `NG8019`, que dice la causa.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng9-oninit
+pregunta: ¿Cuántas veces llama Angular a ngOnInit durante la vida de un componente?
+respuesta: 1
+tolerancia: 0
+pista: Corre una vez, después de recibir los inputs del padre.
+paso: ngOnInit es el gancho de arranque.
+paso: Se llama una sola vez, tras pasar los inputs.
+```
+
+```practica
+id: ng9-defer-trigger
+pregunta: Si un @defer no indica ningún disparador, ¿cuál usa Angular por defecto?
+opciones:
+- on viewport
+- [x] on idle
+- on interaction
+- on timer
+pista: Carga cuando el navegador queda desocupado.
+paso: Sin disparador explícito, @defer espera a que el navegador esté libre.
+paso: Ese disparador por defecto es on idle.
+```
+
+```practica
+id: ng9-leak
+pregunta: Si un componente arranca un setInterval y no lo limpia en ngOnDestroy, ¿qué problema aparece?
+opciones:
+- Un error de compilación
+- [x] Una fuga de memoria (el reloj sigue corriendo en segundo plano)
+- La página no carga
+- Nada, Angular lo limpia solo
+pista: El reloj sigue vivo aunque el componente ya no esté.
+paso: ngOnDestroy es donde se limpia lo que quedó andando.
+paso: Sin esa limpieza, el setInterval sigue corriendo: fuga de memoria.
+```

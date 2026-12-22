@@ -838,3 +838,39 @@ Horneando…
 4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita el `await` de `const lista = await pedirProductos();` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2339: Property 'length' does not exist on type 'Promise<Producto[]>'.` Sin `await`, `lista` es la promesa, no la lista. Vuelve a poner `await` y no hay errores.
 
 **Si no ves eso:** en el paso 1 sale `Cannot read properties of undefined (reading 'nombre')` → falta el `await` antes de `pedirProductos()`. En el paso 3 los dos mensajes salen a la vez → falta el `await` antes de `esperar(1000)`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng2-partial
+pregunta: Si interface P tiene 3 campos obligatorios, ¿cuántos campos quedan OBLIGATORIOS en Partial<P>?
+respuesta: 0
+tolerancia: 0
+pista: Partial vuelve opcionales todos los campos.
+paso: Partial<T> marca cada propiedad con ? (opcional).
+paso: Si todas son opcionales, los obligatorios son 0.
+```
+
+```practica
+id: ng2-async-tipo
+pregunta: ¿Qué tipo tiene una función async que no devuelve ningún dato, solo avisa cuando termina?
+texto: Promise<void>
+pista: Toda función async devuelve una promesa; "sin dato" se escribe con void.
+paso: Una función async siempre devuelve una promesa, Promise<T>.
+paso: Si no trae dato, T es void, así que el tipo es Promise<void>.
+```
+
+```practica
+id: ng2-literal
+pregunta: ¿Qué construcción limita un dato a una lista cerrada de valores exactos como 'pendiente' | 'pagado'?
+opciones:
+- Un genérico
+- [x] Un tipo unión de tipos literales
+- Una clase
+- Un decorador
+pista: Combina el operador | con valores usados como tipo.
+paso: Un tipo literal es un valor exacto usado como tipo, como 'pendiente'.
+paso: Unidos con | forman una unión que solo acepta esos valores.
+```

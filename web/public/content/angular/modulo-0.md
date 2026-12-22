@@ -356,3 +356,40 @@ Component update sent to client(s).
 5. **Rompe y comprueba · 2 min:** con el servidor encendido, cambia el `<h1>` por `<h1>Hola, {{ titulo() }}</h1>` (con `titulo`, que no existe) y guarda. Debes ver: en la terminal, `✘ [ERROR] TS2339: Property 'titulo' does not exist on type 'App'.`, con la línea 235 de `app.html` señalada. La página se queda con el último cambio bueno. Vuelve a escribir `title()`, guarda y el error desaparece.
 
 **Si no ves eso:** `npm start` se queja de que no encuentra `package.json` → no entraste a la carpeta; escribe `cd mi-primera-app` y repite. La página no cambia en el paso 4 → el archivo no está guardado (la pestaña de VS Code muestra un punto blanco) o cerraste la terminal del servidor; guarda con Ctrl + S y vuelve a correr `npm start`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng0-servidor
+pregunta: ¿Qué comando arranca el servidor de desarrollo de Angular que reconstruye la página al guardar?
+texto: npm start
+texto: ng serve
+pista: Son dos formas equivalentes; una usa npm, la otra el comando ng.
+paso: El servidor de desarrollo se levanta con el script start de npm.
+paso: npm start ejecuta por dentro ng serve, así que ambos sirven.
+```
+
+```practica
+id: ng0-puerto
+pregunta: ¿En qué puerto abre por defecto la aplicación en http://localhost:____?
+respuesta: 4200
+tolerancia: 0
+pista: Es el puerto estándar del servidor de desarrollo de Angular.
+paso: ng serve usa por defecto el puerto 4200.
+paso: La URL queda http://localhost:4200.
+```
+
+```practica
+id: ng0-global
+pregunta: ¿Para qué sirve la bandera -g al instalar la Angular CLI con npm?
+opciones:
+- Instala la versión más nueva aunque sea inestable
+- [x] La instala de forma global, para usar ng desde cualquier carpeta
+- Instala solo para el proyecto actual
+- Borra versiones anteriores de Node.js
+pista: g viene de "global".
+paso: -g instala el paquete a nivel de todo el sistema, no dentro de un proyecto.
+paso: Así el comando ng queda disponible desde cualquier carpeta.
+```

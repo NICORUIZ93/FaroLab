@@ -668,3 +668,39 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
 
 **Si no ves eso:** en el paso 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng3-bootstrap
+pregunta: ¿Qué función de main.ts pone en marcha el componente raíz de la aplicación?
+texto: bootstrapApplication
+pista: Su nombre dice "arrancar la aplicación".
+paso: main.ts es el punto de entrada de la aplicación.
+paso: Llama a bootstrapApplication con el componente raíz App.
+```
+
+```practica
+id: ng3-providers
+pregunta: ¿Cuántos providers trae por defecto app.config.ts al crear el proyecto con ng new?
+respuesta: 2
+tolerancia: 0
+pista: Uno reporta errores del navegador; el otro activa las rutas.
+paso: ng new agrega provideBrowserGlobalErrorListeners() y provideRouter(routes).
+paso: Son 2 providers.
+```
+
+```practica
+id: ng3-standalone
+pregunta: En Angular moderno standalone, ¿qué pieza ya NO se necesita para organizar la aplicación?
+opciones:
+- Los componentes
+- [x] Los NgModules
+- Los servicios
+- app.config.ts
+pista: "Standalone" significa que los componentes se valen por sí solos.
+paso: Con componentes standalone cada uno declara sus propias dependencias.
+paso: Por eso desaparecen los NgModules.
+```

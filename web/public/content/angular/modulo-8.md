@@ -1095,3 +1095,43 @@ Con el dato obligatorio puesto, `ng build` termina sin errores y la página vuel
 2. Agrega `nombre="Pan de bono"` como en el ejemplo 2 y guarda. Debes ver: el error desaparece y la página muestra «Pan de bono: 2500».
 
 **Si no ves eso:** en el paso 1 no sale el error → tu `Producto` todavía tiene `nombre = input('Producto')`; cámbialo a `input.required<string>()` como en el tema 2. En el paso 2 sigue el error → el atributo está mal escrito (por ejemplo `Nombre` con mayúscula); debe ser igual al del input.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng8-input-req
+pregunta: ¿Con qué se declara un input obligatorio, sin valor por defecto, que impide compilar si no se pasa?
+texto: input.required()
+texto: input.required
+pista: Es una variante de input() que marca el dato como indispensable.
+paso: input() normal lleva valor por defecto.
+paso: La variante obligatoria es input.required<tipo>().
+```
+
+```practica
+id: ng8-direccion
+pregunta: ¿En qué dirección viaja la información con un output()?
+opciones:
+- Del padre al hijo
+- [x] Del hijo al padre
+- Entre dos hijos sin pasar por el padre
+- Del servicio al componente
+pista: input baja; output hace el camino contrario.
+paso: Un input lleva datos del padre al hijo.
+paso: Un output dispara un aviso del hijo hacia el padre.
+```
+
+```practica
+id: ng8-model
+pregunta: Si el hijo debe poder CAMBIAR un dato que vive en el padre, ¿qué usas?
+opciones:
+- Un input() normal
+- [x] Un model() con two-way binding [( )]
+- Solo un output()
+- Una variable global
+pista: Es un input que el hijo también puede actualizar.
+paso: model() es un input que el hijo puede cambiar con set o update.
+paso: El padre lo enlaza en dos direcciones con [( )].
+```

@@ -870,3 +870,39 @@ Angular no esperaba un `=` en la condición: un `=` es asignar (guardar un valor
 3. Escribe `@if (stock() = 0)` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: Parser Error: Unexpected token '='`. Cámbialo por `===` y la página muestra «Agotado».
 
 **Si no ves eso:** el error sigue en el paso 2 → el `track` quedó fuera del paréntesis o sin punto y coma; debe ser `@for (pan of panes(); track pan)`. `ng build` falla por otra cosa → la terminal está fuera de `mi-primera-app`, o hay otro archivo sin guardar con un error del tema anterior.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng7-track
+pregunta: ¿Qué parte es obligatoria en un bloque @for y permite a Angular reutilizar lo ya dibujado?
+texto: track
+pista: Dice cómo reconocer cada elemento de la lista.
+paso: @for exige indicar cómo identificar cada elemento.
+paso: Eso se hace con track, por ejemplo track producto.id.
+```
+
+```practica
+id: ng7-index
+pregunta: Dentro de un @for, ¿en qué número empieza la variable $index?
+respuesta: 0
+tolerancia: 0
+pista: Es la posición del elemento, contada como en los arreglos.
+paso: $index cuenta posiciones desde el inicio.
+paso: La primera vuelta es 0.
+```
+
+```practica
+id: ng7-empty
+pregunta: ¿Cuándo se dibuja el bloque @empty de un @for?
+opciones:
+- En la última vuelta del recorrido
+- [x] Cuando la lista no tiene elementos
+- En las posiciones pares
+- Siempre, al final de la lista
+pista: Sirve para avisar que no hay nada que mostrar.
+paso: @empty acompaña a @for.
+paso: Se dibuja solo cuando la lista está vacía.
+```
