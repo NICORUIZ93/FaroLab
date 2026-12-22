@@ -450,3 +450,34 @@ El historial guarda cada versión. Con `nombre:1` lees el valor original: si el 
 **Si no ves eso:** si el script imprime `url=` vacío, la ruta del parámetro no coincide (revisa con `get-parameters-by-path`); si `jq` falla, el secreto no es un JSON o el campo no existe; si el script dice `command not found`, ejecútalo con `bash arranque.sh` (no con `./arranque.sh`) o dale permiso con `chmod +x`.
 
 **Para ir más allá:** [Guía de Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) · [Versiones de un secreto](https://docs.aws.amazon.com/secretsmanager/latest/userguide/getting-started.html) · [Guía de Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) · [Secrets Manager frente a Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl6-secrets
+pregunta: ¿Dónde se guardan contraseñas y llaves de API en AWS, en vez de en el código?
+opciones:
+- En un archivo .txt en S3
+- [x] En Secrets Manager (o SSM Parameter Store), con acceso controlado por IAM
+- En variables del código
+- En un comentario
+pista: Un servicio dedicado a secretos.
+paso: Un secreto en el código se filtra en el repositorio.
+paso: Secrets Manager lo guarda cifrado y controla el acceso con IAM.
+```
+
+```practica
+id: cl6-rotacion
+pregunta: Una ventaja de Secrets Manager es la...
+opciones:
+- Compilación
+- [x] Rotación automática de secretos sin cambiar el código
+- Reducción de latencia
+- Copia de seguridad del código
+pista: Cambiar el secreto cada cierto tiempo, solo.
+paso: Rotar secretos a mano es tedioso y se olvida.
+paso: Secrets Manager puede rotarlos automáticamente.
+```

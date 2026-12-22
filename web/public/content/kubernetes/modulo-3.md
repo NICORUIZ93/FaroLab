@@ -506,3 +506,30 @@ respuestas por el túnel: 1
 **Si no ves eso:** si `port-forward` dice `address already in use`, el puerto 8090 de tu máquina está ocupado: usa otro, por ejemplo `8091:8080`.
 
 **Para ir más allá:** [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [DNS para Services y Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Depurar Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s3-service
+pregunta: Como los Pods cambian de IP, ¿qué objeto da una dirección ESTABLE para llegar a ellos?
+texto: Service
+pista: Una sola puerta ante Pods que van y vienen.
+paso: Las IP de los Pods cambian al recrearse.
+paso: Un Service da un nombre e IP estables y balancea entre los Pods vivos.
+```
+
+```practica
+id: k8s3-dns
+pregunta: Dentro del clúster, un Pod llama a un Service por...
+opciones:
+- Su IP numérica memorizada
+- [x] Su nombre DNS (p. ej. http://pedidos)
+- localhost
+- La IP pública
+pista: Kubernetes tiene DNS interno por nombre de Service.
+paso: El Service tiene un nombre registrado en el DNS del clúster.
+paso: Los Pods lo resuelven por ese nombre, no por IP.
+```

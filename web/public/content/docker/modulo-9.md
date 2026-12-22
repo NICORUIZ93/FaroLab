@@ -446,3 +446,30 @@ Con las horas de arranque y fin sabes cuánto duró vivo: aquí, menos de un seg
 **Si no ves eso:** si `docker events` con `--since` no devuelve nada, el periodo es muy corto o el motor ya descartó esos eventos: amplía `--since` (por ejemplo, `--since 10m`).
 
 **Para ir más allá:** [Límites de recursos](https://docs.docker.com/engine/containers/resource_constraints/) · [Drivers de registros](https://docs.docker.com/engine/logging/configure/) · [docker events](https://docs.docker.com/reference/cli/docker/system/events/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk9-limite
+pregunta: Para evitar que un contenedor consuma toda la memoria del host, ¿qué haces?
+opciones:
+- Nada, Docker lo hace solo
+- [x] Ponerle un límite con --memory (y CPU con --cpus)
+- Reiniciarlo seguido
+- Quitarle la red
+pista: Sin límite, un contenedor puede ahogar a los demás.
+paso: Por defecto un contenedor puede usar todo el host.
+paso: --memory y --cpus acotan sus recursos.
+```
+
+```practica
+id: dk9-stats
+pregunta: ¿Qué comando muestra el uso de CPU y memoria de los contenedores en vivo?
+texto: docker stats
+pista: "Stats" = estadísticas.
+paso: Para dimensionar hay que ver el consumo real.
+paso: docker stats lo muestra en tiempo real.
+```

@@ -539,3 +539,26 @@ La coma sobrante de `roto.json` habría dejado el servidor sin Docker. Con el ar
 **Si no ves eso:** si tras editar `daemon.json` el motor no arranca, en Linux mira `sudo journalctl -u docker -n 20`: el error del JSON aparece ahí. Si una opción también se pasa por línea de comandos (`dockerd --log-driver …` en el servicio), el motor se niega a arrancar por configuración duplicada.
 
 **Para ir más allá:** [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/) · [Controladores de registros](https://docs.docker.com/engine/logging/configure/) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Modo rootless](https://docs.docker.com/engine/security/rootless/) · [live-restore](https://docs.docker.com/engine/daemon/live-restore/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk16-restart
+pregunta: ¿Qué política hace que un contenedor vuelva a arrancar solo si se cae o si reinicia el host?
+texto: restart
+pista: Por ejemplo restart: unless-stopped o always.
+paso: Sin política, un contenedor caído se queda caído.
+paso: Una política de restart lo vuelve a levantar automáticamente.
+```
+
+```practica
+id: dk16-sigterm
+pregunta: Para un apagado ordenado, el contenedor debe atender la señal...
+texto: SIGTERM
+pista: Docker la envía antes de forzar SIGKILL.
+paso: Al parar, Docker envía SIGTERM y espera.
+paso: La app debe cerrar conexiones al recibir SIGTERM antes del SIGKILL forzado.
+```

@@ -449,3 +449,34 @@ registro-datos
 **Si no ves eso:** si `docker login` en Docker Hub falla con `unauthorized: incorrect username or password` aunque la contraseña sea correcta, probablemente tienes verificación en dos pasos: necesitas un token, no la contraseña.
 
 **Para ir más allá:** [Registro de Docker (distribution)](https://distribution.github.io/distribution/) · [GitHub Container Registry](https://docs.github.com/es/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [docker login](https://docs.docker.com/reference/cli/docker/login/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk8-tag
+pregunta: En docker push miapp:1.2.0, ¿qué es 1.2.0?
+opciones:
+- El puerto
+- [x] La etiqueta (tag) de la imagen, normalmente su versión
+- El id del contenedor
+- La red
+pista: imagen:etiqueta.
+paso: Una imagen puede tener varias etiquetas.
+paso: El tag suele indicar la versión (1.2.0, latest).
+```
+
+```practica
+id: dk8-digest
+pregunta: ¿Qué ventaja da referenciar una imagen por su digest (sha256:...) en vez de por tag?
+opciones:
+- Es más corto
+- [x] Es inmutable: siempre apunta exactamente al mismo contenido, aunque muevan el tag
+- Ocupa menos
+- Permite editarla
+pista: Un tag como latest puede cambiar de contenido.
+paso: Alguien puede re-publicar otra imagen con el mismo tag.
+paso: El digest identifica el contenido exacto, sin ambigüedad.
+```

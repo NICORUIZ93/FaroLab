@@ -662,3 +662,34 @@ Los tres productos volvieron y la verificación da 10 de 10. Al final, `docker c
 **Cierre del curso.** Con esta pila tienes, funcionando y verificado, lo que una empresa espera de alguien que domina Docker: imágenes pequeñas y seguras, una red segmentada, HTTPS, secretos, límites, registros, verificación automática y un procedimiento de respaldo probado. El paso natural siguiente es llevar estas mismas ideas a un orquestador (**Kubernetes**), donde los servicios, las redes, los secretos y los healthchecks tienen sus propios objetos.
 
 **Para ir más allá:** [Compose en producción](https://docs.docker.com/compose/how-tos/production/) · [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) · [Redes internas](https://docs.docker.com/reference/compose-file/networks/#internal) · [Lista de verificación de seguridad de Docker (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk19-final
+pregunta: Para desplegar la Tienda Aurora (varios servicios) de forma reproducible en un host, ¿qué usas?
+opciones:
+- docker run a mano para cada uno
+- [x] Un docker-compose.yml que define todos los servicios, redes y volúmenes
+- Copiar archivos por FTP
+- Un solo contenedor gigante
+pista: Un archivo describe todo el conjunto.
+paso: Lanzar cada servicio a mano es frágil y no reproducible.
+paso: compose define el sistema completo y lo levanta igual en cualquier host.
+```
+
+```practica
+id: dk19-prod
+pregunta: En producción, un buen contenedor de la Tienda Aurora NO debería...
+opciones:
+- Tener healthcheck
+- [x] Correr como root con el sistema de archivos escribible y secretos en variables a la vista
+- Tener límites de memoria
+- Atender SIGTERM
+pista: Junta varios antipatrones vistos en seguridad.
+paso: root, escritura libre y secretos expuestos amplían el daño de una brecha.
+paso: Lo correcto es usuario sin privilegios, solo lectura y secretos montados.
+```

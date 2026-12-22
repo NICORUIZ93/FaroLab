@@ -663,3 +663,34 @@ Cuatro políticas pequeñas, cada una con un propósito claro: denegar todo, abr
 **Si no ves eso:** si el ejemplo 2 sigue con `bad address`, revisa que CoreDNS tenga la etiqueta `k8s-app=kube-dns` con `kubectl get pods -n kube-system --show-labels`.
 
 **Para ir más allá:** [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) · [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/) · [securityContext](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) · [NetworkPolicies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s13-netpol
+pregunta: Por defecto, los Pods de un clúster...
+opciones:
+- No pueden comunicarse
+- [x] Pueden comunicarse todos con todos, hasta que una NetworkPolicy lo restrinja
+- Solo hablan con internet
+- Están cifrados
+pista: Red abierta por defecto; se cierra con políticas.
+paso: Sin políticas, cualquier Pod alcanza a cualquier otro.
+paso: Una NetworkPolicy limita qué Pods pueden hablar con cuáles.
+```
+
+```practica
+id: k8s13-podsecurity
+pregunta: Pod Security sirve para...
+opciones:
+- Escalar Pods
+- [x] Exigir que los Pods cumplan buenas prácticas (no root, sin privilegios) o rechazarlos
+- Darles más CPU
+- Balancear tráfico
+pista: Impone estándares de seguridad a los Pods.
+paso: Un Pod privilegiado o root es un riesgo.
+paso: Pod Security aplica un estándar y bloquea los que no lo cumplen.
+```

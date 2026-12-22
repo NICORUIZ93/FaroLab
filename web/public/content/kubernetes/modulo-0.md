@@ -438,3 +438,30 @@ No resources found in default namespace.
 **Si no ves eso:** si `kubectl apply` dice `error parsing hola.yaml`, revisa la sangría: YAML usa **espacios, nunca tabuladores**, y cada nivel se sangra igual (aquí, 2 espacios).
 
 **Para ir más allá:** [Conceptos de Kubernetes](https://kubernetes.io/es/docs/concepts/) · [Componentes del clúster](https://kubernetes.io/docs/concepts/overview/components/) · [Instalar kubectl](https://kubernetes.io/docs/tasks/tools/) · [k3d](https://k3d.io/) · [kind](https://kind.sigs.k8s.io/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s0-que
+pregunta: ¿Qué hace Kubernetes?
+opciones:
+- Compila código
+- [x] Orquesta contenedores: los despliega, escala, reinicia si caen y los reparte entre nodos
+- Es una base de datos
+- Es un lenguaje
+pista: "Orquestador" de contenedores.
+paso: Correr muchos contenedores a mano no escala ni se recupera solo.
+paso: Kubernetes los despliega, vigila y mantiene el estado deseado.
+```
+
+```practica
+id: k8s0-kubectl
+pregunta: ¿Cuál es la herramienta de línea de comandos para hablar con un clúster?
+texto: kubectl
+pista: "kube control".
+paso: El clúster expone una API.
+paso: kubectl envía los comandos (apply, get, logs) a esa API.
+```

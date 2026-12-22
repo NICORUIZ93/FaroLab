@@ -520,3 +520,30 @@ Sin `-c`, `kubectl logs` usa el contenedor marcado como predeterminado (el prime
 **Si no ves eso:** si `wget` dice `Connection refused`, Nginx todavía no arrancó: repite el comando unos segundos después.
 
 **Para ir más allá:** [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) · [Ciclo de vida de un Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [Pods con varios contenedores](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s1-pod
+pregunta: ¿Cuál es la unidad mínima que despliega Kubernetes?
+texto: Pod
+pista: No es el contenedor suelto.
+paso: Kubernetes no corre contenedores sueltos.
+paso: Los envuelve en un Pod (uno o varios contenedores que comparten red y vida).
+```
+
+```practica
+id: k8s1-efimero
+pregunta: Un Pod es efímero. Eso significa que...
+opciones:
+- Dura para siempre
+- [x] Puede morir y ser reemplazado por otro con distinta IP; no debes depender de su identidad
+- No se puede depurar
+- Guarda datos para siempre
+pista: Van y vienen; por eso existen Services y volúmenes.
+paso: Un Pod puede ser reprogramado o reemplazado en cualquier momento.
+paso: El nuevo tiene otra IP; por eso no se confía en su identidad.
+```

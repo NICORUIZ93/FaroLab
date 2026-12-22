@@ -500,3 +500,26 @@ La copia reemplazó la imagen del contenedor `minima` por una con shell, sin toc
 **Si no ves eso:** si `kubectl debug` dice que los contenedores efímeros no están habilitados, tu clúster es muy antiguo (están estables desde la versión 1.25).
 
 **Para ir más allá:** [Depurar aplicaciones](https://kubernetes.io/docs/tasks/debug/debug-application/) · [Contenedores efímeros](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) · [Arquitectura de registros](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus](https://prometheus.io/docs/introduction/overview/) · [podinfo](https://github.com/stefanprodan/podinfo)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s17-logs
+pregunta: ¿Qué comando muestra los logs de un Pod?
+texto: kubectl logs
+pista: Como docker logs, pero con kubectl.
+paso: Para depurar hay que ver la salida del contenedor.
+paso: kubectl logs <pod> la muestra.
+```
+
+```practica
+id: k8s17-describe
+pregunta: Si un Pod no arranca, ¿qué comando muestra sus eventos y la razón (p. ej. ImagePullBackOff)?
+texto: kubectl describe
+pista: "Describe" el objeto con sus eventos.
+paso: get muestra el estado resumido.
+paso: kubectl describe pod <pod> muestra eventos y la causa del fallo.
+```

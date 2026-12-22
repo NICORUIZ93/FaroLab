@@ -627,3 +627,34 @@ Misma respuesta y mismo apagado ordenado con SIGTERM, con 70 MB menos.
 **Si no ves eso:** si `docker build` dice `failed to compute cache key: … "/app/dist": not found`, la etapa `build` no generó `dist/`: revisa que `npm run build` funcione y que `outDir` en `tsconfig.json` sea `dist`.
 
 **Para ir más allá:** [Builds multi-stage](https://docs.docker.com/build/building/multi-stage/) · [Caché de construcción](https://docs.docker.com/build/cache/) · [Contexto y .dockerignore](https://docs.docker.com/build/concepts/context/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk3-cache
+pregunta: ¿Por qué conviene copiar primero los archivos de dependencias y después el código en un Dockerfile?
+opciones:
+- Por orden alfabético
+- [x] Para aprovechar la caché de capas: si el código cambia pero las dependencias no, no se reinstalan
+- Para reducir la seguridad
+- Es indiferente
+pista: Docker cachea cada capa y reusa las que no cambiaron.
+paso: Cada instrucción crea una capa cacheable.
+paso: Si las dependencias van antes y no cambian, su capa se reutiliza aunque cambie el código.
+```
+
+```practica
+id: dk3-multistage
+pregunta: ¿Para qué sirve un build multi-stage?
+opciones:
+- Para correr varios contenedores
+- [x] Para compilar en una etapa pesada y copiar solo el resultado a una imagen final pequeña
+- Para usar más memoria
+- Para cifrar la imagen
+pista: Las herramientas de build no viajan a la imagen final.
+paso: Compilar necesita JDK/compiladores pesados.
+paso: Multi-stage deja esas herramientas en una etapa y copia solo el binario a la imagen final ligera.
+```

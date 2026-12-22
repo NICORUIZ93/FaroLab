@@ -497,3 +497,30 @@ Todos los Pods son nuevos. `rollout restart` agrega a la plantilla una anotació
 **Si no ves eso:** si en el ejemplo 1 no ves los eventos de escalado, puede que hayan pasado más de una hora (los eventos expiran): repite el ejemplo.
 
 **Para ir más allá:** [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) · [Rolling updates](https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/) · [Argo Rollouts](https://argoproj.github.io/rollouts/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s2-deployment
+pregunta: ¿Qué objeto mantiene N réplicas de un Pod y permite actualizar sin cortes y volver atrás?
+texto: Deployment
+pista: Gestiona ReplicaSets por ti.
+paso: Un Pod suelto no se recupera ni se actualiza solo.
+paso: Un Deployment mantiene las réplicas, hace rolling update y rollback.
+```
+
+```practica
+id: k8s2-rollback
+pregunta: Si una nueva versión falla, un Deployment permite...
+opciones:
+- Nada, hay que recrear todo
+- [x] Volver a la versión anterior (rollback) porque guarda el historial de revisiones
+- Borrar el clúster
+- Cambiar de nodo
+pista: Recuerda las versiones anteriores.
+paso: El Deployment guarda revisiones de cada despliegue.
+paso: rollout undo vuelve a la anterior si la nueva falla.
+```

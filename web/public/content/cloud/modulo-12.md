@@ -501,3 +501,34 @@ for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInsta
 **Si no ves eso:** si `buscar.sh` dice «Permission denied», faltó `chmod +x`; si siempre responde «base de datos», la caché no está guardando (revisa que el clúster está `available` y usa el puerto de `describe-cache-clusters`).
 
 **Para ir más allá:** [Guía de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) · [Instantáneas de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html) · [Guía de ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) · [Estrategias de caché](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl12-rds
+pregunta: RDS es...
+opciones:
+- Una cola
+- [x] Una base de datos relacional ADMINISTRADA (backups, parches, réplicas los hace AWS)
+- Almacenamiento de objetos
+- Una función
+pista: SQL administrado por AWS.
+paso: Montar y mantener PostgreSQL/MySQL a mano es trabajo operativo.
+paso: RDS lo administra (backups, parches, alta disponibilidad) por ti.
+```
+
+```practica
+id: cl12-elasticache
+pregunta: ElastiCache (Redis) se usa para...
+opciones:
+- Guardar archivos grandes
+- [x] Una caché en memoria que acelera lecturas frecuentes y descarga la base de datos
+- Enviar correos
+- Autenticar
+pista: Caché en memoria, muy rápida.
+paso: Pegar a la BD en cada lectura repetida es costoso.
+paso: ElastiCache guarda en memoria lo caliente y responde al instante.
+```

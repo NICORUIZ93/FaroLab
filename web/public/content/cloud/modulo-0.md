@@ -477,3 +477,34 @@ docker compose down > /dev/null 2>&1; rm -rf data; true
 **Si no ves eso:** si la consola web no carga, comprueba que usas el puerto 4566 y que Floci está arriba; si un servicio aparece como no disponible en `/_floci/health`, mira los logs de arranque.
 
 **Para ir más allá:** [Floci en GitHub](https://github.com/floci-io/floci) · [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/) · [Qué es AWS](https://aws.amazon.com/what-is-aws/) · [Docker Compose](https://docs.docker.com/compose/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl0-cli
+pregunta: ¿Qué herramienta ejecuta comandos contra los servicios de AWS desde la terminal?
+opciones:
+- kubectl
+- [x] La AWS CLI (comando aws)
+- docker
+- git
+pista: El comando empieza por aws.
+paso: Para automatizar y scriptear se usa la línea de comandos.
+paso: La AWS CLI (aws s3 ..., aws dynamodb ...) habla con los servicios.
+```
+
+```practica
+id: cl0-region
+pregunta: ¿Por qué importa elegir una región en AWS?
+opciones:
+- Por el idioma
+- [x] Porque los recursos viven en una región concreta y afecta latencia, costo y normativa
+- No importa
+- Por el color de la consola
+pista: Los datos y servidores están físicamente en algún lugar.
+paso: Cada recurso se crea en una región (us-east-1, etc.).
+paso: La cercanía al usuario y las leyes de datos dependen de esa región.
+```

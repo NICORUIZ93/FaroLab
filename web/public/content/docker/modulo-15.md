@@ -615,3 +615,34 @@ El JSON viajó en una fracción de su tamaño, y el encabezado `Server` dice sol
 **Si no ves eso:** si en el ejemplo 2 pasan más o menos de seis, es el reloj: el límite repone una petición por segundo, así que si tu máquina tarda en lanzar las diez, alguna se cuela por el ritmo sostenido. Lo importante es que aparezcan respuestas `429`.
 
 **Para ir más allá:** [Nginx como proxy inverso](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [upstream y resolve](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) · [Configuración TLS recomendada (Mozilla)](https://ssl-config.mozilla.org/) · [Let's Encrypt](https://letsencrypt.org/es/getting-started/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk15-proxy
+pregunta: Un proxy inverso (Nginx delante de varios servicios) sirve para...
+opciones:
+- Compilar código
+- [x] Recibir todas las peticiones y repartirlas a los servicios de atrás (y terminar TLS)
+- Guardar datos
+- Escanear imágenes
+pista: Está "delante" y reparte hacia atrás.
+paso: El cliente habla solo con el proxy.
+paso: El proxy enruta a los servicios internos y puede balancear y terminar TLS.
+```
+
+```practica
+id: dk15-tls
+pregunta: "Terminar TLS" en el proxy significa que...
+opciones:
+- Se apaga el servidor
+- [x] El proxy descifra HTTPS y habla con los servicios internos en texto dentro de la red privada
+- Se borra el certificado
+- Se bloquea el tráfico
+pista: El cifrado termina en el proxy.
+paso: El cliente usa HTTPS hasta el proxy.
+paso: El proxy descifra y reenvía a los servicios internos por la red privada.
+```

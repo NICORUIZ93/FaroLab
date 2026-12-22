@@ -514,3 +514,34 @@ Las reglas programadas quedan registradas con su expresión. Se usan para tareas
 **Si no ves eso:** si `test-event-pattern` da `false` y esperabas `true`, recuerda que los valores del patrón van **siempre en lista** (`["CO"]`, no `"CO"`) y que los números se comparan con `numeric`, no como texto; si un campo no coincide, revisa que está dentro de `detail` y no en el primer nivel.
 
 **Para ir más allá:** [Guía de SNS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html) · [Filtrado de mensajes en SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html) · [Guía de EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) · [Patrones de eventos](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl4-sns
+pregunta: SNS sigue el modelo...
+opciones:
+- Cola punto a punto
+- [x] Publicación/suscripción: un mensaje llega a MUCHOS suscriptores a la vez
+- Base de datos
+- Balanceo de carga
+pista: Pub/Sub: uno publica, muchos reciben.
+paso: SQS entrega a un consumidor; SNS difunde.
+paso: SNS publica a todos los suscriptores de un tema.
+```
+
+```practica
+id: cl4-eventbridge
+pregunta: EventBridge se diferencia de SNS en que...
+opciones:
+- No entrega eventos
+- [x] Enruta eventos por REGLAS según su contenido hacia distintos destinos
+- Solo envía correos
+- Es una base de datos
+pista: Bus de eventos con reglas de enrutado.
+paso: SNS difunde a sus suscriptores por igual.
+paso: EventBridge filtra y enruta según patrones del evento.
+```

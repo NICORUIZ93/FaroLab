@@ -561,3 +561,30 @@ Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount
 **Si no ves eso:** si el ejemplo 3 no muestra Pods, revisa que `monitor` siga teniendo su Role del tema 2 y que el namespace `tienda` exista.
 
 **Para ir más allá:** [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [ServiceAccounts](https://kubernetes.io/docs/concepts/security/service-accounts/) · [Buenas prácticas de RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/) · [Autenticación](https://kubernetes.io/docs/reference/access-authn-authz/authentication/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s12-rbac
+pregunta: RBAC en Kubernetes controla...
+opciones:
+- La memoria de los Pods
+- [x] Quién (usuarios/ServiceAccounts) puede hacer qué sobre qué recursos de la API
+- El tráfico de red
+- El almacenamiento
+pista: Role-Based Access Control: permisos por rol.
+paso: No todos deben poder borrar o leer todo en el clúster.
+paso: RBAC asigna a cada identidad roles con permisos concretos.
+```
+
+```practica
+id: k8s12-sa
+pregunta: ¿Qué identidad usa un Pod para hablar con la API de Kubernetes?
+texto: ServiceAccount
+pista: Una "cuenta de servicio", no un usuario humano.
+paso: Un Pod que llama a la API necesita identificarse.
+paso: Lo hace con una ServiceAccount, a la que RBAC asigna permisos.
+```

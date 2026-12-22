@@ -632,3 +632,31 @@ Con un solo dominio no hay diferencia posible: las tres caben. Con tres nodos, `
 **Si no ves eso:** si en el ejemplo 1 corren las 3 réplicas, tu clúster tiene varios nodos: la regla las separó una por nodo, que es justo su propósito.
 
 **Para ir más allá:** [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Interrupciones y PDB](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) · [Asignar Pods a nodos](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) · [Taints y tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) · [Topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s14-hpa
+pregunta: ¿Qué objeto AÑADE o QUITA réplicas automáticamente según la carga (p. ej. CPU)?
+texto: HPA
+texto: HorizontalPodAutoscaler
+pista: Horizontal Pod Autoscaler.
+paso: Escalar a mano ante picos es lento.
+paso: El HPA ajusta el número de réplicas según métricas como la CPU.
+```
+
+```practica
+id: k8s14-pdb
+pregunta: Un PodDisruptionBudget (PDB) garantiza que...
+opciones:
+- Los Pods nunca se reinicien
+- [x] Durante mantenimientos siga habiendo un mínimo de réplicas disponibles
+- Haya una sola réplica
+- No se use HPA
+pista: Protege la disponibilidad ante interrupciones voluntarias.
+paso: Drenar un nodo podría tumbar demasiadas réplicas a la vez.
+paso: El PDB fija un mínimo disponible para no cortar el servicio.
+```

@@ -645,3 +645,30 @@ Las 5 peticiones con la cabecera fueron a la v2, y la API recibió `/pedidos`: e
 **Si no ves eso:** si el ejemplo 2 da 100 % a una sola versión, revisa que la regla 2 tenga los dos `backendRefs` con sus `weight` y que la cabecera `X-Version` no se esté enviando.
 
 **Para ir más allá:** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Retiro de Ingress NGINX](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) · [Gateway API](https://gateway-api.sigs.k8s.io/) · [Traefik y Gateway API](https://doc.traefik.io/traefik/routing/providers/kubernetes-gateway/) · [Middlewares de Traefik](https://doc.traefik.io/traefik/middlewares/overview/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s10-ingress
+pregunta: ¿Qué objeto expone servicios HTTP del clúster hacia afuera y enruta por host/ruta?
+texto: Ingress
+pista: "Entrada" HTTP al clúster.
+paso: Un Service tipo ClusterIP solo es accesible dentro del clúster.
+paso: El Ingress da una entrada HTTP externa y enruta por host y ruta.
+```
+
+```practica
+id: k8s10-controller
+pregunta: Para que un Ingress funcione, el clúster necesita...
+opciones:
+- Nada más
+- [x] Un Ingress Controller (p. ej. NGINX) que realmente atienda el tráfico
+- Una base de datos
+- Un StatefulSet
+pista: El objeto Ingress es la regla; alguien debe aplicarla.
+paso: El Ingress solo declara las reglas de enrutado.
+paso: Un Ingress Controller las implementa recibiendo el tráfico real.
+```

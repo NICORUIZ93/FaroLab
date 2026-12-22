@@ -552,3 +552,26 @@ Sin argumentos se usa el `CMD` (`1`); con `3`, ese argumento reemplaza al `CMD` 
 **Si no ves eso:** si `docker stop` tarda 10 s también en el ejemplo 2, revisa que la imagen sea `aurora/api:1.1` (con el manejador) y no la de la prueba sin señal.
 
 **Para ir más allá:** [Referencia del Dockerfile](https://docs.docker.com/reference/dockerfile/) · [Buenas prácticas para escribir Dockerfiles](https://docs.docker.com/build/building/best-practices/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk2-from
+pregunta: ¿Qué instrucción del Dockerfile define la imagen base de la que se parte?
+texto: FROM
+pista: Es casi siempre la primera línea.
+paso: Toda imagen parte de otra.
+paso: FROM declara esa imagen base.
+```
+
+```practica
+id: dk2-cmd
+pregunta: ¿Qué instrucción define el comando que se ejecuta al arrancar el contenedor?
+texto: CMD
+pista: El comando por defecto del contenedor.
+paso: COPY lleva archivos; RUN ejecuta en build.
+paso: CMD indica qué corre cuando el contenedor arranca.
+```

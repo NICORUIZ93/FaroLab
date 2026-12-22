@@ -747,3 +747,34 @@ Mismo nombre, mismo disco, mismos datos; y la API se reconectó sola. Borrar el 
 **Si no ves eso:** si aparece algún `502` o `504` en el ejemplo 1, revisa que la API tenga `readinessProbe`, `preStop` y al menos 2 réplicas antes de actualizar. (Sin `preStop` ni `minReadySeconds`, en nuestra primera prueba 2 de las 60 peticiones fallaron.)
 
 **Para ir más allá:** [PostgREST](https://docs.postgrest.org/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres) · [Buenas prácticas de configuración](https://kubernetes.io/docs/concepts/configuration/overview/) · [Lista de verificación de producción](https://kubernetes.io/docs/setup/production-environment/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s19-final
+pregunta: Para que la Tienda Aurora no sufra cortes al actualizar y aguante picos, combinas...
+opciones:
+- Un solo Pod sin probes
+- [x] Deployment con rolling update, readiness probes y un HPA
+- Un Pod suelto
+- Solo un Service
+pista: Actualización sin cortes + salud + autoescalado.
+paso: El rolling update con readiness evita enviar tráfico a Pods no listos.
+paso: El HPA añade réplicas en los picos; juntos dan continuidad.
+```
+
+```practica
+id: k8s19-bd
+pregunta: En producción, PostgreSQL de la tienda debe desplegarse como...
+opciones:
+- Un Deployment sin volúmenes
+- [x] Un StatefulSet con almacenamiento persistente (PVC)
+- Un CronJob
+- Un ConfigMap
+pista: Estado + disco estable.
+paso: Una BD necesita identidad y disco por réplica.
+paso: StatefulSet + PVC le dan persistencia y estabilidad.
+```

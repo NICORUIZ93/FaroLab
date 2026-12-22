@@ -560,3 +560,26 @@ La configuración v1 seguía ahí, intacta e inmutable, y volver a ella fue un `
 **Si no ves eso:** si el `sed` no cambió el archivo, revisa que la línea diga exactamente `name: aurora-config-v1   # la versión…` (con espacio después de `v1`).
 
 **Para ir más allá:** [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) · [Buenas prácticas con Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/) · [Cifrado en reposo](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/) · [External Secrets Operator](https://external-secrets.io/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s4-configmap
+pregunta: ¿Qué objeto guarda configuración NO sensible fuera de la imagen (URLs, flags)?
+texto: ConfigMap
+pista: Config que no es secreta.
+paso: Meter config en la imagen obliga a reconstruir para cambiarla.
+paso: Un ConfigMap la mantiene fuera y se inyecta al Pod.
+```
+
+```practica
+id: k8s4-secret
+pregunta: Para datos sensibles (contraseñas, tokens), ¿qué objeto se usa?
+texto: Secret
+pista: Como ConfigMap pero para secretos.
+paso: Una contraseña no debe ir en un ConfigMap plano ni en la imagen.
+paso: Un Secret la guarda aparte (y puede cifrarse en reposo).
+```

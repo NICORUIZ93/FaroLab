@@ -445,3 +445,30 @@ Las dos líneas `GET / HTTP/1.1" 200` son tus dos `curl`. Después de `stop`, el
 **Si no ves eso:** si `docker run` dice `Bind for 0.0.0.0:8080 failed: port is already allocated`, otro programa ya usa tu 8080. Usa otro puerto a la izquierda (`-p 8081:80`) y abre `http://localhost:8081`. Si dice `Conflict. The container name "/web" is already in use`, ya existe un contenedor llamado `web`: bórralo con `docker rm -f web`.
 
 **Para ir más allá:** [Docker Docs: Get started](https://docs.docker.com/get-started/) · [Instalar Docker Engine](https://docs.docker.com/engine/install/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk0-contenedor
+pregunta: ¿Qué empaqueta un contenedor?
+opciones:
+- Un sistema operativo completo con su propio kernel
+- [x] La aplicación y todas sus dependencias, compartiendo el kernel del host
+- Solo el código fuente
+- Una máquina virtual
+pista: Es más ligero que una máquina virtual.
+paso: Una VM lleva su propio sistema operativo completo.
+paso: Un contenedor comparte el kernel del host y solo empaqueta app + dependencias.
+```
+
+```practica
+id: dk0-run
+pregunta: ¿Qué comando crea y arranca un contenedor a partir de una imagen?
+texto: docker run
+pista: "Run" = correr.
+paso: La imagen es la plantilla; el contenedor es su instancia en ejecución.
+paso: docker run <imagen> crea y arranca esa instancia.
+```

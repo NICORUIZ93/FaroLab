@@ -467,3 +467,34 @@ Todo el camino funciona: una línea `ERROR` en los registros → métrica `Error
 **Si no ves eso:** si la alarma no cambia de estado, comprueba que el espacio de nombres, el nombre de la métrica y las **dimensiones** son idénticos a los de los datos; si no llega el mensaje a la cola, revisa que la suscripción SNS apunta al ARN de la cola y que la alarma lleva `--alarm-actions` con el ARN del tema (no el nombre).
 
 **Para ir más allá:** [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Sintaxis de filtros de registros](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html) · [Métricas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html) · [Alarmas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl9-cloudwatch
+pregunta: CloudWatch reúne...
+opciones:
+- Solo facturas
+- [x] Logs, métricas y alarmas de tus servicios para observarlos y avisar ante problemas
+- El código fuente
+- Los buckets
+pista: La observabilidad de AWS.
+paso: Para operar hay que ver qué pasa y ser avisado.
+paso: CloudWatch junta logs, métricas y alarmas.
+```
+
+```practica
+id: cl9-alarma
+pregunta: Una alarma de CloudWatch sirve para...
+opciones:
+- Borrar logs
+- [x] Disparar una acción o notificación cuando una métrica cruza un umbral
+- Compilar código
+- Crear un bucket
+pista: Avisa cuando algo se sale de lo normal.
+paso: Mirar métricas a mano no escala.
+paso: La alarma vigila una métrica y actúa al superar el umbral.
+```

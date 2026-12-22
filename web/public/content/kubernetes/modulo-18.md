@@ -568,3 +568,34 @@ El Deployment siguió vivo después de borrar la Application: Argo CD dejó de g
 **Si no ves eso:** si `tienda-dev` queda `Progressing` mucho tiempo, mira `kubectl get pods -n tienda-dev`: la imagen nueva puede estar descargándose.
 
 **Para ir más allá:** [Argo CD](https://argo-cd.readthedocs.io/en/stable/) · [Principios de OpenGitOps](https://opengitops.dev/) · [Sincronización automática](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [ApplicationSet](https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/) · [Gitea](https://docs.gitea.com/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s18-gitops
+pregunta: En GitOps (Argo CD), ¿cuál es la fuente de verdad del estado del clúster?
+opciones:
+- Lo que alguien aplique a mano con kubectl
+- [x] Un repositorio Git: Argo CD sincroniza el clúster con lo declarado en Git
+- La base de datos
+- El Ingress
+pista: Git declara el estado deseado; la herramienta lo aplica.
+paso: Aplicar a mano provoca desviaciones no registradas.
+paso: Con GitOps, Git es la verdad y Argo CD sincroniza el clúster con él.
+```
+
+```practica
+id: k8s18-drift
+pregunta: Si alguien cambia algo a mano en el clúster y difiere de Git, Argo CD...
+opciones:
+- Lo ignora
+- [x] Detecta la desviación (drift) y puede re-sincronizar al estado de Git
+- Borra el repositorio
+- Apaga el clúster
+pista: Vigila que el clúster coincida con Git.
+paso: Argo CD compara el clúster con el estado declarado en Git.
+paso: Si hay drift, lo marca y puede devolverlo al estado de Git.
+```

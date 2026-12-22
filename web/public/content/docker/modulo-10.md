@@ -467,3 +467,34 @@ Con `--privileged` el contenedor tiene **todas** las capabilities (todos los bit
 **Si no ves eso:** si `docker:29-cli` dice `permission denied` al usar el socket, tu usuario no está en el grupo `docker` (Linux): el contenedor hereda los permisos del archivo del socket.
 
 **Para ir más allá:** [Seguridad del motor de Docker](https://docs.docker.com/engine/security/) · [Capabilities de Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html) · [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk10-root
+pregunta: ¿Por qué conviene que el proceso del contenedor NO corra como root?
+opciones:
+- Para ir más rápido
+- [x] Porque si lo comprometen, limita el daño que el atacante puede hacer
+- Porque root no existe en contenedores
+- Para usar menos disco
+pista: Mínimo privilegio.
+paso: root dentro del contenedor tiene amplios permisos.
+paso: Con un usuario sin privilegios (USER), una brecha hace menos daño.
+```
+
+```practica
+id: dk10-readonly
+pregunta: Montar el sistema de archivos del contenedor como solo lectura ayuda a...
+opciones:
+- Acelerar la red
+- [x] Reducir la superficie de ataque: un intruso no puede escribir ni modificar binarios
+- Guardar más datos
+- Compilar más rápido
+pista: Si no se puede escribir, cuesta más alterar el contenedor.
+paso: Un contenedor comprometido con escritura puede plantar binarios.
+paso: Solo lectura (más tmpfs para lo necesario) se lo impide.
+```

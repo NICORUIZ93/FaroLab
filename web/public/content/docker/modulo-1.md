@@ -442,3 +442,26 @@ Total reclaimed space: 57.34kB
 **Si no ves eso:** si `RestartCount` se queda en 0 en el ejemplo 1, espera unos segundos más antes del `inspect`: los reintentos llegan cada vez más espaciados.
 
 **Para ir más allá:** [Referencia de la CLI de Docker](https://docs.docker.com/reference/cli/docker/) · [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk1-logs
+pregunta: ¿Qué comando muestra la salida (stdout) de un contenedor para depurarlo?
+texto: docker logs
+pista: Como leer la "bitácora" del contenedor.
+paso: El contenedor escribe en su salida estándar.
+paso: docker logs <contenedor> la muestra.
+```
+
+```practica
+id: dk1-exec
+pregunta: Para abrir una shell DENTRO de un contenedor en ejecución, ¿qué comando usas?
+texto: docker exec
+pista: Ejecuta un comando dentro del contenedor vivo.
+paso: docker run crea uno nuevo; aquí el contenedor ya corre.
+paso: docker exec -it <c> bash entra a una shell dentro de él.
+```

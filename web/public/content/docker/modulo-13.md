@@ -603,3 +603,34 @@ Las dos API devuelven el mismo catálogo, cada una en su lenguaje. `docker stats
 **Si no ves eso:** si `docker compose up --wait` se queda esperando, mira `docker compose logs <servicio>`: el primer arranque de Spring Boot puede tardar más de 30 segundos en máquinas lentas; sube `--start-period` en el `HEALTHCHECK`.
 
 **Para ir más allá:** [Spring Boot y contenedores](https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html) · [Angular: despliegue](https://angular.dev/tools/cli/deployment) · [FastAPI en contenedores](https://fastapi.tiangolo.com/deployment/docker/) · [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk13-jre
+pregunta: Para una imagen de producción de una app Java, en la etapa final conviene usar...
+opciones:
+- La imagen con el JDK completo y Maven
+- [x] Una base mínima (solo el runtime/JRE) con el JAR ya construido
+- El sistema operativo completo
+- Nada, se copia el código fuente
+pista: El build pesado queda en otra etapa (multi-stage).
+paso: El JDK y las herramientas de build no hacen falta para ejecutar.
+paso: La imagen final lleva solo el runtime y el artefacto, más pequeña y segura.
+```
+
+```practica
+id: dk13-angular
+pregunta: Una app Angular ya construida se sirve en producción típicamente con...
+opciones:
+- Node ejecutando ng serve
+- [x] Un servidor estático como Nginx sirviendo los archivos de dist/
+- Una base de datos
+- El JDK
+pista: Angular compila a archivos estáticos.
+paso: ng serve es para desarrollo, no producción.
+paso: En producción Nginx sirve los estáticos de dist/.
+```

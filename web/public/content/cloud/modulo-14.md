@@ -549,3 +549,34 @@ No queda nada: ni tabla, ni colas, ni funciones. Tu entorno vuelve a estar como 
 **Si no ves eso:** si la alarma no salta, revisa que el filtro de métrica se creó **después** de que la función registrara su primer evento (el grupo de registros debe existir) y que generaste el error **después** de crear el filtro; si no llega el aviso, comprueba que la cola está suscrita al tema.
 
 **Para ir más allá:** [Arquitecturas de referencia de AWS](https://aws.amazon.com/architecture/) · [Marco de buena arquitectura](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Guía de Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl14-serverless
+pregunta: Una arquitectura serverless típica de la tienda combina...
+opciones:
+- Un servidor único siempre encendido
+- [x] API Gateway + Lambda + DynamoDB, pagando por uso y escalando solo
+- Solo S3
+- Solo una base relacional
+pista: Sin servidores que administrar, por evento.
+paso: API Gateway recibe la petición y dispara una Lambda.
+paso: La Lambda lee/escribe en DynamoDB; todo escala y se paga por uso.
+```
+
+```practica
+id: cl14-iac
+pregunta: Para desplegar toda esa infraestructura de forma reproducible, ¿qué usas?
+opciones:
+- Clicks en la consola
+- [x] Infraestructura como código (CloudFormation u otra plantilla), versionada en Git
+- Copias manuales
+- Correos
+pista: Reproducible y versionable, no a mano.
+paso: Hacerlo a mano no es repetible ni auditable.
+paso: IaC lo declara en una plantilla versionada y lo aplica igual en cada entorno.
+```

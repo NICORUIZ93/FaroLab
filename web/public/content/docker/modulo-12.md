@@ -506,3 +506,34 @@ El registro tiene, junto a la imagen, su SBOM en SPDX y su procedencia en el for
 **Si no ves eso:** si `--cache-to type=local` dice que el exportador no está soportado con el driver `docker`, tu motor no usa el almacén de containerd; crea un constructor dedicado con `docker buildx create --use --name aurora` y repite.
 
 **Para ir más allá:** [BuildKit](https://docs.docker.com/build/buildkit/) · [Montajes de caché y secretos](https://docs.docker.com/build/building/secrets/) · [Construcción multiplataforma](https://docs.docker.com/build/building/multi-platform/) · [Bake](https://docs.docker.com/build/bake/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk12-buildkit
+pregunta: BuildKit mejora el build de imágenes porque...
+opciones:
+- Hace la imagen más grande
+- [x] Paraleliza etapas, cachea mejor y permite secretos de build sin filtrarlos a capas
+- Elimina el Dockerfile
+- Cifra el contenedor
+pista: Es el motor de build moderno de Docker.
+paso: El builder antiguo era secuencial y filtraba secretos en capas.
+paso: BuildKit paraleliza, cachea mejor y maneja secretos de build de forma segura.
+```
+
+```practica
+id: dk12-multiplataforma
+pregunta: ¿Para qué sirve construir una imagen multiplataforma (amd64 y arm64)?
+opciones:
+- Para que pese menos
+- [x] Para que la misma imagen corra tanto en servidores x86 como en equipos ARM (p. ej. Mac M o Orange Pi)
+- Para cifrarla
+- Para acelerar la red
+pista: Distintas CPU necesitan distinto binario.
+paso: Un binario amd64 no corre en ARM y viceversa.
+paso: Una imagen multiplataforma incluye ambas y cada host usa la suya.
+```

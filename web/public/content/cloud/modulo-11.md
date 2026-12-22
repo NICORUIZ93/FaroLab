@@ -654,3 +654,34 @@ El flujo escribió el ítem `p1` directamente en la tabla.
 **Si no ves eso:** si la integración de SQS o DynamoDB falla, comprueba que la cola o la tabla existen **antes** de ejecutar el flujo y que los nombres coinciden; si `Map` falla, la entrada no tiene la lista donde dice `ItemsPath`.
 
 **Para ir más allá:** [Guía de Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) · [Lenguaje de estados (ASL)](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html) · [Reintentos y captura de errores](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) · [Integraciones de servicios](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl11-stepfunctions
+pregunta: Step Functions sirve para...
+opciones:
+- Guardar archivos
+- [x] Orquestar un flujo de trabajo con pasos, decisiones, reintentos y manejo de errores
+- Cifrar datos
+- Servir HTML
+pista: Un "director de orquesta" de varios pasos/Lambdas.
+paso: Encadenar Lambdas a mano con la lógica de error es frágil.
+paso: Step Functions define el flujo (pasos, decisiones, reintentos) de forma visual y declarativa.
+```
+
+```practica
+id: cl11-reintento
+pregunta: Una ventaja de Step Functions frente a encadenar Lambdas a mano es...
+opciones:
+- Es más barato siempre
+- [x] Los reintentos y el manejo de errores son declarativos, no código repetido
+- No usa Lambdas
+- No permite decisiones
+pista: La resiliencia va en la definición del flujo.
+paso: Codificar reintentos en cada Lambda se repite y se equivoca.
+paso: Step Functions los declara por paso, de forma uniforme.
+```

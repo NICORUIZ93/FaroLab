@@ -482,3 +482,26 @@ En segundos vuelve la 1.0, `healthy`. La 2.0 queda en la máquina para investiga
 **Si no ves eso:** si `curl` sigue mostrando la 2.0 después de volver atrás, el navegador o un proxy guardó la página en caché; con `curl` no pasa. Si `docker compose ps` muestra la imagen `aurora/tienda:2.0`, revisa que exportaste `VERSION=1.0` en el mismo comando.
 
 **Para ir más allá:** [Códigos de salida de docker run](https://docs.docker.com/engine/containers/run/#exit-status) · [Redes: solución de problemas](https://docs.docker.com/engine/network/) · [Limpiar objetos sin usar](https://docs.docker.com/engine/manage-resources/pruning/) · [compose up](https://docs.docker.com/reference/cli/docker/compose/up/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk18-prune
+pregunta: ¿Qué comando libera espacio borrando contenedores parados, imágenes sin usar y redes huérfanas?
+texto: docker system prune
+pista: "Prune" = podar.
+paso: Con el tiempo se acumulan recursos sin usar que ocupan disco.
+paso: docker system prune los elimina y libera espacio.
+```
+
+```practica
+id: dk18-inspect
+pregunta: Para ver la configuración detallada (red, montajes, variables) de un contenedor, ¿qué comando usas?
+texto: docker inspect
+pista: Devuelve un JSON con todo el detalle.
+paso: logs muestra la salida; aquí quieres la configuración.
+paso: docker inspect <c> entrega el JSON completo de su estado y config.
+```

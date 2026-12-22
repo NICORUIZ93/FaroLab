@@ -607,3 +607,30 @@ Gracias a `checksum/config`, cambiar el mensaje reinició los Pods y ya muestran
 **Si no ves eso:** si `helm test` se queda esperando, mira `kubectl get pods -n tienda`: el Pod de prueba puede estar descargando la imagen.
 
 **Para ir más allá:** [Documentación de Helm](https://helm.sh/docs/) · [Guía de plantillas](https://helm.sh/docs/chart_template_guide/) · [Buenas prácticas de charts](https://helm.sh/docs/chart_best_practices/) · [Pruebas de charts](https://helm.sh/docs/topics/chart_tests/) · [podinfo](https://github.com/stefanprodan/podinfo)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s15-helm
+pregunta: ¿Qué es Helm?
+opciones:
+- Un editor de YAML
+- [x] El gestor de paquetes de Kubernetes: instala aplicaciones como "charts" parametrizables
+- Un Ingress Controller
+- Una base de datos
+pista: Como apt/npm, pero para Kubernetes.
+paso: Desplegar muchas apps con YAML suelto es repetitivo.
+paso: Helm empaqueta todo en un chart con valores configurables.
+```
+
+```practica
+id: k8s15-values
+pregunta: En Helm, los valores que cambian entre entornos (réplicas, imagen) van en...
+texto: values.yaml
+pista: El archivo de "valores" del chart.
+paso: El chart tiene plantillas con huecos.
+paso: values.yaml rellena esos huecos por entorno sin tocar las plantillas.
+```

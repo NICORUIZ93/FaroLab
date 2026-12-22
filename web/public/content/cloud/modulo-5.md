@@ -530,3 +530,34 @@ True
 **Si no ves eso:** si `encrypt` dice `NotFoundException`, el alias no existe o está mal escrito (debe empezar por `alias/`); si `decrypt` imprime algo ilegible, olvidaste el `| base64 -d` final (KMS devuelve el texto en base64).
 
 **Para ir más allá:** [Guía de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) · [Elementos de una política](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) · [Roles y STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Guía de KMS](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl5-iam
+pregunta: IAM en AWS gestiona...
+opciones:
+- El almacenamiento
+- [x] Identidades y permisos: quién puede hacer qué sobre qué recursos
+- La red solamente
+- Las facturas
+pista: Identity and Access Management.
+paso: Todo acceso en AWS pasa por permisos.
+paso: IAM define identidades (usuarios, roles) y políticas de permisos.
+```
+
+```practica
+id: cl5-minimo
+pregunta: El principio que debe guiar los permisos IAM es...
+opciones:
+- Dar acceso total por comodidad
+- [x] Mínimo privilegio: solo los permisos estrictamente necesarios
+- Sin permisos a nadie
+- Permisos por antigüedad
+pista: Ni más ni menos de lo necesario.
+paso: Permisos de más amplían el daño de una credencial filtrada.
+paso: El mínimo privilegio concede solo lo que cada identidad necesita.
+```

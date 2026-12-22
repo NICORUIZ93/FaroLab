@@ -526,3 +526,34 @@ only dynamically provisioned pvc can be resized and the storageclass that provis
 **Si no ves eso:** si el Pod nuevo se queda en `ContainerCreating` tras actualizar, mira sus eventos: `Multi-Attach error` significa que el disco sigue montado en otro nodo; con `Recreate` no debería pasar.
 
 **Para ir más allá:** [Volúmenes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PersistentVolumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Aprovisionamiento dinámico](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s7-pvc
+pregunta: ¿Qué objeto PIDE almacenamiento persistente para un Pod?
+opciones:
+- ConfigMap
+- [x] PersistentVolumeClaim (PVC)
+- Service
+- Ingress
+pista: Un "claim" (reclamo/solicitud) de volumen.
+paso: El PersistentVolume es el almacenamiento real.
+paso: El PVC es la solicitud que el Pod hace para usar ese almacenamiento.
+```
+
+```practica
+id: k8s7-storageclass
+pregunta: Una StorageClass permite...
+opciones:
+- Cifrar la red
+- [x] Aprovisionar volúmenes dinámicamente según un "tipo" (rápido, barato) sin crearlos a mano
+- Escalar Pods
+- Balancear tráfico
+pista: Define cómo se crean los volúmenes automáticamente.
+paso: Crear cada PV a mano no escala.
+paso: La StorageClass los aprovisiona dinámicamente cuando llega un PVC.
+```

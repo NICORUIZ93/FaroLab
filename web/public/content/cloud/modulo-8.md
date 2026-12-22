@@ -541,3 +541,34 @@ La respuesta ahora lleva `Access-Control-Allow-Origin: *`: un navegador permitir
 **Si no ves eso:** si la API REST devuelve `404`, revisa que hiciste `create-deployment` **después** de crear la integración y que la etapa del `curl` es la del despliegue (`prod`); si `put-integration` pide `--integration-http-method`, es siempre `POST` para Lambda aunque el método público sea `GET`.
 
 **Para ir más allá:** [Guía de API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) · [API HTTP](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html) · [Formato del evento 2.0](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) · [Elegir entre HTTP y REST](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) · [CORS en API HTTP](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl8-apigw
+pregunta: API Gateway convierte una Lambda en...
+opciones:
+- Una base de datos
+- [x] Una API web (endpoint HTTP) que los clientes pueden llamar
+- Un bucket
+- Una cola
+pista: Pone una puerta HTTP delante de la función.
+paso: Una Lambda sola no tiene URL pública para clientes HTTP.
+paso: API Gateway le da un endpoint y gestiona rutas, auth y límites.
+```
+
+```practica
+id: cl8-ratelimit
+pregunta: ¿Qué tarea transversal suele hacer API Gateway?
+opciones:
+- Compilar la función
+- [x] Autenticación, throttling (límite de peticiones) y validación de entrada
+- Guardar objetos
+- Entrenar modelos
+pista: Lo común a todas las peticiones, en la puerta.
+paso: Validar y limitar en cada función se duplicaría.
+paso: API Gateway lo centraliza antes de invocar la Lambda.
+```

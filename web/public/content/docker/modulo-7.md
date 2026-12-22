@@ -713,3 +713,34 @@ Al detener `watch`, el contenedor sigue corriendo con el último código **copia
 **Si no ves eso:** si `watch` responde `none of the selected services is configured for watch`, el override no se combinó: revisa que se llame `compose.override.yaml` y esté junto a `compose.yaml`, con `docker compose config | grep -A3 develop`.
 
 **Para ir más allá:** [Healthchecks en Compose](https://docs.docker.com/reference/compose-file/services/#healthcheck) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Perfiles](https://docs.docker.com/compose/how-tos/profiles/) · [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk7-health
+pregunta: ¿Para qué sirve un healthcheck en Compose?
+opciones:
+- Para cifrar el servicio
+- [x] Para que Docker sepa si el contenedor está realmente listo/sano, no solo "arrancado"
+- Para abrir puertos
+- Para reducir la imagen
+pista: Arrancado no es lo mismo que listo.
+paso: Un proceso puede estar vivo pero aún no listo para recibir tráfico.
+paso: El healthcheck comprueba su salud real con un comando periódico.
+```
+
+```practica
+id: dk7-secrets
+pregunta: ¿Por qué usar "secrets" de Compose en vez de poner contraseñas en variables de entorno a la vista?
+opciones:
+- Porque es más rápido
+- [x] Para no exponer el secreto en el inspect ni en el archivo, montándolo de forma más segura
+- Porque las variables no funcionan
+- Para usar menos memoria
+pista: Las variables de entorno se ven fácil con inspect.
+paso: Una contraseña en environment queda visible en inspect y logs.
+paso: Un secret se monta de forma más controlada, sin exponerse igual.
+```

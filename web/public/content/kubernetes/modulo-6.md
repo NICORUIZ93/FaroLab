@@ -522,3 +522,34 @@ Tres Pods (los dos `pago` y `sin-requests`) y su memoria reservada sumada, inclu
 **Si no ves eso:** si `sin-requests` se crea sin los valores, revisa que la LimitRange esté en el mismo namespace (`kubectl get limitrange -n equipo-pagos`).
 
 **Para ir más allá:** [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) · [Etiquetas y selectores](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Etiquetas recomendadas](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/) · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) · [LimitRange](https://kubernetes.io/docs/concepts/policy/limit-range/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s6-namespace
+pregunta: ¿Para qué sirven los Namespaces?
+opciones:
+- Para cifrar
+- [x] Para dividir un clúster en espacios lógicos (p. ej. dev, prod) con sus propios recursos y cuotas
+- Para acelerar la red
+- Para guardar datos
+pista: Separan y ordenan un clúster compartido.
+paso: Mezclar todo en un solo espacio es un caos en un clúster compartido.
+paso: Los Namespaces aíslan recursos por equipo o entorno, con cuotas propias.
+```
+
+```practica
+id: k8s6-labels
+pregunta: Las etiquetas (labels) sirven para...
+opciones:
+- Cifrar Pods
+- [x] Identificar y seleccionar grupos de objetos (p. ej. que un Service encuentre sus Pods)
+- Darles más CPU
+- Reiniciarlos
+pista: Pares clave=valor para seleccionar.
+paso: Un Service necesita saber qué Pods le pertenecen.
+paso: Lo hace por selector de labels (app=pedidos).
+```

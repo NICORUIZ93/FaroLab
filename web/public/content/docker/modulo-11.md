@@ -474,3 +474,34 @@ Antes del reemplazo, la etiqueta pasa la verificación. Después, `no signatures
 **Si no ves eso:** si `sign` dice `permission denied` al abrir `cosign.key`, la llave la creó otro usuario: vuelve a generarla con `--user "$(id -u):$(id -g)"` o ajusta el dueño con `chown`. Nunca subas `cosign.key` a git.
 
 **Para ir más allá:** [Hadolint](https://github.com/hadolint/hadolint) · [Trivy](https://trivy.dev/) · [Syft](https://github.com/anchore/syft) · [Sigstore Cosign](https://docs.sigstore.dev/cosign/signing/overview/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk11-scan
+pregunta: Escanear una imagen (p. ej. con Trivy/docker scout) sirve para...
+opciones:
+- Hacerla más pequeña
+- [x] Detectar vulnerabilidades conocidas (CVE) en sus paquetes antes de desplegar
+- Cambiar su tag
+- Acelerar el build
+pista: Busca CVE conocidas en lo que la imagen incluye.
+paso: Las imágenes base traen paquetes con posibles vulnerabilidades.
+paso: El escaneo las detecta por CVE antes de llevarlas a producción.
+```
+
+```practica
+id: dk11-sbom
+pregunta: ¿Qué es un SBOM (Software Bill of Materials)?
+opciones:
+- Un backup
+- [x] Un inventario de todo lo que contiene la imagen (paquetes y versiones)
+- Un firewall
+- Un registro de imágenes
+pista: "Lista de materiales" del software.
+paso: Para auditar y responder a una CVE hay que saber qué contiene la imagen.
+paso: El SBOM lista cada componente y su versión.
+```

@@ -561,3 +561,34 @@ Traefik recargó el Secret nuevo solo: ningún Pod se reinició. Ese es el día 
 **Si no ves eso:** si `curl` da `connection refused` en el ejemplo 1, el Gateway no quedó programado: `kubectl describe gateway aurora-segura` muestra el estado de cada listener.
 
 **Para ir más allá:** [cert-manager](https://cert-manager.io/docs/) · [Emisor CA](https://cert-manager.io/docs/configuration/ca/) · [Certificados para Ingress](https://cert-manager.io/docs/usage/ingress/) · [Let's Encrypt](https://letsencrypt.org/es/how-it-works/) · [Helm](https://helm.sh/docs/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s11-certmanager
+pregunta: ¿Qué hace cert-manager en el clúster?
+opciones:
+- Balancea carga
+- [x] Emite y RENUEVA certificados TLS automáticamente (p. ej. de Let's Encrypt)
+- Escala Pods
+- Guarda secretos de BD
+pista: Automatiza los certificados HTTPS.
+paso: Renovar certificados a mano se olvida y expiran.
+paso: cert-manager los emite y renueva solo, guardándolos en un Secret.
+```
+
+```practica
+id: k8s11-tls-secret
+pregunta: El certificado TLS que usa el Ingress se guarda en el clúster como...
+opciones:
+- Un ConfigMap
+- [x] Un Secret de tipo TLS
+- Un volumen vacío
+- Una variable de entorno
+pista: Es material sensible (clave privada).
+paso: La clave privada del certificado es sensible.
+paso: Se guarda en un Secret TLS que el Ingress referencia.
+```

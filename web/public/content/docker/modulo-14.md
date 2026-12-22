@@ -646,3 +646,34 @@ rm -rf /tmp/repo-roto
 **Si no ves eso:** si `git describe --tags` responde `v1.0.0-1-g3f2a9c1`, hiciste un commit después de la etiqueta: la etiqueta de versión debe apuntar exactamente al commit que publicas.
 
 **Para ir más allá:** [GitHub Actions](https://docs.github.com/actions) · [Publicar imágenes con Actions](https://docs.docker.com/build/ci/github-actions/) · [metadata-action](https://github.com/docker/metadata-action) · [actionlint](https://github.com/rhysd/actionlint)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk14-ci
+pregunta: En un pipeline de CI para imágenes, ¿qué orden tiene sentido?
+opciones:
+- Publicar, luego probar
+- [x] Probar y escanear la imagen, y solo si pasa, publicarla al registro
+- Publicar sin probar
+- Solo publicar
+pista: No publiques algo que no pasó las pruebas.
+paso: Primero se construye, se prueba y se escanea.
+paso: Solo una imagen que pasa todo se publica (push) al registro.
+```
+
+```practica
+id: dk14-secret-ci
+pregunta: Las credenciales para hacer push al registro en CI deben ir...
+opciones:
+- Escritas en el YAML del pipeline
+- [x] En los "secrets" del CI, nunca en texto plano en el repositorio
+- En la imagen
+- En un comentario
+pista: Nunca en el repo a la vista.
+paso: Una credencial en el YAML queda en el historial de Git para todos.
+paso: Los secrets del CI la inyectan sin exponerla.
+```

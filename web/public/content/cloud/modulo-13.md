@@ -475,3 +475,34 @@ Con el token de eva la API responde **200** con su correo. Tras `global-sign-out
 **Si no ves eso:** si siempre da 401 con un token bueno, mira si usaste el de **acceso** y que `$ac` no está vacío; si `curl` no conecta, la API o el stage no existen (repite el ejemplo 2) y la primera llamada a la función tarda unos segundos (arranque en frío).
 
 **Para ir más allá:** [Guía de Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) · [Tokens de los grupos de usuarios](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html) · [Autorizadores JWT en API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Referencia de la API de Cognito](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/Welcome.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl13-cognito
+pregunta: Cognito gestiona...
+opciones:
+- La red
+- [x] Usuarios, inicio de sesión y emisión de tokens (autenticación como servicio)
+- El almacenamiento
+- Las métricas
+pista: Login y usuarios administrados.
+paso: Construir login seguro desde cero es difícil y arriesgado.
+paso: Cognito maneja registro, login y tokens por ti.
+```
+
+```practica
+id: cl13-token
+pregunta: Tras iniciar sesión con Cognito, la app recibe...
+opciones:
+- La contraseña del usuario
+- [x] Tokens (JWT) que prueban la identidad en cada petición, sin reenviar la contraseña
+- Un bucket
+- Una cola
+pista: Lo mismo que viste con JWT.
+paso: Reenviar la contraseña en cada petición es inseguro.
+paso: Cognito entrega tokens firmados que la app presenta en cada llamada.
+```

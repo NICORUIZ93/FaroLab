@@ -661,3 +661,34 @@ Name: Tienda Aurora
 **Si no ves eso:** si `curl` no responde 200, revisa que tu clúster tenga controlador de Ingress con `kubectl get ingressclass` (capítulo 10) y que `$entrada` no esté vacía.
 
 **Para ir más allá:** [Kustomize en la documentación de Kubernetes](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) · [Referencia de kustomization.yaml](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/) · [Componentes](https://kubectl.docs.kubernetes.io/guides/config_management/components/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s16-kustomize
+pregunta: ¿Qué hace Kustomize?
+opciones:
+- Compila imágenes
+- [x] Parte de una base de manifiestos y le aplica ajustes (overlays) por entorno, sin plantillas
+- Balancea tráfico
+- Cifra secretos
+pista: Base + parches por entorno.
+paso: Mantener un YAML por entorno duplica todo.
+paso: Kustomize tiene una base y overlays que la ajustan por entorno.
+```
+
+```practica
+id: k8s16-vs-helm
+pregunta: Diferencia clave entre Kustomize y Helm:
+opciones:
+- Son idénticos
+- [x] Kustomize parchea YAML base (sin plantillas); Helm usa plantillas con variables
+- Kustomize no usa YAML
+- Helm no permite entornos
+pista: Uno parchea, el otro plantilla.
+paso: Helm rellena plantillas con values.
+paso: Kustomize aplica parches declarativos sobre manifiestos base.
+```

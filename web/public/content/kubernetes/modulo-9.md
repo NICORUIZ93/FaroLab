@@ -576,3 +576,30 @@ completados: 0
 **Si no ves eso:** si el ejemplo 2 no muestra las líneas `enviado:`, el sidecar arrancó y el principal terminó muy rápido; aumenta el `sleep 1` del informe.
 
 **Para ir más allá:** [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/) · [CronJobs](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) · [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) · [Contenedores init](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) · [Sidecars nativos](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s9-cronjob
+pregunta: Para ejecutar una tarea de forma periódica (p. ej. un respaldo cada noche), ¿qué objeto usas?
+texto: CronJob
+pista: Como cron, dentro de Kubernetes.
+paso: Un Job corre una tarea hasta completarla una vez.
+paso: Un CronJob lanza Jobs según un horario (cron).
+```
+
+```practica
+id: k8s9-sidecar
+pregunta: ¿Qué es un contenedor "sidecar"?
+opciones:
+- El contenedor principal
+- [x] Un contenedor extra en el mismo Pod que ayuda al principal (logs, proxy), compartiendo su ciclo de vida
+- Una base de datos
+- Un nodo
+pista: Va "al lado" del principal, en el mismo Pod.
+paso: Un Pod puede tener varios contenedores.
+paso: El sidecar acompaña al principal con tareas de apoyo (recoger logs, proxy).
+```

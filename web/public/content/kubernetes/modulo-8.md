@@ -574,3 +574,30 @@ Los tres Pods nacieron en el mismo segundo (o casi): no hubo espera entre uno y 
 **Si no ves eso:** si en el ejemplo 1 se actualizan todos, revisa que el `patch` de la partición se aplicó antes de cambiar la imagen (`kubectl get statefulset aurora-nodo -o jsonpath='{.spec.updateStrategy}'`).
 
 **Para ir más allá:** [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) · [Aplicación con estado: tutorial](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres) · [CloudNativePG](https://cloudnative-pg.io/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s8-statefulset
+pregunta: Para una base de datos que necesita identidad estable y su propio disco por réplica, ¿qué objeto usas?
+texto: StatefulSet
+pista: Para cargas con estado (stateful).
+paso: Un Deployment trata a los Pods como intercambiables, sin identidad.
+paso: Un StatefulSet da nombre estable y disco propio a cada réplica.
+```
+
+```practica
+id: k8s8-deploy-vs
+pregunta: ¿Por qué un Deployment normal NO sirve bien para PostgreSQL?
+opciones:
+- Porque es muy rápido
+- [x] Porque sus Pods no tienen identidad ni disco estable, y una BD los necesita
+- Porque no permite réplicas
+- Porque no usa imágenes
+pista: Una BD no es intercambiable como una app sin estado.
+paso: El Deployment asume Pods sin estado e intercambiables.
+paso: PostgreSQL necesita identidad y disco persistente por instancia: StatefulSet.
+```

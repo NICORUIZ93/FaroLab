@@ -549,3 +549,34 @@ aws cloudformation list-stacks --stack-status-filter ROLLBACK_COMPLETE --query '
 **Si no ves eso:** si una pila queda en `ROLLBACK_COMPLETE`, lee la causa en `describe-stack-events` (busca `CREATE_FAILED`), corrige la plantilla, borra la pila y créala de nuevo; si una condición no se cumple, comprueba que el parámetro llega con el valor exacto (`prod`, en minúsculas).
 
 **Para ir más allá:** [Guía de CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) · [Referencia de tipos de recursos](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) · [Funciones intrínsecas](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html) · [Conjuntos de cambios](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl10-cfn
+pregunta: CloudFormation permite...
+opciones:
+- Crear recursos solo a mano en la consola
+- [x] Definir la infraestructura como código en una plantilla, reproducible y versionable
+- Escribir funciones Lambda
+- Consultar DynamoDB
+pista: Infraestructura como código (IaC).
+paso: Crear recursos a clicks no es reproducible ni auditable.
+paso: CloudFormation los declara en una plantilla que se versiona y aplica.
+```
+
+```practica
+id: cl10-idempotente
+pregunta: Aplicar la misma plantilla de CloudFormation dos veces...
+opciones:
+- Duplica todos los recursos
+- [x] No crea duplicados: ajusta el stack al estado declarado (declarativo)
+- Borra todo
+- Falla siempre
+pista: Declaras el estado final, no pasos.
+paso: La plantilla describe el estado deseado del stack.
+paso: Aplicarla de nuevo solo reconcilia diferencias, sin duplicar.
+```

@@ -559,3 +559,34 @@ DELETING
 **Si no ves eso:** si `update-table` falla con `One or more parameter values were invalid`, declara en `--attribute-definitions` **todos** los atributos que son clave del índice; si el índice no devuelve ítems recién escritos, espera un instante y repite (consistencia eventual).
 
 **Para ir más allá:** [Guía de DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Palabras reservadas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html) · [Diseño con claves](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html) · [Índices secundarios](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl2-dynamo
+pregunta: DynamoDB es una base de datos...
+opciones:
+- Relacional con JOINs
+- [x] NoSQL de clave-valor/documento, que escala con rendimiento predecible
+- En memoria solamente
+- De archivos
+pista: NoSQL administrada y muy escalable.
+paso: No es relacional ni hace JOINs como SQL.
+paso: Es NoSQL clave-valor/documento, pensada para escalar.
+```
+
+```practica
+id: cl2-pk
+pregunta: En DynamoDB, el diseño gira en torno a...
+opciones:
+- Las columnas
+- [x] La clave de partición (y de ordenación): se modela según los patrones de acceso
+- Los triggers
+- Las vistas
+pista: Se modela por cómo vas a consultar, no por normalización.
+paso: En SQL normalizas; en DynamoDB piensas en cómo consultarás.
+paso: La clave de partición define cómo se distribuyen y acceden los datos.
+```

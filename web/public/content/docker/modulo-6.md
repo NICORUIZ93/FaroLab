@@ -668,3 +668,27 @@ Con el override (combinado solo), la base publica el 5432 en `127.0.0.1`. Pidien
 **Si no ves eso:** si `config` no toma tu `.env`, revisa que esté en la **misma carpeta** que `compose.yaml` y que se llame exactamente `.env` (en Windows, el Explorador puede ocultar que se llama `.env.txt`).
 
 **Para ir más allá:** [Docker Compose](https://docs.docker.com/compose/) · [Referencia del archivo Compose](https://docs.docker.com/reference/compose-file/) · [Variables en Compose](https://docs.docker.com/compose/how-tos/environment-variables/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk6-composeup
+pregunta: ¿Qué comando levanta todos los servicios definidos en un docker-compose.yml?
+texto: docker compose up
+texto: docker-compose up
+pista: "Up" = arriba.
+paso: compose describe varios servicios en un archivo.
+paso: docker compose up los arranca todos juntos.
+```
+
+```practica
+id: dk6-dependson
+pregunta: En Compose, ¿qué controla que un servicio arranque después de otro?
+texto: depends_on
+pista: "Depende de".
+paso: Algunos servicios necesitan que otros estén listos (BD antes que la API).
+paso: depends_on declara ese orden de arranque.
+```

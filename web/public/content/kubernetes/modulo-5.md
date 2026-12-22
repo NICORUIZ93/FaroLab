@@ -538,3 +538,26 @@ qos-sin-garantia usa <n>m de CPU y <n>Mi de memoria
 **Si no ves eso:** si `kubectl top` dice `metrics not available yet`, metrics-server todavía no tomó la primera muestra: espera un minuto. En Docker Desktop, metrics-server no viene instalado; instálalo con `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`.
 
 **Para ir más allá:** [Sondas liveness, readiness y startup](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Recursos de contenedores](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) · [Clases QoS](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) · [metrics-server](https://github.com/kubernetes-sigs/metrics-server)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: k8s5-liveness
+pregunta: ¿Qué sonda (probe) reinicia el contenedor si deja de estar sano?
+texto: liveness
+pista: "Vida": si muere, se reinicia.
+paso: Un proceso puede quedar colgado aunque siga vivo.
+paso: La liveness probe lo detecta y Kubernetes reinicia el contenedor.
+```
+
+```practica
+id: k8s5-readiness
+pregunta: ¿Qué sonda decide si el Pod ya puede RECIBIR tráfico?
+texto: readiness
+pista: "Listo" para atender.
+paso: Un Pod recién arrancado puede no estar listo aún.
+paso: La readiness probe evita enviarle tráfico hasta que responda.
+```

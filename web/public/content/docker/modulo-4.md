@@ -450,3 +450,34 @@ COPY public.productos (id, nombre, precio) FROM stdin;
 **Si no ves eso:** si `tar` dice `Permission denied` al escribir en `respaldos`, en Linux crea la carpeta tú (`mkdir -p respaldos`) antes de ejecutar el contenedor, para que tenga tus permisos.
 
 **Para ir más allá:** [Volúmenes](https://docs.docker.com/engine/storage/volumes/) · [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk4-volumen
+pregunta: Si borras un contenedor, ¿cómo evitas perder sus datos (p. ej. la base de datos)?
+opciones:
+- Guardándolos dentro de la imagen
+- [x] Usando un volumen, que vive fuera del ciclo de vida del contenedor
+- No se puede
+- Reiniciando el contenedor
+pista: El contenedor es efímero; el volumen persiste.
+paso: El sistema de archivos del contenedor muere con él.
+paso: Un volumen guarda los datos aparte y sobrevive a docker rm.
+```
+
+```practica
+id: dk4-bind
+pregunta: Un bind mount sirve sobre todo para...
+opciones:
+- Cifrar datos
+- [x] Mapear una carpeta del host dentro del contenedor (útil en desarrollo)
+- Acelerar la red
+- Reducir la imagen
+pista: Comparte una carpeta tuya con el contenedor.
+paso: Un volumen gestionado lo maneja Docker.
+paso: Un bind mount mapea una ruta concreta del host, ideal para editar código en vivo.
+```

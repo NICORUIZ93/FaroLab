@@ -449,3 +449,26 @@ Un `dockerd`, un `containerd` y un `containerd-shim` por cada contenedor en marc
 **Si no ves eso:** si el script dice `KeyError: 'platform'`, guardaste una imagen de una sola plataforma (sin índice de plataformas): construida en local, por ejemplo. Prueba con una imagen descargada de Docker Hub.
 
 **Para ir más allá:** [Namespaces (man7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [cgroups v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html) · [OCI image spec](https://github.com/opencontainers/image-spec) · [containerd](https://containerd.io/docs/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk17-namespaces
+pregunta: ¿Qué tecnología del kernel AÍSLA lo que un contenedor "ve" (procesos, red, montajes)?
+texto: namespaces
+pista: "Espacios de nombres" del kernel Linux.
+paso: Los contenedores comparten el kernel pero deben verse aislados.
+paso: Los namespaces aíslan su vista de procesos, red y sistema de archivos.
+```
+
+```practica
+id: dk17-cgroups
+pregunta: ¿Qué tecnología del kernel LIMITA los recursos (CPU, memoria) de un contenedor?
+texto: cgroups
+pista: "Control groups".
+paso: Aislar la vista no limita el consumo.
+paso: Los cgroups imponen cuánta CPU y memoria puede usar.
+```

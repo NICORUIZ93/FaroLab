@@ -432,3 +432,34 @@ NETWORK ID   NAME      DRIVER    SCOPE
 **Si no ves eso:** si `nc` dice `nc: bad address` incluso con el nombre correcto, revisa con `docker ps` que el contenedor esté `Up`: los detenidos no aparecen en el DNS.
 
 **Para ir más allá:** [Redes en Docker](https://docs.docker.com/engine/network/) · [Driver bridge](https://docs.docker.com/engine/network/drivers/bridge/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: dk5-dns
+pregunta: En una red de Docker, un contenedor llama a otro usando como host...
+opciones:
+- Su IP numérica fija
+- [x] El nombre del contenedor/servicio (Docker resuelve el DNS interno)
+- localhost
+- La IP pública del host
+pista: Docker da un DNS interno por nombre.
+paso: Las IP de contenedores cambian.
+paso: En la red de Docker se usan por nombre, que el DNS interno resuelve.
+```
+
+```practica
+id: dk5-puerto
+pregunta: ¿Qué hace docker run -p 8080:80?
+opciones:
+- Abre dos contenedores
+- [x] Publica el puerto 80 del contenedor en el 8080 del host
+- Cifra el puerto 80
+- Limita la memoria
+pista: host:contenedor.
+paso: El contenedor escucha en su puerto 80.
+paso: -p 8080:80 lo expone en el 8080 de la máquina host.
+```

@@ -577,3 +577,34 @@ precios-aurora
 **Si no ves eso:** si `put-bucket-policy` responde `AccessDenied` con `public policies are prevented`, Block Public Access sigue activo; si la URL prefirmada da error de firma en AWS real, comprueba que no usas credenciales temporales vencidas.
 
 **Para ir más allá:** [Guía de S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [Versionado](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [URL prefirmadas](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [Referencia de `aws s3`](https://docs.aws.amazon.com/cli/latest/reference/s3/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl1-s3
+pregunta: ¿Qué es S3?
+opciones:
+- Una base de datos relacional
+- [x] Almacenamiento de objetos (archivos) en buckets, escalable y durable
+- Un servidor de aplicaciones
+- Una cola
+pista: Objetos (archivos) en "cubetas".
+paso: S3 no es una BD ni un disco de servidor.
+paso: Guarda objetos (archivos) en buckets con alta durabilidad.
+```
+
+```practica
+id: cl1-bucket
+pregunta: Por seguridad, un bucket de S3 debe ser por defecto...
+opciones:
+- Público para todos
+- [x] Privado; se expone solo lo estrictamente necesario
+- Sin cifrado
+- Accesible por FTP
+pista: Muchas filtraciones vienen de buckets públicos por error.
+paso: Un bucket público expone los archivos a cualquiera.
+paso: Lo seguro es privado por defecto y abrir solo lo justo.
+```

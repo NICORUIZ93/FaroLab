@@ -491,3 +491,34 @@ Sin `--message-group-id`, SQS rechaza el mensaje: en FIFO el grupo no es opciona
 **Si no ves eso:** si `create-queue` para FIFO falla, revisa el sufijo `.fifo`; si un mensaje distinto se descarta como duplicado, lleva el mismo cuerpo que otro enviado en los últimos 5 minutos: dale un `--message-deduplication-id` propio.
 
 **Para ir más allá:** [Guía de SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) · [Tiempo de visibilidad](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) · [Colas de mensajes muertos](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [Colas FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl3-sqs
+pregunta: ¿Para qué sirve SQS?
+opciones:
+- Para servir páginas web
+- [x] Es una cola de mensajes que desacopla productor y consumidor
+- Para cifrar archivos
+- Para autenticar usuarios
+pista: "Queue Service": una cola.
+paso: El productor envía mensajes a la cola sin esperar al consumidor.
+paso: El consumidor los procesa a su ritmo, desacoplados.
+```
+
+```practica
+id: cl3-visibility
+pregunta: El "visibility timeout" de SQS sirve para...
+opciones:
+- Cifrar el mensaje
+- [x] Ocultar un mensaje mientras un consumidor lo procesa, para que otro no lo tome a la vez
+- Borrar la cola
+- Acelerar el envío
+pista: Evita que dos consumidores procesen el mismo mensaje.
+paso: Al recibir un mensaje, queda oculto un tiempo.
+paso: Si se procesa y borra a tiempo, nadie más lo ve; si no, reaparece.
+```

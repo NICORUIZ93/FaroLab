@@ -534,3 +534,34 @@ La función es ahora una **API web**: `?nombre=Ana` llega al evento como `queryS
 **Si no ves eso:** si el mensaje no se procesa, comprueba con `list-event-source-mappings` que el mapeo está `Enabled` y que apunta a la cola correcta; si `curl` tarda mucho la primera vez, es el arranque en frío de la función; si `curl` no resuelve el nombre de la URL, tu sistema no resuelve `*.localhost`: usa `curl --resolve` o prueba con `aws lambda invoke` pasando un evento con `queryStringParameters`.
 
 **Para ir más allá:** [Guía de Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Versiones y alias](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html) · [Lambda con SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [URLs de funciones](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cl7-lambda
+pregunta: AWS Lambda ejecuta tu código...
+opciones:
+- En un servidor que administras tú
+- [x] Sin servidores que gestionar: corre por evento y pagas solo por lo que se ejecuta
+- Solo una vez al día
+- En tu máquina local
+pista: "Serverless": sin administrar servidores.
+paso: No aprovisionas ni mantienes servidores.
+paso: Lambda corre tu función ante un evento y cobra por ejecución.
+```
+
+```practica
+id: cl7-coldstart
+pregunta: El "cold start" (arranque en frío) de una Lambda es...
+opciones:
+- Un error
+- [x] La latencia extra la primera vez que se inicializa el entorno tras estar inactiva
+- Un ahorro de costo
+- Un tipo de base de datos
+pista: La primera invocación tras un rato tarda más.
+paso: Si la función estuvo inactiva, AWS debe inicializar su entorno.
+paso: Esa inicialización añade latencia: el cold start.
+```
