@@ -124,3 +124,27 @@ El pago externo venía con `amt` en centavos (`7800000`) y `st` numérico (`1`);
 ## Qué sigue
 
 En el **Módulo 5** sumas comunicación **asíncrona**: eventos con Kafka y tiempo real con WebSockets, para que los servicios reaccionen sin bloquearse esperándose unos a otros.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa4-acl
+pregunta: La capa anticorrupción (ACL) traduce el modelo externo de la pasarela. Si viene amt=7800000 en centavos, el monto interno es...
+respuesta: 78000
+tolerancia: 0
+pista: Centavos a pesos: dividir por 100.
+paso: El proveedor manda el monto en centavos.
+paso: El ACL divide por 100: 7800000 / 100 = 78000.
+```
+
+```practica
+id: sa4-concurrencia
+pregunta: Al procesar 6 llamadas con p-map y concurrency: 2, ¿cuántas corren como máximo a la vez?
+respuesta: 2
+tolerancia: 0
+pista: El límite de concurrencia lo marca el número.
+paso: p-map lanza tareas pero no más del límite simultáneas.
+paso: Con concurrency 2, nunca hay más de 2 a la vez.
+```

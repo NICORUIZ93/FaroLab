@@ -110,3 +110,29 @@ Crear un arreglo nuevo con el *spread* `[...items, 'B']` produjo `['A','B']` y R
 ## Qué sigue
 
 En el **Módulo 3** renderizas **colecciones**: listas con `map`, mostrar u ocultar con condicionales, y por qué cada elemento necesita una `key`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re2-usestate
+pregunta: ¿Qué hook da memoria (estado) a un componente de función?
+texto: useState
+pista: Devuelve el valor y una función para cambiarlo.
+paso: Una variable normal no sobrevive al re-render.
+paso: useState guarda el estado y da el setter para actualizarlo.
+```
+
+```practica
+id: re2-setter
+pregunta: Para cambiar el estado y que React repinte, ¿qué NO debes hacer?
+opciones:
+- Llamar al setter, como setN(n + 1)
+- [x] Reasignar la variable directamente (n = n + 1)
+- Usar el valor en el JSX
+- Inicializar con useState
+pista: Reasignar a mano no avisa a React.
+paso: n = n + 1 cambia la variable pero no repinta.
+paso: Hay que llamar al setter (setN) para que React reconstruya.
+```

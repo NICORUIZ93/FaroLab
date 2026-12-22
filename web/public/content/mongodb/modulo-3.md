@@ -101,3 +101,26 @@ La consulta devolvió los dos pedidos de mayor total, ordenados de mayor a menor
 ## Qué sigue
 
 En el **Módulo 4** subes de nivel con el pipeline de **agregación**: agrupar, sumar y unir colecciones, el equivalente a GROUP BY y JOIN de SQL.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo3-gte
+pregunta: ¿Qué operador trae los documentos con total MAYOR O IGUAL a un valor?
+texto: $gte
+pista: "greater than or equal".
+paso: $gt es estrictamente mayor.
+paso: $gte incluye también el valor igual.
+```
+
+```practica
+id: mo3-proyeccion
+pregunta: Traer solo cliente y total de cada documento (no todo) se llama...
+texto: proyección
+pista: El segundo argumento de find.
+paso: Por defecto find devuelve el documento completo.
+paso: La proyección elige qué campos traer, reduciendo el tráfico.
+```

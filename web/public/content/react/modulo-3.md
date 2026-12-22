@@ -110,3 +110,30 @@ Con `key={i.id}` React mantiene la identidad de cada elemento aunque la lista ca
 ## Qué sigue
 
 En el **Módulo 4** traes datos **reales** del backend: el hook `useEffect`, el patrón cargando/error/datos y cómo consumir la API que construiste en los cursos de backend.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re3-map
+pregunta: Para pintar una lista de datos como elementos, ¿qué método del arreglo usas en JSX?
+texto: map
+texto: map()
+pista: Transforma cada dato en un elemento JSX.
+paso: Se recorre el arreglo transformando cada dato.
+paso: items.map(i => <li>...</li>) produce un elemento por dato.
+```
+
+```practica
+id: re3-key
+pregunta: Cada elemento de una lista necesita una prop key que sea...
+opciones:
+- El índice del arreglo
+- [x] Un identificador único y estable del dato (como su id)
+- Siempre 0
+- Un color
+pista: El índice da problemas al reordenar o insertar.
+paso: React usa key para identificar cada elemento entre renders.
+paso: Debe ser estable (el id del dato), no el índice.
+```

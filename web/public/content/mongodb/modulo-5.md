@@ -96,3 +96,26 @@ La decisión se guía por tus consultas reales: mira qué filtros y órdenes apa
 ## Qué sigue
 
 En el **Módulo 6** garantizas la **consistencia**: cuándo una operación sobre un documento ya es atómica y cuándo necesitas una transacción multi-documento, como en una transferencia.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo5-collscan
+pregunta: Una consulta SIN índice que revisa toda la colección muestra en explain la etapa...
+texto: COLLSCAN
+pista: "Collection scan".
+paso: Sin índice, MongoDB recorre todos los documentos.
+paso: explain lo reporta como COLLSCAN (lento).
+```
+
+```practica
+id: mo5-ixscan
+pregunta: Tras crear el índice adecuado, esa misma consulta pasa a la etapa...
+texto: IXSCAN
+pista: "Index scan".
+paso: Con índice, MongoDB va directo a los documentos que coinciden.
+paso: explain lo reporta como IXSCAN (rápido).
+```

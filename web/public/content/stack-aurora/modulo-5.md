@@ -123,3 +123,27 @@ El cliente recibió dos actualizaciones sin volver a pedirlas: el servidor las e
 ## Qué sigue
 
 En el **Módulo 6** integras una **pasarela de pago** (la ficticia AuroraPay): cómo cobrar sin cobrar dos veces (idempotencia), confirmar con webhooks y conciliar, usando el patrón anticorrupción del Módulo 4.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa5-evento
+pregunta: Al publicar el evento pedido.pagado, reaccionan facturación y notificaciones. ¿Cuántas reacciones dispara un solo emit?
+respuesta: 2
+tolerancia: 0
+pista: Dos consumidores suscritos.
+paso: El productor emite una vez, sin saber quién escucha.
+paso: Los dos consumidores suscritos reaccionan: 2 reacciones.
+```
+
+```practica
+id: sa5-websocket
+pregunta: Para seguir un pedido en vivo (EN_CAMINO, ENTREGADO) sin que el cliente pregunte cada segundo, usas...
+texto: WebSocket
+texto: WebSockets
+pista: Canal abierto que el servidor empuja.
+paso: Preguntar por HTTP cada segundo es ineficiente.
+paso: Un WebSocket mantiene el canal y el servidor empuja los estados.
+```

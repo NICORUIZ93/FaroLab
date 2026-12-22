@@ -106,3 +106,27 @@ El primer cliente recibió un `ObjectId` automático; el segundo usó `'c-ana'` 
 ## Qué sigue
 
 En el **Módulo 2** viene la decisión más importante de MongoDB: cuándo meter datos **dentro** del documento (embebido) y cuándo guardarlos en otra colección (referencia).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo1-count
+pregunta: Tras insertar 3 pedidos con insertMany, ¿qué devuelve countDocuments()?
+respuesta: 3
+tolerancia: 0
+pista: Lo viste ejecutado en el módulo.
+paso: insertMany guardó tres documentos.
+paso: countDocuments() cuenta los de la colección: 3.
+```
+
+```practica
+id: mo1-update
+pregunta: ¿Qué operador de updateOne FIJA el valor de un campo?
+texto: $set
+pista: "set" = fijar.
+paso: updateOne recibe un operador de modificación.
+paso: $set fija el campo al nuevo valor.
+```

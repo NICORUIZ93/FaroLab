@@ -110,3 +110,34 @@ La transacción intentó restar 50 000 de A y luego falló; al abortarse, el sal
 ## Qué sigue
 
 En el **Módulo 7** cierras el curso: cómo MongoDB sobrevive a caídas (réplicas) y crece en datos (sharding), con un proyecto final que junta modelado, consultas, agregación, índices y transacciones.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo6-atomico
+pregunta: Una escritura sobre UN solo documento en MongoDB es...
+opciones:
+- Siempre insegura
+- [x] Atómica por sí sola (nadie ve un estado a medias)
+- Lenta
+- Imposible sin transacción
+pista: Por eso a veces no hace falta transacción.
+paso: Toda operación sobre un documento se aplica entera o nada.
+paso: Si el cambio cabe en un documento, no necesitas transacción.
+```
+
+```practica
+id: mo6-replicaset
+pregunta: Las transacciones multi-documento en MongoDB requieren...
+opciones:
+- Una sola máquina
+- [x] Un conjunto de réplicas (replica set)
+- Desactivar índices
+- Borrar la colección
+pista: Es como coordina MongoDB el commit durable.
+paso: Una transacción necesita un commit coordinado y durable.
+paso: Eso exige un replica set, no un nodo suelto.
+```

@@ -57,3 +57,29 @@ A diferencia de Angular, que trae router, formularios e inyección de dependenci
 ## Qué sigue
 
 En el **Módulo 1** escribes tu primer componente con JSX y aprendes a pasarle datos con props.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re0-libreria
+pregunta: ¿Por qué se dice que React es una librería y no un framework completo como Angular?
+opciones:
+- Porque es más lento
+- [x] Porque resuelve la UI; el router, el estado global y el fetch los eliges tú
+- Porque no usa componentes
+- Porque no tiene estado
+pista: Angular trae router y más de fábrica; React no.
+paso: Angular incluye router, formularios e inyección de serie.
+paso: React es solo la capa de UI; tú eliges las demás piezas.
+```
+
+```practica
+id: re0-vite
+pregunta: ¿Con qué herramienta se crea y sirve un proyecto React moderno en este curso?
+texto: Vite
+pista: Reemplazó a create-react-app.
+paso: Hace falta un servidor de desarrollo y empaquetador.
+paso: Vite crea el proyecto y lo sirve en localhost:5173.
+```

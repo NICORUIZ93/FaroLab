@@ -126,3 +126,25 @@ Con datos en ObjectBox, la app arranca mostrando los últimos pedidos sin espera
 ## Qué sigue
 
 Terminaste **Stack Aurora** de principio a fin: del primer endpoint al móvil, pasando por datos, seguridad, microservicios, eventos, pagos, pruebas, despliegue y observabilidad. El siguiente paso es tuyo: toma el proyecto final del curso y arma tu propio sistema juntando estas piezas.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa11-widget
+pregunta: En Flutter, la pieza básica de la interfaz es el...
+texto: widget
+pista: Todo es uno.
+paso: Flutter no usa HTML.
+paso: La UI se compone de widgets.
+```
+
+```practica
+id: sa11-offline
+pregunta: Para que la app móvil abra con contenido aun sin señal, usa una estrategia...
+texto: offline-first
+pista: Lee lo local primero, sincroniza después.
+paso: Depender de la red deja la app inútil sin cobertura.
+paso: Offline-first muestra lo guardado en local y sincroniza al reconectar.
+```

@@ -101,3 +101,34 @@ Aplicando la regla al mismo pedido: líneas embebidas (rápido de leer, acotado)
 ## Qué sigue
 
 En el **Módulo 3** aprendes a consultar esos documentos con operadores, a traer solo los campos que necesitas (proyección) y a ordenar y paginar resultados.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo2-embebido
+pregunta: Las líneas de un pedido que se leen siempre con él y están acotadas conviene...
+opciones:
+- Referenciarlas en otra colección
+- [x] Incrustarlas (embebido) dentro del documento del pedido
+- Guardarlas en un archivo
+- Duplicarlas en cada cliente
+pista: Se leen juntas y no crecen sin límite.
+paso: Incrustar permite leer el pedido entero en una sola consulta.
+paso: Es lo ideal cuando los datos pertenecen al padre y están acotados.
+```
+
+```practica
+id: mo2-referencia
+pregunta: El cliente de un pedido, compartido por todos sus pedidos, conviene...
+opciones:
+- Incrustarlo en cada pedido
+- [x] Referenciarlo (guardar su id) en otra colección
+- Borrarlo
+- Ponerlo en el _id
+pista: Dato compartido y que se consulta por sí solo.
+paso: Incrustar el cliente lo duplicaría en cada pedido.
+paso: Referenciarlo lo mantiene en un solo sitio, fácil de actualizar.
+```

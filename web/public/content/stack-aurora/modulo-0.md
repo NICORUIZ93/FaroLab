@@ -115,3 +115,33 @@ Cada módulo trae su explicación desde cero, ejemplos con código real y su com
 ## Qué sigue
 
 En el **Módulo 1** levantas el primer servicio backend en Node.js + TypeScript con Express, con validación de contratos y manejo de errores de verdad. Empezamos a construir el stack pieza por pieza.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa0-stack
+pregunta: El stack transversal Aurora combina tres capas. ¿Cuál es el backend?
+opciones:
+- React
+- [x] Node.js con TypeScript (servicios y API)
+- Flutter
+- CSS
+pista: React es web; Flutter es móvil.
+paso: La web usa React y el móvil Flutter.
+paso: El backend que sirve a ambos es Node.js con TypeScript.
+```
+
+```practica
+id: sa0-fullstack
+pregunta: ¿Qué significa que Aurora sea un stack "fullstack"?
+opciones:
+- Solo frontend
+- [x] Cubre de extremo a extremo: backend, base de datos, web y móvil
+- Solo base de datos
+- Solo pruebas
+pista: De la base de datos a la pantalla.
+paso: Un stack fullstack abarca todas las capas.
+paso: Aurora va del backend y la BD hasta la web (React) y el móvil (Flutter).
+```

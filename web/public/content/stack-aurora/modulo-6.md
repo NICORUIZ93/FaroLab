@@ -124,3 +124,30 @@ El conciliador encontró dos diferencias reales: un cobro que la pasarela reembo
 ## Qué sigue
 
 En el **Módulo 7** aseguras todo esto con **pruebas automáticas**: tests que verifican que la idempotencia, la firma de webhooks y la conciliación siguen funcionando cada vez que cambias el código.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa6-idem
+pregunta: Con una clave de idempotencia, si el usuario da doble clic en Pagar, ¿cuántos cobros reales se crean?
+respuesta: 1
+tolerancia: 0
+pista: Lo viste ejecutado (CHG-50799c).
+paso: El primer intento cobra y guarda el resultado por la clave.
+paso: El segundo con la misma clave devuelve el guardado: 1 cobro.
+```
+
+```practica
+id: sa6-webhook
+pregunta: Un webhook con la firma HMAC alterada en un solo carácter, ¿se acepta?
+opciones:
+- Sí
+- [x] No, se rechaza porque la firma no coincide
+- Solo si trae un id
+- Depende del monto
+pista: Sin el secreto, la firma no cuadra.
+paso: Se recalcula la firma del cuerpo y se compara.
+paso: Una firma alterada no coincide y el webhook se rechaza.
+```

@@ -117,3 +117,33 @@ El botón de una pantalla y el header de otra comparten el total sin pasarse dat
 ## Qué sigue
 
 En el **Módulo 6** haces una app de **varias pantallas** con React Router (rutas y parámetros de URL) y manejas **formularios** controlados.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re5-store
+pregunta: ¿Cuándo conviene estado GLOBAL (Redux) en vez de useState local?
+opciones:
+- Siempre
+- [x] Cuando muchos componentes lejanos comparten el mismo estado (carrito, usuario)
+- Para el estado de un solo componente
+- Nunca
+pista: Global solo si de verdad se comparte.
+paso: useState sirve para el estado propio de un componente.
+paso: Redux evita pasar props por muchos niveles cuando el estado es compartido.
+```
+
+```practica
+id: re5-nomutar
+pregunta: En un reducer de Redux Toolkit, el estado se cambia...
+opciones:
+- Reasignando variables globales
+- [x] Describiendo el cambio (Immer permite escribir como si mutaras, pero produce un estado nuevo)
+- Con document.getElementById
+- Sin reducers
+pista: Nunca se muta el estado anterior de verdad.
+paso: Redux exige inmutabilidad para detectar cambios.
+paso: Toolkit usa Immer: escribes "mutando" y genera un estado nuevo.
+```

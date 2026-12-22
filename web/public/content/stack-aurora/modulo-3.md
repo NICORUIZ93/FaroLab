@@ -127,3 +127,29 @@ Con `helmet()` activo, `curl -I` muestra las cabeceras de seguridad en cada resp
 ## Qué sigue
 
 En el **Módulo 4** partes el sistema en **microservicios** por dominio y los haces hablar entre sí de forma resiliente, el primer paso hacia la arquitectura distribuida.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa3-jwt
+pregunta: Tras iniciar sesión, el servicio entrega un JWT. Si alguien altera su payload sin el secreto, la verificación...
+opciones:
+- Lo acepta igual
+- [x] Falla, porque la firma ya no coincide (invalid signature)
+- Borra el token
+- Reinicia el servidor
+pista: La firma protege el contenido.
+paso: El payload va firmado con un secreto del servidor.
+paso: Si se altera, la firma no coincide y se rechaza.
+```
+
+```practica
+id: sa3-helmet
+pregunta: ¿Qué middleware añade cabeceras de seguridad HTTP (CSP, HSTS, nosniff) a Express?
+texto: Helmet
+pista: Un "casco" para las cabeceras.
+paso: Por defecto Express no manda cabeceras de seguridad.
+paso: Helmet las agrega para endurecer las respuestas.
+```

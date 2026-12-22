@@ -125,3 +125,26 @@ Dos pedidos del backend se convirtieron en dos `li`. La `key` por `id` le permit
 ## Qué sigue
 
 En el **Módulo 11** llevas la app al **móvil** con Flutter: la misma idea (componentes, estado, consumo de API) con arquitectura limpia, para publicar en Android e iOS.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa10-props
+pregunta: En React, un componente recibe sus datos de entrada mediante...
+texto: props
+pista: De solo lectura, vienen del padre.
+paso: El componente pinta según lo que recibe.
+paso: Esos datos de entrada son las props.
+```
+
+```practica
+id: sa10-redux
+pregunta: Tras agregar dos productos (30000 y 15000) al carrito en Redux, el total es...
+respuesta: 45000
+tolerancia: 0
+pista: Lo viste ejecutado.
+paso: El reducer suma el precio de cada producto agregado.
+paso: 30000 + 15000 = 45000.
+```

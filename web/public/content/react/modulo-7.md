@@ -102,3 +102,33 @@ Tu tienda está completa cuando: los componentes renderizan lo esperado, el esta
 ## Qué sigue
 
 Terminaste **React de cero a experto**. Combínalo con el backend de los cursos de Node o Spring y tendrás una app web completa, de la base de datos a la pantalla; o compáralo con lo que ya sabes de Angular para elegir con criterio en cada proyecto.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re7-memo
+pregunta: React.memo en un componente evita que se repinte cuando...
+opciones:
+- Nunca lo evita
+- [x] Sus props no cambiaron, aunque el padre se haya repintado
+- Cambia su estado interno
+- Se monta por primera vez
+pista: Compara las props.
+paso: Por defecto un hijo se repinta si el padre lo hace.
+paso: Con memo, si sus props son iguales, no se repinta.
+```
+
+```practica
+id: re7-proyecto
+pregunta: En la tienda final, el carrito compartido por varias pantallas se maneja con...
+opciones:
+- useState en cada pantalla
+- [x] Estado global con Redux Toolkit
+- Variables globales
+- La URL
+pista: Estado compartido entre componentes lejanos.
+paso: useState local no se comparte entre pantallas.
+paso: El carrito global vive en el store de Redux.
+```

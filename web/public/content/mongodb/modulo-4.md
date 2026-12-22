@@ -108,3 +108,26 @@ Cada pedido salió con el **nombre** del cliente, no solo su id: `$lookup` unió
 ## Qué sigue
 
 En el **Módulo 5** haces que todo esto vaya **rápido**: por qué una consulta sin índice escanea toda la colección y cómo un índice la convierte en una búsqueda directa, comprobado con `explain`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo4-group
+pregunta: En el pipeline de agregación, ¿qué etapa agrupa y acumula (como GROUP BY de SQL)?
+texto: $group
+pista: "group" = agrupar.
+paso: $match filtra documentos.
+paso: $group los agrupa por una clave y acumula ($sum, $avg).
+```
+
+```practica
+id: mo4-lookup
+pregunta: ¿Qué etapa UNE una colección con otra (el JOIN de MongoDB)?
+texto: $lookup
+pista: "lookup" = buscar en otra colección.
+paso: El modelo referenciado guarda solo un id.
+paso: $lookup trae los documentos relacionados de otra colección.
+```

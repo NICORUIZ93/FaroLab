@@ -108,3 +108,30 @@ El input y el estado van siempre sincronizados: el botón se habilita solo cuand
 ## Qué sigue
 
 En el **Módulo 7** cierras el curso: optimizas re-renders, pruebas un componente y armas la **tienda completa** juntando todo lo aprendido.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re6-router
+pregunta: ¿Qué librería añade rutas y navegación a una app React?
+texto: React Router
+texto: react-router
+pista: React no trae router de fábrica.
+paso: React es solo UI, sin enrutador propio.
+paso: React Router mapea URLs a componentes.
+```
+
+```practica
+id: re6-controlado
+pregunta: En un formulario controlado, el valor del input lo manda...
+opciones:
+- El DOM por su cuenta
+- [x] El estado de React (value + onChange)
+- El servidor
+- La URL
+pista: El estado es la fuente de verdad del campo.
+paso: value fija el valor desde el estado.
+paso: onChange actualiza el estado en cada tecla, manteniéndolos sincronizados.
+```

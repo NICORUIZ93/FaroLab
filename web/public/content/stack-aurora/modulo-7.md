@@ -121,3 +121,29 @@ La prueba falló con un mensaje exacto: esperaba `78000` y recibió `7800000`. E
 ## Qué sigue
 
 En el **Módulo 8** empaquetas la aplicación en un **contenedor** (Docker) y la despliegas en la nube (AWS, Kubernetes), con el pipeline que corre estas pruebas antes de publicar.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa7-unit
+pregunta: Una prueba que ejercita una función pura y aislada (como el ACL) es una prueba...
+texto: unitaria
+pista: La pieza más pequeña, sin red ni BD.
+paso: Las de integración prueban varias piezas con HTTP.
+paso: La unitaria prueba una función aislada.
+```
+
+```practica
+id: sa7-regresion
+pregunta: Cuando alguien rompe el ACL (olvida dividir por 100) y la prueba espera 78000 pero recibe 7800000, la prueba...
+opciones:
+- Pasa igual
+- [x] Falla y señala la regresión antes de llegar a producción
+- Se ignora
+- Borra el código
+pista: Ese es el valor del testing.
+paso: La prueba compara el resultado con el esperado.
+paso: Al no coincidir, falla y atrapa la regresión.
+```

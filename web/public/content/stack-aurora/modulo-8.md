@@ -116,3 +116,33 @@ Con `replicas: 3`, si matas un pod a mano, Kubernetes crea otro en segundos para
 ## Qué sigue
 
 En el **Módulo 9** aprendes a **observar** el sistema en producción: logs estructurados, métricas y trazas para saber qué pasa dentro de esos contenedores cuando algo va mal.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa8-contenedor
+pregunta: La MISMA imagen Docker se configura para dev y prod cambiando...
+opciones:
+- El código fuente
+- [x] Las variables de entorno (12-factor), sin reconstruir la imagen
+- La base de datos
+- El puerto del Dockerfile
+pista: Config por entorno, no en la imagen.
+paso: El artefacto probado debe ser el que corre en prod.
+paso: Solo cambian las variables de entorno; la imagen es la misma.
+```
+
+```practica
+id: sa8-replicas
+pregunta: En un Deployment de Kubernetes con replicas: 3, si matas un pod, ¿qué hace Kubernetes?
+opciones:
+- Nada
+- [x] Crea otro para volver a tener 3 (mantiene el estado deseado)
+- Apaga el servicio
+- Borra el Deployment
+pista: Declaras el resultado; la plataforma lo sostiene.
+paso: El manifiesto declara 3 réplicas como estado deseado.
+paso: Kubernetes recrea el pod caído para volver a 3.
+```

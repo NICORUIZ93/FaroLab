@@ -82,3 +82,34 @@ Tu tienda está completa cuando: el modelo evita documentos que crecen sin lími
 ## Qué sigue
 
 Terminaste **MongoDB de cero a experto**. El siguiente paso es tuyo: toma una app real tuya y lleva su persistencia a MongoDB aplicando estas decisiones de modelado, índices y consistencia.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: mo7-replica
+pregunta: Cuando cae el nodo PRIMARIO de un replica set, ¿qué pasa?
+opciones:
+- Se pierde la base de datos
+- [x] Los secundarios eligen un nuevo primario en segundos y el servicio sigue
+- Hay que restaurar un backup
+- Se detienen las lecturas para siempre
+pista: Alta disponibilidad por elección.
+paso: Los secundarios detectan que el primario no responde.
+paso: Eligen uno nuevo y la base sigue disponible sin perder datos confirmados.
+```
+
+```practica
+id: mo7-shardkey
+pregunta: En sharding, una MALA clave de shard (como un contador creciente) provoca...
+opciones:
+- Mejor rendimiento
+- [x] Un hotspot: todas las escrituras caen en un solo shard
+- Menos almacenamiento
+- Más réplicas
+pista: Concentra la carga en vez de repartirla.
+paso: Una clave creciente envía todo lo nuevo al mismo shard.
+paso: Ese shard se satura (hotspot) y se pierde la ventaja del sharding.
+```

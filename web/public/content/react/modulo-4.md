@@ -110,3 +110,29 @@ Según el estado, el componente muestra el indicador, el mensaje de error o la l
 ## Qué sigue
 
 En el **Módulo 5** sacas el estado del componente: cuando muchas pantallas comparten datos (un carrito, el usuario), **Redux Toolkit** los centraliza en un store.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re4-useeffect
+pregunta: ¿Qué hook ejecuta efectos secundarios (como pedir datos) después del render?
+texto: useEffect
+pista: Recibe una función y un arreglo de dependencias.
+paso: El cuerpo del componente debe ser puro.
+paso: useEffect corre el efecto (fetch) tras el render.
+```
+
+```practica
+id: re4-deps
+pregunta: Un useEffect con arreglo de dependencias vacío [ ] se ejecuta...
+opciones:
+- En cada render
+- [x] Una sola vez, al montar el componente
+- Nunca
+- Solo al desmontar
+pista: Sin dependencias que cambien, no se repite.
+paso: El arreglo de dependencias controla cuándo se repite.
+paso: Vacío significa una vez, al montar.
+```

@@ -118,3 +118,29 @@ function Catalogo() {
 ## Qué sigue
 
 En el **Módulo 2** tus componentes cobran vida con **estado**: datos que cambian al interactuar y repintan la pantalla, con el hook `useState`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: re1-props
+pregunta: Las props que recibe un componente son...
+opciones:
+- Modificables dentro del componente
+- [x] De solo lectura: el componente no las cambia
+- Variables globales
+- Estado interno
+pista: Si algo cambia, viene del estado, no de las props.
+paso: Un componente usa sus props para pintar.
+paso: No las modifica; son de solo lectura y predecibles.
+```
+
+```practica
+id: re1-classname
+pregunta: En JSX, para poner una clase CSS se escribe el atributo...
+texto: className
+pista: class es palabra reservada en JavaScript.
+paso: No se puede usar class directamente en JSX.
+paso: Se usa className, que React traduce a class en el HTML.
+```

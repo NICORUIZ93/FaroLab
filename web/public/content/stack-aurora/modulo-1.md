@@ -166,3 +166,26 @@ Pedir un pedido que no existe devuelve `404` con el código `NO_ENCONTRADO`, no 
 ## Qué sigue
 
 En el **Módulo 2** conectas este servicio a **MongoDB**: modelas los pedidos como documentos, los guardas y los consultas, en vez de tenerlos en un arreglo en memoria.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa1-express
+pregunta: ¿Qué framework de Node se usa para el servidor HTTP tipado?
+texto: Express
+pista: El más popular de Node.
+paso: Node trae un servidor HTTP básico y verboso.
+paso: Express simplifica rutas, middleware y respuestas.
+```
+
+```practica
+id: sa1-validacion
+pregunta: Si una petición de creación llega con datos inválidos, el servidor debe responder con el código...
+respuesta: 400
+tolerancia: 0
+pista: "Bad Request".
+paso: Datos inválidos no deben procesarse ni guardarse.
+paso: El servidor responde 400 (petición incorrecta).
+```

@@ -142,3 +142,29 @@ Tras el soft-delete, las consultas de vivos pasan de 2 a 1, pero la base de dato
 ## Qué sigue
 
 En el **Módulo 3** proteges el servicio: autenticación con **JWT**, roles (RBAC) y endurecimiento con Helmet, para que solo quien debe pueda crear o ver pedidos.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sa2-softdelete
+pregunta: El "soft delete" consiste en...
+opciones:
+- Borrar el documento de verdad
+- [x] Marcarlo como eliminado (una bandera) sin quitarlo físicamente, para poder recuperarlo o auditarlo
+- Borrar toda la colección
+- Vaciar la base
+pista: Borrado lógico, no físico.
+paso: El borrado físico pierde el dato para siempre.
+paso: El soft delete lo marca como inactivo, conservándolo.
+```
+
+```practica
+id: sa2-agg
+pregunta: Para calcular el gasto total por cliente en MongoDB usas una...
+texto: agregación
+pista: El pipeline con $group.
+paso: find no agrupa ni suma.
+paso: Una agregación con $group suma el total por cliente.
+```
