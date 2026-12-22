@@ -297,3 +297,34 @@ No issues found! (ran in 1.7s)
 1. Ejecuta `flutter analyze && flutter test` dentro de `aurora_app` confirmando `No issues found!` y las **`39/39` pruebas reales** (`M1–M23` + Golden Test) al 100 % en verde.
 2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome --dart-define=APP_ENV=staging` abriendo `?modo=bootstrap` para comprobar en caliente cómo cambia `MaterialApp.router` entre entornos sin tocar el código fuente.
 3. **Rompe y comprueba · 2 min:** pasa un `--dart-define` con URL inválida en `test/aurora_m18_release_test.dart` y verifica cómo la puerta de CI detiene la publicación antes de llegar a Fastlane.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl22-flavors
+pregunta: ¿Para qué sirven los "flavors" (dev/staging/prod) en Flutter?
+opciones:
+- Para cambiar colores
+- [x] Para construir variantes de la app por entorno (distinto backend, icono, nombre) desde un mismo código
+- Para traducir
+- Para animar
+pista: Variantes de build por entorno.
+paso: Dev, staging y prod apuntan a backends y config distintos.
+paso: Los flavors generan cada variante desde el mismo código base.
+```
+
+```practica
+id: fl22-getit
+pregunta: get_it/injectable se usan para...
+opciones:
+- Hacer peticiones
+- [x] Inyección de dependencias: registrar y resolver servicios sin crearlos a mano por todos lados
+- Animar
+- Navegar
+pista: Un contenedor de dependencias.
+paso: Crear servicios con constructores por toda la app los acopla.
+paso: get_it los registra una vez y los entrega donde se necesiten.
+```

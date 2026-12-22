@@ -330,3 +330,30 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_
 
 1. Ejecuta `flutter test test/aurora_m11_canales_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
 2. **Rompe y comprueba · 2 min:** intercambia la posición `0` y `1` en `encode()` dentro del contrato y comprueba cómo falla inmediatamente el tipo fuerte al decodificar en `InfoDispositivo.decode`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl11-methodchannel
+pregunta: Para llamar a código NATIVO (Kotlin/Swift) desde Dart, ¿qué mecanismo se usa?
+texto: MethodChannel
+pista: Un "canal de métodos" entre Dart y lo nativo.
+paso: Dart no accede directo a APIs nativas del teléfono.
+paso: Un MethodChannel envía la llamada al lado nativo y trae la respuesta.
+```
+
+```practica
+id: fl11-pigeon
+pregunta: ¿Qué ventaja da Pigeon frente a usar MethodChannel a mano?
+opciones:
+- Es más lento
+- [x] Genera código tipado para el puente Dart-nativo, evitando errores de strings sueltos
+- No necesita código nativo
+- Cifra los datos
+pista: Contrato tipado generado.
+paso: Con MethodChannel pelado, los nombres y tipos van como strings frágiles.
+paso: Pigeon genera el puente tipado desde una definición, con seguridad de tipos.
+```

@@ -299,3 +299,31 @@ Null check operator used on a null value
 
 1. Ejecuta `dart run null_safety.dart` y verifica `Estado inicial: SIN_CUPON` y `Estado con cupón: AURORA10`.
 2. **Rompe y comprueba · 2 min:** ejecuta `dart run null_safety.dart --forzar-crash` para observar el stacktrace real producido por `!` sobre un `null`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl0-const
+pregunta: En Dart, para declarar un valor que NO se reasigna, ¿qué usas?
+opciones:
+- var
+- [x] final (o const para constantes de compilación)
+- dynamic
+- let
+pista: Dart no usa let.
+paso: var permite reasignar.
+paso: final guarda un valor que no se reasigna; const es constante en compilación.
+```
+
+```practica
+id: fl0-main
+pregunta: ¿Cuál es el punto de entrada de todo programa Dart?
+texto: main
+texto: main()
+pista: Es la función que se ejecuta primero.
+paso: El runtime busca una función concreta para arrancar.
+paso: Esa función es main().
+```

@@ -342,3 +342,31 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m22_push_dee
 1. Ejecuta `flutter test test/aurora_m22_push_deeplink_test.dart --reporter expanded` confirmando `00:00 +2: All tests passed!`.
 2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` abriendo `?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para verificar cómo `GoRouter` aterriza directo en `Detalle CAF-001` manteniendo la barra inferior de `StatefulShellRoute`.
 3. **Rompe y comprueba · 2 min:** cambia el límite de la expresión regular `^[A-Z0-9\-]{3,16}$` eliminando el anclaje `^...$` y explica qué caracteres ocultos podrían colarse en el segmento `:sku`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl21-fcm
+pregunta: ¿Qué servicio envía notificaciones push a los dispositivos?
+texto: FCM
+texto: Firebase Cloud Messaging
+pista: El servicio de mensajería de Firebase.
+paso: Las push las entrega la plataforma, no tu servidor directo.
+paso: FCM recibe el mensaje de tu backend y lo entrega al dispositivo.
+```
+
+```practica
+id: fl21-deeplink
+pregunta: Un deep link permite que...
+opciones:
+- La app sea más rápida
+- [x] Un enlace externo abra la app directamente en una pantalla concreta
+- Se cifren los datos
+- Se reduzca el tamaño
+pista: Un enlace que entra a una pantalla específica.
+paso: Un enlace normal abriría el navegador o la home.
+paso: El deep link abre la app en la pantalla concreta (p. ej. un pedido).
+```

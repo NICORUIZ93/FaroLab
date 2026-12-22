@@ -430,3 +430,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m7_offline_t
 1. Ejecuta `flutter test test/aurora_m7_offline_test.dart --reporter expanded` y verifica `00:00 +2: All tests passed!`.
 2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d macos` (escritorio nativo con SQLite real), guarda una preferencia en `PreferenciasRepo`, pulsa **`R` (Hot Restart)** en consola y comprueba que el valor persiste tras reiniciar.
 3. **Rompe y comprueba · 2 min:** borra el `where: 'id = ?'` antes del `dio.post` en `ColaOfflineSync` y confirma con la prueba `503` cómo desaparece erróneamente la fila local sin haber llegado al backend.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl7-offline
+pregunta: Una arquitectura "offline-first" con SQLite significa que la app...
+opciones:
+- Solo funciona con internet
+- [x] Muestra y guarda datos localmente primero, y sincroniza con la red cuando hay conexión
+- No guarda nada
+- Borra los datos al cerrar
+pista: Local primero, red después.
+paso: Depender de la red deja la app inútil sin señal.
+paso: Offline-first lee/escribe local (SQLite) y sincroniza al reconectar.
+```
+
+```practica
+id: fl7-sqlite
+pregunta: SQLite en el móvil es...
+opciones:
+- Un servidor en la nube
+- [x] Una base de datos relacional embebida en el propio dispositivo
+- Una cola de mensajes
+- Un archivo de imagen
+pista: Embebida, en el teléfono.
+paso: No es un servidor externo.
+paso: SQLite vive dentro del dispositivo, ideal para datos locales.
+```

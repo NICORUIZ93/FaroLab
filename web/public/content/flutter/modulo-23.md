@@ -304,3 +304,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 3. **Rompe y comprueba · 2 min:** en `test/aurora_m19_proyecto_final_test.dart`, pasa `catalogoInicial: const []` y ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart` para confirmar cómo `find.text('CAF-001')` detecta la ausencia del producto inicial sin falsos positivos.
 
 ![Captura real de AuroraBootstrapApp completa ensamblando grilla tablet, selector y barra de navegación](./figures/06-aurora-bootstrap-completo.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl23-capas
+pregunta: En aurora_app por capas, ¿qué capa NO debe depender de Flutter ni del backend?
+opciones:
+- La de presentación
+- [x] El dominio (entidades y casos de uso)
+- La de datos
+- La de red
+pista: El núcleo independiente del framework.
+paso: Presentación usa Flutter; datos usan red/BD.
+paso: El dominio queda limpio, para probarse y no atarse a Flutter.
+```
+
+```practica
+id: fl23-offline
+pregunta: Para que aurora_app funcione sin señal, aplica lo del módulo 7:
+opciones:
+- No guardar nada
+- [x] Offline-first: leer/escribir en local (SQLite) y sincronizar al reconectar
+- Depender siempre de la red
+- Borrar datos al cerrar
+pista: Local primero, red después.
+paso: Depender de la red deja la app inútil sin cobertura.
+paso: Offline-first mantiene la app usable y sincroniza cuando vuelve la conexión.
+```

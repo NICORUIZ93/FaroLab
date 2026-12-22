@@ -417,3 +417,30 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.
 1. Ejecuta `flutter test test/aurora_m6_dio_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
 2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
 3. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl6-dio
+pregunta: ¿Qué paquete popular hace peticiones HTTP con interceptores y manejo de errores en Flutter?
+texto: Dio
+pista: Cliente HTTP muy usado.
+paso: El cliente básico es limitado para interceptores y timeouts.
+paso: Dio añade interceptores, timeouts y manejo de errores cómodo.
+```
+
+```practica
+id: fl6-json
+pregunta: Al recibir JSON de una API, ¿qué conviene para no trabajar con mapas sueltos propensos a errores?
+opciones:
+- Usar el Map<String,dynamic> directo en toda la app
+- [x] Deserializarlo a modelos tipados (clases) con fromJson
+- Guardarlo como texto
+- Ignorar los tipos
+pista: Tipos > mapas dinámicos.
+paso: Acceder a json['campo'] por todos lados es frágil y sin tipos.
+paso: Un modelo con fromJson da seguridad de tipos y errores tempranos.
+```

@@ -907,3 +907,27 @@ servidor detenido
 ```
 
 **Para ir más allá:** [URLSession](https://developer.apple.com/documentation/foundation/urlsession) · [Cargar datos de una URL](https://developer.apple.com/documentation/foundation/url_loading_system/fetching_website_data_into_memory)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io5-urlsession
+pregunta: ¿Qué API nativa de Apple hace peticiones de red?
+texto: URLSession
+pista: Sesión de URL.
+paso: iOS trae su propio cliente de red.
+paso: URLSession (con async/await) realiza las peticiones HTTP.
+```
+
+```practica
+id: io5-decodable
+pregunta: Para convertir el JSON de una respuesta a un tipo Swift, el tipo debe conformar...
+texto: Decodable
+texto: Codable
+pista: Decodable para leer; Codable para leer y escribir.
+paso: El JSON crudo es texto sin tipos.
+paso: Un tipo Decodable/Codable se decodifica con JSONDecoder.
+```

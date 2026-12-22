@@ -860,3 +860,28 @@ A diferencia de un parámetro faltante, esto **no falla al compilar**: el compil
 **Si no ves eso:** si el Ejemplo 4 no muestra el mensaje, quita el `| grep` y lee la salida completa: el texto puede variar un poco entre versiones de Xcode. Si `@Entry` no se reconoce, necesitas Xcode 16 o posterior.
 
 **Para ir más allá:** [Gestión de estado y datos en SwiftUI](https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app) · [Migrar de ObservableObject a @Observable](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io2-state
+pregunta: ¿Qué property wrapper guarda estado local de una vista y la repinta al cambiar?
+texto: @State
+texto: State
+pista: El estado "fuente de verdad" local.
+paso: Una variable normal no repinta la vista al cambiar.
+paso: @State hace que SwiftUI reconstruya la vista cuando cambia.
+```
+
+```practica
+id: io2-binding
+pregunta: Para que una subvista LEA y ESCRIBA un estado que vive en la vista padre, se pasa un...
+texto: @Binding
+texto: Binding
+pista: Un "enlace" de doble vía al estado del padre.
+paso: @State es dueño del valor en el padre.
+paso: @Binding da a la hija una referencia para leerlo y modificarlo.
+```

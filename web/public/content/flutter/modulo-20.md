@@ -402,3 +402,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m21_segurida
 1. Ejecuta `flutter test test/aurora_m21_seguridad_test.dart --reporter expanded` confirmando `00:00 +3: All tests passed!`.
 2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` abriendo la consola de **Flutter DevTools → Network** sobre `/login` del router y comprueba que ninguna contraseña ni token viaja sin parámetros PKCE o se escribe en `shared_preferences`.
 3. **Rompe y comprueba · 2 min:** quita el bloque `on PlatformException catch` de `BiometriaGate` y observa cómo la simulación de `LockedOut` deja escapar una excepción sin controlar.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl20-pkce
+pregunta: ¿Por qué OAuth 2.0 con PKCE es el flujo recomendado en apps móviles?
+opciones:
+- Es más rápido
+- [x] Protege el intercambio del código de autorización en clientes públicos que no guardan secretos
+- No necesita servidor
+- Evita el login
+pista: Las apps móviles no pueden guardar un secreto de cliente a salvo.
+paso: Una app móvil es un cliente "público": su secreto se puede extraer.
+paso: PKCE añade una prueba dinámica que impide robar el código de autorización.
+```
+
+```practica
+id: fl20-securestorage
+pregunta: ¿Dónde se guardan tokens y datos sensibles en el móvil?
+opciones:
+- En SharedPreferences en texto plano
+- [x] En almacenamiento seguro (flutter_secure_storage: Keychain/Keystore)
+- En un archivo .txt
+- En la imagen de la app
+pista: El almacenamiento normal no está cifrado.
+paso: SharedPreferences guarda en claro.
+paso: flutter_secure_storage usa Keychain (iOS)/Keystore (Android), cifrado.
+```

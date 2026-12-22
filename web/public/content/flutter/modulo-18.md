@@ -298,3 +298,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 1. Ejecuta `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
 2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
 3. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl18-dartdefine
+pregunta: Para pasar configuración por entorno (dev/prod) en la compilación sin tocar el código, ¿qué usas?
+opciones:
+- Variables globales
+- [x] --dart-define-from-file (o --dart-define)
+- Un comentario
+- Un archivo de imagen
+pista: Define valores en tiempo de compilación.
+paso: Hardcodear la URL del backend por entorno es frágil.
+paso: --dart-define-from-file inyecta la config al compilar, sin tocar el código.
+```
+
+```practica
+id: fl18-ofuscacion
+pregunta: La ofuscación del código al publicar sirve para...
+opciones:
+- Acelerar la app
+- [x] Dificultar la ingeniería inversa, renombrando símbolos
+- Reducir permisos
+- Traducir textos
+pista: Hace el binario más difícil de leer.
+paso: El binario sin ofuscar deja ver nombres y estructura.
+paso: La ofuscación renombra símbolos, dificultando el análisis del código.
+```

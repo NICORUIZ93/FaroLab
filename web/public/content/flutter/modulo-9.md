@@ -331,3 +331,27 @@ flutter test test/aurora_m9_animaciones_test.dart
 
 1. Confirma en `PulsoOferta` la presencia de `RepaintBoundary` rodeando `AnimatedBuilder(child: widget.child, ...)`.
 2. **Rompe y comprueba · 2 min:** en un dispositivo real o desktop, ejecuta primero `flutter run` (debug) y luego `flutter run --profile` abriendo el gráfico *Performance* de DevTools para comparar tiempos de build/raster.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl9-hero
+pregunta: ¿Qué widget anima un elemento que "vuela" de una pantalla a otra compartiendo identidad?
+texto: Hero
+pista: El elemento es el "héroe" de la transición.
+paso: Dos widgets con el mismo tag Hero en distintas pantallas.
+paso: Flutter anima la transición de uno a otro automáticamente.
+```
+
+```practica
+id: fl9-60fps
+pregunta: Para que una animación se sienta fluida, debe correr idealmente a...
+respuesta: 60
+tolerancia: 0
+pista: Fotogramas por segundo estándar (o 120 en pantallas rápidas).
+paso: Pocos fotogramas se ven a tirones.
+paso: 60 FPS (o 120 en pantallas ProMotion) se siente fluido.
+```

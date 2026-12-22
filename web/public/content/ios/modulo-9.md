@@ -953,3 +953,30 @@ El compilador no deja dibujar una vista desde un contexto que no es el del hilo 
 **Si no ves eso:** si la segunda ejecución dice `distinta`, la vista dibuja algo distinto cada vez (una fecha, un número al azar): fija esos valores en la prueba. Si cambias de Mac, borra `Referencias` y vuelve a grabarlas.
 
 **Para ir más allá:** [Swift Testing](https://developer.apple.com/documentation/testing) · [XCTest](https://developer.apple.com/documentation/xctest) · [Pruebas de interfaz con XCUITest](https://developer.apple.com/documentation/xctest/user_interface_tests)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io9-xctest
+pregunta: ¿Cuál es el framework de pruebas de Apple?
+texto: XCTest
+pista: "XC" de Xcode.
+paso: Las pruebas necesitan un framework que las ejecute y afirme.
+paso: XCTest provee las aserciones y el runner en Xcode.
+```
+
+```practica
+id: io9-que-probar
+pregunta: ¿Qué capa es la MÁS fácil y valiosa de cubrir con pruebas unitarias?
+opciones:
+- La vista (SwiftUI)
+- [x] El ViewModel y el dominio (lógica sin UI)
+- Los colores
+- Las animaciones
+pista: La lógica sin UI se prueba sin simulador.
+paso: Probar la UI es más lento y frágil.
+paso: La lógica del ViewModel/dominio se prueba rápido y aporta más valor.
+```

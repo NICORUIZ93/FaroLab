@@ -357,3 +357,34 @@ No issues found! (ran in 1.7s)
 
 1. Corre ambas suites juntas (`aurora_m5_riverpod_test.dart` y `aurora_m20_bloc_test.dart`) confirmando convivencia limpia dentro de `aurora_app`.
 2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl19-bloc
+pregunta: En el patrón BLoC, la UI envía ... y recibe ...
+opciones:
+- SQL y filas
+- [x] Eventos (lo que pasó) y recibe Estados (cómo queda la UI)
+- HTML y CSS
+- Nada
+pista: Eventos entran, estados salen.
+paso: La UI no muta el estado directo.
+paso: Envía eventos al BLoC y este emite estados que la UI pinta.
+```
+
+```practica
+id: fl19-cubit
+pregunta: Un Cubit frente a un BLoC es...
+opciones:
+- Más complejo
+- [x] Una versión simplificada: expone métodos que emiten estados, sin eventos explícitos
+- Para animaciones
+- Una base de datos
+pista: Menos ceremonia que BLoC.
+paso: BLoC usa eventos explícitos, útil en flujos complejos.
+paso: Cubit simplifica: llamas un método y emite el nuevo estado.
+```

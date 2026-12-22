@@ -442,3 +442,30 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_te
 3. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
 
 ![Captura real de la ruta /catalogo/producto/CAF-001 en GoRouter con StatefulShellRoute](./figures/04-aurora-detalle-router.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl4-gorouter
+pregunta: ¿Qué paquete da navegación declarativa basada en rutas/URLs en Flutter?
+texto: go_router
+pista: Su nombre lo dice.
+paso: El Navigator imperativo se vuelve difícil con muchas rutas.
+paso: go_router define las rutas de forma declarativa, con soporte de deep links.
+```
+
+```practica
+id: fl4-push
+pregunta: Abrir una pantalla encima de la actual (y poder volver con "atrás") es...
+opciones:
+- Reemplazar la pila
+- [x] Apilar (push) una ruta sobre la pila de navegación
+- Cerrar la app
+- Borrar el estado
+pista: Es una pila: push apila, pop desapila.
+paso: La navegación es una pila de pantallas.
+paso: push apila una nueva; el botón atrás hace pop.
+```

@@ -340,3 +340,30 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "LayoutBuil
 ![Captura real en ancho móvil 412 px usando ListView.builder](./figures/01-aurora-catalogo-movil.png)
 
 ![Captura real en ancho tablet 960 px usando GridView.builder de dos columnas](./figures/02-aurora-catalogo-tablet.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl2-rowcolumn
+pregunta: Para acomodar widgets en una COLUMNA (uno debajo de otro), ¿qué widget usas?
+texto: Column
+pista: Row es en fila; Column en columna.
+paso: Row coloca en horizontal.
+paso: Column los apila en vertical.
+```
+
+```practica
+id: fl2-listview
+pregunta: Para una lista larga y desplazable que solo construye lo visible, ¿qué usas?
+opciones:
+- Column con muchos hijos
+- [x] ListView (builder), que construye los elementos bajo demanda
+- Row
+- Container
+pista: Column no hace scroll ni recicla.
+paso: Una Column con miles de hijos los construye todos y satura.
+paso: ListView.builder crea solo los visibles y recicla al desplazar.
+```

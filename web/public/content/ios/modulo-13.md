@@ -1230,3 +1230,27 @@ La vista **aparece** en la pantalla, pero el controlador no figura como hijo: a 
 **Si no ves eso:** si el botón no se encuentra, la vista del controlador aún no se cargó: revisa que `montar` haga `layoutIfNeeded` y que se gire el bucle. Si `children.count` da 0 en el Ejemplo 1, falta `addChild(hijo)` antes de agregar la vista.
 
 **Para ir más allá:** [Animaciones en SwiftUI](https://developer.apple.com/documentation/swiftui/animations) · [Protocolo Layout](https://developer.apple.com/documentation/swiftui/layout) · [UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable) · [Controladores hijos en UIKit](https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:))
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io13-animation
+pregunta: En SwiftUI, para animar un cambio de estado de forma implícita, se usa el modificador...
+texto: .animation
+texto: animation
+pista: Anima la transición del valor.
+paso: Al cambiar un estado, por defecto el cambio es brusco.
+paso: .animation(...) hace que SwiftUI interpole la transición.
+```
+
+```practica
+id: io13-uikit
+pregunta: Para usar una vista de UIKit dentro de SwiftUI, ¿qué protocolo implementas?
+texto: UIViewRepresentable
+pista: "Representa" una UIView en SwiftUI.
+paso: Algunas vistas solo existen en UIKit.
+paso: UIViewRepresentable las envuelve para usarlas dentro de SwiftUI.
+```

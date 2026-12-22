@@ -1021,3 +1021,30 @@ Las dos operaciones pendientes estaban en el archivo cuando se creó la segunda 
 **Si no ves eso:** si `swift test` falla al compilar con «cannot find 'Esperas'», falta el archivo `Dobles.swift` en `Tests/SincronizacionTests`. Si los números de pruebas no coinciden, revisa que en `Pruebas.swift` solo estén las pruebas del ejemplo que ejecutas (el archivo se reemplaza en cada ejemplo).
 
 **Para ir más allá:** [Almacenar claves en el llavero](https://developer.apple.com/documentation/security/keychain-services) · [Mitigar ataques de intermediario con certificados](https://developer.apple.com/documentation/security/preventing-insecure-network-connections) · [Registro unificado](https://developer.apple.com/documentation/os/logging) · [MetricKit](https://developer.apple.com/documentation/metrickit)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io12-keychain
+pregunta: ¿Dónde se guardan tokens y contraseñas de forma segura en iOS?
+texto: Keychain
+pista: El "llavero" de Apple.
+paso: UserDefaults guarda en claro, no es seguro.
+paso: El Keychain almacena secretos cifrados y protegidos por el sistema.
+```
+
+```practica
+id: io12-ats
+pregunta: App Transport Security (ATS) obliga por defecto a que la red use...
+opciones:
+- HTTP sin cifrar
+- [x] HTTPS (conexiones cifradas)
+- FTP
+- Solo WiFi
+pista: Cifrado obligatorio por defecto.
+paso: El tráfico en claro es interceptable.
+paso: ATS exige HTTPS por defecto para proteger los datos en tránsito.
+```

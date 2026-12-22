@@ -610,3 +610,30 @@ restaurado
 **Si no ves eso:** `~Copyable` no se reconoce → necesitas Swift 5.9 o posterior. Un `print(sello)` directo no compila con tipos no copiables en versiones antiguas: imprime campos concretos.
 
 **Para ir más allá:** [The Swift Programming Language](https://docs.swift.org/swift-book/) · [Ownership en Swift (SE-0377 y SE-0390)](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io0-letvar
+pregunta: En Swift, para un valor que NO cambia, ¿qué palabra usas?
+texto: let
+pista: var cambia; la otra no.
+paso: var declara una variable mutable.
+paso: let declara una constante que no se reasigna.
+```
+
+```practica
+id: io0-optional
+pregunta: Un Optional en Swift (String?) representa...
+opciones:
+- Un texto vacío
+- [x] Un valor que puede estar presente o ser nil (ausente)
+- Un error
+- Un número
+pista: El ? marca que puede faltar.
+paso: Swift no deja usar nil donde se espera un valor.
+paso: Un Optional modela explícitamente la posible ausencia (nil).
+```

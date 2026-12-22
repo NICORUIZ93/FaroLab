@@ -747,3 +747,30 @@ Un `#Preview` compila junto con el resto del código. En un proyecto de Xcode, e
 **Si no ves eso:** si `LazyVStack` también crea todas las filas, confirma que la vista esté dentro de una `ScrollView` con altura limitada (`.frame(height:)`): sin límite de altura, «lo que cabe» es todo.
 
 **Para ir más allá:** [Documentación de SwiftUI](https://developer.apple.com/documentation/swiftui) · [Layout en SwiftUI (WWDC)](https://developer.apple.com/videos/play/wwdc2022/10056/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io1-body
+pregunta: En SwiftUI, una vista describe su interfaz dentro de la propiedad...
+texto: body
+pista: El "cuerpo" de la vista.
+paso: Una View conforma un protocolo que exige describir su contenido.
+paso: Ese contenido va en la propiedad body.
+```
+
+```practica
+id: io1-modificador
+pregunta: En SwiftUI, .padding() o .foregroundStyle(...) son...
+opciones:
+- Funciones globales
+- [x] Modificadores que devuelven una nueva vista con ese cambio aplicado
+- Variables
+- Clases
+pista: Se encadenan sobre una vista.
+paso: SwiftUI es declarativo: no mutas la vista.
+paso: Cada modificador devuelve una vista nueva con el ajuste.
+```

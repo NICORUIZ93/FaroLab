@@ -1264,3 +1264,31 @@ Sin `cargar()`, el view model queda en `cargando` con cero filas y la pantalla s
 **Si no ves eso:** si `ImageRenderer` devuelve alto 0, la vista no se pudo dibujar: revisa que el programa corra en macOS y que `alto` esté marcada `@MainActor`. Si el Ejemplo 1 no encuentra `envios.json`, ejecuta `swift run` desde la carpeta `ruta-mvvm`.
 
 **Para ir más allá:** [Observation](https://developer.apple.com/documentation/observation) · [Swift Package Manager: targets](https://www.swift.org/documentation/package-manager/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io8-mvvm
+pregunta: En MVVM, ¿qué contiene el ViewModel?
+opciones:
+- El diseño visual
+- [x] El estado y la lógica de presentación, separados de la vista
+- Las consultas SQL
+- Los colores
+pista: Media entre la vista y los datos.
+paso: La vista solo debe pintar.
+paso: El ViewModel guarda el estado y la lógica de presentación, testeable aparte.
+```
+
+```practica
+id: io8-observable
+pregunta: Para que la vista reaccione a cambios del ViewModel en Swift moderno, el ViewModel se marca con...
+texto: @Observable
+texto: Observable
+pista: La macro de observación moderna.
+paso: La vista necesita enterarse de los cambios del ViewModel.
+paso: @Observable hace que SwiftUI repinte al cambiar sus propiedades.
+```

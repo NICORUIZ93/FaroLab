@@ -318,3 +318,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m13_features
 
 1. Ejecuta `flutter test test/aurora_m13_features_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
 2. **Rompe y comprueba · 2 min:** quita `@Default(true)` en `disponible` dentro de `ProductoModelo`, corre `dart run build_runner build` y observa qué exige ahora el constructor `const factory`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl13-freezed
+pregunta: ¿Qué resuelve la generación de código con freezed?
+opciones:
+- La navegación
+- [x] Genera modelos inmutables con copyWith, igualdad y (de)serialización, sin escribirlos a mano
+- Las animaciones
+- El GPS
+pista: Menos boilerplate en modelos.
+paso: Escribir equals, copyWith y fromJson a mano es tedioso y propenso a errores.
+paso: freezed los genera a partir de una definición concisa.
+```
+
+```practica
+id: fl13-buildrunner
+pregunta: ¿Qué comando ejecuta los generadores de código (freezed, json_serializable)?
+opciones:
+- flutter run
+- [x] dart run build_runner build
+- flutter test
+- dart compile
+pista: build_runner orquesta la generación.
+paso: Los generadores no corren solos.
+paso: build_runner los ejecuta y produce los archivos .g.dart/.freezed.dart.
+```

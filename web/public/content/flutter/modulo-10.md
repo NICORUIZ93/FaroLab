@@ -350,3 +350,30 @@ LH:15
 1. Ejecuta `flutter test --coverage` en `aurora_app` y confirma la creación de `coverage/lcov.info` con los `39/39` tests pasando.
 2. **Prueba en caliente · 3 min:** ejecuta `flutter test integration_test/app_test.dart -d macos` (o `-d chrome` con `chromedriver` activo) para observar el robot interactuando en pantalla real con `AuroraApp`.
 3. **Rompe y comprueba · 2 min:** añade un test en `aurora_m10_testing_test.dart` para `subtotalCentavos: 0` (`throwsArgumentError`) y observa cómo sube `LH:` en `calculadora_descuento.dart` al volver a correr `flutter test --coverage`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl10-testwidgets
+pregunta: ¿Qué función prueba un widget renderizándolo en un entorno de prueba?
+texto: testWidgets
+pista: Prueba de "widgets".
+paso: test() prueba lógica pura.
+paso: testWidgets() monta el widget y permite interactuar y verificar la UI.
+```
+
+```practica
+id: fl10-mocktail
+pregunta: ¿Para qué sirve mocktail en las pruebas?
+opciones:
+- Para animar
+- [x] Para crear dobles (mocks) de dependencias y aislar lo que se prueba
+- Para compilar
+- Para navegar
+pista: Simula dependencias externas.
+paso: Probar contra la red real es lento y frágil.
+paso: mocktail crea un doble de esa dependencia para aislar la prueba.
+```

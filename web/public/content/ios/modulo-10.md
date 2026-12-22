@@ -1085,3 +1085,30 @@ Un botón que solo envuelve un ícono mide lo que el ícono mide, menos de 44 pu
 **Si no ves eso:** si las dos líneas del Ejemplo 2 son iguales, el modo no llegó a la vista: usa `.environment(\.colorScheme, modo)` sobre la vista completa. Si `coloresDe` devuelve nil, la imagen no se generó: la clase debe ser `@MainActor`.
 
 **Para ir más allá:** [Accesibilidad en SwiftUI](https://developer.apple.com/documentation/swiftui/accessibility) · [Guías de interfaz: Accesibilidad](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [WCAG: razón de contraste](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io10-voiceover
+pregunta: ¿Cuál es el lector de pantalla de iOS que tu app debe soportar?
+texto: VoiceOver
+pista: La "voz" que lee la pantalla.
+paso: Personas con baja visión navegan por audio.
+paso: VoiceOver lee los elementos; la app debe etiquetarlos bien.
+```
+
+```practica
+id: io10-label
+pregunta: Para que VoiceOver describa bien un botón de solo ícono, se usa...
+opciones:
+- Un color distinto
+- [x] Una etiqueta de accesibilidad (accessibilityLabel)
+- Una animación
+- Nada
+pista: El ícono solo no dice nada al lector.
+paso: Un botón con solo un ícono no tiene texto que leer.
+paso: accessibilityLabel le da una descripción para VoiceOver.
+```

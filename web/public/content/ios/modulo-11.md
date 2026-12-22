@@ -682,3 +682,26 @@ Una etiqueta sin cerrar bastó para que el archivo deje de ser válido. Sin `plu
 **Si no ves eso:** si `find` no encuentra el manifiesto dentro de la app, revisa que esté dentro de la carpeta `App`. Si el Ejemplo 3 dice «falta declararla», el manifiesto no menciona la categoría de `UserDefaults`.
 
 **Para ir más allá:** [Manifiestos de privacidad](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) · [Subir compilaciones a App Store Connect](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds) · [TestFlight](https://developer.apple.com/testflight/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io11-appstoreconnect
+pregunta: ¿Desde qué plataforma se gestiona la publicación de una app en la App Store?
+texto: App Store Connect
+pista: "Connect" de Apple.
+paso: Subir y publicar requiere el portal de Apple.
+paso: App Store Connect gestiona builds, metadatos y revisión.
+```
+
+```practica
+id: io11-testflight
+pregunta: Antes de publicar, para repartir versiones de prueba a testers se usa...
+texto: TestFlight
+pista: "Vuelo de prueba".
+paso: Conviene probar con usuarios reales antes del lanzamiento.
+paso: TestFlight distribuye builds beta a los testers.
+```

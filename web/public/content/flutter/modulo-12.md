@@ -409,3 +409,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_
 1. Ejecuta `flutter test test/aurora_m12_mapa_ws_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
 2. **Prueba en caliente · 2 min:** corre `flutter run -d macos`, abre **Flutter DevTools → Network / Logging** y verifica el cierre ordenado de canales WebSocket tras navegar fuera de la pantalla o ejecutar **`R` (Hot Restart)**.
 3. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl12-websocket
+pregunta: Para recibir actualizaciones en tiempo real (p. ej. la posición de un repartidor), ¿qué usas?
+opciones:
+- Preguntar por HTTP cada segundo
+- [x] Un WebSocket, un canal abierto por el que el servidor empuja los cambios
+- Una base de datos local
+- Un archivo
+pista: Canal abierto, el servidor empuja.
+paso: Preguntar cada segundo (polling) es ineficiente.
+paso: El WebSocket mantiene un canal y recibe los cambios al instante.
+```
+
+```practica
+id: fl12-permiso
+pregunta: Antes de usar el GPS del teléfono, la app debe...
+opciones:
+- Nada, es automático
+- [x] Solicitar el permiso de ubicación al usuario y manejar su negativa
+- Comprar una licencia
+- Reiniciar el dispositivo
+pista: El usuario concede o niega el permiso.
+paso: El sistema exige consentimiento para la ubicación.
+paso: La app pide el permiso y debe funcionar aun si lo niegan.
+```

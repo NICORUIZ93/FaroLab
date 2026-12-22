@@ -319,3 +319,27 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m14_i18n_tes
 1. Ejecuta `flutter test test/aurora_m14_i18n_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
 2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, modifica una cadena en `lib/l10n/app_es.arb` (o alterna `locale` a `'en'`) y presiona **`r` (Hot Reload)** para ver el cambio de idioma instantáneo sin perder pantalla.
 3. **Rompe y comprueba · 2 min:** cambia `"@@locale": "en"` en `lib/l10n/app_en.arb` por `"fr"` y confirma cómo `aurora_m14_i18n_test.dart` atrapa de inmediato el desajuste de idioma.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl14-arb
+pregunta: Para traducir la app a varios idiomas, los textos se guardan en archivos...
+texto: ARB
+texto: .arb
+pista: Application Resource Bundle.
+paso: Los textos no se dejan fijos en el código.
+paso: Se guardan en archivos ARB por idioma y se cargan con intl.
+```
+
+```practica
+id: fl14-analysis
+pregunta: ¿Qué archivo configura las reglas de análisis estático (linter) del proyecto?
+texto: analysis_options.yaml
+pista: "analysis options".
+paso: El linter avisa de errores y malas prácticas.
+paso: analysis_options.yaml define qué reglas se aplican y su severidad.
+```

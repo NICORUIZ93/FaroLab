@@ -334,3 +334,26 @@ No issues found! (ran in 3.5s)
 3. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.
 
 ![Captura real de aurora_app corriendo en navegador con AppBar y tarjetas Material 3](./figures/01-aurora-catalogo-movil.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl1-await
+pregunta: Dentro de una función async, ¿qué palabra espera el resultado de un Future sin bloquear la UI?
+texto: await
+pista: Va junto a async.
+paso: Un Future representa un valor que llegará después.
+paso: await espera ese resultado sin congelar la aplicación.
+```
+
+```practica
+id: fl1-widget
+pregunta: En Flutter, ¿cuál es la pieza básica de la interfaz?
+texto: Widget
+pista: Todo lo visible es uno.
+paso: Flutter no usa HTML.
+paso: Construye la UI componiendo Widgets.
+```

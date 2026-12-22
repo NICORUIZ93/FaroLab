@@ -853,3 +853,26 @@ Sin `finish()`, el lector sigue esperando más valores: la línea «terminó» s
 **Si no ves eso:** si el programa del Ejemplo 1 no termina, falta `continuacion.finish()`. Si los valores del Ejemplo 3 pasan de 3 antes del `break`, es normal: el productor puede adelantarse un valor.
 
 **Para ir más allá:** [Concurrencia en The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/) · [Migración a Swift 6](https://www.swift.org/migration/documentation/migrationguide/)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io4-await
+pregunta: En la concurrencia moderna de Swift, ¿qué palabra espera un resultado asíncrono sin bloquear?
+texto: await
+pista: Acompaña a async.
+paso: Una función async produce un valor más tarde.
+paso: await lo espera sin bloquear el hilo principal.
+```
+
+```practica
+id: io4-actor
+pregunta: ¿Qué tipo protege un estado compartido de accesos concurrentes (evita data races)?
+texto: actor
+pista: Serializa el acceso a su estado.
+paso: Varios hilos tocando el mismo estado causan data races.
+paso: Un actor serializa el acceso a su estado interno, evitándolas.
+```

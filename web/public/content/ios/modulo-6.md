@@ -954,3 +954,31 @@ Sin un valor por defecto, la migración ligera **no sabe qué poner** en la colu
 **Si no ves eso:** si el Ejemplo 2 no encuentra los envíos, el archivo `migracion.store` se borró: repite el Ejemplo 1 primero. Si el compilador protesta por `static var` y concurrencia, usa `static let` para `versionIdentifier`, como en los ejemplos.
 
 **Para ir más allá:** [SwiftData](https://developer.apple.com/documentation/swiftdata) · [Migraciones con VersionedSchema](https://developer.apple.com/documentation/swiftdata/schemamigrationplan)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io6-swiftdata
+pregunta: ¿Qué macro marca una clase como modelo persistente en SwiftData?
+texto: @Model
+texto: Model
+pista: El "modelo" persistido.
+paso: SwiftData persiste objetos en el dispositivo.
+paso: @Model marca la clase para que SwiftData la guarde.
+```
+
+```practica
+id: io6-context
+pregunta: En SwiftData, los cambios se guardan a través del...
+opciones:
+- URLSession
+- [x] ModelContext (el contexto que rastrea y persiste los objetos)
+- NavigationStack
+- body
+pista: El "contexto" del modelo.
+paso: Los objetos se insertan/editan en un contexto.
+paso: El ModelContext rastrea esos cambios y los persiste.
+```

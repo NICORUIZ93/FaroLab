@@ -368,3 +368,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 3. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.
 
 ![Captura real de Tienda Aurora en modo oscuro Material 3 generado con ColorScheme.fromSeed](./figures/05-aurora-modo-oscuro-m3.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl8-material3
+pregunta: Para que la app soporte tema claro y oscuro, en Material 3 defines...
+opciones:
+- Dos apps distintas
+- [x] Un ColorScheme (p. ej. desde una semilla) y theme/darkTheme en MaterialApp
+- Colores fijos en cada widget
+- Nada, es automático
+pista: Un esquema de color y dos temas.
+paso: Colores fijos por widget no se adaptan al modo oscuro.
+paso: Un ColorScheme con theme y darkTheme cambia toda la app de golpe.
+```
+
+```practica
+id: fl8-contraste
+pregunta: La accesibilidad real en colores exige sobre todo...
+opciones:
+- Usar muchos colores
+- [x] Contraste suficiente entre texto y fondo para que se lea bien
+- Solo negro y blanco
+- Animaciones
+pista: Legibilidad para todos.
+paso: Texto de bajo contraste es ilegible para muchas personas.
+paso: Un contraste suficiente garantiza la lectura.
+```

@@ -595,3 +595,31 @@ No issues found! (ran in 3.5s)
 3. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.
 
 ![Captura real del formulario NuevoProductoScreen renderizado en Flutter Material 3](./figures/03-aurora-formulario-nuevo.png)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl3-setstate
+pregunta: En un StatefulWidget, ¿qué método avisa a Flutter de que el estado cambió para repintar?
+texto: setState
+texto: setState()
+pista: Envuelve el cambio de estado.
+paso: Cambiar una variable sin avisar no repinta la UI.
+paso: setState(() => ...) marca el widget para reconstruirse.
+```
+
+```practica
+id: fl3-stateless
+pregunta: ¿Cuándo basta un StatelessWidget en vez de uno con estado?
+opciones:
+- Nunca
+- [x] Cuando el widget solo depende de sus datos de entrada y no cambia por sí mismo
+- Cuando tiene animaciones
+- Cuando maneja formularios
+pista: Sin estado interno que cambie.
+paso: Si el widget solo pinta lo que recibe, no necesita estado.
+paso: StatelessWidget basta; si cambia por interacción, va Stateful.
+```

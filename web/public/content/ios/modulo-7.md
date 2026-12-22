@@ -788,3 +788,30 @@ Sin `send(completion: .finished)`, el `for await` no termina por sí solo: segu�
 **Si no ves eso:** si el compilador protesta por concurrencia en el `Future`, copia la línea `nonisolated(unsafe) let promesa = promesa` tal como está. Si el programa termina con `Trace/BPT trap`, falta el `receive(on: DispatchQueue.main)`. Si el Ejemplo 1 no imprime nada, el `Task` empezó después del `send`: la pausa inicial de 100 ms evita eso.
 
 **Para ir más allá:** [Combine](https://developer.apple.com/documentation/combine) · [Publisher.values](https://developer.apple.com/documentation/combine/publisher/values-1dm9r)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io7-publisher
+pregunta: En Combine, lo que emite valores en el tiempo se llama...
+texto: Publisher
+pista: "Publica" valores a quien se suscribe.
+paso: Combine modela flujos de datos reactivos.
+paso: Un Publisher emite valores y los Subscribers los reciben.
+```
+
+```practica
+id: io7-cancellable
+pregunta: Para no filtrar memoria, una suscripción de Combine se guarda en un...
+opciones:
+- Optional
+- [x] AnyCancellable (que cancela la suscripción al liberarse)
+- actor
+- body
+pista: Se "cancela" al desaparecer.
+paso: Una suscripción viva sin dueño filtra memoria.
+paso: Guardarla en un AnyCancellable la cancela cuando su dueño se libera.
+```

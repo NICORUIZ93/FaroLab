@@ -1720,3 +1720,34 @@ Sin el aviso, quien ve la lista cree que son datos de ahora cuando son los últi
 **Si no ves eso:** si `xcodebuild` no encuentra el esquema `Ruta`, ejecuta `xcodebuild -list` en `ruta-final`. Si `ImageRenderer` devuelve altura 0, la prueba necesita `@MainActor`.
 
 **Para ir más allá:** [Swift Package Manager](https://developer.apple.com/documentation/xcode/swift-packages) · [Observación en SwiftUI](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro) · [URLProtocol](https://developer.apple.com/documentation/foundation/urlprotocol) · [Probar tu app](https://developer.apple.com/documentation/xctest)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io14-capas
+pregunta: En la app final por capas, ¿qué NO debe conocer la capa de dominio?
+opciones:
+- Sus entidades
+- [x] SwiftUI ni URLSession (detalles de UI y red)
+- Sus reglas de negocio
+- Sus casos de uso
+pista: El dominio independiente del framework.
+paso: La vista usa SwiftUI; la de datos usa URLSession/SwiftData.
+paso: El dominio queda limpio de esos detalles, para probarse y evolucionar.
+```
+
+```practica
+id: io14-mvvm-final
+pregunta: Para mantener las vistas simples y testeables, la lógica de presentación vive en...
+opciones:
+- La propia View
+- [x] El ViewModel (@Observable)
+- El Keychain
+- El NavigationStack
+pista: Lo visto en MVVM.
+paso: Meter lógica en la View la hace frágil y difícil de probar.
+paso: El ViewModel concentra estado y lógica, y la View solo pinta.
+```

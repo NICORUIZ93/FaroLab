@@ -360,3 +360,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 1. Ejecuta `flutter test test/aurora_m17_anuncios_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
 2. **Prueba en caliente · 2 min:** corre `flutter run -d chrome`, activa el *Debug Paint* (`p` en la consola de `flutter run` o desde **Flutter DevTools**) y verifica visualmente la caja reservada de `50 dp` sin saltos de diseño.
 3. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl17-consentimiento
+pregunta: Antes de mostrar anuncios personalizados, en muchas regiones la app debe...
+opciones:
+- Nada
+- [x] Pedir el consentimiento del usuario (p. ej. normativa de privacidad)
+- Cobrar una tarifa
+- Reiniciarse
+pista: La privacidad exige consentimiento.
+paso: Los anuncios personalizados usan datos del usuario.
+paso: La ley exige pedir consentimiento antes de rastrear/personalizar.
+```
+
+```practica
+id: fl17-espacio
+pregunta: Para que la UI no "salte" cuando carga un anuncio, conviene...
+opciones:
+- Cargarlo encima del contenido
+- [x] Reservar de antemano el espacio del anuncio
+- No mostrar anuncios
+- Recargar la pantalla
+pista: Igual que con las imágenes.
+paso: Si el anuncio empuja el contenido al cargar, molesta al usuario.
+paso: Reservar su espacio evita el salto de la interfaz.
+```

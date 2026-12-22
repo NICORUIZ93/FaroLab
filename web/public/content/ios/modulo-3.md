@@ -936,3 +936,30 @@ Los tres se ignoran: la validación cubre el caso en que falta la guía y el cas
 **Si no ves eso:** si `destinos` devuelve `nil` para un enlace que crees válido, revisa el esquema (`ruta`) y el anfitrión (`envio`): `URL.host` solo existe si la URL tiene `//`. Para registrar el esquema en una app de Xcode se agrega un *URL Type* en la configuración del proyecto.
 
 **Para ir más allá:** [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack) · [Enlaces universales](https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content)
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: io3-navstack
+pregunta: ¿Qué contenedor moderno de SwiftUI maneja una pila de navegación?
+texto: NavigationStack
+pista: "Stack" de navegación.
+paso: La navegación es una pila de pantallas.
+paso: NavigationStack la gestiona de forma declarativa con destinos.
+```
+
+```practica
+id: io3-path
+pregunta: Para navegar por CÓDIGO (no solo con NavigationLink), NavigationStack usa...
+opciones:
+- Un timer
+- [x] Un path (una colección enlazada al estado) que puedes modificar para apilar/desapilar
+- Un Optional
+- Un modificador de color
+pista: El estado del path controla la pila.
+paso: NavigationLink navega por toque.
+paso: Un path enlazado al estado permite empujar/volver desde el código.
+```

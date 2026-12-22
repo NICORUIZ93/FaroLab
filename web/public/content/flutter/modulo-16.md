@@ -382,3 +382,34 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m16_compras_
 1. Ejecuta `flutter test test/aurora_m16_compras_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
 2. **Prueba en caliente · 2 min:** corre `flutter run -d macos` en modo Debug y revisa en **Flutter DevTools → Logging** la traza completa desde `purchaseStream` hasta `completePurchase` antes de activar la membresía.
 3. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl16-verify
+pregunta: ¿Dónde debe verificarse DEFINITIVAMENTE una compra dentro de la app?
+opciones:
+- Solo en el dispositivo
+- [x] En tu servidor (o con la tienda), porque el cliente se puede manipular
+- En un comentario
+- No hace falta verificar
+pista: Nunca confíes solo en el cliente para dinero.
+paso: El recibo en el dispositivo se puede falsificar.
+paso: El servidor valida la compra contra la tienda antes de conceder el beneficio.
+```
+
+```practica
+id: fl16-suscripcion
+pregunta: Una suscripción se diferencia de una compra única en que...
+opciones:
+- Es más barata
+- [x] Se renueva periódicamente y hay que comprobar su estado (activa/vencida/cancelada)
+- No se puede cancelar
+- No pasa por la tienda
+pista: Se renueva y puede caducar.
+paso: Una compra única se concede una vez.
+paso: Una suscripción exige verificar su vigencia en cada uso.
+```

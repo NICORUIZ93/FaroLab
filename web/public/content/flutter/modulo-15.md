@@ -322,3 +322,30 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m15_isolates
 
 1. Ejecuta `flutter test test/aurora_m15_isolates_ffi_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
 2. **Rompe y comprueba · 2 min:** pasa una cadena JSON corrupta (`'{invalido'`) a `parsearCatalogoEnSegundoPlano` y observa cómo la excepción `FormatException` se propaga limpiamente de vuelta al `Future` del isolate principal sin colgar la aplicación.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: fl15-isolate
+pregunta: Para un cálculo pesado sin congelar la interfaz, ¿qué usas en Dart?
+texto: Isolate
+pista: Dart es de un solo hilo por isolate.
+paso: Un cálculo pesado en el hilo de UI la congela.
+paso: Un Isolate corre en paralelo, sin bloquear la interfaz.
+```
+
+```practica
+id: fl15-ffi
+pregunta: dart:ffi sirve para...
+opciones:
+- Hacer peticiones HTTP
+- [x] Llamar a librerías nativas en C desde Dart
+- Animar widgets
+- Navegar
+pista: Foreign Function Interface.
+paso: A veces se necesita una librería nativa en C de alto rendimiento.
+paso: dart:ffi permite invocarla directamente desde Dart.
+```
