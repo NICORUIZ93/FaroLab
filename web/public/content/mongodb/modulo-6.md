@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 5: Índices y rendimiento](/curso/mongodb/5).
 
-**Sigues con:** [Módulo 7: Réplicas, escalado y proyecto](/curso/mongodb/7).
+**Sigues con:** [Módulo 7: Validación de esquema](/curso/mongodb/7).
 
 A veces un cambio toca **dos documentos** y debe ser todo-o-nada: una transferencia que resta de una cuenta y suma a otra no puede quedarse a mitad. Para eso están las **transacciones**. Pero antes verás que, sobre **un solo** documento, MongoDB ya te da atomicidad gratis.
 

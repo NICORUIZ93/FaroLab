@@ -6082,6 +6082,36 @@
     ],
     "7": [
       {
+        "title": "Un validador con $jsonSchema",
+        "fragment": "tema-1-un-validador-con-jsonschema"
+      },
+      {
+        "title": "Rechazar lo inválido: tipos, rango y campos faltantes",
+        "fragment": "tema-2-rechazar-lo-invalido-tipos-rango-y-campos-faltantes"
+      }
+    ],
+    "8": [
+      {
+        "title": "watch() y el evento de cambio",
+        "fragment": "tema-1-watch-y-el-evento-de-cambio"
+      },
+      {
+        "title": "Cuándo usar Change Streams",
+        "fragment": "tema-2-cuando-usar-change-streams"
+      }
+    ],
+    "9": [
+      {
+        "title": "Autenticación y usuarios",
+        "fragment": "tema-1-autenticacion-y-usuarios"
+      },
+      {
+        "title": "Roles propios con privilegios acotados",
+        "fragment": "tema-2-roles-propios-con-privilegios-acotados"
+      }
+    ],
+    "10": [
+      {
         "title": "Conjuntos de réplicas",
         "fragment": "tema-1-conjuntos-de-replicas"
       },

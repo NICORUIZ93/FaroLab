@@ -271,13 +271,103 @@
    "id": "7",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Un validador con $jsonSchema",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-un-validador-con-jsonschema"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Rechazar lo inválido: tipos, rango y campos faltantes",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-rechazar-lo-invalido-tipos-rango-y-campos-faltantes"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "watch() y el evento de cambio",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 1,
+      "fragment": "tema-1-watch-y-el-evento-de-cambio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cuándo usar Change Streams",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 2,
+      "fragment": "tema-2-cuando-usar-change-streams"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Autenticación y usuarios",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 1,
+      "fragment": "tema-1-autenticacion-y-usuarios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Roles propios con privilegios acotados",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 2,
+      "fragment": "tema-2-roles-propios-con-privilegios-acotados"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Conjuntos de réplicas",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "10",
       "order": 1,
       "fragment": "tema-1-conjuntos-de-replicas"
      },
@@ -288,7 +378,7 @@
      "title": "Sharding (escalado horizontal)",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "10",
       "order": 2,
       "fragment": "tema-2-sharding-escalado-horizontal"
      },
@@ -299,7 +389,7 @@
      "title": "Proyecto final",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "10",
       "order": 3,
       "fragment": "tema-3-proyecto-final"
      },
