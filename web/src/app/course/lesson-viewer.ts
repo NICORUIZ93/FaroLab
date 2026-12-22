@@ -499,7 +499,13 @@ export class LessonViewerComponent implements OnDestroy {
         await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 400))]);
       }
       await mermaid.run({ nodes: Array.from(diagrams) });
-      if (container.querySelector('[transform*="NaN"], [transform*="undefined"]')) {
+      // Un re-render exitoso limpia cualquier error previo (p. ej. al cambiar de tema).
+      this.diagramError.set(null);
+      // Las coordenadas NaN solo son un fallo real cuando el contenedor ya tiene ancho;
+      // durante un cambio de tema el contenedor puede medir 0 por un instante y producir
+      // transforms NaN transitorios que se corrigen en el siguiente render: no alarmar.
+      const laidOut = container.offsetWidth > 0;
+      if (laidOut && container.querySelector('[transform*="NaN"], [transform*="undefined"]')) {
         throw new Error('Un diagrama produjo coordenadas no válidas.');
       }
     } catch (error) {
