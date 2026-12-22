@@ -792,7 +792,7 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 
 #### Explicación
 
-Angular saca una versión mayor cada seis meses. `ng update` cambia las versiones en `package.json`, instala y corre **migraciones**: cambios automáticos a tu código para que siga funcionando igual. Antes de empezar exige que todo esté guardado en git, para que puedas ver qué cambió y volver atrás si algo sale mal.
+Angular saca una versión mayor **una vez al año** (en junio): tras la v22 dejó la vieja cadencia de cada seis meses, y la v23 llega en junio de 2027. `ng update` cambia las versiones en `package.json`, instala y corre **migraciones**: cambios automáticos a tu código para que siga funcionando igual. Antes de empezar exige que todo esté guardado en git, para que puedas ver qué cambió y volver atrás si algo sale mal.
 
 #### Ejemplos
 
