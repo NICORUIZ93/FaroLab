@@ -42,16 +42,24 @@
 .lesson-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 14px;
-  padding: 5px 12px;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  border-radius: $rpill;
+  padding-left: 34px;
+  position: relative;
   color: $p;
-  background: $pl;
-  font: 700 11px/1.3 $sans;
-  letter-spacing: 0.06em;
+  font: 600 11px/1.3 $mono;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.lesson-eyebrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 2px;
+  background: $p;
 }
 .lesson-eyebrow lucide-icon { width: 14px; height: 14px; }
 
@@ -596,10 +604,17 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  padding: 4px 12px 4px 10px;
-  border-radius: $rpill;
-  border: 1px solid $bd;
-  background: $bg2;
+  padding-left: 32px;
+  position: relative;
+}
+.lesson-markdown ::ng-deep .editorial-section-kicker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
 }
 .lesson-markdown ::ng-deep .editorial-section-kicker span {
   font: 700 10.5px/1 $mono;
@@ -1559,15 +1574,17 @@
 .lesson-breadcrumb a:hover { color: $p; text-decoration: underline; }
 .lesson-breadcrumb .current { color: $ink; font-weight: 600; }
 .lesson-eyebrow {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
   margin-bottom: 10px;
-  padding: 0;
+  padding: 0 0 0 34px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: $p;
   font: 600 12.5px/1.3 $mono;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .lesson h1 { max-width: 30ch; font: 800 clamp(32px, 3.6vw, 46px)/1.08 $display; letter-spacing: -0.03em; }
