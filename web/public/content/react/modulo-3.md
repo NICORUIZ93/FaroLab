@@ -40,6 +40,11 @@ function Lista({ items }) {
 <p>Sin productos</p>
 ```
 
+![Captura real (tema 1): la Lista con items vacío muestra «Sin productos»; con datos muestra la lista.](./figures/m03-tema1.png)
+
+El renderizado condicional elige qué pintar según los datos: nunca una pantalla ambigua.
+
+
 #### Comprueba que funciona
 
 Con la lista vacía, el componente devolvió el mensaje `Sin productos` en vez de una lista vacía y confusa. Manejar el estado "vacío" (y luego el de carga y el de error, en el Módulo 4) es lo que distingue una UI pulida de una a medias.
@@ -72,6 +77,11 @@ function Lista({ items }) {
 ```salida
 <ul><li>A</li><li>B</li></ul>
 ```
+
+![Captura real (tema 2): la Lista renderizada — cada dato del arreglo se convirtió en un elemento de lista (A, B).](./figures/m03-tema2.png)
+
+map transformó los dos datos en dos <li>: la lista se deriva del arreglo.
+
 
 #### Comprueba que funciona
 

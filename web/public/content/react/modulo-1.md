@@ -44,6 +44,11 @@ function TarjetaProducto() {
 <div class="card"><h3>Plan Pro</h3><p>$30000</p></div>
 ```
 
+![Captura real (tema 1): el componente TarjetaProducto renderizado — una tarjeta con «Plan Pro» y «$30000».](./figures/m01-tema1.png)
+
+El JSX se convirtió en DOM real: así se ve la tarjeta que describe el componente.
+
+
 #### Comprueba que funciona
 
 El componente produjo exactamente ese HTML. Fíjate que escribiste `className` en JSX y salió `class` en el HTML: React hace esa traducción. Un componente siempre devuelve **un** elemento raíz (aquí el `div`); si necesitas varios sin envolver, usas un fragmento `<>...</>`.
@@ -110,6 +115,11 @@ function Catalogo() {
 ```salida
 <section><div class="card"><h3>Plan Pro</h3><p>$30000</p></div><div class="card"><h3>Plan Básico</h3><p>$12000</p></div></section>
 ```
+
+![Captura real (tema 3): el componente Catalogo renderizado — dos TarjetaProducto («Plan Pro · $30000» y «Plan Básico · $12000»).](./figures/m01-tema3.png)
+
+Catalogo compone dos TarjetaProducto: cada dato produce su propia tarjeta.
+
 
 #### Comprueba que funciona
 

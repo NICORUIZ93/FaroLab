@@ -101,6 +101,11 @@ const [email, setEmail] = useState('');
 email "ana" -> botón deshabilitado; email "ana@x.com" -> botón habilitado
 ```
 
+![Captura real (tema 3): el formulario controlado — con «ana» el botón Enviar sale deshabilitado; con «ana@x.com» sale habilitado.](./figures/m06-tema3.png)
+
+El botón se habilita solo cuando el email es válido: el estado controla tanto el input como el botón.
+
+
 #### Comprueba que funciona
 
 El input y el estado van siempre sincronizados: el botón se habilita solo cuando el email contiene `@`, porque la validación lee el estado en cada render. Controlar el formulario desde el estado es lo que te deja validar en vivo y reaccionar a lo que el usuario escribe, tecla a tecla.

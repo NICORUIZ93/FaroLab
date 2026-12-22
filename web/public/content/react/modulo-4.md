@@ -103,6 +103,11 @@ return <ul>{pedidos.map(p => <li key={p.id}>{p.cliente}</li>)}</ul>;
 cargando -> "Cargando..."   error -> "Error al cargar"   ok -> lista
 ```
 
+![Captura real (tema 3): los tres estados de la UI renderizados — «Cargando...», «Error al cargar» y la lista de pedidos (Ana, Luis).](./figures/m04-tema3.png)
+
+Según el estado, el componente pinta el indicador, el error o la lista: nunca una pantalla en blanco.
+
+
 #### Comprueba que funciona
 
 Según el estado, el componente muestra el indicador, el mensaje de error o la lista: nunca una pantalla vacía ni un error silencioso. Manejar los tres casos es lo que separa un prototipo de una app que la gente puede usar cuando la red va lenta o falla.

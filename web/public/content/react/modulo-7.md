@@ -79,6 +79,11 @@ function useToggle(inicial) {
 useToggle: false -> 3 toggles -> true
 ```
 
+![Captura real (tema 2): el hook propio useToggle — estado inicial «cerrado» (false) y tras alternar «abierto» (true).](./figures/m07-tema2.png)
+
+La lógica de alternar vive en un solo hook reutilizable que cualquier componente puede usar.
+
+
 #### Comprueba que funciona
 
 Partiendo de `false`, tres llamadas a `alternar` dejaron el valor en `true`. Esa lógica de alternado vive en un solo hook reutilizable: cualquier componente que necesite abrir/cerrar lo usa sin repetir el `useState` ni el `setValor(v => !v)`. Así se comparte comportamiento, no solo datos.

@@ -47,6 +47,11 @@ tras cargar:    data: [{"id":"P-1","cliente":"Ana"}]
 render:         <ul><li>Ana</li><li>Luis</li></ul>
 ```
 
+![Captura real (tema 1): los estados de useQuery — «isLoading» muestra un spinner y «data» muestra la lista (Ana, Luis).](./figures/m08-tema1.png)
+
+React Query pasa de cargando a datos sin que escribas useState + useEffect ni las banderas a mano.
+
+
 #### Comprueba que funciona
 
 La consulta pasó de `isLoading` (spinner) a `data` (la lista) sin que escribieras el `useState` + `useEffect` + tres banderas a mano. React Query manejó la carga, el error y el resultado. Y como cachea por `['pedidos']`, si otra pantalla pide lo mismo no vuelve a golpear el servidor: reusa la caché.

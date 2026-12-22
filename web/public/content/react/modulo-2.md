@@ -41,6 +41,11 @@ function Contador() {
 <button>Clics: 3</button>
 ```
 
+![Captura real (tema 1): el botón del Contador renderizado mostrando «Clics: 3», el valor inicial del estado.](./figures/m02-tema1.png)
+
+El valor inicial del estado (3) ya aparece en pantalla en el primer render.
+
+
 #### Comprueba que funciona
 
 El render inicial mostró `Clics: 3`, el valor con que inicializamos el estado. Ese `3` vive en el componente entre renders: si lo cambiamos con `setN`, React repinta mostrando el nuevo número. A diferencia de una variable normal, el estado **sobrevive** a los re-renders.
@@ -71,6 +76,11 @@ function Contador() {
 ```salida
 M2 tras 2 clics: Clics: 5
 ```
+
+![Captura real (tema 2): el mismo Contador al inicio («Clics: 3») y tras dos clics («Clics: 5»).](./figures/m02-tema2.png)
+
+Cada clic llama a setN y React repinta el botón con el nuevo número.
+
 
 #### Comprueba que funciona
 
