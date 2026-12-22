@@ -271,13 +271,73 @@
    "id": "7",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Context API",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-context-api"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Hooks propios",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-hooks-propios"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "useQuery y sus estados",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 1,
+      "fragment": "tema-1-usequery-y-sus-estados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Caché, revalidación y mutaciones",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 2,
+      "fragment": "tema-2-cache-revalidacion-y-mutaciones"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Rendimiento y re-renders",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "9",
       "order": 1,
       "fragment": "tema-1-rendimiento-y-re-renders"
      },
@@ -288,7 +348,7 @@
      "title": "Testing de componentes",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "9",
       "order": 2,
       "fragment": "tema-2-testing-de-componentes"
      },
@@ -299,7 +359,7 @@
      "title": "Proyecto final",
      "status": "actual",
      "current": {
-      "module": "7",
+      "module": "9",
       "order": 3,
       "fragment": "tema-3-proyecto-final"
      },

@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 5: Estado global con Redux Toolkit](/curso/react/5).
 
-**Sigues con:** [Módulo 7: Rendimiento, testing y proyecto](/curso/react/7).
+**Sigues con:** [Módulo 7: Context API y hooks propios](/curso/react/7).
 
 Una app tiene **varias pantallas**: catálogo, detalle de producto, carrito. Como React no trae enrutador, usas **React Router** para mapear URLs a componentes y leer parámetros de la URL. Y para capturar datos del usuario, manejas **formularios controlados**.
 

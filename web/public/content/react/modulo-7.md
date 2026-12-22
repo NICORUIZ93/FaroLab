@@ -1,134 +1,110 @@
-# Módulo 7: Rendimiento, testing y proyecto
+# Módulo 7: Context API y hooks propios
 
 **Vienes de:** [Módulo 6: Enrutamiento y formularios](/curso/react/6).
 
-Para cerrar: cómo evitar re-renders innecesarios (`memo`, `useMemo`, `useCallback`), cómo **probar** componentes, y un **proyecto final** que junta componentes, estado, efectos, Redux y rutas en una tienda completa.
+**Sigues con:** [Módulo 8: Datos del servidor con React Query](/curso/react/8).
 
-**Necesitas:** todo lo de los módulos 1 a 6.
+Pasar un dato por props de padre a hijo a nieto a bisnieto ("prop drilling") es tedioso. La **Context API** deja que un valor (el tema, el usuario) baje a cualquier profundidad sin pasarlo nivel a nivel. Y los **hooks propios** te dejan empaquetar lógica con estado para reutilizarla entre componentes.
+
+**Necesitas:** estado y componentes de los módulos anteriores.
 
 **Al terminar podrás:**
-- Evitar re-renders innecesarios con memoización.
-- Probar un componente con una aserción sobre su salida.
-- Armar la tienda completa en React.
+- Compartir un valor con Context sin prop drilling.
+- Consumir el contexto con `useContext`.
+- Extraer lógica reutilizable en un hook propio.
 
 ## Aprende construyendo
 
-### Tema 1: Rendimiento y re-renders · Experto · 40 min
+### Tema 1: Context API · Experto · 40 min
 
 #### Explicación
 
-React repinta un componente cuando cambia su estado o sus props. A veces eso repinta hijos que no cambiaron. `React.memo` evita repintar un componente si sus props son iguales; `useMemo` memoiza un cálculo costoso; `useCallback` memoiza una función para no recrearla en cada render. No abuses: memoizar tiene su propio costo, así que solo lo haces donde midas un problema real.
+Creas un contexto con `createContext`, envuelves una parte del árbol en su `Provider` con un `value`, y cualquier componente de adentro lee ese valor con `useContext`, sin importar cuán profundo esté. Es ideal para datos "globales de una zona": el tema visual, el idioma, el usuario autenticado. Para estado que cambia mucho y lo comparte toda la app, sigues prefiriendo Redux (módulo 5).
 
 #### Ejemplos
 
 ```mermaid
-flowchart LR
-  P["padre repinta"] --> H["hijo memo"]
-  H -->|props iguales| S["NO repinta ✔"]
-  H -->|props cambian| R["repinta"]
+flowchart TD
+  P["Provider value='oscuro'"] --> B["Barra"]
+  B --> BT["Boton (useContext)"]
+  BT --> R["lee 'oscuro' sin props"]
 ```
 
-```jsx
-const Tarjeta = React.memo(function Tarjeta({ p }) {
-  return <div>{p.nombre}</div>;
-});
-const total = useMemo(() => items.reduce((s, i) => s + i.precio, 0), [items]);
+```tsx
+const TemaCtx = createContext('claro');
+function Boton() {
+  const tema = useContext(TemaCtx);
+  return <button className={tema}>tema: {tema}</button>;
+}
+// <TemaCtx.Provider value="oscuro"><Barra /></TemaCtx.Provider>
 ```
 
 ```salida
-padre repinta, props de Tarjeta iguales -> Tarjeta NO se repinta (memo)
-items sin cambios -> total no se recalcula (useMemo)
+<div><button class="oscuro">tema: oscuro</button></div>
 ```
 
 #### Comprueba que funciona
 
-Con `React.memo`, la tarjeta no se repintó cuando el padre lo hizo pero sus props no cambiaron; con `useMemo`, el total no se recalculó mientras `items` fue el mismo. La regla: primero mides (React DevTools Profiler), luego memoizas donde de verdad haya re-renders costosos, no por todas partes.
+El botón, anidado dentro de `Barra` dentro del `Provider`, leyó `"oscuro"` sin que nadie le pasara props: lo tomó del contexto. Cambiar el `value` del Provider repinta a todos los que lo consumen. Eso elimina el prop drilling para datos de una zona.
 
-### Tema 2: Testing de componentes · Experto · 40 min
+### Tema 2: Hooks propios · Experto · 40 min
 
 #### Explicación
 
-Pruebas un componente **renderizándolo** y afirmando lo que produce, sin navegador real (con jsdom). Con React Testing Library renderizas y buscas por texto o rol como lo haría un usuario. Aquí lo mostramos en su forma más simple: renderizar a HTML y afirmar que contiene lo esperado. Una prueba así atrapa el día que alguien rompa el formato.
+Un **hook propio** es una función cuyo nombre empieza por `use` y que usa otros hooks dentro. Sirve para extraer lógica con estado y reutilizarla: un `useToggle` para abrir/cerrar, un `useLocalStorage` para persistir. El componente queda limpio y la lógica, probada en un solo sitio. Siguen las mismas reglas de los hooks: se llaman siempre en el nivel superior, nunca dentro de condicionales.
 
 #### Ejemplos
 
 ```mermaid
 flowchart LR
-  R["render(<Precio valor={30000}/>)"] --> H["HTML"]
-  H --> A{"¿contiene $30.000?"}
-  A -->|sí| OK["✔ pasa"]
+  H["useToggle(false)"] --> E["[valor, alternar]"]
+  E --> C1["Componente A lo usa"]
+  E --> C2["Componente B lo usa"]
 ```
 
-```jsx
-test('Precio formatea el valor en pesos', () => {
-  const html = renderToStaticMarkup(<Precio valor={30000} />);
-  assert.match(html, /\$30\.000/);
-});
+```tsx
+function useToggle(inicial) {
+  const [valor, setValor] = useState(inicial);
+  const alternar = () => setValor(v => !v);
+  return [valor, alternar];
+}
+// uso: const [abierto, alternar] = useToggle(false);
 ```
 
 ```salida
-ok 1 - Precio formatea el valor en pesos
-# pass 1
-# fail 0
+useToggle: false -> 3 toggles -> true
 ```
 
 #### Comprueba que funciona
 
-La prueba renderizó `<Precio valor={30000} />` y confirmó que el HTML contiene `$30.000` (formato de pesos colombianos). Pasó (`# pass 1`). Si alguien rompe el formateo, esta prueba falla y lo avisa, igual que las pruebas del backend: el valor del testing es atrapar las regresiones antes de producción.
-
-### Tema 3: Proyecto final · Experto · 40 min
-
-#### Explicación
-
-Junta todo en una **tienda**: un catálogo de productos como **componentes** con props (M1); el detalle y el carrito con **estado** (M2); listas con **keys** (M3); los productos traídos del backend con **useEffect** (M4); el carrito como **estado global** en Redux (M5); y las pantallas conectadas con **React Router** y un formulario de checkout controlado (M6).
-
-#### Ejemplos
-
-```mermaid
-flowchart LR
-  C["Componentes (M1)"] --> E["Estado (M2-3)"]
-  E --> F["Efectos/API (M4)"]
-  F --> R["Redux (M5)"]
-  R --> RT["Rutas (M6)"]
-  RT --> T["tienda completa"]
-```
-
-Cada pieza ya la ejecutaste y verificaste: el componente con props produjo su HTML; el contador pasó de 3 a 5; la lista renderizó con keys y manejó el caso vacío; los pedidos del backend se pintaron; el carrito Redux sumó a 45 000 y volvió a 0; y la ruta `/productos/:id` resolvió `id: "42"`. El proyecto es ensamblar esas piezas en una app con su `package.json` y un `README` que explique la estructura.
-
-#### Comprueba que funciona
-
-Tu tienda está completa cuando: los componentes renderizan lo esperado, el estado se actualiza de forma inmutable y repinta, el carrito global suma y vacía bien, las rutas resuelven sus parámetros y al menos un componente tiene su prueba en verde. Con eso dominas React de cero a experto: componentes, estado, efectos, estado global, rutas y testing.
+Partiendo de `false`, tres llamadas a `alternar` dejaron el valor en `true`. Esa lógica de alternado vive en un solo hook reutilizable: cualquier componente que necesite abrir/cerrar lo usa sin repetir el `useState` ni el `setValor(v => !v)`. Así se comparte comportamiento, no solo datos.
 
 ## Qué sigue
 
-Terminaste **React de cero a experto**. Combínalo con el backend de los cursos de Node o Spring y tendrás una app web completa, de la base de datos a la pantalla; o compáralo con lo que ya sabes de Angular para elegir con criterio en cada proyecto.
+En el **Módulo 8** traes datos del servidor como un profesional con **React Query**: caché, estados de carga/error y revalidación automática, sin manejar todo a mano con useEffect.
 
 ## Autoevaluación del capítulo
 
 Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
-id: re7-memo
-pregunta: React.memo en un componente evita que se repinte cuando...
+id: re7-context
+pregunta: ¿Qué problema resuelve la Context API?
 opciones:
-- Nunca lo evita
-- [x] Sus props no cambiaron, aunque el padre se haya repintado
-- Cambia su estado interno
-- Se monta por primera vez
-pista: Compara las props.
-paso: Por defecto un hijo se repinta si el padre lo hace.
-paso: Con memo, si sus props son iguales, no se repinta.
+- Hace la app más rápida
+- [x] Evita el prop drilling: un valor baja a cualquier profundidad sin pasarlo nivel a nivel
+- Reemplaza al servidor
+- Anima componentes
+pista: Pasar props por muchos niveles es tedioso.
+paso: Sin Context, el dato se pasa de padre a hijo a nieto por props.
+paso: El Provider lo publica y cualquier descendiente lo lee con useContext.
 ```
 
 ```practica
-id: re7-proyecto
-pregunta: En la tienda final, el carrito compartido por varias pantallas se maneja con...
-opciones:
-- useState en cada pantalla
-- [x] Estado global con Redux Toolkit
-- Variables globales
-- La URL
-pista: Estado compartido entre componentes lejanos.
-paso: useState local no se comparte entre pantallas.
-paso: El carrito global vive en el store de Redux.
+id: re7-hook
+pregunta: El nombre de un hook propio debe empezar por...
+texto: use
+pista: Como useState, useEffect, useToggle.
+paso: React identifica los hooks por la convención de nombre.
+paso: Un hook propio empieza por "use" (useToggle, useLocalStorage).
 ```

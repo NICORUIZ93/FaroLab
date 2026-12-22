@@ -6218,6 +6218,26 @@
     ],
     "7": [
       {
+        "title": "Context API",
+        "fragment": "tema-1-context-api"
+      },
+      {
+        "title": "Hooks propios",
+        "fragment": "tema-2-hooks-propios"
+      }
+    ],
+    "8": [
+      {
+        "title": "useQuery y sus estados",
+        "fragment": "tema-1-usequery-y-sus-estados"
+      },
+      {
+        "title": "Caché, revalidación y mutaciones",
+        "fragment": "tema-2-cache-revalidacion-y-mutaciones"
+      }
+    ],
+    "9": [
+      {
         "title": "Rendimiento y re-renders",
         "fragment": "tema-1-rendimiento-y-re-renders"
       },
