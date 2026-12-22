@@ -969,3 +969,34 @@ El pedido 8, que estaba atascado, recibe su aviso: Kafka lo guardó hasta que el
 2. Detén notificaciones, restaura `spring.json.type.mapping` y arráncalo. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> …` para el pedido que se había quedado sin aviso.
 
 **Si no ves eso:** si después del arreglo sigue el error, el nombre corto del consumidor no es igual al del productor (`pedidoCreado`, con la misma mayúscula) o la clase de la derecha no existe en `co.reparto.notificaciones.evento`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms3-async
+pregunta: La comunicación asíncrona con eventos permite que el productor...
+opciones:
+- Espere a todos los consumidores
+- [x] Publique el evento y siga, sin saber ni esperar quién lo procesa
+- Llame uno por uno a los demás
+- Acceda a sus bases de datos
+pista: Desacople en el tiempo y en el conocimiento.
+paso: El productor publica "pasó esto" en un bus o topic.
+paso: Sigue su trabajo; los consumidores reaccionan a su ritmo.
+```
+
+```practica
+id: ms3-eventual
+pregunta: Con eventos, los datos entre servicios quedan en consistencia...
+opciones:
+- Inmediata y fuerte
+- [x] Eventual: se ponen al día en poco tiempo, no al instante
+- Nunca consistente
+- Solo en la BD
+pista: El consumidor procesa el evento un momento después.
+paso: El evento viaja y se procesa con una pequeña demora.
+paso: Por eso los datos quedan consistentes "eventualmente", no al instante.
+```

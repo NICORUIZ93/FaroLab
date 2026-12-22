@@ -281,3 +281,34 @@ curl -s 'http://127.0.0.1:18095/actuator/metrics/jvm.memory.used?tag=area:heap'
 2. **Comprueba:** `jvm.memory.max` sube de `268 MB` a `~2.14 GB` mientras `jvm.memory.used` permanece cerca de `28 MB`, demostrando visualmente cuánto espacio ocioso estás reservando si sobre-dimensionas.
 
 **Para ir más allá:** consulta la documentación oficial del [OpenTelemetry Tail Sampling Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms16-rightsizing
+pregunta: El "right-sizing" en FinOps consiste en...
+opciones:
+- Comprar los servidores más grandes
+- [x] Ajustar los recursos (CPU/memoria) de cada servicio a lo que realmente necesita, para no pagar de más
+- Apagar todo de noche
+- Usar una sola instancia
+pista: Ni corto ni sobrado: lo justo.
+paso: Sobredimensionar desperdicia dinero; quedarse corto degrada el servicio.
+paso: El right-sizing mide el uso real y ajusta los recursos a esa medida.
+```
+
+```practica
+id: ms16-tailsampling
+pregunta: El "tail sampling" de trazas guarda...
+opciones:
+- Todas las trazas
+- [x] Sobre todo las trazas interesantes (lentas o con error), para no almacenar ni pagar por todo
+- Solo la primera traza del día
+- Ninguna
+pista: Decide qué guardar según cómo TERMINÓ la traza.
+paso: Guardar el 100% de las trazas es caro.
+paso: El tail sampling conserva las relevantes (errores, lentas) y descarta el ruido.
+```

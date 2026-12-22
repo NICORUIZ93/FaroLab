@@ -269,3 +269,34 @@ curl -s -X POST http://localhost:8080/sagas/pedidos \
 2. **Comprueba:** devolverá `"conductorReservado": true` dejando a `cond-8` secuestrado pese a que el pedido falló; restaura la compensación y vuelve a comprobar `"conductorReservado": false`.
 
 **Para ir más allá:** consulta la guía de [Saga Pattern en Microservices.io](https://microservices.io/patterns/data/saga.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms11-saga
+pregunta: Un patrón Saga coordina una operación que cruza varios servicios usando...
+opciones:
+- Una transacción ACID global
+- [x] Una serie de pasos locales, cada uno con su acción COMPENSATORIA si algo falla
+- Un bloqueo de toda la BD
+- Un único servicio
+pista: No hay transacción distribuida; se compensa.
+paso: No se puede hacer un commit atómico entre varias BD.
+paso: La saga ejecuta pasos y, si uno falla, deshace los previos con compensaciones.
+```
+
+```practica
+id: ms11-compensacion
+pregunta: Si en una saga ya se cobró pero falla el envío, la acción compensatoria sería...
+opciones:
+- Cobrar otra vez
+- [x] Reembolsar el cobro
+- Ignorar el error
+- Borrar el pedido de la BD de otro servicio
+pista: Deshacer lo ya hecho.
+paso: El cobro fue un paso completado.
+paso: Su compensación para revertirlo es el reembolso.
+```

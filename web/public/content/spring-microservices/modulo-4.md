@@ -1042,3 +1042,34 @@ En el laboratorio, pedidos tardó unos 30 segundos en volver a ver a conductores
 3. Corrige a `8761`, empaqueta, reinicia y repite el `curl`. Debes ver: `<instanceId>…:conductores-service:8082</instanceId>` y `<status>UP</status>`.
 
 **Si no ves eso:** si después del arreglo pedidos sigue respondiendo 500, espera 30 segundos y repite: su copia del directorio se refresca sola. Si en el paso 2 conductores sigue apareciendo, Eureka todavía no venció el registro viejo: tarda cerca de un minuto y medio.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms4-discovery
+pregunta: ¿Para qué sirve el Service Discovery?
+opciones:
+- Para documentar la API
+- [x] Para que un servicio encuentre las instancias de otro sin direcciones fijas escritas a mano
+- Para cifrar mensajes
+- Para guardar logs
+pista: Las instancias cambian de IP y escalan; no se pueden fijar a mano.
+paso: En la nube las instancias aparecen y desaparecen con IP variable.
+paso: El discovery las registra y resuelve por nombre, sin hardcodear direcciones.
+```
+
+```practica
+id: ms4-config
+pregunta: La configuración centralizada permite...
+opciones:
+- Compilar más rápido
+- [x] Cambiar la configuración de los servicios en un solo lugar, sin re-desplegar cada uno
+- Eliminar la base de datos
+- Evitar el API Gateway
+pista: Un solo origen de configuración para todos.
+paso: Configurar cada servicio por separado es frágil y disperso.
+paso: Un servidor de config central la gestiona y la propaga.
+```

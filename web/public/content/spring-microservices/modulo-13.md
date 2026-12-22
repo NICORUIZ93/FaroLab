@@ -818,3 +818,34 @@ Ahora Compose enciende la base, espera su `Healthy` y solo entonces arranca el s
 4. Devuelve la dependencia con `condition: service_healthy` y repite el `up`. Debes ver: `Container reparto-ms-postgres-conductores-1 Healthy` antes de `conductores-service-1 Started`, y `curl -s localhost:8082/conductores` responde `[]`.
 
 **Si no ves eso:** si en el paso 2 el servicio sigue `Up`, no hiciste `docker compose down` y la base seguía encendida de antes. Si después del arreglo sigue `Exited`, revisa la sangría: `condition:` va debajo del nombre del servicio, no al lado.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms13-compose
+pregunta: ¿Para qué sirve Docker Compose en microservicios?
+opciones:
+- Para escribir código Java
+- [x] Para levantar varios servicios y sus dependencias (BD, broker) juntos con un solo comando
+- Para desplegar en producción a escala
+- Para cifrar datos
+pista: Orquesta varios contenedores en local con un archivo.
+paso: Arrancar cada contenedor a mano es tedioso.
+paso: compose up levanta todo el conjunto definido en un archivo.
+```
+
+```practica
+id: ms13-red
+pregunta: En Docker Compose, un servicio llama a otro usando como host...
+opciones:
+- localhost siempre
+- [x] El nombre del servicio definido en el compose (red interna)
+- La IP pública
+- 0.0.0.0
+pista: Compose crea una red donde cada servicio es alcanzable por su nombre.
+paso: Dentro de la red de compose, los servicios se resuelven por nombre.
+paso: pedidos llama a usuarios usando http://usuarios, no localhost.
+```

@@ -1740,3 +1740,34 @@ Solo cuatro peticiones, cada una más espaciada. A la cuarta falla el circuito s
 3. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
 
 **Si no ves eso:** si el contador no empieza en 1, no repetiste el `POST /caos` (cada cambio de modo lo reinicia). Si con el arreglo llegan más de cuatro peticiones, `retry-exceptions` quedó vacío y se está reintentando también `CallNotPermittedException`. Si el paso 3 da 503, el circuito sigue abierto: espera los 10 segundos completos.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms6-circuit
+pregunta: ¿Qué hace un Circuit Breaker (cortacircuitos)?
+opciones:
+- Acelera la base de datos
+- [x] Deja de llamar a un servicio que está fallando, para no arrastrar la caída, y lo reintenta después
+- Cifra las peticiones
+- Reinicia el servidor
+pista: Como el breaker eléctrico: corta para proteger.
+paso: Seguir llamando a un servicio caído agota recursos y propaga el fallo.
+paso: El circuit breaker "abre" y corta las llamadas hasta que se recupere.
+```
+
+```practica
+id: ms6-timeout
+pregunta: ¿Por qué toda llamada entre servicios necesita timeout?
+opciones:
+- Para ir más rápido
+- [x] Para no quedar bloqueada indefinidamente si el otro no responde
+- Porque lo exige Java
+- Para usar menos CPU
+pista: La espera infinita agota los hilos.
+paso: Sin timeout, una llamada lenta bloquea un hilo sin fin.
+paso: El timeout la corta y permite aplicar el plan B (reintento, fallback).
+```

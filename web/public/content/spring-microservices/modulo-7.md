@@ -530,3 +530,34 @@ BUILD SUCCESSFUL in 8s
 2. **Comprueba:** `usuarioBNoPuedeLeerPedidoDeUsuarioA()` fallará esperando `404` porque el endpoint devolvió `200 OK` filtrando los datos de `user-a`; restaura la comprobación y verifica verde de nuevo.
 
 **Para ir más allá:** consulta la guía oficial de [Spring Security OAuth2 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) y [Spring Boot SSL Bundles](https://docs.spring.io/spring-boot/reference/features/ssl.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms7-jwks
+pregunta: ¿Para qué sirve el endpoint JWKS de un proveedor de identidad?
+opciones:
+- Para guardar contraseñas
+- [x] Para publicar las claves públicas con que los servicios verifican la firma de los JWT
+- Para emitir facturas
+- Para balancear carga
+pista: Las claves públicas para validar tokens.
+paso: Cada servicio debe verificar la firma del token sin el secreto privado.
+paso: JWKS publica las claves públicas para esa verificación.
+```
+
+```practica
+id: ms7-bola
+pregunta: El fallo BOLA (Broken Object Level Authorization) ocurre cuando...
+opciones:
+- El token está vencido
+- [x] Un usuario autenticado accede a objetos de OTRO usuario porque no se valida la pertenencia
+- No hay HTTPS
+- El servicio está caído
+pista: Autenticado sí, pero sin comprobar de quién es el dato.
+paso: Verificar solo que el usuario esté logueado no basta.
+paso: Hay que comprobar que el objeto pedido le pertenece; si no, es BOLA.
+```

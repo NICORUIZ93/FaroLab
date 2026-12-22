@@ -265,3 +265,34 @@ git log --oneline -- docs/adr
 2. **Comprueba:** Git conserva el borrado en el historial, pero el archivo ya no está en la rama actual y quien clone el proyecto no verá la decisión original; restáuralo con `git checkout HEAD~1 -- docs/adr/0001-database-per-service.md`.
 
 **Para ir más allá:** consulta el artículo original de [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms14-adr
+pregunta: ¿Qué es un ADR (Architecture Decision Record)?
+opciones:
+- Un diagrama de base de datos
+- [x] Un documento corto que registra una decisión de arquitectura, su contexto y sus consecuencias
+- Una prueba automática
+- Un endpoint
+pista: Deja por escrito POR QUÉ se decidió algo.
+paso: Las decisiones se olvidan y se cuestionan después.
+paso: Un ADR las registra con contexto y consecuencias, versionado en Git.
+```
+
+```practica
+id: ms14-c4
+pregunta: El modelo C4 sirve para...
+opciones:
+- Cifrar servicios
+- [x] Diagramar la arquitectura en niveles (Contexto, Contenedores, Componentes, Código)
+- Medir latencia
+- Desplegar
+pista: Son 4 niveles de zoom, de lo general a lo detallado.
+paso: Un solo diagrama no sirve para todas las audiencias.
+paso: C4 ofrece 4 niveles de detalle según quién lo lea.
+```

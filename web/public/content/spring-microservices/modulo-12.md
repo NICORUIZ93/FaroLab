@@ -266,3 +266,34 @@ curl -s http://localhost:8080/pedidos/expand/101
 2. **Comprueba:** fallarán al deserializar con `UnrecognizedPropertyException` y acabarán en la DLT; mantén siempre *Tolerant Reader* activo en todos los consumidores.
 
 **Para ir más allá:** consulta el artículo de Martin Fowler sobre [Parallel Change (Expand and Contract)](https://martinfowler.com/bliki/ParallelChange.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms12-expand
+pregunta: El patrón Expand & Contract para evolucionar un contrato sin romper clientes consiste en...
+opciones:
+- Cambiar todo de golpe
+- [x] Primero AÑADIR lo nuevo (expand) manteniendo lo viejo, migrar, y luego QUITAR lo viejo (contract)
+- Borrar el campo viejo de una vez
+- No versionar nunca
+pista: Convivencia temporal de lo viejo y lo nuevo.
+paso: Si quitas el campo viejo de golpe, rompes a los clientes que aún lo usan.
+paso: Se añade lo nuevo, conviven, migran los clientes y recién se quita lo viejo.
+```
+
+```practica
+id: ms12-dlt
+pregunta: ¿Qué es una Dead Letter Topic/Queue (DLT/DLQ)?
+opciones:
+- Un topic para mensajes urgentes
+- [x] El destino de los mensajes que no se pudieron procesar, para revisarlos o reprocesarlos
+- Una base de datos
+- Un backup
+pista: "Carta muerta": lo que no se pudo entregar.
+paso: Un mensaje que falla repetidamente no debe bloquear la cola.
+paso: Se envía a la DLT para analizarlo y reprocesarlo aparte.
+```

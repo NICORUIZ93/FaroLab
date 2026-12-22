@@ -332,3 +332,34 @@ grep -n "ports:" compose.yaml
 2. **Comprueba:** el tráfico directo al puerto `8082` esquiva por completo a `gateway-service` y su límite `429 Too Many Requests`; mantén `pedidos-service` solo con `expose: ["8082"]` en la red privada.
 
 **Para ir más allá:** consulta la guía oficial de [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) y la colección de patrones [Microservices.io](https://microservices.io/patterns/index.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms20-chaos
+pregunta: Una "prueba de caos" (chaos testing) consiste en...
+opciones:
+- Escribir código desordenado
+- [x] Inyectar fallos a propósito (matar un servicio, cortar la red) para verificar que el sistema resiste
+- Borrar la base de datos
+- Desplegar sin pruebas
+pista: Romper a propósito para aprender antes de que pase en serio.
+paso: Un sistema puede parecer resiliente sin haberlo comprobado.
+paso: El caos inyecta fallos controlados para validar la resiliencia real.
+```
+
+```practica
+id: ms20-resumen
+pregunta: Tras todo el curso, ¿qué hace que reparto-ms sea resiliente ante la caída de un servicio dependiente?
+opciones:
+- Tener más CPU
+- [x] La suma de timeouts, circuit breakers, reintentos y comunicación asíncrona donde aplica
+- Un solo servicio grande
+- No tener pruebas
+pista: Varias técnicas combinadas, no una sola.
+paso: Ninguna técnica sola basta ante fallos distribuidos.
+paso: Timeouts, cortacircuitos, reintentos y eventos juntos dan la resiliencia.
+```

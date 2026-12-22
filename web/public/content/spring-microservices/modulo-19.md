@@ -103,3 +103,34 @@ Al cambiar el proveedor el formato, solo el adaptador se modificó; el dominio y
 ## Qué sigue
 
 En el **Módulo 20** cierras el curso: integras toda la arquitectura `reparto-ms` en producción —con `pagos-service` confiable y aislado de lo externo— y le haces una prueba de caos.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms19-acl
+pregunta: Cuando el proveedor externo cambia su formato (p. ej. el estado numérico pasa a texto), gracias al ACL hay que tocar...
+opciones:
+- Todo el dominio
+- [x] Solo el adaptador (ACL); el dominio y los reportes no cambian
+- La base de datos
+- Los controladores
+pista: El ACL contiene el cambio en un punto.
+paso: El dominio solo conoce el modelo interno limpio.
+paso: El cambio del proveedor se traduce en el ACL; el resto no se entera.
+```
+
+```practica
+id: ms19-filtra
+pregunta: ¿Qué problema evita el ACL al no dejar que el modelo externo "se filtre" por el sistema?
+opciones:
+- Que la app sea lenta
+- [x] Que el formato ajeno (centavos, códigos) acople a todo el código y un cambio suyo rompa en muchos sitios
+- Que falten pruebas
+- Que no haya logs
+pista: Sin ACL, el formato externo contamina el dominio.
+paso: Si el objeto externo viaja por todas partes, cada capa depende de su formato.
+paso: El ACL lo traduce una vez, aislando ese acoplamiento.
+```

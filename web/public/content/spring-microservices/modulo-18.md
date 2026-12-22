@@ -117,3 +117,31 @@ El conciliador encontró dos diferencias reales: un cobro que la pasarela reembo
 ## Qué sigue
 
 En el **Módulo 19** cierras el curso: integras toda la arquitectura `reparto-ms` en producción —con este `pagos-service` ya confiable— y le haces una prueba de caos.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms18-idem
+pregunta: Con una clave de idempotencia, si llega dos veces el mismo cobro, ¿cuántos cargos reales ocurren?
+respuesta: 1
+tolerancia: 0
+pista: Lo viste ejecutado en este módulo (CHG-1 repetido).
+paso: El primer intento cobra y guarda el resultado por su clave.
+paso: El segundo con la misma clave devuelve el guardado sin volver a cobrar: 1 cargo.
+```
+
+```practica
+id: ms18-webhook
+pregunta: ¿Cómo sabe tu servicio que un webhook vino de verdad de la pasarela y no de un atacante?
+opciones:
+- Porque llega por HTTPS
+- [x] Verificando la firma HMAC del cuerpo con el secreto compartido
+- Porque trae un id
+- Porque el estado dice "aprobado"
+pista: La pasarela firma el cuerpo con un secreto.
+paso: Cualquiera puede enviar un POST a tu URL.
+paso: Solo quien tiene el secreto produce la firma HMAC correcta, que tú verificas.
+```

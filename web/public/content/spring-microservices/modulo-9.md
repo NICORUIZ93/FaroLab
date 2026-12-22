@@ -363,3 +363,34 @@ docker compose exec -T pedidos-db psql -U pedidos -d reparto_pedidos -c "SHOW ma
 2. **Comprueba:** PostgreSQL revierte toda la transacción (`0` filas en `pedidos` y `0` en `outbox_events`); quita la excepción simulada y comprueba que vuelven a guardarse juntos.
 
 **Para ir más allá:** consulta la documentación oficial de [Debezium Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms9-outbox
+pregunta: El patrón Transactional Outbox resuelve...
+opciones:
+- La lentitud de la base de datos
+- [x] Guardar el cambio y publicar el evento de forma atómica, sin perder uno de los dos
+- La autenticación
+- El balanceo de carga
+pista: Escribir en la BD y publicar en el bus son dos sistemas distintos.
+paso: Si guardas en BD y luego el bus falla, el evento se pierde.
+paso: Outbox escribe el evento en la MISMA transacción de la BD, y un proceso lo publica después.
+```
+
+```practica
+id: ms9-cdc
+pregunta: ¿Qué hace Debezium (CDC, Change Data Capture)?
+opciones:
+- Cifra la base de datos
+- [x] Lee el log de cambios de la base de datos y los publica como eventos
+- Borra datos viejos
+- Balancea peticiones
+pista: "Captura de cambios de datos".
+paso: Cada cambio queda en el log de transacciones de la BD.
+paso: CDC lo lee y lo convierte en eventos para otros servicios.
+```

@@ -380,3 +380,34 @@ BUILD SUCCESSFUL in 6s
 2. **Comprueba:** `registry.get("reparto.pedidos.creados").tag("zona", "OTRA")` fallará con `MeterNotFoundException` porque se creó una serie libre `zona="ZONA-LIBRE-9999"` sin control; restaura la lista cerrada `ZONAS_PERMITIDAS`.
 
 **Para ir más allá:** consulta la guía oficial de [Spring Boot Observability](https://docs.spring.io/spring-boot/reference/actuator/observability.html) y [Structured Logging](https://docs.spring.io/spring-boot/reference/features/logging.html#features.logging.structured).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms8-traza
+pregunta: Para seguir UNA petición que cruza varios servicios en los logs, ¿qué se propaga?
+opciones:
+- La contraseña
+- [x] Un identificador de traza (trace-id) que viaja en cada llamada
+- El nombre del servidor
+- La versión de Java
+pista: Un id común en todos los logs de esa petición.
+paso: Cada servicio loguea por su lado.
+paso: El trace-id compartido permite reconstruir el recorrido completo.
+```
+
+```practica
+id: ms8-tres
+pregunta: Las tres señales de la observabilidad son...
+opciones:
+- CPU, RAM, disco
+- [x] Logs, métricas y trazas
+- GET, POST, DELETE
+- Dev, test, prod
+pista: Qué pasó, cuánto, y el recorrido.
+paso: Logs cuentan eventos; métricas agregan números.
+paso: Las trazas muestran el recorrido de una petición entre servicios.
+```

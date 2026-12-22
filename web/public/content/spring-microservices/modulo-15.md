@@ -318,3 +318,34 @@ BUILD SUCCESSFUL
 2. **Comprueba:** Java compila limpio, pero `controladoresNoUsanRepositorios` falla señalando exactamente la dependencia hacia `OutboxRepo`; quita el campo para restaurar el verde.
 
 **Para ir más allá:** consulta la guía oficial de [ArchUnit User Guide](https://www.archunit.org/userguide/html/000_Index.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms15-fitness
+pregunta: Una "fitness function" en CI (con ArchUnit) es...
+opciones:
+- Una prueba de rendimiento
+- [x] Una prueba automática que verifica que la arquitectura cumple sus reglas (p. ej. dependencias permitidas)
+- Un test de UI
+- Un script de despliegue
+pista: Mide que el diseño siga "en forma".
+paso: Las reglas de arquitectura se violan con el tiempo si nadie las vigila.
+paso: Una fitness function las comprueba en CI y falla si se rompen.
+```
+
+```practica
+id: ms15-archunit
+pregunta: ¿Qué podría verificar una regla de ArchUnit en microservicios?
+opciones:
+- Que la base de datos sea rápida
+- [x] Que el dominio no importe clases de infraestructura (p. ej. de JPA o web)
+- Que el JSON sea válido
+- Que el servidor esté encendido
+pista: Reglas sobre qué paquete puede depender de cuál.
+paso: ArchUnit inspecciona las dependencias entre paquetes.
+paso: Puede prohibir que el dominio dependa de infraestructura.
+```

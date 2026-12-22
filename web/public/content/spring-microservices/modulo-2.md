@@ -829,3 +829,34 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 3. Arranca `conductores-service` y repite. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 
 **Si no ves eso:** si en el paso 1 la asignación funciona, `conductores-service` sigue corriendo en alguna terminal. Si en el paso 3 sigue el 503, espera a que conductores muestre `Started ConductoresServiceApplication` y revisa que arrancó en el puerto 8082.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms2-sincrona
+pregunta: En comunicación síncrona (HTTP), el que llama...
+opciones:
+- Sigue sin esperar respuesta
+- [x] Espera la respuesta antes de continuar (y queda acoplado a la disponibilidad del otro)
+- No recibe nada
+- Usa una cola
+pista: Pregunta y espera.
+paso: Una llamada HTTP bloquea hasta recibir la respuesta.
+paso: Si el otro servicio está caído o lento, el que llama lo sufre.
+```
+
+```practica
+id: ms2-cuando
+pregunta: ¿Cuándo conviene la comunicación síncrona?
+opciones:
+- Siempre
+- [x] Cuando necesitas la respuesta de inmediato para continuar (consultas, validaciones)
+- Para notificaciones que no urgen
+- Nunca
+pista: Cuando el resultado es necesario ya.
+paso: Si el flujo no puede seguir sin el dato, se pide síncrono.
+paso: Para avisos que pueden procesarse después, mejor asíncrono.
+```

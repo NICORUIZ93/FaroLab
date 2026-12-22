@@ -1051,3 +1051,34 @@ Los dos servicios quedan arriba, cada uno en su puerto.
 3. Ejecuta `curl -s localhost:8082/actuator/health`. Debes ver: `"status":"UP"`.
 
 **Si no ves eso:** si el error sigue con el puerto 8082, otra cosa ya lo usa (por ejemplo, una copia vieja del servicio en otra terminal): ciérrala con Ctrl+C. Si el error no aparece en el paso 1, `pedidos-service` no estaba corriendo.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms0-que
+pregunta: ¿Qué caracteriza a un microservicio?
+opciones:
+- Un servicio enorme que lo hace todo
+- [x] Un servicio pequeño, dueño de un dominio, que se despliega de forma independiente
+- Una base de datos
+- Un archivo de configuración
+pista: Independencia de despliegue y un dominio acotado.
+paso: Un microservicio cubre una capacidad de negocio.
+paso: Se despliega y escala por separado de los demás.
+```
+
+```practica
+id: ms0-costo
+pregunta: ¿Cuál es un COSTO real de los microservicios frente a un monolito?
+opciones:
+- No tienen ninguno
+- [x] La complejidad distribuida: red, latencia, fallos parciales y operación
+- Que son más lentos de escribir siempre
+- Que no escalan
+pista: La red introduce problemas que el monolito no tiene.
+paso: En un monolito las llamadas son en memoria y fiables.
+paso: Entre servicios hay red: latencia, fallos y más operación.
+```

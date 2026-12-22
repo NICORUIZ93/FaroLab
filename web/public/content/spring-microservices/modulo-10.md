@@ -295,3 +295,34 @@ curl -s -X POST http://localhost:8080/pagos/eventos \
 2. **Comprueba:** devolverá `totalCobros: 2` (cobro duplicado); restaura el bloque `if (!nuevo)` y comprueba en caliente que `totalCobros` queda protegido en `1`.
 
 **Para ir más allá:** consulta el artículo clásico de patrones de mensajería [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms10-idempotente
+pregunta: Un consumidor idempotente es el que...
+opciones:
+- Procesa más rápido
+- [x] Puede recibir el MISMO evento varias veces sin duplicar el efecto
+- Nunca falla
+- No necesita base de datos
+pista: Recibir dos veces no debe cobrar dos veces.
+paso: En sistemas distribuidos un evento puede llegar duplicado.
+paso: El consumidor idempotente detecta el id ya visto y no repite el efecto.
+```
+
+```practica
+id: ms10-dedup
+pregunta: ¿Cómo se suele deduplicar un evento ya procesado?
+opciones:
+- Borrando la cola
+- [x] Guardando el id del evento procesado y descartando los que ya estén
+- Ignorando todos los eventos
+- Reiniciando el consumidor
+pista: Recordar lo que ya se hizo.
+paso: Se guarda el id de cada evento procesado (idealmente en la misma transacción).
+paso: Si llega uno con id ya registrado, se descarta.
+```

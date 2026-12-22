@@ -815,3 +815,34 @@ $ java -jar gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar
 3. Vuelve a `Path=/api/pedidos/**`, empaqueta, reinicia y repite el paso 1. Debes ver: el pedido 1 y, en el log del gateway, `GET /pedidos/1 -> 200 en … ms`.
 
 **Si no ves eso:** si después del arreglo sigue el 404, arrancaste el `.jar` viejo: corre `./gradlew :gateway:bootJar` antes de `java -jar`. Si el 404 trae `detail`, la ruta sí coincidió y el que no encuentra el pedido es `pedidos-service`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms5-gateway
+pregunta: ¿Qué es un API Gateway?
+opciones:
+- Una base de datos compartida
+- [x] Un punto de entrada único que recibe las peticiones y las enruta al servicio correcto
+- Un servicio de correo
+- Un balanceador de disco
+pista: La puerta de entrada al sistema.
+paso: Sin gateway, el cliente tendría que conocer cada servicio.
+paso: El gateway centraliza entrada, enrutado y preocupaciones transversales.
+```
+
+```practica
+id: ms5-transversal
+pregunta: ¿Qué tarea transversal suele vivir en el API Gateway?
+opciones:
+- La lógica de negocio de cada dominio
+- [x] Autenticación, límite de peticiones (rate limiting) y enrutado
+- El esquema de la base de datos
+- Las pruebas unitarias
+pista: Lo común a todas las peticiones, en un solo sitio.
+paso: Validar token o limitar peticiones en cada servicio se duplicaría.
+paso: El gateway lo hace una vez, en la entrada.
+```

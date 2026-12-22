@@ -314,3 +314,34 @@ application-rollback.yml:                - Weight=conductores, 100
 2. **Comprueba:** al tener nombres de grupo diferentes, ambos predicados calculan pesos independientes (100 % dentro de su propio grupo de un elemento) y rompe el reparto `10/90`; vuelve a unificar el nombre de grupo `conductores`.
 
 **Para ir más allá:** consulta el artículo de Martin Fowler sobre [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) y la referencia de [Weight Route Predicate Factory](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway/request-predicates-factories.html#the-weight-route-predicate-factory).
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms17-strangler
+pregunta: El patrón Strangler Fig migra un monolito a microservicios...
+opciones:
+- Reescribiendo todo de una vez
+- [x] Reemplazando funcionalidad poco a poco, mientras el monolito sigue vivo, hasta "estrangularlo"
+- Apagando el monolito el primer día
+- Sin tocar el monolito nunca
+pista: Como la higuera que envuelve al árbol hasta reemplazarlo.
+paso: Reescribir todo de golpe es arriesgadísimo.
+paso: Strangler desvía funciones una a una a servicios nuevos, hasta retirar el monolito.
+```
+
+```practica
+id: ms17-incremental
+pregunta: La ventaja principal de una migración incremental es...
+opciones:
+- Que es más barata siempre
+- [x] Reducir el riesgo: cada paso es pequeño, reversible y verificable en producción
+- Que no necesita pruebas
+- Que evita el API Gateway
+pista: Pasos chicos, riesgo chico.
+paso: Un cambio enorme de una vez es difícil de revertir si falla.
+paso: Incremental permite avanzar, verificar y volver atrás por partes.
+```

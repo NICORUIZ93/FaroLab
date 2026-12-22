@@ -1182,3 +1182,34 @@ El nombre de Carlos Ruiz existe, pero solo en la base de su dueño, `conductores
 3. Vuelve al `PedidoService` del tema 5, reinicia y repite el `curl`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 
 **Si no ves eso:** si en el paso 1 el `PUT` funciona, no reiniciaste el servicio después de guardar. Si en el paso 3 sigue el 500, quedó el `JdbcClient` en el archivo o no reiniciaste el servicio.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ms1-bd
+pregunta: El patrón "una base de datos por servicio" existe para...
+opciones:
+- Ahorrar dinero
+- [x] Evitar que los servicios se acoplen compartiendo tablas, y poder evolucionar cada esquema por separado
+- Tener menos datos
+- Usar NoSQL obligatorio
+pista: Compartir BD acopla servicios por el esquema.
+paso: Si dos servicios comparten tablas, un cambio de esquema rompe a ambos.
+paso: Una BD por servicio desacopla y da autonomía a cada equipo.
+```
+
+```practica
+id: ms1-consulta
+pregunta: Si el servicio A necesita datos que son del servicio B, ¿qué NO debe hacer?
+opciones:
+- Pedirlos por la API de B
+- [x] Entrar directamente a la base de datos de B
+- Suscribirse a eventos de B
+- Guardar una copia por eventos
+pista: La BD de otro servicio es privada.
+paso: Entrar a la BD de B lo acopla a su esquema interno.
+paso: A debe pedir por la API de B o reaccionar a sus eventos.
+```
