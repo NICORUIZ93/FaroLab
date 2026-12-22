@@ -1684,6 +1684,26 @@
     ],
     "15": [
       {
+        "title": "Las diez categorías y cómo se auditan",
+        "fragment": "tema-1-las-diez-categorias-y-como-se-auditan"
+      },
+      {
+        "title": "Inyección (A03) en vivo: concatenar vs parametrizar",
+        "fragment": "tema-2-inyeccion-a03-en-vivo-concatenar-vs-parametrizar"
+      }
+    ],
+    "16": [
+      {
+        "title": "Nube: identidad, mínimo privilegio y exposición",
+        "fragment": "tema-1-nube-identidad-minimo-privilegio-y-exposicion"
+      },
+      {
+        "title": "Contenedores: imágenes, secretos y superficie",
+        "fragment": "tema-2-contenedores-imagenes-secretos-y-superficie"
+      }
+    ],
+    "17": [
+      {
         "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
         "fragment": "tema-1-respuesta-a-incidentes-picerl-preservacion-forense-y-capstone-purple-team"
       },
@@ -5818,6 +5838,16 @@
     ],
     "12": [
       {
+        "title": "SELinux: contextos, modos y por qué root no basta",
+        "fragment": "tema-1-selinux-contextos-modos-y-por-que-root-no-basta"
+      },
+      {
+        "title": "AppArmor: perfiles por ruta",
+        "fragment": "tema-2-apparmor-perfiles-por-ruta"
+      }
+    ],
+    "13": [
+      {
         "title": "Construir el tablero operativo maestro scripts/23_ops_master.sh",
         "fragment": "tema-1-construir-el-tablero-operativo-maestro-scripts-23-ops-master-sh"
       },
@@ -7933,6 +7963,22 @@
       }
     ],
     "13": [
+      {
+        "title": "Hechos y dimensiones: el esquema estrella",
+        "fragment": "tema-1-hechos-y-dimensiones-el-esquema-estrella"
+      }
+    ],
+    "14": [
+      {
+        "title": "Replicación por streaming: primario y réplica",
+        "fragment": "tema-1-replicacion-por-streaming-primario-y-replica"
+      },
+      {
+        "title": "Failover: ascender una réplica cuando el primario muere",
+        "fragment": "tema-2-failover-ascender-una-replica-cuando-el-primario-muere"
+      }
+    ],
+    "15": [
       {
         "title": "Tablero ejecutivo integral: ingresos, ticket medio y participación por categoría",
         "fragment": "tema-1-tablero-ejecutivo-integral-ingresos-ticket-medio-y-participacion-por-categoria"

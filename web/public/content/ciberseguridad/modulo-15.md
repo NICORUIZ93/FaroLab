@@ -1,103 +1,107 @@
-# Módulo 15: Respuesta a incidentes, informática forense y Capstone Purple Team
+# Módulo 15: OWASP Top 10 en profundidad
+
 **Vienes de:** [Módulo 14: Hardening, defensa en profundidad, Zero Trust y auditoría con Lynis](/curso/ciberseguridad/14).
 
-## Objetivos de aprendizaje
-- Ejecutar las 6 fases PICERL de respuesta a incidentes evitando el error fatal de apagar la máquina comprometida.
-- Preservar evidencias digitales con integridad verificable (hashes SHA-256 y cadena de custodia).
-- Completar el Capstone Purple Team uniendo ataque controlado, detección SOC, contención y reporte.
+**Sigues con:** [Módulo 16: Seguridad en la nube y en contenedores](/curso/ciberseguridad/16).
+
+El **OWASP Top 10** es la lista de referencia de los riesgos más críticos en aplicaciones web, mantenida por la comunidad OWASP. Ya tocaste varios riesgos sueltos en módulos anteriores; aquí los organizas de forma **sistemática** para auditar cualquier aplicación con un método, no por corazonadas. Veremos las categorías con un ejemplo ejecutable de las dos más clásicas: inyección y control de acceso roto.
 
 ## Aprende construyendo
 
-### Tema 1: Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team · Experto · 60 min
+### Tema 1: Las diez categorías y cómo se auditan · Avanzado · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-**Problema real:** Cuando salta una intrusión real, el instinto de pánico es reiniciar o apagar el servidor: al hacerlo se destruye la memoria RAM (procesos ocultos, claves, conexiones activas) y se arruina la investigación.
-
-**Modelo mental:** Ante una escena del crimen no pasas la escoba ni apagas las cámaras: **acordonas el área** (aislar de la red), **fotografías y sellas pruebas** (volcado + hash SHA-256) y solo después limpias y reconstruyes.
+#### Objetivos
+Al terminar sabrás:
+- nombrar las categorías del OWASP Top 10 y qué defiende cada una.
+- usarlas como **lista de verificación** al revisar una aplicación.
+- priorizar: no todas pesan igual en cada aplicación.
 
 #### Cómo funciona
 
-La respuesta a incidentes sigue el ciclo **PICERL**: **P**reparación → **I**dentificación → **C**ontención (aislar de red sin apagar) → **E**rradicación → **R**ecuperación → **L**ecciones aprendidas. En informática forense rige una regla sagrada: **preserva antes de analizar** (trabaja siempre sobre copias, nunca sobre el original) y firma cada artefacto con su hash SHA-256 dentro de una **cadena de custodia** (qué, quién, cuándo y dónde).
-
 ```mermaid
-flowchart LR
-  P["1. Preparación"] --> I["2. Identificación"]
-  I --> C["3. Contención (aislar red, NO apagar)"]
-  C --> E["4. Erradicación + Forense SHA-256"]
-  E --> R["5. Recuperación verificada"]
-  R --> L["6. Lecciones aprendidas"]
+flowchart TD
+  A["A01 Control de acceso roto"] --> R["Revisión sistemática"]
+  B["A02 Fallos criptográficos"] --> R
+  C["A03 Inyección (SQLi, XSS)"] --> R
+  D["A05 Mala configuración"] --> R
+  E["A07 Fallos de identificación/autenticación"] --> R
+  R --> INF["Informe pritorizado por riesgo"]
 ```
 
-> **Trampa común:** Limpiar el malware sin cerrar la vulnerabilidad inicial que permitió la entrada: el atacante volverá a entrar en horas.
+El Top 10 agrupa los riesgos por **causa**, no por tecnología. Las categorías más frecuentes son **A01 Control de acceso roto** (un usuario accede a lo que no le toca), **A02 Fallos criptográficos** (datos sensibles sin cifrar o mal cifrados), **A03 Inyección** (SQLi, XSS: datos que el motor interpreta como código) y **A05 Mala configuración de seguridad**. Auditar es recorrer la lista categoría por categoría y preguntar "¿esta app es vulnerable a esto y con qué impacto?".
 
 #### Conceptos clave
-- **Cadena de custodia:** Registro cronológico verificable de quién recolectó, custodió y analizó cada evidencia digital, respaldado por hashes criptográficos.
-- **Purple Team:** Colaboración directa entre Red Team y Blue Team donde cada ataque controlado mejora de inmediato las reglas de detección y hardening.
-
-#### Míralo en vivo
-
-```animacion
-ciber15-capstone
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+- **A01 Control de acceso roto:** fallar al comprobar *qué* puede hacer un usuario ya autenticado (p. ej. cambiar un id en la URL y ver datos de otro).
+- **A03 Inyección:** entrada del usuario que el sistema interpreta como instrucción (consulta SQL, HTML, comando de shell).
+- **Modelo de amenazas:** antes de auditar, listar activos, entradas y confianza; el Top 10 es el catálogo con el que se cruzan.
 
 #### Implementación paso a paso
+Recorre esta lista mínima sobre cualquier endpoint que revises:
 
-**Paso 1 — Ejecuta tu Capstone Purple Team verificable en `scripts/capstone_purple_team.py` (genera paquete forense + manifiesto SHA-256 + verificación completa del portafolio):**
-```bash
-cd ~/labs/ciberseguridad/aurora-cyber
-cat << 'EOF' > scripts/capstone_purple_team.py
-import hashlib, json, os
-from datetime import datetime, timezone
-
-artefactos = [
-    "docs/reglas-de-combate.md",
-    "docs/informe-pentest.md",
-    "docs/sshd_config.demo",
-    "logs/auth_sample.log",
-]
-
-manifiesto = {
-    "proyecto": "Aurora Cyber — Capstone Purple Team",
-    "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-    "evidencias": []
-}
-
-for ruta in artefactos:
-    if os.path.isfile(ruta):
-        data = open(ruta, "rb").read()
-        digest = hashlib.sha256(data).hexdigest()
-        manifiesto["evidencias"].append({"archivo": ruta, "bytes": len(data), "sha256": digest})
-        print(f"[PRESERVADO] {ruta:28s} | SHA-256: {digest[:20]}...")
-    else:
-        print(f"[PENDIENTE]  {ruta} (créalo ejecutando su módulo correspondiente)")
-
-os.makedirs("evidencias", exist_ok=True)
-out = "evidencias/cadena-de-custodia.json"
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(manifiesto, f, indent=2, ensure_ascii=False)
-print(f"\nManifiesto forense generado en {out} ({len(manifiesto['evidencias'])} evidencias selladas).")
-EOF
-python3 scripts/capstone_purple_team.py
+```text
+[ ] A01  ¿Comprueba el servidor que ESTE usuario puede ver/editar ESTE recurso?
+[ ] A02  ¿Viajan y se guardan cifrados los datos sensibles (TLS, hash de contraseñas)?
+[ ] A03  ¿Toda entrada que llega a SQL/HTML/shell va parametrizada o escapada?
+[ ] A05  ¿Están desactivados debug, cabeceras reveladoras y credenciales por defecto?
+[ ] A07  ¿Hay límite de intentos, MFA y tokens de sesión seguros?
 ```
 
 #### Ejercicio verificable 1
+Toma una aplicación que conozcas (o la de prácticas) y recorre las cinco casillas de arriba sobre un solo endpoint (por ejemplo "ver mi factura"). Para cada casilla escribe "cumple" o "no cumple + por qué". El entregable verificable es esa tabla de 5 filas: es un mini-informe de auditoría real.
 
-Ejecuta `python3 scripts/capstone_purple_team.py` y verifica `evidencias/cadena-de-custodia.json`. ¿Qué dos datos clave de cada evidencia garantiza este manifiesto?
+### Tema 2: Inyección (A03) en vivo: concatenar vs parametrizar · Avanzado · 40 min
 
-**Respuesta esperada:** Garantiza la **marca de tiempo UTC** de recolección y la **huella criptográfica SHA-256** que demuestra que ningún archivo fue alterado tras su preservación.
+#### Objetivos
+Al terminar sabrás:
+- por qué concatenar entrada del usuario en una consulta SQL permite inyección.
+- cómo una consulta **parametrizada** neutraliza el ataque.
+- extrapolar la misma idea a XSS y a inyección de comandos.
 
-</details>
+#### Cómo funciona
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
+```mermaid
+flowchart LR
+  U["Entrada: x' OR '1'='1"] --> C{"¿se concatena o se parametriza?"}
+  C -->|concatena| V["el motor lee OR 1=1 como lógica -> devuelve TODO"]
+  C -->|parametriza| S["el motor trata la entrada como texto -> no coincide nada"]
+```
 
-## Bibliografía recomendada para profundizar
-- **Informática Forense** — Ortiz, Cap. 1–4 (Cadena de custodia, preservación de memoria volátil y análisis forense).
-- **Análisis de Firmware en Dispositivos Industriales** — INCIBE-CERT (Metodología de análisis técnico y evidencias).
+Cuando concatenas la entrada dentro del texto de la consulta, el motor no distingue tus datos de tu código: una entrada como `x' OR '1'='1` cierra la comilla y agrega lógica que siempre es verdadera, devolviendo toda la tabla. Al **parametrizar** (usar `?` o `:nombre` y pasar la entrada aparte), el motor trata la entrada como un valor literal: nunca la interpreta como SQL.
 
+#### Conceptos clave
+- **Consulta parametrizada / preparada:** el SQL y los datos viajan por canales separados; la entrada no puede cambiar la estructura de la consulta.
+- **Defensa equivalente en XSS:** escapar/codificar la salida en HTML; en inyección de comandos: no construir la línea de shell concatenando entrada.
+
+#### Implementación paso a paso
+
+```python
+import sqlite3
+c = sqlite3.connect(':memory:'); cur = c.cursor()
+cur.execute('CREATE TABLE usuarios(id INT, nombre TEXT, rol TEXT)')
+cur.executemany('INSERT INTO usuarios VALUES(?,?,?)',
+                [(1,'ana','user'),(2,'admin','admin')])
+
+entrada = "x' OR '1'='1"
+
+# VULNERABLE: concatenación
+q = "SELECT nombre,rol FROM usuarios WHERE nombre='" + entrada + "'"
+print('concatenada  ->', cur.execute(q).fetchall())
+
+# SEGURA: parametrizada
+r = cur.execute('SELECT nombre,rol FROM usuarios WHERE nombre=?', (entrada,)).fetchall()
+print('parametrizada->', r)
+```
+
+```salida
+concatenada  -> [('ana', 'user'), ('admin', 'admin')]
+parametrizada-> []
+```
+
+La versión concatenada devolvió **toda** la tabla (la inyección funcionó); la parametrizada devolvió vacío porque buscó un usuario que literalmente se llama `x' OR '1'='1`, que no existe.
+
+#### Ejercicio verificable 2
+Reproduce el script. Confirma que la consulta concatenada devuelve las dos filas y la parametrizada devuelve `[]`. Luego cambia `entrada` por un nombre normal (`'ana'`): ambas versiones devuelven solo a ana. Eso demuestra que parametrizar no cambia el comportamiento legítimo, solo cierra la inyección.
+
+## Qué sigue
+
+En el **Módulo 16** subes la auditoría a la infraestructura moderna: seguridad en la **nube** (IAM, buckets, grupos de seguridad) y en **contenedores** (imágenes, secretos, superficie del contenedor), donde reaparecen varias categorías del Top 10 a otra escala.

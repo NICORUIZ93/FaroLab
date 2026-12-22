@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos](/curso/linux/10).
 
-**Sigues con:** [Módulo 12: Proyecto final master Linux: suite operativa completa de administración de servidor](/curso/linux/12).
+**Sigues con:** [Módulo 12: Control de acceso obligatorio: SELinux y AppArmor](/curso/linux/12).
 
 ## Aprende construyendo
 

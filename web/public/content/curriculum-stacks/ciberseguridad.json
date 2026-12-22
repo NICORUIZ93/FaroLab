@@ -547,10 +547,70 @@
    "topicCount": 2,
    "topics": [
     {
-     "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
+     "title": "Las diez categorías y cómo se auditan",
      "status": "actual",
      "current": {
       "module": "15",
+      "order": 1,
+      "fragment": "tema-1-las-diez-categorias-y-como-se-auditan"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Inyección (A03) en vivo: concatenar vs parametrizar",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-inyeccion-a03-en-vivo-concatenar-vs-parametrizar"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Nube: identidad, mínimo privilegio y exposición",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 1,
+      "fragment": "tema-1-nube-identidad-minimo-privilegio-y-exposicion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Contenedores: imágenes, secretos y superficie",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 2,
+      "fragment": "tema-2-contenedores-imagenes-secretos-y-superficie"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
+     "status": "actual",
+     "current": {
+      "module": "17",
       "order": 1,
       "fragment": "tema-1-respuesta-a-incidentes-picerl-preservacion-forense-y-capstone-purple-team"
      },
@@ -561,7 +621,7 @@
      "title": "Ejercicios prácticos Red Team / Blue Team",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "17",
       "order": 2,
       "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
      },

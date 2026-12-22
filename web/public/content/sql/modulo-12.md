@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
 
-**Sigues con:** [Módulo 13: Proyecto final master SQL: tablero analítico completo y auditoría de rendimiento](/curso/sql/13).
+**Sigues con:** [Módulo 13: Modelado dimensional para analítica: esquema estrella](/curso/sql/13).
 
 ## Aprende construyendo
 

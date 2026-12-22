@@ -539,13 +539,62 @@
    "id": "13",
    "kind": "current",
    "title": null,
+   "topicCount": 1,
+   "topics": [
+    {
+     "title": "Hechos y dimensiones: el esquema estrella",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 1,
+      "fragment": "tema-1-hechos-y-dimensiones-el-esquema-estrella"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "Replicación por streaming: primario y réplica",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 1,
+      "fragment": "tema-1-replicacion-por-streaming-primario-y-replica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Failover: ascender una réplica cuando el primario muere",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 2,
+      "fragment": "tema-2-failover-ascender-una-replica-cuando-el-primario-muere"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Tablero ejecutivo integral: ingresos, ticket medio y participación por categoría",
      "status": "actual",
      "current": {
-      "module": "13",
+      "module": "15",
       "order": 1,
       "fragment": "tema-1-tablero-ejecutivo-integral-ingresos-ticket-medio-y-participacion-por-categoria"
      },
@@ -556,7 +605,7 @@
      "title": "Análisis de retención y recurrencia de clientes (RFM simplificado)",
      "status": "actual",
      "current": {
-      "module": "13",
+      "module": "15",
       "order": 2,
       "fragment": "tema-2-analisis-de-retencion-y-recurrencia-de-clientes-rfm-simplificado"
      },
@@ -567,7 +616,7 @@
      "title": "Auditoría final de rendimiento, integridad y cierre del proyecto SQL",
      "status": "actual",
      "current": {
-      "module": "13",
+      "module": "15",
       "order": 3,
       "fragment": "tema-3-auditoria-final-de-rendimiento-integridad-y-cierre-del-proyecto-sql"
      },

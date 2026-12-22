@@ -498,13 +498,43 @@
    "id": "12",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "SELinux: contextos, modos y por qué root no basta",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 1,
+      "fragment": "tema-1-selinux-contextos-modos-y-por-que-root-no-basta"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "AppArmor: perfiles por ruta",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 2,
+      "fragment": "tema-2-apparmor-perfiles-por-ruta"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "kind": "current",
+   "title": null,
    "topicCount": 3,
    "topics": [
     {
      "title": "Construir el tablero operativo maestro scripts/23_ops_master.sh",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "13",
       "order": 1,
       "fragment": "tema-1-construir-el-tablero-operativo-maestro-scripts-23-ops-master-sh"
      },
@@ -515,7 +545,7 @@
      "title": "Documentación operativa (Runbook) y verificación de portafolio",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "13",
       "order": 2,
       "fragment": "tema-2-documentacion-operativa-runbook-y-verificacion-de-portafolio"
      },
@@ -526,7 +556,7 @@
      "title": "Simulacro final de incidente: diagnóstico en 60 segundos",
      "status": "actual",
      "current": {
-      "module": "12",
+      "module": "13",
       "order": 3,
       "fragment": "tema-3-simulacro-final-de-incidente-diagnostico-en-60-segundos"
      },
