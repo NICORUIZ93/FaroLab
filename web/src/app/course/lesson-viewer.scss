@@ -1090,7 +1090,7 @@
   border-spacing: 0;
   display: table;
   border: 1px solid $bd;
-  border-radius: $rr;
+  border-radius: $rs;
   background: $wh;
   font: 400 14px/1.55 $sans;
 }
@@ -1099,7 +1099,7 @@
   background: $bg2;
   color: $ink;
   font-weight: 700;
-  border-bottom: 1px solid $bd;
+  border-bottom: 2px solid var(--text);
   text-align: left;
   white-space: nowrap;
 }
@@ -1682,7 +1682,7 @@
 .lesson-markdown ::ng-deep .katex { color: $ink; }
 
 // Tablas limpias.
-.lesson-markdown ::ng-deep table { border-radius: 12px; font: 400 15px/1.5 $sans; }
+.lesson-markdown ::ng-deep table { border-radius: $rs; font: 400 15px/1.5 $sans; }
 
 // Pasos: número, explicación, etiqueta de la regla y la fórmula en su recuadro.
 .lesson-markdown ::ng-deep .pasos-card {

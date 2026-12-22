@@ -479,10 +479,10 @@ export class LessonViewerComponent implements OnDestroy {
     prepareMermaidDiagrams(container);
     if (this.lastMermaidTheme !== theme) {
       const vars = theme === 'dark'
-        ? { primaryColor: '#192940', primaryTextColor: '#e6edf8', primaryBorderColor: '#b5c3d8', lineColor: '#b5c3d8', secondaryColor: '#1f3655', tertiaryColor: '#121f32' }
+        ? { primaryColor: '#101a28', primaryTextColor: '#e6edf6', primaryBorderColor: '#31435c', lineColor: '#4d8bff', secondaryColor: '#17263a', tertiaryColor: '#0d1724' }
         : theme === 'sepia'
-          ? { primaryColor: '#faf4e6', primaryTextColor: '#3e2f1c', primaryBorderColor: '#92400e', lineColor: '#8c775c', secondaryColor: '#ebe1c8', tertiaryColor: '#f4ecd8' }
-          : { primaryColor: '#ffffff', primaryTextColor: '#0f172a', primaryBorderColor: '#334155', lineColor: '#475569', secondaryColor: '#e9f0ff', tertiaryColor: '#f1f5f9' };
+          ? { primaryColor: '#faf7ef', primaryTextColor: '#2a2b26', primaryBorderColor: '#c7bca5', lineColor: '#2f5fb0', secondaryColor: '#e8e1d2', tertiaryColor: '#f2eee4' }
+          : { primaryColor: '#ffffff', primaryTextColor: '#0d1b2a', primaryBorderColor: '#0d1b2a', lineColor: '#0b5cff', secondaryColor: '#e4ecff', tertiaryColor: '#eef1f6' };
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
