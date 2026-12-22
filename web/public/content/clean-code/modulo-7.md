@@ -1324,3 +1324,34 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 3. Ejecuta `git add .` y `git commit -m "Rechazar modalidades desconocidas en Liquidador"`. Debes ver: una línea entre corchetes que termina con `Rechazar modalidades desconocidas en Liquidador`, seguida del resumen de archivos cambiados.
 
 **Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el paso 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc7-diosa
+pregunta: Una "clase dios" (God class) es un olor de código porque...
+opciones:
+- Tiene pocos métodos
+- [x] Concentra demasiadas responsabilidades; sabe y hace de todo
+- Usa records
+- No tiene estado
+pista: Lo contrario del SRP.
+paso: Una clase que lo hace todo es difícil de entender, probar y cambiar.
+paso: Se divide en clases pequeñas con una responsabilidad cada una.
+```
+
+```practica
+id: cc7-polimorfismo
+pregunta: Una cadena larga de if/switch sobre un "tipo" se puede limpiar...
+opciones:
+- Agregando más casos
+- [x] Reemplazando el condicional por polimorfismo (cada tipo con su propia clase/método)
+- Comentando cada caso
+- Con una variable global
+pista: Que cada tipo sepa comportarse por sí mismo.
+paso: El condicional repetido sobre un tipo se duplica por todo el código.
+paso: Con polimorfismo, cada subtipo implementa su comportamiento y el if desaparece.
+```

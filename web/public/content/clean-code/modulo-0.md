@@ -550,3 +550,34 @@ Reparto listo para despachar
 3. Ejecuta `javac Hola.java` (no imprime nada) y después `java Hola`, sin extensión. Debes ver: `Reparto listo para despachar`, porque `javac` ya creó `Hola.class`.
 
 **Si no ves eso:** si en el paso 1 el programa funciona en vez de fallar, ya había un `Hola.class` de antes en la carpeta → bórralo y repite. Si `javac` dice que no lo reconoce, instalaste solo el JRE y no el JDK → instala el JDK 25 del tema 5.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc0-deuda
+pregunta: ¿Qué es la deuda técnica?
+opciones:
+- Dinero que se le debe a un proveedor
+- [x] El costo futuro de atajos o código desordenado que habrá que pagar al mantenerlo
+- Un error de compilación
+- Una librería sin pagar
+pista: "Deuda" porque se paga más tarde, con intereses.
+paso: Un atajo hoy ahorra tiempo ahora.
+paso: Pero encarece cada cambio futuro: esa es la deuda técnica.
+```
+
+```practica
+id: cc0-boyscout
+pregunta: ¿Qué dice la regla del boy scout aplicada al código?
+opciones:
+- Nunca tocar código que funciona
+- [x] Dejar el código un poco más limpio de como lo encontraste
+- Reescribir todo desde cero
+- Comentar cada línea
+pista: Mejoras pequeñas y constantes al pasar por el código.
+paso: No hace falta una gran limpieza de una vez.
+paso: Cada vez que tocas un archivo, lo dejas algo mejor.
+```

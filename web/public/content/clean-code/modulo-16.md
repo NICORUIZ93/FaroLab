@@ -804,3 +804,30 @@ Cada `implementation project(...)` es una flecha del diagrama del tema 1. Si una
 2. Vuelve a poner la línea, como en el tema 2, y ejecuta. Debes ver: `> Task :application:compileJava` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si en el paso 1 compila igual, el `build.gradle` de la raíz agrega `project(':domain')` a todos los módulos → déjalo como el del ejemplo 1 del tema 2. Si en el paso 2 sigue fallando, escribiste `project('domain')` sin los dos puntos: debe ser `project(':domain')`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc16-archunit
+pregunta: ¿Qué herramienta escribe pruebas que VIGILAN que la arquitectura no se viole (p. ej. que el dominio no importe infraestructura)?
+texto: ArchUnit
+pista: "Arch" de arquitectura, como una prueba más.
+paso: El compilador y los módulos ayudan, pero no cubren todas las reglas.
+paso: ArchUnit expresa reglas de arquitectura como pruebas automáticas.
+```
+
+```practica
+id: cc16-implementation
+pregunta: En Gradle multimódulo, el error común es...
+opciones:
+- Tener muchos módulos
+- [x] Olvidar declarar la dependencia entre módulos con implementation project(...)
+- Usar Kotlin DSL
+- Compilar en Java 25
+pista: Un módulo no ve a otro si no lo declara.
+paso: Cada módulo solo conoce lo que declara como dependencia.
+paso: Sin implementation project(':dominio'), el módulo no compila contra él.
+```

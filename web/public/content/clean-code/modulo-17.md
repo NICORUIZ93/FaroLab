@@ -996,3 +996,27 @@ Testcontainers encontró Docker, arrancó Ryuk (el contenedor que limpia al fina
 4. Ejecuta el mismo comando con `-i` al final. Debes ver: `Found Docker environment`, `Creating container for image: postgres:17-alpine` y `Container is started (JDBC URL: jdbc:postgresql://localhost:...`.
 
 **Si no ves eso:** si la prueba falla con un error de que no encuentra un entorno de Docker válido, Docker está apagado → abre Docker Desktop, espera a que diga que está corriendo y repite. Si la primera ejecución se demora varios minutos, está descargando la imagen `postgres:17-alpine`: espera a que termine.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc17-webmvc
+pregunta: ¿Qué anotación prueba SOLO el adaptador web (controladores) sin levantar toda la aplicación?
+texto: @WebMvcTest
+texto: WebMvcTest
+pista: Carga solo la capa web.
+paso: Levantar todo para probar un controlador es lento.
+paso: @WebMvcTest carga solo la capa web y simula el resto.
+```
+
+```practica
+id: cc17-testcontainers
+pregunta: Para probar el adaptador de persistencia contra un PostgreSQL REAL (no H2), ¿qué se usa?
+texto: Testcontainers
+pista: Levanta la base de datos real en un contenedor durante la prueba.
+paso: H2 no se comporta igual que PostgreSQL en todo.
+paso: Testcontainers arranca un PostgreSQL real en Docker para la prueba.
+```

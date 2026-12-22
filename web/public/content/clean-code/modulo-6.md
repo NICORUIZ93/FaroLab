@@ -1520,3 +1520,34 @@ La prueba corre y pasa. Si alguna vez `./gradlew test` falla sin mostrar ninguna
 3. Deja `build.gradle` completo, como en el tema 1, y ejecuta. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si en el paso 1 o 2 la prueba pasa igual, Gradle usó un resultado guardado → ejecuta `./gradlew test --rerun-tasks`. Si en el paso 3 sigue el error, la línea del launcher quedó fuera del bloque `dependencies { }` o `useJUnitPlatform()` quedó fuera de `test { }`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc6-tdd
+pregunta: ¿Cuál es el ciclo de TDD (desarrollo guiado por pruebas)?
+opciones:
+- Escribir, probar, documentar
+- [x] Rojo (prueba que falla), verde (código que la pasa), refactor
+- Diseñar, codificar, desplegar
+- Refactor, verde, rojo
+pista: Primero la prueba falla, luego pasa, luego se limpia.
+paso: Se escribe primero una prueba que falla (rojo).
+paso: Se escribe el mínimo código para pasarla (verde) y luego se refactoriza.
+```
+
+```practica
+id: cc6-aaa
+pregunta: ¿Qué significa la estructura AAA de una prueba?
+opciones:
+- Autor, Año, Archivo
+- [x] Arrange (preparar), Act (actuar), Assert (verificar)
+- Assert, Assert, Assert
+- Antes, Ahora, Después
+pista: Tres fases claras en cada prueba.
+paso: Arrange prepara los datos; Act ejecuta lo que se prueba.
+paso: Assert verifica el resultado esperado.
+```

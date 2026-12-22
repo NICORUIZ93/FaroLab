@@ -1015,3 +1015,34 @@ Así queda el proyecto del capítulo: el dominio, un puerto de entrada con su se
 3. Ejecuta `./gradlew test`. Debes ver: las dos pruebas en `PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si en el paso 1 el compilador se queja del `import` que sobra, no es un error: el aviso desaparece al volver a usar la clase. Si en el paso 2 sale `cannot find symbol: class PedidoRepositoryEnMemoria`, falta el `import co.reparto.pedidos.adapter.out.persistence.PedidoRepositoryEnMemoria;`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc11-puerto-sin
+pregunta: ¿Cuál es el error común al definir casos de uso y puertos?
+opciones:
+- Tener demasiados casos de uso
+- [x] Un puerto de salida sin ningún adaptador que lo implemente
+- Usar records
+- Nombrar bien las clases
+pista: Un enchufe sin nada conectado.
+paso: El dominio define el puerto (interface) de salida.
+paso: Si nadie lo implementa, en ejecución falta la dependencia y falla.
+```
+
+```practica
+id: cc11-comando
+pregunta: Un objeto como CrearPedidoCommand sirve para...
+opciones:
+- Guardar en la base de datos
+- [x] Agrupar los datos de entrada de un caso de uso en un solo objeto inmutable
+- Reemplazar al dominio
+- Configurar Spring
+pista: Entra al caso de uso con todo lo necesario.
+paso: Pasar muchos parámetros sueltos al caso de uso es frágil.
+paso: Un command los agrupa en un objeto claro e inmutable.
+```

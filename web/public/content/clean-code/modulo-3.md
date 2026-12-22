@@ -739,3 +739,34 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 3. Abre `Tarifas.java` (o ejecuta `cat src/main/java/co/reparto/Tarifas.java`) y luego `./gradlew spotlessCheck` otra vez. Debes ver: el método con sangría de 4 espacios, `long tarifa = 5000 + kilos * 1200;` en su propia línea, y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el paso 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc3-porque
+pregunta: Un buen comentario explica sobre todo...
+opciones:
+- Qué hace la línea (eso ya lo dice el código)
+- [x] Por qué se hizo así (la razón que el código no puede expresar)
+- El nombre del autor
+- La fecha
+pista: El código dice el "qué"; el comentario aporta el "porqué".
+paso: Comentar el "qué" duplica lo que el código ya muestra.
+paso: El valor está en el "porqué": la decisión o el contexto no obvio.
+```
+
+```practica
+id: cc3-comentado
+pregunta: ¿Qué se hace con un bloque de código viejo que quedó comentado "por si acaso"?
+opciones:
+- Se deja comentado para siempre
+- [x] Se borra: el control de versiones (Git) guarda el historial
+- Se mueve a otro archivo
+- Se convierte en Javadoc
+pista: Git ya recuerda lo que existió.
+paso: El código comentado confunde y nadie se atreve a borrarlo.
+paso: Se elimina; si hace falta, está en el historial de Git.
+```

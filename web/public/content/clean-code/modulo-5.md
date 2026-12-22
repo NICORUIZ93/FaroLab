@@ -1135,3 +1135,34 @@ Misma salida, con dos clases en vez de cuatro. Un recargo nuevo es una constante
 2. Cambia por el ejemplo 2, con el record `Recargo` y la lista de recargos, y ejecuta. Debes ver: los mismos tres números, `12600`, `14600` y `18600`, ahora con dos clases en vez de cuatro.
 
 **Si no ves eso:** si sale `cannot find symbol: class List`, falta `import java.util.List;` arriba del archivo. Si la tercera línea sale `8600`, la tarifa no suma la lista de recargos → copia el método `tarifa()` del record `Envio` completo.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc5-srp
+pregunta: El Principio de Responsabilidad Única (SRP) dice que una clase debe tener...
+opciones:
+- Un solo método
+- [x] Una sola razón para cambiar (una única responsabilidad)
+- Un solo atributo
+- Herencia obligatoria
+pista: No cuenta métodos, cuenta motivos de cambio.
+paso: Si una clase cambia por varios motivos distintos, hace demasiado.
+paso: SRP pide una única responsabilidad, una sola razón para cambiar.
+```
+
+```practica
+id: cc5-dip
+pregunta: El Principio de Inversión de Dependencias (DIP) dice que los módulos deben depender de...
+opciones:
+- Clases concretas
+- [x] Abstracciones (interfaces), no de implementaciones concretas
+- La base de datos
+- El framework
+pista: Depender del "qué", no del "cómo".
+paso: Depender de una clase concreta acopla y dificulta el cambio y las pruebas.
+paso: DIP invierte eso: se depende de interfaces, y las implementaciones se inyectan.
+```

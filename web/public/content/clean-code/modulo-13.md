@@ -790,3 +790,31 @@ Con `"pesoKg"`, el mismo pedido responde `201`. El record `CrearPedidoRequest` e
 2. Envía el mismo pedido con `"pesoKg":2`. Debes ver: `HTTP/1.1 201` y `{"id":"<un id>","tarifa":9000}`. El nombre del campo es el contrato.
 
 **Si no ves eso:** si en el paso 1 responde `201`, escribiste `pesoKg` sin querer → el ejemplo usa `peso` a propósito. Si no encuentras el mensaje de Jackson, búscalo en la terminal donde corre `bootRun`, no en la del `curl`: aparece en una línea `WARN`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc13-controller
+pregunta: ¿Qué anotación marca una clase como adaptador web que responde peticiones HTTP con JSON?
+texto: @RestController
+texto: RestController
+pista: Combina @Controller con respuestas en el cuerpo.
+paso: @Controller devuelve vistas; @RestController devuelve el cuerpo (JSON).
+paso: Es el adaptador web de entrada en Spring.
+```
+
+```practica
+id: cc13-problemdetail
+pregunta: Para traducir un error del dominio a una respuesta HTTP estándar, Spring usa...
+opciones:
+- Un println
+- [x] ProblemDetail (formato estándar de error RFC 7807)
+- Un comentario
+- El código 200
+pista: Formato estándar para cuerpos de error.
+paso: Un error del dominio debe convertirse en una respuesta HTTP clara.
+paso: ProblemDetail da un cuerpo de error estandarizado con status y detalle.
+```

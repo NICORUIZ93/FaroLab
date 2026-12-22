@@ -732,3 +732,34 @@ Compila y sale lo que el programa hacía antes de renombrar.
 3. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
 
 **Si no ves eso:** si F2 no hace nada en VS Code, falta la extensión de Java → instala «Extension Pack for Java» (tema 5 del módulo 0). Si el error persiste, el archivo no quedó guardado después de renombrar → guarda con Ctrl+S y vuelve a ejecutar.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc1-metodos
+pregunta: Según las convenciones, ¿con qué se nombra un MÉTODO?
+opciones:
+- Con un sustantivo
+- [x] Con un verbo (una acción), como calcularTotal
+- Con un adjetivo
+- En mayúsculas
+pista: Un método hace algo.
+paso: Las clases se nombran con sustantivos (son cosas).
+paso: Los métodos, con verbos, porque representan acciones.
+```
+
+```practica
+id: cc1-magico
+pregunta: Un "número mágico" como 0.19 suelto en el código, ¿cómo se limpia?
+opciones:
+- Comentándolo
+- [x] Dándole nombre en una constante, como IVA = 0.19
+- Borrándolo
+- Pasándolo a String
+pista: Un valor sin nombre no explica qué significa.
+paso: 0.19 suelto no dice qué representa ni dónde más se usa.
+paso: Una constante con nombre (IVA) revela intención y centraliza el valor.
+```

@@ -916,3 +916,34 @@ El proyecto del capítulo 18 todavía no existe en tu computador, así que este 
 2. Ahora los de salida. Debes ver: `PedidoRepository` y `Notificador` en `application/port/out/`, y sus adaptadores `PedidoPersistenceAdapter` y `NotificadorEnConsola` dentro de `adapter/out/`.
 
 **Si no ves eso:** si ubicas `PedidoRepository` en `adapter/out/persistence/`, confundiste el puerto con el adaptador → el puerto es la interfaz y vive en `application/port/out/`; el adaptador es la clase que la cumple. Si buscas `PedidoConfig`, está en `config/`, fuera del centro.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc8-regla
+pregunta: La regla de dependencias de la arquitectura hexagonal dice que las dependencias apuntan...
+opciones:
+- Del dominio hacia la base de datos
+- [x] Desde afuera (infraestructura) hacia adentro (dominio), nunca al revés
+- En cualquier dirección
+- Del dominio hacia el framework
+pista: El núcleo no sabe nada del exterior.
+paso: El dominio (adentro) no conoce la BD ni el framework (afuera).
+paso: Los adaptadores externos dependen del dominio, no al contrario.
+```
+
+```practica
+id: cc8-puertos
+pregunta: En la hexagonal, ¿qué son los "puertos"?
+opciones:
+- Números de red
+- [x] Interfaces que definen cómo el dominio habla con el exterior
+- Clases concretas de la base de datos
+- Archivos de configuración
+pista: El enchufe; el adaptador es lo que se conecta a él.
+paso: Un puerto es una interface que el dominio define.
+paso: Los adaptadores la implementan para conectar con web, BD, etc.
+```

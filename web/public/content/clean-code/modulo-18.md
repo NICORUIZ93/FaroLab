@@ -614,3 +614,34 @@ Si mañana Reparto decide que una ciudad con pedidos sin entregar no se puede de
 3. Ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED`. Un CRUD simple sin hexágono no rompe la arquitectura.
 
 **Si no ves eso:** si el `POST /ciudades` responde `404`, no reiniciaste `bootRun` después de guardar los archivos, o quedaron fuera del paquete `co.reparto.pedidos`. Si los ids no empiezan en 1, ya habías creado ciudades antes en esa misma ejecución: reinicia la aplicación y repite.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc18-mentira
+pregunta: ¿Qué es una "hexagonal de mentira"?
+opciones:
+- Una hexagonal bien hecha
+- [x] Tener las carpetas y nombres de la hexagonal, pero el dominio sigue dependiendo de la infraestructura
+- Una app sin pruebas
+- Una app sin Spring
+pista: La estructura por fuera, sin la regla de dependencias por dentro.
+paso: Se copian los nombres (puertos, adaptadores) pero el dominio importa JPA/Spring.
+paso: Sin la regla de dependencias respetada, la hexagonal es solo fachada.
+```
+
+```practica
+id: cc18-cuando-no
+pregunta: ¿Cuándo NO conviene la arquitectura hexagonal?
+opciones:
+- En sistemas grandes y de larga vida
+- [x] En un CRUD muy pequeño y sencillo, donde añade complejidad sin beneficio
+- Cuando hay muchas integraciones externas
+- Cuando el dominio es complejo
+pista: El patrón cuesta; debe pagar su costo.
+paso: La hexagonal brilla con dominio rico y muchas integraciones.
+paso: En un CRUD trivial, su estructura sobra y solo añade ceremonia.
+```

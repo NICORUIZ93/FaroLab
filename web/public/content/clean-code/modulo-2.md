@@ -854,3 +854,34 @@ Ahora sale 7600, lo esperado.
 2. Cambia por el ejemplo 2, donde el método devuelve el valor y `main` lo guarda, y ejecuta. Debes ver: `Tarifa con descuento: 7600`.
 
 **Si no ves eso:** si en el paso 2 sigue saliendo `8600`, el `main` llama al método pero no guarda lo que devuelve → asigna el resultado a `tarifaConDescuento` e imprime esa variable. Si dice `missing return statement`, al método le falta la línea `return`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc2-unacosa
+pregunta: El principio central de una buena función (método) es que debe...
+opciones:
+- Tener muchos parámetros
+- [x] Hacer una sola cosa, y hacerla bien
+- Ser lo más larga posible
+- Modificar variables globales
+pista: Una responsabilidad clara por función.
+paso: Una función que hace varias cosas es difícil de nombrar y probar.
+paso: Hacer una sola cosa la vuelve pequeña, clara y reutilizable.
+```
+
+```practica
+id: cc2-cqs
+pregunta: El principio CQS (Command Query Separation) dice que un método...
+opciones:
+- Debe ser público
+- [x] O cambia el estado (comando) o devuelve un dato (consulta), pero no ambos
+- Siempre devuelve void
+- No puede tener parámetros
+pista: Separar lo que modifica de lo que pregunta.
+paso: Un método que consulta Y modifica sorprende a quien lo usa.
+paso: CQS separa comandos (cambian) de consultas (devuelven) para evitarlo.
+```

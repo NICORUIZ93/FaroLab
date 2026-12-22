@@ -657,3 +657,34 @@ Un solo módulo de Gradle, con los paquetes `domain`, `application`, `adapter` y
 3. Ejecuta `find src -name "*.java" | sort`. Debes ver: la lista del ejemplo 2, con `config/PedidoConfig.java` y sin `adapter/in/consola`.
 
 **Si no ves eso:** si en el paso 1 el error habla de `Notificador` en vez de `PedidoRepository`, borraste el otro `@Bean` → el ejemplo borra `pedidoRepository()`. Si en el paso 2 sigue `APPLICATION FAILED TO START`, al método que devolviste le falta la anotación `@Bean`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc12-initializr
+pregunta: ¿Qué herramienta genera el esqueleto de un proyecto Spring Boot?
+opciones:
+- npm create
+- [x] Spring Initializr (start.spring.io)
+- ng new
+- gradle init
+pista: Es la web oficial de arranque de Spring.
+paso: Spring Initializr arma el proyecto con las dependencias elegidas.
+paso: Se descarga desde start.spring.io.
+```
+
+```practica
+id: cc12-bean
+pregunta: Al mover el código a Spring, el error más común es...
+opciones:
+- Usar demasiados beans
+- [x] Que falte declarar un bean, y Spring no sepa cómo inyectar una dependencia
+- Compilar en Java
+- Usar records
+pista: Spring necesita saber cómo construir cada pieza que inyecta.
+paso: El contenedor inyecta beans registrados.
+paso: Si falta declarar uno (con @Bean o @Component), falla al arrancar.
+```

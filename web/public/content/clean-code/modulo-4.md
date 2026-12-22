@@ -842,3 +842,30 @@ La línea «Tarifa» ya no sale. Para encontrar `catch` vacíos en tu proyecto, 
 3. En tu editor busca `catch (` en toda la carpeta (Ctrl+Shift+F). Debes ver: la lista de todos los `catch` del proyecto, para revisar que ninguno quede vacío.
 
 **Si no ves eso:** si en el paso 2 todavía sale `Tarifa: 5000`, quedó un `return 0;` dentro del `catch` → reemplázalo por el `throw new IllegalArgumentException(...)` del ejemplo. Si no aparece `Caused by`, al lanzar no pasaste `e` como segundo argumento.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc4-null
+pregunta: En vez de devolver null cuando algo puede no existir, ¿qué conviene devolver?
+texto: Optional
+pista: Hace explícita la ausencia en la firma.
+paso: Devolver null provoca NullPointerException y oculta el caso vacío.
+paso: Optional<T> obliga a manejar la ausencia de forma visible.
+```
+
+```practica
+id: cc4-catch
+pregunta: ¿Cuál es el error más grave al manejar excepciones?
+opciones:
+- Lanzar una excepción propia
+- [x] El catch vacío: atrapar el error y no hacer nada, ocultándolo
+- Usar try-with-resources
+- Poner un mensaje en la excepción
+pista: Tragarse el error lo hace invisible.
+paso: Un catch vacío oculta el fallo y deja el sistema en estado inconsistente.
+paso: Hay que registrar, relanzar o manejar el error, nunca silenciarlo.
+```

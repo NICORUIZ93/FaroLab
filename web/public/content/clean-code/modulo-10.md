@@ -1296,3 +1296,34 @@ La usará el servicio del capítulo 11 cuando busque un pedido que no está guar
 3. Ejecuta `find co -name "*.java" | sort` (en Windows, `dir /s /b co\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
 
 **Si no ves eso:** si el programa termina con una traza de `IllegalArgumentException`, uno de los cuatro archivos todavía lanza la excepción vieja y el `catch (ReglaDeNegocioException ...)` no la atrapa → busca `IllegalArgumentException` en la carpeta `co` y cámbiala. Si el `find` muestra menos de siete, falta guardar alguno.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc10-valor
+pregunta: Un objeto de valor como Dinero debe ser...
+opciones:
+- Mutable, para cambiarlo rápido
+- [x] Inmutable, y se compara por su valor, no por identidad
+- Una clase con setters
+- Un tipo primitivo
+pista: Dos billetes de 1000 son equivalentes por su valor.
+paso: Un objeto de valor no tiene identidad propia: vale por su contenido.
+paso: Se hace inmutable y se compara por valor (equals por campos).
+```
+
+```practica
+id: cc10-invariante
+pregunta: ¿Dónde se validan las invariantes de una entidad (p. ej. que el monto no sea negativo)?
+opciones:
+- En el controlador web
+- [x] En el constructor, para que no exista un objeto en estado inválido
+- En la base de datos solamente
+- En un comentario
+pista: Un objeto nunca debe nacer inválido.
+paso: Si se valida afuera, puede crearse un objeto inconsistente.
+paso: Validar en el constructor garantiza que todo objeto creado es válido.
+```

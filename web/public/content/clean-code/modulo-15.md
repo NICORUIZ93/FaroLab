@@ -765,3 +765,34 @@ El cliente recibió un `500`, pero el pedido quedó `ENTREGADO` y el aviso se pe
 3. Arranca `python3 mensajes.py 9090` y repite crear, asignar y entregar con un pedido nuevo. Debes ver: `"estado":"ENTREGADO"` y el `POST /mensajes` en la terminal de `mensajes.py`.
 
 **Si no ves eso:** si en el paso 1 la entrega responde bien, `mensajes.py` seguía abierto en alguna terminal → ciérralo con Ctrl+C. Si en el paso 1 no aparece el `500` sino `422`, el pedido no tenía conductor: asígnalo antes de entregar.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc15-restclient
+pregunta: Para que el servicio llame a otro sistema por HTTP sin acoplarse, el adaptador de salida usa...
+opciones:
+- new URL().openConnection() a mano
+- [x] Un cliente HTTP (RestClient) detrás de un puerto del dominio
+- Una consulta SQL
+- Un println
+pista: El dominio solo conoce el puerto; el adaptador usa el cliente.
+paso: El dominio define un puerto (p. ej. Notificador).
+paso: El adaptador lo implementa con RestClient, aislando el detalle HTTP.
+```
+
+```practica
+id: cc15-apagado
+pregunta: Si el servicio externo al que notificamos está apagado, el diseño debe...
+opciones:
+- Caerse toda la aplicación
+- [x] Manejar el fallo del adaptador sin romper las reglas del dominio
+- Ignorar el error en silencio
+- Reiniciar el servidor
+pista: El fallo externo no debe tumbar el núcleo.
+paso: La llamada externa puede fallar (servicio caído).
+paso: El adaptador maneja ese error; el dominio sigue consistente.
+```

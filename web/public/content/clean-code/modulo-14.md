@@ -541,3 +541,34 @@ En todo el capítulo no cambió ni una línea de `Pedido`, de `PedidoService` ni
 2. Devuelve `PedidoConfig.java` a la versión del tema 4, sin ese `@Bean`, y ejecuta otra vez. Debes ver: `Tomcat started on port 8080` y `Started RepartoApplication`.
 
 **Si no ves eso:** si en el paso 1 el error dice `cannot find symbol: class PedidoRepositoryEnMemoria`, ya borraste esa clase → para provocar el error, recupérala del capítulo 12 o sáltate este paso. Si en el paso 2 sigue el error de dos beans, quedó otra clase con `@Component` que implementa `PedidoRepository`.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc14-entidad
+pregunta: ¿Por qué la entidad JPA (PedidoJpaEntity) se mantiene SEPARADA de la entidad del dominio (Pedido)?
+opciones:
+- Por capricho
+- [x] Para que el dominio no dependa de JPA ni de anotaciones de persistencia
+- Para usar más memoria
+- Porque JPA no permite records
+pista: El dominio debe quedar limpio de infraestructura.
+paso: Mezclar anotaciones JPA en el dominio lo ata a la persistencia.
+paso: Una entidad JPA aparte, mapeada en el adaptador, mantiene limpio el dominio.
+```
+
+```practica
+id: cc14-dos-adaptadores
+pregunta: ¿Cuál es el error común en el adaptador de persistencia?
+opciones:
+- Usar H2
+- [x] Tener dos adaptadores para el mismo puerto sin indicar a Spring cuál usar
+- Mapear ResultSet
+- Usar una interface
+pista: Spring no sabe cuál inyectar si hay dos.
+paso: Un puerto puede tener varias implementaciones.
+paso: Si hay dos sin @Primary ni perfil, Spring falla por ambigüedad.
+```

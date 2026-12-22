@@ -889,3 +889,34 @@ El error está en `PedidoService`, la clase de las reglas, aunque el cambio fue 
 3. Aplica el arreglo: vuelve al código del tema 4, ejemplo 1, donde el servicio recibe `PedidoRepository` en su constructor, y ejecuta. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
 
 **Si no ves eso:** si en el paso 2 compila sin error, borraste otra clase o quedó una copia de `PedidoRepositoryEnMemoria` más abajo → búscala con Ctrl+F. Si en el paso 3 sale `constructor PedidoService in class PedidoService cannot be applied`, en `main` falta pasarle el repositorio al crear el servicio.
+
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cc9-crea-adaptador
+pregunta: ¿Cuál es el error que ROMPE la hexagonal cuando un servicio del dominio crea su propio adaptador con new?
+opciones:
+- Que es más lento
+- [x] Que el dominio pasa a depender de la infraestructura concreta, violando la regla de dependencias
+- Que usa demasiada memoria
+- No es un error
+pista: El dominio no debe conocer la implementación concreta.
+paso: Si el servicio hace new AdaptadorBD(), queda atado a esa implementación.
+paso: Debe recibir el puerto inyectado, no crear el adaptador.
+```
+
+```practica
+id: cc9-cambiar
+pregunta: Gracias a los puertos, cambiar de un adaptador en memoria a uno real implica...
+opciones:
+- Reescribir el dominio
+- [x] Cambiar solo el adaptador; las reglas del dominio no se tocan
+- Cambiar las pruebas del dominio
+- Nada funciona
+pista: Ese es el beneficio central de la hexagonal.
+paso: El dominio depende del puerto (interface), no del adaptador.
+paso: Se enchufa otro adaptador que implemente el mismo puerto, sin tocar las reglas.
+```
