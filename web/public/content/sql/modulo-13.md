@@ -66,8 +66,15 @@ ORDER BY f.mes;
  2026 |   2 | logistica  |  1500
 ```
 
-#### Comprueba que funciona
-Cambia el grano: si cada fila de hechos fuera "un paquete" en vez de "un envío", ¿qué columna nueva necesitarías y cómo cambiaría `SUM(monto)`? Agrega una `dim_zona` y agrupa además por región; la forma de la consulta (SUM + JOIN + GROUP BY) no cambia, solo se suma un JOIN más. Esa estabilidad es la ventaja del esquema estrella.
+#### Ejercicio verificable 1
+Agrega una dimensión `dim_zona(id, ciudad, region)` y escribe la consulta de tablero que total el `monto` por mes y por región. Verifica que la forma de la consulta no cambia: sigue siendo `SUM(h.monto)` + `JOIN` con cada dimensión + `GROUP BY`, solo con un JOIN más.
+
+**Respuesta esperada:** La consulta mantiene su forma (SUM + JOIN + GROUP BY) y solo añade `JOIN dim_zona z ON h.zona_id = z.id` y `z.region` al `SELECT` y al `GROUP BY`. Esa estabilidad —agregar un eje de análisis sin reescribir la consulta— es la ventaja del esquema estrella frente a un modelo normalizado.
+
+#### Ejercicio verificable 2
+Explica cómo cambiaría el diseño si el grano de la tabla de hechos pasara de "un envío facturado" a "un paquete dentro de un envío".
+
+**Respuesta esperada:** Cada fila de hechos pasaría a representar un paquete, por lo que habría más filas y el `monto` se repartiría o se registraría por paquete; `SUM(monto)` seguiría dando el total correcto al agrupar, pero el grano más fino permite además contar paquetes y analizar por paquete. Definir el grano es la decisión de diseño más importante porque determina qué se puede medir.
 
 ## Qué sigue
 
