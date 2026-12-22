@@ -875,3 +875,42 @@ No sale ningún error, pero el viewport mide 0 píxeles de alto y no se ve ningu
 3. Con `ScrollingModule`, quita la regla `.lista` de `app.css` (ejemplo 3). Debes ver: solo «Catálogo completo», sin ningún error. Devuelve la regla y vuelven las filas.
 
 **Si no ves eso:** el error del paso 1 no aparece → `app.ts` todavía importa `ScrollingModule`, que trae las tres piezas. En el paso 3 se siguen viendo filas → `app.css` no se guardó, o la regla `.lista` sigue en otro archivo de estilos.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng28-virtual
+pregunta: Con una lista de 10 000 filas, ¿qué hace la virtualización (virtual scrolling)?
+opciones:
+- Carga las 10 000 de una vez más rápido
+- [x] Crea solo las filas que caben en pantalla y las recicla al desplazar
+- Borra las filas viejas de la base de datos
+- Pagina en el servidor
+pista: El navegador solo dibuja lo que se ve.
+paso: Dibujar 10 000 filas satura la memoria del navegador.
+paso: La virtualización crea solo las visibles y las reutiliza al hacer scroll.
+```
+
+```practica
+id: ng28-ngsrc
+pregunta: ¿Qué directiva carga imágenes de forma optimizada, activándose con ngSrc en vez de src?
+texto: NgOptimizedImage
+pista: "Optimized image".
+paso: La directiva reemplaza src por ngSrc.
+paso: Se llama NgOptimizedImage y carga en lazy por defecto.
+```
+
+```practica
+id: ng28-wh
+pregunta: ¿Por qué NgOptimizedImage exige width y height?
+opciones:
+- Para recortar la imagen
+- [x] Para que el navegador reserve el espacio y la página no salte al llegar la foto
+- Para comprimir la imagen
+- Es opcional, no los exige
+pista: Sin tamaño reservado, el contenido se mueve cuando carga la imagen.
+paso: Si no se reserva el espacio, la página "salta" al llegar la imagen.
+paso: width y height dejan el hueco listo de antemano.
+```

@@ -977,3 +977,42 @@ El párrafo es lo que se ve dentro del recuadro del `<iframe>`: cargó `mapa.htm
 2. Guarda el `app.ts` y el `app.html` del ejemplo 2. Debes ver: dentro del recuadro, «Panadería La Espiga · Carrera 7 # 45-10, Bogotá», y la consola sin `NG0904`.
 
 **Si no ves eso:** el recuadro dice que no encuentra la página → `mapa.html` no está en la carpeta `public` (al lado de `src`). El build marca un error en `mapa()` → el `app.html` del ejemplo 2 va sin paréntesis, `[src]="mapa"`, porque ya no es un signal.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng31-xss
+pregunta: ¿Cómo se llama el ataque en que alguien inyecta código donde se esperaba texto y se ejecuta en el navegador de otra persona?
+texto: XSS
+pista: Cross-site scripting.
+paso: El atacante escribe código en un campo de texto (un comentario, un nombre).
+paso: Si se ejecuta en el navegador de otra víctima, es XSS.
+```
+
+```practica
+id: ng31-interpolacion
+pregunta: ¿Qué hace la interpolación {{ }} con los signos < y > de un dato?
+opciones:
+- Los ejecuta como HTML
+- [x] Los convierte en texto, así las etiquetas se ven escritas y no se ejecutan
+- Los borra
+- Da error de compilación
+pista: Por eso {{ }} es seguro por defecto contra XSS.
+paso: Angular trata el dato como no confiable.
+paso: {{ }} escapa < y >, mostrándolos como texto, nunca como etiquetas vivas.
+```
+
+```practica
+id: ng31-innerhtml
+pregunta: Al mostrar HTML con [innerHTML], ¿qué hace Angular antes de ponerlo?
+opciones:
+- Lo ejecuta tal cual
+- [x] Lo pasa por el sanitizador, que quita <script> y atributos on...
+- Lo convierte en texto plano
+- Nada, confía en el dato
+pista: El sanitizador limpia lo peligroso.
+paso: [innerHTML] sí interpreta HTML, a diferencia de {{ }}.
+paso: Antes lo sanea: elimina <script> y los on... que ejecutarían código.
+```

@@ -1533,3 +1533,39 @@ Una prueba debe revisar lo que la página realmente muestra: «Carrito (0)» est
 3. Cambia la segunda prueba por la del ejemplo 3 (`'Carrito (0)'`) y repite. Debes ver: `Test Files  10 passed (10)` y `Tests  12 passed (12)`.
 
 **Si no ves eso:** sigue el `NG0201` → falta `import { provideRouter } from '@angular/router';` o pusiste `provideRouter([])` en `imports` en vez de `providers`. La prueba del ejemplo 3 falla → el texto debe ser igual al del menú en `app.html`, `Carrito (0)`, con el espacio y los paréntesis.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng34-loadcomponent
+pregunta: En el proyecto final, ¿cómo se cargan las páginas que no se ven al abrir, para que la tienda abra rápido?
+texto: loadComponent
+pista: Carga perezosa de un componente por ruta.
+paso: Cargar todo de entrada hace lento el arranque.
+paso: loadComponent descarga cada página solo al visitarla.
+```
+
+```practica
+id: ng34-grid
+pregunta: El catálogo usa grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)). ¿Qué logra sin escribir @media?
+opciones:
+- Una sola columna siempre
+- [x] Tantas columnas de al menos 180px como quepan, adaptándose al ancho
+- Filas de alto fijo
+- Ocultar productos en el celular
+pista: auto-fill + minmax hacen el responsive solos.
+paso: minmax(180px, 1fr) da a cada columna mínimo 180px.
+paso: auto-fill mete tantas como quepan: responsive sin media queries.
+```
+
+```practica
+id: ng34-currency
+pregunta: ¿Qué pipe muestra los precios como moneda (2500 -> $ 2.500) con el idioma es-CO?
+texto: CurrencyPipe
+texto: currency
+pista: "Currency" = moneda.
+paso: El número crudo 2500 no es un precio presentable.
+paso: CurrencyPipe con es-CO lo formatea como $ 2.500.
+```

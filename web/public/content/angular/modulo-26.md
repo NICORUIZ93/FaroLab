@@ -1607,3 +1607,46 @@ Ningún error en la consola, y el carrito sigue en 0: falla en silencio. El arre
 3. Devuelve el reducer del tema 4 (`({ ...state, items: [...state.items, producto] })`) y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
 
 **Si no ves eso:** en el paso 1 no sale el error → estás viendo la versión construida para producción, no `ng serve`; abre `localhost:4200`. En el paso 3 sigue en 0 → no guardaste el reducer o quedó el `return state` del ejemplo.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng26-store-simple
+pregunta: ¿Cuál es la forma MÁS simple de un store compartido en Angular, sin instalar nada?
+opciones:
+- Una variable global en window
+- [x] Un servicio providedIn: 'root' con un signal privado y métodos
+- NgRx Store siempre
+- localStorage
+pista: Ya lo viste en el capítulo de servicios.
+paso: Un servicio en la raíz existe una sola vez (singleton).
+paso: Con un signal privado y métodos ya es un store, sin librerías.
+```
+
+```practica
+id: ng26-ngrx-action
+pregunta: En NgRx, ¿cómo cambia el estado un componente?
+opciones:
+- Modificando el store directamente
+- [x] Despachando una acción (un aviso de que algo pasó)
+- Con new sobre el reducer
+- Mutando el signal del store
+pista: Nada toca el estado directo; todo pasa por avisos.
+paso: El componente no escribe en el estado.
+paso: Despacha una acción y el reducer produce el nuevo estado.
+```
+
+```practica
+id: ng26-mutar
+pregunta: ¿Cuál es el error más común al manejar estado (en un store de signals o en NgRx)?
+opciones:
+- Usar demasiados componentes
+- [x] Mutar el estado en lugar de crear un valor nuevo
+- Tener un solo store
+- Usar computed()
+pista: Recuerda la regla de inmutabilidad de los signals.
+paso: Mutar el objeto no cambia su referencia y Angular no detecta el cambio.
+paso: Hay que crear un valor nuevo (por ejemplo con spread), no mutar el anterior.
+```

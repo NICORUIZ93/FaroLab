@@ -1121,3 +1121,42 @@ Abre `npm run storybook`. En el menú aparecen **Shared → TarjetaProducto → 
 3. **Rompe y comprueba · 2 min:** agrega al final una historia sin nombre, `export const SinNombre = meta.story({});`, y ábrela. Debes ver: la tarjeta solo con «Agregar» y en la consola (F12) `RuntimeError: NG0950`: el `input.required` no recibió valor. Las historias también sirven para encontrar estos casos. Borra esa historia.
 
 **Si no ves eso:** el menú no muestra «Shared» → el archivo no termina en `.stories.ts` o no está dentro de `src`. Sale un error de importación en `preview` → la ruta `'../../../.storybook/preview'` depende de la carpeta: desde `src/app/shared` son tres niveles hacia arriba.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng27-core
+pregunta: ¿Qué va en la carpeta core/ de una arquitectura por features?
+opciones:
+- Las pantallas de cada feature
+- [x] Lo que existe una sola vez y usa toda la app (servicios root, interceptores, header)
+- Componentes reutilizables sin lógica de negocio
+- Las pruebas E2E
+pista: "Core" = núcleo único de la aplicación.
+paso: core guarda lo singular y transversal: servicios providedIn root, interceptores.
+paso: Lo reutilizable sin negocio va en shared; las pantallas, en cada feature.
+```
+
+```practica
+id: ng27-loadchildren
+pregunta: ¿Qué propiedad carga TODAS las rutas de una feature de forma perezosa, desde su propio archivo de rutas?
+texto: loadChildren
+pista: Como loadComponent, pero para un grupo de rutas.
+paso: Cada feature exporta su lista Routes en un archivo aparte.
+paso: loadChildren la carga solo al entrar a la feature.
+```
+
+```practica
+id: ng27-shared
+pregunta: Un componente que va en shared/, ¿qué característica debe cumplir?
+opciones:
+- Conocer el carrito y la sesión
+- [x] Ser reutilizable y NO saber nada del negocio (recibe datos por input())
+- Tener su propio servicio root
+- Definir rutas
+pista: shared es neutro: no depende de ninguna feature.
+paso: shared guarda piezas reutilizables (componentes de presentación, pipes).
+paso: No conocen el negocio; reciben todo por input().
+```

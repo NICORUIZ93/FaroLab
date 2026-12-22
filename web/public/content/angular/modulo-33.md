@@ -966,3 +966,42 @@ Este es peor: la prueba pasa y `npm run typecheck` no da error. Solo los dos avi
 3. Guarda el `app.ts` del ejemplo 2 (con `<button>` y `(click)`) y ejecuta la prueba con `--silent=false`. Debes ver: `(click) on <button> is a DOM event and never fires on a device.` y, en el árbol, un `View` sin `accessibilityRole`, aunque la prueba pase.
 
 **Si no ves eso:** en el paso 3 no salen los avisos `[angular-native]` → te faltó `--silent=false`, que deja ver lo que se imprime. Sigue el error del paso 2 → quedó una `</View>` de cierre en mayúscula.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng33-nativo
+pregunta: A diferencia de Angular en el navegador (que dibuja HTML), ¿qué dibuja Angular Native?
+opciones:
+- Más HTML, pero más rápido
+- [x] Vistas nativas de iOS y Android
+- Imágenes PNG
+- Solo texto
+pista: Las mismas piezas que una app hecha con las herramientas del teléfono.
+paso: En el navegador Angular produce etiquetas HTML.
+paso: Angular Native produce vistas nativas de iOS y Android.
+```
+
+```practica
+id: ng33-alfa
+pregunta: ¿Por qué este capítulo es opcional?
+opciones:
+- Porque es muy difícil
+- [x] Porque Angular Native está en alfa (0.x) y es un proyecto de la comunidad, no del equipo de Angular
+- Porque ya no se usa Angular
+- Porque requiere pagar una licencia
+pista: Versiones 0.x = puede cambiar su forma de uso.
+paso: Está en alfa: su API puede cambiar entre versiones.
+paso: Además es de la comunidad, no oficial, por eso es opcional.
+```
+
+```practica
+id: ng33-text
+pregunta: En Angular Native, ¿qué componente nativo muestra texto (en lugar de un <p> o <span>)?
+texto: text
+pista: El nombre es la palabra misma, en minúscula.
+paso: Las etiquetas HTML no existen en nativo.
+paso: Para texto se usa el componente nativo text.
+```

@@ -1042,3 +1042,42 @@ En la prueba, el navegador tenía guardado `cantidad = 3` (en la consola: `local
 3. Abre la página, escribe en la consola `localStorage.setItem('cantidad', '3')` y recarga. Debes ver: «Llevas 3 productos.»
 
 **Si no ves eso:** sigue el `ReferenceError` en el paso 2 → otra línea fuera de `afterNextRender` aún usa `localStorage`; búscala con Ctrl+F. En el paso 3 sigue en 0 → escribiste el `setItem` en la consola de otra dirección (por ejemplo `localhost:4200`); `localStorage` es de cada sitio: hazlo en `http://localhost:4629/`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng29-ssr
+pregunta: ¿Qué ventaja principal da el SSR (renderizado en el servidor)?
+opciones:
+- Elimina la necesidad de JavaScript
+- [x] La página se ve más rápido y los buscadores leen el contenido
+- Hace la app más pequeña
+- Evita usar rutas
+pista: El servidor manda el HTML ya armado.
+paso: Sin SSR el navegador arma la página con JS desde un HTML casi vacío.
+paso: Con SSR el HTML llega completo: primer pintado más rápido y mejor SEO.
+```
+
+```practica
+id: ng29-hidratacion
+pregunta: ¿Qué provider activa la hidratación del HTML que vino del servidor?
+texto: provideClientHydration
+pista: "Client hydration".
+paso: El HTML del servidor debe "revivir" en el navegador sin redibujar todo.
+paso: Eso lo activa provideClientHydration().
+```
+
+```practica
+id: ng29-window
+pregunta: ¿Cuál es el error más común al usar SSR?
+opciones:
+- Olvidar las rutas
+- [x] Usar window o localStorage en código que corre en el servidor (donde no existen)
+- Usar signals
+- No importar RouterOutlet
+pista: En Node no hay navegador.
+paso: El código de render corre también en el servidor (Node).
+paso: Ahí no existen window ni localStorage: usarlos sin proteger rompe el SSR.
+```

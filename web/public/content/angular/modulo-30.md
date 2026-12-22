@@ -981,3 +981,43 @@ $ ng test --watch=false
 3. Guarda los dos archivos del ejemplo 3 y repite. Debes ver: `Tests  1 passed (1)`.
 
 **Si no ves eso:** el build dice que no encuentra `@testing-library/angular` → instálalo con `npm install -D @testing-library/angular`. Corren más pruebas de las esperadas → hay otros `.spec.ts` en el proyecto; fíjate solo en la línea de `boton.spec.ts`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng30-a11y
+pregunta: En la abreviatura a11y, ¿qué representa el número 11?
+respuesta: 11
+tolerancia: 0
+pista: Es la cantidad de letras entre la primera y la última de "accessibility".
+paso: a11y abrevia accessibility.
+paso: El 11 son las letras entre la a inicial y la y final.
+```
+
+```practica
+id: ng30-semantico
+pregunta: Para un botón accesible (que funcione con teclado y lector de pantalla sin trabajo extra), ¿qué etiqueta usas?
+opciones:
+- Un <div> con (click)
+- [x] Un <button>
+- Un <span> con role
+- Una <a> sin href
+pista: La etiqueta correcta ya trae el comportamiento de teclado y lector.
+paso: Un <div> no es enfocable ni activable por teclado sin código extra.
+paso: <button> ya lo maneja todo: foco, Enter, Espacio y lector.
+```
+
+```practica
+id: ng30-foco
+pregunta: Al cambiar de ruta en una SPA, ¿qué problema de accesibilidad hay que resolver?
+opciones:
+- Las imágenes no cargan
+- [x] El foco se queda en el menú y el lector no anuncia que la página cambió
+- El CSS no aplica
+- Se pierde el estado
+pista: Quien usa lector de pantalla no "ve" el cambio si el foco no se mueve.
+paso: Tras navegar, el foco sigue en el enlace del menú.
+paso: Hay que mover el foco al nuevo contenido para que el lector lo anuncie.
+```

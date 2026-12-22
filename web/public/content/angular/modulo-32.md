@@ -806,3 +806,43 @@ Las mismas preguntas, aplicadas a la panadería.
 3. Repasa el ejemplo 3 del tema 6 (remoto apagado). Debes ver: el costo concreto de dividir, `ERROR NFError: Failed to load module pedidos/./Component`, que con un solo equipo no tendrías.
 
 **Si no ves eso:** en el paso 1 aparece `projects` en tu tienda → ya creaste ahí las aplicaciones de este capítulo; mira tu proyecto original del capítulo anterior. Te cuesta responder la pregunta 4 → si no hay varios equipos con servidores propios, la respuesta es «no».
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng32-monorepo
+pregunta: ¿Qué es un monorepo?
+opciones:
+- Un proyecto sin control de versiones
+- [x] Varios proyectos en un mismo repositorio Git, con un solo package.json
+- Un repositorio solo para librerías
+- Un servidor de despliegue
+pista: "Mono" = uno solo (el repositorio).
+paso: Varias apps y librerías viven juntas en un repositorio.
+paso: Comparten un package.json, así que usan las mismas versiones.
+```
+
+```practica
+id: ng32-library
+pregunta: ¿Qué comando crea una librería dentro del workspace para compartir código entre aplicaciones?
+texto: ng generate library
+texto: ng g library
+pista: Como ng generate application, pero para una librería.
+paso: ng generate application crea otra app en el workspace.
+paso: ng generate library crea una librería reutilizable por varias apps.
+```
+
+```practica
+id: ng32-cuando
+pregunta: ¿Cuándo se justifica un monorepo con CLI?
+opciones:
+- Siempre, para cualquier app
+- [x] Cuando hay varias aplicaciones que comparten código
+- Nunca, es obsoleto
+- Solo para pruebas E2E
+pista: Con una sola app, un workspace normal basta.
+paso: Una sola aplicación no necesita la complejidad de un monorepo.
+paso: Se justifica cuando varias apps comparten librerías.
+```
