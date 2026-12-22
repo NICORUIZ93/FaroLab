@@ -1210,3 +1210,38 @@ Con `await fixture.whenStable()` (línea 10), la prueba lee la página ya actual
 2. Agrega `await fixture.whenStable();` después del clic (ejemplo 2) y ejecuta `ng test --watch=false --reporters=verbose --include src/app/app.spec.ts`. Debes ver: `✓ … App > al tocar el botón el total sube a 2500` y `Tests  1 passed (1)`.
 
 **Si no ves eso:** en el paso 2 sigue fallando → escribiste `fixture.whenStable()` sin `await`: sin él la prueba no espera. Falla con `Received` sin «Agregar pan de bono» → tu `app.html` no es el del tema 4.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng22-runner
+pregunta: ¿Cuál es el runner de pruebas por defecto desde Angular 21?
+texto: Vitest
+pista: Reemplazó a Karma/Jasmine.
+paso: Antes ng new traía Karma y Jasmine.
+paso: Desde Angular 21 el runner por defecto es Vitest.
+```
+
+```practica
+id: ng22-expect
+pregunta: ¿Qué palabra clave hace la comprobación del resultado en una prueba, como toBe(4700)?
+texto: expect
+pista: "Espero que el resultado sea...".
+paso: describe agrupa e it nombra la prueba.
+paso: expect(resultado).toBe(...) hace la comprobación.
+```
+
+```practica
+id: ng22-whenstable
+pregunta: Tras disparar un cambio en un componente, ¿qué debes esperar antes de revisar el HTML renderizado?
+opciones:
+- Un setTimeout de 1 segundo
+- [x] whenStable(), a que Angular termine de actualizar
+- Nada, el HTML ya está listo
+- Recargar la página de prueba
+pista: Revisar antes de tiempo es el error más común del capítulo.
+paso: El render no es instantáneo tras el cambio.
+paso: Se espera a whenStable() y recién ahí se revisa el DOM.
+```

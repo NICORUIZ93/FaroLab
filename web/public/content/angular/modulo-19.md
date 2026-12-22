@@ -1175,3 +1175,38 @@ El nombre dentro de `.then(m => m.…)` debe ser igual al de la clase exportada.
 3. Escribe `m.Producto` (sin la s) dentro del `.then` y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2551: Property 'Producto' does not exist on type…` con `Did you mean 'Productos'?`. Vuelve a poner la s.
 
 **Si no ves eso:** los tamaños de tu tabla no son 65 y 303 → tu `productos.ts` no es exactamente el del tema 1; lo que importa es que en el paso 1 la fila quede casi vacía y en el paso 2 vuelva a crecer. Sin `ng build`, `npm start` no muestra esta tabla: hay que ejecutar `ng build`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng19-loadcomponent
+pregunta: ¿Qué propiedad de una ruta descarga el código del componente solo cuando se entra a ella?
+texto: loadComponent
+pista: Reemplaza a component y usa import() con paréntesis.
+paso: component: X carga el componente desde el inicio.
+paso: loadComponent con import() lo descarga al visitar la ruta.
+```
+
+```practica
+id: ng19-beneficio
+pregunta: ¿Cuál es el beneficio principal del lazy loading?
+opciones:
+- Mejora el SEO
+- [x] La primera carga de la app es más liviana y abre antes
+- Evita escribir rutas
+- Protege rutas privadas
+pista: No se descarga de entrada el código de páginas que quizá no se visiten.
+paso: Sin lazy loading, al abrir se descarga todo el código.
+paso: Con lazy loading, cada página llega cuando se visita: el arranque pesa menos.
+```
+
+```practica
+id: ng19-guard
+pregunta: ¿Qué tipo tiene un guard funcional que decide si se puede ENTRAR a una ruta?
+texto: CanActivateFn
+pista: "Can activate": puede activarse la ruta.
+paso: Un guard de entrada responde si se permite activar la ruta.
+paso: Su tipo funcional es CanActivateFn.
+```

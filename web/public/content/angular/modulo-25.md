@@ -1236,3 +1236,43 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 3. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
 
 **Si no ves eso:** en el paso 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 3 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng25-dist
+pregunta: Tras ng build, ¿qué carpeta contiene lo único que se sube al servidor?
+texto: dist/<app>/browser
+texto: browser
+pista: Dentro de dist, el proyecto y luego browser.
+paso: ng build deja el resultado en dist/<nombre>/browser.
+paso: Esa carpeta browser es la que se publica.
+```
+
+```practica
+id: ng25-budget
+pregunta: Si el código inicial supera el maximumError del budget, ¿qué ocurre al construir?
+opciones:
+- Solo aparece un aviso
+- [x] La construcción FALLA
+- Se borra el código sobrante
+- No pasa nada, los budgets no aplican a build
+pista: maximumWarning solo avisa; maximumError es distinto.
+paso: maximumWarning muestra una advertencia pero deja construir.
+paso: maximumError hace fallar ng build cuando se supera.
+```
+
+```practica
+id: ng25-lazychunk
+pregunta: Un "Lazy chunk file", ¿cuándo lo descarga el navegador?
+opciones:
+- Al abrir la página, junto con lo demás
+- [x] Después, cuando se visita su ruta o se activa su @defer
+- Nunca, es código muerto
+- Solo en desarrollo
+pista: "Lazy" = perezoso, espera a hacer falta.
+paso: Los initial chunks se bajan al abrir la app.
+paso: Los lazy chunks esperan a que se visite su ruta o se dispare su @defer.
+```

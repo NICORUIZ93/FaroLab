@@ -712,3 +712,39 @@ Running 1 test using 1 worker
 3. Con la misma tienda, ejecuta `npx playwright test e2e/tienda.spec.ts` (ejemplo 2). Debes ver: `› agregar un pan de bono` y `1 passed`.
 
 **Si no ves eso:** en el paso 1 la prueba pasa → no guardaste `app.html` con `boton-verde`, o `ng serve` sigue mostrando la versión vieja: recarga y vuelve a correr. En el paso 3 falla → el nombre del `getByRole` debe ser el texto completo del botón, `'Agregar Pan de bono'`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng23-e2e
+pregunta: ¿Qué hace una prueba E2E que no hacen las unitarias?
+opciones:
+- Corre en milisegundos
+- [x] Abre la app completa en un navegador real y la usa como una persona
+- Prueba una función aislada
+- No necesita que la app esté encendida
+pista: End to end: de punta a punta, todo junto.
+paso: Las unitarias prueban piezas sueltas, sin navegador.
+paso: La E2E abre la app entera en un navegador y simula al usuario.
+```
+
+```practica
+id: ng23-playwright
+pregunta: ¿Qué herramienta controla navegadores (Chromium, Firefox, WebKit) para pruebas E2E en este curso?
+texto: Playwright
+pista: Se agrega con npm init playwright@latest.
+paso: El curso usa una herramienta de automatización de navegadores.
+paso: Esa herramienta es Playwright.
+```
+
+```practica
+id: ng23-getbyrole
+pregunta: ¿Qué selector busca elementos como lo haría una persona (por rol y texto visible), sin depender de clases CSS?
+texto: getByRole
+texto: getByRole()
+pista: Busca por "role" (button, heading, link) y nombre.
+paso: Un selector por clase CSS es frágil: se rompe al cambiar estilos.
+paso: getByRole busca por rol y texto visible, como un usuario real.
+```

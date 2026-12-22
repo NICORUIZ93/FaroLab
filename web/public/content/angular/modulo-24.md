@@ -1185,3 +1185,40 @@ Si una petición protegida sale sin `Authorization`, revisa primero `withInterce
 3. Guarda el `app.config.ts` del ejemplo 2 y vuelve a ingresar. Debes ver: «Pan de bono x 6» y «Mantecada x 2».
 
 **Si no ves eso:** en el paso 3 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el paso 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng24-jwt-partes
+pregunta: ¿En cuántas partes separadas por puntos se divide un JWT (header.payload.signature)?
+respuesta: 3
+tolerancia: 0
+pista: header, payload y signature.
+paso: Un JWT tiene tres secciones unidas por puntos.
+paso: Son header, payload y signature: 3 partes.
+```
+
+```practica
+id: ng24-payload
+pregunta: El payload de un JWT va en Base64. ¿Qué implica eso para la seguridad?
+opciones:
+- Está cifrado y nadie puede leerlo
+- [x] Cualquiera puede leerlo con atob, así que nunca debe llevar contraseñas
+- Solo el servidor puede abrirlo
+- Es un número aleatorio sin datos
+pista: Base64 es una forma de ESCRIBIR datos, no de cifrarlos.
+paso: El payload en Base64 se decodifica con atob sin ningún secreto.
+paso: Por eso no lleva contraseñas; lo que protege es la firma.
+```
+
+```practica
+id: ng24-401
+pregunta: Si una petición a /api/pedidos no trae un token válido, ¿con qué código responde el servidor?
+respuesta: 401
+tolerancia: 0
+pista: Es el código de "no autorizado".
+paso: Sin token válido el servidor rechaza la petición.
+paso: Responde con el status 401 (no autorizado).
+```

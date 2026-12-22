@@ -1194,3 +1194,39 @@ Si ves NG8002 con `formGroup`, `formControl` o `formControlName`, revisa primero
 3. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
 
 **Si no ves eso:** sigue NG8002 → lo pusiste en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`: van las dos cosas. La terminal dice que no encuentra `ReactiveFormsModule` → se importa de `@angular/forms`, igual que `FormGroup`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng20-formcontrol
+pregunta: En formularios reactivos, ¿qué representa un FormControl?
+opciones:
+- Todo el formulario
+- [x] Un solo campo (su valor, su validez y sus cambios)
+- Un botón de envío
+- Una ruta
+pista: Es la pieza más pequeña del formulario.
+paso: Un FormControl modela un único campo.
+paso: Guarda su valor, sabe si es válido y avisa cuando cambia.
+```
+
+```practica
+id: ng20-module
+pregunta: ¿Qué módulo hay que importar para usar [formControl], [formGroup] y formControlName en el HTML?
+texto: ReactiveFormsModule
+pista: Olvidarlo es el error más común del capítulo.
+paso: Las directivas de formularios reactivos viven en un módulo.
+paso: Ese módulo es ReactiveFormsModule.
+```
+
+```practica
+id: ng20-submit
+pregunta: ¿Qué evento del <form> ejecuta un método al enviar, SIN recargar la página?
+texto: (ngSubmit)
+texto: ngSubmit
+pista: Es el evento de envío propio de Angular.
+paso: El envío normal de un form recarga la página.
+paso: (ngSubmit)="..." corre el método sin recargar.
+```

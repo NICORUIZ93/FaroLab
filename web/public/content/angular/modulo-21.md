@@ -1258,3 +1258,39 @@ Después de escribir «Ana»:
 3. Con `npm start`, escribe «Ana». Debes ver: «Ana pide 1».
 
 **Si no ves eso:** sigue NG8002 → `FormField` quedó en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`. La terminal dice que `FormField` no existe → se importa de `@angular/forms/signals`, no de `@angular/forms`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng21-form
+pregunta: En Signal Forms, ¿qué función convierte un signal de modelo en un formulario?
+texto: form()
+texto: form
+pista: Su nombre es literalmente "formulario".
+paso: Todo empieza con un signal que guarda los datos (el modelo).
+paso: form() lo convierte en formulario y cada propiedad pasa a ser un campo.
+```
+
+```practica
+id: ng21-package
+pregunta: ¿De qué paquete se importan los Signal Forms en Angular 22?
+texto: @angular/forms/signals
+pista: Es una subruta del paquete de formularios.
+paso: Signal Forms es estable en Angular 22.
+paso: Vive en @angular/forms/signals.
+```
+
+```practica
+id: ng21-formfield
+pregunta: ¿Qué directiva une un input con un campo del formulario en las dos direcciones?
+opciones:
+- [x] [formField]
+- [formControl]
+- formControlName
+- [(ngModel)]
+pista: Es la directiva propia de Signal Forms (olvidarla es el error del capítulo).
+paso: [formField] enlaza el input con el campo del modelo.
+paso: Lo escrito entra al modelo y los cambios del modelo vuelven al input.
+```

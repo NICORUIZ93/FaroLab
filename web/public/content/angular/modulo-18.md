@@ -1192,3 +1192,42 @@ Así se ve en `localhost:4200/productos`: `'**'` coincide con todo y, como es la
 3. Pon la ruta `'**'` de primera (ejemplo 3) y abre `localhost:4200/productos`. Debes ver: «Esa página no existe». Vuelve a ponerla de última.
 
 **Si no ves eso:** en el paso 2 sigue el error → la ruta `'**'` necesita las dos estrellas entre comillas y el `import` de `NoEncontrada`. Todo dice «Esa página no existe» → la ruta `'**'` no quedó de última en la lista.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng18-outlet
+pregunta: ¿Para qué sirve <router-outlet />?
+opciones:
+- Para crear un enlace de navegación
+- [x] Es el hueco donde el router dibuja el componente de la ruta actual
+- Para definir las rutas
+- Para proteger una ruta
+pista: Es el espacio que cambia; lo de afuera (header, footer) se queda.
+paso: El router elige un componente según la dirección.
+paso: Lo dibuja dentro de <router-outlet />.
+```
+
+```practica
+id: ng18-routerlink
+pregunta: ¿Qué ventaja tiene routerLink frente a un href normal?
+opciones:
+- Es más corto de escribir
+- [x] Cambia de página sin recargar, así no se pierde el estado (como el carrito)
+- Funciona sin el router
+- Carga más rápido las imágenes
+pista: Un href recarga toda la página desde cero.
+paso: href provoca una recarga completa y borra la memoria de la app.
+paso: routerLink navega dentro de la SPA sin recargar, conservando el estado.
+```
+
+```practica
+id: ng18-wildcard
+pregunta: ¿Qué path captura cualquier dirección que no coincida con ninguna ruta (para mostrar un "404")?
+texto: **
+pista: Son dos asteriscos, el comodín del router.
+paso: Las rutas se revisan en orden.
+paso: El path ** al final atrapa todo lo que no coincidió antes.
+```
