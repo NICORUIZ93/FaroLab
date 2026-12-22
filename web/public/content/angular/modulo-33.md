@@ -4,7 +4,7 @@
 
 **Vienes de:** [Módulo 32: Monorepos y microfrontends](/curso/angular/32).
 
-**Sigues con:** [Módulo 34: Proyecto final](/curso/angular/34).
+**Sigues con:** [Módulo 34: Animaciones en Angular](/curso/angular/34).
 
 Cada ejemplo trae el código completo de cada archivo: cópialo en el proyecto creado con la plantilla (carpeta `src/app`), guarda y corre el mismo comando: tu terminal debe verse igual.
 

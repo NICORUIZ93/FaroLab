@@ -3204,13 +3204,54 @@
    "id": "34",
    "kind": "current",
    "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Transiciones con CSS y clases",
+     "status": "actual",
+     "current": {
+      "module": "34",
+      "order": 1,
+      "fragment": "tema-1-transiciones-con-css-y-clases"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Entradas y salidas con animate.enter y animate.leave",
+     "status": "actual",
+     "current": {
+      "module": "34",
+      "order": 2,
+      "fragment": "tema-2-entradas-y-salidas-con-animate-enter-y-animate-leave"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Keyframes y la Web Animations API",
+     "status": "actual",
+     "current": {
+      "module": "34",
+      "order": 3,
+      "fragment": "tema-3-keyframes-y-la-web-animations-api"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "35",
+   "kind": "current",
+   "title": null,
    "topicCount": 9,
    "topics": [
     {
      "title": "Rutas con loadComponent",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 1,
       "fragment": "tema-1-rutas-con-loadcomponent"
      },
@@ -3221,7 +3262,7 @@
      "title": "Maquetación responsive con Flexbox y CSS Grid",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 2,
       "fragment": "tema-2-maquetacion-responsive-con-flexbox-y-css-grid"
      },
@@ -3232,7 +3273,7 @@
      "title": "httpResource",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 3,
       "fragment": "tema-3-httpresource"
      },
@@ -3243,7 +3284,7 @@
      "title": "Servicios que exponen signals",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 4,
       "fragment": "tema-4-servicios-que-exponen-signals"
      },
@@ -3254,7 +3295,7 @@
      "title": "Guards funcionales: CanActivateFn",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 5,
       "fragment": "tema-5-guards-funcionales-canactivatefn"
      },
@@ -3265,7 +3306,7 @@
      "title": "Signal Forms",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 6,
       "fragment": "tema-6-signal-forms"
      },
@@ -3276,7 +3317,7 @@
      "title": "Interceptores funcionales: HttpInterceptorFn",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 7,
       "fragment": "tema-7-interceptores-funcionales-httpinterceptorfn"
      },
@@ -3287,7 +3328,7 @@
      "title": "Pruebas y ng build",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 8,
       "fragment": "tema-8-pruebas-y-ng-build"
      },
@@ -3298,7 +3339,7 @@
      "title": "El error más común",
      "status": "actual",
      "current": {
-      "module": "34",
+      "module": "35",
       "order": 9,
       "fragment": "tema-9-el-error-mas-comun"
      },

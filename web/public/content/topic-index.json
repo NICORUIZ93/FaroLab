@@ -1220,6 +1220,20 @@
     ],
     "34": [
       {
+        "title": "Transiciones con CSS y clases",
+        "fragment": "tema-1-transiciones-con-css-y-clases"
+      },
+      {
+        "title": "Entradas y salidas con animate.enter y animate.leave",
+        "fragment": "tema-2-entradas-y-salidas-con-animate-enter-y-animate-leave"
+      },
+      {
+        "title": "Keyframes y la Web Animations API",
+        "fragment": "tema-3-keyframes-y-la-web-animations-api"
+      }
+    ],
+    "35": [
+      {
         "title": "Rutas con loadComponent",
         "fragment": "tema-1-rutas-con-loadcomponent"
       },
