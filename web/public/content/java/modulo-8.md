@@ -449,3 +449,29 @@ BUILD SUCCESSFUL
 ```
 
 **Para ir más allá:** consulta el tutorial oficial de [Oracle JDBC Basics](https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html) y el manual de [H2 Database SQL Grammar](https://h2database.com/html/grammar.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv8-prepared
+pregunta: ¿Qué previene el ataque de SQL Injection al pasar datos a una consulta?
+texto: PreparedStatement
+pista: Lo contrario de concatenar texto en el SQL.
+paso: Concatenar la entrada del usuario en el SQL permite inyección.
+paso: PreparedStatement envía los datos como parámetros separados, no como SQL.
+```
+
+```practica
+id: jv8-tx
+pregunta: Para que varias operaciones SQL sean todo-o-nada en JDBC, ¿qué haces primero?
+opciones:
+- Nada, JDBC ya es transaccional por defecto
+- [x] setAutoCommit(false), y luego commit() o rollback()
+- Abrir dos conexiones
+- Usar Statement en vez de PreparedStatement
+pista: Por defecto cada sentencia se confirma sola (autocommit).
+paso: Con autocommit en true cada sentencia se confirma por separado.
+paso: setAutoCommit(false) agrupa; commit confirma todo o rollback deshace todo.
+```

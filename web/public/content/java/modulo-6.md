@@ -485,3 +485,30 @@ BUILD SUCCESSFUL in 8s
    - `ValidadorSkuTest`: `tests="13" skipped="0" failures="0" errors="0"`
 
 **Para ir más allá:** consulta la documentación oficial de [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv6-assertthrows
+pregunta: En JUnit 5, ¿qué aserción verifica que un bloque lanza una excepción esperada?
+texto: assertThrows
+texto: assertThrows()
+pista: "assert throws": afirma que lanza.
+paso: assertEquals compara valores, no excepciones.
+paso: assertThrows(Tipo.class, () -> ...) verifica que se lanza esa excepción.
+```
+
+```practica
+id: jv6-beforeeach
+pregunta: ¿Para qué sirve un método anotado con @BeforeEach?
+opciones:
+- Corre una vez para toda la clase
+- [x] Corre antes de CADA prueba, para dejar un estado limpio e aislado
+- Corre solo si una prueba falla
+- Reemplaza a assert
+pista: "Before each" = antes de cada test.
+paso: Compartir estado entre pruebas las vuelve frágiles.
+paso: @BeforeEach reinicia el estado antes de cada prueba, aislándolas.
+```

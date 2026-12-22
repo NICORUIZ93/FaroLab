@@ -333,3 +333,29 @@ Suma (Double): 23.4
 2. **Comprueba:** imprimirá tres elementos (`[CAF-001, PAN-002, CAF-001]`) porque `List` permite duplicados mientras `Set` garantiza unicidad; restaura `LinkedHashSet`.
 
 **Para ir más allá:** consulta la guía oficial de [Java Collections Framework](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-index.html) y [Java Generics Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv2-set
+pregunta: ¿Qué colección NO permite elementos duplicados?
+texto: Set
+pista: Modela un conjunto matemático.
+paso: List permite duplicados y mantiene orden de inserción.
+paso: Set rechaza duplicados; por eso sirve para elementos únicos.
+```
+
+```practica
+id: jv2-equals
+pregunta: ¿Por qué es peligroso usar un objeto MUTABLE como clave de un HashMap?
+opciones:
+- Ocupa más memoria
+- [x] Si cambia tras insertarlo, su hashCode cambia y ya no se encuentra
+- Es más lento siempre
+- No compila
+pista: El HashMap ubica por hashCode al insertar.
+paso: El mapa guarda la clave en el bucket de su hashCode actual.
+paso: Si la clave muta, su nuevo hashCode apunta a otro bucket y se pierde.
+```

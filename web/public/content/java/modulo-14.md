@@ -379,3 +379,29 @@ Precio final Tienda Aurora: 1615 centavos
 ```
 
 **Para ir más allá:** consulta la guía oficial de [JDK 25 Troubleshooting Tools (`jcmd`, `jfr`, `jlink`)](https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv14-heap
+pregunta: ¿Qué bandera de la JVM fija el tamaño máximo del heap?
+texto: -Xmx
+pista: x-max.
+paso: El heap es donde viven los objetos.
+paso: -Xmx define su tamaño máximo (por ejemplo -Xmx512m).
+```
+
+```practica
+id: jv14-jmh
+pregunta: ¿Por qué no se mide el rendimiento de un método solo con System.nanoTime() en un bucle?
+opciones:
+- Porque nanoTime no existe
+- [x] Porque el JIT y el calentamiento engañan; se usa una herramienta como JMH
+- Porque es demasiado preciso
+- Porque consume mucha memoria
+pista: El JIT optimiza el código tras varias ejecuciones.
+paso: Las primeras iteraciones corren sin optimizar (sin calentar el JIT).
+paso: JMH calienta y aísla el benchmark para una medición honesta.
+```

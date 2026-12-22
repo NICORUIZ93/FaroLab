@@ -405,3 +405,33 @@ Timeout controlado (150 ms): HttpTimeoutException
 ```
 
 **Para ir más allá:** consulta la documentación oficial de [`java.net.http.HttpClient`](https://docs.oracle.com/en/java/javase/25/docs/api/java.net.http/java/net/http/HttpClient.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv11-reuse
+pregunta: Con java.net.http.HttpClient, ¿conviene crear uno por petición o reutilizarlo?
+opciones:
+- Uno nuevo por cada petición
+- [x] Reutilizar una sola instancia (maneja HTTP/2 y el pool de conexiones)
+- Uno por clase
+- No importa
+pista: Crear uno por petición desperdicia conexiones.
+paso: HttpClient es pensado para reutilizarse.
+paso: Una instancia compartida aprovecha HTTP/2 y el pool de conexiones.
+```
+
+```practica
+id: jv11-timeout
+pregunta: ¿Por qué toda petición HTTP debe tener timeout?
+opciones:
+- Para ir más rápido
+- [x] Para no quedar bloqueada para siempre si el servidor no responde
+- Porque lo exige el compilador
+- Para usar menos memoria
+pista: Una espera infinita cuelga la aplicación.
+paso: Sin timeout, una petición puede esperar indefinidamente.
+paso: El timeout la corta y permite reaccionar al fallo.
+```

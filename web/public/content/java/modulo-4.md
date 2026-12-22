@@ -392,3 +392,25 @@ CAF001 -> RECHAZADO
 2. **Comprueba:** devolverá `28.4810` (4 decimales sin redondear), demostrando por qué todo impuesto y prorrateo financiero debe definir explícitamente su escala y modo de redondeo.
 
 **Para ir más allá:** consulta la guía oficial de [java.nio.file.Files](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html) y [java.time](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv4-bigdecimal
+pregunta: Para sumar precios con exactitud (sin errores de redondeo), ¿qué tipo usas?
+texto: BigDecimal
+pista: double no sirve para dinero.
+paso: double arrastra errores binarios al sumar decimales.
+paso: BigDecimal representa los decimales con exactitud.
+```
+
+```practica
+id: jv4-time
+pregunta: Para manejar fechas con zonas horarias sin errores, ¿qué API moderna de Java usas?
+texto: java.time
+pista: Reemplazó a la antigua Date/Calendar.
+paso: Date y Calendar eran propensos a errores y mutables.
+paso: java.time (LocalDate, ZonedDateTime) es la API moderna e inmutable.
+```

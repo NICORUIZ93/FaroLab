@@ -369,3 +369,30 @@ Copia modificada: [MODIFICADO, Taza Pro, Filtro V60]
 
 1. **Predice:** si cambias `Arrays.copyOf(originales, originales.length)` por `String[] copia = originales;` y luego ejecutas `copia[0] = "MODIFICADO";`, ¿qué imprimirá `Original intacto`?
 2. **Comprueba:** haz el cambio, compila y ejecuta; verás que `originales[0]` también cambió a `MODIFICADO` porque compartían referencia en memoria. Restaura `Arrays.copyOf(...)` para proteger el arreglo original.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv0-indice
+pregunta: En int[] a = new int[5], ¿cuál es el índice del ÚLTIMO elemento válido?
+respuesta: 4
+tolerancia: 0
+pista: Los índices empiezan en 0.
+paso: Un arreglo de tamaño 5 tiene índices de 0 a 4.
+paso: El último válido es 4; a[5] lanzaría una excepción.
+```
+
+```practica
+id: jv0-dinero
+pregunta: Para manejar dinero con centavos exactos, ¿qué conviene usar en vez de double?
+opciones:
+- float
+- [x] enteros de centavos (long) o BigDecimal
+- double con redondeo manual
+- String
+pista: double tiene errores de redondeo binario.
+paso: double no representa exactamente 0.10 ni 0.20.
+paso: Se usan centavos en long o BigDecimal para exactitud.
+```

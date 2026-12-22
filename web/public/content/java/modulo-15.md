@@ -527,3 +527,33 @@ SIGTERM -> Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
 ```
 
 **Para ir más allá:** continúa directamente con el curso de **Spring Boot**, donde transformarás **Tienda Aurora** en un backend completo con Tomcat embebido, Spring Data JPA, Flyway, seguridad JWT y Observabilidad.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv15-puertos
+pregunta: En arquitectura limpia, ¿qué NO debe conocer el dominio?
+opciones:
+- Sus propias reglas de negocio
+- [x] Los detalles de infraestructura (la base de datos, el framework HTTP)
+- Sus entidades
+- Sus casos de uso
+pista: Las dependencias apuntan hacia el dominio, no al revés.
+paso: El dominio define puertos (interfaces) que la infraestructura implementa.
+paso: Así el dominio no depende de la BD ni del framework; se puede probar aislado.
+```
+
+```practica
+id: jv15-sobreventa
+pregunta: Para que dos compras simultáneas no vendan más stock del que hay (sobreventa), ¿qué se necesita?
+opciones:
+- Más memoria
+- [x] Control concurrente: una transacción con bloqueo o verificación atómica del stock
+- Un mock del inventario
+- Más hilos
+pista: El problema es la condición de carrera sobre el stock.
+paso: Sin control, dos hilos leen el mismo stock y ambos venden.
+paso: Una transacción con bloqueo del registro impide la sobreventa.
+```

@@ -358,3 +358,30 @@ Con orElseGet (ausente): 990
 2. **Comprueba:** compila sin errores, pero al ejecutar lanza `IllegalStateException: stream has already been operated upon or closed`; restaura el flujo limpio obteniendo un nuevo `ventas.stream()`.
 
 **Para ir más allá:** consulta la guía oficial de [java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html) y [java.util.Optional](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv3-filter
+pregunta: En un Stream, ¿qué operación deja pasar solo los elementos que cumplen una condición?
+texto: filter
+texto: filter()
+pista: Recibe un Predicate.
+paso: map transforma cada elemento; filter decide cuáles pasan.
+paso: filter(x -> x > 0) deja solo los que cumplen la condición.
+```
+
+```practica
+id: jv3-optional
+pregunta: ¿Para qué se usa Optional<T> en un valor de retorno?
+opciones:
+- Para acelerar el método
+- [x] Para expresar explícitamente que el resultado puede estar ausente, en vez de devolver null
+- Para lanzar excepciones
+- Para guardar varios valores
+pista: Hace visible la ausencia en la firma del método.
+paso: Devolver null oculta que puede no haber valor y causa NullPointerException.
+paso: Optional<T> obliga a quien llama a manejar el caso vacío.
+```

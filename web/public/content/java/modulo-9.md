@@ -543,3 +543,25 @@ BUILD SUCCESSFUL
 ```
 
 **Para ir más allá:** consulta la especificación oficial de [Jakarta Persistence 3.1](https://jakarta.ee/specifications/persistence/3.1/) y la guía de [Hibernate ORM User Guide](https://hibernate.org/orm/documentation/).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv9-n1
+pregunta: ¿Cómo se resuelve el problema N+1 de consultas en JPA?
+texto: JOIN FETCH
+pista: Trae el padre y sus hijos en una sola consulta.
+paso: El N+1 hace 1 consulta del padre y N de los hijos (una por cada uno).
+paso: JOIN FETCH trae todo en una sola consulta.
+```
+
+```practica
+id: jv9-lazy
+pregunta: En JPA, ¿cuál es el FetchType por defecto de una relación @OneToMany?
+texto: LAZY
+pista: No carga la colección hasta que se usa.
+paso: @ManyToOne es EAGER por defecto.
+paso: @OneToMany es LAZY por defecto: la colección se carga al accederla.
+```

@@ -287,3 +287,25 @@ Precio final Tienda Aurora: 1615 centavos
 ```
 
 **Para ir más allá:** consulta la especificación oficial de `java.util.ServiceLoader` en [OpenJDK 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv13-moduleinfo
+pregunta: ¿Qué archivo declara un módulo de Java (JPMS) con requires y exports?
+texto: module-info.java
+pista: Va en la raíz del módulo.
+paso: El sistema de módulos necesita un descriptor.
+paso: Ese descriptor es module-info.java.
+```
+
+```practica
+id: jv13-serviceloader
+pregunta: ¿Qué mecanismo permite agregar un plugin (otra implementación) sin recompilar el núcleo?
+texto: ServiceLoader
+pista: Usa uses y provides ... with ...
+paso: El núcleo declara que usa un servicio (uses).
+paso: ServiceLoader descubre las implementaciones provistas en tiempo de ejecución.
+```

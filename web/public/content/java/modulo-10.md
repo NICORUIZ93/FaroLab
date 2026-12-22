@@ -404,3 +404,33 @@ ConcurrentHashMap.merge CAF-001: 40000
 ```
 
 **Para ir más allá:** consulta la guía oficial de [Java 25 Virtual Threads (JEP 444 / 491)](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html) y el paquete `java.util.concurrent`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv10-vthreads
+pregunta: ¿Para qué brillan los Virtual Threads de Java 25?
+opciones:
+- Para cálculos matemáticos intensivos en CPU
+- [x] Para manejar muchísima concurrencia de E/S (red, disco) de forma barata
+- Para reemplazar los records
+- Para compilar más rápido
+pista: Su ventaja es la espera de E/S, no la CPU.
+paso: Los hilos de plataforma son costosos; miles saturan la memoria.
+paso: Los virtuales son baratos y escalan la E/S concurrente masivamente.
+```
+
+```practica
+id: jv10-volatile
+pregunta: ¿Qué garantiza marcar un campo como volatile?
+opciones:
+- Que sea inmutable
+- [x] Visibilidad: un hilo ve el último valor escrito por otro (happens-before)
+- Que sea más rápido
+- Exclusión mutua total
+pista: Resuelve el problema de visibilidad entre hilos, no el de atomicidad compuesta.
+paso: Sin volatile, un hilo puede leer un valor cacheado y desactualizado.
+paso: volatile asegura que la escritura de un hilo sea visible para los demás.
+```

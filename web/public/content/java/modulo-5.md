@@ -509,3 +509,29 @@ BUILD SUCCESSFUL in 1s
 ```
 
 **Para ir más allá:** consulta la guía oficial de [Gradle Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) y [Building Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv5-wrapper
+pregunta: ¿Para qué sirve el Gradle Wrapper (./gradlew)?
+opciones:
+- Para compilar más rápido
+- [x] Para que todos usen la MISMA versión de Gradle, sin instalarla a mano
+- Para subir el proyecto a producción
+- Para ejecutar pruebas
+pista: Hace la construcción reproducible en cualquier máquina.
+paso: Sin wrapper, cada quien podría usar otra versión de Gradle.
+paso: ./gradlew fija y descarga la versión exacta del proyecto.
+```
+
+```practica
+id: jv5-maven
+pregunta: ¿Cuál es el archivo de configuración de un proyecto Maven?
+texto: pom.xml
+pista: Project Object Model.
+paso: Gradle usa build.gradle.kts.
+paso: Maven usa pom.xml.
+```

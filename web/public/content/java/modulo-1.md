@@ -562,3 +562,29 @@ Campos declarados en Resumen: 1
 2. **Comprueba:** imprimirá `[CAF-001, PAN-002, HACK-999]` porque el `record` compartió la misma lista mutable externa; restaura `List.copyOf(items)` para sellar la inmutabilidad.
 
 **Para ir más allá:** consulta la guía oficial de [Records en Java](https://docs.oracle.com/en/java/javase/25/language/records.html) y [Sealed Classes](https://docs.oracle.com/en/java/javase/25/language/sealed-classes-and-interfaces.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv1-record
+pregunta: ¿Qué tipo de Java crea un modelo inmutable con equals, hashCode y toString sin escribirlos a mano?
+texto: record
+pista: Palabra clave introducida para datos inmutables.
+paso: Una clase normal exige escribir ese código repetitivo.
+paso: Un record lo genera automáticamente y sus campos son finales.
+```
+
+```practica
+id: jv1-sealed
+pregunta: ¿Para qué sirve una sealed interface?
+opciones:
+- Para ocultar todos sus métodos
+- [x] Para cerrar la jerarquía: solo los tipos permitidos pueden implementarla
+- Para hacerla más rápida
+- Para evitar escribir métodos
+pista: "Sealed" = sellada, lista cerrada de implementaciones.
+paso: Una interface normal la puede implementar cualquiera.
+paso: sealed limita quién la implementa, habilitando pattern matching exhaustivo.
+```

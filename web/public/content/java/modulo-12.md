@@ -452,3 +452,29 @@ Decorator con IVA: 1511
 ```
 
 **Para ir más allá:** revisa *Effective Java* (ítems sobre Builder, encapsulación y diseño de interfaces para evolución) y la documentación oficial de `@Deprecated` en [OpenJDK 25 Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html).
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv12-builder
+pregunta: ¿Qué patrón construye un objeto paso a paso y valida sus invariantes en build()?
+texto: Builder
+pista: Su nombre es literal: "constructor".
+paso: Un constructor con muchos parámetros es ilegible y fácil de equivocar.
+paso: El patrón Builder arma por pasos y valida todo junto en build().
+```
+
+```practica
+id: jv12-deprecated
+pregunta: Para marcar un método que se eliminará en el futuro sin romper a los clientes de hoy, ¿qué anotación usas?
+opciones:
+- @Override
+- [x] @Deprecated(since, forRemoval = true)
+- @FunctionalInterface
+- @SafeVarargs
+pista: Avisa que está obsoleto y cuándo se irá.
+paso: @Deprecated marca el método como obsoleto.
+paso: forRemoval = true avisa que se eliminará, dando tiempo a migrar.
+```

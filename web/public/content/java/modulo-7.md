@@ -316,3 +316,33 @@ BUILD SUCCESSFUL in 1s
 ```
 
 **Para ir más allá:** consulta la referencia oficial de [Mockito Framework](https://site.mockito.org/) y el apartado sobre *Inline Mock Maker* y agentes Java en JDK 21+.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: jv7-stub
+pregunta: En Mockito, ¿qué construcción define qué devuelve un método simulado?
+opciones:
+- verify(...)
+- [x] when(...).thenReturn(...)
+- assertEquals(...)
+- mock(...).times(1)
+pista: Primero se configura la respuesta del doble.
+paso: when(obj.metodo()).thenReturn(valor) fija la respuesta simulada.
+paso: verify, en cambio, comprueba que se llamó, no qué devuelve.
+```
+
+```practica
+id: jv7-nomock
+pregunta: ¿Cuándo es mejor NO usar un mock?
+opciones:
+- Nunca, siempre conviene mockear
+- [x] Para las clases del propio dominio: usarlas de verdad evita tests frágiles
+- Para la base de datos externa
+- Para servicios de red
+pista: Mockear lo que ya controlas acopla el test a la implementación.
+paso: Las fronteras externas (red, BD) sí se aíslan con mocks.
+paso: El dominio propio se usa real; mockearlo hace el test frágil.
+```
