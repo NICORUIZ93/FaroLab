@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit de componentes · FaroLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS BLUEPRINT (los mismos de FaroLab) ===== */
+:root{
+  --bg:#eef1f6; --paper:#fff; --subtle:#e4e9f0; --ink:#0d1b2a; --sec:#46566a; --faint:#8695a8;
+  --accent:#0b5cff; --accent-hover:#0a4ad6; --accent-soft:rgba(11,92,255,.08); --accent-contrast:#fff;
+  --border:#cdd6e1; --border-strong:#a9b7c8; --grid:rgba(13,27,42,.05);
+  --code-bg:#0d1b2a; --code-text:#d7e2f2;
+  --success:#15935f; --error:#d14545;
+  --rs:4px; --rr:7px; --rl:11px;
+  --font-display:'Space Grotesk',ui-sans-serif,sans-serif;
+  --font-sans:'Inter',ui-sans-serif,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--sp-8:32px;
+}
+:root[data-theme='dark']{
+  --bg:#0a111c; --paper:#101a28; --subtle:#101a28; --ink:#e6edf6; --sec:#9fb0c4; --faint:#64758c;
+  --accent:#4d8bff; --accent-hover:#6fa2ff; --accent-soft:rgba(77,139,255,.16); --accent-contrast:#071018;
+  --border:#1f2e42; --border-strong:#31435c; --grid:rgba(159,176,196,.06);
+  --code-bg:#060d16; --code-text:#cdd9e8;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  font-family:var(--font-sans); color:var(--ink); background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px; padding:0 0 80px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink);margin-bottom:32px}
+.hbar{display:flex;align-items:center;gap:16px;padding:16px 24px;max-width:960px;margin:0 auto}
+.brand{font:600 20px var(--font-display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.mark{width:24px;height:24px;border:1.5px solid var(--ink);position:relative}
+.mark::after{content:"";position:absolute;inset:5px;background:var(--accent)}
+.sp{flex:1}
+.toggle{font:600 12px var(--font-mono);border:1px solid var(--border);background:var(--paper);color:var(--sec);padding:7px 12px;border-radius:var(--rs);cursor:pointer}
+h1{font:600 38px/1.05 var(--font-display);letter-spacing:-.03em;margin-bottom:10px}
+.lead{font:400 17px/1.55 var(--font-sans);color:var(--sec);max-width:62ch;margin-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}
+h2{font:600 26px var(--font-display);letter-spacing:-.025em;margin:48px 0 6px;scroll-margin-top:80px}
+.h2sub{color:var(--sec);font:400 15px/1.5 var(--font-sans);margin-bottom:20px}
+.rules{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--rl);padding:22px 26px;margin-bottom:8px}
+.rules ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px}
+.rules li{font:400 15px/1.5 var(--font-sans)}.rules b{font-weight:600}
+.block{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:22px}
+.demo{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-bottom:1px solid var(--border)}
+.code{position:relative;background:var(--code-bg)}
+.code pre{margin:0;padding:18px 18px;overflow:auto;font:500 12.5px/1.6 var(--font-mono);color:var(--code-text)}
+.copy{position:absolute;top:10px;right:10px;font:600 11px var(--font-mono);background:rgba(255,255,255,.1);color:#cdd9e8;border:1px solid rgba(255,255,255,.18);border-radius:var(--rs);padding:5px 10px;cursor:pointer}
+.copy.ok{background:var(--success);border-color:var(--success);color:#fff}
+.swatches{display:flex;flex-wrap:wrap;gap:12px}
+.sw{width:88px}.sw i{display:block;height:48px;border-radius:var(--rs);border:1px solid var(--border)}
+.sw span{display:block;font:500 11px var(--font-mono);color:var(--sec);margin-top:6px}
+/* ---- componentes demo ---- */
+.btn{font:600 15px var(--font-sans);padding:11px 20px;border-radius:var(--rs);border:1px solid var(--accent);background:var(--accent);color:var(--accent-contrast);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--border-strong)}
+.btn:disabled{background:var(--subtle);color:var(--faint);border-color:var(--border);cursor:not-allowed}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:18px;min-width:200px}
+.card h3{font:600 17px var(--font-display);letter-spacing:-.02em;margin-bottom:4px}
+.card p{font:400 14px/1.5 var(--font-sans);color:var(--sec)}
+.ruta{position:relative;background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:18px;min-width:220px;overflow:hidden}
+.ruta::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}
+.ruta .k{font:600 10px var(--font-mono);letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+.ruta h3{font:600 16px var(--font-display);margin:6px 0 2px}
+.ruta small{color:var(--faint);font:500 12px var(--font-sans)}
+.stat{background:var(--paper);border:1px solid var(--border);border-radius:var(--rr);padding:14px 18px;min-width:120px}
+.stat .n{font:600 28px var(--font-display);letter-spacing:-.02em}
+.stat small{display:block;color:var(--sec);font:500 12px var(--font-sans);margin-top:2px}
+.chip{font:600 11px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 11px}
+table{border-collapse:collapse;width:100%;font:400 14px var(--font-sans)}
+th{text-align:left;padding:10px 14px;background:var(--subtle);border-bottom:2px solid var(--ink);font-weight:700}
+td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.codeblock{background:var(--code-bg);border-radius:var(--rr);padding:14px 16px;font:500 13px/1.6 var(--font-mono);color:var(--code-text);border-left:3px solid var(--accent)}
+.codeblock .kw{color:#6ea8ff}.codeblock .st{color:#8fd4a0}
+input{font:500 14px var(--font-sans);padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);outline:none;min-width:200px;background:var(--paper);color:var(--ink)}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.states{display:flex;gap:14px;flex-wrap:wrap}
+.state{border:1px solid var(--border);border-radius:var(--rr);padding:18px 22px;min-width:150px;text-align:center;background:var(--paper)}
+.state .lbl{font:600 10px var(--font-mono);color:var(--accent);text-transform:uppercase;display:block;margin-bottom:10px}
+.msg-load{color:var(--sec)}.msg-err{color:var(--error)}
+ul.lista{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.lista li{background:var(--subtle);border:1px solid var(--border);border-radius:6px;padding:7px 11px;font:500 13px var(--font-sans)}
+.foot{color:var(--faint);font:400 13px var(--font-sans);margin-top:40px;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="brand"><span class="mark"></span>FaroLab · Kit</div><span class="sp"></span>
+  <button class="toggle" id="tgl">◐ Tema</button>
+</div></header>
+
+<div class="wrap">
+  <div class="eyebrow">Sistema de diseño Blueprint</div>
+  <h1>Kit de componentes</h1>
+  <p class="lead">No diseñes desde cero: copia el bloque que necesites y pégalo. Todo usa las mismas variables (tokens) de FaroLab, así que siempre queda consistente. Cambia el tema arriba para ver claro/oscuro.</p>
+
+  <div class="eyebrow">Primero esto</div>
+  <h2 style="margin-top:6px">Las 5 reglas que lo arreglan todo</h2>
+  <div class="rules"><ol>
+    <li><b>Una sola escala de espaciado:</b> 4, 8, 12, 16, 24, 32 px. Nunca 7, 13, 19 al azar. (Variables <code>--sp-1..--sp-8</code>.)</li>
+    <li><b>Un solo acento:</b> el azul señal (<code>--accent</code>). Todo lo demás en tinta y grises.</li>
+    <li><b>Jerarquía por tamaño y peso</b>, no por colores. Títulos grandes en Space Grotesk; cuerpo en Inter.</li>
+    <li><b>Alinea a la rejilla y deja aire.</b> El espacio vacío no es desperdicio: es lo que hace que respire.</li>
+    <li><b>Copia un componente que ya existe</b> antes de inventar uno. Este kit es para eso.</li>
+  </ol></div>
+
+  <h2>Botones</h2>
+  <div class="h2sub">Primario para la acción principal; fantasma para la secundaria; deshabilitado cuando no se puede.</div>
+  <div class="block">
+    <div class="demo"><button class="btn">Empezar</button><button class="btn ghost">Ver temario</button><button class="btn" disabled>Enviar</button></div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;button class="btn"&gt;Empezar&lt;/button&gt;
+&lt;button class="btn ghost"&gt;Ver temario&lt;/button&gt;
+&lt;button class="btn" disabled&gt;Enviar&lt;/button&gt;
+
+.btn{font:600 15px var(--font-sans);padding:11px 20px;border-radius:var(--rs);
+     border:1px solid var(--accent);background:var(--accent);color:var(--accent-contrast);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--border-strong)}
+.btn:disabled{background:var(--subtle);color:var(--faint);border-color:var(--border);cursor:not-allowed}</pre></div>
+  </div>
+
+  <h2>Eyebrow (etiqueta con regla)</h2>
+  <div class="h2sub">La firma Blueprint: una línea corta en mayúsculas mono con una regla azul delante. Úsala sobre los títulos de sección.</div>
+  <div class="block">
+    <div class="demo"><span class="eyebrow">Ruta de ingeniería</span></div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;span class="eyebrow"&gt;Ruta de ingeniería&lt;/span&gt;
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11px var(--font-mono);
+         letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}</pre></div>
+  </div>
+
+  <h2>Tarjetas</h2>
+  <div class="h2sub">Básica para contenido; de ruta (con regla azul arriba) para elementos navegables.</div>
+  <div class="block">
+    <div class="demo">
+      <div class="card"><h3>Fundamentos</h3><p>Empieza aquí si nunca has programado.</p></div>
+      <div class="ruta"><span class="k">Nivel 1 · Aprendiz</span><h3>Java desde cero</h3><small>17 módulos</small></div>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;div class="card"&gt;&lt;h3&gt;Fundamentos&lt;/h3&gt;&lt;p&gt;Empieza aquí…&lt;/p&gt;&lt;/div&gt;
+
+&lt;div class="ruta"&gt;&lt;span class="k"&gt;Nivel 1 · Aprendiz&lt;/span&gt;
+  &lt;h3&gt;Java desde cero&lt;/h3&gt;&lt;small&gt;17 módulos&lt;/small&gt;&lt;/div&gt;
+
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:18px}
+.ruta{position:relative;background:var(--paper);border:1px solid var(--border);
+      border-radius:var(--rl);padding:18px;overflow:hidden}
+.ruta::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}</pre></div>
+  </div>
+
+  <h2>Métricas y chips</h2>
+  <div class="h2sub">Números grandes en display; chips mono-azul para categorías/etiquetas.</div>
+  <div class="block">
+    <div class="demo">
+      <div class="stat"><span class="n">29</span><small>cursos</small></div>
+      <div class="stat"><span class="n">436</span><small>capítulos</small></div>
+      <span class="chip">Algebra-lineal</span><span class="chip">Angular</span>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;div class="stat"&gt;&lt;span class="n"&gt;29&lt;/span&gt;&lt;small&gt;cursos&lt;/small&gt;&lt;/div&gt;
+&lt;span class="chip"&gt;Angular&lt;/span&gt;
+
+.stat .n{font:600 28px var(--font-display);letter-spacing:-.02em}
+.chip{font:600 11px var(--font-mono);text-transform:uppercase;color:var(--accent);
+      background:var(--accent-soft);border-radius:999px;padding:5px 11px}</pre></div>
+  </div>
+
+  <h2>Tabla</h2>
+  <div class="h2sub">Encabezado con subrayado tinta (estilo dibujo técnico), filas con línea fina.</div>
+  <div class="block">
+    <div class="demo" style="display:block">
+      <table><thead><tr><th>Sistema</th><th>Comando</th></tr></thead>
+      <tbody><tr><td>macOS</td><td>brew install temurin@25</td></tr><tr><td>Linux</td><td>sdk install java</td></tr></tbody></table>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Sistema&lt;/th&gt;&lt;th&gt;Comando&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;macOS&lt;/td&gt;&lt;td&gt;brew install…&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+
+th{text-align:left;padding:10px 14px;background:var(--subtle);
+   border-bottom:2px solid var(--ink);font-weight:700}
+td{padding:10px 14px;border-bottom:1px solid var(--border)}</pre></div>
+  </div>
+
+  <h2>Bloque de código</h2>
+  <div class="block">
+    <div class="demo" style="display:block">
+      <div class="codeblock"><span class="kw">public class</span> Hola {<br>&nbsp;&nbsp;System.out.println(<span class="st">"Hola"</span>);<br>}</div>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;div class="codeblock"&gt;…tu código…&lt;/div&gt;
+
+.codeblock{background:var(--code-bg);border-radius:var(--rr);padding:14px 16px;
+           font:500 13px/1.6 var(--font-mono);color:var(--code-text);
+           border-left:3px solid var(--accent)}</pre></div>
+  </div>
+
+  <h2>Formulario</h2>
+  <div class="h2sub">Input con foco azul; el botón se habilita solo cuando el dato es válido.</div>
+  <div class="block">
+    <div class="demo"><input placeholder="tu@correo.com"><button class="btn">Enviar</button></div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;input placeholder="tu@correo.com"&gt;&lt;button class="btn"&gt;Enviar&lt;/button&gt;
+
+input{font:500 14px var(--font-sans);padding:9px 12px;border:1px solid var(--border);
+      border-radius:var(--rs);outline:none;background:var(--paper);color:var(--ink)}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}</pre></div>
+  </div>
+
+  <h2>Patrón de 3 estados</h2>
+  <div class="h2sub">Para cualquier dato que carga: cargando → error → datos. Nunca una pantalla en blanco.</div>
+  <div class="block">
+    <div class="demo states">
+      <div class="state"><span class="lbl">Cargando</span><p class="msg-load">Cargando…</p></div>
+      <div class="state"><span class="lbl">Error</span><p class="msg-err">Error al cargar</p></div>
+      <div class="state"><span class="lbl">Datos</span><ul class="lista"><li>Ana</li><li>Luis</li></ul></div>
+    </div>
+    <div class="code"><button class="copy">Copiar</button><pre>&lt;div class="state"&gt;&lt;span class="lbl"&gt;Cargando&lt;/span&gt;&lt;p class="msg-load"&gt;Cargando…&lt;/p&gt;&lt;/div&gt;
+&lt;div class="state"&gt;&lt;span class="lbl"&gt;Error&lt;/span&gt;&lt;p class="msg-err"&gt;Error al cargar&lt;/p&gt;&lt;/div&gt;
+&lt;div class="state"&gt;&lt;span class="lbl"&gt;Datos&lt;/span&gt;&lt;ul class="lista"&gt;…&lt;/ul&gt;&lt;/div&gt;</pre></div>
+  </div>
+
+  <h2>Paleta y tipografía</h2>
+  <div class="h2sub">Los tokens. Usa siempre <code>var(--…)</code>, nunca un color escrito a mano.</div>
+  <div class="block"><div class="demo swatches" style="display:flex">
+    <div class="sw"><i style="background:var(--accent)"></i><span>--accent</span></div>
+    <div class="sw"><i style="background:var(--ink)"></i><span>--ink</span></div>
+    <div class="sw"><i style="background:var(--sec)"></i><span>--sec</span></div>
+    <div class="sw"><i style="background:var(--paper)"></i><span>--paper</span></div>
+    <div class="sw"><i style="background:var(--subtle)"></i><span>--subtle</span></div>
+    <div class="sw"><i style="background:var(--code-bg)"></i><span>--code-bg</span></div>
+  </div></div>
+
+  <p class="foot">Kit de componentes Blueprint · FaroLab. Copia el bloque, pégalo, y ajusta el texto. Todo sale consistente porque comparte los mismos tokens.</p>
+</div>
+
+<script>
+document.getElementById('tgl').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'':'dark';};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+  const code=b.parentElement.querySelector('pre').innerText;
+  navigator.clipboard.writeText(code).then(()=>{b.textContent='Copiado ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok');},1400);});
+});
+</script>
+</body>
+</html>
