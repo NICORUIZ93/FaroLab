@@ -43,6 +43,10 @@ function Boton() {
 <div><button class="oscuro">tema: oscuro</button></div>
 ```
 
+![Captura real (ejemplo del tema 1): el mismo componente Boton renderizado bajo dos Provider distintos — con value="claro" el botón sale claro y dice «tema: claro»; con value="oscuro" sale oscuro y dice «tema: oscuro».](./figures/m07-tema1-context.png)
+
+El mismo botón, sin cambiarle una línea, se ve distinto según el `value` del Provider que tenga encima: eso es leer el tema desde el contexto.
+
 #### Comprueba que funciona
 
 El botón, anidado dentro de `Barra` dentro del `Provider`, leyó `"oscuro"` sin que nadie le pasara props: lo tomó del contexto. Cambiar el `value` del Provider repinta a todos los que lo consumen. Eso elimina el prop drilling para datos de una zona.
