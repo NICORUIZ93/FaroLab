@@ -1,26 +1,28 @@
-// Identidad minimalista monocromo: papel cálido, tinta de alto contraste, líneas
-// finas de 1px, casi sin sombras y un único acento sobrio (grafito/tinta, sin color).
+// Identidad «Cuaderno de ingeniería» (Blueprint): papel técnico con retícula fina,
+// tinta azul-noche de alto contraste, cajas de líneas precisas, sombras planas y un
+// único acento estructural (azul señal). Display en Space Grotesk; cuerpo en Inter.
 
 :root,
 :root[data-theme='light'] {
-  --bg: #ffffff;
+  --bg: #eef1f6;
   --bg-elevated: #ffffff;
-  --bg-subtle: #f5f6fa;
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --bg-instrument: #12131a;
-  --mesh-hero: radial-gradient(900px 420px at 88% -10%, rgba(99, 91, 255, 0.14), transparent 60%), radial-gradient(700px 360px at 6% 0%, rgba(139, 92, 246, 0.10), transparent 55%);
+  --bg-subtle: #e4e9f0;
+  --bg-glass: rgba(238, 241, 246, 0.85);
+  --bg-instrument: #0d1b2a;
+  --mesh-hero: radial-gradient(900px 420px at 88% -10%, rgba(11, 92, 255, 0.08), transparent 60%);
+  --grid: rgba(13, 27, 42, 0.05);
 
-  --text: #0f1016;
-  --text-secondary: #4b5162;
-  --text-faint: #868da0;
+  --text: #0d1b2a;
+  --text-secondary: #46566a;
+  --text-faint: #8695a8;
 
-  --accent: #5b4df0;
-  --accent-hover: #4a3cd6;
-  --accent-soft: rgba(91, 77, 240, 0.09);
+  --accent: #0b5cff;
+  --accent-hover: #0a4ad6;
+  --accent-soft: rgba(11, 92, 255, 0.08);
   --accent-contrast: #ffffff;
-  --accent-strong: #4a3cd6;
-  --accent-2: #8b5cf6;
-  --accent-2-soft: rgba(139, 92, 246, 0.1);
+  --accent-strong: #0a4ad6;
+  --accent-2: #1d4ed8;
+  --accent-2-soft: rgba(29, 78, 216, 0.1);
 
   --success: #15935f;
   --success-soft: rgba(21, 147, 95, 0.1);
@@ -29,46 +31,47 @@
   --error: #d14545;
   --error-soft: rgba(209, 69, 69, 0.1);
 
-  --border: #e7e9f2;
-  --border-strong: #d4d8e6;
+  --border: #cdd6e1;
+  --border-strong: #a9b7c8;
 
-  --shadow-sm: 0 1px 2px rgba(18, 20, 36, 0.05);
-  --shadow-md: 0 1px 3px rgba(18, 20, 36, 0.04), 0 8px 22px rgba(18, 20, 36, 0.07);
-  --shadow-lg: 0 2px 6px rgba(18, 20, 36, 0.04), 0 24px 56px rgba(74, 60, 214, 0.15);
-  --glow: 0 0 0 3px rgba(91, 77, 240, 0.16);
+  --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.06);
+  --shadow-md: 0 1px 3px rgba(13, 27, 42, 0.05), 0 10px 24px rgba(13, 27, 42, 0.06);
+  --shadow-lg: 0 2px 6px rgba(13, 27, 42, 0.05), 0 24px 56px rgba(13, 27, 42, 0.1);
+  --glow: 0 0 0 3px rgba(11, 92, 255, 0.16);
 
-  --math-bg: #f5f6fa;
-  --code-bg: #12131a;
-  --code-text: #ededed;
-  --grad: linear-gradient(135deg, #5b4df0, #8b5cf6);
+  --math-bg: #e4e9f0;
+  --code-bg: #0d1b2a;
+  --code-text: #d7e2f2;
+  --grad: linear-gradient(135deg, #0b5cff, #1d4ed8);
   --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 
-  --font-display: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
-  --font-reading: 'Figtree Variable', 'Figtree', ui-sans-serif, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, -apple-system, sans-serif;
+  --font-reading: 'Inter Variable', 'Inter', ui-sans-serif, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 
 :root[data-theme='dark'] {
-  --bg: #0a0b10;
-  --bg-elevated: #14161f;
-  --bg-subtle: #14161f;
-  --bg-glass: rgba(10, 11, 16, 0.82);
-  --bg-instrument: #0a0b10;
-  --mesh-hero: radial-gradient(900px 440px at 86% -12%, rgba(124, 115, 255, 0.22), transparent 60%), radial-gradient(680px 340px at 4% 0%, rgba(139, 92, 246, 0.16), transparent 55%);
+  --bg: #0a111c;
+  --bg-elevated: #101a28;
+  --bg-subtle: #101a28;
+  --bg-glass: rgba(10, 17, 28, 0.85);
+  --bg-instrument: #0a111c;
+  --mesh-hero: radial-gradient(900px 440px at 86% -12%, rgba(77, 139, 255, 0.16), transparent 60%);
+  --grid: rgba(159, 176, 196, 0.06);
 
-  --text: #f3f4f8;
-  --text-secondary: #a2a8b8;
-  --text-faint: #6b7183;
+  --text: #e6edf6;
+  --text-secondary: #9fb0c4;
+  --text-faint: #64758c;
 
-  --accent: #7c73ff;
-  --accent-hover: #9a93ff;
-  --accent-soft: rgba(124, 115, 255, 0.16);
-  --accent-contrast: #0a0b10;
-  --accent-strong: #8b83ff;
-  --accent-2: #a78bfa;
-  --accent-2-soft: rgba(167, 139, 250, 0.16);
+  --accent: #4d8bff;
+  --accent-hover: #6fa2ff;
+  --accent-soft: rgba(77, 139, 255, 0.16);
+  --accent-contrast: #071018;
+  --accent-strong: #6fa2ff;
+  --accent-2: #60a5fa;
+  --accent-2-soft: rgba(96, 165, 250, 0.16);
 
   --success: #4ec98a;
   --success-soft: rgba(78, 201, 138, 0.14);
@@ -77,36 +80,39 @@
   --error: #ef7a7a;
   --error-soft: rgba(239, 122, 122, 0.14);
 
-  --border: #262a37;
-  --border-strong: #363c4d;
+  --border: #1f2e42;
+  --border-strong: #31435c;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
-  --glow: 0 0 0 3px rgba(124, 115, 255, 0.26);
-  --math-bg: #14161f;
-  --grad: linear-gradient(135deg, #7c73ff, #a78bfa);
+  --glow: 0 0 0 3px rgba(77, 139, 255, 0.26);
+  --math-bg: #101a28;
+  --code-bg: #060d16;
+  --code-text: #cdd9e8;
+  --grad: linear-gradient(135deg, #4d8bff, #60a5fa);
 }
 
 :root[data-theme='sepia'] {
-  --bg: #f7f3ea;
-  --bg-elevated: #fbf8f1;
-  --bg-subtle: #efe8d9;
-  --bg-glass: rgba(247, 243, 234, 0.9);
-  --bg-instrument: #2a2219;
-  --mesh-hero: radial-gradient(880px 420px at 88% -10%, rgba(180, 83, 15, 0.12), transparent 60%), radial-gradient(640px 320px at 5% 0%, rgba(154, 106, 31, 0.1), transparent 55%);
+  --bg: #f2eee4;
+  --bg-elevated: #faf7ef;
+  --bg-subtle: #e8e1d2;
+  --bg-glass: rgba(242, 238, 228, 0.9);
+  --bg-instrument: #23201a;
+  --mesh-hero: radial-gradient(880px 420px at 88% -10%, rgba(47, 95, 176, 0.1), transparent 60%);
+  --grid: rgba(60, 50, 32, 0.05);
 
-  --text: #241d14;
-  --text-secondary: #5c5041;
-  --text-faint: #8a7a64;
+  --text: #2a2b26;
+  --text-secondary: #5a5648;
+  --text-faint: #8a8168;
 
-  --accent: #b4530f;
-  --accent-hover: #93420b;
-  --accent-soft: rgba(180, 83, 15, 0.1);
-  --accent-contrast: #fffaf2;
-  --accent-strong: #93420b;
-  --accent-2: #c67524;
-  --accent-2-soft: rgba(198, 117, 36, 0.12);
+  --accent: #2f5fb0;
+  --accent-hover: #244a8c;
+  --accent-soft: rgba(47, 95, 176, 0.1);
+  --accent-contrast: #ffffff;
+  --accent-strong: #244a8c;
+  --accent-2: #3a6cc0;
+  --accent-2-soft: rgba(58, 108, 192, 0.12);
 
   --success: #3f7d44;
   --success-soft: rgba(63, 125, 68, 0.12);
@@ -115,15 +121,17 @@
   --error: #b14a3a;
   --error-soft: rgba(177, 74, 58, 0.12);
 
-  --border: #e4dcca;
-  --border-strong: #d0c4ac;
+  --border: #ddd5c4;
+  --border-strong: #c7bca5;
 
   --shadow-sm: 0 1px 2px rgba(80, 60, 30, 0.06);
   --shadow-md: 0 6px 20px rgba(80, 60, 30, 0.1);
   --shadow-lg: 0 20px 48px rgba(140, 90, 30, 0.16);
-  --glow: 0 0 0 3px rgba(180, 83, 15, 0.16);
-  --math-bg: #f1eadc;
-  --grad: linear-gradient(135deg, #b4530f, #c67524);
+  --glow: 0 0 0 3px rgba(47, 95, 176, 0.16);
+  --math-bg: #e8e1d2;
+  --code-bg: #23201a;
+  --code-text: #ece3d2;
+  --grad: linear-gradient(135deg, #2f5fb0, #3a6cc0);
 }
 
 :root {
@@ -142,7 +150,14 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  // Retícula fina de cuaderno de ingeniería; se ve en los márgenes y entre superficies.
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -152,8 +167,8 @@ body {
 
 h1, h2, h3, h4, .serif {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 code, kbd, samp, pre, .mono { font-family: var(--font-mono); }
