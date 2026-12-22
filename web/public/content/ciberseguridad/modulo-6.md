@@ -1,4 +1,7 @@
 # Módulo 6: Reconocimiento pasivo y activo: OSINT, DNS y superficie de ataque
+**Vienes de:** [Módulo 5: Preparación de un pentest profesional: alcance, reglas y laboratorio víctima](/curso/ciberseguridad/5).
+
+**Sigues con:** [Módulo 7: Escaneo de puertos y enumeración de servicios con Nmap](/curso/ciberseguridad/7).
 
 **Objetivo:** aprender a mapear la superficie de ataque antes de escanear. Vas a leer la huella tecnológica que un servidor filtra en sus cabeceras, auditar los registros DNS de un dominio para detectar correo suplantable y armar un inventario de rutas expuestas. Todo contra objetivos controlados en tu propio equipo.
 

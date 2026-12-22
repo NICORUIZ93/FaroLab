@@ -1,4 +1,7 @@
 # Módulo 8: Análisis de vulnerabilidades: CVE, CVSS y validación antes de explotar
+**Vienes de:** [Módulo 7: Escaneo de puertos y enumeración de servicios con Nmap](/curso/ciberseguridad/7).
+
+**Sigues con:** [Módulo 9: Explotación controlada: inyección de comandos, SQL y credenciales débiles](/curso/ciberseguridad/9).
 
 **Objetivo:** convertir una versión de software en una decisión de riesgo. Vas a calcular la severidad de una vulnerabilidad con la fórmula real de CVSS, priorizar hallazgos combinando esa nota con la exposición, y cruzar las versiones que encontraste con una base de CVE para separar lo explotable de los falsos positivos.
 

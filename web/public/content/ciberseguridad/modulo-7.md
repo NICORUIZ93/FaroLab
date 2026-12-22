@@ -1,4 +1,7 @@
 # Módulo 7: Escaneo de puertos y enumeración de servicios con Nmap
+**Vienes de:** [Módulo 6: Reconocimiento pasivo y activo: OSINT, DNS y superficie de ataque](/curso/ciberseguridad/6).
+
+**Sigues con:** [Módulo 8: Análisis de vulnerabilidades: CVE, CVSS y validación antes de explotar](/curso/ciberseguridad/8).
 
 **Objetivo:** aprender a escanear con método. Vas a descubrir si un objetivo está vivo, qué puertos tiene abiertos, qué servicio y versión corre en cada uno, y a guardar la evidencia para el informe. Todo con Nmap contra servicios que levantas en tu propio equipo.
 

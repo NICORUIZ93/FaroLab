@@ -1,4 +1,7 @@
 # Módulo 12: Logs y telemetría (Blue Team): el diario del sistema Linux y Windows
+**Vienes de:** [Módulo 11: Informe profesional de pentest y comunicación de hallazgos](/curso/ciberseguridad/11).
+
+**Sigues con:** [Módulo 13: Detección moderna: IDS, SIEM, reglas de correlación y MITRE ATT&CK](/curso/ciberseguridad/13).
 
 ## Objetivos de aprendizaje
 - Ubicar los registros críticos en Linux (`/var/log/auth.log`, `journalctl`, nginx) y Windows (Event IDs 4624, 4625, 4688).

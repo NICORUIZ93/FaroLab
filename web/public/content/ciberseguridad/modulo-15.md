@@ -1,4 +1,5 @@
 # Módulo 15: Respuesta a incidentes, informática forense y Capstone Purple Team
+**Vienes de:** [Módulo 14: Hardening, defensa en profundidad, Zero Trust y auditoría con Lynis](/curso/ciberseguridad/14).
 
 ## Objetivos de aprendizaje
 - Ejecutar las 6 fases PICERL de respuesta a incidentes evitando el error fatal de apagar la máquina comprometida.

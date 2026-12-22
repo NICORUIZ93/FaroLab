@@ -1,4 +1,7 @@
 # Módulo 11: Informe profesional de pentest y comunicación de hallazgos
+**Vienes de:** [Módulo 10: Post-explotación y escalada de privilegios en Linux](/curso/ciberseguridad/10).
+
+**Sigues con:** [Módulo 12: Logs y telemetría (Blue Team): el diario del sistema Linux y Windows](/curso/ciberseguridad/12).
 
 **Objetivo:** convertir todo lo encontrado en un informe que de verdad se arregle. Vas a dar forma a un hallazgo completo y comprobar que no le falta nada, generar un resumen ejecutivo sin jerga a partir de los hallazgos, y llevar un retest que mide cuánto se cerró de verdad. Todo con scripts en Python que producen el informe.
 

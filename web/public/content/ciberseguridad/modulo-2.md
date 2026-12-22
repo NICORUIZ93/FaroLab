@@ -1,4 +1,7 @@
 # Módulo 2: La web por dentro: peticiones HTTP, cookies, sesiones, APIs y bases de datos
+**Vienes de:** [Módulo 1: Redes para ciberseguridad: IP, MAC, DNS, puertos, TCP/UDP y HTTP/HTTPS](/curso/ciberseguridad/1).
+
+**Sigues con:** [Módulo 3: Python para ciberseguridad: tu primera caja de herramientas](/curso/ciberseguridad/3).
 
 ## Objetivos de aprendizaje
 - Leer e inspeccionar peticiones y respuestas HTTP crudas (métodos, rutas, cabeceras y códigos de estado).

@@ -1,4 +1,7 @@
 # Módulo 1: Redes para ciberseguridad: IP, MAC, DNS, puertos, TCP/UDP y HTTP/HTTPS
+**Vienes de:** [Módulo 0: Fundamentos del computador, Linux esencial y laboratorio aislado desde cero](/curso/ciberseguridad/0).
+
+**Sigues con:** [Módulo 2: La web por dentro: peticiones HTTP, cookies, sesiones, APIs y bases de datos](/curso/ciberseguridad/2).
 
 ## Objetivos de aprendizaje
 - Diferenciar direcciones IP, direcciones MAC, resolución DNS y puertos TCP/UDP.

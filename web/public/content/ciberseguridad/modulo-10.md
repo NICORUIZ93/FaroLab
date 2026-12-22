@@ -1,4 +1,7 @@
 # Módulo 10: Post-explotación y escalada de privilegios en Linux
+**Vienes de:** [Módulo 9: Explotación controlada: inyección de comandos, SQL y credenciales débiles](/curso/ciberseguridad/9).
+
+**Sigues con:** [Módulo 11: Informe profesional de pentest y comunicación de hallazgos](/curso/ciberseguridad/11).
 
 **Objetivo:** aprender qué revisa un atacante después de entrar con un usuario sin privilegios, para encontrar y cerrar tú mismo los caminos que llevan a `root`. Vas a auditar configuraciones peligrosas (sudo permisivo, binarios SUID, tareas `cron` editables y archivos con permisos abiertos) sobre un sistema de prueba que montas en una carpeta, y a endurecerlas.
 

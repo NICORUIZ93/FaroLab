@@ -1,4 +1,7 @@
 # Módulo 5: Preparación de un pentest profesional: alcance, reglas y laboratorio víctima
+**Vienes de:** [Módulo 4: Criptografía aplicada: hashes SHA-256, cifrado simétrico/asimétrico y firmas](/curso/ciberseguridad/4).
+
+**Sigues con:** [Módulo 6: Reconocimiento pasivo y activo: OSINT, DNS y superficie de ataque](/curso/ciberseguridad/6).
 
 **Objetivo:** montar la fase que separa al profesional del improvisado. Vas a levantar tu propia máquina víctima aislada solo en tu equipo, comprobar con herramientas que de verdad no es accesible desde fuera, llevar una bitácora reproducible de la auditoría y escribir un guardián de alcance que impide, por código, tocar un objetivo no autorizado.
 

@@ -1,4 +1,7 @@
 # Módulo 3: Python para ciberseguridad: tu primera caja de herramientas
+**Vienes de:** [Módulo 2: La web por dentro: peticiones HTTP, cookies, sesiones, APIs y bases de datos](/curso/ciberseguridad/2).
+
+**Sigues con:** [Módulo 4: Criptografía aplicada: hashes SHA-256, cifrado simétrico/asimétrico y firmas](/curso/ciberseguridad/4).
 
 ## Objetivos de aprendizaje
 - Aplicar variables, condicionales, bucles, diccionarios y funciones en scripts reales de auditoría.

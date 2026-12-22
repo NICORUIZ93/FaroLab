@@ -1,4 +1,7 @@
 # Módulo 4: Criptografía aplicada: hashes SHA-256, cifrado simétrico/asimétrico y firmas
+**Vienes de:** [Módulo 3: Python para ciberseguridad: tu primera caja de herramientas](/curso/ciberseguridad/3).
+
+**Sigues con:** [Módulo 5: Preparación de un pentest profesional: alcance, reglas y laboratorio víctima](/curso/ciberseguridad/5).
 
 ## Objetivos de aprendizaje
 - Comprobar el efecto avalancha de un hash SHA-256 y su uso en integridad y forense.

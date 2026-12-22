@@ -1,5 +1,7 @@
 # Módulo 0: Orientación: el stack Aurora de punta a punta
 
+**Sigues con:** [Módulo 1: Backend con Node.js + TypeScript](/curso/stack-aurora/1).
+
 Este curso es transversal: reúne un **stack de producción moderno** —un backend de microservicios en Node.js + TypeScript, pasarelas de pago, un front en React y una app móvil en Flutter, desplegado en Kubernetes— y lo enseña como un solo sistema coherente alrededor de un proyecto ficticio: **Aurora**. Varios de sus temas viven también en cursos propios (Docker, Kubernetes, Cloud, Ciberseguridad, Flutter); aquí los conectamos en un único hilo.
 
 **Necesitas:** bases de [TypeScript](/curso/java/0) y de [contenedores](/curso/docker/0). No necesitas nada de este curso para empezar: el Módulo 1 arranca desde cero con Node.js.

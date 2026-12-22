@@ -1,4 +1,7 @@
 # Módulo 13: Detección moderna: IDS, SIEM, reglas de correlación y MITRE ATT&CK
+**Vienes de:** [Módulo 12: Logs y telemetría (Blue Team): el diario del sistema Linux y Windows](/curso/ciberseguridad/12).
+
+**Sigues con:** [Módulo 14: Hardening, defensa en profundidad, Zero Trust y auditoría con Lynis](/curso/ciberseguridad/14).
 
 ## Objetivos de aprendizaje
 - Diferenciar IDS pasivo, IPS activo y SIEM centralizado (Suricata, Wazuh, ELK).

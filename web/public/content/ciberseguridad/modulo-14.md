@@ -1,4 +1,7 @@
 # Módulo 14: Hardening, defensa en profundidad, Zero Trust y auditoría con Lynis
+**Vienes de:** [Módulo 13: Detección moderna: IDS, SIEM, reglas de correlación y MITRE ATT&CK](/curso/ciberseguridad/13).
+
+**Sigues con:** [Módulo 15: Respuesta a incidentes, informática forense y Capstone Purple Team](/curso/ciberseguridad/15).
 
 ## Objetivos de aprendizaje
 - Aplicar el principio de superficie mínima de ataque: inventario, cierre de puertos y hardening de SSH.

@@ -1,4 +1,7 @@
 # Módulo 9: Explotación controlada: inyección de comandos, SQL y credenciales débiles
+**Vienes de:** [Módulo 8: Análisis de vulnerabilidades: CVE, CVSS y validación antes de explotar](/curso/ciberseguridad/8).
+
+**Sigues con:** [Módulo 10: Post-explotación y escalada de privilegios en Linux](/curso/ciberseguridad/10).
 
 **Objetivo:** reproducir de forma segura, en tu propio equipo, las tres puertas de entrada más comunes de la web, y cerrar cada una. Para cada fallo verás el ataque que lo aprovecha y, al lado, la corrección que lo elimina. Nada de esto se lanza contra sistemas ajenos: solo contra apps mínimas y vulnerables que tú mismo escribes.
 
