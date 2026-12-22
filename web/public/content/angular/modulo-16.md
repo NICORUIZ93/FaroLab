@@ -1310,3 +1310,39 @@ Si algún día cambia la dirección del servidor, se corrige en una sola línea.
 3. Cambia al ejemplo 3, con `const API`. Debes ver: «3 productos».
 
 **Si no ves eso:** en el paso 3 sigue el error → compara la dirección con lo que dice la terminal del servidor: `http://localhost:4416`. Si la terminal del servidor tampoco muestra nada, el servidor se apagó al cerrar esa terminal: vuelve a encenderlo.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng16-get
+pregunta: this.http.get<Producto[]>(url) devuelve un Observable. ¿Qué función lo suscribe y guarda la respuesta en un signal?
+texto: toSignal()
+texto: toSignal
+pista: Convierte el flujo en un signal que la plantilla lee.
+paso: get devuelve un Observable que no emite hasta suscribirse.
+paso: toSignal() hace la suscripción y guarda la respuesta en un signal.
+```
+
+```practica
+id: ng16-withfetch
+pregunta: En Angular 22, ¿qué pasó con withFetch() dentro de provideHttpClient()?
+opciones:
+- Es obligatorio
+- [x] Quedó obsoleto: fetch ya es el valor por defecto
+- Fue eliminado y rompe la compilación
+- Ahora se llama withHttp()
+pista: Lo que antes había que pedir, ahora viene por defecto.
+paso: Hasta Angular 21 withFetch() pedía usar fetch.
+paso: En Angular 22 fetch es el predeterminado, así que withFetch() sobra.
+```
+
+```practica
+id: ng16-error
+pregunta: ¿Qué tipo representa el error de una petición HTTP fallida en Angular?
+texto: HttpErrorResponse
+pista: Es la respuesta de error de HttpClient.
+paso: Cuando una petición falla, Angular entrega un objeto de error.
+paso: Su tipo es HttpErrorResponse.
+```

@@ -1095,3 +1095,38 @@ La terminal del servidor ahora dice `GET /api/pedidos -> 200 Bearer espiga-123`.
 3. Cambia al ejemplo 3, con `req.clone`, y toca «Ver pedidos». Debes ver: «1 pedido, total 7200» y en el servidor `GET /api/pedidos -> 200 Bearer espiga-123`.
 
 **Si no ves eso:** en el paso 3 sigue el 401 → `next` recibe `req` en vez de `conToken`: debe ser `return next(conToken)`. `ng build` del paso 2 compila → `req.url = ...` quedó comentado o no guardaste el archivo.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng17-tipo
+pregunta: En Angular 22, ¿de qué tipo es un interceptor funcional?
+texto: HttpInterceptorFn
+pista: Es una función, no una clase; su tipo termina en Fn.
+paso: ng g interceptor crea una constante, no una clase.
+paso: Esa constante es de tipo HttpInterceptorFn.
+```
+
+```practica
+id: ng17-auth
+pregunta: ¿Qué encabezado HTTP agrega un interceptor de autenticación para enviar el token en cada petición?
+texto: Authorization
+pista: Lleva el esquema Bearer y el token.
+paso: El token viaja en un encabezado estándar.
+paso: Ese encabezado es Authorization: Bearer <token>.
+```
+
+```practica
+id: ng17-clone
+pregunta: Para cambiar una petición dentro de un interceptor (por ejemplo, agregar un encabezado), ¿qué hay que hacer?
+opciones:
+- Modificar req directamente
+- [x] Clonarla con req.clone(), porque la petición es inmutable
+- Crear una petición nueva desde cero
+- Nada, Angular la copia solo
+pista: HttpRequest no se puede mutar.
+paso: La petición es inmutable: no se cambia en el sitio.
+paso: Se crea una copia modificada con req.clone({ ... }).
+```

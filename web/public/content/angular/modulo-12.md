@@ -1068,3 +1068,43 @@ Al abrir la página:
 3. Abre la página con `npm start`. Debes ver: «Próximo segundo: 1».
 
 **Si no ves eso:** `ng build` dice que no encuentra un `angular.json` → estás en otra carpeta: entra con `cd` a la del proyecto. Con `npm start` el error sale en la terminal y en el navegador; si solo miras el navegador y ves la página vieja, recárgala.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng12-subscribe
+pregunta: Un Observable de RxJS, ¿cuándo empieza a emitir valores?
+opciones:
+- Al crearlo
+- [x] Cuando alguien se suscribe con subscribe()
+- Al importarlo
+- Nunca por sí solo, siempre lo hace Angular
+pista: Es "perezoso": no hace nada hasta que alguien escucha.
+paso: Un Observable no ejecuta nada al declararse.
+paso: Empieza a emitir cuando alguien llama subscribe().
+```
+
+```practica
+id: ng12-debounce
+pregunta: En un buscador, ¿qué operador espera a que el usuario deje de escribir antes de buscar?
+opciones:
+- map()
+- filter()
+- [x] debounceTime()
+- switchMap()
+pista: Pone un tiempo de espera sin valores nuevos.
+paso: debounceTime(300) espera 300 ms sin nuevas pulsaciones.
+paso: Así solo busca cuando el usuario hace una pausa.
+```
+
+```practica
+id: ng12-switchmap
+pregunta: Al buscar en un servidor por cada texto, ¿qué operador cancela la búsqueda anterior si llega un texto nuevo?
+texto: switchMap
+texto: switchMap()
+pista: "Switch" = cambiar al nuevo flujo y soltar el anterior.
+paso: switchMap cambia cada valor por un nuevo Observable (la búsqueda).
+paso: Si llega otro valor, abandona la búsqueda anterior sin terminarla.
+```

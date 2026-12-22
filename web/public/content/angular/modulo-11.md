@@ -1089,3 +1089,43 @@ Para leer el mensaje del error: `ResourceValueError` dice que el error vino de l
 2. Copia el `app.html` del ejemplo 2, recarga y toca «Arepa». Debes ver: «Error: No existe arepa», y en la consola solo el aviso del 404 del archivo, sin `ResourceValueError`.
 
 **Si no ves eso:** en el paso 1 no sale ningún error → existe un archivo `arepa.json` en `public/productos/`; bórralo o pide otro nombre. En el paso 2 sigue el `ResourceValueError` → el `@if` pregunta por `hasValue()` antes que por `error()`, o alguna línea fuera del `@if` todavía lee `value()`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng11-untracked
+pregunta: Dentro de un effect, ¿para qué sirve leer un signal con untracked()?
+opciones:
+- Para que el effect corra más rápido
+- [x] Para leer su valor sin convertirlo en dependencia que dispare el effect
+- Para borrar el signal
+- Para hacerlo de solo lectura
+pista: "Tracked" es seguir; "un-tracked" es no seguir.
+paso: Dentro de un effect, cada signal leído normalmente se vuelve dependencia.
+paso: untracked lee el valor sin crear esa dependencia.
+```
+
+```practica
+id: ng11-resource
+pregunta: En un resource(), ¿qué ocurre cada vez que cambia su función params?
+opciones:
+- No pasa nada hasta recargar la página
+- [x] Vuelve a ejecutarse el loader para traer el dato otra vez
+- Se borra el valor anterior para siempre
+- Falla con error
+pista: params dice QUÉ pedir; si cambia lo que se pide, hay que volver a pedir.
+paso: params describe qué datos pedir.
+paso: Al cambiar params, el loader corre de nuevo con el nuevo pedido.
+```
+
+```practica
+id: ng11-readonly
+pregunta: ¿Qué método entrega una versión de solo lectura de un signal para exponerlo sin dejar que lo cambien desde afuera?
+texto: asReadonly()
+texto: asReadonly
+pista: Su nombre dice "como solo lectura".
+paso: El signal escribible se guarda privado.
+paso: Se expone con asReadonly(), que no permite set ni update.
+```

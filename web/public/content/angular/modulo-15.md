@@ -1038,3 +1038,46 @@ Regla para decidir dónde va cada dato: en el servicio, lo que varios componente
 3. Con `npm start`, agrega dos panes de bono y toca «Vaciar». Debes ver: «Cantidad: 0» y «Total: 0».
 
 **Si no ves eso:** `ng build` compila sin error en el paso 1 → tu `carrito.ts` no usa `asReadonly()` y `items` todavía es un signal que se puede cambiar: usa el del ejemplo 2 del tema 6. La terminal dice que no encuentra el proyecto → ejecuta el comando en la carpeta que tiene `angular.json`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng15-readonly
+pregunta: Para que ningún componente cambie el estado directamente, ¿cómo se expone el signal del servicio?
+opciones:
+- Público y escribible
+- [x] Privado por dentro, y de solo lectura hacia afuera con asReadonly()
+- Como variable global
+- Con un output()
+pista: El cambio solo debe pasar por métodos del servicio.
+paso: El signal se declara private dentro del servicio.
+paso: Se expone una copia de solo lectura con asReadonly().
+```
+
+```practica
+id: ng15-providedin
+pregunta: @Service() (o @Injectable({ providedIn: 'root' })) registra el servicio de modo que toda la app recibe...
+opciones:
+- Una copia nueva por componente
+- [x] La misma única copia (singleton) compartida
+- Ninguna copia hasta pedirla con new
+- Una copia por ruta
+pista: Un solo carrito para toda la tienda.
+paso: Registrarlo en la raíz crea una sola instancia.
+paso: Todos los componentes comparten esa misma copia con inject().
+```
+
+```practica
+id: ng15-computed
+pregunta: El total del carrito (derivado de sus productos), ¿dónde se declara para que nunca quede desactualizado?
+opciones:
+- En cada componente por separado
+- [x] Con computed() dentro del servicio, en un solo lugar
+- En localStorage
+- En app.config.ts
+pista: Lo derivado vive en un único sitio.
+paso: Guardarlo aparte obliga a recalcular a mano en cada cambio.
+paso: computed() en el servicio lo recalcula solo y todos leen lo mismo.
+```

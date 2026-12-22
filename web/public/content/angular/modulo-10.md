@@ -947,3 +947,42 @@ Ahora el signal recibe un arreglo nuevo, avisa, y el computed cuenta 2.
 3. Copia el ejemplo 2 y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 0», sin ningún error. Cambia `agregar()` por la del ejemplo 3 y repite: «En el carrito: 2».
 
 **Si no ves eso:** en el paso 3 el número sí sube con `push` → estás viendo el ejemplo 3 porque no guardaste el cambio; revisa que `agregar()` diga `this.carrito().push('Pan de bono')`. Con `update` la terminal marca un error de tipos → escribiste `lista.push(…)`, que devuelve un número; `update` debe devolver un arreglo nuevo: `[...lista, 'Pan de bono']`.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng10-leer
+pregunta: Si cantidad es un signal, ¿cómo se obtiene su valor actual?
+texto: cantidad()
+pista: Un signal se llama como si fuera una función.
+paso: Para leer un signal se le ponen paréntesis.
+paso: Queda cantidad().
+```
+
+```practica
+id: ng10-update
+pregunta: Para sumar 1 al valor que YA tiene un signal, ¿qué método usas?
+opciones:
+- set(), porque pone un valor fijo
+- [x] update(), porque calcula el nuevo valor a partir del anterior
+- effect()
+- computed()
+pista: Uno reemplaza sin mirar lo anterior; el otro parte del valor previo.
+paso: set reemplaza el valor sin mirar el anterior.
+paso: Como sumar 1 depende del valor previo, se usa update(n => n + 1).
+```
+
+```practica
+id: ng10-computed
+pregunta: Un valor que se calcula a partir de otros signals (como el total del carrito), ¿cómo se declara?
+opciones:
+- Con un signal aparte que actualizas a mano
+- [x] Con computed(), que se recalcula solo
+- Con una variable normal
+- Con set() en cada cambio
+pista: No se guarda aparte: se deriva.
+paso: Lo derivado no se duplica en otro signal.
+paso: Se declara con computed(), que se recalcula al cambiar sus fuentes.
+```

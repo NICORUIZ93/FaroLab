@@ -1283,3 +1283,43 @@ export const appConfig: ApplicationConfig = {
 4. Cambia `app.config.ts` por el del ejemplo 3, con la línea de `TELEFONO`. Debes ver: «Panadería La Espiga» y «Teléfono: 601 555 0101».
 
 **Si no ves eso:** no aparece NG0203 → el `inject()` quedó en un campo o en el constructor, no dentro de `vender()`. La consola muestra errores de antes → bórrala con el ícono de limpiar y recarga con F5 antes de tocar el botón.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: ng14-inject
+pregunta: ¿Qué función se usa para pedirle a Angular una dependencia (un servicio)?
+texto: inject()
+texto: inject
+pista: Su nombre es literalmente "inyectar".
+paso: La clase no crea el servicio con new.
+paso: Se lo pide a Angular con inject(Servicio).
+```
+
+```practica
+id: ng14-token
+pregunta: Un texto o un número no son clases. ¿Qué se usa para poder pedirlos por inyección?
+opciones:
+- Una interface
+- [x] Un InjectionToken, entregado con useValue
+- Un componente
+- Un signal
+pista: Es una etiqueta para valores que no tienen clase.
+paso: Sin clase no se puede pedir por nombre de tipo.
+paso: Un InjectionToken sirve de etiqueta y useValue entrega el valor fijo.
+```
+
+```practica
+id: ng14-useclass
+pregunta: ¿Qué proveedor entrega una clase distinta cuando alguien pide la original, sin que el que la pide se entere?
+opciones:
+- useValue
+- [x] useClass
+- useFactory
+- inject
+pista: "Use class": usa otra clase en su lugar.
+paso: { provide: Original, useClass: Otra } registra el cambio.
+paso: Quien pide Original recibe Otra, sin cambiar su código.
+```
