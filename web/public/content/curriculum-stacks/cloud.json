@@ -712,13 +712,73 @@
    "id": "14",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "VPC con subred pública y privada",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 1,
+      "fragment": "tema-1-vpc-con-subred-publica-y-privada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Grupos de seguridad: permitir solo lo necesario",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 2,
+      "fragment": "tema-2-grupos-de-seguridad-permitir-solo-lo-necesario"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "kind": "current",
+   "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "ECS: una definición de tarea para tu contenedor",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-ecs-una-definicion-de-tarea-para-tu-contenedor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Fargate: ejecutar la tarea sin administrar servidores",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-fargate-ejecutar-la-tarea-sin-administrar-servidores"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "kind": "current",
+   "title": null,
    "topicCount": 4,
    "topics": [
     {
      "title": "El diseño y la base de datos y colas",
      "status": "actual",
      "current": {
-      "module": "14",
+      "module": "16",
       "order": 1,
       "fragment": "tema-1-el-diseno-y-la-base-de-datos-y-colas"
      },
@@ -729,7 +789,7 @@
      "title": "Las dos funciones: crear y procesar",
      "status": "actual",
      "current": {
-      "module": "14",
+      "module": "16",
       "order": 2,
       "fragment": "tema-2-las-dos-funciones-crear-y-procesar"
      },
@@ -740,7 +800,7 @@
      "title": "La API protegida y la prueba de punta a punta",
      "status": "actual",
      "current": {
-      "module": "14",
+      "module": "16",
       "order": 3,
       "fragment": "tema-3-la-api-protegida-y-la-prueba-de-punta-a-punta"
      },
@@ -751,7 +811,7 @@
      "title": "Vigilar la aplicación y limpiar",
      "status": "actual",
      "current": {
-      "module": "14",
+      "module": "16",
       "order": 4,
       "fragment": "tema-4-vigilar-la-aplicacion-y-limpiar"
      },

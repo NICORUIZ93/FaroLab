@@ -6,7 +6,7 @@ Necesitas un clúster local, `kubectl`, Helm (capítulo 15), Kustomize (capítul
 
 **Vienes de:** [Módulo 17: Observabilidad y depuración](/curso/kubernetes/17).
 
-**Sigues con:** [Módulo 19: Proyecto final: la Tienda Aurora en producción](/curso/kubernetes/19).
+**Sigues con:** [Módulo 19: Operators y CRDs: extender Kubernetes](/curso/kubernetes/19).
 
 ## Aprende construyendo
 

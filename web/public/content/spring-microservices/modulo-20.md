@@ -1,365 +1,104 @@
-# Módulo 20: Proyecto final: `reparto-ms` en producción y prueba de caos
+# Módulo 20: Event Sourcing y CQRS
 
-**Objetivo:** integrar toda la arquitectura de **`reparto-ms`** en un despliegue reproducible (`compose.yaml`), publicar **únicamente** `gateway-service` (`:8080`) al tráfico externo, verificar de punta a punta en caliente **Outbox, Idempotencia, Saga y Expand**, ejecutar una **prueba de caos real** deteniendo un servicio para validar caída y recuperación, y completar la auditoría final de portafolio.
+**Objetivo:** guardar los **eventos** (hechos del pasado) en vez de solo el último estado, y reconstruir el estado plegándolos (**Event Sourcing**); y separar el modelo de **escritura** del de **lectura** con proyecciones a medida (**CQRS**). Son los patrones con los que un sistema de microservicios conserva su historia completa y sirve consultas rápidas sin forzar un único modelo para todo.
 
 **Vienes de:** [Módulo 19: Capa anticorrupción (ACL): aislar sistemas externos](/curso/spring-microservices/19).
 
+**Sigues con:** [Módulo 21: Proyecto final: `reparto-ms` en producción y prueba de caos](/curso/spring-microservices/21).
+
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Experto · 15 min
+### Tema 1: Event Sourcing: el estado es la suma de los eventos · Experto · 55 min
 
 #### Explicación
 
-A lo largo de este curso construiste pieza por pieza una arquitectura de microservicios real en Java 25 y Spring Boot 4.2: bases de datos aisladas, descubrimiento y API Gateway, resiliencia con Resilience4j, seguridad Zero-Trust con JWT/mTLS, observabilidad (`traceparent`, métricas acotadas y logs ECS), Outbox + CDC, consumidores idempotentes, Sagas compensatorias, contratos evolutivos, ADRs, ArchUnit, FinOps y Strangler Fig.
+El modelo clásico guarda el **estado actual** y lo sobrescribe (`UPDATE pedidos SET estado='ENVIADO'`). Funciona, pero **pierde la historia**: cuando algo va mal, no sabes cómo el pedido llegó a ese estado ni cuándo. **Event Sourcing** invierte la idea: la fuente de verdad es un **log append-only de eventos** (`PedidoCreado`, `PedidoPagado`, `PedidoEnviado`). Nunca borras ni modificas: solo **agregas** eventos.
 
-En este capítulo final unimos todas las piezas de `reparto-ms` y sometemos el sistema completo a una verificación automatizada en caliente más una prueba real de caída controlada.
+El estado actual deja de almacenarse y pasa a **calcularse**: se empieza vacío y se **pliega** (fold) cada evento sobre el anterior con una función `aplicar(estado, evento)`. Como los eventos son inmutables y están ordenados, puedes reconstruir el estado en cualquier punto del tiempo, auditar qué pasó y hasta corregir un error **agregando un evento compensatorio** en vez de reescribir el pasado.
 
 #### Ejemplos
 
-**Recorrido interactivo — mapa completo del proyecto final `reparto-ms`:**
-
 ```animacion
-ms15-orquestacion
+ms20-event-sourcing
 ```
 
-**Entiende qué garantiza cada capa en el cierre:**
+**Entiende cada pieza antes de programar:**
 
-| Capa | Qué verifica la auditoría final | Cómo se demuestra |
+| Pieza | Por qué existe | Qué se rompe si la quitas |
 |---|---|---|
-| Perímetro y red | Solo `gateway-service` (`:8080`) tiene puertos hacia fuera | `expose` en servicios internos en `compose.yaml` |
-| Consistencia e idempotencia | Outbox atómico, `DUPLICADO_IGNORADO`, Saga `COMPENSADA` y `Expand` | Script en vivo `verify-reparto-ms.sh` contra JAR real |
-| Calidad y gobierno | Fronteras limpias en CI y decisiones trazables | `ArchUnit 1.4.1`, `docs/adr/` y prueba de caos real |
+| Log append-only de eventos | Es la fuente de verdad; conserva toda la historia | Vuelves al UPDATE destructivo, sin auditoría |
+| `sealed interface Evento` | Cierra el conjunto de eventos posibles | El `switch` de `aplicar` deja de ser exhaustivo |
+| `aplicar(estado, evento)` (fold) | Reconstruye el estado plegando el log | No puedes derivar el estado actual desde los eventos |
+
+**Ejecución real (plegando el log de 3 eventos):**
 
 ```bash
-./gradlew test bootJar --no-daemon -q
+javac Es.java && java Es
 ```
 
 ```salida
-ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED
-CapasFitnessTest > controladoresNoUsanRepositorios PASSED
-BUILD SUCCESSFUL
+Estado reconstruido: Pedido[id=P-100, monto=45000, estado=ENVIADO, guia=GUIA-7788]
+Eventos en el log:   3
 ```
+
+El estado `ENVIADO` no se guardó: se **calculó** aplicando los tres eventos en orden. El log sigue intacto para auditar o reconstruir cualquier punto anterior.
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test bootJar` en la raíz del proyecto para validar pruebas unitarias, Fitness Functions de ArchUnit y empaquetado. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Confirma que `build/libs/` contiene los `.jar` actualizados de tus servicios antes de construir imágenes Docker.
-3. **Si no ves eso:** revisa qué prueba falló en `build/test-results/test/`.
+Agrega un cuarto evento `PedidoDevuelto` al final del log y una rama en `aplicar` para él. Sin tocar los eventos anteriores, el estado reconstruido pasa a `DEVUELTO`. Eso demuestra lo esencial de Event Sourcing: el presente se corrige **agregando** un hecho nuevo, nunca reescribiendo los pasados.
 
----
-
-### Tema 2: Orquestación segura de `reparto-ms` en `compose.yaml` (solo Gateway público) · Experto · 25 min
+### Tema 2: CQRS: separar el modelo de escritura del de lectura · Experto · 45 min
 
 #### Explicación
 
-En producción, **solo `gateway-service` (`127.0.0.1:8080:8080`)** debe publicar puertos hacia clientes externos. `conductores-service` (`:8081`), `pedidos-service` (`:8082`) y `pagos-service` (`:8083`) usan únicamente `expose`, haciéndose visibles solo dentro de la red privada de Docker Compose.
+**CQRS** (Command Query Responsibility Segregation) separa dos responsabilidades que suelen mezclarse: **comandos** (escribir: cambian estado y producen eventos) y **consultas** (leer: devuelven datos ya listos para una pantalla). Un único modelo que sirva para ambas cosas termina lleno de reglas de negocio y, a la vez, de formas de lectura que no encajan.
 
-Si dejas publicados los puertos internos hacia fuera, cualquier atacante o cliente que apunte directo a `:8082` se salta el *Rate Limiting* de Redis, las políticas CORS y la trazabilidad de borde del Gateway. Además, `depends_on` con `condition: service_healthy` impide que los servicios fallen al arrancar antes que PostgreSQL o Kafka.
-
-#### Ejemplos
-
-**Recorrido interactivo — red privada interna y arranque ordenado con healthchecks:**
-
-```animacion
-ms15-orquestacion
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Ext["Clientes externos"] -->|"HTTPS / HTTP :8080"| GW["gateway-service (único puerto público)"]
-  GW -->|"red interna"| Cond["conductores-service (:8081)"]
-  GW -->|"red interna"| Ped["pedidos-service (:8082)"]
-  Ped -->|"Outbox + Kafka"| Pag["pagos-service (:8083)"]
-```
-
-**Archivo — `compose.yaml` (estructura principal de `reparto-ms`)**
-
-```yaml
-services:
-  gateway-service:
-    build: ./gateway-service
-    # Único punto de entrada expuesto al host loopback; los internos quedan aislados
-    ports:
-      - "127.0.0.1:8080:8080"
-    depends_on:
-      # Espera healthchecks reales antes de enrutar tráfico hacia los servicios internos
-      conductores-service:
-        condition: service_healthy
-      pedidos-service:
-        condition: service_healthy
-
-  conductores-service:
-    build: ./conductores-service
-    # expose abre el puerto solo en la red privada de Docker Compose, no al host
-    expose: ["8081"]
-
-  pedidos-service:
-    build: ./pedidos-service
-    expose: ["8082"]
-
-  pagos-service:
-    build: ./pagos-service
-    expose: ["8083"]
-```
-
-```bash
-docker compose ps
-```
-
-```salida
-gateway-service      Up (healthy)   127.0.0.1:8080->8080/tcp
-conductores-service  Up (healthy)   8081/tcp
-pedidos-service      Up (healthy)   8082/tcp
-pagos-service        Up (healthy)   8083/tcp
-```
-
-#### Comprueba que funciona
-
-1. Revisa tu `compose.yaml` y confirma que `conductores-service`, `pedidos-service` y `pagos-service` usan `expose` y no `ports`.
-2. Verifica que `docker compose ps` marca todos los servicios y bases de datos como `Up (healthy)`.
-3. **Si no ves eso:** inspecciona el contenedor lento con `docker compose logs --tail=80 <servicio>`.
-
----
-
-### Tema 3: Flujo completo en caliente: Outbox, Idempotencia, Saga y Expand · Experto · 25 min
-
-#### Explicación
-
-En lugar de comprobar cada patrón por separado con pruebas en memoria, automatizamos un script reproducible (`scripts/verify-reparto-ms.sh`) que levanta el servicio real (`java -jar ...`) y dispara peticiones HTTP con `curl`.
-
-La secuencia valida cuatro garantías seguidas:
-
-1. `POST /pedidos` guarda el pedido y crea el evento `PedidoCreado` en `/outbox` en una sola transacción.
-2. Reenviar dos veces el mismo `eventId` a `/pagos/eventos` responde `"DUPLICADO_IGNORADO"` sin cobrar doble.
-3. Enviar un cobro rechazado (`999000` centavos) a `/sagas/pedidos` devuelve `"conductorReservado": false` liberando al conductor.
-4. `GET /pedidos/expand/1` sirve simultáneamente `"monto"` y `"valorCentavos"` para clientes v1 y v2.
+Con Event Sourcing, CQRS encaja de forma natural: el lado de escritura solo agrega eventos; el lado de lectura construye **proyecciones** (vistas materializadas) recorriendo esos eventos y armando exactamente la forma que cada consulta necesita (una vista de seguimiento, otra de facturación, otra de métricas). Si mañana necesitas una vista nueva, la construyes **releyendo el log** desde el principio, sin tocar el lado de escritura.
 
 #### Ejemplos
 
-**Recorrido interactivo — verificar de punta a punta las cuatro garantías en vivo:**
-
 ```animacion
-ms15-auditoria-cierre
+ms20-cqrs
 ```
 
-**Archivo — `scripts/verify-reparto-ms.sh` (fragmento principal)**
+**La proyección de lectura se deriva del mismo log de eventos:**
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-JAR="build/libs/reparto-ms-patrones-0.0.1-SNAPSHOT.jar"
-PORT=18091
-BASE="http://127.0.0.1:${PORT}"
-
-trap 'kill "${PID:-0}" 2>/dev/null || true' EXIT
-
-arrancar() {
-  java -jar "$JAR" --server.port=${PORT} > /tmp/verify-ms.log 2>&1 &
-  PID=$!
-  for i in $(seq 1 40); do
-    curl -fsS "${BASE}/outbox" >/dev/null 2>&1 && return 0
-    sleep 0.5
-  done
-  echo "✘ el servicio no arrancó"; exit 1
-}
-
-check() {
-  if echo "$3" | grep -qF -- "$2"; then echo "✓ $1"; else echo "✘ $1 -> $3"; exit 1; fi
-}
-
-arrancar
-R=$(curl -s -X POST "${BASE}/pedidos" -H 'Content-Type: application/json' -d '{"cliente":"Ana","valorCentavos":18000}')
-check "Outbox: pedido creado" '"estado":"CREADO"' "$R"
-check "Outbox: evento PedidoCreado en la misma transacción" 'PedidoCreado' "$(curl -s ${BASE}/outbox)"
-curl -s -X POST "${BASE}/pagos/eventos" -H 'Content-Type: application/json' -d '{"eventId":"evt-1","pedidoId":1,"valorCentavos":18000}' >/dev/null
-check "Idempotencia: duplicado ignorado" 'DUPLICADO_IGNORADO' "$(curl -s -X POST ${BASE}/pagos/eventos -H 'Content-Type: application/json' -d '{"eventId":"evt-1","pedidoId":1,"valorCentavos":18000}')"
-check "Saga: compensación libera al conductor" '"conductorReservado":false' "$(curl -s -X POST ${BASE}/sagas/pedidos -H 'Content-Type: application/json' -d '{"pedidoId":2,"conductorId":"c-8","valorCentavos":999000}')"
-check "Contrato Expand: monto y valorCentavos conviven" '"valorCentavos":18000' "$(curl -s ${BASE}/pedidos/expand/1)"
-```
-
-```bash
-bash scripts/verify-reparto-ms.sh
+java Es
 ```
 
 ```salida
-✓ Outbox: pedido creado
-✓ Outbox: evento PedidoCreado en la misma transacción
-✓ Idempotencia: duplicado ignorado
-✓ Saga: compensación libera al conductor
-✓ Contrato Expand: monto y valorCentavos conviven
+Vista de seguimiento (read model): {P-100=GUIA-7788}
 ```
+
+La vista de seguimiento es un modelo de **lectura** distinto del de escritura: se arma a partir de los eventos `PedidoEnviado`, optimizada para responder "¿cuál es la guía del pedido P-100?" sin recorrer todo el dominio.
 
 #### Comprueba que funciona
 
-1. Ejecuta `bash scripts/verify-reparto-ms.sh` contra tu `.jar` recién compilado. **Debes ver:** los 5 checks en verde sin excepciones.
-2. Fíjate en `grep -qF --`: usar `-F` (cadena fija) evita que el carácter `[` sea interpretado como expresión regular.
-3. **Si no ves eso:** revisa `/tmp/verify-ms.log` para inspeccionar el arranque del servidor.
-
----
-
-### Tema 4: Prueba de caos en vivo: detener servicio y comprobar recuperación · Experto · 25 min
-
-#### Explicación
-
-Una arquitectura distribuida solo demuestra resiliencia cuando apagas una pieza en vivo. En nuestra prueba de caos controlada dentro de `verify-reparto-ms.sh`, matamos el proceso activo con `kill`, comprobamos que el puerto deja de responder limpiamente (y detrás de Gateway activa el fallback del Circuit Breaker), y luego lo arrancamos de nuevo verificando que vuelve a atender sin intervención manual.
-
-En un stack multi-contenedor con Docker Compose, haces el mismo ejercicio deteniendo únicamente `conductores-service` (`docker compose stop conductores-service`) mientras `gateway-service` y `pedidos-service` responden degradado sin caerse.
-
-#### Ejemplos
-
-**Recorrido interactivo — caos controlado y recuperación automática:**
-
-```animacion
-ms15-caos-controlado
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Run["Servicio activo"] -->|"kill / stop"| Down["Caída verificada (connection refused / Circuit OPEN)"]
-  Down -->|"Re-arranque / start"| Up["Recuperación verificada (CLOSED)"]
-```
-
-```bash
-# Bloque de caos y recuperación real en scripts/verify-reparto-ms.sh:
-kill "$PID"; wait "$PID" 2>/dev/null || true
-if curl -fsS --max-time 2 "${BASE}/outbox" >/dev/null 2>&1; then
-  echo "✘ seguía respondiendo"; exit 1
-else
-  echo "✓ Caos: con el servicio caído curl falla (connection refused)"
-fi
-arrancar
-check "Recuperación: el servicio vuelve a responder" '[' "$(curl -s ${BASE}/outbox)"
-kill "$PID"; wait "$PID" 2>/dev/null || true
-echo "✓ Auditoría completada y proceso detenido"
-```
-
-```salida
-✓ Outbox: pedido creado
-✓ Outbox: evento PedidoCreado en la misma transacción
-✓ Idempotencia: duplicado ignorado
-✓ Saga: compensación libera al conductor
-✓ Contrato Expand: monto y valorCentavos conviven
---- Prueba de caos: detener el proceso ---
-✓ Caos: con el servicio caído curl falla (connection refused)
-✓ Recuperación: el servicio vuelve a responder
-✓ Auditoría completada y proceso detenido
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta el flujo completo de `scripts/verify-reparto-ms.sh`. **Debes ver:** la línea `✓ Caos: con el servicio caído curl falla` seguida de `✓ Recuperación: el servicio vuelve a responder` y `exit=0`.
-2. Comprueba que `trap 'kill "${PID:-0}" 2>/dev/null || true' EXIT` limpia siempre el proceso aunque ocurra un error en mitad del script.
-3. **Si no ves eso:** revisa con `ps` si quedó algún proceso Java anterior escuchando en ese puerto.
-
----
-
-### Tema 5: Auditoría final de portafolio: ArchUnit, ADRs, observabilidad y CI · Experto · 20 min
-
-#### Explicación
-
-Un repositorio profesional de microservicios no se defiende diciendo «en mi máquina compila». Al cerrar **`reparto-ms`**, cualquier revisor técnico evaluará cuatro evidencias objetivas dentro del propio Git:
-1. Pruebas automatizadas rápidas más **ArchUnit 1.4.1** garantizando capas limpias en Java 25.
-2. Decisiones arquitectónicas trazables en **`docs/adr/`** y diagrama **C4** en Mermaid.
-3. Observabilidad real (`traceparent`, métricas acotadas por lista cerrada y política FinOps de *Tail Sampling*).
-4. Un script reproducible de verificación en vivo (`verify-reparto-ms.sh`) que arranque, pruebe flujo + caos y deje limpio el entorno.
-
-#### Ejemplos
-
-**Recorrido interactivo — pasar de un repositorio básico a un portafolio auditable:**
-
-```animacion
-ms15-auditoria-cierre
-```
-
-```bash
-./gradlew test bootJar --no-daemon -q && bash scripts/verify-reparto-ms.sh
-```
-
-```salida
-✓ Outbox: pedido creado
-✓ Outbox: evento PedidoCreado en la misma transacción
-✓ Idempotencia: duplicado ignorado
-✓ Saga: compensación libera al conductor
-✓ Contrato Expand: monto y valorCentavos conviven
-✓ Caos: con el servicio caído curl falla (connection refused)
-✓ Recuperación: el servicio vuelve a responder
-✓ Auditoría completada y proceso detenido
-```
-
-#### Comprueba que funciona
-
-1. Clona o prueba tu repositorio desde un directorio limpio ejecutando `./gradlew test bootJar` y tu script de verificación. **Debes ver:** todo pasa sin pasos manuales ocultos.
-2. Revisa `git status` y `.gitignore` para confirmar que no subiste llaves privadas (`.key`), contraseñas reales ni archivos temporales.
-3. **Si no ves eso:** añade `*.key` y archivos `.env` locales a `.gitignore` antes de hacer push.
-
----
-
-### Tema 6: El error más común: exponer puertos internos saltándose el API Gateway · Experto · 15 min
-
-#### Explicación
-
-El descuido final más frecuente al llevar `compose.yaml` a un servidor es dejar `ports: ["8082:8082"]` en `pedidos-service` o `8081:8081` en `conductores-service` por comodidad de pruebas locales. En cuanto publicas esos puertos, cualquiera puede saltarse el `gateway-service`: burla el *Rate Limiting* con Redis, evita las políticas CORS centralizadas y entra directo a los servicios internos.
-
-La regla de producción es estricta: solo `gateway-service` publica `ports`; todo microservicio interno usa exclusivamente `expose` dentro de la red privada y valida además su propio JWT (Zero-Trust).
-
-#### Ejemplos
-
-**Recorrido interactivo — auditar puertos publicados antes de desplegar:**
-
-```animacion
-ms15-orquestacion
-```
-
-```bash
-grep -n "ports:" compose.yaml
-```
-
-```salida
-      - "127.0.0.1:8080:8080"
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `grep -n "ports:" compose.yaml`. **Debes ver:** únicamente el puerto de `gateway-service` (y nunca los servicios internos hacia `0.0.0.0`).
-2. Verifica que `docker compose down -v` apaga y limpia los volúmenes temporales tras tus pruebas.
-3. **Si no ves eso:** reemplaza `ports:` por `expose:` en los servicios internos de `compose.yaml`.
-
-**Rompe y comprueba (2 min — aprende provocando el fallo):**
-
-1. **Predice:** si en `compose.yaml` reemplazas `expose: ["8082"]` en `pedidos-service` por `ports: ["8082:8082"]` y alguien lanza 1.000 peticiones directas a `http://tu-servidor:8082/pedidos`, ¿aplicará el `RequestRateLimiter` de Redis configurado en `gateway-service`?
-2. **Comprueba:** el tráfico directo al puerto `8082` esquiva por completo a `gateway-service` y su límite `429 Too Many Requests`; mantén `pedidos-service` solo con `expose: ["8082"]` en la red privada.
-
-**Para ir más allá:** consulta la guía oficial de [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) y la colección de patrones [Microservices.io](https://microservices.io/patterns/index.html).
-
+Construye una **segunda** proyección a partir del mismo log: una vista de facturación que sume el `monto` de los `PedidoCreado`. Verás que ambos modelos de lectura coexisten sobre el mismo log, cada uno con su forma. Esa es la ventaja de CQRS: tantas vistas de lectura como necesites, todas derivadas de la única fuente de verdad.
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
-id: ms20-chaos
-pregunta: Una "prueba de caos" (chaos testing) consiste en...
-opciones:
-- Escribir código desordenado
-- [x] Inyectar fallos a propósito (matar un servicio, cortar la red) para verificar que el sistema resiste
-- Borrar la base de datos
-- Desplegar sin pruebas
-pista: Romper a propósito para aprender antes de que pase en serio.
-paso: Un sistema puede parecer resiliente sin haberlo comprobado.
-paso: El caos inyecta fallos controlados para validar la resiliencia real.
+id: ms20-plegar
+pregunta: En Event Sourcing, si el log tiene 3 eventos (Creado, Pagado, Enviado), ¿cuántos eventos se recorren para reconstruir el estado actual?
+respuesta: 3
+tolerancia: 0
+paso: El estado no se guarda: se calcula plegando el log completo desde el inicio.
+paso: Se aplican los 3 eventos en orden. Respuesta: 3.
 ```
 
 ```practica
-id: ms20-resumen
-pregunta: Tras todo el curso, ¿qué hace que reparto-ms sea resiliente ante la caída de un servicio dependiente?
-opciones:
-- Tener más CPU
-- [x] La suma de timeouts, circuit breakers, reintentos y comunicación asíncrona donde aplica
-- Un solo servicio grande
-- No tener pruebas
-pista: Varias técnicas combinadas, no una sola.
-paso: Ninguna técnica sola basta ante fallos distribuidos.
-paso: Timeouts, cortacircuitos, reintentos y eventos juntos dan la resiliencia.
+id: ms20-corregir
+pregunta: En Event Sourcing, para corregir un pedido que quedó mal, ¿se modifica el evento viejo o se agrega un evento nuevo compensatorio?
+texto: se agrega un evento nuevo
+texto: agregar un evento nuevo
+texto: evento nuevo
+texto: evento compensatorio
+paso: El log es append-only: los eventos del pasado son inmutables.
+paso: La corrección se hace agregando un evento compensatorio, nunca reescribiendo el pasado.
 ```
+
+## Qué sigue
+
+En el **Módulo 21** llevas `reparto-ms` a producción con prueba de caos, ya con la opción de conservar la historia completa (Event Sourcing) y servir lecturas a medida (CQRS).

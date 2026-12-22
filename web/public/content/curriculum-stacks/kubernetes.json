@@ -994,13 +994,43 @@
    "id": "19",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "CRDs: un tipo de recurso propio en la API",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 1,
+      "fragment": "tema-1-crds-un-tipo-de-recurso-propio-en-la-api"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Operators: reconciliar el estado deseado",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 2,
+      "fragment": "tema-2-operators-reconciliar-el-estado-deseado"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "kind": "current",
+   "title": null,
    "topicCount": 4,
    "topics": [
     {
      "title": "La arquitectura y la base de datos",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "20",
       "order": 1,
       "fragment": "tema-1-la-arquitectura-y-la-base-de-datos"
      },
@@ -1011,7 +1041,7 @@
      "title": "La API y la entrada HTTP",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "20",
       "order": 2,
       "fragment": "tema-2-la-api-y-la-entrada-http"
      },
@@ -1022,7 +1052,7 @@
      "title": "Endurecer para producción: red, escalado y presupuesto",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "20",
       "order": 3,
       "fragment": "tema-3-endurecer-para-produccion-red-escalado-y-presupuesto"
      },
@@ -1033,7 +1063,7 @@
      "title": "Operar: actualizar sin cortes, copias de seguridad y caídas",
      "status": "actual",
      "current": {
-      "module": "19",
+      "module": "20",
       "order": 4,
       "fragment": "tema-4-operar-actualizar-sin-cortes-copias-de-seguridad-y-caidas"
      },

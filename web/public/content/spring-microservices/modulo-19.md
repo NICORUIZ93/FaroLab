@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 18: Integración de pasarela de pago en `pagos-service`](/curso/spring-microservices/18).
 
-**Sigues con:** [Módulo 20: Proyecto final: `reparto-ms` en producción y prueba de caos](/curso/spring-microservices/20).
+**Sigues con:** [Módulo 20: Event Sourcing y CQRS](/curso/spring-microservices/20).
 
 En el módulo anterior conectaste `pagos-service` a una pasarela externa. Ese proveedor habla en su propio formato raro: montos en centavos, estados numéricos, nombres de campo ajenos. Si dejas que ese formato se cuele por todo tu código, cualquier cambio suyo te rompe en mil sitios. La **capa anticorrupción** (ACL, *Anti-Corruption Layer*) es un patrón de diseño que pone un **único traductor** entre el sistema externo y tu modelo interno limpio.
 

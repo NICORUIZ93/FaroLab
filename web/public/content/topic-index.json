@@ -2742,6 +2742,26 @@
     ],
     "14": [
       {
+        "title": "VPC con subred pública y privada",
+        "fragment": "tema-1-vpc-con-subred-publica-y-privada"
+      },
+      {
+        "title": "Grupos de seguridad: permitir solo lo necesario",
+        "fragment": "tema-2-grupos-de-seguridad-permitir-solo-lo-necesario"
+      }
+    ],
+    "15": [
+      {
+        "title": "ECS: una definición de tarea para tu contenedor",
+        "fragment": "tema-1-ecs-una-definicion-de-tarea-para-tu-contenedor"
+      },
+      {
+        "title": "Fargate: ejecutar la tarea sin administrar servidores",
+        "fragment": "tema-2-fargate-ejecutar-la-tarea-sin-administrar-servidores"
+      }
+    ],
+    "16": [
+      {
         "title": "El diseño y la base de datos y colas",
         "fragment": "tema-1-el-diseno-y-la-base-de-datos-y-colas"
       },
@@ -5660,6 +5680,16 @@
     ],
     "19": [
       {
+        "title": "CRDs: un tipo de recurso propio en la API",
+        "fragment": "tema-1-crds-un-tipo-de-recurso-propio-en-la-api"
+      },
+      {
+        "title": "Operators: reconciliar el estado deseado",
+        "fragment": "tema-2-operators-reconciliar-el-estado-deseado"
+      }
+    ],
+    "20": [
+      {
         "title": "La arquitectura y la base de datos",
         "fragment": "tema-1-la-arquitectura-y-la-base-de-datos"
       },
@@ -7773,6 +7803,16 @@
       }
     ],
     "20": [
+      {
+        "title": "Event Sourcing: el estado es la suma de los eventos",
+        "fragment": "tema-1-event-sourcing-el-estado-es-la-suma-de-los-eventos"
+      },
+      {
+        "title": "CQRS: separar el modelo de escritura del de lectura",
+        "fragment": "tema-2-cqrs-separar-el-modelo-de-escritura-del-de-lectura"
+      }
+    ],
+    "21": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"

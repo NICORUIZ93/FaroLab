@@ -99,6 +99,7 @@ import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { MS18_COBRO_IDEMPOTENTE, MS18_WEBHOOK_FIRMADO, MS18_CONCILIACION } from './codigo-vivo/microservicios-18';
 import { MS19_MODELO_FILTRADO, MS19_ADAPTADOR, MS19_FRONTERA } from './codigo-vivo/microservicios-19';
+import { MS20_EVENT_SOURCING, MS20_CQRS } from './codigo-vivo/spring-microservices-20';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
@@ -209,6 +210,7 @@ import { KM16_BASE, KM16_COMPONENTES, KM16_GENERADORES, KM16_OVERLAYS } from './
 import { KM17_DEBUG, KM17_DIAGNOSTICO, KM17_METRICAS, KM17_REGISTROS } from './codigo-vivo/kubernetes-m17';
 import { KM18_APPLICATION, KM18_CICLO, KM18_INSTALAR, KM18_REVERTIR } from './codigo-vivo/kubernetes-m18';
 import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/kubernetes-m19';
+import { KM19OP_CRD, KM19OP_OPERATOR } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
 import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
@@ -224,6 +226,8 @@ import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMER
 import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './codigo-vivo/cloud-m12';
 import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
 import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './codigo-vivo/cloud-m14';
+import { CL14_VPC_SUBREDES, CL14_VPC_SG } from './codigo-vivo/cloud-m14-vpc';
+import { CL15_ECS_TAREA, CL15_ECS_FARGATE } from './codigo-vivo/cloud-m15-ecs';
 import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00_OWNERSHIP, IOS00_STRUCT_CLASS } from './codigo-vivo/ios-m00';
 import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, IOS01_VIEW_COMPOSICION } from './codigo-vivo/ios-m01';
 import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from './codigo-vivo/ios-m02';
@@ -960,6 +964,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms19-modelo-filtrado': { title: ANIMATION_TITLES['ms19-modelo-filtrado'], component: CodigoVivoComponent, inputs: { config: MS19_MODELO_FILTRADO } },
   'ms19-adaptador': { title: ANIMATION_TITLES['ms19-adaptador'], component: CodigoVivoComponent, inputs: { config: MS19_ADAPTADOR } },
   'ms19-frontera': { title: ANIMATION_TITLES['ms19-frontera'], component: CodigoVivoComponent, inputs: { config: MS19_FRONTERA } },
+  'ms20-event-sourcing': { title: ANIMATION_TITLES['ms20-event-sourcing'], component: CodigoVivoComponent, inputs: { config: MS20_EVENT_SOURCING } },
+  'ms20-cqrs': { title: ANIMATION_TITLES['ms20-cqrs'], component: CodigoVivoComponent, inputs: { config: MS20_CQRS } },
   'anm-transiciones': { title: ANIMATION_TITLES['anm-transiciones'], component: CodigoVivoComponent, inputs: { config: ANM_TRANSICIONES } },
   'anm-enter-leave': { title: ANIMATION_TITLES['anm-enter-leave'], component: CodigoVivoComponent, inputs: { config: ANM_ENTER_LEAVE } },
   'anm-keyframes': { title: ANIMATION_TITLES['anm-keyframes'], component: CodigoVivoComponent, inputs: { config: ANM_KEYFRAMES } },
@@ -1333,6 +1339,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-api': { title: ANIMATION_TITLES['km19-api'], component: CodigoVivoComponent, inputs: { config: KM19_API } },
   'km19-produccion': { title: ANIMATION_TITLES['km19-produccion'], component: CodigoVivoComponent, inputs: { config: KM19_PRODUCCION } },
   'km19-operar': { title: ANIMATION_TITLES['km19-operar'], component: CodigoVivoComponent, inputs: { config: KM19_OPERAR } },
+  'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
+  'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'fl00-primer-servicio': { title: ANIMATION_TITLES['fl00-primer-servicio'], component: CodigoVivoComponent, inputs: { config: FL00_PRIMER_SERVICIO } },
   'fl00-credenciales': { title: ANIMATION_TITLES['fl00-credenciales'], component: CodigoVivoComponent, inputs: { config: FL00_CREDENCIALES } },
   'fl00-compose': { title: ANIMATION_TITLES['fl00-compose'], component: CodigoVivoComponent, inputs: { config: FL00_COMPOSE } },
@@ -1393,6 +1401,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl14-funciones': { title: ANIMATION_TITLES['fl14-funciones'], component: CodigoVivoComponent, inputs: { config: FL14_FUNCIONES } },
   'fl14-api': { title: ANIMATION_TITLES['fl14-api'], component: CodigoVivoComponent, inputs: { config: FL14_API } },
   'fl14-observabilidad': { title: ANIMATION_TITLES['fl14-observabilidad'], component: CodigoVivoComponent, inputs: { config: FL14_OBSERVABILIDAD } },
+  'cl14-vpc-subredes': { title: ANIMATION_TITLES['cl14-vpc-subredes'], component: CodigoVivoComponent, inputs: { config: CL14_VPC_SUBREDES } },
+  'cl14-vpc-sg': { title: ANIMATION_TITLES['cl14-vpc-sg'], component: CodigoVivoComponent, inputs: { config: CL14_VPC_SG } },
+  'cl15-ecs-tarea': { title: ANIMATION_TITLES['cl15-ecs-tarea'], component: CodigoVivoComponent, inputs: { config: CL15_ECS_TAREA } },
+  'cl15-ecs-fargate': { title: ANIMATION_TITLES['cl15-ecs-fargate'], component: CodigoVivoComponent, inputs: { config: CL15_ECS_FARGATE } },
   'ios00-opcionales': { title: ANIMATION_TITLES['ios00-opcionales'], component: CodigoVivoComponent, inputs: { config: IOS00_OPCIONALES } },
   'ios00-struct-class': { title: ANIMATION_TITLES['ios00-struct-class'], component: CodigoVivoComponent, inputs: { config: IOS00_STRUCT_CLASS } },
   'ios00-enum-protocolo': { title: ANIMATION_TITLES['ios00-enum-protocolo'], component: CodigoVivoComponent, inputs: { config: IOS00_ENUM_PROTOCOLO } },

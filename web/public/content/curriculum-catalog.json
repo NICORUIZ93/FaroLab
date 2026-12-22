@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1816,
+  "currentTopics": 1824,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1816,
+  "provisionalTopics": 1824,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -744,12 +744,12 @@
    "id": "cloud",
    "asset": "content/curriculum-stacks/cloud.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 58,
+   "currentTopicCount": 62,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 58,
-   "moduleCount": 15,
+   "topicCount": 62,
+   "moduleCount": 17,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -840,6 +840,18 @@
     },
     {
      "id": "14",
+     "kind": "current",
+     "title": null,
+     "topicCount": 2
+    },
+    {
+     "id": "15",
+     "kind": "current",
+     "title": null,
+     "topicCount": 2
+    },
+    {
+     "id": "16",
      "kind": "current",
      "title": null,
      "topicCount": 4
@@ -1974,12 +1986,12 @@
    "id": "kubernetes",
    "asset": "content/curriculum-stacks/kubernetes.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 80,
+   "currentTopicCount": 82,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 80,
-   "moduleCount": 20,
+   "topicCount": 82,
+   "moduleCount": 21,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2100,6 +2112,12 @@
     },
     {
      "id": "19",
+     "kind": "current",
+     "title": null,
+     "topicCount": 2
+    },
+    {
+     "id": "20",
      "kind": "current",
      "title": null,
      "topicCount": 4
@@ -2728,12 +2746,12 @@
    "id": "spring-microservices",
    "asset": "content/curriculum-stacks/spring-microservices.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 123,
+   "currentTopicCount": 125,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 123,
-   "moduleCount": 21,
+   "topicCount": 125,
+   "moduleCount": 22,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2860,6 +2878,12 @@
     },
     {
      "id": "20",
+     "kind": "current",
+     "title": null,
+     "topicCount": 2
+    },
+    {
+     "id": "21",
      "kind": "current",
      "title": null,
      "topicCount": 6
