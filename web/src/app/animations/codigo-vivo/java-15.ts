@@ -156,3 +156,72 @@ export const J15_PUENTE_SPRING: LiveCodeConfig = {
     },
   ],
 };
+
+export const J15_SLF4J_NIVELES: LiveCodeConfig = {
+  title: 'Logging con SLF4J: niveles en vez de System.out.println',
+  steps: [
+    {
+      caption: 'Error típico: registrar con System.out.println. No tiene niveles, no se puede silenciar en producción ni redirigir a un archivo.',
+      files: [{
+        name: 'PedidoService.java',
+        code: 'public void crear(long monto) {\n  // MAL: siempre imprime, sin nivel ni control\n  System.out.println("creando pedido monto=" + monto);\n  System.out.println("DEBUG estado interno=" + estado);\n}',
+      }],
+      active: 'PedidoService.java',
+      output: {
+        cmd: 'en produccion',
+        lines: ['\u2718 el detalle de DEBUG inunda la consola y no se puede apagar sin recompilar'],
+      },
+    },
+    {
+      caption: 'Solución: SLF4J como fachada + niveles (debug/info/warn/error). Con el nivel raíz en INFO, el debug no sale sin tocar el código.',
+      files: [{
+        name: 'PedidoService.java',
+        code: 'import org.slf4j.*;\nstatic final Logger log = LoggerFactory.getLogger("pedidos");\n\npublic void crear(long monto) {\n  log.debug("estado interno={}", estado); // NO sale con nivel INFO\n  log.info("servicio arrancado puerto=8080");\n  log.info("pedido recibido monto={}", monto);\n}',
+      }],
+      active: 'PedidoService.java',
+      output: {
+        cmd: 'java -cp ... (root level=info)',
+        lines: [
+          '10:30:00 INFO  pedidos - servicio arrancado puerto=8080',
+          '10:30:00 INFO  pedidos - pedido recibido monto=45000',
+          '(la línea debug no aparece: el nivel raíz es INFO)',
+        ],
+      },
+    },
+  ],
+};
+
+export const J15_MDC_CONTEXTO: LiveCodeConfig = {
+  title: 'MDC: adjuntar contexto (pedidoId) a cada línea de log',
+  steps: [
+    {
+      caption: 'Problema: con muchos pedidos en paralelo, "pedido recibido" no dice de CUÁL pedido. Imposible seguir una traza.',
+      files: [{
+        name: 'PedidoService.java',
+        code: 'log.info("pedido recibido monto={}", monto);\nlog.error("fallo al parsear monto", e);\n// ¿de qué pedido? no hay forma de saberlo',
+      }],
+      active: 'PedidoService.java',
+      output: {
+        cmd: 'dos pedidos a la vez',
+        lines: ['\u2718 las líneas se mezclan y no se puede reconstruir qué pasó con P-100'],
+      },
+    },
+    {
+      caption: 'Solución: MDC.put("pedidoId", id) mete el id en el contexto del hilo; el patrón %X{pedidoId} lo imprime en cada línea. Al terminar, MDC.clear().',
+      files: [{
+        name: 'PedidoService.java',
+        code: 'import org.slf4j.MDC;\nMDC.put("pedidoId", "P-100");\nlog.info("pedido recibido monto={}", 45000);\ntry { Integer.parseInt("x"); }\ncatch (Exception e) { log.error("fallo al parsear monto", e); }\nMDC.clear();\nlog.warn("sin pedidoId en contexto");',
+      }],
+      active: 'PedidoService.java',
+      output: {
+        cmd: 'patrón: %-5level [%X{pedidoId:-sin-ctx}] %logger - %msg',
+        lines: [
+          '10:30:00 INFO  [P-100] pedidos - pedido recibido monto=45000',
+          '10:30:00 ERROR [P-100] pedidos - fallo al parsear monto',
+          'java.lang.NumberFormatException: For input string: "x"',
+          '10:30:00 WARN  [sin-ctx] pedidos - sin pedidoId en contexto',
+        ],
+      },
+    },
+  ],
+};

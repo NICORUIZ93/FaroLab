@@ -973,13 +973,43 @@
    "id": "15",
    "kind": "current",
    "title": null,
+   "topicCount": 2,
+   "topics": [
+    {
+     "title": "SLF4J y niveles: registrar en vez de imprimir",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 1,
+      "fragment": "tema-1-slf4j-y-niveles-registrar-en-vez-de-imprimir"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "MDC: contexto por petición para seguir una traza",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 2,
+      "fragment": "tema-2-mdc-contexto-por-peticion-para-seguir-una-traza"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "kind": "current",
+   "title": null,
    "topicCount": 5,
    "topics": [
     {
      "title": "Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "16",
       "order": 1,
       "fragment": "tema-1-arquitectura-limpia-de-tienda-aurora-dominio-inmutable-puertos-e-infraestructura"
      },
@@ -990,7 +1020,7 @@
      "title": "Persistencia transaccional H2 y control concurrente de inventario sin sobreventa",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "16",
       "order": 2,
       "fragment": "tema-2-persistencia-transaccional-h2-y-control-concurrente-de-inventario-sin-sobreventa"
      },
@@ -1001,7 +1031,7 @@
      "title": "API HTTP nativa (HttpServer) y prueba en caliente con curl y HttpClient",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "16",
       "order": 3,
       "fragment": "tema-3-api-http-nativa-httpserver-y-prueba-en-caliente-con-curl-y-httpclient"
      },
@@ -1012,7 +1042,7 @@
      "title": "Calidad verificable: batería JUnit 5 + Mockito, JAR ejecutable (jar --main-class) y jlink",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "16",
       "order": 4,
       "fragment": "tema-4-calidad-verificable-bateria-junit-5-mockito-jar-ejecutable-jar-main-class-y-jlink"
      },
@@ -1023,7 +1053,7 @@
      "title": "Diagnóstico en producción con jcmd y puente directo hacia Spring Boot",
      "status": "actual",
      "current": {
-      "module": "15",
+      "module": "16",
       "order": 5,
       "fragment": "tema-5-diagnostico-en-produccion-con-jcmd-y-puente-directo-hacia-spring-boot"
      },

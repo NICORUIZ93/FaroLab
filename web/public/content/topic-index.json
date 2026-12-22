@@ -5284,6 +5284,16 @@
     ],
     "15": [
       {
+        "title": "SLF4J y niveles: registrar en vez de imprimir",
+        "fragment": "tema-1-slf4j-y-niveles-registrar-en-vez-de-imprimir"
+      },
+      {
+        "title": "MDC: contexto por petición para seguir una traza",
+        "fragment": "tema-2-mdc-contexto-por-peticion-para-seguir-una-traza"
+      }
+    ],
+    "16": [
+      {
         "title": "Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura",
         "fragment": "tema-1-arquitectura-limpia-de-tienda-aurora-dominio-inmutable-puertos-e-infraestructura"
       },
@@ -7213,6 +7223,16 @@
       }
     ],
     "27": [
+      {
+        "title": "Migraciones versionadas: adiós a ddl-auto=update",
+        "fragment": "tema-1-migraciones-versionadas-adios-a-ddl-auto-update"
+      },
+      {
+        "title": "Despliegues idempotentes: migrar dos veces no rompe nada",
+        "fragment": "tema-2-despliegues-idempotentes-migrar-dos-veces-no-rompe-nada"
+      }
+    ],
+    "28": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"

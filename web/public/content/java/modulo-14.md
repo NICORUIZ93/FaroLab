@@ -4,7 +4,7 @@
 
 **Vienes de:** [Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader](/curso/java/13).
 
-**Sigues con:** [Módulo 15: Proyecto final integrador: Tienda Aurora de cero a producción](/curso/java/15).
+**Sigues con:** [Módulo 15: Logging profesional con SLF4J y Logback](/curso/java/15).
 
 ## Aprende construyendo
 

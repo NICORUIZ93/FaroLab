@@ -8,7 +8,7 @@
 
 **Vienes de:** [Módulo 25: MapStruct: convertir objetos internos en respuestas HTTP sin escribir cada campo](/curso/spring-boot/25).
 
-**Sigues con:** [Módulo 27: Proyecto final](/curso/spring-boot/27).
+**Sigues con:** [Módulo 27: Migraciones de base de datos con Flyway](/curso/spring-boot/27).
 
 ## Aprende construyendo
 

@@ -116,11 +116,13 @@ import { J11_HTTPCLIENT_JSON, J11_HTTPCLIENT_PARALELO, J11_HTTPCLIENT_TIMEOUTS, 
 import { J12_BUILDER_INVARIANTES, J12_DECORATOR, J12_EVOLUCION_API, J12_STRATEGY_FACTORY, J12_SUPERFICIE_PUBLICA } from './codigo-vivo/java-12';
 import { J13_JPMS_MODULE_INFO, J13_JPMS_MODULE_PATH, J13_PLUGIN_CALIENTE, J13_SERVICELOADER } from './codigo-vivo/java-13';
 import { J14_GC_JIT, J14_JCMD_SIGTERM, J14_JFR_PROFILING, J14_JLINK_APPCDS, J14_JMH_BENCHMARK, J14_JVM_MEMORIA } from './codigo-vivo/java-14';
+import { J15_SLF4J_NIVELES, J15_MDC_CONTEXTO } from './codigo-vivo/java-15';
 import { J15_ARQUITECTURA_CAPAS, J15_CONCURRENCIA_H2, J15_HTTP_CALIENTE, J15_JAR_CALIDAD, J15_PUENTE_SPRING } from './codigo-vivo/java-15';
 import { SB23_OPENAPI_ALTA, SB23_OPENAPI_ERRORES, SB23_OPENAPI_JWT, SB23_OPENAPI_SCHEMA, SB23_OPENAPI_VIVO } from './codigo-vivo/spring-boot-23-openapi';
 import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_RECORD, SB24_LOMBOK_SEGURAS } from './codigo-vivo/spring-boot-24-lombok';
 import { SB25_MAPSTRUCT_IMPL, SB25_MAPSTRUCT_MAPPER, SB25_MAPSTRUCT_ORDEN, SB25_MAPSTRUCT_PORQUE, SB25_MAPSTRUCT_UNMAPPED } from './codigo-vivo/spring-boot-25-mapstruct';
 import { SB26_CALIDAD_CI, SB26_CALIDAD_VIVO, SB26_CHECKSTYLE, SB26_SONARQUBE, SB26_SPOTLESS } from './codigo-vivo/spring-boot-26-calidad';
+import { SB27_FLYWAY_VS_AUTODDL, SB27_FLYWAY_IDEMPOTENTE } from './codigo-vivo/spring-boot-27';
 import { FL00_COLECCIONES_FUNCIONES, FL00_HOLA_DART, FL00_NULL_SAFETY, FL00_VARIABLES_FINAL } from './codigo-vivo/flutter-00';
 import { FL01_CONST_COPYWITH, FL01_FUTURE_ASYNC, FL01_PRIMERA_APP_SCAFFOLD, FL01_SEALED_SWITCH } from './codigo-vivo/flutter-01';
 import { FL02_CONSTRAINTS_EXPANDED, FL02_LAYOUT_BUILDER, FL02_LISTVIEW_BUILDER, FL02_TARJETA_PRODUCTO } from './codigo-vivo/flutter-02';
@@ -1046,6 +1048,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j14-jfr-profiling': { title: ANIMATION_TITLES['j14-jfr-profiling'], component: CodigoVivoComponent, inputs: { config: J14_JFR_PROFILING } },
   'j14-jmh-benchmark': { title: ANIMATION_TITLES['j14-jmh-benchmark'], component: CodigoVivoComponent, inputs: { config: J14_JMH_BENCHMARK } },
   'j14-jlink-appcds': { title: ANIMATION_TITLES['j14-jlink-appcds'], component: CodigoVivoComponent, inputs: { config: J14_JLINK_APPCDS } },
+  'j15-slf4j-niveles': { title: ANIMATION_TITLES['j15-slf4j-niveles'], component: CodigoVivoComponent, inputs: { config: J15_SLF4J_NIVELES } },
+  'j15-mdc-contexto': { title: ANIMATION_TITLES['j15-mdc-contexto'], component: CodigoVivoComponent, inputs: { config: J15_MDC_CONTEXTO } },
   'j15-arquitectura-capas': { title: ANIMATION_TITLES['j15-arquitectura-capas'], component: CodigoVivoComponent, inputs: { config: J15_ARQUITECTURA_CAPAS } },
   'j15-concurrencia-h2': { title: ANIMATION_TITLES['j15-concurrencia-h2'], component: CodigoVivoComponent, inputs: { config: J15_CONCURRENCIA_H2 } },
   'j15-http-caliente': { title: ANIMATION_TITLES['j15-http-caliente'], component: CodigoVivoComponent, inputs: { config: J15_HTTP_CALIENTE } },
@@ -1071,6 +1075,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb26-checkstyle': { title: ANIMATION_TITLES['sb26-checkstyle'], component: CodigoVivoComponent, inputs: { config: SB26_CHECKSTYLE } },
   'sb26-sonarqube': { title: ANIMATION_TITLES['sb26-sonarqube'], component: CodigoVivoComponent, inputs: { config: SB26_SONARQUBE } },
   'sb26-calidad-vivo': { title: ANIMATION_TITLES['sb26-calidad-vivo'], component: CodigoVivoComponent, inputs: { config: SB26_CALIDAD_VIVO } },
+  'sb27-flyway-vs-autoddl': { title: ANIMATION_TITLES['sb27-flyway-vs-autoddl'], component: CodigoVivoComponent, inputs: { config: SB27_FLYWAY_VS_AUTODDL } },
+  'sb27-flyway-idempotente': { title: ANIMATION_TITLES['sb27-flyway-idempotente'], component: CodigoVivoComponent, inputs: { config: SB27_FLYWAY_IDEMPOTENTE } },
   'fl00-hola-dart': { title: ANIMATION_TITLES['fl00-hola-dart'], component: CodigoVivoComponent, inputs: { config: FL00_HOLA_DART } },
   'fl00-variables-final': { title: ANIMATION_TITLES['fl00-variables-final'], component: CodigoVivoComponent, inputs: { config: FL00_VARIABLES_FINAL } },
   'fl00-colecciones-funciones': { title: ANIMATION_TITLES['fl00-colecciones-funciones'], component: CodigoVivoComponent, inputs: { config: FL00_COLECCIONES_FUNCIONES } },
