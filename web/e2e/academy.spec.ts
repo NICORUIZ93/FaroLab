@@ -717,3 +717,30 @@ test('campo de direcciones: tocar un punto dibuja la solución que pasa por él'
   await expect(stage.locator('.sf-curve')).toHaveCount(1);
   await expect(stage.locator('.sf-readouts .wide dd')).toContainText('y = A·e^(x²/2), con A =');
 });
+
+test.describe('certificado de finalización', () => {
+  test('curso completo: muestra el certificado con datos y código de verificación', async ({ page }) => {
+    // Sembrar progreso 100% para docker (20 capítulos) y un nombre.
+    await page.evaluate(() => {
+      const mods = Array.from({ length: 20 }, (_, i) => i);
+      localStorage.setItem('farolab-progress-v2', JSON.stringify({ docker: { completedModules: mods, completedExercises: [], completedTopics: [] } }));
+      localStorage.setItem('farolab-student-name', 'Estudiante de Prueba');
+    });
+    await page.goto('/curso/docker/certificado');
+    await expect(page.locator('.cert-kicker')).toHaveText(/Certificado de finalización/i);
+    await expect(page.locator('.cert-name')).toHaveText(/Estudiante de Prueba/);
+    await expect(page.locator('.cert-course')).toContainText(/Docker/i);
+    await expect(page.locator('.cert-code')).toContainText(/FARO-DOC-/);
+    // Completo => sin marca de agua y botón de imprimir habilitado.
+    await expect(page.locator('.cert-watermark')).toHaveCount(0);
+    await expect(page.locator('.cc-print')).toBeEnabled();
+  });
+
+  test('curso sin completar: muestra vista previa con marca de agua y botón deshabilitado', async ({ page }) => {
+    await page.evaluate(() => localStorage.removeItem('farolab-progress-v2'));
+    await page.goto('/curso/linux/certificado');
+    await expect(page.locator('.cert-watermark')).toBeVisible();
+    await expect(page.locator('.cert-banner')).toContainText(/Vista previa/i);
+    await expect(page.locator('.cc-print')).toBeDisabled();
+  });
+});

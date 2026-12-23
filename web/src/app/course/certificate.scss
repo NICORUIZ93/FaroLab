@@ -1,0 +1,119 @@
+:host { display:block; }
+
+.cert-page{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---- Controles (pantalla) ---- */
+.cert-controls{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;
+  justify-content:space-between; margin-bottom:18px;
+}
+.cc-back{
+  color:var(--accent); text-decoration:none; font-weight:600; font-size:.95rem;
+  padding:8px 0; white-space:nowrap;
+}
+.cc-back:hover{ text-decoration:underline; }
+.cc-name{ display:flex; flex-direction:column; gap:5px; flex:1 1 280px; min-width:220px; }
+.cc-name span{ font-size:.8rem; color:var(--text-soft, #5b6b7a); font-weight:600; }
+.cc-name input{
+  padding:10px 12px; border:1px solid var(--border,#d7dee6); border-radius:10px;
+  font-size:1rem; background:var(--bg-elevated,#fff); color:inherit;
+}
+.cc-name input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+.cc-print{
+  padding:11px 18px; border:0; border-radius:10px; background:var(--accent);
+  color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; white-space:nowrap;
+}
+.cc-print:disabled{ opacity:.45; cursor:not-allowed; }
+
+.cert-banner{
+  background:#fbf3e2; border:1px solid #e8c275; color:#5a4213;
+  border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:.95rem;
+}
+.cert-banner a{ color:#8a5a00; font-weight:700; text-decoration:none; margin-left:6px; white-space:nowrap; }
+
+/* ---- Certificado ---- */
+.certificate{
+  background:#fcfbf7;
+  border-radius:8px;
+  box-shadow:0 12px 40px rgba(18,38,58,.16);
+  aspect-ratio: 1.414 / 1;           /* A4 apaisado */
+  width:100%;
+  padding:18px;
+}
+.cert-frame{
+  position:relative;
+  height:100%;
+  border:2px solid #12263a;
+  outline:1px solid #e8c275; outline-offset:6px;
+  border-radius:4px;
+  padding:5% 7%;
+  display:flex; flex-direction:column;
+  background:
+    radial-gradient(120% 120% at 50% -10%, #ffffff 0%, #fcfbf7 55%, #f6f1e6 100%);
+  overflow:hidden;
+}
+
+.cert-watermark{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size: clamp(40px, 9vw, 110px); font-weight:800; letter-spacing:.1em;
+  color:rgba(18,38,58,.07); transform:rotate(-22deg); pointer-events:none; user-select:none;
+}
+
+.cert-top{ display:flex; justify-content:center; }
+.cert-brand{ display:flex; align-items:center; gap:10px; }
+.cert-mark{ flex:0 0 auto; }
+.cb-name{ display:block; font-weight:800; color:#12263a; font-size:1.15rem; letter-spacing:.01em; line-height:1; }
+.cb-sub{ display:block; font-size:.68rem; color:#7c6a45; letter-spacing:.14em; text-transform:uppercase; margin-top:3px; }
+
+.cert-body{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2px; }
+.cert-kicker{
+  font-size: clamp(.9rem, 1.9vw, 1.15rem); letter-spacing:.34em; text-transform:uppercase;
+  color:#b08a3c; font-weight:700; margin:0 0 10px;
+}
+.cert-line{ font-family:Georgia,"Times New Roman",serif; font-style:italic; color:#4a5560; margin:4px 0; font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.cert-name{
+  font-family:Georgia,"Times New Roman",serif; font-weight:700;
+  font-size: clamp(1.7rem, 5vw, 3rem); color:#12263a; margin:8px 0 6px;
+  border-bottom:2px solid #e8c275; padding:0 .4em 6px; line-height:1.1;
+}
+.cert-course{
+  font-weight:800; font-size: clamp(1.1rem, 2.8vw, 1.7rem); color:#0e7c86; margin:8px 0 4px;
+}
+.cert-meta{ font-size: clamp(.75rem, 1.5vw, .95rem); color:#6a7682; margin:4px 0 0; }
+
+.cert-foot{
+  display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:auto;
+}
+.cf-block{ display:flex; flex-direction:column; gap:3px; min-width:120px; }
+.cf-right{ text-align:right; align-items:flex-end; }
+.cf-value{ font-size: clamp(.8rem,1.5vw,1rem); color:#12263a; font-weight:700; border-bottom:1px solid #b9c2cc; padding-bottom:4px; }
+.cf-sign{ font-family:Georgia,serif; font-style:italic; font-weight:700; border-bottom:0; }
+.cf-right .cf-value{ border-bottom:0; border-top:1px solid #b9c2cc; padding:4px 0 0; }
+.cf-label{ font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:#8a96a2; }
+.cf-seal{ flex:0 0 auto; }
+
+.cert-code{
+  position:absolute; bottom:10px; left:0; right:0; text-align:center;
+  font-size:.62rem; letter-spacing:.05em; margin:0; color:#98a2ad;
+}
+.cert-code b{ color:#5b6b7a; font-family:ui-monospace,Menlo,monospace; }
+
+.cert-missing{ max-width:520px; margin:80px auto; text-align:center; padding:0 20px; }
+.cert-missing .btn{ display:inline-block; margin-top:14px; padding:10px 18px; background:var(--accent); color:#fff; border-radius:10px; text-decoration:none; font-weight:700; }
+
+/* ---- Impresión ---- */
+@media print{
+  :host{ background:#fff; }
+  .cert-controls, .cert-banner{ display:none !important; }
+  .cert-page{ max-width:none; margin:0; padding:0; }
+  .certificate{
+    box-shadow:none; border-radius:0; width:100%; height:100vh;
+    aspect-ratio:auto; padding:0;
+  }
+  .cert-frame{ border-width:2px; }
+  @page{ size:A4 landscape; margin:10mm; }
+}

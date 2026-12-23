@@ -1,0 +1,81 @@
+<ng-container *ngIf="track() as t; else missing">
+  <div class="cert-page">
+
+    <!-- Controles (solo pantalla) -->
+    <div class="cert-controls">
+      <a class="cc-back" [routerLink]="['/curso', t.id]">← Volver al curso</a>
+      <label class="cc-name">
+        <span>Tu nombre en el certificado</span>
+        <input type="text" [ngModel]="name()" (ngModelChange)="updateName($event)"
+               placeholder="Escribe tu nombre completo" maxlength="80" autocomplete="name" />
+      </label>
+      <button type="button" class="cc-print" (click)="print()" [disabled]="!isComplete()">
+        Imprimir / Guardar PDF
+      </button>
+    </div>
+
+    <div class="cert-banner" *ngIf="!isComplete()">
+      Vista previa · llevas <strong>{{ percent() }} %</strong> del curso.
+      Complétalo al 100 % para emitir tu certificado.
+      <a [routerLink]="['/curso', t.id]">Seguir el curso →</a>
+    </div>
+
+    <!-- Certificado -->
+    <div class="certificate" [class.is-preview]="!isComplete()">
+      <div class="cert-frame">
+        <div class="cert-watermark" *ngIf="!isComplete()" aria-hidden="true">VISTA PREVIA</div>
+
+        <header class="cert-top">
+          <div class="cert-brand">
+            <svg class="cert-mark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+              <rect x="1" y="1" width="22" height="22" rx="5" fill="#12263a"/>
+              <path d="M7 8.5h10M7 12h10M7 15.5h7" stroke="#e8c275" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span class="cb-name">FaroLab</span>
+              <span class="cb-sub">Academia técnica en español</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <p class="cert-kicker">Certificado de finalización</p>
+          <p class="cert-line">Se otorga el presente certificado a</p>
+          <p class="cert-name">{{ displayName() }}</p>
+          <p class="cert-line">por haber completado satisfactoriamente el curso</p>
+          <p class="cert-course">{{ t.name }}</p>
+          <p class="cert-meta">{{ levelSpan() }} · {{ moduleCount() }} capítulos · {{ hours() }} horas de estudio</p>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="cf-block">
+            <span class="cf-value">{{ issueDateLabel() }}</span>
+            <span class="cf-label">Fecha de emisión · Bogotá, Colombia</span>
+          </div>
+          <div class="cf-seal" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="76" height="76">
+              <circle cx="40" cy="40" r="37" fill="none" stroke="#e8c275" stroke-width="2"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#e8c275" stroke-width="1" stroke-dasharray="2 3"/>
+              <path d="M40 18 L44.5 32 H59 L47 40.5 L51.5 54.5 L40 46 L28.5 54.5 L33 40.5 L21 32 H35.5 Z" fill="#e8c275"/>
+              <text x="40" y="72" text-anchor="middle" font-size="7" fill="#12263a" font-weight="700" letter-spacing="1">FaroLab</text>
+            </svg>
+          </div>
+          <div class="cf-block cf-right">
+            <span class="cf-value cf-sign">FaroLab</span>
+            <span class="cf-label">Dirección académica</span>
+          </div>
+        </footer>
+
+        <p class="cert-code">Código de verificación: <b>{{ verificationCode() }}</b></p>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #missing>
+  <div class="cert-missing">
+    <h1>Certificado no disponible</h1>
+    <p>No encontramos este curso.</p>
+    <a class="btn" routerLink="/">Volver al inicio</a>
+  </div>
+</ng-template>

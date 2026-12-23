@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Check, LucideAngularModule } from 'lucide-angular';
+import { Award, Check, LucideAngularModule } from 'lucide-angular';
 import { map } from 'rxjs';
 import { CourseModule, findTrack } from '../course-data';
 import { courseLevelLabel } from '../course-module.model';
@@ -27,7 +27,7 @@ interface ModuleGroup {
   styleUrl: './track-overview.scss',
 })
 export class TrackOverviewComponent {
-  readonly icons = { Check };
+  readonly icons = { Check, Award };
   readonly levelLabel = courseLevelLabel;
   readonly topicIndex = inject(TopicIndexService);
   readonly progressService = inject(ProgressService);

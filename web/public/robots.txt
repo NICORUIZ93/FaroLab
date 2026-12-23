@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://d4jurya40mi1o.cloudfront.net/sitemap.xml

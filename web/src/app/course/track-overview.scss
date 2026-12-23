@@ -183,3 +183,14 @@ lucide-icon { display: inline-grid; width: 16px; height: 16px; }
   .module-status { display: none; }
   .module-topics summary, .module-topic-list { padding-left: 16px; }
 }
+
+/* Acceso al certificado (solo visible al 100 %) */
+.cert-action{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:12px; padding:10px 16px;
+  background:#fbf3e2; color:#8a5a00; border:1px solid #e8c275;
+  border-radius:12px; font-weight:700; font-size:.92rem; text-decoration:none;
+  width:100%; justify-content:center;
+}
+.cert-action:hover{ background:#f7e9c9; }
+.cert-action lucide-icon{ width:18px; height:18px; display:inline-flex; }

@@ -21,6 +21,9 @@
             </a>
             <a class="secondary-action" [routerLink]="[]" fragment="module-list" (click)="scrollToModules($event)">Ver el contenido</a>
           </div>
+          <a class="cert-action" *ngIf="percent() === 100" [routerLink]="['/curso', t.id, 'certificado']">
+            <lucide-icon [img]="icons.Award" /> Descargar tu certificado
+          </a>
         </div>
       </div>
     </header>

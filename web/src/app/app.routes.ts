@@ -43,6 +43,11 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'curso/:trackId/certificado',
+    title: 'Certificado · FaroLab',
+    loadComponent: () => import('./course/certificate').then(m => m.CertificateComponent),
+  },
+  {
     path: 'curso/:trackId',
     loadComponent: () => import('./course/course-shell').then(m => m.CourseShellComponent),
     children: [

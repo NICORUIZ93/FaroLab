@@ -1,0 +1,17 @@
+{
+  "name": "FaroLab · Academia técnica en español",
+  "short_name": "FaroLab",
+  "description": "Academia técnica en español: Java, Spring, Angular, Flutter, Docker, Kubernetes, Linux, ingeniería y más, con práctica real y proyectos.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#12263a",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
