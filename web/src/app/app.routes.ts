@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./catalog/curriculum-library').then(m => m.CurriculumLibraryComponent),
   },
   {
+    path: 'repaso',
+    title: 'Repaso espaciado · FaroLab',
+    loadComponent: () => import('./catalog/review-page').then(m => m.ReviewPageComponent),
+  },
+  {
     path: 'temario/:stackId',
     loadComponent: () => import('./catalog/curriculum-library').then(m => m.CurriculumStackComponent),
   },

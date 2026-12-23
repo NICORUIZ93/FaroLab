@@ -101,7 +101,10 @@
         <div class="review-box" [class.is-empty]="!pendingReviews().length">
           <div class="review-top">
             <h2 class="review-head">Repaso y temario</h2>
-            <a class="review-link" routerLink="/temario">Temario →</a>
+            <span class="review-links">
+              <a class="review-link" routerLink="/repaso">Repaso →</a>
+              <a class="review-link" routerLink="/temario">Temario →</a>
+            </span>
           </div>
           @if (pendingReviews().length) {
             <p class="review-text">{{ pendingReviews().length }} {{ pendingReviews().length === 1 ? 'práctica pendiente' : 'prácticas pendientes' }} hoy:</p>

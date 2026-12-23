@@ -1,0 +1,45 @@
+<div class="review-page">
+  <header class="rp-head">
+    <a class="rp-back" routerLink="/">← Volver al inicio</a>
+    <h1>Repaso espaciado</h1>
+    <p class="rp-sub">Las prácticas que fallaste vuelven aquí para que las consolides. El sistema las reprograma a 1, 3 y 7 días.</p>
+    <div class="rp-stats">
+      <span><strong>{{ dueCount() }}</strong> para hoy</span>
+      <span><strong>{{ upcomingCount() }}</strong> programadas</span>
+      <span>Nivel {{ level().level }} · {{ level().name }}</span>
+      <span>Racha {{ streak() }} {{ streak() === 1 ? 'día' : 'días' }}</span>
+    </div>
+  </header>
+
+  <section class="rp-section" aria-labelledby="due-title">
+    <h2 id="due-title">Toca repasar hoy</h2>
+    @if (dueCount()) {
+      <div class="rp-group" *ngFor="let g of dueToday()">
+        <h3 class="rp-course">{{ g.courseName }}</h3>
+        <ul class="rp-list">
+          <li *ngFor="let item of g.items" class="rp-item is-due">
+            <a [routerLink]="['/curso', item.trackId, item.moduleId]" [fragment]="item.exerciseId">{{ item.label }}</a>
+            <span class="rp-meta">Capítulo {{ item.moduleId }}</span>
+            <button type="button" class="rp-x" aria-label="Quitar de repaso" (click)="dismiss(item)">×</button>
+          </li>
+        </ul>
+      </div>
+    } @else {
+      <p class="rp-empty">Nada pendiente para hoy. Vuelve mañana o practica un capítulo nuevo desde el <a routerLink="/">inicio</a>.</p>
+    }
+  </section>
+
+  <section class="rp-section" aria-labelledby="up-title" *ngIf="upcomingCount()">
+    <h2 id="up-title">Programadas para después</h2>
+    <div class="rp-group" *ngFor="let g of upcoming()">
+      <h3 class="rp-course">{{ g.courseName }}</h3>
+      <ul class="rp-list">
+        <li *ngFor="let item of g.items" class="rp-item">
+          <a [routerLink]="['/curso', item.trackId, item.moduleId]" [fragment]="item.exerciseId">{{ item.label }}</a>
+          <span class="rp-meta">Vuelve el {{ dueDateLabel(item) }}</span>
+          <button type="button" class="rp-x" aria-label="Quitar de repaso" (click)="dismiss(item)">×</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

@@ -592,3 +592,6 @@ lucide-icon { display: inline-grid; width: 16px; height: 16px; flex-shrink: 0; }
   .bento-hero { padding: 22px; }
   .paths-grid, .trace { grid-template-columns: 1fr; }
 }
+
+/* Enlaces del recuadro de repaso (Repaso + Temario) */
+.review-links{ display:inline-flex; gap:14px; align-items:center; }
