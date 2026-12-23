@@ -278,6 +278,8 @@ test('aprendizaje: presenta el proyecto integrador sin evaluación generada', as
   await expect(page.locator('body')).not.toContainText('XP');
   await expect(page.locator('.project-progress-card')).toContainText('Centro de control logístico');
   await expect(page.locator('.project-definition-of-done')).toBeAttached();
+  // count() no espera: sin esta línea puede contar 0 títulos si la lección aún se está cargando.
+  await expect(page.locator('h3.topic-heading').first()).toBeVisible();
   await expect(page.locator('.topic-step-navigation')).toHaveCount(
     await page.locator('h3.topic-heading').count(),
   );
