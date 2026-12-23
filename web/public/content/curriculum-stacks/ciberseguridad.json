@@ -607,26 +607,48 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Nube: identidad, mínimo privilegio y exposición",
+     "title": "Qué trae tu imagen: escaneo y prioridades",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 1,
-      "fragment": "tema-1-nube-identidad-minimo-privilegio-y-exposicion"
+      "fragment": "tema-1-que-trae-tu-imagen-escaneo-y-prioridades"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Contenedores: imágenes, secretos y superficie",
+     "title": "El secreto que creías borrado",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 2,
-      "fragment": "tema-2-contenedores-imagenes-secretos-y-superficie"
+      "fragment": "tema-2-el-secreto-que-creias-borrado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Limitar lo que el contenedor puede hacer",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 3,
+      "fragment": "tema-3-limitar-lo-que-el-contenedor-puede-hacer"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Permisos de nube: probar que no puede",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 4,
+      "fragment": "tema-4-permisos-de-nube-probar-que-no-puede"
      },
      "sources": [],
      "courseSources": []
@@ -637,15 +659,48 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
+     "title": "Los primeros minutos: evidencia volátil",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 1,
-      "fragment": "tema-1-respuesta-a-incidentes-picerl-preservacion-forense-y-capstone-purple-team"
+      "fragment": "tema-1-los-primeros-minutos-evidencia-volatil"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cadena de custodia: evidencia que resiste preguntas",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 2,
+      "fragment": "tema-2-cadena-de-custodia-evidencia-que-resiste-preguntas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Disco: recuperar lo borrado y ordenar el tiempo",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 3,
+      "fragment": "tema-3-disco-recuperar-lo-borrado-y-ordenar-el-tiempo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Capstone: contener, limpiar, recuperar e informar",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-capstone-contener-limpiar-recuperar-e-informar"
      },
      "sources": [],
      "courseSources": []

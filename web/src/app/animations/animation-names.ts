@@ -1252,4 +1252,12 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber13-wazuh': 'Wazuh: hechos sueltos que juntos cuentan una historia',
   'ciber13-sigma': 'Sigma: una detección, varios SIEM y una prueba',
   'ciber13-fail2ban': 'Fail2ban: bloquear sin dejarte fuera a ti',
+  'ciber16-escaneo': 'Trivy: cambiar la base corrige más que subir una librería',
+  'ciber16-secreto': 'Un secreto borrado sigue en la capa anterior',
+  'ciber16-ejecucion': 'Limitar lo que el contenedor puede hacer',
+  'ciber16-iam': 'IAM: probar también lo que NO puede',
+  'ciber17-volatil': 'Evidencia volátil: lo que se pierde al reiniciar',
+  'ciber17-custodia': 'Custodia: la huella detecta, la firma demuestra',
+  'ciber17-disco': 'Disco: borrar no es destruir',
+  'ciber17-cierre': 'Cerrar bien: limpiar a medias o reconstruir',
 };

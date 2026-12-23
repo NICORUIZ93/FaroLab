@@ -353,5 +353,54 @@
    "podman-compose(1)",
    "time=\""
   ]
+ },
+ "16": {
+  "antes": "docker compose -p aurora-nube down -t 1 >/dev/null 2>&1; true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved",
+   " graves, ",
+   "debian:",
+   "python-pkg:"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "17": {
+  "antes": "docker compose -p aurora-incidente down -t 1 >/dev/null 2>&1; true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved",
+   "(deleted)",
+   "date >> /tmp/latido"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
  }
 }

@@ -1706,18 +1706,38 @@
     ],
     "16": [
       {
-        "title": "Nube: identidad, mínimo privilegio y exposición",
-        "fragment": "tema-1-nube-identidad-minimo-privilegio-y-exposicion"
+        "title": "Qué trae tu imagen: escaneo y prioridades",
+        "fragment": "tema-1-que-trae-tu-imagen-escaneo-y-prioridades"
       },
       {
-        "title": "Contenedores: imágenes, secretos y superficie",
-        "fragment": "tema-2-contenedores-imagenes-secretos-y-superficie"
+        "title": "El secreto que creías borrado",
+        "fragment": "tema-2-el-secreto-que-creias-borrado"
+      },
+      {
+        "title": "Limitar lo que el contenedor puede hacer",
+        "fragment": "tema-3-limitar-lo-que-el-contenedor-puede-hacer"
+      },
+      {
+        "title": "Permisos de nube: probar que no puede",
+        "fragment": "tema-4-permisos-de-nube-probar-que-no-puede"
       }
     ],
     "17": [
       {
-        "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
-        "fragment": "tema-1-respuesta-a-incidentes-picerl-preservacion-forense-y-capstone-purple-team"
+        "title": "Los primeros minutos: evidencia volátil",
+        "fragment": "tema-1-los-primeros-minutos-evidencia-volatil"
+      },
+      {
+        "title": "Cadena de custodia: evidencia que resiste preguntas",
+        "fragment": "tema-2-cadena-de-custodia-evidencia-que-resiste-preguntas"
+      },
+      {
+        "title": "Disco: recuperar lo borrado y ordenar el tiempo",
+        "fragment": "tema-3-disco-recuperar-lo-borrado-y-ordenar-el-tiempo"
+      },
+      {
+        "title": "Capstone: contener, limpiar, recuperar e informar",
+        "fragment": "tema-4-capstone-contener-limpiar-recuperar-e-informar"
       }
     ]
   },
