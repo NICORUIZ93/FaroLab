@@ -459,15 +459,48 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Superficie mínima, hardening SSH/UFW, Lynis, Zero Trust y NIST CSF 2.0",
+     "title": "Línea base: medir antes de tocar con Lynis",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 1,
-      "fragment": "tema-1-superficie-minima-hardening-ssh-ufw-lynis-zero-trust-y-nist-csf-2-0"
+      "fragment": "tema-1-linea-base-medir-antes-de-tocar-con-lynis"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Endurecer SSH sin quedarte afuera",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 2,
+      "fragment": "tema-2-endurecer-ssh-sin-quedarte-afuera"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Firewall: denegar todo y abrir lo justo",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 3,
+      "fragment": "tema-3-firewall-denegar-todo-y-abrir-lo-justo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Zero Trust con mTLS y la medición final",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-zero-trust-con-mtls-y-la-medicion-final"
      },
      "sources": [],
      "courseSources": []

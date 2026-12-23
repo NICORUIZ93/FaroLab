@@ -172,7 +172,6 @@ import { CIBER3_AUDIT } from './codigo-vivo/ciberseguridad-m03';
 import { CIBER4_CRIPTO } from './codigo-vivo/ciberseguridad-m04';
 import { CIBER12_LOGS } from './codigo-vivo/ciberseguridad-m12';
 import { CIBER13_SIEM } from './codigo-vivo/ciberseguridad-m13';
-import { CIBER14_HARDENING } from './codigo-vivo/ciberseguridad-m14';
 import { CIBER15_CAPSTONE } from './codigo-vivo/ciberseguridad-m15';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
@@ -253,6 +252,7 @@ import { CIBER8_CVE, CIBER8_CVSS, CIBER8_PRIORIDAD } from './codigo-vivo/ciberse
 import { CIBER9_COMANDOS, CIBER9_CREDENCIALES, CIBER9_SQL } from './codigo-vivo/ciberseguridad-m09';
 import { CIBER10_INFORME, CIBER10_PERMISOS, CIBER10_SUDO } from './codigo-vivo/ciberseguridad-m10';
 import { CIBER11_HALLAZGO, CIBER11_RESUMEN, CIBER11_RETEST } from './codigo-vivo/ciberseguridad-m11';
+import { CIBER14_FIREWALL, CIBER14_LYNIS, CIBER14_MTLS, CIBER14_SSH } from './codigo-vivo/ciberseguridad-m14';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -308,7 +308,6 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber4-cripto': { title: ANIMATION_TITLES['ciber4-cripto'], component: CodigoVivoComponent, inputs: { config: CIBER4_CRIPTO } },
   'ciber12-logs': { title: ANIMATION_TITLES['ciber12-logs'], component: CodigoVivoComponent, inputs: { config: CIBER12_LOGS } },
   'ciber13-siem': { title: ANIMATION_TITLES['ciber13-siem'], component: CodigoVivoComponent, inputs: { config: CIBER13_SIEM } },
-  'ciber14-hardening': { title: ANIMATION_TITLES['ciber14-hardening'], component: CodigoVivoComponent, inputs: { config: CIBER14_HARDENING } },
   'ciber15-capstone': { title: ANIMATION_TITLES['ciber15-capstone'], component: CodigoVivoComponent, inputs: { config: CIBER15_CAPSTONE } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
@@ -1505,4 +1504,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber11-hallazgo': { title: ANIMATION_TITLES['ciber11-hallazgo'], component: CodigoVivoComponent, inputs: { config: CIBER11_HALLAZGO } },
   'ciber11-resumen': { title: ANIMATION_TITLES['ciber11-resumen'], component: CodigoVivoComponent, inputs: { config: CIBER11_RESUMEN } },
   'ciber11-retest': { title: ANIMATION_TITLES['ciber11-retest'], component: CodigoVivoComponent, inputs: { config: CIBER11_RETEST } },
+  'ciber14-lynis': { title: ANIMATION_TITLES['ciber14-lynis'], component: CodigoVivoComponent, inputs: { config: CIBER14_LYNIS } },
+  'ciber14-ssh': { title: ANIMATION_TITLES['ciber14-ssh'], component: CodigoVivoComponent, inputs: { config: CIBER14_SSH } },
+  'ciber14-firewall': { title: ANIMATION_TITLES['ciber14-firewall'], component: CodigoVivoComponent, inputs: { config: CIBER14_FIREWALL } },
+  'ciber14-mtls': { title: ANIMATION_TITLES['ciber14-mtls'], component: CodigoVivoComponent, inputs: { config: CIBER14_MTLS } },
 };

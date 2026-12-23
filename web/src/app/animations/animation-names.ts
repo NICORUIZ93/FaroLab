@@ -46,7 +46,6 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber4-cripto': 'Ciberseguridad: hash, Base64 y HMAC (SHA-256)',
   'ciber12-logs': 'Ciberseguridad: detectar fuerza bruta en logs',
   'ciber13-siem': 'Ciberseguridad: correlación SIEM y MITRE ATT&CK',
-  'ciber14-hardening': 'Ciberseguridad: auditar hardening SSH',
   'ciber15-capstone': 'Ciberseguridad: preservar evidencia forense con SHA-256',
   'campo-xy': 'Campo de direcciones de dy/dx = x·y',
   'ng-instalar': 'Angular: crear la aplicación en tu computador',
@@ -1243,4 +1242,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber11-hallazgo': 'Anatomía de un hallazgo completo',
   'ciber11-resumen': 'Resumen ejecutivo sin jerga',
   'ciber11-retest': 'Retest y tasa de cierre',
+  'ciber14-lynis': 'Lynis: medir la línea base y priorizar',
+  'ciber14-ssh': 'SSH: de contraseñas a solo llaves, sin quedarte afuera',
+  'ciber14-firewall': 'nftables: denegar por defecto y abrir lo justo',
+  'ciber14-mtls': 'Zero Trust con mTLS: identidad y permiso en cada petición',
 };

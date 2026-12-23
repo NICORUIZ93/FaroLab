@@ -1654,8 +1654,20 @@
     ],
     "14": [
       {
-        "title": "Superficie mínima, hardening SSH/UFW, Lynis, Zero Trust y NIST CSF 2.0",
-        "fragment": "tema-1-superficie-minima-hardening-ssh-ufw-lynis-zero-trust-y-nist-csf-2-0"
+        "title": "Línea base: medir antes de tocar con Lynis",
+        "fragment": "tema-1-linea-base-medir-antes-de-tocar-con-lynis"
+      },
+      {
+        "title": "Endurecer SSH sin quedarte afuera",
+        "fragment": "tema-2-endurecer-ssh-sin-quedarte-afuera"
+      },
+      {
+        "title": "Firewall: denegar todo y abrir lo justo",
+        "fragment": "tema-3-firewall-denegar-todo-y-abrir-lo-justo"
+      },
+      {
+        "title": "Zero Trust con mTLS y la medición final",
+        "fragment": "tema-4-zero-trust-con-mtls-y-la-medicion-final"
       }
     ],
     "15": [
