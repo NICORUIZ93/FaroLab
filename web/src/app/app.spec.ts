@@ -57,7 +57,9 @@ describe('App', () => {
     expect(text).toContain('Cloud Local — AWS con Floci');
     expect(text).toContain('Microservicios con Spring Boot');
     expect(text).toContain('Circuitos Eléctricos I (DC)');
-    expect(text).toContain('Para empezar');
+    // Sin progreso, el inicio muestra el hero de presentación (el visitante nuevo
+    // arranca desde aquí); la tarjeta «Para empezar» del bento aparece al tener avance.
+    expect(text).toContain('de cero a máster');
   });
 
   it('renders a clean educational lesson with progressive topics', async () => {
