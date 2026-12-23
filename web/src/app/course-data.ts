@@ -158,6 +158,3 @@ export const TRACKS: Track[] = [
 
 export const findTrack = (trackId: string): Track | undefined => TRACKS.find(t => t.id === trackId);
 
-/** Todos los cursos cuentan con logotipo SVG propio en public/brands/. */
-export const TRACKS_WITHOUT_LOGO = new Set<string>(['stack-aurora', 'mongodb', 'react']);
-export const trackLogo = (trackId: string): string | null => TRACKS_WITHOUT_LOGO.has(trackId) ? null : `brands/${trackId}.svg`;

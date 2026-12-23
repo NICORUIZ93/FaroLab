@@ -53,33 +53,3 @@ export const SHARED_ICONS = {
   ChevronDown, ChevronRight, Circle, CircleCheck, Command, Search, X,
 };
 
-/** Marcas tipográficas compactas y accesibles. Complementan a Lucide con una
- * identidad reconocible sin depender de fuentes de iconos o CDN externos. */
-export const TRACK_MARKS: Record<string, string> = {
-  'circuitos-i': 'DC',
-  'ecuaciones-diferenciales': 'y′',
-  'circuitos-ii': 'AC',
-  'electronica-i': 'e⁻',
-  'control-2': 'C2',
-  'electronica-potencia': 'PWM',
-  'fisica-em': 'ΦB',
-  'linux': '>_',
-  'sql': 'DB',
-  'java': 'J',
-  'spring-boot': 'S',
-  'clean-code': 'CC',
-  'angular': 'A',
-  'flutter': 'F',
-  'ios': '',
-  'ciberseguridad': '🛡',
-  'spring-microservices': 'µS',
-  'farologistica-360': '360',
-  'docker': 'D',
-  'kubernetes': 'K8s',
-  'cloud': '☁',
-  'matematicas-base': 'x²',
-  'algebra-lineal': 'Ax',
-  'calculo': '∫',
-  'senales-sistemas': '∿',
-  'control-1': 'Σ',
-};

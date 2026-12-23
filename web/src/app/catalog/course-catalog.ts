@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CloudCog, Search, BookOpen, ArrowUpRight, LucideAngularModule, LucideIconData, Moon, Play, Sun } from 'lucide-angular';
-import { TRACKS, trackLogo } from '../course-data';
+import { TRACKS } from '../course-data';
 import { TRACK_GUIDES } from '../track-guides';
 import { CommandPaletteService } from '../command-palette.service';
-import { TRACK_ICONS, TRACK_MARKS } from '../icon-registry';
+import { TRACK_ICONS } from '../icon-registry';
 import { ProgressService } from '../progress.service';
 import { ThemeService } from '../theme.service';
 import { TopicIndexService } from '../topic-index.service';
@@ -18,8 +18,6 @@ interface TrackCard {
   tagline: string;
   color: string;
   icon: LucideIconData;
-  mark: string;
-  logo: string | null;
   moduleCount: number;
   percent: number;
   totalHours: string;
@@ -74,8 +72,6 @@ export class CourseCatalogComponent {
         tagline: track.tagline,
         color: track.color,
         icon: TRACK_ICONS[track.icon],
-        mark: TRACK_MARKS[track.id],
-        logo: trackLogo(track.id),
         moduleCount: track.modules.length,
         percent: this.percentFor(track.id, track.modules.length),
         totalHours: this.totalHours(track.modules),
@@ -201,7 +197,7 @@ export class CourseCatalogComponent {
       const card = this.cards().find(candidate => candidate.id === next.trackId);
       return {
         label: 'Sigue donde ibas', title: next.module.title, course: card?.name ?? next.name,
-        mark: card?.mark ?? '', icon: card?.icon ?? this.icons.BookOpen, percent: card?.percent ?? 0, cover: this.coverFor(next.trackId),
+        icon: card?.icon ?? this.icons.BookOpen, percent: card?.percent ?? 0, cover: this.coverFor(next.trackId),
         cta: 'Continuar', link: ['/curso', next.trackId, next.module.id],
       };
     }
@@ -209,7 +205,7 @@ export class CourseCatalogComponent {
     if (!first) return null;
     return {
       label: 'Para empezar', title: first.name, course: `${first.moduleCount} capítulos, desde cero`,
-      mark: first.mark, icon: first.icon, percent: first.percent, cover: this.coverFor(first.id),
+      icon: first.icon, percent: first.percent, cover: this.coverFor(first.id),
       cta: 'Empezar', link: ['/curso', first.id, first.nextModuleId],
     };
   });
