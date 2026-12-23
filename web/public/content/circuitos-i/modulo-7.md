@@ -32,6 +32,8 @@ El **factor de amortiguamiento** \(\alpha\) (en Np/s) y la **frecuencia resonant
 \boxed{\text{Serie:}\;\; \alpha = \frac{R}{2L} \qquad \text{Paralelo:}\;\; \alpha = \frac{1}{2RC}} \qquad \boxed{\omega_0 = \frac{1}{\sqrt{LC}}\;\text{(ambos)}}
 \]
 
+![Circuito RLC serie: fuente, resistencia, inductor y capacitor en un solo lazo; produce una ecuación diferencial de segundo orden](/content/figures/circuitos/c13-rlc-serie.svg)
+
 El signo de \(\alpha^2 - \omega_0^2\) decide **los tres casos**:
 
 | Caso | Condición | Raíces \(s_{1,2}\) |
@@ -98,6 +100,8 @@ y la respuesta es una senoide dentro de una envolvente exponencial que decae:
 
 La envolvente \(e^{-\alpha t}\) marca qué tan rápido se apaga la oscilación; \(\omega_d\) marca cada cuánto oscila. Si \(\alpha \to 0\) (sin pérdidas), \(\omega_d \to \omega_0\) y oscilaría para siempre.
 
+![Los tres casos de amortiguamiento de un RLC: sobreamortiguado (sin oscilar), crítico (el más rápido sin oscilar) y subamortiguado (oscila mientras decae)](/content/figures/circuitos/c13-rlc-casos.svg)
+
 #### Ejemplo resuelto
 
 Para el RLC serie con \(R = 2\), \(L = 1\), \(C = 0{,}25\): \(\alpha = 1\), \(\omega_0 = 2\), entonces
@@ -160,7 +164,24 @@ pista: En CC estable no circula corriente; toda la tensión de la fuente queda e
 solucion: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
 ```
 
-## Taller 7 · Circuitos I: segundo orden RLC
+## Taller 7: Los tres casos de un RLC serie
+
+> **Qué vas a hacer:** para el mismo \(L\) y \(C\), variar \(R\) y ver cómo el circuito pasa de sobreamortiguado a crítico y a subamortiguado, comprobando las raíces con Python.
+> **Tiempo:** 45 min · **Probado con:** Python 3. Las salidas son reales.
+
+### Paso 1. La frecuencia resonante (a mano)
+
+Con \(L = 1\ \text{H}\) y \(C = 0{,}25\ \text{F}\): \(\omega_0 = 1/\sqrt{LC} = 1/\sqrt{0{,}25} = 2\ \text{rad/s}\). Fija para los tres casos; lo que cambia con \(R\) es \(\alpha = R/2L\).
+
+### Paso 2. Clasificar los tres casos (a mano)
+
+- \(R = 10\): \(\alpha = 5 > 2\) → **sobreamortiguado**, raíces reales \(s = -5 \pm \sqrt{21}\).
+- \(R = 4\): \(\alpha = 2 = \omega_0\) → **crítico**, raíz doble \(s = -2\).
+- \(R = 2\): \(\alpha = 1 < 2\) → **subamortiguado**, raíces complejas \(s = -1 \pm j\sqrt{3}\).
+
+### Paso 3. Comprueba con Python
+
+**Archivo:** `taller7.py`
 
 ```python
 import cmath, math
@@ -177,4 +198,29 @@ for R in (10, 4, 2):
     print(f"R={R:>2}: alpha={a:.3f}, w0={w0:.1f} -> {caso}; s1={s1:.3f}, s2={s2:.3f}")
 ```
 
-Resultados esperados: R=10 → sobreamortiguado, s₁=−0,417, s₂=−9,583; R=4 → crítico, s=−2 (doble); R=2 → subamortiguado, s=−1±j1,732.
+```bash
+python3 taller7.py
+```
+
+**Salida real:**
+```text
+R=10: alpha=5.000, w0=2.0 -> sobreamortiguado; s1=-0.417+0.000j, s2=-9.583+0.000j
+R= 4: alpha=2.000, w0=2.0 -> crítico; s1=-2.000+0.000j, s2=-2.000+0.000j
+R= 2: alpha=1.000, w0=2.0 -> subamortiguado; s1=-1.000+1.732j, s2=-1.000-1.732j
+```
+
+Observa el salto: cuando \(R\) baja de 4 Ω, la parte imaginaria deja de ser cero (\(\pm 1{,}732j\)): ahí empieza a oscilar. Esa parte imaginaria es \(\omega_d = \sqrt{3}\).
+
+### Si algo falla
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| Clasificas mal el caso | Comparaste \(\alpha\) con \(\omega_0^2\) en vez de \(\omega_0\) | Compara \(\alpha\) con \(\omega_0\) (mismas unidades). |
+| En paralelo te da otro \(\alpha\) | Usaste la fórmula serie | Paralelo: \(\alpha = 1/2RC\), no \(R/2L\). |
+| Raíces complejas donde esperabas reales | El circuito sí oscila (\(\alpha < \omega_0\)) | Es correcto: parte imaginaria ≠ 0 significa subamortiguado. |
+
+### Retos para afianzar
+
+1. ¿Qué \(R\) hace crítico el mismo circuito en configuración **paralelo**? (Pista: \(\alpha = 1/2RC = \omega_0\).)
+2. Con \(R = 2\ \Omega\), calcula el periodo de la oscilación amortiguada: \(T_d = 2\pi/\omega_d\).
+3. Sube \(C\) a \(1\ \text{F}\) manteniendo \(R = 2\): ¿sigue oscilando? Recalcula \(\omega_0\) y \(\alpha\) y vuelve a clasificar.

@@ -57,6 +57,8 @@ solucion: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
 
 El signo menos **invierte** la señal; la ganancia la fijan solo las dos resistencias.
 
+![Amplificador inversor: Rin de la señal al nodo −, Rf de realimentación, entrada + a tierra; la ganancia es −Rf/Rin](/content/figures/circuitos/c09-opamp-inversor.svg)
+
 ```practica
 id: opamp-inversor
 pregunta: Inversor con \(R_f = 100\ \text{k}\Omega\), \(R_{in} = 10\ \text{k}\Omega\) y \(V_{in} = 0{,}5\ \text{V}\). ¿Cuál es \(V_{out}\)?
@@ -78,6 +80,8 @@ solucion: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V
 \]
 
 siempre positiva y nunca menor que 1. Caso especial: si \(R_f = 0\) (o \(R_{in}=\infty\)), la ganancia es **1**: es el **seguidor de tensión** (buffer), que no amplifica pero aísla etapas (impedancia de entrada altísima, de salida baja).
+
+![Amplificador no inversor: la señal entra por la terminal +, con Rf y Rin formando el divisor de realimentación; la ganancia es 1 + Rf/Rin](/content/figures/circuitos/c09-ej2-no-inversor.svg)
 
 ```practica
 id: opamp-noinv
@@ -137,18 +141,57 @@ pista: \(V_{out} = (R_2/R_1)(V_2 - V_1)\).
 solucion: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
 ```
 
-## Taller 6 · Circuitos I: amplificadores operacionales
+## Taller 6: Las cuatro configuraciones básicas
+
+> **Qué vas a hacer:** calcular a mano las ganancias de las cuatro configuraciones con las dos reglas de oro, y comprobarlas con Python.
+> **Tiempo:** 40 min · **Probado con:** Python 3. Las salidas son reales.
+
+### Paso 1. Inversor y no inversor (a mano)
+
+Con \(R_f = 100\ \text{k}\Omega\), \(R_{in} = 10\ \text{k}\Omega\), \(V_{in} = 0{,}5\ \text{V}\): el **inversor** da \(-\frac{R_f}{R_{in}}V_{in} = -10 \times 0{,}5 = -5\ \text{V}\); el **no inversor** da \((1+\frac{R_f}{R_{in}})V_{in} = 11 \times 0{,}5 = 5{,}5\ \text{V}\).
+
+### Paso 2. Sumador y diferencia (a mano)
+
+Sumador con resistencias iguales y \(V_1=1\), \(V_2=2\): \(V_{out} = -(1+2) = -3\ \text{V}\). Diferencia con \(R_2/R_1 = 2\), \(V_1=1\), \(V_2=3\): \(V_{out} = 2(3-1) = 4\ \text{V}\).
+
+### Paso 3. Comprueba con Python
+
+**Archivo:** `taller6.py`
 
 ```python
-# Ganancias de las configuraciones básicas
+# Taller 6 · Circuitos I: ganancias de las configuraciones básicas del op-amp
 Rf, Rin = 100e3, 10e3
 Vin = 0.5
-print("inversor:   ", -Rf/Rin * Vin, "V")      # -5.0
-print("no inversor:", (1 + Rf/Rin) * Vin, "V")  # 5.5
-# Sumador con resistencias iguales
-print("sumador:    ", -(1 + 2), "V")            # -3
-# Diferencia con R2/R1 = 2
-print("diferencia: ", 2*(3 - 1), "V")           # 4
+print(f"inversor:    {-Rf/Rin * Vin:.1f} V")
+print(f"no inversor: {(1 + Rf/Rin) * Vin:.1f} V")
+print(f"sumador:     {-(1 + 2):.1f} V")   # R iguales, V1=1, V2=2
+print(f"diferencia:  {2*(3 - 1):.1f} V")  # R2/R1=2, V1=1, V2=3
 ```
 
-Resultados esperados: inversor −5 V, no inversor 5,5 V, sumador −3 V, diferencia 4 V.
+```bash
+python3 taller6.py
+```
+
+**Salida real:**
+```text
+inversor:    -5.0 V
+no inversor: 5.5 V
+sumador:     -3.0 V
+diferencia:  4.0 V
+```
+
+Las cuatro salen de aplicar las mismas dos reglas (no entra corriente, \(v_+ = v_-\)) y LCK en el nodo inversor.
+
+### Si algo falla
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| El inversor te da positivo | Olvidaste el signo menos | El inversor siempre invierte: \(V_{out} = -\frac{R_f}{R_{in}}V_{in}\). |
+| El no inversor te da menos de 1× | Usaste la fórmula del inversor | No inversor: \(1 + \frac{R_f}{R_{in}}\), nunca menor que 1. |
+| La salida se «pega» en ±Vcc | Pediste más ganancia de la que da la alimentación | El op-amp satura cerca de \(\pm V_{cc}\); baja la ganancia o la señal. |
+
+### Retos para afianzar
+
+1. Diseña un inversor de ganancia exacta \(-4\) con resistencias comerciales (serie E12).
+2. ¿Qué pasa con el seguidor de tensión si le conectas una carga de \(1\ \text{k}\Omega\)? ¿Por qué sirve para «aislar» etapas?
+3. Convierte el sumador en un mezclador de audio de 3 canales: ¿cómo ajustas el volumen de cada entrada por separado?

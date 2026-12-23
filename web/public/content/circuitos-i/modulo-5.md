@@ -36,6 +36,8 @@ donde la **constante de tiempo** \(\tau\) es
 
 En RC decae la **tensión** del capacitor; en RL decae la **corriente** del inductor. Tras \(1\tau\) queda el \(36{,}8\%\) del valor inicial; tras \(5\tau\) prácticamente cero.
 
+![Respuesta de un RC al escalón: la tensión del capacitor sube exponencialmente hacia su valor final con constante de tiempo τ = RC](/content/figures/circuitos/c12-rc-escalon.svg)
+
 > **Error común:** usar \(\tau = L/R\) para un RC o \(\tau = RC\) para un RL. Recuerda: capacitor con \(RC\), inductor con \(L/R\).
 
 ```practica
@@ -121,7 +123,24 @@ pista: \(e^{-5} \approx 0{,}0067\), es decir queda menos del 1 %.
 solucion: Tras \(5\tau\), \(e^{-5}\approx 0{,}7\%\): se considera que ya llegó al estado estable.
 ```
 
-## Taller 5 · Circuitos I: transitorios RC y RL
+![Transitorio de un RL: la corriente del inductor decae exponencialmente en su respuesta natural](/content/figures/circuitos/c12-rl-transitorio-1995.svg)
+
+## Taller 5: Transitorios RC y RL
+
+> **Qué vas a hacer:** calcular a mano la carga de un RC y la respuesta natural de un RL, y comprobar los números con Python.
+> **Tiempo:** 40 min · **Probado con:** Python 3. Las salidas son reales.
+
+### Paso 1. El RC al escalón (a mano)
+
+Capacitor descargado que se carga hacia 10 V con \(\tau = RC = (1000)(0{,}001) = 1\ \text{s}\): \(v(t) = 10(1 - e^{-t})\). En \(1\tau\): \(6{,}32\ \text{V}\); en \(2\tau\): \(8{,}65\ \text{V}\); en \(5\tau\): \(9{,}93\ \text{V}\) (prácticamente cargado).
+
+### Paso 2. El RL natural (a mano)
+
+Inductor con \(R = 4\ \Omega\), \(L = 2\ \text{H}\): \(\tau = L/R = 0{,}5\ \text{s}\). Partiendo de \(3\ \text{A}\), la respuesta natural es \(i(t) = 3\,e^{-t/\tau}\). En \(0{,}5\ \text{s}\) (\(=1\tau\)): \(i = 3\,e^{-1} = 1{,}10\ \text{A}\).
+
+### Paso 3. Comprueba con Python
+
+**Archivo:** `taller5.py`
 
 ```python
 import math
@@ -135,4 +154,30 @@ R, L = 4, 2; tau = L/R
 print("tau_RL =", tau, "s ; i(0.5s) =", round(3*math.exp(-0.5/tau), 3), "A")
 ```
 
-Resultados esperados: v(τ)=6,321 V, v(2τ)=8,647 V, v(5τ)=9,933 V; τ_RL=0,5 s, i(0,5 s)=1,104 A.
+```bash
+python3 taller5.py
+```
+
+**Salida real:**
+```text
+t=1.0s  v=6.321 V
+t=2.0s  v=8.647 V
+t=5.0s  v=9.933 V
+tau_RL = 0.5 s ; i(0.5s) = 1.104 A
+```
+
+Los números del cálculo a mano y los de Python coinciden: en \(1\tau\) el capacitor llega al 63,2 % y el inductor baja al 36,8 %.
+
+### Si algo falla
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| \(\tau\) sale enorme o diminuto | Mezclaste unidades (kΩ con mF) | Pasa todo a Ω, F, H antes de multiplicar. |
+| El RC «baja» cuando debía subir | Usaste la respuesta natural en vez de la del escalón | Con fuente: \(x(\infty) + [x(0)-x(\infty)]e^{-t/\tau}\). |
+| Confundes qué decae | RC decae tensión; RL decae corriente | Capacitor con \(RC\); inductor con \(L/R\). |
+
+### Retos para afianzar
+
+1. Cambia \(C\) a \(470\ \mu\text{F}\) y recalcula \(\tau\): ¿cuánto tarda ahora en llegar al 99 %?
+2. Dibuja un antirrebote de botón con un RC: ¿qué \(\tau\) necesitas para filtrar rebotes de ~10 ms?
+3. Para el RL, ¿en qué instante la corriente cae a la mitad de su valor inicial? (Pista: \(e^{-t/\tau} = 0{,}5\).)
