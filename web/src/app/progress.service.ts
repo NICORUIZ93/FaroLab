@@ -524,10 +524,6 @@ export class ProgressService {
     return streak;
   }
 
-  totalCompletedTopics(): number {
-    return Object.values(this.state()).reduce((sum, item) => sum + (item.completedTopics?.length ?? 0), 0);
-  }
-
   totalCompletedExercises(): number {
     return Object.values(this.state()).reduce((sum, item) => sum + (item.completedExercises?.length ?? 0), 0);
   }

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 150" width="460" height="150">
-  <rect width="460" height="150" fill="#ffffff"/>
-  <rect x="20" y="25" width="420" height="100" rx="14" fill="#f8fafc" stroke="#0e7490" stroke-width="2.5"/>
-  <text x="230" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0e7490">Redes Ind.</text>
-  <text x="230" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">RS-485/Modbus -> Profinet/EtherCAT -> CAN -> OPC-UA</text>
-</svg>

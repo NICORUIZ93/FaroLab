@@ -1,4 +1,4 @@
-import { CONSOLA, LiveCodeConfig, LiveFile, TERMINAL } from './codigo-vivo-model';
+import { CONSOLA, LiveCodeConfig, LiveFile } from './codigo-vivo-model';
 
 // Capítulo 34 de Angular: proyecto final, la tienda de la Panadería La Espiga. Probado el 8 dic 2026
 // con Angular 22.3.2 en /tmp/stage/lab-f32/p34: la tienda se construyó tema por tema desde ng new

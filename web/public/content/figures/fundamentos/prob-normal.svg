@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" width="440" height="200">
-  <rect width="440" height="200" fill="#ffffff"/>
-  <line x1="30" y1="165" x2="410" y2="165" stroke="#334155" stroke-width="2"/>
-  <path d="M 40,164 C 110,164 150,35 220,35 C 290,35 330,164 400,164" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
-  <line x1="220" y1="35" x2="220" y2="165" stroke="#4c1d95" stroke-dasharray="4,4" stroke-width="1.5"/>
-  <text x="220" y="185" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#4c1d95">μ (p50)</text>
-  <text x="345" y="145" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">p95 / p99</text>
-</svg>

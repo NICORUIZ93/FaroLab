@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CloudCog, Search, BookOpen, ArrowUpRight, LucideAngularModule, LucideIconData, Moon, Play, Sun } from 'lucide-angular';
+import { Search, BookOpen, ArrowUpRight, LucideAngularModule, LucideIconData, Moon, Play, Sun } from 'lucide-angular';
 import { TRACKS } from '../course-data';
 import { TRACK_GUIDES } from '../track-guides';
 import { CommandPaletteService } from '../command-palette.service';
@@ -42,7 +42,6 @@ interface TrackCard {
   styleUrl: './course-catalog.scss',
 })
 export class CourseCatalogComponent {
-  readonly brandIcon = CloudCog;
   readonly icons = { Sun, Moon, Search, BookOpen, ArrowUpRight, Play };
   readonly stageCount = ACADEMY_STAGES.length;
   readonly palette = inject(CommandPaletteService);
@@ -115,26 +114,10 @@ export class CourseCatalogComponent {
     return total ? Math.round((this.completedModulesTotal() / total) * 100) : 0;
   });
 
-  readonly areaMastery = computed(() => {
-    const areas = this.categories.filter(c => c.id !== 'all');
-    const cards = this.cards();
-    return areas.map(area => {
-      const items = cards.filter(c => c.category === area.id);
-      const total = items.reduce((sum, c) => sum + c.moduleCount, 0);
-      const done = items.reduce((sum, c) => sum + this.progressService.trackProgress(c.id).completedModules.length, 0);
-      const percent = total ? Math.round((done / total) * 100) : 0;
-      return { id: area.id, label: area.label, done, total, percent, courses: items.length };
-    });
-  });
-
-  readonly activityHeatmap = computed(() => this.progressService.activityDays(56));
   readonly studyStreak = computed(() => this.progressService.currentStreak());
-  readonly totalTopicsDone = computed(() => this.progressService.totalCompletedTopics());
-  readonly totalExercisesDone = computed(() => this.progressService.totalCompletedExercises());
   readonly pendingReviews = computed(() => this.progressService.pendingReviews());
   readonly levelInfo = computed(() => this.progressService.levelInfo());
   readonly badges = computed(() => this.progressService.earnedBadges());
-  readonly upcomingReviews = computed(() => this.progressService.scheduledReviews().length - this.pendingReviews().length);
 
   dismissReview(trackId: string, moduleId: number, exerciseId: string): void {
     this.progressService.dismissReview(trackId, moduleId, exerciseId);

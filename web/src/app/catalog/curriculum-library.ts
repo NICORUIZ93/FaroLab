@@ -7,8 +7,6 @@ import { map } from 'rxjs';
 import { findTrack } from '../course-data';
 import { ThemeService } from '../theme.service';
 import {
-  CurriculumCatalog,
-  CurriculumStackSummary,
   CurriculumLibraryService,
   CurriculumTopic,
 } from '../curriculum-library.service';

@@ -2,8 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
 import { TRACKS, findTrack } from '../course-data';
 import { certVerificationCode } from '../cert-code';
 
@@ -18,8 +16,6 @@ type Status = 'idle' | 'ok' | 'mismatch' | 'unknown-course';
 export class VerifyPageComponent {
   private readonly route = inject(ActivatedRoute);
   readonly tracks = [...TRACKS].sort((a, b) => a.name.localeCompare(b.name));
-
-  private readonly qp = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
 
   readonly trackId = signal('');
   readonly name = signal('');

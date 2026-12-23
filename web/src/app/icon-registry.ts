@@ -1,7 +1,9 @@
 import {
-  Activity, Apple, Atom, BookOpen, Braces, Container, Database, FileCode, Gauge, MessagesSquare, ShieldCheck, Ship, Terminal, Workflow, ChevronDown, ChevronRight, Circle, CircleCheck, CloudCog, Coffee,
-  Command, GitBranch, Layers, Leaf, LucideIconData, Network, Search, Server, Shield, Smartphone, Truck, Wind, X,
-  Calculator, Grid3x3, Sigma, Spline, Waves, SlidersHorizontal, Magnet, CircuitBoard, Zap, Cpu, Power, FileJson, Sparkles, Boxes, Lock,
+  Activity, Apple, Atom, BookOpen, Braces, Container, Database, FileCode, Gauge, MessagesSquare,
+  ShieldCheck, Ship, Terminal, Workflow, CloudCog, Coffee, GitBranch, Layers, Leaf, LucideIconData,
+  Network, Server, Shield, Smartphone, Truck, Wind, Calculator, Grid3x3, Sigma, Spline,
+  Waves, SlidersHorizontal, Magnet, CircuitBoard, Zap, Cpu, Power, FileJson, Sparkles, Boxes,
+  Lock,
 } from 'lucide-angular';
 
 /** Mapea el campo string `Track.icon` a su icono lucide-angular, para mantener
@@ -48,8 +50,3 @@ export const TRACK_ICONS: Record<string, LucideIconData> = {
   'boxes': Boxes,
   'lock': Lock,
 };
-
-export const SHARED_ICONS = {
-  ChevronDown, ChevronRight, Circle, CircleCheck, Command, Search, X,
-};
-

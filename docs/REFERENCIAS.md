@@ -299,7 +299,6 @@ Datos tomados de la página de GitHub de cada repo; no se auditó su código.
 | Repo | Aplicado en | Cómo |
 |---|---|---|
 | Dashmotion | Todos los cursos | `lesson-viewer.ts` anima las flechas de cada diagrama Mermaid de flujo y de estados (trazo que avanza + punto que recorre la conexión). Botón «Pausar/Animar»; sin animación si el sistema pide reducir movimiento. |
-| Animdiagram | Cloud M6 y M18, Microservicios Spring M5, Microservicios Node M13 | Cuatro SVG animados en `web/public/content/figures/animados/` (variante clara `-light.svg` elegida según el tema). |
 | Immich | Node.js M8 (Tema 4, BullMQ) y Flutter M20 (Tema 5, arquitectura) | Secciones «Caso real» con arquitectura, diagrama y ejercicio sobre el repo. |
 | AppFlowy | Flutter M16 (Tema 3, Rust por ABI C) | «Caso real»: Flutter + núcleo Rust con eventos Protobuf. |
 | Coolify | DevOps M18 (Tema 3, despliegue y rollback) | «Alternativa»: PaaS sobre el propio VPS, requisitos, instalación y riesgos. |

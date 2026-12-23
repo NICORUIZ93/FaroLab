@@ -401,40 +401,6 @@ export const SB18_SOAP_ERROR_NS: LiveCodeConfig = {
 // M19: Integración con IA y modelos LLM locales (Ollama) (6 animaciones)
 // =============================================================================
 
-export const SB19_PROT_DONDE: LiveCodeConfig = {
-  title: 'IA local en Spring Boot: por qué empezar con Ollama ($0 y privacidad)',
-  steps: [
-    {
-      caption: 'Error típico: enviar direcciones, teléfonos o facturas reales de clientes a una API externa de terceros sin anonimizar ni presupuestar tokens.',
-      files: [{
-        name: 'fuga-datos.txt',
-        code: '# RIESGO: datos personales (PII) saliendo a servidores externos\n# + factura variable por token durante pruebas locales',
-      }],
-      active: 'fuga-datos.txt',
-      output: {
-        cmd: 'Auditoría de privacidad y costos',
-        lines: ['✘ Exposición de datos sensibles y dependencia de internet para desarrollar'],
-      },
-    },
-    {
-      caption: 'Solución: correr Ollama en localhost:11434 (llama3.2 / qwen2.5) y conectarlo con RestClient tipado + pruebas sin GPU en CI.',
-      files: [{
-        name: 'build.gradle.kts',
-        code: 'dependencies {\n    implementation("org.springframework.boot:spring-boot-starter-webmvc")\n    implementation("org.springframework.boot:spring-boot-starter-restclient")\n    implementation("org.springframework.boot:spring-boot-starter-jackson")\n    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")\n}',
-      }],
-      active: 'build.gradle.kts',
-      output: {
-        cmd: './gradlew test',
-        lines: [
-          'AsistenteDireccionServiceTest > normalizaDireccionDesdeJsonEstructuradoDeOllama() PASSED',
-          'AsistenteDireccionServiceTest > devuelveFallbackDeterministaCuandoOllamaNoEstaDisponible() PASSED',
-          'BUILD SUCCESSFUL in 3s',
-        ],
-      },
-    },
-  ],
-};
-
 export const SB19_OLLAMA: LiveCodeConfig = {
   title: 'Configurar RestClient hacia Ollama con connectTimeout y readTimeout',
   steps: [

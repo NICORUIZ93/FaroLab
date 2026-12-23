@@ -147,7 +147,6 @@ export const A15_INJECTABLE: LiveCodeConfig = {
 
 // Tema 3: estado privado con asReadonly()
 const PUBLICO = f('carrito.ts', ...servicio(['signal'], '[]', [], [], [AGREGAR]).code.split('\n').map(l => l.replace('  private readonly _items = ', '  items = ').replace('this._items.update', 'this.items.update')));
-const RESUMEN_ITEMS = comp('resumen.ts', 'Resumen', ['<p>Productos: {{ carrito.items().length }}</p>']);
 
 export const A15_ASREADONLY: LiveCodeConfig = {
   title: 'Estado privado con asReadonly(): solo el servicio lo cambia',

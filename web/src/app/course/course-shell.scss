@@ -50,19 +50,6 @@
 .back-link:hover { color: $p; background: $pl; border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .back-link lucide-icon { width: 15px; height: 15px; }
 
-.shell-track-logo {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  padding: 6px;
-  border: 1px solid color-mix(in srgb, var(--track-color, var(--border-strong)) 45%, var(--border));
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--track-color, #1e293b) 88%, #090d16);
-}
-.shell-track-logo img { width: 20px; height: 20px; object-fit: contain; }
-
 .shell-title { flex: 1; min-width: 0; max-width: 340px; }
 .shell-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; overflow: hidden; }
 .shell-title strong {
@@ -241,7 +228,6 @@
   }
   .shell.book-shell .shell-body .shell-scrim { display: block; }
   .shell-topbar { gap: 8px; padding: 0 10px; }
-  .shell-track-logo { display: none; }
   .search-trigger span, .search-trigger kbd { display: none; }
   .search-trigger { width: 34px; min-height: 34px; justify-content: center; padding: 0; flex-shrink: 0; }
   .shell-themes button { padding: 0 7px; font-size: 11px; min-height: 28px; }

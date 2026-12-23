@@ -574,7 +574,6 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'sb18-soap-faults': 'Spring Boot: @SoapFault(FaultCode.CLIENT) vs SERVER',
   'sb18-soap-testing': 'Spring Boot: pruebas SOAP con MockWebServiceClient y XPath',
   'sb18-soap-error-ns': 'Spring Boot: error de targetNamespace desigual en SOAP',
-  'sb19-prot-donde': 'Spring Boot: IA local con Ollama ($0 y privacidad)',
   'sb19-ollama': 'Spring Boot: RestClient hacia Ollama con timeouts explícitos',
   'sb19-ia-tipado': 'Spring Boot: salida JSON estructurada y Jackson 3',
   'sb19-ollama-fallback': 'Spring Boot: fallback determinista y tests sin GPU para Ollama',

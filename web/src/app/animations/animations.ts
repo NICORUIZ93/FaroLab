@@ -75,7 +75,7 @@ import { SB16_AUTHORIZATION_SERVER, SB16_DONDE_ESTAMOS, SB16_ERROR_ISSUER, SB16_
 import { SB17_CDS, SB17_DOCKER_CAPAS, SB17_DONDE_ESTAMOS, SB17_ERROR_INTERNA, SB17_EVENTOS, SB17_MODULOS, SB17_VERIFY } from './codigo-vivo/spring-boot-17';
 import { SB18_DOCKER, SB18_DONDE_ESTAMOS, SB18_ENTREGAR, SB18_ERROR_DOCKER, SB18_EVENTO, SB18_FLUJO_CURL, SB18_PUNTA_A_PUNTA } from './codigo-vivo/spring-boot-18';
 import { SB16_WS_VIVO, SB17_SSE_VIVO, SB18_ELEGIR_RT, SB18_RT_DONDE_ESTAMOS, SB18_RT_ERROR_FUGAS, SB18_RT_TELEMETRIA, SB18_SSE, SB18_WEBSOCKETS } from './codigo-vivo/spring-boot-19-realtime';
-import { SB17_GRPC_DONDE, SB17_GRPC_SERVIDOR, SB17_GRPC_STREAMING, SB17_GRPC_TESTING, SB18_SOAP_DONDE, SB18_SOAP_ERROR_NS, SB18_SOAP_FAULTS, SB18_SOAP_TESTING, SB18_SOAP_XSD, SB19_GRPC, SB19_IA_ERROR_TIMEOUT, SB19_IA_SEGURIDAD, SB19_IA_TIPADO, SB19_OLLAMA, SB19_OLLAMA_FALLBACK, SB19_PROT_DONDE, SB19_PROT_ERRORES, SB19_SOAP } from './codigo-vivo/spring-boot-20-protocolos';
+import { SB17_GRPC_DONDE, SB17_GRPC_SERVIDOR, SB17_GRPC_STREAMING, SB17_GRPC_TESTING, SB18_SOAP_DONDE, SB18_SOAP_ERROR_NS, SB18_SOAP_FAULTS, SB18_SOAP_TESTING, SB18_SOAP_XSD, SB19_GRPC, SB19_IA_ERROR_TIMEOUT, SB19_IA_SEGURIDAD, SB19_IA_TIPADO, SB19_OLLAMA, SB19_OLLAMA_FALLBACK, SB19_PROT_ERRORES, SB19_SOAP } from './codigo-vivo/spring-boot-20-protocolos';
 import { SB09_CACHEABLE, SB09_DONDE_ESTAMOS, SB09_REDIS, SB09_RESTCLIENT, SB09_RETRYABLE, SB09_TIMEOUTS, SB09_TIMEOUT_DEFECTO } from './codigo-vivo/spring-boot-09';
 import { SB10_ASYNC, SB10_ASYNC_MISMO_BEAN, SB10_COMPLETABLE_FUTURE, SB10_DONDE_ESTAMOS, SB10_MDC, SB10_VIRTUALES } from './codigo-vivo/spring-boot-10';
 import { SB11_COLAS, SB11_DLQ, SB11_DONDE_ESTAMOS, SB11_JSON, SB11_RABBIT_LISTENER, SB11_RABBIT_TEMPLATE, SB11_REINTENTO_SIN_FIN } from './codigo-vivo/spring-boot-11';
@@ -836,7 +836,6 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb18-soap-faults': { title: ANIMATION_TITLES['sb18-soap-faults'], component: CodigoVivoComponent, inputs: { config: SB18_SOAP_FAULTS } },
   'sb18-soap-testing': { title: ANIMATION_TITLES['sb18-soap-testing'], component: CodigoVivoComponent, inputs: { config: SB18_SOAP_TESTING } },
   'sb18-soap-error-ns': { title: ANIMATION_TITLES['sb18-soap-error-ns'], component: CodigoVivoComponent, inputs: { config: SB18_SOAP_ERROR_NS } },
-  'sb19-prot-donde': { title: ANIMATION_TITLES['sb19-prot-donde'], component: CodigoVivoComponent, inputs: { config: SB19_PROT_DONDE } },
   'sb19-ollama': { title: ANIMATION_TITLES['sb19-ollama'], component: CodigoVivoComponent, inputs: { config: SB19_OLLAMA } },
   'sb19-ia-tipado': { title: ANIMATION_TITLES['sb19-ia-tipado'], component: CodigoVivoComponent, inputs: { config: SB19_IA_TIPADO } },
   'sb19-ollama-fallback': { title: ANIMATION_TITLES['sb19-ollama-fallback'], component: CodigoVivoComponent, inputs: { config: SB19_OLLAMA_FALLBACK } },
