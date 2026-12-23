@@ -148,7 +148,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "Conexión estrella (Y) y deducción de √3∠30°",
@@ -162,12 +162,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Resolver por fase y potencia trifásica",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-resolver-por-fase-y-potencia-trifasica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []

@@ -36,7 +36,60 @@ La potencia trifásica total es 3 veces la de una fase (\(P_{3\phi} = 3 V_f I_f\
 \boxed{\,P_{3\phi} = \sqrt{3}\,V_L I_L\cos\theta, \qquad Q_{3\phi} = \sqrt{3}\,V_L I_L\operatorname{sen}\theta, \qquad S_{3\phi} = \sqrt{3}\,V_L I_L\,}
 \]
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Resolver por fase y potencia trifásica · Aplicación · 30 min
+
+#### Idea clave
+Un sistema balanceado se resuelve con **una sola fase** y luego se escala. En Y: \(V_f=V_L/\sqrt3\) e \(I_L=I_f\). En \(\Delta\): \(V_f=V_L\) e \(I_L=\sqrt3\,I_f\). La potencia no depende de la conexión: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\) y \(S_{3\phi}=\sqrt3\,V_L I_L\).
+
+#### Ejemplo resuelto — carga en Δ
+Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alimenta con \(V_L=208\,\text{V}\). Halla \(I_f\), \(I_L\) y la potencia trifásica.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Paso 1 · Tensión de fase:** en \(\Delta\), \(V_f=V_L=208\,\text{V}\).
+- **Paso 2 · Corriente de fase:** \(I_f=V_f/|Z_f|=208/10=20.8\,\text{A}\).
+- **Paso 3 · Corriente de línea:** \(I_L=\sqrt3\,I_f=\sqrt3\cdot 20.8=\mathbf{36.0\,\text{A}}\).
+- **Paso 4 · Potencia:** \(S_{3\phi}=\sqrt3\,V_L I_L=\sqrt3\cdot 208\cdot 36.0=\mathbf{12\,979\,\text{VA}}\); \(P=S\cos 30^\circ=\mathbf{11\,240\,\text{W}}\); \(Q=S\operatorname{sen}30^\circ=\mathbf{6\,490\,\text{VAR}}\).
+- **Comprobación:** por fase, \(S=3V_f I_f=3\cdot 208\cdot 20.8=12\,979\,\text{VA}\): coincide. ✓
+
+</details>
+
+![Equivalente monofásico para resolver por fase](/content/figures/circuitos/c17-trifasico-monofasico.svg)
+
+Resuelve y comprueba al instante:
+
+```practica
+id: tri-iph-delta
+pregunta: Carga en \(\Delta\) balanceada: tensión de fase \(240\ \text{V}\), impedancia de fase \(12\ \Omega\). ¿Cuánto vale \(|I_f|\)?
+respuesta: 20
+unidad: A
+tolerancia: 2%
+pista: En \(\Delta\), \(V_f=V_L\). Ley de Ohm: \(I_f=V_f/|Z_f|\).
+solucion: \(I_f=240/12=20\ \text{A}\).
+```
+
+```practica
+id: tri-il-delta
+pregunta: En una carga en \(\Delta\) la corriente de fase es \(10\ \text{A}\). ¿Cuánto vale la corriente de línea \(|I_L|\)?
+respuesta: 17.32
+unidad: A
+tolerancia: 2%
+pista: En \(\Delta\), \(I_L=\sqrt3\,I_f\).
+solucion: \(I_L=\sqrt3\cdot 10=17.32\ \text{A}\).
+```
+
+```practica
+id: tri-p3f
+pregunta: Sistema trifásico balanceado con \(V_L=208\ \text{V}\), \(I_L=10\ \text{A}\) y factor de potencia \(0.8\). ¿Cuál es la potencia activa trifásica \(P_{3\phi}\) en W?
+respuesta: 2882
+unidad: W
+tolerancia: 2%
+pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
+solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
+```
+
+### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

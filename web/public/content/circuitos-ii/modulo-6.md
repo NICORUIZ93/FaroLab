@@ -67,3 +67,23 @@ tolerancia: 1%
 pista: Con \(fp=1\): \(I=P/V\).
 solucion: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
 ```
+
+```practica
+id: ac-q-carga
+pregunta: Una carga industrial consume \(P=10\ \text{kW}\) con factor de potencia \(0.7\) en atraso. ¿Cuál es su potencia reactiva \(Q\) en kVAR?
+respuesta: 10.2
+unidad: kVAR
+tolerancia: 3%
+pista: \(Q=P\tan\theta\), con \(\theta=\arccos(0.7)\).
+solucion: \(\theta=45.6^\circ\Rightarrow Q=10\cdot\tan 45.6^\circ=10.2\ \text{kVAR}\).
+```
+
+```practica
+id: ac-qc-correccion
+pregunta: Para subir el factor de potencia de esa carga de \(10\ \text{kW}\) desde \(0.7\) hasta \(0.95\), ¿qué potencia reactiva capacitiva \(Q_C\) hay que instalar (kVAR)?
+respuesta: 6.92
+unidad: kVAR
+tolerancia: 3%
+pista: \(Q_C=P(\tan\theta_1-\tan\theta_2)\), con \(\theta_1=\arccos 0.7\) y \(\theta_2=\arccos 0.95\).
+solucion: \(Q_C=10(\tan 45.6^\circ-\tan 18.2^\circ)=10(1.020-0.329)=6.92\ \text{kVAR}\).
+```

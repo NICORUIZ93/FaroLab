@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1843,
+  "currentTopics": 1844,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1843,
+  "provisionalTopics": 1844,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -556,11 +556,11 @@
    "id": "circuitos-ii",
    "asset": "content/curriculum-stacks/circuitos-ii.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 16,
+   "currentTopicCount": 17,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 16,
+   "topicCount": 17,
    "moduleCount": 7,
    "bookCount": 0,
    "courseCount": 0,
@@ -594,7 +594,7 @@
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "5",
