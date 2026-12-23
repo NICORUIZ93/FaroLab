@@ -6071,6 +6071,20 @@
         "title": "Parábola, elipse e hipérbola",
         "fragment": "tema-3-parabola-elipse-e-hiperbola"
       }
+    ],
+    "10": [
+      {
+        "title": "Estrategia para un problema de varios pasos",
+        "fragment": "tema-1-estrategia-para-un-problema-de-varios-pasos"
+      },
+      {
+        "title": "Números complejos y fasores: rectangular ↔ polar",
+        "fragment": "tema-2-numeros-complejos-y-fasores-rectangular-polar"
+      },
+      {
+        "title": "Exponenciales, logaritmos y cónicas en un mismo problema",
+        "fragment": "tema-3-exponenciales-logaritmos-y-conicas-en-un-mismo-problema"
+      }
     ]
   },
   "mongodb": {

@@ -455,6 +455,47 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "10",
+   "kind": "current",
+   "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Estrategia para un problema de varios pasos",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 1,
+      "fragment": "tema-1-estrategia-para-un-problema-de-varios-pasos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Números complejos y fasores: rectangular ↔ polar",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 2,
+      "fragment": "tema-2-numeros-complejos-y-fasores-rectangular-polar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Exponenciales, logaritmos y cónicas en un mismo problema",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-exponenciales-logaritmos-y-conicas-en-un-mismo-problema"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

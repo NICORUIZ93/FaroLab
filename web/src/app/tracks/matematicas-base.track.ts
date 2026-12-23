@@ -71,4 +71,11 @@ export const MATEMATICAS_BASE_MODULES: CourseModule[] = [
     ['¿Cuándo son perpendiculares dos rectas?', '¿Cómo se halla el centro de una circunferencia completando el cuadrado?'],
     ['Distancia', 'Circunferencia', 'Cónicas'],
     'Alcance de un brazo robótico verificado y foco de una antena parabólica calculado'),
+  m(10, 'Integrador de admisión: problemas que encadenan todo', 'Integrador de admisión', 'Experto', '3 h', '#0284c7',
+    'Cierra Matemáticas Base al nivel de un examen de admisión: problemas que encadenan álgebra, trigonometría, complejos/fasores, logaritmos/exponenciales y cónicas sin decirte qué fórmula usar.',
+    ['Estrategia para un problema de varios pasos', 'Números complejos y fasores: rectangular ↔ polar', 'Exponenciales, logaritmos y cónicas en un mismo problema'],
+    ['Resuelve el Taller 10: un problema de admisión de principio a fin', 'Resuelve los ejercicios propuestos de nivel Experto'],
+    ['¿Cómo decides qué herramienta usar en un problema de varios pasos?', '¿Por qué dos fasores de 10 desfasados 90° suman 14,14 y no 20?'],
+    ['Ley de cosenos', 'Fasores', 'Decibeles'],
+    'Problema compuesto de admisión resuelto encadenando todos los temas del curso'),
 ];

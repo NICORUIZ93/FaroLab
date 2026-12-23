@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1833,
+  "currentTopics": 1836,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1833,
+  "provisionalTopics": 1836,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2234,12 +2234,12 @@
    "id": "matematicas-base",
    "asset": "content/curriculum-stacks/matematicas-base.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 34,
+   "currentTopicCount": 37,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 34,
-   "moduleCount": 10,
+   "topicCount": 37,
+   "moduleCount": 11,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2300,6 +2300,12 @@
     },
     {
      "id": "9",
+     "kind": "current",
+     "title": null,
+     "topicCount": 3
+    },
+    {
+     "id": "10",
      "kind": "current",
      "title": null,
      "topicCount": 3
