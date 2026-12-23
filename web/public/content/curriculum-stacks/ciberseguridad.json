@@ -421,15 +421,48 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Dónde viven los logs, Event IDs clave y caza de ataques con tuberías",
+     "title": "Dónde viven los registros y cómo se leen",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-donde-viven-los-logs-event-ids-clave-y-caza-de-ataques-con-tuberias"
+      "fragment": "tema-1-donde-viven-los-registros-y-como-se-leen"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cazar en los registros con tuberías y Python",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 2,
+      "fragment": "tema-2-cazar-en-los-registros-con-tuberias-y-python"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Copia central: que nadie borre su rastro",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 3,
+      "fragment": "tema-3-copia-central-que-nadie-borre-su-rastro"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Windows: leer un registro de seguridad real",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-windows-leer-un-registro-de-seguridad-real"
      },
      "sources": [],
      "courseSources": []
@@ -440,15 +473,48 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "IDS vs IPS vs SIEM, reglas Sigma y lenguaje común MITRE ATT&CK",
+     "title": "Suricata: detectar en la red",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-ids-vs-ips-vs-siem-reglas-sigma-y-lenguaje-comun-mitre-att-ck"
+      "fragment": "tema-1-suricata-detectar-en-la-red"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Wazuh: correlacionar registros y mapear a ATT&CK",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 2,
+      "fragment": "tema-2-wazuh-correlacionar-registros-y-mapear-a-att-ck"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sigma: una regla que sirve en cualquier SIEM",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 3,
+      "fragment": "tema-3-sigma-una-regla-que-sirve-en-cualquier-siem"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Responder solo: Fail2ban y mapa de cobertura",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 4,
+      "fragment": "tema-4-responder-solo-fail2ban-y-mapa-de-cobertura"
      },
      "sources": [],
      "courseSources": []

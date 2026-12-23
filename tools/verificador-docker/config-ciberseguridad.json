@@ -276,7 +276,10 @@
    "Storage",
    "Loaded image",
    "Resolving",
-   "Resolved"
+   "Resolved",
+   "Accepted publickey",
+   "Invalid user admin from",
+   "\"GET /.env HTTP"
   ],
   "quitar": [
    "Executing external compose provider",
@@ -286,7 +289,7 @@
   ]
  },
  "13": {
-  "antes": "true",
+  "antes": "docker compose -p aurora-deteccion down -t 1 >/dev/null 2>&1; true",
   "ignorar": [
    "Picked up",
    "Fetching",

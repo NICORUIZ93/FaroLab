@@ -1642,14 +1642,38 @@
     ],
     "12": [
       {
-        "title": "Dónde viven los logs, Event IDs clave y caza de ataques con tuberías",
-        "fragment": "tema-1-donde-viven-los-logs-event-ids-clave-y-caza-de-ataques-con-tuberias"
+        "title": "Dónde viven los registros y cómo se leen",
+        "fragment": "tema-1-donde-viven-los-registros-y-como-se-leen"
+      },
+      {
+        "title": "Cazar en los registros con tuberías y Python",
+        "fragment": "tema-2-cazar-en-los-registros-con-tuberias-y-python"
+      },
+      {
+        "title": "Copia central: que nadie borre su rastro",
+        "fragment": "tema-3-copia-central-que-nadie-borre-su-rastro"
+      },
+      {
+        "title": "Windows: leer un registro de seguridad real",
+        "fragment": "tema-4-windows-leer-un-registro-de-seguridad-real"
       }
     ],
     "13": [
       {
-        "title": "IDS vs IPS vs SIEM, reglas Sigma y lenguaje común MITRE ATT&CK",
-        "fragment": "tema-1-ids-vs-ips-vs-siem-reglas-sigma-y-lenguaje-comun-mitre-att-ck"
+        "title": "Suricata: detectar en la red",
+        "fragment": "tema-1-suricata-detectar-en-la-red"
+      },
+      {
+        "title": "Wazuh: correlacionar registros y mapear a ATT&CK",
+        "fragment": "tema-2-wazuh-correlacionar-registros-y-mapear-a-att-ck"
+      },
+      {
+        "title": "Sigma: una regla que sirve en cualquier SIEM",
+        "fragment": "tema-3-sigma-una-regla-que-sirve-en-cualquier-siem"
+      },
+      {
+        "title": "Responder solo: Fail2ban y mapa de cobertura",
+        "fragment": "tema-4-responder-solo-fail2ban-y-mapa-de-cobertura"
       }
     ],
     "14": [

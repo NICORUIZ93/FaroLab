@@ -170,8 +170,6 @@ import { CIBER1_DNS, CIBER1_TCP } from './codigo-vivo/ciberseguridad-m01';
 import { CIBER2_HTTP, CIBER2_HEADERS } from './codigo-vivo/ciberseguridad-m02';
 import { CIBER3_AUDIT } from './codigo-vivo/ciberseguridad-m03';
 import { CIBER4_CRIPTO } from './codigo-vivo/ciberseguridad-m04';
-import { CIBER12_LOGS } from './codigo-vivo/ciberseguridad-m12';
-import { CIBER13_SIEM } from './codigo-vivo/ciberseguridad-m13';
 import { CIBER15_CAPSTONE } from './codigo-vivo/ciberseguridad-m15';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
@@ -253,6 +251,8 @@ import { CIBER9_COMANDOS, CIBER9_CREDENCIALES, CIBER9_SQL } from './codigo-vivo/
 import { CIBER10_INFORME, CIBER10_PERMISOS, CIBER10_SUDO } from './codigo-vivo/ciberseguridad-m10';
 import { CIBER11_HALLAZGO, CIBER11_RESUMEN, CIBER11_RETEST } from './codigo-vivo/ciberseguridad-m11';
 import { CIBER14_FIREWALL, CIBER14_LYNIS, CIBER14_MTLS, CIBER14_SSH } from './codigo-vivo/ciberseguridad-m14';
+import { CIBER12_CAZA, CIBER12_CENTRAL, CIBER12_LECTURA, CIBER12_WINDOWS } from './codigo-vivo/ciberseguridad-m12';
+import { CIBER13_FAIL2BAN, CIBER13_SIGMA, CIBER13_SURICATA, CIBER13_WAZUH } from './codigo-vivo/ciberseguridad-m13';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -306,8 +306,6 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber2-headers': { title: ANIMATION_TITLES['ciber2-headers'], component: CodigoVivoComponent, inputs: { config: CIBER2_HEADERS } },
   'ciber3-audit': { title: ANIMATION_TITLES['ciber3-audit'], component: CodigoVivoComponent, inputs: { config: CIBER3_AUDIT } },
   'ciber4-cripto': { title: ANIMATION_TITLES['ciber4-cripto'], component: CodigoVivoComponent, inputs: { config: CIBER4_CRIPTO } },
-  'ciber12-logs': { title: ANIMATION_TITLES['ciber12-logs'], component: CodigoVivoComponent, inputs: { config: CIBER12_LOGS } },
-  'ciber13-siem': { title: ANIMATION_TITLES['ciber13-siem'], component: CodigoVivoComponent, inputs: { config: CIBER13_SIEM } },
   'ciber15-capstone': { title: ANIMATION_TITLES['ciber15-capstone'], component: CodigoVivoComponent, inputs: { config: CIBER15_CAPSTONE } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
@@ -1508,4 +1506,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber14-ssh': { title: ANIMATION_TITLES['ciber14-ssh'], component: CodigoVivoComponent, inputs: { config: CIBER14_SSH } },
   'ciber14-firewall': { title: ANIMATION_TITLES['ciber14-firewall'], component: CodigoVivoComponent, inputs: { config: CIBER14_FIREWALL } },
   'ciber14-mtls': { title: ANIMATION_TITLES['ciber14-mtls'], component: CodigoVivoComponent, inputs: { config: CIBER14_MTLS } },
+  'ciber12-lectura': { title: ANIMATION_TITLES['ciber12-lectura'], component: CodigoVivoComponent, inputs: { config: CIBER12_LECTURA } },
+  'ciber12-caza': { title: ANIMATION_TITLES['ciber12-caza'], component: CodigoVivoComponent, inputs: { config: CIBER12_CAZA } },
+  'ciber12-central': { title: ANIMATION_TITLES['ciber12-central'], component: CodigoVivoComponent, inputs: { config: CIBER12_CENTRAL } },
+  'ciber12-windows': { title: ANIMATION_TITLES['ciber12-windows'], component: CodigoVivoComponent, inputs: { config: CIBER12_WINDOWS } },
+  'ciber13-suricata': { title: ANIMATION_TITLES['ciber13-suricata'], component: CodigoVivoComponent, inputs: { config: CIBER13_SURICATA } },
+  'ciber13-wazuh': { title: ANIMATION_TITLES['ciber13-wazuh'], component: CodigoVivoComponent, inputs: { config: CIBER13_WAZUH } },
+  'ciber13-sigma': { title: ANIMATION_TITLES['ciber13-sigma'], component: CodigoVivoComponent, inputs: { config: CIBER13_SIGMA } },
+  'ciber13-fail2ban': { title: ANIMATION_TITLES['ciber13-fail2ban'], component: CodigoVivoComponent, inputs: { config: CIBER13_FAIL2BAN } },
 };
