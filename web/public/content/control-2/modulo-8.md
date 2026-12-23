@@ -14,6 +14,17 @@
 - Predecir el efecto de subir \(R\) o \(Q\).
 - Enunciar las garantías de robustez del LQR.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  P["Planta: x' = Ax + Bu"] --> X["x"]
+  X --> K["u = -K x"]
+  K --> P
+  J["Costo J = integral (x'Qx + u'Ru) dt"] --> K
+```
+
 ## Aprende construyendo
 
 ### Tema 1: El costo cuadrático y la ecuación de Riccati · Experto · 50 min

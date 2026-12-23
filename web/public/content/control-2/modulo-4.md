@@ -14,6 +14,21 @@
 - Recuperar \(G(s)\) desde \((A,B,C,D)\) y ligar autovalores con polos.
 - Escribir el modelo discreto \((A_d, B_d)\) con el periodo de muestreo.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  U["u"] --> B["B"]
+  B --> SUM["suma"]
+  SUM --> INT["integrador"]
+  INT --> X["x"]
+  X --> C["C"]
+  C --> Y["y"]
+  X --> A["A"]
+  A --> SUM
+```
+
 ## Aprende construyendo
 
 ### Tema 1: Variables de estado · Aplicación · 40 min

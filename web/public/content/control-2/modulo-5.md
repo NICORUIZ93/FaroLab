@@ -14,6 +14,18 @@
 - Escribir la solución temporal completa del sistema.
 - Obtener la matriz de transición discreta \(\Phi = e^{AT_s}\).
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  X0["x(0)"] --> H["e^(At) x(0)"]
+  U["u(t)"] --> CONV["integral de e^(A(t-s)) B u(s) ds"]
+  H --> ADD["suma"]
+  CONV --> ADD
+  ADD --> XT["x(t)"]
+```
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es la matriz de transición · Integración · 40 min

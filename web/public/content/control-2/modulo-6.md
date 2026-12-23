@@ -14,6 +14,19 @@
 - Diseñar \(K\) para ubicar los polos de \((A-BK)\) en un polinomio deseado.
 - Explicar qué modos no se pueden mover si el sistema no es controlable.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r"] --> SUM["suma +/-"]
+  SUM --> P["Planta: x' = Ax + Bu"]
+  P --> Y["y = Cx"]
+  P --> X["x"]
+  X --> K["-K (Ackermann)"]
+  K --> SUM
+```
+
 ## Aprende construyendo
 
 ### Tema 1: Controlabilidad · Integración · 45 min

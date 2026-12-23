@@ -14,6 +14,17 @@
 - Distinguir un sistema estable de uno inestable por el signo de \(P(1)\), \(P(-1)\) y \(|a_0|\).
 - Explicar por qué un polo real negativo oscila a la frecuencia de Nyquist.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart TD
+  P["Polos de G(z)"] --> Q{"Todos con |z| < 1 ?"}
+  J["Criterio de Jury"] --> Q
+  Q -->|Si| S["Sistema estable"]
+  Q -->|No| U["Inestable o marginal"]
+```
+
 ## Aprende construyendo
 
 ### Tema 1: Qué dice la posición de un polo discreto · Aplicación · 40 min

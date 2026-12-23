@@ -14,6 +14,20 @@
 - Explicar la condición de coprimalidad.
 - Reconocer por qué no se cancela un polo inestable con un cero.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r"] --> T["T(z)"]
+  T --> SUM["suma +/-"]
+  SUM --> INV["1/R(z)"]
+  INV --> P["Planta B/A"]
+  P --> Y["y"]
+  Y --> S["S(z)"]
+  S --> SUM
+```
+
 ## Aprende construyendo
 
 ### Tema 1: La ecuación diofántica · Experto · 45 min

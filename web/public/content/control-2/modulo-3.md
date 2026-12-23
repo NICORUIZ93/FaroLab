@@ -14,6 +14,20 @@
 - Escribir el PID digital posicional e incremental como ecuación en diferencias.
 - Explicar e implementar el anti-windup por *clamping*.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r(k)"] --> E["suma +/-"]
+  E --> PID["PID digital (Tustin)"]
+  PID --> SAT["Saturacion del actuador"]
+  SAT --> P["Planta G(z)"]
+  P --> Y["y(k)"]
+  Y --> E
+  SAT -. anti-windup .-> PID
+```
+
 ## Aprende construyendo
 
 ### Tema 1: Euler hacia atrás · Aplicación · 40 min

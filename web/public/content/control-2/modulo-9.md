@@ -14,6 +14,18 @@
 - Predecir el efecto de \(R_k\) grande o pequeño.
 - Reconocer la estructura LQG (LQR + Kalman).
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  U["u(k)"] --> PRED["Prediccion: x(-), P(-)"]
+  PRED --> CORR["Correccion con ganancia K(k)"]
+  Z["medicion y(k)"] --> CORR
+  CORR --> XH["x estimado (k)"]
+  XH --> PRED
+```
+
 ## Aprende construyendo
 
 ### Tema 1: El ciclo predicción-actualización · Experto · 50 min

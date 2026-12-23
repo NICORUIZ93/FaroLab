@@ -14,6 +14,20 @@
 - Elegir la rapidez del observador respecto al controlador.
 - Enunciar y usar el principio de separación.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  U["u"] --> P["Planta (A,B,C)"]
+  P --> Y["y"]
+  U --> OBS["Observador (A,B,C,L)"]
+  Y --> OBS
+  OBS --> XH["x estimado"]
+  XH --> K["-K"]
+  K --> U
+```
+
 ## Aprende construyendo
 
 ### Tema 1: El observador de Luenberger · Integración · 45 min

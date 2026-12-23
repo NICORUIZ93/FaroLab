@@ -12,6 +12,19 @@
 - Añadir ruido, perturbación y saturación a la simulación.
 - Comprobar tiempo de establecimiento y esfuerzo de control.
 
+
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["referencia"] --> C["Controlador digital"]
+  C --> ZOH["ZOH + actuador"]
+  ZOH --> PL["Planta"]
+  PL --> SEN["Sensor / ADC"]
+  SEN --> OBS["Observador / Kalman"]
+  OBS --> C
+```
+
 ## Aprende construyendo
 
 ### Tema 1: El ciclo completo de validación · Experto · 60 min
