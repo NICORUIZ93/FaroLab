@@ -132,8 +132,7 @@ def servidor(puerto_list):
         srv.listen(1)
         conn, _ = srv.accept()
         with conn:
-            conn.sendall(b"Aurora-Service 1.0 (Lab Local)
-")
+            conn.sendall(b"Aurora-Service 1.0 (Lab Local)\n")
 
 puerto = []
 t = threading.Thread(target=servidor, args=(puerto,), daemon=True)

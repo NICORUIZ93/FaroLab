@@ -99,8 +99,6 @@ Ejecuta `python3 src/cazar_logs_soc.py`. ¿Qué IP dispara la alerta `T1110` y q
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Informática Forense** — Ortiz, Cap. 3 (Análisis de registros de eventos y auditoría).
 - **Ciberseguridad — Curso práctico** — Cap. 6 (Monitorización y análisis de logs).

@@ -49,6 +49,10 @@ flowchart LR
 ciber2-http
 ```
 
+```animacion
+ciber2-headers
+```
+
 </details>
 
 <details>
@@ -93,17 +97,9 @@ Ejecuta `python3 src/mini_http_lab.py` y verifica qué tres banderas defensivas 
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Seguridad en aplicaciones Web Java** — Cap. 1–2 (Protocolo HTTP, sesiones y superficie de ataque web).
 - **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 6 (Arquitectura y seguridad web).
-
-#### Míralo en vivo
-
-```animacion
-ciber2-headers
-```
 
 ## Práctica rápida
 

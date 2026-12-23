@@ -95,8 +95,6 @@ Ejecuta `python3 scripts/capstone_purple_team.py` y verifica `evidencias/cadena-
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Informática Forense** — Ortiz, Cap. 1–4 (Cadena de custodia, preservación de memoria volátil y análisis forense).
 - **Análisis de Firmware en Dispositivos Industriales** — INCIBE-CERT (Metodología de análisis técnico y evidencias).

@@ -95,8 +95,6 @@ Ejecuta `python3 src/correlador_siem.py`. ¿Qué tres códigos MITRE ATT&CK se e
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Hackear al hacker** — Roger Grimes (Mentalidad defensiva y detección continua).
 - **Ciberseguridad — Curso práctico** — Cap. 7 (SOC, SIEM y correlación de alertas).

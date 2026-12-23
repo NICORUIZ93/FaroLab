@@ -1528,30 +1528,18 @@
       {
         "title": "Anatomía de HTTP, cabeceras de seguridad y frontera de confianza",
         "fragment": "tema-1-anatomia-de-http-cabeceras-de-seguridad-y-frontera-de-confianza"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "3": [
       {
         "title": "Automatizar auditorías: comprobador TCP y auditor de cabeceras HTTP",
         "fragment": "tema-1-automatizar-auditorias-comprobador-tcp-y-auditor-de-cabeceras-http"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "4": [
       {
         "title": "SHA-256, Base64 (falsa seguridad), HMAC y clave simétrica vs asimétrica",
         "fragment": "tema-1-sha-256-base64-falsa-seguridad-hmac-y-clave-simetrica-vs-asimetrica"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "5": [
@@ -1656,30 +1644,18 @@
       {
         "title": "Dónde viven los logs, Event IDs clave y caza de ataques con tuberías",
         "fragment": "tema-1-donde-viven-los-logs-event-ids-clave-y-caza-de-ataques-con-tuberias"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "13": [
       {
         "title": "IDS vs IPS vs SIEM, reglas Sigma y lenguaje común MITRE ATT&CK",
         "fragment": "tema-1-ids-vs-ips-vs-siem-reglas-sigma-y-lenguaje-comun-mitre-att-ck"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "14": [
       {
         "title": "Superficie mínima, hardening SSH/UFW, Lynis, Zero Trust y NIST CSF 2.0",
         "fragment": "tema-1-superficie-minima-hardening-ssh-ufw-lynis-zero-trust-y-nist-csf-2-0"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ],
     "15": [
@@ -1688,8 +1664,8 @@
         "fragment": "tema-1-las-diez-categorias-y-como-se-auditan"
       },
       {
-        "title": "Inyección (A03) en vivo: concatenar vs parametrizar",
-        "fragment": "tema-2-inyeccion-a03-en-vivo-concatenar-vs-parametrizar"
+        "title": "Inyección (A05) en vivo: concatenar vs parametrizar",
+        "fragment": "tema-2-inyeccion-a05-en-vivo-concatenar-vs-parametrizar"
       }
     ],
     "16": [
@@ -1706,10 +1682,6 @@
       {
         "title": "Respuesta a incidentes (PICERL), preservación forense y Capstone Purple Team",
         "fragment": "tema-1-respuesta-a-incidentes-picerl-preservacion-forense-y-capstone-purple-team"
-      },
-      {
-        "title": "Ejercicios prácticos Red Team / Blue Team",
-        "fragment": "tema-2-ejercicios-practicos-red-team-blue-team"
       }
     ]
   },

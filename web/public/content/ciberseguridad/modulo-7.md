@@ -141,7 +141,7 @@ pkill -f "servidor_banner.py 8102" 2>/dev/null
 
 Al conectarte con `nc`, el servicio suelta su banner `220 AuroraFTP 2.3.4 listo`: ahí está, a la vista, la versión. Y Nmap reconoce ese saludo `220` como el de un servicio FTP, así que marca el puerto como `ftp`.
 
-**Ejemplo 2 · Un servicio que no suelta banner útil**
+**Ejemplo 2 · Un servicio que no saluda primero**
 
 ```bash
 pkill -f "http.server 8103" 2>/dev/null; sleep 1
@@ -152,10 +152,10 @@ pkill -f "http.server 8103" 2>/dev/null
 ```
 
 ```salida
-8103/tcp open  unknown
+8103/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.18)
 ```
 
-El servidor web no suelta un saludo reconocible ante las sondas rápidas de Nmap, así que el puerto queda `open` pero con el servicio `unknown`: hay algo escuchando, pero no dijo qué es. Esa falta de banner también es un dato para el informe.
+Un servidor web no saluda al conectarte: espera una petición. Nmap se la envía y lee la cabecera `Server` de la respuesta, de donde salen el nombre y la versión (la tuya mostrará tu versión de Python). Si un servicio no responde a ninguna sonda, o tarda demasiado, Nmap deja el puerto `open` sin versión: anótalo así en el informe, sin adivinar.
 
 Entiende cada pieza antes de seguir:
 
@@ -170,7 +170,7 @@ Entiende cada pieza antes de seguir:
 
 1. Ejecuta el Ejemplo 1. Debes ver: el banner `220 AuroraFTP 2.3.4 listo` y el puerto `8102/tcp open  ftp`.
 2. Observa que la versión salió del banner, y que Nmap clasificó el servicio como `ftp` por su saludo.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open` sin una versión identificada.
+3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
 
 **Si no ves eso:** si no aparece el banner, el servidor no arrancó a tiempo: sube el `sleep`. Si `nc` no termina, el `-w 2` le pone un límite de espera; confirma que está en el comando.
 

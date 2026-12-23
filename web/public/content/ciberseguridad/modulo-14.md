@@ -101,8 +101,6 @@ Ejecuta `python3 src/audit_hardening_ssh.py` y verifica la puntuación. ¿Qué s
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Ciberseguridad — Curso práctico** — Cap. 8 (Bastionado de sistemas Linux y redes).
 - **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 9 (Hardening y defensa en profundidad).

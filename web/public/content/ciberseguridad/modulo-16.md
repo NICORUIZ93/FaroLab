@@ -30,7 +30,7 @@ En la nube no hay un muro alrededor del centro de datos: cualquier recurso puede
 #### Conceptos clave
 - **IAM (gestión de identidad y acceso):** quién (identidad) puede hacer qué (acción) sobre qué (recurso).
 - **Mínimo privilegio:** otorgar el permiso más estrecho que deja funcionar la tarea; nada más.
-- **Exposición por configuración:** un bucket o una base accesibles públicamente por un ajuste mal puesto (eco de A05 del Top 10).
+- **Exposición por configuración:** un bucket o una base accesibles públicamente por un ajuste mal puesto (eco de A02:2025 del Top 10).
 
 #### Implementación paso a paso
 
@@ -93,14 +93,9 @@ trivy image facturas-aurora:1.0
 #   (bien) pasar la clave como variable en ejecución / gestor de secretos
 ```
 
-```text
-facturas-aurora:1.0 (debian 12)
-Total: 2 (HIGH: 2, CRITICAL: 0)
-- libxml2  CVE-2024-xxxx  HIGH  -> fixed in 2.9.14
-Recomendación: actualizar la imagen base y reconstruir.
-```
+El reporte agrupa los hallazgos por componente. En cada fila fíjate en la severidad (`CRITICAL`, `HIGH`…), la versión instalada y la versión que lo corrige. Empieza por los críticos que ya tienen corrección: casi siempre basta con actualizar la imagen base y reconstruir.
 
-> **Nota:** `trivy` requiere tenerlo instalado y acceso de red a su base de CVE; en este entorno el escaneo no se ejecuta. La salida mostrada es la forma real de un reporte y sirve de referencia.
+> **Nota:** este escaneo no se ha ejecutado para la lección, por eso no se muestra una salida. Necesitas `trivy` instalado, una imagen tuya en lugar de `facturas-aurora:1.0` y conexión para descargar la base de vulnerabilidades. El resultado cambia con el tiempo porque se publican CVE nuevos.
 
 #### Ejercicio verificable 2
 Sobre un Dockerfile cualquiera, verifica tres cosas y corrige las que fallen: (1) ¿define `USER` no-root?, (2) ¿copia algún `.env` o clave dentro de la imagen?, (3) ¿usa una base mínima (`-slim`/`-alpine`) en vez de una completa? El entregable es el Dockerfile corregido con esos tres puntos resueltos.

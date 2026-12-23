@@ -94,8 +94,6 @@ Al ejecutar `python3 src/port_and_header_audit.py`, ¿cuáles dos cabeceras repo
 
 </details>
 
-### Tema 2: Ejercicios prácticos Red Team / Blue Team · Aplicación · 25 min
-
 ## Bibliografía recomendada para profundizar
 - **Hacking ético con herramientas Python** — José Manuel Ortega Candel, Cap. 1–3 (Sockets, HTTP y automatización).
 - **Black Hat Python** — Justin Seitz (Conceptos de networking con sockets estándar).
