@@ -110,6 +110,11 @@ export class CourseCatalogComponent {
     TRACKS.reduce((sum, track) => sum + this.progressService.trackProgress(track.id).completedModules.length, 0)
   );
   readonly totalModules = computed(() => this.cards().reduce((sum, card) => sum + card.moduleCount, 0));
+  readonly courseCount = TRACKS.length;
+  /** Primera visita (sin progreso): mostramos un hero de presentación en vez del bento de progreso. */
+  readonly isNewVisitor = computed(() =>
+    this.completedModulesTotal() === 0 && this.progressService.totalCompletedExercises() === 0,
+  );
   readonly globalPercent = computed(() => {
     const total = this.totalModules();
     return total ? Math.round((this.completedModulesTotal() / total) * 100) : 0;
