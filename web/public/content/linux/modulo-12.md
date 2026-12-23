@@ -109,3 +109,31 @@ En un host con AppArmor (Ubuntu), ejecuta `sudo aa-status`. Debes ver cuántos p
 ## Qué sigue
 
 En el **Módulo 13** cierras el curso: la suite operativa completa que junta logs, inventario, backup verificado y chequeo de salud, ahora sobre un servidor endurecido con firewall, auditoría y control de acceso obligatorio.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm12-mac
+pregunta: SELinux y AppArmor implementan…
+opciones:
+- [x] control de acceso obligatorio (MAC)
+- un antivirus
+- un firewall de red
+- un gestor de paquetes
+pista: MAC, más allá de rwx.
+solucion: Imponen políticas que ni root puede saltarse fácilmente, por encima de los permisos normales.
+```
+
+```practica
+id: lxm12-min
+pregunta: El principio de mínimo privilegio dice…
+opciones:
+- [x] dar solo los permisos estrictamente necesarios
+- dar todo a todos
+- usar siempre root
+- desactivar permisos
+pista: Lo mínimo para funcionar.
+solucion: Cada proceso/usuario recibe solo lo justo que necesita.
+```

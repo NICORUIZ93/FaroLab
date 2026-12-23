@@ -79,3 +79,31 @@ Explica cómo cambiaría el diseño si el grano de la tabla de hechos pasara de 
 ## Qué sigue
 
 En el **Módulo 14** llevas la base a producción seria: **replicación** (copias en caliente para lectura y para failover) y **alta disponibilidad**, para que el tablero que acabas de modelar no se caiga cuando falle un servidor.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm13-star
+pregunta: En un esquema estrella, la tabla central es…
+opciones:
+- [x] la tabla de hechos (hechos/medidas)
+- una dimensión
+- una vista
+- un índice
+pista: Hechos al centro.
+solucion: Los hechos (medidas) en el centro, rodeados de dimensiones.
+```
+
+```practica
+id: sqm13-dim
+pregunta: Las tablas de dimensión guardan…
+opciones:
+- [x] el contexto descriptivo (fecha, producto, cliente)
+- las medidas numéricas
+- los índices
+- los backups
+pista: El «quién/qué/cuándo».
+solucion: Describen el contexto por el que se analizan los hechos.
+```

@@ -220,3 +220,31 @@ Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. Corrige con
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 8.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m5-casos
+pregunta: Un RLC con \(\alpha>\omega_0\) es…
+opciones:
+- [x] sobreamortiguado (no oscila)
+- subamortiguado (oscila)
+- crítico
+- inestable
+pista: Compara \(\alpha\) con \(\omega_0\).
+solucion: \(\alpha>\omega_0\): raíces reales, sin oscilación.
+```
+
+```practica
+id: e1m5-w0
+pregunta: La frecuencia de resonancia de un RLC serie es…
+opciones:
+- [x] \(\omega_0=1/\sqrt{LC}\)
+- \(\omega_0=R/L\)
+- \(\omega_0=1/RC\)
+- \(\omega_0=L/C\)
+pista: Depende de L y C.
+solucion: \(\omega_0=1/\sqrt{LC}\).
+```

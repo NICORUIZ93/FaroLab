@@ -228,3 +228,30 @@ SEARCH productos USING COVERING INDEX idx_productos_cat_precio (categoria=?)
 #### Detecta el error
 Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm8-index
+pregunta: Un índice B-Tree acelera sobre todo…
+opciones:
+- [x] las búsquedas y ordenamientos (lecturas)
+- los INSERT masivos
+- el borrado de la tabla
+- la creación de columnas
+pista: Lecturas rápidas.
+solucion: Permite encontrar filas sin recorrer toda la tabla; ralentiza un poco las escrituras.
+```
+
+```practica
+id: sqm8-explain
+pregunta: `EXPLAIN QUERY PLAN` sirve para…
+opciones:
+- [x] ver cómo el motor ejecutará la consulta (y si usa índices)
+- ejecutar más rápido siempre
+- borrar el plan
+- crear índices solo
+pista: Muestra el plan.
+solucion: Revela si hay escaneos de tabla completos o uso de índices.
+```

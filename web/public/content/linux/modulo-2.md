@@ -237,3 +237,26 @@ En `awk`, ¿por qué debemos encerrar el programa entre comillas simples (`'...'
 #### Detecta el error
 Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm2-grep
+pregunta: ¿Qué comando busca líneas que coinciden con un patrón?
+texto: grep
+pista: Empieza por g.
+solucion: `grep patrón archivo` filtra las líneas que coinciden.
+```
+
+```practica
+id: lxm2-sed
+pregunta: ¿Para qué sirve `sed`?
+opciones:
+- [x] Editar/transformar texto en flujo (buscar y reemplazar)
+- Listar procesos
+- Cambiar permisos
+- Montar discos
+pista: Stream EDitor.
+solucion: `sed 's/a/b/'` reemplaza texto línea a línea.
+```

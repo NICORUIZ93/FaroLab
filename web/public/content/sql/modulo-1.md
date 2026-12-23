@@ -218,3 +218,26 @@ En el orden lógico de ejecución de SQL, ¿qué cláusula se evalúa primero: `
 #### Detecta el error
 Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm1-where
+pregunta: ¿Qué cláusula filtra filas según una condición?
+texto: WHERE
+pista: Antes de ORDER BY.
+solucion: `SELECT ... WHERE total > 100` deja solo las filas que cumplen.
+```
+
+```practica
+id: sqm1-limit
+pregunta: `LIMIT 10` sirve para…
+opciones:
+- [x] devolver como mucho 10 filas
+- borrar 10 filas
+- crear 10 columnas
+- ordenar por 10
+pista: Acota el resultado.
+solucion: Limita el número de filas devueltas; útil para paginar.
+```

@@ -139,3 +139,29 @@ Integrador: \(v_o = -\frac{1}{RC}\int v_i\,dt\); Controlador PI: \(K_p = R_f/R_1
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.4 (Circuitos con op-amps).
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m10-fc
+pregunta: Filtro activo RC con \(R=1\ \text{k}\Omega\) y \(C=1\ \mu\text{F}\). Frecuencia de corte \(f_c=1/(2\pi RC)\)?
+respuesta: 159
+unidad: Hz
+tolerancia: 2%
+pista: \(f_c=1/(2\pi RC)\).
+solucion: \(1/(2\pi\cdot1000\cdot10^{-6})\approx159\ \text{Hz}\).
+```
+
+```practica
+id: e1m10-int
+pregunta: Un integrador con op-amp tiene en realimentación…
+opciones:
+- [x] un capacitor
+- una resistencia sola
+- un diodo
+- un inductor en la entrada
+pista: Integrar ↔ capacitor.
+solucion: El integrador usa R en la entrada y C en la realimentación.
+```

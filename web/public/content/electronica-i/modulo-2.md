@@ -187,3 +187,25 @@ Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) sumándo
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 6.1–6.3.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m2-i
+pregunta: Un capacitor de \(2\ \mu\text{F}\) con \(dv/dt=1000\ \text{V/s}\). Corriente \(i=C\,dv/dt\)?
+respuesta: 2
+unidad: mA
+pista: \(i=C\,dv/dt\).
+solucion: \(2\times10^{-6}\cdot1000=2\ \text{mA}\).
+```
+
+```practica
+id: e1m2-serie
+pregunta: Capacitores de \(6\ \mu\text{F}\) y \(3\ \mu\text{F}\) en serie. ¿Equivalente?
+respuesta: 2
+unidad: µF
+pista: En serie: producto sobre suma.
+solucion: \(6\cdot3/(6+3)=2\ \mu\text{F}\).
+```

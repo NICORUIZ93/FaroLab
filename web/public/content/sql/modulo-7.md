@@ -233,3 +233,30 @@ Pedido 1 (59.70) -> Pedido 2 (anterior 2026-01-10, acum 149.60) -> Pedido 3 (acu
 #### Detecta el error
 Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm7-rownum
+pregunta: `ROW_NUMBER() OVER (ORDER BY ...)` asigna…
+opciones:
+- [x] un número correlativo por fila según el orden
+- la suma total
+- el promedio
+- un NULL
+pista: Numera filas.
+solucion: Enumera 1,2,3… dentro de la ventana según el ORDER BY.
+```
+
+```practica
+id: sqm7-vs
+pregunta: Una función de ventana se diferencia de GROUP BY en que…
+opciones:
+- [x] no colapsa las filas: cada fila conserva su detalle
+- borra columnas
+- solo cuenta
+- no usa ORDER BY
+pista: Mantiene el detalle.
+solucion: Calcula sobre un conjunto de filas pero devuelve un valor por cada fila.
+```

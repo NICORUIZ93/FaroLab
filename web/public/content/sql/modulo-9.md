@@ -240,3 +240,30 @@ TAZ-002  15
 #### Detecta el error
 Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm9-acid
+pregunta: En ACID, la «A» significa…
+opciones:
+- [x] Atomicidad: todo o nada
+- Análisis
+- Ascendente
+- Automático
+pista: Todo o nada.
+solucion: Atomicidad: la transacción se aplica completa o no se aplica.
+```
+
+```practica
+id: sqm9-dead
+pregunta: Un deadlock ocurre cuando…
+opciones:
+- [x] dos transacciones se bloquean esperándose mutuamente
+- hay un índice de más
+- la tabla está vacía
+- se usa LIMIT
+pista: Espera circular.
+solucion: Cada una retiene un recurso que la otra necesita; el motor aborta una.
+```

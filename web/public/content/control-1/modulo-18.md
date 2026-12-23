@@ -214,3 +214,30 @@ Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso 
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m18-goal
+pregunta: Compensar en frecuencia busca, sobre todo…
+opciones:
+- [x] alcanzar el margen de fase y el ancho de banda deseados
+- eliminar todos los polos
+- hacer la planta no lineal
+- quitar la realimentación
+pista: Se diseña sobre el Bode del lazo.
+solucion: Se ajustan margen de fase (amortiguamiento) y ancho de banda (rapidez).
+```
+
+```practica
+id: c1m18-pm-typ
+pregunta: Un margen de fase razonable para un buen amortiguamiento suele rondar…
+opciones:
+- [x] 45°–60°
+- 0°
+- 180°
+- −90°
+pista: Ni muy poco ni de más.
+solucion: Entre 45° y 60° suele dar buena respuesta transitoria.
+```

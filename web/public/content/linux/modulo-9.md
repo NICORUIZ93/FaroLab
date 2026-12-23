@@ -255,3 +255,26 @@ Descriptores abiertos max (ulimit -n): ...
 #### Detecta el error
 Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm9-journal
+pregunta: ¿Qué comando muestra los logs de systemd?
+texto: journalctl
+pista: Empieza por journal.
+solucion: `journalctl -u servicio` muestra los logs de ese servicio.
+```
+
+```practica
+id: lxm9-unit
+pregunta: En systemd, un servicio se define en…
+opciones:
+- [x] un archivo .service (unit)
+- un .txt
+- la BIOS
+- el kernel
+pista: Se llaman «units».
+solucion: Las units `.service` describen cómo arrancar y supervisar el proceso.
+```

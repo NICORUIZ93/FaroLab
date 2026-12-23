@@ -222,3 +222,28 @@ Un alumno abrió de golpe el circuito de un relé energizado asumiendo \(i_L(0^+
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 6.4–6.5.
 - Halliday, D. & Resnick, R. *Física*, Vol. 2, Caps. 29–30.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m3-v
+pregunta: Inductor de \(0{,}5\ \text{H}\) con \(di/dt=4\ \text{A/s}\). Tensión \(v=L\,di/dt\)?
+respuesta: 2
+unidad: V
+pista: \(v=L\,di/dt\).
+solucion: \(0{,}5\cdot4=2\ \text{V}\).
+```
+
+```practica
+id: e1m3-faraday
+pregunta: La ley de Faraday dice que la tensión inducida es proporcional a…
+opciones:
+- [x] la variación del flujo magnético en el tiempo
+- la corriente constante
+- la resistencia
+- la carga almacenada
+pista: Faraday ⇒ cambio de flujo.
+solucion: \(v=-d\Phi/dt\): solo el flujo cambiante induce tensión.
+```

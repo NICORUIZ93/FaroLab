@@ -233,3 +233,30 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 8; Nise, *Sistemas de control moderno*, Cap. 9.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m14-i
+pregunta: La acción integral (I) de un controlador sirve sobre todo para…
+opciones:
+- [x] eliminar el error en estado estacionario
+- aumentar el ruido
+- adelantar la fase
+- reducir el orden del sistema
+pista: Integra el error acumulado.
+solucion: La I acumula el error hasta anularlo en estado estacionario.
+```
+
+```practica
+id: c1m14-d
+pregunta: La acción derivativa (D) aporta…
+opciones:
+- [x] anticipación: reacciona a la tendencia del error
+- más error estacionario
+- un retardo puro
+- ganancia infinita en DC
+pista: Deriva ⇒ mira la pendiente.
+solucion: La D responde a la velocidad del error, amortiguando y anticipando.
+```

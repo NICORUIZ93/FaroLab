@@ -251,3 +251,30 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 6.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m11-routh
+pregunta: Con Routh-Hurwitz, el sistema es estable si en la primera columna…
+opciones:
+- [x] todos los términos tienen el mismo signo (sin cambios)
+- hay exactamente un cero
+- el último término es negativo
+- hay dos cambios de signo
+pista: Los cambios de signo cuentan polos inestables.
+solucion: Sin cambios de signo en la primera columna ⇒ todos los polos en el semiplano izquierdo.
+```
+
+```practica
+id: c1m11-est
+pregunta: \(s^2+3s+2\) tiene raíces \(-1\) y \(-2\). ¿Es estable?
+opciones:
+- [x] Sí, ambos polos están en el semiplano izquierdo
+- No, hay un polo a la derecha
+- Es marginalmente estable
+- No se puede saber
+pista: Mira el signo de las partes reales.
+solucion: Partes reales negativas ⇒ estable.
+```

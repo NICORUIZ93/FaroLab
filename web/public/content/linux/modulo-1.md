@@ -238,3 +238,31 @@ Localiza limpiamente todos tus archivos `.csv` y `.log` dentro del árbol de `au
 #### Detecta el error
 Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `systemctl status`, se reinicia la máquina a ciegas.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm1-pipe
+pregunta: ¿Qué símbolo conecta la salida de un comando con la entrada del siguiente?
+opciones:
+- [x] La barra vertical `
+- ` (pipe)
+- El `&`
+- El `#`
+- El `@`
+pista: Se llama «tubería».
+solucion: `cmd1 | cmd2` pasa la salida de cmd1 como entrada de cmd2.
+```
+
+```practica
+id: lxm1-unix
+pregunta: La filosofía Unix propone…
+opciones:
+- [x] programas pequeños que hacen una cosa bien y se combinan
+- un solo programa gigante que lo hace todo
+- evitar la terminal
+- no usar archivos
+pista: «Do one thing well».
+solucion: Herramientas simples combinables con pipes.
+```

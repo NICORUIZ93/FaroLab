@@ -226,3 +226,30 @@ En SQLite, ¿por qué dividimos `precio_centavos / 100.0` en lugar de `precio_ce
 #### Detecta el error
 Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm2-null
+pregunta: `columna = NULL` en una comparación da…
+opciones:
+- [x] desconocido (hay que usar IS NULL)
+- verdadero
+- falso
+- cero
+pista: NULL es «desconocido».
+solucion: NULL no se compara con `=`; se usa `IS NULL` / `IS NOT NULL`.
+```
+
+```practica
+id: sqm2-case
+pregunta: `CASE WHEN ... THEN ... END` sirve para…
+opciones:
+- [x] devolver valores según condiciones (como un if)
+- crear tablas
+- borrar filas
+- ordenar
+pista: Es el «if» de SQL.
+solucion: Evalúa condiciones y devuelve un valor por cada caso.
+```

@@ -241,3 +241,30 @@ Guia discos lista
 #### Detecta el error
 Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm5-tar
+pregunta: `tar -czf copia.tar.gz carpeta/` hace…
+opciones:
+- [x] crear un archivo comprimido con gzip
+- descomprimir
+- listar permisos
+- montar un disco
+pista: c=create, z=gzip, f=file.
+solucion: Empaqueta y comprime la carpeta en un .tar.gz.
+```
+
+```practica
+id: lxm5-pkg
+pregunta: En Debian/Ubuntu, el gestor de paquetes es…
+opciones:
+- [x] apt
+- yum
+- brew
+- pip
+pista: Debian family.
+solucion: `apt install` instala paquetes en Debian/Ubuntu.
+```

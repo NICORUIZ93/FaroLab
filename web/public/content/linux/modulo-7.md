@@ -244,3 +244,30 @@ Guia tunel SSH lista
 #### Detecta el error
 Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `systemctl status`, se reinicia la máquina a ciegas.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm7-key
+pregunta: Tipo de llave SSH recomendado hoy por seguridad y tamaño:
+opciones:
+- [x] Ed25519
+- RSA de 512 bits
+- DSA
+- Ninguna, mejor contraseña
+pista: Curva elíptica moderna.
+solucion: Ed25519 es rápida y segura; se genera con `ssh-keygen -t ed25519`.
+```
+
+```practica
+id: lxm7-rsync
+pregunta: `rsync` sirve para…
+opciones:
+- [x] copiar/sincronizar archivos de forma eficiente (solo lo que cambió)
+- borrar usuarios
+- abrir puertos
+- ver logs
+pista: Sincroniza diferencias.
+solucion: Copia incremental local o por SSH, solo los cambios.
+```

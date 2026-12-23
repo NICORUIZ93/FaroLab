@@ -183,3 +183,27 @@ Hay dos cambios de signo en la primera columna (\(7 \to -61.4 \to 500\)): dos po
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 7.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m10-ess
+pregunta: Sistema tipo 0 con \(K_p=9\) ante escalón. Error en estado estacionario \(e_{ss}=\dfrac{1}{1+K_p}\)?
+respuesta: 0.1
+tolerancia: 2%
+pista: \(e_{ss}=1/(1+K_p)\).
+solucion: \(1/(1+9)=0{,}1\).
+```
+
+```practica
+id: c1m10-tipo
+pregunta: ¿Qué hace que un sistema tenga error nulo ante un escalón?
+opciones:
+- [x] Tener al menos un integrador (tipo ≥ 1)
+- Tener ganancia muy pequeña
+- No tener polos
+- Ser de segundo orden
+pista: El integrador anula el error de escalón.
+solucion: Un polo en el origen (tipo 1) hace \(K_p=\infty\) y \(e_{ss}=0\).
+```

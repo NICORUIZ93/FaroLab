@@ -223,3 +223,26 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m6-lin
+pregunta: Linealizando \(f(x)=x^2\) alrededor de \(x=3\), ¿cuál es la pendiente \(df/dx\) en ese punto?
+respuesta: 6
+pista: \(df/dx=2x\).
+solucion: \(2\cdot 3 = 6\).
+```
+
+```practica
+id: c1m6-why
+pregunta: ¿Por qué se linealiza un sistema no lineal alrededor de un punto de operación?
+opciones:
+- [x] Para poder usar funciones de transferencia y las herramientas lineales
+- Porque el sistema real es lineal
+- Para que deje de tener polos
+- Para eliminar el punto de operación
+pista: Las herramientas de Control 1 son lineales.
+solucion: Cerca del punto de operación el modelo lineal aproxima bien y permite usar Laplace, Bode, etc.
+```

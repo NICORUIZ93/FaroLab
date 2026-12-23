@@ -108,3 +108,31 @@ En un laboratorio con primario y una réplica, detén el primario y promueve la 
 ## Qué sigue
 
 En el **Módulo 15** cierras el curso: el tablero analítico completo con auditoría de rendimiento, ya sobre una base modelada para analítica (módulo 13) y preparada para no caerse (este módulo).
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm14-replica
+pregunta: Una réplica de solo lectura sirve para…
+opciones:
+- [x] repartir las lecturas y dar alta disponibilidad
+- acelerar los INSERT
+- borrar datos
+- crear índices
+pista: Lecturas y HA.
+solucion: Copia que atiende consultas de lectura y puede sustituir al primario si cae.
+```
+
+```practica
+id: sqm14-ha
+pregunta: «Alta disponibilidad» significa…
+opciones:
+- [x] que el servicio sigue aunque falle un nodo
+- que es muy rápido
+- que ocupa poco
+- que no necesita backups
+pista: Tolerancia a fallos.
+solucion: Hay redundancia para que una caída no detenga el servicio.
+```

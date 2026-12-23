@@ -243,3 +243,25 @@ A los \(35\,\text{s}\) del escalón, no a los \(30\): el retardo se suma.
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 4; Nise, *Sistemas de control moderno*, Cap. 4.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m7-4tau
+pregunta: Sistema de primer orden con \(\tau=2\ \text{s}\). ¿En qué tiempo alcanza ~98 % del valor final (4\(\tau\))?
+respuesta: 8
+unidad: s
+pista: \(4\tau\).
+solucion: \(4\times 2 = 8\ \text{s}\).
+```
+
+```practica
+id: c1m7-63
+pregunta: En un sistema de primer orden, tras \(1\tau\), ¿qué porcentaje del valor final se alcanza?
+respuesta: 63.2
+unidad: %
+tolerancia: 1%
+pista: Es \(1-e^{-1}\).
+solucion: \(1-e^{-1}=0{,}632=63{,}2\%\).
+```

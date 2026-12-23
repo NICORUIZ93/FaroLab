@@ -221,3 +221,28 @@ Un alumno calculó \(\tau = R C\) usando \(R_1\) en lugar de \(R_{\text{th}}\) v
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 7.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m4-tau
+pregunta: Circuito RC con \(R=1\ \text{k}\Omega\) y \(C=1\ \mu\text{F}\). Constante de tiempo \(\tau=RC\)?
+respuesta: 1
+unidad: ms
+pista: \(\tau=RC\).
+solucion: \(1000\cdot10^{-6}=10^{-3}\ \text{s}=1\ \text{ms}\).
+```
+
+```practica
+id: e1m4-decae
+pregunta: En un RC que se descarga, tras \(1\tau\) la tensión…
+opciones:
+- [x] cae al 36,8 % de su valor inicial
+- cae a cero
+- sube al doble
+- no cambia
+pista: \(e^{-1}=0{,}368\).
+solucion: Tras \(1\tau\) queda \(e^{-1}=36{,}8\%\).
+```

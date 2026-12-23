@@ -236,3 +236,28 @@ Un compañero usó \(I_C = \beta I_B\) sin comprobar si \(V_{CE} > 0.2\,\text{V}
 
 ## Bibliografía
 - Boylestad, R. *Electrónica: teoría de circuitos y dispositivos electrónicos*, Pearson, Cap. 4.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m7-ic
+pregunta: Transistor BJT con \(\beta=100\) e \(I_B=20\ \mu\text{A}\). Corriente de colector \(I_C=\beta I_B\)?
+respuesta: 2
+unidad: mA
+pista: \(I_C=\beta I_B\).
+solucion: \(100\cdot20\ \mu\text{A}=2\ \text{mA}\).
+```
+
+```practica
+id: e1m7-activa
+pregunta: Para que un BJT NPN esté en zona activa…
+opciones:
+- [x] la unión base-emisor en directa y base-colector en inversa
+- ambas uniones en inversa
+- ambas en directa
+- sin corriente de base
+pista: Activa = BE directa, BC inversa.
+solucion: BE en directa (~0,7 V) y BC en inversa amplifica.
+```

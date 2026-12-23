@@ -248,3 +248,26 @@ Activo: v2.0 -> releases/v2
 #### Detecta el error
 Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm3-chmod
+pregunta: ¿Qué comando cambia los permisos de un archivo?
+texto: chmod
+pista: chmod = change mode.
+solucion: `chmod 644 archivo` fija los permisos rwx.
+```
+
+```practica
+id: lxm3-chown
+pregunta: `chown` cambia…
+opciones:
+- [x] el dueño (y grupo) de un archivo
+- los permisos rwx
+- el contenido
+- la fecha
+pista: own = owner.
+solucion: `chown usuario:grupo archivo` cambia la propiedad.
+```

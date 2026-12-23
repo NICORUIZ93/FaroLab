@@ -197,3 +197,29 @@ Un compañero conectó el cátodo del Zener a tierra y el ánodo a \(+V_o\) espe
 
 ## Bibliografía
 - Boylestad, R. *Electrónica: teoría de circuitos y dispositivos electrónicos*, Pearson, Caps. 1–2.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m6-led
+pregunta: Un LED (caída \(2\ \text{V}\)) con resistencia de \(220\ \Omega\) desde \(5\ \text{V}\). Corriente \((5-2)/220\)?
+respuesta: 13.6
+unidad: mA
+tolerancia: 3%
+pista: \((V-V_{LED})/R\).
+solucion: \((5-2)/220=0{,}0136\ \text{A}=13{,}6\ \text{mA}\).
+```
+
+```practica
+id: e1m6-si
+pregunta: Un diodo de silicio en conducción cae aproximadamente…
+opciones:
+- [x] 0,7 V
+- 0 V
+- 5 V
+- 12 V
+pista: Valor típico del Si.
+solucion: En directa, un diodo de Si cae ~0,7 V.
+```

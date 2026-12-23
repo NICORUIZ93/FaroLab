@@ -261,3 +261,30 @@ uq_pedido_producto  items_pedido
 #### Detecta el error
 Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm4-fk
+pregunta: Una clave foránea (FK) referencia…
+opciones:
+- [x] la clave primaria de otra tabla
+- cualquier texto
+- un índice
+- una vista
+pista: Enlaza tablas.
+solucion: La FK garantiza que el valor exista como PK en la tabla referenciada.
+```
+
+```practica
+id: sqm4-3fn
+pregunta: La normalización busca…
+opciones:
+- [x] evitar datos repetidos e inconsistencias
+- hacer la consulta más lenta
+- mezclar todo en una tabla
+- borrar claves
+pista: Menos redundancia.
+solucion: Separa los datos para que cada hecho viva en un solo lugar.
+```

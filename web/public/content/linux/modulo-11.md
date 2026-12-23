@@ -249,3 +249,30 @@ En Linux, ¿qué comando te permite ver si el kernel mató un proceso por falta 
 #### Detecta el error
 Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm11-ufw
+pregunta: `ufw` y `nftables` sirven para…
+opciones:
+- [x] configurar el firewall (reglas de red)
+- editar texto
+- gestionar usuarios
+- comprimir archivos
+pista: Muro de fuego.
+solucion: Controlan qué tráfico de red se permite o bloquea.
+```
+
+```practica
+id: lxm11-f2b
+pregunta: `fail2ban` protege contra…
+opciones:
+- [x] ataques de fuerza bruta bloqueando IPs tras intentos fallidos
+- virus de correo
+- discos llenos
+- puertos cerrados
+pista: Banea a los insistentes.
+solucion: Lee logs y bloquea IPs con demasiados intentos fallidos.
+```

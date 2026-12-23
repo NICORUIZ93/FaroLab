@@ -239,3 +239,30 @@ Esta agrupación mensual muestra cómo se distribuyen tus pedidos por partición
 #### Detecta el error
 Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm11-fts
+pregunta: FTS (full-text search) sirve para…
+opciones:
+- [x] buscar palabras dentro de textos de forma eficiente
+- ordenar números
+- crear índices B-Tree
+- normalizar
+pista: Texto completo.
+solucion: Indexa el contenido para búsquedas por palabras y relevancia.
+```
+
+```practica
+id: sqm11-json
+pregunta: Guardar JSON en una columna es útil cuando…
+opciones:
+- [x] los datos son semiestructurados y variables
+- siempre, en vez de tablas
+- para claves primarias
+- para índices
+pista: Semiestructurado.
+solucion: Flexible para datos irregulares; no sustituye el modelo relacional cuando hay estructura clara.
+```

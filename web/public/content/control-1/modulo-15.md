@@ -256,3 +256,30 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m15-lead
+pregunta: Un compensador de adelanto (lead) aporta sobre todo…
+opciones:
+- [x] fase positiva, mejorando el margen de fase y la rapidez
+- error estacionario nulo
+- un polo en el origen
+- atenuación en alta frecuencia
+pista: «Adelanto» = fase positiva.
+solucion: El lead añade fase positiva cerca del cruce, mejorando estabilidad y velocidad.
+```
+
+```practica
+id: c1m15-lag
+pregunta: Un compensador de atraso (lag) se usa típicamente para…
+opciones:
+- [x] mejorar el error estacionario sin perder mucha estabilidad
+- añadir fase positiva
+- acelerar mucho la respuesta
+- volver inestable el lazo
+pista: «Atraso» sube la ganancia en baja frecuencia.
+solucion: El lag aumenta la ganancia de baja frecuencia, reduciendo el error estacionario.
+```

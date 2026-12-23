@@ -235,3 +235,30 @@ En un Self-Join para listar parejas únicas sin repetir `(A,B)` y `(B,A)`, ¿qu�
 #### Detecta el error
 Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm5-left
+pregunta: `A LEFT JOIN B` conserva…
+opciones:
+- [x] todas las filas de A, con NULL donde B no casa
+- solo las que casan
+- todas las de B
+- ninguna
+pista: Left = la izquierda manda.
+solucion: Mantiene todas las filas de la tabla izquierda aunque no haya pareja en B.
+```
+
+```practica
+id: sqm5-mult
+pregunta: La «trampa de multiplicación» en JOINs ocurre cuando…
+opciones:
+- [x] una fila casa con varias y los totales se inflan
+- faltan índices
+- usas LIMIT
+- ordenas mal
+pista: Relaciones 1-a-muchos.
+solucion: Un JOIN 1-a-muchos duplica filas y puede inflar sumas; cuidado al agregar.
+```

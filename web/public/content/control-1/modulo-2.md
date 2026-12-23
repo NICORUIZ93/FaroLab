@@ -199,3 +199,27 @@ Con \(K=4\), polos en \(-1\pm j1.732\). Al crecer \(K\), \(\zeta=1/\sqrt K\) baj
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m2-t0
+pregunta: Lazo cerrado con realimentación unitaria y \(G=10\). ¿Cuánto vale \(T=\dfrac{G}{1+G}\)?
+respuesta: 0.909
+tolerancia: 2%
+pista: \(T=G/(1+G)\).
+solucion: \(T=10/11=0{,}909\).
+```
+
+```practica
+id: c1m2-fb
+pregunta: ¿Qué logra la realimentación negativa en un lazo de control?
+opciones:
+- [x] Compara la salida con la referencia y corrige el error
+- Elimina la necesidad de sensores
+- Aumenta siempre la velocidad sin límite
+- Hace el sistema siempre inestable
+pista: Piensa en qué compara el lazo.
+solucion: Realimenta la salida, la resta de la referencia y actúa sobre el error.
+```

@@ -175,3 +175,26 @@ Verificación por Routh: el polinomio característico es \(s^2+(1+K)s+2K\). Para
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 6; Nise, *Sistemas de control moderno*, Cap. 8.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m13-ramas
+pregunta: El lugar de las raíces tiene tantas ramas como polos en lazo abierto. Si hay 3 polos, ¿cuántas ramas?
+respuesta: 3
+pista: Una rama por polo.
+solucion: 3 polos ⇒ 3 ramas.
+```
+
+```practica
+id: c1m13-start
+pregunta: ¿Dónde empiezan las ramas del lugar de las raíces (para \(K=0\))?
+opciones:
+- [x] En los polos de lazo abierto
+- En los ceros
+- En el origen
+- En el infinito
+pista: \(K=0\): las raíces son los polos.
+solucion: Para \(K=0\) las raíces del lazo cerrado coinciden con los polos de lazo abierto.
+```

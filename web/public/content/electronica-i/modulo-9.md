@@ -147,3 +147,31 @@ Un alumno omitió el diodo flyback en paralelo con una bobina inductiva. Explica
 
 ## Bibliografía
 - Sedra, A. & Smith, K. *Circuitos microelectrónicos*, Oxford, Cap. 5.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m9-ctrl
+pregunta: Un MOSFET se controla por…
+opciones:
+- [x] tensión en la puerta (gate)
+- corriente de base
+- la temperatura
+- la luz
+pista: FET = controlado por tensión.
+solucion: El MOSFET controla la corriente drain-source con la tensión gate-source \(V_{GS}\).
+```
+
+```practica
+id: e1m9-gate
+pregunta: La corriente que entra por la puerta de un MOSFET ideal es…
+opciones:
+- [x] prácticamente cero (puerta aislada)
+- igual a la de drain
+- muy grande
+- igual a la de base
+pista: La puerta está aislada por óxido.
+solucion: El óxido aísla la puerta: la corriente de gate es casi nula.
+```

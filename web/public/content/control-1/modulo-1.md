@@ -184,3 +184,23 @@ y(\infty) &= 5 \quad (\text{coincide con }G(0)=10/2=5)
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m1-dc
+pregunta: Un sistema cumple \(\dot y + 3y = 6u\), con función de transferencia \(G(s)=\dfrac{6}{s+3}\). ¿Cuál es su ganancia en continua \(G(0)\)?
+respuesta: 2
+tolerancia: 2%
+pista: La ganancia DC es \(G(0)\): sustituye \(s=0\).
+solucion: \(G(0)=6/3=2\).
+```
+
+```practica
+id: c1m1-polo
+pregunta: ¿En qué valor de \(s\) está el polo de \(G(s)=\dfrac{6}{s+3}\)?
+respuesta: -3
+pista: El polo anula el denominador.
+solucion: \(s+3=0 \Rightarrow s=-3\).
+```

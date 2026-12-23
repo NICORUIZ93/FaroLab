@@ -243,3 +243,26 @@ Ves directamente cómo `/etc/hosts` mapea `localhost` a `127.0.0.1` antes de con
 #### Detecta el error
 Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm6-curl
+pregunta: ¿Qué herramienta hace peticiones HTTP desde la terminal?
+texto: curl
+pista: Empieza por c.
+solucion: `curl https://...` descarga o consulta por HTTP.
+```
+
+```practica
+id: lxm6-port
+pregunta: Un «puerto» en redes identifica…
+opciones:
+- [x] un servicio concreto dentro de una máquina
+- la marca del cable
+- el disco duro
+- el usuario
+pista: IP = casa, puerto = puerta.
+solucion: El puerto (p. ej. 80, 443) distingue servicios en la misma IP.
+```

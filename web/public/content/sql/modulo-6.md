@@ -244,3 +244,30 @@ Muestra los 5 días consecutivos (`2026-02-14` a `2026-02-18`), con `1` pedido e
 #### Detecta el error
 Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm6-cte
+pregunta: Una CTE (`WITH nombre AS (...)`) es…
+opciones:
+- [x] una subconsulta con nombre que hace la consulta legible
+- un índice
+- una tabla física
+- un trigger
+pista: «Common Table Expression».
+solucion: Define un resultado temporal con nombre, reutilizable y legible.
+```
+
+```practica
+id: sqm6-exists
+pregunta: `EXISTS (subconsulta)` devuelve verdadero si…
+opciones:
+- [x] la subconsulta devuelve al menos una fila
+- no devuelve nada
+- devuelve NULL
+- hay un error
+pista: ¿Existe alguna fila?
+solucion: Comprueba existencia, sin importar los valores.
+```

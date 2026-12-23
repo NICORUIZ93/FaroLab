@@ -239,3 +239,26 @@ M_p &= 16.3\%, \qquad t_p=\frac{\pi}{1.732}=1.814\,\text{s}, \qquad t_s=\frac{4}
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m8-mp
+pregunta: Segundo orden con \(\zeta=0{,}5\). Sobreimpulso \(M_p=e^{-\zeta\pi/\sqrt{1-\zeta^2}}\times100\). ¿%?
+respuesta: 16.3
+unidad: %
+tolerancia: 4%
+pista: Sustituye \(\zeta=0{,}5\).
+solucion: \(e^{-0{,}5\pi/\sqrt{0{,}75}}\approx0{,}163=16{,}3\%\).
+```
+
+```practica
+id: c1m8-wd
+pregunta: Con \(\omega_n=4\ \text{rad/s}\) y \(\zeta=0{,}5\), la frecuencia amortiguada \(\omega_d=\omega_n\sqrt{1-\zeta^2}\)?
+respuesta: 3.46
+unidad: rad/s
+tolerancia: 3%
+pista: \(\omega_d=\omega_n\sqrt{1-\zeta^2}\).
+solucion: \(4\sqrt{0{,}75}=3{,}46\ \text{rad/s}\).
+```

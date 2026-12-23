@@ -248,3 +248,26 @@ Cada etapa tiene su propia tierra virtual en su nodo de entrada. La segunda etap
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Coughlin & Driscoll, *Amplificadores operacionales*, caps. 1–3.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m4-inv
+pregunta: Amplificador operacional inversor con \(R_f=100\ \text{k}\Omega\) y \(R_{in}=20\ \text{k}\Omega\). ¿Ganancia?
+respuesta: -5
+pista: Inversor: \(-R_f/R_{in}\).
+solucion: \(-100/20=-5\).
+```
+
+```practica
+id: c1m4-ideal
+pregunta: En un op-amp ideal realimentado, ¿qué se cumple?
+opciones:
+- [x] No entra corriente por las entradas y \(v_+=v_-\)
+- La salida siempre satura
+- La ganancia es exactamente 1
+- Entra toda la corriente por la entrada +
+pista: Son las dos reglas de oro.
+solucion: Corriente de entrada nula y tensión igual entre + y -.
+```

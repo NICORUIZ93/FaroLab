@@ -227,3 +227,26 @@ Tecnologia  3     35
 #### Detecta el error
 Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm3-count
+pregunta: ¿Qué función de agregación cuenta filas?
+texto: COUNT
+pista: Cinco letras.
+solucion: `COUNT(*)` cuenta filas; con `GROUP BY`, por grupo.
+```
+
+```practica
+id: sqm3-having
+pregunta: La diferencia entre WHERE y HAVING es…
+opciones:
+- [x] WHERE filtra filas; HAVING filtra grupos tras agregar
+- son idénticos
+- HAVING va antes de FROM
+- WHERE solo sirve con JOIN
+pista: HAVING actúa tras GROUP BY.
+solucion: `HAVING` filtra el resultado de las agregaciones por grupo.
+```

@@ -227,3 +227,30 @@ V001  Esquema inicial, indices, vistas, FTS5 y auditoria de Tienda Aurora
 #### Detecta el error
 Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm12-exp
+pregunta: La estrategia «Expand & Contract» en migraciones evita…
+opciones:
+- [x] caídas: primero añades, luego migras, luego quitas
+- hacer backups
+- usar índices
+- normalizar
+pista: En dos fases compatibles.
+solucion: Cambios compatibles hacia atrás primero, y se elimina lo viejo al final, sin downtime.
+```
+
+```practica
+id: sqm12-backup
+pregunta: Un backup «verificado» significa…
+opciones:
+- [x] que probaste restaurarlo y funciona
+- que ocupa poco
+- que está cifrado
+- que es reciente
+pista: Backup sin restaurar = ilusión.
+solucion: Solo sirve si confirmaste que se puede restaurar.
+```

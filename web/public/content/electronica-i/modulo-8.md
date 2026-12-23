@@ -148,3 +148,29 @@ Un alumno incluyó la fuente DC \(+V_{CC}\) activa en el circuito de pequeña se
 
 ## Bibliografía
 - Sedra, A. & Smith, K. *Circuitos microelectrónicos*, Oxford, Cap. 6.
+
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m8-gm
+pregunta: BJT en pequeña señal con \(I_C=1\ \text{mA}\) y \(V_T=25\ \text{mV}\). Transconductancia \(g_m=I_C/V_T\)?
+respuesta: 40
+unidad: mA/V
+tolerancia: 2%
+pista: \(g_m=I_C/V_T\).
+solucion: \(1\ \text{mA}/25\ \text{mV}=40\ \text{mA/V}\).
+```
+
+```practica
+id: e1m8-why
+pregunta: El modelo de pequeña señal sirve para…
+opciones:
+- [x] analizar la amplificación linealizando alrededor del punto de polarización
+- calcular la polarización DC
+- diseñar la fuente
+- medir la temperatura
+pista: Pequeña señal = lineal alrededor del punto Q.
+solucion: Linealiza el transistor cerca del punto Q para estudiar la ganancia de señal.
+```

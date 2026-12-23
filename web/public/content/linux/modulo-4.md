@@ -251,3 +251,26 @@ Chuleta de procesos lista
 #### Detecta el error
 Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `systemctl status`, se reinicia la máquina a ciegas.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm4-term
+pregunta: ¿Qué señal pide a un proceso terminar de forma ordenada?
+opciones:
+- [x] SIGTERM (15)
+- SIGKILL (9)
+- SIGSTOP
+- SIGHUP
+pista: La «amable», no la brutal.
+solucion: SIGTERM pide cerrar limpio; SIGKILL (9) fuerza sin avisar.
+```
+
+```practica
+id: lxm4-top
+pregunta: ¿Qué comando clásico muestra procesos y uso de CPU en tiempo real?
+texto: top
+pista: Tres letras.
+solucion: `top` (o `htop`) muestra procesos en vivo.
+```

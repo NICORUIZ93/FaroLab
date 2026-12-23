@@ -207,3 +207,29 @@ Es una estimación para segundo orden; con retardos o polos adicionales, el sobr
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m16-cross
+pregunta: En un diagrama de Bode, a la frecuencia de cruce de ganancia la magnitud \(|G|\) vale 1. ¿Cuánto es eso en decibelios?
+respuesta: 0
+unidad: dB
+pista: \(20\log_{10}(1)\).
+solucion: \(20\log_{10}1 = 0\ \text{dB}\).
+```
+
+```practica
+id: c1m16-pm
+pregunta: El margen de fase se mide…
+opciones:
+- [x] en la frecuencia de cruce de ganancia (donde \(
+- G
+- =1\))
+- en la frecuencia cero
+- donde la fase es 0°
+- en el polo dominante
+pista: Cruce de ganancia = |G|=1.
+solucion: El margen de fase es cuánto le falta a la fase para \(-180°\) en el cruce de ganancia.
+```

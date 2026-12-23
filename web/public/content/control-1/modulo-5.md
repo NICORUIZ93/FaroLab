@@ -254,3 +254,27 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m5-wn
+pregunta: Masa-resorte con \(k=8\ \text{N/m}\) y \(m=2\ \text{kg}\). Frecuencia natural \(\omega_n=\sqrt{k/m}\)?
+respuesta: 2
+unidad: rad/s
+pista: \(\omega_n=\sqrt{k/m}\).
+solucion: \(\sqrt{8/2}=\sqrt4=2\ \text{rad/s}\).
+```
+
+```practica
+id: c1m5-analog
+pregunta: En la analogía fuerza-tensión, ¿a qué equivale la masa?
+opciones:
+- [x] A una inductancia
+- A una resistencia
+- A una fuente de tensión
+- A un interruptor
+pista: La masa almacena energía cinética, como el inductor la magnética.
+solucion: Masa ↔ inductancia; resorte ↔ 1/C; amortiguador ↔ resistencia.
+```

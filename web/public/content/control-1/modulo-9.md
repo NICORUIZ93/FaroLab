@@ -161,3 +161,30 @@ Polos en \(-1\) y \(-10\); cero en \(-5\). El polo dominante es \(-1\). El polo 
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m9-dom
+pregunta: ¿Cuál es el polo dominante de un sistema?
+opciones:
+- [x] El más cercano al eje imaginario (el que decae más lento)
+- El más alejado a la izquierda
+- El que tiene parte imaginaria mayor
+- Siempre el del numerador
+pista: Domina quien decae más lento.
+solucion: El polo con parte real menos negativa decae más lento y domina la respuesta.
+```
+
+```practica
+id: c1m9-extra
+pregunta: Un polo adicional 10 veces más alejado que el dominante…
+opciones:
+- [x] apenas afecta la respuesta
+- la vuelve inestable
+- duplica el sobreimpulso
+- elimina el polo dominante
+pista: Más lejos = decae mucho más rápido.
+solucion: Decae ~10 veces más rápido, así que su efecto es casi despreciable.
+```

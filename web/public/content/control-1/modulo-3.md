@@ -178,3 +178,22 @@ T &= \frac{G_1G_2G_3}{\Delta}
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 5.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m3-serie
+pregunta: Dos bloques en serie con \(G_1=2\) y \(G_2=3\). ¿Ganancia equivalente?
+respuesta: 6
+pista: En serie se multiplican.
+solucion: \(2\times 3 = 6\).
+```
+
+```practica
+id: c1m3-par
+pregunta: Dos bloques en paralelo que se suman, \(G_1=2\) y \(G_2=3\). ¿Equivalente?
+respuesta: 5
+pista: En paralelo (suma) se suman.
+solucion: \(2+3=5\).
+```

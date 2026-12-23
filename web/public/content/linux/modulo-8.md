@@ -260,3 +260,30 @@ En Bash, ¿qué verifica la condición `[[ -s "$archivo" ]]` frente a `[[ -f "$a
 #### Detecta el error
 Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm8-strict
+pregunta: El «modo estricto» de un script Bash robusto es…
+opciones:
+- [x] set -euo pipefail
+- set +x
+- shopt -u
+- umask 777
+pista: Falla temprano y claro.
+solucion: `set -euo pipefail` corta ante errores, variables sin definir y fallos en pipes.
+```
+
+```practica
+id: lxm8-var
+pregunta: En Bash, para usar el valor de una variable `x` escribes…
+opciones:
+- [x] $x
+- x
+- &x
+- *x
+pista: Prefijo dólar.
+solucion: `$x` (o `${x}`) expande su valor.
+```

@@ -225,3 +225,30 @@ Polos con parte real \(-1<0\): estable, pero con sobrepico alto (30.5%).
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m12-rhp
+pregunta: Un polo en el semiplano derecho del plano \(s\) significa que el sistema es…
+opciones:
+- [x] inestable (crece sin límite)
+- más rápido y estable
+- marginalmente estable
+- de fase mínima
+pista: Parte real positiva ⇒ exponencial creciente.
+solucion: Un polo con \(\text{Re}>0\) da \(e^{+at}\): la respuesta diverge.
+```
+
+```practica
+id: c1m12-jw
+pregunta: Un par de polos justo sobre el eje \(j\omega\) produce…
+opciones:
+- [x] una oscilación sostenida (marginalmente estable)
+- una respuesta que decae a cero
+- una respuesta sin oscilar
+- inestabilidad segura
+pista: Parte real cero ⇒ ni crece ni decae.
+solucion: Polos en \(\pm j\omega\) dan oscilación de amplitud constante.
+```

@@ -248,3 +248,26 @@ En un script de backup con retención, ¿por qué debes verificar el backup nuev
 #### Detecta el error
 Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `systemctl status`, se reinicia la máquina a ciegas.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: lxm10-cron
+pregunta: ¿Cuántos campos de tiempo tiene una línea cron clásica (antes del comando)?
+respuesta: 5
+pista: minuto hora díaMes mes díaSemana.
+solucion: Son 5: `m h dom mon dow comando`.
+```
+
+```practica
+id: lxm10-why
+pregunta: Un timer de systemd frente a cron aporta…
+opciones:
+- [x] dependencias, logs integrados y reintentos
+- menos seguridad
+- que no deja registro
+- que no se puede programar
+pista: Integrado con systemd.
+solucion: Los timers se integran con units, journald y dependencias.
+```

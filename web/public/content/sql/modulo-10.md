@@ -244,3 +244,30 @@ Lista ordenada de índices, tablas, triggers y vistas creados en aurora.db
 #### Detecta el error
 Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: sqm10-view
+pregunta: Una VIEW (vista) es…
+opciones:
+- [x] una consulta guardada con nombre que se usa como tabla
+- una copia física de la tabla
+- un índice
+- un backup
+pista: Consulta con nombre.
+solucion: No guarda datos (normalmente); ejecuta su SELECT al consultarla.
+```
+
+```practica
+id: sqm10-trigger
+pregunta: Un trigger de auditoría sirve para…
+opciones:
+- [x] registrar automáticamente cambios (INSERT/UPDATE/DELETE)
+- acelerar lecturas
+- crear vistas
+- ordenar
+pista: Se dispara con cambios.
+solucion: Ejecuta código automáticamente ante eventos en la tabla.
+```

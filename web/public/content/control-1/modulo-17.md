@@ -161,3 +161,30 @@ Subir \(K\) agranda el círculo y obliga a que \(-1\) quede dentro. Físicamente
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: c1m17-nyq
+pregunta: Según el criterio de Nyquist (lazo abierto estable), el lazo cerrado es inestable si la curva…
+opciones:
+- [x] rodea el punto \(-1\)
+- pasa por el origen
+- no toca el eje real
+- se queda en el primer cuadrante
+pista: El punto crítico es \(-1\).
+solucion: Si el diagrama de Nyquist encierra \(-1\), hay polos de lazo cerrado inestables.
+```
+
+```practica
+id: c1m17-rel
+pregunta: Nyquist y Bode están relacionados porque ambos…
+opciones:
+- [x] usan la respuesta en frecuencia \(G(j\omega)\)
+- solo sirven para primer orden
+- ignoran la fase
+- requieren el plano s
+pista: Los dos parten de \(G(j\omega)\).
+solucion: Nyquist es \(G(j\omega)\) en el plano complejo; Bode, su magnitud y fase por separado.
+```

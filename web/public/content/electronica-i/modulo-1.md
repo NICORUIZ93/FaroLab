@@ -221,3 +221,26 @@ Un alumno asumió \(v_+ = v_-\) en un circuito con realimentación **positiva**.
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 5.
 
+## Autoevaluación interactiva
+
+Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
+
+```practica
+id: e1m1-ni
+pregunta: Op-amp NO inversor con \(R_f=100\ \text{k}\Omega\) y \(R_{in}=50\ \text{k}\Omega\). Ganancia \(1+R_f/R_{in}\)?
+respuesta: 3
+pista: No inversor: \(1+R_f/R_{in}\).
+solucion: \(1+100/50=3\).
+```
+
+```practica
+id: e1m1-rules
+pregunta: Reglas de oro del op-amp ideal realimentado:
+opciones:
+- [x] No entra corriente por las entradas y \(v_+=v_-\)
+- La salida siempre es 0
+- La ganancia en lazo abierto es 1
+- Entra corriente infinita
+pista: Son dos condiciones.
+solucion: Impedancia de entrada infinita (no entra corriente) y cortocircuito virtual \(v_+=v_-\).
+```
