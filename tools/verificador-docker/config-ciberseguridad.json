@@ -22,7 +22,7 @@
   ]
  },
  "1": {
-  "antes": "true",
+  "antes": "docker compose -p aurora-redes down -t 1 >/dev/null 2>&1; true",
   "ignorar": [
    "Picked up",
    "Fetching",
@@ -34,7 +34,11 @@
    "Storage",
    "Loaded image",
    "Resolving",
-   "Resolved"
+   "Resolved",
+   "is-at",
+   "ICMP echo",
+   "Flags [",
+   "tabla de vecinos"
   ],
   "quitar": [
    "Executing external compose provider",

@@ -165,12 +165,6 @@ import { LX09_SERVICE, LX09_JOURNAL } from './codigo-vivo/linux-m09';
 import { LX10_CRON, LX10_TIMER, LX10_RETENCION } from './codigo-vivo/linux-m10';
 import { LX11_FIREWALL, LX11_AUDITORIA, LX11_DIAGNOSTICO } from './codigo-vivo/linux-m11';
 import { LX12_OPSMASTER, LX12_TRIAJE } from './codigo-vivo/linux-m12';
-import { CIBER0_ENTORNO, CIBER0_BYTES } from './codigo-vivo/ciberseguridad-m00';
-import { CIBER1_DNS, CIBER1_TCP } from './codigo-vivo/ciberseguridad-m01';
-import { CIBER2_HTTP, CIBER2_HEADERS } from './codigo-vivo/ciberseguridad-m02';
-import { CIBER3_AUDIT } from './codigo-vivo/ciberseguridad-m03';
-import { CIBER4_CRIPTO } from './codigo-vivo/ciberseguridad-m04';
-import { CIBER15_CAPSTONE } from './codigo-vivo/ciberseguridad-m15';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -255,6 +249,12 @@ import { CIBER12_CAZA, CIBER12_CENTRAL, CIBER12_LECTURA, CIBER12_WINDOWS } from 
 import { CIBER13_FAIL2BAN, CIBER13_SIGMA, CIBER13_SURICATA, CIBER13_WAZUH } from './codigo-vivo/ciberseguridad-m13';
 import { CIBER16_EJECUCION, CIBER16_ESCANEO, CIBER16_IAM, CIBER16_SECRETO } from './codigo-vivo/ciberseguridad-m16';
 import { CIBER17_CIERRE, CIBER17_CUSTODIA, CIBER17_DISCO, CIBER17_VOLATIL } from './codigo-vivo/ciberseguridad-m17';
+import { CIBER0_AISLADO, CIBER0_BYTES, CIBER0_ENTORNO } from './codigo-vivo/ciberseguridad-m00';
+import { CIBER1_DIRECCIONES, CIBER1_TCP, CIBER1_TLS } from './codigo-vivo/ciberseguridad-m01';
+import { CIBER2_CONFIANZA, CIBER2_HTTP, CIBER2_SESION } from './codigo-vivo/ciberseguridad-m02';
+import { CIBER3_AUDIT, CIBER3_INVENTARIO, CIBER3_VIGILANTE } from './codigo-vivo/ciberseguridad-m03';
+import { CIBER4_AES, CIBER4_CLAVES, CIBER4_FIRMAS } from './codigo-vivo/ciberseguridad-m04';
+import { CIBER15_ACCESO, CIBER15_AUDITORIA, CIBER15_INYECCION, CIBER15_NUEVAS } from './codigo-vivo/ciberseguridad-m15';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -302,13 +302,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'lx12-triaje': { title: ANIMATION_TITLES['lx12-triaje'], component: CodigoVivoComponent, inputs: { config: LX12_TRIAJE } },
   'ciber0-entorno': { title: ANIMATION_TITLES['ciber0-entorno'], component: CodigoVivoComponent, inputs: { config: CIBER0_ENTORNO } },
   'ciber0-bytes': { title: ANIMATION_TITLES['ciber0-bytes'], component: CodigoVivoComponent, inputs: { config: CIBER0_BYTES } },
-  'ciber1-dns': { title: ANIMATION_TITLES['ciber1-dns'], component: CodigoVivoComponent, inputs: { config: CIBER1_DNS } },
   'ciber1-tcp': { title: ANIMATION_TITLES['ciber1-tcp'], component: CodigoVivoComponent, inputs: { config: CIBER1_TCP } },
   'ciber2-http': { title: ANIMATION_TITLES['ciber2-http'], component: CodigoVivoComponent, inputs: { config: CIBER2_HTTP } },
-  'ciber2-headers': { title: ANIMATION_TITLES['ciber2-headers'], component: CodigoVivoComponent, inputs: { config: CIBER2_HEADERS } },
   'ciber3-audit': { title: ANIMATION_TITLES['ciber3-audit'], component: CodigoVivoComponent, inputs: { config: CIBER3_AUDIT } },
-  'ciber4-cripto': { title: ANIMATION_TITLES['ciber4-cripto'], component: CodigoVivoComponent, inputs: { config: CIBER4_CRIPTO } },
-  'ciber15-capstone': { title: ANIMATION_TITLES['ciber15-capstone'], component: CodigoVivoComponent, inputs: { config: CIBER15_CAPSTONE } },
   'campo-xy': { title: ANIMATION_TITLES['campo-xy'], component: SlopeFieldComponent, inputs: { config: CAMPO_XY } },
   'ng-instalar': { title: ANIMATION_TITLES['ng-instalar'], component: CodigoVivoComponent, inputs: { config: NG_INSTALAR } },
   'ng-output': { title: ANIMATION_TITLES['ng-output'], component: CodigoVivoComponent, inputs: { config: NG_OUTPUT } },
@@ -1524,4 +1520,18 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber17-custodia': { title: ANIMATION_TITLES['ciber17-custodia'], component: CodigoVivoComponent, inputs: { config: CIBER17_CUSTODIA } },
   'ciber17-disco': { title: ANIMATION_TITLES['ciber17-disco'], component: CodigoVivoComponent, inputs: { config: CIBER17_DISCO } },
   'ciber17-cierre': { title: ANIMATION_TITLES['ciber17-cierre'], component: CodigoVivoComponent, inputs: { config: CIBER17_CIERRE } },
+  'ciber0-aislado': { title: ANIMATION_TITLES['ciber0-aislado'], component: CodigoVivoComponent, inputs: { config: CIBER0_AISLADO } },
+  'ciber1-direcciones': { title: ANIMATION_TITLES['ciber1-direcciones'], component: CodigoVivoComponent, inputs: { config: CIBER1_DIRECCIONES } },
+  'ciber1-tls': { title: ANIMATION_TITLES['ciber1-tls'], component: CodigoVivoComponent, inputs: { config: CIBER1_TLS } },
+  'ciber2-sesion': { title: ANIMATION_TITLES['ciber2-sesion'], component: CodigoVivoComponent, inputs: { config: CIBER2_SESION } },
+  'ciber2-confianza': { title: ANIMATION_TITLES['ciber2-confianza'], component: CodigoVivoComponent, inputs: { config: CIBER2_CONFIANZA } },
+  'ciber3-inventario': { title: ANIMATION_TITLES['ciber3-inventario'], component: CodigoVivoComponent, inputs: { config: CIBER3_INVENTARIO } },
+  'ciber3-vigilante': { title: ANIMATION_TITLES['ciber3-vigilante'], component: CodigoVivoComponent, inputs: { config: CIBER3_VIGILANTE } },
+  'ciber4-claves': { title: ANIMATION_TITLES['ciber4-claves'], component: CodigoVivoComponent, inputs: { config: CIBER4_CLAVES } },
+  'ciber4-aes': { title: ANIMATION_TITLES['ciber4-aes'], component: CodigoVivoComponent, inputs: { config: CIBER4_AES } },
+  'ciber4-firmas': { title: ANIMATION_TITLES['ciber4-firmas'], component: CodigoVivoComponent, inputs: { config: CIBER4_FIRMAS } },
+  'ciber15-auditoria': { title: ANIMATION_TITLES['ciber15-auditoria'], component: CodigoVivoComponent, inputs: { config: CIBER15_AUDITORIA } },
+  'ciber15-acceso': { title: ANIMATION_TITLES['ciber15-acceso'], component: CodigoVivoComponent, inputs: { config: CIBER15_ACCESO } },
+  'ciber15-inyeccion': { title: ANIMATION_TITLES['ciber15-inyeccion'], component: CodigoVivoComponent, inputs: { config: CIBER15_INYECCION } },
+  'ciber15-nuevas': { title: ANIMATION_TITLES['ciber15-nuevas'], component: CodigoVivoComponent, inputs: { config: CIBER15_NUEVAS } },
 };

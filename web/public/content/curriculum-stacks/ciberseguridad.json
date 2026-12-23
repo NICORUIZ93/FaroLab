@@ -9,34 +9,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Instalación del ambiente desde cero (Windows, macOS y Linux) y carpeta viva",
+     "title": "Instalación en Windows, macOS y Linux y carpeta del curso",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-instalacion-del-ambiente-desde-cero-windows-macos-y-linux-y-carpeta-viva"
+      "fragment": "tema-1-instalacion-en-windows-macos-y-linux-y-carpeta-del-curso"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Bits, bytes, binario, hexadecimal, procesos y permisos Linux",
+     "title": "Bytes, permisos y procesos",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 2,
-      "fragment": "tema-2-bits-bytes-binario-hexadecimal-procesos-y-permisos-linux"
+      "fragment": "tema-2-bytes-permisos-y-procesos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ética profesional, marco legal (Ley 1273 de 2009) y reglas de laboratorio",
+     "title": "Reglas legales y un laboratorio que no puede salir",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 3,
-      "fragment": "tema-3-etica-profesional-marco-legal-ley-1273-de-2009-y-reglas-de-laboratorio"
+      "fragment": "tema-3-reglas-legales-y-un-laboratorio-que-no-puede-salir"
      },
      "sources": [],
      "courseSources": []
@@ -47,26 +47,37 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "IP, MAC y DNS: del nombre legible a la dirección física",
+     "title": "Direcciones: nombre, IP y MAC",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-ip-mac-y-dns-del-nombre-legible-a-la-direccion-fisica"
+      "fragment": "tema-1-direcciones-nombre-ip-y-mac"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Puertos TCP/UDP, 3-way handshake y el laboratorio visual de red",
+     "title": "Puertos y el saludo de TCP",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-puertos-tcp-udp-3-way-handshake-y-el-laboratorio-visual-de-red"
+      "fragment": "tema-2-puertos-y-el-saludo-de-tcp"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Qué protege HTTPS, visto en el cable",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-que-protege-https-visto-en-el-cable"
      },
      "sources": [],
      "courseSources": []
@@ -77,15 +88,37 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Anatomía de HTTP, cabeceras de seguridad y frontera de confianza",
+     "title": "Una petición HTTP completa",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-anatomia-de-http-cabeceras-de-seguridad-y-frontera-de-confianza"
+      "fragment": "tema-1-una-peticion-http-completa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sesiones y cookies que no se pueden inventar",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-sesiones-y-cookies-que-no-se-pueden-inventar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "No le creas al cliente: precios y consultas",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-no-le-creas-al-cliente-precios-y-consultas"
      },
      "sources": [],
      "courseSources": []
@@ -96,15 +129,37 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "Automatizar auditorías: comprobador TCP y auditor de cabeceras HTTP",
+     "title": "Inventario de puertos: rápido, con límites y comparable",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-automatizar-auditorias-comprobador-tcp-y-auditor-de-cabeceras-http"
+      "fragment": "tema-1-inventario-de-puertos-rapido-con-limites-y-comparable"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Auditor de cabeceras con pruebas",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-auditor-de-cabeceras-con-pruebas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Vigilante de archivos: saber qué cambió",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-vigilante-de-archivos-saber-que-cambio"
      },
      "sources": [],
      "courseSources": []
@@ -115,15 +170,37 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "SHA-256, Base64 (falsa seguridad), HMAC y clave simétrica vs asimétrica",
+     "title": "Huellas, contraseñas y mensajes sellados",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 1,
-      "fragment": "tema-1-sha-256-base64-falsa-seguridad-hmac-y-clave-simetrica-vs-asimetrica"
+      "fragment": "tema-1-huellas-contrasenas-y-mensajes-sellados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cifrar y detectar cambios con AES-GCM",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-cifrar-y-detectar-cambios-con-aes-gcm"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Llaves públicas: firmar y dar identidad",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-llaves-publicas-firmar-y-dar-identidad"
      },
      "sources": [],
      "courseSources": []
@@ -577,26 +654,48 @@
    "id": "15",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "Las diez categorías y cómo se auditan",
+     "title": "La lista vigente y cómo auditar con ella",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 1,
-      "fragment": "tema-1-las-diez-categorias-y-como-se-auditan"
+      "fragment": "tema-1-la-lista-vigente-y-como-auditar-con-ella"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Inyección (A05) en vivo: concatenar vs parametrizar",
+     "title": "A01, control de acceso: la factura de otro",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 2,
-      "fragment": "tema-2-inyeccion-a05-en-vivo-concatenar-vs-parametrizar"
+      "fragment": "tema-2-a01-control-de-acceso-la-factura-de-otro"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "A05, inyección: cuando un dato se vuelve instrucción",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-a05-inyeccion-cuando-un-dato-se-vuelve-instruccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "A03 y A10, las categorías nuevas",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 4,
+      "fragment": "tema-4-a03-y-a10-las-categorias-nuevas"
      },
      "sources": [],
      "courseSources": []

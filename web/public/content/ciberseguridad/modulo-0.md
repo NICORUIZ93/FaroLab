@@ -1,257 +1,367 @@
 # Módulo 0: Fundamentos del computador, Linux esencial y laboratorio aislado desde cero
 **Sigues con:** [Módulo 1: Redes para ciberseguridad: IP, MAC, DNS, puertos, TCP/UDP y HTTP/HTTPS](/curso/ciberseguridad/1).
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña fundamentos de Python (`python`) ni administración básica Linux (`linux`).
+**Objetivo:** dejar listo un laboratorio que funcione igual en Windows, macOS o Linux, entender cómo guarda datos y permisos un computador, y comprobar que tus prácticas no pueden salir de tu equipo.
 
-## Cómo empezar aquí
+**Punto de partida:** ninguno. No necesitas saber nada de seguridad ni de Linux. Reserva unos 15 GB de disco para las imágenes de los módulos avanzados.
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#py)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
-
-Este curso se trabaja en la **terminal** y con **Python**. Los scripts van en un editor como VS Code, en archivos `.py` (nunca `.txt`), y se ejecutan con `python3 archivo.py`; los comandos de laboratorio (Nmap, Docker) van directo en la terminal. Lo que debes instalar está más abajo en este módulo.
-
-## Objetivos de aprendizaje
-- Instalar desde cero Python 3, curl, Nmap y Docker en Windows, macOS o Linux y comprobar su funcionamiento.
-- Entender cómo representa el computador los datos (bits, bytes, binario, hexadecimal), procesos y permisos Linux.
-- Aplicar el marco ético y legal (Ley 1273 de 2009 en Colombia y equivalentes internacionales) para practicar solo en laboratorios autorizados.
+**Para practicar:** una terminal, Python y Docker. Los comandos van en la terminal; los archivos se escriben en un editor como VS Code, con el nombre y la carpeta que indica cada ejemplo.
 
 ## Aprende construyendo
 
-### Tema 1: Instalación del ambiente desde cero (Windows, macOS y Linux) y carpeta viva · Básico · 35 min
+### Tema 1: Instalación en Windows, macOS y Linux y carpeta del curso · Básico · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-**Problema real:** Muchos estudiantes abandonan en la primera semana porque los tutoriales asumen que ya tienes Nmap, Python, Docker y una terminal UNIX instalados y en el PATH.
+La **terminal** es un programa donde escribes órdenes en vez de pulsar botones. En seguridad se usa a diario porque permite repetir un procedimiento exacto y dejar constancia de lo que se hizo.
 
-**Modelo mental:** Tu laboratorio es como un taller de electrónica con tapete antiestático: antes de tocar circuitos, montas la mesa, pruebas el multímetro y te aseguras de que ningún cable toque fuera del banco.
+**Para qué sirve:** tener las mismas herramientas que usa la lección. Así, si un resultado no coincide, el problema está en el ejercicio y no en la instalación.
 
-#### Cómo funciona
+**Cómo se hace:** instala con el gestor de paquetes de tu sistema. En **Windows** hay un paso previo: activar **WSL**, que ejecuta un Ubuntu real dentro de Windows. Todo el curso se escribe en esa ventana de Ubuntu, porque los guiones usan `bash`, la consola de Linux.
 
-Instalaremos cuatro piezas universales (Git/terminal, Python 3, Nmap y Docker) usando el gestor oficial de tu sistema operativo. Después crearemos desde cero la carpeta viva `~/labs/ciberseguridad/aurora-cyber` donde vivirán tus scripts, notas y evidencias durante los 16 módulos.
+**Por qué funciona:** **Docker** crea **contenedores**, equipos pequeños y desechables con su propio sistema. Los servidores que vas a examinar viven ahí. Si algo se daña, se borra y se crea otro en segundos.
 
-```mermaid
-flowchart LR
-  OS["Tu SO (Windows / macOS / Linux)"] --> Tools["Instalar Python 3 + curl + Nmap + Docker"]
-  Tools --> Check["Verificar --version y PATH"]
-  Check --> Lab["Carpeta viva ~/labs/ciberseguridad/aurora-cyber"]
-```
-
-| Sistema Operativo | Gestor oficial | Comando de instalación base |
-|---|---|---|
-| **Windows 11/10** | `winget` (PowerShell admin) | `winget install Python.Python.3.12 Insecure.Nmap Docker.DockerDesktop Git.Git` |
-| **macOS (Apple Silicon / Intel)** | Homebrew (`brew`) | `brew install python nmap curl && brew install --cask docker` |
-| **Linux (Ubuntu / Debian)** | `apt` | `sudo apt update && sudo apt install -y python3 python3-venv curl nmap dnsutils docker.io docker-compose-v2` |
-
-> **Trampa común:** Olvidar reiniciar la terminal tras instalar con `winget` o `brew`, o no añadir tu usuario al grupo `docker` en Linux (`sudo usermod -aG docker $USER`).
-
-#### Conceptos clave
-- **PATH:** Lista de carpetas donde la terminal busca programas cuando escribes un comando.
-- **Laboratorio aislado:** Entorno local (contenedores o VMs en red privada) donde practicar ataques y defensas sin afectar a terceros.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
 ciber0-entorno
 ```
 
-</details>
+**Ejemplo 1 · Instala según tu sistema**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+En **Windows 10 u 11**, abre PowerShell como administrador, ejecuta estas órdenes y reinicia:
 
-#### Implementación paso a paso
-
-**Paso 1 — Instala las herramientas según tu sistema operativo:**
-
-- **Windows (PowerShell como Administrador):**
 ```powershell
-winget install -e --id Python.Python.3.12
-winget install -e --id Insecure.Nmap
+wsl --install -d Ubuntu-24.04
 winget install -e --id Docker.DockerDesktop
-# Si tras reiniciar PowerShell no reconoce python o nmap, verifica PATH:
-$env:Path -split ';' | Select-String -Pattern 'Python|Nmap'
+winget install -e --id Microsoft.VisualStudioCode
 ```
 
-- **macOS (Terminal):**
-```bash
-# Si no tienes Homebrew, instálalo desde https://brew.sh
-brew install python nmap curl
+Después abre Docker Desktop, entra en Settings, Resources, WSL integration y activa Ubuntu. Desde ese momento usa la aplicación **Ubuntu** y sigue las órdenes de Linux, sin `docker.io` ni `docker-compose-v2`, que ya los aporta Docker Desktop.
+
+En **macOS** se usa Homebrew. Si no lo tienes, su página oficial (`brew.sh`) da la orden de instalación:
+
+```text
+brew install python nmap curl jq
 brew install --cask docker
-# Si brew no aparece en Apple Silicon, agrega a ~/.zshrc:
-# eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-- **Linux (Ubuntu / Debian):**
-```bash
-sudo apt update && sudo apt install -y python3 python3-venv curl nmap dnsutils docker.io docker-compose-v2
+En **Linux (Ubuntu o Debian)**:
+
+```text
+sudo apt update
+sudo apt install -y python3 python3-venv curl nmap jq netcat-openbsd openssl openssh-client docker.io docker-compose-v2
 sudo usermod -aG docker "$USER"
 ```
 
-**Paso 2 — Verifica que todo responda en tu terminal:**
+La última línea te permite usar Docker sin `sudo`. Cierra la sesión y vuelve a entrar para que se aplique. Ten presente que ese grupo equivale a ser administrador del equipo.
+
+**Ejemplo 2 · Crea la carpeta y revisa todo de una vez**
+
+`scripts/revisar_entorno.py`
+
+```python
+"""Revisa que cada herramienta del curso exista y responda."""
+import shutil, subprocess, sys
+
+HERRAMIENTAS = {
+    "python3": ["python3", "--version"], "curl": ["curl", "--version"], "nmap": ["nmap", "--version"],
+    "jq": ["jq", "--version"], "openssl": ["openssl", "version"], "docker": ["docker", "info", "--format", "motor activo"],
+}
+faltan = 0
+for nombre, orden in HERRAMIENTAS.items():
+    if not shutil.which(nombre):
+        estado = "FALTA: no está instalada o no está en el PATH"
+    elif subprocess.run(orden, capture_output=True).returncode != 0:
+        estado = "INSTALADA, PERO NO RESPONDE"      # típico de Docker apagado
+    else:
+        estado = "lista"
+    faltan += estado != "lista"
+    print(f"{nombre:8s} {estado}")
+print("Todo listo" if not faltan else f"Pendientes: {faltan}")
+sys.exit(bool(faltan))
+```
+
 ```bash
-python3 --version && curl --version | head -n 1 && nmap --version | head -n 1
+mkdir -p ~/labs/ciberseguridad/aurora-cyber
+mkdir -p scripts src docs
+python3 scripts/revisar_entorno.py
 ```
 
-**Paso 3 — Crea desde cero la carpeta viva y tu script de verificación `scripts/check_env.py`:**
+```salida
+python3  lista
+curl     lista
+nmap     lista
+jq       lista
+openssl  lista
+docker   lista
+Todo listo
+```
+
+La carpeta del curso es `~/labs/ciberseguridad/aurora-cyber`. El signo `~` significa tu carpeta personal. Todos los módulos empiezan parados ahí: entra con `cd ~/labs/ciberseguridad/aurora-cyber`.
+
+**Ejemplo 3 · Tu primer equipo desechable**
+
 ```bash
-mkdir -p ~/labs/ciberseguridad/aurora-cyber/{scripts,src,docs,evidencias,logs}
-cd ~/labs/ciberseguridad/aurora-cyber
-cat << 'EOF' > scripts/check_env.py
-import shutil, sys, platform
-
-tools = ["python3", "curl", "nmap", "docker"]
-print(f"SO detectado: {platform.system()} {platform.release()} | Python {sys.version.split()[0]}")
-for tool in tools:
-    loc = shutil.which(tool)
-    estado = f"OK -> {loc}" if loc else "NO ENCONTRADO (revisar instalación / PATH)"
-    print(f"  - {tool:8s}: {estado}")
-EOF
-python3 scripts/check_env.py
+docker run --rm ubuntu:24.04 bash -c 'echo "soy $(whoami) en $(. /etc/os-release; echo $PRETTY_NAME)"'
+docker run --rm ubuntu:24.04 bash -c 'touch /archivo-de-prueba; ls /archivo-de-prueba'
+docker run --rm ubuntu:24.04 bash -c 'ls /archivo-de-prueba 2>/dev/null || echo "no existe: es un equipo nuevo"'
 ```
 
-#### Ejercicio verificable 1
-
-Ejecuta `python3 scripts/check_env.py` y anota la ruta exacta (`OK -> ...`) donde vive `python3` y `nmap` en tu equipo. ¿Qué comando usarías en Linux/macOS para ver el contenido actual de tu variable `PATH`?
-
-**Respuesta esperada:** `echo "$PATH"` (en Windows PowerShell: `$env:Path`). El script debe mostrar `OK -> <ruta>` para las herramientas instaladas.
-
-</details>
-
-### Tema 2: Bits, bytes, binario, hexadecimal, procesos y permisos Linux · Básico · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-**Problema real:** Cuando ves `0x7f`, `chmod 600` o un volcado hexadecimal en un analizador de tráfico o forense, si no dominas bytes y permisos todo parece jeroglífico.
-
-**Modelo mental:** Un bit es un interruptor (0/1). Ocho interruptores forman un byte (0–255). El hexadecimal agrupa 4 bits en un solo símbolo (0–F) para que los humanos podamos leer memoria y paquetes sin ahogarnos en unos y ceros.
-
-#### Cómo funciona
-
-Todo archivo, contraseña, paquete de red o programa en memoria es una secuencia de bytes. En Linux, cada archivo además tiene propietario, grupo y permisos separados para Lectura (`r=4`), Escritura (`w=2`) y Ejecución (`x=1`).
-
-```mermaid
-flowchart LR
-  Bit["1 bit (0 o 1)"] --> Byte["1 byte = 8 bits (0..255)"]
-  Byte --> Hex["2 dígitos Hex (0x00..0xFF)"]
-  Perm["Permiso octal 750"] --> U["Dueño: 7 (rwx)"]
-  Perm --> G["Grupo: 5 (r-x)"]
-  Perm --> O["Otros: 0 (---)"]
+```salida
+soy root en Ubuntu 24.04.5 LTS
+/archivo-de-prueba
+no existe: es un equipo nuevo
 ```
 
-| Octal | Binario | Permisos | Uso seguro típico |
-|---|---|---|---|
-| `7` | `111` | `rwx` | Carpetas y scripts ejecutables del dueño |
-| `6` | `110` | `rw-` | Claves privadas SSH (`chmod 600 id_ed25519`) |
-| `5` | `101` | `r-x` | Scripts compartidos solo lectura/ejecución |
-| `4` | `100` | `r--` | Archivos de configuración de solo lectura |
+Con `--rm` el contenedor se borra al terminar. El archivo creado en uno no existe en el siguiente.
 
-> **Trampa común:** Confundir permisos de lectura de una carpeta (`r`, listar nombres) con ejecución (`x`, poder entrar con `cd` y acceder a los archivos).
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| WSL en Windows | Da una consola de Linux real | Los guiones `bash` no funcionan |
+| `PATH` | Lista de carpetas donde se buscan programas | «command not found» aunque esté instalado |
+| Docker | Crea equipos aislados y desechables | Practicarías sobre tu propio sistema |
+| Una sola carpeta | Mantiene ordenado el curso | Archivos perdidos entre módulos |
 
-#### Conceptos clave
-- **Byte:** Unidad básica de 8 bits capaz de representar valores de 0 a 255 (`0x00` a `0xFF`).
-- **Proceso (PID):** Instancia de un programa en ejecución en memoria con su propio identificador y usuario efectivo.
+#### Comprueba que funciona
 
-#### Míralo en vivo
+1. Ejecuta el Ejemplo 2. Debe terminar en `Todo listo`.
+2. Ejecuta el Ejemplo 3. El segundo contenedor no debe encontrar el archivo.
+3. Rompe y comprueba: cierra Docker y repite el Ejemplo 2. Verás `INSTALADA, PERO NO RESPONDE`: estar instalado y estar funcionando son cosas distintas.
+
+**Si no ves eso:** si aparece `permission denied` con Docker en Linux, no has vuelto a iniciar sesión tras `usermod`. Si un programa sale como `FALTA` recién instalado, abre una terminal nueva.
+
+### Tema 2: Bytes, permisos y procesos · Básico · 45 min
+
+#### Explicación
+
+Un **bit** vale 0 o 1. Ocho bits forman un **byte**, que vale de 0 a 255. Todo lo que guarda un computador (texto, contraseñas, programas) es una fila de bytes.
+
+**Para qué sirve:** leer lo que muestran las herramientas. `0x53`, `chmod 600` o el dueño de un proceso aparecen en casi todos los módulos.
+
+**Cómo se hace:** los bytes se escriben en **hexadecimal**, con dos símbolos de 0 a F, porque es más corto que ocho ceros y unos. En Linux cada archivo tiene dueño, grupo y tres permisos: leer (4), escribir (2) y ejecutar (1). Se suman: 6 es leer y escribir.
+
+**Por qué funciona:** un **proceso** es un programa en ejecución y actúa con los permisos de quien lo inició. Por eso importa tanto qué usuario ejecuta cada servicio: si alguien lo controla, hereda exactamente eso y nada más.
+
+#### Ejemplos
 
 ```animacion
 ciber0-bytes
 ```
 
-</details>
+**Ejemplo 1 · El mismo dato en tres escrituras**
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+`src/bytes.py`
 
-#### Implementación paso a paso
+```python
+"""Muestra cada letra como número, bits y hexadecimal; y traduce permisos de Linux."""
+for letra in "SSH":
+    n = ord(letra)
+    print(f"{letra} -> {n:3d} -> {n:08b} -> 0x{n:02X}")
 
-**Paso 1 — Crea `src/bytes_y_permisos.py` dentro de `~/labs/ciberseguridad/aurora-cyber`:**
+for modo in ("600", "640", "755", "777"):
+    texto = ["".join(l if int(d) & v else "-" for l, v in (("r", 4), ("w", 2), ("x", 1))) for d in modo]
+    print(f"{modo} -> dueño {texto[0]} · grupo {texto[1]} · otros {texto[2]}")
+```
+
 ```bash
-cd ~/labs/ciberseguridad/aurora-cyber
-cat << 'EOF' > src/bytes_y_permisos.py
-texto = "SSH"
-print("Texto -> Decimal -> Binario -> Hex:")
-for ch in texto:
-    code = ord(ch)
-    print(f"  '{ch}' -> {code:3d} -> {code:08b} -> 0x{code:02X}")
-
-def explicar_chmod(octal: str) -> str:
-    mapa = {"7":"rwx","6":"rw-","5":"r-x","4":"r--","3":"-wx","2":"-w-","1":"--x","0":"---"}
-    u, g, o = [mapa[d] for d in octal]
-    return f"{octal} => dueño:{u} | grupo:{g} | otros:{o}"
-
-for modo in ["600", "640", "755", "777"]:
-    print(" ", explicar_chmod(modo))
-EOF
-python3 src/bytes_y_permisos.py
+python3 src/bytes.py
 ```
 
-#### Ejercicio verificable 2
-
-¿Cuál es la representación hexadecimal de la letra `"A"` (ASCII 65) y qué permisos exactos otorga `chmod 640`?
-
-**Respuesta esperada:** `"A"` = `0x41` (`01000001` en binario). `chmod 640` otorga `rw-` al dueño, `r--` al grupo y `---` (ninguno) a otros.
-
-</details>
-
-### Tema 3: Ética profesional, marco legal (Ley 1273 de 2009) y reglas de laboratorio · Básico · 30 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-**Problema real:** La misma herramienta (`nmap`, `curl`, Python) sirve para auditar tus propios servidores o para cometer un delito penal si la apuntas contra un tercero sin permiso.
-
-**Modelo mental:** Un cerrajero profesional tiene ganzúas idénticas a las de un ladrón; la diferencia legal y ética absoluta es la **autorización escrita del dueño** y el **alcance pactado**.
-
-#### Cómo funciona
-
-En Colombia, la **Ley 1273 de 2009** tipifica delitos informáticos como acceso abusivo a un sistema informático (Art. 269A), obstaculización ilegítima (Art. 269B) e interceptación de datos (Art. 269C), con leyes equivalentes en EE. UU. (CFAA) y Europa (Directiva 2013/40/UE). Por eso toda práctica ofensiva se realiza estrictamente sobre tus contenedores locales, máquinas virtuales propias o plataformas legales de entrenamiento (`scanme.nmap.org`, TryHackMe, Hack The Box).
-
-```mermaid
-flowchart TD
-  Q{"¿Tienes permiso escrito o es tu propio lab local?"} -->|Sí| Scope["Verificar alcance exacto (IP/dominio/horario)"]
-  Scope --> OK["Práctica ética y legal"]
-  Q -->|No| Stop["DETENERSE: posible delito informático (Ley 1273)"]
+```salida
+S ->  83 -> 01010011 -> 0x53
+S ->  83 -> 01010011 -> 0x53
+H ->  72 -> 01001000 -> 0x48
+600 -> dueño rw- · grupo --- · otros ---
+640 -> dueño rw- · grupo r-- · otros ---
+755 -> dueño rwx · grupo r-x · otros r-x
+777 -> dueño rwx · grupo rwx · otros rwx
 ```
 
-**Trampa común:** Creer que "no dañé nada, solo miré" exime de responsabilidad legal: el acceso no autorizado ya constituye infracción.
+**Ejemplo 2 · Los permisos deciden de verdad**
 
-#### Conceptos clave
-- **Alcance (Scope):** Lista exacta de IPs, dominios, fechas y técnicas expresamente permitidas en una auditoría.
-- **Divulgación responsable:** Protocolo ético para reportar un fallo descubierto al fabricante antes de hacerlo público.
+`scripts/permisos.sh`
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Crea tu documento de reglas de laboratorio `docs/reglas-de-combate.md`:**
 ```bash
-cd ~/labs/ciberseguridad/aurora-cyber
-cat << 'EOF' > docs/reglas-de-combate.md
-# Reglas de Combate — Laboratorio Aurora Cyber
-- Objetivos permitidos: únicamente 127.0.0.1, redes Docker internas y VMs propias.
-- Prohibido: escaneo o explotación contra activos de terceros sin autorización escrita.
-- Marco de referencia: Ley 1273 de 2009 (Colombia) y ética profesional Red/Blue Team.
-EOF
-cat docs/reglas-de-combate.md
+#!/bin/bash
+# Dos personas en el mismo equipo: ana guarda una clave y luis intenta leerla
+useradd -m ana; useradd -m luis
+echo 'clave de ana' > /tmp/clave.txt; chown ana:ana /tmp/clave.txt
+for modo in 644 600; do
+  chmod $modo /tmp/clave.txt
+  echo "con $modo, luis lee: $(su luis -c 'cat /tmp/clave.txt 2>/dev/null' || echo 'permiso denegado')"
+done
+echo "con 600, root lee: $(cat /tmp/clave.txt)"
 ```
 
-#### Ejercicio verificable 3
+```bash
+docker run --rm -v "$PWD/scripts:/scripts:ro" ubuntu:24.04 bash /scripts/permisos.sh
+```
 
-Menciona los tres criterios mínimos que debe cumplir cualquier objetivo antes de lanzar una prueba activa.
+```salida
+con 644, luis lee: clave de ana
+con 600, luis lee: permiso denegado
+con 600, root lee: clave de ana
+```
 
-**Respuesta esperada:** 1) Propiedad propia o autorización escrita explícita, 2) alcance acotado (IP/dominio y ventana horaria) y 3) técnicas permitidas claramente definidas.
+La última línea es la lección: a `root`, el administrador, los permisos no lo detienen. Por eso ningún servicio debe ejecutarse como `root` si puede evitarse.
 
-</details>
+**Ejemplo 3 · Quién ejecuta cada programa**
 
-## Bibliografía recomendada para profundizar
-- **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 1–2 (Ética, legislación y fundamentos técnicos).
-- **Ciberseguridad — Curso práctico** — Cap. 1 (Introducción a la seguridad informática y preparación del laboratorio).
+```bash
+docker run --rm ubuntu:24.04 bash -c 'useradd -m web; su web -c "sleep 30 &"; sleep 1; ps -eo user,args | grep -E "USER|sleep 30" | grep -v grep'
+```
 
-#### Detecta el error
-Al analizar tráfico o logs de un incidente se ejecutan comandos o binarios sospechosos en la máquina anfitriona fuera del laboratorio aislado.
+```salida
+USER     COMMAND
+web      sleep 30
+```
 
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| Hexadecimal | Escribe un byte en dos símbolos | Volcados imposibles de leer |
+| `600` en claves | Solo el dueño lee | Cualquier cuenta del equipo la copia |
+| Usuario por servicio | Limita lo que hereda un intruso | Un fallo pequeño da control total |
+| PID | Identifica cada proceso | No sabes cuál detener o investigar |
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. La letra `S` debe ser `0x53`.
+2. Ejecuta el Ejemplo 2. Con 644 `luis` lee la clave; con 600, no.
+3. Rompe y comprueba: en `permisos.sh` cambia `600` por `640` y añade antes `usermod -aG ana luis`. Ahora `luis` entra por el permiso del grupo. Restaura el archivo.
+
+**Si no ves eso:** si el contenedor no encuentra el guion, no estás parado en la carpeta del curso: compruébalo con `pwd`.
+
+### Tema 3: Reglas legales y un laboratorio que no puede salir · Básico · 40 min
+
+#### Explicación
+
+La misma herramienta sirve para auditar tu servidor o para cometer un delito. La diferencia no es técnica: es la **autorización**.
+
+**Para qué sirve:** practicar tranquilo. En Colombia, la Ley 1273 de 2009 castiga, entre otros, el acceso abusivo a un sistema informático (artículo 269A) y la interceptación de datos (269C). No hace falta causar daño: entrar sin permiso ya es la falta. Otros países tienen leyes parecidas.
+
+**Cómo se hace:** antes de cualquier prueba se fija un **alcance** por escrito: qué equipos, qué fechas y qué técnicas. En este curso el alcance es siempre tu propio laboratorio, y además lo encierras en una red sin salida.
+
+**Por qué funciona:** una red de Docker marcada como `internal` no tiene camino hacia afuera. Aunque te equivoques al escribir una dirección, el tráfico no puede llegar a un tercero. Es mejor una barrera que confiar en no equivocarse.
+
+#### Ejemplos
+
+```animacion
+ciber0-aislado
+```
+
+**Ejemplo 1 · Escribe tus reglas**
+
+`docs/alcance.json`
+
+```json
+{
+  "proyecto": "Laboratorio Aurora",
+  "responsable": "tu nombre",
+  "permitido": ["127.0.0.0/8", "10.77.0.0/16"],
+  "prohibido": "cualquier equipo de terceros sin autorización escrita",
+  "ley": "Ley 1273 de 2009 (Colombia)"
+}
+```
+
+`scripts/en_alcance.py`
+
+```python
+"""en_alcance.py <ip>: responde si una dirección está dentro de lo autorizado."""
+import ipaddress, json, sys
+
+reglas = json.load(open("docs/alcance.json", encoding="utf-8"))
+ip = ipaddress.ip_address(sys.argv[1])
+dentro = any(ip in ipaddress.ip_network(red) for red in reglas["permitido"])
+print(f"{ip}: {'AUTORIZADA' if dentro else 'FUERA DE ALCANCE, no continúes'}")
+sys.exit(not dentro)
+```
+
+```bash
+python3 scripts/en_alcance.py 10.77.0.5
+python3 scripts/en_alcance.py 8.8.8.8
+```
+
+```salida
+10.77.0.5: AUTORIZADA
+8.8.8.8: FUERA DE ALCANCE, no continúes
+```
+
+Los equipos profesionales hacen lo mismo: el alcance es un archivo que las herramientas consultan antes de actuar.
+
+**Ejemplo 2 · Comprueba que la red está encerrada**
+
+`scripts/salir.py`
+
+```python
+"""Intenta abrir una conexión hacia internet y dice si pudo."""
+import socket
+try:
+    socket.create_connection(("1.1.1.1", 443), timeout=3).close()
+    print("hacia internet: SALE")
+except OSError as error:
+    print("hacia internet: bloqueado,", error.strerror or "sin respuesta")
+```
+
+```bash
+docker network create --internal --subnet 10.77.0.0/24 aurora-aislada > /dev/null
+docker run --rm -d --name aurora-victima --network aurora-aislada --ip 10.77.0.5 python:3.13-slim python -m http.server 8000 > /dev/null
+sleep 2
+docker run --rm --network aurora-aislada python:3.13-slim python -c "import urllib.request as u; print('dentro del laboratorio: HTTP', u.urlopen('http://10.77.0.5:8000', timeout=3).status)"
+docker run --rm --network aurora-aislada -v "$PWD/scripts:/scripts:ro" python:3.13-slim python /scripts/salir.py
+docker rm -f aurora-victima > /dev/null && docker network rm aurora-aislada > /dev/null
+```
+
+```salida
+dentro del laboratorio: HTTP 200
+hacia internet: bloqueado, Network is unreachable
+```
+
+Los equipos del laboratorio se ven entre sí y no alcanzan nada más.
+
+| Pieza | Para qué existe | Qué pasa si falta |
+|---|---|---|
+| Autorización escrita | Te respalda ante la ley | Una auditoría se convierte en delito |
+| Alcance como archivo | Un programa puede comprobarlo | Dependes de tu memoria |
+| Red `internal` | Impide salir por error | Un número mal escrito toca a un tercero |
+| Borrar al terminar | Deja el equipo limpio | Servicios vulnerables encendidos |
+
+#### Comprueba que funciona
+
+1. Ejecuta el Ejemplo 1. La primera dirección sale `AUTORIZADA` y la segunda, fuera de alcance.
+2. Ejecuta el Ejemplo 2. Debes ver `HTTP 200` por dentro y `bloqueado` hacia internet.
+3. Rompe y comprueba: repite el Ejemplo 2 sin `--internal`. En una conexión doméstica normal verás `SALE`: esa palabra es la única barrera.
+
+**Si no ves eso:** si Docker dice que la red ya existe, bórrala con `docker network rm aurora-aislada`. Si la dirección choca con tu red, cambia `10.77` por otro número en todos los archivos.
+
+**Para ir más allá:** [Ley 1273 de 2009](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492) · [Instalar WSL](https://learn.microsoft.com/windows/wsl/install) · [Permisos en Linux](https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html) · [Redes de Docker](https://docs.docker.com/engine/network/)
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: cy0-alcance
+pregunta: Encuentras una web con un fallo evidente y no tienes autorización. ¿Qué haces?
+opciones:
+- Probarlo un poco para confirmarlo
+- Publicarlo en redes
+- [x] No probar nada y avisar al dueño por su canal de contacto
+- Escanearla de noche para no molestar
+pista: Mirar sin permiso también es acceso no autorizado.
+paso: Sin autorización escrita, cualquier prueba está fuera de alcance.
+paso: Avisar al responsable le permite corregirlo sin que nadie infrinja la ley.
+```
+
+```practica
+id: cy0-permisos
+pregunta: ¿Qué permiso debe tener el archivo de una llave privada?
+opciones:
+- 777
+- 755
+- 644
+- [x] 600
+pista: Solo una persona debe poder leerlo.
+paso: El primer número es del dueño: 6 significa leer y escribir.
+paso: Los dos ceros dejan sin acceso al grupo y a los demás.
+```
