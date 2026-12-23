@@ -17,33 +17,27 @@ Si `mongosh` abre un prompt `test>`, ya estás dentro. Si no conecta, revisa que
 
 ## Documental frente a relacional
 
-```preview
-<style>
-  .fila { display: flex; gap: 8px; }
-  .caja { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; font-size: 13px; }
-  .caja.on { background: var(--accent); color: #fff; border-color: transparent; }
-  .info { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 8px; font-size: 13px; color: var(--fg); min-height: 56px; }
-  pre { margin: 6px 0 0; font-size: 12px; white-space: pre-wrap; }
-</style>
-<div class="fila" id="fila">
-  <div class="caja on" data-k="sql">SQL · tabla "pedidos"</div>
-  <div class="caja" data-k="doc">MongoDB · colección "pedidos"</div>
-</div>
-<div class="info" id="info"></div>
-<script>
-  const txt = {
-    sql: 'Filas y columnas fijas. Las líneas del pedido viven en OTRA tabla y se unen con JOIN.\n\n id | cliente | total\n P-001 | Ana    | 45000',
-    doc: 'Un documento por pedido, con sus líneas DENTRO. Sin JOIN para leerlo entero.\n\n{ _id: "P-001", cliente: "Ana", total: 45000,\n  lineas: [ { sku: "A1", cant: 2 } ] }'
-  };
-  const info = document.getElementById('info');
-  const pintar = (k) => info.innerHTML = '<pre>' + txt[k] + '</pre>';
-  pintar('sql');
-  document.getElementById('fila').onclick = (e) => {
-    const c = e.target.closest('.caja'); if (!c) return;
-    document.querySelectorAll('#fila .caja').forEach(x => x.classList.toggle('on', x === c));
-    pintar(c.dataset.k);
-  };
-</script>
+![El mismo pedido en los dos modelos: en SQL va repartido en las tablas pedidos y lineas_pedido unidas por JOIN; en MongoDB va entero en un solo documento con sus líneas dentro](./figures/documento-vs-relacional.svg)
+
+El mismo pedido, en los dos modelos.
+
+**SQL (relacional):** filas y columnas fijas; las líneas del pedido viven en **otra** tabla y se unen con `JOIN`.
+
+```text
+pedidos                      lineas_pedido
+id    | cliente | total      pedido | sku | cant
+P-001 | Ana     | 45000      P-001  | A1  | 2
+```
+
+**MongoDB (documental):** un documento por pedido, con sus líneas **dentro**; se lee entero sin `JOIN`.
+
+```json
+{
+  "_id": "P-001",
+  "cliente": "Ana",
+  "total": 45000,
+  "lineas": [ { "sku": "A1", "cant": 2 } ]
+}
 ```
 
 ## Aprende construyendo

@@ -53,32 +53,6 @@ flowchart LR
 | `print(...)` | Envía texto a la salida estándar para depurar al instante | El programa corre en silencio sin mostrar evidencia |
 | Punto y coma `;` | Cierra explícitamente cada sentencia de Dart | Error de compilación en la línea siguiente |
 
-**Vista previa interactiva del árbol básico de widgets:**
-
-```preview
-<style>
-  .app { max-width: 280px; border: 2px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card); }
-  .appbar { background: var(--accent); color: #fff; padding: 9px 12px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
-  .col { padding: 12px; display: grid; gap: 8px; }
-  .tile { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 12px; display: flex; justify-content: space-between; }
-  .fab { margin: 0 12px 12px auto; display: block; padding: 6px 12px; border-radius: 99px; border: 0; background: var(--accent); color: #fff; cursor: pointer; font-weight: 700; }
-</style>
-<div class="app">
-  <div class="appbar"><span>Aurora Flutter</span><span id="cnt">2 items</span></div>
-  <div class="col" id="col"></div>
-  <button class="fab" id="add">+ Agregar widget</button>
-</div>
-<script>
-  const items = ['CAF-001 · Listo', 'PAN-002 · En camino'];
-  function build() {
-    document.getElementById('cnt').textContent = items.length + ' items';
-    document.getElementById('col').innerHTML = items.map(t => `<div class="tile"><span>${t}</span><span>→</span></div>`).join('');
-  }
-  document.getElementById('add').onclick = () => { items.push('SKU-' + (101 + items.length) + ' · Nuevo'); build(); };
-  build();
-</script>
-```
-
 **Archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:**
 
 ```dart

@@ -80,7 +80,7 @@
         @if (resumeCard(); as next) {
           <a class="resume-card" [routerLink]="next.link">
             <div class="resume-header">
-              <span class="resume-icon" [style.--cover]="next.cover" aria-hidden="true">{{ next.mark }}</span>
+              <span class="resume-icon" aria-hidden="true"><lucide-icon [img]="next.icon" /></span>
               <div class="resume-meta">
                 <span class="resume-label">{{ next.label }}</span>
                 <strong class="resume-title">{{ next.title }}</strong>
@@ -143,9 +143,7 @@
           <ol class="path-steps">
             <li *ngFor="let step of route.steps; let last = last">
               <a class="path-step" [routerLink]="['/curso', step.id]">
-                @if (step.logo) {
-                  <img [src]="step.logo" alt="" loading="lazy" />
-                }
+                <span class="path-step-icon" aria-hidden="true"><lucide-icon [img]="step.icon" /></span>
                 <span>{{ step.shortName }}</span>
               </a>
               <span class="path-arrow" *ngIf="!last" aria-hidden="true">→</span>
@@ -194,11 +192,7 @@
             <a class="node" [routerLink]="['/curso', card.id]" [style.--card-accent]="card.color" [attr.aria-label]="card.name + ', ' + card.percent + ' % completado'">
               <div class="node-head">
                 <span class="node-icon" aria-hidden="true">
-                  @if (card.logo) {
-                    <img [src]="card.logo" alt="" loading="lazy" />
-                  } @else {
-                    <span class="node-mark">{{ card.mark }}</span>
-                  }
+                  <lucide-icon [img]="card.icon" />
                 </span>
                 <div class="node-badges">
                   <span class="node-stat">{{ card.moduleCount }} cap. · {{ card.totalHours }}</span>

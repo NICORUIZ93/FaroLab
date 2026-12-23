@@ -61,43 +61,34 @@ sqlite3 --version
 
 #### Vista previa visual: Consulta relacional `SELECT` + `WHERE` sobre tablas reales
 
-Haz clic en un filtro para ver qué filas devuelve exactamente el motor SQL:
+Partimos de la tabla `pedidos`:
 
-```preview
-<style>
-  .bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-  button { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; font-size: 11px; font-family: monospace; }
-  button.on { background: var(--accent); color: #fff; border-color: transparent; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
-  th { background: var(--card); }
-</style>
-<div class="bar" id="bar">
-  <button class="on" data-q="all">SELECT * FROM pedidos</button>
-  <button data-q="gt100">WHERE total > 100</button>
-  <button data-q="pag">WHERE estado = 'PAGADO'</button>
-</div>
-<table><thead><tr><th>id</th><th>cliente</th><th>estado</th><th>total</th></tr></thead><tbody id="tb"></tbody></table>
-<script>
-  const rows = [
-    { id: 1, cliente: 'Ana', estado: 'PAGADO', total: 145 },
-    { id: 2, cliente: 'Luis', estado: 'PENDIENTE', total: 60 },
-    { id: 3, cliente: 'Sofía', estado: 'PAGADO', total: 220 },
-    { id: 4, cliente: 'Mateo', estado: 'CANCELADO', total: 95 }
-  ];
-  function run(mode) {
-    const out = mode === 'gt100' ? rows.filter(r => r.total > 100)
-      : mode === 'pag' ? rows.filter(r => r.estado === 'PAGADO') : rows;
-    document.getElementById('tb').innerHTML = out.map(r => `<tr><td>${r.id}</td><td>${r.cliente}</td><td>${r.estado}</td><td>$${r.total}</td></tr>`).join('');
-  }
-  document.getElementById('bar').onclick = (e) => {
-    if (!e.target.dataset.q) return;
-    document.querySelectorAll('#bar button').forEach(b => b.classList.toggle('on', b === e.target));
-    run(e.target.dataset.q);
-  };
-  run('all');
-</script>
+| id | cliente | estado | total |
+|----|---------|--------|-------|
+| 1 | Ana | PAGADO | 145 |
+| 2 | Luis | PENDIENTE | 60 |
+| 3 | Sofía | PAGADO | 220 |
+| 4 | Mateo | CANCELADO | 95 |
+
+`SELECT * FROM pedidos;` devuelve las cuatro filas. Al añadir un `WHERE`, el motor solo deja pasar las que cumplen la condición:
+
+```sql
+SELECT * FROM pedidos WHERE total > 100;
 ```
+
+| id | cliente | estado | total |
+|----|---------|--------|-------|
+| 1 | Ana | PAGADO | 145 |
+| 3 | Sofía | PAGADO | 220 |
+
+```sql
+SELECT * FROM pedidos WHERE estado = 'PAGADO';
+```
+
+| id | cliente | estado | total |
+|----|---------|--------|-------|
+| 1 | Ana | PAGADO | 145 |
+| 3 | Sofía | PAGADO | 220 |
 
 [Laboratorio visual interactivo: SQL JOINs en vivo + Índice B-Tree vs Seq Scan](/visuals/temas/sql/joins-e-indices.html)
 

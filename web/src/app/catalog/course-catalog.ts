@@ -201,7 +201,7 @@ export class CourseCatalogComponent {
       const card = this.cards().find(candidate => candidate.id === next.trackId);
       return {
         label: 'Sigue donde ibas', title: next.module.title, course: card?.name ?? next.name,
-        mark: card?.mark ?? '', percent: card?.percent ?? 0, cover: this.coverFor(next.trackId),
+        mark: card?.mark ?? '', icon: card?.icon ?? this.icons.BookOpen, percent: card?.percent ?? 0, cover: this.coverFor(next.trackId),
         cta: 'Continuar', link: ['/curso', next.trackId, next.module.id],
       };
     }
@@ -209,7 +209,7 @@ export class CourseCatalogComponent {
     if (!first) return null;
     return {
       label: 'Para empezar', title: first.name, course: `${first.moduleCount} capítulos, desde cero`,
-      mark: first.mark, percent: first.percent, cover: this.coverFor(first.id),
+      mark: first.mark, icon: first.icon, percent: first.percent, cover: this.coverFor(first.id),
       cta: 'Empezar', link: ['/curso', first.id, first.nextModuleId],
     };
   });
