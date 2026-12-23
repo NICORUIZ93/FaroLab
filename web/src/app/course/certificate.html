@@ -9,9 +9,17 @@
         <input type="text" [ngModel]="name()" (ngModelChange)="updateName($event)"
                placeholder="Escribe tu nombre completo" maxlength="80" autocomplete="name" />
       </label>
-      <button type="button" class="cc-print" (click)="print()" [disabled]="!isComplete()">
-        Imprimir / Guardar PDF
-      </button>
+      <div class="cc-actions">
+        <button type="button" class="cc-print" (click)="print()" [disabled]="!isComplete()">
+          Imprimir / Guardar PDF
+        </button>
+        <button type="button" class="cc-btn" (click)="downloadImage()" [disabled]="!isComplete() || busy()">
+          {{ busy() ? 'Generando…' : 'Descargar imagen' }}
+        </button>
+        <button type="button" class="cc-btn cc-linkedin" (click)="openLinkedIn()" [disabled]="!isComplete()">
+          Añadir a LinkedIn
+        </button>
+      </div>
     </div>
 
     <div class="cert-banner" *ngIf="!isComplete()">

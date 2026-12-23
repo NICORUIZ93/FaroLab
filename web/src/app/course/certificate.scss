@@ -117,3 +117,14 @@
   .cert-frame{ border-width:2px; }
   @page{ size:A4 landscape; margin:10mm; }
 }
+
+/* Fila de acciones del certificado (pantalla) */
+.cc-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+.cc-btn{
+  padding:11px 16px; border:1px solid var(--border,#d7dee6); border-radius:10px;
+  background:var(--bg-elevated,#fff); color:inherit; font-weight:600; font-size:.92rem; cursor:pointer;
+}
+.cc-btn:hover:not(:disabled){ border-color:var(--accent); color:var(--accent); }
+.cc-btn:disabled{ opacity:.45; cursor:not-allowed; }
+.cc-linkedin{ border-color:#0a66c2; color:#0a66c2; }
+.cc-linkedin:hover:not(:disabled){ background:#0a66c2; color:#fff; border-color:#0a66c2; }

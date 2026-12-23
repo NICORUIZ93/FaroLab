@@ -72,6 +72,49 @@ export class CertificateComponent {
   });
 
   readonly displayName = computed(() => this.name().trim() || 'Nombre del estudiante');
+  readonly busy = signal(false);
+
+  /** URL de "Añadir al perfil" de LinkedIn con la credencial precargada. */
+  readonly linkedInUrl = computed(() => {
+    const t = this.track();
+    if (!t) return '';
+    const [year, month] = (this.issueDate() || '').split('-');
+    const params = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: `${t.name} — FaroLab`,
+      organizationName: 'FaroLab',
+      issueYear: year ?? '',
+      issueMonth: String(Number(month ?? 0)),
+      certId: this.verificationCode(),
+      certUrl: `https://d4jurya40mi1o.cloudfront.net/curso/${t.id}/certificado`,
+    });
+    return `https://www.linkedin.com/profile/add?${params.toString()}`;
+  });
+
+  async downloadImage(): Promise<void> {
+    if (!this.isComplete() || this.busy()) return;
+    const el = document.querySelector('.certificate') as HTMLElement | null;
+    if (!el) return;
+    this.busy.set(true);
+    try {
+      const { toPng } = await import('html-to-image');
+      const dataUrl = await toPng(el, { pixelRatio: 2, backgroundColor: '#ffffff' });
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `Certificado-FaroLab-${this.track()?.id ?? 'curso'}.png`;
+      a.click();
+    } catch {
+      /* si falla la rasterización, el usuario siempre tiene Imprimir/PDF */
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  openLinkedIn(): void {
+    if (!this.isComplete()) return;
+    const url = this.linkedInUrl();
+    if (url && typeof window !== 'undefined') window.open(url, '_blank', 'noopener,noreferrer');
+  }
 
   updateName(value: string): void {
     this.name.set(value);
