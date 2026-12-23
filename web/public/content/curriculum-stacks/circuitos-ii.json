@@ -66,7 +66,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "Nodos, mallas y Thévenin con fasores",
@@ -80,12 +80,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Impedancia equivalente y divisores con fasores",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-impedancia-equivalente-y-divisores-con-fasores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []

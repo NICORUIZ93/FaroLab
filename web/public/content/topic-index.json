@@ -1890,8 +1890,12 @@
         "fragment": "tema-1-nodos-mallas-y-thevenin-con-fasores"
       },
       {
+        "title": "Impedancia equivalente y divisores con fasores",
+        "fragment": "tema-2-impedancia-equivalente-y-divisores-con-fasores"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-3-ejercicios-propuestos"
       }
     ],
     "3": [

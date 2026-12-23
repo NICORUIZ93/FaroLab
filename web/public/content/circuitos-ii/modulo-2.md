@@ -22,7 +22,51 @@ Todas las leyes de Kirchhoff y teoremas de red que aprendiste en DC (nodos, mall
 
 ![Circuito AC para análisis nodal y de mallas](/content/figures/circuitos/c14-fasor-rlc.svg)
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Impedancia equivalente y divisores con fasores · Aplicación · 30 min
+
+#### Idea clave
+Antes de aplicar nodos o mallas conviene **simplificar la red**: combinar impedancias en serie y en paralelo, igual que resistencias en DC, pero con aritmética compleja. En serie se suman, \(Z_{eq}=Z_1+Z_2+\dots\); en paralelo se suma el inverso, \(1/Z_{eq}=\sum 1/Z_k\), o para dos ramas \(Z_{eq}=Z_1 Z_2/(Z_1+Z_2)\).
+
+Con la red reducida, los **divisores** dan una tensión o una corriente sin resolver todo el sistema. Divisor de tensión: \(\mathbf{V}_k=\mathbf{V}\,Z_k/\sum Z\). Divisor de corriente de dos ramas: \(\mathbf{I}_1=\mathbf{I}\,Z_2/(Z_1+Z_2)\); la corriente se va más por la rama de **menor** impedancia.
+
+#### Ejemplo resuelto
+Reduce \(Z_1=4+j3\,\Omega\) en serie con el paralelo de \(6\,\Omega\) y \(-j8\,\Omega\); luego reparte una corriente de \(5\angle 0^\circ\,\text{A}\) que entra a ese paralelo.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Paso 1 · Paralelo:** \(Z_p=\dfrac{6\cdot(-j8)}{6-j8}=3.84-j2.88\,\Omega=4.8\angle -36.87^\circ\,\Omega\).
+- **Paso 2 · Serie:** \(Z_{eq}=(4+j3)+(3.84-j2.88)=\mathbf{7.84+j0.12\,\Omega}\) (casi resistiva).
+- **Paso 3 · Divisor de corriente:** por \(6\,\Omega\): \(\mathbf{I}_R=5\cdot\dfrac{-j8}{6-j8}\Rightarrow|\mathbf{I}_R|=4\,\text{A}\); por \(-j8\,\Omega\): \(|\mathbf{I}_C|=3\,\text{A}\).
+- **Comprobación:** \(|\mathbf{I}_R|^2+|\mathbf{I}_C|^2=4^2+3^2=5^2\), porque las dos ramas (R y C) están a \(90^\circ\).
+
+</details>
+
+![Red RLC para reducir y repartir](/content/figures/circuitos/c14-fasor-rlc.svg)
+
+Resuelve y comprueba al instante:
+
+```practica
+id: ac-zeq-serie
+pregunta: Dos impedancias en serie, \(Z_1=4+j3\ \Omega\) y \(Z_2=2-j7\ \Omega\). ¿Cuánto vale \(|Z_{eq}|\)?
+respuesta: 7.211
+unidad: Ω
+tolerancia: 2%
+pista: En serie se suman: \(Z_{eq}=(4+2)+j(3-7)=6-j4\). Luego \(|Z_{eq}|=\sqrt{6^2+4^2}\).
+solucion: \(Z_{eq}=6-j4\Rightarrow|Z_{eq}|=\sqrt{52}=7.21\ \Omega\).
+```
+
+```practica
+id: ac-zeq-paralelo
+pregunta: Un resistor de \(10\ \Omega\) en paralelo con \(Z_C=-j10\ \Omega\). ¿Cuánto vale \(|Z_{eq}|\)?
+respuesta: 7.071
+unidad: Ω
+tolerancia: 2%
+pista: Dos ramas: \(Z_{eq}=\dfrac{Z_1 Z_2}{Z_1+Z_2}=\dfrac{10\cdot(-j10)}{10-j10}\).
+solucion: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
+```
+
+### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 
@@ -189,4 +233,24 @@ unidad: A
 tolerancia: 1%
 pista: Ley de Ohm fasorial: \(|I|=|V|/|Z|\).
 solucion: \(10/5=2\ \text{A}\).
+```
+
+```practica
+id: ac-divisor-tension
+pregunta: Divisor de tensión: \(\mathbf{V}_s=20\angle 0^\circ\,\text{V}\) sobre \(Z_1=6\ \Omega\) en serie con la carga \(Z_2=-j8\ \Omega\). ¿Cuánto vale \(|\mathbf{V}_{Z_2}|\)?
+respuesta: 16
+unidad: V
+tolerancia: 2%
+pista: \(\mathbf{V}_{Z_2}=\mathbf{V}_s\,Z_2/(Z_1+Z_2)\); usa magnitudes: \(8/10\times 20\).
+solucion: \(|\mathbf{V}_{Z_2}|=20\cdot\dfrac{8}{\sqrt{6^2+8^2}}=20\cdot 0.8=16\ \text{V}\).
+```
+
+```practica
+id: ac-divisor-corriente
+pregunta: Divisor de corriente: \(\mathbf{I}=10\angle 0^\circ\,\text{A}\) entra a \(8\ \Omega\) en paralelo con \(-j6\ \Omega\). ¿Cuánto vale la corriente por la rama de \(8\ \Omega\)?
+respuesta: 6
+unidad: A
+tolerancia: 2%
+pista: \(\mathbf{I}_8=\mathbf{I}\,\dfrac{Z_C}{Z_8+Z_C}\); en magnitud \(6/\sqrt{8^2+6^2}\times 10\).
+solucion: \(|\mathbf{I}_8|=10\cdot\dfrac{6}{\sqrt{8^2+6^2}}=10\cdot 0.6=6\ \text{A}\).
 ```
