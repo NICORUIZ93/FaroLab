@@ -11,7 +11,6 @@ web/dist/
 web/.angular/cache/
 web/ng-serve*.log
 web/scripts/.translation-cache.json
-examples/node/node_modules/
 # Python
 .venv/
 __pycache__/
@@ -43,20 +42,6 @@ web/public/visuals/**/*.delivery.json
 # Flutter build artifacts
 **/.dart_tool/
 # pubspec.lock de paquetes Flutter (no se versiona)
-# Artefactos Maven de los laboratorios procedentes del material de referencia
-/examples/reparto-material/**/target/
-/examples/reparto-material/**/bin/
-/examples/reparto-material/**/obj/
-# Artefactos compilados de los laboratorios Java
-examples/reparto-material/clean-architecture/build/
-# Salida de compilación de ejemplos Java (Gradle/Javac)
-examples/**/bin/
-examples/**/target/
-# Gradle de los laboratorios: conservar wrappers y fuentes
-examples/**/.gradle/
-examples/**/build/
-examples/**/.sonar/
-!examples/**/gradle/wrapper/gradle-wrapper.jar
 # Resultados intermedios de herramientas de agente: salida de MCP, presentaciones y worktrees.
 .manus/
 manus-slides/
