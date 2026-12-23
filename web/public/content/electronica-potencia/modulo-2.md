@@ -8,7 +8,7 @@
 
 **Sigues con:** [Módulo 3: Rectificadores no controlados y controlados (Tiristores/SCR)](/curso/electronica-potencia/3).
 
-## 1. Marco teórico y modelo térmico
+### Tema 1: Marco teórico y modelo térmico · Aplicación · 30 min
 
 El límite real de corriente de un semiconductor de potencia no suele ser eléctrico, sino la **temperatura máxima de unión** (\(T_{J,\max}\), típicamente \(150^\circ\text{C}\) o \(175^\circ\text{C}\); en diseño conservador se limita a \(T_J \le 125^\circ\text{C}\)). En estado estacionario, el flujo de calor \(P_D\) (en vatios) desde la unión hasta el ambiente es análogo a la ley de Ohm:
 
@@ -25,7 +25,7 @@ $$T_J - T_A = P_D \cdot \left(R_{\theta JC} + R_{\theta CS} + R_{\theta SA}\righ
 - \(R_{\theta CS}\): cápsula a disipador (pasta térmica o pad aislante).
 - \(R_{\theta SA}\): disipador a ambiente (la única que seleccionamos al elegir el disipador).
 
-### 1.1 Circuitos de disparo (Gate Drivers)
+#### 1.1 Circuitos de disparo (Gate Drivers)
 - **Potencia del driver:** Cargar y descargar la carga total de compuerta \(Q_g\) entre \(0\) y \(V_{GG}\) (o \(V_{GG}^-\) a \(V_{GG}^+\)) a frecuencia \(f_s\) consume:
   $$I_{\text{drv}} = Q_g \cdot f_s, \qquad P_{\text{drv}} = Q_g \cdot \Delta V_{GS} \cdot f_s$$
 - **Corriente pico de compuerta:** Durante la meseta de Miller (\(V_{GS(\text{pl})}\)), la corriente de compuerta controla la velocidad \(dv_{DS}/dt\):
@@ -38,7 +38,7 @@ $$T_J - T_A = P_D \cdot \left(R_{\theta JC} + R_{\theta CS} + R_{\theta SA}\righ
 
 ---
 
-## 2. Ejemplo resuelto
+### Tema 2: Ejemplo resuelto · Aplicación · 25 min
 
 Un MOSFET en encapsulado TO-247 disipa \(P_D = 24\ \text{W}\) en un gabinete con \(T_A = 45^\circ\text{C}\). Sus datos térmicos son \(R_{\theta JC} = 0{,}8^\circ\text{C/W}\) y se monta con un aislador térmico de \(R_{\theta CS} = 0{,}5^\circ\text{C/W}\). Si el límite de diseño es \(T_J \le 125^\circ\text{C}\), calcula: (a) la resistencia térmica máxima \(R_{\theta SA,\max}\) del disipador, y (b) las temperaturas \(T_S\), \(T_C\) y \(T_J\) si eliges un disipador comercial de \(R_{\theta SA} = 1{,}8^\circ\text{C/W}\).
 
@@ -56,7 +56,7 @@ Un MOSFET en encapsulado TO-247 disipa \(P_D = 24\ \text{W}\) en un gabinete con
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 Si en el ejemplo anterior olvidas colocar pasta térmica entre cápsula y disipador y \(R_{\theta CS}\) sube de \(0{,}5^\circ\text{C/W}\) a \(2{,}5^\circ\text{C/W}\), ¿supera \(T_J\) los \(150^\circ\text{C}\)?
 
@@ -69,7 +69,7 @@ Sí: \(\Delta T_{CS}\) aumenta en \(24 \times (2{,}5 - 0{,}5) = 48^\circ\text{C}
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 Un diseñador conecta un MOSFET de lado alto con un driver *bootstrap* a \(100\%\) de ciclo útil (\(D = 1{,}0\)) para mantener una carga DC encendida continuamente. A los pocos milisegundos, el MOSFET se quema por entrar en zona lineal. ¿Por qué ocurrió?
 
@@ -77,9 +77,9 @@ Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado
 
 ---
 
-## 5. Ejercicios propuestos
+### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 
-### Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)
+#### Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)
 Un MOSFET con carga total de compuerta \(Q_g = 65\ \text{nC}\) (medida a \(V_{GS} = 12\ \text{V}\)) conmuta a \(f_s = 100\ \text{kHz}\) con un driver de \(0\text{ V}\) a \(12\ \text{V}\). Calcula la corriente media que debe suministrar el regulador del driver \(I_{\text{drv}}\) y la potencia total \(P_{\text{drv}}\) disipada en el lazo de compuerta.
 
 <details>
@@ -93,7 +93,7 @@ Un MOSFET con carga total de compuerta \(Q_g = 65\ \text{nC}\) (medida a \(V_{GS
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Dimensionado del capacitor de bootstrap)
+#### Ejercicio 2 (Nivel 2 · Dimensionado del capacitor de bootstrap)
 Un medio puente con driver de lado alto opera con \(V_{CC} = 15\ \text{V}\), diodo bootstrap con \(V_{D,\text{boot}} = 0{,}8\ \text{V}\) y umbral mínimo aceptable \(V_{GS,\min} = 10{,}5\ \text{V}\). El MOSFET tiene \(Q_g = 90\ \text{nC}\), la corriente quiescente del canal alto es \(I_{qbs} = 150\ \mu\text{A}\), \(f_s = 20\ \text{kHz}\) y el ciclo útil máximo es \(D_{\max} = 0{,}90\). Calcula la carga requerida por ciclo y \(C_{\text{boot},\min}\).
 
 <details>
@@ -110,7 +110,7 @@ Un medio puente con driver de lado alto opera con \(V_{CC} = 15\ \text{V}\), dio
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Resistencia de compuerta, tiempo muerto y pérdida en diodo de cuerpo)
+#### Ejercicio 3 (Nivel 3 · Resistencia de compuerta, tiempo muerto y pérdida en diodo de cuerpo)
 Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta \(I_L = 12\ \text{A}\). El MOSFET tiene \(t_{d(\text{off})} = 38\ \text{ns}\), \(t_f = 22\ \text{ns}\), \(t_{d(\text{on})} = 18\ \text{ns}\), \(R_{g(\text{int})} = 1{,}5\ \Omega\) y diodo de cuerpo con \(V_{SD} = 1{,}1\ \text{V}\). Se usa \(R_{g(\text{ext})} = 4{,}7\ \Omega\) y un driver \(+15\ \text{V}/0\ \text{V}\) con \(R_{\text{drv,sink}} = 1{,}8\ \Omega\) y tensión de meseta \(V_{GS(\text{pl})} = 4{,}5\ \text{V}\). Calcula: (a) \(I_{g,\text{off}}\) en la meseta Miller, (b) \(t_{\text{dead}}\) usando el criterio conservador \(1{,}5\,(t_{d(\text{off})} + t_f)\), y (c) la pérdida en el diodo de cuerpo por tiempo muerto \(P_{\text{dt}}\).
 
 <details>

@@ -8,7 +8,7 @@
 
 **Sigues con:** [Módulo 2: Cálculo térmico, disipadores y circuitos de disparo (Gate Drivers)](/curso/electronica-potencia/2).
 
-## 1. Marco teórico y ecuaciones fundamentales
+### Tema 1: Marco teórico: pérdidas de conducción y conmutación · Fundamentos · 30 min
 
 En electrónica de potencia los semiconductores operan como **interruptores** (corte/bloqueo y conducción), nunca en zona lineal continua salvo en arranques suaves o protecciones. La potencia disipada total determina el tamaño del disipador y la eficiencia del convertidor:
 
@@ -16,7 +16,7 @@ $$P_{\text{total}} = P_{\text{cond}} + P_{\text{sw}} + P_{\text{drv}} + P_{\text
 
 donde \(P_{\text{bloqueo}} = V_{\text{off}} I_{\text{fuga}}\) suele ser despreciable (\(<0{,}1\ \text{W}\)).
 
-### 1.1 Pérdidas de conducción
+#### 1.1 Pérdidas de conducción
 - **MOSFET (Si, SiC) y HEMT (GaN):** en conducción se comportan como una resistencia \(R_{DS(\text{on})}(T_J)\) dependiente de la temperatura de unión:
   $$P_{\text{cond,MOS}} = I_{D,\text{rms}}^2 \cdot R_{DS(\text{on})}(T_J)$$
   Para una onda rectangular de amplitud constante \(I_L\) y ciclo útil \(D\), \(I_{D,\text{rms}} = I_L\sqrt{D}\), por lo que \(P_{\text{cond,MOS}} = D \cdot I_L^2 \cdot R_{DS(\text{on})}(T_J)\).
@@ -25,7 +25,7 @@ donde \(P_{\text{bloqueo}} = V_{\text{off}} I_{\text{fuga}}\) suele ser despreci
   $$P_{\text{cond,D/IGBT}} = V_{F0} \cdot I_{\text{avg}} + r_d \cdot I_{\text{rms}}^2$$
   Con corriente rectangular de amplitud \(I_L\) y duración \(D\): \(I_{\text{avg}} = D \cdot I_L\) e \(I_{\text{rms}}^2 = D \cdot I_L^2\).
 
-### 1.2 Pérdidas de conmutación y recuperación inversa (\(Q_{rr}\))
+#### 1.2 Pérdidas de conmutación y recuperación inversa (\(Q_{rr}\))
 En conmutación dura (*hard switching*) sobre carga inductiva enclavada a \(V_{DC}\):
 
 1. **Transición lineal aproximada:** durante el encendido y apagado coexisten alta tensión y alta corriente:
@@ -33,7 +33,7 @@ En conmutación dura (*hard switching*) sobre carga inductiva enclavada a \(V_{D
 2. **Recuperación inversa del diodo (\(Q_{rr}\)):** al encender el interruptor principal, el diodo complementario debe evacuar su carga almacenada \(Q_{rr}\) antes de bloquear \(V_{DC}\). La corriente pico inversa \(I_{rr}\) atraviesa el interruptor principal mientras este aún soporta \(V_{DC}\), añadiendo una pérdida:
    $$P_{rr} \approx Q_{rr} \cdot V_{DC} \cdot f_s \qquad \text{con} \qquad Q_{rr} \approx \frac{1}{2} I_{rr} t_{rr}$$
 
-### 1.3 Comparativa Si vs SiC vs GaN y Área de Operación Segura (SOA)
+#### 1.3 Comparativa Si vs SiC vs GaN y Área de Operación Segura (SOA)
 
 | Tecnología | Tensión típica | \(Q_{rr}\) | Ventaja principal | Límite físico |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ El **SOA** delimita la región \((V_{DS}, I_D)\) sin destrucción por: (1) lími
 
 ---
 
-## 2. Ejemplo resuelto
+### Tema 2: Ejemplo resuelto y práctica guiada · Aplicación · 25 min
 
 Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC} = 400\ \text{V}\), corriente de inductor constante \(I_L = 20\ \text{A}\), ciclo útil \(D = 0{,}60\) y frecuencia de conmutación \(f_s = 50\ \text{kHz}\). A \(T_J = 125^\circ\text{C}\), su resistencia es \(R_{DS(\text{on})} = 45\ \text{m}\Omega\), y los tiempos efectivos de cruce tensión-corriente son \(t_{\text{on,sw}} = 25\ \text{ns}\) y \(t_{\text{off,sw}} = 35\ \text{ns}\). El diodo complementario es Schottky de SiC (\(Q_{rr} \approx 0\)). Calcula \(I_{D,\text{rms}}\), \(P_{\text{cond}}\), \(P_{\text{sw}}\) y \(P_{\text{total}}\).
 
@@ -64,7 +64,7 @@ Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 Si duplicas la frecuencia de conmutación de \(50\ \text{kHz}\) a \(100\ \text{kHz}\) manteniendo iguales \(V_{DC}\), \(I_L\) y \(D\), ¿qué ocurre con \(P_{\text{cond}}\) y con \(P_{\text{sw}}\)?
 
@@ -78,7 +78,7 @@ Si duplicas la frecuencia de conmutación de \(50\ \text{kHz}\) a \(100\ \text{k
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\text{on})}(25^\circ\text{C}) = 30\ \text{m}\Omega\) del encabezado de la hoja de datos y la corriente media \(I_{D,\text{avg}} = D \cdot I_L\) en lugar de \(I_{D,\text{rms}}\). ¿Qué dos errores físicos comete?
 
@@ -87,9 +87,9 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 
 ---
 
-## 5. Ejercicios propuestos
+### Tema 3: Ejercicios propuestos · Integración · 40 min
 
-### Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)
+#### Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)
 El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
 
 <details>
@@ -104,7 +104,7 @@ El diodo rápido de rueda libre de un convertidor Buck conduce una corriente con
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))
+#### Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))
 En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\), un diodo ultrarrápido de silicio presenta \(Q_{rr} = 180\ \text{nC}\) y \(t_{rr} = 30\ \text{ns}\) (aproximación triangular). Calcula la corriente pico inversa \(I_{rr}\) y la potencia adicional \(P_{rr}\) disipada en el MOSFET principal al encender. Compara el resultado con un diodo Schottky de SiC (\(Q_{rr} \approx 0\)).
 
 <details>
@@ -118,7 +118,7 @@ En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\),
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)
+#### Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)
 Para un inversor de \(V_{DC} = 600\ \text{V}\), \(I_L = 30\ \text{A}\), \(D = 0{,}50\) y \(f_s = 25\ \text{kHz}\), comparas dos dispositivos a \(T_J = 125^\circ\text{C}\):
 - **IGBT:** \(V_{CE0} = 1{,}2\ \text{V}\), \(r_{ce} = 20\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 2{,}4\ \text{mJ}\).
 - **MOSFET SiC:** \(R_{DS(\text{on})} = 80\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 0{,}45\ \text{mJ}\).

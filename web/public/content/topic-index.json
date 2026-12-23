@@ -3979,15 +3979,132 @@
   },
   "electronica-potencia": {
     "0": [],
-    "1": [],
-    "2": [],
-    "3": [],
-    "4": [],
-    "5": [],
-    "6": [],
-    "7": [],
-    "8": [],
-    "9": []
+    "1": [
+      {
+        "title": "Marco teórico: pérdidas de conducción y conmutación",
+        "fragment": "tema-1-marco-teorico-perdidas-de-conduccion-y-conmutacion"
+      },
+      {
+        "title": "Ejemplo resuelto y práctica guiada",
+        "fragment": "tema-2-ejemplo-resuelto-y-practica-guiada"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "2": [
+      {
+        "title": "Marco teórico y modelo térmico",
+        "fragment": "tema-1-marco-teorico-y-modelo-termico"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "3": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "4": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "5": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "6": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "7": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "8": [
+      {
+        "title": "Marco teórico y ecuaciones exactas",
+        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      },
+      {
+        "title": "Ejemplo resuelto",
+        "fragment": "tema-2-ejemplo-resuelto"
+      },
+      {
+        "title": "Ejercicios propuestos",
+        "fragment": "tema-3-ejercicios-propuestos"
+      }
+    ],
+    "9": [
+      {
+        "title": "Arquitectura del proyecto integrador",
+        "fragment": "tema-1-arquitectura-del-proyecto-integrador"
+      },
+      {
+        "title": "Ejemplo resuelto (Prototipo de 60 W)",
+        "fragment": "tema-2-ejemplo-resuelto-prototipo-de-60-w"
+      },
+      {
+        "title": "Ejercicios del Proyecto Integrador (sistema de 240 W)",
+        "fragment": "tema-3-ejercicios-del-proyecto-integrador-sistema-de-240-w"
+      }
+    ]
   },
   "farologistica-360": {
     "0": [

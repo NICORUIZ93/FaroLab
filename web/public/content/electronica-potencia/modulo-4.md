@@ -8,13 +8,13 @@
 
 **Sigues con:** [Módulo 5: Convertidor DC-DC Elevador (Boost) y Buck-Boost](/curso/electronica-potencia/5).
 
-## 1. Marco teórico y ecuaciones exactas
+### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
 
 ![Convertidor Buck síncrono](/content/figures/circuitos/electronica-potencia-m4-buck.svg)
 
 El convertidor **Buck** reduce una tensión continua de entrada \(V_i\) a una tensión regulada \(V_o < V_i\) conmutando un interruptor principal (ciclo útil \(D = t_{\text{on}}/T_s\)) y un diodo o MOSFET síncrono de rueda libre, seguidos de un filtro pasa-bajos \(LC\).
 
-### 1.1 Modo de Conducción Continua (CCM)
+#### 1.1 Modo de Conducción Continua (CCM)
 En CCM, la corriente del inductor \(i_L(t)\) nunca llega a cero. Aplicando el **balance volt-segundo** en estado estacionario (\(\langle v_L \rangle = 0\)):
 $$(V_i - V_o) D T_s + (-V_o)(1 - D) T_s = 0 \implies V_o = D \cdot V_i$$
 
@@ -23,7 +23,7 @@ $$\Delta I_L = \frac{(V_i - V_o) D}{L f_s} = \frac{V_o (1 - D)}{L f_s}, \qquad \
 
 En capacitores reales (especialmente electrolíticos), la **resistencia serie equivalente (ESR)** introduce un rizado adicional \(\Delta V_{o,\text{ESR}} = \Delta I_L \cdot \text{ESR}\), que a frecuencias altas suele dominar sobre \(\Delta V_{o,C}\).
 
-### 1.2 Frontera CCM/DCM y Modo Discontinuo (DCM)
+#### 1.2 Frontera CCM/DCM y Modo Discontinuo (DCM)
 El convertidor entra en **DCM** cuando la corriente media de salida cae por debajo de la mitad del rizado (\(I_o < \Delta I_L / 2\)):
 $$I_{o,\text{crit}} = \frac{V_o (1 - D)}{2 L f_s}, \qquad L_{\text{crit}} = \frac{(1 - D) R}{2 f_s}$$
 
@@ -34,7 +34,7 @@ Definiendo el parámetro adimensional \(K = \frac{2 L f_s}{R}\) y \(K_{\text{cri
 
 ---
 
-## 2. Ejemplo resuelto
+### Tema 2: Ejemplo resuelto · Aplicación · 25 min
 
 Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text{V}\), \(I_o = 5{,}0\ \text{A}\) y \(f_s = 100\ \text{kHz}\). Se especifica un rizado de corriente \(\Delta I_L = 30\%\) de \(I_o\) y un rizado capacitivo \(\Delta V_{o,C} \le 24\ \text{mV}\). Después, verifica el rizado real usando un capacitor comercial de \(100\ \mu\text{F}\) con \(\text{ESR} = 10\ \text{m}\Omega\).
 
@@ -53,7 +53,7 @@ Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 En el Buck del ejemplo anterior (\(L = 60\ \mu\text{H}\), \(V_i = 48\ \text{V}\), \(V_o = 12\ \text{V}\), \(f_s = 100\ \text{kHz}\)), si desconectas parte de la carga hasta que \(I_o\) baje a \(0{,}40\ \text{A}\) manteniendo \(D = 0{,}25\) fijo (lazo abierto), ¿qué ocurrirá con \(V_o\)?
 
@@ -66,7 +66,7 @@ El límite CCM/DCM está en \(I_{o,\text{crit}} = \Delta I_L / 2 = 0{,}75\ \text
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 Un ingeniero sustituye el capacitor de salida por uno de \(470\ \mu\text{F}\) para reducir el rizado a la cuarta parte, pero en el osciloscopio el rizado \(\Delta V_o\) sigue casi igual. ¿Por qué?
 
@@ -74,9 +74,9 @@ Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{
 
 ---
 
-## 5. Ejercicios propuestos
+### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 
-### Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)
+#### Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)
 Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
 
 <details>
@@ -90,7 +90,7 @@ Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s =
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)
+#### Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)
 El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}\)) y opera en lazo abierto con \(V_i = 24\ \text{V}\), \(D = 0{,}40\), \(f_s = 200\ \text{kHz}\) y carga \(R = 24\ \Omega\). Verifica que opera en DCM y calcula \(V_o\), la corriente pico \(I_{L,\text{pico}}\) y el intervalo de descarga \(D_2\).
 
 <details>
@@ -109,7 +109,7 @@ El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)
+#### Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)
 Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a \(I_o = 10\ \text{A}\). El inductor tiene \(R_L = 30\ \text{m}\Omega\) y ambos MOSFETs tienen \(R_{DS(\text{on})} = 15\ \text{m}\Omega\). Calcula el ciclo útil real \(D\) necesario para mantener \(V_o = 5{,}0\ \text{V}\) y la eficiencia considerando pérdidas de conducción \(\eta_{\text{cond}}\).
 
 <details>

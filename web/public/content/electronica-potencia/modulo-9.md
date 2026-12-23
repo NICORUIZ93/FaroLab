@@ -6,7 +6,7 @@
 
 **Vienes de:** [Módulo 8: Inversores monofásicos y trifásicos (SPWM y SVPWM)](/curso/electronica-potencia/8).
 
-## 1. Arquitectura del proyecto integrador
+### Tema 1: Arquitectura del proyecto integrador · Experto · 30 min
 
 Un sistema portátil de conversión de energía parte de una batería de \(48\ \text{V}\), regula un bus intermedio estable de \(24\ \text{V}\) mediante un **Buck síncrono** y alimenta una carga AC mediante un **inversor puente H SPWM**:
 
@@ -22,7 +22,7 @@ La secuencia de ingeniería exige: (1) fijar el presupuesto de potencia de salid
 
 ---
 
-## 2. Ejemplo resuelto (Prototipo de 60 W)
+### Tema 2: Ejemplo resuelto (Prototipo de 60 W) · Experto · 25 min
 
 Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regulado \(V_{\text{bus}} = 24\ \text{V}\), carga AC de \(P_{\text{ac}} = 60\ \text{W}\) a \(V_{1,\text{rms}} = 12\ \text{V}\) (\(50\ \text{Hz}\)) e inversor con eficiencia \(\eta_{\text{inv}} = 95\%\). El Buck conmuta a \(f_s = 100\ \text{kHz}\) con \(\Delta I_L = 0{,}80\ \text{A}\) y usa \(C = 100\ \mu\text{F}\) (\(\text{ESR} = 15\ \text{m}\Omega\)). Calcula \(P_{\text{bus}}\), \(I_{\text{bus}}\), \(D\), \(L\), el rizado de tensión del Buck y \(m_a\) del inversor.
 
@@ -39,7 +39,7 @@ Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regu
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 En un puente inversor monofásico la potencia entregada a una carga resistiva es \(p_{\text{ac}}(t) = P_{\text{ac}}(1 - \cos(2\omega_1 t))\). ¿Qué componente aparece en la corriente del bus DC que no existía en una carga DC pura?
 
@@ -52,7 +52,7 @@ Aparece una componente pulsante de **doble frecuencia de red** (\(2 f_1 = 100\ \
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 En el proyecto integrador, un estudiante ajusta el ancho de banda del Buck a \(50\ \text{Hz}\) para «filtrar mejor» el ruido, pero al conectar el inversor de \(50\ \text{Hz}\) (\(2 f_1 = 100\ \text{Hz}\)) el bus cae varios voltios en cada semiciclo. ¿Qué falló?
 
@@ -60,9 +60,9 @@ Un lazo de \(50\ \text{Hz}\) no responde a la perturbación de \(100\ \text{Hz}\
 
 ---
 
-## 5. Ejercicios del Proyecto Integrador (sistema de 240 W)
+### Tema 3: Ejercicios del Proyecto Integrador (sistema de 240 W) · Experto · 40 min
 
-### Ejercicio 1 (Nivel 1 · Etapa Buck de 240 W)
+#### Ejercicio 1 (Nivel 1 · Etapa Buck de 240 W)
 Escala el proyecto para un bus de \(V_{\text{bus}} = 24\ \text{V}\), \(P_{\text{bus}} = 240\ \text{W}\) (\(I_{\text{bus}} = 10{,}0\ \text{A}\)) desde \(V_i = 48\ \text{V}\) a \(f_s = 100\ \text{kHz}\). Se especifica \(\Delta I_L = 2{,}0\ \text{A}\) y \(\Delta V_{o,C} \le 25\ \text{mV}\). Calcula \(D\), \(L\) y \(C_{\min}\).
 
 <details>
@@ -76,7 +76,7 @@ Escala el proyecto para un bus de \(V_{\text{bus}} = 24\ \text{V}\), \(P_{\text{
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Pérdidas y verificación térmica del Buck)
+#### Ejercicio 2 (Nivel 2 · Pérdidas y verificación térmica del Buck)
 Para el Buck del Ejercicio 1 (\(I_{\text{bus}} = 10\ \text{A}\), \(D = 0{,}50\), \(V_i = 48\ \text{V}\), \(f_s = 100\ \text{kHz}\)), el MOSFET alto tiene \(R_{DS(\text{on})} = 25\ \text{m}\Omega\) y \(t_{\text{on,sw}} + t_{\text{off,sw}} = 40\ \text{ns}\); el MOSFET síncrono bajo tiene \(R_{DS(\text{on})} = 20\ \text{m}\Omega\) (ZVS). Ambos comparten un disipador común con \(T_A = 40^\circ\text{C}\), \(T_{J,\max} = 125^\circ\text{C}\) y \(R_{\theta JC} + R_{\theta CS} = 1{,}5^\circ\text{C/W}\) por dispositivo. Calcula \(P_{\text{HS}}\), \(P_{\text{LS}}\), \(P_{\text{total}}\) y \(R_{\theta SA,\max}\) del disipador.
 
 <details>
@@ -95,7 +95,7 @@ Para el Buck del Ejercicio 1 (\(I_{\text{bus}} = 10\ \text{A}\), \(D = 0{,}50\),
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Etapa inversora y rizado de \(2 f_1\) en el bus)
+#### Ejercicio 3 (Nivel 3 · Etapa inversora y rizado de \(2 f_1\) en el bus)
 El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} = 200\ \text{W}\) a una carga resistiva con \(V_{1,\text{rms}} = 12\ \text{V}\) a \(f_1 = 50\ \text{Hz}\). Calcula: (a) \(m_a\), (b) \(I_{\text{ac,rms}}\) y \(R_{\text{carga}}\), y (c) el rizado pico a pico de \(100\ \text{Hz}\) en el bus \(\Delta V_{\text{bus,pp}} \approx \dfrac{P_{\text{ac}}}{2 \pi f_1 C_{\text{bus}} V_{\text{bus}}}\) si \(C_{\text{bus}} = 4700\ \mu\text{F}\).
 
 <details>

@@ -8,11 +8,11 @@
 
 **Sigues con:** [Módulo 7: Modulación por Ancho de Pulso (PWM) y control modo voltaje/corriente](/curso/electronica-potencia/7).
 
-## 1. Marco teórico y ecuaciones exactas
+### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
 El aislamiento galvánico de alta frecuencia (\(20\text{–}200\ \text{kHz}\)) reduce drásticamente el tamaño del núcleo respecto a los transformadores de \(50/60\ \text{Hz}\).
 
-### 1.1 Convertidor Flyback (Buck-Boost aislado)
+#### 1.1 Convertidor Flyback (Buck-Boost aislado)
 Su núcleo almacena energía magnética en la inductancia magnetizante \(L_m\) durante ON y la entrega al secundario durante OFF (devanados en contrafase):
 $$V_o = V_i \frac{D}{n(1 - D)}, \qquad n = \frac{N_p}{N_s}$$
 Durante OFF, el MOSFET soporta la entrada más la tensión de salida reflejada \(V_{RO} = n V_o\):
@@ -21,14 +21,14 @@ $$V_{DS,\text{ideal}} = V_i + n V_o$$
 La inductancia de dispersión \(L_{lk}\) no acoplada al secundario genera un pico de tensión al apagar el MOSFET. Un **snubber RCD** fijado a \(V_{\text{clamp}} > n V_o\) disipa esa energía:
 $$P_{\text{snubber}} = \frac{1}{2} L_{lk} I_{\text{pk}}^2 f_s \frac{V_{\text{clamp}}}{V_{\text{clamp}} - n V_o}, \qquad R_{\text{snub}} = \frac{V_{\text{clamp}}^2}{P_{\text{snubber}}}, \qquad C_{\text{snub}} = \frac{V_{\text{clamp}}}{\Delta V_{\text{clamp}} R_{\text{snub}} f_s}$$
 
-### 1.2 Convertidor Forward (Buck aislado)
+#### 1.2 Convertidor Forward (Buck aislado)
 Transfiere energía al secundario **simultáneamente** durante ON (devanados en fase). Requiere un filtro \(L_o C_o\) en la salida y un tercer devanado de desmagnetización \(N_r\) para devolver el flujo del núcleo a cero durante OFF:
 $$V_o = V_i \frac{N_s}{N_p} D$$
 Con \(N_r = N_p\), el tiempo de desmagnetización iguala a \(t_{\text{on}}\), imponiendo \(D_{\max} < 0{,}50\) y un esfuerzo de tensión \(V_{DS,\max} = 2 V_i\).
 
 ---
 
-## 2. Ejemplo resuelto
+### Tema 2: Ejemplo resuelto · Integración · 25 min
 
 Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \(P_o = 36\ \text{W}\) (\(I_o = 3{,}0\ \text{A}\)), \(f_s = 100\ \text{kHz}\) y \(n = N_p/N_s = 10\). Calcula \(D\), \(V_{DS,\text{ideal}}\), \(I_{Lm}\) y \(L_m\) para \(\Delta I_{Lm} = 40\%\) de \(I_{Lm}\).
 
@@ -46,7 +46,7 @@ Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 En el convertidor Forward con \(N_r = N_p\), ¿qué le ocurre al núcleo si el controlador intenta operar a \(D = 0{,}60\)?
 
@@ -59,7 +59,7 @@ El tiempo de apagado \((1 - D)T_s = 0{,}40\,T_s\) es menor que \(t_{\text{on}} =
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 Un diseñador construye un transformador Flyback sin entrehierro (*air gap*) en un núcleo de ferrita cerrado porque quiere maximizar \(L_m\). Al probarlo a media carga, la corriente primaria se dispara y el MOSFET explota. ¿Por qué?
 
@@ -67,9 +67,9 @@ La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densi
 
 ---
 
-## 5. Ejercicios propuestos
+### Tema 3: Ejercicios propuestos · Integración · 40 min
 
-### Ejercicio 1 (Nivel 1 · Convertidor Forward)
+#### Ejercicio 1 (Nivel 1 · Convertidor Forward)
 Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(I_o = 20\ \text{A}\), \(N_p/N_s = 4\), \(N_r = N_p\) y \(f_s = 150\ \text{kHz}\) requiere un rizado en el inductor de salida de \(\Delta I_{Lo} = 4{,}0\ \text{A}\). Calcula \(D\), \(V_{DS,\max}\) y \(L_o\).
 
 <details>
@@ -85,7 +85,7 @@ Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Red Snubber RCD en Flyback)
+#### Ejercicio 2 (Nivel 2 · Red Snubber RCD en Flyback)
 Un Flyback tiene \(n V_o = 100\ \text{V}\), \(L_{lk} = 12\ \mu\text{H}\), \(I_{\text{pk}} = 4{,}5\ \text{A}\) y \(f_s = 65\ \text{kHz}\). Se diseña el *clamp* RCD para fijar \(V_{\text{clamp}} = 160\ \text{V}\) con rizado \(\Delta V_{\text{clamp}} = 8{,}0\ \text{V}\). Calcula \(P_{\text{snubber}}\), \(R_{\text{snub}}\) y \(C_{\text{snub}}\).
 
 <details>
@@ -100,7 +100,7 @@ Un Flyback tiene \(n V_o = 100\ \text{V}\), \(L_{lk} = 12\ \mu\text{H}\), \(I_{\
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Núcleo magnético para Flyback en DCM)
+#### Ejercicio 3 (Nivel 3 · Núcleo magnético para Flyback en DCM)
 Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\), \(V_{i,\min} = 100\ \text{V}\), \(D_{\max} = 0{,}45\) y \(f_s = 100\ \text{kHz}\). Se utiliza un núcleo con área efectiva \(A_e = 60\ \text{mm}^2\) y densidad de flujo pico \(B_{\text{pk}} = 0{,}25\ \text{T}\). Calcula \(P_i\), \(L_m\), \(I_{\text{pk}}\) y el número mínimo de espiras primarias \(N_{p,\min}\).
 
 <details>

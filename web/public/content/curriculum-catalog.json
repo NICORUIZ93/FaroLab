@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1844,
+  "currentTopics": 1871,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1844,
+  "provisionalTopics": 1871,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1398,11 +1398,11 @@
    "id": "electronica-potencia",
    "asset": "content/curriculum-stacks/electronica-potencia.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 0,
+   "currentTopicCount": 27,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 0,
+   "topicCount": 27,
    "moduleCount": 10,
    "bookCount": 0,
    "courseCount": 0,
@@ -1418,55 +1418,55 @@
      "id": "1",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "2",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     },
     {
      "id": "9",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 3
     }
    ]
   },

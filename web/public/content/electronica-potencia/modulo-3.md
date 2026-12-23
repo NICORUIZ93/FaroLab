@@ -8,9 +8,9 @@
 
 **Sigues con:** [Módulo 4: Convertidor DC-DC Reductor (Buck) en modo continuo y discontinuo](/curso/electronica-potencia/4).
 
-## 1. Marco teórico y ecuaciones exactas
+### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
 
-### 1.1 Rectificadores no controlados (puente de diodos)
+#### 1.1 Rectificadores no controlados (puente de diodos)
 - **Monofásico de onda completa con carga resistiva/inductiva:**
   $$V_{\text{dc,ideal}} = \frac{2 V_m}{\pi}, \qquad V_m = \sqrt{2} V_{\text{rms}}$$
 - **Monofásico con filtro capacitivo \(C\):** el capacitor se carga cerca del pico \(V_{\text{pico}} = V_m - 2 V_F\) y se descarga a corriente aproximadamente constante \(I_{\text{dc}}\) durante \(\Delta t \approx \frac{1}{2f}\):
@@ -19,7 +19,7 @@
   $$V_{\text{dc,ideal}} = \frac{3 V_{m,LL}}{\pi} = \frac{3 \sqrt{2} V_{LL,\text{rms}}}{\pi} \approx 1{,}3505 \, V_{LL,\text{rms}}$$
   Cada diodo conduce \(120^\circ\) por ciclo (\(1/3\) del periodo): \(I_{D,\text{avg}} = \frac{I_{\text{dc}}}{3}\) e \(I_{D,\text{rms}} = \frac{I_{\text{dc}}}{\sqrt{3}}\). La corriente eficaz de línea es \(I_{L,\text{rms}} = I_{\text{dc}}\sqrt{\frac{2}{3}}\) y el factor de potencia teórico es \(\text{PF} = \frac{3}{\pi} \approx 0{,}9549\).
 
-### 1.2 Rectificadores controlados por fase (SCR)
+#### 1.2 Rectificadores controlados por fase (SCR)
 Disparando los tiristores con un ángulo de retardo \(\alpha\) respecto al cruce natural (con carga altamente inductiva que mantiene \(I_{\text{dc}}\) continua):
 - **Puente monofásico totalmente controlado:**
   $$V_{\text{dc}} = \frac{2 V_m}{\pi} \cos\alpha, \qquad I_{s,\text{rms}} = I_{\text{dc}}, \qquad I_{1,\text{rms}} = \frac{2\sqrt{2}}{\pi} I_{\text{dc}}$$
@@ -27,14 +27,14 @@ Disparando los tiristores con un ángulo de retardo \(\alpha\) respecto al cruce
 - **Puente trifásico totalmente controlado:**
   $$V_{\text{dc}} = \frac{3 V_{m,LL}}{\pi} \cos\alpha$$
 
-### 1.3 Efecto de la inductancia de conmutación (\(L_c\)) — Traslape (*Overlap*)
+#### 1.3 Efecto de la inductancia de conmutación (\(L_c\)) — Traslape (*Overlap*)
 En redes reales, la inductancia de línea \(L_c\) impide que la corriente cambie instantáneamente entre fases, creando un ángulo de traslape \(u\) durante el cual dos diodos/SCR de un mismo riel conducen simultáneamente y cortocircuitan momentáneamente dos fases:
 $$\Delta V_u = \frac{3 \omega L_c I_{\text{dc}}}{\pi}, \qquad V_{\text{dc}} = \frac{3 V_{m,LL}}{\pi}\cos\alpha - \frac{3 \omega L_c I_{\text{dc}}}{\pi}$$
 $$\cos(\alpha + u) = \cos\alpha - \frac{2 \omega L_c I_{\text{dc}}}{\sqrt{2} V_{LL,\text{rms}}}$$
 
 ---
 
-## 2. Ejemplo resuelto
+### Tema 2: Ejemplo resuelto · Aplicación · 25 min
 
 Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ \text{V}\) cada uno) se alimenta de una red de \(V_{LL,\text{rms}} = 400\ \text{V}\) a \(50\ \text{Hz}\) (\(L_c \approx 0\)) y alimenta una carga altamente inductiva con \(I_{\text{dc}} = 40\ \text{A}\). Calcula \(V_{\text{dc}}\), \(I_{D,\text{rms}}\), \(P_{\text{dc}}\), \(I_{L,\text{rms}}\) y el factor de potencia ideal \(\text{PF}\) (sin contar las caídas \(V_F\)).
 
@@ -55,7 +55,7 @@ Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ 
 
 ---
 
-## 3. Práctica guiada (predice antes de desplegar)
+#### Práctica guiada (predice antes de desplegar)
 
 En el puente trifásico controlado, ¿qué sucede con \(V_{\text{dc}}\) si \(\alpha = 120^\circ\) manteniendo la corriente \(I_{\text{dc}} > 0\) mediante una fuente activa en el lado DC?
 
@@ -68,7 +68,7 @@ Como \(\cos(120^\circ) = -0{,}5\), \(V_{\text{dc}}\) se vuelve **negativa** (\(\
 
 ---
 
-## 4. Detecta el error
+#### Detecta el error
 
 Un técnico diseña un rectificador monofásico con filtro capacitivo de \(4700\ \mu\text{F}\) y elige los diodos solo por la corriente media \(I_{D,\text{avg}} = I_{\text{dc}}/2\). Al encenderlo en frío, los diodos se destruyen instantáneamente. ¿Qué pasó?
 
@@ -78,9 +78,9 @@ Omitió dos corrientes críticas del filtro capacitivo:
 
 ---
 
-## 5. Ejercicios propuestos
+### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 
-### Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)
+#### Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)
 Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se conecta a \(120\ \text{V}_{\text{rms}}\) a \(60\ \text{Hz}\) y alimenta una carga de \(I_{\text{dc}} = 1{,}5\ \text{A}\). Calcula la capacitancia mínima \(C\) para limitar el rizado pico a pico a \(\Delta V_{\text{pp}} \le 5{,}0\ \text{V}\) y estima la tensión continua promedio \(V_{\text{dc}}\).
 
 <details>
@@ -96,7 +96,7 @@ Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se cone
 
 </details>
 
-### Ejercicio 2 (Nivel 2 · Puente monofásico controlado con SCR)
+#### Ejercicio 2 (Nivel 2 · Puente monofásico controlado con SCR)
 Un puente monofásico totalmente controlado alimentado por \(230\ \text{V}_{\text{rms}}\) (\(50\ \text{Hz}\)) opera con un ángulo de disparo \(\alpha = 45^\circ\) sobre una carga altamente inductiva con \(I_{\text{dc}} = 12\ \text{A}\) constante (SCR ideales). Calcula \(V_{\text{dc}}\), la potencia activa \(P_{\text{dc}}\), el factor de potencia real \(\text{PF}\) y la potencia reactiva fundamental \(Q_1\).
 
 <details>
@@ -116,7 +116,7 @@ Un puente monofásico totalmente controlado alimentado por \(230\ \text{V}_{\tex
 
 </details>
 
-### Ejercicio 3 (Nivel 3 · Traslape por inductancia de conmutación \(L_c\))
+#### Ejercicio 3 (Nivel 3 · Traslape por inductancia de conmutación \(L_c\))
 Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \text{Hz}\)) tiene una inductancia de conmutación \(L_c = 0{,}8\ \text{mH}\) por fase. Opera con \(\alpha = 30^\circ\) e \(I_{\text{dc}} = 50\ \text{A}\). Calcula la caída de tensión por traslape \(\Delta V_u\), la tensión DC real \(V_{\text{dc}}\) y el ángulo de traslape \(u\).
 
 <details>
