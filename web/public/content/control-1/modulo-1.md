@@ -14,6 +14,15 @@ Un sistema lineal e invariante en el tiempo (LTI) se modela en el dominio de Lap
 
 **Sigues con:** [Módulo 2: Sistemas de control y diagramas de bloques](/curso/control-1/2).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  EDO["Ecuacion diferencial"] --> L["Transformada de Laplace (c.i. = 0)"]
+  L --> TF["G(s) = Y(s) / U(s)"]
+  TF --> PZ["Polos y ceros"]
+```
+
 ### Tema 1: Qué es la función de transferencia
 
 **De la ecuación diferencial a \(G(s)\).** Un sistema lineal e invariante en el tiempo (LTI) se describe por una ecuación diferencial con coeficientes constantes:

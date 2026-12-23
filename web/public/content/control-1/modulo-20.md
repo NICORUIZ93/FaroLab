@@ -12,6 +12,18 @@ Este simulacro final evalúa la integración entre el enfoque frecuencial (márg
 
 **Vienes de:** [Módulo 19: Anexo de evaluación — Parciales resueltos](/curso/control-1/19).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r"] --> S["suma +/-"]
+  S --> C["Controlador"]
+  C --> G["Planta G(s)"]
+  G --> Y["y"]
+  Y --> H["Sensor H(s)"]
+  H --> S
+```
+
 ### Tema 1: Bloque A — Frecuencia, Nyquist y compensación
 
 #### Ejercicio 1 (Nivel 3 · Tipo Parcial)

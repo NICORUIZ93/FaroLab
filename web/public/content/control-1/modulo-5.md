@@ -14,6 +14,15 @@ Las leyes de conservación (Newton para traslación y rotación, Kirchhoff para 
 
 **Sigues con:** [Módulo 6: Linealización](/curso/control-1/6).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  SIS["Sistema fisico"] --> LEY["Leyes: Newton / Kirchhoff"]
+  LEY --> EDO["Ecuaciones diferenciales"]
+  EDO --> G["Funcion de transferencia G(s)"]
+```
+
 ### Tema 1: Mecánico de traslación
 
 Para una masa \(m\) sobre un resorte \(k\) y un amortiguador \(b\), la segunda ley de Newton da

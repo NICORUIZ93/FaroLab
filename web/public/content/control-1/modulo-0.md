@@ -22,6 +22,21 @@ Tienes un motor de corriente continua cuya velocidad cae cada vez que aplicas un
 #### Marco teórico y modelo mental
 Un sistema de control en lazo cerrado mide la salida real, la compara con la referencia deseada y calcula una acción correctiva para reducir el error y rechazar perturbaciones sin volverse inestable. Modelar en \(s\) permite ubicar polos y márgenes de estabilidad con precisión matemática antes de implementar el controlador.
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  M1["M1 EDO y G(s)"] --> M2["M2 Diagramas de bloques"]
+  M2 --> M5["M5 Modelado fisico"]
+  M5 --> M8["M8 Segundo orden"]
+  M8 --> M11["M11 Routh"]
+  M11 --> M13["M13 Lugar de raices"]
+  M13 --> M14["M14 PID"]
+  M14 --> M16["M16 Bode"]
+  M16 --> M17["M17 Nyquist"]
+  M17 --> M18["M18 Compensacion"]
+```
+
 ### Repaso previo por enlace (Fuente Única de Verdad)
 - **Números complejos y forma polar/Euler:** consulta `matematicas-base` (Módulos 15 y 19).
 - **Transformada de Laplace e inversa por fracciones parciales:** consulta `senales-sistemas` (Módulos 5–8).

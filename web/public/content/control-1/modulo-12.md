@@ -14,6 +14,15 @@ La ubicación de un polo \(s = \sigma \pm j\omega_d\) en el plano complejo \(s\)
 
 **Sigues con:** [Módulo 13: Lugar geométrico de las raíces](/curso/control-1/13).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  LHP["Semiplano izquierdo: estable"] --> EJE["Eje jw: marginal"]
+  EJE --> RHP["Semiplano derecho: inestable"]
+  ZONA["Zona de diseno: zeta y wn objetivo"] --> LHP
+```
+
 ### Tema 1: Geometría de un polo en el plano s
 
 **La ecuación de segundo orden.** Un sistema subamortiguado tiene la forma estándar:

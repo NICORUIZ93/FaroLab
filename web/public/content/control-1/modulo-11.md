@@ -14,6 +14,16 @@ Un sistema LTI es BIBO estable si todos los polos de su función de transferenci
 
 **Sigues con:** [Módulo 12: Plano s, estabilidad y zona de diseño](/curso/control-1/12).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart TD
+  D["Denominador de T(s)"] --> RA["Arreglo de Routh"]
+  RA --> Q{"Cambios de signo en 1a columna?"}
+  Q -->|No| EST["Estable"]
+  Q -->|Si| INE["Inestable: n cambios = n polos en RHP"]
+```
+
 ### Tema 1: Estabilidad BIBO y polos
 
 Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotada. Para un sistema LTI con función de transferencia propia, eso equivale a que todos los polos estén en el semiplano izquierdo:

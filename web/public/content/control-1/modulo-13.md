@@ -14,6 +14,15 @@ El lugar geométrico de las raíces (LGR) traza la trayectoria de los polos de l
 
 **Sigues con:** [Módulo 14: Acciones básicas de control: P, I, D](/curso/control-1/14).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  POLOS["Polos de lazo abierto"] --> K0["K = 0: ramas salen de los polos"]
+  K0 --> KINF["K -> infinito: ramas van a ceros y asintotas"]
+  CEROS["Ceros de lazo abierto"] --> KINF
+```
+
 ### Tema 1: Las dos condiciones
 
 El lazo cerrado con \(G(s)=KG_0(s)\) y realimentación unitaria tiene polinomio característico

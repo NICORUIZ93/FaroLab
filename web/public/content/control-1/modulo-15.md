@@ -14,6 +14,17 @@ Cuando variar la ganancia \(K\) no alcanza para cumplir el pliego, se añade un 
 
 **Sigues con:** [Módulo 16: Respuesta en frecuencia y diagramas de Bode](/curso/control-1/16).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r"] --> S["suma +/-"]
+  S --> GC["Compensador Gc(s): adelanto / atraso"]
+  GC --> G["Planta G(s)"]
+  G --> Y["y"]
+  Y --> S
+```
+
 ### Tema 1: Compensador de adelanto
 
 Un adelanto tiene la forma

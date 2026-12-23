@@ -14,6 +14,17 @@ El error en estado estacionario \(e_{ss}\) mide la diferencia entre la referenci
 
 **Sigues con:** [Módulo 11: Estabilidad y criterio de Routh-Hurwitz](/curso/control-1/11).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  R["r"] --> S["suma: e = r - y"]
+  S --> G["G(s)"]
+  G --> Y["y"]
+  Y --> S
+  S -. error .-> E["e(inf) = lim s->0 de s E(s)"]
+```
+
 ### Tema 1: Fórmula general del error
 
 Con realimentación unitaria, el error es \(E(s)=R(s)-Y(s)\). Como \(Y=GE\),

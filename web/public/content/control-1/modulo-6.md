@@ -14,6 +14,15 @@ La linealización aproxima una ecuación diferencial no lineal alrededor de un p
 
 **Sigues con:** [Módulo 7: Sistemas de primer orden y retardo](/curso/control-1/7).
 
+**Diagrama del tema:**
+
+```mermaid
+flowchart LR
+  NL["Modelo no lineal: x' = f(x,u)"] --> OP["Punto de operacion (x0, u0)"]
+  OP --> JAC["Jacobiano df/dx, df/du"]
+  JAC --> LIN["Modelo lineal: dx' = A dx + B du"]
+```
+
 ### Tema 1: La recta tangente como modelo
 
 Para una función de una variable, la aproximación de Taylor de primer orden alrededor de \(x_0\) es
