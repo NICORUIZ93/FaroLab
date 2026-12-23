@@ -226,3 +226,17 @@ Verificación: \(C(-A)^{-1}B=1/2\). \(\checkmark\)
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 2–8; los módulos 1–20 de este curso.
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: c1-19-wd
+pregunta: Un sistema de 2º orden con \(\zeta=0.5\) y \(\omega_n=4\ \text{rad/s}\). ¿Cuál es la frecuencia amortiguada \(\omega_d\) (rad/s)?
+respuesta: 3.46
+unidad: rad/s
+tolerancia: 2%
+pista: \(\omega_d=\omega_n\sqrt{1-\zeta^2}\).
+paso: \(\sqrt{1-0.5^2}=\sqrt{0.75}=0.866\).
+paso: \(\omega_d=4\times 0.866=3.46\ \text{rad/s}\).
+```

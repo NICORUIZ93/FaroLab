@@ -164,3 +164,19 @@ Ejecuta `python3 src/tcp_banner_local.py`. ¿Qué banner devuelve el servidor lo
 #### Detecta el error
 Una regla de firewall permite entrada abierta a puertos administrativos (SSH/RDP) desde cualquier IP sin VPN ni autenticación por clave.
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy1-tcp
+pregunta: ¿Qué protocolo de la familia TCP/IP garantiza entrega fiable y ordenada de los datos?
+opciones:
+- UDP
+- [x] TCP
+- ICMP
+- ARP
+pista: El que hace handshake (SYN, SYN-ACK, ACK).
+paso: UDP es rápido pero sin garantías de entrega ni orden.
+paso: TCP establece conexión y confirma cada segmento: entrega fiable y ordenada.
+```

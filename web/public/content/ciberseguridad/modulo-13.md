@@ -101,3 +101,19 @@ Ejecuta `python3 src/correlador_siem.py`. ¿Qué tres códigos MITRE ATT&CK se e
 - **Hackear al hacker** — Roger Grimes (Mentalidad defensiva y detección continua).
 - **Ciberseguridad — Curso práctico** — Cap. 7 (SOC, SIEM y correlación de alertas).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy13-mitre
+pregunta: ¿Qué marco cataloga tácticas y técnicas reales de adversarios para orientar la detección?
+opciones:
+- OWASP Top 10
+- [x] MITRE ATT&CK
+- La lista CVE
+- Un IDS
+pista: Mapea lo que hace el atacante por fases.
+paso: OWASP cubre fallos web y CVE identifica vulnerabilidades concretas.
+paso: MITRE ATT&CK organiza tácticas y técnicas observadas en ataques reales.
+```

@@ -252,3 +252,19 @@ ok + resumen con todas tus tablas, vistas, índices y triggers activos
 #### Detecta el error
 Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: sql15-groupby
+pregunta: ¿Qué cláusula agrupa filas para aplicar funciones de agregación (SUM, COUNT, AVG)?
+opciones:
+- ORDER BY
+- [x] GROUP BY
+- WHERE
+- HAVING
+pista: Va antes de HAVING y después de WHERE.
+paso: WHERE filtra filas y ORDER BY ordena, no agrupan.
+paso: GROUP BY agrupa filas con el mismo valor para agregarlas.
+```

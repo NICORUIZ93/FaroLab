@@ -105,3 +105,20 @@ Reproduce el script. Confirma que la consulta concatenada devuelve las dos filas
 ## Qué sigue
 
 En el **Módulo 16** subes la auditoría a la infraestructura moderna: seguridad en la **nube** (IAM, buckets, grupos de seguridad) y en **contenedores** (imágenes, secretos, superficie del contenedor), donde reaparecen varias categorías del Top 10 a otra escala.
+
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy15-owasp
+pregunta: ¿Qué categoría encabeza el OWASP Top 10 (2021)?
+opciones:
+- Inyección
+- [x] Pérdida de control de acceso (Broken Access Control)
+- Cross-Site Scripting
+- Configuración incorrecta
+pista: Subió al nº 1 en la edición 2021.
+paso: La inyección bajó al tercer puesto en 2021.
+paso: El control de acceso roto encabeza el OWASP Top 10 2021.
+```

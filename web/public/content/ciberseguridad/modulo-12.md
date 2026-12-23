@@ -105,3 +105,19 @@ Ejecuta `python3 src/cazar_logs_soc.py`. ¿Qué IP dispara la alerta `T1110` y q
 - **Informática Forense** — Ortiz, Cap. 3 (Análisis de registros de eventos y auditoría).
 - **Ciberseguridad — Curso práctico** — Cap. 6 (Monitorización y análisis de logs).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy12-varlog
+pregunta: En Linux, ¿en qué carpeta se guardan por defecto los registros (logs) del sistema?
+opciones:
+- /etc
+- [x] /var/log
+- /home
+- /tmp
+pista: Ahí viven auth.log y syslog.
+paso: /etc guarda configuración y /home los datos de usuario.
+paso: Los logs del sistema se escriben en /var/log.
+```

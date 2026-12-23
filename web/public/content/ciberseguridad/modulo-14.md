@@ -107,3 +107,19 @@ Ejecuta `python3 src/audit_hardening_ssh.py` y verifica la puntuación. ¿Qué s
 - **Ciberseguridad — Curso práctico** — Cap. 8 (Bastionado de sistemas Linux y redes).
 - **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 9 (Hardening y defensa en profundidad).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy14-zerotrust
+pregunta: El principio central de Zero Trust es:
+opciones:
+- Confiar en todo lo que venga de la red interna
+- [x] Nunca confiar, siempre verificar
+- Abrir todos los puertos para facilitar el trabajo
+- Usar una sola contraseña fuerte para todo
+pista: No hay "dentro seguro" por defecto.
+paso: La red interna también puede estar comprometida.
+paso: Zero Trust verifica identidad y permisos en cada acceso, venga de donde venga.
+```

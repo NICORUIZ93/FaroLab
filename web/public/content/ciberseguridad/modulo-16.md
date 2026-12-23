@@ -108,3 +108,20 @@ Sobre un Dockerfile cualquiera, verifica tres cosas y corrige las que fallen: (1
 ## Qué sigue
 
 En el **Módulo 17** cierras el curso con la respuesta a incidentes, la informática forense y el Capstone Purple Team, ya con el panorama completo: aplicación (Top 10), nube y contenedores.
+
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy16-shared
+pregunta: En la nube, el modelo de responsabilidad compartida significa que:
+opciones:
+- El proveedor se encarga de toda la seguridad
+- [x] Tú aseguras tu configuración y datos; el proveedor, la infraestructura
+- La seguridad es opcional
+- El cliente asegura también el hardware físico
+pista: Cada parte protege una capa distinta.
+paso: El proveedor protege el hardware y la plataforma base.
+paso: El cliente es responsable de su configuración, identidades y datos.
+```

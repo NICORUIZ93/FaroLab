@@ -105,3 +105,19 @@ Ejecuta `python3 src/mini_http_lab.py` y verifica qué tres banderas defensivas 
 ciber2-headers
 ```
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy2-httponly
+pregunta: ¿Qué atributo de una cookie impide que JavaScript la lea y mitiga el robo por XSS?
+opciones:
+- Secure
+- SameSite
+- [x] HttpOnly
+- Path
+pista: Bloquea el acceso desde document.cookie.
+paso: Secure la limita a HTTPS y SameSite al mismo sitio, pero no la ocultan de JS.
+paso: HttpOnly impide que el JavaScript de la página lea la cookie.
+```

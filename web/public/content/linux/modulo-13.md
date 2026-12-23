@@ -242,3 +242,19 @@ En menos de 1 segundo obtienes los 3 datos críticos de cualquier incidente en u
 #### Detecta el error
 Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: linux13-top
+pregunta: ¿Qué comando muestra los procesos y el uso de CPU/RAM en tiempo real?
+opciones:
+- ls
+- [x] top
+- cat
+- grep
+pista: Se actualiza solo hasta que pulsas q.
+paso: ls lista archivos y cat muestra contenido.
+paso: top (o htop) muestra procesos y recursos en vivo.
+```

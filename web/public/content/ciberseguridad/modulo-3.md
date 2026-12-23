@@ -100,3 +100,19 @@ Al ejecutar `python3 src/port_and_header_audit.py`, ¿cuáles dos cabeceras repo
 - **Hacking ético con herramientas Python** — José Manuel Ortega Candel, Cap. 1–3 (Sockets, HTTP y automatización).
 - **Black Hat Python** — Justin Seitz (Conceptos de networking con sockets estándar).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy3-requests
+pregunta: En Python, ¿qué librería se usa habitualmente para hacer peticiones HTTP de forma sencilla?
+opciones:
+- os
+- [x] requests
+- re
+- sys
+pista: Su método estrella es requests.get(url).
+paso: os, re y sys no hablan HTTP.
+paso: requests envía GET/POST y lee la respuesta en pocas líneas.
+```

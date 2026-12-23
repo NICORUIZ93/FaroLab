@@ -246,3 +246,17 @@ Sin cero en el numerador: la respuesta es la del modelo deseado. El integrador e
 #### Puente a la siguiente unidad
 Continúa ahora con el curso siguiente: [Control 2 — Módulo 0](/curso/control-2/0).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: c1-20-mp
+pregunta: Para un 2º orden con \(\zeta=0.6\), ¿cuál es el sobrepaso \(M_p\) en %?
+respuesta: 9.5
+unidad: %
+tolerancia: 5%
+pista: \(M_p=100\,e^{-\pi\zeta/\sqrt{1-\zeta^2}}\).
+paso: El exponente es \(-\pi(0.6)/0.8=-2.356\).
+paso: \(100\,e^{-2.356}=9.5\%\).
+```

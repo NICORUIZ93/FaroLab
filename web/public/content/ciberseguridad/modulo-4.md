@@ -93,3 +93,17 @@ Ejecuta `python3 src/cripto_demo.py`. ¿Qué sucede con `ok` si alguien altera `
 - **Criptografía** — Cap. 1–4 (Funciones hash, cifrado simétrico, clave pública y firmas digitales).
 - **El Libro Blanco del Hacker (2ª ed.)** — Pablo Gutiérrez Salazar, Cap. 4 (Criptografía aplicada).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy4-sha
+pregunta: ¿Cuántos bits tiene la salida (digest) de SHA-256?
+respuesta: 256
+unidad: bits
+tolerancia: 0
+pista: El número va en el nombre del algoritmo.
+paso: SHA-256 produce siempre un resumen de longitud fija.
+paso: Esa longitud es de 256 bits (64 caracteres hexadecimales).
+```

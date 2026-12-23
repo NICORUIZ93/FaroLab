@@ -101,3 +101,19 @@ Ejecuta `python3 scripts/capstone_purple_team.py` y verifica `evidencias/cadena-
 - **Informática Forense** — Ortiz, Cap. 1–4 (Cadena de custodia, preservación de memoria volátil y análisis forense).
 - **Análisis de Firmware en Dispositivos Industriales** — INCIBE-CERT (Metodología de análisis técnico y evidencias).
 
+## Práctica rápida
+
+Comprueba lo esencial de este capítulo:
+
+```practica
+id: cy17-volatilidad
+pregunta: Al recolectar evidencia en respuesta a incidentes, ¿en qué orden se captura?
+opciones:
+- Primero el disco, luego la RAM
+- [x] Según el orden de volatilidad: primero lo más volátil (RAM) antes que el disco
+- Solo se captura el disco
+- En cualquier orden, da igual
+pista: Lo que se pierde al apagar va primero.
+paso: La RAM desaparece al apagar el equipo; el disco persiste.
+paso: Se sigue el orden de volatilidad: memoria y conexiones antes que el disco.
+```
