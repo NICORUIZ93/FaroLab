@@ -1821,3 +1821,18 @@
 .lesson-markdown ::ng-deep .sal-line { display: block; }
 .lesson-markdown ::ng-deep .sal-cmd { color: #7ee0b0; }
 .lesson-markdown ::ng-deep .sal-err { color: #ff8f8f; }
+
+/* Iconos de línea que reemplazan los emojis decorativos de la prosa (📖 ✔ ✘ …). */
+:host ::ng-deep .content-ic {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.16em;
+  margin-right: 0.12em;
+}
+:host ::ng-deep .content-ic .content-ic-svg {
+  width: 1.05em !important;
+  height: 1.05em !important;
+  min-width: 1.05em;
+  flex: 0 0 auto;
+  stroke-width: 1.9;
+}

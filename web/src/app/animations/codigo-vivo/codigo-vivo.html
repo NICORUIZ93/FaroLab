@@ -6,7 +6,7 @@
           <span class="cv-tab" role="listitem" [class.active]="name === step().active">{{ name }}</span>
         }
       </div>
-      <pre class="cv-code" [attr.aria-label]="'Contenido de ' + step().active"><code>@for (line of lines(); track $index) {<span class="cv-line" [class.changed]="line.changed"><span class="cv-n" aria-hidden="true">{{ isTerminal() ? '' : line.n }}</span>@if (line.edit) {<span class="cv-text">{{ line.edit.prefix }}<input class="cv-input" type="text" [value]="value()" (input)="onInput($event)" [attr.maxlength]="step().edit?.maxLength ?? 40" [attr.aria-label]="step().edit?.label" [style.width.ch]="value().length + 1" spellcheck="false" autocomplete="off" />{{ line.edit.suffix }}</span>} @else if (isTerminal()) {<span class="cv-text">{{ line.text }}</span>} @else {<span class="cv-text" [innerHTML]="line.html"></span>}</span>}</code></pre>
+      <pre class="cv-code" [attr.aria-label]="'Contenido de ' + step().active"><code>@for (line of lines(); track $index) {<span class="cv-line" [class.changed]="line.changed"><span class="cv-n" aria-hidden="true">{{ isTerminal() ? '' : line.n }}</span>@if (line.edit) {<span class="cv-text">{{ line.edit.prefix }}<input class="cv-input" type="text" [value]="value()" (input)="onInput($event)" [attr.maxlength]="step().edit?.maxLength ?? 40" [attr.aria-label]="step().edit?.label" [style.width.ch]="value().length + 1" spellcheck="false" autocomplete="off" />{{ line.edit.suffix }}</span>} @else if (isTerminal()) {<span class="cv-text">{{ clean(line.text) }}</span>} @else {<span class="cv-text" [innerHTML]="line.html"></span>}</span>}</code></pre>
     </div>
 
     @if (step().captura; as cap) {
@@ -22,8 +22,8 @@
     } @else if (step().output; as out) {
     <div class="cv-salida" aria-label="Lo que se ve en la terminal">
       <div class="cv-salida-bar" aria-hidden="true">Terminal</div>
-      <pre class="cv-salida-text"><span class="cv-salida-cmd">$ {{ out.cmd }}</span>@for (l of out.lines; track $index) {
-<span [class.cv-salida-err]="isErrorLine(l)">{{ l }}</span>}</pre>
+      <pre class="cv-salida-text"><span class="cv-salida-cmd">$ {{ clean(out.cmd) }}</span>@for (l of out.lines; track $index) {
+<span [class.cv-salida-err]="isErrorLine(l)">{{ clean(l) }}</span>}</pre>
     </div>
     } @else {
     <div class="cv-browser" aria-label="Lo que se ve en el navegador">
@@ -53,7 +53,7 @@
     }
   </div>
 
-  <p class="cv-caption" aria-live="polite">{{ step().caption }}</p>
+  <p class="cv-caption" aria-live="polite">{{ clean(step().caption) }}</p>
 
   <div class="cv-controls">
     <button type="button" class="cv-btn" (click)="previous()" [disabled]="index() === 0">Anterior</button>

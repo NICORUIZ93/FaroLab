@@ -438,6 +438,7 @@ export class LessonViewerComponent implements OnDestroy {
     prepareLivePreviews(container, theme, previewMode);
     prepareLazyVideos(container);
     this.enhanceEducationalContent(container);
+    this.replaceContentEmojis(container);
     const hasPractice = this.markChapterPractice(container);
     this.applyTopicFocus(container);
     this.enhanceVerifiableExercises(container);
@@ -740,6 +741,52 @@ export class LessonViewerComponent implements OnDestroy {
    * el Markdown: capítulo, tema y orden alimentan los contadores CSS. Los
    * encabezados que ya traen su número ("Paso 1 · …") se dejan como están.
    */
+  /**
+   * Sustituye los emojis decorativos de la prosa (📖 ⭐ ✅ ✔ ❌ ✘) por iconos SVG
+   * de línea monocromos, coherentes con el resto de la interfaz. No toca el código
+   * (dentro de <pre>/<code> el ✘ de un comentario es parte del ejemplo) ni las animaciones.
+   */
+  private replaceContentEmojis(container: HTMLElement): void {
+    const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+    const svg = (paths: string) => `<svg class="content-ic-svg" viewBox="0 0 24 24" ${S} aria-hidden="true">${paths}</svg>`;
+    const icons: Record<string, string> = {
+      '📖': svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+      '⭐': svg('<path d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7 5.2.8a.5.5 0 0 1 .3.9l-3.7 3.6.9 5.1a.5.5 0 0 1-.8.6L12 16.3l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1L3.8 9.4a.5.5 0 0 1 .3-.9l5.2-.8z"/>'),
+      '✅': svg('<path d="M20 6 9 17l-5-5"/>'),
+      '✔': svg('<path d="M20 6 9 17l-5-5"/>'),
+      '❌': svg('<path d="M18 6 6 18"/><path d="M6 6l12 12"/>'),
+      '✘': svg('<path d="M18 6 6 18"/><path d="M6 6l12 12"/>'),
+      '🎥': svg('<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>'),
+    };
+    const re = /[📖⭐✅✔❌✘🎥]/u;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => {
+        if (!node.nodeValue || !re.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        // No tocar código ni animaciones de código vivo.
+        if ((node.parentElement?.closest('pre, code, .codigo-vivo, [class^="cv-"], [class*=" cv-"]'))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const targets: Text[] = [];
+    let n: Node | null;
+    while ((n = walker.nextNode())) targets.push(n as Text);
+    for (const textNode of targets) {
+      const parts = (textNode.nodeValue ?? '').split(/([📖⭐✅✔❌✘🎥])/u);
+      const frag = document.createDocumentFragment();
+      for (const part of parts) {
+        if (icons[part]) {
+          const span = document.createElement('span');
+          span.className = 'content-ic';
+          span.innerHTML = icons[part];
+          frag.append(span);
+        } else if (part) {
+          frag.append(document.createTextNode(part));
+        }
+      }
+      textNode.replaceWith(frag);
+    }
+  }
+
   private numberSubsections(container: HTMLElement, chapter: number): void {
     container.querySelectorAll<HTMLElement>('.topic-card').forEach((card, index) => {
       card.style.setProperty('--chapter', String(chapter));

@@ -30,6 +30,11 @@ export class CodigoVivoComponent {
     ...line,
     html: isConsoleLike(this.step().active) ? '' : highlightCodeLine(line.text),
   })));
+  /** Normaliza los emojis de marca (✔/✘) a glifos monocromos (✓/✗), coherentes con el resto. */
+  clean(s: string): string {
+    return (s ?? '').replace(/✔/g, '✓').replace(/✘/g, '✗');
+  }
+
   /** Líneas de error en la terminal (JavaScript, TypeScript, Java y Gradle) se pintan en rojo. */
   isErrorLine(l: string): boolean {
     return /^(TypeError|ReferenceError|SyntaxError|Error|Exception in thread|Caused by:|FAILURE:|BUILD FAILED)/.test(l)
