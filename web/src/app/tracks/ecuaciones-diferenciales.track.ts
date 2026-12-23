@@ -56,7 +56,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Ecuaciones exactas resueltas con función potencial y comprobadas'),
-  m(5, 'Ecuaciones lineales homogéneas de segundo orden con coeficientes constantes', 'Homogéneas 2º orden', 'Aplicación', '2 h 35 min', '#7c3aed',
+  m(5, 'Ecuaciones lineales homogéneas de segundo orden con coeficientes constantes', 'Homogéneas 2º orden', 'Integración', '2 h 35 min', '#7c3aed',
     'Resolver a y\'\' + b y\' + c y = 0 con la ecuación característica a r² + b r + c = 0, en los tres casos (raíces reales distintas, repetida y complejas), y fijar las constantes con dos condiciones iniciales.',
     [
       'La ecuación característica',
@@ -69,7 +69,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Ecuaciones homogéneas de 2º orden resueltas en los tres casos'),
-  m(6, 'Ecuaciones no homogéneas y coeficientes indeterminados', 'Coef. indeterminados', 'Aplicación', '2 h', '#7c3aed',
+  m(6, 'Ecuaciones no homogéneas y coeficientes indeterminados', 'Coef. indeterminados', 'Integración', '2 h', '#7c3aed',
     'Resolver a y\'\' + b y\' + c y = f(x) sumando la solución homogénea y una particular por coeficientes indeterminados, con el caso de traslape (multiplicar por x).',
     [
       'La estructura de la solución',
@@ -81,7 +81,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Ecuaciones no homogéneas resueltas con coeficientes indeterminados'),
-  m(7, 'La transformada de Laplace: definición, tabla y propiedades', 'Transformada de Laplace', 'Aplicación', '2 h', '#7c3aed',
+  m(7, 'La transformada de Laplace: definición, tabla y propiedades', 'Transformada de Laplace', 'Integración', '2 h', '#7c3aed',
     'Qué es la transformada de Laplace, cómo convierte una ecuación diferencial en una algebraica en s, la tabla básica (1, t, e^{at}, sin, cos) con la linealidad, la propiedad clave de la transformada de una derivada (sF - f(0)) y la idea de transformada inversa.',
     [
       'Qué es y para qué sirve',
@@ -93,7 +93,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Transformadas básicas calculadas con tabla, linealidad y la propiedad de la derivada'),
-  m(8, 'Resolver EDO con Laplace y la función de transferencia', 'Laplace y H(s)', 'Aplicación', '2 h 30 min', '#7c3aed',
+  m(8, 'Resolver EDO con Laplace y la función de transferencia', 'Laplace y H(s)', 'Integración', '2 h 30 min', '#7c3aed',
     'Resolver problemas de valor inicial con el método de Laplace en cuatro pasos, descomponer en fracciones parciales para antitransformar, y entender la función de transferencia H(s) = Y(s)/X(s): sus polos, su estabilidad y por qué es la misma idea en EDO, circuitos RLC y control (Ogata).',
     [
       'El método de Laplace en cuatro pasos',
@@ -104,7 +104,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)', 'Ogata, Ingeniería de control moderna'],
     'Problemas de valor inicial resueltos con Laplace y función de transferencia obtenida de una EDO'),
-  m(9, 'Sistemas de ecuaciones diferenciales', 'Sistemas de EDO', 'Aplicación', '2 h', '#7c3aed',
+  m(9, 'Sistemas de ecuaciones diferenciales', 'Sistemas de EDO', 'Experto', '2 h', '#7c3aed',
     'Escribir un sistema lineal en forma matricial x\' = Ax, resolverlo con autovalores y autovectores reales, y clasificar el equilibrio del plano de fase (nodo, punto silla, espiral, centro) según el signo de los autovalores. Conecta con los autovalores de Álgebra Lineal y con la estabilidad en Control.',
     [
       'Un sistema en forma matricial',
@@ -115,7 +115,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Sistemas lineales resueltos con autovalores y equilibrio clasificado en el plano de fase'),
-  m(10, 'Soluciones en serie de potencias', 'Series de potencias', 'Aplicación', '2 h', '#7c3aed',
+  m(10, 'Soluciones en serie de potencias', 'Series de potencias', 'Experto', '2 h', '#7c3aed',
     'Resolver una ecuación proponiendo una serie de potencias y = suma a_n x^n, derivarla término a término, obtener la relación de recurrencia entre coeficientes y reconocer la función elemental resultante (e^x, cos x, e^{x^2}). El método que resuelve ecuaciones sin fórmula cerrada sencilla.',
     [
       'La idea de proponer una serie',
@@ -126,7 +126,7 @@ export const ECUACIONES_DIFERENCIALES_MODULES: CourseModule[] = [
     [],
     ['Cuaderno', 'Zill, Ecuaciones diferenciales (9.ª ed.)'],
     'Ecuaciones resueltas en serie de potencias con su relación de recurrencia y función reconocida'),
-  m(11, 'Métodos numéricos (Euler y Runge-Kutta)', 'Métodos numéricos', 'Aplicación', '2 h', '#7c3aed',
+  m(11, 'Métodos numéricos (Euler y Runge-Kutta)', 'Métodos numéricos', 'Experto', '2 h', '#7c3aed',
     'Aproximar la solución de un problema de valor inicial paso a paso con el método de Euler, Euler mejorado (Heun) y Runge-Kutta de cuarto orden, y entender cómo el tamaño del paso afecta el error. Son los métodos que corren dentro de todo simulador.',
     [
       'El método de Euler',
