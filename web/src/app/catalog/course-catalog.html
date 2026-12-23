@@ -31,25 +31,8 @@
   </header>
 
   <main id="main-content" class="catalog-main" tabindex="-1">
-    <!-- Hero de presentación: solo para quien aún no tiene progreso -->
-    <section class="intro-hero" *ngIf="isNewVisitor()" aria-labelledby="intro-title">
-      <p class="intro-eyebrow">Academia técnica en español · gratis</p>
-      <h1 id="intro-title" class="intro-title">Aprende programación e ingeniería, <span>de cero a máster</span>.</h1>
-      <p class="intro-sub">{{ courseCount }} cursos con teoría clara, práctica autocorregible y proyectos reales. Sin relleno, en español, y a tu ritmo: tu avance se guarda solo en este navegador.</p>
-      <div class="intro-ctas">
-        <a class="intro-cta" [routerLink]="[]" fragment="tracks-title" (click)="scrollToSection($event, 'tracks-title')">Explorar los {{ courseCount }} cursos</a>
-        <a class="intro-cta ghost" [routerLink]="[]" fragment="routes-title" (click)="scrollToSection($event, 'routes-title')">Ver rutas guiadas</a>
-      </div>
-      <ul class="intro-stats">
-        <li><strong>{{ courseCount }}</strong> cursos</li>
-        <li><strong>Cero → Máster</strong> en cada ruta</li>
-        <li><strong>100%</strong> en español</li>
-        <li><strong>Práctica</strong> que se autocorrige</li>
-      </ul>
-    </section>
-
     <!-- Bento Hero: Progreso + Accesos rápidos + Continuar -->
-    <section class="bento-hero" *ngIf="!isNewVisitor()" aria-labelledby="catalog-title">
+    <section class="bento-hero" aria-labelledby="catalog-title">
       <div class="bento-main">
         <div class="hero-kicker">
           <span>Nivel {{ levelInfo().level }} · {{ levelInfo().name }}</span>
