@@ -119,3 +119,93 @@ export const FL23_CICD_FASTLANE: LiveCodeConfig = {
     },
   ],
 };
+
+export const FL23_IMAGE_PICKER: LiveCodeConfig = {
+  title: 'Flutter M23: elegir imagen de cámara o galería con image_picker',
+  steps: [
+    {
+      caption: 'Error típico: asumir que pickImage siempre devuelve un archivo. Si el usuario cancela, es null y la app revienta al usar el resultado.',
+      files: [{
+        name: 'sin_null_check.dart',
+        code: "// \u2718 Si el usuario cierra el selector, xfile es null y esto lanza excepción\nfinal xfile = await _picker.pickImage(source: ImageSource.gallery);\nsubir(xfile.path); // NoSuchMethodError sobre null",
+      }],
+      active: 'sin_null_check.dart',
+      output: {
+        cmd: 'Usuario abre la galería y cancela',
+        lines: ['\u2718 Unhandled Exception: NoSuchMethodError: null.path'],
+      },
+    },
+    {
+      caption: 'Solución: un servicio que devuelve XFile? y limita el tamaño desde el propio selector; quien llama contempla el null.',
+      files: [{
+        name: 'image_picker_service.dart',
+        code: "Future<XFile?> elegir(OrigenImagen origen) {\n  return _picker.pickImage(\n    source: origen == OrigenImagen.camara\n        ? ImageSource.camera\n        : ImageSource.gallery,\n    maxWidth: 1280,\n    imageQuality: 85,\n  );\n}",
+      }],
+      active: 'image_picker_service.dart',
+      output: {
+        cmd: 'flutter test test/aurora_m23_imagenes_test.dart --plain-name "cancela"',
+        lines: ['\u2714 Cancelar devuelve null sin romper la app (00:01 +1: All tests passed!)'],
+      },
+    },
+  ],
+};
+
+export const FL23_COMPRIMIR: LiveCodeConfig = {
+  title: 'Flutter M23: comprimir la imagen antes de subirla',
+  steps: [
+    {
+      caption: 'Error típico: subir el archivo original de 8 MB tal cual. Gasta datos del usuario, tarda y llena el servidor.',
+      files: [{
+        name: 'sube_original.dart',
+        code: "// \u2718 8 MB por una foto de perfil\nfinal bytes = await File(xfile.path).readAsBytes();\nawait uploader.subir(bytes, nombre: 'perfil.jpg');",
+      }],
+      active: 'sube_original.dart',
+      output: {
+        cmd: 'Tamaño enviado',
+        lines: ['\u2718 8192 KB subidos por un avatar de 160x160 px'],
+      },
+    },
+    {
+      caption: 'Solución: comprimir a JPEG ~85% y 1024 px de lado con flutter_image_compress; corre en nativo, no congela la UI.',
+      files: [{
+        name: 'comprimir.dart',
+        code: "Future<Uint8List> comprimir(XFile archivo) async {\n  final bytes = await FlutterImageCompress.compressWithFile(\n    archivo.path,\n    minWidth: 1024,\n    minHeight: 1024,\n    quality: 85,\n    format: CompressFormat.jpeg,\n  );\n  if (bytes == null) throw StateError('No se pudo comprimir');\n  return bytes;\n}",
+      }],
+      active: 'comprimir.dart',
+      output: {
+        cmd: 'flutter test test/aurora_m23_imagenes_test.dart --plain-name "comprime"',
+        lines: ['\u2714 8192 KB -> 312 KB manteniendo calidad (00:01 +1: All tests passed!)'],
+      },
+    },
+  ],
+};
+
+export const FL23_SUBIR_MULTIPART: LiveCodeConfig = {
+  title: 'Flutter M23: subir la imagen con MultipartFile y barra de progreso',
+  steps: [
+    {
+      caption: 'Error típico: intentar mandar los bytes como JSON. Una imagen no es texto; el backend la rechaza.',
+      files: [{
+        name: 'como_json.dart',
+        code: "// \u2718 Un binario no viaja en JSON\nawait dio.post('/imagenes', data: {'archivo': bytes});",
+      }],
+      active: 'como_json.dart',
+      output: {
+        cmd: 'POST /imagenes',
+        lines: ['\u2718 HTTP 415 Unsupported Media Type'],
+      },
+    },
+    {
+      caption: 'Solución: FormData con un MultipartFile (bytes + nombre + contentType) y onSendProgress para la barra.',
+      files: [{
+        name: 'image_uploader.dart',
+        code: "final form = FormData.fromMap({\n  'archivo': MultipartFile.fromBytes(\n    bytes,\n    filename: nombre,\n    contentType: DioMediaType('image', 'jpeg'),\n  ),\n});\nfinal res = await _dio.post('/imagenes', data: form,\n  onSendProgress: (enviados, total) {\n    if (total > 0) onProgreso?.call(enviados / total);\n  });",
+      }],
+      active: 'image_uploader.dart',
+      output: {
+        cmd: 'flutter test test/aurora_m23_imagenes_test.dart --reporter expanded',
+        lines: ['\u2714 progreso 0.0 -> 1.0 y respuesta {"url": ".../imagenes/xxxx.jpg"} (00:02 +3: All tests passed!)'],
+      },
+    },
+  ],
+};

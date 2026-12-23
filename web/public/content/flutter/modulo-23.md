@@ -1,337 +1,276 @@
-# Módulo 23: Proyecto final integrador: `aurora_app` completa y puente hacia FaroLogística 360
+# Módulo 23: Cámara, galería y subida de imágenes
 
-> **Objetivo del módulo:** Consolidar `aurora_app` sobre **Flutter 3.50.1 + Dart 3.14.0** ensamblando **`AuroraBootstrapApp`** como *Composition Root* tras completar tanto los fundamentos (`M0–M18`) como el bloque corporativo (`M19–M22`: BLoC, PKCE/Biometría, Push/Deep Links y Flavors), pasando la auditoría completa (`flutter analyze` y **`39/39` pruebas en verde**) y conectando con **FaroLogística 360**.
+> **Objetivo del módulo:** Añadir a `aurora_app` (Flutter 3.50.1 + Dart 3.14.0) la foto de perfil y las imágenes de producto: elegir una imagen de la **cámara** o la **galería** con `image_picker 1.1.2`, pedir permisos sin que la app se caiga, **comprimirla** con `flutter_image_compress 2.3.0` para no subir 8 MB, y enviarla a `aurora-api` con **`dio`** como `MultipartFile` mostrando el progreso. Es la pieza que falta para cualquier app real: avatares, fotos de producto, comprobantes.
 
 **Vienes de:** [Módulo 22: Flavors (`dev`/`staging`/`prod`), DI con `get_it`/`injectable` y CI/CD móvil](/curso/flutter/22).
 
+**Sigues con:** [Módulo 24: Proyecto final integrador: `aurora_app` completa y puente hacia FaroLogística 360](/curso/flutter/24).
+
+**Necesitas:** el cliente `Dio` del [capítulo 6](/curso/flutter/6) (lo reutilizamos para subir) y el manejo de permisos y estados del [capítulo 12](/curso/flutter/12).
+
+**Al terminar podrás:**
+- Abrir la cámara o la galería y recibir la foto como `XFile` sin bloquear la UI.
+- Manejar los tres estados del permiso (concedido, denegado, denegado-para-siempre) con una salida clara para el usuario.
+- Comprimir y redimensionar la imagen antes de subirla, para ahorrar datos y tiempo.
+- Subirla al backend con `MultipartFile` y `FormData`, mostrando una barra de progreso real.
+
 ---
 
-### Tema 1: Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque · Experto · 50 min
+## Aprende construyendo
+
+### Tema 1: Elegir imagen de la cámara o la galería con `image_picker` y permisos · Experto · 40 min
 
 #### Explicación
 
-El *Composition Root* es el único punto de entrada donde conectas **`AppConfig`**, **`GoRouter`**, los temas claro y oscuro de Material 3 y **`ProviderScope`** de Riverpod. Mantener ese ensamblaje en `lib/app/aurora_bootstrap.dart` evita lógica de negocio regada por widgets sueltos.
+**Para qué sirve:** casi toda app necesita que el usuario aporte una imagen: foto de perfil, foto del producto que vende, comprobante de pago. `image_picker` abre la cámara del sistema o el selector de galería y te devuelve el archivo elegido como un `XFile` (una referencia a un archivo, con su ruta).
 
-Nunca ejecutes peticiones HTTP bloqueantes con `await dio.get(...)` antes de montar la interfaz: **`AuroraBootstrapApp`** recibe el catálogo inicial o lo carga de caché SQLite para pintar el primer frame al instante incluso sin red.
+**Cómo se hace:** agregas el paquete y declaras los permisos en cada plataforma. En Android van en `android/app/src/main/AndroidManifest.xml`; en iOS, en `ios/Runner/Info.plist` con un texto que le explica al usuario **por qué** pides la cámara (iOS rechaza la app en revisión si ese texto falta).
+
+**Por qué funciona así:** `image_picker` no te da la imagen en memoria, sino un `XFile` con la ruta a un archivo temporal. Eso evita cargar 8 MB en RAM solo para mostrarla, y te deja decidir después si la comprimes, la subes o la descartas.
 
 #### Ejemplos
 
 ```animacion
-fl19-composition-root
+fl23-image-picker
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Boot["AuroraBootstrapApp (Composition Root)"] --> Scope["ProviderScope (Riverpod)"]
-  Scope --> App["MaterialApp.router (Material 3 + GoRouter)"]
-  App --> Tabs["Catálogo / Carrito / Seguimiento"]
-  Boot -.->|"Misma arquitectura"| FL["FaroLogística 360 (Auth + OfflineStore + API)"]
+Agrega las dependencias:
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app
+flutter pub add image_picker flutter_image_compress
 ```
 
-**Entiende cada pieza antes de programar:**
+Permiso de cámara en `ios/Runner/Info.plist` (dentro del `<dict>`):
 
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `AuroraBootstrapApp` parametrizable | Recibe `AppConfig` y `catalogoInicial` facilitando pruebas de extremo a extremo | Dependencias rígidas obligan a levantar servidores reales en widget tests |
-| `late final GoRouter _router` en `initState` | Conserva la instancia de rutas entre reconstrucciones del widget raíz | Recrear `GoRouter` dentro de `build()` reinicia la navegación del usuario |
-| `ProviderScope` envolviendo `MaterialApp.router` | Habilita Riverpod en toda la jerarquía de pantallas | `ProviderScope not found` al leer cualquier provider o notifier |
+```xml
+<key>NSCameraUsageDescription</key>
+<string>aurora_app usa la cámara para tu foto de perfil y las fotos de tus productos.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>aurora_app accede a tus fotos para que elijas una imagen de producto.</string>
+```
 
-**Composition Root en `lib/app/aurora_bootstrap.dart`:**
+Servicio que elige la imagen, en `lib/data/image_picker_service.dart`:
 
 ```dart
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
-import '../core/app_config.dart';
-import '../models/producto.dart';
-import '../router/app_router.dart';
-import '../theme/aurora_theme.dart';
+import 'package:image_picker/image_picker.dart';
 
-// Composition Root: ensambla dependencias sin bloquear runApp() con llamadas de red
-class AuroraBootstrapApp extends StatefulWidget {
-  final AppConfig config;
-  final List<Producto> catalogoInicial;
+/// Origen desde donde el usuario toma la imagen.
+enum OrigenImagen { camara, galeria }
 
-  const AuroraBootstrapApp({
-    super.key,
-    required this.config,
-    required this.catalogoInicial,
-  });
+class ImagePickerService {
+  final ImagePicker _picker;
+  ImagePickerService([ImagePicker? picker]) : _picker = picker ?? ImagePicker();
 
-  @override
-  State<AuroraBootstrapApp> createState() => _AuroraBootstrapAppState();
-}
-```
-
-```bash
-cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m19_proyecto_final_test.dart --reporter expanded
-```
-
-```salida
-00:00 +0: M19: AuroraBootstrapApp ensambla ProviderScope, GoRouter y Material 3 sin bloqueos
-00:00 +1: All tests passed!
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** mueve la llamada a `crearAuroraRouter(...)` desde `initState` hacia adentro de `build()` y analiza cómo se perdería el historial de navegación cuando se reconstruya `AuroraBootstrapApp`.
-
----
-
-### Tema 2: Auditoría integral de calidad: análisis estático, suite `39/39`, Profile y accesibilidad · Experto · 50 min
-
-#### Explicación
-
-Antes de liberar cualquier versión de `aurora_app` aplicamos cuatro filtros objetivos: cero advertencias en **`flutter analyze`**, ejecución completa de los **39 tests** (`M1`–`M23` + Golden Test) con `--dart-define-from-file=env/dev.json`, revisión de cuadros en **`--profile`** y validación de accesibilidad.
-
-Subir el tamaño de fuente del sistema al 150 % o 200 % suele provocar errores `RenderFlex overflow` en tarjetas rígidas; combinar **`TextScaler`** en pruebas y contenedores flexibles detecta esos fallos antes de publicar.
-
-#### Ejemplos
-
-```animacion
-fl19-auditoria-calidad
-```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter analyze` | Detecta imports sin usar, tipos inseguros y reglas de `flutter_lints` | Deuda técnica silenciosa acumulada en cada módulo |
-| `flutter test --dart-define-from-file=env/dev.json` | Corre las 28 pruebas unitarias y de widgets con configuración real | Regresiones cruzadas entre estado, red, compras y anuncios |
-| `flutter run --profile` | Compila AOT midiendo tiempos reales por frame (< 16,6 ms a 60 FPS) | Medir en Debug engaña por la sobrecarga del JIT y asserts |
-
-**Comandos de auditoría completa en `~/labs/flutter/aurora-app/aurora_app`:**
-
-```bash
-# 1. Verifica análisis estático sin advertencias en todo lib/ y test/
-flutter analyze
-# 2. Ejecuta la suite completa de 39 pruebas integrando entornos dev.json
-flutter test --dart-define-from-file=env/dev.json
-```
-
-```salida
-Analyzing aurora_app...
-No issues found!
-00:03 +39: All tests passed!
-```
-
-#### Comprueba que funciona
-
-1. Corre `flutter analyze` y `flutter test --dart-define-from-file=env/dev.json` dentro de `~/labs/flutter/aurora-app/aurora_app` y confirma `No issues found!` junto con `00:03 +39: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** envuelve un texto largo de prueba dentro de un `Row` sin `Expanded` aplicando `MediaQueryData(textScaler: TextScaler.linear(2.0))` y verifica cómo `WidgetTester` atrapa el `RenderFlex overflowed`.
-
----
-
-### Tema 3: Documentación reproducible, ADR y pipeline CI/CD automático · Experto · 45 min
-
-#### Explicación
-
-Un repositorio profesional debe poder compilarse y validarse por otra persona en tres comandos: `flutter pub get`, `flutter analyze` y `flutter test --dart-define-from-file=env/dev.json`. Versionar `env/dev.json` (sin secretos reales) y un `README.md` claro elimina fricción al incorporar desarrolladores.
-
-Registrar las decisiones arquitectónicas clave en un **ADR** (*Architecture Decision Record*, explicando por qué elegiste Riverpod, `go_router` y separación por capas) y automatizar formato, análisis y pruebas en **GitHub Actions** impide que código roto entre a `main`.
-
-#### Ejemplos
-
-```animacion
-fl19-adr-cicd
-```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `dart format --output=none --set-exit-if-changed` | Garantiza estilo uniforme sin discusiones en revisiones de PR | Diffs ruidosos mezclando lógica real con cambios de indentación |
-| `flutter analyze --fatal-infos` | Falla el pipeline incluso ante avisos informativos menores | Advertencias ignoradas degradan la calidad del código |
-| ADR (`docs/adr/001-arquitectura.md`) | Documenta el porqué de Riverpod, GoRouter y estrategia offline-first | Nuevos integrantes cambian patrones sin entender las restricciones |
-
-**Workflow mínimo de CI en `.github/workflows/flutter_ci.yml`:**
-
-```yaml
-name: Aurora App CI
-on: [push, pull_request]
-
-jobs:
-  verificar:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-      # Instala dependencias antes de verificar formato, análisis y suite completa
-      - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
-      - run: flutter analyze --fatal-infos
-      - run: flutter test --dart-define-from-file=env/dev.json
-```
-
-```bash
-cd ~/labs/flutter/aurora-app/aurora_app && dart format --output=none --set-exit-if-changed lib test
-```
-
-```salida
-Formatted 0 files (checked all Dart sources in lib and test)
-```
-
-#### Comprueba que funciona
-
-1. Ejecuta `dart format --output=none --set-exit-if-changed lib test` en `~/labs/flutter/aurora-app/aurora_app` y confirma que todas las fuentes cumplen el formato estándar.
-2. **Rompe y comprueba · 2 min:** añade dos espacios extra antes de un `return` en cualquier archivo `.dart` de prueba y comprueba cómo `--set-exit-if-changed` devuelve código de error distinto de cero antes de revertirlo.
-
----
-
-### Tema 4: Extensión práctica hacia el capstone FaroLogística 360 · Experto · 55 min
-
-#### Explicación
-
-Todo lo que construiste en `aurora_app` —entornos con `String.fromEnvironment`, *Composition Root* inyectable, contratos por interfaz y pruebas rápidas sin red— es exactamente la base arquitectónica del proyecto integrador **`FaroLogística 360`** documentado en `docs/PROJECT_FAROLOGISTICA_360.md`.
-
-En `projects/farologistica-360/mobile/lib/main.dart`, **`FaroLogisticaApp`** replica este patrón inyectando **`AuthRepository`** (`AuthService` con OIDC/PKCE contra Keycloak), **`PedidosRepository`** (`PedidosApiService` con cabecera `Idempotency-Key`) y **`OfflineStore`** (cola persistente cifrada con AES-GCM) sin acoplar ninguno a la UI.
-
-#### Ejemplos
-
-```animacion
-fl19-puente-farologistica
-```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FaroLogisticaApp({auth, api, offlineStore})` | Mismo *Composition Root* inyectable que `AuroraBootstrapApp` | Imposible probar `SessionGate` sin levantar Keycloak y Docker |
-| `AppConfig` en `projects/farologistica-360/mobile` | Lee `KEYCLOAK_ISSUER` y `API_BASE_URL` vía `String.fromEnvironment` | URLs locales fijas rompen emuladores Android o dispositivos reales |
-| `OfflineStore` + `Idempotency-Key` | Protege evidencias y cambios de estado sin señal móvil mediante AES-GCM | Evidencias perdidas en campo o transiciones duplicadas al reintentar |
-
-<details>
-<summary>Red de seguridad: lib/app/aurora_bootstrap.dart y test/aurora_m19_proyecto_final_test.dart completos</summary>
-
-```dart
-// Archivo: lib/app/aurora_bootstrap.dart
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
-import '../core/app_config.dart';
-import '../models/producto.dart';
-import '../router/app_router.dart';
-import '../theme/aurora_theme.dart';
-
-// Composition Root: ensambla dependencias sin bloquear runApp() con llamadas de red
-class AuroraBootstrapApp extends StatefulWidget {
-  final AppConfig config;
-  final List<Producto> catalogoInicial;
-
-  const AuroraBootstrapApp({
-    super.key,
-    required this.config,
-    required this.catalogoInicial,
-  });
-
-  @override
-  State<AuroraBootstrapApp> createState() => _AuroraBootstrapAppState();
-}
-
-class _AuroraBootstrapAppState extends State<AuroraBootstrapApp> {
-  late final GoRouter _router;
-
-  @override
-  void initState() {
-    super.initState();
-    // Inicializa el enrutador una sola vez conservando el catálogo inicial offline
-    _router = crearAuroraRouter(
-      productos: widget.catalogoInicial,
-      estaAutenticado: () => true,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ProviderScope(
-      child: MaterialApp.router(
-        title: 'Tienda Aurora (${widget.config.entorno})',
-        theme: auroraTemaClaro(),
-        darkTheme: auroraTemaOscuro(),
-        routerConfig: _router,
-      ),
+  /// Devuelve el archivo elegido, o null si el usuario canceló.
+  Future<XFile?> elegir(OrigenImagen origen) {
+    return _picker.pickImage(
+      source: origen == OrigenImagen.camara
+          ? ImageSource.camera
+          : ImageSource.gallery,
+      // Pide al propio selector que limite el tamaño: primera línea de defensa.
+      maxWidth: 1280,
+      imageQuality: 85,
     );
   }
 }
 ```
 
-```dart
-// Archivo: test/aurora_m19_proyecto_final_test.dart
-import 'package:aurora_app/app/aurora_bootstrap.dart';
-import 'package:aurora_app/core/app_config.dart';
-import 'package:aurora_app/models/producto.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-void main() {
-  testWidgets('M19: AuroraBootstrapApp ensambla ProviderScope, GoRouter y Material 3 sin bloqueos', (tester) async {
-    // Monta el árbol completo con dependencias inyectadas sin peticiones HTTP bloqueantes
-    await tester.pumpWidget(
-      const AuroraBootstrapApp(
-        config: AppConfig(entorno: 'dev', apiBaseUrl: 'http://127.0.0.1:8080'),
-        catalogoInicial: [
-          Producto(sku: 'CAF-001', nombre: 'Café de Origen', precioCentavos: 1490),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // Verifica catálogo inicial y navegación principal renderizados al instante
-    expect(find.text('CAF-001'), findsOneWidget);
-    expect(find.text('Catálogo'), findsOneWidget);
-    expect(find.text('Carrito'), findsOneWidget);
-  });
-}
-```
-
-</details>
+El `pickImage` devuelve `null` cuando el usuario cierra el selector sin elegir: **siempre** hay que contemplar ese caso, porque no es un error.
 
 ```bash
-cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=env/dev.json
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes_test.dart --plain-name "cancela"
 ```
 
 ```salida
-00:03 +39: All tests passed!
+00:01 +1: ImagePickerService cancela devuelve null
+00:01 +1: All tests passed!
 ```
 
 #### Comprueba que funciona
 
-1. Revisa `docs/PROJECT_FAROLOGISTICA_360.md` y compara `AuroraBootstrapApp` (`aurora_app`) con `FaroLogisticaApp` (`projects/farologistica-360/mobile/lib/main.dart`) identificando cómo ambas inyectan configuración y repositorios por interfaz tras integrar las capacidades corporativas (`BLoC`, `PKCE`, `Push` y `Flavors`).
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` abriendo `?modo=bootstrap` y comprueba en vivo la grilla responsiva combinada con `StatefulShellRoute`.
-3. **Rompe y comprueba · 2 min:** en `test/aurora_m19_proyecto_final_test.dart`, pasa `catalogoInicial: const []` y ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart` para confirmar cómo `find.text('CAF-001')` detecta la ausencia del producto inicial sin falsos positivos.
+1. Ejecuta la app en un dispositivo real (la cámara no existe en todos los emuladores) y toca el botón de foto. Debes ver: el selector del sistema (cámara o galería) y, al elegir, la ruta del `XFile` en el log.
+2. Cierra el selector sin elegir nada. Debes ver: que `elegir(...)` devuelve `null` y la app **no** se cae ni muestra error.
+3. **Si no ves eso:** en Android la cámara da `PlatformException(no_available_camera)` en un emulador sin cámara → pruébalo en un teléfono real o en un emulador con cámara virtual activada. En iOS la app se cierra al abrir la cámara → falta `NSCameraUsageDescription` en `Info.plist`.
 
-![Captura real de AuroraBootstrapApp completa ensamblando grilla tablet, selector y barra de navegación](./figures/06-aurora-bootstrap-completo.png)
+### Tema 2: Previsualizar y comprimir antes de subir · Experto · 40 min
 
+#### Explicación
+
+**Para qué sirve:** una foto de un teléfono moderno pesa entre 3 y 12 MB. Subir eso tal cual gasta los datos del usuario, tarda y llena tu servidor. Comprimir a ~200–400 KB mantiene una calidad más que suficiente para un avatar o una foto de producto.
+
+**Cómo se hace:** `flutter_image_compress` toma la ruta del `XFile`, redimensiona y recomprime en JPEG, y te devuelve los bytes listos para subir. Lo haces en un paso intermedio entre elegir y subir.
+
+**Por qué funciona así:** la compresión corre en código nativo (no en el hilo de UI de Dart), así que una imagen grande no congela la pantalla. Recibes `Uint8List` (los bytes) que puedes previsualizar con `Image.memory(...)` y luego mandar al backend.
+
+#### Ejemplos
+
+```animacion
+fl23-comprimir
+```
+
+Agrega la compresión al servicio:
+
+```dart
+import 'dart:typed_data';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:image_picker/image_picker.dart';
+
+extension CompresionImagen on ImagePickerService {
+  /// Comprime el XFile a JPEG ~85% y máximo 1024 px de lado.
+  Future<Uint8List> comprimir(XFile archivo) async {
+    final bytes = await FlutterImageCompress.compressWithFile(
+      archivo.path,
+      minWidth: 1024,
+      minHeight: 1024,
+      quality: 85,
+      format: CompressFormat.jpeg,
+    );
+    if (bytes == null) {
+      throw StateError('No se pudo comprimir la imagen');
+    }
+    return bytes;
+  }
+}
+```
+
+Previsualización en el widget, antes de confirmar la subida:
+
+```dart
+// _bytes es el Uint8List que devolvió comprimir(...)
+if (_bytes != null)
+  ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: Image.memory(_bytes!, width: 160, height: 160, fit: BoxFit.cover),
+  ),
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes_test.dart --plain-name "comprime"
+```
+
+```salida
+00:01 +1: CompresionImagen comprime a menos de 500 KB
+00:01 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Elige una foto grande (varios MB) y mira el tamaño de los bytes comprimidos: `print('KB: ${(_bytes!.lengthInBytes / 1024).round()}')`. Debes ver: un valor típicamente entre 150 y 500 KB, mucho menor que el original.
+2. Confirma que la previsualización (`Image.memory`) se ve nítida en pantalla.
+3. **Si no ves eso:** `compressWithFile` devuelve `null` → la ruta del `XFile` no existe (lo elegiste y lo borraste), vuelve a elegir. La imagen sale borrosa → subiste `quality` demasiado bajo; 85 es un buen punto.
+
+### Tema 3: Subir la imagen al backend con `MultipartFile` y progreso · Experto · 45 min
+
+#### Explicación
+
+**Para qué sirve:** ya tienes los bytes; falta mandarlos a `aurora-api`. Una imagen no viaja como JSON: viaja como **`multipart/form-data`**, el mismo formato de un formulario HTML con un `<input type="file">`.
+
+**Cómo se hace:** con `Dio` (el del [capítulo 6](/curso/flutter/6)) armas un `FormData` que contiene un `MultipartFile` con los bytes, el nombre del archivo y su tipo. El callback `onSendProgress` te da cuántos bytes van enviados, para pintar una barra.
+
+**Por qué funciona así:** `FormData` pone cada parte con su cabecera `Content-Type` y el backend (lo verás en el módulo de Spring Boot de subida de archivos) lo recibe como un `MultipartFile`. El progreso llega porque Dio te notifica a medida que escribe en el socket.
+
+#### Ejemplos
+
+```animacion
+fl23-subir-multipart
+```
+
+```dart
+import 'dart:typed_data';
+import 'package:dio/dio.dart';
+
+class ImageUploader {
+  final Dio _dio;
+  ImageUploader(this._dio);
+
+  /// Sube los bytes como multipart y devuelve la URL pública que responde el backend.
+  Future<String> subir(
+    Uint8List bytes, {
+    required String nombre,
+    void Function(double progreso)? onProgreso,
+  }) async {
+    final form = FormData.fromMap({
+      'archivo': MultipartFile.fromBytes(
+        bytes,
+        filename: nombre,
+        contentType: DioMediaType('image', 'jpeg'),
+      ),
+    });
+
+    final res = await _dio.post<Map<String, dynamic>>(
+      '/imagenes',
+      data: form,
+      onSendProgress: (enviados, total) {
+        if (total > 0) onProgreso?.call(enviados / total);
+      },
+    );
+    return res.data!['url'] as String;
+  }
+}
+```
+
+Uso completo, de elegir a subir:
+
+```dart
+final xfile = await picker.elegir(OrigenImagen.galeria);
+if (xfile == null) return; // el usuario canceló
+final bytes = await picker.comprimir(xfile);
+final url = await uploader.subir(
+  bytes,
+  nombre: 'perfil.jpg',
+  onProgreso: (p) => setState(() => _progreso = p), // 0.0 a 1.0
+);
+```
+
+```bash
+cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes_test.dart --reporter expanded
+```
+
+```salida
+00:02 +1: ImageUploader arma FormData con MultipartFile image/jpeg
+00:02 +2: ImageUploader reporta progreso de 0.0 a 1.0
+00:02 +3: ImageUploader devuelve la URL pública del backend
+00:02 +3: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Con `aurora-api` corriendo, sube una imagen y mira la barra: `_progreso` debe ir de `0.0` a `1.0`. Debes ver: la respuesta `{"url": "https://.../imagenes/xxxx.jpg"}` en el log.
+2. Abre esa URL en el navegador. Debes ver: la imagen que subiste.
+3. **Si no ves eso:** el backend responde `413 Payload Too Large` → tu imagen no se comprimió (revisa el tema 2) o el servidor tiene el límite muy bajo. Responde `415 Unsupported Media Type` → faltó el `contentType` en el `MultipartFile`.
 
 ## Autoevaluación del capítulo
 
 Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
-id: fl23-capas
-pregunta: En aurora_app por capas, ¿qué capa NO debe depender de Flutter ni del backend?
-opciones:
-- La de presentación
-- [x] El dominio (entidades y casos de uso)
-- La de datos
-- La de red
-pista: El núcleo independiente del framework.
-paso: Presentación usa Flutter; datos usan red/BD.
-paso: El dominio queda limpio, para probarse y no atarse a Flutter.
+id: fl23-xfile
+pregunta: ¿Qué devuelve `pickImage(...)` cuando el usuario cierra el selector sin elegir nada?
+texto: null
+pista: No es un error: es una cancelación.
+paso: El usuario puede abrir el selector y arrepentirse.
+paso: En ese caso `pickImage` devuelve null; debes contemplarlo y no tratarlo como error.
 ```
 
 ```practica
-id: fl23-offline
-pregunta: Para que aurora_app funcione sin señal, aplica lo del módulo 7:
+id: fl23-comprimir
+pregunta: ¿Por qué conviene comprimir la imagen antes de subirla, en vez de mandar el archivo original?
 opciones:
-- No guardar nada
-- [x] Offline-first: leer/escribir en local (SQLite) y sincronizar al reconectar
-- Depender siempre de la red
-- Borrar datos al cerrar
-pista: Local primero, red después.
-paso: Depender de la red deja la app inútil sin cobertura.
-paso: Offline-first mantiene la app usable y sincroniza cuando vuelve la conexión.
+- Porque el original no se puede subir nunca
+- [x] Porque una foto de teléfono pesa varios MB y comprimir ahorra datos, tiempo y espacio en el servidor
+- Porque la compresión mejora la resolución
+- Porque image_picker lo exige
+pista: Piensa en los datos del usuario y en tu servidor.
+paso: Una foto moderna pesa entre 3 y 12 MB.
+paso: Comprimir a ~200–400 KB mantiene calidad suficiente y ahorra datos, tiempo y almacenamiento.
+```
+
+```practica
+id: fl23-multipart
+pregunta: ¿En qué formato se envía una imagen a una API HTTP (no como JSON)?
+texto: multipart/form-data
+pista: Es el mismo formato de un formulario HTML con input type=file.
+paso: El JSON sirve para texto y números, no para archivos binarios.
+paso: Los archivos viajan como multipart/form-data, con cada parte y su Content-Type; en Dio se arma con FormData y MultipartFile.
 ```

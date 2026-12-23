@@ -1,1199 +1,219 @@
-# Módulo 28: Proyecto final
+# Módulo 28: Subida de archivos con `MultipartFile`
 
-**Objetivo:** terminar `reparto-api` con el flujo completo de un domicilio (crear, listar, asignar y entregar pedidos) con seguridad, persistencia en PostgreSQL, un evento al entregar y una prueba de punta a punta; ver `./gradlew test` en verde, recorrer todo el flujo con `bootRun` y `curl`, y correr la aplicación como imagen Docker.
+**Objetivo:** que `reparto-api` reciba imágenes (la foto del comprobante de entrega, el avatar del conductor): recibir un archivo con `MultipartFile`, validarlo (tamaño y tipo), guardarlo en disco con un nombre seguro y servirlo de vuelta por una URL. Es la contraparte del backend para la subida que hace la app Flutter.
 
-**Punto de partida:** si vienes del capítulo 12, sigue con tu proyecto (los capítulos 13 a 26 usan proyectos o ejemplos aparte). Si empiezas aquí, descarga [`reparto-api-cap12.zip`](/starters/reparto-api-cap12.zip) (el proyecto al final del capítulo 12, compilado y comprobado), descomprímelo con `unzip reparto-api-cap12.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
-
-**Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (la base de datos de desarrollo y las pruebas lo usan). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los comandos desde la carpeta del proyecto.
+**Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (PostgreSQL de desarrollo). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los `curl` desde otra terminal.
 
 **Vienes de:** [Módulo 27: Migraciones de base de datos con Flyway](/curso/spring-boot/27).
 
+**Sigues con:** [Módulo 29: Consultas geoespaciales: encontrar lo más cercano con PostGIS](/curso/spring-boot/29).
+
+**Al terminar podrás:**
+- Recibir un archivo subido con `@RequestParam MultipartFile` en un endpoint `multipart/form-data`.
+- Rechazar archivos demasiado grandes o de un tipo no permitido, con un error claro.
+- Guardarlos en disco con un nombre único y seguro (sin que el usuario elija la ruta).
+- Servir la imagen de vuelta por una URL pública y enlazarla a un pedido.
+
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Recibir el archivo con `MultipartFile` · Experto · 30 min
 
 #### Explicación
 
-Desde el capítulo 6, `reparto-api` guarda pedidos y conductores en PostgreSQL (con Flyway y Docker Compose), protege sus endpoints con usuarios, roles y tokens JWT, y asigna conductores. Los capítulos 7 a 17 te mostraron herramientas para casos especiales (mensajería, lotes, GraphQL, WebFlux…); el proyecto final no las necesita todas. Lo que falta es cerrar el flujo: **entregar** el pedido, avisar con un **evento**, probarlo de punta a punta y empaquetarlo en **Docker**. Lo nuevo va resaltado.
-
-```mermaid
-flowchart LR
-    curl["curl con token"] --> ctrl["PedidoController<br/>PUT /entregar (nuevo)"]
-    ctrl --> svc["PedidoService"]
-    svc --> db[("PostgreSQL")]
-    svc -->|"PedidoEntregado (nuevo)"| aviso["AvisoDeEntrega<br/>SMS (nuevo)"]
-    prueba["FlujoCompletoTest (nuevo)"] -.-> ctrl
-    svc --> img["imagen Docker (nuevo)"]
-    classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class ctrl,aviso,prueba,img nuevo
-```
+Un archivo no llega como JSON: llega como `multipart/form-data`, el formato de un formulario con `<input type="file">` (el mismo que arma la app Flutter con `MultipartFile`). Spring lo expone como un `org.springframework.web.multipart.MultipartFile`, del que sacas el nombre original, el tipo y los bytes. Primero subimos el límite de tamaño por defecto (1 MB) a algo razonable para fotos.
 
 #### Ejemplos
 
 ```animacion
-sb18-donde-estamos
+sb28-recibir
 ```
 
-Más ejemplos, de a un escalón:
+Sube el límite en `src/main/resources/application.yml`:
 
-**Ejemplo 1 · El punto de partida: las pruebas en verde**
-
-Antes de cambiar nada, ejecuta todas las pruebas del proyecto. Las que usan la base de datos arrancan un PostgreSQL con Testcontainers, así que Docker debe estar encendido.
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 1m 42s
+```yaml
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
 ```
 
-Quince pruebas en verde: el dominio, el controlador con seguridad, el repositorio, el servicio contra PostgreSQL y el cifrado de claves. Es la foto de antes; al final del capítulo serán diecinueve.
-
-**Ejemplo 2 · Lo que ya hace la API**
-
-Arranca con el perfil `dev` (crea dos pedidos de ejemplo) y, en otra terminal, pide un token y lista los pedidos:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:13:58.036-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Started 
-2026-12-09T00:13:58.571-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Healthy 
-2026-12-09T00:14:09.230-05:00  INFO 18645 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 13.641 seconds (process running for 14.085)
-```
-
-```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null}]
-```
-
-Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las migraciones y arrancó. Los dos pedidos están en estado `CREADO`.
-
-#### Comprueba que funciona
-
-1. Con Docker encendido, ejecuta `./gradlew test` en la carpeta del proyecto. Debes ver: `BUILD SUCCESSFUL` y 15 líneas que terminan en `PASSED`.
-2. Ejecuta `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: una línea con `Started RepartoApiApplication`.
-3. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
-
-**Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
-
-### Tema 2: Entregar un pedido · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** el domiciliario solo puede marcar «entregado» un paquete que lleva en la moto. Entregar es una **transición de estado** con una regla: un pedido pasa a `ENTREGADO` solo si está `ASIGNADO`. Si no, se rechaza con **409 Conflict**: la petición es válida, pero choca con el estado actual.
-
-**Para qué sirve:** sin la regla, alguien podría «entregar» un pedido que nadie ha recogido, o entregarlo dos veces, y los reportes de Reparto mentirían. Poniéndola dentro de `Pedido`, ningún controlador ni servicio se la puede saltar.
-
-**Cómo se hace:** agregas el método `entregar()` a `Pedido` con su prueba, el método del servicio, el endpoint `PUT /pedidos/{id}/entregar` y, en `ManejadorDeErrores`, la traducción de `IllegalStateException` a un `ProblemDetail` con estado 409.
-
-#### Ejemplos
-
-```animacion
-sb18-entregar
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · La regla en el dominio, con su prueba**
-
-`src/main/java/co/reparto/api/pedido/Pedido.java`
+Controlador que recibe el archivo, en `ImagenController.java`:
 
 ```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import java.time.LocalDateTime;
-
-// Entidad JPA: encapsula estado y reglas de negocio del agregado
-@Entity
-@Table(name = "pedidos")
-public class Pedido {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    private String cliente;
-
-    private String direccion;
-
-    private int valor;
-
-    // Guarda el nombre del enum y no su índice para resistir reordenamientos
-    @Enumerated(EnumType.STRING)
-    private EstadoPedido estado;
-
-    private LocalDateTime creadoEn;
-
-    // Carga perezosa para evitar consultas extra de conductor si no se usa
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "conductor_id")
-    private Conductor conductor;
-
-    // Constructor sin argumentos exigido por JPA; protected impide usarlo fuera
-    protected Pedido() {
-    }
-
-    public Pedido(String cliente, String direccion, int valor, LocalDateTime creadoEn) {
-        this.cliente = cliente;
-        this.direccion = direccion;
-        this.valor = valor;
-        this.estado = EstadoPedido.CREADO;
-        this.creadoEn = creadoEn;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getCliente() {
-        return cliente;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public int getValor() {
-        return valor;
-    }
-
-    public EstadoPedido getEstado() {
-        return estado;
-    }
-
-    public LocalDateTime getCreadoEn() {
-        return creadoEn;
-    }
-
-    public Conductor getConductor() {
-        return conductor;
-    }
-
-    public void asignar(Conductor conductor) {
-        this.conductor = conductor;
-        this.estado = EstadoPedido.ASIGNADO;
-    }
-
-    public void entregar() {
-        // Invariante de dominio: protege la transición de estado dentro de la entidad
-        if (estado != EstadoPedido.ASIGNADO) {
-            throw new IllegalStateException("El pedido " + id + " está " + estado + " y solo se entrega si está ASIGNADO");
-        }
-        this.estado = EstadoPedido.ENTREGADO;
-    }
-}
-```
-
-`src/test/java/co/reparto/api/pedido/PedidoTest.java`
-
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.conductor.Conductor;
-import java.time.LocalDateTime;
-import org.junit.jupiter.api.Test;
-
-class PedidoTest {
-
-    private final LocalDateTime ahora = LocalDateTime.of(2026, 12, 8, 12, 30);
-
-    @Test
-    void unPedidoNuevoQuedaCreadoYSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.CREADO);
-        assertThat(pedido.getConductor()).isNull();
-    }
-
-    @Test
-    void asignarPoneElConductorYCambiaElEstado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        Conductor carlos = new Conductor("Carlos Rojas", "ABC123");
-
-        pedido.asignar(carlos);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(pedido.getConductor().getNombre()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void entregarUnPedidoAsignadoLoDejaEntregado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        pedido.asignar(new Conductor("Carlos Rojas", "ABC123"));
-
-        pedido.entregar();
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ENTREGADO);
-    }
-
-    @Test
-    void noSeEntregaUnPedidoSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThatThrownBy(pedido::entregar)
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("El pedido null está CREADO y solo se entrega si está ASIGNADO");
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.pedido.PedidoTest
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-BUILD SUCCESSFUL in 11s
-```
-
-Estas pruebas no necesitan Spring ni base de datos: corren en milisegundos. La segunda nueva comprueba el mensaje exacto (el `id` es `null` porque el pedido nunca se guardó).
-
-**Ejemplo 2 · El endpoint y el error 409**
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java`
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-// Por defecto las lecturas omiten dirty checking para mayor rendimiento
-@Transactional(readOnly = true)
-public class PedidoService {
-
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            // Desambigua qué implementación de Notificador inyectar
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-    }
-
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        // Usa Clock inyectado para poder fijar el tiempo en las pruebas
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    // Sobrescribe readOnly = true para persistir el cambio de estado al hacer commit
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
-        }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
-    }
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoController.java`
-
-```java
-package co.reparto.api.pedido;
-
-import jakarta.validation.Valid;
-import java.net.URI;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-// Expone recursos HTTP delegando toda regla de negocio al servicio
 @RestController
-@RequestMapping("/pedidos")
-public class PedidoController {
+@RequestMapping("/imagenes")
+public class ImagenController {
 
-    private final PedidoService servicio;
-
-    public PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
-    }
-
-    @GetMapping
-    public List<PedidoRespuesta> listar(@RequestParam(required = false) EstadoPedido estado) {
-        if (estado == null) {
-            return servicio.listar();
-        }
-        return servicio.listarPorEstado(estado);
-    }
-
-    @GetMapping("/pagina")
-    public Page<PedidoRespuesta> pagina(Pageable pagina) {
-        return servicio.listarPagina(pagina);
-    }
-
-    @GetMapping("/total")
-    public TotalPorEstado total(@RequestParam EstadoPedido estado) {
-        return servicio.totalPorEstado(estado);
-    }
-
-    @GetMapping("/{id}")
-    public PedidoRespuesta buscar(@PathVariable long id) {
-        return servicio.buscar(id);
-    }
-
-    @PostMapping
-    public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
-        PedidoRespuesta pedido = servicio.crear(datos);
-        // Devuelve 201 Created con la cabecera Location del nuevo recurso
-        return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
-    }
-
-    @PostMapping("/lote")
-    public List<PedidoRespuesta> crearVarios(@RequestBody List<CrearPedidoRequest> lote) {
-        return servicio.crearVarios(lote);
-    }
-
-    @PutMapping("/{id}/conductor/{conductorId}")
-    public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
-        return servicio.asignar(id, conductorId);
-    }
-
-    // Endpoint de transición de estado; retorna 409 si la regla de dominio falla
-    @PutMapping("/{id}/entregar")
-    public PedidoRespuesta entregar(@PathVariable long id) {
-        return servicio.entregar(id);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable long id) {
-        servicio.eliminar(id);
-        // Responde 204 sin cuerpo tras eliminar el recurso
-        return ResponseEntity.noContent().build();
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Map<String, Object> subir(@RequestParam("archivo") MultipartFile archivo) {
+        return Map.of(
+            "nombreOriginal", archivo.getOriginalFilename(),
+            "tipo", archivo.getContentType(),
+            "bytes", archivo.getSize()
+        );
     }
 }
 ```
 
-`src/main/java/co/reparto/api/error/ManejadorDeErrores.java`
-
-```java
-package co.reparto.api.error;
-
-import co.reparto.api.pedido.PedidoNoEncontradoException;
-import java.util.Map;
-import java.util.TreeMap;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ProblemDetail;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
-// Centraliza traducción de excepciones a ProblemDetail RFC 9457
-@RestControllerAdvice
-public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
-
-    @ExceptionHandler(PedidoNoEncontradoException.class)
-    public ProblemDetail pedidoNoEncontrado(PedidoNoEncontradoException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());
-        problema.setTitle("Pedido no encontrado");
-        return problema;
-    }
-
-    // Traduce violaciones de transición de estado a HTTP 409 Conflict
-    @ExceptionHandler(IllegalStateException.class)
-    public ProblemDetail estadoNoPermitido(IllegalStateException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
-        problema.setTitle("Cambio de estado no permitido");
-        return problema;
-    }
-
-    // Enriquece los errores de Bean Validation con mapa campo -> mensaje
-    @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException error,
-            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        Map<String, String> errores = new TreeMap<>();
-        error.getFieldErrors().forEach(campo -> errores.put(campo.getField(), campo.getDefaultMessage()));
-        ProblemDetail problema = error.getBody();
-        problema.setDetail("Los datos del pedido no son válidos");
-        problema.setProperty("errores", errores);
-        return handleExceptionInternal(error, problema, headers, status, request);
-    }
-}
+```bash
+curl -s -X POST localhost:8080/imagenes -F 'archivo=@comprobante.jpg'
 ```
-
-Con la aplicación corriendo y un conductor asignado al pedido 3 (el tema 5 muestra cómo crearlos), entrégalo dos veces:
 
 ```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
+{"nombreOriginal":"comprobante.jpg","tipo":"image/jpeg","bytes":31245}
 ```
-
-La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la excepción y el manejador la convierte en 409 con el mensaje en `detail`.
 
 #### Comprueba que funciona
 
-1. Guarda `Pedido.java` y `PedidoTest.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoTest`. Debes ver: 4 pruebas `PASSED`, entre ellas `noSeEntregaUnPedidoSinConductor()`.
-2. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
-3. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
+1. Crea una imagen de prueba (`curl -s -o comprobante.jpg https://picsum.photos/400`) o usa cualquier `.jpg`, y ejecuta el `curl -F` de arriba. Debes ver: el JSON con `nombreOriginal`, `tipo` y `bytes` reales.
+2. Prueba sin archivo: `curl -s -i -X POST localhost:8080/imagenes`. Debes ver: `HTTP/1.1 400` (falta el parámetro `archivo`).
+3. **Si no ves eso:** `415 Unsupported Media Type` → te faltó `-F` y mandaste JSON; `-F` pone el `Content-Type: multipart/form-data`. `413` → el archivo supera los 5 MB del `application.yml`.
 
-**Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
-
-### Tema 3: El evento PedidoEntregado · Intermedio · 20 min
+### Tema 2: Validar y guardar con un nombre seguro · Experto · 40 min
 
 #### Explicación
 
-**Qué es:** cuando el domiciliario entrega, suena una campana y quien necesite saberlo se entera (el cliente, la facturación). Un **evento de aplicación** es un record que el servicio publica con `ApplicationEventPublisher`; **@TransactionalEventListener** lo recibe solo si la transacción se confirmó.
-
-**Para qué sirve:** `PedidoService` no tiene que saber a quién avisar. Y como el aviso espera al commit, en Reparto nunca se manda un SMS de «entregado» para una entrega que la base de datos deshizo.
-
-**Cómo se hace:** creas el record `PedidoEntregado`, lo publicas en `entregar`, escribes el escuchador en el paquete `notificacion` y compruebas con `@RecordApplicationEvents` que el evento salió con los datos correctos.
+Nunca guardes el archivo con el nombre que mandó el usuario: podría ser `../../etc/passwd` (un ataque de *path traversal*) o chocar con otro archivo. Generas un nombre único (un UUID + la extensión), validas que el tipo sea una imagen y que el tamaño no sea cero, y lo escribes en una carpeta controlada.
 
 #### Ejemplos
 
 ```animacion
-sb18-evento
+sb28-guardar
 ```
 
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Publicar y escuchar**
-
-`src/main/java/co/reparto/api/pedido/PedidoEntregado.java`
+Servicio de almacenamiento, en `AlmacenImagenes.java`:
 
 ```java
-package co.reparto.api.pedido;
-
-/** Evento: un pedido acaba de entregarse. */
-public record PedidoEntregado(Long id, String cliente, String conductor) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb18-550 -->
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 @Service
-// Optimiza lecturas desactivando seguimiento de cambios en JPA
-@Transactional(readOnly = true)
-public class PedidoService {
+public class AlmacenImagenes {
 
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-    // Publica eventos de dominio sin acoplar PedidoService con notificadores
-    private final ApplicationEventPublisher eventos;
+    private static final Set<String> TIPOS = Set.of("image/jpeg", "image/png", "image/webp");
+    private final Path raiz = Paths.get("uploads");
 
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj, ApplicationEventPublisher eventos) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-        this.eventos = eventos;
+    public AlmacenImagenes() throws IOException {
+        Files.createDirectories(raiz);
     }
 
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        // Se entrega a listeners @TransactionalEventListener solo tras el commit
-        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getCliente(),
-                pedido.getConductor().getNombre()));
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        // Evita deleteById silencioso y garantiza respuesta 404 si no existe
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
+    public String guardar(MultipartFile archivo) throws IOException {
+        if (archivo.isEmpty()) {
+            throw new IllegalArgumentException("El archivo está vacío");
         }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
+        if (!TIPOS.contains(archivo.getContentType())) {
+            throw new IllegalArgumentException("Tipo no permitido: " + archivo.getContentType());
+        }
+        String ext = switch (archivo.getContentType()) {
+            case "image/png" -> ".png";
+            case "image/webp" -> ".webp";
+            default -> ".jpg";
+        };
+        String nombre = UUID.randomUUID() + ext;           // nombre único, nunca el del usuario
+        Path destino = raiz.resolve(nombre).normalize();
+        if (!destino.startsWith(raiz)) {                    // defensa contra path traversal
+            throw new IllegalArgumentException("Ruta inválida");
+        }
+        archivo.transferTo(destino);
+        return nombre;
     }
 }
 ```
 
-`src/main/java/co/reparto/api/notificacion/AvisoDeEntrega.java`
+```bash
+curl -s -X POST localhost:8080/imagenes -F 'archivo=@comprobante.jpg'
+curl -s -X POST localhost:8080/imagenes -F 'archivo=@notas.txt'
+```
+
+```salida
+{"url":"http://localhost:8080/imagenes/4f3c9b12-9c7e-4a1e-9b2a-3d8f1e7c0a55.jpg"}
+{"error":"Tipo no permitido: text/plain"}
+```
+
+#### Comprueba que funciona
+
+1. Sube un `.jpg` y mira la carpeta: `ls uploads/`. Debes ver: un archivo con nombre UUID (`4f3c9b12-....jpg`), no el nombre original.
+2. Intenta subir un `.txt`. Debes ver: `{"error":"Tipo no permitido: text/plain"}` y nada nuevo en `uploads/`.
+3. **Si no ves eso:** se guarda con el nombre original → no estás usando el UUID; revisa `nombre`. Guarda el `.txt` → el `Set TIPOS` no se está consultando antes de `transferTo`.
+
+### Tema 3: Servir la imagen y enlazarla al pedido · Experto · 35 min
+
+#### Explicación
+
+Guardar no basta: hay que poder **ver** la imagen por una URL y asociarla a algo (un pedido, un producto). Sirves la carpeta `uploads/` como recursos estáticos y guardas la URL en la columna del pedido, para que la app la muestre.
+
+#### Ejemplos
+
+```animacion
+sb28-servir
+```
+
+Exponer la carpeta y devolver la URL, en `ImagenController.java`:
 
 ```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoEntregado;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.event.TransactionalEventListener;
-
-// Escuchador desacoplado en el paquete notificacion
-@Component
-class AvisoDeEntrega {
-
-    private final Notificador notificador;
-
-    // Selecciona el canal SMS explícitamente entre los beans Notificador
-    AvisoDeEntrega(@Qualifier("notificadorSms") Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    // Solo envía el SMS si la transacción de entrega hizo commit exitosamente
-    @TransactionalEventListener
-    void alEntregar(PedidoEntregado evento) {
-        notificador.avisar(evento.cliente(),
-                "tu pedido " + evento.id() + " fue entregado por " + evento.conductor());
-    }
+@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+public Map<String, String> subir(@RequestParam("archivo") MultipartFile archivo) throws IOException {
+    String nombre = almacen.guardar(archivo);
+    String url = ServletUriComponentsBuilder.fromCurrentContextPath()
+        .path("/imagenes/").path(nombre).toUriString();
+    return Map.of("url", url);
 }
 ```
 
-Al entregar el pedido 3 (tema 5), el log de la aplicación muestra el SMS de creación y, después, el de entrega:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-**Ejemplo 2 · Probar que el evento sale**
-
-`@RecordApplicationEvents` guarda los eventos publicados durante cada prueba, y `ApplicationEvents` permite revisarlos:
-
-`src/test/java/co/reparto/api/pedido/PedidoServiceTest.java`
+Servir los archivos (en la clase de configuración web):
 
 ```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.TestcontainersConfiguration;
-import co.reparto.api.conductor.ConductorRespuesta;
-import co.reparto.api.conductor.ConductorService;
-import co.reparto.api.conductor.CrearConductorRequest;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
-
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
-@RecordApplicationEvents
-class PedidoServiceTest {
-
-    @Autowired
-    private ApplicationEvents eventos;
-
-    @Autowired
-    private PedidoService pedidos;
-
-    @Autowired
-    private ConductorService conductores;
-
-    @Test
-    void creaUnPedidoYLoEncuentraEnLaBase() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Ana Gómez", "Calle 80 # 15-20", 18000));
-
-        PedidoRespuesta leido = pedidos.buscar(creado.id());
-
-        assertThat(leido.cliente()).isEqualTo("Ana Gómez");
-        assertThat(leido.estado()).isEqualTo(EstadoPedido.CREADO);
-    }
-
-    @Test
-    void asignaUnConductor() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Luis Peña", "Carrera 7 # 72-10", 25000));
-        ConductorRespuesta carlos = conductores.crear(new CrearConductorRequest("Carlos Rojas", "ABC123"));
-
-        PedidoRespuesta asignado = pedidos.asignar(creado.id(), carlos.id());
-
-        assertThat(asignado.estado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(asignado.conductor()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void unPedidoQueNoExisteLanzaExcepcion() {
-        assertThatThrownBy(() -> pedidos.buscar(999))
-                .isInstanceOf(PedidoNoEncontradoException.class)
-                .hasMessage("No existe el pedido 999");
-    }
-
-    @Test
-    void entregarPublicaPedidoEntregado() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Marta Ríos", "Avenida 68 # 22-31", 15000));
-        ConductorRespuesta lucia = conductores.crear(new CrearConductorRequest("Lucía Mora", "XYZ789"));
-        pedidos.asignar(creado.id(), lucia.id());
-
-        PedidoRespuesta entregado = pedidos.entregar(creado.id());
-
-        assertThat(entregado.estado()).isEqualTo(EstadoPedido.ENTREGADO);
-        assertThat(eventos.stream(PedidoEntregado.class))
-                .containsExactly(new PedidoEntregado(creado.id(), "Marta Ríos", "Lucía Mora"));
-    }
+@Override
+public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    registry.addResourceHandler("/imagenes/**")
+            .addResourceLocations("file:uploads/");
 }
 ```
 
-```salida
-$ ./gradlew test
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-BUILD SUCCESSFUL in 56s
+```bash
+URL=$(curl -s -X POST localhost:8080/imagenes -F 'archivo=@comprobante.jpg' | sed 's/.*"url":"//;s/".*//')
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"
 ```
 
-`containsExactly` comprueba que hubo un solo `PedidoEntregado` y que trae el id, el cliente y el conductor correctos (los records se comparan por sus valores).
+```salida
+200 image/jpeg
+```
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test` con Docker encendido. Debes ver: `PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED`.
-2. Arranca la aplicación, asigna un conductor a un pedido y entrégalo. Debes ver en el log: `SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas` (con tu cliente, tu número de pedido y tu conductor).
-
-**Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
-
-### Tema 4: La prueba de punta a punta · Avanzado · 25 min
-
-#### Explicación
-
-**Qué es:** el ensayo general antes del estreno: todo el elenco, en el escenario real. Una **prueba de punta a punta** (end-to-end) arranca la aplicación completa en un puerto libre (`RANDOM_PORT`), con PostgreSQL de verdad en Testcontainers, y le habla por HTTP como lo haría un cliente.
-
-**Para qué sirve:** las pruebas de cada pieza no detectan que la seguridad bloquee un endpoint nuevo o que el JSON cambie de forma. Esta recorre el flujo de Reparto (token, conductor, pedido, asignar, entregar dos veces) y falla si cualquier eslabón se rompe.
-
-**Cómo se hace:** anotas la clase con `@SpringBootTest(webEnvironment = RANDOM_PORT)` y la configuración de Testcontainers, recibes el puerto con `@LocalServerPort` y usas `RestClient` con el token en cada petición.
-
-#### Ejemplos
-
-```animacion
-sb18-punta-a-punta
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · El flujo completo en una prueba**
-
-`defaultStatusHandler` evita que `RestClient` lance una excepción con el 409, para poder revisar el código de estado.
-
-`src/test/java/co/reparto/api/flujo/FlujoCompletoTest.java`
-
-```java
-package co.reparto.api.flujo;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
-import co.reparto.api.TestcontainersConfiguration;
-import java.util.Map;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Import;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.MediaType;
-import org.springframework.web.client.RestClient;
-
-/** Prueba de punta a punta: servidor real en un puerto libre, PostgreSQL en Testcontainers y HTTP de verdad. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Import(TestcontainersConfiguration.class)
-class FlujoCompletoTest {
-
-    @LocalServerPort
-    private int puerto;
-
-    @Test
-    void crearAsignarYEntregarUnPedido() {
-        RestClient sinToken = RestClient.create("http://localhost:" + puerto);
-        Map<?, ?> token = sinToken.post().uri("/token")
-                .headers(h -> h.setBasicAuth("admin", "admin123"))
-                .retrieve().body(Map.class);
-        RestClient api = RestClient.builder()
-                .baseUrl("http://localhost:" + puerto)
-                .defaultHeaders(h -> h.setBearerAuth((String) token.get("token")))
-                .defaultStatusHandler(HttpStatusCode::isError, (peticion, respuesta) -> { })
-                .build();
-
-        Map<?, ?> conductor = api.post().uri("/conductores").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("nombre", "Carlos Rojas", "placa", "ABC123"))
-                .retrieve().body(Map.class);
-        Map<?, ?> pedido = api.post().uri("/pedidos").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("cliente", "Ana Gómez", "direccion", "Calle 80 # 15-20", "valor", 18000))
-                .retrieve().body(Map.class);
-        Object id = pedido.get("id");
-
-        Map<?, ?> asignado = api.put().uri("/pedidos/{id}/conductor/{c}", id, conductor.get("id"))
-                .retrieve().body(Map.class);
-        Map<?, ?> entregado = api.put().uri("/pedidos/{id}/entregar", id).retrieve().body(Map.class);
-        var otraVez = api.put().uri("/pedidos/{id}/entregar", id).retrieve().toEntity(Map.class);
-
-        assertThat(pedido.get("estado")).isEqualTo("CREADO");
-        assertThat(asignado.get("estado")).isEqualTo("ASIGNADO");
-        assertThat(entregado.get("estado")).isEqualTo("ENTREGADO");
-        assertThat(entregado.get("conductor")).isEqualTo("Carlos Rojas");
-        assertThat(otraVez.getStatusCode().value()).isEqualTo(409);
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-**Ejemplo 2 · Toda la suite en verde**
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y la de punta a punta. Es la red de seguridad del proyecto final.
-
-#### Comprueba que funciona
-
-1. Con Docker encendido, ejecuta `./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest`. Debes ver: `FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED`.
-2. Ejecuta `./gradlew test`. Debes ver: 19 líneas `PASSED` y `BUILD SUCCESSFUL`.
-3. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
-
-**Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
-
-### Tema 5: Todo el flujo con bootRun y curl · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** después del ensayo, la función con público: tú haces de cliente con `curl`. Es el **recorrido manual** del flujo: pedir un token, crear un conductor, crear un pedido, asignarlo, entregarlo y consultar el resultado.
-
-**Para qué sirve:** ver con tus ojos cada respuesta JSON y cada línea del log ayuda a entender el sistema completo de Reparto, y es lo que harás cuando algo falle en producción y quieras reproducirlo.
-
-**Cómo se hace:** arrancas con el perfil `dev`, guardas el token en la variable `TOKEN` y mandas cada petición con `Authorization: Bearer $TOKEN`. El conductor lo crea `admin`, porque solo ADMIN puede hacerlo.
-
-#### Ejemplos
-
-```animacion
-sb18-flujo-curl
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Token, conductor y pedido**
-
-Con `./gradlew bootRun --args='--spring.profiles.active=dev'` corriendo:
-
-```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"nombre":"Carlos Rojas","placa":"ABC123"}' localhost:8080/conductores
-{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000}' localhost:8080/pedidos
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:12","conductor":null}
-```
-
-El conductor recibe el id 1 y el pedido el 3 (el perfil `dev` ya había creado el 1 y el 2).
-
-**Ejemplo 2 · Asignar, entregar y consultar**
-
-```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/conductor/1
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ASIGNADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
-$ curl -s -H "Authorization: Bearer $TOKEN" 'localhost:8080/pedidos?estado=ENTREGADO'
-[{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}]
-```
-
-Y el log de la aplicación cuenta lo mismo desde adentro:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entrega fue rechazada y el cliente recibió dos avisos.
-
-#### Comprueba que funciona
-
-1. Pide el token como `admin` y crea el conductor. Debes ver: `{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}`.
-2. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
-3. Entrégalo y consulta `/pedidos?estado=ENTREGADO`. Debes ver: una lista con un solo pedido, `"id":3` y `"estado":"ENTREGADO"`.
-
-**Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
-
-### Tema 6: La imagen Docker del proyecto · Intermedio · 25 min
-
-#### Explicación
-
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 17). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
-
-**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 16.
-
-**Cómo se hace:** construyes el jar y la imagen, creas la red, arrancas PostgreSQL con su nombre (`reparto-db`) y arrancas la aplicación pasándole `SPRING_DATASOURCE_URL`, el usuario y la clave. Después pruebas con `curl`.
-
-#### Ejemplos
-
-```animacion
-sb18-docker
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Construir la imagen**
-
-El mismo `Dockerfile` por capas del capítulo 17, en la raíz del proyecto:
-
-`Dockerfile`
-
-```dockerfile
-FROM eclipse-temurin:25-jre AS builder
-WORKDIR /builder
-COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-
-FROM eclipse-temurin:25-jre
-WORKDIR /application
-COPY --from=builder /builder/extracted/dependencies/ ./
-COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-COPY --from=builder /builder/extracted/application/ ./
-ENTRYPOINT ["java", "-jar", "application.jar"]
-```
-
-Construye el jar con `./gradlew bootJar` y después la imagen:
-
-```salida
-$ docker build --progress=plain -t reparto-api:final .
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre
-#5 [stage-1 2/6] WORKDIR /application
-#7 [builder 2/4] WORKDIR /builder
-#8 [builder 3/4] COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-#9 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#14 naming to docker.io/library/reparto-api:final done
-```
-
-**Ejemplo 2 · La base y la aplicación en la misma red**
-
-```salida
-$ docker network create reparto-red | cut -c1-12
-be0e37c5477f
-
-$ docker run -d --name reparto-db --network reparto-red -e POSTGRES_DB=reparto -e POSTGRES_USER=reparto -e POSTGRES_PASSWORD=reparto postgres:17-alpine | cut -c1-12
-9382bb746826
-
-$ docker run -d --name reparto-api --network reparto-red -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://reparto-db:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final | cut -c1-12
-97d15fcb2b16
-
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
-
-$ TOKEN=$(curl -s -u operador:operador123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8080/pedidos
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}
-$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}]
-```
-
-Flyway aplicó las tres migraciones en la base nueva y la API respondió con el usuario `operador`. Dentro de la red, `reparto-db` es el nombre del contenedor de PostgreSQL. Al terminar, bórralos con `docker rm -f reparto-api reparto-db` y `docker network rm reparto-red`.
-
-#### Comprueba que funciona
-
-1. Ejecuta `./gradlew bootJar` y `docker build --progress=plain -t reparto-api:final .`. Debes ver al final: `naming to docker.io/library/reparto-api:final done`.
-2. Crea la red, arranca `reparto-db` y `reparto-api` como en el ejemplo 2, y revisa `docker logs reparto-api`. Debes ver: `Successfully applied 3 migrations` y `Started RepartoApiApplication`.
-3. Pide un token como `operador` y crea un pedido. Debes ver: `"id":1,"cliente":"Ana Gómez"` con `"estado":"CREADO"`.
-
-**Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
-
-### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
-
-#### Explicación
-
-**Qué es:** mudarte y seguir dando la dirección de la casa vieja. Con `bootRun`, Docker Compose le decía a Spring dónde estaba PostgreSQL. Dentro del contenedor esa ayuda no existe y, además, **localhost** es el propio contenedor, no tu computador.
-
-**Para qué sirve reconocerlo:** es el primer error de casi todos al llevar Reparto a Docker. Aparece de dos formas: sin URL, **Failed to configure a DataSource**; con `localhost`, **Connection to localhost:5432 refused**.
-
-**Cómo se hace:** provocas los dos errores arrancando la imagen sin datos de conexión y luego con `localhost`, y los arreglas con la red de Docker y el nombre del contenedor de la base, como en el tema 6.
-
-#### Ejemplos
-
-```animacion
-sb18-error-docker
-```
-
-Más ejemplos, de a un escalón:
-
-**Ejemplo 1 · Sin datos de conexión**
-
-```salida
-$ docker run --name rapi-err reparto-api:final
-APPLICATION FAILED TO START
-***************************
-Description:
-Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
-Reason: Failed to determine a suitable driver class
-```
-
-El jar no trae `spring-boot-docker-compose` (es `developmentOnly`), así que nadie le dijo a Spring cuál es la URL de la base.
-
-**Ejemplo 2 · Con localhost**
-
-```salida
-$ docker run --name rapi-err2 -e SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final
-Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-```
-
-Ahora sí hay URL, pero `localhost` dentro del contenedor es el contenedor mismo, donde no hay ningún PostgreSQL. Flyway es el primero en intentar conectarse y falla.
-
-**Ejemplo 3 · El arreglo**
-
-La URL usa el nombre del contenedor de la base, `reparto-db`, y los dos contenedores están en la red `reparto-red`: es el ejemplo 2 del tema 6.
-
-```salida
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
-```
-
-Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos con seguridad, persistencia y eventos, tiene diecinueve pruebas en verde y corre en Docker.
-
-#### Comprueba que funciona
-
-1. Arranca la imagen sin variables con `docker run --name rapi-err reparto-api:final`. Debes ver: `APPLICATION FAILED TO START` y `Failed to configure a DataSource`.
-2. Arráncala con `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto`. Debes ver: `Connection to localhost:5432 refused`.
-3. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
-
-**Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
-
+1. Sube una imagen, copia la `url` de la respuesta y ábrela en el navegador. Debes ver: la imagen que subiste.
+2. Pide la URL con `curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"`. Debes ver: `200 image/jpeg`.
+3. **Si no ves eso:** `404` en la URL → el `addResourceHandler` no apunta a `file:uploads/`, o el nombre no coincide; `ls uploads/` para confirmar.
 
 ## Autoevaluación del capítulo
 
 Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
-id: sb27-integra
-pregunta: El proyecto final integra las piezas del curso. ¿Qué capa NO debe depender de Spring ni de la base de datos?
-opciones:
-- El controlador web
-- [x] El dominio (las reglas de negocio)
-- El adaptador de persistencia
-- La configuración
-pista: El núcleo se mantiene independiente del framework.
-paso: Controladores y adaptadores son infraestructura y sí usan Spring.
-paso: El dominio queda limpio, para probarse y evolucionar sin atarse al framework.
+id: sb28-multipart
+pregunta: ¿Con qué tipo de parámetro recibe Spring un archivo subido en un endpoint multipart?
+texto: MultipartFile
+pista: Es una interfaz de org.springframework.web.multipart.
+paso: Un archivo no llega como JSON sino como multipart/form-data.
+paso: Spring lo expone como MultipartFile, con getBytes(), getContentType() y getSize().
 ```
 
 ```practica
-id: sb27-stateless
-pregunta: Para que una API REST escale horizontalmente (varias instancias), conviene que sea...
+id: sb28-nombre
+pregunta: ¿Por qué NO debes guardar el archivo con el nombre que envió el usuario?
 opciones:
-- Con sesión guardada en memoria del servidor
-- [x] Stateless: no guardar estado de sesión en el servidor (p. ej. usar JWT)
-- Con una sola instancia
-- Sin seguridad
-pista: Si no hay estado pegado a una instancia, cualquier instancia atiende.
-paso: La sesión en memoria ata al usuario a una instancia concreta.
-paso: Sin estado (stateless), cualquier instancia atiende cualquier petición.
+- Porque es más lento
+- [x] Porque podría contener rutas como ../../ (path traversal) o chocar con otro archivo; por eso se genera un nombre único (UUID)
+- Porque Spring no lo permite
+- Porque el nombre original no tiene extensión
+pista: Piensa en seguridad y colisiones.
+paso: Un nombre controlado por el usuario puede intentar escribir fuera de la carpeta (../../).
+paso: Generas un UUID + extensión y validas que el destino esté dentro de la carpeta raíz.
+```
+
+```practica
+id: sb28-servir
+pregunta: Tras guardar la imagen, ¿qué devuelve normalmente la API para que la app pueda mostrarla?
+texto: la URL
+pista: No los bytes de vuelta, sino cómo encontrarla.
+paso: Guardar en disco no basta: la app necesita poder pedir la imagen.
+paso: La API devuelve la URL pública (p. ej. /imagenes/uuid.jpg) y la app la usa en un Image.network.
 ```

@@ -4,7 +4,7 @@
 
 **Vienes de:** [Módulo 26: Calidad automática: Spotless, Checkstyle y SonarQube en CI](/curso/spring-boot/26).
 
-**Sigues con:** [Módulo 28: Proyecto final](/curso/spring-boot/28).
+**Sigues con:** [Módulo 28: Subida de archivos con `MultipartFile`](/curso/spring-boot/28).
 
 ## Aprende construyendo
 

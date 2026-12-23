@@ -1202,13 +1202,54 @@
    "id": "23",
    "kind": "current",
    "title": null,
+   "topicCount": 3,
+   "topics": [
+    {
+     "title": "Elegir imagen de la cámara o la galería con image_picker y permisos",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 1,
+      "fragment": "tema-1-elegir-imagen-de-la-camara-o-la-galeria-con-image-picker-y-permisos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Previsualizar y comprimir antes de subir",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 2,
+      "fragment": "tema-2-previsualizar-y-comprimir-antes-de-subir"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Subir la imagen al backend con MultipartFile y progreso",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 3,
+      "fragment": "tema-3-subir-la-imagen-al-backend-con-multipartfile-y-progreso"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "kind": "current",
+   "title": null,
    "topicCount": 4,
    "topics": [
     {
      "title": "Ensamblaje en el Composition Root (AuroraBootstrapApp) sin bloquear el arranque",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "24",
       "order": 1,
       "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
      },
@@ -1219,7 +1260,7 @@
      "title": "Auditoría integral de calidad: análisis estático, suite 39/39, Profile y accesibilidad",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "24",
       "order": 2,
       "fragment": "tema-2-auditoria-integral-de-calidad-analisis-estatico-suite-39-39-profile-y-accesibilidad"
      },
@@ -1230,7 +1271,7 @@
      "title": "Documentación reproducible, ADR y pipeline CI/CD automático",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "24",
       "order": 3,
       "fragment": "tema-3-documentacion-reproducible-adr-y-pipeline-ci-cd-automatico"
      },
@@ -1241,7 +1282,7 @@
      "title": "Extensión práctica hacia el capstone FaroLogística 360",
      "status": "actual",
      "current": {
-      "module": "23",
+      "module": "24",
       "order": 4,
       "fragment": "tema-4-extension-practica-hacia-el-capstone-farologistica-360"
      },

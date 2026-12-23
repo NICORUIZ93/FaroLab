@@ -4666,6 +4666,20 @@
     ],
     "23": [
       {
+        "title": "Elegir imagen de la cámara o la galería con image_picker y permisos",
+        "fragment": "tema-1-elegir-imagen-de-la-camara-o-la-galeria-con-image-picker-y-permisos"
+      },
+      {
+        "title": "Previsualizar y comprimir antes de subir",
+        "fragment": "tema-2-previsualizar-y-comprimir-antes-de-subir"
+      },
+      {
+        "title": "Subir la imagen al backend con MultipartFile y progreso",
+        "fragment": "tema-3-subir-la-imagen-al-backend-con-multipartfile-y-progreso"
+      }
+    ],
+    "24": [
+      {
         "title": "Ensamblaje en el Composition Root (AuroraBootstrapApp) sin bloquear el arranque",
         "fragment": "tema-1-ensamblaje-en-el-composition-root-aurorabootstrapapp-sin-bloquear-el-arranque"
       },
@@ -7263,6 +7277,34 @@
       }
     ],
     "28": [
+      {
+        "title": "Recibir el archivo con MultipartFile",
+        "fragment": "tema-1-recibir-el-archivo-con-multipartfile"
+      },
+      {
+        "title": "Validar y guardar con un nombre seguro",
+        "fragment": "tema-2-validar-y-guardar-con-un-nombre-seguro"
+      },
+      {
+        "title": "Servir la imagen y enlazarla al pedido",
+        "fragment": "tema-3-servir-la-imagen-y-enlazarla-al-pedido"
+      }
+    ],
+    "29": [
+      {
+        "title": "PostGIS y la columna geography(Point)",
+        "fragment": "tema-1-postgis-y-la-columna-geography-point"
+      },
+      {
+        "title": "Medir la distancia real entre dos puntos",
+        "fragment": "tema-2-medir-la-distancia-real-entre-dos-puntos"
+      },
+      {
+        "title": "Listar los conductores cercanos, del más próximo al más lejano",
+        "fragment": "tema-3-listar-los-conductores-cercanos-del-mas-proximo-al-mas-lejano"
+      }
+    ],
+    "30": [
       {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"

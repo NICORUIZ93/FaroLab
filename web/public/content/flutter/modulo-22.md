@@ -4,7 +4,7 @@
 
 **Vienes de:** [Módulo 21: Notificaciones Push (FCM + Local Notifications) y Deep Linking nativo](/curso/flutter/21).
 
-**Sigues con:** [Módulo 23: Proyecto final integrador: `aurora_app` completa y puente hacia FaroLogística 360](/curso/flutter/23).
+**Sigues con:** [Módulo 23: Cámara, galería y subida de imágenes](/curso/flutter/23).
 
 ---
 

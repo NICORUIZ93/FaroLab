@@ -1,0 +1,196 @@
+# Módulo 29: Consultas geoespaciales: encontrar lo más cercano con PostGIS
+
+**Objetivo:** que `reparto-api` responda la pregunta clave de cualquier app con mapa: «¿qué conductores están cerca de este cliente?». Usarás **PostGIS** (la extensión geoespacial de PostgreSQL), guardarás coordenadas en una columna `geography(Point)`, medirás distancias reales en metros y ordenarás por cercanía con `ST_DWithin` y `ST_DistanceSphere`.
+
+**Para practicar:** `reparto-api` con PostgreSQL. Para este capítulo cambia la imagen de Docker a `postgis/postgis:16-3.4` (trae PostGIS listo); el resto del proyecto no cambia. Los `curl` van contra el endpoint; las consultas `SQL` las pruebas con `psql`.
+
+**Vienes de:** [Módulo 28: Subida de archivos con `MultipartFile`](/curso/spring-boot/28).
+
+**Sigues con:** [Módulo 30: Proyecto final](/curso/spring-boot/30).
+
+**Al terminar podrás:**
+- Activar PostGIS y entender qué es una columna `geography(Point, 4326)`.
+- Guardar la ubicación de conductores y clientes con longitud/latitud.
+- Medir la distancia real (en metros, sobre la curvatura de la Tierra) entre dos puntos.
+- Listar los conductores dentro de un radio y ordenarlos del más cercano al más lejano.
+
+## Aprende construyendo
+
+### Tema 1: PostGIS y la columna `geography(Point)` · Experto · 35 min
+
+#### Explicación
+
+Guardar `lat` y `lon` como dos `double` sueltos sirve para mostrar un punto, pero no para preguntar «¿cuáles están a menos de 3 km?»: tendrías que traer todos y calcular en Java. PostGIS añade un tipo `geography` que entiende la Tierra como una esfera y permite consultas de distancia **en la base de datos**, con índices. El sistema de referencia `4326` es el de GPS (grados de longitud y latitud, WGS84).
+
+#### Ejemplos
+
+```animacion
+sb29-postgis-columna
+```
+
+Migración Flyway `V7__conductores_ubicacion.sql` (del [capítulo 27](/curso/spring-boot/27)):
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+ALTER TABLE conductores
+    ADD COLUMN ubicacion geography(Point, 4326);
+
+-- La ubicación se arma con longitud y LUEGO latitud (orden X, Y)
+UPDATE conductores SET ubicacion = ST_MakePoint(-74.0817, 4.6097)::geography WHERE id = 1;
+UPDATE conductores SET ubicacion = ST_MakePoint(-74.0639, 4.6486)::geography WHERE id = 2;
+
+-- Índice espacial: hace que las búsquedas por cercanía sean rápidas
+CREATE INDEX idx_conductores_ubicacion ON conductores USING GIST (ubicacion);
+```
+
+```bash
+docker exec -it reparto-db psql -U postgres -d reparto -c "SELECT id, nombre, ST_AsText(ubicacion) FROM conductores WHERE id = 1;"
+```
+
+```salida
+ id |   nombre     |      st_astext
+----+--------------+----------------------
+  1 | Carlos Rojas | POINT(-74.0817 4.6097)
+```
+
+#### Comprueba que funciona
+
+1. Aplica la migración (`./gradlew bootRun` corre Flyway) y ejecuta el `psql` de arriba. Debes ver: `POINT(-74.0817 4.6097)` para Carlos Rojas.
+2. Confirma el índice: `\d conductores` en `psql` debe listar `idx_conductores_ubicacion ... gist (ubicacion)`.
+3. **Si no ves eso:** `type "geography" does not exist` → la imagen de Docker no es PostGIS; cámbiala a `postgis/postgis:16-3.4` y recrea el contenedor. Punto invertido (aparece en el mar) → pusiste latitud antes que longitud; el orden es `ST_MakePoint(lon, lat)`.
+
+### Tema 2: Medir la distancia real entre dos puntos · Experto · 35 min
+
+#### Explicación
+
+`ST_DistanceSphere(a, b)` devuelve la distancia en **metros** entre dos puntos sobre la esfera terrestre (la fórmula del *haversine*). Es lo que necesitas para decir «este conductor está a 1,4 km del cliente», no en línea de píxeles sino en metros reales.
+
+#### Ejemplos
+
+```animacion
+sb29-distancia
+```
+
+Cliente en la Plaza de Bolívar (`lon -74.0758, lat 4.5981`); distancia a cada conductor:
+
+```sql
+SELECT c.nombre,
+       ROUND(ST_DistanceSphere(
+           c.ubicacion::geometry,
+           ST_MakePoint(-74.0758, 4.5981)
+       )) AS metros
+FROM conductores c
+ORDER BY metros;
+```
+
+```bash
+docker exec -it reparto-db psql -U postgres -d reparto -f distancias.sql
+```
+
+```salida
+    nombre     | metros
+---------------+--------
+ Luis Mesa     |      0
+ Carlos Rojas  |   1446
+ Diego Peña    |   3581
+ Marta Ruiz    |   5768
+ Ana Gómez     |  12561
+```
+
+#### Comprueba que funciona
+
+1. Inserta los cinco conductores con sus coordenadas y corre la consulta. Debes ver: Carlos Rojas a **1446 m** y Diego Peña a **3581 m** del cliente (distancias reales verificadas con la fórmula del haversine).
+2. Mueve el cliente a la ubicación exacta de un conductor: su distancia debe dar `0`.
+3. **Si no ves eso:** todas las distancias enormes o iguales → invertiste lon/lat en el cliente; recuerda `ST_MakePoint(lon, lat)`. `function st_distancesphere does not exist` → la extensión PostGIS no está activa (tema 1).
+
+### Tema 3: Listar los conductores cercanos, del más próximo al más lejano · Experto · 40 min
+
+#### Explicación
+
+La consulta útil para la app combina tres cosas: filtrar por un radio (`ST_DWithin`, que aprovecha el índice GIST), calcular la distancia y ordenar por ella. La expones como un endpoint que la app Flutter llama con la ubicación del cliente.
+
+#### Ejemplos
+
+```animacion
+sb29-cercanos
+```
+
+Repositorio con consulta nativa, en `ConductorRepository.java`:
+
+```java
+public interface ConductorRepository extends JpaRepository<Conductor, Long> {
+
+    @Query(value = """
+        SELECT c.id, c.nombre,
+               ROUND(ST_DistanceSphere(c.ubicacion::geometry,
+                     ST_MakePoint(:lon, :lat))) AS metros
+        FROM conductores c
+        WHERE ST_DWithin(c.ubicacion,
+              ST_MakePoint(:lon, :lat)::geography, :radio)
+        ORDER BY metros
+        """, nativeQuery = true)
+    List<ConductorCercano> cercanos(double lon, double lat, double radio);
+}
+```
+
+Endpoint en `ConductorController.java`:
+
+```java
+@GetMapping("/conductores/cercanos")
+public List<ConductorCercano> cercanos(
+        @RequestParam double lon,
+        @RequestParam double lat,
+        @RequestParam(defaultValue = "3000") double radio) {
+    return repo.cercanos(lon, lat, radio);
+}
+```
+
+```bash
+curl -s 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'
+```
+
+```salida
+[{"id":5,"nombre":"Luis Mesa","metros":0},{"id":1,"nombre":"Carlos Rojas","metros":1446}]
+```
+
+#### Comprueba que funciona
+
+1. Llama al endpoint con radio `3000`. Debes ver: solo **Luis Mesa (0 m)** y **Carlos Rojas (1446 m)** — los que están dentro de 3 km, ordenados por cercanía.
+2. Sube el radio a `6000`. Debes ver: ahora aparece también **Diego Peña (3581 m)** y **Marta Ruiz (5768 m)**.
+3. **Si no ves eso:** devuelve todos sin filtrar → `ST_DWithin` necesita el tipo `geography` (sin `::geometry`) para que el radio se interprete en metros; revisa los casts.
+
+## Autoevaluación del capítulo
+
+Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
+
+```practica
+id: sb29-geography
+pregunta: ¿Qué extensión de PostgreSQL añade el tipo geography y las funciones de distancia?
+texto: PostGIS
+pista: Se activa con CREATE EXTENSION.
+paso: PostgreSQL por sí solo no entiende de distancias sobre la Tierra.
+paso: PostGIS añade el tipo geography, ST_DistanceSphere, ST_DWithin y los índices GIST.
+```
+
+```practica
+id: sb29-orden
+pregunta: Al crear un punto con ST_MakePoint, ¿en qué orden van las coordenadas?
+opciones:
+- Latitud y luego longitud
+- [x] Longitud y luego latitud (X, Y)
+- Da igual el orden
+- Primero la altitud
+pista: Es el orden X, Y de un plano.
+paso: Un punto es (X, Y); en geografía X es la longitud y Y la latitud.
+paso: Por eso ST_MakePoint(lon, lat); invertirlo coloca el punto en otro continente.
+```
+
+```practica
+id: sb29-dwithin
+pregunta: ¿Qué función filtra los registros que están dentro de un radio y aprovecha el índice espacial?
+texto: ST_DWithin
+pista: D de "distance within".
+paso: Calcular la distancia a todos y luego filtrar no usa el índice.
+paso: ST_DWithin(a, b, radio) sobre geography usa el índice GIST y filtra en metros antes de ordenar.
+```

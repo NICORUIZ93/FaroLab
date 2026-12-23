@@ -124,6 +124,8 @@ import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_
 import { SB25_MAPSTRUCT_IMPL, SB25_MAPSTRUCT_MAPPER, SB25_MAPSTRUCT_ORDEN, SB25_MAPSTRUCT_PORQUE, SB25_MAPSTRUCT_UNMAPPED } from './codigo-vivo/spring-boot-25-mapstruct';
 import { SB26_CALIDAD_CI, SB26_CALIDAD_VIVO, SB26_CHECKSTYLE, SB26_SONARQUBE, SB26_SPOTLESS } from './codigo-vivo/spring-boot-26-calidad';
 import { SB27_FLYWAY_VS_AUTODDL, SB27_FLYWAY_IDEMPOTENTE } from './codigo-vivo/spring-boot-27';
+import { SB28_RECIBIR, SB28_GUARDAR, SB28_SERVIR } from './codigo-vivo/spring-boot-28';
+import { SB29_POSTGIS_COLUMNA, SB29_DISTANCIA, SB29_CERCANOS } from './codigo-vivo/spring-boot-29';
 import { FL00_COLECCIONES_FUNCIONES, FL00_HOLA_DART, FL00_NULL_SAFETY, FL00_VARIABLES_FINAL } from './codigo-vivo/flutter-00';
 import { FL01_CONST_COPYWITH, FL01_FUTURE_ASYNC, FL01_PRIMERA_APP_SCAFFOLD, FL01_SEALED_SWITCH } from './codigo-vivo/flutter-01';
 import { FL02_CONSTRAINTS_EXPANDED, FL02_LAYOUT_BUILDER, FL02_LISTVIEW_BUILDER, FL02_TARJETA_PRODUCTO } from './codigo-vivo/flutter-02';
@@ -131,6 +133,7 @@ import { FL03_FORM_GLOBALKEY, FL03_LIFTING_STATE, FL03_SELECTOR_SETSTATE, FL03_S
 import { FL04_GO_ROUTER_RUTAS, FL04_PARAMETROS_SKU, FL04_REDIRECT_GUARD, FL04_STATEFUL_SHELL } from './codigo-vivo/flutter-04';
 import { FL05_ASYNC_NOTIFIER, FL05_NOTIFIER_INMUTABLE, FL05_PROVIDER_SCOPE, FL05_SELECT_REBUILDS } from './codigo-vivo/flutter-05';
 import { FL06_DIO_EXCEPTION_CANCEL, FL06_DIO_TIMEOUTS, FL06_FROM_JSON_SEGURO, FL06_INTERCEPTOR_AUTH } from './codigo-vivo/flutter-06';
+import { FL23_IMAGE_PICKER, FL23_COMPRIMIR, FL23_SUBIR_MULTIPART } from './codigo-vivo/flutter-23';
 import { FL07_OFFLINE_IDEMPOTENCY, FL07_SQLITE_MIGRACION, FL07_SQLITE_TRANSACCION, FL07_STORAGE_CRITERIO } from './codigo-vivo/flutter-07';
 import { FL08_ACCESIBILIDAD_SEMANTICS, FL08_COLOR_SCHEME_SEED, FL08_TEMA_OSCURO, FL08_THEME_EXTENSION } from './codigo-vivo/flutter-08';
 import { FL09_ANIMATED_SWITCHER_KEY, FL09_ANIMATION_CONTROLLER, FL09_HERO_TRANSITION, FL09_PROFILE_REPAINT } from './codigo-vivo/flutter-09';
@@ -1083,6 +1086,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb26-calidad-vivo': { title: ANIMATION_TITLES['sb26-calidad-vivo'], component: CodigoVivoComponent, inputs: { config: SB26_CALIDAD_VIVO } },
   'sb27-flyway-vs-autoddl': { title: ANIMATION_TITLES['sb27-flyway-vs-autoddl'], component: CodigoVivoComponent, inputs: { config: SB27_FLYWAY_VS_AUTODDL } },
   'sb27-flyway-idempotente': { title: ANIMATION_TITLES['sb27-flyway-idempotente'], component: CodigoVivoComponent, inputs: { config: SB27_FLYWAY_IDEMPOTENTE } },
+  'sb28-recibir': { title: ANIMATION_TITLES['sb28-recibir'], component: CodigoVivoComponent, inputs: { config: SB28_RECIBIR } },
+  'sb28-guardar': { title: ANIMATION_TITLES['sb28-guardar'], component: CodigoVivoComponent, inputs: { config: SB28_GUARDAR } },
+  'sb28-servir': { title: ANIMATION_TITLES['sb28-servir'], component: CodigoVivoComponent, inputs: { config: SB28_SERVIR } },
+  'sb29-postgis-columna': { title: ANIMATION_TITLES['sb29-postgis-columna'], component: CodigoVivoComponent, inputs: { config: SB29_POSTGIS_COLUMNA } },
+  'sb29-distancia': { title: ANIMATION_TITLES['sb29-distancia'], component: CodigoVivoComponent, inputs: { config: SB29_DISTANCIA } },
+  'sb29-cercanos': { title: ANIMATION_TITLES['sb29-cercanos'], component: CodigoVivoComponent, inputs: { config: SB29_CERCANOS } },
   'fl00-hola-dart': { title: ANIMATION_TITLES['fl00-hola-dart'], component: CodigoVivoComponent, inputs: { config: FL00_HOLA_DART } },
   'fl00-variables-final': { title: ANIMATION_TITLES['fl00-variables-final'], component: CodigoVivoComponent, inputs: { config: FL00_VARIABLES_FINAL } },
   'fl00-colecciones-funciones': { title: ANIMATION_TITLES['fl00-colecciones-funciones'], component: CodigoVivoComponent, inputs: { config: FL00_COLECCIONES_FUNCIONES } },
@@ -1111,6 +1120,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'fl06-interceptor-auth': { title: ANIMATION_TITLES['fl06-interceptor-auth'], component: CodigoVivoComponent, inputs: { config: FL06_INTERCEPTOR_AUTH } },
   'fl06-from-json-seguro': { title: ANIMATION_TITLES['fl06-from-json-seguro'], component: CodigoVivoComponent, inputs: { config: FL06_FROM_JSON_SEGURO } },
   'fl06-dio-exception-cancel': { title: ANIMATION_TITLES['fl06-dio-exception-cancel'], component: CodigoVivoComponent, inputs: { config: FL06_DIO_EXCEPTION_CANCEL } },
+  'fl23-image-picker': { title: ANIMATION_TITLES['fl23-image-picker'], component: CodigoVivoComponent, inputs: { config: FL23_IMAGE_PICKER } },
+  'fl23-comprimir': { title: ANIMATION_TITLES['fl23-comprimir'], component: CodigoVivoComponent, inputs: { config: FL23_COMPRIMIR } },
+  'fl23-subir-multipart': { title: ANIMATION_TITLES['fl23-subir-multipart'], component: CodigoVivoComponent, inputs: { config: FL23_SUBIR_MULTIPART } },
   'fl07-storage-criterio': { title: ANIMATION_TITLES['fl07-storage-criterio'], component: CodigoVivoComponent, inputs: { config: FL07_STORAGE_CRITERIO } },
   'fl07-sqlite-migracion': { title: ANIMATION_TITLES['fl07-sqlite-migracion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_MIGRACION } },
   'fl07-sqlite-transaccion': { title: ANIMATION_TITLES['fl07-sqlite-transaccion'], component: CodigoVivoComponent, inputs: { config: FL07_SQLITE_TRANSACCION } },
