@@ -19,6 +19,10 @@
         <button type="button" class="cc-btn cc-linkedin" (click)="openLinkedIn()" [disabled]="!isComplete()">
           Añadir a LinkedIn
         </button>
+        <a class="cc-btn" [routerLink]="['/verificar']"
+           [queryParams]="{ c: t.id, n: name().trim(), d: issueDate(), code: verificationCode() }">
+          Verificar
+        </a>
       </div>
     </div>
 

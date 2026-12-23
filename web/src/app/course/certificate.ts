@@ -6,6 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { findTrack } from '../course-data';
 import { ProgressService } from '../progress.service';
+import { certVerificationCode } from '../cert-code';
 
 const NAME_KEY = 'farolab-student-name';
 const CERT_DATE_PREFIX = 'farolab-cert-date-';
@@ -64,11 +65,17 @@ export class CertificateComponent {
   readonly verificationCode = computed(() => {
     const t = this.track();
     if (!t) return '';
-    const seed = `${t.id}|${this.name().trim().toLowerCase()}|${t.modules.length}|${this.issueDate()}`;
-    let h = 0;
-    for (let i = 0; i < seed.length; i++) { h = (h * 31 + seed.charCodeAt(i)) | 0; }
-    const base = Math.abs(h).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
-    return `FARO-${t.id.slice(0, 3).toUpperCase()}-${base}`;
+    return certVerificationCode(t.id, this.name(), t.modules.length, this.issueDate());
+  });
+
+  /** Enlace a la página de verificación con los datos precargados. */
+  readonly verifyPath = computed(() => {
+    const t = this.track();
+    if (!t) return '/verificar';
+    const p = new URLSearchParams({
+      c: t.id, n: this.name().trim(), d: this.issueDate(), code: this.verificationCode(),
+    });
+    return `/verificar?${p.toString()}`;
   });
 
   readonly displayName = computed(() => this.name().trim() || 'Nombre del estudiante');
@@ -86,7 +93,7 @@ export class CertificateComponent {
       issueYear: year ?? '',
       issueMonth: String(Number(month ?? 0)),
       certId: this.verificationCode(),
-      certUrl: `https://d4jurya40mi1o.cloudfront.net/curso/${t.id}/certificado`,
+      certUrl: `https://d4jurya40mi1o.cloudfront.net${this.verifyPath()}`,
     });
     return `https://www.linkedin.com/profile/add?${params.toString()}`;
   });

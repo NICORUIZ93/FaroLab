@@ -1,0 +1,43 @@
+<div class="verify-page">
+  <a class="vp-back" routerLink="/">← Volver al inicio</a>
+  <h1>Verificar un certificado</h1>
+  <p class="vp-sub">Introduce los datos del certificado y su código. El código <b>FARO-…</b> se calcula a partir del curso, el nombre y la fecha, así que esta página confirma si el código es <b>consistente</b> con esos datos.</p>
+
+  <div class="vp-result" *ngIf="status() !== 'idle'"
+       [class.is-ok]="status() === 'ok'" [class.is-bad]="status() !== 'ok'">
+    @if (status() === 'ok') {
+      <strong>✓ Certificado consistente</strong>
+      <p>El código corresponde a <b>{{ name().trim() }}</b> por el curso <b>{{ courseName() }}</b>, emitido el {{ dateLabel() }}.</p>
+    } @else if (status() === 'unknown-course') {
+      <strong>✗ Curso no reconocido</strong>
+      <p>Selecciona un curso válido de la lista.</p>
+    } @else {
+      <strong>✗ El código no coincide</strong>
+      <p>Los datos y el código no concuerdan. Revisa el nombre, el curso, la fecha y el código tal como aparecen en el certificado.</p>
+    }
+  </div>
+
+  <form class="vp-form" (submit)="$event.preventDefault()">
+    <label>
+      <span>Nombre en el certificado</span>
+      <input type="text" [ngModel]="name()" (ngModelChange)="name.set($event)" name="n" placeholder="Nombre completo" />
+    </label>
+    <label>
+      <span>Curso</span>
+      <select [ngModel]="trackId()" (ngModelChange)="trackId.set($event)" name="c">
+        <option value="">Selecciona un curso…</option>
+        <option *ngFor="let t of tracks" [value]="t.id">{{ t.name }}</option>
+      </select>
+    </label>
+    <label>
+      <span>Fecha de emisión</span>
+      <input type="date" [ngModel]="date()" (ngModelChange)="date.set($event)" name="d" />
+    </label>
+    <label>
+      <span>Código de verificación</span>
+      <input type="text" [ngModel]="code()" (ngModelChange)="code.set($event)" name="code" placeholder="FARO-XXX-XXXXXX" autocapitalize="characters" />
+    </label>
+  </form>
+
+  <p class="vp-note">Nota: esta comprobación valida la coherencia del código con los datos (detecta alteraciones). No es un registro central de matrícula.</p>
+</div>

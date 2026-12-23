@@ -34,6 +34,11 @@ export const routes: Routes = [
     loadComponent: () => import('./catalog/review-page').then(m => m.ReviewPageComponent),
   },
   {
+    path: 'verificar',
+    title: 'Verificar certificado · FaroLab',
+    loadComponent: () => import('./catalog/verify-page').then(m => m.VerifyPageComponent),
+  },
+  {
     path: 'temario/:stackId',
     loadComponent: () => import('./catalog/curriculum-library').then(m => m.CurriculumStackComponent),
   },
