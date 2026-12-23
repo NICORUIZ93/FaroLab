@@ -148,7 +148,7 @@
 .cv-code ::ng-deep .tok-string { color: #a5e07a; }
 .cv-code ::ng-deep .tok-number { color: #f7a76c; }
 .cv-code ::ng-deep .tok-fn { color: #82aaff; }
-.cv-code ::ng-deep .tok-comment { color: #6b7a90; font-style: italic; }
+.cv-code ::ng-deep .tok-comment { color: #8591a5; font-style: italic; }
 // Clases para las vistas previas de los capítulos 4 a 7 de Angular (anim-cap04.ts … anim-cap07.ts).
 // Van al final de src/app/animations/codigo-vivo/codigo-vivo.scss. Llevan ::ng-deep como las
 // demás clases de ese archivo: la página de ejemplo se pinta con [innerHTML] y el sanitizador

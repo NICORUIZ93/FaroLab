@@ -937,7 +937,7 @@
   background: color-mix(in srgb, var(--code-text) 5%, var(--code-bg));
   font: 400 12px/1.3 $sans;
 }
-.lesson-markdown ::ng-deep .code-example-number { color: $p; font: 700 11.5px/1.3 $mono; white-space: nowrap; }
+.lesson-markdown ::ng-deep .code-example-number { color: #8fb4ff; font: 700 11.5px/1.3 $mono; white-space: nowrap; }
 .lesson-markdown ::ng-deep .code-example-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--code-text); font: 500 12px $mono; }
 .lesson-markdown ::ng-deep .code-example-language {
   padding: 2px 8px;

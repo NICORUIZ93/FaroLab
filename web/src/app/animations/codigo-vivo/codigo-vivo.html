@@ -6,7 +6,7 @@
           <span class="cv-tab" role="listitem" [class.active]="name === step().active">{{ name }}</span>
         }
       </div>
-      <pre class="cv-code" [attr.aria-label]="'Contenido de ' + step().active"><code>@for (line of lines(); track $index) {<span class="cv-line" [class.changed]="line.changed"><span class="cv-n" aria-hidden="true">{{ isTerminal() ? '' : line.n }}</span>@if (line.edit) {<span class="cv-text">{{ line.edit.prefix }}<input class="cv-input" type="text" [value]="value()" (input)="onInput($event)" [attr.maxlength]="step().edit?.maxLength ?? 40" [attr.aria-label]="step().edit?.label" [style.width.ch]="value().length + 1" spellcheck="false" autocomplete="off" />{{ line.edit.suffix }}</span>} @else if (isTerminal()) {<span class="cv-text">{{ clean(line.text) }}</span>} @else {<span class="cv-text" [innerHTML]="line.html"></span>}</span>}</code></pre>
+      <pre class="cv-code" tabindex="0" [attr.aria-label]="'Contenido de ' + step().active"><code>@for (line of lines(); track $index) {<span class="cv-line" [class.changed]="line.changed"><span class="cv-n" aria-hidden="true">{{ isTerminal() ? '' : line.n }}</span>@if (line.edit) {<span class="cv-text">{{ line.edit.prefix }}<input class="cv-input" type="text" [value]="value()" (input)="onInput($event)" [attr.maxlength]="step().edit?.maxLength ?? 40" [attr.aria-label]="step().edit?.label" [style.width.ch]="value().length + 1" spellcheck="false" autocomplete="off" />{{ line.edit.suffix }}</span>} @else if (isTerminal()) {<span class="cv-text">{{ clean(line.text) }}</span>} @else {<span class="cv-text" [innerHTML]="line.html"></span>}</span>}</code></pre>
     </div>
 
     @if (step().captura; as cap) {

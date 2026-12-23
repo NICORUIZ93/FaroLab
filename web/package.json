@@ -49,6 +49,7 @@
     "@angular/compiler-cli": "^21.2.0",
     "@playwright/test": "^1.58.2",
     "@vitest/coverage-v8": "4.1.8",
+    "axe-core": "^4.10.2",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
