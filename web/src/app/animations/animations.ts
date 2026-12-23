@@ -124,8 +124,8 @@ import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_
 import { SB25_MAPSTRUCT_IMPL, SB25_MAPSTRUCT_MAPPER, SB25_MAPSTRUCT_ORDEN, SB25_MAPSTRUCT_PORQUE, SB25_MAPSTRUCT_UNMAPPED } from './codigo-vivo/spring-boot-25-mapstruct';
 import { SB26_CALIDAD_CI, SB26_CALIDAD_VIVO, SB26_CHECKSTYLE, SB26_SONARQUBE, SB26_SPOTLESS } from './codigo-vivo/spring-boot-26-calidad';
 import { SB27_FLYWAY_VS_AUTODDL, SB27_FLYWAY_IDEMPOTENTE } from './codigo-vivo/spring-boot-27';
-import { SB28_RECIBIR, SB28_GUARDAR, SB28_SERVIR } from './codigo-vivo/spring-boot-28';
-import { SB29_POSTGIS_COLUMNA, SB29_DISTANCIA, SB29_CERCANOS } from './codigo-vivo/spring-boot-29';
+import { SB28_RECIBIR, SB28_GUARDAR, SB28_SERVIR, SB28_VARIOS, SB28_LIMITES, SB28_DESCARGAR } from './codigo-vivo/spring-boot-28';
+import { SB29_POSTGIS_COLUMNA, SB29_DISTANCIA, SB29_CERCANOS, SB29_INDICE, SB29_AREA, SB29_KNN } from './codigo-vivo/spring-boot-29';
 import { FL00_COLECCIONES_FUNCIONES, FL00_HOLA_DART, FL00_NULL_SAFETY, FL00_VARIABLES_FINAL } from './codigo-vivo/flutter-00';
 import { FL01_CONST_COPYWITH, FL01_FUTURE_ASYNC, FL01_PRIMERA_APP_SCAFFOLD, FL01_SEALED_SWITCH } from './codigo-vivo/flutter-01';
 import { FL02_CONSTRAINTS_EXPANDED, FL02_LAYOUT_BUILDER, FL02_LISTVIEW_BUILDER, FL02_TARJETA_PRODUCTO } from './codigo-vivo/flutter-02';
@@ -1092,6 +1092,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb29-postgis-columna': { title: ANIMATION_TITLES['sb29-postgis-columna'], component: CodigoVivoComponent, inputs: { config: SB29_POSTGIS_COLUMNA } },
   'sb29-distancia': { title: ANIMATION_TITLES['sb29-distancia'], component: CodigoVivoComponent, inputs: { config: SB29_DISTANCIA } },
   'sb29-cercanos': { title: ANIMATION_TITLES['sb29-cercanos'], component: CodigoVivoComponent, inputs: { config: SB29_CERCANOS } },
+  'sb28-varios': { title: ANIMATION_TITLES['sb28-varios'], component: CodigoVivoComponent, inputs: { config: SB28_VARIOS } },
+  'sb28-limites': { title: ANIMATION_TITLES['sb28-limites'], component: CodigoVivoComponent, inputs: { config: SB28_LIMITES } },
+  'sb28-descargar': { title: ANIMATION_TITLES['sb28-descargar'], component: CodigoVivoComponent, inputs: { config: SB28_DESCARGAR } },
+  'sb29-indice': { title: ANIMATION_TITLES['sb29-indice'], component: CodigoVivoComponent, inputs: { config: SB29_INDICE } },
+  'sb29-area': { title: ANIMATION_TITLES['sb29-area'], component: CodigoVivoComponent, inputs: { config: SB29_AREA } },
+  'sb29-knn': { title: ANIMATION_TITLES['sb29-knn'], component: CodigoVivoComponent, inputs: { config: SB29_KNN } },
   'fl00-hola-dart': { title: ANIMATION_TITLES['fl00-hola-dart'], component: CodigoVivoComponent, inputs: { config: FL00_HOLA_DART } },
   'fl00-variables-final': { title: ANIMATION_TITLES['fl00-variables-final'], component: CodigoVivoComponent, inputs: { config: FL00_VARIABLES_FINAL } },
   'fl00-colecciones-funciones': { title: ANIMATION_TITLES['fl00-colecciones-funciones'], component: CodigoVivoComponent, inputs: { config: FL00_COLECCIONES_FUNCIONES } },

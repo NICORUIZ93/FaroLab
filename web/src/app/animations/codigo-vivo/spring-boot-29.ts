@@ -89,3 +89,45 @@ export const SB29_CERCANOS: LiveCodeConfig = {
     },
   ],
 };
+
+export const SB29_INDICE: LiveCodeConfig = {
+  title: 'Spring M29: el índice GIST y por qué acelera',
+  steps: [
+    { caption: 'Error típico: creer que ST_DWithin siempre es rápido. Sin índice, revisa toda la tabla.',
+      files: [{ name: 'sin-indice.sql', code: "-- \u2718 Sin indice GIST sobre ubicacion\nEXPLAIN ANALYZE\nSELECT * FROM conductores\nWHERE ST_DWithin(ubicacion, :punto, 3000);" }],
+      active: 'sin-indice.sql',
+      output: { cmd: 'EXPLAIN ANALYZE', lines: ['\u2718 Seq Scan on conductores (recorre las 10 000 filas)'] } },
+    { caption: 'Solución: con el índice GIST, el plan usa un Index Scan y filtra por caja antes de medir.',
+      files: [{ name: 'con-indice.sql', code: "CREATE INDEX idx_ubic ON conductores USING GIST (ubicacion);\nEXPLAIN ANALYZE\nSELECT * FROM conductores\nWHERE ST_DWithin(ubicacion, :punto, 3000);" }],
+      active: 'con-indice.sql',
+      output: { cmd: 'EXPLAIN ANALYZE', lines: ['\u2714 Index Scan using idx_ubic (solo las candidatas cercanas)'] } },
+  ],
+};
+
+export const SB29_AREA: LiveCodeConfig = {
+  title: 'Spring M29: filtrar por un área (polígono)',
+  steps: [
+    { caption: 'Necesidad: no "a X metros de un punto" sino "dentro de esta zona de reparto".',
+      files: [{ name: 'radio.sql', code: "-- Un radio es un circulo; una zona real es un poligono\nST_DWithin(ubicacion, :centro, 3000)" }],
+      active: 'radio.sql',
+      output: { cmd: 'Zona de reparto irregular', lines: ['Un circulo no describe un barrio'] } },
+    { caption: 'Solución: ST_Within con un polígono (la zona) definido por sus vértices.',
+      files: [{ name: 'zona.sql', code: "SELECT nombre FROM conductores\nWHERE ST_Within(\n  ubicacion::geometry,\n  ST_GeomFromText('POLYGON((-74.09 4.59,-74.06 4.59,-74.06 4.62,-74.09 4.62,-74.09 4.59))', 4326)\n);" }],
+      active: 'zona.sql',
+      output: { cmd: 'psql -f zona.sql', lines: ['\u2714 Carlos Rojas', '   Luis Mesa  (solo los dentro del poligono)'] } },
+  ],
+};
+
+export const SB29_KNN: LiveCodeConfig = {
+  title: 'Spring M29: los N más cercanos con el operador <->',
+  steps: [
+    { caption: 'Error típico: calcular la distancia a todos y ordenar. No aprovecha el índice para el "top N".',
+      files: [{ name: 'orden.sql', code: "-- \u2718 Ordena todas las filas por distancia\nSELECT nombre FROM conductores\nORDER BY ST_DistanceSphere(ubicacion::geometry, :punto)\nLIMIT 3;" }],
+      active: 'orden.sql',
+      output: { cmd: 'con muchas filas', lines: ['\u2718 Calcula la distancia a todas antes de limitar'] } },
+    { caption: 'Solución: el operador KNN <-> usa el índice GIST para traer los N más cercanos directo.',
+      files: [{ name: 'knn.sql', code: "SELECT nombre\nFROM conductores\nORDER BY ubicacion <-> :punto\nLIMIT 3;" }],
+      active: 'knn.sql',
+      output: { cmd: 'EXPLAIN: Index Scan (KNN)', lines: ['\u2714 Luis Mesa, Carlos Rojas, Diego Pe\u00f1a (los 3 mas cercanos, via indice)'] } },
+  ],
+};

@@ -2254,7 +2254,7 @@
    "id": "28",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Recibir el archivo con MultipartFile",
@@ -2288,6 +2288,39 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Subir varios archivos a la vez",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 4,
+      "fragment": "tema-4-subir-varios-archivos-a-la-vez"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Límites de tamaño y errores claros",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 5,
+      "fragment": "tema-5-limites-de-tamano-y-errores-claros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Descargar con el nombre y tipo correctos",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 6,
+      "fragment": "tema-6-descargar-con-el-nombre-y-tipo-correctos"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -2295,7 +2328,7 @@
    "id": "29",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
      "title": "PostGIS y la columna geography(Point)",
@@ -2326,6 +2359,39 @@
       "module": "29",
       "order": 3,
       "fragment": "tema-3-listar-los-conductores-cercanos-del-mas-proximo-al-mas-lejano"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El índice GIST y por qué acelera",
+     "status": "actual",
+     "current": {
+      "module": "29",
+      "order": 4,
+      "fragment": "tema-4-el-indice-gist-y-por-que-acelera"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Filtrar por un área, no solo por radio",
+     "status": "actual",
+     "current": {
+      "module": "29",
+      "order": 5,
+      "fragment": "tema-5-filtrar-por-un-area-no-solo-por-radio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Los N más cercanos con el operador <-> (KNN)",
+     "status": "actual",
+     "current": {
+      "module": "29",
+      "order": 6,
+      "fragment": "tema-6-los-n-mas-cercanos-con-el-operador-knn"
      },
      "sources": [],
      "courseSources": []

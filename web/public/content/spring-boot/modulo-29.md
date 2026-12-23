@@ -160,6 +160,118 @@ curl -s 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'
 2. Sube el radio a `6000`. Debes ver: ahora aparece también **Diego Peña (3581 m)** y **Marta Ruiz (5768 m)**.
 3. **Si no ves eso:** devuelve todos sin filtrar → `ST_DWithin` necesita el tipo `geography` (sin `::geometry`) para que el radio se interprete en metros; revisa los casts.
 
+### Tema 4: El índice GIST y por qué acelera · Experto · 30 min
+
+#### Explicación
+
+`ST_DWithin` no es mágico: sin un **índice espacial GIST**, PostgreSQL recorre toda la tabla (Seq Scan) midiendo distancia a cada fila. El índice GIST organiza los puntos por regiones, así que primero descarta por «caja» y solo mide los pocos candidatos cercanos. Se comprueba con `EXPLAIN ANALYZE`.
+
+#### Ejemplos
+
+```animacion
+sb29-indice
+```
+
+```sql
+CREATE INDEX IF NOT EXISTS idx_conductores_ubicacion ON conductores USING GIST (ubicacion);
+
+EXPLAIN ANALYZE
+SELECT nombre FROM conductores
+WHERE ST_DWithin(ubicacion, ST_MakePoint(-74.0758, 4.5981)::geography, 3000);
+```
+
+```bash
+docker exec -it reparto-db psql -U postgres -d reparto -f plan.sql
+```
+
+```salida
+Index Scan using idx_conductores_ubicacion on conductores
+  Index Cond: (ubicacion && ...)
+  Rows Removed by Filter: 2
+Planning Time: 0.2 ms
+Execution Time: 0.4 ms
+```
+
+#### Comprueba que funciona
+
+1. Corre el `EXPLAIN ANALYZE` con el índice creado. Debes ver: **Index Scan** (no `Seq Scan`).
+2. Borra el índice (`DROP INDEX idx_conductores_ubicacion;`) y repite: ahora aparece `Seq Scan`.
+3. **Si no ves eso:** sigue en `Seq Scan` con el índice creado → la tabla es tan pequeña que el planificador prefiere escanear; prueba con más filas o `SET enable_seqscan = off;` para comprobarlo.
+
+### Tema 5: Filtrar por un área, no solo por radio · Experto · 30 min
+
+#### Explicación
+
+«A 3 km de un punto» es un círculo (`ST_DWithin`). Pero una **zona de reparto** real es un polígono irregular (un barrio, una comuna). Para «¿qué conductores están dentro de esta zona?» se usa `ST_Within` con un polígono definido por sus vértices.
+
+#### Ejemplos
+
+```animacion
+sb29-area
+```
+
+```sql
+SELECT nombre FROM conductores
+WHERE ST_Within(
+  ubicacion::geometry,
+  ST_GeomFromText('POLYGON((-74.09 4.59,-74.06 4.59,-74.06 4.62,-74.09 4.62,-74.09 4.59))', 4326)
+);
+```
+
+```bash
+docker exec -it reparto-db psql -U postgres -d reparto -f zona.sql
+```
+
+```salida
+   nombre
+--------------
+ Carlos Rojas
+ Luis Mesa
+```
+
+#### Comprueba que funciona
+
+1. Define el polígono de una zona y corre la consulta. Debes ver: solo los conductores **dentro** de esos vértices.
+2. Mueve un vértice para encoger la zona: alguno debería dejar de aparecer.
+3. **Si no ves eso:** error de geometría → el polígono debe **cerrarse** (el último punto igual al primero) y llevar el SRID `4326`.
+
+### Tema 6: Los N más cercanos con el operador `<->` (KNN) · Experto · 30 min
+
+#### Explicación
+
+Para «los 3 conductores más cercanos», ordenar toda la tabla por distancia y luego `LIMIT 3` no aprovecha el índice. PostGIS tiene el operador **KNN** `<->` que, combinado con `ORDER BY ... LIMIT`, usa el índice GIST para traer directamente los más cercanos: es la consulta que de verdad escala para una app tipo Uber.
+
+#### Ejemplos
+
+```animacion
+sb29-knn
+```
+
+```sql
+SELECT nombre
+FROM conductores
+ORDER BY ubicacion <-> ST_MakePoint(-74.0758, 4.5981)::geography
+LIMIT 3;
+```
+
+```bash
+docker exec -it reparto-db psql -U postgres -d reparto -f knn.sql
+```
+
+```salida
+   nombre
+--------------
+ Luis Mesa
+ Carlos Rojas
+ Diego Peña
+```
+
+#### Comprueba que funciona
+
+1. Pide los 3 más cercanos con `<->` y `LIMIT 3`. Debes ver: los tres en orden de cercanía (Luis Mesa, Carlos Rojas, Diego Peña con los datos del tema 3).
+2. `EXPLAIN` sobre esa consulta: debe usar el índice GIST (Index Scan KNN).
+3. **Si no ves eso:** usa `Seq Scan` → asegúrate de ordenar por el operador `<->` (no por `ST_Distance...`) y de tener el índice GIST.
+
 ## Autoevaluación del capítulo
 
 Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
@@ -193,4 +305,26 @@ texto: ST_DWithin
 pista: D de "distance within".
 paso: Calcular la distancia a todos y luego filtrar no usa el índice.
 paso: ST_DWithin(a, b, radio) sobre geography usa el índice GIST y filtra en metros antes de ordenar.
+```
+
+```practica
+id: sb29-indice-q
+pregunta: ¿Qué tipo de índice hace que las búsquedas por cercanía sean rápidas en PostGIS?
+opciones:
+- [x] GIST
+- B-Tree
+- Hash
+- Ninguno, siempre es rápido
+pista: Es el que organiza puntos por regiones.
+paso: Sin índice, PostgreSQL recorre toda la tabla (Seq Scan) midiendo distancia a cada fila.
+paso: Un índice GIST organiza los puntos por regiones, así el plan usa Index Scan y solo mide los cercanos.
+```
+
+```practica
+id: sb29-knn-q
+pregunta: ¿Qué operador de PostGIS trae los N más cercanos aprovechando el índice?
+texto: <->
+pista: Dos símbolos y una flecha; se usa en ORDER BY.
+paso: Ordenar por ST_Distance y luego LIMIT calcula la distancia a todas las filas.
+paso: El operador `<->` en ORDER BY ... LIMIT aprovecha el índice GIST para traer los N más cercanos directo.
 ```

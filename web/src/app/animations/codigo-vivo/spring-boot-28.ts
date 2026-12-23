@@ -89,3 +89,45 @@ export const SB28_SERVIR: LiveCodeConfig = {
     },
   ],
 };
+
+export const SB28_VARIOS: LiveCodeConfig = {
+  title: 'Spring M28: subir varios archivos a la vez',
+  steps: [
+    { caption: 'Error típico: aceptar un solo MultipartFile cuando el formulario envía varios; se pierde el resto.',
+      files: [{ name: 'uno.java', code: "// \u2718 Solo recibe el primero\n@PostMapping\npublic void subir(@RequestParam MultipartFile archivo) { ... }" }],
+      active: 'uno.java',
+      output: { cmd: "curl -F 'archivos=@a.jpg' -F 'archivos=@b.jpg' ...", lines: ['\u2718 Solo se guarda a.jpg'] } },
+    { caption: 'Solución: recibir una lista (MultipartFile[]) y recorrerla guardando cada uno.',
+      files: [{ name: 'varios.java', code: "@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)\npublic List<String> subir(@RequestParam(\"archivos\") MultipartFile[] archivos) throws IOException {\n    List<String> urls = new ArrayList<>();\n    for (MultipartFile a : archivos) urls.add(almacen.guardar(a));\n    return urls;\n}" }],
+      active: 'varios.java',
+      output: { cmd: "curl -s -F 'archivos=@a.jpg' -F 'archivos=@b.jpg' localhost:8080/imagenes/lote", lines: ['\u2714 ["...a1b2.jpg","...c3d4.jpg"]'] } },
+  ],
+};
+
+export const SB28_LIMITES: LiveCodeConfig = {
+  title: 'Spring M28: límites de tamaño y errores claros',
+  steps: [
+    { caption: 'Error típico: un archivo enorme tumba la petición con un 500 feo y sin explicación.',
+      files: [{ name: 'sin-limite.yml', code: "# \u2718 Sin control: el cliente ve un 500 generico\nspring:\n  servlet:\n    multipart:\n      max-file-size: 5MB" }],
+      active: 'sin-limite.yml',
+      output: { cmd: "curl -F 'archivo=@video-100mb.mp4' ...", lines: ['\u2718 HTTP 500 Internal Server Error'] } },
+    { caption: 'Solución: capturar MaxUploadSizeExceededException y responder 413 con un mensaje útil.',
+      files: [{ name: 'Handler.java', code: "@ExceptionHandler(MaxUploadSizeExceededException.class)\npublic ResponseEntity<Map<String,String>> grande() {\n    return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)\n        .body(Map.of(\"error\", \"El archivo supera el limite de 5 MB\"));\n}" }],
+      active: 'Handler.java',
+      output: { cmd: "curl -s -o /dev/null -w '%{http_code}' -F 'archivo=@video.mp4' ...", lines: ['\u2714 413  {"error":"El archivo supera el limite de 5 MB"}'] } },
+  ],
+};
+
+export const SB28_DESCARGAR: LiveCodeConfig = {
+  title: 'Spring M28: descargar con el nombre y tipo correctos',
+  steps: [
+    { caption: 'Error típico: devolver los bytes sin cabeceras; el navegador no sabe el nombre ni el tipo.',
+      files: [{ name: 'crudo.java', code: "// \u2718 Sin Content-Disposition ni Content-Type\nreturn Files.readAllBytes(ruta);" }],
+      active: 'crudo.java',
+      output: { cmd: 'GET /imagenes/descargar/x.jpg', lines: ['\u2718 El navegador descarga "descargar" sin extension'] } },
+    { caption: 'Solución: devolver un Resource con Content-Type y Content-Disposition para el nombre.',
+      files: [{ name: 'descarga.java', code: "Resource r = new UrlResource(ruta.toUri());\nreturn ResponseEntity.ok()\n    .contentType(MediaType.IMAGE_JPEG)\n    .header(HttpHeaders.CONTENT_DISPOSITION, \"inline; filename=\\\"\" + nombre + \"\\\"\")\n    .body(r);" }],
+      active: 'descarga.java',
+      output: { cmd: "curl -s -D - localhost:8080/imagenes/descargar/x.jpg | head -3", lines: ['\u2714 HTTP/1.1 200', '   Content-Type: image/jpeg', '   Content-Disposition: inline; filename="x.jpg"'] } },
+  ],
+};

@@ -183,6 +183,118 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"
 2. Pide la URL con `curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"`. Debes ver: `200 image/jpeg`.
 3. **Si no ves eso:** `404` en la URL → el `addResourceHandler` no apunta a `file:uploads/`, o el nombre no coincide; `ls uploads/` para confirmar.
 
+### Tema 4: Subir varios archivos a la vez · Experto · 25 min
+
+#### Explicación
+
+Un pedido puede llevar varias fotos (el comprobante, la avería, el paquete). Si el endpoint recibe un solo `MultipartFile`, se pierde el resto. Spring puede recibir una **lista** con `MultipartFile[]` (o `List<MultipartFile>`) cuando el formulario repite el mismo nombre de campo.
+
+#### Ejemplos
+
+```animacion
+sb28-varios
+```
+
+```java
+@PostMapping(value = "/lote", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+public List<String> subirLote(@RequestParam("archivos") MultipartFile[] archivos) throws IOException {
+    List<String> urls = new ArrayList<>();
+    for (MultipartFile a : archivos) urls.add(almacen.guardar(a));
+    return urls;
+}
+```
+
+```bash
+curl -s -F 'archivos=@a.jpg' -F 'archivos=@b.jpg' localhost:8080/imagenes/lote
+```
+
+```salida
+["http://localhost:8080/imagenes/4f3c...jpg","http://localhost:8080/imagenes/9a7b...jpg"]
+```
+
+#### Comprueba que funciona
+
+1. Sube dos imágenes con dos `-F 'archivos=@...'`. Debes ver: un arreglo JSON con **dos** URLs.
+2. Mira `uploads/`: deben aparecer dos archivos con nombre UUID.
+3. **Si no ves eso:** solo se guarda uno → el `@RequestParam` no es un arreglo/lista, o el formulario no repite el mismo nombre de campo.
+
+### Tema 5: Límites de tamaño y errores claros · Experto · 25 min
+
+#### Explicación
+
+Sin control, un archivo gigante tumba la petición con un `500` genérico. Spring lanza `MaxUploadSizeExceededException` cuando se pasa del límite del `application.yml`; conviene **capturarla** y responder un `413 Payload Too Large` con un mensaje que el cliente entienda.
+
+#### Ejemplos
+
+```animacion
+sb28-limites
+```
+
+```java
+@RestControllerAdvice
+public class SubidaErrores {
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> demasiadoGrande() {
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
+            .body(Map.of("error", "El archivo supera el límite de 5 MB"));
+    }
+}
+```
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -F 'archivo=@grande.bin' localhost:8080/imagenes
+```
+
+```salida
+413
+```
+
+#### Comprueba que funciona
+
+1. Crea un archivo de 10 MB (`head -c 10M /dev/urandom > grande.bin`) y súbelo. Debes ver: `413` y el JSON con el mensaje claro, no un `500`.
+2. Sube uno pequeño: sigue respondiendo normal.
+3. **Si no ves eso:** devuelve `500` → falta el `@RestControllerAdvice`/`@ExceptionHandler`, o el límite del `application.yml` está muy alto.
+
+### Tema 6: Descargar con el nombre y tipo correctos · Experto · 25 min
+
+#### Explicación
+
+Servir un archivo no es solo devolver sus bytes: el navegador necesita el `Content-Type` (para mostrarlo) y el `Content-Disposition` (para el nombre, y decidir si se ve `inline` o se descarga como `attachment`). Se devuelve un `Resource` con esas cabeceras.
+
+#### Ejemplos
+
+```animacion
+sb28-descargar
+```
+
+```java
+@GetMapping("/descargar/{nombre}")
+public ResponseEntity<Resource> descargar(@PathVariable String nombre) throws IOException {
+    Path ruta = Paths.get("uploads").resolve(nombre).normalize();
+    Resource r = new UrlResource(ruta.toUri());
+    return ResponseEntity.ok()
+        .contentType(MediaType.IMAGE_JPEG)
+        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + nombre + "\"")
+        .body(r);
+}
+```
+
+```bash
+curl -s -D - -o /dev/null localhost:8080/imagenes/descargar/comprobante.jpg | head -3
+```
+
+```salida
+HTTP/1.1 200
+Content-Type: image/jpeg
+Content-Disposition: inline; filename="comprobante.jpg"
+```
+
+#### Comprueba que funciona
+
+1. Pide un archivo existente y mira las cabeceras: debes ver `Content-Type: image/jpeg` y el `Content-Disposition` con el nombre.
+2. Cambia `inline` por `attachment`: el navegador ahora lo descarga en vez de mostrarlo.
+3. **Si no ves eso:** `404` → el nombre no existe en `uploads/`; `200` sin cabeceras → no estás usando `ResponseEntity` con los headers.
+
 ## Autoevaluación del capítulo
 
 Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
@@ -216,4 +328,26 @@ texto: la URL
 pista: No los bytes de vuelta, sino cómo encontrarla.
 paso: Guardar en disco no basta: la app necesita poder pedir la imagen.
 paso: La API devuelve la URL pública (p. ej. /imagenes/uuid.jpg) y la app la usa en un Image.network.
+```
+
+```practica
+id: sb28-varios-q
+pregunta: ¿Qué tipo de parámetro usa Spring para recibir VARIOS archivos en un mismo campo?
+opciones:
+- [x] Un arreglo o lista: MultipartFile[] o List<MultipartFile>
+- Un solo MultipartFile, Spring los une
+- Un String con los nombres
+- No se puede recibir más de uno
+pista: Mismo nombre de campo repetido en el formulario.
+paso: El formulario repite el mismo nombre de campo para cada archivo.
+paso: Spring los entrega juntos en un MultipartFile[] o List<MultipartFile>, y los recorres guardando cada uno.
+```
+
+```practica
+id: sb28-limite-q
+pregunta: Si subes un archivo más grande que el límite configurado, ¿qué código HTTP conviene devolver?
+respuesta: 413
+pista: "Payload Too Large".
+paso: Al pasarse del límite, Spring lanza MaxUploadSizeExceededException.
+paso: La capturas con @ExceptionHandler y respondes 413 (Payload Too Large) con un mensaje claro.
 ```

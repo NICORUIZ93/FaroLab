@@ -7302,6 +7302,18 @@
       {
         "title": "Servir la imagen y enlazarla al pedido",
         "fragment": "tema-3-servir-la-imagen-y-enlazarla-al-pedido"
+      },
+      {
+        "title": "Subir varios archivos a la vez",
+        "fragment": "tema-4-subir-varios-archivos-a-la-vez"
+      },
+      {
+        "title": "Límites de tamaño y errores claros",
+        "fragment": "tema-5-limites-de-tamano-y-errores-claros"
+      },
+      {
+        "title": "Descargar con el nombre y tipo correctos",
+        "fragment": "tema-6-descargar-con-el-nombre-y-tipo-correctos"
       }
     ],
     "29": [
@@ -7316,6 +7328,18 @@
       {
         "title": "Listar los conductores cercanos, del más próximo al más lejano",
         "fragment": "tema-3-listar-los-conductores-cercanos-del-mas-proximo-al-mas-lejano"
+      },
+      {
+        "title": "El índice GIST y por qué acelera",
+        "fragment": "tema-4-el-indice-gist-y-por-que-acelera"
+      },
+      {
+        "title": "Filtrar por un área, no solo por radio",
+        "fragment": "tema-5-filtrar-por-un-area-no-solo-por-radio"
+      },
+      {
+        "title": "Los N más cercanos con el operador <-> (KNN)",
+        "fragment": "tema-6-los-n-mas-cercanos-con-el-operador-knn"
       }
     ],
     "30": [
