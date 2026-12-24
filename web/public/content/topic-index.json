@@ -2897,6 +2897,24 @@
         "title": "Vigilar la aplicación y limpiar",
         "fragment": "tema-4-vigilar-la-aplicacion-y-limpiar"
       }
+    ],
+    "17": [
+      {
+        "title": "Un lago de datos: SQL sobre archivos con Athena",
+        "fragment": "tema-1-un-lago-de-datos-sql-sobre-archivos-con-athena"
+      },
+      {
+        "title": "Particiones: leer solo lo necesario",
+        "fragment": "tema-2-particiones-leer-solo-lo-necesario"
+      },
+      {
+        "title": "Kinesis: eventos en orden y para varios lectores",
+        "fragment": "tema-3-kinesis-eventos-en-orden-y-para-varios-lectores"
+      },
+      {
+        "title": "Firehose: de los eventos al lago, y cierre",
+        "fragment": "tema-4-firehose-de-los-eventos-al-lago-y-cierre"
+      }
     ]
   },
   "control-1": {

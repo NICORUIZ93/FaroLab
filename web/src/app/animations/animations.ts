@@ -260,6 +260,7 @@ import { KM03_CONEXIONES } from './codigo-vivo/kubernetes-m03-conexiones';
 import { CL14_ALB, CL14_NLB, CL14_VPC_SG, CL14_VPC_SUBREDES } from './codigo-vivo/cloud-m14-vpc';
 import { CL15_ECS_DESPLIEGUE, CL15_ECS_FARGATE, CL15_ECS_TAREA } from './codigo-vivo/cloud-m15-ecs';
 import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
+import { CL17_ATHENA, CL17_FIREHOSE, CL17_KINESIS, CL17_PARTICIONES } from './codigo-vivo/cloud-m17-datos';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1553,4 +1554,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl14-nlb': { title: ANIMATION_TITLES['cl14-nlb'], component: CodigoVivoComponent, inputs: { config: CL14_NLB } },
   'cl15-ecs-despliegue': { title: ANIMATION_TITLES['cl15-ecs-despliegue'], component: CodigoVivoComponent, inputs: { config: CL15_ECS_DESPLIEGUE } },
   'ms04-salud-pesos': { title: ANIMATION_TITLES['ms04-salud-pesos'], component: CodigoVivoComponent, inputs: { config: MS04_SALUD_PESOS } },
+  'cl17-athena': { title: ANIMATION_TITLES['cl17-athena'], component: CodigoVivoComponent, inputs: { config: CL17_ATHENA } },
+  'cl17-particiones': { title: ANIMATION_TITLES['cl17-particiones'], component: CodigoVivoComponent, inputs: { config: CL17_PARTICIONES } },
+  'cl17-kinesis': { title: ANIMATION_TITLES['cl17-kinesis'], component: CodigoVivoComponent, inputs: { config: CL17_KINESIS } },
+  'cl17-firehose': { title: ANIMATION_TITLES['cl17-firehose'], component: CodigoVivoComponent, inputs: { config: CL17_FIREHOSE } },
 };

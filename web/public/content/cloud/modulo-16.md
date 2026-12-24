@@ -6,6 +6,8 @@ Necesitas Docker, la AWS CLI v2, `jq`, `zip` y `curl`. El «Punto de partida» l
 
 **Vienes de:** [Módulo 15: ECS y Fargate: contenedores en la nube](/curso/cloud/15).
 
+**Sigues con:** la segunda parte, que empieza en el [Módulo 17: Datos en la nube: Athena, Glue, Kinesis y Firehose](/curso/cloud/17).
+
 ## Punto de partida
 
 Crea la carpeta de trabajo, Floci y las variables.

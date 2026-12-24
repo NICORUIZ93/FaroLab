@@ -156,4 +156,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Tienda de pedidos completa en ~/labs/cloud/aurora/final: API con token, DynamoDB, SQS, Lambda, alarma y limpieza comprobada',
     ['aws']
   ),
+  m(17, 'Datos en la nube: Athena, Glue, Kinesis y Firehose', 'Datos y analítica', 'Experto', '3 h', '#0f6d8c',
+    'Guarda los eventos de la tienda en S3 y consúltalos con SQL sin encender una base de datos: catálogo de Glue, particiones, transmisión ordenada con Kinesis y entrega por lotes con Firehose.',
+    ['Un lago de datos: SQL sobre archivos con Athena', 'Particiones: leer solo lo necesario', 'Kinesis: eventos en orden y para varios lectores', 'Firehose: de los eventos al lago, y cierre'],
+    ['Encuentra por qué una tabla con 300 pedidos devuelve cero filas', 'Lleva 51 eventos hasta una consulta y detecta el repetido'],
+    ['¿Qué garantiza la clave de partición en Kinesis?', '¿Cuándo no conviene usar Athena?'],
+    ['Athena', 'Glue', 'Kinesis', 'Firehose', 'lago de datos'],
+    'Lago de datos en S3 con particiones, consultado con SQL y alimentado por Firehose, en ~/labs/cloud/aurora/datos',
+    ['aws']
+  ),
 ];
