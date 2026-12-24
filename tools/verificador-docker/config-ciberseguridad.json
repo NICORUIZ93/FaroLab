@@ -406,6 +406,28 @@
   ]
  },
  "18": {
+  "antes": "true",
+  "ignorar": [
+   "Picked up",
+   "Fetching",
+   "Pulling",
+   "Trying to pull",
+   "Getting image",
+   "Copying",
+   "Writing manifest",
+   "Storage",
+   "Loaded image",
+   "Resolving",
+   "Resolved"
+  ],
+  "quitar": [
+   "Executing external compose provider",
+   "disable this message",
+   "podman-compose(1)",
+   "time=\""
+  ]
+ },
+ "19": {
   "antes": "docker compose -p aurora-incidente down -t 1 >/dev/null 2>&1; true",
   "ignorar": [
    "Picked up",

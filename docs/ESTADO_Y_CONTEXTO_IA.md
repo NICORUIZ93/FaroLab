@@ -108,7 +108,7 @@ Divididos en dos bloques muy claros para priorizar:
 
 1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` y `kubernetes` ya migrados):**
    - `cloud` (15 módulos M0–M14, formato v4 verificado con Floci; retirados los antiguos 15–35 el 2026-12-15)
-   - `ciberseguridad` (19 módulos en v4 desde el 2026-12-23, 167 salidas verificadas con `tools/verificador-docker`; faltan Active Directory, iOS, memoria completa e IA)
+   - `ciberseguridad` (20 módulos en v4 desde el 2026-12-24, 175 salidas verificadas con `tools/verificador-docker`; faltan Active Directory, iOS y memoria completa)
    - `ios` (15 módulos, 81 % comentados, 98 imgs — texto muy largo ~16.8k palabras/módulo sin formato v4)
    - `sql` (14 módulos, 5 % comentados, 0 imgs)
    - `linux` (13 módulos, 0 imgs)

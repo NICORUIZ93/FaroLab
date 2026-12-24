@@ -1,7 +1,7 @@
 # Módulo 17: Seguridad en Android: analizar y proteger tu propia app
 **Vienes de:** [Módulo 16: Seguridad en la nube y en contenedores](/curso/ciberseguridad/16).
 
-**Sigues con:** [Módulo 18: Respuesta a incidentes, informática forense y Capstone Purple Team](/curso/ciberseguridad/18).
+**Sigues con:** [Módulo 18: Seguridad en IA: proteger un asistente que lee documentos y usa herramientas](/curso/ciberseguridad/18).
 
 **Objetivo:** construir una app de notas, mirarla como la vería un desconocido, encontrar siete fallos y corregirlos. Terminarás con un auditor propio y pruebas que ejecutan el código de la app.
 

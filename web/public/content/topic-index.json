@@ -1778,6 +1778,24 @@
     ],
     "18": [
       {
+        "title": "Un modelo no distingue datos de instrucciones",
+        "fragment": "tema-1-un-modelo-no-distingue-datos-de-instrucciones"
+      },
+      {
+        "title": "Fugas: lo que entra al modelo puede salir",
+        "fragment": "tema-2-fugas-lo-que-entra-al-modelo-puede-salir"
+      },
+      {
+        "title": "Herramientas: el modelo propone y tu código decide",
+        "fragment": "tema-3-herramientas-el-modelo-propone-y-tu-codigo-decide"
+      },
+      {
+        "title": "Evaluar en cada cambio",
+        "fragment": "tema-4-evaluar-en-cada-cambio"
+      }
+    ],
+    "19": [
+      {
         "title": "Los primeros minutos: evidencia volátil",
         "fragment": "tema-1-los-primeros-minutos-evidencia-volatil"
       },

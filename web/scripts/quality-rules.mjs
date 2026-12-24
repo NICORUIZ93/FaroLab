@@ -100,7 +100,8 @@ function revisarTemas(md, { disciplina }) {
     if (codigos.length && !resultados) problemas.push(`«${nombre}»: los ejemplos con código necesitan su \`\`\`resultado o \`\`\`salida`);
   });
   // Todo debe estar en la página (funciona sin conexión): enlaces externos solo para ir más allá.
-  md.split('\n').forEach(linea => {
+  // Dentro de un bloque de código un enlace es texto de ejemplo, no un enlace de la página.
+  md.replace(/^```[\s\S]*?^```/gm, '\n').split('\n').forEach(linea => {
     if (/\]\(https?:\/\//.test(linea) && !/^\*\*Para ir más allá:\*\*/.test(linea.trim())) {
       problemas.push(`enlace externo fuera de «Para ir más allá»: «${linea.trim().slice(0, 70)}»`);
     }

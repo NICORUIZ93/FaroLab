@@ -391,7 +391,7 @@ A `app.conf` se le devolvió la fecha original para disimular. La huella lo dela
 
 1. Ejecuta el Ejemplo 1. Debe decir `sin cambios`.
 2. Ejecuta el Ejemplo 2. Deben salir los cuatro tipos de cambio.
-3. Rompe y comprueba: después de los cambios corre `guardar` y luego `revisar`. Dice `sin cambios`: quien puede reescribir la referencia borra su rastro. Por eso se guarda en otro equipo o firmada, como harás en el Módulo 18.
+3. Rompe y comprueba: después de los cambios corre `guardar` y luego `revisar`. Dice `sin cambios`: quien puede reescribir la referencia borra su rastro. Por eso se guarda en otro equipo o firmada, como harás en el Módulo 19.
 
 **Si no ves eso:** en carpetas de Windows montadas en WSL (`/mnt/c`) los permisos no se comportan igual. Trabaja dentro de tu carpeta personal de Ubuntu.
 

@@ -76,6 +76,8 @@ test('formato de temas: explicación, ejemplos y comprueba, sin preguntas', () =
 test('formato de temas: los enlaces externos solo van en «Para ir más allá»', () => {
   assert.ok(revisarCapitulo(tema(' Ver [la guía](https://angular.dev).')).some(p => p.startsWith('enlace externo')));
   assert.deepEqual(revisarCapitulo(tema('\n\n**Para ir más allá:** [la guía](https://angular.dev).')), []);
+  // Dentro de un bloque de código es texto de ejemplo.
+  assert.deepEqual(revisarCapitulo(tema('\n\n```text\n[la guía](https://angular.dev)\n```')), []);
 });
 
 test('en cursos de proyecto los diagramas Mermaid pueden acompañar los ejemplos', () => {
