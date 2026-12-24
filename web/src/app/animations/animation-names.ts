@@ -1278,4 +1278,9 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber18-fuga': 'No se filtra lo que no está',
   'ciber18-agente': 'El modelo propone y tu código decide',
   'ciber18-evaluar': 'Seguridad sin excepciones y utilidad con un mínimo',
+  'dk15-algoritmos': 'Balanceo: el algoritmo y la salud cambian el resultado',
+  'km03-conexiones': 'Un Service reparte conexiones, no peticiones',
+  'cl14-alb': 'ALB: salud, reparto y canario',
+  'cl14-nlb': 'Capa 7 contra capa 4',
+  'cl15-ecs-despliegue': 'Versión nueva sin cortar el servicio',
 };

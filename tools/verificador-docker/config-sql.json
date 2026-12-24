@@ -1,0 +1,3 @@
+{
+ "14": { "antes": "docker compose -p aurora-lecturas down -v >/dev/null 2>&1; true" }
+}

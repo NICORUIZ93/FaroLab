@@ -712,15 +712,15 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 4,
    "topics": [
     {
-     "title": "VPC con subred pública y privada",
+     "title": "VPC con subredes públicas y privadas",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 1,
-      "fragment": "tema-1-vpc-con-subred-publica-y-privada"
+      "fragment": "tema-1-vpc-con-subredes-publicas-y-privadas"
      },
      "sources": [],
      "courseSources": []
@@ -735,6 +735,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "ALB: balanceo de carga en capa 7",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 3,
+      "fragment": "tema-3-alb-balanceo-de-carga-en-capa-7"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "NLB, Route 53 y cómo elegir",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 4,
+      "fragment": "tema-4-nlb-route-53-y-como-elegir"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -742,26 +764,37 @@
    "id": "15",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "ECS: una definición de tarea para tu contenedor",
+     "title": "La definición de tarea: tu receta versionada",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 1,
-      "fragment": "tema-1-ecs-una-definicion-de-tarea-para-tu-contenedor"
+      "fragment": "tema-1-la-definicion-de-tarea-tu-receta-versionada"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Fargate: ejecutar la tarea sin administrar servidores",
+     "title": "El servicio: copias que se reponen solas",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 2,
-      "fragment": "tema-2-fargate-ejecutar-la-tarea-sin-administrar-servidores"
+      "fragment": "tema-2-el-servicio-copias-que-se-reponen-solas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Publicar una versión nueva sin cortes",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 3,
+      "fragment": "tema-3-publicar-una-version-nueva-sin-cortes"
      },
      "sources": [],
      "courseSources": []

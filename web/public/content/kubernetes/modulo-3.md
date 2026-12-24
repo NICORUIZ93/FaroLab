@@ -507,6 +507,162 @@ respuestas por el túnel: 1
 
 **Para ir más allá:** [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [DNS para Services y Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Depurar Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
 
+### Tema 5: Qué balancea un Service y qué no: conexiones, no peticiones · Experto · 45 min
+
+#### Explicación
+
+Un Service reparte el tráfico, pero trabaja en **capa 4**: solo ve conexiones TCP. Elige un Pod **al abrir la conexión**, y todo lo que viaje por ella va a ese mismo Pod.
+
+Con conexiones cortas no se nota. El problema aparece con las que se reutilizan: HTTP con *keep-alive*, HTTP/2, gRPC, WebSockets y las conexiones a bases de datos. Un cliente que abre una sola conexión manda **todas** sus peticiones a un Pod, aunque haya diez libres. Escalas y no mejora nada.
+
+Hay tres soluciones, según el caso:
+
+| Solución | Cómo reparte | Cuándo |
+|---|---|---|
+| **Proxy de capa 7** (Ingress, Gateway API, malla de servicios) | Abre la conexión y reparte cada petición | HTTP y gRPC |
+| **Service headless** y reparto en el cliente | El cliente conoce todos los Pods y elige | gRPC con `round_robin`, Spring Cloud LoadBalancer |
+| **Renovar conexiones** cada cierto tiempo | Al reconectar, puede tocar otro Pod | Lo que no entiende HTTP |
+
+El Service tampoco sabe si un Pod está muy ocupado: elige al azar entre los que están **listos**. Por eso la *readiness probe* (capítulo 5) es tu comprobación de salud.
+
+#### Ejemplos
+
+```animacion
+km03-conexiones
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| Elección por conexión | Es rápida: no abre el contenido | Se confunde con reparto por petición |
+| Ingress delante | Reparte cada petición HTTP | Un Pod saturado y otros sin trabajo |
+| `sessionAffinity: ClientIP` | Fija un cliente a un Pod a propósito | Con muchos clientes tras una sola IP, todos caen en un Pod |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Treinta conexiones y una sola conexión**
+
+`servicios/reparto.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reparto
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: reparto }
+  template:
+    metadata:
+      labels: { app: reparto }
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.12.0
+          ports: [{ name: http, containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reparto
+spec:
+  selector: { app: reparto }
+  ports: [{ port: 8080, targetPort: http }]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cliente
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.17.0
+      command: [sleep, infinity]
+```
+
+`servicios/pods.sh`
+
+```bash
+#!/bin/bash
+# Lee respuestas de whoami y resume cuántos Pods distintos contestaron
+grep Hostname | sort | uniq -c | awk '{n++; t+=$1} END {print t " respuestas de " n " Pod(s)"}'
+```
+
+```bash
+cd ~/labs/kubernetes/aurora/servicios
+kubectl apply -f reparto.yaml > /dev/null
+kubectl rollout status deployment/reparto --timeout=120s > /dev/null    # las tres copias, no solo la primera
+kubectl wait --for=condition=Ready pod/cliente --timeout=120s > /dev/null
+sleep 3
+echo "30 conexiones:     $(kubectl exec cliente -- sh -c 'for i in $(seq 30); do curl -s http://reparto:8080; done' | bash pods.sh)"
+echo "1 sola conexión:   $(kubectl exec cliente -- sh -c 'curl -s $(for i in $(seq 30); do echo http://reparto:8080; done)' | bash pods.sh)"
+```
+
+```salida
+30 conexiones:     30 respuestas de 3 Pod(s)
+1 sola conexión:   30 respuestas de 1 Pod(s)
+```
+
+`curl` con varias direcciones reutiliza la conexión, igual que hace tu aplicación. Las mismas treinta peticiones cargaron a un solo Pod.
+
+**Ejemplo 2 · Con un Ingress delante**
+
+Este ejemplo usa Traefik, el controlador que viene con k3s y k3d. Verás Ingress a fondo en el capítulo 10.
+
+`servicios/reparto-ingress.yaml`
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: reparto
+spec:
+  rules:
+    - host: reparto.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: reparto, port: { number: 8080 } }
+```
+
+```bash
+kubectl apply -f reparto-ingress.yaml > /dev/null
+sleep 5
+echo "1 conexión, por Ingress: $(kubectl exec cliente -- sh -c 'curl -s -H "Host: reparto.localhost" $(for i in $(seq 30); do echo http://traefik.kube-system; done)' | bash pods.sh)"
+```
+
+```salida
+1 conexión, por Ingress: 30 respuestas de 3 Pod(s)
+```
+
+La conexión del cliente sigue siendo una, pero termina en Traefik. Él abre las suyas hacia los Pods y reparte petición por petición.
+
+**Ejemplo 3 · Afinidad: útil o trampa**
+
+```bash
+kubectl patch service reparto -p '{"spec":{"sessionAffinity":"ClientIP"}}' > /dev/null
+sleep 3
+echo "30 conexiones con afinidad: $(kubectl exec cliente -- sh -c 'for i in $(seq 30); do curl -s http://reparto:8080; done' | bash pods.sh)"
+kubectl delete -f reparto-ingress.yaml -f reparto.yaml --now > /dev/null
+```
+
+```salida
+30 conexiones con afinidad: 30 respuestas de 1 Pod(s)
+```
+
+Todas las peticiones de esa IP van a un Pod. Si tus usuarios llegan a través de un proxy, para el Service son **un solo cliente**. Es mejor guardar la sesión fuera, por ejemplo en Redis, y no necesitar afinidad.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 1. Con una conexión debe responder un solo Pod.
+2. Ejecuta el ejemplo 2. Deben responder los tres.
+3. **Rompe y comprueba · 3 min:** predice qué pasa al escalar. Aplica `reparto.yaml` otra vez, sube a 6 réplicas con `kubectl scale deployment reparto --replicas=6` y repite la prueba de una sola conexión. Sigue respondiendo **un** Pod: agregar réplicas no arregla este problema.
+
+**Si no ves eso:** si el ejemplo 2 no responde, tu clúster no trae Traefik (kind y Docker Desktop no lo incluyen): instálalo como en el capítulo 10.
 
 ## Autoevaluación del capítulo
 

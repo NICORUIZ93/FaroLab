@@ -558,7 +558,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "Replicación por streaming: primario y réplica",
@@ -578,6 +578,17 @@
       "module": "14",
       "order": 2,
       "fragment": "tema-2-failover-ascender-una-replica-cuando-el-primario-muere"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Repartir las lecturas entre réplicas",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 3,
+      "fragment": "tema-3-repartir-las-lecturas-entre-replicas"
      },
      "sources": [],
      "courseSources": []

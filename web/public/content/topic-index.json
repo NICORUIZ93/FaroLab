@@ -2850,22 +2850,34 @@
     ],
     "14": [
       {
-        "title": "VPC con subred pública y privada",
-        "fragment": "tema-1-vpc-con-subred-publica-y-privada"
+        "title": "VPC con subredes públicas y privadas",
+        "fragment": "tema-1-vpc-con-subredes-publicas-y-privadas"
       },
       {
         "title": "Grupos de seguridad: permitir solo lo necesario",
         "fragment": "tema-2-grupos-de-seguridad-permitir-solo-lo-necesario"
+      },
+      {
+        "title": "ALB: balanceo de carga en capa 7",
+        "fragment": "tema-3-alb-balanceo-de-carga-en-capa-7"
+      },
+      {
+        "title": "NLB, Route 53 y cómo elegir",
+        "fragment": "tema-4-nlb-route-53-y-como-elegir"
       }
     ],
     "15": [
       {
-        "title": "ECS: una definición de tarea para tu contenedor",
-        "fragment": "tema-1-ecs-una-definicion-de-tarea-para-tu-contenedor"
+        "title": "La definición de tarea: tu receta versionada",
+        "fragment": "tema-1-la-definicion-de-tarea-tu-receta-versionada"
       },
       {
-        "title": "Fargate: ejecutar la tarea sin administrar servidores",
-        "fragment": "tema-2-fargate-ejecutar-la-tarea-sin-administrar-servidores"
+        "title": "El servicio: copias que se reponen solas",
+        "fragment": "tema-2-el-servicio-copias-que-se-reponen-solas"
+      },
+      {
+        "title": "Publicar una versión nueva sin cortes",
+        "fragment": "tema-3-publicar-una-version-nueva-sin-cortes"
       }
     ],
     "16": [
@@ -3632,6 +3644,10 @@
       {
         "title": "Endurecer el proxy: límite de peticiones, compresión y cabeceras",
         "fragment": "tema-4-endurecer-el-proxy-limite-de-peticiones-compresion-y-cabeceras"
+      },
+      {
+        "title": "Elegir cómo repartir: algoritmos, capa 4, capa 7 y salud",
+        "fragment": "tema-5-elegir-como-repartir-algoritmos-capa-4-capa-7-y-salud"
       }
     ],
     "16": [
@@ -5645,6 +5661,10 @@
       {
         "title": "Depurar un Service: selectores, readiness y port-forward",
         "fragment": "tema-4-depurar-un-service-selectores-readiness-y-port-forward"
+      },
+      {
+        "title": "Qué balancea un Service y qué no: conexiones, no peticiones",
+        "fragment": "tema-5-que-balancea-un-service-y-que-no-conexiones-no-peticiones"
       }
     ],
     "4": [
@@ -8341,6 +8361,10 @@
       {
         "title": "Failover: ascender una réplica cuando el primario muere",
         "fragment": "tema-2-failover-ascender-una-replica-cuando-el-primario-muere"
+      },
+      {
+        "title": "Repartir las lecturas entre réplicas",
+        "fragment": "tema-3-repartir-las-lecturas-entre-replicas"
       }
     ],
     "15": [

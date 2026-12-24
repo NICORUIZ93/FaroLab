@@ -786,7 +786,7 @@
    "id": "15",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "El proxy inverso: una sola puerta de entrada",
@@ -828,6 +828,17 @@
       "module": "15",
       "order": 4,
       "fragment": "tema-4-endurecer-el-proxy-limite-de-peticiones-compresion-y-cabeceras"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Elegir cómo repartir: algoritmos, capa 4, capa 7 y salud",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 5,
+      "fragment": "tema-5-elegir-como-repartir-algoritmos-capa-4-capa-7-y-salud"
      },
      "sources": [],
      "courseSources": []

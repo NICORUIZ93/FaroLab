@@ -8,7 +8,7 @@ Necesitas Docker, la AWS CLI v2, `jq` y `zip` (capítulo 0). El «Punto de parti
 
 **Vienes de:** [Módulo 12: RDS y ElastiCache: bases de datos y cachés administradas](/curso/cloud/12).
 
-**Sigues con:** [Módulo 14: Redes en la nube: VPC, subredes y grupos de seguridad](/curso/cloud/14).
+**Sigues con:** [Módulo 14: Redes en la nube: VPC, grupos de seguridad y balanceadores de carga](/curso/cloud/14).
 
 ## Punto de partida
 

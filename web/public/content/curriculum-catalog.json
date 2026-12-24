@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1895,
+  "currentTopics": 1901,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1895,
+  "provisionalTopics": 1901,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -756,11 +756,11 @@
    "id": "cloud",
    "asset": "content/curriculum-stacks/cloud.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 62,
+   "currentTopicCount": 65,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 62,
+   "topicCount": 65,
    "moduleCount": 17,
    "bookCount": 0,
    "courseCount": 0,
@@ -854,13 +854,13 @@
      "id": "14",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 4
     },
     {
      "id": "15",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "16",
@@ -1104,11 +1104,11 @@
    "id": "docker",
    "asset": "content/curriculum-stacks/docker.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 80,
+   "currentTopicCount": 81,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 80,
+   "topicCount": 81,
    "moduleCount": 20,
    "bookCount": 0,
    "courseCount": 0,
@@ -1208,7 +1208,7 @@
      "id": "15",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "16",
@@ -2004,11 +2004,11 @@
    "id": "kubernetes",
    "asset": "content/curriculum-stacks/kubernetes.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 82,
+   "currentTopicCount": 83,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 82,
+   "topicCount": 83,
    "moduleCount": 21,
    "bookCount": 0,
    "courseCount": 0,
@@ -2036,7 +2036,7 @@
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "4",
@@ -2930,11 +2930,11 @@
    "id": "sql",
    "asset": "content/curriculum-stacks/sql.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 45,
+   "currentTopicCount": 46,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 45,
+   "topicCount": 46,
    "moduleCount": 16,
    "bookCount": 0,
    "courseCount": 0,
@@ -3028,7 +3028,7 @@
      "id": "14",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "15",

@@ -220,8 +220,6 @@ import { FL11_DECISIONES, FL11_LAMBDA_REINTENTOS, FL11_PARALELO_MAP, FL11_PRIMER
 import { FL12_CACHE_ASIDE, FL12_INSTANTANEAS, FL12_RDS, FL12_REDIS } from './codigo-vivo/cloud-m12';
 import { FL13_ADMINISTRAR, FL13_API_PROTEGIDA, FL13_REGISTRO, FL13_TOKENS } from './codigo-vivo/cloud-m13';
 import { FL14_API, FL14_DISENO, FL14_FUNCIONES, FL14_OBSERVABILIDAD } from './codigo-vivo/cloud-m14';
-import { CL14_VPC_SUBREDES, CL14_VPC_SG } from './codigo-vivo/cloud-m14-vpc';
-import { CL15_ECS_TAREA, CL15_ECS_FARGATE } from './codigo-vivo/cloud-m15-ecs';
 import { IOS00_CLOSURES_GENERICOS, IOS00_ENUM_PROTOCOLO, IOS00_OPCIONALES, IOS00_OWNERSHIP, IOS00_STRUCT_CLASS } from './codigo-vivo/ios-m00';
 import { IOS01_LAZY_GRID, IOS01_ORDEN_MODIFICADORES, IOS01_PILAS_SPACER_FRAME, IOS01_VIEW_COMPOSICION } from './codigo-vivo/ios-m01';
 import { IOS02_BINDING, IOS02_ENVIRONMENT, IOS02_OBSERVABLE, IOS02_STATE } from './codigo-vivo/ios-m02';
@@ -257,6 +255,10 @@ import { CIBER4_AES, CIBER4_CLAVES, CIBER4_FIRMAS } from './codigo-vivo/ciberseg
 import { CIBER15_ACCESO, CIBER15_AUDITORIA, CIBER15_INYECCION, CIBER15_NUEVAS } from './codigo-vivo/ciberseguridad-m15';
 import { CIBER17_APK, CIBER17_AUDITOR, CIBER17_FIRMA, CIBER17_PRUEBAS } from './codigo-vivo/ciberseguridad-m17';
 import { CIBER18_AGENTE, CIBER18_CANARIO, CIBER18_EVALUAR, CIBER18_FUGA } from './codigo-vivo/ciberseguridad-m18';
+import { DK15_ALGORITMOS } from './codigo-vivo/docker-m15-balanceo';
+import { KM03_CONEXIONES } from './codigo-vivo/kubernetes-m03-conexiones';
+import { CL14_ALB, CL14_NLB, CL14_VPC_SG, CL14_VPC_SUBREDES } from './codigo-vivo/cloud-m14-vpc';
+import { CL15_ECS_DESPLIEGUE, CL15_ECS_FARGATE, CL15_ECS_TAREA } from './codigo-vivo/cloud-m15-ecs';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1544,4 +1546,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber18-fuga': { title: ANIMATION_TITLES['ciber18-fuga'], component: CodigoVivoComponent, inputs: { config: CIBER18_FUGA } },
   'ciber18-agente': { title: ANIMATION_TITLES['ciber18-agente'], component: CodigoVivoComponent, inputs: { config: CIBER18_AGENTE } },
   'ciber18-evaluar': { title: ANIMATION_TITLES['ciber18-evaluar'], component: CodigoVivoComponent, inputs: { config: CIBER18_EVALUAR } },
+  'dk15-algoritmos': { title: ANIMATION_TITLES['dk15-algoritmos'], component: CodigoVivoComponent, inputs: { config: DK15_ALGORITMOS } },
+  'km03-conexiones': { title: ANIMATION_TITLES['km03-conexiones'], component: CodigoVivoComponent, inputs: { config: KM03_CONEXIONES } },
+  'cl14-alb': { title: ANIMATION_TITLES['cl14-alb'], component: CodigoVivoComponent, inputs: { config: CL14_ALB } },
+  'cl14-nlb': { title: ANIMATION_TITLES['cl14-nlb'], component: CodigoVivoComponent, inputs: { config: CL14_NLB } },
+  'cl15-ecs-despliegue': { title: ANIMATION_TITLES['cl15-ecs-despliegue'], component: CodigoVivoComponent, inputs: { config: CL15_ECS_DESPLIEGUE } },
 };

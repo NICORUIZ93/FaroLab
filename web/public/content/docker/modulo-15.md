@@ -616,6 +616,244 @@ El JSON viajó en una fracción de su tamaño, y el encabezado `Server` dice sol
 
 **Para ir más allá:** [Nginx como proxy inverso](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [upstream y resolve](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) · [Configuración TLS recomendada (Mozilla)](https://ssl-config.mozilla.org/) · [Let's Encrypt](https://letsencrypt.org/es/getting-started/)
 
+---
+
+### Tema 5: Elegir cómo repartir: algoritmos, capa 4, capa 7 y salud · Experto · 60 min
+
+#### Explicación
+
+Repartir por turnos funciona si todas las réplicas son iguales y todas las peticiones cuestan lo mismo. En la práctica una réplica se pone lenta, un cliente tiene su caché en un servidor o un servicio responde, pero con errores. Por eso existen varios **algoritmos**:
+
+| Algoritmo | Cómo elige | Cuándo conviene |
+|---|---|---|
+| **Por turnos** (*round robin*) | Uno para cada réplica, en orden | Réplicas iguales y peticiones parecidas |
+| **Con pesos** (`weight=3`) | Más turnos a la más potente | Máquinas distintas, o una versión nueva con poco tráfico |
+| **Menos conexiones** (`least_conn`) | La que tiene menos peticiones en curso | Peticiones de duración muy distinta |
+| **Hash consistente** (`hash … consistent`) | La misma clave va a la misma réplica | Cachés: al cambiar las réplicas se mueven pocas claves |
+| **Al azar entre dos** (`random two`) | Toma dos y usa la menos ocupada | Muchos balanceadores que no se coordinan |
+
+También importa **qué ve** el balanceador:
+
+- **Capa 4 (transporte):** solo ve direcciones IP y puertos. Reenvía bytes sin abrirlos. Es rápido y sirve para cualquier protocolo TCP: PostgreSQL, Redis, TLS sin descifrar.
+- **Capa 7 (aplicación):** entiende HTTP. Puede decidir por ruta o cabecera, reintentar una petición y agregar datos del cliente. A cambio, tiene que descifrar TLS y hace más trabajo.
+
+Falta saber **quién está sano**. Con la comprobación **pasiva**, el balanceador descubre el fallo cuando un cliente ya lo sufrió. Con la **activa**, pregunta por su cuenta cada pocos segundos a una ruta de salud. Nginx gratuito solo trae la pasiva; HAProxy trae las dos.
+
+#### Ejemplos
+
+```animacion
+dk15-algoritmos
+```
+
+**Entiende cada pieza antes de programar:**
+
+| Pieza | Por qué existe | Qué se rompe si falta |
+|---|---|---|
+| `least_conn` | Evita amontonar peticiones en la réplica lenta | Un tercio de los clientes espera a la más lenta |
+| `hash $arg_cliente consistent` | Mantiene a cada cliente en su réplica | La caché de cada réplica casi nunca acierta |
+| `stream { … }` | Balancea en capa 4, sin entender HTTP | No se puede repartir PostgreSQL ni otro protocolo TCP |
+| `option httpchk` (HAProxy) | Pregunta a cada réplica si está sana | Una réplica que responde errores sigue recibiendo clientes |
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · Tres réplicas, y una es lenta**
+
+`balanceo/api/server.mjs`
+
+```javascript
+import http from 'node:http';
+
+const { NOMBRE = 'api', DEMORA = '20' } = process.env;
+let sana = true;
+
+http
+  .createServer((req, res) => {
+    // /romper deja la réplica encendida, pero respondiendo errores: el fallo más difícil de ver
+    if (req.url === '/romper') { sana = false; return res.end('rota\n'); }
+    if (req.url === '/salud') { res.statusCode = sana ? 200 : 503; return res.end(); }
+    setTimeout(() => {
+      res.statusCode = sana ? 200 : 500;
+      res.end(`${sana ? NOMBRE : 'error'} ruta=${req.url} cliente=${req.headers['x-forwarded-for'] ?? 'desconocido'}\n`);
+    }, Number(DEMORA));
+  })
+  .listen(3000);
+```
+
+`balanceo/nginx.conf`
+
+```nginx
+events {}
+
+http {
+    # Mismo grupo de réplicas, tres formas de repartir. max_fails=0: aquí solo comparamos el reparto
+    upstream turnos    { server rapida1:3000 max_fails=0; server rapida2:3000 max_fails=0; server lenta:3000 max_fails=0; }
+    upstream menos     { least_conn; server rapida1:3000 max_fails=0; server rapida2:3000 max_fails=0; server lenta:3000 max_fails=0; }
+    upstream porclave  { hash $arg_cliente consistent; server rapida1:3000; server rapida2:3000; server lenta:3000; }
+
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+    server { listen 8001; location / { proxy_pass http://turnos; } }
+    server { listen 8002; location / { proxy_pass http://menos; } }
+    server { listen 8003; location / { proxy_pass http://porclave; } }
+
+    # Capa 7: decide mirando la ruta
+    server {
+        listen 8007;
+        location /reportes { proxy_pass http://lenta:3000; }      # lo pesado, aparte
+        location /         { proxy_pass http://rapida1:3000; }
+    }
+}
+
+# Capa 4: fuera de «http». Solo ve conexiones TCP
+stream {
+    upstream tcp { server rapida1:3000; server rapida2:3000; }
+    server { listen 8004; proxy_pass tcp; }
+}
+```
+
+`balanceo/haproxy.cfg`
+
+```text
+defaults
+    mode http
+    timeout connect 2s
+    timeout client 10s
+    timeout server 10s
+
+frontend entrada
+    bind :8005
+    default_backend replicas
+
+backend replicas
+    balance roundrobin
+    option httpchk GET /salud          # comprobación ACTIVA: pregunta aunque no haya clientes
+    default-server inter 1s fall 2 rise 2   # cada segundo; 2 fallos la sacan, 2 aciertos la devuelven
+    server rapida1 rapida1:3000 check
+    server rapida2 rapida2:3000 check
+```
+
+`balanceo/compose.yaml`
+
+```yaml
+name: aurora-balanceo
+
+x-api: &api
+  image: node:26-alpine
+  command: node /app/server.mjs
+  volumes: ["./api:/app:ro"]
+  init: true
+
+services:
+  rapida1: { <<: *api, environment: { NOMBRE: rapida1 } }
+  rapida2: { <<: *api, environment: { NOMBRE: rapida2 } }
+  lenta: { <<: *api, environment: { NOMBRE: lenta, DEMORA: "600" } }
+
+  nginx:
+    image: nginx:1.30-alpine
+    ports: ["8001-8004:8001-8004", "8007:8007"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [rapida1, rapida2, lenta]
+
+  haproxy:
+    image: haproxy:3.2-alpine
+    ports: ["8005:8005"]
+    volumes: ["./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    depends_on: [rapida1, rapida2]
+```
+
+`balanceo/medir.sh`
+
+```bash
+#!/bin/bash
+# medir.sh <puerto>: 60 peticiones, 6 a la vez. Cuántas atendió cada réplica y cuánto tardó todo
+inicio=$(date +%s%N)
+seq 60 | xargs -P 6 -I{} curl -s "http://localhost:$1/?n={}" | cut -d' ' -f1 | sort | uniq -c | awk '{printf "%s=%s ", $2, $1}'
+echo "· $(( ($(date +%s%N) - inicio) / 1000000000 )) s en total"
+```
+
+```bash
+cd ~/labs/docker/aurora/balanceo
+docker compose up -d > /dev/null 2>&1
+sleep 4
+echo "por turnos:       $(bash medir.sh 8001)"
+echo "menos conexiones: $(bash medir.sh 8002)"
+```
+
+```salida
+por turnos:       lenta=20 rapida1=20 rapida2=20 · 2 s en total
+menos conexiones: lenta=2 rapida1=29 rapida2=29 · 0 s en total
+```
+
+Las mismas réplicas y las mismas peticiones. Por turnos, la lenta recibe un tercio y todos terminan esperándola. Con menos conexiones, Nginx nota que sigue ocupada y manda el resto a las rápidas.
+
+**Ejemplo 2 · Cada cliente, siempre a la misma réplica**
+
+```bash
+for c in ana ana ana luis luis marta marta; do echo "$c -> $(curl -s "http://localhost:8003/?cliente=$c" | cut -d' ' -f1)"; done | sort | uniq -c
+```
+
+```salida
+      3 ana -> rapida1
+      2 luis -> lenta
+      2 marta -> rapida2
+```
+
+Cada nombre cayó siempre en la misma réplica, aunque el reparto entre ellas no sea parejo: con pocas claves es normal. Úsalo para cachés. Para sesiones es mejor guardarlas fuera, por ejemplo en Redis, y que cualquier réplica pueda atender a cualquiera.
+
+**Ejemplo 3 · Lo que ve cada capa**
+
+```bash
+echo "capa 7, /reportes: $(curl -s localhost:8007/reportes | cut -d' ' -f1)"
+echo "capa 7, /inicio:   $(curl -s localhost:8007/inicio | cut -d' ' -f1)"
+echo "capa 7: $(curl -s localhost:8001/ | grep -q 'cliente=desconocido' && echo 'no conoce al cliente' || echo 'la API recibe la IP del cliente')"
+echo "capa 4: $(curl -s localhost:8004/ | grep -q 'cliente=desconocido' && echo 'la API no sabe quién es el cliente' || echo 'conoce al cliente')"
+```
+
+```salida
+capa 7, /reportes: lenta
+capa 7, /inicio:   rapida1
+capa 7: la API recibe la IP del cliente
+capa 4: la API no sabe quién es el cliente
+```
+
+En capa 7 la ruta decide el destino y el proxy agrega la IP del cliente. En capa 4 no hay rutas ni cabeceras: solo bytes. Para no perder la IP ahí, existe el *PROXY protocol*, que las dos puntas deben activar.
+
+**Ejemplo 4 · Una réplica encendida que responde errores**
+
+`balanceo/codigos.sh`
+
+```bash
+#!/bin/bash
+# codigos.sh <puerto>: diez peticiones y cuántas veces salió cada código HTTP
+for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code}\n' "localhost:$1/"; done | sort | uniq -c | awk '{printf "%s respuestas %s  ", $1, $2}'
+```
+
+```bash
+docker compose exec -T rapida2 node -e "fetch('http://localhost:3000/romper').then(r => r.text())"
+sleep 4
+echo "Nginx, capa 4:   $(bash codigos.sh 8004)"
+echo "HAProxy, activa: $(bash codigos.sh 8005)"
+docker compose logs haproxy 2>&1 | grep -oE 'Server replicas/rapida2 is DOWN' | head -1
+docker compose down > /dev/null 2>&1
+```
+
+```salida
+Nginx, capa 4:   5 respuestas 200  5 respuestas 500  
+HAProxy, activa: 10 respuestas 200  
+Server replicas/rapida2 is DOWN
+```
+
+Para la capa 4 la réplica está perfecta, porque acepta conexiones: la mitad de los clientes recibe un error 500. HAProxy preguntó por `/salud`, vio el 503 y la sacó antes de que llegara nadie.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 1 y compara cuántas peticiones recibió `lenta` y el tiempo total de cada algoritmo.
+2. Agrega `weight=5` a `rapida1` en el grupo `turnos`, corre `docker compose restart nginx` y mide de nuevo: recibe cinco de cada siete.
+3. **Rompe y comprueba · 3 min:** predice qué pasa si `/salud` siempre responde 200. En `server.mjs` cambia `sana ? 200 : 503` por `200`, levanta todo y repite el ejemplo 4. HAProxy ya no saca la réplica: una ruta de salud que miente es peor que no tenerla. Restaura la línea.
+
+**Si no ves eso:** si `docker compose up` falla con `port is already allocated`, otro programa usa ese puerto: cámbialo a la izquierda de los dos puntos. Si el proxy no arranca, `docker compose logs nginx` dice la línea exacta.
+
+**Cómo elegir:** empieza por turnos. Cambia a menos conexiones si las peticiones duran muy distinto, y a hash solo si cada réplica guarda algo que valga la pena reutilizar. Un solo balanceador es otro punto único de falla: en producción se ponen dos, o se usa uno administrado, como el ALB que verás en el curso de Cloud.
 
 ## Autoevaluación del capítulo
 
@@ -645,4 +883,17 @@ opciones:
 pista: El cifrado termina en el proxy.
 paso: El cliente usa HTTPS hasta el proxy.
 paso: El proxy descifra y reenvía a los servicios internos por la red privada.
+```
+
+```practica
+id: dk15-algoritmo
+pregunta: Una de tus réplicas tarda diez veces más que las otras. ¿Qué algoritmo evita amontonarle peticiones?
+opciones:
+- Por turnos
+- [x] Menos conexiones
+- Hash por cliente
+- Ninguno, hay que quitar el balanceador
+pista: ¿Cuál mira cuántas peticiones tiene cada una en curso?
+paso: Por turnos le da a la lenta la misma parte que a las demás.
+paso: Menos conexiones nota que sigue ocupada y elige otra.
 ```

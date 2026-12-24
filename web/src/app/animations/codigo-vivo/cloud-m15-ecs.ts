@@ -1,64 +1,71 @@
-import { LiveCodeConfig } from './codigo-vivo-model';
+import { LiveCodeConfig, LiveFile } from './codigo-vivo-model';
+
+// Las salidas vienen de la ejecución real del laboratorio.
+
+const f = (name: string, ...lines: string[]): LiveFile => ({ name, code: lines.join('\n') });
 
 export const CL15_ECS_TAREA: LiveCodeConfig = {
-  title: 'ECS: una definición de tarea para tu contenedor',
+  title: 'La definición de tarea es una receta, no un contenedor',
   steps: [
     {
-      caption: 'Punto de partida: tienes una imagen de contenedor, pero ¿cómo le dice uno a AWS "corre esto, con esta CPU/memoria, este puerto y estas variables"?',
-      files: [{
-        name: 'duda.txt',
-        code: '# docker run anda en tu máquina, pero en la nube:\n# ¿quién arranca el contenedor, con qué recursos y dónde?',
-      }],
-      active: 'duda.txt',
-      output: {
-        cmd: 'sin definición',
-        lines: ['la imagen existe, pero nada la ejecuta en AWS'],
-      },
+      caption: 'Una memoria que Fargate no admite se rechaza al registrar.',
+      files: [f('tarea.json', '"cpu": "256",', '"memory": "300"')],
+      active: 'tarea.json',
+      output: { cmd: 'register-task-definition', lines: ['No Fargate configuration exists', 'for given values.'] },
     },
     {
-      caption: 'Solución: una task definition de ECS describe el contenedor: imagen, CPU, memoria, puerto y variables. Es el "docker run" declarativo de la nube.',
-      files: [{
-        name: 'task-def.json',
-        code: '{\n  "family": "pedidos-api",\n  "networkMode": "awsvpc",\n  "requiresCompatibilities": ["FARGATE"],\n  "cpu": "256", "memory": "512",\n  "containerDefinitions": [{\n    "name": "api",\n    "image": "123456789.dkr.ecr.us-east-1.amazonaws.com/pedidos:1.0",\n    "portMappings": [{ "containerPort": 8080 }],\n    "environment": [{ "name": "SPRING_PROFILES_ACTIVE", "value": "prod" }]\n  }]\n}',
-      }],
-      active: 'task-def.json',
-      output: {
-        cmd: 'aws ecs register-task-definition --cli-input-json file://task-def.json',
-        lines: [
-          '"taskDefinitionArn": ".../pedidos-api:1"',
-          '"status": "ACTIVE"',
-        ],
-      },
+      caption: 'Con valores válidos queda registrada con su revisión. Todavía no corre nada.',
+      files: [f('tarea.json', '"cpu": "256",', '"memory": "512"')],
+      active: 'tarea.json',
+      output: { cmd: 'register-task-definition', lines: ['tienda  1  ACTIVE', 'tareas en ejecución: 0'] },
+    },
+    {
+      caption: 'Una tarea suelta corre y, si la detienes, nadie la repone.',
+      files: [f('terminal', 'aws ecs run-task --task-definition tienda:1 …', 'aws ecs stop-task --task $tarea')],
+      active: 'terminal',
+      output: { cmd: 'estado', lines: ['RUNNING  FARGATE  256  512', 'tareas en ejecución: 0'] },
     },
   ],
 };
 
 export const CL15_ECS_FARGATE: LiveCodeConfig = {
-  title: 'Fargate: ejecutar la tarea sin administrar servidores',
+  title: 'El servicio repone y registra solo',
   steps: [
     {
-      caption: 'Pregunta: ¿sobre qué máquina corre la tarea? Con EC2 tendrías que crear, parchar y escalar servidores tú mismo.',
-      files: [{
-        name: 'opciones.txt',
-        code: '# ECS tiene dos modos de cómputo:\n#   EC2:     tú administras las máquinas (parches, escalado)\n#   Fargate: AWS pone y administra el cómputo por ti',
-      }],
-      active: 'opciones.txt',
-      output: {
-        cmd: 'comparar',
-        lines: ['con EC2 cargas con el mantenimiento del servidor'],
-      },
+      caption: 'Pides dos copias: el servicio las arranca y las anota en el balanceador.',
+      files: [f('terminal', 'aws ecs create-service --service-name tienda \\', '  --task-definition tienda:1 --desired-count 2 \\', '  --load-balancers targetGroupArn=$destinos,…')],
+      active: 'terminal',
+      output: { cmd: 'bash contar.sh 20', lines: ['destinos sanos: 2', 'version-1=20 · copias distintas: 2'] },
     },
     {
-      caption: 'Solución: lanzar la tarea en Fargate. No hay servidores que administrar: declaras el servicio con N réplicas en subredes privadas y AWS las ejecuta y las mantiene.',
-      files: [{
-        name: 'servicio.txt',
-        code: 'aws ecs create-service \\\n  --cluster aurora \\\n  --service-name pedidos \\\n  --task-definition pedidos-api:1 \\\n  --desired-count 2 \\\n  --launch-type FARGATE \\\n  --network-configuration "awsvpcConfiguration={subnets=[subnet-priv],securityGroups=[sg-api]}"',
-      }],
-      active: 'servicio.txt',
-      output: {
-        cmd: 'aws ecs describe-services --services pedidos --query "services[0].{run:runningCount,desired:desiredCount}"',
-        lines: ['{ "run": 2, "desired": 2 }'],
-      },
+      caption: 'Matas una. El servicio compara lo que hay con lo que pediste y arranca otra.',
+      files: [f('terminal', 'aws ecs stop-task --cluster aurora --task $victima')],
+      active: 'terminal',
+      output: { cmd: '25 segundos después', lines: ['destinos sanos: 2', 'la copia detenida sigue ahí: no'] },
+    },
+  ],
+};
+
+export const CL15_ECS_DESPLIEGUE: LiveCodeConfig = {
+  title: 'Versión nueva sin cortar el servicio',
+  steps: [
+    {
+      caption: 'Una imagen que no existe: las copias viejas siguen atendiendo mientras la nueva no arranca.',
+      files: [f('tarea.json', '"image": "traefik/whoami:no-existe"')],
+      active: 'tarea.json',
+      output: { cmd: 'bash contar.sh 20', lines: ['version-1=20 · copias distintas: 2', 'despliegue: IN_PROGRESS'] },
+    },
+    {
+      caption: 'A los cinco segundos de un cambio correcto conviven las dos versiones y cuatro copias.',
+      files: [f('terminal', 'aws ecs update-service --task-definition tienda:2 \\', '  --deployment-configuration \\', '  "minimumHealthyPercent=100,maximumPercent=200"')],
+      active: 'terminal',
+      output: { cmd: 'bash contar.sh 6', lines: ['version-1=2 version-2=4 · copias distintas: 4'] },
+    },
+    {
+      caption: 'Al terminar solo queda la nueva, y ninguna de las 200 peticiones falló.',
+      files: [f('terminal', 'bash esperar.sh 2', 'bash contar.sh 20')],
+      active: 'terminal',
+      output: { cmd: 'resultado', lines: ['version-2=20 · copias distintas: 2', 'peticiones durante el cambio que fallaron: 0'] },
     },
   ],
 };

@@ -162,7 +162,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "ClusterIP: la dirección estable dentro del clúster",
@@ -204,6 +204,17 @@
       "module": "3",
       "order": 4,
       "fragment": "tema-4-depurar-un-service-selectores-readiness-y-port-forward"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Qué balancea un Service y qué no: conexiones, no peticiones",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 5,
+      "fragment": "tema-5-que-balancea-un-service-y-que-no-conexiones-no-peticiones"
      },
      "sources": [],
      "courseSources": []
