@@ -226,10 +226,6 @@
       {
         "title": ":host",
         "fragment": "tema-7-host"
-      },
-      {
-        "title": "El error más común",
-        "fragment": "tema-8-el-error-mas-comun"
       }
     ],
     "5": [
@@ -306,10 +302,6 @@
       {
         "title": "@let",
         "fragment": "tema-10-let"
-      },
-      {
-        "title": "El error más común",
-        "fragment": "tema-11-el-error-mas-comun"
       }
     ],
     "7": [

@@ -352,6 +352,8 @@ La consola muestra `Quedan 59`, `Quedan 58` y `Oferta cerrada`, y se detiene. Ig
 
 `interval(1000)` de RxJS avisa cada segundo, y `takeUntilDestroyed()` corta ese aviso cuando el componente se destruye.
 
+RxJS llama **Observable** a algo que entrega valores con el tiempo, como `interval`. `subscribe(función)` es apuntarse: la función corre con cada valor, y sin `subscribe` no pasa nada. `pipe(…)` pone pasos en el camino, antes de que el valor llegue a tu función; aquí, el paso que corta. El tema se ve completo en el [capítulo 19](/curso/angular/19).
+
 `src/app/oferta/oferta.ts`
 
 ```ts

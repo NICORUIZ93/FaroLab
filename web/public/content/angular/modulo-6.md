@@ -961,8 +961,6 @@ Se arregla importando `LowerCasePipe` de `@angular/common` y agregándolo a `imp
 
 `@let` declara una **variable dentro de la plantilla**: le pone nombre a una cuenta para usarla varias veces sin repetirla. Se escribe `@let nombre = expresión;`, terminado en punto y coma. Si la expresión usa signals, la variable se recalcula sola cuando cambian. Si la cuenta es larga o la usa la clase, va en la clase (capítulo 10, `computed`).
 
-- **Recalculo automático:** si cambia un signal que usa, el `@let` cambia.
-
 #### Ejemplos
 
 ```animacion
@@ -1030,75 +1028,6 @@ Así se ve después de tocar «Agregar» tres veces: 5 panes dan 12500. Como `ca
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 pon `<p>Total: {{ total }}</p>` arriba del `@let` y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8016: Cannot read @let declaration 'total' before it has been defined.` Devuelve el orden y compila.
 
 **Si no ves eso:** la terminal marca un error en la línea de `@let` → falta el punto y coma final: `@let total = precio * cantidad();`. La terminal marca un error de tipos en la cuenta → escribiste `cantidad` sin paréntesis en el `@let`; un signal se lee con `cantidad()`.
-
-### Tema 11: El error más común · Básico · 10 min
-
-#### Explicación
-
-Escribir mal el nombre de una propiedad entre corchetes. Angular comprueba que el elemento tenga esa propiedad; si no la tiene, la página no se construye y la terminal muestra **NG8002**: «no se puede enlazar a esa propiedad».
-
-#### Ejemplos
-
-```animacion
-a06-propiedad-mal
-```
-
-**Ejemplo 1 · Provocar el error**
-
-Escribimos `[disable]`, sin la «d» final.
-
-`src/app/app.ts`
-
-```ts
-import { Component, signal } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-})
-export class App {
-  // El error de este ejemplo está en la plantilla, no aquí: se escribió [disable]
-  stock = signal(0);
-}
-```
-
-`src/app/app.html`
-
-```html
-<button [disable]="stock() === 0">Comprar</button>
-```
-
-```salida
-$ ng build
-✘ [ERROR] NG8002: Can't bind to 'disable' since it isn't a known property of 'button'. Find more at https://next.angular.dev/errors/NG8002
-    src/app/app.html:1:8:
-      1 │ <button [disable]="stock() === 0">Comprar</button>
-  Error occurs in the template of component App.
-```
-
-El mensaje nombra la propiedad (`disable`), el elemento (`button`) y la línea del HTML donde está.
-
-**Ejemplo 2 · Arreglarlo**
-
-El nombre correcto es `disabled`.
-
-`src/app/app.ts` queda igual que en el ejemplo 1.
-
-`src/app/app.html`
-
-```html
-<button [disabled]="stock() === 0">Comprar</button>
-```
-
-```resultado
-<button disabled>Comprar</button>
-```
-
-La página se construye otra vez y el botón sale apagado, porque el stock es 0.
-
-#### Comprueba que funciona
-
-**Si no ves eso:** sigue el error con otro nombre → corrige exactamente la propiedad que nombra el mensaje, entre comillas simples después de `Can't bind to`. El botón sale encendido → `stock` no empieza en 0 en `app.ts`; debe ser `signal(0)`.
 
 ## Autoevaluación del capítulo
 

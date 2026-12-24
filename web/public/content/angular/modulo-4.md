@@ -414,7 +414,7 @@ export class TarjetaProducto {}
 <p>tarjeta-producto works!</p>
 ```
 
-La etiqueta es lo que diga `selector`. Si cambias uno y no el otro, sale el error NG8001 (tema 8). Vuelve a dejar `app-tarjeta-producto` en los dos para seguir.
+La etiqueta es lo que diga `selector`. Si cambias uno y no el otro, sale el error NG8001 (tema 4). Vuelve a dejar `app-tarjeta-producto` en los dos para seguir.
 
 #### Comprueba que funciona
 
@@ -734,124 +734,6 @@ La segunda tarjeta tiene fondo crema (`cornsilk`) y la primera no. El estilo viv
 1. **Rompe y comprueba · 2 min:** en el CSS de la tarjeta del ejemplo 1 cambia `:host {` por `.host {` y guarda. Debes ver: la tarjeta sin borde, sin esquinas y sin espacio: `.host` busca elementos con la clase `host` y no hay ninguno. Vuelve a `:host` y el borde regresa.
 
 **Si no ves eso:** el borde rodea solo el texto o se ve partido → falta `display: block` en `:host`. Las dos tarjetas salen crema, o ninguna → revisa que la clase en `app.html` diga `destacado` igual que en `:host(.destacado)`, y que esté solo en la segunda etiqueta.
-
-### Tema 8: El error más común · Básico · 10 min
-
-#### Explicación
-
-Escribir la etiqueta de un componente sin agregarlo a `imports`. La página no se construye y la terminal muestra el error **NG8001**: la etiqueta «no es un elemento conocido» (is not a known element).
-
-#### Ejemplos
-
-```animacion
-a04-ng8001
-```
-
-**Ejemplo 1 · Provocar el error**
-
-`App` tiene la etiqueta en su HTML (como en el tema 5, ejemplo 1) pero su lista `imports` quedó vacía.
-
-La tarjeta vuelve a su plantilla generada (en los temas 6 y 7 la cambiaste):
-
-`src/app/tarjeta-producto/tarjeta-producto.html`
-
-```html
-<p>tarjeta-producto works!</p>
-```
-
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto'; // Se importa la clase con import de TypeScript…
-
-@Component({
-  imports: [], // …pero falta en imports del componente: la etiqueta no se reconoce
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
-})
-export class App {}
-```
-
-```salida
-$ ng build
-✘ [ERROR] NG8001: 'app-tarjeta-producto' is not a known element:
-1. If 'app-tarjeta-producto' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'app-tarjeta-producto' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message. Find more at https://next.angular.dev/errors/NG8001 [plugin angular-compiler]
-
-    src/app/app.html:2:0:
-      2 │ <app-tarjeta-producto />
-        ╵ ~~~~~~~~~~~~~~~~~~~~~~~~
-
-  Error occurs in the template of component App.
-```
-
-Tener el `import` de la línea 2 no basta. La sugerencia 1 pide revisar `@Component.imports`; la 2 habla de Web Components, que no es tu caso.
-
-**Ejemplo 2 · El arreglo**
-
-La clase vuelve a la lista. `app.html` no cambia.
-
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
-
-@Component({ // Corregido: el componente ya está en imports y la plantilla lo reconoce
-  imports: [TarjetaProducto],
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
-})
-export class App {}
-```
-
-```resultado
-<h1>Panadería La Espiga</h1>
-<p>tarjeta-producto works!</p>
-```
-
-El error desaparece y la tarjeta vuelve a la página.
-
-**Ejemplo 3 · El mismo error por una letra**
-
-`app.ts` queda igual que en el ejemplo 2; en el HTML falta una «c».
-
-`src/app/app.html`
-
-```html
-<h1>Panadería La Espiga</h1>
-<app-tarjeta-produto />
-```
-
-```salida
-$ ng build
-▲ [WARNING] NG8113: All imports are unused [plugin angular-compiler]
-
-    src/app/app.ts:5:2:
-      5 │   imports: [TarjetaProducto],
-        ╵   ~~~~~~~
-
-✘ [ERROR] NG8001: 'app-tarjeta-produto' is not a known element:
-1. If 'app-tarjeta-produto' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'app-tarjeta-produto' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message. Find more at https://next.angular.dev/errors/NG8001 [plugin angular-compiler]
-
-    src/app/app.html:2:0:
-      2 │ <app-tarjeta-produto />
-        ╵ ~~~~~~~~~~~~~~~~~~~~~~~
-```
-
-Angular no conoce ninguna etiqueta con ese nombre, y además avisa que `TarjetaProducto` quedó sin usar. Copia el selector exacto desde `tarjeta-producto.ts` y el error se va.
-
-#### Comprueba que funciona
-
-1. Deja `imports: []` en `app.ts` como en el ejemplo 1 y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'app-tarjeta-producto' is not a known element:`.
-2. Vuelve a poner `imports: [TarjetaProducto]` como en el ejemplo 2 y guarda. Debes ver: el error desaparece y la página muestra «tarjeta-producto works!».
-3. Quita la «c» de la etiqueta como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG8001: 'app-tarjeta-produto' is not a known element`. Corrige la etiqueta y el error se va.
-
-**Si no ves eso:** el error sigue después del paso 2 → la página aún usa una etiqueta que no coincide con el selector; cópiala tal cual desde `tarjeta-producto.ts`. Sale además que no encuentra `TarjetaProducto` → falta la línea `import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';` arriba del archivo.
 
 ## Autoevaluación del capítulo
 

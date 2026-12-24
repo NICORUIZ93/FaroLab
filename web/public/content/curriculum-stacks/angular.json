@@ -324,7 +324,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 7,
    "topics": [
     {
      "title": "@Component",
@@ -399,17 +399,6 @@
       "module": "4",
       "order": 7,
       "fragment": "tema-7-host"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común",
-     "status": "actual",
-     "current": {
-      "module": "4",
-      "order": 8,
-      "fragment": "tema-8-el-error-mas-comun"
      },
      "sources": [],
      "courseSources": []
@@ -516,7 +505,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 11,
+   "topicCount": 10,
    "topics": [
     {
      "title": "Interpolación",
@@ -624,17 +613,6 @@
       "module": "6",
       "order": 10,
       "fragment": "tema-10-let"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común",
-     "status": "actual",
-     "current": {
-      "module": "6",
-      "order": 11,
-      "fragment": "tema-11-el-error-mas-comun"
      },
      "sources": [],
      "courseSources": []

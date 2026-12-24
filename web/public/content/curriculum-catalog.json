@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1922,
+  "currentTopics": 1920,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1922,
+  "provisionalTopics": 1920,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -66,11 +66,11 @@
    "id": "angular",
    "asset": "content/curriculum-stacks/angular.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 278,
+   "currentTopicCount": 276,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 278,
+   "topicCount": 276,
    "moduleCount": 36,
    "bookCount": 0,
    "courseCount": 0,
@@ -104,7 +104,7 @@
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 8
+     "topicCount": 7
     },
     {
      "id": "5",
@@ -116,7 +116,7 @@
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 11
+     "topicCount": 10
     },
     {
      "id": "7",

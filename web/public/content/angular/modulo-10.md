@@ -837,7 +837,7 @@ Ahora el signal recibe un arreglo nuevo, avisa, y el computed cuenta 2.
 
 1. Cambia a `{{ cantidad() }}`. Debes ver: «Cantidad: 1» y ningún aviso.
 
-**Si no ves eso:** en el ejemplo 3 el número sí sube con `push` → estás viendo el ejemplo 3 porque no guardaste el cambio; revisa que `agregar()` diga `this.carrito().push('Pan de bono')`. Con `update` la terminal marca un error de tipos → escribiste `lista.push(…)`, que devuelve un número; `update` debe devolver un arreglo nuevo: `[...lista, 'Pan de bono']`.
+**Si no ves eso:** en el ejemplo 2 el número sí sube → tu `agregar()` usa `update` en vez de `push`, que es el arreglo del ejemplo 3. En el ejemplo 3 la terminal marca un error de tipos → escribiste `lista.push(…)`, que devuelve un número; `update` debe devolver un arreglo nuevo: `[...lista, 'Pan de bono']`.
 
 ## Autoevaluación del capítulo
 
