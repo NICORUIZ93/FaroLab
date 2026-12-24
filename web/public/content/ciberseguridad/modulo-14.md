@@ -505,7 +505,7 @@ El trabajo del módulo encaja en las seis funciones del marco **NIST CSF 2.0**, 
 | **Identificar** | Descubrir el servicio olvidado y la línea base |
 | **Proteger** | SSH con llaves, firewall, mTLS y parches |
 | **Detectar** | Contador del firewall y SSH con registro detallado |
-| **Responder** | Pendiente: lo trabajas en el Módulo 17 |
+| **Responder** | Pendiente: lo trabajas en el Módulo 18 |
 | **Recuperar** | Pendiente: exige copias de seguridad y probar que se restauran |
 
 #### Comprueba que funciona

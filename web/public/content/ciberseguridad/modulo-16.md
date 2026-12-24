@@ -2,7 +2,7 @@
 
 **Vienes de:** [Módulo 15: OWASP Top 10 en profundidad](/curso/ciberseguridad/15).
 
-**Sigues con:** [Módulo 17: Respuesta a incidentes, informática forense y Capstone Purple Team](/curso/ciberseguridad/17).
+**Sigues con:** [Módulo 17: Seguridad en Android: analizar y proteger tu propia app](/curso/ciberseguridad/17).
 
 **Objetivo:** auditar una imagen de contenedor, sacar de ella un secreto que alguien creía borrado, construir una versión segura y limitar lo que puede hacer al ejecutarse. Después comprobarás permisos de nube con denegaciones reales.
 

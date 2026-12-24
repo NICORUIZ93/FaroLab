@@ -761,10 +761,62 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Los primeros minutos: evidencia volátil",
+     "title": "Qué hay dentro de una app y quién puede leerlo",
      "status": "actual",
      "current": {
       "module": "17",
+      "order": 1,
+      "fragment": "tema-1-que-hay-dentro-de-una-app-y-quien-puede-leerlo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Un auditor propio, basado en MASVS",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 2,
+      "fragment": "tema-2-un-auditor-propio-basado-en-masvs"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Corregir y probar ejecutando la app",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 3,
+      "fragment": "tema-3-corregir-y-probar-ejecutando-la-app"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La firma: quién publicó y qué no cambió",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 4,
+      "fragment": "tema-4-la-firma-quien-publico-y-que-no-cambio"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Los primeros minutos: evidencia volátil",
+     "status": "actual",
+     "current": {
+      "module": "18",
       "order": 1,
       "fragment": "tema-1-los-primeros-minutos-evidencia-volatil"
      },
@@ -775,7 +827,7 @@
      "title": "Cadena de custodia: evidencia que resiste preguntas",
      "status": "actual",
      "current": {
-      "module": "17",
+      "module": "18",
       "order": 2,
       "fragment": "tema-2-cadena-de-custodia-evidencia-que-resiste-preguntas"
      },
@@ -786,7 +838,7 @@
      "title": "Disco: recuperar lo borrado y ordenar el tiempo",
      "status": "actual",
      "current": {
-      "module": "17",
+      "module": "18",
       "order": 3,
       "fragment": "tema-3-disco-recuperar-lo-borrado-y-ordenar-el-tiempo"
      },
@@ -797,7 +849,7 @@
      "title": "Capstone: contener, limpiar, recuperar e informar",
      "status": "actual",
      "current": {
-      "module": "17",
+      "module": "18",
       "order": 4,
       "fragment": "tema-4-capstone-contener-limpiar-recuperar-e-informar"
      },

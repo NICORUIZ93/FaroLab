@@ -458,7 +458,7 @@ PASA  A10 ante un fallo, no aprueba
 
 **Si no ves eso:** si `pip` dice que no encuentra el paquete, `suministro.sh` no terminó: ejecútalo solo y lee el error.
 
-**Lo que este laboratorio no cubre:** A06, A07, A08 y A09 no tienen ejercicio propio aquí. El límite de intentos está en el Módulo 9, los registros y alertas en los Módulos 12 y 13, y la firma de evidencia en el 17.
+**Lo que este laboratorio no cubre:** A06, A07, A08 y A09 no tienen ejercicio propio aquí. El límite de intentos está en el Módulo 9, los registros y alertas en los Módulos 12 y 13, y la firma de evidencia en el 18.
 
 **Para ir más allá:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) · [Control de acceso (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [Prevenir XSS (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [Instalación con huellas (pip)](https://pip.pypa.io/en/stable/topics/secure-installs/)
 

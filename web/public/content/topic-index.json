@@ -1760,6 +1760,24 @@
     ],
     "17": [
       {
+        "title": "Qué hay dentro de una app y quién puede leerlo",
+        "fragment": "tema-1-que-hay-dentro-de-una-app-y-quien-puede-leerlo"
+      },
+      {
+        "title": "Un auditor propio, basado en MASVS",
+        "fragment": "tema-2-un-auditor-propio-basado-en-masvs"
+      },
+      {
+        "title": "Corregir y probar ejecutando la app",
+        "fragment": "tema-3-corregir-y-probar-ejecutando-la-app"
+      },
+      {
+        "title": "La firma: quién publicó y qué no cambió",
+        "fragment": "tema-4-la-firma-quien-publico-y-que-no-cambio"
+      }
+    ],
+    "18": [
+      {
         "title": "Los primeros minutos: evidencia volátil",
         "fragment": "tema-1-los-primeros-minutos-evidencia-volatil"
       },
