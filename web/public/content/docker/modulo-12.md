@@ -36,16 +36,6 @@ dk12-cache-mount
 
 ![Captura real: al agregar una dependencia, el build sin montaje vuelve a descargar todos los paquetes y el build con montaje reutiliza los que ya tenía](./figures/m12-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--mount=type=cache` | La carpeta de descargas sobrevive entre construcciones | Cada cambio de dependencias descarga todo otra vez |
-| `target=/root/.npm` | Es donde `npm` guarda su caché | El montaje queda en una carpeta que nadie usa |
-| BuildKit (Docker 23+) | Es el motor que entiende `--mount` | El constructor antiguo dice que no conoce la opción |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El proyecto y dos Dockerfiles**
 
 `buildkit/package.json`
@@ -167,16 +157,6 @@ dk12-secretos
 
 ![Captura real: docker history muestra el token del ARG en texto plano, mientras la imagen con --mount=type=secret no deja rastro](./figures/m12-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--mount=type=secret` | El secreto solo existe durante ese `RUN` | Con `ARG`, el token queda en la historia de la imagen |
-| `id=` | Une el `Dockerfile` con lo que pasas en `--secret` | BuildKit no sabe qué secreto montar |
-| `--secret … src=` o `env=` | Entrega el valor al constructor sin escribirlo en el `Dockerfile` | El token terminaría escrito en un archivo del repositorio |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: el token por `ARG`**
 
 `buildkit/Dockerfile.arg`
@@ -278,16 +258,6 @@ dk12-multiplataforma
 
 ![Captura real: docker buildx imagetools inspect muestra la lista de manifiestos de aurora/multi:1.0 con una imagen linux/amd64 y otra linux/arm64](./figures/m12-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--platform linux/amd64,linux/arm64` | Construye una imagen por arquitectura con un solo nombre | En un Mac con Apple Silicon o un servidor ARM: `exec format error` |
-| `FROM --platform=$BUILDPLATFORM` | La compilación corre nativa, sin emulación | Cada `RUN` de `arm64` se emula y tarda muchísimo |
-| `ARG TARGETARCH` | Dice para qué arquitectura compilar | El binario sale siempre para la arquitectura de tu máquina |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un Dockerfile con compilación cruzada**
 
 `buildkit/multi/Dockerfile`
@@ -367,9 +337,10 @@ La variante `amd64` corre. La `arm64`, en una máquina Intel/AMD **sin** emulaci
 
 #### Comprueba que funciona
 
-1. Construye la imagen multiplataforma y confirma con `imagetools inspect` las dos plataformas.
-2. Mira tu arquitectura con `docker version --format '{{.Server.Arch}}'` y compárala con la línea que imprime `docker run --rm aurora/multi:1.0`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final ejecuta algo. Agrega `RUN apk --version` después del `COPY` de la etapa final y construye las dos plataformas. En una máquina sin emulación falla en la etapa `linux/arm64` con `exec /bin/sh: exec format error`; en Docker Desktop funciona, pero emulado. Por eso la etapa final solo copia. Quita la línea.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira tu arquitectura con `docker version --format '{{.Server.Arch}}'` y compárala con la línea que imprime `docker run --rm aurora/multi:1.0`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final ejecuta algo. Agrega `RUN apk --version` después del `COPY` de la etapa final y construye las dos plataformas. En una máquina sin emulación falla en la etapa `linux/arm64` con `exec /bin/sh: exec format error`; en Docker Desktop funciona, pero emulado. Por eso la etapa final solo copia. Quita la línea.
 
 **Si no ves eso:** si `docker buildx build --platform …` dice `Multi-platform build is not supported for the docker driver`, tu motor no usa el almacén de containerd: en Docker Desktop actívalo en Settings → General → «Use containerd for pulling and storing images».
 
@@ -393,16 +364,6 @@ dk12-bake
 ```
 
 ![Captura real: docker buildx bake --print resuelve los dos targets del grupo default con sus etiquetas, y la construcción con caché importada marca CACHED cada paso](./figures/m12-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker-bake.hcl` | Todas las construcciones del proyecto en un archivo | Comandos largos repetidos en scripts y en CI |
-| `--cache-to` / `--cache-from` | La caché viaja entre máquinas y corridas de CI | Cada corrida de CI construye todo desde cero |
-| `--sbom` / `--provenance` | El SBOM y el origen viajan pegados a la imagen | El inventario queda en un archivo aparte que se pierde |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un archivo para todas las construcciones**
 
@@ -499,18 +460,16 @@ El registro tiene, junto a la imagen, su SBOM en SPDX y su procedencia en el for
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker buildx bake --print` y relaciona cada campo del JSON con el archivo `docker-bake.hcl`.
-2. Construye solo un target: `docker buildx bake api`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el grupo nombra un target que no existe. Cambia `targets = ["api", "multi"]` por `["api", "mlti"]` y ejecuta `docker buildx bake --print`. Falla con `failed to find target mlti`. Corrígelo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Construye solo un target: `docker buildx bake api`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el grupo nombra un target que no existe. Cambia `targets = ["api", "multi"]` por `["api", "mlti"]` y ejecuta `docker buildx bake --print`. Falla con `failed to find target mlti`. Corrígelo.
 
 **Si no ves eso:** si `--cache-to type=local` dice que el exportador no está soportado con el driver `docker`, tu motor no usa el almacén de containerd; crea un constructor dedicado con `docker buildx create --use --name aurora` y repite.
 
 **Para ir más allá:** [BuildKit](https://docs.docker.com/build/buildkit/) · [Montajes de caché y secretos](https://docs.docker.com/build/building/secrets/) · [Construcción multiplataforma](https://docs.docker.com/build/building/multi-platform/) · [Bake](https://docs.docker.com/build/bake/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk12-buildkit

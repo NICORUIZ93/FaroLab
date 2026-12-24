@@ -30,13 +30,7 @@ flowchart LR
   Pigeon["Pigeon @HostApi (gen)"] -.->|"Evita claves String manuales"| Dart
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `MethodChannel('co.aurora/dispositivo')` | Define el identificador único de petición-respuesta con nativo | Nombres distintos entre Dart y Kotlin causan `MissingPluginException` |
-| `invokeMethod<int>('obtenerBateria')` | Invoca un método concreto y tipa la respuesta esperada | Retornos sin tipo propician fallos de cast en tiempo de ejecución |
-| `StandardMethodCodec` | Serializa tipos estándar (`int`, `String`, `List`, `Map`) en bytes | Estructuras complejas arbitrarias fallan al cruzar al lado nativo |
+- **`invokeMethod<int>('obtenerBateria')`:** invoca un método concreto y tipa la respuesta esperada.
 
 **Declaración base del canal en `lib/nativo/dispositivo_channel.dart`:**
 
@@ -67,8 +61,9 @@ No issues found! (ran in 3.9s)
 
 #### Comprueba que funciona
 
-1. Crea `lib/nativo/dispositivo_channel.dart` con nombres de canal constantes (`co.aurora/dispositivo` y `co.aurora/conectividad`).
-2. **Rompe y comprueba · 2 min:** pasa un `MethodChannel('nombre-equivocado')` en el test y observa cómo responde `MissingPluginException` al invocar `obtenerBateria`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa un `MethodChannel('nombre-equivocado')` en el test y observa cómo responde `MissingPluginException` al invocar `obtenerBateria`.
 
 ---
 
@@ -86,13 +81,7 @@ Envolviendo `invokeMethod` dentro de un `try/catch` específico degradamos con e
 fl11-platform-exception
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `on PlatformException` | Captura fallos devueltos por Kotlin/Swift sin romper la UI | Permisos denegados o sensores rotos crashean la pantalla |
-| `on MissingPluginException` | Protege cuando la plataforma (Web o test) no implementa el canal | Ejecutar en navegador o desktop sin código nativo lanzaría excepción |
-| `setMockMethodCallHandler` | Simula respuestas y errores reales a nivel de `BinaryMessenger` | Tendrías que envolver cada canal en interfaces extra solo para probarlo |
+- **`setMockMethodCallHandler`:** simula respuestas y errores reales a nivel de `BinaryMessenger`.
 
 **Archivo completo `lib/nativo/dispositivo_channel.dart`:**
 
@@ -139,8 +128,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_
 
 #### Comprueba que funciona
 
-1. Ejecuta el test de `BinaryMessenger` comprobando que retorna `87` en éxito y `null` cuando el handler nativo lanza `PlatformException`.
-2. **Rompe y comprueba · 2 min:** quita `on PlatformException` en `leerNivelBateria()` y verifica que `flutter test` falla exponiendo la excepción `PlatformException(SIN_PERMISO, ...)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `on PlatformException` en `leerNivelBateria()` y verifica que `flutter test` falla exponiendo la excepción `PlatformException(SIN_PERMISO, ...)`.
 
 ---
 
@@ -158,13 +148,7 @@ Consultar cada medio segundo mediante un `Timer` y `MethodChannel` si volvió el
 fl11-event-channel
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `EventChannel.receiveBroadcastStream()` | Suscribe un `Stream` reactivo alimentado por el sistema operativo | Sondeo con `Timer` agotaría batería en dispositivos reales |
-| `StandardMethodCodec` en tests | Codifica eventos binarios (`listen`, `encodeSuccessEnvelope`) reales | Sin probar el sobre binario nunca verificas la deserialización real |
-| `map((evento) => evento.toString())` | Normaliza los paquetes `dynamic` recibidos al tipo seguro esperado | Expondrías `Stream<dynamic>` propenso a errores de tipo en la UI |
+- **`EventChannel.receiveBroadcastStream()`:** suscribe un `Stream` reactivo alimentado por el sistema operativo.
 
 **Suscripción reactiva al flujo nativo en `aurora_m11_canales_test.dart`:**
 
@@ -212,12 +196,6 @@ Escribir canales manuales con strings (`'obtenerBateria'`) y mapas sin esquema (
 fl11-pigeon-contrato
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clase `InfoDispositivo` (`encode`/`decode`) | Contrato compartido con campos fijos y tipos comprobados en compilación | Claves de texto (`'bateria'` vs `'nivelBateria'`) fallan solo en ejecución |
-| `abstract interface class DispositivoHostApi` | Define la firma exacta que debe implementar Kotlin y Swift | Desincronización silenciosa de argumentos al evolucionar el API |
 
 <details>
 <summary>Red de seguridad: lib/nativo/dispositivo_pigeon_contrato.dart y test/aurora_m11_canales_test.dart completos</summary>
@@ -328,13 +306,11 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m11_canales_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** intercambia la posición `0` y `1` en `encode()` dentro del contrato y comprueba cómo falla inmediatamente el tipo fuerte al decodificar en `InfoDispositivo.decode`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Rompe y comprueba · 2 min:** intercambia la posición `0` y `1` en `encode()` dentro del contrato y comprueba cómo falla inmediatamente el tipo fuerte al decodificar en `InfoDispositivo.decode`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl11-methodchannel

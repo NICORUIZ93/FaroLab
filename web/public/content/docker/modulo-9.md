@@ -33,16 +33,6 @@ dk09-memoria
 
 ![Captura real: el contenedor con --memory 64m termina con código 137 y docker inspect muestra OOMKilled true](./figures/m09-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--memory` | Pone techo a la RAM del contenedor | Una fuga se come la memoria de todo el servidor |
-| `--memory-swap` igual a `--memory` | Sin swap: falla rápido y claro | El contenedor se arrastra lentísimo usando disco como memoria |
-| `State.OOMKilled` | Confirma que el núcleo lo mató por memoria | Confundes una falta de memoria con un error de tu código |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un programa que se come la memoria**
 
 Este programa de Node reserva 1 MB tras otro sin soltarlos, como una fuga real.
@@ -138,9 +128,10 @@ OOMKilled: true · Memoria máxima: 67108864 bytes
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y confirma `Código: 137 · OOMKilled: true`.
-2. Sube el límite a `--memory 128m --memory-swap 128m` y fíjate en que el programa llega más lejos antes de morir.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con un límite absurdo. Ejecuta `docker run --rm --memory 4m alpine:3.25 true`. Docker se niega: `Minimum memory limit allowed is 6MB`. El motor protege contra límites con los que nada podría arrancar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Sube el límite a `--memory 128m --memory-swap 128m` y fíjate en que el programa llega más lejos antes de morir.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con un límite absurdo. Ejecuta `docker run --rm --memory 4m alpine:3.25 true`. Docker se niega: `Minimum memory limit allowed is 6MB`. El motor protege contra límites con los que nada podría arrancar.
 
 **Si no ves eso:** si en Docker Desktop el contenedor llega a muchos más MB de los que pusiste, revisa que escribiste `64m` (con `m`): un número sin unidad son **bytes**.
 
@@ -167,16 +158,6 @@ dk09-cpu
 ```
 
 ![Captura real: docker stats muestra el contenedor sin límite cerca del 100 % de CPU y el limitado con --cpus 0.5 cerca del 50 %](./figures/m09-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--cpus` | Techo de CPU por contenedor | Un bucle infinito acapara la CPU y frena a todos |
-| `docker stats --no-stream` | Una medición para leer o guardar | `stats` normal se queda en pantalla hasta Ctrl+C |
-| Columna `MEM USAGE / LIMIT` | Muestra el consumo frente al límite | No ves si un contenedor está a punto del OOM |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos bucles infinitos, uno con límite**
 
@@ -232,9 +213,10 @@ Nginx usa unos pocos MiB de sus 128: tiene margen. La columna `PIDS` cuenta los 
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker stats` (sin `--no-stream`) con los dos bucles del ejemplo 1 y mira cómo se actualiza cada segundo. Sal con Ctrl+C.
-2. Agrega `--cpus 1.5` a un contenedor nuevo con dos bucles (`sh -c 'while :; do :; done & while :; do :; done'`) y comprueba que marca cerca del 150 % (si tu máquina tiene dos núcleos o más).
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides más CPU de la que hay. Ejecuta `docker run --rm --cpus 64 alpine:3.25 true` (o un número mayor que los núcleos de tu máquina). Responde `range of CPUs is from 0.01 to N.00, as there are only N CPUs available`, con el número de tu equipo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `--cpus 1.5` a un contenedor nuevo con dos bucles (`sh -c 'while :; do :; done & while :; do :; done'`) y comprueba que marca cerca del 150 % (si tu máquina tiene dos núcleos o más).
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pides más CPU de la que hay. Ejecuta `docker run --rm --cpus 64 alpine:3.25 true` (o un número mayor que los núcleos de tu máquina). Responde `range of CPUs is from 0.01 to N.00, as there are only N CPUs available`, con el número de tu equipo.
 
 **Si no ves eso:** si `docker stats` no muestra columnas de memoria en Linux, tu sistema no tiene activo el controlador de memoria de cgroups: en Docker Desktop siempre viene activo.
 
@@ -263,16 +245,6 @@ dk09-registros
 ```
 
 ![Captura real: con max-size=10k y max-file=2, de 2000 líneas escritas docker logs conserva solo las últimas 133](./figures/m09-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `max-size` | Corta el archivo de registro al llegar al tamaño | Un solo archivo crece hasta llenar el disco |
-| `max-file` | Cuántos archivos viejos conservar | La rotación sin límite de archivos también llena el disco |
-| `logging:` en Compose | Deja la política escrita junto al servicio | Cada servidor depende de que alguien se acuerde de configurarlo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin rotación se guarda todo**
 
@@ -376,16 +348,6 @@ dk09-eventos
 
 ![Captura real: docker events muestra la secuencia create, start, oom y die del contenedor que se quedó sin memoria](./figures/m09-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker events --since/--until` | Consulta lo que pasó en un periodo | Solo ves el presente, no la secuencia |
-| `--filter event=oom` | Va directo al tipo de evento que buscas | Buscas a mano entre cientos de eventos |
-| `State.FinishedAt` y `ExitCode` | Cuándo y cómo murió la última vez | No sabes si el reinicio fue a las 3 a. m. ni por qué |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La secuencia de una muerte por memoria**
 
 ```bash
@@ -447,10 +409,7 @@ Con las horas de arranque y fin sabes cuánto duró vivo: aquí, menos de un seg
 
 **Para ir más allá:** [Límites de recursos](https://docs.docker.com/engine/containers/resource_constraints/) · [Drivers de registros](https://docs.docker.com/engine/logging/configure/) · [docker events](https://docs.docker.com/reference/cli/docker/system/events/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk9-limite

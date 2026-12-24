@@ -40,16 +40,6 @@ km18-instalar
 
 ![Captura real: helm instala Argo CD 3.6.6, sus Pods quedan Running y kubectl api-resources muestra los tipos Application, ApplicationSet y AppProject](./figures/m18-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Agente dentro del clúster | Aplica sin dar credenciales del clúster a cada persona o CI | Cada laptop es una puerta a producción |
-| Git como fuente | Historial y revisión de cada cambio | Nadie sabe qué cambió ni quién |
-| Reconciliación continua | Corregir derivas | Cambios manuales olvidados |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar Argo CD con Helm**
 
 Desactivamos dos componentes opcionales (inicio de sesión externo y notificaciones) para ahorrar recursos en un clúster local.
@@ -109,9 +99,10 @@ y entra a `https://localhost:8080` con el usuario `admin` y esa contraseña (el 
 
 #### Comprueba que funciona
 
-1. Abre la interfaz web con el `port-forward` y recorre la pantalla de aplicaciones (aún vacía).
-2. Ejecuta `kubectl get configmap argocd-cm -n argocd -o yaml | grep reconciliation`: Argo CD revisa Git cada 120 s más un margen aleatorio de hasta 60 s.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si creas una `Application` antes de instalar Argo CD en un clúster nuevo. `kubectl apply` falla con `no matches for kind "Application"`: los tipos llegan con la instalación (sus CRD).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `kubectl get configmap argocd-cm -n argocd -o yaml | grep reconciliation`: Argo CD revisa Git cada 120 s más un margen aleatorio de hasta 60 s.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si creas una `Application` antes de instalar Argo CD en un clúster nuevo. `kubectl apply` falla con `no matches for kind "Application"`: los tipos llegan con la instalación (sus CRD).
 
 **Si no ves eso:** si `helm install` agota el tiempo, mira `kubectl get pods -n argocd`: en máquinas lentas la descarga de imágenes tarda; vuelve a intentarlo con `helm upgrade --install` y el mismo comando.
 
@@ -138,16 +129,6 @@ km18-application
 ```
 
 ![Captura real: Gitea recibe el repositorio tienda-gitops, la Application tienda-prod pasa a Synced y Healthy, y el Deployment web aparece en tienda-prod con dos réplicas sin ejecutar kubectl apply sobre él](./figures/m18-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `repoURL` + `path` | Qué carpeta de qué repositorio | Argo CD no sabe qué desplegar |
-| `CreateNamespace=true` | Crear el namespace de destino | La sincronización falla si no existe |
-| `automated` | Sincronizar sin intervención | Hay que pulsar «Sync» en cada cambio |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Gitea dentro del clúster**
 
@@ -375,16 +356,6 @@ km18-ciclo
 
 ![Captura real: un commit que sube las réplicas a tres llega al clúster, un kubectl scale manual a cinco es devuelto a tres por selfHeal y quitar el Service de Git lo borra del clúster por prune](./figures/m18-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Commit + push | El único camino de cambio | Cambios sin rastro |
-| `selfHeal` | Deshacer derivas | Lo que hay en el clúster deja de coincidir con Git |
-| `prune` | Borrar lo que ya no está declarado | Objetos huérfanos que nadie recuerda |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un cambio por Git**
 
 ```bash
@@ -469,16 +440,6 @@ km18-revertir
 ```
 
 ![Captura real: git revert del commit que quitó el Service lo devuelve al clúster, y la Application tienda-dev despliega el overlay de desarrollo con la imagen v1.12.0 junto a producción con v1.11.0](./figures/m18-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `git revert` | Deshacer con historial | Arreglos a mano que no quedan registrados |
-| Una Application por entorno | Desplegar cada overlay en su namespace | Entornos que se pisan entre sí |
-| Secrets fuera de Git | Seguridad | Contraseñas en el historial para siempre |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Revertir un commit**
 
@@ -569,10 +530,7 @@ El Deployment siguió vivo después de borrar la Application: Argo CD dejó de g
 
 **Para ir más allá:** [Argo CD](https://argo-cd.readthedocs.io/en/stable/) · [Principios de OpenGitOps](https://opengitops.dev/) · [Sincronización automática](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [ApplicationSet](https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/) · [Gitea](https://docs.gitea.com/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s18-gitops

@@ -30,14 +30,6 @@ flowchart TD
   E -->|"3. Size goes up dentro del límite"| P
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Expanded` | Fuerza a un hijo de `Row`/`Column` a usar solo el espacio sobrante | Un texto largo desborda la pantalla por la derecha (`RenderFlex overflow`) |
-| `maxLines: 1` + `TextOverflow.ellipsis` | Trunca con `...` en lugar de crecer verticalmente sin límite | Nombres extensos deforman la altura uniforme de las tarjetas |
-| `SizedBox` | Espaciado ligero y constante sin envoltorios extra | Usar `Container` vacío añade nodos y código innecesario |
-
 **Fragmento clave dentro de `TarjetaProducto` (`Row` seguro en 320 px):**
 
 ```dart
@@ -90,14 +82,6 @@ Para que toda la tarjeta responda al toque con efecto Material e incluya callbac
 ```animacion
 fl02-tarjeta-producto
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `super.key` | Identifica cada tarjeta si la lista se filtra o reordena | Flutter podría reutilizar estados equivocados al animar |
-| `InkWell` | Da respuesta visual táctil respetando los bordes de la tarjeta | El usuario toca la tarjeta sin feedback ni acción |
-| `Producto` en `models/producto.dart` | Comparte el mismo modelo inmutable entre catálogo y formulario | Duplicarías `sku`/`nombre`/`precioCentavos` en cada widget |
 
 **Archivo completo en `Red de seguridad` — `lib/widgets/tarjeta_producto.dart`:**
 
@@ -206,9 +190,9 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-1. Crea `lib/models/producto.dart` y `lib/widgets/tarjeta_producto.dart` en `aurora_app`.
-2. Ejecuta `flutter analyze` y confirma `No issues found!`.
-3. **Rompe y comprueba · 2 min:** cambia `borderRadius: BorderRadius.circular(12)` o quita `const` en `CircleAvatar` y verifica cómo `flutter analyze` sugiere mantener constructores `const`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** cambia `borderRadius: BorderRadius.circular(12)` o quita `const` en `CircleAvatar` y verifica cómo `flutter analyze` sugiere mantener constructores `const`.
 
 ---
 
@@ -225,14 +209,6 @@ Construir un `Column` dentro de `SingleChildScrollView` instancia de golpe cada 
 ```animacion
 fl02-listview-builder
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ListView.builder` | Instancia tarjetas perezosamente según desplazamiento | Construye toda la lista en memoria al abrir la pantalla |
-| `Expanded` envolviendo la lista | Entrega altura acotada cuando comparte pantalla con una barra inferior | `Column` + `ListView` lanza `Vertical viewport was given unbounded height` |
-| `itemCount` | Indica a Flutter exactamente cuándo termina el scroll | Si falta, `itemBuilder` intentaría leer índices fuera de rango |
 
 **Uso dentro de `lib/screens/catalogo_screen.dart`:**
 
@@ -281,14 +257,6 @@ En un teléfono de `390 px`, una sola columna se lee cómoda; en una tablet o na
 ```animacion
 fl02-layout-builder
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `LayoutBuilder` | Mide el espacio disponible real para el widget, incluso dividido | Usar `MediaQuery` global falla si el widget vive en un panel lateral |
-| `constraints.maxWidth >= 700` | Umbral claro para cambiar entre 1 columna y cuadrícula | Muestra diseño móvil estirado en tablet/web |
-| `mainAxisExtent: 92` | Fija altura exacta de cada celda del `GridView` sin distorsión | Relación de aspecto variable haría tarjetas altísimas en monitores grandes |
 
 **Fragmento adaptativo de `CatalogoScreen`:**
 
@@ -341,10 +309,7 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "LayoutBuil
 
 ![Captura real en ancho tablet 960 px usando GridView.builder de dos columnas](./figures/02-aurora-catalogo-tablet.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl2-rowcolumn

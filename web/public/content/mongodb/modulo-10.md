@@ -83,10 +83,7 @@ Tu tienda está completa cuando: el modelo evita documentos que crecen sin lími
 
 Terminaste **MongoDB de cero a experto**. El siguiente paso es tuyo: toma una app real tuya y lleva su persistencia a MongoDB aplicando estas decisiones de modelado, índices y consistencia.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo7-replica

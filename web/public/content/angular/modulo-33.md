@@ -26,16 +26,6 @@ a33-que-es
 
 ![Captura real de la terminal: salida de `npm ls` ejecutado en el laboratorio](./figures/m33-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Angular Native (ng-native.com) | Angular que dibuja vistas nativas de iOS/Android vía React Native | — |
-| No es web empacada | `<view>`, `<text>`, `<pressable>` en vez de `<div>` | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tres formas de llevar Angular al teléfono**
 
 De la más parecida al navegador a la más nativa.
@@ -80,18 +70,6 @@ Sin teléfono también se trabaja: `npm test` corre las pruebas en Node y `npm r
 ```animacion
 a33-crear
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `create-expo-app --template @ng-native/template` | Proyecto listo con Expo + Angular | — |
-| `npm start` + Expo Go | Ver la app en el teléfono (misma red Wi-Fi) | — |
-| `npm test` y `npm run typecheck` | Comprobar sin teléfono | — |
-| `npm run web` | No existe aquí: la plantilla es solo iOS/Android | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el proyecto**
 
@@ -162,9 +140,7 @@ View
 
 #### Comprueba que funciona
 
-1. Ejecuta `npx create-expo-app@latest mi-app --template @ng-native/template`. Debes ver: `Creating mi-app using the @ng-native/template template.` y, al final, `✅ Your project is ready!`
-2. Entra con `cd mi-app` y ejecuta `npm test` y `npm run typecheck`. Debes ver: `Tests  1 passed (1)` y, del `typecheck`, solo la línea `> node metro.config.js && ngc -p tsconfig.json --noEmit`, sin errores.
-3. Guarda `src/app/ver.test.ts` y ejecuta `npx vitest run --project node --silent=false src/app/ver.test.ts`. Debes ver: el árbol con `RawText "Angular, natively"` y `RawText "Tapped 0 times"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la instalación se detiene por espacio → necesita cerca de 826 MB libres para `node_modules`. `npm test` dice que no encuentra `vitest` → la instalación no terminó; corre `npm install` dentro de `mi-app`. Corriste `npm run web` → esta plantilla no tiene versión web; usa `npm test`.
 
@@ -179,18 +155,6 @@ Cada etiqueta nativa es un **componente** de Angular que se importa de `@ng-nati
 ```animacion
 a33-componentes
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `<view>` | La caja (el `div` nativo) | — |
-| `<text>` | Todo texto va dentro de `<text>` | Texto suelto no se dibuja |
-| `<pressable>` | Lo que se puede tocar | — |
-| Pruebas en Node (`@ng-native/testing`) | Comprueban la app sin simulador | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La panadería en el teléfono**
 
@@ -299,16 +263,6 @@ En el teléfono no hay mouse: los **eventos** son los del teléfono. `(press)` e
 a33-eventos
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `(press)` | El clic nativo | `(click)` no existe |
-| `(changeText)` | Lo escrito llega como texto directo | `$event.target.value` no existe |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un campo de texto con [(value)]**
 
 Un campo para el nombre y un saludo que lo repite.
@@ -415,8 +369,9 @@ View
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `escribir.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/escribir.test.ts`. Debes ver: `TextInput placeholder="Tu nombre" value="Ana"` y `RawText "Hola, Ana"`.
-2. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: además, `RawText "Cambios: 3"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: además, `RawText "Cambios: 3"`.
 
 **Si no ves eso:** la prueba falla porque no encuentra el placeholder → en el `<text-input>` debe decir exactamente `placeholder="Tu nombre"`. Sale «Hola, » sin nombre → el signal no se llama igual en `[(value)]="nombre"` y en `{{ nombre() }}`; deben ser el mismo.
 
@@ -431,17 +386,6 @@ El `styles` de un componente es **CSS de verdad**, que se compila al construir y
 ```animacion
 a33-estilos
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `styles` con CSS | Subconjunto de CSS sobre flexbox nativo | — |
-| `:host { flex: 1 }` | El componente ocupa la pantalla | La app queda en una franja |
-| Colores en pruebas | Llegan como `rgb(…)` | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El botón café de la panadería**
 
@@ -573,8 +517,7 @@ $ npm run typecheck
 
 #### Comprueba que funciona
 
-1. Guarda el `app.ts` y el `color.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/color.test.ts`. Debes ver: `backgroundColor: 'rgb(138, 75, 8)'`, `paddingTop: 14` y `Tests  1 passed (1)`.
-2. Guarda el `app.ts` del ejemplo 2 y ejecuta la misma prueba y `npm run typecheck`. Debes ver: `Tests  1 passed (1)` y el `typecheck` sin errores.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la prueba falla con otro color → todavía tienes `#3b6ef5` (azul) en `.button`; cambia ese valor por `#8a4b08`. El cambio de colores del modo oscuro no se ve en la prueba → es normal: eso solo se comprueba en el simulador.
 
@@ -589,16 +532,6 @@ En el teléfono, la accesibilidad (capítulo 30) se da con **propiedades**: `acc
 ```animacion
 a33-accesibilidad
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `accessibilityRole="button"` | El lector del teléfono dice «botón» | — |
-| `accessibilityLabel` | Nombre que se oye, distinto del texto | Las pruebas por nombre no lo encuentran |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un botón «+» sin nombre**
 
@@ -731,17 +664,6 @@ La plantilla trae una prueba en `src/app/app.test.ts` hecha con **@ng-native/tes
 a33-pruebas
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@ng-native/testing` | render, screen y userEvent como Testing Library | — |
-| Corre en Node contra una capa simulada | Sin teléfono ni simulador | — |
-| `--project ios` / `--project android` | Pruebas en simulador real (Xcode/SDK) | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La prueba vieja falla con la panadería**
 
 Antes de correr, limpia: borra `src/app/ver.test.ts`, borra `src/app/tres.test.ts`, borra `src/app/escribir.test.ts`, borra `src/app/color.test.ts` y borra `src/app/nombre.test.ts` (eran de los temas anteriores y ya no compilan con esta app), y vuelve al `app.ts` del tema 3:
@@ -861,16 +783,6 @@ Escribir como en el navegador. En Angular Native no hay HTML ni `document`: no e
 a33-error
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `<View>` con mayúscula | Los elementos del template van en minúscula | `element <View> is capitalized` |
-| `npm run typecheck` | Lo marca como `NG8001` | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · `<View>` en mayúscula**
 
 El `app.ts` del tema 3 con `<view>` escrito como en React.
@@ -968,8 +880,6 @@ Este es peor: la prueba pasa y `npm run typecheck` no da error. Solo los dos avi
 **Si no ves eso:** en el paso 3 no salen los avisos `[angular-native]` → te faltó `--silent=false`, que deja ver lo que se imprime. Sigue el error del paso 2 → quedó una `</View>` de cierre en mayúscula.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng33-nativo

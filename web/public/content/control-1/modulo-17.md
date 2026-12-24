@@ -163,8 +163,6 @@ Subir \(K\) agranda el círculo y obliga a que \(-1\) quede dentro. Físicamente
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m17-nyq
 pregunta: Según el criterio de Nyquist (lazo abierto estable), el lazo cerrado es inestable si la curva…

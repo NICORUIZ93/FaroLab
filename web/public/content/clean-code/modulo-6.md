@@ -26,8 +26,6 @@ Se crean las carpetas `src/main/java` (el código) y `src/test/java` (las prueba
 cc06-proyecto
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear el proyecto**
 
 Las carpetas, los dos archivos de Gradle y el wrapper. Para este paso necesitas Gradle instalado una sola vez (IntelliJ IDEA lo hace por ti si eliges File → New → Project con Build system Gradle).
@@ -193,12 +191,11 @@ Gradle corre todas las clases de prueba que encuentra en `src/test/java`: por es
 
 #### Comprueba que funciona
 
-1. Dentro de `reparto-pruebas`, con `settings.gradle` y `build.gradle` ya creados, ejecuta los comandos del ejemplo 1 y luego `ls` (en Windows, `dir`). Debes ver: `BUILD SUCCESSFUL` y en la lista `gradlew`, `gradlew.bat`, la carpeta `gradle` y `src`.
-2. Guarda `PrimeraPruebaTest.java` en `src/test/java/co/reparto/` y ejecuta `./gradlew test` (en Windows, `gradlew test`). Debes ver: `PrimeraPruebaTest > sumaDePrueba() PASSED` y `BUILD SUCCESSFUL`.
-3. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
 
 **Si no ves eso:** si `gradle wrapper` no se reconoce, Gradle no está instalado → instálalo o crea el proyecto desde IntelliJ IDEA con Build system Gradle. Si `./gradlew test` termina en `BUILD SUCCESSFUL` sin ninguna línea `PASSED`, la prueba quedó fuera de `src/test/java/co/reparto/` → muévela a esa ruta exacta.
-
 
 ### Tema 2: Estructura Arrange-Act-Assert (Dado-Cuando-Entonces) · Básico · 15 min
 
@@ -215,8 +212,6 @@ Se escribe una prueba por caso, con sus tres bloques: al principio con los comen
 ```animacion
 cc06-aaa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una prueba con los tres bloques**
 
@@ -390,8 +385,6 @@ Se piensa la frase «cuando pasa X, resulta Y» y se escribe en camelCase como n
 cc06-nombres
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Nombres que no dicen nada**
 
 Dos pruebas llamadas `test1` y `test2`.
@@ -557,8 +550,6 @@ Se importa `assertThat` con `import static org.assertj.core.api.Assertions.asser
 ```animacion
 cc06-assertj
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Varias aserciones encadenadas**
 
@@ -727,12 +718,11 @@ BUILD SUCCESSFUL in 1m 49s
 
 #### Comprueba que funciona
 
-1. Copia los archivos del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `envioExpressDe3Kilos() PASSED`.
-2. Cambia la prueba por la del ejemplo 2 y ejecuta. Debes ver: `pesoCeroSeRechaza() PASSED` junto a la anterior.
-3. Agrega `Bodega.java` y `BodegaTest.java` del ejemplo 3 y ejecuta. Debes ver: `BodegaTest > guardaLosPedidosEnElOrdenEnQueLlegan() PASSED` y las dos pruebas de la calculadora.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `Bodega.java` y `BodegaTest.java` del ejemplo 3 y ejecuta. Debes ver: `BodegaTest > guardaLosPedidosEnElOrdenEnQueLlegan() PASSED` y las dos pruebas de la calculadora.
 
 **Si no ves eso:** si sale `cannot find symbol: method assertThatThrownBy`, falta su `import static` arriba de la prueba. Si `isBetween` no compila, escribiste `10000` y `20000` sin la `L` → la tarifa es `long`, usa `10000L` y `20000L`.
-
 
 ### Tema 5: Pruebas parametrizadas con @ParameterizedTest · Intermedio · 15 min
 
@@ -749,8 +739,6 @@ Se cambia `@Test` por `@ParameterizedTest`, se escribe la tabla en `@CsvSource` 
 ```animacion
 cc06-parametrizadas
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una tabla de casos**
 
@@ -919,8 +907,6 @@ Se escribe la prueba y se ve en rojo; se cambia el código hasta verla en verde;
 ```animacion
 cc06-tdd
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Rojo: la prueba del recargo express**
 
@@ -1122,8 +1108,6 @@ Se crea el objeto dentro de cada prueba o en un método con `@BeforeEach`, nunca
 cc06-independientes
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Cada prueba con su propia bodega**
 
 Cada prueba crea su `Bodega` adentro. No comparten nada.
@@ -1314,8 +1298,6 @@ Se lee la línea `* What went wrong:` de la salida: `Failed to load JUnit Platfo
 ```animacion
 cc06-error-launcher
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Falta el launcher**
 
@@ -1523,8 +1505,6 @@ La prueba corre y pasa. Si alguna vez `./gradlew test` falla sin mostrar ninguna
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc6-tdd

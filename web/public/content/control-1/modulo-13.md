@@ -186,8 +186,6 @@ Verificación por Routh: el polinomio característico es \(s^2+(1+K)s+2K\). Para
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m13-ramas
 pregunta: El lugar de las raíces tiene tantas ramas como polos en lazo abierto. Si hay 3 polos, ¿cuántas ramas?

@@ -127,8 +127,6 @@ En el **Módulo 5** sumas comunicación **asíncrona**: eventos con Kafka y tiem
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa4-acl
 pregunta: La capa anticorrupción (ACL) traduce el modelo externo de la pasarela. Si viene amt=7800000 en centavos, el monto interno es...

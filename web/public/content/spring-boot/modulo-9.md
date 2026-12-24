@@ -2,7 +2,6 @@
 
 **Objetivo:** llamar a otro servicio por HTTP con `RestClient`, ponerle límites de tiempo, reintentar cuando falla con `@Retryable` de Spring Framework 7, guardar las respuestas en caché con `@Cacheable` y `@CacheEvict`, mover esa caché a Redis en Docker y reconocer el error del timeout que nunca llega.
 
-
 **Punto de partida:** si vienes del capítulo 8, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap8.zip`](/starters/reparto-api-cap8.zip) (el proyecto tal como queda al final del capítulo 8, compilado y comprobado), descomprímelo con `unzip reparto-api-cap8.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 8 y una carpeta nueva, `servicio-zonas`, al lado de `reparto-api`. Necesitas tres terminales: una para el servicio de zonas, otra para `./gradlew bootRun` y otra para los `curl`. Cuando un ejemplo dice `java ServicioZonas.java lento 5`, detén el servicio con Ctrl+C y vuelve a arrancarlo así.
@@ -34,8 +33,6 @@ flowchart LR
 ```animacion
 sb09-donde-estamos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El punto de partida**
 
@@ -151,8 +148,6 @@ En una terminal, `java ServicioZonas.java` lo arranca (desde la carpeta `servici
 ```animacion
 sb09-restclient
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La tarifa con el recargo de la zona**
 
@@ -401,9 +396,7 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 
 #### Comprueba que funciona
 
-1. Con el servicio de zonas encendido, guarda los archivos del ejemplo 1 y reinicia `reparto-api`. Pide `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"zona":"NORTE","valor":11000`.
-2. Pide la de Kennedy. Debes ver: `"zona":"SUR","valor":12000`, y en la terminal del servicio de zonas una línea `GET /zonas/Kennedy -> 200`.
-3. Pide la de Usme. Debes ver: `"status":500` en la respuesta y `HttpClientErrorException$NotFound: 404 Not Found` en la terminal de `bootRun`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `reparto-api` no arranca y dice `Binding to target co.reparto.api.config.RepartoProperties failed` con `zonasUrl`, falta `zonas-url: http://localhost:9090` dentro de `reparto:` en `application.yml`. Si la tarifa da `500` con Chapinero, el servicio de zonas está apagado.
 
@@ -422,8 +415,6 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 ```animacion
 sb09-timeouts
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El servicio está apagado**
 
@@ -556,8 +547,6 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 ```animacion
 sb09-retryable
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos fallas seguidas sin reintentos**
 
@@ -711,9 +700,10 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Arranca `java ServicioZonas.java falla 2` y, sin `@Retryable`, pide la tarifa tres veces. Debes ver: dos respuestas `"status":500` y la tercera con `"valor":11000`.
 2. Con el código del ejemplo 2, reinicia los dos programas (el servicio otra vez en `falla 2`) y pide la tarifa una vez. Debes ver: `"valor":11000` y tres líneas `Consultando la zona de Chapinero` separadas por medio segundo.
-3. Arranca el servicio en `falla 4` y pide Chapinero y luego Usme. Debes ver: cuatro `Consultando la zona de Chapinero` y una sola `Consultando la zona de Usme`.
 
 **Si no ves eso:** si solo aparece un intento, falta `@EnableResilientMethods` en `RepartoApiApplication` o el `import` de `Retryable` es de otro paquete: debe ser `org.springframework.resilience.annotation.Retryable`.
 
@@ -732,8 +722,6 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 ```animacion
 sb09-cacheable
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La segunda vez no llama al servicio**
 
@@ -997,10 +985,9 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 
 #### Comprueba que funciona
 
-1. Con el código del ejemplo 1 y el servicio de zonas en modo normal, pide la tarifa de Chapinero dos veces. Debes ver: en la terminal del servicio, una sola línea `Petición 1: GET /zonas/Chapinero -> 200`.
-2. Pide `curl -si -u operador:operador123 -X DELETE localhost:8080/zonas/cache`. Debes ver: `HTTP/1.1 204`.
-3. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
-4. Con `@EnableCaching` en `CacheConfig`, ejecuta `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
 
 **Si no ves eso:** si el servicio recibe una petición por cada tarifa, falta `@EnableCaching` (en `CacheConfig`) o `@Cacheable("zonas")` en `ZonaClient.consultar`. Si las pruebas fallan con `No qualifying bean of type 'org.springframework.cache.CacheManager'`, `@EnableCaching` sigue en `RepartoApiApplication`.
 
@@ -1019,8 +1006,6 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 ```animacion
 sb09-redis
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Redis en compose.yaml y el primer error**
 
@@ -1226,10 +1211,10 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 
 #### Comprueba que funciona
 
-1. Con `compose.yaml` y `build.gradle.kts` del ejemplo 1, reinicia y pide la tarifa de Chapinero. Debes ver: `"status":500` y `Cannot serialize value of type co.reparto.api.zona.Zona without a serializer` en el log.
-2. Haz que `Zona` implemente `Serializable`, reinicia y pide la tarifa dos veces. Debes ver: `"valor":11000` las dos veces y una sola petición en la terminal del servicio de zonas.
-3. Ejecuta `docker compose exec redis redis-cli keys '*'`. Debes ver: `zonas::Chapinero`.
-4. Reinicia `reparto-api` y pide la tarifa otra vez. Debes ver: la respuesta con `"valor":11000` y ninguna petición nueva en el servicio de zonas.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Haz que `Zona` implemente `Serializable`, reinicia y pide la tarifa dos veces. Debes ver: `"valor":11000` las dos veces y una sola petición en la terminal del servicio de zonas.
+2. Reinicia `reparto-api` y pide la tarifa otra vez. Debes ver: la respuesta con `"valor":11000` y ninguna petición nueva en el servicio de zonas.
 
 **Si no ves eso:** si `docker compose exec` dice `service "redis" is not running`, `reparto-api` está apagada (Spring Boot apaga los contenedores al detenerse) o te falta el servicio `redis` en `compose.yaml`. Si Docker no responde, arráncalo antes de `bootRun`.
 
@@ -1248,8 +1233,6 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 ```animacion
 sb09-timeout-defecto
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin timeouts: esperar sin fin**
 
@@ -1408,8 +1391,6 @@ En unos 3 segundos (el límite de lectura de 2 más el arranque de la conexión)
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb9-cacheable

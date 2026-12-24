@@ -2,7 +2,6 @@
 
 **Objetivo:** publicar los eventos de pedidos en Apache Kafka: crear un tópico con particiones, enviar con `KafkaTemplate`, leer con `@KafkaListener` en grupos de consumidores distintos, hacer un consumidor idempotente que no factura dos veces, no perder eventos con el patrón Transactional Outbox y sobrevivir a un mensaje que no se puede deserializar.
 
-
 **Punto de partida:** si vienes del capítulo 11, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap11.zip`](/starters/reparto-api-cap11.zip) (el proyecto tal como queda al final del capítulo 11, compilado y comprobado), descomprímelo con `unzip reparto-api-cap11.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 11. Kafka se agrega a `compose.yaml`; las herramientas de línea de comandos de Kafka vienen dentro del contenedor y se ejecutan con `docker compose exec kafka /opt/kafka/bin/...` desde la carpeta `reparto-api`.
@@ -36,8 +35,6 @@ flowchart LR
 sb12-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Con el código del capítulo 11, crea un pedido:
@@ -57,8 +54,9 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 
 #### Comprueba que funciona
 
-1. Arranca el proyecto del capítulo 11 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: la respuesta JSON con `"estado":"CREADO"`.
-2. Mira la terminal de `bootRun`. Debes ver: `Enviado a RabbitMQ: PedidoCreado[…]` y `Despacho recibió el pedido …`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira la terminal de `bootRun`. Debes ver: `Enviado a RabbitMQ: PedidoCreado[…]` y `Despacho recibió el pedido …`.
 
 **Si no ves eso:** si `bootRun` falla con un contenedor, Docker está apagado o el disco está lleno: revisa `docker ps`. Si no aparece `Despacho recibió`, revisa que la cola no haya quedado con mensajes viejos (`rabbitmqctl list_queues`).
 
@@ -77,8 +75,6 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 ```animacion
 sb12-topicos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El tópico pedidos con 3 particiones**
 
@@ -221,8 +217,9 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `build.gradle.kts`, `compose.yaml` y `KafkaConfig.java`, y arranca. Debes ver: el contenedor de `kafka` con `Started` en el log.
-2. Ejecuta `docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic pedidos`. Debes ver: `PartitionCount: 3` y tres líneas `Partition: 0`, `Partition: 1` y `Partition: 2`.
 
 **Si no ves eso:** si `bootRun` dice que el puerto `9092` ya está en uso, otro Kafka está encendido en tu computador: apágalo. Si el tópico no existe, `KafkaConfig` no tiene `@Configuration` o el método no tiene `@Bean`.
 
@@ -241,8 +238,6 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 ```animacion
 sb12-kafka-template
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres pedidos en el tópico**
 
@@ -410,8 +405,6 @@ Cada pedido quedó en una partición según su clave, con su offset. El consumid
 ```animacion
 sb12-kafka-listener
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El grupo facturacion lee todo desde el principio**
 
@@ -633,8 +626,6 @@ facturacion     pedidos         2          -               0               -    
 ```animacion
 sb12-idempotente
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Facturas en la base de datos**
 
@@ -881,9 +872,10 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda la migración, `Factura`, `FacturaRepository` y el listener del ejemplo 1, reinicia y crea un pedido. Debes ver: `Facturación: factura creada para el pedido …`.
 2. Detén la aplicación, enciende Kafka con `docker compose up -d kafka`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
-3. Guarda la migración `UNIQUE`, el repositorio con `existsByPedidoId` y el listener del ejemplo 3; vuelve a mover el grupo y arranca. Debes ver: `ya tiene factura; mensaje repetido, se ignora` y la consulta de repetidas con `(0 rows)`.
 
 **Si no ves eso:** si el reset dice que el grupo está activo, `reparto-api` sigue encendida: detenla primero. Si Flyway falla al agregar `UNIQUE`, no se ejecutó el `DELETE` de la misma migración: revisa que estén en el mismo archivo.
 
@@ -902,8 +894,6 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 ```animacion
 sb12-outbox
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Kafka caído: el evento se pierde**
 
@@ -1216,9 +1206,10 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 
 #### Comprueba que funciona
 
-1. Con `max.block.ms: 5000`, apaga Kafka con `docker compose stop kafka` (la aplicación sigue encendida) y crea un pedido. Debes ver: la respuesta en unos 5 segundos, el pedido guardado en `psql`, `not present in metadata after 5000 ms` en el log y ninguna factura para ese pedido cuando Kafka vuelve.
-2. Guarda la migración y las clases de la outbox, borra `PedidoKafkaPublisher.java`, reinicia, apaga Kafka y crea un pedido. Debes ver: la respuesta en menos de un segundo y una fila en `outbox_eventos` con `enviado` vacío.
-3. Enciende Kafka con `docker compose start kafka` y espera unos segundos. Debes ver: `Outbox: evento … (pedido …) enviado a Kafka` y `Facturación: factura creada para el pedido …`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda la migración y las clases de la outbox, borra `PedidoKafkaPublisher.java`, reinicia, apaga Kafka y crea un pedido. Debes ver: la respuesta en menos de un segundo y una fila en `outbox_eventos` con `enviado` vacío.
+2. Enciende Kafka con `docker compose start kafka` y espera unos segundos. Debes ver: `Outbox: evento … (pedido …) enviado a Kafka` y `Facturación: factura creada para el pedido …`.
 
 **Si no ves eso:** si al arrancar Hibernate se queja del tipo de la columna `payload`, falta `@Column(columnDefinition = "text")` en ese campo (el capítulo 6 dejó `ddl-auto: validate`). Si el relay nunca escribe, falta `@EnableScheduling` en la clase principal (capítulo 8).
 
@@ -1237,8 +1228,6 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 ```animacion
 sb12-deserializacion
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un «hola» en el tópico**
 
@@ -1479,17 +1468,15 @@ Las 15 pruebas del capítulo 5 siguen en verde. `@ServiceConnection(name = "redi
 
 #### Comprueba que funciona
 
-1. Con el código del tema 6, manda `echo 'hola' | docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic pedidos`. Debes ver: `No type information in headers and no default type provided` repetido miles de veces en la terminal de `bootRun`.
-2. Cambia el deserializador a `ErrorHandlingDeserializer` con su `delegate.class` y reinicia. Debes ver: una línea `Backoff … exhausted for pedidos-…` por grupo y, enseguida, `Facturación: factura creada…` de los pedidos que estaban atascados.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. Agrega las dependencias y los contenedores de `TestcontainersConfiguration` y ejecuta `./gradlew test` (con Docker encendido). Debes ver: `BUILD SUCCESSFUL`.
+1. Cambia el deserializador a `ErrorHandlingDeserializer` con su `delegate.class` y reinicia. Debes ver: una línea `Backoff … exhausted for pedidos-…` por grupo y, enseguida, `Facturación: factura creada…` de los pedidos que estaban atascados.
+
+2. Agrega las dependencias y los contenedores de `TestcontainersConfiguration` y ejecuta `./gradlew test` (con Docker encendido). Debes ver: `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si el error sigue repitiéndose, la propiedad `spring.deserializer.value.delegate.class` quedó fuera de `properties` o mal escrita. Si la aplicación no arranca, revisa el nombre completo `org.springframework.kafka.support.serializer.JacksonJsonDeserializer`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb12-topic

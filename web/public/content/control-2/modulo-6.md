@@ -14,7 +14,6 @@
 - Diseñar \(K\) para ubicar los polos de \((A-BK)\) en un polinomio deseado.
 - Explicar qué modos no se pueden mover si el sistema no es controlable.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -118,8 +117,6 @@ Para el mismo \((A,B)\), diseña \(K\) para polos en \(-5\) y \(-5\) (dobles).
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-K

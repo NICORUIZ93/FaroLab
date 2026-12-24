@@ -179,9 +179,9 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"
 
 #### Comprueba que funciona
 
-1. Sube una imagen, copia la `url` de la respuesta y ábrela en el navegador. Debes ver: la imagen que subiste.
-2. Pide la URL con `curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"`. Debes ver: `200 image/jpeg`.
-3. **Si no ves eso:** `404` en la URL → el `addResourceHandler` no apunta a `file:uploads/`, o el nombre no coincide; `ls uploads/` para confirmar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** `404` en la URL → el `addResourceHandler` no apunta a `file:uploads/`, o el nombre no coincide; `ls uploads/` para confirmar.
 
 ### Tema 4: Subir varios archivos a la vez · Experto · 25 min
 
@@ -291,13 +291,12 @@ Content-Disposition: inline; filename="comprobante.jpg"
 
 #### Comprueba que funciona
 
-1. Pide un archivo existente y mira las cabeceras: debes ver `Content-Type: image/jpeg` y el `Content-Disposition` con el nombre.
-2. Cambia `inline` por `attachment`: el navegador ahora lo descarga en vez de mostrarlo.
-3. **Si no ves eso:** `404` → el nombre no existe en `uploads/`; `200` sin cabeceras → no estás usando `ResponseEntity` con los headers.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `inline` por `attachment`: el navegador ahora lo descarga en vez de mostrarlo.
+2. **Si no ves eso:** `404` → el nombre no existe en `uploads/`; `200` sin cabeceras → no estás usando `ResponseEntity` con los headers.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb28-multipart

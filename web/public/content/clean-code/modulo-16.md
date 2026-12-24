@@ -40,8 +40,6 @@ flowchart LR
 cc16-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Spring se cuela en el dominio y nadie se entera**
 
 Alguien cambia `Pedido.crear` para validar el cliente con `StringUtils.hasText` de Spring, en vez de `isBlank()` de Java:
@@ -176,8 +174,6 @@ Compila sin una advertencia: en un solo módulo, Spring está al alcance del dom
 ```animacion
 cc16-multimodulo
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Primero, el dominio aparte**
 
@@ -367,7 +363,6 @@ $ find . -type f \( -name "*.gradle" -o -name "*.java" \) | sort
 ./settings.gradle
 ```
 
-
 **Ejemplo 3 · Arrancar desde el módulo adapters**
 
 `RepartoApplication` vive en `adapters`, así que la tarea `bootRun` es la de ese módulo:
@@ -389,12 +384,11 @@ La aplicación funciona igual que en el capítulo 15: no cambió ni una línea d
 
 #### Comprueba que funciona
 
-1. Mueve el dominio a `domain/` y el resto a `adapters/`, escribe los cuatro archivos de Gradle del ejemplo 1 y ejecuta `./gradlew build`. Debes ver: `> Task :domain:compileJava`, luego `> Task :adapters:compileJava` y `BUILD SUCCESSFUL`.
-2. Mueve `application` a su módulo, cambia los archivos del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: `:domain:compileJava UP-TO-DATE`, `:application:compileJava`, `:adapters:compileJava` y `BUILD SUCCESSFUL`.
-3. Ejecuta `./gradlew :adapters:bootRun` y, en otra terminal, crea y consulta un pedido. Debes ver: `Started RepartoApplication` y luego `"estado":"CREADO","conductor":null` en la consulta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `./gradlew :adapters:bootRun` y, en otra terminal, crea y consulta un pedido. Debes ver: `Started RepartoApplication` y luego `"estado":"CREADO","conductor":null` en la consulta.
 
 **Si no ves eso:** si Gradle dice `Project 'domain' not found`, `settings.gradle` no incluye ese módulo o la carpeta tiene otro nombre → deben coincidir letra por letra. Si `./gradlew bootRun` sin prefijo no arranca, es normal: la tarea es `:adapters:bootRun`. Si queda una carpeta `src/` en la raíz, faltó mover algo.
-
 
 ### Tema 3: El compilador vigila las fronteras · Intermedio · 15 min
 
@@ -411,8 +405,6 @@ La aplicación funciona igual que en el capítulo 15: no cambió ni una línea d
 ```animacion
 cc16-compilador
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El dominio importa Spring**
 
@@ -545,8 +537,6 @@ BUILD FAILED in 7s
 ```animacion
 cc16-archunit
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cuatro reglas en verde**
 
@@ -752,8 +742,6 @@ La regla `laWebSoloUsaPuertosDeEntrada` falla y lista cada lugar donde el contro
 cc16-falta-dependencia
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · application sin el dominio**
 
 `application/build.gradle` <!-- v2 -->
@@ -807,8 +795,6 @@ Cada `implementation project(...)` es una flecha del diagrama del tema 1. Si una
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc16-archunit

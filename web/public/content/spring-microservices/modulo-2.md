@@ -31,8 +31,6 @@ flowchart LR
 ms02-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El conductor 99 entra sin que nadie lo revise**
 
 Con el código del capítulo 1 y los dos servicios arriba:
@@ -52,8 +50,7 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 
 #### Comprueba que funciona
 
-1. Arranca los dos servicios del capítulo 1 y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
-2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/2/conductor/99` (crea antes el pedido 2 si no existe). Debes ver: `"conductorId":99`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, faltó `docker compose up -d`. Si el `PUT` responde 404, ese pedido no existe en tu base: créalo con el `POST` del ejemplo.
 
@@ -72,8 +69,6 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 ```animacion
 ms02-restclient
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · conductores-service responde por id**
 
@@ -419,8 +414,6 @@ Con el conductor 1, el log muestra su nombre: llegó por HTTP. Con el 99, `condu
 ms02-http-interface
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El cliente como interfaz**
 
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresClient.java` <!-- c2-interface-2 -->
@@ -503,8 +496,9 @@ El mismo resultado que con la clase escrita a mano, con menos código.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Cambia `ConductoresClient` por la interfaz, crea `ClientesHttpConfig`, ajusta el `application.yml` y reinicia `pedidos-service`. Debes ver: `Started PedidosServiceApplication`.
-2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: en la respuesta `"conductorId":1` y en el log `Pedido 1 asignado a Carlos Ruiz`.
 
 **Si no ves eso:** si el arranque falla porque no encuentra un bean `ConductoresClient`, falta `@ImportHttpServices` o el nombre de la interfaz en `types`. Si la llamada falla, revisa que `base-url` esté debajo de `spring.http.serviceclient.conductores` con esa sangría exacta.
 
@@ -523,8 +517,6 @@ El mismo resultado que con la clase escrita a mano, con menos código.
 ```animacion
 ms02-timeouts
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un conductores-service lento, sin timeout**
 
@@ -646,9 +638,9 @@ A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda 
 
 #### Comprueba que funciona
 
-1. Arranca `conductores-service` con `--args='--conductores.demora=5s'` y ejecuta el `curl` con `-w` del ejemplo 1 sin timeouts. Debes ver: la respuesta correcta y un tiempo de unos `5` segundos.
-2. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
-3. Mira el log de `pedidos-service`. Debes ver: `java.net.http.HttpTimeoutException: Request cancelled`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
 
 **Si no ves eso:** si con el timeout sigue tardando 5 segundos, `read-timeout` quedó con otra sangría (debe ir al nivel de `base-url`) o no reiniciaste `pedidos-service`. Si nunca tarda, arrancaste conductores sin `--args`: detenlo y arráncalo con la demora.
 
@@ -667,8 +659,6 @@ A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda 
 ```animacion
 ms02-problem-detail
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error propagado**
 
@@ -746,8 +736,6 @@ El pedido 50 no existe (404 de `pedidos-service`), y la asignación correcta sig
 ```animacion
 ms02-connection-refused
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -832,8 +820,6 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms2-sincrona

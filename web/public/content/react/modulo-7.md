@@ -83,7 +83,6 @@ useToggle: false -> 3 toggles -> true
 
 La lógica de alternar vive en un solo hook reutilizable que cualquier componente puede usar.
 
-
 #### Comprueba que funciona
 
 Partiendo de `false`, tres llamadas a `alternar` dejaron el valor en `true`. Esa lógica de alternado vive en un solo hook reutilizable: cualquier componente que necesite abrir/cerrar lo usa sin repetir el `useState` ni el `setValor(v => !v)`. Así se comparte comportamiento, no solo datos.
@@ -93,8 +92,6 @@ Partiendo de `false`, tres llamadas a `alternar` dejaron el valor en `true`. Esa
 En el **Módulo 8** traes datos del servidor como un profesional con **React Query**: caché, estados de carga/error y revalidación automática, sin manejar todo a mano con useEffect.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re7-context

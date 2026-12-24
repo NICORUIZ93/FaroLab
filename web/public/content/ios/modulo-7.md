@@ -139,16 +139,6 @@ estado actual: entregado
 
 El `PassthroughSubject` no recuerda nada: solo entrega lo que se envía **después** de suscribirse. El `CurrentValueSubject` entregó de inmediato su valor actual («en ruta») y luego el nuevo, y guarda el último en `value`.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `Publisher` | Emite valores y una finalización o error | No hay flujo que escuchar |
-| `sink` | Recibe valores y la finalización | El flujo no llega a nadie |
-| `PassthroughSubject` | Un publicador al que se envía a mano con `send` | Habría que crear un publicador propio |
-| `CurrentValueSubject` | Igual, pero recuerda el último valor | Un suscriptor tardío no sabría el estado actual |
-| `AnyCancellable` + `store(in:)` | Mantiene viva la suscripción | La suscripción se cancela sola |
-
 **Ejemplo 4 · No guardar el `AnyCancellable`**
 
 `ruta-combine/Sources/main.swift`
@@ -178,9 +168,9 @@ El valor se envió pero **nadie lo recibió**: como el `AnyCancellable` no se gu
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: tres líneas `llegó un peso` y después `terminó: finished`.
-2. Ejecuta el Ejemplo 3. Debes ver: tres líneas `buscador recibió`, luego `estado actual: en ruta`, `estado actual: entregado` y `último valor guardado: entregado`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: solo `se envió un valor`, sin ninguna línea `recibió:`. Guarda el cancelable con `store(in:)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: solo `se envió un valor`, sin ninguna línea `recibió:`. Guarda el cancelable con `store(in:)`.
 
 **Si no ves eso:** si el compilador dice `no such module 'Combine'`, estás fuera de macOS. Si el Ejemplo 4 sí imprime el valor, revisa que `suscribir()` no guarde el resultado en ninguna parte.
 
@@ -315,16 +305,6 @@ resultados de «luis»
 
 La consulta de «lu» tardaba 400 ms y la de «luis» solo 50. Sin `switchToLatest`, la vieja habría llegado **después** y pisado a la buena. Con él, solo se ve la de «luis»: al llegar una búsqueda nueva, se soltó la anterior.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `debounce` | Espera una pausa antes de emitir | Una consulta por cada letra |
-| `removeDuplicates` | Descarta valores iguales seguidos | Se repite la misma búsqueda |
-| `combineLatest` | Junta dos flujos y emite con los últimos de cada uno | Habría que guardar a mano el último valor de cada flujo |
-| `map(buscar)` | Convierte cada texto en una consulta | — |
-| `switchToLatest` | Se queda con la consulta más reciente | Una respuesta lenta puede pisar a una nueva |
-
 **Ejemplo 4 · Sin `switchToLatest`: llegan en desorden**
 
 `ruta-combine/Sources/main.swift`
@@ -367,9 +347,9 @@ Con `flatMap` **conviven** las dos consultas: la de «luis» llegó primero y la
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `consulto: luis` y `consulto: marta`, solo dos líneas.
-2. Ejecuta el Ejemplo 3. Debes ver: una sola línea, `resultados de «luis»`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4 con `flatMap`. Debes ver: dos líneas, primero `resultados de «luis»` y después `resultados de «lu»`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4 con `flatMap`. Debes ver: dos líneas, primero `resultados de «luis»` y después `resultados de «lu»`.
 
 **Si no ves eso:** si el `debounce` entrega más de una consulta, aumenta la pausa entre letras o baja los 50 ms de `esperar`: los tiempos son relativos al reloj del Mac. Si no sale nada, falta `esperar`: sin avanzar el reloj, los eventos retrasados no llegan.
 
@@ -529,16 +509,6 @@ fin del bloque: ¿se liberó pantalla-A?
 
 Con `[weak self]` el cierre no retiene el objeto: al terminar el bloque aparece «pantalla-A se liberó». El `guard let self` evita actuar si el objeto ya no existe.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Published` | Expone la propiedad como publicador (`$texto`) | No hay flujo al que suscribirse |
-| `assign(to: &$otra)` | Copia el flujo a una propiedad y se cancela con el objeto | Un `sink` manual que puede fugarse |
-| `[weak self]` | El cierre no retiene el objeto | Ciclo: el objeto nunca se libera |
-| `guard let self` | Sale si el objeto ya no existe | Se usaría un objeto liberado |
-| `deinit` con `print` | Hace visible la liberación | La fuga pasa desapercibida |
-
 **Ejemplo 4 · `assign(to:on:)` también retiene**
 
 `ruta-combine/Sources/Modelo.swift`
@@ -589,9 +559,9 @@ fin del bloque
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: la línea del `sink` con la propiedad todavía vacía, y después `texto = «LUIS» y consulta = «luis»`.
-2. Ejecuta el Ejemplo 2. Debes ver: `pantalla-A recibió hola` y `fin del bloque`, **sin** la línea `se liberó`.
-3. Rompe y comprueba: pon la versión con `[weak self]` (Ejemplo 3) y ejecuta de nuevo el Ejemplo 2. Debes ver: `pantalla-A se liberó` antes de `fin del bloque`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon la versión con `[weak self]` (Ejemplo 3) y ejecuta de nuevo el Ejemplo 2. Debes ver: `pantalla-A se liberó` antes de `fin del bloque`.
 
 **Si no ves eso:** si en el Ejemplo 3 el objeto no se libera, revisa que no quede otra referencia (una variable global o un arreglo que lo guarde). Un `deinit` que no se imprime es la señal más sencilla de una fuga.
 
@@ -697,14 +667,7 @@ el Future entregó: EN-4472: en ruta
 
 Un `Future` entrega **un** valor y termina. El marco `Combine` sabe poco de `async`, así que se usa un `Task` para llamar a la función asíncrona y se entrega el resultado por la `promesa`. El `receive(on: DispatchQueue.main)` devuelve la entrega al hilo principal: la `Task` termina en otro hilo y, sin esa línea, el programa se detuvo con `Trace/BPT trap` en el Mac.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `publicador.values` | Convierte un flujo en una `AsyncSequence` | Habría que suscribirse con `sink` en código `async` |
-| `for await` | Recorre los valores según llegan | No se puede leer un flujo desde `async` |
-| `Future` | Envuelve un trabajo de un solo resultado | Una API que pide un publicador no recibiría lo `async` |
-| `send(completion: .finished)` | Cierra el flujo | El `for await` esperaría para siempre |
+- **`publicador.values`:** convierte un flujo en una `AsyncSequence`.
 
 **Ejemplo 3 · Cuándo usar cada uno**
 
@@ -781,18 +744,15 @@ Sin `send(completion: .finished)`, el `for await` no termina por sí solo: segu�
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: tres líneas `recibido con for await` (recogido, en ruta, entregado) y al final `el flujo terminó`.
-2. Ejecuta el Ejemplo 2. Debes ver: `el Future entregó: EN-4472: en ruta`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `recibido: recogido`, luego `sin completion, el lector sigue esperando`, y solo después de cancelar, `el flujo terminó` y `fin`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `recibido: recogido`, luego `sin completion, el lector sigue esperando`, y solo después de cancelar, `el flujo terminó` y `fin`.
 
 **Si no ves eso:** si el compilador protesta por concurrencia en el `Future`, copia la línea `nonisolated(unsafe) let promesa = promesa` tal como está. Si el programa termina con `Trace/BPT trap`, falta el `receive(on: DispatchQueue.main)`. Si el Ejemplo 1 no imprime nada, el `Task` empezó después del `send`: la pausa inicial de 100 ms evita eso.
 
 **Para ir más allá:** [Combine](https://developer.apple.com/documentation/combine) · [Publisher.values](https://developer.apple.com/documentation/combine/publisher/values-1dm9r)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io7-publisher

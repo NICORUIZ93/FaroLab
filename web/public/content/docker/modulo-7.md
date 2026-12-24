@@ -33,16 +33,6 @@ dk07-salud-api
 
 ![Captura real: con la base detenida, docker compose ps muestra la API como unhealthy y la base Exited; al arrancar la base, la API vuelve a healthy](./figures/m07-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Ruta `/salud` que consulta la base | La salud refleja si la API puede trabajar de verdad | La API aparece sana aunque no tenga base |
-| `HEALTHCHECK` en el `Dockerfile` | Cualquiera que use la imagen hereda el chequeo | Cada pila tendría que repetirlo |
-| `restart: unless-stopped` | Revive la API si el proceso se cae | Una caída de madrugada deja la tienda fuera hasta que alguien la vea |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API completa**
 
 Además de `/salud`, la API ahora lee la contraseña de un **archivo** si existe `PGPASSWORD_FILE` (lo usaremos en el tema 2).
@@ -259,9 +249,10 @@ En cuanto la base volvió, `/salud` respondió bien y la API pasó a `healthy` s
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `docker inspect tienda-api-1 --format '{{json .Config.Healthcheck}}'` y reconoce el `wget` del `Dockerfile`.
-2. Detén la base y mira cómo la API pasa de `healthy` a `unhealthy` con `docker compose ps` cada pocos segundos.
-3. **Rompe y comprueba · 2 min:** predice qué hace `restart: unless-stopped` si el proceso de la API muere. Ejecuta `docker compose exec api kill 1` y, dos segundos después, `docker inspect tienda-api-1 --format '{{.RestartCount}}'`. Sale `1`: la API se cayó y Docker la levantó sola. Compáralo con el ejemplo 2, donde estaba viva pero enferma y nadie la reinició.
+2. **Rompe y comprueba · 2 min:** predice qué hace `restart: unless-stopped` si el proceso de la API muere. Ejecuta `docker compose exec api kill 1` y, dos segundos después, `docker inspect tienda-api-1 --format '{{.RestartCount}}'`. Sale `1`: la API se cayó y Docker la levantó sola. Compáralo con el ejemplo 2, donde estaba viva pero enferma y nadie la reinició.
 
 **Si no ves eso:** si la API se queda en `(health: starting)`, espera a que pase el `start-period` (10 s). Si queda `unhealthy` desde el principio, prueba la ruta a mano: `docker compose exec api wget -qO- http://localhost:3000/salud`.
 
@@ -295,16 +286,6 @@ dk07-secretos
 ```
 
 ![Captura real: con environment la contraseña aparece en docker inspect; con secrets, inspect no la muestra y el archivo solo existe en /run/secrets dentro del contenedor](./figures/m07-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `secrets:` de nivel superior | Dice de qué archivo sale cada secreto | `service "db" refers to undefined secret db_password` |
-| `secrets: [db_password]` en el servicio | Monta el secreto solo donde hace falta | El contenedor no tiene `/run/secrets/db_password` |
-| Variable `…_FILE` | La aplicación lee la contraseña del archivo | La aplicación sigue esperando la contraseña en texto plano |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Lo que se ve con `environment`**
 
@@ -448,16 +429,6 @@ dk07-perfiles
 
 ![Captura real: Adminer en http://localhost:8081 mostrando la tabla productos de la base tienda](./figures/m07-tema3-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `profiles: [herramientas]` | Adminer solo existe cuando lo pides | Un panel de administración queda abierto siempre |
-| `docker compose run --rm` | Ejecuta una tarea y borra el contenedor | Se acumulan contenedores de tareas terminadas |
-| `--profile` | Enciende los servicios de ese perfil | `up -d` los ignora |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Adminer y el respaldo en perfiles**
 
 Agrega estos dos servicios dentro de `services:` en `compose.yaml` (debajo de `api`):
@@ -593,9 +564,10 @@ db
 
 #### Comprueba que funciona
 
-1. Enciende Adminer con el perfil, abre `http://localhost:8081` y lista los productos.
-2. Ejecuta el respaldo dos veces y comprueba que el archivo `respaldos/tienda-FECHA.sql` se reemplaza (uno por día).
-3. **Rompe y comprueba · 2 min:** predice qué hace `COMPOSE_PROFILES`. Ejecuta `COMPOSE_PROFILES=herramientas docker compose ps -a --format '{{.Service}}'` con Adminer apagado y luego `COMPOSE_PROFILES=herramientas docker compose up -d`: Adminer se enciende sin escribir `--profile`. Útil para dejarlo activo en el `.env` de tu máquina (`COMPOSE_PROFILES=herramientas`). Apágalo otra vez.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el respaldo dos veces y comprueba que el archivo `respaldos/tienda-FECHA.sql` se reemplaza (uno por día).
+2. **Rompe y comprueba · 2 min:** predice qué hace `COMPOSE_PROFILES`. Ejecuta `COMPOSE_PROFILES=herramientas docker compose ps -a --format '{{.Service}}'` con Adminer apagado y luego `COMPOSE_PROFILES=herramientas docker compose up -d`: Adminer se enciende sin escribir `--profile`. Útil para dejarlo activo en el `.env` de tu máquina (`COMPOSE_PROFILES=herramientas`). Apágalo otra vez.
 
 **Si no ves eso:** si Adminer dice que no puede conectarse, revisa que el servidor sea `db` (el nombre del servicio) y que uses la contraseña de `secretos/db_password.txt`.
 
@@ -625,16 +597,6 @@ dk07-watch
 ```
 
 ![Captura real: tras editar server.mjs, el registro de docker compose watch muestra la sincronización y el reinicio, y curl / responde con el mensaje nuevo](./figures/m07-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `action: sync+restart` | Copia el código y reinicia la API | El contenedor sigue con el código viejo |
-| `action: rebuild` en `package.json` | Las dependencias nuevas necesitan `npm ci` | Un `sync` copiaría el `package.json` pero no instalaría nada |
-| `build:` en el servicio | `rebuild` necesita saber cómo construir | `watch` no puede reconstruir una imagen descargada |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las reglas de `watch`**
 
@@ -706,18 +668,16 @@ Al detener `watch`, el contenedor sigue corriendo con el último código **copia
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Arranca `docker compose watch` en otra terminal, cambia el mensaje en `api/server.mjs` y pide `curl -s http://localhost:3000/`.
-2. Mira la terminal de `watch` y encuentra la línea de sincronización del archivo.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la regla dice `sync` (sin `restart`). Cambia `action: sync+restart` por `action: sync`, arranca `watch` y edita el mensaje. `curl` sigue mostrando el mensaje viejo: el archivo nuevo ya está dentro (`docker compose exec api grep envío server.mjs` lo encuentra), pero Node cargó el código al arrancar y nadie lo reinició. Vuelve a `sync+restart`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la regla dice `sync` (sin `restart`). Cambia `action: sync+restart` por `action: sync`, arranca `watch` y edita el mensaje. `curl` sigue mostrando el mensaje viejo: el archivo nuevo ya está dentro (`docker compose exec api grep envío server.mjs` lo encuentra), pero Node cargó el código al arrancar y nadie lo reinició. Vuelve a `sync+restart`.
 
 **Si no ves eso:** si `watch` responde `none of the selected services is configured for watch`, el override no se combinó: revisa que se llame `compose.override.yaml` y esté junto a `compose.yaml`, con `docker compose config | grep -A3 develop`.
 
 **Para ir más allá:** [Healthchecks en Compose](https://docs.docker.com/reference/compose-file/services/#healthcheck) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Perfiles](https://docs.docker.com/compose/how-tos/profiles/) · [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk7-health

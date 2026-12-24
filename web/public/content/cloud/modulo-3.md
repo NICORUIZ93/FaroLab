@@ -67,17 +67,6 @@ fl03-mensajes
 
 ![Captura real: se crea la cola pedidos, se envía un mensaje, se recibe con su atributo y se borra](./figures/m03-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| URL de la cola | Es la dirección a la que apuntan todos los comandos | La CLI no sabe a qué cola hablar |
-| `ReceiptHandle` | Identifica una recepción concreta para poder borrarla | No puedes confirmar que ya procesaste el mensaje |
-| `delete-message` | Confirma el trabajo terminado | El mensaje reaparece y se procesa otra vez |
-| Atributos del mensaje | Metadatos (origen, tipo) sin abrir el cuerpo | Hay que meter todo dentro del texto |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear la cola**
 
 `create-queue` devuelve la URL; `list-queues` muestra todas. Guardamos la URL en una variable para no repetirla:
@@ -184,17 +173,6 @@ fl03-visibilidad
 
 ![Captura real: un mensaje recibido con visibilidad corta vuelve a la cola, el retraso lo esconde y el lote envía dos mensajes](./figures/m03-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Visibility timeout | Da un plazo para procesar antes de reintentar | Sin él dos consumidores tomarían el mismo mensaje a la vez |
-| `--delay-seconds` | Pospone la entrega | Habría que programar el aplazamiento aparte |
-| `send-message-batch` | Envía hasta 10 mensajes de una vez | Diez llamadas en lugar de una |
-| Sondeo largo | Espera en vez de preguntar sin parar | Muchas respuestas vacías |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un mensaje que reaparece**
 
 Creamos una cola con visibilidad de 1 segundo, recibimos sin borrar y esperamos:
@@ -271,9 +249,10 @@ ampliado
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea una cola con `VisibilityTimeout=2`, envía un mensaje y demuestra que reaparece sin borrarlo.
-2. Envía cinco mensajes con un solo `send-message-batch` y recíbelos todos con una llamada.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si envías 11 entradas en un lote. SQS limita a 10 entradas: la llamada falla con `TooManyEntriesInBatchRequest`. Divide en lotes de 10.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si envías 11 entradas en un lote. SQS limita a 10 entradas: la llamada falla con `TooManyEntriesInBatchRequest`. Divide en lotes de 10.
 
 **Si no ves eso:** si el mensaje no reaparece, espera un segundo más que el tiempo de visibilidad; si `purge-queue` dice `PurgeQueueInProgress`, en AWS real hay que esperar un minuto entre purgas.
 
@@ -297,17 +276,6 @@ fl03-dlq
 ```
 
 ![Captura real: el mensaje venenoso se recibe dos veces y, a la tercera, ya no está en la cola principal sino en la DLQ](./figures/m03-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| DLQ | Aparta los mensajes que no se pueden procesar | El mensaje veneno se reintenta eternamente |
-| `maxReceiveCount` | Define cuántos intentos se toleran | Se mueve demasiado pronto o nunca |
-| `deadLetterTargetArn` | Dice a dónde mover los fallidos | SQS no sabe qué cola es la DLQ |
-| ARN de la cola | Nombre único que identifica la DLQ | La URL no sirve: la política pide el ARN |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear la DLQ y leer su ARN**
 
@@ -383,9 +351,10 @@ La cola principal quedó vacía y el mensaje está en `ordenes-dlq`, intacto. De
 
 #### Comprueba que funciona
 
-1. Crea una DLQ y una cola principal con `maxReceiveCount` de 3.
-2. Envía un mensaje, recíbelo tres veces sin borrarlo y confirma que acaba en la DLQ.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si ahora recibes **y borras** el mensaje en el primer intento. Nunca llega a la DLQ: la DLQ solo recibe mensajes que **fallan** (se reciben sin borrar). Un consumidor que procesa bien jamás la llena.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Envía un mensaje, recíbelo tres veces sin borrarlo y confirma que acaba en la DLQ.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si ahora recibes **y borras** el mensaje en el primer intento. Nunca llega a la DLQ: la DLQ solo recibe mensajes que **fallan** (se reciben sin borrar). Un consumidor que procesa bien jamás la llena.
 
 **Si no ves eso:** si el mensaje no aparece en la DLQ, comprueba que el ARN de `RedrivePolicy` es el de la DLQ (no su URL) y que esperaste más que el tiempo de visibilidad entre recepciones; si `create-queue` da `InvalidAttributeValue`, el JSON de `RedrivePolicy` está mal escapado (usa un archivo, como arriba).
 
@@ -409,17 +378,6 @@ fl03-fifo
 ```
 
 ![Captura real: dos mensajes iguales enviados a una cola FIFO se reducen a uno y los mensajes salen en orden dentro del grupo](./figures/m03-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Nombre `.fifo` | Marca la cola como FIFO | `FifoQueue=true` falla con otro nombre |
-| `message-group-id` | Agrupa los mensajes que deben ir en orden | `send-message` a una FIFO se rechaza |
-| Deduplicación | Descarta repetidos en 5 minutos | Un reintento del productor duplicaría el cobro |
-| `ContentBasedDeduplication` | Calcula la huella desde el cuerpo | Hay que inventar un identificador por mensaje |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear una cola FIFO**
 
@@ -492,10 +450,7 @@ Sin `--message-group-id`, SQS rechaza el mensaje: en FIFO el grupo no es opciona
 
 **Para ir más allá:** [Guía de SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) · [Tiempo de visibilidad](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html) · [Colas de mensajes muertos](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [Colas FIFO](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl3-sqs

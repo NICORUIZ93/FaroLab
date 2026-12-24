@@ -22,14 +22,6 @@ En desarrollo es cómodo que Hibernate cree y altere las tablas solo (`spring.jp
 sb27-flyway-vs-autoddl
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Nombre `V2__agregar_estado.sql` | La versión (`V2`) fija el orden de aplicación | Flyway no sabe en qué orden aplicar los cambios |
-| Tabla `flyway_schema_history` | Registra qué migraciones ya corrieron | Se reaplicarían migraciones y fallarían (tabla ya existe) |
-| `ddl-auto=validate` (en vez de update) | Hibernate solo comprueba que el esquema casa, no lo altera | Vuelves a cambios de esquema incontrolados |
-
 **Ejecución real de Flyway sobre H2:**
 
 ```bash

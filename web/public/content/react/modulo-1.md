@@ -48,7 +48,6 @@ function TarjetaProducto() {
 
 El JSX se convirtió en DOM real: así se ve la tarjeta que describe el componente.
 
-
 #### Comprueba que funciona
 
 El componente produjo exactamente ese HTML. Fíjate que escribiste `className` en JSX y salió `class` en el HTML: React hace esa traducción. Un componente siempre devuelve **un** elemento raíz (aquí el `div`); si necesitas varios sin envolver, usas un fragmento `<>...</>`.
@@ -120,7 +119,6 @@ function Catalogo() {
 
 Catalogo compone dos TarjetaProducto: cada dato produce su propia tarjeta.
 
-
 #### Comprueba que funciona
 
 `Catalogo` pintó dos `TarjetaProducto`, cada una con sus props. El árbol de componentes resultante es el que React mantiene y actualiza. Componer piezas pequeñas es lo que hace manejable una app grande: cambias `TarjetaProducto` una vez y cambia en todos lados.
@@ -130,8 +128,6 @@ Catalogo compone dos TarjetaProducto: cada dato produce su propia tarjeta.
 En el **Módulo 2** tus componentes cobran vida con **estado**: datos que cambian al interactuar y repintan la pantalla, con el hook `useState`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re1-props

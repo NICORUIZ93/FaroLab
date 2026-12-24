@@ -269,8 +269,6 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m15-lead
 pregunta: Un compensador de adelanto (lead) aporta sobre todo…

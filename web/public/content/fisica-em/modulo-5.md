@@ -267,8 +267,6 @@ Capítulo 7 (PDF 29): desde la **página 214 del PDF**. Capítulo 8 (PDF 30): de
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-lorentz
 pregunta: Fuerza magnética sobre una carga \(q=1\ \text{C}\) con \(v=2\ \text{m/s}\) y \(B=3\ \text{T}\) (perpendiculares): \(F=qvB\). ¿Cuánto (N)?

@@ -144,8 +144,6 @@ Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta 
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep2-termica
 pregunta: La resistencia térmica (°C/W) de un disipador indica...

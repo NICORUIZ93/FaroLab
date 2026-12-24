@@ -34,16 +34,6 @@ dk15-proxy
 
 ![Captura real: la API responde a través del proxy en el puerto 8080 con la IP del cliente en X-Forwarded-For, y el puerto 3000 de la API no es alcanzable desde fuera](./figures/m15-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `proxy_pass http://api:3000` | Reenvía al servicio interno por su nombre | Nginx responde su página por defecto |
-| Sin `ports:` en `api` | La API solo es alcanzable a través del proxy | Cualquiera se salta el proxy y sus protecciones |
-| `proxy_set_header X-Forwarded-For` | La API conoce la IP real del cliente | Los registros y los límites ven siempre la IP del proxy |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API**
 
 `proxy/api/server.mjs`
@@ -185,17 +175,6 @@ dk15-balanceo
 
 ![Captura real: seis peticiones se reparten entre tres réplicas de la API; con una réplica detenida, las seis siguen respondiendo 200](./figures/m15-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--scale api=3` | Varias copias de la API con el mismo nombre | Una sola réplica: si cae, cae el servicio |
-| `upstream … resolve` | La lista de réplicas se actualiza sola | Las réplicas creadas después del arranque nunca reciben tráfico |
-| `resolver 127.0.0.11` | Nginx consulta el DNS interno de Docker | `resolve` no tiene a quién preguntar y Nginx no arranca |
-| `proxy_connect_timeout 2s` | Una réplica caída se descarta rápido | El cliente espera 60 s y recibe `502` |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La trampa: escalar con el proxy ya en marcha**
 
 Con la configuración del tema 1 escalamos a tres réplicas y contamos cuántos servidores distintos responden seis peticiones.
@@ -307,17 +286,6 @@ dk15-tls
 ```
 
 ![Captura real: curl confía en la CA propia y recibe la respuesta por HTTPS con TLSv1.3, el puerto HTTP redirige con 301 y sin la CA curl rechaza el certificado](./figures/m15-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `subjectAltName` | Los clientes validan el nombre contra el SAN | `curl: (60)` aunque el certificado esté firmado por tu CA |
-| `ssl_protocols TLSv1.2 TLSv1.3` | Solo versiones sin fallas conocidas | Clientes viejos pueden negociar TLS 1.0 |
-| `return 301 https://…` | Nadie se queda en HTTP sin cifrar | El sitio responde en claro por el puerto 80 |
-| `Strict-Transport-Security` | El navegador recuerda usar siempre HTTPS | Un atacante en la red puede forzar la primera visita por HTTP |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tu CA y el certificado del servidor**
 
@@ -484,17 +452,6 @@ dk15-endurecer
 
 ![Captura real: de diez peticiones seguidas seis pasan y cuatro reciben 429, la respuesta JSON viaja comprimida con gzip y el encabezado Server ya no muestra la versión](./figures/m15-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `limit_req` | Cada IP tiene un techo de peticiones | Un robot satura la API con miles de peticiones por segundo |
-| `gzip_types application/json` | Comprime las respuestas JSON | Nginx solo comprime `text/html` por defecto |
-| `server_tokens off` | No anuncia la versión de Nginx | El atacante sabe qué fallas conocidas probar |
-| `always` en `add_header` | La cabecera va también en respuestas de error | Las páginas 4xx y 5xx salen sin protección |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La configuración endurecida**
 
 `proxy/nginx/default.conf`
@@ -644,17 +601,6 @@ Falta saber **quién está sano**. Con la comprobación **pasiva**, el balancead
 ```animacion
 dk15-algoritmos
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `least_conn` | Evita amontonar peticiones en la réplica lenta | Un tercio de los clientes espera a la más lenta |
-| `hash $arg_cliente consistent` | Mantiene a cada cliente en su réplica | La caché de cada réplica casi nunca acierta |
-| `stream { … }` | Balancea en capa 4, sin entender HTTP | No se puede repartir PostgreSQL ni otro protocolo TCP |
-| `option httpchk` (HAProxy) | Pregunta a cada réplica si está sana | Una réplica que responde errores sigue recibiendo clientes |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres réplicas, y una es lenta**
 
@@ -856,8 +802,6 @@ Para la capa 4 la réplica está perfecta, porque acepta conexiones: la mitad de
 **Cómo elegir:** empieza por turnos. Cambia a menos conexiones si las peticiones duran muy distinto, y a hash solo si cada réplica guarda algo que valga la pena reutilizar. Un solo balanceador es otro punto único de falla: en producción se ponen dos, o se usa uno administrado, como el ALB que verás en el curso de Cloud.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk15-proxy

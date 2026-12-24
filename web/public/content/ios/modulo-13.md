@@ -165,16 +165,6 @@ rebote 0.8: máximo 1.526
 
 Con rebote 0 el valor nunca pasa de 1: llega suave. A más rebote, más se pasa. Ahora sabes cuánto, sin mirar la pantalla.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `Spring(duration:bounce:)` | Describe un resorte con dos números fáciles de ajustar | Se ajustan rigidez y amortiguación a ciegas |
-| `value(target:time:)` | Calcula la posición en un instante | Solo se puede ver la animación, no medirla |
-| `bounce` | Controla cuánto se pasa del destino | El movimiento se pasa más o menos según suerte |
-| Máximo en una rejilla de tiempos | Resume «cuánto se pasa» en un número | Se compara a ojo |
-| `Registro` | Saca lo que midió el simulador a un archivo | La prueba pasa sin dejar rastro |
-
 **Ejemplo 3 · Fotogramas clave: una línea de tiempo consultable**
 
 `ruta-avanzado/Tests/RutaTests/ResorteTests.swift`
@@ -281,9 +271,10 @@ La decisión vive en una función y se prueba: la versión correcta no anima cua
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el Ejemplo 1. Debes ver: `** TEST SUCCEEDED **` y seis líneas `t=…` donde el valor sube de 0 a casi 1.
-2. Ejecuta el Ejemplo 2. Debes ver: `rebote 0.0: máximo 1.000` y máximos mayores para los rebotes mayores.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y la línea `XCTAssertNil failed`.
+2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y la línea `XCTAssertNil failed`.
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el destino, ejecuta `xcrun simctl list devices available` y cambia `iPhone 17` por un simulador que tengas. Si no aparece ningún archivo `salida-…txt`, la prueba falló antes de llegar a `Registro.guardar`: mira el mensaje de error completo de `xcodebuild`.
 
@@ -490,16 +481,6 @@ ancho 160: Layout propio 140, HStack 29
 
 Con espacio de sobra son iguales. Con poco ancho, el `HStack` mantiene su alto de una fila (y sus etiquetas se salen por los lados), mientras que el diseño propio crece hacia abajo para que todo quepa.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `Layout` | Protocolo para escribir un contenedor propio | Solo hay `HStack`, `VStack` y similares |
-| `sizeThatFits` | Dice qué tamaño necesita el contenedor | SwiftUI no sabe cuánto espacio reservar |
-| `placeSubviews` | Coloca cada hijo | Los hijos quedan todos en la esquina |
-| `sizeThatFits(.unspecified)` del hijo | Pregunta su tamaño natural | No se puede decidir dónde cortar la fila |
-| Un solo cálculo (`colocar`) | Medida y colocación coinciden | Lo medido y lo dibujado se desajustan |
-
 **Ejemplo 3 · Un caso límite: una etiqueta más ancha que la fila**
 
 `ruta-avanzado/Tests/RutaTests/EtiquetasTests.swift`
@@ -642,9 +623,9 @@ Con la regla de corte deshabilitada, la altura no cambia aunque el ancho se redu
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `** TEST SUCCEEDED **` y alturas que crecen al estrechar el ancho.
-2. Ejecuta el Ejemplo 3. Debes ver: `sin etiquetas: alto 0`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertGreaterThan failed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertGreaterThan failed`.
 
 **Si no ves eso:** si el compilador dice que `Layout` no cumple el protocolo, revisa la firma de `sizeThatFits` (lleva `cache: inout ()`). Si las alturas salen en 0, `ImageRenderer` no dibujó la vista: confirma que la prueba tiene `@MainActor`.
 
@@ -859,16 +840,6 @@ el modelo recibió: Entregar en portería
 
 La prueba **simula** la escritura (cambia el texto y llama al método del delegado, como haría UIKit). El coordinador copió el texto al `Binding` y el modelo de SwiftUI lo recibió.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `makeUIView` | Crea la vista de UIKit una sola vez | SwiftUI no tiene qué mostrar |
-| `updateUIView` | Lleva el estado de SwiftUI a UIKit | El cambio de estado nunca se ve |
-| Coordinador | Recibe los avisos de UIKit | SwiftUI no se entera de lo que se escribe |
-| `Binding` en el coordinador | Devuelve el valor al estado de SwiftUI | El texto escrito queda solo dentro de UIKit |
-| `if vista.text != texto` | Evita reescribir el mismo texto | El cursor salta al volver a asignar |
-
 **Ejemplo 3 · Rompe: sin `updateUIView` el cambio de estado no llega**
 
 `ruta-avanzado/Sources/Ruta/CampoNotas.swift`
@@ -954,9 +925,9 @@ El modelo cambió, pero la vista de UIKit sigue con el texto viejo: dos fuentes 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `UITextView encontrado: true` y, tras cambiar el modelo, `adiós` en la vista.
-2. Ejecuta el Ejemplo 2. Debes ver: `el modelo recibió: Entregar en portería`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `XCTAssertEqual failed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `XCTAssertEqual failed`.
 
 **Si no ves eso:** si `buscarTextView` devuelve `nil`, la vista no se construyó: comprueba que `montar` crea la ventana y que `girarElBucle` se ejecuta. Si el compilador protesta por aislamiento de actores en el coordinador, confirma que lleva `@MainActor`.
 
@@ -1141,16 +1112,6 @@ toques recibidos en SwiftUI: 2
 
 La vista de UIKit está dentro de SwiftUI. Dos toques simulados del botón (con `sendActions`, que dispara el mismo evento que un toque) llegaron a la función de SwiftUI.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `UIHostingController` | Contiene una vista de SwiftUI dentro de UIKit | No hay forma de mostrarla en una pantalla de UIKit |
-| `addChild` y `didMove(toParent:)` | Declaran la relación padre-hijo | Los avisos de ciclo de vida no llegan |
-| `UIViewControllerRepresentable` | Contiene un controlador de UIKit dentro de SwiftUI | No se reutilizan pantallas viejas |
-| Función `alTocar` | Lleva un evento de UIKit a SwiftUI | El botón no hace nada en SwiftUI |
-| `[weak self]` en la acción | Evita una referencia circular | La pantalla no se libera nunca |
-
 **Ejemplo 3 · Rompe: añadir la vista sin declarar al hijo**
 
 `ruta-avanzado/Sources/Ruta/PuenteUIKit.swift`
@@ -1223,18 +1184,15 @@ La vista **aparece** en la pantalla, pero el controlador no figura como hijo: a 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `hijos de la pantalla: 1` y las dos líneas siguientes con `true`.
-2. Ejecuta el Ejemplo 2. Debes ver: `toques recibidos en SwiftUI: 2`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `hijos de la pantalla: 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `hijos de la pantalla: 0`.
 
 **Si no ves eso:** si el botón no se encuentra, la vista del controlador aún no se cargó: revisa que `montar` haga `layoutIfNeeded` y que se gire el bucle. Si `children.count` da 0 en el Ejemplo 1, falta `addChild(hijo)` antes de agregar la vista.
 
 **Para ir más allá:** [Animaciones en SwiftUI](https://developer.apple.com/documentation/swiftui/animations) · [Protocolo Layout](https://developer.apple.com/documentation/swiftui/layout) · [UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable) · [Controladores hijos en UIKit](https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:))
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io13-animation

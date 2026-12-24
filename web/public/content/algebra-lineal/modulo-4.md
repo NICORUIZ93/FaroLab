@@ -305,8 +305,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: rank-dep
 pregunta: ¿Cuál es el rango de \(\begin{pmatrix}1&2\\2&4\end{pmatrix}\)?

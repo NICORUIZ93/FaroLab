@@ -239,9 +239,9 @@ grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
 
 #### Comprueba que funciona
 
-1. Valida que `otel-tail-sampling.yaml` incluye las tres políticas (`status_code`, `latency`, `probabilistic`).
-2. Comprueba que `decision_wait` (`10s`) es mayor que el timeout máximo de tus peticiones HTTP para no evaluar la traza antes de que llegue el error del último servicio.
-3. **Si no ves eso:** ajusta `decision_wait` según la duración máxima de tus flujos síncronos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** ajusta `decision_wait` según la duración máxima de tus flujos síncronos.
 
 ---
 
@@ -282,10 +282,7 @@ curl -s 'http://127.0.0.1:18095/actuator/metrics/jvm.memory.used?tag=area:heap'
 
 **Para ir más allá:** consulta la documentación oficial del [OpenTelemetry Tail Sampling Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms16-rightsizing

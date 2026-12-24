@@ -26,17 +26,6 @@ a11-linked-signal
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Elegido: Almojábana» y los botones «Elegir mantecada» y «Se acabó el pan de bono»](./figures/m11-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `linkedSignal(() => …)` | Valor que depende de otro signal pero que también se puede cambiar con `set` | Con `computed` no se podría elegir a mano |
-| `source` y `computation` | Separan de qué depende y cómo se recalcula | No se podría conservar la elección anterior |
-| Función, no valor | Angular la vuelve a ejecutar cuando cambia la lista | Con un valor fijo no hay nada que recalcular |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La forma corta**
 
 El producto elegido empieza en el primero de la lista, y se puede cambiar.
@@ -173,17 +162,6 @@ Dentro de un `effect` o un `computed`, cada signal que lees se vuelve una **depe
 a11-untracked
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `untracked(signal)` | Lee un signal sin volverlo dependencia del effect | Cambiar el cliente dispararía el effect |
-| Se pasa el signal, sin `()` | `untracked` lo lee por dentro | Con `()` se le pasa un texto y no compila |
-| Dependencias del effect | Solo las lecturas normales lo vuelven a ejecutar | Se registran pedidos de más |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Sin untracked: el effect vigila todo lo que lee**
 
 Un effect que anota el pedido. Lee la cantidad y el cliente.
@@ -284,17 +262,6 @@ Pero la consola tiene tres líneas: `Pedido: 1 panes para Ana`, `Pedido: 2 panes
 ```animacion
 a11-after-render-effect
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `afterRenderEffect` | Corre después de dibujar, cuando el DOM ya refleja el signal | Se medirían elementos que aún no existen |
-| Lectura del signal dentro | Así sabe cuándo volver a correr | Correría una vez y nada más |
-| `#lista` en la plantilla | Es lo que encuentra `viewChild.required` | Falla con `NG0951` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Contar lo que ya está dibujado**
 
@@ -413,17 +380,6 @@ Un **resource** (recurso) guarda en signals un dato que llega **asíncrono**, es
 ```animacion
 a11-resource
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `resource({ params, loader })` | Carga datos asíncronos y los expone como signals | Habría que manejar la promesa y el estado a mano |
-| `params` | Cuando cambia, la carga se repite sola | Cambiar de producto no traería los datos nuevos |
-| `hasValue()` en la plantilla | Evita leer antes de que lleguen los datos | Se leería `undefined` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Traer un producto**
 
@@ -560,11 +516,9 @@ Se arregla cambiando las tres palabras `request` por `params`.
 
 #### Comprueba que funciona
 
-1. Crea `public/productos/pan-de-bono.json` y copia el `app.ts` y el `app.html` del ejemplo 1. Debes ver: «Pan de bono: 2500».
-2. Crea `mantecada.json`, copia el `app.html` del ejemplo 2 y toca «Mantecada». Debes ver: «Mantecada: 3000». Toca «Pan de bono»: vuelve a «Pan de bono: 2500».
-3. Cambia `params` por `request` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2769: No overload matches this call.` y `'request' does not exist`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la dirección a `` `/productos/${params}.jsn` `` y abre la página. Debes ver: la página sin el producto y, en la consola, `404 (File not found)`. El archivo no existe con esa extensión. Vuelve a `.json`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la dirección a `` `/productos/${params}.jsn` `` y abre la página. Debes ver: la página sin el producto y, en la consola, `404 (File not found)`. El archivo no existe con esa extensión. Vuelve a `.json`.
 
 **Si no ves eso:** la página queda en blanco → el archivo no está en `public/productos/` o su nombre no coincide con el `id` (`pan-de-bono.json`); abre `http://localhost:4200/productos/pan-de-bono.json` y debe salir el JSON. Si creaste el archivo con el servidor encendido y no aparece, apágalo con Ctrl + C y vuelve a correr `npm start`.
 
@@ -579,17 +533,6 @@ Un resource avisa qué está pasando con varios signals. `value()` es el dato; `
 ```animacion
 a11-resource-estados
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `status()` | Dice la etapa: `idle`, `loading`, `resolved`, `error`… | No se sabría si mostrar «cargando» o un error |
-| `error()` | Trae el error cuando la carga falla | El usuario ve la pantalla vacía sin explicación |
-| `undefined` en `params` | Pausa el resource: no pide nada | Se haría una petición con un valor vacío |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Ver el estado**
 
@@ -795,17 +738,6 @@ Para ver la carga lenta en tu computador:
 a11-as-readonly
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `private` el signal escribible | Solo la clase puede cambiar la lista | Cualquier componente podría borrar el carrito |
-| `asReadonly()` | Expone la lista solo para leer | La plantilla podría llamar `set` |
-| Métodos públicos (`agregar`, `vaciar`) | Son la única forma de cambiar el estado | Las reglas del carrito se saltarían |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un carrito que solo se cambia por sus métodos**
 
 Una clase `Carrito` con el signal privado y su versión de solo lectura.
@@ -961,17 +893,6 @@ Mientras un resource carga, `value()` vale `undefined`. Pero si el loader falló
 a11-resource-error
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `error()` antes que `value()` | Leer `value()` con error lanza una excepción | La página se rompe |
-| `hasValue()` | Confirma que hay datos | Se leería un valor que no existe |
-| Mensaje para el usuario | Explica qué pasó | La pantalla queda vacía |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: leer value() sin preguntar**
 
 El mismo resource del tema 5 (con el `throw`), y un HTML que lee `value()` directamente.
@@ -1091,8 +1012,6 @@ Para leer el mensaje del error: `ResourceValueError` dice que el error vino de l
 **Si no ves eso:** en el paso 1 no sale ningún error → existe un archivo `arepa.json` en `public/productos/`; bórralo o pide otro nombre. En el paso 2 sigue el `ResourceValueError` → el `@if` pregunta por `hasValue()` antes que por `error()`, o alguna línea fuera del `@if` todavía lee `value()`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng11-untracked

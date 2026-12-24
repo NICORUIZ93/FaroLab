@@ -166,17 +166,6 @@ Test run with 4 tests in 1 suite passed
 
 Una sola orden ejecutó los dos marcos: cuatro pruebas de XCTest y cuatro de Swift Testing, todas aprobadas. `XCTUnwrap` es el `#require` de XCTest.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Test` | Marca una función como prueba | La función no se ejecuta |
-| `#expect` | Comprueba una condición y sigue | No hay comprobación |
-| `#require` | Comprueba y **detiene** la prueba si falla | Habría que forzar el opcional con `!` |
-| `XCTestCase` + `test…` | La forma de XCTest de declarar pruebas | XCTest no las encuentra |
-| `@testable import` | Deja ver lo interno del módulo | Solo se prueba lo `public` |
-| `swift test` | Compila y ejecuta ambos marcos | Habría que abrir Xcode |
-
 **Ejemplo 4 · Un error real en la regla**
 
 `ruta-pruebas/Sources/Ruta/Tarifa.swift`
@@ -208,9 +197,9 @@ Los dos marcos detectaron el error. El de Swift Testing mostró además el valor
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `Test run with 4 tests in 1 suite passed`.
-2. Ejecuta el Ejemplo 3. Debes ver: `Executed 4 tests, with 0 failures` y `Test run with 4 tests in 1 suite passed`.
-3. Rompe y comprueba: pon el Ejemplo 4 y ejecuta de nuevo. Debes ver: los fallos de las dos pruebas del frágil, con el valor 5000 obtenido en lugar de 6000. Restaura la regla correcta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta de nuevo. Debes ver: los fallos de las dos pruebas del frágil, con el valor 5000 obtenido en lugar de 6000. Restaura la regla correcta.
 
 **Si no ves eso:** si `swift test` dice `no such module 'Testing'`, usa un Xcode de la versión 16 o posterior. Si el Ejemplo 4 no falla, el archivo `Tarifa.swift` no se reemplazó: revisa que sea el de `Sources/Ruta`.
 
@@ -378,16 +367,6 @@ Test run with 3 tests in 0 suites passed
 
 Una prueba saltada con una razón escrita no se pierde de vista: queda en el informe con esa razón. Sin la variable de entorno quedaron saltadas dos pruebas (la desactivada, con su razón, y la condicionada); con `PRUEBAS_LENTAS=1` solo queda saltada la desactivada. En los dos casos el informe cuenta las 3 pruebas declaradas.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Test(arguments:)` | Una función, un caso por argumento | Copiar y pegar la prueba por cada caso |
-| `testDescription` | Nombre legible de cada caso | El informe muestra el valor crudo |
-| `.disabled("razón")` | Salta una prueba dejando la razón | La prueba se borra o se comenta, y se olvida |
-| `.enabled(if:)` | Ejecuta solo si se cumple una condición | Pruebas lentas en cada ejecución |
-| `.timeLimit` | Falla una prueba que no termina | Una prueba colgada bloquea todo |
-
 **Ejemplo 4 · Código asíncrono, errores y avisos**
 
 `ruta-pruebas/Sources/Ruta/Estados.swift`
@@ -447,9 +426,9 @@ Las tres pruebas `async` aprobaron: una espera la respuesta con `await`, otra co
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Test tarifa(_:) with 5 test cases passed`.
-2. Ejecuta el Ejemplo 3. Debes ver: `skipped: "falta el contrato de la ruta norte"` y una segunda línea `skipped.` sin la variable; con `PRUEBAS_LENTAS=1`, solo la primera.
-3. Rompe y comprueba: cambia en el Ejemplo 4 `expectedCount: 3` por `expectedCount: 2` y ejecuta. Debes ver: un fallo en `avisaUnaVezPorGuia`; la prueba cuenta los avisos reales, no los que tú creías.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia en el Ejemplo 4 `expectedCount: 3` por `expectedCount: 2` y ejecuta. Debes ver: un fallo en `avisaUnaVezPorGuia`; la prueba cuenta los avisos reales, no los que tú creías.
 
 **Si no ves eso:** si `confirmation` se queja de concurrencia, el cierre de aviso debe ser `@Sendable`, como en `notificar`. Si el Ejemplo 1 no encuentra `Caso`, falta declararlo en el mismo archivo de pruebas.
 
@@ -653,17 +632,6 @@ Test run with 1 test in 1 suite passed
 
 Esta vez el código que usa `URLSession` de verdad se ejecutó completo, y la dirección `api.ruta.test` ni siquiera existe: la petición nunca salió del programa.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Protocolo `Red` | El servicio no conoce a quién le habla | Solo se prueba con internet |
-| Stub | Una respuesta fija | No se controla la entrada |
-| Fake | Una red pequeña con comportamiento real | Habría que repetir respuestas en cada prueba |
-| Spy | Anota cómo lo usaron | No se puede comprobar qué se pidió |
-| Mock | Conoce qué llamadas espera y las verifica | Nadie falla si faltó una llamada |
-| `URLProtocol` | Intercepta una `URLSession` real | El código de red real queda sin probar |
-
 **Ejemplo 4 · Un mock que verifica lo que esperaba**
 
 `ruta-pruebas/Tests/RutaTests/MockTests.swift`
@@ -710,9 +678,9 @@ El mock falló porque el servicio **no hizo** una llamada que debía hacer. Un s
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `Test run with 2 tests in 0 suites passed` (el fake y el spy).
-2. Ejecuta el Ejemplo 3. Debes ver: `Test run with 1 test in 1 suite passed`, sin ninguna conexión a internet.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `faltaron llamadas: ["EN-4473"]`. Añade la segunda consulta al servicio de la prueba y vuelve a ejecutar para que apruebe.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `faltaron llamadas: ["EN-4473"]`. Añade la segunda consulta al servicio de la prueba y vuelve a ejecutar para que apruebe.
 
 **Si no ves eso:** si el compilador protesta por la variable estática de `RedDeMentira`, copia el `nonisolated(unsafe)` tal como está: los datos compartidos entre pruebas deben estar marcados así en Swift 6. Si dos pruebas se pisan, la suite del Ejemplo 3 debe llevar `.serialized`.
 
@@ -905,16 +873,6 @@ captura: igual
 Test run with 1 test in 0 suites passed
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `ImageRenderer` | Dibuja la vista en memoria | Habría que abrir un simulador |
-| `png(_:)` | Convierte el dibujo en bytes comparables | No hay nada que comparar |
-| Referencia en `Referencias/` | Lo que se aprobó mirando la imagen | No hay contra qué comparar |
-| `.nuevo.png` | Deja ver el cambio para aprobarlo o rechazarlo | Un fallo sin imagen no dice qué cambió |
-| `@MainActor` | `ImageRenderer` solo se usa en el hilo principal | No compila |
-
 **Ejemplo 4 · Olvidar `@MainActor`**
 
 `ruta-pruebas/Tests/RutaTests/CapturasTests.swift`
@@ -946,18 +904,15 @@ El compilador no deja dibujar una vista desde un contexto que no es el del hilo 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2 dos veces. Debes ver: `captura: grabada` la primera vez y `captura: igual` la segunda, con `tarjeta-fragil.png` en `Referencias`.
-2. Ejecuta el Ejemplo 3. Debes ver: `captura: distinta`, el mensaje `la captura cambió`, y el archivo `tarjeta-fragil.nuevo.png`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `call to main actor-isolated initializer 'init(content:)' in a synchronous nonisolated context`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `call to main actor-isolated initializer 'init(content:)' in a synchronous nonisolated context`.
 
 **Si no ves eso:** si la segunda ejecución dice `distinta`, la vista dibuja algo distinto cada vez (una fecha, un número al azar): fija esos valores en la prueba. Si cambias de Mac, borra `Referencias` y vuelve a grabarlas.
 
 **Para ir más allá:** [Swift Testing](https://developer.apple.com/documentation/testing) · [XCTest](https://developer.apple.com/documentation/xctest) · [Pruebas de interfaz con XCUITest](https://developer.apple.com/documentation/xctest/user_interface_tests)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io9-xctest

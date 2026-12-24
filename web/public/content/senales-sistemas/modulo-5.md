@@ -42,7 +42,6 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 - Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
 - Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 > **Guía de lectura en Laplace bilateral/unilateral:** (1) Factoriza el denominador para ubicar todos los polos; (2) Si existen polos repetidos \((s-p)^k\), incluye **todas** las potencias desde \(1\) hasta \(k\); (3) Verifica la Región de Convergencia (ROC): un sistema causal y estable exige que todos los polos estén estrictamente en \(\operatorname{Re}\{s\} < 0\).
@@ -133,8 +132,6 @@ Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.2.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-laplace-exp

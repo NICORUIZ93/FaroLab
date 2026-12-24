@@ -64,17 +64,6 @@ fl10-primera-pila
 
 ![Captura real: create-stack crea bucket, tabla y cola; describe-stack-resources lista los tres recursos](./figures/m10-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Resources` | Lista lo que quieres crear | Una plantilla sin recursos no hace nada |
-| Nombre lógico (`Bucket`) | Identifica el recurso dentro de la plantilla | No puedes referirte a él desde otros recursos o salidas |
-| `Type` | Dice qué servicio y qué clase de recurso es | CloudFormation no sabe qué crear |
-| `Outputs` | Devuelve datos útiles de la pila | Tendrías que buscar los nombres a mano |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Escribir la plantilla**
 
 `plantillas/tienda.yaml`
@@ -189,17 +178,6 @@ fl10-parametros
 
 ![Captura real: la misma plantilla crea pedidos-dev y pedidos-prod; la segunda pila importa la cola de la primera](./figures/m10-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Parameters` | Una plantilla sirve para varios entornos | Hay que copiar y editar el archivo cada vez |
-| `!Sub` | Pone el entorno dentro de los nombres | Los nombres chocarían entre entornos |
-| `Export` / `!ImportValue` | Comparte datos entre pilas | Habría que copiar ARN a mano |
-| `${AWS::StackName}` | Nombres de exportación únicos por pila | Dos pilas exportarían el mismo nombre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una plantilla con parámetro**
 
 `plantillas/pedidos.yaml`
@@ -311,17 +289,6 @@ fl10-cambios
 
 ![Captura real: el conjunto de cambios anuncia Cola Modify, Reg Add, Tema Remove; al ejecutarlo la cola se renombra y el tema desaparece](./figures/m10-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Conjunto de cambios | Muestra el efecto antes de aplicarlo | Puedes borrar algo importante sin darte cuenta |
-| `Replacement: True` | Avisa de que el recurso se recreará | Pierdes datos por sorpresa |
-| `execute-change-set` | Aplica lo revisado | El cambio queda solo como propuesta |
-| Plantilla en control de versiones | Historial de cambios de infraestructura | No sabes quién cambió qué ni cuándo |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La plantilla nueva**
 
 Usamos las pilas del tema 2. La versión 2 cambia el nombre de la cola, **quita** el tema y **añade** un parámetro de SSM (módulo 6):
@@ -402,9 +369,10 @@ Ahora existe `pedidos2-dev` (la vieja desapareció), el tema `avisos-dev` ya no 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea otro conjunto de cambios que **solo cambie el valor** de `/web/modo` a `v2`: la acción debería ser `Modify` **sin** reemplazo.
-2. Ejecútalo y comprueba el nuevo valor con `ssm get-parameter`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con los recursos de `web-prod`, que **no** tocaste. No cambian: cada pila es independiente. Compruébalo listando las colas: `pedidos-prod` sigue igual.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con los recursos de `web-prod`, que **no** tocaste. No cambian: cada pila es independiente. Compruébalo listando las colas: `pedidos-prod` sigue igual.
 
 **Si no ves eso:** si `execute-change-set` falla, el conjunto de cambios aún no está listo (usa `wait change-set-create-complete`); si no ves un reemplazo donde lo esperabas, mira la columna `Replacement`: solo es `True` cuando la propiedad no se puede cambiar en sitio.
 
@@ -426,17 +394,6 @@ fl10-condiciones
 ```
 
 ![Captura real: la pila en dev crea una cola y en prod crea además extra-prod; una plantilla con una cola inválida termina en ROLLBACK_COMPLETE](./figures/m10-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Mappings` | Valores distintos por entorno sin repetir código | Valores a mano que se desincronizan |
-| `Conditions` | Recursos solo en ciertos entornos | Pagas servicios caros también en desarrollo |
-| Rollback automático | Evita infraestructura a medias | Quedarían recursos huérfanos tras un fallo |
-| `describe-stack-events` | Explica **qué** falló | Fallas sin causa visible |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Plantilla con mapeo y condición**
 
@@ -542,18 +499,16 @@ aws cloudformation list-stacks --stack-status-filter ROLLBACK_COMPLETE --query '
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Borra la pila `ent`, créala de nuevo con `Entorno=prod` y comprueba que existen **dos** colas (`q-prod` y `extra-prod`) en `list-queues`.
-2. Cambia `Segundos` de `dev` a 300 en la plantilla y haz un conjunto de cambios sobre `ent`: mira qué propiedad dice que cambia.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si borras la pila `ent` con `delete-stack`. Se borran **todos** sus recursos (`q-prod`, `extra-prod`) y desaparece la pila. Compruébalo con `list-queues`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si borras la pila `ent` con `delete-stack`. Se borran **todos** sus recursos (`q-prod`, `extra-prod`) y desaparece la pila. Compruébalo con `list-queues`.
 
 **Si no ves eso:** si una pila queda en `ROLLBACK_COMPLETE`, lee la causa en `describe-stack-events` (busca `CREATE_FAILED`), corrige la plantilla, borra la pila y créala de nuevo; si una condición no se cumple, comprueba que el parámetro llega con el valor exacto (`prod`, en minúsculas).
 
 **Para ir más allá:** [Guía de CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) · [Referencia de tipos de recursos](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) · [Funciones intrínsecas](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html) · [Conjuntos de cambios](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl10-cfn

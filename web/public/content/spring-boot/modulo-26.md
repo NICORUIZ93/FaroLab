@@ -73,21 +73,12 @@ public class CalculadoraTarifa {
 check con la clase desordenada: listo, sin quejas
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Problema en la clase | Por qué molesta | ¿Lo detecta `check` ahora? |
-|---|---|---|
-| Pestañas en un archivo y espacios en otro | Los diffs se llenan de cambios invisibles | No |
-| `import java.util.*;` | No se sabe qué clases se usan | No |
-| `import java.time.Instant;` sin usar | Ruido que confunde | No |
-| `if (urgente) total = ...` sin llaves | Fuente clásica de errores al agregar una segunda línea | No |
-| Llaves y `else` en una sola línea | Difícil de leer y de depurar | No |
-
 #### Comprueba que funciona
 
-1. Corre `./gradlew -q check` en el proyecto generado. Debes ver: `check del proyecto base: listo` y ningún error.
-2. Agrega la clase desordenada y corre `check`. Debes ver: `listo, sin quejas`.
-3. Rompe y comprueba: en la clase, cambia `4500` por `"4500"`. Debes ver: error de compilación. Es la única clase de fallo que detecta hoy `check`. Devuélvelo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega la clase desordenada y corre `check`. Debes ver: `listo, sin quejas`.
+2. Rompe y comprueba: en la clase, cambia `4500` por `"4500"`. Debes ver: error de compilación. Es la única clase de fallo que detecta hoy `check`. Devuélvelo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Aparece una advertencia sobre `Sharing is only supported for boot loader classes` → es un aviso de la JVM del entorno, no un error de tu proyecto.
 
@@ -231,21 +222,12 @@ restaurado
 
 Es un fallo real de este entorno: las versiones viejas de Google Java Format no funcionan con JDK 25. Por eso el ejemplo 1 no fija la versión.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `id("com.diffplug.spotless")` | Aporta las tareas `spotlessCheck` y `spotlessApply` | No hay formato automático |
-| `googleJavaFormat()` | Define cómo se escribe cada línea | Sin formateador, Spotless no cambia la disposición del código |
-| `removeUnusedImports()` | Borra imports que no se usan | Los imports sobrantes se acumulan |
-| `trimTrailingWhitespace()` + `endWithNewline()` | Limpian el final de líneas y archivos | Cambios invisibles en los diffs |
-| `spotlessCheck` dentro de `check` | El formato se verifica en cada comprobación | Habría que acordarse de correrlo |
-
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con el plugin, corre `./gradlew -q spotlessCheck`. Debes ver: `The following files had format violations` y `CalculadoraTarifa.java`.
-2. Corre `./gradlew -q spotlessApply` y luego `spotlessCheck`. Debes ver: `spotlessCheck: listo` y las líneas con sangría de dos espacios.
-3. Rompe y comprueba: después de `spotlessApply`, vuelve a poner una pestaña al inicio de una línea y corre `spotlessCheck`. Debes ver: el archivo vuelve a la lista de violaciones. Corre `spotlessApply` otra vez.
+2. Rompe y comprueba: después de `spotlessApply`, vuelve a poner una pestaña al inicio de una línea y corre `spotlessCheck`. Debes ver: el archivo vuelve a la lista de violaciones. Corre `spotlessApply` otra vez.
 
 **Si no ves eso:** `Plugin ... was not found` → revisa que `mavenCentral()` y el portal de plugins estén accesibles (proxy corporativo). Otra versión del JDK distinta de 25 → usa la que corresponde a tu toolchain.
 
@@ -446,22 +428,12 @@ Recargos borrada
 
 Un método con cuatro `if` independientes tiene complejidad 5 (cuatro decisiones y el camino normal); el máximo permitido es 4. La solución habitual es partir el método en piezas pequeñas.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `severity = warning` | Marca cada violación como aviso | Con `error`, `maxWarnings` ya no decide nada |
-| `maxWarnings = 0` | Cero avisos tolerados | El build pasa con cualquier cantidad de avisos |
-| `AvoidStarImport` / `UnusedImports` | Imports claros | Nadie sabe de dónde viene cada clase |
-| `NeedBraces` | `if` siempre con llaves | El segundo renglón «dentro del if» no lo está |
-| `CyclomaticComplexity` (max 4) | Limita las ramas de un método | Métodos enormes y difíciles de probar |
-| `toolVersion` | Fija la versión de Checkstyle | Cambia sola con el plugin y aparecen reglas nuevas |
-
 #### Comprueba que funciona
 
-1. Corre `./gradlew checkstyleMain` con la clase original. Debes ver: `[AvoidStarImport]` y `[NeedBraces]`.
-2. Corrige y corre `./gradlew -q check`. Debes ver: `check completo ... listo`.
-3. Rompe y comprueba: agrega `Recargos` y corre `checkstyleMain`. Debes ver: `Cyclomatic Complexity is 5 (max allowed is 4)` y `BUILD FAILED`. Bórrala.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Corrige y corre `./gradlew -q check`. Debes ver: `check completo ... listo`.
+2. Rompe y comprueba: agrega `Recargos` y corre `checkstyleMain`. Debes ver: `Cyclomatic Complexity is 5 (max allowed is 4)` y `BUILD FAILED`. Bórrala.
 
 **Si no ves eso:** `Checkstyle configuration file not found` → la ruta debe ser exactamente `config/checkstyle/checkstyle.xml` en la raíz del proyecto. Falla por la DTD sin red → la DTD se descarga de `checkstyle.org`; en una red cerrada se usa la versión local de tu configuración.
 
@@ -624,22 +596,11 @@ pasos: 5
 
 La sintaxis del archivo es válida y tiene los cinco pasos, pero el flujo en sí solo se ejecuta dentro de GitHub, así que **no** se pudo correr aquí; lo que sí se probó es cada comando que llama (`check`, `jacocoTestReport`, `sonar`).
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `fetch-depth: 0` | Trae todo el historial de Git | Sonar no puede atribuir cambios y avisa de datos incompletos |
-| `setup-java` con `java-version: 25` | Usa el mismo JDK que el proyecto | El build falla o usa otra versión |
-| `./gradlew check jacocoTestReport` | Formato, estilo, pruebas y cobertura | Se sube un análisis sin comprobar formato ni cobertura |
-| `SONAR_TOKEN` desde `secrets` | Autentica sin escribir el token en el código | Un token en el repositorio es un token comprometido |
-| `if: ... head.repo.full_name == github.repository` | Los secretos no llegan a las copias (forks) de otras personas | El paso falla en pull requests de forks |
-| `sonar.qualitygate.wait=true` | El build falla si la puerta de calidad no se cumple | Sonar analiza pero el build pasa igual |
-
 #### Comprueba que funciona
 
-1. Corre `./gradlew -q test jacocoTestReport`. Debes ver: el archivo `build/reports/jacoco/test/jacocoTestReport.xml`.
-2. Corre `./gradlew sonar` sin la organización. Debes ver: `You must define the following mandatory properties: sonar.organization`.
-3. Rompe y comprueba: pon un error de sangría en `calidad.yml` (por ejemplo, quita dos espacios de `steps:`) y repite el script de Python. Debes ver: un error de YAML. Restáuralo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon un error de sangría en `calidad.yml` (por ejemplo, quita dos espacios de `steps:`) y repite el script de Python. Debes ver: un error de YAML. Restáuralo.
 
 **Si no ves eso:** `Plugin [id: 'org.sonarqube'] was not found` → revisa la versión del plugin en el portal de Gradle. `sonar.organization` pedido aunque uses SonarQube propio → con tu servidor, `sonar.host.url` apunta a él y la organización no se usa.
 
@@ -744,30 +705,19 @@ public class Mal2 {  int b=2; }
 
 El segundo intento **pasa**: el gancho revisa los archivos de tu carpeta (que el primer intento ya dejó bien formateados), no el commit que se envía. Lo que llegó al remoto sigue mal formateado. Es la razón por la que el gancho local es solo una comodidad: la comprobación que de verdad cuenta es la del workflow, que revisa el repositorio tal como queda.
 
-Entiende cada pieza antes de seguir:
-
-| Capa | Dónde corre | Qué detiene | Se puede saltar |
-|---|---|---|---|
-| Gancho `pre-push` | Tu máquina | Formato (Spotless) | Sí, con `git push --no-verify` |
-| `./gradlew check` en el workflow | GitHub | Formato, estilo, pruebas | No (el workflow corre en el servidor) |
-| Puerta de calidad de Sonar | SonarCloud | Cobertura, duplicación, errores probables | No (si `sonar.qualitygate.wait` está activo) |
-
 Por eso el gancho es una comodidad y la integración continua es la garantía: un gancho local lo puede saltar cualquiera.
 
 #### Comprueba que funciona
 
-1. Instala el gancho. Debes ver: `pre-push` en `.git/hooks`.
-2. Intenta subir `Mal.java`. Debes ver: `The following files had format violations`, `spotless found problems` y `el gancho rechazó el push`.
-3. Rompe y comprueba: sube `Mal.java` con `git push --no-verify origin main`. Debes ver: el envío pasa, sin gancho. Esa es la razón de que el chequeo definitivo viva en el workflow.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: sube `Mal.java` con `git push --no-verify origin main`. Debes ver: el envío pasa, sin gancho. Esa es la razón de que el chequeo definitivo viva en el workflow.
 
 **Si no ves eso:** `git: command not found` → instala Git. `src refspec main does not match any` → no hiciste ningún commit antes del `push`. Si el gancho no se ejecuta, revisa que `.git/hooks/pre-push` exista y tenga permiso de ejecución.
 
 **Para ir más allá:** [Spotless para Gradle](https://github.com/diffplug/spotless/tree/main/plugin-gradle) · [Checkstyle: lista de reglas](https://checkstyle.org/checks.html) · [SonarCloud con Gradle](https://docs.sonarsource.com/sonarqube-cloud/advanced-setup/ci-based-analysis/sonarscanner-for-gradle/) · [GitHub Actions: setup-java](https://github.com/actions/setup-java)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb26-spotless

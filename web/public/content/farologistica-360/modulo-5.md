@@ -39,13 +39,7 @@ paso: EventoOutboxPublisher publica en SQS los eventos pendientes sin perder nin
 paso: WorkerEvidencia valida el objeto con s3.headObject() y actualiza el estado final a PROCESADA (o envía a DLQ tras 5 fallos).
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `validarTipoReal()` (bytes mágicos) | Verifica que el archivo sea realmente PNG/JPEG y no un archivo renombrado | Un atacante podría subir un `.svg` malicioso mintiendo en `Content-Type` |
-| Patrón Transactional Outbox | Guarda evidencia + evento en la misma transacción de PostgreSQL | Si SQS cae 2 segundos, la foto queda huérfana y nunca se procesa |
-| `s3.headObject()` + verificación idempotente | Confirma que el archivo existe en S3 sin descargar megabytes y tolera duplicados SQS | Mensajes repetidos de SQS fallarían o reprocesarían evidencias ya listas |
+- **`validarTipoReal()` (bytes mágicos):** verifica que el archivo sea realmente PNG/JPEG y no un archivo renombrado.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
@@ -201,9 +195,9 @@ SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidenci
 
 #### Comprueba que funciona
 
-1. Comprueba que `bootstrap-cloud-local.sh` es idempotente: puedes ejecutarlo dos veces seguidas sobre Floci encendido sin error de bucket/cola duplicada.
-2. Verifica que `AWS_EC2_METADATA_DISABLED=true` acelera las llamadas locales evitando que el SDK espere timeouts de metadatos EC2.
-3. Si olvidaste configurar `.pathStyleAccessEnabled(true)`, el SDK intentará conectar a `farologistica-evidencias.floci` y fallará la resolución DNS.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si olvidaste configurar `.pathStyleAccessEnabled(true)`, el SDK intentará conectar a `farologistica-evidencias.floci` y fallará la resolución DNS.
 
 ### Tema 2: Mensajes mínimos en SQS · Integración · 35 min
 
@@ -673,9 +667,10 @@ Mensaje SQS publicado: {"evidenciaId":1}
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa cómo `objectKey` se calcula determinísticamente con `sha256(actorId + "|" + idempotencyKey)`: incluso si la primera transacción fallara en PostgreSQL tras subir a S3, un reintento idempotente sobrescribe la misma clave S3 sin dejar archivos huérfanos.
-2. Verifica que `EventoOutboxPublisher` retorna inmediatamente si `pendientes.isEmpty()` antes de consultar SQS.
-3. Si subes un archivo `.svg` disfrazado con `Content-Type: image/png`, `validarTipoReal()` lo rechaza con `415 Unsupported Media Type`.
+2. Si subes un archivo `.svg` disfrazado con `Content-Type: image/png`, `validarTipoReal()` lo rechaza con `415 Unsupported Media Type`.
 
 ### Tema 3: Worker idempotente, reintentos y cola de fallos · Integración · 45 min
 
@@ -870,18 +865,17 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias
 
 #### Comprueba que funciona
 
-1. **Hito 85 % completado:** todo el backend Java (ambos microservicios, seguridad, outbox y worker) está completo y compila con `./gradlew test`.
-2. Comprueba en `WorkerEvidencia` que `sqs.deleteMessage(...)` está justo después de `procesador.procesar(...)`: si `headObject` falla, el mensaje permanece en SQS para reintentarse tras expirar `visibilityTimeout(60)`.
-3. **Siguiente paso (Módulo 6 · 85 % → 93 %):** escribirás todas las pruebas automatizadas (`PedidoAccessTest`, `widget_test.dart`, scripts de aceptación `verify-*.sh`) y el pipeline `.github/workflows/ci.yml`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba en `WorkerEvidencia` que `sqs.deleteMessage(...)` está justo después de `procesador.procesar(...)`: si `headObject` falla, el mensaje permanece en SQS para reintentarse tras expirar `visibilityTimeout(60)`.
+2. **Siguiente paso (Módulo 6 · 85 % → 93 %):** escribirás todas las pruebas automatizadas (`PedidoAccessTest`, `widget_test.dart`, scripts de aceptación `verify-*.sh`) y el pipeline `.github/workflows/ci.yml`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si envías un archivo de texto plano (`echo "hola" > falso.png`) a `POST /pedidos/{id}/evidencias` declarando `type=image/png`, ¿qué código HTTP responde `EvidenciaService`?
-2. **Comprueba:** revisa el test `rechazaReutilizarClaveConOtroArchivoYTiposNoPermitidos()` en `PedidoAccessTest` y confirma que el servidor devuelve exactamente `415 Unsupported Media Type`.
+3. **Predice:** si envías un archivo de texto plano (`echo "hola" > falso.png`) a `POST /pedidos/{id}/evidencias` declarando `type=image/png`, ¿qué código HTTP responde `EvidenciaService`?
+4. **Comprueba:** revisa el test `rechazaReutilizarClaveConOtroArchivoYTiposNoPermitidos()` en `PedidoAccessTest` y confirma que el servidor devuelve exactamente `415 Unsupported Media Type`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa5-s3

@@ -31,8 +31,6 @@ flowchart LR
 ms03-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Con el código del capítulo 2 y los dos servicios arriba, asignar un pedido funciona porque conductores responde en el momento:
@@ -79,8 +77,6 @@ Al final de este capítulo, crear un pedido producirá un aviso en otro servicio
 ```animacion
 ms03-eventos-de-dominio
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Los dos eventos**
 
@@ -450,8 +446,6 @@ Un pedido sin conductor no se puede entregar (409). Cada hecho que sí pasó dej
 ms03-publicar-kafka
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Kafka en compose.yaml y el tópico**
 
 `compose.yaml`
@@ -644,9 +638,10 @@ Los dos eventos del pedido 4 están guardados en Kafka, con la clave `4`, aunque
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose up -d`. Debes ver: `Container reparto-ms-kafka-1 Started`.
-2. Reinicia `pedidos-service`, crea un pedido y mira su log. Debes ver: `Publicado en Kafka: PedidoCreado[…] (partición …, offset …)`.
-3. Ejecuta el `kafka-console-consumer.sh` del ejemplo 3. Debes ver: una línea con la clave del pedido y su JSON, y al final `Processed a total of … messages`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Reinicia `pedidos-service`, crea un pedido y mira su log. Debes ver: `Publicado en Kafka: PedidoCreado[…] (partición …, offset …)`.
+2. Ejecuta el `kafka-console-consumer.sh` del ejemplo 3. Debes ver: una línea con la clave del pedido y su JSON, y al final `Processed a total of … messages`.
 
 **Si no ves eso:** si el log repite `Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected`, Kafka no está arriba: revisa `docker compose ps`. El `ERROR … TimeoutException` al final del consumidor de consola es normal: es `--timeout-ms` cerrándolo.
 
@@ -665,8 +660,6 @@ Los dos eventos del pedido 4 están guardados en Kafka, con la clave `4`, aunque
 ```animacion
 ms03-consumir
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El servicio nuevo**
 
@@ -800,9 +793,10 @@ $ ./gradlew :notificaciones-service:bootRun
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew :notificaciones-service:bootRun`. Debes ver: `Tomcat started on port 8083` y `notificaciones: partitions assigned: [pedidos-0, pedidos-1, pedidos-2]`.
-2. Crea un pedido en `pedidos-service` y mira la terminal de notificaciones. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
-3. Detén notificaciones, crea otro pedido y vuelve a arrancarlo. Debes ver: el `Aviso a …` del pedido que se creó mientras estaba apagado.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Crea un pedido en `pedidos-service` y mira la terminal de notificaciones. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
+2. Detén notificaciones, crea otro pedido y vuelve a arrancarlo. Debes ver: el `Aviso a …` del pedido que se creó mientras estaba apagado.
 
 **Si no ves eso:** si Gradle dice `project 'notificaciones-service' not found`, falta en el `include` de `settings.gradle.kts`. Si arranca pero no llega ningún aviso, revisa que `topics = "pedidos"` esté escrito igual que el tópico de `KafkaConfig`.
 
@@ -821,8 +815,6 @@ $ ./gradlew :notificaciones-service:bootRun
 ```animacion
 ms03-contrato
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Lo que viaja**
 
@@ -872,9 +864,9 @@ El JSON nuevo trae `"version":2` y `"valor":21000`; el consumidor viejo ignora l
 
 #### Comprueba que funciona
 
-1. Ejecuta el `kafka-console-consumer.sh` con `print.headers=true`. Debes ver: líneas que empiezan por `__TypeId__:pedidoCreado` y `__TypeId__:pedidoEntregado`.
-2. Cambia `PedidoCreado` en pedidos, reinicia solo ese servicio y crea un pedido. Debes ver: en el tópico, un JSON que empieza por `{"version":2,"pedidoId":`.
-3. Mira el log de notificaciones (sin haberlo reiniciado). Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira el log de notificaciones (sin haberlo reiniciado). Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
 
 **Si no ves eso:** si `__TypeId__` muestra el nombre completo de la clase, falta `spring.json.type.mapping` en el productor. Si pedidos no compila, quedó el `new PedidoCreado(...)` de tres argumentos en `PedidoService`.
 
@@ -893,8 +885,6 @@ El JSON nuevo trae `"version":2` y `"valor":21000`; el consumidor viejo ignora l
 ```animacion
 ms03-tipo-desconocido
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -970,10 +960,7 @@ El pedido 8, que estaba atascado, recibe su aviso: Kafka lo guardó hasta que el
 
 **Si no ves eso:** si después del arreglo sigue el error, el nombre corto del consumidor no es igual al del productor (`pedidoCreado`, con la misma mayúscula) o la clase de la derecha no existe en `co.reparto.notificaciones.evento`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms3-async

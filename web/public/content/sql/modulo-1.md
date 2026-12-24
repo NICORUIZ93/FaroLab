@@ -220,8 +220,6 @@ Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WH
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm1-where
 pregunta: ¿Qué cláusula filtra filas según una condición?

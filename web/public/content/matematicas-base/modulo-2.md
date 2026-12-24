@@ -307,8 +307,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: prod-notable
 pregunta: Desarrolla \((x+2)^2\). ¿Cuál es el término independiente (constante)?

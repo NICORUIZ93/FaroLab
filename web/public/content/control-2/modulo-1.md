@@ -140,8 +140,6 @@ Obtén \(G(z)\) con ZOH para \(G_p(s) = 1/(s+2)\) con \(T_s = 0{,}1\,\text{s}\).
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: c2-nyquist
 pregunta: Una señal con frecuencia máxima de 10 Hz. ¿Frecuencia mínima de muestreo (Nyquist) en Hz?

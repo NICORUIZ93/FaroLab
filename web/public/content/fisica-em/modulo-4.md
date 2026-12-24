@@ -275,8 +275,6 @@ Capítulo 5 (PDF 27): problemas desde la **página 146 del PDF**. Capítulo 6 (P
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-ohm
 pregunta: Con \(V=12\ \text{V}\) y \(R=4\ \Omega\), ¿corriente \(I\)?

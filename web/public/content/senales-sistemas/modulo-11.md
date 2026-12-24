@@ -31,7 +31,6 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -113,8 +112,6 @@ Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) creyend
 - Ogata, K. *Sistemas de control en tiempo discreto*, Pearson, Caps. 1–2.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-nyquist

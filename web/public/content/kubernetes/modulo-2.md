@@ -31,15 +31,8 @@ km02-replicaset
 
 ![Captura real: el Deployment aurora-web con 4 réplicas, su ReplicaSet con el hash de la plantilla y los cuatro Pods con ownerReferences apuntando al ReplicaSet](./figures/m02-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `spec.replicas` | Cuántas copias deben existir siempre | Kubernetes no sabe cuántas mantener |
-| `spec.selector` | Qué Pods pertenecen a este Deployment | La API rechaza el manifiesto |
-| `ownerReferences` | La cadena Deployment → ReplicaSet → Pod | Borrar el Deployment dejaría Pods huérfanos |
-
-Más ejemplos, de a un escalón:
+- **`spec.replicas`:** cuántas copias deben existir siempre.
+- **`spec.selector`:** qué Pods pertenecen a este Deployment.
 
 **Ejemplo 1 · El Deployment**
 
@@ -157,16 +150,6 @@ km02-rolling
 ```
 
 ![Captura real: la actualización a nginx 1.30 crea un ReplicaSet nuevo con 4 réplicas, el viejo queda en 0 y rollout history muestra dos revisiones con su motivo](./figures/m02-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `maxUnavailable: 0` | Nunca hay menos réplicas listas de las pedidas | Durante la actualización baja la capacidad |
-| `maxSurge: 1` | Un Pod nuevo a la vez, por encima del total | Con `0` y `0` el Deployment no puede avanzar (la API lo rechaza) |
-| `change-cause` | Cada revisión dice por qué existe | `rollout history` solo muestra números |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Estrategia explícita y la versión 1.30**
 
@@ -289,16 +272,6 @@ km02-rollback
 
 ![Captura real: la versión 9.99 queda en ImagePullBackOff mientras los 4 Pods de 1.30 siguen listos, rollout status falla por plazo vencido y rollout undo vuelve a la revisión con nginx 1.30](./figures/m02-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `maxUnavailable: 0` | Una versión rota no tumba los Pods sanos | Una mala imagen deja el servicio a medias |
-| `progressDeadlineSeconds` | Una actualización atascada se reporta como fallida | El despliegue «espera» para siempre sin avisar |
-| `rollout undo` | Vuelta inmediata a la plantilla anterior | Hay que reconstruir o reescribir con prisa |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Desplegar una versión rota**
 
 Usamos `kubectl set image` (modo emergencia) y bajamos el plazo a 30 segundos para no esperar 10 minutos.
@@ -392,16 +365,6 @@ km02-estrategias
 
 ![Captura real: con Recreate los eventos muestran el ReplicaSet viejo bajando a 0 antes de subir el nuevo, y la pausa junta dos cambios en una sola revisión](./figures/m02-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Recreate` | Nunca conviven dos versiones | Una migración incompatible con Pods viejos y nuevos a la vez |
-| `minReadySeconds` | Un Pod debe sostenerse sano un tiempo para contar | Un Pod que falla a los 5 s avanza la actualización |
-| `rollout pause` | Varios cambios en una sola revisión | Cada cambio dispara su propia actualización |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · `Recreate`**
 
 `despliegues/worker.yaml`
@@ -490,18 +453,16 @@ Todos los Pods son nuevos. `rollout restart` agrega a la plantilla una anotació
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `minReadySeconds: 10` a `web.yaml`, cambia la imagen y mide con `time kubectl rollout status …` cuánto más tarda.
-2. Con `kubectl rollout pause`, haz tres cambios y confirma que `rollout history` suma una sola revisión al reanudar.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas reanudar. Pausa el Deployment, cambia la imagen con `kubectl set image` y ejecuta `kubectl rollout status deployment/aurora-web --timeout=10s`: se queda en `0 out of 4 new replicas have been updated` y termina con `timed out waiting for the condition`. La pista está en la condición: `kubectl get deployment aurora-web -o jsonpath='{.status.conditions[?(@.type=="Progressing")].reason}'` responde `DeploymentPaused`. Un Deployment pausado acumula los cambios hasta el `resume`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas reanudar. Pausa el Deployment, cambia la imagen con `kubectl set image` y ejecuta `kubectl rollout status deployment/aurora-web --timeout=10s`: se queda en `0 out of 4 new replicas have been updated` y termina con `timed out waiting for the condition`. La pista está en la condición: `kubectl get deployment aurora-web -o jsonpath='{.status.conditions[?(@.type=="Progressing")].reason}'` responde `DeploymentPaused`. Un Deployment pausado acumula los cambios hasta el `resume`.
 
 **Si no ves eso:** si en el ejemplo 1 no ves los eventos de escalado, puede que hayan pasado más de una hora (los eventos expiran): repite el ejemplo.
 
 **Para ir más allá:** [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) · [Rolling updates](https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/) · [Argo Rollouts](https://argoproj.github.io/rollouts/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s2-deployment

@@ -43,16 +43,6 @@ dk08-nombres
 
 ![Captura real: docker images muestra aurora/web con las etiquetas 1.0.0, 1.0, 1 y latest apuntando al mismo IMAGE ID](./figures/m08-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Registro en el nombre | Dice a qué servidor subir o de cuál bajar | Sin él, `push` intenta subir a Docker Hub |
-| Etiqueta exacta (`1.0.0`) | Identifica una versión que no cambia | Con `latest`, dos despliegues pueden bajar versiones distintas |
-| `docker tag` | Da varios nombres a la misma imagen sin copiarla | Habría que reconstruir para cada etiqueta |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La imagen que vamos a publicar**
 
 `registro/index.html`
@@ -124,9 +114,10 @@ Untagged: aurora/web:latest
 
 #### Comprueba que funciona
 
-1. Construye `aurora/web:1.0.0`, agrégale las etiquetas `1.0` y `1`, y confirma en `docker images aurora/web` que comparten `IMAGE ID`.
-2. Ejecuta `docker run --rm aurora/web:1 cat /usr/share/nginx/html/index.html` y confirma que es tu página.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes el nombre con mayúsculas. Ejecuta `docker tag aurora/web:1.0.0 Aurora/Web:1.0.0`. Falla con `invalid reference format: repository name (Web) must be lowercase`: los nombres de repositorio van en minúsculas (las etiquetas sí aceptan mayúsculas).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `docker run --rm aurora/web:1 cat /usr/share/nginx/html/index.html` y confirma que es tu página.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes el nombre con mayúsculas. Ejecuta `docker tag aurora/web:1.0.0 Aurora/Web:1.0.0`. Falla con `invalid reference format: repository name (Web) must be lowercase`: los nombres de repositorio van en minúsculas (las etiquetas sí aceptan mayúsculas).
 
 **Si no ves eso:** si `docker rmi` dice `image is being used by stopped container`, un contenedor detenido usa esa imagen: bórralo antes o usa `docker rmi -f`.
 
@@ -152,16 +143,6 @@ dk08-registro
 ```
 
 ![Captura real: docker push sube aurora/web al registro local y la API /v2/_catalog lista el repositorio aurora/web](./figures/m08-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `registry:3` con volumen | Guarda las imágenes y sobrevive a reinicios | Al borrar el contenedor se pierden todas las imágenes subidas |
-| Nombre con `localhost:5000/` | `push` sube al registro que dice el nombre | Sin prefijo, `push` intenta Docker Hub y falla por permisos |
-| `/v2/_catalog` | Confirma qué hay en el registro | No sabes si el `push` llegó de verdad |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Encender el registro**
 
@@ -219,9 +200,10 @@ La imagen volvió desde el registro con tu página adentro. Así es como un serv
 
 #### Comprueba que funciona
 
-1. Sube la etiqueta `1.0` también y confirma en `/v2/aurora/web/tags/list` que aparecen tres.
-2. Borra el contenedor del registro (`docker rm -f aurora-registro`), vuelve a crearlo con el mismo volumen y confirma con `/v2/_catalog` que las imágenes siguen ahí.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si subes sin el prefijo del registro. Ejecuta `docker push aurora/web:1.0.0` (después de etiquetarla otra vez con `docker tag localhost:5000/aurora/web:1.0.0 aurora/web:1.0.0`). Docker intenta subir a `docker.io/aurora/web` y falla con `push access denied, repository does not exist or may require authorization`: ese espacio de Docker Hub no es tuyo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra el contenedor del registro (`docker rm -f aurora-registro`), vuelve a crearlo con el mismo volumen y confirma con `/v2/_catalog` que las imágenes siguen ahí.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si subes sin el prefijo del registro. Ejecuta `docker push aurora/web:1.0.0` (después de etiquetarla otra vez con `docker tag localhost:5000/aurora/web:1.0.0 aurora/web:1.0.0`). Docker intenta subir a `docker.io/aurora/web` y falla con `push access denied, repository does not exist or may require authorization`: ese espacio de Docker Hub no es tuyo.
 
 **Si no ves eso:** si `push` dice `connection refused`, el registro no está corriendo o el puerto no es el 5000: revisa `docker ps --filter name=aurora-registro`.
 
@@ -253,16 +235,6 @@ dk08-digest
 ```
 
 ![Captura real: después de volver a subir 1.0.0 con otra página, la etiqueta cambió de digest, pero el pull por el digest anterior sigue entregando la versión original](./figures/m08-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Digest `sha256:…` | Identifica un contenido exacto, no un nombre | Una etiqueta reescrita cambia lo que despliegas sin avisar |
-| `imagen@sha256:…` | Pide ese contenido y no otro | `pull` trae lo que la etiqueta señale hoy |
-| `FROM …@sha256:…` | Builds reproducibles | La base puede cambiar entre dos construcciones iguales |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El digest de lo que subiste**
 
@@ -351,16 +323,6 @@ dk08-login
 ```
 
 ![Captura real: push sin login responde no basic auth credentials; después de docker login con --password-stdin el push funciona](./figures/m08-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker login` | Guarda credenciales para ese registro | `push` responde `no basic auth credentials` |
-| `--password-stdin` | La contraseña no queda en el historial | Tu token queda en `~/.bash_history` |
-| Token con permisos limitados | Si se filtra, se revoca sin tocar tu cuenta | Una fuga expone tu contraseña real |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un registro con usuario y contraseña**
 
@@ -452,8 +414,6 @@ registro-datos
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk8-tag

@@ -144,22 +144,14 @@ java -cp build/classes/java/main co.reparto.api.MapeoAMano 2>&1 | grep -v Picked
 PedidoResponse[id=1001, cliente=Ana Gomez, ciudad=Cali, estado=EN_RUTA, valorCop=13500, etiqueta=Cali - EN_RUTA, creadoEn=2026-12-15T14:30:00Z]
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `PedidoInterno` | Lo que la aplicación maneja por dentro, incluido `costoInternoCop` | No hay origen que convertir |
-| `PedidoResponse` (`record`) | El contrato público: solo lo que el cliente debe ver | Se filtraría `costoInternoCop` al devolver el objeto interno |
-| `.name()` y `.toString()` | Convierten el enum y la fecha a texto | El JSON dependería de cómo cada librería serialice esos tipos |
-| Comprobaciones de `null` | Evitar `NullPointerException` | Un pedido sin estado reventaría la conversión |
 
 Son 14 líneas para 7 campos, y cada campo nuevo exige tocar el constructor del `record` **y** este método.
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `MapeoAMano`. Debes ver: `PedidoResponse[id=1001, cliente=Ana Gomez, ciudad=Cali, estado=EN_RUTA, valorCop=13500, etiqueta=Cali - EN_RUTA, creadoEn=2026-12-15T14:30:00Z]`.
-2. Mira el resultado. Debes ver: que `9000` (el costo interno) no aparece en ninguna parte.
-3. Rompe y comprueba: cambia `origen.getNombreCliente()` por `origen.getCiudad()` y ejecuta. Debes ver: `cliente=Cali`, sin ningún error ni aviso; ese es el tipo de fallo que MapStruct evita. Devuélvelo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia `origen.getNombreCliente()` por `origen.getCiudad()` y ejecuta. Debes ver: `cliente=Cali`, sin ningún error ni aviso; ese es el tipo de fallo que MapStruct evita. Devuélvelo.
 
 **Si no ves eso:** `cannot find symbol: method getNombreCliente()` → falta Lombok (`web,lombok` en la generación) o su procesador. `unzip: command not found` → instala `unzip`.
 
@@ -253,16 +245,6 @@ build/generated/sources/annotationProcessor/java/main/co/reparto/api/PedidoMappe
 
 MapStruct generó la clase `PedidoMapperImpl`. Como no le dijiste nada, copió los campos que se llaman igual (`id`, `ciudad`, `valorCop`, `estado`, `creadoEn`) y **avisa** de los dos que no encuentra en el origen: `cliente` (en el origen se llama `nombreCliente`) y `etiqueta` (no existe). Es un aviso, no un error: el tema 4 lo convierte en error.
 
-Entiende cada pieza antes de seguir:
-
-| Línea | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `mapstruct:1.6.3` (`implementation`) | Las anotaciones `@Mapper` y `@Mapping` | `package org.mapstruct does not exist` |
-| `mapstruct-processor` | Escribe `PedidoMapperImpl` al compilar | La interfaz queda sin implementación y Spring falla al arrancar |
-| `lombok` (procesador) | Genera los getters de `PedidoInterno` | MapStruct no ve propiedades |
-| `lombok-mapstruct-binding` | Hace que MapStruct espere a Lombok | El orden de las líneas se vuelve crítico |
-| `componentModel = "spring"` | La clase generada es un `@Component` inyectable | Habría que crearla a mano con `Mappers.getMapper(...)` |
-
 **Ejemplo 3 · Qué pasa con el orden incorrecto**
 
 Se pone `mapstruct-processor` antes que `lombok` y se quita el puente:
@@ -304,9 +286,10 @@ Con el puente declarado, MapStruct espera a Lombok y vuelve a ver todos los camp
 
 #### Comprueba que funciona
 
-1. Compila con el `build.gradle.kts` del ejemplo 1. Debes ver: solo el aviso de `cliente, etiqueta`.
-2. Busca el archivo generado. Debes ver: `build/generated/sources/annotationProcessor/java/main/co/reparto/api/PedidoMapperImpl.java`.
-3. Rompe y comprueba: quita el puente y pon MapStruct antes que Lombok. Debes ver: el aviso lista `id, cliente, ciudad, estado, valorCop, etiqueta, creadoEn` (todos). Restaura.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Busca el archivo generado. Debes ver: `build/generated/sources/annotationProcessor/java/main/co/reparto/api/PedidoMapperImpl.java`.
+2. Rompe y comprueba: quita el puente y pon MapStruct antes que Lombok. Debes ver: el aviso lista `id, cliente, ciudad, estado, valorCop, etiqueta, creadoEn` (todos). Restaura.
 
 **Si no ves eso:** no aparece `PedidoMapperImpl` → falta `mapstruct-processor` o el `@Mapper`. `warning: Unmapped target property` aparece en el IDE pero no en Gradle → activa el procesamiento de anotaciones del IDE (IntelliJ: *Settings → Build → Compiler → Annotation Processors*).
 
@@ -383,14 +366,6 @@ public class PedidoController {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Mapping(source, target)` | Une dos campos de distinto nombre | `cliente` queda sin valor (`null`) y MapStruct avisa |
-| `expression = "java(...)"` | Calcula un campo con código Java; `origen` es el nombre del parámetro | `etiqueta` queda `null` |
-| `mapper.aRespuesta(...)` en el controlador | Convierte antes de responder | Se devolvería `PedidoInterno` con el costo interno |
-| `private final PedidoMapper mapper` | Spring inyecta la implementación generada | `null` al llamarlo (capítulo 24, tema 3) |
 
 En el controlador el pedido se construye en el momento solo para que el capítulo no necesite una base de datos; en una aplicación real vendría de un servicio.
 
@@ -415,9 +390,9 @@ El `0` es el conteo de veces que aparece `9000` en la respuesta: el costo intern
 
 #### Comprueba que funciona
 
-1. Pide `/pedidos/1001`. Debes ver: `"cliente":"Ana Gomez"` y `"etiqueta":"Cali - EN_RUTA"`.
-2. Cuenta `9000` en la respuesta. Debes ver: `0`.
-3. Rompe y comprueba: quita la línea `@Mapping(source = "nombreCliente", ...)`, reinicia y pide el pedido. Debes ver: `"cliente":null`. Devuélvela.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita la línea `@Mapping(source = "nombreCliente", ...)`, reinicia y pide el pedido. Debes ver: `"cliente":null`. Devuélvela.
 
 **Si no ves eso:** `No qualifying bean of type PedidoMapper` → falta `componentModel = "spring"`. `java(...)` marca error de compilación → el código dentro de `expression` es texto: revisa las comillas escapadas (`\"`).
 
@@ -506,19 +481,12 @@ sed -i 's/@Mapper(componentModel = "spring")/@Mapper(componentModel = "spring", 
 restaurado
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `unmappedTargetPolicy = ERROR` | Un campo de la respuesta sin llenar detiene la compilación | Solo un aviso; el cliente recibe `0` o `null` |
-| `ignore = true` | Dice «este campo se queda vacío a propósito» | Hay que llenarlo o la compilación falla |
-| Origen sin usar (`costoInternoCop`) | No se mapea a propósito | Nada: la política mira solo el **destino** |
-
 #### Comprueba que funciona
 
-1. Con `ERROR` y sin campos nuevos, compila. Debes ver: sin errores.
-2. Agrega `long descuento` al `record`. Debes ver: `error: Unmapped target property: "descuento".`
-3. Rompe y comprueba: quita la política y compila. Debes ver: solo `warning:` y el `descuento = 0L` en el código generado.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `long descuento` al `record`. Debes ver: `error: Unmapped target property: "descuento".`
+2. Rompe y comprueba: quita la política y compila. Debes ver: solo `warning:` y el `descuento = 0L` en el código generado.
 
 **Si no ves eso:** el error no aparece pero la política está → no ejecutaste `compileJava` de nuevo (Gradle no recompila sin cambios). `Cannot find symbol: ReportingPolicy` → falta `import org.mapstruct.ReportingPolicy;`.
 
@@ -699,31 +667,19 @@ sed -n '/public ResumenLombok/,/^    }/p' $(find build/generated -name PedidoMap
 
 Aquí el destino es una clase Lombok: los setters (`setId`, `setCiudad`) **no existen en el código fuente**, los escribe Lombok al compilar. MapStruct los usa, y por eso la combinación necesita el puente del tema 2.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `new PedidoMapperImpl()` en la prueba | Probar la conversión sin arrancar Spring | La prueba tardaría segundos más y dependería del contexto |
-| Prueba de `getRecordComponents()` | Vigila que no se filtre un campo interno | Un cambio descuidado podría exponer el costo |
-| Origen `null` → `null` | Comportamiento seguro por defecto | `NullPointerException` en cada llamada |
-| `@Data` en un **destino** | Lombok crea los setters que MapStruct usa | Sin Lombok no habría setters; con el orden equivocado MapStruct no los ve |
-
 (Recuerda del capítulo 24: `@Data` es cómodo en objetos de datos sin relaciones, pero no en entidades JPA.)
 
 #### Comprueba que funciona
 
-1. Corre las pruebas. Debes ver: `tests="3" skipped="0" failures="0"`.
-2. Lee `aResumen` generado. Debes ver: `resumenLombok.setId( origen.getId() );` y `resumenLombok.setCiudad( origen.getCiudad() );`.
-3. Rompe y comprueba: agrega `long costoInternoCop` al final del `record` `PedidoResponse` (MapStruct lo llena solo, porque el origen tiene un campo con ese nombre). Debes ver: falla `elCostoInternoNoSale`. Devuélvelo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: agrega `long costoInternoCop` al final del `record` `PedidoResponse` (MapStruct lo llena solo, porque el origen tiene un campo con ese nombre). Debes ver: falla `elCostoInternoNoSale`. Devuélvelo.
 
 **Si no ves eso:** `cannot find symbol: class PedidoMapperImpl` en la prueba → compila primero (`./gradlew compileJava`) para que exista el archivo generado. Las pruebas dan `NullPointerException` → faltaba `new PedidoMapperImpl()`: el campo `mapper` de la prueba no lo inyecta nadie.
 
 **Para ir más allá:** [Documentación de MapStruct](https://mapstruct.org/documentation/stable/reference/html/) · [Integración con Lombok](https://mapstruct.org/faq/#can-i-use-mapstruct-together-with-project-lombok) · [lombok-mapstruct-binding](https://github.com/projectlombok/lombok-mapstruct-binding)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb25-mapstruct

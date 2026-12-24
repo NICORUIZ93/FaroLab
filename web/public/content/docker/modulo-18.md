@@ -38,16 +38,6 @@ dk18-codigos
 
 ![Captura real: cuatro contenedores fallidos con códigos 127, 126, 137 con OOMKilled true y 1 con su registro de error, leídos con docker inspect](./figures/m18-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `State.ExitCode` | Clasifica el fallo en segundos | Se busca a ciegas en los registros |
-| `State.Error` | El motivo cuando el proceso ni arrancó | `docker logs` sale vacío y no hay pista |
-| `State.OOMKilled` | Distingue «sin memoria» de «lo detuvieron» | Se confunde un problema de memoria con uno de señales |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Provocar cuatro fallas distintas**
 
 Creamos cuatro contenedores que fallan por razones diferentes (sin `--rm`, para poder inspeccionarlos después).
@@ -136,16 +126,6 @@ dk18-red
 ```
 
 ![Captura real: netstat muestra la API escuchando en 127.0.0.1:3000, curl desde fuera falla con conexión reiniciada, y tras escuchar en 0.0.0.0 responde; nslookup falla entre redes distintas](./figures/m18-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Escuchar en `0.0.0.0` | Acepta el tráfico que entra por el puerto publicado | `Up` pero ninguna conexión desde fuera |
-| `netstat -tln` en el namespace del contenedor | Muestra en qué IP y puerto escucha de verdad | Se adivina en vez de mirar |
-| Misma red definida por el usuario | El DNS interno resuelve los nombres | `bad address` o `can't resolve` entre servicios |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una API que escucha donde no debe**
 
@@ -273,17 +253,6 @@ dk18-disco
 
 ![Captura real: docker system df mide el espacio por tipo, y docker image prune con el filtro label=aurora.tmp=true borra solo las imágenes temporales y deja la etiquetada como estable](./figures/m18-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker system df` | Medir antes de borrar | Se limpia sin saber qué ocupa espacio |
-| `--filter label=` | Borrar solo lo marcado como temporal | Un `prune -a` se lleva imágenes que necesitabas |
-| `--filter until=` | Conservar lo reciente | Se borra la caché de la construcción de hace un minuto |
-| Volúmenes a mano | Los datos no se borran por accidente | `--volumes` borra la base de datos detenida |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Medir**
 
 ```bash
@@ -379,17 +348,6 @@ dk18-rollback
 
 ![Captura real: VERSION=2.0 recrea solo la web, la 2.0 no pasa su healthcheck y compose up --wait falla, y la vuelta a la 1.0 deja el servicio healthy de nuevo](./figures/m18-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `${VERSION:-1.0}` | La versión se elige al desplegar | Hay que editar el archivo en cada despliegue |
-| `up -d` recrea solo lo cambiado | Una actualización no reinicia toda la pila | Caída de servicios que no cambiaron |
-| `--wait` + healthcheck | Una versión rota se detecta en el despliegue | La versión rota queda en producción sin que nadie lo note |
-| Conservar la versión anterior | Volver atrás toma segundos | Hay que reconstruir con prisa en medio del incidente |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos versiones y una pila con versión variable**
 
 `diagnostico/tienda/Dockerfile`
@@ -475,18 +433,16 @@ En segundos vuelve la 1.0, `healthy`. La 2.0 queda en la máquina para investiga
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta los tres ejemplos y anota cuánto tardó la vuelta atrás.
-2. Ejecuta `docker compose up -d` dos veces seguidas sin cambiar nada: la segunda vez todo queda `Running`, nada se recrea.
-3. **Rompe y comprueba · 2 min:** predice qué pasa sin `--wait`. Despliega la 2.0 con `VERSION=2.0 docker compose up -d; echo $?`: el código es 0 aunque la versión está rota, porque Compose solo comprobó que el contenedor arrancó. A los pocos segundos `docker compose ps` dice `unhealthy`. Vuelve a la 1.0.
+2. **Rompe y comprueba · 2 min:** predice qué pasa sin `--wait`. Despliega la 2.0 con `VERSION=2.0 docker compose up -d; echo $?`: el código es 0 aunque la versión está rota, porque Compose solo comprobó que el contenedor arrancó. A los pocos segundos `docker compose ps` dice `unhealthy`. Vuelve a la 1.0.
 
 **Si no ves eso:** si `curl` sigue mostrando la 2.0 después de volver atrás, el navegador o un proxy guardó la página en caché; con `curl` no pasa. Si `docker compose ps` muestra la imagen `aurora/tienda:2.0`, revisa que exportaste `VERSION=1.0` en el mismo comando.
 
 **Para ir más allá:** [Códigos de salida de docker run](https://docs.docker.com/engine/containers/run/#exit-status) · [Redes: solución de problemas](https://docs.docker.com/engine/network/) · [Limpiar objetos sin usar](https://docs.docker.com/engine/manage-resources/pruning/) · [compose up](https://docs.docker.com/reference/cli/docker/compose/up/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk18-prune

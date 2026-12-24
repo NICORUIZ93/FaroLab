@@ -34,16 +34,6 @@ km07-efimeros
 
 ![Captura real: el archivo escrito en emptyDir sobrevive al reinicio del contenedor pero desaparece al borrar el Pod, mientras el escrito en el sistema de archivos del contenedor se pierde con el reinicio](./figures/m07-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `emptyDir` | Datos que sobreviven a un reinicio del contenedor | Cada reinicio empieza de cero |
-| `medium: Memory` | Carpeta en RAM, muy rápida | Archivos temporales en disco más lentos |
-| PVC | Datos que sobreviven al Pod | Borrar o mover el Pod borra los datos |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos lugares para escribir**
 
 `datos/efimero.yaml`
@@ -149,16 +139,6 @@ km07-pvc
 
 ![Captura real: el PVC aurora-datos queda Pending hasta que el Pod lo usa, pasa a Bound con un PV creado automáticamente por local-path, y el archivo sobrevive al borrar y recrear el Pod](./figures/m07-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| PVC | La aplicación pide disco sin saber de qué proveedor | Los manifiestos dependen del tipo de disco de cada nube |
-| StorageClass | El clúster crea el disco cuando se pide | Un administrador tiene que crear cada PV a mano |
-| `WaitForFirstConsumer` | El disco se crea donde corre el Pod | El disco queda en una zona y el Pod en otra |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La StorageClass y la petición**
 
 `datos/pvc.yaml`
@@ -249,9 +229,10 @@ Pod nuevo, mismo PVC, mismos datos.
 
 #### Comprueba que funciona
 
-1. Ejecuta `kubectl describe pv` y encuentra dónde guarda los datos tu clúster (`Source`).
-2. Crea un segundo PVC `aurora-fotos` de 2Gi y un Pod que monte los dos PVC en carpetas distintas.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides una StorageClass que no existe. Agrega `storageClassName: ssd-rapido` a un PVC nuevo: se queda `Pending` para siempre, y `kubectl describe pvc` dice `storageclass.storage.k8s.io "ssd-rapido" not found`. Nadie lo atenderá.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Crea un segundo PVC `aurora-fotos` de 2Gi y un Pod que monte los dos PVC en carpetas distintas.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pides una StorageClass que no existe. Agrega `storageClassName: ssd-rapido` a un PVC nuevo: se queda `Pending` para siempre, y `kubectl describe pvc` dice `storageclass.storage.k8s.io "ssd-rapido" not found`. Nadie lo atenderá.
 
 **Si no ves eso:** si el PVC queda `Pending` aun con el Pod creado, mira `kubectl describe pvc aurora-datos` y los Pods del aprovisionador (`kubectl get pods -n kube-system`): el error suele estar en sus registros.
 
@@ -284,16 +265,6 @@ km07-ciclo
 ```
 
 ![Captura real: el PV estático con Retain se enlaza al PVC pedido, al borrar el PVC queda Released con el archivo intacto en el disco, mientras el PV dinámico con Delete desaparece](./figures/m07-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `accessModes` correcto | Lo que el disco puede hacer de verdad | Un PVC RWX que ningún disco atiende queda `Pending` |
-| `Retain` | Borrar un PVC por error no borra los datos | Un `kubectl delete` borra la base de datos para siempre |
-| PV estático | Reusar discos o NFS que ya existen | No puedes conectar almacenamiento existente |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · `Delete`: borrar el PVC borra el disco**
 
@@ -410,17 +381,6 @@ km07-deployment
 
 ![Captura real: el Deployment de una réplica con Recreate conserva las subidas tras actualizarse, subPath separa las carpetas, y agrandar el PVC se rechaza porque local-path no permite expansión](./figures/m07-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `strategy: Recreate` | El Pod viejo suelta el disco antes de que llegue el nuevo | El Pod nuevo queda atascado esperando el disco |
-| `replicas: 1` con RWO | Un solo escritor | Réplicas atascadas o archivos corruptos |
-| `subPath` | Una subcarpeta del volumen, aislada | Aplicaciones que comparten disco se pisan los archivos |
-| `allowVolumeExpansion` | Se puede agrandar el disco | Hay que migrar los datos a un disco nuevo |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un Deployment de una réplica con su disco**
 
 `datos/subidas.yaml`
@@ -527,10 +487,7 @@ only dynamically provisioned pvc can be resized and the storageclass that provis
 
 **Para ir más allá:** [Volúmenes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PersistentVolumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Aprovisionamiento dinámico](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s7-pvc

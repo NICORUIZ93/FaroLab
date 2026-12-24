@@ -128,8 +128,6 @@ En el **Módulo 11** llevas la app al **móvil** con Flutter: la misma idea (com
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa10-props
 pregunta: En React, un componente recibe sus datos de entrada mediante...

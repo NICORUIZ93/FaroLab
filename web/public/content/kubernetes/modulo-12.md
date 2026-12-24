@@ -35,16 +35,6 @@ km12-identidad
 
 ![Captura real: kubectl auth whoami muestra el usuario administrador, el Pod tiene su token montado y la API le responde Forbidden al listar Pods](./figures/m12-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| ServiceAccount | Una identidad propia para cada aplicación | Todas las aplicaciones comparten identidad y permisos |
-| Token proyectado | Credencial que vence y se renueva sola | Tokens eternos que, si se filtran, sirven para siempre |
-| `kubernetes.default.svc` | La dirección de la API desde cualquier Pod | La aplicación no sabe dónde está la API |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Quién eres tú**
 
 ```bash
@@ -133,16 +123,7 @@ km12-role
 
 ![Captura real: la ServiceAccount monitor puede listar Pods pero no borrarlos, y el Pod que la usa lista los Pods de la tienda por la API](./figures/m12-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `apiGroups` | Distingue recursos con el mismo nombre en grupos distintos | La regla no coincide y el permiso no se da |
-| `pods/log` | Leer registros es un subrecurso aparte | `kubectl logs` falla aunque puedas listar Pods |
-| `RoleBinding.subjects` | A quién se da el Role | El Role existe pero nadie lo tiene |
-| `auth can-i --as` | Comprobar permisos sin arriesgar nada | Se descubre el permiso que falta en producción |
-
-Más ejemplos, de a un escalón:
+- **`RoleBinding.subjects`:** a quién se da el Role.
 
 **Ejemplo 1 · Una identidad con permisos de solo lectura**
 
@@ -283,16 +264,6 @@ km12-clusterrole
 
 ![Captura real: el equipo de pagos puede crear Deployments en su namespace y no en la tienda, la ServiceAccount de inventario lee nodos, y Laura con view no puede leer Secrets](./figures/m12-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| ClusterRole + RoleBinding | Permisos reutilizables, limitados a un namespace | Un Role copiado en cada namespace |
-| ClusterRole + ClusterRoleBinding | Permisos sobre recursos del clúster | No hay forma de leer nodos o namespaces |
-| `view` sin Secrets | Leer sin exponer contraseñas | Un «solo lectura» que lee todas las contraseñas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · `edit` para un equipo, solo en su namespace**
 
 `rbac/equipo-pagos.yaml`
@@ -430,16 +401,6 @@ km12-minimo
 
 ![Captura real: el Pod web no tiene token montado, catalogo puede leer el ConfigMap tienda-config y no otro, y el token creado dura 10 minutos](./figures/m12-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `automountServiceAccountToken: false` | Sin credencial que robar en el contenedor | Un contenedor comprometido tiene acceso a la API |
-| `resourceNames` | Permiso sobre objetos concretos | Leer un ConfigMap da acceso a todos |
-| `kubectl create token --duration` | Credenciales que vencen solas | Tokens filtrados que sirven para siempre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Sin token montado**
 
 `rbac/web.yaml`
@@ -562,10 +523,7 @@ Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount
 
 **Para ir más allá:** [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [ServiceAccounts](https://kubernetes.io/docs/concepts/security/service-accounts/) · [Buenas prácticas de RBAC](https://kubernetes.io/docs/concepts/security/rbac-good-practices/) · [Autenticación](https://kubernetes.io/docs/reference/access-authn-authz/authentication/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s12-rbac

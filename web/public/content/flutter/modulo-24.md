@@ -29,14 +29,6 @@ flowchart TD
   Boot -.->|"Misma arquitectura"| FL["FaroLogística 360 (Auth + OfflineStore + API)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `AuroraBootstrapApp` parametrizable | Recibe `AppConfig` y `catalogoInicial` facilitando pruebas de extremo a extremo | Dependencias rígidas obligan a levantar servidores reales en widget tests |
-| `late final GoRouter _router` en `initState` | Conserva la instancia de rutas entre reconstrucciones del widget raíz | Recrear `GoRouter` dentro de `build()` reinicia la navegación del usuario |
-| `ProviderScope` envolviendo `MaterialApp.router` | Habilita Riverpod en toda la jerarquía de pantallas | `ProviderScope not found` al leer cualquier provider o notifier |
-
 **Composition Root en `lib/app/aurora_bootstrap.dart`:**
 
 ```dart
@@ -75,8 +67,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m19_proyecto
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m19_proyecto_final_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** mueve la llamada a `crearAuroraRouter(...)` desde `initState` hacia adentro de `build()` y analiza cómo se perdería el historial de navegación cuando se reconstruya `AuroraBootstrapApp`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** mueve la llamada a `crearAuroraRouter(...)` desde `initState` hacia adentro de `build()` y analiza cómo se perdería el historial de navegación cuando se reconstruya `AuroraBootstrapApp`.
 
 ---
 
@@ -93,14 +86,6 @@ Subir el tamaño de fuente del sistema al 150 % o 200 % suele provocar errores `
 ```animacion
 fl19-auditoria-calidad
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter analyze` | Detecta imports sin usar, tipos inseguros y reglas de `flutter_lints` | Deuda técnica silenciosa acumulada en cada módulo |
-| `flutter test --dart-define-from-file=env/dev.json` | Corre las 28 pruebas unitarias y de widgets con configuración real | Regresiones cruzadas entre estado, red, compras y anuncios |
-| `flutter run --profile` | Compila AOT midiendo tiempos reales por frame (< 16,6 ms a 60 FPS) | Medir en Debug engaña por la sobrecarga del JIT y asserts |
 
 **Comandos de auditoría completa en `~/labs/flutter/aurora-app/aurora_app`:**
 
@@ -119,8 +104,9 @@ No issues found!
 
 #### Comprueba que funciona
 
-1. Corre `flutter analyze` y `flutter test --dart-define-from-file=env/dev.json` dentro de `~/labs/flutter/aurora-app/aurora_app` y confirma `No issues found!` junto con `00:03 +39: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** envuelve un texto largo de prueba dentro de un `Row` sin `Expanded` aplicando `MediaQueryData(textScaler: TextScaler.linear(2.0))` y verifica cómo `WidgetTester` atrapa el `RenderFlex overflowed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** envuelve un texto largo de prueba dentro de un `Row` sin `Expanded` aplicando `MediaQueryData(textScaler: TextScaler.linear(2.0))` y verifica cómo `WidgetTester` atrapa el `RenderFlex overflowed`.
 
 ---
 
@@ -137,14 +123,6 @@ Registrar las decisiones arquitectónicas clave en un **ADR** (*Architecture Dec
 ```animacion
 fl19-adr-cicd
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `dart format --output=none --set-exit-if-changed` | Garantiza estilo uniforme sin discusiones en revisiones de PR | Diffs ruidosos mezclando lógica real con cambios de indentación |
-| `flutter analyze --fatal-infos` | Falla el pipeline incluso ante avisos informativos menores | Advertencias ignoradas degradan la calidad del código |
-| ADR (`docs/adr/001-arquitectura.md`) | Documenta el porqué de Riverpod, GoRouter y estrategia offline-first | Nuevos integrantes cambian patrones sin entender las restricciones |
 
 **Workflow mínimo de CI en `.github/workflows/flutter_ci.yml`:**
 
@@ -177,8 +155,9 @@ Formatted 0 files (checked all Dart sources in lib and test)
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart format --output=none --set-exit-if-changed lib test` en `~/labs/flutter/aurora-app/aurora_app` y confirma que todas las fuentes cumplen el formato estándar.
-2. **Rompe y comprueba · 2 min:** añade dos espacios extra antes de un `return` en cualquier archivo `.dart` de prueba y comprueba cómo `--set-exit-if-changed` devuelve código de error distinto de cero antes de revertirlo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** añade dos espacios extra antes de un `return` en cualquier archivo `.dart` de prueba y comprueba cómo `--set-exit-if-changed` devuelve código de error distinto de cero antes de revertirlo.
 
 ---
 
@@ -196,13 +175,6 @@ En `projects/farologistica-360/mobile/lib/main.dart`, **`FaroLogisticaApp`** rep
 fl19-puente-farologistica
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FaroLogisticaApp({auth, api, offlineStore})` | Mismo *Composition Root* inyectable que `AuroraBootstrapApp` | Imposible probar `SessionGate` sin levantar Keycloak y Docker |
-| `AppConfig` en `projects/farologistica-360/mobile` | Lee `KEYCLOAK_ISSUER` y `API_BASE_URL` vía `String.fromEnvironment` | URLs locales fijas rompen emuladores Android o dispositivos reales |
-| `OfflineStore` + `Idempotency-Key` | Protege evidencias y cambios de estado sin señal móvil mediante AES-GCM | Evidencias perdidas en campo o transiciones duplicadas al reintentar |
 
 <details>
 <summary>Red de seguridad: lib/app/aurora_bootstrap.dart y test/aurora_m19_proyecto_final_test.dart completos</summary>
@@ -305,10 +277,7 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 
 ![Captura real de AuroraBootstrapApp completa ensamblando grilla tablet, selector y barra de navegación](./figures/06-aurora-bootstrap-completo.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl23-capas

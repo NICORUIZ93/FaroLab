@@ -45,14 +45,6 @@ paso: authInterceptor añade Authorization: Bearer automáticamente a las llamad
 paso: Cada creación o cambio de estado envía Idempotency-Key para evitar pedidos duplicados ante doble clic o reconexión.
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Token en `signal` de memoria (sin `localStorage`) | Reduce la superficie de robo de sesión ante ataques XSS | Cualquier script de terceros podría leer el JWT desde `localStorage` |
-| `authInterceptor` funcional | Inyecta `Authorization: Bearer` en un solo punto centralizado | Tendrías que repetir cabeceras en cada llamada HTTP y olvidarías alguna |
-| Cabecera `Idempotency-Key` en mutaciones | Garantiza que un reintento o doble clic no duplique el pedido | Dos clics rápidos en "Crear pedido" cobrarían y crearían dos órdenes |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -279,9 +271,10 @@ Estructura creada en src/app/:
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa en `PedidosApiService.request()`: solo asigna `Content-Type: application/json` cuando `!(init.body instanceof FormData)`; si lo fijaras manualmente en cargas de evidencia, el navegador perdería el `boundary` del multipart.
-2. Verifica que en `auth.service.ts`, si Keycloak está apagado, `catch` resetea `this.initPromise = undefined` para que el usuario pueda reintentar sin recargar la página.
-3. Si cambias el puerto del servidor de desarrollo, recuerda actualizar `redirectUris` y `webOrigins` en `keycloak/reparto-realm.json` y el CORS en `PedidosSecurityConfig`.
+2. Si cambias el puerto del servidor de desarrollo, recuerda actualizar `redirectUris` y `webOrigins` en `keycloak/reparto-realm.json` y el CORS en `PedidosSecurityConfig`.
 
 ### Tema 2: Estados de carga, error y vacío · Aplicación · 35 min
 
@@ -492,9 +485,9 @@ Error HTTP -> notice role="alert" | Éxito -> notice role="status"
 
 #### Comprueba que funciona
 
-1. Observa cómo `actualizarPedido` limpia `this.error.set('')` al empezar y llama `await this.recargar()` después de mutar, manteniendo sincronizado lo que muestra el servidor.
-2. Verifica que `subirEvidencia` reinicia `input.value = ''` después de leer `input.files[0]` para permitir reintentar el mismo archivo tras corregir un error.
-3. Si al enviar un formulario vacío la página se recarga, revisa que `(submit)="crear($event)"` invoca `event.preventDefault()`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si al enviar un formulario vacío la página se recarga, revisa que `(submit)="crear($event)"` invoca `event.preventDefault()`.
 
 ### Tema 3: Accesibilidad y diseño responsive · Aplicación · 40 min
 
@@ -1203,8 +1196,6 @@ Application bundle generation complete. [1.716 seconds]
 2. **Comprueba:** corre `npm --prefix web run test:farologistica` tras el cambio, observa el fallo controlado y revierte la línea para volver a verde.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa3-estados

@@ -34,17 +34,6 @@ dk14-ci
 
 ![Captura real: scripts/prueba-humo.sh construye aurora/ci, la arranca, consulta /productos y termina con prueba de humo superada; actionlint revisa ci.yml sin errores](./figures/m14-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `on: [push, pull_request]` | Cada cambio propuesto o subido se prueba | Los errores se descubren en producción |
-| `actions/checkout@v7` | Pone tu código en la máquina de GitHub | El `docker build` no encuentra el `Dockerfile` |
-| `scripts/prueba-humo.sh` | La misma prueba corre en tu máquina y en CI | «En CI falla y en mi máquina no» sin forma de reproducirlo |
-| `set -eu` en el script | Cualquier comando que falle detiene la prueba con error | El script sigue y termina en 0 aunque algo falló |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API y su Dockerfile**
 
 `ci/server.mjs`
@@ -199,17 +188,6 @@ dk14-publicar
 
 ![Captura real: la imagen se publica en el registro local con las etiquetas main y sha- del commit, y actionlint detecta una entrada mal escrita de build-push-action](./figures/m14-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `permissions: packages: write` | El token puede publicar en GHCR, y nada más | `denied: permission_denied` al subir, o un token con más poder del necesario |
-| `secrets.GITHUB_TOKEN` | Credencial temporal creada por GitHub | Tendrías que guardar una contraseña personal como secreto |
-| `type=sha` | Cada imagen apunta a un commit exacto | No sabes qué código corre en producción |
-| `push: … != 'pull_request'` | Las propuestas se prueban pero no se publican | Cualquier *pull request* podría subir imágenes |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El flujo de publicación**
 
 `ci/.github/workflows/publicar.yml`
@@ -337,17 +315,6 @@ dk14-escaneo
 ```
 
 ![Captura real: la puerta de Trivy encuentra 22 vulnerabilidades HIGH en el npm incluido en node:26-alpine y termina con código 1; tras quitar npm la imagen pasa con código 0](./figures/m14-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--exit-code 1` | Convierte el escaneo en una puerta que frena el flujo | Trivy informa, pero la imagen vulnerable se publica igual |
-| `--ignore-unfixed` | Solo bloquea lo que ya tiene corrección | El flujo queda bloqueado por algo que nadie puede arreglar hoy |
-| Quitar npm de la imagen final | La API no lo necesita para correr | Vulnerabilidades de herramientas que nunca usas |
-| `cache-from/to: type=gha` | La caché sobrevive entre ejecuciones de CI | Cada ejecución reconstruye todo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La puerta como script**
 
@@ -482,9 +449,10 @@ actionlint: código 0
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta los ejemplos 1 y 2 y compara el código de salida de la puerta antes y después de quitar npm.
-2. Confirma que sin npm la API sigue respondiendo: `./scripts/prueba-humo.sh`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si quitas `--ignore-unfixed` del script. Bórralo y vuelve a escanear la imagen sin npm. Si alguna vulnerabilidad aún no tiene corrección, la puerta se cierra por algo que hoy no puedes arreglar; si ves código 0, es que hoy no hay ninguna así (cambia cada día). Restaura la opción.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si quitas `--ignore-unfixed` del script. Bórralo y vuelve a escanear la imagen sin npm. Si alguna vulnerabilidad aún no tiene corrección, la puerta se cierra por algo que hoy no puedes arreglar; si ves código 0, es que hoy no hay ninguna así (cambia cada día). Restaura la opción.
 
 **Si no ves eso:** si los números de vulnerabilidades no coinciden con los de esta página, es normal: la base de datos de Trivy se actualiza a diario. Lo que debe coincidir es el comportamiento: código 1 con npm, código 0 sin él.
 
@@ -513,17 +481,6 @@ dk14-release
 ```
 
 ![Captura real: tras git tag v1.0.0 la imagen queda en el registro local con las etiquetas 1.0.0 y 1.0, y actionlint detecta github.ref_nme](./figures/m14-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `tags: ['v*']` | Publicar una versión es crear una etiqueta de Git | Las versiones se publican a mano y sin rastro |
-| `type=semver` | Etiquetas `1.0.0` y `1.0` sacadas de `v1.0.0` | Hay que escribir las etiquetas a mano en cada versión |
-| `platforms` + `setup-qemu-action` | La versión corre en Intel/AMD y en ARM | En un Mac con Apple Silicon o un servidor ARM: `exec format error` |
-| `concurrency` | Una sola ejecución por rama a la vez | Ejecuciones viejas siguen gastando minutos y pueden publicar después que las nuevas |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El flujo de versiones**
 
@@ -639,18 +596,16 @@ rm -rf /tmp/repo-roto
 
 #### Comprueba que funciona
 
-1. Ejecuta los ejemplos 1 y 2 y confirma en el registro local las etiquetas `1.0.0` y `1.0`.
-2. Crea `v1.0.1` (con un cambio y un commit) y repite el ejemplo 2: `1.0` ahora apunta a la `1.0.1`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la etiqueta de Git no sigue el formato de versión. Crea `git tag version-final` y ejecuta `git tag --list 'v*'`: solo aparece `v1.0.0`. Ese mismo patrón `v*` es el de `on: push: tags`, así que subir `version-final` no dispararía el flujo; y aunque lo hiciera, `type=semver` no produciría etiquetas, porque no es una versión semántica. Bórrala con `git tag -d version-final`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Crea `v1.0.1` (con un cambio y un commit) y repite el ejemplo 2: `1.0` ahora apunta a la `1.0.1`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la etiqueta de Git no sigue el formato de versión. Crea `git tag version-final` y ejecuta `git tag --list 'v*'`: solo aparece `v1.0.0`. Ese mismo patrón `v*` es el de `on: push: tags`, así que subir `version-final` no dispararía el flujo; y aunque lo hiciera, `type=semver` no produciría etiquetas, porque no es una versión semántica. Bórrala con `git tag -d version-final`.
 
 **Si no ves eso:** si `git describe --tags` responde `v1.0.0-1-g3f2a9c1`, hiciste un commit después de la etiqueta: la etiqueta de versión debe apuntar exactamente al commit que publicas.
 
 **Para ir más allá:** [GitHub Actions](https://docs.github.com/actions) · [Publicar imágenes con Actions](https://docs.docker.com/build/ci/github-actions/) · [metadata-action](https://github.com/docker/metadata-action) · [actionlint](https://github.com/rhysd/actionlint)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk14-ci

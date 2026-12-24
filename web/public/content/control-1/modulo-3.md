@@ -180,8 +180,6 @@ T &= \frac{G_1G_2G_3}{\Delta}
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m3-serie
 pregunta: Dos bloques en serie con \(G_1=2\) y \(G_2=3\). ¿Ganancia equivalente?

@@ -33,13 +33,7 @@ flowchart LR
   ReqL -->|"Servidor tarda 600 ms"| Tout["HttpTimeoutException controlada"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `try (HttpClient client = HttpClient.newBuilder()...)` | Reutiliza sockets y selectores y los cierra limpiamente al salir | Crear clientes en bucle filtra hilos/sockets y agota descriptores TCP |
-| `connectTimeout(Duration.ofSeconds(2))` | Corta conexiones contra servidores caídos o puertos filtrados | El intento TCP espera hasta el timeout por defecto del sistema operativo |
-| `.timeout(Duration.ofMillis(150))` en `HttpRequest` | Limita la lectura total ante servidores lentos lanzando `HttpTimeoutException` | Un endpoint colgado bloquea indefinidamente al llamador |
+- **`try (HttpClient client = HttpClient.newBuilder()..)`:** reutiliza sockets y selectores y los cierra limpiamente al salir.
 
 **Bloque de timeout controlado frente a `/api/lento` (600 ms):**
 
@@ -66,9 +60,10 @@ Timeout controlado (150 ms): HttpTimeoutException
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Arranca `ServidorAuroraHttp` y ejecuta `ClienteAuroraHttp`.
-2. Confirma la línea `Timeout controlado (150 ms): HttpTimeoutException` contra el endpoint `/api/lento` (que duerme `600 ms`).
-3. **Rompe y comprueba · 2 min:** sube temporalmente el timeout de `lentoReq` a `Duration.ofSeconds(2)`, vuelve a ejecutar `ClienteAuroraHttp` y observa cómo ahora espera los `600 ms` completos y responde `200`. Restaura `Duration.ofMillis(150)`.
+2. **Rompe y comprueba · 2 min:** sube temporalmente el timeout de `lentoReq` a `Duration.ofSeconds(2)`, vuelve a ejecutar `ClienteAuroraHttp` y observa cómo ahora espera los `600 ms` completos y responde `200`. Restaura `Duration.ofMillis(150)`.
 
 ---
 
@@ -85,14 +80,6 @@ Por eso, antes de leer o parsear `res.body()`, tu código debe verificar siempre
 ```animacion
 j11-httpclient-json
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `.header("Content-Type", "application/json")` | Declara el formato exacto del cuerpo enviado en `POST` | APIs estrictas (como Spring Boot) rechazan la petición con `415 Unsupported Media Type` |
-| `BodyPublishers.ofString(...)` / `BodyHandlers.ofString()` | Codifica y decodifica el cuerpo HTTP en UTF-8 como `String` | Sin `BodyHandler` Java no sabe si descartar, guardar archivo o leer texto |
-| Comprobar `res.statusCode()` | Detecta `4xx` o `5xx` devueltos por el servidor remoto | Parsearías un HTML o mensaje de error creyendo que es una respuesta exitosa |
 
 **Peticiones `GET` y `POST` en `ClienteAuroraHttp.java`:**
 
@@ -129,9 +116,10 @@ POST /api/pedidos -> status=201, body={"estado":"CREADO","recibido":{"sku":"CAF-
 
 #### Comprueba que funciona
 
-1. Verifica `status=200` en `GET /api/productos` y `status=201` en `POST /api/pedidos`.
-2. Revisa cómo `ServidorAuroraHttp` leyó el cuerpo JSON exacto `{"sku":"CAF-001","cantidad":2}` y lo devolvió envuelto.
-3. **Rompe y comprueba · 2 min:** cambia temporalmente `.POST(...)` por `.GET()` apuntando a `/api/pedidos`, ejecuta `ClienteAuroraHttp` y observa que el cliente recibe `405` sin lanzar excepción por sí solo; confirma por qué debes revisar `statusCode()`. Restaura `.POST(...)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Revisa cómo `ServidorAuroraHttp` leyó el cuerpo JSON exacto `{"sku":"CAF-001","cantidad":2}` y lo devolvió envuelto.
+2. **Rompe y comprueba · 2 min:** cambia temporalmente `.POST(...)` por `.GET()` apuntando a `/api/pedidos`, ejecuta `ClienteAuroraHttp` y observa que el cliente recibe `405` sin lanzar excepción por sí solo; confirma por qué debes revisar `statusCode()`. Restaura `.POST(...)`.
 
 ---
 
@@ -146,14 +134,6 @@ Un único **`HttpClient` es totalmente seguro para múltiples hilos (*thread-saf
 ```animacion
 j11-httpclient-paralelo
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Compartir un mismo `HttpClient` entre Virtual Threads | Reutiliza el pool interno de conexiones TCP/HTTP2 | Crear un `HttpClient` por Virtual Thread saturaría los puertos locales |
-| `exec.submit(() -> client.send(...))` | Despacha todas las peticiones HTTP al mismo tiempo sin callbacks anidados | En un bucle secuencial la latencia sería `N × tiempo de red` |
-| Capturar excepciones dentro de cada `Future` | Aíslas fallos parciales y aplicas presupuesto global de espera | Una petición caída abortaría todas las demás |
 
 **Archivo completo en `Red de seguridad` — `ClienteAuroraHttp.java`:**
 
@@ -241,9 +221,10 @@ java ClienteAuroraHttp
 
 #### Comprueba que funciona
 
-1. Verifica en la última línea que las 3 llamadas en paralelo devolvieron `[200, 200, 200]`.
-2. Apunta `1` de esas 3 peticiones paralelas a `/api/lento` (con captura de `HttpTimeoutException` devolviendo `504`) y comprueba que las otras 2 responden `200` igualmente.
-3. **Rompe y comprueba · 2 min:** detén `ServidorAuroraHttp` antes de lanzar `ClienteAuroraHttp` y observa cómo `connectTimeout` / `ConnectException` corta las peticiones limpiamente devolviendo error inmediato.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Apunta `1` de esas 3 peticiones paralelas a `/api/lento` (con captura de `HttpTimeoutException` devolviendo `504`) y comprueba que las otras 2 responden `200` igualmente.
+2. **Rompe y comprueba · 2 min:** detén `ServidorAuroraHttp` antes de lanzar `ClienteAuroraHttp` y observa cómo `connectTimeout` / `ConnectException` corta las peticiones limpiamente devolviendo error inmediato.
 
 ---
 
@@ -267,14 +248,6 @@ flowchart LR
   Srv["Terminal 1: java ServidorAuroraHttp (:18085)"] -->|"Atiende con Virtual Threads"| Cli["Terminal 2A: java ClienteAuroraHttp"]
   Srv -->|"Responde HTTP/1.1 real"| Curl["Terminal 2B: curl -sS -i http://127.0.0.1:18085/..."]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `ex.sendResponseHeaders(codigo, body.length)` | Envía línea de estado, cabeceras y longitud exacta en **bytes UTF-8** | `curl` aborta con `Empty reply from server` o trunca tildes |
-| `Executors.newVirtualThreadPerTaskExecutor()` en `HttpServer` | Atiende peticiones concurrentes sin bloquear el único hilo aceptador | `/api/lento` frenaría también `/api/productos` |
-| Prueba dual (`ClienteAuroraHttp` + `curl -sS -i`) | Comprueba cabeceras, UTF-8 y códigos HTTP desde fuera de Java | Errores de codificación o protocolo pasan ocultos si solo pruebas con Java |
 
 **Archivo completo en `Red de seguridad` — `ServidorAuroraHttp.java`:**
 
@@ -365,9 +338,9 @@ Content-length: 61
 
 #### Comprueba que funciona
 
-1. En la Terminal 1 deja corriendo `java ServidorAuroraHttp`.
-2. En la Terminal 2 ejecuta tanto `java ClienteAuroraHttp` como los comandos `curl -sS -i` de `GET` y `POST`.
-3. **Rompe y comprueba · 2 min:** pasa `"café"` con tilde modificando `body` para enviar `texto.length()` en lugar de `body.length` (longitud en caracteres en vez de bytes UTF-8) y observa cómo `curl` corta el último carácter por desacuerdo en `Content-Length`. Restaura `body.length`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `"café"` con tilde modificando `body` para enviar `texto.length()` en lugar de `body.length` (longitud en caracteres en vez de bytes UTF-8) y observa cómo `curl` corta el último carácter por desacuerdo en `Content-Length`. Restaura `body.length`.
 
 ---
 
@@ -407,8 +380,6 @@ Timeout controlado (150 ms): HttpTimeoutException
 **Para ir más allá:** consulta la documentación oficial de [`java.net.http.HttpClient`](https://docs.oracle.com/en/java/javase/25/docs/api/java.net.http/java/net/http/HttpClient.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv11-reuse

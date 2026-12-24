@@ -143,8 +143,6 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep4-buck
 pregunta: Un convertidor Buck en modo continuo con \(V_{in}=24\) V y ciclo de trabajo \(D=0.4\) entrega \(V_{out}=D\cdot V_{in}\) = ... (V)

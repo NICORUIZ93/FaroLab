@@ -24,13 +24,8 @@ El CRD define el **grupo**, el **nombre** (`kind: Backup`, plural `backups`) y u
 km19-crd
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `kind: CustomResourceDefinition` | Registra el tipo nuevo en la API | `kubectl` no reconoce tu recurso (`no resource type`) |
-| `group` + `names.plural` | Dan nombre y espacio al recurso | No puedes referirte a él en kubectl ni en RBAC |
-| `openAPIV3Schema` | Valida los campos del spec | Se aceptarían objetos con campos inválidos o mal escritos |
+- **`group` + `names.plural`:** dan nombre y espacio al recurso.
+- **`openAPIV3Schema`:** valida los campos del spec.
 
 **Registro del CRD en el clúster:**
 

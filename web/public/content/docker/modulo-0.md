@@ -38,16 +38,6 @@ dk00-imagen-contenedor
 
 ![Captura real: docker version responde con el cliente y el motor (Server), ambos en 29.10.1](./figures/m00-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Cliente `docker` | Es el comando con el que le das órdenes al motor | No tienes cómo pedir nada: `command not found` |
-| Motor `dockerd` | Descarga imágenes y crea y vigila contenedores | `Cannot connect to the Docker daemon`: el cliente no tiene a quién hablarle |
-| Imagen | Es el molde con todo lo que la aplicación necesita | No hay de dónde arrancar un contenedor |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · ¿Quién responde?**
 
 `docker version` muestra dos bloques: **Client** (el comando que escribiste) y **Server** (el motor). Si ves los dos, el cliente sí logró hablar con el motor.
@@ -94,9 +84,10 @@ Los dos nombres son identificadores aleatorios que Docker le da a cada contenedo
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `docker version`. Debes ver un bloque **Client** y otro **Server**. Si solo aparece Client y al final dice `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`, el motor está apagado: abre Docker Desktop (Windows y macOS) o enciéndelo con `sudo systemctl start docker` (Linux).
-2. Ejecuta dos veces `docker run --rm alpine:3.25 hostname` y comprueba que salen dos nombres distintos.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si le pides una imagen que no existe. Ejecuta `docker run --rm alpine:9.99 hostname`. Verás `Unable to find image 'alpine:9.99' locally` y luego un `Error response from daemon`: el motor buscó en tu caché, fue al registro, no encontró esa etiqueta y no pudo crear nada. Vuelve a `alpine:3.25` y funciona otra vez.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si le pides una imagen que no existe. Ejecuta `docker run --rm alpine:9.99 hostname`. Verás `Unable to find image 'alpine:9.99' locally` y luego un `Error response from daemon`: el motor buscó en tu caché, fue al registro, no encontró esa etiqueta y no pudo crear nada. Vuelve a `alpine:3.25` y funciona otra vez.
 
 **Si no ves eso:** si `docker` responde `permission denied while trying to connect to the docker API` en Linux, tu usuario no está en el grupo `docker`. Ejecuta `sudo usermod -aG docker $USER`, cierra la sesión y vuelve a entrar.
 
@@ -132,16 +123,6 @@ dk00-hello-world
 ```
 
 ![Captura real: docker run hello-world descarga la imagen la primera vez y muestra «Hello from Docker!»](./figures/m00-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker run` | Crea un contenedor a partir de una imagen y lo arranca | Tendrías que hacer `pull`, `create` y `start` por separado |
-| Docker Hub | Registro público de donde salen las imágenes oficiales | Sin internet ni registro, la primera descarga falla |
-| Caché local de imágenes | Guarda lo descargado para no bajarlo otra vez | Cada `run` volvería a descargar todo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El primer contenedor de tu vida**
 
@@ -264,16 +245,6 @@ dk00-interactivo
 
 ![Captura real: dentro de alpine:3.25 el prompt cambia a «/ #», ps muestra solo dos procesos y exit devuelve a tu terminal](./figures/m00-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `-i` | Envía lo que escribes al proceso del contenedor | El contenedor no recibe tus comandos y `sh` termina enseguida |
-| `-t` | Le da una terminal: prompt, colores, teclas | No ves el prompt `/ #` y la consola se siente rota |
-| `--rm` | Borra el contenedor cuando termina | Se acumulan contenedores detenidos |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Entrar a Alpine**
 
 ```text
@@ -342,9 +313,10 @@ El primer contenedor sí ve su archivo; el segundo arranca limpio desde la image
 
 #### Comprueba que funciona
 
-1. Entra con `docker run -it --rm alpine:3.25 sh`, ejecuta `ps` y comprueba que `sh` tiene el PID 1.
-2. Sal con `exit` y ejecuta `docker ps -a --filter ancestor=alpine:3.25`: la lista sale vacía porque `--rm` borró el contenedor.
-3. **Rompe y comprueba · 2 min:** predice qué pasa sin `-it`. Ejecuta `docker run --rm alpine:3.25 sh`. Vuelves a tu terminal al instante: sin `-i`, `sh` no tiene de dónde leer comandos, termina y el contenedor se apaga. Agrega `-it` de nuevo y la consola se queda esperando.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Sal con `exit` y ejecuta `docker ps -a --filter ancestor=alpine:3.25`: la lista sale vacía porque `--rm` borró el contenedor.
+2. **Rompe y comprueba · 2 min:** predice qué pasa sin `-it`. Ejecuta `docker run --rm alpine:3.25 sh`. Vuelves a tu terminal al instante: sin `-i`, `sh` no tiene de dónde leer comandos, termina y el contenedor se apaga. Agrega `-it` de nuevo y la consola se queda esperando.
 
 **Si no ves eso:** en Git Bash de Windows, `-it` puede fallar con `the input device is not a TTY`. Antepón `winpty` (`winpty docker run -it --rm alpine:3.25 sh`) o usa PowerShell.
 
@@ -370,16 +342,6 @@ dk00-servidor
 ```
 
 ![Captura real: la página de bienvenida de Nginx servida desde el contenedor «web» en http://localhost:8080](./figures/m00-tema4-ej1.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `-d` | Deja el servidor corriendo y te devuelve la terminal | La terminal queda ocupada con los registros de Nginx |
-| `-p 8080:80` | Conecta el 8080 de tu máquina con el 80 del contenedor | El navegador no llega: `Connection refused` |
-| `--name web` | Nombre fijo para `logs`, `stop` y `rm` | Docker inventa un nombre al azar y tienes que buscarlo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Nginx en segundo plano**
 
@@ -438,18 +400,15 @@ Las dos líneas `GET / HTTP/1.1" 200` son tus dos `curl`. Después de `stop`, el
 
 #### Comprueba que funciona
 
-1. Arranca Nginx con `docker run -d --name web -p 8080:80 nginx:1.30-alpine` y abre `http://localhost:8080`: debe salir «Welcome to nginx!».
-2. Ejecuta `docker logs web` después de recargar la página: aparece una línea `GET /` por cada recarga.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si inviertes el puerto. Borra el contenedor (`docker rm -f web`) y arráncalo con `-p 80:8080`. Ahora `curl http://localhost:8080` responde `Connection refused` (o `Couldn't connect to server`): publicaste el 80 de tu máquina hacia un 8080 del contenedor donde nadie escucha. Bórralo y vuelve a `-p 8080:80`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si inviertes el puerto. Borra el contenedor (`docker rm -f web`) y arráncalo con `-p 80:8080`. Ahora `curl http://localhost:8080` responde `Connection refused` (o `Couldn't connect to server`): publicaste el 80 de tu máquina hacia un 8080 del contenedor donde nadie escucha. Bórralo y vuelve a `-p 8080:80`.
 
 **Si no ves eso:** si `docker run` dice `Bind for 0.0.0.0:8080 failed: port is already allocated`, otro programa ya usa tu 8080. Usa otro puerto a la izquierda (`-p 8081:80`) y abre `http://localhost:8081`. Si dice `Conflict. The container name "/web" is already in use`, ya existe un contenedor llamado `web`: bórralo con `docker rm -f web`.
 
 **Para ir más allá:** [Docker Docs: Get started](https://docs.docker.com/get-started/) · [Instalar Docker Engine](https://docs.docker.com/engine/install/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk0-contenedor

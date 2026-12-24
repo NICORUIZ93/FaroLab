@@ -65,16 +65,6 @@ fl01-objetos
 
 ![Captura real: se crea un bucket, se sube un archivo y head-object muestra su tipo de contenido y su metadato](./figures/m01-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Bucket | Agrupa objetos y es la unidad de permisos y configuración | No hay dónde guardar nada |
-| Clave (*key*) | El nombre único de cada objeto dentro del bucket | No puedes pedir ni reemplazar un objeto concreto |
-| Metadatos | Describen el objeto (tipo, tamaño, datos propios) | El navegador no sabe si es HTML, imagen o texto |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tu primer bucket y tu primer objeto**
 
 ```bash
@@ -153,9 +143,10 @@ En AWS real, `Tienda_Aurora` se rechaza (`InvalidBucketName`: nada de mayúscula
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea un bucket con tu propio nombre, sube un archivo y confirma con `aws s3 ls s3://tu-bucket/` que aparece.
-2. Ejecuta `head-object` sobre el archivo y localiza su `ContentType`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si borras un bucket que todavía tiene objetos (`aws s3 rb s3://tienda-aurora`). Ejecútalo: S3 se niega con `BucketNotEmpty`. Vacíalo con `aws s3 rm s3://tienda-aurora --recursive` y bórralo de nuevo.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si borras un bucket que todavía tiene objetos (`aws s3 rb s3://tienda-aurora`). Ejecútalo: S3 se niega con `BucketNotEmpty`. Vacíalo con `aws s3 rm s3://tienda-aurora --recursive` y bórralo de nuevo.
 
 **Si no ves eso:** si `mb` dice `Could not connect to the endpoint URL`, Floci no está corriendo (`docker compose up -d`); si dice `Unable to locate credentials`, repite los `export` del Punto de partida en esta terminal.
 
@@ -179,13 +170,7 @@ fl01-prefijos
 
 ![Captura real: sync sube una carpeta con subcarpetas y ls --recursive muestra las claves con prefijo y el total de objetos](./figures/m01-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Prefijo | Agrupa claves sin necesitar carpetas reales | Todo queda en una lista plana inmanejable |
-| `sync` | Copia solo las diferencias | Subes todo cada vez, aunque nada cambió |
-| `--delimiter /` | Pide el nivel de «carpeta» y no todo el árbol | Un listado trae miles de claves de golpe |
+- **`--delimiter /`:** pide el nivel de «carpeta» y no todo el árbol.
 
 **Ejemplo 1 · Una carpeta de catálogo para subir**
 
@@ -313,14 +298,6 @@ fl01-versionado
 
 ![Captura real: dos versiones de un archivo, el marcador de borrado tras rm y la recuperación al quitarlo](./figures/m01-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Versionado | Conserva todas las versiones de cada objeto | Una subida o un `rm` equivocado pierde el dato para siempre |
-| `VersionId` | Nombra una versión concreta | No puedes pedir ni borrar una versión específica |
-| Marcador de borrado | Oculta el objeto sin destruirlo | Un `rm` sería irreversible |
-
 **Ejemplo 1 · Activar el versionado**
 
 ```bash
@@ -407,9 +384,10 @@ Pedir una versión por su `VersionId` entrega `precio: 100`, el contenido origin
 
 #### Comprueba que funciona
 
-1. Activa el versionado en un bucket tuyo, sube tres veces el mismo archivo con contenidos distintos y cuenta las versiones con `list-object-versions`.
-2. Borra el archivo con `rm` y recupéralo quitando el marcador de borrado.
-3. **Rompe y comprueba · 2 min:** predice si `aws s3 rb s3://precios-aurora --force` puede borrar un bucket con versiones. Ejecútalo: da `BucketNotEmpty … You must delete all versions`. Un bucket con versionado solo se borra después de eliminar **todas** las versiones y marcadores.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra el archivo con `rm` y recupéralo quitando el marcador de borrado.
+2. **Rompe y comprueba · 2 min:** predice si `aws s3 rb s3://precios-aurora --force` puede borrar un bucket con versiones. Ejecútalo: da `BucketNotEmpty … You must delete all versions`. Un bucket con versionado solo se borra después de eliminar **todas** las versiones y marcadores.
 
 **Si no ves eso:** si `list-object-versions` no muestra versiones, el versionado no estaba activado cuando subiste el archivo (los objetos anteriores quedan con versión `null`).
 
@@ -436,15 +414,6 @@ fl01-compartir
 ```
 
 ![Captura real: la política pública es rechazada por Block Public Access hasta que se desactiva, y la URL prefirmada descarga el archivo](./figures/m01-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| URL prefirmada | Comparte un solo objeto, por tiempo limitado, sin dar credenciales | Tendrías que hacer público el bucket entero |
-| Política de bucket | Dice quién puede hacer qué | Solo tu cuenta accede |
-| Block Public Access | Frena un bucket público por accidente | Un error en una política expone datos privados |
-| Ciclo de vida | Borra o archiva objetos viejos solo | Los datos temporales se acumulan y cuestan dinero |
 
 **Ejemplo 1 · Una URL prefirmada**
 
@@ -578,10 +547,7 @@ precios-aurora
 
 **Para ir más allá:** [Guía de S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [Versionado](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [URL prefirmadas](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [Referencia de `aws s3`](https://docs.aws.amazon.com/cli/latest/reference/s3/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl1-s3

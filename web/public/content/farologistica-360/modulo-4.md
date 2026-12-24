@@ -44,14 +44,6 @@ paso: Al recuperar conexión, _synchronize() reenvía la cola en orden exacto y 
 paso: La foto de evidencia se valida y sube con permiso explícito del conductor sin bloquear la interfaz.
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `FlutterSecureStorage` + PKCE | Guarda tokens en Keychain/Keystore sin secretos quemados en el APK | Descompilar el APK revelaría credenciales fijas |
-| `OfflineStore` con AES-256-GCM | Cifra en disco las entregas pendientes cuando no hay cobertura | Cualquier app con acceso al archivo leería direcciones y estados en texto plano |
-| Borrar de cola solo tras HTTP `2xx` | Mantiene el orden y evita perder entregas si la señal vuelve a caer | Un corte a mitad de sincronización borraría entregas sin guardarlas en el servidor |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
@@ -752,9 +744,10 @@ flutter test test/pedido_test.dart
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Comprueba que `FaroLogisticaApp` recibe dependencias opcionales por constructor para permitir dobles de prueba en `widget_test.dart` sin tocar red real.
-2. Verifica en Android Emulator que `adb reverse` reenvía los puertos `:8180` y `:8081` para que `localhost` dentro del emulador llegue al backend del host.
-3. Si cambias de usuario entre pruebas, confirma que `signOut()` borra los tres registros del almacenamiento seguro (`accessToken`, `refreshToken`, `expiration`).
+2. Si cambias de usuario entre pruebas, confirma que `signOut()` borra los tres registros del almacenamiento seguro (`accessToken`, `refreshToken`, `expiration`).
 
 ### Tema 2: Cambios offline y sincronización idempotente · Integración · 50 min
 
@@ -1242,9 +1235,10 @@ flutter test test/offline_store_test.dart
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa en `enqueueEvidence()` que el `SecretBox` concatenado usa nonce de `12` bytes y MAC de `16` bytes estándar en AES-GCM.
-2. Verifica que `offline_store_test.dart` recrea una nueva instancia de `OfflineStore` sobre el mismo `storage` para demostrar persistencia tras cerrar la aplicación.
-3. Si cambias el archivo fuente en pruebas manuales, asegúrate de pasar una extensión válida (`.jpg`, `.jpeg` o `.png`) porque `enqueueEvidence` rechaza cualquier otro formato antes de cifrar.
+2. Si cambias el archivo fuente en pruebas manuales, asegúrate de pasar una extensión válida (`.jpg`, `.jpeg` o `.png`) porque `enqueueEvidence` rechaza cualquier otro formato antes de cifrar.
 
 ### Tema 3: Ubicación y evidencia con permiso explícito · Integración · 45 min
 
@@ -1812,18 +1806,17 @@ La prueba visual final en Android Emulator o iOS Simulator la ejecutas directame
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. **Hito 75 % completado:** ejecuta `flutter analyze && flutter test`, levanta la app en tu emulador e inicia sesión con `bruno` / `bruno-local-only`.
-2. Pon el emulador en modo avión, pasa el pedido asignado a `EN_RUTA`, reinicia la app, verifica que sigue marcado pendiente y vuelve a activar la red para ver la sincronización automática.
-3. **Siguiente paso (Módulo 5 · 75 % → 85 %):** completarás el procesamiento asíncrono de evidencias con Floci S3, Outbox transaccional, SQS y `evidence-worker`.
+2. **Siguiente paso (Módulo 5 · 75 % → 85 %):** completarás el procesamiento asíncrono de evidencias con Floci S3, Outbox transaccional, SQS y `evidence-worker`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `_synchronize()` eliminas el `break;` cuando una acción falla, ¿qué pasaría si la acción 1 era `EN_RUTA` y la acción 2 era `ENTREGADO`?
-2. **Comprueba:** la acción 2 llegaría antes que la 1 y el servidor devolvería `409 Conflict` por salto de estado; corre `flutter test` en `mobile/` para ver cómo las pruebas protegen esta secuencia.
+3. **Predice:** si en `_synchronize()` eliminas el `break;` cuando una acción falla, ¿qué pasaría si la acción 1 era `EN_RUTA` y la acción 2 era `ENTREGADO`?
+4. **Comprueba:** la acción 2 llegaría antes que la 1 y el servidor devolvería `409 Conflict` por salto de estado; corre `flutter test` en `mobile/` para ver cómo las pruebas protegen esta secuencia.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa4-offline

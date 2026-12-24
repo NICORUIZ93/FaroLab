@@ -123,8 +123,6 @@ Practica con Zill (9.ª ed.), sección 2.4, los ejercicios de verificación de e
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: edo4-exacta
 pregunta: ¿Es exacta la ecuación \((2xy)\,dx + (x^{2}+1)\,dy = 0\)?

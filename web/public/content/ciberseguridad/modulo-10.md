@@ -119,15 +119,6 @@ operador: less escala; usa un comando sin shell o exige contraseña
 
 Para cada riesgo hay una acción concreta: ninguna pasa por «confiar» en el usuario. El principio es siempre el mismo, dar el mínimo privilegio que permita la tarea.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Regla `NOPASSWD` | Ejecuta como root sin contraseña | Cualquiera con ese usuario escala |
-| Lista `ESCALABLES` | Binarios que abren una shell | Se cree segura una regla fatal |
-| `permiso == "ALL"` | Detecta el root directo | El peor caso pasa inadvertido |
-| Pedir contraseña | Freno ante un usuario robado | Un acceso limitado llega a root |
-
 **Ejemplo 3 · Rompe y comprueba: un sudoers endurecido**
 
 `sudoers.lab`
@@ -150,9 +141,10 @@ Sin reglas `NOPASSWD`, el auditor reporta `riesgos de escalada: 0`. Toda regla q
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `[CRITICO] deploy`, `[ALTO] www-data`, `[ALTO] operador` y `riesgos de escalada: 3`.
-2. Ejecuta el Ejemplo 2. Debes ver: una línea de remediación por cada uno de los tres usuarios.
-3. Rompe y comprueba: ejecuta el Ejemplo 3 con el sudoers endurecido. Debes ver: `riesgos de escalada: 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: una línea de remediación por cada uno de los tres usuarios.
+2. Rompe y comprueba: ejecuta el Ejemplo 3 con el sudoers endurecido. Debes ver: `riesgos de escalada: 0`.
 
 **Si no ves eso:** si no se marca `deploy`, revisa que la comparación es `permiso == "ALL"`. Si falta algún binario, confirma que está en el conjunto `ESCALABLES`.
 
@@ -271,15 +263,6 @@ tareas cron peligrosas: 1
 
 La tarea que corre como `root` cada cinco minutos usa un script con permisos `0777`: cualquiera puede escribir en él sus propios comandos y root los ejecutará. El `logrotate`, que no es editable, no se marca.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Bit SUID (`4000`) | Correr como el dueño del archivo | Un SUID de root es escalada |
-| Lista de SUID esperados | Distingue lo legítimo de lo raro | Se marcan binarios normales del sistema |
-| Bit `o+w` | Permite que otros editen el archivo | Un script de root lo cambia cualquiera |
-| Cron de `root` + editable | El combo que da escalada segura | Pasa como una tarea inofensiva |
-
 **Ejemplo 3 · Rompe y comprueba: endurecer y volver a auditar**
 
 ```bash
@@ -299,9 +282,10 @@ Al quitar el bit SUID, cerrar los permisos del `.env` y dejar el script solo par
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `[SUID] sistema/bin/respaldo`, `[ESCRIBIBLE] sistema/config.env` y `hallazgos: 2`.
-2. Ejecuta el Ejemplo 2. Debes ver: `[CRON] root ejecuta sistema/bin/tarea.sh ...` y `tareas cron peligrosas: 1`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `hallazgos: 0` y `tareas cron peligrosas: 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: `[CRON] root ejecuta sistema/bin/tarea.sh ...` y `tareas cron peligrosas: 1`.
+2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `hallazgos: 0` y `tareas cron peligrosas: 0`.
 
 **Si no ves eso:** si el SUID no se detecta, confirma que `chmod 4755` se aplicó (el `4` al inicio pone el bit). Si el cron no se marca, revisa que el script existe y tiene permisos `0777` antes del Ejemplo 3.
 
@@ -361,15 +345,6 @@ total: 4 hallazgos, 2 críticos
 
 El informe deja arriba los dos caminos a root directo (sudo y cron), y debajo los que requieren más pasos. Dos hallazgos críticos marcan la urgencia.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Lista de hallazgos | Reúne todos los frentes | Cada escalada se ve aislada |
-| Severidad por hallazgo | Marca cuál da root directo | Todo parece igual de urgente |
-| Orden por severidad | Pone lo crítico arriba | Se arregla lo leve primero |
-| Conteo de críticos | Resume la urgencia | Falta el titular del informe |
-
 **Ejemplo 2 · Rompe y comprueba: un sistema ya endurecido**
 
 ```bash
@@ -384,17 +359,15 @@ Con la lista de hallazgos vacía (todo ya corregido en los temas anteriores), el
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: cuatro líneas, con los dos `CRITICO` arriba, y `total: 4 hallazgos, 2 críticos`.
-2. Confirma que `sudo` y `cron` (los caminos a root directo) salen antes que `suid` y `perms`.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `total: 0 hallazgos, 0 críticos`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `total: 0 hallazgos, 0 críticos`.
 
 **Si no ves eso:** si el orden no es por severidad, revisa el diccionario `ORDEN`. Si el conteo de críticos falla, confirma que compara con la cadena `"CRITICO"`.
 
 **Para ir más allá:** [GTFOBins: binarios que escalan](https://gtfobins.github.io/) · [Guía de endurecimiento de Linux (CIS)](https://www.cisecurity.org/benchmark/distribution_independent_linux) · [Permisos y bit SUID](https://www.kernel.org/doc/html/latest/filesystems/) · [Buenas prácticas de sudoers](https://www.sudo.ws/docs/man/sudoers.man/)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy10-suid

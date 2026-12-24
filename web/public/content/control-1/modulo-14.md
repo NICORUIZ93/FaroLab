@@ -235,8 +235,6 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m14-i
 pregunta: La acción integral (I) de un controlador sirve sobre todo para…

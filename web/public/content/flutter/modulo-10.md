@@ -30,14 +30,6 @@ flowchart LR
   I --> Cov["flutter test --coverage (lcov.info)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `abstract interface class ServicioCupones` | Desacopla el cálculo de dominio de la red o caché | Imposible sustituir HTTP sin levantar servidores externos |
-| `mocktail` (`1.0.5`) en `dev_dependencies` | Crea dobles tipados con `when` y `verify` sin `build_runner` | Más código boilerplate manual para cada interfaz |
-| `.clamp(0, 50)` en dominio | Blinda la tienda contra cupones mal configurados (`90%`) | Errores en backend o BD regalarían productos casi gratis |
-
 **Dependencia de prueba y lógica en `lib/domain/calculadora_descuento.dart`:**
 
 ```yaml
@@ -90,8 +82,9 @@ flutter test test/aurora_m10_testing_test.dart --reporter expanded
 
 #### Comprueba que funciona
 
-1. Instala `mocktail`, implementa `CalculadoraDescuento` y confirma que `flutter test test/aurora_m10_testing_test.dart` pasa en verde.
-2. **Rompe y comprueba · 2 min:** quita `.clamp(0, 50)` de `CalculadoraDescuento` y comprueba cómo falla la aserción `MEGA90` (esperaba `1000` centavos y devolvió `200`).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `.clamp(0, 50)` de `CalculadoraDescuento` y comprueba cómo falla la aserción `MEGA90` (esperaba `1000` centavos y devolvió `200`).
 
 ---
 
@@ -108,14 +101,6 @@ Registrar siempre **`addTearDown(container.dispose)`** justo después de crear e
 ```animacion
 fl10-riverpod-test
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ProviderContainer` por test | Aísla por completo el estado entre pruebas paralelas o secuenciales | Tests dependientes del orden contaminan al siguiente |
-| `addTearDown(container.dispose)` | Destruye timers y providers aunque falle una aserción intermedia | Pérdida silenciosa de recursos entre casos de prueba |
-| `overrides: [cargador.overrideWithValue(...)]` | Sustituye la fuente real por datos deterministas en memoria | Las pruebas tardarían lo que demore una API externa |
 
 **Fragmento real probado en `test/aurora_m5_riverpod_test.dart`:**
 
@@ -149,8 +134,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 
 #### Comprueba que funciona
 
-1. Confirma en `test/aurora_m5_riverpod_test.dart` el uso de `addTearDown(container.dispose)` en ambos tests unitarios de `ProviderContainer`.
-2. **Rompe y comprueba · 2 min:** quita el `overrideWithValue` y añade un `throw Exception('Fallo')` en el proveedor por defecto para observar cómo `catalogoAsyncProvider.future` propaga el fallo esperado.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita el `overrideWithValue` y añade un `throw Exception('Fallo')` en el proveedor por defecto para observar cómo `catalogoAsyncProvider.future` propaga el fallo esperado.
 
 ---
 
@@ -167,14 +153,6 @@ Regla crítica: nunca uses `pumpAndSettle()` si hay un `CircularProgressIndicato
 ```animacion
 fl10-widget-tester-pump
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `tester.pump(Duration)` | Avanza tiempo exacto en animaciones continuas o infinitas | `pumpAndSettle()` en animaciones `.repeat()` produce timeout |
-| `tester.pumpAndSettle()` | Espera al final de transiciones de rutas finitas (`go_router`) | Leer la nueva pantalla antes de terminar la transición falla |
-| Selectores `byTooltip` / `byKey` | Identifican un botón específico cuando hay varios iconos iguales | `find.byIcon(Icons.add)` falla por ambigüedad con 2 botones `+` |
 
 **Prueba de widgets real (`testWidgets`, `Finder` y `pumpAndSettle`) en `test/aurora_m10_testing_test.dart`:**
 
@@ -277,14 +255,6 @@ Así detectamos de inmediato huecos concretos (por ejemplo, si olvidaste probar 
 fl10-coverage-lcov
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter test --coverage` | Genera el reporte estándar LCOV durante la ejecución real | No tienes visibilidad real de qué ramas de negocio quedaron sin probar |
-| `LF:` vs `LH:` en `lcov.info` | Mide líneas ejecutables frente a líneas tocadas por los tests | Un módulo crítico en `0` pasaría desapercibido en CI |
-| `integration_test` | Corre la app completa en dispositivo/emulador para flujos punta a punta | Complementa `testWidgets` verificando plugins nativos reales |
-
 **Prueba de integración punta a punta en `integration_test/app_test.dart`:**
 
 ```dart
@@ -351,10 +321,7 @@ LH:15
 2. **Prueba en caliente · 3 min:** ejecuta `flutter test integration_test/app_test.dart -d macos` (o `-d chrome` con `chromedriver` activo) para observar el robot interactuando en pantalla real con `AuroraApp`.
 3. **Rompe y comprueba · 2 min:** añade un test en `aurora_m10_testing_test.dart` para `subtotalCentavos: 0` (`throwsArgumentError`) y observa cómo sube `LH:` en `calculadora_descuento.dart` al volver a correr `flutter test --coverage`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl10-testwidgets

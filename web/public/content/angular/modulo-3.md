@@ -24,17 +24,6 @@ El **workspace** es la carpeta del proyecto. En la raíz están los archivos de 
 ng-estructura
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `src/app/` | Guarda los componentes y la configuración de la app | No habría un lugar claro para el código propio |
-| `public/` | Sus archivos se sirven tal cual, sin compilar | Una imagen o un texto fuera de `public/` no se puede abrir por su dirección |
-| `angular.json` y `package.json` | Configuran cómo se construye la app y qué paquetes usa | `ng serve` y `npm start` no sabrían qué compilar |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Ver qué hay en el proyecto**
 
 Listas las carpetas con `ls` (en PowerShell también funciona) desde la terminal de VS Code, dentro de `mi-primera-app`.
@@ -101,17 +90,6 @@ ng-arranque
 ```
 
 ![Captura real: con app.html del ejemplo 1, la página solo muestra el título «Panadería La Espiga»](./figures/m03-solo-titulo.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `<app-root>` en `index.html` | Marca el lugar donde Angular dibuja la aplicación | Angular no encuentra dónde dibujar y la página queda en blanco |
-| `bootstrapApplication(App, appConfig)` | Arranca la app con el componente raíz y su configuración | Nada se dibuja: no hay quién empiece |
-| `selector` del componente raíz | Debe ser igual a la etiqueta de `index.html` | Con otro nombre, Angular no encuentra la etiqueta (`NG05104`) |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La cadena completa, con tu propio título**
 
@@ -267,17 +245,6 @@ a03-app-config
 
 ![Captura real: con LOCALE_ID es-CO registrado, el precio se ve como «$ 2.500,00»](./figures/m03-precio-es-co.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `providers` en `app.config.ts` | Configuran servicios y valores para toda la aplicación | Cada componente tendría que configurarse por separado |
-| `registerLocaleData(localeEsCo)` | Carga los datos de idioma de Colombia: separadores, moneda y fechas | Angular no sabe formatear en es-CO y lanza `NG0701` |
-| `{ provide: LOCALE_ID, useValue: 'es-CO' }` | Fija el idioma por defecto de los pipes | Los precios salen con formato de Estados Unidos (`COP2,500.00`) |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El archivo como lo crea ng new**
 
 Una página que muestra un precio. No te preocupes por `| currency`: es un pipe (capítulo 6, tema 9) que da formato de moneda; aquí solo importa cómo cambia.
@@ -418,17 +385,6 @@ ERROR RuntimeError: NG0701: Missing locale data for the locale "es-CO".
 ng-generate
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g c <nombre>` | Crea la carpeta y los cuatro archivos del componente con nombres consistentes | Habría que crear y nombrar cada archivo a mano, fácil de equivocar |
-| Ruta en el nombre (`paginas/inicio`) | Crea las subcarpetas en el mismo paso | Los componentes quedarían todos sueltos en `src/app/` |
-| `--dry-run` | Muestra qué se crearía sin tocar nada | Una prueba equivocada llena el proyecto de archivos que luego hay que borrar |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Generar un componente**
 
 Creas el componente `saludo` y miras el archivo principal que dejó.
@@ -509,17 +465,6 @@ ng-standalone
 ```
 
 ![Captura real: App importa Saludo y la página muestra «Panadería La Espiga» y «saludo works!»](./figures/m03-saludo.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `import { Saludo } from …` | Trae la clase del archivo donde vive (TypeScript) | El compilador no sabe qué es `Saludo`: `TS2304` |
-| `imports: [Saludo]` | Permite usar `<app-saludo>` en la plantilla de este componente | La plantilla no reconoce la etiqueta: `NG8001` |
-| Componente standalone | Cada componente declara lo que usa, sin un `NgModule` intermedio | Habría que mantener un módulo con la lista de todos los componentes |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · App usa Saludo**
 
@@ -670,8 +615,6 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 **Si no ves eso:** en el paso 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng3-bootstrap

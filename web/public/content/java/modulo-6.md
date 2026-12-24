@@ -31,14 +31,6 @@ flowchart LR
   Act --> Ass["3. Assert (verificar 3830 -> 3447 -> 4102)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `tasks.test { useJUnitPlatform() }` | Conecta Gradle con el motor de ejecución de JUnit 5 | Gradle 9 falla con `did not discover any tests to execute` |
-| `platform("org.junit:junit-bom:5.12.1")` | Alinea versiones compatibles entre `jupiter-api`, `params` y `launcher` | Riesgo de incompatibilidades entre API y motor en classpath |
-| Patrón Arrange-Act-Assert | Separa la preparación del escenario respecto a la acción verificada | Tests confusos que mezclan creación de objetos con múltiples aserciones |
-
 **Archivo — `dominio/src/test/java/com/aurora/dominio/CalculadoraPedidoTest.java`:**
 
 <details>
@@ -120,9 +112,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew :dominio:test --tests "*CalculadoraPedidoTest"`.
-2. Confirma que `CalculadoraPedidoTest` pasa sus 2 casos (`3830L → 3447L → 4102L` y pedido vacío).
-3. **Rompe y comprueba · 2 min:** comenta temporalmente `useJUnitPlatform()` en `dominio/build.gradle.kts`, ejecuta `./gradlew :dominio:test --rerun-tasks` y observa el mensaje exacto de Gradle:
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que `CalculadoraPedidoTest` pasa sus 2 casos (`3830L → 3447L → 4102L` y pedido vacío).
+2. **Rompe y comprueba · 2 min:** comenta temporalmente `useJUnitPlatform()` en `dominio/build.gradle.kts`, ejecuta `./gradlew :dominio:test --rerun-tasks` y observa el mensaje exacto de Gradle:
    `There are test sources present and no filters are applied, but the test task did not discover any tests to execute.` Luego restaura `useJUnitPlatform()`.
 
 ---
@@ -140,14 +133,6 @@ El método anotado con **`@BeforeEach`** se ejecuta justo antes de cada prueba p
 ```animacion
 j06-junit-ciclo-vida
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@BeforeEach` | Reinicia colaboradores mutables antes de cada `@Test` | Duplicas código de inicialización en todos los métodos |
-| Instancia por `@Test` (sin `static`) | Evita acoplar el orden de ejecución entre pruebas | Una prueba que gasta stock hace fallar la siguiente al azar |
-| `@AfterEach` | Garantiza limpieza determinista incluso si la aserción falló | Archivos o recursos temporales quedan abiertos tras un fallo |
 
 **Fragmento de ciclo de vida en `InventarioMemoriaTest.java`:**
 
@@ -173,9 +158,10 @@ void prepararInventarioFresco() {
 
 #### Comprueba que funciona
 
-1. Verifica que `InventarioMemoria` no es `static` y se reinicializa en `prepararInventarioFresco()`.
-2. Ejecuta `./gradlew :dominio:test --tests "*InventarioMemoriaTest"` y valida que `descuentaSaldoExacto` y `acumulaEntradas` arrancan siempre desde `4`.
-3. **Rompe y comprueba · 2 min:** declara temporalmente `private static InventarioMemoria inventario = new InventarioMemoria();` moviendo el registro a `@BeforeAll`, ejecuta de nuevo la suite y observa cómo el primer test altera el saldo inicial del segundo antes de restaurar `@BeforeEach`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `./gradlew :dominio:test --tests "*InventarioMemoriaTest"` y valida que `descuentaSaldoExacto` y `acumulaEntradas` arrancan siempre desde `4`.
+2. **Rompe y comprueba · 2 min:** declara temporalmente `private static InventarioMemoria inventario = new InventarioMemoria();` moviendo el registro a `@BeforeAll`, ejecuta de nuevo la suite y observa cómo el primer test altera el saldo inicial del segundo antes de restaurar `@BeforeEach`.
 
 ---
 
@@ -192,14 +178,6 @@ Para validar caminos de error de dominio, nunca uses bloques `try/catch` mudos: 
 ```animacion
 j06-junit-aserciones
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `assertAll(...)` | Evalúa múltiples aserciones independientes en una misma prueba | El primer fallo oculta el estado de las demás comprobaciones |
-| `assertThrows(Clase.class, lambda)` | Comprueba el tipo exacto de excepción y devuelve el objeto lanzado | Un `try/catch` genérico puede dejar pasar excepciones equivocadas |
-| Aserción post-error | Verifica que el dominio no quedó corrupto tras fallar | Un método podría lanzar la excepción después de haber descontado stock igual |
 
 **Verificación de excepción y estado en `InventarioMemoriaTest.java`:**
 
@@ -233,9 +211,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa que se valida tanto el mensaje exacto como el saldo restante (`4`).
-2. Ejecuta `./gradlew :dominio:test --tests "*lanzaExcepcionDeDominio*"` y confirma el pase en verde.
-3. **Rompe y comprueba · 2 min:** cambia temporalmente la cantidad esperada `4` en `error.getDisponible()` por `99`, ejecuta la prueba y revisa cómo `assertAll` informa claramente la diferencia esperada vs real en el reporte antes de restaurar `4`.
+2. **Rompe y comprueba · 2 min:** cambia temporalmente la cantidad esperada `4` en `error.getDisponible()` por `99`, ejecuta la prueba y revisa cómo `assertAll` informa claramente la diferencia esperada vs real en el reporte antes de restaurar `4`.
 
 ---
 
@@ -259,14 +238,6 @@ flowchart TD
   Root["InventarioMemoria: control de existencias por SKU"] --> Hay["@Nested: cuando hay stock suficiente (2 tests)"]
   Root --> Falta["@Nested: cuando falta stock (1 test)"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@DisplayName("...")` | Sustituye el nombre Java en el reporte de Gradle por lenguaje de negocio | Reportes técnicos difíciles de interpretar en fallos de CI |
-| `@Nested` | Crea subgrupos de escenario con posible `@BeforeEach` específico | Decenas de `@Test` planos sin estructura por precondición |
-| Reporte HTML de Gradle | Resume tests ejecutados, omitidos, tiempos y trazas exactas | Solo ves texto disperso en consola |
 
 **Archivo — `dominio/src/test/java/com/aurora/dominio/InventarioMemoriaTest.java`:**
 
@@ -382,14 +353,6 @@ Con **`@ParameterizedTest`** de `junit-jupiter-params` (ya incluida dentro de `o
 j06-junit-parametrizado
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@ParameterizedTest(name = "...")` | Ejecuta el método una vez por cada dato de entrada reportando el valor | JUnit no inyecta parámetros en un `@Test` normal (`ParameterResolutionException`) |
-| `@NullAndEmptySource` + `@ValueSource` | Cubre `null`, `""` y cadenas inválidas sin repetir código | Casos nulos o vacíos suelen quedar sin probar |
-| `@CsvSource` | Convierte columnas separadas por coma al tipo de cada parámetro (`long`, `String`) | Requiere escribir tablas de aserción manuales dentro del cuerpo del test |
-
 **Archivo — `dominio/src/test/java/com/aurora/dominio/ValidadorSkuTest.java`:**
 
 ```java
@@ -451,9 +414,10 @@ class ValidadorSkuTest {
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `./gradlew :dominio:test --tests "*ValidadorSkuTest" --info` y comprueba en `dominio/build/test-results/test/TEST-com.aurora.dominio.ValidadorSkuTest.xml` los **`13` casos** ejecutados (`3` válidos + `6` inválidos incluyendo `null` y `""` + `4` cupones).
-2. Verifica `failures="0"` y `skipped="0"`.
-3. **Rompe y comprueba · 2 min:** cambia `@ParameterizedTest` por `@Test` en `aceptaSkusConFormatoOficial`, ejecuta `:dominio:test` y observa `ParameterResolutionException: No ParameterResolver registered for parameter [java.lang.String arg0]`; luego restaura `@ParameterizedTest`.
+2. **Rompe y comprueba · 2 min:** cambia `@ParameterizedTest` por `@Test` en `aceptaSkusConFormatoOficial`, ejecuta `:dominio:test` y observa `ParameterResolutionException: No ParameterResolver registered for parameter [java.lang.String arg0]`; luego restaura `@ParameterizedTest`.
 
 ---
 
@@ -487,8 +451,6 @@ BUILD SUCCESSFUL in 8s
 **Para ir más allá:** consulta la documentación oficial de [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv6-assertthrows

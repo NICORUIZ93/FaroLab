@@ -31,14 +31,6 @@ flowchart LR
   API -->|"200 / Timeout / 500"| Seal["ResultadoRed (Exito / Cancelado / Error)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `connectTimeout` | Limita la espera al abrir conexión TCP con el servidor | Una IP inaccesible bloquea el intento decenas de segundos |
-| `receiveTimeout` | Corta la petición si el backend aceptó TCP pero tarda en responder | Endpoints colgados nunca devuelven el control al usuario |
-| `http://10.0.2.2:8080` | Alias de red que apunta desde emulador Android hacia `localhost` del host | Usar `localhost` en Android apunta al propio teléfono y falla |
-
 **Dependencia en `pubspec.yaml` y configuración base de `Dio`:**
 
 ```yaml
@@ -74,8 +66,9 @@ No issues found! (ran in 4.0s)
 
 #### Comprueba que funciona
 
-1. Instala `dio 5.11.1` en `aurora_app` y verifica `No issues found!`.
-2. **Rompe y comprueba · 2 min:** en `test/aurora_m6_dio_test.dart`, reduce `receiveTimeout` a `10 ms` frente a un `HttpServer` que demora `250 ms` y confirma el salto automático a `ErrorRed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** en `test/aurora_m6_dio_test.dart`, reduce `receiveTimeout` a `10 ms` frente a un `HttpServer` que demora `250 ms` y confirma el salto automático a `ErrorRed`.
 
 ---
 
@@ -92,14 +85,6 @@ Un **`InterceptorsWrapper`** intercepta cada petición en **`onRequest`**, consu
 ```animacion
 fl06-interceptor-auth
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `InterceptorsWrapper(onRequest: ...)` | Centraliza cabeceras comunes antes de cada petición | Habría que duplicar `Options(headers: ...)` en decenas de métodos |
-| `handler.next(options)` | Entrega los headers modificados a la pila HTTP para continuar | Olvidar llamar `handler.next` congela para siempre la petición |
-| `obtenerToken()` como callback | Lee el token actualizado en cada llamada tras login o refresh | Un valor fijo capturado al arranque quedaría obsoleto |
 
 **Archivo completo `lib/data/dio_client.dart`:**
 
@@ -169,14 +154,6 @@ Un **`factory ProductoDto.fromJson`** valida explícitamente cada campo en la fr
 fl06-from-json-seguro
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `factory ProductoDto.fromJson` | Valida tipos y rangos al recibir JSON crudo | Fallos de contrato explotarían dentro de los widgets visuales |
-| `FormatException` descriptiva | Señala exactamente qué campo vino corrupto o faltante | Depurar respuestas malformadas en producción lleva horas |
-| `aDominio()` | Separa el contrato HTTP externo del modelo de negocio `Producto` | Cambios de nombres JSON obligarían a editar todas las pantallas |
-
 **Archivo real `lib/data/producto_dto.dart`:**
 
 ```dart
@@ -245,13 +222,6 @@ El repositorio debe capturar **`DioException`** y devolver un tipo sellado **`Re
 fl06-dio-exception-cancel
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `sealed class ResultadoRed<T>` | Obliga a la UI a contemplar éxito, cancelación silenciosa y error | Excepciones sin controlar llegarían crudas hasta `Widget.build` |
-| `DioExceptionType.cancel` -> `CanceladoRed` | Distingue una cancelación voluntaria de un fallo real | El usuario vería mensajes de error al salir rápido de una vista |
-| `test(...)` puro con `HttpServer` | Abre sockets loopback reales (a diferencia de `testWidgets` que bloquea HTTP) | Pruebas de red falsas con mocks no detectan errores reales de timeout |
 
 <details>
 <summary>Red de seguridad: lib/data/catalogo_repository.dart y test/aurora_m6_dio_test.dart completos</summary>
@@ -414,19 +384,18 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m6_dio_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
-3. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
+2. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl6-dio
 pregunta: ¿Qué paquete popular hace peticiones HTTP con interceptores y manejo de errores en Flutter?
 texto: Dio
+texto: package:dio
 pista: Cliente HTTP muy usado.
 paso: El cliente básico es limitado para interceptores y timeouts.
 paso: Dio añade interceptores, timeouts y manejo de errores cómodo.

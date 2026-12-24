@@ -200,8 +200,6 @@ Un compañero conectó el cátodo del Zener a tierra y el ánodo a \(+V_o\) espe
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m6-led
 pregunta: Un LED (caída \(2\ \text{V}\)) con resistencia de \(220\ \Omega\) desde \(5\ \text{V}\). Corriente \((5-2)/220\)?

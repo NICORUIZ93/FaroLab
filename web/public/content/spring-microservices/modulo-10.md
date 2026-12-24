@@ -93,9 +93,9 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Verifica que `event_id` es `PRIMARY KEY` en `eventos_procesados`.
-2. Confirma que no haces un `SELECT` previo separado para decidir si insertas.
-3. **Si no ves eso:** usa `JdbcClient` con `INSERT INTO eventos_procesados (event_id) VALUES (:id) ON CONFLICT DO NOTHING` y lee el entero de filas afectadas (`update()`).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** usa `JdbcClient` con `INSERT INTO eventos_procesados (event_id) VALUES (:id) ON CONFLICT DO NOTHING` y lee el entero de filas afectadas (`update()`).
 
 ---
 
@@ -209,9 +209,10 @@ curl -s -X POST http://localhost:8080/pagos/eventos \
 
 #### Comprueba que funciona
 
-1. Lanza el segundo `curl` cinco veces seguidas. **Debes ver:** `totalCobros` permanece clavado en `1` y `motivo` devuelve `"DUPLICADO_IGNORADO"`.
-2. Cambia ahora `"eventId": "evt-9002"` y lanza el `curl`. **Debes ver:** `procesado: true` y `totalCobros: 2`.
-3. **Si no ves eso:** revisa que comparas por `eventId` y que el JSON enviado coincide con los nombres de campos del `record` de entrada.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia ahora `"eventId": "evt-9002"` y lanza el `curl`. **Debes ver:** `procesado: true` y `totalCobros: 2`.
+2. **Si no ves eso:** revisa que comparas por `eventId` y que el JSON enviado coincide con los nombres de campos del `record` de entrada.
 
 ---
 
@@ -296,10 +297,7 @@ curl -s -X POST http://localhost:8080/pagos/eventos \
 
 **Para ir más allá:** consulta el artículo clásico de patrones de mensajería [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms10-idempotente

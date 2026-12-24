@@ -165,16 +165,6 @@ tras borrar: noEncontrado
 
 Guardar dos veces **no** crea dos elementos: la segunda vez actualiza. Y pedir lo que no existe produce un error que tu código puede distinguir (`noEncontrado`) de un fallo del sistema.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `kSecClassGenericPassword` | Dice que es una contraseña o token genérico | El sistema no sabe qué tipo de elemento buscas |
-| `kSecAttrService` y `kSecAttrAccount` | Identifican el elemento (qué servicio, qué cuenta) | Se mezclan secretos de distintas cosas |
-| `SecItemUpdate` antes de `SecItemAdd` | Cambia sin duplicar | Un segundo alta falla con «duplicado» |
-| `kSecMatchLimitOne` | Pide un solo resultado | La búsqueda devuelve una lista |
-| `OSStatus` | Dice qué pasó | No distingues «no existe» de «sin permiso» |
-
 **Ejemplo 3 · Por qué `UserDefaults` no sirve para un secreto**
 
 `ruta-seguridad/Sources/Ruta/main.swift`
@@ -245,9 +235,9 @@ El mismo secreto es invisible desde otro servicio. En un iPhone, además, otra *
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `guardado`, `leído: secreto-abc` y `borrado`.
-2. Ejecuta el Ejemplo 3. Debes ver: `1` en la lectura de `UserDefaults` y `0` en la del llavero.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `otro servicio: noEncontrado`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `otro servicio: noEncontrado`.
 
 **Si no ves eso:** si `swift run` dice que no encuentra `Llavero`, revisa que el archivo esté en `Sources/Ruta`. Si el sistema pide permiso para usar el llavero, el programa se quedará esperando: cancela con Ctrl+C y borra el elemento con la aplicación Acceso a Llaveros; un error `-34018` indica que falta un permiso propio de apps firmadas y no ocurre con este programa de terminal.
 
@@ -409,16 +399,6 @@ huella coincide, respuesta: ok
 
 Con la huella correcta la conexión se acepta y llega la respuesta. La huella se calculó con `openssl` sobre el mismo certificado; en una app se escribiría una vez en el código.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `URLSessionDelegate` | Recibe el desafío de confianza del servidor | La app solo usa la validación del sistema |
-| `SecTrustCopyCertificateChain` | Obtiene el certificado que presenta el servidor | No hay nada que comparar |
-| `SHA256` del certificado | Huella única del certificado | No se puede comparar con un valor corto |
-| `.cancelAuthenticationChallenge` | Corta la conexión si no coincide | Se habla con un intermediario sin saberlo |
-| `Sendable` en el delegado | Permite usarlo desde varias tareas | El compilador de Swift 6 lo rechaza |
-
 **Ejemplo 3 · Rompe: una huella equivocada**
 
 ```bash
@@ -464,9 +444,9 @@ El archivo es válido, pero la regla local detecta que desactiva ATS por complet
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `huella coincide, respuesta: ok`.
-2. Ejecuta el Ejemplo 3. Debes ver: `conexión cancelada:` seguido de un código de error.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `ATS apagado: no lo publiques así`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `ATS apagado: no lo publiques así`.
 
 **Si no ves eso:** si el Ejemplo 2 dice que no se pudo conectar, el servidor no arrancó: ejecuta `curl -sk -m 5 https://127.0.0.1:8443` y revisa que Python 3 esté instalado y que otro servidor anterior no siga ocupando el puerto 8443 (`lsof -nP -iTCP:8443`). Si la huella no coincide aunque usas la correcta, regeneraste `cert.pem` después de calcularla: calcula la huella otra vez.
 
@@ -547,16 +527,6 @@ marca-tresb: entró marta@ejemplo.com sin marcar
 
 Con `.private` el correo se lee como `<private>`. Sin ninguna marca, en este Mac el mismo correo **se ve completo**: el valor por defecto de un texto depende de cómo se lea el registro, así que no te apoyes en él. Marca `.private` lo que identifique a alguien y `.public` solo lo que no.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `subsystem` | Agrupa los mensajes de tu app | No puedes filtrar tus mensajes entre miles |
-| `category` | Separa áreas (red, sesión…) | Todo mezclado |
-| Nivel (`notice`, `error`…) | Indica la gravedad | No se distingue lo importante |
-| `privacy: .public` / `.private` | Dice qué dato puede verse y cuál no | Dependes del valor por defecto, que en este Mac dejó ver un correo |
-| `log show` | Lee el registro después | El rastro no sirve para investigar |
-
 **Ejemplo 3 · MetricKit: la interfaz existe, los informes no se fabrican**
 
 `ruta-seguridad/Sources/Ruta/main.swift`
@@ -616,9 +586,9 @@ El mensaje salió por pantalla y desapareció: el registro del sistema no tiene 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `marca-dos: la sincronización falló` y una línea `marca-uno` con `reintento 2 de 5`.
-2. Ejecuta el Ejemplo 2. Debes ver: `marca-tres: entró <private> con 3 permisos` y, en la línea `marca-tresb`, el correo sin marcar.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `0` en la última línea.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `0` en la última línea.
 
 **Si no ves eso:** si `log show` no devuelve nada, espera un par de segundos y repite: el sistema escribe el registro con un pequeño retraso. Si ves `log: too many arguments`, estás llamando a un comando interno de `zsh`: usa la ruta completa `/usr/bin/log`.
 
@@ -884,16 +854,6 @@ Test run with 2 tests in 0 suites passed
 
 Con dos fallos seguidos la cola espera 1 y 2 segundos y al tercer intento envía. Con un servidor que nunca responde se rinde tras cinco intentos y **conserva** la operación, para intentarlo más tarde. Como el reloj es falso, la prueba no espera de verdad.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Cola persistente | No perder lo hecho sin conexión | Un cierre de la app borra las operaciones pendientes |
-| `Retroceso` | Espacia los reintentos | Un servidor caído recibe cientos de peticiones por segundo |
-| `maxIntentos` | Evita bloquear la cola para siempre | Un fallo permanente la detiene |
-| `Operacion.id` | Clave de idempotencia | El servidor no distingue un reintento de una operación nueva |
-| Reloj inyectado (`dormir`) | Probar sin esperar | Las pruebas tardan segundos o minutos |
-
 **Ejemplo 3 · Idempotencia: la respuesta se pierde y no se duplica**
 
 `ruta-sync/Tests/SincronizacionTests/Pruebas.swift`
@@ -1014,18 +974,15 @@ Las dos operaciones pendientes estaban en el archivo cuando se creó la segunda 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `Test run with 2 tests` y `passed`.
-2. Ejecuta el Ejemplo 3. Debes ver: `Test run with 1 test` y `passed`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `failed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `failed`.
 
 **Si no ves eso:** si `swift test` falla al compilar con «cannot find 'Esperas'», falta el archivo `Dobles.swift` en `Tests/SincronizacionTests`. Si los números de pruebas no coinciden, revisa que en `Pruebas.swift` solo estén las pruebas del ejemplo que ejecutas (el archivo se reemplaza en cada ejemplo).
 
 **Para ir más allá:** [Almacenar claves en el llavero](https://developer.apple.com/documentation/security/keychain-services) · [Mitigar ataques de intermediario con certificados](https://developer.apple.com/documentation/security/preventing-insecure-network-connections) · [Registro unificado](https://developer.apple.com/documentation/os/logging) · [MetricKit](https://developer.apple.com/documentation/metrickit)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io12-keychain

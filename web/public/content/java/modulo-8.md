@@ -24,14 +24,6 @@ j08-jdbc-conexion
 
 [Laboratorio visual interactivo: Anatomía de JDBC y transacciones](/visuals/temas/java/modulo-17-jdbc-transaccion.html)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `com.h2database:h2:2.5.252` | Aporta el driver JDBC real en tiempo de ejecución | `DriverManager.getConnection` lanza `No suitable driver found` |
-| `try (Connection conn = ...)` | Cierra `ResultSet`, `Statement` y `Connection` en orden inverso incluso ante fallos | Agotas las conexiones permitidas por la BD bajo carga o errores |
-| `DB_CLOSE_DELAY=-1` (en H2 en memoria) | Mantiene viva la BD en memoria mientras exista el proceso JVM | H2 destruye tablas y filas al cerrar la primera conexión |
-
 **Archivo — `build.gradle.kts` mínimo para JDBC con H2 2.5 y conexión segura:**
 
 ```kotlin
@@ -69,9 +61,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea el proyecto `tienda-datos` con la dependencia `com.h2database:h2:2.5.252`.
-2. Ejecuta `gradle runJdbc` y comprueba que la tabla `productos` se crea con la restricción `CHECK (stock >= 0)`.
-3. **Rompe y comprueba · 2 min:** quita `;DB_CLOSE_DELAY=-1` de la URL H2, abre dos `try (Connection ...)` consecutivos creando la tabla en el primero y haciendo `SELECT` en el segundo; verifica el error `Table "PRODUCTOS" not found` antes de restaurar `;DB_CLOSE_DELAY=-1`.
+2. **Rompe y comprueba · 2 min:** quita `;DB_CLOSE_DELAY=-1` de la URL H2, abre dos `try (Connection ...)` consecutivos creando la tabla en el primero y haciendo `SELECT` en el segundo; verifica el error `Table "PRODUCTOS" not found` antes de restaurar `;DB_CLOSE_DELAY=-1`.
 
 ---
 
@@ -98,13 +91,7 @@ flowchart LR
   Prep --> Safe["Busca SKU literal -> encontrado=false"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Marcador `?` en SQL | Separa la gramática SQL de los datos del usuario | La base de datos interpreta comillas y operadores como comandos |
-| `ps.setString(1, sku)` / `ps.setInt(...)` | Envía tipo y longitud exactos al driver JDBC | Riesgo de conversión ambigua o inyección |
-| `executeQuery()` vs `executeUpdate()` | `SELECT` devuelve cursor `ResultSet`; `INSERT/UPDATE/DELETE` devuelve conteo de filas | Error SQL en tiempo de ejecución si llamas al método equivocado |
+- **`executeQuery()` vs `executeUpdate()`:** `SELECT` devuelve cursor `ResultSet`; `INSERT/UPDATE/DELETE` devuelve conteo de filas.
 
 **Comparación real incluida en `DemoJdbcTienda.java`:**
 
@@ -130,9 +117,9 @@ PreparedStatement con '?': encontrado=false
 
 #### Comprueba que funciona
 
-1. Observa en la salida que la consulta concatenada expuso ambos productos (`filas=2`) ante el texto `' OR '1'='1`.
-2. Comprueba que `buscarPorSku` usando `PreparedStatement` devolvió `encontrado=false`.
-3. **Rompe y comprueba · 2 min:** pasa `"CAF-001' OR '1'='1"` a `buscarPorSku` y confirma que el `PreparedStatement` sigue devolviendo `encontrado=false` porque busca un SKU literal con comillas.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `"CAF-001' OR '1'='1"` a `buscarPorSku` y confirma que el `PreparedStatement` sigue devolviendo `encontrado=false` porque busca un SKU literal con comillas.
 
 ---
 
@@ -149,14 +136,6 @@ El resto de la aplicación nunca ve un `ResultSet` ni conoce el nombre de las co
 ```animacion
 j08-jdbc-dao
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `record Producto(...)` | Transporta una fila inmutable fuera del DAO sin dependencias de `java.sql` | Acoplarías controladores o servicios al ciclo de vida de `ResultSet` |
-| `Optional<Producto>` | Expresa explícitamente que un SKU puede no existir en la tabla | Devolver `null` provoca `NullPointerException` en el llamador |
-| `mapearLista(ResultSet rs)` | Reutiliza en un único helper la conversión de columnas SQL a Java | Duplicarías `rs.getString(...)` en cada consulta del DAO |
 
 **Mapeo limpio dentro de `ProductoDao`:**
 
@@ -214,14 +193,6 @@ flowchart TD
   Op2 -->|"Falla sin stock"| Rb["catch -> conn.rollback() (CAF-001 vuelve a 5)"]
   Op2 -->|"Ambas OK"| Cm["conn.commit() (cambios confirmados)"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `conn.setAutoCommit(false)` | Agrupa múltiples sentencias SQL en una única unidad atómica | Cada `executeUpdate()` queda grabado aunque el siguiente paso falle |
-| `conn.rollback()` en `catch` | Revierte la BD al estado exacto previo al inicio de la transacción | Quedan escrituras a medias (`CAF-001` descontado sin pedido) |
-| `finally { conn.setAutoCommit(...) }` | Devuelve la conexión en su estado original si proviene de un pool | Siguientes usuarios de la conexión heredarían transacciones abiertas |
 
 **Archivo completo en `Red de seguridad` — `DemoJdbcTienda.java`:**
 
@@ -379,9 +350,9 @@ CAF-001 tras rollback (debe seguir en 5): Producto[sku=CAF-001, nombre=Café de 
 
 #### Comprueba que funciona
 
-1. Observa cómo tras fallar `PAN-002 (pedido=99)`, la consulta posterior confirma que `CAF-001` volvió intacto a `stock=5`.
-2. Revisa que `conn.setAutoCommit(autoCommitOriginal)` se ejecuta siempre en `finally`.
-3. **Rompe y comprueba · 2 min:** comenta temporalmente `conn.rollback();` dentro del `catch`, vuelve a ejecutar `gradle runJdbc` y comprueba cómo `CAF-001` queda en `stock=3` a pesar del error en `PAN-002`. Restaura `conn.rollback();`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** comenta temporalmente `conn.rollback();` dentro del `catch`, vuelve a ejecutar `gradle runJdbc` y comprueba cómo `CAF-001` queda en `stock=3` a pesar del error en `PAN-002`. Restaura `conn.rollback();`.
 
 ---
 
@@ -399,14 +370,6 @@ Con `AND stock >= ?` dentro del propio `UPDATE`, evitas condiciones de carrera (
 j08-jdbc-h2-vivo
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `WHERE sku = ? AND stock >= ?` | Valida y descuenta en una única operación atómica del motor SQL | Dos sesiones concurrentes podrían leer `stock=2` y dejarlo en negativo |
-| `if (actualizadas == 0) throw ...` | Detecta que el SKU no existe o no tuvo stock suficiente | La transacción seguiría y confirmaría un descuento inexistente |
-| `CHECK (stock >= 0)` | Última barrera en el esquema DDL contra datos corruptos | Un bug externo o manual podría insertar saldos negativos en BD |
-
 ```bash
 gradle runJdbc
 ```
@@ -418,9 +381,10 @@ PAN-002 tras commit válido (debe bajar a 1): Producto[sku=PAN-002, nombre=Pan d
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Verifica las dos últimas líneas de `gradle runJdbc`: tras el pedido válido `(CAF-001: 2, PAN-002: 1)`, los saldos quedan exactamente en `3` y `1`.
-2. Prueba cambiar el segundo pedido a `PAN-002` con `2` unidades (quedando justo `0` disponibles) y valida que `CHECK (stock >= 0)` lo acepta.
-3. **Rompe y comprueba · 2 min:** intenta insertar un producto inicial con stock `-1` en `inicializarEsquemaYDatos` y confirma que H2 rechaza la fila lanzando `Check constraint violation`. Restaura el valor positivo.
+2. **Rompe y comprueba · 2 min:** intenta insertar un producto inicial con stock `-1` en `inicializarEsquemaYDatos` y confirma que H2 rechaza la fila lanzando `Check constraint violation`. Restaura el valor positivo.
 
 ---
 
@@ -452,12 +416,13 @@ BUILD SUCCESSFUL
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: jv8-prepared
 pregunta: ¿Qué previene el ataque de SQL Injection al pasar datos a una consulta?
 texto: PreparedStatement
+texto: consultas parametrizadas
+texto: consultas preparadas
+texto: prepared statements
 pista: Lo contrario de concatenar texto en el SQL.
 paso: Concatenar la entrada del usuario en el SQL permite inyección.
 paso: PreparedStatement envía los datos como parámetros separados, no como SQL.

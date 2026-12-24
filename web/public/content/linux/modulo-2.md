@@ -239,8 +239,6 @@ Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borra
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm2-grep
 pregunta: ¿Qué comando busca líneas que coinciden con un patrón?

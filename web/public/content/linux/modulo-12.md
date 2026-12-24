@@ -112,8 +112,6 @@ En el **Módulo 13** cierras el curso: la suite operativa completa que junta log
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm12-mac
 pregunta: SELinux y AppArmor implementan…

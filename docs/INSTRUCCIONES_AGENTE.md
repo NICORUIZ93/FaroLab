@@ -10,7 +10,7 @@ Aplica el [estándar vigente](ESTANDAR.md), lee primero el [contexto maestro de 
 4. Aplica las 10 reglas de `ESTANDAR.md` en cada módulo migrado:
    - **Evidencia visual real** al inicio de `#### Ejemplos` (`./figures/<nombre>.png`, inspeccionada visualmente).
    - **Código Vivo (`animacion`)** con paso 1 *Error típico* → pasos siguientes *Solución consciente*, registrado en `animation-names.ts`, `animations.ts` y `codigo-vivo-model.spec.ts`.
-   - **Tabla *Entiende cada pieza antes de programar*** (`Pieza | Por qué existe | Qué se rompe si la quitas`).
+   - **Sin repetir:** no hay tabla «Entiende cada pieza»; ver el punto 3 de `ESTANDAR.md`.
    - **Código largo (≥ 45 líneas)** dentro de `<details><summary>Red de seguridad: comparar con el archivo completo — …</summary>…</details>`.
    - **100 % código comentado con intención** explicando el *porqué* de cada pieza y **herramientas corporativas reales** del stack (Reglas 9 y 10).
    - **Diagramas Mermaid a color** validados con el parser real de Mermaid 11 (etiquetas entre comillas dobles).

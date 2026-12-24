@@ -2,7 +2,6 @@
 
 **Sigues con:** [Módulo 1: Muestreo, retención ZOH y función de transferencia discreta G(z)](/curso/control-2/1).
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -24,7 +23,6 @@ flowchart LR
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#mate)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
-
 
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña álgebra matricial (`algebra-lineal`) ni Bode/Nyquist continuo (`control-1`).

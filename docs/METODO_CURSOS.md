@@ -39,7 +39,6 @@ En cada ejemplo, el último paso tiene el código completo: escríbelo en tu apl
 <nombre-de-la-animacion>
 ```
 
-Más ejemplos, de a un escalón:
 
 ```pasos
 titulo: Ejemplo 1 · <qué se hace>
@@ -141,7 +140,7 @@ $ node ejemplo.js
 - **Resultado real**: lo que de verdad se vio al ejecutarlo (Playwright para la página, la terminal para la salida). En `resultado`, los botones y campos se escriben como `<button>` e `<input value="...">`: la página los dibuja como dibujos (no son clicables). Usa `<h1>` si la página lo tiene.
 - De 1 a 3 ejemplos por tema, subiendo de a un escalón: el primero es el más simple posible y cada uno agrega UNA cosa. Si el tema es un error, un ejemplo muestra el código con el error y la `salida` real del error, y el siguiente el arreglo con su resultado.
 - **Ya no se usan bloques `pasos`** en «Ejemplos» (el validador los rechaza ahora). Si un ejemplo es un procedimiento sin código (instalar algo), usa una lista numerada normal de Markdown (`1.`, `2.`…) y, si hay comandos, un bloque `salida` con lo que se ve en la terminal.
-- Deja la línea «Más ejemplos, de a un escalón:» antes del primer ejemplo escrito.
+- No uses frases de relleno antes de los ejemplos.
 
 ### Las animaciones de código vivo
 

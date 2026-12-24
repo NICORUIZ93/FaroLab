@@ -36,16 +36,6 @@ dk04-volumen
 
 ![Captura real: dos contenedores efímeros escriben pedidos en el volumen aurora-datos y un tercero los lee todos](./figures/m04-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker volume create` | Crea un espacio de datos que no depende de ningún contenedor | Los datos viven en la capa escribible y mueren con el contenedor |
-| `-v nombre:/ruta` | Conecta el volumen a una carpeta del contenedor | El programa escribe en su capa escribible, no en el volumen |
-| `docker volume rm` | Borra los datos cuando ya no los quieres | Los volúmenes huérfanos ocupan disco para siempre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Sin volumen, los datos mueren**
 
 ```bash
@@ -101,9 +91,10 @@ DRIVER    VOLUME NAME
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Repite el ejemplo 2 y agrega un tercer pedido; luego léelos todos con otro contenedor.
-2. Ejecuta `docker volume ls` y encuentra `aurora-datos` en la lista.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el nombre del volumen al leer. Ejecuta `docker run --rm -v aurora-dato:/datos alpine:3.25 cat /datos/pedidos.txt` (sin la `s`). Verás `No such file or directory`, y `docker volume ls` mostrará un volumen nuevo, vacío, llamado `aurora-dato`: `-v` crea el volumen si no existe, sin avisar. Bórralo con `docker volume rm aurora-dato`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el nombre del volumen al leer. Ejecuta `docker run --rm -v aurora-dato:/datos alpine:3.25 cat /datos/pedidos.txt` (sin la `s`). Verás `No such file or directory`, y `docker volume ls` mostrará un volumen nuevo, vacío, llamado `aurora-dato`: `-v` crea el volumen si no existe, sin avisar. Bórralo con `docker volume rm aurora-dato`.
 
 **Si no ves eso:** si `docker volume rm` responde `volume is in use`, algún contenedor (aunque esté detenido) todavía lo tiene conectado: búscalo con `docker ps -a --filter volume=aurora-datos` y bórralo primero.
 
@@ -131,16 +122,6 @@ dk04-postgres
 ```
 
 ![Captura real: después de borrar el contenedor aurora-db, uno nuevo con el mismo volumen sigue mostrando los tres productos](./figures/m04-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `-v aurora-pg:/var/lib/postgresql` | Guarda la base fuera del contenedor | Borrar o actualizar el contenedor borra la base |
-| `POSTGRES_PASSWORD` | La imagen exige una contraseña para el administrador | El contenedor termina con `Database is uninitialized and superuser password is not specified` |
-| `pg_isready` | Espera a que el servidor acepte conexiones | `psql` falla si lo llamas mientras PostgreSQL todavía arranca |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Arrancar PostgreSQL con su volumen**
 
@@ -254,16 +235,6 @@ dk04-bind
 
 ![Captura real: la página servida por Nginx cambia en cuanto se edita sitio/index.html en el computador, sin reiniciar el contenedor](./figures/m04-tema3-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Ruta absoluta (`"$PWD/sitio"`) | Le dice a Docker que es una carpeta tuya y no un volumen | `sitio:/…` crea un volumen llamado `sitio`, vacío |
-| `:ro` | El contenedor solo puede leer tus archivos | Un proceso del contenedor podría borrar o cambiar tu código |
-| `--mount` | Sintaxis explícita que falla si la carpeta no existe | `-v` crea una carpeta vacía y el error se nota tarde |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Editar en vivo**
 
 `sitio/index.html`
@@ -335,9 +306,10 @@ Con `--mount`, Docker se niega a arrancar porque la carpeta no existe, y no crea
 
 #### Comprueba que funciona
 
-1. Arranca `aurora-web` con el bind mount, abre `http://localhost:8080` y cambia el texto de `sitio/index.html` desde tu editor: al recargar, el navegador muestra el cambio.
-2. Crea un archivo nuevo, `sitio/contacto.html`, y ábrelo en `http://localhost:8080/contacto.html` sin tocar el contenedor.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas la ruta absoluta. Borra el contenedor y arráncalo con `-v sitio:/usr/share/nginx/html:ro` (sin `$PWD/`). `curl -s http://localhost:8080/` muestra la página de **bienvenida de Nginx**, no la tuya, y `docker volume ls` tiene un volumen nuevo llamado `sitio`: Docker entendió un volumen y lo llenó con lo que traía la imagen en esa carpeta. Bórralo todo con `docker rm -f aurora-web && docker volume rm sitio`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Crea un archivo nuevo, `sitio/contacto.html`, y ábrelo en `http://localhost:8080/contacto.html` sin tocar el contenedor.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas la ruta absoluta. Borra el contenedor y arráncalo con `-v sitio:/usr/share/nginx/html:ro` (sin `$PWD/`). `curl -s http://localhost:8080/` muestra la página de **bienvenida de Nginx**, no la tuya, y `docker volume ls` tiene un volumen nuevo llamado `sitio`: Docker entendió un volumen y lo llenó con lo que traía la imagen en esa carpeta. Bórralo todo con `docker rm -f aurora-web && docker volume rm sitio`.
 
 **Si no ves eso:** en Windows, ejecuta los comandos desde WSL o PowerShell y usa `${PWD}`; en `cmd` es `%cd%`. Si Docker Desktop pregunta si compartir la carpeta, acepta.
 
@@ -366,16 +338,6 @@ dk04-respaldo
 ```
 
 ![Captura real: el respaldo pg_dump de la tienda restaurado en un volumen nuevo devuelve los mismos tres productos](./figures/m04-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--tmpfs /tmp` | Escritura en memoria que nunca toca el disco | Datos temporales o sensibles quedan escritos en la capa del contenedor |
-| Contenedor con `tar` | Un volumen solo se lee bien desde un contenedor | No tienes cómo sacar los datos del volumen a un archivo |
-| `pg_dump` | Respaldo consistente con la base encendida | Un `tar` de una base en uso puede restaurarse corrupta |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · tmpfs vive en la memoria**
 
@@ -443,18 +405,16 @@ COPY public.productos (id, nombre, precio) FROM stdin;
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y confirma que `/tmp` es `tmpfs` de 16 MB.
-2. Haz el respaldo con `pg_dump` y abre `respaldos/tienda.sql` en tu editor: busca la tabla `productos` y sus datos.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si llenas el tmpfs. Ejecuta `docker run --rm --tmpfs /tmp:size=1m alpine:3.25 dd if=/dev/zero of=/tmp/lleno bs=1M count=5`. Falla con `No space left on device`: el límite de `size` protege la memoria de tu máquina. Sube `count` a 1 y funciona.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Haz el respaldo con `pg_dump` y abre `respaldos/tienda.sql` en tu editor: busca la tabla `productos` y sus datos.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si llenas el tmpfs. Ejecuta `docker run --rm --tmpfs /tmp:size=1m alpine:3.25 dd if=/dev/zero of=/tmp/lleno bs=1M count=5`. Falla con `No space left on device`: el límite de `size` protege la memoria de tu máquina. Sube `count` a 1 y funciona.
 
 **Si no ves eso:** si `tar` dice `Permission denied` al escribir en `respaldos`, en Linux crea la carpeta tú (`mkdir -p respaldos`) antes de ejecutar el contenedor, para que tenga tus permisos.
 
 **Para ir más allá:** [Volúmenes](https://docs.docker.com/engine/storage/volumes/) · [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk4-volumen

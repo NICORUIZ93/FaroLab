@@ -34,8 +34,6 @@ flowchart LR
 cc18-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Todos los archivos del proyecto**
 
 ```salida
@@ -114,8 +112,6 @@ Tres módulos, cada paquete en su lugar. Los archivos de `src/main` son exactame
 cc18-recorrido
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Arrancar**
 
 ```salida
@@ -165,12 +161,11 @@ Cada petición pasó por el adaptador web, un puerto de entrada, `PedidoService`
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew :adapters:bootRun`. Debes ver: `> Task :domain:compileJava`, `> Task :application:compileJava`, `> Task :adapters:bootRun`, `Tomcat started on port 8080 (http)` y `Started RepartoApplication`.
-2. En otra terminal envía los cuatro `curl` del ejemplo 2 (crear, consultar, asignar y entregar), usando tu id. Debes ver: el estado pasar por `"estado":"CREADO"`, `"estado":"ASIGNADO"` y `"estado":"ENTREGADO"`.
-3. Mira la terminal de `bootRun`. Debes ver: `Aviso para Ana Gómez: Tu pedido fue entregado en Calle 80 # 15-20, Bogotá`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal envía los cuatro `curl` del ejemplo 2 (crear, consultar, asignar y entregar), usando tu id. Debes ver: el estado pasar por `"estado":"CREADO"`, `"estado":"ASIGNADO"` y `"estado":"ENTREGADO"`.
 
 **Si no ves eso:** si `./gradlew bootRun` sin el prefijo `:adapters:` no hace nada útil, es lo esperado: la aplicación vive en el módulo `adapters`. Si el aviso no sale en el log, arrancaste con la propiedad de `mensajes.py` → arranca sin `--args`. Si un `curl` responde `404`, el id no es el que te devolvió el primer `curl`.
-
 
 ### Tema 3: Las reglas del ciclo vistas desde HTTP · Intermedio · 15 min
 
@@ -187,8 +182,6 @@ Cada petición pasó por el adaptador web, un puerto de entrada, `PedidoService`
 ```animacion
 cc18-reglas-http
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Entregar sin conductor**
 
@@ -240,13 +233,11 @@ El conductor en blanco se rechaza; con `Carlos Ruiz` pasa a `ASIGNADO`; una segu
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con la aplicación encendida, crea un pedido y, sin asignar conductor, envía `curl -si -X POST .../entrega`. Debes ver: `HTTP/1.1 422` y `{"detail":"Solo se entrega un pedido ASIGNADO; este está CREADO","status":422,"title":"Unprocessable Content"}`.
-2. Con el mismo pedido, asigna un conductor en blanco (`{"conductor":"  "}`). Debes ver: `HTTP/1.1 422` y `"detail":"El conductor es obligatorio"`.
-3. Asigna `Carlos Ruiz` dos veces. Debes ver: la primera vez `"estado":"ASIGNADO"`, y la segunda `HTTP/1.1 422` con `"detail":"Solo se asigna conductor a un pedido CREADO; este está ASIGNADO"`.
-4. Consulta `curl -si localhost:8080/pedidos/00000000-0000-0000-0000-000000000001`. Debes ver: `HTTP/1.1 404` y `"detail":"No existe el pedido 00000000-0000-0000-0000-000000000001"`.
 
 **Si no ves eso:** si alguna regla responde `500` en vez de `422`, el dominio lanza otra excepción que no es `ReglaDeNegocioException` → revísalo en `Pedido.java`. Si el conductor en blanco queda asignado, `asignarConductor` revisa `null` pero no `isBlank()`.
-
 
 ### Tema 4: Todas las pruebas en verde · Básico · 10 min
 
@@ -263,8 +254,6 @@ El conductor en blanco se rechaza; con `Carlos Ruiz` pasa a `ASIGNADO`; una segu
 ```animacion
 cc18-pruebas-verde
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · ./gradlew test**
 
@@ -303,11 +292,11 @@ BUILD SUCCESSFUL in 22s
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `docker info`. Debes ver: la información del servidor de Docker, sin un error de conexión. `PedidoPostgresTest` lo necesita.
-2. Ejecuta `./gradlew test` en la raíz del proyecto. Debes ver: 25 líneas en `PASSED`, de `ArquitecturaTest > elDominioNoConoceANadie PASSED` a `PedidoTest > unPedidoNuevoNaceCreadoYConSuTarifa() PASSED`, y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si solo falla `PedidoPostgresTest`, Docker está apagado → enciéndelo y repite. Si aparecen menos de 25 líneas, falta algún archivo de prueba del capítulo 17 o quedó en `src/main` en vez de `src/test`. Si `PedidoControllerTest` falla con `No qualifying bean`, le falta un `@MockitoBean`.
-
 
 ### Tema 5: El error más común: la hexagonal de mentira · Intermedio · 15 min
 
@@ -324,8 +313,6 @@ BUILD SUCCESSFUL in 22s
 ```animacion
 cc18-hexagonal-mentira
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cuatro capas y ninguna regla**
 
@@ -418,8 +405,6 @@ Se guardó un pedido imposible. En Reparto, el mismo pedido choca con `Pedido.cr
 cc18-capas-pasan-datos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Cuatro records iguales**
 
 `Mapeos.java`
@@ -499,8 +484,6 @@ Ocho cambios para un dato que nadie transforma.
 ```animacion
 cc18-cuando-no
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las ciudades, en tres archivos**
 
@@ -609,16 +592,13 @@ Si mañana Reparto decide que una ciudad con pedidos sin entregar no se puede de
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `Ciudad.java`, `CiudadRepository.java` y `CiudadController.java` en `adapters/src/main/java/co/reparto/pedidos/ciudades/`, arranca con `./gradlew :adapters:bootRun` y crea Bogotá y Medellín con los dos `curl` del ejemplo. Debes ver: `{"activa":true,"id":1,"nombre":"Bogotá"}` y `{"activa":true,"id":2,"nombre":"Medellín"}`.
-2. Ejecuta `curl -s localhost:8080/ciudades`. Debes ver: `[{"activa":true,"id":1,"nombre":"Bogotá"},{"activa":true,"id":2,"nombre":"Medellín"}]`.
-3. Ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED`. Un CRUD simple sin hexágono no rompe la arquitectura.
 
 **Si no ves eso:** si el `POST /ciudades` responde `404`, no reiniciaste `bootRun` después de guardar los archivos, o quedaron fuera del paquete `co.reparto.pedidos`. Si los ids no empiezan en 1, ya habías creado ciudades antes en esa misma ejecución: reinicia la aplicación y repite.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc18-mentira

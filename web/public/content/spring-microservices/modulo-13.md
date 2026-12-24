@@ -31,8 +31,6 @@ flowchart LR
 ms12-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida: seis archivos .jar**
 
 Empaqueta todos los servicios con `./gradlew bootJar` y mira lo que quedó:
@@ -51,8 +49,9 @@ Cada `.jar` es un servicio completo. Hoy los arrancas a mano; al final del capí
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En la carpeta `reparto-ms` ejecuta `./gradlew bootJar`. Debes ver: `BUILD SUCCESSFUL`.
-2. Ejecuta `ls -1 */build/libs/*.jar`. Debes ver: seis líneas, entre ellas `pedidos-service/build/libs/pedidos-service-0.0.1-SNAPSHOT.jar` y `gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar`.
 
 **Si no ves eso:** si `ls` dice que no hay archivos, no estás en la carpeta raíz `reparto-ms` (entra con `cd reparto-ms`) o `bootJar` falló: lee el primer error en rojo. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
 
@@ -71,8 +70,6 @@ Cada `.jar` es un servicio completo. Hoy los arrancas a mano; al final del capí
 ```animacion
 ms12-imagen
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La imagen de conductores-service**
 
@@ -180,9 +177,10 @@ Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una s
 
 #### Comprueba que funciona
 
-1. Guarda `conductores-service/Dockerfile` y ejecuta `docker build -t reparto/conductores-service:0.0.1 conductores-service`. Debes ver: una línea que termina en `naming to docker.io/reparto/conductores-service:0.0.1 done`.
-2. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
-3. Copia el `Dockerfile` a las otras cinco carpetas, construye con el `for` del ejemplo 3 y ejecuta `docker image ls 'reparto/*'`. Debes ver: seis imágenes con la etiqueta `0.0.1`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
+2. Copia el `Dockerfile` a las otras cinco carpetas, construye con el `for` del ejemplo 3 y ejecuta `docker image ls 'reparto/*'`. Debes ver: seis imágenes con la etiqueta `0.0.1`.
 
 **Si no ves eso:** si el paso `COPY build/libs/*-SNAPSHOT.jar` falla, falta el `.jar` de ese servicio: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse a Docker, está apagado: ábrelo y repite.
 
@@ -201,8 +199,6 @@ Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una s
 ```animacion
 ms12-compose
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Diez contenedores con un comando**
 
@@ -375,10 +371,9 @@ Nada de esto corre en tu computador directamente: todo son contenedores hablánd
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `compose.yaml` y ejecuta `docker compose up -d`. Debes ver: diez líneas `Container reparto-ms-…-1 Started`.
-2. Espera un minuto y ejecuta `curl -s -H 'Accept: application/json' localhost:8761/eureka/apps | grep -o '"app":"[A-Z-]*"'`. Debes ver: cuatro líneas, entre ellas `"app":"PEDIDOS-SERVICE"` y `"app":"GATEWAY"`.
-3. Crea el conductor y el pedido del ejemplo 2 y asígnalo. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
-4. Ejecuta `docker compose logs notificaciones-service | grep -i pedido | tail -3`. Debes ver: `Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20`.
 
 **Si no ves eso:** si `up` se queja de que un puerto ya está ocupado, todavía tienes un servicio abierto con `java -jar`: ciérralo. Si el gateway responde `503`, el servicio aún no aparece en Eureka: espera 30 segundos y repite. Si un contenedor dice `Exited`, mira por qué con `docker compose logs <servicio>`.
 
@@ -397,8 +392,6 @@ Nada de esto corre en tu computador directamente: todo son contenedores hablánd
 ```animacion
 ms12-variables
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Qué variables recibió pedidos-service**
 
@@ -459,9 +452,9 @@ conductores-service-1  | Caused by: java.net.ConnectException: Connection refuse
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose exec pedidos-service env | grep -E '^(SPRING|EUREKA)_' | sort`. Debes ver: cuatro variables, entre ellas `SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:19092`.
-2. Ejecuta `docker compose logs pedidos-service | grep 'Database: jdbc'`. Debes ver: `Database: jdbc:postgresql://postgres-pedidos:5432/pedidos`.
-3. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
 
 **Si no ves eso:** si `exec` dice que el servicio no está corriendo, el contenedor se cayó: mira `docker compose logs pedidos-service`. Si la variable no aparece, quedó mal sangrada en `compose.yaml`: debe ir debajo de `environment:`, con dos espacios más.
 
@@ -480,8 +473,6 @@ conductores-service-1  | Caused by: java.net.ConnectException: Connection refuse
 ```animacion
 ms12-healthcheck
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El problema: encendido no es listo**
 
@@ -693,10 +684,7 @@ $ curl -s localhost:8081/actuator/info
 
 #### Comprueba que funciona
 
-1. Con el `compose.yaml` del tema 3 ejecuta `curl -s -o /dev/null -w '%{http_code}\n' localhost:8081/actuator/info`. Debes ver: `404`.
-2. Guarda el `compose.yaml` con los `healthcheck`, ejecuta `docker compose down` y luego `docker compose up -d`. Debes ver: líneas `Waiting`, después `Container reparto-ms-config-server-1 Healthy` y al final los cuatro servicios `Started`.
-3. Espera un minuto y ejecuta `curl -s localhost:8081/actuator/info`. Debes ver: `{"entorno":"desarrollo","soporte":"soporte-pedidos@reparto.co","sistema":"reparto-ms"}`.
-4. Ejecuta `docker compose ps --format 'table {{.Service}}\t{{.Status}}'`. Debes ver: `(healthy)` en `config-server`, `eureka-server`, `kafka` y las dos bases.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `up` se queda en `Waiting` y termina diciendo que una dependencia no quedó sana, el `test` del healthcheck está mal escrito: revisa el usuario de `pg_isready` y el puerto de `/dev/tcp/localhost/…`. Si `info` sigue en 404, no hiciste `down` antes del `up`.
 
@@ -715,8 +703,6 @@ $ curl -s localhost:8081/actuator/info
 ```animacion
 ms12-error-base
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -821,8 +807,6 @@ Ahora Compose enciende la base, espera su `Healthy` y solo entonces arranca el s
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms13-compose

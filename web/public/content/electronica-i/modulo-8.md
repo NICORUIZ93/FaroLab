@@ -151,8 +151,6 @@ Un alumno incluyó la fuente DC \(+V_{CC}\) activa en el circuito de pequeña se
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m8-gm
 pregunta: BJT en pequeña señal con \(I_C=1\ \text{mA}\) y \(V_T=25\ \text{mV}\). Transconductancia \(g_m=I_C/V_T\)?

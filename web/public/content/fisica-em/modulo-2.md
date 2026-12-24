@@ -224,8 +224,6 @@ Los problemas de este capítulo empiezan en la **página 89 del PDF**; respuesta
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-potencial
 pregunta: Potencial de \(Q=1\ \mu\text{C}\) a \(r=1\ \text{m}\) (\(k=9\times10^9\)): \(V=kQ/r\). ¿Cuánto (V)?

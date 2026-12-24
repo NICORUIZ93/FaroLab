@@ -81,18 +81,6 @@ fl07-funcion
 
 ![Captura real: se comprime handler.py, se crea la función saludo y se invoca con un nombre; la respuesta es el JSON que devolvió el código](./figures/m07-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `.zip` con el código | Es lo que Lambda ejecuta | No hay nada que correr |
-| Runtime | Dice con qué lenguaje se ejecuta | Lambda no sabe cómo leer el código |
-| Handler | Marca el punto de entrada | `Handler not found` al invocar |
-| Rol | Los permisos de la función | Lambda rechaza crear la función |
-| Evento y contexto | Datos de entrada e información de la ejecución | La función no sabe qué hacer |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El código de la función**
 
 Un archivo Python con una función que recibe un `evento`, saluda al `nombre` que traiga y devuelve un diccionario:
@@ -183,18 +171,6 @@ fl07-configuracion
 ```
 
 ![Captura real: una función con variable ENTORNO que cambia de dev a prod, y una función que falla con ZeroDivisionError y deja FunctionError Unhandled](./figures/m07-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Variables de entorno | Cambian el comportamiento sin cambiar código | Habría que editar el código por entorno |
-| Memoria | Fija recursos y velocidad | Pocas funciones intensivas se ejecutan a tiempo |
-| Timeout | Evita funciones colgadas | Una función con un bucle infinito gastaría sin parar |
-| `FunctionError` | Dice si el código falló | Creerías que funcionó porque el estado es 200 |
-| Registros | Muestran qué hizo la función | No hay manera de depurar |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una función configurable**
 
@@ -289,9 +265,10 @@ El resultado viene en base64 (por eso el `base64 -d`). En el módulo 9 veremos l
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea una función que lea la variable `SALUDO` y la devuelva.
-2. Cambia su valor con `update-function-configuration` y comprueba que la respuesta cambia sin editar el código.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pones `--timeout 1` y la función hace una pausa de 3 segundos (`import time; time.sleep(3)`). Lambda corta la ejecución y `FunctionError` aparece con un mensaje de tiempo agotado (*Task timed out*). Compruébalo y mira `respuesta.json`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pones `--timeout 1` y la función hace una pausa de 3 segundos (`import time; time.sleep(3)`). Lambda corta la ejecución y `FunctionError` aparece con un mensaje de tiempo agotado (*Task timed out*). Compruébalo y mira `respuesta.json`.
 
 **Si no ves eso:** si `FunctionError` aparece vacío (`None`) pero esperabas un error, tu código no lanzó la excepción: revisa que el handler apunte al archivo correcto; si `base64 -d` imprime basura, quitaste `--output text` o el `--query LogResult`.
 
@@ -315,17 +292,6 @@ fl07-versiones
 ```
 
 ![Captura real: se publica la versión 1, el alias estable apunta a ella, se cambia el código y se publica la 2; el alias se mueve y se puede regresar](./figures/m07-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `$LATEST` | La versión en la que trabajas | No puedes editar mientras otros usan la función |
-| Versión publicada | Foto que no cambia | Un cambio afecta a todos de inmediato |
-| Alias | Nombre estable que se mueve entre versiones | Todos los clientes deben actualizar a qué versión llaman |
-| Retroceso | Mover el alias atrás | Corregir un error exige otro despliegue |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Publicar una versión y crear un alias**
 
@@ -407,9 +373,10 @@ El retroceso tardó un solo comando. `202` significa «aceptado»: la función c
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Publica una versión de tu función `despedida`, crea un alias `prod` que apunte a ella.
-2. Cambia el código, actualiza `$LATEST` y comprueba que `prod` no cambió.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear un alias con un nombre que ya existe. Lambda responde `ResourceConflictException`: para moverlo se usa `update-alias`, no `create-alias`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear un alias con un nombre que ya existe. Lambda responde `ResourceConflictException`: para moverlo se usa `update-alias`, no `create-alias`.
 
 **Si no ves eso:** si tras `update-function-code` la invocación devuelve el código viejo, la actualización aún no terminó: espera a que `LastUpdateStatus` sea `Successful` (el bucle del ejemplo 2 lo hace); si `invoke ...:estable` dice `ResourceNotFoundException`, el alias no existe (revisa con `list-aliases`).
 
@@ -431,17 +398,6 @@ fl07-disparadores
 ```
 
 ![Captura real: un mensaje en la cola trabajos dispara la función, que lo imprime en sus registros; y una URL de función responde a una petición HTTP](./figures/m07-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Mapeo de origen de eventos | Conecta una cola con una función | Tendrías que programar el sondeo de la cola |
-| Lote (`batch-size`) | Procesa varios mensajes por invocación | Una invocación por mensaje, más lento y caro |
-| URL de función | Da una dirección HTTP a la función | La función solo se invoca con la CLI o el SDK |
-| `statusCode` y `body` | Controlan el estado, las cabeceras y el cuerpo de la respuesta web | Solo puedes devolver 200 con cuerpo JSON |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Conectar una cola a una función**
 
@@ -527,18 +483,16 @@ La función es ahora una **API web**: `?nombre=Ana` llega al evento como `queryS
 
 #### Comprueba que funciona
 
-1. Envía tres mensajes a la cola `trabajos` y comprueba en los registros de `registro` que se procesaron.
-2. Añade un parámetro `apellido` a `web.py`, actualiza el código y comprueba que la URL lo usa.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la función de una URL devuelve solo un texto (`return "hola"`) en lugar del diccionario con `statusCode`. La URL responde `200` y el cuerpo es `"hola"` tal cual, con sus comillas: Lambda lo acepta, pero **pierdes el control** del código de estado, de las cabeceras y del tipo de contenido. Compruébalo con `curl -i`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Añade un parámetro `apellido` a `web.py`, actualiza el código y comprueba que la URL lo usa.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la función de una URL devuelve solo un texto (`return "hola"`) en lugar del diccionario con `statusCode`. La URL responde `200` y el cuerpo es `"hola"` tal cual, con sus comillas: Lambda lo acepta, pero **pierdes el control** del código de estado, de las cabeceras y del tipo de contenido. Compruébalo con `curl -i`.
 
 **Si no ves eso:** si el mensaje no se procesa, comprueba con `list-event-source-mappings` que el mapeo está `Enabled` y que apunta a la cola correcta; si `curl` tarda mucho la primera vez, es el arranque en frío de la función; si `curl` no resuelve el nombre de la URL, tu sistema no resuelve `*.localhost`: usa `curl --resolve` o prueba con `aws lambda invoke` pasando un evento con `queryStringParameters`.
 
 **Para ir más allá:** [Guía de Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Versiones y alias](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html) · [Lambda con SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [URLs de funciones](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl7-lambda

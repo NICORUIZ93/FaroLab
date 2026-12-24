@@ -36,16 +36,6 @@ km06-namespaces
 
 ![Captura real: los namespaces dev y staging tienen cada uno su Deployment api con el mismo nombre, el contexto cambia de namespace por defecto y al borrar dev desaparece todo lo que contenía](./figures/m06-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Namespace | Separa nombres, permisos y cuotas | Todos los equipos se pisan en un solo espacio |
-| `-n` / `--namespace` | Elige el namespace del comando | El comando actúa en el namespace por defecto, quizá el equivocado |
-| `set-context --namespace` | Cambia el namespace por defecto | Hay que repetir `-n` en cada comando |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El mismo nombre en dos namespaces**
 
 `organizar/entornos.yaml`
@@ -157,16 +147,6 @@ km06-etiquetas
 ```
 
 ![Captura real: cuatro Pods con etiquetas recomendadas filtrados con selectores por igualdad, por conjunto y por existencia de clave, y la anotación del repositorio leída con jsonpath](./figures/m06-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Etiquetas recomendadas | Un vocabulario común para personas y herramientas | Cada equipo inventa nombres y nada se puede filtrar en conjunto |
-| Selector por conjunto | Elegir entre varios valores en una sola consulta | Hay que repetir la consulta por cada valor |
-| Anotación | Información que no sirve para seleccionar | Se meten datos largos en etiquetas, que tienen límite de 63 caracteres |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pods bien etiquetados**
 
@@ -315,15 +295,8 @@ km06-cuota
 
 ![Captura real: la cuota del namespace equipo-pagos muestra 2 de 3 Pods usados, el cuarto Pod se rechaza por exceeded quota y uno sin requests se rechaza por no declararlos](./figures/m06-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `hard.pods` | Techo de cantidad de Pods | Un error de escalado crea cientos de Pods |
-| `hard.requests.memory` | Techo de memoria reservada por el equipo | Un equipo reserva el clúster entero |
-| `kubectl describe quota` | Muestra lo usado frente al techo | No sabes cuánto margen te queda |
-
-Más ejemplos, de a un escalón:
+- **`hard.pods`:** techo de cantidad de Pods.
+- **`hard.requests.memory`:** techo de memoria reservada por el equipo.
 
 **Ejemplo 1 · La cuota del equipo de pagos**
 
@@ -442,16 +415,6 @@ km06-limitrange
 
 ![Captura real: el Pod sin resources recibe 100m y 64Mi de request y 128Mi de límite de la LimitRange, y un Pod que pide 2Gi de límite se rechaza por superar el máximo de 512Mi](./figures/m06-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `defaultRequest` | Todo contenedor reserva algo razonable | Pods sin `requests` que la cuota rechaza o que el scheduler no puede ubicar bien |
-| `default` | Todo contenedor tiene límite de memoria | Una fuga se come el nodo |
-| `max` | Ningún contenedor pide más de lo razonable | Un error de tipeo (`20Gi` por `2Gi`) bloquea la cuota entera |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La LimitRange del equipo de pagos**
 
 `organizar/limites.yaml`
@@ -523,10 +486,7 @@ Tres Pods (los dos `pago` y `sin-requests`) y su memoria reservada sumada, inclu
 
 **Para ir más allá:** [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) · [Etiquetas y selectores](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Etiquetas recomendadas](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/) · [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) · [LimitRange](https://kubernetes.io/docs/concepts/policy/limit-range/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s6-namespace

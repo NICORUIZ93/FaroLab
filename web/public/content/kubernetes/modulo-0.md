@@ -47,17 +47,6 @@ km00-que-es
 
 ![Captura real: kubectl version muestra el cliente y el servidor 1.37, cluster-info la dirección del plano de control y get nodes un nodo Ready con rol control-plane](./figures/m00-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `kube-apiserver` | Único punto de entrada al clúster; valida y guarda lo que pides | Nada se puede consultar ni cambiar |
-| `etcd` | Guarda el estado deseado de forma fiable | El clúster olvida qué debía correr |
-| Controladores | Comparan lo deseado con lo actual y lo corrigen | Un contenedor que muere se queda muerto |
-| `kubelet` | Ejecuta los Pods en cada nodo | El nodo no arranca nada aunque el plano de control lo pida |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Hablar con el clúster**
 
 `kubectl version` muestra la versión de `kubectl` (cliente) y la del clúster (servidor). Si el servidor no aparece, `kubectl` no logra conectarse.
@@ -146,16 +135,6 @@ km00-cluster
 
 ![Captura real: kubectl get pods -n kube-system lista coredns, metrics-server y local-path-provisioner en Running, y kubectl api-resources muestra los tipos de objetos del clúster](./figures/m00-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `coredns` | El DNS interno: los servicios se encuentran por nombre | Las aplicaciones no se encuentran entre sí (capítulo 3) |
-| `metrics-server` | Mide CPU y memoria de Pods y nodos | `kubectl top` y el autoescalado no funcionan (capítulo 14) |
-| `local-path-provisioner` | Crea discos para los Pods que los piden | Los volúmenes persistentes se quedan esperando (capítulo 7) |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los Pods del sistema**
 
 ```bash
@@ -211,9 +190,10 @@ DESCRIPTION:
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea tu clúster con la opción de tu sistema y ejecuta `kubectl get nodes`: un nodo `Ready`.
-2. Ejecuta `kubectl get pods -n kube-system` y confirma que `coredns` está `Running`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides un tipo de objeto que no existe. Ejecuta `kubectl get pizzas`: responde `the server doesn't have a resource type "pizzas"`. La API solo conoce los tipos que lista `api-resources` (en el capítulo 18 verás cómo las herramientas agregan tipos nuevos).
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pides un tipo de objeto que no existe. Ejecuta `kubectl get pizzas`: responde `the server doesn't have a resource type "pizzas"`. La API solo conoce los tipos que lista `api-resources` (en el capítulo 18 verás cómo las herramientas agregan tipos nuevos).
 
 **Si no ves eso:** en Docker Desktop, si Kubernetes se queda en «Starting» varios minutos, usa **Settings → Kubernetes → Reset Kubernetes Cluster**. Con k3d, si `k3d cluster create` falla, revisa que Docker esté corriendo (`docker ps`).
 
@@ -240,16 +220,6 @@ km00-primer-despliegue
 ```
 
 ![Captura real: kubectl create deployment hola crea el Deployment, el Pod queda Running y curl a través de kubectl port-forward recibe la página de Nginx](./figures/m00-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `kubectl create deployment` | Declara «quiero esta imagen corriendo» | Nada corre en el clúster |
-| `kubectl rollout status` | Espera a que el despliegue esté listo | Pruebas contra un Pod que aún no arrancó |
-| `kubectl port-forward` | Túnel temporal desde tu máquina hasta el Pod | No puedes probar el Pod desde tu navegador |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el despliegue y esperar**
 
@@ -314,9 +284,9 @@ Los eventos cuentan la historia del Pod: `Scheduled` (el scheduler eligió nodo)
 
 #### Comprueba que funciona
 
-1. Despliega `hola`, abre el `port-forward` y mira la página de Nginx en el navegador.
-2. Ejecuta `kubectl describe pod -l app=hola` completo y lee la sección `Events` del final.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con una imagen que no existe. Ejecuta `kubectl create deployment roto --image=nginx:9.99-no-existe` y, tras 20 segundos, `kubectl get pods -l app=roto`: el estado es `ErrImagePull` o `ImagePullBackOff` (Kubernetes reintenta con esperas cada vez más largas). Bórralo con `kubectl delete deployment roto`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa con una imagen que no existe. Ejecuta `kubectl create deployment roto --image=nginx:9.99-no-existe` y, tras 20 segundos, `kubectl get pods -l app=roto`: el estado es `ErrImagePull` o `ImagePullBackOff` (Kubernetes reintenta con esperas cada vez más largas). Bórralo con `kubectl delete deployment roto`.
 
 **Si no ves eso:** si el Pod se queda en `Pending`, mira `kubectl describe pod -l app=hola`: en la sección `Events` el scheduler explica por qué no encontró nodo (por ejemplo, falta de memoria en el clúster).
 
@@ -339,16 +309,6 @@ km00-reconciliacion
 ```
 
 ![Captura real: tras borrar el Pod hola aparece otro con nombre distinto en Running, y kubectl apply del manifiesto deja el Deployment en 3 réplicas listas](./figures/m00-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Réplicas declaradas | Kubernetes sabe cuántos Pods deben existir | Un Pod que muere no se reemplaza |
-| Manifiesto YAML | El estado deseado queda escrito y versionado | Nadie sabe qué comandos se ejecutaron para llegar aquí |
-| `kubectl apply` | Aplica solo las diferencias, todas las veces que haga falta | Hay que borrar y recrear para cambiar algo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Borrar el Pod y ver el reemplazo**
 
@@ -439,10 +399,7 @@ No resources found in default namespace.
 
 **Para ir más allá:** [Conceptos de Kubernetes](https://kubernetes.io/es/docs/concepts/) · [Componentes del clúster](https://kubernetes.io/docs/concepts/overview/components/) · [Instalar kubectl](https://kubernetes.io/docs/tasks/tools/) · [k3d](https://k3d.io/) · [kind](https://kind.sigs.k8s.io/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s0-que

@@ -154,9 +154,10 @@ El último comando se presentó como un teléfono con una sola opción. Ninguna 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver `HTTP/1.0 200 OK` y los dos productos.
-2. Ejecuta el Ejemplo 2. Los códigos deben ser 200, 401, 404 y 200.
-3. Rompe y comprueba: envía un cuerpo que no es JSON con `curl -s -d 'hola' http://127.0.0.1:8021/entrar`. La conexión se corta sin respuesta: nadie previó esa entrada, y eso es justo lo que busca quien audita.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Los códigos deben ser 200, 401, 404 y 200.
+2. Rompe y comprueba: envía un cuerpo que no es JSON con `curl -s -d 'hola' http://127.0.0.1:8021/entrar`. La conexión se corta sin respuesta: nadie previó esa entrada, y eso es justo lo que busca quien audita.
 
 **Si no ves eso:** si `curl` no conecta, la tienda no arrancó: ejecútala sin `> /dev/null` y lee el error. Si el puerto está ocupado, usa otro número.
 
@@ -221,9 +222,9 @@ Las dos primeras respuestas rechazan la cookie falsa y la inventada. Solo la lla
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. El servidor inseguro debe creerte que eres `luis`.
-2. Ejecuta el Ejemplo 2. Debes ver dos rechazos y al final `{"usuario": "ana"}`.
-3. Rompe y comprueba: guarda la cookie de `ana`, reinicia la tienda segura y úsala otra vez. Falla, porque las sesiones vivían en memoria. Así funciona también cerrar una sesión: se borra en el servidor, no solo en el navegador.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: guarda la cookie de `ana`, reinicia la tienda segura y úsala otra vez. Falla, porque las sesiones vivían en memoria. Así funciona también cerrar una sesión: se borra en el servidor, no solo en el navegador.
 
 **Si no ves eso:** si el último comando dice que inicies sesión, mira `informes/cabeceras.txt`: la entrada falló y no hay cookie.
 
@@ -336,17 +337,16 @@ PASA  rechaza productos inexistentes
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. El segundo pedido debe quedar en `"total": 1`.
-2. Ejecuta el Ejemplo 2. El total debe ser 950000 en los dos pedidos.
-3. Rompe y comprueba: en `tienda.py` quita `HttpOnly;` de la cookie segura, reinicia y corre la prueba. Esa línea pasa a `FALLA`: el error se descubre antes de publicar. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. El total debe ser 950000 en los dos pedidos.
+2. Rompe y comprueba: en `tienda.py` quita `HttpOnly;` de la cookie segura, reinicia y corre la prueba. Esa línea pasa a `FALLA`: el error se descubre antes de publicar. Restaura el valor.
 
 **Si no ves eso:** si la prueba se queda esperando, la tienda no está en marcha: vuelve a arrancar las dos como en el Tema 1.
 
 **Para ir más allá:** [HTTP en MDN](https://developer.mozilla.org/es/docs/Web/HTTP) · [Manejo de sesiones (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [Cookies seguras (MDN)](https://developer.mozilla.org/es/docs/Web/HTTP/Cookies)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy2-httponly

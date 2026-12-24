@@ -250,8 +250,6 @@ Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm3-chmod
 pregunta: ¿Qué comando cambia los permisos de un archivo?

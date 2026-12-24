@@ -37,16 +37,6 @@ dk01-estados
 
 ![Captura real: docker ps -a muestra el mismo contenedor «aurora-web» pasando por Created, Up y Exited (0)](./figures/m01-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker create` | Prepara el contenedor sin arrancarlo | Nada se rompe: `run` lo hace por ti, pero no puedes revisarlo antes de encenderlo |
-| `docker ps -a` | `ps` solo muestra los encendidos; `-a` muestra todos | Los contenedores detenidos parecen haber desaparecido |
-| Código de salida | Dice si el proceso terminó bien (0) o con error | No sabes si un contenedor `Exited` falló o simplemente acabó |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear sin arrancar**
 
 ```bash
@@ -137,16 +127,6 @@ dk01-mirar-adentro
 
 ![Captura real: docker exec abre una consola dentro de aurora-web y ps muestra el proceso maestro de Nginx con PID 1 y sus trabajadores](./figures/m01-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker logs` | Muestra lo que el proceso imprimió | Depuras a ciegas: no ves el error con el que se cayó |
-| `docker exec` | Corre un comando dentro de un contenedor vivo | Tendrías que crear otro contenedor, que no ve los archivos del primero |
-| `inspect --format` | Saca un dato exacto de la configuración | Buscas a ojo en cientos de líneas de JSON |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los registros de Nginx**
 
 Arrancamos Nginx limpio, le hacemos dos peticiones (una a una página que no existe) y leemos el registro.
@@ -209,9 +189,10 @@ Comando: ["nginx","-g","daemon off;"] · Puertos: {"80/tcp":[{"HostIp":"","HostP
 
 #### Comprueba que funciona
 
-1. Recarga `http://localhost:8080` en el navegador tres veces y ejecuta `docker logs --tail 3 aurora-web`: deben salir tres líneas `GET /`.
-2. Abre una consola adentro con `docker exec -it aurora-web sh`, ejecuta `ps` y sal con `exit`. Luego `docker ps --filter name=aurora-web`: el contenedor sigue `Up`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si haces `exec` en un contenedor detenido. Ejecuta `docker stop aurora-web` y luego `docker exec aurora-web ls`. Verás `Error response from daemon: container … is not running`: `exec` necesita un proceso principal vivo donde meterse. Arráncalo con `docker start aurora-web` y vuelve a funcionar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre una consola adentro con `docker exec -it aurora-web sh`, ejecuta `ps` y sal con `exit`. Luego `docker ps --filter name=aurora-web`: el contenedor sigue `Up`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si haces `exec` en un contenedor detenido. Ejecuta `docker stop aurora-web` y luego `docker exec aurora-web ls`. Verás `Error response from daemon: container … is not running`: `exec` necesita un proceso principal vivo donde meterse. Arráncalo con `docker start aurora-web` y vuelve a funcionar.
 
 **Si no ves eso:** si `docker exec -it aurora-web bash` dice `exec: "bash": executable file not found in $PATH`, esa imagen no trae `bash` (las imágenes Alpine solo traen `sh`). Usa `sh`.
 
@@ -239,16 +220,6 @@ dk01-cp-diff
 ```
 
 ![Captura real: docker diff aurora-web marca con C la página index.html cambiada y con A la configuración copiada](./figures/m01-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker cp` hacia adentro | Mete un archivo sin reconstruir la imagen | Tendrías que pegar el contenido con `exec` y `echo` |
-| `docker cp` hacia afuera | Saca reportes y configuraciones para revisarlos | El archivo se pierde al borrar el contenedor |
-| `docker diff` | Muestra lo que cambió frente a la imagen | No sabes qué perderás al borrar el contenedor |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Meter una página nueva**
 
@@ -313,9 +284,9 @@ A /usr/share/nginx/html/ofertas.html
 
 #### Comprueba que funciona
 
-1. Copia `ofertas.html` y ábrela en `http://localhost:8080/ofertas.html`.
-2. Ejecuta `docker diff aurora-web` y encuentra la línea `A /usr/share/nginx/html/ofertas.html`.
-3. **Rompe y comprueba · 2 min:** predice si la página sobrevive a un contenedor nuevo. Ejecuta `docker rm -f aurora-web`, vuelve a crearlo con el mismo `docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine` y pide `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/ofertas.html`. Responde `404`: el contenedor nuevo arrancó limpio desde la imagen. Por eso los cambios a mano no sirven para producción.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice si la página sobrevive a un contenedor nuevo. Ejecuta `docker rm -f aurora-web`, vuelve a crearlo con el mismo `docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine` y pide `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/ofertas.html`. Responde `404`: el contenedor nuevo arrancó limpio desde la imagen. Por eso los cambios a mano no sirven para producción.
 
 **Si no ves eso:** si `docker cp` dice `Could not find the file … in container`, revisa la ruta de adentro con `docker exec aurora-web ls /ruta`: debe ser absoluta y existir.
 
@@ -350,16 +321,6 @@ dk01-reinicio
 ```
 
 ![Captura real: un contenedor con --restart on-failure:3 se reinicia tres veces y queda Exited (1) con RestartCount 3](./figures/m01-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--restart unless-stopped` | Revive el servidor cuando se cae o se reinicia la máquina | Tras un corte de luz el sitio queda caído hasta que alguien lo arranque |
-| `on-failure:3` | Reintenta un número limitado de veces | Un programa roto se reiniciaría para siempre |
-| `prune` | Borra en bloque lo que ya no se usa | El disco se llena de contenedores e imágenes viejos |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un programa que falla y se reintenta**
 
@@ -435,18 +396,16 @@ Total reclaimed space: 57.34kB
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y confirma `Reinicios: 3` en `inspect`.
-2. Ejecuta el ejemplo 2 y comprueba que, después de `kill 1`, `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080` vuelve a responder `200` sin que hagas nada.
-3. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el ejemplo 2 y comprueba que, después de `kill 1`, `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080` vuelve a responder `200` sin que hagas nada.
+2. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
 
 **Si no ves eso:** si `RestartCount` se queda en 0 en el ejemplo 1, espera unos segundos más antes del `inspect`: los reintentos llegan cada vez más espaciados.
 
 **Para ir más allá:** [Referencia de la CLI de Docker](https://docs.docker.com/reference/cli/docker/) · [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk1-logs

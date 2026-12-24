@@ -31,14 +31,6 @@ flowchart LR
   Guard -->|"Sí (return null)"| Shell["StatefulShellRoute: Catálogo / Carrito"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter pub add go_router` | Instala `go_router: ^18.2.0` como enrutador oficial declarativo | Tendrías que apilar `MaterialPageRoute` manualmente por pantalla |
-| `MaterialApp.router` | Conecta el árbol de Flutter con el `routerConfig` de `GoRouter` | Las rutas de URL y botones Atrás del navegador no responden |
-| `initialLocation: '/catalogo'` | Fija la ruta de entrada al abrir `aurora_app` | Si `/` no existe en `routes`, `GoRouter` muestra página de error |
-
 **Dependencia instalada en `pubspec.yaml` y arranque base:**
 
 ```yaml
@@ -96,14 +88,6 @@ La regla profesional es viajar solo con el identificador en la URL (**`path: 'pr
 fl04-parametros-sku
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Subruta `path: 'producto/:sku'` | Compone `/catalogo/producto/CAF-001` manteniendo botón Atrás automático | Pierdes la jerarquía padre-hijo al navegar al detalle |
-| `state.pathParameters['sku']` | Lee el segmento dinámico de URL sin depender de memoria | `state.extra as Producto` lanza `TypeError` tras recargar |
-| Búsqueda segura `.firstOrNull` | Evita crash si un usuario escribe un SKU inexistente en la URL | Un `.first` lanzaría `Bad state: No element` |
-
 **Subruta de detalle con manejo seguro de SKU ausente:**
 
 ```dart
@@ -152,14 +136,6 @@ En una app con barra inferior (*Catálogo* y *Carrito*), usar `context.go(...)` 
 fl04-stateful-shell
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `StatefulShellRoute.indexedStack` | Mantiene vivas las ramas sin desmontar widgets al alternar tabs | Se reinician contadores y scroll al salir de Catálogo |
-| `shell.currentIndex` | Resalta automáticamente la pestaña activa en `NavigationBar` | El icono seleccionado no coincidiría tras navegación programática |
-| `shell.goBranch(i, initialLocation: ...)` | Cambia de pestaña o vuelve al inicio si tocas la misma | Tocar dos veces la pestaña activa no devolvería a la raíz del tab |
-
 **Barra inferior persistente conectada al `StatefulNavigationShell`:**
 
 ```dart
@@ -196,8 +172,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_te
 
 #### Comprueba que funciona
 
-1. Sube la cantidad a `2` en `Catálogo`, cambia a `Carrito` y vuelve a `Catálogo`: el número `2` sigue ahí.
-2. **Rompe y comprueba · 2 min:** pasa `initialLocation: true` siempre en `shell.goBranch(i, initialLocation: true)` y comprueba si se reinicia la subruta abierta dentro de la pestaña.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `initialLocation: true` siempre en `shell.goBranch(i, initialLocation: true)` y comprueba si se reinicia la subruta abierta dentro de la pestaña.
 
 ---
 
@@ -214,14 +191,6 @@ Cuando el usuario no tiene sesión e intenta entrar a `/carrito`, devolvemos `'/
 ```animacion
 fl04-redirect-guard
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `redirect: (context, state)` | Intercepta toda transición antes de construir el destino | Usuarios anónimos entrarían a pantallas privadas vía URL directa |
-| `return '/login'` | Desvía de inmediato hacia inicio de sesión si falta token | Mostraría errores `401` tardíos dentro de pantallas protegidas |
-| `return null` | Indica explícitamente a `GoRouter` continuar al destino pedido | Devolver siempre la misma ruta causaría bucle infinito de redirecciones |
 
 **Archivo completo en `Red de seguridad` — `lib/router/app_router.dart` y `test/aurora_m4_router_test.dart`:**
 
@@ -437,16 +406,14 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m4_router_te
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m4_router_test.dart --reporter expanded` y verifica `00:00 +2: All tests passed!`.
-2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` (usando `AuroraBootstrapApp`) y navega directo a la URL `/?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para comprobar el *deep link* y la barra persistente de `StatefulShellRoute`.
-3. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` (usando `AuroraBootstrapApp`) y navega directo a la URL `/?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para comprobar el *deep link* y la barra persistente de `StatefulShellRoute`.
+2. **Rompe y comprueba · 2 min:** cambia el `return null;` final de `redirect` por `return '/login';` y observa el error de redirección en bucle reportado por `GoRouter`.
 
 ![Captura real de la ruta /catalogo/producto/CAF-001 en GoRouter con StatefulShellRoute](./figures/04-aurora-detalle-router.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl4-gorouter

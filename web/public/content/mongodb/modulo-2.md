@@ -102,10 +102,7 @@ Aplicando la regla al mismo pedido: líneas embebidas (rápido de leer, acotado)
 
 En el **Módulo 3** aprendes a consultar esos documentos con operadores, a traer solo los campos que necesitas (proyección) y a ordenar y paginar resultados.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo2-embebido

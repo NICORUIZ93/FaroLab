@@ -37,7 +37,6 @@ Aplicándolo dos veces: \(\boxed{\,\mathcal{L}\{f''(t)\} = s^2 F(s) - s f(0^-) -
 - Para \(F(s)=\dfrac{1}{s(s+2)}\): \(sF(s)=\dfrac{1}{s+2}\), y en \(s\to 0\) da \(\tfrac{1}{2}\).
 - Así \(f(\infty)=\tfrac{1}{2}\) sin invertir la transformada (coincide con \(f(t)=\tfrac12(1-e^{-2t})\)).
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -130,8 +129,6 @@ Un compañero aplicó el Teorema del Valor Final a un polo en \(s = +1\) obtenie
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.2–2.3.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-deriv

@@ -82,8 +82,6 @@ En el **Módulo 10** cierras el curso: cómo MongoDB sobrevive a caídas (répli
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: mo9-minimo
 pregunta: A un usuario que solo genera informes, ¿qué rol le das (mínimo privilegio)?

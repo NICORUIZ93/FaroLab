@@ -26,17 +26,6 @@ a13-deteccion
 
 ![Captura real (ejemplo 1 del tema 1), después de tocar «Sumar» tres veces: la página muestra «Sumar · Clics: 3»](./figures/m13-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Detección de cambios | Revisa la plantilla y escribe en la página lo que cambió | Cambiar un dato no cambiaría nada en pantalla |
-| `{{ clics }}` | Lugar de la plantilla que Angular compara con el valor actual | El número no se vería |
-| `(click)="sumar()"` | El evento ejecuta el método y hace revisar el componente | El botón no haría nada |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un contador con un dato normal**
 
 `clics` es un número normal, no un signal. Cada clic le suma 1.
@@ -125,10 +114,10 @@ Cualquier evento de la plantilla hace revisar el componente: el número sube o b
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Toca «Sumar» tres veces. Debes ver: «Clics: 3».
-2. Cambia al ejemplo 2, guarda, toca «Sumar» dos veces y «Restar» una. Debes ver: «Clics: 1», y el número cambia en el mismo instante de cada clic.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `(click)="sumar"`, guarda y toca «Sumar» tres veces. Debes ver: «Clics: 0» y ningún error. Sin paréntesis la plantilla solo nombra el método, no lo ejecuta. Vuelve a `(click)="sumar()"`.
+1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Toca «Sumar» tres veces. Debes ver: «Clics: 3».
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `(click)="sumar"`, guarda y toca «Sumar» tres veces. Debes ver: «Clics: 0» y ningún error. Sin paréntesis la plantilla solo nombra el método, no lo ejecuta. Vuelve a `(click)="sumar()"`.
 
 **Si no ves eso:** el botón no hace nada → el nombre en `(click)="sumar()"` no coincide con el método de la clase (mayúsculas incluidas). Sale «Clics:» sin número → en la plantilla escribiste `{{ clic }}` u otro nombre distinto de `clics`.
 
@@ -143,18 +132,6 @@ La **estrategia de detección de cambios** (`ChangeDetectionStrategy`) dice cuá
 ```animacion
 a13-onpush
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ChangeDetectionStrategy` | Dice cuándo se revisa un componente | — |
-| `OnPush` | Revisa solo tras eventos, signals, inputs o `markForCheck()` | Con el modo viejo se revisaría todo, todo el tiempo |
-| `setTimeout` | Cambia el dato más tarde, sin avisar a Angular | — |
-| El clic en «Sumar» | Evento de la plantilla: obliga a revisar el componente | El «Listo» guardado nunca se vería |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un dato que cambia con setTimeout**
 
@@ -247,9 +224,9 @@ Escribirlo o no da lo mismo en Angular 22.
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (sin `changeDetection`), guarda y abre la página. Espera 2 segundos sin tocar nada. Debes ver: «Pedido: Cargando…», aunque el `setTimeout` ya cambió el dato.
-2. Toca «Sumar». Debes ver: «Pedido: Listo» y «Clics: 1» al mismo tiempo: el clic hizo revisar el componente.
-3. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
 
 **Si no ves eso:** aparece «Listo» solo, sin tocar nada → tu proyecto viene de una versión vieja: usa zone.js (`provideZoneChangeDetection()` en `app.config.ts`) y el componente tiene `ChangeDetectionStrategy.Eager`. Crea el proyecto con `ng new` de Angular 22 (revisa la versión con `ng version`). Tocaste antes del segundo → recarga con F5 y espera los 2 segundos completos antes del clic.
 
@@ -264,18 +241,6 @@ Con **Eager** (ansioso), Angular revisa el componente cada vez que revisa la pá
 ```animacion
 a13-eager
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Componente hijo (`Aviso`) | Tiene su propia revisión, aparte de la del padre | — |
-| `ChangeDetectionStrategy.Eager` | Revisa el hijo cada vez que se revisa el padre | Sin él (OnPush), el hijo se salta |
-| `ChangeDetectionStrategy.Default` | Nombre viejo de Eager, obsoleto en Angular 22 | — |
-| `imports: [Aviso]` | Le dice a `App` que puede usar `<app-aviso />` | La línea «Pedido» no aparece |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un hijo OnPush y un botón del padre**
 
@@ -377,10 +342,9 @@ Si ves `changeDetection: ChangeDetectionStrategy.Eager` en todos los componentes
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (`aviso.ts`, `app.ts` y `app.html`), guarda, espera 2 segundos y toca «Otro botón». Debes ver: «Pedido: Cargando…» y «Otro: 1»: Angular se saltó el aviso.
-2. Cambia `aviso.ts` por el del ejemplo 2 (con `Eager`), guarda, espera 2 segundos y toca «Otro botón». Debes ver: «Pedido: Listo» y «Otro: 1».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 2 borra la línea `changeDetection: ChangeDetectionStrategy.Eager,`, guarda, espera 2 segundos y toca «Otro botón». Debes ver: «Pedido: Cargando…» y «Otro: 1»: sin esa línea el hijo vuelve al modo por defecto (OnPush) y Angular se lo salta. Vuelve a poner la línea.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 borra la línea `changeDetection: ChangeDetectionStrategy.Eager,`, guarda, espera 2 segundos y toca «Otro botón». Debes ver: «Pedido: Cargando…» y «Otro: 1»: sin esa línea el hijo vuelve al modo por defecto (OnPush) y Angular se lo salta. Vuelve a poner la línea.
 
 **Si no ves eso:** no aparece la línea «Pedido» → falta `imports: [Aviso]` en `app.ts` o el selector en `app.html` no es `<app-aviso />`. Sigue «Cargando…» con Eager → no guardaste `aviso.ts` o falta `ChangeDetectionStrategy` en su `import`.
 
@@ -395,17 +359,6 @@ Si ves `changeDetection: ChangeDetectionStrategy.Eager` en todos los componentes
 ```animacion
 a13-zoneless
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Zoneless | Angular funciona sin zone.js | — |
-| `provideZonelessChangeDetection()` | Pide el modo sin zone.js de forma explícita | Nada: los proyectos nuevos ya lo son |
-| `import { … } from '@angular/core'` | Trae la función para poder usarla en `providers` | `TS2304: Cannot find name` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Agregar provideZonelessChangeDetection()**
 
@@ -483,17 +436,6 @@ zone.js envolvía cada clic, `setTimeout` y respuesta del servidor. Tras cada un
 ```animacion
 a13-zonejs
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| zone.js | Vigilaba cada evento y avisaba a Angular para revisar toda la página | — |
-| `provideZoneChangeDetection()` | Pide el modo viejo, que necesita zone.js | En un proyecto nuevo: página en blanco y `NG0908` |
-| Signals, eventos y `markForCheck()` | Le dicen a Angular exactamente qué componente revisar | Sin ellos, la página no se actualiza |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir zone.js sin tenerlo**
 
@@ -617,18 +559,6 @@ Un dato normal (no signal) que se cambia dentro de un `setTimeout`, un `subscrib
 ```animacion
 a13-no-actualiza
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Dato normal en `setTimeout` | Cambia el valor sin avisar a Angular | — |
-| `signal(…)` y `set()` | El cambio avisa solo a Angular | La página se queda en «Cargando…» |
-| `{{ mensaje() }}` | Lee el valor del signal | Sin paréntesis sale el signal entero, no su valor |
-| `markForCheck()` | Pide la revisión a mano en código sin signals | Hay que acordarse cada vez |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: un dato normal en setTimeout**
 
@@ -754,11 +684,9 @@ A los 2,5 segundos:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, guarda, abre la página y la consola (F12). Espera 2,5 segundos. Debes ver: «Pedido: Cargando…» en la página y `mensaje vale Listo` en la consola, sin nada rojo.
-2. Cambia al ejemplo 2 (signal), guarda y espera. Debes ver: «Pedido: Listo».
-3. Prueba el ejemplo 3 (`markForCheck()`), guarda y espera. Debes ver: también «Pedido: Listo».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita los paréntesis en `app.html` (`{{ mensaje }}`) y guarda. Debes ver: en la terminal el aviso `NG8109: mensaje is a function and should be invoked: mensaje()` y en la página «Pedido: [Signal (mensaje): Cargando…]». Vuelve a `{{ mensaje() }}`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita los paréntesis en `app.html` (`{{ mensaje }}`) y guarda. Debes ver: en la terminal el aviso `NG8109: mensaje is a function and should be invoked: mensaje()` y en la página «Pedido: [Signal (mensaje): Cargando…]». Vuelve a `{{ mensaje() }}`.
 
 **Si no ves eso:** con el signal sigue «Cargando…» → en `app.html` falta el paréntesis: debe decir `{{ mensaje() }}`. En el ejemplo 3, si la terminal marca que no encuentra `ChangeDetectorRef`, agrégalo al `import` de `@angular/core`.
 

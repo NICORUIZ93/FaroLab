@@ -269,8 +269,6 @@ Resuélvelos en tu cuaderno con el PDF; los **impares tienen respuesta** desde l
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-campo
 pregunta: Campo eléctrico de una carga \(Q=1\ \mu\text{C}\) a \(r=1\ \text{m}\), con \(k=9\times10^9\). \(E=kQ/r^2\). ¿Cuánto (N/C)?

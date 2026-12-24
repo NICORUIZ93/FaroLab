@@ -107,7 +107,6 @@ cargando -> "Cargando..."   error -> "Error al cargar"   ok -> lista
 
 Según el estado, el componente pinta el indicador, el error o la lista: nunca una pantalla en blanco.
 
-
 #### Comprueba que funciona
 
 Según el estado, el componente muestra el indicador, el mensaje de error o la lista: nunca una pantalla vacía ni un error silencioso. Manejar los tres casos es lo que separa un prototipo de una app que la gente puede usar cuando la red va lenta o falla.
@@ -117,8 +116,6 @@ Según el estado, el componente muestra el indicador, el mensaje de error o la l
 En el **Módulo 5** sacas el estado del componente: cuando muchas pantallas comparten datos (un carrito, el usuario), **Redux Toolkit** los centraliza en un store.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re4-useeffect

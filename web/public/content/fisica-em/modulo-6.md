@@ -263,8 +263,6 @@ Capítulo 9 (PDF 31): desde la **página 278 del PDF**. Capítulo 10 (PDF 32): d
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-faraday
 pregunta: Un flujo magnético cambia \(6\ \text{Wb}\) en \(2\ \text{s}\). FEM inducida \(|\varepsilon|=\Delta\Phi/\Delta t\). ¿Cuánto (V)?

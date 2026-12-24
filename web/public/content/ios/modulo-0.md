@@ -135,16 +135,6 @@ línea rechazada: pesoInvalido("cero")
 línea rechazada: camposInsuficientes(2)
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `String?` en `telefono` | Dice en el tipo que puede faltar | Habría que inventar un texto vacío o un valor falso para «no hay» |
-| `guard let peso = Int(...), peso > 0` | Abre el opcional y comprueba una condición en una sola línea; si falla, sale | Un peso `cero` o ilegible seguiría adelante |
-| `throws(ErrorDeLinea)` | La función declara **qué** errores puede lanzar | Quien llama no sabría qué casos tratar |
-| `??` | Valor por defecto cuando es `nil` | Habría que escribir un `if` aparte |
-| `?.count` | Pide el largo **solo si** hay teléfono; si no, el resultado es `nil` | Un `nil` sin cuidado rompería el programa |
-
 **Ejemplo 4 · El choque de forzar un opcional**
 
 `!` le dice al compilador «confía en mí, esto no es `nil`». Si lo es, el programa se detiene:
@@ -168,9 +158,9 @@ El compilador **no avisó**: `!` lo desactiva. En la calle, esto es una aplicaci
 
 #### Comprueba que funciona
 
-1. Ejecuta el paquete con la lista de cinco líneas. Debes ver: `EN-4472 · Luis Pardo · sin teléfono (0 dígitos) · 800 g` y las líneas rechazadas `guiaInvalida("EN-44X1")`, `pesoInvalido("cero")` y `camposInsuficientes(2)`.
-2. Fíjate en la línea de Marta Rey. Debes ver: `3105550101 (10 dígitos)`.
-3. Rompe y comprueba: usa `envio.telefono!` con el primer envío (sin teléfono). Debes ver: `Unexpectedly found nil while unwrapping an Optional value`. Devuelve `??`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: usa `envio.telefono!` con el primer envío (sin teléfono). Debes ver: `Unexpectedly found nil while unwrapping an Optional value`. Devuelve `??`.
 
 **Si no ves eso:** `swift: command not found` → instala Xcode o las Herramientas de Línea de Comandos. `error: ... is not a valid executable`→ revisa que `Package.swift` apunte a `path: "Sources"` y que `main.swift` esté dentro. `typed throws` no compila → necesitas Swift 6 o posterior.
 
@@ -236,15 +226,6 @@ struct: original=Bogotá, copia=Cali
 class: camion=40, otroNombre=40, mismo objeto=true
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `struct` | Un valor que se copia al asignar | Con `class`, cambiar una dirección cambiaría la de todos los que la comparten |
-| `final class` | Una identidad compartida y sin herencia | Sin `final`, alguien podría heredar y cambiar el comportamiento |
-| `===` | Pregunta «¿es el mismo objeto?» | `==` compara contenido, no identidad |
-| `let placa` | Un dato que no cambia nunca | `var` permitiría reemplazar la placa de un camión |
-
 **Ejemplo 2 · `let` no significa lo mismo en los dos**
 
 `ruta-bodega/Sources/main.swift`
@@ -270,9 +251,10 @@ error: cannot assign to property: 'fija' is a 'let' constant
 
 #### Comprueba que funciona
 
-1. Ejecuta el primer `main.swift`. Debes ver: `struct: original=Bogotá, copia=Cali` y `class: camion=40, otroNombre=40, mismo objeto=true`.
-2. Cambia la `struct` por `class` (con un `init`). Debes ver: que `original` y `copia` ahora cambian juntos.
-3. Rompe y comprueba: el ejemplo 2 con `let fija`. Debes ver: `cannot assign to property: 'fija' is a 'let' constant`. Quita la línea de `fija.ciudad`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia la `struct` por `class` (con un `init`). Debes ver: que `original` y `copia` ahora cambian juntos.
+2. Rompe y comprueba: el ejemplo 2 con `let fija`. Debes ver: `cannot assign to property: 'fija' is a 'let' constant`. Quita la línea de `fija.ciudad`.
 
 **Si no ves eso:** `error: ... has no initializer` en la clase → una `class` necesita `init` escrito (una `struct` lo recibe gratis). `error: 'main' attribute cannot be used in a module that contains top-level code` → hay un `@main` y un `main.swift` a la vez: deja uno solo.
 
@@ -358,16 +340,6 @@ entregado, firmó L. Pardo
 fallido (nadie en casa), 2 intento(s)
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Valores asociados (`firma:`, `motivo:`) | Cada caso guarda solo los datos que le corresponden | Habría campos opcionales sueltos y combinaciones imposibles |
-| `switch` exhaustivo | El compilador comprueba que tratas todos los casos | Un estado nuevo pasaría desapercibido |
-| `protocol Describible` | Un contrato común para tipos distintos | Dos funciones casi iguales, una por tipo |
-| `extension ... : Describible` | Agrega el cumplimiento sin tocar el tipo original | Habría que editar `Envio` y `EstadoEnvio` |
-| `any Describible` | Una lista que mezcla tipos que cumplen el protocolo | La lista solo podría guardar un tipo |
-
 **Ejemplo 2 · Agregar un caso nuevo**
 
 ```bash
@@ -386,9 +358,10 @@ El compilador marcó el `switch` de `resumen` como incompleto: no se puede olvid
 
 #### Comprueba que funciona
 
-1. Ejecuta el programa. Debes ver: `EN-4472 para Luis Pardo`, `recibido en bodega`, `en ruta con Camila`, `entregado, firmó L. Pardo` y `fallido (nadie en casa), 2 intento(s)`.
-2. Cambia `.fallido(motivo:intentos:)` por `.fallido(motivo: "x")`. Debes ver: error de compilación por falta del segundo valor.
-3. Rompe y comprueba: agrega el caso `devuelto` sin tratarlo en el `switch`. Debes ver: `switch must be exhaustive`. Restaura.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `.fallido(motivo:intentos:)` por `.fallido(motivo: "x")`. Debes ver: error de compilación por falta del segundo valor.
+2. Rompe y comprueba: agrega el caso `devuelto` sin tratarlo en el `switch`. Debes ver: `switch must be exhaustive`. Restaura.
 
 **Si no ves eso:** `any Describible` no compila → necesitas Swift 5.6 o posterior (aquí 6). `value of type 'Envio' has no member 'resumen'` → falta la `extension Envio: Describible`.
 
@@ -467,16 +440,7 @@ el más pesado: EN-4476
 lista vacía: ninguno
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `filter { $0.pesoGramos > 1000 }` | Se queda con los que cumplen la condición | Un bucle con `if` y una lista auxiliar |
-| `map(\.guia)` | Convierte cada envío en su número de guía | Otro bucle |
-| `reduce(0, +)` | Suma empezando desde cero | Una variable acumuladora |
-| `Dictionary(grouping:)` | Agrupa por una clave calculada | Un diccionario armado a mano |
-| `<T, K: Comparable>` | Funciona con cualquier tipo, y exige que la clave se pueda comparar | Una función por cada tipo |
-| Resultado `T?` | La lista vacía no tiene «mayor»: devuelve `nil` | Tendrías que inventar un valor o romper |
+- **Resultado `T?`:** la lista vacía no tiene «mayor»: devuelve `nil`.
 
 **Ejemplo 2 · La restricción de los genéricos**
 
@@ -496,9 +460,9 @@ Una lista de enteros (`[Int]`) no se puede comparar con `>`, así que el compila
 
 #### Comprueba que funciona
 
-1. Ejecuta el programa. Debes ver: `más de un kilo: ["EN-4473", "EN-4476"]` y `total: 4.6 kg`.
-2. Mira los grupos. Debes ver: `con teléfono: 2` y `sin teléfono: 2`.
-3. Rompe y comprueba: usa como clave `{ [$0.pesoGramos] }`. Debes ver: `requires that '[Int]' conform to 'Comparable'`. Restaura.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: usa como clave `{ [$0.pesoGramos] }`. Debes ver: `requires that '[Int]' conform to 'Comparable'`. Restaura.
 
 **Si no ves eso:** `cannot convert value ... to closure result type` → la closure de `mayorPor` debe devolver un valor comparable. `$0` no se reconoce → la closure va **fuera** de los paréntesis (cola de la llamada) o entre llaves bien cerradas.
 
@@ -562,14 +526,6 @@ entrega sellada con S-0042
 
 El demo va dentro de una función porque `main.swift` es código global, y Swift no deja consumir un valor global (el error sería `cannot consume noncopyable stored property 'sello' that is global`). `inspeccionar` se puede llamar cuantas veces haga falta porque solo **toma prestado**. `usar()` lo **consume**: es lo último que se puede hacer con ese sello.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `~Copyable` | Prohíbe copiar el valor | Cualquiera podría duplicar el sello y usarlo dos veces |
-| `borrowing` | Mira sin quedarse con él | La función tendría que consumirlo o pedir una copia |
-| `consuming` | Entrega la propiedad y lo gasta | El sello seguiría disponible después de usarse |
-
 **Ejemplo 2 · Usarlo después de consumirlo**
 
 ```bash
@@ -603,18 +559,15 @@ restaurado
 
 #### Comprueba que funciona
 
-1. Ejecuta el primer programa. Debes ver: `largo del código: 6`, `largo otra vez: 6` y `entrega sellada con S-0042`.
-2. Llama dos veces a `usar()`. Debes ver: `consumed more than once`.
-3. Rompe y comprueba: quita `~Copyable` de `Sello` y vuelve a llamar dos veces a `usar()`. Debes ver: `entrega sellada con S-0042` impreso dos veces: sin la marca, el sello se puede duplicar. Devuélvela.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita `~Copyable` de `Sello` y vuelve a llamar dos veces a `usar()`. Debes ver: `entrega sellada con S-0042` impreso dos veces: sin la marca, el sello se puede duplicar. Devuélvela.
 
 **Si no ves eso:** `~Copyable` no se reconoce → necesitas Swift 5.9 o posterior. Un `print(sello)` directo no compila con tipos no copiables en versiones antiguas: imprime campos concretos.
 
 **Para ir más allá:** [The Swift Programming Language](https://docs.swift.org/swift-book/) · [Ownership en Swift (SE-0377 y SE-0390)](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io0-letvar

@@ -181,15 +181,7 @@ measured [Time, seconds]
 
 `measure` ejecutó el bloque varias veces y reportó cada métrica pedida. Los promedios cambian en cada máquina, por eso aquí solo se muestra **qué** se midió; en Xcode se puede fijar una línea base y que la prueba falle si el tiempo empeora.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `ContinuousClock().measure` | Cuánto tardó un bloque | Solo hay sensaciones |
-| Prueba de igualdad de resultados | Confirma que la «mejora» sigue siendo correcta | Una versión rápida pero equivocada pasa |
-| Margen amplio (`> rápido * 10`) | Tolera el ruido de la máquina | La prueba falla por una variación normal |
-| `measure` de XCTest | Repite y promedia | Un solo número puede ser ruido |
-| `measure(metrics:)` | Mide también CPU y memoria | Una versión rápida que gasta mucha memoria parece buena |
+- **`ContinuousClock().measure`:** cuánto tardó un bloque.
 
 **Ejemplo 4 · Una «optimización» que cambió el resultado**
 
@@ -231,9 +223,10 @@ La versión «rápida» habría ganado la comparación de tiempos: devuelve más
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Test run with 1 test in 0 suites passed`.
-2. Ejecuta el Ejemplo 3. Debes ver: una línea `measured [Time, seconds]` y otras para las métricas de CPU y memoria.
-3. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de igualdad. Debes ver: un fallo que compara 2000 con 4000, el valor de las dos cuentas. Restaura la versión correcta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. Debes ver: una línea `measured [Time, seconds]` y otras para las métricas de CPU y memoria.
+2. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de igualdad. Debes ver: un fallo que compara 2000 con 4000, el valor de las dos cuentas. Restaura la versión correcta.
 
 **Si no ves eso:** si el Ejemplo 2 falla con tiempos parecidos, el Mac estaba ocupado: repite la ejecución sin otros programas pesados. Si `measure` no imprime nada, filtra con `--filter RendimientoTests` como arriba.
 
@@ -430,17 +423,6 @@ La fila compila y se dibuja, pero **la prueba no ve ningún elemento de accesibi
 
 Para revisarla de verdad, en Xcode se abre el **Inspector de Accesibilidad** (menú Xcode ▸ Open Developer Tool ▸ Accessibility Inspector), se apunta al simulador y se comprueba que la fila aparece como **un** elemento con la etiqueta de arriba. Esa revisión es manual: esta lección no la ejecutó.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `.accessibilityHidden(true)` | Esconde un ícono decorativo | VoiceOver lo lee como «imagen» |
-| `.accessibilityElement(children: .ignore)` | Convierte la fila en un solo elemento | Hay que recorrer cada texto suelto |
-| `.accessibilityLabel` | El texto que se lee | Se lee cada texto interno por separado |
-| `.accessibilityAddTraits(.isButton)` | Anuncia que se puede activar | Se lee como texto |
-| Función `descripcionAccesible` | El texto se puede probar | La etiqueta queda dentro de la vista, sin pruebas |
-| Inspector de Accesibilidad | Muestra el árbol real | Nadie comprueba lo que oye una persona |
-
 **Ejemplo 3 · Un cambio que borra una palabra importante**
 
 `ruta-ios/Sources/Ruta/Accesibilidad.swift`
@@ -483,9 +465,9 @@ Para una persona que ve, el cambio es invisible; para quien usa VoiceOver, un pa
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `** TEST SUCCEEDED **` y tres líneas, la primera `Envío EN-4471, para Marta Rey, frágil, pendiente`.
-2. Ejecuta el Ejemplo 2. Debes ver: `la fila se dibuja: true` y `elementos de accesibilidad que ve la prueba: 0`.
-3. Rompe y comprueba: pon el Ejemplo 3. Debes ver: `** TEST FAILED **` y un `XCTAssertEqual failed` con las dos descripciones, sin la palabra «frágil» en la obtenida.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon el Ejemplo 3. Debes ver: `** TEST FAILED **` y un `XCTAssertEqual failed` con las dos descripciones, sin la palabra «frágil» en la obtenida.
 
 **Si no ves eso:** si `xcodebuild` no encuentra el destino, lista los simuladores con `xcrun simctl list devices available` y cambia `iPhone 17` por uno que exista. La primera ejecución tarda más porque arranca el simulador.
 
@@ -710,17 +692,6 @@ insignia en accessibility3: 44 puntos
 
 El tope funciona: pasado `xxxLarge` el texto ya no crece. Pero un tope también le quita ayuda a quien la necesita: se usa solo donde un tamaño mayor rompería la pantalla. `@ScaledMetric` hizo crecer el cuadro junto con el texto.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Fuentes del sistema | El texto crece con el tamaño elegido | El texto no responde a los ajustes |
-| `.frame(height:)` fijo | — (se evita) | El texto grande se corta |
-| `@ScaledMetric` | Un número que crece con el texto | Íconos diminutos junto a texto enorme |
-| `.dynamicTypeSize(...tope)` | Limita hasta dónde crece | Un título puede desbordar la pantalla |
-| `\.dynamicTypeSize` del entorno | Leer el tamaño elegido | No se puede cambiar la disposición |
-| `ImageRenderer` en el simulador | Probar cada tamaño sin tocar Ajustes | Probar a mano cambiando el ajuste del teléfono |
-
 **Ejemplo 4 · Medir antes de cambiar la disposición**
 
 `ruta-ios/Sources/Ruta/FilaAdaptable.swift`
@@ -789,9 +760,9 @@ Aquí la medición **desmintió** la intuición: en 260 puntos de ancho, apilar 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: cuatro tamaños con alturas crecientes, de `xSmall` a `accessibility3`.
-2. Ejecuta el Ejemplo 3. Debes ver: `con tope, en xxxLarge y en accessibility3 el alto es el mismo: true` y la insignia más grande en `accessibility3` que en `large`.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `el texto cabe: false`, con la vista de altura fija en 40 puntos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `el texto cabe: false`, con la vista de altura fija en 40 puntos.
 
 **Si no ves eso:** si las alturas son todas iguales, estás corriendo la prueba en macOS en vez del simulador: en macOS el tamaño dinámico no escala el texto, por eso estos ejemplos usan `xcodebuild` con un iPhone. Si `uiImage` es nulo, la prueba no corre en el hilo principal: marca la clase `@MainActor`.
 
@@ -1025,16 +996,6 @@ dark · contraste 3.0 · cumple 4,5: false
 
 El mismo gris pasa en modo claro y falla en el oscuro: sobre fondo casi negro, un gris oscuro desaparece. La prueba en los dos modos es lo que lo encuentra; mirar solo el modo claro, no.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `contraste(_:_:)` | Convierte «se ve bien» en un número | Cada persona opina distinto |
-| 4,5 a 1 | El mínimo recomendado para texto normal | No hay criterio para aprobar |
-| Colores semánticos | Cambian solos con el modo | Un color fijo falla en un modo |
-| `coloresDe(_:)` | Lee los colores del dibujo real | Se mide lo que el código dice, no lo que se ve |
-| Probar los dos modos | Encuentra el modo que se olvidó | Solo se revisa el que usa quien programa |
-
 **Ejemplo 4 · El área táctil de 44 puntos**
 
 `ruta-ios/Tests/RutaTests/ContrasteTests.swift`
@@ -1078,18 +1039,16 @@ Un botón que solo envuelve un ícono mide lo que el ícono mide, menos de 44 pu
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `negro sobre blanco: 21.00 a 1` y `gris #767676` cumpliendo 4,5 mientras `gris #777777` no.
-2. Ejecuta el Ejemplo 2. Debes ver: dos líneas: `light` con fondo 255 y contraste 3.4, y `dark` con fondo 0 y contraste 6.4, con el fondo y el texto cambiados de un modo al otro.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `cumple 4,5: true` en `light` y `cumple 4,5: false` en `dark`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: dos líneas: `light` con fondo 255 y contraste 3.4, y `dark` con fondo 0 y contraste 6.4, con el fondo y el texto cambiados de un modo al otro.
+2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `cumple 4,5: true` en `light` y `cumple 4,5: false` en `dark`.
 
 **Si no ves eso:** si las dos líneas del Ejemplo 2 son iguales, el modo no llegó a la vista: usa `.environment(\.colorScheme, modo)` sobre la vista completa. Si `coloresDe` devuelve nil, la imagen no se generó: la clase debe ser `@MainActor`.
 
 **Para ir más allá:** [Accesibilidad en SwiftUI](https://developer.apple.com/documentation/swiftui/accessibility) · [Guías de interfaz: Accesibilidad](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [WCAG: razón de contraste](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io10-voiceover

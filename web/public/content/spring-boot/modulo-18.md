@@ -67,14 +67,6 @@ protobuf {
 		id("grpc")
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `com.google.protobuf` (plugin) | Convierte cada `.proto` en clases Java al compilar | No existen `TarifaRequest` ni `TarifaServiceGrpc` |
-| `spring-boot-starter-grpc-server` | Servidor gRPC (puerto 9090) y registro automático de tus servicios | Tu servicio nunca se publica |
-| `spring-boot-starter-grpc-server-test` | Herramientas de prueba sin red (tema 5) | No puedes escribir las pruebas del tema 5 |
-
 **Ejemplo 3 · Comprobar que compila**
 
 ```bash
@@ -87,9 +79,7 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
-2. Mira las dependencias. Debes ver: `spring-boot-starter-grpc-server` y el plugin `com.google.protobuf`.
-3. Compila. Debes ver: `compila bien`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. No aparece el plugin protobuf → generaste con otra dependencia; repite con `dependencies=spring-grpc-server`.
 
@@ -145,15 +135,6 @@ service TarifaService {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `syntax = "proto3"` | Elige la versión del lenguaje | El compilador asume la versión antigua y se queja |
-| `java_package` y `java_multiple_files` | Paquete de las clases y una clase por mensaje | Todo queda dentro de una clase gigante `Tarifa` |
-| `distancia_km = 1` | El **número** del campo: lo que viaja por la red | Sin número no compila; cambiarlo rompe a los clientes viejos |
-| `returns (stream Tramo)` | La respuesta es una secuencia de mensajes | Solo se podría devolver un mensaje |
-
 **Ejemplo 2 · Generar las clases y verlas**
 
 ```bash
@@ -176,8 +157,9 @@ Los nombres de los campos pasaron de `distancia_km` a `getDistanciaKm()`: protob
 
 #### Comprueba que funciona
 
-1. Crea el `.proto` y genera. Debes ver en la lista: `co/reparto/grpc/TarifaServiceGrpc.java` y `co/reparto/grpc/TarifaRequest.java`.
-2. Rompe y comprueba: cambia `peso_kg = 2` por `peso_kg = 1` (el mismo número que `distancia_km`) y corre `./gradlew -q generateProto`. Debes ver: `Field number 1 has already been used`. Devuélvelo a `= 2` (el tema 6 lo repite con más detalle).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia `peso_kg = 2` por `peso_kg = 1` (el mismo número que `distancia_km`) y corre `./gradlew -q generateProto`. Debes ver: `Field number 1 has already been used`. Devuélvelo a `= 2` (el tema 6 lo repite con más detalle).
 
 **Si no ves eso:** no aparece nada en `build/generated` → el `.proto` no está en `src/main/proto/` (la carpeta tiene ese nombre exacto). `Expected ";"` → falta un punto y coma en el `.proto`.
 
@@ -258,15 +240,6 @@ public class TarifaGrpcService extends TarifaServiceGrpc.TarifaServiceImplBase {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Service` + `extends ...ImplBase` | Spring lo detecta y lo publica en gRPC | El servidor arranca pero no conoce `TarifaService` |
-| `StreamObserver` | El canal por donde se responde | No hay forma de contestar |
-| `onNext` varias veces + `onCompleted` | Streaming: varias respuestas y cierre | Sin `onCompleted` el cliente espera para siempre |
-| `Status.INVALID_ARGUMENT` | Error estándar con descripción | Un `RuntimeException` suelto llega al cliente como `UNKNOWN`, sin explicación |
-
 **Ejemplo 2 · Arrancar y ver qué publica**
 
 ```bash
@@ -286,9 +259,10 @@ Además de tu servicio, Spring publicó `ServerReflection` (para que herramienta
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Arranca con `./gradlew bootRun`. Debes ver: `gRPC Server started, listening on address: [/0.0.0.0:9090], port: 9090`.
-2. Debes ver también: `Registered gRPC service: co.reparto.grpc.TarifaService`.
-3. Rompe y comprueba: quita `@Service` de la clase y arranca otra vez. Debes ver: no aparece ni una línea `Registered gRPC service` ni `gRPC Server started`. Sin ningún servicio, Spring ni siquiera levanta el servidor, y el puerto 9090 queda cerrado. Devuélvelo.
+2. Rompe y comprueba: quita `@Service` de la clase y arranca otra vez. Debes ver: no aparece ni una línea `Registered gRPC service` ni `gRPC Server started`. Sin ningún servicio, Spring ni siquiera levanta el servidor, y el puerto 9090 queda cerrado. Devuélvelo.
 
 **Si no ves eso:** `Address already in use: 9090` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication` (o Ctrl+C en su terminal). Falla con `cannot find symbol TarifaServiceGrpc` → no se generaron las clases; repite el tema 2.
 
@@ -385,9 +359,9 @@ error UNAVAILABLE - failed to connect to all addresses; last error: UNKNOWN: ipv
 
 #### Comprueba que funciona
 
-1. Con el servidor corriendo, ejecuta `python3 cliente.py 5 2`. Debes ver: `unario: 10600.0` y cinco líneas `tramo`.
-2. Ejecuta `python3 cliente.py -1 2`. Debes ver: `error INVALID_ARGUMENT`.
-3. Rompe y comprueba: detén el servidor y repite. Debes ver: `error UNAVAILABLE`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: detén el servidor y repite. Debes ver: `error UNAVAILABLE`.
 
 **Si no ves eso:** `ModuleNotFoundError: No module named 'grpc'` → no se instaló `grpcio` (usa un entorno virtual y vuelve a instalar). `No module named 'tarifa_pb2'` → ejecuta el script desde dentro de la carpeta `cliente`. `UNAVAILABLE` con el servidor corriendo → puerto distinto o el servidor aún no terminó de arrancar.
 
@@ -501,9 +475,10 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea la clase de pruebas y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
-2. Mira el reporte. Debes ver: `tests="3"` y `failures="0"`.
-3. Rompe y comprueba: cambia `10600.0` por otro valor y corre. Debes ver: `1 failed`.
+2. Rompe y comprueba: cambia `10600.0` por otro valor y corre. Debes ver: `1 failed`.
 
 **Si no ves eso:** `package org.springframework.boot.grpc.test.autoconfigure does not exist` → falta `spring-boot-starter-grpc-server-test` (tema 1). Cuidado al buscar ejemplos en internet: la anotación `@AutoConfigureInProcessTransport` y su paquete `org.springframework.grpc.test` son de versiones anteriores y no existen en Spring Boot 4.2.
 
@@ -570,18 +545,16 @@ servidor detenido
 
 #### Comprueba que funciona
 
-1. Reutiliza el número 1 en `peso_kg` y genera. Debes ver: `Field number 1 has already been used`, con el número siguiente disponible.
-2. Agrega `string moneda = 2;` a `TarifaResponse`, reinicia el servidor y llama con el cliente viejo. Debes ver: `unario: 10600.0` sin errores.
-3. Rompe y comprueba: en vez de agregar un campo, cambia `valor_cop = 1` por `valor_cop = 3` y regenera **solo el servidor**. El cliente viejo llama sin errores pero lee `unario: 0.0` (no verás ninguna alarma): por eso un número publicado no se cambia nunca.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `string moneda = 2;` a `TarifaResponse`, reinicia el servidor y llama con el cliente viejo. Debes ver: `unario: 10600.0` sin errores.
+2. Rompe y comprueba: en vez de agregar un campo, cambia `valor_cop = 1` por `valor_cop = 3` y regenera **solo el servidor**. El cliente viejo llama sin errores pero lee `unario: 0.0` (no verás ninguna alarma): por eso un número publicado no se cambia nunca.
 
 **Si no ves eso:** el cliente viejo falla tras el cambio → regeneraste su código con otro `.proto`; usa el mismo archivo que usaste al principio. Si necesitas quitar un campo, no reutilices su número: márcalo como `reserved 2;` dentro del `message`.
 
 **Para ir más allá:** [Introducción a gRPC](https://grpc.io/docs/what-is-grpc/introduction/) · [Guía del lenguaje Protocol Buffers 3](https://protobuf.dev/programming-guides/proto3/) · [Spring gRPC](https://docs.spring.io/spring-grpc/reference/index.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb18-grpc

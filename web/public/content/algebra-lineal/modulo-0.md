@@ -331,8 +331,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: vec-norma
 pregunta: Si \(\vec v=(3,4)\), ¿cuánto vale su norma \(\|\vec v\|\)?

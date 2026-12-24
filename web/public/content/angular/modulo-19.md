@@ -26,18 +26,6 @@ a19-load-component
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «InicioProductos · Productos»](./figures/m19-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `loadComponent` | Descarga la página solo cuando alguien la visita | Todo se descarga al abrir la tienda |
-| `import('./productos/productos')` | Importación dinámica: un archivo aparte | — |
-| `.then(m => m.Productos)` | Elige la clase exportada con ese nombre | Con un nombre mal escrito, `TS2551` |
-| `export default` | Permite quitar el `.then` | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Volver perezosa la página de productos**
 
 Dos páginas: Inicio se carga normal y Productos, perezosa. Fíjate que `app.routes.ts` no tiene `import { Productos }` arriba.
@@ -170,17 +158,6 @@ Funciona igual: si el archivo tiene un `export default`, Angular lo toma solo.
 a19-load-children
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `loadChildren` | Descarga de una vez todas las rutas de un área | Cada página de la cuenta iría en el paquete inicial |
-| `cuenta.routes.ts` | Lista de rutas hijas del área | — |
-| `CUENTA_ROUTES` | Nombre que se elige en el `.then` | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El grupo de la cuenta**
 
 Dos páginas nuevas (`ng g c pedidos` y `ng g c datos`) y el archivo de rutas de la cuenta, que se crea a mano. `inicio.ts` y `app.ts` quedan iguales que en el tema 1. `productos.ts` vuelve al del ejemplo 1 del tema 1 (exportación con nombre, sin `default`), porque las rutas usan `.then(m => m.Productos)`:
@@ -274,9 +251,7 @@ Así se ve en `localhost:4200/cuenta/datos`; en `/cuenta` dice «Tienes 2 pedido
 
 #### Comprueba que funciona
 
-1. Crea `pedidos`, `datos` y `cuenta/cuenta.routes.ts`, y cambia `app.routes.ts` y `app.html` como en el ejemplo. Toca «Mi cuenta». Debes ver: «Tienes 2 pedidos».
-2. Toca «Mis datos». Debes ver: la dirección `localhost:4200/cuenta/datos` y «Ana Gómez, Bogotá».
-3. Recarga en `/`, abre la pestaña Network de F12 y toca «Mi cuenta» y luego «Mis datos». Debes ver: un solo chunk nuevo, al tocar «Mi cuenta».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la terminal dice que no encuentra `../pedidos/pedidos` → `cuenta.routes.ts` no quedó dentro de la carpeta `src/app/cuenta`. La página queda en blanco al entrar a `/cuenta` → el nombre en `.then(m => m.CUENTA_ROUTES)` no es igual al que exporta `cuenta.routes.ts`.
 
@@ -291,17 +266,6 @@ Un **chunk** (trozo) es cada archivo `.js` en que `ng build` parte la aplicació
 ```animacion
 a19-lazy-chunks
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Initial chunk files | Lo que se descarga al abrir la página | — |
-| Lazy chunk files | Lo que espera a que se visite su ruta | — |
-| Names | De qué archivo salió cada chunk | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Todo con component**
 
@@ -369,17 +333,6 @@ Un **guard** (guardia) es una función que el router consulta antes de entrar a 
 ```animacion
 a19-can-activate
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `CanActivateFn` | Función que decide si se entra a la ruta | Cualquiera entra a la cuenta |
-| `router.createUrlTree(['/entrar'])` | Manda a otra página en vez de dejar pasar | — |
-| `canActivate: [sesionGuard]` | Pone el guard en la ruta | El guard existe pero nadie lo usa |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Proteger la cuenta**
 
@@ -485,9 +438,7 @@ Después de tocar «Mi cuenta» sin haber entrado:
 
 #### Comprueba que funciona
 
-1. Crea `sesion.ts`, `sesion-guard.ts` y `entrar`, y cambia `app.routes.ts` (ejemplo 1). Recarga y toca «Mi cuenta». Debes ver: la dirección `/entrar`, el título «Entrar» y el botón «Entrar».
-2. Toca el botón «Entrar». Debes ver: la dirección `/cuenta` y «Tienes 2 pedidos».
-3. Recarga la página (la sesión vuelve a `false`), abre Network en F12 y toca «Mi cuenta». Debes ver: terminas en `/entrar`, pero aparece la descarga del chunk `cuenta-routes`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** entras a la cuenta sin sesión → el guard no está en la ruta: revisa `canActivate: [sesionGuard]` en la ruta `cuenta`. El botón «Entrar» no te lleva a `/cuenta` → `entrar.ts` debe activar la sesión antes de `navigateByUrl('/cuenta')`.
 
@@ -502,17 +453,6 @@ Después de tocar «Mi cuenta» sin haber entrado:
 ```animacion
 a19-can-deactivate
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `CanDeactivateFn<Pedido>` | Decide si se puede salir de la página | Se pierden los cambios sin aviso |
-| `confirm(…)` | Pregunta del navegador: Aceptar o Cancelar | — |
-| `component.sinGuardar()` | El guard lee el estado de la página | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Avisar de cambios sin guardar**
 
@@ -590,9 +530,9 @@ Al tocar Inicio el navegador pregunta «Tienes cambios sin guardar. ¿Salir de t
 
 #### Comprueba que funciona
 
-1. Crea `pedido` y `cambios-guard.ts`, y cambia `app.routes.ts` y `app.html` como en el ejemplo. Abre «Tu pedido», escribe «Sin azúcar» y toca «Inicio». Debes ver: el navegador pregunta «Tienes cambios sin guardar. ¿Salir de todos modos?».
-2. Toca Cancelar. Debes ver: sigues en `/pedido`.
-3. Toca «Guardar» y luego «Inicio». Debes ver: vas a «Bienvenido a La Espiga» sin ninguna pregunta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Toca «Guardar» y luego «Inicio». Debes ver: vas a «Bienvenido a La Espiga» sin ninguna pregunta.
 
 **Si no ves eso:** sales sin pregunta aunque escribiste → falta `canDeactivate: [cambiosGuard]` en la ruta `pedido`, o el `<input>` no tiene `(input)="sinGuardar.set(true)"`. La terminal marca que `sinGuardar` no existe → el guard debe ser `CanDeactivateFn<Pedido>`, con el componente entre `< >`.
 
@@ -607,17 +547,6 @@ Al tocar Inicio el navegador pregunta «Tienes cambios sin guardar. ¿Salir de t
 ```animacion
 a19-can-match
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `CanMatchFn` | Decide si la ruta siquiera existe | — |
-| Sin permiso, no hay descarga | El código de la página no baja | Con `canActivate` el chunk sí se descarga |
-| `path: '**'` | Atrapa la dirección que ya no coincide | `NG04002: Cannot match any routes` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un panel que solo existe para el admin**
 
@@ -751,17 +680,6 @@ Un **resolver** (ResolveFn) trae datos antes de entrar a la ruta, para que la p�
 ```animacion
 a19-resolver
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ResolveFn<Producto>` | Trae los datos antes de mostrar la página | La página aparecería vacía y luego se llenaría |
-| `resolve: { producto: … }` | El nombre con que llega al componente | Con otro nombre, `producto()` llega vacío |
-| `input.required<Producto>()` | El dato siempre está al mostrar la página | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El detalle de un producto, listo al entrar**
 
@@ -934,11 +852,11 @@ El servidor responde `GET /api/productos/99 -> 404`, la consola muestra un `ERRO
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Enciende el servidor de práctica (`node api/servidor.mjs`). Crea `producto-resolver.ts` y cambia `detalle.ts`, `productos.ts`, `app.routes.ts` y `app.config.ts` como en el ejemplo 1. Entra a Productos y toca «Almojábana». Debes ver: «Almojábana: 2200».
 2. Cambia el resolver por el del ejemplo 2 (`?espera=800`) y toca otra vez «Almojábana» desde la lista. Debes ver: durante casi un segundo la dirección sigue en `/productos` con la lista; luego aparecen `/productos/2` y «Almojábana: 2200» a la vez.
-3. Escribe en la barra `localhost:4200/productos/99`. Debes ver: solo el menú, un `ERROR` en la consola y en la terminal del servidor `GET /api/productos/99 -> 404`.
-
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la ruta a `resolve: { item: productoResolver }` y abre `localhost:4200/productos/2`. Debes ver: solo la barra y en la consola `ERROR TypeError: Cannot read properties of undefined (reading 'nombre')`: el nombre del `resolve` debe ser igual al del `input`. Vuelve a `producto`.
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la ruta a `resolve: { item: productoResolver }` y abre `localhost:4200/productos/2`. Debes ver: solo la barra y en la consola `ERROR TypeError: Cannot read properties of undefined (reading 'nombre')`: el nombre del `resolve` debe ser igual al del `input`. Vuelve a `producto`.
 
 **Si no ves eso:** la página de detalle nunca aparece y la terminal del servidor no muestra nada → el servidor está apagado. La terminal de `npm start` dice que falta el input `producto` → `app.config.ts` necesita `withComponentInputBinding()` y la clave de `resolve` debe llamarse `producto`, igual que el input.
 
@@ -954,16 +872,8 @@ El servidor responde `GET /api/productos/99 -> 404`, la consola muestra un `ERRO
 a19-ng-g-guard
 ```
 
-**Entiende cada pieza antes de programar:**
 
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g guard admin --implements CanMatch` | Crea el guard del tipo pedido, sin preguntar | — |
-| `ng g resolver producto` | Crea un `ResolveFn` y su prueba | — |
-| Archivo que ya existe | `ng g` no lo sobrescribe | `A merge conflicted on path` |
-
-
-Más ejemplos, de a un escalón. Haz este tema en un proyecto aparte (`ng new generadores --defaults` y entra a esa carpeta): en tu tienda ya existen `admin-guard.ts`, `cambios-guard.ts` y `producto-resolver.ts`, y `ng g` se detiene con `A merge conflicted on path "/src/app/producto-resolver.ts"` en vez de sobrescribirlos.
+Haz este tema en un proyecto aparte (`ng new generadores --defaults` y entra a esa carpeta): en tu tienda ya existen `admin-guard.ts`, `cambios-guard.ts` y `producto-resolver.ts`, y `ng g` se detiene con `A merge conflicted on path "/src/app/producto-resolver.ts"` en vez de sobrescribirlos.
 
 **Ejemplo 1 · Un guard sin pregunta, con --implements**
 
@@ -1037,8 +947,7 @@ El tipo viene como `ResolveFn<boolean>`: cámbialo por lo que traiga, como `Reso
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng g guard admin --implements CanMatch`. Debes ver: `CREATE src/app/admin-guard.spec.ts` y `CREATE src/app/admin-guard.ts`, y en el archivo `export const adminGuard: CanMatchFn = (route, segments) => {`.
-2. Ejecuta `ng g resolver producto`. Debes ver: `CREATE src/app/producto-resolver.ts` y dentro `ResolveFn<boolean>`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el comando responde que el archivo ya existe → lo creaste en los temas 6 o 7: bórralo o usa otro nombre, por ejemplo `ng g guard admin2 --implements CanMatch`. Si `ng g guard` se queda esperando una respuesta, olvidaste `--implements`: elige el tipo con las flechas y Enter.
 
@@ -1053,17 +962,6 @@ Nombrar la página perezosa con un `import` normal arriba del archivo, por ejemp
 ```animacion
 a19-lazy-roto
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `import { Productos }` arriba | Mete la página en el paquete inicial | El chunk perezoso queda vacío (65 bytes) |
-| `redirectTo` | Segunda dirección sin importar la clase | — |
-| Nombre en `.then` | Debe ser igual al de la clase exportada | `TS2551` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una segunda dirección que rompe la carga perezosa**
 
@@ -1177,8 +1075,6 @@ El nombre dentro de `.then(m => m.…)` debe ser igual al de la clase exportada.
 **Si no ves eso:** los tamaños de tu tabla no son 65 y 303 → tu `productos.ts` no es exactamente el del tema 1; lo que importa es que en el paso 1 la fila quede casi vacía y en el paso 2 vuelva a crecer. Sin `ng build`, `npm start` no muestra esta tabla: hay que ejecutar `ng build`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng19-loadcomponent

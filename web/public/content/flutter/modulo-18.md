@@ -31,14 +31,6 @@ flowchart LR
   Hooks --> Sentry["Sentry + símbolos (build/symbols)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `env/dev.json` | Define `APP_ENV` y `API_BASE_URL` fuera del código fuente Dart | Cambios manuales en código generan releases apuntando a pruebas |
-| `const AppConfig(...)` con `fromEnvironment` | Lee las variables en tiempo de compilación con respaldo `defaultValue` | Sin `const`, `String.fromEnvironment` devuelve cadena vacía |
-| Cero secretos privados en `env/*.json` | Mantiene credenciales sensibles únicamente en tu backend | Atacantes extraen llaves secretas inspeccionando el binario |
-
 **Archivo `env/dev.json` y clase `AppConfig` en `lib/core/app_config.dart`:**
 
 ```json
@@ -81,8 +73,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 
 #### Comprueba que funciona
 
-1. Verifica `env/dev.json` y `lib/core/app_config.dart` ejecutando `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded`.
-2. **Rompe y comprueba · 2 min:** quita la palabra `const` antes de `AppConfig(...)` dentro de `AppConfig.desdeEntorno()` manteniendo `String.fromEnvironment` y observa el error de compilación que exige evaluación constante.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita la palabra `const` antes de `AppConfig(...)` dentro de `AppConfig.desdeEntorno()` manteniendo `String.fromEnvironment` y observa el error de compilación que exige evaluación constante.
 
 ---
 
@@ -99,14 +92,6 @@ En `lib/core/app_config.dart`, **`registrarCapturaGlobalErrores`** conecta tanto
 ```animacion
 fl18-errores-sentry
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FlutterError.onError` | Intercepta excepciones durante `build()`, layout o gestos | Errores visuales en producción pasan desapercibidos |
-| `PlatformDispatcher.instance.onError` | Captura fallos asíncronos en la plataforma devolviendo `true` | Excepciones en `Future` sin `await` cierran o rompen la app sin registro |
-| Callback `onError(error, stack)` | Desacopla `AppConfig` del proveedor (consola en local, Sentry en prod) | Tendrías que inicializar SDKs reales en cada prueba unitaria |
 
 **Manejador global en `lib/core/app_config.dart`:**
 
@@ -155,14 +140,6 @@ Por eso debes combinar siempre `--obfuscate` con **`--split-debug-info=build/sym
 fl18-ofuscacion-simbolos
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--obfuscate` | Renombra símbolos Dart dentro de la compilación AOT final | Nombres completos de lógica de dominio expuestos en el binario |
-| `--split-debug-info=build/symbols` | Extrae el mapa de traducción fuera del `.aab` o `.ipa` | Compilar con `--obfuscate` sin esta bandera falla o impide depurar |
-| `flutter symbolize -i ... -d ...` | Traduce direcciones de memoria de un crash a archivo y línea exactos | Reportes de producción reducidos a direcciones hexadecimales ilegibles |
-
 **Script de compilación ofuscada `scripts/build_release_android.sh`:**
 
 ```bash
@@ -191,8 +168,9 @@ Tools • Dart 3.14.0
 
 #### Comprueba que funciona
 
-1. Confirma tu versión local con `flutter --version` (`Flutter 3.50.1`, `Dart 3.14.0`) y verifica que comprendes la relación entre `--obfuscate` y `build/symbols`.
-2. **Rompe y comprueba · 2 min:** intenta ejecutar mentalmente o en terminal `flutter build appbundle --obfuscate` sin `--split-debug-info` y observa que el CLI de Flutter exige especificar el directorio de símbolos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** intenta ejecutar mentalmente o en terminal `flutter build appbundle --obfuscate` sin `--split-debug-info` y observa que el CLI de Flutter exige especificar el directorio de símbolos.
 
 ---
 
@@ -210,13 +188,6 @@ Mantén las llaves fuera del repositorio (en `.gitignore` y secretos de CI), inc
 fl18-firma-aab-ipa
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `key.properties` y `*.jks` en `.gitignore` | Evita filtrar contraseñas y llaves de firma en el historial Git | Exposición irreversible de la firma de aplicación |
-| `version: 1.0.0+N` en `pubspec.yaml` | Separa versión visible (`1.0.0`) del build number entero creciente (`N`) | Google Play y TestFlight rechazan subidas con build number repetido |
-| `--analyze-size` | Detalla qué paquetes y assets incrementan el tamaño del binario | Apps pesadas reducen descargas en conexiones móviles limitadas |
 
 <details>
 <summary>Red de seguridad: env/dev.json, lib/core/app_config.dart y test/aurora_m18_release_test.dart completos</summary>
@@ -295,14 +266,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test --dart-define-from-file=env/dev.json test/aurora_m18_release_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
-3. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
+2. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl18-dartdefine

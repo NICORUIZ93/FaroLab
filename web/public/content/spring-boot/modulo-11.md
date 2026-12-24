@@ -2,7 +2,6 @@
 
 **Objetivo:** mandar los pedidos nuevos a otra parte del sistema por medio de RabbitMQ: declarar colas, exchanges y bindings, enviar con `RabbitTemplate`, recibir con `@RabbitListener`, mandar los mensajes en JSON, apartar los que no se pueden procesar en una cola de mensajes muertos y evitar el mensaje que se reintenta sin fin.
 
-
 **Punto de partida:** si vienes del capítulo 10, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap10.zip`](/starters/reparto-api-cap10.zip) (el proyecto tal como queda al final del capítulo 10, compilado y comprobado), descomprímelo con `unzip reparto-api-cap10.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 10. RabbitMQ corre en Docker: lo agregas a `compose.yaml` y Spring Boot lo arranca con la aplicación. Los comandos `docker compose exec rabbitmq rabbitmqctl …` se ejecutan desde la carpeta `reparto-api`, con la aplicación encendida (`./gradlew bootRun --args='--spring.profiles.active=dev'`).
@@ -36,8 +35,6 @@ flowchart LR
 sb11-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Con el código del capítulo 10, crea un pedido:
@@ -58,8 +55,9 @@ El pedido se guarda y el SMS sale en otro hilo, pero todo pasa dentro del mismo 
 
 #### Comprueba que funciona
 
-1. Arranca el proyecto del capítulo 10 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: la respuesta JSON con `"estado":"CREADO"`.
-2. Mira la terminal de `bootRun`. Debes ver: `Pedido … recibido; el SMS sale aparte` y luego `SMS desde 00000 para Ana Gómez`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira la terminal de `bootRun`. Debes ver: `Pedido … recibido; el SMS sale aparte` y luego `SMS desde 00000 para Ana Gómez`.
 
 **Si no ves eso:** si `bootRun` no arranca y nombra un contenedor de Docker, Docker está apagado: arráncalo y repite. Si falta el `SMS desde`, revisa que `AvisoService` del capítulo 10 tenga `@Async` y `@Service`.
 
@@ -78,8 +76,6 @@ El pedido se guarda y el SMS sale en otro hilo, pero todo pasa dentro del mismo 
 ```animacion
 sb11-colas
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Declarar el exchange, la cola y el binding**
 
@@ -240,9 +236,10 @@ Al arrancar, la lista de colas está vacía: nadie se ha conectado todavía. Al 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `build.gradle.kts`, `compose.yaml` y `RabbitConfig.java`, y arranca. Debes ver: en el log, el contenedor de `rabbitmq` con `Started`.
 2. Ejecuta `docker compose exec rabbitmq rabbitmqctl list_queues name messages`, luego pide `/actuator/health` con `-u`, y vuelve a listar. Debes ver: `"rabbit":{…"status":"UP"}` y después la línea `pedidos.creados	0`.
-3. Ejecuta `rabbitmqctl list_bindings source_name destination_name routing_key`. Debes ver: `reparto	pedidos.creados	pedido.creado`.
 
 **Si no ves eso:** si la cola no aparece, todavía nadie se conectó a RabbitMQ: pide `/actuator/health` con usuario. Si `docker compose exec` dice que el servicio no corre, `reparto-api` está apagada.
 
@@ -261,8 +258,6 @@ Al arrancar, la lista de colas está vacía: nadie se ha conectado todavía. Al 
 ```animacion
 sb11-rabbit-template
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos pedidos, dos mensajes en la cola**
 
@@ -327,8 +322,9 @@ La cola tiene 2 mensajes: RabbitMQ los guarda hasta que alguien los lea. Si rein
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoPublisher.java`, reinicia y crea dos pedidos. Debes ver: dos líneas `Enviado a RabbitMQ: Pedido … de …` en el log.
-2. Lista las colas. Debes ver: `pedidos.creados	2`.
 
 **Si no ves eso:** si la cola queda en 0 y no hay log, `PedidoPublisher` no tiene `@Component` o su método no tiene `@TransactionalEventListener`. Si el log aparece pero la cola sigue en 0, revisa que la clave sea `pedido.creado`, la del binding.
 
@@ -347,8 +343,6 @@ La cola tiene 2 mensajes: RabbitMQ los guarda hasta que alguien los lea. Si rein
 ```animacion
 sb11-rabbit-listener
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Leer los mensajes guardados y los nuevos**
 
@@ -407,8 +401,7 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 
 #### Comprueba que funciona
 
-1. Guarda `DespachoListener.java` y reinicia. Debes ver: `Despacho recibió:` con los dos mensajes que esperaban del tema 3.
-2. Crea un pedido y lista las colas. Debes ver: un `Despacho recibió:` más y `pedidos.creados	0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si no llega nada, el nombre de la cola en `@RabbitListener(queues = …)` no coincide con `pedidos.creados`: usa la constante `RabbitConfig.COLA_PEDIDOS`.
 
@@ -427,8 +420,6 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 ```animacion
 sb11-json
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Mandar el record sin convertidor**
 
@@ -568,8 +559,9 @@ El despacho recibe un objeto con sus tres campos. Por dentro, el mensaje viaja c
 
 #### Comprueba que funciona
 
-1. Con el `PedidoPublisher.java` del ejemplo 1 (manda el record), crea un pedido. Debes ver: `SimpleMessageConverter only supports String, byte[] and Serializable payloads` en el log.
-2. Agrega el `@Bean` `JacksonJsonMessageConverter` y el `DespachoListener.java` del ejemplo 2, reinicia y crea un pedido. Debes ver: `Despacho recibió el pedido … para Ana Gómez en Calle 80 # 15-20`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega el `@Bean` `JacksonJsonMessageConverter` y el `DespachoListener.java` del ejemplo 2, reinicia y crea un pedido. Debes ver: `Despacho recibió el pedido … para Ana Gómez en Calle 80 # 15-20`.
 
 **Si no ves eso:** si el listener falla al convertir el mensaje, quedaron mensajes de texto de los temas anteriores en la cola: vacíala con `rabbitmqctl purge_queue pedidos.creados` y repite.
 
@@ -588,8 +580,6 @@ El despacho recibe un objeto con sus tres campos. Por dentro, el mensaje viaja c
 ```animacion
 sb11-dlq
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cambiar una cola que ya existe**
 
@@ -738,9 +728,10 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 
 #### Comprueba que funciona
 
-1. Guarda `RabbitConfig.java` y `DespachoListener.java` del ejemplo 1 y arranca. Debes ver: `PRECONDITION_FAILED` y `inequivalent arg 'x-dead-letter-exchange'` en el log.
-2. Detén la aplicación, ejecuta `rabbitmqctl delete_queue pedidos.creados` (con el contenedor encendido) y arranca otra vez. Debes ver: ningún `PRECONDITION_FAILED`.
-3. Crea el pedido de Ana Gómez y el de Soacha, y lista las colas. Debes ver: `Despacho recibió el pedido … para Ana Gómez`, `Fuera de cobertura: Calle 13 # 7-20, Soacha` y `pedidos.creados.dlq	1`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Detén la aplicación, ejecuta `rabbitmqctl delete_queue pedidos.creados` (con el contenedor encendido) y arranca otra vez. Debes ver: ningún `PRECONDITION_FAILED`.
+2. Crea el pedido de Ana Gómez y el de Soacha, y lista las colas. Debes ver: `Despacho recibió el pedido … para Ana Gómez`, `Fuera de cobertura: Calle 13 # 7-20, Soacha` y `pedidos.creados.dlq	1`.
 
 **Si no ves eso:** si `delete_queue` dice que el servicio no corre, enciende el contenedor con `docker compose up -d rabbitmq`. Si el pedido de Soacha no llega a la DLQ, revisa que la excepción sea `AmqpRejectAndDontRequeueException`.
 
@@ -759,8 +750,6 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 ```animacion
 sb11-reintento-sin-fin
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un cliente sin apellido**
 
@@ -959,16 +948,14 @@ Ahora el pedido de Shakira se despacha. El orden correcto es: siempre un límite
 
 #### Comprueba que funciona
 
-1. Guarda el `DespachoListener.java` del ejemplo 1 y crea el pedido de Shakira. Debes ver: `ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1` repetido sin parar en la terminal de `bootRun`.
-2. Detén la aplicación, vacía la cola con `rabbitmqctl purge_queue pedidos.creados`, agrega el bloque `retry` y repite. Debes ver: `Retry Policy Exhausted` una vez y, al listar las colas, un mensaje más en `pedidos.creados.dlq`.
-3. Arregla el apellido como en el ejemplo 3 y crea otra vez el pedido de Shakira. Debes ver: `Despacho recibió el pedido … para Shakira ((sin apellido))`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Detén la aplicación, vacía la cola con `rabbitmqctl purge_queue pedidos.creados`, agrega el bloque `retry` y repite. Debes ver: `Retry Policy Exhausted` una vez y, al listar las colas, un mensaje más en `pedidos.creados.dlq`.
+2. Arregla el apellido como en el ejemplo 3 y crea otra vez el pedido de Shakira. Debes ver: `Despacho recibió el pedido … para Shakira ((sin apellido))`.
 
 **Si no ves eso:** si el error sigue repitiéndose con el bloque `retry`, el bloque quedó bajo `spring.rabbitmq.listener.direct` o con otra sangría: debe ser `spring.rabbitmq.listener.simple.retry`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb11-cola

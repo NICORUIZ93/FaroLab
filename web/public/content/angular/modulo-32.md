@@ -26,17 +26,6 @@ a32-monorepo
 
 ![Captura real de la terminal: salida de `ng new espiga --no-create-application` ejecutado en el laboratorio](./figures/m32-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Monorepo | Varios proyectos, un solo repo y un solo `node_modules` | Versiones de Angular distintas por proyecto |
-| `ng new espiga --no-create-application` | Workspace vacío, listo para varios | — |
-| `newProjectRoot` | Dónde caen los proyectos nuevos (`projects/`) | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un workspace vacío, listo para varios proyectos**
 
 Un workspace sin ninguna aplicación adentro: solo la configuración compartida.
@@ -98,9 +87,9 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En una carpeta fuera de tu tienda, ejecuta el `ng new espiga --no-create-application …` del ejemplo 1. Debes ver: `CREATE espiga/angular.json` y `CREATE espiga/package.json`, y ninguna línea con `src/`.
-2. Abre `espiga/angular.json`. Debes ver: `"newProjectRoot": "projects"` y `"projects": {` vacío.
-3. Al terminar el capítulo, en la carpeta de la tienda, ejecuta `ls projects`. Debes ver: `admin` y `ui-espiga`.
 
 **Si no ves eso:** aparece una carpeta `espiga/src` → olvidaste `--no-create-application`; borra la carpeta `espiga` y repite el comando completo. `ng new` se queda haciendo preguntas → faltó `--defaults`.
 
@@ -115,16 +104,6 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 ```animacion
 a32-ng-g-application
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g application admin` | Otra app en `projects/admin` | Otro repo con otro package.json |
-| `ng build admin` / `ng serve admin --port 4201` | Cada app se construye y sirve por nombre | El puerto 4200 ya está ocupado por la tienda |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear la administración**
 
@@ -209,9 +188,10 @@ En otra terminal, `ng serve` (sin nombre) sigue sirviendo la tienda en `http://l
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En la carpeta de la tienda, ejecuta `ng generate application admin`. Debes ver: líneas `CREATE projects/admin/src/…` y, al final, `UPDATE angular.json` y `UPDATE tsconfig.json`.
-2. Cambia `projects/admin/src/app/app.ts` como en el ejemplo 2 y ejecuta `ng build admin`. Debes ver: `Application bundle generation complete.` y un `Output location:` que termina en `dist/admin`.
-3. Ejecuta `ng serve admin --port 4201` y abre `http://localhost:4201/`. Debes ver: «Administración». Con `ng serve` en otra terminal, `http://localhost:4200/` sigue mostrando la tienda.
+2. Ejecuta `ng serve admin --port 4201` y abre `http://localhost:4201/`. Debes ver: «Administración». Con `ng serve` en otra terminal, `http://localhost:4200/` sigue mostrando la tienda.
 
 **Si no ves eso:** `ng serve admin` dice que el puerto está en uso → olvidaste `--port 4201` y la tienda ya ocupa el 4200. La página de `admin` muestra la bienvenida de Angular → guardaste el `app.ts` en `src/app` de la tienda y no en `projects/admin/src/app`.
 
@@ -228,17 +208,6 @@ Su archivo **public-api.ts** es la puerta de entrada: solo lo que se exporta ah�
 ```animacion
 a32-ng-g-library
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g library ui-espiga` | Librería compartida en `projects/ui-espiga` | Componentes copiados en cada app |
-| `public-api.ts` | Lo que la librería expone | — |
-| Prefijo `lib-` | Sus selectores no chocan con los de las apps | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear la librería**
 
@@ -351,11 +320,9 @@ $ ng test ui-espiga --watch=false
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng generate library ui-espiga`. Debes ver: `CREATE projects/ui-espiga/src/public-api.ts` y `CREATE projects/ui-espiga/src/lib/ui-espiga.ts`.
-2. Cambia `ui-espiga.ts` por la tarjeta del ejemplo 2 y ejecuta `ng build ui-espiga`. Debes ver: `Compiling ui-espiga...` y `Library bundle generation complete.`
-3. Cambia `ui-espiga.spec.ts` como en el ejemplo 3 y ejecuta `ng test ui-espiga --watch=false`. Debes ver: `Tests  1 passed (1)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
+1. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
 
 **Si no ves eso:** la prueba falla porque no encuentra `UiEspiga` → el `.spec.ts` sigue siendo el que generó la CLI; cámbialo para que importe `TarjetaProducto`. La prueba falla porque falta un input requerido → los dos `setInput` (`nombre` y `precio`) deben ir antes de `await fixture.whenStable()`.
 
@@ -370,16 +337,6 @@ La CLI agregó en `tsconfig.json` un **alias de ruta** (paths): `"ui-espiga": ["
 ```animacion
 a32-usar-libreria
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `paths` en `tsconfig.json` | `import … from 'ui-espiga'` como un paquete | Rutas relativas larguísimas |
-| Apunta a `dist/ui-espiga` | Primero `ng build ui-espiga`, después la app | `Could not resolve "ui-espiga"` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: usarla sin construirla**
 
@@ -490,18 +447,6 @@ En Nx las aplicaciones van en `apps/` y las librerías en `libs/`. Su alias apun
 a32-nx
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Nx | Caché, `affected` y grafo sobre los builders de Angular | Construirlo todo en cada cambio |
-| `create-nx-workspace` hoy | Baja una plantilla (`shop`, `api`); el alias es `@org/<lib>` | — |
-| `nx run-many -t build` dos veces | La segunda sale de la caché (3/3) | — |
-| `nx show projects --affected` | Compara contra el último commit de Git | Con todo confirmado responde `[]` |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un workspace de Nx con la tienda**
 
 `create-nx-workspace` crea el workspace e instala todo. Ojo: hoy ya no genera una app con tu `--appName`: descarga una plantilla (`nrwl/angular-template`) que trae las apps `shop`, `api` y `shop-e2e` en `apps/`. El nombre que pongas (`espiga-nx`) es solo la carpeta del workspace.
@@ -599,9 +544,9 @@ La segunda construcción terminó en milisegundos: nada cambió, así que Nx cop
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En una carpeta aparte, ejecuta el `npx create-nx-workspace@24.1.1 espiga-nx …` del ejemplo 1. Debes ver: `✔ Successfully created the workspace: espiga-nx`.
-2. Dentro de `espiga-nx`, corre los dos generadores del ejemplo 2, guarda la tarjeta y el `app.ts` de `admin`, y abre `admin` con `npx nx serve admin`. Debes ver: «Administración» con «Pan de bono» y «2500».
-3. Ejecuta dos veces `npx nx run-many -t build`. Debes ver: la primera vez, `Cache: 0/3 hit (0%)`; la segunda, `3 cached` y `Cache: 3/3 hit (100%)`.
 
 **Si no ves eso:** el import no compila → el alias de la plantilla es `@org/ui-espiga`; míralo en `tsconfig.base.json`. La segunda construcción no usa la caché → cambiaste algún archivo entre las dos; corre el comando una tercera vez sin tocar nada.
 
@@ -618,18 +563,6 @@ Un **microfrontend** es un pedazo de la aplicación que un equipo construye y **
 ```animacion
 a32-native-federation
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Native Federation | Microfrontends con módulos ES y mapas de importación | — |
-| `remoteEntry.json` | Lo que el remoto publica | — |
-| `federation.manifest.json` | Le dice al host dónde vive cada remoto | `NFError: Failed to load module` si el remoto está apagado |
-| `loadRemoteModule('pedidos','./Component')` | El host carga la ruta desde otro servidor | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El remoto: la aplicación de pedidos**
 
@@ -754,9 +687,9 @@ La tienda sigue funcionando, pero la ruta `/pedidos` no abre: el clic no lleva a
 
 #### Comprueba que funciona
 
-1. En la tienda, crea `pedidos` con `ng generate application pedidos` y ejecuta el `ng add @angular-architects/native-federation@22.3.0 --project pedidos --port 4201 --type remote`. Debes ver: `CREATE projects/pedidos/federation.config.mjs` y `√ Packages installed successfully.`
-2. Guarda el `app.ts` de `pedidos`, ejecuta `ng build pedidos` y mira `dist/pedidos/browser`. Debes ver: el archivo `remoteEntry.json`.
-3. Convierte la tienda en host como en el ejemplo 2 y construye (`ng build`). Sirve `dist/pedidos/browser` en el 4201 con CORS (`npx http-server dist/pedidos/browser -p 4201 --cors`, porque el host lo pide desde otro puerto) y `dist/mi-primera-app/browser` en el 4200. Toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Convierte la tienda en host como en el ejemplo 2 y construye (`ng build`). Sirve `dist/pedidos/browser` en el 4201 con CORS (`npx http-server dist/pedidos/browser -p 4201 --cors`, porque el host lo pide desde otro puerto) y `dist/mi-primera-app/browser` en el 4200. Toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
 
 **Si no ves eso:** sale `ERR_CONNECTION_REFUSED` con el remoto encendido → el puerto del manifiesto (`http://localhost:4201/remoteEntry.json`) no es el mismo en que sirves `pedidos`. El host no encuentra `./Component` → el nombre en `loadRemoteModule('pedidos', './Component')` debe ser igual al de `exposes` en `federation.config.mjs`.
 
@@ -771,16 +704,6 @@ Partir la aplicación antes de tiempo. Los microfrontends resuelven un problema 
 ```animacion
 a32-criterio
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Microfrontends | Resuelven organización (equipos), no código | Servidores y versiones de más sin necesidad |
-| Un solo equipo | Monorepo con librerías basta | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Preguntas antes de dividir**
 
@@ -808,8 +731,6 @@ Las mismas preguntas, aplicadas a la panadería.
 **Si no ves eso:** en el paso 1 aparece `projects` en tu tienda → ya creaste ahí las aplicaciones de este capítulo; mira tu proyecto original del capítulo anterior. Te cuesta responder la pregunta 4 → si no hay varios equipos con servidores propios, la respuesta es «no».
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng32-monorepo

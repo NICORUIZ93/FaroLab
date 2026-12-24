@@ -208,13 +208,62 @@ export function normalizeText(raw: string): string {
     .toLowerCase();
 }
 
+/** Abreviaturas oficiales de comandos: quien escribe la forma corta también acertó. */
+const ALIASES: [RegExp, string][] = [
+  [/^npx /, ''], [/^sudo (?!-)/, ''],
+  [/^npm run start\b/, 'npm start'], [/^npm i\b/, 'npm install'],
+  [/^ng s\b/, 'ng serve'], [/^ng b\b/, 'ng build'], [/^ng t\b/, 'ng test'], [/^ng n\b/, 'ng new'], [/^ng g\b/, 'ng generate'],
+  [/^docker-compose\b/, 'docker compose'], [/^docker container (?=run|exec|logs|stats|inspect|stop|start|rm)/, 'docker '],
+  [/^k (?=get|describe|logs|apply|delete|exec)/, 'kubectl '],
+];
+
+/** Lo que cambia al escribir en un celular o pegar desde una terminal, sin cambiar la respuesta. */
+function looseText(raw: string): string {
+  let s = normalizeText(raw.replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/[—–]/g, '--').replace(/^\s*[$>#]\s+/, ''))
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.!?]+$/, '');
+  for (const [from, to] of ALIASES) s = s.replace(from, to);
+  return s;
+}
+
+/** El nombre sin adornos: «@Component» = «Component», «inject()» = «inject», «".arb"» = «arb». */
+const bareText = (s: string): string => s.replace(/^["'@.(]+|["').]+$/g, '').replace(/\($/, '');
+
+const words = (s: string): string[] => s.split(/[^\p{L}\p{N}_$-]+/u).filter(Boolean).map(w => (w.length > 4 ? w.replace(/s$/, '') : w));
+
+/** ¿Las palabras esperadas aparecen seguidas dentro de la respuesta? («docker run -d nginx» contiene «docker run»). */
+function containsPhrase(given: string[], expected: string[]): boolean {
+  return given.some((_, i) => expected.every((w, k) => given[i + k] === w));
+}
+
+function distanceIsOne(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i += 1;
+  if (a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)) return true;
+  return a.slice(i, i + 2) === [...b.slice(i, i + 2)].reverse().join('') && a.slice(i + 2) === b.slice(i + 2);
+}
+
 export function checkTextAnswer(input: string, texts: string[]): PracticeVerdict {
   const given = normalizeText(input);
   if (!given) return 'invalid';
-  return texts.includes(given) ? 'correct' : 'wrong';
+  if (texts.includes(given)) return 'correct';
+  const loose = looseText(input);
+  const bare = bareText(loose);
+  const expected = texts.map(t => bareText(looseText(t)) || looseText(t));
+  if (expected.includes(bare) || expected.includes(loose)) return 'correct';
+  // Una frase corta que contiene la respuesta vale, salvo que niegue o enumere varias opciones.
+  const mine = words(loose);
+  const hedges = /\b(no|nunca|ni|o|y|or|and|not)\b|[,|]/.test(loose) || /\s\/\s/.test(input);
+  if (!hedges && mine.length <= 9) {
+    for (const e of expected) {
+      const parts = words(e);
+      if (e.length >= 3 && parts.length && containsPhrase(mine, parts)) return 'correct';
+    }
+  }
+  return expected.some(e => e.length >= 5 && distanceIsOne(bare, e)) ? 'close' : 'wrong';
 }
 
-export type PracticeVerdict = 'correct' | 'wrong' | 'unit' | 'invalid' | 'simplify' | 'fraction';
+export type PracticeVerdict = 'correct' | 'wrong' | 'close' | 'unit' | 'invalid' | 'simplify' | 'fraction';
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 
@@ -291,6 +340,7 @@ export interface PracticeContext {
 const FEEDBACK: Record<PracticeVerdict, string> = {
   correct: '¡Correcto!',
   wrong: 'Todavía no. Revisa el planteamiento; si te atascas, pide una pista.',
+  close: 'Casi: vas bien, pero hay un error al escribirla. Revisa letra por letra y los espacios.',
   unit: 'La unidad no corresponde a lo que se pide. Revisa qué magnitud estás calculando.',
   invalid: 'Escribe un número (puedes usar coma decimal, una fracción como -3/4 o una unidad, por ejemplo 4,7 kΩ).',
   simplify: 'El valor es correcto, pero falta simplificar: divide arriba y abajo por el mismo número hasta que no se pueda más (y deja el signo arriba).',
@@ -329,7 +379,7 @@ export function enhancePracticeCards(container: HTMLElement, ctx: PracticeContex
 
     const extra = document.createElement('div');
     extra.className = 'practica-extra';
-    const finish = (verdict: PracticeVerdict) => {
+    const finish = (verdict: PracticeVerdict, written = '') => {
       card.classList.remove('is-wrong');
       if (verdict === 'correct') {
         card.classList.add('is-correct');
@@ -340,7 +390,9 @@ export function enhancePracticeCards(container: HTMLElement, ctx: PracticeContex
         controls.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button.practica-check').forEach(el => (el.disabled = true));
       } else {
         card.classList.add('is-wrong');
-        feedback.textContent = verdict === 'invalid' && meta.expression ? EXPRESSION_INVALID : FEEDBACK[verdict];
+        feedback.textContent = verdict === 'invalid' && meta.expression ? EXPRESSION_INVALID
+          : verdict === 'wrong' && written ? `«${written}» no es la respuesta. Lee otra vez la pregunta o pide una pista.`
+          : FEEDBACK[verdict];
         if (verdict === 'wrong' && attempts === 1) ctx.onWrong(id, label);
         if (verdict === 'wrong' && attempts >= 2 && hint) hint.hidden = false;
       }
@@ -392,7 +444,7 @@ export function enhancePracticeCards(container: HTMLElement, ctx: PracticeContex
           })
           : checkNumericAnswer(input.value, { id, question: '', answer: meta.answer, unit: meta.unit, tolerance: meta.tolerance ?? 0.01, fraction: meta.fraction });
         if (verdict === 'correct' || verdict === 'wrong') attempts += 1;
-        finish(verdict);
+        finish(verdict, meta.texts ? input.value.trim().slice(0, 60) : '');
       };
       check.addEventListener('click', run);
       input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); run(); } });

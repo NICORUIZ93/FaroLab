@@ -63,17 +63,6 @@ fl09-registros
 
 ![Captura real: se crean el grupo y el flujo, se escriben tres eventos y get-log-events los devuelve en orden](./figures/m09-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Grupo | Reúne los registros de una aplicación | Todos los registros mezclados |
-| Flujo | Separa los orígenes (servidor, contenedor) | No sabes de quién es cada línea |
-| Marca de tiempo | Ordena los eventos | No puedes reconstruir qué pasó primero |
-| Retención | Limita cuánto se guarda | Pagas por guardar registros viejos para siempre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear grupo y flujo**
 
 ```bash
@@ -136,9 +125,10 @@ El prefijo `/aws/lambda` sirve para ver los de todas tus funciones; `--log-group
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea un grupo `/prueba/api` con retención de 3 días y un flujo `a`.
-2. Escribe dos mensajes y léelos de vuelta con `get-log-events`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes en un flujo que no existe. CloudWatch responde `ResourceNotFoundException`: el flujo (y el grupo) deben crearse antes. Compruébalo con `--log-stream-name fantasma`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes en un flujo que no existe. CloudWatch responde `ResourceNotFoundException`: el flujo (y el grupo) deben crearse antes. Compruébalo con `--log-stream-name fantasma`.
 
 **Si no ves eso:** si `create-log-group` dice `ResourceAlreadyExistsException`, el grupo ya existe (sigue con el siguiente paso); si `put-log-events` rechaza la marca de tiempo, está en segundos y debe estar en **milisegundos** (añade `000`).
 
@@ -162,17 +152,6 @@ fl09-buscar
 ```
 
 ![Captura real: filtro por palabra, por alternativas y por campos JSON sobre los registros de la tienda](./figures/m09-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `filter-log-events` | Busca en todos los flujos a la vez | Leerías flujo por flujo |
-| Patrón de texto | Encuentra palabras o frases | Tendrías que filtrar con `grep` fuera de la nube |
-| Patrón JSON | Filtra por campo y valor | Solo puedes buscar texto suelto |
-| Rango de tiempo | Reduce el volumen | Buscas entre días de registros |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Buscar por palabra y por frase**
 
@@ -247,9 +226,10 @@ aws logs tail /tienda/api --since 1h --format short | cut -c1-60
 
 #### Comprueba que funciona
 
-1. Filtra los eventos con `pedido` igual a 3 usando un patrón JSON.
-2. Busca los que tengan nivel `ERROR` **o** `INFO` con el patrón `?`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes un patrón JSON con un campo que no existe (`{ $.usuario = "ana" }`). No da error: simplemente devuelve **cero** eventos. Compruébalo: un filtro que no coincide con nada se ve igual que un filtro mal escrito, así que prueba primero con un campo que sabes que existe.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Busca los que tengan nivel `ERROR` **o** `INFO` con el patrón `?`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes un patrón JSON con un campo que no existe (`{ $.usuario = "ana" }`). No da error: simplemente devuelve **cero** eventos. Compruébalo: un filtro que no coincide con nada se ve igual que un filtro mal escrito, así que prueba primero con un campo que sabes que existe.
 
 **Si no ves eso:** si un patrón JSON devuelve 0 y esperabas resultados, comprueba que las llaves llevan espacios (`{ $.nivel = "ERROR" }`) y que los textos van entre comillas dobles; si falla `aws logs tail`, tu CLI es antigua: usa `filter-log-events`.
 
@@ -273,17 +253,6 @@ fl09-metricas
 ```
 
 ![Captura real: dos valores de Pedidos se agrupan en suma 12, promedio 6, máximo 7; y un filtro de métrica convierte una línea ERROR en la métrica Errores](./figures/m09-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Namespace | Agrupa tus métricas | Se mezclan con las de otras aplicaciones |
-| Dimensiones | Separan entornos o servicios | No distingues `dev` de `prod` |
-| Estadísticas | Resumen de varios valores por periodo | Tendrías cientos de puntos sueltos |
-| Filtro de métrica | Mide a partir de los registros | Habría que modificar el código para contar errores |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Publicar una métrica propia**
 
@@ -345,9 +314,10 @@ La línea `ERROR` apareció en los registros y, sin tocar ninguna aplicación, l
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Publica tres valores de una métrica `Latencia` (por ejemplo 100, 200, 300 ms) y calcula su promedio con `get-metric-statistics`.
-2. Escribe dos líneas `ERROR` más y comprueba que la suma de `Errores` sube.
-3. **Rompe y comprueba · 2 min:** predice qué devuelve `get-metric-statistics` si pides una métrica que nunca publicaste. No da error: devuelve `Datapoints` vacío (`None` con `--output text`). Compruébalo con `--metric-name Fantasma`.
+2. **Rompe y comprueba · 2 min:** predice qué devuelve `get-metric-statistics` si pides una métrica que nunca publicaste. No da error: devuelve `Datapoints` vacío (`None` con `--output text`). Compruébalo con `--metric-name Fantasma`.
 
 **Si no ves eso:** si `get-metric-statistics` devuelve `None`, el rango de tiempo no cubre el momento en que publicaste (ensánchalo) o las dimensiones no coinciden exactamente con las que usaste al publicar; si el filtro no cuenta, el patrón no coincide con el texto de tus líneas.
 
@@ -371,17 +341,6 @@ fl09-alarmas
 ```
 
 ![Captura real: una alarma con umbral 10 pasa de INSUFFICIENT_DATA a ALARM cuando llega un valor 20, y otra con umbral 1000 queda en OK](./figures/m09-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Umbral y operador | Definen qué es «anormal» | La alarma no sabe cuándo saltar |
-| Periodos de evaluación | Evitan falsas alarmas por un pico aislado | Cada valor suelto dispara la alarma |
-| Estado `OK`/`ALARM`/`INSUFFICIENT_DATA` | Resumen de la salud de la métrica | Hay que revisar números a mano |
-| Acción SNS | Avisa al equipo | La alarma cambia de estado y nadie se entera |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear una alarma**
 
@@ -468,10 +427,7 @@ Todo el camino funciona: una línea `ERROR` en los registros → métrica `Error
 
 **Para ir más allá:** [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Sintaxis de filtros de registros](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html) · [Métricas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html) · [Alarmas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl9-cloudwatch

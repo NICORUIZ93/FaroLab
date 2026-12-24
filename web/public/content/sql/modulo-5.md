@@ -237,8 +237,6 @@ Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm5-left
 pregunta: `A LEFT JOIN B` conserva…

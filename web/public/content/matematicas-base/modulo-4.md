@@ -306,8 +306,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: sist-2x2
 pregunta: Resuelve \(x+y=10\), \(x-y=4\). ¿Cuánto vale \(x\)?

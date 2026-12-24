@@ -36,8 +36,6 @@ flowchart LR
 sb01-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · A dónde vas a llegar**
 
 Así arranca `reparto-api` al final del capítulo, con el perfil `dev`. No escribas nada todavía.
@@ -80,8 +78,6 @@ El perfil `dev` está activo, los pedidos de ejemplo se crearon al arrancar y ca
 ```animacion
 sb01-contexto
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Preguntarle al contenedor qué tiene**
 
@@ -176,9 +172,9 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 
 #### Comprueba que funciona
 
-1. Cambia la clase principal como en el Ejemplo 1, guarda y arranca con `./gradlew bootRun`. Debes ver: después de `Started RepartoApiApplication`, `¿Hay un pedidoController? true` y `¿Hay un clienteController? false`.
-2. Agrega las líneas de `getBean` del Ejemplo 2 y vuelve a arrancar. Debes ver: `El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]`.
-3. Mira la última línea. Debes ver: `¿Es el mismo objeto? true`, la prueba de que el contenedor entrega siempre el mismo bean.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega las líneas de `getBean` del Ejemplo 2 y vuelve a arrancar. Debes ver: `El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]`.
 
 **Si no ves eso:** sale `¿Hay un pedidoController? false` → escribiste el nombre con mayúscula inicial (`PedidoController`); el nombre del bean empieza en minúscula. No compila en `IO.println` → tu JDK no es el 25; revisa el capítulo 0, tema 2.
 
@@ -197,8 +193,6 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 ```animacion
 sb01-component
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un notificador con @Component**
 
@@ -339,8 +333,7 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 
 #### Comprueba que funciona
 
-1. Guarda `NotificadorCorreo.java` en la carpeta `notificacion`, cambia la clase principal como en el Ejemplo 1 y arranca. Debes ver: `¿Hay un notificadorCorreo? true` y `Correo para Ana Gómez: tu pedido va en camino`.
-2. Guarda `PedidoService.java` con `@Service`, cambia la clase principal como en el Ejemplo 2 y arranca. Debes ver: `¿Hay un pedidoService? true` y `Pedidos: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice `false` aunque la anotación está → la clase quedó en un paquete fuera de `co.reparto.api` (revisa la línea `package`). No aparece la línea del correo → falta el `import org.springframework.stereotype.Component`, o no guardaste el archivo.
 
@@ -359,8 +352,6 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 ```animacion
 sb01-inyeccion
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El controlador recibe el servicio**
 
@@ -510,9 +501,10 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Deja la clase principal como en el capítulo 0, guarda `PedidoService` y `PedidoController` con sus constructores y arranca. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: `[]`.
-2. Guarda `PedidosDeEjemplo.java`, reinicia la aplicación. Debes ver: en el log, `Correo para Ana Gómez: recibimos tu pedido 1` y `Correo para Luis Peña: recibimos tu pedido 2`.
-3. Repite `curl -s localhost:8080/pedidos`. Debes ver: `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`: el controlador y el runner comparten el mismo servicio.
+2. Repite `curl -s localhost:8080/pedidos`. Debes ver: `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`: el controlador y el runner comparten el mismo servicio.
 
 **Si no ves eso:** sigue saliendo la lista vieja → no reiniciaste o el controlador aún tiene `List.of(...)` escrito a mano; cámbialo por `servicio.listar()`. Sale `[]` después del Ejemplo 2 → `PedidosDeEjemplo` no tiene `@Component`; agrégalo y reinicia.
 
@@ -531,8 +523,6 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 ```animacion
 sb01-bean
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un reloj con la zona de Bogotá**
 
@@ -664,9 +654,10 @@ $ curl -s localhost:8080/pedidos
 
 #### Comprueba que funciona
 
-1. Guarda `RelojConfig.java` en la carpeta `config` y el nuevo `PedidoService`. Arranca y ejecuta `curl -s localhost:8080/pedidos`. Debes ver: los pedidos con la hora de Bogotá entre paréntesis, como `"Pedido 1: Ana Gómez (22:57)"` pero con la hora de tu reloj.
-2. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
-3. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
+2. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
 
 **Si no ves eso:** la aplicación no arranca porque no hay un bean de tipo `Clock` → falta `@Configuration` o `@Bean` en `RelojConfig`; agrégalos. Sigue diciendo `12:30` → no guardaste `RelojConfig` o no reiniciaste.
 
@@ -685,8 +676,6 @@ $ curl -s localhost:8080/pedidos
 ```animacion
 sb01-primary-qualifier
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos notificadores: Spring no sabe cuál usar**
 
@@ -925,9 +914,10 @@ $ curl -s localhost:8080/pedidos
 
 #### Comprueba que funciona
 
-1. Crea `Notificador`, `NotificadorSms`, cambia `NotificadorCorreo` y `PedidoService` como en el Ejemplo 1, y arranca. Debes ver: `APPLICATION FAILED TO START` y `required a single bean, but 2 were found`.
-2. Agrega `@Primary` a `NotificadorCorreo` y arranca. Debes ver: `Correo para Ana Gómez: recibimos tu pedido 1`.
-3. Agrega `@Qualifier("notificadorSms")` en el constructor de `PedidoService` y arranca. Debes ver: `SMS para Ana Gómez: recibimos tu pedido 1`, aunque el correo sigue con `@Primary`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `@Primary` a `NotificadorCorreo` y arranca. Debes ver: `Correo para Ana Gómez: recibimos tu pedido 1`.
+2. Agrega `@Qualifier("notificadorSms")` en el constructor de `PedidoService` y arranca. Debes ver: `SMS para Ana Gómez: recibimos tu pedido 1`, aunque el correo sigue con `@Primary`.
 
 **Si no ves eso:** con `@Qualifier` sigue saliendo `Correo para` → no guardaste `PedidoService` o el nombre está mal escrito (debe ser `notificadorSms`, con minúscula inicial). No compila `@Primary` → falta `import org.springframework.context.annotation.Primary`.
 
@@ -946,8 +936,6 @@ $ curl -s localhost:8080/pedidos
 ```animacion
 sb01-perfiles
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · application.yml y @Value**
 
@@ -1087,9 +1075,10 @@ $ curl -s localhost:8080/pedidos
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Borra `application.properties`, guarda `application.yml` y el nuevo `NotificadorSms`, y arranca. Debes ver: `SMS desde 85432 para Ana Gómez: recibimos tu pedido 1`.
 2. Marca `PedidosDeEjemplo` con `@Profile("dev")`, guarda `application-dev.yml` y arranca sin argumentos. Debes ver: `No active profile set` y luego `curl -s localhost:8080/pedidos` responde `[]`.
-3. Arranca con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `The following 1 profile is active: "dev"` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 1`.
 
 **Si no ves eso:** la aplicación falla porque no resuelve `${reparto.sms.remitente}` → la sangría del YAML está mal; usa dos espacios por nivel, nunca tabulaciones. Con `dev` sigue saliendo `85432` → el archivo no se llama exactamente `application-dev.yml` o no está en `src/main/resources`.
 
@@ -1108,8 +1097,6 @@ $ curl -s localhost:8080/pedidos
 ```animacion
 sb01-error-bean
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Falta @Service**
 
@@ -1256,17 +1243,14 @@ La prueba pasa y la aplicación arranca con el perfil `dev`. Este es el proyecto
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Quita `@Service` de `PedidoService`, guarda y arranca. Debes ver: `APPLICATION FAILED TO START` y `required a bean of type 'co.reparto.api.pedido.PedidoService' that could not be found.`
 2. Agrega `testLogging` a `build.gradle.kts` y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` y `NoSuchBeanDefinitionException`.
-3. Vuelve a poner `@Service` y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`.
-4. Arranca con el perfil `dev` y ejecuta `curl -s localhost:8080/pedidos`. Debes ver: los dos pedidos con la hora, como `"Pedido 1: Ana Gómez (22:59)"`.
 
 **Si no ves eso:** la prueba no muestra `PASSED` ni `FAILED` → falta el bloque `testLogging` dentro de `tasks.withType<Test>`. Con `@Service` puesto sigue fallando → falta `import org.springframework.stereotype.Service`; sin él la clase no compila.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb1-ioc

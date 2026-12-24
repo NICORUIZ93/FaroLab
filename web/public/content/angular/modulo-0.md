@@ -28,17 +28,6 @@ Una **terminal** es la ventana donde se escriben comandos: en Windows se llama P
 ng-node
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Node.js | Ejecuta las herramientas de Angular (la CLI, el servidor de desarrollo, el compilador) fuera del navegador | Ningún comando de Angular funciona: la terminal dice que no encuentra `node` ni `ng` |
-| npm | Descarga e instala los paquetes, incluida la propia Angular CLI | No se puede instalar `@angular/cli` ni las dependencias de un proyecto |
-| Versión LTS (22 o 24) | Angular 22 solo acepta ciertas versiones de Node.js | `ng new` se niega a crear el proyecto con una versión no soportada |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar Node.js y comprobarlo**
 
 Instalas Node.js y le preguntas a la terminal qué versión quedó.
@@ -109,17 +98,6 @@ Un **editor de código** es un programa para escribir código con colores, ayuda
 a00-vscode
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Terminal integrada | Deja escribir comandos sin salir del editor y ya abre en la carpeta del proyecto | Hay que saltar entre ventanas y es fácil ejecutar comandos en la carpeta equivocada |
-| File → Open Folder | Abre el proyecto completo, no un archivo suelto | La terminal arranca en otra carpeta y los comandos no encuentran los archivos del proyecto |
-| Extensión Angular Language Service | Entiende las plantillas de Angular: completa y marca errores en el HTML | Los errores de las plantillas solo aparecen al compilar, no mientras escribes |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar VS Code y usar su terminal**
 
 Abres la terminal de VS Code y compruebas que ve a Node.js.
@@ -154,10 +132,9 @@ $ cat .vscode/extensions.json
 
 #### Comprueba que funciona
 
-1. En VS Code usa **Terminal → New Terminal**, escribe `node -v` y presiona Enter. Debes ver: el mismo número del tema 1, por ejemplo `v22.23.5`.
-2. Cuando tengas el proyecto del tema 4, ábrelo con **File → Open Folder** y escribe `cat .vscode/extensions.json`. Debes ver: la línea `"recommendations": ["angular.ng-template"]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en la terminal escribe `cd ..` para salir de `mi-primera-app` y repite `cat .vscode/extensions.json`. Debes ver (en Linux y macOS): `cat: .vscode/extensions.json: No such file or directory`; en Windows el aviso dice que no encuentra la ruta. El archivo existe, pero estás en otra carpeta. Escribe `cd mi-primera-app`, repite el comando y vuelve a aparecer la recomendación.
+1. **Rompe y comprueba · 2 min:** en la terminal escribe `cd ..` para salir de `mi-primera-app` y repite `cat .vscode/extensions.json`. Debes ver (en Linux y macOS): `cat: .vscode/extensions.json: No such file or directory`; en Windows el aviso dice que no encuentra la ruta. El archivo existe, pero estás en otra carpeta. Escribe `cd mi-primera-app`, repite el comando y vuelve a aparecer la recomendación.
 
 **Si no ves eso:** `node` funciona en la terminal normal pero no en la de VS Code → VS Code estaba abierto cuando instalaste Node.js; ciérralo del todo y ábrelo otra vez. `cat` dice que el archivo no existe → abriste otra carpeta; vuelve a **File → Open Folder** y elige `mi-primera-app`, no la carpeta que la contiene.
 
@@ -172,17 +149,6 @@ La **Angular CLI** (interfaz de línea de comandos) es el comando `ng`: crea pro
 ```animacion
 ng-instalar
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `npm install -g` | `-g` instala la CLI para todo el computador, no solo para una carpeta | El comando `ng` solo existe dentro de un proyecto y no se puede usar `ng new` |
-| `@angular/cli` | Es el paquete que trae el comando `ng` | Sin él no hay forma de crear, generar ni compilar proyectos de Angular |
-| `ng version` | Confirma qué versión de la CLI y de Node.js quedaron trabajando juntas | No sabrías si la instalación terminó ni con qué versión vas a crear el proyecto |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Instalar la CLI y comprobarla**
 
@@ -218,10 +184,8 @@ En Windows, PowerShell puede negarse a ejecutar `ng`: el mensaje dice que `ng.ps
 
 #### Comprueba que funciona
 
-1. En la terminal escribe `ng version`. Debes ver: el dibujo grande que dice «Angular CLI» y, debajo, la línea `Angular CLI       : 22.3.0` (o una versión 22 más nueva).
-2. En la misma respuesta mira la línea de Node.js. Debes ver: el mismo número que te dio `node -v`, por ejemplo `Node.js           : 22.23.5`.
-
-3. **Rompe y comprueba · 2 min:** escribe `ng versoin` (con las letras cambiadas). Debes ver: `Error: Unknown argument: versoin`. El comando `ng` sí existe; lo que no reconoce es la palabra que le pasaste. Vuelve a escribir `ng version` bien y debe salir otra vez el dibujo «Angular CLI».
+1. En la salida de `ng version`, la línea `Angular CLI` debe empezar por 22.
+2. **Rompe y comprueba · 2 min:** escribe `ng versoin` (con las letras cambiadas). Debes ver: `Error: Unknown argument: versoin`. El comando `ng` sí existe; lo que no reconoce es la palabra que le pasaste. Vuelve a escribir `ng version` bien y debe salir otra vez el dibujo «Angular CLI».
 
 **Si la versión es 21 o menor:** en tu computador quedó otra CLI instalada antes, y la terminal encuentra esa primero. Míralas con `which -a ng` (en Windows, `where ng`): sale una línea por cada una. Mientras tanto puedes seguir sin quitar nada: escribe `npx @angular/cli@22` en lugar de `ng`, por ejemplo `npx @angular/cli@22 new mi-primera-app`. Dentro de un proyecto, `ng` usa la versión de ese proyecto.
 
@@ -240,17 +204,6 @@ ng-new-preguntas
 ```
 
 ![Captura real: la página de bienvenida de mi-primera-app con Angular 22, abierta en http://localhost:4200/ después de npm start](./figures/m00-app-bienvenida.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng new` | Crea la carpeta del proyecto con su configuración y descarga sus paquetes | No hay proyecto: `npm start` no encuentra `package.json` |
-| `npm start` (ejecuta `ng serve`) | Compila la app y la sirve en `http://localhost:4200/`, vigilando los cambios | La página no abre en el navegador: no hay servidor escuchando |
-| `src/app/app.html` | Es la plantilla del componente raíz: lo que se ve en la página | Si tiene un error, el servidor muestra `[ERROR]` y la página deja de actualizarse |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el proyecto**
 
@@ -386,25 +339,26 @@ Component update sent to client(s).
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng new mi-primera-app` y presiona Enter en las tres preguntas. Debes ver: muchas líneas que empiezan con `CREATE mi-primera-app/` y, al final, `✔ Packages installed successfully.`
-2. Escribe `cd mi-primera-app` y luego `npm start`. Debes ver: la línea `➜  Local:   http://localhost:4200/`.
-3. Abre `http://localhost:4200/` en el navegador. Debes ver: «Hello, mi-primera-app» y debajo «Congratulations! Your app is running. 🎉».
-4. Cambia el `<h1>` de `src/app/app.html` a `Hola` y guarda. Debes ver: en la terminal, `Component update sent to client(s).`, y en la página, «Hola, mi-primera-app», sin recargar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-5. **Rompe y comprueba · 2 min:** con el servidor encendido, cambia el `<h1>` por `<h1>Hola, {{ titulo() }}</h1>` (con `titulo`, que no existe) y guarda. Debes ver: en la terminal, `✘ [ERROR] TS2339: Property 'titulo' does not exist on type 'App'.`, con la línea 235 de `app.html` señalada. La página se queda con el último cambio bueno. Vuelve a escribir `title()`, guarda y el error desaparece.
+1. **Rompe y comprueba · 2 min:** con el servidor encendido, cambia el `<h1>` por `<h1>Hola, {{ titulo() }}</h1>` (con `titulo`, que no existe) y guarda. Debes ver: en la terminal, `✘ [ERROR] TS2339: Property 'titulo' does not exist on type 'App'.`, con la línea 235 de `app.html` señalada. La página se queda con el último cambio bueno. Vuelve a escribir `title()`, guarda y el error desaparece.
 
-**Si no ves eso:** `ng new` termina en `Package install failed` o `npm start` dice `Could not find the '@angular/build:dev-server' builder` → faltan los paquetes; haz el ejemplo 2. `npm start` se queja de que no encuentra `package.json` → no entraste a la carpeta; escribe `cd mi-primera-app` y repite. La página no cambia en el paso 4 → el archivo no está guardado (la pestaña de VS Code muestra un punto blanco) o cerraste la terminal del servidor; guarda con Ctrl + S y vuelve a correr `npm start`.
+**Si no ves eso:** `ng new` termina en `Package install failed` o `npm start` dice `Could not find the '@angular/build:dev-server' builder` → faltan los paquetes; haz el ejemplo 2. `npm start` se queja de que no encuentra `package.json` → no entraste a la carpeta; escribe `cd mi-primera-app` y repite.
+
+**Si cambias el archivo y la página sigue igual,** mira la terminal del servidor. Al guardar debe decir `Changes detected. Rebuilding...`. Si no lo dice, el servidor no vio tu cambio, y casi siempre es una de estas tres cosas:
+
+- **No guardaste:** la pestaña de VS Code muestra un punto blanco. Guarda con Ctrl + S (Cmd + S en Mac).
+- **Editaste otro proyecto:** pasa cuando hay dos carpetas parecidas. El título de la ventana de VS Code dice cuál tienes abierta; debe ser la misma donde corriste `npm start`.
+- **El servidor está apagado:** vuelve a correr `npm start`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng0-servidor
 pregunta: ¿Qué comando arranca el servidor de desarrollo de Angular que reconstruye la página al guardar?
 texto: npm start
 texto: ng serve
-pista: Son dos formas equivalentes; una usa npm, la otra el comando ng.
+pista: Lo escribiste en la terminal antes de abrir http://localhost:4200.
 paso: El servidor de desarrollo se levanta con el script start de npm.
 paso: npm start ejecuta por dentro ng serve, así que ambos sirven.
 ```

@@ -234,8 +234,6 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m6-lin
 pregunta: Linealizando \(f(x)=x^2\) alrededor de \(x=3\), ¿cuál es la pendiente \(df/dx\) en ese punto?

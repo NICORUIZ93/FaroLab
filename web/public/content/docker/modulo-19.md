@@ -36,17 +36,6 @@ dk19-arquitectura
 
 ![Captura real: la imagen aurora/final-api se construye en dos etapas, no contiene npm, corre como node y su healthcheck usa la propia API](./figures/m19-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `/salud` con `SELECT 1` | La API solo está sana si llega a la base de datos | Un healthcheck verde con la base de datos caída |
-| `pool.on('error')` | Una caída de la base de datos no tumba la API | El proceso termina con un error no atendido (capítulo 7) |
-| Etapa `deps` + final sin npm | Imagen pequeña y sin herramientas que no se usan | 22 vulnerabilidades de npm en producción (capítulo 14) |
-| Secreto leído de archivo | La contraseña no está en el entorno | La contraseña aparece en `docker inspect` |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La base de datos inicial**
 
 `final/db/init.sql`
@@ -185,9 +174,10 @@ La imagen corre como `node`, no trae npm, y lleva solo los paquetes de producci�
 
 #### Comprueba que funciona
 
-1. Revisa que `package-lock.json` se creó junto a `package.json`.
-2. Mira el tamaño con `docker images aurora/final-api:1.0` y compáralo con `node:26-alpine`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la API no encuentra el secreto. Ejecuta `docker run --rm aurora/final-api:1.0`: termina de inmediato con `ENOENT: no such file or directory, open '/run/secrets/db_clave'`. La API se niega a arrancar sin su contraseña, que es lo correcto: un error claro al arrancar es mucho mejor que fallar después.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira el tamaño con `docker images aurora/final-api:1.0` y compáralo con `node:26-alpine`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la API no encuentra el secreto. Ejecuta `docker run --rm aurora/final-api:1.0`: termina de inmediato con `ENOENT: no such file or directory, open '/run/secrets/db_clave'`. La API se niega a arrancar sin su contraseña, que es lo correcto: un error claro al arrancar es mucho mejor que fallar después.
 
 **Si no ves eso:** si `npm install --package-lock-only` no crea el archivo, revisa que estás en la carpeta `api` y que `package.json` es JSON válido.
 
@@ -223,17 +213,6 @@ dk19-compose
 ```
 
 ![Captura real: docker compose up --wait deja db, api y proxy healthy, y el proxy es el único servicio con puertos publicados](./figures/m19-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `internal: true` en `datos` | La base de datos no tiene ruta hacia internet | Un contenedor comprometido podría sacar datos |
-| `condition: service_healthy` | Cada servicio arranca cuando el anterior está sano | La API arranca antes que la base de datos y falla |
-| `read_only` + `tmpfs` | Nada se puede escribir fuera de las carpetas temporales | Un atacante puede dejar archivos en el contenedor |
-| `x-comun` con ancla | Una sola definición de lo repetido | Copias que se desincronizan entre servicios |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Secreto y certificados**
 
@@ -460,16 +439,6 @@ dk19-verificar
 
 ![Captura real: scripts/verificar.sh recorre las comprobaciones funcionales, de seguridad y de operación, todas en verde, y termina con 10 de 10](./figures/m19-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Una función `comprobar` | Cada prueba se escribe en una línea, con su descripción | Un script largo y difícil de leer |
-| Contador de fallas y código de salida | El script sirve de puerta en CI | Un problema pasa inadvertido porque el script «terminó» |
-| Pruebas de seguridad, no solo funcionales | Una regresión en la segmentación o en los permisos se detecta | La red `datos` se abre por error y nadie lo nota |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El script de verificación**
 
 `final/scripts/verificar.sh`
@@ -588,16 +557,6 @@ dk19-respaldo
 
 ![Captura real: pg_dump genera el respaldo, tras borrar la tabla la API responde 503 y la verificación falla, y al restaurar vuelven los tres productos y 10 de 10](./figures/m19-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `pg_dump` dentro del contenedor | Usa la versión exacta de PostgreSQL del servidor | Un cliente de otra versión puede fallar o producir un respaldo incompatible |
-| `exec -T` | Salida limpia, sin caracteres de terminal | El archivo de respaldo sale con basura y no se restaura |
-| Simulacro de recuperación | Demuestra que el respaldo sirve | Descubrir en pleno desastre que el respaldo está vacío |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Respaldar**
 
 ```bash
@@ -663,10 +622,7 @@ Los tres productos volvieron y la verificación da 10 de 10. Al final, `docker c
 
 **Para ir más allá:** [Compose en producción](https://docs.docker.com/compose/how-tos/production/) · [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) · [Redes internas](https://docs.docker.com/reference/compose-file/networks/#internal) · [Lista de verificación de seguridad de Docker (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk19-final

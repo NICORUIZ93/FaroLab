@@ -30,8 +30,6 @@ flowchart LR
 ms01-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los datos se pierden al reiniciar**
 
 Con el código del capítulo 0, arranca `pedidos-service` (`./gradlew :pedidos-service:bootRun`), crea un pedido y míralo:
@@ -55,8 +53,9 @@ La lista vacía es el problema que resuelve este capítulo.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Arranca `pedidos-service` desde la raíz de `reparto-ms` y crea el pedido de Ana Gómez. Debes ver: `{"id":1,"cliente":"Ana Gómez",…,"estado":"CREADO"}`.
-2. Reinicia el servicio y ejecuta `curl -s localhost:8081/pedidos`. Debes ver: `[]`.
 
 **Si no ves eso:** si `curl` dice `Connection refused`, el servicio todavía está arrancando o se detuvo: espera la línea `Started PedidosServiceApplication`. Si después de reiniciar ves el pedido, no reiniciaste ese servicio (revisa la terminal correcta).
 
@@ -75,8 +74,6 @@ La lista vacía es el problema que resuelve este capítulo.
 ```animacion
 ms01-database-per-service
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos PostgreSQL en compose.yaml**
 
@@ -163,8 +160,7 @@ Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `
 
 #### Comprueba que funciona
 
-1. Desde la raíz de `reparto-ms`, ejecuta `docker compose up -d` y luego el `docker compose ps` del ejemplo 1. Debes ver: `reparto-ms-postgres-pedidos-1` con `0.0.0.0:5433->5432/tcp` y `reparto-ms-postgres-conductores-1` con `0.0.0.0:5434->5432/tcp`.
-2. Ejecuta el primer comando del ejemplo 3. Debes ver: `FATAL:  database "conductores" does not exist`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `Cannot connect to the Docker daemon`, Docker no está encendido: ábrelo y repite. Si sale `port is already allocated`, otro PostgreSQL usa el 5433 o el 5434: detenlo o cambia el número de la izquierda en `compose.yaml`.
 
@@ -183,8 +179,6 @@ Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `
 ```animacion
 ms01-postgres-por-servicio
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las dependencias**
 
@@ -301,8 +295,9 @@ $ curl -s localhost:8082/actuator/health/db
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con `docker compose up -d` hecho, arranca `pedidos-service`. Debes ver: `HikariPool-1 - Start completed.` y `Tomcat started on port 8081`.
-2. Ejecuta `curl -s localhost:8082/actuator/health/db` con `conductores-service` arriba. Debes ver: `{"details":{"database":"PostgreSQL","validationQuery":"isValid()"},"status":"UP"}`.
 
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, los contenedores no están arriba: corre `docker compose up -d`. Si dice `FATAL: password authentication failed for user "pedidos"`, el usuario o la clave del `application.yml` no son los del `compose.yaml`.
 
@@ -321,8 +316,6 @@ $ curl -s localhost:8082/actuator/health/db
 ```animacion
 ms01-flyway
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La primera migración de cada servicio**
 
@@ -695,9 +688,7 @@ El pedido sigue ahí: ya no vive en memoria.
 
 #### Comprueba que funciona
 
-1. Arranca los dos servicios. Debes ver: en cada uno, `Successfully applied 1 migration to schema "public", now at version v1`.
-2. Ejecuta el `\dt` del ejemplo 3 en `postgres-pedidos`. Debes ver: `flyway_schema_history` y `pedidos`, y ninguna tabla `conductores`.
-3. Crea un pedido, reinicia `pedidos-service` y ejecuta `curl -s localhost:8081/pedidos`. Debes ver: el pedido que creaste, con su `"id"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el arranque dice `Schema validation: missing table [pedidos]`, Flyway no corrió: falta `spring-boot-starter-flyway` o el archivo no está en `src/main/resources/db/migration`. Si dice `Unsupported Database: PostgreSQL 17.12`, falta `flyway-database-postgresql`.
 
@@ -716,8 +707,6 @@ El pedido sigue ahí: ya no vive en memoria.
 ```animacion
 ms01-referencias-por-id
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La columna conductor_id**
 
@@ -1001,9 +990,7 @@ La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese
 
 #### Comprueba que funciona
 
-1. Arranca `pedidos-service` con la `V2`. Debes ver: `Successfully applied 1 migration to schema "public", now at version v2`.
-2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
-3. Ejecuta el `\d pedidos` del ejemplo 2. Debes ver: la fila `conductor_id | bigint` y ninguna sección `Foreign-key constraints`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el `PUT` responde `404` con `"path":"/pedidos/1/conductor/1"`, no existe el pedido 1 en tu base: créalo primero. Si el arranque falla con `relation "conductores" does not exist`, quedó el archivo `V3__fk_conductor.sql`: bórralo.
 
@@ -1022,8 +1009,6 @@ La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese
 ```animacion
 ms01-tabla-de-otro
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El atajo**
 
@@ -1185,8 +1170,6 @@ El nombre de Carlos Ruiz existe, pero solo en la base de su dueño, `conductores
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms1-bd

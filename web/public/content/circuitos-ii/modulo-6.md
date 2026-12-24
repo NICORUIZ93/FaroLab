@@ -56,8 +56,6 @@ Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **Electró
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-fp-corr
 pregunta: Corregir el factor de potencia de 0,8 a 1 reduce la corriente de línea. Si la carga consume \(P=480\ \text{W}\) a 120 V, con \(fp=1\) la corriente es \(P/V\). ¿Cuánto (A)?

@@ -48,14 +48,6 @@ paso: Traduce errores de dominio a respuestas estándar RFC 9457 (404, 409, 415)
 paso: Valida todas las reglas de acceso y códigos HTTP en segundos con ./gradlew test (PedidoAccessTest).
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Regla dentro de `Pedido.asignarConductor()` | La entidad protege sus propias invariantes de negocio | Cualquier controlador podría reasignar un pedido ya entregado |
-| DTOs `record` (`PedidoRespuesta`) | Separa el contrato HTTP del modelo interno de base de datos | Se filtran `clienteId` y `objectKey` privados en el JSON |
-| `PedidoExceptionHandler` (RFC 9457) | Traduce excepciones de negocio a HTTP `404`/`409`/`415` claros | El cliente recibe `500 Internal Server Error` opacos |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -471,9 +463,10 @@ conductores-service caído           -> HTTP 503 Service Unavailable
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Revisa por qué `idempotencyKey` en `EventoPedido` permite `null` en los eventos `CREADO` y `ASIGNADO`, y se exige obligatoria únicamente en `PATCH /estado` y `POST /evidencias`.
-2. Confirma que `PedidoExceptionHandler` distingue `RestClientResponseException` (`404`/`502` cuando `conductores-service` respondió error) de `ResourceAccessException` (`503` cuando está caído o inaccesible por mTLS).
-3. Si alguna transición inválida devolviera `500` en lugar de `409`, revisa que `PedidoExceptionHandler` esté en el paquete `co.reparto.pedidos.pedido` (escaneado por `@SpringBootApplication`).
+2. Si alguna transición inválida devolviera `500` en lugar de `409`, revisa que `PedidoExceptionHandler` esté en el paquete `co.reparto.pedidos.pedido` (escaneado por `@SpringBootApplication`).
 
 ### Tema 3: Contrato REST para los clientes · Fundamentos · 40 min
 
@@ -599,18 +592,17 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. **Hito 25 % completado:** ya tienes creadas las entidades JPA (`Pedido`, `EventoPedido`), ambos repositorios, `ConductorController`, `PedidoExceptionHandler` y los 4 DTOs de entrada/salida.
-2. Verifica que `PedidoRespuesta` expone los siete campos exactos (`id`, `cliente`, `direccion`, `valor`, `estado`, `conductorId`, `conductor`) que esperarán Angular y Flutter.
-3. **Siguiente paso (Módulo 2 · 25 % → 45 %):** conectarás Spring Boot con PostgreSQL, levantarás Keycloak (`reparto-realm.json`), escribirás los controladores y configurarás mTLS entre microservicios para probar el backend en vivo.
+2. **Siguiente paso (Módulo 2 · 25 % → 45 %):** conectarás Spring Boot con PostgreSQL, levantarás Keycloak (`reparto-realm.json`), escribirás los controladores y configurarás mTLS entre microservicios para probar el backend en vivo.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si comentas el `if (this.conductorId != null)` en `Pedido.java` y corres `./gradlew :pedidos-service:test`, ¿qué prueba exacta de `PedidoAccessTest` debe ponerse en rojo?
-2. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa fallar `devuelve409AlReasignarY404SiConductorNoExiste()` y restaura la línea con `git checkout`.
+3. **Predice:** si comentas el `if (this.conductorId != null)` en `Pedido.java` y corres `./gradlew :pedidos-service:test`, ¿qué prueba exacta de `PedidoAccessTest` debe ponerse en rojo?
+4. **Comprueba:** haz el cambio, corre `./gradlew :pedidos-service:test`, observa fallar `devuelve409AlReasignarY404SiConductorNoExiste()` y restaura la línea con `git checkout`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa1-idempotencia

@@ -54,15 +54,13 @@ La hoja de ruta: en el Módulo 1 harás las cuatro operaciones básicas (CRUD). 
 
 En el **Módulo 1** te conectas con `mongosh`, creas la colección de pedidos y haces las cuatro operaciones CRUD: insertar, leer, actualizar y borrar.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo0-doc
 pregunta: En MongoDB, el equivalente a una "fila" de SQL es un...
 texto: documento
+texto: document
 pista: Un objeto tipo JSON.
 paso: SQL guarda filas en tablas.
 paso: MongoDB guarda documentos (objetos JSON) en colecciones.

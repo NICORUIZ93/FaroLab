@@ -200,8 +200,6 @@ Un compañero calculó \(P = \frac{V_m^2}{R}\) usando el voltaje **pico** en lug
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-p
 pregunta: Con \(V_{rms}=120\), \(I_{rms}=5\) y factor de potencia \(0{,}8\), ¿la potencia media \(P\)?

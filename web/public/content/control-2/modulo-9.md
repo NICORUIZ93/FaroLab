@@ -14,7 +14,6 @@
 - Predecir el efecto de \(R_k\) grande o pequeño.
 - Reconocer la estructura LQG (LQR + Kalman).
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -84,8 +83,6 @@ Con \(P=2\) y \(R_k=2\), halla \(K_k\) e interpreta.
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-kalman

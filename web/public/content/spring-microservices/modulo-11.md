@@ -138,9 +138,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Verifica que `conductoresReservados.remove(conductorId)` es naturalmente idempotente: llamarlo dos veces sobre el mismo `conductorId` deja exactamente el mismo estado libre sin lanzar error.
-2. En llamadas HTTP o Kafka reales hacia `conductores-service`, envía el `pedidoId` en la compensación (`DELETE /reservas/{pedidoId}`) para no liberar por accidente otra carrera nueva del mismo conductor.
-3. **Si no ves eso:** asocia siempre la reserva al par `(pedidoId, conductorId)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En llamadas HTTP o Kafka reales hacia `conductores-service`, envía el `pedidoId` en la compensación (`DELETE /reservas/{pedidoId}`) para no liberar por accidente otra carrera nueva del mismo conductor.
+2. **Si no ves eso:** asocia siempre la reserva al par `(pedidoId, conductorId)`.
 
 ---
 
@@ -270,10 +271,7 @@ curl -s -X POST http://localhost:8080/sagas/pedidos \
 
 **Para ir más allá:** consulta la guía de [Saga Pattern en Microservices.io](https://microservices.io/patterns/data/saga.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms11-saga

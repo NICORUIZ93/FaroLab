@@ -31,14 +31,6 @@ flowchart LR
   St -->|"BlocBuilder / BlocListener"| UI
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Cubit<String>` | Simplifica estado sin necesidad de crear clases de evento | Escribir eventos para un simple filtro añade ruido innecesario |
-| `Bloc<Event, State>` | Audita cada transición `(evento, estadoActual -> siguienteEstado)` | Sin eventos explícitos cuesta rastrear qué disparó un cambio en flujos complejos |
-| `emit(...)` inmutable | Emite un nuevo objeto distinto cuando cambia el estado | Mutar colecciones existentes hace que `BlocBuilder` ignore la actualización |
-
 **`lib/features/pedidos/presentation/bloc/pedido_cubit.dart` en `aurora_app`:**
 
 ```dart
@@ -85,14 +77,6 @@ Combinar **`sealed class`** con **`Equatable`** elimina esa ambigüedad: cada mo
 ```animacion
 fl20-bloc-eventos-estados
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `sealed class PedidoState` | Garantiza que el compilador exija manejar todos los estados posibles | Al agregar un nuevo estado quedarían pantallas olvidadas sin aviso |
-| `Equatable` + `List<Object?> get props` | Compara estado nuevo vs anterior por contenido real | `flutter_bloc` cree que dos instancias iguales son distintas y repinta sin necesidad |
-| Copia con spread `{...actuales, sku: n}` | Preserva inmutabilidad evitando alterar el mapa del estado previo | Modificar `actuales[sku] = n` corrompe comparaciones de igualdad en `blocTest` |
 
 **Implementación en `lib/features/pedidos/presentation/bloc/pedido_bloc.dart`:**
 
@@ -205,8 +189,9 @@ No issues found! (ran in 1.3s)
 
 #### Comprueba que funciona
 
-1. Implementa `pedido_bloc.dart` verificando que ningún estado comparte banderas ambiguas y todo campo es `final`.
-2. **Rompe y comprueba · 2 min:** quita `items` de `List<Object?> get props` en `PedidoBorrador` y observa cómo `PedidoBloc` deja de emitir actualizaciones cuando agregas un segundo artículo porque `Equatable` considera ambos borradores idénticos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `items` de `List<Object?> get props` en `PedidoBorrador` y observa cómo `PedidoBloc` deja de emitir actualizaciones cuando agregas un segundo artículo porque `Equatable` considera ambos borradores idénticos.
 
 ---
 
@@ -223,14 +208,6 @@ Además, su bloque **`verify`** comprueba mediante `mocktail` que no se enviaron
 ```animacion
 fl20-bloc-test
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `blocTest<PedidoBloc, PedidoState>` | Crea, actúa, recolecta stream de estados y cierra el BLoC automáticamente | Fugas de suscripciones o condiciones de carrera por `Future.delayed` |
-| `expect: () => const [...]` | Valida no solo el estado final sino también estados intermedios (`PedidoEnviando`) | Olvidar verificar el spinner `PedidoEnviando` dejaría regresiones visuales |
-| `verifyNever(() => repo.enviarPedido(any()))` | Certifica que validaciones de borrador frenan antes de tocar la red | Un pedido vacío dispararía POST inútiles al servidor |
 
 **`test/aurora_m20_bloc_test.dart` completo y verificado:**
 
@@ -306,8 +283,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m20_bloc_tes
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m20_bloc_test.dart --reporter expanded` y confirma `00:00 +3: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** quita `emit(PedidoEnviando(actuales));` de `_alConfirmarPedido` y observa cómo `blocTest` señala exactamente la falta del estado intermedio en la lista esperada.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `emit(PedidoEnviando(actuales));` de `_alConfirmarPedido` y observa cómo `blocTest` señala exactamente la falta del estado intermedio en la lista esperada.
 
 ---
 
@@ -325,14 +303,7 @@ Usa **Riverpod** cuando primas composición reactiva concisa entre proveedores y
 fl20-riverpod-vs-bloc
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Criterio | Riverpod 3 (`Notifier` / `AsyncNotifier`) | BLoC / Cubit (`flutter_bloc`) |
-|---|---|---|
-| Curva y *boilerplate* | Muy conciso; sin clases separadas por evento | Más explícito: separa `Event`, `State` y `Bloc` |
-| Dependencia del árbol UI | Funciona fuera de `BuildContext` con `Ref` | Usa `BlocProvider` del árbol o se inyecta con `get_it` |
-| Concurrencia y auditoría | Manual o mediante proveedores derivados | Nativos (`onTransition`, `droppable`, `restartable`) |
-| Suite de pruebas | `ProviderContainer` + `overrides` + `addTearDown` | `blocTest` verificando secuencia completa de emisiones |
+- **Curva y *boilerplate*:** muy conciso; sin clases separadas por evento.
 
 ```dart
 // Guía rápida dentro de aurora_app: cada herramienta en el dominio donde más brilla
@@ -355,13 +326,11 @@ No issues found! (ran in 1.7s)
 
 #### Comprueba que funciona
 
-1. Corre ambas suites juntas (`aurora_m5_riverpod_test.dart` y `aurora_m20_bloc_test.dart`) confirmando convivencia limpia dentro de `aurora_app`.
-2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl19-bloc

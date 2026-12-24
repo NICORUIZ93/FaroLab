@@ -240,8 +240,6 @@ Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm1-pipe
 pregunta: ¿Qué símbolo conecta la salida de un comando con la entrada del siguiente?

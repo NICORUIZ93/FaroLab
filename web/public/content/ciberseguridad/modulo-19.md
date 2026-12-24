@@ -187,9 +187,9 @@ La huella identifica el archivo sin ejecutarlo: es una herramienta normal del si
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Deben salir el programa `(deleted)`, la cuenta `soporte2` y la tarea `actualizador`.
-2. Ejecuta el Ejemplo 3. La huella debe coincidir con la de `sleep`.
-3. Rompe y comprueba: **cuando termines el Tema 3**, corre `docker compose restart servidor` y repite la recolección. El programa borrado ya no aparece y no hay forma de recuperarlo; la tarea y la cuenta siguen ahí.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: **cuando termines el Tema 3**, corre `docker compose restart servidor` y repite la recolección. El programa borrado ya no aparece y no hay forma de recuperarlo; la tarea y la cuenta siguen ahí.
 
 **Si no ves eso:** si no aparece el programa, el servidor se reinició: corre `simular.sh` otra vez. Si `programa.bin` está vacío, `pgrep` no lo encontró.
 
@@ -330,9 +330,9 @@ Con el manifiesto rehecho las huellas vuelven a coincidir: sin firma, el engaño
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el Ejemplo 1. Debes ver la firma válida y las evidencias íntegras.
-2. Ejecuta el Ejemplo 2. La firma sigue válida y aparece `ALTERADA: volatil.txt`.
-3. Ejecuta el Ejemplo 3. Primero la firma sale `NO VÁLIDA`; tras restaurar, todo vuelve a estar en orden.
 
 **Si no ves eso:** si la firma nunca es válida, el correo de `firmantes` no coincide con el de `verificar.sh`. En un caso real la llave tiene frase y vive en otro equipo o en un dispositivo físico.
 
@@ -604,10 +604,11 @@ Un buen informe dice también lo que **no** se sabe. Escribir una suposición co
 
 #### Comprueba que funciona
 
-1. Ejecuta los Ejemplos 1 a 3 en orden. Todas las señales deben pasar a `después 0`.
-2. Abre `caso/informe.md` y léelo como si fueras de la dirección: el resumen debe entenderse sin saber de tecnología.
-3. Rompe y comprueba: corre `simular.sh` otra vez y, en lugar de reconstruir, solo termina el programa con `pkill -f '^/tmp/.sesion-x'`. Repite la recolección: la cuenta y la tarea siguen ahí. Eso es limpiar a medias.
-4. Al terminar, apaga todo con `docker compose down`. Conserva la carpeta `caso`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre `caso/informe.md` y léelo como si fueras de la dirección: el resumen debe entenderse sin saber de tecnología.
+2. Rompe y comprueba: corre `simular.sh` otra vez y, en lugar de reconstruir, solo termina el programa con `pkill -f '^/tmp/.sesion-x'`. Repite la recolección: la cuenta y la tarea siguen ahí. Eso es limpiar a medias.
+3. Al terminar, apaga todo con `docker compose down`. Conserva la carpeta `caso`.
 
 **Si no ves eso:** si `docker network disconnect` no encuentra la red, mira su nombre con `docker network ls`. Si el informe falla, falta la evidencia del Tema 1 o el manifiesto.
 
@@ -616,8 +617,6 @@ Un buen informe dice también lo que **no** se sabe. Escribir una suposición co
 **Para ir más allá:** [NIST SP 800-61, respuesta a incidentes](https://csrc.nist.gov/pubs/sp/800/61/r3/final) · [The Sleuth Kit](https://www.sleuthkit.org/) · [YARA](https://yara.readthedocs.io/) · [Volatility 3](https://github.com/volatilityfoundation/volatility3) · [RFC 3227, recolección de evidencia](https://www.rfc-editor.org/rfc/rfc3227)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy17-volatilidad

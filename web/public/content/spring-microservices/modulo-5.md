@@ -33,8 +33,6 @@ flowchart LR
 ms05-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida: cada servicio en su puerto**
 
 Con todo lo del capítulo 4 arriba:
@@ -54,8 +52,7 @@ El cliente tiene que conocer el puerto de cada servicio. Al final del capítulo 
 
 #### Comprueba que funciona
 
-1. Ejecuta `curl -s localhost:8761/eureka/apps | grep -E '<instanceId>|<status>'`. Debes ver: `conductores-service:8082` y `pedidos-service:8081`, los dos con `<status>UP</status>`.
-2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si falta un servicio en el directorio, no está corriendo o su `defaultZone` está mal (capítulo 4, tema 6). Si el `PUT` responde 500 con `No instances available`, espera 30 segundos a que pedidos refresque el directorio.
 
@@ -74,8 +71,6 @@ El cliente tiene que conocer el puerto de cada servicio. Al final del capítulo 
 ```animacion
 ms05-gateway
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El proyecto**
 
@@ -137,9 +132,7 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 
 #### Comprueba que funciona
 
-1. Arranca el gateway. Debes ver: `Netty started on port 8080 (http)`.
-2. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: el mismo JSON que en `curl -s localhost:8081/pedidos/1`.
-3. Ejecuta `curl -s localhost:8080/conductores`. Debes ver: `"status":404,"error":"Not Found"` con un campo `requestId`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá `reparto-api`, el proyecto de partida del capítulo 0): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
 
@@ -158,8 +151,6 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 ```animacion
 ms05-rutas
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Destinos por nombre y una ruta de solo lectura**
 
@@ -208,8 +199,7 @@ El `GET /conductores` pasa. El `POST /conductores` no cumple `Method=GET`, ningu
 
 #### Comprueba que funciona
 
-1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}]`.
-2. Ejecuta el `POST` del ejemplo. Debes ver: `"path":"/conductores","status":404,"error":"Not Found"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el `GET` responde 503, el gateway no encuentra `conductores-service` en Eureka: revisa que el servicio esté registrado y espera 30 segundos. Si el `POST` crea al conductor, falta la línea `- Method=GET` o la llamaste directo al 8082.
 
@@ -228,8 +218,6 @@ El `GET /conductores` pasa. El `POST /conductores` no cumple `Method=GET`, ningu
 ```animacion
 ms05-filtros
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · StripPrefix y AddResponseHeader**
 
@@ -323,8 +311,9 @@ La respuesta trae `X-Reparto-Gateway: reparto-ms`. En el log la ruta ya aparece 
 
 #### Comprueba que funciona
 
-1. Empaqueta y reinicia el gateway; ejecuta `curl -s -i localhost:8080/api/pedidos/1`. Debes ver: `HTTP/1.1 200 OK` y la cabecera `X-Reparto-Gateway: reparto-ms`.
-2. Mira la terminal del gateway. Debes ver: `GET /pedidos/1 -> 200 en … ms`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira la terminal del gateway. Debes ver: `GET /pedidos/1 -> 200 en … ms`.
 
 **Si no ves eso:** si `/api/pedidos/1` responde un 404 que no trae `requestId`, respondió `pedidos-service`: falta `StripPrefix=1` y la petición le llegó con `/api`. Si no sale la línea en el log, a `RegistroDePeticiones` le falta `@Component`.
 
@@ -343,8 +332,6 @@ La respuesta trae `X-Reparto-Gateway: reparto-ms`. En el log la ruta ya aparece 
 ```animacion
 ms05-rate-limiting
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Redis y la dependencia**
 
@@ -550,9 +537,7 @@ request_rate_limiter.{pedidos.127.0.0.1}.timestamp
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose up -d redis`. Debes ver: `Container reparto-ms-redis-1 Started`.
-2. Ejecuta el `for` de seis peticiones. Debes ver: tres `200` y después `429`.
-3. Espera tres segundos y ejecuta `curl -s -i localhost:8080/api/pedidos/1`. Debes ver: `HTTP/1.1 200 OK` y `X-RateLimit-Burst-Capacity: 3`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si todas responden 200, el filtro `RequestRateLimiter` quedó en otra ruta o con otra sangría. Si el gateway no arranca porque no encuentra el bean `porDireccionIp`, el nombre en `key-resolver: "#{@porDireccionIp}"` no coincide con el del método `@Bean`.
 
@@ -571,8 +556,6 @@ request_rate_limiter.{pedidos.127.0.0.1}.timestamp
 ```animacion
 ms05-bff
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin BFF: dos llamadas**
 
@@ -665,8 +648,7 @@ El pedido 1 llega con el nombre del conductor; el 9, que nadie ha asignado, lleg
 
 #### Comprueba que funciona
 
-1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/movil/pedidos/1`. Debes ver: `{"pedido":1,"estado":"ASIGNADO","conductor":"Carlos Ruiz"}`.
-2. Ejecuta lo mismo con un pedido recién creado, sin asignar. Debes ver: `"estado":"CREADO","conductor":null`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si responde 500, mira el log del gateway: lo más común es que el servicio aún no esté en Eureka (espera 30 segundos) o que al `WebClient.Builder` le falte `@LoadBalanced` y no pueda resolver el nombre `pedidos-service`.
 
@@ -685,8 +667,6 @@ El pedido 1 llega con el nombre del conductor; el 9, que nadie ha asignado, lleg
 ```animacion
 ms05-ruta-no-coincide
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -818,8 +798,6 @@ $ java -jar gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms5-gateway

@@ -57,16 +57,6 @@ nmap -n -T4 --max-retries 1 -p 8101,8200 127.0.0.1 | grep -E "^[0-9]+/tcp"
 
 Con un servidor escuchando en 8101, ese puerto sale `open`; el 8200, donde no hay nada, sale `closed`. La diferencia la marca que haya o no un servicio detrás.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `-sn` | Comprueba si el host está vivo | Se escanea un objetivo apagado |
-| `-p 8101,8200` | Escanea puertos concretos | Nmap tarda en mirar los 1000 |
-| estado `open` | Hay un servicio escuchando | — |
-| estado `closed` | El host responde, nadie escucha | Se confunde con filtrado |
-| `-T4 --max-retries 1` | Escaneo rápido, pocos reintentos | El escaneo tarda de más |
-
 **Ejemplo 3 · Rompe y comprueba: apaga el servicio y vuelve a escanear**
 
 ```bash
@@ -82,9 +72,9 @@ Al apagar el servidor del puerto 8101 y volver a escanear, ya no hay nada detrá
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Host is up`.
-2. Ejecuta el Ejemplo 2. Debes ver: `8101/tcp open` y `8200/tcp closed`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3 con el servidor ya apagado. Debes ver: `8101/tcp closed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3 con el servidor ya apagado. Debes ver: `8101/tcp closed`.
 
 **Si no ves eso:** si el 8101 sale `closed` en el Ejemplo 2, el servidor no alcanzó a arrancar: sube el `sleep`. Si Nmap pide privilegios para algún tipo de escaneo, usa los de estos ejemplos, que no los requieren.
 
@@ -157,20 +147,11 @@ pkill -f "http.server 8103" 2>/dev/null
 
 Un servidor web no saluda al conectarte: espera una petición. Nmap se la envía y lee la cabecera `Server` de la respuesta, de donde salen el nombre y la versión (la tuya mostrará tu versión de Python). Si un servicio no responde a ninguna sonda, o tarda demasiado, Nmap deja el puerto `open` sin versión: anótalo así en el informe, sin adivinar.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `-sV` | Interroga al servicio y lee su banner | Solo se sabe el número de puerto |
-| Banner | Texto de presentación con la versión | Nmap no puede identificar el software |
-| `--version-intensity 2` | Sondeo de versión rápido | El escaneo tarda mucho más |
-| `allow_reuse_address` | Permite reusar el puerto al reiniciar | El puerto queda ocupado un rato |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: el banner `220 AuroraFTP 2.3.4 listo` y el puerto `8102/tcp open  ftp`.
-2. Observa que la versión salió del banner, y que Nmap clasificó el servicio como `ftp` por su saludo.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
 
 **Si no ves eso:** si no aparece el banner, el servidor no arrancó a tiempo: sube el `sleep`. Si `nc` no termina, el `-w 2` le pone un límite de espera; confirma que está en el comando.
 
@@ -248,15 +229,6 @@ python3 matriz.py salidas/scan.gnmap
 
 La matriz lee el archivo greppable y lista solo los puertos abiertos con su servicio. De ese archivo salen las prioridades, sin tocar otra vez el objetivo.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `-oN` | Guarda la salida legible | Hay que recordar lo que se vio |
-| `-oG` | Guarda un formato para `grep` | El análisis se hace a mano |
-| `matriz.py` | Convierte el escaneo en prioridades | La lista de puertos no guía nada |
-| Separar escaneo y análisis | Un escaneo sirve muchas veces | Se repiten escaneos lentos |
-
 **Ejemplo 3 · Rompe y comprueba: analizar sin haber guardado**
 
 ```bash
@@ -272,17 +244,16 @@ Sin el archivo de evidencia, la matriz no tiene qué leer y falla: no se puede a
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `scan.gnmap` y `scan.nmap` en `salidas`, y una línea `8104/tcp open`.
-2. Ejecuta el Ejemplo 2. Debes ver: `127.0.0.1:8104 abierto -> servicio ...`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `resultado: sin evidencia que leer, la matriz no pudo analizar`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: `127.0.0.1:8104 abierto -> servicio ...`.
+2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `resultado: sin evidencia que leer, la matriz no pudo analizar`.
 
 **Si no ves eso:** si `matriz.py` no imprime nada en el Ejemplo 2, revisa que el escaneo del Ejemplo 1 encontró al menos un puerto abierto. Si el Ejemplo 3 dice que analizó, confirma que borraste `salidas/scan.gnmap`.
 
 **Para ir más allá:** [Referencia de Nmap](https://nmap.org/book/man.html) · [Estados de puerto en Nmap](https://nmap.org/book/man-port-scanning-basics.html) · [Detección de versiones (-sV)](https://nmap.org/book/vscan.html) · [Formatos de salida de Nmap](https://nmap.org/book/output.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy7-estados

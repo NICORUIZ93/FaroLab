@@ -34,14 +34,6 @@ flowchart LR
 
 [Laboratorio visual interactivo: Clases, objetos y referencias en memoria](/visuals/temas/java/modulo-1-poo.html)
 
-**Entiende cada pieza antes de compilar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `private final String sku` | Impide cambiar el identificador después de crear el producto | Alguien podría mutar el SKU de un producto ya facturado |
-| Validación en el constructor | Rechaza precios negativos o stock inicial inválido al nacer | Existes con objetos corruptos circulando en memoria |
-| `descontarStock(int)` | Centraliza la regla `stock >= 0` en un solo método | Cada pantalla repetiría (o olvidaría) validar el stock |
-
 **Archivo — `DemoProducto.java`**
 
 ```java
@@ -93,9 +85,10 @@ CAF-001 -> stock restante: 7
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoProducto.java`. **Debes ver:** `CAF-001 -> stock restante: 7`.
-2. Intenta llamar `cafe.descontarStock(20)` y comprueba que el programa detiene la operación con `IllegalArgumentException`.
-3. **Si no ves eso:** recuerda que solo la clase que coincide con el nombre del archivo (`DemoProducto`) puede llevar `public`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Intenta llamar `cafe.descontarStock(20)` y comprueba que el programa detiene la operación con `IllegalArgumentException`.
+2. **Si no ves eso:** recuerda que solo la clase que coincide con el nombre del archivo (`DemoProducto`) puede llevar `public`.
 
 ---
 
@@ -155,9 +148,10 @@ Subtotal (centavos): 2980
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoRecord` y observa que `a.equals(b)` devuelve `true` aunque sean dos instancias distintas creadas con `new`. **Debes ver:** `Subtotal (centavos): 2980`.
-2. Prueba crear `new LineaPedido("CAF-001", 0, 1490L)` y comprueba que el constructor compacto lanza `IllegalArgumentException`.
-3. **Si no ves eso:** verifica que tu compilador es JDK 16 o superior (`javac --version`, idealmente JDK 25).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Prueba crear `new LineaPedido("CAF-001", 0, 1490L)` y comprueba que el constructor compacto lanza `IllegalArgumentException`.
+2. **Si no ves eso:** verifica que tu compilador es JDK 16 o superior (`javac --version`, idealmente JDK 25).
 
 ---
 
@@ -232,9 +226,9 @@ VIP 15%: 8500
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoComposicion` y verifica que `cajaVip.cobrar(10000L)` imprime `8500`. **Debes ver:** `Normal: 10000` y `VIP 15%: 8500`.
-2. Anota siempre `@Override` al implementar métodos de una interfaz: si escribes mal el nombre del método, el compilador te avisa al instante.
-3. **Si no ves eso:** revisa que `DescuentoPorcentaje` usa `implements ReglaDescuento` y que `aplicar` es `public`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que `DescuentoPorcentaje` usa `implements ReglaDescuento` y que `aplicar` es `public`.
 
 ---
 
@@ -299,9 +293,10 @@ Transferencia Nequi ref TX-901
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoSealed.java`. **Debes ver:** las dos descripciones sin necesidad de escribir `default` en el `switch`.
-2. Borra temporalmente la línea `case Transferencia tr -> ...` y compila: verás el error real `the switch expression does not cover all possible input values`.
-3. **Si no ves eso:** asegúrate de no haber agregado una rama `default` que oculte el chequeo de exhaustividad.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra temporalmente la línea `case Transferencia tr -> ...` y compila: verás el error real `the switch expression does not cover all possible input values`.
+2. **Si no ves eso:** asegúrate de no haber agregado una rama `default` que oculte el chequeo de exhaustividad.
 
 ---
 
@@ -359,9 +354,9 @@ Tarjeta 3 cuotas: 2000
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoPatternMatching` y comprueba las tres comisiones (`0`, `5000`, `2000`). **Debes ver:** la salida exacta arriba.
-2. Invierte las dos líneas de `PagoEfectivo` y compila: el compilador te avisará que el caso con `when` quedó dominado por el caso general.
-3. **Si no ves eso:** revisa que usas Java 21+ (en Java 25 incluso puedes usar `_` en lugar de `String f` si no usas la variable).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que usas Java 21+ (en Java 25 incluso puedes usar `_` en lugar de `String f` si no usas la variable).
 
 ---
 
@@ -427,9 +422,9 @@ ENTREGADO -> cancelable=false, reembolso=false
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoEnum` y verifica la tabla de reglas para los 4 estados. **Debes ver:** solo `CREADO` y `PAGADO` son cancelables.
-2. Observa que los constructores de un `enum` son implícitamente privados: nadie puede instanciar un quinto estado en tiempo de ejecución.
-3. **Si no ves eso:** revisa que pusiste `;` al final de la lista de constantes (`ENTREGADO(false, false);`) antes de declarar los campos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que pusiste `;` al final de la lista de constantes (`ENTREGADO(false, false);`) antes de declarar los campos.
 
 ---
 
@@ -552,20 +547,19 @@ Campos declarados en Resumen: 1
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoAnidadas` y observa `Campos declarados en Resumen: 1` (solo `texto`, sin `this$0`). **Debes ver:** la salida exacta arriba.
-2. Verifica con reflexión (`getDeclaredFields()`) qué ocurre si quitas la palabra `static` de `class Resumen`.
-3. **Si no ves eso:** revisa que `Resumen` recibe `this.id` como parámetro explícito en su constructor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica con reflexión (`getDeclaredFields()`) qué ocurre si quitas la palabra `static` de `class Resumen`.
+2. **Si no ves eso:** revisa que `Resumen` recibe `this.id` como parámetro explícito en su constructor.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `DemoInmutabilidad.java` borras la línea `items = List.copyOf(items);` y vuelves a ejecutar `javac DemoInmutabilidad.java && java DemoInmutabilidad`, ¿qué imprimirá `Pedido protegido:`?
-2. **Comprueba:** imprimirá `[CAF-001, PAN-002, HACK-999]` porque el `record` compartió la misma lista mutable externa; restaura `List.copyOf(items)` para sellar la inmutabilidad.
+3. **Predice:** si en `DemoInmutabilidad.java` borras la línea `items = List.copyOf(items);` y vuelves a ejecutar `javac DemoInmutabilidad.java && java DemoInmutabilidad`, ¿qué imprimirá `Pedido protegido:`?
+4. **Comprueba:** imprimirá `[CAF-001, PAN-002, HACK-999]` porque el `record` compartió la misma lista mutable externa; restaura `List.copyOf(items)` para sellar la inmutabilidad.
 
 **Para ir más allá:** consulta la guía oficial de [Records en Java](https://docs.oracle.com/en/java/javase/25/language/records.html) y [Sealed Classes](https://docs.oracle.com/en/java/javase/25/language/sealed-classes-and-interfaces.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv1-record

@@ -37,8 +37,6 @@ flowchart LR
 cc12-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida funciona**
 
 Antes de mover nada, abre una terminal en `reparto-nucleo` (el proyecto del capítulo 11) y comprueba que el programa y las pruebas funcionan. No cambia ningún archivo.
@@ -59,11 +57,11 @@ Esta es la foto de antes. Al final del capítulo, el mismo dominio, los mismos p
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En la carpeta `reparto-nucleo` del capítulo 11 ejecuta `./gradlew -q run`. Debes ver: `Pedido <un id>, tarifa $9.000`, `¿Quedó guardado? true` y `Rechazado: El peso debe estar entre 1 y 50 kg: 51`.
-2. En la misma carpeta ejecuta `./gradlew test`. Debes ver: `noSeCreaUnPedidoDeMasDe50Kilos() PASSED`, `crearGuardaElPedidoYDevuelveSuTarifa() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si sale `NullPointerException ... "this.repositorio" is null`, quedó el error del tema 7 del capítulo 11 → vuelve a poner `new PedidoRepositoryEnMemoria()` en la consola. Si una prueba sale `FAILED` con `expected: $8.000`, quedó el cambio del ejemplo 3 de su tema 6 → vuelve a `9_000`.
-
 
 ### Tema 2: Crear el proyecto con Spring Initializr (start.spring.io) · Básico · 15 min
 
@@ -80,8 +78,6 @@ Esta es la foto de antes. Al final del capítulo, el mismo dominio, los mismos p
 ```animacion
 cc12-initializr
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Generar el proyecto**
 
@@ -188,7 +184,6 @@ Aparece el logo de Spring, la versión 4.2.0 y `Started RepartoApplication`. Des
 
 **Si no ves eso:** si el `RepartoApplication.java` aparece en otra ruta, escribiste mal el Package name → debe ser exactamente `co.reparto.pedidos`. Si Gradle dice que la versión de Java no es compatible, tu terminal usa un Java distinto del 25 → revisa con `java -version`.
 
-
 ### Tema 3: Mover el código sin cambiarlo · Básico · 15 min
 
 #### Explicación
@@ -204,8 +199,6 @@ Aparece el logo de Spring, la versión 4.2.0 y `Started RepartoApplication`. Des
 ```animacion
 cc12-mover
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Copiar las carpetas y compilar**
 
@@ -334,12 +327,11 @@ BUILD SUCCESSFUL in 21s
 
 #### Comprueba que funciona
 
-1. Copia `domain`, `application` y `adapter/out` desde `reparto-nucleo`, reemplaza `build.gradle` y `RepartoApplication.java` por los del ejemplo 1, y ejecuta `find src -name "*.java" | sort`. Debes ver: los diecisiete archivos de la lista del ejemplo, sin `adapter/in/consola`.
-2. Ejecuta `./gradlew build`. Debes ver: `RepartoApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`. Las clases compilaron sin tocarlas.
-3. Cambia `NotificadorEnConsola.java` por la versión con log del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: otra vez `contextLoads() PASSED` y `BUILD SUCCESSFUL`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `NotificadorEnConsola.java` por la versión con log del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: otra vez `contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si el build falla con `cannot find symbol` en `RepartoConsola`, copiaste también `adapter/in/consola` → bórrala de `reparto`. Si falla con `package co.reparto.pedidos.domain does not exist`, copiaste las carpetas un nivel arriba o abajo → deben quedar en `src/main/java/co/reparto/pedidos/`.
-
 
 ### Tema 4: Configuración con @Configuration y @Bean · Intermedio · 20 min
 
@@ -356,8 +348,6 @@ BUILD SUCCESSFUL in 21s
 ```animacion
 cc12-config
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · PedidoConfig conecta las piezas**
 
@@ -445,12 +435,9 @@ Solo dos archivos nombran Spring: el que arranca la aplicación y el que conecta
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoConfig.java` en `src/main/java/co/reparto/pedidos/config/`, cambia la prueba por la del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED`.
-2. Ejecuta `grep -rl "org.springframework" src/main/java | sort`. Debes ver: solo `RepartoApplication.java` y `config/PedidoConfig.java`.
-3. Ejecuta el segundo `grep` del ejemplo 2 (el que termina en `| wc -l`). Debes ver: `0`. El dominio y la aplicación no saben que Spring existe.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el segundo `grep` da más de `0`, pusiste una anotación de Spring (`@Service`, `@Component`) en `PedidoService` o en el dominio → quítala; el que conecta es `PedidoConfig`. Si la prueba no encuentra beans, `PedidoConfig` quedó fuera del paquete `co.reparto.pedidos` y Spring no lo ve.
-
 
 ### Tema 5: Ejecutar con ./gradlew bootRun · Básico · 15 min
 
@@ -467,8 +454,6 @@ Solo dos archivos nombran Spring: el que arranca la aplicación y el que conecta
 ```animacion
 cc12-bootrun
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un adaptador de entrada que usa el caso de uso**
 
@@ -568,8 +553,6 @@ Spring arranca igual y la prueba sigue en verde. Quitar un adaptador de entrada 
 cc12-error-bean
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Falta el bean del repositorio**
 
 En `PedidoConfig` se borra el método `pedidoRepository()` (y su `import`). Compila sin errores.
@@ -660,8 +643,6 @@ Un solo módulo de Gradle, con los paquetes `domain`, `application`, `adapter` y
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc12-initializr

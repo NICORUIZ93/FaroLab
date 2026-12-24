@@ -26,8 +26,6 @@ Primero se **extrae método**: cada parte de `procesarPedido` pasa a un método 
 cc07-metodo-largo
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: un método largo en una clase dios**
 
 `procesarPedido` hace cuatro cosas, y la misma clase también liquida la nómina y exporta el reporte.
@@ -230,8 +228,6 @@ Se **extrae** la lógica repetida a un solo método (`calcularTarifa`) y los dos
 cc07-duplicacion
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos copias que ya no son iguales**
 
 La fórmula está copiada en los dos métodos. El precio por kilo subió a 1300, pero solo se cambió en `cotizar`.
@@ -362,8 +358,6 @@ Se **reemplaza el primitivo por un objeto de valor**: un record `Kilos` y un rec
 ```animacion
 cc07-primitivos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos long cruzados**
 
@@ -502,8 +496,6 @@ Primero se reconoce el olor: buscar `switch` en el archivo (Ctrl+F) y contar cu�
 cc07-condicionales
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos switch sobre la misma modalidad**
 
 `recargo` y `textoDeGuia` tienen cada uno su `switch` con los mismos casos.
@@ -606,8 +598,6 @@ Se escribe una prueba con un valor esperado cualquiera, se ejecuta, se lee el va
 ```animacion
 cc07-red-de-seguridad
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Preguntarle al código con un valor cualquiera**
 
@@ -770,12 +760,9 @@ Siete casos en verde. El código `X` devuelve 0, aunque parezca un error: la red
 
 #### Comprueba que funciona
 
-1. En `reparto-pruebas`, guarda `Liquidador.java` y la prueba del ejemplo 1 (que espera `0.0`) y ejecuta `./gradlew test`. Debes ver: `normalUrbanoDe3Kilos() FAILED`, `expected: 0.0` y `but was: 8600.0`. Ese `8600.0` es lo que hace hoy el código.
-2. Cambia `0.0` por `8600.0` en la prueba y ejecuta. Debes ver: `LiquidadorTest > normalUrbanoDe3Kilos() PASSED`.
-3. Cambia la prueba por la tabla del ejemplo 3 y ejecuta. Debes ver: siete líneas en `PASSED`, la última `X, 3 kg, zona 1, frágil false -> 0 PASSED`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `expected: 8600` pero `but was: 8600.0` y falla, escribiste `8600` y no `8600.0` → `calc` devuelve `double`. Si Gradle no encuentra `LiquidadorTest`, la prueba no está en `src/test/java/co/reparto/` o le falta `package co.reparto;`.
-
 
 ### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Intermedio · 20 min
 
@@ -792,8 +779,6 @@ Se anota la salida, se hace una refactorización, se ejecuta y se compara: si ca
 ```animacion
 cc07-seguras
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Renombrar**
 
@@ -934,8 +919,6 @@ Se crea la interfaz `Modalidad` con un método por pregunta (`recargo`, `diasDeE
 cc07-polimorfismo
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una interfaz y una clase por modalidad**
 
 `Normal` y `Express` implementan `Modalidad`. En `main` no hay ningún `switch`.
@@ -1070,12 +1053,11 @@ Agregar una modalidad fue escribir una clase y sumarla a `permits`, sin buscar `
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Normal[]: recargo 0, días de entrega: 3` y `Express[]: recargo 4000, días de entrega: 1`.
-2. Cambia por el ejemplo 2 (`Nocturno` sin `diasDeEntrega`) y ejecuta. Debes ver: `error: Nocturno is not abstract and does not override abstract method diasDeEntrega() in Modalidad`. El olvido ahora se detecta al compilar.
-3. Cambia por el ejemplo 3, con `diasDeEntrega` en `Nocturno`, y ejecuta. Debes ver: las dos líneas del paso 1 y `Nocturno[]: recargo 2500, días de entrega: 1`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia por el ejemplo 2 (`Nocturno` sin `diasDeEntrega`) y ejecuta. Debes ver: `error: Nocturno is not abstract and does not override abstract method diasDeEntrega() in Modalidad`. El olvido ahora se detecta al compilar.
 
 **Si no ves eso:** si el compilador dice que `Nocturno` no puede implementar una interfaz sellada, falta `Nocturno` en la lista `permits` → agrégalo. Si sale `class, interface, enum, or record expected` con `sealed`, tu Java es anterior al 17 → revisa con `java -version` que sea el 25.
-
 
 ### Tema 8: Refactor completo de una clase heredada de Reparto · Avanzado · 30 min
 
@@ -1092,8 +1074,6 @@ Se cambia primero la prueba (rojo), luego el código (verde), y cada paso en ver
 ```animacion
 cc07-refactor-completo
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Rojo: la regla nueva, primero en la prueba**
 
@@ -1327,8 +1307,6 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc7-diosa

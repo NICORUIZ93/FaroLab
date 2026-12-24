@@ -26,17 +26,6 @@ a07-if
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Tu carrito está vacío»](./figures/m07-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@if (condición)` | Crea o quita el bloque según la condición | El aviso estaría siempre en la página |
-| Paréntesis de la condición | Separan la condición del bloque | Angular no sabe dónde termina la condición: `NG5002` |
-| `@else` | Cubre el caso contrario sin repetir la condición | Habría que escribir un segundo `@if` con la condición negada |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un aviso que solo existe a veces**
 
 Un carrito vacío muestra un aviso.
@@ -162,17 +151,6 @@ Con `@else if (otra condición) { … }` se agregan casos entre el `@if` y el `@
 a07-else-if
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@else if` | Agrega otra condición que solo se mira si la anterior falló | Habría que anidar un `@if` dentro de cada `@else` |
-| Orden de las condiciones | Gana la primera que se cumpla | Una condición amplia arriba tapa a las de abajo |
-| Escritura exacta: `@else if`, con espacio | Es el nombre del bloque que Angular reconoce | Angular no reconoce el bloque y falla el build |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tres casos para el stock**
 
 Agotado, quedan pocas o disponible.
@@ -268,17 +246,6 @@ Dice «Quedan pocas», no «Agotado»: 0 también es menor que 5 y ese caso va p
 a07-for
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@for (x of lista)` | Repite el bloque una vez por elemento | Habría que escribir un `<li>` por cada producto |
-| `track` | Identifica cada elemento para no redibujar toda la lista | Angular no compila sin él |
-| Valor de `track` acorde a los datos | Con textos, el texto; con objetos, su `id` | TypeScript marca una propiedad que no existe |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una lista de textos**
 
 Tres panes en una lista; `@for` dibuja un `<li>` por cada uno.
@@ -369,10 +336,9 @@ export class App {
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: una lista con «Pan de bono», «Almojábana» y «Mantecada».
-2. Copia el ejemplo 2. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 (lista de textos) escribe `track pan.id` y ejecuta `ng build`. Debes ver: `TS2339: Property 'id' does not exist on type 'string'.` Un texto no tiene `id`; ese `track` sirve para la lista de objetos del ejemplo 2. Vuelve a `track pan` y compila.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 (lista de textos) escribe `track pan.id` y ejecuta `ng build`. Debes ver: `TS2339: Property 'id' does not exist on type 'string'.` Un texto no tiene `id`; ese `track` sirve para la lista de objetos del ejemplo 2. Vuelve a `track pan` y compila.
 
 **Si no ves eso:** la terminal dice que no encuentra `Producto` → falta la `interface Producto` arriba de `@Component`; cópiala completa. La terminal muestra `NG5002` → falta el `; track …` dentro del paréntesis del `@for` (tema 7).
 
@@ -387,17 +353,6 @@ Dentro de un `@for` hay **variables de contexto** que Angular llena en cada vuel
 ```animacion
 a07-index
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `$index` | Posición del elemento, empezando en 0 | Habría que llevar un contador a mano |
-| `$first`, `$last`, `$even`, `$odd`, `$count` | Datos de la vuelta actual que Angular ya calcula | Habría que comparar posiciones con el largo de la lista |
-| Solo existen dentro del `@for` | Son de cada vuelta, no del componente | Usarlos fuera hace que Angular los busque en la clase |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Numerar con $index**
 
@@ -515,17 +470,6 @@ Cada fila dice si su posición es par y cuántos hay en total.
 a07-empty
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@empty` | Muestra un bloque cuando la lista no tiene elementos | Un carrito vacío se vería como una lista en blanco |
-| Va pegado al `@for` | Es parte del mismo bloque | Angular no lo reconoce si va suelto |
-| Lista nueva con `update` | El `@for` detecta el cambio y quita el `@empty` | Con `push`, el aviso nunca se iría |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un carrito con aviso**
 
 La lista empieza vacía, así que se ve el `@empty`.
@@ -596,10 +540,9 @@ Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista 
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Tu carrito está vacío».
-2. Copia el `app.html` del ejemplo 2 y toca «Agregar» dos veces. Debes ver: «Pan de bono» dos veces y el aviso ya no aparece.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@empty` por `@vacio` y ejecuta `ng build`. Debes ver: `NG5002: Unexpected character "EOF"` e `Invalid ICU message. Missing '}'.` Los nombres de los bloques son fijos y en inglés. Vuelve a `@empty` y compila.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@empty` por `@vacio` y ejecuta `ng build`. Debes ver: `NG5002: Unexpected character "EOF"` e `Invalid ICU message. Missing '}'.` Los nombres de los bloques son fijos y en inglés. Vuelve a `@empty` y compila.
 
 **Si no ves eso:** el aviso sigue al lado de los panes → quedó fuera del `@empty`; va dentro de `} @empty { … }`, pegado al cierre del `@for`. La terminal marca un error en el botón → escribiste `carrito().update`; va sin paréntesis: `carrito.update(…)`.
 
@@ -614,17 +557,6 @@ Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista 
 ```animacion
 a07-switch
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@switch (valor)` | Elige un bloque según un valor | Habría que encadenar muchos `@else if` |
-| `@case ('texto')` | Compara con `===`, letra por letra | Una mayúscula de más hace que no coincida |
-| `@default` | Cubre cualquier valor sin `@case` | Un estado nuevo dejaría la pantalla vacía |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El estado de un pedido**
 
@@ -750,17 +682,6 @@ Olvidar `track` en el `@for`. Desde que existe `@for`, `track` es obligatorio: s
 a07-sin-track
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `NG5002` | Avisa que la sintaxis del bloque está incompleta | El error aparecería en la página, no al compilar |
-| `track` obligatorio | Angular lo exige en todo `@for` | Sin él no compila |
-| `===` para comparar | Un solo `=` asigna | La condición no compila |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Provocar el error**
 
 La lista de panes, sin `track`.
@@ -872,8 +793,6 @@ Angular no esperaba un `=` en la condición: un `=` es asignar (guardar un valor
 **Si no ves eso:** el error sigue en el paso 2 → el `track` quedó fuera del paréntesis o sin punto y coma; debe ser `@for (pan of panes(); track pan)`. `ng build` falla por otra cosa → la terminal está fuera de `mi-primera-app`, o hay otro archivo sin guardar con un error del tema anterior.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng7-track

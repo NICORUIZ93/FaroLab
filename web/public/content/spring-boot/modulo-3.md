@@ -34,8 +34,6 @@ flowchart LR
 sb03-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · A dónde vas a llegar**
 
 Así queda al final del capítulo: los pedidos están en una tabla de PostgreSQL y siguen ahí después de reiniciar.
@@ -79,8 +77,6 @@ No hubo SMS al arrancar: los pedidos de ejemplo ya estaban guardados de una ejec
 ```animacion
 sb03-docker-compose
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · compose.yaml y las dependencias**
 
@@ -202,8 +198,6 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 sb03-jdbcclient
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · ¿A dónde se conectó el DataSource?**
 
 `InfoBaseDeDatos` es una clase de prueba para este tema: pide el `DataSource`, abre una conexión y pregunta su URL. `try (...)` cierra la conexión al terminar.
@@ -312,9 +306,9 @@ Tablas en el esquema public: 0
 
 #### Comprueba que funciona
 
-1. Guarda `InfoBaseDeDatos.java` del Ejemplo 1 y arranca con `dev`. Debes ver: `DataSource: com.zaxxer.hikari.HikariDataSource`, `HikariPool-1 - Start completed.` y `Conectado a: jdbc:postgresql://127.0.0.1:` seguido del puerto y `/reparto?ApplicationName=reparto-api`.
-2. Cámbiala por la versión con `JdbcClient` y arranca. Debes ver: `Base de datos: PostgreSQL 17` y `Tablas en el esquema public: 0`.
-3. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
 
 **Si no ves eso:** el puerto de la URL no es `32858` → es normal: Docker elige uno libre en cada arranque. No aparece ninguna de las líneas → la clase no tiene `@Component` o quedó fuera de `co.reparto.api`; revisa la línea `package`.
 
@@ -333,8 +327,6 @@ Tablas en el esquema public: 0
 ```animacion
 sb03-flyway
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La primera migración**
 
@@ -463,9 +455,10 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega Flyway a `build.gradle.kts`, guarda `V1__crear_pedidos.sql` en `src/main/resources/db/migration` y arranca con `dev`. Debes ver: `Migrating schema "public" to version "1 - crear pedidos"` y `now at version v1`.
-2. Ejecuta `docker compose exec postgres psql -U reparto -c '\d pedidos'`. Debes ver: `Table "public.pedidos"`, las columnas `id`, `cliente`, `direccion`, `valor`, `estado`, `creado_en` y `"pedidos_valor_check" CHECK (valor > 0)`.
-3. Detén y arranca otra vez. Debes ver: `Schema "public" is up to date. No migration necessary.`
+2. Detén y arranca otra vez. Debes ver: `Schema "public" is up to date. No migration necessary.`
 
 **Si no ves eso:** Flyway no aplica nada ni menciona migraciones → el archivo está en otra carpeta o el nombre tiene un solo guion bajo (`V1_crear`); debe ser `V1__crear_pedidos.sql`. `psql` dice que no encuentra el servicio → ejecuta el comando desde `~/reparto-api`, donde está `compose.yaml`.
 
@@ -484,8 +477,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```animacion
 sb03-repositorio
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · PedidoRepository con JdbcClient**
 
@@ -690,9 +681,10 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoRepository`, el nuevo `PedidoService` y `PedidosDeEjemplo`, arranca con `dev` y crea el pedido de Marta Ruiz. Debes ver: `{"id":3,"cliente":"Marta Ruiz",…}`.
-2. Ejecuta `docker compose exec postgres psql -U reparto -c 'select id, cliente, valor, estado from pedidos'`. Debes ver: `(3 rows)` con Ana Gómez, Luis Peña y Marta Ruiz.
-3. Detén la aplicación, arráncala otra vez y ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: el pedido de `"Marta Ruiz"`, y ningún SMS al arrancar.
+2. Detén la aplicación, arráncala otra vez y ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: el pedido de `"Marta Ruiz"`, y ningún SMS al arrancar.
 
 **Si no ves eso:** después de reiniciar, `/pedidos/3` da `404` → el servicio todavía usa el mapa en memoria; reemplázalo completo por la versión que recibe `PedidoRepository`. Al arrancar salen otra vez los SMS de Ana y Luis → `PedidosDeEjemplo` no revisa si la tabla está vacía; usa la versión del Ejemplo 1.
 
@@ -711,8 +703,6 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 ```animacion
 sb03-transactional
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin transacción: se guarda la mitad**
 
@@ -985,8 +975,6 @@ Nora Vélez no está en la tabla: al fallar el segundo `insert`, Spring deshizo 
 sb03-checksum
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Editar una migración ya aplicada**
 
 Se agrega un índice al final de `V1__crear_pedidos.sql` (un **índice** acelera las búsquedas por esa columna).
@@ -1059,16 +1047,13 @@ Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: u
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega el índice al final de `V1__crear_pedidos.sql` y arranca. Debes ver: `Migration checksum mismatch for migration version 1` y `BUILD FAILED`.
-2. Devuelve `V1__crear_pedidos.sql` a como estaba, guarda el índice en `V2__indice_estado.sql` y arranca. Debes ver: `Successfully validated 2 migrations` y `Migrating schema "public" to version "2 - indice estado"`.
-3. Consulta `flyway_schema_history` con el comando del Ejemplo 2. Debes ver: `1 | crear pedidos | t` y `2 | indice estado | t`.
 
 **Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb3-params

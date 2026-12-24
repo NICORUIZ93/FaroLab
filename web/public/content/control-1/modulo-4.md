@@ -250,8 +250,6 @@ Cada etapa tiene su propia tierra virtual en su nodo de entrada. La segunda etap
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m4-inv
 pregunta: Amplificador operacional inversor con \(R_f=100\ \text{k}\Omega\) y \(R_{in}=20\ \text{k}\Omega\). ¿Ganancia?

@@ -150,8 +150,6 @@ Un alumno omitió el diodo flyback en paralelo con una bobina inductiva. Explica
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m9-ctrl
 pregunta: Un MOSFET se controla por…

@@ -111,10 +111,7 @@ La transacción intentó restar 50 000 de A y luego falló; al abortarse, el sal
 
 En el **Módulo 7** cierras el curso: cómo MongoDB sobrevive a caídas (réplicas) y crece en datos (sharding), con un proyecto final que junta modelado, consultas, agregación, índices y transacciones.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo6-atomico

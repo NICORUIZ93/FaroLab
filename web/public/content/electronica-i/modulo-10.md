@@ -142,8 +142,6 @@ Integrador: \(v_o = -\frac{1}{RC}\int v_i\,dt\); Controlador PI: \(K_p = R_f/R_1
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m10-fc
 pregunta: Filtro activo RC con \(R=1\ \text{k}\Omega\) y \(C=1\ \mu\text{F}\). Frecuencia de corte \(f_c=1/(2\pi RC)\)?

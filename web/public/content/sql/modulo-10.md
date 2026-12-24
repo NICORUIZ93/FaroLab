@@ -246,8 +246,6 @@ Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WH
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm10-view
 pregunta: Una VIEW (vista) es…

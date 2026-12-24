@@ -44,8 +44,6 @@ flowchart LR
 ms00-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida: reparto-api**
 
 Desde la carpeta `reparto-api`, mira sus paquetes y empaquétala:
@@ -101,8 +99,9 @@ Los pedidos viven en el puerto 8081 y los conductores en el 8082: son dos progra
 
 #### Comprueba que funciona
 
-1. En la carpeta `reparto-api` ejecuta `./gradlew bootJar` y luego `du -h build/libs/*.jar`. Debes ver: `BUILD SUCCESSFUL` y una línea que termina en `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`.
-2. Ejecuta `ls src/main/java/co/reparto/api`. Debes ver: entre otras, las carpetas `conductor`, `pedido` y `facturacion`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `ls src/main/java/co/reparto/api`. Debes ver: entre otras, las carpetas `conductor`, `pedido` y `facturacion`.
 
 **Si no ves eso:** si `./gradlew` dice `Permission denied`, dale permiso con `chmod +x gradlew`. Si no encuentra la carpeta `src`, no estás dentro de `reparto-api`: entra con `cd reparto-api`.
 
@@ -121,8 +120,6 @@ Los pedidos viven en el puerto 8081 y los conductores en el 8082: son dos progra
 ```animacion
 ms00-monolito
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Todo va en un solo archivo**
 
@@ -271,8 +268,9 @@ Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `priva
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En `reparto-api`, ejecuta el comando `unzip -l … | grep -c '\.class$'` del ejemplo 1. Debes ver: `56`.
-2. Ejecuta el primer `grep` del ejemplo 2. Debes ver: tres líneas, entre ellas `src/main/java/co/reparto/api/pedido/Pedido.java:3:import co.reparto.api.conductor.Conductor;`.
 
 **Si no ves eso:** si `unzip` dice que no encuentra el archivo, primero corre `./gradlew bootJar`. Si `grep` no muestra nada, revisa que copiaste las comillas simples y que estás en `reparto-api`.
 
@@ -291,8 +289,6 @@ Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `priva
 ```animacion
 ms00-bounded-context
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un conductor, dos modelos**
 
@@ -353,8 +349,7 @@ Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría 
 
 #### Comprueba que funciona
 
-1. Guarda `Contextos.java` y ejecuta `java Contextos.java`. Debes ver: `Pedidos guarda:     Pedido[id=7, cliente=Ana Gómez, direccion=Calle 80 # 15-20, valor=18000, conductorId=1]`.
-2. Guarda `Lenguaje.java` y ejecuta `java Lenguaje.java`. Debes ver: `Estados de un conductor: [DISPONIBLE, EN_RUTA, DESCANSANDO]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `error: unnamed classes are a preview feature and are disabled by default.`, tu Java es el 21 o anterior: revisa `java -version` y usa el JDK 25. Si sale `file not found`, estás en otra carpeta: usa `ls` para ver dónde guardaste el archivo.
 
@@ -382,8 +377,6 @@ flowchart LR
 ```animacion
 ms00-mapa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las rutas del monolito**
 
@@ -464,8 +457,7 @@ Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los ca
 
 #### Comprueba que funciona
 
-1. En `reparto-api`, ejecuta el `grep` del ejemplo 1. Debes ver: `@RequestMapping("/conductores")` y `@RequestMapping("/pedidos")` en la lista.
-2. Ejecuta el `grep -hi 'create table'` del ejemplo 2. Debes ver: cuatro líneas, de `create table pedidos (` a `CREATE TABLE outbox_eventos (`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 
@@ -484,8 +476,6 @@ Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los ca
 ```animacion
 ms00-pedidos-service
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Generar el servicio y darle su puerto**
 
@@ -675,9 +665,9 @@ Cada pedido recibe su número y queda en estado `CREADO`. Si reinicias el servic
 
 #### Comprueba que funciona
 
-1. Desde `reparto-ms/pedidos-service`, ejecuta `./gradlew bootRun`. Debes ver: `Tomcat started on port 8081 (http) with context path '/'`.
-2. En otra terminal, ejecuta `curl -s localhost:8081/actuator/health`. Debes ver: `{"groups":["liveness","readiness"],"status":"UP"}`.
-3. Crea el pedido de Ana Gómez con el `curl` del ejemplo 2. Debes ver: `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO"}`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal, ejecuta `curl -s localhost:8081/actuator/health`. Debes ver: `{"groups":["liveness","readiness"],"status":"UP"}`.
 
 **Si no ves eso:** si dice `port 8080`, quedó el `application.properties` o el `application.yml` no se guardó en `src/main/resources`. Si el `POST` da 404, el controlador no está dentro de `co.reparto.pedidos` (Spring solo busca clases debajo del paquete de la clase principal).
 
@@ -696,8 +686,6 @@ Cada pedido recibe su número y queda en estado `CREADO`. Si reinicias el servic
 ```animacion
 ms00-multiproyecto
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El segundo servicio y la raíz**
 
@@ -956,9 +944,9 @@ Cada servicio solo responde lo suyo: `pedidos-service` no sabe de `/conductores`
 
 #### Comprueba que funciona
 
-1. Desde `reparto-ms`, ejecuta `./gradlew projects`. Debes ver: `+--- Project ':conductores-service'` y `\--- Project ':pedidos-service'`.
-2. Arranca los dos servicios en dos terminales. Debes ver: `Tomcat started on port 8081` en una y `Tomcat started on port 8082` en la otra.
-3. Ejecuta `curl -s localhost:8082/conductores` después de crear a Carlos Ruiz. Debes ver: `[{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Arranca los dos servicios en dos terminales. Debes ver: `Tomcat started on port 8081` en una y `Tomcat started on port 8082` en la otra.
 
 **Si no ves eso:** si Gradle dice `project 'conductores-service' not found in root project 'reparto-ms'`, falta el servicio en el `include(...)` del `settings.gradle.kts` de la raíz. Si `./gradlew` no existe en la raíz, no moviste el wrapper: repite el `mv` del ejemplo 1.
 
@@ -977,8 +965,6 @@ Cada servicio solo responde lo suyo: `pedidos-service` no sabe de `/conductores`
 ```animacion
 ms00-mismo-puerto
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -1054,8 +1040,6 @@ Los dos servicios quedan arriba, cada uno en su puerto.
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms0-que

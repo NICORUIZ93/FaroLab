@@ -8,7 +8,6 @@
 
 Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
 
-
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** No cubre circuitos DC básicos (`circuitos-i`), diseño digital (`diseno-digital`) ni electrónica de potencia o analógica avanzada.
 

@@ -54,8 +54,6 @@ Para saber que `ventas.csv` tiene una columna `valor` de tipo entero, Athena con
 cl17-athena
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Subir un archivo y describirlo**
 
 `datos/ventas.csv`
@@ -167,8 +165,6 @@ Elige la partición según cómo preguntas; casi siempre es la fecha. No partas 
 cl17-particiones
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Datos partidos por día**
 
 `datos/generar.py`
@@ -275,8 +271,6 @@ Cada shard admite hasta 1 MB o 1000 eventos por segundo. Si una clave recibe cas
 ```animacion
 cl17-kinesis
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La clave decide el shard**
 
@@ -390,8 +384,6 @@ flowchart LR
 cl17-firehose
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Enviar visitas**
 
 `datos/destino.json`
@@ -476,8 +468,6 @@ En AWS esto no es un detalle: un shard cobra por hora aunque nadie envíe nada.
 **Para ir más allá:** [Particiones en Athena](https://docs.aws.amazon.com/athena/latest/ug/partitions.html) · [Conceptos de Kinesis](https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html) · [Entrega de Firehose](https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl17-cero-filas

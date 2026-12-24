@@ -201,8 +201,6 @@ Con \(K=4\), polos en \(-1\pm j1.732\). Al crecer \(K\), \(\zeta=1/\sqrt K\) baj
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m2-t0
 pregunta: Lazo cerrado con realimentación unitaria y \(G=10\). ¿Cuánto vale \(T=\dfrac{G}{1+G}\)?

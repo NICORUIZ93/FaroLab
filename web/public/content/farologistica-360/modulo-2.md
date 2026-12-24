@@ -41,14 +41,6 @@ paso: Exige autenticación mTLS (client-auth: need) en conductores-service para 
 paso: Comprueba los 11 controles de seguridad y permisos ejecutando bash scripts/verify-live.sh.
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `SecurityConfig` con `SCOPE_pedidos:*` | Controla qué puede hacer cada rol aunque tenga un JWT válido | Un conductor podría crear o borrar pedidos de otros clientes |
-| `client-auth: need` (mTLS) | Exige certificado firmado por tu CA a quien llame a `conductores-service` | Cualquier proceso en la red local podría consultar conductores sin permiso |
-| `chmod 600 ca.key` y `644` en llaves de app | Protege la CA en el host y deja leer su llave a `USER app` en Docker | `Permission denied` al arrancar el contenedor o fuga de la CA |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 sequenceDiagram
@@ -499,9 +491,9 @@ BUILD SUCCESSFUL in 13s
 
 #### Comprueba que funciona
 
-1. Observa en `PedidoController`: `cargarEvidencia` delega en `EvidenciaService` (que construirás en el Módulo 5; si quieres compilar antes del Módulo 5, crea las interfaces mínimas o implementa todo el backend en secuencia hasta el Módulo 5).
-2. Confirma que `PedidoController.asignar(...)` no lleva `@Transactional`, manteniendo libre la conexión JDBC mientras llama a `conductores.buscar(conductorId)`.
-3. Si cambias el puerto de PostgreSQL local (`5433` en Compose para no chocar con instalaciones previas en `5432`), mantén el mismo puerto en `application.yml`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si cambias el puerto de PostgreSQL local (`5433` en Compose para no chocar con instalaciones previas en `5432`), mantén el mismo puerto en `application.yml`.
 
 ### Tema 2: Inicio de sesión con OIDC · Aplicación · 45 min
 
@@ -807,9 +799,10 @@ curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa en `PedidosSecurityConfig` la anotación `@ConditionalOnWebApplication(SERVLET)`: así el futuro `evidence-worker` (que corre sin servidor web) reutiliza el mismo JAR sin intentar crear filtros HTTP.
-2. Verifica que `.anyRequest().denyAll()` cierra cualquier ruta no listada explícitamente.
-3. Si Keycloak dentro de Docker emite tokens con `iss = http://localhost:8180/realms/reparto`, los contenedores deben validar `REPARTO_JWT_ISSUER_URI=http://localhost:8180/realms/reparto` mientras descargan llaves desde `REPARTO_JWK_SET_URI=http://keycloak:8080/...`.
+2. Si Keycloak dentro de Docker emite tokens con `iss = http://localhost:8180/realms/reparto`, los contenedores deben validar `REPARTO_JWT_ISSUER_URI=http://localhost:8180/realms/reparto` mientras descargan llaves desde `REPARTO_JWK_SET_URI=http://keycloak:8080/...`.
 
 ### Tema 3: Autorización por recurso y comunicación segura · Aplicación · 50 min
 
@@ -1070,8 +1063,6 @@ Pedido probado: 1
 2. **Comprueba:** corre el comando con el stack encendido y observa que TLS rechaza el handshake antes siquiera de llegar a Spring MVC.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa2-oidc

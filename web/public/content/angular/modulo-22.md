@@ -28,18 +28,6 @@ a22-vitest
 
 ![Captura real de la terminal: salida de `ng test --watch=false` ejecutado en el laboratorio](./figures/m22-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Vitest | El runner de pruebas que trae Angular 22 | — |
-| `ng test --watch=false` | Corre una vez y termina | Vitest se queda mirando los archivos |
-| `--reporters=verbose` | Muestra el nombre de cada prueba | Solo salen las cuentas |
-| `--include src/app/x.spec.ts` | Corre solo ese archivo | Corren todas y las cuentas crecen |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Correr las pruebas del proyecto nuevo**
 
 Un proyecto recién creado con `ng new` ya trae un archivo de pruebas. Así viene, sin tocarlo:
@@ -98,8 +86,9 @@ Cada `✓` es una prueba que pasó: archivo, grupo y nombre. En el resto del cap
 
 #### Comprueba que funciona
 
-1. En un proyecto recién creado con `ng new`, sin tocar `app.spec.ts`, ejecuta `ng test --watch=false` en la carpeta del proyecto. Debes ver: `Test Files  1 passed (1)` y `Tests  2 passed (2)`.
-2. Ejecuta `ng test --watch=false --reporters=verbose`. Debes ver: dos líneas con `✓`, una termina en `should create the app` y otra en `should render title`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `ng test --watch=false --reporters=verbose`. Debes ver: dos líneas con `✓`, una termina en `should create the app` y otra en `should render title`.
 
 **Si no ves eso:** `should render title` falla → ya cambiaste `app.html` en capítulos anteriores y el título «Hello, …» no existe: haz la prueba en un proyecto nuevo, o cambia el texto de `toContain` por el de tu `<h1>`. La terminal se queda esperando sin volver → olvidaste `--watch=false`: sal con Ctrl + C.
 
@@ -115,17 +104,7 @@ Una prueba tiene tres palabras clave. **describe** agrupa pruebas bajo un nombre
 a22-describe
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `describe` | Agrupa las pruebas de un mismo tema | — |
-| `it` | Un caso con su nombre | — |
-| `expect(…).toBe(…)` | Compara valores simples (el mismo objeto) | — |
-| `toEqual` | Compara el contenido de listas y objetos | `toBe` falla aunque se vean iguales |
-
-
-Más ejemplos, de a un escalón:
+- **`expect(…).toBe(…)`:** compara valores simples (el mismo objeto).
 
 **Ejemplo 1 · La prueba más pequeña**
 
@@ -262,11 +241,10 @@ Compared values have no visual difference.
 
 #### Comprueba que funciona
 
-1. Crea `src/app/suma.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/suma.spec.ts`. Debes ver: `✓ … sumar > suma dos precios` y `Tests  1 passed (1)`.
-2. Cambia el 4700 por 4800 (ejemplo 2) y ejecuta lo mismo. Debes ver: `AssertionError: expected 4700 to be 4800`, con `- 4800` y `+ 4700`. Vuelve a poner 4700.
-3. Crea `src/app/lista.spec.ts` del ejemplo 3 y ejecuta `ng test --watch=false --include src/app/lista.spec.ts`. Debes ver: `Compared values have no visual difference.` y `Tests  1 failed | 1 passed (2)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
+1. Crea `src/app/suma.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/suma.spec.ts`. Debes ver: `✓ … sumar > suma dos precios` y `Tests  1 passed (1)`.
+2. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
 
 **Si no ves eso:** la cuenta de `Test Files` incluye otros archivos → no usaste `--include` y corrieron todas las pruebas del proyecto. La terminal marca que no conoce `describe` o `expect` → el archivo no termina en `.spec.ts`; renómbralo.
 
@@ -281,17 +259,6 @@ Los servicios de Angular se crean con inyección de dependencias, así que en la
 ```animacion
 a22-testbed
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `TestBed` | Arma un entorno de Angular solo para la prueba | — |
-| `TestBed.inject(Carrito)` | Pide el servicio como lo haría un componente | — |
-| `beforeEach` | Entorno nuevo para cada prueba | Una prueba dejaría datos a la otra |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir el servicio con TestBed.inject**
 
@@ -390,8 +357,9 @@ La segunda prueba pasa porque TestBed se reinicia entre pruebas y `beforeEach` p
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea `carrito.ts` y `carrito.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts`. Debes ver: `✓ … Carrito > empieza vacío`.
-2. Cambia `carrito.spec.ts` por el del ejemplo 2 y ejecuta lo mismo. Debes ver: `✓` en `agregar guarda el producto` y en `la prueba siguiente empieza con un carrito nuevo`, y `Tests  2 passed (2)`.
 
 **Si no ves eso:** la terminal dice que no encuentra `./carrito` → `carrito.ts` no quedó en `src/app`, junto al `.spec.ts`. La segunda prueba falla con un pan de bono en la lista → pediste el carrito una sola vez fuera de `beforeEach`; debe pedirse dentro de `beforeEach`.
 
@@ -406,17 +374,6 @@ Para probar un componente, **TestBed.createComponent(App)** lo crea y devuelve u
 ```animacion
 a22-fixture
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `TestBed.createComponent` | Crea el componente de verdad | — |
-| `fixture.nativeElement` | El HTML que pintó | — |
-| `await fixture.whenStable()` | Espera a que Angular termine de dibujar | Se lee el HTML a medio pintar |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el componente y leer su HTML**
 
@@ -560,17 +517,6 @@ La documentación de Testing Library recomienda `userEvent`, que imita mejor a u
 ```animacion
 a22-testing-library
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `render` | Crea el componente y espera a que se pinte | — |
-| `screen.getByRole` | Busca por rol y nombre visible, como una persona | `querySelector` frágil |
-| `fireEvent.click` | Toca el botón | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · render y getByText**
 
@@ -729,16 +675,6 @@ Un **signal** se lee en una prueba igual que en la aplicación: llamándolo. Un 
 a22-signals
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Probar un signal | Se llama y se compara el valor | — |
-| Probar un `computed` | Cambiar el signal y leer el calculado | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un signal suelto**
 
 Un signal y un computed creados dentro de la prueba, sin servicio ni TestBed.
@@ -821,17 +757,6 @@ Una prueba no debe depender de un servidor real: puede estar apagado o cambiar s
 ```animacion
 a22-http
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `provideHttpClientTesting()` | Reemplaza el HTTP real por uno de mentira | La prueba saldría a internet |
-| `HttpTestingController` | Entrega y revisa cada petición | — |
-| `verify()` | Falla si quedó una petición sin responder | `Expected no open requests` pasa inadvertido |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Responder una petición**
 
@@ -957,8 +882,9 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea `catalogo.ts` y `catalogo.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/catalogo.spec.ts`. Debes ver: `✓ … Catalogo > pide /api/productos y entrega lo que responde el servidor`.
-2. Cambia `catalogo.spec.ts` por el del ejemplo 2 y ejecuta `ng test --watch=false --include src/app/catalogo.spec.ts`. Debes ver: `Error: Expected no open requests, found 1: GET /api/productos` y `Tests  1 failed | 1 passed (2)`.
 
 **Si no ves eso:** falla con `Expected one matching request` → la dirección de `expectOne` debe ser idéntica a la del servicio, `'/api/productos'`. La terminal dice que no encuentra `provideHttpClientTesting` → se importa de `@angular/common/http/testing`, no de `@angular/common/http`.
 
@@ -974,15 +900,7 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 a22-http-resource
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `TestBed.tick()` | Hace que `httpResource` dispare su petición | `Expected one matching request, found none` |
-| `expectOne(…).flush(datos)` | Responde la petición de mentira | — |
-
-
-Más ejemplos, de a un escalón:
+- **`expectOne(…).flush(datos)`:** responde la petición de mentira.
 
 **Ejemplo 1 · Probar un httpResource**
 
@@ -1111,16 +1029,6 @@ Al tocar un botón, el dato cambia al instante, pero Angular pinta la página un
 a22-sin-whenstable
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clic sin `whenStable` | Se lee el HTML antes de que Angular lo actualice | El total sigue en 0 y la prueba falla |
-| `await fixture.whenStable()` después del clic | Espera la actualización | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error**
 
 La prueba del tema 4 sin el `await fixture.whenStable()` que va después del clic. Los demás archivos quedan igual que en el tema 4.
@@ -1212,8 +1120,6 @@ Con `await fixture.whenStable()` (línea 10), la prueba lee la página ya actual
 **Si no ves eso:** en el paso 2 sigue fallando → escribiste `fixture.whenStable()` sin `await`: sin él la prueba no espera. Falla con `Received` sin «Agregar pan de bono» → tu `app.html` no es el del tema 4.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng22-runner

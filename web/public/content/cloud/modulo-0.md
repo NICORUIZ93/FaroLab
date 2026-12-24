@@ -38,16 +38,6 @@ fl00-primer-servicio
 
 ![Captura real: docker run levanta Floci y el endpoint de salud responde UP con la lista de servicios](./figures/m00-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Docker | Empaqueta Floci con todo lo que necesita, igual en cualquier sistema | Tendrías que instalar y configurar Floci a mano en cada máquina |
-| Puerto `4566` | La puerta única por la que entran todas las llamadas | Tus comandos no encuentran a Floci |
-| `/_floci/health` | Una página propia de Floci que dice si está vivo | No sabes si el fallo es tuyo o de Floci |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Levantar Floci**
 
 `docker run` crea un contenedor a partir de la imagen `floci/floci`. La versión se fija (`2.7.0`) para que este curso te funcione igual hoy y dentro de un año.
@@ -97,9 +87,10 @@ docker rm -f floci > /dev/null
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `curl -s localhost:4566/_floci/health` y confirma que aparece `"status":"UP"`.
-2. Ejecuta `docker logs floci` y encuentra la línea que dice que el emulador está listo.
-3. **Rompe y comprueba · 2 min:** predice qué hace `docker run` si lo repites con el contenedor ya creado. Ejecútalo y lee el error: Docker no permite dos contenedores con el nombre `floci`. Bórralo con `docker rm -f floci` y vuelve a crearlo.
+2. **Rompe y comprueba · 2 min:** predice qué hace `docker run` si lo repites con el contenedor ya creado. Ejecútalo y lee el error: Docker no permite dos contenedores con el nombre `floci`. Bórralo con `docker rm -f floci` y vuelve a crearlo.
 
 **Si no ves eso:** si `curl` no conecta, mira `docker ps`: si `floci` no aparece, el contenedor se cayó (`docker logs floci` dice por qué); si dice *port is already allocated*, otro programa usa el 4566 (cámbialo con `-p 4567:4566` y usa ese puerto en todo el curso).
 
@@ -144,14 +135,6 @@ fl00-credenciales
 ```
 
 ![Captura real: sts get-caller-identity responde con la cuenta 000000000000 y el usuario root de Floci](./figures/m00-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `AWS_ENDPOINT_URL` | Desvía todos los comandos a Floci | La CLI llama a AWS real y falla por credenciales falsas |
-| `AWS_DEFAULT_REGION` | Los recursos viven en una región | La CLI pide que indiques una región |
-| `test` / `test` | La CLI exige credenciales para firmar la llamada | La CLI se queja de que no encuentra credenciales |
 
 **Ejemplo 1 · Preparar tu terminal**
 
@@ -232,9 +215,10 @@ docker rm -f floci > /dev/null
 
 #### Comprueba que funciona
 
-1. Con Floci levantado y las cuatro variables puestas, `aws sts get-caller-identity` muestra la cuenta `000000000000`.
-2. Abre una terminal nueva (sin los `export`) y ejecuta el mismo comando: verás que falla. Entiende por qué: las variables viven en la terminal donde las pusiste.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si cambias `AWS_ENDPOINT_URL` a `http://localhost:4999` (un puerto donde no hay nada). Ejecuta `aws s3 ls` y lee el error: la CLI dice `Could not connect to the endpoint URL`. Arréglalo devolviendo el puerto 4566.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre una terminal nueva (sin los `export`) y ejecuta el mismo comando: verás que falla. Entiende por qué: las variables viven en la terminal donde las pusiste.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si cambias `AWS_ENDPOINT_URL` a `http://localhost:4999` (un puerto donde no hay nada). Ejecuta `aws s3 ls` y lee el error: la CLI dice `Could not connect to the endpoint URL`. Arréglalo devolviendo el puerto 4566.
 
 **Si no ves eso:** si la CLI dice `Unable to locate credentials`, falta `AWS_ACCESS_KEY_ID` o `AWS_SECRET_ACCESS_KEY`; si dice `You must specify a region`, falta `AWS_DEFAULT_REGION`.
 
@@ -262,14 +246,6 @@ fl00-compose
 ```
 
 ![Captura real: tras docker compose restart el bucket creado antes sigue en la lista](./figures/m00-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FLOCI_STORAGE_MODE: persistent` | Guarda los datos en disco | Cada reinicio deja el laboratorio vacío |
-| `./data:/app/data` | Conserva esos datos fuera del contenedor | Borrar el contenedor borra los datos |
-| `/var/run/docker.sock` | Deja que Floci lance contenedores | Lambda, RDS y ElastiCache fallan |
 
 **Ejemplo 1 · El archivo de Compose**
 
@@ -367,9 +343,9 @@ Para «resetear» el laboratorio basta con apagar Floci y borrar la carpeta `dat
 
 #### Comprueba que funciona
 
-1. Después de `docker compose up -d`, crea un bucket, ejecuta `docker compose restart` y confirma con `aws s3 ls` que sigue ahí.
-2. Mira la carpeta `data`: contiene los archivos con los que Floci guarda su estado.
-3. **Rompe y comprueba · 2 min:** quita la línea del volumen (`./data:/app/data`) de tu `docker-compose.yml`, haz `docker compose down` y `docker compose up -d` y crea un bucket. Luego `docker compose down` y `up -d` otra vez: el bucket ya no está, porque el disco del contenedor se borró con él. Devuelve la línea.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita la línea del volumen (`./data:/app/data`) de tu `docker-compose.yml`, haz `docker compose down` y `docker compose up -d` y crea un bucket. Luego `docker compose down` y `up -d` otra vez: el bucket ya no está, porque el disco del contenedor se borró con él. Devuelve la línea.
 
 **Si no ves eso:** si Compose dice `docker.sock: permission denied` en Linux, agrega tu usuario al grupo `docker` (`sudo usermod -aG docker $USER`) y abre una sesión nueva; si en Windows el montaje del socket falla, usa Docker Desktop con WSL 2.
 
@@ -396,14 +372,6 @@ fl00-diagnostico
 ```
 
 ![Captura real: los logs de Floci muestran la operación S3 que acaba de hacer la CLI](./figures/m00-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Logs | Muestran lo que Floci recibió de verdad | Adivinas si el fallo está en tu comando o en Floci |
-| Consola web | Ver recursos sin escribir comandos | Todo se mira solo por terminal |
-| `--debug` de la CLI | Muestra la llamada HTTP exacta | No ves qué envía la CLI |
 
 **Ejemplo 1 · Seguir una llamada hasta los logs**
 
@@ -470,18 +438,15 @@ docker compose down > /dev/null 2>&1; rm -rf data; true
 
 #### Comprueba que funciona
 
-1. Crea un bucket con la CLI y encuéntralo en la consola web, en `http://localhost:4566/_floci/ui`.
-2. Ejecuta `aws s3 ls s3://no-existe` y localiza en los logs la línea de esa llamada.
-3. **Rompe y comprueba · 2 min:** detén Floci con `docker compose stop`, ejecuta `aws s3 ls` y lee el error de conexión. Vuelve con `docker compose start`. Así se ve un Floci caído: el comando falla antes de llegar a ningún servicio.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** detén Floci con `docker compose stop`, ejecuta `aws s3 ls` y lee el error de conexión. Vuelve con `docker compose start`. Así se ve un Floci caído: el comando falla antes de llegar a ningún servicio.
 
 **Si no ves eso:** si la consola web no carga, comprueba que usas el puerto 4566 y que Floci está arriba; si un servicio aparece como no disponible en `/_floci/health`, mira los logs de arranque.
 
 **Para ir más allá:** [Floci en GitHub](https://github.com/floci-io/floci) · [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/) · [Qué es AWS](https://aws.amazon.com/what-is-aws/) · [Docker Compose](https://docs.docker.com/compose/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl0-cli

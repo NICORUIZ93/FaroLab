@@ -24,17 +24,6 @@ En CSS cada elemento es una caja de cuatro capas, de adentro hacia afuera: el **
 a05-modelo-caja
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `width` | Fija el ancho del contenido | Sin él, la caja ocupa todo el ancho disponible |
-| `padding` y `border` | Dan aire y marco a la caja; por defecto se suman al ancho | Con `content-box`, una caja de 200 px termina midiendo 240 px |
-| `box-sizing: border-box` | Mete padding y borde dentro del ancho declarado | Los cálculos de ancho no cuadran y las columnas se desbordan |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Cuánto mide de verdad una caja**
 
 Una caja de 200 px de ancho con relleno y borde. En este capítulo todo va en `App`, con este `app.ts`.
@@ -152,17 +141,6 @@ a05-flexbox
 ```
 
 ![Captura real: con display: flex en .vitrina, los tres productos quedan en una fila con 12 px entre ellos](./figures/m05-vitrina-flex.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `display: flex` en el contenedor | Convierte a sus hijos directos en elementos flexibles | Los hijos quedan uno debajo del otro, como bloques normales |
-| `flex-direction` | Elige la dirección: fila o columna | No habría forma de apilar sin quitar flex |
-| `gap` | Separa los hijos sin márgenes | Habría que poner márgenes y quitar el del último |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La vitrina en fila**
 
@@ -291,17 +269,6 @@ a05-flex-alinear
 
 ![Captura real: el título centrado a lo ancho y a lo alto dentro de la franja crema de 200 px](./figures/m05-portada-centrada.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `justify-content` | Reparte o centra en el eje principal (horizontal en una fila) | El contenido queda pegado a la izquierda |
-| `align-items` | Centra o alinea en el eje cruzado (vertical en una fila) | El contenido queda pegado arriba |
-| `height` del contenedor | Da espacio vertical en el cual centrar | Sin altura, no hay espacio sobrante y el centrado vertical no se nota |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Centrar algo en el medio exacto**
 
 Un título en una franja de 200 px de alto. `app.ts` es el del tema 1.
@@ -394,17 +361,6 @@ a05-grid
 ```
 
 ![Captura real: tres columnas iguales con grid; «Roscón» pasa solo a la segunda fila](./figures/m05-catalogo-grid.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `display: grid` | Organiza a los hijos en filas y columnas a la vez | Los productos quedan apilados uno sobre otro |
-| `grid-template-columns` | Define cuántas columnas hay y cuánto mide cada una | Sin columnas definidas, todo cae en una sola |
-| `repeat(auto-fill, minmax(150px, 1fr))` | Pone tantas columnas como quepan, sin media queries | Con un número fijo, en un celular las columnas quedan demasiado angostas |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El catálogo de la panadería**
 
@@ -501,17 +457,6 @@ Una **unidad** dice en qué se mide un tamaño. `px` (píxeles) es fijo. `%` es 
 ```animacion
 a05-unidades
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `px` | Medida fija | No se adapta al tamaño de la pantalla ni del contenedor |
-| `%` | Relativo al ancho del contenedor padre | Un elemento dentro de una columna se desbordaría si se midiera por la ventana |
-| `rem` y `vw` | `rem` sigue el tamaño de letra raíz; `vw`, el ancho de la ventana | Habría que recalcular tamaños a mano para cada pantalla |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un aviso de media página**
 
@@ -610,17 +555,6 @@ a05-media-queries
 ![Captura real a 1000 px de ancho: el catálogo en tres columnas](./figures/m05-media-ancho.png)
 
 ![Captura real a 400 px de ancho: la media query deja una sola columna](./figures/m05-media-celular.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@media (max-width: 600px)` | Aplica reglas solo en pantallas de 600 px o menos | La página se vería igual en el celular y en el computador |
-| Regla dentro de la media query | Reemplaza la regla general solo en esa condición | No habría forma de cambiar las columnas según el tamaño |
-| Vista de celular de F12 (Ctrl + Shift + M) | Permite probar otros anchos sin otro dispositivo | Habría que abrir la página en un teléfono para comprobar |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una columna en el celular**
 
@@ -730,17 +664,6 @@ Una **variable CSS** (custom property) es un nombre que empieza con dos guiones,
 ```animacion
 a05-variables
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--color-marca` en `:root` | Guarda un valor en un solo lugar para toda la página | Cambiar el color de la marca exige editar cada regla |
-| `var(--color-marca)` | Lee el valor guardado | El color se repetiría escrito a mano |
-| Valor de respaldo (`var(--x, gray)`) | Se usa si la variable no existe | El estilo se pierde y queda el color por defecto |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un color de marca para toda la aplicación**
 
@@ -892,16 +815,7 @@ Darle borde, ancho o padding al `:host` sin `display: block`. Las etiquetas de l
 a05-host-inline
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `display` de un componente | Las etiquetas de componentes son `inline` por defecto | `width`, `padding` y borde se comportan como en un texto |
-| `display: block` en `:host` | Hace que la tarjeta sea una caja completa | El borde se parte en pedazos y el ancho se ignora |
-| `getComputedStyle(…).display` | Dice en la consola qué `display` tiene de verdad el elemento | Habría que adivinar por qué el borde se ve raro |
-
-
-Más ejemplos, de a un escalón:
+- **`getComputedStyle(…).display`:** dice en la consola qué `display` tiene de verdad el elemento.
 
 **Ejemplo 1 · El error: borde y ancho sin display: block**
 
@@ -1031,8 +945,6 @@ Dentro de un `display: flex` (o `grid`), cada hijo pasa a ser una caja: la tarje
 **Si no ves eso:** la consola responde `null` o un error al leer → la etiqueta no está en la página o se llama distinto; revisa `<app-tarjeta-producto />` en `app.html`. Nada cambia en el paso 2 → `tarjeta-producto.css` no se guardó.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng5-rem

@@ -35,8 +35,6 @@ flowchart LR
 cc13-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El proyecto del capítulo 12 arranca y se apaga**
 
 Ejecuta el proyecto tal como quedó en el capítulo 12. Este es su `build.gradle`:
@@ -97,7 +95,6 @@ La aplicación crea sus beans (`PedidoService`, los adaptadores), dice `Started`
 
 **Si no ves eso:** si sale `APPLICATION FAILED TO START` con `required a bean of type ... PedidoRepository`, quedó sin hacer el arreglo del tema 6 del capítulo 12 → devuelve el `@Bean` `pedidoRepository()` a `PedidoConfig`. Si aparecen líneas de `Pedido ... tarifa`, no borraste `PedidosDeEjemplo.java`.
 
-
 ### Tema 2: Spring Web: el servidor que escucha HTTP · Básico · 10 min
 
 #### Explicación
@@ -113,8 +110,6 @@ La aplicación crea sus beans (`PedidoService`, los adaptadores), dice `Started`
 ```animacion
 cc13-spring-web
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tomcat en el puerto 8080**
 
@@ -193,7 +188,6 @@ Date: Wed, 09 Dec 2026 03:24:46 GMT
 
 **Si no ves eso:** si la aplicación sigue apagándose sola, Gradle no recargó las dependencias porque el archivo no se guardó → guarda `build.gradle` y vuelve a ejecutar. Si dice `Port 8080 was already in use`, quedó otra aplicación encendida → ciérrala con Ctrl+C en su terminal.
 
-
 ### Tema 3: @RestController y @PostMapping · Básico · 15 min
 
 #### Explicación
@@ -209,8 +203,6 @@ Date: Wed, 09 Dec 2026 03:24:46 GMT
 ```animacion
 cc13-rest-controller
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · POST /pedidos llama al caso de uso**
 
@@ -312,11 +304,11 @@ La primera línea ahora dice `201`. El cuerpo sigue mostrando el dominio por den
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoController.java` del ejemplo 1, detén la aplicación con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y, en otra terminal, envía el `curl` del ejemplo. Debes ver: `{"id":{"valor":"<un id>"},"tarifa":{"pesos":9000}}`. Spring devolvió los records del dominio tal cual.
-2. Cambia el controlador por la versión del ejemplo 2, reinicia y envía el `curl` con `-si`. Debes ver: la primera línea `HTTP/1.1 201` y el mismo cuerpo de antes.
 
 **Si no ves eso:** si sigues recibiendo `404`, no reiniciaste `bootRun` después de guardar → Ctrl+C y vuelve a arrancar. Si el `curl` responde `415`, falta `-H 'Content-Type: application/json'`. En Windows, si el JSON da error de comillas, ejecuta el `curl` desde Git Bash.
-
 
 ### Tema 4: DTOs de request y response y su mapeo · Básico · 20 min
 
@@ -333,8 +325,6 @@ La primera línea ahora dice `201`. El cuerpo sigue mostrando el dominio por den
 ```animacion
 cc13-dtos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El JSON deja de ser el dominio**
 
@@ -568,12 +558,12 @@ El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `Ped
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `CrearPedidoRequest.java`, `PedidoCreadoResponse.java` y el controlador del ejemplo 1, reinicia y envía el `curl` del ejemplo. Debes ver: `HTTP/1.1 201` y `{"id":"<un id>","tarifa":9000}`, ya sin `valor` ni `pesos`.
 2. Guarda los cuatro archivos del ejemplo 2, reinicia y crea un pedido con el primer `curl`. Debes ver: `{"id":"<un id>","tarifa":9000}`. Copia ese id.
-3. Ejecuta `curl -s localhost:8080/pedidos/` seguido de tu id. Debes ver: `"cliente":"Ana Gómez","destino":"Calle 80 # 15-20, Bogotá","pesoKg":2,"tarifa":9000,"estado":"CREADO","conductor":null`.
 
 **Si no ves eso:** si el GET responde `404` o `500`, usaste un id de antes de reiniciar → el repositorio está en memoria y se vacía en cada arranque; crea el pedido otra vez y usa ese id. Si `PedidoService` no compila, le falta `implements ConsultarPedidoUseCase` o su método `consultar`.
-
 
 ### Tema 5: Errores del dominio a HTTP con ProblemDetail · Intermedio · 20 min
 
@@ -590,8 +580,6 @@ El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `Ped
 ```animacion
 cc13-problem-detail
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin manejo de errores: 500**
 
@@ -727,7 +715,6 @@ Cada excepción del dominio tiene su código HTTP en un solo lugar del adaptador
 
 **Si no ves eso:** si después de agregar `ErroresWeb` sigue el `500`, a la clase le falta `@RestControllerAdvice` o quedó fuera del paquete `co.reparto.pedidos` → revisa la anotación y la ruta. Si el `Content-Type` no dice `application/problem+json`, el método no devuelve un `ProblemDetail`.
 
-
 ### Tema 6: El error más común: el JSON no coincide con el request · Básico · 10 min
 
 #### Explicación
@@ -743,8 +730,6 @@ Cada excepción del dominio tiene su código HTTP en un solo lugar del adaptador
 ```animacion
 cc13-json-campos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · "peso" en vez de "pesoKg"**
 
@@ -793,8 +778,6 @@ Con `"pesoKg"`, el mismo pedido responde `201`. El record `CrearPedidoRequest` e
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc13-controller

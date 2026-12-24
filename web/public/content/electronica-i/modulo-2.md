@@ -190,8 +190,6 @@ Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) sumándo
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m2-i
 pregunta: Un capacitor de \(2\ \mu\text{F}\) con \(dv/dt=1000\ \text{V/s}\). Corriente \(i=C\,dv/dt\)?

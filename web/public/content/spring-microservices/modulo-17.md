@@ -156,9 +156,10 @@ grep -E "id:|Weight=" application.yml
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Confirma que tu dependencia usa `spring-cloud-dependencies:2026.0.0` con `spring-cloud-starter-gateway-server-webflux`.
-2. Verifica el prefijo exacto de Spring Cloud `2026.0.0`: `spring.cloud.gateway.server.webflux.routes`.
-3. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway-service` desde cero.
+2. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway-service` desde cero.
 
 ---
 
@@ -220,9 +221,9 @@ conductores-service=0 | monolito-legado=100 (de 100 peticiones)
 
 #### Comprueba que funciona
 
-1. Arranca el Gateway en caliente y dispara 100 peticiones con `curl`. **Debes ver:** reparto proporcional (`10 / 90`) entre ambos orígenes.
-2. Activa `--spring.profiles.active=rollback` leyendo `application-rollback.yml` sin tocar código Java ni recompilar el JAR. **Debes ver:** `conductores-service=0 | monolito-legado=100`.
-3. **Si no ves eso:** evita sobrescribir elementos parciales como `routes[0].predicates[1]` desde argumentos de consola; usa el perfil YAML completo para reemplazar la lista de rutas limpiamente.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** evita sobrescribir elementos parciales como `routes[0].predicates[1]` desde argumentos de consola; usa el perfil YAML completo para reemplazar la lista de rutas limpiamente.
 
 ---
 
@@ -304,21 +305,18 @@ application-rollback.yml:                - Weight=conductores, 100
 
 #### Comprueba que funciona
 
-1. Revisa que todas las rutas que reparten tráfico entre monolito y microservicio comparten exactamente el mismo nombre de grupo (`conductores`).
-2. Comprueba tu rollback en vivo usando el perfil `rollback` en YAML antes de llevar cambios a producción.
-3. **Si no ves eso:** revisa los logs de arranque de Netty para confirmar que `GatewayProperties` enlazó sin errores.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa los logs de arranque de Netty para confirmar que `GatewayProperties` enlazó sin errores.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `application.yml` cambias la primera ruta a `Weight=conductores-nuevo, 10` dejando la segunda como `Weight=conductores, 90`, ¿seguirán sumando `10 / 90` en un solo grupo de pesos?
-2. **Comprueba:** al tener nombres de grupo diferentes, ambos predicados calculan pesos independientes (100 % dentro de su propio grupo de un elemento) y rompe el reparto `10/90`; vuelve a unificar el nombre de grupo `conductores`.
+2. **Predice:** si en `application.yml` cambias la primera ruta a `Weight=conductores-nuevo, 10` dejando la segunda como `Weight=conductores, 90`, ¿seguirán sumando `10 / 90` en un solo grupo de pesos?
+3. **Comprueba:** al tener nombres de grupo diferentes, ambos predicados calculan pesos independientes (100 % dentro de su propio grupo de un elemento) y rompe el reparto `10/90`; vuelve a unificar el nombre de grupo `conductores`.
 
 **Para ir más allá:** consulta el artículo de Martin Fowler sobre [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) y la referencia de [Weight Route Predicate Factory](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway/request-predicates-factories.html#the-weight-route-predicate-factory).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms17-strangler

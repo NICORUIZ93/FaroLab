@@ -270,8 +270,6 @@ Capítulo 11 (PDF 33): desde la **página 343 del PDF**. Capítulo 12 (PDF 34): 
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-onda
 pregunta: Una onda electromagnética de \(\lambda=3\ \text{m}\) en el vacío (\(c=3\times10^8\)): \(f=c/\lambda\). ¿Frecuencia (en \(10^8\ \text{Hz}\), escribe 1)?

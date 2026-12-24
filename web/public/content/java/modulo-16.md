@@ -30,14 +30,6 @@ flowchart LR
   Switch --> Repo["JDBC Transaccional + H2 (stock >= ?)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `record Producto(...)` | Transporta filas de catálogo inmutables fuera del bloque SQL | Expondrías `ResultSet` o entidades mutables en la capa HTTP |
-| `sealed interface ResultadoReserva` | Limita resultados posibles a `Aprobada` o `Rechazada` | Usar `null` o enteros mágicos ocultarían errores de dominio |
-| `switch (res)` sin `default` | Obliga en compilación a cubrir cada variante de reserva | Añadir una nueva variante pasaría desapercibido en los endpoints |
-
 **Contratos de dominio — `Producto.java` y `ResultadoReserva.java`:**
 
 ```java
@@ -68,9 +60,10 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 
 #### Comprueba que funciona
 
-1. Verifica que `ResultadoReserva` únicamente permite `Aprobada` y `Rechazada`.
-2. Comprueba que ningún método SQL devuelve objetos HTTP (`HttpExchange`) ni los endpoints conocen tablas SQL.
-3. **Rompe y comprueba · 2 min:** añade temporalmente `record Pendiente(String sku) implements ResultadoReserva {}` al `permits` de `ResultadoReserva`, compila y observa cómo `javac` te obliga inmediatamente a cubrir `Pendiente` en ambos `switch` de `TiendaAuroraFinalApp`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba que ningún método SQL devuelve objetos HTTP (`HttpExchange`) ni los endpoints conocen tablas SQL.
+2. **Rompe y comprueba · 2 min:** añade temporalmente `record Pendiente(String sku) implements ResultadoReserva {}` al `permits` de `ResultadoReserva`, compila y observa cómo `javac` te obliga inmediatamente a cubrir `Pendiente` en ambos `switch` de `TiendaAuroraFinalApp`.
 
 ---
 
@@ -93,14 +86,6 @@ Al ejecutar **5 Virtual Threads** simultáneos liberados exactamente al mismo in
 j15-concurrencia-h2
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `CountDownLatch(1)` | Dispara los 5 Virtual Threads al unísono simulando tráfico concurrente real | Los hilos terminarían escalonados antes de competir de verdad |
-| `WHERE sku = ? AND stock >= ?` | Garantiza comprobación y descuento atómicos dentro del motor SQL | Múltiples hilos podrían pasar un `SELECT` previo y sobrevender |
-| `CHECK (stock >= 0)` | Defensa final en el esquema de base de datos | Un fallo en SQL podría grabar saldos negativos |
-
 **Prueba concurrente integrada en `TiendaAuroraFinalApp.java`:**
 
 ```bash
@@ -113,9 +98,10 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 
 #### Comprueba que funciona
 
-1. Ejecuta `--solo-concurrencia` tres veces seguidas y confirma que en todas se obtiene exactamente `aprobadas=3, rechazadas=2, stockFinal=0`.
-2. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
-3. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?`, ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?`, ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
 
 ---
 
@@ -142,14 +128,6 @@ flowchart TD
   Srv -->|"POST /api/reservas?sku=PAN-002"| R201["201 Created (stockRestante=4)"]
   Srv -->|"POST /api/reservas?sku=CAF-001"| R409["409 Conflict (Sin stock suficiente)"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `GET /api/catalogo` | Expone el estado real de inventario tras operaciones concurrentes | No puedes inspeccionar el saldo desde clientes externos |
-| `201 Created` vs `409 Conflict` | Traduce `ResultadoReserva.Aprobada` y `Rechazada` a semántica HTTP estándar | Devolver siempre `200` ocultaría rechazos de stock al consumidor |
-| Prueba real con `curl -sS -i` | Verifica protocolo, cabeceras UTF-8 y JSON en red real | Bugs de codificación o método HTTP pasarían invisibles sin tráfico real |
 
 **Archivo completo en `Red de seguridad` — `TiendaAuroraFinalApp.java`:**
 
@@ -421,14 +399,6 @@ Un entregable profesional de Java combina tres evidencias reproducibles antes de
 j15-jar-calidad
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `--main-class` en `jar` | Escribe `Main-Class:` dentro de `META-INF/MANIFEST.MF` | `java -jar app.jar` falla con `no main manifest attribute` |
-| Separar `:dominio` de pruebas y app | Mantiene las reglas puras probables en milisegundos con JUnit 5 + Mockito | Cada cambio exigiría levantar H2 y red para probar una regla |
-| Flags `-Xms64m -Xmx128m` al arrancar JAR | Asegura huella predecible en cualquier servidor o contenedor | Riesgo de uso excesivo de RAM por defecto |
-
 ```bash
 jar --create --file tienda-aurora-final.jar --main-class com.aurora.finalapp.TiendaAuroraFinalApp -C out .
 java -Xms64m -Xmx128m -cp tienda-aurora-final.jar:$H2 com.aurora.finalapp.TiendaAuroraFinalApp
@@ -441,9 +411,10 @@ TiendaAuroraFinalApp PID=81880 escuchando en http://127.0.0.1:18086
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Genera `tienda-aurora-final.jar` usando `--main-class` y verifica con `jar --describe-module` o `unzip -p tienda-aurora-final.jar META-INF/MANIFEST.MF` que aparece `Main-Class: com.aurora.finalapp.TiendaAuroraFinalApp`.
-2. Ejecuta el servidor empaquetado con `-Xms64m -Xmx128m`.
-3. **Rompe y comprueba · 2 min:** genera un JAR temporal sin `--main-class`, intenta arrancarlo con `java -jar sin-main.jar` y observa el error exacto `no main manifest attribute, in sin-main.jar`.
+2. **Rompe y comprueba · 2 min:** genera un JAR temporal sin `--main-class`, intenta arrancarlo con `java -jar sin-main.jar` y observa el error exacto `no main manifest attribute, in sin-main.jar`.
 
 ---
 
@@ -460,14 +431,6 @@ Con todo lo construido desde cero en **Java (M0–M15)** ya dominas los mismos c
 ```animacion
 j15-puente-spring
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Lo construido en Java 25 puro (M0–M15) | Equivalente directo en el curso de Spring Boot | Qué entiendes ahora por dentro |
-|---|---|---|
-| `HttpServer` + `newVirtualThreadPerTaskExecutor()` | Embedded Tomcat + `spring.threads.virtual.enabled=true` | Cómo atiende Spring miles de peticiones de red sin bloquear hilos SO |
-| `setAutoCommit(false)` / `commit()` / `rollback()` + `PreparedStatement` | `@Transactional` + JdbcClient / Spring Data JPA + HikariCP | Por qué las transacciones y el SQL parametrizado previenen corrupción y SQLi |
-| `ResultadoReserva` sellado + `switch` -> `201`/`409` + `ShutdownHook` | `@RestController` + `@RestControllerAdvice` + *Graceful Shutdown* | Cómo mapear errores de dominio a HTTP y apagar sin cortar peticiones |
 
 ```bash
 jcmd $PID GC.heap_info
@@ -487,9 +450,9 @@ Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
 
 #### Comprueba que funciona
 
-1. Con `TiendaAuroraFinalApp` corriendo en `:18086`, inspecciona memoria viva con `jcmd $PID GC.heap_info`.
-2. Detén el proceso ordenadamente con `kill -TERM $PID` y comprueba en logs el mensaje `Apagado limpio de TiendaAuroraFinalApp (SIGTERM)`.
-3. **Rompe y comprueba · 2 min:** si intentas volver a consultar `curl http://127.0.0.1:18086/api/catalogo` después de `SIGTERM`, confirma que el puerto ya quedó liberado (`Failed to connect`) tras completar el apagado limpio.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** si intentas volver a consultar `curl http://127.0.0.1:18086/api/catalogo` después de `SIGTERM`, confirma que el puerto ya quedó liberado (`Failed to connect`) tras completar el apagado limpio.
 
 ---
 
@@ -529,8 +492,6 @@ SIGTERM -> Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
 **Para ir más allá:** continúa directamente con el curso de **Spring Boot**, donde transformarás **Tienda Aurora** en un backend completo con Tomcat embebido, Spring Data JPA, Flyway, seguridad JWT y Observabilidad.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv15-puertos

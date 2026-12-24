@@ -36,16 +36,6 @@ dk05-bridge
 
 ![Captura real: docker network ls lista bridge, host y none, y un contenedor de la red por defecto no puede resolver el nombre de otro](./figures/m05-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Pila de red propia por contenedor | Aísla puertos y tráfico de cada contenedor | Dos servidores en el mismo puerto chocarían |
-| Red `bridge` | Conecta los contenedores entre sí y con internet | El contenedor quedaría aislado, como con `none` |
-| IP del contenedor | Dirección dentro de la red de Docker | Cambia al recrear el contenedor: no sirve para configurar |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Las redes de Docker**
 
 ```bash
@@ -136,16 +126,6 @@ dk05-dns
 ```
 
 ![Captura real: en la red aurora-net, psql se conecta a la base usando solo el nombre aurora-db, sin IP ni puerto publicado](./figures/m05-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker network create` | Crea una red con DNS interno | Los contenedores solo se ven por IP |
-| `--network aurora-net` | Conecta el contenedor a esa red al arrancar | El contenedor cae en la red por defecto y no resuelve nombres |
-| Nombre del contenedor como host | Dirección estable aunque cambie la IP | Configuración con IP que se rompe al recrear |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear la red y resolver nombres**
 
@@ -250,16 +230,6 @@ flowchart LR
   A -.-|"mismo contenedor, dos redes"| A2
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Dos redes separadas | El proxy no tiene camino a la base | Un proxy comprometido puede atacar la base directamente |
-| `--internal` | La red de datos no sale a internet | Un atacante dentro podría sacar la base hacia afuera |
-| `-p 127.0.0.1:…` | Solo tu computador llega al puerto | Cualquiera en tu red local puede entrar al contenedor |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Armar las dos redes**
 
 Usamos `alpine:3.25` con `sleep` como «API» de prueba: lo que nos interesa es quién ve a quién.
@@ -356,16 +326,6 @@ dk05-diagnostico
 
 ![Captura real: un contenedor de diagnóstico con --network container:aurora-db ve el puerto 5432 escuchando en la pila de red de la base](./figures/m05-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `nslookup` | Confirma que el nombre existe en esa red | Persigues un problema de puertos cuando el nombre ni siquiera resuelve |
-| `nc -z` | Prueba si alguien escucha en el puerto | No distingues «no existe» de «no responde» |
-| `--network container:X` | Te deja dentro de la red de otro contenedor | No puedes diagnosticar imágenes que no traen herramientas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los tres errores típicos**
 
 Usamos `aurora-net` del tema 2, con `aurora-db` conectada otra vez.
@@ -433,10 +393,7 @@ NETWORK ID   NAME      DRIVER    SCOPE
 
 **Para ir más allá:** [Redes en Docker](https://docs.docker.com/engine/network/) · [Driver bridge](https://docs.docker.com/engine/network/drivers/bridge/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk5-dns

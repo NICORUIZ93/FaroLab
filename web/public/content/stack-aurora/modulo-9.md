@@ -123,8 +123,6 @@ En el **Módulo 10** pasas al **frontend**: construyes la interfaz web con React
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa9-log
 pregunta: Un log estructurado (pino) se emite como...
@@ -143,6 +141,9 @@ id: sa9-reqid
 pregunta: Para seguir UNA petición a través de gateway, pedidos y pagos en los logs, se propaga un...
 texto: request-id
 texto: reqId
+texto: correlation-id
+texto: x-request-id
+texto: trace-id
 pista: Un id de correlación compartido.
 paso: Cada servicio loguea por su lado.
 paso: El request-id común une los logs de esa misma petición.

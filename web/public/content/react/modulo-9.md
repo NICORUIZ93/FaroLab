@@ -105,8 +105,6 @@ Terminaste **React de cero a experto**. Combínalo con el backend de los cursos 
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: re7-memo
 pregunta: React.memo en un componente evita que se repinte cuando...

@@ -28,17 +28,6 @@ a17-que-es
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Ver pedidos · Error 401»](./figures/m17-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Interceptor | Función por la que pasa cada petición antes de salir | Habría que repetir lo mismo en cada componente |
-| `/api/pedidos` | Dirección que exige el token | — |
-| Status 401 | El servidor dice «no te identificaste» | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La página que pide los pedidos, todavía sin interceptor**
 
 Un botón pide `/api/pedidos` y muestra el resultado o el status del error. Es la página de todo el capítulo.
@@ -111,17 +100,6 @@ En este capítulo, un interceptor le agregará el token a cada petición sin cam
 ```animacion
 a17-ng-g-interceptor
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g interceptor auth` | Crea el interceptor y su prueba | Habría que escribirlos a mano |
-| `--dry-run` | Muestra qué crearía sin crear nada | — |
-| `auth-interceptor.spec.ts` | Prueba que el interceptor existe | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el interceptor auth**
 
@@ -196,9 +174,7 @@ $ ng test --watch=false --include src/app/auth-interceptor.spec.ts
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng g interceptor auth` en la carpeta del proyecto. Debes ver: `CREATE src/app/auth-interceptor.spec.ts` y `CREATE src/app/auth-interceptor.ts`.
-2. Abre `src/app/auth-interceptor.ts`. Debes ver: `export const authInterceptor: HttpInterceptorFn = (req, next) => {` y `return next(req);`.
-3. Ejecuta `ng test --watch=false --include src/app/auth-interceptor.spec.ts`. Debes ver: `Tests  1 passed (1)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** se creó una clase con `@Injectable` en vez de una constante → tu Angular CLI es muy viejo: revisa con `ng version`. El archivo quedó en otra carpeta → ejecutaste el comando dentro de una subcarpeta de `src`; hazlo desde la carpeta que tiene `angular.json`.
 
@@ -215,17 +191,6 @@ Para que funcione hay que registrarlo en `app.config.ts` con `provideHttpClient(
 ```animacion
 a17-with-interceptors
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `HttpInterceptorFn` | Tipo de la función: recibe `req` y `next` | — |
-| `next(req)` | Deja seguir la petición | La petición nunca sale |
-| `withInterceptors([…])` | Registra la lista en `provideHttpClient` | El interceptor existe pero nadie lo usa |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Registrar el interceptor**
 
@@ -291,10 +256,9 @@ Al tocar Ver pedidos, la consola (F12) dice `Sale GET http://localhost:4416/api/
 
 #### Comprueba que funciona
 
-1. Cambia `app.config.ts` por el del ejemplo 1 y guarda. Toca «Ver pedidos». Debes ver: «Error 401», igual que antes.
-2. Cambia `auth-interceptor.ts` por el del ejemplo 2, abre la consola (F12) y toca «Ver pedidos». Debes ver en la consola: `Sale GET http://localhost:4416/api/pedidos`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `withInterceptors([authInterceptor()])` (con paréntesis) y ejecuta `ng build`. Debes ver: `TS2554: Expected 2 arguments, but got 0.` La lista recibe la función, no su resultado. Vuelve a `[authInterceptor]`.
+1. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `withInterceptors([authInterceptor()])` (con paréntesis) y ejecuta `ng build`. Debes ver: `TS2554: Expected 2 arguments, but got 0.` La lista recibe la función, no su resultado. Vuelve a `[authInterceptor]`.
 
 **Si no ves eso:** la consola no muestra nada → el interceptor no quedó registrado: revisa que `app.config.ts` tenga `provideHttpClient(withInterceptors([authInterceptor]))` y que lo guardaste. La terminal marca que no encuentra `withInterceptors` → agrégalo al `import` de `@angular/common/http`.
 
@@ -311,17 +275,6 @@ La petición es **inmutable** (no se puede cambiar). Por eso el interceptor crea
 ```animacion
 a17-auth
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `req.clone({ setHeaders })` | Copia la petición con el encabezado nuevo | La petición original no se puede cambiar |
-| `Authorization: Bearer …` | Encabezado con el token que pide el servidor | `Error 401` |
-| Servicio `Sesion` | Guarda el token cuando la persona entra | El token quedaría fijo en el código |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un token fijo en cada petición**
 
@@ -452,17 +405,6 @@ Un **registro** (log) es una anotación de lo que pasó. Este interceptor anota 
 ```animacion
 a17-registro
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Date.now()` antes de `next` | Marca cuándo salió la petición | — |
-| `finalize` | Corre al terminar, con éxito o con error | No se mediría el tiempo de las que fallan |
-| `console.warn` solo si tarda | Avisa únicamente de las lentas | La consola se llenaría de líneas |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Medir cada petición**
 
@@ -659,18 +601,6 @@ Al final, `throwError(() => error)` deja seguir el error hacia el componente, qu
 a17-errores
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `catchError` | Atrapa la respuesta de error | El componente tendría que revisar cada error |
-| `error.status === 401` | Reconoce la sesión vencida | — |
-| `return throwError(() => error)` | Devuelve el error al componente | `TS2345` en el `catchError` |
-| `inject(Sesion)` al inicio | Lleva el aviso a la página | Pedido dentro del `catchError` falla: la página muestra «Error undefined» |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Avisar del 401 en la consola**
 
 Solo el interceptor de errores, sin el de auth, para que el servidor responda 401. `app.ts` y `app.html` son los del tema 1 (los mismos del tema 5, ejemplo 1).
@@ -812,10 +742,9 @@ Así se ve después de tocar Ver pedidos. Cualquier página que haga una petici�
 
 #### Comprueba que funciona
 
-1. Crea `errores-interceptor.ts` y cambia `app.config.ts` (ejemplo 1, sin el de auth). Toca «Ver pedidos». Debes ver: «Error 401» en la página y `Tu sesión venció: vuelve a entrar` en la consola.
-2. Cambia `sesion.ts`, `errores-interceptor.ts`, `app.ts` y `app.html` por los del ejemplo 2 y toca «Ver pedidos». Debes ver: «Error 401» y debajo «Tu sesión venció: vuelve a entrar» en la página.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `return throwError(() => error);` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type '(error: HttpErrorResponse) => void' is not assignable…` `catchError` exige devolver algo. Vuelve a ponerla.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `return throwError(() => error);` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type '(error: HttpErrorResponse) => void' is not assignable…` `catchError` exige devolver algo. Vuelve a ponerla.
 
 **Si no ves eso:** la página no muestra «Error 401» → falta `return throwError(() => error)` al final del `catchError`: sin él, el error no llega al componente. Sale «1 pedido, total 7200» → en `app.config.ts` quedó `authInterceptor`; en este tema la lista solo tiene `erroresInterceptor`.
 
@@ -830,17 +759,6 @@ Con varios interceptores, la petición pasa por ellos en el orden en que están 
 ```animacion
 a17-orden
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Orden en `withInterceptors` | Decide quién ve primero la petición | — |
-| Ida | Sigue la lista: registro, auth, errores | — |
-| Vuelta | Recorre la lista al revés | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres interceptores que dicen cuándo pasan**
 
@@ -926,8 +844,7 @@ La consola (F12) muestra seis líneas, en este orden: `1 registro: ida`, `2 auth
 
 #### Comprueba que funciona
 
-1. Cambia los tres interceptores y `app.config.ts` por los del ejemplo, abre la consola (F12) y toca «Ver pedidos». Debes ver: «1 pedido, total 7200».
-2. Lee la consola. Debes ver, en este orden: `1 registro: ida`, `2 auth: ida`, `3 errores: ida`, `3 errores: vuelta`, `2 auth: vuelta`, `1 registro: vuelta`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el orden de ida es otro → revisa el orden dentro de `withInterceptors([...])`: debe ser registro, auth, errores. Faltan líneas → uno de los tres archivos no se guardó o no está en la lista.
 
@@ -942,17 +859,6 @@ Escribir `req.headers.set(...)` y pasarle `req` a `next`. Como la petición es i
 ```animacion
 a17-sin-clone
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Petición inmutable | Nadie la cambia por accidente | — |
-| `req.headers.set(…)` | Devuelve encabezados nuevos que nadie usa | El token no sale y llega `401` |
-| `next(conToken)` | Envía la copia con el token | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Parece que pone el token, pero no**
 
@@ -1097,8 +1003,6 @@ La terminal del servidor ahora dice `GET /api/pedidos -> 200 Bearer espiga-123`.
 **Si no ves eso:** en el paso 3 sigue el 401 → `next` recibe `req` en vez de `conToken`: debe ser `return next(conToken)`. `ng build` del paso 2 compila → `req.url = ...` quedó comentado o no guardaste el archivo.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng17-tipo

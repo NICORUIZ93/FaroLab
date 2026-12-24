@@ -26,8 +26,6 @@ Se le da a cada variable un nombre con el dato y, si hace falta, la unidad. Si u
 cc01-variables
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Del número suelto al nombre**
 
 Dos variables cuyo nombre dice qué guardan y en qué unidad, y una pregunta: ¿el paquete cabe en el peso máximo?
@@ -100,8 +98,6 @@ Se cambia el nombre vago por un verbo que diga qué hace, y los parámetros por 
 ```animacion
 cc01-metodos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un método que no dice qué hace**
 
@@ -220,8 +216,6 @@ Te preguntas cómo se llama esa cosa en el lenguaje de Reparto (un vehículo, un
 cc01-clases
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: Info y Procesador**
 
 Dos clases que revisan si un vehículo puede llevar una carga, con nombres que no dicen nada del negocio.
@@ -319,8 +313,6 @@ Se quitan los prefijos de tipo (`str`, `int`) y se escriben las palabras complet
 cc01-abreviaturas
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: abreviaturas y prefijos**
 
 Los datos de un intento de entrega, con nombres cortados y con el tipo pegado al nombre.
@@ -395,8 +387,6 @@ Se busca cada número suelto, se le da un nombre en MAYÚSCULAS arriba de la cla
 ```animacion
 cc01-numeros-magicos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: números sueltos**
 
@@ -478,11 +468,11 @@ Misma salida que el ejemplo 1. Ahora los dos 30 tienen nombres distintos y cada 
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (con los dos `30` sueltos) y ejecuta `java Reparto.java`. Debes ver: `50200` y debajo `true`.
-2. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
 
 **Si no ves eso:** si la primera línea sale `42200`, falta sumar el recargo por sobrepeso → revisa que esté la línea que suma la constante del recargo. Si sale `error: cannot find symbol` con el nombre de una constante, la escribiste distinto en la declaración y en el uso → déjalas idénticas, con mayúsculas.
-
 
 ### Tema 6: Nombres de booleanos · Básico · 10 min
 
@@ -499,8 +489,6 @@ Se guarda la condición en una variable con forma de pregunta, y se nombra en po
 ```animacion
 cc01-booleanos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una condición guardada con nombre**
 
@@ -599,8 +587,6 @@ Se escribe cada nombre según lo que es, y así se reconoce de una mirada.
 cc01-convenciones
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Las cuatro formas en un solo programa**
 
 Una clase, un campo, un método y una constante, cada uno con su convención.
@@ -639,11 +625,9 @@ Carlos Rojas puede llevar 12 entregas
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo y ejecuta `java Reparto.java`. Debes ver: `Carlos Rojas puede llevar 12 entregas`.
-2. Mira el código y señala cada convención: `Conductor` empieza con mayúscula (clase), `nombreCompleto` con minúscula (campo), `describirCapacidad()` lleva paréntesis (método) y `MAXIMO_DE_ENTREGAS` va todo en mayúsculas (constante). Debes ver: las cuatro formas en el mismo archivo, sin que ninguna se repita.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si da `cannot find symbol` con `conductor` o `Conductor`, cambiaste una mayúscula al copiar → en Java `Conductor` y `conductor` son nombres distintos. Si dice otro número de entregas, cambiaste el valor de `MAXIMO_DE_ENTREGAS`.
-
 
 ### Tema 8: El error más común: renombrar a mano · Básico · 10 min
 
@@ -660,8 +644,6 @@ Primero ves el error real cuando se renombra solo la declaración. Después usas
 ```animacion
 cc01-error-renombrar
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: renombrar solo la declaración**
 
@@ -727,16 +709,13 @@ Compila y sale lo que el programa hacía antes de renombrar.
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (solo la línea 3 renombrada) y ejecuta `java Reparto.java`. Debes ver: `Reparto.java:5: error: cannot find symbol`, la línea `symbol:   variable d` y al final `2 errors`.
-2. Pon el cursor sobre la `d` original, presiona F2 en VS Code (Shift+F6 en IntelliJ IDEA), escribe `diasDesdeDespacho` y presiona Enter. Debes ver: que la palabra cambia en los tres lugares a la vez.
-3. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
 
 **Si no ves eso:** si F2 no hace nada en VS Code, falta la extensión de Java → instala «Extension Pack for Java» (tema 5 del módulo 0). Si el error persiste, el archivo no quedó guardado después de renombrar → guarda con Ctrl+S y vuelve a ejecutar.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc1-metodos

@@ -124,8 +124,6 @@ En el **Módulo 8** empaquetas la aplicación en un **contenedor** (Docker) y la
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa7-unit
 pregunta: Una prueba que ejercita una función pura y aislada (como el ACL) es una prueba...

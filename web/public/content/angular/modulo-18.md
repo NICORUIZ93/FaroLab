@@ -26,17 +26,6 @@ a18-provide-router
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Productos»](./figures/m18-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `app.routes.ts` | Lista que une cada dirección con su componente | La dirección no mostraría nada distinto |
-| `provideRouter(routes)` | Activa el router con esa lista (ya viene de `ng new`) | — |
-| `title` en la ruta | Cambia el texto de la pestaña | La pestaña se queda con el título anterior |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Las dos primeras páginas**
 
 Una página de inicio y una de productos, cada una con su dirección. Crea los componentes con `ng g c inicio` y `ng g c productos`, y deja sus archivos así:
@@ -152,9 +141,10 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea `inicio` y `productos` con `ng g c inicio` y `ng g c productos`, deja sus archivos, `app.routes.ts`, `app.ts` y `app.html` como en el ejemplo 1. Con `npm start` encendido, abre `http://localhost:4200/`. Debes ver: «Bienvenido a La Espiga».
-2. Escribe en la barra `localhost:4200/productos`. Debes ver: «Productos».
-3. Agrega los `title` del ejemplo 2 a `app.routes.ts` y vuelve a `localhost:4200/productos`. Debes ver: la pestaña del navegador dice «Productos | La Espiga».
+2. Agrega los `title` del ejemplo 2 a `app.routes.ts` y vuelve a `localhost:4200/productos`. Debes ver: la pestaña del navegador dice «Productos | La Espiga».
 
 **Si no ves eso:** la página sale en blanco y la consola (F12) muestra un error de configuración de ruta → en `app.routes.ts` el path quedó con barra (`'/productos'`): se escribe sin barra, `'productos'`. Sale en blanco sin error → `app.html` no tiene `<router-outlet />`.
 
@@ -169,16 +159,6 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 ```animacion
 a18-router-outlet
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `<router-outlet />` | Hueco donde se pinta la página de la ruta | El router sabe qué mostrar pero no dónde |
-| Lo de fuera del outlet | Encabezado y pie que se quedan en todas las páginas | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin hueco, no aparece la página**
 
@@ -236,9 +216,10 @@ Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia
 
 #### Comprueba que funciona
 
-1. Deja en `app.html` solo el encabezado (ejemplo 1) y abre `localhost:4200/productos`. Debes ver: solo «Panadería La Espiga», sin error en la consola.
-2. Agrega `<router-outlet />` debajo (ejemplo 2). Debes ver: «Panadería La Espiga» y debajo «Productos».
-3. Agrega el pie de página (ejemplo 3) y abre `localhost:4200/`. Debes ver: el encabezado, «Bienvenido a La Espiga» y «La Espiga · Bogotá».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `<router-outlet />` debajo (ejemplo 2). Debes ver: «Panadería La Espiga» y debajo «Productos».
+2. Agrega el pie de página (ejemplo 3) y abre `localhost:4200/`. Debes ver: el encabezado, «Bienvenido a La Espiga» y «La Espiga · Bogotá».
 
 **Si no ves eso:** la terminal dice que `router-outlet` no es un elemento conocido → falta `RouterOutlet` en los `imports` de `app.ts`. Lo de la página sale encima del encabezado → el `<router-outlet />` quedó antes del `<header>`.
 
@@ -253,18 +234,6 @@ Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia
 ```animacion
 a18-router-link
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `routerLink` | Cambia de página sin recargar | Un `href` normal recarga toda la aplicación |
-| `RouterLink` en `imports` | Hace que la plantilla entienda `routerLink` | El enlace queda sin `href` y no lleva a ningún lado |
-| `routerLinkActive` | Pone una clase al enlace de la página actual | — |
-| `[routerLinkActiveOptions]="{ exact: true }"` | Inicio solo se marca en `/` exacto | Inicio queda en negrita en todas las páginas |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un menú con dos enlaces**
 
@@ -372,11 +341,9 @@ Ahora en `localhost:4200/productos` solo Productos está en negrita. Este menú 
 
 #### Comprueba que funciona
 
-1. Cambia `app.ts` y `app.html` por los del ejemplo 1 y toca «Productos». Debes ver: la dirección cambia a `localhost:4200/productos` y la página no se recarga.
-2. Cambia a los archivos del ejemplo 2, con `app.css` y abre `localhost:4200/productos`. Debes ver: los dos enlaces en negrita.
-3. Cambia `app.html` por el del ejemplo 3. Debes ver: solo «Productos» en negrita.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `RouterLink` de `imports` en `app.ts` (deja `[RouterOutlet]`) y guarda. Debes ver: «Inicio» y «Productos» siguen escritos, pero al tocarlos no pasa nada; en F12, Elements, la etiqueta `<a>` ya no tiene `href`. `ng build` no se queja. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `RouterLink` de `imports` en `app.ts` (deja `[RouterOutlet]`) y guarda. Debes ver: «Inicio» y «Productos» siguen escritos, pero al tocarlos no pasa nada; en F12, Elements, la etiqueta `<a>` ya no tiene `href`. `ng build` no se queja. Vuelve a ponerlo.
 
 **Si no ves eso:** el enlace se dibuja pero no hace nada al tocarlo → falta `RouterLink` en los `imports` de `app.ts`. Ningún enlace queda en negrita → falta `RouterLinkActive` en los `imports` o la regla `.activo` no está en `app.css`.
 
@@ -391,17 +358,6 @@ Un **parámetro de ruta** es un hueco en la dirección, escrito con dos puntos: 
 ```animacion
 a18-parametro-id
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `productos/:id` | Una ruta para todos los productos | Habría una ruta por producto |
-| `withComponentInputBinding()` | Entrega `:id` como `input()` del componente | El `input` queda vacío: «Producto » sin número |
-| `Number(this.id())` | Convierte el texto `'2'` en el número `2` | `===` nunca coincide y la página queda vacía |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El detalle de un producto**
 
@@ -566,17 +522,6 @@ Los **parámetros de query** van después de `?` en la dirección: `/productos?q
 a18-query-params
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `?q=pan` | Dato opcional en la dirección | El filtro se perdería al compartir el enlace |
-| `[queryParams]` | Arma el `?q=` desde la plantilla | — |
-| `q()` con `??` | Vale `undefined` si no viene; `??` pone el texto de reemplazo | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Leer el filtro de la dirección**
 
 La página de productos muestra lo que trae `?q=`. Las rutas y `app.config.ts` son los del tema 4.
@@ -657,9 +602,7 @@ Así se ve en `localhost:4200/productos?q=pan`. Escribe en la barra `localhost:4
 
 #### Comprueba que funciona
 
-1. Cambia `productos.ts` por el del ejemplo 1 y abre `localhost:4200/productos`. Debes ver: «Buscas: todo».
-2. Toca «Solo pan». Debes ver: la dirección `localhost:4200/productos?q=pan` y «Buscas: pan».
-3. Cambia `productos.ts` por el del ejemplo 2, abre `localhost:4200/productos?q=pan` y luego `localhost:4200/productos?q=man`. Debes ver: primero solo «Pan de bono» y después solo «Mantecada».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice «Buscas: todo» aunque la dirección tiene `?q=pan` → falta `withComponentInputBinding()` en `app.config.ts` o el input no se llama `q`. La lista sale vacía con `?q=pan` → falta `toLowerCase()` en uno de los dos lados de la comparación.
 
@@ -674,17 +617,6 @@ Para cambiar de página después de algo (guardar, pagar) en vez de con un enlac
 ```animacion
 a18-navigate
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `inject(Router)` | Permite cambiar de página desde código | Solo se podría navegar con enlaces |
-| `router.navigate([...])` | Arma la dirección con pedazos | — |
-| `router.navigateByUrl('…')` | Recibe la dirección completa | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un botón «Siguiente» con navigate**
 
@@ -778,8 +710,7 @@ Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes
 
 #### Comprueba que funciona
 
-1. Cambia `detalle.ts` por el del ejemplo 1, entra a `localhost:4200/productos/1` y toca «Siguiente». Debes ver: la dirección pasa a `/productos/2`, «Almojábana» y «Precio: 2200».
-2. Cambia `detalle.ts` por el del ejemplo 2 y toca «Ver panes». Debes ver: la dirección `localhost:4200/productos?q=pan` y en la lista solo «Pan de bono».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la dirección pasa a un número equivocado → falta `Number()` alrededor de `this.id()`: sin él, `'1' + 1` pega los textos en vez de sumar. «Ver panes» muestra toda la lista → `productos.ts` no es el del ejemplo 2 del tema 5, que filtra con `q`.
 
@@ -794,16 +725,6 @@ Las **rutas hijas** (children) son páginas dentro de otra página: `/cuenta/ped
 ```animacion
 a18-children
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `children` | Rutas dentro de otra ruta | Cada subpágina repetiría el menú de la cuenta |
-| `<router-outlet />` del padre | Hueco donde va la página hija | Las hijas no se verían |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La cuenta con dos páginas hijas**
 
@@ -935,9 +856,9 @@ Así se ve al abrir `localhost:4200/cuenta`: la barra cambia sola a `/cuenta/ped
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea `cuenta`, `pedidos` y `datos` con `ng g c`, deja sus archivos y `app.routes.ts` como en el ejemplo 1, y abre `localhost:4200/cuenta/pedidos`. Debes ver: «Mi cuenta» y «Tienes 2 pedidos».
-2. Toca «Mis datos». Debes ver: la dirección pasa a `/cuenta/datos`, «Mi cuenta» se queda y abajo dice «Ana Gómez, Bogotá».
-3. Cambia `app.routes.ts` por el del ejemplo 2 y abre `localhost:4200/cuenta`. Debes ver: la barra cambia sola a `/cuenta/pedidos` y dice «Tienes 2 pedidos».
 
 **Si no ves eso:** «Mi cuenta» sale pero la hija no → `cuenta.ts` no tiene su propio `<router-outlet />` o le falta `RouterOutlet` en `imports`. «Mis datos» lleva a una dirección rara → el `routerLink` empieza con `/`: para que sea relativo se escribe `routerLink="datos"`.
 
@@ -952,16 +873,6 @@ Una **redirección** (`redirectTo`) manda de una dirección a otra, por ejemplo 
 ```animacion
 a18-redirect
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `redirectTo` | Manda una dirección a otra | — |
-| `pathMatch: 'full'` | Redirige solo si la dirección coincide completa | `NG04014` y página en blanco |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una dirección vieja que lleva a la nueva**
 
@@ -1064,16 +975,6 @@ Ir a una dirección que no está en las rutas. La página no cambia y la consola
 ```animacion
 a18-ruta-404
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `path: '**'` | Atrapa cualquier dirección que no exista | `NG04002: Cannot match any routes` |
-| Ponerla de última | Las rutas exactas se revisan primero | Si va primera, gana siempre |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un enlace a una página que no existe**
 
@@ -1194,8 +1095,6 @@ Así se ve en `localhost:4200/productos`: `'**'` coincide con todo y, como es la
 **Si no ves eso:** en el paso 2 sigue el error → la ruta `'**'` necesita las dos estrellas entre comillas y el `import` de `NoEncontrada`. Todo dice «Esa página no existe» → la ruta `'**'` no quedó de última en la lista.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng18-outlet

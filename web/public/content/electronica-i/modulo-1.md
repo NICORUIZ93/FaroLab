@@ -223,8 +223,6 @@ Un alumno asumió \(v_+ = v_-\) en un circuito con realimentación **positiva**.
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m1-ni
 pregunta: Op-amp NO inversor con \(R_f=100\ \text{k}\Omega\) y \(R_{in}=50\ \text{k}\Omega\). Ganancia \(1+R_f/R_{in}\)?

@@ -36,16 +36,6 @@ km09-jobs
 
 ![Captura real: el Job de facturas completa 6 de 6 con 3 Pods en paralelo, y el Job que siempre falla se detiene tras 2 reintentos con BackoffLimitExceeded](./figures/m09-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `completions` / `parallelism` | Repartir un lote en varias ejecuciones simultáneas | Todo se procesa en serie, lento |
-| `backoffLimit` | Un fallo persistente no reintenta para siempre | Pods fallidos acumulados sin fin |
-| `ttlSecondsAfterFinished` | Limpieza automática | Miles de Jobs terminados ensucian el namespace |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un lote de facturas en paralelo**
 
 `tareas/facturas.yaml`
@@ -177,16 +167,6 @@ km09-cronjobs
 
 ![Captura real: el CronJob de respaldo cada minuto en hora de Bogotá crea su primer Job a la hora en punto, se ejecuta a mano con create job --from y queda suspendido](./figures/m09-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `timeZone` | El horario en tu zona horaria | Un «todos los días a las 3» que corre a las 22 hora local |
-| `concurrencyPolicy: Forbid` | Nunca dos respaldos a la vez | Ejecuciones solapadas que compiten por los mismos datos |
-| `create job --from=cronjob` | Probar ya, sin esperar la hora | Descubres el error a las 3 de la mañana |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un respaldo cada minuto**
 
 `tareas/respaldo.yaml`
@@ -260,9 +240,10 @@ Suspendido, el CronJob no crea Jobs nuevos; al ponerlo de nuevo en `false`, reto
 
 #### Comprueba que funciona
 
-1. Deja el CronJob corriendo 4 minutos y comprueba que solo se conservan 2 Jobs completados (`successfulJobsHistoryLimit: 2`).
-2. Cambia el comando a `sleep 90` con `concurrencyPolicy: Forbid` y comprueba que nunca hay dos Jobs activos a la vez.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con un horario mal escrito. Cambia `schedule` a `"60 * * * *"` y aplica: la API lo rechaza: `spec.schedule: Invalid value: "60 * * * *": end of range (60) above maximum (59)`. El minuto va de 0 a 59.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia el comando a `sleep 90` con `concurrencyPolicy: Forbid` y comprueba que nunca hay dos Jobs activos a la vez.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con un horario mal escrito. Cambia `schedule` a `"60 * * * *"` y aplica: la API lo rechaza: `spec.schedule: Invalid value: "60 * * * *": end of range (60) above maximum (59)`. El minuto va de 0 a 59.
 
 **Si no ves eso:** si no aparece ningún Job en el ejemplo 1 tras 90 segundos, mira `kubectl describe cronjob aurora-respaldo`: un `timeZone` inválido o `suspend: true` explican el silencio.
 
@@ -289,16 +270,6 @@ km09-daemonsets
 ```
 
 ![Captura real: el DaemonSet aurora-agente tiene tantos Pods como nodos, cada uno lee el nombre de su nodo y la carpeta /var/log del nodo montada de solo lectura](./figures/m09-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| DaemonSet | Un Pod por nodo, también en los nodos nuevos | Hay que acordarse de desplegar el agente en cada nodo |
-| `tolerations` | Correr también en nodos con *taints* | El agente falta justo en los nodos del plano de control |
-| `hostPath` de solo lectura | Leer los archivos del nodo sin poder cambiarlos | Un agente con escritura en el nodo es un riesgo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un agente en cada nodo**
 
@@ -392,9 +363,10 @@ En k3s, `svclb-traefik` es el DaemonSet de ServiceLB que atiende los Services `L
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `nodeSelector: {disco: ssd}` a la plantilla y aplica: el DaemonSet baja a 0 Pods. Etiqueta tu nodo con `kubectl label node <nombre> disco=ssd` y vuelve a 1.
-2. Actualiza la imagen del agente y mira `kubectl rollout status daemonset/aurora-agente`: los DaemonSets también hacen rolling update, nodo por nodo.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas escalar un DaemonSet. Ejecuta `kubectl scale daemonset aurora-agente --replicas=3`: falla con `the server could not find the requested resource`, porque un DaemonSet no tiene la operación de escalar: su número de Pods es el número de nodos.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas escalar un DaemonSet. Ejecuta `kubectl scale daemonset aurora-agente --replicas=3`: falla con `the server could not find the requested resource`, porque un DaemonSet no tiene la operación de escalar: su número de Pods es el número de nodos.
 
 **Si no ves eso:** si `DESIRED` es menor que el número de nodos, algún nodo tiene un *taint* que el DaemonSet no tolera: `kubectl describe node <nombre> | grep Taints`.
 
@@ -418,16 +390,6 @@ km09-init-sidecar
 ```
 
 ![Captura real: el Pod queda en Init:0/1 hasta que el Service aurora-db existe, luego arranca; y el Job con sidecar nativo termina Complete mientras el sidecar envía sus registros](./figures/m09-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Contenedor init | Preparar o esperar antes de arrancar | La aplicación arranca sin su dependencia y falla en bucle |
-| `restartPolicy: Always` en un init | Sidecar que vive todo el Pod y arranca primero | Un Job con acompañante que nunca termina |
-| Orden de los init | Pasos de preparación en secuencia | Una migración corre antes de que la base exista |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Esperar a una dependencia**
 
@@ -577,10 +539,7 @@ completados: 0
 
 **Para ir más allá:** [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/) · [CronJobs](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) · [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) · [Contenedores init](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) · [Sidecars nativos](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s9-cronjob

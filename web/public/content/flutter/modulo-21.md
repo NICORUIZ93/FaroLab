@@ -34,13 +34,7 @@ flowchart TD
   Local --> Valid
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `getInitialMessage()` | Recupera la notificación que despertó a la app cerrada | Tocar un aviso en frío abre la pantalla principal ignorando el producto |
-| `onMessageOpenedApp` | Captura el toque cuando la app estaba en segundo plano | Navegar desde background deja al usuario en la pantalla anterior |
-| `@pragma('vm:entry-point')` | Protege el handler background contra *tree-shaking* en release AOT | En builds release el manejador segundo plano desaparece y falla en silencio |
+- **`@pragma('vm:entry-point')`:** protege el handler background contra *tree-shaking* en release AOT.
 
 **Contrato de arranque FCM en el Composition Root:**
 
@@ -96,14 +90,6 @@ Declarar explícitamente **`aurora_pedidos_alta`** y **`aurora_promos_normal`** 
 ```animacion
 fl22-local-channels
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `aurora_pedidos_alta` (`importanciaAlta: true`) | Muestra alerta emergente (*heads-up*) cuando el repartidor llega | Alertas urgentes quedan ocultas silenciosamente en la bandeja |
-| `aurora_promos_normal` | Permite al usuario silenciar ofertas sin perder avisos de compra | El usuario desactiva todas las notificaciones de la app por spam |
-| Permiso explícito Android 13+ / iOS | Requerido por `POST_NOTIFICATIONS` antes de emitir avisos locales | El sistema descarta silenciosamente cualquier notificación enviada |
 
 **Definición tipada de canales Android en `lib/features/notificaciones/notificacion_router.dart`:**
 
@@ -165,14 +151,6 @@ Los estándares corporativos usan URLs **HTTPS reales** verificadas criptográfi
 fl22-app-universal-links
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `/.well-known/assetlinks.json` | Demuestra a Android que el dominio `tienda-aurora.app` autoriza al certificado del APK | Muestra selector ambiguo *"Abrir con Chrome / Aurora"* o ignora el link |
-| `/.well-known/apple-app-site-association` | Declara `<TEAM_ID>.<BUNDLE_ID>` sin extensión `.json` para iOS | Safari abre la página web y nunca salta a la aplicación |
-| `content-type: application/json` | iOS y Android exigen MIME JSON exacto y sin redirecciones HTTP 301 | La verificación del dominio falla durante días hasta el siguiente caché CDN |
-
 **Descriptores reales en tu servidor web `https://tienda-aurora.app`:**
 
 ```json
@@ -218,8 +196,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m22_push_dee
 
 #### Comprueba que funciona
 
-1. Revisa que `assetlinks.json` declara el mismo `package_name` (`co.aurora.aurora_app`) que tu proyecto Android.
-2. **Rompe y comprueba · 2 min:** pasa la URL con esquema falso `http://tienda-aurora.app/catalogo/producto/CAF-001` (sin TLS `https`) a `resolverRutaDesdeDeepLink` y observa cómo la regla estricta la rechaza hacia `/catalogo`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa la URL con esquema falso `http://tienda-aurora.app/catalogo/producto/CAF-001` (sin TLS `https`) a `resolverRutaDesdeDeepLink` y observa cómo la regla estricta la rechaza hacia `/catalogo`.
 
 ---
 
@@ -339,14 +318,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m22_push_dee
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m22_push_deeplink_test.dart --reporter expanded` confirmando `00:00 +2: All tests passed!`.
-2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` abriendo `?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para verificar cómo `GoRouter` aterriza directo en `Detalle CAF-001` manteniendo la barra inferior de `StatefulShellRoute`.
-3. **Rompe y comprueba · 2 min:** cambia el límite de la expresión regular `^[A-Z0-9\-]{3,16}$` eliminando el anclaje `^...$` y explica qué caracteres ocultos podrían colarse en el segmento `:sku`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` abriendo `?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para verificar cómo `GoRouter` aterriza directo en `Detalle CAF-001` manteniendo la barra inferior de `StatefulShellRoute`.
+2. **Rompe y comprueba · 2 min:** cambia el límite de la expresión regular `^[A-Z0-9\-]{3,16}$` eliminando el anclaje `^...$` y explica qué caracteres ocultos podrían colarse en el segmento `:sku`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl21-fcm

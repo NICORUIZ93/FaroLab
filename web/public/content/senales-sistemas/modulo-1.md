@@ -24,7 +24,6 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 - Despejando: \(1 \le 2t \le 3 \implies \tfrac{1}{2} \le t \le \tfrac{3}{2}\).
 - El factor \(a=2\) **comprime** el pulso a la mitad de ancho (de 2 s a 1 s) y el \(-1\) lo **desplaza**.
 
-
 ### Tema 2: Escalón, rampa e impulso de Dirac · Básico · 35 min
 
 **Fundamento teórico:** El escalón unitario \(u(t)\) enciende una señal en \(t=0\); su derivada formal es el impulso de Dirac \(\delta(t)\), una distribución ideal de área unitaria concentrada en un instante de duración nula. Su propiedad más útil es el **muestreo**: \(\int_{-\infty}^{\infty} f(t)\delta(t-t_0)\,dt = f(t_0)\), que extrae el valor puntual de cualquier señal continua.
@@ -43,7 +42,6 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 **Ejemplo.** Evalúa \(\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-3)\,dt\) con la propiedad de muestreo:
 - \(\int f(t)\delta(t-t_0)\,dt = f(t_0)\), aquí \(t_0=3\).
 - \(f(3)=3^2+1=\mathbf{10}\).
-
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -143,8 +141,6 @@ Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. Corrige el
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.2–1.4.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-escalon

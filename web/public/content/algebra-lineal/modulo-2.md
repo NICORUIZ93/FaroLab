@@ -324,8 +324,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: gauss-2x2
 pregunta: Resuelve \(x+y=5\), \(x-y=1\). ¿Cuánto vale \(x\)?

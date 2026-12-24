@@ -126,8 +126,6 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep9-buck-proyecto
 pregunta: En el proyecto, la etapa Buck regulada debe mantener su salida fija aunque varíe la carga. ¿Qué lo logra?

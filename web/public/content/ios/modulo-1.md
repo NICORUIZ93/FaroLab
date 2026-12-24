@@ -203,15 +203,6 @@ tarjeta: 137x50
 PNG image data, 137 x 50
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `struct ...: View` | Declara que es una vista y la hace barata de crear y descartar | No se puede poner dentro de otra vista |
-| `var body: some View` | La descripción del aspecto; SwiftUI la pide cuando necesita dibujar | No compila: el protocolo exige `body` |
-| `InsigniaEstado(estado:)` dentro de la tarjeta | Reutiliza la pieza sin copiar su contenido | El color de «Fallido» habría que cambiarlo en cada copia |
-| `VStack(alignment: .leading)` | Apila tres vistas con una alineación | Un `body` con tres vistas sueltas no las apila: las superpone o las trata como un grupo sin orden visual |
-
 **Ejemplo 4 · El error de las dos ramas fuera de `body`**
 
 Una función normal debe devolver **un** tipo. Con un `if` de ramas distintas, no lo hace:
@@ -267,9 +258,9 @@ swift run -q 2>&1
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: un tipo que empieza por `_ConditionalContent<`, con las dos ramas dentro.
-2. Ejecuta el Ejemplo 3. Debes ver la línea `tarjeta:` con un tamaño en píxeles y, con `file`, que `tarjeta.png` es una imagen PNG del mismo tamaño.
-3. Rompe y comprueba: vuelve a la versión de `insignia` con `return` dentro del `if`. Debes ver: `do not have matching underlying types`. Devuelve `@ViewBuilder`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: vuelve a la versión de `insignia` con `return` dentro del `if`. Debes ver: `do not have matching underlying types`. Devuelve `@ViewBuilder`.
 
 **Si no ves eso:** `no such module 'SwiftUI'` → compila en macOS con Xcode instalado (`xcode-select -p` debe apuntar a Xcode). `'ImageRenderer' is only available in macOS 13.0 or newer` → revisa `platforms: [.macOS(.v14)]` en `Package.swift`. Si `file` no muestra nada, la imagen no se guardó: ejecuta `swift run -q` primero y revisa que el nombre sea `tarjeta.png`.
 
@@ -367,15 +358,6 @@ sin recorte: esquina con color: true
 
 Recortar **después** del fondo redondea el color; recortar **antes** deja el fondo cuadrado, porque el fondo se pinta fuera del recorte.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `.padding(20)` | Agrega margen interior alrededor de lo que ya hay | La vista queda pegada a sus bordes |
-| `.background(Color.red)` | Pinta detrás de la caja que tiene la vista **en ese momento** | Sin fondo no hay color; con el orden equivocado, el color queda donde no querías |
-| `.frame(width:height:)` | Crea una caja de tamaño fijo alrededor de la vista | El tamaño depende solo del contenido |
-| `.clipShape(...)` | Recorta lo que se pintó **antes** | Las esquinas quedan cuadradas |
-
 **Ejemplo 4 · Los modificadores son tipos anidados**
 
 `ruta-vistas/Sources/main.swift`
@@ -399,9 +381,9 @@ Se lee de adentro hacia afuera: el `Text`, envuelto por el margen, envuelto por 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `color en la esquina: true` para «padding y luego fondo» y `false` para «fondo y luego padding».
-2. Ejecuta el Ejemplo 3. Debes ver: `false` cuando el recorte va después del fondo y `true` cuando va antes.
-3. Rompe y comprueba: en el Ejemplo 3 observa la tercera línea, la de la vista sin `.clipShape`. Debes ver: `sin recorte: esquina con color: true`, igual que «recorte y luego fondo»: solo recortar **después** del fondo redondea el color.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: en el Ejemplo 3 observa la tercera línea, la de la vista sin `.clipShape`. Debes ver: `sin recorte: esquina con color: true`, igual que «recorte y luego fondo»: solo recortar **después** del fondo redondea el color.
 
 **Si no ves eso:** si ves `sin imagen`, la vista no se pudo dibujar: revisa que el archivo `main.swift` tenga `import SwiftUI`. Si la esquina da otro resultado, confirma el orden exacto de las líneas.
 
@@ -520,16 +502,6 @@ fila larga: 280x32
 
 Las dos filas miden **lo mismo**: el nombre largo se corta en una línea y el peso nunca se comprime. Eso es una fila que no se rompe.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `Spacer()` | Empuja las vistas a los extremos con el espacio sobrante | Los textos quedan juntos en el centro |
-| `.lineLimit(1)` | Evita que el nombre crezca en altura | La fila cambia de alto con cada nombre |
-| `.fixedSize()` en el peso | Obliga a mostrar el peso completo | El peso podría cortarse antes que el nombre |
-| `.padding(.horizontal, 12)` | Margen solo a los lados | Los textos tocan el borde de la tarjeta |
-| `.frame(width: 280)` | Fija el ancho de la fila para la prueba | El tamaño dependería de su contenido |
-
 **Ejemplo 4 · Qué pasa sin proteger el nombre**
 
 `ruta-vistas/Sources/Vistas.swift`
@@ -567,9 +539,10 @@ Sin `.lineLimit(1)` la fila larga **sí** cambia de tamaño respecto de la corta
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `sin Spacer: 240x`, `con Spacer: 240x` con la misma altura, y `contenido solo:` con un ancho menor.
-2. Ejecuta el Ejemplo 3. Debes ver: las dos filas con **el mismo tamaño**.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: la fila larga con una **altura mayor** que la corta. Vuelve a poner `.lineLimit(1)` y `.fixedSize()`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. Debes ver: las dos filas con **el mismo tamaño**.
+2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: la fila larga con una **altura mayor** que la corta. Vuelve a poner `.lineLimit(1)` y `.fixedSize()`.
 
 **Si no ves eso:** si las dos filas miden lo mismo en el Ejemplo 4, revisa que `Vistas.swift` tenga la versión **sin** `.lineLimit(1)`. Los números exactos de altura dependen de la fuente del sistema: lo que importa es la comparación entre la corta y la larga.
 
@@ -698,16 +671,6 @@ ancho 400: 400x108
 
 Con 200 caben dos celdas por fila (tres filas); con 400 caben cinco (dos filas). La misma cuadrícula se reacomoda sola.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `ScrollView` | Da desplazamiento al contenido | El contenido se corta en vez de moverse |
-| `LazyVStack` | Crea filas solo cuando se necesitan | Se crean todas al abrir la pantalla |
-| `ForEach(..., id: \.self)` | Recorre una colección con identidad estable | SwiftUI no sabe qué fila es cuál al cambiar la lista |
-| `GridItem(.flexible())` | Una columna que reparte el ancho | No hay columnas |
-| `GridItem(.adaptive(minimum:))` | Tantas columnas como quepan con ese mínimo | Hay que calcular las columnas a mano |
-
 **Ejemplo 4 · Vista previa para trabajar sin ejecutar la app**
 
 `ruta-vistas/Sources/Vistas.swift`
@@ -740,18 +703,16 @@ Un `#Preview` compila junto con el resto del código. En un proyecto de Xcode, e
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `VStack: 200 filas creadas` y para `LazyVStack` un número **mucho menor**.
-2. Ejecuta el Ejemplo 3. Debes ver: el ancho 400 con **menos altura** que el ancho 200.
-3. Rompe y comprueba: en el Ejemplo 1 compara `LazyVStack` con `LazyVStack de 2000`. Debes ver: el **mismo** número de filas creadas, aunque la lista sea diez veces más larga.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. Debes ver: el ancho 400 con **menos altura** que el ancho 200.
+2. Rompe y comprueba: en el Ejemplo 1 compara `LazyVStack` con `LazyVStack de 2000`. Debes ver: el **mismo** número de filas creadas, aunque la lista sea diez veces más larga.
 
 **Si no ves eso:** si `LazyVStack` también crea todas las filas, confirma que la vista esté dentro de una `ScrollView` con altura limitada (`.frame(height:)`): sin límite de altura, «lo que cabe» es todo.
 
 **Para ir más allá:** [Documentación de SwiftUI](https://developer.apple.com/documentation/swiftui) · [Layout en SwiftUI (WWDC)](https://developer.apple.com/videos/play/wwdc2022/10056/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io1-body

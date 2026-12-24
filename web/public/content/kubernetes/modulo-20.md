@@ -48,16 +48,6 @@ km19-bd
 
 ![Captura real: kubectl apply -k crea el namespace restricted, el Secret y el ConfigMap con hash, el Service y el StatefulSet; bd-0 queda listo con su PVC y la tabla api.productos tiene tres productos](./figures/m19-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `runAsUser: 70` | El usuario `postgres` de la imagen Alpine, para cumplir `restricted` | El namespace rechaza el Pod |
-| Script en `/docker-entrypoint-initdb.d` | Crea el esquema, los datos y los roles la primera vez | Una base vacía sin permisos para la API |
-| Rol `web_anon` solo con `select` | La API pública solo lee | Cualquiera podría borrar el catálogo |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los archivos de la base de datos**
 
 `final/base/namespace.yaml`
@@ -270,16 +260,6 @@ km19-api
 
 ![Captura real: la API con dos réplicas listas responde por el Ingress con los productos ordenados por precio, filtra los de menos de 50 000 y rechaza la escritura con permission denied](./figures/m19-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `readinessProbe` en `/ready` | Solo recibe tráfico si llega a la base | Errores 503 mientras la base arranca |
-| `secretKeyRef` | La URI con contraseña sale del Secret | Contraseñas en el YAML |
-| Ingress | Una entrada HTTP con nombre | La API solo es accesible dentro del clúster |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API**
 
 `final/base/api.yaml`
@@ -452,16 +432,6 @@ km19-produccion
 ```
 
 ![Captura real: con las políticas de red la API sigue respondiendo por el Ingress, un Pod de otro namespace ya no llega a PostgreSQL, y el HPA y el PDB de la API quedan activos](./figures/m19-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Política de la base de datos | Solo la API llega a PostgreSQL | Cualquier Pod comprometido lee la base |
-| `minReplicas: 2` | Alta disponibilidad incluso sin carga | Una réplica: cada reinicio es un corte |
-| PDB | Mantenimientos sin cortes | Un drain deja la API sin réplicas |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las políticas de red**
 
@@ -637,16 +607,6 @@ km19-operar
 
 ![Captura real: la actualización de PostgREST a v16.8 atiende las 60 peticiones de la prueba sin un solo error, pg_dump guarda la copia en tu máquina, y tras borrar bd-0 el StatefulSet lo recrea y la API devuelve los mismos tres productos](./figures/m19-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Readiness, `preStop` y `minReadySeconds` | Cambiar versión sin cortes | Errores `502`/`504` en cada despliegue |
-| `pg_dump` fuera del clúster | Recuperarse si se pierde el disco | Un PVC borrado es la tienda perdida |
-| PVC del StatefulSet | Los datos sobreviven al Pod | Cada reinicio empieza vacío |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Actualizar la API sin cortes**
 
 `images` de Kustomize (capítulo 16) cambia la versión sin tocar `api.yaml`:
@@ -748,10 +708,7 @@ Mismo nombre, mismo disco, mismos datos; y la API se reconectó sola. Borrar el 
 
 **Para ir más allá:** [PostgREST](https://docs.postgrest.org/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres) · [Buenas prácticas de configuración](https://kubernetes.io/docs/concepts/configuration/overview/) · [Lista de verificación de producción](https://kubernetes.io/docs/setup/production-environment/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s19-final

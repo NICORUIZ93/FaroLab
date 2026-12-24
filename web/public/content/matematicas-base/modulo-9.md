@@ -276,8 +276,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: distancia
 pregunta: Distancia entre \((0,0)\) y \((3,4)\).

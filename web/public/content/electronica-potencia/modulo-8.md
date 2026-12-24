@@ -129,8 +129,6 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep8-inversor
 pregunta: ¿Qué hace un inversor?

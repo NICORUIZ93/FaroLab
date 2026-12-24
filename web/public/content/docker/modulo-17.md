@@ -38,16 +38,6 @@ dk17-namespaces
 
 ![Captura real: dentro del contenedor ps muestra solo el PID 1 y ps, el namespace pid es distinto al de la máquina, y un contenedor con --network container:web lee nginx en localhost](./figures/m17-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Namespace `pid` | El contenedor no ve ni puede señalar procesos ajenos | Un `kill` dentro podría tocar procesos del servidor |
-| Namespace `net` | Cada contenedor tiene su red y sus puertos | Dos contenedores no podrían usar el mismo puerto 80 |
-| `--network container:x` | Contenedores que comparten `localhost` | Un ayudante (*sidecar*) tendría que ir por la red |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El contenedor solo se ve a sí mismo**
 
 ```bash
@@ -135,16 +125,6 @@ dk17-cgroups
 ```
 
 ![Captura real: el script lee del cgroup del contenedor 268435456 bytes de memoria, una cuota de CPU de 50000 sobre 100000 y un máximo de 20 procesos](./figures/m17-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--memory` → `memory.max` | El núcleo no deja pasar del techo (y mata con 137) | Un contenedor se come la RAM de todos |
-| `--cpus` → cuota/periodo | Reparto justo de la CPU | Un bucle infinito acapara todos los núcleos |
-| `--pids-limit` → `pids.max` | Un techo de procesos | Una *fork bomb* tumba el servidor |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Qué versión de cgroups usa tu motor**
 
@@ -243,16 +223,6 @@ dk17-overlay
 
 ![Captura real: la raíz del contenedor es un montaje overlay con lowerdir del snapshotter de containerd, y docker diff muestra A, C y D tras crear, modificar y borrar archivos](./figures/m17-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Capas de solo lectura compartidas | Cien contenedores comparten una sola copia de la imagen | Cada contenedor ocuparía la imagen entera |
-| Capa de escritura por contenedor | Los cambios de uno no afectan a otros | Un contenedor podría romper la imagen de todos |
-| Whiteout al borrar | El archivo se oculta sin tocar la imagen | Borrar dentro modificaría la imagen original |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La raíz del contenedor es un overlay**
 
 ```bash
@@ -305,9 +275,10 @@ Un contenedor nuevo de la misma imagen tiene `/etc/motd` y `/etc/profile` origin
 
 #### Comprueba que funciona
 
-1. Ejecuta los ejemplos y relaciona cada línea de `docker diff` con un comando del contenedor.
-2. Ejecuta `docker container ls -s` con `aurora-capas` en marcha: la columna `SIZE` es la capa de escritura (pocos bytes), y entre paréntesis, el tamaño virtual con la imagen.
-3. **Rompe y comprueba · 2 min:** predice si borrar un archivo grande en una capa posterior achica la imagen. Construye una imagen con `RUN dd if=/dev/zero of=/grande bs=1M count=20` y luego `RUN rm /grande`, y mira `docker history`: la capa del `dd` sigue pesando `21MB` aunque el archivo ya no exista. Solo un `RUN` que crea y borra en el mismo paso (o una etapa multi-stage) evita ese peso.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `docker container ls -s` con `aurora-capas` en marcha: la columna `SIZE` es la capa de escritura (pocos bytes), y entre paréntesis, el tamaño virtual con la imagen.
+2. **Rompe y comprueba · 2 min:** predice si borrar un archivo grande en una capa posterior achica la imagen. Construye una imagen con `RUN dd if=/dev/zero of=/grande bs=1M count=20` y luego `RUN rm /grande`, y mira `docker history`: la capa del `dd` sigue pesando `21MB` aunque el archivo ya no exista. Solo un `RUN` que crea y borra en el mismo paso (o una etapa multi-stage) evita ese peso.
 
 **Si no ves eso:** si `docker info` dice `overlay2` en vez de `overlayfs`, tu motor usa el almacén de imágenes clásico (no el de containerd); el mecanismo es el mismo y las rutas cambian a `/var/lib/docker/overlay2`.
 
@@ -336,16 +307,6 @@ dk17-oci
 ```
 
 ![Captura real: docker save produce una imagen OCI con index.json y blobs, el manifiesto de linux/amd64 lista su config y su capa, y en los procesos de la máquina aparecen dockerd, containerd y un containerd-shim por contenedor](./figures/m17-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Formato OCI | Una imagen sirve en Docker, Podman y Kubernetes | Cada herramienta tendría su formato |
-| Digest `sha256` | El contenido se identifica por su huella | Una etiqueta podría apuntar a algo distinto sin que lo notes |
-| `containerd-shim` | El contenedor no depende de que `dockerd` siga vivo | Reiniciar el motor mataría todos los contenedores |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Los componentes del motor**
 
@@ -450,10 +411,7 @@ Un `dockerd`, un `containerd` y un `containerd-shim` por cada contenedor en marc
 
 **Para ir más allá:** [Namespaces (man7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [cgroups v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html) · [OCI image spec](https://github.com/opencontainers/image-spec) · [containerd](https://containerd.io/docs/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk17-namespaces

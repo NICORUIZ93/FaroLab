@@ -32,14 +32,6 @@ flowchart LR
 
 [Laboratorio visual interactivo: Cómo mapea JPA / Hibernate por dentro](/visuals/temas/java/modulo-16-jpa.html)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@Entity` + `@Id` + `@GeneratedValue` | Identifica la clase como entidad persistente y declara su clave primaria | Hibernate ignora la clase o falla indicando `No identifier specified` |
-| `protected ProductoEntity() {}` | Permite a Hibernate crear la entidad por reflexión al leer filas SQL | Lanza `InstantiationException` al hidratar resultados desde la BD |
-| `META-INF/persistence.xml` | Declara el proveedor (`HibernatePersistenceProvider`), JDBC URL y clases | `Persistence.createEntityManagerFactory("aurora-pu")` no encuentra unidad |
-
 **Archivos — `persistence.xml` y `ProductoEntity.java`:**
 
 ```xml
@@ -190,14 +182,6 @@ flowchart LR
   Man -->|"em.remove()"| Rem["Removed (DELETE en commit)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `em.getTransaction().begin() / commit()` | Delimita la unidad de trabajo; Hibernate hace *flush* SQL al confirmar | `persist()` o cambios en memoria no se escriben en H2 sin transacción |
-| *Dirty checking* en estado `Managed` | Detecta automáticamente `cafe.actualizarPrecio(1550L)` y genera `UPDATE` | Llamarías `merge` innecesariamente sobre entidades ya gestionadas |
-| `try (EntityManager em = emf.createEntityManager())` | Cierra la sesión y limpia la caché de primer nivel por caso de uso | Mantener un único `EntityManager` largo causa consumo de RAM y datos obsoletos |
-
 **Fragmento de *dirty checking* verificado en `DemoJpaTienda.java`:**
 
 ```java
@@ -224,9 +208,10 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 
 #### Comprueba que funciona
 
-1. Observa cómo `CAF-001` se creó con `1490L` y en la consulta posterior aparece con `1550` gracias al *dirty checking* dentro de la transacción.
-2. Verifica que no hizo falta llamar a `em.merge(cafe)`.
-3. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` fuera del bloque `try (EntityManager em = ...)` (después de `commit()` y cierre), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Restáuralo dentro de la transacción.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que no hizo falta llamar a `em.merge(cafe)`.
+2. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` fuera del bloque `try (EntityManager em = ...)` (después de `commit()` y cierre), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Restáuralo dentro de la transacción.
 
 ---
 
@@ -243,14 +228,6 @@ También recuerda mantener sincronizados ambos lados de una relación bidireccio
 ```animacion
 j09-jpa-lazy
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@ManyToOne(fetch = FetchType.LAZY)` | Evita cargar automáticamente la categoría cada vez que lees un producto | Con `EAGER` por defecto, consultas simples disparan `JOIN` o queries extra sin control |
-| `mappedBy = "categoria"` en `@OneToMany` | Señala que `ProductoEntity.categoria` posee la clave foránea | Hibernate crearía una tabla intermedia innecesaria `categorias_productos_jpa` |
-| Helper `agregarProducto(...)` | Mantiene consistentes lista en memoria y clave foránea `producto.asignarCategoria(this)` | `categoria_id` quedaría `NULL` y fallaría `optional = false` |
 
 **Archivo completo en `Red de seguridad` — `CategoriaEntity.java`:**
 
@@ -327,9 +304,10 @@ N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
 
 #### Comprueba que funciona
 
-1. Confirma en `CategoriaEntity` y `ProductoEntity` que ambas relaciones usan `FetchType.LAZY`.
-2. Comprueba que `agregarProducto` asigna ambos extremos antes de `em.persist(bebidas)`.
-3. **Rompe y comprueba · 2 min:** en `DemoJpaTienda.java`, intenta leer `categorias.getFirst().getProductos().size()` *después* de cerrar `EntityManager` sobre una lista cargada sin `JOIN FETCH` y observa `LazyInitializationException`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba que `agregarProducto` asigna ambos extremos antes de `em.persist(bebidas)`.
+2. **Rompe y comprueba · 2 min:** en `DemoJpaTienda.java`, intenta leer `categorias.getFirst().getProductos().size()` *después* de cerrar `EntityManager` sobre una lista cargada sin `JOIN FETCH` y observa `LazyInitializationException`.
 
 ---
 
@@ -354,13 +332,7 @@ flowchart LR
   Good["SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos"] -->|"1 único JOIN"| Sql1["1 sentencia SQL en H2"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `hibernate.generate_statistics=true` | Expone `stats.getPrepareStatementCount()` para medir SQL real | No ves si una consulta limpia de Java disparó 1 o 100 SQL |
-| `JOIN FETCH c.productos` | Carga la colección asociada en la misma consulta SQL | Bucle sobre categorías dispara `1 + N` consultas por red |
-| `DISTINCT` en JPQL | Evita filas duplicadas de `CategoriaEntity` en memoria si tiene varios productos | Una categoría con 2 productos aparecería repetida en la lista |
+- **`hibernate.generate_statistics=true`:** expone `stats.getPrepareStatementCount()` para medir SQL real.
 
 **Medición real antes y después en `DemoJpaTienda.java`:**
 
@@ -389,9 +361,10 @@ Con JOIN FETCH -> categorías=3, productos=4, sentencias SQL=1
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `gradle runJpa` y compara las métricas impresas por Hibernate `Statistics`.
-2. Confirma que ambos bucles procesan exactamente `categorías=3, productos=4`, pero las sentencias caen de `4` a `1`.
-3. **Rompe y comprueba · 2 min:** añade una cuarta categoría (`Snacks`) con un producto en `DemoJpaTienda.java`, ejecuta `gradle runJpa` y comprueba que el método sin `JOIN FETCH` sube automáticamente a `sentencias SQL=5` mientras `JOIN FETCH` permanece en `1`.
+2. **Rompe y comprueba · 2 min:** añade una cuarta categoría (`Snacks`) con un producto en `DemoJpaTienda.java`, ejecuta `gradle runJpa` y comprueba que el método sin `JOIN FETCH` sube automáticamente a `sentencias SQL=5` mientras `JOIN FETCH` permanece en `1`.
 
 ---
 
@@ -408,14 +381,6 @@ Así combinas la seguridad de compilación de Java 25, inmutabilidad real sin bo
 ```animacion
 j09-jpa-jpql-dto
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `record ResumenProductoDto(...)` | Modelo inmutable ligero exclusivo para consultas de lectura | Arrastras entidades mutables pensadas para escritura hasta la capa API |
-| `SELECT new com.aurora.jpa.ResumenProductoDto(...)` | Invoca el constructor canónico del record directo desde JPQL | Tendrías que mapear manualmente arreglos `Object[]` propensos a errores de índice |
-| Navegación `p.categoria.nombre` en JPQL | Resuelve el `JOIN` SQL implícito sin disparar consultas extra | Cargar `@Entity` completa obligaría a otro select o `JOIN FETCH` |
 
 **Archivo completo en `Red de seguridad` — `DemoJpaTienda.java`:**
 
@@ -516,9 +481,10 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa cómo la proyección `SELECT new ...` retorna directamente `List<ResumenProductoDto>` en `SQL=1`.
-2. Verifica que `ResumenProductoDto` ordena correctamente por `p.sku` e incluye el precio actualizado `1550`.
-3. **Rompe y comprueba · 2 min:** invierte el orden entre `p.sku` y `p.nombre` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.
+2. **Rompe y comprueba · 2 min:** invierte el orden entre `p.sku` y `p.nombre` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.
 
 ---
 
@@ -546,12 +512,13 @@ BUILD SUCCESSFUL
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: jv9-n1
 pregunta: ¿Cómo se resuelve el problema N+1 de consultas en JPA?
 texto: JOIN FETCH
+texto: fetch join
+texto: EntityGraph
+texto: @EntityGraph
 pista: Trae el padre y sus hijos en una sola consulta.
 paso: El N+1 hace 1 consulta del padre y N de los hijos (una por cada uno).
 paso: JOIN FETCH trae todo en una sola consulta.

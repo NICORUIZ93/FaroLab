@@ -65,8 +65,6 @@ La regla para cualquier servicio nuevo es la misma que usamos aquí: **crea, vue
 cl18-crear-leer-efecto
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Qué trae tu versión**
 
 ```bash
@@ -143,8 +141,6 @@ Para ejecutar código, empieza por la opción con menos cosas que administrar: *
 cl18-cloudfront
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · CloudFront delante de un bucket**
 
 **CloudFront** guarda copias de tus archivos en ciudades de todo el mundo. El usuario recibe la más cercana y tu bucket trabaja menos.
@@ -213,8 +209,6 @@ Elige según la **pregunta** que vas a hacer, no según la moda. Buscar por clav
 ```animacion
 cl18-vectores
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Buscar por parecido con S3 Vectors**
 
@@ -311,8 +305,6 @@ Aquí están las piezas que unen sistemas. Una regla simple: **SQS** si hay una 
 ```animacion
 cl18-codebuild
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Apagar una función sin desplegar**
 
@@ -475,8 +467,6 @@ En Floci, los de detección solo guardan que están encendidos: no generan halla
 cl18-permisos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Permisos dentro de tu aplicación**
 
 IAM decide quién usa AWS. **Verified Permissions** decide qué puede hacer cada cliente dentro de **tu** programa. Las reglas se escriben en un lenguaje llamado Cedar, fuera del código:
@@ -571,8 +561,6 @@ Para IA de verdad en tu computador, el módulo 18 de Ciberseguridad usa un model
 cl18-ia-simulada
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Descubrir una respuesta simulada**
 
 Haz dos preguntas con respuestas opuestas. Si contesta lo mismo, no está analizando nada:
@@ -628,8 +616,6 @@ Floci arrancó contenedores aparte para la base de datos y otros motores; el seg
 **Para ir más allá:** [Floci para AWS](https://floci.io/aws/) · [Todos los productos de AWS](https://aws.amazon.com/products/) · [Lenguaje Cedar](https://docs.cedarpolicy.com/)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl18-guarda

@@ -32,17 +32,6 @@ dk13-java
 
 ![Captura real: docker history de aurora/api-java muestra la capa de dependencias de 20 MB separada de la capa de la aplicación de pocos KB, y la API responde con el usuario aurora](./figures/m13-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `COPY pom.xml` antes que `src` | Las dependencias se descargan solo cuando cambia `pom.xml` | Cada cambio de código vuelve a descargar todo Maven |
-| `extract --layers` | Separa las dependencias de tu código en capas distintas | Cada cambio sube y descarga 20 MB otra vez |
-| `eclipse-temurin:25-jre-alpine` | Solo el entorno de ejecución, sin compilador | La imagen carga el JDK y Maven, cientos de MB de más |
-| `USER aurora` | El proceso no corre como `root` | Una falla en la aplicación da `root` dentro del contenedor |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El proyecto Spring Boot completo**
 
 `imagenes/api-java/pom.xml`
@@ -225,17 +214,6 @@ dk13-angular
 
 ![Captura real: la imagen aurora/web-angular responde index.html, la ruta /carrito/3 devuelve 200 gracias a try_files y los .js llevan Cache-Control immutable](./figures/m13-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng build` en una etapa aparte | Node solo hace falta para compilar | La imagen final carga Node y `node_modules` (cientos de MB) |
-| `try_files … /index.html` | Las rutas de Angular no son archivos | Recargar en `/carrito/3` da 404 |
-| `nginx-unprivileged` | Nginx sin `root`, en el puerto 8080 | El servidor web corre como `root` |
-| `.dockerignore` con `node_modules` | El contexto no viaja con miles de archivos | Construcciones lentas y `node_modules` de tu sistema dentro de la imagen |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear el proyecto Angular sin instalar Node**
 
 `npx` descarga el CLI de Angular 22 dentro de un contenedor desechable y crea el proyecto en tu carpeta. Luego generamos `package-lock.json` (para `npm ci`) igual que en el capítulo 3.
@@ -373,17 +351,6 @@ dk13-python
 
 ![Captura real: aurora/catalogo-py queda healthy, responde /productos y corre como el usuario 10001](./figures/m13-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `venv` copiado entre etapas | La imagen final lleva solo los paquetes instalados | La imagen trae `pip` y la caché de descargas |
-| `--host 0.0.0.0` | Uvicorn acepta conexiones desde fuera del contenedor | Con `127.0.0.1`, `curl` desde tu máquina recibe la conexión cerrada |
-| `PYTHONUNBUFFERED=1` | Los registros salen al instante | `docker logs` aparece vacío o con retraso |
-| `USER 10001` | La API no corre como `root` | Una falla da `root` dentro del contenedor |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API**
 
 `imagenes/catalogo-py/requirements.txt`
@@ -473,9 +440,10 @@ La caché de `pip` quedó en el montaje de la etapa `build`; la imagen final tie
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Abre `http://localhost:8082/docs`: FastAPI genera la documentación interactiva de la API.
-2. Cambia el precio en `main.py`, reconstruye y mira cuánto tardó: la capa del `venv` sale de la caché porque `requirements.txt` no cambió.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si Uvicorn escucha solo en `127.0.0.1`. Cambia `"0.0.0.0"` por `"127.0.0.1"` en el `CMD`, reconstruye y corre el ejemplo 2. El contenedor queda `healthy` (el healthcheck corre dentro), pero `curl localhost:8082/productos` falla con `curl: (56) Recv failure: Connection reset by peer`. Vuelve a `0.0.0.0`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si Uvicorn escucha solo en `127.0.0.1`. Cambia `"0.0.0.0"` por `"127.0.0.1"` en el `CMD`, reconstruye y corre el ejemplo 2. El contenedor queda `healthy` (el healthcheck corre dentro), pero `curl localhost:8082/productos` falla con `curl: (56) Recv failure: Connection reset by peer`. Vuelve a `0.0.0.0`.
 
 **Si no ves eso:** si `pip install` tarda mucho y compila código C, estás usando una imagen `alpine`: cambia a `python:3.14-slim`.
 
@@ -500,16 +468,6 @@ dk13-compose
 ```
 
 ![Captura real: docker compose ps muestra api-java, catalogo-py y web healthy o en marcha, y la JVM con 512 MB pasa de 128 MB a 384 MB de heap con MaxRAMPercentage=75](./figures/m13-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `mem_limit` | Cada servicio tiene un techo de memoria | Una fuga de memoria se come la máquina entera |
-| `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75` | La JVM aprovecha el límite del contenedor | El heap queda en el 25 % y aparecen `OutOfMemoryError` con memoria libre |
-| `healthcheck` en cada imagen | Compose sabe cuándo cada servicio está listo | `docker compose ps` dice `Up` aunque la aplicación no responda |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cuánta memoria usa la JVM con un límite de 512 MB**
 
@@ -604,10 +562,7 @@ Las dos API devuelven el mismo catálogo, cada una en su lenguaje. `docker stats
 
 **Para ir más allá:** [Spring Boot y contenedores](https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html) · [Angular: despliegue](https://angular.dev/tools/cli/deployment) · [FastAPI en contenedores](https://fastapi.tiangolo.com/deployment/docker/) · [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk13-jre

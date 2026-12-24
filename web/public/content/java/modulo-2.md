@@ -83,9 +83,10 @@ Map O(1) CAF-001: 1490 centavos
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoColecciones.java`. **Debes ver:** la `List` conserva el segundo `"CAF-001"`, el `Set` deja solo dos SKUs únicos y el `Map` devuelve `1490 centavos`.
-2. Prueba `catalogoPrecios.getOrDefault("NO-EXISTE", 0L)` para manejar claves faltantes sin recibir `null`.
-3. **Si no ves eso:** revisa que usas `LinkedHashSet` si quieres conservar el orden en que entraron los elementos únicos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Prueba `catalogoPrecios.getOrDefault("NO-EXISTE", 0L)` para manejar claves faltantes sin recibir `null`.
+2. **Si no ves eso:** revisa que usas `LinkedHashSet` si quieres conservar el orden en que entraron los elementos únicos.
 
 ---
 
@@ -162,9 +163,9 @@ Con record inmutable: 1490
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoClaveMutable` y observa cómo `mapaRoto.get(clave)` devuelve `null` aunque acabas de insertar esa misma instancia. **Debes ver:** `Con record inmutable: 1490`.
-2. Observa que `new ClaveSku("CAF-001")` encuentra `1490` sin necesidad de conservar la referencia original porque el `record` genera `equals` y `hashCode` por valor.
-3. **Si no ves eso:** revisa que sobrescribiste tanto `equals` como `hashCode` en clases que no sean `record`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que sobrescribiste tanto `equals` como `hashCode` en clases que no sean `record`.
 
 ---
 
@@ -250,9 +251,10 @@ Error de dominio capturado: Sin stock para CAF-001: pediste 10, disponible 4
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoExcepciones` y observa el orden exacto de la salida: `close()` corre **antes** de entrar al bloque `catch`. **Debes ver:** las tres líneas en ese orden.
-2. Prueba llamar `lector.despachar("CAF-001", 2, 4)` y comprueba que `close()` también se ejecuta al terminar normalmente.
-3. **Si no ves eso:** revisa que `LectorInventario` declara `implements AutoCloseable`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Prueba llamar `lector.despachar("CAF-001", 2, 4)` y comprueba que `close()` también se ejecuta al terminar normalmente.
+2. **Si no ves eso:** revisa que `LectorInventario` declara `implements AutoCloseable`.
 
 ---
 
@@ -335,8 +337,6 @@ Suma (Double): 23.4
 **Para ir más allá:** consulta la guía oficial de [Java Collections Framework](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-index.html) y [Java Generics Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv2-set

@@ -263,8 +263,6 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m11-routh
 pregunta: Con Routh-Hurwitz, el sistema es estable si en la primera columna…

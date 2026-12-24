@@ -32,14 +32,6 @@ flowchart LR
   App["aurora.app (requires aurora.api, uses ReglaPrecio)"] -->|"ServiceLoader.load"| Api
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `exports com.aurora.api;` | Expone únicamente la interfaz pública `ReglaPrecio` al resto de módulos | `javac` rechaza cualquier módulo que intente importar `ReglaPrecio` |
-| `requires aurora.api;` | Declara dependencia explícita en compilación y arranque | Error de compilación `package com.aurora.api is not visible` |
-| Encapsulación sin `exports` | Oculta clases de implementación internas (`ReglaVip`) | Otros módulos podrían depender directamente de clases internas de un plugin |
-
 **Archivos base — `aurora.api`:**
 
 ```java
@@ -71,9 +63,10 @@ mods/aurora-api.jar empaquetado con descriptor module-info.class (exports com.au
 
 #### Comprueba que funciona
 
-1. Compila primero `aurora.api` y empaquétalo con `jar --create --file mods/aurora-api.jar -C out/aurora.api .`.
-2. Verifica que `aurora.plugin.vip` y `aurora.app` declaran `requires aurora.api;`.
-3. **Rompe y comprueba · 2 min:** comenta temporalmente `exports com.aurora.api;` dentro de `aurora.api/module-info.java`, intenta compilar `aurora.app` y observa el error exacto: `package com.aurora.api is declared in module aurora.api, which does not export it`. Restaura `exports`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que `aurora.plugin.vip` y `aurora.app` declaran `requires aurora.api;`.
+2. **Rompe y comprueba · 2 min:** comenta temporalmente `exports com.aurora.api;` dentro de `aurora.api/module-info.java`, intenta compilar `aurora.app` y observa el error exacto: `package com.aurora.api is declared in module aurora.api, which does not export it`. Restaura `exports`.
 
 ---
 
@@ -90,14 +83,6 @@ Si por costumbre lanzas un proyecto modular usando el antiguo `-cp mods/*`, la J
 ```animacion
 j13-jpms-module-path
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `--module-path out/aurora.api` al compilar | Resuelve módulos declarados en `requires` | `javac` no encuentra el módulo `aurora.api` |
-| `jar --create --file mods/aurora-app.jar -C out/aurora.app .` | Empaqueta `.class` y `module-info.class` en un JAR modular | No puedes distribuir ni añadir plugins independientes por archivo |
-| `java --module-path mods --module aurora.app/...` | Activa resolución completa del grafo de módulos y `ServiceLoader` | Usando `-cp` pierdes encapsulación y descubrimiento modular |
 
 **Compilación, empaquetado y arranque modular verificado:**
 
@@ -121,9 +106,10 @@ Precio final Tienda Aurora: 1700 centavos
 
 #### Comprueba que funciona
 
-1. Compila `aurora.api`, `aurora.plugin.vip` y `aurora.app`, empaquétalos en `mods/` y ejecuta `java --module-path mods --module aurora.app/com.aurora.app.MotorPreciosApp`.
-2. Confirma que detecta `1` plugin (`VIP-15%`) dejando `2000` centavos en `1700`.
-3. **Rompe y comprueba · 2 min:** ejecuta el mismo JAR usando el antiguo classpath (`java -cp "mods/*" com.aurora.app.MotorPreciosApp`) y comprueba que imprime `Plugins detectados vía ServiceLoader: 0` porque ignoró los descriptores modulares `provides/uses`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que detecta `1` plugin (`VIP-15%`) dejando `2000` centavos en `1700`.
+2. **Rompe y comprueba · 2 min:** ejecuta el mismo JAR usando el antiguo classpath (`java -cp "mods/*" com.aurora.app.MotorPreciosApp`) y comprueba que imprime `Plugins detectados vía ServiceLoader: 0` porque ignoró los descriptores modulares `provides/uses`.
 
 ---
 
@@ -140,14 +126,6 @@ Por su parte, cada plugin declara **`provides com.aurora.api.ReglaPrecio with co
 ```animacion
 j13-serviceloader
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `uses com.aurora.api.ReglaPrecio;` en `aurora.app` | Autoriza al módulo consumidor a consultar implementaciones vía `ServiceLoader` | `ServiceLoader.load` lanza `ServiceConfigurationError` en ejecución |
-| `provides ... with ...` en el plugin | Registra el proveedor concreto de manera declarativa en `module-info.java` | El plugin existe en `mods/`, pero el núcleo nunca lo detecta |
-| `.sorted(Comparator.comparing(ReglaPrecio::nombre))` | Hace determinista el orden de aplicación entre plugins descubiertos | El orden dependería del sistema de archivos al recorrer el directorio |
 
 **Implementación completa de `MotorPreciosApp.java` y `ReglaVip.java`:**
 
@@ -200,9 +178,10 @@ Precio final Tienda Aurora: 1700 centavos
 
 #### Comprueba que funciona
 
-1. Observa que en `MotorPreciosApp.java` no existe ni un solo `import` de `com.aurora.plugin.vip`.
-2. Comprueba que `aurora.plugin.vip/module-info.java` tampoco tiene ningún `exports`.
-3. **Rompe y comprueba · 2 min:** borra temporalmente `uses com.aurora.api.ReglaPrecio;` de `aurora.app/module-info.java`, recompila y ejecuta `MotorPreciosApp`; verifica el error `ServiceConfigurationError: module aurora.app does not declare uses com.aurora.api.ReglaPrecio`. Restaura `uses`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba que `aurora.plugin.vip/module-info.java` tampoco tiene ningún `exports`.
+2. **Rompe y comprueba · 2 min:** borra temporalmente `uses com.aurora.api.ReglaPrecio;` de `aurora.app/module-info.java`, recompila y ejecuta `MotorPreciosApp`; verifica el error `ServiceConfigurationError: module aurora.app does not declare uses com.aurora.api.ReglaPrecio`. Restaura `uses`.
 
 ---
 
@@ -228,13 +207,7 @@ flowchart LR
   Carp2 -->|"2000 -> -100 -> VIP-15%"| P2["1615 centavos"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `aurora.plugin.navidad/module-info.java` | Registra un segundo proveedor independiente de `ReglaPrecio` | Sin descriptor `provides`, el JAR quedaría ignorado en `mods_all/` |
-| Copiar `aurora-plugin-navidad.jar` sin recompilar `aurora-app.jar` | Prueba real de despliegue por plugins desacoplados | Recompilar `aurora.app` ocultaría dependencias ocultas |
-| Encadenar `actual = regla.aplicar(actual)` | Acumula descuentos sucesivos en cadena limpia | Cada regla devolvería un valor aislado descartando el anterior |
+- **Encadenar `actual = regla.aplicar(actual)`:** acumula descuentos sucesivos en cadena limpia.
 
 ```bash
 # Compilamos SOLO el nuevo plugin y lo agregamos junto a los JARs ya compilados
@@ -289,8 +262,6 @@ Precio final Tienda Aurora: 1615 centavos
 **Para ir más allá:** consulta la especificación oficial de `java.util.ServiceLoader` en [OpenJDK 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv13-moduleinfo

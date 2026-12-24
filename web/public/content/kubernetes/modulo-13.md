@@ -37,16 +37,6 @@ km13-contexto
 
 ![Captura real: el contenedor normal corre como root y escribe en /etc; el endurecido corre como el usuario 1000, no puede escribir en /etc, sí en /tmp, y no tiene capabilities](./figures/m13-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `runAsNonRoot` | Garantía de que nunca corre como root | Un cambio de imagen vuelve a root sin que nadie lo note |
-| `readOnlyRootFilesystem` | Nadie puede modificar los binarios del contenedor | Un atacante instala herramientas dentro |
-| `emptyDir` en `/tmp` | Un lugar donde escribir lo temporal | La aplicación falla al escribir con la raíz en solo lectura |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un contenedor sin restricciones**
 
 ```bash
@@ -186,16 +176,6 @@ km13-psa
 ```
 
 ![Captura real: en el namespace tienda con enforce=restricted, un Pod sin securityContext es rechazado con la lista de fallos, y el Deployment endurecido de la web arranca](./figures/m13-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `enforce=restricted` | Ningún Pod inseguro entra al namespace | La seguridad depende de que nadie se equivoque |
-| `warn` | Probar un nivel sin romper nada | Activar `enforce` tumba despliegues existentes |
-| `--dry-run=server` al etiquetar | Ver qué Pods actuales no cumplen | Descubrirlo cuando ya se rechazan |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un namespace que exige `restricted`**
 
@@ -349,15 +329,7 @@ km13-entrada
 
 ![Captura real: con la política de denegar todo, ni el frontend ni el intruso llegan a la web; al permitir la entrada desde rol=frontend en el puerto 8080, el frontend responde y el intruso sigue rechazado](./figures/m13-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `podSelector: {}` | Selecciona todos los Pods del namespace | La política de denegar no cubre a todos |
-| `policyTypes: [Ingress]` | Dice qué dirección controla | La política no se aplica como esperas |
-| `from.podSelector` | Abre el camino solo a ciertos Pods | O todo cerrado, o todo abierto |
-
-Más ejemplos, de a un escalón:
+- **`from.podSelector`:** abre el camino solo a ciertos Pods.
 
 **Ejemplo 1 · Dos clientes y una web abierta**
 
@@ -505,16 +477,6 @@ km13-salida
 ```
 
 ![Captura real: el frontend con la salida cerrada no resuelve nombres; con DNS y la web permitidos llega a la web pero no a la API de Kubernetes, y el Pod de monitoreo de otro namespace entra por su política](./figures/m13-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `policyTypes: [Egress]` | Controla lo que sale del Pod | Un Pod comprometido llega a cualquier lado |
-| Regla de DNS (53 UDP/TCP) | Resolver nombres de Services | Nada funciona: `bad address` |
-| `namespaceSelector` | Permitir tráfico entre namespaces | Monitoreo y otros equipos quedan fuera |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cerrar la salida del frontend**
 
@@ -664,10 +626,7 @@ Cuatro políticas pequeñas, cada una con un propósito claro: denegar todo, abr
 
 **Para ir más allá:** [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) · [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/) · [securityContext](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) · [NetworkPolicies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s13-netpol

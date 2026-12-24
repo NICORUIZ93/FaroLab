@@ -34,16 +34,6 @@ dk02-primera-imagen
 
 ![Captura real: docker build --progress=plain muestra cada paso de la construcción de aurora/saludo:1.0 y docker run imprime el saludo](./figures/m02-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FROM` | Da el sistema base sobre el que construyes | `docker build` falla: el Dockerfile debe empezar con `FROM` |
-| `RUN` | Prepara la imagen una sola vez, al construir | Tendrías que preparar cada contenedor a mano al arrancarlo |
-| `CMD` | Dice qué ejecutar al arrancar un contenedor | El contenedor hereda el comando de la base (en Alpine, `/bin/sh`) |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una imagen que saluda**
 
 `saludo/Dockerfile`
@@ -159,16 +149,6 @@ dk02-api-aurora
 ```
 
 ![Captura real: curl a http://localhost:3000/productos responde la lista de productos de la Tienda Aurora desde el contenedor aurora-api](./figures/m02-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `WORKDIR /app` | Da una carpeta fija y limpia para la aplicación | Los archivos caen en `/`, mezclados con el sistema |
-| `COPY server.mjs .` | Mete tu código en la imagen | `Cannot find module '/app/server.mjs'` al arrancar |
-| `listen(PORT, '0.0.0.0')` | Acepta conexiones que llegan por la red del contenedor | `curl` recibe `Connection reset by peer`: el túnel no alcanza el loopback del contenedor |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El código de la API**
 
@@ -299,16 +279,6 @@ dk02-env-arg
 
 ![Captura real: la misma imagen aurora/api:1.1 responde con TIENDA distinta según -e, y docker inspect muestra la versión 1.1 tomada del ARG](./figures/m02-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ENV` | Da valores por defecto que el contenedor puede cambiar con `-e` | Tendrías que construir una imagen distinta por cada entorno |
-| `ARG` | Parametriza la construcción (versión, base) | La versión quedaría fija en el Dockerfile y habría que editarlo |
-| `LABEL` | Documenta la imagen de forma que las herramientas la lean | Nadie sabe de qué código ni de qué versión salió la imagen |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Versión al construir, tienda al arrancar**
 
 `api/Dockerfile`
@@ -390,9 +360,10 @@ aurora-api-medellin
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Construye con `--build-arg VERSION=1.1` y comprueba que `curl -s http://localhost:3000/` responde `"version":"1.1"`.
-2. Arranca la sucursal con `-e TIENDA="Aurora Medellín"` y confirma que su respuesta cambia sin reconstruir.
-3. **Rompe y comprueba · 2 min:** predice si un `ARG` llega al contenedor. Construye una imagen `aurora/api:prueba` donde borras la línea `ENV VERSION=${VERSION} \` (deja `TIENDA` y `PORT` en su propio `ENV`) y pide `docker run --rm aurora/api:prueba printenv VERSION`. No imprime nada y termina con código 1: el `ARG` murió al terminar la construcción. Vuelve a poner la línea.
+2. **Rompe y comprueba · 2 min:** predice si un `ARG` llega al contenedor. Construye una imagen `aurora/api:prueba` donde borras la línea `ENV VERSION=${VERSION} \` (deja `TIENDA` y `PORT` en su propio `ENV`) y pide `docker run --rm aurora/api:prueba printenv VERSION`. No imprime nada y termina con código 1: el `ARG` murió al terminar la construcción. Vuelve a poner la línea.
 
 **Si no ves eso:** si la sucursal no responde en el 4000, revisa que diste los dos valores: `-e PORT=4000` (donde escucha la API adentro) y `-p 4000:4000` (el túnel). Si solo cambias uno, el túnel apunta a un puerto donde nadie escucha.
 
@@ -422,16 +393,6 @@ dk02-pid1
 ```
 
 ![Captura real: docker stop de la imagen con forma shell tarda 10 s y termina en 137; con forma exec y manejador de SIGTERM se apaga en una fracción de segundo con código 0](./figures/m02-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Forma exec `["node", …]` | Hace que tu programa sea el PID 1 y reciba SIGTERM | Con `sh` de PID 1 el aviso se pierde: 10 s de espera y código 137 |
-| `process.on('SIGTERM')` | El PID 1 ignora las señales sin manejador | `docker stop` siempre llega al SIGKILL |
-| `ENTRYPOINT` | Fija el programa y deja `CMD` como argumentos | `docker run imagen --opcion` reemplazaría el programa entero |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Forma shell en una imagen Debian**
 
@@ -553,10 +514,7 @@ Sin argumentos se usa el `CMD` (`1`); con `3`, ese argumento reemplaza al `CMD` 
 
 **Para ir más allá:** [Referencia del Dockerfile](https://docs.docker.com/reference/dockerfile/) · [Buenas prácticas para escribir Dockerfiles](https://docs.docker.com/build/building/best-practices/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk2-from

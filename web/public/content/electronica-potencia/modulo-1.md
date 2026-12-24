@@ -162,8 +162,6 @@ Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecu
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep1-sic
 pregunta: ¿Qué ventaja dan los semiconductores de banda ancha (SiC/GaN) frente al silicio?

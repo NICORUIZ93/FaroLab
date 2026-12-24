@@ -195,15 +195,6 @@ hijo entregados=5
 
 El padre se evaluó otra vez (`recargas=1`) y volvió a crear la `struct` del hijo, pero el hijo **no perdió sus 5**: su `@State` vive en el almacenamiento de SwiftUI, no en la `struct`.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@State` | Guarda el valor fuera de la `struct` y avisa a SwiftUI al cambiar | La vista no se actualiza, o el valor se pierde al recrearla |
-| `private` | Deja claro que el dueño es esa vista | Otra vista podría intentar escribir un estado que no le pertenece |
-| `let _ = registrar(...)` | Anota cada evaluación de `body` sin dibujar nada | No habría forma de contar redibujos |
-| `onAppear` | Acción que se ejecuta cuando la vista entra en pantalla | El cambio de estado de la demostración nunca ocurriría |
-
 **Ejemplo 4 · El error de iniciar el estado con un parámetro**
 
 Es tentador escribir `@State private var n = inicio`. No compila:
@@ -235,9 +226,9 @@ El valor inicial de un `@State` se calcula **antes** de que exista la vista, as�
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `body entregados=0` y luego `body entregados=1`.
-2. Ejecuta el Ejemplo 3. Debes ver: `hijo entregados=5` **después** de `padre recargas=1`, nunca de vuelta a 0.
-3. Rompe y comprueba: pon la versión del Ejemplo 4 y compila. Debes ver: `cannot use instance member 'inicio' within property initializer`. Devuelve el `@State` con valor fijo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon la versión del Ejemplo 4 y compila. Debes ver: `cannot use instance member 'inicio' within property initializer`. Devuelve el `@State` con valor fijo.
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode).
 
@@ -386,15 +377,6 @@ el Binding constante sigue en: 3
 
 Un `Binding` es solo «una forma de leer» y «una forma de escribir». `Binding.constant` es para vistas previas y pruebas: ignora lo que se le escribe.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `$activa` | Entrega el permiso de leer **y** escribir | Se entrega solo una copia del valor |
-| `@Binding var activa` | Recibe ese permiso en el hijo | El hijo no puede cambiar el dato del padre |
-| `Binding(get:set:)` | Crea un permiso a medida sobre cualquier dato | Habría que guardar todo en `@State` |
-| `Binding.constant(_)` | Un permiso de solo lectura para pruebas | Las vistas previas necesitarían un `@State` real |
-
 **Ejemplo 4 · Un `@Binding` sin dueño no se puede crear**
 
 `ruta-estado/Sources/Vistas.swift`
@@ -431,9 +413,9 @@ Un `@Binding` **siempre** necesita alguien que sea dueño del dato: el compilado
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `padre activa=false`, `hijo activa=false`, y luego ambos con `true`.
-2. Ejecuta el Ejemplo 3. Debes ver: `la caja ahora vale: 9` y `el Binding constante sigue en: 3`.
-3. Rompe y comprueba: en el Ejemplo 2 el padre nunca llega a `true`. Debes ver: `padre activa=false` una sola vez, mientras el hijo muestra `hijo activa=true`. Cambia `InterruptorCopia(activa: activa)` por un `@Binding` y pasa `$activa`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: en el Ejemplo 2 el padre nunca llega a `true`. Debes ver: `padre activa=false` una sola vez, mientras el hijo muestra `hijo activa=true`. Cambia `InterruptorCopia(activa: activa)` por un `@Binding` y pasa `$activa`.
 
 **Si no ves eso:** si el registro sale vacío o incompleto, aumenta el tiempo de `esperar()`. Si `Binding(get:set:)` se queja de concurrencia, confirma que `Package.swift` usa `swift-tools-version: 6.0` y que el código está en `main.swift`.
 
@@ -617,15 +599,6 @@ entregados evaluó body
 
 El dato cambió (vale 3) pero `body` se evaluó **una sola vez**: la pantalla se queda mostrando el valor viejo. Es el error silencioso más común al empezar.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Observable` | Hace que la clase avise qué propiedades se leen y cuáles cambian | La vista no se entera de los cambios |
-| `@MainActor` | Garantiza que el modelo se toca desde el hilo de la interfaz | El compilador avisa de accesos desde otros hilos |
-| `final class` | Un modelo con identidad: todas las vistas ven el mismo objeto | Con `struct` cada vista tendría su copia |
-| `let ruta: Ruta` | Recibe el modelo como un parámetro normal | — |
-
 **Ejemplo 4 · `@Bindable`: editar el modelo desde un campo de texto**
 
 `ruta-estado/Sources/Modelo.swift`
@@ -664,9 +637,9 @@ el modelo ahora tiene: Pedro
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `body entregados=0` y luego `body entregados=3`.
-2. Ejecuta el Ejemplo 2. Debes ver: después de `--- cambia conductor` solo `conductor evaluó body`, y después de `--- cambia entregados` solo `entregados evaluó body`.
-3. Rompe y comprueba: quita `@Observable` del modelo (Ejemplo 3). Debes ver: `el modelo vale: 3` pero **una sola** línea `entregados evaluó body`. Devuelve `@Observable`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita `@Observable` del modelo (Ejemplo 3). Debes ver: `el modelo vale: 3` pero **una sola** línea `entregados evaluó body`. Devuelve `@Observable`.
 
 **Si no ves eso:** si ves `Cannot find 'Observable' in scope`, falta `import Observation` (o `import SwiftUI`) en `Modelo.swift`. Si ambas vistas se redibujan siempre, confirma que cada una lee **solo** la propiedad que muestra.
 
@@ -820,15 +793,6 @@ resumen entregados=7
 
 La vista pide `Ruta.self` al entorno y se actualiza al cambiar `entregados`, como con un parámetro, pero sin que nadie en medio tenga que pasarlo.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Entry var zona` | Declara un valor de entorno con su valor por defecto | Habría que escribir la clave de entorno a mano |
-| `.environment(\.zona, "Cali")` | Cambia el valor para esa rama | Todas las vistas usan el valor por defecto |
-| `@Environment(\.zona)` | Lee el valor más cercano hacia arriba | La vista necesita recibir la zona como parámetro |
-| `.environment(ruta)` | Pone un modelo `@Observable` en el entorno | `@Environment(Ruta.self)` no encuentra nada |
-
 **Ejemplo 4 · Olvidar poner el modelo: falla al ejecutar**
 
 `ruta-estado/Sources/main.swift`
@@ -853,18 +817,16 @@ A diferencia de un parámetro faltante, esto **no falla al compilar**: el compil
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `zona=Bogotá`.
-2. Ejecuta el Ejemplo 2. Debes ver: una línea `zona=Bogotá` y otra `zona=Cali`, una por etiqueta.
-3. Rompe y comprueba: ejecuta el Ejemplo 4, sin `.environment(ruta)`. Debes ver: `No Observable object of type Ruta found`. Devuelve `.environment(ruta)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: una línea `zona=Bogotá` y otra `zona=Cali`, una por etiqueta.
+2. Rompe y comprueba: ejecuta el Ejemplo 4, sin `.environment(ruta)`. Debes ver: `No Observable object of type Ruta found`. Devuelve `.environment(ruta)`.
 
 **Si no ves eso:** si el Ejemplo 4 no muestra el mensaje, quita el `| grep` y lee la salida completa: el texto puede variar un poco entre versiones de Xcode. Si `@Entry` no se reconoce, necesitas Xcode 16 o posterior.
 
 **Para ir más allá:** [Gestión de estado y datos en SwiftUI](https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app) · [Migrar de ObservableObject a @Observable](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io2-state

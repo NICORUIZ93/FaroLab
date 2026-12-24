@@ -33,8 +33,6 @@ flowchart LR
 cc14-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear, apagar y volver a consultar**
 
 Con el proyecto del capítulo 13, crea un pedido:
@@ -60,7 +58,6 @@ $ curl -s localhost:8080/pedidos/650533b8-4e56-4313-bb5e-153c788634ae
 
 **Si no ves eso:** si el GET devuelve el pedido, no reiniciaste la aplicación entre los dos pasos → apágala de verdad con Ctrl+C y vuelve a arrancar. Si responde `500` en vez de `404`, falta el `@ExceptionHandler` de `PedidoNoEncontradoException` del tema 5 del capítulo 13.
 
-
 ### Tema 2: Spring Data JPA y la base de datos H2 · Básico · 10 min
 
 #### Explicación
@@ -76,8 +73,6 @@ $ curl -s localhost:8080/pedidos/650533b8-4e56-4313-bb5e-153c788634ae
 ```animacion
 cc14-dependencias
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las dependencias**
 
@@ -160,11 +155,11 @@ Todo funciona igual porque `PedidoConfig` sigue entregando `PedidoRepositoryEnMe
 
 #### Comprueba que funciona
 
-1. Cambia `build.gradle` y `application.properties` por los del ejemplo 1 y ejecuta `./gradlew bootRun`. Debes ver: `HikariPool-1 - Added connection`, `Database dialect: H2Dialect`, `Initialized JPA EntityManagerFactory for persistence unit 'default'` y `Tomcat started on port 8080`.
-2. En otra terminal crea un pedido y consúltalo por su id. Debes ver: `{"id":"<tu id>","cliente":"Ana Gómez",...,"estado":"CREADO","conductor":null}`. Todo sigue igual porque aún se usa el adaptador en memoria.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal crea un pedido y consúltalo por su id. Debes ver: `{"id":"<tu id>","cliente":"Ana Gómez",...,"estado":"CREADO","conductor":null}`. Todo sigue igual porque aún se usa el adaptador en memoria.
 
 **Si no ves eso:** si no aparece ninguna línea de `HikariPool`, Gradle no descargó las dependencias nuevas porque `build.gradle` no se guardó → guárdalo y vuelve a ejecutar `bootRun`. Si el arranque falla con `Failed to determine a suitable driver class`, falta la línea de `runtimeOnly` de H2.
-
 
 ### Tema 3: La entidad JPA separada del dominio: PedidoJpaEntity · Intermedio · 15 min
 
@@ -181,8 +176,6 @@ Todo funciona igual porque `PedidoConfig` sigue entregando `PedidoRepositoryEnMe
 ```animacion
 cc14-entidad-jpa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La tabla nace de la clase**
 
@@ -282,8 +275,6 @@ Hibernate leyó `PedidoJpaEntity` y creó la tabla `pedidos`: `pesoKg` se volvi�
 ```animacion
 cc14-adaptador-jpa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El repositorio de Spring Data**
 
@@ -438,12 +429,11 @@ Esta vez el pedido sigue ahí: se leyó del archivo. Después de probarlo, deja 
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoJpaRepository.java` y ejecuta `./gradlew bootRun`. Debes ver: `Found 1 JPA repository interface.`
-2. Guarda `PedidoPersistenceAdapter.java`, cambia `PedidoConfig.java` por el del ejemplo 2, borra `PedidoRepositoryEnMemoria.java`, reinicia y crea y consulta un pedido. Debes ver: las mismas respuestas de antes y, en la terminal de `bootRun`, `Hibernate: insert into pedidos (calle,ciudad,cliente,conductor,estado,peso_kg,id) values (?,?,?,?,?,?,?)`.
-3. Opcional: cambia `application.properties` por el del ejemplo 3, crea un pedido, reinicia y consúltalo. Debes ver: el pedido completo con `"estado":"CREADO"`, que esta vez sobrevivió al reinicio. Después deja las propiedades como en el tema 2.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda `PedidoPersistenceAdapter.java`, cambia `PedidoConfig.java` por el del ejemplo 2, borra `PedidoRepositoryEnMemoria.java`, reinicia y crea y consulta un pedido. Debes ver: las mismas respuestas de antes y, en la terminal de `bootRun`, `Hibernate: insert into pedidos (calle,ciudad,cliente,conductor,estado,peso_kg,id) values (?,?,?,?,?,?,?)`.
 
 **Si no ves eso:** si al arrancar sale `required a single bean, but 2 were found`, no borraste el `@Bean pedidoRepository()` de `PedidoConfig` → es justo el error del tema 5. Si `Found 0 JPA repository interface`, la interfaz no extiende `JpaRepository<PedidoJpaEntity, UUID>`.
-
 
 ### Tema 5: El error más común: dos adaptadores para el mismo puerto · Básico · 10 min
 
@@ -460,8 +450,6 @@ Esta vez el pedido sigue ahí: se leyó del archivo. Después de probarlo, deja 
 ```animacion
 cc14-dos-adaptadores
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El adaptador nuevo sin quitar el viejo**
 
@@ -544,8 +532,6 @@ En todo el capítulo no cambió ni una línea de `Pedido`, de `PedidoService` ni
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc14-entidad

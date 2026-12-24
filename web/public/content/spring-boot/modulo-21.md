@@ -34,8 +34,6 @@ flowchart LR
 sb16-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Generar el servidor de autorización**
 
 Un proyecto aparte, `reparto-auth` (paquete `co.reparto.auth`), con la dependencia `oauth2-authorization-server`:
@@ -145,9 +143,10 @@ En los dos proyectos se borra `application.properties` y se usa `application.yml
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda el `reparto-api` del capítulo 12 en otra carpeta y genera `reparto-auth` con el `curl` del Ejemplo 1. Debes ver: `./src/main/java/co/reparto/auth/RepartoAuthApplication.java`.
 2. Genera el nuevo `reparto-api` con el `curl` del Ejemplo 2, en otra carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
-3. Abre los dos `build.gradle.kts`. Debes ver: `spring-boot-starter-security-oauth2-authorization-server` en `reparto-auth` y `spring-boot-starter-security-oauth2-resource-server` en `reparto-api`, como en los ejemplos.
 
 **Si no ves eso:** el paquete de `reparto-auth` sale como `co.reparto.api` → copiaste el `curl` de la API; usa el del Ejemplo 1, con `packageName=co.reparto.auth`. Los dos proyectos quedaron en la misma carpeta y uno pisó al otro → descomprime cada `.zip` en su propia carpeta.
 
@@ -166,8 +165,6 @@ En los dos proyectos se borra `application.properties` y se usa `application.yml
 ```animacion
 sb16-oauth2-oidc
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El cliente app-reparto y el puerto 9000**
 
@@ -254,9 +251,9 @@ Una llave RSA con su identificador `kid`. Spring Authorization Server la genera 
 
 #### Comprueba que funciona
 
-1. Guarda el `application.yml` de `reparto-auth` y arráncalo. Debes ver: `Tomcat started on port 9000 (http)` y `Started RepartoAuthApplication`.
-2. En otra terminal, ejecuta `curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15`. Debes ver: `"issuer": "http://localhost:9000"`, `"token_endpoint": "http://localhost:9000/oauth2/token"` y `"jwks_uri": "http://localhost:9000/oauth2/jwks"`.
-3. Ejecuta `curl -s localhost:9000/oauth2/jwks | python3 -m json.tool`. Debes ver: una llave con `"kty": "RSA"`, `"e": "AQAB"` y un `"kid"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal, ejecuta `curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15`. Debes ver: `"issuer": "http://localhost:9000"`, `"token_endpoint": "http://localhost:9000/oauth2/token"` y `"jwks_uri": "http://localhost:9000/oauth2/jwks"`.
 
 **Si no ves eso:** arranca en el `8080` → no borraste `application.properties` o `port: 9000` no quedó con dos espacios debajo de `server:`. `python3` no existe → quita `| python3 -m json.tool` y lee el JSON en una sola línea.
 
@@ -275,8 +272,6 @@ Una llave RSA con su identificador `kid`. Spring Authorization Server la genera 
 ```animacion
 sb16-authorization-server
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir un token**
 
@@ -330,9 +325,9 @@ El servidor no dice si falló el id o el secreto: solo `invalid_client` con esta
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con `reparto-auth` corriendo, pide un token con `-u app-reparto:secreto-de-prueba` y `scope=pedidos.leer`. Debes ver: `"access_token": "eyJ…"`, `"scope": "pedidos.leer"`, `"token_type": "Bearer"` y `"expires_in": 299`.
-2. Guarda el token con los dos scopes en `TOKEN` y decodifica su parte del medio. Debes ver: `"sub": "app-reparto"`, `"pedidos.leer"`, `"pedidos.escribir"` e `"iss": "http://localhost:9000"`.
-3. Pide un token con `-u app-reparto:otra-clave`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
 
 **Si no ves eso:** responde `invalid_client` con la clave correcta → en el YAML el secreto no lleva `{noop}` delante, o el `client-id` no es `app-reparto`. Responde `invalid_scope` → pediste un scope que no está en la lista del cliente; cópialo igual (`pedidos.leer`).
 
@@ -351,8 +346,6 @@ El servidor no dice si falló el id o el secreto: solo `invalid_client` con esta
 ```animacion
 sb16-resource-server
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin token: 401**
 
@@ -433,9 +426,7 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 
 #### Comprueba que funciona
 
-1. Pon `issuer-uri` en el `application.yml` de `reparto-api`, guarda `PedidoController`, arranca la API en el 8080 y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Bearer`.
-2. Pide un token con `scope=pedidos.leer` y llama a `/pedidos` con `Authorization: Bearer $TOKEN`. Debes ver: `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`.
-3. Llama a `/yo` con el mismo token. Debes ver: `{"scope":["pedidos.leer"],"iss":"http://localhost:9000","sub":"app-reparto"}`. Con `Bearer abc.def.ghi`, `error="invalid_token"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 
@@ -454,8 +445,6 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 ```animacion
 sb16-pre-authorize
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un token que solo puede leer**
 
@@ -543,8 +532,9 @@ El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Comprueba que funciona
 
-1. Guarda `SeguridadConfig` con `@EnableMethodSecurity` y el `@PreAuthorize` en el `POST`. Con un token solo de `pedidos.leer`, crea a Marta Ríos. Debes ver: `HTTP/1.1 403` y `error="insufficient_scope"`.
-2. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
 
 **Si no ves eso:** el `POST` responde `201` con el token de solo lectura → falta `@EnableMethodSecurity` o la clase no tiene `@Configuration`. Con los dos scopes sigue `403` → escribiste la autoridad sin el prefijo; debe ser `SCOPE_pedidos.escribir`.
 
@@ -563,8 +553,6 @@ El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 ```animacion
 sb16-secretos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El secreto viene de una variable**
 
@@ -668,9 +656,9 @@ Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abie
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Cambia el secreto del YAML por `${REPARTO_CLIENT_SECRET}`, define la variable con `export` y arranca `reparto-auth`. En otra terminal, con la variable definida, pide un token con `secreto-de-prueba`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
-2. Pide el token con `-u app-reparto:$REPARTO_CLIENT_SECRET`. Debes ver: `{"access_token":"eyJ` y `HTTP 200`.
-3. Guarda el `main` del Ejemplo 3, abre una terminal sin la variable y arranca. Debes ver: `IllegalStateException: Falta la variable de entorno REPARTO_CLIENT_SECRET` y `BUILD FAILED`.
 
 **Si no ves eso:** el secreto nuevo da `invalid_client` → definiste la variable solo en la terminal de `curl` y no en la de `bootRun` (o al revés); defínela en las dos. En Windows `export` no existe → usa `$env:REPARTO_CLIENT_SECRET="..."` en PowerShell.
 
@@ -689,8 +677,6 @@ Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abie
 ```animacion
 sb16-error-issuer
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · 127.0.0.1 en vez de localhost**
 
@@ -786,16 +772,13 @@ Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0
 
 #### Comprueba que funciona
 
-1. Pon `issuer-uri: http://127.0.0.1:9000` en la API, reinicia las dos aplicaciones, pide un token por `localhost` y llama a `/pedidos`. Debes ver: `HTTP/1.1 401` y `The iss claim is not valid`.
-2. Pide el documento de descubrimiento por `localhost` y por `127.0.0.1`. Debes ver: `"issuer": "http://localhost:9000"` y `"issuer": "http://127.0.0.1:9000"`.
-3. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
 
 **Si no ves eso:** sigue `The iss claim is not valid` → reiniciaste solo una aplicación o el token es viejo; reinicia las dos y pide un token nuevo. Sale con `/` al final en un lado y sin ella en el otro → copia el `issuer` exacto del documento de descubrimiento.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb21-preauthorize

@@ -26,17 +26,6 @@ a14-di
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono: 2500»](./figures/m14-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Inyección de dependencias | Angular entrega lo que un componente necesita | Cada componente haría `new` y repetiría la lógica |
-| `@Service()` | Registra la clase como servicio único de toda la app | `NG0201: No provider found` |
-| `inject(Precios)` | Pide el servicio por su clase | El componente no tendría los precios |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una vitrina que pide los precios**
 
 Un servicio `Precios` y un componente `Vitrina` que lo pide con `inject()`. Crea los dos archivos dentro de `src/app`.
@@ -172,17 +161,6 @@ La vitrina usa todo lo que trae el servicio que recibió.
 a14-inject
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `inject()` | Pide una dependencia mientras Angular crea la clase | — |
-| Campo `cajero = inject(…)` | Guarda la dependencia para usarla en métodos y plantilla | Habría que pedirla cada vez |
-| Un servicio que pide otro | Los servicios también se arman con `inject()` | Se repetiría la lógica del otro servicio |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · inject() dentro del constructor**
 
 Además del campo, la vitrina pide `Precios` en su constructor y escribe el precio en la consola.
@@ -274,8 +252,7 @@ export class Vitrina {
 
 #### Comprueba que funciona
 
-1. Cambia `vitrina.ts` por el del ejemplo 1, guarda y abre la consola del navegador (F12, pestaña Console). Debes ver: «Pan de bono: 2500» en la página y `Precio del pan: 2500` en la consola.
-2. Crea `cajero.ts` y cambia `vitrina.ts` por los del ejemplo 2. Guarda. Debes ver: «Pan de bono: 2500» y «Tres panes: 7500».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la consola sale vacía → recarga con F5 con la consola abierta, porque el mensaje sale una sola vez al crear el componente. La terminal marca que no encuentra `inject` en `cajero.ts` → agrégalo al `import { Service, inject } from '@angular/core'`.
 
@@ -290,17 +267,6 @@ Un **proveedor** (provider) le dice a Angular qué entregar cuando alguien pide 
 ```animacion
 a14-useclass
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `{ provide, useClass }` | Entrega otra clase en lugar de la pedida | Siempre llegaría la original |
-| `extends` / `override` | La versión nueva hereda y cambia solo lo necesario | Habría que copiar toda la clase |
-| `@Injectable()` en la subclase | Declara su propio decorador para que Angular la cree | Aviso `DEPRECATED` en la consola |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Precios de Navidad**
 
@@ -386,9 +352,9 @@ La página funciona, pero la consola avisa: `DEPRECATED: DI is instantiating a t
 
 #### Comprueba que funciona
 
-1. Cambia `precios.ts` y `app.config.ts` por los del ejemplo 1, sin tocar `vitrina.ts`. Guarda. Debes ver: «Pan de bono: 2000».
-2. Quita `@Injectable()` de `PreciosNavidad` (ejemplo 2), guarda y abre la consola (F12). Debes ver: la página sigue con «Pan de bono: 2000» y la consola avisa `DEPRECATED: DI is instantiating a token "PreciosNavidad" that inherits its @Injectable decorator…`.
-3. Vuelve a poner `@Injectable()`. Debes ver: el aviso desaparece al recargar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Quita `@Injectable()` de `PreciosNavidad` (ejemplo 2), guarda y abre la consola (F12). Debes ver: la página sigue con «Pan de bono: 2000» y la consola avisa `DEPRECATED: DI is instantiating a token "PreciosNavidad" that inherits its @Injectable decorator…`.
 
 **Si no ves eso:** sigue saliendo 2500 → el proveedor `{ provide: Precios, useClass: PreciosNavidad }` no quedó dentro de la lista `providers` de `app.config.ts`, o no guardaste ese archivo. La terminal pide `override` → falta esa palabra delante de `pan()` en `PreciosNavidad`.
 
@@ -403,17 +369,6 @@ Un texto o un número no son clases, así que no se pueden pedir por su nombre. 
 ```animacion
 a14-token
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `InjectionToken<string>` | Nombre para inyectar algo que no es una clase | No habría cómo pedir un texto o número |
-| `useValue` | Valor fijo que se entrega a quien pida el token | `NG0201: No provider found` |
-| `inject(NOMBRE_TIENDA)` | Pide el valor del token | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El nombre de la tienda**
 
@@ -555,8 +510,9 @@ export class Encabezado {
 
 #### Comprueba que funciona
 
-1. Crea `tokens.ts` y `encabezado.ts`, y cambia `app.config.ts`, `app.ts` y `app.html` como en el ejemplo 1. Guarda. Debes ver: el título «Panadería La Espiga».
-2. Agrega `PEDIDO_MINIMO` en `tokens.ts`, su `useValue: 5000` en `app.config.ts` y la línea en `encabezado.ts` (ejemplo 2). Debes ver: «Pedido mínimo: 5000» bajo el título.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `PEDIDO_MINIMO` en `tokens.ts`, su `useValue: 5000` en `app.config.ts` y la línea en `encabezado.ts` (ejemplo 2). Debes ver: «Pedido mínimo: 5000» bajo el título.
 
 **Si no ves eso:** la página queda en blanco y la consola (F12) dice `NG0201: No provider found for` → el token no tiene su línea `{ provide: ..., useValue: ... }` en `app.config.ts` (es el error del tema 8). Sale el título pero no el pedido mínimo → no guardaste `encabezado.ts` o le falta `PEDIDO_MINIMO` en su `import`.
 
@@ -571,17 +527,6 @@ Con **useFactory** el proveedor recibe una función: Angular la ejecuta la prime
 ```animacion
 a14-factory
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `useFactory` | Calcula el valor con una función la primera vez | Solo se podrían dar valores fijos |
-| `inject()` dentro de la fábrica | Lee otros tokens para armar el valor | El saludo no tendría el nombre |
-| `factory` + `providedIn: 'root'` en el token | El token trae su valor por defecto | Habría que registrarlo en `app.config.ts` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un saludo armado con el nombre**
 
@@ -712,8 +657,9 @@ export const appConfig: ApplicationConfig = {
 
 #### Comprueba que funciona
 
-1. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 1. Guarda. Debes ver: «Panadería La Espiga» y debajo «Bienvenido a Panadería La Espiga».
-2. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 2 (en `app.config.ts` se quita la línea de `SALUDO` y no se agrega nada para el IVA). Debes ver: «Pan de bono con IVA: 2975».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 2 (en `app.config.ts` se quita la línea de `SALUDO` y no se agrega nada para el IVA). Debes ver: «Pan de bono con IVA: 2975».
 
 **Si no ves eso:** la terminal marca que no encuentra `inject` en `app.config.ts` → agrégalo al `import` de `@angular/core` de ese archivo. En el ejemplo 2, si la terminal dice `TS2305: Module '"./tokens"' has no exported member 'SALUDO'`, `app.config.ts` todavía importa `SALUDO`: cámbialo por el del ejemplo 2.
 
@@ -729,16 +675,7 @@ Un **inyector** es el lugar donde Angular guarda lo que entrega. El **inyector r
 a14-jerarquia
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Inyector raíz | Una sola copia para toda la app | — |
-| `providers` en un componente | Crea una copia propia para ese componente y sus hijos | Todos compartirían la misma |
-| Búsqueda hacia arriba | Angular usa el primer proveedor que encuentra | — |
-
-
-Más ejemplos, de a un escalón:
+- **Búsqueda hacia arriba:** angular usa el primer proveedor que encuentra.
 
 **Ejemplo 1 · Dos cajas, un solo contador**
 
@@ -916,17 +853,6 @@ Antes de `inject()`, las dependencias se pedían como parámetros del constructo
 a14-constructor
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `constructor(private precios: Precios)` | Forma antigua: Angular entrega según el tipo | — |
-| `private` / `protected` | Convierte el parámetro en campo de la clase | `TS2339: Property 'precios' does not exist` |
-| Paso a `inject()` | Un campo por dependencia, sin constructor | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La vitrina a la forma antigua**
 
 La `Vitrina` del tema 1, pidiendo `Precios` en el constructor.
@@ -1069,11 +995,11 @@ La página es idéntica. Se borró el constructor y se agregó `inject` al `impo
 
 #### Comprueba que funciona
 
-1. Cambia `vitrina.ts`, `app.ts` y `app.html` por los del ejemplo 1 (constructor), guarda. Debes ver: «Pan de bono: 2500», igual que con `inject()`.
-2. Cambia `contador.ts` y `vitrina.ts` por los del ejemplo 2 y toca «Vender» dos veces. Debes ver: «Vendidos: 2».
-3. Cambia `vitrina.ts` por el del ejemplo 3 (con `inject()`) y repite los dos clics. Debes ver: la misma página, «Vendidos: 2».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `private` (`constructor(precios: Precios) {}`) y ejecuta `ng build`. Debes ver: `TS2339: Property 'precios' does not exist on type 'Vitrina'.` Sin `private` el parámetro no se vuelve campo y la plantilla no lo ve. Vuelve a ponerlo.
+1. Cambia `vitrina.ts` por el del ejemplo 3 (con `inject()`) y repite los dos clics. Debes ver: la misma página, «Vendidos: 2».
+
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `private` (`constructor(precios: Precios) {}`) y ejecuta `ng build`. Debes ver: `TS2339: Property 'precios' does not exist on type 'Vitrina'.` Sin `private` el parámetro no se vuelve campo y la plantilla no lo ve. Vuelve a ponerlo.
 
 **Si no ves eso:** la terminal dice que `precios` no existe en la plantilla → te faltó `private` o `protected` delante del parámetro: sin esa palabra no se crea el campo. En el ejemplo 3, si sale un error con `contador`, quedó el constructor viejo junto a los campos nuevos: bórralo.
 
@@ -1088,17 +1014,6 @@ Llamar `inject()` fuera del contexto de inyección, por ejemplo dentro de un mé
 ```animacion
 a14-ng0203
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Contexto de inyección | Momento en que Angular crea la clase: campos, constructor, fábricas | — |
-| `inject()` en un método | Se ejecuta después, con un clic | `NG0203` al tocar el botón |
-| `NG0201` | Se pidió un token que nadie registró | Página en blanco |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Provocar el error**
 
@@ -1277,16 +1192,11 @@ export const appConfig: ApplicationConfig = {
 
 #### Comprueba que funciona
 
-1. Crea `boton-vender.ts` del ejemplo 1, cambia `app.ts` y `app.html`, abre la consola (F12) y toca «Vender». Debes ver: nada cambia en la página y la consola dice `` ERROR RuntimeError: NG0203: The `_Contador` token injection failed. ``
-2. Cambia `boton-vender.ts` por el del ejemplo 2 y toca «Vender» dos veces. Debes ver: «Vendidos: 2» y la consola sin errores nuevos.
-3. Deja `app.ts`, `app.html` y `app.config.ts` como en el ejemplo 1 del tema 4, y cambia `tokens.ts` y `encabezado.ts` por los del ejemplo 3. Debes ver: la página en blanco y en la consola `` NG0201: No provider found for `InjectionToken TELEFONO`. ``
-4. Cambia `app.config.ts` por el del ejemplo 3, con la línea de `TELEFONO`. Debes ver: «Panadería La Espiga» y «Teléfono: 601 555 0101».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no aparece NG0203 → el `inject()` quedó en un campo o en el constructor, no dentro de `vender()`. La consola muestra errores de antes → bórrala con el ícono de limpiar y recarga con F5 antes de tocar el botón.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng14-inject

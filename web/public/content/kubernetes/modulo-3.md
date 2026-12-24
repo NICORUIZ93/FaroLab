@@ -36,16 +36,6 @@ km03-clusterip
 
 ![Captura real: el Service aurora-api de tipo ClusterIP tiene 3 IP de Pods en su EndpointSlice y seis peticiones desde un Pod cliente se reparten al azar entre las réplicas](./figures/m03-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `selector` | Elige los Pods por sus etiquetas | El Service no tiene a quién enviar tráfico |
-| `port` / `targetPort` | Puerto del Service y puerto del contenedor | El tráfico llega a un puerto donde nadie escucha |
-| EndpointSlice | La lista viva de IP de Pods listos | No sabrías a qué Pods está enviando el Service |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API con tres réplicas y su Service**
 
 `servicios/api.yaml`
@@ -170,16 +160,6 @@ km03-dns
 
 ![Captura real: nslookup resuelve aurora-api con su nombre completo a la IP del Service, resolv.conf muestra los dominios de búsqueda y el Service headless devuelve las tres IP de los Pods](./figures/m03-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Dominios de búsqueda | Un nombre corto se completa solo | Habría que escribir siempre el nombre completo |
-| `<svc>.<namespace>` | Llegar a un Service de otro namespace | El nombre corto busca solo en tu namespace |
-| `clusterIP: None` | DNS devuelve las IP de los Pods | Solo obtienes la IP virtual del Service |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Resolver nombres desde un Pod**
 
 ```bash
@@ -285,16 +265,6 @@ km03-externo
 
 ![Captura real: el Service NodePort abre el puerto 30080 en el nodo y el LoadBalancer recibe la IP externa del nodo; curl desde fuera del clúster llega a la API por los dos](./figures/m03-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `type: NodePort` | Un puerto abierto en cada nodo | Solo se llega desde dentro del clúster |
-| `nodePort: 30080` | Un puerto fijo y conocido | Kubernetes elige uno al azar del rango |
-| `type: LoadBalancer` | Una IP externa estable con balanceo | En la nube, sin esto hay que gestionar el balanceador a mano |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · `NodePort`**
 
 `servicios/api-nodeport.yaml`
@@ -386,9 +356,10 @@ Puerto: 8081
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Abre `http://localhost:30080` (Docker Desktop) o `http://<IP del nodo>:30080` en el navegador y recarga varias veces: cambia el `Hostname`.
-2. Crea un `NodePort` sin `nodePort` y mira qué número le asignó Kubernetes.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con un `nodePort` fuera del rango. Pon `nodePort: 8080` y aplica: la API lo rechaza (`provided port is not in the valid range. The range of valid ports is 30000-32767`).
+2. **Rompe y comprueba · 2 min:** predice qué pasa con un `nodePort` fuera del rango. Pon `nodePort: 8080` y aplica: la API lo rechaza (`provided port is not in the valid range. The range of valid ports is 30000-32767`).
 
 **Si no ves eso:** si `EXTERNAL-IP` se queda en `<pending>`, tu clúster no tiene quien atienda los `LoadBalancer` (pasa con kind sin `cloud-provider-kind`): usa `NodePort` o `kubectl port-forward service/aurora-api 8080:8080`.
 
@@ -416,16 +387,6 @@ km03-depurar
 ```
 
 ![Captura real: un Service con el selector mal escrito no tiene direcciones en su EndpointSlice; al corregirlo aparecen las tres IP, y un Pod que deja de estar listo sale de la lista](./figures/m03-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Revisar el EndpointSlice | Muestra si el Service tiene Pods | Se depura la aplicación cuando el problema es el selector |
-| Readiness | Un Pod que no está listo no recibe tráfico | Los usuarios llegan a Pods que aún arrancan o están rotos |
-| `port-forward service/…` | Probar el Service sin exponerlo | Hay que crear un `NodePort` solo para probar |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El selector mal escrito**
 
@@ -530,16 +491,6 @@ El Service tampoco sabe si un Pod está muy ocupado: elige al azar entre los que
 ```animacion
 km03-conexiones
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Elección por conexión | Es rápida: no abre el contenido | Se confunde con reparto por petición |
-| Ingress delante | Reparte cada petición HTTP | Un Pod saturado y otros sin trabajo |
-| `sessionAffinity: ClientIP` | Fija un cliente a un Pod a propósito | Con muchos clientes tras una sola IP, todos caen en un Pod |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Treinta conexiones y una sola conexión**
 
@@ -665,8 +616,6 @@ Todas las peticiones de esa IP van a un Pod. Si tus usuarios llegan a través de
 **Si no ves eso:** si el ejemplo 2 no responde, tu clúster no trae Traefik (kind y Docker Desktop no lo incluyen): instálalo como en el capítulo 10.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s3-service

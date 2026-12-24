@@ -30,14 +30,6 @@ flowchart LR
   Key -->|"Sí (ValueKey(1) != ValueKey(2))"| Anim["AnimatedSwitcher anima transición"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `AnimatedContainer` | Interpola padding, radio y color al cambiar `cantidad` | El color de fondo saltaría de golpe |
-| `AnimatedSwitcher` | Aplica transición cruzada al sustituir su hijo | Cambiar un número de carrito se ve estático |
-| `ValueKey<int>(cantidad)` | Diferencia `Text('1')` de `Text('2')` ante `AnimatedSwitcher` | Flutter actualiza el texto in situ sin animar nada |
-
 **Badge reactivo en `lib/widgets/badge_animado.dart`:**
 
 ```dart
@@ -89,13 +81,6 @@ La única regla crítica es que **el `tag` debe ser único entre todos los `Hero
 ```animacion
 fl09-hero-transition
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Hero(tag: heroTag, ...)` | Conecta visualmente origen y destino durante la transición de ruta | La nueva pantalla aparece de golpe sin continuidad espacial |
-| `tag` parametrizado único | Evita colisión cuando coexisten varias tarjetas en la misma vista | `There are multiple heroes that share the same tag within a subtree` |
 
 **Archivo completo `lib/widgets/badge_animado.dart`:**
 
@@ -169,14 +154,6 @@ Dos reglas blindan el rendimiento y la estabilidad: pasar el subárbol estático
 ```animacion
 fl09-animation-controller
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `SingleTickerProviderStateMixin` | Vincula el controlador al reloj VSync de la pantalla | El controlador gastaría CPU incluso con la vista oculta |
-| `AnimatedBuilder(child: widget.child)` | Pasa el árbol interno preconstruido sin re-crearlo en cada frame | Reconstruye el hijo completo 60/120 veces por segundo |
-| `_ctrl.dispose()` antes de `super.dispose()` | Detiene el `Ticker` al cerrar o desmontar el widget | `flutter test` y producción reportan `A Ticker was still active` |
 
 **Archivo real `lib/widgets/pulso_oferta.dart`:**
 
@@ -259,13 +236,7 @@ Además, envolver widgets que pulsan continuamente con **`RepaintBoundary`** cre
 fl09-profile-repaint
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter run --profile` | Compila código AOT real con trazas de frames sin freno JIT | Modo `debug` da falsos positivos de lentitud por diseño |
-| `RepaintBoundary` | Aísla el área animada del resto del lienzo gráfico | Animar un badge fuerza a repintar toda la pantalla estática |
-| Umbral `16.6 ms` (`60 Hz`) / `8.3 ms` (`120 Hz`) | Presupuesto máximo de cuadro para movimiento fluido | Cualquier frame por encima produce tirones visibles (*jank*) |
+- **Umbral `16.6 ms` (`60 Hz`) / `8.3 ms` (`120 Hz`):** presupuesto máximo de cuadro para movimiento fluido.
 
 <details>
 <summary>Red de seguridad: test completo test/aurora_m9_animaciones_test.dart</summary>
@@ -332,10 +303,7 @@ flutter test test/aurora_m9_animaciones_test.dart
 1. Confirma en `PulsoOferta` la presencia de `RepaintBoundary` rodeando `AnimatedBuilder(child: widget.child, ...)`.
 2. **Rompe y comprueba · 2 min:** en un dispositivo real o desktop, ejecuta primero `flutter run` (debug) y luego `flutter run --profile` abriendo el gráfico *Performance* de DevTools para comparar tiempos de build/raster.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl9-hero

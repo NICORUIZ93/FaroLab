@@ -14,7 +14,6 @@
 - Elegir la rapidez del observador respecto al controlador.
 - Enunciar y usar el principio de separación.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -108,8 +107,6 @@ Para el mismo \((A,C)\), diseña \(L\) para polos del observador en \(-6\) y \(-
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-observador

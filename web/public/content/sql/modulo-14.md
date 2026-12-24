@@ -268,8 +268,6 @@ En el **Módulo 15** cierras el curso: el tablero analítico completo con audito
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm14-replica
 pregunta: Una réplica de solo lectura sirve para…

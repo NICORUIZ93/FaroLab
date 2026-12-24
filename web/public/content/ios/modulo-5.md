@@ -201,16 +201,6 @@ bash: line 1: 62142 Trace/BPT trap: 5       swift run -q 2>&1
 
 El error nombra el campo exacto que no llegó. Un servidor que cambia su respuesta sin avisar se nota en esa línea.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `URLSession.shared.data(from:)` | Baja los bytes sin bloquear el hilo | Habría que usar callbacks |
-| `Codable` | Genera la lectura de cada campo | Habría que recorrer diccionarios a mano |
-| `enum Estado: String, Codable` | Traduce un texto a un caso | El estado sería un `String` libre, con errores de tipeo |
-| `"en_ruta"` en `case enRuta` | Une el nombre del servidor con el de Swift | El texto no coincide con ningún caso |
-| `DecodingError.keyNotFound` | Dice qué campo falta | Solo se sabría «no se pudo leer» |
-
 **Ejemplo 4 · Lo que `data(from:)` no revisa: el código HTTP**
 
 `ruta-red/Sources/main.swift`
@@ -402,16 +392,6 @@ envios-incompletos → La respuesta no se entiende: falta pesoGramos.
 
 Con `do throws(ErrorDeRed)` el `catch` sabe que `error` es un `ErrorDeRed` y puede leer `mensaje` sin convertirlo. El `switch` es exhaustivo: si mañana se agrega un caso, el compilador avisa dónde falta el mensaje.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `enum ErrorDeRed` | Un nombre por cada tipo de falla | Todo error se vería igual |
-| `throws(ErrorDeRed)` | Declara qué errores salen de la función | Quien llama recibe un `Error` genérico |
-| `(200..<300).contains(statusCode)` | Convierte un código HTTP de error en un error | Un 404 pasaría como respuesta válida |
-| `catch let error as URLError` | Traduce los fallos de red | La interfaz vería errores del sistema, no los tuyos |
-| `mensaje` con `switch` | Un texto por caso, y el compilador exige no olvidar ninguno | Textos repartidos por toda la app |
-
 **Ejemplo 3 · Agregar un caso obliga a tratarlo**
 
 `ruta-red/Sources/Errores.swift`
@@ -457,9 +437,10 @@ enum ErrorDeRed: Error, Equatable {
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `envios → 3 envíos`, `no-existe → http(404)`, `falla → http(500)`, `envios-incompletos → formatoInvalido("falta pesoGramos")` y `sinConexion` para el puerto 9.
-2. Ejecuta el Ejemplo 2. Debes ver: un mensaje en español distinto para cada una de las tres rutas.
-3. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: el error de que el `switch` debe ser exhaustivo. Quita `sesionExpirada` o agrega su mensaje.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: un mensaje en español distinto para cada una de las tres rutas.
+2. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: el error de que el `switch` debe ser exhaustivo. Quita `sesionExpirada` o agrega su mensaje.
 
 **Si no ves eso:** si todas las rutas dan `sinConexion`, el servidor no está corriendo (`curl http://127.0.0.1:8765/envios`). Si el compilador protesta por `throws(ErrorDeRed)`, confirma `swift-tools-version: 6.0`.
 
@@ -616,16 +597,6 @@ no esperó los 3 s: true
 
 La consulta de 3 s se cortó a los 300 ms con `cancelado`. En una pantalla real, esto es lo que ocurre al salir antes de que llegue la respuesta, si la tarea está ligada a la vista.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `timeoutInterval` | Tiempo máximo de espera de la petición | Una petición puede colgarse mucho tiempo |
-| `esPasajero` | Decide qué errores merecen otro intento | Se reintentaría un 404 sin ningún sentido |
-| `intento < maximo` | Pone un tope a los reintentos | Un servidor caído se golpearía sin fin |
-| `espera *= 2` | Da más tiempo al servidor en cada intento | Se insistiría a ritmo constante |
-| `tarea.cancel()` | Corta la conexión cuando ya no interesa | La consulta sigue gastando red |
-
 **Ejemplo 4 · Sin tope, el reintento nunca termina**
 
 `ruta-red/Sources/main.swift`
@@ -655,9 +626,10 @@ Con un servidor que **siempre** falla, el tope `maximo` es lo único que detiene
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `resultado: tiempoAgotado` y `cortó antes de 2 s: true`.
-2. Ejecuta el Ejemplo 2. Debes ver: dos líneas de `intento ... falló con http(503)`, luego `al final llegaron 3 envíos`, y `un 404 no se reintenta: http(404)`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `falló con cancelado` y `no esperó los 3 s: true`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: dos líneas de `intento ... falló con http(503)`, luego `al final llegaron 3 envíos`, y `un 404 no se reintenta: http(404)`.
+2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `falló con cancelado` y `no esperó los 3 s: true`.
 
 **Si no ves eso:** El servicio `inestable` cuenta las fallas desde que arrancó el servidor o desde el último `/reiniciar`. Si el Ejemplo 2 no imprime reintentos, ejecuta primero `curl -s http://127.0.0.1:8765/reiniciar`.
 
@@ -827,16 +799,6 @@ pantalla: 3 envíos
 
 El botón «Reintentar» solo tiene que volver a llamar a `cargar`: el estado vuelve a `cargando` y después muestra los datos. La pantalla no necesita recordar el error anterior.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `enum EstadoPantalla` | Una sola situación a la vez | Varios `Bool` permiten estados imposibles |
-| `.datos([Envio])` | El caso lleva sus propios datos | Los datos viven en una variable aparte que puede desactualizarse |
-| `@Observable` en el modelo | La vista se actualiza al cambiar el estado | La pantalla se queda en «cargando» |
-| `switch` en `body` | Una vista por situación | `if` anidados difíciles de leer |
-| `error.mensaje` | El texto del Tema 2 | Mensajes duplicados en cada pantalla |
-
 **Ejemplo 3 · Olvidar un estado**
 
 `ruta-red/Sources/Pantalla.swift`
@@ -892,9 +854,9 @@ Al agregar el caso `vacio` (una lista sin envíos), el compilador señala que la
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: dos líneas `pantalla: cargando` (el estado inicial y el que fija `cargar`), `pantalla: 3 envíos`, de nuevo `pantalla: cargando` y `pantalla: error http(500)`.
-2. Ejecuta el Ejemplo 2. Debes ver: después de la línea con «Reintentar», `pantalla: cargando` y `pantalla: 3 envíos`.
-3. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: que el `switch` debe ser exhaustivo. Quita `vacio` o trátalo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: que el `switch` debe ser exhaustivo. Quita `vacio` o trátalo.
 
 **Si no ves eso:** si el registro sale vacío, el servidor no está corriendo. Si ves `ProgressView` pero nunca los datos, `cargar` no se llamó con `await`. Al terminar el capítulo, detén el servidor: `pkill -f "[s]ervidor.py"`.
 
@@ -908,10 +870,7 @@ servidor detenido
 
 **Para ir más allá:** [URLSession](https://developer.apple.com/documentation/foundation/urlsession) · [Cargar datos de una URL](https://developer.apple.com/documentation/foundation/url_loading_system/fetching_website_data_into_memory)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io5-urlsession

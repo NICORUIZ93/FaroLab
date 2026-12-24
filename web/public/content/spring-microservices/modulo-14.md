@@ -24,13 +24,8 @@ Un **ADR** (*Architecture Decision Record*) es un archivo Markdown corto, guarda
 ms13-adr-c4
 ```
 
-**Entiende cada pieza antes de escribir el primer ADR:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Carpeta `docs/adr/` en Git | Versiona las decisiones junto al código | La documentación vive en una wiki que nadie actualiza |
-| Numeración secuencial (`0001-`, `0002-`) | Da orden cronológico y referencias estables | No se sabe qué decisión vino primero ni cuál está vigente |
-| Estado (`Aceptado`, `Superseded by ADR-0002`) | Indica si la decisión sigue vigente | Se aplican decisiones ya reemplazadas |
+- **Numeración secuencial (`0001-`, `0002-`):** da orden cronológico y referencias estables.
+- **Estado (`Aceptado`, `Superseded by ADR-0002`):** indica si la decisión sigue vigente.
 
 ```bash
 mkdir -p docs/adr && ls -1 docs/adr
@@ -42,9 +37,10 @@ mkdir -p docs/adr && ls -1 docs/adr
 
 #### Comprueba que funciona
 
-1. Crea la carpeta `docs/adr/` en la raíz de tu repositorio `reparto-ms`. **Debes ver:** la carpeta creada y vacía.
-2. Confirma que la carpeta no está en `.gitignore` con `git check-ignore docs/adr` (no debe imprimir nada).
-3. **Si no ves eso:** revisa que estás en la raíz del repositorio con `git rev-parse --show-toplevel`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que la carpeta no está en `.gitignore` con `git check-ignore docs/adr` (no debe imprimir nada).
+2. **Si no ves eso:** revisa que estás en la raíz del repositorio con `git rev-parse --show-toplevel`.
 
 ---
 
@@ -90,9 +86,10 @@ cat docs/adr/0001-database-per-service.md
 
 #### Comprueba que funciona
 
-1. Crea el archivo con las cuatro secciones. **Debes ver:** el contenido impreso por `cat` con Estado, Contexto, Decisión y Consecuencias.
-2. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.
-3. **Si no ves eso:** revisa que el archivo termina en `.md` y usa el patrón `NNNN-titulo-en-kebab-case.md`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.
+2. **Si no ves eso:** revisa que el archivo termina en `.md` y usa el patrón `NNNN-titulo-en-kebab-case.md`.
 
 ---
 
@@ -138,9 +135,10 @@ cat docs/adr/0001-database-per-service.md
 
 #### Comprueba que funciona
 
-1. Crea `0002-schema-per-service.md` y cambia solo la línea de **Estado** del ADR-0001. **Debes ver:** `Estado: Superseded by ADR-0002` en el archivo antiguo.
-2. Comprueba que ambos archivos siguen existiendo: reemplazar nunca significa borrar.
-3. **Si no ves eso:** verifica que el ADR nuevo menciona explícitamente a cuál reemplaza.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba que ambos archivos siguen existiendo: reemplazar nunca significa borrar.
+2. **Si no ves eso:** verifica que el ADR nuevo menciona explícitamente a cuál reemplaza.
 
 ---
 
@@ -266,10 +264,7 @@ git log --oneline -- docs/adr
 
 **Para ir más allá:** consulta el artículo original de [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms14-adr

@@ -159,8 +159,6 @@ Practica con Zill (9.ª ed.), sección 4.3, resolviendo ecuaciones homogéneas e
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: edo5-raices
 pregunta: Para \(y''-5y'+6y=0\), ¿cuál es el PRODUCTO de las raíces de su ecuación característica?

@@ -119,8 +119,6 @@ En el **Módulo 9** aprendes a **observar** el sistema en producción: logs estr
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa8-contenedor
 pregunta: La MISMA imagen Docker se configura para dev y prod cambiando...

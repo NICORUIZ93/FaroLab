@@ -32,16 +32,6 @@ dk03-capas
 
 ![Captura real: docker history muestra que la capa del RUN que borra el archivo pesa 4,1 kB, mientras la capa que lo creó sigue pesando 52,4 MB](./figures/m03-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Una capa por instrucción que cambia archivos | Permite reutilizar y compartir pasos | Cada imagen se guardaría y descargaría completa |
-| Crear y borrar en el mismo `RUN` | Lo temporal nunca queda guardado en una capa | La imagen arrastra para siempre archivos que ya «borraste» |
-| `docker history` | Muestra qué paso pesa cuánto | No sabes por qué tu imagen mide lo que mide |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Borrar en otro `RUN` no achica**
 
 `dd` crea un archivo de 50 MiB lleno de ceros, como un instalador descargado que después ya no se necesita.
@@ -153,16 +143,6 @@ dk03-cache
 ```
 
 ![Captura real: con el Dockerfile ordenado, un cambio en src/server.ts deja CACHED la instalación de dependencias y solo recompila](./figures/m03-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `COPY package*.json ./` antes del código | La instalación solo depende de esos dos archivos | Cada cambio de código reinstala todas las dependencias |
-| `npm ci` | Instala exactamente lo del lockfile | Versiones distintas entre construcciones |
-| `package-lock.json` | Fija cada versión | El `COPY` falla con `"/package-lock.json": not found` y no hay construcción |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La API en TypeScript**
 
@@ -370,16 +350,6 @@ dk03-dockerignore
 
 ![Captura real: sin .dockerignore la imagen contiene el .env con la contraseña; con .dockerignore el archivo no existe dentro y el contexto enviado baja de 33 MB a unos bytes](./figures/m03-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `node_modules` en `.dockerignore` | No envía dependencias locales: la imagen instala las suyas | Contexto de decenas de MB en cada build y módulos de otro sistema operativo dentro |
-| `.env` en `.dockerignore` | Las contraseñas locales nunca llegan al constructor | `COPY . .` las mete en la imagen |
-| `.git` en `.dockerignore` | El historial del repositorio no es parte de la aplicación | Imagen más pesada y con todo tu historial dentro |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Lo que se cuela sin `.dockerignore`**
 
 Simulamos una carpeta de trabajo normal: dependencias instaladas localmente y un `.env` con una contraseña de pruebas.
@@ -520,16 +490,6 @@ dk03-multistage
 
 ![Captura real: docker images muestra aurora/api:2.0 de un solo paso frente a aurora/api:2.1 multi-stage, más pequeña, y la API respondiendo igual](./figures/m03-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FROM … AS build` | Etapa con todo lo necesario para compilar | No tendrías dónde compilar sin ensuciar la imagen final |
-| `COPY --from=build` | Trae solo el resultado de la compilación | `Cannot find module '/app/dist/server.js'` al arrancar |
-| Última etapa mínima | Es lo único que se publica | Compilador y fuentes viajan a producción |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El Dockerfile multi-stage**
 
 `api-ts/Dockerfile.multi`
@@ -620,18 +580,16 @@ Misma respuesta y mismo apagado ordenado con SIGTERM, con 70 MB menos.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Construye `aurora/api:2.1` y compara su tamaño con `2.0` en `docker images aurora/api`.
-2. Arráncala y abre `http://localhost:3000/productos` en el navegador.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final no copia el compilado. Comenta la línea `COPY --from=build /app/dist ./dist` (pon `#` delante), construye con la etiqueta `rota` y arráncala con `docker run --rm aurora/api:rota`. Termina enseguida con `Error: Cannot find module '/app/dist/server.js'`: la etapa final empieza vacía y solo tiene lo que copias explícitamente. Quita el `#`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final no copia el compilado. Comenta la línea `COPY --from=build /app/dist ./dist` (pon `#` delante), construye con la etiqueta `rota` y arráncala con `docker run --rm aurora/api:rota`. Termina enseguida con `Error: Cannot find module '/app/dist/server.js'`: la etapa final empieza vacía y solo tiene lo que copias explícitamente. Quita el `#`.
 
 **Si no ves eso:** si `docker build` dice `failed to compute cache key: … "/app/dist": not found`, la etapa `build` no generó `dist/`: revisa que `npm run build` funcione y que `outDir` en `tsconfig.json` sea `dist`.
 
 **Para ir más allá:** [Builds multi-stage](https://docs.docker.com/build/building/multi-stage/) · [Caché de construcción](https://docs.docker.com/build/cache/) · [Contexto y .dockerignore](https://docs.docker.com/build/concepts/context/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk3-cache

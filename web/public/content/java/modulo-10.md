@@ -24,14 +24,6 @@ j10-executor-shutdown
 
 [Laboratorio visual interactivo: Hilos, pools y Virtual Threads en Java 25](/visuals/temas/java/modulo-5-concurrencia.html)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `futuro.get(2, TimeUnit.SECONDS)` | Impide esperar eternamente si la tarea dentro del pool se bloquea | Una llamada colgada paraliza al invocador para siempre |
-| `pool.shutdown()` en `finally` | Detiene la recepción de nuevas tareas y libera hilos al acabar | La aplicación Java queda viva al terminar `main` |
-| `awaitTermination(...)` + `shutdownNow()` | Da tiempo de gracia para terminar limpio antes de interrumpir | Tareas en curso serían cortadas abruptamente o quedarían colgadas |
-
 **Archivo — `DemoExecutorShutdown.java`:**
 
 ```java
@@ -76,9 +68,9 @@ Pool cerrado ordenadamente: true
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoExecutorShutdown.java` en OpenJDK 25.
-2. Verifica que el proceso termina inmediatamente tras imprimir `Pool cerrado ordenadamente: true`.
-3. **Rompe y comprueba · 2 min:** comenta temporalmente el bloque `finally` en `DemoExecutorShutdown.java`, vuelve a ejecutar `java DemoExecutorShutdown` y observa que el prompt de la terminal no regresa hasta que canceles el proceso (`Ctrl+C`). Restaura `finally`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** comenta temporalmente el bloque `finally` en `DemoExecutorShutdown.java`, vuelve a ejecutar `java DemoExecutorShutdown` y observa que el prompt de la terminal no regresa hasta que canceles el proceso (`Ctrl+C`). Restaura `finally`.
 
 ---
 
@@ -95,14 +87,6 @@ Toda llamada externa en un sistema productivo necesita un techo máximo de tiemp
 ```animacion
 j10-completable-future
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `CompletableFuture.supplyAsync(...)` | Lanza cálculos asíncronos que devuelven un valor componible | Volverías a llamadas secuenciales bloqueantes |
-| `orTimeout(100, MILLISECONDS)` | Dispara `TimeoutException` si el servicio remoto sobrepasa el presupuesto | Un proveedor lento retendría tu pedido indefinidamente |
-| `exceptionally(...)` + `thenCombine(...)` | Degrada con valor seguro (`300L`) y suma al precio base (`1490L`) | El fallo parcial abortaría todo el checkout |
 
 **Archivo — `DemoCompletableFuture.java`:**
 
@@ -148,9 +132,10 @@ Total combinado con respaldo: 1790 centavos
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoCompletableFuture` y confirma cómo el corte de `100 ms` dispara el respaldo `300L` sumando `1790 centavos`.
-2. Reduce temporalmente el `Thread.sleep(300)` del proveedor a `20` ms y confirma que ahora toma la tarifa express (`1990 centavos`).
-3. **Rompe y comprueba · 2 min:** quita `.exceptionally(...)` dejando `orTimeout(100, MILLISECONDS)` frente a `sleep(300)`, ejecuta y observa la `CompletionException` envolviendo a `TimeoutException`. Restaura el fallback.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Reduce temporalmente el `Thread.sleep(300)` del proveedor a `20` ms y confirma que ahora toma la tarifa express (`1990 centavos`).
+2. **Rompe y comprueba · 2 min:** quita `.exceptionally(...)` dejando `orTimeout(100, MILLISECONDS)` frente a `sleep(300)`, ejecuta y observa la `CompletionException` envolviendo a `TimeoutException`. Restaura el fallback.
 
 ---
 
@@ -174,14 +159,6 @@ flowchart LR
   VT["200 Virtual Threads (Thread.sleep 50 ms)"] -->|"Se desmontan al esperar E/S"| Carrier["Pocos Carrier Threads del SO"]
   Carrier -->|"Completa casi en paralelo"| Total["Tiempo real en Java 25: ~64 ms"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `Executors.newVirtualThreadPerTaskExecutor()` | Crea un Virtual Thread desechable por tarea sin pool artificial | Usar un pool fijo de 4 hilos en E/S serializaría 200 esperas (~2.500 ms) |
-| `try (var executor = ...)` | Desde Java 19+, `ExecutorService` es `AutoCloseable` y espera al cerrar el bloque | Podrías olvidar hacer `shutdown()` y cerrar demasiado pronto |
-| Carga de E/S vs CPU pura | Los Virtual Threads aceleran **esperas de red/BD**, no cálculo matemático intensivo | Para compresión/cómputo puro de CPU, el límite siguen siendo tus núcleos físicos |
 
 **Archivo — `DemoVirtualThreads.java`:**
 
@@ -232,9 +209,10 @@ javac DemoVirtualThreads.java && java DemoVirtualThreads
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `DemoVirtualThreads`: 200 tareas durmiendo `50 ms` cada una completan juntas en `~64 ms` (no `200 * 50 ms = 10.000 ms`).
-2. Confirma que `Thread.currentThread().isVirtual()` reporta `virtuales=200`.
-3. **Rompe y comprueba · 2 min:** sustituye temporalmente `newVirtualThreadPerTaskExecutor()` por `Executors.newFixedThreadPool(4)` y mide cómo el tiempo real salta por encima de `2.500 ms`. Restaura los Virtual Threads.
+2. **Rompe y comprueba · 2 min:** sustituye temporalmente `newVirtualThreadPerTaskExecutor()` por `Executors.newFixedThreadPool(4)` y mide cómo el tiempo real salta por encima de `2.500 ms`. Restaura los Virtual Threads.
 
 ---
 
@@ -252,13 +230,7 @@ El modificador **`volatile`** establece una relación **`happens-before`** en el
 j10-volatile-visibilidad
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `volatile boolean activo` | Garantiza visibilidad inmediata entre hilos sin locks pesados | Un bucle trabajador podría quedarse girando infinito tras apagar una bandera |
-| Diferencia lectura-escritura | `contador++` son 3 instrucciones separadas en CPU | Con 8 hilos en paralelo se pierden cientos de incrementos |
-| Relación *happens-before* | Ordena escrituras previas antes de leer la variable `volatile` | Riesgo de reordenamiento de memoria por el compilador JIT |
+- **Diferencia lectura-escritura:** `contador++` son 3 instrucciones separadas en CPU.
 
 **Resultado real verificado ejecutando `DemoCarreraVsAtomico` (8 hilos × 5.000 = 40.000 esperados):**
 
@@ -275,9 +247,9 @@ ConcurrentHashMap.merge CAF-001: 40000
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoCarreraVsAtomico` dos o tres veces seguidas y observa que `volatile contador++` cambia de resultado y pierde incrementos (`39783`, nunca confiable).
-2. Contrasta ese valor perdido contra `40000` en las estructuras atómicas.
-3. **Rompe y comprueba · 2 min:** sube el ciclo a `50_000` iteraciones por hilo en `DemoCarreraVsAtomico` y observa cómo la pérdida crece proporcionalmente mientras los contadores seguros siguen en `400000`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** sube el ciclo a `50_000` iteraciones por hilo en `DemoCarreraVsAtomico` y observa cómo la pérdida crece proporcionalmente mientras los contadores seguros siguen en `400000`.
 
 ---
 
@@ -305,14 +277,6 @@ flowchart TB
   Need -->|"Mapa clave -> valor / conteos"| Chm["ConcurrentHashMap.merge"]
   Need -->|"Invariante compuesta de varios pasos"| Lock["ReentrantLock + try/finally unlock"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `AtomicInteger.incrementAndGet()` | Suma atómica a nivel CPU sin pérdidas bajo alta contención | `contador++` pierde datos incluso siendo `volatile` |
-| `ConcurrentHashMap.merge(...)` | Hace leer+sumar+escribir por bucket de forma atómica | Un `HashMap` común corrompe el estado o pierde conteos |
-| `ReentrantLock` con `finally { unlock(); }` | Garantiza exclusión mutua para invariantes de varios pasos | Si falla una excepción sin `finally`, el lock queda bloqueado para siempre |
 
 **Archivo — `DemoCarreraVsAtomico.java`:**
 
@@ -369,9 +333,9 @@ ConcurrentHashMap.merge CAF-001: 40000
 
 #### Comprueba que funciona
 
-1. Confirma `40000` exactos en `AtomicInteger.incrementAndGet()` y `ConcurrentHashMap.merge`.
-2. Comprueba que cada plataforma/hilo termina gracias a `t.join()`.
-3. **Rompe y comprueba · 2 min:** reemplaza temporalmente `ventasPorSku.merge(...)` por `ventasPorSku.put("CAF-001", ventasPorSku.getOrDefault("CAF-001", 0) + 1);` (que aunque el mapa sea concurrente, hace lectura y escritura en dos pasos separados), ejecuta el programa y comprueba cómo pierde conteos. Restaura `merge(...)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** reemplaza temporalmente `ventasPorSku.merge(...)` por `ventasPorSku.put("CAF-001", ventasPorSku.getOrDefault("CAF-001", 0) + 1);` (que aunque el mapa sea concurrente, hace lectura y escritura en dos pasos separados), ejecuta el programa y comprueba cómo pierde conteos. Restaura `merge(...)`.
 
 ---
 
@@ -406,8 +370,6 @@ ConcurrentHashMap.merge CAF-001: 40000
 **Para ir más allá:** consulta la guía oficial de [Java 25 Virtual Threads (JEP 444 / 491)](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html) y el paquete `java.util.concurrent`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv10-vthreads

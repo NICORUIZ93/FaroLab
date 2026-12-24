@@ -229,8 +229,6 @@ Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay dece
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm12-exp
 pregunta: La estrategia «Expand & Contract» en migraciones evita…

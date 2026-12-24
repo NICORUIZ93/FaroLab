@@ -106,15 +106,6 @@ python3 formato.py
 
 El mismo hallazgo, ya con forma de informe: título con severidad, activo, pasos numerados, evidencia y remediación. Cualquiera puede reproducirlo y cerrarlo con esto.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Lista `CAMPOS` | Define qué es un hallazgo completo | Cada quien reporta distinto |
-| `faltantes` | Bloquea lo que no está listo | Se publica un hallazgo inútil |
-| Pasos para reproducir | Convierten la afirmación en hecho | Ingeniería no puede verificar |
-| Remediación | Dice qué cambiar | El fallo sigue abierto |
-
 **Ejemplo 3 · Rompe y comprueba: un hallazgo sin pasos no es publicable**
 
 ```bash
@@ -212,20 +203,12 @@ Riesgo: sin hallazgos críticos; remediación programable.
 
 Con hallazgos pero ninguno crítico, la frase de riesgo cambia a «remediación programable»: el mensaje se ajusta a la gravedad real en vez de alarmar siempre igual.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `franja` | Traduce el CVSS a una categoría | Dirección lee números sueltos |
-| Conteo por severidad | Resume el estado de un vistazo | Hay que contar a mano |
-| Frase de riesgo | Convierte datos en decisión | El informe no mueve a actuar |
-| Mensaje condicional | Se ajusta a la gravedad real | Alarma igual con y sin críticos |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Hallazgos: 5 (2 críticos, 1 altos, 1 medios, 1 bajos)` y la frase de riesgo de 24-48 horas.
-2. Confirma que el conteo suma 5 y coincide con los CVSS de la lista.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `Riesgo: sin hallazgos críticos; remediación programable.`
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que el conteo suma 5 y coincide con los CVSS de la lista.
+2. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `Riesgo: sin hallazgos críticos; remediación programable.`
 
 **Si no ves eso:** si el conteo no cuadra, revisa los umbrales de `franja`. Si la frase no cambia, confirma que el mensaje depende de `conteo["critica"]`.
 
@@ -300,28 +283,17 @@ cierre: 1/2 (50%)
 
 Si el retest no reproduce el fallo, el hallazgo queda cerrado; si lo reproduce, vuelve a «abierto» y cuenta como no cerrado. Aquí uno de los dos sigue abierto, así que el cierre es del 50 %: la métrica solo sube con evidencia real.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Estado por hallazgo | Marca abierto o cerrado | No se sabe qué queda |
-| `tasa_cierre` | Mide el avance con un número | El seguimiento es una opinión |
-| Cierre con evidencia | Solo cierra lo verificado | Se dan por cerrados fallos vivos |
-| Porcentaje | Métrica exigible por dirección | Falta el indicador de éxito |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: el estado de los cuatro hallazgos y `cierre: 3/4 (75%)`.
-2. Confirma que el `H-03`, el único abierto, es lo que resta.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `cierre: 1/2 (50%)`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `cierre: 1/2 (50%)`.
 
 **Si no ves eso:** si el porcentaje sale mal, revisa la división `100 * cerrados / total` y el redondeo. Si cuenta un abierto como cerrado, confirma que compara con la cadena `"cerrado"`.
 
 **Para ir más allá:** [Guía de reporte de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · [Estándar de ejecución de pentest (PTES): informe](http://www.pentest-standard.org/index.php/Reporting) · [NIST SP 800-115: pruebas de seguridad](https://csrc.nist.gov/publications/detail/sp/800-115/final) · [Plantillas de informe de pentest](https://github.com/juliocesarfort/public-pentesting-reports)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy11-ejecutivo

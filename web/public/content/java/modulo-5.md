@@ -24,13 +24,7 @@ j05-gradle-estructura
 
 [Laboratorio visual interactivo: Anatomía de Gradle y herramientas de build](/visuals/temas/java/modulo-8-build-tools.html)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `src/main/java/com/aurora/...` | Convención que Gradle escanea automáticamente para localizar fuentes | `:compileJava` termina en `NO-SOURCE` y genera un JAR vacío |
-| `plugins { \`java-library\` }` | Registra el ciclo `compileJava → classes → jar` y separa dependencias `api` / `implementation` | Gradle no conoce las tareas de compilación Java ni el bloque `java {}` |
-| `java.toolchain(25)` | Garantiza compilar y probar con OpenJDK 25 sin depender del `PATH` local | Código con `record` o `switch` moderno falla en equipos con JDK más antiguo |
+- **`java.toolchain(25)`:** garantiza compilar y probar con OpenJDK 25 sin depender del `PATH` local.
 
 **Archivo — `dominio/build.gradle.kts`:**
 
@@ -83,9 +77,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea una carpeta `tienda-aurora/dominio/src/main/java/com/aurora/dominio` y coloca ahí `Producto.java`.
-2. Ejecuta `gradle :dominio:compileJava` y verifica `BUILD SUCCESSFUL`.
-3. **Rompe y comprueba · 2 min:** predice qué ocurrirá si mueves temporalmente `Producto.java` a `dominio/src/Producto.java` (fuera de `src/main/java`). Ejecuta `:dominio:compileJava --rerun-tasks`, comprueba el aviso `> Task :dominio:compileJava NO-SOURCE` y devuélvelo a su carpeta estándar.
+2. **Rompe y comprueba · 2 min:** predice qué ocurrirá si mueves temporalmente `Producto.java` a `dominio/src/Producto.java` (fuera de `src/main/java`). Ejecuta `:dominio:compileJava --rerun-tasks`, comprueba el aviso `> Task :dominio:compileJava NO-SOURCE` y devuélvelo a su carpeta estándar.
 
 ---
 
@@ -111,14 +106,6 @@ flowchart LR
   Cache --> Build["Lee settings.gradle.kts y build.gradle.kts"]
   Build --> Maven["Resuelve dependencias transitivas en mavenCentral()"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `./gradlew` + `gradle/wrapper/` | Fija la versión exacta de Gradle dentro del repositorio Git | Cada integrante o pipeline compila con distinta versión y puede fallar |
-| `repositories { mavenCentral() }` | Indica dónde buscar artefactos como JUnit o Mockito | Gradle falla al resolver coordenadas externas (`Could not find ...`) |
-| `:dependencies` | Imprime el árbol real de dependencias directas y transitivas | No ves qué submódulo o librería está trayendo una versión inesperada |
 
 **Generación y verificación real del wrapper (OpenJDK 25 + Gradle 9.9.4):**
 
@@ -169,14 +156,6 @@ Además, como `build.gradle.kts` es código Kotlin real, puedes registrar tus pr
 ```animacion
 j05-gradle-run
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `plugins { application }` | Registra la tarea `run` y empaqueta scripts de arranque (`installDist`) | `./gradlew :app:run` falla con `Task 'run' not found in project ':app'` |
-| `mainClass = "..."` | Señala el punto de entrada `public static void main` | Gradle no sabe qué clase lanzar al invocar `:app:run` |
-| `tasks.register("resumenProyecto")` | Añade comandos propios al proyecto bajo su propio grupo de ayuda | Tareas repetitivas de diagnóstico quedan fuera del build estándar |
 
 **Archivo — `app/build.gradle.kts` y `TiendaAuroraApp.java`:**
 
@@ -317,13 +296,7 @@ flowchart TB
   App -->|"implementation(project(':dominio'))"| Dom
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `settings.gradle.kts` | Define la raíz y registra cada submódulo con `include(...)` | Gradle trata cada carpeta como proyecto aislado y falla `project(":dominio")` |
-| `implementation(project(":dominio"))` | Conecta `:app` al JAR compilado de `:dominio` sin publicarlo | `:app` no encuentra `CalculadoraPedido` ni `ProcesadorPedido` |
-| Grafo acíclico (`:app → :dominio`) | Obliga a que las reglas de negocio vivan libres de infraestructura | Dependencias circulares impiden compilar y prueban que la frontera se rompió |
+- **Grafo acíclico (`:app → :dominio`):** obliga a que las reglas de negocio vivan libres de infraestructura.
 
 **Archivo — `settings.gradle.kts`:**
 
@@ -408,10 +381,10 @@ public class ProcesadorPedido {
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew :app:resumenProyecto` y confirma la salida:
-   `Subproyecto: app (com.aurora:1.0.0)` / `Módulos incluidos en settings: [:app, :dominio]`.
-2. Ejecuta `./gradlew :dominio:jar` y comprueba que el dominio compila en solitario sin tocar `:app`.
-3. **Rompe y comprueba · 2 min:** añade temporalmente `implementation(project(":app"))` dentro de `dominio/build.gradle.kts`, ejecuta `./gradlew :app:compileJava` y observa cómo Gradle detecta y detiene la dependencia circular antes de revertir la línea.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `./gradlew :dominio:jar` y comprueba que el dominio compila en solitario sin tocar `:app`.
+2. **Rompe y comprueba · 2 min:** añade temporalmente `implementation(project(":app"))` dentro de `dominio/build.gradle.kts`, ejecuta `./gradlew :app:compileJava` y observa cómo Gradle detecta y detiene la dependencia circular antes de revertir la línea.
 
 ---
 
@@ -428,14 +401,6 @@ En equipos empresariales Java verás dos estándares consolidados: **Gradle** y 
 ```animacion
 j05-gradle-vs-maven
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | En Gradle (`build.gradle.kts`) | En Maven (`pom.xml`) |
-|---|---|---|
-| Declarar proyecto raíz multi-módulo | `settings.gradle.kts` con `include(":dominio", ":app")` | `<modules><module>dominio</module></modules>` en el POM padre |
-| Añadir librería de pruebas | `testImplementation("org.junit.jupiter:junit-jupiter")` | `<dependency>` con `<scope>test</scope>` |
-| Wrapper reproducible en Git | `./gradlew test` (`gradle/wrapper/`) | `./mvnw test` (`.mvn/wrapper/`) |
 
 **Equivalencia equivalente en `pom.xml` si migras a Maven:**
 
@@ -512,8 +477,6 @@ BUILD SUCCESSFUL in 1s
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: jv5-wrapper
 pregunta: ¿Para qué sirve el Gradle Wrapper (./gradlew)?
@@ -531,6 +494,7 @@ paso: ./gradlew fija y descarga la versión exacta del proyecto.
 id: jv5-maven
 pregunta: ¿Cuál es el archivo de configuración de un proyecto Maven?
 texto: pom.xml
+texto: pom
 pista: Project Object Model.
 paso: Gradle usa build.gradle.kts.
 paso: Maven usa pom.xml.

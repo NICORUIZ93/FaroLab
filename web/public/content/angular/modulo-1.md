@@ -24,17 +24,6 @@ js-let-const
 
 ![Captura real de la terminal: salida de `node ejemplo.js` ejecutado en el laboratorio](./figures/m01-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `const` | Declara un nombre cuyo valor no se vuelve a asignar | Sin él, cualquier línea podría cambiar por error un valor que debía quedarse fijo |
-| `let` | Declara un valor que sí va a cambiar, como una cantidad | Con `const` en su lugar, la reasignación lanza `TypeError: Assignment to constant variable.` |
-| `node ejemplo.js` | Ejecuta el archivo fuera del navegador para ver el resultado en la terminal | Sin ejecutarlo no sabes si el código hace lo que crees |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Guardar un texto con const**
 
 El nombre de la tienda, guardado y mostrado en la terminal.
@@ -101,10 +90,11 @@ Node.js v22.23.5
 
 #### Comprueba que funciona
 
-1. Guarda el `ejemplo.js` del ejemplo 2 y ejecuta `node ejemplo.js`. Debes ver: `Pan de bono 3`: el `let` empezó en 2 y subió a 3.
-2. Pega el código del ejemplo 3, guarda y ejecuta otra vez. Debes ver: `TypeError: Assignment to constant variable.` y la línea 2 señalada.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `let cantidad = 2;` por `const cantidad = 2;`, guarda y ejecuta. Debes ver: `TypeError: Assignment to constant variable.` con la línea 3 (`cantidad = cantidad + 1;`) señalada. Vuelve a `let` y sale otra vez `Pan de bono 3`.
+1. Pega el código del ejemplo 3, guarda y ejecuta otra vez. Debes ver: `TypeError: Assignment to constant variable.` y la línea 2 señalada.
+
+2. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `let cantidad = 2;` por `const cantidad = 2;`, guarda y ejecuta. Debes ver: `TypeError: Assignment to constant variable.` con la línea 3 (`cantidad = cantidad + 1;`) señalada. Vuelve a `let` y sale otra vez `Pan de bono 3`.
 
 **Si no ves eso:** Node dice que no encuentra `ejemplo.js` → la terminal está en otra carpeta; entra con `cd` a la carpeta `js` del escritorio. Sale el resultado del ejemplo anterior → no guardaste; presiona Ctrl + S (Cmd + S en Mac) y ejecuta de nuevo.
 
@@ -119,17 +109,6 @@ Un **template literal** es un texto escrito entre comillas invertidas (`` ` ``).
 ```animacion
 js-template-literals
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Comillas invertidas (`` ` ``) | Son las únicas que permiten insertar valores dentro del texto | Con comillas simples, el `${…}` se imprime tal cual |
-| `${ }` | Marca dónde va un valor o una cuenta dentro del texto | Habría que unir pedazos con `+`, más largo y fácil de equivocar |
-| Expresión dentro de `${ }` | Calcula en el mismo lugar donde se muestra el resultado | El total tendría que calcularse en otra variable aparte |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un saludo con un dato adentro**
 
@@ -171,10 +150,9 @@ Dentro de `${ }` cabe una cuenta: `cantidad * precio` se calcula antes de armar 
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `Hola, Ana`.
-2. Guarda el ejemplo 2 y ejecuta. Debes ver: `3 x Pan de bono = 7500`: la cuenta se hizo dentro del texto.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia las comillas invertidas por comillas simples (`'`), guarda y ejecuta. Debes ver: `${cantidad} x ${producto} = ${cantidad * precio}`, letra por letra, sin reemplazar nada. Vuelve a las comillas invertidas y sale otra vez `3 x Pan de bono = 7500`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia las comillas invertidas por comillas simples (`'`), guarda y ejecuta. Debes ver: `${cantidad} x ${producto} = ${cantidad * precio}`, letra por letra, sin reemplazar nada. Vuelve a las comillas invertidas y sale otra vez `3 x Pan de bono = 7500`.
 
 **Si no ves eso:** sale literalmente `Hola, ${cliente}` → usaste comillas simples (`'`) en vez de comillas invertidas (`` ` ``); cámbialas. Sale `SyntaxError` → abriste el texto con una comilla y lo cerraste con otra; usa la invertida al principio y al final.
 
@@ -190,16 +168,7 @@ Una **función** guarda unos pasos con nombre para usarlos muchas veces; recibe 
 js-arrow
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `=>` | Define una función corta sin escribir `function` | Sin la flecha junta (`= >` o `->`), Node marca `SyntaxError` |
-| Retorno implícito | Si el cuerpo es una sola expresión, se devuelve sin `return` | Con llaves `{ }` y sin `return`, la función devuelve `undefined` |
-| Paréntesis en los parámetros | Son obligatorios con varios parámetros o con valor por defecto | Sin ellos, Node no entiende dónde terminan los parámetros |
-
-
-Más ejemplos, de a un escalón:
+- **Retorno implícito:** si el cuerpo es una sola expresión, se devuelve sin `return`.
 
 **Ejemplo 1 · Una función flecha de una línea**
 
@@ -263,10 +232,9 @@ Sin dato, `nombre` toma `'invitado'`. Con dos o más parámetros, o con valor po
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `2975` y debajo `3570`.
-2. Guarda el ejemplo 3 y ejecuta. Debes ver: `Hola, invitado` y debajo `Hola, Ana`: sin dato se usó el valor por defecto.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita los paréntesis: `const saludar = nombre = 'invitado' => …`, guarda y ejecuta. Debes ver: `SyntaxError: Malformed arrow function parameter list`. Vuelve a poner `(nombre = 'invitado')` y sale otra vez `Hola, invitado`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita los paréntesis: `const saludar = nombre = 'invitado' => …`, guarda y ejecuta. Debes ver: `SyntaxError: Malformed arrow function parameter list`. Vuelve a poner `(nombre = 'invitado')` y sale otra vez `Hola, invitado`.
 
 **Si no ves eso:** sale `SyntaxError` en la línea de la flecha → escribiste `= >` con espacio o `->`; la flecha es `=>`, junta. En el ejemplo 3 falla por los paréntesis → con valor por defecto van obligatorios: `(nombre = 'invitado') =>`.
 
@@ -281,17 +249,6 @@ Un **arreglo** (array) es una lista de valores entre corchetes. Un **objeto** ag
 ```animacion
 js-arreglos
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `map` | Transforma cada elemento y devuelve un arreglo nuevo del mismo tamaño | Habría que recorrer con un `for` y armar la lista a mano |
-| `filter` / `find` | `filter` devuelve todos los que cumplen; `find`, solo el primero | Usar `filter` donde se quería uno solo obliga a escribir `[0]` |
-| Valor inicial de `reduce` (`0`) | Le dice a `reduce` desde qué número empieza a sumar | Sin el `0`, el primer acumulado es un objeto y el resultado sale como texto |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · map: el nombre de cada producto**
 
@@ -387,16 +344,7 @@ $ node ejemplo.js
 js-destructuring
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `{ }` a la izquierda del `=` | Saca propiedades de un objeto por su nombre | Habría que escribir `producto.nombre` y `producto.precio` en cada uso |
-| Renombrar (`nombre: titulo`) | Guarda el valor con otro nombre de variable | Dos objetos con la misma propiedad chocarían en el mismo nombre |
-| Valor por defecto (`precio = 0`) | Da un valor cuando la propiedad no viene | La variable queda en `undefined` y las cuentas dan `NaN` |
-
-
-Más ejemplos, de a un escalón:
+- **Renombrar (`nombre: titulo`):** guarda el valor con otro nombre de variable.
 
 **Ejemplo 1 · Sacar dos datos de un objeto**
 
@@ -476,17 +424,6 @@ Los tres puntos tienen dos usos. **Spread** (esparcir) copia los elementos de un
 ```animacion
 js-spread
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `...` al copiar | Copia los elementos o propiedades en un arreglo u objeto nuevo | Sin copia, cambiar la versión nueva también cambia la original |
-| Orden dentro del objeto | Lo que se escribe después reemplaza a lo de antes | Poner el cambio antes del spread hace que se pierda |
-| `...resto` al desarmar | Junta en un arreglo todo lo que sobra | Habría que sacar cada elemento uno por uno |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Copiar una lista y agregar algo**
 
@@ -572,17 +509,6 @@ Pan de bono
 js-optional
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `?.` | Lee dentro de un valor solo si no es `null` ni `undefined` | Leer dentro de `null` detiene el programa con `TypeError` |
-| `??` | Da un valor de respaldo cuando lo de la izquierda es `null` o `undefined` | Se muestra `undefined` al usuario |
-| Usar los dos juntos | `?.` evita el error y `??` pone el texto de respaldo | `??` solo no basta: el error ocurre antes de llegar a él |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: leer dentro de null**
 
 Un pedido sin dirección, y el programa intenta leer la ciudad.
@@ -665,17 +591,6 @@ Un **módulo** es un archivo que comparte partes con `export`; otro las trae con
 ```animacion
 js-modulos
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `export` | Marca lo que un archivo comparte con los demás | Otro archivo no puede importar `conIva` |
-| `import … from './precios.js'` | Trae lo exportado; en Node la extensión `.js` es obligatoria | Sin `.js`, Node responde `ERR_MODULE_NOT_FOUND` |
-| `"type": "module"` en `package.json` | Le dice a Node desde el principio que los archivos usan `import`/`export` | Node tiene que adivinarlo y avisa con `MODULE_TYPELESS_PACKAGE_JSON` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Exportar en un archivo e importar en otro**
 
@@ -783,17 +698,6 @@ Algunas tareas tardan, como pedir datos a un servidor. Una **promesa** (Promise)
 js-async
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Promise` | Representa un resultado que llegará después | No habría forma de esperar una respuesta del servidor sin congelar la página |
-| `async` / `await` | Escriben el código asíncrono en orden, como si fuera normal | Sin `await`, se obtiene `Promise { <pending> }` en vez del valor |
-| `try` / `catch` | Atrapan el error de una promesa rechazada | El error sin atrapar detiene el programa |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una promesa que tarda un segundo**
 
 Un pedido de pan que llega un segundo después.
@@ -897,8 +801,6 @@ Si la promesa se rechaza, el programa salta al `catch`. `error.message` es el te
 **Si no ves eso:** en el paso 2 sale `Promise { <pending> }` → olvidaste el `await` antes de `pedirPan()`. Sale `SyntaxError` por `await` → la función no tiene `async`; escribe `const atender = async () => { … }`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng1-reduce

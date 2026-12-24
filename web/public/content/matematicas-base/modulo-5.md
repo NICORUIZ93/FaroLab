@@ -301,8 +301,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: cuad-raiz
 pregunta: Resuelve \(x^2-5x+6=0\). ¿Cuál es la raíz mayor?

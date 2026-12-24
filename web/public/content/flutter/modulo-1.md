@@ -22,14 +22,6 @@ Para actualizar un precio sin modificar el producto anterior añadimos **`copyWi
 fl01-const-copywith
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Campos `final` | Garantizan que un producto no cambia tras crearse | El compilador prohíbe usar `const Producto(...)` |
-| `const Producto(...)` | Crea instancia canónica en tiempo de compilación | Cada recarga asigna memoria nueva innecesariamente |
-| `copyWith(...)` | Clona manteniendo intactos los campos no especificados | Tendrías que reescribir todos los atributos a mano |
-
 **Archivo `modelo_producto.dart` en `~/labs/flutter/aurora-app`:**
 
 ```dart
@@ -105,14 +97,6 @@ flowchart LR
   Est --> F["Fallo(motivo)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `sealed class` | Restringe las subclases a este archivo para habilitar chequeo exhaustivo | El compilador no sabría si faltan variantes por cubrir |
-| `Listo(:final productos)` | Desestructura el campo directo dentro del `switch` | Obligaría a casts explícitos o variables intermedias |
-| Sin rama `default` | Fuerza error de compilación cuando agregas una nueva variante | Un estado nuevo caería en silencio dentro de `default` |
-
 **Archivo `estados_sellados.dart`:**
 
 ```dart
@@ -161,8 +145,9 @@ Error al cargar: Sin conexión con aurora-api
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart run estados_sellados.dart` y valida los tres estados impresos en orden.
-2. **Rompe y comprueba · 2 min:** añade `final class Vacio extends EstadoCatalogo {}` sin agregarla al `switch` y comprueba el error de exhaustividad del compilador de Dart.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** añade `final class Vacio extends EstadoCatalogo {}` sin agregarla al `switch` y comprueba el error de exhaustividad del compilador de Dart.
 
 ---
 
@@ -179,14 +164,6 @@ Marcando la función como **`async`** y esperando con **`await`**, el programa c
 ```animacion
 fl01-future-async
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Future<List<String>>` | Representa un resultado que llegará después sin bloquear | Congelaría la UI esperando I/O |
-| `await` | Desenvuelve el resultado real dentro de un bloque `async` | Imprime `Instance of 'Future<...>'` en vez de los datos |
-| `try / catch` | Atrapa excepciones asíncronas para mostrar un respaldo amigable | Excepción no capturada termina la app o rompe la pantalla |
 
 **Archivo `catalogo_async.dart`:**
 
@@ -231,8 +208,9 @@ dart run catalogo_async.dart
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart run catalogo_async.dart` y confirma que primero llegan los 3 SKUs y luego se captura el timeout sin abortar la ejecución.
-2. **Rompe y comprueba · 2 min:** quita temporalmente `await` en `final items = await consultarCatalogo();` y observa `Instance of 'Future<List<String>>'`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita temporalmente `await` en `final items = await consultarCatalogo();` y observa `Instance of 'Future<List<String>>'`.
 
 ---
 
@@ -249,14 +227,6 @@ Todo árbol visual necesita un widget raíz **`MaterialApp`** (navegación, idio
 ```animacion
 fl01-primera-app-scaffold
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `material_ui/material_ui.dart` | Import Material 3 vigente en Flutter 3.50 sin advertencias en analyze | `flutter/material.dart` arroja `deprecated_member_use` |
-| `MaterialApp` | Provee `Directionality`, `MediaQuery`, tema y enrutador base | Lanzaría `No Directionality widget found` con un `Text` |
-| `Scaffold` | Estructura barra superior (`appBar`), cuerpo (`body`) y lienzo Material | Los widgets Material quedan sin superficie ni tipografía coherente |
 
 **`lib/main.dart` mínimo de arranque en `aurora_app`:**
 
@@ -329,16 +299,14 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-1. Crea `aurora_app`, sustituye `lib/main.dart`, ejecuta `flutter analyze && flutter test` y confirma `No issues found!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` (o `-d macos`), cambia el título `'Tienda Aurora'` por `'Aurora Café'`, guarda el archivo y presiona **`r` (Hot Reload)** en la terminal para ver la pantalla actualizada sin reiniciar el estado.
-3. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` (o `-d macos`), cambia el título `'Tienda Aurora'` por `'Aurora Café'`, guarda el archivo y presiona **`r` (Hot Reload)** en la terminal para ver la pantalla actualizada sin reiniciar el estado.
+2. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.
 
 ![Captura real de aurora_app corriendo en navegador con AppBar y tarjetas Material 3](./figures/01-aurora-catalogo-movil.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl1-await

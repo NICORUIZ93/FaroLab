@@ -36,7 +36,6 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 - Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
 - Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -114,8 +113,6 @@ Un alumno escribió \(a_0 = 0\) para un tren de pulsos que vale \(+5\,\text{V}\)
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 3.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-cuadrada

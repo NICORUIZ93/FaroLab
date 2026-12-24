@@ -31,14 +31,6 @@ flowchart LR
   Dart["Código Dart"] -->|"dart:ffi (calloc + free)"| C["Heap nativo C (ffi 2.2.0)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Isolate.run(() { ... })` | Ejecuta trabajo puntual de CPU (>16 ms) en otro núcleo y se autodestruye | El parseo masivo de JSON congela animaciones y gestos en UI |
-| `Map<String, dynamic>.from(e as Map)` | Normaliza cada elemento antes de llamar `ProductoModelo.fromJson` | Tipos de mapa genéricos sin parametrizar fallan en `strict-casts` |
-| Sin captura de `BuildContext` | Solo datos transferibles pueden cruzar la frontera entre isolates | Capturar widgets o sockets lanza `Invalid argument in isolate message` |
-
 **Decodificación paralela en `lib/core/parser_catalogo_isolate.dart`:**
 
 ```dart
@@ -68,8 +60,9 @@ No issues found! (ran in 1.8s)
 
 #### Comprueba que funciona
 
-1. Implementa `parsearCatalogoEnSegundoPlano` en `lib/core/parser_catalogo_isolate.dart` reutilizando `ProductoModelo.fromJson`.
-2. **Rompe y comprueba · 2 min:** intenta capturar un `ReceivePort` externo o un `Socket` dentro del closure de `Isolate.run` y comprueba el error inmediato en ejecución por objeto no transferible.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** intenta capturar un `ReceivePort` externo o un `Socket` dentro del closure de `Isolate.run` y comprueba el error inmediato en ejecución por objeto no transferible.
 
 ---
 
@@ -86,14 +79,6 @@ Cerrar siempre **`puertoRespuesta.close()`** y ejecutar **`isolate.kill(priority
 ```animacion
 fl15-isolate-spawn
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Isolate.spawn(_puntoEntradaWorker, ...)` | Inicia un isolate con función de nivel superior o `static` | Métodos de instancia no pueden ser punto de entrada del worker |
-| `ReceivePort` / `SendPort` | Establecen el *handshake* y el canal de respuesta por solicitud | El isolate principal no sabe a qué buzón enviar las tareas |
-| `finally { close(); kill(); }` | Garantiza liberación inmediata tras recibir el resultado o fallar | Puertos abiertos impiden finalizar tests y dejan isolates zombis |
 
 **Worker bidireccional en `lib/core/parser_catalogo_isolate.dart`:**
 
@@ -157,14 +142,6 @@ El recolector de basura de Dart **no gestiona memoria nativa**: todo bloque rese
 fl15-dart-ffi-calloc
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `import 'dart:ffi' as ffi;` | Expone tipos nativos (`Int32`, `Pointer`) sin colisión de nombres | No puedes describir estructuras ni firmas binarias C en Dart |
-| `calloc<ffi.Int32>(2)` (`ffi 2.2.0`) | Reserva y limpia a cero un arreglo contiguo en el heap nativo C | Sin reservar memoria nativa no puedes pasar punteros a librerías C |
-| `finally { calloc.free(puntero); }` | Libera el puntero nativo incluso si ocurre una excepción previa | Fugas crecientes de RAM invisibles para el Garbage Collector |
-
 **Reserva y liberación segura en `sumarEnMemoriaNativaFfi`:**
 
 ```dart
@@ -213,13 +190,6 @@ Usa el **Frame Rendering Chart** y **CPU Profiler** de Flutter DevTools para ide
 fl15-fps-cpu
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `flutter run --profile` | Compila AOT manteniendo observabilidad de DevTools sin sobrecarga Debug | Optimizas cuellos de botella ficticios que no existen en producción |
-| Presupuesto `16.6 ms` / `8.3 ms` | Límite estricto por cuadro para UI y rasterizado sin saltos visuales | Cualquier cálculo síncrono mayor provoca barras rojas en DevTools |
-| Suite `aurora_m15_isolates_ffi_test.dart` | Comprueba 2 000 objetos en isolate, worker y `calloc`/`free` en CI | Regresiones en puertos o FFI pasan inadvertidas sin probar en conjunto |
 
 <details>
 <summary>Red de seguridad: lib/core/parser_catalogo_isolate.dart y test/aurora_m15_isolates_ffi_test.dart completos</summary>
@@ -320,13 +290,11 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m15_isolates
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m15_isolates_ffi_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** pasa una cadena JSON corrupta (`'{invalido'`) a `parsearCatalogoEnSegundoPlano` y observa cómo la excepción `FormatException` se propaga limpiamente de vuelta al `Future` del isolate principal sin colgar la aplicación.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Rompe y comprueba · 2 min:** pasa una cadena JSON corrupta (`'{invalido'`) a `parsearCatalogoEnSegundoPlano` y observa cómo la excepción `FormatException` se propaga limpiamente de vuelta al `Future` del isolate principal sin colgar la aplicación.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl15-isolate

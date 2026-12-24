@@ -30,14 +30,6 @@ flowchart LR
   Build -->|"Sale de pantalla"| Disp["dispose() · libera controllers"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `initState()` | Inicializa valores dependientes de `widget` una sola vez | Reinicializar dentro de `build()` borraría ediciones en cada repintado |
-| `dispose()` | Libera controladores nativos y listeners al cerrar el widget | Fugas de memoria y listeners disparándose tras desmontar la vista |
-| `super.dispose()` al final | Completa la limpieza de la clase base `State` tras limpiar tus campos | Advertencias o aserciones en tiempo de prueba al desmontar |
-
 **Ciclo de vida real en `SelectorCantidad` y `NuevoProductoScreen`:**
 
 ```dart
@@ -73,8 +65,9 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-1. Verifica que todos los `TextEditingController` de `NuevoProductoScreen` se cierran dentro de `dispose()`.
-2. **Rompe y comprueba · 2 min:** asigna `_cantidad = widget.inicial;` directamente al inicio de `build()` en lugar de `initState()` y comprueba que al incrementar siempre vuelve al valor inicial.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** asigna `_cantidad = widget.inicial;` directamente al inicio de `build()` en lugar de `initState()` y comprueba que al incrementar siempre vuelve al valor inicial.
 
 ---
 
@@ -91,14 +84,6 @@ Para probar interacciones sin abrir emuladores lentos usamos **`WidgetTester`**:
 ```animacion
 fl03-selector-setstate
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `.clamp(1, 10)` | Acota unidades en un paso evitando cero o desbordes | Tendrías `if` separados susceptibles a olvidos en `-1` o `+1` |
-| `setState(() => ...)` | Marca el widget como sucio para repintar solo su subárbol | El número mostrado en pantalla queda congelado aunque cambie `_cantidad` |
-| `tooltip: 'Aumentar'` | Aporta accesibilidad en lectores de pantalla y selectores limpios en tests | Tests ambiguos cuando existen varios `Icons.add` en la misma vista |
 
 **Archivo completo en `Red de seguridad` — `lib/widgets/selector_cantidad.dart`:**
 
@@ -175,8 +160,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "SelectorCa
 
 #### Comprueba que funciona
 
-1. Crea `lib/widgets/selector_cantidad.dart` y ejecuta `flutter test --plain-name "SelectorCantidad"`.
-2. **Rompe y comprueba · 2 min:** modifica `_actualizar` para asignar `_cantidad = nueva;` fuera de `setState(...)` y verifica que el test falla porque el texto `2` nunca aparece en pantalla.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** modifica `_actualizar` para asignar `_cantidad = nueva;` fuera de `setState(...)` y verifica que el test falla porque el texto `2` nunca aparece en pantalla.
 
 ---
 
@@ -193,14 +179,6 @@ Al llamar `_formKey.currentState?.validate()`, Flutter ejecuta cada función `va
 ```animacion
 fl03-form-globalkey
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `GlobalKey<FormState>` | Permite disparar validación conjunta desde el botón Guardar | Tendrías que validar manualmente cada controlador uno por uno |
-| `TextFormField(validator: ...)` | Muestra feedback visual automático bajo el campo inválido | Aceptaría SKU vacío o precios negativos hasta fallar al parsear |
-| `int.tryParse` en el validador | Verifica enteros sin lanzar excepción en letras vacías o texto | `int.parse` rompería la UI en medio de la validación |
 
 **Archivo completo en `Red de seguridad` — `lib/screens/nuevo_producto_screen.dart`:**
 
@@ -321,13 +299,6 @@ Aún más importante: **`totalCentavos` nunca se guarda como campo mutable**; se
 fl03-lifting-state
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `_unidadesSeleccionadas` en `CatalogoScreen` | Única fuente de verdad compartida con el resumen | El subtotal quedaría ciego a los taps sobre `+` y `-` |
-| `totalCentavos = precio * _unidades` | Dato derivado puro calculado en `build()` | Guardar un `_total` aparte se desincroniza al tocar otro producto |
-| Test integral `aurora_m1_m3_test.dart` | Verifica M1, M2 y M3 completos en segundos con SDK real | Cambios futuros romperían overflow, LayoutBuilder o Form sin aviso |
 
 <details>
 <summary>Red de seguridad: lib/screens/catalogo_screen.dart, lib/main.dart y test/aurora_m1_m3_test.dart completos</summary>
@@ -590,16 +561,14 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter analyze && flutter test` y confirma `No issues found!` y `00:00 +5: All tests passed!`.
-2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, pulsa `+` en la barra inferior varias veces, abre `+ Nuevo producto`, intenta guardar vacío para ver las validaciones rojas en pantalla y luego agrega un producto real.
-3. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, pulsa `+` en la barra inferior varias veces, abre `+ Nuevo producto`, intenta guardar vacío para ver las validaciones rojas en pantalla y luego agrega un producto real.
+2. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.
 
 ![Captura real del formulario NuevoProductoScreen renderizado en Flutter Material 3](./figures/03-aurora-formulario-nuevo.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl3-setstate

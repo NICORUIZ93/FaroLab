@@ -250,8 +250,6 @@ Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm10-cron
 pregunta: ¿Cuántos campos de tiempo tiene una línea cron clásica (antes del comando)?

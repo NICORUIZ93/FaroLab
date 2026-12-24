@@ -22,14 +22,6 @@ El estado actual deja de almacenarse y pasa a **calcularse**: se empieza vacío 
 ms20-event-sourcing
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Log append-only de eventos | Es la fuente de verdad; conserva toda la historia | Vuelves al UPDATE destructivo, sin auditoría |
-| `sealed interface Evento` | Cierra el conjunto de eventos posibles | El `switch` de `aplicar` deja de ser exhaustivo |
-| `aplicar(estado, evento)` (fold) | Reconstruye el estado plegando el log | No puedes derivar el estado actual desde los eventos |
-
 **Ejecución real (plegando el log de 3 eventos):**
 
 ```bash
@@ -90,11 +82,12 @@ paso: Se aplican los 3 eventos en orden. Respuesta: 3.
 
 ```practica
 id: ms20-corregir
-pregunta: En Event Sourcing, para corregir un pedido que quedó mal, ¿se modifica el evento viejo o se agrega un evento nuevo compensatorio?
-texto: se agrega un evento nuevo
-texto: agregar un evento nuevo
-texto: evento nuevo
-texto: evento compensatorio
+pregunta: En Event Sourcing, un pedido quedó mal registrado. ¿Cómo se corrige?
+opciones:
+- Se edita el evento viejo
+- Se borra el evento viejo
+- [x] Se agrega un evento nuevo que lo corrige
+- Se borra el pedido completo
 paso: El log es append-only: los eventos del pasado son inmutables.
 paso: La corrección se hace agregando un evento compensatorio, nunca reescribiendo el pasado.
 ```

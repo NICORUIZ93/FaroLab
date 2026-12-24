@@ -37,8 +37,6 @@ flowchart LR
 cc11-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El proyecto Gradle con el dominio adentro**
 
 Crea la carpeta `reparto-nucleo` con `settings.gradle`, `build.gradle` y el wrapper de Gradle (copia `gradlew`, `gradlew.bat` y la carpeta `gradle/` del proyecto del capítulo 6, o ejecuta `gradle wrapper` si tienes Gradle instalado). Luego copia los siete archivos del dominio del capítulo 10 a `src/main/java/co/reparto/pedidos/domain/`, sin cambiarles nada.
@@ -91,12 +89,12 @@ src/main/java/co/reparto/pedidos/domain/ReglaDeNegocioException.java
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Antes de crear el proyecto, en la carpeta `dominio` del capítulo 10 ejecuta `java Main.java`. Debes ver: las dos líneas del último ejemplo, empezando por `No existe el pedido 00000000-0000-0000-0000-000000000001`.
-2. En `reparto-nucleo`, con `settings.gradle`, `build.gradle`, el wrapper y los siete archivos del dominio en `src/main/java/co/reparto/pedidos/domain/`, ejecuta `./gradlew build`. Debes ver: `BUILD SUCCESSFUL`.
-3. Ejecuta `find src -name "*.java" | sort` (en Windows, `dir /s /b src\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`, todos bajo `src/main/java/co/reparto/pedidos/domain/`.
+2. Ejecuta `find src -name "*.java" | sort` (en Windows, `dir /s /b src\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`, todos bajo `src/main/java/co/reparto/pedidos/domain/`.
 
 **Si no ves eso:** si `./gradlew` no existe, falta copiar `gradlew`, `gradlew.bat` y la carpeta `gradle/` del capítulo 6. Si el build dice `package co.reparto.pedidos.domain does not exist` o similar, los archivos quedaron en `src/main/java/` sin las carpetas del paquete → crea `co/reparto/pedidos/domain/` y muévelos ahí.
-
 
 ### Tema 2: Comandos: CrearPedidoCommand · Básico · 10 min
 
@@ -113,8 +111,6 @@ src/main/java/co/reparto/pedidos/domain/ReglaDeNegocioException.java
 ```animacion
 cc11-comando
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un comando con los datos del pedido**
 
@@ -218,11 +214,11 @@ El comando se crea sin quejarse: solo transporta datos. Las reglas (calle obliga
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega el plugin `application` a `build.gradle`, guarda `CrearPedidoCommand.java` y `RepartoConsola.java` en sus rutas y ejecuta `./gradlew -q run`. Debes ver: `CrearPedidoCommand[cliente=Ana Gómez, calle=Calle 80 # 15-20, ciudad=Bogotá, pesoKg=2]` y `Cliente: Ana Gómez, peso: 2 kg`.
-2. Cambia `RepartoConsola.java` por el del ejemplo 2 y ejecuta. Debes ver: `CrearPedidoCommand[cliente=Luis Peña, calle=   , ciudad=Bogotá, pesoKg=51]`, sin ningún error. El comando solo transporta datos.
 
 **Si no ves eso:** si Gradle dice `Task 'run' not found`, falta el plugin `application` en `build.gradle`. Si dice que no encuentra la clase principal, el `mainClass` de `build.gradle` no coincide con el paquete y el nombre de `RepartoConsola` → copia esa línea del ejemplo.
-
 
 ### Tema 3: Puertos de entrada (casos de uso): CrearPedidoUseCase y PedidoService · Básico · 15 min
 
@@ -239,8 +235,6 @@ El comando se crea sin quejarse: solo transporta datos. Las reglas (calle obliga
 ```animacion
 cc11-caso-de-uso
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El caso de uso y su servicio**
 
@@ -368,11 +362,11 @@ El servicio no repite la regla del peso: arma el `Pedido` y el dominio la revisa
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoCreado.java`, `CrearPedidoUseCase.java`, `PedidoService.java` y la nueva `RepartoConsola.java`, y ejecuta `./gradlew -q run`. Debes ver: una línea `Pedido <un id>, tarifa $9.000`. El id cambia en cada ejecución; la tarifa no.
-2. Cambia `RepartoConsola.java` por el del ejemplo 2 y ejecuta. Debes ver: la línea del pedido y `Rechazado: El peso debe estar entre 1 y 50 kg: 51`.
 
 **Si no ves eso:** si sale `cannot find symbol` con `CrearPedidoCommand`, falta su `import` en el servicio o en la consola → el paquete es `co.reparto.pedidos.application.port.in`. Si el pedido de 51 kg termina con una traza en vez de `Rechazado:`, falta el `catch (ReglaDeNegocioException error)` en la consola.
-
 
 ### Tema 4: Puertos de salida: PedidoRepository y el adaptador en memoria · Básico · 15 min
 
@@ -389,8 +383,6 @@ El servicio no repite la regla del peso: arma el `Pedido` y el dominio la revisa
 ```animacion
 cc11-repositorio
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Guardar el pedido por el puerto**
 
@@ -576,11 +568,11 @@ Rechazado: El peso debe estar entre 1 y 50 kg: 51
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoRepository.java`, `PedidoRepositoryEnMemoria.java`, el nuevo `PedidoService.java` y la consola del ejemplo 1, y ejecuta `./gradlew -q run`. Debes ver: `Pedido <un id>, tarifa $9.000`, `¿Quedó guardado? true` y la línea `Rechazado:` del pedido de 51 kg.
-2. Cambia la consola por la del ejemplo 2 y ejecuta. Debes ver: además, `Buscar un id inventado: Optional.empty`.
 
 **Si no ves eso:** si sale `¿Quedó guardado? false`, el servicio crea el pedido pero no llama a `repositorio.guardar(pedido)` → revisa `crear` en `PedidoService`. Si sale `constructor PedidoService in class PedidoService cannot be applied`, la consola crea el servicio sin pasarle el repositorio.
-
 
 ### Tema 5: Puertos de salida: el Notificador · Básico · 10 min
 
@@ -597,8 +589,6 @@ Rechazado: El peso debe estar entre 1 y 50 kg: 51
 ```animacion
 cc11-notificador
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El puerto Notificador y su adaptador de consola**
 
@@ -726,7 +716,6 @@ La salida no tiene ningún aviso, y es lo esperado: Reparto avisa al cliente cua
 
 **Si no ves eso:** si sale `constructor PedidoService in class PedidoService cannot be applied to given types`, la consola sigue pasando un solo parámetro → el servicio ahora recibe el repositorio y el notificador. Si aparece un `Aviso para`, llamaste a `avisar` dentro de `crear`, y en este capítulo no va ahí.
 
-
 ### Tema 6: La primera prueba con JUnit · Intermedio · 20 min
 
 #### Explicación
@@ -742,8 +731,6 @@ La salida no tiene ningún aviso, y es lo esperado: Reparto avisa al cliente cua
 ```animacion
 cc11-prueba
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La primera prueba del caso de uso**
 
@@ -911,12 +898,9 @@ La salida dice qué prueba falló, qué esperaba (`$8.000`), qué recibió (`$9.
 
 #### Comprueba que funciona
 
-1. Cambia `build.gradle` por el del ejemplo 1, guarda `PedidoServiceTest.java` en `src/test/java/co/reparto/pedidos/application/service/` y ejecuta `./gradlew test`. Debes ver: `PedidoServiceTest > crearGuardaElPedidoYDevuelveSuTarifa() PASSED`.
-2. Cambia la prueba por la del ejemplo 2 y ejecuta. Debes ver: `noSeCreaUnPedidoDeMasDe50Kilos() PASSED` y la anterior también en `PASSED`.
-3. Cambia `Dinero.pesos(9_000)` por `Dinero.pesos(8_000)` y ejecuta. Debes ver: `crearGuardaElPedidoYDevuelveSuTarifa() FAILED`, `expected: $8.000` y `but was: $9.000`. Vuelve a poner `9_000` y ejecuta: las dos deben quedar en `PASSED`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, el `build.gradle` no tiene las líneas de JUnit → cópialo completo del ejemplo 1. Si la prueba en rojo del mensaje de 51 kg dice que el mensaje no coincide, copia el texto exacto del dominio, con la misma tilde y los mismos dos puntos.
-
 
 ### Tema 7: El error más común: un puerto sin adaptador · Básico · 10 min
 
@@ -933,8 +917,6 @@ La salida dice qué prueba falló, qué esperaba (`$8.000`), qué recibió (`$9.
 ```animacion
 cc11-error-null
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un puerto sin adaptador**
 
@@ -1018,8 +1000,6 @@ Así queda el proyecto del capítulo: el dominio, un puerto de entrada con su se
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc11-puerto-sin

@@ -31,14 +31,6 @@ flowchart LR
   Flavor --> DI["GetIt.instance (Service Locator)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `applicationIdSuffix '.staging'` | Identificador único en sistema operativo por ambiente | Android/iOS niega instalar pruebas encima de producción (o borra datos locales) |
-| `resValue "string", "app_name"` | Cambia el título visible bajo el icono (`Aurora Dev` vs `Aurora`) | El tester no distingue qué compilación está probando en su móvil |
-| `FlavorConfig.desdeNombre(...)` | Resuelve URLs y banderas según `--flavor` / `--dart-define` | Compilar staging podría apuntar accidentalmente a la API real de cobros |
-
 **Configuración Gradle en `android/app/build.gradle.kts` y modelo `FlavorConfig`:**
 
 ```kotlin
@@ -91,14 +83,6 @@ Elegir el ciclo de vida correcto marca la diferencia: **`registerSingleton`** pa
 ```animacion
 fl23-get-it-registro
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `registerSingleton` | Registra valores ya creados disponibles desde el primer milisegundo | Instanciar configuración tarde dejaría dependencias sin endpoint |
-| `registerLazySingleton` | Crea la única instancia solo la primera vez que `sl<T>()` la pide | Reservar decenas de servicios al arrancar ralentiza el tiempo hasta el primer frame |
-| `registerFactory` | Entrega una instancia nueva en cada llamada (ideal para `PedidoBloc`) | Reutilizar un BLoC cerrado como singleton provoca `Cannot add new events after calling close` |
 
 **`lib/core/di/service_locator.dart` dentro de `aurora_app`:**
 
@@ -171,8 +155,9 @@ No issues found! (ran in 1.3s)
 
 #### Comprueba que funciona
 
-1. Implementa `service_locator.dart` observando que `RelojPedidoService` lee automáticamente el `apiBaseUrl` registrado previamente en `FlavorConfig`.
-2. **Rompe y comprueba · 2 min:** invierte el orden en un entorno de prueba resolviendo `sl<FlavorConfig>()` antes de registrarlo para observar el mensaje explícito `Object/factory with type FlavorConfig is not registered inside GetIt`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** invierte el orden en un entorno de prueba resolviendo `sl<FlavorConfig>()` antes de registrarlo para observar el mensaje explícito `Object/factory with type FlavorConfig is not registered inside GetIt`.
 
 ---
 
@@ -189,14 +174,6 @@ En cualquier proyecto con `get_it`, la regla de oro de testing es invocar **`awa
 ```animacion
 fl23-injectable-reset
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@lazySingleton` / `@Environment('prod')` | Genera registros `GetIt` por entorno vía `build_runner` | Decenas de líneas manuales olvidadas cuando alguien cambia un constructor |
-| `await sl.reset()` en `tearDown()` | Vacía por completo el contenedor entre ejecuciones de tests | Lanza `already registered` en el segundo test de la suite |
-| `identical(servicioA, servicioB)` | Confirma en prueba que el singleton realmente comparte instancia | Un cambio accidental a `registerFactory` duplicaría conexiones HTTP/SQLite |
 
 **Equivalencia declarativa `injectable` y suite verificada `test/aurora_m23_flavors_di_test.dart`:**
 
@@ -241,8 +218,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_flavors_
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m23_flavors_di_test.dart --reporter expanded` confirmando `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** duplica la línea `sl.registerSingleton<FlavorConfig>(...)` sin llamar a `await sl.reset()` y comprueba cómo `GetIt` protege el registro duplicado con `ArgumentError`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** duplica la línea `sl.registerSingleton<FlavorConfig>(...)` sin llamar a `await sl.reset()` y comprueba cómo `GetIt` protege el registro duplicado con `ArgumentError`.
 
 ---
 
@@ -298,10 +276,7 @@ No issues found! (ran in 1.7s)
 2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome --dart-define=APP_ENV=staging` abriendo `?modo=bootstrap` para comprobar en caliente cómo cambia `MaterialApp.router` entre entornos sin tocar el código fuente.
 3. **Rompe y comprueba · 2 min:** pasa un `--dart-define` con URL inválida en `test/aurora_m18_release_test.dart` y verifica cómo la puerta de CI detiene la publicación antes de llegar a Fastlane.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl22-flavors

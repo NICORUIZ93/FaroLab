@@ -31,13 +31,7 @@ flowchart LR
   Map <-->|"SeguimientoWsClient + Backoff"| WS["WebSocket (lat, lng)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `sealed class EstadoPermisoGps` | Cierra la jerarquía de estados GPS para `switch` exhaustivo en UI | Omitir `PermisoDenegadoPermanente` deja botones muertos o spinners eternos |
-| `class Coordenada` (`latitud`, `longitud`) | Desacopla coordenadas puras de Dart respecto a paquetes de mapas | Acoplas el dominio directamente a tipos internos de `flutter_map` |
-| `NSLocationWhenInUseUsageDescription` | Texto obligatorio en iOS y permiso fino/aproximado en Android | iOS cierra la app al instante al solicitar la ubicación |
+- **`NSLocationWhenInUseUsageDescription`:** texto obligatorio en iOS y permiso fino/aproximado en Android.
 
 **Modelo de permisos y coordenadas en `lib/mapa/estado_ubicacion.dart`:**
 
@@ -79,8 +73,9 @@ No issues found! (ran in 1.8s)
 
 #### Comprueba que funciona
 
-1. Crea `lib/mapa/estado_ubicacion.dart` dentro de `~/labs/flutter/aurora-app/aurora_app` con `EstadoPermisoGps` y `Coordenada`.
-2. **Rompe y comprueba · 2 min:** escribe una función con `switch (estado)` omitiendo `PermisoDenegadoPermanente` y observa cómo `flutter analyze` reporta de inmediato un error de patrón no exhaustivo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** escribe una función con `switch (estado)` omitiendo `PermisoDenegadoPermanente` y observa cómo `flutter analyze` reporta de inmediato un error de patrón no exhaustivo.
 
 ---
 
@@ -97,14 +92,6 @@ Configurar **`userAgentPackageName`** en `TileLayer` es obligatorio para identif
 ```animacion
 fl12-flutter-map
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `TileLayer(userAgentPackageName: ...)` | Identifica la app ante OpenStreetMap según su política de uso | El servidor bloquea las teselas y ves una cuadrícula vacía |
-| `MapOptions(initialCenter, initialZoom)` | Define el punto inicial y el nivel de acercamiento al abrir | El mapa abre centrado en `(0, 0)` sobre el océano Atlántico |
-| `MarkerLayer` + `Coordenada` | Convierte `Coordenada` del dominio en un `Marker` visual en mapa | No puedes mostrar al repartidor ni la tienda sobre el mapa |
 
 **Vista de seguimiento en `lib/mapa/mapa_entrega_page.dart`:**
 
@@ -160,8 +147,9 @@ No issues found! (ran in 2.4s)
 
 #### Comprueba que funciona
 
-1. Instala `flutter_map` y `latlong2`, crea `lib/mapa/mapa_entrega_page.dart` y verifica `flutter analyze` sin advertencias.
-2. **Rompe y comprueba · 2 min:** elimina `userAgentPackageName` de `TileLayer` y comprueba en la vista o logs cómo OpenStreetMap rechaza las descargas de teselas en dispositivos reales.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** elimina `userAgentPackageName` de `TileLayer` y comprueba en la vista o logs cómo OpenStreetMap rechaza las descargas de teselas en dispositivos reales.
 
 ---
 
@@ -178,14 +166,6 @@ En **`SeguimientoWsClient`**, envolver la lectura `await for (final trama in soc
 ```animacion
 fl12-websocket-reconexion
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Stream<Coordenada>` con `async*` | Emite coordenadas tipadas reactivamente conforme llegan del servidor | La UI recibe `dynamic` crudo o requiere callbacks manuales |
-| `backoff.reiniciar()` en cada trama | Restablece la espera de reconexión a `1 s` cuando el enlace responde | Tras una caída vieja, el siguiente corte esperaría `30 s` innecesariamente |
-| `finally { await socket.close(); }` | Cierra el WebSocket al salir del flujo o producirse una excepción | Se acumulan sockets abiertos en memoria en cada cambio de pantalla |
 
 **Cliente de streaming `lib/mapa/seguimiento_ws_client.dart`:**
 
@@ -251,13 +231,6 @@ Acotar ese cálculo con `math.min` a un **`techo` de 30 segundos** evita que tra
 fl12-backoff-techo
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `math.pow(2, _intentos)` | Espacia progresivamente los reintentos para proteger el backend | Reintentos fijos de `1 s` tumban el servidor tras un reinicio |
-| `math.min(calculadoMs, techo.inMilliseconds)` | Pone un tope máximo (`30 s`) a la espera entre intentos | Al intento 12 la app esperaría más de una hora en reconectar |
-| `HttpServer.bind` loopback en test | Prueba `WebSocketTransformer.upgrade` real sin servidores externos | No verificas deserialización ni reinicio de backoff en CI offline |
 
 <details>
 <summary>Red de seguridad: lib/mapa/estado_ubicacion.dart, lib/mapa/seguimiento_ws_client.dart y test/aurora_m12_mapa_ws_test.dart completos</summary>
@@ -406,14 +379,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m12_mapa_ws_test.dart --reporter expanded` y confirma `00:00 +2: All tests passed!`.
-2. **Prueba en caliente · 2 min:** corre `flutter run -d macos`, abre **Flutter DevTools → Network / Logging** y verifica el cierre ordenado de canales WebSocket tras navegar fuera de la pantalla o ejecutar **`R` (Hot Restart)**.
-3. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** corre `flutter run -d macos`, abre **Flutter DevTools → Network / Logging** y verifica el cierre ordenado de canales WebSocket tras navegar fuera de la pantalla o ejecutar **`R` (Hot Restart)**.
+2. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl12-websocket

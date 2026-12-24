@@ -78,15 +78,6 @@ verificando 127.0.0.1
 
 La versión segura rechaza la entrada con el `;` por no ser una IP, y con una IP válida funciona con normalidad. El segundo comando ya no tiene por dónde colarse.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `shell=True` | (el fallo) interpreta la entrada | Cualquier `;` o `$()` ejecuta código |
-| Lista blanca con regex | Acepta solo lo que debe ser | Entra texto inesperado |
-| Lista de argumentos | Ejecuta sin shell intermedia | La entrada se vuelve a interpretar |
-| `re.fullmatch` | Exige que **toda** la cadena encaje | Un prefijo válido cuela el resto |
-
 **Ejemplo 3 · Rompe y comprueba: el parche ingenuo no basta**
 
 ```bash
@@ -101,9 +92,9 @@ El parche que solo borra `;` deja pasar `$(...)`, que también ejecuta un comand
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `verificando 127.0.0.1` y, en una línea aparte, `COMPROMETIDO`.
-2. Ejecuta el Ejemplo 2. Debes ver: `entrada rechazada: no es una IP válida` y luego `verificando 127.0.0.1`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `verificando 127.0.0.1 IGUAL_COMPROMETIDO`, señal de que el parche ingenuo falló.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `verificando 127.0.0.1 IGUAL_COMPROMETIDO`, señal de que el parche ingenuo falló.
 
 **Si no ves eso:** si el Ejemplo 1 no muestra `COMPROMETIDO`, revisa que `ping_vulnerable` usa `shell=True`. Si el Ejemplo 3 no inyecta, confirma que el `$()` llegó literal (en el comando va escapado como `\$()`).
 
@@ -172,14 +163,7 @@ con la real: admin
 
 Con la consulta parametrizada, el mismo truco devuelve `None` (acceso denegado), y la contraseña real sí entra. El payload se trató como una contraseña literal, no como lógica.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Concatenar en el SQL | (el fallo) mezcla datos y consulta | El texto cambia la lógica |
-| Marcador `?` | Separa la consulta de los valores | Vuelve la inyección posible |
-| Pasar una tupla de valores | La base los trata como literales | Se interpretan como SQL |
-| `fetchone` | Devuelve la fila si hubo coincidencia | — |
+- **Marcador `?`:** separa la consulta de los valores.
 
 **Ejemplo 3 · Rompe y comprueba: mira el SQL que se arma**
 
@@ -195,9 +179,9 @@ Al imprimir la consulta concatenada se ve el problema: el `clave=''` se cierra y
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `entró como: admin`.
-2. Ejecuta el Ejemplo 2. Debes ver: `con el truco: None` y `con la real: admin`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver la consulta con `OR '1'='1'` dentro.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver la consulta con `OR '1'='1'` dentro.
 
 **Si no ves eso:** si el Ejemplo 1 devuelve `None`, revisa que `login_vulnerable` concatena y no usa parámetros. Si el Ejemplo 2 deja entrar el truco, confirma que `login_seguro` pasa la tupla `(usuario, clave)` como segundo argumento.
 
@@ -280,15 +264,6 @@ no estaba en el diccionario
 
 Una contraseña larga y sin palabras comunes no está en el diccionario, así que el ataque por lista no la encuentra. La fortaleza de la contraseña es la primera defensa.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Diccionario | La lista de claves comunes a probar | — |
-| Contraseña fuerte | No aparece en las listas filtradas | Se adivina en segundos |
-| Contador de fallos | Cuenta los intentos seguidos | La fuerza bruta no tiene freno |
-| Bloqueo por umbral | Detiene tras varios fallos | Se prueban miles por minuto |
-
 **Ejemplo 3 · Rompe y comprueba: el bloqueo detiene la fuerza bruta**
 
 ```bash
@@ -303,9 +278,9 @@ Tras tres fallos la cuenta queda `BLOQUEADO`, y el intento siguiente ni siquiera
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `contraseña adivinada en el intento 1: 123456`.
-2. Ejecuta el Ejemplo 2. Debes ver: `no estaba en el diccionario`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `['FALLO', 'FALLO', 'FALLO', 'BLOQUEADO', 'BLOQUEADO']`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `['FALLO', 'FALLO', 'FALLO', 'BLOQUEADO', 'BLOQUEADO']`.
 
 **Si no ves eso:** si la contraseña fuerte aparece como adivinada, revisa que no esté en el `DICCIONARIO`. Si el bloqueo no salta, confirma que `max_intentos` es 3 y que `probar` incrementa `self.fallos`.
 
@@ -313,13 +288,14 @@ Tras tres fallos la cuenta queda `BLOQUEADO`, y el intento siguiente ni siquiera
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: cy9-sqli
 pregunta: ¿Cuál es la defensa correcta contra la inyección SQL?
-texto: consultas parametrizadas
-texto: prepared statements
+opciones:
+- Borrar las comillas del texto
+- Ocultar los mensajes de error
+- [x] Consultas parametrizadas
+- Usar contraseñas largas
 pista: Nunca concatenar la entrada en el SQL.
 paso: Concatenar la entrada del usuario permite inyectar SQL.
 paso: Las consultas parametrizadas envían los datos aparte, no como código SQL.

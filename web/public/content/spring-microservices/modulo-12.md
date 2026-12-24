@@ -104,9 +104,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Observa el factory method `expandido(pedidoId, valorCentavos)`: rellena tanto `monto` como `valorCentavos` para que ningún consumidor v1 reciba `0`.
-2. Marca el campo antiguo con `@Deprecated` para que cualquier código nuevo vea la advertencia en el IDE.
-3. **Si no ves eso:** revisa también qué ocurre cuando un cliente v1 envía solo `monto` en un `POST`: en fase Expand el receptor acepta `valorCentavos != 0 ? valorCentavos : monto`.
+2. **Si no ves eso:** revisa también qué ocurre cuando un cliente v1 envía solo `monto` en un `POST`: en fase Expand el receptor acepta `valorCentavos != 0 ? valorCentavos : monto`.
 
 ---
 
@@ -138,9 +139,10 @@ curl -s http://localhost:8080/pedidos/expand/101
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el `curl` contra tu servidor corriendo. **Debes ver:** ambos campos `"monto": 18000` y `"valorCentavos": 18000` presentes en el mismo JSON.
-2. Verifica que un consumidor antiguo que solo lea `monto` y uno nuevo que solo lea `valorCentavos` obtienen exactamente `18000`.
-3. **Si no ves eso:** revisa que ningún filtro o vista JSON esté ocultando campos marcados como `@Deprecated`.
+2. **Si no ves eso:** revisa que ningún filtro o vista JSON esté ocultando campos marcados como `@Deprecated`.
 
 ---
 
@@ -267,10 +269,7 @@ curl -s http://localhost:8080/pedidos/expand/101
 
 **Para ir más allá:** consulta el artículo de Martin Fowler sobre [Parallel Change (Expand and Contract)](https://martinfowler.com/bliki/ParallelChange.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms12-expand

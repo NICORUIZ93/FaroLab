@@ -82,8 +82,6 @@ En el **Módulo 14** llevas la base a producción seria: **replicación** (copia
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm13-star
 pregunta: En un esquema estrella, la tabla central es…

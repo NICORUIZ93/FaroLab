@@ -71,16 +71,7 @@ fl12-rds
 
 ![Captura real: create-db-instance, espera a available y una sesión de psql que crea una tabla, inserta una fila y la consulta](./figures/m12-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Identificador | Nombre único de la instancia | No puedes referirte a ella |
-| Usuario y contraseña maestros | Entrada inicial a la base | Nadie puede conectarse |
-| `--db-name` | Crea la base de datos inicial | Hay que crearla a mano después |
-| `wait db-instance-available` | Espera a que esté lista | Te conectas antes de tiempo y falla |
-
-Más ejemplos, de a un escalón:
+- **Identificador:** nombre único de la instancia.
 
 **Ejemplo 1 · Pedir la instancia**
 
@@ -138,9 +129,10 @@ La base **rechaza** la contraseña incorrecta, como cualquier PostgreSQL.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Inserta una segunda fila en `pedidos` y comprueba con `select count(*)` que hay 2.
-2. Mira el estado de la instancia con `describe-db-instances`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si te conectas con un usuario que no existe (`-U nadie`). PostgreSQL responde con un error de autenticación y no entras. Compruébalo.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si te conectas con un usuario que no existe (`-U nadie`). PostgreSQL responde con un error de autenticación y no entras. Compruébalo.
 
 **Si no ves eso:** si `psql` dice «Connection refused», la instancia aún no está `available` o el Compose no publica los puertos 7001–7099 (revisa el archivo y haz `docker compose up -d` de nuevo); la primera vez, Docker descarga la imagen de PostgreSQL y puede tardar un par de minutos.
 
@@ -164,17 +156,6 @@ fl12-instantaneas
 ```
 
 ![Captura real: la instantánea guarda 1 fila; después se inserta otra y la instancia restaurada solo tiene 1; al parar la base no hay conexión y al arrancar los datos siguen](./figures/m12-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Instantánea | Punto al que volver | Un error en los datos es irreversible |
-| Restaurar a instancia nueva | Recuperas sin tocar la original | Pisarías datos buenos |
-| `stop` / `start` | No pagar por una base que no usas | Dejarías la base encendida siempre |
-| Instantánea final | Último respaldo antes de borrar | Borrar por error sería definitivo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una instantánea**
 
@@ -257,9 +238,9 @@ for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInsta
 
 #### Comprueba que funciona
 
-1. Crea una instantánea llamada `martes` y comprueba que aparece en la lista (con una instancia nueva; la del ejemplo ya se borró).
-2. Restaura `martes` en una instancia nueva y consulta sus datos.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si borras una instancia **sin** `--skip-final-snapshot` ni `--final-db-snapshot-identifier`. En AWS real **te lo impediría**; Floci es permisivo y la borra **sin guardar ninguna instantánea final**. Compruébalo con `describe-db-snapshots`: no queda nada. Por eso, en AWS real, pide siempre la instantánea final salvo que la base sea de pruebas.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si borras una instancia **sin** `--skip-final-snapshot` ni `--final-db-snapshot-identifier`. En AWS real **te lo impediría**; Floci es permisivo y la borra **sin guardar ninguna instantánea final**. Compruébalo con `describe-db-snapshots`: no queda nada. Por eso, en AWS real, pide siempre la instantánea final salvo que la base sea de pruebas.
 
 **Si no ves eso:** si `wait db-snapshot-available` o `restore` fallan, comprueba que el identificador de la instantánea está bien escrito; si `psql` no conecta tras `start`, espera unos segundos más (el bucle `for` reintenta).
 
@@ -283,17 +264,6 @@ fl12-redis
 ```
 
 ![Captura real: se crea el clúster, redis-cli guarda y lee una clave, un dato con caducidad muestra su TTL y INCR cuenta visitas](./figures/m12-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clúster de caché | El servidor Redis administrado | No hay dónde guardar en memoria |
-| `SET` / `GET` | Guardar y leer rápido | No hay caché |
-| TTL / `SETEX` | Caducidad automática | La caché sirve datos viejos para siempre |
-| `INCR` | Contador atómico | Dos usuarios a la vez pisan la cuenta |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el clúster**
 
@@ -370,9 +340,10 @@ for i in $(seq 30); do n=$(aws elasticache describe-cache-clusters --query 'leng
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea el clúster `cache2`, guarda `usuario:1` con el valor `ana` y léelo.
-2. Guarda una clave con `SETEX` de 2 segundos, espera 3 y comprueba que `GET` devuelve vacío.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con `redis-cli` si el clúster está **borrado**. No conecta (`Connection refused` o `Connection reset`) y los datos desaparecieron con él: una caché **no es una base de datos**, no guarda nada importante. Compruébalo tras `delete-cache-cluster`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con `redis-cli` si el clúster está **borrado**. No conecta (`Connection refused` o `Connection reset`) y los datos desaparecieron con él: una caché **no es una base de datos**, no guarda nada importante. Compruébalo tras `delete-cache-cluster`.
 
 **Si no ves eso:** si `redis-cli` no conecta, el clúster no está `available` o el Compose no publica los puertos 6379–6399; si el puerto no es 6379, mira el valor de `Endpoint.Port` en `describe-cache-clusters`.
 
@@ -395,17 +366,6 @@ fl12-cache-aside
 ```
 
 ![Captura real: la primera búsqueda lee la base de datos y llena la caché; la segunda responde desde la caché; tras cambiar la base, la caché sigue con el valor viejo hasta invalidarla](./figures/m12-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Mirar primero la caché | Evitar la consulta lenta | Cada petición golpea la base de datos |
-| Guardar tras un miss | La próxima vez será un hit | La caché nunca se llena |
-| TTL | Limitar cuánto dura un dato viejo | Datos desactualizados indefinidamente |
-| Invalidar al cambiar | Evitar datos viejos tras un cambio | La caché miente hasta que caduque |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Preparar la base y la caché**
 
@@ -502,10 +462,7 @@ for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInsta
 
 **Para ir más allá:** [Guía de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) · [Instantáneas de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html) · [Guía de ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) · [Estrategias de caché](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl12-rds

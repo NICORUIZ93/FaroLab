@@ -26,8 +26,6 @@ Primero ves el código de error ignorado. Después el método lanza una excepci�
 cc04-excepciones
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El código de error que nadie revisa**
 
 `registrarEnvio` devuelve `-1` si el peso no es válido. `main` no lo revisa.
@@ -149,8 +147,6 @@ Se crea la clase de la excepción con un constructor que recibe los datos, se la
 cc04-propias
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La excepción propia**
 
 `PesoExcedidoException` nombra el problema y arma el mensaje con el pedido, el peso y el máximo.
@@ -239,11 +235,9 @@ Otros errores (un `NullPointerException`, por ejemplo) no entran en ese `catch`:
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `P-104 despachado en moto` y después `Exception in thread "main" PesoExcedidoException: El pedido P-105 pesa 80 kg y el máximo es 50 kg`.
-2. Cambia por el ejemplo 2, que atrapa solo `PesoExcedidoException`, y ejecuta. Debes ver: `P-104 despachado en moto` y `El pedido P-105 pesa 80 kg y el máximo es 50 kg. Va en camión.`, sin traza.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el compilador dice que no encuentra `PesoExcedidoException`, falta la clase al principio del archivo → cópiala arriba de `Reparto`. Si el mensaje sale vacío (`null`), el constructor de la excepción no le pasa el texto a `super(...)`.
-
 
 ### Tema 3: No devolver null: Optional · Intermedio · 20 min
 
@@ -260,8 +254,6 @@ El método devuelve `Optional<Conductor>`. Quien lo llama usa `map` para transfo
 ```animacion
 cc04-optional
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El null que estalla**
 
@@ -395,8 +387,6 @@ Se agrega `Objects.requireNonNull` al constructor compacto del record, para cada
 cc04-no-pasar-null
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El null que falla lejos**
 
 Se crea una entrega sin dirección. Crearla funciona; el error aparece después, al usar la dirección.
@@ -518,8 +508,6 @@ Primero ves el recurso que queda abierto. Después lo abres dentro de los parén
 cc04-try-with-resources
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El recurso que queda abierto**
 
 `RegistroDeRuta` imprime cuándo se abre y cuándo se cierra. La segunda anotación está vacía y lanza una excepción antes de `close()`.
@@ -638,8 +626,6 @@ Se arma el mensaje con `formatted` y los datos del caso. Si envuelves otra excep
 ```animacion
 cc04-mensajes
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: «Error»**
 
@@ -764,8 +750,6 @@ Primero ves el cobro equivocado. Después el arreglo: atrapar solo si sabes qué
 cc04-catch-vacio
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: un catch vacío**
 
 `leerKilos` recibe «3,5» (con coma), que no es un número entero. El `catch` no hace nada y el método devuelve 0.
@@ -845,8 +829,6 @@ La línea «Tarifa» ya no sale. Para encontrar `catch` vacíos en tu proyecto, 
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc4-null

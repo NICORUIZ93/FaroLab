@@ -169,8 +169,6 @@ En el **Módulo 2** conectas este servicio a **MongoDB**: modelas los pedidos co
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa1-express
 pregunta: ¿Qué framework de Node se usa para el servidor HTTP tipado?

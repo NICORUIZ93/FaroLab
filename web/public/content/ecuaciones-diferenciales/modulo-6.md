@@ -129,8 +129,6 @@ Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polin
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: edo6-forma
 pregunta: Por coeficientes indeterminados, para \(y''+y=3x\) la forma de la solución particular \(y_p\) es...

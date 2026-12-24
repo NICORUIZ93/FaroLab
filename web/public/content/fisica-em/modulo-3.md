@@ -234,8 +234,6 @@ Empiezan en la **página 121 del PDF**; respuestas de los impares desde la **378
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: em-carga
 pregunta: Un capacitor \(C=2\ \mu\text{F}\) a \(V=10\ \text{V}\). ¿Carga almacenada \(Q\) en \(\mu\text{C}\)?

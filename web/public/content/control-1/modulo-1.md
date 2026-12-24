@@ -195,8 +195,6 @@ y(\infty) &= 5 \quad (\text{coincide con }G(0)=10/2=5)
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m1-dc
 pregunta: Un sistema cumple \(\dot y + 3y = 6u\), con función de transferencia \(G(s)=\dfrac{6}{s+3}\). ¿Cuál es su ganancia en continua \(G(0)\)?

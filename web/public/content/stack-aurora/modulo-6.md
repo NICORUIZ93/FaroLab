@@ -127,8 +127,6 @@ En el **Módulo 7** aseguras todo esto con **pruebas automáticas**: tests que v
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa6-idem
 pregunta: Con una clave de idempotencia, si el usuario da doble clic en Pagar, ¿cuántos cobros reales se crean?

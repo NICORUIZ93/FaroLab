@@ -314,8 +314,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: mat-vec
 pregunta: Para \(A=\begin{pmatrix}2&0\\0&3\end{pmatrix}\), ¿cuál es la primera componente de \(A\begin{pmatrix}1\\1\end{pmatrix}\)?

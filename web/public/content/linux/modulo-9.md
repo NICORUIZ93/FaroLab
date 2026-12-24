@@ -257,8 +257,6 @@ Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm9-journal
 pregunta: ¿Qué comando muestra los logs de systemd?

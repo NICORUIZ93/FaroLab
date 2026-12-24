@@ -138,8 +138,6 @@ Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep5-boost
 pregunta: Un convertidor Boost con \(V_{in}=12\) V y \(D=0.5\) entrega \(V_{out}=V_{in}/(1-D)\) = ... (V)

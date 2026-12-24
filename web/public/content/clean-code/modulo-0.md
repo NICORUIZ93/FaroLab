@@ -30,8 +30,6 @@ Se toma un programa que funciona y se le ponen nombres que dicen qué es cada co
 cc00-sucio-limpio
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un programa sucio que funciona**
 
 Un programa que calcula la tarifa de dos envíos: uno normal de 1 kilo y uno express de 10 kilos.
@@ -102,11 +100,11 @@ La salida es idéntica a la del ejemplo 1: limpiar no cambió lo que hace el pro
 
 #### Comprueba que funciona
 
-1. En tu carpeta `reparto`, guarda el código del ejemplo 1 como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `6200` y, en la línea de abajo, `21000`.
-2. Borra todo el archivo, pega el ejemplo 2 (el limpio), guarda y ejecuta otra vez `java Reparto.java`. Debes ver: las mismas dos líneas, `6200` y `21000`. Que no cambie nada es justo lo que demuestra que limpiar no alteró el programa.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra todo el archivo, pega el ejemplo 2 (el limpio), guarda y ejecuta otra vez `java Reparto.java`. Debes ver: las mismas dos líneas, `6200` y `21000`. Que no cambie nada es justo lo que demuestra que limpiar no alteró el programa.
 
 **Si no ves eso:** la terminal no está parada en la carpeta `reparto` → entra con `cd` hasta la carpeta donde guardaste `Reparto.java` y repite. Si salen los números del intento anterior, el archivo no quedó guardado → guarda con Ctrl+S antes de ejecutar.
-
 
 ### Tema 2: El costo de leer frente a escribir · Básico · 10 min
 
@@ -123,8 +121,6 @@ Se compara el mismo envío escrito con el método sucio y con el limpio, y se ve
 ```animacion
 cc00-leer
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un error que se esconde en un número**
 
@@ -212,8 +208,6 @@ Primero se mide la deuda (la diferencia entre las dos tarifas). Después se paga
 ```animacion
 cc00-deuda
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Medir el interés de la deuda**
 
@@ -315,8 +309,6 @@ Antes de tocar nada, ejecutas el programa y anotas la salida. Luego haces una so
 ```animacion
 cc00-boy-scout
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: el método que encuentras**
 
@@ -431,8 +423,6 @@ Instalas el JDK 25, compruebas la versión con `java -version`, escribes tu prim
 cc00-entorno
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar el JDK 25**
 
 1. En el navegador busca «Temurin 25» (la distribución gratuita de Eclipse Adoptium) y descarga el instalador de tu sistema.
@@ -481,12 +471,11 @@ Reparto listo para despachar
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Abre una terminal nueva y escribe `java -version`. Debes ver: una primera línea con el número 25, como `openjdk version "25.0.5.1"`. Las otras dos líneas cambian según quién empaquetó tu JDK.
-2. Guarda `Hola.java` en tu carpeta `reparto` y ejecuta `java Hola.java`. Debes ver: `Reparto listo para despachar`.
-3. Abre la carpeta en VS Code, abre su terminal (View → Terminal) y ejecuta de nuevo `java Hola.java`. Debes ver: la misma línea, `Reparto listo para despachar`.
 
 **Si no ves eso:** si la terminal dice que no reconoce `java`, la abriste antes de instalar → ciérrala y abre una nueva; en Windows, si sigue igual, reinstala marcando la opción que agrega Java al PATH. Si la versión dice 17 o 21, hay un JDK viejo primero en el PATH → desinstálalo o pon el 25 antes.
-
 
 ### Tema 6: El error más común: ejecutar el archivo equivocado · Básico · 10 min
 
@@ -503,8 +492,6 @@ Primero ves el error real con `java Hola`. Después lo arreglas de dos formas: c
 ```animacion
 cc00-error-comun
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: `java Hola` sin compilar**
 
@@ -553,8 +540,6 @@ Reparto listo para despachar
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc0-deuda

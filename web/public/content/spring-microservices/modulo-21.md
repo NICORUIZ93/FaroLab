@@ -42,9 +42,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test bootJar` en la raíz del proyecto para validar pruebas unitarias, Fitness Functions de ArchUnit y empaquetado. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Confirma que `build/libs/` contiene los `.jar` actualizados de tus servicios antes de construir imágenes Docker.
-3. **Si no ves eso:** revisa qué prueba falló en `build/test-results/test/`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que `build/libs/` contiene los `.jar` actualizados de tus servicios antes de construir imágenes Docker.
+2. **Si no ves eso:** revisa qué prueba falló en `build/test-results/test/`.
 
 ---
 
@@ -116,9 +117,9 @@ pagos-service        Up (healthy)   8083/tcp
 
 #### Comprueba que funciona
 
-1. Revisa tu `compose.yaml` y confirma que `conductores-service`, `pedidos-service` y `pagos-service` usan `expose` y no `ports`.
-2. Verifica que `docker compose ps` marca todos los servicios y bases de datos como `Up (healthy)`.
-3. **Si no ves eso:** inspecciona el contenedor lento con `docker compose logs --tail=80 <servicio>`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** inspecciona el contenedor lento con `docker compose logs --tail=80 <servicio>`.
 
 ---
 
@@ -192,9 +193,9 @@ bash scripts/verify-reparto-ms.sh
 
 #### Comprueba que funciona
 
-1. Ejecuta `bash scripts/verify-reparto-ms.sh` contra tu `.jar` recién compilado. **Debes ver:** los 5 checks en verde sin excepciones.
-2. Fíjate en `grep -qF --`: usar `-F` (cadena fija) evita que el carácter `[` sea interpretado como expresión regular.
-3. **Si no ves eso:** revisa `/tmp/verify-ms.log` para inspeccionar el arranque del servidor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa `/tmp/verify-ms.log` para inspeccionar el arranque del servidor.
 
 ---
 
@@ -290,9 +291,10 @@ ms15-auditoria-cierre
 
 #### Comprueba que funciona
 
-1. Clona o prueba tu repositorio desde un directorio limpio ejecutando `./gradlew test bootJar` y tu script de verificación. **Debes ver:** todo pasa sin pasos manuales ocultos.
-2. Revisa `git status` y `.gitignore` para confirmar que no subiste llaves privadas (`.key`), contraseñas reales ni archivos temporales.
-3. **Si no ves eso:** añade `*.key` y archivos `.env` locales a `.gitignore` antes de hacer push.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Revisa `git status` y `.gitignore` para confirmar que no subiste llaves privadas (`.key`), contraseñas reales ni archivos temporales.
+2. **Si no ves eso:** añade `*.key` y archivos `.env` locales a `.gitignore` antes de hacer push.
 
 ---
 
@@ -333,10 +335,7 @@ grep -n "ports:" compose.yaml
 
 **Para ir más allá:** consulta la guía oficial de [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) y la colección de patrones [Microservices.io](https://microservices.io/patterns/index.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms20-chaos

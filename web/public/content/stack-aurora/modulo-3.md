@@ -130,8 +130,6 @@ En el **Módulo 4** partes el sistema en **microservicios** por dominio y los ha
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa3-jwt
 pregunta: Tras iniciar sesión, el servicio entrega un JWT. Si alguien altera su payload sin el secreto, la verificación...

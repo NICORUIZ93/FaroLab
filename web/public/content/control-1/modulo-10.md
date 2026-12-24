@@ -196,8 +196,6 @@ Hay dos cambios de signo en la primera columna (\(7 \to -61.4 \to 500\)): dos po
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m10-ess
 pregunta: Sistema tipo 0 con \(K_p=9\) ante escalón. Error en estado estacionario \(e_{ss}=\dfrac{1}{1+K_p}\)?

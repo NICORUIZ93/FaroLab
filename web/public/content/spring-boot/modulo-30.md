@@ -34,8 +34,6 @@ flowchart LR
 sb18-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida: las pruebas en verde**
 
 Antes de cambiar nada, ejecuta todas las pruebas del proyecto. Las que usan la base de datos arrancan un PostgreSQL con Testcontainers, así que Docker debe estar encendido.
@@ -83,9 +81,9 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 
 #### Comprueba que funciona
 
-1. Con Docker encendido, ejecuta `./gradlew test` en la carpeta del proyecto. Debes ver: `BUILD SUCCESSFUL` y 15 líneas que terminan en `PASSED`.
-2. Ejecuta `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: una línea con `Started RepartoApiApplication`.
-3. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
 
 **Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
 
@@ -104,8 +102,6 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 ```animacion
 sb18-entregar
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La regla en el dominio, con su prueba**
 
@@ -539,9 +535,10 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 
 #### Comprueba que funciona
 
-1. Guarda `Pedido.java` y `PedidoTest.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoTest`. Debes ver: 4 pruebas `PASSED`, entre ellas `noSeEntregaUnPedidoSinConductor()`.
-2. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
-3. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
+2. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
 
 **Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
 
@@ -560,8 +557,6 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 ```animacion
 sb18-evento
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Publicar y escuchar**
 
@@ -821,8 +816,7 @@ BUILD SUCCESSFUL in 56s
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test` con Docker encendido. Debes ver: `PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED`.
-2. Arranca la aplicación, asigna un conductor a un pedido y entrégalo. Debes ver en el log: `SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas` (con tu cliente, tu número de pedido y tu conductor).
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
 
@@ -841,8 +835,6 @@ BUILD SUCCESSFUL in 56s
 ```animacion
 sb18-punta-a-punta
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El flujo completo en una prueba**
 
@@ -943,9 +935,9 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 
 #### Comprueba que funciona
 
-1. Con Docker encendido, ejecuta `./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest`. Debes ver: `FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED`.
-2. Ejecuta `./gradlew test`. Debes ver: 19 líneas `PASSED` y `BUILD SUCCESSFUL`.
-3. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
 
 **Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
 
@@ -964,8 +956,6 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 ```animacion
 sb18-flujo-curl
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Token, conductor y pedido**
 
@@ -1006,9 +996,9 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 
 #### Comprueba que funciona
 
-1. Pide el token como `admin` y crea el conductor. Debes ver: `{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}`.
-2. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
-3. Entrégalo y consulta `/pedidos?estado=ENTREGADO`. Debes ver: una lista con un solo pedido, `"id":3` y `"estado":"ENTREGADO"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
 
 **Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
 
@@ -1027,8 +1017,6 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 ```animacion
 sb18-docker
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Construir la imagen**
 
@@ -1097,9 +1085,7 @@ Flyway aplicó las tres migraciones en la base nueva y la API respondió con el 
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew bootJar` y `docker build --progress=plain -t reparto-api:final .`. Debes ver al final: `naming to docker.io/library/reparto-api:final done`.
-2. Crea la red, arranca `reparto-db` y `reparto-api` como en el ejemplo 2, y revisa `docker logs reparto-api`. Debes ver: `Successfully applied 3 migrations` y `Started RepartoApiApplication`.
-3. Pide un token como `operador` y crea un pedido. Debes ver: `"id":1,"cliente":"Ana Gómez"` con `"estado":"CREADO"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
 
@@ -1118,8 +1104,6 @@ Flyway aplicó las tres migraciones en la base nueva y la API respondió con el 
 ```animacion
 sb18-error-docker
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin datos de conexión**
 
@@ -1161,16 +1145,13 @@ Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos 
 
 #### Comprueba que funciona
 
-1. Arranca la imagen sin variables con `docker run --name rapi-err reparto-api:final`. Debes ver: `APPLICATION FAILED TO START` y `Failed to configure a DataSource`.
-2. Arráncala con `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto`. Debes ver: `Connection to localhost:5432 refused`.
-3. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
 
 **Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb27-integra

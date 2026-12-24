@@ -30,15 +30,7 @@ km05-readiness
 
 ![Captura real: el Pod aurora-web queda Running pero 0/1 y fuera del Service mientras no existe /listo.html; al crear el archivo pasa a 1/1 y entra en el EndpointSlice](./figures/m05-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `readinessProbe` | El Service solo envía tráfico a Pods listos | Los usuarios llegan a Pods que aún arrancan |
-| `httpGet.path` | Una ruta que la aplicación responde cuando está lista | La sonda prueba algo que no refleja el estado real |
-| `failureThreshold` | Varios fallos seguidos antes de sacar el Pod | Un fallo aislado saca al Pod del Service |
-
-Más ejemplos, de a un escalón:
+- **`httpGet.path`:** una ruta que la aplicación responde cuando está lista.
 
 **Ejemplo 1 · Un Pod que todavía no está listo**
 
@@ -157,16 +149,6 @@ km05-liveness
 
 ![Captura real: tras borrar /tmp/vivo la liveness probe falla, el evento muestra Liveness probe failed y el contenedor se reinicia una vez y vuelve a estar sano](./figures/m05-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `livenessProbe` | Detecta un proceso colgado y lo reinicia | Un Pod inútil sigue «vivo» para siempre |
-| Comprobar solo el proceso | Una dependencia caída no reinicia todo | Reinicios en cascada de todas las réplicas |
-| `failureThreshold` generoso | Una pausa breve no provoca un reinicio | Reinicios por picos de carga |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un trabajador con liveness**
 
 El contenedor crea `/tmp/vivo` al arrancar; la sonda comprueba que exista. Borrarlo simula que el proceso «se colgó».
@@ -259,16 +241,6 @@ km05-startup
 ```
 
 ![Captura real: la aplicación que tarda 15 segundos en arrancar se reinicia en bucle solo con liveness, y con startupProbe arranca sin un solo reinicio](./figures/m05-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `startupProbe` | Un margen solo para el arranque | La liveness mata a la aplicación mientras arranca |
-| `failureThreshold × periodSeconds` | El tiempo máximo de arranque permitido | Un margen corto reinicia arranques normales |
-| Liveness estricta después | Cuelgues detectados rápido en marcha | Con `initialDelaySeconds` grande, un cuelgue tarda en detectarse |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Arranque lento sin startup probe**
 
@@ -412,16 +384,6 @@ km05-recursos
 
 ![Captura real: los tres Pods reciben las clases Guaranteed, Burstable y BestEffort, el que se pasa de 32Mi termina OOMKilled con código 137 y kubectl top muestra el consumo real](./figures/m05-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `requests` | El scheduler reserva capacidad real | Nodos sobrecargados y Pods que se ahogan entre sí |
-| `limits.memory` | Una fuga no se come el nodo | Un contenedor tumba a sus vecinos |
-| Clase QoS | Orden de desalojo cuando falta memoria | Tus servicios críticos mueren primero |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tres clases de QoS**
 
 `salud/qos.yaml`
@@ -539,15 +501,13 @@ qos-sin-garantia usa <n>m de CPU y <n>Mi de memoria
 
 **Para ir más allá:** [Sondas liveness, readiness y startup](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Recursos de contenedores](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) · [Clases QoS](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) · [metrics-server](https://github.com/kubernetes-sigs/metrics-server)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s5-liveness
 pregunta: ¿Qué sonda (probe) reinicia el contenedor si deja de estar sano?
 texto: liveness
+texto: livenessProbe
 pista: "Vida": si muere, se reinicia.
 paso: Un proceso puede quedar colgado aunque siga vivo.
 paso: La liveness probe lo detecta y Kubernetes reinicia el contenedor.
@@ -557,6 +517,7 @@ paso: La liveness probe lo detecta y Kubernetes reinicia el contenedor.
 id: k8s5-readiness
 pregunta: ¿Qué sonda decide si el Pod ya puede RECIBIR tráfico?
 texto: readiness
+texto: readinessProbe
 pista: "Listo" para atender.
 paso: Un Pod recién arrancado puede no estar listo aún.
 paso: La readiness probe evita enviarle tráfico hasta que responda.

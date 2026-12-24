@@ -40,17 +40,6 @@ dk16-reinicios
 
 ![Captura real: docker stop tarda 10 s y termina con 137 sin manejar SIGTERM, y un segundo o menos con código 0 cuando la API cierra ordenadamente](./figures/m16-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `restart: unless-stopped` | El servicio vuelve solo tras una falla o un reinicio del servidor | Tras un corte de luz, nada arranca |
-| `process.on('SIGTERM')` | La API cierra ordenadamente cuando se le pide | `docker stop` espera 10 s y la mata con 137 |
-| `init: true` | Un PID 1 que sí reenvía señales | Procesos que ignoran `SIGTERM` y procesos zombis |
-| `stop_grace_period` | Tiempo para terminar las peticiones en curso | Peticiones largas cortadas a la mitad |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · `on-failure` con un máximo de intentos**
 
 Un contenedor que siempre falla, con `on-failure:3`.
@@ -193,16 +182,6 @@ dk16-logs
 
 ![Captura real: el contenedor usa el controlador local con rotación de 1 MB y 3 archivos, y docker logs filtra los eventos de nivel error del registro JSON](./figures/m16-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `driver: local` | Formato compacto con rotación incluida | Con `json-file` sin opciones, el disco se llena con el tiempo |
-| `max-size` / `max-file` | Tope de espacio por contenedor | Un bucle de errores escribe gigas de registros |
-| Registros en JSON | Cada evento se filtra por nivel, ruta o usuario | Hay que adivinar con expresiones regulares sobre texto libre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una API con registros estructurados**
 
 `produccion/registros/server.mjs`
@@ -300,9 +279,10 @@ docker compose down > /dev/null 2>&1
 
 #### Comprueba que funciona
 
-1. Ejecuta los tres ejemplos y confirma el controlador `local` con sus opciones.
-2. Lanza 2000 peticiones a `/falla` (`for i in $(seq 2000); do curl -s -o /dev/null localhost:3100/falla; done`) y comprueba con `docker compose logs api | wc -l` que el registro sigue disponible.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con un controlador que no guarda nada en la máquina. Cambia `driver: local` por `driver: none`, recrea el servicio y ejecuta `docker compose logs api`: avisa `Can't retrieve logs` con el motivo `configured logging driver does not support reading`. Por eso con `syslog` o `fluentd` hay que consultar el sistema central, no `docker logs`. Vuelve a `local`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Lanza 2000 peticiones a `/falla` (`for i in $(seq 2000); do curl -s -o /dev/null localhost:3100/falla; done`) y comprueba con `docker compose logs api | wc -l` que el registro sigue disponible.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con un controlador que no guarda nada en la máquina. Cambia `driver: local` por `driver: none`, recrea el servicio y ejecuta `docker compose logs api`: avisa `Can't retrieve logs` con el motivo `configured logging driver does not support reading`. Por eso con `syslog` o `fluentd` hay que consultar el sistema central, no `docker logs`. Vuelve a `local`.
 
 **Si no ves eso:** si `docker inspect` muestra `json-file`, el contenedor se creó antes de cambiar `logging:`; las opciones de registros solo se aplican al crear el contenedor: `docker compose up -d --force-recreate`.
 
@@ -329,16 +309,6 @@ dk16-secretos
 ```
 
 ![Captura real: docker inspect muestra POSTGRES_PASSWORD en texto plano en la versión con variable de entorno, mientras la versión con secreto solo muestra la ruta /run/secrets/db_clave](./figures/m16-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `secrets:` en Compose | El valor llega como archivo, no como variable | La contraseña queda en `docker inspect` |
-| `POSTGRES_PASSWORD_FILE` | La imagen lee el secreto desde el archivo | Habría que pasar el valor en el entorno |
-| `chmod 600` y `.gitignore` | Solo tú lees el archivo y no viaja al repositorio | La contraseña termina en GitHub |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La fuga: contraseña por variable de entorno**
 
@@ -461,16 +431,6 @@ dk16-daemon
 
 ![Captura real: docker info muestra el controlador local por defecto, live-restore activado y las opciones de seguridad del motor, y un contenedor nuevo hereda la rotación del daemon.json](./figures/m16-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `log-driver` en `daemon.json` | Todos los contenedores nuevos rotan sus registros | Un contenedor sin `logging:` llena el disco |
-| `live-restore` | Actualizar Docker no tumba los servicios | Cada reinicio del motor es una caída |
-| Modo rootless | El motor no tiene privilegios de `root` | Escapar de un contenedor da `root` en la máquina |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Qué configuración tiene el motor**
 
 ```bash
@@ -532,23 +492,25 @@ La coma sobrante de `roto.json` habría dejado el servidor sin Docker. Con el ar
 
 #### Comprueba que funciona
 
-1. En tu máquina, ejecuta los tres `docker info` del ejemplo 1 y anota qué tiene tu motor hoy.
-2. Si usas Docker Desktop, abre **Settings → Docker Engine** y compara ese JSON con el `daemon.json` del ejemplo 3.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si usas Docker Desktop, abre **Settings → Docker Engine** y compara ese JSON con el `daemon.json` del ejemplo 3.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
 
 **Si no ves eso:** si tras editar `daemon.json` el motor no arranca, en Linux mira `sudo journalctl -u docker -n 20`: el error del JSON aparece ahí. Si una opción también se pasa por línea de comandos (`dockerd --log-driver …` en el servicio), el motor se niega a arrancar por configuración duplicada.
 
 **Para ir más allá:** [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/) · [Controladores de registros](https://docs.docker.com/engine/logging/configure/) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Modo rootless](https://docs.docker.com/engine/security/rootless/) · [live-restore](https://docs.docker.com/engine/daemon/live-restore/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk16-restart
-pregunta: ¿Qué política hace que un contenedor vuelva a arrancar solo si se cae o si reinicia el host?
-texto: restart
+pregunta: ¿Qué línea de Compose hace que un contenedor vuelva a arrancar si se cae o si se reinicia el servidor?
+opciones:
+- `restart: "no"`
+- `depends_on`
+- [x] `restart: unless-stopped`
+- `healthcheck`
 pista: Por ejemplo restart: unless-stopped o always.
 paso: Sin política, un contenedor caído se queda caído.
 paso: Una política de restart lo vuelve a levantar automáticamente.

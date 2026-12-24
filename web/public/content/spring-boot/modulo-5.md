@@ -36,8 +36,6 @@ flowchart LR
 sb05-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · A dónde vas a llegar**
 
 Al final del capítulo, todas las pruebas pasan con un solo comando:
@@ -63,9 +61,10 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con Docker abierto, arranca el proyecto del capítulo 4 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
 2. Detén la aplicación y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` con `Failed to determine a suitable driver class`. Es el punto de partida: este capítulo lo arregla.
-3. Al terminar el capítulo, ejecuta `./gradlew test`. Debes ver: las doce pruebas con `PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** `/conductores` responde `500` → quedó la versión rota del capítulo 4, tema 8; usa el `ConductorService` del arreglo. `./gradlew test` no muestra los nombres de las pruebas → falta el bloque `testLogging` del capítulo 1, tema 8.
 
@@ -84,8 +83,6 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 ```animacion
 sb05-junit
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Probar la regla de asignar**
 
@@ -164,9 +161,10 @@ AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué 
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoTest.java` en `src/test/java/co/reparto/api/pedido` y ejecuta `./gradlew test --tests '*PedidoTest'`. Debes ver: `PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED`, `PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED` y `BUILD SUCCESSFUL`.
-2. Cambia `ASIGNADO` por `ENTREGADO` en la línea 28 y ejecuta otra vez. Debes ver: `expected: ENTREGADO`, `but was: ASIGNADO` y `2 tests completed, 1 failed`.
-3. Devuelve `ASIGNADO` y ejecuta otra vez. Debes ver: las dos pruebas en `PASSED`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `ASIGNADO` por `ENTREGADO` en la línea 28 y ejecuta otra vez. Debes ver: `expected: ENTREGADO`, `but was: ASIGNADO` y `2 tests completed, 1 failed`.
+2. Devuelve `ASIGNADO` y ejecuta otra vez. Debes ver: las dos pruebas en `PASSED`.
 
 **Si no ves eso:** dice que no encontró pruebas para `*PedidoTest` → guardaste el archivo en `src/main/java` y no en `src/test/java`, o el nombre de la clase no coincide con el del archivo. No compila `assertThat` → falta el `import static org.assertj.core.api.Assertions.assertThat`.
 
@@ -185,8 +183,6 @@ AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué 
 ```animacion
 sb05-testcontainers
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La prueba de arranque falla**
 
@@ -322,8 +318,9 @@ BUILD SUCCESSFUL in 25s
 
 #### Comprueba que funciona
 
-1. Sin cambiar nada, ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` y `Failed to determine a suitable driver class`.
-2. Agrega las dependencias de prueba, guarda `TestcontainersConfiguration.java` y pon `@Import(TestcontainersConfiguration.class)` en `RepartoApiApplicationTests`. Ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega las dependencias de prueba, guarda `TestcontainersConfiguration.java` y pon `@Import(TestcontainersConfiguration.class)` en `RepartoApiApplicationTests`. Ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue fallando con un error de que no encuentra Docker → Docker Desktop está cerrado; ábrelo y repite. Sigue el `driver class` → falta el `@Import` en la prueba o `@ServiceConnection` en el método que crea el contenedor. La primera vez tarda: Docker está descargando la imagen.
 
@@ -342,8 +339,6 @@ BUILD SUCCESSFUL in 25s
 ```animacion
 sb05-springboottest
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El servicio contra la base real**
 
@@ -418,8 +413,7 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoServiceTest.java` y ejecuta `./gradlew test --tests '*PedidoServiceTest'`. Debes ver: `creaUnPedidoYLoEncuentraEnLaBase() PASSED`, `asignaUnConductor() PASSED` y `unPedidoQueNoExisteLanzaExcepcion() PASSED`.
-2. Mira la última línea. Debes ver: `BUILD SUCCESSFUL`: el pedido pasó por servicio, repositorio, Hibernate y un PostgreSQL real.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** falla con `Failed to determine a suitable driver class` → a esta clase le falta `@Import(TestcontainersConfiguration.class)`. Una prueba falla porque espera el pedido número 1 → la base se comparte entre pruebas; busca el pedido por el `id` que devolvió `crear`, como en el ejemplo.
 
@@ -438,8 +432,6 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 ```animacion
 sb05-webmvctest
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un GET y un POST inválido**
 
@@ -506,8 +498,7 @@ Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cl
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoControllerTest.java` y, con Docker cerrado si quieres comprobarlo, ejecuta `./gradlew test --tests '*PedidoControllerTest'`. Debes ver: `devuelveUnPedidoComoJson() PASSED` y `rechazaUnPedidoSinCliente() PASSED`.
-2. Mira el tiempo de la última línea. Debes ver: `BUILD SUCCESSFUL` en pocos segundos (`7s` en el ejemplo), sin arrancar ningún contenedor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** falla con `NoSuchBeanDefinitionException` por `PedidoService` → falta el campo con `@MockitoBean`. `devuelveUnPedidoComoJson` falla con un `404` → olvidaste el `given(...)` que le dice al mock qué pedido devolver.
 
@@ -526,8 +517,6 @@ Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cl
 ```animacion
 sb05-mockito-bean
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · willThrow y then().should()**
 
@@ -625,8 +614,9 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega las dos pruebas del Ejemplo 1 a `PedidoControllerTest` y ejecuta `./gradlew test --tests '*PedidoControllerTest'`. Debes ver: `unPedidoQueNoExisteResponde404() PASSED` y `unPedidoValidoLlegaAlServicio() PASSED`.
-2. Revisa la cuenta. Debes ver: cuatro líneas `PASSED` de `PedidoControllerTest` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** `unPedidoValidoLlegaAlServicio` falla en `should()` → el JSON de la prueba no coincide con el `CrearPedidoRequest` esperado (un espacio o una letra distinta en el cliente); cópialo igual. No compila `any()` → falta `import static org.mockito.ArgumentMatchers.any`.
 
@@ -645,8 +635,6 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 ```animacion
 sb05-datajpatest
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las consultas del repositorio contra PostgreSQL**
 
@@ -699,8 +687,9 @@ La prueba usó el PostgreSQL de Testcontainers, no una base en memoria: en el re
 
 #### Comprueba que funciona
 
-1. Guarda `PedidoRepositoryTest.java` y ejecuta `./gradlew test --tests '*PedidoRepositoryTest'`. Debes ver: `PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED` y `BUILD SUCCESSFUL`.
-2. Abre el reporte en `build/test-results` y busca la palabra `Database`. Debes ver: `jdbc:postgresql://localhost:` con un puerto, y `PostgreSQL 17.12`: la prueba usó PostgreSQL y no una base en memoria.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre el reporte en `build/test-results` y busca la palabra `Database`. Debes ver: `jdbc:postgresql://localhost:` con un puerto, y `PostgreSQL 17.12`: la prueba usó PostgreSQL y no una base en memoria.
 
 **Si no ves eso:** falla diciendo que no puede reemplazar el `DataSource` por una base en memoria → falta `@Import(TestcontainersConfiguration.class)`. La suma no coincide → la prueba cuenta pedidos que no guardó; filtra solo los que crea ella, como el ejemplo.
 
@@ -719,8 +708,6 @@ La prueba usó el PostgreSQL de Testcontainers, no una base en memoria: en el re
 ```animacion
 sb05-contexto-no-arranca
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Falta el @MockitoBean**
 
@@ -829,16 +816,13 @@ Las doce pruebas pasan. Este es el proyecto con el que empieza el capítulo 6, d
 
 #### Comprueba que funciona
 
-1. Guarda `ConductorControllerTest.java` sin el `@MockitoBean` y ejecuta `./gradlew test --tests '*ConductorControllerTest'`. Debes ver: `listaLosConductores() FAILED` y `No qualifying bean of type 'co.reparto.api.conductor.ConductorService' available`.
-2. Agrega `@MockitoBean ConductorService` con su `given(...)` y ejecuta otra vez. Debes ver: `ConductorControllerTest > listaLosConductores() PASSED`.
-3. Ejecuta `./gradlew test`. Debes ver: doce líneas `PASSED` y `BUILD SUCCESSFUL`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `@MockitoBean ConductorService` con su `given(...)` y ejecuta otra vez. Debes ver: `ConductorControllerTest > listaLosConductores() PASSED`.
 
 **Si no ves eso:** al agregar el mock sigue el mismo error → el campo es del tipo equivocado (por ejemplo `ConductorRepository`); debe ser `ConductorService`. Fallan las pruebas con base de datos → Docker está cerrado; ábrelo y repite.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb5-slice

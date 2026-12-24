@@ -37,16 +37,6 @@ km16-base
 
 ![Captura real: kubectl kustomize muestra la base con la etiqueta común en metadata y en el selector, y kubectl apply -k crea el ConfigMap con sufijo hash, el Service y el Deployment](./figures/m16-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `resources` | La lista de lo que forma la aplicación | Objetos que no se aplican |
-| `labels` con `includeSelectors` | Una etiqueta común también en los selectores | Selectores desalineados entre Service y Deployment |
-| `kubectl kustomize` | Revisar el resultado antes de aplicarlo | Sorpresas en el clúster |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los archivos de la base**
 
 `kustomize/base/deployment.yaml`
@@ -204,16 +194,6 @@ km16-overlays
 
 ![Captura real: el overlay de desarrollo crea dev-web con una réplica en tienda-dev, y el de producción crea web con tres réplicas, la imagen v1.12.0, límites de recursos y una readinessProbe en tienda-prod](./figures/m16-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `resources: ../../base` | Reutilizar la base sin copiarla | Dos copias que se separan con el tiempo |
-| `images` | Subir de versión en un solo lugar | Buscar y reemplazar etiquetas a mano |
-| Parche estratégico | Agregar o cambiar campos con YAML familiar | Copiar el Deployment entero para cambiar dos líneas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Desarrollo**
 
 `kustomize/overlays/desarrollo/kustomization.yaml`
@@ -325,9 +305,10 @@ La base no cambió: cada entorno declara solo lo suyo.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `diff <(kubectl kustomize overlays/desarrollo) <(kubectl kustomize overlays/produccion)` y lee las diferencias reales entre entornos.
-2. Cambia `newTag` en producción a `v1.11.0` y vuelve a aplicar: es un rollout normal del Deployment.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si en `recursos.yaml` el contenedor se llama `aplicacion` en lugar de `web`. Cámbialo y renderiza: aparece un **segundo** contenedor `aplicacion` sin imagen, porque el parche estratégico fusiona por nombre. `kubectl apply -k` lo rechaza (`image: Required value`).
+2. **Rompe y comprueba · 2 min:** predice qué pasa si en `recursos.yaml` el contenedor se llama `aplicacion` en lugar de `web`. Cámbialo y renderiza: aparece un **segundo** contenedor `aplicacion` sin imagen, porque el parche estratégico fusiona por nombre. `kubectl apply -k` lo rechaza (`image: Required value`).
 
 **Si no ves eso:** si el overlay no encuentra la base, revisa la ruta relativa `../../base` desde la carpeta del overlay.
 
@@ -356,16 +337,6 @@ km16-generadores
 ```
 
 ![Captura real: el overlay de desarrollo combina el ConfigMap de la base con su mensaje, al cambiar el mensaje cambia el sufijo hash y el Deployment hace un rollout, y el Secret generado aparece con su propio hash](./figures/m16-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Sufijo hash | Un nombre nuevo por cada contenido | Pods con configuración vieja |
-| `behavior: merge` | Cambiar una clave sin repetir el resto | Repetir toda la configuración por entorno |
-| `secretGenerator` con `envs` | Secrets desde un archivo que no va a Git | Contraseñas escritas en el YAML |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un mensaje propio para desarrollo**
 
@@ -519,16 +490,6 @@ km16-componentes
 
 ![Captura real: el componente ingress agrega un Ingress con el host de producción, kubectl diff -k muestra solo el objeto nuevo, y al aplicar la tienda responde por el Ingress con su nombre](./figures/m16-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `kind: Component` | Funcionalidad opcional reutilizable | Copiar el mismo Ingress en cada overlay |
-| `kubectl diff -k` | Ver el cambio antes de hacerlo | Aplicar a ciegas en producción |
-| `patches` dentro del componente | Ajustar la funcionalidad por overlay | Un componente que no se adapta |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un componente de Ingress**
 
 `kustomize/componentes/ingress/ingress.yaml`
@@ -654,18 +615,16 @@ Name: Tienda Aurora
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Activa el mismo componente en desarrollo, con un parche que ponga `dev.aurora.localhost`.
-2. Ejecuta `kubectl diff -k overlays/produccion` después de aplicar: no muestra nada, porque no hay cambios pendientes.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pones el componente en `resources` en lugar de `components`. Hazlo y renderiza: falla, porque un `Component` no puede incluirse como recurso normal. Cada cosa en su campo.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pones el componente en `resources` en lugar de `components`. Hazlo y renderiza: falla, porque un `Component` no puede incluirse como recurso normal. Cada cosa en su campo.
 
 **Si no ves eso:** si `curl` no responde 200, revisa que tu clúster tenga controlador de Ingress con `kubectl get ingressclass` (capítulo 10) y que `$entrada` no esté vacía.
 
 **Para ir más allá:** [Kustomize en la documentación de Kubernetes](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) · [Referencia de kustomization.yaml](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/) · [Componentes](https://kubectl.docs.kubernetes.io/guides/config_management/components/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s16-kustomize

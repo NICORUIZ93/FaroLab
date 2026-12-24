@@ -250,8 +250,6 @@ Un filtro pasa-bajos LC de salida en un convertidor Buck tiene \(L = 47\ \mu\tex
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep0-que
 pregunta: ¿De qué se ocupa la electrónica de potencia?

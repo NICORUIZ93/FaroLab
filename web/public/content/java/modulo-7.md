@@ -34,14 +34,6 @@ flowchart LR
   Proc -.->|"captura recibo/never"| Mail["@Mock NotificadorCliente"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@ExtendWith(MockitoExtension.class)` | Inicializa `@Mock`, valida stubbings estrictos y limpia estado por test | Los campos `@Mock` valen `null` y disparan `NullPointerException` |
-| `@Mock PasarelaPago` | Reemplaza el cliente HTTP bancario por un doble programable en memoria | La prueba dependería de red externa, credenciales o dinero real |
-| Nota Java 25 / ByteBuddy agent | En JDK 21+ Mockito muestra un aviso `WARNING: A Java agent has been loaded dynamically` al usar su *inline mock maker* | Conviene conocer el aviso para no confundirlo con un fallo de test |
-
 #### Comprueba que funciona
 
 1. Verifica que `dominio/build.gradle.kts` declara `mockito-core:5.24.0` y `mockito-junit-jupiter:5.24.0`.
@@ -64,13 +56,7 @@ Aún más importante que probar el éxito es comprobar qué hace tu negocio cuan
 j07-mockito-stubbing
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `when(...).thenReturn("TX-9001")` | Devuelve una referencia de pago realista para esos argumentos exactos | `recibo.referenciaPago()` recibe `null` |
-| `PotentialStubbingProblem` | Alerta en tiempo de test si entrenaste un monto distinto al que calcula el dominio | Un stubbing mal escrito ocultaría errores de cálculo |
-| `thenThrow(new PagoRechazadoException(...))` | Reproduce caídas o rechazos bancarios bajo demanda y sin red | Nunca probarías el código de compensación/rollback en `ProcesadorPedido` |
+- **`when(..).thenReturn("TX-9001")`:** devuelve una referencia de pago realista para esos argumentos exactos.
 
 **Fallo real capturado al entrenar un monto distinto (`9999L` en vez de `1071L`):**
 
@@ -100,14 +86,6 @@ Cuando una dependencia no retorna nada (`void`, como `NotificadorCliente.enviarR
 ```animacion
 j07-mockito-verify
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `ArgumentCaptor<Recibo>` | Extrae el objeto construido internamente por el SUT para inspeccionar todos sus campos | Tendrías que construir un `Recibo` idéntico de antemano o ignorar su contenido |
-| `verify(notificador, never())` | Garantiza que no se envían recibos fantasma tras un fallo | Un error silencioso enviando correo antes del pago pasaría desapercibido |
-| `verifyNoInteractions(pasarela, notificador)` | Demuestra que un pedido sin stock se frena antes de tocar puertos externos | Podrías estar cobrando primero antes de validar existencias |
 
 **Archivo — `dominio/src/test/java/com/aurora/dominio/ProcesadorPedidoTest.java`:**
 
@@ -238,9 +216,10 @@ BUILD SUCCESSFUL in 1s
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew :dominio:test --rerun-tasks --tests "*ProcesadorPedidoTest" --info`.
-2. Verifica en `dominio/build/test-results/test/TEST-com.aurora.dominio.ProcesadorPedidoTest.xml` las `3` pruebas en verde.
-3. **Rompe y comprueba · 2 min:** en `ProcesadorPedido.java`, mueve temporalmente la línea `notificador.enviarRecibo(recibo);` antes de `pasarelaPago.cobrar(...)`, ejecuta `:dominio:test` y observa cómo `verify(notificador, never())` atrapa el envío indebido tras fallo de pago antes de revertir el cambio.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica en `dominio/build/test-results/test/TEST-com.aurora.dominio.ProcesadorPedidoTest.xml` las `3` pruebas en verde.
+2. **Rompe y comprueba · 2 min:** en `ProcesadorPedido.java`, mueve temporalmente la línea `notificador.enviarRecibo(recibo);` antes de `pasarelaPago.cobrar(...)`, ejecuta `:dominio:test` y observa cómo `verify(notificador, never())` atrapa el envío indebido tras fallo de pago antes de revertir el cambio.
 
 ---
 
@@ -264,14 +243,6 @@ flowchart TB
   Q{"¿Debes usar @Mock aquí?"} -->|"Es lógica pura en RAM (CalculadoraPedido, InventarioMemoria)"| No["NO: usa el objeto real"]
   Q -->|"Cruza red, banco, correo o E/S externa (PasarelaPago, Notificador)"| Yes["SÍ: usa @Mock en test unitario"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Colaborador en `ProcesadorPedidoTest` | Implementación usada | Motivo técnico |
-|---|---|---|
-| `InventarioMemoria` | Real (`new InventarioMemoria()`) | Vive en memoria y permite probar el rollback real de existencias |
-| `CalculadoraPedido` | Real (`new CalculadoraPedido()`) | Calcula subtotales, cupones e IVA reales sin E/S externa |
-| `PasarelaPago` y `NotificadorCliente` | `@Mock` de Mockito | Representan fronteras externas no deterministas (banco y correo) |
 
 #### Comprueba que funciona
 
@@ -318,8 +289,6 @@ BUILD SUCCESSFUL in 1s
 **Para ir más allá:** consulta la referencia oficial de [Mockito Framework](https://site.mockito.org/) y el apartado sobre *Inline Mock Maker* y agentes Java en JDK 21+.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv7-stub

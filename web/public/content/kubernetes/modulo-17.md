@@ -40,16 +40,6 @@ km17-registros
 
 ![Captura real: kubectl logs con prefijo muestra las líneas JSON de podinfo, Python extrae nivel y mensaje y kubectl events lista la advertencia FailedScheduling por falta de CPU](./figures/m17-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Registros en la salida estándar | Kubernetes los recoge sin configurar nada | Registros en archivos dentro del contenedor que nadie ve |
-| Registros en JSON | Filtrar por campos, no por texto | Buscar errores con `grep` frágiles |
-| Eventos | Ver lo que hizo (o no pudo hacer) Kubernetes | No saber por qué un Pod no arranca |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una aplicación con registros estructurados**
 
 podinfo (la aplicación de prueba del capítulo 15) escribe registros JSON; aquí la desplegamos directamente con su imagen.
@@ -143,9 +133,10 @@ FailedScheduling: 0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 n
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `kubectl logs -n obs deployment/podinfo -f` y, en otra terminal, haz peticiones a la aplicación; sal con Ctrl+C.
-2. Ejecuta `kubectl events -n obs` para ver todos los eventos del namespace en orden.
-3. **Rompe y comprueba · 2 min:** predice qué devuelve `kubectl logs` de un Pod que se borró. Bórralo y pídeselos: `NotFound`. Los registros se van con el Pod; en producción se envían antes a un sistema central (Loki, Elasticsearch o el de tu nube).
+2. **Rompe y comprueba · 2 min:** predice qué devuelve `kubectl logs` de un Pod que se borró. Bórralo y pídeselos: `NotFound`. Los registros se van con el Pod; en producción se envían antes a un sistema central (Loki, Elasticsearch o el de tu nube).
 
 **Si no ves eso:** si `kubectl events` no existe en tu `kubectl`, usa `kubectl get events -n obs --field-selector involvedObject.name=gloton`.
 
@@ -171,16 +162,6 @@ km17-metricas
 ```
 
 ![Captura real: kubectl top muestra el uso del Pod de podinfo, la API de métricas lo da en nanonúcleos y KiB, y el contador http_requests_total llega a 11: diez peticiones más la consulta inicial a /metrics](./figures/m17-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| metrics-server | CPU y memoria actuales | `kubectl top` y el HPA no funcionan |
-| `/metrics` en la aplicación | Exponer lo que pasa por dentro | Solo sabes cuánta CPU gasta, no si responde bien |
-| Contadores (`counter`) | Calcular tasas: peticiones por segundo | Valores sueltos sin contexto |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · `kubectl top` y la API de métricas**
 
@@ -266,16 +247,6 @@ km17-diagnostico
 ```
 
 ![Captura real: tres despliegues rotos muestran ErrImagePull, CrashLoopBackOff y un Service sin endpoints; los registros anteriores dan el error de conexión y corregir el selector llena los endpoints](./figures/m17-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--previous` | Ver por qué murió el contenedor anterior (mientras el nuevo está en marcha) | Solo ves el arranque del nuevo |
-| `lastState.terminated` | Código y motivo de salida | Confundir un error con falta de memoria |
-| EndpointSlices | Qué Pods hay detrás de un Service | Buscar el fallo en la aplicación y no en el selector |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres aplicaciones rotas**
 
@@ -395,9 +366,10 @@ La aplicación estaba bien: el fallo era una letra en el selector.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `kubectl describe pod -n obs $pod` y busca en la sección `Last State` lo mismo que dio el `jsonpath`.
-2. Mira el campo `restartCount` del Pod que se cae cada minuto: los intervalos entre reinicios crecen.
-3. **Rompe y comprueba · 2 min:** predice qué estado muestra un contenedor que excede su límite de memoria. Crea uno con `limits.memory: 16Mi` que reserve más (por ejemplo `tail /dev/zero`): `lastState.terminated.reason` dice `OOMKilled` y el código de salida es 137.
+2. **Rompe y comprueba · 2 min:** predice qué estado muestra un contenedor que excede su límite de memoria. Crea uno con `limits.memory: 16Mi` que reserve más (por ejemplo `tail /dev/zero`): `lastState.terminated.reason` dice `OOMKilled` y el código de salida es 137.
 
 **Si no ves eso:** si `se-cae` aún no tiene reinicios, espera unos segundos: el primer reinicio llega casi enseguida, pero los siguientes se espacian.
 
@@ -424,16 +396,6 @@ km17-debug
 ```
 
 ![Captura real: exec sh falla en el contenedor de whoami porque no hay shell, el contenedor efímero ve el proceso /whoami y consulta la web por localhost, y la depuración del nodo lee su sistema operativo en /host](./figures/m17-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--target` | Ver los procesos del contenedor objetivo | El contenedor efímero solo ve los suyos |
-| `--copy-to` | Experimentar sin tocar el Pod real | Cambiar producción para depurar |
-| `/host` en el nodo | Revisar archivos y registros del nodo | Necesitar SSH al nodo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una imagen sin shell**
 
@@ -501,10 +463,7 @@ La copia reemplazó la imagen del contenedor `minima` por una con shell, sin toc
 
 **Para ir más allá:** [Depurar aplicaciones](https://kubernetes.io/docs/tasks/debug/debug-application/) · [Contenedores efímeros](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) · [Arquitectura de registros](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus](https://prometheus.io/docs/introduction/overview/) · [podinfo](https://github.com/stefanprodan/podinfo)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s17-logs

@@ -24,13 +24,8 @@ Una **Fitness Function** arquitectónica es una prueba automatizada de JUnit 5 q
 ms13-archunit
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `archunit-junit5:1.4.1` | Analiza bytecode Java 25 (`major version 69`) desde JUnit 5 | Versiones anteriores fallan al leer clases compiladas con JDK 25 |
-| `@AnalyzeClasses(packages = ...)` | Define el paquete raíz real a inspeccionar (`co.reparto.pedidos`) | ArchUnit no encuentra clases o evalúa reglas vacías (`failOnEmptyShould`) |
-| Reglas `@ArchTest` en CI | Bloquean el Pull Request apenas aparece un `import` prohibido | Los controladores terminan inyectando repositorios JPA directamente |
+- **`archunit-junit5:1.4.1`:** analiza bytecode Java 25 (`major version 69`) desde JUnit 5.
+- **`@AnalyzeClasses(packages = ..)`:** define el paquete raíz real a inspeccionar (`co.reparto.pedidos`).
 
 ```bash
 ./gradlew compileTestJava
@@ -155,9 +150,10 @@ BUILD SUCCESSFUL in 8s
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test --tests co.reparto.pedidos.ArchitectureFitnessTest`. **Debes ver:** `dominioSinDependenciasWeb PASSED`.
-2. Confirma que la prueba corre en pocos segundos sin arrancar bases de datos ni contenedores.
-3. **Si no ves eso:** revisa que `@AnalyzeClasses(packages = "co.reparto.pedidos")` coincide exactamente con tu paquete base.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que la prueba corre en pocos segundos sin arrancar bases de datos ni contenedores.
+2. **Si no ves eso:** revisa que `@AnalyzeClasses(packages = "co.reparto.pedidos")` coincide exactamente con tu paquete base.
 
 ---
 
@@ -212,9 +208,10 @@ BUILD SUCCESSFUL in 3s
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test`. **Debes ver:** ambas reglas (`dominioSinDependenciasWeb` y `controladoresNoUsanRepositorios`) en verde (`PASSED`).
-2. Verifica que `PatronesLiveController` solo recibe `PatronesLiveService` y nunca `PedidoRepo` ni `OutboxRepo`.
-3. **Si no ves eso:** mueve cualquier consulta JPA directa desde tu controlador hacia un servicio `@Transactional` en `..application..`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que `PatronesLiveController` solo recibe `PatronesLiveService` y nunca `PedidoRepo` ni `OutboxRepo`.
+2. **Si no ves eso:** mueve cualquier consulta JPA directa desde tu controlador hacia un servicio `@Transactional` en `..application..`.
 
 ---
 
@@ -269,9 +266,10 @@ BUILD SUCCESSFUL in 3s
 
 #### Comprueba que funciona
 
-1. Crea `Infractora.java` temporalmente en `domain/` y ejecuta `./gradlew test`. **Debes ver:** el diagnóstico exacto con `Class <co.reparto.pedidos.domain.Infractora>`.
-2. Elimina `Infractora.java` y vuelve a correr `./gradlew test`. **Debes ver:** `BUILD SUCCESSFUL` con ambas reglas en `PASSED`.
-3. **Si no ves eso:** revisa que la clase temporal está bajo `src/main/java/co/reparto/pedidos/domain/` para que coincida con `"..domain.."`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Elimina `Infractora.java` y vuelve a correr `./gradlew test`. **Debes ver:** `BUILD SUCCESSFUL` con ambas reglas en `PASSED`.
+2. **Si no ves eso:** revisa que la clase temporal está bajo `src/main/java/co/reparto/pedidos/domain/` para que coincida con `"..domain.."`.
 
 ---
 
@@ -308,21 +306,19 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Revisa los reportes XML en `build/test-results/test/` si alguna vez ves `failed to check any classes`.
-2. Confirma que `build.gradle.kts` fija `archunit-junit5:1.4.1` o superior para tu toolchain Java 25.
-3. **Si no ves eso:** revisa en `JAVA_HOME` con qué JDK está compilando Gradle tus archivos `.class`.
+2. **Si no ves eso:** revisa en `JAVA_HOME` con qué JDK está compilando Gradle tus archivos `.class`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `PatronesLiveController` agregas temporalmente un campo `private OutboxRepo repo;` sin ni siquiera usarlo en un método, ¿lo aprobará el compilador y qué dirá `CapasFitnessTest`?
-2. **Comprueba:** Java compila limpio, pero `controladoresNoUsanRepositorios` falla señalando exactamente la dependencia hacia `OutboxRepo`; quita el campo para restaurar el verde.
+3. **Predice:** si en `PatronesLiveController` agregas temporalmente un campo `private OutboxRepo repo;` sin ni siquiera usarlo en un método, ¿lo aprobará el compilador y qué dirá `CapasFitnessTest`?
+4. **Comprueba:** Java compila limpio, pero `controladoresNoUsanRepositorios` falla señalando exactamente la dependencia hacia `OutboxRepo`; quita el campo para restaurar el verde.
 
 **Para ir más allá:** consulta la guía oficial de [ArchUnit User Guide](https://www.archunit.org/userguide/html/000_Index.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms15-fitness

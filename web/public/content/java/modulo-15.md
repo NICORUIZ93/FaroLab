@@ -22,13 +22,7 @@
 j15-slf4j-niveles
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `LoggerFactory.getLogger("pedidos")` | Obtiene el logger de la fachada SLF4J | Vuelves a `System.out`, sin niveles ni destinos |
-| Niveles `debug/info/warn/error` | Clasifican la importancia del mensaje | No puedes bajar el ruido en producción sin recompilar |
-| Forma `"monto={}", monto` | Difiere la construcción del texto al nivel activo | Gastas CPU concatenando textos que nunca se imprimen |
+- **`LoggerFactory.getLogger("pedidos")`:** obtiene el logger de la fachada SLF4J.
 
 **Ejecución real con Logback (nivel raíz = INFO):**
 

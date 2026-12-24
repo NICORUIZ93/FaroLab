@@ -8,7 +8,6 @@
 
 Este proyecto integra **Java** (backend) y **Dart/Flutter** (app). El código va en VS Code o IntelliJ, en archivos `.java` y `.dart`. Lo que debes instalar está más abajo en este módulo.
 
-
 > **Avance del proyecto: 0 % → 10 %** — Partes de una carpeta vacía, preparas todas las herramientas en tu equipo, creas el espacio de trabajo Gradle y dejas lista la máquina de estados del pedido (`EstadoPedido`).
 
 ### Tema 1: Personas usuarias y límites de acceso · Fundamentos · 25 min
@@ -52,13 +51,7 @@ paso: Reserva un puerto local único por componente (:4300 Angular, :8081 Pedido
 paso: Mantén el 100 % del laboratorio en Docker local con costo $0; AWS queda solo como guía opcional al final.
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `JavaLanguageVersion.of(25)` | Fija una sola versión de JDK para todos los alumnos y CI | Gradle falla o compila distinto según la máquina |
-| `settings.gradle` multi-módulo | Compila `pedidos-service` y `conductores-service` juntos | Cada microservicio quedaría desconectado y sin pruebas unificadas |
-| Puertos locales fijos (`:4300`, `:8081`, `:8082`, `:8180`, `:4566`) | Evita choques entre Angular, APIs, Keycloak y Floci | Errores `Address already in use` y CORS rotos |
+- **`JavaLanguageVersion.of(25)`:** fija una sola versión de JDK para todos los alumnos y CI.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
@@ -132,9 +125,10 @@ farologistica-360/
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `ls -la` en `farologistica-360/` y confirma la presencia de `settings.gradle.kts`, `build.gradle.kts`, `gradlew` y las subcarpetas de ambos servicios.
 2. Verifica que tienes clara la frontera de identidad: `ana` es dueña de los pedidos que crea; `bruno` lleva `conductor_id=1` firmado en su JWT.
-3. Si `gradle wrapper` no está instalado globalmente, puedes crear `gradle/wrapper/` instalando Gradle una vez con Homebrew, SDKMAN o Chocolatey y luego usar siempre `./gradlew`.
 
 ### Tema 2: Ciclo de vida de un pedido · Fundamentos · 25 min
 
@@ -223,9 +217,7 @@ ENTREGADO.permite(INCIDENCIA) -> false
 
 #### Comprueba que funciona
 
-1. Confirma que ambos archivos están exactamente bajo `pedidos-service/src/main/java/co/reparto/pedidos/pedido/` con el paquete `package co.reparto.pedidos.pedido;`.
-2. Traza qué ocurre si un conductor intenta volver de `ENTREGADO` a `EN_RUTA`: `permite(...)` retorna `false` y la entidad lanzará `TransicionPedidoInvalidaException`.
-3. Si tu IDE marca error de sintaxis en `switch`, revisa que el SDK del proyecto sea **Java 25** (el `switch` con flechas está disponible desde Java 14+).
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 ### Tema 3: Alcance y criterios de aceptación · Fundamentos · 30 min
 
@@ -313,8 +305,6 @@ Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazar�
 2. **Prueba:** ejecuta `docker info >/dev/null && echo "Docker activo"`; luego verifica qué pasa si cambias el puerto `:8081` en un solo archivo sin actualizar el resto (el portal no encontrará la API).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa0-acceso

@@ -347,8 +347,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: eig-diag
 pregunta: La matriz \(\begin{pmatrix}2&0\\0&5\end{pmatrix}\) tiene autovalores en la diagonal. ¿Cuál es el mayor?

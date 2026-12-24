@@ -33,8 +33,6 @@ flowchart LR
 ms04-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Con el código del capítulo 3, la dirección de conductores está fija en pedidos:
@@ -97,8 +95,9 @@ Todo funciona, pero solo mientras conductores viva exactamente en `localhost:808
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con Kafka y las bases arriba, arranca los tres servicios del capítulo 3 y crea un pedido. Debes ver: en la terminal de notificaciones, `Aviso a <cliente>: recibimos tu pedido <id> …`.
-2. Abre `pedidos-service/src/main/resources/application.yml`. Debes ver: `base-url: http://localhost:8082`.
 
 **Si no ves eso:** si no llega el aviso, Kafka no está arriba (`docker compose ps`) o notificaciones no tiene su `spring.json.type.mapping`. Si el arranque de pedidos falla con `Connection to localhost:5433 refused`, faltó `docker compose up -d`.
 
@@ -117,8 +116,6 @@ Todo funciona, pero solo mientras conductores viva exactamente en `localhost:808
 ```animacion
 ms04-eureka
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El servidor**
 
@@ -352,9 +349,9 @@ Cada servicio aparece con su nombre, su dirección y `UP`. El identificador empi
 
 #### Comprueba que funciona
 
-1. Arranca `eureka-server` con `java -jar eureka-server/build/libs/eureka-server-0.0.1-SNAPSHOT.jar`. Debes ver: `Started Eureka Server` y `Tomcat started on port 8761`.
-2. Arranca `pedidos-service` con su `.jar`. Debes ver: `Registering application PEDIDOS-SERVICE with eureka with status UP` y después `registration status: 204`.
-3. Ejecuta el `curl` del ejemplo 3. Debes ver: una línea `<instanceId>…:pedidos-service:8081</instanceId>` seguida de `<status>UP</status>`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el `curl` del ejemplo 3. Debes ver: una línea `<instanceId>…:pedidos-service:8081</instanceId>` seguida de `<status>UP</status>`.
 
 **Si no ves eso:** si el servicio repite `registration failed Cannot execute request on any known server`, Eureka no está arriba o el `defaultZone` está mal escrito (tema 6). Si Gradle no encuentra `spring-cloud-starter-netflix-eureka-client`, falta el bloque `dependencyManagement` con el BOM.
 
@@ -373,8 +370,6 @@ Cada servicio aparece con su nombre, su dirección y `UP`. El identificador empi
 ```animacion
 ms04-loadbalanced
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · @LoadBalanced en un RestClient.Builder**
 
@@ -577,9 +572,10 @@ Dos llamadas para cada copia: el balanceador las reparte por turnos (round robin
 
 #### Comprueba que funciona
 
-1. Con `base-url: lb://conductores-service`, empaqueta y reinicia pedidos; ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
-2. Arranca la segunda copia con `--server.port=8092` y ejecuta `curl -s localhost:8761/eureka/apps/CONDUCTORES-SERVICE | grep -E '<instanceId>|<status>'`. Debes ver: dos `<instanceId>`, uno terminado en `:8082` y otro en `:8092`.
-3. Espera 30 segundos, haz cuatro asignaciones y mira las dos terminales de conductores. Debes ver: `Conductor 1 consultado en la instancia del puerto 8082` en una y `… del puerto 8092` en la otra.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Arranca la segunda copia con `--server.port=8092` y ejecuta `curl -s localhost:8761/eureka/apps/CONDUCTORES-SERVICE | grep -E '<instanceId>|<status>'`. Debes ver: dos `<instanceId>`, uno terminado en `:8082` y otro en `:8092`.
+2. Espera 30 segundos, haz cuatro asignaciones y mira las dos terminales de conductores. Debes ver: `Conductor 1 consultado en la instancia del puerto 8082` en una y `… del puerto 8092` en la otra.
 
 **Si no ves eso:** si pedidos responde 503 con `conductores-service no responde`, quedó `http://conductores-service` sin balanceo: usa `lb://` o el builder con `@LoadBalanced`. Si todas las llamadas van a una sola copia, pedidos aún no refrescó el directorio: espera y repite.
 
@@ -598,8 +594,6 @@ Dos llamadas para cada copia: el balanceador las reparte por turnos (round robin
 ```animacion
 ms04-config-server
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El servidor y la carpeta config**
 
@@ -847,8 +841,6 @@ Ningún `application.yml` de los servicios dice `info.entorno` ni expone `/actua
 ms04-perfiles
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El archivo del perfil prod**
 
 `config/pedidos-service-prod.yml`
@@ -892,9 +884,7 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 
 #### Comprueba que funciona
 
-1. Crea `config/pedidos-service-prod.yml` y ejecuta `curl -s localhost:8888/pedidos-service/prod`. Debes ver: `"profiles":["prod"]` y `"info.entorno":"produccion"`.
-2. Arranca pedidos con `--spring.profiles.active=prod`. Debes ver: `Located environment: name=pedidos-service, profiles=[prod]`.
-3. Ejecuta `curl -s localhost:8081/actuator/info`. Debes ver: `{"entorno":"produccion","soporte":"soporte-pedidos@reparto.co","sistema":"reparto-ms"}`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sigue saliendo `desarrollo`, el archivo no se llama exactamente `pedidos-service-prod.yml` o arrancaste sin `--spring.profiles.active=prod`. Vuelve a arrancar pedidos sin el perfil antes de seguir con el tema 6.
 
@@ -913,8 +903,6 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 ```animacion
 ms04-no-registrado
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -1060,8 +1048,6 @@ En el laboratorio, pedidos tardó unos 30 segundos en volver a ver a conductores
 ```animacion
 ms04-salud-pesos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El proyecto y el reparto por turnos**
 
@@ -1284,8 +1270,6 @@ Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, n
 **Para ir más allá:** [Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms4-discovery

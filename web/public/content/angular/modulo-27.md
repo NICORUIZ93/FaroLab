@@ -26,17 +26,6 @@ a27-carpetas
 
 ![Captura real (ejemplo 2 del tema 1): la página muestra «Panadería La Espiga · Ofertas de hoy · Mantecada: 2 por $ 5.000»](./figures/m27-tema1-ej2.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `core/` | Servicios únicos de la app, sin plantilla | Servicios regados por todas partes |
-| `shared/` | Piezas reutilizables sin estado propio | Cada feature copiaría la tarjeta |
-| `features/` | Una carpeta por área de negocio | Un solo paquete gigante |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear una feature con la CLI**
 
 La primera pieza de la feature de ofertas, creada desde la terminal en la carpeta del proyecto.
@@ -111,16 +100,6 @@ En **core** va lo que se crea una sola vez y usa toda la aplicación: servicios 
 ```animacion
 a27-que-va
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Servicio en `core/` | Un solo carrito para todas las features | — |
-| Tarjeta en `shared/` | Recibe `input` y emite `output`, sin importar features | No serviría en otra pantalla |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un servicio en core**
 
@@ -261,17 +240,6 @@ Cada feature tiene su archivo de rutas, por ejemplo `catalogo.routes.ts`, que ex
 ```animacion
 a27-load-children
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `catalogo.routes.ts` dentro de la feature | La feature es dueña de sus rutas | `app.routes.ts` conocería cada página |
-| `path: ''` | «La dirección donde me montaron» (`/catalogo`) | — |
-| `loadChildren` hacia la feature | La feature se descarga cuando se visita | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La feature del catálogo con sus rutas**
 
@@ -465,17 +433,6 @@ Tres reglas mantienen las carpetas independientes. Una feature puede importar de
 a27-reglas
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Feature → `core`/`shared` | Permitido | — |
-| Feature → otra feature | Prohibido: quedan amarradas | Cambiar una rompe la otra |
-| Pieza usada por dos features | Se mueve a `shared` | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La regla rota: una feature importa otra**
 
 La pantalla del pedido quiere mostrar productos y toma prestada la lista del catálogo. Aquí se abrió `/pedido`.
@@ -610,9 +567,10 @@ Ahora el pedido importa de `shared` (permitido) y no del catálogo. Las dos feat
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda los archivos del ejemplo 1 y abre `localhost:4200/pedido`. Debes ver: «Tu pedido» y, debajo, «Catálogo» con su lista: funciona, aunque la línea 2 de `resumen-pedido.ts` diga `'../catalogo/lista-productos'`.
-2. Guarda `shared/tarjeta-producto.ts` y el `resumen-pedido.ts` del ejemplo 2 y recarga `/pedido`. Debes ver: «Tu pedido», «Pan de bono» y «Mantecada», sin el título «Catálogo».
-3. Busca `catalogo` dentro de `features/pedido/`. Debes ver: ningún import de esa carpeta.
+2. Busca `catalogo` dentro de `features/pedido/`. Debes ver: ningún import de esa carpeta.
 
 **Si no ves eso:** `/pedido` sale vacío → falta la ruta `pedido` con `loadChildren` en `app.routes.ts`. El build dice que no encuentra `../../shared/tarjeta-producto` → `shared` debe estar en `src/app/shared`, al lado de `features`, no dentro.
 
@@ -627,17 +585,6 @@ Un **alias** es un nombre corto para una carpeta. Desde `features/catalogo/` hab
 ```animacion
 a27-paths
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `paths` en `tsconfig.json` | `@core/...` en vez de `../../core/...` | `TS2307` si el alias no existe |
-| `./src/app/core/*` | El camino desde la raíz, con `/*` | — |
-| Sin `baseUrl` | TypeScript 6 (Angular 22) ya no lo pide | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Usar un alias que no existe**
 
@@ -743,9 +690,9 @@ El `*` significa «el resto del camino»: `@core/carrito.service` se vuelve `./s
 
 #### Comprueba que funciona
 
-1. Cambia el import de `app.ts` a `'@core/carrito.service'` sin tocar `tsconfig.json` y ejecuta `ng build`. Debes ver: `✘ [ERROR] Could not resolve "@core/carrito.service"` y `TS2307: Cannot find module '@core/carrito.service'`.
-2. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
-3. Abre la página y toca el botón una vez. Debes ver: «Productos en el carrito: 1».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
 
 **Si no ves eso:** sigue el error → pusiste `paths` en `tsconfig.app.json` o fuera de `compilerOptions`; va en `tsconfig.json`, dentro de `compilerOptions`. El camino no coincide → debe empezar con `./src/app/` y terminar en `/*`, igual que la clave `@core/*`.
 
@@ -760,16 +707,6 @@ Hay una **dependencia circular** cuando A necesita a B y B necesita a A. Puede p
 ```animacion
 a27-circular
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Carrito pide Pedido y Pedido pide Carrito | Ninguno se puede crear primero | `NG0200: Circular dependency detected` |
-| Tercer servicio con el dato común | Los dos dependen de él y de nadie más | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos servicios que se piden entre sí**
 
@@ -912,16 +849,6 @@ La regla dice: cada componente hace un solo trabajo. Si para describirlo usas «
 a27-responsabilidad
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| «Tiene los productos y formatea el precio» | La «y» delata dos trabajos | — |
-| `@Pipe({ name: 'precio' })` en `shared/` | El formato se reutiliza con `| precio` | Cada pantalla copiaría `formatear` |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un componente con dos trabajos**
 
 El componente principal tiene la lista de productos y además sabe cómo se escribe un precio en pesos.
@@ -1029,10 +956,9 @@ La página se ve igual que en el ejemplo 1, pero ahora cada pieza hace un trabaj
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1. Debes ver: «Pan de bono: $ 2.500», «Almojábana: $ 2.200» y «Mantecada: $ 3.000».
-2. Guarda `shared/precio-pipe.ts`, `app.ts` y `app.html` del ejemplo 2. Debes ver: exactamente las mismas tres líneas, y en `app.ts` ya no existe `formatear`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `PrecioPipe`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'precio'.` Un pipe se importa igual que un componente. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `PrecioPipe`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'precio'.` Un pipe se importa igual que un componente. Vuelve a ponerlo.
 
 **Si no ves eso:** el build dice que no encuentra el pipe `precio` → falta `PrecioPipe` en el `imports` de `app.ts`, o en `@Pipe` el nombre no es `'precio'`. Los precios salen con otro separador → revisa que diga `toLocaleString('es-CO')`.
 
@@ -1050,19 +976,8 @@ Sirve para revisar cómo se ve un componente sin navegar hasta la pantalla donde
 a27-storybook
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `npx storybook init` | Instala Storybook y crea `.storybook` | — |
-| `*.stories.ts` junto al componente | Guarda los casos del componente | Hay que navegar la app para ver cada caso |
-| `meta` (`title`, `component`, `args`) | Qué se muestra y dónde va en el menú | La historia no aparece |
-| `fn()` en un output | Registra cada emisión en Actions | No se sabe si el botón avisó algo |
-
 
 ![Captura real: Storybook con la historia «Pan De Bono» de Shared/TarjetaProducto, el input nombre en Controls y 1 acción registrada después de tocar «Agregar»](./figures/m27-tema8-storybook.png)
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Instalar Storybook**
 
@@ -1116,15 +1031,13 @@ Abre `npm run storybook`. En el menú aparecen **Shared → TarjetaProducto → 
 
 #### Comprueba que funciona
 
-1. Ejecuta `npx storybook@latest init --yes` en tu proyecto. Debes ver: la carpeta `.storybook` y en `package.json` los comandos `storybook` y `build-storybook`.
-2. Crea `tarjeta-producto.stories.ts` del ejemplo 2 junto a la tarjeta, ejecuta `npm run storybook` y abre «Shared → TarjetaProducto → Pan De Bono». Debes ver: «Pan de bono» y el botón «Agregar»; al tocarlo, «Actions» muestra 1.
-3. **Rompe y comprueba · 2 min:** agrega al final una historia sin nombre, `export const SinNombre = meta.story({});`, y ábrela. Debes ver: la tarjeta solo con «Agregar» y en la consola (F12) `RuntimeError: NG0950`: el `input.required` no recibió valor. Las historias también sirven para encontrar estos casos. Borra esa historia.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** agrega al final una historia sin nombre, `export const SinNombre = meta.story({});`, y ábrela. Debes ver: la tarjeta solo con «Agregar» y en la consola (F12) `RuntimeError: NG0950`: el `input.required` no recibió valor. Las historias también sirven para encontrar estos casos. Borra esa historia.
 
 **Si no ves eso:** el menú no muestra «Shared» → el archivo no termina en `.stories.ts` o no está dentro de `src`. Sale un error de importación en `preview` → la ruta `'../../../.storybook/preview'` depende de la carpeta: desde `src/app/shared` son tres niveles hacia arriba.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng27-core

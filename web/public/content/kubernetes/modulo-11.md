@@ -41,17 +41,6 @@ km11-instalar
 
 ![Captura real: helm install despliega cert-manager 1.21 con sus CRD y quedan en Running el controlador, el cainjector y el webhook](./figures/m11-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `helm repo add` | Registra el repositorio de charts de cert-manager | Helm no encuentra el chart |
-| `--set crds.enabled=true` | Instala los tipos `Certificate`, `Issuer`… | Los manifiestos de certificados fallan con `no matches for kind` |
-| `--version` fija | La misma versión en todos los entornos | Cada instalación trae una versión distinta |
-| `--wait` | Espera a que todo esté listo | Creas certificados antes de que el webhook responda |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar**
 
 ```bash
@@ -135,17 +124,6 @@ km11-ca
 ```
 
 ![Captura real: los ClusterIssuers autofirmado y aurora-ca quedan Ready, el Certificate de la tienda se emite en segundos y openssl muestra su emisor Aurora CA interna y sus nombres](./figures/m11-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `isCA: true` | El certificado puede firmar otros | El emisor `ca` no puede firmar con él |
-| `ClusterIssuer` de tipo `ca` | Una sola CA para todo el clúster | Cada namespace monta su propia CA |
-| `dnsNames` | Los nombres que cubre el certificado | El cliente rechaza el certificado: el nombre no está en su SAN |
-| `renewBefore` | Renovar con margen antes de vencer | El certificado vence y el sitio cae |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La CA interna**
 
@@ -287,15 +265,7 @@ km11-ingress-tls
 
 ![Captura real: el Ingress con la anotación cluster-issuer obtiene su certificado automáticamente, curl con la CA interna recibe la respuesta por HTTPS y sin la CA rechaza el certificado](./figures/m11-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `cert-manager.io/cluster-issuer` | cert-manager crea el certificado del Ingress | Hay que escribir y mantener cada `Certificate` |
-| `spec.tls[].secretName` | El Secret donde queda el certificado | El controlador sirve un certificado genérico por defecto |
-| `--cacert` | El cliente confía en tu CA | `curl: (60) SSL certificate problem` |
-
-Más ejemplos, de a un escalón:
+- **`spec.tls[].secretName`:** el Secret donde queda el certificado.
 
 **Ejemplo 1 · La aplicación y su Ingress con TLS**
 
@@ -397,9 +367,10 @@ TLS verificado: 0 (0 = válido)
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `api.aurora.localhost` a `tls.hosts` y a las reglas, y aplica: cert-manager vuelve a emitir el certificado con los dos nombres.
-2. Instala `ca.crt` en el almacén de confianza de tu sistema (en macOS, Acceso a Llaveros) y abre `https://segura.aurora.localhost` en el navegador: sin advertencias. Quítala después.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el dominio de `tls.hosts` no coincide con el de `rules`. Cambia el de `tls` a `otra.aurora.localhost` y aplica: Traefik sirve `segura.aurora.localhost` con su certificado genérico por defecto, y `curl --cacert ca.crt` falla con un error de certificado. Los dos dominios deben coincidir.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el dominio de `tls.hosts` no coincide con el de `rules`. Cambia el de `tls` a `otra.aurora.localhost` y aplica: Traefik sirve `segura.aurora.localhost` con su certificado genérico por defecto, y `curl --cacert ca.crt` falla con un error de certificado. Los dos dominios deben coincidir.
 
 **Si no ves eso:** si el certificado no aparece, revisa la anotación (`cluster-issuer`, no `issuer`, para un `ClusterIssuer`) y `kubectl describe ingress aurora-web`.
 
@@ -441,16 +412,6 @@ km11-gateway-tls
 ```
 
 ![Captura real: el Gateway con un listener HTTPS en el puerto 8443 sirve la tienda con el certificado de la CA interna, y al borrar el Secret cert-manager emite uno nuevo con otro número de serie](./figures/m11-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Listener `HTTPS` con `certificateRefs` | El Gateway termina el TLS | El Gateway solo sirve HTTP |
-| Renovación automática | Los certificados no vencen | Caídas por «certificado vencido» |
-| `ClusterIssuer` ACME | Certificados públicos y gratuitos | Hay que comprar y renovar certificados a mano |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un Gateway con HTTPS**
 
@@ -562,10 +523,7 @@ Traefik recargó el Secret nuevo solo: ningún Pod se reinició. Ese es el día 
 
 **Para ir más allá:** [cert-manager](https://cert-manager.io/docs/) · [Emisor CA](https://cert-manager.io/docs/configuration/ca/) · [Certificados para Ingress](https://cert-manager.io/docs/usage/ingress/) · [Let's Encrypt](https://letsencrypt.org/es/how-it-works/) · [Helm](https://helm.sh/docs/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s11-certmanager

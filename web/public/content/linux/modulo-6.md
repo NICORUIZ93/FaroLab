@@ -245,8 +245,6 @@ Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm6-curl
 pregunta: ¿Qué herramienta hace peticiones HTTP desde la terminal?

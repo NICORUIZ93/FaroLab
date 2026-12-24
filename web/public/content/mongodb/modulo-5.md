@@ -97,10 +97,7 @@ La decisión se guía por tus consultas reales: mira qué filtros y órdenes apa
 
 En el **Módulo 6** garantizas la **consistencia**: cuándo una operación sobre un documento ya es atómica y cuándo necesitas una transacción multi-documento, como en una transferencia.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo5-collscan

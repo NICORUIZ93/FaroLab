@@ -188,8 +188,6 @@ Un compañero leyó \(-3\,\text{dB}\) pensando que la amplitud cae a la mitad (0
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-f0
 pregunta: Un RLC con \(L=1\ \text{mH}\) y \(C=1\ \mu\text{F}\). ¿Frecuencia de resonancia \(f_0\) (Hz)?

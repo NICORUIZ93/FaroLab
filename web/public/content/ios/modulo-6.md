@@ -162,16 +162,6 @@ el archivo existe: true
 
 El primer contenedor desapareció al terminar el bloque `do`, y un contenedor **nuevo** encontró los dos envíos en el disco. Eso es persistir.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Model` | Hace que la clase sea guardable y observable | SwiftData no reconoce el tipo |
-| `ModelContainer` | Es el almacén: dónde y qué tipos guarda | No hay dónde guardar |
-| `ModelConfiguration(url:)` | Un archivo concreto en el disco | Se usa la ubicación por defecto de la app |
-| `isStoredInMemoryOnly: true` | Un almacén que desaparece al cerrar: ideal para pruebas | Cada prueba dejaría archivos |
-| `contexto.save()` | Escribe al almacén lo pendiente | Los cambios solo viven en el contexto |
-
 **Ejemplo 4 · Qué pasa si no se guarda**
 
 `ruta-datos/Sources/main.swift`
@@ -208,9 +198,9 @@ Sin `save()` y sin que pase tiempo para el guardado automático, el envío **no 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `¿hay cambios sin guardar? true`, luego `false`, y los tres envíos ordenados por guía.
-2. Ejecuta el Ejemplo 3. Debes ver: `escribí 2 envíos` y `al reabrir hay 2 envíos`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4, sin `save()`. Debes ver: `al reabrir hay 0 envíos`. Guarda siempre lo que no puedas perder.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4, sin `save()`. Debes ver: `al reabrir hay 0 envíos`. Guarda siempre lo que no puedas perder.
 
 **Si no ves eso:** si ves `no such module 'SwiftData'`, compila en macOS con Xcode (`xcode-select -p`). Si el macro `@Model` falla con un error de «plugin», abre el paquete una vez en Xcode o actualiza las herramientas. Los archivos `almacen.store*` quedan en la carpeta del paquete: son el almacén y se pueden borrar.
 
@@ -307,16 +297,6 @@ contienen «luis»: ["Luis Pardo", "Luisa Gil"]
 ```
 
 `localizedStandardContains` ignora mayúsculas y acentos, como un buscador de verdad.
-
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `FetchDescriptor` | Describe una consulta completa | Se traerían todos los objetos |
-| `#Predicate { ... }` | El filtro, traducido al almacén | Habría que filtrar en Swift tras cargar todo |
-| `SortDescriptor` | El orden | Los resultados llegan en un orden indefinido |
-| `fetchLimit` | El tope de resultados | Se traen todos aunque solo se muestren 20 |
-| `fetchCount` | Solo cuenta | Se cargarían objetos para contarlos |
 
 **Ejemplo 3 · `@Query`: una lista que se actualiza sola**
 
@@ -440,9 +420,9 @@ Una función propia no se puede traducir a una condición del almacén: el compi
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `pesados: ["EN-4475", "EN-4476", "EN-4473"]`, `los 2 más pesados: ["EN-4475", "EN-4476"]` y `entre 500 y 1500: 2`.
-2. Ejecuta el Ejemplo 3. Debes ver: `la lista tiene 0 pesados` como primera línea y `la lista tiene 2 pesados` como última, con valores de 1 entre medias.
-3. Rompe y comprueba: compila el Ejemplo 4. Debes ver: `Global functions are not supported in this predicate`. Escribe la comparación dentro del predicado.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: compila el Ejemplo 4. Debes ver: `Global functions are not supported in this predicate`. Escribe la comparación dentro del predicado.
 
 **Si no ves eso:** si el Ejemplo 3 deja el registro vacío, sube el tiempo de `esperar()`. Si `@Query` se queja de que falta el contenedor, falta `.modelContainer(contenedor)` en la vista raíz.
 
@@ -608,15 +588,6 @@ después: rutas = 0 · envíos = 3
 
 Con `.nullify`, la ruta se borró pero los tres envíos **siguen existiendo**, con `ruta` en `nil`: listos para asignarse a otra.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `var ruta: Ruta?` | El extremo «hijo»: a qué ruta pertenece | No se sabe a qué ruta pertenece un envío |
-| `@Relationship(inverse:)` | Une los dos extremos para que se mantengan en sincronía | Cada lado se actualizaría por separado |
-| `deleteRule: .cascade` | Borra los hijos con el padre | Quedan envíos huérfanos |
-| `deleteRule: .nullify` | Deja a los hijos sueltos, sin padre | — (es el valor por defecto) |
-
 **Ejemplo 4 · Una relación debe poder ser `nil`**
 
 `ruta-datos/Sources/Modelo.swift`
@@ -677,9 +648,9 @@ Un envío puede existir **sin** ruta: por eso el extremo hijo es opcional (`Ruta
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `la ruta del envío: Norte` y `envíos de la ruta: ["EN-4472"]`.
-2. Ejecuta el Ejemplo 2 con `.cascade` (el `Modelo.swift` del Ejemplo 1). Debes ver: `antes: rutas = 1 · envíos = 3` y `después: rutas = 0 · envíos = 0`.
-3. Rompe y comprueba: con `.nullify` (Ejemplo 3) ejecuta el Ejemplo 2 otra vez. Debes ver: `después: rutas = 0 · envíos = 3`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: con `.nullify` (Ejemplo 3) ejecuta el Ejemplo 2 otra vez. Debes ver: `después: rutas = 0 · envíos = 3`.
 
 **Si no ves eso:** si el Ejemplo 1 falla con un error de relación inversa, confirma que `inverse:` apunta a `\Envio.ruta` y que ambos tipos se pasan al `ModelContainer`. Para repetir el Ejemplo 2 con `.cascade`, vuelve a poner el `Modelo.swift` del Ejemplo 1.
 
@@ -848,16 +819,6 @@ tras editar: [5, 0]
 
 Los dos envíos guardados con la versión 1 se abrieron con la versión 2, y recibieron `prioridad 0`, el valor por defecto de la propiedad nueva. Después ya se pudo editar y guardar.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `VersionedSchema` | Congela la forma del modelo en una versión | La forma vieja se pierde y no se puede migrar desde ella |
-| `Envio` anidado en cada `enum` | Cada versión conserva su propia copia | Dos versiones no podrían convivir |
-| `SchemaMigrationPlan` | Lista las versiones y sus etapas | SwiftData no sabe cómo pasar de una a otra |
-| `.lightweight` | Migra sin código cuando el cambio es simple | Habría que escribir la transformación |
-| `prioridad: Int = 0` | El valor por defecto para filas viejas | La migración ligera no puede decidir qué poner |
-
 **Ejemplo 3 · Una propiedad nueva sin valor por defecto**
 
 `ruta-datos/Sources/Esquemas.swift`
@@ -947,18 +908,15 @@ Sin un valor por defecto, la migración ligera **no sabe qué poner** en la colu
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `guardados con la versión 1: 2`.
-2. Ejecuta el Ejemplo 2 (con el `Esquemas.swift` correcto, con `= 0`). Debes ver: los dos envíos con `prioridad 0` y `tras editar: [5, 0]`.
-3. Rompe y comprueba: aplica el Ejemplo 3 (sin valor por defecto). Debes ver: `la migración falló` y el motivo que da CoreData, `Validation error missing attribute values on mandatory destination attribute`. Vuelve a poner `= 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: aplica el Ejemplo 3 (sin valor por defecto). Debes ver: `la migración falló` y el motivo que da CoreData, `Validation error missing attribute values on mandatory destination attribute`. Vuelve a poner `= 0`.
 
 **Si no ves eso:** si el Ejemplo 2 no encuentra los envíos, el archivo `migracion.store` se borró: repite el Ejemplo 1 primero. Si el compilador protesta por `static var` y concurrencia, usa `static let` para `versionIdentifier`, como en los ejemplos.
 
 **Para ir más allá:** [SwiftData](https://developer.apple.com/documentation/swiftdata) · [Migraciones con VersionedSchema](https://developer.apple.com/documentation/swiftdata/schemamigrationplan)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io6-swiftdata

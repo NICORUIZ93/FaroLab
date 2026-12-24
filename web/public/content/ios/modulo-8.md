@@ -259,17 +259,6 @@ guardado en el doble: ["EN-4471 firmado por Marta Rey"]
 
 La regla «un frágil necesita firma» se probó con tres líneas y sin simulador: el primer intento no guardó nada y puso un aviso; el segundo guardó y quitó el envío de la lista.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Observable` | Registra qué lee cada vista y avisa solo lo que cambió | La vista no se entera de los cambios |
-| `@MainActor` | Estado y dibujo en el mismo hilo | Carreras de datos entre hilos |
-| `private(set)` | Solo el view model cambia el estado | La vista (o un error) podría escribirlo |
-| `RepositorioEnvios` (protocolo) | Permite darle un almacén falso | Solo se probaría con el almacén real |
-| `RepositorioFalso` | Doble de prueba que anota lo guardado | No se puede comprobar qué se guardó |
-| Estado derivado (`titulo`, `visibles`) | Se calcula de `envios`, nunca se guarda dos veces | El título puede contradecir a la lista |
-
 **Ejemplo 4 · Qué vistas se enterarían de cada cambio**
 
 `ruta-mvvm/Sources/main.swift`
@@ -307,9 +296,9 @@ tras marcar un envío, avisos a esa vista: 1
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `al crear: cargando · Ruta de hoy · 0 pendientes`, luego `tras cargar: lista · Ruta de hoy · 3 pendientes` y el filtro devolviendo `["EN-4472"]`.
-2. Ejecuta el Ejemplo 3. Debes ver: un aviso que nombra la guía `EN-4471` con 3 envíos todavía; después `aviso: ninguno` con 2 envíos, y `guardado en el doble` con la firma de Marta Rey.
-3. Rompe y comprueba: ejecuta el Ejemplo 4 y fíjate en las dos líneas. Debes ver: 0 avisos tras cambiar el filtro y 1 tras marcar. Si el título leyera `filtro`, el primer número ya sería 1.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4 y fíjate en las dos líneas. Debes ver: 0 avisos tras cambiar el filtro y 1 tras marcar. Si el título leyera `filtro`, el primer número ya sería 1.
 
 **Si no ves eso:** si el compilador dice `no such module 'Synchronization'`, el paquete no declara `platforms: [.macOS(.v15)]`. Si `cargar()` deja el estado en `cargando`, falta el `await` al llamarlo.
 
@@ -597,16 +586,6 @@ grep -o '"estado":"[a-z]*"' envios.json
 
 El archivo dice lo mismo, en el orden del arreglo: pendiente, entregado, pendiente.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `MarcarEntregado` | La regla de negocio, una sola vez | La regla se copia en cada pantalla |
-| `RepositorioEnvios` | El contrato entre dominio y datos | El dominio dependería del archivo |
-| `EnvioDTO` | El formato del archivo, separado del modelo | `Codable` se filtra al dominio |
-| `throws(ErrorEnvios)` | Errores de un tipo conocido, sin `any Error` | Cada `catch` tendría que adivinar el tipo |
-| `RepositorioFalso` / `RepositorioEnviosJSON` | Dos almacenes para el mismo contrato | Una sola forma de probar o de ejecutar |
-
 **Ejemplo 4 · Una guía que no existe**
 
 `ruta-mvvm/Sources/main.swift`
@@ -633,9 +612,9 @@ El repositorio detectó que la guía no estaba en el archivo, lanzó `noEncontra
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: cuatro líneas; los dos primeros intentos de `EN-4471` rechazados con `requiereFirma`, `EN-4472` aceptado sin firma y `EN-4471` aceptado con la firma de Marta Rey; `lo que llegó al repositorio` con solo dos entradas.
-2. Ejecuta el Ejemplo 3. Debes ver: `3 pendientes`, luego `2 pendientes`, y un view model nuevo que lee `["EN-4471", "EN-4473"]`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `No se encontró la guía EN-9999.` y los envíos que quedaban sin cambios.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `No se encontró la guía EN-9999.` y los envíos que quedaban sin cambios.
 
 **Si no ves eso:** si el compilador dice `cannot find 'RepositorioEnviosJSON'`, falta declarar `RepositorioEnviosJSON.swift` en `Sources/`. Si el Ejemplo 3 empieza con menos de 3 envíos, el archivo `envios.json` quedó de una ejecución anterior: vuelve a escribirlo como arriba.
 
@@ -995,16 +974,6 @@ Presentacion: solo importa Dominio, Foundation y Observation
 
 Cada comprobación imprime una línea de aprobado cuando no queda ningún `import` fuera de lo permitido.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Target `Dominio` sin dependencias | Las reglas no dependen de nada | El dominio se enreda con la interfaz o los datos |
-| `dependencies:` en `Package.swift` | Declara quién puede importar a quién | Cualquier capa importa cualquier otra |
-| `public` | Marca lo que una capa ofrece a las demás | Las demás capas no ven nada |
-| Capa `App` | Único lugar que conoce las tres capas y las conecta | Las capas se conectan entre sí |
-| Prueba de `import` | Cierra los cruces que el compilador permite | `import SwiftUI` entra en el dominio sin que nadie lo note |
-
 **Ejemplo 4 · El `import` que el compilador sí deja pasar**
 
 `ruta-mvvm/Sources/Dominio/Color.swift`
@@ -1039,9 +1008,9 @@ rm Sources/Dominio/Color.swift
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `sin firma →` con el aviso de `EN-4471` y, después, `con firma → Ruta de hoy · 2 pendientes` con la firma guardada.
-2. Ejecuta el Ejemplo 2. Debes ver: `unable to resolve module dependency: 'Datos'`.
-3. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de `import` del dominio. Debes ver: el archivo `Sources/Dominio/Color.swift` con `import SwiftUI`, mientras la compilación da 0 errores.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de `import` del dominio. Debes ver: el archivo `Sources/Dominio/Color.swift` con `import SwiftUI`, mientras la compilación da 0 errores.
 
 **Si no ves eso:** si el Ejemplo 1 no compila por `cannot find type ... in scope`, falta un `public` en lo que otra capa usa. Si el Ejemplo 2 no muestra el error, falta el `rm -rf .build` (una compilación anterior deja el módulo a la vista). Si la prueba de `import` no encuentra ninguna violación en el Ejemplo 4, revisa que `Color.swift` esté en `Sources/Dominio`.
 
@@ -1225,16 +1194,6 @@ la lista de tres sigue siendo más alta que el error: true
 
 El error no deja la pantalla en blanco: muestra su mensaje y una indicación. Y como el estado de error es un caso del `enum`, olvidar dibujarlo no compilaría.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `crearModelo` (raíz de composición) | El único lugar que elige el almacén | Cada pantalla construye su repositorio |
-| `Entorno` | Real o de prueba con un argumento | Cambiar de almacén exige tocar la vista |
-| `PantallaEnvios` | Dibuja el estado, sin lógica | La lógica se mezcla con el dibujo |
-| `switch` sobre `Estado` | Obliga a dibujar los cuatro estados | Un estado queda sin pantalla |
-| `ImageRenderer` | Dibuja la vista en memoria para medirla | Solo se vería abriendo el simulador |
-
 **Ejemplo 4 · Olvidar cargar**
 
 `ruta-mvvm/Sources/App/main.swift`
@@ -1265,10 +1224,7 @@ Sin `cargar()`, el view model queda en `cargando` con cero filas y la pantalla s
 
 **Para ir más allá:** [Observation](https://developer.apple.com/documentation/observation) · [Swift Package Manager: targets](https://www.swift.org/documentation/package-manager/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io8-mvvm

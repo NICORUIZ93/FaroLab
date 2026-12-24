@@ -35,13 +35,7 @@ flowchart LR
   JVM --> Meta["Metaspace (clases cargadas y JIT)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `-Xms64m -Xmx128m` | Preasigna mínimo y fija el límite estricto de Heap en RAM | En contenedores ajustados el proceso puede crecer hasta recibir `OOMKill` del kernel |
-| `-XX:+HeapDumpOnOutOfMemoryError` | Escribe un archivo `.hprof` al ocurrir `OutOfMemoryError` | Pierdes la evidencia para descubrir qué colección retuvo memoria |
-| `Runtime.getRuntime().maxMemory()` | Permite observar el presupuesto efectivo configurado por la JVM | No verificas si el contenedor respetó tus límites |
+- **`Runtime.getRuntime().maxMemory()`:** permite observar el presupuesto efectivo configurado por la JVM.
 
 **Arranque con límites reales de `ServidorDiagnostico.java`:**
 
@@ -57,9 +51,10 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `ServidorDiagnostico` pasando `-Xms64m -Xmx128m` y verifica `maxHeapMB=128`.
-2. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
-3. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
+2. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
 
 ---
 
@@ -76,14 +71,6 @@ Java 25 trae por defecto **G1GC**, que divide el Heap en regiones (en nuestro ca
 ```animacion
 j14-gc-jit
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `-XX:+UseG1GC` (defecto en JDK 25) | Recolector balanceado basado en regiones generacionales | Banderas viejas como `-XX:+UseConcMarkSweepGC` fallan al arrancar Java 25 |
-| `-XX:+UseZGC` (ZGC generacional) | Minimiza pausas *Stop-The-World* a sub-milisegundo | Servicios críticos con Heaps grandes sufrirían picos de latencia GC |
-| JIT *HotSpot* | Optimiza bucles ejecutados miles de veces tras el calentamiento | Las primeras mil iteraciones siempre son más lentas que el estado estacionario |
 
 ```bash
 # Inspección de regiones G1 en el servidor activo:
@@ -117,14 +104,6 @@ Igualmente crítico al desplegar actualizaciones es cerrar ordenadamente: al env
 ```animacion
 j14-jcmd-sigterm
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `jcmd <pid> GC.heap_info` | Muestra ocupación real del Heap y regiones sin parar el proceso | Operas a ciegas ante fugas lentas de memoria |
-| `jcmd <pid> Thread.print` | Imprime la pila exacta de cada hilo (`WAITING`, `BLOCKED`, `RUNNABLE`) | Imposible detectar *deadlocks* o hilos atascados en espera |
-| `addShutdownHook(...)` + `SIGTERM` | Libera sockets, pools y bases al apagar ordenadamente | Peticiones en vuelo se cortan a la mitad con `kill -9` |
 
 **Archivo completo — `ServidorDiagnostico.java`:**
 
@@ -187,9 +166,10 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Comprueba que funciona
 
-1. Arranca `ServidorDiagnostico --esperar` en segundo plano y captura su `$PID`.
-2. Ejecuta `jcmd $PID GC.heap_info` y `jcmd $PID Thread.print`, comprobando el estado `WAITING (parking)` en `CountDownLatch.await`.
-3. Envía `kill -TERM $PID` y verifica en `/tmp/srv_diag.log` la impresión `Apagado limpio SIGTERM ejecutado (recursos liberados)`. **Rompe y comprueba · 2 min:** repite lanzando y usando `kill -9 $PID` y confirma que el `ShutdownHook` nunca alcanza a imprimirse.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `jcmd $PID GC.heap_info` y `jcmd $PID Thread.print`, comprobando el estado `WAITING (parking)` en `CountDownLatch.await`.
+2. Envía `kill -TERM $PID` y verifica en `/tmp/srv_diag.log` la impresión `Apagado limpio SIGTERM ejecutado (recursos liberados)`. **Rompe y comprueba · 2 min:** repite lanzando y usando `kill -9 $PID` y confirma que el `ShutdownHook` nunca alcanza a imprimirse.
 
 ---
 
@@ -206,14 +186,6 @@ Puedes activarlo al arranque con `-XX:StartFlightRecording=filename=aurora.jfr,d
 ```animacion
 j14-jfr-profiling
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `-XX:StartFlightRecording=filename=...,duration=2s` | Graba eventos nativos de hilos, asignaciones, flags y GC en disco | Quedas sin trazabilidad temporal de latencias o picos |
-| `jfr summary aurora.jfr` | Resume tipos de eventos grabados directamente en terminal | Tendrías que abrir herramientas gráficas para una primera inspección |
-| Sobrecosto < 1 % integrado en HotSpot | Permite grabar directamente en tráfico real sin falsear tiempos | Profilers externos intrusivos multiplican tiempos reales |
 
 ```bash
 java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError \
@@ -241,9 +213,9 @@ jfr summary aurora.jfr | head -n 22
 
 #### Comprueba que funciona
 
-1. Ejecuta `ServidorDiagnostico` con `-XX:StartFlightRecording=filename=aurora.jfr,duration=2s` y confirma que crea `aurora.jfr`.
-2. Ejecuta `jfr summary aurora.jfr` y revisa las columnas `Count` y `Size (bytes)`.
-3. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa el aviso inmediato de JFR al fallar al escribir la grabación.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa el aviso inmediato de JFR al fallar al escribir la grabación.
 
 ---
 
@@ -261,13 +233,7 @@ Por eso en Java profesional las micro-mediciones se hacen con **JMH** (*Java Mic
 j14-jmh-benchmark
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `@Warmup` en JMH | Permite que HotSpot compile a nativo los métodos calientes antes de medir | Mides el arranque lento del intérprete en lugar del código optimizado |
-| `Blackhole` / retorno explícito | Consume el cálculo evitando que el JIT elimine código muerto | Un bucle cuyo retorno se ignora puede reducirse a `0 ns` irreales |
-| Comparar contra métricas reales de negocio | Evita micro-optimizar código irrelevante | Optimizas nanosegundos en RAM cuando el cuello real está en una query N+1 SQL |
+- **Comparar contra métricas reales de negocio:** evita micro-optimizar código irrelevante.
 
 ```java
 // Esquema estándar de benchmark con JMH (dependencia org.openjdk.jmh:jmh-core)
@@ -290,9 +256,10 @@ jfr summary aurora.jfr | grep -E "Allocation|Duration"
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Explica con tus palabras por qué un bucle de prueba en `main()` sin consumir el resultado engaña al medir con `System.nanoTime()`.
-2. Verifica con JFR (`jdk.ThreadAllocationStatistics`) dónde está realmente la presión de memoria antes de tocar código.
-3. **Rompe y comprueba · 2 min:** escribe una prueba rápida cronometrando la primera llamada vs la llamada número `50_000` de un método matemático y observa la enorme diferencia antes y después del calentamiento JIT.
+2. **Rompe y comprueba · 2 min:** escribe una prueba rápida cronometrando la primera llamada vs la llamada número `50_000` de un método matemático y observa la enorme diferencia antes y después del calentamiento JIT.
 
 ---
 
@@ -311,14 +278,6 @@ j14-jlink-appcds
 ```
 
 [Laboratorio visual interactivo: JRE mínimo con jdeps y jlink](/visuals/temas/java/modulo-14-jvm-runtime.html)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `jdeps --print-module-deps` | Descubre la lista exacta de módulos JDK usados por tu JAR | O bien sobran módulos pesados o falta alguno en runtime (`NoClassDefFoundError`) |
-| `jlink --add-modules java.base ...` | Empaqueta un mini-runtime autosuficiente de apenas `42 MB` | Despliegas el JDK entero (>300 MB) en cada contenedor |
-| `--strip-debug --no-man-pages` | Recorta metadatos de ayuda no usados en producción | La imagen queda innecesariamente más pesada |
 
 **Construcción y ejecución real verificada con módulos de Tienda Aurora:**
 
@@ -340,9 +299,9 @@ Precio final Tienda Aurora: 1615 centavos
 
 #### Comprueba que funciona
 
-1. Comprueba con `jdeps` que el módulo base requerido es `java.base`.
-2. Ejecuta `jlink` y mide el tamaño resultante con `du -sh runtime-minimo` (`42M`).
-3. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
 
 ---
 
@@ -382,12 +341,11 @@ Precio final Tienda Aurora: 1615 centavos
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: jv14-heap
 pregunta: ¿Qué bandera de la JVM fija el tamaño máximo del heap?
 texto: -Xmx
+texto: Xmx
 pista: x-max.
 paso: El heap es donde viven los objetos.
 paso: -Xmx define su tamaño máximo (por ejemplo -Xmx512m).

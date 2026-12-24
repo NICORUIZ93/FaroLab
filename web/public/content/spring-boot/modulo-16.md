@@ -68,14 +68,6 @@ dependencies {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Dependencia | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `spring-boot-starter-webmvc` | Servidor web (Tomcat) y controladores | No hay servidor al que conectarse |
-| `spring-boot-starter-websocket` | Soporte de WebSocket y el servidor STOMP | No existen `@EnableWebSocketMessageBroker` ni `@MessageMapping` |
-| `spring-boot-starter-websocket-test` | Herramientas para probar WebSocket (tema 5) | No puedes escribir la prueba automática |
-
 **Ejemplo 3 · Comprobar que compila**
 
 ```bash
@@ -88,9 +80,7 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
-2. Mira las dependencias. Debes ver: `spring-boot-starter-websocket` y `spring-boot-starter-websocket-test`.
-3. Compila. Debes ver: `compila bien`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
@@ -144,16 +134,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@EnableWebSocketMessageBroker` | Enciende el servidor STOMP | La clase no hace nada |
-| `addEndpoint("/ws-reparto")` | La URL de conexión | No hay a dónde conectarse (404) |
-| `setAllowedOriginPatterns(...)` | Qué páginas web pueden conectarse | Con valor vacío por defecto, solo el mismo origen |
-| `setApplicationDestinationPrefixes("/app")` | Destinos que llegan a tus métodos | Los envíos no llegan a ningún `@MessageMapping` |
-| `enableSimpleBroker("/topic")` | Canales en memoria para escuchar | Nadie recibe nada |
-
 **Ejemplo 2 · Arrancar y comprobar el saludo de conexión**
 
 Se lanza en segundo plano (en tu computador, en la Terminal 1: `./gradlew bootRun`). Luego se pide la conexión a mano con `curl`: debe responder `101` («cambio de protocolo»: de HTTP a WebSocket).
@@ -171,9 +151,10 @@ arrancó
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea `WebSocketConfig.java` y arranca con `./gradlew bootRun`. Debes ver en la terminal: `Started RepartoApiApplication`.
-2. Pide la conexión con el `curl` del Ejemplo 2. Debes ver: `101`.
-3. Rompe y comprueba: pide la misma conexión a una URL que no existe, `/ws-otro`. Debes ver: `404`.
+2. Rompe y comprueba: pide la misma conexión a una URL que no existe, `/ws-otro`. Debes ver: `404`.
 
 **Si no ves eso:** `404` en `/ws-reparto` → la clase de configuración no está en `co.reparto.api` (Spring solo lee de ahí hacia abajo) o falta `@Configuration`. `Port 8080 was already in use` → otra aplicación usa el puerto; ciérrala o agrega `server.port=8081` a `application.properties` y cambia el puerto en los comandos.
 
@@ -228,15 +209,6 @@ public class TelemetriaController {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Controller` (no `@RestController`) | Controlador de mensajes | `@RestController` no atiende mensajes STOMP como esperas |
-| `@MessageMapping("/gps/{pedidoId}")` | Recibe lo enviado a `/app/gps/...` | El envío se pierde sin error |
-| `@DestinationVariable` | Lee el `7` de la ruta | `pedidoId` no se llena |
-| `@SendTo("/topic/pedidos/{pedidoId}")` | Publica el resultado a los suscritos | Nadie recibe la posición |
-
 **Ejemplo 2 · Compilar**
 
 ```bash
@@ -250,8 +222,9 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Crea `TelemetriaController.java` junto a la configuración. Compila. Debes ver: `compila bien`.
-2. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
 
 **Si no ves eso:** `cannot find symbol` en `DestinationVariable` → falta el `import` del paquete `org.springframework.messaging.handler.annotation`. El tema 4 mostrará los mensajes de verdad; aquí solo se compila.
 
@@ -365,9 +338,10 @@ c.txt:0
 
 #### Comprueba que funciona
 
-1. Con la aplicación corriendo, abre dos terminales: en la primera `node clientes/observador.mjs 7` y en la segunda `node clientes/conductor.mjs 7`. Debes ver en la primera: `recibido: {"pedidoId":7,"lat":4.711,"lng":-74.0721}`.
-2. Repite con tres observadores como en el Ejemplo 3. Debes ver: `1` en los dos del pedido 7 y `0` en el del pedido 8.
-3. Rompe y comprueba: pon el conductor en un pedido distinto (`node clientes/conductor.mjs 9`) con un observador en el 7. Debes ver: el observador no imprime ningún `recibido`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Repite con tres observadores como en el Ejemplo 3. Debes ver: `1` en los dos del pedido 7 y `0` en el del pedido 8.
+2. Rompe y comprueba: pon el conductor en un pedido distinto (`node clientes/conductor.mjs 9`) con un observador en el 7. Debes ver: el observador no imprime ningún `recibido`.
 
 **Si no ves eso:** `WebSocket is not defined` → tu Node es anterior a la versión 22; actualízalo. `ECONNREFUSED` → la aplicación no está corriendo o usa otro puerto. El observador no recibe nada → arrancó después del conductor (se suscribe tarde) o el número de pedido no coincide.
 
@@ -481,9 +455,10 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea la prueba y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
-2. Cambia el `-74.0721` esperado y vuelve a correr. Debes ver: `la prueba falla` y `2 tests completed, 1 failed`.
-3. Rompe y comprueba: comenta la línea `sesion.send(...)` y corre. Debes ver: la prueba falla porque `poll` devuelve `null` tras 5 segundos.
+2. Rompe y comprueba: comenta la línea `sesion.send(...)` y corre. Debes ver: la prueba falla porque `poll` devuelve `null` tras 5 segundos.
 
 **Si no ves eso:** `cannot find symbol` en `JacksonJsonMessageConverter` → falta `spring-boot-starter-websocket-test` o la dependencia de Jackson; mira el tema 1. La prueba falla a veces con `null` → la suscripción tardó más que el `Thread.sleep(300)`; en un computador lento sube a 1000.
 
@@ -553,18 +528,16 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 
 #### Comprueba que funciona
 
-1. Con la lista cerrada, pide la conexión con `Origin: http://localhost:8080` y con `Origin: http://malo.example`. Debes ver: `101` la primera y `403` la segunda.
-2. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
-3. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
+2. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
 
 **Si no ves eso:** el origen ajeno da `101` con la lista cerrada → olvidaste reiniciar la aplicación después de cambiar la configuración. En producción la lista debe tener los dominios reales con `https`, nunca `*`.
 
 **Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb16-websocket

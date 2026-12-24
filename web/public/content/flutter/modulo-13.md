@@ -30,14 +30,6 @@ flowchart LR
   Data["data (Dio / JSON snake_case)"] -->|"implementa / mapea"| D
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Campos `final` + `const` | Impide mutaciones accidentales compartidas entre pantallas | Otra pantalla altera el precio en memoria sin notificar a Riverpod |
-| `copyWith(...)` | Crea una copia actualizada sin modificar el objeto original | Tendrías que reescribir todos los campos cada vez que cambia uno |
-| `operator ==` + `Object.hash` | Compara por valor y no por puntero de memoria | `ProductoModelo.fromJson(...) == original` devolvería `false` |
-
 **Definición real con `@freezed` en `lib/features/catalogo/domain/producto_modelo.dart`:**
 
 ```dart
@@ -91,9 +83,10 @@ No issues found! (ran in 1.7s)
 
 #### Comprueba que funciona
 
-1. Verifica que `dart run build_runner build --delete-conflicting-outputs` creó los archivos reales `producto_modelo.freezed.dart` y `producto_modelo.g.dart`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome`, agrega un nuevo campo con `@Default(...)` en `ProductoModelo`, corre `build_runner` y presiona **`R` (Hot Restart)** en la consola para ver reflejada la estructura sin reinstalar la app.
-3. **Rompe y comprueba · 2 min:** borra `part 'producto_modelo.freezed.dart';` y observa el error inmediato de compilación sobre `_$ProductoModelo`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome`, agrega un nuevo campo con `@Default(...)` en `ProductoModelo`, corre `build_runner` y presiona **`R` (Hot Restart)** en la consola para ver reflejada la estructura sin reinstalar la app.
+2. **Rompe y comprueba · 2 min:** borra `part 'producto_modelo.freezed.dart';` y observa el error inmediato de compilación sobre `_$ProductoModelo`.
 
 ---
 
@@ -110,14 +103,6 @@ Con **`@JsonSerializable(fieldRename: FieldRename.snake)`**, **`@JsonKey(name: '
 ```animacion
 fl13-json-serializable
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@JsonKey(name: 'precio_centavos')` / `fromJson` | Traduce el formato `snake_case` del backend a `camelCase` en Dart | `json['precioCentavos']` llega `null` y rompe el cast `as int` |
-| `(json['disponible'] as bool?) ?? true` | Aplica valor por defecto cuando un campo opcional no viene | Respuestas parciales de versiones viejas de API lanzan excepción |
-| `toJson()` simétrico | Emite las mismas claves `snake_case` al enviar o cachear datos | El ciclo `fromJson(modelo.toJson())` pierde datos o falla |
 
 **Contrato `snake_case` y enum resiliente generados en `producto_modelo.dart`:**
 
@@ -174,14 +159,6 @@ La arquitectura ***feature-first*** encapsula cada capacidad del negocio bajo **
 fl13-feature-first
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `presentation/` | Aloja páginas y widgets visuales que consumen estado | Widgets mezclados con lógica SQL o HTTP imposibles de mantener |
-| `application/` | Contiene notifiers/providers que orquestan casos de uso | La UI llama repositorios directamente y duplica estados de carga |
-| `domain/` + `data/` | Separa entidades puras (`domain`) de adaptadores Dio/SQLite (`data`) | Cambiar de proveedor HTTP obliga a reescribir reglas de negocio |
-
 **Estructura verificada por capas en `aurora_app`:**
 
 ```yaml
@@ -228,12 +205,6 @@ Al mantener **`ProductoModelo`** y las interfaces de repositorio en Dart puro, p
 fl13-dominio-puro
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Cero imports de `flutter` o `dio` | Mantiene entidades y reglas de negocio agnósticas del framework | Un cambio en UI o librería HTTP rompe modelos de negocio |
-| `equals` + `hashCode` verificados | Asegura que reconstruir desde JSON produce la misma clave hash | Colecciones `Set`/`Map` y `Provider` pierden coincidencia de entidades |
 
 <details>
 <summary>Red de seguridad: lib/features/catalogo/domain/producto_modelo.dart y test/aurora_m13_features_test.dart completos</summary>
@@ -316,13 +287,11 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m13_features
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m13_features_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Rompe y comprueba · 2 min:** quita `@Default(true)` en `disponible` dentro de `ProductoModelo`, corre `dart run build_runner build` y observa qué exige ahora el constructor `const factory`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Rompe y comprueba · 2 min:** quita `@Default(true)` en `disponible` dentro de `ProductoModelo`, corre `dart run build_runner build` y observa qué exige ahora el constructor `const factory`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl13-freezed

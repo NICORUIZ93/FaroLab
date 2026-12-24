@@ -120,8 +120,6 @@ En el **Módulo 6** haces una app de **varias pantallas** con React Router (ruta
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: re5-store
 pregunta: ¿Cuándo conviene estado GLOBAL (Redux) en vez de useState local?

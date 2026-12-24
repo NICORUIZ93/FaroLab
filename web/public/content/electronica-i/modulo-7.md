@@ -239,8 +239,6 @@ Un compañero usó \(I_C = \beta I_B\) sin comprobar si \(V_{CE} > 0.2\,\text{V}
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m7-ic
 pregunta: Transistor BJT con \(\beta=100\) e \(I_B=20\ \mu\text{A}\). Corriente de colector \(I_C=\beta I_B\)?

@@ -31,7 +31,6 @@ Una **señal** es una función que transporta información sobre un fenómeno f�
 
 La regla: *continua/discreta* se refiere al **tiempo**; *analógica/digital* se refiere a la **amplitud**.
 
-
 ### Tema 2: Señales periódicas, pares e impares · Básico · 20 min
 
 **Fundamento teórico:** Una señal es periódica si existe \(T>0\) tal que \(x(t+T)=x(t)\) para todo \(t\); el menor \(T>0\) es su periodo fundamental \(T_0\). Además, toda señal admite una descomposición única en parte par (simétrica: \(x_p(t)=\frac{1}{2}[x(t)+x(-t)]\)) y parte impar (antisimétrica: \(x_i(t)=\frac{1}{2}[x(t)-x(-t)]\)), propiedad clave para simplificar integrales y series de Fourier.
@@ -51,7 +50,6 @@ Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(
 
 Y el periodo de \(\cos(3t)\) es \(T = 2\pi/3\), porque \(T=2\pi/\omega\) con \(\omega=3\).
 
-
 ### Tema 3: Energía y potencia de una señal · Básico · 30 min
 
 **Fundamento teórico:** Por convención normalizada sobre una carga de \(1\,\Omega\), la potencia instantánea es \(|x(t)|^2\). Si la integral total \(E = \int_{-\infty}^{\infty} |x(t)|^2\,dt\) es finita (típico de pulsos y transitorios que se apagan), la señal es de **energía** (y su potencia promedio es 0). Si \(E=\infty\) pero el promedio temporal \(P = \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^T |x(t)|^2\,dt\) es finito y positivo (típico de señales periódicas), es de **potencia**.
@@ -68,7 +66,6 @@ Tomando una resistencia unitaria \(R = 1\,\Omega\), la potencia instantánea es 
 - **Energía:** \(E=\int_0^\infty (e^{-2t})^2\,dt = \int_0^\infty e^{-4t}\,dt = \tfrac{1}{4}\) (finita).
 - Como \(0 < E < \infty\), es una **señal de energía** y su potencia media es \(0\).
 - En cambio, \(\cos(\omega t)\) tiene energía infinita pero potencia \(P=\tfrac{A^2}{2}\): es **señal de potencia**.
-
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
@@ -174,8 +171,6 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**: aqu�
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 1.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-energia

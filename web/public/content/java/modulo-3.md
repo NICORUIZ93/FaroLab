@@ -68,9 +68,10 @@ Ticket -> $149,00 COP
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoLambdas.java`. **Debes ver:** `¿Venta alta?: true` y el ticket formateado.
-2. Fíjate en que ninguna interfaz llevó una clase auxiliar separada: cada lambda implementa directamente el método único de la interfaz estándar.
-3. **Si no ves eso:** revisa que importaste todas las interfaces desde `java.util.function.*` (el formato decimal `,` o `.` depende de la configuración regional de tu sistema).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Fíjate en que ninguna interfaz llevó una clase auxiliar separada: cada lambda implementa directamente el método único de la interfaz estándar.
+2. **Si no ves eso:** revisa que importaste todas las interfaces desde `java.util.function.*` (el formato decimal `,` o `.` depende de la configuración regional de tu sistema).
 
 ---
 
@@ -127,9 +128,10 @@ compose (primero cupón, luego IVA): 11305
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `DemoComposicionFuncional` y compara `11400` frente a `11305`. **Debes ver:** en `andThen`, primero sube a `11900` (IVA) y luego resta `500`; en `compose`, primero baja a `9500` y sobre eso aplica el 19 %.
-2. Prefiere siempre `andThen` para que el orden de lectura de izquierda a derecha coincida con el orden real de ejecución.
-3. **Si no ves eso:** revisa que usas multiplicación entera `(c * 119) / 100` en centavos antes de redondear.
+2. **Si no ves eso:** revisa que usas multiplicación entera `(c * 119) / 100` en centavos antes de redondear.
 
 ---
 
@@ -210,9 +212,10 @@ Error al reutilizar Stream: stream has already been operated upon or closed
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoStreams` y observa `[CAF-001 ($149), TE-003 ($112)]` más el mensaje exacto `stream has already been operated upon or closed`. **Debes ver:** las tres líneas de salida.
-2. Verifica que `toList()` (Java 16+) devuelve directamente una lista inmodificable sin escribir `.collect(Collectors.toList())`.
-3. **Si no ves eso:** revisa que `filter` va **antes** de `sorted` y `map` para no ordenar ni transformar elementos descartados.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que `toList()` (Java 16+) devuelve directamente una lista inmodificable sin escribir `.collect(Collectors.toList())`.
+2. **Si no ves eso:** revisa que `filter` va **antes** de `sorted` y `map` para no ordenar ni transformar elementos descartados.
 
 ---
 
@@ -360,8 +363,6 @@ Con orElseGet (ausente): 990
 **Para ir más allá:** consulta la guía oficial de [java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html) y [java.util.Optional](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv3-filter

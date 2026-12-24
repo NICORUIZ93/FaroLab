@@ -107,10 +107,7 @@ El primer cliente recibió un `ObjectId` automático; el segundo usó `'c-ana'` 
 
 En el **Módulo 2** viene la decisión más importante de MongoDB: cuándo meter datos **dentro** del documento (embebido) y cuándo guardarlos en otra colección (referencia).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo1-count

@@ -81,8 +81,6 @@ En el **Módulo 9** proteges la base: **autenticación y roles**, para que cada 
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: mo8-watch
 pregunta: ¿Qué método abre un Change Stream sobre una colección?

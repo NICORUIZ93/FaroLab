@@ -60,8 +60,6 @@ En el **Módulo 1** escribes tu primer componente con JSX y aprendes a pasarle d
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: re0-libreria
 pregunta: ¿Por qué se dice que React es una librería y no un framework completo como Angular?

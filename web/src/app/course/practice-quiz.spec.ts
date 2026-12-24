@@ -64,7 +64,7 @@ solucion: 10/2000 = 5 mA.`)!;
     const pipe = parsePracticeBlock('id: c2\npregunta: ¿?\ntexto: {{ fecha | date }}')!;
     expect(checkTextAnswer('{{fecha|date}}', pipe.texts!)).toBe('correct');
     expect(checkTextAnswer('{{ fecha | time }}', pipe.texts!)).toBe('wrong');
-    expect(checkTextAnswer('ngserve', ['ng serve'])).toBe('wrong');
+    expect(checkTextAnswer('ngserve', ['ng serve'])).toBe('close');
     expect(checkTextAnswer('{{ fecha  |  date }}', pipe.texts!)).toBe('correct');
   });
 
@@ -85,5 +85,36 @@ opciones:
     expect(html).toContain('class="practica-card"');
     expect(html).toContain('practica-meta');
     expect(html).not.toMatch(/data-|\sid=/);
+  });
+});
+
+describe('respuestas escritas como las escribe una persona', () => {
+  const casos: [string, string[], string][] = [
+    ['ng s', ['npm start', 'ng serve'], 'correct'],
+    ['$ npm run start', ['npm start'], 'correct'],
+    ['ng serve --open', ['ng serve'], 'correct'],
+    ['npx ng serve', ['ng serve'], 'correct'],
+    ['ng build', ['npm start', 'ng serve'], 'wrong'],
+    ['docker run -d nginx', ['docker run'], 'correct'],
+    ['docker container logs web', ['docker logs'], 'correct'],
+    ['docker ps', ['docker run'], 'wrong'],
+    ['component', ['@component'], 'correct'],
+    ['@Component()', ['component'], 'correct'],
+    ['El hook useState', ['usestate'], 'correct'],
+    ['queryClient.invalidateQueries()', ['invalidatequeries'], 'correct'],
+    ['dist/mi-app/browser', ['dist/<app>/browser', 'browser'], 'correct'],
+    ['proyeccion', ['proyección'], 'correct'],
+    ['namespace', ['namespaces'], 'correct'],
+    ['usestat', ['usestate'], 'close'],
+    ['swichMap', ['switchmap'], 'close'],
+    ['CMD o ENTRYPOINT', ['cmd'], 'wrong'],
+    ['no uses record', ['record'], 'wrong'],
+    ['sí', ['no'], 'wrong'],
+    ['set', ['$set'], 'wrong'],
+    ['<->', ['<->'], 'correct'],
+    ['**', ['**'], 'correct'],
+  ];
+  it.each(casos)('«%s» frente a %j da «%s»', (escrito, validas, esperado) => {
+    expect(checkTextAnswer(escrito, validas)).toBe(esperado);
   });
 });

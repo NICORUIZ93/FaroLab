@@ -34,8 +34,6 @@ flowchart LR
 sb06-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · A dónde vas a llegar**
 
 Al final del capítulo, la misma petición recibe `401`, `403` o `201` según quién la haga:
@@ -82,8 +80,6 @@ Sin credenciales, `401`. El operador se identificó, pero no tiene permiso: `403
 ```animacion
 sb06-filter-chain
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El starter cierra todo**
 
@@ -225,9 +221,9 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `spring-boot-starter-security` y arranca con `dev`. Debes ver: en el log, `Using generated security password:` seguido de una clave al azar.
-2. Ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Basic realm="Realm", charset="UTF-8"`.
-3. Guarda `SeguridadConfig.java` en el paquete `seguridad`, reinicia y ejecuta `curl -s -i localhost:8080/hola`. Debes ver: `HTTP/1.1 200`, `X-Frame-Options: DENY` y `Hola desde reparto-api`. Con `/pedidos`, el código sigue siendo `401`.
 
 **Si no ves eso:** `/hola` sigue en `401` → la clase no tiene `@Configuration`, o el método `@Bean` no devuelve `http.build()`; cópialo del ejemplo y reinicia. `/pedidos` responde `200` → pusiste `anyRequest().authenticated()` antes de `/hola` o escribiste `permitAll()` en `anyRequest`.
 
@@ -246,8 +242,6 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos
 ```animacion
 sb06-usuarios
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos usuarios en memoria**
 
@@ -364,9 +358,9 @@ Un hash de BCrypt empieza con `$2a$10$` (versión y costo 10), mide 60 caractere
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega el `BCryptPasswordEncoder` y los dos usuarios en memoria, reinicia y mira el log. Debes ver: que ya no aparece `Using generated security password`.
-2. Ejecuta `curl -s -o /dev/null -w '%{http_code}\n' -u operador:operador123 localhost:8080/pedidos`. Debes ver: `200`.
-3. Guarda `PasswordEncoderTest.java` y ejecuta `./gradlew test --tests '*PasswordEncoderTest'`. Debes ver: `bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED`.
 
 **Si no ves eso:** el operador recibe `401` con la clave correcta → creaste el usuario con la clave sin pasarla por el `PasswordEncoder`; usa `encoder.encode("operador123")` como en el ejemplo. Sigue saliendo la clave generada → el bean de usuarios no es un `UserDetailsService` o no tiene `@Bean`.
 
@@ -385,8 +379,6 @@ Un hash de BCrypt empieza con `$2a$10$` (versión y costo 10), mide 60 caractere
 ```animacion
 sb06-http-basic
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin credenciales, mal y bien**
 
@@ -415,9 +407,7 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 
 #### Comprueba que funciona
 
-1. Ejecuta `echo -n operador:operador123 | base64`. Debes ver: `b3BlcmFkb3I6b3BlcmFkb3IxMjM=`.
-2. Ejecuta `curl -s -o /dev/null -w '%{http_code}\n' -u operador:clavemala localhost:8080/pedidos/1`. Debes ver: `401`.
-3. Ejecuta `curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/pedidos/1`. Debes ver: el mismo JSON que con `-u operador:operador123`, que empieza con `{"id":1,"cliente":"Ana Gómez"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el Base64 termina distinto → olvidaste el `-n` de `echo` y se codificó también el salto de línea. Con la cabecera escrita a mano da `401` → copiaste el texto con un espacio o sin el `=` final.
 
@@ -436,8 +426,6 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 ```animacion
 sb06-csrf
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El POST se rechaza**
 
@@ -530,8 +518,9 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 
 #### Comprueba que funciona
 
-1. Con la `SeguridadConfig` del tema 3, manda el `POST` de Camilo Ortiz con `-u operador:operador123`. Debes ver: `HTTP/1.1 401`, aunque la clave es buena.
-2. Agrega `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS`, reinicia y repite el `POST` con `-i`. Debes ver: `HTTP/1.1 201`, `Location: /pedidos/9` (o tu número) y ninguna línea `Set-Cookie: JSESSIONID`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS`, reinicia y repite el `POST` con `-i`. Debes ver: `HTTP/1.1 201`, `Location: /pedidos/9` (o tu número) y ninguna línea `Set-Cookie: JSESSIONID`.
 
 **Si no ves eso:** sigue el `401` → no reiniciaste, o el `.csrf(...)` quedó en otro bean que no es la `SecurityFilterChain` que usas. Sale `400` → el JSON tiene un error de comillas; cópialo del ejemplo.
 
@@ -550,8 +539,6 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 ```animacion
 sb06-jwt
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Firmar un token**
 
@@ -819,9 +806,10 @@ Los claims dicen quién es (`sub`), quién lo firmó (`iss`), cuándo vence (`ex
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega el starter, el secreto en `application.yml`, `JwtEncoder`, `JwtDecoder` y `TokenController`; reinicia y ejecuta `curl -s -X POST -u admin:admin123 localhost:8080/token`. Debes ver: `{"token":"eyJ` y al final `"expiraEnSegundos":3600}`.
 2. Guarda el token con `TOKEN=$(…| jq -r .token)` y lee su segunda parte con `base64 -d`. Debes ver: `"iss":"reparto-api","sub":"admin"` y `"roles":["ADMIN","OPERADOR"]`.
-3. Ejecuta `curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos/1`. Debes ver: el pedido de `"Ana Gómez"`. Con `Bearer token.falso.123`, debes ver `HTTP/1.1 401` y `error="invalid_token"`.
 
 **Si no ves eso:** `/token` falla → revisa que el secreto de `application.yml` tenga 32 caracteres o más (HS256 lo exige). El `curl` con `$TOKEN` da `401` → la variable quedó vacía porque `jq` no está instalado o el `/token` falló; ejecuta `echo $TOKEN` y revisa.
 
@@ -840,8 +828,6 @@ Los claims dicen quién es (`sub`), quién lo firmó (`iss`), cuándo vence (`ex
 ```animacion
 sb06-cors
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El preflight sin CORS**
 
@@ -980,9 +966,10 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 
 #### Comprueba que funciona
 
-1. Con la `SeguridadConfig` del tema 6, manda el preflight `OPTIONS` con `Origin: http://localhost:4200`. Debes ver: `HTTP/1.1 401` y ninguna línea `Access-Control`.
-2. Agrega `.cors(withDefaults())` y el bean `corsConfigurationSource`, reinicia y repite. Debes ver: `HTTP/1.1 200`, `Access-Control-Allow-Origin: http://localhost:4200` y `Access-Control-Allow-Methods: GET,POST,PUT,DELETE`.
-3. Repite con `Origin: http://sitio-malo.com`. Debes ver: `HTTP/1.1 403` e `Invalid CORS request`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `.cors(withDefaults())` y el bean `corsConfigurationSource`, reinicia y repite. Debes ver: `HTTP/1.1 200`, `Access-Control-Allow-Origin: http://localhost:4200` y `Access-Control-Allow-Methods: GET,POST,PUT,DELETE`.
+2. Repite con `Origin: http://sitio-malo.com`. Debes ver: `HTTP/1.1 403` e `Invalid CORS request`.
 
 **Si no ves eso:** responde `200` pero sin cabeceras `Access-Control` → el método del bean no se llama exactamente `corsConfigurationSource`. El origen permitido recibe `403` → escribiste el origen con `/` al final o con otro puerto; debe ser `http://localhost:4200`.
 
@@ -1001,8 +988,6 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 ```animacion
 sb06-401-403
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Reglas por rol**
 
@@ -1334,17 +1319,14 @@ Quince pruebas en verde, incluidas las que demuestran el `401` y el `403`. Este 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega las reglas con `hasRole("ADMIN")`, reinicia y manda el `POST /conductores` de Rosa Vargas sin credenciales, como operador y como admin. Debes ver: `HTTP/1.1 401`, luego `HTTP/1.1 403`, y al final `{"id":4,"nombre":"Rosa Vargas","placa":"DEF321","pedidos":[]}`.
-2. Con un token de operador, ejecuta el `DELETE` de `/pedidos/9`. Debes ver: `HTTP/1.1 403` y `error="insufficient_scope"`.
-3. Ejecuta `./gradlew test` sin cambiar las pruebas. Debes ver: `expected: 200` / `but was: 401` y `13 tests completed, 5 failed`.
-4. Agrega `@Import(SeguridadConfig.class)` y `@WithMockUser` como en el Ejemplo 3 y ejecuta `./gradlew test`. Debes ver: `sinCredencialesResponde401() PASSED`, `unOperadorNoPuedeBorrarPedidos() PASSED` y `BUILD SUCCESSFUL`.
+2. Agrega `@Import(SeguridadConfig.class)` y `@WithMockUser` como en el Ejemplo 3 y ejecuta `./gradlew test`. Debes ver: `sinCredencialesResponde401() PASSED`, `unOperadorNoPuedeBorrarPedidos() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** el admin también recibe `403` → escribiste `hasRole("ROLE_ADMIN")`; `hasRole` agrega `ROLE_` solo. Las pruebas `POST` siguen en `403` → falta `@Import(SeguridadConfig.class)` y la prueba usa la seguridad por defecto, con CSRF activo.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb6-filter

@@ -284,9 +284,9 @@ Había un `.env` en la carpeta y no entró, gracias a `.dockerignore`. El token 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. `ls` no debe mostrar `.env`, y `capas.py` sí debe encontrarlo.
-2. Ejecuta el Ejemplo 2. Debes ver `0 archivo(s) encontrados` dos veces.
-3. Rompe y comprueba: borra `buena/.dockerignore`, cambia `COPY app.py .` por `COPY . .`, reconstruye con el nombre `aurora-facturas:rota` y busca de nuevo. El `.env` reaparece. Restaura los dos archivos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: borra `buena/.dockerignore`, cambia `COPY app.py .` por `COPY . .`, reconstruye con el nombre `aurora-facturas:rota` y busca de nuevo. El `.env` reaparece. Restaura los dos archivos.
 
 **Si no ves eso:** si la construcción falla en `--mount`, tu Docker es muy antiguo o tiene BuildKit desactivado. Si `capas.py` no abre el archivo, vuelve a crearlo con `escanear.sh`.
 
@@ -435,9 +435,9 @@ La puerta solo bloquea por críticas **con corrección**. Si rechazara también 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. En `segura` todas las respuestas deben ser `no` y las capacidades, ceros.
-2. Ejecuta el Ejemplo 3. `mala` se rechaza con varios motivos y `buena` se aprueba.
-3. Rompe y comprueba: en `tmpfs` cambia `noexec` por `exec`, corre `docker compose up -d segura` y repite `revisar.sh segura`. La última línea cambia a `SÍ`. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: en `tmpfs` cambia `noexec` por `exec`, corre `docker compose up -d segura` y repite `revisar.sh segura`. La última línea cambia a `SÍ`. Restaura el valor.
 
 **Si no ves eso:** si `segura` se reinicia, mira `docker compose logs segura`; casi siempre la aplicación intenta escribir donde no puede. Dale un `tmpfs` para esa carpeta en vez de quitar `read_only`.
 
@@ -604,10 +604,11 @@ Los dos errores aparecen antes de que exista nada en la nube. Corregir un archiv
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. `app-minima` debe tener un solo `PERMITIDO` y `app-amplia`, cuatro.
-2. Ejecuta el Ejemplo 3. Deben salir el depósito público y el SSH abierto.
-3. Rompe y comprueba: en `minima.json` cambia el recurso por `"*"`, aplica la política de nuevo y repite. La nómina pasa a `PERMITIDO`: limitar la acción sin limitar el recurso no alcanza.
-4. Al terminar, apaga todo con `docker compose down`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. Deben salir el depósito público y el SSH abierto.
+2. Rompe y comprueba: en `minima.json` cambia el recurso por `"*"`, aplica la política de nuevo y repite. La nómina pasa a `PERMITIDO`: limitar la acción sin limitar el recurso no alcanza.
+3. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si todo sale `PERMITIDO`, falta la variable `FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED`. Si todo sale denegado, el emulador se reinició y perdió las identidades: vuelve a correr `preparar.sh` tras un `docker compose up -d --force-recreate nube aws`.
 
@@ -616,8 +617,6 @@ Los dos errores aparecen antes de que exista nada en la nube. Corregir un archiv
 **Para ir más allá:** [Trivy](https://trivy.dev/) · [Secretos al construir (Docker)](https://docs.docker.com/build/building/secrets/) · [Hoja de referencia de Docker (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) · [Buenas prácticas de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy16-shared

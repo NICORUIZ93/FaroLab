@@ -93,15 +93,6 @@ AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N -> 3.3
 
 El primero, con `S:C` (el fallo salta a otro componente), sube hasta el tope de 10.0. El segundo, un fallo local, difícil, con privilegios e interacción y poco impacto, cae a la franja baja. La misma fórmula ordena los dos extremos.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Explotabilidad | Mide cómo de fácil es el ataque | La nota ignora la barrera de entrada |
-| Impacto (C/I/A) | Mide qué se pierde | No se distingue una fuga de un borrado |
-| `S` (alcance) | Marca si el fallo salta de componente | Se subestima un escape de sandbox |
-| `redondea` | Redondeo oficial hacia arriba | Las notas no coinciden con el NVD |
-
 **Ejemplo 3 · Rompe y comprueba: sin impacto no hay severidad**
 
 ```bash
@@ -116,9 +107,10 @@ Si las tres métricas de impacto son `N` (nada se pierde), el impacto es cero y 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: el vector seguido de `-> 9.8`.
-2. Ejecuta el Ejemplo 2. Debes ver: el primero en `10.0` y el segundo en la franja baja (entre `0.1` y `3.9`).
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `-> 0.0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Debes ver: el primero en `10.0` y el segundo en la franja baja (entre `0.1` y `3.9`).
+2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `-> 0.0`.
 
 **Si no ves eso:** si la nota sale distinta, revisa los pesos de las tablas (`AV`, `AC`, etc.) contra la especificación 3.1. Si da error al partir el vector, confirma que escribiste las ocho métricas separadas por `/`.
 
@@ -180,19 +172,11 @@ H-02 | CRITICA  9.1 | INTERNO  | Puerto MySQL abierto solo en LAN
 
 El Command Injection expuesto va primero. Fíjate en que el MySQL con CVSS 9.1 queda por debajo del robo de sesión 7.5: la exposición a Internet pesa más que medio punto de severidad.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `expuesto` | Dice si el fallo da a Internet | Se prioriza solo por el número |
-| Orden por dos claves | Exposición primero, CVSS después | Lo interno tapa lo expuesto |
-| `nivel` | Traduce el número a una franja | Cuesta leer la urgencia de un vistazo |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: cuatro líneas, con `H-01` arriba y `H-02` el último de los expuestos... observa el orden completo.
-2. Confirma que los tres expuestos (`INTERNET`) salen antes que el interno (`INTERNO`), aunque el interno tenga CVSS 9.1.
-3. Rompe y comprueba: cambia `"expuesto": False` del `H-02` a `True` y vuelve a ejecutar. Ahora el `H-02` (9.1) sube por encima del `H-03` (7.5).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia `"expuesto": False` del `H-02` a `True` y vuelve a ejecutar. Ahora el `H-02` (9.1) sube por encima del `H-03` (7.5).
 
 **Si no ves eso:** si el orden no cambia, revisa que ordenas por la tupla `(expuesto, cvss)` con `reverse=True`. Si las columnas se desalinean, es solo el ancho del texto, no afecta el orden.
 
@@ -276,15 +260,6 @@ fin
 
 La `nginx 1.21.0` queda por encima del rango y no produce ninguna línea: no es un falso positivo que reportar. La `php-fpm 7.2.0`, en cambio, sí cae dentro de su CVE y se marca.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `cvedb.json` | Rango afectado por cada CVE | Hay que buscar a mano cada versión |
-| `tupla` | Compara versiones como números | `1.9` saldría mayor que `1.18` |
-| rango `[desde, hasta)` | Marca solo lo que de verdad aplica | Falsos positivos en versiones parcheadas |
-| «VALIDAR en changelog» | Recuerda el backporting | Se reporta un fallo ya corregido |
-
 **Ejemplo 3 · Rompe y comprueba: comparar versiones como texto**
 
 ```bash
@@ -300,17 +275,15 @@ Como texto, `1.9.0` sale *mayor* que `1.18.0` (porque `9` va después de `1`), l
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `CVE-2021-23017 (CVSS 7.7) afecta a nginx 1.18.0 -> VALIDAR en changelog`.
-2. Ejecuta el Ejemplo 2. Debes ver: que `nginx 1.21.0` no genera ninguna línea de CVE, y que `php-fpm 7.2.0` sí marca `CVE-2019-11043`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `como texto: False` y `como numeros: True`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `como texto: False` y `como numeros: True`.
 
 **Si no ves eso:** si una versión dentro de rango no se marca, revisa que `tupla` extrae bien los números con la expresión regular. Si `cruzar.py` no abre la base, confirma que `cvedb.json` está en la misma carpeta y es JSON válido.
 
 **Para ir más allá:** [Calculadora oficial de CVSS 3.1](https://www.first.org/cvss/calculator/3.1) · [Base de datos nacional de vulnerabilidades (NVD)](https://nvd.nist.gov/) · [Lista CVE de MITRE](https://cve.mitre.org/) · [CWE: tipos de debilidad](https://cwe.mitre.org/)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy8-cvss

@@ -35,8 +35,6 @@ flowchart LR
 sb15-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Generar el proyecto con GraphQL**
 
 Las dependencias son `graphql` (Spring for GraphQL) y `web` (Spring Web MVC, que recibe las peticiones HTTP).
@@ -134,8 +132,6 @@ Tomcat arrancó, pero `/graphql` responde 404: Spring for GraphQL solo publica e
 sb15-esquema
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El primer esquema**
 
 `src/main/resources/graphql/schema.graphqls`
@@ -175,8 +171,9 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 
 #### Comprueba que funciona
 
-1. Crea `src/main/resources/graphql/schema.graphqls` con `type Query` y `Pedido`, y reinicia. Debes ver: en el log, `Loaded 1 resource(s) in the GraphQL schema.`, `Unmapped fields: {Query=[pedidos]}` y `GraphQL endpoint HTTP [POST] /graphql`.
-2. Manda la consulta `{ pedidos { id cliente } }`. Debes ver: `{"errors":[{"message":"The field at path '/pedidos' was declared as a non null type` …: el campo existe, pero nadie lo responde todavía.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Manda la consulta `{ pedidos { id cliente } }`. Debes ver: `{"errors":[{"message":"The field at path '/pedidos' was declared as a non null type` …: el campo existe, pero nadie lo responde todavía.
 
 **Si no ves eso:** sigue el `404` → el archivo no está en `src/main/resources/graphql` o su extensión no es `.graphqls` (con `s` al final). El log no muestra el reporte → no reiniciaste después de crear el esquema.
 
@@ -195,8 +192,6 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 ```animacion
 sb15-query-mapping
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Listar pedidos**
 
@@ -371,8 +366,6 @@ Spring convierte el `ID` `2` en el `Long` del parámetro. El pedido 9 no existe 
 sb15-schema-mapping
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El conductor de cada pedido**
 
 El repositorio de conductores escribe en el log cada búsqueda, como si fuera una consulta a la base de datos.
@@ -513,8 +506,7 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 #### Comprueba que funciona
 
-1. Guarda `Conductor`, `ConductorRepositorio`, el esquema y el método `@SchemaMapping`, reinicia y manda `{ pedido(id: 1) { cliente conductor { nombre placa } } }`. Debes ver: `"conductor":{"nombre":"Jorge Díaz","placa":"ABC123"}` y en el log `Consulta: conductor 10`.
-2. Sin reiniciar, manda `{ pedido(id: 1) { cliente } }`. Debes ver: `{"data":{"pedido":{"cliente":"Ana Gómez"}}}` y ninguna línea nueva de `Consulta` en el log.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `conductor` llega en `null` y el reporte de inspección lista `conductor` como campo sin mapear → falta `typeName = "Pedido"` en `@SchemaMapping`, o el método no se llama `conductor`. Falla la validación del campo → no agregaste `conductor: Conductor` al tipo `Pedido` en el esquema.
 
@@ -533,8 +525,6 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 ```animacion
 sb15-mutation-mapping
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear un pedido**
 
@@ -650,9 +640,9 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `type Mutation` y el `input` al esquema, guarda `CrearPedidoEntrada` y el método `@MutationMapping`, reinicia y manda la mutación de Pedro Gil. Debes ver: `{"data":{"crearPedido":{"id":"4","cliente":"Pedro Gil","conductor":null}}}`.
-2. Manda `{ pedidos { id cliente } }`. Debes ver: cuatro pedidos, el último `{"id":"4","cliente":"Pedro Gil"}`.
-3. Manda la mutación con `variables` del Ejemplo 2. Debes ver: `{"data":{"crearPedido":{"id":"5","cliente":"Sofía Lara"}}}`.
 
 **Si no ves eso:** la mutación falla con un error de comillas → en la terminal, las comillas del texto van escapadas (`\"Pedro Gil\"`); cópiala igual o usa la versión con `variables`. `crearPedido` no responde → el nombre del record no coincide con el del `input` del esquema (`CrearPedidoEntrada`) o falta `@Argument` en el parámetro `entrada`.
 
@@ -671,8 +661,6 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 ```animacion
 sb15-batch-mapping
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Contar las consultas con @SchemaMapping**
 
@@ -779,8 +767,9 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 
 #### Comprueba que funciona
 
-1. Con el `@SchemaMapping` del tema 5, manda `{ pedidos { cliente conductor { nombre } } }`. Debes ver: en el log, tres líneas: `Consulta: conductor 10`, `Consulta: conductor 20` y `Consulta: conductor 10`.
-2. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
 
 **Si no ves eso:** siguen saliendo tres consultas → quedaron los dos métodos (`@SchemaMapping` y `@BatchMapping`) o no reiniciaste; deja solo el de lotes.
 
@@ -799,8 +788,6 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 ```animacion
 sb15-error-campo
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir el teléfono del conductor**
 
@@ -922,16 +909,14 @@ El reporte queda vacío y la consulta trae el teléfono. Regla: cada campo del e
 
 #### Comprueba que funciona
 
-1. Con el código del tema 6, manda `{ pedido(id: 1) { cliente conductor { nombre telefono } } }`. Debes ver: `Validation error (FieldUndefined@[pedido/conductor/telefono]) : Field 'telefono' in type 'Conductor' is undefined`.
-2. Agrega `telefono: String!` al tipo `Conductor` del esquema y reinicia. Debes ver: en el log, `Unmapped fields: {Conductor=[telefono]}`.
-3. Agrega `telefono` al record y al repositorio, reinicia y repite la consulta. Debes ver: `Unmapped fields: {}` en el log y `"conductor":{"nombre":"Jorge Díaz","telefono":"3001234567"}`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `telefono: String!` al tipo `Conductor` del esquema y reinicia. Debes ver: en el log, `Unmapped fields: {Conductor=[telefono]}`.
+2. Agrega `telefono` al record y al repositorio, reinicia y repite la consulta. Debes ver: `Unmapped fields: {}` en el log y `"conductor":{"nombre":"Jorge Díaz","telefono":"3001234567"}`.
 
 **Si no ves eso:** sigue el `FieldUndefined` → el campo quedó en otro tipo del esquema (por ejemplo en `Pedido`) o no reiniciaste. Sigue el error de `non null type` → el campo del record se llama distinto del esquema (`telefono`, sin tilde ni mayúsculas), o el repositorio no llena el teléfono.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb15-graphql

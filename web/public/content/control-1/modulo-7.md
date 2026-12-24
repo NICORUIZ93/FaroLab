@@ -245,8 +245,6 @@ A los \(35\,\text{s}\) del escalón, no a los \(30\): el retardo se suma.
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m7-4tau
 pregunta: Sistema de primer orden con \(\tau=2\ \text{s}\). ¿En qué tiempo alcanza ~98 % del valor final (4\(\tau\))?

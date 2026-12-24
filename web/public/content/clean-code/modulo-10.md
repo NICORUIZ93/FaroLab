@@ -34,8 +34,6 @@ flowchart LR
 cc10-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La carpeta del dominio**
 
 Crea la carpeta `dominio` y, dentro, las carpetas `co/reparto/pedidos/domain` (el paquete). `Main.java` va en `dominio`, afuera del paquete: es quien usa el dominio.
@@ -82,8 +80,6 @@ Desde Java 22, `java Main.java` también compila los otros archivos `.java` que 
 ```animacion
 cc10-entidad
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos pedidos con los mismos datos**
 
@@ -224,11 +220,11 @@ Id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `PedidoId.java` y `Pedido.java` en `dominio/co/reparto/pedidos/domain/`, cambia `Main.java` por el del ejemplo 1 y ejecuta `java Main.java`. Debes ver: `Mismo cliente y mismo peso: true`, `¿Son el mismo pedido? false` y `¿El primero es él mismo? true`.
-2. Cambia solo `Main.java` por el del ejemplo 2 y ejecuta. Debes ver: `Id: 7c9e6679-7425-40de-944b-e07fc1f90ae7`, `¿Mismo id? true` y `¿Un id nuevo es igual? false`.
 
 **Si no ves eso:** si sale `package co.reparto.pedidos.domain does not exist`, los archivos no están en `co/reparto/pedidos/domain/` o ejecutaste desde otra carpeta → ejecuta desde `dominio`. Si `¿Son el mismo pedido?` sale `true`, el `equals` de `Pedido` compara cliente y peso en vez del id.
-
 
 ### Tema 3: Objetos de valor: Dinero · Básico · 15 min
 
@@ -245,8 +241,6 @@ Id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
 ```animacion
 cc10-dinero
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dinero que sabe sumar y multiplicar**
 
@@ -390,11 +384,9 @@ La regla de la tarifa quedó en un solo lugar, con nombres: `TARIFA_BASE` y `POR
 
 #### Comprueba que funciona
 
-1. Guarda `Dinero.java`, cambia `Main.java` por el del ejemplo 1 y ejecuta. Debes ver: `Tarifa de 2 kg: $9.000` y `¿Es igual a $9.000? true`.
-2. Cambia `Pedido.java` y `Main.java` por los del ejemplo 2 y ejecuta. Debes ver: `Ana Gómez paga $9.000` y `Luis Peña paga $81.000`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `$9,000` con coma o `COP`, el formato no usa `Locale.of("es", "CO")` → copia esa línea de `Dinero.java`. Si `Pedido.java` no compila con `cannot find symbol: class Dinero`, `Dinero.java` no tiene la línea `package co.reparto.pedidos.domain;`.
-
 
 ### Tema 4: Objeto de valor: Direccion · Básico · 10 min
 
@@ -411,8 +403,6 @@ La regla de la tarifa quedó en un solo lugar, con nombres: `TARIFA_BASE` y `POR
 ```animacion
 cc10-direccion
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una dirección que se revisa sola**
 
@@ -583,8 +573,6 @@ Ana Gómez recibe en Calle 80 # 15-20, Bogotá y paga $9.000
 ```animacion
 cc10-invariantes
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un pedido no nace roto**
 
@@ -781,8 +769,6 @@ Las líneas 8 a 12 de `Dinero.java` son la invariante. Todos los `Dinero` del pr
 ```animacion
 cc10-estado
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un pedido que avanza de estado**
 
@@ -983,8 +969,6 @@ El pedido se negó y su estado no cambió. La regla «primero conductor, despué
 ```animacion
 cc10-excepciones
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una excepción con nombre de negocio**
 
@@ -1291,16 +1275,13 @@ La usará el servicio del capítulo 11 cuando busque un pedido que no está guar
 
 #### Comprueba que funciona
 
-1. Guarda `ReglaDeNegocioException.java`, cambia los cuatro archivos del dominio y `Main.java` por los del ejemplo 1, y ejecuta. Debes ver: `Regla de Reparto: Solo se entrega un pedido ASIGNADO; este está CREADO` y `Regla de Reparto: El peso debe estar entre 1 y 50 kg: 51`.
-2. Guarda `PedidoNoEncontradoException.java`, cambia `Main.java` por el del ejemplo 2 y ejecuta. Debes ver: `No existe el pedido 00000000-0000-0000-0000-000000000001` y `Regla de Reparto: El id del pedido es obligatorio`.
-3. Ejecuta `find co -name "*.java" | sort` (en Windows, `dir /s /b co\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `find co -name "*.java" | sort` (en Windows, `dir /s /b co\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
 
 **Si no ves eso:** si el programa termina con una traza de `IllegalArgumentException`, uno de los cuatro archivos todavía lanza la excepción vieja y el `catch (ReglaDeNegocioException ...)` no la atrapa → busca `IllegalArgumentException` en la carpeta `co` y cámbiala. Si el `find` muestra menos de siete, falta guardar alguno.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc10-valor

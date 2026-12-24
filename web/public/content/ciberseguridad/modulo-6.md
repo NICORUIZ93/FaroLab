@@ -110,16 +110,6 @@ total de fugas: 2
 
 El auditor revisa las cabeceras sospechosas y marca las dos que llevan números de versión. Automatizar la revisión evita que se te escape una.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `server_version` | Lo que el servidor anuncia de sí mismo | Por defecto filtra Python y su versión |
-| `X-Powered-By` | Cabecera que delata lenguaje y versión | Regala el objetivo del siguiente paso |
-| `arrancar` en un hilo | Sirve mientras el script hace la petición | Habría que abrir dos terminales |
-| `auditor.py` | Revisa todas las cabeceras sin olvidar ninguna | La revisión manual se salta alguna |
-| Reconocimiento activo | Interactúa con el objetivo autorizado | Sin permiso, es intrusión |
-
 **Ejemplo 3 · Rompe y comprueba: un servidor endurecido**
 
 `servidor_seguro.py`
@@ -159,9 +149,9 @@ El servidor endurecido no anuncia versiones, así que el auditor reporta `total 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Server: DemoHTTP/1.4.2` y `X-Powered-By: PHP/7.2.0`.
-2. Ejecuta el Ejemplo 2. Debes ver: dos líneas `[FUGA]` y `total de fugas: 2`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `total de fugas: 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `total de fugas: 0`.
 
 **Si no ves eso:** si Python no encuentra `servidor`, revisa que los tres archivos están en la misma carpeta. Si el Ejemplo 3 reporta fugas, confirma que `version_string` devuelve un texto sin números y que `server_version` está vacío.
 
@@ -273,21 +263,12 @@ DMARC: presente
 
 Con el registro DMARC añadido, el mismo auditor ya no reporta el hallazgo: el dominio deja de ser suplantable. Restaura la zona del Ejemplo 1 para conservar el caso vulnerable de práctica.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Registro A | La IP a la que apunta el dominio | El nombre no resuelve |
-| Registro MX | Por dónde entra el correo | No llegan los correos |
-| Registro NS | Qué servidores mandan en la zona | La delegación DNS falla |
-| TXT con SPF | Qué servidores pueden enviar correo | Cualquiera envía en tu nombre |
-| TXT `_dmarc` | Qué hacer con el correo que no pasa SPF | El dominio es suplantable |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `A: 2`, `MX: 1`, `NS: 2`, `SPF: presente` y `[HALLAZGO] DMARC ausente`.
-2. Observa que el hallazgo describe el riesgo real: correo suplantable.
-3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `DMARC: presente` y ningún hallazgo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Observa que el hallazgo describe el riesgo real: correo suplantable.
+2. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `DMARC: presente` y ningún hallazgo.
 
 **Si no ves eso:** si `dns_audit.py` no cuenta bien, revisa que las columnas de la zona están separadas por espacios o tabulaciones y que cada línea tiene nombre, tipo y valor. Si el DMARC no se detecta, comprueba que su nombre es exactamente `_dmarc`.
 
@@ -400,15 +381,6 @@ rutas sensibles expuestas: 1
 
 El inventario lista solo las rutas que responden y marca `/backup` como ruta sensible expuesta: ese es el primer objetivo a cerrar.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Lista de rutas | Qué probar de forma ordenada | Se exploran rutas al azar |
-| Código de respuesta | Distingue lo que existe de lo que no | No se sabe qué está abierto |
-| Conjunto `SENSIBLES` | Qué rutas no deberían estar abiertas | Una fuga grave pasa inadvertida |
-| Inventario con conteo | Prioriza el siguiente paso | El escaneo va sin rumbo |
-
 **Ejemplo 3 · Rompe y comprueba: proteger la ruta sensible**
 
 `rutas.py`
@@ -454,17 +426,15 @@ Al cambiar `/backup` a 403 en el servidor, el mismo inventario deja de marcar ru
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `200 /`, `200 /backup`, `403 /admin` y `404 /secreto`.
-2. Ejecuta el Ejemplo 2. Debes ver: `activo: /backup (200)  <- SENSIBLE EXPUESTA` y `rutas sensibles expuestas: 1`.
-3. Rompe y comprueba: cambia `/backup` a `403` en `rutas.py` y ejecuta el Ejemplo 3. Debes ver: `rutas sensibles expuestas: 0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: cambia `/backup` a `403` en `rutas.py` y ejecuta el Ejemplo 3. Debes ver: `rutas sensibles expuestas: 0`.
 
 **Si no ves eso:** si todos los códigos son 404, revisa que las rutas de `RUTAS` empiezan por `/`. Si `inventario.py` no importa `rutas`, confirma que ambos archivos están en la misma carpeta.
 
 **Para ir más allá:** [OWASP: cabeceras seguras](https://owasp.org/www-project-secure-headers/) · [SPF, DKIM y DMARC explicados](https://www.cloudflare.com/learning/dns/dns-records/dns-dmarc-record/) · [crt.sh, transparencia de certificados](https://crt.sh/) · [Guía de reconocimiento de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy6-pasivo

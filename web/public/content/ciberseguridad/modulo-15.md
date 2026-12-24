@@ -244,9 +244,10 @@ La **matriz de permisos** prueba lo permitido y lo prohibido. Se corre en cada c
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. En `8051` todo da 200; en `8052`, solo la factura 1.
-2. Ejecuta el Ejemplo 2. La insegura falla en tres combinaciones.
-3. Rompe y comprueba: en la versión segura cambia `dueno = ?` por `dueno <> ?`, reinicia y audita. Fallan las seis: la prueba detecta también que nadie vea lo suyo. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. La insegura falla en tres combinaciones.
+2. Rompe y comprueba: en la versión segura cambia `dueno = ?` por `dueno <> ?`, reinicia y audita. Fallan las seis: la prueba detecta también que nadie vea lo suyo. Restaura el valor.
 
 **Si no ves eso:** si todo da 401, revisa la cabecera `Authorization`.
 
@@ -463,8 +464,6 @@ PASA  A10 ante un fallo, no aprueba
 **Para ir más allá:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) · [Control de acceso (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [Prevenir XSS (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [Instalación con huellas (pip)](https://pip.pypa.io/en/stable/topics/secure-installs/)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy15-owasp

@@ -86,8 +86,6 @@ En el **Módulo 8** reaccionas a los cambios en tiempo real con **Change Streams
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: mo7-jsonschema
 pregunta: ¿Qué palabra clave define las reglas de validación de una colección?

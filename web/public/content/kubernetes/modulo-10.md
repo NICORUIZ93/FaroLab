@@ -38,17 +38,6 @@ km10-ingress
 
 ![Captura real: el Ingress aurora-tienda envía tienda.aurora.localhost a la web y la ruta /api a la API, mientras un dominio desconocido recibe 404 del controlador](./figures/m10-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Controlador de Ingress | El proxy que ejecuta las reglas | El Ingress existe pero nada responde |
-| `ingressClassName` | Elige qué controlador atiende la regla | Con varios controladores, ninguno o el equivocado la atiende |
-| `host` | Varias aplicaciones en la misma IP | Todo el tráfico va al mismo sitio |
-| `pathType: Prefix` | `/api` y `/api/pedidos` van al mismo backend | Las subrutas no coinciden |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos aplicaciones y sus Services**
 
 `entrada/apps.yaml`
@@ -212,16 +201,6 @@ km10-middlewares
 
 ![Captura real: con el middleware stripPrefix la API recibe /pedidos en lugar de /api/pedidos, y el middleware de cabeceras agrega X-Frame-Options a la respuesta](./figures/m10-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Middleware `stripPrefix` | La aplicación no tiene que conocer el prefijo público | La API recibe `/api/pedidos` y responde 404 |
-| Middleware `headers` | Cabeceras de seguridad en un solo lugar | Cada aplicación las repite (o las olvida) |
-| Anotación del controlador | Engancha el middleware al Ingress | El middleware existe pero no se aplica |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos middlewares de Traefik**
 
 `entrada/middlewares.yaml`
@@ -372,16 +351,9 @@ km10-gateway
 
 ![Captura real: la GatewayClass traefik aceptada, el Gateway aurora-entrada programado con su dirección y la HTTPRoute aceptada que envía la tienda a la web y /api a la API](./figures/m10-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `GatewayClass` | Une los Gateways con un controlador | Los Gateways quedan sin programar |
-| `Gateway.listeners` | Puerto, protocolo y rutas permitidas | No hay punto de entrada |
-| `allowedRoutes.namespaces` | Qué equipos pueden publicar rutas | Cualquiera, o nadie, cuelga rutas del Gateway |
-| `HTTPRoute.parentRefs` | A qué Gateway se engancha la ruta | La ruta existe pero no recibe tráfico |
-
-Más ejemplos, de a un escalón:
+- **`Gateway.listeners`:** puerto, protocolo y rutas permitidas.
+- **`allowedRoutes.namespaces`:** qué equipos pueden publicar rutas.
+- **`HTTPRoute.parentRefs`:** a qué Gateway se engancha la ruta.
 
 **Ejemplo 1 · La clase y el Gateway**
 
@@ -506,16 +478,6 @@ km10-canary
 ```
 
 ![Captura real: de 100 peticiones unas 80 van a api-v1 y unas 20 a api-v2 con pesos 80 y 20, la cabecera X-Version v2 fuerza la v2 y el filtro URLRewrite quita /api](./figures/m10-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `backendRefs[].weight` | Probar una versión con una parte del tráfico | Todo o nada: la versión nueva recibe el 100 % de golpe |
-| `matches.headers` | Llevar a un grupo concreto a la versión nueva | No hay forma de probar en producción sin afectar a todos |
-| Filtro `URLRewrite` | Quitar el prefijo público de forma estándar | Anotaciones propias de cada controlador |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La versión 2 de la API**
 
@@ -646,10 +608,7 @@ Las 5 peticiones con la cabecera fueron a la v2, y la API recibió `/pedidos`: e
 
 **Para ir más allá:** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Retiro de Ingress NGINX](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) · [Gateway API](https://gateway-api.sigs.k8s.io/) · [Traefik y Gateway API](https://doc.traefik.io/traefik/routing/providers/kubernetes-gateway/) · [Middlewares de Traefik](https://doc.traefik.io/traefik/middlewares/overview/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s10-ingress

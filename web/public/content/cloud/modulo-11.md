@@ -95,17 +95,6 @@ fl11-primera-maquina
 
 ![Captura real: se crea la máquina hola, se ejecuta con una entrada y el historial muestra cada estado](./figures/m11-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `StartAt` | Dice por dónde empieza | Step Functions no sabe a qué estado entrar |
-| `Next` / `End` | Une los estados en un camino | El flujo queda sin salida: la definición se rechaza |
-| Rol de ejecución | Permisos con los que corre el flujo | Los pasos que llaman a otros servicios no tendrían permiso |
-| Historial | Registro de cada paso | No sabes qué pasó cuando algo falla |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La definición**
 
 `flujos/hola.json`
@@ -203,17 +192,6 @@ fl11-decisiones
 ```
 
 ![Captura real: la misma máquina da normal con total 50 y grande con total 500; otra espera 2 segundos y falla con el error Roto](./figures/m11-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Choice` + `Default` | Caminos distintos según los datos | Todos los pedidos siguen el mismo camino |
-| `Wait` | Pausa sin consumir código | Habrías que programar un temporizador |
-| `Fail` con `Error`/`Cause` | Errores con nombre, fáciles de buscar | Un fallo anónimo difícil de diagnosticar |
-| `Parameters` / `ResultPath` | Dar forma a los datos entre pasos | Los pasos pisan los datos de los anteriores |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una decisión**
 
@@ -317,9 +295,10 @@ aws stepfunctions describe-execution --execution-arn $e --query output --output 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Cambia `Revisar` para que el umbral sea 1000 y comprueba que 500 ahora da «normal».
-2. Ejecuta `espera` y comprueba que primero está `RUNNING` y luego `FAILED`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si paras con `stop-execution` una ejecución que está esperando. Queda en estado `ABORTED`. Compruébalo con una máquina que espere 30 segundos.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si paras con `stop-execution` una ejecución que está esperando. Queda en estado `ABORTED`. Compruébalo con una máquina que espere 30 segundos.
 
 **Si no ves eso:** si el `Choice` no entra por la rama esperada, comprueba que el campo se llama exactamente igual que en la entrada (`$.total`) y que el valor es un **número**, no un texto; si `jq` no existe, instálalo (`brew install jq` / `sudo apt install jq`).
 
@@ -343,16 +322,6 @@ fl11-lambda-reintentos
 
 ![Captura real: una Task llama a la función doble y guarda el resultado en $.r; otra, con Retry y Catch, falla tres veces y se recupera](./figures/m11-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Task` con `Resource` | Llama a una función concreta | El flujo no hace nada útil |
-| `Retry` | Absorbe fallos temporales | Un fallo momentáneo tumba el flujo |
-| `Catch` | Un camino alternativo ante el fallo | El flujo termina en `FAILED` |
-| `ResultPath` | Conserva la entrada junto al resultado | El resultado pisa los datos originales |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una función que duplica**
 
@@ -486,16 +455,6 @@ fl11-paralelo-map
 
 ![Captura real: Parallel devuelve ["a","b"], Map recorre tres números y el flujo envía un mensaje a SQS y guarda un ítem en DynamoDB sin ninguna Lambda](./figures/m11-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Parallel` | Hace varias cosas a la vez | Todo se encadena y tarda la suma |
-| `Map` | Procesa cada elemento de una lista | Habría que repetir estados a mano |
-| Integración directa | Llama a SQS o DynamoDB sin Lambda | Una función intermedia para nada |
-| `ItemsPath` | Dice dónde está la lista | El `Map` falla con «Items must reference an array» |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos ramas a la vez**
 
@@ -654,7 +613,6 @@ El flujo escribió el ítem `p1` directamente en la tabla.
 **Si no ves eso:** si la integración de SQS o DynamoDB falla, comprueba que la cola o la tabla existen **antes** de ejecutar el flujo y que los nombres coinciden; si `Map` falla, la entrada no tiene la lista donde dice `ItemsPath`.
 
 **Para ir más allá:** [Guía de Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) · [Lenguaje de estados (ASL)](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html) · [Reintentos y captura de errores](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) · [Integraciones de servicios](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html)
-
 
 ## Autoevaluación del capítulo
 

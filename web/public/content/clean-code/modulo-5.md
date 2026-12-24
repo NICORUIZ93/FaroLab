@@ -26,8 +26,6 @@ Se mira qué campos usa cada método. Los que andan juntos se van a su propia cl
 cc05-cohesion
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: una clase con dos temas**
 
 `Pedido` guarda datos del paquete y del conductor. `describir` usa solo los del paquete; `describirConductor`, solo los del conductor.
@@ -154,8 +152,6 @@ Se escribe `Dinero` como record, `sumar` devuelve un `Dinero` nuevo, y el constr
 ```animacion
 cc05-records
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El problema: un valor que cambia**
 
@@ -294,8 +290,6 @@ Se separa cada responsabilidad en su clase (`CalculadoraDeTarifa`, `ImpresoraDeG
 cc05-srp
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: una clase con tres jefes**
 
 `Envio` calcula la tarifa (comercial), arma la guía (operaciones) y prepara el guardado (sistemas).
@@ -395,11 +389,9 @@ Misma salida. Si comercial sube el kilo, solo se toca `CalculadoraDeTarifa`; la 
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (la clase `Envio` con tres responsabilidades) y ejecuta `java Reparto.java`. Debes ver: `GUÍA P-104 | 3 kg | $8600` y `INSERT INTO envios VALUES ('P-104', 3)`.
-2. Cambia por el ejemplo 2, con `CalculadoraDeTarifa`, `ImpresoraDeGuias` y `RepositorioDeEnvios`, y ejecuta. Debes ver: las mismas dos líneas, carácter por carácter.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si la guía sale con `$0` o sin tarifa, en el `main` no se calculó la tarifa antes de pasarla a `ImpresoraDeGuias` → copia el `main` del ejemplo 2. Si sale `envio.codigo` como error, en el record se lee `envio.codigo()` con paréntesis.
-
 
 ### Tema 4: Principio abierto/cerrado (OCP) · Intermedio · 20 min
 
@@ -416,8 +408,6 @@ Se crea una **interfaz** `Modalidad`, cada modalidad es una clase que la impleme
 ```animacion
 cc05-ocp
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un switch que hay que abrir**
 
@@ -574,8 +564,6 @@ Se hace explícito el contrato del padre (todo vehículo dice su capacidad) y qu
 cc05-lsp
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: una subclase que no cumple**
 
 `despachar` funciona con cualquier `Vehiculo`… hasta que le pasan una `Bicicleta`.
@@ -707,8 +695,6 @@ Se parte la interfaz grande en dos pequeñas (`Transporte` y `Motorizado`). Cada
 cc05-isp
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error: una interfaz que pide de más**
 
 `Transporte` obliga a todos a tanquear. `Bicicleta` lo «implementa» lanzando una excepción.
@@ -827,11 +813,9 @@ Ya no hay métodos falsos: solo se tanquea lo que sí es motorizado.
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (la interfaz `Transporte` con `tanquear`) y ejecuta `java Reparto.java`. Debes ver: tres líneas normales y luego `java.lang.UnsupportedOperationException: Una bicicleta no se tanquea`.
-2. Cambia por el ejemplo 2, con `Transporte` y `Motorizado` separadas, y ejecuta. Debes ver: `Moto lleva P-104`, `Bicicleta lleva P-104` y `Moto tanqueada`, sin excepción.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el compilador dice que `Bicicleta` debe implementar `tanquear()`, sigue escrito `implements Transporte, Motorizado` en la bicicleta → déjale solo `Transporte`. Si dice que no encuentra `tanquear` en un `Transporte`, en el `main` se llama `tanquear` sobre una variable de tipo `Transporte`: declárala como `Moto` o `Motorizado`.
-
 
 ### Tema 7: Principio de inversión de dependencias (DIP) · Avanzado · 20 min
 
@@ -848,8 +832,6 @@ Se crea la interfaz `Notificador`, el servicio la recibe por su constructor y `m
 ```animacion
 cc05-dip
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: la regla crea su detalle técnico**
 
@@ -1015,8 +997,6 @@ Se cambia cada subclase por una pieza (un `Recargo`), y el envío recibe la list
 cc05-composicion
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: una subclase por combinación**
 
 `EnvioExpressRefrigerado` repite los 4000 del express y los 6000 del refrigerado.
@@ -1131,15 +1111,13 @@ Misma salida, con dos clases en vez de cuatro. Un recargo nuevo es una constante
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (una subclase por combinación) y ejecuta `java Reparto.java`. Debes ver: `12600`, `14600` y `18600`.
-2. Cambia por el ejemplo 2, con el record `Recargo` y la lista de recargos, y ejecuta. Debes ver: los mismos tres números, `12600`, `14600` y `18600`, ahora con dos clases en vez de cuatro.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia por el ejemplo 2, con el record `Recargo` y la lista de recargos, y ejecuta. Debes ver: los mismos tres números, `12600`, `14600` y `18600`, ahora con dos clases en vez de cuatro.
 
 **Si no ves eso:** si sale `cannot find symbol: class List`, falta `import java.util.List;` arriba del archivo. Si la tercera línea sale `8600`, la tarifa no suma la lista de recargos → copia el método `tarifa()` del record `Envio` completo.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc5-srp

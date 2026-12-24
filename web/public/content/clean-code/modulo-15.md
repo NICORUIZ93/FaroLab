@@ -34,8 +34,6 @@ flowchart LR
 cc15-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El puerto y su adaptador de consola**
 
 Estos dos archivos no cambian en este capítulo. El puerto dice qué se necesita; el adaptador, cómo se hace en tu computador: desde el capítulo 12 escribe con el log de Spring (SLF4J), así que el aviso sale con fecha, hora y nombre de la clase.
@@ -93,7 +91,6 @@ La aplicación arranca igual que en el capítulo 14 y `PedidoConfig` ya entrega 
 
 **Si no ves eso:** si sale `required a single bean, but 2 were found`, quedó el error del tema 5 del capítulo 14 → quita el `@Bean pedidoRepository()` de `PedidoConfig`. Si `bootRun` falla con `Port 8080 was already in use`, apaga la otra aplicación con Ctrl+C.
 
-
 ### Tema 2: El servicio usa el puerto: asignar conductor y marcar entregado · Intermedio · 20 min
 
 #### Explicación
@@ -109,8 +106,6 @@ La aplicación arranca igual que en el capítulo 14 y `PedidoConfig` ya entrega 
 ```animacion
 cc15-servicio-avisa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Asignar conductor**
 
@@ -461,7 +456,6 @@ La tercera petición dejó el pedido `ENTREGADO` y en la terminal de `bootRun` a
 
 **Si no ves eso:** si el `PUT` responde `404`, usaste el id de un pedido creado antes de reiniciar → crea uno nuevo y usa su id. Si el pedido queda `ENTREGADO` pero no sale el aviso, `marcarEntregado` del servicio no llama a `notificador.avisar(...)` después de guardar.
 
-
 ### Tema 3: Un adaptador HTTP con RestClient: NotificadorRestClient · Intermedio · 20 min
 
 #### Explicación
@@ -477,8 +471,6 @@ La tercera petición dejó el pedido `ENTREGADO` y en la terminal de `bootRun` a
 ```animacion
 cc15-restclient
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un servicio de mensajes de prueba**
 
@@ -603,11 +595,9 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 
 #### Comprueba que funciona
 
-1. Guarda `mensajes.py` fuera del proyecto y, en una terminal aparte, ejecuta `python3 mensajes.py 9090`. Debes ver: que la terminal se queda esperando, sin imprimir nada.
-2. Guarda `NotificadorRestClient.java` y el `PedidoConfig.java` del ejemplo 2, reinicia la aplicación y envía los tres `curl`: crear, asignar y entregar. Debes ver: `"estado":"ENTREGADO"` en la respuesta y, en la terminal de `mensajes.py`, `POST /mensajes application/json {"destinatario":"Ana Gómez","texto":"Tu pedido fue entregado en Calle 80 # 15-20, Bogotá"}`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `python3` no se reconoce, en Windows usa `python mensajes.py 9090` o instala Python 3. Si la entrega responde `500`, `mensajes.py` no está corriendo o lo arrancaste con otro puerto → debe ser `9090`, el mismo de la URL del adaptador.
-
 
 ### Tema 4: Elegir el adaptador con @Bean y una propiedad · Intermedio · 15 min
 
@@ -624,8 +614,6 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 ```animacion
 cc15-elegir-bean
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin la propiedad: consola**
 
@@ -707,7 +695,6 @@ El mismo código, otro adaptador. En un servidor, la propiedad se pone en `appli
 
 **Si no ves eso:** si en el paso 2 el aviso sigue saliendo en el log, la propiedad no llegó → revisa que el nombre sea exactamente `reparto.notificaciones.url` y que esté dentro de `--args='...'`. Si en el paso 1 la aplicación no arranca, quitaste los dos puntos de `${reparto.notificaciones.url:}`.
 
-
 ### Tema 5: El error más común: el servicio de afuera está apagado · Intermedio · 15 min
 
 #### Explicación
@@ -723,8 +710,6 @@ El mismo código, otro adaptador. En un servidor, la propiedad se pone en `appli
 ```animacion
 cc15-servicio-caido
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Entregar con el servicio de mensajes apagado**
 
@@ -768,8 +753,6 @@ El cliente recibió un `500`, pero el pedido quedó `ENTREGADO` y el aviso se pe
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc15-restclient

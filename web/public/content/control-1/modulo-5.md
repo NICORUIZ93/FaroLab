@@ -265,8 +265,6 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m5-wn
 pregunta: Masa-resorte con \(k=8\ \text{N/m}\) y \(m=2\ \text{kg}\). Frecuencia natural \(\omega_n=\sqrt{k/m}\)?

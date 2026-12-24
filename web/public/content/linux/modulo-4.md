@@ -253,8 +253,6 @@ Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: lxm4-term
 pregunta: ¿Qué señal pide a un proceso terminar de forma ordenada?

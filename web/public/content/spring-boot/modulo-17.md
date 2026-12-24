@@ -93,14 +93,6 @@ tasks.withType<Test> {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `org.springframework.boot` (plugin) | Compila la app y agrega la tarea `bootRun` | No puedes arrancar con `./gradlew bootRun` |
-| `spring-boot-starter-webmvc` | Servidor web (Tomcat), controladores y `SseEmitter` | No existen `@RestController` ni `SseEmitter` |
-| `JavaLanguageVersion.of(25)` | Pide Java 25 | Con un JDK más viejo, Gradle no compila |
-
 **Ejemplo 3 · Comprobar que compila**
 
 ```bash
@@ -113,9 +105,7 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java` y `./build.gradle.kts`.
-2. Mira el `build.gradle.kts`. Debes ver: `spring-boot-starter-webmvc` y `JavaLanguageVersion.of(25)`.
-3. Compila. Debes ver: `compila bien`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador. `curl` baja un archivo vacío o con un error → revisa que tengas internet y que escribiste `bootVersion=4.2.0` sin espacios. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25.
 
@@ -206,17 +196,6 @@ public class SeguimientoSseService {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `new SseEmitter(0L)` | Conexión sin límite de tiempo | Con el tiempo por defecto del servidor, la conexión se corta sola y el cliente debe reconectar |
-| `CopyOnWriteArraySet` | Recorrer la lista mientras otro hilo la cambia | `ConcurrentModificationException` en el peor momento |
-| `onCompletion` / `onTimeout` / `onError` | Soltar la manguera al terminar la conexión | La lista crece con conexiones muertas (tema 6) |
-| `comment("conectado")` al suscribir | Abrir el canal de inmediato: el navegador recién avisa «conectado» cuando recibe el primer byte | La página queda en «Conectando…» hasta que llegue un evento real |
-| `.id(...)` y `.name("estado")` | Numerar el evento y darle un tipo | El navegador no puede reanudar ni escuchar por tipo |
-| `catch (IOException \| IllegalStateException)` | Un cliente que se fue hace fallar `send` | Una conexión muerta tumba la publicación para todos |
-
 **Ejemplo 2 · Comprobar que compila**
 
 ```bash
@@ -229,9 +208,9 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Crea `SeguimientoSseService.java` en `src/main/java/co/reparto/api/` con el código del Ejemplo 1.
-2. Compila. Debes ver: `compila bien`.
-3. Rompe y comprueba: borra el `import` de `CopyOnWriteArraySet` y compila. Debes ver: `cannot find symbol` y `class CopyOnWriteArraySet`. Vuelve a ponerlo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: borra el `import` de `CopyOnWriteArraySet` y compila. Debes ver: `cannot find symbol` y `class CopyOnWriteArraySet`. Vuelve a ponerlo.
 
 **Si no ves eso:** `package org.springframework.web.servlet.mvc.method.annotation does not exist` → el proyecto no tiene la dependencia `web`; vuelve a generarlo con `dependencies=web` (tema 1). El archivo está en otra carpeta → debe quedar en `src/main/java/co/reparto/api/`, junto a `RepartoApiApplication.java`.
 
@@ -828,19 +807,17 @@ el apagado tardó menos de 5 segundos
 
 #### Comprueba que funciona
 
-1. Con la versión del tema 2, suscríbete, cierra la escucha y publica dos veces. Debes ver: `suscriptores` en `1` justo después de irse el cliente y en `0` tras la segunda publicación.
-2. Con la versión ingenua, repite la prueba. Debes ver: un `500` a partir de la tercera publicación y `suscriptores` en `1` para siempre.
-3. Rompe y comprueba: en la versión del tema 2 quita solo el `try/catch` de `publicar`. Debes ver: `unreported exception IOException` al compilar; `send` obliga a manejar el fallo.
-4. Con un cliente conectado, apaga la aplicación con la versión del tema 2 y luego con la del Ejemplo 5. Debes ver: más de 25 segundos la primera vez y menos de 5 la segunda.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Con la versión ingenua, repite la prueba. Debes ver: un `500` a partir de la tercera publicación y `suscriptores` en `1` para siempre.
+2. Rompe y comprueba: en la versión del tema 2 quita solo el `try/catch` de `publicar`. Debes ver: `unreported exception IOException` al compilar; `send` obliga a manejar el fallo.
+3. Con un cliente conectado, apaga la aplicación con la versión del tema 2 y luego con la del Ejemplo 5. Debes ver: más de 25 segundos la primera vez y menos de 5 la segunda.
 
 **Si no ves eso:** tras irte, `suscriptores` baja a `0` en el primer `POST` → tu red cerró la conexión más rápido que la mía; no es un error, es el mismo mecanismo (el servidor se entera al escribir). En producción no se espera a escribir: se manda un comentario de latido (`:ping`) cada 15–30 segundos para detectar a los muertos pronto.
 
 **Para ir más allá:** [`SseEmitter` en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-async.html#mvc-ann-async-sse) · [El formato `text/event-stream` (MDN)](https://developer.mozilla.org/es/docs/Web/API/Server-sent_events/Using_server-sent_events) · [`EventSource` (MDN)](https://developer.mozilla.org/es/docs/Web/API/EventSource)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb17-sse

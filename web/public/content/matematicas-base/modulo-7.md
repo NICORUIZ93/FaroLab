@@ -334,8 +334,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos: son la pr
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: sin30
 pregunta: ¿Cuánto vale \(\sin 30^\circ\)?

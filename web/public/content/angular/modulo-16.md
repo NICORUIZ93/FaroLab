@@ -28,17 +28,6 @@ a16-provide-http-client
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «HttpClient está listo»](./figures/m16-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `HttpClient` | Servicio de Angular que habla con un servidor | No habría cómo pedir datos |
-| `provideHttpClient()` | Configura HttpClient, por ejemplo con interceptores | En Angular 22 no hace falta para usarlo |
-| `withFetch()` | Pedía usar fetch; hoy es el modo por defecto | Nada: está obsoleto |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Pedir HttpClient sin configurar nada**
 
 Un componente que pide `HttpClient` con `inject`. `app.config.ts` queda como lo deja `ng new`, sin `provideHttpClient`.
@@ -146,8 +135,9 @@ export const appConfig: ApplicationConfig = {
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1 (`app.config.ts` sin `provideHttpClient`), guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «HttpClient está listo».
-2. Cambia `app.config.ts` por el del ejemplo 2 y guarda. Debes ver: la misma frase, y en VS Code `withFetch` tachado.
 
 **Si no ves eso:** la página queda en blanco → abre la consola (F12): si habla de un proveedor de `HttpClient`, tu proyecto es anterior a Angular 22 y necesita `provideHttpClient()` como en el ejemplo 2. La terminal marca que no encuentra `HttpClient` → se importa de `@angular/common/http`.
 
@@ -164,18 +154,6 @@ Para practicar sin internet, el servidor es un archivo de Node.js en tu computad
 ```animacion
 a16-get-tosignal
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `api/servidor.mjs` | Servidor de práctica en tu computador, puerto 4416 | La página no tendría a quién pedir |
-| `http.get<Producto[]>(API)` | Pide la lista y dice qué forma trae | TypeScript no sabría qué llega |
-| `toSignal(…, { initialValue: [] })` | Convierte la respuesta en signal con valor inicial | La plantilla tendría que manejar `undefined` |
-| `?espera=2000` | Hace que el servidor tarde, para ver la espera | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Encender el servidor de práctica**
 
@@ -348,10 +326,9 @@ Así se ve los dos primeros segundos: `productos()` vale `[]`, el `initialValue`
 
 #### Comprueba que funciona
 
-1. Crea `api/servidor.mjs` en la raíz del proyecto y, en una terminal nueva, ejecuta `node api/servidor.mjs`. Debes ver: `API de La Espiga en http://localhost:4416`.
-2. Abre `http://localhost:4416/api/productos` en el navegador. Debes ver: el JSON que empieza con `[{"id":1,"nombre":"Pan de bono","precio":2500}`.
-3. Copia el ejemplo 2 en `app.ts` y `app.html`, guarda y abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000», y en la terminal del servidor `GET /api/productos -> 200`.
-4. Cambia al ejemplo 3 y recarga. Debes ver: «0 productos» los dos primeros segundos y luego «3 productos» con la lista.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Copia el ejemplo 2 en `app.ts` y `app.html`, guarda y abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000», y en la terminal del servidor `GET /api/productos -> 200`.
 
 **Si no ves eso:** `node` dice que no encuentra `api/servidor.mjs` → la carpeta `api` quedó dentro de `src`, o la terminal está en otra carpeta: debe estar al lado de `src`. La lista sale vacía y la terminal del servidor no muestra nada → el servidor está apagado: enciéndelo y recarga.
 
@@ -368,18 +345,6 @@ El servidor contesta con un **status**, un número que dice cómo le fue: 200 es
 ```animacion
 a16-post-put-delete
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `http.post` | Crea algo nuevo (status 201) | — |
-| `http.put` | Reemplaza algo que existe (status 200) | — |
-| `http.delete` | Borra (status 204) | — |
-| `.subscribe(…)` | Hace salir la petición | La petición nunca sale y no hay error |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear un producto con POST**
 
@@ -543,9 +508,9 @@ DELETE responde 204, sin cuerpo: por eso el mensaje se escribe a mano y no sale 
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, guarda y toca «Crear». Debes ver: «Creado: 4 Roscón» y en la terminal del servidor `POST /api/productos -> 201`.
-2. Cambia `app.ts` por el del ejemplo 2 (sin `.subscribe`) y toca «Crear». Debes ver: la página no cambia y la terminal del servidor no muestra ninguna línea nueva.
-3. Cambia al ejemplo 3, reinicia el servidor (Ctrl + C y `node api/servidor.mjs`) y toca Crear, Actualizar y Borrar en ese orden. Debes ver: «Borrado: Mantecada» y en el servidor `POST /api/productos -> 201`, `PUT /api/productos/1 -> 200` y `DELETE /api/productos/3 -> 204`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia al ejemplo 3, reinicia el servidor (Ctrl + C y `node api/servidor.mjs`) y toca Crear, Actualizar y Borrar en ese orden. Debes ver: «Borrado: Mantecada» y en el servidor `POST /api/productos -> 201`, `PUT /api/productos/1 -> 200` y `DELETE /api/productos/3 -> 204`.
 
 **Si no ves eso:** el Roscón sale con un número mayor que 4 → ya habías creado Roscones: reinicia el servidor para volver a los tres productos. «Borrar» no muestra nada y el servidor responde 404 al DELETE → la Mantecada ya estaba borrada: reinicia el servidor.
 
@@ -562,18 +527,6 @@ Sirve para **leer** datos (GET). Para crear, actualizar o borrar se sigue usando
 ```animacion
 a16-http-resource
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `httpResource()` | Pide datos y los entrega como resource con estado | Habría que manejar carga y error a mano |
-| `hasValue()` / `value()` | Indica si ya llegó el dato y lo lee | `TS2532: Object is possibly 'undefined'` |
-| `isLoading()` / `error()` | Muestran «Cargando…» o el fallo | La persona ve una pantalla vacía |
-| `reload()` | Vuelve a pedir sin recargar la página | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Contar los productos con httpResource**
 
@@ -692,12 +645,9 @@ Así se ve con el servidor apagado. Enciéndelo (`node api/servidor.mjs`) y toca
 
 #### Comprueba que funciona
 
-1. Con el servidor encendido, copia el ejemplo 1 y guarda. Debes ver: «3 productos».
-2. Cambia al ejemplo 2 y recarga. Debes ver: «Cargando…» durante un segundo y medio y luego «3 productos».
-3. Copia el `app.html` del ejemplo 3, apaga el servidor (Ctrl + C) y recarga la página. Debes ver: «No se pudieron cargar los productos» y el botón «Reintentar».
-4. Enciende el servidor y toca «Reintentar». Debes ver: «Cargando…» y después «3 productos», sin recargar la página.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-5. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@if (productos.hasValue()) {` por `@if (true) {` y ejecuta `ng build`. Debes ver: `TS2532: Object is possibly 'undefined'.` Antes de que llegue la respuesta, `value()` no tiene nada. Vuelve a `hasValue()`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@if (productos.hasValue()) {` por `@if (true) {` y ejecuta `ng build`. Debes ver: `TS2532: Object is possibly 'undefined'.` Antes de que llegue la respuesta, `value()` no tiene nada. Vuelve a `hasValue()`.
 
 **Si no ves eso:** la terminal de `npm start` marca un error en `value()` → la línea que lo usa debe quedar dentro de `@if (productos.hasValue())`. Nunca aparece «Cargando…» → la dirección no tiene `?espera=1500` y la respuesta llega demasiado rápido para verlo.
 
@@ -712,17 +662,6 @@ Si la función de `httpResource` lee un signal, por ejemplo `` () => `${API}/${t
 ```animacion
 a16-resource-signal
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Signal dentro de la función | `httpResource` vuelve a pedir cuando cambia | Habría que llamar la petición a mano |
-| `` `${API}/${this.id()}` `` | Arma la dirección con el id actual | — |
-| Bloque `@if (producto.error())` | Explica que el producto no existe | Pantalla vacía sin explicación |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Elegir el producto con un botón**
 
@@ -795,8 +734,7 @@ Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, guarda y toca «Siguiente» una vez. Debes ver: «Almojábana: 2200», y en la terminal del servidor `GET /api/productos/1 -> 200` y luego `GET /api/productos/2 -> 200`.
-2. Copia el `app.html` del ejemplo 2, recarga y toca «Siguiente» tres veces. Debes ver: el título desaparece, sale «Ese producto no existe» y el servidor muestra `GET /api/productos/4 -> 404`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el título no cambia al tocar → la dirección no lee el signal: debe ser `` () => `${API}/${this.id()}` ``, con los paréntesis de `id()`. Ves «Ese producto no existe» antes de tiempo → en el tema 3 borraste la Mantecada (id 3) o creaste productos: reinicia el servidor.
 
@@ -814,16 +752,7 @@ Los status que empiezan por 4 son errores de quien pide (404: no existe; 401: fa
 a16-http-error
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `subscribe({ next, error })` | Separa la respuesta buena del fallo | Un error quedaría sin manejar |
-| `HttpErrorResponse.status` | Código HTTP: 404, 500 o 0 | No se sabría qué pasó |
-| Mensaje según el status | Explica el problema sin culpar a la persona | Se mostraría un texto técnico |
-
-
-Más ejemplos, de a un escalón:
+- **`HttpErrorResponse.status`:** código HTTP: 404, 500 o 0.
 
 **Ejemplo 1 · Mostrar el error que mandó el servidor**
 
@@ -962,10 +891,7 @@ export class App {
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y toca «Pedir». Debes ver: «Error 500: El horno se apagó».
-2. Cambia al ejemplo 2 y toca «Producto 99». Debes ver: «Ese producto no existe».
-3. Toca «Falla». Debes ver: «La panadería tiene un problema, intenta más tarde».
-4. Cambia al ejemplo 3 y guarda. Debes ver: «Http failure response for http://localhost:4416/api/productos/99: 404 Not Found».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no aparece «El horno se apagó» → el servidor de práctica está apagado: enciéndelo con `node api/servidor.mjs`. La terminal de `npm start` marca un error en `e.status` → falta `HttpErrorResponse` en el `import` de `@angular/common/http`.
 
@@ -982,18 +908,6 @@ La ventaja: si el backend cambia el contrato y vuelves a generar, TypeScript te 
 ```animacion
 a16-openapi
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `openapi.yaml` (el contrato) | Describe direcciones, parámetros y modelos de la API | Cada equipo adivina la forma de los datos |
-| `ng-openapi-gen` | Genera interfaces, funciones y el servicio `Api` | Interfaces y direcciones escritas a mano que se desactualizan |
-| `api.invoke(fn, params)` | Ejecuta la operación generada con parámetros tipados | — |
-| Regenerar al cambiar el contrato | `ng build` señala cada lugar desactualizado | El error lo descubre un cliente en producción |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El contrato de la panadería**
 
@@ -1158,9 +1072,9 @@ El error aparece antes de publicar, en la línea exacta que hay que cambiar. Con
 
 #### Comprueba que funciona
 
-1. Crea `api/openapi.yaml` del ejemplo 1, instala `ng-openapi-gen` y genera el cliente. Debes ver: `Generation from api/openapi.yaml finished with 1 models and 1 services.` y la carpeta `src/app/api`.
-2. Con el servidor de práctica encendido, guarda `app.ts` y `app.html` del ejemplo 3 y toca «Almojábana». Debes ver: los tres productos y «Almojábana cuesta 2200».
-3. **Rompe y comprueba · 2 min:** en `app.ts` cambia `{ id }` por `{ id: String(id) }` y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` con `Type 'string' is not assignable to type 'number'.`: el contrato dice que `id` es un número y el cliente generado lo exige. Vuelve a `{ id }`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** en `app.ts` cambia `{ id }` por `{ id: String(id) }` y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` con `Type 'string' is not assignable to type 'number'.`: el contrato dice que `id` es un número y el cliente generado lo exige. Vuelve a `{ id }`.
 
 **Si no ves eso:** la lista sale vacía y la consola dice `ERR_CONNECTION_REFUSED` → el servidor de práctica está apagado; enciéndelo con `node api/servidor.mjs`. `ng-openapi-gen` dice que no encuentra el archivo → ejecútalo en la carpeta del proyecto, la que tiene `api/` y `package.json`.
 
@@ -1175,17 +1089,6 @@ Una letra de más o de menos en la dirección. TypeScript no puede revisarlo, as
 ```animacion
 a16-url-mal
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Dirección como texto | TypeScript no la revisa | El error solo aparece en el navegador |
-| 404 | El servidor existe pero el camino no | — |
-| Status 0 | En ese puerto no hay ningún servidor | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Falta una letra**
 
@@ -1312,8 +1215,6 @@ Si algún día cambia la dirección del servidor, se corrige en una sola línea.
 **Si no ves eso:** en el paso 3 sigue el error → compara la dirección con lo que dice la terminal del servidor: `http://localhost:4416`. Si la terminal del servidor tampoco muestra nada, el servidor se apagó al cerrar esa terminal: vuelve a encenderlo.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng16-get

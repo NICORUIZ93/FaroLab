@@ -109,10 +109,7 @@ Cada pedido salió con el **nombre** del cliente, no solo su id: `$lookup` unió
 
 En el **Módulo 5** haces que todo esto vaya **rápido**: por qué una consulta sin índice escanea toda la colección y cómo un índice la convierte en una búsqueda directa, comprobado con `explain`.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: mo4-group

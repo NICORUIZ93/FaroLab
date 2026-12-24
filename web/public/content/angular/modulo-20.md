@@ -28,17 +28,6 @@ a20-formcontrol
 
 ![Captura real (ejemplo 1 del tema 1), después de escribir «Ana» en el campo: la página muestra «Hola, Ana»](./figures/m20-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FormControl` | El campo vive en la clase: valor, estado y cambios | El valor solo existiría en el HTML |
-| `[formControl]` | Une el input con el control | El input no se conecta |
-| `ReactiveFormsModule` | Trae `[formControl]` y compañía | `NG8002` (tema 8) |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un campo que saluda**
 
 Un campo de texto y un párrafo que repite lo que escribes.
@@ -140,9 +129,10 @@ El valor inicial (`1`) le dice a TypeScript que el control guarda números.
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Escribe «Ana» en el campo. Debes ver: «Hola, Ana», letra por letra mientras escribes.
 2. Cambia `app.html` por el del ejemplo 2, borra el campo y toca «Poner Ana». Debes ver: el campo se llena con «Ana» y el párrafo dice «Hola, Ana».
-3. Cambia al ejemplo 3 y pon un 3 en el campo de número. Debes ver: «Unidades: 3».
 
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formControl'` → falta `ReactiveFormsModule` en `imports` (es el error del tema 8). El párrafo no cambia al escribir → el `<input>` debe tener `[formControl]="nombre"`, con corchetes.
 
@@ -157,18 +147,6 @@ Un formulario real tiene varios campos. Un **FormGroup** (grupo de controles) lo
 ```animacion
 a20-formgroup
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FormGroup` | Reúne varios controles con un nombre cada uno | Habría un suelto por campo |
-| `[formGroup]` en `<form>` | Conecta el formulario con el grupo | — |
-| `formControlName` | Dice a qué campo del grupo pertenece el input | `NG01055: Cannot find control` si el nombre no existe |
-| `value` | Objeto con todos los valores | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos campos en un grupo**
 
@@ -334,16 +312,6 @@ Escribir `new FormControl` muchas veces cansa. **FormBuilder** es un servicio qu
 a20-formbuilder
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FormBuilder` | Crea grupos y controles con menos código | `new FormControl` repetido muchas veces |
-| `NonNullableFormBuilder` | `reset()` vuelve al valor inicial, no a `null` | Tras `reset()` llegan `null` inesperados |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · FormBuilder: limpiar deja null**
 
 Un grupo creado con `fb.group` y un botón que lo limpia.
@@ -485,17 +453,7 @@ Un **validador** (validator) es una regla que revisa el valor de un campo. **Val
 a20-validators
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Validators.required` | El campo es obligatorio | Se podría pedir sin nombre |
-| `Validators.email` / `minLength` / `pattern` | Reglas de forma del valor | — |
-| `errors` | Objeto con lo que falló (o `null`) | — |
-| `form.valid` | `true` solo si todos los campos cumplen | — |
-
-
-Más ejemplos, de a un escalón:
+- **`form.valid`:** `true` solo si todos los campos cumplen.
 
 **Ejemplo 1 · Ver qué regla falló**
 
@@ -626,9 +584,9 @@ Con «3001234567» el celular queda en `null` y el grupo en `true`. Como el celu
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1. Debes ver al abrir: «Errores: { "required": true }». Escribe «Ana»: debe cambiar a «Errores: null».
-2. Cambia `app.ts` por el del ejemplo 2 y escribe «An». Debes ver: `{ "minlength": { "requiredLength": 3, "actualLength": 2 } }`.
-3. Cambia al ejemplo 3, escribe «Ana» y el celular «123». Debes ver: el error `pattern` del celular y «¿Se puede pedir? false». Cambia el celular por «3001234567»: debe decir `true`.
 
 **Si no ves eso:** `minLength` no aparece → las dos reglas deben ir dentro de una lista: `['', [Validators.required, Validators.minLength(3)]]`. El celular correcto sigue con error → el patrón debe ser `/^3\d{9}$/`, con `^` y `$`, y el número no puede tener espacios.
 
@@ -643,17 +601,6 @@ Un mensaje de error que sale apenas abre la página regaña a alguien que todav�
 ```animacion
 a20-errores
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `touched` | La persona entró al campo y salió | El regaño saldría antes de escribir |
-| `touched && invalid` | El mensaje espera su turno | — |
-| `hasError('email')` | Pregunta por una regla concreta | Un solo mensaje genérico para todo |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El mensaje que regaña antes de tiempo**
 
@@ -775,17 +722,6 @@ A veces no se sabe cuántos campos habrá: un pedido puede tener uno o diez prod
 ```animacion
 a20-formarray
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FormArray` | Lista de controles que crece y se encoge | Habría que saber cuántos campos hay |
-| `push` / `removeAt(i)` | Agrega al final o quita el de la posición | — |
-| `[formControlName]="$index"` | Cada control se identifica por su posición | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una lista con un producto**
 
@@ -950,9 +886,9 @@ Después de agregar «Almojábana» y tocar el primer «Quitar»:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1. Debes ver: un campo con «Pan de bono» y «Productos: 1».
-2. Cambia al ejemplo 2, toca «Agregar producto» y escribe «Almojábana» en el campo nuevo. Debes ver: «Productos: 2» y «Pan de bono,Almojábana».
-3. Cambia al ejemplo 3, agrega «Almojábana» y toca el primer «Quitar». Debes ver: solo el campo «Almojábana», «Productos: 1» y «Almojábana».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia al ejemplo 3, agrega «Almojábana» y toca el primer «Quitar». Debes ver: solo el campo «Almojábana», «Productos: 1» y «Almojábana».
 
 **Si no ves eso:** la consola (F12) dice que no encuentra un control → falta `formArrayName="productos"` en el `<div>` o el input no usa `[formControlName]="$index"`. «Quitar» recarga la página → al botón le falta `type="button"`.
 
@@ -967,17 +903,6 @@ Cuando ninguna regla de `Validators` sirve, escribes la tuya. Un **ValidatorFn**
 ```animacion
 a20-validador-propio
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ValidatorFn` | Tu propia regla como función | Solo las reglas de `Validators` |
-| `null` o `ValidationErrors` | Bien, o un objeto con el nombre del error | — |
-| Datos dentro del error | Permiten armar un mensaje claro | «Máximo 24» sin decir cuánto pediste |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una nota que no puede ser solo espacios**
 
@@ -1081,8 +1006,7 @@ Después de cambiar la cantidad a 30:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y escribe tres espacios en el campo. Debes ver: «La nota no puede ser solo espacios».
-2. Cambia al ejemplo 2 y pon 30 en la cantidad. Debes ver: «Máximo 24 unidades (pediste 30)».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el mensaje nunca sale → el nombre en `hasError('soloEspacios')` debe ser idéntico a la clave que devuelve la función, `{ soloEspacios: true }`. La terminal marca un error de tipos en la función → debe devolver `ValidationErrors | null`, nunca `false` ni `undefined`.
 
@@ -1097,16 +1021,6 @@ Después de cambiar la cantidad a 30:
 ```animacion
 a20-sin-reactive
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ReactiveFormsModule` en `imports` | El componente conoce `[formGroup]` y `formControlName` | `NG8002: Can't bind to 'formGroup'` |
-| El error sale en `ng build` | Se descubre antes de abrir la página | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -1189,15 +1103,14 @@ Si ves NG8002 con `formGroup`, `formControl` o `formControlName`, revisa primero
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (con `imports: []`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8002: Can't bind to 'formGroup' since it isn't a known property of 'form'.`, que señala `src/app/app.html:1:6`.
-2. Agrega `ReactiveFormsModule` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
-3. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `ReactiveFormsModule` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
+2. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
 
 **Si no ves eso:** sigue NG8002 → lo pusiste en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`: van las dos cosas. La terminal dice que no encuentra `ReactiveFormsModule` → se importa de `@angular/forms`, igual que `FormGroup`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng20-formcontrol

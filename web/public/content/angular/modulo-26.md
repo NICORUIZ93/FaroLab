@@ -26,16 +26,6 @@ a26-problema
 
 ![Captura real (ejemplo 1 del tema 1), después de tocar «Pan de bono» dos veces: la página muestra «Panadería La Espiga · Carrito: 0 productos · Pan de bono · En el catálogo: 2»](./figures/m26-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Dos componentes con su propia copia | Los números no coinciden | — |
-| Subir el estado al padre | Funciona entre hijos directos | Con varios niveles, pasar datos se vuelve engorroso |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Dos carritos que no se hablan**
 
 Encabezado y Catálogo, cada uno con su propio signal `carrito`.
@@ -207,16 +197,6 @@ Un **store** (almacén) es un solo lugar donde vive el estado compartido. La for
 ```animacion
 a26-servicio
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Servicio con `providedIn: 'root'` | Un solo carrito para toda la app, sin librerías | Cada componente tendría el suyo |
-| `signal` privado + `computed` | Solo el servicio escribe; cantidad y total se calculan solos | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El carrito con cantidad y total**
 
@@ -394,8 +374,7 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 
 #### Comprueba que funciona
 
-1. Guarda `producto.ts`, `carrito.service.ts`, `encabezado.ts` y `catalogo.ts` del ejemplo 1 y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
-2. Guarda los archivos del ejemplo 2 y toca «Vaciar». Debes ver: «Carrito: 0 productos · Total: 0».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el encabezado no cambia → `app.html` sigue siendo el del ejemplo 2 del tema 1 (con `[cantidad]`); usa el del ejemplo 1, que solo tiene `<app-encabezado />` y `<app-catalogo />`. Sale `Total: 0` con productos → revisa que el `reduce` sume `p.precio` y empiece en `0`.
 
@@ -410,17 +389,6 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 ```animacion
 a26-acciones
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `createAction('[De dónde] Qué pasó')` | Aviso con nombre único | — |
-| `props<{ … }>()` | Los datos que lleva el aviso | La acción no podría decir qué producto |
-| La acción es solo un objeto | Se puede mirar con `| json` | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una acción sin datos**
 
@@ -519,8 +487,7 @@ export class App {
 
 #### Comprueba que funciona
 
-1. Instala con `npm install @ngrx/store`, guarda los archivos del ejemplo 1 y abre la página. Debes ver: `"type": "[Carrito] Vaciar"` dentro de llaves.
-2. Guarda los del ejemplo 2. Debes ver: el objeto con `"producto"` (con `"id": 1`, `"nombre": "Pan de bono"`, `"precio": 2500`) y, al final, `"type": "[Catálogo] Agregar producto"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/store` → no se instaló; corre `npm install @ngrx/store` y reinicia `ng serve`. Sale `[object Object]` → a `app.html` le falta `| json`. El build marca un error con el pipe `json` → a `app.ts` le falta `JsonPipe` en `imports`.
 
@@ -535,16 +502,6 @@ Un **reducer** es una función que recibe el estado actual y una acción, y devu
 ```animacion
 a26-reducer
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `createReducer(estadoInicial, on(…))` | La única función que calcula el estado nuevo | Cualquiera cambiaría el estado a su manera |
-| `({ ...state, items: [...] })` | Siempre una copia, nunca mutar | El error del tema 9 |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Llamar el reducer a mano**
 
@@ -684,8 +641,9 @@ Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vac�
 
 #### Comprueba que funciona
 
-1. Guarda `carrito.reducer.ts` y los archivos del ejemplo 1. Debes ver: bajo «Antes:», `"items": []`, y bajo «Después:», la lista con `"nombre": "Pan de bono"`.
-2. Guarda los del ejemplo 2. Debes ver: un tercer bloque, «Después de vaciar:», con `"items": []`, mientras «Después:» sigue con su pan.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda los del ejemplo 2. Debes ver: un tercer bloque, «Después de vaciar:», con `"items": []`, mientras «Después:» sigue con su pan.
 
 **Si no ves eso:** «Antes:» también muestra el pan → el reducer usa `push` en lugar de `[...state.items, producto]` (es el error del tema 9). El build dice que `vaciarCarrito` no existe → `carrito.actions.ts` es el del ejemplo 1 del tema 3; usa el del ejemplo 2, que exporta las dos acciones.
 
@@ -700,18 +658,6 @@ Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vac�
 ```animacion
 a26-store
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `provideStore({ carrito: carritoReducer })` | Registra el store | `NG0201: No provider found for Store` |
-| `createFeatureSelector` / `createSelector` | Sacan y calculan datos del estado | Cada componente repetiría la cuenta |
-| `store.selectSignal(…)` | El dato como signal | `select` devuelve Observable (forma vieja) |
-| `store.dispatch(acción)` | El componente solo avisa | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El carrito con NgRx Store**
 
@@ -879,18 +825,6 @@ Un reducer debe responder al instante; no puede esperar a un servidor. Para eso 
 ```animacion
 a26-effects
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `createEffect` | Escucha acciones y hace el trabajo que tarda (HTTP) | El reducer no puede esperar a un servidor |
-| `ofType(cargarProductos)` | Elige qué acción escuchar | — |
-| `catchError` → acción de error | El fallo también es una acción | La página no sabría que falló |
-| `provideEffects(…)` | Activa los efectos | El effect existe pero nadie lo corre |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Traer los productos del servidor**
 
@@ -1194,17 +1128,6 @@ export class Catalogo {
 a26-signal-store
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `signalStore` | Store con signals y menos código que Store clásico | — |
-| `withState` / `withComputed` / `withMethods` | Estado, derivados y métodos en un solo lugar | — |
-| `patchState` | Cambia el estado con una copia | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Estado y un método**
 
 El carrito con `withState` y `withMethods`. `producto.ts`, `app.ts` y `app.html` quedan como en el tema 2.
@@ -1379,16 +1302,6 @@ Cada opción resuelve el mismo problema con más estructura y más peso. Un serv
 a26-cuando-ngrx
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Servicio con signals | Suficiente para la mayoría de apps | — |
-| NgRx | Vale cuando hay mucho estado, muchos equipos o trazas | Ceremonia extra sin necesidad |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Pesar las cuatro versiones del carrito**
 
 Las cuatro versiones de este capítulo, construidas con el mismo `app.config.ts` sin router, para que solo cambie la forma de guardar el estado:
@@ -1440,9 +1353,7 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 
 #### Comprueba que funciona
 
-1. Construye el servicio del tema 2 (ejemplo 1) con `ng build`. Debes ver: una línea `Initial total` cerca de `103.04 kB`.
-2. Construye el SignalStore del tema 7 (ejemplo 2). Debes ver: `Initial total` cerca de `105.54 kB`, apenas un poco más.
-3. Construye el NgRx Store del tema 5 (ejemplo 1). Debes ver: `Initial total` cerca de `126.86 kB`: el más pesado de los tres.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** los números son mucho más grandes → dejaste `provideRouter` u otros proveedores en `app.config.ts`; usa el `app.config.ts` de este tema. Todos pesan lo mismo → construiste sin guardar los archivos de la versión siguiente.
 
@@ -1457,17 +1368,6 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 ```animacion
 a26-mutar
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `push` en un reducer | Muta el estado congelado | `Cannot add property 0, object is not extensible` |
-| En producción | No hay error: la pantalla no se actualiza | Falla en silencio |
-| Copia con `...` | La forma correcta del tema 4 | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El push en modo desarrollo**
 
@@ -1609,8 +1509,6 @@ Ningún error en la consola, y el carrito sigue en 0: falla en silencio. El arre
 **Si no ves eso:** en el paso 1 no sale el error → estás viendo la versión construida para producción, no `ng serve`; abre `localhost:4200`. En el paso 3 sigue en 0 → no guardaste el reducer o quedó el `return state` del ejemplo.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng26-store-simple

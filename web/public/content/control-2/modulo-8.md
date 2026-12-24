@@ -14,7 +14,6 @@
 - Predecir el efecto de subir \(R\) o \(Q\).
 - Enunciar las garantías de robustez del LQR.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -94,8 +93,6 @@ Para \(\dot{x}=u\), \(Q=1\), halla \(K\) con \(R=0{,}25\) e interpreta.
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-lqr-estable

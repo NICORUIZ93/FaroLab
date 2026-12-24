@@ -66,12 +66,6 @@ dependencies {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Dependencia | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `spring-boot-starter-webservices` | Spring-WS, el servidor web y JAXB (convierte clases Java a XML y al revés) | No existen `@Endpoint` ni `MessageDispatcherServlet` |
-| `spring-boot-starter-webservices-test` | `MockWebServiceClient` para pruebas (tema 5) | No puedes escribir las pruebas del tema 5 |
 
 Falta una dependencia que el generador **no** agrega y que el tema 2 te hará descubrir: `wsdl4j`.
 
@@ -87,9 +81,7 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
-2. Mira las dependencias. Debes ver: `spring-boot-starter-webservices`.
-3. Compila. Debes ver: `compila bien`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-webservices` → generaste con otra dependencia; repite con `dependencies=web-services`.
 
@@ -209,16 +201,6 @@ public class SoapConfig {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@EnableWs` | Enciende Spring-WS | Los `@Endpoint` se ignoran |
-| `MessageDispatcherServlet` en `/ws/*` | Recibe los sobres y los reparte | No hay URL donde llamar |
-| `setTransformWsdlLocations(true)` | Escribe en el WSDL la URL real de quien lo pidió | El WSDL trae una URL fija que puede no ser alcanzable |
-| `@Bean(name = "guias")` | El nombre del bean es el nombre del archivo `.wsdl` | `/ws/guias.wsdl` da 404 |
-| `setSchema(...)` | El XSD del que sale todo | No hay tipos que publicar |
-
 **Ejemplo 4 · Primer intento de arrancar: falla**
 
 ```bash
@@ -264,10 +246,10 @@ Mira la línea `soap:address`: es la URL por la que lo pediste (`localhost:8080`
 
 #### Comprueba que funciona
 
-1. Con el primer intento (sin `wsdl4j`), el arranque falla. Debes ver: `NoClassDefFoundError: javax/wsdl/extensions/ExtensibilityElement`.
-2. Agrega `wsdl4j` y arranca. Debes ver: `Started RepartoApi...`.
-3. Pide `/ws/guias.wsdl`. Debes ver: `operation name="ConsultarGuia"` y `location="http://localhost:8080/ws"`.
-4. Rompe y comprueba: pide `/ws/otro.wsdl`. Debes ver: `405` (esa ruta no existe como WSDL y el servlet solo acepta `POST`; el nombre del bean es el nombre del archivo).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `wsdl4j` y arranca. Debes ver: `Started RepartoApi...`.
+2. Rompe y comprueba: pide `/ws/otro.wsdl`. Debes ver: `405` (esa ruta no existe como WSDL y el servlet solo acepta `POST`; el nombre del bean es el nombre del archivo).
 
 **Si no ves eso:** `404` en `/ws/guias.wsdl` → el bean no se llama `guias` o el servlet no está en `/ws/*`. `Port 8080 was already in use` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication`.
 
@@ -496,16 +478,6 @@ public class SoapConfig implements WsConfigurer {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Endpoint` | Marca la clase como atendedora de sobres | Spring-WS no la encuentra |
-| `@PayloadRoot` | Qué elemento XML atiende el método | El sobre no llega a ningún método (404) |
-| `@RequestPayload` / `@ResponsePayload` | Marcan el objeto que entra y el que sale | Spring no sabe qué convertir |
-| `Jaxb2Marshaller` + los dos métodos | Quien convierte XML ↔ objeto | Falla porque no hay quien entienda tus clases |
-| `package-info.java` | Los hijos llevan el espacio de nombres | `numero` llega vacío (tema 6) |
-
 **Ejemplo 5 · Un sobre real**
 
 El sobre se guarda en un archivo para poder reutilizarlo.
@@ -539,9 +511,9 @@ La dirección tenía un `&` («Local 3») y en la respuesta viaja como `&amp;`: 
 
 #### Comprueba que funciona
 
-1. Con el servidor corriendo, envía el sobre del Ejemplo 5. Debes ver: `HTTP 200` y `<ns2:estado>ENTREGADA</ns2:estado>`.
-2. Debes ver en el destino: `Local 3` precedido de `&amp;`.
-3. Rompe y comprueba: manda una petición `GET` simple a `/ws` (`curl -s -o /dev/null -w '%{http_code}' localhost:8080/ws`). Debes ver: `405`: SOAP solo acepta `POST`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: manda una petición `GET` simple a `/ws` (`curl -s -o /dev/null -w '%{http_code}' localhost:8080/ws`). Debes ver: `405`: SOAP solo acepta `POST`.
 
 **Si no ves eso:** `HTTP 404` con una guía válida → el espacio de nombres del sobre no es exactamente `http://reparto.co/guias` (tema 6). `HTTP 500` con `Server` → mira el tema 6. `Unsupported Media Type` → olvidaste `Content-Type: text/xml`.
 
@@ -604,9 +576,10 @@ Dos cosas para notar: `faultcode` es `SOAP-ENV:Client`, y el HTTP es `500`. En S
 
 #### Comprueba que funciona
 
-1. Envía `sobres/no-existe.xml`. Debes ver: `<faultcode>SOAP-ENV:Client</faultcode>` y `La guía G-9999 no existe`.
-2. Envía `sobres/consulta.xml` (guía existente). Debes ver: `HTTP 200`, sin fault.
-3. Rompe y comprueba: quita la anotación `@SoapFault` de la excepción, reinicia y vuelve a pedir `G-9999`. Debes ver: el `faultcode` pasa a `SOAP-ENV:Server` (el texto se conserva, pero ahora el cliente lo interpreta como un fallo del servidor). Devuélvela.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Envía `sobres/consulta.xml` (guía existente). Debes ver: `HTTP 200`, sin fault.
+2. Rompe y comprueba: quita la anotación `@SoapFault` de la excepción, reinicia y vuelve a pedir `G-9999`. Debes ver: el `faultcode` pasa a `SOAP-ENV:Server` (el texto se conserva, pero ahora el cliente lo interpreta como un fallo del servidor). Devuélvela.
 
 **Si no ves eso:** el fault sale `Server` con tu excepción anotada → no reiniciaste el servidor tras agregar la anotación. Si no ves tu mensaje, la excepción no pasa el texto a `super(...)`.
 
@@ -723,9 +696,10 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
-2. Mira el reporte. Debes ver: `tests="3"` y `failures="0"`.
-3. Rompe y comprueba: cambia `EN_RUTA` por otro estado en la respuesta esperada. Debes ver: `1 failed`.
+2. Rompe y comprueba: cambia `EN_RUTA` por otro estado en la respuesta esperada. Debes ver: `1 failed`.
 
 **Si no ves eso:** `package org.springframework.ws.test.server does not exist` → falta `spring-boot-starter-webservices-test` (tema 1). Una prueba falla por espacios o saltos de línea → compara con `payload(...)` (XML), no con texto.
 
@@ -805,18 +779,16 @@ Una sola letra de diferencia (`guia` en vez de `guias`) y la respuesta es un `40
 
 #### Comprueba que funciona
 
-1. Sin `package-info.java`, pide una guía existente. Debes ver: `<faultcode>SOAP-ENV:Server</faultcode>` y `HTTP 500`.
-2. Con el archivo de vuelta, repite. Debes ver: `HTTP 200`.
-3. Rompe y comprueba: envía `otro-namespace.xml`. Debes ver: `HTTP 404`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Con el archivo de vuelta, repite. Debes ver: `HTTP 200`.
+2. Rompe y comprueba: envía `otro-namespace.xml`. Debes ver: `HTTP 404`.
 
 **Si no ves eso:** el primer caso da `200` sin `package-info.java` → el servidor sigue corriendo la versión anterior; detén y arranca otra vez. Para ver la causa real de un `Server` fault, mira `../app.log`: Spring-WS registra la excepción completa. Cuando algo «no responde» en SOAP, compara letra por letra el espacio de nombres del sobre con el del `.xsd`.
 
 **Para ir más allá:** [Documentación de Spring Web Services](https://docs.spring.io/spring-ws/docs/current/reference/html/) · [Especificación SOAP 1.1 (faults)](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383507)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb19-soap

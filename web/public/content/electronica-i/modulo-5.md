@@ -223,8 +223,6 @@ Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. Corrige con
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m5-casos
 pregunta: Un RLC con \(\alpha>\omega_0\) es…

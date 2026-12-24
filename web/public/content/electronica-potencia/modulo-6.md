@@ -134,8 +134,6 @@ Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\),
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep6-flyback
 pregunta: ¿Qué aporta un convertidor AISLADO como el Flyback frente a un Buck/Boost?

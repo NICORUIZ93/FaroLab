@@ -236,8 +236,6 @@ Polos con parte real \(-1<0\): estable, pero con sobrepico alto (30.5%).
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m12-rhp
 pregunta: Un polo en el semiplano derecho del plano \(s\) significa que el sistema es…

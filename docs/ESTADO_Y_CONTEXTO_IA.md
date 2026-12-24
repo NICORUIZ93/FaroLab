@@ -23,7 +23,7 @@ Todo capítulo nuevo o migrado a **metodología v4** ([`ESTANDAR.md`](ESTANDAR.m
 |---|---|---|
 | **1. Evidencia visual real** | Cursos enteros de puro texto sin capturas reales ni prueba tangible de que el proyecto corre | Captura real en `web/public/content/<curso>/figures/*.png` obtenida ejecutando la app/herramienta real (nunca HTML simulado ni mocks dibujados a mano) |
 | **2. Código Vivo (`animacion`)** | Explicar errores solo con prosa es abstracto | Paso 1: *Error típico* real → Pasos siguientes: *Solución consciente* y salida comprobada, registrado en `animation-names.ts`, `animations.ts` y `codigo-vivo-model.spec.ts` |
-| **3. *Entiende cada pieza antes de programar*** | El alumno veía 60 líneas sin modelo mental | Tabla de 3 columnas (`Pieza \| Por qué existe \| Qué se rompe si falta`) antes del archivo completo |
+| **3. *Sin repetir*** | Las tablas «Entiende cada pieza» repetían la explicación; se quitaron las 785 el 2026-12-24 | Cada idea una sola vez; ver `ESTANDAR.md` |
 | **4. *Red de seguridad*** | Muros de código largos rompen la lectura | Archivos completos (≥ 45 líneas) dentro de `<details><summary>Red de seguridad: …</summary>…</details>` |
 | **5. *Rompe y comprueba · 2 min*** | Aprender pasivamente no fija conceptos | Experimento guiado al final de `#### Comprueba que funciona`: romper 1 línea, observar el fallo real y restaurar |
 | **6. Mermaid a color** | Diagramas monocromáticos o con errores de parseo en Mermaid 11 | Paleta `%%{init: {'theme': 'base', ...}}%%` y **etiquetas entre comillas dobles** si llevan paréntesis/corchetes/barras (`id["Texto (info)"]`) |

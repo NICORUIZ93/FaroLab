@@ -88,13 +88,7 @@ flowchart LR
   Ped -->|"Token Relay + mTLS"| Cond["conductores-service (:8081) valida JWKS"]
 ```
 
-**Entiende cada pieza de `PedidosSecurityConfig`:**
-
-| Regla | Por qué existe | Qué pasa si la quitas |
-|---|---|---|
-| `SessionCreationPolicy.STATELESS` | Impide crear `JSESSIONID` en memoria | El servicio consume RAM por usuario y falla detrás de varias réplicas |
-| `hasAuthority("SCOPE_pedidos:write")` | Separa permisos de escritura y lectura por verbo HTTP | Un token de solo lectura podría crear pedidos |
-| `.anyRequest().authenticated()` | Regla *deny-by-default* para cualquier ruta futura | Un nuevo endpoint olvidado quedaría expuesto sin querer |
+- **`.anyRequest().authenticated()`:** regla *deny-by-default* para cualquier ruta futura.
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/PedidosSecurityConfig.java`**
 
@@ -162,9 +156,10 @@ WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:8082/.well-known/oa
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `PedidosSecurityTest` y confirma que `sinTokenResponde401()` y `conScopeSoloLecturaResponde403AlCrear()` pasan en verde. **Debes ver:** `PASSED` y `BUILD SUCCESSFUL`.
-2. Recuerda que Spring Security convierte cada entrada del claim `scope` añadiendo el prefijo `SCOPE_` automáticamente.
-3. **Si no ves eso:** revisa que `PedidosSecurityConfig` está anotada con `@Configuration` y que el test usa `jwt().authorities(new SimpleGrantedAuthority("SCOPE_pedidos:read"))`.
+2. **Si no ves eso:** revisa que `PedidosSecurityConfig` está anotada con `@Configuration` y que el test usa `jwt().authorities(new SimpleGrantedAuthority("SCOPE_pedidos:read"))`.
 
 ---
 
@@ -417,9 +412,9 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test --tests co.reparto.pedidos.TokenRelayInterceptorTest`. **Debes ver:** `propagaElBearerJwtEnLaLlamadaSaliente() PASSED`.
-2. Observa `@AfterEach void limpiarContexto()`: limpiar `SecurityContextHolder` en pruebas unitarias evita que el usuario de un test contamine al siguiente.
-3. **Si no ves eso:** verifica que la llamada saliente se ejecuta en el mismo hilo de la petición HTTP (si usas `@Async`, propaga el contexto con `DelegatingSecurityContextExecutor`).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** verifica que la llamada saliente se ejecuta en el mismo hilo de la petición HTTP (si usas `@Async`, propaga el contexto con `DelegatingSecurityContextExecutor`).
 
 ---
 
@@ -481,9 +476,9 @@ curl -s --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
 
 #### Comprueba que funciona
 
-1. Activa el perfil `mtls` en `conductores-service` con tus certificados generados y ejecuta `curl` pasando `--cacert`, `--cert` y `--key`. **Debes ver:** `{"status":"UP"}`.
-2. Reemplaza el par `conductores.crt` / `conductores.key` con el servicio corriendo y observa en los logs que `SslBundles` recarga el bundle sin caída.
-3. **Si no ves eso:** revisa que el certificado del servidor incluye `SAN=DNS:conductores-service,DNS:localhost` para que la verificación de hostname pase.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que el certificado del servidor incluye `SAN=DNS:conductores-service,DNS:localhost` para que la verificación de hostname pase.
 
 ---
 
@@ -531,10 +526,7 @@ BUILD SUCCESSFUL in 8s
 
 **Para ir más allá:** consulta la guía oficial de [Spring Security OAuth2 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) y [Spring Boot SSL Bundles](https://docs.spring.io/spring-boot/reference/features/ssl.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms7-jwks

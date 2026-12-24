@@ -209,8 +209,6 @@ Es una estimación para segundo orden; con retardos o polos adicionales, el sobr
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m16-cross
 pregunta: En un diagrama de Bode, a la frecuencia de cruce de ganancia la magnitud \(|G|\) vale 1. ¿Cuánto es eso en decibelios?

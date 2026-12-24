@@ -303,8 +303,6 @@ Resuélvelos en tu cuaderno **después** de los ejercicios propuestos. Los impar
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: det-1
 pregunta: Calcula \(\det\begin{pmatrix}2&1\\1&3\end{pmatrix}\).

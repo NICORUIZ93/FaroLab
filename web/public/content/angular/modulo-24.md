@@ -26,18 +26,6 @@ La **firma** (signature) se calcula con un secreto que solo conoce el servidor. 
 a24-jwt
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| JWT | Credencial en tres partes: `header.payload.signature` | — |
-| `payload` en Base64 | Cualquiera lo lee con `atob`: nunca lleva contraseñas | — |
-| `exp` | Cuándo vence el token | Sesiones que no caducan |
-| La firma | Sello del servidor: cambiar una letra la invalida | Cualquiera podría inventarse un token |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Leer las tres partes**
 
 Un token real que entregó el servidor de práctica, separado y leído.
@@ -134,18 +122,6 @@ a24-login
 ```
 
 ![Captura real (ejemplo 3 del tema 2), después de tocar «Entrar»: la página muestra «EntrarClave mala · Token recibido: eyJhbGciOiJIUzI1NiIs…»](./figures/m24-tema2-ej3.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `POST /api/login` | Envía correo y clave; si están bien llega el token | — |
-| 401 | «No autorizado»: clave o correo malos | — |
-| El servidor local (puerto 4420) | Backend de práctica sin internet | — |
-| CORS | La app (4200) y la API (4420) son orígenes distintos | El navegador bloquea la petición |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Encender el servidor**
 
@@ -318,9 +294,10 @@ Después de tocar «Entrar»:
 
 #### Comprueba que funciona
 
-1. En una terminal aparte, desde la carpeta del proyecto, ejecuta `node api/servidor.mjs`. Debes ver: `API en http://127.0.0.1:4420 (el token dura 3600 s)`.
-2. En otra terminal, ejecuta `node probar-login.mjs`. Debes ver: `401 { mensaje: 'Correo o clave incorrectos' }` y luego una línea que empieza con `200 {` seguida de `token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`.
-3. Con `ng serve` corriendo, abre `localhost:4200` y toca «Entrar». Debes ver: «Token recibido: eyJhbGciOiJIUzI1NiIs…». Toca «Clave mala». Debes ver: «Correo o clave incorrectos».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal, ejecuta `node probar-login.mjs`. Debes ver: `401 { mensaje: 'Correo o clave incorrectos' }` y luego una línea que empieza con `200 {` seguida de `token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`.
+2. Con `ng serve` corriendo, abre `localhost:4200` y toca «Entrar». Debes ver: «Token recibido: eyJhbGciOiJIUzI1NiIs…». Toca «Clave mala». Debes ver: «Correo o clave incorrectos».
 
 **Si no ves eso:** los dos botones dicen «Correo o clave incorrectos» → el servidor se apagó o lo cerraste; mira que su terminal siga abierta con la línea `API en …`. La página sale en blanco → falta `provideHttpClient()` en `app.config.ts` o no guardaste ese archivo.
 
@@ -335,17 +312,6 @@ La **sesión** es el token y lo que se sabe del usuario. Va en un servicio, `Ses
 ```animacion
 a24-sesion
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Servicio `Sesion` | Guarda el token y el usuario en signals | Cada componente manejaría su copia |
-| `localStorage` | La sesión sobrevive a recargar | Habría que ingresar en cada visita |
-| `usuario()` del payload | Nombre y correo leídos del token | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La sesión en memoria**
 
@@ -505,9 +471,9 @@ Al abrir, el signal empieza con lo que haya en `localStorage`. Lo ves en las her
 
 #### Comprueba que funciona
 
-1. Con el ejemplo 1 guardado, toca «Entrar como Ana». Debes ver: «Hola, Ana (ana@espiga.co)» y el botón «Salir».
-2. Recarga con F5. Debes ver: «No has ingresado»: el signal en memoria se borró.
-3. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
 
 **Si no ves eso:** después de recargar vuelve «No has ingresado» con el ejemplo 2 → `sesion.ts` no se guardó o falta `localStorage.setItem('token', respuesta.token)`. Al tocar «Entrar como Ana» no pasa nada → el servidor del tema 2 está apagado; enciéndelo con `node api/servidor.mjs`.
 
@@ -522,16 +488,6 @@ Un **interceptor** es una función por la que pasa cada petición HTTP antes de 
 ```animacion
 a24-interceptor
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Interceptor de auth | Pone `Authorization: Bearer <token>` en cada petición | Cada petición saldría sin token (401) |
-| `if (!token) return next(req)` | Las peticiones sin sesión pasan limpias | El login llevaría un `Bearer null` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Pedir los pedidos sin interceptor**
 
@@ -689,16 +645,6 @@ Un **guard** decide si se puede entrar a una ruta. `sesionGuard` es un **CanActi
 ```animacion
 a24-guard
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Guard de sesión | Sin token no se entra a `/pedidos` | Se vería la página vacía y el 401 después |
-| `createUrlTree(['/login'])` | Lleva al formulario de ingreso | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La aplicación con dos páginas y un guard**
 
@@ -955,16 +901,6 @@ Ahora `vigente()` da `true` y `/pedidos` se abre. Los pedidos llegan porque el i
 a24-cerrar-401
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `cerrar()` | Borra el token del signal y de `localStorage` | La sesión «cerrada» seguiría viva al recargar |
-| Interceptor que atrapa el 401 | Un token vencido lleva a `/login` solo | Cada pantalla repetiría ese manejo |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un botón para cerrar sesión**
 
 Solo cambia `pedidos.ts`: un botón y el método `salir()`. Los demás archivos quedan igual que en el ejemplo 1 del tema 5.
@@ -1097,16 +1033,6 @@ Escribir el interceptor no basta: si `app.config.ts` tiene `provideHttpClient()`
 a24-sin-interceptor
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Olvidar registrar el interceptor | Hay sesión pero el servidor responde 401 | — |
-| `withInterceptors([authInterceptor])` | Lo pone en el camino de todas las peticiones | El archivo existe pero nadie lo usa |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error**
 
 La aplicación del tema 6 con `app.config.ts` sin `withInterceptors`. Los demás archivos quedan igual que en el ejemplo 2 del tema 6.
@@ -1187,8 +1113,6 @@ Si una petición protegida sale sin `Authorization`, revisa primero `withInterce
 **Si no ves eso:** en el paso 3 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el paso 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng24-jwt-partes

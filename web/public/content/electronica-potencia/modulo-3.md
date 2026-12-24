@@ -151,8 +151,6 @@ Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \tex
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep3-rectificador
 pregunta: En un rectificador monofásico de ONDA COMPLETA no controlado con tensión pico Vm=311 V, el voltaje medio de salida \(V_{dc}=2V_m/\pi\) es (en V, aprox)...

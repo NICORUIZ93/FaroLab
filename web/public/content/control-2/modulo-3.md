@@ -14,7 +14,6 @@
 - Escribir el PID digital posicional e incremental como ecuación en diferencias.
 - Explicar e implementar el anti-windup por *clamping*.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -142,8 +141,6 @@ Con \(K_p=1,\ K_i=2,\ K_d=0,\ T_s=0{,}1\) y errores \(e[k]=2,\ e[k-1]=1\), halla
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-tustin

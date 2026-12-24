@@ -26,18 +26,6 @@ a28-virtual-scroll
 
 ![Captura real (ejemplo 1 del tema 1), lo primero que se ve (la lista sigue hacia abajo): la página muestra «Catálogo completo · Producto 1: 2000 · Producto 2: 2100 · Producto 3: 2200 · Producto 4: 2300 · Producto 5: 24…»](./figures/m28-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `cdk-virtual-scroll-viewport` | Dibuja solo las filas visibles | 10.000 `<li>` en el DOM |
-| `*cdkVirtualFor` | El `@for` de la lista virtual | — |
-| `itemSize="40"` | El alto de cada fila, para calcular cuáles se ven | — |
-| `ScrollingModule` | Trae las tres piezas de una vez | El error del tema 7 |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · 10 000 filas con @for**
 
 Un catálogo de 10 000 productos de práctica.
@@ -177,17 +165,6 @@ Se ve igual, con 15 filas en vez de 10 000. Al bajar 50 000 píxeles hay 18, aho
 a28-ng-optimized-image
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ngSrc` | Activa la imagen optimizada (carga perezosa, prioridad) | `<img src>` normal, sin avisos |
-| `width` y `height` | Reservan el espacio antes de que cargue | `NG02954` y saltos de página (layout shift) |
-| `priority` | Para la imagen más importante de la pantalla | Aviso de LCP en la consola |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error de no dar el tamaño**
 
 La foto `public/pan-de-bono.png` mide 800 × 600. Primero, sin `width` ni `height`.
@@ -265,9 +242,10 @@ Con `priority` la foto se pide de inmediato y con prioridad alta. Úsalo solo en
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Pon una foto de 800 × 600 en `public/pan-de-bono.png`, guarda los archivos del ejemplo 1 y abre la consola. Debes ver: `ERROR RuntimeError: NG02954: The NgOptimizedImage directive …` que nombra `"width", "height"`, y la página solo con «Pan de bono».
-2. Guarda el `app.html` del ejemplo 2 y escribe en la consola `document.querySelector('img').outerHTML`. Debes ver: la foto en la página y, en la etiqueta, `loading="lazy"` y `src="pan-de-bono.png"`.
-3. Guarda el `app.html` del ejemplo 3 y repite la línea. Debes ver: `loading="eager"` y `fetchpriority="high"`.
+2. Guarda el `app.html` del ejemplo 3 y repite la línea. Debes ver: `loading="eager"` y `fetchpriority="high"`.
 
 **Si no ves eso:** la foto no aparece con el ejemplo 2 → el archivo no está en `public/` o el nombre no coincide letra por letra con `ngSrc`. El build dice que `ngSrc` no es una propiedad conocida → falta `NgOptimizedImage` en el `imports` de `app.ts`.
 
@@ -282,17 +260,6 @@ Repaso del capítulo de `@defer`: lo que está dentro del bloque se descarga des
 ```animacion
 a28-defer
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@defer (on viewport)` | El bloque se carga al verse en pantalla | Todo se carga al abrir |
-| `@placeholder` | Lo que se ve mientras tanto | `NG8019`: @defer sin placeholder no compila con prefetch |
-| Chunk aparte en `ng build` | El código del bloque no viaja en el inicial | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El catálogo virtual, después**
 
@@ -428,9 +395,7 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 #### Comprueba que funciona
 
-1. Guarda `catalogo-completo.ts`, `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila llamada `catalogo-completo` de `26.97 kB`.
-2. Abre la página. Debes ver: «Catálogo completo» y, un instante después, «Producto 1: 2000».
-3. Guarda el `app.html` del ejemplo 2 (sin `@placeholder`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8019: Trigger with no target can only be placed on an @defer that has a @placeholder block`. Con el ejemplo 3, el build vuelve a terminar sin error.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no aparece `catalogo-completo` en `Lazy chunk files` → otro archivo, además de `app.ts`, usa `CatalogoCompleto` fuera del `@defer`. La lista no aparece → falta el bloque `styles` con `.lista { height: 400px; }` en `catalogo-completo.ts`.
 
@@ -445,16 +410,6 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 ```animacion
 a28-track
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `track p.id` | Angular reusa la fila si el id no cambió | — |
-| `track p` (identidad) | Objetos nuevos = filas nuevas | `NG0956` y redibujo completo |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · track p: todas las filas se rehacen**
 
@@ -572,15 +527,7 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 a28-medir-navegador
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Playwright + `performance` | Mide tiempos reales en el navegador | Se optimiza a ciegas |
-| Comparar antes y después | El número decide, no la intuición | — |
-
-
-Más ejemplos, de a un escalón:
+- **Comparar antes y después:** el número decide, no la intuición.
 
 **Ejemplo 1 · Medir la lista con @for**
 
@@ -650,15 +597,7 @@ Cada mejora tiene un precio, y `ng build` lo muestra en kilobytes. Mide antes y 
 a28-medir
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Tabla de `ng build` | Peso inicial y de cada chunk | — |
-| `Estimated transfer size` | Lo que de verdad viaja por la red | — |
-
-
-Más ejemplos, de a un escalón:
+- **`Estimated transfer size`:** lo que de verdad viaja por la red.
 
 **Ejemplo 1 · El precio de la lista virtual**
 
@@ -728,9 +667,7 @@ Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs`
 
 #### Comprueba que funciona
 
-1. Construye la versión con `@for` (tema 1, ejemplo 1) con `ng build`. Debes ver: `Initial total | 199.56 kB`.
-2. Construye la versión con el CDK (tema 1, ejemplo 2). Debes ver: `Initial total | 257.93 kB`.
-3. Ejecuta `ng build --stats-json` y luego `node pesos.mjs`. Debes ver: una lista que empieza con `116.16 kB  @angular/core` e incluye `25.77 kB  @angular/cdk`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `pesos.mjs` dice que no encuentra `browser-stats.json` → construiste sin `--stats-json`, o tu proyecto no se llama `mi-primera-app`; cambia ese nombre en la ruta del script. Los totales son distintos → tienes otros proveedores en `app.config.ts`; lo que importa es la diferencia entre las dos versiones.
 
@@ -745,16 +682,6 @@ Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs`
 ```animacion
 a28-error-virtual
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `CdkFixedSizeVirtualScroll` | La directiva que lee `itemSize` | `requires the "itemSize" property` aunque esté escrito |
-| La regla `.lista` con alto | El viewport necesita saber cuánto mide | Lista vacía sin error |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -878,8 +805,6 @@ No sale ningún error, pero el viewport mide 0 píxeles de alto y no se ve ningu
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ng28-virtual
 pregunta: Con una lista de 10 000 filas, ¿qué hace la virtualización (virtual scrolling)?
@@ -897,6 +822,7 @@ paso: La virtualización crea solo las visibles y las reutiliza al hacer scroll.
 id: ng28-ngsrc
 pregunta: ¿Qué directiva carga imágenes de forma optimizada, activándose con ngSrc en vez de src?
 texto: NgOptimizedImage
+texto: ngSrc
 pista: "Optimized image".
 paso: La directiva reemplaza src por ngSrc.
 paso: Se llama NgOptimizedImage y carga en lazy por defecto.

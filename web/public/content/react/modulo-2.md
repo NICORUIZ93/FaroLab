@@ -45,7 +45,6 @@ function Contador() {
 
 El valor inicial del estado (3) ya aparece en pantalla en el primer render.
 
-
 #### Comprueba que funciona
 
 El render inicial mostró `Clics: 3`, el valor con que inicializamos el estado. Ese `3` vive en el componente entre renders: si lo cambiamos con `setN`, React repinta mostrando el nuevo número. A diferencia de una variable normal, el estado **sobrevive** a los re-renders.
@@ -80,7 +79,6 @@ M2 tras 2 clics: Clics: 5
 ![Captura real (tema 2): el mismo Contador al inicio («Clics: 3») y tras dos clics («Clics: 5»).](./figures/m02-tema2.png)
 
 Cada clic llama a setN y React repinta el botón con el nuevo número.
-
 
 #### Comprueba que funciona
 
@@ -122,8 +120,6 @@ Crear un arreglo nuevo con el *spread* `[...items, 'B']` produjo `['A','B']` y R
 En el **Módulo 3** renderizas **colecciones**: listas con `map`, mostrar u ocultar con condicionales, y por qué cada elemento necesita una `key`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re2-usestate

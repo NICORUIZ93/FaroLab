@@ -118,10 +118,7 @@ El conciliador encontró dos diferencias reales: un cobro que la pasarela reembo
 
 En el **Módulo 19** cierras el curso: integras toda la arquitectura `reparto-ms` en producción —con este `pagos-service` ya confiable— y le haces una prueba de caos.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms18-idem

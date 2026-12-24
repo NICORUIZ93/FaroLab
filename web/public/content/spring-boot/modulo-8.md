@@ -35,8 +35,6 @@ flowchart LR
 sb08-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Sin cambiar nada del capítulo 7, arranca y crea un pedido:
@@ -57,8 +55,9 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Comprueba que funciona
 
-1. Con Docker abierto, arranca el proyecto del capítulo 7 sin cambios. Debes ver: `Started RepartoApiApplication in` seguido de los segundos que tardó.
-2. Manda el `POST /pedidos` de Ana Gómez del Ejemplo 1 y mira la terminal de `bootRun`. Debes ver: en la respuesta, `"estado":"CREADO"`; en el log, `: Pedido creado` y debajo `SMS desde 00000 para Ana Gómez: recibimos tu pedido 12` (con tu número).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Manda el `POST /pedidos` de Ana Gómez del Ejemplo 1 y mira la terminal de `bootRun`. Debes ver: en la respuesta, `"estado":"CREADO"`; en el log, `: Pedido creado` y debajo `SMS desde 00000 para Ana Gómez: recibimos tu pedido 12` (con tu número).
 
 **Si no ves eso:** el log dice `Pedido 7 creado para Ana Gómez` → tu `PedidoService` quedó en el ejemplo 1 del tema 6 del capítulo 7; usa la versión con `addKeyValue`. El log sale en JSON → la variable `LOGGING_STRUCTURED_FORMAT_CONSOLE` sigue en esa terminal; abre una nueva.
 
@@ -77,8 +76,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```animacion
 sb08-proxies
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La clase real de PedidoService**
 
@@ -200,8 +197,9 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 
 #### Comprueba que funciona
 
-1. Guarda `MostrarProxies.java` en el paquete `config` y arranca. Debes ver: `PedidoService -> co.reparto.api.pedido.PedidoService$$SpringCGLIB$$0 (proxy: true)` y `TarifaController -> co.reparto.api.tarifa.TarifaController (proxy: false)`.
-2. Borra `MostrarProxies.java`, agrega el log `DEBUG` a `application.yml`, reinicia y crea un pedido. Debes ver: `Creating new transaction with name [co.reparto.api.pedido.PedidoService.crear]`, luego `Initiating transaction commit` y `Committing JPA transaction`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra `MostrarProxies.java`, agrega el log `DEBUG` a `application.yml`, reinicia y crea un pedido. Debes ver: `Creating new transaction with name [co.reparto.api.pedido.PedidoService.crear]`, luego `Initiating transaction commit` y `Committing JPA transaction`.
 
 **Si no ves eso:** no salen las líneas de `MostrarProxies` → le falta `@Component` o quedó fuera de `co.reparto.api`. No salen líneas `DEBUG` → la clave quedó mal escrita; debe ser `org.springframework.orm.jpa.JpaTransactionManager: debug` dentro de `logging.level`.
 
@@ -220,8 +218,6 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 ```animacion
 sb08-aspecto
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Medir todos los métodos de PedidoService**
 
@@ -588,8 +584,6 @@ Hubo tres peticiones y dos mediciones: `listar` ya no se mide porque no tiene `@
 sb08-eventos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Publicar y escuchar PedidoCreado**
 
 Dos archivos nuevos. `PedidoService.java` cambia el `Notificador` por el `ApplicationEventPublisher` y publica después de guardar.
@@ -788,8 +782,7 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 #### Comprueba que funciona
 
-1. Crea `PedidoCreado` y `NotificacionListener`, cambia `PedidoService` (Ejemplo 1), reinicia y crea un pedido. Debes ver: `: Pedido creado` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 16` (con tu número), los dos con el mismo hilo `nio-8080-exec-…`.
-2. Manda el lote del Ejemplo 2 (el segundo pedido con `valor` 0) y cuenta a Marta Díaz. Debes ver: `"status":500`, luego `0`; y en el log, `SMS desde 00000 para Marta Díaz` antes de `violates check constraint "pedidos_valor_check"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
@@ -808,8 +801,6 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 ```animacion
 sb08-tx-listener
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El lote que falla ya no avisa**
 
@@ -931,8 +922,7 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 
 #### Comprueba que funciona
 
-1. Cambia `@EventListener` por `@TransactionalEventListener`, reinicia y manda el lote con `valor` 0. Debes ver: `"status":500`, luego `0`, y en el log `violates check constraint "pedidos_valor_check"` sin ninguna línea `SMS desde`.
-2. Vuelve a poner el log `DEBUG`, reinicia y manda el lote bueno (Pedro Ruiz con `30000`). Debes ver: `Committing JPA transaction` y, después, `SMS desde 00000 para Marta Díaz` y `SMS desde 00000 para Pedro Ruiz`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
 
@@ -951,8 +941,6 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 ```animacion
 sb08-scheduled
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cada 10 segundos**
 
@@ -1143,8 +1131,9 @@ Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sub
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Pon `@EnableScheduling` en la clase principal, agrega `countByEstado` y `RevisionPedidos`, arranca y espera 20 segundos. Debes ver: `Pedidos sin asignar: 18` (con tu número) cada 10 segundos, en el hilo `scheduling-1`.
-2. Con `revision-cada: 5s` (Ejemplo 2), reinicia, crea el pedido de Luis Peña y mira el log. Debes ver: una línea cada 5 segundos, y el número sube en uno (`18` → `19`).
 
 **Si no ves eso:** no sale ninguna línea → falta `@EnableScheduling` en la clase principal o `@Component` en `RevisionPedidos`. La aplicación no arranca por `${reparto.revision-cada}` → `revision-cada` quedó fuera de `reparto:` en `application.yml` o con otro nombre.
 
@@ -1163,8 +1152,6 @@ Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sub
 ```animacion
 sb08-autoinvocacion
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El lote no se mide**
 
@@ -1445,16 +1432,14 @@ BUILD SUCCESSFUL in 8s
 
 #### Comprueba que funciona
 
-1. Con el código del tema 6, crea un pedido suelto y luego el lote de Marta Díaz y Pedro Ruiz. Debes ver: una sola línea `PedidoService.crear(..) tardó`, aunque salen tres `SMS desde 00000`.
-2. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
-3. Ejecuta `./gradlew test --tests PedidoControllerTest`. Debes ver: `6 tests completed, 6 failed` con `No qualifying bean of type 'co.reparto.api.pedido.PedidoLoteService'`; agrega el mock del Ejemplo 3, repite y debes ver `BUILD SUCCESSFUL`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
+2. Ejecuta `./gradlew test --tests PedidoControllerTest`. Debes ver: `6 tests completed, 6 failed` con `No qualifying bean of type 'co.reparto.api.pedido.PedidoLoteService'`; agrega el mock del Ejemplo 3, repite y debes ver `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb8-scheduled

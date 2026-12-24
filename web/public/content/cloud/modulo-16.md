@@ -63,17 +63,6 @@ fl14-diseno
 
 ![Captura real: la pila base crea la tabla Pedidos, la cola pedidos con su cola de fallidos y el tema de avisos](./figures/m14-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Tabla `Pedidos` | Guarda cada pedido con su estado | Los pedidos se pierden al terminar la función |
-| Cola `pedidos` | Separa «recibir» de «procesar» | La API tardaría esperando el procesado |
-| Cola de fallidos | Aparta mensajes que fallan 3 veces | Un mensaje malo se reintenta para siempre |
-| Tema `avisos-ops` | Canal de alertas | Los errores pasan sin que nadie se entere |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La plantilla de datos**
 
 `final/base.yaml`
@@ -161,9 +150,10 @@ CONFIRMED
 
 #### Comprueba que funciona
 
-1. Lista las salidas de recursos de la pila `base` y comprueba que son **4**.
-2. Comprueba con `describe-stacks` que el estado es `CREATE_COMPLETE`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear otra pila con el nombre `base`. CloudFormation responde `AlreadyExistsException`: el nombre de una pila es único. Compruébalo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba con `describe-stacks` que el estado es `CREATE_COMPLETE`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear otra pila con el nombre `base`. CloudFormation responde `AlreadyExistsException`: el nombre de una pila es único. Compruébalo.
 
 **Si no ves eso:** si `wait` se queda esperando, mira el estado con `describe-stacks`; si `u` o `c` salen vacíos al reutilizarlos en otro tema, recupéralos con `list-user-pools` y `list-user-pool-clients` como en el módulo 13.
 
@@ -185,17 +175,6 @@ fl14-funciones
 ```
 
 ![Captura real: el rol, las dos funciones y la conexión de la cola con procesar; invocada sin token la función responde 401](./figures/m14-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Validar el token | Solo entra quien inició sesión | Cualquiera crea pedidos |
-| Variables de entorno | Mismo código en varios entornos | Nombres escritos en el código |
-| Registros JSON | Buscar y medir errores | Solo texto suelto |
-| Activación por cola | Procesar en segundo plano | La API esperaría el procesado |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La función de la API**
 
@@ -346,17 +325,6 @@ fl14-api
 
 ![Captura real: sin token la API responde 401; con el token de ana crea el pedido (estado nuevo); unos segundos después el pedido aparece procesado](./figures/m14-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| API HTTP + rutas | Dirección web de la función | La función no tiene URL |
-| Prueba punta a punta | Verifica que todas las piezas encajan | Cada pieza funciona sola y el conjunto falla |
-| Estado `nuevo` → `procesado` | Prueba que la cola y `procesar` funcionan | Nunca sabrías si el segundo plano corre |
-| Filtro por correo | Cada persona ve solo lo suyo | Se verían los pedidos de todos |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API**
 
 ```bash
@@ -456,16 +424,7 @@ fl14-observabilidad
 
 ![Captura real: un pedido sin producto genera un registro ERROR, la métrica suma 1, la alarma pasa a ALARM y llega el aviso a la cola del equipo](./figures/m14-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Registros JSON | Buscar por campo | Solo texto suelto |
-| Filtro de métrica | Contar errores sin tocar el código | Habría que programar el contador |
-| Alarma + SNS | Avisar al equipo | Los errores pasan desapercibidos |
-| Limpieza | No dejar recursos olvidados | Se acumulan recursos (y gasto) |
-
-Más ejemplos, de a un escalón:
+- **Limpieza:** no dejar recursos olvidados.
 
 **Ejemplo 1 · El canal de avisos y la alarma**
 
@@ -544,18 +503,16 @@ No queda nada: ni tabla, ni colas, ni funciones. Tu entorno vuelve a estar como 
 
 #### Comprueba que funciona
 
-1. Antes de limpiar, genera dos errores más y comprueba que la métrica `Errores` suma más de 1.
-2. Busca en los registros los eventos `pedido_creado` y cuéntalos.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si llamas a la API **después** de borrarla (con el ejemplo 4 ya ejecutado). Responde **404** («Invalid API id specified»): esa API ya no existe. Compruébalo con la variable `url`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Busca en los registros los eventos `pedido_creado` y cuéntalos.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si llamas a la API **después** de borrarla (con el ejemplo 4 ya ejecutado). Responde **404** («Invalid API id specified»): esa API ya no existe. Compruébalo con la variable `url`.
 
 **Si no ves eso:** si la alarma no salta, revisa que el filtro de métrica se creó **después** de que la función registrara su primer evento (el grupo de registros debe existir) y que generaste el error **después** de crear el filtro; si no llega el aviso, comprueba que la cola está suscrita al tema.
 
 **Para ir más allá:** [Arquitecturas de referencia de AWS](https://aws.amazon.com/architecture/) · [Marco de buena arquitectura](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Guía de Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl14-serverless

@@ -31,13 +31,7 @@ flowchart LR
   ID --> Box["ContenedorBannerSeguro (50 dp fijos)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `consentimientoUmpAceptado` | Exige resolución de privacidad antes de solicitar cualquier anuncio | Incumplimiento de GDPR/ATT y rechazo de publicación en tiendas |
-| `if (debug) return 'ca-app-pub-3940256099942544/6300978111'` | Fuerza el ID oficial de prueba de Google mientras `kDebugMode` es verdadero | Clics de prueba con ID real provocan baneo de la cuenta AdMob |
-| `String.fromEnvironment('ADMOB_BANNER_ID')` | Inyecta el ID real solo en builds de producción sin hardcodearlo en el código | Riesgo de filtrar o confundir unidades entre entornos |
+- **`consentimientoUmpAceptado`:** exige resolución de privacidad antes de solicitar cualquier anuncio.
 
 **Selección segura de unidad publicitaria en `lib/features/anuncios/config_anuncios.dart`:**
 
@@ -69,8 +63,9 @@ No issues found! (ran in 3.7s)
 
 #### Comprueba que funciona
 
-1. Crea `lib/features/anuncios/config_anuncios.dart` dentro de `~/labs/flutter/aurora-app/aurora_app` y verifica con `flutter analyze` que no hay advertencias.
-2. **Rompe y comprueba · 2 min:** pasa `debug: false` sin definir `ADMOB_BANNER_ID` y verifica que el `defaultValue` sigue protegiendo el entorno local con el ID de prueba oficial.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `debug: false` sin definir `ADMOB_BANNER_ID` y verifica que el `defaultValue` sigue protegiendo el entorno local con el ID de prueba oficial.
 
 ---
 
@@ -87,14 +82,6 @@ Insertar un banner en pantalla únicamente cuando termina de descargar provoca u
 ```animacion
 fl17-banner-altura-fija
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `SizedBox(height: 50, width: double.infinity)` | Reserva el espacio exacto del banner desde el frame 1 | El listado salta al llegar el anuncio causando clics accidentales |
-| `surfaceContainerLow` de `Theme` | Integra el marcador reservado con el tema claro/oscuro de Material 3 | Un hueco blanco brusco desentona en modo oscuro |
-| `dispose()` del `BannerAd` nativo | Libera la vista nativa (`PlatformView`) al salir de la pantalla | Fuga progresiva de memoria en sesiones largas |
 
 **Contenedor con altura reservada en `lib/features/anuncios/config_anuncios.dart`:**
 
@@ -162,14 +149,6 @@ Separar esa regla en **`ConfigAnuncios.puedeMostrarIntersticial`** permite exigi
 fl17-intersticial-frecuencia
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `consentimientoUmpAceptado && anuncioPrecargado` | Impide abrir pantallas bloqueadas esperando descarga de anuncio | Spinners muertos congelan la navegación en redes lentas |
-| `ahora.difference(ultimoMostrado) >= enfriamiento` | Garantiza al menos 3 minutos entre interrupciones completas | Saturación del usuario y malas reseñas en tiendas |
-| Parámetros `DateTime` inyectados | Permite probar límites exactos de tiempo sin usar `Future.delayed` | Pruebas unitarias lentas o dependientes del reloj del sistema |
-
 **Regla pura de frecuencia en `ConfigAnuncios`:**
 
 ```dart
@@ -199,8 +178,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 
 #### Comprueba que funciona
 
-1. Confirma en el test que, si solo pasó 1 minuto desde `ultimoMostrado`, `puedeMostrarIntersticial` devuelve `false`.
-2. **Rompe y comprueba · 2 min:** pasa `ultimoMostrado: ahora.subtract(const Duration(minutes: 4))` o elimina la resta de `enfriamiento` y verifica el cambio exacto de comportamiento en el límite de 3 minutos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `ultimoMostrado: ahora.subtract(const Duration(minutes: 4))` o elimina la resta de `enfriamiento` y verifica el cambio exacto de comportamiento en el límite de 3 minutos.
 
 ---
 
@@ -218,13 +198,6 @@ Cuando `esAuroraClub` es `true` o aún no hay consentimiento UMP, `ContenedorBan
 fl17-sin-anuncios-club
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `if (esAuroraClub \|\| !consentimientoUmpAceptado)` | Cortocircuita cualquier reserva de espacio o petición publicitaria | Miembros de pago siguen viendo anuncios o huecos vacíos |
-| `const SizedBox.shrink()` | Widget de tamaño `0x0` en tiempo constante sin costo de layout | Permanecería un espacio muerto de `50 dp` en el pie de pantalla |
-| Doble `pumpWidget` en `WidgetTester` | Verifica ambos estados (`50 dp` vs `0 dp`) en milisegundos | Regresiones visuales al conectar membresías con banners |
 
 <details>
 <summary>Red de seguridad: lib/features/anuncios/config_anuncios.dart y test/aurora_m17_anuncios_test.dart completos</summary>
@@ -357,14 +330,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m17_anuncios_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Prueba en caliente · 2 min:** corre `flutter run -d chrome`, activa el *Debug Paint* (`p` en la consola de `flutter run` o desde **Flutter DevTools**) y verifica visualmente la caja reservada de `50 dp` sin saltos de diseño.
-3. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** corre `flutter run -d chrome`, activa el *Debug Paint* (`p` en la consola de `flutter run` o desde **Flutter DevTools**) y verifica visualmente la caja reservada de `50 dp` sin saltos de diseño.
+2. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl17-consentimiento

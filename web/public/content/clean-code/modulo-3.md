@@ -26,8 +26,6 @@ Antes de escribir un comentario, intenta decir lo mismo con un nombre: una varia
 cc03-sobra
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: comentarios que repiten el código**
 
 `Reparto.java`
@@ -88,7 +86,6 @@ Misma salida, sin un solo comentario. Si mañana cambia `PRECIO_POR_KILO`, no qu
 
 **Si no ves eso:** si sale `cannot find symbol` con `calc`, en el `main` quedó el nombre viejo → cámbialo por `calcularTarifa`. Si sale otro número, cambiaste el valor de una constante al copiar.
 
-
 ### Tema 2: Comentarios que explican el porqué · Básico · 10 min
 
 #### Explicación
@@ -104,8 +101,6 @@ Primero se deja el cómo en un método con nombre (`redondearALaCentena`). Despu
 ```animacion
 cc03-porque
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un redondeo sin explicación**
 
@@ -165,11 +160,9 @@ Misma salida. El nombre dice el cómo; el comentario dice algo que el código nu
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `8500`, no 8450: el programa redondea.
-2. Cambia por el ejemplo 2, con el método de redondeo con nombre y el comentario del porqué, y ejecuta. Debes ver: `8500`. El comentario no cambia el resultado; solo deja escrita la razón del negocio.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `8450`, falta el redondeo (el método o la cuenta que lleva a la centena) → copia el ejemplo completo. Si sale `8400`, escribiste `100` en vez de `100.0` dentro de `Math.round` y la división cortó los decimales → deja `100.0`.
-
 
 ### Tema 3: Comentarios de advertencia y TODO · Básico · 10 min
 
@@ -186,8 +179,6 @@ Se escribe la advertencia justo encima de la línea delicada, diciendo qué no t
 ```animacion
 cc03-advertencia
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un orden que nadie sabe que importa**
 
@@ -247,11 +238,11 @@ Misma salida. La advertencia dice qué no tocar y por qué; el TODO deja anotado
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `9350`, que es 8500 más el 10 %.
-2. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
 
 **Si no ves eso:** si sale `9300`, el 10 % se está sumando antes de redondear, justo lo que la advertencia prohíbe → deja primero el redondeo y después el recargo. Si sale un error en la línea del comentario, se perdieron las dos barras `//` al copiar.
-
 
 ### Tema 4: Javadoc para la API pública · Intermedio · 15 min
 
@@ -268,8 +259,6 @@ Se escribe un `/** */` encima de la clase y de cada método público, con sus et
 ```animacion
 cc03-javadoc
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una clase pública sin documentar**
 
@@ -362,8 +351,6 @@ Se borran sin miedo y se comprueba que la salida no cambia. **git** (el programa
 cc03-codigo-comentado
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: una fórmula vieja comentada**
 
 `Reparto.java`
@@ -444,12 +431,11 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (con la fórmula vieja comentada) y ejecuta `java Reparto.java`. Debes ver: `8600`.
-2. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
-3. Si guardaste las dos versiones con `git commit`, ejecuta `git log --format=%s` y `git show HEAD~1:Reparto.java`. Debes ver: `Borra el código comentado` y `Tarifa con código comentado`, y luego el archivo viejo con la línea `// long tarifa = 4500 + kilos * 1000;`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
 
 **Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
-
 
 ### Tema 6: Formato vertical · Básico · 10 min
 
@@ -466,8 +452,6 @@ Las constantes van al principio de la clase, se deja una línea en blanco entre 
 ```animacion
 cc03-vertical
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: todo pegado y en desorden**
 
@@ -535,11 +519,9 @@ Misma salida: el orden de los métodos no cambia lo que hace el programa, solo l
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (todo pegado y en desorden) y ejecuta `java Reparto.java`. Debes ver: `8500`.
-2. Cambia por el ejemplo 2, con las constantes arriba y `redondear` debajo de `calcularTarifa`, y ejecuta. Debes ver: `8500`. Mover los métodos de lugar no cambia lo que hace el programa.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si aparece `class, interface, enum, or record expected`, al reordenar quedó una llave `}` de más o de menos → cada método debe cerrar su llave antes de que empiece el siguiente. Si la salida cambia, se modificó un número al mover la constante.
-
 
 ### Tema 7: Formato horizontal · Básico · 10 min
 
@@ -556,8 +538,6 @@ Se pone una instrucción por línea con su sangría, luego espacios alrededor de
 ```animacion
 cc03-horizontal
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un método en una sola línea**
 
@@ -608,11 +588,9 @@ Misma salida. La sangría muestra que `tarifa += 4000;` está dentro del `if`, y
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (el método en una sola línea) y ejecuta `java Reparto.java`. Debes ver: `Ana Torres, express: 12600 pesos`.
-2. Cambia por el ejemplo 2, con sangría y espacios, y ejecuta. Debes ver: la misma línea. Mira el código: `tarifa += 4000;` aparece corrido hacia la derecha, dentro del `if`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `Ana Torres, express: 8600 pesos`, al separar en líneas el `tarifa += 4000;` quedó fuera del `if` o el `true` se volvió `false` → revisa las llaves del `if`. Si sale `reached end of file while parsing`, falta una llave de cierre.
-
 
 ### Tema 8: Formateador automático · Intermedio · 15 min
 
@@ -629,8 +607,6 @@ Se agrega Spotless a `build.gradle`. `./gradlew spotlessCheck` revisa y falla si
 ```animacion
 cc03-formateador
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Spotless encuentra el formato equivocado**
 
@@ -742,8 +718,6 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc3-porque

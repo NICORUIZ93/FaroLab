@@ -62,17 +62,6 @@ Un error frecuente es mirar `MapPublicIpOnLaunch` para saber si una subred es p�
 cl14-vpc-subredes
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| VPC `10.0.0.0/16` | Tu red aislada | Tus recursos comparten red sin separación |
-| Internet Gateway | La puerta de la VPC a internet | Nadie llega al balanceador |
-| Tabla de rutas propia para las públicas | Decide qué subred sale a internet | La ruta en la tabla principal vuelve públicas a **todas** |
-| Dos zonas | Resiste la caída de un centro de datos | AWS rechaza crear el ALB |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crea la red completa**
 
 `red/crear_red.sh`
@@ -150,9 +139,10 @@ Las cuatro dicen `MapPublicIpOnLaunch=False`, y sin embargo dos son públicas. S
 
 #### Comprueba que funciona
 
-1. Ejecuta los dos ejemplos. Deben salir dos subredes `PÚBLICA` y dos `privada`.
-2. Dibuja en papel qué pondrías en cada una para una tienda: balanceador, API, base de datos y caché.
-3. **Rompe y comprueba · 3 min:** predice qué pasa si agregas la ruta a la tabla **principal**. Ejecuta `t=$(aws ec2 describe-route-tables --filters Name=vpc-id,Values=$vpc Name=association.main,Values=true --query 'RouteTables[0].RouteTableId' --output text)` y luego `aws ec2 create-route --route-table-id $t --destination-cidr-block 0.0.0.0/0 --gateway-id $(aws ec2 describe-internet-gateways --query 'InternetGateways[?Attachments[0].VpcId==`'$vpc'`].InternetGatewayId' --output text)`. Repite `publicas.py`: las cuatro son públicas, también la de la base de datos. Quita la ruta con `aws ec2 delete-route --route-table-id $t --destination-cidr-block 0.0.0.0/0`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Dibuja en papel qué pondrías en cada una para una tienda: balanceador, API, base de datos y caché.
+2. **Rompe y comprueba · 3 min:** predice qué pasa si agregas la ruta a la tabla **principal**. Ejecuta `t=$(aws ec2 describe-route-tables --filters Name=vpc-id,Values=$vpc Name=association.main,Values=true --query 'RouteTables[0].RouteTableId' --output text)` y luego `aws ec2 create-route --route-table-id $t --destination-cidr-block 0.0.0.0/0 --gateway-id $(aws ec2 describe-internet-gateways --query 'InternetGateways[?Attachments[0].VpcId==`'$vpc'`].InternetGatewayId' --output text)`. Repite `publicas.py`: las cuatro son públicas, también la de la base de datos. Quita la ruta con `aws ec2 delete-route --route-table-id $t --destination-cidr-block 0.0.0.0/0`.
 
 **Si no ves eso:** si `aws` dice que no encuentra el endpoint, faltan las variables del «Punto de partida» en esta terminal.
 
@@ -171,16 +161,6 @@ Todo lo que no está permitido se rechaza. No existe una regla para «denegar»:
 ```animacion
 cl14-vpc-sg
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--source-group` | Permite a un grupo, no a una IP | Hay que tocar la regla cada vez que cambia una IP |
-| Un grupo por función | Cada pieza recibe lo justo | Un grupo común deja que todo hable con todo |
-| Revisión automática | Encuentra puertos abiertos por descuido | El «lo abro un momento» se queda años |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La cadena: internet → balanceador → API → base**
 
@@ -260,9 +240,10 @@ La regla correcta seguía ahí, pero la nueva la volvía inútil: las reglas se 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. La base solo debe aceptar al grupo `api`.
-2. Agrega un grupo `cache` para Redis que solo acepte a la API en el puerto 6379, y confírmalo con `quien_entra.py`.
-3. **Rompe y comprueba · 2 min:** predice qué dice la revisión si abres el puerto 22 a `0.0.0.0/0` en el grupo `api`. Hazlo, léelo y quítalo. Para administrar servidores sin abrir el 22 existe *Session Manager*.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega un grupo `cache` para Redis que solo acepte a la API en el puerto 6379, y confírmalo con `quien_entra.py`.
+2. **Rompe y comprueba · 2 min:** predice qué dice la revisión si abres el puerto 22 a `0.0.0.0/0` en el grupo `api`. Hazlo, léelo y quítalo. Para administrar servidores sin abrir el 22 existe *Session Manager*.
 
 **Si no ves eso:** si dice `InvalidGroup.Duplicate`, ya habías creado los grupos: borra la carpeta de Floci con `docker compose down` y empieza en el «Punto de partida».
 
@@ -287,17 +268,6 @@ Por defecto el ALB reparte por turnos. En cada grupo puedes cambiarlo a **menos 
 ```animacion
 cl14-alb
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Comprobación de salud | Saca del reparto a la copia caída | Una parte de los clientes recibe errores |
-| Dos subredes en dos zonas | El propio balanceador resiste una caída | AWS no deja crearlo |
-| Reglas por ruta | Un solo balanceador para varios servicios | Pagas uno por servicio |
-| Pesos | Publicar de a poco | La versión nueva le falla a todos a la vez |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos copias detrás de un ALB**
 
@@ -397,9 +367,9 @@ El reparto por pesos es al azar, así que la cifra exacta cambia en cada prueba.
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Las dos copias deben estar `healthy` y recibir tráfico.
-2. Ejecuta el ejemplo 2. Todas las peticiones deben llegar a `web1`, sin `ERROR`.
-3. **Rompe y comprueba · 3 min:** predice qué recibe el cliente si caen **todas** las copias. Vuelve a enviar todo al grupo estable con `aws elbv2 modify-listener --listener-arn $oyente --default-actions Type=forward,TargetGroupArn=$estable`, detén las dos con `docker stop web1 web2`, corre `bash esperar_salud.sh $estable unhealthy 2` y luego `bash contar.sh 8080 5`: sale `ERROR=5`, y `curl -i localhost:8080/` responde `504`. El balanceador sigue en pie, pero no tiene a quién enviar. Enciéndelas con `docker start web1 web2`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 3 min:** predice qué recibe el cliente si caen **todas** las copias. Vuelve a enviar todo al grupo estable con `aws elbv2 modify-listener --listener-arn $oyente --default-actions Type=forward,TargetGroupArn=$estable`, detén las dos con `docker stop web1 web2`, corre `bash esperar_salud.sh $estable unhealthy 2` y luego `bash contar.sh 8080 5`: sale `ERROR=5`, y `curl -i localhost:8080/` responde `504`. El balanceador sigue en pie, pero no tiene a quién enviar. Enciéndelas con `docker start web1 web2`.
 
 **Si no ves eso:** si las copias salen `unhealthy`, sus IP cambiaron al reiniciar los contenedores: regístralas otra vez con `register-targets`.
 
@@ -425,17 +395,6 @@ El DNS tiene un límite: la respuesta se guarda en caché durante su **TTL**. Si
 ```animacion
 cl14-nlb
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Necesitas | Usa | Por qué |
-|---|---|---|
-| Web o API HTTP | **ALB** | Rutas, cabeceras, TLS y canario |
-| TCP o UDP, IP fija, latencia mínima | **NLB** | No abre el contenido |
-| Varias regiones | **Route 53** (o Global Accelerator) | Decide antes de conectarse |
-| Contenido estático en todo el mundo | **CloudFront** | Copias cerca del usuario |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La misma web detrás de un NLB**
 
@@ -503,22 +462,24 @@ Aquí solo compruebas la configuración: Floci guarda los registros pero no resp
 
 ```practica
 id: cl14-subred-privada
-pregunta: ¿Qué característica de la tabla de rutas hace que una subred sea PRIVADA (no alcanzable desde internet)?
-texto: no tiene ruta al internet gateway
-texto: sin ruta al internet gateway
-texto: no tiene internet gateway
-texto: sin ruta de entrada
+pregunta: ¿Qué hace que una subred sea privada, es decir, que no se llegue a ella desde internet?
+opciones:
+- Su nombre termina en «privada»
+- [x] No tiene ruta hacia un Internet Gateway
+- Está en otra región
+- Tiene menos direcciones IP
 paso: Una subred pública enruta hacia un Internet Gateway; una privada no.
 paso: Sin esa ruta de entrada, lo que vive en la subred no es alcanzable desde internet. Esa es la diferencia.
 ```
 
 ```practica
 id: cl14-sg-origen
-pregunta: Para que SOLO la API pueda conectarse al puerto 5432 de la base, ¿el grupo de seguridad de la base debe permitir ese puerto desde un rango de IPs o desde el grupo de seguridad de la API?
-texto: desde el grupo de seguridad de la api
-texto: desde el grupo de la api
-texto: desde el security group de la api
-texto: desde el grupo sg-api
+pregunta: Solo la API debe conectarse al puerto 5432 de la base. ¿Desde dónde permite ese puerto el grupo de seguridad de la base?
+opciones:
+- Desde cualquier dirección, 0.0.0.0/0
+- Desde la IP actual de la API
+- [x] Desde el grupo de seguridad de la API
+- Desde el Internet Gateway
 paso: Permitir por rango de IPs es frágil y deja entrar a cualquier recurso de ese rango.
 paso: Permitir desde el grupo de la API acota el acceso exactamente a los recursos de ese grupo. Esa es la práctica correcta.
 ```

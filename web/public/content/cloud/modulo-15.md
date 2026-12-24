@@ -77,17 +77,6 @@ Una **tarea** es una ejecución de esa receta. Registrar la receta no arranca na
 cl15-ecs-tarea
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `family` y revisión | Identifican cada versión de la receta | No puedes volver a la anterior |
-| `cpu` y `memory` | Reservan recursos; Fargate solo acepta ciertas combinaciones | AWS rechaza el registro |
-| `essential: true` | Si este contenedor muere, la tarea termina | La tarea queda «viva» sin su aplicación |
-| Etiqueta fija en la imagen | Todas las copias son iguales | Con `latest`, dos copias pueden ser distintas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Registra la receta**
 
 `contenedores/tarea.json`
@@ -143,9 +132,10 @@ La detuviste y nadie la repuso. Una tarea suelta sirve para trabajos que termina
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Debe decir `tienda 1 ACTIVE` y cero tareas.
-2. Ejecuta el ejemplo 2 y comprueba que, tras detenerla, el número vuelve a cero.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el ejemplo 2 y comprueba que, tras detenerla, el número vuelve a cero.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
 
 **Si no ves eso:** si la tarea no llega a `RUNNING`, `docker logs floci` dice si falló la descarga de la imagen.
 
@@ -171,15 +161,8 @@ Quién pone las máquinas depende del modo:
 cl15-ecs-fargate
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `desiredCount: 2` | Dos copias, en zonas distintas | Una caída deja sin servicio |
-| `loadBalancers` | Registra y retira tareas solo | Hay que anotar cada IP a mano |
-| `healthCheckGracePeriodSeconds` | Da tiempo a arrancar antes de juzgar | ECS mata tareas lentas en bucle |
-
-Más ejemplos, de a un escalón:
+- **`loadBalancers`:** registra y retira tareas solo.
+- **`healthCheckGracePeriodSeconds`:** da tiempo a arrancar antes de juzgar.
 
 **Ejemplo 1 · Dos copias detrás del balanceador**
 
@@ -273,16 +256,7 @@ Volver atrás a mano también es fácil: se actualiza el servicio a la revisión
 cl15-ecs-despliegue
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Revisión nueva | La versión anterior queda intacta | No hay a dónde volver |
-| `minimumHealthyPercent=100` | Mantiene la capacidad durante el cambio | Menos copias justo cuando hay riesgo |
-| Comprobación de salud | Decide cuándo entra la nueva | El tráfico llega antes de que esté lista |
-| `deploymentCircuitBreaker` | Detiene un despliegue que no arranca | Reintenta sin fin |
-
-Más ejemplos, de a un escalón:
+- **Comprobación de salud:** decide cuándo entra la nueva.
 
 **Ejemplo 1 · De la versión 1 a la 2, con tráfico**
 
@@ -333,9 +307,10 @@ Las dos revisiones siguen guardadas. Volver atrás es tan rápido como avanzar, 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el ejemplo 1 y mira cuántas peticiones fallaron durante el cambio.
-2. Ejecuta el ejemplo 2. Todas las respuestas deben volver a ser `version-1`.
-3. **Rompe y comprueba · 4 min:** predice qué pasa si la versión nueva usa una imagen que no existe. Registra una receta con `traefik/whoami:no-existe`, actualiza el servicio, espera un minuto y corre `bash contar.sh 20`. Las copias viejas siguen respondiendo y el despliegue queda `IN_PROGRESS` en `describe-services`.
+2. **Rompe y comprueba · 4 min:** predice qué pasa si la versión nueva usa una imagen que no existe. Registra una receta con `traefik/whoami:no-existe`, actualiza el servicio, espera un minuto y corre `bash contar.sh 20`. Las copias viejas siguen respondiendo y el despliegue queda `IN_PROGRESS` en `describe-services`.
 
 **Si no ves eso:** si después del cambio siguen saliendo dos versiones, el despliegue no ha terminado: espera y repite `bash contar.sh 20`.
 
@@ -345,11 +320,12 @@ Las dos revisiones siguen guardadas. Volver atrás es tan rápido como avanzar, 
 
 ```practica
 id: cl15-registrar
-pregunta: Al ejecutar aws ecs register-task-definition, ¿se arranca ya el contenedor o solo se crea la "receta" versionada que luego ejecuta un servicio?
-texto: solo se crea la receta
-texto: solo crea la receta
-texto: no se arranca, solo crea la definicion
-texto: solo la definicion
+pregunta: ¿Qué hace `aws ecs register-task-definition`?
+opciones:
+- Arranca el contenedor
+- [x] Crea una versión de la receta; todavía no corre nada
+- Sube la imagen al registro
+- Crea el balanceador
 paso: Registrar la task definition crea una versión (pedidos-api:1), no ejecuta nada.
 paso: Quien arranca las tareas es el servicio (create-service). Respuesta: solo se crea la receta versionada.
 ```

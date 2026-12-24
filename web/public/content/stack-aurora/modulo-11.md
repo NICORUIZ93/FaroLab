@@ -129,8 +129,6 @@ Terminaste **Stack Aurora** de principio a fin: del primer endpoint al móvil, p
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa11-widget
 pregunta: En Flutter, la pieza básica de la interfaz es el...

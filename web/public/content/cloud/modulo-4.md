@@ -64,17 +64,6 @@ fl04-sns
 
 ![Captura real: se crea el tema avisos, se suscriben dos colas y un solo publish llega a las dos](./figures/m04-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Tema | Canal al que se publica sin conocer a los oyentes | El productor tendría que llamar a cada destino |
-| Suscripción | Conecta un destino con el tema | Nadie recibe nada: publicar sin suscriptores no llega a ninguna parte |
-| Cola por suscriptor | Cada oyente consume a su ritmo | Un consumidor lento o caído frenaría a los demás |
-| ARN de la cola | Identifica el destino de la suscripción | `subscribe` no sabe a quién entregar |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear un tema**
 
 ```bash
@@ -164,16 +153,6 @@ fl04-filtros
 ```
 
 ![Captura real: la cola con filtro tipo=urgente recibe solo el mensaje urgente mientras la otra recibe ambos](./figures/m04-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Atributos del mensaje | Datos para decidir sin abrir el cuerpo | El filtro no tiene en qué basarse |
-| `FilterPolicy` | Cada suscriptor elige lo que le interesa | Todos reciben todo y descartan en código |
-| `RawMessageDelivery` | Entrega el cuerpo sin sobre | Cada consumidor debe desenvolver el JSON |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos colas, una con filtro**
 
@@ -280,17 +259,6 @@ fl04-eventbridge
 ```
 
 ![Captura real: se crea el bus tienda, una regla con patrón y destino cola, y de dos eventos solo llega el de total mayor a 100000](./figures/m04-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Bus | Canal donde entran los eventos de una aplicación | Todo se mezcla en el bus `default` |
-| Patrón | Dice qué eventos interesan | La regla dejaría pasar todo o nada |
-| Destino | A dónde va el evento que coincide | Una regla sin destino no hace nada |
-| `put-events` | El productor publica el hecho | Nada entra al bus |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el bus y la regla**
 
@@ -410,17 +378,6 @@ fl04-patrones
 
 ![Captura real: el mismo evento probado contra cuatro patrones, con resultados true y false](./figures/m04-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `test-event-pattern` | Prueba un patrón sin crear reglas | Descubres el error en producción |
-| Operadores (`prefix`, `numeric`…) | Filtran más allá de la igualdad exacta | Tendrías que listar cada valor posible |
-| Lista de valores | Expresa «o» dentro de un campo | Se necesitaría una regla por valor |
-| `rate` / `cron` | Dispara una regla por reloj | Habría que ejecutar la tarea desde fuera |
-
-Más ejemplos, de a un escalón:
-
 Todos los ejemplos usan este evento, guardado en un archivo:
 
 `eventos/evento.json`
@@ -507,18 +464,16 @@ Las reglas programadas quedan registradas con su expresión. Se usan para tareas
 
 #### Comprueba que funciona
 
-1. Escribe un patrón que acepte eventos de `tienda.pedidos` con `estado` que **empiece** con `PAG` y `total` mayor a 100, y pruébalo con `test-event-pattern`.
-2. Modifica el evento (cambia el `total` a 50) y comprueba que el resultado pasa a `false`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el patrón no es un JSON válido (por ejemplo, con una coma de más). `test-event-pattern` lo rechaza con `InvalidEventPatternException`. Por eso conviene probar siempre el patrón antes de crear la regla.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Modifica el evento (cambia el `total` a 50) y comprueba que el resultado pasa a `false`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el patrón no es un JSON válido (por ejemplo, con una coma de más). `test-event-pattern` lo rechaza con `InvalidEventPatternException`. Por eso conviene probar siempre el patrón antes de crear la regla.
 
 **Si no ves eso:** si `test-event-pattern` da `false` y esperabas `true`, recuerda que los valores del patrón van **siempre en lista** (`["CO"]`, no `"CO"`) y que los números se comparan con `numeric`, no como texto; si un campo no coincide, revisa que está dentro de `detail` y no en el primer nivel.
 
 **Para ir más allá:** [Guía de SNS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html) · [Filtrado de mensajes en SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html) · [Guía de EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html) · [Patrones de eventos](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl4-sns

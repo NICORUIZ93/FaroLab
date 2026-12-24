@@ -39,16 +39,6 @@ km04-configmap-env
 
 ![Captura real: el ConfigMap aurora-config tiene tres claves y el Pod de la API las recibe como variables con envFrom, más NIVEL_LOG tomada de una clave concreta](./figures/m04-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `data` del ConfigMap | Guarda la configuración fuera de la imagen | Una imagen distinta por cada entorno |
-| `envFrom` | Todas las claves como variables, de una vez | Hay que listar variable por variable |
-| `configMapKeyRef` | Una clave concreta con el nombre de variable que quieras | El nombre de la clave tendría que ser el de la variable |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El ConfigMap**
 
 `config/configmap.yaml`
@@ -161,17 +151,6 @@ km04-configmap-archivos
 ```
 
 ![Captura real: el ConfigMap con default.conf montado en Nginx sirve la ruta /salud, y al cambiar el ConfigMap el archivo dentro del Pod cambia solo sin reiniciarlo](./figures/m04-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `volumes[].configMap` | Cada clave del ConfigMap se vuelve un archivo | La configuración tendría que ir dentro de la imagen |
-| `mountPath` | Dónde ve el contenedor esos archivos | El contenedor no encuentra su configuración |
-| Actualización automática | Los archivos cambian sin recrear el Pod | Cada ajuste obliga a reiniciar |
-| `subPath` | Montar un solo archivo sin tapar la carpeta | Ese archivo ya no se actualiza solo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La configuración de Nginx en un ConfigMap**
 
@@ -307,17 +286,6 @@ km04-secrets
 
 ![Captura real: el Secret aurora-db guarda la contraseña en base64 que se decodifica con un comando, y el Pod la lee como archivo de solo lectura en /etc/secretos, montado en memoria (tmpfs)](./figures/m04-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `stringData` | Escribir el valor en texto; Kubernetes lo pasa a base64 | Hay que codificar a mano cada valor |
-| Montar como archivo | Solo el proceso que lo lee lo ve | La contraseña aparece en `env` y en volcados de errores |
-| `defaultMode: 0400` | Solo el dueño del archivo puede leerlo | Cualquier usuario del contenedor lo lee |
-| RBAC sobre `secrets` | Quién puede leerlos se controla aparte | Cualquiera con acceso al namespace ve las contraseñas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear un Secret y ver que base64 no es cifrado**
 
 ```bash
@@ -432,16 +400,6 @@ km04-inmutable
 ```
 
 ![Captura real: el ConfigMap inmutable rechaza el cambio, el Deployment pasa a aurora-config-v2 con un rolling update y rollout undo vuelve a la configuración v1](./figures/m04-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `immutable: true` | Nadie cambia la configuración en uso | Un cambio accidental llega a todos los Pods sin control |
-| Nombre por versión | Cambiar la configuración cambia la plantilla | El Deployment no se entera del cambio |
-| Rolling update + undo | La configuración nueva se despliega y se revierte como el código | Un error de configuración no tiene vuelta atrás rápida |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un ConfigMap inmutable**
 
@@ -561,10 +519,7 @@ La configuración v1 seguía ahí, intacta e inmutable, y volver a ella fue un `
 
 **Para ir más allá:** [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) · [Buenas prácticas con Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/) · [Cifrado en reposo](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/) · [External Secrets Operator](https://external-secrets.io/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s4-configmap

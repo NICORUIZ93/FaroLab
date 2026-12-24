@@ -57,8 +57,6 @@ La decisión más importante es la **inmutabilidad**. Con ella, nadie puede reem
 cl19-ecr
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear el repositorio y entrar**
 
 ```bash
@@ -146,8 +144,6 @@ Si Kubernetes es nuevo para ti, haz antes los tres primeros capítulos del curso
 ```animacion
 cl19-eks
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Crear el clúster**
 
@@ -268,8 +264,6 @@ La CPU no siempre es la medida correcta. Un programa que procesa una cola pasa e
 cl19-autoescalado
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un servicio con límites y objetivo**
 
 `contenedores/tarea.json`
@@ -379,8 +373,6 @@ Tres números controlan el grupo: el mínimo, el máximo y el **deseado**, que e
 cl19-grupo
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un grupo de dos máquinas**
 
 `contenedores/maquinas.sh`
@@ -447,8 +439,6 @@ docker ps -a --format '{{.Names}}' | grep -c floci || true
 **Para ir más allá:** [Inmutabilidad en ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html) · [Entradas de acceso en EKS](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) · [Seguimiento de objetivo](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-target-tracking.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl19-inmutable

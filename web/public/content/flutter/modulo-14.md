@@ -30,13 +30,7 @@ flowchart LR
   Lint --> CI["dart format + flutter test (CI)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `"@@locale": "es"` / `"en"` | Declara el idioma oficial de cada diccionario ARB | `gen-l10n` no puede asociar traducciones ni validar cobertura |
-| `{count, plural, =0{...} =1{...} other{...}}` | Expresa todas las variantes numéricas según gramática local | Aparecen frases rotas como `"0 productos"` o `"1 productos"` |
-| `@itemsEnCarrito.placeholders` | Tipa `count` como `int` para el generador de métodos Dart | El generador trata el parámetro como `Object` sin seguridad |
+- **`@itemsEnCarrito.placeholders`:** tipa `count` como `int` para el generador de métodos Dart.
 
 **Diccionario español `lib/l10n/app_es.arb` (5 líneas válidas):**
 
@@ -77,14 +71,6 @@ En la capa de presentación, **`FormateadorLocal`** usa **`NumberFormat.currency
 ```animacion
 fl14-intl-moneda
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `centavos / 100` al final | Mantiene aritmética exacta en `int` hasta el renderizado visual | Sumas en coma flotante generan centavos fantasma (`14.899999`) |
-| `NumberFormat.currency(locale, symbol)` | Aplica formato de miles, decimales y posición del símbolo | Precios en inglés o español muestran separadores invertidos |
-| `await initializeDateFormatting('es_CO')` | Carga tablas regionales antes de usar `DateFormat` fuera de `MaterialApp` | Lanzaría `LocaleDataException` en pruebas unitarias headless |
 
 **Helper de formato `lib/l10n/formateador_local.dart`:**
 
@@ -149,14 +135,6 @@ Configurando **`strict-casts`**, **`strict-inference`**, **`strict-raw-types`** 
 fl14-analysis-options
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `strict-casts` / `strict-inference` | Prohíbe conversiones implícitas desde `dynamic` y tipos crudos | Mapas o listas sin tipo propagan errores de cast en ejecución |
-| `unawaited_futures: error` | Exige `await` o `unawaited(...)` en toda llamada asíncrona | Errores en operaciones asíncronas olvidadas fallan en silencio |
-| `exclude: ["**/*.g.dart", "**/*.freezed.dart"]` | Evita falsos avisos sobre archivos generados por `build_runner` | La salida de análisis se llena de ruido fuera de tu control |
-
 **Configuración estricta en `analysis_options.yaml`:**
 
 ```yaml
@@ -197,8 +175,9 @@ No issues found! (ran in 2.3s)
 
 #### Comprueba que funciona
 
-1. Configura `analysis_options.yaml` en la raíz de `~/labs/flutter/aurora-app/aurora_app` y valida que `flutter analyze --fatal-infos` termina sin incidencias.
-2. **Rompe y comprueba · 2 min:** agrega un `Future<void>.delayed(Duration.zero);` sin `await` dentro de una función en un archivo temporal y observa el error inmediato por `unawaited_futures`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** agrega un `Future<void>.delayed(Duration.zero);` sin `await` dentro de una función en un archivo temporal y observa el error inmediato por `unawaited_futures`.
 
 ---
 
@@ -216,13 +195,6 @@ Combinado en integración continua (CI) con **`dart format --output=none --set-e
 fl14-dart-fix-ci
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `dart fix --apply` | Aplica automáticamente correcciones seguras de lints nuevos | Migrar proyectos a reglas estrictas consume horas manuales |
-| `dart format --set-exit-if-changed .` | Falla el CI si alguien olvidó formatear antes de subir su PR | Los diffs futuros se ensucian con cambios de espacios ajenos |
-| `flutter analyze --fatal-infos` | Trata incluso avisos `info` como fallo bloqueante en CI | Se acumulan advertencias ignoradas hasta ocultar bugs reales |
 
 <details>
 <summary>Red de seguridad: lib/l10n/app_es.arb, lib/l10n/app_en.arb, lib/l10n/formateador_local.dart y test/aurora_m14_i18n_test.dart completos</summary>
@@ -316,14 +288,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m14_i18n_tes
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m14_i18n_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, modifica una cadena en `lib/l10n/app_es.arb` (o alterna `locale` a `'en'`) y presiona **`r` (Hot Reload)** para ver el cambio de idioma instantáneo sin perder pantalla.
-3. **Rompe y comprueba · 2 min:** cambia `"@@locale": "en"` en `lib/l10n/app_en.arb` por `"fr"` y confirma cómo `aurora_m14_i18n_test.dart` atrapa de inmediato el desajuste de idioma.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, modifica una cadena en `lib/l10n/app_es.arb` (o alterna `locale` a `'en'`) y presiona **`r` (Hot Reload)** para ver el cambio de idioma instantáneo sin perder pantalla.
+2. **Rompe y comprueba · 2 min:** cambia `"@@locale": "en"` en `lib/l10n/app_en.arb` por `"fr"` y confirma cómo `aurora_m14_i18n_test.dart` atrapa de inmediato el desajuste de idioma.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl14-arb

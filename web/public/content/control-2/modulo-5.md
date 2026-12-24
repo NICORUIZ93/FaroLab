@@ -14,7 +14,6 @@
 - Escribir la solución temporal completa del sistema.
 - Obtener la matriz de transición discreta \(\Phi = e^{AT_s}\).
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -123,8 +122,6 @@ Para \(A = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}\), verifica que \(\Phi(t)\P
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-traza

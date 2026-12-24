@@ -238,8 +238,6 @@ Un alumno olvidó el factor \(\sqrt{3}\) y escribió \(P_{3\phi} = V_L I_L\cos\t
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-vl
 pregunta: En conexión estrella con \(V_{fase}=120\ \text{V}\), ¿la tensión de línea \(V_L\)?

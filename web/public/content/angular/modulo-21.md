@@ -26,17 +26,6 @@ a21-form
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Ana pide 1 · El campo nombre vale: Ana»](./figures/m21-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Modelo (`signal`) | Los datos del formulario viven en un signal | — |
-| `form(modelo)` | Convierte el modelo en formulario por campos | — |
-| `@angular/forms/signals` | Donde vive Signal Forms (estable en Angular 22) | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un modelo convertido en formulario**
 
 Un pedido con nombre y cantidad, y un párrafo que lo muestra.
@@ -99,8 +88,9 @@ Nadie tocó el formulario, y aun así el campo dice Luis: el formulario siempre 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Ana pide 1» y «El campo nombre vale: Ana».
-2. Cambia `app.html` por el del ejemplo 2 y toca «Cambiar el modelo». Debes ver: «Luis pide 6» y «El campo nombre vale: Luis».
 
 **Si no ves eso:** la terminal dice que no encuentra `@angular/forms/signals` → tu proyecto es anterior a Angular 22: revisa la versión con `ng version`. El segundo párrafo sale vacío → escribe `pedido.nombre().value()`, con los dos pares de paréntesis.
 
@@ -115,17 +105,6 @@ Nadie tocó el formulario, y aun así el campo dice Luis: el formulario siempre 
 ```animacion
 a21-formfield
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `[formField]` | Une el input con el campo en las dos direcciones | El input y el modelo irían cada uno por su lado |
-| `FormField` en `imports` | El componente conoce la directiva | `NG8002` (tema 9) |
-| `type="number"` | El modelo recibe un número, no un texto | 3 + 1 sería «31» |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un input unido al modelo**
 
@@ -238,9 +217,7 @@ Después de escribir «Ana», poner 3 y elegir Almojábana:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y escribe «Ana». Debes ver: «Ana pide 1» mientras escribes.
-2. Cambia `app.html` por el del ejemplo 2, escribe «Ana» y pon la cantidad en 3. Debes ver: «Ana pide 3» y «Con uno más serían 4» (no «31»).
-3. Cambia al ejemplo 3 y elige Almojábana en la lista. Debes ver: «Ana pide 3 de Almojábana».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formField'` → falta `FormField` en `imports` (es el error del tema 9). Sale «Con uno más serían 31» → al input de la cantidad le falta `type="number"`.
 
@@ -255,17 +232,6 @@ Las reglas van en la segunda parte de `form()`: una función que recibe los camp
 ```animacion
 a21-reglas
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Segunda parte de `form()` | Función que recibe los campos y les pone reglas | Campos sin reglas |
-| `required` / `email` / `min` / `minLength` / `pattern` | Las reglas de siempre, con mensaje propio | — |
-| `errors()` | Lista de errores con `kind` y `message` | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un nombre obligatorio**
 
@@ -395,11 +361,10 @@ Después de escribir «Ana» y el correo «ana@»:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1. Debes ver al abrir: «Escribe tu nombre». Escribe «Ana»: el mensaje debe desaparecer.
-2. Cambia `app.ts` por el del ejemplo 2, borra el campo y escribe «An». Debes ver: «Mínimo 3 letras».
-3. Cambia al ejemplo 3, escribe «Ana» y el correo «ana@». Debes ver: «email: Correo no válido».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `campo.nombres` (con s) dentro de `required(…)` y ejecuta `ng build`. Debes ver: `TS2551: Property 'nombres' does not exist… Did you mean 'nombre'?` Las reglas se revisan contra el modelo, letra por letra. Vuelve a `campo.nombre`.
+1. Cambia `app.ts` por el del ejemplo 2, borra el campo y escribe «An». Debes ver: «Mínimo 3 letras».
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `campo.nombres` (con s) dentro de `required(…)` y ejecuta `ng build`. Debes ver: `TS2551: Property 'nombres' does not exist… Did you mean 'nombre'?` Las reglas se revisan contra el modelo, letra por letra. Vuelve a `campo.nombre`.
 
 **Si no ves eso:** la terminal marca que no encuentra `minLength` o `email` → agrégalos al `import { ... } from '@angular/forms/signals'`. El mensaje no aparece → el `@for` debe leer `cliente.nombre().errors()`, con paréntesis después de `nombre`.
 
@@ -414,16 +379,6 @@ Si varias pantallas piden los mismos datos (un cliente con nombre y correo), rep
 ```animacion
 a21-schema
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `schema()` | Reglas con nombre, fuera del componente | Reglas repetidas en cada pantalla |
-| `form(modelo, miSchema)` | Usa el grupo de reglas guardado | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las reglas guardadas en un schema**
 
@@ -596,17 +551,6 @@ Cuando ninguna regla de Angular sirve, **validate()** crea una propia. Recibe el
 a21-validate
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `validate()` | Tu propia regla | Solo las reglas de Angular |
-| `value()` | Lee el valor como signal | — |
-| `{ kind, message }` o `null` | El error con nombre y texto, o nada | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Solo por media docena**
 
 Una cantidad que debe ser 6, 12, 18…
@@ -726,17 +670,6 @@ Algunas reglas tienen que esperar una respuesta, como saber si un cupón existe.
 a21-validate-async
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `validateAsync()` | Reglas que esperan una respuesta | No se podría revisar un cupón en el servidor |
-| `params` / `factory` | Qué revisar y el `resource` que lo revisa | — |
-| `pending()` | `true` mientras llega la respuesta | No habría «Revisando cupón…» |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Revisar si un cupón existe**
 
 Una función que tarda 800 ms en responder hace de servidor.
@@ -830,8 +763,9 @@ Mientras revisaba decía `false`: un campo que está esperando todavía no es v�
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y escribe «GRATIS». Debes ver: «Revisando cupón…» y, un segundo después, «Ese cupón no existe».
-2. Cambia `app.html` por el del ejemplo 2 y escribe «ESPIGA10». Debes ver: «Válido: false» mientras revisa y, un segundo después, «Válido: true».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `app.html` por el del ejemplo 2 y escribe «ESPIGA10». Debes ver: «Válido: false» mientras revisa y, un segundo después, «Válido: true».
 
 **Si no ves eso:** la terminal marca que no encuentra `resource` → se importa de `@angular/core`, no de `@angular/forms/signals`. «ESPIGA10» sale como cupón que no existe → el código debe estar en mayúsculas, igual que en la lista `CUPONES`.
 
@@ -846,17 +780,6 @@ Cada campo, y el formulario entero, tiene un **estado** que se lee llamándolo: 
 ```animacion
 a21-estado
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `valid()` / `invalid()` | Cumple o no las reglas | — |
-| `touched()` | La persona entró y salió del campo | El error saldría antes de tiempo |
-| `dirty()` | El valor cambió | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El estado al abrir**
 
@@ -951,9 +874,7 @@ Después de escribir «ana@correo.com»:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1. Debes ver al abrir: «valid: false · touched: false · dirty: false».
-2. Cambia `app.html` por el del ejemplo 2, escribe «ana@» y haz clic afuera del campo. Debes ver: «valid: false · touched: true · dirty: true» y «Revisa el correo».
-3. Cambia `app.html` por el del ejemplo 3 y escribe «ana@correo.com». Debes ver: «Formulario válido: true» y el botón Guardar se enciende.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `touched` sigue en `false` → todavía no saliste del campo: haz clic afuera. El botón Guardar no se apaga con el campo vacío → escribe `[disabled]="cliente().invalid()"`, con corchetes y con los paréntesis de `cliente()`.
 
@@ -968,17 +889,6 @@ Para enviar, `form()` recibe un tercer dato con opciones: **submission**. Su `ac
 ```animacion
 a21-enviar
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `submission` con `action` | Corre solo si el formulario es válido | Se enviaría cualquier cosa |
-| `[formRoot]` | Une el `<form>` y evita recargar la página | — |
-| `submitting()` | `true` mientras `action` trabaja | No habría «Enviando…» |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Enviar con [formRoot]**
 
@@ -1166,16 +1076,6 @@ Medio segundo después, «Enviando…» desaparece, el campo queda vacío y sale
 a21-sin-formfield
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `FormField` en `imports` | Toda directiva se importa | `NG8002: Can't bind to 'formField'` |
-| El error sale en `ng build` | Se descubre antes de abrir la página | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El error**
 
 El formulario del tema 2, con `imports` vacío.
@@ -1253,15 +1153,14 @@ Después de escribir «Ana»:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (con `imports: []`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8002: Can't bind to 'formField' since it isn't a known property of 'input'.`, que señala `src/app/app.html:1:7`.
-2. Agrega `FormField` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
-3. Con `npm start`, escribe «Ana». Debes ver: «Ana pide 1».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `FormField` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
+2. Con `npm start`, escribe «Ana». Debes ver: «Ana pide 1».
 
 **Si no ves eso:** sigue NG8002 → `FormField` quedó en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`. La terminal dice que `FormField` no existe → se importa de `@angular/forms/signals`, no de `@angular/forms`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng21-form

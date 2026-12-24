@@ -228,8 +228,6 @@ Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: sqm2-null
 pregunta: `columna = NULL` en una comparación da…

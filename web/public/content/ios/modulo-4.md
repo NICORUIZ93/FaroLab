@@ -139,16 +139,6 @@ fin
 
 `iniciarConsulta` no es `async` y no espera: la tarea corre por su cuenta. Primero se ve el aviso de la función y después el resultado de la tarea.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `async` | Marca una función que puede pausarse | No se puede usar `await` dentro |
-| `await` | Marca el punto donde la función se pausa | El compilador no deja llamar una función `async` |
-| `async let` | Lanza una consulta sin esperarla todavía | Las consultas quedan una tras otra |
-| `Task { }` | Abre trabajo asíncrono desde código normal | Una función normal no podría llamar nada `async` |
-| `Task.sleep` | Espera sin bloquear el hilo | `Thread.sleep` sí bloquearía el hilo |
-
 **Ejemplo 4 · Olvidar el `await`**
 
 `ruta-concurrencia/Sources/main.swift`
@@ -170,9 +160,9 @@ El compilador no deja llamar una función `async` desde código que no admite co
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `secuencial tardó al menos 0.6 s: true` y `paralelo tardó menos de 0.5 s: true`.
-2. Ejecuta el Ejemplo 3. Debes ver: `la función sigue sin esperar` **antes** de `dentro de la tarea: EN-4475: en ruta`.
-3. Rompe y comprueba: compila el Ejemplo 4, que llama a `consultarEstado` sin `await`. Debes ver: `'async' call in a function that does not support concurrency`. Escribe `await` delante de la llamada y desaparece.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: compila el Ejemplo 4, que llama a `consultarEstado` sin `await`. Debes ver: `'async' call in a function that does not support concurrency`. Escribe `await` delante de la llamada y desaparece.
 
 **Si no ves eso:** si `swift run` se queja de `await` en el nivel superior, confirma que el archivo se llama `main.swift` y que `Package.swift` usa `swift-tools-version: 6.0`. Los tiempos se miden con una tolerancia amplia (0.6 s y 0.5 s) para que un Mac cargado no cambie el resultado.
 
@@ -308,16 +298,6 @@ consulta lenta: tiempo agotado
 
 La primera tarea en terminar gana; `cancelAll()` detiene a la otra. La consulta lenta, que tardaría 5 s, se cortó a los 300 ms.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `withTaskGroup` | Agrupa un número variable de tareas | `async let` solo sirve con un número fijo |
-| `grupo.addTask` | Agrega una tarea al grupo | El grupo queda vacío |
-| `for await` | Recoge resultados a medida que llegan | Habría que esperar uno por uno |
-| `tarea.cancel()` | Avisa que el resultado ya no interesa | La tarea sigue gastando recursos |
-| `grupo.cancelAll()` | Detiene lo que sobra al terminar la carrera | La tarea perdedora seguiría corriendo |
-
 **Ejemplo 4 · La cancelación solo funciona si la tarea la mira**
 
 `ruta-concurrencia/Sources/main.swift`
@@ -348,9 +328,9 @@ Esa tarea ignora la cancelación con `try?`: `Task.isCancelled` es `true`, pero 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `llegaron 10 estados` y el primero y el último ordenados (`EN-4470` y `EN-4479`).
-2. Ejecuta el Ejemplo 2. Debes ver: `la consulta fue cancelada` y luego `fin`, sin esperar los 5 s.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: que la tarea imprime sus 5 vueltas con `isCancelled = true`: cancelar no la detuvo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: que la tarea imprime sus 5 vueltas con `isCancelled = true`: cancelar no la detuvo.
 
 **Si no ves eso:** si las líneas del Ejemplo 3 salen al revés, revisa que `cancelAll()` esté **después** de `grupo.next()`. Si el compilador protesta por `Sendable` en `conLimite`, copia la firma exactamente como está.
 
@@ -506,20 +486,11 @@ saldo final: 20
 
 Ahora se verifica y se descuenta **sin pausas en medio**; el `await` quedó al final. Solo uno de los dos retiros se aprueba y el saldo nunca baja de cero.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `actor` | Protege su estado con una cola de un mensaje a la vez | Dos tareas pisan el mismo dato |
-| `await contador.sumar()` | Pide turno al actor | El compilador no deja llamar sin `await` |
-| `private(set)` | Solo el actor modifica el valor | Cualquiera podría escribir desde fuera |
-| Verificar y modificar sin `await` en medio | Evita la reentrancia | Otro mensaje cambia el estado entre la verificación y el cambio |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `total con actor: 1000`.
-2. Ejecuta el Ejemplo 3. Debes ver: los dos retiros aprobados, y `saldo final:` con un valor **negativo**.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un solo retiro de 80 y `saldo final: 20`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un solo retiro de 80 y `saldo final: 20`.
 
 **Si no ves eso:** si el Ejemplo 2 compila, confirma que `Package.swift` usa `swift-tools-version: 6.0` (el modo Swift 6 es el que activa la comprobación). Si el orden de los dos retiros cambia entre ejecuciones, es normal: lo que importa es el saldo.
 
@@ -661,20 +632,11 @@ error: main actor-isolated instance method 'actualizar' cannot be called from ou
 
 Sin el `await`, el compilador se niega. Es la regla que evita tocar la interfaz desde un hilo de fondo.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `Sendable` | Promete que enviar el valor a otra tarea es seguro | El compilador rechaza cruzarlo |
-| `struct` de valores | Es `Sendable` sin escribir nada | — |
-| `@MainActor` | Fija una clase al hilo principal | Cualquier hilo podría tocar la interfaz |
-| `await pantalla.actualizar` | Pide turno al hilo principal | No compila desde otra tarea |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `la tarea recibió EN-4472 de 800 g`.
-2. Ejecuta el Ejemplo 3. Debes ver: `título: Ruta del lunes`.
-3. Rompe y comprueba: compila los Ejemplos 2 y 4. Debes ver: un error de concurrencia en cada uno, y ninguno compila hasta aplicar una de las salidas indicadas.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: compila los Ejemplos 2 y 4. Debes ver: un error de concurrencia en cada uno, y ninguno compila hasta aplicar una de las salidas indicadas.
 
 **Si no ves eso:** si el Ejemplo 2 compila, confirma `swift-tools-version: 6.0` en `Package.swift`: es lo que activa la verificación estricta. Si ves advertencias en lugar de errores, falta ese modo.
 
@@ -800,16 +762,6 @@ fin
 
 Al salir del bucle con `break`, el lector dejó de leer, pero el productor no se entera solo: hay que **cancelarlo** (`productor.cancel()`). Sin eso seguiría produciendo para nadie.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `AsyncStream.makeStream` | Crea el lado de lectura y el de escritura | Habría que usar callbacks |
-| `continuacion.yield` | Envía un valor al lector | El lector espera para siempre |
-| `continuacion.finish()` | Cierra el flujo | El `for await` nunca termina |
-| `for await` | Lee valores a medida que llegan | Habría que preguntar con un temporizador |
-| `productor.cancel()` y `Task.isCancelled` | Detienen al productor cuando ya no hay lector | El productor sigue trabajando para nadie |
-
 **Ejemplo 4 · Olvidar `finish()`**
 
 `ruta-concurrencia/Sources/main.swift`
@@ -846,18 +798,15 @@ Sin `finish()`, el lector sigue esperando más valores: la línea «terminó» s
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: las cuatro líneas `llegó:` y después `el flujo terminó`.
-2. Ejecuta el Ejemplo 2. Debes ver: `pesado: 1200 g` y `pesado: 2500 g`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4, sin `finish()`. Debes ver: `llegó: recogido`, luego `el lector sigue esperando, cancelado = false` y, solo después de cancelar, `terminó` y `fin`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4, sin `finish()`. Debes ver: `llegó: recogido`, luego `el lector sigue esperando, cancelado = false` y, solo después de cancelar, `terminó` y `fin`.
 
 **Si no ves eso:** si el programa del Ejemplo 1 no termina, falta `continuacion.finish()`. Si los valores del Ejemplo 3 pasan de 3 antes del `break`, es normal: el productor puede adelantarse un valor.
 
 **Para ir más allá:** [Concurrencia en The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/) · [Migración a Swift 6](https://www.swift.org/migration/documentation/migrationguide/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io4-await

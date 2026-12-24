@@ -132,8 +132,6 @@ Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuenc
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ep7-duty
 pregunta: El ciclo de trabajo (duty cycle) D de una señal PWM es...

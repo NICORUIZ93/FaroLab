@@ -193,8 +193,6 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) diciendo \(Z = 7\,\Omega
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-vrms
 pregunta: Si la tensión pico es \(V_m=170\ \text{V}\), ¿cuánto vale \(V_{rms}\)?

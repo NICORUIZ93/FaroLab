@@ -34,16 +34,6 @@ dk11-hadolint
 
 ![Captura real: Hadolint marca DL3007, DL3018, DL3019 y DL3025 en el Dockerfile descuidado y no marca nada en el corregido](./figures/m11-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Hadolint | Revisa el `Dockerfile` antes de construir | Las malas prácticas llegan a producción sin que nadie las vea |
-| Código de salida 1 | Detiene el proceso en CI | El aviso se imprime, pero nada lo frena |
-| `# hadolint ignore=` | Excepción documentada junto a la línea | Para callar una regla tendrías que apagarla para todo el archivo |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un Dockerfile descuidado**
 
 `cadena/Dockerfile.descuidado`
@@ -172,16 +162,6 @@ dk11-trivy
 
 ![Captura real: Trivy encuentra vulnerabilidades HIGH corregibles en aurora/web:1.0 y ninguna en aurora/web:1.1 después de apk upgrade](./figures/m11-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `docker save` + `--input` | Escanea la imagen local sin darle el socket a Trivy | Tendrías que montar `docker.sock` (capítulo 10) |
-| `--severity HIGH,CRITICAL` | Te concentra en lo grave | Cientos de `LOW` tapan lo importante |
-| `apk upgrade --no-cache` | Instala las versiones corregidas al construir | La imagen arrastra CVE que ya tienen arreglo |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Escanear una imagen web**
 
 `cadena/web/index.html`
@@ -259,9 +239,10 @@ En el capítulo 14, GitHub Actions usará exactamente este código para frenar u
 
 #### Comprueba que funciona
 
-1. Escanea `aurora/web:1.0` sin `--severity` y cuenta cuántas hay de cada nivel en la línea `Total`.
-2. Escanea también tu `aurora/api-segura:1.0` del capítulo 10 (o construye `cadena/Dockerfile` y escanéalo): Trivy revisa también los paquetes de Node que trae la imagen.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escaneas una imagen vieja. Construye el `Dockerfile` de `web` cambiando la base a `nginx:1.29-alpine` y escanéala sin `--severity`: al verificar este capítulo salieron 284 (71 `HIGH` y 1 `CRITICAL`), contra 0 de la 1.30 actualizada. Las imágenes envejecen: hay que reconstruirlas aunque tu código no cambie.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Escanea también tu `aurora/api-segura:1.0` del capítulo 10 (o construye `cadena/Dockerfile` y escanéalo): Trivy revisa también los paquetes de Node que trae la imagen.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escaneas una imagen vieja. Construye el `Dockerfile` de `web` cambiando la base a `nginx:1.29-alpine` y escanéala sin `--severity`: al verificar este capítulo salieron 284 (71 `HIGH` y 1 `CRITICAL`), contra 0 de la 1.30 actualizada. Las imágenes envejecen: hay que reconstruirlas aunque tu código no cambie.
 
 **Si no ves eso:** si Trivy tarda mucho la primera vez o falla descargando su base (`failed to download vulnerability DB`), revisa tu conexión: la base se baja de `ghcr.io`. Las siguientes corridas usan la copia del volumen `trivy-cache`.
 
@@ -286,16 +267,6 @@ dk11-sbom
 ```
 
 ![Captura real: Syft lista los paquetes de aurora/web:1.1 y genera sbom.spdx.json con decenas de paquetes en formato SPDX 2.3](./figures/m11-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| SBOM por imagen | Inventario de todo lo que trae | Ante un CVE nuevo no sabes qué imágenes afecta |
-| Formato estándar (SPDX o CycloneDX) | Lo leen todas las herramientas | Cada herramienta inventa su propio formato |
-| Escanear el SBOM | Revisa CVE nuevos sin volver a bajar la imagen | Tienes que guardar y reescanear cada imagen |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La lista de paquetes**
 
@@ -354,9 +325,10 @@ Trivy encontró la vulnerabilidad de `busybox` solo con el archivo de texto, sin
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Abre `sbom.spdx.json` en tu editor y busca `"licenseConcluded"` o `"licenseDeclared"`: el SBOM también dice la licencia de cada paquete.
-2. Genera el SBOM de `aurora/web:1.1` en CycloneDX y escanéalo como en el ejemplo 3: el resumen dice `0`.
-3. **Rompe y comprueba · 2 min:** predice qué hace Syft con un archivo que no es una imagen. Ejecuta Syft sobre `docker-archive:index.html`. Falla con `could not determine source: … docker-archive: unable to provide image from tarball`: necesita el `.tar` que produce `docker save`.
+2. **Rompe y comprueba · 2 min:** predice qué hace Syft con un archivo que no es una imagen. Ejecuta Syft sobre `docker-archive:index.html`. Falla con `could not determine source: … docker-archive: unable to provide image from tarball`: necesita el `.tar` que produce `docker save`.
 
 **Si no ves eso:** si Syft no puede escribir `sbom.spdx.json` (`permission denied`), revisa que pasaste `--user "$(id -u):$(id -g)"` y que la carpeta es tuya.
 
@@ -385,16 +357,6 @@ dk11-cosign
 ```
 
 ![Captura real: cosign verify acepta la imagen firmada con «The signatures were verified against the specified public key» y rechaza la imagen reemplazada con «no signatures found»](./figures/m11-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Llave privada con contraseña | Solo quien la tiene puede firmar | Cualquiera podría publicar «tus» imágenes |
-| Firmar el digest, no la etiqueta | La firma vale para un contenido exacto | Una etiqueta reescrita pasaría la verificación |
-| `cosign verify` antes de desplegar | Rechaza lo que no firmaste | Un servidor despliega una imagen reemplazada sin saberlo |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Registro local, imagen y llaves**
 
@@ -467,18 +429,16 @@ Antes del reemplazo, la etiqueta pasa la verificación. Después, `no signatures
 
 #### Comprueba que funciona
 
-1. Firma la imagen y verifícala con `cosign.pub`.
-2. Mira la firma en el registro: `curl -s http://localhost:5000/v2/aurora/web/tags/list` muestra, además de `1.1`, una etiqueta `sha256-….sig`, que es donde Cosign guarda la firma.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si verificas con otra llave. Genera un segundo par en otra carpeta (`mkdir otra && cd otra`, y el mismo `generate-key-pair`) y verifica la imagen firmada con `otra/cosign.pub`. Falla con `no matching signatures: invalid signature when validating ASN.1 encoded signature`: la firma solo la valida la llave pública del par que la hizo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira la firma en el registro: `curl -s http://localhost:5000/v2/aurora/web/tags/list` muestra, además de `1.1`, una etiqueta `sha256-….sig`, que es donde Cosign guarda la firma.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si verificas con otra llave. Genera un segundo par en otra carpeta (`mkdir otra && cd otra`, y el mismo `generate-key-pair`) y verifica la imagen firmada con `otra/cosign.pub`. Falla con `no matching signatures: invalid signature when validating ASN.1 encoded signature`: la firma solo la valida la llave pública del par que la hizo.
 
 **Si no ves eso:** si `sign` dice `permission denied` al abrir `cosign.key`, la llave la creó otro usuario: vuelve a generarla con `--user "$(id -u):$(id -g)"` o ajusta el dueño con `chown`. Nunca subas `cosign.key` a git.
 
 **Para ir más allá:** [Hadolint](https://github.com/hadolint/hadolint) · [Trivy](https://trivy.dev/) · [Syft](https://github.com/anchore/syft) · [Sigstore Cosign](https://docs.sigstore.dev/cosign/signing/overview/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk11-scan

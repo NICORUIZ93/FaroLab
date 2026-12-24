@@ -14,7 +14,6 @@
 - Distinguir un sistema estable de uno inestable por el signo de \(P(1)\), \(P(-1)\) y \(|a_0|\).
 - Explicar por qué un polo real negativo oscila a la frecuencia de Nyquist.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -113,8 +112,6 @@ Un polo discreto está en \(z = -0{,}8\). Escribe los primeros cuatro valores de
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-estable-z

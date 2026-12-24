@@ -12,7 +12,6 @@
 - Añadir ruido, perturbación y saturación a la simulación.
 - Comprobar tiempo de establecimiento y esfuerzo de control.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -95,8 +94,6 @@ Enumera las cuatro comprobaciones mínimas antes de dar por válido un diseño L
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-zoh-estab

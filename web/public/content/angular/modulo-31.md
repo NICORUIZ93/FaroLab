@@ -28,16 +28,6 @@ a31-interpolacion
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «<b>¡Buen producto!</b><img src="x" onerror="alert(1)">»](./figures/m31-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| XSS | Que un texto ajeno termine ejecutándose como código | — |
-| `{{ }}` | Siempre muestra texto, nunca HTML | La etiqueta del atacante se vería… como texto |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un comentario con trampa**
 
 Un comentario que trae una imagen con `onerror`: código que se ejecutaría si la imagen falla.
@@ -106,8 +96,9 @@ export class App {
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1 y abre la página. Debes ver: el texto tal cual, `<b>¡Buen producto!</b><img src="x" onerror="alert(1)">`, con las etiquetas a la vista, sin negrita y sin ninguna alerta.
-2. Guarda los del ejemplo 2 y escribe en el campo `<img src=x onerror=alert(1)>`. Debes ver: «Tu comentario: <img src=x onerror=alert(1)>» escrito como texto, sin alerta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Guarda los del ejemplo 2 y escribe en el campo `<img src=x onerror=alert(1)>`. Debes ver: «Tu comentario: <img src=x onerror=alert(1)>» escrito como texto, sin alerta.
 
 **Si no ves eso:** el comentario sale en negrita → en `app.html` usaste `[innerHTML]` en lugar de `{{ }}` (eso es el tema 2). El párrafo no cambia al escribir → falta `(input)="comentario.set($any($event.target).value)"` en el `<input>`.
 
@@ -124,17 +115,6 @@ En modo desarrollo (`ng serve`) la consola avisa cuando quitó algo. En la versi
 ```animacion
 a31-innerhtml
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `[innerHTML]` | Inserta HTML de verdad | — |
-| El sanitizador | Deja `<b>` e `<i>`, quita `onerror` y `<script>` | La alerta del atacante correría |
-| `WARNING: sanitizing HTML stripped some content` | Aviso de que quitó algo | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un HTML sin trampa**
 
@@ -229,16 +209,6 @@ Una dirección que empieza con `javascript:` ejecuta código al tocar el enlace.
 a31-url
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `href`/`src` con texto ajeno | Una URL también puede atacar | — |
-| `unsafe:javascript:…` | El sanitizador desactiva el enlace | El clic ejecutaría código |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un enlace que llega de afuera**
 
 `src/app/app.ts`
@@ -321,9 +291,7 @@ Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último camb
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1 y toca «Ver la oferta». Debes ver: ninguna alerta y, en la consola, `WARNING: sanitizing unsafe URL value javascript:alert(1)`.
-2. En F12 (Elementos), revisa el enlace. Debes ver: `href="unsafe:javascript:alert(1)"`.
-3. Guarda los del ejemplo 2 y revisa los cuatro enlaces en Elementos. Debes ver: solo el último cambió, a `href="unsafe:javascript:alert(1)"`; `https://laespiga.co/ofertas`, `mailto:pedidos@laespiga.co` y `/productos` quedan iguales.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el `href` sale sin `unsafe:` → escribiste la dirección fija, sin corchetes, en lugar de `[href]="enlace()"`; solo los enlaces a un dato pasan por la revisión. No sale el aviso → abre la consola antes de cargar la página y recarga.
 
@@ -341,15 +309,7 @@ El peligro: si el valor trae código, se ejecuta. Úsalos solo con textos fijos 
 a31-bypass
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `DomSanitizer.bypassSecurityTrust…` | «Confío en este valor»: apaga la protección ahí | — |
-| Solo para valores propios | Nunca con texto que escribió alguien | XSS servido en bandeja |
-
-
-Más ejemplos, de a un escalón:
+- **`DomSanitizer.bypassSecurityTrust…`:** «Confío en este valor»: apaga la protección ahí.
 
 **Ejemplo 1 · Un HTML fijo que escribiste tú**
 
@@ -440,16 +400,6 @@ Content-Security-Policy: default-src 'self'; style-src 'self' 'nonce-espiga123';
 ```animacion
 a31-csp-nonce
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| CSP | El navegador solo ejecuta lo que la política permite | — |
-| `ngCspNonce` / `CSP_NONCE` | Angular marca sus estilos con el nonce de la política | La página se ve sin estilos |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Lo que pasa sin la clave**
 
@@ -571,16 +521,6 @@ Content-Security-Policy: require-trusted-types-for 'script'; trusted-types angul
 a31-trusted-types
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Trusted Types` en la CSP | El navegador exige HTML marcado como confiable | — |
-| Política `angular` | El sanitizador de Angular queda como única puerta | `innerHTML` directo lanza error |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Angular sigue funcionando**
 
 El comentario con trampa del tema 2, con `[innerHTML]`, con la cabecera puesta.
@@ -678,9 +618,7 @@ Los `bypass…` usan la política `angular#unsafe-bypass`. Al agregarla a la cab
 
 #### Comprueba que funciona
 
-1. Con la cabecera `require-trusted-types-for 'script'; trusted-types angular angular#bundler` puesta, abre el comentario con trampa del tema 2 (ejemplo 2). Debes ver: «¡Buen producto!» en negrita y la imagen rota, igual que sin la cabecera.
-2. Guarda los archivos del ejemplo 2 y toca «Pintar». Debes ver: la caja vacía y, en la consola, `This document requires 'TrustedHTML' assignment. The action has been blocked.`
-3. Usa los archivos del ejemplo 1 del tema 4. Debes ver: el párrafo vacío y `Creating a TrustedTypePolicy named 'angular#unsafe-bypass' violates the following Content Security policy directive`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** «Pintar» sí escribe «Pan de bono» → la cabecera no llega o le falta `require-trusted-types-for 'script'`; revísala en F12 → Red. La caja queda vacía pero no ves el mensaje → abre la consola antes de tocar «Pintar».
 
@@ -697,17 +635,6 @@ HttpClient lo hace solo: lee la cookie `XSRF-TOKEN` y la copia en la cabecera `X
 ```animacion
 a31-xsrf
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Cookie `XSRF-TOKEN` → cabecera `X-XSRF-TOKEN` | HttpClient la copia solo | Otra página podría usar tu sesión |
-| Solo en escrituras al mismo origen | GET y otros dominios van sin cabecera | — |
-| `withXsrfConfiguration` | Cambia los nombres si tu servidor usa otros | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Enviar un pedido**
 
@@ -857,9 +784,9 @@ Configuration error: found both withXsrfConfiguration() and withNoXsrfProtection
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `app.config.ts`, `app.ts` y `app.html` del ejemplo 1, crea la cookie `XSRF-TOKEN=abc123` (en el servidor de prueba, o en la consola con `document.cookie = 'XSRF-TOKEN=abc123'`) y toca «Enviar pedido». Debes ver: en F12 → Red, la petición `pedidos` con el encabezado `X-XSRF-TOKEN: abc123`.
-2. Guarda los del ejemplo 2 y toca los tres botones. Debes ver: solo «Enviar pedido (POST)» lleva `X-XSRF-TOKEN: abc123`; el GET y el POST a `https://api.ejemplo.co` no lo llevan.
-3. Guarda el `app.config.ts` del ejemplo 3. Debes ver: la página en blanco y, en la consola, `Configuration error: found both withXsrfConfiguration() and withNoXsrfProtection() in the same call to provideHttpClient(), which is a contradiction.`
 
 **Si no ves eso:** ninguna petición lleva la cabecera → la cookie no existe para esa dirección; revisa en F12 → Application → Cookies que esté `XSRF-TOKEN`. La página no dice «Pedido enviado» → tu servidor no tiene `/api/pedidos`; la cabecera se ve igual en Red, aunque la respuesta sea un error.
 
@@ -876,16 +803,6 @@ En los dos ejemplos, `public/mapa.html` es una página pequeña con la direcció
 ```animacion
 a31-ng0904
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `<iframe [src]>` con un texto | URL de recurso: Angular no la deja pasar | `NG0904: unsafe value used in a resource URL context` |
-| `bypassSecurityTrustResourceUrl` con URL propia | La única salida, y solo con valores tuyos | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Provocar el error**
 
@@ -973,19 +890,17 @@ El párrafo es lo que se ve dentro del recuadro del `<iframe>`: cargó `mapa.htm
 
 #### Comprueba que funciona
 
-1. Guarda `public/mapa.html`, `app.ts` y `app.html` del ejemplo 1. Debes ver: «Dónde estamos», el recuadro vacío y, en la consola, `ERROR RuntimeError: NG0904: unsafe value used in a resource URL context`.
-2. Guarda el `app.ts` y el `app.html` del ejemplo 2. Debes ver: dentro del recuadro, «Panadería La Espiga · Carrera 7 # 45-10, Bogotá», y la consola sin `NG0904`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el recuadro dice que no encuentra la página → `mapa.html` no está en la carpeta `public` (al lado de `src`). El build marca un error en `mapa()` → el `app.html` del ejemplo 2 va sin paréntesis, `[src]="mapa"`, porque ya no es un signal.
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ng31-xss
 pregunta: ¿Cómo se llama el ataque en que alguien inyecta código donde se esperaba texto y se ejecuta en el navegador de otra persona?
 texto: XSS
+texto: Cross-Site Scripting
 pista: Cross-site scripting.
 paso: El atacante escribe código en un campo de texto (un comentario, un nombre).
 paso: Si se ejecuta en el navegador de otra víctima, es XSS.

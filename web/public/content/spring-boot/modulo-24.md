@@ -157,21 +157,15 @@ lombok igual: true
  51 total
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Forma | Líneas | Qué recibes | Cuándo elegirla |
-|---|---|---|---|
-| A mano | 38 | Todo, pero escrito y mantenido por ti | Casi nunca: cada campo nuevo exige tocar 4 métodos |
-| `@Value` (Lombok) | 9 | Constructor, getters (`getId()`), `equals`, `hashCode`, `toString`, clase `final` | Código que ya usa Lombok y necesita getters con prefijo `get` |
-| `record` | 4 | Constructor, accesores (`id()`), `equals`, `hashCode`, `toString`, clase `final` | **Primera opción** para datos inmutables en proyectos nuevos |
 
 Los tres se comportan igual por fuera. Lo que cambia es quién escribe el código: tú, Lombok al compilar o el propio lenguaje.
 
 #### Comprueba que funciona
 
-1. Genera el proyecto y mira las dependencias. Debes ver: `compileOnly("org.projectlombok:lombok")` y `annotationProcessor("org.projectlombok:lombok")`.
-2. Ejecuta `Comparacion`. Debes ver: las tres líneas (`ResumenEnvio[id=7, destino=Cali]`, y las otras dos con paréntesis) y `record igual: true`.
-3. Rompe y comprueba: cambia el `7` de uno de los dos `ResumenEnvio` por `8` y repite. Debes ver: `record igual: false`. Devuélvelo a 7.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `Comparacion`. Debes ver: las tres líneas (`ResumenEnvio[id=7, destino=Cali]`, y las otras dos con paréntesis) y `record igual: true`.
+2. Rompe y comprueba: cambia el `7` de uno de los dos `ResumenEnvio` por `8` y repite. Debes ver: `record igual: false`. Devuélvelo a 7.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. `cannot find symbol` al compilar → falta un archivo de los cuatro. Si los acentos salen como `?` en la consola, es la codificación de tu terminal; por eso el ejemplo usa «Cali».
 
@@ -221,14 +215,6 @@ restaurado
 ```
 
 Sin el procesador, `@Value` queda como una etiqueta que nadie lee: la clase no tiene constructor con argumentos, y `new ResumenEnvioLombok(7, "Cali")` falla. El error apunta al sitio donde **usas** la clase, no a la anotación.
-
-Entiende cada pieza antes de seguir:
-
-| Línea | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `compileOnly("org.projectlombok:lombok")` | Trae las anotaciones al compilador | `package lombok does not exist` en los `import` |
-| `annotationProcessor("org.projectlombok:lombok")` | Genera el código | La clase compila, pero sin constructores ni getters: fallan quienes la usan |
-| `testCompileOnly` + `testAnnotationProcessor` | Lo mismo para las pruebas | Lombok funciona en `src/main` pero no en `src/test` |
 
 #### Comprueba que funciona
 
@@ -345,16 +331,6 @@ public class CotizadorController {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Anotación | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Slf4j` | Crea `private static final Logger log` | Hay que escribir el `Logger` a mano en cada clase |
-| `@RequiredArgsConstructor` | Constructor con los campos `final`: Spring inyecta ahí | Spring no tiene cómo inyectar; los campos quedan `null` |
-| `@Builder` | `Cotizacion.builder().destino(...).build()` | Un constructor con 4 argumentos del mismo aspecto (`String, int, String, long`), fácil de confundir |
-| `@Builder.Default` | Valor por defecto del campo en el builder | Sin él, con un `@Builder` normal el campo quedaría `null` |
-| `@Value` | Clase inmutable (campos `final`, sin setters) | El resultado podría modificarse después de calcularse |
-
 **Ejemplo 3 · Arrancar, llamar y ver el registro**
 
 ```bash
@@ -397,9 +373,9 @@ La aplicación **arranca sin avisar** y falla en la primera petición: sin `fina
 
 #### Comprueba que funciona
 
-1. Llama a `/cotizar?destino=Cali&peso=3`. Debes ver: `"valor":13500` y `"moneda":"COP"`.
-2. Mira el registro. Debes ver: `Cotizando destino=Cali peso=3`.
-3. Rompe y comprueba: quita el `final` de `regla` y llama otra vez. Debes ver: `HTTP 500` y un `NullPointerException`. Devuelve el `final`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita el `final` de `regla` y llama otra vez. Debes ver: `HTTP 500` y un `NullPointerException`. Devuelve el `final`.
 
 **Si no ves eso:** `Port 8080 was already in use` → queda un arranque anterior; ciérralo con `pkill -f RepartoApiApplication`. `cannot find symbol: variable log` → falta `@Slf4j` o el procesador del tema 2.
 
@@ -578,16 +554,6 @@ public interface PedidoRepositorio extends JpaRepository<Pedido, Long> {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Getter` + `@Setter` en vez de `@Data` | Solo lo necesario, sin `equals`/`hashCode`/`toString` automáticos | `@Data` genera los tres con todos los campos |
-| `@ToString.Exclude` en un lado de la relación | Corta el ciclo pedido ↔ línea | `toString()` desborda la pila |
-| `equals` por `id` (si no es `null`) | Dos entidades son la misma si tienen el mismo id | Dos pedidos nuevos sin id serían «iguales» entre sí si solo se comparase el resto |
-| `hashCode` constante por clase | No cambia aunque cambien los campos ni cuando la base asigna el `id` | El objeto se pierde de los `Set` al guardarlo |
-| `@NoArgsConstructor` | JPA necesita un constructor sin argumentos | Hibernate falla al crear la entidad |
-
 **Ejemplo 3 · Las pruebas que demuestran los dos fallos**
 
 `reparto-api/src/test/java/co/reparto/api/EntidadesConLombokTests.java`
@@ -682,9 +648,9 @@ Sin `@ToString.Exclude` la versión «buena» cae en el mismo ciclo que `@Data`:
 
 #### Comprueba que funciona
 
-1. Corre las pruebas. Debes ver: `tests="3" skipped="0" failures="0"`.
-2. Lee la primera prueba. Debes ver: el `toString` de un `PedidoMalo` lanza `StackOverflowError`.
-3. Rompe y comprueba: quita los dos `@ToString.Exclude`. Debes ver: falla `laEntidadBienHechaNoRecursaYSigueEnElSet`. Restáuralos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita los dos `@ToString.Exclude`. Debes ver: falla `laEntidadBienHechaNoRecursaYSigueEnElSet`. Restáuralos.
 
 **Si no ves eso:** `package org.springframework.boot.data.jpa.test.autoconfigure does not exist` → en Spring Boot 4 `@DataJpaTest` está en ese paquete (en Boot 3 estaba en `...boot.test.autoconfigure.orm.jpa`); los ejemplos viejos usan el paquete anterior. `Unable to find a @SpringBootConfiguration` → las pruebas deben estar en `co.reparto.api`.
 
@@ -780,15 +746,6 @@ public final class co.reparto.api.Cotizacion {
 
 Se ve en el `.class`: el campo `log` estático, el constructor `CotizadorService(ReglaTarifa)`, el método `builder()` y el método `$default$moneda()` que alimenta `@Builder.Default`.
 
-Entiende cada pieza antes de seguir:
-
-| Qué ves en `javap` | Quién lo escribió | Qué pasa si falta |
-|---|---|---|
-| `private static final Logger log` | `@Slf4j` | Hay que declararlo a mano |
-| `CotizadorService(ReglaTarifa)` | `@RequiredArgsConstructor` | Spring no puede inyectar |
-| `builder()` | `@Builder` | No hay constructor paso a paso |
-| `equals`, `hashCode`, `toString` | `@Value` | Se comparan por referencia, no por contenido |
-
 **Ejemplo 3 · Cuándo elegir cada cosa**
 
 Una regla simple, sacada de lo que acabas de comprobar:
@@ -803,18 +760,15 @@ Una regla simple, sacada de lo que acabas de comprobar:
 
 #### Comprueba que funciona
 
-1. Haz `javap` de `ResumenEnvioLombok`. Debes ver: `getId()`, `getDestino()` y `equals`, `hashCode`, `toString`.
-2. Haz `javap` de `CotizadorService`. Debes ver: `private static final org.slf4j.Logger log;` y el constructor que recibe `ReglaTarifa`.
-3. Rompe y comprueba: quita `@Slf4j` de `CotizadorService` y compila. Debes ver: `cannot find symbol` en la línea `log.info(...)`. Restáuralo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita `@Slf4j` de `CotizadorService` y compila. Debes ver: `cannot find symbol` en la línea `log.info(...)`. Restáuralo.
 
 **Si no ves eso:** `javap: command not found` → `JAVA_HOME` no apunta al JDK (con un JRE no viene `javap`). `class not found` → compila antes (`./gradlew compileJava`) y revisa el nombre completo con el paquete.
 
 **Para ir más allá:** [Lombok: lista de anotaciones](https://projectlombok.org/features/) · [Records en Java](https://docs.oracle.com/en/java/javase/25/language/records.html) · [Lombok y JPA: `@EqualsAndHashCode`](https://projectlombok.org/features/EqualsAndHashCode)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb24-lombok

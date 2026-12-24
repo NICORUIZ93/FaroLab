@@ -180,8 +180,6 @@ Practica con Zill (9.ª ed.), sección 2.3, ejercicios de los primeros bloques (
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: edo3-fi
 pregunta: Para \(y' + 2y = e^{x}\), el factor integrante es \(\mu = e^{kx}\). ¿Cuánto vale \(k\)?

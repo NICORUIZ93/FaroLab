@@ -29,8 +29,6 @@ flowchart LR
 cc08-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Lo que tendrás al final de la Parte 2**
 
 Así responde el servicio de pedidos de Reparto que terminas en el capítulo 18. No tienes que escribir nada todavía: mira qué hace.
@@ -62,7 +60,6 @@ Este capítulo todavía no construye el servicio de la salida de arriba: eso lle
 
 **Si no ves eso:** si `modalidadDesconocidaSeRechaza()` sale en `FAILED`, quedó sin hacer el paso verde del tema 8 del capítulo 7 → copia `Modalidad.java` y `Liquidador.java` de su ejemplo 2. Si `./gradlew` no existe, estás en otra carpeta → entra a `reparto-pruebas` con `cd`.
 
-
 ### Tema 2: El problema: el controlador que lo hace todo · Básico · 15 min
 
 #### Explicación
@@ -78,8 +75,6 @@ Este capítulo todavía no construye el servicio de la salida de arriba: eso lle
 ```animacion
 cc08-controlador-gordo
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un controlador con cuatro trabajos**
 
@@ -188,7 +183,6 @@ Este controlador es solo para leer: todavía no tienes un proyecto de Spring don
 
 **Si no ves eso:** si tu cuenta del paso 2 da `15000`, sumaste antes de multiplicar → primero `1500 × 2 = 3000` y después `6000 + 3000`. Si no encuentras la regla de los 50 kg, está en el bloque `// 2.`, en la condición `pesoKg > 50`.
 
-
 ### Tema 3: La idea del hexágono: adentro y afuera · Básico · 15 min
 
 #### Explicación
@@ -225,8 +219,6 @@ flowchart LR
 ```animacion
 cc08-hexagono
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las reglas, solas**
 
@@ -320,11 +312,11 @@ Prueba de las reglas: OK
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. En la carpeta `hexagonal-idea`, guarda el ejemplo 1 como `Hexagono.java` y ejecuta `java Hexagono.java`. Debes ver: `2 kg cuestan $9000` y `¿Se aceptan 51 kg? false`. Las reglas funcionan sin HTTP ni base de datos.
-2. Cambia el archivo por el ejemplo 2, con `PantallaDeConsola` y `PruebaRapida`, y ejecuta. Debes ver: `2 kg cuestan $9000` y `Prueba de las reglas: OK`. Dos piezas de afuera, la misma clase `Reglas` sin cambios.
 
 **Si no ves eso:** si sale `Prueba de las reglas: FALLÓ`, cambiaste un número de `Reglas` al copiar → la tarifa de 2 kg debe dar 9000. Si Java dice que no encuentra la clase principal, la clase `Hexagono` debe ser la primera del archivo, como en el ejemplo.
-
 
 ### Tema 4: Puertos: los enchufes · Básico · 15 min
 
@@ -341,8 +333,6 @@ Prueba de las reglas: OK
 ```animacion
 cc08-puertos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un puerto de salida: Notificador**
 
@@ -452,11 +442,9 @@ Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedi
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 como `Entregas.java` y ejecuta `java Entregas.java`. Debes ver: `[consola] Ana Gómez: Tu pedido fue entregado`.
-2. Cambia el archivo por el ejemplo 2, con el puerto de entrada `EntregarPedido`, y ejecuta. Debes ver: `[consola] Ana Gómez: Tu pedido fue entregado` y `[consola] Luis Peña: Tu pedido fue entregado`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el compilador dice que `ServicioEntregas` no es abstracta y no sobrescribe `entregar`, al método le falta `public` → los métodos que cumplen una interfaz deben ser `public`. Si sale `NullPointerException`, `main` creó el servicio sin pasarle `new NotificadorConsola()`.
-
 
 ### Tema 5: Adaptadores: los adaptadores de viaje · Básico · 15 min
 
@@ -473,8 +461,6 @@ Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedi
 ```animacion
 cc08-adaptadores
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cambiar la consola por SMS**
 
@@ -654,8 +640,6 @@ Con el adaptador falso se revisa el centro sin SMS, sin red y en milisegundos. E
 ```animacion
 cc08-dependencias
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El centro importa al de afuera**
 
@@ -866,8 +850,6 @@ flowchart LR
 cc08-mapa
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Las piezas en el proyecto del capítulo 18**
 
 Así se reparten las clases de producción del servicio final en paquetes. Cada nombre del diagrama de arriba es un archivo.
@@ -919,8 +901,6 @@ El proyecto del capítulo 18 todavía no existe en tu computador, así que este 
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc8-regla

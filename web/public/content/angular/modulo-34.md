@@ -95,8 +95,6 @@ el elemento late (scale 1 -> 1.1 -> 1) durante 300ms, repetido 2 veces
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: ng34anim-css
 pregunta: Para animar un cambio de color de forma simple en Angular 22, ¿qué combinas?

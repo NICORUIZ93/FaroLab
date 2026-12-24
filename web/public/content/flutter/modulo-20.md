@@ -34,14 +34,6 @@ sequenceDiagram
   Auth-->>App: "200 OK: access_token + refresh_token"
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Random.secure()` | Entropía criptográfica del sistema operativo (CSPRNG) | Un `Random()` predecible permite adivinar el verificador |
-| `sha256` + `base64UrlEncode` sin `'='` | Cumple RFC 7636 exigido por Keycloak, Auth0 y Entra ID | Relleno `'='` provoca `400 invalid_grant` en servidores estrictos |
-| `flutter pub add crypto` | Digest SHA-256 estándar auditado en Dart | Reimplementar algoritmos hash propios introduce errores graves |
-
 **`lib/features/auth/data/pkce_helper.dart` en `aurora_app`:**
 
 ```dart
@@ -82,8 +74,9 @@ flutter test test/aurora_m21_seguridad_test.dart --plain-name "PKCE"
 
 #### Comprueba que funciona
 
-1. Implementa `PkceHelper` comprobando que `codeVerifier` mide al menos `43` caracteres y `codeChallenge` no contiene `'='` ni coincide en claro con `codeVerifier`.
-2. **Rompe y comprueba · 2 min:** quita `.replaceAll('=', '')` en `challenge` y verifica cómo aparece relleno Base64 inválido que los proveedores OIDC estrictos rechazan.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `.replaceAll('=', '')` en `challenge` y verifica cómo aparece relleno Base64 inválido que los proveedores OIDC estrictos rechazan.
 
 ---
 
@@ -100,14 +93,6 @@ En dispositivos reales usamos **`flutter_secure_storage`**, que delega al **Keyc
 ```animacion
 fl21-secure-storage
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Interfaz `AlmacenSeguro` | Desacopla dominio de canales nativos (`MethodChannel`) | Tests unitarios fallan con `MissingPluginException` fuera del teléfono |
-| `Keychain` / `Android Keystore` | Cifrado respaldado por enclave seguro de hardware | Tokens quedan expuestos en texto plano dentro de respaldos del sistema |
-| `eliminar(clave)` al cerrar sesión | Revoca credenciales locales limpiando la bóveda completa | Un nuevo usuario heredaría tokens de la sesión anterior |
 
 **Contrato `AlmacenSeguro` y respaldo en memoria para pruebas (`lib/features/auth/data/almacen_seguro.dart`):**
 
@@ -168,14 +153,6 @@ Como los servidores modernos aplican **rotación de refresh token** (un uso por 
 ```animacion
 fl21-refresh-mutex
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Completer<String>? _enProgreso` | Comparte el mismo `Future` entre llamadas concurrentes | Múltiples `POST /token` paralelos invalidan la sesión rotada |
-| `try / catch` + `completer.completeError` | Propaga fallo de red a todos los llamadores esperando | Las peticiones secundarias quedarían colgadas para siempre |
-| `finally { _enProgreso = null; }` | Libera el cerrojo lógico al terminar éxito o fallo | Futuras renovaciones tras vencer el nuevo token reutilizarían el token viejo |
 
 **`GestorRefreshToken` en `lib/features/auth/data/almacen_seguro.dart`:**
 
@@ -248,14 +225,6 @@ Modelando **`ResultadoBiometria`** con una `sealed class` y capturando **`Platfo
 ```animacion
 fl21-biometria-gate
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `estaDisponible()` previo | Detecta teléfonos sin sensor ni biometría configurada | Mostraría diálogo roto o denegaría acceso permanente sin alternativa |
-| `on PlatformException catch (e)` | Atrapa códigos nativos como `LockedOut` o `NotEnrolled` | Excepción no capturada bloquea botones críticos de pago |
-| `BiometriaFallbackPin` | Fuerza paso explícito a PIN/contraseña cuando falla el hardware | El usuario queda encerrado fuera de su propia cuenta |
 
 **`lib/features/auth/data/biometria_gate.dart` y prueba completa en `Red de seguridad`:**
 
@@ -399,14 +368,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m21_segurida
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m21_seguridad_test.dart --reporter expanded` confirmando `00:00 +3: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` abriendo la consola de **Flutter DevTools → Network** sobre `/login` del router y comprueba que ninguna contraseña ni token viaja sin parámetros PKCE o se escribe en `shared_preferences`.
-3. **Rompe y comprueba · 2 min:** quita el bloque `on PlatformException catch` de `BiometriaGate` y observa cómo la simulación de `LockedOut` deja escapar una excepción sin controlar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` abriendo la consola de **Flutter DevTools → Network** sobre `/login` del router y comprueba que ninguna contraseña ni token viaja sin parámetros PKCE o se escribe en `shared_preferences`.
+2. **Rompe y comprueba · 2 min:** quita el bloque `on PlatformException catch` de `BiometriaGate` y observa cómo la simulación de `LockedOut` deja escapar una excepción sin controlar.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl20-pkce

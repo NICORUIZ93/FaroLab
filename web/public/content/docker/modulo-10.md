@@ -32,16 +32,6 @@ dk10-sin-root
 
 ![Captura real: la imagen aurora/api-segura responde whoami node y no puede escribir en /etc, mientras la versión sin USER corre como root](./figures/m10-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `USER node` | El proceso corre con un usuario sin privilegios | Una falla en la aplicación le da al atacante un `root` |
-| `COPY --chown` | Los archivos que la aplicación debe escribir son suyos | `EACCES: permission denied` al escribir |
-| Puerto alto (3000, 8080) | Funciona sin privilegios en cualquier entorno, no solo en Docker | En Podman o Kubernetes estrictos, `EACCES` al abrir el puerto 80 |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API y dos Dockerfiles**
 
 `seguridad/server.mjs`
@@ -170,16 +160,6 @@ dk10-capabilities
 
 ![Captura real: nginx:1.30-alpine con --cap-drop ALL falla con chown Operation not permitted, mientras nginx-unprivileged arranca y responde 200 sin ninguna capability](./figures/m10-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--cap-drop ALL` | Ningún privilegio de `root` sobra en el contenedor | Una falla puede usar capacidades que tu aplicación nunca necesitó |
-| `--cap-add` mínimo | Devuelve solo lo imprescindible | Con todas quitadas, programas como Nginx no arrancan |
-| Imagen sin privilegios | No necesita ninguna capability | Tienes que mantener una lista de excepciones |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Las capabilities por defecto y sin ninguna**
 
 ```bash
@@ -265,16 +245,6 @@ dk10-solo-lectura
 ```
 
 ![Captura real: Nginx con --read-only falla al crear /var/cache/nginx; con tmpfs para /var/cache/nginx y /run responde 200 y un intento de escribir en /usr/share/nginx/html es rechazado](./figures/m10-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--read-only` | Nadie puede modificar los archivos del contenedor | Un atacante deja herramientas o cambia tu código |
-| `--tmpfs` justo donde hace falta | La aplicación escribe solo en carpetas temporales en memoria | La aplicación no arranca: `Read-only file system` |
-| `read_only` en Compose | La regla queda escrita junto al servicio | Depende de que alguien se acuerde de la bandera |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Nginx de solo lectura: el error**
 
@@ -377,16 +347,6 @@ dk10-privilegios
 
 ![Captura real: con el socket de Docker montado, un contenedor lista los contenedores de la máquina y lee la contraseña de otro contenedor](./figures/m10-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `no-new-privileges` | Un binario setuid no puede convertir al usuario en `root` | Una imagen descuidada deja una escalera a `root` |
-| No montar `docker.sock` | El contenedor no puede controlar el motor | Un contenedor comprometido controla toda la máquina |
-| No usar `--privileged` | Los demás candados siguen activos | Todos los candados de este capítulo desaparecen de golpe |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un binario setuid olvidado**
 
 Esta imagen tiene un error a propósito: una copia de `node` con el bit setuid de `root`.
@@ -468,10 +428,7 @@ Con `--privileged` el contenedor tiene **todas** las capabilities (todos los bit
 
 **Para ir más allá:** [Seguridad del motor de Docker](https://docs.docker.com/engine/security/) · [Capabilities de Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html) · [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk10-root

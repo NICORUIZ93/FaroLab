@@ -26,17 +26,6 @@ Una aplicación nueva se crea con `ng new tienda --ssr`; a una que ya existe se 
 a29-ng-add
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng new --ssr` / `ng add @angular/ssr` | Agregan el renderizado en el servidor | Solo habría página en blanco hasta cargar el JS |
-| `src/server.ts` | El servidor Express | — |
-| `main.server.ts` y `app.config.server.ts` | Arrancan Angular dentro de Node | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Agregar SSR a la tienda**
 
 1. Abre la terminal en la carpeta de tu aplicación (la del capítulo 0).
@@ -80,17 +69,6 @@ a29-servir
 ```
 
 ![Captura real (ejemplo 3 del tema 2): la página muestra «Panadería La Espiga · Pan de bono recién horneado.»](./figures/m29-tema2-ej3.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `dist/<app>/browser` y `dist/<app>/server` | Los dos programas que crea `ng build` | — |
-| Prerender | El HTML de las rutas se arma al construir | Cada visita lo armaría de nuevo |
-| `security.allowedHosts` en `angular.json` | Nombres de dominio permitidos | 400: `Header "host" … is not allowed` |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Construir**
 
@@ -199,17 +177,6 @@ En Angular 22 también vienen activadas la hidratación por partes (tema 4) y el
 a29-hidratacion
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Hidratación | El navegador conecta eventos y signals al HTML del servidor | Se borraría y volvería a dibujar todo |
-| `provideClientHydration()` | La activa (ya lo deja `ng add`) | Parpadeo y trabajo doble |
-| `ngh` y `jsaction` | Marcas que Angular usa para hidratar | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un botón que funciona después de hidratar**
 
 `src/app/app.config.ts` queda como lo dejó `ng add`:
@@ -303,17 +270,6 @@ Otros momentos: `hydrate on interaction` (al tocarlo), `hydrate on idle`, `hydra
 ```animacion
 a29-hydrate-on
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@defer (hydrate on viewport)` | El HTML llega armado; el JS se conecta al verlo | — |
-| `hydrate on interaction` | Se hidrata al tocarlo y el primer clic se repite (event replay) | El primer clic se perdería |
-| `withIncrementalHydration()` | Activa los `hydrate on` | El bloque se ve pero sus botones no hacen nada |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Hidratar las opiniones al bajar**
 
@@ -430,9 +386,9 @@ Al bajar no se descargó nada. El código de opiniones se pidió al tocar «Me g
 
 #### Comprueba que funciona
 
-1. Guarda `opiniones.ts`, `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila con el nombre `opiniones`.
-2. Enciende el servidor y ejecuta `curl http://localhost:4629/`. Debes ver: `<h2>Opiniones</h2><p>«El mejor pan de bono de Bogotá»</p>` dentro del HTML: el servidor ya las armó.
-3. Abre la página con F12 → Red, baja hasta las opiniones y toca «Me gusta». Debes ver: el `chunk-…js` de opiniones llega al bajar, y el botón dice «Me gusta (1)». Con el ejemplo 2 (`hydrate on interaction`), el chunk llega al tocar y el botón también dice «Me gusta (1)».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre la página con F12 → Red, baja hasta las opiniones y toca «Me gusta». Debes ver: el `chunk-…js` de opiniones llega al bajar, y el botón dice «Me gusta (1)». Con el ejemplo 2 (`hydrate on interaction`), el chunk llega al tocar y el botón también dice «Me gusta (1)».
 
 **Si no ves eso:** las opiniones no salen en el `curl` → falta la palabra `hydrate`: un `@defer (on viewport)` normal no lo arma el servidor (y sin `@placeholder` ni siquiera construye: `NG8019`). El chunk llega al abrir y no al bajar → la ventana es tan alta que el bloque ya se ve; deja el `div` de `1500px`.
 
@@ -449,16 +405,6 @@ Con SSR, la petición de datos se haría dos veces: una en el servidor al armar 
 ```animacion
 a29-transfer-cache
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Caché de transferencia de HttpClient | La respuesta del servidor viaja en `ng-state` | El navegador repetiría la misma petición |
-| Mirar F12 → Red | `productos.json` no se pide de nuevo | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Los productos viajan dentro del HTML**
 
@@ -553,9 +499,9 @@ La página se ve igual, pero el `ng-state` ya no trae los productos, y en F12 �
 
 #### Comprueba que funciona
 
-1. Guarda `public/productos.json`, `app.ts` y `app.html` del ejemplo 1, construye, enciende el servidor y ejecuta `curl http://localhost:4629/ | grep ng-state`. Debes ver: `<script id="ng-state" type="application/json">` con `"nombre":"Pan de bono"` y `"u":"/productos.json"`.
-2. Abre la página con F12 → Red y recarga. Debes ver: «Pan de bono: 2500», «Almojábana: 2200», «Mantecada: 3000» y ninguna petición a `productos.json`.
-3. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
 
 **Si no ves eso:** la lista sale vacía en el `curl` → `productos.json` no está en `public/`, al lado de `src`. En Windows, `grep` no existe → abre `http://localhost:4629/`, haz clic derecho, «Ver código fuente» y busca `ng-state`.
 
@@ -572,16 +518,6 @@ Para saber dónde corre el código: `isPlatformServer(inject(PLATFORM_ID))` es `
 ```animacion
 a29-transfer-state
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `TransferState` | Pasa datos propios del servidor al navegador | Cada lado calcularía el suyo (y no coinciden) |
-| `estado.set` en el servidor / `estado.get` en el navegador | El mismo dato en los dos lados | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El mismo código corre en dos lados**
 
@@ -729,17 +665,6 @@ En `app.routes.server.ts`, cada ruta elige su **modo de render**. `RenderMode.Pr
 ```animacion
 a29-render-mode
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `app.routes.server.ts` | El modo de render de cada ruta | Todas las rutas con el mismo modo |
-| `RenderMode.Prerender` | Se arma al construir (la más rápida) | — |
-| `RenderMode.Server` / `RenderMode.Client` | En cada visita / solo en el navegador | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un modo para cada ruta**
 
@@ -929,9 +854,7 @@ Cuatro rutas: inicio y los productos 1, 2 y 3, cada uno en su `browser/producto/
 
 #### Comprueba que funciona
 
-1. Guarda los ocho archivos del ejemplo 1, construye y enciende el servidor. Debes ver: `Prerendered 1 static route.`
-2. Ejecuta `curl http://localhost:4629/pedido` y `curl http://localhost:4629/producto/7`. Debes ver: `<app-root></app-root>` vacío para pedido, y `ng-server-context="ssr"` con `<h2>Producto 7</h2>` para el producto.
-3. Cambia `app.routes.server.ts` al del ejemplo 2 y construye. Debes ver: `✘ [ERROR] The 'producto/:id' route uses prerendering and includes parameters, but 'getPrerenderParams' is missing.` Con el ejemplo 3: `Prerendered 4 static routes.`
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `/producto/7` responde sin «Producto 7» → falta `withComponentInputBinding()` en `app.config.ts`. `/pedido` llega armado → no reconstruiste después de cambiar `app.routes.server.ts`; cada cambio pide `ng build` y reiniciar el servidor.
 
@@ -946,16 +869,6 @@ El servidor corre en Node, no en un navegador: allí no existen `window`, `docum
 ```animacion
 a29-localstorage
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `localStorage` / `window` en el servidor | En Node no existen | El build o el server fallan |
-| `afterNextRender` | Corre solo en el navegador, después de dibujar | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Provocar el error**
 
@@ -1044,8 +957,6 @@ En la prueba, el navegador tenía guardado `cantidad = 3` (en la consola: `local
 **Si no ves eso:** sigue el `ReferenceError` en el paso 2 → otra línea fuera de `afterNextRender` aún usa `localStorage`; búscala con Ctrl+F. En el paso 3 sigue en 0 → escribiste el `setItem` en la consola de otra dirección (por ejemplo `localhost:4200`); `localStorage` es de cada sitio: hazlo en `http://localhost:4629/`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng29-ssr

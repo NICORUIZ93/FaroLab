@@ -224,8 +224,6 @@ Un alumno calculó \(\tau = R C\) usando \(R_1\) en lugar de \(R_{\text{th}}\) v
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m4-tau
 pregunta: Circuito RC con \(R=1\ \text{k}\Omega\) y \(C=1\ \mu\text{F}\). Constante de tiempo \(\tau=RC\)?

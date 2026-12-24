@@ -26,8 +26,6 @@ Se identifican los bloques de líneas que hacen una tarea (calcular, imprimir), 
 cc02-pequenas
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: todo dentro de main**
 
 Un programa que calcula la tarifa de un envío y la imprime en un recibo. Todo está en `main`.
@@ -99,11 +97,9 @@ Misma salida. Ahora `main` se lee de corrido: calcular la tarifa e imprimir el r
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (todo dentro de `main`) como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `Cliente: Ana Torres` y `Tarifa: 12600`.
-2. Cambia el archivo por el ejemplo 2, con `calcularTarifa` e `imprimirRecibo`, guarda y ejecuta. Debes ver: las mismas dos líneas. Repartir el trabajo en métodos pequeños no cambió el resultado.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `cannot find symbol` con `calcularTarifa` o `imprimirRecibo`, copiaste el `main` pero no el método que llama → copia la clase completa. Si la tarifa cambia, se alteró un número al mover el cálculo → vuelve a pegar el ejemplo entero.
-
 
 ### Tema 2: Hacer una sola cosa · Básico · 15 min
 
@@ -120,8 +116,6 @@ Se saca cada cosa a su propio método (`marcarComoDespachado`, `avisarAlCliente`
 ```animacion
 cc02-una-cosa
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: un método que hace dos cosas**
 
@@ -265,8 +259,6 @@ Los detalles bajan a métodos con nombre, el método de arriba queda con pasos d
 cc02-nivel
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: alto y bajo nivel mezclados**
 
 `imprimirGuia` mezcla una idea de negocio (revisar que haya dirección) con detalles de texto (`toUpperCase`, `replace`).
@@ -335,11 +327,11 @@ Misma salida. Quien lee `imprimirGuia` entiende el qué; quien necesita el cómo
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (con `toUpperCase` y `replace` dentro de `imprimirGuia`) y ejecuta `java Reparto.java`. Debes ver: `Guía: P-104 | Calle 26 No. 68-35`.
-2. Cambia por el ejemplo 2, donde los detalles bajan a otros métodos, y ejecuta. Debes ver: la misma línea, `Guía: P-104 | Calle 26 No. 68-35`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia por el ejemplo 2, donde los detalles bajan a otros métodos, y ejecuta. Debes ver: la misma línea, `Guía: P-104 | Calle 26 No. 68-35`.
 
 **Si no ves eso:** si sale `# ` en vez de `No. `, falta el `replace` dentro del método que arma la guía → cópialo del ejemplo. Si el código sale en minúsculas, se perdió el `toUpperCase()` al mover el detalle a su método.
-
 
 ### Tema 4: Pocos parámetros: objeto parámetro con record · Intermedio · 20 min
 
@@ -356,8 +348,6 @@ Se agrupan los datos que andan juntos en records (`Destino`, `Paquete`) y el mé
 ```animacion
 cc02-parametros
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cinco parámetros**
 
@@ -469,8 +459,6 @@ Se deja el cálculo puro y el cambio pasa a un método cuyo nombre lo diga, como
 cc02-efectos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: cotizar cuenta como cobro**
 
 `calcularTarifa` también suma 1 a `cobrosRegistrados`, aunque su nombre no lo dice. El cliente solo pidió una cotización y luego pagó una vez.
@@ -565,8 +553,6 @@ Se parte el método en dos: una consulta (`puedeRecibirOtraEntrega`) que solo re
 ```animacion
 cc02-cqs
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Antes: una pregunta que cambia cosas**
 
@@ -671,8 +657,6 @@ Seleccionas las líneas, presionas Ctrl+Alt+M en IntelliJ IDEA (en VS Code, Ctrl
 cc02-extraer
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Antes: el cálculo metido en el recibo**
 
 `Reparto.java`
@@ -767,12 +751,12 @@ Otra vez la misma salida. Si mañana el separador cambia, se cambia en una sola 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: la línea de iguales, `Cliente: Ana Torres`, `Tarifa: 8600` y otra vez la línea de iguales.
-2. Selecciona `5000 + 3 * 1200` y extrae el método con Ctrl+Alt+M en IntelliJ IDEA (Ctrl+. y «Extract to method» en VS Code), con el nombre `calcularTarifa`. Guarda y ejecuta. Debes ver: las mismas cuatro líneas.
-3. Extrae la línea de iguales a `imprimirSeparador`, como en el ejemplo 3, y ejecuta. Debes ver: otra vez las mismas cuatro líneas.
+2. Extrae la línea de iguales a `imprimirSeparador`, como en el ejemplo 3, y ejecuta. Debes ver: otra vez las mismas cuatro líneas.
 
 **Si no ves eso:** si el editor no ofrece «Extract to method», el archivo no está abierto dentro de una carpeta con la extensión de Java activa → abre la carpeta `reparto` con File → Open Folder. Si sale `Tarifa: 50003600`, faltan los paréntesis alrededor de la cuenta y Java pegó los números como texto.
-
 
 ### Tema 8: El error más común: cambiar un parámetro dentro del método · Intermedio · 10 min
 
@@ -789,8 +773,6 @@ Primero ves el resultado equivocado. Después el arreglo: el método **devuelve*
 ```animacion
 cc02-error-parametro
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: el método cambia su parámetro**
 
@@ -857,8 +839,6 @@ Ahora sale 7600, lo esperado.
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc2-unacosa

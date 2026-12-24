@@ -69,9 +69,9 @@ Archivo leído en UTF-8: Café Bogotá — Pedido #1 (ñ)
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoNio2.java`. **Debes ver:** `Café Bogotá — Pedido #1 (ñ)` intacto sin caracteres raros.
-2. Observa `directorio.resolve("notas.txt")`: evita concatenar barras `\` o `/` a mano entre Windows y Linux/macOS.
-3. **Si no ves eso:** verifica que pasaste `StandardCharsets.UTF_8` tanto al escribir como al leer.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** verifica que pasaste `StandardCharsets.UTF_8` tanto al escribir como al leer.
 
 ---
 
@@ -136,9 +136,10 @@ Total CSV procesado en streaming: 3460 centavos
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `DemoFilesLines` y verifica la suma (`1490 + 850 + 1120 = 3460`). **Debes ver:** `Total CSV procesado en streaming: 3460 centavos`.
-2. Observa `skip(1)` para saltar la cabecera del CSV y `filter(l -> !l.isBlank())` para tolerar la línea vacía final.
-3. **Si no ves eso:** revisa que `Files.lines` está dentro del paréntesis de `try (...)` para cerrar el archivo antes de borrarlo.
+2. **Si no ves eso:** revisa que `Files.lines` está dentro del paréntesis de `try (...)` para cerrar el archivo antes de borrarlo.
 
 ---
 
@@ -267,9 +268,10 @@ Hora operador Madrid: 2026-12-13T19:30:00+01:00
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `DemoFechas` y observa que el mismo `Instant` corresponde simultáneamente a `13:30-05:00` en Bogotá y `19:30+01:00` en Madrid. **Debes ver:** las tres líneas de salida.
-2. Utiliza siempre nombres de región IANA (`"America/Bogota"`) y nunca abreviaturas ambiguas o desplazamientos fijos que ignoran cambios de horario de verano.
-3. **Si no ves eso:** revisa que `pagoUtc` termina en `Z` para poder ser parseado por `Instant.parse(...)`.
+2. **Si no ves eso:** revisa que `pagoUtc` termina en `Z` para poder ser parseado por `Instant.parse(...)`.
 
 ---
 
@@ -328,9 +330,10 @@ Total exacto:          178.38
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoBigDecimal` y comprueba la diferencia real entre `new BigDecimal(0.1)` y `new BigDecimal("0.1")`. **Debes ver:** `IVA 19% (HALF_EVEN): 28.48` y `Total exacto: 178.38`.
-2. Para comparar montos iguales (`10.0` vs `10.00`), usa `a.compareTo(b) == 0` en lugar de `a.equals(b)`, porque `equals` exige también la misma escala decimal.
-3. **Si no ves eso:** revisa que guardas el resultado de `base.add(iva)` en una variable porque `BigDecimal` no muta `this`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Para comparar montos iguales (`10.0` vs `10.00`), usa `a.compareTo(b) == 0` en lugar de `a.equals(b)`, porque `equals` exige también la misma escala decimal.
+2. **Si no ves eso:** revisa que guardas el resultado de `base.add(iva)` en una variable porque `BigDecimal` no muta `this`.
 
 ---
 
@@ -382,20 +385,18 @@ CAF001 -> RECHAZADO
 
 #### Comprueba que funciona
 
-1. Ejecuta `DemoRegex` y verifica que acepta `CAF-001` y `PAN-120`, rechazando minúsculas (`caf-001`) y ausencia de guion (`CAF001`). **Debes ver:** las cuatro líneas de salida.
-2. Observa la doble barra `\\d`: en cadenas Java la barra invertida escapa a `\`, entregando `\d` al motor de expresiones regulares.
-3. **Si no ves eso:** revisa que incluiste los anclajes `^` (inicio) y `$` (fin) si deseas coincidir toda la cadena.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que incluiste los anclajes `^` (inicio) y `$` (fin) si deseas coincidir toda la cadena.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `DemoBigDecimal.java` quitas `.setScale(2, RoundingMode.HALF_EVEN)` de `base.multiply(tasaIva)` e imprimes `iva`, ¿cuántos decimales devolverá `149.90 * 0.19`?
-2. **Comprueba:** devolverá `28.4810` (4 decimales sin redondear), demostrando por qué todo impuesto y prorrateo financiero debe definir explícitamente su escala y modo de redondeo.
+2. **Predice:** si en `DemoBigDecimal.java` quitas `.setScale(2, RoundingMode.HALF_EVEN)` de `base.multiply(tasaIva)` e imprimes `iva`, ¿cuántos decimales devolverá `149.90 * 0.19`?
+3. **Comprueba:** devolverá `28.4810` (4 decimales sin redondear), demostrando por qué todo impuesto y prorrateo financiero debe definir explícitamente su escala y modo de redondeo.
 
 **Para ir más allá:** consulta la guía oficial de [java.nio.file.Files](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html) y [java.time](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv4-bigdecimal

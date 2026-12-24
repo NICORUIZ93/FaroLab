@@ -145,8 +145,6 @@ En el **Módulo 3** proteges el servicio: autenticación con **JWT**, roles (RBA
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa2-softdelete
 pregunta: El "soft delete" consiste en...
@@ -164,6 +162,8 @@ paso: El soft delete lo marca como inactivo, conservándolo.
 id: sa2-agg
 pregunta: Para calcular el gasto total por cliente en MongoDB usas una...
 texto: agregación
+texto: aggregate
+texto: aggregation
 pista: El pipeline con $group.
 paso: find no agrupa ni suma.
 paso: Una agregación con $group suma el total por cliente.

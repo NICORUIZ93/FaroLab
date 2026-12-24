@@ -104,10 +104,7 @@ Al cambiar el proveedor el formato, solo el adaptador se modificó; el dominio y
 
 En el **Módulo 20** cierras el curso: integras toda la arquitectura `reparto-ms` en producción —con `pagos-service` confiable y aislado de lo externo— y le haces una prueba de caos.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms19-acl

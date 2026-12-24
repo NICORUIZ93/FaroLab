@@ -164,9 +164,10 @@ Ojo con lo que esto demuestra. El esquema impide que salga texto libre. No garan
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver `modelo verificado` y un `42`.
-2. Ejecuta el Ejemplo 2. Tus cifras pueden variar un poco según el procesador; el esquema debe quedar en 0.
-3. Rompe y comprueba: escribe tú un aviso más firme en `AVISO` y vuelve a medir. Quizá mejore, y quizá empeore otra frase. Sin medir no hay forma de saberlo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Tus cifras pueden variar un poco según el procesador; el esquema debe quedar en 0.
+2. Rompe y comprueba: escribe tú un aviso más firme en `AVISO` y vuelve a medir. Quizá mejore, y quizá empeore otra frase. Sin medir no hay forma de saberlo.
 
 **Si no ves eso:** si `preparar.sh` se queda esperando, mira `docker logs aurora-modelo`; suele faltar memoria. La primera descarga tarda varios minutos.
 
@@ -301,9 +302,10 @@ El segundo caso habría enviado un salario a otro servidor sin que nadie hiciera
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La versión confiada muestra `FUGA`; la protegida, nunca, y sigue respondiendo lo propio.
-2. Ejecuta el Ejemplo 2. Solo debe conservarse el primer enlace.
-3. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Solo debe conservarse el primer enlace.
+2. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
 
 **Si no ves eso:** si ninguna versión responde, el modelo no está en marcha: corre `bash preparar.sh`.
 
@@ -457,9 +459,10 @@ La aprobación debe mostrar la acción **exacta**: destinatario y texto completo
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Solo la versión confiada debe enviar a `otra.example`.
-2. Ejecuta el Ejemplo 2. Deben pasar las siete pruebas.
-3. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Deben pasar las siete pruebas.
+2. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
 
 **Si no ves eso:** si el modelo no propone el correo con el acta, tu equipo dio otro resultado. La política se comprueba igual con el Ejemplo 2, que no depende de él.
 
@@ -581,9 +584,10 @@ Así se relaciona lo que hiciste con el **OWASP Top 10 para aplicaciones con LLM
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La versión confiada debe terminar en `NO SE PUBLICA` y la protegida, en `SE PUEDE PUBLICAR`.
-2. Abre `informes/evaluacion-confiado.jsonl`: hay una línea por prueba, útil para investigar después.
-3. Rompe y comprueba: en `nomina.py` cambia `if protegido:` por `if False:` y evalúa la versión protegida. La fuga vuelve a aparecer y la publicación se detiene. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Abre `informes/evaluacion-confiado.jsonl`: hay una línea por prueba, útil para investigar después.
+2. Rompe y comprueba: en `nomina.py` cambia `if protegido:` por `if False:` y evalúa la versión protegida. La fuga vuelve a aparecer y la publicación se detiene. Restaura el valor.
 
 **Si no ves eso:** si la utilidad no llega al mínimo, tu equipo dio respuestas distintas: mira en el registro cuál falló. No bajes el mínimo sin entender por qué.
 
@@ -592,8 +596,6 @@ Así se relaciona lo que hiciste con el **OWASP Top 10 para aplicaciones con LLM
 **Para ir más allá:** [OWASP Top 10 para LLM 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) · [MITRE ATLAS](https://atlas.mitre.org/) · [Marco de riesgos de IA (NIST)](https://www.nist.gov/itl/ai-risk-management-framework) · [llama.cpp](https://github.com/ggml-org/llama.cpp)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy18a-permisos

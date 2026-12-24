@@ -24,14 +24,6 @@ Tampoco usamos transacciones distribuidas **2PC/XA** porque acoplan la disponibi
 ms10-outbox
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Tabla `outbox_events` en el mismo esquema | Comparte la transacción ACID local con la tabla `pedidos` | Un corte de Kafka tras el `COMMIT` deja pedidos huérfanos sin evento |
-| `@Transactional` sin llamadas de red | Hace el commit en milisegundos sin depender de brokers externos | Si Kafka está lento, retienes conexiones SQL agotando HikariCP |
-| `max_slot_wal_keep_size` en PostgreSQL | Limita cuánto disco puede retener un slot CDC detenido | Un conector Debezium caído llena el disco y apaga PostgreSQL |
-
 ```bash
 ./gradlew compileJava
 ```
@@ -162,9 +154,9 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Compila ambas entidades en el paquete `co.reparto.pedidos.domain`. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Observa que `id` en `OutboxEvent` es un `UUID` generado al instanciar el evento: ese identificador viajará hasta los consumidores para evitar procesamientos duplicados.
-3. **Si no ves eso:** revisa que ambas clases tienen constructor protegido vacío (`protected OutboxEvent() {}`) exigido por JPA.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que ambas clases tienen constructor protegido vacío (`protected OutboxEvent() {}`) exigido por JPA.
 
 ---
 
@@ -215,9 +207,10 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Confirma que `crearConOutbox` es un método `public` anotado con `@Transactional` e invocado desde el controlador REST.
-2. Verifica que `aggregateId` guarda `guardado.getId().toString()` después de `pedidoRepo.save(...)`.
-3. **Si no ves eso:** recuerda que en generación `IDENTITY`, el `id` se asigna al ejecutar `save`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que `aggregateId` guarda `guardado.getId().toString()` después de `pedidoRepo.save(...)`.
+2. **Si no ves eso:** recuerda que en generación `IDENTITY`, el `id` se asigna al ejecutar `save`.
 
 ---
 
@@ -319,9 +312,10 @@ debezium_pedidos | t      | 64 kB
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con PostgreSQL (`wal_level=logical`) y Kafka Connect arriba, consulta `pg_replication_slots`. **Debes ver:** `active = t` y un `lag` de pocos kilobytes.
-2. Observa que `table.include.list` apunta exclusivamente a `public.outbox_events` (nunca a las tablas privadas internas del dominio).
-3. **Si no ves eso:** revisa que el usuario SQL tiene permiso `REPLICATION` en PostgreSQL.
+2. **Si no ves eso:** revisa que el usuario SQL tiene permiso `REPLICATION` en PostgreSQL.
 
 ---
 
@@ -353,21 +347,19 @@ docker compose exec -T pedidos-db psql -U pedidos -d reparto_pedidos -c "SHOW ma
 
 #### Comprueba que funciona
 
-1. Verifica el parámetro `max_slot_wal_keep_size` en tu contenedor o instancia PostgreSQL. **Debes ver:** un techo finito (`2GB`), nunca `-1` (ilimitado) en producción.
-2. Si retiras definitivamente un conector Debezium, elimina su slot con `SELECT pg_drop_replication_slot('debezium_pedidos');`.
-3. **Si no ves eso:** pásalo en el comando de arranque de Postgres (`postgres -c wal_level=logical -c max_slot_wal_keep_size=2GB`).
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si retiras definitivamente un conector Debezium, elimina su slot con `SELECT pg_drop_replication_slot('debezium_pedidos');`.
+2. **Si no ves eso:** pásalo en el comando de arranque de Postgres (`postgres -c wal_level=logical -c max_slot_wal_keep_size=2GB`).
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `crearConOutbox(...)` lanzas un `throw new IllegalStateException("Fallo simulado");` justo después de `pedidoRepo.save(...)` y antes de `outboxRepo.save(...)`, y llamas `POST /pedidos` en vivo, ¿quedará guardado el pedido huérfano en la tabla `pedidos`?
-2. **Comprueba:** PostgreSQL revierte toda la transacción (`0` filas en `pedidos` y `0` en `outbox_events`); quita la excepción simulada y comprueba que vuelven a guardarse juntos.
+3. **Predice:** si en `crearConOutbox(...)` lanzas un `throw new IllegalStateException("Fallo simulado");` justo después de `pedidoRepo.save(...)` y antes de `outboxRepo.save(...)`, y llamas `POST /pedidos` en vivo, ¿quedará guardado el pedido huérfano en la tabla `pedidos`?
+4. **Comprueba:** PostgreSQL revierte toda la transacción (`0` filas en `pedidos` y `0` en `outbox_events`); quita la excepción simulada y comprueba que vuelven a guardarse juntos.
 
 **Para ir más allá:** consulta la documentación oficial de [Debezium Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms9-outbox

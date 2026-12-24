@@ -26,17 +26,6 @@ a15-service
 
 ![Captura real (ejemplo 2 del tema 1), después de tocar «Agregar pan de bono» dos veces: la página muestra «Agregar pan de bono · En el carrito: 2»](./figures/m15-tema1-ej2.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ng g s carrito` | Crea el archivo del servicio con su decorador | Habría que escribirlo a mano |
-| `@Service()` | Una sola copia del servicio para toda la app | Cada componente no podría compartir el carrito |
-| `inject(Carrito)` | El componente pide esa copia compartida | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Generar el servicio**
 
 En la terminal, dentro de la carpeta del proyecto:
@@ -130,8 +119,9 @@ Después de tocar «Agregar pan de bono» dos veces:
 
 #### Comprueba que funciona
 
-1. En la terminal, dentro de la carpeta del proyecto, ejecuta `ng g s carrito`. Debes ver: `CREATE src/app/carrito.spec.ts` y `CREATE src/app/carrito.ts`, y en `carrito.ts` la línea `@Service()`.
-2. Cambia `carrito.ts`, crea `catalogo.ts` y cambia `app.ts` y `app.html` como en el ejemplo 2. Con `npm start` encendido, abre `http://localhost:4200` y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 2».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `carrito.ts`, crea `catalogo.ts` y cambia `app.ts` y `app.html` como en el ejemplo 2. Con `npm start` encendido, abre `http://localhost:4200` y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 2».
 
 **Si no ves eso:** `ng g s` responde que el archivo ya existe → ya lo habías creado: abre el `carrito.ts` que tienes. Los archivos quedaron en otra carpeta → ejecutaste el comando fuera del proyecto; muévete con `cd` a la carpeta que tiene `angular.json` y repite.
 
@@ -146,17 +136,6 @@ Antes de Angular 22, `ng g s` creaba los servicios con `@Injectable({ providedIn
 ```animacion
 a15-injectable
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@Injectable({ providedIn: 'root' })` | Forma clásica de registrar un servicio en la raíz | — |
-| `providedIn: 'root'` | Dice dónde vive la copia única | `NG0201: No provider found` |
-| `@Service()` | Forma de Angular 22 que hace lo mismo con menos texto | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un servicio a la forma de antes**
 
@@ -260,10 +239,11 @@ Después de tocar «Me gusta la mantecada»:
 
 #### Comprueba que funciona
 
-1. Crea `favoritos.ts` y `menu.ts` del ejemplo 1, cambia `app.ts` y `app.html`, guarda y toca «Me gusta la mantecada». Debes ver: «Favoritos: Mantecada».
-2. Cambia en `favoritos.ts` solo el `import` y el decorador por `@Service()` (ejemplo 2), guarda y toca el botón otra vez. Debes ver: «Favoritos: Mantecada», sin haber tocado `menu.ts`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja solo `@Injectable()` (sin `{ providedIn: 'root' }`), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `_Favoritos`. `` Sin `providedIn` nadie registró el servicio. Vuelve a ponerlo.
+1. Cambia en `favoritos.ts` solo el `import` y el decorador por `@Service()` (ejemplo 2), guarda y toca el botón otra vez. Debes ver: «Favoritos: Mantecada», sin haber tocado `menu.ts`.
+
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja solo `@Injectable()` (sin `{ providedIn: 'root' }`), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `_Favoritos`. `` Sin `providedIn` nadie registró el servicio. Vuelve a ponerlo.
 
 **Si no ves eso:** la terminal marca que no encuentra `Injectable` o `Service` → el `import` de la primera línea no coincide con el decorador que usas: deben ser el mismo nombre. El texto sale vacío → falta `.join(', ')` o los paréntesis en `favoritos.lista()`.
 
@@ -278,17 +258,6 @@ El **estado** es lo que la aplicación recuerda mientras se usa: el carrito, el 
 ```animacion
 a15-asreadonly
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `private readonly _items` | Solo el servicio puede cambiar la lista | Cualquier componente la cambiaría sin control |
-| `asReadonly()` | Copia que se lee pero no tiene `set` ni `update` | — |
-| `interface Item` | Describe la forma de cada producto | TypeScript no avisaría de campos mal escritos |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La lista privada y su copia de solo lectura**
 
@@ -434,9 +403,9 @@ El componente no escribe en `cliente`: le pide al servicio con `identificar('Ana
 
 #### Comprueba que funciona
 
-1. Cambia `carrito.ts` y `catalogo.ts` por los del ejemplo 1, guarda y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 2».
-2. Cambia los dos archivos por los del ejemplo 2 y toca «Soy Ana». Debes ver: «Cliente: Ana» y «En el carrito: 0».
-3. Para comprobar que `items` es de solo lectura, provoca el error del tema 7: escribe `carrito.items.set([])` en un botón y ejecuta `ng build`. Debes ver: `TS2339: Property 'set' does not exist on type 'Signal<Item[]>'`. Borra ese botón.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Para comprobar que `items` es de solo lectura, provoca el error del tema 7: escribe `carrito.items.set([])` en un botón y ejecuta `ng build`. Debes ver: `TS2339: Property 'set' does not exist on type 'Signal<Item[]>'`. Borra ese botón.
 
 **Si no ves eso:** la terminal dice que `_items` es privado → en la plantilla escribiste `carrito._items()`: afuera se lee `carrito.items()`, sin guion bajo. El botón no hace nada → el objeto del `(click)` necesita `nombre` y `precio`, con esos nombres exactos.
 
@@ -451,17 +420,6 @@ Lo que se calcula a partir del estado (la cantidad de productos, el total) no se
 ```animacion
 a15-computed
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `computed()` en el servicio | Calcula cantidad y total a partir de la lista | Cada componente repetiría la cuenta |
-| `reduce` | Suma los precios de todos los productos | — |
-| `{{ carrito.total() }}` | Lee el valor calculado | Sin paréntesis sale el computed entero |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cantidad y total**
 
@@ -635,11 +593,9 @@ Después de tocar «Agregar pan de bono»:
 
 #### Comprueba que funciona
 
-1. Cambia `carrito.ts` y `catalogo.ts`, crea `resumen.ts` y cambia `app.ts` y `app.html` (ejemplo 1). Toca «Agregar pan de bono» dos veces. Debes ver: «Cantidad: 2» y «Total: 5000».
-2. Cambia `carrito.ts` y `resumen.ts` por los del ejemplo 2 (la página se recarga). Debes ver al abrir: «Tu carrito está vacío», «Cantidad: 0» y «Total: 0».
-3. Toca «Agregar pan de bono». Debes ver: el aviso desaparece y quedan «Cantidad: 1» y «Total: 2500».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `{{ carrito.total }}` en `resumen.ts`, guarda y toca «Agregar pan de bono». Debes ver: el aviso `NG8109: total is a function and should be invoked` en la terminal y en la página «Total: [Computed (total): 0]». Vuelve a `{{ carrito.total() }}`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `{{ carrito.total }}` en `resumen.ts`, guarda y toca «Agregar pan de bono». Debes ver: el aviso `NG8109: total is a function and should be invoked` en la terminal y en la página «Total: [Computed (total): 0]». Vuelve a `{{ carrito.total() }}`.
 
 **Si no ves eso:** el resumen no aparece → falta `Resumen` en `imports` de `app.ts` o `<app-resumen />` en `app.html`. El total sale 0 con productos → el `reduce` necesita el `0` del final, y los productos deben traer `precio`.
 
@@ -654,17 +610,6 @@ Cada cambio permitido es un método del servicio: `agregar`, `quitar`, `vaciar`.
 ```animacion
 a15-metodos
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `agregar()` con `update` | Crea una lista nueva con el producto al final | — |
-| `quitar()` con `filter` | Deja los productos que no se llaman así | — |
-| `vaciar()` con `set([])` | Reemplaza la lista entera | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Agregar y vaciar**
 
@@ -797,9 +742,10 @@ Después de tocar «Agregar pan de bono» dos veces, «Agregar almojábana» una
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Cambia `carrito.ts` y `catalogo.ts` por los del ejemplo 1. Agrega dos panes de bono y una almojábana. Debes ver: «Cantidad: 3» y «Total: 7200».
-2. Toca «Vaciar». Debes ver: «Cantidad: 0» y «Total: 0».
-3. Cambia `catalogo.ts` por el del ejemplo 2, agrega dos panes de bono y una almojábana, y toca «Quitar pan de bono». Debes ver: «Cantidad: 1» y «Total: 2200».
+2. Cambia `catalogo.ts` por el del ejemplo 2, agrega dos panes de bono y una almojábana, y toca «Quitar pan de bono». Debes ver: «Cantidad: 1» y «Total: 2200».
 
 **Si no ves eso:** «Quitar pan de bono» no quita nada → el nombre que recibe `quitar()` debe ser idéntico al del producto: `'Pan de bono'`, con la misma mayúscula y los mismos espacios. «Vaciar» no hace nada → el servicio debe tener el método `vaciar()` con `this._items.set([])`.
 
@@ -814,17 +760,6 @@ Después de tocar «Agregar pan de bono» dos veces, «Agregar almojábana» una
 ```animacion
 a15-localstorage
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `effect()` | Se ejecuta cada vez que cambia la lista | Habría que guardar a mano en cada método |
-| `localStorage.setItem` | Guarda el texto en el navegador | Al recargar se pierde todo |
-| `JSON.parse(… ?? '[]')` | Lee lo guardado al crear el servicio | El carrito arranca vacío y el effect lo sobrescribe |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Guardar en cada cambio**
 
@@ -953,17 +888,6 @@ Querer cambiar el estado desde un componente, por ejemplo `carrito.items.set([])
 a15-solo-lectura
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `items.set([])` desde afuera | Intento de cambiar el estado sin pasar por el servicio | `TS2339: Property 'set' does not exist` |
-| `vaciar()` | El servicio expone la acción con nombre de negocio | — |
-| Dónde va cada dato | Compartido en el servicio; propio en el componente | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Provocar el error**
 
 Un botón que intenta vaciar el carrito por su cuenta.
@@ -1040,8 +964,6 @@ Regla para decidir dónde va cada dato: en el servicio, lo que varios componente
 **Si no ves eso:** `ng build` compila sin error en el paso 1 → tu `carrito.ts` no usa `asReadonly()` y `items` todavía es un signal que se puede cambiar: usa el del ejemplo 2 del tema 6. La terminal dice que no encuentra el proyecto → ejecuta el comando en la carpeta que tiene `angular.json`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng15-readonly

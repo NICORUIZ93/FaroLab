@@ -26,17 +26,6 @@ a10-signal
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Productos en el carrito: 0»](./figures/m10-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `signal(valorInicial)` | Guarda un valor que Angular vigila | La página no se entera de los cambios |
-| Tipo entre `< >` | Dice qué puede guardar, sobre todo cuando arranca vacío | Una lista vacía queda como `never[]` y no acepta nada |
-| Un signal por dato que cambia | Cada cambio repinta solo lo que lo lee | Habría que avisar a Angular a mano |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un signal que guarda una lista**
 
 Un carrito que empieza vacío y muestra cuántos productos tiene.
@@ -120,17 +109,6 @@ Para sacar el valor de la caja, se **llama** al signal como si fuera una funció
 a10-leer
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `nombre()` en la plantilla | Lee el valor y deja la plantilla suscrita a sus cambios | Se mostraría la función, no el valor |
-| `this.nombre()` en TypeScript | Lee el valor dentro de la clase | Se opera con el signal y no con el número |
-| Paréntesis siempre | Un signal es una función que devuelve su valor | TypeScript marca el error al hacer cuentas |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Leer en el HTML, también dentro de una cuenta**
 
 Tres panes de bono y lo que cuestan.
@@ -204,10 +182,9 @@ Dentro de la clase, el signal es una propiedad: se escribe `this.cantidad()`. En
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Cantidad: 3» y «A pagar: 7500».
-2. Copia el ejemplo 2, con el método `aPagar()`. Debes ver: lo mismo, «Cantidad: 3» y «A pagar: 7500».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `this.cantidad * 2500` (sin paréntesis) y ejecuta `ng build`. Debes ver: `TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.` Se intentó multiplicar el signal, no su valor. Vuelve a `this.cantidad()`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `this.cantidad * 2500` (sin paréntesis) y ejecuta `ng build`. Debes ver: `TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.` Se intentó multiplicar el signal, no su valor. Vuelve a `this.cantidad()`.
 
 **Si no ves eso:** la terminal dice que `cantidad` no existe dentro de `aPagar` → falta el `this.`: dentro de la clase es `this.cantidad()`. La terminal marca un error de tipos en la multiplicación → falta el `()`: estás multiplicando el signal, no su valor.
 
@@ -222,17 +199,6 @@ Dentro de la clase, el signal es una propiedad: se escribe `this.cantidad()`. En
 ```animacion
 a10-set
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `set(valor)` | Reemplaza el valor del signal | Asignar con `=` cambia el signal por un dato suelto |
-| Llamarlo desde la plantilla o un método | Ambos lugares pueden cambiar el estado | — |
-| Un solo repintado | Varios `set` en el mismo clic se pintan juntos | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un botón que pone un valor**
 
@@ -333,17 +299,6 @@ Antes del clic decía «Pan de bono» y 2500. En un método, `set` se usa con `t
 ```animacion
 a10-update
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `update(fn)` | Calcula el valor nuevo a partir del actual | Habría que leer, calcular y luego `set` |
-| Flecha de una línea (`n => n + 1`) | Devuelve el resultado sin `return` | Con llaves y sin `return`, devuelve `undefined` |
-| Lista nueva (`[...lista, x]`) | El signal detecta el cambio | Con `push` no se entera |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sumar uno**
 
@@ -479,17 +434,6 @@ Un **computed** (calculado) es un signal de solo lectura cuyo valor sale de otro
 a10-computed
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `computed(() => …)` | Deriva un valor de otros signals y se recalcula solo | Habría que actualizar el total cada vez |
-| Solo lectura | No tiene `set`: nadie puede ponerle un valor equivocado | El total podría quedar distinto de la cantidad |
-| Memoria del resultado | Solo recalcula si cambió algo de lo que lee | Se recalcularía en cada revisión |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un total calculado**
 
 El total sale del precio por la cantidad, y se recalcula solo.
@@ -590,17 +534,6 @@ Un **effect** (efecto) es una función que Angular ejecuta una vez al empezar y 
 a10-effect
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `effect(() => …)` | Corre cuando cambia un signal que lee | No habría forma de reaccionar con efectos externos |
-| Leer el signal dentro | Así el effect sabe de qué depende | Si no lee nada, corre una vez y nunca más |
-| Uso correcto: algo externo | Consola, `localStorage`, servidor | Usado para copiar valores crea errores difíciles |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Escribir en la consola en cada cambio**
 
 Un effect que anota la cantidad cada vez que cambia.
@@ -699,17 +632,6 @@ Un effect que copia un signal en otro funciona, pero es una trampa: el dato copi
 ```animacion
 a10-effect-mal
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Valor derivado con `effect` + `set` | Copia un valor en otro signal | Alguien puede escribir el copiado y desincronizarlo |
-| `computed` en su lugar | El valor derivado no se puede escribir | — |
-| Regla práctica | `computed` para calcular; `effect` para hablar con el exterior | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El total copiado con un effect (así no)**
 
@@ -814,17 +736,6 @@ Hay dos errores típicos. El primero es escribir `{{ cantidad }}` sin paréntesi
 ```animacion
 a10-mutar
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Paréntesis al leer | `cantidad()` entrega el número | Sin ellos se ve el texto de la función en la página |
-| `push` modifica la lista por dentro | El signal sigue guardando la misma lista | Angular no repinta |
-| `update` con lista nueva | Crea otra lista y el signal avisa | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Olvidar los paréntesis**
 
@@ -949,8 +860,6 @@ Ahora el signal recibe un arreglo nuevo, avisa, y el computed cuenta 2.
 **Si no ves eso:** en el paso 3 el número sí sube con `push` → estás viendo el ejemplo 3 porque no guardaste el cambio; revisa que `agregar()` diga `this.carrito().push('Pan de bono')`. Con `update` la terminal marca un error de tipos → escribiste `lista.push(…)`, que devuelve un número; `update` debe devolver un arreglo nuevo: `[...lista, 'Pan de bono']`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng10-leer

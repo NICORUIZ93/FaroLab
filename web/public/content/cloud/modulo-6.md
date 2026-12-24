@@ -60,17 +60,6 @@ fl06-secretos
 
 ![Captura real: se crea el secreto tienda/db con un JSON, se lee completo y se extrae el campo usuario con jq](./figures/m06-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Secreto | Guarda el valor cifrado, fuera del código | La contraseña vive en el repositorio |
-| Nombre jerárquico | Agrupa secretos (`tienda/db`, `tienda/api`) | Cientos de secretos sin orden |
-| JSON dentro del secreto | Reúne varios campos relacionados | Un secreto por cada dato suelto |
-| `get-secret-value` | Entrega el valor a quien tiene permiso | Tu programa no puede usar el secreto |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear un secreto**
 
 ```bash
@@ -151,17 +140,6 @@ fl06-versiones
 
 ![Captura real: put-secret-value crea una versión nueva, la anterior queda como AWSPREVIOUS y se recupera con version-stage](./figures/m06-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Versiones | Conservan los valores anteriores | Un error al cambiar la clave no tiene vuelta atrás |
-| `AWSCURRENT` / `AWSPREVIOUS` | Señalan la vigente y la anterior | Habría que llevar tú la cuenta de cuál es cuál |
-| Ventana de recuperación | Da tiempo a arrepentirse de un borrado | Un borrado accidental es definitivo |
-| `force-delete` | Borrado inmediato y sin vuelta atrás | Los secretos viejos ocuparían el nombre 7 días |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Cambiar el valor (nueva versión)**
 
 ```bash
@@ -223,9 +201,9 @@ Con `--force-delete-without-recovery` desaparece al instante y no hay `restore`.
 
 #### Comprueba que funciona
 
-1. Crea un secreto, cámbialo dos veces con `put-secret-value` y comprueba con `list-secret-version-ids` cuántas versiones quedan.
-2. Lee el valor con `--version-stage AWSPREVIOUS` y comprueba que es el del cambio anterior.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas leer un secreto que está en ventana de recuperación. Responde con un error que dice que el secreto está marcado para borrado. Compruébalo y luego recupéralo con `restore-secret`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si intentas leer un secreto que está en ventana de recuperación. Responde con un error que dice que el secreto está marcado para borrado. Compruébalo y luego recupéralo con `restore-secret`.
 
 **Si no ves eso:** si `restore-secret` no encuentra el secreto, quizá lo borraste con `--force-delete-without-recovery` (irrecuperable); si `put-secret-value` dice `ResourceNotFoundException`, el secreto no existe: créalo primero con `create-secret`.
 
@@ -252,17 +230,6 @@ fl06-parametros
 ```
 
 ![Captura real: tres parámetros jerárquicos, lectura por ruta y un SecureString que solo se lee en claro con with-decryption](./figures/m06-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Nombre jerárquico | Agrupa por aplicación y entorno | Una lista plana imposible de mantener |
-| `get-parameters-by-path` | Lee un grupo entero en una llamada | Una llamada por cada parámetro |
-| `SecureString` | Cifra los valores sensibles | La contraseña se guarda en texto plano |
-| `--with-decryption` | Pide el valor en claro (con permiso) | Recibes el texto cifrado |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Guardar y leer un parámetro**
 
@@ -330,9 +297,10 @@ ParameterNotFound
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `/miapp/dev/db_host` y `/miapp/prod/db_host` con valores distintos.
-2. Lee solo los del entorno `dev` con `get-parameters-by-path`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si guardas otra vez un parámetro que ya existe sin `--overwrite`. SSM responde `ParameterAlreadyExists`. Con `--overwrite` sí lo actualiza (tema 4).
+2. **Rompe y comprueba · 2 min:** predice qué pasa si guardas otra vez un parámetro que ya existe sin `--overwrite`. SSM responde `ParameterAlreadyExists`. Con `--overwrite` sí lo actualiza (tema 4).
 
 **Si no ves eso:** si `get-parameters-by-path` no devuelve nada, el prefijo debe empezar con `/` y coincidir con el nivel exacto (sin `--recursive` solo ve un nivel); si `get-parameter` de un `SecureString` devuelve algo ilegible, falta `--with-decryption`.
 
@@ -357,17 +325,6 @@ fl06-aplicacion
 ```
 
 ![Captura real: el script arranque.sh lee la URL y el timeout de SSM y el usuario del secreto, sin ningún valor escrito en el script](./figures/m06-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Nombres en el código, valores en la nube | El repositorio no filtra nada | Un `git push` publica la contraseña |
-| Lectura al arrancar | La configuración puede cambiar sin recompilar | Cada cambio exige publicar de nuevo |
-| `--overwrite` y versiones | Historial y vuelta atrás de la configuración | Un valor mal puesto no se puede recuperar |
-| Permiso del rol | Solo quien debe, lee | Cualquiera con el código lee los secretos |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dejar listo el entorno**
 
@@ -443,18 +400,15 @@ El historial guarda cada versión. Con `nombre:1` lees el valor original: si el 
 
 #### Comprueba que funciona
 
-1. Escribe tu propio `arranque.sh` que lea un parámetro y un campo de un secreto.
-2. Cambia el parámetro con `--overwrite` y comprueba que el script usa el nuevo valor sin editarlo.
-3. **Rompe y comprueba · 2 min:** predice qué hace el script si el entorno no existe (`bash arranque.sh qa`). Se detiene al leer `/web/qa/url` con `ParameterNotFound`, gracias a la línea `set -e` del script. Un buen arranque debe fallar **pronto y claro** si falta configuración, en lugar de continuar con valores vacíos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué hace el script si el entorno no existe (`bash arranque.sh qa`). Se detiene al leer `/web/qa/url` con `ParameterNotFound`, gracias a la línea `set -e` del script. Un buen arranque debe fallar **pronto y claro** si falta configuración, en lugar de continuar con valores vacíos.
 
 **Si no ves eso:** si el script imprime `url=` vacío, la ruta del parámetro no coincide (revisa con `get-parameters-by-path`); si `jq` falla, el secreto no es un JSON o el campo no existe; si el script dice `command not found`, ejecútalo con `bash arranque.sh` (no con `./arranque.sh`) o dale permiso con `chmod +x`.
 
 **Para ir más allá:** [Guía de Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) · [Versiones de un secreto](https://docs.aws.amazon.com/secretsmanager/latest/userguide/getting-started.html) · [Guía de Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) · [Secrets Manager frente a Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl6-secrets

@@ -51,7 +51,6 @@ render:         <ul><li>Ana</li><li>Luis</li></ul>
 
 React Query pasa de cargando a datos sin que escribas useState + useEffect ni las banderas a mano.
 
-
 #### Comprueba que funciona
 
 La consulta pasó de `isLoading` (spinner) a `data` (la lista) sin que escribieras el `useState` + `useEffect` + tres banderas a mano. React Query manejó la carga, el error y el resultado. Y como cachea por `['pedidos']`, si otra pantalla pide lo mismo no vuelve a golpear el servidor: reusa la caché.
@@ -91,8 +90,6 @@ Tras crear un pedido, `onSuccess` invalida la query `['pedidos']`: React Query l
 En el **Módulo 9** cierras el curso: optimización de re-renders, testing y el proyecto final que junta componentes, estado, efectos, Context, React Query, Redux y rutas.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re8-usequery

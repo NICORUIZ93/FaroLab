@@ -31,14 +31,6 @@ flowchart LR
   API -->|"valido: true"| Ack["completePurchase (acknowledge)"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `purchaseStream` desde el arranque | Captura compras pendientes o restauradas tras reiniciar la app | Pagos diferidos en efectivo o 3D Secure quedan sin entregar |
-| `enum EstadoCompra` | Separa `verificando`, `completada` y `rechazada` sin booleanos ambiguos | La UI muestra acceso activo antes de validar el recibo |
-| `ReciboCompra` inmutable | Agrupa `compraId`, `productoId`, `tokenRecibo` y estado en un contrato único | Datos sueltos dificultan auditar reintentos y restauraciones |
-
 **Modelo base en `lib/features/membresia/data/servicio_compras.dart`:**
 
 ```dart
@@ -72,8 +64,9 @@ No issues found! (ran in 3.8s)
 
 #### Comprueba que funciona
 
-1. Crea `lib/features/membresia/data/servicio_compras.dart` dentro de `~/labs/flutter/aurora-app/aurora_app` con `EstadoCompra` y `ReciboCompra` y confirma `No issues found!` con `flutter analyze`.
-2. **Rompe y comprueba · 2 min:** omite `EstadoCompra.verificando` o usa un `bool` único en lugar de `EstadoCompra` y anota por qué no podrías distinguir un pago en validación de uno rechazado por el backend.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** omite `EstadoCompra.verificando` o usa un `bool` único en lugar de `EstadoCompra` y anota por qué no podrías distinguir un pago en validación de uno rechazado por el backend.
 
 ---
 
@@ -90,14 +83,6 @@ Además, Apple exige un flujo explícito de **`restaurarCompras`** para usuarios
 ```animacion
 fl16-complete-purchase
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `_comprasConfirmadasTienda` | Registra cada `compraId` confirmada tras aprobarse en servidor | Google Play revierte el cobro a los 3 días por falta de *acknowledge* |
-| `Set.unmodifiable` en el getter | Permite auditar confirmaciones en UI y tests sin mutar el estado interno | Cualquier capa externa podría falsear compras confirmadas |
-| `restaurarCompras(historial)` | Reprocesa compras previas de tienda al cambiar de dispositivo | Rechazo directo en App Store Review por incumplir restauración |
 
 **Confirmación de tienda y restauración en `ServicioCompras`:**
 
@@ -154,14 +139,6 @@ En `ServicioCompras.procesarCompra`, `aurora_app` envía `compraId`, `productoId
 ```animacion
 fl16-verificacion-servidor
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `POST /api/recibos/verificar` | Valida el `tokenRecibo` fuera del teléfono contra Google/Apple API | Usuarios con dispositivo alterado desbloquean Aurora Club gratis |
-| Guard `if (!valido)` temprano | Retorna `EstadoCompra.rechazada` sin activar membresía ni confirmar tienda | Un recibo falso quedaría marcado como confirmado |
-| `HttpServer.bind` loopback en test | Simula respuestas reales JSON (`valido: true/false`) sobre TCP local sin internet | Pruebas frágiles dependientes de red externa o sin probar serialización |
 
 **Verificación en backend dentro de `lib/features/membresia/data/servicio_compras.dart`:**
 
@@ -230,13 +207,6 @@ Mientras `procesarCompra` valida el recibo, deshabilita los botones de acción p
 fl16-pantalla-suscripcion
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `precioLocalizado` desde tienda | Muestra el importe exacto en la moneda del usuario | Diferencias entre tu texto y la hoja de pago provocan rechazo en revisión |
-| `onPressed: cargando ? null : ...` | Bloquea doble pulsación mientras `EstadoCompra.verificando` espera al servidor | El usuario dispara dos intentos seguidos sobre el mismo producto |
-| Botón visible `Restaurar compras` | Exigencia obligatoria de Apple para recuperar suscripciones activas | Rechazo automático en App Store Review |
 
 <details>
 <summary>Red de seguridad: lib/features/membresia/data/servicio_compras.dart y test/aurora_m16_compras_test.dart completos</summary>
@@ -379,14 +349,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m16_compras_
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m16_compras_test.dart --reporter expanded` y verifica `00:00 +1: All tests passed!`.
-2. **Prueba en caliente · 2 min:** corre `flutter run -d macos` en modo Debug y revisa en **Flutter DevTools → Logging** la traza completa desde `purchaseStream` hasta `completePurchase` antes de activar la membresía.
-3. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** corre `flutter run -d macos` en modo Debug y revisa en **Flutter DevTools → Logging** la traza completa desde `purchaseStream` hasta `completePurchase` antes de activar la membresía.
+2. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl16-verify

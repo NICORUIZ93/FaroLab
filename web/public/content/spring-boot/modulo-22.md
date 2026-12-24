@@ -35,8 +35,6 @@ flowchart LR
 sb17-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Generar el proyecto con Spring Modulith**
 
 Las dependencias son `web`, `modulith`, `jdbc` y `h2` (estas dos dan un manejador de transacciones, que los eventos del tema 4 necesitan).
@@ -208,9 +206,10 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista su carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
-2. Abre `build.gradle.kts` después de ajustarlo como en el ejemplo. Debes ver: `spring-modulith-starter-core`, `spring-modulith-events-api` y `spring-modulith-starter-test`.
-3. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
+2. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
 
 **Si no ves eso:** falta `spring-modulith-events-api` → agrégala a mano; start.spring.io no la incluye y la necesitas en el tema 4. Gradle no resuelve las versiones de Modulith → falta el bloque `mavenBom(...spring-modulith-bom...)` que trae el archivo generado; no lo borres.
 
@@ -229,8 +228,6 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 ```animacion
 sb17-modulos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Imprimir los módulos**
 
@@ -304,8 +301,7 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 
 #### Comprueba que funciona
 
-1. Guarda `ModulosTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `# Notificacion` con `Base package: co.reparto.api.notificacion` y `# Pedido` con `Base package: co.reparto.api.pedido`.
-2. Mira los beans de `Pedido`. Debes ver: `o ….PedidoController` y `+ ….PedidoService`, y al final `ModulosTest > mostrarModulos() PASSED`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
 
@@ -324,8 +320,6 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 ```animacion
 sb17-verify
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las reglas se cumplen**
 
@@ -443,9 +437,10 @@ Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido ->
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega la prueba con `modulos.verify()` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `ModulosTest > verificarModulos() PASSED`.
 2. Cambia `Notificador` para recibir el `Pedido` y `PedidoService` para mandárselo, y ejecuta otra vez. Debes ver: `verificarModulos() FAILED` y `Cycle detected: Slice notificacion ->`, con `Slice pedido` en la lista.
-3. Mira las líneas siguientes. Debes ver: `Method <co.reparto.api.notificacion.Notificador.avisar(co.reparto.api.pedido.Pedido, java.lang.String)> has parameter of type <co.reparto.api.pedido.Pedido>`: la línea exacta que causa el ciclo.
 
 **Si no ves eso:** `verify()` pasa con el ciclo → ejecutaste sin compilar los cambios (no guardaste `Notificador`), o el `Pedido` que usaste no es el de `co.reparto.api.pedido`. Si no compila → el `PedidoService` aún llama a `avisar` con dos textos; usa la versión del Ejemplo 2.
 
@@ -464,8 +459,6 @@ Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido ->
 ```animacion
 sb17-eventos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Publicar y escuchar PedidoCreado**
 
@@ -633,9 +626,7 @@ BUILD SUCCESSFUL in 28s
 
 #### Comprueba que funciona
 
-1. Guarda `Notificador`, `PedidoCreado`, el nuevo `PedidoService` y `AvisoDePedidos`, y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `verificarModulos() PASSED`.
-2. Arranca con `./gradlew bootRun` y crea el pedido de Ana Gómez. Debes ver: `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20"}` y en el log `Pedido 1 creado` seguido de `Aviso para Ana Gómez: Tu pedido 1 fue creado`.
-3. Guarda `PedidoModuloTest.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoModuloTest`. Debes ver: `mode STANDALONE`, `crearPublicaPedidoCreado(Scenario) PASSED` y ninguna línea `Aviso`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
 
@@ -654,8 +645,6 @@ BUILD SUCCESSFUL in 28s
 ```animacion
 sb17-docker-capas
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Las capas del jar**
 
@@ -774,9 +763,9 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew bootJar` y luego `java -Djarmode=tools -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar list-layers`. Debes ver: `dependencies`, `spring-boot-loader`, `snapshot-dependencies` y `application`.
-2. Guarda el `Dockerfile` en la raíz, ejecuta `docker build --progress=plain -t reparto-api:1 .` y después `docker run -d --name reparto-api -p 8080:8080 reparto-api:1`. Crea el pedido de Luis Peña. Debes ver: `{"id":1,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}` y en `docker logs reparto-api` la línea `Aviso para Luis Peña: Tu pedido 1 fue creado`.
-3. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
 
 **Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
 
@@ -795,8 +784,6 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 ```animacion
 sb17-cds
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Entrenar y comparar en tu computador**
 
@@ -880,9 +867,9 @@ cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
 
 #### Comprueba que funciona
 
-1. Extrae el jar con `extract --destination application` y lista `application`. Debes ver: `lib` y `reparto-api-0.0.1-SNAPSHOT.jar`.
-2. Haz la corrida de entrenamiento con `-XX:ArchiveClassesAtExit=application.jsa` y ejecuta `ls -lh application.jsa`. Debes ver: el archivo `application.jsa` (en el ejemplo, de `35M`); las líneas `[warning][cds] Skipping` son normales.
-3. Agrega la línea `RUN` y el `ENTRYPOINT` nuevos al `Dockerfile` y construye `reparto-api:cds`. Debes ver: `RUN java -XX:ArchiveClassesAtExit=application.jsa` y `naming to docker.io/library/reparto-api:cds done`. Con el ciclo `for` del ejemplo, las líneas `cds:` deben decir `Started RepartoApiApplication in` menos segundos que las `1:`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega la línea `RUN` y el `ENTRYPOINT` nuevos al `Dockerfile` y construye `reparto-api:cds`. Debes ver: `RUN java -XX:ArchiveClassesAtExit=application.jsa` y `naming to docker.io/library/reparto-api:cds done`. Con el ciclo `for` del ejemplo, las líneas `cds:` deben decir `Started RepartoApiApplication in` menos segundos que las `1:`.
 
 **Si no ves eso:** no se crea `application.jsa` → ejecutaste el jar original de `build/libs` y no el extraído en `application/`. Con `-XX:SharedArchiveFile` sale una advertencia de que el archivo no coincide → volviste a construir el jar después del entrenamiento; repite la extracción y el entrenamiento.
 
@@ -901,8 +888,6 @@ cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
 ```animacion
 sb17-error-interna
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · notificacion usa pedido.internal**
 
@@ -1111,16 +1096,13 @@ Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con ev
 
 #### Comprueba que funciona
 
-1. Guarda `CalculadoraDeTarifa` en `pedido/internal`, úsala desde `AvisoDePedidos` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest.verificarModulos`. Debes ver: `verificarModulos() FAILED` y `Module 'notificacion' depends on non-exposed type co.reparto.api.pedido.internal.CalculadoraDeTarifa within module 'pedido'!`.
-2. Aplica el arreglo: la tarifa viaja en `PedidoCreado`, `AvisoDePedidos` ya no usa la calculadora y `PedidoModuloTest` llama `crear` con el peso. Ejecuta `./gradlew test`. Debes ver: `verificarModulos() PASSED`, `crearPublicaPedidoCreado(Scenario) PASSED` y `BUILD SUCCESSFUL`.
-3. Arranca y crea el pedido de Marta Ríos con `"pesoKg":3`. Debes ver: `Aviso para Marta Ríos: Tu pedido 1 fue creado. Tarifa: $11000`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Aplica el arreglo: la tarifa viaja en `PedidoCreado`, `AvisoDePedidos` ya no usa la calculadora y `PedidoModuloTest` llama `crear` con el peso. Ejecuta `./gradlew test`. Debes ver: `verificarModulos() PASSED`, `crearPublicaPedidoCreado(Scenario) PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue el error de `non-exposed type` → quedó un `import co.reparto.api.pedido.internal…` en `AvisoDePedidos`; bórralo. No compila `PedidoModuloTest` → la llamada a `crear` aún tiene dos argumentos; agrega el peso (`2`).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb22-modulith

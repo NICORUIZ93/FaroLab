@@ -31,16 +31,6 @@ km08-statefulset
 
 ![Captura real: el StatefulSet aurora-nodo crea sus Pods -0, -1 y -2 en orden, cada uno resuelve su propio nombre DNS a través del Service headless y responde con su identidad](./figures/m08-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `serviceName` + Service headless | Cada Pod tiene un nombre DNS fijo | Los miembros no se encuentran entre sí |
-| Nombres `-0`, `-1`, `-2` | Identidad que sobrevive al reemplazo | No sabes cuál era el primario tras un reinicio |
-| Creación en orden | El `-0` (normalmente el primario) arranca primero | Las réplicas arrancan sin primario al que unirse |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un StatefulSet de tres nodos**
 
 `estado/nodos.yaml`
@@ -167,16 +157,6 @@ km08-discos
 ```
 
 ![Captura real: el StatefulSet crea un PVC por Pod, el archivo escrito por aurora-cuaderno-1 sigue ahí después de borrarlo, y al reducir a 1 y volver a 2 el Pod -1 recupera su disco](./figures/m08-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `volumeClaimTemplates` | Un PVC propio por cada Pod | Todos los Pods escriben en el mismo disco |
-| Pareja Pod–PVC estable | El reemplazo recupera sus datos | Una réplica arranca con datos de otra |
-| `persistentVolumeClaimRetentionPolicy` | Decide si los discos sobreviven al reducir | Discos huérfanos acumulados o datos borrados sin querer |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un StatefulSet con disco por Pod**
 
@@ -305,16 +285,6 @@ km08-postgres
 ```
 
 ![Captura real: aurora-db-0 pasa la readiness con pg_isready, un cliente crea la tabla productos e inserta tres filas, y tras borrar el Pod la consulta devuelve las mismas tres filas](./figures/m08-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `secretKeyRef` para la contraseña | La contraseña no está en el manifiesto | La contraseña queda en Git |
-| `volumeClaimTemplates` en `/var/lib/postgresql` | Los datos sobreviven al Pod | Cada reinicio crea una base de datos vacía |
-| `readinessProbe` con `pg_isready` | Conexiones solo cuando la base acepta clientes | La API se conecta durante el arranque y falla |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La base de datos**
 
@@ -470,17 +440,6 @@ km08-actualizar
 
 ![Captura real: con partition 2 solo aurora-nodo-2 pasa a nginx 1.29, y al bajar la partición a 0 el rollout actualiza los demás de uno en uno, esperando que cada uno esté listo](./figures/m08-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Orden inverso | El `-0` (primario) se actualiza el último | El primario se reinicia primero y las réplicas pierden su referencia |
-| `partition` | Probar la versión nueva en un solo miembro | Una versión mala llega a todos los miembros |
-| `OnDelete` | Tú decides cuándo se actualiza cada Pod | Actualizaciones automáticas en el peor momento |
-| `Parallel` | Arranque rápido cuando el orden no importa | Esperas innecesarias en clústeres grandes |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Actualizar solo el último Pod (canary)**
 
 ```bash
@@ -575,10 +534,7 @@ Los tres Pods nacieron en el mismo segundo (o casi): no hubo espera entre uno y 
 
 **Para ir más allá:** [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) · [Aplicación con estado: tutorial](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres) · [CloudNativePG](https://cloudnative-pg.io/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s8-statefulset

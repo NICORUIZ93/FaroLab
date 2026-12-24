@@ -36,14 +36,6 @@ Antes de programar, instala **JDK 25 LTS (Eclipse Temurin)** según tu sistema o
 j00-primer-saludo
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Nombre `Hola.java` igual a `class Hola` | Permite al compilador ubicar cada clase pública sin ambigüedad | `javac` rechaza el archivo antes de ejecutar |
-| `public static void main(String[] args)` | Punto de entrada estándar donde la JVM empieza a ejecutar | `java Hola` falla porque no encuentra por dónde arrancar |
-| `System.out.println(...)` | Imprime texto en la salida estándar y añade salto de línea | El programa corre en silencio y no ves ningún resultado |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -76,9 +68,10 @@ Hola, bienvenido a Tienda Aurora
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `java --version` y `javac --version` en tu terminal. **Debes ver:** versión `25` (o `21+`) sin mensajes de comando no encontrado.
-2. Compila y corre `Hola.java` con `javac Hola.java && java Hola`. **Debes ver:** `Hola, bienvenido a Tienda Aurora`.
-3. **Si no ves eso:** cierra y vuelve a abrir la terminal tras instalar Temurin para recargar la variable `PATH`.
+2. **Si no ves eso:** cierra y vuelve a abrir la terminal tras instalar Temurin para recargar la variable `PATH`.
 
 ---
 
@@ -127,9 +120,10 @@ Total: 4470 centavos | Envío gratis: true
 
 #### Comprueba que funciona
 
-1. Ejecuta `javac Variables.java && java Variables`. **Debes ver:** `Total: 4470 centavos | Envío gratis: true`.
-2. Cambia `cantidad = 2;` y vuelve a compilar y ejecutar. **Debes ver:** `Total: 2980 centavos | Envío gratis: false`.
-3. **Si no ves eso:** recuerda volver a ejecutar `javac Variables.java` después de cada edición antes de correr `java Variables`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `cantidad = 2;` y vuelve a compilar y ejecutar. **Debes ver:** `Total: 2980 centavos | Envío gratis: false`.
+2. **Si no ves eso:** recuerda volver a ejecutar `javac Variables.java` después de cada edición antes de correr `java Variables`.
 
 ---
 
@@ -180,9 +174,9 @@ Texto limpio: [CAFÉ] | ¿Igual a CAFÉ?: true
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DineroYTexto.java`. **Debes ver:** `0.30000000000000004` con `double` frente a `30 centavos` exactos con `long`.
-2. Comprueba que `limpio.equals("CAFÉ")` imprime `true` gracias a `.trim().toUpperCase()`.
-3. **Si no ves eso:** revisa que el archivo esté guardado en codificación UTF-8 para conservar tildes como `É`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Si no ves eso:** revisa que el archivo esté guardado en codificación UTF-8 para conservar tildes como `É`.
 
 ---
 
@@ -243,9 +237,10 @@ Zona: SUR | Envío: 500 | Total: 4700
 
 #### Comprueba que funciona
 
-1. Ejecuta `Decisiones.java` con `zona = "SUR"` y `subtotal = 4200L`. **Debes ver:** `Envío: 500 | Total: 4700`.
-2. Cambia `subtotal = 5500L;` y re-ejecuta. **Debes ver:** `Envío: 0 | Total: 5500`.
-3. **Si no ves eso:** revisa que la rama `default -> 800L;` termine con punto y coma después de la llave de cierre `};` del `switch`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `subtotal = 5500L;` y re-ejecuta. **Debes ver:** `Envío: 0 | Total: 5500`.
+2. **Si no ves eso:** revisa que la rama `default -> 800L;` termine con punto y coma después de la llave de cierre `};` del `switch`.
 
 ---
 
@@ -310,9 +305,10 @@ Total con 10% dto: $44.82
 
 #### Comprueba que funciona
 
-1. Compila y corre `BuclesYMetodos.java`. **Debes ver:** `Subtotal: $49.80` y `Total con 10% dto: $44.82`.
-2. Agrega un cuarto precio `1020L` al arreglo `precios` y vuelve a ejecutar sin tocar ningún método. **Debes ver:** `Subtotal: $60.00` y `Total con 10% dto: $54.00`.
-3. **Si no ves eso:** revisa que `precios` use el sufijo `L` en los literales `long`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega un cuarto precio `1020L` al arreglo `precios` y vuelve a ejecutar sin tocar ningún método. **Debes ver:** `Subtotal: $60.00` y `Total con 10% dto: $54.00`.
+2. **Si no ves eso:** revisa que `precios` use el sufijo `L` en los literales `long`.
 
 ---
 
@@ -361,18 +357,17 @@ Copia modificada: [MODIFICADO, Taza Pro, Filtro V60]
 
 #### Comprueba que funciona
 
-1. Compila y corre `ArreglosSeguros.java`. **Debes ver:** `Original intacto: [Café 500g, Taza Pro, Filtro V60]` mientras `copia` muestra `MODIFICADO`.
-2. Comprueba que la última posición válida de un arreglo de 3 elementos es el índice `2` (`originales.length - 1`).
-3. **Si no ves eso:** confirma el `import java.util.Arrays;` en la primera línea del archivo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Comprueba que la última posición válida de un arreglo de 3 elementos es el índice `2` (`originales.length - 1`).
+2. **Si no ves eso:** confirma el `import java.util.Arrays;` en la primera línea del archivo.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si cambias `Arrays.copyOf(originales, originales.length)` por `String[] copia = originales;` y luego ejecutas `copia[0] = "MODIFICADO";`, ¿qué imprimirá `Original intacto`?
-2. **Comprueba:** haz el cambio, compila y ejecuta; verás que `originales[0]` también cambió a `MODIFICADO` porque compartían referencia en memoria. Restaura `Arrays.copyOf(...)` para proteger el arreglo original.
+3. **Predice:** si cambias `Arrays.copyOf(originales, originales.length)` por `String[] copia = originales;` y luego ejecutas `copia[0] = "MODIFICADO";`, ¿qué imprimirá `Original intacto`?
+4. **Comprueba:** haz el cambio, compila y ejecuta; verás que `originales[0]` también cambió a `MODIFICADO` porque compartían referencia en memoria. Restaura `Arrays.copyOf(...)` para proteger el arreglo original.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv0-indice

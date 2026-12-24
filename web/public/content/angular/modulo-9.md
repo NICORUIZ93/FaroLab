@@ -26,17 +26,6 @@ a09-ngoninit
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Pan de bono · Almojábana»](./figures/m09-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ngOnInit()` | Corre una vez, cuando los inputs ya tienen su valor | En el constructor los inputs aún no se pueden leer |
-| `implements OnInit` | Hace que TypeScript revise que el método exista con el nombre exacto | Un error de escritura deja el método sin ejecutarse |
-| `console.log` | Muestra en F12 cuándo corre cada cosa | No se ve el orden real |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Escribir en la consola al arrancar**
 
 Un `Producto` que, al arrancar, escribe su nombre en la consola. App pone dos. Crea el hijo con `ng g c producto`.
@@ -134,10 +123,9 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng g c producto`, copia los cuatro archivos del ejemplo 1 y abre la consola con F12. Debes ver: `Listo: Pan de bono` y `Listo: Almojábana`.
-2. Copia el `producto.ts` del ejemplo 2 y recarga con F5. Debes ver, en este orden: `Creando un producto`, `Creando un producto`, `Listo: Pan de bono` y `Listo: Almojábana`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en `producto.ts` escribe `ngOnInt()` (sin la i) y ejecuta `ng build`. Debes ver: `TS2420: Class 'Producto' incorrectly implements interface 'OnInit'.` Gracias a `implements OnInit`, el error de escritura sale al compilar. Corrige el nombre y compila.
+1. **Rompe y comprueba · 2 min:** en `producto.ts` escribe `ngOnInt()` (sin la i) y ejecuta `ng build`. Debes ver: `TS2420: Class 'Producto' incorrectly implements interface 'OnInit'.` Gracias a `implements OnInit`, el error de escritura sale al compilar. Corrige el nombre y compila.
 
 **Si no ves eso:** la consola no muestra nada → estás en otra pestaña de F12; abre **Console**. Sale la página pero nunca el `Listo` → escribiste mal el método (por ejemplo `ngOninit`); con `implements OnInit` la terminal te marca el nombre equivocado.
 
@@ -152,17 +140,6 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 ```animacion
 a09-ngondestroy
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ngOnDestroy()` | Corre justo antes de quitar el componente | Lo que el componente dejó corriendo sigue vivo |
-| `clearInterval` | Detiene el reloj | El reloj sigue contando aunque la oferta ya no esté |
-| `implements OnDestroy` | Solo ayuda a TypeScript; Angular llama el método por su nombre | Quitarlo no cambia qué hace, pero se pierde la revisión del nombre |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un aviso al quitar el componente**
 
@@ -338,17 +315,6 @@ La consola muestra `Quedan 59`, `Quedan 58`, `Oferta cerrada` y no cuenta más. 
 a09-destroyref
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `inject(DestroyRef)` | Da acceso al momento en que se destruye el componente | Habría que escribir `ngOnDestroy` aparte |
-| `onDestroy(() => …)` | Registra la limpieza junto al código que la necesita | La limpieza queda lejos y se olvida |
-| `takeUntilDestroyed()` | Corta un observable al destruirse el componente | La suscripción sigue viva |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El reloj con DestroyRef**
 
 La misma oferta del tema 2, sin `ngOnInit` ni `ngOnDestroy`: todo en el constructor.
@@ -485,17 +451,6 @@ Algunas tareas necesitan la página ya dibujada: poner el cursor en un campo, me
 a09-after-render
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `afterNextRender` | Corre una vez, cuando el DOM ya está dibujado | En el constructor el elemento todavía no existe |
-| `afterEveryRender` | Corre después de cada actualización de la vista | Habría que vigilar los cambios a mano |
-| `#buscador` en la plantilla | Es el nombre que busca `viewChild` | `viewChild.required` falla con `NG0951` |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El cursor en el buscador al abrir**
 
 Apenas se dibuja la página, el cursor queda dentro del buscador.
@@ -629,17 +584,6 @@ Al abrir la aplicación, el navegador descarga su código. `@defer { … }` es u
 a09-defer
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@defer { … }` | Separa ese contenido en otro archivo y lo descarga después | Todo se descarga al abrir, aunque nadie lo vea |
-| Componente solo dentro del `@defer` | Así Angular puede separarlo | Si se usa también fuera, no se puede diferir |
-| Import del componente | Sigue haciendo falta en `imports` | La plantilla no reconoce la etiqueta: `NG8001` |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Los comentarios, en un trozo aparte**
 
 Un componente `Comentarios` (créalo con `ng g c comentarios`) que App carga con `@defer`.
@@ -760,17 +704,6 @@ El **disparador** (trigger) dice cuándo se carga el bloque. Los más usados: `o
 ```animacion
 a09-defer-disparadores
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `on interaction` | Carga al tocar o enfocar el placeholder | Se cargaría aunque el usuario nunca lo pida |
-| Varios disparadores (`;`) | Gana el primero que ocurra | Habría que escoger solo uno |
-| `when condición` | Carga cuando la condición se vuelve verdadera | No habría forma de cargar según el estado de la app |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Cargar al tocar: on interaction**
 
@@ -899,17 +832,6 @@ Un `@defer` puede tener tres bloques más. `@placeholder` se ve antes de que emp
 a09-defer-loading
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `@placeholder` | Lo que se ve antes de empezar a cargar | La zona queda vacía hasta que llega el contenido |
-| `@loading (after …; minimum …)` | Aviso mientras descarga, sin parpadeos | El usuario no sabe que algo está cargando |
-| `@error` | Mensaje si la descarga falla | Sin red, la zona se queda en el placeholder sin explicación |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un aviso mientras carga**
 
 Se agrega `@loading` al ejemplo de `on interaction`. Para verlo, la red se puso lenta: medio segundo por descarga.
@@ -996,17 +918,6 @@ En tu computador: abre F12, pestaña **Network** (Red), cambia «No throttling»
 a09-defer-sin-placeholder
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `on viewport` | Carga cuando un elemento entra en la parte visible | — |
-| `@placeholder` obligatorio con `on viewport` | Es el elemento que Angular observa | Sin él no hay nada que observar y no compila |
-| Placeholder de un solo elemento | Angular observa ese elemento | Varios elementos sueltos impiden saber cuál observar |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Provocar el error**
 
 Los comentarios con `on viewport`, sin `@placeholder`.
@@ -1075,14 +986,13 @@ Como la página es corta, el placeholder ya está en pantalla al abrir, así que
 
 #### Comprueba que funciona
 
-1. Copia el `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8019: Trigger with no target can only be placed on an @defer that has a @placeholder block`.
-2. Agrega el `@placeholder` del ejemplo 2 y guarda. Debes ver: el error desaparece y, al abrir, los comentarios de Ana y Luis.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega el `@placeholder` del ejemplo 2 y guarda. Debes ver: el error desaparece y, al abrir, los comentarios de Ana y Luis.
 
 **Si no ves eso:** el error sigue → el `@placeholder` no quedó pegado a la llave de cierre del `@defer`: debe ser `} @placeholder {`. Ves arriba un error largo que empieza con `Angular compilation emit failed` → es parte del mismo problema; lee la línea `NG8019`, que dice la causa.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng9-oninit

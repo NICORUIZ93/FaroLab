@@ -14,7 +14,6 @@
 - Explicar la condición de coprimalidad.
 - Reconocer por qué no se cancela un polo inestable con un cero.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -86,8 +85,6 @@ Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-diofantica

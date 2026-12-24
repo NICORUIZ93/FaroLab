@@ -168,9 +168,9 @@ La primera línea es una entrada correcta: dice el usuario, la IP y la huella de
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver `sesión de devops` y 7 peticiones web registradas.
-2. Ejecuta el Ejemplo 3. La entrada correcta viene de `10.77.12.30` y las sospechosas de `10.77.12.66`.
-3. Rompe y comprueba: detén el registro con `docker compose exec -T servidor pkill rsyslogd`, repite `externo.sh` y cuenta las líneas de `auth.log`: no aumentan. Lo que pasó mientras no había registro no se puede recuperar. Vuelve a encenderlo con `docker compose exec -T servidor rsyslogd`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: detén el registro con `docker compose exec -T servidor pkill rsyslogd`, repite `externo.sh` y cuenta las líneas de `auth.log`: no aumentan. Lo que pasó mientras no había registro no se puede recuperar. Vuelve a encenderlo con `docker compose exec -T servidor rsyslogd`.
 
 **Si no ves eso:** si `auth.log` no existe, `rsyslog` no arrancó antes que SSH; reinicia el servicio con `docker compose restart servidor`. Si `oficina` no entra, busca `Authentication refused` en `auth.log`: SSH ignora la llave cuando otros pueden escribir en `authorized_keys`. Por eso se le pone permiso 600.
 
@@ -299,9 +299,9 @@ Con una sola ventana corta este caso pasa por «normal». La ventana larga con u
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. `10.77.12.66` debe aparecer en usuarios inexistentes y en 404, y no en entradas correctas.
-2. Ejecuta el Ejemplo 2. Debes ver `ALERTA 10.77.12.66`.
-3. Ejecuta el Ejemplo 3. La misma actividad debe salir `normal` con una ventana y `ALERTA` con la otra.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. La misma actividad debe salir `normal` con una ventana y `ALERTA` con la otra.
 
 **Si no ves eso:** si `cazar.py` no imprime nada, tu sistema escribe la fecha en el formato antiguo (`Dec 23 22:10:01`), sin año ni zona. Ubuntu 24.04 ya usa el formato nuevo; en uno anterior hay que adaptar `fromisoformat`.
 
@@ -412,9 +412,9 @@ Primero 0, después 1: la cola guardó el mensaje y lo entregó cuando `central`
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. `central` debe tener `servidor.log`, con accesos y peticiones web.
-2. Ejecuta el Ejemplo 2. El servidor debe quedar en 0 líneas y `central` debe conservarlas.
-3. Rompe y comprueba: en `conf/envio.conf` quita las opciones que empiezan por `queue.` y `action.resume`, reinicia `rsyslog`, apaga `central` y envía mensajes con `logger` mientras la vuelves a encender. En nuestra prueba llegó uno de cinco: los otros cuatro se perdieron sin ningún aviso.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: en `conf/envio.conf` quita las opciones que empiezan por `queue.` y `action.resume`, reinicia `rsyslog`, apaga `central` y envía mensajes con `logger` mientras la vuelves a encender. En nuestra prueba llegó uno de cinco: los otros cuatro se perdieron sin ningún aviso.
 
 **Si no ves eso:** si `central` no crea el archivo, revisa que `/var/log/remoto` pertenezca a `syslog`. Si faltan las peticiones web, el usuario `syslog` no puede leer los registros de `nginx`: debe estar en el grupo `adm`.
 
@@ -556,8 +556,6 @@ Un cambio de hora altera el orden aparente de los eventos. Puede ser una simple 
 **Para ir más allá:** [rsyslog](https://www.rsyslog.com/doc/) · [Eventos de seguridad de Windows](https://learn.microsoft.com/windows/security/threat-protection/auditing/security-auditing-overview) · [NIST SP 800-92, gestión de registros](https://csrc.nist.gov/pubs/sp/800/92/final) · [Hoja de referencia de registros (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy12-varlog

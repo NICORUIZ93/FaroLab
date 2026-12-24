@@ -31,14 +31,6 @@ flowchart LR
   Dark --> Ext
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ColorScheme.fromSeed` | Calcula tonos coordinados con contraste garantizado en Material 3 | Combinaciones manuales pueden quedar ilegibles en botones o chips |
-| `useMaterial3: true` | Activa geometría, elevación tonal y tipografía moderna | Varios componentes retroceden a estilos heredados inconsistentes |
-| `auroraTemaClaro()` | Centraliza el `ThemeData` en una función pura reutilizable | Dispersar estilos sueltos obliga a editar decenas de pantallas |
-
 **Esquema base Material 3 en `lib/theme/aurora_theme.dart`:**
 
 ```dart
@@ -72,8 +64,9 @@ No issues found! (ran in 3.9s)
 
 #### Comprueba que funciona
 
-1. Crea `auroraTemaClaro()` en `lib/theme/aurora_theme.dart` y verifica `No issues found!` con `flutter analyze`.
-2. **Rompe y comprueba · 2 min:** pasa `Colors.grey` como texto directo encima de `primary` fuera del `ColorScheme` y evalúa cómo cae la legibilidad respecto a `esquema.onPrimary`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** pasa `Colors.grey` como texto directo encima de `primary` fuera del `ColorScheme` y evalúa cómo cae la legibilidad respecto a `esquema.onPrimary`.
 
 ---
 
@@ -91,12 +84,8 @@ Si declaras **`darkTheme: auroraTemaOscuro()`** en `MaterialApp` y en tus widget
 fl08-tema-oscuro
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Brightness.dark` en `fromSeed` | Invierte superficies oscuras y textos claros preservando contraste | `darkTheme` seguiría brillando en blanco durante la noche |
-| `Theme.of(context).colorScheme` | Resuelve dinámicamente el color correcto según el tema activo | Colores rígidos (`Colors.black`) desaparecen sobre fondos oscuros |
+- **`Brightness.dark` en `fromSeed`:** invierte superficies oscuras y textos claros preservando contraste.
+- **`Theme.of(context).colorScheme`:** resuelve dinámicamente el color correcto según el tema activo.
 
 **Widget adaptativo leyendo del esquema activo (`lib/widgets/boton_accesible.dart`):**
 
@@ -154,13 +143,7 @@ En `flutter test`, **`tester.ensureSemantics()`** junto a **`androidTapTargetGui
 fl08-accesibilidad-semantics
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `BoxConstraints(minWidth: 48, minHeight: 48)` | Garantiza área tocable cómoda incluso en botones cortos | Falla `androidTapTargetGuideline` y provoca toques erróneos |
-| `Semantics(button: true, label: ...)` | Describe función y rol al lector de pantalla TalkBack/VoiceOver | Falla `labeledTapTargetGuideline` en controles solo-icono |
-| `semanticsHandle.dispose()` | Cierra el nodo semántico antes del chequeo final de `testWidgets` | `flutter test` lanza `A SemanticsHandle was active at the end of the test` |
+- **`semanticsHandle.dispose()`:** cierra el nodo semántico antes del chequeo final de `testWidgets`.
 
 **Archivo completo `lib/widgets/boton_accesible.dart`:**
 
@@ -211,8 +194,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m8_theme_a11y_test.dart` y confirma que pasa tanto `androidTapTargetGuideline` como `labeledTapTargetGuideline`.
-2. **Rompe y comprueba · 2 min:** cambia `minHeight: 48` por un botón fijo `SizedBox(width: 24, height: 24, child: GestureDetector(...))` y observa cómo `androidTapTargetGuideline` rechaza el botón al instante.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** cambia `minHeight: 48` por un botón fijo `SizedBox(width: 24, height: 24, child: GestureDetector(...))` y observa cómo `androidTapTargetGuideline` rechaza el botón al instante.
 
 ---
 
@@ -230,13 +214,6 @@ Subclasificando **`ThemeExtension<AuroraColoresExtension>`** con **`copyWith`** 
 fl08-theme-extension
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ThemeExtension<AuroraColoresExtension>` | Añade tokens semánticos propios dentro de `ThemeData` | Obligaría a clases globales estáticas ajenas al tema activo |
-| `@override lerp(other, t)` | Interpola colores suavemente durante la animación de cambio de tema | El color saltaría bruscamente sin transición |
-| `extensions: const [...]` | Registra los tokens específicos para modo claro y oscuro | `Theme.of(context).extension<...>()` retornaría `null` |
 
 <details>
 <summary>Red de seguridad: lib/theme/aurora_theme.dart y test/aurora_m8_theme_a11y_test.dart completos</summary>
@@ -363,16 +340,14 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m8_theme_a11y_test.dart --reporter expanded` y confirma `00:00 +1: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y pulsa el icono de luna/sol en el `AppBar` (o entra con `?tema=dark`) mientras revisas los contrastes en **Flutter DevTools**.
-3. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y pulsa el icono de luna/sol en el `AppBar` (o entra con `?tema=dark`) mientras revisas los contrastes en **Flutter DevTools**.
+2. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.
 
 ![Captura real de Tienda Aurora en modo oscuro Material 3 generado con ColorScheme.fromSeed](./figures/05-aurora-modo-oscuro-m3.png)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl8-material3

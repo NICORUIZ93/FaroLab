@@ -29,7 +29,6 @@ Las raíces del numerador son los **ceros**, las del denominador son los **polos
 - \(H(s)=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac{1}{1+RCs}\).
 - **Polo** en \(s=-1/(RC)\) (y sin ceros finitos). Con \(R=1\,\text{k}\Omega\), \(C=1\,\mu\text{F}\): polo en \(s=-1000\,\text{rad/s}\), la frecuencia de corte.
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -112,8 +111,6 @@ Un compañero olvidó las fuentes equivalentes de condición inicial \(L i_L(0^-
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-zc

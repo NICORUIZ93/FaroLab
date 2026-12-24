@@ -37,16 +37,7 @@ km01-pod
 
 ![Captura real: kubectl apply crea el Pod aurora-web, get -o wide muestra su IP y su nodo, y jsonpath lee la imagen y la fase del status](./figures/m01-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `metadata.labels` | Los demás objetos encuentran al Pod por sus etiquetas | Un Service o un Deployment no lo «ve» (capítulos 2 y 3) |
-| `containers[].name` | Identifica el contenedor dentro del Pod | La API rechaza el manifiesto |
-| `containers[].ports` | Documenta en qué puerto escucha | Nada se rompe (es informativo), pero otros no saben a dónde conectarse |
-| `status` | El estado actual que reporta Kubernetes | No sabrías si el Pod está sano sin preguntarle al nodo |
-
-Más ejemplos, de a un escalón:
+- **`metadata.labels`:** los demás objetos encuentran al Pod por sus etiquetas.
 
 **Ejemplo 1 · El manifiesto**
 
@@ -156,16 +147,6 @@ km01-ciclo
 
 ![Captura real: kubectl wait confirma que el Pod que falla entró en CrashLoopBackOff, logs --previous muestra el error del intento que murió y su código de salida 3, y el Pod de un solo trabajo termina en Completed](./figures/m01-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `restartPolicy` | Decide si un contenedor que termina se reinicia | Un trabajo que terminó bien se reiniciaría sin fin |
-| `logs --previous` | Muestra la salida del intento que murió | Solo ves el intento actual, que quizá aún no falló |
-| `lastState.terminated` | Guarda el código y el motivo de la última muerte | No sabes si fue error de la app (código) o memoria (`OOMKilled`) |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un Pod que falla al arrancar**
 
 `pods/falla.yaml`
@@ -251,9 +232,9 @@ Inventario: 3 productos
 
 #### Comprueba que funciona
 
-1. Ejecuta los tres ejemplos y anota la fase y el `STATUS` de cada Pod.
-2. Crea una copia de `falla.yaml` con `restartPolicy: Never` y aplícala: el Pod queda en `Error` sin reiniciarse.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides más memoria de la que hay. Crea un Pod con `resources: {requests: {memory: "500Gi"}}` en su contenedor: se queda en `Pending` y `kubectl describe` dice `Insufficient memory` (el scheduler no encuentra nodo). Bórralo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si pides más memoria de la que hay. Crea un Pod con `resources: {requests: {memory: "500Gi"}}` en su contenedor: se queda en `Pending` y `kubectl describe` dice `Insufficient memory` (el scheduler no encuentra nodo). Bórralo.
 
 **Si no ves eso:** si el ejemplo 1 muestra `Error` en lugar de `CrashLoopBackOff`, el kubelet está entre dos intentos; espera unos segundos y repite el `get`.
 
@@ -285,16 +266,6 @@ km01-interactuar
 ```
 
 ![Captura real: kubectl exec lee las variables TIENDA y POD_NOMBRE dentro del contenedor, kubectl cp trae el archivo de pedidos y los args reemplazan el CMD de la imagen](./figures/m01-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `env` | Configuración por variable, misma imagen en todos los entornos | Una imagen distinta por entorno |
-| `fieldRef` (Downward API) | El contenedor conoce su propio nombre, IP o nodo | Registros que no dicen qué réplica respondió |
-| `command` / `args` | Ejecutar otra cosa con la misma imagen | Hay que construir una imagen nueva para cambiar el comando |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Variables y Downward API**
 
@@ -420,16 +391,6 @@ km01-multicontenedor
 
 ![Captura real: el Pod aurora-tienda muestra 2/2 contenedores listos, el sidecar lee por localhost la página que Nginx sirve desde el volumen compartido y kubectl logs -c separa la salida de cada contenedor](./figures/m01-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `emptyDir` | Carpeta compartida entre los contenedores del Pod | Cada contenedor ve su propio sistema de archivos aislado |
-| `volumeMounts` en cada contenedor | Cada uno decide dónde ve el volumen | El volumen existe pero ningún contenedor lo usa |
-| `-c <contenedor>` | Elegir contenedor en `logs` y `exec` | `kubectl` usa el primero o pide que elijas |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Nginx con un sidecar que genera el contenido**
 
 `pods/tienda.yaml`
@@ -521,10 +482,7 @@ Sin `-c`, `kubectl logs` usa el contenedor marcado como predeterminado (el prime
 
 **Para ir más allá:** [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) · [Ciclo de vida de un Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [Pods con varios contenedores](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s1-pod

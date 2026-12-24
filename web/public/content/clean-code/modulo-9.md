@@ -32,8 +32,6 @@ flowchart LR
 cc09-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El archivo donde vas a trabajar**
 
 Crea una carpeta `hexagonal` y, dentro, el archivo `Reparto.java`. Todo el capítulo vive en este único archivo.
@@ -80,8 +78,6 @@ Si ves el mensaje, Java 25 ejecuta el archivo directamente, sin compilar aparte 
 ```animacion
 cc09-regla
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La regla en un método**
 
@@ -182,8 +178,6 @@ El constructor compacto del record (`Pedido { ... }`) revisa el peso antes de cr
 ```animacion
 cc09-puerto-salida
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El puerto y un adaptador en memoria**
 
@@ -297,8 +291,6 @@ Una interfaz es un enchufe sin cables: dice qué se puede hacer, pero no lo hace
 ```animacion
 cc09-puerto-entrada
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El caso de uso Crear pedido**
 
@@ -523,11 +515,9 @@ La regla del peso se revisa en `Pedido`, aunque el pedido llegó por el servicio
 
 #### Comprueba que funciona
 
-1. Reemplaza el contenido por el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
-2. Reemplaza por el ejemplo 2, con el pedido de 51 kg en medio, y ejecuta. Debes ver: `Luis Peña: rechazado. El peso debe estar entre 1 y 50 kg: 51`, `Marta Ríos paga $21000` y `Guardados: 2`. El rechazado no se guardó y los demás siguieron.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el programa se detiene con la traza de `IllegalArgumentException` en vez del mensaje «rechazado», falta el `try/catch` alrededor de la llamada a `crear` en el `main`. Si sale `Guardados: 3`, el servicio guarda antes de crear el `Pedido` → primero se crea el pedido (que valida) y después se guarda.
-
 
 ### Tema 5: Cambiar el adaptador sin tocar las reglas · Intermedio · 15 min
 
@@ -544,8 +534,6 @@ La regla del peso se revisa en `Pedido`, aunque el pedido llegó por el servicio
 ```animacion
 cc09-cambiar-adaptador
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · De memoria a un archivo de texto**
 
@@ -708,7 +696,6 @@ La primera ejecución imprime lo mismo que el tema 4. `Pedido`, `PedidoService` 
 
 **Si no ves eso:** si en el paso 1 sale `Guardados: 4` o más, `pedidos.txt` ya tenía pedidos de una prueba anterior → bórralo y repite. Si `pedidos.txt` no aparece, la línea 13 del `main` todavía crea `PedidoRepositoryEnMemoria` → cámbiala por el adaptador de archivo.
 
-
 ### Tema 6: El error más común: el servicio crea su propio adaptador · Básico · 10 min
 
 #### Explicación
@@ -724,8 +711,6 @@ La primera ejecución imprime lo mismo que el tema 4. `Pedido`, `PedidoService` 
 ```animacion
 cc09-error-new
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un servicio que crea su propio adaptador**
 
@@ -892,8 +877,6 @@ El error está en `PedidoService`, la clase de las reglas, aunque el cambio fue 
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cc9-crea-adaptador

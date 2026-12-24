@@ -62,17 +62,6 @@ fl13-registro
 
 ![Captura real: se crea el grupo de usuarios y el cliente, ana se registra y queda sin confirmar, y después se confirma](./figures/m13-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Grupo de usuarios | Guarda usuarios y reglas | No hay dónde registrar a nadie |
-| Política de contraseñas | Impide contraseñas débiles | Cualquiera pone «1234» |
-| Cliente de aplicación | Puerta de entrada de tu app | Tu app no puede registrar ni autenticar |
-| Confirmación | Prueba que el correo es real | Cuentas falsas o con correos ajenos |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear el grupo y el cliente**
 
 ```bash
@@ -158,16 +147,7 @@ fl13-tokens
 
 ![Captura real: initiate-auth devuelve los tres tokens, se decodifica el contenido del token de identidad y get-user con el token de acceso devuelve el correo](./figures/m13-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| ID token | Identifica a la persona | Tu app no sabe quién es |
-| Access token | Prueba de acceso a tu API | Cualquiera llamaría a tu API |
-| Refresh token | Renovar sin pedir la contraseña | El usuario inicia sesión cada hora |
-| Caducidad | Limita el daño si un token se filtra | Un token robado valdría para siempre |
-
-Más ejemplos, de a un escalón:
+- **Caducidad:** limita el daño si un token se filtra.
 
 **Ejemplo 1 · Iniciar sesión**
 
@@ -232,9 +212,9 @@ NotAuthorizedException
 
 #### Comprueba que funciona
 
-1. Decodifica el token de **acceso** (en lugar del de identidad) y mira cuál es su `token_use` (`access`).
-2. Pide tokens para `ana@ejemplo.com` dos veces y comprueba que los tokens son **distintos** cada vez.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si un usuario **sin confirmar** intenta iniciar sesión. Falla con `UserNotConfirmedException`. Compruébalo registrando a `luis@ejemplo.com` (sin confirmar) y probando `initiate-auth`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si un usuario **sin confirmar** intenta iniciar sesión. Falla con `UserNotConfirmedException`. Compruébalo registrando a `luis@ejemplo.com` (sin confirmar) y probando `initiate-auth`.
 
 **Si no ves eso:** si `base64 -d` da error, el token no tiene el relleno `=`: usa el filtro con `awk` del ejemplo; si `initiate-auth` falla con `NotAuthorizedException`, la contraseña no coincide o el cliente no permite `ALLOW_USER_PASSWORD_AUTH`.
 
@@ -256,17 +236,6 @@ fl13-administrar
 ```
 
 ![Captura real: ana en el grupo admins con el campo en su token; bob nace con contraseña temporal y debe cambiarla; una cuenta desactivada no entra](./figures/m13-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Grupos | Permisos por rol | Todos pueden hacer todo |
-| Contraseña temporal | El admin crea la cuenta sin conocer la clave final | Habría que compartir una contraseña real |
-| `disable-user` | Bloquear sin perder datos | Borrar es irreversible |
-| `global-sign-out` | Revocar sesiones robadas | Un token robado vale hasta que caduque |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un grupo y el campo en el token**
 
@@ -359,17 +328,6 @@ fl13-api-protegida
 ```
 
 ![Captura real: la ruta responde 401 sin token y con un token falso, 200 con el correo de ana con un token válido, y 401 de nuevo tras cerrar sesión](./figures/m13-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Cabecera `Authorization` | Lleva el token | La función no sabe quién llama |
-| Validar con Cognito | Comprueba autenticidad y revocación | Aceptarías un token inventado |
-| 401 | Respuesta estándar de «no autenticado» | El cliente no distingue el fallo |
-| Token de acceso | El pase que Cognito reconoce | Usar el token equivocado da 401 |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La función que valida**
 
@@ -476,10 +434,7 @@ Con el token de eva la API responde **200** con su correo. Tras `global-sign-out
 
 **Para ir más allá:** [Guía de Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) · [Tokens de los grupos de usuarios](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html) · [Autorizadores JWT en API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Referencia de la API de Cognito](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/Welcome.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl13-cognito

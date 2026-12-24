@@ -26,17 +26,6 @@ a12-observable
 
 ![Captura real (ejemplo 1 del tema 1): la página muestra «Llegaron: 2500, 2200, 3000»](./figures/m12-tema1-ej1.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Observable | Un flujo de valores que llegan con el tiempo | No habría forma de representar eventos que se repiten |
-| `subscribe()` | Arranca el flujo y recibe cada valor | Sin suscripción, el observable no hace nada |
-| `of(…)` / `interval(…)` | Crean flujos de ejemplo: valores fijos o uno por segundo | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tres precios que llegan uno tras otro**
 
 `of()` crea un Observable con tres precios; `subscribe()` guarda cada uno en un signal.
@@ -115,10 +104,10 @@ El primer valor (0) llega al cumplirse el primer segundo; por eso a los 3,5 segu
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 en `src/app/app.ts` y `src/app/app.html`, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Llegaron: 2500, 2200, 3000».
-2. Cambia al ejemplo 2, guarda y espera sin tocar nada. Debes ver: «Segundos: 2» hacia los tres segundos y medio, y el número sigue subiendo solo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea del `.subscribe(…)` (deja `of(2500, 2200, 3000)` sin suscribir) y guarda. Debes ver: «Llegaron:» sin ningún precio y ningún error. Un observable no emite hasta que alguien se suscribe. Vuelve a poner el `subscribe`.
+1. Copia el ejemplo 1 en `src/app/app.ts` y `src/app/app.html`, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Llegaron: 2500, 2200, 3000».
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea del `.subscribe(…)` (deja `of(2500, 2200, 3000)` sin suscribir) y guarda. Debes ver: «Llegaron:» sin ningún precio y ningún error. Un observable no emite hasta que alguien se suscribe. Vuelve a poner el `subscribe`.
 
 **Si no ves eso:** la terminal de `npm start` marca que no encuentra `of` o `interval` → falta ese nombre en `import { ... } from 'rxjs'`. La página no cambia al guardar → el servidor quedó apagado: vuelve a ejecutar `npm start` en la carpeta del proyecto.
 
@@ -133,17 +122,6 @@ Un **operador** es una función de RxJS que se pone en el camino del flujo. Se p
 ```animacion
 a12-map-filter
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `pipe()` | Encadena operadores entre el observable y el `subscribe` | Toda la transformación iría dentro del `subscribe` |
-| `map` | Transforma cada valor | Habría que modificar los valores a mano |
-| `filter` | Deja pasar solo los que cumplen | Llegarían valores que no interesan |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Solo map()**
 
@@ -219,10 +197,10 @@ La almojábana (2200) no pasó el `filter()`. Los otros dos salieron multiplicad
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (solo `map()`), guarda y abre `http://localhost:4200`. Debes ver: «Llegaron: 3000, 2700, 3500», cada precio con 500 más.
-2. Cambia `app.ts` por el del ejemplo 2, guarda. Debes ver: «Llegaron: 5000, 6000». La almojábana desaparece porque no pasó el `filter()`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `map(p => { p + 500 })` y ejecuta `ng build`. Debes ver: `TS2322: Type 'number | void' is not assignable to type 'number'.` Con llaves hace falta `return`; sin él la flecha devuelve nada. Vuelve a `p => p + 500`.
+1. Copia el ejemplo 1 (solo `map()`), guarda y abre `http://localhost:4200`. Debes ver: «Llegaron: 3000, 2700, 3500», cada precio con 500 más.
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `map(p => { p + 500 })` y ejecuta `ng build`. Debes ver: `TS2322: Type 'number | void' is not assignable to type 'number'.` Con llaves hace falta `return`; sin él la flecha devuelve nada. Vuelve a `p => p + 500`.
 
 **Si no ves eso:** la página sigue mostrando los precios de antes → no guardaste `app.ts` (el nombre de la pestaña del editor tiene un punto). La terminal marca que no encuentra `filter` → agrégalo al `import { filter, map, of } from 'rxjs'`.
 
@@ -237,17 +215,6 @@ En un buscador, pedir resultados con cada letra es un desperdicio. `debounceTime
 ```animacion
 a12-debounce
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `debounceTime(300)` | Espera 300 ms sin cambios antes de dejar pasar el último valor | Se buscaría con cada letra |
-| `distinctUntilChanged()` | Descarta un valor igual al anterior | Se repetiría la misma búsqueda |
-| `toObservable(signal)` | Convierte el signal del campo en un flujo | No se podrían usar los operadores de RxJS |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Solo debounceTime()**
 
@@ -365,16 +332,7 @@ Buscar en un servidor también es un Observable: la respuesta llega después. `s
 a12-switchmap
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `switchMap` | Cambia a una nueva búsqueda y cancela la anterior | Llegarían resultados viejos después de los nuevos |
-| `of(...).pipe(delay(...))` | Simula una respuesta que tarda | — |
-| `toSignal` al final | Entrega el resultado como signal para la plantilla | La plantilla tendría que suscribirse |
-
-
-Más ejemplos, de a un escalón:
+- **`of(..).pipe(delay(..))`:** simula una respuesta que tarda.
 
 **Ejemplo 1 · Un buscador con switchMap()**
 
@@ -487,9 +445,9 @@ La búsqueda de «pan» ya había empezado, pero `switchMap()` la abandonó al l
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1, guarda y abre la página. Debes ver: un momento después, los tres productos en la lista.
-2. Escribe «pan» en el campo. Debes ver: medio segundo después, solo «Pan de bono».
-3. Cambia a `delay(3000)` (ejemplo 2), guarda, escribe «pan» y, antes de un segundo, cámbialo por «man». Espera unos cuatro segundos. Debes ver: solo «Mantecada»; «Pan de bono» nunca aparece.
 
 **Si no ves eso:** aparece «Pan de bono» y luego «Mantecada» → tardaste más de 3 segundos en cambiar el texto y la primera búsqueda alcanzó a responder: cámbialo más rápido. La lista queda vacía con «pan» → revisa que `buscar()` use `toLowerCase()` en los dos lados, porque el producto empieza con mayúscula.
 
@@ -504,17 +462,6 @@ La búsqueda de «pan» ya había empezado, pero `switchMap()` la abandonó al l
 ```animacion
 a12-tosignal
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `toSignal(observable)` | Convierte un flujo en signal y se desuscribe solo | Habría que manejar la suscripción |
-| `initialValue` | Da el valor del primer instante | El tipo incluye `undefined` |
-| Lectura con `()` | Se lee como cualquier signal | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un reloj sin subscribe()**
 
@@ -591,8 +538,9 @@ A los tres segundos y medio:
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo 1, guarda y abre la página. Debes ver: «Segundos: 0» al abrir y «Segundos: 2» hacia los tres segundos y medio.
-2. Cambia al ejemplo 2, guarda y espera. Debes ver: «Van 0 segundos» al abrir y «Van 3 segundos» hacia los tres segundos y medio.
 
 **Si no ves eso:** `ng build` o `npm start` marcan un error de tipos en el `initialValue` → en el ejemplo 2 debe ser un texto (`'Van 0 segundos'`), igual que lo que entrega el `map()`. La terminal marca que no encuentra `toSignal` → se importa de `@angular/core/rxjs-interop`, no de `@angular/core`.
 
@@ -608,16 +556,7 @@ A los tres segundos y medio:
 a12-toobservable
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `toObservable(signal)` | Emite cada valor nuevo del signal como un flujo | No se podrían aplicar operadores de RxJS a un signal |
-| Se pasa el signal, sin `()` | La función necesita el signal para vigilarlo | Con `()` recibe un número y no compila |
-| Valores agrupados | Emite el último valor estable, no cada cambio intermedio | — |
-
-
-Más ejemplos, de a un escalón:
+- **Valores agrupados:** emite el último valor estable, no cada cambio intermedio.
 
 **Ejemplo 1 · Cada valor del signal, como flujo**
 
@@ -703,11 +642,9 @@ Funciona, pero para una cuenta así basta un `computed()`. `toObservable()` vale
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, guarda y abre la página. Debes ver: «Historial: 1», el valor que el signal tenía al empezar.
-2. Toca «Otro pan de bono» dos veces. Debes ver: «Historial: 1, 2, 3».
-3. Cambia al ejemplo 2, guarda y toca el botón una vez. Debes ver: «Pagas: 5000».
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `toObservable(this.cantidad())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'number' is not assignable to parameter of type 'Signal<unknown>'.` Vuelve a `toObservable(this.cantidad)`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `toObservable(this.cantidad())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'number' is not assignable to parameter of type 'Signal<unknown>'.` Vuelve a `toObservable(this.cantidad)`.
 
 **Si no ves eso:** el historial empieza vacío o no crece → `toObservable()` quedó dentro de un método en vez del constructor o de un campo de la clase: debe correr al crear el componente. El botón no hace nada → revisa que diga `(click)="cantidad.set(cantidad() + 1)"`, con los paréntesis de `cantidad()`.
 
@@ -722,17 +659,6 @@ Una suscripción hecha con `subscribe()` sigue viva aunque el componente se dest
 ```animacion
 a12-takeuntildestroyed
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `takeUntilDestroyed()` | Cancela la suscripción al destruirse el componente | El reloj sigue en la consola después de ocultarlo |
-| Contexto de inyección | Sin argumentos solo funciona en el constructor o en una propiedad | Fuera de ahí lanza `NG0203` |
-| `DestroyRef` como argumento | Permite usarlo fuera del constructor | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · La fuga: el reloj sigue después de quitarlo**
 
@@ -861,10 +787,10 @@ Cuándo no hace falta: `toSignal()` se cancela solo al destruir el componente. `
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 (`reloj.ts`, `app.ts` y `app.html`), guarda, abre la página y la consola del navegador (F12, pestaña Console). Debes ver: «Reloj activo» y en la consola `Reloj: 0`, `Reloj: 1`…
-2. Toca «Mostrar u ocultar». Debes ver: «Reloj activo» desaparece, pero la consola sigue con `Reloj: 2`, `Reloj: 3`…: esa es la fuga.
-3. Cambia `reloj.ts` por el del ejemplo 2, guarda y repite el clic. Debes ver: la consola se queda quieta en el último número.
-4. Cambia `reloj.ts` por el del ejemplo 3 y toca «Iniciar». Debes ver en la consola: `ERROR RuntimeError: NG0203: takeUntilDestroyed() can only be used within an injection context…`. Vuelve al ejemplo 2.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Cambia `reloj.ts` por el del ejemplo 2, guarda y repite el clic. Debes ver: la consola se queda quieta en el último número.
+2. Cambia `reloj.ts` por el del ejemplo 3 y toca «Iniciar». Debes ver en la consola: `ERROR RuntimeError: NG0203: takeUntilDestroyed() can only be used within an injection context…`. Vuelve al ejemplo 2.
 
 **Si no ves eso:** la consola no muestra nada → el filtro de la consola está en «Errors»: elige «All levels» o «Default levels». La consola mezcla números de antes → toca el ícono de borrar consola y recarga con F5 antes de probar.
 
@@ -879,17 +805,6 @@ El **estado** es lo que la página recuerda ahora: cuántos panes hay en el carr
 ```animacion
 a12-criterio
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Signals para estado | Lo que la página recuerda ahora | — |
-| RxJS para flujos | Lo que pasa en el tiempo: eventos, temporizadores | — |
-| `toSignal` en el borde | Une los dos mundos | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Estado y flujo en la misma página**
 
@@ -942,8 +857,9 @@ Para decidir, hazte estas preguntas en orden:
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia el ejemplo, guarda y abre la página. Debes ver: «Total: 0» y «Llevas 0 segundos en la tienda», que sube solo.
-2. Toca «Agregar pan de bono» una vez. Debes ver: «Total: 2500», y el contador de segundos sigue subiendo sin que lo toques.
 
 **Si no ves eso:** el total no cambia → el botón cambia `cantidad`, pero el HTML lee otra cosa: debe decir `{{ total() }}`. Los segundos se quedan en 0 → falta el `initialValue` o escribiste `segundos` sin paréntesis en la plantilla.
 
@@ -959,16 +875,7 @@ Sin `initialValue`, antes del primer dato el signal vale `undefined`. Si la plan
 a12-sin-inicial
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `toSignal` sin `initialValue` | El tipo queda `number \| undefined` | Las cuentas no compilan |
-| `initialValue: 0` | El tipo queda `number` | — |
-| Leer el mensaje de TypeScript | Dice qué tipo llegó y cuál se esperaba | Se busca el error a ciegas |
-
-
-Más ejemplos, de a un escalón:
+- **Leer el mensaje de TypeScript:** dice qué tipo llegó y cuál se esperaba.
 
 **Ejemplo 1 · El error**
 
@@ -1063,15 +970,14 @@ Al abrir la página:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y ejecuta `ng build` en la terminal, dentro de la carpeta del proyecto. Debes ver: `✘ [ERROR] TS2532: Object is possibly 'undefined'.`, que señala `segundos() + 1` en `src/app/app.html:1:23`.
-2. Agrega `{ initialValue: 0 }` como en el ejemplo 2 y ejecuta `ng build` otra vez. Debes ver: el error desaparece y el build termina sin `[ERROR]`.
-3. Abre la página con `npm start`. Debes ver: «Próximo segundo: 1».
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Agrega `{ initialValue: 0 }` como en el ejemplo 2 y ejecuta `ng build` otra vez. Debes ver: el error desaparece y el build termina sin `[ERROR]`.
+2. Abre la página con `npm start`. Debes ver: «Próximo segundo: 1».
 
 **Si no ves eso:** `ng build` dice que no encuentra un `angular.json` → estás en otra carpeta: entra con `cd` a la del proyecto. Con `npm start` el error sale en la terminal y en el navegador; si solo miras el navegador y ves la página vieja, recárgala.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng12-subscribe

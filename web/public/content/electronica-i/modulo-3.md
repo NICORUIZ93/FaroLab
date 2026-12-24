@@ -225,8 +225,6 @@ Un alumno abrió de golpe el circuito de un relé energizado asumiendo \(i_L(0^+
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: e1m3-v
 pregunta: Inductor de \(0{,}5\ \text{H}\) con \(di/dt=4\ \text{A/s}\). Tensión \(v=L\,di/dt\)?

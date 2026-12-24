@@ -71,14 +71,6 @@ dependencies {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Dependencia | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `spring-boot-starter-webmvc` | El servidor web y los controladores | No hay API que documentar |
-| `spring-boot-starter-validation` | Anotaciones como `@NotBlank` y `@Min` | Los datos inválidos pasan sin control |
-| `spring-boot-starter-security` | Usuario y contraseña en toda la API | La API queda abierta a cualquiera |
-| `springdoc-openapi-starter-webmvc-ui` | Genera `/v3/api-docs` y sirve Swagger UI | No hay contrato ni página interactiva |
 
 La versión de springdoc la eligió el generador: no la copies de un tutorial viejo. La línea 2.x de springdoc es para Spring Boot 3; Spring Boot 4 usa la 3.x.
 
@@ -94,9 +86,7 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
-2. Mira las dependencias. Debes ver: `springdoc-openapi-starter-webmvc-ui` y `spring-boot-starter-security`.
-3. Compila. Debes ver: `compila bien`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta la línea de springdoc → generaste sin `springdoc-openapi` en `dependencies`.
 
@@ -223,15 +213,7 @@ spring.security.user.name=reparto
 spring.security.user.password=reparto-dev
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Valid` + `@NotBlank` / `@Min(1)` | Rechaza datos malos con `400` | Se guardan pedidos sin cliente o con cantidad 0 |
-| `anyRequest().authenticated()` | Toda ruta exige credenciales | La API queda abierta |
-| `httpBasic(...)` | Acepta usuario y contraseña en la cabecera | Nadie puede autenticarse |
-| `csrf.disable()` | Una API que usa Basic no necesita tokens de formulario | Los `POST` responden `403` |
-| `spring.security.user.*` | Un usuario fijo de desarrollo | Spring inventa una contraseña aleatoria cada vez |
+- **`anyRequest().authenticated()`:** toda ruta exige credenciales.
 
 **Ejemplo 4 · Arrancar y probar**
 
@@ -255,9 +237,9 @@ pedido inexistente: 404
 
 #### Comprueba que funciona
 
-1. Arranca y crea un pedido con credenciales. Debes ver: `"id":1001` y `(HTTP 201)`.
-2. Sin credenciales. Debes ver: `sin credenciales: 401`.
-3. Rompe y comprueba: envía `{"cliente":"","cantidad":0}`. Debes ver: `datos inválidos: 400`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: envía `{"cliente":"","cantidad":0}`. Debes ver: `datos inválidos: 400`.
 
 **Si no ves eso:** `403` al crear con credenciales → falta `csrf.disable()`. `401` incluso con credenciales → revisa usuario y contraseña de `application.properties` (y que reiniciaste tras cambiarlos). `Port 8080 was already in use` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication`.
 
@@ -323,14 +305,6 @@ public class SeguridadConfig {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `/v3/api-docs/**` | El contrato JSON | `401` en el contrato; las herramientas no lo pueden leer |
-| `/swagger-ui/**` y `/swagger-ui.html` | La página y su atajo | La página no carga (`401`) |
-| `permitAll()` antes de `anyRequest()` | La primera regla que coincide gana | Si va después, nunca se alcanza |
-
 **Ejemplo 3 · Reiniciar y comprobar**
 
 ```bash
@@ -355,9 +329,10 @@ La documentación ya es pública; la API sigue pidiendo credenciales.
 
 #### Comprueba que funciona
 
-1. Antes del cambio, pide `/v3/api-docs` sin credenciales. Debes ver: `401`.
-2. Aplica el cambio, reinicia y repite. Debes ver: `200`.
-3. Rompe y comprueba: pide `/pedidos/1` sin credenciales. Debes ver: `401`: solo la documentación quedó abierta, la API no.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Aplica el cambio, reinicia y repite. Debes ver: `200`.
+2. Rompe y comprueba: pide `/pedidos/1` sin credenciales. Debes ver: `401`: solo la documentación quedó abierta, la API no.
 
 **Si no ves eso:** sigue el `401` tras el cambio → no reiniciaste, o dejaste `permitAll()` después de `anyRequest()`. Un `404` en `/swagger-ui/index.html` → falta la dependencia `springdoc-openapi-starter-webmvc-ui` (la versión sin `-ui` solo da el JSON).
 
@@ -506,17 +481,6 @@ public class PedidoController {
 }
 ```
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@OpenAPIDefinition(info = ...)` | Título, versión y contacto de la API | El título sale genérico («OpenAPI definition», versión `v0`) |
-| `@SecurityScheme` + `@SecurityRequirement` | Explica cómo autenticarse y marca qué operaciones lo exigen | No hay botón «Authorize» y las pruebas desde la página dan `401` |
-| `@Tag` | Nombre y descripción del grupo | El grupo se llama `pedido-controller` |
-| `@Operation` y `@ApiResponse` | Qué hace cada operación y qué respuestas tiene | Solo aparece la respuesta de éxito |
-| `@Schema(example = ...)` | Descripción y valor de ejemplo por campo | «Try it out» rellena con valores sin sentido |
-| `@Hidden` | Oculta un endpoint de la documentación | Un endpoint interno queda publicado |
-
 **Ejemplo 4 · Reiniciar y leer el contrato**
 
 ```bash
@@ -551,9 +515,9 @@ Con «Authorize» se escriben el usuario y la contraseña una sola vez, y «Try 
 
 #### Comprueba que funciona
 
-1. Lee el contrato. Debes ver: `Reparto API | 1.0.0` y `['/pedidos', '/pedidos/{id}']`.
-2. Mira las respuestas de `POST /pedidos`. Debes ver: `['201', '400']`.
-3. Rompe y comprueba: quita `@Hidden` del endpoint interno y reinicia. Debes ver: `/interno/estado` aparece en la lista de rutas del contrato. Devuélvelo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita `@Hidden` del endpoint interno y reinicia. Debes ver: `/interno/estado` aparece en la lista de rutas del contrato. Devuélvelo.
 
 **Si no ves eso:** el título sigue siendo «OpenAPI definition» → `OpenApiConfig` no está en el paquete `co.reparto.api` o le falta `@Configuration`. Falta el botón «Authorize» → no está el `@SecurityScheme` o el nombre de `@SecurityRequirement` no coincide con el suyo (`basicAuth`).
 
@@ -652,9 +616,10 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
-2. Mira el reporte. Debes ver: `tests="2"` y `failures="0"`.
-3. Rompe y comprueba: cambia el título en `OpenApiConfig` y corre. Debes ver: falla `elContratoDescribeLaApi`.
+2. Rompe y comprueba: cambia el título en `OpenApiConfig` y corre. Debes ver: falla `elContratoDescribeLaApi`.
 
 **Si no ves eso:** `package org.springframework.boot.webmvc.test.autoconfigure does not exist` → en Spring Boot 4 `@AutoConfigureMockMvc` vive en ese paquete (en Boot 3 estaba en `...boot.test.autoconfigure.web.servlet`); los ejemplos viejos de internet usan el paquete anterior. Las pruebas dan `401` → falta el `permitAll()` del tema 3.
 
@@ -752,18 +717,16 @@ Si alguien borra `application-prod.properties` por error, esta prueba falla ante
 
 #### Comprueba que funciona
 
-1. Arranca con `SPRING_PROFILES_ACTIVE=prod` y pide el contrato con credenciales. Debes ver: `404`.
-2. Arranca sin el perfil y repite. Debes ver: `200` (la documentación sí existe en desarrollo).
-3. Rompe y comprueba: borra `application-prod.properties` y corre las pruebas. Debes ver: falla `DocumentacionEnProduccionTests`, porque el contrato volvió a publicarse.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Arranca sin el perfil y repite. Debes ver: `200` (la documentación sí existe en desarrollo).
+2. Rompe y comprueba: borra `application-prod.properties` y corre las pruebas. Debes ver: falla `DocumentacionEnProduccionTests`, porque el contrato volvió a publicarse.
 
 **Si no ves eso:** el perfil `prod` no se activa → el nombre del archivo debe ser exactamente `application-prod.properties` y la variable `SPRING_PROFILES_ACTIVE` debe estar en el mismo comando que arranca la aplicación. Aparece `profile is active: "prod"` en `../prod.log` cuando sí se activó.
 
 **Para ir más allá:** [Documentación de springdoc-openapi](https://springdoc.org/) · [Especificación OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) · [Swagger UI](https://swagger.io/tools/swagger-ui/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb23-openapi

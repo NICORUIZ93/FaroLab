@@ -80,18 +80,6 @@ fl08-api
 
 ![Captura real: se crea la API, la integración con la función eco, la ruta GET /productos y una petición curl devuelve el JSON de la función](./figures/m08-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| API | Agrupa rutas bajo una dirección | No hay puerta de entrada |
-| Integración `AWS_PROXY` | Reenvía la petición completa a Lambda | API Gateway no sabe a quién llamar |
-| Ruta | Une método y ruta con una integración | La petición recibe `404` |
-| Etapa | Publica la API bajo un nombre | La API existe pero nadie puede llamarla |
-| Permiso de Lambda | Autoriza a API Gateway a invocar | La función rechaza la llamada |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La función que atenderá**
 
 Una función «eco» que devuelve lo que recibió, para ver exactamente qué le entrega API Gateway:
@@ -168,9 +156,10 @@ Tu petición `GET /productos` pasó por API Gateway, llegó a la función `eco` 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea otra función `hola` que devuelva `{"mensaje": "Hola"}` con `statusCode 200` y conéctala a una ruta `GET /hola`.
-2. Llama a la ruta con `curl` y comprueba la respuesta.
-3. **Rompe y comprueba · 2 min:** predice qué responde la API si pides una ruta que no existe (`/nada`). Responde `404 Not Found` y la función ni se entera. Compruébalo con `curl -i`.
+2. **Rompe y comprueba · 2 min:** predice qué responde la API si pides una ruta que no existe (`/nada`). Responde `404 Not Found` y la función ni se entera. Compruébalo con `curl -i`.
 
 **Si no ves eso:** si `curl` devuelve `404` en una ruta que sí creaste, revisa que la etapa del `base` coincida con la que creaste (`v1`) y que la ruta esté escrita igual (con `/` inicial); si devuelve un error del lado del servidor, comprueba el permiso (`add-permission`) y que el ARN de la función sea correcto; si la primera llamada tarda, es el arranque en frío de la función.
 
@@ -197,17 +186,6 @@ fl08-rutas
 ```
 
 ![Captura real: GET /productos/7 entrega el parámetro id, la consulta color y un POST llega con su cuerpo JSON](./figures/m08-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `{id}` en la ruta | Captura una parte variable del camino | Una ruta por cada producto |
-| `queryStringParameters` | Recibe filtros opcionales | No hay forma de filtrar sin crear rutas |
-| `body` | Trae los datos que se envían | Un `POST` no puede crear nada |
-| Método en la ruta | Distingue leer de crear | Todo se trataría igual |
-
-Más ejemplos, de a un escalón:
 
 Estos ejemplos usan la función `eco` y la API del tema 1; si empiezas aquí, repite del tema 1 los ejemplos 1 a 3.
 
@@ -271,9 +249,10 @@ curl -s -m 60 -o /dev/null -w '%{http_code}\n' -X DELETE $base/productos
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Añade una ruta `GET /clientes/{id}/pedidos` y llámala con un identificador: comprueba que `parametros.id` llega bien.
-2. Envía un `POST` sin la cabecera `content-type` y observa cómo llega el cuerpo.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides `/productos/7/extra`. La ruta `GET /productos/{id}` solo cubre un nivel: la API responde `404`. Compruébalo con `curl -s -o /dev/null -w '%{http_code}\n'`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pides `/productos/7/extra`. La ruta `GET /productos/{id}` solo cubre un nivel: la API responde `404`. Compruébalo con `curl -s -o /dev/null -w '%{http_code}\n'`.
 
 **Si no ves eso:** si `parametros` llega vacío, la ruta no lleva `{id}` entre llaves; si el cuerpo llega codificado en un texto raro, el cliente no envió `content-type: application/json` (API Gateway lo entrega en base64, y el evento trae `isBase64Encoded` verdadero).
 
@@ -303,16 +282,7 @@ fl08-productos
 
 ![Captura real: un POST crea el producto, un GET lo lee, un GET de uno inexistente devuelve 404 y DELETE lo borra](./figures/m08-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Una función por recurso | Agrupa la lógica de productos | Cuatro funciones casi iguales |
-| Códigos de estado (`201`, `404`) | Dicen al cliente qué pasó | El cliente no distingue éxito de error |
-| `boto3` con el rol | Accede a DynamoDB sin claves en el código | Habría secretos escritos en la función |
-| Conversión de `Decimal` | DynamoDB devuelve `Decimal`, JSON no lo admite | `Object of type Decimal is not JSON serializable` |
-
-Más ejemplos, de a un escalón:
+- **Códigos de estado (`201`, `404`):** dicen al cliente qué pasó.
 
 **Ejemplo 1 · La tabla y la función**
 
@@ -430,9 +400,10 @@ Un sku inexistente da `404`, el `DELETE` quita `CA-M`, y el escaneo directo de l
 
 #### Comprueba que funciona
 
-1. Crea tres productos con `POST` y comprueba que `GET /productos` los lista.
-2. Borra uno y comprueba con `aws dynamodb scan` que desapareció de la tabla.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si envías un `POST` con un cuerpo que no es JSON válido (`-d 'esto no es json'`). La función lanza una excepción en `json.loads` y la API responde con un error `500`. Compruébalo con `-o /dev/null -w '%{http_code}\n'`. Un código más cuidadoso atraparía el error y devolvería `400`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Borra uno y comprueba con `aws dynamodb scan` que desapareció de la tabla.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si envías un `POST` con un cuerpo que no es JSON válido (`-d 'esto no es json'`). La función lanza una excepción en `json.loads` y la API responde con un error `500`. Compruébalo con `-o /dev/null -w '%{http_code}\n'`. Un código más cuidadoso atraparía el error y devolvería `400`.
 
 **Si no ves eso:** si el `GET` responde `500`, mira los registros de la función (`aws logs filter-log-events --log-group-name /aws/lambda/productos`) para ver la excepción; si dice que la tabla no existe, crea `Productos` antes de la primera llamada; si un número sale como texto, la conversión de `Decimal` no se aplicó.
 
@@ -460,17 +431,6 @@ fl08-rest-cors
 ```
 
 ![Captura real: la API REST con recurso, método e integración responde igual que la HTTP; y con CORS configurado la respuesta trae Access-Control-Allow-Origin](./figures/m08-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Recurso | Un tramo de la ruta (`/productos`) | La API REST no tiene rutas |
-| Método | `GET`, `POST`… sobre el recurso | El recurso existe pero no responde a nada |
-| Despliegue | Publica los cambios en una etapa | La configuración no se aplica |
-| CORS | Autoriza llamadas desde páginas de otro origen | El navegador bloquea la respuesta |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Una API REST: el árbol de recursos**
 
@@ -534,18 +494,16 @@ La respuesta ahora lleva `Access-Control-Allow-Origin: *`: un navegador permitir
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Añade a la API REST un recurso `/clientes` con método `GET` hacia la función `eco`, despliégalo y llámalo.
-2. Cambia `AllowOrigins` a un origen concreto y comprueba la cabecera de la respuesta.
-3. **Rompe y comprueba · 2 min:** añade a `/productos` un método `POST` (con su integración) **sin** volver a desplegar y llámalo. En **AWS real** la ruta nueva no responde hasta ejecutar `create-deployment`, porque los cambios de una API REST solo se publican al desplegar. **Floci es más permisivo**: sirve el método de inmediato y responde `200`. No te acostumbres: en AWS real, despliega siempre después de cambiar.
+2. **Rompe y comprueba · 2 min:** añade a `/productos` un método `POST` (con su integración) **sin** volver a desplegar y llámalo. En **AWS real** la ruta nueva no responde hasta ejecutar `create-deployment`, porque los cambios de una API REST solo se publican al desplegar. **Floci es más permisivo**: sirve el método de inmediato y responde `200`. No te acostumbres: en AWS real, despliega siempre después de cambiar.
 
 **Si no ves eso:** si la API REST devuelve `404`, revisa que hiciste `create-deployment` **después** de crear la integración y que la etapa del `curl` es la del despliegue (`prod`); si `put-integration` pide `--integration-http-method`, es siempre `POST` para Lambda aunque el método público sea `GET`.
 
 **Para ir más allá:** [Guía de API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) · [API HTTP](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html) · [Formato del evento 2.0](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html) · [Elegir entre HTTP y REST](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html) · [CORS en API HTTP](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl8-apigw

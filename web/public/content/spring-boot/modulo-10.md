@@ -2,7 +2,6 @@
 
 **Objetivo:** sacar el trabajo lento de la petición con `@Async`, encender los hilos virtuales de Java 25 con una propiedad, consultar varias zonas en paralelo con `CompletableFuture`, llevar el MDC de los logs a los hilos de las tareas y reconocer por qué `@Async` no funciona dentro del mismo bean.
 
-
 **Punto de partida:** si vienes del capítulo 9, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap9.zip`](/starters/reparto-api-cap9.zip) (el proyecto tal como queda al final del capítulo 9, compilado y comprobado), descomprímelo con `unzip reparto-api-cap9.zip -d ~` y entra con `cd ~/reparto-api`. El `.zip` trae también la carpeta `servicio-zonas` del capítulo 9, al lado de `reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
 
 **Para practicar:** el proyecto `reparto-api` del capítulo 9 y, para el tema 4, el servicio de zonas en otra terminal. En cada ejemplo, escribe o reemplaza los archivos que aparecen con su ruta completa y reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Mira con cuidado el nombre del hilo en cada log: es lo que este capítulo cambia.
@@ -34,8 +33,6 @@ flowchart LR
 ```animacion
 sb10-donde-estamos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un SMS lento hace lenta la API**
 
@@ -111,8 +108,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```animacion
 sb10-async
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El POST ya no espera el SMS**
 
@@ -221,9 +216,10 @@ Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: 
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Agrega `@EnableAsync` y `@Async`, reinicia y crea un pedido con `time curl …`. Debes ver: un `real` de menos de un segundo.
-2. Mira la terminal de `bootRun`. Debes ver: `Enviando SMS a Ana Gómez` en el hilo `task-1`.
-3. Crea dos pedidos seguidos. Debes ver: los dos `Enviando SMS…` en hilos distintos (`task-1` y `task-2`) y los dos `SMS desde…` casi a la misma hora.
+2. Crea dos pedidos seguidos. Debes ver: los dos `Enviando SMS…` en hilos distintos (`task-1` y `task-2`) y los dos `SMS desde…` casi a la misma hora.
 
 **Si no ves eso:** si sigue tardando 2 segundos y el hilo es `nio-8080-exec-…`, falta `@EnableAsync` en `RepartoApiApplication` o el `import` de `Async` no es `org.springframework.scheduling.annotation.Async`.
 
@@ -242,8 +238,6 @@ Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: 
 ```animacion
 sb10-virtuales
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · ¿Qué hilo envía el SMS?**
 
@@ -381,8 +375,6 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 ```animacion
 sb10-completable-future
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres barrios en fila**
 
@@ -588,8 +580,6 @@ Un poco más de 1 segundo para los tres: las consultas salieron juntas, cada una
 sb10-mdc
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El código se pierde en el hilo del SMS**
 
 `SolicitudFilter` es nuevo y `application.yml` gana el bloque `logging.pattern.level`.
@@ -778,8 +768,6 @@ Ahora las tres líneas tienen el mismo código, aunque las del SMS corren en otr
 sb10-async-mismo-bean
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · enviarSms con @Async dentro del listener**
 
 `NotificacionListener.java` cambia: el listener ya no es `@Async`; llama a `enviarSms`, que sí lo es.
@@ -940,10 +928,7 @@ La respuesta vuelve en milisegundos y el SMS sale en `task-1`. La regla para rec
 
 **Si no ves eso:** si en el paso 2 sigue tardando 2 segundos, el listener todavía llama a su propio método: debe llamar a `avisos.enviarSms(evento)`, el bean que recibe por constructor.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb10-async

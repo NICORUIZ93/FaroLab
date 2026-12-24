@@ -8,7 +8,6 @@
 
 Este curso usa **Flutter (Dart)**. Escribes el código en **VS Code** o **Android Studio**, en archivos `.dart`, y corres la app con `flutter run`. Lo que debes instalar está más abajo en este módulo.
 
-
 > **Objetivo del módulo:** Instalar **Flutter 3.50.1 + Dart 3.14.0** desde cero, crear la carpeta viva del curso `~/labs/flutter/aurora-app` y dominar variables, colecciones, funciones con etiquetas y **Null Safety** sin congelarse en errores básicos.
 
 ---
@@ -45,14 +44,6 @@ flowchart LR
   Archivo -->|"dart run hola.dart"| Salida["Hola, Tienda Aurora"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `void main()` | Punto de entrada único donde inicia la VM de Dart | `dart run` falla con `Expected a declaration` |
-| `print(...)` | Envía texto a la salida estándar para depurar al instante | El programa corre en silencio sin mostrar evidencia |
-| Punto y coma `;` | Cierra explícitamente cada sentencia de Dart | Error de compilación en la línea siguiente |
-
 **Archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:**
 
 ```dart
@@ -78,9 +69,10 @@ Hola, Tienda Aurora
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta `dart --version` y confirma una versión `Dart SDK version: 3.x`.
-2. Corre `dart run hola.dart` dentro de `~/labs/flutter/aurora-app` y verifica `Hola, Tienda Aurora`.
-3. **Rompe y comprueba · 2 min:** quita el punto y coma `;` al final de `print(...)` y ejecuta `dart run hola.dart`; observa el mensaje exacto del compilador antes de restaurarlo.
+2. **Rompe y comprueba · 2 min:** quita el punto y coma `;` al final de `print(...)` y ejecuta `dart run hola.dart`; observa el mensaje exacto del compilador antes de restaurarlo.
 
 ---
 
@@ -97,14 +89,6 @@ Para precios e impuestos, usar **`int` en centavos** elimina errores clásicos d
 ```animacion
 fl00-variables-final
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `const` | Crea valores inmutables en compilación y reutiliza memoria | Flutter recrea objetos idénticos en cada `build()` |
-| `final` | Permite asignar una sola vez en ejecución (ej. lectura de API) | Cualquier método posterior puede sobrescribir la variable |
-| `int precioCentavos` | Aritmética exacta sin decimales binarios | Descuadres de centavos al multiplicar cantidades |
 
 **Archivo `variables_aurora.dart`:**
 
@@ -137,8 +121,9 @@ Tienda Aurora | unidades=3 | subtotal=4470 | totalConIva=5319
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart run variables_aurora.dart` y verifica `subtotal=4470 | totalConIva=5319`.
-2. **Rompe y comprueba · 2 min:** cambia `var unidades = 2;` por `final unidades = 2;` e intenta reasignar `unidades = unidades + 1;` para confirmar que el compilador bloquea la mutación.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** cambia `var unidades = 2;` por `final unidades = 2;` e intenta reasignar `unidades = unidades + 1;` para confirmar que el compilador bloquea la mutación.
 
 ---
 
@@ -155,14 +140,6 @@ Combinamos **`List<String>`** para mantener el orden del catálogo y **`Map<Stri
 ```animacion
 fl00-colecciones-funciones
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `{required String sku}` | Obliga a nombrar el parámetro en cada llamada | Argumentos posicionales intercambiados sin aviso |
-| `int unidades = 1` | Define un valor por defecto claro cuando se omite | Exige repetir siempre `unidades: 1` en llamadas comunes |
-| `Map<String, int>` | Busca el precio exacto a partir de la clave `sku` | Tendrías que recorrer toda la lista en un bucle |
 
 **Archivo `catalogo_basico.dart`:**
 
@@ -202,8 +179,9 @@ TEE-003 x2 -> $22.40
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart run catalogo_basico.dart` y confirma los tres precios formateados.
-2. **Rompe y comprueba · 2 min:** quita `sku:` en la llamada a `formatearLinea(...)` y comprueba cómo Dart exige la etiqueta obligatoria al compilar.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `sku:` en la llamada a `formatearLinea(...)` y comprueba cómo Dart exige la etiqueta obligatoria al compilar.
 
 ---
 
@@ -220,15 +198,6 @@ Para operar sin accidentes combinamos **`?.`** (acceso seguro) y **`??`** (valor
 ```animacion
 fl00-null-safety
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `String?` | Declara que una variable admite `null` explícitamente | El compilador rechaza asignar `null` a un `String` |
-| `?.` | Solo ejecuta `.toUpperCase()` si no es `null` | Lanzaría error al intentar invocar un método sobre `null` |
-| `?? 'SIN_CUPON'` | Sustituye `null` por un texto seguro listo para UI | Propaga `null` hacia etiquetas visuales |
-| Operador `!` | Desactiva la protección confiando en el programador | Si llega `null`, rompe en vivo con `Null check operator used on a null value` |
 
 **Archivo `null_safety.dart`:**
 
@@ -271,13 +240,11 @@ Null check operator used on a null value
 
 #### Comprueba que funciona
 
-1. Ejecuta `dart run null_safety.dart` y verifica `Estado inicial: SIN_CUPON` y `Estado con cupón: AURORA10`.
-2. **Rompe y comprueba · 2 min:** ejecuta `dart run null_safety.dart --forzar-crash` para observar el stacktrace real producido por `!` sobre un `null`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Rompe y comprueba · 2 min:** ejecuta `dart run null_safety.dart --forzar-crash` para observar el stacktrace real producido por `!` sobre un `null`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl0-const

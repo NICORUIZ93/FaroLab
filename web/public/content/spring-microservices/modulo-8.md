@@ -102,9 +102,10 @@ INFO [conductores-service,64f1c9a0b3e14d28a91c0e4f7b2a1d88,4d5e6f7a8b9c0d1e] Con
 
 #### Comprueba que funciona
 
-1. Arranca `pedidos-service` y `conductores-service` con el perfil `observabilidad` y lanza una petición que cruce ambos. **Debes ver:** exactamente el mismo `traceId` en los dos logs, con distinto `spanId`.
-2. En producción reduce `sampling.probability` (por ejemplo `0.1` o usa *tail sampling* en el Collector) para no disparar costes de almacenamiento.
-3. **Si no ves eso:** verifica que tu bean `RestClient` se construye desde `RestClient.Builder` inyectado por Spring.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En producción reduce `sampling.probability` (por ejemplo `0.1` o usa *tail sampling* en el Collector) para no disparar costes de almacenamiento.
+2. **Si no ves eso:** verifica que tu bean `RestClient` se construye desde `RestClient.Builder` inyectado por Spring.
 
 ---
 
@@ -165,9 +166,10 @@ http_server_requests_seconds_bucket{application="pedidos-service",le="+Inf"} 430
 
 #### Comprueba que funciona
 
-1. Envía varias peticiones a `pedidos-service` y consulta `/actuator/prometheus`. **Debes ver:** series `http_server_requests_seconds_bucket` etiquetadas con `application="pedidos-service"`.
-2. Confirma que `exposure.include` lista solo `health,prometheus` (nunca `*` hacia redes externas).
-3. **Si no ves eso:** revisa que agregaste `io.micrometer:micrometer-registry-prometheus` en `build.gradle.kts`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Confirma que `exposure.include` lista solo `health,prometheus` (nunca `*` hacia redes externas).
+2. **Si no ves eso:** revisa que agregaste `io.micrometer:micrometer-registry-prometheus` en `build.gradle.kts`.
 
 ---
 
@@ -370,21 +372,19 @@ BUILD SUCCESSFUL in 6s
 
 #### Comprueba que funciona
 
-1. Ejecuta `./gradlew test` y confirma `ObservabilidadTest` en verde. **Debes ver:** `BUILD SUCCESSFUL`.
-2. Revisa que `include` en Actuator lista explícitamente solo los endpoints necesarios (`health,prometheus` en producción).
-3. **Si no ves eso:** revisa tus archivos `application*.yml` buscando cualquier `include: "*"` heredado de desarrollo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Revisa que `include` en Actuator lista explícitamente solo los endpoints necesarios (`health,prometheus` en producción).
+2. **Si no ves eso:** revisa tus archivos `application*.yml` buscando cualquier `include: "*"` heredado de desarrollo.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `MetricasPedidosService.registrarPedidoCreado(String zona)` reemplazas `zonaSegura` por `zona` directamente sin el filtro `ZONAS_PERMITIDAS` y ejecutas `./gradlew test`, ¿qué pasará con `ObservabilidadTest`?
-2. **Comprueba:** `registry.get("reparto.pedidos.creados").tag("zona", "OTRA")` fallará con `MeterNotFoundException` porque se creó una serie libre `zona="ZONA-LIBRE-9999"` sin control; restaura la lista cerrada `ZONAS_PERMITIDAS`.
+3. **Predice:** si en `MetricasPedidosService.registrarPedidoCreado(String zona)` reemplazas `zonaSegura` por `zona` directamente sin el filtro `ZONAS_PERMITIDAS` y ejecutas `./gradlew test`, ¿qué pasará con `ObservabilidadTest`?
+4. **Comprueba:** `registry.get("reparto.pedidos.creados").tag("zona", "OTRA")` fallará con `MeterNotFoundException` porque se creó una serie libre `zona="ZONA-LIBRE-9999"` sin control; restaura la lista cerrada `ZONAS_PERMITIDAS`.
 
 **Para ir más allá:** consulta la guía oficial de [Spring Boot Observability](https://docs.spring.io/spring-boot/reference/actuator/observability.html) y [Structured Logging](https://docs.spring.io/spring-boot/reference/features/logging.html#features.logging.structured).
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms8-traza

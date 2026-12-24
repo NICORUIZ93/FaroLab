@@ -83,16 +83,6 @@ respuesta en 127.0.0.1:8085 -> 200
 
 La app responde con código 200 en tu equipo y su título es el de OWASP Juice Shop. `docker port` confirma que el puerto 3000 del contenedor está mapeado a `127.0.0.1:8085`, no a `0.0.0.0`: fuera de tu equipo nadie lo ve.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `127.0.0.1:8085:3000` | Publica el puerto solo en tu equipo | El objetivo queda expuesto a la red |
-| `restart: "no"` | La víctima no se enciende sola al arrancar | Queda corriendo sin que lo sepas |
-| `container_name` | Un nombre fijo para la bitácora | Cada arranque le da un nombre distinto |
-| `labels: farolab.limpiar` | Marca el contenedor como de laboratorio | Cuesta distinguir lo de práctica de lo real |
-| `docker compose down` | Apaga y borra la víctima al terminar | Se acumulan contenedores vulnerables |
-
 **Ejemplo 3 · Rompe y compara: publicar en toda la red**
 
 `lab-victima/docker-compose.yml`
@@ -127,9 +117,9 @@ Con `0.0.0.0`, `docker port` muestra que el puerto queda publicado en **todas** 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: una línea con `127.0.0.1` y `aurora-victima-web encendido`.
-2. Ejecuta el Ejemplo 2. Debes ver: `respuesta en 127.0.0.1:8085 -> 200`, el título `OWASP Juice Shop` y un mapeo `127.0.0.1:8085`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que `docker port` reporta `0.0.0.0:8085`, señal de que el objetivo quedaría expuesto a la red.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que `docker port` reporta `0.0.0.0:8085`, señal de que el objetivo quedaría expuesto a la red.
 
 **Si no ves eso:** si `docker compose` no existe, usa `podman compose` o `podman-compose`. Si el código no llega a 200, la imagen aún está arrancando: Juice Shop tarda unos segundos; vuelve a ejecutar el bucle de espera.
 
@@ -204,20 +194,11 @@ X-Recruiting: /#/jobs
 
 Las cabeceras quedan guardadas en `salidas/cabeceras-01.txt` y la bitácora gana una fila que **apunta** a ese archivo. El informe se construirá leyendo evidencias, no recuerdos.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Alcance autorizado | Define qué puedes tocar | Dudas legales sobre cada paso |
-| Tabla de hallazgos | Relato ordenado y con ID | Notas sueltas imposibles de citar |
-| `curl -D` a un archivo | Evidencia cruda sin retocar | El hallazgo es solo tu palabra |
-| `tee` / `>>` a `salidas/` | Cada comando deja rastro | No se puede reproducir la prueba |
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: las primeras líneas de la bitácora con el alcance `127.0.0.1:8085`.
-2. Ejecuta el Ejemplo 2. Debes ver: cabeceras del servidor y una fila nueva `| H1 | Recon |` al final de la bitácora.
-3. Rompe y comprueba: borra la carpeta `salidas/` con `rm -rf salidas` y vuelve a ejecutar el Ejemplo 2. Debes ver un error de `curl` al no poder escribir el archivo, señal de que la evidencia necesita su carpeta.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: borra la carpeta `salidas/` con `rm -rf salidas` y vuelve a ejecutar el Ejemplo 2. Debes ver un error de `curl` al no poder escribir el archivo, señal de que la evidencia necesita su carpeta.
 
 **Si no ves eso:** si la bitácora no crece, revisa que estás en `aurora-cyber` y que usas `>>` (añadir) y no `>` (sobrescribir). Si `curl` no guarda cabeceras, crea la carpeta con `mkdir -p salidas`.
 
@@ -295,15 +276,6 @@ codigo=1
 
 Un objetivo que no está en `alcance.txt` recibe «FUERA de alcance» y el código 1. Un script que empiece con `python3 guardian.py "$objetivo" || exit` se niega a continuar solo.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `alcance.txt` | La lista de lo autorizado, revisable | El permiso vive solo en tu memoria |
-| `en_alcance` | La decisión, en una función probable | La regla se repite y se contradice |
-| Código de salida 0/1 | Permite encadenar con `\|\|` | El script sigue aunque esté fuera |
-| Comentarios con `#` | Anotar por qué entró cada objetivo | No se sabe quién autorizó qué |
-
 **Ejemplo 3 · Rompe y comprueba: encadenar el guardián con un escaneo**
 
 ```bash
@@ -327,17 +299,15 @@ En el primer caso el guardián deja pasar y el escaneo se ejecutaría; en el seg
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `DENTRO de alcance: 127.0.0.1:8085` y `codigo=0`.
-2. Ejecuta el Ejemplo 2. Debes ver: `FUERA de alcance: 8.8.8.8:80 — detente` y `codigo=1`.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que el intento autorizado llega a `-> aquí iría el escaneo`, pero el no autorizado se corta y ese texto no aparece.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que el intento autorizado llega a `-> aquí iría el escaneo`, pero el no autorizado se corta y ese texto no aparece.
 
 **Si no ves eso:** si el guardián siempre deja pasar, revisa que `alcance.txt` tiene un objetivo por línea y que lo comparas con el mismo formato `ip:puerto`. Si `python3` no encuentra `alcance.txt`, confirma que estás en la misma carpeta donde lo creaste.
 
 **Para ir más allá:** [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) · [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) · [Reglas de enfrentamiento en pentest (PTES)](http://www.pentest-standard.org/) · [Documentación de Nmap](https://nmap.org/book/man.html)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy5-alcance

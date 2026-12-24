@@ -105,7 +105,6 @@ email "ana" -> botón deshabilitado; email "ana@x.com" -> botón habilitado
 
 El botón se habilita solo cuando el email es válido: el estado controla tanto el input como el botón.
 
-
 #### Comprueba que funciona
 
 El input y el estado van siempre sincronizados: el botón se habilita solo cuando el email contiene `@`, porque la validación lee el estado en cada render. Controlar el formulario desde el estado es lo que te deja validar en vivo y reaccionar a lo que el usuario escribe, tecla a tecla.
@@ -115,8 +114,6 @@ El input y el estado van siempre sincronizados: el botón se habilita solo cuand
 En el **Módulo 7** cierras el curso: optimizas re-renders, pruebas un componente y armas la **tienda completa** juntando todo lo aprendido.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: re6-router

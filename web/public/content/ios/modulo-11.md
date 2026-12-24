@@ -198,16 +198,6 @@ BUILD SUCCEEDED
 
 La configuración `Staging` produce una app con **otro identificador**: las dos conviven instaladas en el mismo teléfono.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `MARKETING_VERSION` | La versión que ve la gente | La tienda no muestra una versión legible |
-| `CURRENT_PROJECT_VERSION` | El número de compilación | Dos subidas con el mismo número se rechazan |
-| `PRODUCT_BUNDLE_IDENTIFIER` | La identidad de la app en el teléfono | Prueba y producción se pisan al instalar |
-| Configuración `Staging` | Ajustes por entorno sin tocar el código | Cambiar a mano el identificador antes de cada compilación |
-| `plutil -p` | Lee lo que realmente quedó en la app | Se asume que la declaración llegó |
-
 **Ejemplo 4 · Una versión que la tienda no aceptaría**
 
 `ruta-tienda/Config/Base.xcconfig`
@@ -239,9 +229,9 @@ versión 1.0-beta: formato inválido (la tienda pide enteros separados por punto
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `BUILD SUCCEEDED`, el identificador `com.farolab.rutatienda`, versión `1.0` y compilación `1`.
-2. Ejecuta el Ejemplo 3. Debes ver: `BUILD SUCCEEDED` y el identificador `com.farolab.rutatienda.staging`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `versión 1.0-beta: formato inválido`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `versión 1.0-beta: formato inválido`.
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el esquema, comprueba el nombre con `xcodebuild -list`. Si `plutil` no encuentra el archivo, el compilado quedó en otra carpeta: busca `RutaTienda.app` dentro de `build`.
 
@@ -363,17 +353,6 @@ plutil -p build/Build/Products/Debug-iphonesimulator/RutaTienda.app/Info.plist |
 
 La pantalla de inicio de una app de SwiftUI se declara con la clave `UILaunchScreen` del `Info.plist`: sin imagen ni guion gráfico, el sistema muestra una pantalla vacía del color de fondo hasta que tu primera vista está lista.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Imagen de 1024 × 1024 | Origen de todos los tamaños | Xcode no puede generar el ícono |
-| `Contents.json` | Dice qué imagen es el ícono | El catálogo queda sin ícono |
-| `ASSETCATALOG_COMPILER_APPICON_NAME` | Enlaza la app con el catálogo | La app sale con el ícono genérico |
-| `Assets.car` | El catálogo ya compilado | No hay recursos en el paquete |
-| `hasAlpha: no` | Cumple la regla de transparencia | La tienda rechaza el ícono |
-| `UILaunchScreen` | La pantalla de inicio | Pantalla negra o vacía en el arranque |
-
 **Ejemplo 4 · Un ícono con transparencia**
 
 `ruta-tienda/Herramientas/icono.swift`
@@ -411,9 +390,9 @@ La imagen se ve igual de azul, pero lleva canal alfa: es el tipo de detalle que 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `pixelWidth: 1024`, `pixelHeight: 1024` y `hasAlpha: no`.
-2. Ejecuta el Ejemplo 2. Debes ver: `BUILD SUCCEEDED`, `1` y `1`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `hasAlpha: yes`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `hasAlpha: yes`.
 
 **Si no ves eso:** si no aparece `Assets.car`, revisa que el catálogo esté dentro de la carpeta `App` y que `ASSETCATALOG_COMPILER_APPICON_NAME` valga `AppIcon`. Si `sips` no está, estás fuera de macOS.
 
@@ -491,16 +470,6 @@ security find-identity -v -p codesigning | tail -1
 
 Muestra solo el recuento de identidades de firma válidas que hay en el llavero de este Mac (la lista con los nombres no se imprime). En este Mac hay una y no se usó en ningún ejemplo (no se comprobó de qué tipo es). Una cifra de cero significaría que no hay ninguna.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `.xcarchive` | La app compilada para dispositivos, lista para exportar | Nada que subir a la tienda |
-| Certificado | Dice quién firma | La firma no identifica a nadie |
-| Perfil de aprovisionamiento | Liga app, certificado y permisos | El sistema rechaza instalar |
-| Firma ad hoc | Prueba el mecanismo sin cuenta | — (no sirve para publicar) |
-| `codesign -dv` | Muestra el estado de la firma | No se sabe si la app está firmada |
-
 **Ejemplo 4 · Exportar sin cuenta**
 
 `ruta-tienda/ExportOptions.plist`
@@ -529,9 +498,9 @@ La exportación para la tienda se detiene con `No Team Found in Archive`: el arc
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `ARCHIVE SUCCEEDED` y dentro de `Products/Applications` la `RutaTienda.app`.
-2. Ejecuta el Ejemplo 2. Debes ver: `code object is not signed at all` para el archivo y `Signature=adhoc` para la copia.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `error: exportArchive No Team Found in Archive` y `EXPORT FAILED`, no un `.ipa`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `error: exportArchive No Team Found in Archive` y `EXPORT FAILED`, no un `.ipa`.
 
 **Si no ves eso:** si el archivo falla por falta de equipo de desarrollo, mantén `CODE_SIGNING_ALLOWED=NO`. Si `find-identity` imprime una cifra distinta, es la de tu llavero: es normal.
 
@@ -602,7 +571,6 @@ El archivo es una lista de propiedades válida y declara que la app **no** rastr
 
 **Ejemplo 2 · El manifiesto llega a la app compilada**
 
-
 ```bash
 xcodebuild build -project RutaTienda.xcodeproj -scheme RutaTienda -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -o "BUILD SUCCEEDED\|BUILD FAILED"
 find build/Build/Products/Debug-iphonesimulator/RutaTienda.app -name "PrivacyInfo.xcprivacy" | sed "s|.*/||"
@@ -639,16 +607,6 @@ UserDefaults: usada y declarada
 
 La app usa `UserDefaults` y el manifiesto lo declara. La comprobación es una regla local sencilla; no sustituye la validación que hace la tienda, pero detecta el olvido más común.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `NSPrivacyTracking` | Declara si se rastrea al usuario | La tienda no sabe qué responder |
-| `NSPrivacyCollectedDataTypes` | Qué datos se recogen | Información incompleta para la ficha |
-| `NSPrivacyAccessedAPITypes` | APIs de motivo requerido y su código | Rechazo de la subida |
-| `plutil -lint` | Valida que el archivo es un `plist` | Un error de sintaxis se descubre al subir |
-| Regla de búsqueda local | Detecta una API usada y no declarada | El olvido llega hasta la revisión |
-
 **Ejemplo 4 · Un manifiesto roto**
 
 `ruta-tienda/App/PrivacyInfo.xcprivacy`
@@ -675,18 +633,15 @@ Una etiqueta sin cerrar bastó para que el archivo deje de ser válido. Sin `plu
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `App/PrivacyInfo.xcprivacy: OK` y `false`.
-2. Ejecuta el Ejemplo 3. Debes ver: `UserDefaults: usada y declarada`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un mensaje de `plutil` con `Encountered non-empty <false>`, es decir, que el archivo no se pudo leer como lista de propiedades.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un mensaje de `plutil` con `Encountered non-empty <false>`, es decir, que el archivo no se pudo leer como lista de propiedades.
 
 **Si no ves eso:** si `find` no encuentra el manifiesto dentro de la app, revisa que esté dentro de la carpeta `App`. Si el Ejemplo 3 dice «falta declararla», el manifiesto no menciona la categoría de `UserDefaults`.
 
 **Para ir más allá:** [Manifiestos de privacidad](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) · [Subir compilaciones a App Store Connect](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds) · [TestFlight](https://developer.apple.com/testflight/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io11-appstoreconnect

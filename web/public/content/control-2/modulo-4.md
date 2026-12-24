@@ -14,7 +14,6 @@
 - Recuperar \(G(s)\) desde \((A,B,C,D)\) y ligar autovalores con polos.
 - Escribir el modelo discreto \((A_d, B_d)\) con el periodo de muestreo.
 
-
 **Diagrama del tema:**
 
 ```mermaid
@@ -119,8 +118,6 @@ Pasa \(\ddot{y} + 3\dot{y} + 2y = u\) a espacio de estados y halla sus autovalor
 </details>
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: c2-companion

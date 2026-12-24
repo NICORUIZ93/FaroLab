@@ -213,8 +213,6 @@ En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación
 
 ## Autoevaluación del capítulo
 
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
-
 ```practica
 id: ac-zmag
 pregunta: Una impedancia \(Z=3+j4\ \Omega\). ¿Cuál es \(|Z|\)?

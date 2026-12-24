@@ -24,14 +24,6 @@ j12-builder-invariantes
 
 [Laboratorio visual interactivo: Patrones modernos en Java](/visuals/temas/java/modulo-12-patrones.html)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Constructor privado en `ConfiguracionEnvio` | Impide instanciar la configuración saltándose al Builder | Cualquiera podría crear objetos sin validar reglas mínimas |
-| Valores por defecto razonables en `Builder` | Permite omitir parámetros opcionales (`timeoutMs = 1500`, `reintentos = 2`) | Cada llamada tendría que repetir siempre todos los campos |
-| Guardas en `build()` | Verifica reglas cruzadas e intervalos antes de construir el objeto inmutable | Un `timeoutMs = -100` pasaría silenciosamente hasta fallar luego en red |
-
 **Fragmento del Builder con validación en `DemoPatronesAurora.java`:**
 
 ```java
@@ -61,9 +53,10 @@ Builder válido: ConfiguracionEnvio[destino=Bogotá, timeoutMs=800, reintentos=3
 
 #### Comprueba que funciona
 
-1. Compila y ejecuta `DemoPatronesAurora`.
-2. Verifica que `.timeoutMs(-100).build()` lanza `IllegalStateException` antes de construir el objeto, mientras `.timeoutMs(800).reintentos(3).build()` imprime el objeto completo.
-3. **Rompe y comprueba · 2 min:** pasa `.reintentos(9).build()` y verifica cómo `build()` detiene la creación con el mensaje exacto `reintentos debe estar entre 0 y 5, recibido=9`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Verifica que `.timeoutMs(-100).build()` lanza `IllegalStateException` antes de construir el objeto, mientras `.timeoutMs(800).reintentos(3).build()` imprime el objeto completo.
+2. **Rompe y comprueba · 2 min:** pasa `.reintentos(9).build()` y verifica cómo `build()` detiene la creación con el mensaje exacto `reintentos debe estar entre 0 y 5, recibido=9`.
 
 ---
 
@@ -88,14 +81,6 @@ flowchart LR
   Factory -->|"Clave encontrada"| Vip["m -> Math.round(m * 0.85)"]
   Factory -->|"Clave desconocida"| Est["Fallback ESTANDAR (m -> m)"]
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `Map<String, UnaryOperator<Long>>` | Asocia cada clave de negocio directamente a su función de cálculo | Vuelves a bloques `if/else` acoplados cada vez que entra una promoción |
-| `getOrDefault(clave, respaldo)` | Devuelve estrategia estándar cuando llega un perfil desconocido | `map.get("NUEVO").apply(...)` lanzaría `NullPointerException` |
-| `Map.of(...)` inmutable | Evita alteraciones accidentales de reglas en tiempo de ejecución | Cualquier código podría sobrescribir tarifas compartidas |
 
 **Uso verificado en `DemoPatronesAurora.java`:**
 
@@ -149,14 +134,6 @@ flowchart LR
   Red -->|"Delega"| Base["CotizadorBase"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| Implementar `CotizadorPrecio` en cada decorador | Hace al decorador intercambiable con el objeto original | El código cliente tendría que cambiar de tipo según qué capas uses |
-| Constructor `CotizadorConAuditoria(CotizadorPrecio interno)` | Permite encadenar dinámicamente auditoría, redondeo o métricas | Volverías a acoplar un comportamiento fijo dentro de la clase base |
-| Composición `Auditoria(Redondeo(base))` | Controla explícitamente el orden: primero redondea (`1271 -> 1270`), luego audita | Auditar antes de redondear registraría un importe distinto al cobrado |
-
 **Composición real en `DemoPatronesAurora.java`:**
 
 ```java
@@ -195,14 +172,6 @@ En lugar de exponer `public class CotizadorBase`, declárala sin `public` (*pack
 j12-superficie-publica
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `static final class CotizadorBase` sin `public` | Oculta la clase concreta fuera del paquete donde vive el contrato | Otros paquetes instanciarían `new CotizadorBase()` directamente |
-| Fábrica `static CotizadorPrecio base()` | Entrega una instancia lista cumpliendo el contrato sin filtrar implementación | Obligas al cliente a conocer nombres internos de clases concretas |
-| Menos métodos `public` | Facilita evolucionar implementaciones internas con cero regresiones | Cada firma pública accidental requiere mantenerla entre versiones |
-
 ```java
 // Contrato común compartido entre el componente base y sus decoradores
 public interface CotizadorPrecio {
@@ -232,9 +201,9 @@ Decorator con IVA: 1511
 
 #### Comprueba que funciona
 
-1. Observa cómo el cliente obtiene el cotizador mediante `CotizadorPrecio.base()` sin nombrar `CotizadorBase`.
-2. Revisa tu último código: identifica clases auxiliares que podrían pasar de `public` a *package-private*.
-3. **Rompe y comprueba · 2 min:** si sacas `CotizadorBase` a su propio archivo `CotizadorBase.java` en un paquete `com.aurora.interno` sin `public`, verifica cómo `javac` impide instanciarla desde fuera del paquete mientras `CotizadorPrecio.base()` funciona.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** si sacas `CotizadorBase` a su propio archivo `CotizadorBase.java` en un paquete `com.aurora.interno` sin `public`, verifica cómo `javac` impide instanciarla desde fuera del paquete mientras `CotizadorPrecio.base()` funciona.
 
 ---
 
@@ -255,14 +224,6 @@ j12-evolucion-api
 ```
 
 [Laboratorio visual interactivo: Compatibilidad de APIs y evolución segura](/visuals/temas/java/modulo-21-compatibilidad.html)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `default long calcularConIva(...)` | Agrega funcionalidad sin obligar a reescribir implementaciones existentes | Cada clase o mock que implemente `CotizadorPrecio` deja de compilar |
-| `@Deprecated(since = "2.0", forRemoval = true)` | Comunica versión de retiro y avisa en compilación/IDE | Quitar el método de golpe rompe builds externos sin previo aviso |
-| Retorno explícito en centavos (`long`) | Sustituye métodos antiguos basados en `double` | Errores de redondeo binario en importes monetarios |
 
 **Archivo completo en `Red de seguridad` — `DemoPatronesAurora.java`:**
 
@@ -429,9 +390,10 @@ Decorator con IVA: 1511
 
 #### Comprueba que funciona
 
-1. Compila con `javac -Xlint:deprecation DemoPatronesAurora.java` y observa que mientras nadie invoque `calcularPesos`, compila limpio.
-2. Invoca `cadena.calcularPesos(1000L)` desde `main` y verifica la advertencia `[removal] calcularPesos(long) in CotizadorPrecio has been deprecated and marked for removal`.
-3. **Rompe y comprueba · 2 min:** quita la palabra `default` delante de `calcularConIva(...)` en `CotizadorPrecio`, intenta compilar y observa cómo fallan `CotizadorBase`, `CotizadorConRedondeo` y `CotizadorConAuditoria` al instante. Restaura `default`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Invoca `cadena.calcularPesos(1000L)` desde `main` y verifica la advertencia `[removal] calcularPesos(long) in CotizadorPrecio has been deprecated and marked for removal`.
+2. **Rompe y comprueba · 2 min:** quita la palabra `default` delante de `calcularConIva(...)` en `CotizadorPrecio`, intenta compilar y observa cómo fallan `CotizadorBase`, `CotizadorConRedondeo` y `CotizadorConAuditoria` al instante. Restaura `default`.
 
 ---
 
@@ -454,8 +416,6 @@ Decorator con IVA: 1511
 **Para ir más allá:** revisa *Effective Java* (ítems sobre Builder, encapsulación y diseño de interfaces para evolución) y la documentación oficial de `@Deprecated` en [OpenJDK 25 Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html).
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: jv12-builder

@@ -305,9 +305,9 @@ La clave está ahí, completa. Con ella se puede llamar al servidor como si fuer
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debe aparecer `construida` y una lista con `classes.dex`.
-2. Ejecuta el Ejemplo 3. Debes ver la clave y la dirección `http://`.
-3. Rompe y comprueba: parte la clave en dos, `"clave_lab_7f3a" + "9c2e51d84b60"`, construye y mira otra vez. Sigue apareciendo entera, porque el compilador une los textos. Restaura el archivo.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: parte la clave en dos, `"clave_lab_7f3a" + "9c2e51d84b60"`, construye y mira otra vez. Sigue apareciendo entera, porque el compilador une los textos. Restaura el archivo.
 
 **Si no ves eso:** si la construcción falla al descargar, repite `docker build`. En Mac con procesador Apple, Docker traduce el taller (`--platform linux/amd64`), porque Robolectric no tiene versión para Linux en ese procesador: irá más lento. No lo probamos en un Mac.
 
@@ -431,9 +431,10 @@ El código de salida distinto de cero es lo que usa la integración continua par
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el Ejemplo 1. Debes ver siete hallazgos.
-2. Ejecuta el Ejemplo 2. Debe decir `publicación detenida`.
-3. Rompe y comprueba: en el manifiesto borra `android:allowBackup="true"`, construye y audita. El hallazgo **sigue**, porque el valor por defecto es permitirlas. No decidir también es una decisión. Restaura el archivo.
+2. Rompe y comprueba: en el manifiesto borra `android:allowBackup="true"`, construye y audita. El hallazgo **sigue**, porque el valor por defecto es permitirlas. No decidir también es una decisión. Restaura el archivo.
 
 **Si no ves eso:** si el auditor no encuentra el archivo, construye primero la versión insegura con el Tema 1.
 
@@ -844,8 +845,6 @@ LISTA PARA PUBLICAR: notas-segura.apk
 **Para ir más allá:** [MASVS, estándar de OWASP](https://mas.owasp.org/MASVS/) · [Buenas prácticas de seguridad (Android)](https://developer.android.com/privacy-and-security/security-tips) · [Configuración de red](https://developer.android.com/privacy-and-security/security-config) · [Robolectric](https://robolectric.org/) · [Firma de apps](https://source.android.com/docs/security/features/apksigning)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy17a-secreto

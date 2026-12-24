@@ -63,16 +63,6 @@ fl02-items
 
 ![Captura real: se crea la tabla Productos, se guarda un ítem con atributos de varios tipos y get-item lo devuelve](./figures/m02-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clave primaria | Identifica cada ítem y decide en qué servidor vive | No hay forma de pedir un ítem concreto |
-| Tipos (`S`, `N`, `BOOL`…) | La API necesita saber cómo interpretar cada valor | Un número se guardaría como texto y no se podría sumar |
-| Modo `PAY_PER_REQUEST` | Cobra por uso sin reservar capacidad | Con `PROVISIONED` hay que calcular cuánto reservar |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Tu primera tabla**
 
 `--attribute-definitions` declara **solo los atributos que son clave**, con su tipo; `--key-schema` dice cuál es la clave y de qué clase (`HASH` es la clave de partición).
@@ -148,9 +138,10 @@ Camiseta Faro
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Crea una tabla `Clientes` con clave `email` (texto) y guarda dos ítems con atributos distintos.
-2. Lee uno con `get-item` y comprueba que `--query` extrae el atributo que quieres.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si guardas un ítem **sin** la clave primaria (`put-item` con `{"nombre": {"S": "x"}}`). Ejecútalo: DynamoDB rechaza el ítem con `ValidationException … Missing the key sku`. La clave es lo único obligatorio.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si guardas un ítem **sin** la clave primaria (`put-item` con `{"nombre": {"S": "x"}}`). Ejecútalo: DynamoDB rechaza el ítem con `ValidationException … Missing the key sku`. La clave es lo único obligatorio.
 
 **Si no ves eso:** si `create-table` dice `ResourceInUseException`, la tabla ya existe (bórrala con `aws dynamodb delete-table --table-name Productos`); si el JSON da error de sintaxis, revisa las comillas simples exteriores y las dobles interiores.
 
@@ -179,15 +170,6 @@ fl02-query
 ```
 
 ![Captura real: query de los pedidos de Ana desde febrero, ordenados de más nuevo a más viejo, frente a un scan que lee toda la tabla](./figures/m02-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clave de partición | Agrupa y reparte los ítems | No se puede consultar por cliente |
-| Clave de ordenación | Ordena dentro de la partición y permite rangos | Pedir «los de este mes» exige leer todos |
-| `query` | Lee solo una partición | Con `scan` lees (y pagas) la tabla entera |
-| Expression attribute values (`:c`) | Separan el valor de la expresión | Mezclar valores en el texto abre la puerta a errores |
 
 **Ejemplo 1 · Una tabla con dos claves**
 
@@ -286,9 +268,10 @@ Los dos devuelven **1** ítem, pero el `scan` **examinó 5** (toda la tabla) y d
 
 #### Comprueba que funciona
 
-1. Consulta los pedidos de `marta` y los de un cliente que no existe: el segundo devuelve una lista vacía, sin error.
-2. Pide los pedidos de `ana` entre `2026-01-01` y `2026-02-28` con `fecha BETWEEN :a AND :b`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si haces un `query` **sin** la clave de partición (`--key-condition-expression "fecha >= :f"`). Ejecútalo: DynamoDB lo rechaza con `ValidationException … Query condition missed key schema element: cliente`. Un `query` siempre empieza por la partición.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Pide los pedidos de `ana` entre `2026-01-01` y `2026-02-28` con `fecha BETWEEN :a AND :b`.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si haces un `query` **sin** la clave de partición (`--key-condition-expression "fecha >= :f"`). Ejecútalo: DynamoDB lo rechaza con `ValidationException … Query condition missed key schema element: cliente`. Un `query` siempre empieza por la partición.
 
 **Si no ves eso:** si la CLI dice `Invalid KeyConditionExpression`, revisa que cada marcador (`:c`) esté definido en `--expression-attribute-values`; si el resultado sale vacío, comprueba que el tipo del valor coincide con el de la clave (`S` frente a `N`).
 
@@ -315,15 +298,6 @@ fl02-escrituras
 ```
 
 ![Captura real: una actualización condicional falla con ConditionalCheckFailedException y una transacción escribe dos ítems a la vez](./figures/m02-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `update-item` | Cambia un atributo sin reescribir el ítem | Tendrías que leer, modificar y reescribir (y otro proceso podría pisarte) |
-| Condición | Hace la escritura segura ante concurrencia | Dos procesos sobrescriben el trabajo del otro |
-| Transacción | Todas las escrituras o ninguna | Un fallo a la mitad deja los datos incoherentes |
-| `#nombre` | Escribe atributos que son palabras reservadas | DynamoDB rechaza la expresión |
 
 **Ejemplo 1 · Actualizar un atributo**
 
@@ -422,9 +396,9 @@ Las dos escrituras y la comprobación se aplican **juntas**. En el último inten
 
 #### Comprueba que funciona
 
-1. Cambia el `estado` de un pedido con `update-item` y confirma con `get-item` que `monto` no cambió.
-2. Intenta crear dos veces el mismo ítem con `attribute_not_exists(cliente)`: la segunda falla.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si usas `SET total = :t` (la palabra reservada `total`). Ejecútalo y lee el error `Attribute name is a reserved keyword`. Arréglalo con `#t` en `--expression-attribute-names`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice qué pasa si usas `SET total = :t` (la palabra reservada `total`). Ejecútalo y lee el error `Attribute name is a reserved keyword`. Arréglalo con `#t` en `--expression-attribute-names`.
 
 **Si no ves eso:** si `update-item` crea un ítem nuevo en lugar de cambiar el existente, la clave que enviaste no coincide (revisa mayúsculas y tipos); si una transacción falla sin explicación, el error `TransactionCanceledException` lista el motivo de cada operación.
 
@@ -454,14 +428,6 @@ fl02-indices
 ```
 
 ![Captura real: query al índice por-estado devuelve los pedidos enviados de todos los clientes sin hacer scan](./figures/m02-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| GSI | Permite otra forma de buscar sin `scan` | La segunda pregunta sobre los datos exige leer toda la tabla |
-| `Projection` | Controla cuánto se copia al índice | Copiar todo cuesta almacenamiento; copiar poco obliga a leer la tabla |
-| TTL | Borra datos caducados sin código | Los datos temporales se acumulan |
 
 **Ejemplo 1 · Añadir un índice a una tabla existente**
 
@@ -560,10 +526,7 @@ DELETING
 
 **Para ir más allá:** [Guía de DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Palabras reservadas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html) · [Diseño con claves](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html) · [Índices secundarios](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl2-dynamo

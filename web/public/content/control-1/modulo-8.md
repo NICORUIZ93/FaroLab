@@ -241,8 +241,6 @@ M_p &= 16.3\%, \qquad t_p=\frac{\pi}{1.732}=1.814\,\text{s}, \qquad t_s=\frac{4}
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m8-mp
 pregunta: Segundo orden con \(\zeta=0{,}5\). Sobreimpulso \(M_p=e^{-\zeta\pi/\sqrt{1-\zeta^2}}\times100\). ¿%?

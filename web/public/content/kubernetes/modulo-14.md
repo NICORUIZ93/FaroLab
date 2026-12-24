@@ -36,16 +36,8 @@ km14-hpa
 
 ![Captura real: con el generador de carga el HPA sube el uso de CPU por encima del 50 % y escala la web de 1 a 4 réplicas, y al quitar la carga vuelve a 1](./figures/m14-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| metrics-server | Mide el uso de CPU de cada Pod | El HPA muestra `<unknown>` y no escala |
-| `resources.requests.cpu` | Base del porcentaje | `failed to get cpu utilization: missing request for cpu` |
-| `maxReplicas` | Techo de gasto y de carga para el clúster | Un pico (o un ataque) crea Pods sin fin |
-| `behavior.scaleDown` | Bajar sin oscilar | Réplicas que suben y bajan cada minuto |
-
-Más ejemplos, de a un escalón:
+- **`resources.requests.cpu`:** base del porcentaje.
+- **`behavior.scaleDown`:** bajar sin oscilar.
 
 **Ejemplo 1 · Medir el uso**
 
@@ -193,16 +185,6 @@ km14-pdb
 
 ![Captura real: con tres réplicas y minAvailable 2 el PDB permite una interrupción; el drain desaloja un Pod y los demás quedan bloqueados por el presupuesto hasta el tiempo límite, y uncordon devuelve el nodo](./figures/m14-tema2-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `minAvailable` | Mínimo de Pods vivos durante un mantenimiento | Un drain deja la aplicación sin réplicas |
-| `cordon` | Que no lleguen Pods nuevos al nodo que se mantiene | Los Pods desalojados vuelven al mismo nodo |
-| `uncordon` | Devolver el nodo al servicio | El nodo queda vacío para siempre |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Una web con presupuesto**
 
 `escalar/web-pdb.yaml`
@@ -325,16 +307,6 @@ km14-nodos
 ```
 
 ![Captura real: con el nodo etiquetado disco=ssd el Pod que pide ssd corre y el que pide hdd queda Pending; con el taint dedicado=bd el Pod normal queda Pending y el que lo tolera corre](./figures/m14-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Etiqueta del nodo | Describe el hardware o la zona | Los selectores no tienen nada que elegir |
-| `nodeAffinity` required | Ubicación obligatoria | El Pod corre en un nodo sin el hardware que necesita |
-| Taint + toleration | Reservar nodos para ciertas cargas | Cualquier aplicación ocupa el nodo de la base de datos |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Etiquetar el nodo y elegirlo**
 
@@ -480,16 +452,6 @@ km14-reparto
 
 ![Captura real: con anti-afinidad obligatoria por nodo, en un clúster de un nodo solo corre una réplica y dos quedan Pending; con anti-afinidad preferente y con topologySpreadConstraints corren las tres](./figures/m14-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `topologyKey` | Define qué es «el mismo lugar» | La regla no sabe si separar por nodo o por zona |
-| `required` vs `preferred` | Obligación o deseo | Réplicas `Pending` o réplicas juntas |
-| `maxSkew` | Cuánta diferencia se tolera entre dominios | Todas las réplicas en una zona |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Anti-afinidad obligatoria en un solo nodo**
 
 `escalar/separadas.yaml`
@@ -633,10 +595,7 @@ Con un solo dominio no hay diferencia posible: las tres caben. Con tres nodos, `
 
 **Para ir más allá:** [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Interrupciones y PDB](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) · [Asignar Pods a nodos](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) · [Taints y tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) · [Topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s14-hpa

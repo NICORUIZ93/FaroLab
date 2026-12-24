@@ -36,16 +36,6 @@ dk06-compose
 
 ![Captura real: docker compose up -d --build crea la red tienda_default, el volumen y los contenedores db y api, y curl /productos responde desde PostgreSQL](./figures/m06-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `services:` | Describe cada contenedor con sus opciones | No hay nada que levantar |
-| Nombre del servicio (`db`) | Es también su nombre en la red del proyecto | La API no sabría a qué host conectarse |
-| `volumes:` de primer nivel | Declara el volumen que usa la base | `service "db" refers to undefined volume datos-db` |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La API ahora lee de PostgreSQL**
 
 La API usa **`pg`**, la librería estándar de PostgreSQL para Node. `pg` lee la conexión de las variables `PGHOST`, `PGUSER`, `PGPASSWORD` y `PGDATABASE`, así que el código no tiene ni una dirección escrita.
@@ -253,9 +243,10 @@ Los productos ya no están escritos en el código: salieron de PostgreSQL, que l
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose up -d --build` y abre `http://localhost:3000/productos` en el navegador.
-2. Ejecuta `docker network ls` y `docker volume ls`: busca `tienda_default` y `tienda_datos-db`, creados por Compose.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con un error de sangría. En `compose.yaml`, quita dos espacios delante de `image: postgres:18-alpine` y ejecuta `docker compose config`. Verás `yaml: line 5: mapping values are not allowed in this context` (el número es la línea del problema) y no se levanta nada. Restaura la sangría.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta `docker network ls` y `docker volume ls`: busca `tienda_default` y `tienda_datos-db`, creados por Compose.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con un error de sangría. En `compose.yaml`, quita dos espacios delante de `image: postgres:18-alpine` y ejecuta `docker compose config`. Verás `yaml: line 5: mapping values are not allowed in this context` (el número es la línea del problema) y no se levanta nada. Restaura la sangría.
 
 **Si no ves eso:** si `docker compose` dice `unknown command`, tienes la versión vieja (`docker-compose`, con guion). Actualiza Docker Desktop o instala el paquete `docker-compose-plugin` en Linux.
 
@@ -288,16 +279,6 @@ dk06-comandos
 ```
 
 ![Captura real: después de docker compose down y up, los productos insertados siguen en la base porque down no borra el volumen](./figures/m06-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `compose exec SERVICIO` | Entra al servicio sin saber el nombre del contenedor | Tendrías que buscar `tienda-db-1` a mano |
-| `down` sin `-v` | Limpia contenedores y red, conserva los datos | — |
-| `down -v` | Empezar de cero, incluida la base | Si lo usas por costumbre, pierdes los datos |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Registros y `exec`**
 
@@ -397,16 +378,6 @@ dk06-healthcheck
 
 ![Captura real: sin healthcheck la API sale con «No hay base de datos: connect ECONNREFUSED»; con service_healthy espera a que db esté Healthy y arranca bien](./figures/m06-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `healthcheck` en `db` | Docker sabe cuándo PostgreSQL acepta conexiones | Nadie distingue «contenedor encendido» de «base lista» |
-| `condition: service_healthy` | La API espera a la base sana | La API arranca antes y sale con `ECONNREFUSED` |
-| `pg_isready -h localhost` | Prueba por TCP, solo responde el servidor definitivo | El healthcheck da «sano» durante la inicialización temporal |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Sin healthcheck, la API se cae**
 
 `tienda/compose.sin-espera.yaml`
@@ -497,9 +468,10 @@ El primer registro guardado es la salida de `pg_isready` en uno de los primeros 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que en `docker compose ps` la base dice `(healthy)`.
-2. Repite el ejemplo 1 y compara los registros de la API con los del ejemplo 2.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el healthcheck nunca pasa. En `compose.yaml` agrega `-p 5433` al `test` (`pg_isready -h localhost -p 5433 -U postgres -d tienda`: un puerto donde PostgreSQL no escucha) y ejecuta `docker compose down -v` y `docker compose up -d`. Tras unos 30 segundos (15 intentos cada 2 s), Compose termina con `dependency failed to start: container tienda-db-1 is unhealthy` y la API nunca arranca. Quita el `-p 5433`. (Ojo: `pg_isready` solo comprueba que el servidor acepta conexiones; aunque le des una base que no existe, responde que está listo.)
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Repite el ejemplo 1 y compara los registros de la API con los del ejemplo 2.
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el healthcheck nunca pasa. En `compose.yaml` agrega `-p 5433` al `test` (`pg_isready -h localhost -p 5433 -U postgres -d tienda`: un puerto donde PostgreSQL no escucha) y ejecuta `docker compose down -v` y `docker compose up -d`. Tras unos 30 segundos (15 intentos cada 2 s), Compose termina con `dependency failed to start: container tienda-db-1 is unhealthy` y la API nunca arranca. Quita el `-p 5433`. (Ojo: `pg_isready` solo comprueba que el servidor acepta conexiones; aunque le des una base que no existe, responde que está listo.)
 
 **Si no ves eso:** si la API arranca bien también en el ejemplo 1, tu máquina inicializó PostgreSQL más rápido de lo que tardó la API en conectarse. Repite el ejemplo: **sin** healthcheck el resultado depende de la suerte; **con** él, nunca.
 
@@ -528,16 +500,6 @@ dk06-variables
 ```
 
 ![Captura real: docker compose config muestra la contraseña tomada del .env y el puerto 5432 agregado por compose.override.yaml](./figures/m06-tema4-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `${DB_PASSWORD:?…}` | La contraseña sale del entorno y es obligatoria | Contraseña escrita en el archivo que va a git |
-| `.env` | Cada máquina tiene sus valores sin tocar el `compose.yaml` | Habría que editar el archivo en cada servidor |
-| `compose.override.yaml` | Ajustes locales que se combinan solos | Mezclar cosas de desarrollo con la configuración base |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Variables con valor por defecto y obligatorias**
 
@@ -661,18 +623,15 @@ Con el override (combinado solo), la base publica el 5432 en `127.0.0.1`. Pidien
 
 #### Comprueba que funciona
 
-1. Crea `.env` con tu contraseña y ejecuta `docker compose config`: debe mostrarla en `POSTGRES_PASSWORD` y `PGPASSWORD`.
-2. Cambia `API_PORT` en `.env`, ejecuta `docker compose up -d` y comprueba que solo se recrea la API.
-3. **Rompe y comprueba · 2 min:** predice cuál gana entre la terminal y el `.env`. Ejecuta `API_PORT=3005 docker compose config | grep published`. Sale `3005`: la variable de la terminal tiene prioridad sobre el `.env`. Útil para probar algo sin editar archivos.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** predice cuál gana entre la terminal y el `.env`. Ejecuta `API_PORT=3005 docker compose config | grep published`. Sale `3005`: la variable de la terminal tiene prioridad sobre el `.env`. Útil para probar algo sin editar archivos.
 
 **Si no ves eso:** si `config` no toma tu `.env`, revisa que esté en la **misma carpeta** que `compose.yaml` y que se llame exactamente `.env` (en Windows, el Explorador puede ocultar que se llama `.env.txt`).
 
 **Para ir más allá:** [Docker Compose](https://docs.docker.com/compose/) · [Referencia del archivo Compose](https://docs.docker.com/reference/compose-file/) · [Variables en Compose](https://docs.docker.com/compose/how-tos/environment-variables/)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: dk6-composeup

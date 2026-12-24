@@ -30,14 +30,6 @@ flowchart LR
   Btn["onPressed"] -->|"ref.read(notifier).agregar()"| Prov
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ProviderScope` | Almacena el estado de todos los providers y permite aislar tests | Cualquier widget que use `ref` lanza `Bad state: Tried to use a Provider without ProviderScope` |
-| `ref.watch(provider)` | Escucha cambios y agenda `build()` al variar el valor | El widget dibujaría datos viejos y no reaccionaría al carrito |
-| `ref.read(provider.notifier)` | Invoca métodos en `onPressed` sin suscribir el botón | Usar `ref.watch` dentro de callbacks dispara aserciones en desarrollo |
-
 **Dependencia en `pubspec.yaml` y regla de lectura vs escritura:**
 
 ```yaml
@@ -76,8 +68,9 @@ No issues found! (ran in 4.0s)
 
 #### Comprueba que funciona
 
-1. Instala `flutter_riverpod 3.5.0` y confirma `No issues found!`.
-2. **Rompe y comprueba · 2 min:** quita `ProviderScope` alrededor de `MaterialApp` en un test de widget y observa `Bad state: Tried to use a Provider without ProviderScope`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** quita `ProviderScope` alrededor de `MaterialApp` en un test de widget y observa `Bad state: Tried to use a Provider without ProviderScope`.
 
 ---
 
@@ -94,14 +87,6 @@ En **`CarritoNotifier`** devolvemos siempre un mapa nuevo con el operador spread
 ```animacion
 fl05-notifier-inmutable
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Notifier<Map<String, int>>` | Reemplazo oficial de `StateNotifier` en Riverpod 3 sin código heredado | APIs antiguas marcan obsolescencia y complican pruebas |
-| `state = {...state, sku: actual + 1}` | Crea mapa nuevo cambiando la identidad en memoria | Mutar el mapa en sitio impide que los listeners detecten el cambio |
-| `addTearDown(container.dispose)` | Libera el `ProviderContainer` automáticamente al terminar cada test | Estados o timers de pruebas previas contaminan la siguiente |
 
 **Archivo real `lib/state/carrito_notifier.dart`:**
 
@@ -167,14 +152,6 @@ Además, usando **`AsyncValue.guard(...)`** en recargas y aislando el cargador e
 fl05-async-notifier
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `AsyncNotifier<List<Producto>>` | Gestiona `AsyncLoading`, `AsyncData` y `AsyncError` automáticamente | Tienes que mantener booleanos manuales propensos a inconsistencias |
-| `AsyncValue.guard(...)` | Convierte cualquier excepción lanzada en `AsyncError` segura | Excepciones asíncronas sin `try/catch` romperían el `Future` del botón |
-| `cargadorCatalogoProvider` + `overrides` | Permite inyectar datos falsos rápidos en tests | Las pruebas unitarias dependerían de internet o de timeouts lentos |
-
 **Archivo `lib/state/catalogo_async_notifier.dart`:**
 
 ```dart
@@ -225,8 +202,9 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 
 #### Comprueba que funciona
 
-1. Ejecuta el test de `AsyncNotifier` y verifica la transición `AsyncLoading` -> `AsyncData`.
-2. **Rompe y comprueba · 2 min:** haz que el override lance `Exception('Sin red')` y confirma con `flutter test` que `catalogoAsyncProvider` termina en `AsyncError` sin tumbar el proceso.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. **Rompe y comprueba · 2 min:** haz que el override lance `Exception('Sin red')` y confirma con `flutter test` que `catalogoAsyncProvider` termina en `AsyncError` sin tumbar el proceso.
 
 ---
 
@@ -244,12 +222,6 @@ Con **`ref.watch(carritoProvider.select((m) => m['CAF-001'] ?? 0))`**, Riverpod 
 fl05-select-rebuilds
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `.select((m) => m['CAF-001'] ?? 0)` | Proyecta el mapa completo al campo puntual que interesa al widget | Toda la pantalla repinta cada vez que cambia cualquier otro SKU |
-| Contador `rebuildsCafe` en test | Demuestra cuantitativamente que otros cambios provocan `0` repintados | Asumirías optimización sin medirla de verdad en `WidgetTester` |
 
 <details>
 <summary>Red de seguridad: test completo test/aurora_m5_riverpod_test.dart</summary>
@@ -354,14 +326,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m5_riverpod_test.dart --reporter expanded` y confirma `00:00 +3: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome -- ?modo=bootstrap`, abre **Flutter DevTools → Provider** (o el Inspector) y confirma que `ProviderScope` mantiene viva la aplicación tras presionar **`r` (Hot Reload)**.
-3. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome -- ?modo=bootstrap`, abre **Flutter DevTools → Provider** (o el Inspector) y confirma que `ProviderScope` mantiene viva la aplicación tras presionar **`r` (Hot Reload)**.
+2. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl5-riverpod

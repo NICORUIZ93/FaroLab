@@ -40,16 +40,6 @@ km15-basico
 
 ![Captura real: helm repo add agrega el repositorio de podinfo, helm install crea la release demo y helm list la muestra deployed en la revisión 1, con su Deployment y su Service](./figures/m15-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `--version` del chart | Instalaciones repetibles | Mañana se instala otra versión sin que lo sepas |
-| Nombre de la release | Varias instalaciones del mismo chart | Choque de nombres entre entornos |
-| `--wait` | Esperar a que los Pods estén listos | El comando termina aunque la aplicación no arranque |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Agregar un repositorio y buscar**
 
 podinfo es una pequeña aplicación web hecha para probar Kubernetes; su chart se publica como repositorio web y como OCI.
@@ -140,16 +130,6 @@ km15-values
 ```
 
 ![Captura real: el upgrade con un archivo de values pone dos réplicas y el mensaje de la Tienda Aurora, un upgrade con una imagen inexistente falla, y helm rollback vuelve a la revisión 2](./figures/m15-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Archivo de values | Configuración versionada por entorno | Nadie sabe con qué opciones se instaló |
-| `helm history` | Saber qué cambió y cuándo | No hay a dónde volver |
-| `helm rollback` | Volver a lo que funcionaba en segundos | Hay que reconstruir la configuración anterior a mano |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Qué se puede configurar**
 
@@ -270,16 +250,6 @@ km15-chart
 ```
 
 ![Captura real: helm lint aprueba el chart tienda, helm template muestra el Deployment con tres réplicas al cambiar el valor, y required corta el render cuando falta la etiqueta de la imagen](./figures/m15-tema3-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `_helpers.tpl` | Etiquetas y nombres escritos una sola vez | Selectores que no coinciden entre objetos |
-| `nindent` | Sangría correcta del YAML insertado | YAML inválido |
-| `required` | Fallar al renderizar, no en el clúster | Un Pod con imagen `:` vacía |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Lo que genera `helm create`**
 
@@ -482,16 +452,6 @@ km15-publicar
 
 ![Captura real: con ingress.enabled el render incluye el Ingress, helm upgrade --install despliega la tienda, helm test pasa la prueba de conexión y helm package crea tienda-0.1.0.tgz](./figures/m15-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `if` en plantillas | Objetos opcionales por entorno | Un Ingress en pruebas que no debía existir |
-| Hook `test` | Comprobar la release instalada | «Instaló bien» no significa «funciona» |
-| `helm package` | Un artefacto versionado e inmutable | Se despliega lo que haya en la carpeta en ese momento |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Un Ingress opcional**
 
 `helm/tienda/templates/ingress.yaml`
@@ -600,18 +560,16 @@ Gracias a `checksum/config`, cambiar el mensaje reinició los Pods y ya muestran
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Instala el paquete en lugar de la carpeta: `helm install otra tienda-0.1.0.tgz -n pruebas --create-namespace`.
-2. Ejecuta `helm test tienda -n tienda` después de cambiar el mensaje: la prueba usa el valor nuevo y pasa.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con `helm test` si el mensaje que busca la prueba no aparece. Cambia el `grep` de la prueba por un texto que no existe, haz upgrade y ejecuta `helm test`: termina con `Phase: Failed` y error. Las pruebas detectan instalaciones que «arrancan» pero no hacen lo que deben.
+2. **Rompe y comprueba · 2 min:** predice qué pasa con `helm test` si el mensaje que busca la prueba no aparece. Cambia el `grep` de la prueba por un texto que no existe, haz upgrade y ejecuta `helm test`: termina con `Phase: Failed` y error. Las pruebas detectan instalaciones que «arrancan» pero no hacen lo que deben.
 
 **Si no ves eso:** si `helm test` se queda esperando, mira `kubectl get pods -n tienda`: el Pod de prueba puede estar descargando la imagen.
 
 **Para ir más allá:** [Documentación de Helm](https://helm.sh/docs/) · [Guía de plantillas](https://helm.sh/docs/chart_template_guide/) · [Buenas prácticas de charts](https://helm.sh/docs/chart_best_practices/) · [Pruebas de charts](https://helm.sh/docs/topics/chart_tests/) · [podinfo](https://github.com/stefanprodan/podinfo)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: k8s15-helm

@@ -210,15 +210,6 @@ profundidad 2
 
 Un solo cambio puso al usuario dos niveles adentro. Así funcionan los enlaces profundos y la restauración: se **arma el camino** y la pantalla aparece donde corresponde.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `enum Destino` | Un caso por pantalla, con los datos que necesita | Habría que pasar pantallas ya construidas |
-| `NavigationStack(path: $nav.camino)` | Conecta el arreglo con la pila visible | La pila gestiona su propio camino y el código no lo ve |
-| `.navigationDestination(for:)` | Dice qué vista corresponde a cada destino | Un destino en el arreglo no tiene pantalla |
-| `@Bindable var nav` | Permite escribir `$nav.camino` sobre un modelo `@Observable` | No hay `Binding` hacia el arreglo |
-
 **Ejemplo 4 · El destino debe ser `Hashable`**
 
 `ruta-navegacion/Sources/Modelo.swift`
@@ -267,9 +258,9 @@ Los valores del camino se comparan para saber qué cambió, y eso exige `Hashabl
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `pantalla detalle("EN-4472")`, `pantalla mapa("EN-4472")` y tres líneas `profundidad` con 2, 1 y 0.
-2. Ejecuta el Ejemplo 3. Debes ver: las pantallas `detalle("EN-4480")` y `mapa("EN-4480")` y `profundidad 2`.
-3. Rompe y comprueba: pon la versión del Ejemplo 4 (el tipo `Parada` sin `Hashable`) y compila. Debes ver: `requires that 'Parada' conform to 'Hashable'`. Devuelve el `enum Destino`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: pon la versión del Ejemplo 4 (el tipo `Parada` sin `Hashable`) y compila. Debes ver: `requires that 'Parada' conform to 'Hashable'`. Devuelve el `enum Destino`.
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode). Si `NavigationStack` no se reconoce, revisa `platforms: [.macOS(.v15)]`.
 
@@ -431,15 +422,6 @@ diálogo visible=false
 
 El `Bool` es la única fuente de verdad: lo pones en `true` y el aviso se presenta; lo pones en `false` y se retira. Esta prueba no toca los botones (eso necesita un toque real); con `role: .destructive` el sistema pinta el botón de rojo sin que tú lo hagas.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `.sheet(item: $nav.hoja)` | Hoja que depende de un opcional: llena = visible | La hoja no se puede abrir ni cerrar desde el código |
-| `Identifiable` en `Destino` | La hoja distingue «una hoja de otra» | `sheet(item:)` no compila |
-| `.alert(..., isPresented:)` | Aviso que depende de un `Bool` | No hay forma de mostrarlo |
-| `role: .cancel` / `.destructive` | El sistema coloca y colorea el botón | Todos los botones se ven iguales |
-
 **Ejemplo 3 · `sheet(item:)` exige `Identifiable`**
 
 `ruta-navegacion/Sources/Modelo.swift`
@@ -503,9 +485,9 @@ Sin una identidad, SwiftUI no sabría si la hoja que ve es la misma de antes o u
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `hoja detalle("EN-4472") aparece` y después `hoja detalle("EN-4472") desaparece`.
-2. Ejecuta el Ejemplo 2. Debes ver: bajo `--- alerta` las líneas `alerta visible=true` y `alerta visible=false`, y bajo `--- diálogo` las de `diálogo visible=true` y `diálogo visible=false`.
-3. Rompe y comprueba: quita `Identifiable` de `Destino` (Ejemplo 3) y compila. Debes ver: `conform to 'Identifiable'`. Devuelve `Identifiable` y `var id`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: quita `Identifiable` de `Destino` (Ejemplo 3) y compila. Debes ver: `conform to 'Identifiable'`. Devuelve `Identifiable` y `var id`.
 
 **Si no ves eso:** si una hoja no aparece en el registro, sube el tiempo de `esperar()` a 1.2 s: las presentaciones animan antes de existir. La alerta y el diálogo del Mac se dibujan distinto a los del iPhone, pero el dato que los activa es el mismo.
 
@@ -667,15 +649,6 @@ camino de Mapa: [ruta_navegacion.Destino.mapa("EN-4473")]
 
 Al volver a **Ruta**, su camino sigue con `detalle("EN-4472")` y el de **Mapa** conserva el suyo: son dos arreglos independientes.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `TabView(selection:)` | Conecta la pestaña visible con un dato | La pestaña solo cambia con toques |
-| `Tab(..., value:)` | Declara una sección con título, icono y valor | Una sección sin valor no se puede seleccionar desde el código |
-| Un `NavigationStack` por pestaña | Cada sección tiene su propio camino | Las pantallas empujadas se mezclarían entre secciones |
-| `caminoRuta` y `caminoMapa` | Dos datos separados | Un solo camino sería compartido por todas |
-
 **Ejemplo 3 · Un `enum` en vez de un `String` para la pestaña**
 
 Con un `String`, escribir `"ajustes"` donde no existe esa pestaña compila y no muestra nada. Con un `enum` el compilador lo impide:
@@ -723,9 +696,9 @@ Los valores posibles de la selección quedan **listados** en el tipo. Para una a
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: las líneas `contenido de Ruta` y `contenido de Mapa` desde el arranque, y de nuevo después de `--- a Mapa` y de `--- a Ruta`.
-2. Ejecuta el Ejemplo 2. Debes ver: `camino de Ruta: [ruta_navegacion.Destino.detalle("EN-4472")]` y `camino de Mapa: [ruta_navegacion.Destino.mapa("EN-4473")]`, además de `pantalla detalle("EN-4472")` y `pantalla mapa("EN-4473")`.
-3. Rompe y comprueba: en el Ejemplo 3 asigna `nav.pestana = .ajustes`. Debes ver: `type 'Pestana' has no member 'ajustes'`. Quita esa línea.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: en el Ejemplo 3 asigna `nav.pestana = .ajustes`. Debes ver: `type 'Pestana' has no member 'ajustes'`. Quita esa línea.
 
 **Si no ves eso:** si `Tab` no se reconoce, revisa `platforms: [.macOS(.v15)]` (la sintaxis `Tab(...)` es de iOS 18 y macOS 15). Si el registro sale vacío, sube `esperar()`: el `TabView` necesita un instante para construir la primera pestaña.
 
@@ -894,15 +867,6 @@ tras ruta://envio/XX-1: profundidad 2
 
 El primer enlace puso al usuario dos pantallas adentro; el segundo, inválido, no cambió nada. En la app real es `.onOpenURL` quien recibe la URL y ejecuta esas mismas dos líneas.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `destinos(desde:)` | Valida y traduce la URL a un camino | Cualquier URL abriría cualquier cosa |
-| `-> [Destino]?` | Distingue «enlace válido» de «ignorar» | No hay forma de rechazar un enlace malo |
-| `Codable` en `Destino` | Permite guardar el camino como JSON | El camino se pierde al cerrar la app |
-| `.onOpenURL` | Recibe las URL que abren la app | La app ignora los enlaces externos |
-
 **Ejemplo 4 · Un enlace malformado no debe romper nada**
 
 `ruta-navegacion/Sources/main.swift`
@@ -929,18 +893,15 @@ Los tres se ignoran: la validación cubre el caso en que falta la guía y el cas
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `ruta://envio/EN-4472 → [ruta_navegacion.Destino.detalle("EN-4472")]`, el de `/mapa` con dos destinos, y `ignorado` para `XX-1` y para el enlace `https`.
-2. Ejecuta el Ejemplo 2. Debes ver: una línea JSON y `restaurado igual: true`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4 con las tres URL incompletas o ajenas. Debes ver: `ignorado` en las tres.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4 con las tres URL incompletas o ajenas. Debes ver: `ignorado` en las tres.
 
 **Si no ves eso:** si `destinos` devuelve `nil` para un enlace que crees válido, revisa el esquema (`ruta`) y el anfitrión (`envio`): `URL.host` solo existe si la URL tiene `//`. Para registrar el esquema en una app de Xcode se agrega un *URL Type* en la configuración del proyecto.
 
 **Para ir más allá:** [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack) · [Enlaces universales](https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io3-navstack

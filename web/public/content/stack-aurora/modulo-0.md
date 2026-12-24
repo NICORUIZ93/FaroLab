@@ -120,8 +120,6 @@ En el **Módulo 1** levantas el primer servicio backend en Node.js + TypeScript 
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa0-stack
 pregunta: El stack transversal Aurora combina tres capas. ¿Cuál es el backend?

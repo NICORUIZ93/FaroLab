@@ -116,9 +116,10 @@ Son miles de veces más trabajo por intento, y eso en un solo núcleo: con SHA-2
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. El mensaje alterado debe dar `False`.
-2. Ejecuta el Ejemplo 2. Los dos usuarios con la misma contraseña deben tener registros distintos.
-3. Rompe y comprueba: cambia `os.urandom(16)` por `b"igual-para-todos"`. Ahora `mismo registro` da `True`: con romper una contraseña caen todas las iguales. Restaura el valor.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 2. Los dos usuarios con la misma contraseña deben tener registros distintos.
+2. Rompe y comprueba: cambia `os.urandom(16)` por `b"igual-para-todos"`. Ahora `mismo registro` da `True`: con romper una contraseña caen todas las iguales. Restaura el valor.
 
 **Si no ves eso:** si `scrypt` da error de memoria, tu versión de OpenSSL pide más: sube `maxmem`. Si tu equipo es muy rápido y pasa de 100 intentos, sube `n` a `2**16`.
 
@@ -225,9 +226,9 @@ Sin conocer la clave, un observador sabe qué pagos son iguales y en qué posici
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta el Ejemplo 1. Solo el original debe abrirse.
-2. Ejecuta el Ejemplo 2. ECB debe mostrar `[1, 1, 1, 4]`.
-3. En `errores.py` usa un nonce distinto para cada mensaje: las diferencias pasan a ocupar casi todas las posiciones y dejan de decir algo.
 
 **Si no ves eso:** si Python no encuentra `cryptography`, usa `.venv/bin/python` y no el del sistema.
 
@@ -311,9 +312,9 @@ Los dos certificados dicen lo mismo. Solo uno tiene la firma de la autoridad, y 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver `Signature Verified Successfully` y luego el fallo.
-2. Ejecuta el Ejemplo 2. `tienda.crt` da `OK` y `falsa.crt`, no.
-3. Rompe y comprueba: verifica la firma del contrato con otra llave pública, por ejemplo `openssl pkey -in falsa.key -pubout -out otra.pem`. Falla aunque el documento esté intacto: la firma pertenece a una sola llave.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: verifica la firma del contrato con otra llave pública, por ejemplo `openssl pkey -in falsa.key -pubout -out otra.pem`. Falla aunque el documento esté intacto: la firma pertenece a una sola llave.
 
 **Si no ves eso:** en macOS el `openssl` del sistema es LibreSSL y no admite estas opciones con Ed25519. Instala el de Homebrew con `brew install openssl` y úsalo desde `$(brew --prefix openssl)/bin/openssl`.
 
@@ -322,8 +323,6 @@ Los dos certificados dicen lo mismo. Solo uno tiene la firma de la autoridad, y 
 **Para ir más allá:** [Guardar contraseñas (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [cryptography](https://cryptography.io/en/latest/) · [Criptografía poscuántica (NIST)](https://csrc.nist.gov/projects/post-quantum-cryptography) · [Ed25519 (RFC 8032)](https://www.rfc-editor.org/rfc/rfc8032)
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cy4-sha

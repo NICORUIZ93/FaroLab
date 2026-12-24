@@ -32,8 +32,6 @@ flowchart LR
 ms06-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · El punto de partida**
 
 Con los dos servicios del capítulo 5 arrancados, creas un conductor y un pedido, y asignas el conductor al pedido.
@@ -206,9 +204,9 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 
 #### Comprueba que funciona
 
-1. Con los dos servicios arrancados, crea el conductor y el pedido, y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Ruiz"`.
-2. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
-3. Arranca `conductores-service` con `--args='--spring.profiles.active=caos'` y ejecuta `curl -s -X POST 'localhost:8082/caos?modo=falla&valor=2'`. Debes ver: `{"modo":"falla","valor":2}`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
 
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
 
@@ -227,8 +225,6 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 ```animacion
 ms06-circuit-breaker
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El circuito se abre (CLOSED → OPEN)**
 
@@ -467,9 +463,7 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y ejecuta el `for` de seis asignaciones. Debes ver: seis líneas `HTTP 500`.
-2. Ejecuta `curl -s localhost:8081/actuator/circuitbreakers`. Debes ver: `"state":"OPEN"` y `"notPermittedCalls":2`.
-3. Arranca `conductores-service`, espera 10 segundos, asigna tres veces y consulta de nuevo `/actuator/circuitbreakers`. Debes ver: tres `HTTP 200` y `"state":"CLOSED"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500, `conductores-service` todavía no terminó de arrancar.
 
@@ -488,8 +482,6 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 ```animacion
 ms06-fallback
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un respaldo para cada caso**
 
@@ -804,9 +796,7 @@ Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx 
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y asigna. Debes ver: `"detail":"conductores-service no responde; intenta de nuevo en unos segundos"` y `HTTP 503`.
-2. Ejecuta `curl -s localhost:8081/pedidos/1`. Debes ver: `"conductor":"(no disponible)"`.
-3. Aplica el ejemplo 2, arranca los dos servicios y asigna el conductor 99. Debes ver: `"detail":"No existe el conductor 99"` y `HTTP 404`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale un 500, revisa el fallback: debe ser público, llamarse igual que en `fallbackMethod` y recibir los mismos parámetros más la excepción. Si el conductor 99 sigue dando 503, el circuito quedó abierto por las pruebas anteriores: espera 10 segundos o reinicia `pedidos-service`.
 
@@ -825,8 +815,6 @@ Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx 
 ```animacion
 ms06-retry
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Tres intentos con medio segundo de espera**
 
@@ -1067,9 +1055,9 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=falla&valor=2'` y asigna una vez. Debes ver: `"estado":"ASIGNADO"` y `HTTP 200`.
-2. Mira la terminal de `conductores-service`. Debes ver: `Petición 1: GET /conductores/1 -> 503 (caos)`, `Petición 2: … -> 503 (caos)` y `Petición 3: … -> 200`.
-3. Aplica el ejemplo 2, reinicia, pide `modo=falla&valor=3` y asigna. Debes ver: `HTTP 200` después de casi 4 segundos y cuatro peticiones en `conductores-service`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Mira la terminal de `conductores-service`. Debes ver: `Petición 1: GET /conductores/1 -> 503 (caos)`, `Petición 2: … -> 503 (caos)` y `Petición 3: … -> 200`.
 
 **Si no ves eso:** si llega una sola petición y responde 503, el `fallbackMethod` sigue en `@CircuitBreaker`: muévelo a `@Retry`. Si responde 503 al instante, el circuito quedó abierto por la prueba anterior: reinicia `pedidos-service`. Si no hay reintentos, revisa que las clases de `retry-exceptions` estén bien escritas.
 
@@ -1088,8 +1076,6 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 ```animacion
 ms06-timelimiter
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Sin límite, la lentitud se contagia**
 
@@ -1312,9 +1298,9 @@ Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `
 
 #### Comprueba que funciona
 
-1. Con el código del tema 4, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=3000'` y consulta `localhost:8081/pedidos/1` con `-w`. Debes ver: `"conductor":"Carlos Ruiz"` y un tiempo de más de 3 segundos.
-2. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
-3. Mira la terminal de `pedidos-service`. Debes ver: `TimeLimiter 'conductores' recorded a timeout exception.`
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
 
 **Si no ves eso:** si `PedidoService` no compila, falta el `.join()` después de `conductores.nombre(...)`. Si sigue tardando 3 segundos, el nombre de la instancia en `@TimeLimiter` no es `conductores` o no reiniciaste `pedidos-service`. Si responde enseguida con el conductor, el modo lento no está activo: repite el `POST /caos`.
 
@@ -1333,8 +1319,6 @@ Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `
 ```animacion
 ms06-bulkhead
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Solo dos llamadas a la vez**
 
@@ -1562,9 +1546,7 @@ Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron recha
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, crea pedidos hasta tener cuatro y ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=2000'`. Debes ver: `{"modo":"lento","valor":2000}`.
-2. Ejecuta el `for` de cuatro asignaciones con `&` y `wait`. Debes ver: dos respuestas con `HTTP 200` y dos con `"detail":"conductores-service está ocupado; intenta de nuevo en unos segundos"` y `HTTP 503`.
-3. Ejecuta `curl -s localhost:8081/actuator/circuitbreakers`. Debes ver: `"failedCalls":0` y `"state":"CLOSED"`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si no compila porque no encuentra `BulkheadFullException`, falta `resilience4j-bulkhead` en `build.gradle.kts`. Si las cuatro dan 200, las lanzaste una tras otra: revisa el `&` antes de `done`. Si alguna da 404, ese pedido no existe: créalo con `POST /pedidos`.
 
@@ -1583,8 +1565,6 @@ Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron recha
 ```animacion
 ms06-error-reintentos
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error: cinco intentos seguidos y sin circuito**
 
@@ -1743,8 +1723,6 @@ Solo cuatro peticiones, cada una más espaciada. A la cuarta falla el circuito s
 
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ms6-circuit

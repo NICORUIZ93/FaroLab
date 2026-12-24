@@ -62,17 +62,6 @@ fl05-usuarios
 
 ![Captura real: se crea el usuario ana, el grupo analistas, se añade ana y se crea su clave de acceso](./figures/m05-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Usuario | Identifica a quien llama | Todo se haría con la cuenta raíz, sin control |
-| Grupo | Reparte permisos a muchos de una vez | Habría que repetir los permisos usuario por usuario |
-| Clave de acceso | Permite que un programa se identifique | El código no puede firmar sus llamadas |
-| ARN | Nombre único que aparece en las políticas | No se puede referir a un recurso concreto |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Saber quién eres**
 
 `get-caller-identity` es el «¿quién soy?» de la nube: lo primero que se ejecuta cuando algo no funciona.
@@ -169,18 +158,6 @@ fl05-politicas
 ```
 
 ![Captura real: se crea una política de solo lectura, se adjunta a ana y el simulador permite GetObject pero deniega PutObject](./figures/m05-tema2-terminal.png)
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `Effect` | Decide si la regla permite o deniega | La regla no tiene sentido |
-| `Action` | Limita las operaciones | Permitirías todo el servicio sin querer |
-| `Resource` | Limita sobre qué recursos | La regla valdría para todos los buckets |
-| Denegación implícita | Seguridad por defecto | Un usuario nuevo podría hacer de todo |
-| `Deny` explícito | Cierra una puerta sin importar otros permisos | No hay forma de garantizar una prohibición |
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Escribir una política de solo lectura**
 
@@ -309,17 +286,7 @@ fl05-roles
 
 ![Captura real: se crea el rol auditor con su política de confianza y assume-role devuelve credenciales temporales y el ARN de la sesión](./figures/m05-tema3-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Política de confianza | Dice quién puede asumir el rol | Cualquiera, o nadie, podría asumirlo |
-| Política de permisos | Dice qué puede hacer el rol | Asumirlo no serviría de nada |
-| `assume-role` | Entrega credenciales temporales | Habría que repartir claves permanentes |
-| Token de sesión | Acompaña a las credenciales temporales | Las credenciales temporales no se aceptan |
-| Caducidad | Limita el daño si se filtran | Una filtración dura para siempre |
-
-Más ejemplos, de a un escalón:
+- **Caducidad:** limita el daño si se filtran.
 
 **Ejemplo 1 · Crear un rol para un servicio**
 
@@ -444,18 +411,6 @@ fl05-kms
 
 ![Captura real: se crea la clave con alias, se cifra un texto, se descifra y se pide una clave de datos de 32 bytes](./figures/m05-tema4-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Clave KMS | Guarda la clave maestra fuera de tu código | La clave viviría en tu programa y podría filtrarse |
-| Alias | Nombre estable y legible | Habría que recordar un UUID |
-| Clave de datos | Permite cifrar archivos grandes localmente | Todo el archivo viajaría a KMS (límite 4 KB) |
-| Copia cifrada de la clave | Se guarda junto al archivo | No podrías recuperar la clave para abrirlo |
-| Desactivar la clave | Corta el acceso sin borrar | La única opción sería el borrado |
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Crear una clave con alias**
 
 ```bash
@@ -531,10 +486,7 @@ True
 
 **Para ir más allá:** [Guía de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) · [Elementos de una política](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) · [Roles y STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Guía de KMS](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: cl5-iam

@@ -35,8 +35,6 @@ flowchart LR
 sb00-donde-estamos
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · A dónde vas a llegar**
 
 Así responde `reparto-api` al final del capítulo. No tienes que escribir nada todavía: es la meta.
@@ -82,8 +80,6 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 sb00-jdk
 ```
 
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · Instalar y comprobar la versión**
 
 1. Windows: abre PowerShell y escribe `winget install EclipseAdoptium.Temurin.25.JDK`.
@@ -124,9 +120,7 @@ Hola, Reparto: Java 25 funciona
 
 #### Comprueba que funciona
 
-1. Abre una terminal nueva y ejecuta `java -version`. Debes ver: una primera línea con `version "25` (por ejemplo `openjdk version "25.0.5.1"`).
-2. Ejecuta `javac -version`. Debes ver: `javac 25` seguido del resto del número.
-3. En `~/primeros-pasos`, guarda `Hola.java` y ejecuta `java Hola.java`. Debes ver: `Hola, Reparto: Java 25 funciona`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice «command not found» → abriste la terminal antes de instalar; ciérrala y abre una nueva. Sale `version "21` u otro número → tienes otro JDK primero en el `PATH`; instala el 25 y abre otra terminal. `java Hola.java` falla en `void main()` → ese JDK no es el 25.
 
@@ -145,8 +139,6 @@ Hola, Reparto: Java 25 funciona
 ```animacion
 sb00-servidor-api
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Un servidor web que entrega un archivo**
 
@@ -228,9 +220,9 @@ Connection: close
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Guarda `www/index.html`, arranca `jwebserver -p 8000 -d ~/primeros-pasos/www` y en otra terminal ejecuta `curl -s -i localhost:8000/index.html`. Debes ver: `HTTP/1.1 200 OK`, `Content-type: text/html` y `<h1>Domicilios Reparto</h1>`.
-2. Detén `jwebserver` con `Ctrl+C`, ejecuta `java Mesero.java` y luego `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 200 OK`, `Content-type: application/json` y `["Pedido 1: Ana Gómez", "Pedido 2: Luis Peña"]`.
-3. Pide una dirección que no está en el menú: `curl -s -i localhost:8080/clientes`. Debes ver: `HTTP/1.1 404 Not Found`.
 
 **Si no ves eso:** `curl` no muestra nada → el servidor no está corriendo o lo detuviste; arráncalo en la otra terminal. `jwebserver` dice que la carpeta no existe → escribiste mal la ruta de `-d`; revisa que `~/primeros-pasos/www` exista.
 
@@ -249,8 +241,6 @@ Connection: close
 ```animacion
 sb00-initializr
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Elegir las opciones en la página**
 
@@ -286,8 +276,9 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 
 #### Comprueba que funciona
 
-1. Descarga el proyecto (desde la página o con el `curl` del Ejemplo 2) y ejecuta `du -h reparto-api.zip`. Debes ver: un tamaño cercano a `60K`.
-2. Descomprime y lista los archivos con el comando `find` del Ejemplo 2. Debes ver: entre otros, `./build.gradle.kts`, `./gradlew` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Descomprime y lista los archivos con el comando `find` del Ejemplo 2. Debes ver: entre otros, `./build.gradle.kts`, `./gradlew` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
 **Si no ves eso:** aparece `pom.xml` en vez de `build.gradle.kts` → elegiste Maven; vuelve a generar con **Gradle - Kotlin**. La ruta dice otro paquete (por ejemplo `com/example/demo`) → no cambiaste Group, Artifact y Package name; genera de nuevo con `co.reparto`, `reparto-api` y `co.reparto.api`.
 
@@ -306,8 +297,6 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 ```animacion
 sb00-gradle
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Los archivos de Gradle**
 
@@ -390,10 +379,10 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Abre `build.gradle.kts` y busca la línea de dependencias. Debes ver: `implementation("org.springframework.boot:spring-boot-starter-webmvc")` y `languageVersion = JavaLanguageVersion.of(25)`.
 2. Ejecuta `./gradlew build` dentro de `~/reparto-api`. Debes ver: `BUILD SUCCESSFUL`.
-3. Ejecuta `ls build/libs`. Debes ver: `reparto-api-0.0.1-SNAPSHOT.jar` y `reparto-api-0.0.1-SNAPSHOT-plain.jar`.
-4. Ejecuta el comando `dependencies` del Ejemplo 2. Debes ver: `\--- org.springframework.boot:spring-boot-starter-webmvc -> 4.2.0` y debajo `spring-boot-starter:4.2.0`.
 
 **Si no ves eso:** falla diciendo que no encuentra una instalación de Java que cumpla `languageVersion=25` → Gradle no encuentra el JDK 25; vuelve al tema 2. Dice que no encuentra `./gradlew` → no estás en la carpeta del proyecto; entra con `cd ~/reparto-api`.
 
@@ -412,8 +401,6 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 ```animacion
 sb00-bootrun
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Arrancar el proyecto vacío**
 
@@ -467,9 +454,10 @@ Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en
 
 #### Comprueba que funciona
 
-1. Sin cambiar nada, ejecuta `./gradlew bootRun`. Debes ver: `:: Spring Boot ::                (v4.2.0)`, `Tomcat started on port 8080` y `Started RepartoApiApplication`.
-2. En otra terminal, ejecuta `curl -s -i localhost:8080/`. Debes ver: `HTTP/1.1 404` y un JSON que termina en `"error":"Not Found","path":"/"}`.
-3. Vuelve a la primera terminal y oprime `Ctrl+C`. Debes ver: que la terminal queda libre otra vez y `curl -s -i localhost:8080/` ya no responde.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. En otra terminal, ejecuta `curl -s -i localhost:8080/`. Debes ver: `HTTP/1.1 404` y un JSON que termina en `"error":"Not Found","path":"/"}`.
+2. Vuelve a la primera terminal y oprime `Ctrl+C`. Debes ver: que la terminal queda libre otra vez y `curl -s -i localhost:8080/` ya no responde.
 
 **Si no ves eso:** sale «Port 8080 was already in use» → hay otra aplicación arrancada; mira el tema 8. `curl` no muestra nada → la aplicación aún no terminó de arrancar; espera la línea `Started RepartoApiApplication` y repite.
 
@@ -488,8 +476,6 @@ Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en
 ```animacion
 sb00-rest-controller
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · GET /hola responde un texto**
 
@@ -581,8 +567,7 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 
 #### Comprueba que funciona
 
-1. Guarda `SaludoController.java`, detén la aplicación con `Ctrl+C` y arráncala de nuevo con `./gradlew bootRun`. Ejecuta `curl -s -i localhost:8080/hola`. Debes ver: `HTTP/1.1 200`, `Content-Type: text/plain;charset=UTF-8` y `Hola desde reparto-api`.
-2. Guarda `PedidoController.java` en la carpeta `pedido`, reinicia y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `Content-Type: application/json` y `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** responde `404` con `"path":"/hola"` → no reiniciaste después de guardar, o el controlador quedó fuera de `co.reparto.api`; revisa la línea `package` y vuelve a arrancar. No compila porque no reconoce `GetMapping` o `RestController` → falta un `import` de `GetMapping` o `RestController`; cópialos del ejemplo.
 
@@ -601,8 +586,6 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 ```animacion
 sb00-puerto-ocupado
 ```
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Dos arranques a la vez**
 
@@ -648,17 +631,14 @@ Las dos copias responden: una en el 8080 y otra en el 8081. En el capítulo 1 ve
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Con `./gradlew bootRun` corriendo en una terminal, ejecuta el mismo comando en otra. Debes ver: `APPLICATION FAILED TO START` y `Web server failed to start. Port 8080 was already in use.`
-2. Arréglalo arrancando la segunda copia con `./gradlew bootRun --args='--server.port=8081'`. Debes ver: `Tomcat started on port 8081 (http) with context path '/'`.
-3. Ejecuta `curl -s localhost:8081/hola` y luego `curl -s localhost:8080/hola`. Debes ver: `Hola desde reparto-api` en las dos.
-4. Detén las dos copias con `Ctrl+C`. Debes ver: que `curl -s localhost:8080/hola` ya no responde.
+2. Detén las dos copias con `Ctrl+C`. Debes ver: que `curl -s localhost:8080/hola` ya no responde.
 
 **Si no ves eso:** el error sale aunque no tienes otra terminal abierta → quedó un `bootRun` vivo en una pestaña o en el IDE; ciérralo allí. El puerto sigue en `8080` → escribiste `--args` sin las comillas simples; cópialo igual al ejemplo.
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: sb0-autoconfig

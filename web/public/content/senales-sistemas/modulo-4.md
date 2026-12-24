@@ -32,7 +32,6 @@ Para un sistema \(\tau \dot{y} + y = K\,u(t)\) en reposo inicial, si \(u(t) = \d
 - \(h(t)=\mathcal{L}^{-1}\{H(s)\}=\mathbf{(e^{-t}-e^{-2t})\,u(t)}\).
 - La **respuesta a entrada cero** depende de las condiciones iniciales; la de **estado cero** es \(x*h\).
 
-
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -108,8 +107,6 @@ Un compañero calculó la respuesta al escalón de un sistema no lineal sumando 
 - Oppenheim, A. *Señales y sistemas*, Pearson, Cap. 2.4.
 
 ## Autoevaluación del capítulo
-
-Resuelve y comprueba al instante. Pista y solución paso a paso si fallas.
 
 ```practica
 id: ss-caracteristica

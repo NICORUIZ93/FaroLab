@@ -126,8 +126,6 @@ En el **Módulo 6** integras una **pasarela de pago** (la ficticia AuroraPay): c
 
 ## Autoevaluación del capítulo
 
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
-
 ```practica
 id: sa5-evento
 pregunta: Al publicar el evento pedido.pagado, reaccionan facturación y notificaciones. ¿Cuántas reacciones dispara un solo emit?

@@ -216,8 +216,6 @@ Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso 
 
 ## Autoevaluación interactiva
 
-Comprueba al instante antes de seguir. Cada ejercicio trae pista y solución.
-
 ```practica
 id: c1m18-goal
 pregunta: Compensar en frecuencia busca, sobre todo…

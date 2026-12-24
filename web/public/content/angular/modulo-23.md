@@ -24,16 +24,6 @@ a23-e2e
 
 ![Captura real de la terminal: salida de `npx playwright test e2e/tienda.spec.ts` ejecutado en el laboratorio](./figures/m23-tema1-terminal.png)
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Prueba E2E | Recorre la app como una persona: abre, toca y lee | Solo habría pruebas de funciones sueltas |
-| La tienda (`app.ts`) | La app real que las pruebas van a recorrer | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La tienda que vamos a probar**
 
 Una tienda con tres productos que llegan del «servidor» un segundo después de abrir, un botón por producto y el total. Es la misma en todo el capítulo.
@@ -156,8 +146,9 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Copia `app.ts` y `app.html` del ejemplo 1, guarda y, con `ng serve` encendido, abre `http://localhost:4200`. Debes ver: «Cargando productos…» durante un segundo y después los tres productos, «En el carrito: 0» y «Total: 0».
-2. Toca «Agregar Pan de bono» y «Agregar Mantecada» con el mouse. Debes ver: «En el carrito: 2» y «Total: 5500», lo mismo que revisará la prueba E2E.
 
 **Si no ves eso:** la lista nunca aparece → el `setTimeout` quedó fuera del constructor o falta `this.productos.set(...)`. Los botones dicen «Agregar» sin nombre → dentro del botón debe ir `Agregar {{ p.nombre }}`.
 
@@ -172,18 +163,6 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 ```animacion
 a23-playwright
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `npm init playwright@latest` | Instala Playwright y crea `e2e/` | — |
-| `playwright.config.ts` | Dónde están las pruebas (`testDir`) y la app (`baseURL`) | `Cannot navigate to invalid URL` |
-| `ng serve` encendido | La prueba visita la app de verdad | Error de conexión en `page.goto` |
-| `test` y `page` | La prueba y la pestaña que controla | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · Instalarlo en tu proyecto**
 
@@ -286,11 +265,12 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 
 #### Comprueba que funciona
 
-1. Con Playwright instalado (`npm init playwright@latest`), deja `playwright.config.ts` y `e2e/tienda.spec.ts` como en el ejemplo 2. Con `ng serve` encendido, ejecuta en otra terminal `npx playwright test e2e/tienda.spec.ts`. Debes ver: `✓  1 e2e/tienda.spec.ts:3:5 › la tienda abre` y `1 passed`.
-2. Cambia `e2e/tienda.spec.ts` por el del ejemplo 2 del tema 1 y ejecuta lo mismo. Debes ver: `› agregar dos productos y ver el total` y `1 passed`.
-3. Cambia `Total: 5500` por `Total: 5000` (ejemplo 3) y ejecuta. Debes ver: `Locator: getByText('Total: 5000')`, `Error: element(s) not found` y `1 failed`. Vuelve a poner 5500.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
-4. **Rompe y comprueba · 2 min:** en `playwright.config.ts` cambia el puerto de `baseURL` a `4300` y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4300/` y `1 failed`: en ese puerto no hay nada. Vuelve a `4200`.
+1. Con Playwright instalado (`npm init playwright@latest`), deja `playwright.config.ts` y `e2e/tienda.spec.ts` como en el ejemplo 2. Con `ng serve` encendido, ejecuta en otra terminal `npx playwright test e2e/tienda.spec.ts`. Debes ver: `✓  1 e2e/tienda.spec.ts:3:5 › la tienda abre` y `1 passed`.
+2. Cambia `Total: 5500` por `Total: 5000` (ejemplo 3) y ejecuta. Debes ver: `Locator: getByText('Total: 5000')`, `Error: element(s) not found` y `1 failed`. Vuelve a poner 5500.
+
+3. **Rompe y comprueba · 2 min:** en `playwright.config.ts` cambia el puerto de `baseURL` a `4300` y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4300/` y `1 failed`: en ese puerto no hay nada. Vuelve a `4200`.
 
 **Si no ves eso:** la prueba falla con un error de conexión en `page.goto` → la tienda no está encendida: corre `ng serve` en otra terminal y déjala abierta. Playwright dice que no encuentra pruebas → `testDir` en `playwright.config.ts` debe ser `'./e2e'` y el archivo debe terminar en `.spec.ts`.
 
@@ -306,16 +286,7 @@ Un **selector** (locator) dice qué elemento buscar en la página. **getByRole**
 a23-getbyrole
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `getByRole('button', { name: … })` | Busca por rol y texto visible | — |
-| `getByText` | Busca un texto en la página | — |
-| `expect(…).toBeVisible()` | Espera hasta que aparezca o se acabe el tiempo | — |
-
-
-Más ejemplos, de a un escalón:
+- **`expect(…).toBeVisible()`:** espera hasta que aparezca o se acabe el tiempo.
 
 **Ejemplo 1 · Encabezado, botón y texto**
 
@@ -411,16 +382,6 @@ Una página real no está lista al instante: los productos llegan del servidor u
 ```animacion
 a23-esperar
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Espera automática | `click` y `expect` esperan a que el elemento aparezca | — |
-| `waitForTimeout` (sleep fijo) | Espera un tiempo a ciegas | Pruebas lentas o que fallan según el día |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El clic ya espera**
 
@@ -535,16 +496,6 @@ Running 1 test using 1 worker
 a23-cypress
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `cy.visit` / `cy.contains` | Lo mismo que `goto` y `getByText`, encadenado | — |
-| Cuál usar | La que ya use el proyecto; aquí, Playwright | — |
-
-
-Más ejemplos, de a un escalón:
-
 **Ejemplo 1 · La misma prueba, escrita con Cypress**
 
 Agregar un pan de bono y revisar el total. Este código no se ejecutó en el laboratorio: tómalo como guía para reconocer Cypress en un proyecto.
@@ -602,16 +553,6 @@ Un **selector frágil** depende de algo que cambia sin que cambie lo que ve la p
 ```animacion
 a23-selector-fragil
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `.locator('.boton-verde')` | Depende de una clase de CSS | Cambia el color y la prueba muere |
-| `getByRole` con el nombre | Busca lo que ve la persona | — |
-
-
-Más ejemplos, de a un escalón:
 
 **Ejemplo 1 · El error**
 
@@ -714,8 +655,6 @@ Running 1 test using 1 worker
 **Si no ves eso:** en el paso 1 la prueba pasa → no guardaste `app.html` con `boton-verde`, o `ng serve` sigue mostrando la versión vieja: recarga y vuelve a correr. En el paso 3 falla → el nombre del `getByRole` debe ser el texto completo del botón, `'Agregar Pan de bono'`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: ng23-e2e

@@ -22,14 +22,6 @@ Los secretos de sesión pertenecen al almacén cifrado nativo del sistema (**`fl
 fl07-storage-criterio
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Almacén | Cifrado hardware | Uso correcto en `aurora_app` |
-|---|---|---|
-| `shared_preferences` (`2.5.6`) | No (texto plano) | Moneda seleccionada (`USD`/`COP`), tema claro/oscuro |
-| `flutter_secure_storage` | Sí (Keychain / Keystore) | `access_token`, `refresh_token`, claves privadas |
-| SQLite (`sqflite` `2.4.7`) | No por defecto | Caché estructurado de catálogo y cola `cola_pedidos_pendientes` |
-
 **Archivo real `lib/data/preferencias_repo.dart`:**
 
 ```dart
@@ -87,14 +79,6 @@ Incrementando `version` de `1` a `2` e implementando **`onUpgrade(db, oldVersion
 fl07-sqlite-migracion
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `onCreateV1` vs `onUpgrade` | Instala esquema limpio para usuarios nuevos y migra sin pérdida a los antiguos | Usuarios previos perderían su base o fallaría por tabla faltante |
-| `idempotency_key TEXT UNIQUE` | Impide encolar dos veces exactamente el mismo intento offline | Reintentos locales podrían duplicar la fila en SQLite |
-| `sqflite_common_ffi` (`inMemoryDatabasePath`) | Ejecuta SQL real (`sqlite3 3.9.3`) sin emulador Android/iOS | Mocks falsos ocultarían errores reales de sintaxis SQL o constraints |
-
 **Métodos de creación y migración en `lib/data/aurora_db.dart`:**
 
 ```dart
@@ -144,13 +128,6 @@ Envolver todo el bloque en **`db.transaction((txn) async { ... })`** garantiza a
 ```animacion
 fl07-sqlite-transaccion
 ```
-
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `db.transaction((txn) => ...)` | Agrupa borrado e inserciones en una unidad atómica de SQLite | Un corte intermedio deja la caché local vacía o truncada |
-| Usar `txn` y NO `db` dentro | Todas las sentencias usan la misma transacción abierta sin deadlock | Llamar `db.insert` dentro de `db.transaction` bloquea SQLite en espera mutua |
 
 **Archivo completo `lib/data/aurora_db.dart`:**
 
@@ -264,13 +241,6 @@ flowchart LR
   API -->|"201 Created"| Del["DELETE de cola SQLite"]
 ```
 
-**Entiende cada pieza antes de programar:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| `ConflictAlgorithm.ignore` | Ignora duplicados locales con la misma `idempotency_key` | Doble toque del botón lanzaría error de unicidad en SQLite |
-| Cabecera `Idempotency-Key` | Identifica el pedido de forma determinista ante reintentos de red | Pérdida de respuesta HTTP duplicaría órdenes al reenviar |
-| `db.delete(...)` solo tras `2xx` | Garantiza durabilidad local ante errores `503` o cortes | Borrar antes de llamar al servidor pierde ventas offline |
 
 <details>
 <summary>Red de seguridad: lib/data/cola_offline_sync.dart y test/aurora_m7_offline_test.dart completos</summary>
@@ -427,14 +397,12 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m7_offline_t
 
 #### Comprueba que funciona
 
-1. Ejecuta `flutter test test/aurora_m7_offline_test.dart --reporter expanded` y verifica `00:00 +2: All tests passed!`.
-2. **Prueba en caliente · 2 min:** ejecuta `flutter run -d macos` (escritorio nativo con SQLite real), guarda una preferencia en `PreferenciasRepo`, pulsa **`R` (Hot Restart)** en consola y comprueba que el valor persiste tras reiniciar.
-3. **Rompe y comprueba · 2 min:** borra el `where: 'id = ?'` antes del `dio.post` en `ColaOfflineSync` y confirma con la prueba `503` cómo desaparece erróneamente la fila local sin haber llegado al backend.
+Tu resultado debe ser igual a la salida de cada ejemplo.
 
+1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d macos` (escritorio nativo con SQLite real), guarda una preferencia en `PreferenciasRepo`, pulsa **`R` (Hot Restart)** en consola y comprueba que el valor persiste tras reiniciar.
+2. **Rompe y comprueba · 2 min:** borra el `where: 'id = ?'` antes del `dio.post` en `ColaOfflineSync` y confirma con la prueba `503` cómo desaparece erróneamente la fila local sin haber llegado al backend.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fl7-offline

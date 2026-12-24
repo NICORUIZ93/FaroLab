@@ -37,14 +37,6 @@ paso: Usa docker compose stop y up -d en tu día a día para conservar intactos 
 paso: Audita la cola DLQ (ApproximateNumberOfMessages = 0) y deja AWS solo como fase opcional con presupuesto aprobado.
 ```
 
-**Entiende cada pieza antes de programar (por qué existe y qué se rompe si falta):**
-
-| Pieza | Por qué existe | Qué se rompe si la quitas |
-|---|---|---|
-| `USER app` (`uid=999`) en Dockerfile | Impide que un fallo en la JVM dé permisos de `root` sobre el contenedor | Una vulnerabilidad remota comprometería todo el contenedor como administrador |
-| Montaje por archivo `:ro` (sin `ca.key`) | Aplica mínimo privilegio: cada servicio solo ve su propio certificado | Montar `./certs` completo expondría la llave privada de la CA |
-| `docker compose stop` vs `down -v` | Diferencia parada diaria (conserva datos) de reinicio limpio desde cero | Usar `down -v` por hábito borra pedidos en PostgreSQL y fotos en Floci S3 |
-
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
@@ -252,9 +244,10 @@ uid=999(app) gid=999(app) groups=999(app)
 
 #### Comprueba que funciona
 
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
 1. Ejecuta la secuencia completa de arranque en `projects/farologistica-360` y verifica con `docker compose exec pedidos-service id` que el proceso corre como usuario `app`.
 2. Confirma que `evidence-worker` reutiliza el mismo artefacto de `pedidos-service` desactivando el servidor web con `SPRING_MAIN_WEB_APPLICATION_TYPE=none`.
-3. Verifica que `conductores-service` no recibe credenciales de PostgreSQL ni la llave privada de `pedidos-service`.
 
 ### Tema 2: Logs, métricas y recuperación · Experto · 40 min
 
@@ -307,9 +300,9 @@ AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 \
 
 #### Comprueba que funciona
 
-1. Crea un pedido en el portal Angular, detén la pila con `docker compose --profile app --profile cloud stop`, vuelve a levantarla con `up -d` y comprueba que el pedido reaparece intacto.
-2. Verifica que `ApproximateNumberOfMessages` en la DLQ local permanece en `"0"` tras completar pruebas normales.
-3. Si alguna vez limpias todo con `down -v`, vuelve a ejecutar `bash scripts/bootstrap-cloud-local.sh` porque el volumen nuevo de Floci arranca vacío.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Si alguna vez limpias todo con `down -v`, vuelve a ejecutar `bash scripts/bootstrap-cloud-local.sh` porque el volumen nuevo de Floci arranca vacío.
 
 ### Tema 3: AWS opcional con presupuesto y reversión · Experto · 45 min
 
@@ -359,8 +352,6 @@ FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
 2. **Comprueba:** verifica que los volúmenes `postgres-data` y `floci-data` sobreviven intactos a `stop`, y que solo necesitas `bootstrap-cloud-local.sh` después de un `down -v`.
 
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: fa7-observabilidad

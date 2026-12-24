@@ -206,16 +206,6 @@ lista vacía: 0, 0, 0
 
 Con la muestra hay tres por entregar, uno entregado y uno frágil por entregar. Con la lista vacía todo es cero: el caso que más se olvida es el que más pantallas en blanco produce.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| Destino `Dominio` | Aloja las reglas sin depender de nada | Las reglas quedan atadas a la pantalla |
-| `Envio` (`Codable`, `Sendable`) | Un tipo simple que viaja entre capas | Cada capa inventa su propio formato |
-| `ordenarRuta` | La regla más importante, como función pura | La regla se repite en cada pantalla |
-| `Muestra.swift` | Datos fijos para las pruebas | Cada prueba arma sus propios datos |
-| `Registro` | Saca lo que midió la prueba a un archivo | La prueba pasa sin dejar rastro |
-
 **Ejemplo 3 · El formato de los datos: leer, rechazar y escribir**
 
 `ruta-final/Tests/RutaTests/CodificacionTests.swift`
@@ -348,14 +338,14 @@ public func resumen(_ envios: [Envio]) -> ResumenDelDia {
 }
 ```
 
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `Executed 1 test, with 0 failures` y la ruta ordenada, con `EN-4473` al final.
-2. Ejecuta el Ejemplo 3. Debes ver: `estado desconocido: rechazado`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
 
 **Si no ves eso:** si `swift test` dice que no encuentra el destino, revisa que `Package.swift` esté en la raíz de `ruta-final`. Si el filtro no ejecuta nada, comprueba el nombre exacto de la clase de pruebas.
+
 ### Tema 2: Datos: cliente HTTP, copia local y repositorio · Avanzado · 50 min
 
 #### Explicación
@@ -635,16 +625,6 @@ respuesta dañada → datosInvalidos
 
 Un código 500, una conexión caída y un cuerpo que no es JSON producen tres errores distintos. Esa diferencia es lo que permite, más arriba, decir «sin conexión» en un caso y «el servidor falló» en otro.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `ClienteEnvios` (protocolo) | Permite cambiar el cliente por uno falso | Las pruebas necesitan un servidor real |
-| `ErrorDeRed` | Un error por cada tipo de fallo | Todo se muestra como «algo salió mal» |
-| `CopiaLocal` | Guarda los últimos datos buenos | Sin conexión la pantalla queda vacía |
-| `Repositorio` | Decide entre red y copia | Cada pantalla repite esa decisión |
-| `URLProtocol` falso | Simula la red por dentro de `URLSession` | No se pueden probar los fallos |
-
 **Ejemplo 3 · El repositorio: red, copia y el caso sin nada**
 
 `ruta-final/Tests/RutaTests/RepositorioTests.swift`
@@ -828,14 +808,14 @@ public struct Repositorio: RepositorioDeEnvios {
 }
 ```
 
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `recibidos: 3` y `primero: EN-4471, Marta Rey, pendiente`.
-2. Ejecuta el Ejemplo 3. Debes ver: `sin red: 3 envíos, desde copia: true`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `Executed 1 test, with 1 failure` y `sin red: falló con sinConexion`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `Executed 1 test, with 1 failure` y `sin red: falló con sinConexion`.
 
 **Si no ves eso:** si `Falso` no se encuentra, revisa que `Falso.swift` esté en `Tests/RutaTests`. Si una prueba se queda esperando, la red falsa no tenía respuesta configurada: asigna `Falso.respuesta` antes de cada llamada.
+
 ### Tema 3: Presentación: el modelo de la pantalla con `@Observable` y `@MainActor` · Avanzado · 40 min
 
 #### Explicación
@@ -1092,16 +1072,6 @@ error ajeno → error: Algo salió mal. Inténtalo de nuevo.
 
 Cada situación tiene su propio estado y su propio mensaje: sin envíos, datos de la copia (con la marca), sin conexión, error del servidor y un error que no es de red. Ningún caso queda sin texto.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `@Observable` | SwiftUI se entera cuando cambia `estado` | La pantalla no se actualiza |
-| `@MainActor` | El estado solo cambia en el hilo de la interfaz | Cambios de estado desde otro hilo |
-| `Estado` (enum) | Un caso por situación | Combinaciones imposibles (cargando y con error a la vez) |
-| `RepositorioDeEnvios` (protocolo) | El modelo no sabe de dónde vienen los datos | No se puede probar sin la red |
-| `mensaje(_:)` | Convierte un error en texto para la persona | Se muestra el nombre técnico del error |
-
 **Ejemplo 3 · Reintentar después de un error**
 
 `ruta-final/Tests/RutaTests/ModeloTests.swift`
@@ -1281,14 +1251,14 @@ public final class PantallaRutaModelo {
 }
 ```
 
-
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `al crear: cargando` y, tras cargar, una lista que empieza por `EN-4471`.
-2. Ejecuta el Ejemplo 3. Debes ver: `primer intento: error: Sin conexión y sin datos guardados.` y `segundo intento: lista de 4`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
 
 **Si no ves eso:** si el compilador dice que el modelo no es `Sendable` o que hay aislamiento de actor, comprueba que las pruebas llevan `@MainActor`. Si una prueba no termina, el repositorio falso se quedó sin respuestas: revisa la secuencia.
+
 ### Tema 4: Interfaz: cada estado en SwiftUI, comprobado en el simulador · Avanzado · 50 min
 
 #### Explicación
@@ -1555,16 +1525,6 @@ alto con la lista: 140
 
 Es la prueba de integración: la respuesta de la red falsa pasa por el cliente, el repositorio y el modelo, y termina como una pantalla con la lista. Antes de cargar mide poco; después, mucho más.
 
-Entiende cada pieza antes de seguir:
-
-| Pieza | Para qué existe | Qué pasa si falta |
-|---|---|---|
-| `switch` sobre el estado | Una pantalla por situación | Estados sin dibujar |
-| `avisoDeCopia` | La regla del aviso, fuera de la vista | La regla solo se ve a ojo |
-| `etiquetaAccesible` | El texto que lee VoiceOver, probable | Cada fila se lee suelta |
-| Botón «Reintentar» | Sale del estado de error | La persona queda sin salida |
-| Prueba de punta a punta | Comprueba que las capas encajan | Cada capa pasa sola y juntas fallan |
-
 **Ejemplo 3 · Sin red, error, y reintento con red**
 
 `ruta-final/Tests/RutaTests/InterfazTests.swift`
@@ -1713,18 +1673,16 @@ Sin el aviso, quien ve la lista cree que son datos de ahora cuando son los últi
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `** TEST SUCCEEDED **` y una altura para cada uno de los cinco estados.
-2. Ejecuta el Ejemplo 3. Debes ver: `al reintentar: lista de 3 …, desde copia: false` y `otra vez sin red: lista de 3 …, desde copia: true`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertNotNil failed`.
+Tu resultado debe ser igual a la salida de cada ejemplo.
+
+1. Ejecuta el Ejemplo 3. Debes ver: `al reintentar: lista de 3 …, desde copia: false` y `otra vez sin red: lista de 3 …, desde copia: true`.
+2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertNotNil failed`.
 
 **Si no ves eso:** si `xcodebuild` no encuentra el esquema `Ruta`, ejecuta `xcodebuild -list` en `ruta-final`. Si `ImageRenderer` devuelve altura 0, la prueba necesita `@MainActor`.
 
 **Para ir más allá:** [Swift Package Manager](https://developer.apple.com/documentation/xcode/swift-packages) · [Observación en SwiftUI](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro) · [URLProtocol](https://developer.apple.com/documentation/foundation/urlprotocol) · [Probar tu app](https://developer.apple.com/documentation/xctest)
 
-
 ## Autoevaluación del capítulo
-
-Resuelve antes de seguir. Cada ejercicio tiene su solución paso a paso.
 
 ```practica
 id: io14-capas
