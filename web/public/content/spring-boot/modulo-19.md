@@ -199,6 +199,10 @@ public class SoapConfig {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@EnableWs`: activa los servicios web SOAP.
+
 **Ejemplo 4 · Primer intento de arrancar: falla**
 
 ```bash
@@ -294,6 +298,10 @@ public class ConsultarGuiaRequest {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@XmlAccessorType`: dice qué se convierte a XML: los campos o los métodos.
+
 `reparto-api/src/main/java/co/reparto/api/ConsultarGuiaResponse.java`
 
 ```java
@@ -346,6 +354,10 @@ package co.reparto.api;
 import jakarta.xml.bind.annotation.XmlNsForm;
 import jakarta.xml.bind.annotation.XmlSchema;
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@XmlSchema`: fija el espacio de nombres del XML de un paquete.
 
 **Ejemplo 3 · El endpoint**
 
@@ -654,6 +666,10 @@ class GuiaEndpointTests {
 	}
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@BeforeEach`: ese método corre antes de cada prueba.
 
 **Ejemplo 2 · Correrlas**
 

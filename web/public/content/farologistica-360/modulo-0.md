@@ -275,6 +275,10 @@ OpenSSL 3.x
 Python 3.x
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `openssl`: herramienta para cifrar, firmar y crear certificados.
+
 **Evidencia real de entorno validado (referencia para comparar tu terminal):**
 
 ```salida

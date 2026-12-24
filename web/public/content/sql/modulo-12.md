@@ -122,6 +122,10 @@ sqlite3 backup_aurora.db "PRAGMA integrity_check;"
 sqlite3 backup_aurora.db "SELECT COUNT(*) AS pedidos_respaldados FROM pedidos;"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `bash`: la terminal que interpreta el guion.
+
 Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash

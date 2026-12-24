@@ -41,6 +41,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN sed -i '/\[::\]:80/d' /etc/nginx/sites-available/default && echo 'Aurora' > /var/www/html/index.html
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `nginx`: un servidor web.
+- `openssl`: herramienta para cifrar, firmar y crear certificados.
+
 `redes/compose.yaml`
 
 ```yaml
@@ -95,6 +100,11 @@ pkill tcpdump; sleep 0.5
 cat /tmp/captura.txt
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cat`: muestra el contenido de un archivo.
+- `pkill`: detiene los programas cuyo nombre coincide.
+
 ```bash
 docker compose exec -T cliente ip neigh flush all
 docker compose exec -T cliente bash /conf/capturar.sh eth0 'arp or icmp' 'ping -c 1 servidor' | grep -E '10.77.1.10' | head -4
@@ -108,6 +118,10 @@ IP 10.77.1.30 > 10.77.1.10: ICMP echo request, id 32262, seq 1, length 64
 IP 10.77.1.10 > 10.77.1.30: ICMP echo reply, id 32262, seq 1, length 64
 tabla de vecinos: 10.77.1.10 -> 36:d0:75:04:19:88
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `grep`: muestra solo las líneas que contienen un texto.
 
 Antes de hablar, el cliente preguntó a toda la red quién tenía `10.77.1.10`. El servidor respondió con su MAC y solo entonces salió el mensaje. La respuesta queda guardada en la tabla de vecinos.
 
@@ -218,6 +232,10 @@ grep -o 'usuario=.*' /tmp/datos.txt | head -1
 exit 0
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `exit`: termina el programa; `0` significa que salió bien.
+
 ```bash
 docker compose exec -T cliente bash /conf/capturar_datos.sh 80 "curl -s -d 'usuario=ana&clave=Laboratorio-1' http://servidor/entrar"
 ```
@@ -252,6 +270,10 @@ server {
 EOF
 nginx -t 2> /dev/null && nginx -s reload 2> /dev/null
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `set`: cambia cómo se comporta el guion; `-e` hace que se detenga al primer error.
 
 ```bash
 docker compose exec -T servidor bash /conf/tls.sh

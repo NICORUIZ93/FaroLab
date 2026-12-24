@@ -301,6 +301,10 @@ $ java -jar gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar
 2026-12-09T03:28:56.108-05:00  INFO 22904 --- [gateway] [or-http-epoll-3] c.reparto.gateway.RegistroDePeticiones   : GET /conductores/1 -> 200 en 19 ms
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
+
 La respuesta trae `X-Reparto-Gateway: reparto-ms`. En el log la ruta ya aparece sin `/api`: cuando corre este filtro, `StripPrefix` ya hizo su trabajo.
 
 #### Comprueba que funciona

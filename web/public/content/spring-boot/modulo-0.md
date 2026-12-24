@@ -267,6 +267,10 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 ./src/test/java/co/reparto/api/RepartoApiApplicationTests.java
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `unzip`: descomprime un archivo `.zip`.
+
 `gradlew` y `gradlew.bat` son el **Gradle Wrapper**: descargan la versión correcta de Gradle la primera vez, así que no tienes que instalar Gradle. `HELP.md` trae enlaces de ayuda y `.gitignore` le dice a Git qué no guardar.
 
 #### Comprueba que funciona
@@ -346,6 +350,10 @@ $ ls build/libs
 reparto-api-0.0.1-SNAPSHOT-plain.jar
 reparto-api-0.0.1-SNAPSHOT.jar
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `ls`: lista los archivos de una carpeta.
 
 `plugins` activa Java y Spring Boot 4.2.0. `toolchain` pide Java 25. En `dependencies`, `implementation` es para el programa, `testImplementation` solo para las pruebas. `./gradlew build` compiló, ejecutó la prueba que trae el proyecto y dejó en `build/libs` el `.jar` listo para ejecutar.
 

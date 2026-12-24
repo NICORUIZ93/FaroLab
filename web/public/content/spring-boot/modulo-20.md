@@ -634,6 +634,10 @@ AsistenteDireccionServiceTests > rechazaUnaViaInventada() FAILED
 las pruebas pasan otra vez
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cp`: copia archivos.
+
 #### Comprueba que funciona
 
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.

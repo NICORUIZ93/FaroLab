@@ -512,6 +512,10 @@ PedidoControllerTest > unaReglaRotaRespondeConEl422() FAILED
 BUILD FAILED in 2m 22s
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Autowired`: pide a Spring que entregue esa dependencia.
+
 `@WebMvcTest` no carga `PedidoConfig` ni `PedidoService`: solo la web. Todo lo que el controlador pida tiene que estar como `@MockitoBean`. (El conteo de `tests completed` incluye las cuatro reglas de ArchUnit del capítulo 16: en este módulo se ejecutan siempre, aunque uses `--tests`.)
 
 **Ejemplo 2 · Los cuatro dobles**

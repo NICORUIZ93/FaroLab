@@ -692,6 +692,10 @@ class DocumentacionEnProduccionTests {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@ActiveProfiles`: activa un perfil durante la prueba.
+
 ```bash
 pkill -f '[R]epartoApiApplication'; sleep 2
 ./gradlew -q test > ../test.log 2>&1 && echo "las pruebas pasan"

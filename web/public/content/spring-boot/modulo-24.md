@@ -157,6 +157,10 @@ lombok igual: true
  51 total
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `wc`: cuenta líneas, palabras o bytes.
+
 
 Los tres se comportan igual por fuera. Lo que cambia es quién escribe el código: tú, Lombok al compilar o el propio lenguaje.
 
@@ -494,6 +498,10 @@ public class Pedido {
 	}
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@NoArgsConstructor`: Lombok escribe el constructor sin parámetros.
 
 `reparto-api/src/main/java/co/reparto/api/Linea.java`
 

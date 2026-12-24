@@ -325,6 +325,10 @@ head -n 5 dominio/build/test-results/test/TEST-com.aurora.dominio.InventarioMemo
   <testcase name="acumula nuevas entradas sobre el mismo SKU" .../>
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `head`: muestra las primeras líneas.
+
 #### Comprueba que funciona
 
 1. Ejecuta `./gradlew :dominio:test --tests "*InventarioMemoriaTest"` y revisa los archivos XML generados en `dominio/build/test-results/test/` (`$CuandoHayStock` y `$CuandoFaltaStock`).

@@ -248,6 +248,10 @@ $ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d 
 {"id":{"valor":"6fb20212-c96d-49a2-b045-57c793812ca3"},"tarifa":{"pesos":9000}}
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RequestMapping`: la parte de la dirección común a todos sus métodos.
+
 El caso de uso creó el pedido y respondió su id y su tarifa. Pero mira la forma del JSON: `{"id":{"valor":...}}` y `{"tarifa":{"pesos":9000}}`. Spring convirtió tal cual los records `PedidoId` y `Dinero` del dominio.
 
 **Ejemplo 2 · Responder 201 Created**
@@ -551,6 +555,10 @@ $ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d 
 $ curl -s localhost:8080/pedidos/46362ee0-2ac3-4ed8-a562-0b8c19204b79
 {"id":"46362ee0-2ac3-4ed8-a562-0b8c19204b79","cliente":"Ana Gómez","destino":"Calle 80 # 15-20, Bogotá","pesoKg":2,"tarifa":9000,"estado":"CREADO","conductor":null}
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@GetMapping`: ese método atiende las peticiones GET (leer).
 
 El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `PedidoResponse` decide qué se muestra: el destino como texto, el estado como `CREADO` y el conductor en `null` porque todavía no tiene uno.
 

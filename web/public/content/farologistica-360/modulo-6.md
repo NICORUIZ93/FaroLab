@@ -90,6 +90,10 @@ class TestJwtConfiguration {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@TestConfiguration`: piezas que solo existen en las pruebas.
+
 ```java
 // conductores-service/src/test/java/co/reparto/conductores/TestJwtConfiguration.java
 package co.reparto.conductores;
@@ -132,6 +136,13 @@ class ConductoresServiceApplicationTests {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@ActiveProfiles`: activa un perfil durante la prueba.
+- `@Test`: marca un método como prueba automática.
+- `@SpringBootTest`: la prueba arranca la aplicación completa.
+- `@Import`: suma esa configuración a la prueba o a la aplicación.
 
 ```dart
 // mobile/test/widget_test.dart
@@ -487,6 +498,12 @@ class PedidoAccessTest {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Autowired`: pide a Spring que entregue esa dependencia.
+- `@AutoConfigureMockMvc`: prepara `MockMvc`, que simula peticiones sin abrir un puerto.
+- `@BeforeEach`: ese método corre antes de cada prueba.
+
 </details>
 
 <details>
@@ -574,6 +591,10 @@ assert_status 200 'acceso mTLS directo con certificado cliente' \
 
 printf 'Pedido probado: %s\n' "$pedido_id"
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `trap`: deja programado un comando para cuando el guion termine.
 
 ```bash
 # scripts/verify-cloud-local.sh

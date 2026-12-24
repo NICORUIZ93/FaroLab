@@ -53,6 +53,10 @@ docker ps --filter name=floci --format '{{.Names}} · {{.Image}}'
 floci · floci/floci:2.7.0
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 `-d` lo deja corriendo en segundo plano, `--name floci` le pone nombre y `-p 4566:4566` conecta el puerto 4566 de tu computador con el del contenedor. El `for` espera hasta que Floci responda (tarda menos de un segundo, pero la primera vez Docker puede descargar la imagen antes).
 
 **Ejemplo 2 · Preguntarle si está vivo**
@@ -151,6 +155,10 @@ AWS_ACCESS_KEY_ID=test
 AWS_DEFAULT_REGION=us-east-1
 AWS_ENDPOINT_URL=http://localhost:4566
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `env`: muestra las variables definidas.
 
 `export` deja la variable disponible para los programas que lances después, **solo en esa terminal**: si abres otra, repite los `export` (o ponlos en `~/.zshrc` / `~/.bashrc`). Ocultamos `SECRET` por costumbre: en AWS real esa clave jamás se muestra ni se sube a un repositorio.
 

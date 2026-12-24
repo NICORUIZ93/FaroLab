@@ -203,6 +203,11 @@ View
  Test Files  1 passed (1)
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `Text`: el componente que muestra texto en la pantalla del celular.
+- `Pressable`: una zona que responde cuando se toca.
+
 `<view>` llegó como `View` y cada `<text>` como `Paragraph`. `count = signal(0)` y `{{ count() }}` son los del capítulo 10: el mismo Angular de siempre. Quitamos `<safe-area-view>`, que en el teléfono aleja el contenido de la muesca; eso se comprueba en el simulador.
 
 **Ejemplo 2 · Tocar el botón tres veces**
@@ -290,6 +295,10 @@ export class App {
   protected readonly nombre = signal('');
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `TextInput`: la caja donde el usuario escribe.
 
 `src/app/escribir.test.ts`
 

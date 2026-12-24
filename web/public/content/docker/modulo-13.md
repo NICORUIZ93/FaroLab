@@ -105,6 +105,12 @@ public class AuroraApplication {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RestController`: la clase recibe peticiones web y responde datos.
+- `@GetMapping`: ese método atiende las peticiones GET (leer).
+- `@SpringBootApplication`: marca la clase que arranca la aplicación.
+
 `imagenes/api-java/.dockerignore`
 
 ```text

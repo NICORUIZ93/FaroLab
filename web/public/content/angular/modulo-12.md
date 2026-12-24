@@ -6,7 +6,7 @@
 
 **Sigues con:** [Módulo 13: Change Detection y Zoneless](/curso/angular/13).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0), con `npm start` encendido. No necesitas los capítulos anteriores.
 
 Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como el resultado.
 

@@ -163,6 +163,10 @@ For more examples and ideas, visit:
  https://docs.docker.com/get-started/
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 Lee el mensaje: describe con sus palabras los cuatro pasos de arriba. Las tres primeras líneas (`Unable to find image…`, `Pulling from…`, `Status: Downloaded…`) solo salen la primera vez.
 
 **Ejemplo 2 · La segunda vez ya no descarga**

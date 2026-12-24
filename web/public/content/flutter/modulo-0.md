@@ -65,6 +65,10 @@ Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on "macos_arm6
 Hola, Tienda Aurora
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 [Laboratorio visual interactivo: Arquitectura Móvil (UDF, Ciclo de Vida y Offline-First)](/visuals/temas/mobile/ciclo-vida-estado-ui-lab.html)
 
 #### Comprueba que funciona

@@ -167,6 +167,11 @@ public class Pedido {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Column`: ajusta la columna: nombre, largo u obligatoriedad.
+- `@Id`: el campo que identifica cada fila.
+
 </details>
 
 **Línea por línea — por qué `Pedido.java` está escrito así:**
@@ -253,6 +258,12 @@ Archivos creados:
 - Conductor.java (en ambos microservicios)
 - ConductorController.java (catálogo en memoria: conductor 1 = Carlos Ruiz)
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RestController`: la clase recibe peticiones web y responde datos.
+- `@GetMapping`: ese método atiende las peticiones GET (leer).
+- `@RequestMapping`: la parte de la dirección común a todos sus métodos.
 
 #### Comprueba que funciona
 
@@ -372,6 +383,11 @@ public class EventoPedido {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@JoinColumn`: la columna que guarda la referencia a la otra tabla.
+- `@ManyToOne`: muchas filas de esta tabla apuntan a una de otra.
+
 </details>
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedidoRepository.java`**
@@ -445,6 +461,10 @@ public class PedidoExceptionHandler {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@ExceptionHandler`: ese método convierte una excepción en una respuesta.
 
 </details>
 

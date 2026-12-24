@@ -63,6 +63,10 @@ wait "$PID" 2>/dev/null || true
 echo "Proceso $PID detenido limpiamente con SIGTERM"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `wait`: espera a que termine un programa que corre de fondo.
+
 Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
@@ -228,6 +232,10 @@ Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 ```bash
 test -f docs/chuleta-procesos.md && echo "Chuleta de procesos lista"
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `test`: comprueba una condición, como si un archivo existe.
 
 Dominar `tmux` y diagnóstico de puertos te salva literalmente en tareas críticas sobre servidores remotos.
 

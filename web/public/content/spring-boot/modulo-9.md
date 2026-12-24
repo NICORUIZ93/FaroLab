@@ -238,6 +238,10 @@ public record RepartoProperties(@Min(1000) long tarifaBase, @Min(1) long valorKm
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@NotNull`: rechaza valores nulos.
+
 `src/main/resources/application.yml`
 
 ```yaml

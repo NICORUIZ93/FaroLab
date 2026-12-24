@@ -6,7 +6,7 @@
 
 **Sigues con:** [Módulo 18: Routing moderno](/curso/angular/18).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0), con `npm start` encendido. No necesitas los capítulos anteriores.
 
 Cada ejemplo trae el código completo de los archivos que necesita: cópialo en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse como en el recuadro «Así se ve». Deja encendido el servidor de práctica del capítulo 16 en otra terminal (`node api/servidor.mjs`).
 
@@ -169,6 +169,10 @@ $ ng test --watch=false --include src/app/auth-interceptor.spec.ts
  Test Files  1 passed (1)
       Tests  1 passed (1)
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `TestBed`: la herramienta de pruebas de Angular que prepara un entorno para crear componentes y servicios.
 
 `runInInjectionContext` deja usar `inject()` dentro del interceptor durante la prueba. La única prueba, `should be created`, solo revisa que exista; las pruebas de verdad se escriben en el capítulo 22.
 

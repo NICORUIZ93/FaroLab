@@ -695,6 +695,10 @@ segundo intento: aceptado
 public class Mal2 {  int b=2; }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `printf`: escribe texto con el formato que le indiques.
+
 El segundo intento **pasa**: el gancho revisa los archivos de tu carpeta (que el primer intento ya dejó bien formateados), no el commit que se envía. Lo que llegó al remoto sigue mal formateado. Es la razón por la que el gancho local es solo una comodidad: la comprobación que de verdad cuenta es la del workflow, que revisa el repositorio tal como queda.
 
 Por eso el gancho es una comodidad y la integración continua es la garantía: un gancho local lo puede saltar cualquiera.

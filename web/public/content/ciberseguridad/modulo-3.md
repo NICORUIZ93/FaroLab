@@ -374,6 +374,10 @@ BORRADO     index.html
 código de salida: 1
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `touch`: crea un archivo vacío o cambia su fecha.
+
 A `app.conf` se le devolvió la fecha original para disimular. La huella lo delata igual.
 
 | Pieza | Para qué existe | Qué pasa si falta |

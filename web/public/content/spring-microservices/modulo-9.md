@@ -143,6 +143,10 @@ public class OutboxEvent {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Column`: ajusta la columna: nombre, largo u obligatoriedad.
+
 ```bash
 ./gradlew compileJava
 ```

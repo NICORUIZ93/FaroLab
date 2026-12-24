@@ -302,6 +302,10 @@ public class ConductoresClient {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Component`: Spring crea un objeto de la clase y lo entrega a quien lo pida.
+
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java`
 
 ```java
@@ -446,6 +450,10 @@ import org.springframework.web.service.registry.ImportHttpServices;
 public class ClientesHttpConfig {
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Configuration`: la clase declara piezas que Spring debe crear.
 
 **Ejemplo 2 · La dirección por grupo**
 

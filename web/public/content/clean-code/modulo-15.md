@@ -272,6 +272,10 @@ $ curl -s -X PUT localhost:8080/pedidos/e71a5931-8b8c-434d-bdc0-fa8d1a5474b7/con
 {"id":"e71a5931-8b8c-434d-bdc0-fa8d1a5474b7","cliente":"Ana Gómez","destino":"Calle 80 # 15-20, Bogotá","pesoKg":2,"tarifa":9000,"estado":"ASIGNADO","conductor":"Carlos Ruiz"}
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@PutMapping`: atiende las peticiones PUT (reemplazar o actualizar).
+
 El pedido pasó a `ASIGNADO` con su conductor. El servicio busca el pedido, le pide a `Pedido` que cambie (la regla vive allá) y lo guarda. `buscarOFallar` reúne la búsqueda que ya hacía `consultar`.
 
 **Ejemplo 2 · Marcar entregado y avisar**

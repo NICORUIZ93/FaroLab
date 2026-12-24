@@ -387,6 +387,10 @@ docker run --rm aurora/api:todo cat .env
 DB_PASSWORD=aurora-local-123
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `du`: dice cuánto espacio ocupa algo.
+
 El constructor recibió unos 33 MB (casi todo `node_modules`) y la contraseña quedó dentro de la imagen: cualquiera que la descargue la lee con un `cat`.
 
 **Ejemplo 2 · El mismo build con `.dockerignore`**

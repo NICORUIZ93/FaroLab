@@ -105,6 +105,10 @@ SELECT * FROM pedidos WHERE estado = 'PAGADO';
 mkdir -p ~/labs/sql/tienda-aurora && cd ~/labs/sql/tienda-aurora
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 **Paso 2 — Crea el archivo `01_crear_productos.sql`** dentro de `~/labs/sql/tienda-aurora`:
 
 ```sql

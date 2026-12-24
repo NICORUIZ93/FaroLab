@@ -144,6 +144,11 @@ seccion 'archivos cambiados en la última hora'
 find / -xdev -type f -mmin -60 -not -path '/proc/*' -not -path '/sys/*' -printf '%TY-%Tm-%Td %TH:%TM %u %p\n' 2>/dev/null | sort
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `ps`: lista los programas en ejecución.
+- `ss`: lista las conexiones de red abiertas.
+
 ```bash
 docker compose exec -T servidor bash /conf/recolectar.sh > caso/evidencia/volatil.txt
 grep -A1 'programas borrados' caso/evidencia/volatil.txt
@@ -260,6 +265,10 @@ ssh-keygen -Y sign -q -f ~/.ssh/analista -n evidencia /caso/manifiesto.json
 echo 'manifiesto firmado'
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `ssh-keygen`: crea un par de claves para entrar por SSH.
+
 `incidente/conf/verificar.sh`
 
 ```bash
@@ -369,6 +378,11 @@ touch -d '2026-12-23 14:05' notas.txt; touch -d '2026-12-23 14:20' clientes.csv;
 for f in notas.txt clientes.csv turnos.txt; do mcopy -m -i $img $f ::$f; done
 mdel -i $img ::clientes.csv
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkfs.fat`: formatea un disco o una imagen de disco en formato FAT; borra lo que hubiera.
+- `mdel`: borra un archivo dentro de una imagen de disco FAT.
 
 ```bash
 docker compose exec -T forense bash /conf/usb.sh

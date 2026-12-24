@@ -6,7 +6,7 @@
 
 **Sigues con:** [Módulo 29: SSR e hidratación](/curso/angular/29).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0), con `npm start` encendido. No necesitas los capítulos anteriores.
 
 En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta `src/app`, capítulo 0) y guarda; tu página debe verse igual. Si `app.config.ts` no aparece, queda como lo creó `ng new`.
 
@@ -655,6 +655,10 @@ $ node pesos.mjs
 0.86 kB  tu código
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `readFileSync`: la función de Node.js que lee un archivo y espera a tener todo su contenido.
+
 Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs` y nada de `@angular/cdk`. Los 58 kB de diferencia son el CDK más las partes de Angular y rxjs que el CDK usa.
 
 #### Comprueba que funciona
@@ -730,6 +734,10 @@ ERROR Error: Error: cdk-virtual-scroll-viewport requires the "itemSize" property
 ```resultado
 <h1>Catálogo completo</h1>
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `CdkVirtualForOf`: la pieza del CDK que dibuja solo las filas visibles de una lista larga.
 
 `itemSize` no es del viewport: lo lee `CdkFixedSizeVirtualScroll`. Sin importarla, Angular trata `itemSize` como un atributo cualquiera y la lista queda vacía.
 

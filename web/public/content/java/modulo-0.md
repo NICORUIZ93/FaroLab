@@ -66,6 +66,10 @@ javac Hola.java && java Hola
 Hola, bienvenido a Tienda Aurora
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 #### Comprueba que funciona
 
 1. Ejecuta `java --version` y `javac --version` en tu terminal. **Debes ver:** versión `25` (o `21+`) sin mensajes de comando no encontrado.

@@ -63,6 +63,10 @@ cd farologistica-portal
 npm install keycloak-js@^26.2.5
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `npx`: ejecuta un programa de npm sin instalarlo en todo el computador.
+
 **Qué hace cada bandera del comando inicial:**
 - `--style=scss`: habilita hojas de estilo SCSS para escribir reglas limpias y variables.
 - `--routing=false`: evita crear rutas vacías porque el portal es un tablero operativo único.
@@ -155,6 +159,11 @@ export class AuthService {
   }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `Injectable`: el decorador que permite entregar una clase como servicio a quien la pida.
+- `@Injectable`: marca una clase como servicio que Angular puede entregar a quien lo pida.
 
 </details>
 
@@ -264,6 +273,10 @@ Estructura creada en src/app/:
 - pedidos-api.service.ts (fetch + Bearer + Idempotency-Key)
 - app.ts y app.html
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `Component`: el decorador que convierte una clase en un componente.
 
 **Así debe verse tu portal al abrir `http://localhost:4200` antes de iniciar sesión:**
 
@@ -462,6 +475,11 @@ export class OperationsDashboardComponent implements OnInit {
   }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `OnInit`: el contrato de los componentes que ejecutan `ngOnInit` al nacer.
+- `CommonModule`: el paquete antiguo con las directivas y pipes comunes.
 
 </details>
 
@@ -1143,6 +1161,10 @@ describe('App', () => {
   });
 });
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `TestBed`: la herramienta de pruebas de Angular que prepara un entorno para crear componentes y servicios.
 
 ```bash
 cd web

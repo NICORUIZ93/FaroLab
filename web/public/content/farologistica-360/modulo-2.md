@@ -464,6 +464,16 @@ public class PedidoController {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RequestParam`: toma un valor de la petición por su nombre.
+- `@RequestHeader`: toma un encabezado de la petición.
+- `@PostMapping`: atiende las peticiones POST (crear).
+- `@Valid`: aplica las validaciones del objeto antes de entrar al método.
+- `@PutMapping`: atiende las peticiones PUT (reemplazar o actualizar).
+- `@PathVariable`: toma un valor de la dirección, como el id.
+- `@PatchMapping`: atiende las peticiones PATCH (cambiar una parte).
+
 </details>
 
 **Línea por línea — cómo trabaja `PedidoController`:**
@@ -746,6 +756,11 @@ public class PedidosSecurityConfig {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Bean`: lo que devuelve este método queda disponible para toda la aplicación.
+- `@Configuration`: la clase declara piezas que Spring debe crear.
+
 </details>
 
 ```java
@@ -885,6 +900,10 @@ chmod 644 certs/conductores.key certs/pedidos.key
 echo "Certificados de laboratorio creados en certs/."
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `chmod`: cambia quién puede leer, escribir o ejecutar un archivo.
+
 **Paso 2 — Configurar `conductores-service/src/main/resources/application.yml` y el cliente mTLS en `pedidos-service`**
 
 ```yaml
@@ -955,6 +974,10 @@ public class TokenRelayInterceptor implements ClientHttpRequestInterceptor {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/config/ConductoresHttpConfig.java
 package co.reparto.pedidos.config;
@@ -985,6 +1008,11 @@ public class ConductoresHttpConfig {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Value`: inyecta un valor de la configuración.
+- `@Profile`: la pieza solo existe cuando ese perfil está activo.
+
 ```java
 // pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresClient.java
 package co.reparto.pedidos.conductor;
@@ -1011,6 +1039,10 @@ public class ConductoresClient {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Component`: Spring crea un objeto de la clase y lo entrega a quien lo pida.
 
 **Qué ocurre paso a paso cuando `ana` asigna el conductor `1`:**
 1. `PedidoController.asignar` comprueba en PostgreSQL que el pedido existe y pertenece a `ana`.

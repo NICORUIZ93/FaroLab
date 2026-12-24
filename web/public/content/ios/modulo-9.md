@@ -114,6 +114,10 @@ struct TarifaTests {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Suite`: agrupa pruebas bajo un nombre.
+
 ```bash
 swift test 2>&1 | grep -o "Test run with [0-9]* tests\? in [0-9]* suites\? \(passed\|failed\)"
 ```
@@ -866,6 +870,10 @@ swift test 2>&1 | grep -o "captura: [a-z]*\|Test run with [0-9]* tests\? in [0-9
 captura: igual
 Test run with 1 test in 0 suites passed
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `mv`: mueve o renombra archivos.
 
 **Ejemplo 4 · Olvidar `@MainActor`**
 

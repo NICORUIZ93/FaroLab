@@ -98,6 +98,11 @@ echo "$respuesta" | grep -q '"nombre"' || { echo "✘ /productos no devolvió pr
 echo "✔ prueba de humo superada"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `set`: cambia cómo se comporta el guion; `-e` hace que se detenga al primer error.
+- `trap`: deja programado un comando para cuando el guion termine.
+
 Creamos el repositorio Git (los flujos viven en un repositorio) y ejecutamos la prueba en local.
 
 ```bash

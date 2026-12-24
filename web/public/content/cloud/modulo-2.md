@@ -328,6 +328,10 @@ aws dynamodb get-item --table-name Pedidos --key '{"cliente": {"S": "luis"}, "fe
 ENVIADO
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `sed`: cambia o recorta líneas de texto según una regla.
+
 `status` es palabra reservada y DynamoDB la rechaza; con el alias `#s` (declarado en `--expression-attribute-names`) funciona. Es uno de los errores más frecuentes al empezar.
 
 **Ejemplo 3 · Sumar con ADD y un contador atómico**

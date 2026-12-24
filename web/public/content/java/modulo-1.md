@@ -211,6 +211,10 @@ public class DemoComposicion {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
+
 ```bash
 javac DemoComposicion.java && java DemoComposicion
 ```

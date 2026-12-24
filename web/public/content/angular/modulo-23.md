@@ -186,6 +186,10 @@ export default defineConfig({
 });
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `defineConfig`: la función de Playwright para escribir su configuración con ayuda del editor.
+
 `e2e/tienda.spec.ts`
 
 ```ts

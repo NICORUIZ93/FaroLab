@@ -1239,6 +1239,10 @@ class PedidoControllerTest {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@WithAnonymousUser`: la prueba se ejecuta como alguien sin iniciar sesión.
+
 `src/test/java/co/reparto/api/conductor/ConductorControllerTest.java`
 
 ```java

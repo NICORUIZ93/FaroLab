@@ -166,6 +166,10 @@ bootstrapApplication(App, appConfig)
   .catch((err) => console.error(err));
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `appConfig`: la configuración de la aplicación, un objeto escrito en `app.config.ts`.
+
 `src/app/app.ts`
 
 ```ts
@@ -186,6 +190,10 @@ export class App {
   protected readonly title = signal('mi-primera-app');
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `RouterOutlet`: el hueco donde Angular pinta la pantalla que corresponde a la dirección actual.
 
 `src/app/app.html`
 
@@ -303,6 +311,10 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `ApplicationConfig`: el tipo que dice qué forma debe tener esa configuración.
+
 `src/app/app.ts`
 
 ```ts
@@ -322,6 +334,10 @@ export class App {
   precio = 2500;
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `CurrencyPipe`: el formateador de dinero que se usa en la plantilla como `| currency`.
 
 `src/app/app.html`
 
@@ -588,6 +604,11 @@ import { Saludo } from './saludo/saludo';
 export class AppModule {}
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `BrowserModule`: el paquete de piezas básicas para ejecutar en el navegador, en proyectos con NgModule.
+- `AppModule`: el módulo principal de un proyecto antiguo.
+
 `src/main.ts`
 
 ```ts
@@ -598,6 +619,10 @@ import { AppModule } from './app/app.module';
 platformBrowser().bootstrapModule(AppModule)
   .catch((err) => console.error(err));
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `platformBrowser`: la función que arranca una aplicación antigua, basada en módulos, dentro del navegador.
 
 `src/app/app.ts`
 

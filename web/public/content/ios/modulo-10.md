@@ -337,6 +337,10 @@ Envío EN-4472, para Luis Pardo, pendiente
 Envío EN-4473, para Sara Paz, entregado
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cat`: muestra el contenido de un archivo.
+
 La primera línea de la salida es el resultado de `xcodebuild`; las siguientes, lo que la prueba anotó en el simulador. El texto que VoiceOver leerá se puede revisar en una prueba.
 
 **Ejemplo 2 · La fila con un solo elemento**

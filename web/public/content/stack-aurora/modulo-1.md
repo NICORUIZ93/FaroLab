@@ -113,6 +113,11 @@ $ curl -s -X POST localhost:3001/pedidos -H 'Content-Type: application/json' -d 
 {"id":"P-003","cliente":"Marta","total":78000}
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `validationResult`: la función que recoge los errores encontrados al validar la petición.
+- `body`: la función que declara las reglas de un campo del cuerpo de la petición.
+
 #### Comprueba que funciona
 
 El cuerpo inválido nunca llega a crear un pedido: recibe `400` con la lista de fallos. El cuerpo válido devuelve `201` con el recurso creado. Así el resto del servicio siempre trabaja con datos que ya cumplen el contrato.

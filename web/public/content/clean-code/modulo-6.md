@@ -97,6 +97,10 @@ settings.gradle
 src
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 `testImplementation` trae JUnit y AssertJ solo para las pruebas. `testLogging` pide a Gradle escribir cada prueba con `PASSED` o `FAILED`. El wrapper creó `gradlew`, `gradlew.bat` y la carpeta `gradle`.
 
 **Ejemplo 2 · La primera prueba**

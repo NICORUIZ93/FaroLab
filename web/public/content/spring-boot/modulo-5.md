@@ -279,6 +279,10 @@ public class TestcontainersConfiguration {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@TestConfiguration`: piezas que solo existen en las pruebas.
+
 `src/test/java/co/reparto/api/RepartoApiApplicationTests.java`
 
 ```java

@@ -538,6 +538,10 @@ public class PedidoService {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Transactional`: todo lo del método se guarda junto o no se guarda nada.
+
 En `PedidoController.java`, los métodos devuelven `PedidoRespuesta` y `List<PedidoRespuesta>`. En `conductores-service` se hace lo mismo con `Conductor`, `ConductorRespuesta`, `ConductorRepository` y `ConductorService`:
 
 `conductores-service/src/main/java/co/reparto/conductores/conductor/Conductor.java`
@@ -925,6 +929,10 @@ $ curl -s -X POST localhost:8081/pedidos -H 'Content-Type: application/json' -d 
 $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 {"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"ASIGNADO","conductorId":99}
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@PutMapping`: atiende las peticiones PUT (reemplazar o actualizar).
 
 El pedido 2 quedó asignado al conductor 99, que no existe. Nadie lo revisó todavía.
 

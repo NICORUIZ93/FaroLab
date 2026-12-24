@@ -264,6 +264,12 @@ Signature Verification Failure
 64
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `printf`: escribe texto con el formato que le indiques.
+- `wc`: cuenta líneas, palabras o bytes.
+- `sed`: cambia o recorta líneas de texto según una regla.
+
 La firma ocupa 64 bytes, sin importar el tamaño del documento.
 
 **Ejemplo 2 · Pero, ¿de quién es esa llave pública?**

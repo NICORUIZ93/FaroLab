@@ -6,7 +6,7 @@
 
 **Sigues con:** [Módulo 7: Control de flujo nativo](/curso/angular/7).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0), con `npm start` encendido. No necesitas los capítulos anteriores.
 
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app`, capítulo 0), guarda y tu página debe verse igual que en «Así se ve».
 
@@ -907,6 +907,10 @@ export class App {
   hoy = new Date(2026, 11, 8);
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `DatePipe`: el formateador de fechas que se usa en la plantilla como `| date`.
 
 `src/app/app.html`
 

@@ -102,6 +102,10 @@ docker build --progress=plain -t aurora/bk:con-cache . 2>&1 | grep -c 'GET 200'
 1
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `python3`: ejecuta programas de Python.
+
 Sin montaje, `npm` descargó todos los paquetes otra vez. Con el montaje, solo lo que faltaba en su caché: la librería nueva (los demás salieron del montaje sin tocar la red). En un proyecto real con cientos de dependencias, eso son minutos por construcción. (`--no-cache` en el primero simula lo que pasa al cambiar `package.json`: la capa se rehace entera.)
 
 **Ejemplo 3 · El montaje no entra en la imagen**

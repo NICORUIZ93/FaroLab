@@ -68,6 +68,10 @@ dependencies {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `sed`: cambia o recorta líneas de texto según una regla.
+
 **Ejemplo 3 · Comprobar que compila**
 
 ```bash
@@ -147,6 +151,11 @@ arrancó
 101
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `until`: repite un bloque hasta que un comando salga bien.
+- `nohup`: deja un programa corriendo aunque cierres la terminal.
+
 #### Comprueba que funciona
 
 1. Crea `WebSocketConfig.java` y arranca con `./gradlew bootRun`. Debes ver en la terminal: `Started RepartoApiApplication`.
@@ -215,6 +224,10 @@ pkill -f '[R]epartoApiApplication'; sleep 2
 ```salida
 compila bien
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `pkill`: detiene los programas cuyo nombre coincide.
 
 #### Comprueba que funciona
 
@@ -308,6 +321,10 @@ posición enviada al pedido 7
 suscrito al pedido 7
 recibido: {"pedidoId":7,"lat":4.711,"lng":-74.0721}
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `cat`: muestra el contenido de un archivo.
 
 **Ejemplo 3 · Dos observadores, dos pedidos**
 
@@ -412,6 +429,10 @@ class TelemetriaWebSocketTests {
 	}
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@LocalServerPort`: entrega el puerto que se abrió para la prueba.
 
 **Ejemplo 2 · Correr las pruebas**
 

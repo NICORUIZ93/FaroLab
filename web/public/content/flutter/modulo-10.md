@@ -311,6 +311,10 @@ LF:15
 LH:15
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `grep`: muestra solo las líneas que contienen un texto.
+
 #### Comprueba que funciona
 
 1. Ejecuta `flutter test --coverage` en `aurora_app` y confirma la creación de `coverage/lcov.info` con los `39/39` tests pasando.

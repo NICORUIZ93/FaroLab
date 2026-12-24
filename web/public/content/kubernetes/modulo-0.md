@@ -63,6 +63,10 @@ Server Version: v1.37.3+k3s1
 Kubernetes control plane is running at https://127.0.0.1:6443
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 **Ejemplo 2 · Los nodos del clúster**
 
 ```bash
@@ -255,6 +259,11 @@ kill $pf
 ```salida
 <title>Welcome to nginx!</title>
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `sleep`: espera los segundos indicados.
+- `kill`: detiene el programa que tenga ese número de proceso.
 
 En tu máquina puedes dejar `kubectl port-forward deployment/hola 8080:80` corriendo en una terminal y abrir `http://localhost:8080` en el navegador. `Ctrl+C` lo cierra.
 

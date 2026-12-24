@@ -49,6 +49,10 @@ RUN useradd -m -s /bin/bash devops && echo 'devops:Laboratorio-14' | chpasswd
 CMD ["bash", "-c", "python3 -m http.server 8080 >/dev/null 2>&1 & exec /usr/sbin/sshd -D -e"]
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `apt-get`: instala programas en Ubuntu y Debian.
+
 `hardening/compose.yaml`
 
 ```yaml
@@ -454,6 +458,10 @@ sed -i -E 's/^UMASK.*/UMASK 027/; s/^PASS_MAX_DAYS.*/PASS_MAX_DAYS 365/; s/^PASS
 echo 'SHA_CRYPT_MIN_ROUNDS 65536' >> /etc/login.defs                              # hashes más lentos de adivinar
 echo '* hard core 0' > /etc/security/limits.d/10-aurora.conf                      # sin volcados con datos sensibles
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `export`: define una variable que heredan los programas que lances después.
 
 ```bash
 docker compose exec -T servidor bash /conf/sistema.sh > informes/sistema.log 2>&1 && echo 'sistema ajustado'

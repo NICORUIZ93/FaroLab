@@ -225,6 +225,10 @@ public class Pedido {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Table`: dice el nombre de esa tabla.
+
 `src/main/java/co/reparto/api/pedido/PedidoRepository.java`
 
 ```java
@@ -1429,6 +1433,10 @@ public class Pedido {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@JoinColumn`: la columna que guarda la referencia a la otra tabla.
+
 `src/main/java/co/reparto/api/pedido/PedidoRespuesta.java`
 
 ```java
@@ -1655,6 +1663,10 @@ $ curl -s -X PUT localhost:8080/pedidos/3/conductor/2
 $ curl -s -X PUT localhost:8080/pedidos/4/conductor/3
 {"id":4,"cliente":"Pedro Gil","direccion":"Calle 45 # 13-20","valor":15000,"estado":"ASIGNADO","creadoEn":"2026-12-08T23:24:29","conductor":"Jorge Peña"}
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@PutMapping`: atiende las peticiones PUT (reemplazar o actualizar).
 
 Mira el SQL de la primera asignación: un `select` del pedido, uno del conductor y un `update`. El servicio nunca llamó `save`: dentro de una transacción, Hibernate nota que la entidad cambió y la guarda al terminar. Eso se llama **dirty checking**.
 

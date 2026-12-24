@@ -123,6 +123,12 @@ printf 'Floci local verificado: %s\nS3 bucket: %s\nSQS queue: %s\nSQS DLQ: %s\n'
   "$endpoint" "$bucket" "$queue_url" "$dead_letter_url"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `unset`: borra una variable de la terminal.
+- `export`: define una variable que heredan los programas que lances después.
+- `printf`: escribe texto con el formato que le indiques.
+
 </details>
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/config/AwsLocalConfiguration.java`**

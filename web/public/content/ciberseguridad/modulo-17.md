@@ -72,6 +72,11 @@ RUN mvn -q dependency:copy-dependencies -DoutputDirectory=libs \
 WORKDIR /app
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `zipalign`: acomoda por dentro un APK de Android antes de firmarlo.
+- `aapt`: la herramienta de Android que empaqueta los recursos de la aplicación.
+
 `android/taller.sh`
 
 ```bash
@@ -143,6 +148,10 @@ public class Principal extends Activity {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
 
 `android/insegura/java/co/aurora/notas/Servidor.java`
 
@@ -247,6 +256,12 @@ zipalign -f 4 "$t/app.apk" "$t/alineada.apk"
 apksigner sign --ks salida/lab.jks --ks-pass pass:laboratorio --out "salida/notas-$v.apk" "$t/alineada.apk"
 echo "construida: notas-$v.apk"
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `cp`: copia archivos.
+- `keytool`: crea y guarda las claves con las que se firma en Java.
+- `javac`: el compilador de Java: convierte `.java` en `.class`.
 
 ```bash
 bash taller.sh bash construir.sh insegura
@@ -679,6 +694,12 @@ public class Pruebas {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Test`: marca un método como prueba automática.
+- `@Config`: ajusta en qué versión simulada de Android corre la prueba.
+- `@RunWith`: indica con qué motor se ejecutan las pruebas (JUnit 4).
 
 `android/probar.sh`
 

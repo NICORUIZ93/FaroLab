@@ -263,6 +263,10 @@ grep -m 2 -E '^\s+(listen|root)' nginx-default.conf
         root   /usr/share/nginx/html;
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `grep`: muestra solo las líneas que contienen un texto.
+
 Ahora tienes la configuración real de la imagen en tu carpeta: dice que Nginx escucha en el puerto 80 y sirve `/usr/share/nginx/html`. La usarás como punto de partida en el capítulo 15.
 
 **Ejemplo 3 · Qué cambió dentro**
@@ -339,6 +343,10 @@ arranco 02:31:54
 Reinicios: 3 · Estado: exited · Código: 1
 inestable
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `sleep`: espera los segundos indicados.
 
 Cuatro arranques: el original y tres reintentos, todos en un par de segundos. Después el motor se rinde y lo deja `exited` con código 1. Si el programa siguiera fallando sin límite, el motor iría espaciando cada vez más los reintentos.
 

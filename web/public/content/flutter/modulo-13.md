@@ -66,6 +66,10 @@ abstract class ProductoModelo with _$ProductoModelo {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@JsonValue`: el texto con el que ese valor se escribe en JSON.
+
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app
 flutter pub add freezed_annotation json_annotation dev:build_runner dev:freezed dev:json_serializable

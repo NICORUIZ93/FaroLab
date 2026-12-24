@@ -6,7 +6,7 @@
 
 **Sigues con:** [Módulo 30: Accesibilidad (a11y)](/curso/angular/30).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0), con `npm start` encendido. No necesitas los capítulos anteriores.
 
 En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta `src/app`, capítulo 0) y guarda; tu página debe verse igual.
 
@@ -788,6 +788,10 @@ $ curl http://localhost:4629/pedido
 $ curl http://localhost:4629/producto/7
 <app-root ng-version="22.3.2" ngh="1" ng-server-context="ssr"><h1>Panadería La Espiga</h1><router-outlet></router-outlet><app-producto ngh="0"><h2>Producto 7</h2></app-producto><!----></app-root>
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `ServerRoute`: el tipo que dice cómo se genera cada ruta: en el servidor, al construir o en el navegador.
 
 Inicio llega armado desde la construcción (`ssg`); producto, armado en esa visita (`ssr`); pedido llega vacío y lo arma el navegador.
 

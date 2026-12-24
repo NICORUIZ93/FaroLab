@@ -1164,6 +1164,11 @@ $ ng test --watch=false --reporters=verbose
       Tests  12 passed (12)
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `RouterStateSnapshot`: la foto de la dirección a la que se quiere ir.
+- `ActivatedRouteSnapshot`: la foto de la ruta que se está abriendo, con sus parámetros.
+
 Sin `localStorage.clear()`, lo que dejó una prueba en el carrito pasaría a la siguiente (el `effect` lo guarda). Aquí se muestran solo las tres pruebas nuevas.
 
 **Ejemplo 2 · Probar el formulario y el interceptor**

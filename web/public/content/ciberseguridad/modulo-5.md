@@ -38,6 +38,10 @@ mkdir -p lab-victima docs salidas
 ls -d lab-victima docs salidas
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `ls`: lista los archivos de una carpeta.
+
 `lab-victima/docker-compose.yml`
 
 ```yaml
@@ -168,6 +172,10 @@ head -4 docs/bitacora-objetivo-01.md
 - Fuera de alcance: cualquier otra IP o puerto
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `head`: muestra las primeras líneas.
+
 La bitácora declara, antes de tocar nada, qué está autorizado y qué no. Esa frase es lo que te protege legalmente.
 
 **Ejemplo 2 · Guardar evidencia cruda y enlazarla**
@@ -189,6 +197,10 @@ X-Frame-Options: SAMEORIGIN
 X-Recruiting: /#/jobs
 | H1 | Recon | Cabeceras del servidor capturadas | salidas/cabeceras-01.txt |
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `tail`: muestra las últimas líneas.
 
 Las cabeceras quedan guardadas en `salidas/cabeceras-01.txt` y la bitácora gana una fila que **apunta** a ese archivo. El informe se construirá leyendo evidencias, no recuerdos.
 

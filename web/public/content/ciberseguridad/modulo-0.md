@@ -54,6 +54,10 @@ sudo apt install -y python3 python3-venv curl nmap jq netcat-openbsd openssl ope
 sudo usermod -aG docker "$USER"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `python3`: ejecuta programas de Python.
+
 La última línea te permite usar Docker sin `sudo`. Cierra la sesión y vuelve a entrar para que se aplique. Ten presente que ese grupo equivale a ser administrador del equipo.
 
 **Ejemplo 2 · Crea la carpeta y revisa todo de una vez**
@@ -97,6 +101,10 @@ openssl  lista
 docker   lista
 Todo listo
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
 
 La carpeta del curso es `~/labs/ciberseguridad/aurora-cyber`. El signo `~` significa tu carpeta personal. Todos los módulos empiezan parados ahí: entra con `cd ~/labs/ciberseguridad/aurora-cyber`.
 
@@ -192,6 +200,10 @@ done
 echo "con 600, root lee: $(cat /tmp/clave.txt)"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `useradd`: crea un usuario en Linux; `-m` le crea su carpeta personal.
+
 ```bash
 docker run --rm -v "$PWD/scripts:/scripts:ro" ubuntu:24.04 bash /scripts/permisos.sh
 ```
@@ -214,6 +226,10 @@ docker run --rm ubuntu:24.04 bash -c 'useradd -m web; su web -c "sleep 30 &"; sl
 USER     COMMAND
 web      sleep 30
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `sleep`: espera los segundos indicados.
 
 | Pieza | Para qué existe | Qué pasa si falta |
 |---|---|---|

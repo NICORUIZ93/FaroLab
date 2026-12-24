@@ -133,6 +133,10 @@ horizontalpodautoscaler.autoscaling/web created
 réplicas: 1 · uso de CPU: casi 0 % (objetivo 50 %)
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `until`: repite un bloque hasta que un comando salga bien.
+
 **Ejemplo 3 · Carga, escalado y vuelta a la calma**
 
 ```bash

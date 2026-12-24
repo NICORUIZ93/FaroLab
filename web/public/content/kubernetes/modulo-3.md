@@ -107,6 +107,10 @@ Port: <unset>  8080/TCP
 TargetPort: http/TCP
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `grep`: muestra solo las líneas que contienen un texto.
+
 Tres IP, una por réplica, todas listas.
 
 **Ejemplo 3 · Un cliente dentro del clúster**

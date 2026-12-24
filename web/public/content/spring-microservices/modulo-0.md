@@ -75,6 +75,10 @@ $ du -h build/libs/*.jar
 93M	build/libs/reparto-api-0.0.1-SNAPSHOT.jar
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `du`: dice cuánto espacio ocupa algo.
+
 Un solo `.jar` de 93 MB con todo adentro: pedidos, conductores, facturación, notificaciones, mensajería y seguridad.
 
 **Ejemplo 2 · La meta del capítulo**
@@ -262,6 +266,15 @@ tarifa
 zona
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@JoinColumn`: la columna que guarda la referencia a la otra tabla.
+- `@Entity`: la clase se guarda en una tabla de la base de datos.
+- `@Id`: el campo que identifica cada fila.
+- `@Enumerated`: dice cómo guardar un `enum`: como texto o como número.
+- `@Table`: dice el nombre de esa tabla.
+- `@GeneratedValue`: la base de datos pone ese número sola.
+
 Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `private Conductor conductor;` con `@ManyToOne` es el cruce: en microservicios, `Pedido` solo guardará el número del conductor.
 
 #### Comprueba que funciona
@@ -393,6 +406,12 @@ $ grep -rho '@\(Request\|Get\|Post\|Put\|Delete\)Mapping("[^"]*")' src/main/java
 @RequestMapping("/pedidos")
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@PostMapping`: atiende las peticiones POST (crear).
+- `@GetMapping`: ese método atiende las peticiones GET (leer).
+- `@RequestMapping`: la parte de la dirección común a todos sus métodos.
+
 `/pedidos` (con `/{id}`, `/lote`, `/total`, `/pagina` y la asignación de conductor) va a `pedidos-service`; `/conductores` va a `conductores-service`. El resto (`/tarifas`, `/zonas`, `/token`, `/hola`) se queda en el monolito por ahora.
 
 **Ejemplo 2 · Las tablas del monolito**
@@ -493,6 +512,11 @@ pedidos-service/src/main/resources/application.properties
 pedidos-service/src/test/java/co/reparto/pedidos/PedidosServiceApplicationTests.java
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+- `find`: busca archivos dentro de una carpeta.
+
 Borra `pedidos-service/src/main/resources/application.properties` y crea este archivo:
 
 `pedidos-service/src/main/resources/application.yml`
@@ -567,6 +591,11 @@ public record CrearPedidoRequest(
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@NotBlank`: rechaza textos vacíos.
+- `@Positive`: exige un número mayor que cero.
+
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java`
 
 ```java
@@ -599,6 +628,10 @@ public class PedidoService {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Service`: la clase con las reglas del negocio; Spring la crea y la entrega.
 
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoController.java`
 
@@ -639,6 +672,11 @@ public class PedidoController {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RestController`: la clase recibe peticiones web y responde datos.
+- `@ResponseStatus`: fija el código de respuesta, como 201.
 
 Detén el servicio (Ctrl+C), vuelve a arrancarlo con `./gradlew bootRun` y prueba:
 

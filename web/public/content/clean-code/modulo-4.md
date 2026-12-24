@@ -550,6 +550,10 @@ Exception in thread "main" java.lang.IllegalArgumentException: Anotación vacía
     at Reparto.main(Reparto.java:23)
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
+
 Nunca salió «Registro cerrado»: la excepción saltó la línea 24.
 
 **Ejemplo 2 · try-with-resources**

@@ -110,6 +110,10 @@ func guardarPNG<V: View>(_ vista: V, en ruta: String) {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@MainActor`: ese código se ejecuta en el hilo que dibuja la pantalla.
+
 Se separó el modelo (datos) de las herramientas del laboratorio (que dependen de macOS) y de las vistas, que irán en su propio archivo.
 
 **Ejemplo 2 · Una vista pequeña con un `if`**

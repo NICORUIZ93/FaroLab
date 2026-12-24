@@ -82,6 +82,10 @@ cat docs/adr/0001-database-per-service.md
 - **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve con Outbox y Sagas.
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cat`: muestra el contenido de un archivo.
+
 #### Comprueba que funciona
 
 1. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.

@@ -56,6 +56,10 @@ No damos por instalada ninguna herramienta en tu equipo. Instala **Terminal UNIX
 uname -a && bash --version | head -n 1
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `uname`: dice qué sistema operativo es.
+
 **Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
 
 [Laboratorio visual interactivo: Calculadora visual de permisos chmod (rwx y octal)](/visuals/temas/linux/permisos-chmod-pipes.html)
@@ -79,6 +83,10 @@ lx00-ubicacion
 mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 **Paso 2 — Crea el archivo `01_entorno.sh`** dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
@@ -88,6 +96,10 @@ mkdir -p datos logs scripts
 pwd
 ls -la
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `set`: cambia cómo se comporta el guion; `-e` hace que se detenga al primer error.
 
 Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 

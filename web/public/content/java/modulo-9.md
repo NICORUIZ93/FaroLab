@@ -137,6 +137,10 @@ public class ProductoEntity {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@GeneratedValue`: la base de datos pone ese número sola.
+
 </details>
 
 ```bash

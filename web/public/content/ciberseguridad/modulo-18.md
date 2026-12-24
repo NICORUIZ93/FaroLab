@@ -66,6 +66,10 @@ until curl -sf http://127.0.0.1:8191/health > /dev/null; do sleep 1; done
 echo "modelo en marcha"
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `until`: repite un bloque hasta que un comando salga bien.
+
 `ia/modelo.py`
 
 ```python

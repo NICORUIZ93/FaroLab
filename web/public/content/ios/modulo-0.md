@@ -48,6 +48,11 @@ swift --version 2>&1 | head -1 | grep -o 'Swift version [0-9]*'
 Swift version 6
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `rm`: borra archivos; con `-r` borra carpetas enteras y no hay papelera.
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 Se borró lo que generó `swift package init` para escribir a mano lo mínimo. Así se ve cada pieza.
 
 **Ejemplo 2 · El manifiesto y el modelo**
@@ -350,6 +355,11 @@ error: switch must be exhaustive
 restaurado
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cp`: copia archivos.
+- `perl`: ejecuta Perl; aquí se usa para reemplazar texto dentro de un archivo.
+
 El compilador marcó el `switch` de `resumen` como incompleto: no se puede olvidar el caso nuevo. En un lenguaje sin esta comprobación, el estado `devuelto` se mostraría vacío en producción.
 
 #### Comprueba que funciona
@@ -449,6 +459,10 @@ cp ../main.guardado Sources/main.swift; echo "restaurado"
 error: global function 'mayorPor(_:clave:)' requires that '[Int]' conform to 'Comparable'
 restaurado
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `printf`: escribe texto con el formato que le indiques.
 
 Una lista de enteros (`[Int]`) no se puede comparar con `>`, así que el compilador rechaza la llamada **antes** de ejecutar nada.
 

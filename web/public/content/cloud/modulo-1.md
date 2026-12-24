@@ -98,6 +98,10 @@ delete: s3://tienda-aurora/zapatillas.txt
 0
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `cat`: muestra el contenido de un archivo.
+
 `cp` funciona en los dos sentidos: del disco a S3, de S3 al disco o entre buckets. Después de `rm`, el bucket queda vacío y `wc -l` cuenta cero líneas.
 
 **Ejemplo 3 · Los metadatos de un objeto**

@@ -440,6 +440,10 @@ codesign -dv build/RutaTienda.xcarchive/Products/Applications/RutaTienda.app 2>&
 code object is not signed at all
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `codesign`: firma o revisa la firma de una aplicación de Apple.
+
 La app archivada no tiene firma: así no se puede instalar en un iPhone ni subir a la tienda.
 
 ```bash
@@ -463,6 +467,10 @@ security find-identity -v -p codesigning | tail -1
 ```salida
      1 valid identities found
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `security`: administra los certificados guardados en macOS.
 
 Muestra solo el recuento de identidades de firma válidas que hay en el llavero de este Mac (la lista con los nombres no se imprime). En este Mac hay una y no se usó en ningún ejemplo (no se comprobó de qué tipo es). Una cifra de cero significaría que no hay ninguna.
 

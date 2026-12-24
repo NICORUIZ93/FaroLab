@@ -138,6 +138,10 @@ class ArchitectureFitnessTest {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@ArchTest`: una regla de arquitectura que se ejecuta como prueba.
+
 ```bash
 ./gradlew test --tests co.reparto.pedidos.ArchitectureFitnessTest
 ```

@@ -336,6 +336,10 @@ grep "FAROLOGISTICA_AWS_ENDPOINT" projects/farologistica-360/docker-compose.yml
 FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `grep`: muestra solo las líneas que contienen un texto.
+
 #### Comprueba que funciona
 
 1. **Hito 100 % completado:** tienes construido de principio a fin **FaroLogística 360** (dos microservicios mTLS + PostgreSQL + Keycloak PKCE + portal Angular + app Flutter cifrada + Floci S3/SQS/DLQ + pruebas + CI + Docker Compose).

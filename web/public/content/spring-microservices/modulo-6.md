@@ -147,6 +147,10 @@ public class CaosFilter extends OncePerRequestFilter {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Profile`: la pieza solo existe cuando ese perfil está activo.
+
 `conductores-service/src/main/java/co/reparto/conductores/caos/CaosController.java`
 
 ```java

@@ -513,6 +513,10 @@ public class KafkaConfig {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Bean`: lo que devuelve este método queda disponible para toda la aplicación.
+
 **Ejemplo 2 · El publicador**
 
 `RegistroDeEventos` se borra; lo reemplaza esta clase. La clave del mensaje es el id del pedido, para que todos los eventos de un mismo pedido queden en la misma partición y en orden.
@@ -667,6 +671,10 @@ $ curl -s https://start.spring.io/starter.zip -d type=gradle-project-kotlin -d l
 
 $ rm -r notificaciones-service/gradlew notificaciones-service/gradlew.bat notificaciones-service/gradle notificaciones-service/settings.gradle.kts notificaciones-service/HELP.md notificaciones-service/src/main/resources/application.properties
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `rm`: borra archivos; con `-r` borra carpetas enteras y no hay papelera.
 
 En su `build.gradle.kts` quita las versiones de los dos plugins (como en el capítulo 0) y agrégalo a la raíz:
 

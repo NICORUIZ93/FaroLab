@@ -275,6 +275,10 @@ borrador/templates/tests/test-connection.yaml
 borrador/values.yaml
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `rm`: borra archivos; con `-r` borra carpetas enteras y no hay papelera.
+
 Un buen punto de partida para proyectos reales; para aprender, escribimos el nuestro.
 
 **Ejemplo 2 · El chart de la Tienda Aurora**

@@ -33,6 +33,10 @@ Estado reconstruido: Pedido[id=P-100, monto=45000, estado=ENVIADO, guia=GUIA-778
 Eventos en el log:   3
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `javac`: el compilador de Java: convierte `.java` en `.class`.
+
 El estado `ENVIADO` no se guardó: se **calculó** aplicando los tres eventos en orden. El log sigue intacto para auditar o reconstruir cualquier punto anterior.
 
 #### Comprueba que funciona

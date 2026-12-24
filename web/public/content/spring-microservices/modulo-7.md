@@ -124,6 +124,10 @@ public class PedidosSecurityConfig {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@EnableMethodSecurity`: permite proteger métodos según el rol.
+
 **Archivo — `pedidos-service/src/main/resources/application.yml`**
 
 ```yaml
@@ -244,6 +248,11 @@ public class PedidoSeguroController {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RequestBody`: convierte el cuerpo de la petición en un objeto.
+- `@PathVariable`: toma un valor de la dirección, como el id.
+
 **Prueba real BOLA — fragmento de `PedidosSecurityTest.java`**
 
 ```java
@@ -266,6 +275,10 @@ void usuarioBNoPuedeLeerPedidoDeUsuarioA() throws Exception {
             .andExpect(status().isNotFound());
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Test`: marca un método como prueba automática.
 
 ```bash
 ./gradlew test --tests "*usuarioBNoPuedeLeerPedidoDeUsuarioA"
@@ -395,6 +408,10 @@ class TokenRelayInterceptorTest {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@AfterEach`: ese método corre después de cada prueba.
 
 ```bash
 ./gradlew test --tests co.reparto.pedidos.TokenRelayInterceptorTest

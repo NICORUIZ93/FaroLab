@@ -511,6 +511,10 @@ public class Ciudad {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@GeneratedValue`: la base de datos pone ese número sola.
+
 `adapters/src/main/java/co/reparto/pedidos/ciudades/CiudadRepository.java`
 
 ```java

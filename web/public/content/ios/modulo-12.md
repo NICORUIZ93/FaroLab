@@ -201,6 +201,10 @@ guardado en los dos sitios
 limpio
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `defaults`: lee o cambia las preferencias que guarda una aplicación en macOS.
+
 El valor aparece en claro en el archivo de ajustes y **no** aparece al consultar el llavero con la herramienta `security`, que solo muestra los atributos del elemento. Para ver el valor habría que pedirlo expresamente y el sistema pediría autorización: ese es el punto del llavero. La última línea borra lo que creó el ejemplo, con el mismo programa que lo creó (el llavero de macOS pide permiso si otro programa distinto toca un elemento ajeno).
 
 **Ejemplo 4 · Rompe: un servicio equivocado no encuentra el secreto**
@@ -304,6 +308,10 @@ curl -sk -m 5 --retry 5 --retry-connrefused https://127.0.0.1:8443
 ```salida
 ok
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `nohup`: deja un programa corriendo aunque cierres la terminal.
 
 El servidor responde `ok` (`-k` le dice a `curl` que ignore la validación, solo para comprobar que está vivo). El certificado lo firmó el propio servidor: ninguna autoridad de confianza lo respalda.
 
@@ -437,6 +445,10 @@ kill $(cat servidor.pid)
 Info.plist: OK
 ATS apagado: no lo publiques así
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `kill`: detiene el programa que tenga ese número de proceso.
 
 El archivo es válido, pero la regla local detecta que desactiva ATS por completo. Una comprobación así en tu proceso de publicación evita que ese ajuste llegue a la tienda. El último comando detiene el servidor de pruebas que iniciaste.
 

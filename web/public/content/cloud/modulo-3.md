@@ -37,6 +37,10 @@ aws sts get-caller-identity --query Account --output text
 000000000000
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `sleep`: espera los segundos indicados.
+
 `000000000000` es la cuenta de Floci: la CLI y Floci se entienden y puedes seguir.
 
 > **Si `aws sqs …` dice `InvalidClientTokenId`:** la CLI no está usando el endpoint de Floci y está llamando a la AWS real. Usa la **AWS CLI v2** (`aws --version` debe empezar por `aws-cli/2`) y comprueba que `AWS_ENDPOINT_URL` está exportada en esa terminal.

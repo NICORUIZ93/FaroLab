@@ -289,6 +289,10 @@ Plugins detectados vía ServiceLoader: 2
 Precio final Tienda Aurora: 1615 centavos
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `du`: dice cuánto espacio ocupa algo.
+
 #### Comprueba que funciona
 
 1. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.

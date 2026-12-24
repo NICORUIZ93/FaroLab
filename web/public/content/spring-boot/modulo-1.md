@@ -493,6 +493,10 @@ $ curl -s localhost:8080/pedidos
 ["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Override`: avisa al compilador que este método reemplaza uno heredado; si no coincide, da error.
+
 El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibieron el mismo `PedidoService`. Cada `crear` disparó el aviso del notificador que Spring le inyectó al servicio.
 
 #### Comprueba que funciona

@@ -125,6 +125,11 @@ public class PedidoController {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@RestController`: la clase recibe peticiones web y responde datos.
+- `@PostMapping`: atiende las peticiones POST (crear).
+
 `src/main/resources/schema.sql`
 
 ```sql

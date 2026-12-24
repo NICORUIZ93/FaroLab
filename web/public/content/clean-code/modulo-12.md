@@ -173,6 +173,10 @@ $ ./gradlew bootRun
 BUILD SUCCESSFUL in 44s
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@SpringBootApplication`: marca la clase que arranca la aplicación.
+
 Aparece el logo de Spring, la versión 4.2.0 y `Started RepartoApplication`. Después el programa termina solo: sin Spring Web no hay un servidor que se quede escuchando. Ese servidor llega en el capítulo 13.
 
 #### Comprueba que funciona

@@ -199,6 +199,10 @@ public class EurekaServerApplication {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@SpringBootApplication`: marca la clase que arranca la aplicación.
+
 `eureka-server/src/main/resources/application.yml`
 
 ```yaml
@@ -539,6 +543,10 @@ public class ConductorController {
     }
 }
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Value`: inyecta un valor de la configuración.
 
 Empaqueta, arranca una copia normal y otra con `--server.port=8092`, espera unos 30 segundos (lo que tarda pedidos en refrescar su copia del directorio) y haz cuatro asignaciones:
 
@@ -1181,6 +1189,10 @@ for i in $(seq 60); do curl -sf "localhost:$1/actuator/health" > /dev/null && ex
 echo "no arrancó: mira salida-$1.log"; exit 1
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `nohup`: deja un programa corriendo aunque cierres la terminal.
+
 `balanceo/detener.sh`
 
 ```bash
@@ -1191,6 +1203,10 @@ kill "$(cat "pid-$1")" 2> /dev/null
 for i in $(seq 20); do kill -0 "$(cat "pid-$1")" 2> /dev/null || break; sleep 0.5; done
 rm -f "pid-$1"
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `kill`: detiene el programa que tenga ese número de proceso.
 
 ```bash
 cd balanceo

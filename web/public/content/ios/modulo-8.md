@@ -647,6 +647,10 @@ Dominio
 Presentacion
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `ls`: lista los archivos de una carpeta.
+
 `ruta-mvvm/Package.swift`
 
 ```swift

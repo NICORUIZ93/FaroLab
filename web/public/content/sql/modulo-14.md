@@ -162,6 +162,14 @@ chmod 700 "$PGDATA"
 exec postgres
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `sleep`: espera los segundos indicados.
+- `chmod`: cambia quién puede leer, escribir o ejecutar un archivo.
+- `exec`: reemplaza el guion por otro programa.
+- `until`: repite un bloque hasta que un comando salga bien.
+- `export`: define una variable que heredan los programas que lances después.
+
 `lecturas/compose.yaml`
 
 ```yaml
@@ -213,6 +221,10 @@ for i in $(seq 60); do psql "$servidores target_session_attrs=prefer-standby loa
 echo "leer: 60 conexiones a $(grep -c replica /tmp/lecturas) réplicas y $(grep -c primario /tmp/lecturas) al primario"
 awk '{ok = ok && ($1 >= 15)} BEGIN {ok = 1} END {print "reparto razonable entre las dos: " (ok ? "sí" : "no")}' /tmp/lecturas
 ```
+
+**Nombres que aparecen aquí por primera vez:**
+
+- `awk`: procesa texto por columnas.
 
 ```bash
 docker compose cp repartir.sh primario:/tmp/repartir.sh > /dev/null 2>&1

@@ -350,6 +350,11 @@ public @interface Medido {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Retention`: dice hasta cuándo se conserva una anotación propia.
+- `@Target`: dice dónde se puede poner una anotación propia.
+
 `src/main/java/co/reparto/api/aop/MedirTiempoAspect.java` <!-- v2 -->
 
 ```java

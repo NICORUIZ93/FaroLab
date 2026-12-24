@@ -97,6 +97,10 @@ process.on('SIGTERM', () => {
 });
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `readFileSync`: la función de Node.js que lee un archivo y espera a tener todo su contenido.
+
 `tienda/api/package.json`
 
 ```json

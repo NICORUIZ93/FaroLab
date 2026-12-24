@@ -294,6 +294,10 @@ tarifa_pb2.py
 tarifa_pb2_grpc.py
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
+
 **Ejemplo 2 · El cliente**
 
 `reparto-api/cliente/cliente.py`

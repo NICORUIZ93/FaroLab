@@ -266,6 +266,12 @@ class ObservabilidadTest {
 }
 ```
 
+**Nombres que aparecen aquí por primera vez:**
+
+- `@Autowired`: pide a Spring que entregue esa dependencia.
+- `@SpringBootTest`: la prueba arranca la aplicación completa.
+- `@AutoConfigureMockMvc`: prepara `MockMvc`, que simula peticiones sin abrir un puerto.
+
 ```bash
 # Prueba en caliente — Terminal 1: arranca pedidos-service real en :8082
 ./gradlew :pedidos-service:bootRun
