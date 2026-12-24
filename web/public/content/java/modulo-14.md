@@ -51,8 +51,6 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
 2. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
 
@@ -166,8 +164,6 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `jcmd $PID GC.heap_info` y `jcmd $PID Thread.print`, comprobando el estado `WAITING (parking)` en `CountDownLatch.await`.
 2. Envía `kill -TERM $PID` y verifica en `/tmp/srv_diag.log` la impresión `Apagado limpio SIGTERM ejecutado (recursos liberados)`. **Rompe y comprueba · 2 min:** repite lanzando y usando `kill -9 $PID` y confirma que el `ShutdownHook` nunca alcanza a imprimirse.
 
@@ -213,8 +209,6 @@ jfr summary aurora.jfr | head -n 22
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa el aviso inmediato de JFR al fallar al escribir la grabación.
 
 ---
@@ -256,8 +250,6 @@ jfr summary aurora.jfr | grep -E "Allocation|Duration"
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Explica con tus palabras por qué un bucle de prueba en `main()` sin consumir el resultado engaña al medir con `System.nanoTime()`.
 2. **Rompe y comprueba · 2 min:** escribe una prueba rápida cronometrando la primera llamada vs la llamada número `50_000` de un método matemático y observa la enorme diferencia antes y después del calentamiento JIT.
 
@@ -298,8 +290,6 @@ Precio final Tienda Aurora: 1615 centavos
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
 

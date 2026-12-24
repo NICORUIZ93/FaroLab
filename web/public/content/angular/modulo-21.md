@@ -88,8 +88,6 @@ Nadie tocó el formulario, y aun así el campo dice Luis: el formulario siempre 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Ana pide 1» y «El campo nombre vale: Ana».
 
 **Si no ves eso:** la terminal dice que no encuentra `@angular/forms/signals` → tu proyecto es anterior a Angular 22: revisa la versión con `ng version`. El segundo párrafo sale vacío → escribe `pedido.nombre().value()`, con los dos pares de paréntesis.
@@ -216,8 +214,6 @@ Después de escribir «Ana», poner 3 y elegir Almojábana:
 `[formField]` funciona igual en un input de texto, de número o en un `<select>`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formField'` → falta `FormField` en `imports` (es el error del tema 9). Sale «Con uno más serían 31» → al input de la cantidad le falta `type="number"`.
 
@@ -361,10 +357,7 @@ Después de escribir «Ana» y el correo «ana@»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Cambia `app.ts` por el del ejemplo 2, borra el campo y escribe «An». Debes ver: «Mínimo 3 letras».
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `campo.nombres` (con s) dentro de `required(…)` y ejecuta `ng build`. Debes ver: `TS2551: Property 'nombres' does not exist… Did you mean 'nombre'?` Las reglas se revisan contra el modelo, letra por letra. Vuelve a `campo.nombre`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `campo.nombres` (con s) dentro de `required(…)` y ejecuta `ng build`. Debes ver: `TS2551: Property 'nombres' does not exist… Did you mean 'nombre'?` Las reglas se revisan contra el modelo, letra por letra. Vuelve a `campo.nombre`.
 
 **Si no ves eso:** la terminal marca que no encuentra `minLength` o `email` → agrégalos al `import { ... } from '@angular/forms/signals'`. El mensaje no aparece → el `@for` debe leer `cliente.nombre().errors()`, con paréntesis después de `nombre`.
 
@@ -763,8 +756,6 @@ Mientras revisaba decía `false`: un campo que está esperando todavía no es v�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `app.html` por el del ejemplo 2 y escribe «ESPIGA10». Debes ver: «Válido: false» mientras revisa y, un segundo después, «Válido: true».
 
 **Si no ves eso:** la terminal marca que no encuentra `resource` → se importa de `@angular/core`, no de `@angular/forms/signals`. «ESPIGA10» sale como cupón que no existe → el código debe estar en mayúsculas, igual que en la lista `CUPONES`.
@@ -873,8 +864,6 @@ Después de escribir «ana@correo.com»:
 `cliente().valid()` es `true` solo si todos los campos cumplen sus reglas; con el correo vacío, el botón Guardar está apagado.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `touched` sigue en `false` → todavía no saliste del campo: haz clic afuera. El botón Guardar no se apaga con el campo vacío → escribe `[disabled]="cliente().invalid()"`, con corchetes y con los paréntesis de `cliente()`.
 
@@ -1057,12 +1046,9 @@ Medio segundo después, «Enviando…» desaparece, el campo queda vacío y sale
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, escribe «Ana» y toca «Hacer pedido». Debes ver: «Pedido recibido para Ana», sin que la página se recargue.
-2. Borra el nombre y toca «Hacer pedido». Debes ver: «Completa el formulario».
-3. Cambia al ejemplo 2, escribe «Ana» y envía. Debes ver: el campo vacío, «Pedido recibido para Ana» y «touched: false · dirty: false».
-4. Cambia al ejemplo 3, escribe «Ana» y envía. Debes ver: «Enviando…» durante medio segundo y luego «Pedido recibido para Ana».
+1. Borra el nombre y toca «Hacer pedido». Debes ver: «Completa el formulario».
 
-**Si no ves eso:** la página se recarga al enviar → falta `FormRoot` en `imports` o el `<form>` no tiene `[formRoot]="pedido"`. El campo no se vacía en el paso 3 → la línea `this.pedido().reset({ nombre: '' })` debe estar dentro de `action`, antes del `return`.
+**Si no ves eso:** la página se recarga al enviar → falta `FormRoot` en `imports` o el `<form>` no tiene `[formRoot]="pedido"`. El campo no se vacía en el ejemplo 2 → la línea `this.pedido().reset({ nombre: '' })` debe estar dentro de `action`, antes del `return`.
 
 ### Tema 9: El error más común: olvidar FormField · Básico · 10 min
 
@@ -1153,10 +1139,7 @@ Después de escribir «Ana»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Agrega `FormField` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
-2. Con `npm start`, escribe «Ana». Debes ver: «Ana pide 1».
+1. Con `npm start`, escribe «Ana». Debes ver: «Ana pide 1».
 
 **Si no ves eso:** sigue NG8002 → `FormField` quedó en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`. La terminal dice que `FormField` no existe → se importa de `@angular/forms/signals`, no de `@angular/forms`.
 

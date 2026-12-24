@@ -168,8 +168,6 @@ El valor se envió pero **nadie lo recibió**: como el `AnyCancellable` no se gu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: solo `se envió un valor`, sin ninguna línea `recibió:`. Guarda el cancelable con `store(in:)`.
 
 **Si no ves eso:** si el compilador dice `no such module 'Combine'`, estás fuera de macOS. Si el Ejemplo 4 sí imprime el valor, revisa que `suscribir()` no guarde el resultado en ninguna parte.
@@ -346,8 +344,6 @@ resultados de «lu»
 Con `flatMap` **conviven** las dos consultas: la de «luis» llegó primero y la de «lu», más lenta, llegó **después**: la pantalla terminaría mostrando la búsqueda vieja. Es el error que `switchToLatest` evita.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4 con `flatMap`. Debes ver: dos líneas, primero `resultados de «luis»` y después `resultados de «lu»`.
 
@@ -559,8 +555,6 @@ fin del bloque
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon la versión con `[weak self]` (Ejemplo 3) y ejecuta de nuevo el Ejemplo 2. Debes ver: `pantalla-A se liberó` antes de `fin del bloque`.
 
 **Si no ves eso:** si en el Ejemplo 3 el objeto no se libera, revisa que no quede otra referencia (una variable global o un arreglo que lo guarde). Un `deinit` que no se imprime es la señal más sencilla de una fuga.
@@ -743,8 +737,6 @@ fin
 Sin `send(completion: .finished)`, el `for await` no termina por sí solo: seguía esperando hasta que se **canceló** la tarea. Un publicador que nunca termina necesita quien lo cancele.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `recibido: recogido`, luego `sin completion, el lector sigue esperando`, y solo después de cancelar, `el flujo terminó` y `fin`.
 

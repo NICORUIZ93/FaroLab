@@ -156,8 +156,6 @@ grep -E "id:|Weight=" application.yml
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que tu dependencia usa `spring-cloud-dependencies:2026.0.0` con `spring-cloud-starter-gateway-server-webflux`.
 2. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway-service` desde cero.
 
@@ -220,8 +218,6 @@ conductores-service=0 | monolito-legado=100 (de 100 peticiones)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** evita sobrescribir elementos parciales como `routes[0].predicates[1]` desde argumentos de consola; usa el perfil YAML completo para reemplazar la lista de rutas limpiamente.
 
@@ -304,8 +300,6 @@ application-rollback.yml:                - Weight=conductores, 100
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa los logs de arranque de Netty para confirmar que `GatewayProperties` enlazó sin errores.
 

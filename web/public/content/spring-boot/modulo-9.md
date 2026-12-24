@@ -396,8 +396,6 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si `reparto-api` no arranca y dice `Binding to target co.reparto.api.config.RepartoProperties failed` con `zonasUrl`, falta `zonas-url: http://localhost:9090` dentro de `reparto:` en `application.yml`. Si la tarifa da `500` con Chapinero, el servicio de zonas está apagado.
 
 ### Tema 3: Timeouts: connect-timeout y read-timeout · Intermedio · 15 min
@@ -527,8 +525,8 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 #### Comprueba que funciona
 
 1. Detén el servicio de zonas y pide `time curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"status":500` y un `real` de menos de un segundo.
+
 2. Arranca `java ServicioZonas.java lento 5` y repite. Debes ver: `"valor":11000` con un `real` de unos 5 segundos.
-3. Agrega el bloque `spring.http.clients` del ejemplo 3, reinicia `reparto-api` y repite. Debes ver: `"status":500` con un `real` de unos 2 segundos, y `HttpTimeoutException: Request cancelled` en el log.
 
 **Si no ves eso:** si el paso 3 sigue tardando 5 segundos, el bloque `http` quedó fuera de `spring:` (revisa la sangría: dos espacios antes de `http`) o no reiniciaste `reparto-api`.
 
@@ -700,10 +698,7 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Arranca `java ServicioZonas.java falla 2` y, sin `@Retryable`, pide la tarifa tres veces. Debes ver: dos respuestas `"status":500` y la tercera con `"valor":11000`.
-2. Con el código del ejemplo 2, reinicia los dos programas (el servicio otra vez en `falla 2`) y pide la tarifa una vez. Debes ver: `"valor":11000` y tres líneas `Consultando la zona de Chapinero` separadas por medio segundo.
 
 **Si no ves eso:** si solo aparece un intento, falta `@EnableResilientMethods` en `RepartoApiApplication` o el `import` de `Retryable` es de otro paquete: debe ser `org.springframework.resilience.annotation.Retryable`.
 
@@ -985,8 +980,6 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
 
 **Si no ves eso:** si el servicio recibe una petición por cada tarifa, falta `@EnableCaching` (en `CacheConfig`) o `@Cacheable("zonas")` en `ZonaClient.consultar`. Si las pruebas fallan con `No qualifying bean of type 'org.springframework.cache.CacheManager'`, `@EnableCaching` sigue en `RepartoApiApplication`.
@@ -1211,8 +1204,6 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Haz que `Zona` implemente `Serializable`, reinicia y pide la tarifa dos veces. Debes ver: `"valor":11000` las dos veces y una sola petición en la terminal del servicio de zonas.
 2. Reinicia `reparto-api` y pide la tarifa otra vez. Debes ver: la respuesta con `"valor":11000` y ninguna petición nueva en el servicio de zonas.
 
@@ -1384,10 +1375,10 @@ En unos 3 segundos (el límite de lectura de 2 más el arranque de la conexión)
 #### Comprueba que funciona
 
 1. Quita el bloque `spring.http.clients`, vacía Redis con `docker compose exec redis redis-cli flushall`, arranca `java ServicioZonas.java lento 60` y reinicia `reparto-api`. Debes ver: `OK` al vaciar Redis.
-2. Pide la tarifa con `curl --max-time 20` como en el ejemplo 1. Debes ver: `salida de curl: 28` y un `real` de 20 segundos, sin ningún error en el log de `reparto-api`.
-3. Vuelve a poner el bloque, reinicia y pide la tarifa con `time curl -si`. Debes ver: `HTTP/1.1 500` en unos 3 segundos.
 
-**Si no ves eso:** si en el paso 2 la tarifa responde enseguida con `"valor":11000`, la zona salió de Redis: vacíala con `flushall` antes de pedirla.
+2. Vuelve a poner el bloque, reinicia y pide la tarifa con `time curl -si`. Debes ver: `HTTP/1.1 500` en unos 3 segundos.
+
+**Si no ves eso:** si en el ejemplo 1 la tarifa responde enseguida con `"valor":11000`, la zona salió de Redis: vacíala con `flushall` antes de pedirla.
 
 
 ## Autoevaluación del capítulo

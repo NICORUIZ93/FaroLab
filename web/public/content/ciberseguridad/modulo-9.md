@@ -92,8 +92,6 @@ El parche que solo borra `;` deja pasar `$(...)`, que también ejecuta un comand
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `verificando 127.0.0.1 IGUAL_COMPROMETIDO`, señal de que el parche ingenuo falló.
 
 **Si no ves eso:** si el Ejemplo 1 no muestra `COMPROMETIDO`, revisa que `ping_vulnerable` usa `shell=True`. Si el Ejemplo 3 no inyecta, confirma que el `$()` llegó literal (en el comando va escapado como `\$()`).
@@ -178,8 +176,6 @@ SELECT usuario FROM usuarios WHERE usuario='admin' AND clave='' OR '1'='1'
 Al imprimir la consulta concatenada se ve el problema: el `clave=''` se cierra y queda un `OR '1'='1'` que siempre es verdadero. La versión parametrizada nunca arma esta cadena, por eso es inmune.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver la consulta con `OR '1'='1'` dentro.
 
@@ -277,8 +273,6 @@ python3 -c "from fuerza import Login; L=Login('clave-buena', max_intentos=3); pr
 Tras tres fallos la cuenta queda `BLOQUEADO`, y el intento siguiente ni siquiera se comprueba: aunque llegara la contraseña correcta, ya no se acepta hasta desbloquear. El atacante se queda sin intentos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `['FALLO', 'FALLO', 'FALLO', 'BLOQUEADO', 'BLOQUEADO']`.
 

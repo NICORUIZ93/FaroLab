@@ -61,8 +61,6 @@ No issues found! (ran in 3.9s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** pasa un `MethodChannel('nombre-equivocado')` en el test y observa cómo responde `MissingPluginException` al invocar `obtenerBateria`.
 
 ---
@@ -127,8 +125,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** quita `on PlatformException` en `leerNivelBateria()` y verifica que `flutter test` falla exponiendo la excepción `PlatformException(SIN_PERMISO, ...)`.
 
@@ -305,8 +301,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m11_canales_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** intercambia la posición `0` y `1` en `encode()` dentro del contrato y comprueba cómo falla inmediatamente el tipo fuerte al decodificar en `InfoDispositivo.decode`.
 

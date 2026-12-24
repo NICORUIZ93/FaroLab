@@ -112,8 +112,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que `CalculadoraPedidoTest` pasa sus 2 casos (`3830L → 3447L → 4102L` y pedido vacío).
 2. **Rompe y comprueba · 2 min:** comenta temporalmente `useJUnitPlatform()` en `dominio/build.gradle.kts`, ejecuta `./gradlew :dominio:test --rerun-tasks` y observa el mensaje exacto de Gradle:
    `There are test sources present and no filters are applied, but the test task did not discover any tests to execute.` Luego restaura `useJUnitPlatform()`.
@@ -157,8 +155,6 @@ void prepararInventarioFresco() {
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `./gradlew :dominio:test --tests "*InventarioMemoriaTest"` y valida que `descuentaSaldoExacto` y `acumulaEntradas` arrancan siempre desde `4`.
 2. **Rompe y comprueba · 2 min:** declara temporalmente `private static InventarioMemoria inventario = new InventarioMemoria();` moviendo el registro a `@BeforeAll`, ejecuta de nuevo la suite y observa cómo el primer test altera el saldo inicial del segundo antes de restaurar `@BeforeEach`.
@@ -210,8 +206,6 @@ BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Observa que se valida tanto el mensaje exacto como el saldo restante (`4`).
 2. **Rompe y comprueba · 2 min:** cambia temporalmente la cantidad esperada `4` en `error.getDisponible()` por `99`, ejecuta la prueba y revisa cómo `assertAll` informa claramente la diferencia esperada vs real en el reporte antes de restaurar `4`.
@@ -413,8 +407,6 @@ class ValidadorSkuTest {
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `./gradlew :dominio:test --tests "*ValidadorSkuTest" --info` y comprueba en `dominio/build/test-results/test/TEST-com.aurora.dominio.ValidadorSkuTest.xml` los **`13` casos** ejecutados (`3` válidos + `6` inválidos incluyendo `null` y `""` + `4` cupones).
 2. **Rompe y comprueba · 2 min:** cambia `@ParameterizedTest` por `@Test` en `aceptaSkusConFormatoOficial`, ejecuta `:dominio:test` y observa `ParameterResolutionException: No ParameterResolver registered for parameter [java.lang.String arg0]`; luego restaura `@ParameterizedTest`.

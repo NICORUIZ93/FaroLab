@@ -143,9 +143,7 @@ La misma versión de Python, con un sistema debajo muy distinto. Alpine trae men
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver un número de tres cifras, o cercano.
-2. Ejecuta el Ejemplo 3. Alpine debe quedar muy por debajo.
-3. Rompe y comprueba: cambia `flask==2.0.1` por una versión corregida de la lista, reconstruye y escanea. El total baja apenas: el problema grande sigue siendo la base.
+1. Rompe y comprueba: cambia `flask==2.0.1` por una versión corregida de la lista, reconstruye y escanea. El total baja apenas: el problema grande sigue siendo la base.
 
 **Si no ves eso:** si Trivy dice que no puede descargar la base, revisa tu conexión o el proxy de tu empresa. Si el total sale 0 con la imagen `mala`, mira el archivo `.json`: probablemente el escaneo se cortó.
 
@@ -283,8 +281,6 @@ Había un `.env` en la carpeta y no entró, gracias a `.dockerignore`. El token 
 | Rotar la clave | Invalida la copia filtrada | Quien la copió la sigue usando |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: borra `buena/.dockerignore`, cambia `COPY app.py .` por `COPY . .`, reconstruye con el nombre `aurora-facturas:rota` y busca de nuevo. El `.env` reaparece. Restaura los dos archivos.
 
@@ -434,8 +430,6 @@ La puerta solo bloquea por críticas **con corrección**. Si rechazara también 
 | `pids_limit` y `mem_limit` | Ponen techo al consumo | Un contenedor tumba a los demás |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: en `tmpfs` cambia `noexec` por `exec`, corre `docker compose up -d segura` y repite `revisar.sh segura`. La última línea cambia a `SÍ`. Restaura el valor.
 
@@ -604,11 +598,9 @@ Los dos errores aparecen antes de que exista nada en la nube. Corregir un archiv
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
+1. Rompe y comprueba: en `minima.json` cambia el recurso por `"*"`, aplica la política de nuevo y repite. La nómina pasa a `PERMITIDO`: limitar la acción sin limitar el recurso no alcanza.
 
-1. Ejecuta el Ejemplo 3. Deben salir el depósito público y el SSH abierto.
-2. Rompe y comprueba: en `minima.json` cambia el recurso por `"*"`, aplica la política de nuevo y repite. La nómina pasa a `PERMITIDO`: limitar la acción sin limitar el recurso no alcanza.
-3. Al terminar, apaga todo con `docker compose down`.
+2. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si todo sale `PERMITIDO`, falta la variable `FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED`. Si todo sale denegado, el emulador se reinició y perdió las identidades: vuelve a correr `preparar.sh` tras un `docker compose up -d --force-recreate nube aws`.
 

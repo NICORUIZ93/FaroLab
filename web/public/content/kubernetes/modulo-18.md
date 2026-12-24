@@ -99,8 +99,6 @@ y entra a `https://localhost:8080` con el usuario `admin` y esa contraseña (el 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `kubectl get configmap argocd-cm -n argocd -o yaml | grep reconciliation`: Argo CD revisa Git cada 120 s más un margen aleatorio de hasta 60 s.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si creas una `Application` antes de instalar Argo CD en un clúster nuevo. `kubectl apply` falla con `no matches for kind "Application"`: los tipos llegan con la instalación (sus CRD).
 

@@ -146,8 +146,6 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Copia `app.ts` y `app.html` del ejemplo 1, guarda y, con `ng serve` encendido, abre `http://localhost:4200`. Debes ver: «Cargando productos…» durante un segundo y después los tres productos, «En el carrito: 0» y «Total: 0».
 
 **Si no ves eso:** la lista nunca aparece → el `setTimeout` quedó fuera del constructor o falta `this.productos.set(...)`. Los botones dicen «Agregar» sin nombre → dentro del botón debe ir `Agregar {{ p.nombre }}`.
@@ -265,12 +263,7 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Con Playwright instalado (`npm init playwright@latest`), deja `playwright.config.ts` y `e2e/tienda.spec.ts` como en el ejemplo 2. Con `ng serve` encendido, ejecuta en otra terminal `npx playwright test e2e/tienda.spec.ts`. Debes ver: `✓  1 e2e/tienda.spec.ts:3:5 › la tienda abre` y `1 passed`.
-2. Cambia `Total: 5500` por `Total: 5000` (ejemplo 3) y ejecuta. Debes ver: `Locator: getByText('Total: 5000')`, `Error: element(s) not found` y `1 failed`. Vuelve a poner 5500.
-
-3. **Rompe y comprueba · 2 min:** en `playwright.config.ts` cambia el puerto de `baseURL` a `4300` y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4300/` y `1 failed`: en ese puerto no hay nada. Vuelve a `4200`.
+1. **Rompe y comprueba · 2 min:** en `playwright.config.ts` cambia el puerto de `baseURL` a `4300` y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4300/` y `1 failed`: en ese puerto no hay nada. Vuelve a `4200`.
 
 **Si no ves eso:** la prueba falla con un error de conexión en `page.goto` → la tienda no está encendida: corre `ng serve` en otra terminal y déjala abierta. Playwright dice que no encuentra pruebas → `testDir` en `playwright.config.ts` debe ser `'./e2e'` y el archivo debe terminar en `.spec.ts`.
 
@@ -365,11 +358,9 @@ Running 1 test using 1 worker
 
 #### Comprueba que funciona
 
-1. Cambia `e2e/tienda.spec.ts` por el del ejemplo 1 y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `› agregar un pan de bono` y `1 passed`.
-2. Cambia el nombre del botón por solo `'Agregar'` (ejemplo 2) y ejecuta. Debes ver: `strict mode violation: getByRole('button', { name: 'Agregar' }) resolved to 3 elements`, con los tres botones listados.
-3. Vuelve a `'Agregar Pan de bono'` y ejecuta. Debes ver: `1 passed`.
+1. Vuelve a `'Agregar Pan de bono'` y ejecuta. Debes ver: `1 passed`.
 
-**Si no ves eso:** en el paso 1 falla esperando el encabezado → tu `app.html` no tiene el `<h1>Panadería La Espiga</h1>` del tema 1, o el nombre está escrito distinto. En el paso 2 no sale `resolved to 3 elements` → la lista no tiene los tres productos: usa el `app.ts` del tema 1.
+**Si no ves eso:** en el ejemplo 1 falla esperando el encabezado → tu `app.html` no tiene el `<h1>Panadería La Espiga</h1>` del tema 1, o el nombre está escrito distinto. En el ejemplo 2 no sale `resolved to 3 elements` → la lista no tiene los tres productos: usa el `app.ts` del tema 1.
 
 ### Tema 4: Esperar sin sleeps · Intermedio · 15 min
 
@@ -538,7 +529,6 @@ El resultado es la página que esta prueba revisa (comprobada con Playwright). `
 #### Comprueba que funciona
 
 1. Abre `http://localhost:4200` y toca «Agregar Pan de bono», lo mismo que hace la prueba de Cypress. Debes ver: «En el carrito: 1» y «Total: 2500».
-2. Ejecuta la misma prueba escrita con Playwright (ejemplo 1 del tema 3) con `npx playwright test e2e/tienda.spec.ts`. Debes ver: `› agregar un pan de bono` y `1 passed`. De Cypress no hay una salida para comparar, porque no se pudo ejecutar en el laboratorio.
 
 **Si no ves eso:** el total no cambia al tocar → la tienda no es la del ejemplo 1 del tema 1. La prueba de Playwright falla en `page.goto` → `ng serve` no está encendido en otra terminal.
 
@@ -648,11 +638,9 @@ Running 1 test using 1 worker
 
 #### Comprueba que funciona
 
-1. Cambia en `app.html` la clase del botón a `boton-verde` y crea `e2e/fragil.spec.ts` del ejemplo 1. Ejecuta `npx playwright test e2e/fragil.spec.ts`. Debes ver, después de unos 30 segundos: `Test timeout of 30000ms exceeded.` y `waiting for locator('.boton-azul').first()`.
-2. Abre `http://localhost:4200` y toca «Agregar Pan de bono». Debes ver: «Total: 2500»: la tienda funciona, el problema es el selector.
-3. Con la misma tienda, ejecuta `npx playwright test e2e/tienda.spec.ts` (ejemplo 2). Debes ver: `› agregar un pan de bono` y `1 passed`.
+1. Abre `http://localhost:4200` y toca «Agregar Pan de bono». Debes ver: «Total: 2500»: la tienda funciona, el problema es el selector.
 
-**Si no ves eso:** en el paso 1 la prueba pasa → no guardaste `app.html` con `boton-verde`, o `ng serve` sigue mostrando la versión vieja: recarga y vuelve a correr. En el paso 3 falla → el nombre del `getByRole` debe ser el texto completo del botón, `'Agregar Pan de bono'`.
+**Si no ves eso:** en el ejemplo 1 la prueba pasa → no guardaste `app.html` con `boton-verde`, o `ng serve` sigue mostrando la versión vieja: recarga y vuelve a correr. En el ejemplo 2 falla → el nombre del `getByRole` debe ser el texto completo del botón, `'Agregar Pan de bono'`.
 
 ## Autoevaluación del capítulo
 

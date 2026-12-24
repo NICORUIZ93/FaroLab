@@ -294,8 +294,6 @@ Después de tocar «Entrar»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En otra terminal, ejecuta `node probar-login.mjs`. Debes ver: `401 { mensaje: 'Correo o clave incorrectos' }` y luego una línea que empieza con `200 {` seguida de `token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`.
 2. Con `ng serve` corriendo, abre `localhost:4200` y toca «Entrar». Debes ver: «Token recibido: eyJhbGciOiJIUzI1NiIs…». Toca «Clave mala». Debes ver: «Correo o clave incorrectos».
 
@@ -471,8 +469,6 @@ Al abrir, el signal empieza con lo que haya en `localStorage`. Lo ves en las her
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
 
 **Si no ves eso:** después de recargar vuelve «No has ingresado» con el ejemplo 2 → `sesion.ts` no se guardó o falta `localStorage.setItem('token', respuesta.token)`. Al tocar «Entrar como Ana» no pasa nada → el servidor del tema 2 está apagado; enciéndelo con `node api/servidor.mjs`.
@@ -626,13 +622,11 @@ Después de tocar «Entrar como Ana» y «Ver pedidos»:
 
 #### Comprueba que funciona
 
-1. Con el ejemplo 1, ingresa y toca «Ver pedidos». Debes ver: «El servidor no te dejó ver los pedidos»: la petición salió sin token.
-2. Guarda `auth.interceptor.ts` y el `app.config.ts` del ejemplo 2 y toca otra vez «Ver pedidos». Debes ver: «Pan de bono x 6» y «Mantecada x 2».
-3. Abre F12, pestaña Network, y toca la petición `pedidos`. Debes ver: en sus encabezados, `Authorization: Bearer eyJhbGciOi…`.
+1. Abre F12, pestaña Network, y toca la petición `pedidos`. Debes ver: en sus encabezados, `Authorization: Bearer eyJhbGciOi…`.
 
-4. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 2 deja solo `provideHttpClient()` (sin `withInterceptors([authInterceptor])`), guarda, toca «Entrar como Ana» y «Ver pedidos». Debes ver: «Hola, Ana» y «El servidor no te dejó ver los pedidos»: hay sesión, pero sin interceptor el token no sale. Vuelve a poner `withInterceptors`.
+2. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 2 deja solo `provideHttpClient()` (sin `withInterceptors([authInterceptor])`), guarda, toca «Entrar como Ana» y «Ver pedidos». Debes ver: «Hola, Ana» y «El servidor no te dejó ver los pedidos»: hay sesión, pero sin interceptor el token no sale. Vuelve a poner `withInterceptors`.
 
-**Si no ves eso:** sigue el mensaje del paso 1 → `app.config.ts` no se guardó o le falta `withInterceptors([authInterceptor])` (es el error del tema 7). El mensaje sale incluso con el interceptor → el servidor está apagado; revisa su terminal.
+**Si no ves eso:** sigue el mensaje en el ejemplo 1 → `app.config.ts` no se guardó o le falta `withInterceptors([authInterceptor])` (es el error del tema 7). El mensaje sale incluso con el interceptor → el servidor está apagado; revisa su terminal.
 
 ### Tema 5: Guard que protege rutas · Intermedio · 15 min
 
@@ -1015,11 +1009,9 @@ La consola (F12) muestra `Failed to load resource: the server responded with a s
 
 #### Comprueba que funciona
 
-1. Guarda el `pedidos.ts` del ejemplo 1, ingresa y toca «Cerrar sesión». Debes ver: la página «Ingresar». Abre `localhost:4200/pedidos`: debes ver otra vez «Ingresar».
-2. Guarda el interceptor del ejemplo 2, detén el servidor (Ctrl+C) y enciéndelo con `DURACION=3 node api/servidor.mjs`. Debes ver: `API en http://127.0.0.1:4420 (el token dura 3 s)`.
-3. Ingresa, espera 4 segundos y toca «Actualizar». Debes ver: la página «Ingresar» y, en la consola (F12), `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
+1. Ingresa, espera 4 segundos y toca «Actualizar». Debes ver: la página «Ingresar» y, en la consola (F12), `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
 
-**Si no ves eso:** el paso 2 dice `(el token dura 3600 s)` → en Windows usa `$env:DURACION=3; node api/servidor.mjs`. En el paso 3 sigues viendo los pedidos → no ingresaste de nuevo después de reiniciar el servidor; cierra sesión, ingresa y espera los 4 segundos.
+**Si no ves eso:** el paso 2 dice `(el token dura 3600 s)` → en Windows usa `$env:DURACION=3; node api/servidor.mjs`. En el paso 1 sigues viendo los pedidos → no ingresaste de nuevo después de reiniciar el servidor; cierra sesión, ingresa y espera los 4 segundos.
 
 ### Tema 7: El error más común: no registrar el interceptor · Básico · 10 min
 
@@ -1106,11 +1098,9 @@ Si una petición protegida sale sin `Authorization`, revisa primero `withInterce
 
 #### Comprueba que funciona
 
-1. Guarda el `app.config.ts` del ejemplo 1 (sin `withInterceptors`), ingresa con `ana@espiga.co` y `pandebono`. Debes ver: «Hola, Ana» y los botones, pero ninguna lista; en la consola, `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
-2. En F12, pestaña Network, toca la petición `pedidos`. Debes ver: no hay ningún encabezado `Authorization`.
-3. Guarda el `app.config.ts` del ejemplo 2 y vuelve a ingresar. Debes ver: «Pan de bono x 6» y «Mantecada x 2».
+1. En F12, pestaña Network, toca la petición `pedidos`. Debes ver: no hay ningún encabezado `Authorization`.
 
-**Si no ves eso:** en el paso 3 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el paso 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
+**Si no ves eso:** en el ejemplo 2 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el ejemplo 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
 
 ## Autoevaluación del capítulo
 

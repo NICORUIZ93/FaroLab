@@ -61,8 +61,6 @@ Connection: close
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Arranca el proyecto del capítulo 1 con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `The following 1 profile is active: "dev"` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 1`.
 2. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: dos pedidos de texto con la hora, como `["Pedido 1: Ana Gómez (22:59)","Pedido 2: Luis Peña (22:59)"]`.
 
@@ -268,8 +266,6 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 `405 Method Not Allowed`: la dirección existe, pero el controlador no tiene un método para DELETE. La cabecera `Allow: GET` dice cuáles sí acepta.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** sigue saliendo `"Pedido 1: Ana Gómez (…)"` como texto → no reiniciaste o el servicio todavía guarda `String`; reemplázalo completo. Responde `404` en `/pedidos` → el `@RequestMapping("/pedidos")` de la clase quedó con otra ruta, o el `@GetMapping` repite `/pedidos` y suma `/pedidos/pedidos`.
 
@@ -529,10 +525,7 @@ Connection: close
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `buscar` al servicio y al controlador, reinicia con `dev` y ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `{"id":1,"cliente":"Ana Gómez",…}`.
-2. Agrega el filtro del Ejemplo 2, reinicia y ejecuta `curl -s 'localhost:8080/pedidos?estado=ENTREGADO'`. Debes ver: `[]`. Con `estado=CREADO`, los dos pedidos.
 
 **Si no ves eso:** con `?estado=` la terminal se queda esperando o ignora el filtro → olvidaste las comillas simples alrededor de la URL. `?estado=ENTREGADO` devuelve los dos pedidos → el controlador no pasa `estado` al servicio; llama a `listarPorEstado`.
 
@@ -810,8 +803,6 @@ El pedido 9 ya no es un `500`: es un `404` sin cuerpo (`Content-Length: 0`). El 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `crear` para que devuelva `ResponseEntity.created(...)`, reinicia con `dev` y manda el `POST` de Marta Ruiz. Debes ver: `HTTP/1.1 201` y `Location: /pedidos/3`.
 
 **Si no ves eso:** sigue saliendo `200` en el `POST` → el método aún devuelve `Pedido`; cambia el tipo a `ResponseEntity<Pedido>`. `/pedidos/3` responde `404` → reiniciaste entre el `POST` y el `GET`: los pedidos viven en memoria y se pierden al reiniciar; crea el pedido otra vez.
@@ -1012,8 +1003,6 @@ $ curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:8080/pedidos -H 'Co
 Los mensajes en español están en el log (en la parte `default message`), pero el cliente sigue recibiendo un `400` genérico que no dice qué campo corregir. Eso se arregla en el tema 7. El pedido bueno sí pasa: `201`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `spring-boot-starter-validation` a `build.gradle.kts`, las reglas al record y `@Valid` al controlador. Reinicia con `dev` y manda el pedido inválido (`"cliente":""`, `"valor":0`). Debes ver: `HTTP/1.1 400` y, en el log, una línea `WARN` con `MethodArgumentNotValidException`.
 
@@ -1328,8 +1317,6 @@ El cliente ya sabe qué corregir: `cliente` y `valor`, con los mensajes en espa�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `spring.mvc.problemdetails.enabled: true` a `application.yml`, reinicia y manda el pedido inválido. Debes ver: `Content-Type: application/problem+json` y `{"detail":"Invalid request content.","status":400,"title":"Bad Request"}`.
 
 **Si no ves eso:** `/pedidos/9` sigue respondiendo `404` sin cuerpo → `ManejadorDeErrores` no tiene `@RestControllerAdvice` o quedó fuera de `co.reparto.api`. La respuesta no trae `errores` → el método reemplazado no tiene `@Override` con la firma exacta del ejemplo; cópialo completo.
@@ -1407,8 +1394,6 @@ BUILD SUCCESSFUL in 11s
 `201` con el pedido creado. Este es el proyecto con el que empieza el capítulo 3, donde los pedidos dejan la memoria y pasan a PostgreSQL.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** en Windows (PowerShell) el JSON llega roto → escribe `curl.exe` y comillas dobles escapadas, o usa Git Bash, como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 

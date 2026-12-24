@@ -95,8 +95,8 @@ Con `--network none` solo existe `lo` (el loopback, `127.0.0.1`): el contenedor 
 #### Comprueba que funciona
 
 1. Ejecuta `docker network inspect bridge --format '{{range .IPAM.Config}}{{.Subnet}}{{end}}'` y confirma la subred `172.17.0.0/16`.
-2. Arranca dos contenedores en la red por defecto y comprueba que se ven por IP pero no por nombre, como en el ejemplo 2.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con la IP al recrear un contenedor. Arranca `web-uno` y anota su IP (`172.17.0.2`). Detenlo con `docker stop web-uno`, arranca otro contenedor (`docker run -d --name relleno nginx:1.30-alpine`) y vuelve a encender `web-uno` con `docker start web-uno`: su IP ahora es `172.17.0.3`, porque `relleno` se quedó con la que estaba libre. Cualquier configuración que tuviera la IP vieja quedaría rota. Borra los dos con `docker rm -f web-uno relleno`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa con la IP al recrear un contenedor. Arranca `web-uno` y anota su IP (`172.17.0.2`). Detenlo con `docker stop web-uno`, arranca otro contenedor (`docker run -d --name relleno nginx:1.30-alpine`) y vuelve a encender `web-uno` con `docker start web-uno`: su IP ahora es `172.17.0.3`, porque `relleno` se quedó con la que estaba libre. Cualquier configuración que tuviera la IP vieja quedaría rota. Borra los dos con `docker rm -f web-uno relleno`.
 
 **Si no ves eso:** si `ip` dice `not found`, estás usando otra imagen: los ejemplos usan `alpine:3.25`, que trae `ip`, `wget` y `nslookup`.
 
@@ -186,9 +186,9 @@ aurora-web 172.18.0.2/16
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que `psql` responde `Conectado a tienda`.
-2. Borra y recrea `aurora-web` en `aurora-net`, y comprueba que `wget -qO- http://aurora-web` sigue funcionando desde otro contenedor, aunque su IP haya cambiado.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el cliente no está en la red. Ejecuta el `psql` del ejemplo 2 **sin** `--network aurora-net`. Falla con `could not translate host name "aurora-db" to address`: desde la red por defecto, ese nombre no existe. Agrégale la red y vuelve a funcionar.
+1. Borra y recrea `aurora-web` en `aurora-net`, y comprueba que `wget -qO- http://aurora-web` sigue funcionando desde otro contenedor, aunque su IP haya cambiado.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el cliente no está en la red. Ejecuta el `psql` del ejemplo 2 **sin** `--network aurora-net`. Falla con `could not translate host name "aurora-db" to address`: desde la red por defecto, ese nombre no existe. Agrégale la red y vuelve a funcionar.
 
 **Si no ves eso:** si `docker network create` responde `network with name aurora-net already exists`, ya la creaste antes: úsala tal cual o bórrala con `docker network rm aurora-net` (después de quitarle los contenedores).
 
@@ -297,9 +297,9 @@ La base no puede salir (red `--internal`); el proxy sí. El puerto del proxy que
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que el proxy **no** llega a la base.
-2. Ejecuta `docker port aurora-proxy` y confirma que dice `127.0.0.1:8080`, no `0.0.0.0:8080`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si conectas el proxy a la red de atrás. Ejecuta `docker network connect aurora-back aurora-proxy` y repite la última línea del ejemplo 2: ahora dice `proxy → base: conecta`. Acabas de romper la frontera. Deshazlo con `docker network disconnect aurora-back aurora-proxy`.
+1. Ejecuta `docker port aurora-proxy` y confirma que dice `127.0.0.1:8080`, no `0.0.0.0:8080`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si conectas el proxy a la red de atrás. Ejecuta `docker network connect aurora-back aurora-proxy` y repite la última línea del ejemplo 2: ahora dice `proxy → base: conecta`. Acabas de romper la frontera. Deshazlo con `docker network disconnect aurora-back aurora-proxy`.
 
 **Si no ves eso:** si `docker network rm` dice `has active endpoints`, quedan contenedores conectados: `docker network inspect aurora-back` los lista; desconéctalos o bórralos primero.
 
@@ -385,9 +385,9 @@ NETWORK ID   NAME      DRIVER    SCOPE
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y relaciona cada mensaje con su causa.
-2. Arranca un contenedor de diagnóstico interactivo en `aurora-net` (`docker run --rm -it --network aurora-net alpine:3.25 sh`) y prueba `nslookup aurora-db` y `nc -zv aurora-db 5432` a mano.
-3. **Rompe y comprueba · 2 min:** predice qué ve el diagnóstico si la base está detenida. Ejecuta `docker stop aurora-db` y repite la última línea del ejemplo 1: ahora también dice `bad address`, porque un contenedor detenido sale del DNS de la red. Arráncala con `docker start aurora-db` y vuelve a conectar.
+1. Arranca un contenedor de diagnóstico interactivo en `aurora-net` (`docker run --rm -it --network aurora-net alpine:3.25 sh`) y prueba `nslookup aurora-db` y `nc -zv aurora-db 5432` a mano.
+
+2. **Rompe y comprueba · 2 min:** predice qué ve el diagnóstico si la base está detenida. Ejecuta `docker stop aurora-db` y repite la última línea del ejemplo 1: ahora también dice `bad address`, porque un contenedor detenido sale del DNS de la red. Arráncala con `docker start aurora-db` y vuelve a conectar.
 
 **Si no ves eso:** si `nc` dice `nc: bad address` incluso con el nombre correcto, revisa con `docker ps` que el contenedor esté `Up`: los detenidos no aparecen en el DNS.
 

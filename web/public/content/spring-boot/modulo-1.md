@@ -172,8 +172,6 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega las líneas de `getBean` del Ejemplo 2 y vuelve a arrancar. Debes ver: `El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]`.
 
 **Si no ves eso:** sale `¿Hay un pedidoController? false` → escribiste el nombre con mayúscula inicial (`PedidoController`); el nombre del bean empieza en minúscula. No compila en `IO.println` → tu JDK no es el 25; revisa el capítulo 0, tema 2.
@@ -332,8 +330,6 @@ Pedidos: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `listar` devuelve una copia (`List.copyOf`) para que nadie pueda cambiar la lista desde afuera.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice `false` aunque la anotación está → la clase quedó en un paquete fuera de `co.reparto.api` (revisa la línea `package`). No aparece la línea del correo → falta el `import org.springframework.stereotype.Component`, o no guardaste el archivo.
 
@@ -501,8 +497,6 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Deja la clase principal como en el capítulo 0, guarda `PedidoService` y `PedidoController` con sus constructores y arranca. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: `[]`.
 2. Repite `curl -s localhost:8080/pedidos`. Debes ver: `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`: el controlador y el runner comparten el mismo servicio.
 
@@ -653,8 +647,6 @@ $ curl -s localhost:8080/pedidos
 `PedidoService` no cambió y ahora todos los pedidos dicen `12:30`. Un reloj fijo sirve para pruebas que dependen de la hora. Antes de seguir, deja `RelojConfig` como en el ejemplo 1.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
 2. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
@@ -914,8 +906,6 @@ $ curl -s localhost:8080/pedidos
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `@Primary` a `NotificadorCorreo` y arranca. Debes ver: `Correo para Ana Gómez: recibimos tu pedido 1`.
 2. Agrega `@Qualifier("notificadorSms")` en el constructor de `PedidoService` y arranca. Debes ver: `SMS para Ana Gómez: recibimos tu pedido 1`, aunque el correo sigue con `@Primary`.
 
@@ -1074,8 +1064,6 @@ $ curl -s localhost:8080/pedidos
 «The following 1 profile is active: "dev"»: se crearon los pedidos de ejemplo y el remitente es `00000`, porque `application-dev.yml` reemplaza el valor de `application.yml`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra `application.properties`, guarda `application.yml` y el nuevo `NotificadorSms`, y arranca. Debes ver: `SMS desde 85432 para Ana Gómez: recibimos tu pedido 1`.
 2. Marca `PedidosDeEjemplo` con `@Profile("dev")`, guarda `application-dev.yml` y arranca sin argumentos. Debes ver: `No active profile set` y luego `curl -s localhost:8080/pedidos` responde `[]`.
@@ -1242,8 +1230,6 @@ $ curl -s localhost:8080/pedidos
 La prueba pasa y la aplicación arranca con el perfil `dev`. Este es el proyecto con el que empieza el capítulo 2.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Quita `@Service` de `PedidoService`, guarda y arranca. Debes ver: `APPLICATION FAILED TO START` y `required a bean of type 'co.reparto.api.pedido.PedidoService' that could not be found.`
 2. Agrega `testLogging` a `build.gradle.kts` y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` y `NoSuchBeanDefinitionException`.

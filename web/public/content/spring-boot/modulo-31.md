@@ -81,8 +81,6 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
 
 **Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
@@ -535,8 +533,6 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
 2. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
 
@@ -816,8 +812,6 @@ BUILD SUCCESSFUL in 56s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
 
 ### Tema 4: La prueba de punta a punta · Avanzado · 25 min
@@ -935,8 +929,6 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
 
 **Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
@@ -995,8 +987,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entrega fue rechazada y el cliente recibió dos avisos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
 
@@ -1085,8 +1075,6 @@ Flyway aplicó las tres migraciones en la base nueva y la API respondió con el 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
 
 ### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
@@ -1144,8 +1132,6 @@ $ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started
 Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos con seguridad, persistencia y eventos, tiene diecinueve pruebas en verde y corre en Docker.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
 

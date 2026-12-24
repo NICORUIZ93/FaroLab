@@ -701,8 +701,8 @@ Mismo nombre, mismo disco, mismos datos; y la API se reconectó sola. Borrar el 
 #### Comprueba que funciona
 
 1. Pon este proyecto en el repositorio GitOps del capítulo 18 y crea una Application que lo despliegue.
-2. Convierte la copia del ejemplo 2 en un CronJob diario que guarde el archivo en un PVC aparte.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si en la actualización pones una versión que no existe (`newTag: v99`). Aplica mientras haces peticiones: siguen respondiendo `200`, porque el Deployment no quita Pods viejos hasta que los nuevos estén listos, y estos nunca lo están (`ImagePullBackOff`). Vuelve atrás con `kubectl rollout undo deployment/api -n tienda` o corrigiendo la etiqueta.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si en la actualización pones una versión que no existe (`newTag: v99`). Aplica mientras haces peticiones: siguen respondiendo `200`, porque el Deployment no quita Pods viejos hasta que los nuevos estén listos, y estos nunca lo están (`ImagePullBackOff`). Vuelve atrás con `kubectl rollout undo deployment/api -n tienda` o corrigiendo la etiqueta.
 
 **Si no ves eso:** si aparece algún `502` o `504` en el ejemplo 1, revisa que la API tenga `readinessProbe`, `preStop` y al menos 2 réplicas antes de actualizar. (Sin `preStop` ni `minReadySeconds`, en nuestra primera prueba 2 de las 60 peticiones fallaron.)
 

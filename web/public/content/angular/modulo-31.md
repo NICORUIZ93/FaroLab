@@ -96,8 +96,6 @@ export class App {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda los del ejemplo 2 y escribe en el campo `<img src=x onerror=alert(1)>`. Debes ver: «Tu comentario: <img src=x onerror=alert(1)>» escrito como texto, sin alerta.
 
 **Si no ves eso:** el comentario sale en negrita → en `app.html` usaste `[innerHTML]` en lugar de `{{ }}` (eso es el tema 2). El párrafo no cambia al escribir → falta `(input)="comentario.set($any($event.target).value)"` en el `<input>`.
@@ -189,13 +187,11 @@ La negrita y la imagen (rota) quedaron, pero sin el `onerror`: no sale ninguna a
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1. Debes ver: «**Pan de bono** recién horneado, con *queso costeño*.» con negrita y cursiva de verdad, y la consola (F12) sin avisos.
-2. Usa el `app.ts` del ejemplo 1 del tema 1 y el `app.html` del ejemplo 2 de este tema. Debes ver: «¡Buen producto!» en negrita, una imagen rota, ninguna alerta y, en la consola, `WARNING: sanitizing HTML stripped some content`.
-3. En F12 (Elementos), revisa el `<img>`. Debes ver: `<img src="x">`, sin `onerror`.
+1. En F12 (Elementos), revisa el `<img>`. Debes ver: `<img src="x">`, sin `onerror`.
 
-4. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 cambia `<p [innerHTML]="comentario()"></p>` por `<p>{{ comentario() }}</p>` y guarda. Debes ver: el comentario completo como texto, con `<b>` e `<img … onerror=…>` a la vista y sin negrita. Así se nota la diferencia: `{{ }}` nunca interpreta HTML; `[innerHTML]` sí, y por eso pasa por el sanitizador. Vuelve a `[innerHTML]`.
+2. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 cambia `<p [innerHTML]="comentario()"></p>` por `<p>{{ comentario() }}</p>` y guarda. Debes ver: el comentario completo como texto, con `<b>` e `<img … onerror=…>` a la vista y sin negrita. Así se nota la diferencia: `{{ }}` nunca interpreta HTML; `[innerHTML]` sí, y por eso pasa por el sanitizador. Vuelve a `[innerHTML]`.
 
-**Si no ves eso:** el aviso no aparece en el paso 2 → estás viendo la versión de `ng build`; el aviso solo sale con `ng serve`. El build dice que `comentario` no existe → `app.ts` sigue siendo el del ejemplo 1 de este tema; usa el del tema 1.
+**Si no ves eso:** el aviso no aparece en el ejemplo 2 → estás viendo la versión de `ng build`; el aviso solo sale con `ng serve`. El build dice que `comentario` no existe → `app.ts` sigue siendo el del ejemplo 1 de este tema; usa el del tema 1.
 
 ### Tema 3: URLs peligrosas: unsafe:javascript: · Básico · 10 min
 
@@ -290,8 +286,6 @@ export class App {
 Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último cambió su `href`: le antepuso `unsafe:`. Las otras tres quedaron igual.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el `href` sale sin `unsafe:` → escribiste la dirección fija, sin corchetes, en lugar de `[href]="enlace()"`; solo los enlaces a un dato pasan por la revisión. No sale el aviso → abre la consola antes de cargar la página y recarga.
 
@@ -618,8 +612,6 @@ Los `bypass…` usan la política `angular#unsafe-bypass`. Al agregarla a la cab
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** «Pintar» sí escribe «Pan de bono» → la cabecera no llega o le falta `require-trusted-types-for 'script'`; revísala en F12 → Red. La caja queda vacía pero no ves el mensaje → abre la consola antes de tocar «Pintar».
 
 ### Tema 7: CSRF/XSRF con HttpClient · Avanzado · 15 min
@@ -784,8 +776,6 @@ Configuration error: found both withXsrfConfiguration() and withNoXsrfProtection
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `app.config.ts`, `app.ts` y `app.html` del ejemplo 1, crea la cookie `XSRF-TOKEN=abc123` (en el servidor de prueba, o en la consola con `document.cookie = 'XSRF-TOKEN=abc123'`) y toca «Enviar pedido». Debes ver: en F12 → Red, la petición `pedidos` con el encabezado `X-XSRF-TOKEN: abc123`.
 
 **Si no ves eso:** ninguna petición lleva la cabecera → la cookie no existe para esa dirección; revisa en F12 → Application → Cookies que esté `XSRF-TOKEN`. La página no dice «Pedido enviado» → tu servidor no tiene `/api/pedidos`; la cabecera se ve igual en Red, aunque la respuesta sea un error.
@@ -889,8 +879,6 @@ export class App {
 El párrafo es lo que se ve dentro del recuadro del `<iframe>`: cargó `mapa.html`. `[src]="mapa"` va sin paréntesis porque ya no es un signal. Nunca armes esa dirección con algo que escribió un usuario.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el recuadro dice que no encuentra la página → `mapa.html` no está en la carpeta `public` (al lado de `src`). El build marca un error en `mapa()` → el `app.html` del ejemplo 2 va sin paréntesis, `[src]="mapa"`, porque ya no es un signal.
 

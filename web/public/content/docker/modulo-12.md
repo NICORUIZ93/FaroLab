@@ -120,9 +120,9 @@ La caché de `npm` no existe dentro de la imagen: solo vivió durante el `RUN`. 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y compara cuántas descargas hizo cada versión.
-2. Ejecuta `docker buildx du --filter type=exec.cachemount`: cada fila es un montaje de caché, con su tamaño y cuándo se usó por última vez.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si te equivocas de carpeta. Cambia el `target` a `/tmp/npm-cache`, agrega a `package.json` un campo `"description": "a"` y construye contando descargas como en el ejemplo 2; cambia la descripción a `"b"` y construye otra vez. Las dos construcciones cuentan 16 descargas: `npm` sigue guardando en `/root/.npm` y el montaje queda en una carpeta que nadie usa. Con `/root/.npm` la segunda cuenta 0. Ojo: `--no-cache` también ignora los montajes de caché (por eso en el ejemplo 2 solo lo usamos en la versión sin montaje). Deja todo como estaba.
+1. Ejecuta `docker buildx du --filter type=exec.cachemount`: cada fila es un montaje de caché, con su tamaño y cuándo se usó por última vez.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si te equivocas de carpeta. Cambia el `target` a `/tmp/npm-cache`, agrega a `package.json` un campo `"description": "a"` y construye contando descargas como en el ejemplo 2; cambia la descripción a `"b"` y construye otra vez. Las dos construcciones cuentan 16 descargas: `npm` sigue guardando en `/root/.npm` y el montaje queda en una carpeta que nadie usa. Con `/root/.npm` la segunda cuenta 0. Ojo: `--no-cache` también ignora los montajes de caché (por eso en el ejemplo 2 solo lo usamos en la versión sin montaje). Deja todo como estaba.
 
 **Si no ves eso:** si `docker build` dice `the --mount option requires BuildKit`, estás usando el constructor antiguo: con Docker Desktop o Docker Engine 23+ BuildKit viene activado; en versiones viejas, `DOCKER_BUILDKIT=1 docker build …`.
 
@@ -337,8 +337,6 @@ La variante `amd64` corre. La `arm64`, en una máquina Intel/AMD **sin** emulaci
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Mira tu arquitectura con `docker version --format '{{.Server.Arch}}'` y compárala con la línea que imprime `docker run --rm aurora/multi:1.0`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final ejecuta algo. Agrega `RUN apk --version` después del `COPY` de la etapa final y construye las dos plataformas. En una máquina sin emulación falla en la etapa `linux/arm64` con `exec /bin/sh: exec format error`; en Docker Desktop funciona, pero emulado. Por eso la etapa final solo copia. Quita la línea.
 
@@ -459,8 +457,6 @@ docker rm -f aurora-registro > /dev/null
 El registro tiene, junto a la imagen, su SBOM en SPDX y su procedencia en el formato **SLSA** (un estándar de la industria para describir cómo se construyó un artefacto). Quien descargue la imagen puede auditar ambos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Construye solo un target: `docker buildx bake api`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si el grupo nombra un target que no existe. Cambia `targets = ["api", "multi"]` por `["api", "mlti"]` y ejecuta `docker buildx bake --print`. Falla con `failed to find target mlti`. Corrígelo.

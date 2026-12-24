@@ -138,8 +138,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En llamadas HTTP o Kafka reales hacia `conductores-service`, envía el `pedidoId` en la compensación (`DELETE /reservas/{pedidoId}`) para no liberar por accidente otra carrera nueva del mismo conductor.
 2. **Si no ves eso:** asocia siempre la reserva al par `(pedidoId, conductorId)`.
 

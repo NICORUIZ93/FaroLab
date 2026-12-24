@@ -560,8 +560,6 @@ Gracias a `checksum/config`, cambiar el mensaje reinició los Pods y ya muestran
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Instala el paquete en lugar de la carpeta: `helm install otra tienda-0.1.0.tgz -n pruebas --create-namespace`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con `helm test` si el mensaje que busca la prueba no aparece. Cambia el `grep` de la prueba por un texto que no existe, haz upgrade y ejecuta `helm test`: termina con `Phase: Failed` y error. Las pruebas detectan instalaciones que «arrancan» pero no hacen lo que deben.
 

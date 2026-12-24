@@ -142,10 +142,7 @@ La vitrina usa todo lo que trae el servicio que recibió.
 
 #### Comprueba que funciona
 
-1. Crea `precios.ts` y `vitrina.ts` del ejemplo 1, cambia `app.ts` y `app.html`, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500».
-2. Agrega el método `almojabana()` al servicio y la segunda línea a la vitrina (ejemplo 2). Guarda. Debes ver: «Pan de bono: 2500» y debajo «Almojábana: 2200», sin haber tocado `app.ts`.
-
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `@Service()` de `precios.ts`, guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `Precios`. `` Sin el decorador Angular no sabe que debe crearlo. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `@Service()` de `precios.ts`, guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `Precios`. `` Sin el decorador Angular no sabe que debe crearlo. Vuelve a ponerlo.
 
 **Si no ves eso:** la página queda en blanco → falta `imports: [Vitrina]` en `app.ts` o el HTML no dice `<app-vitrina />`. La terminal marca que no encuentra `Service` → tu proyecto no es Angular 22: usa `@Injectable({ providedIn: 'root' })`, que se ve en el capítulo siguiente.
 
@@ -252,8 +249,6 @@ export class Vitrina {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** la consola sale vacía → recarga con F5 con la consola abierta, porque el mensaje sale una sola vez al crear el componente. La terminal marca que no encuentra `inject` en `cajero.ts` → agrégalo al `import { Service, inject } from '@angular/core'`.
 
 ### Tema 3: Proveedores: useClass · Intermedio · 20 min
@@ -351,8 +346,6 @@ export class PreciosNavidad extends Precios {
 La página funciona, pero la consola avisa: `DEPRECATED: DI is instantiating a token "PreciosNavidad" that inherits its @Injectable decorator but does not provide one itself.` Heredar el decorador de `Precios` dejará de funcionar en una versión futura. Con `@Injectable()`, como en el ejemplo 1, el aviso desaparece.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Quita `@Injectable()` de `PreciosNavidad` (ejemplo 2), guarda y abre la consola (F12). Debes ver: la página sigue con «Pan de bono: 2000» y la consola avisa `DEPRECATED: DI is instantiating a token "PreciosNavidad" that inherits its @Injectable decorator…`.
 
@@ -510,8 +503,6 @@ export class Encabezado {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `PEDIDO_MINIMO` en `tokens.ts`, su `useValue: 5000` en `app.config.ts` y la línea en `encabezado.ts` (ejemplo 2). Debes ver: «Pedido mínimo: 5000» bajo el título.
 
 **Si no ves eso:** la página queda en blanco y la consola (F12) dice `NG0201: No provider found for` → el token no tiene su línea `{ provide: ..., useValue: ... }` en `app.config.ts` (es el error del tema 8). Sale el título pero no el pedido mínimo → no guardaste `encabezado.ts` o le falta `PEDIDO_MINIMO` en su `import`.
@@ -656,8 +647,6 @@ export const appConfig: ApplicationConfig = {
 `providedIn: 'root'` y `factory` le dicen a Angular qué entregar sin tocar `app.config.ts`. 2500 + 2500 × 0,19 = 2975.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `tokens.ts`, `app.config.ts` y `encabezado.ts` por los del ejemplo 2 (en `app.config.ts` se quita la línea de `SALUDO` y no se agrega nada para el IVA). Debes ver: «Pan de bono con IVA: 2975».
 
@@ -995,11 +984,7 @@ La página es idéntica. Se borró el constructor y se agregó `inject` al `impo
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Cambia `vitrina.ts` por el del ejemplo 3 (con `inject()`) y repite los dos clics. Debes ver: la misma página, «Vendidos: 2».
-
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `private` (`constructor(precios: Precios) {}`) y ejecuta `ng build`. Debes ver: `TS2339: Property 'precios' does not exist on type 'Vitrina'.` Sin `private` el parámetro no se vuelve campo y la plantilla no lo ve. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `private` (`constructor(precios: Precios) {}`) y ejecuta `ng build`. Debes ver: `TS2339: Property 'precios' does not exist on type 'Vitrina'.` Sin `private` el parámetro no se vuelve campo y la plantilla no lo ve. Vuelve a ponerlo.
 
 **Si no ves eso:** la terminal dice que `precios` no existe en la plantilla → te faltó `private` o `protected` delante del parámetro: sin esa palabra no se crea el campo. En el ejemplo 3, si sale un error con `contador`, quedó el constructor viejo junto a los campos nuevos: bórralo.
 
@@ -1191,8 +1176,6 @@ export const appConfig: ApplicationConfig = {
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no aparece NG0203 → el `inject()` quedó en un campo o en el constructor, no dentro de `vender()`. La consola muestra errores de antes → bórrala con el ícono de limpiar y recarga con F5 antes de tocar el botón.
 

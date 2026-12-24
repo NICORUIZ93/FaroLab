@@ -143,8 +143,6 @@ En los dos proyectos se borra `application.properties` y se usa `application.yml
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el `reparto-api` del capítulo 12 en otra carpeta y genera `reparto-auth` con el `curl` del Ejemplo 1. Debes ver: `./src/main/java/co/reparto/auth/RepartoAuthApplication.java`.
 2. Genera el nuevo `reparto-api` con el `curl` del Ejemplo 2, en otra carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
 
@@ -251,8 +249,6 @@ Una llave RSA con su identificador `kid`. Spring Authorization Server la genera 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En otra terminal, ejecuta `curl -s localhost:9000/.well-known/openid-configuration | python3 -m json.tool | head -15`. Debes ver: `"issuer": "http://localhost:9000"`, `"token_endpoint": "http://localhost:9000/oauth2/token"` y `"jwks_uri": "http://localhost:9000/oauth2/jwks"`.
 
 **Si no ves eso:** arranca en el `8080` → no borraste `application.properties` o `port: 9000` no quedó con dos espacios debajo de `server:`. `python3` no existe → quita `| python3 -m json.tool` y lee el JSON en una sola línea.
@@ -324,8 +320,6 @@ HTTP 401
 El servidor no dice si falló el id o el secreto: solo `invalid_client` con estado 401.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con `reparto-auth` corriendo, pide un token con `-u app-reparto:secreto-de-prueba` y `scope=pedidos.leer`. Debes ver: `"access_token": "eyJ…"`, `"scope": "pedidos.leer"`, `"token_type": "Bearer"` y `"expires_in": 299`.
 
@@ -425,8 +419,6 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="An error occu
 Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es un JWT.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 
@@ -531,8 +523,6 @@ Pedido creado para Marta Ríos
 El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
 
@@ -656,8 +646,6 @@ Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abie
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia el secreto del YAML por `${REPARTO_CLIENT_SECRET}`, define la variable con `export` y arranca `reparto-auth`. En otra terminal, con la variable definida, pide un token con `secreto-de-prueba`. Debes ver: `{"error":"invalid_client"}` y `HTTP 401`.
 
 **Si no ves eso:** el secreto nuevo da `invalid_client` → definiste la variable solo en la terminal de `curl` y no en la de `bootRun` (o al revés); defínela en las dos. En Windows `export` no existe → usa `$env:REPARTO_CLIENT_SECRET="..."` en PowerShell.
@@ -771,8 +759,6 @@ $ curl -s 127.0.0.1:9000/.well-known/openid-configuration | python3 -m json.tool
 Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0.1`, y la API usa ese mismo texto: 200. Regla: copia el `issuer-uri` del campo `issuer` del documento de descubrimiento, sin cambiarle nada.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
 

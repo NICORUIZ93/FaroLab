@@ -54,8 +54,6 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Mira la terminal de `bootRun`. Debes ver: `Enviado a RabbitMQ: PedidoCreado[…]` y `Despacho recibió el pedido …`.
 
 **Si no ves eso:** si `bootRun` falla con un contenedor, Docker está apagado o el disco está lleno: revisa `docker ps`. Si no aparece `Despacho recibió`, revisa que la cola no haya quedado con mensajes viejos (`rabbitmqctl list_queues`).
@@ -216,8 +214,6 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 `PartitionCount: 3`: las particiones 0, 1 y 2. `Leader: 1` y `Replicas: 1` dicen que las tiene el único broker de este Kafka de desarrollo; en producción cada partición se copia en varios brokers.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `build.gradle.kts`, `compose.yaml` y `KafkaConfig.java`, y arranca. Debes ver: el contenedor de `kafka` con `Started` en el log.
 
@@ -872,10 +868,7 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda la migración, `Factura`, `FacturaRepository` y el listener del ejemplo 1, reinicia y crea un pedido. Debes ver: `Facturación: factura creada para el pedido …`.
-2. Detén la aplicación, enciende Kafka con `docker compose up -d kafka`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
+1. Detén la aplicación, enciende Kafka con `docker compose up -d kafka`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
 
 **Si no ves eso:** si el reset dice que el grupo está activo, `reparto-api` sigue encendida: detenla primero. Si Flyway falla al agregar `UNIQUE`, no se ejecutó el `DELETE` de la misma migración: revisa que estén en el mismo archivo.
 
@@ -1206,8 +1199,6 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda la migración y las clases de la outbox, borra `PedidoKafkaPublisher.java`, reinicia, apaga Kafka y crea un pedido. Debes ver: la respuesta en menos de un segundo y una fila en `outbox_eventos` con `enviado` vacío.
 2. Enciende Kafka con `docker compose start kafka` y espera unos segundos. Debes ver: `Outbox: evento … (pedido …) enviado a Kafka` y `Facturación: factura creada para el pedido …`.
 
@@ -1467,8 +1458,6 @@ BUILD SUCCESSFUL in 48s
 Las 15 pruebas del capítulo 5 siguen en verde. `@ServiceConnection(name = "redis")` le dice a Spring Boot que ese contenedor genérico es un Redis; los de RabbitMQ y Kafka tienen su propia clase.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia el deserializador a `ErrorHandlingDeserializer` con su `delegate.class` y reinicia. Debes ver: una línea `Backoff … exhausted for pedidos-…` por grupo y, enseguida, `Facturación: factura creada…` de los pedidos que estaban atascados.
 

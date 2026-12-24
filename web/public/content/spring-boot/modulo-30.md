@@ -565,9 +565,9 @@ Abre `informe/index.html` en el navegador: trae las gráficas de tiempo, percent
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y abre el informe.
-2. Repite con 5 usuarios y compara el p95.
-3. **Rompe y comprueba · 3 min:** predice qué dice JMeter si cambias `200` por `201` en la comprobación. Corre `bash jmeter.sh 5`: 100 % de errores, aunque la API respondió bien. La herramienta solo sabe lo que tú le dijiste que era correcto.
+1. Repite con 5 usuarios y compara el p95.
+
+2. **Rompe y comprueba · 3 min:** predice qué dice JMeter si cambias `200` por `201` en la comprobación. Corre `bash jmeter.sh 5`: 100 % de errores, aunque la API respondió bien. La herramienta solo sabe lo que tú le dijiste que era correcto.
 
 **Si no ves eso:** lee `jmeter.txt`. Si dice que la carpeta del informe no está vacía, borra `informe` con el mismo usuario que la creó (en Linux puede pedir `sudo`).
 
@@ -753,9 +753,9 @@ docker ps --format '{{.Names}}' | grep -c aurora-carga || true
 
 #### Comprueba que funciona
 
-1. Con los resultados del ejemplo 1, explica con tus palabras por qué sin índice hay gente que no pudo entrar.
-2. Escribe un objetivo para una API tuya con esta forma: «con N usuarios, el p95 está por debajo de X ms y los errores por debajo de Y %». Si no puedes escribirlo, aún no puedes probarlo.
-3. **Rompe y comprueba · 3 min:** antes de cerrar, sube `maxVUs` a 300 con la base sin índice. Predice si mejora. Entran más peticiones a la fila, pero la base atiende al mismo ritmo: la espera crece.
+1. Escribe un objetivo para una API tuya con esta forma: «con N usuarios, el p95 está por debajo de X ms y los errores por debajo de Y %». Si no puedes escribirlo, aún no puedes probarlo.
+
+2. **Rompe y comprueba · 3 min:** antes de cerrar, sube `maxVUs` a 300 con la base sin índice. Predice si mejora. Entran más peticiones a la fila, pero la base atiende al mismo ritmo: la espera crece.
 
 **Si no ves eso:** si con índice también se pierden peticiones, tu computador no alcanza a generar 400 por segundo. Baja `rate` a 200.
 

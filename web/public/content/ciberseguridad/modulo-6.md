@@ -149,8 +149,6 @@ El servidor endurecido no anuncia versiones, así que el auditor reporta `total 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `total de fugas: 0`.
 
 **Si no ves eso:** si Python no encuentra `servidor`, revisa que los tres archivos están en la misma carpeta. Si el Ejemplo 3 reporta fugas, confirma que `version_string` devuelve un texto sin números y que `server_version` está vacío.
@@ -264,8 +262,6 @@ DMARC: presente
 Con el registro DMARC añadido, el mismo auditor ya no reporta el hallazgo: el dominio deja de ser suplantable. Restaura la zona del Ejemplo 1 para conservar el caso vulnerable de práctica.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Observa que el hallazgo describe el riesgo real: correo suplantable.
 2. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `DMARC: presente` y ningún hallazgo.
@@ -425,8 +421,6 @@ rutas sensibles expuestas: 0
 Al cambiar `/backup` a 403 en el servidor, el mismo inventario deja de marcar rutas sensibles: `rutas sensibles expuestas: 0`. Un hallazgo cerrado es una puerta menos. Restaura la versión del Ejemplo 1 para conservar el caso de práctica.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: cambia `/backup` a `403` en `rutas.py` y ejecuta el Ejemplo 3. Debes ver: `rutas sensibles expuestas: 0`.
 

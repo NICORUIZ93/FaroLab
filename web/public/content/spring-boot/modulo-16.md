@@ -80,8 +80,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
 ### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Intermedio · 20 min
@@ -151,8 +149,6 @@ arrancó
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea `WebSocketConfig.java` y arranca con `./gradlew bootRun`. Debes ver en la terminal: `Started RepartoApiApplication`.
 2. Rompe y comprueba: pide la misma conexión a una URL que no existe, `/ws-otro`. Debes ver: `404`.
 
@@ -221,8 +217,6 @@ compila bien
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
 
@@ -338,10 +332,7 @@ c.txt:0
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Repite con tres observadores como en el Ejemplo 3. Debes ver: `1` en los dos del pedido 7 y `0` en el del pedido 8.
-2. Rompe y comprueba: pon el conductor en un pedido distinto (`node clientes/conductor.mjs 9`) con un observador en el 7. Debes ver: el observador no imprime ningún `recibido`.
+1. Rompe y comprueba: pon el conductor en un pedido distinto (`node clientes/conductor.mjs 9`) con un observador en el 7. Debes ver: el observador no imprime ningún `recibido`.
 
 **Si no ves eso:** `WebSocket is not defined` → tu Node es anterior a la versión 22; actualízalo. `ECONNREFUSED` → la aplicación no está corriendo o usa otro puerto. El observador no recibe nada → arrancó después del conductor (se suscribe tarde) o el número de pedido no coincide.
 
@@ -455,8 +446,6 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea la prueba y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
 2. Rompe y comprueba: comenta la línea `sesion.send(...)` y corre. Debes ver: la prueba falla porque `poll` devuelve `null` tras 5 segundos.
 
@@ -527,8 +516,6 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
 2. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.

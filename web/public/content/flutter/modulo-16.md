@@ -64,8 +64,6 @@ No issues found! (ran in 3.8s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** omite `EstadoCompra.verificando` o usa un `bool` único en lugar de `EstadoCompra` y anota por qué no podrías distinguir un pago en validación de uno rechazado por el backend.
 
 ---
@@ -348,8 +346,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m16_compras_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** corre `flutter run -d macos` en modo Debug y revisa en **Flutter DevTools → Logging** la traza completa desde `purchaseStream` hasta `completePurchase` antes de activar la membresía.
 2. **Rompe y comprueba · 2 min:** cambia `productoId: 'aurora_club_mensual'` por `'paquete_monedas'` en la segunda llamada del test y comprueba que, aunque la compra se confirma en tienda, `auroraClubActivo` permanece `false`.

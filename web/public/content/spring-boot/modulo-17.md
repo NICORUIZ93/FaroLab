@@ -105,8 +105,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador. `curl` baja un archivo vacío o con un error → revisa que tengas internet y que escribiste `bootVersion=4.2.0` sin espacios. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25.
 
 ### Tema 2: `SseEmitter` y la lista de quién está mirando · Intermedio · 25 min
@@ -207,8 +205,6 @@ compila bien
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: borra el `import` de `CopyOnWriteArraySet` y compila. Debes ver: `cannot find symbol` y `class CopyOnWriteArraySet`. Vuelve a ponerlo.
 
@@ -396,9 +392,9 @@ grep -c '^event:estado' pedido2.txt
 
 #### Comprueba que funciona
 
-1. Con la aplicación corriendo, abre dos terminales y haz lo del Ejemplo 1 a mano: en la primera `curl -N localhost:8080/pedidos/1/stream`, en la segunda un `POST`. Debes ver en la primera las líneas `id:EN_CAMINO`, `event:estado` y `data: EN_CAMINO`.
-2. Pon dos terminales escuchando el mismo pedido y publica una vez. Debes ver: `"suscriptores":2` en la respuesta del `POST` y el evento en las dos terminales.
-3. Rompe y comprueba: escucha el pedido 2 y publica en el 3 (Ejemplo 2). Debes ver: `0` eventos recibidos; un evento solo llega a quien mira ese pedido.
+1. Pon dos terminales escuchando el mismo pedido y publica una vez. Debes ver: `"suscriptores":2` en la respuesta del `POST` y el evento en las dos terminales.
+
+2. Rompe y comprueba: escucha el pedido 2 y publica en el 3 (Ejemplo 2). Debes ver: `0` eventos recibidos; un evento solo llega a quien mira ese pedido.
 
 **Si no ves eso:** el evento no aparece → revisa que el número de pedido es el mismo en la escucha y en el `POST`. `suscriptores` dice `0` con la terminal abierta → la terminal de escucha se cortó (¿proxy o `--max-time`?); ábrela de nuevo.
 
@@ -807,11 +803,9 @@ el apagado tardó menos de 5 segundos
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con la versión ingenua, repite la prueba. Debes ver: un `500` a partir de la tercera publicación y `suscriptores` en `1` para siempre.
+
 2. Rompe y comprueba: en la versión del tema 2 quita solo el `try/catch` de `publicar`. Debes ver: `unreported exception IOException` al compilar; `send` obliga a manejar el fallo.
-3. Con un cliente conectado, apaga la aplicación con la versión del tema 2 y luego con la del Ejemplo 5. Debes ver: más de 25 segundos la primera vez y menos de 5 la segunda.
 
 **Si no ves eso:** tras irte, `suscriptores` baja a `0` en el primer `POST` → tu red cerró la conexión más rápido que la mía; no es un error, es el mismo mecanismo (el servidor se entera al escribir). En producción no se espera a escribir: se manda un comentario de latido (`:ping`) cada 15–30 segundos para detectar a los muertos pronto.
 

@@ -141,10 +141,7 @@ Sin reglas `NOPASSWD`, el auditor reporta `riesgos de escalada: 0`. Toda regla q
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: una línea de remediación por cada uno de los tres usuarios.
-2. Rompe y comprueba: ejecuta el Ejemplo 3 con el sudoers endurecido. Debes ver: `riesgos de escalada: 0`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3 con el sudoers endurecido. Debes ver: `riesgos de escalada: 0`.
 
 **Si no ves eso:** si no se marca `deploy`, revisa que la comparación es `permiso == "ALL"`. Si falta algún binario, confirma que está en el conjunto `ESCALABLES`.
 
@@ -282,10 +279,7 @@ Al quitar el bit SUID, cerrar los permisos del `.env` y dejar el script solo par
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: `[CRON] root ejecuta sistema/bin/tarea.sh ...` y `tareas cron peligrosas: 1`.
-2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `hallazgos: 0` y `tareas cron peligrosas: 0`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `hallazgos: 0` y `tareas cron peligrosas: 0`.
 
 **Si no ves eso:** si el SUID no se detecta, confirma que `chmod 4755` se aplicó (el `4` al inicio pone el bit). Si el cron no se marca, revisa que el script existe y tiene permisos `0777` antes del Ejemplo 3.
 
@@ -358,8 +352,6 @@ total: 0 hallazgos, 0 críticos
 Con la lista de hallazgos vacía (todo ya corregido en los temas anteriores), el informe no imprime ninguna línea de hallazgo y el total queda en cero: el objetivo de la fase es llegar justo aquí.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `total: 0 hallazgos, 0 críticos`.
 

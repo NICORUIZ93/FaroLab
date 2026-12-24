@@ -143,9 +143,9 @@ Cada petición queda registrada en el proxy: un único lugar para auditar todo e
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que la API solo responde por el puerto 8080.
-2. Pide `curl -s localhost:8080/cualquier/ruta` y mira que `ruta` llega intacta a la API.
-3. **Rompe y comprueba · 2 min:** predice qué ve la API sin las cabeceras. Borra las tres líneas `proxy_set_header` de `default.conf` y ejecuta `docker compose restart proxy`. Ahora `ipCliente` es la IP del contenedor del proxy en la red de Docker (por ejemplo `172.19.0.3`) y `protocolo` dice `directo`: la API perdió los datos del cliente. Restaura las líneas.
+1. Pide `curl -s localhost:8080/cualquier/ruta` y mira que `ruta` llega intacta a la API.
+
+2. **Rompe y comprueba · 2 min:** predice qué ve la API sin las cabeceras. Borra las tres líneas `proxy_set_header` de `default.conf` y ejecuta `docker compose restart proxy`. Ahora `ipCliente` es la IP del contenedor del proxy en la red de Docker (por ejemplo `172.19.0.3`) y `protocolo` dice `directo`: la API perdió los datos del cliente. Restaura las líneas.
 
 **Si no ves eso:** si `curl localhost:8080` devuelve `502 Bad Gateway`, el proxy arrancó pero la API no responde: mira `docker compose logs api`. Si devuelve la página «Welcome to nginx!», el archivo `default.conf` no se montó: revisa la ruta del volumen.
 
@@ -793,9 +793,9 @@ Para la capa 4 la réplica está perfecta, porque acepta conexiones: la mitad de
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y compara cuántas peticiones recibió `lenta` y el tiempo total de cada algoritmo.
-2. Agrega `weight=5` a `rapida1` en el grupo `turnos`, corre `docker compose restart nginx` y mide de nuevo: recibe cinco de cada siete.
-3. **Rompe y comprueba · 3 min:** predice qué pasa si `/salud` siempre responde 200. En `server.mjs` cambia `sana ? 200 : 503` por `200`, levanta todo y repite el ejemplo 4. HAProxy ya no saca la réplica: una ruta de salud que miente es peor que no tenerla. Restaura la línea.
+1. Agrega `weight=5` a `rapida1` en el grupo `turnos`, corre `docker compose restart nginx` y mide de nuevo: recibe cinco de cada siete.
+
+2. **Rompe y comprueba · 3 min:** predice qué pasa si `/salud` siempre responde 200. En `server.mjs` cambia `sana ? 200 : 503` por `200`, levanta todo y repite el ejemplo 4. HAProxy ya no saca la réplica: una ruta de salud que miente es peor que no tenerla. Restaura la línea.
 
 **Si no ves eso:** si `docker compose up` falla con `port is already allocated`, otro programa usa ese puerto: cámbialo a la izquierda de los dos puntos. Si el proxy no arranca, `docker compose logs nginx` dice la línea exacta.
 

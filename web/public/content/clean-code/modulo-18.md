@@ -161,8 +161,6 @@ Cada petición pasó por el adaptador web, un puerto de entrada, `PedidoService`
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En otra terminal envía los cuatro `curl` del ejemplo 2 (crear, consultar, asignar y entregar), usando tu id. Debes ver: el estado pasar por `"estado":"CREADO"`, `"estado":"ASIGNADO"` y `"estado":"ENTREGADO"`.
 
 **Si no ves eso:** si `./gradlew bootRun` sin el prefijo `:adapters:` no hace nada útil, es lo esperado: la aplicación vive en el módulo `adapters`. Si el aviso no sale en el log, arrancaste con la propiedad de `mensajes.py` → arranca sin `--args`. Si un `curl` responde `404`, el id no es el que te devolvió el primer `curl`.
@@ -233,8 +231,6 @@ El conductor en blanco se rechaza; con `Carlos Ruiz` pasa a `ASIGNADO`; una segu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con la aplicación encendida, crea un pedido y, sin asignar conductor, envía `curl -si -X POST .../entrega`. Debes ver: `HTTP/1.1 422` y `{"detail":"Solo se entrega un pedido ASIGNADO; este está CREADO","status":422,"title":"Unprocessable Content"}`.
 
 **Si no ves eso:** si alguna regla responde `500` en vez de `422`, el dominio lanza otra excepción que no es `ReglaDeNegocioException` → revísalo en `Pedido.java`. Si el conductor en blanco queda asignado, `asignarConductor` revisa `null` pero no `isBlank()`.
@@ -291,8 +287,6 @@ BUILD SUCCESSFUL in 22s
 25 pruebas, de la más rápida (el dominio, sin Spring) a la más completa (PostgreSQL en Docker). Las de `domain` y `application` no necesitan Spring; eso es posible porque el centro no depende de nada de afuera.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `docker info`. Debes ver: la información del servidor de Docker, sin un error de conexión. `PedidoPostgresTest` lo necesita.
 
@@ -382,11 +376,11 @@ Se guardó un pedido imposible. En Reparto, el mismo pedido choca con `Pedido.cr
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 como `Mentira.java` en cualquier carpeta y ejecuta `java Mentira.java`. Debes ver: `INSERT pedido de Ana Gómez, 2 kg` y la traza con `PedidoOutputAdapter.crear`, `PedidoInputPortImpl.crear` y `PedidoController.crear`.
-2. Cambia la línea de `main` por `controlador.crear("Ana Gómez", 80);` y ejecuta. Debes ver: `INSERT pedido de Ana Gómez, 80 kg`. Cuatro capas y el pedido imposible pasó.
-3. Compara con el proyecto real: con `bootRun` encendido, envía el pedido de 80 kg con `curl -si` a `/pedidos`. Debes ver: `HTTP/1.1 422` y `"detail":"El peso debe estar entre 1 y 50 kg: 80"`, como en el capítulo 13.
+1. Cambia la línea de `main` por `controlador.crear("Ana Gómez", 80);` y ejecuta. Debes ver: `INSERT pedido de Ana Gómez, 80 kg`. Cuatro capas y el pedido imposible pasó.
 
-**Si no ves eso:** si en el paso 1 no sale la traza, falta la línea `Thread.dumpStack();` en el adaptador de salida. Si Java dice que no encuentra la clase principal, `Mentira` no es la primera clase del archivo → déjala arriba, como en el ejemplo.
+2. Compara con el proyecto real: con `bootRun` encendido, envía el pedido de 80 kg con `curl -si` a `/pedidos`. Debes ver: `HTTP/1.1 422` y `"detail":"El peso debe estar entre 1 y 50 kg: 80"`, como en el capítulo 13.
+
+**Si no ves eso:** si en el ejemplo 1 no sale la traza, falta la línea `Thread.dumpStack();` en el adaptador de salida. Si Java dice que no encuentra la clase principal, `Mentira` no es la primera clase del archivo → déjala arriba, como en el ejemplo.
 
 
 ### Tema 6: Capas que solo pasan datos · Intermedio · 10 min
@@ -462,11 +456,11 @@ Ocho cambios para un dato que nadie transforma.
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 como `Mapeos.java` y ejecuta `java Mapeos.java`. Debes ver: `PedidoEntidad[cliente=Ana Gómez, pesoKg=2]`.
-2. Agrega `String telefono` a los cuatro records y ejecuta sin tocar los mapeos. Debes ver: `error: constructor PedidoComando in record PedidoComando cannot be applied to given types;` y `3 errors`.
-3. Corrige los tres mapeos con `r.telefono()`, `c.telefono()` y `m.telefono()`, pasa el teléfono al crear el request y ejecuta. Debes ver: `PedidoEntidad[cliente=Ana Gómez, pesoKg=2, telefono=300 123 4567]`.
+1. Agrega `String telefono` a los cuatro records y ejecuta sin tocar los mapeos. Debes ver: `error: constructor PedidoComando in record PedidoComando cannot be applied to given types;` y `3 errors`.
 
-**Si no ves eso:** si en el paso 3 sale `telefono=null`, uno de los tres mapeos sigue sin pasar el teléfono → revísalos en orden. Si quedan errores de compilación, el `main` todavía crea el `PedidoRequest` con dos valores: agrégale `"300 123 4567"`.
+2. Corrige los tres mapeos con `r.telefono()`, `c.telefono()` y `m.telefono()`, pasa el teléfono al crear el request y ejecuta. Debes ver: `PedidoEntidad[cliente=Ana Gómez, pesoKg=2, telefono=300 123 4567]`.
+
+**Si no ves eso:** si en el paso 2 sale `telefono=null`, uno de los tres mapeos sigue sin pasar el teléfono → revísalos en orden. Si quedan errores de compilación, el `main` todavía crea el `PedidoRequest` con dos valores: agrégale `"300 123 4567"`.
 
 
 ### Tema 7: Cuándo NO usar hexagonal · Básico · 10 min
@@ -591,8 +585,6 @@ BUILD SUCCESSFUL in 8s
 Si mañana Reparto decide que una ciudad con pedidos sin entregar no se puede desactivar, esa es la primera regla y el momento de darle su propio dominio. No antes.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `Ciudad.java`, `CiudadRepository.java` y `CiudadController.java` en `adapters/src/main/java/co/reparto/pedidos/ciudades/`, arranca con `./gradlew :adapters:bootRun` y crea Bogotá y Medellín con los dos `curl` del ejemplo. Debes ver: `{"activa":true,"id":1,"nombre":"Bogotá"}` y `{"activa":true,"id":2,"nombre":"Medellín"}`.
 

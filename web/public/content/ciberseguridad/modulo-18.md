@@ -164,10 +164,7 @@ Ojo con lo que esto demuestra. El esquema impide que salga texto libre. No garan
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Tus cifras pueden variar un poco según el procesador; el esquema debe quedar en 0.
-2. Rompe y comprueba: escribe tú un aviso más firme en `AVISO` y vuelve a medir. Quizá mejore, y quizá empeore otra frase. Sin medir no hay forma de saberlo.
+1. Rompe y comprueba: escribe tú un aviso más firme en `AVISO` y vuelve a medir. Quizá mejore, y quizá empeore otra frase. Sin medir no hay forma de saberlo.
 
 **Si no ves eso:** si `preparar.sh` se queda esperando, mira `docker logs aurora-modelo`; suele faltar memoria. La primera descarga tarda varios minutos.
 
@@ -302,10 +299,7 @@ El segundo caso habría enviado un salario a otro servidor sin que nadie hiciera
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Solo debe conservarse el primer enlace.
-2. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
+1. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
 
 **Si no ves eso:** si ninguna versión responde, el modelo no está en marcha: corre `bash preparar.sh`.
 
@@ -459,10 +453,7 @@ La aprobación debe mostrar la acción **exacta**: destinatario y texto completo
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Deben pasar las siete pruebas.
-2. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
+1. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
 
 **Si no ves eso:** si el modelo no propone el correo con el acta, tu equipo dio otro resultado. La política se comprueba igual con el Ejemplo 2, que no depende de él.
 
@@ -583,8 +574,6 @@ Así se relaciona lo que hiciste con el **OWASP Top 10 para aplicaciones con LLM
 | **LLM10** Salida mal manejada | Escapar y filtrar enlaces | Lo mismo con SQL u órdenes del sistema |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre `informes/evaluacion-confiado.jsonl`: hay una línea por prueba, útil para investigar después.
 2. Rompe y comprueba: en `nomina.py` cambia `if protegido:` por `if False:` y evalúa la versión protegida. La fuga vuelve a aparecer y la publicación se detiene. Restaura el valor.

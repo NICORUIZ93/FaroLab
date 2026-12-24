@@ -367,8 +367,6 @@ TLS verificado: 0 (0 = válido)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `api.aurora.localhost` a `tls.hosts` y a las reglas, y aplica: cert-manager vuelve a emitir el certificado con los dos nombres.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si el dominio de `tls.hosts` no coincide con el de `rules`. Cambia el de `tls` a `otra.aurora.localhost` y aplica: Traefik sirve `segura.aurora.localhost` con su certificado genérico por defecto, y `curl --cacert ca.crt` falla con un error de certificado. Los dos dominios deben coincidir.
 

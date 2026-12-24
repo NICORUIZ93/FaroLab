@@ -120,8 +120,6 @@ Antes de hablar, el cliente preguntó a toda la red quién tenía `10.77.1.10`. 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: repite el Ejemplo 2 sin vaciar la tabla (`ip neigh flush`). La pregunta ARP ya no aparece, porque la respuesta estaba guardada.
 
 **Si no ves eso:** si la captura sale vacía, falta `NET_RAW` en `compose.yaml`. Si la subred ya está en uso, cámbiala en el archivo.
@@ -184,10 +182,7 @@ Para repasar sin terminal, usa el [simulador visual de puertos y firewall](/visu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver un puerto de cada tipo.
-2. Rompe y comprueba: cambia la regla por `reject with tcp reset` en vez de `drop` y repite. El 8443 pasa a `closed`: desde fuera ya no se nota que hay un firewall.
+1. Rompe y comprueba: cambia la regla por `reject with tcp reset` en vez de `drop` y repite. El 8443 pasa a `closed`: desde fuera ya no se nota que hay un firewall.
 
 **Si no ves eso:** si la regla dice que ya existe, borra la tabla con `nft delete table inet lab` dentro del servidor.
 
@@ -296,10 +291,7 @@ El segundo falla porque nadie de confianza firmó; el tercero, porque el certifi
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes leer la contraseña en la captura.
-2. Ejecuta el Ejemplo 2. El contador debe ser 0 y no debe aparecer ningún texto.
-3. Ejecuta el Ejemplo 3. Solo la primera orden debe funcionar.
-4. Al terminar, apaga todo con `docker compose down`.
+1. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si el Ejemplo 2 no captura nada ni conecta, revisa que `tls.sh` terminó sin errores. Si el certificado sale vencido, comprueba la hora de tu equipo.
 

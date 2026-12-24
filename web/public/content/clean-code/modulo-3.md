@@ -160,8 +160,6 @@ Misma salida. El nombre dice el cómo; el comentario dice algo que el código nu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si sale `8450`, falta el redondeo (el método o la cuenta que lleva a la centena) → copia el ejemplo completo. Si sale `8400`, escribiste `100` en vez de `100.0` dentro de `Math.round` y la división cortó los decimales → deja `100.0`.
 
 ### Tema 3: Comentarios de advertencia y TODO · Básico · 10 min
@@ -237,8 +235,6 @@ $ java Reparto.java
 Misma salida. La advertencia dice qué no tocar y por qué; el TODO deja anotado un trabajo pendiente.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
 
@@ -328,11 +324,9 @@ No sale ningún aviso, y la página `docs/Tarifas.html` existe: ábrela en el na
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 como `Tarifas.java` y ejecuta `javadoc -quiet -Xdoclint:all -d docs Tarifas.java`. Debes ver: dos avisos `warning: no comment` y al final `2 warnings`.
-2. Cambia por el ejemplo 2, con `@param`, `@return` y `@throws`, y ejecuta el mismo comando. Debes ver: ningún aviso.
-3. Ejecuta `ls docs/Tarifas.html` (en Windows, `dir docs\Tarifas.html`) y abre ese archivo en el navegador. Debes ver: `docs/Tarifas.html` en la terminal y, en el navegador, la descripción, el parámetro, lo que devuelve y la excepción.
+1. Ejecuta `ls docs/Tarifas.html` (en Windows, `dir docs\Tarifas.html`) y abre ese archivo en el navegador. Debes ver: `docs/Tarifas.html` en la terminal y, en el navegador, la descripción, el parámetro, lo que devuelve y la excepción.
 
-**Si no ves eso:** si la terminal no reconoce `javadoc`, tienes un JRE y no el JDK → instala el JDK 25 (módulo 0, tema 5). Si en el paso 2 sigue saliendo un aviso, falta la etiqueta que nombra ese aviso o el comentario no empieza con `/**`.
+**Si no ves eso:** si la terminal no reconoce `javadoc`, tienes un JRE y no el JDK → instala el JDK 25 (módulo 0, tema 5). Si en el ejemplo 2 sigue saliendo un aviso, falta la etiqueta que nombra ese aviso o el comentario no empieza con `/**`.
 
 
 ### Tema 5: Código comentado: se borra · Básico · 10 min
@@ -431,8 +425,6 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
 
 **Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
@@ -519,8 +511,6 @@ Misma salida: el orden de los métodos no cambia lo que hace el programa, solo l
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si aparece `class, interface, enum, or record expected`, al reordenar quedó una llave `}` de más o de menos → cada método debe cerrar su llave antes de que empiece el siguiente. Si la salida cambia, se modificó un número al mover la constante.
 
 ### Tema 7: Formato horizontal · Básico · 10 min
@@ -587,8 +577,6 @@ Ana Torres, express: 12600 pesos
 Misma salida. La sangría muestra que `tarifa += 4000;` está dentro del `if`, y los espacios separan cada pieza de la cuenta.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `Ana Torres, express: 8600 pesos`, al separar en líneas el `tarifa += 4000;` quedó fuera del `if` o el `true` se volvió `false` → revisa las llaves del `if`. Si sale `reached end of file while parsing`, falta una llave de cierre.
 
@@ -710,11 +698,11 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 
 #### Comprueba que funciona
 
-1. Crea el proyecto con los tres archivos del ejemplo 1 (`settings.gradle`, `build.gradle` y `src/main/java/co/reparto/Tarifas.java`) y ejecuta `./gradlew spotlessCheck`. Debes ver: `Execution failed for task ':spotlessJavaCheck'.`, el nombre de `Tarifas.java`, las líneas con `-` y `+`, y `BUILD FAILED`.
-2. Ejecuta `./gradlew spotlessApply`. Debes ver: `BUILD SUCCESSFUL`.
-3. Abre `Tarifas.java` (o ejecuta `cat src/main/java/co/reparto/Tarifas.java`) y luego `./gradlew spotlessCheck` otra vez. Debes ver: el método con sangría de 4 espacios, `long tarifa = 5000 + kilos * 1200;` en su propia línea, y `BUILD SUCCESSFUL`.
+1. Ejecuta `./gradlew spotlessApply`. Debes ver: `BUILD SUCCESSFUL`.
 
-**Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el paso 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
+2. Abre `Tarifas.java` (o ejecuta `cat src/main/java/co/reparto/Tarifas.java`) y luego `./gradlew spotlessCheck` otra vez. Debes ver: el método con sangría de 4 espacios, `long tarifa = 5000 + kilos * 1200;` en su propia línea, y `BUILD SUCCESSFUL`.
+
+**Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el ejemplo 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
 
 
 ## Autoevaluación del capítulo

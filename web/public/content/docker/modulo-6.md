@@ -243,8 +243,6 @@ Los productos ya no están escritos en el código: salieron de PostgreSQL, que l
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `docker network ls` y `docker volume ls`: busca `tienda_default` y `tienda_datos-db`, creados por Compose.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con un error de sangría. En `compose.yaml`, quita dos espacios delante de `image: postgres:18-alpine` y ejecuta `docker compose config`. Verás `yaml: line 5: mapping values are not allowed in this context` (el número es la línea del problema) y no se levanta nada. Restaura la sangría.
 
@@ -468,10 +466,7 @@ El primer registro guardado es la salida de `pg_isready` en uno de los primeros 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Repite el ejemplo 1 y compara los registros de la API con los del ejemplo 2.
-2. **Rompe y comprueba · 2 min:** predice qué pasa si el healthcheck nunca pasa. En `compose.yaml` agrega `-p 5433` al `test` (`pg_isready -h localhost -p 5433 -U postgres -d tienda`: un puerto donde PostgreSQL no escucha) y ejecuta `docker compose down -v` y `docker compose up -d`. Tras unos 30 segundos (15 intentos cada 2 s), Compose termina con `dependency failed to start: container tienda-db-1 is unhealthy` y la API nunca arranca. Quita el `-p 5433`. (Ojo: `pg_isready` solo comprueba que el servidor acepta conexiones; aunque le des una base que no existe, responde que está listo.)
+1. **Rompe y comprueba · 2 min:** predice qué pasa si el healthcheck nunca pasa. En `compose.yaml` agrega `-p 5433` al `test` (`pg_isready -h localhost -p 5433 -U postgres -d tienda`: un puerto donde PostgreSQL no escucha) y ejecuta `docker compose down -v` y `docker compose up -d`. Tras unos 30 segundos (15 intentos cada 2 s), Compose termina con `dependency failed to start: container tienda-db-1 is unhealthy` y la API nunca arranca. Quita el `-p 5433`. (Ojo: `pg_isready` solo comprueba que el servidor acepta conexiones; aunque le des una base que no existe, responde que está listo.)
 
 **Si no ves eso:** si la API arranca bien también en el ejemplo 1, tu máquina inicializó PostgreSQL más rápido de lo que tardó la API en conectarse. Repite el ejemplo: **sin** healthcheck el resultado depende de la suerte; **con** él, nunca.
 
@@ -622,8 +617,6 @@ docker compose port db 5432
 Con el override (combinado solo), la base publica el 5432 en `127.0.0.1`. Pidiendo **solo** `-f compose.yaml`, ese puerto no existe: así es como se excluye lo de desarrollo en un servidor.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice cuál gana entre la terminal y el `.env`. Ejecuta `API_PORT=3005 docker compose config | grep published`. Sale `3005`: la variable de la terminal tiene prioridad sobre el `.env`. Útil para probar algo sin editar archivos.
 

@@ -145,11 +145,9 @@ Se ve igual, con 15 filas en vez de 10 000. Al bajar 50 000 píxeles hay 18, aho
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1, abre `localhost:4200` y, en la consola (F12), escribe `document.querySelectorAll('.fila').length`. Debes ver: `10000`.
-2. Instala con `npm install @angular/cdk`, guarda `app.ts`, `app.html` y `app.css` del ejemplo 2 y repite la misma línea en la consola. Debes ver: `15`, y la página empieza igual: «Producto 1: 2000», «Producto 2: 2100».
-3. En la consola, escribe `document.querySelector('.lista').scrollTop = 50000`, espera un instante y vuelve a contar las `.fila`. Debes ver: `18`; y `document.querySelector('.fila').textContent` empieza con «Producto 1248».
+1. En la consola, escribe `document.querySelector('.lista').scrollTop = 50000`, espera un instante y vuelve a contar las `.fila`. Debes ver: `18`; y `document.querySelector('.fila').textContent` empieza con «Producto 1248».
 
-4. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `ScrollingModule`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'cdk-virtual-scroll-viewport' is not a known element` y el aviso `NG8116` sobre `cdkVirtualFor`. Vuelve a poner `ScrollingModule`.
+2. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `ScrollingModule`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'cdk-virtual-scroll-viewport' is not a known element` y el aviso `NG8116` sobre `cdkVirtualFor`. Vuelve a poner `ScrollingModule`.
 
 **Si no ves eso:** el build dice que `cdk-virtual-scroll-viewport` no es un elemento conocido → falta `ScrollingModule` en el `imports` de `app.ts`. La lista sale vacía → falta `app.css` o `styleUrl: './app.css'`, y el viewport quedó sin alto (es el ejemplo 3 del tema 7).
 
@@ -241,8 +239,6 @@ Consola del navegador (F12):
 Con `priority` la foto se pide de inmediato y con prioridad alta. Úsalo solo en la imagen grande que se ve sin bajar; si todas lo llevan, ninguna es prioritaria.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Pon una foto de 800 × 600 en `public/pan-de-bono.png`, guarda los archivos del ejemplo 1 y abre la consola. Debes ver: `ERROR RuntimeError: NG02954: The NgOptimizedImage directive …` que nombra `"width", "height"`, y la página solo con «Pan de bono».
 2. Guarda el `app.html` del ejemplo 3 y repite la línea. Debes ver: `loading="eager"` y `fetchpriority="high"`.
@@ -395,8 +391,6 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** no aparece `catalogo-completo` en `Lazy chunk files` → otro archivo, además de `app.ts`, usa `CatalogoCompleto` fuera del `@defer`. La lista no aparece → falta el bloque `styles` con `.lista { height: 400px; }` en `catalogo-completo.ts`.
 
 ### Tema 4: track en @for · Básico · 15 min
@@ -509,11 +503,9 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1 (con `track p`), abre la consola y escribe `document.querySelectorAll('.fila').forEach(e => e.marca = 1)`. Toca «Recargar». Debes ver: el aviso `NG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 3.`
-2. Escribe `[...document.querySelectorAll('.fila')].filter(e => e.marca).length`. Debes ver: `0`.
-3. Cambia a `track p.id` (ejemplo 2), recarga la página y repite la marca, «Recargar» y el conteo. Debes ver: `3`, sin aviso.
+1. Escribe `[...document.querySelectorAll('.fila')].filter(e => e.marca).length`. Debes ver: `0`.
 
-**Si no ves eso:** en el paso 1 no sale `NG0956` → estás viendo una versión construida para producción; el aviso solo sale con `ng serve`. En el paso 3 sigue en `0` → no recargaste la página después de guardar, y las marcas quedaron sobre la versión vieja.
+**Si no ves eso:** en el ejemplo 1 no sale `NG0956` → estás viendo una versión construida para producción; el aviso solo sale con `ng serve`. En el ejemplo 2 sigue en `0` → no recargaste la página después de guardar, y las marcas quedaron sobre la versión vieja.
 
 ### Tema 5: Medir en el navegador con Playwright · Intermedio · 15 min
 
@@ -666,8 +658,6 @@ $ node pesos.mjs
 Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs` y nada de `@angular/cdk`. Los 58 kB de diferencia son el CDK más las partes de Angular y rxjs que el CDK usa.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** `pesos.mjs` dice que no encuentra `browser-stats.json` → construiste sin `--stats-json`, o tu proyecto no se llama `mi-primera-app`; cambia ese nombre en la ruta del script. Los totales son distintos → tienes otros proveedores en `app.config.ts`; lo que importa es la diferencia entre las dos versiones.
 

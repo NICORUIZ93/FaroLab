@@ -141,9 +141,9 @@ Una consulta con error no falla al enviarla: queda en estado `FAILED` y el motiv
 
 #### Comprueba que funciona
 
-1. Ejecuta los tres ejemplos y repite la consulta del ejemplo 2: con el segundo archivo, Cali pasa al primer lugar.
-2. Mira los resultados guardados con `aws s3 ls s3://aurora-lago/resultados/`: cada `SELECT` deja un CSV.
-3. **Rompe y comprueba · 3 min:** predice qué pasa con los archivos si borras la tabla con `aws glue delete-table --database-name tienda --name ventas`. Bórrala, lista `s3://aurora-lago/ventas/` y vuelve a crearla con `ventas.sql`: los datos siguen ahí y la consulta funciona de nuevo.
+1. Mira los resultados guardados con `aws s3 ls s3://aurora-lago/resultados/`: cada `SELECT` deja un CSV.
+
+2. **Rompe y comprueba · 3 min:** predice qué pasa con los archivos si borras la tabla con `aws glue delete-table --database-name tienda --name ventas`. Bórrala, lista `s3://aurora-lago/ventas/` y vuelve a crearla con `ventas.sql`: los datos siguen ahí y la consulta funciona de nuevo.
 
 **Si no ves eso:** la primera consulta tarda más, porque Floci descarga y arranca el motor SQL. Si se queda esperando, mira `docker logs floci`.
 
@@ -243,9 +243,7 @@ En AWS verías ese ahorro en `DataScannedInBytes`, el dato con el que se cobra. 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y confirma el cero.
-2. Ejecuta el ejemplo 2: 100 pedidos por día.
-3. **Rompe y comprueba · 3 min:** predice qué cuenta la tabla si subes un cuarto día y no lo registras: `aws s3 cp pedidos/dia=2026-12-01/pedidos.json s3://aurora-lago/pedidos/dia=2026-12-04/pedidos.json`. Cuenta, registra con `MSCK REPAIR TABLE` y cuenta de nuevo: de 300 pasa a 400.
+1. **Rompe y comprueba · 3 min:** predice qué cuenta la tabla si subes un cuarto día y no lo registras: `aws s3 cp pedidos/dia=2026-12-01/pedidos.json s3://aurora-lago/pedidos/dia=2026-12-04/pedidos.json`. Cuenta, registra con `MSCK REPAIR TABLE` y cuenta de nuevo: de 300 pasa a 400.
 
 **Si no ves eso:** si `MSCK` no encuentra nada, revisa el nombre de las carpetas: tiene que ser `columna=valor`, igual que en `PARTITIONED BY`.
 
@@ -352,9 +350,9 @@ Con `bogota` como clave, los 20 eventos van a un solo shard. Con una clave más 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Cada pedido debe repetir siempre el mismo shard.
-2. Agrega el evento `entregado` y léelo: aparece después de `enviado`.
-3. **Rompe y comprueba · 3 min:** predice qué lee un iterador `LATEST`. Cambia `TRIM_HORIZON` por `LATEST` en `leer.sh` y ejecútalo: no sale nada, porque solo muestra lo que llegue **después** de pedirlo. Es la causa habitual de «mi consumidor no recibe eventos».
+1. Agrega el evento `entregado` y léelo: aparece después de `enviado`.
+
+2. **Rompe y comprueba · 3 min:** predice qué lee un iterador `LATEST`. Cambia `TRIM_HORIZON` por `LATEST` en `leer.sh` y ejecútalo: no sale nada, porque solo muestra lo que llegue **después** de pedirlo. Es la causa habitual de «mi consumidor no recibe eventos».
 
 **Si no ves eso:** si dice `ResourceNotFoundException`, la transmisión aún no existe: repite el `wait`.
 

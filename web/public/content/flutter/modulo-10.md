@@ -82,8 +82,6 @@ flutter test test/aurora_m10_testing_test.dart --reporter expanded
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita `.clamp(0, 50)` de `CalculadoraDescuento` y comprueba cómo falla la aserción `MEGA90` (esperaba `1000` centavos y devolvió `200`).
 
 ---
@@ -133,8 +131,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** quita el `overrideWithValue` y añade un `throw Exception('Fallo')` en el proveedor por defecto para observar cómo `catalogoAsyncProvider.future` propaga el fallo esperado.
 

@@ -60,8 +60,6 @@ No issues found! (ran in 1.8s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** intenta capturar un `ReceivePort` externo o un `Socket` dentro del closure de `Isolate.run` y comprueba el error inmediato en ejecución por objeto no transferible.
 
 ---
@@ -289,8 +287,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m15_isolates
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** pasa una cadena JSON corrupta (`'{invalido'`) a `parsearCatalogoEnSegundoPlano` y observa cómo la excepción `FormatException` se propaga limpiamente de vuelta al `Future` del isolate principal sin colgar la aplicación.
 

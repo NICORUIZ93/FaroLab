@@ -258,8 +258,6 @@ swift run -q 2>&1
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: vuelve a la versión de `insignia` con `return` dentro del `if`. Debes ver: `do not have matching underlying types`. Devuelve `@ViewBuilder`.
 
 **Si no ves eso:** `no such module 'SwiftUI'` → compila en macOS con Xcode instalado (`xcode-select -p` debe apuntar a Xcode). `'ImageRenderer' is only available in macOS 13.0 or newer` → revisa `platforms: [.macOS(.v14)]` en `Package.swift`. Si `file` no muestra nada, la imagen no se guardó: ejecuta `swift run -q` primero y revisa que el nombre sea `tarjeta.png`.
@@ -380,8 +378,6 @@ ModifiedContent<ModifiedContent<Text, _PaddingLayout>, _BackgroundStyleModifier<
 Se lee de adentro hacia afuera: el `Text`, envuelto por el margen, envuelto por el fondo. Es la forma literal del encadenamiento.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: en el Ejemplo 3 observa la tercera línea, la de la vista sin `.clipShape`. Debes ver: `sin recorte: esquina con color: true`, igual que «recorte y luego fondo»: solo recortar **después** del fondo redondea el color.
 
@@ -539,10 +535,7 @@ Sin `.lineLimit(1)` la fila larga **sí** cambia de tamaño respecto de la corta
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 3. Debes ver: las dos filas con **el mismo tamaño**.
-2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: la fila larga con una **altura mayor** que la corta. Vuelve a poner `.lineLimit(1)` y `.fixedSize()`.
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: la fila larga con una **altura mayor** que la corta. Vuelve a poner `.lineLimit(1)` y `.fixedSize()`.
 
 **Si no ves eso:** si las dos filas miden lo mismo en el Ejemplo 4, revisa que `Vistas.swift` tenga la versión **sin** `.lineLimit(1)`. Los números exactos de altura dependen de la fuente del sistema: lo que importa es la comparación entre la corta y la larga.
 
@@ -703,10 +696,7 @@ Un `#Preview` compila junto con el resto del código. En un proyecto de Xcode, e
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 3. Debes ver: el ancho 400 con **menos altura** que el ancho 200.
-2. Rompe y comprueba: en el Ejemplo 1 compara `LazyVStack` con `LazyVStack de 2000`. Debes ver: el **mismo** número de filas creadas, aunque la lista sea diez veces más larga.
+1. Rompe y comprueba: en el Ejemplo 1 compara `LazyVStack` con `LazyVStack de 2000`. Debes ver: el **mismo** número de filas creadas, aunque la lista sea diez veces más larga.
 
 **Si no ves eso:** si `LazyVStack` también crea todas las filas, confirma que la vista esté dentro de una `ScrollView` con altura limitada (`.frame(height:)`): sin límite de altura, «lo que cabe» es todo.
 

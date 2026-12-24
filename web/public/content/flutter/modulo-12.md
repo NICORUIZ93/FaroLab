@@ -73,8 +73,6 @@ No issues found! (ran in 1.8s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** escribe una función con `switch (estado)` omitiendo `PermisoDenegadoPermanente` y observa cómo `flutter analyze` reporta de inmediato un error de patrón no exhaustivo.
 
 ---
@@ -146,8 +144,6 @@ No issues found! (ran in 2.4s)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** elimina `userAgentPackageName` de `TileLayer` y comprueba en la vista o logs cómo OpenStreetMap rechaza las descargas de teselas en dispositivos reales.
 
@@ -378,8 +374,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m12_mapa_ws_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** corre `flutter run -d macos`, abre **Flutter DevTools → Network / Logging** y verifica el cierre ordenado de canales WebSocket tras navegar fuera de la pantalla o ejecutar **`R` (Hot Restart)**.
 2. **Rompe y comprueba · 2 min:** cambia `math.min(calculadoMs, techo.inMilliseconds)` por `calculadoMs` sin tope y verifica que el test falla en la sexta llamada esperando `32` segundos en vez de `30`.

@@ -131,13 +131,9 @@ export class App {
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Tu carrito está vacío».
-2. Copia el `app.html` del ejemplo 2 y toca «Agregar pan» una vez. Debes ver: el aviso desaparece y queda «Panes en el carrito: 1».
-3. Copia el ejemplo 3. Debes ver: «Encontrado: Almojábana».
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `@if cantidad() === 0 {`, y ejecuta `ng build`. Debes ver: varios `NG5002`, entre ellos `Incomplete block "if cantidad"`. Devuelve los paréntesis y compila.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `@if cantidad() === 0 {`, y ejecuta `ng build`. Debes ver: varios `NG5002`, entre ellos `Incomplete block "if cantidad"`. Devuelve los paréntesis y compila.
-
-**Si no ves eso:** la terminal marca un error en `} @else {` → el `@else` debe ir pegado a la llave que cierra el `@if`, en la misma línea. En el paso 2 la terminal dice que `update` no existe → escribiste `cantidad().update`; va sin paréntesis: `cantidad.update(n => n + 1)`.
+**Si no ves eso:** la terminal marca un error en `} @else {` → el `@else` debe ir pegado a la llave que cierra el `@if`, en la misma línea. En el ejemplo 2 la terminal dice que `update` no existe → escribiste `cantidad().update`; va sin paréntesis: `cantidad.update(n => n + 1)`.
 
 ### Tema 2: @else if · Básico · 15 min
 
@@ -227,12 +223,9 @@ Dice «Quedan pocas», no «Agotado»: 0 también es menor que 5 y ese caso va p
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Quedan pocas».
-2. Copia el ejemplo 2 (los casos al revés y el stock en 0). Debes ver: «Quedan pocas», no «Agotado»: el orden de las condiciones decide.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@elseif` (sin espacio) y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized block @elseif.` y `@else block can only be used after an @if or @else if block.` Devuelve el espacio y compila.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@elseif` (sin espacio) y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized block @elseif.` y `@else block can only be used after an @if or @else if block.` Devuelve el espacio y compila.
-
-**Si no ves eso:** en el paso 2 sale «Agotado» → no guardaste el `app.html` nuevo, o los casos siguen en el orden del ejemplo 1. Salen dos mensajes a la vez → escribiste dos `@if` separados en vez de `} @else if (…) {`.
+**Si no ves eso:** en el ejemplo 2 sale «Agotado» → no guardaste el `app.html` nuevo, o los casos siguen en el orden del ejemplo 1. Salen dos mensajes a la vez → escribiste dos `@if` separados en vez de `} @else if (…) {`.
 
 ### Tema 3: @for con track · Básico · 20 min
 
@@ -335,8 +328,6 @@ export class App {
 `interface Producto` describe la forma de cada objeto. `track producto.id` usa el id, que nunca se repite, para reconocer cada `<li>` si la lista cambia.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 (lista de textos) escribe `track pan.id` y ejecuta `ng build`. Debes ver: `TS2339: Property 'id' does not exist on type 'string'.` Un texto no tiene `id`; ese `track` sirve para la lista de objetos del ejemplo 2. Vuelve a `track pan` y compila.
 
@@ -450,13 +441,9 @@ Cada fila dice si su posición es par y cuántos hay en total.
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «1. Pan de bono», «2. Almojábana» y «3. Mantecada».
-2. Copia el ejemplo 2. Debes ver: «(el más vendido)» solo al lado de «1. Pan de bono».
-3. Copia el ejemplo 3. Debes ver: «0 de 3: Pan de bono (par)», «1 de 3: Almojábana (impar)» y «2 de 3: Mantecada (par)».
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega `<p>{{ $index }}</p>` después del `</ul>` y ejecuta `ng build`. Debes ver: `TS2339: Property '$index' does not exist on type 'App'.` Fuera del `@for`, `$index` no existe. Quita esa línea y compila.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega `<p>{{ $index }}</p>` después del `</ul>` y ejecuta `ng build`. Debes ver: `TS2339: Property '$index' does not exist on type 'App'.` Fuera del `@for`, `$index` no existe. Quita esa línea y compila.
-
-**Si no ves eso:** la numeración empieza en 0 en el paso 1 → falta el `+ 1` en `{{ $index + 1 }}`. En el paso 3 la terminal dice que `i` no existe → `let i = $index` debe ir dentro del paréntesis del `@for`, después de `track pan` y separado por punto y coma.
+**Si no ves eso:** la numeración empieza en 0 en el ejemplo 1 → falta el `+ 1` en `{{ $index + 1 }}`. En el ejemplo 3 la terminal dice que `i` no existe → `let i = $index` debe ir dentro del paréntesis del `@for`, después de `track pan` y separado por punto y coma.
 
 ### Tema 5: @empty · Básico · 10 min
 
@@ -539,8 +526,6 @@ Un botón agrega un pan al carrito.
 Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista dejó de estar vacía y el aviso desapareció.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@empty` por `@vacio` y ejecuta `ng build`. Debes ver: `NG5002: Unexpected character "EOF"` e `Invalid ICU message. Missing '}'.` Los nombres de los bloques son fijos y en inglés. Vuelve a `@empty` y compila.
 
@@ -662,13 +647,9 @@ El valor de cada `@case` va entre paréntesis y, si es texto, entre comillas: `@
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Lo estamos horneando».
-2. Copia el `app.html` del ejemplo 2. Toca «Recibido». Debes ver: «Recibimos tu pedido». Toca «Perdido». Debes ver: «Estado desconocido».
-3. Quita los paréntesis del `@case` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: @switch block can only contain @case and @default blocks`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@case ('Horneando')` (con mayúscula) y guarda. Debes ver: «Estado desconocido»: `'Horneando'` y `'horneando'` no son iguales y gana `@default`. No hay ningún error. Vuelve a la minúscula y aparece «Lo estamos horneando».
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `@case ('Horneando')` (con mayúscula) y guarda. Debes ver: «Estado desconocido»: `'Horneando'` y `'horneando'` no son iguales y gana `@default`. No hay ningún error. Vuelve a la minúscula y aparece «Lo estamos horneando».
-
-**Si no ves eso:** siempre sale «Estado desconocido» → el texto del `@case` no coincide letra por letra con el del signal (por ejemplo, `'Horneando'` con mayúscula). En el paso 2 la terminal muestra el mismo `NG5002` del ejemplo 3 → pusiste los botones dentro del `@switch`; van después de su llave de cierre.
+**Si no ves eso:** siempre sale «Estado desconocido» → el texto del `@case` no coincide letra por letra con el del signal (por ejemplo, `'Horneando'` con mayúscula). En el ejemplo 2 la terminal muestra el mismo `NG5002` del ejemplo 3 → pusiste los botones dentro del `@switch`; van después de su llave de cierre.
 
 ### Tema 7: El error más común · Básico · 10 min
 

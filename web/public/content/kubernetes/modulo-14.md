@@ -275,8 +275,8 @@ En un clúster de varios nodos, el drain termina solo: cada Pod desalojado arran
 #### Comprueba que funciona
 
 1. Cambia `minAvailable: 2` por `maxUnavailable: 1` y comprueba con `kubectl get pdb` que permite lo mismo.
-2. Ejecuta `kubectl get nodes` durante el drain del ejemplo 2: el nodo aparece `Ready,SchedulingDisabled`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con `minAvailable: 3` y 3 réplicas. Aplícalo: `ALLOWED DISRUPTIONS 0`, y un drain no puede desalojar ningún Pod. Un PDB demasiado estricto bloquea todo mantenimiento.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa con `minAvailable: 3` y 3 réplicas. Aplícalo: `ALLOWED DISRUPTIONS 0`, y un drain no puede desalojar ningún Pod. Un PDB demasiado estricto bloquea todo mantenimiento.
 
 **Si no ves eso:** si después del ejemplo 2 tu nodo sigue `SchedulingDisabled`, ejecuta `kubectl uncordon` con su nombre: un nodo acordonado no recibe Pods nuevos.
 
@@ -587,9 +587,9 @@ Con un solo dominio no hay diferencia posible: las tres caben. Con tres nodos, `
 
 #### Comprueba que funciona
 
-1. En el ejemplo 1, escala a 1 réplica (`kubectl scale deployment separadas --replicas=1`) y comprueba que ya no hay Pods `Pending`.
-2. Lee las etiquetas de topología de tu nodo: `kubectl get node $nodo --show-labels | tr ',' '\n' | grep -E 'hostname|zone'`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si en `topologySpreadConstraints` usas una `topologyKey` que tu nodo no tiene, como `topology.kubernetes.io/zone` en un clúster local. Aplícalo: los Pods quedan `Pending`, porque con `DoNotSchedule` un nodo sin esa etiqueta no cuenta como dominio. Revisa las etiquetas antes de exigir zonas.
+1. Lee las etiquetas de topología de tu nodo: `kubectl get node $nodo --show-labels | tr ',' '\n' | grep -E 'hostname|zone'`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si en `topologySpreadConstraints` usas una `topologyKey` que tu nodo no tiene, como `topology.kubernetes.io/zone` en un clúster local. Aplícalo: los Pods quedan `Pending`, porque con `DoNotSchedule` un nodo sin esa etiqueta no cuenta como dominio. Revisa las etiquetas antes de exigir zonas.
 
 **Si no ves eso:** si en el ejemplo 1 corren las 3 réplicas, tu clúster tiene varios nodos: la regla las separó una por nodo, que es justo su propósito.
 

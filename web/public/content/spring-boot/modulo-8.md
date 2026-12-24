@@ -55,8 +55,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Manda el `POST /pedidos` de Ana Gómez del Ejemplo 1 y mira la terminal de `bootRun`. Debes ver: en la respuesta, `"estado":"CREADO"`; en el log, `: Pedido creado` y debajo `SMS desde 00000 para Ana Gómez: recibimos tu pedido 12` (con tu número).
 
 **Si no ves eso:** el log dice `Pedido 7 creado para Ana Gómez` → tu `PedidoService` quedó en el ejemplo 1 del tema 6 del capítulo 7; usa la versión con `addKeyValue`. El log sale en JSON → la variable `LOGGING_STRUCTURED_FORMAT_CONSOLE` sigue en esa terminal; abre una nueva.
@@ -196,8 +194,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando el método termina, la confirma. Todo eso pasa sin que `crear` lo sepa.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra `MostrarProxies.java`, agrega el log `DEBUG` a `application.yml`, reinicia y crea un pedido. Debes ver: `Creating new transaction with name [co.reparto.api.pedido.PedidoService.crear]`, luego `Initiating transaction commit` y `Committing JPA transaction`.
 
@@ -782,8 +778,6 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
 ### Tema 5: @TransactionalEventListener · Intermedio · 15 min
@@ -921,8 +915,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 Primero `Committing JPA transaction` y después los dos SMS. El listener esperó a que los dos pedidos estuvieran guardados de verdad.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
 
@@ -1130,8 +1122,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sube en uno. Cambiar el intervalo ya no exige compilar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Pon `@EnableScheduling` en la clase principal, agrega `countByEstado` y `RevisionPedidos`, arranca y espera 20 segundos. Debes ver: `Pedidos sin asignar: 18` (con tu número) cada 10 segundos, en el hilo `scheduling-1`.
 
@@ -1432,10 +1422,7 @@ BUILD SUCCESSFUL in 8s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
-2. Ejecuta `./gradlew test --tests PedidoControllerTest`. Debes ver: `6 tests completed, 6 failed` con `No qualifying bean of type 'co.reparto.api.pedido.PedidoLoteService'`; agrega el mock del Ejemplo 3, repite y debes ver `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
 

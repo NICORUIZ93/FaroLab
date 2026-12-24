@@ -151,9 +151,7 @@ La versión insegura revela el archivo, la línea y el motor de base de datos. C
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Las dos respuestas deben ser iguales.
-2. Ejecuta el Ejemplo 2. Solo la primera versión debe mostrar detalles internos.
-3. Recorre la tabla con una aplicación tuya y escribe, por categoría, qué prueba harías. Las que no sepas contestar son por donde conviene empezar.
+1. Recorre la tabla con una aplicación tuya y escribe, por categoría, qué prueba harías. Las que no sepas contestar son por donde conviene empezar.
 
 **Si no ves eso:** si `curl` no conecta, arranca `api.py` sin `> /dev/null` para leer el error.
 
@@ -244,10 +242,7 @@ La **matriz de permisos** prueba lo permitido y lo prohibido. Se corre en cada c
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. La insegura falla en tres combinaciones.
-2. Rompe y comprueba: en la versión segura cambia `dueno = ?` por `dueno <> ?`, reinicia y audita. Fallan las seis: la prueba detecta también que nadie vea lo suyo. Restaura el valor.
+1. Rompe y comprueba: en la versión segura cambia `dueno = ?` por `dueno <> ?`, reinicia y audita. Fallan las seis: la prueba detecta también que nadie vea lo suyo. Restaura el valor.
 
 **Si no ves eso:** si todo da 401, revisa la cabecera `Authorization`.
 
@@ -311,9 +306,7 @@ En la primera, el navegador recibe una etiqueta `<script>` y la ejecuta con la s
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La insegura debe devolver tres facturas y la segura, `[]`.
-2. Ejecuta el Ejemplo 2. Compara las dos etiquetas y la cabecera CSP.
-3. Rompe y comprueba: en la versión segura quita `html.escape(...)` y deja solo la política CSP. El script vuelve a la página, pero el navegador se niega a ejecutarlo. Esa es la utilidad de tener dos capas. Restaura el valor.
+1. Rompe y comprueba: en la versión segura quita `html.escape(...)` y deja solo la política CSP. El script vuelve a la página, pero el navegador se niega a ejecutarlo. Esa es la utilidad de tener dos capas. Restaura el valor.
 
 **Si no ves eso:** usa `--data-urlencode` como en el ejemplo; sin él, `curl` corta el texto en el primer espacio.
 
@@ -453,9 +446,7 @@ PASA  A10 ante un fallo, no aprueba
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver el aviso de huellas y, sin ellas, un IVA de 910.
-2. Ejecuta el Ejemplo 3. La insegura falla en las cinco y la segura las pasa.
-3. Rompe y comprueba: en la versión segura cambia `aprobado = not SEGURA` por `aprobado = True`, reinicia y corre la prueba. Solo cae A10. Restaura el valor.
+1. Rompe y comprueba: en la versión segura cambia `aprobado = not SEGURA` por `aprobado = True`, reinicia y corre la prueba. Solo cae A10. Restaura el valor.
 
 **Si no ves eso:** si `pip` dice que no encuentra el paquete, `suministro.sh` no terminó: ejecútalo solo y lee el error.
 

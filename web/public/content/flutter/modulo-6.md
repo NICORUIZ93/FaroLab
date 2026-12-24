@@ -66,8 +66,6 @@ No issues found! (ran in 4.0s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `test/aurora_m6_dio_test.dart`, reduce `receiveTimeout` a `10 ms` frente a un `HttpServer` que demora `250 ms` y confirma el salto automático a `ErrorRed`.
 
 ---
@@ -383,8 +381,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
 2. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.

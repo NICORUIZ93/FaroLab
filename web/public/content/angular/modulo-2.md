@@ -6,7 +6,9 @@
 
 **Sigues con:** [Módulo 3: Angular CLI y estructura del workspace standalone](/curso/angular/3).
 
-**Para practicar:** en una carpeta nueva abierta en VS Code, ejecuta `npm init -y` y luego `npm install typescript`. Escribe cada ejemplo completo en `ejemplo.ts` y usa el comando que muestra su terminal: `node ejemplo.ts` lo ejecuta (Node 22.18 o más nuevo quita los tipos solo) y `npx tsc --noEmit ejemplo.ts` revisa los tipos sin ejecutar. Si `tsc` no imprime nada, no hay errores.
+**Para practicar:** crea una carpeta nueva, ábrela en VS Code y ejecuta en su terminal `npm init -y` y luego `npm install typescript`.
+
+El primer comando crea `package.json`, la ficha del proyecto donde npm anota lo que instalas. El segundo descarga TypeScript en esa carpeta. `npx` ejecuta un programa instalado así, como `tsc`. Escribe cada ejemplo completo en `ejemplo.ts` y usa el comando que muestra su terminal: `node ejemplo.ts` lo ejecuta (Node 22.18 o más nuevo quita los tipos solo) y `npx tsc --noEmit ejemplo.ts` revisa los tipos sin ejecutar. Si `tsc` no imprime nada, no hay errores.
 
 ## Aprende construyendo
 
@@ -82,11 +84,7 @@ Sale el mismo error: TypeScript dedujo `number` del 2500. Por eso en Angular cas
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda el ejemplo 3 (sin `: number`) y repite `npx tsc --noEmit ejemplo.ts`. Debes ver: el mismo `TS2322`: la inferencia dedujo `number`.
-
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `true` por `'sí'` (deja `: boolean`) y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2322: Type 'string' is not assignable to type 'boolean'.` Vuelve a `true` y `tsc` no imprime nada.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `true` por `'sí'` (deja `: boolean`) y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2322: Type 'string' is not assignable to type 'boolean'.` Vuelve a `true` y `tsc` no imprime nada.
 
 **Si no ves eso:** `node ejemplo.ts` dice que no conoce la extensión `.ts` → tu Node es anterior a 22.18; actualízalo con la LTS de nodejs.org. `npx` responde que ese no es el `tsc` que buscas → TypeScript no está instalado en esta carpeta; ejecuta `npm install typescript` en ella.
 
@@ -172,13 +170,9 @@ Funciona igual. Fíjate en el `=` después del nombre: `type` le pone nombre a u
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `Pan de bono 2500`.
-2. Guarda el ejemplo 2 (sin precio) y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2741: Property 'precio' is missing`.
-3. Guarda el ejemplo 3, el de `type`, y ejecuta `node ejemplo.ts`. Debes ver: otra vez `Pan de bono 2500`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega `peso: 1` al objeto: `{ nombre: 'Pan de bono', precio: 2500, peso: 1 }`, y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2353: Object literal may only specify known properties, and 'peso' does not exist in type 'Producto'.` También sobra lo que no está en la interfaz. Quita `peso` y `tsc` queda en silencio.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega `peso: 1` al objeto: `{ nombre: 'Pan de bono', precio: 2500, peso: 1 }`, y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2353: Object literal may only specify known properties, and 'peso' does not exist in type 'Producto'.` También sobra lo que no está en la interfaz. Quita `peso` y `tsc` queda en silencio.
-
-**Si no ves eso:** en el paso 2 `tsc` no imprime nada → la variable no tiene el tipo; revisa que diga `const pan: Producto`. En el paso 3 sale un error de sintaxis → falta el `=` en `type Producto = {`; `interface` no lo lleva, `type` sí.
+**Si no ves eso:** en el ejemplo 2 `tsc` no imprime nada → la variable no tiene el tipo; revisa que diga `const pan: Producto`. En el ejemplo 3 sale un error de sintaxis → falta el `=` en `type Producto = {`; `interface` no lo lleva, `type` sí.
 
 ### Tema 3: Tipos unión y tipos literales · Básico · 15 min
 
@@ -261,13 +255,9 @@ Hola, Ana
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `horneando`.
-2. Guarda el ejemplo 2 y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2820` terminado en `Did you mean '"horneando"'?`.
-3. Guarda el ejemplo 3 y ejecuta `node ejemplo.ts`. Debes ver: `Hola, invitado` y debajo `Hola, Ana`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 cambia la última llamada por `saludar(undefined)` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'undefined' is not assignable to parameter of type 'string | null'.` La unión solo admite texto o `null`. Vuelve a `saludar('Ana')` y no hay errores.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 cambia la última llamada por `saludar(undefined)` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'undefined' is not assignable to parameter of type 'string | null'.` La unión solo admite texto o `null`. Vuelve a `saludar('Ana')` y no hay errores.
-
-**Si no ves eso:** en el paso 2 `tsc` no da error → ejecutaste `node` en vez de `npx tsc --noEmit`; `node` borra los tipos sin revisarlos. Lo mismo vale para todo el capítulo: los errores de tipo solo los muestra `tsc`.
+**Si no ves eso:** en el ejemplo 2 `tsc` no da error → ejecutaste `node` en vez de `npx tsc --noEmit`; `node` borra los tipos sin revisarlos. Lo mismo vale para todo el capítulo: los errores de tipo solo los muestra `tsc`.
 
 ### Tema 4: Clases · Básico · 20 min
 
@@ -370,13 +360,9 @@ $ node ejemplo.ts
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `[ 'Pan de bono', 'Almojábana' ]`.
-2. Guarda el ejemplo 2 y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2341: Property 'items' is private and only accessible within class 'Carrito'.`
-3. Guarda el ejemplo 3 y ejecuta los dos comandos. Debes ver: `tsc` sin nada y `node` con `2`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `carrito.agregar('Almojábana')` por `carrito.agregar(2500)` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.` Vuelve al texto y `tsc` no imprime nada.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `carrito.agregar('Almojábana')` por `carrito.agregar(2500)` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.` Vuelve al texto y `tsc` no imprime nada.
-
-**Si no ves eso:** sale `items is not defined` → escribiste `items.push` sin `this.`; dentro de la clase sus datos se leen con `this`. En el paso 3 `tsc` sigue con `TS2341` → todavía tienes una línea `carrito.items…` afuera de la clase; bórrala y usa `cantidad()`.
+**Si no ves eso:** sale `items is not defined` → escribiste `items.push` sin `this.`; dentro de la clase sus datos se leen con `this`. En el ejemplo 3 `tsc` sigue con `TS2341` → todavía tienes una línea `carrito.items…` afuera de la clase; bórrala y usa `cantidad()`.
 
 ### Tema 5: Genéricos · Intermedio · 20 min
 
@@ -466,13 +452,9 @@ $ node ejemplo.ts
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `2500` y debajo `Pan de bono`.
-2. Guarda el ejemplo 2 y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2322: Type 'string' is not assignable to type 'number'.`: `T` quedó en `string`.
-3. Guarda el ejemplo 3 y ejecuta `node ejemplo.ts`. Debes ver: `2`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 agrega `caja.agregar(3000);` debajo de las otras dos llamadas y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.` La caja se creó para textos. Borra esa línea y `tsc` queda en silencio.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 agrega `caja.agregar(3000);` debajo de las otras dos llamadas y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.` La caja se creó para textos. Borra esa línea y `tsc` queda en silencio.
-
-**Si no ves eso:** sale un error de sintaxis en la línea de `primero` → falta `<T>` antes de los paréntesis o quedó en otro lugar: `<T>(lista: T[]): T =>`. En el paso 3 `T` no existe → la clase debe declararlo junto al nombre: `class Caja<T>`.
+**Si no ves eso:** sale un error de sintaxis en la línea de `primero` → falta `<T>` antes de los paréntesis o quedó en otro lugar: `<T>(lista: T[]): T =>`. En el ejemplo 3 `T` no existe → la clase debe declararlo junto al nombre: `class Caja<T>`.
 
 ### Tema 6: Tipos utilitarios: Partial, Pick, Omit y Record · Intermedio · 20 min
 
@@ -557,13 +539,9 @@ ejemplo.ts(3,7): error TS2741: Property 'mantecada' is missing in type '{ pandeb
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `{ id: 1, nombre: 'Pan de bono', precio: 2700 }`.
-2. Guarda el ejemplo 2 y ejecuta `node ejemplo.ts`. Debes ver: `{ nombre: 'Mantecada', precio: 3000 }`.
-3. Guarda el ejemplo 3 y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2741: Property 'mantecada' is missing`. Agrega `mantecada: 6`, guarda y repite: `tsc` no debe imprimir nada.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 agrega `id: 4` al objeto `nuevo` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'Omit<Producto, "id">'.` Quita `id: 4` y no hay errores.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 2 agrega `id: 4` al objeto `nuevo` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'Omit<Producto, "id">'.` Quita `id: 4` y no hay errores.
-
-**Si no ves eso:** en el paso 1 el precio sigue en 2500 → el orden del spread está al revés; los cambios van al final: `{ ...p, ...cambios }`. En el paso 3 el error persiste → la clave está mal escrita (por ejemplo `Mantecada` con mayúscula); debe ser igual a la del tipo `Pan`.
+**Si no ves eso:** en el ejemplo 1 el precio sigue en 2500 → el orden del spread está al revés; los cambios van al final: `{ ...p, ...cambios }`. En el ejemplo 3 el error persiste → la clave está mal escrita (por ejemplo `Mantecada` con mayúscula); debe ser igual a la del tipo `Pan`.
 
 ### Tema 7: Decoradores · Intermedio · 15 min
 
@@ -627,12 +605,9 @@ Saludo se dibuja en <app-saludo>
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1, ejecuta `npx tsc --target es2022 ejemplo.ts` y luego `node ejemplo.js`. Debes ver: `Registrada: Carrito`.
-2. Haz lo mismo con el ejemplo 2. Debes ver: `Saludo se dibuja en <app-saludo>`.
+1. **Rompe y comprueba · 2 min:** compila el ejemplo 1 con `npx tsc --target es2022 --experimentalDecorators ejemplo.ts`. Debes ver: `error TS1238: Unable to resolve signature of class decorator when called as an expression.` y `The runtime will invoke the decorator with 1 arguments, but the decorator expects 2.` Esa opción usa los decoradores antiguos, que reciben un solo argumento; los proyectos de Angular la tienen activa en `tsconfig.json`, por eso Angular trae sus propios decoradores listos. Compila otra vez sin la opción y funciona.
 
-3. **Rompe y comprueba · 2 min:** compila el ejemplo 1 con `npx tsc --target es2022 --experimentalDecorators ejemplo.ts`. Debes ver: `error TS1238: Unable to resolve signature of class decorator when called as an expression.` y `The runtime will invoke the decorator with 1 arguments, but the decorator expects 2.` Esa opción usa los decoradores antiguos, que reciben un solo argumento; los proyectos de Angular la tienen activa en `tsconfig.json`, por eso Angular trae sus propios decoradores listos. Compila otra vez sin la opción y funciona.
-
-**Si no ves eso:** ejecutaste `node ejemplo.ts` y sale un error de sintaxis en el `@` → Node no ejecuta decoradores; primero `tsc` y después `node ejemplo.js` (con `.js`). Sale la salida del ejemplo 1 en el paso 2 → no volviste a correr `tsc`, así que `ejemplo.js` es el viejo.
+**Si no ves eso:** ejecutaste `node ejemplo.ts` y sale un error de sintaxis en el `@` → Node no ejecuta decoradores; primero `tsc` y después `node ejemplo.js` (con `.js`). Sale la salida del ejemplo 1 en el ejemplo 2 → no volviste a correr `tsc`, así que `ejemplo.js` es el viejo.
 
 ### Tema 8: async/await con tipos: Promise<T> · Intermedio · 15 min
 
@@ -745,13 +720,9 @@ Horneando…
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.ts`. Debes ver: `2 Pan de bono`.
-2. Guarda el ejemplo 2 y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2551: Property 'nombr' does not exist on type 'Producto'. Did you mean 'nombre'?`
-3. Guarda el ejemplo 3 y ejecuta `node ejemplo.ts`. Debes ver: `Horneando…` y, un segundo después, `¡Listo!`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita el `await` de `const lista = await pedirProductos();` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2339: Property 'length' does not exist on type 'Promise<Producto[]>'.` Sin `await`, `lista` es la promesa, no la lista. Vuelve a poner `await` y no hay errores.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita el `await` de `const lista = await pedirProductos();` y ejecuta `npx tsc --noEmit ejemplo.ts`. Debes ver: `error TS2339: Property 'length' does not exist on type 'Promise<Producto[]>'.` Sin `await`, `lista` es la promesa, no la lista. Vuelve a poner `await` y no hay errores.
-
-**Si no ves eso:** en el paso 1 sale `Cannot read properties of undefined (reading 'nombre')` → falta el `await` antes de `pedirProductos()`. En el paso 3 los dos mensajes salen a la vez → falta el `await` antes de `esperar(1000)`.
+**Si no ves eso:** en el ejemplo 1 sale `Cannot read properties of undefined (reading 'nombre')` → falta el `await` antes de `pedirProductos()`. En el ejemplo 3 los dos mensajes salen a la vez → falta el `await` antes de `esperar(1000)`.
 
 ## Autoevaluación del capítulo
 

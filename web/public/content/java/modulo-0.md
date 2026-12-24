@@ -68,8 +68,6 @@ Hola, bienvenido a Tienda Aurora
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `java --version` y `javac --version` en tu terminal. **Debes ver:** versión `25` (o `21+`) sin mensajes de comando no encontrado.
 2. **Si no ves eso:** cierra y vuelve a abrir la terminal tras instalar Temurin para recargar la variable `PATH`.
 
@@ -119,8 +117,6 @@ Total: 4470 centavos | Envío gratis: true
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `cantidad = 2;` y vuelve a compilar y ejecutar. **Debes ver:** `Total: 2980 centavos | Envío gratis: false`.
 2. **Si no ves eso:** recuerda volver a ejecutar `javac Variables.java` después de cada edición antes de correr `java Variables`.
@@ -173,8 +169,6 @@ Texto limpio: [CAFÉ] | ¿Igual a CAFÉ?: true
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que el archivo esté guardado en codificación UTF-8 para conservar tildes como `É`.
 
@@ -236,8 +230,6 @@ Zona: SUR | Envío: 500 | Total: 4700
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `subtotal = 5500L;` y re-ejecuta. **Debes ver:** `Envío: 0 | Total: 5500`.
 2. **Si no ves eso:** revisa que la rama `default -> 800L;` termine con punto y coma después de la llave de cierre `};` del `switch`.
@@ -305,8 +297,6 @@ Total con 10% dto: $44.82
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega un cuarto precio `1020L` al arreglo `precios` y vuelve a ejecutar sin tocar ningún método. **Debes ver:** `Subtotal: $60.00` y `Total con 10% dto: $54.00`.
 2. **Si no ves eso:** revisa que `precios` use el sufijo `L` en los literales `long`.
 
@@ -356,8 +346,6 @@ Copia modificada: [MODIFICADO, Taza Pro, Filtro V60]
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Comprueba que la última posición válida de un arreglo de 3 elementos es el índice `2` (`originales.length - 1`).
 2. **Si no ves eso:** confirma el `import java.util.Arrays;` en la primera línea del archivo.

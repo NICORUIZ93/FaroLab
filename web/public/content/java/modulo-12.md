@@ -53,8 +53,6 @@ Builder válido: ConfiguracionEnvio[destino=Bogotá, timeoutMs=800, reintentos=3
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Verifica que `.timeoutMs(-100).build()` lanza `IllegalStateException` antes de construir el objeto, mientras `.timeoutMs(800).reintentos(3).build()` imprime el objeto completo.
 2. **Rompe y comprueba · 2 min:** pasa `.reintentos(9).build()` y verifica cómo `build()` detiene la creación con el mensaje exacto `reintentos debe estar entre 0 y 5, recibido=9`.
 
@@ -200,8 +198,6 @@ Decorator con IVA: 1511
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** si sacas `CotizadorBase` a su propio archivo `CotizadorBase.java` en un paquete `com.aurora.interno` sin `public`, verifica cómo `javac` impide instanciarla desde fuera del paquete mientras `CotizadorPrecio.base()` funciona.
 
@@ -389,8 +385,6 @@ Decorator con IVA: 1511
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Invoca `cadena.calcularPesos(1000L)` desde `main` y verifica la advertencia `[removal] calcularPesos(long) in CotizadorPrecio has been deprecated and marked for removal`.
 2. **Rompe y comprueba · 2 min:** quita la palabra `default` delante de `calcularConIva(...)` en `CotizadorPrecio`, intenta compilar y observa cómo fallan `CotizadorBase`, `CotizadorConRedondeo` y `CotizadorConAuditoria` al instante. Restaura `default`.

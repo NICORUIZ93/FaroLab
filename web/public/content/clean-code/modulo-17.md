@@ -47,8 +47,6 @@ Dos archivos de prueba, los dos en `adapters`. Ni una regla del negocio está pr
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En el proyecto de tres módulos del capítulo 16 ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si `laWebSoloUsaPuertosDeEntrada` sale en `FAILED`, el controlador quedó pidiendo `PedidoService` del ejemplo 2 del tema 4 del capítulo 16 → vuelve a `ConsultarPedidoUseCase`. Si `find` no lista nada, la terminal no está en la raíz `reparto`, donde está `settings.gradle`.
@@ -254,8 +252,6 @@ Cinco pruebas fallan y dicen qué esperaban y qué recibieron. Vuelve a `1_500` 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `DineroTest.java` por el del ejemplo 2, agrega `PedidoTest.java` y ejecuta. Debes ver: once líneas en `PASSED`, entre ellas `[4] "50", "81000" PASSED` y `noSeEntregaUnPedidoSinConductor() PASSED`.
 
 **Si no ves eso:** si `:domain:test` no ejecuta ninguna prueba, las guardaste en `domain/src/main/java` en vez de `domain/src/test/java`. Si sale `package org.junit.jupiter.params does not exist`, a `domain/build.gradle` le falta `junit-jupiter` completo, que trae las pruebas parametrizadas.
@@ -406,8 +402,6 @@ BUILD SUCCESSFUL in 21s
 Ni Spring ni Mockito: solo `new`. `entregarAvisaAlCliente` recorre el ciclo completo y revisa el texto exacto del aviso. Esto es posible porque `PedidoService` recibe sus puertos por el constructor.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre `PedidoServiceTest.java` y busca en `entregarAvisaAlCliente` las dos aserciones del final. Debes ver: una que revisa `EstadoPedido.ENTREGADO` y otra que revisa `notificador.enviados`, el texto exacto del aviso. La prueba usa solo `new`, sin Spring ni Mockito.
 
@@ -695,8 +689,6 @@ Sin `em.clear()`, `buscar` devolvería el objeto que JPA ya tenía en memoria y 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Abre la prueba y busca la línea `em.clear()`. Debes ver: que está antes de llamar a `buscar`, y que después vienen las aserciones sobre `leido.estado()`, `leido.destino()` y `leido.conductor()`. Sin ese `clear`, la prueba no pasaría por el mapeo de la tabla.
 
 **Si no ves eso:** si el compilador dice que `PedidoPersistenceAdapter` no es pública y no se puede usar, la prueba quedó en otro paquete → debe estar en `co.reparto.pedidos.adapter.out.persistence`, igual que el adaptador. Si falla en `leido.conductor()` con `null`, `aEntidad` o `aDominio` no copian el conductor en el mapeo.
@@ -787,8 +779,6 @@ BUILD SUCCESSFUL in 41s
 La primera prueba falla si cambian la URL, el método o el JSON. La segunda muestra qué recibe quien llama al adaptador cuando el servicio de mensajes responde `500`: una `HttpServerErrorException`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre la prueba y busca `siElServicioFallaLanzaUnaExcepcionHttp`. Debes ver: `assertThatThrownBy(() -> notificador.avisar(pedido, "Tu pedido fue entregado"))` y, unas líneas más abajo, `.isInstanceOf(HttpServerErrorException.class)`: eso es lo que recibe quien llama al adaptador cuando el servicio responde `500`.
 
@@ -974,8 +964,6 @@ $ ./gradlew :adapters:test --tests '*PedidoPostgresTest' -i
 Testcontainers encontró Docker, arrancó Ryuk (el contenedor que limpia al final), creó el contenedor de `postgres:17-alpine` y le entregó a Spring su URL. Al terminar la prueba, los contenedores se borran solos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `docker info`. Debes ver: que responde con la información del servidor de Docker, sin error de conexión.
 2. Ejecuta el mismo comando con `-i` al final. Debes ver: `Found Docker environment`, `Creating container for image: postgres:17-alpine` y `Container is started (JDBC URL: jdbc:postgresql://localhost:...`.

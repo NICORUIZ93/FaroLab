@@ -60,8 +60,6 @@ Timeout controlado (150 ms): HttpTimeoutException
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Arranca `ServidorAuroraHttp` y ejecuta `ClienteAuroraHttp`.
 2. **Rompe y comprueba · 2 min:** sube temporalmente el timeout de `lentoReq` a `Duration.ofSeconds(2)`, vuelve a ejecutar `ClienteAuroraHttp` y observa cómo ahora espera los `600 ms` completos y responde `200`. Restaura `Duration.ofMillis(150)`.
 
@@ -115,8 +113,6 @@ POST /api/pedidos -> status=201, body={"estado":"CREADO","recibido":{"sku":"CAF-
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Revisa cómo `ServidorAuroraHttp` leyó el cuerpo JSON exacto `{"sku":"CAF-001","cantidad":2}` y lo devolvió envuelto.
 2. **Rompe y comprueba · 2 min:** cambia temporalmente `.POST(...)` por `.GET()` apuntando a `/api/pedidos`, ejecuta `ClienteAuroraHttp` y observa que el cliente recibe `405` sin lanzar excepción por sí solo; confirma por qué debes revisar `statusCode()`. Restaura `.POST(...)`.
@@ -220,8 +216,6 @@ java ClienteAuroraHttp
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Apunta `1` de esas 3 peticiones paralelas a `/api/lento` (con captura de `HttpTimeoutException` devolviendo `504`) y comprueba que las otras 2 responden `200` igualmente.
 2. **Rompe y comprueba · 2 min:** detén `ServidorAuroraHttp` antes de lanzar `ClienteAuroraHttp` y observa cómo `connectTimeout` / `ConnectException` corta las peticiones limpiamente devolviendo error inmediato.
@@ -337,8 +331,6 @@ Content-length: 61
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** pasa `"café"` con tilde modificando `body` para enviar `texto.length()` en lugar de `body.length` (longitud en caracteres en vez de bytes UTF-8) y observa cómo `curl` corta el último carácter por desacuerdo en `Content-Length`. Restaura `body.length`.
 

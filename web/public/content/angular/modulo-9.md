@@ -123,8 +123,6 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `producto.ts` escribe `ngOnInt()` (sin la i) y ejecuta `ng build`. Debes ver: `TS2420: Class 'Producto' incorrectly implements interface 'OnInit'.` Gracias a `implements OnInit`, el error de escritura sale al compilar. Corrige el nombre y compila.
 
 **Si no ves eso:** la consola no muestra nada → estás en otra pestaña de F12; abre **Console**. Sale la página pero nunca el `Listo` → escribiste mal el método (por ejemplo `ngOninit`); con `implements OnInit` la terminal te marca el nombre equivocado.
@@ -295,13 +293,9 @@ La consola muestra `Quedan 59`, `Quedan 58`, `Oferta cerrada` y no cuenta más. 
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng g c oferta`, copia los archivos del ejemplo 1 y toca «Cerrar oferta». Debes ver: la oferta desaparece y la consola dice `Oferta cerrada`.
-2. Copia el `oferta.ts` y el `oferta.html` del ejemplo 2, recarga y espera 2 segundos. Debes ver: «Almojábana a 2000. Quedan 58 segundos». Toca «Cerrar oferta»: la consola sigue con `Quedan 57`, `Quedan 56`… Esa es la fuga.
-3. Copia el `oferta.ts` del ejemplo 3, recarga, espera 2 segundos y cierra. Debes ver: `Quedan 59`, `Quedan 58`, `Oferta cerrada` y nada más.
+1. **Rompe y comprueba · 2 min:** en el `oferta.ts` del ejemplo 1 quita `implements OnDestroy` (deja el método) y toca «Cerrar oferta». Debes ver: en la consola, `Oferta cerrada`, igual que antes: Angular llama `ngOnDestroy` por su nombre. Si además escribieras mal el nombre, nadie te avisaría; por eso conviene dejar `implements OnDestroy`.
 
-4. **Rompe y comprueba · 2 min:** en el `oferta.ts` del ejemplo 1 quita `implements OnDestroy` (deja el método) y toca «Cerrar oferta». Debes ver: en la consola, `Oferta cerrada`, igual que antes: Angular llama `ngOnDestroy` por su nombre. Si además escribieras mal el nombre, nadie te avisaría; por eso conviene dejar `implements OnDestroy`.
-
-**Si no ves eso:** la consola sigue contando en el paso 3 → falta `clearInterval(this.reloj)` en `ngOnDestroy`, o no guardas el número: debe ser `this.reloj = setInterval(…)`. Sigue contando aunque cerraste la oferta y el `ngOnDestroy` está bien → es el reloj del paso 2, que nadie detuvo; recarga con F5 y repite.
+**Si no ves eso:** la consola sigue contando en el ejemplo 3 → falta `clearInterval(this.reloj)` en `ngOnDestroy`, o no guardas el número: debe ser `this.reloj = setInterval(…)`. Sigue contando aunque cerraste la oferta y el `ngOnDestroy` está bien → es el reloj en el ejemplo 2, que nadie detuvo; recarga con F5 y repite.
 
 ### Tema 3: DestroyRef · Intermedio · 15 min
 
@@ -431,13 +425,9 @@ export class Oferta implements OnInit {
 
 #### Comprueba que funciona
 
-1. Copia el `oferta.ts` del ejemplo 1, espera 2 segundos y toca «Cerrar oferta». Debes ver: `Quedan 59`, `Quedan 58` y `Oferta cerrada`, y la cuenta se detiene.
-2. Copia el ejemplo 2 y repite. Debes ver: `Quedan 59` y `Quedan 58`, y no cuenta más.
-3. Mueve el código a `ngOnInit` como en el ejemplo 3 y recarga. Debes ver: el reloj no arranca y la consola dice `NG0203: takeUntilDestroyed() can only be used within an injection context`. Vuelve al constructor y el reloj cuenta otra vez.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita `.pipe(takeUntilDestroyed())`, abre la página, toca «Cerrar oferta» al segundo y medio y mira la consola. Debes ver: `Quedan 58` y `Quedan 57` después de cerrar: el reloj sigue aunque la oferta ya no esté. Vuelve a poner el `pipe` y el conteo se detiene al cerrar.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita `.pipe(takeUntilDestroyed())`, abre la página, toca «Cerrar oferta» al segundo y medio y mira la consola. Debes ver: `Quedan 58` y `Quedan 57` después de cerrar: el reloj sigue aunque la oferta ya no esté. Vuelve a poner el `pipe` y el conteo se detiene al cerrar.
-
-**Si no ves eso:** la terminal no encuentra `takeUntilDestroyed` → la ruta del `import` es `'@angular/core/rxjs-interop'`, no `'@angular/core'`. En el paso 2 el reloj nunca arranca → falta el `.subscribe(…)` al final; sin él, `interval` no hace nada.
+**Si no ves eso:** la terminal no encuentra `takeUntilDestroyed` → la ruta del `import` es `'@angular/core/rxjs-interop'`, no `'@angular/core'`. En el ejemplo 2 el reloj nunca arranca → falta el `.subscribe(…)` al final; sin él, `interval` no hace nada.
 
 ### Tema 4: afterNextRender y afterEveryRender · Intermedio · 15 min
 
@@ -564,13 +554,9 @@ Cuando corre el constructor, el `<input>` todavía no existe. Se arregla volvien
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y recarga la página. Debes ver: el cursor parpadeando dentro de «Buscar pan»; escribe sin hacer clic y las letras entran ahí.
-2. Copia el ejemplo 2 y toca «Agregar» dos veces. Debes ver: «En el carrito: 2» y en la consola `Dibujada con 0`, `Dibujada con 1` y `Dibujada con 2`.
-3. Quita `afterNextRender` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `` NG8118: `buscador` is a required `viewChild` and does not have a value in this context. ``
+1. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#buscador` del input y abre la página. Debes ver: la página no se dibuja y en la consola aparece `NG0951` (falta el resultado de una consulta obligatoria). Vuelve a poner `#buscador` y el cursor aparece en el campo.
 
-4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#buscador` del input y abre la página. Debes ver: la página no se dibuja y en la consola aparece `NG0951` (falta el resultado de una consulta obligatoria). Vuelve a poner `#buscador` y el cursor aparece en el campo.
-
-**Si no ves eso:** en el paso 1 el cursor no aparece → el nombre de `#buscador` no coincide con el de `viewChild.required('buscador')`, o hiciste clic en la barra de direcciones después de recargar. En el paso 2 sale una sola línea → usaste `afterNextRender`, que corre una vez; aquí va `afterEveryRender`.
+**Si no ves eso:** en el ejemplo 1 el cursor no aparece → el nombre de `#buscador` no coincide con el de `viewChild.required('buscador')`, o hiciste clic en la barra de direcciones después de recargar. En el ejemplo 2 sale una sola línea → usaste `afterNextRender`, que corre una vez; aquí va `afterEveryRender`.
 
 ### Tema 5: @defer · Básico · 15 min
 
@@ -685,13 +671,11 @@ styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
 
 #### Comprueba que funciona
 
-1. Ejecuta `ng g c comentarios`, copia los archivos del ejemplo 1 y guarda. Debes ver: el título y los dos comentarios de Ana y Luis.
-2. Ejecuta `ng build`. Debes ver: una sección `Lazy chunk files` con una línea que dice `comentarios`.
-3. Agrega `<app-comentarios />` fuera del `@defer`, como en el ejemplo 2, y ejecuta `ng build`. Debes ver: ya no aparece `Lazy chunk files`.
+1. Ejecuta `ng build`. Debes ver: una sección `Lazy chunk files` con una línea que dice `comentarios`.
 
-4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 deja `imports: []` y ejecuta `ng build`. Debes ver: `NG8001: 'app-comentarios' is not a known element:`. Diferir no quita la necesidad de importar. Vuelve a poner `Comentarios`.
+2. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 deja `imports: []` y ejecuta `ng build`. Debes ver: `NG8001: 'app-comentarios' is not a known element:`. Diferir no quita la necesidad de importar. Vuelve a poner `Comentarios`.
 
-**Si no ves eso:** en el paso 2 no sale `Lazy chunk files` → `<app-comentarios />` también está fuera del `@defer` en algún lado, o la usa otro componente; déjala solo dentro. Los números y nombres de los `chunk-…js` son distintos a los del ejemplo → es normal: cambian en cada build; lo que importa es la palabra `comentarios`.
+**Si no ves eso:** en el paso 1 no sale `Lazy chunk files` → `<app-comentarios />` también está fuera del `@defer` en algún lado, o la usa otro componente; déjala solo dentro. Los números y nombres de los `chunk-…js` son distintos a los del ejemplo → es normal: cambian en cada build; lo que importa es la palabra `comentarios`.
 
 ### Tema 6: Disparadores de @defer · Básico · 15 min
 
@@ -812,13 +796,9 @@ Los comentarios siguen ahí: un `@defer` carga una sola vez y no se devuelve. Pa
 
 #### Comprueba que funciona
 
-1. Copia el `app.html` del ejemplo 1 y recarga. Debes ver: solo el título y el botón «Ver comentarios». Tócalo: aparecen los comentarios.
-2. Copia el ejemplo 2, recarga y no toques nada. Debes ver: a los 3 segundos aparecen los comentarios solos.
-3. Copia el ejemplo 3. Toca «Mostrar comentarios» y luego «Ocultar». Debes ver: los comentarios siguen en la página.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 escribe `when verComentarios` (sin paréntesis) y ejecuta `ng build`. Debes ver: `TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?` Sin `()` se pregunta si el signal existe, no su valor. Vuelve a `verComentarios()`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 escribe `when verComentarios` (sin paréntesis) y ejecuta `ng build`. Debes ver: `TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?` Sin `()` se pregunta si el signal existe, no su valor. Vuelve a `verComentarios()`.
-
-**Si no ves eso:** la terminal muestra `NG8019` en el paso 1 → falta el `@placeholder` (tema 8). En el paso 2 la terminal marca un error en el disparador → los dos van separados por punto y coma: `(on interaction; on timer(3s))`.
+**Si no ves eso:** la terminal muestra `NG8019` en el ejemplo 1 → falta el `@placeholder` (tema 8). En el ejemplo 2 la terminal marca un error en el disparador → los dos van separados por punto y coma: `(on interaction; on timer(3s))`.
 
 ### Tema 7: @placeholder, @loading y @error · Intermedio · 15 min
 
@@ -899,12 +879,9 @@ En tu computador: abre F12, pestaña **Network** (Red), cambia «No throttling»
 
 #### Comprueba que funciona
 
-1. Apaga el servidor y arráncalo con `npx ng serve --no-hmr`. Copia el `app.html` del ejemplo 1. En F12, pestaña **Network**, pon una red lenta y toca «Ver comentarios». Debes ver: «Cargando comentarios…» y, después de al menos un segundo, los comentarios.
-2. Copia el ejemplo 2, recarga, cambia en Network a «Offline» y toca «Ver comentarios». Debes ver: «No se pudieron cargar los comentarios».
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `minimo 1s` en vez de `minimum 1s` y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized parameter in @loading block: "minimo 1s"`. Los parámetros van en inglés. Corrígelo y compila.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `minimo 1s` en vez de `minimum 1s` y ejecuta `ng build`. Debes ver: `NG5002: Unrecognized parameter in @loading block: "minimo 1s"`. Los parámetros van en inglés. Corrígelo y compila.
-
-**Si no ves eso:** los comentarios salen sin pasar por «Cargando…» ni por el error → el servidor corre con HMR y la consola muestra `NG0751`; arráncalo con `npx ng serve --no-hmr`. En el paso 2 el error no sale → pusiste «Offline» después de tocar el botón, o ya estaban cargados: recarga, pon «Offline» y solo entonces toca.
+**Si no ves eso:** los comentarios salen sin pasar por «Cargando…» ni por el error → el servidor corre con HMR y la consola muestra `NG0751`; arráncalo con `npx ng serve --no-hmr`. En el ejemplo 2 el error no sale → pusiste «Offline» después de tocar el botón, o ya estaban cargados: recarga, pon «Offline» y solo entonces toca.
 
 ### Tema 8: El error más común: @defer sin @placeholder · Básico · 10 min
 
@@ -985,8 +962,6 @@ Se agrega un `@placeholder`, aunque sea un texto corto.
 Como la página es corta, el placeholder ya está en pantalla al abrir, así que los comentarios cargan enseguida.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega el `@placeholder` del ejemplo 2 y guarda. Debes ver: el error desaparece y, al abrir, los comentarios de Ana y Luis.
 

@@ -156,8 +156,6 @@ curl -s 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Sube el radio a `6000`. Debes ver: ahora aparece también **Diego Peña (3581 m)** y **Marta Ruiz (5768 m)**.
 2. **Si no ves eso:** devuelve todos sin filtrar → `ST_DWithin` necesita el tipo `geography` (sin `::geometry`) para que el radio se interprete en metros; revisa los casts.
 
@@ -194,8 +192,6 @@ Execution Time: 0.4 ms
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra el índice (`DROP INDEX idx_conductores_ubicacion;`) y repite: ahora aparece `Seq Scan`.
 2. **Si no ves eso:** sigue en `Seq Scan` con el índice creado → la tabla es tan pequeña que el planificador prefiere escanear; prueba con más filas o `SET enable_seqscan = off;` para comprobarlo.
@@ -269,8 +265,6 @@ docker exec -it reparto-db psql -U postgres -d reparto -f knn.sql
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. `EXPLAIN` sobre esa consulta: debe usar el índice GIST (Index Scan KNN).
 2. **Si no ves eso:** usa `Seq Scan` → asegúrate de ordenar por el operador `<->` (no por `ST_Distance...`) y de tener el índice GIST.

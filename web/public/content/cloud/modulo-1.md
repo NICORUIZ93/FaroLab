@@ -143,8 +143,6 @@ En AWS real, `Tienda_Aurora` se rechaza (`InvalidBucketName`: nada de mayúscula
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea un bucket con tu propio nombre, sube un archivo y confirma con `aws s3 ls s3://tu-bucket/` que aparece.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si borras un bucket que todavía tiene objetos (`aws s3 rb s3://tienda-aurora`). Ejecútalo: S3 se niega con `BucketNotEmpty`. Vacíalo con `aws s3 rm s3://tienda-aurora --recursive` y bórralo de nuevo.
 
@@ -383,8 +381,6 @@ precio: 100
 Pedir una versión por su `VersionId` entrega `precio: 100`, el contenido original, aunque la versión actual diga otra cosa. `Versions[?IsLatest==\`false\`]` es un filtro de `--query` que elige las que no son la actual.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra el archivo con `rm` y recupéralo quitando el marcador de borrado.
 2. **Rompe y comprueba · 2 min:** predice si `aws s3 rb s3://precios-aurora --force` puede borrar un bucket con versiones. Ejecútalo: da `BucketNotEmpty … You must delete all versions`. Un bucket con versionado solo se borra después de eliminar **todas** las versiones y marcadores.

@@ -160,8 +160,6 @@ El compilador no deja llamar una función `async` desde código que no admite co
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: compila el Ejemplo 4, que llama a `consultarEstado` sin `await`. Debes ver: `'async' call in a function that does not support concurrency`. Escribe `await` delante de la llamada y desaparece.
 
 **Si no ves eso:** si `swift run` se queja de `await` en el nivel superior, confirma que el archivo se llama `main.swift` y que `Package.swift` usa `swift-tools-version: 6.0`. Los tiempos se miden con una tolerancia amplia (0.6 s y 0.5 s) para que un Mac cargado no cambie el resultado.
@@ -328,8 +326,6 @@ Esa tarea ignora la cancelación con `try?`: `Task.isCancelled` es `true`, pero 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: que la tarea imprime sus 5 vueltas con `isCancelled = true`: cancelar no la detuvo.
 
 **Si no ves eso:** si las líneas del Ejemplo 3 salen al revés, revisa que `cancelAll()` esté **después** de `grupo.next()`. Si el compilador protesta por `Sendable` en `conLimite`, copia la firma exactamente como está.
@@ -488,8 +484,6 @@ Ahora se verifica y se descuenta **sin pausas en medio**; el `await` quedó al f
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un solo retiro de 80 y `saldo final: 20`.
 
 **Si no ves eso:** si el Ejemplo 2 compila, confirma que `Package.swift` usa `swift-tools-version: 6.0` (el modo Swift 6 es el que activa la comprobación). Si el orden de los dos retiros cambia entre ejecuciones, es normal: lo que importa es el saldo.
@@ -633,8 +627,6 @@ error: main actor-isolated instance method 'actualizar' cannot be called from ou
 Sin el `await`, el compilador se niega. Es la regla que evita tocar la interfaz desde un hilo de fondo.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: compila los Ejemplos 2 y 4. Debes ver: un error de concurrencia en cada uno, y ninguno compila hasta aplicar una de las salidas indicadas.
 
@@ -797,8 +789,6 @@ fin
 Sin `finish()`, el lector sigue esperando más valores: la línea «terminó» solo apareció **después** de cancelarlo desde fuera. Un flujo sin `finish()` es una tarea colgada hasta que alguien la cancele.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4, sin `finish()`. Debes ver: `llegó: recogido`, luego `el lector sigue esperando, cancelado = false` y, solo después de cancelar, `terminó` y `fin`.
 

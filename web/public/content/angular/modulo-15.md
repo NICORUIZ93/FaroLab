@@ -119,8 +119,6 @@ Después de tocar «Agregar pan de bono» dos veces:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `carrito.ts`, crea `catalogo.ts` y cambia `app.ts` y `app.html` como en el ejemplo 2. Con `npm start` encendido, abre `http://localhost:4200` y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 2».
 
 **Si no ves eso:** `ng g s` responde que el archivo ya existe → ya lo habías creado: abre el `carrito.ts` que tienes. Los archivos quedaron en otra carpeta → ejecutaste el comando fuera del proyecto; muévete con `cd` a la carpeta que tiene `angular.json` y repite.
@@ -239,11 +237,7 @@ Después de tocar «Me gusta la mantecada»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Cambia en `favoritos.ts` solo el `import` y el decorador por `@Service()` (ejemplo 2), guarda y toca el botón otra vez. Debes ver: «Favoritos: Mantecada», sin haber tocado `menu.ts`.
-
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja solo `@Injectable()` (sin `{ providedIn: 'root' }`), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `_Favoritos`. `` Sin `providedIn` nadie registró el servicio. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja solo `@Injectable()` (sin `{ providedIn: 'root' }`), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG0201: No provider found for `_Favoritos`. `` Sin `providedIn` nadie registró el servicio. Vuelve a ponerlo.
 
 **Si no ves eso:** la terminal marca que no encuentra `Injectable` o `Service` → el `import` de la primera línea no coincide con el decorador que usas: deben ser el mismo nombre. El texto sale vacío → falta `.join(', ')` o los paréntesis en `favoritos.lista()`.
 
@@ -402,8 +396,6 @@ Después de tocar «Soy Ana»:
 El componente no escribe en `cliente`: le pide al servicio con `identificar('Ana')`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Para comprobar que `items` es de solo lectura, provoca el error del tema 7: escribe `carrito.items.set([])` en un botón y ejecuta `ng build`. Debes ver: `TS2339: Property 'set' does not exist on type 'Signal<Item[]>'`. Borra ese botón.
 
@@ -593,8 +585,6 @@ Después de tocar «Agregar pan de bono»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `{{ carrito.total }}` en `resumen.ts`, guarda y toca «Agregar pan de bono». Debes ver: el aviso `NG8109: total is a function and should be invoked` en la terminal y en la página «Total: [Computed (total): 0]». Vuelve a `{{ carrito.total() }}`.
 
 **Si no ves eso:** el resumen no aparece → falta `Resumen` en `imports` de `app.ts` o `<app-resumen />` en `app.html`. El total sale 0 con productos → el `reduce` necesita el `0` del final, y los productos deben traer `precio`.
@@ -742,8 +732,6 @@ Después de tocar «Agregar pan de bono» dos veces, «Agregar almojábana» una
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `carrito.ts` y `catalogo.ts` por los del ejemplo 1. Agrega dos panes de bono y una almojábana. Debes ver: «Cantidad: 3» y «Total: 7200».
 2. Cambia `catalogo.ts` por el del ejemplo 2, agrega dos panes de bono y una almojábana, y toca «Quitar pan de bono». Debes ver: «Cantidad: 1» y «Total: 2200».
 
@@ -870,11 +858,9 @@ El carrito sobrevivió. `?? '[]'` significa «si no hay nada guardado, una lista
 
 #### Comprueba que funciona
 
-1. Cambia `carrito.ts` por el del ejemplo 1, agrega una almojábana y abre F12, pestaña Application, Local Storage. Debes ver: la clave `carrito` con `[{"nombre":"Almojábana","precio":2200}]`.
-2. Recarga la página. Debes ver: «Cantidad: 0» y «Total: 0»: el carrito no se leyó al empezar.
-3. Cambia `carrito.ts` por el del ejemplo 2, agrega una almojábana y un pan de bono, y recarga. Debes ver: «Cantidad: 2» y «Total: 4700», aunque recargaste.
+1. Recarga la página. Debes ver: «Cantidad: 0» y «Total: 0»: el carrito no se leyó al empezar.
 
-**Si no ves eso:** en Local Storage no aparece nada → elige en la lista de la izquierda la dirección `http://localhost:4200`. En el paso 3 aparece un número mayor → quedaron productos guardados de antes: toca «Vaciar», recarga y repite.
+**Si no ves eso:** en Local Storage no aparece nada → elige en la lista de la izquierda la dirección `http://localhost:4200`. En el ejemplo 2 aparece un número mayor → quedaron productos guardados de antes: toca «Vaciar», recarga y repite.
 
 ### Tema 7: El error más común: cambiar el estado desde afuera · Básico · 10 min
 
@@ -957,11 +943,9 @@ Regla para decidir dónde va cada dato: en el servicio, lo que varios componente
 
 #### Comprueba que funciona
 
-1. Cambia `catalogo.ts` por el del ejemplo 1 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'set' does not exist on type 'Signal<Item[]>'.`, que señala `src/app/catalogo.ts:8:35`.
-2. Cambia `catalogo.ts` por el del ejemplo 2 y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
-3. Con `npm start`, agrega dos panes de bono y toca «Vaciar». Debes ver: «Cantidad: 0» y «Total: 0».
+1. Con `npm start`, agrega dos panes de bono y toca «Vaciar». Debes ver: «Cantidad: 0» y «Total: 0».
 
-**Si no ves eso:** `ng build` compila sin error en el paso 1 → tu `carrito.ts` no usa `asReadonly()` y `items` todavía es un signal que se puede cambiar: usa el del ejemplo 2 del tema 6. La terminal dice que no encuentra el proyecto → ejecuta el comando en la carpeta que tiene `angular.json`.
+**Si no ves eso:** `ng build` compila sin error en el ejemplo 1 → tu `carrito.ts` no usa `asReadonly()` y `items` todavía es un signal que se puede cambiar: usa el del ejemplo 2 del tema 6. La terminal dice que no encuentra el proyecto → ejecuta el comando en la carpeta que tiene `angular.json`.
 
 ## Autoevaluación del capítulo
 

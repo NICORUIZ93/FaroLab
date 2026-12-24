@@ -50,8 +50,6 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, faltó `docker compose up -d`. Si el `PUT` responde 404, ese pedido no existe en tu base: créalo con el `POST` del ejemplo.
 
 ### Tema 2: RestClient entre servicios · Intermedio · 25 min
@@ -496,8 +494,6 @@ El mismo resultado que con la clase escrita a mano, con menos código.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `ConductoresClient` por la interfaz, crea `ClientesHttpConfig`, ajusta el `application.yml` y reinicia `pedidos-service`. Debes ver: `Started PedidosServiceApplication`.
 
 **Si no ves eso:** si el arranque falla porque no encuentra un bean `ConductoresClient`, falta `@ImportHttpServices` o el nombre de la interfaz en `types`. Si la llamada falla, revisa que `base-url` esté debajo de `spring.http.serviceclient.conductores` con esa sangría exacta.
@@ -637,8 +633,6 @@ java.net.http.HttpTimeoutException: Request cancelled
 A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda libre. La respuesta todavía es un 500 feo; los dos temas siguientes la mejoran.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
 

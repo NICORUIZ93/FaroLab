@@ -408,8 +408,6 @@ Hibernate no encontró la columna `precio` en la tabla `pedidos` y no dejó arra
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega el starter de JPA, cambia `application.yml`, `Pedido`, `PedidoRepository` y `PedidoService`, y arranca con `dev`. Debes ver: `Hibernate ORM core version 7.4` e `Initialized JPA EntityManagerFactory for persistence unit 'default'`.
 2. Renombra el campo `valor` a `precio` en `Pedido` y arranca. Debes ver: `Schema validation: missing column [precio] in table [pedidos]`. Devuélvelo a `valor` y la aplicación arranca otra vez.
 
@@ -930,8 +928,6 @@ $ curl -s 'localhost:8080/pedidos/total?estado=ENTREGADO'
 Hibernate tradujo `sum(p.valor)` de la clase `Pedido` a `sum(p1_0.valor)` de la tabla `pedidos`. `/pedidos/total` no choca con `/pedidos/{id}`: Spring prefiere la ruta escrita completa.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `@Query`, `TotalPorEstado` y `GET /pedidos/total`, reinicia y ejecuta `curl -s 'localhost:8080/pedidos/total?estado=ENTREGADO'`. Debes ver: `{"estado":"ENTREGADO","total":0}`.
 
@@ -1829,8 +1825,6 @@ Carlos lleva los pedidos 1 y 2; Diana, el 3; Jorge, el 4. La respuesta es correc
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `@ManyToOne`, `PedidoRespuesta` y el `PUT`, reinicia y ejecuta `curl -s -X PUT localhost:8080/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`, y en el log `Hibernate: update pedidos set …`.
 2. Asigna los pedidos 2, 3 y 4 como en el ejemplo, agrega `@OneToMany` y `ConductorService`, reinicia y ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},{"id":2,…,"pedidos":[3]},{"id":3,…,"pedidos":[4]}]`.
 
@@ -1932,8 +1926,6 @@ Hibernate: select distinct c1_0.id,c1_0.nombre,p1_0.conductor_id,p1_0.id,p1_0.cl
 Otra vez una sola consulta. Las dos formas sirven; `@EntityGraph` evita escribir JPQL. El proyecto sigue con `@EntityGraph`: en el servicio, vuelve a llamar `findAllByOrderByIdAsc`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con `show-sql` activo, ejecuta `curl -s localhost:8080/conductores` y cuenta las líneas `Hibernate:` del log. Debes ver: una consulta a `conductores` y tres con `where p1_0.conductor_id=?` (1 + 3).
 2. Agrega `findAllByOrderByIdAsc` con `@EntityGraph`, úsalo en el servicio, reinicia y repite el `curl`. Debes ver: una sola línea, con `left join pedidos p1_0 on c1_0.id=p1_0.conductor_id`, y la misma respuesta.
@@ -2067,8 +2059,8 @@ Responde bien con una consulta para los conductores. Regla práctica: recorre la
 #### Comprueba que funciona
 
 1. Quita `@Transactional` de `listar` y vuelve a `findAll`, reinicia y ejecuta `curl -s -i localhost:8080/conductores`. Debes ver: `HTTP/1.1 500` y en el log `LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)`.
-2. Pon `findAllByOrderByIdAsc` y `@Transactional(readOnly = true)` como en el Ejemplo 2, reinicia y repite el `curl`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
-3. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `"conductor":"Carlos Rojas"`.
+
+2. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `"conductor":"Carlos Rojas"`.
 
 **Si no ves eso:** el error no sale en el paso 1 → `open-in-view` no está en `false` en `application.yml`, y la sesión sigue abierta; revísalo (tema 2). Sigue el `500` después del arreglo → el `import` de `@Transactional` es de `jakarta.transaction` y no de `org.springframework.transaction.annotation`; cámbialo.
 

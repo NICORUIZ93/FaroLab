@@ -235,8 +235,6 @@ El mismo secreto es invisible desde otro servicio. En un iPhone, además, otra *
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `otro servicio: noEncontrado`.
 
 **Si no ves eso:** si `swift run` dice que no encuentra `Llavero`, revisa que el archivo esté en `Sources/Ruta`. Si el sistema pide permiso para usar el llavero, el programa se quedará esperando: cancela con Ctrl+C y borra el elemento con la aplicación Acceso a Llaveros; un error `-34018` indica que falta un permiso propio de apps firmadas y no ocurre con este programa de terminal.
@@ -444,8 +442,6 @@ El archivo es válido, pero la regla local detecta que desactiva ATS por complet
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `ATS apagado: no lo publiques así`.
 
 **Si no ves eso:** si el Ejemplo 2 dice que no se pudo conectar, el servidor no arrancó: ejecuta `curl -sk -m 5 https://127.0.0.1:8443` y revisa que Python 3 esté instalado y que otro servidor anterior no siga ocupando el puerto 8443 (`lsof -nP -iTCP:8443`). Si la huella no coincide aunque usas la correcta, regeneraste `cert.pem` después de calcularla: calcula la huella otra vez.
@@ -585,8 +581,6 @@ marca-cuatro: esto va solo a la salida estándar
 El mensaje salió por pantalla y desapareció: el registro del sistema no tiene ninguna línea con él. Un `print` en una app instalada no lo lee nadie después.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `0` en la última línea.
 
@@ -973,8 +967,6 @@ Test run with 1 test in 0 suites passed
 Las dos operaciones pendientes estaban en el archivo cuando se creó la segunda cola. Tras enviarlas, el archivo quedó vacío y una tercera cola no encontró nada.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `failed`.
 

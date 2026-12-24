@@ -305,8 +305,6 @@ La clave está ahí, completa. Con ella se puede llamar al servidor como si fuer
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: parte la clave en dos, `"clave_lab_7f3a" + "9c2e51d84b60"`, construye y mira otra vez. Sigue apareciendo entera, porque el compilador une los textos. Restaura el archivo.
 
 **Si no ves eso:** si la construcción falla al descargar, repite `docker build`. En Mac con procesador Apple, Docker traduce el taller (`--platform linux/amd64`), porque Robolectric no tiene versión para Linux en ese procesador: irá más lento. No lo probamos en un Mac.
@@ -431,10 +429,7 @@ El código de salida distinto de cero es lo que usa la integración continua par
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 1. Debes ver siete hallazgos.
-2. Rompe y comprueba: en el manifiesto borra `android:allowBackup="true"`, construye y audita. El hallazgo **sigue**, porque el valor por defecto es permitirlas. No decidir también es una decisión. Restaura el archivo.
+1. Rompe y comprueba: en el manifiesto borra `android:allowBackup="true"`, construye y audita. El hallazgo **sigue**, porque el valor por defecto es permitirlas. No decidir también es una decisión. Restaura el archivo.
 
 **Si no ves eso:** si el auditor no encuentra el archivo, construye primero la versión insegura con el Tema 1.
 
@@ -731,9 +726,7 @@ La insegura abre cualquier página dentro de la app, con su nombre arriba: es id
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La versión segura debe pasar de siete hallazgos a uno.
-2. Ejecuta el Ejemplo 2. La insegura falla en cuatro pruebas y la segura pasa las cinco.
-3. Rompe y comprueba: en `Enlace.java` seguro cambia la comparación del sitio por `u.getHost().startsWith("www.aurora.example")`, construye y prueba. Falla con `www.aurora.example.otra.example`: parecía razonable y no lo era. Restaura el archivo.
+1. Rompe y comprueba: en `Enlace.java` seguro cambia la comparación del sitio por `u.getHost().startsWith("www.aurora.example")`, construye y prueba. Falla con `www.aurora.example.otra.example`: parecía razonable y no lo era. Restaura el archivo.
 
 **Si no ves eso:** abre `informes/pruebas-segura.log`. Si dice que no encuentra Android, el taller no terminó de construirse.
 
@@ -834,9 +827,7 @@ LISTA PARA PUBLICAR: notas-segura.apk
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La alterada debe ser inválida y la falsa, válida con otra llave.
-2. Ejecuta el Ejemplo 2. Solo la versión segura debe quedar lista.
-3. Rompe y comprueba: agrega `android:debuggable="true"` al manifiesto seguro, construye y corre `publicar.sh segura`. Se rechaza con un hallazgo sin aceptar. Es el descuido más común al publicar. Restaura el archivo.
+1. Rompe y comprueba: agrega `android:debuggable="true"` al manifiesto seguro, construye y corre `publicar.sh segura`. Se rechaza con un hallazgo sin aceptar. Es el descuido más común al publicar. Restaura el archivo.
 
 **Si no ves eso:** si `firmas.sh` no encuentra el original, construye la versión segura del Tema 3.
 

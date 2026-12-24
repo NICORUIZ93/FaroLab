@@ -305,8 +305,6 @@ La base no cambió: cada entorno declara solo lo suyo.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `diff <(kubectl kustomize overlays/desarrollo) <(kubectl kustomize overlays/produccion)` y lee las diferencias reales entre entornos.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si en `recursos.yaml` el contenedor se llama `aplicacion` en lugar de `web`. Cámbialo y renderiza: aparece un **segundo** contenedor `aplicacion` sin imagen, porque el parche estratégico fusiona por nombre. `kubectl apply -k` lo rechaza (`image: Required value`).
 
@@ -614,8 +612,6 @@ Name: Tienda Aurora
 `entrada` es la dirección del controlador de Ingress, como en el capítulo 10 (allí también está cómo obtenerla si tu clúster usa otro controlador); enruta por el host.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Activa el mismo componente en desarrollo, con un parche que ponga `dev.aurora.localhost`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pones el componente en `resources` en lugar de `components`. Hazlo y renderiza: falla, porque un `Component` no puede incluirse como recurso normal. Cada cosa en su campo.

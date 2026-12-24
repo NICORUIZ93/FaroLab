@@ -296,8 +296,6 @@ tras marcar un envío, avisos a esa vista: 1
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4 y fíjate en las dos líneas. Debes ver: 0 avisos tras cambiar el filtro y 1 tras marcar. Si el título leyera `filtro`, el primer número ya sería 1.
 
 **Si no ves eso:** si el compilador dice `no such module 'Synchronization'`, el paquete no declara `platforms: [.macOS(.v15)]`. Si `cargar()` deja el estado en `cargando`, falta el `await` al llamarlo.
@@ -611,8 +609,6 @@ aviso: No se encontró la guía EN-9999. · quedan 2
 El repositorio detectó que la guía no estaba en el archivo, lanzó `noEncontrado`, y el view model la tradujo a un mensaje para la persona sin tocar la lista.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `No se encontró la guía EN-9999.` y los envíos que quedaban sin cambios.
 
@@ -1008,8 +1004,6 @@ rm Sources/Dominio/Color.swift
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de `import` del dominio. Debes ver: el archivo `Sources/Dominio/Color.swift` con `import SwiftUI`, mientras la compilación da 0 errores.
 
 **Si no ves eso:** si el Ejemplo 1 no compila por `cannot find type ... in scope`, falta un `public` en lo que otra capa usa. Si el Ejemplo 2 no muestra el error, falta el `rm -rf .build` (una compilación anterior deja el módulo a la vista). Si la prueba de `import` no encuentra ninguna violación en el Ejemplo 4, revisa que `Color.swift` esté en `Sources/Dominio`.
@@ -1216,9 +1210,7 @@ Sin `cargar()`, el view model queda en `cargando` con cero filas y la pantalla s
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: tres líneas; el entorno real y el de prueba con `lista · Ruta de hoy · 3 pendientes`, y el que falla con `error(...)` y `0 pendientes`.
-2. Ejecuta el Ejemplo 2. Debes ver: `true` en las tres comparaciones y `1` fila visible con el filtro.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `estado: cargando · filas: 0 · título: Ruta de hoy · 0 pendientes`.
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `estado: cargando · filas: 0 · título: Ruta de hoy · 0 pendientes`.
 
 **Si no ves eso:** si `ImageRenderer` devuelve alto 0, la vista no se pudo dibujar: revisa que el programa corra en macOS y que `alto` esté marcada `@MainActor`. Si el Ejemplo 1 no encuentra `envios.json`, ejecuta `swift run` desde la carpeta `ruta-mvvm`.
 

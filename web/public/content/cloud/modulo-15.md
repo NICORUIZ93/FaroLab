@@ -132,10 +132,7 @@ La detuviste y nadie la repuso. Una tarea suelta sirve para trabajos que termina
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el ejemplo 2 y comprueba que, tras detenerla, el número vuelve a cero.
-2. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
+1. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
 
 **Si no ves eso:** si la tarea no llega a `RUNNING`, `docker logs floci` dice si falló la descarga de la imagen.
 
@@ -229,9 +226,9 @@ Vuelve a haber dos y una es nueva. A diferencia de la tarea suelta del tema 1, a
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Debe haber dos destinos sanos y dos copias distintas.
-2. Sube a tres copias con `aws ecs update-service --cluster aurora --service tienda --desired-count 3 --query service.desiredCount`, espera con `bash esperar.sh 3` y vuelve a dos.
-3. **Rompe y comprueba · 3 min:** predice qué pasa si borras el contenedor con Docker, sin avisarle a ECS. Hazlo con `docker rm -f` sobre uno de los que muestra `docker ps --filter name=floci-aws-ecs` y espera unos segundos. Vuelve a haber dos: el servicio notó la ausencia y repuso la copia.
+1. Sube a tres copias con `aws ecs update-service --cluster aurora --service tienda --desired-count 3 --query service.desiredCount`, espera con `bash esperar.sh 3` y vuelve a dos.
+
+2. **Rompe y comprueba · 3 min:** predice qué pasa si borras el contenedor con Docker, sin avisarle a ECS. Hazlo con `docker rm -f` sobre uno de los que muestra `docker ps --filter name=floci-aws-ecs` y espera unos segundos. Vuelve a haber dos: el servicio notó la ausencia y repuso la copia.
 
 **Si no ves eso:** si `contar.sh` muestra `ERROR`, el balanceador aún no tiene destinos sanos: corre `bash esperar.sh 2`.
 
@@ -307,10 +304,7 @@ Las dos revisiones siguen guardadas. Volver atrás es tan rápido como avanzar, 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el ejemplo 1 y mira cuántas peticiones fallaron durante el cambio.
-2. **Rompe y comprueba · 4 min:** predice qué pasa si la versión nueva usa una imagen que no existe. Registra una receta con `traefik/whoami:no-existe`, actualiza el servicio, espera un minuto y corre `bash contar.sh 20`. Las copias viejas siguen respondiendo y el despliegue queda `IN_PROGRESS` en `describe-services`.
+1. **Rompe y comprueba · 4 min:** predice qué pasa si la versión nueva usa una imagen que no existe. Registra una receta con `traefik/whoami:no-existe`, actualiza el servicio, espera un minuto y corre `bash contar.sh 20`. Las copias viejas siguen respondiendo y el despliegue queda `IN_PROGRESS` en `describe-services`.
 
 **Si no ves eso:** si después del cambio siguen saliendo dos versiones, el despliegue no ha terminado: espera y repite `bash contar.sh 20`.
 

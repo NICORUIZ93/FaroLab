@@ -74,8 +74,6 @@ flutter test test/aurora_m21_seguridad_test.dart --plain-name "PKCE"
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita `.replaceAll('=', '')` en `challenge` y verifica cómo aparece relleno Base64 inválido que los proveedores OIDC estrictos rechazan.
 
 ---
@@ -367,8 +365,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m21_segurida
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` abriendo la consola de **Flutter DevTools → Network** sobre `/login` del router y comprueba que ninguna contraseña ni token viaja sin parámetros PKCE o se escribe en `shared_preferences`.
 2. **Rompe y comprueba · 2 min:** quita el bloque `on PlatformException catch` de `BiometriaGate` y observa cómo la simulación de `LockedOut` deja escapar una excepción sin controlar.

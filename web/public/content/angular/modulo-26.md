@@ -374,8 +374,6 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** el encabezado no cambia → `app.html` sigue siendo el del ejemplo 2 del tema 1 (con `[cantidad]`); usa el del ejemplo 1, que solo tiene `<app-encabezado />` y `<app-catalogo />`. Sale `Total: 0` con productos → revisa que el `reduce` sume `p.precio` y empiece en `0`.
 
 ### Tema 3: NgRx Store: createAction y props · Intermedio · 15 min
@@ -486,8 +484,6 @@ export class App {
 `props` hizo que la acción pida un `producto` y lo guarde junto al `type`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/store` → no se instaló; corre `npm install @ngrx/store` y reinicia `ng serve`. Sale `[object Object]` → a `app.html` le falta `| json`. El build marca un error con el pipe `json` → a `app.ts` le falta `JsonPipe` en `imports`.
 
@@ -640,8 +636,6 @@ export class App {
 Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vacía, y «Después» sigue teniendo su pan.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda los del ejemplo 2. Debes ver: un tercer bloque, «Después de vaciar:», con `"items": []`, mientras «Después:» sigue con su pan.
 
@@ -806,13 +800,11 @@ El encabezado pidió el `Store` y nadie lo había registrado: la página se qued
 
 #### Comprueba que funciona
 
-1. Guarda `carrito.selectors.ts`, `app.config.ts`, `encabezado.ts` y `catalogo.ts` del ejemplo 1, y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
-2. Quita la línea `provideStore(...)` de `app.config.ts` como en el ejemplo 2, guarda y abre F12. Debes ver: `` ERROR ɵNotFound: NG0201: No provider found for `_Store`. `` y la página solo con «Panadería La Espiga».
-3. Vuelve a poner la línea, guarda y toca «Pan de bono» y «Mantecada». Debes ver: otra vez «Carrito: 2 productos · Total: 5500».
+1. Vuelve a poner la línea, guarda y toca «Pan de bono» y «Mantecada». Debes ver: otra vez «Carrito: 2 productos · Total: 5500».
 
-4. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `provideStore({ carritos: carritoReducer })` (con s), guarda y abre la consola (F12). Debes ver: el aviso `The feature name "carrito" does not exist in the state`, el error `Cannot read properties of undefined (reading 'items')` y la línea «Carrito: …» desaparece. La clave de `provideStore` debe ser la misma que lee `createFeatureSelector('carrito')`. Vuelve a `carrito`.
+2. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `provideStore({ carritos: carritoReducer })` (con s), guarda y abre la consola (F12). Debes ver: el aviso `The feature name "carrito" does not exist in the state`, el error `Cannot read properties of undefined (reading 'items')` y la línea «Carrito: …» desaparece. La clave de `provideStore` debe ser la misma que lee `createFeatureSelector('carrito')`. Vuelve a `carrito`.
 
-**Si no ves eso:** el encabezado se queda en 0 → el nombre en `provideStore({ carrito: … })` no es el mismo de `createFeatureSelector<CarritoState>('carrito')`; deben coincidir letra por letra. No ves el error del paso 2 → la consola tiene un filtro; borra el texto del filtro y recarga.
+**Si no ves eso:** el encabezado se queda en 0 → el nombre en `provideStore({ carrito: … })` no es el mismo de `createFeatureSelector<CarritoState>('carrito')`; deben coincidir letra por letra. No ves el error en el ejemplo 2 → la consola tiene un filtro; borra el texto del filtro y recarga.
 
 ### Tema 6: NgRx Effects: createEffect y provideEffects · Avanzado · 25 min
 
@@ -1110,11 +1102,9 @@ export class Catalogo {
 
 #### Comprueba que funciona
 
-1. Instala con `npm install @ngrx/effects`, guarda `public/productos.json` y los archivos del ejemplo 1, y abre la página. Debes ver: tres botones, «Pan de bono», «Almojábana» y «Mantecada».
-2. Toca «Almojábana» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5200».
-3. Guarda los cuatro archivos del ejemplo 2. Debes ver: «Carrito: 0 productos · Total: 0» y «No se pudieron cargar los productos.», sin botones.
+1. Toca «Almojábana» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5200».
 
-**Si no ves eso:** no aparece ningún botón en el paso 1 → `productos.json` no está en la carpeta `public` (al lado de `src`) o falta `provideEffects(carritoEffects)` en `app.config.ts`. La página se queda en el título con `NG0201` en la consola → falta `provideHttpClient()`.
+**Si no ves eso:** no aparece ningún botón en el ejemplo 1 → `productos.json` no está en la carpeta `public` (al lado de `src`) o falta `provideEffects(carritoEffects)` en `app.config.ts`. La página se queda en el título con `NG0201` en la consola → falta `provideHttpClient()`.
 
 ### Tema 7: NgRx SignalStore · Intermedio · 20 min
 
@@ -1353,8 +1343,6 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** los números son mucho más grandes → dejaste `provideRouter` u otros proveedores en `app.config.ts`; usa el `app.config.ts` de este tema. Todos pesan lo mismo → construiste sin guardar los archivos de la versión siguiente.
 
 ### Tema 9: El error más común: mutar el estado · Intermedio · 10 min
@@ -1502,11 +1490,11 @@ Ningún error en la consola, y el carrito sigue en 0: falla en silencio. El arre
 
 #### Comprueba que funciona
 
-1. Con el carrito del tema 5 (ejemplo 1), cambia el reducer por el del ejemplo 1 (con `push`), abre `ng serve` y toca «Pan de bono». Debes ver: en la consola (F12), `ERROR TypeError: Cannot add property 0, object is not extensible`, y la página sigue en «Carrito: 0 productos · Total: 0».
-2. Construye con `ng build`, sirve la carpeta `browser` y toca «Pan de bono». Debes ver: «Carrito: 0 productos · Total: 0» y ningún error en la consola.
-3. Devuelve el reducer del tema 4 (`({ ...state, items: [...state.items, producto] })`) y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
+1. Construye con `ng build`, sirve la carpeta `browser` y toca «Pan de bono». Debes ver: «Carrito: 0 productos · Total: 0» y ningún error en la consola.
 
-**Si no ves eso:** en el paso 1 no sale el error → estás viendo la versión construida para producción, no `ng serve`; abre `localhost:4200`. En el paso 3 sigue en 0 → no guardaste el reducer o quedó el `return state` del ejemplo.
+2. Devuelve el reducer del tema 4 (`({ ...state, items: [...state.items, producto] })`) y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
+
+**Si no ves eso:** en el ejemplo 1 no sale el error → estás viendo la versión construida para producción, no `ng serve`; abre `localhost:4200`. En el paso 2 sigue en 0 → no guardaste el reducer o quedó el `return state` del ejemplo.
 
 ## Autoevaluación del capítulo
 

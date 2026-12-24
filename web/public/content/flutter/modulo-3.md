@@ -65,8 +65,6 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** asigna `_cantidad = widget.inicial;` directamente al inicio de `build()` en lugar de `initState()` y comprueba que al incrementar siempre vuelve al valor inicial.
 
 ---
@@ -159,8 +157,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --plain-name "SelectorCa
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** modifica `_actualizar` para asignar `_cantidad = nueva;` fuera de `setState(...)` y verifica que el test falla porque el texto `2` nunca aparece en pantalla.
 
@@ -560,8 +556,6 @@ No issues found! (ran in 3.5s)
 [Laboratorio visual interactivo: Prueba MainAxisAlignment y composición Flutter](/visuals/temas/flutter/widgets-estado-layout.html)
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, pulsa `+` en la barra inferior varias veces, abre `+ Nuevo producto`, intenta guardar vacío para ver las validaciones rojas en pantalla y luego agrega un producto real.
 2. **Rompe y comprueba · 2 min:** pasa una función vacía `alCambiar: (_) {}` en `SelectorCantidad` dentro de `CatalogoScreen` y verifica que al tocar `+` el contador cambia a `2` pero `Subtotal: $14.90` deja de actualizarse.

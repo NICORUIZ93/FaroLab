@@ -6,9 +6,7 @@
 
 **Sigues con:** [Módulo 4: Componentes Standalone](/curso/angular/4).
 
-**Punto de partida:** basta una aplicación Angular nueva; no necesitas los capítulos anteriores (cada ejemplo trae sus archivos completos). Si no la tienes: instala Node.js 24 (LTS) y la CLI con `npm install -g @angular/cli`, y crea la aplicación con `ng new mi-primera-app` (Enter en las tres preguntas), como en el capítulo 0.
-
-Cada ejemplo trae el código completo de cada archivo que cambia: cópialo en tu proyecto `mi-primera-app` (capítulo 0), guarda y tu página debe verse como el resultado.
+**Punto de partida:** la aplicación `mi-primera-app` del capítulo 0, con `npm start` encendido. Cada ejemplo trae el código completo de los archivos que cambian.
 
 ## Aprende construyendo
 
@@ -40,7 +38,23 @@ src/app:
 app.config.ts  app.css  app.html  app.routes.ts  app.spec.ts  app.ts
 ```
 
-Casi siempre trabajarás en `src/app/`. Los estilos de toda la aplicación van en `src/styles.css`. `node_modules/` no se toca: si se daña, se borra y se recrea con `npm install`.
+Esto es cada cosa. No tienes que memorizarla: vuelve aquí cuando veas un nombre que no conozcas.
+
+| Archivo o carpeta | Para qué sirve | ¿Lo editas? |
+| --- | --- | --- |
+| `package.json` | Lista de paquetes y atajos como `npm start` | Poco |
+| `angular.json` | Instrucciones para construir la aplicación | Poco |
+| `tsconfig.json`, `.app`, `.spec` | Opciones de TypeScript: todo, la aplicación y las pruebas | Casi nunca |
+| `README.md` | Notas del proyecto | Si quieres |
+| `node_modules/` | Paquetes descargados; se recrea con `npm install` | Nunca |
+| `public/` | Archivos que se entregan sin cambios (ejemplo 2) | Sí |
+| `src/index.html` | La página que abre el navegador | Poco |
+| `src/main.ts` | Lo primero que se ejecuta | Casi nunca |
+| `src/styles.css` | Estilos de toda la aplicación | Sí |
+| `src/app/app.ts`, `.html`, `.css` | Tu primer componente: datos, lo que se ve y su estilo | Sí, a diario |
+| `src/app/app.config.ts` | Configuración de la aplicación (tema 3) | A veces |
+| `src/app/app.routes.ts` | Qué pantalla mostrar según la dirección (capítulo de rutas) | Sí, más adelante |
+| `src/app/app.spec.ts` | Pruebas automáticas del componente | Sí, al probar |
 
 **Ejemplo 2 · Entregar un archivo sin programar nada: la carpeta public/**
 
@@ -247,13 +261,11 @@ ERROR RuntimeError: NG05104: The selector "app-tienda" did not match any element
 
 #### Comprueba que funciona
 
-1. Deja `src/app/app.html` como en el ejemplo 1 y guarda. Debes ver: en la página, solo el título «Panadería La Espiga».
-2. Cambia el `<title>` de `src/index.html` como en el ejemplo 2 y guarda. Debes ver: la pestaña del navegador dice «Panadería La Espiga».
-3. Cambia el selector de `app.ts` a `'app-tienda'`, guarda y abre la consola con F12. Debes ver: la página en blanco y `NG05104: The selector "app-tienda" did not match any elements`. Vuelve a `'app-root'`: el título regresa.
+1. Cambia el selector de `app.ts` a `'app-tienda'`, guarda y abre la consola con F12. Debes ver: la página en blanco y `NG05104: The selector "app-tienda" did not match any elements`. Vuelve a `'app-root'`: el título regresa.
 
-4. **Rompe y comprueba · 2 min:** en `src/index.html` borra la línea `<app-root></app-root>` y guarda. Debes ver: la página en blanco y, en la consola (F12), `NG05104: The selector "app-root" did not match any elements`. Es el mismo error del paso 3, pero ahora falta la etiqueta en vez de cambiar el selector. Vuelve a poner la línea y regresa el título.
+2. **Rompe y comprueba · 2 min:** en `src/index.html` borra la línea `<app-root></app-root>` y guarda. Debes ver: la página en blanco y, en la consola (F12), `NG05104: The selector "app-root" did not match any elements`. Es el mismo error del paso 1, pero ahora falta la etiqueta en vez de cambiar el selector. Vuelve a poner la línea y regresa el título.
 
-**Si no ves eso:** la pestaña no cambia en el paso 2 → el navegador guardó la página vieja; recarga con F5. En el paso 3 la página sigue normal → no guardaste `app.ts` (la pestaña de VS Code muestra un punto blanco); guarda con Ctrl + S.
+**Si no ves eso:** la pestaña no cambia en el ejemplo 2 → el navegador guardó la página vieja; recarga con F5. En el paso 1 la página sigue normal → no guardaste `app.ts` (la pestaña de VS Code muestra un punto blanco); guarda con Ctrl + S.
 
 ### Tema 3: app.config.ts y los providers · Básico · 10 min
 
@@ -389,13 +401,9 @@ ERROR RuntimeError: NG0701: Missing locale data for the locale "es-CO".
 
 #### Comprueba que funciona
 
-1. Copia el `app.ts` y el `app.html` del ejemplo 1 y guarda. Debes ver: «Pan de bono: COP2,500.00».
-2. Cambia `app.config.ts` por el del ejemplo 2 y guarda. Debes ver: «Pan de bono: $ 2.500,00»: el provider cambió el idioma de toda la aplicación.
-3. Borra las líneas de `registerLocaleData` como en el ejemplo 3, guarda y abre la consola con F12. Debes ver: `NG0701: Missing locale data for the locale "es-CO".` y solo el título en la página.
+1. **Rompe y comprueba · 2 min:** con la configuración del ejemplo 2, quita `: 'COP'` del pipe en `app.html` (`{{ precio | currency }}`) y guarda. Debes ver: «Pan de bono: US$ 2.500,00»: el formato es colombiano, pero la moneda por defecto de Angular es el dólar. Vuelve a escribir `currency: 'COP'` y regresa «$ 2.500,00».
 
-4. **Rompe y comprueba · 2 min:** con la configuración del ejemplo 2, quita `: 'COP'` del pipe en `app.html` (`{{ precio | currency }}`) y guarda. Debes ver: «Pan de bono: US$ 2.500,00»: el formato es colombiano, pero la moneda por defecto de Angular es el dólar. Vuelve a escribir `currency: 'COP'` y regresa «$ 2.500,00».
-
-**Si no ves eso:** el precio no cambia de formato en el paso 2 → `app.config.ts` no se guardó o el provider quedó fuera de los corchetes de `providers`; revisa la coma antes de `{ provide: LOCALE_ID, … }`. La terminal marca un error en `'@angular/common/locales/es-CO'` → hay un error de escritura en esa ruta; cópiala tal cual.
+**Si no ves eso:** el precio no cambia de formato en el ejemplo 2 → `app.config.ts` no se guardó o el provider quedó fuera de los corchetes de `providers`; revisa la coma antes de `{ provide: LOCALE_ID, … }`. La terminal marca un error en `'@angular/common/locales/es-CO'` → hay un error de escritura en esa ruta; cópiala tal cual.
 
 ### Tema 4: ng generate · Básico · 15 min
 
@@ -630,13 +638,11 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 
 #### Comprueba que funciona
 
-1. Copia el `app.ts` y el `app.html` del ejemplo 1 (necesitas el `Saludo` del tema 4) y guarda. Debes ver: «Panadería La Espiga» y debajo «saludo works!».
-2. Quita `Saludo` del `imports` como en el ejemplo 2 y ejecuta `ng build`. Debes ver: `NG8001: 'app-saludo' is not a known element`.
-3. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
+1. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
 
-4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
+2. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
 
-**Si no ves eso:** en el paso 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
+**Si no ves eso:** en el ejemplo 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
 
 ## Autoevaluación del capítulo
 

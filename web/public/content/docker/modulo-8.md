@@ -114,8 +114,6 @@ Untagged: aurora/web:latest
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `docker run --rm aurora/web:1 cat /usr/share/nginx/html/index.html` y confirma que es tu página.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes el nombre con mayúsculas. Ejecuta `docker tag aurora/web:1.0.0 Aurora/Web:1.0.0`. Falla con `invalid reference format: repository name (Web) must be lowercase`: los nombres de repositorio van en minúsculas (las etiquetas sí aceptan mayúsculas).
 
@@ -199,8 +197,6 @@ localhost:5000/aurora/web:1.0.0
 La imagen volvió desde el registro con tu página adentro. Así es como un servidor de producción recibe lo que construiste.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra el contenedor del registro (`docker rm -f aurora-registro`), vuelve a crearlo con el mismo volumen y confirma con `/v2/_catalog` que las imágenes siguen ahí.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si subes sin el prefijo del registro. Ejecuta `docker push aurora/web:1.0.0` (después de etiquetarla otra vez con `docker tag localhost:5000/aurora/web:1.0.0 aurora/web:1.0.0`). Docker intenta subir a `docker.io/aurora/web` y falla con `push access denied, repository does not exist or may require authorization`: ese espacio de Docker Hub no es tuyo.
@@ -404,9 +400,9 @@ registro-datos
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma `Login Succeeded` y el catálogo con `aurora/web`.
-2. Después del `logout`, intenta `docker pull localhost:5001/aurora/web:1.0.0`: falla, porque este registro exige credenciales también para leer.
-3. **Rompe y comprueba · 2 min:** predice qué pasa con una contraseña equivocada. Ejecuta `printf 'otra' | docker login localhost:5001 -u aurora --password-stdin`. Responde con un error `401 Unauthorized` y no guarda nada. Usa la correcta.
+1. Después del `logout`, intenta `docker pull localhost:5001/aurora/web:1.0.0`: falla, porque este registro exige credenciales también para leer.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa con una contraseña equivocada. Ejecuta `printf 'otra' | docker login localhost:5001 -u aurora --password-stdin`. Responde con un error `401 Unauthorized` y no guarda nada. Usa la correcta.
 
 **Si no ves eso:** si `docker login` en Docker Hub falla con `unauthorized: incorrect username or password` aunque la contraseña sea correcta, probablemente tienes verificación en dos pasos: necesitas un token, no la contraseña.
 

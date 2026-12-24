@@ -75,8 +75,6 @@ check con la clase desordenada: listo, sin quejas
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega la clase desordenada y corre `check`. Debes ver: `listo, sin quejas`.
 2. Rompe y comprueba: en la clase, cambia `4500` por `"4500"`. Debes ver: error de compilación. Es la única clase de fallo que detecta hoy `check`. Devuélvelo.
 
@@ -223,8 +221,6 @@ restaurado
 Es un fallo real de este entorno: las versiones viejas de Google Java Format no funcionan con JDK 25. Por eso el ejemplo 1 no fija la versión.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con el plugin, corre `./gradlew -q spotlessCheck`. Debes ver: `The following files had format violations` y `CalculadoraTarifa.java`.
 2. Rompe y comprueba: después de `spotlessApply`, vuelve a poner una pestaña al inicio de una línea y corre `spotlessCheck`. Debes ver: el archivo vuelve a la lista de violaciones. Corre `spotlessApply` otra vez.
@@ -430,8 +426,6 @@ Un método con cuatro `if` independientes tiene complejidad 5 (cuatro decisiones
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Corrige y corre `./gradlew -q check`. Debes ver: `check completo ... listo`.
 2. Rompe y comprueba: agrega `Recargos` y corre `checkstyleMain`. Debes ver: `Cyclomatic Complexity is 5 (max allowed is 4)` y `BUILD FAILED`. Bórrala.
 
@@ -598,8 +592,6 @@ La sintaxis del archivo es válida y tiene los cinco pasos, pero el flujo en sí
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon un error de sangría en `calidad.yml` (por ejemplo, quita dos espacios de `steps:`) y repite el script de Python. Debes ver: un error de YAML. Restáuralo.
 
 **Si no ves eso:** `Plugin [id: 'org.sonarqube'] was not found` → revisa la versión del plugin en el portal de Gradle. `sonar.organization` pedido aunque uses SonarQube propio → con tu servidor, `sonar.host.url` apunta a él y la organización no se usa.
@@ -708,8 +700,6 @@ El segundo intento **pasa**: el gancho revisa los archivos de tu carpeta (que el
 Por eso el gancho es una comodidad y la integración continua es la garantía: un gancho local lo puede saltar cualquiera.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: sube `Mal.java` con `git push --no-verify origin main`. Debes ver: el envío pasa, sin gancho. Esa es la razón de que el chequeo definitivo viva en el workflow.
 

@@ -235,8 +235,6 @@ Otros errores (un `NullPointerException`, por ejemplo) no entran en ese `catch`:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si el compilador dice que no encuentra `PesoExcedidoException`, falta la clase al principio del archivo → cópiala arriba de `Reparto`. Si el mensaje sale vacío (`null`), el constructor de la excepción no le pasa el texto a `super(...)`.
 
 ### Tema 3: No devolver null: Optional · Intermedio · 20 min
@@ -821,11 +819,9 @@ La línea «Tarifa» ya no sale. Para encontrar `catch` vacíos en tu proyecto, 
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (con el `catch` vacío) y ejecuta `java Reparto.java`. Debes ver: `Tarifa: 5000`, sin ningún error. Ese es el problema: se cobró mal y nadie lo supo.
-2. Cambia por el ejemplo 2, donde el `catch` lanza con contexto, y ejecuta. Debes ver: `El peso «3,5» no es un número entero de kilos`, la línea `Caused by: java.lang.NumberFormatException: For input string: "3,5"`, y ya no aparece la línea `Tarifa`.
-3. En tu editor busca `catch (` en toda la carpeta (Ctrl+Shift+F). Debes ver: la lista de todos los `catch` del proyecto, para revisar que ninguno quede vacío.
+1. En tu editor busca `catch (` en toda la carpeta (Ctrl+Shift+F). Debes ver: la lista de todos los `catch` del proyecto, para revisar que ninguno quede vacío.
 
-**Si no ves eso:** si en el paso 2 todavía sale `Tarifa: 5000`, quedó un `return 0;` dentro del `catch` → reemplázalo por el `throw new IllegalArgumentException(...)` del ejemplo. Si no aparece `Caused by`, al lanzar no pasaste `e` como segundo argumento.
+**Si no ves eso:** si en el ejemplo 2 todavía sale `Tarifa: 5000`, quedó un `return 0;` dentro del `catch` → reemplázalo por el `throw new IllegalArgumentException(...)` del ejemplo. Si no aparece `Caused by`, al lanzar no pasaste `e` como segundo argumento.
 
 
 ## Autoevaluación del capítulo

@@ -86,8 +86,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta la línea de springdoc → generaste sin `springdoc-openapi` en `dependencies`.
 
 ### Tema 2: La API de pedidos, con usuario y contraseña · Intermedio · 25 min
@@ -237,8 +235,6 @@ pedido inexistente: 404
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: envía `{"cliente":"","cantidad":0}`. Debes ver: `datos inválidos: 400`.
 
 **Si no ves eso:** `403` al crear con credenciales → falta `csrf.disable()`. `401` incluso con credenciales → revisa usuario y contraseña de `application.properties` (y que reiniciaste tras cambiarlos). `Port 8080 was already in use` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication`.
@@ -328,8 +324,6 @@ la API sigue protegida: 401
 La documentación ya es pública; la API sigue pidiendo credenciales.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Aplica el cambio, reinicia y repite. Debes ver: `200`.
 2. Rompe y comprueba: pide `/pedidos/1` sin credenciales. Debes ver: `401`: solo la documentación quedó abierta, la API no.
@@ -515,8 +509,6 @@ Con «Authorize» se escriben el usuario y la contraseña una sola vez, y «Try 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: quita `@Hidden` del endpoint interno y reinicia. Debes ver: `/interno/estado` aparece en la lista de rutas del contrato. Devuélvelo.
 
 **Si no ves eso:** el título sigue siendo «OpenAPI definition» → `OpenApiConfig` no está en el paquete `co.reparto.api` o le falta `@Configuration`. Falta el botón «Authorize» → no está el `@SecurityScheme` o el nombre de `@SecurityRequirement` no coincide con el suyo (`basicAuth`).
@@ -616,8 +608,6 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
 2. Rompe y comprueba: cambia el título en `OpenApiConfig` y corre. Debes ver: falla `elContratoDescribeLaApi`.
 
@@ -716,8 +706,6 @@ tests="1" skipped="0" failures="0"
 Si alguien borra `application-prod.properties` por error, esta prueba falla antes de que la documentación se publique.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arranca sin el perfil y repite. Debes ver: `200` (la documentación sí existe en desarrollo).
 2. Rompe y comprueba: borra `application-prod.properties` y corre las pruebas. Debes ver: falla `DocumentacionEnProduccionTests`, porque el contrato volvió a publicarse.

@@ -139,8 +139,6 @@ Las cuatro dicen `MapPublicIpOnLaunch=False`, y sin embargo dos son públicas. S
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Dibuja en papel qué pondrías en cada una para una tienda: balanceador, API, base de datos y caché.
 2. **Rompe y comprueba · 3 min:** predice qué pasa si agregas la ruta a la tabla **principal**. Ejecuta `t=$(aws ec2 describe-route-tables --filters Name=vpc-id,Values=$vpc Name=association.main,Values=true --query 'RouteTables[0].RouteTableId' --output text)` y luego `aws ec2 create-route --route-table-id $t --destination-cidr-block 0.0.0.0/0 --gateway-id $(aws ec2 describe-internet-gateways --query 'InternetGateways[?Attachments[0].VpcId==`'$vpc'`].InternetGatewayId' --output text)`. Repite `publicas.py`: las cuatro son públicas, también la de la base de datos. Quita la ruta con `aws ec2 delete-route --route-table-id $t --destination-cidr-block 0.0.0.0/0`.
 
@@ -239,8 +237,6 @@ corregido
 La regla correcta seguía ahí, pero la nueva la volvía inútil: las reglas se **suman**, y basta una abierta. El código de salida permite poner esta revisión en la integración continua.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega un grupo `cache` para Redis que solo acepte a la API en el puerto 6379, y confírmalo con `quien_entra.py`.
 2. **Rompe y comprueba · 2 min:** predice qué dice la revisión si abres el puerto 22 a `0.0.0.0/0` en el grupo `api`. Hazlo, léelo y quítalo. Para administrar servidores sin abrir el 22 existe *Session Manager*.
@@ -367,8 +363,6 @@ El reparto por pesos es al azar, así que la cifra exacta cambia en cada prueba.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 3 min:** predice qué recibe el cliente si caen **todas** las copias. Vuelve a enviar todo al grupo estable con `aws elbv2 modify-listener --listener-arn $oyente --default-actions Type=forward,TargetGroupArn=$estable`, detén las dos con `docker stop web1 web2`, corre `bash esperar_salud.sh $estable unhealthy 2` y luego `bash contar.sh 8080 5`: sale `ERROR=5`, y `curl -i localhost:8080/` responde `504`. El balanceador sigue en pie, pero no tiene a quién enviar. Enciéndelas con `docker start web1 web2`.
 
 **Si no ves eso:** si las copias salen `unhealthy`, sus IP cambiaron al reiniciar los contenedores: regístralas otra vez con `register-targets`.
@@ -450,9 +444,9 @@ Aquí solo compruebas la configuración: Floci guarda los registros pero no resp
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y explica por qué el NLB no puede enviar `X-Forwarded-For`.
-2. Elige balanceador para tres casos: una tienda web, un servidor PostgreSQL y una API usada en América y Europa. Compáralo con la tabla.
-3. **Rompe y comprueba · 2 min:** predice cuánto tarda en notarse un cambio con `TTL` de 86400. Son hasta 24 horas: por eso se baja el TTL **antes** de una migración, no el mismo día.
+1. Elige balanceador para tres casos: una tienda web, un servidor PostgreSQL y una API usada en América y Europa. Compáralo con la tabla.
+
+2. **Rompe y comprueba · 2 min:** predice cuánto tarda en notarse un cambio con `TTL` de 86400. Son hasta 24 horas: por eso se baja el TTL **antes** de una migración, no el mismo día.
 
 **Si no ves eso:** si el puerto 8081 no responde, espera a que el destino esté sano: `aws elbv2 describe-target-health --target-group-arn $tcp`.
 

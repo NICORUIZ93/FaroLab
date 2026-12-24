@@ -744,8 +744,6 @@ flutter test test/pedido_test.dart
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Comprueba que `FaroLogisticaApp` recibe dependencias opcionales por constructor para permitir dobles de prueba en `widget_test.dart` sin tocar red real.
 2. Si cambias de usuario entre pruebas, confirma que `signOut()` borra los tres registros del almacenamiento seguro (`accessToken`, `refreshToken`, `expiration`).
 
@@ -1234,8 +1232,6 @@ flutter test test/offline_store_test.dart
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Observa en `enqueueEvidence()` que el `SecretBox` concatenado usa nonce de `12` bytes y MAC de `16` bytes estándar en AES-GCM.
 2. Si cambias el archivo fuente en pruebas manuales, asegúrate de pasar una extensión válida (`.jpg`, `.jpeg` o `.png`) porque `enqueueEvidence` rechaza cualquier otro formato antes de cifrar.
@@ -1805,8 +1801,6 @@ La prueba visual final en Android Emulator o iOS Simulator la ejecutas directame
 ![Pantalla Mis entregas en Flutter trabajando sin conexión con cambio pendiente de sincronización](./figures/07-flutter-ruta-offline.png)
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Hito 75 % completado:** ejecuta `flutter analyze && flutter test`, levanta la app en tu emulador e inicia sesión con `bruno` / `bruno-local-only`.
 2. **Siguiente paso (Módulo 5 · 75 % → 85 %):** completarás el procesamiento asíncrono de evidencias con Floci S3, Outbox transaccional, SQS y `evidence-worker`.

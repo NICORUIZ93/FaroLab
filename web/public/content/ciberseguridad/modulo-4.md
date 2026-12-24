@@ -116,10 +116,7 @@ Son miles de veces más trabajo por intento, y eso en un solo núcleo: con SHA-2
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Los dos usuarios con la misma contraseña deben tener registros distintos.
-2. Rompe y comprueba: cambia `os.urandom(16)` por `b"igual-para-todos"`. Ahora `mismo registro` da `True`: con romper una contraseña caen todas las iguales. Restaura el valor.
+1. Rompe y comprueba: cambia `os.urandom(16)` por `b"igual-para-todos"`. Ahora `mismo registro` da `True`: con romper una contraseña caen todas las iguales. Restaura el valor.
 
 **Si no ves eso:** si `scrypt` da error de memoria, tu versión de OpenSSL pide más: sube `maxmem`. Si tu equipo es muy rápido y pasa de 100 intentos, sube `n` a `2**16`.
 
@@ -226,8 +223,6 @@ Sin conocer la clave, un observador sabe qué pagos son iguales y en qué posici
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el Ejemplo 1. Solo el original debe abrirse.
 
 **Si no ves eso:** si Python no encuentra `cryptography`, usa `.venv/bin/python` y no el del sistema.
@@ -311,8 +306,6 @@ Los dos certificados dicen lo mismo. Solo uno tiene la firma de la autoridad, y 
 | Vencimiento corto | Limita una llave robada | Sirve durante años |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: verifica la firma del contrato con otra llave pública, por ejemplo `openssl pkey -in falsa.key -pubout -out otra.pem`. Falla aunque el documento esté intacto: la firma pertenece a una sola llave.
 

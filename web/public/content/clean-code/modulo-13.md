@@ -304,8 +304,6 @@ La primera línea ahora dice `201`. El cuerpo sigue mostrando el dominio por den
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `PedidoController.java` del ejemplo 1, detén la aplicación con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y, en otra terminal, envía el `curl` del ejemplo. Debes ver: `{"id":{"valor":"<un id>"},"tarifa":{"pesos":9000}}`. Spring devolvió los records del dominio tal cual.
 
 **Si no ves eso:** si sigues recibiendo `404`, no reiniciaste `bootRun` después de guardar → Ctrl+C y vuelve a arrancar. Si el `curl` responde `415`, falta `-H 'Content-Type: application/json'`. En Windows, si el JSON da error de comillas, ejecuta el `curl` desde Git Bash.
@@ -558,8 +556,6 @@ El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `Ped
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `CrearPedidoRequest.java`, `PedidoCreadoResponse.java` y el controlador del ejemplo 1, reinicia y envía el `curl` del ejemplo. Debes ver: `HTTP/1.1 201` y `{"id":"<un id>","tarifa":9000}`, ya sin `valor` ni `pesos`.
 2. Guarda los cuatro archivos del ejemplo 2, reinicia y crea un pedido con el primer `curl`. Debes ver: `{"id":"<un id>","tarifa":9000}`. Copia ese id.
 
@@ -710,8 +706,6 @@ Cada excepción del dominio tiene su código HTTP en un solo lugar del adaptador
 #### Comprueba que funciona
 
 1. Con el código del tema 4, envía el pedido de 80 kg y luego el GET al id `00000000-0000-0000-0000-000000000001`. Debes ver: `HTTP/1.1 500` en los dos, y en la terminal de `bootRun` las líneas `ReglaDeNegocioException: El peso debe estar entre 1 y 50 kg: 80` y `PedidoNoEncontradoException: No existe el pedido ...`.
-2. Guarda `ErroresWeb.java` del ejemplo 2, reinicia y repite el pedido de 80 kg. Debes ver: `HTTP/1.1 422` y `{"detail":"El peso debe estar entre 1 y 50 kg: 80","status":422,"title":"Unprocessable Content"}`.
-3. Cambia `ErroresWeb.java` por la versión del ejemplo 3, reinicia y repite el GET. Debes ver: `HTTP/1.1 404` y `"detail":"No existe el pedido 00000000-0000-0000-0000-000000000001"`.
 
 **Si no ves eso:** si después de agregar `ErroresWeb` sigue el `500`, a la clase le falta `@RestControllerAdvice` o quedó fuera del paquete `co.reparto.pedidos` → revisa la anotación y la ruta. Si el `Content-Type` no dice `application/problem+json`, el método no devuelve un `ProblemDetail`.
 

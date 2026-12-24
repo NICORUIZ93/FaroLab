@@ -104,8 +104,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Observa el factory method `expandido(pedidoId, valorCentavos)`: rellena tanto `monto` como `valorCentavos` para que ningún consumidor v1 reciba `0`.
 2. **Si no ves eso:** revisa también qué ocurre cuando un cliente v1 envía solo `monto` en un `POST`: en fase Expand el receptor acepta `valorCentavos != 0 ? valorCentavos : monto`.
 
@@ -138,8 +136,6 @@ curl -s http://localhost:8080/pedidos/expand/101
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta el `curl` contra tu servidor corriendo. **Debes ver:** ambos campos `"monto": 18000` y `"valorCentavos": 18000` presentes en el mismo JSON.
 2. **Si no ves eso:** revisa que ningún filtro o vista JSON esté ocultando campos marcados como `@Deprecated`.

@@ -189,8 +189,6 @@ No issues found! (ran in 1.3s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita `items` de `List<Object?> get props` en `PedidoBorrador` y observa cómo `PedidoBloc` deja de emitir actualizaciones cuando agregas un segundo artículo porque `Equatable` considera ambos borradores idénticos.
 
 ---
@@ -283,8 +281,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m20_bloc_tes
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita `emit(PedidoEnviando(actuales));` de `_alConfirmarPedido` y observa cómo `blocTest` señala exactamente la falta del estado intermedio en la lista esperada.
 
 ---
@@ -325,8 +321,6 @@ No issues found! (ran in 1.7s)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
 

@@ -107,10 +107,7 @@ Si las tres métricas de impacto son `N` (nada se pierde), el impacto es cero y 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: el primero en `10.0` y el segundo en la franja baja (entre `0.1` y `3.9`).
-2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `-> 0.0`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `-> 0.0`.
 
 **Si no ves eso:** si la nota sale distinta, revisa los pesos de las tablas (`AV`, `AC`, etc.) contra la especificación 3.1. Si da error al partir el vector, confirma que escribiste las ocho métricas separadas por `/`.
 
@@ -173,8 +170,6 @@ H-02 | CRITICA  9.1 | INTERNO  | Puerto MySQL abierto solo en LAN
 El Command Injection expuesto va primero. Fíjate en que el MySQL con CVSS 9.1 queda por debajo del robo de sesión 7.5: la exposición a Internet pesa más que medio punto de severidad.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: cambia `"expuesto": False` del `H-02` a `True` y vuelve a ejecutar. Ahora el `H-02` (9.1) sube por encima del `H-03` (7.5).
 
@@ -274,8 +269,6 @@ como numeros: True
 Como texto, `1.9.0` sale *mayor* que `1.18.0` (porque `9` va después de `1`), lo que haría fallar el rango. Como tupla de números, el orden es correcto. Por eso el cruzador convierte cada versión antes de compararla.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `como texto: False` y `como numeros: True`.
 

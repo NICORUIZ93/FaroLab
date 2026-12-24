@@ -179,8 +179,6 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$URL"
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** `404` en la URL → el `addResourceHandler` no apunta a `file:uploads/`, o el nombre no coincide; `ls uploads/` para confirmar.
 
 ### Tema 4: Subir varios archivos a la vez · Experto · 25 min
@@ -290,8 +288,6 @@ Content-Disposition: inline; filename="comprobante.jpg"
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `inline` por `attachment`: el navegador ahora lo descarga en vez de mostrarlo.
 2. **Si no ves eso:** `404` → el nombre no existe en `uploads/`; `200` sin cabeceras → no estás usando `ResponseEntity` con los headers.

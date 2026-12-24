@@ -463,8 +463,6 @@ conductores-service caído           -> HTTP 503 Service Unavailable
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Revisa por qué `idempotencyKey` en `EventoPedido` permite `null` en los eventos `CREADO` y `ASIGNADO`, y se exige obligatoria únicamente en `PATCH /estado` y `POST /evidencias`.
 2. Si alguna transición inválida devolviera `500` en lugar de `409`, revisa que `PedidoExceptionHandler` esté en el paquete `co.reparto.pedidos.pedido` (escaneado por `@SpringBootApplication`).
 
@@ -591,8 +589,6 @@ Contrato REST definido con 4 DTOs record sin exponer clienteId ni objectKey.
 - `POST /pedidos/{id}/evidencias` con SVG falso → `415 Unsupported Media Type`
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Hito 25 % completado:** ya tienes creadas las entidades JPA (`Pedido`, `EventoPedido`), ambos repositorios, `ConductorController`, `PedidoExceptionHandler` y los 4 DTOs de entrada/salida.
 2. **Siguiente paso (Módulo 2 · 25 % → 45 %):** conectarás Spring Boot con PostgreSQL, levantarás Keycloak (`reparto-realm.json`), escribirás los controladores y configurarás mTLS entre microservicios para probar el backend en vivo.

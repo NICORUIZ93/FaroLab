@@ -139,10 +139,9 @@ Funciona igual: si el archivo tiene un `export default`, Angular lo toma solo.
 
 #### Comprueba que funciona
 
-1. Deja `inicio.ts`, `productos.ts`, `app.routes.ts`, `app.ts` y `app.html` como en el ejemplo 1. Con `npm start` encendido, abre `http://localhost:4200/` y la pestaña Network de F12. Debes ver: «Bienvenido a La Espiga» y la descarga de `main-….js`.
-2. Toca «Productos». Debes ver: «Productos» y en Network un `chunk-….js` nuevo, la página de productos.
-3. Vuelve a Inicio y otra vez a Productos. Debes ver: ninguna descarga nueva en Network.
-4. Cambia `productos.ts` y `app.routes.ts` por los del ejemplo 2 (`export default`, sin `.then`). Debes ver: «Productos», igual que antes.
+1. Toca «Productos». Debes ver: «Productos» y en Network un `chunk-….js` nuevo, la página de productos.
+
+2. Vuelve a Inicio y otra vez a Productos. Debes ver: ninguna descarga nueva en Network.
 
 **Si no ves eso:** Network no muestra el chunk nuevo → estaba abierta después de cargar: abre F12 primero, recarga en `/` y luego toca Productos. Si `app.routes.ts` todavía tiene `import { Productos }` arriba, el chunk no se separa: es el error del tema 9.
 
@@ -251,8 +250,6 @@ Así se ve en `localhost:4200/cuenta/datos`; en `/cuenta` dice «Tienes 2 pedido
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** la terminal dice que no encuentra `../pedidos/pedidos` → `cuenta.routes.ts` no quedó dentro de la carpeta `src/app/cuenta`. La página queda en blanco al entrar a `/cuenta` → el nombre en `.then(m => m.CUENTA_ROUTES)` no es igual al que exporta `cuenta.routes.ts`.
 
 ### Tema 3: Los Lazy chunks en ng build · Básico · 10 min
@@ -317,10 +314,9 @@ Aparece Lazy chunk files, con una fila por cada grupo perezoso. El chunk sin nom
 
 #### Comprueba que funciona
 
-1. Pon el `app.routes.ts` del ejemplo 1 (todo con `component`) y ejecuta `ng build`. Debes ver: solo la tabla `Initial chunk files`, sin `Lazy chunk files`.
-2. Vuelve a los archivos del tema 2 y ejecuta `ng build` otra vez. Debes ver: una tabla `Lazy chunk files` con las filas `cuenta-routes` y `productos`.
+1. Vuelve a los archivos del tema 2 y ejecuta `ng build` otra vez. Debes ver: una tabla `Lazy chunk files` con las filas `cuenta-routes` y `productos`.
 
-**Si no ves eso:** `ng build` dice que no encuentra el proyecto → ejecútalo en la carpeta que tiene `angular.json`. Falta la fila `productos` en el paso 2 → `app.routes.ts` todavía tiene `import { Productos }` arriba. Los nombres de archivo (`chunk-….js`) y los tamaños no serán idénticos a los del ejemplo: lo que importa son las filas.
+**Si no ves eso:** `ng build` dice que no encuentra el proyecto → ejecútalo en la carpeta que tiene `angular.json`. Falta la fila `productos` en el paso 1 → `app.routes.ts` todavía tiene `import { Productos }` arriba. Los nombres de archivo (`chunk-….js`) y los tamaños no serán idénticos a los del ejemplo: lo que importa son las filas.
 
 ### Tema 4: Guards funcionales: CanActivateFn · Intermedio · 20 min
 
@@ -438,8 +434,6 @@ Después de tocar «Mi cuenta» sin haber entrado:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** entras a la cuenta sin sesión → el guard no está en la ruta: revisa `canActivate: [sesionGuard]` en la ruta `cuenta`. El botón «Entrar» no te lleva a `/cuenta` → `entrar.ts` debe activar la sesión antes de `navigateByUrl('/cuenta')`.
 
 ### Tema 5: CanDeactivateFn · Intermedio · 15 min
@@ -529,8 +523,6 @@ Después de tocar «Tu pedido», escribir «Sin azúcar» y tocar «Inicio», el
 Al tocar Inicio el navegador pregunta «Tienes cambios sin guardar. ¿Salir de todos modos?». Con Cancelar te quedas en `/pedido`, como en el recuadro; con Aceptar vas a Inicio. Si tocas Guardar antes, sales sin pregunta.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Toca «Guardar» y luego «Inicio». Debes ver: vas a «Bienvenido a La Espiga» sin ninguna pregunta.
 
@@ -852,11 +844,7 @@ El servidor responde `GET /api/productos/99 -> 404`, la consola muestra un `ERRO
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Enciende el servidor de práctica (`node api/servidor.mjs`). Crea `producto-resolver.ts` y cambia `detalle.ts`, `productos.ts`, `app.routes.ts` y `app.config.ts` como en el ejemplo 1. Entra a Productos y toca «Almojábana». Debes ver: «Almojábana: 2200».
-2. Cambia el resolver por el del ejemplo 2 (`?espera=800`) y toca otra vez «Almojábana» desde la lista. Debes ver: durante casi un segundo la dirección sigue en `/productos` con la lista; luego aparecen `/productos/2` y «Almojábana: 2200» a la vez.
-3. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la ruta a `resolve: { item: productoResolver }` y abre `localhost:4200/productos/2`. Debes ver: solo la barra y en la consola `ERROR TypeError: Cannot read properties of undefined (reading 'nombre')`: el nombre del `resolve` debe ser igual al del `input`. Vuelve a `producto`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la ruta a `resolve: { item: productoResolver }` y abre `localhost:4200/productos/2`. Debes ver: solo la barra y en la consola `ERROR TypeError: Cannot read properties of undefined (reading 'nombre')`: el nombre del `resolve` debe ser igual al del `input`. Vuelve a `producto`.
 
 **Si no ves eso:** la página de detalle nunca aparece y la terminal del servidor no muestra nada → el servidor está apagado. La terminal de `npm start` dice que falta el input `producto` → `app.config.ts` necesita `withComponentInputBinding()` y la clave de `resolve` debe llamarse `producto`, igual que el input.
 
@@ -946,8 +934,6 @@ export const productoResolver: ResolveFn<boolean> = (route, state) => {
 El tipo viene como `ResolveFn<boolean>`: cámbialo por lo que traiga, como `ResolveFn<Producto>` en el tema 7.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el comando responde que el archivo ya existe → lo creaste en los temas 6 o 7: bórralo o usa otro nombre, por ejemplo `ng g guard admin2 --implements CanMatch`. Si `ng g guard` se queda esperando una respuesta, olvidaste `--implements`: elige el tipo con las flechas y Enter.
 
@@ -1068,11 +1054,9 @@ El nombre dentro de `.then(m => m.…)` debe ser igual al de la clase exportada.
 
 #### Comprueba que funciona
 
-1. Con las páginas del tema 1, cambia `app.routes.ts` por el del ejemplo 1 y ejecuta `ng build`. Debes ver: en `Lazy chunk files` la fila `productos` con `65 bytes`, sin ningún aviso.
-2. Cambia `app.routes.ts` por el del ejemplo 2 (con `redirectTo`) y ejecuta `ng build`. Debes ver: la fila `productos` vuelve a `303 bytes`.
-3. Escribe `m.Producto` (sin la s) dentro del `.then` y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2551: Property 'Producto' does not exist on type…` con `Did you mean 'Productos'?`. Vuelve a poner la s.
+1. Escribe `m.Producto` (sin la s) dentro del `.then` y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2551: Property 'Producto' does not exist on type…` con `Did you mean 'Productos'?`. Vuelve a poner la s.
 
-**Si no ves eso:** los tamaños de tu tabla no son 65 y 303 → tu `productos.ts` no es exactamente el del tema 1; lo que importa es que en el paso 1 la fila quede casi vacía y en el paso 2 vuelva a crecer. Sin `ng build`, `npm start` no muestra esta tabla: hay que ejecutar `ng build`.
+**Si no ves eso:** los tamaños de tu tabla no son 65 y 303 → tu `productos.ts` no es exactamente el del tema 1; lo que importa es que en el ejemplo 1 la fila quede casi vacía y en el ejemplo 2 vuelva a crecer. Sin `ng build`, `npm start` no muestra esta tabla: hay que ejecutar `ng build`.
 
 ## Autoevaluación del capítulo
 

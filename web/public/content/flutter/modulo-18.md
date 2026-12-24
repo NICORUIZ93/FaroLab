@@ -73,8 +73,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita la palabra `const` antes de `AppConfig(...)` dentro de `AppConfig.desdeEntorno()` manteniendo `String.fromEnvironment` y observa el error de compilación que exige evaluación constante.
 
 ---
@@ -167,8 +165,6 @@ Tools • Dart 3.14.0
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** intenta ejecutar mentalmente o en terminal `flutter build appbundle --obfuscate` sin `--split-debug-info` y observa que el CLI de Flutter exige especificar el directorio de símbolos.
 
@@ -265,8 +261,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
 2. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.

@@ -257,8 +257,6 @@ Se ve igual, pero ahora, al tocar «Productos», el foco quedó en `<h1 tabindex
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: la misma página, y en la consola `document.activeElement.outerHTML` da `<h1 tabindex="-1">Productos</h1>`.
 
 **Si no ves eso:** el foco no se mueve con el ejemplo 2 → al `<h1>` le falta `tabindex="-1"`, o el `<router-outlet />` no está dentro de `<main>` y `main h1` no encuentra nada. El build dice que `filter` no existe → falta `import { filter } from 'rxjs';`.
@@ -365,10 +363,7 @@ Al abrir, el foco entró solo a «Confirmar». Tab fue a «Cancelar» y de ahí 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda los archivos del ejemplo 1, toca «Hacer pedido» y presiona Tab tres veces. Debes ver: «Confirmar pedido» con sus dos botones, y el tercer Tab ya está en «Ayuda», fuera del modal.
-2. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 borra `cdkTrapFocus [cdkTrapFocusAutoCapture]="true"`, guarda, toca «Hacer pedido» y presiona Tab tres veces. Debes ver: el foco pasa por «Confirmar» y «Cancelar» y se escapa a «Ayuda», detrás del modal. Vuelve a ponerlo.
+1. **Rompe y comprueba · 2 min:** en `app.html` del ejemplo 2 borra `cdkTrapFocus [cdkTrapFocusAutoCapture]="true"`, guarda, toca «Hacer pedido» y presiona Tab tres veces. Debes ver: el foco pasa por «Confirmar» y «Cancelar» y se escapa a «Ayuda», detrás del modal. Vuelve a ponerlo.
 
 **Si no ves eso:** Tab sigue saliendo del modal → falta `CdkTrapFocus` en el `imports` de `app.ts`; sin él, `cdkTrapFocus` es un atributo más. El foco no entra solo al abrir → falta `[cdkTrapFocusAutoCapture]="true"`.
 
@@ -460,8 +455,6 @@ Lo anunciado no se ve. En F12 (Elementos), al final del `<body>` apareció `<div
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el `app.ts` del ejemplo 2, recarga y toca el botón una vez. Debes ver: «Carrito: 1 productos» y, al final del `<body>` en Elementos, un `<div class="cdk-live-announcer-element cdk-visually-hidden" …>` con el texto «Pan de bono agregado al carrito».
 
 **Si no ves eso:** no encuentras el texto del anuncio → no tocaste el botón después de recargar; el texto entra con cada `announce`, y no se ve en la página porque `cdk-visually-hidden` lo esconde. El build dice que no encuentra `@angular/cdk/a11y` → instala el CDK con `npm install @angular/cdk`.
@@ -537,8 +530,6 @@ El mismo código del ejemplo 1. Después de presionar Tab y luego la flecha dere
 Tab llegó a la pestaña elegida y la flecha derecha pasó a «Almojábana», que se abrió sola. Otra flecha derecha volvió a «Pan de bono» (da la vuelta), e Inicio y Fin van a la primera y a la última.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Presiona Tab y luego la flecha derecha. Debes ver: «Cuajada y harina de maíz.» Otra flecha derecha vuelve a «Queso costeño y almidón de yuca.»
 
@@ -675,8 +666,6 @@ El `alt` describe la imagen y `aria-label` le da nombre al botón: axe ya no enc
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el `app.html` del ejemplo 2 y repite el comando. Debes ver: `✓  1 e2e/a11y.spec.ts:4:5 › la página no tiene problemas de accesibilidad` y `1 passed`.
 
 **Si no ves eso:** la prueba falla con un error de conexión → `ng serve` no está encendido en `http://localhost:4200`. Sale una regla de más (por ejemplo, de contraste) → tienes estilos o contenido distinto al del ejemplo; quita lo que no está en el `app.html` del tema.
@@ -763,8 +752,6 @@ En la prueba, Tab recorrió en este orden: «Inicio», «Pedido», «Agregar», 
 Al llegar con Tab, el botón «Agregar» mostró un borde café de 3 px, separado 2 px. Con un clic del mouse no apareció: `:focus-visible` solo se aplica cuando el foco llega con el teclado. Nunca escribas `outline: none` sin poner otro borde.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el borde no cambia → pusiste la regla en `app.css`, que solo aplica a ese componente; va en `src/styles.css`. En Safari, Tab salta los enlaces → es una opción del navegador (Opción+Tab los incluye).
 
@@ -892,8 +879,6 @@ $ ng test --watch=false
 `[aria-label]` enlaza el atributo a una expresión: con el input `almojábana`, el botón se llama «Agregar almojábana».
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda el `boton.ts` del ejemplo 2 (con `aria-label`) y repite. Debes ver: `Tests  1 passed (1)`; la página sigue mostrando «+».
 2. Guarda los dos archivos del ejemplo 3 y repite. Debes ver: `Tests  1 passed (1)`.

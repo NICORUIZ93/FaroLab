@@ -69,8 +69,6 @@ Hola, Tienda Aurora
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `dart --version` y confirma una versión `Dart SDK version: 3.x`.
 2. **Rompe y comprueba · 2 min:** quita el punto y coma `;` al final de `print(...)` y ejecuta `dart run hola.dart`; observa el mensaje exacto del compilador antes de restaurarlo.
 
@@ -120,8 +118,6 @@ Tienda Aurora | unidades=3 | subtotal=4470 | totalConIva=5319
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** cambia `var unidades = 2;` por `final unidades = 2;` e intenta reasignar `unidades = unidades + 1;` para confirmar que el compilador bloquea la mutación.
 
@@ -178,8 +174,6 @@ TEE-003 x2 -> $22.40
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** quita `sku:` en la llamada a `formatearLinea(...)` y comprueba cómo Dart exige la etiqueta obligatoria al compilar.
 
@@ -239,8 +233,6 @@ Null check operator used on a null value
 [Laboratorio visual interactivo: Árbol de Widgets y Layout Row/Column en vivo](/visuals/temas/flutter/widgets-estado-layout.html)
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** ejecuta `dart run null_safety.dart --forzar-crash` para observar el stacktrace real producido por `!` sobre un `null`.
 

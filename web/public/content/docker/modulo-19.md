@@ -174,8 +174,6 @@ La imagen corre como `node`, no trae npm, y lleva solo los paquetes de producci�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Mira el tamaño con `docker images aurora/final-api:1.0` y compáralo con `node:26-alpine`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si la API no encuentra el secreto. Ejecuta `docker run --rm aurora/final-api:1.0`: termina de inmediato con `ENOENT: no such file or directory, open '/run/secrets/db_clave'`. La API se niega a arrancar sin su contraseña, que es lo correcto: un error claro al arrancar es mucho mejor que fallar después.
 

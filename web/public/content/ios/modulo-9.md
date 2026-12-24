@@ -197,8 +197,6 @@ Los dos marcos detectaron el error. El de Swift Testing mostró además el valor
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta de nuevo. Debes ver: los fallos de las dos pruebas del frágil, con el valor 5000 obtenido en lugar de 6000. Restaura la regla correcta.
 
 **Si no ves eso:** si `swift test` dice `no such module 'Testing'`, usa un Xcode de la versión 16 o posterior. Si el Ejemplo 4 no falla, el archivo `Tarifa.swift` no se reemplazó: revisa que sea el de `Sources/Ruta`.
@@ -425,8 +423,6 @@ Test run with 3 tests in 0 suites passed
 Las tres pruebas `async` aprobaron: una espera la respuesta con `await`, otra comprueba que se lanza **ese** error y la tercera cuenta los avisos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: cambia en el Ejemplo 4 `expectedCount: 3` por `expectedCount: 2` y ejecuta. Debes ver: un fallo en `avisaUnaVezPorGuia`; la prueba cuenta los avisos reales, no los que tú creías.
 
@@ -678,8 +674,6 @@ El mock falló porque el servicio **no hizo** una llamada que debía hacer. Un s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `faltaron llamadas: ["EN-4473"]`. Añade la segunda consulta al servicio de la prueba y vuelve a ejecutar para que apruebe.
 
 **Si no ves eso:** si el compilador protesta por la variable estática de `RedDeMentira`, copia el `nonisolated(unsafe)` tal como está: los datos compartidos entre pruebas deben estar marcados así en Swift 6. Si dos pruebas se pisan, la suite del Ejemplo 3 debe llevar `.serialized`.
@@ -903,8 +897,6 @@ call to main actor-isolated initializer 'init(content:)' in a synchronous noniso
 El compilador no deja dibujar una vista desde un contexto que no es el del hilo principal: el error aparece al compilar, no a medianoche en una ejecución.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `call to main actor-isolated initializer 'init(content:)' in a synchronous nonisolated context`.
 

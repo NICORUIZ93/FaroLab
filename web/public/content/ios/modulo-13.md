@@ -271,10 +271,7 @@ La decisión vive en una función y se prueba: la versión correcta no anima cua
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 1. Debes ver: `** TEST SUCCEEDED **` y seis líneas `t=…` donde el valor sube de 0 a casi 1.
-2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y la línea `XCTAssertNil failed`.
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y la línea `XCTAssertNil failed`.
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el destino, ejecuta `xcrun simctl list devices available` y cambia `iPhone 17` por un simulador que tengas. Si no aparece ningún archivo `salida-…txt`, la prueba falló antes de llegar a `Registro.guardar`: mira el mensaje de error completo de `xcodebuild`.
 
@@ -623,8 +620,6 @@ Con la regla de corte deshabilitada, la altura no cambia aunque el ancho se redu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertGreaterThan failed`.
 
 **Si no ves eso:** si el compilador dice que `Layout` no cumple el protocolo, revisa la firma de `sizeThatFits` (lleva `cache: inout ()`). Si las alturas salen en 0, `ImageRenderer` no dibujó la vista: confirma que la prueba tiene `@MainActor`.
@@ -925,8 +920,6 @@ El modelo cambió, pero la vista de UIKit sigue con el texto viejo: dos fuentes 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `XCTAssertEqual failed`.
 
 **Si no ves eso:** si `buscarTextView` devuelve `nil`, la vista no se construyó: comprueba que `montar` crea la ventana y que `girarElBucle` se ejecuta. Si el compilador protesta por aislamiento de actores en el coordinador, confirma que lleva `@MainActor`.
@@ -1183,8 +1176,6 @@ la vista está dentro: true
 La vista **aparece** en la pantalla, pero el controlador no figura como hijo: a ojo todo parece bien, y es justo por eso un error difícil de notar. Los avisos de rotación o de cambio de tamaño de texto no le llegarían. Restaura el archivo del Ejemplo 1.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `** TEST FAILED **` y `hijos de la pantalla: 0`.
 

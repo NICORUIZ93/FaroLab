@@ -117,8 +117,6 @@ Con `0.0.0.0`, `docker port` muestra que el puerto queda publicado en **todas** 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que `docker port` reporta `0.0.0.0:8085`, señal de que el objetivo quedaría expuesto a la red.
 
 **Si no ves eso:** si `docker compose` no existe, usa `podman compose` o `podman-compose`. Si el código no llega a 200, la imagen aún está arrancando: Juice Shop tarda unos segundos; vuelve a ejecutar el bucle de espera.
@@ -195,8 +193,6 @@ X-Recruiting: /#/jobs
 Las cabeceras quedan guardadas en `salidas/cabeceras-01.txt` y la bitácora gana una fila que **apunta** a ese archivo. El informe se construirá leyendo evidencias, no recuerdos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: borra la carpeta `salidas/` con `rm -rf salidas` y vuelve a ejecutar el Ejemplo 2. Debes ver un error de `curl` al no poder escribir el archivo, señal de que la evidencia necesita su carpeta.
 
@@ -298,8 +294,6 @@ fin
 En el primer caso el guardián deja pasar y el escaneo se ejecutaría; en el segundo, el `&&` corta la cadena y el escaneo nunca ocurre. Así el límite legal deja de depender de que te acuerdes.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver que el intento autorizado llega a `-> aquí iría el escaneo`, pero el no autorizado se corta y ese texto no aparece.
 

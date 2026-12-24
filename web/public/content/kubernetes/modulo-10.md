@@ -299,8 +299,8 @@ Esa anotación solo la entiende Traefik. Con otro controlador el Ingress seguir�
 #### Comprueba que funciona
 
 1. Crea un middleware `redirectScheme` que mande todo a `https` y engánchalo a la web: `curl -I` responde con una redirección.
-2. Quita la anotación del Ingress de la API y repite el ejemplo 2: la API vuelve a recibir `/api/pedidos`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la anotación nombra mal el middleware. Escribe `default-quitar-ap@kubernetescrd`: la ruta `/api` deja de funcionar (Traefik no publica una ruta con un middleware inexistente) y el registro de Traefik lo explica: `kubectl logs -n kube-system deploy/traefik | grep quitar-ap`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la anotación nombra mal el middleware. Escribe `default-quitar-ap@kubernetescrd`: la ruta `/api` deja de funcionar (Traefik no publica una ruta con un middleware inexistente) y el registro de Traefik lo explica: `kubectl logs -n kube-system deploy/traefik | grep quitar-ap`.
 
 **Si no ves eso:** si `kubectl apply -f middlewares.yaml` dice `no matches for kind "Middleware"`, tu controlador no es Traefik: los middlewares son propios de Traefik; usa las anotaciones de tu controlador o pasa a Gateway API.
 
@@ -600,9 +600,9 @@ Las 5 peticiones con la cabecera fueron a la v2, y la API recibió `/pedidos`: e
 
 #### Comprueba que funciona
 
-1. Cambia los pesos a `50` y `50` y repite el ejemplo 2.
-2. Termina el *canary*: pon la v1 en `weight: 0` y la v2 en `100`. Luego borra la regla de la cabecera, que ya no hace falta.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si un `backendRef` apunta a un Service que no existe. Cambia `aurora-api-v2` por `aurora-api-v3` en la regla de pesos: el estado de la ruta muestra `ResolvedRefs=False` con el motivo `BackendNotFound`, y la parte del tráfico que iba a ese destino recibe un error `500`.
+1. Termina el *canary*: pon la v1 en `weight: 0` y la v2 en `100`. Luego borra la regla de la cabecera, que ya no hace falta.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si un `backendRef` apunta a un Service que no existe. Cambia `aurora-api-v2` por `aurora-api-v3` en la regla de pesos: el estado de la ruta muestra `ResolvedRefs=False` con el motivo `BackendNotFound`, y la parte del tráfico que iba a ese destino recibe un error `500`.
 
 **Si no ves eso:** si el ejemplo 2 da 100 % a una sola versión, revisa que la regla 2 tenga los dos `backendRefs` con sus `weight` y que la cabecera `X-Version` no se esté enviando.
 

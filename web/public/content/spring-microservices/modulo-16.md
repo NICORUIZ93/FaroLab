@@ -239,8 +239,6 @@ grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** ajusta `decision_wait` según la duración máxima de tus flujos síncronos.
 
 ---

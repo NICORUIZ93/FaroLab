@@ -201,8 +201,6 @@ Con `--force-delete-without-recovery` desaparece al instante y no hay `restore`.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** predice qué pasa si intentas leer un secreto que está en ventana de recuperación. Responde con un error que dice que el secreto está marcado para borrado. Compruébalo y luego recupéralo con `restore-secret`.
 
 **Si no ves eso:** si `restore-secret` no encuentra el secreto, quizá lo borraste con `--force-delete-without-recovery` (irrecuperable); si `put-secret-value` dice `ResourceNotFoundException`, el secreto no existe: créalo primero con `create-secret`.
@@ -296,8 +294,6 @@ ParameterNotFound
 `get-parameter` falla con `ParameterNotFound`; `get-parameters` (en plural) no falla: devuelve los que existen y lista aparte los `InvalidParameters`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `/miapp/dev/db_host` y `/miapp/prod/db_host` con valores distintos.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si guardas otra vez un parámetro que ya existe sin `--overwrite`. SSM responde `ParameterAlreadyExists`. Con `--overwrite` sí lo actualiza (tema 4).
@@ -399,8 +395,6 @@ aws ssm get-parameter --name /web/dev/timeout:1 --query Parameter.Value --output
 El historial guarda cada versión. Con `nombre:1` lees el valor original: si el cambio a 60 causó problemas, sabes a qué volver.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice qué hace el script si el entorno no existe (`bash arranque.sh qa`). Se detiene al leer `/web/qa/url` con `ParameterNotFound`, gracias a la línea `set -e` del script. Un buen arranque debe fallar **pronto y claro** si falta configuración, en lugar de continuar con valores vacíos.
 

@@ -63,8 +63,6 @@ mods/aurora-api.jar empaquetado con descriptor module-info.class (exports com.au
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Verifica que `aurora.plugin.vip` y `aurora.app` declaran `requires aurora.api;`.
 2. **Rompe y comprueba · 2 min:** comenta temporalmente `exports com.aurora.api;` dentro de `aurora.api/module-info.java`, intenta compilar `aurora.app` y observa el error exacto: `package com.aurora.api is declared in module aurora.api, which does not export it`. Restaura `exports`.
 
@@ -105,8 +103,6 @@ Precio final Tienda Aurora: 1700 centavos
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Confirma que detecta `1` plugin (`VIP-15%`) dejando `2000` centavos en `1700`.
 2. **Rompe y comprueba · 2 min:** ejecuta el mismo JAR usando el antiguo classpath (`java -cp "mods/*" com.aurora.app.MotorPreciosApp`) y comprueba que imprime `Plugins detectados vía ServiceLoader: 0` porque ignoró los descriptores modulares `provides/uses`.
@@ -177,8 +173,6 @@ Precio final Tienda Aurora: 1700 centavos
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Comprueba que `aurora.plugin.vip/module-info.java` tampoco tiene ningún `exports`.
 2. **Rompe y comprueba · 2 min:** borra temporalmente `uses com.aurora.api.ReglaPrecio;` de `aurora.app/module-info.java`, recompila y ejecuta `MotorPreciosApp`; verifica el error `ServiceConfigurationError: module aurora.app does not declare uses com.aurora.api.ReglaPrecio`. Restaura `uses`.

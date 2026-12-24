@@ -433,8 +433,6 @@ En segundos vuelve la 1.0, `healthy`. La 2.0 queda en la máquina para investiga
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta los tres ejemplos y anota cuánto tardó la vuelta atrás.
 2. **Rompe y comprueba · 2 min:** predice qué pasa sin `--wait`. Despliega la 2.0 con `VERSION=2.0 docker compose up -d; echo $?`: el código es 0 aunque la versión está rota, porque Compose solo comprobó que el contenedor arrancó. A los pocos segundos `docker compose ps` dice `unhealthy`. Vuelve a la 1.0.
 

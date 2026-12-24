@@ -190,8 +190,6 @@ DESCRIPTION:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea tu clúster con la opción de tu sistema y ejecuta `kubectl get nodes`: un nodo `Ready`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pides un tipo de objeto que no existe. Ejecuta `kubectl get pizzas`: responde `the server doesn't have a resource type "pizzas"`. La API solo conoce los tipos que lista `api-resources` (en el capítulo 18 verás cómo las herramientas agregan tipos nuevos).
 
@@ -283,8 +281,6 @@ Started
 Los eventos cuentan la historia del Pod: `Scheduled` (el scheduler eligió nodo), `Pulled` (el kubelet tiene la imagen; si tuvo que descargarla verás antes `Pulling`), `Created` y `Started`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice qué pasa con una imagen que no existe. Ejecuta `kubectl create deployment roto --image=nginx:9.99-no-existe` y, tras 20 segundos, `kubectl get pods -l app=roto`: el estado es `ErrImagePull` o `ImagePullBackOff` (Kubernetes reintenta con esperas cada vez más largas). Bórralo con `kubectl delete deployment roto`.
 

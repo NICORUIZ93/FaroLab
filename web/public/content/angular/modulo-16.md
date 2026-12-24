@@ -135,8 +135,6 @@ export const appConfig: ApplicationConfig = {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Copia el ejemplo 1 (`app.config.ts` sin `provideHttpClient`), guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «HttpClient está listo».
 
 **Si no ves eso:** la página queda en blanco → abre la consola (F12): si habla de un proveedor de `HttpClient`, tu proyecto es anterior a Angular 22 y necesita `provideHttpClient()` como en el ejemplo 2. La terminal marca que no encuentra `HttpClient` → se importa de `@angular/common/http`.
@@ -326,8 +324,6 @@ Así se ve los dos primeros segundos: `productos()` vale `[]`, el `initialValue`
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Copia el ejemplo 2 en `app.ts` y `app.html`, guarda y abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000», y en la terminal del servidor `GET /api/productos -> 200`.
 
 **Si no ves eso:** `node` dice que no encuentra `api/servidor.mjs` → la carpeta `api` quedó dentro de `src`, o la terminal está en otra carpeta: debe estar al lado de `src`. La lista sale vacía y la terminal del servidor no muestra nada → el servidor está apagado: enciéndelo y recarga.
@@ -508,8 +504,6 @@ DELETE responde 204, sin cuerpo: por eso el mensaje se escribe a mano y no sale 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia al ejemplo 3, reinicia el servidor (Ctrl + C y `node api/servidor.mjs`) y toca Crear, Actualizar y Borrar en ese orden. Debes ver: «Borrado: Mantecada» y en el servidor `POST /api/productos -> 201`, `PUT /api/productos/1 -> 200` y `DELETE /api/productos/3 -> 204`.
 
 **Si no ves eso:** el Roscón sale con un número mayor que 4 → ya habías creado Roscones: reinicia el servidor para volver a los tres productos. «Borrar» no muestra nada y el servidor responde 404 al DELETE → la Mantecada ya estaba borrada: reinicia el servidor.
@@ -645,8 +639,6 @@ Así se ve con el servidor apagado. Enciéndelo (`node api/servidor.mjs`) y toca
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `@if (productos.hasValue()) {` por `@if (true) {` y ejecuta `ng build`. Debes ver: `TS2532: Object is possibly 'undefined'.` Antes de que llegue la respuesta, `value()` no tiene nada. Vuelve a `hasValue()`.
 
 **Si no ves eso:** la terminal de `npm start` marca un error en `value()` → la línea que lo usa debe quedar dentro de `@if (productos.hasValue())`. Nunca aparece «Cargando…» → la dirección no tiene `?espera=1500` y la respuesta llega demasiado rápido para verlo.
@@ -733,8 +725,6 @@ Con tres productos, el cuarto Siguiente pide `/api/productos/4`, que no existe. 
 Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /api/productos/4 -> 404`; el título desaparece porque `hasValue()` es false y `error()` tiene el error.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el título no cambia al tocar → la dirección no lee el signal: debe ser `` () => `${API}/${this.id()}` ``, con los paréntesis de `id()`. Ves «Ese producto no existe» antes de tiempo → en el tema 3 borraste la Mantecada (id 3) o creaste productos: reinicia el servidor.
 
@@ -890,8 +880,6 @@ export class App {
 `as e` le pone nombre al error para leer su `message`. Es útil para ti mientras programas; a la persona, mejor muéstrale un mensaje tuyo, como en el ejemplo 2.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** no aparece «El horno se apagó» → el servidor de práctica está apagado: enciéndelo con `node api/servidor.mjs`. La terminal de `npm start` marca un error en `e.status` → falta `HttpErrorResponse` en el `import` de `@angular/common/http`.
 
@@ -1071,8 +1059,6 @@ $ ng build
 El error aparece antes de publicar, en la línea exacta que hay que cambiar. Con interfaces escritas a mano, la página habría dicho «cuesta» sin número y nadie se habría enterado hasta que un cliente lo viera. Vuelve el contrato a `precio` y genera otra vez.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en `app.ts` cambia `{ id }` por `{ id: String(id) }` y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` con `Type 'string' is not assignable to type 'number'.`: el contrato dice que `id` es un número y el cliente generado lo exige. Vuelve a `{ id }`.
 

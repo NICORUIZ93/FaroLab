@@ -125,8 +125,6 @@ farologistica-360/
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `ls -la` en `farologistica-360/` y confirma la presencia de `settings.gradle.kts`, `build.gradle.kts`, `gradlew` y las subcarpetas de ambos servicios.
 2. Verifica que tienes clara la frontera de identidad: `ana` es dueña de los pedidos que crea; `bruno` lleva `conductor_id=1` firmado en su JWT.
 
@@ -216,8 +214,6 @@ ENTREGADO.permite(INCIDENCIA) -> false
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 ### Tema 3: Alcance y criterios de aceptación · Fundamentos · 30 min
 

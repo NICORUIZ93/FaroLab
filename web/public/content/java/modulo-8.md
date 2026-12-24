@@ -61,8 +61,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea el proyecto `tienda-datos` con la dependencia `com.h2database:h2:2.5.252`.
 2. **Rompe y comprueba · 2 min:** quita `;DB_CLOSE_DELAY=-1` de la URL H2, abre dos `try (Connection ...)` consecutivos creando la tabla en el primero y haciendo `SELECT` en el segundo; verifica el error `Table "PRODUCTOS" not found` antes de restaurar `;DB_CLOSE_DELAY=-1`.
 
@@ -116,8 +114,6 @@ PreparedStatement con '?': encontrado=false
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** pasa `"CAF-001' OR '1'='1"` a `buscarPorSku` y confirma que el `PreparedStatement` sigue devolviendo `encontrado=false` porque busca un SKU literal con comillas.
 
@@ -350,8 +346,6 @@ CAF-001 tras rollback (debe seguir en 5): Producto[sku=CAF-001, nombre=Café de 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** comenta temporalmente `conn.rollback();` dentro del `catch`, vuelve a ejecutar `gradle runJdbc` y comprueba cómo `CAF-001` queda en `stock=3` a pesar del error en `PAN-002`. Restaura `conn.rollback();`.
 
 ---
@@ -380,8 +374,6 @@ PAN-002 tras commit válido (debe bajar a 1): Producto[sku=PAN-002, nombre=Pan d
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Verifica las dos últimas líneas de `gradle runJdbc`: tras el pedido válido `(CAF-001: 2, PAN-002: 1)`, los saldos quedan exactamente en `3` y `1`.
 2. **Rompe y comprueba · 2 min:** intenta insertar un producto inicial con stock `-1` en `inicializarEsquemaYDatos` y confirma que H2 rechaza la fila lanzando `Check constraint violation`. Restaura el valor positivo.

@@ -218,9 +218,9 @@ trabajador arrancó
 
 #### Comprueba que funciona
 
-1. Repite el ejemplo 2 tres veces y mira cómo sube `RESTARTS` en `kubectl get pods`.
-2. Sube `failureThreshold` a 10 y mide cuánto tarda el reinicio ahora.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si la liveness comprueba una dependencia que no existe. Cambia el comando de la sonda a `["sh", "-c", "nc -z base-de-datos 5432"]`: el contenedor se reinicia una y otra vez hasta `CrashLoopBackOff`, aunque el proceso está perfecto. Así se producen los reinicios en cascada en producción.
+1. Sube `failureThreshold` a 10 y mide cuánto tarda el reinicio ahora.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si la liveness comprueba una dependencia que no existe. Cambia el comando de la sonda a `["sh", "-c", "nc -z base-de-datos 5432"]`: el contenedor se reinicia una y otra vez hasta `CrashLoopBackOff`, aunque el proceso está perfecto. Así se producen los reinicios en cascada en producción.
 
 **Si no ves eso:** si `RESTARTS` no sube, revisa que borraste el archivo correcto (`/tmp/vivo`) y que la sonda use la misma ruta.
 
@@ -342,9 +342,9 @@ Pasado el arranque, un cuelgue se detecta en ~4 segundos: la startup probe no re
 
 #### Comprueba que funciona
 
-1. Cambia `sleep 15` por `sleep 50` en el ejemplo 2: todavía arranca (el margen es de 60 s).
-2. Cámbialo a `sleep 70`: la startup probe se agota y el contenedor se reinicia.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si arreglas el ejemplo 1 con `initialDelaySeconds: 20` en la liveness en vez de una startup probe. Funciona, pero borra `/tmp/vivo` justo después de que el Pod arranque y mide cuánto tarda el reinicio: igual que antes, unos 4 s. Ahora reinícialo y bórralo en los primeros 20 s: no pasa nada hasta el segundo 20. Ese hueco ciego es lo que evita `startupProbe`.
+1. Cámbialo a `sleep 70`: la startup probe se agota y el contenedor se reinicia.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si arreglas el ejemplo 1 con `initialDelaySeconds: 20` en la liveness en vez de una startup probe. Funciona, pero borra `/tmp/vivo` justo después de que el Pod arranque y mide cuánto tarda el reinicio: igual que antes, unos 4 s. Ahora reinícialo y bórralo en los primeros 20 s: no pasa nada hasta el segundo 20. Ese hueco ciego es lo que evita `startupProbe`.
 
 **Si no ves eso:** si en el ejemplo 1 el Pod no se reinicia, revisa `initialDelaySeconds: 3`: la liveness debe empezar antes de que termine la «migración».
 

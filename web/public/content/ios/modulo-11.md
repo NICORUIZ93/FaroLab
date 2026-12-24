@@ -229,8 +229,6 @@ versión 1.0-beta: formato inválido (la tienda pide enteros separados por punto
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `versión 1.0-beta: formato inválido`.
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el esquema, comprueba el nombre con `xcodebuild -list`. Si `plutil` no encuentra el archivo, el compilado quedó en otra carpeta: busca `RutaTienda.app` dentro de `build`.
@@ -390,8 +388,6 @@ La imagen se ve igual de azul, pero lleva canal alfa: es el tipo de detalle que 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `hasAlpha: yes`.
 
 **Si no ves eso:** si no aparece `Assets.car`, revisa que el catálogo esté dentro de la carpeta `App` y que `ASSETCATALOG_COMPILER_APPICON_NAME` valga `AppIcon`. Si `sips` no está, estás fuera de macOS.
@@ -497,8 +493,6 @@ EXPORT FAILED
 La exportación para la tienda se detiene con `No Team Found in Archive`: el archivo se hizo sin equipo de desarrollo, así que no hay con qué firmar. Ese mensaje es el punto exacto donde empieza lo que requiere la cuenta de pago de Apple.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `error: exportArchive No Team Found in Archive` y `EXPORT FAILED`, no un `.ipa`.
 
@@ -632,8 +626,6 @@ App/PrivacyInfo.xcprivacy: (Encountered non-empty <false> on line 5)
 Una etiqueta sin cerrar bastó para que el archivo deje de ser válido. Sin `plutil`, ese error se habría descubierto al subir la compilación. Restaura el manifiesto del Ejemplo 1.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: un mensaje de `plutil` con `Encountered non-empty <false>`, es decir, que el archivo no se pudo leer como lista de propiedades.
 

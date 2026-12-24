@@ -110,8 +110,6 @@ Spring Boot arranca, crea la base H2 en memoria y el lanzador de jobs (`JobLaunc
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista sus archivos. Debes ver: `./build.gradle.kts` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
 **Si no ves eso:** la aplicación se queda corriendo con `Tomcat started on port 8080` → estás en la carpeta del proyecto web del capítulo 12; entra a la carpeta nueva. `build.gradle.kts` no menciona `batch` → faltó `batch-jdbc` en las dependencias del `curl`; genera otra vez.
@@ -257,8 +255,6 @@ BUILD SUCCESSFUL in 4s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega el step `despedir` con `next` y ejecuta otra vez. Debes ver: `Hola desde el step saludar` antes de `Chao desde el step despedir`, y al final `status: [COMPLETED]`.
 
 **Si no ves eso:** sigue saliendo `Running default command line with: []` y nada más → la clase no tiene `@Configuration` o el `Job` no tiene `@Bean`. No sale `despedir` → el job todavía usa solo `.start(saludar)`; encadena con `.next(despedir)`.
@@ -351,8 +347,6 @@ BUILD SUCCESSFUL in 4s
 Ahora son dos chunks: uno de 3 y otro de 2. El tamaño decide cuántos elementos se escriben (y se confirman en la base) en cada viaje.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `chunk(2)` por `chunk(3)` y ejecuta otra vez. Debes ver: `Escribiendo chunk: [Ana, Luis, Marta]` y `Escribiendo chunk: [Pedro, Sofía]`.
 
@@ -545,8 +539,6 @@ La línea `launched with the following parameters` muestra el parámetro `archiv
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `data/pedidos.csv` en la raíz del proyecto, el record `PedidoCsv` y el lector, y ejecuta `./gradlew bootRun`. Debes ver: cinco líneas `Leído: PedidoCsv[…]`, desde `id=1, cliente=Ana Gómez` hasta `id=5, cliente=Sofía Lara`.
 
 **Si no ves eso:** falla al convertir la línea 1 (`id,cliente,direccion,pesoKg`) → falta `linesToSkip(1)` y se está leyendo el encabezado como si fuera un pedido. Falla porque no encuentra el archivo → `data` quedó dentro de `src`; muévela junto a `build.gradle.kts`.
@@ -707,8 +699,6 @@ BUILD SUCCESSFUL in 3s
 El pedido 3 no llega al escritor. Fíjate en el orden: Spring Batch primero lee y procesa todo el chunk, y después lo escribe completo; por eso «Descartado» sale antes que los «Procesado» del primer bloque.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia el procesador para descartar más de 50 kg y ejecuta otra vez. Debes ver: `Descartado: Marta Ríos (51 kg)` y cuatro líneas `Procesado`, sin el `id=3`.
 
@@ -1042,8 +1032,6 @@ BUILD SUCCESSFUL in 8s
 La primera ejecución leyó 3 y escribió 2; la segunda (el reinicio) leyó solo las 2 líneas que faltaban. Por eso no hay error de llave duplicada: los pedidos 1 y 2 no se volvieron a insertar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el reinicio vuelve a leer las 5 líneas y falla con llave duplicada → la base sigue en memoria; revisa `spring.datasource.url=jdbc:h2:file:./data/reparto`. El reinicio se trata como un job nuevo → escribiste distinto el parámetro (`archivo=data/pedidos-dic.csv` debe ser idéntico).
 

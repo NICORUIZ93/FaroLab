@@ -79,8 +79,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. No aparece el plugin protobuf → generaste con otra dependencia; repite con `dependencies=spring-grpc-server`.
 
 ### Tema 2: El contrato `tarifa.proto` y las clases generadas · Intermedio · 20 min
@@ -156,8 +154,6 @@ co/reparto/grpc/TramoOrBuilder.java
 Los nombres de los campos pasaron de `distancia_km` a `getDistanciaKm()`: protobuf convierte la notación con guion bajo a la de Java.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: cambia `peso_kg = 2` por `peso_kg = 1` (el mismo número que `distancia_km`) y corre `./gradlew -q generateProto`. Debes ver: `Field number 1 has already been used`. Devuélvelo a `= 2` (el tema 6 lo repite con más detalle).
 
@@ -259,8 +255,6 @@ Además de tu servicio, Spring publicó `ServerReflection` (para que herramienta
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Arranca con `./gradlew bootRun`. Debes ver: `gRPC Server started, listening on address: [/0.0.0.0:9090], port: 9090`.
 2. Rompe y comprueba: quita `@Service` de la clase y arranca otra vez. Debes ver: no aparece ni una línea `Registered gRPC service` ni `gRPC Server started`. Sin ningún servicio, Spring ni siquiera levanta el servidor, y el puerto 9090 queda cerrado. Devuélvelo.
 
@@ -358,8 +352,6 @@ error UNAVAILABLE - failed to connect to all addresses; last error: UNKNOWN: ipv
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: detén el servidor y repite. Debes ver: `error UNAVAILABLE`.
 
@@ -475,8 +467,6 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea la clase de pruebas y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
 2. Rompe y comprueba: cambia `10600.0` por otro valor y corre. Debes ver: `1 failed`.
 
@@ -544,8 +534,6 @@ servidor detenido
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `string moneda = 2;` a `TarifaResponse`, reinicia el servidor y llama con el cliente viejo. Debes ver: `unario: 10600.0` sin errores.
 2. Rompe y comprueba: en vez de agregar un campo, cambia `valor_cop = 1` por `valor_cop = 3` y regenera **solo el servidor**. El cliente viejo llama sin errores pero lee `unario: 0.0` (no verás ninguna alarma): por eso un número publicado no se cambia nunca.

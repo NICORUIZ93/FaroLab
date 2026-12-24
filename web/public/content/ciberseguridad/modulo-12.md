@@ -168,8 +168,6 @@ La primera línea es una entrada correcta: dice el usuario, la IP y la huella de
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: detén el registro con `docker compose exec -T servidor pkill rsyslogd`, repite `externo.sh` y cuenta las líneas de `auth.log`: no aumentan. Lo que pasó mientras no había registro no se puede recuperar. Vuelve a encenderlo con `docker compose exec -T servidor rsyslogd`.
 
 **Si no ves eso:** si `auth.log` no existe, `rsyslog` no arrancó antes que SSH; reinicia el servicio con `docker compose restart servidor`. Si `oficina` no entra, busca `Authentication refused` en `auth.log`: SSH ignora la llave cuando otros pueden escribir en `authorized_keys`. Por eso se le pone permiso 600.
@@ -299,8 +297,6 @@ Con una sola ventana corta este caso pasa por «normal». La ventana larga con u
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el Ejemplo 3. La misma actividad debe salir `normal` con una ventana y `ALERTA` con la otra.
 
 **Si no ves eso:** si `cazar.py` no imprime nada, tu sistema escribe la fecha en el formato antiguo (`Dec 23 22:10:01`), sin año ni zona. Ubuntu 24.04 ya usa el formato nuevo; en uno anterior hay que adaptar `fromisoformat`.
@@ -411,8 +407,6 @@ Primero 0, después 1: la cola guardó el mensaje y lo entregó cuando `central`
 | Permisos 0640 | Solo administradores leen | Los registros revelan datos internos |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: en `conf/envio.conf` quita las opciones que empiezan por `queue.` y `action.resume`, reinicia `rsyslog`, apaga `central` y envía mensajes con `logger` mientras la vuelves a encender. En nuestra prueba llegó uno de cinco: los otros cuatro se perdieron sin ningún aviso.
 
@@ -546,10 +540,9 @@ Un cambio de hora altera el orden aparente de los eventos. Puede ser una simple 
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. La huella debe coincidir con la de la lección.
-2. Ejecuta el Ejemplo 2. Debes ver el total de eventos y las sesiones por tipo.
-3. Si tienes Windows, abre PowerShell como administrador y prueba `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5`. Este paso no se ejecutó para la lección, porque el laboratorio corre en Linux.
-4. Al terminar, apaga todo con `docker compose down`.
+1. Si tienes Windows, abre PowerShell como administrador y prueba `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5`. Este paso no se ejecutó para la lección, porque el laboratorio corre en Linux.
+
+2. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si Python no encuentra `Evtx`, estás usando el del sistema: ejecuta `.venv/bin/python`. Si la huella cambia, la descarga quedó incompleta; repítela.
 

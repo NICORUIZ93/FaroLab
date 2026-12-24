@@ -87,8 +87,6 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En una carpeta fuera de tu tienda, ejecuta el `ng new espiga --no-create-application …` del ejemplo 1. Debes ver: `CREATE espiga/angular.json` y `CREATE espiga/package.json`, y ninguna línea con `src/`.
 
 **Si no ves eso:** aparece una carpeta `espiga/src` → olvidaste `--no-create-application`; borra la carpeta `espiga` y repite el comando completo. `ng new` se queda haciendo preguntas → faltó `--defaults`.
@@ -187,8 +185,6 @@ NOTE: Raw file sizes do not reflect development server per-request transformatio
 En otra terminal, `ng serve` (sin nombre) sigue sirviendo la tienda en `http://localhost:4200/`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. En la carpeta de la tienda, ejecuta `ng generate application admin`. Debes ver: líneas `CREATE projects/admin/src/…` y, al final, `UPDATE angular.json` y `UPDATE tsconfig.json`.
 2. Ejecuta `ng serve admin --port 4201` y abre `http://localhost:4201/`. Debes ver: «Administración». Con `ng serve` en otra terminal, `http://localhost:4200/` sigue mostrando la tienda.
@@ -320,8 +316,6 @@ $ ng test ui-espiga --watch=false
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
 
 **Si no ves eso:** la prueba falla porque no encuentra `UiEspiga` → el `.spec.ts` sigue siendo el que generó la CLI; cámbialo para que importe `TarjetaProducto`. La prueba falla porque falta un input requerido → los dos `setInput` (`nombre` y `precio`) deben ir antes de `await fixture.whenStable()`.
@@ -427,9 +421,7 @@ Dos aplicaciones, un solo componente: lo que cambies en la librería llega a las
 
 #### Comprueba que funciona
 
-1. Borra la carpeta `dist/ui-espiga` (si existe), guarda el `app.ts` de `admin` del ejemplo 1 y ejecuta `ng build admin`. Debes ver: `✘ [ERROR] Could not resolve "ui-espiga"` y `TS2307: Cannot find module 'ui-espiga'`.
-2. Ejecuta `ng build ui-espiga` y luego `ng build admin`. Debes ver: `Application bundle generation complete.`; con `ng serve admin --port 4201`, «Administración» y la tarjeta «Pan de bono» con «2500».
-3. Guarda el `src/app/app.ts` de la tienda del ejemplo 3 y abre `localhost:4200`. Debes ver: «Panadería La Espiga» y la tarjeta «Almojábana» con «2200».
+1. Ejecuta `ng build ui-espiga` y luego `ng build admin`. Debes ver: `Application bundle generation complete.`; con `ng serve admin --port 4201`, «Administración» y la tarjeta «Pan de bono» con «2500».
 
 **Si no ves eso:** sigue `Could not resolve "ui-espiga"` después de construirla → en `tsconfig.json` falta el alias `"ui-espiga": ["./dist/ui-espiga"]`, o se llama distinto. Cambiaste la tarjeta y no se ve el cambio → vuelve a correr `ng build ui-espiga`: el alias apunta a lo construido.
 
@@ -543,8 +535,6 @@ $ npx nx show projects --affected
 La segunda construcción terminó en milisegundos: nada cambió, así que Nx copió el resultado guardado de las tres apps (`shop`, `api` y `admin`). `affected` compara contra el último commit de Git: con todo confirmado responde `[]`; el `["ui-espiga","admin","admin-e2e"]` salió con un cambio sin commit en la tarjeta, porque `admin` (y su e2e) usan la librería y `shop` no. Con un cambio solo en `apps/admin`, la respuesta fue `["admin","admin-e2e"]`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. En una carpeta aparte, ejecuta el `npx create-nx-workspace@24.1.1 espiga-nx …` del ejemplo 1. Debes ver: `✔ Successfully created the workspace: espiga-nx`.
 
@@ -686,8 +676,6 @@ ERROR NFError: Failed to load module pedidos/./Component
 La tienda sigue funcionando, pero la ruta `/pedidos` no abre: el clic no lleva a ningún lado. Ese es el costo nuevo: cada remoto es un servidor más que tiene que estar arriba.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Convierte la tienda en host como en el ejemplo 2 y construye (`ng build`). Sirve `dist/pedidos/browser` en el 4201 con CORS (`npx http-server dist/pedidos/browser -p 4201 --cors`, porque el host lo pide desde otro puerto) y `dist/mi-primera-app/browser` en el 4200. Toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
 

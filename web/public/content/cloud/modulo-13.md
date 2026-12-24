@@ -212,8 +212,6 @@ NotAuthorizedException
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** predice qué pasa si un usuario **sin confirmar** intenta iniciar sesión. Falla con `UserNotConfirmedException`. Compruébalo registrando a `luis@ejemplo.com` (sin confirmar) y probando `initiate-auth`.
 
 **Si no ves eso:** si `base64 -d` da error, el token no tiene el relleno `=`: usa el filtro con `awk` del ejemplo; si `initiate-auth` falla con `NotAuthorizedException`, la contraseña no coincide o el cliente no permite `ALLOW_USER_PASSWORD_AUTH`.

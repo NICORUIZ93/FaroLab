@@ -389,8 +389,6 @@ Misma salida. Si comercial sube el kilo, solo se toca `CalculadoraDeTarifa`; la 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si la guía sale con `$0` o sin tarifa, en el `main` no se calculó la tarifa antes de pasarla a `ImpresoraDeGuias` → copia el `main` del ejemplo 2. Si sale `envio.codigo` como error, en el record se lee `envio.codigo()` con paréntesis.
 
 ### Tema 4: Principio abierto/cerrado (OCP) · Intermedio · 20 min
@@ -813,8 +811,6 @@ Ya no hay métodos falsos: solo se tanquea lo que sí es motorizado.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si el compilador dice que `Bicicleta` debe implementar `tanquear()`, sigue escrito `implements Transporte, Motorizado` en la bicicleta → déjale solo `Transporte`. Si dice que no encuentra `tanquear` en un `Transporte`, en el `main` se llama `tanquear` sobre una variable de tipo `Transporte`: declárala como `Moto` o `Motorizado`.
 
 ### Tema 7: Principio de inversión de dependencias (DIP) · Avanzado · 20 min
@@ -1110,8 +1106,6 @@ $ java Reparto.java
 Misma salida, con dos clases en vez de cuatro. Un recargo nuevo es una constante más, no una familia de subclases.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia por el ejemplo 2, con el record `Recargo` y la lista de recargos, y ejecuta. Debes ver: los mismos tres números, `12600`, `14600` y `18600`, ahora con dos clases en vez de cuatro.
 

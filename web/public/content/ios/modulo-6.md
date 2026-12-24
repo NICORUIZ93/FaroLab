@@ -198,8 +198,6 @@ Sin `save()` y sin que pase tiempo para el guardado automático, el envío **no 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4, sin `save()`. Debes ver: `al reabrir hay 0 envíos`. Guarda siempre lo que no puedas perder.
 
 **Si no ves eso:** si ves `no such module 'SwiftData'`, compila en macOS con Xcode (`xcode-select -p`). Si el macro `@Model` falla con un error de «plugin», abre el paquete una vez en Xcode o actualiza las herramientas. Los archivos `almacen.store*` quedan en la carpeta del paquete: son el almacén y se pueden borrar.
@@ -419,8 +417,6 @@ error: Global functions are not supported in this predicate (from macro 'Predica
 Una función propia no se puede traducir a una condición del almacén: el compilador lo dice y obliga a escribir la condición dentro del `#Predicate`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: compila el Ejemplo 4. Debes ver: `Global functions are not supported in this predicate`. Escribe la comparación dentro del predicado.
 
@@ -647,8 +643,6 @@ envío sin ruta: sin ruta
 Un envío puede existir **sin** ruta: por eso el extremo hijo es opcional (`Ruta?`). Con `.nullify` ese es el estado normal tras borrar al padre.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: con `.nullify` (Ejemplo 3) ejecuta el Ejemplo 2 otra vez. Debes ver: `después: rutas = 0 · envíos = 3`.
 
@@ -907,8 +901,6 @@ Validation error missing attribute values on mandatory destination attribute
 Sin un valor por defecto, la migración ligera **no sabe qué poner** en la columna nueva de las filas viejas y se rinde. La salida es dar un valor por defecto (`= 0`) o escribir una etapa `.custom`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: aplica el Ejemplo 3 (sin valor por defecto). Debes ver: `la migración falló` y el motivo que da CoreData, `Validation error missing attribute values on mandatory destination attribute`. Vuelve a poner `= 0`.
 

@@ -85,7 +85,6 @@ El import sale de `./features/ofertas/...`: la ruta del archivo ya dice a qué p
 #### Comprueba que funciona
 
 1. En la carpeta del proyecto, ejecuta `ng g c features/ofertas/lista-ofertas`. Debes ver: cuatro líneas `CREATE src/app/features/ofertas/lista-ofertas/…`, terminadas en `.css`, `.spec.ts`, `.ts` y `.html`.
-2. Guarda `lista-ofertas.html`, `app.ts` y `app.html` del ejemplo 2 y abre `localhost:4200`. Debes ver: «Panadería La Espiga», «Ofertas de hoy» y «Mantecada: 2 por $ 5.000».
 
 **Si no ves eso:** los archivos quedaron en `src/app/lista-ofertas` → escribiste el comando sin `features/ofertas/`; bórralos y repítelo con la ruta completa. Solo sale el título → a `app.ts` le falta `ListaOfertas` en `imports`.
 
@@ -415,11 +414,9 @@ No se tocó `app.routes.ts`: la ruta `:id` de la feature queda debajo de `/catal
 
 #### Comprueba que funciona
 
-1. Guarda los cinco archivos del ejemplo 1, abre `localhost:4200` y toca «Ver catálogo». Debes ver: la barra en `/catalogo` y la lista «Pan de bono», «Almojábana», «Mantecada».
-2. Ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila con el nombre `catalogo-routes`.
-3. Guarda los archivos del ejemplo 3 y abre `localhost:4200/catalogo/1`. Debes ver: «Producto número 1».
+1. Ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila con el nombre `catalogo-routes`.
 
-**Si no ves eso:** al tocar el enlace no cambia nada → falta `RouterOutlet` en el `imports` de `app.ts`. En el paso 3 no aparece «Producto número 1» y la consola (F12) marca un error → falta `withComponentInputBinding()` en `app.config.ts`, o no guardaste ese archivo.
+**Si no ves eso:** al tocar el enlace no cambia nada → falta `RouterOutlet` en el `imports` de `app.ts`. En el ejemplo 3 no aparece «Producto número 1» y la consola (F12) marca un error → falta `withComponentInputBinding()` en `app.config.ts`, o no guardaste ese archivo.
 
 ### Tema 4: Reglas de importación · Intermedio · 15 min
 
@@ -567,10 +564,7 @@ Ahora el pedido importa de `shared` (permitido) y no del catálogo. Las dos feat
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda los archivos del ejemplo 1 y abre `localhost:4200/pedido`. Debes ver: «Tu pedido» y, debajo, «Catálogo» con su lista: funciona, aunque la línea 2 de `resumen-pedido.ts` diga `'../catalogo/lista-productos'`.
-2. Busca `catalogo` dentro de `features/pedido/`. Debes ver: ningún import de esa carpeta.
+1. Busca `catalogo` dentro de `features/pedido/`. Debes ver: ningún import de esa carpeta.
 
 **Si no ves eso:** `/pedido` sale vacío → falta la ruta `pedido` con `loadChildren` en `app.routes.ts`. El build dice que no encuentra `../../shared/tarjeta-producto` → `shared` debe estar en `src/app/shared`, al lado de `features`, no dentro.
 
@@ -689,8 +683,6 @@ Después de tocar «Agregar Pan de bono»:
 El `*` significa «el resto del camino»: `@core/carrito.service` se vuelve `./src/app/core/carrito.service`. Si mueves `app.ts` a otra carpeta, el import sigue igual.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
 
@@ -831,11 +823,9 @@ Carrito y pedido piden `SeleccionService`, y ese no pide a ninguno: ya no hay c�
 
 #### Comprueba que funciona
 
-1. Guarda los cuatro archivos del ejemplo 1 y ejecuta `ng build`. Debes ver: `Application bundle generation complete.`, sin avisos.
-2. Abre la página con F12. Debes ver: página en blanco y, en la consola, `` NG0200: Circular dependency detected for `_PedidoService` `` con `Path: _PedidoService -> _CarritoService -> _PedidoService`.
-3. Guarda `seleccion.service.ts` y los dos servicios del ejemplo 2 y recarga. Debes ver: «Total del pedido: 2500» y la consola sin `NG0200`.
+1. Abre la página con F12. Debes ver: página en blanco y, en la consola, `` NG0200: Circular dependency detected for `_PedidoService` `` con `Path: _PedidoService -> _CarritoService -> _PedidoService`.
 
-**Si no ves eso:** sigue el `NG0200` en el paso 3 → uno de los dos servicios aún importa al otro; en el ejemplo 2 solo importan `./seleccion.service`. La consola no muestra nada en el paso 2 → recarga con F12 ya abierto.
+**Si no ves eso:** sigue el `NG0200` en el ejemplo 2 → uno de los dos servicios aún importa al otro; en el ejemplo 2 solo importan `./seleccion.service`. La consola no muestra nada en el paso 1 → recarga con F12 ya abierto.
 
 ### Tema 7: Un componente, una responsabilidad · Básico · 15 min
 
@@ -956,8 +946,6 @@ La página se ve igual que en el ejemplo 1, pero ahora cada pieza hace un trabaj
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `PrecioPipe`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8004: No pipe found with name 'precio'.` Un pipe se importa igual que un componente. Vuelve a ponerlo.
 
 **Si no ves eso:** el build dice que no encuentra el pipe `precio` → falta `PrecioPipe` en el `imports` de `app.ts`, o en `@Pipe` el nombre no es `'precio'`. Los precios salen con otro separador → revisa que diga `toLocaleString('es-CO')`.
@@ -1030,8 +1018,6 @@ $ npm run build-storybook
 Abre `npm run storybook`. En el menú aparecen **Shared → TarjetaProducto → Pan De Bono** y **Nombre Largo**. Al elegir «Pan De Bono», la vista muestra «Pan de bono» y el botón «Agregar»; al tocarlo, la pestaña **Actions** pasa a decir **1**. En **Controls**, cambiar el texto de `nombre` cambia la tarjeta al instante, sin recargar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** agrega al final una historia sin nombre, `export const SinNombre = meta.story({});`, y ábrela. Debes ver: la tarjeta solo con «Agregar» y en la consola (F12) `RuntimeError: NG0950`: el `input.required` no recibió valor. Las historias también sirven para encontrar estos casos. Borra esa historia.
 

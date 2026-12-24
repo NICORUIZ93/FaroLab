@@ -384,8 +384,6 @@ La aplicación funciona igual que en el capítulo 15: no cambió ni una línea d
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `./gradlew :adapters:bootRun` y, en otra terminal, crea y consulta un pedido. Debes ver: `Started RepartoApplication` y luego `"estado":"CREADO","conductor":null` en la consulta.
 
 **Si no ves eso:** si Gradle dice `Project 'domain' not found`, `settings.gradle` no incluye ese módulo o la carpeta tiene otro nombre → deben coincidir letra por letra. Si `./gradlew bootRun` sin prefijo no arranca, es normal: la tarea es `:adapters:bootRun`. Si queda una carpeta `src/` en la raíz, faltó mover algo.
@@ -516,10 +514,10 @@ BUILD FAILED in 7s
 #### Comprueba que funciona
 
 1. Repite el cambio del tema 1 en `domain/src/main/java/co/reparto/pedidos/domain/Pedido.java` y ejecuta `./gradlew build`. Debes ver: `> Task :domain:compileJava FAILED` y `error: package org.springframework.util does not exist`. Deshaz el cambio.
-2. Cambia `PedidoService.java` por el del ejemplo 2 (crea `NotificadorEnConsola` con `new`) y ejecuta `./gradlew build`. Debes ver: `> Task :application:compileJava FAILED` y `error: package co.reparto.pedidos.adapter.out.notificacion does not exist`.
-3. Deshaz ese cambio y ejecuta `./gradlew build`. Debes ver: `BUILD SUCCESSFUL`.
 
-**Si no ves eso:** si en el paso 1 compila, `domain/build.gradle` tiene Spring entre sus dependencias o hereda una del `build.gradle` de la raíz → en el ejemplo, `domain` solo trae JUnit y AssertJ. Si en el paso 2 compila, `application/build.gradle` tiene `implementation project(':adapters')`, una flecha hacia afuera que no debe estar.
+2. Deshaz ese cambio y ejecuta `./gradlew build`. Debes ver: `BUILD SUCCESSFUL`.
+
+**Si no ves eso:** si en el paso 1 compila, `domain/build.gradle` tiene Spring entre sus dependencias o hereda una del `build.gradle` de la raíz → en el ejemplo, `domain` solo trae JUnit y AssertJ. Si en el ejemplo 2 compila, `application/build.gradle` tiene `implementation project(':adapters')`, una flecha hacia afuera que no debe estar.
 
 
 ### Tema 4: ArchUnit: pruebas que vigilan la arquitectura · Avanzado · 25 min
@@ -720,8 +718,8 @@ La regla `laWebSoloUsaPuertosDeEntrada` falla y lista cada lugar donde el contro
 #### Comprueba que funciona
 
 1. Agrega la línea de ArchUnit a `adapters/build.gradle`, guarda `ArquitecturaTest.java` y ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED`, de `elDominioNoConoceANadie` a `laWebSoloUsaPuertosDeEntrada`.
-2. Cambia `PedidoController.java` por el del ejemplo 2 (pide `PedidoService`) y ejecuta lo mismo. Debes ver: `laWebSoloUsaPuertosDeEntrada FAILED` y `Architecture Violation [Priority: MEDIUM]` con la lista de lugares que tocan `PedidoService`.
-3. Vuelve a pedir `ConsultarPedidoUseCase` en el controlador y ejecuta otra vez. Debes ver: las cuatro reglas en `PASSED`.
+
+2. Vuelve a pedir `ConsultarPedidoUseCase` en el controlador y ejecuta otra vez. Debes ver: las cuatro reglas en `PASSED`.
 
 **Si no ves eso:** si Gradle dice que ninguna prueba coincide con `*ArquitecturaTest`, la prueba no está en `adapters/src/test/java/...` o en Windows las comillas simples no funcionan → usa comillas dobles: `--tests "*ArquitecturaTest"`. Si sale `package com.tngtech.archunit... does not exist`, falta la línea de `testImplementation` de ArchUnit.
 
@@ -788,10 +786,9 @@ Cada `implementation project(...)` es una flecha del diagrama del tema 1. Si una
 
 #### Comprueba que funciona
 
-1. Quita `implementation project(':domain')` de `application/build.gradle`, como en el ejemplo 1, y ejecuta `./gradlew build`. Debes ver: `> Task :application:compileJava FAILED` y `error: package co.reparto.pedidos.domain does not exist`.
-2. Vuelve a poner la línea, como en el tema 2, y ejecuta. Debes ver: `> Task :application:compileJava` y `BUILD SUCCESSFUL`.
+1. Vuelve a poner la línea, como en el tema 2, y ejecuta. Debes ver: `> Task :application:compileJava` y `BUILD SUCCESSFUL`.
 
-**Si no ves eso:** si en el paso 1 compila igual, el `build.gradle` de la raíz agrega `project(':domain')` a todos los módulos → déjalo como el del ejemplo 1 del tema 2. Si en el paso 2 sigue fallando, escribiste `project('domain')` sin los dos puntos: debe ser `project(':domain')`.
+**Si no ves eso:** si en el ejemplo 1 compila igual, el `build.gradle` de la raíz agrega `project(':domain')` a todos los módulos → déjalo como el del ejemplo 1 del tema 2. Si en el paso 1 sigue fallando, escribiste `project('domain')` sin los dos puntos: debe ser `project(':domain')`.
 
 
 ## Autoevaluación del capítulo

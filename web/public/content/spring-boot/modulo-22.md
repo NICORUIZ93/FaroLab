@@ -206,10 +206,7 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista su carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
-2. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
+1. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
 
 **Si no ves eso:** falta `spring-modulith-events-api` → agrégala a mano; start.spring.io no la incluye y la necesitas en el tema 4. Gradle no resuelve las versiones de Modulith → falta el bloque `mavenBom(...spring-modulith-bom...)` que trae el archivo generado; no lo borres.
 
@@ -300,8 +297,6 @@ BUILD SUCCESSFUL in 10s
 Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una parte interna del módulo que lo contiene (no aparece en la lista de beans porque `CalculadoraDeTarifa` no es un bean).
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
 
@@ -436,8 +431,6 @@ BUILD FAILED in 21s
 Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido -> notificacion` y lista cada línea que lo causa. El tema 4 lo arregla con un evento.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega la prueba con `modulos.verify()` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `ModulosTest > verificarModulos() PASSED`.
 2. Cambia `Notificador` para recibir el `Pedido` y `PedidoService` para mandárselo, y ejecuta otra vez. Debes ver: `verificarModulos() FAILED` y `Cycle detected: Slice notificacion ->`, con `Slice pedido` en la lista.
@@ -626,8 +619,6 @@ BUILD SUCCESSFUL in 28s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
 
 ### Tema 5: Imagen Docker por capas (java -Djarmode=tools) · Intermedio · 25 min
@@ -763,8 +754,6 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
 
 **Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
@@ -866,8 +855,6 @@ cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
 (`1:` es la imagen sin CDS y `cds:` la que tiene el archivo `.jsa`.) Dentro del contenedor la diferencia es clara: alrededor de 1,8 segundos con CDS contra 2,6 a 4,3 sin él.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega la línea `RUN` y el `ENTRYPOINT` nuevos al `Dockerfile` y construye `reparto-api:cds`. Debes ver: `RUN java -XX:ArchiveClassesAtExit=application.jsa` y `naming to docker.io/library/reparto-api:cds done`. Con el ciclo `for` del ejemplo, las líneas `cds:` deben decir `Started RepartoApiApplication in` menos segundos que las `1:`.
 
@@ -1095,8 +1082,6 @@ $ ./gradlew bootRun
 Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con eventos o con las clases del paquete principal del módulo; lo de los subpaquetes es privado.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Aplica el arreglo: la tarifa viaja en `PedidoCreado`, `AvisoDePedidos` ya no usa la calculadora y `PedidoModuloTest` llama `crear` con el peso. Ejecuta `./gradlew test`. Debes ver: `verificarModulos() PASSED`, `crearPublicaPedidoCreado(Scenario) PASSED` y `BUILD SUCCESSFUL`.
 

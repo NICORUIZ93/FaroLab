@@ -149,8 +149,6 @@ Son 14 líneas para 7 campos, y cada campo nuevo exige tocar el constructor del 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: cambia `origen.getNombreCliente()` por `origen.getCiudad()` y ejecuta. Debes ver: `cliente=Cali`, sin ningún error ni aviso; ese es el tipo de fallo que MapStruct evita. Devuélvelo.
 
 **Si no ves eso:** `cannot find symbol: method getNombreCliente()` → falta Lombok (`web,lombok` en la generación) o su procesador. `unzip: command not found` → instala `unzip`.
@@ -286,8 +284,6 @@ Con el puente declarado, MapStruct espera a Lombok y vuelve a ver todos los camp
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Busca el archivo generado. Debes ver: `build/generated/sources/annotationProcessor/java/main/co/reparto/api/PedidoMapperImpl.java`.
 2. Rompe y comprueba: quita el puente y pon MapStruct antes que Lombok. Debes ver: el aviso lista `id, cliente, ciudad, estado, valorCop, etiqueta, creadoEn` (todos). Restaura.
 
@@ -390,8 +386,6 @@ El `0` es el conteo de veces que aparece `9000` en la respuesta: el costo intern
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: quita la línea `@Mapping(source = "nombreCliente", ...)`, reinicia y pide el pedido. Debes ver: `"cliente":null`. Devuélvela.
 
 **Si no ves eso:** `No qualifying bean of type PedidoMapper` → falta `componentModel = "spring"`. `java(...)` marca error de compilación → el código dentro de `expression` es texto: revisa las comillas escapadas (`\"`).
@@ -482,8 +476,6 @@ restaurado
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `long descuento` al `record`. Debes ver: `error: Unmapped target property: "descuento".`
 2. Rompe y comprueba: quita la política y compila. Debes ver: solo `warning:` y el `descuento = 0L` en el código generado.
@@ -670,8 +662,6 @@ Aquí el destino es una clase Lombok: los setters (`setId`, `setCiudad`) **no ex
 (Recuerda del capítulo 24: `@Data` es cómodo en objetos de datos sin relaciones, pero no en entidades JPA.)
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: agrega `long costoInternoCop` al final del `record` `PedidoResponse` (MapStruct lo llena solo, porque el origen tiene un campo con ese nombre). Debes ver: falla `elCostoInternoNoSale`. Devuélvelo.
 

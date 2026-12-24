@@ -187,9 +187,9 @@ Al llegar al techo, el núcleo niega crear más procesos (`can't fork`) y el scr
 
 #### Comprueba que funciona
 
-1. Ejecuta el script del ejemplo 2 sin ninguna opción de recursos: verás `max` (v2) o un número enorme (v1), que significa «sin límite».
-2. Arranca `docker run -d --name cpu --cpus 0.5 alpine:3.25 sh -c 'while :; do :; done'` y mira `docker stats --no-stream cpu`: el uso se queda alrededor del 50 %. Bórralo después.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si pides más memoria de la que permite el límite. Ejecuta `docker run --rm --memory 64m alpine:3.25 sh -c 'cat /dev/zero | head -c 200m | tail > /dev/null'; echo $?`: el núcleo mata el proceso por pasar del techo (`Killed`) y el código es 137.
+1. Arranca `docker run -d --name cpu --cpus 0.5 alpine:3.25 sh -c 'while :; do :; done'` y mira `docker stats --no-stream cpu`: el uso se queda alrededor del 50 %. Bórralo después.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si pides más memoria de la que permite el límite. Ejecuta `docker run --rm --memory 64m alpine:3.25 sh -c 'cat /dev/zero | head -c 200m | tail > /dev/null'; echo $?`: el núcleo mata el proceso por pasar del techo (`Killed`) y el código es 137.
 
 **Si no ves eso:** si el script dice `No such file or directory`, tu sistema usa una distribución de archivos distinta; ejecuta `docker run --rm alpine:3.25 ls /sys/fs/cgroup` para ver qué hay.
 
@@ -274,8 +274,6 @@ unset script
 Un contenedor nuevo de la misma imagen tiene `/etc/motd` y `/etc/profile` originales: los cambios vivían solo en la capa de escritura de `aurora-capas`, y se fueron con él.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `docker container ls -s` con `aurora-capas` en marcha: la columna `SIZE` es la capa de escritura (pocos bytes), y entre paréntesis, el tamaño virtual con la imagen.
 2. **Rompe y comprueba · 2 min:** predice si borrar un archivo grande en una capa posterior achica la imagen. Construye una imagen con `RUN dd if=/dev/zero of=/grande bs=1M count=20` y luego `RUN rm /grande`, y mira `docker history`: la capa del `dd` sigue pesando `21MB` aunque el archivo ya no exista. Solo un `RUN` que crea y borra en el mismo paso (o una etapa multi-stage) evita ese peso.
@@ -403,9 +401,9 @@ Un `dockerd`, un `containerd` y un `containerd-shim` por cada contenedor en marc
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 con `nginx:1.30-alpine` en vez de `alpine:3.25`: verás varias capas en lugar de una.
-2. Compara el digest del manifiesto de `amd64` con `docker buildx imagetools inspect alpine:3.25` (necesita internet): es el mismo.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si un blob cambia aunque sea un byte. Ejecuta `sha256sum oci/blobs/sha256/* | head -n 2`: cada huella coincide con el nombre del archivo. Copia uno, agrégale un byte (`cp oci/blobs/sha256/<uno> /tmp/b && echo x >> /tmp/b && sha256sum /tmp/b`): la huella es otra por completo. Como las imágenes se piden y se verifican por digest, `docker pull` descarta cualquier blob cuya huella no coincida: una capa alterada en el camino nunca se ejecuta.
+1. Compara el digest del manifiesto de `amd64` con `docker buildx imagetools inspect alpine:3.25` (necesita internet): es el mismo.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si un blob cambia aunque sea un byte. Ejecuta `sha256sum oci/blobs/sha256/* | head -n 2`: cada huella coincide con el nombre del archivo. Copia uno, agrégale un byte (`cp oci/blobs/sha256/<uno> /tmp/b && echo x >> /tmp/b && sha256sum /tmp/b`): la huella es otra por completo. Como las imágenes se piden y se verifican por digest, `docker pull` descarta cualquier blob cuya huella no coincida: una capa alterada en el camino nunca se ejecuta.
 
 **Si no ves eso:** si el script dice `KeyError: 'platform'`, guardaste una imagen de una sola plataforma (sin índice de plataformas): construida en local, por ejemplo. Prueba con una imagen descargada de Docker Hub.
 

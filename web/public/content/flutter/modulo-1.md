@@ -145,8 +145,6 @@ Error al cargar: Sin conexión con aurora-api
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** añade `final class Vacio extends EstadoCatalogo {}` sin agregarla al `switch` y comprueba el error de exhaustividad del compilador de Dart.
 
 ---
@@ -207,8 +205,6 @@ dart run catalogo_async.dart
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** quita temporalmente `await` en `final items = await consultarCatalogo();` y observa `Instance of 'Future<List<String>>'`.
 
@@ -298,8 +294,6 @@ No issues found! (ran in 3.5s)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` (o `-d macos`), cambia el título `'Tienda Aurora'` por `'Aurora Café'`, guarda el archivo y presiona **`r` (Hot Reload)** en la terminal para ver la pantalla actualizada sin reiniciar el estado.
 2. **Rompe y comprueba · 2 min:** pasa `const Text('Tienda Aurora')` directo a `runApp(...)` sin `MaterialApp` ni `Scaffold` y observa la excepción real `No Directionality widget found` al correr `flutter test`.

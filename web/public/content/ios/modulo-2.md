@@ -226,8 +226,6 @@ El valor inicial de un `@State` se calcula **antes** de que exista la vista, as�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon la versión del Ejemplo 4 y compila. Debes ver: `cannot use instance member 'inicio' within property initializer`. Devuelve el `@State` con valor fijo.
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode).
@@ -412,8 +410,6 @@ missing argument for parameter 'activa' in call
 Un `@Binding` **siempre** necesita alguien que sea dueño del dato: el compilador te obliga a pasarlo.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: en el Ejemplo 2 el padre nunca llega a `true`. Debes ver: `padre activa=false` una sola vez, mientras el hijo muestra `hijo activa=true`. Cambia `InterruptorCopia(activa: activa)` por un `@Binding` y pasa `$activa`.
 
@@ -637,8 +633,6 @@ el modelo ahora tiene: Pedro
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: quita `@Observable` del modelo (Ejemplo 3). Debes ver: `el modelo vale: 3` pero **una sola** línea `entregados evaluó body`. Devuelve `@Observable`.
 
 **Si no ves eso:** si ves `Cannot find 'Observable' in scope`, falta `import Observation` (o `import SwiftUI`) en `Modelo.swift`. Si ambas vistas se redibujan siempre, confirma que cada una lee **solo** la propiedad que muestra.
@@ -817,10 +811,7 @@ A diferencia de un parámetro faltante, esto **no falla al compilar**: el compil
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: una línea `zona=Bogotá` y otra `zona=Cali`, una por etiqueta.
-2. Rompe y comprueba: ejecuta el Ejemplo 4, sin `.environment(ruta)`. Debes ver: `No Observable object of type Ruta found`. Devuelve `.environment(ruta)`.
+1. Rompe y comprueba: ejecuta el Ejemplo 4, sin `.environment(ruta)`. Debes ver: `No Observable object of type Ruta found`. Devuelve `.environment(ruta)`.
 
 **Si no ves eso:** si el Ejemplo 4 no muestra el mensaje, quita el `| grep` y lee la salida completa: el texto puede variar un poco entre versiones de Xcode. Si `@Entry` no se reconoce, necesitas Xcode 16 o posterior.
 

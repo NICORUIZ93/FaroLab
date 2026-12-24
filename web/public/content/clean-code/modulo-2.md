@@ -97,8 +97,6 @@ Misma salida. Ahora `main` se lee de corrido: calcular la tarifa e imprimir el r
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si sale `cannot find symbol` con `calcularTarifa` o `imprimirRecibo`, copiaste el `main` pero no el método que llama → copia la clase completa. Si la tarifa cambia, se alteró un número al mover el cálculo → vuelve a pegar el ejemplo entero.
 
 ### Tema 2: Hacer una sola cosa · Básico · 15 min
@@ -326,8 +324,6 @@ Guía: P-104 | Calle 26 No. 68-35
 Misma salida. Quien lee `imprimirGuia` entiende el qué; quien necesita el cómo baja a `armarGuia`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia por el ejemplo 2, donde los detalles bajan a otros métodos, y ejecuta. Debes ver: la misma línea, `Guía: P-104 | Calle 26 No. 68-35`.
 
@@ -750,8 +746,6 @@ Tarifa: 8600
 Otra vez la misma salida. Si mañana el separador cambia, se cambia en una sola línea.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: la línea de iguales, `Cliente: Ana Torres`, `Tarifa: 8600` y otra vez la línea de iguales.
 2. Extrae la línea de iguales a `imprimirSeparador`, como en el ejemplo 3, y ejecuta. Debes ver: otra vez las mismas cuatro líneas.

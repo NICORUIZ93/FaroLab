@@ -68,8 +68,6 @@ No issues found! (ran in 4.0s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** quita `ProviderScope` alrededor de `MaterialApp` en un test de widget y observa `Bad state: Tried to use a Provider without ProviderScope`.
 
 ---
@@ -202,8 +200,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** haz que el override lance `Exception('Sin red')` y confirma con `flutter test` que `catalogoAsyncProvider` termina en `AsyncError` sin tumbar el proceso.
 
 ---
@@ -325,8 +321,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m5_riverpod_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome -- ?modo=bootstrap`, abre **Flutter DevTools → Provider** (o el Inspector) y confirma que `ProviderScope` mantiene viva la aplicación tras presionar **`r` (Hot Reload)**.
 2. **Rompe y comprueba · 2 min:** quita `.select(...)` dejando `ref.watch(carritoProvider)['CAF-001'] ?? 0` y observa cómo falla `expect(rebuildsCafe, 1)` tras pulsar `Sumar PAN`.

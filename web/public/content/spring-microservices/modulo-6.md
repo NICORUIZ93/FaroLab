@@ -204,8 +204,6 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
 
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
@@ -462,8 +460,6 @@ $ curl -s localhost:8081/actuator/circuitbreakerevents/conductores/STATE_TRANSIT
 Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPEN`. Las 2 llamadas de prueba (`permitted-number-of-calls-in-half-open-state`) salieron bien y el circuito volvió a `CLOSED`. Si hubieran fallado, habría vuelto a `OPEN` otros 10 segundos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500, `conductores-service` todavía no terminó de arrancar.
 
@@ -796,8 +792,6 @@ Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si sale un 500, revisa el fallback: debe ser público, llamarse igual que en `fallbackMethod` y recibir los mismos parámetros más la excepción. Si el conductor 99 sigue dando 503, el circuito quedó abierto por las pruebas anteriores: espera 10 segundos o reinicia `pedidos-service`.
 
 ### Tema 4: Retry con espera · Intermedio · 20 min
@@ -1055,8 +1049,6 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Mira la terminal de `conductores-service`. Debes ver: `Petición 1: GET /conductores/1 -> 503 (caos)`, `Petición 2: … -> 503 (caos)` y `Petición 3: … -> 200`.
 
 **Si no ves eso:** si llega una sola petición y responde 503, el `fallbackMethod` sigue en `@CircuitBreaker`: muévelo a `@Retry`. Si responde 503 al instante, el circuito quedó abierto por la prueba anterior: reinicia `pedidos-service`. Si no hay reintentos, revisa que las clases de `retry-exceptions` estén bien escritas.
@@ -1297,8 +1289,6 @@ $ ./gradlew :pedidos-service:bootRun
 Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `cancel-running-future: true` cancela además la tarea que seguía esperando.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
 
@@ -1546,8 +1536,6 @@ Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron recha
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si no compila porque no encuentra `BulkheadFullException`, falta `resilience4j-bulkhead` en `build.gradle.kts`. Si las cuatro dan 200, las lanzaste una tras otra: revisa el `&` antes de `done`. Si alguna da 404, ese pedido no existe: créalo con `POST /pedidos`.
 
 ### Tema 7: El error más común: reintentos que tumban al servicio que ya estaba mal · Avanzado · 20 min
@@ -1715,9 +1703,9 @@ Solo cuatro peticiones, cada una más espaciada. A la cuarta falla el circuito s
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=falla&valor=0'` y el `for` de diez asignaciones. Debes ver: diez veces `503` y, en la terminal de `conductores-service`, `Petición 50: GET /conductores/1 -> 503 (caos)`.
-2. Aplica el arreglo, reinicia `pedidos-service`, repite el `POST /caos` y el `for`. Debes ver: diez veces `503` y, en `conductores-service`, la última línea `Petición 4: GET /conductores/1 -> 503 (caos)`.
-3. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
+1. Aplica el arreglo, reinicia `pedidos-service`, repite el `POST /caos` y el `for`. Debes ver: diez veces `503` y, en `conductores-service`, la última línea `Petición 4: GET /conductores/1 -> 503 (caos)`.
+
+2. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
 
 **Si no ves eso:** si el contador no empieza en 1, no repetiste el `POST /caos` (cada cambio de modo lo reinicia). Si con el arreglo llegan más de cuatro peticiones, `retry-exceptions` quedó vacío y se está reintentando también `CallNotPermittedException`. Si el paso 3 da 503, el circuito sigue abierto: espera los 10 segundos completos.
 

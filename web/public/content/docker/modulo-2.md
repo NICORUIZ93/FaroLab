@@ -360,8 +360,6 @@ aurora-api-medellin
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Construye con `--build-arg VERSION=1.1` y comprueba que `curl -s http://localhost:3000/` responde `"version":"1.1"`.
 2. **Rompe y comprueba · 2 min:** predice si un `ARG` llega al contenedor. Construye una imagen `aurora/api:prueba` donde borras la línea `ENV VERSION=${VERSION} \` (deja `TIENDA` y `PORT` en su propio `ENV`) y pide `docker run --rm aurora/api:prueba printenv VERSION`. No imprime nada y termina con código 1: el `ARG` murió al terminar la construcción. Vuelve a poner la línea.
 
@@ -506,9 +504,9 @@ Sin argumentos se usa el `CMD` (`1`); con `3`, ese argumento reemplaza al `CMD` 
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y el 2 y compara: forma shell, unos 10 s y código 137; forma exec, 0 s y código 0.
-2. Ejecuta `docker run --rm aurora/precio:1.0 2` y comprueba que imprime el precio de la panela.
-3. **Rompe y comprueba · 2 min:** predice qué pasa sin el manejador de SIGTERM. Copia `server.mjs` a `server-sin-senal.mjs`, borra en la copia el bloque `process.on('SIGTERM', …)`, construye una imagen que use esa copia (`COPY server-sin-senal.mjs server.mjs`) con la etiqueta `aurora/api:sin-senal` y mide su `docker stop` como en el ejemplo 2. Tarda 10 s y termina en 137, aunque el `CMD` esté en forma exec: el PID 1 ignora lo que no maneja. Arráncala ahora con `docker run --init` y mide otra vez: el `init` de Docker reenvía la señal y `node` termina enseguida, con código 143 (128 + 15, el número de SIGTERM: murió por la señal, como corresponde a un programa sin manejador).
+1. Ejecuta `docker run --rm aurora/precio:1.0 2` y comprueba que imprime el precio de la panela.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa sin el manejador de SIGTERM. Copia `server.mjs` a `server-sin-senal.mjs`, borra en la copia el bloque `process.on('SIGTERM', …)`, construye una imagen que use esa copia (`COPY server-sin-senal.mjs server.mjs`) con la etiqueta `aurora/api:sin-senal` y mide su `docker stop` como en el ejemplo 2. Tarda 10 s y termina en 137, aunque el `CMD` esté en forma exec: el PID 1 ignora lo que no maneja. Arráncala ahora con `docker run --init` y mide otra vez: el `init` de Docker reenvía la señal y `node` termina enseguida, con código 143 (128 + 15, el número de SIGTERM: murió por la señal, como corresponde a un programa sin manejador).
 
 **Si no ves eso:** si `docker stop` tarda 10 s también en el ejemplo 2, revisa que la imagen sea `aurora/api:1.1` (con el manejador) y no la de la prueba sin señal.
 

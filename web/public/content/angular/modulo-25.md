@@ -100,8 +100,6 @@ styles.css.map
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `ls dist/mi-primera-app/browser` (en Windows, `dir`). Debes ver: `favicon.ico`, `index.html`, un `main-…js` y un `styles-…css`; las letras después del guion son el hash y pueden ser otras en tu computador.
 
 **Si no ves eso:** `ls` dice que la carpeta no existe → tu proyecto tiene otro nombre; mira el nombre dentro de `dist/` y úsalo. `ng` no se reconoce → estás fuera de la carpeta del proyecto o no instalaste el CLI; entra con `cd` o usa `npx ng build`.
@@ -245,8 +243,6 @@ Así se ve la página después de tocar «Pedido»:
 En la pestaña «Red» (F12), al abrir la página se piden `chunk-XOGDBNMN.js` y `main-J5AYSNE7.js`; `chunk-UPAFTBE2.js` llega solo al tocar «Pedido». Pedido es tan pequeña (314 bytes) que el inicial no bajó: separar vale la pena con páginas grandes.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Corre `ng serve`, abre F12, pestaña «Red», y toca «Pedido». Debes ver: un `chunk-…js` nuevo que llega en ese momento, y la página con «Tu pedido está vacío.»
 
@@ -454,8 +450,6 @@ Producción no tiene `fileReplacements`, así que usa `environment.ts` tal cual.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `ng build` y sirve la carpeta `dist/mi-primera-app/browser` (por ejemplo, con el Nginx del tema 5). Debes ver: «Servidor: https://api.laespiga.co».
 
 **Si no ves eso:** con `ng serve` sale `https://api.laespiga.co` → `ng serve` corría desde antes de `ng g environments` y no leyó el `angular.json` nuevo; deténlo con Ctrl+C y arráncalo otra vez. Error de que no encuentra el módulo → la ruta del import en `inicio.ts` debe ser `'../../environments/environment'`.
@@ -558,8 +552,6 @@ Al recargar en `/pedido`:
 Nginx entregó `index.html` (200); Angular leyó la dirección `/pedido` y mostró la página. Los archivos que sí existen, como `main-J5AYSNE7.js`, se siguen entregando tal cual.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia la línea de `try_files` como en el ejemplo 2, ejecuta `docker restart espiga` y repite el `curl`. Debes ver: `HTTP/1.1 200 OK`; al recargar en `/pedido`, «Tu pedido está vacío.»
 
@@ -716,9 +708,7 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 
 #### Comprueba que funciona
 
-1. Guarda `.github/workflows/ci.yml` y `app.spec.ts`, abre Docker y ejecuta el `act push -P …` del ejemplo 1. Debes ver: `Tests  1 passed (1)` y, al final, `🏁  Job succeeded`.
-2. Cambia el título de `app.html` a `<h1>Panadería</h1>` como en el ejemplo 3, guarda y vuelve a correr `act`. Debes ver: `AssertionError: expected 'Panadería' to contain 'Panadería La Espiga'` y `🏁  Job failed`, sin que corra «Construir».
-3. Devuelve el título a «Panadería La Espiga» y corre `act` otra vez. Debes ver: de nuevo `🏁  Job succeeded`.
+1. Devuelve el título a «Panadería La Espiga» y corre `act` otra vez. Debes ver: de nuevo `🏁  Job succeeded`.
 
 **Si no ves eso:** falla en «Instalar dependencias» con `npm error code EUSAGE` → falta `package-lock.json` (ejemplo 2); corre `npm install` para crearlo. `act` no encuentra el workflow → el archivo debe estar exactamente en `.github/workflows/`, con el punto inicial. Error de conexión con Docker → Docker Desktop está cerrado; ábrelo y espera a que arranque.
 
@@ -991,8 +981,6 @@ Prettier siguió el `.prettierrc` que dejó `ng new`: comillas simples (`"single
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `.prettierrc` cambia `"singleQuote": true` por `false` y ejecuta `npx prettier --check src/app/aviso.ts`. Debes ver: `[warn] src/app/aviso.ts`: ahora Prettier quiere comillas dobles, porque el estilo lo decide la configuración del equipo, no cada persona. Vuelve a `true`.
 
 **Si no ves eso:** `ng lint` dice `Cannot find "lint" target for the specified project.` → no corriste `ng add angular-eslint` o falló la instalación; vuelve a correrlo. Prettier dice `command not found` o descarga algo nuevo cada vez → no lo instalaste en el proyecto: ejecuta `npm install -D prettier` en la carpeta que tiene `package.json`.
@@ -1130,11 +1118,11 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 
 #### Comprueba que funciona
 
-1. Pon en `angular.json` los valores del ejemplo 1 (`"200kB"` y `"205kB"`), guarda y ejecuta `ng build`. Debes ver: `Application bundle generation failed.` y `✘ [ERROR] bundle initial exceeded maximum budget. Budget 205.00 kB was not met by 2.38 kB with a total of 207.38 kB.`
-2. Ejecuta `ls dist/mi-primera-app/browser`. Debes ver: nada; la carpeta quedó vacía.
-3. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
+1. Ejecuta `ls dist/mi-primera-app/browser`. Debes ver: nada; la carpeta quedó vacía.
 
-**Si no ves eso:** en el paso 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 3 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
+2. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
+
+**Si no ves eso:** en el ejemplo 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 2 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
 
 ## Autoevaluación del capítulo
 

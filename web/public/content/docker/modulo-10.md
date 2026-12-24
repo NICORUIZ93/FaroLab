@@ -217,9 +217,9 @@ Corre como `nginx`, con `CapEff` en cero, y sirve igual. Es la forma recomendada
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que con las tres capabilities Nginx responde 200.
-2. Arranca la API del tema 1 con `--cap-drop ALL` (`docker run -d --name api-caps --cap-drop ALL -p 3000:3000 aurora/api-segura:1.0`) y pide `curl -s http://localhost:3000/`: funciona sin ninguna capability, porque corre como `node` en el 3000. Bórrala después.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si devuelves solo `CHOWN`. Ejecuta `docker run --rm --cap-drop ALL --cap-add CHOWN nginx:1.30-alpine`. Ahora pasa el `chown` pero falla el siguiente paso: `setgid(101) failed (1: Operation not permitted)`, porque Nginx no puede cambiar a su grupo sin `SETGID`. El proceso maestro sigue vivo, pero sus trabajadores no pueden arrancar: el sitio no responde. Así se descubre, error por error, la lista mínima. Detenlo con Ctrl+C.
+1. Arranca la API del tema 1 con `--cap-drop ALL` (`docker run -d --name api-caps --cap-drop ALL -p 3000:3000 aurora/api-segura:1.0`) y pide `curl -s http://localhost:3000/`: funciona sin ninguna capability, porque corre como `node` en el 3000. Bórrala después.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si devuelves solo `CHOWN`. Ejecuta `docker run --rm --cap-drop ALL --cap-add CHOWN nginx:1.30-alpine`. Ahora pasa el `chown` pero falla el siguiente paso: `setgid(101) failed (1: Operation not permitted)`, porque Nginx no puede cambiar a su grupo sin `SETGID`. El proceso maestro sigue vivo, pero sus trabajadores no pueden arrancar: el sitio no responde. Así se descubre, error por error, la lista mínima. Detenlo con Ctrl+C.
 
 **Si no ves eso:** si `--cap-add` responde `unknown capability`, revisa el nombre: se escribe sin el prefijo `CAP_` (`NET_BIND_SERVICE`, no `CAP_NET_BIND_SERVICE`), aunque Docker acepta las dos formas en versiones recientes.
 
@@ -319,9 +319,7 @@ Solo lectura: true · Capabilities quitadas: [ALL] · Opciones: [no-new-privileg
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 y confirma que la página no se deja modificar.
-2. Levanta el `compose.yaml` del ejemplo 3 y entra con `docker compose exec api sh`: intenta `touch /app/x` (falla) y `touch /tmp/x` (funciona).
-3. **Rompe y comprueba · 2 min:** predice qué pasa si quitas el `tmpfs` de `/run` en el ejemplo 2. Arranca con `--read-only --tmpfs /var/cache/nginx` solamente y mira `docker logs`. Nginx falla con `open() "/run/nginx.pid" failed (30: Read-only file system)`. Devuélvele el `tmpfs` de `/run`.
+1. **Rompe y comprueba · 2 min:** predice qué pasa si quitas el `tmpfs` de `/run` en el ejemplo 2. Arranca con `--read-only --tmpfs /var/cache/nginx` solamente y mira `docker logs`. Nginx falla con `open() "/run/nginx.pid" failed (30: Read-only file system)`. Devuélvele el `tmpfs` de `/run`.
 
 **Si no ves eso:** si tu aplicación de Node falla con `EROFS: read-only file system`, busca en el mensaje la ruta que intenta escribir y dale un `tmpfs` o un volumen solo a esa carpeta.
 
@@ -420,9 +418,9 @@ Con `--privileged` el contenedor tiene **todas** las capabilities (todos los bit
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1 y compara el uid efectivo con y sin `no-new-privileges`.
-2. Busca binarios setuid en una imagen con `docker run --rm --user root aurora/setuid:prueba find / -perm -4000 -type f 2>/dev/null`: aparece `/usr/local/bin/node-root`. Haz la misma búsqueda en `aurora/api-segura:1.0`: no aparece nada de tu código.
-3. **Rompe y comprueba · 2 min:** predice si `no-new-privileges` estorba a una aplicación normal. Levanta el `compose.yaml` del tema 3 (que ya lo tiene) y pide `curl -s http://localhost:3000/`: responde igual. Una aplicación bien hecha no necesita ganar privilegios, así que esta opción no cuesta nada. Bájalo con `docker compose down`.
+1. Busca binarios setuid en una imagen con `docker run --rm --user root aurora/setuid:prueba find / -perm -4000 -type f 2>/dev/null`: aparece `/usr/local/bin/node-root`. Haz la misma búsqueda en `aurora/api-segura:1.0`: no aparece nada de tu código.
+
+2. **Rompe y comprueba · 2 min:** predice si `no-new-privileges` estorba a una aplicación normal. Levanta el `compose.yaml` del tema 3 (que ya lo tiene) y pide `curl -s http://localhost:3000/`: responde igual. Una aplicación bien hecha no necesita ganar privilegios, así que esta opción no cuesta nada. Bájalo con `docker compose down`.
 
 **Si no ves eso:** si `docker:29-cli` dice `permission denied` al usar el socket, tu usuario no está en el grupo `docker` (Linux): el contenedor hereda los permisos del archivo del socket.
 

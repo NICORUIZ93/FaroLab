@@ -93,8 +93,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** usa `JdbcClient` con `INSERT INTO eventos_procesados (event_id) VALUES (:id) ON CONFLICT DO NOTHING` y lee el entero de filas afectadas (`update()`).
 
 ---
@@ -208,8 +206,6 @@ curl -s -X POST http://localhost:8080/pagos/eventos \
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia ahora `"eventId": "evt-9002"` y lanza el `curl`. **Debes ver:** `procesado: true` y `totalCobros: 2`.
 2. **Si no ves eso:** revisa que comparas por `eventId` y que el JSON enviado coincide con los nombres de campos del `record` de entrada.

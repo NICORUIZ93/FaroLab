@@ -64,8 +64,6 @@ No issues found! (ran in 3.9s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** pasa `Colors.grey` como texto directo encima de `primary` fuera del `ColorScheme` y evalúa cómo cae la legibilidad respecto a `esquema.onPrimary`.
 
 ---
@@ -193,8 +191,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** cambia `minHeight: 48` por un botón fijo `SizedBox(width: 24, height: 24, child: GestureDetector(...))` y observa cómo `androidTapTargetGuideline` rechaza el botón al instante.
 
@@ -339,8 +335,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m8_theme_a11
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y pulsa el icono de luna/sol en el `AppBar` (o entra con `?tema=dark`) mientras revisas los contrastes en **Flutter DevTools**.
 2. **Rompe y comprueba · 2 min:** quita `extensions: const [...]` de `auroraTemaClaro()` y verifica que `expect(tokensClaro, isNotNull)` falla inmediatamente.

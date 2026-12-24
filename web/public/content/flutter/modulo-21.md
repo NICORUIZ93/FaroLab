@@ -196,8 +196,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m22_push_dee
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** pasa la URL con esquema falso `http://tienda-aurora.app/catalogo/producto/CAF-001` (sin TLS `https`) a `resolverRutaDesdeDeepLink` y observa cómo la regla estricta la rechaza hacia `/catalogo`.
 
 ---
@@ -317,8 +315,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m22_push_dee
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` abriendo `?modo=bootstrap&ruta=/catalogo/producto/CAF-001` para verificar cómo `GoRouter` aterriza directo en `Detalle CAF-001` manteniendo la barra inferior de `StatefulShellRoute`.
 2. **Rompe y comprueba · 2 min:** cambia el límite de la expresión regular `^[A-Z0-9\-]{3,16}$` eliminando el anclaje `^...$` y explica qué caracteres ocultos podrían colarse en el segmento `:sku`.

@@ -150,8 +150,6 @@ BUILD SUCCESSFUL in 8s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que la prueba corre en pocos segundos sin arrancar bases de datos ni contenedores.
 2. **Si no ves eso:** revisa que `@AnalyzeClasses(packages = "co.reparto.pedidos")` coincide exactamente con tu paquete base.
 
@@ -207,8 +205,6 @@ BUILD SUCCESSFUL in 3s
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Verifica que `PatronesLiveController` solo recibe `PatronesLiveService` y nunca `PedidoRepo` ni `OutboxRepo`.
 2. **Si no ves eso:** mueve cualquier consulta JPA directa desde tu controlador hacia un servicio `@Transactional` en `..application..`.
@@ -266,8 +262,6 @@ BUILD SUCCESSFUL in 3s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Elimina `Infractora.java` y vuelve a correr `./gradlew test`. **Debes ver:** `BUILD SUCCESSFUL` con ambas reglas en `PASSED`.
 2. **Si no ves eso:** revisa que la clase temporal está bajo `src/main/java/co/reparto/pedidos/domain/` para que coincida con `"..domain.."`.
 
@@ -305,8 +299,6 @@ BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Revisa los reportes XML en `build/test-results/test/` si alguna vez ves `failed to check any classes`.
 2. **Si no ves eso:** revisa en `JAVA_HOME` con qué JDK está compilando Gradle tus archivos `.class`.

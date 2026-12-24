@@ -116,8 +116,6 @@ El **código de salida** es el idioma entre programas: 0 es «todo bien» y cual
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: cambia `max_workers=50` por `1` y el límite por `0.001`. Puede dejar de ver servicios que sí están: un límite demasiado corto produce falsos «cerrados». Restaura los valores.
 
 **Si no ves eso:** si aparecen otros puertos, tienes programas usándolos. Es justo lo que hace un inventario: averigua cuáles son.
@@ -284,10 +282,7 @@ OK
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Deben pasar las cuatro pruebas.
-2. Rompe y comprueba: en `_hsts` cambia `15552000` por `1` y repite las pruebas. `test_hsts_de_un_minuto_no_basta` falla y te avisa del error. Restaura el valor.
+1. Rompe y comprueba: en `_hsts` cambia `15552000` por `1` y repite las pruebas. `test_hsts_de_un_minuto_no_basta` falla y te avisa del error. Restaura el valor.
 
 **Si no ves eso:** si Python no encuentra `cabeceras`, no estás dentro de la carpeta `herramientas`.
 
@@ -390,10 +385,7 @@ A `app.conf` se le devolvió la fecha original para disimular. La huella lo dela
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Deben salir los cuatro tipos de cambio.
-2. Rompe y comprueba: después de los cambios corre `guardar` y luego `revisar`. Dice `sin cambios`: quien puede reescribir la referencia borra su rastro. Por eso se guarda en otro equipo o firmada, como harás en el Módulo 19.
+1. Rompe y comprueba: después de los cambios corre `guardar` y luego `revisar`. Dice `sin cambios`: quien puede reescribir la referencia borra su rastro. Por eso se guarda en otro equipo o firmada, como harás en el Módulo 19.
 
 **Si no ves eso:** en carpetas de Windows montadas en WSL (`/mnt/c`) los permisos no se comportan igual. Trabaja dentro de tu carpeta personal de Ubuntu.
 

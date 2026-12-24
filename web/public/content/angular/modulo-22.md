@@ -86,8 +86,6 @@ Cada `✓` es una prueba que pasó: archivo, grupo y nombre. En el resto del cap
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `ng test --watch=false --reporters=verbose`. Debes ver: dos líneas con `✓`, una termina en `should create the app` y otra en `should render title`.
 
 **Si no ves eso:** `should render title` falla → ya cambiaste `app.html` en capítulos anteriores y el título «Hello, …» no existe: haz la prueba en un proyecto nuevo, o cambia el texto de `toContain` por el de tu `<h1>`. La terminal se queda esperando sin volver → olvidaste `--watch=false`: sal con Ctrl + C.
@@ -241,10 +239,7 @@ Compared values have no visual difference.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Crea `src/app/suma.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/suma.spec.ts`. Debes ver: `✓ … sumar > suma dos precios` y `Tests  1 passed (1)`.
-2. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
+1. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
 
 **Si no ves eso:** la cuenta de `Test Files` incluye otros archivos → no usaste `--include` y corrieron todas las pruebas del proyecto. La terminal marca que no conoce `describe` o `expect` → el archivo no termina en `.spec.ts`; renómbralo.
 
@@ -356,8 +351,6 @@ $ ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts
 La segunda prueba pasa porque TestBed se reinicia entre pruebas y `beforeEach` pide un carrito nuevo: el pan de bono de la primera no llega a la segunda.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Crea `carrito.ts` y `carrito.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts`. Debes ver: `✓ … Carrito > empieza vacío`.
 
@@ -881,8 +874,6 @@ Error: Expected no open requests, found 1: GET /api/productos
 La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/productos` sin respuesta.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Crea `catalogo.ts` y `catalogo.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose --include src/app/catalogo.spec.ts`. Debes ver: `✓ … Catalogo > pide /api/productos y entrega lo que responde el servidor`.
 

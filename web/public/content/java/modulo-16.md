@@ -60,8 +60,6 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Comprueba que ningún método SQL devuelve objetos HTTP (`HttpExchange`) ni los endpoints conocen tablas SQL.
 2. **Rompe y comprueba · 2 min:** añade temporalmente `record Pendiente(String sku) implements ResultadoReserva {}` al `permits` de `ResultadoReserva`, compila y observa cómo `javac` te obliga inmediatamente a cubrir `Pendiente` en ambos `switch` de `TiendaAuroraFinalApp`.
 
@@ -97,8 +95,6 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
 2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?`, ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
@@ -411,8 +407,6 @@ TiendaAuroraFinalApp PID=81880 escuchando en http://127.0.0.1:18086
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Genera `tienda-aurora-final.jar` usando `--main-class` y verifica con `jar --describe-module` o `unzip -p tienda-aurora-final.jar META-INF/MANIFEST.MF` que aparece `Main-Class: com.aurora.finalapp.TiendaAuroraFinalApp`.
 2. **Rompe y comprueba · 2 min:** genera un JAR temporal sin `--main-class`, intenta arrancarlo con `java -jar sin-main.jar` y observa el error exacto `no main manifest attribute, in sin-main.jar`.
 
@@ -449,8 +443,6 @@ Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** si intentas volver a consultar `curl http://127.0.0.1:18086/api/catalogo` después de `SIGTERM`, confirma que el puerto ya quedó liberado (`Failed to connect`) tras completar el apagado limpio.
 

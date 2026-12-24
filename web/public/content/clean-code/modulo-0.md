@@ -100,8 +100,6 @@ La salida es idéntica a la del ejemplo 1: limpiar no cambió lo que hace el pro
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Borra todo el archivo, pega el ejemplo 2 (el limpio), guarda y ejecuta otra vez `java Reparto.java`. Debes ver: las mismas dos líneas, `6200` y `21000`. Que no cambie nada es justo lo que demuestra que limpiar no alteró el programa.
 
 **Si no ves eso:** la terminal no está parada en la carpeta `reparto` → entra con `cd` hasta la carpeta donde guardaste `Reparto.java` y repite. Si salen los números del intento anterior, el archivo no quedó guardado → guarda con Ctrl+S antes de ejecutar.
@@ -470,8 +468,6 @@ Reparto listo para despachar
 4. En IntelliJ IDEA: New Project, elige el JDK 25, crea la clase `Hola` dentro de `src` y presiona el botón verde junto a `main`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre una terminal nueva y escribe `java -version`. Debes ver: una primera línea con el número 25, como `openjdk version "25.0.5.1"`. Las otras dos líneas cambian según quién empaquetó tu JDK.
 

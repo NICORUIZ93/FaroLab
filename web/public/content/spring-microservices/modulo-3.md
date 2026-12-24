@@ -638,10 +638,7 @@ Los dos eventos del pedido 4 están guardados en Kafka, con la clave `4`, aunque
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Reinicia `pedidos-service`, crea un pedido y mira su log. Debes ver: `Publicado en Kafka: PedidoCreado[…] (partición …, offset …)`.
-2. Ejecuta el `kafka-console-consumer.sh` del ejemplo 3. Debes ver: una línea con la clave del pedido y su JSON, y al final `Processed a total of … messages`.
 
 **Si no ves eso:** si el log repite `Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected`, Kafka no está arriba: revisa `docker compose ps`. El `ERROR … TimeoutException` al final del consumidor de consola es normal: es `--timeout-ms` cerrándolo.
 
@@ -793,8 +790,6 @@ $ ./gradlew :notificaciones-service:bootRun
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea un pedido en `pedidos-service` y mira la terminal de notificaciones. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
 2. Detén notificaciones, crea otro pedido y vuelve a arrancarlo. Debes ver: el `Aviso a …` del pedido que se creó mientras estaba apagado.
 
@@ -863,8 +858,6 @@ $ ./gradlew :notificaciones-service:bootRun
 El JSON nuevo trae `"version":2` y `"valor":21000`; el consumidor viejo ignora los campos que no conoce y sigue avisando. Agregar campos es un cambio compatible.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Mira el log de notificaciones (sin haberlo reiniciado). Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
 

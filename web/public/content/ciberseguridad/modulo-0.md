@@ -125,10 +125,7 @@ Con `--rm` el contenedor se borra al terminar. El archivo creado en uno no exist
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 3. El segundo contenedor no debe encontrar el archivo.
-2. Rompe y comprueba: cierra Docker y repite el Ejemplo 2. Verás `INSTALADA, PERO NO RESPONDE`: estar instalado y estar funcionando son cosas distintas.
+1. Rompe y comprueba: cierra Docker y repite el Ejemplo 2. Verás `INSTALADA, PERO NO RESPONDE`: estar instalado y estar funcionando son cosas distintas.
 
 **Si no ves eso:** si aparece `permission denied` con Docker en Linux, no has vuelto a iniciar sesión tras `usermod`. Si un programa sale como `FALTA` recién instalado, abre una terminal nueva.
 
@@ -226,8 +223,6 @@ web      sleep 30
 | PID | Identifica cada proceso | No sabes cuál detener o investigar |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: en `permisos.sh` cambia `600` por `640` y añade antes `usermod -aG ana luis`. Ahora `luis` entra por el permiso del grupo. Restaura el archivo.
 
@@ -328,8 +323,6 @@ Los equipos del laboratorio se ven entre sí y no alcanzan nada más.
 | Borrar al terminar | Deja el equipo limpio | Servicios vulnerables encendidos |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: repite el Ejemplo 2 sin `--internal`. En una conexión doméstica normal verás `SALE`: esa palabra es la única barrera.
 

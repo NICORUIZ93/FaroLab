@@ -271,8 +271,6 @@ Estructura creada en src/app/:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Observa en `PedidosApiService.request()`: solo asigna `Content-Type: application/json` cuando `!(init.body instanceof FormData)`; si lo fijaras manualmente en cargas de evidencia, el navegador perdería el `boundary` del multipart.
 2. Si cambias el puerto del servidor de desarrollo, recuerda actualizar `redirectUris` y `webOrigins` en `keycloak/reparto-realm.json` y el CORS en `PedidosSecurityConfig`.
 
@@ -484,8 +482,6 @@ Error HTTP -> notice role="alert" | Éxito -> notice role="status"
 ![Portal de operaciones autenticado mostrando el Pedido #1 recién creado](./figures/03-portal-pedido-creado.png)
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Si al enviar un formulario vacío la página se recarga, revisa que `(submit)="crear($event)"` invoca `event.preventDefault()`.
 

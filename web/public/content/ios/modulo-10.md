@@ -223,10 +223,7 @@ La versión «rápida» habría ganado la comparación de tiempos: devuelve más
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 3. Debes ver: una línea `measured [Time, seconds]` y otras para las métricas de CPU y memoria.
-2. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de igualdad. Debes ver: un fallo que compara 2000 con 4000, el valor de las dos cuentas. Restaura la versión correcta.
+1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta la prueba de igualdad. Debes ver: un fallo que compara 2000 con 4000, el valor de las dos cuentas. Restaura la versión correcta.
 
 **Si no ves eso:** si el Ejemplo 2 falla con tiempos parecidos, el Mac estaba ocupado: repite la ejecución sin otros programas pesados. Si `measure` no imprime nada, filtra con `--filter RendimientoTests` como arriba.
 
@@ -464,8 +461,6 @@ XCTAssertEqual failed: ("Envío EN-4471, para Marta Rey, pendiente") is not equa
 Para una persona que ve, el cambio es invisible; para quien usa VoiceOver, un paquete frágil dejó de decir que lo es. Una prueba sobre el texto lo detecta sin simulador y sin voz. Restaura la función correcta del Ejemplo 1.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: pon el Ejemplo 3. Debes ver: `** TEST FAILED **` y un `XCTAssertEqual failed` con las dos descripciones, sin la palabra «frágil» en la obtenida.
 
@@ -760,8 +755,6 @@ Aquí la medición **desmintió** la intuición: en 260 puntos de ancho, apilar 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `el texto cabe: false`, con la vista de altura fija en 40 puntos.
 
 **Si no ves eso:** si las alturas son todas iguales, estás corriendo la prueba en macOS en vez del simulador: en macOS el tamaño dinámico no escala el texto, por eso estos ejemplos usan `xcodebuild` con un iPhone. Si `uiImage` es nulo, la prueba no corre en el hilo principal: marca la clase `@MainActor`.
@@ -1039,10 +1032,7 @@ Un botón que solo envuelve un ícono mide lo que el ícono mide, menos de 44 pu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: dos líneas: `light` con fondo 255 y contraste 3.4, y `dark` con fondo 0 y contraste 6.4, con el fondo y el texto cambiados de un modo al otro.
-2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `cumple 4,5: true` en `light` y `cumple 4,5: false` en `dark`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `cumple 4,5: true` en `light` y `cumple 4,5: false` en `dark`.
 
 **Si no ves eso:** si las dos líneas del Ejemplo 2 son iguales, el modo no llegó a la vista: usa `.environment(\.colorScheme, modo)` sobre la vista completa. Si `coloresDe` devuelve nil, la imagen no se generó: la clase debe ser `@MainActor`.
 

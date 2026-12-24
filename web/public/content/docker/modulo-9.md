@@ -128,8 +128,6 @@ OOMKilled: true · Memoria máxima: 67108864 bytes
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Sube el límite a `--memory 128m --memory-swap 128m` y fíjate en que el programa llega más lejos antes de morir.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con un límite absurdo. Ejecuta `docker run --rm --memory 4m alpine:3.25 true`. Docker se niega: `Minimum memory limit allowed is 6MB`. El motor protege contra límites con los que nada podría arrancar.
 
@@ -212,8 +210,6 @@ medido    3.387MiB / 128MiB   2.65%     3
 Nginx usa unos pocos MiB de sus 128: tiene margen. La columna `PIDS` cuenta los procesos del contenedor (el maestro y los trabajadores de Nginx).
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `--cpus 1.5` a un contenedor nuevo con dos bucles (`sh -c 'while :; do :; done & while :; do :; done'`) y comprueba que marca cerca del 150 % (si tu máquina tiene dos núcleos o más).
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pides más CPU de la que hay. Ejecuta `docker run --rm --cpus 64 alpine:3.25 true` (o un número mayor que los núcleos de tu máquina). Responde `range of CPUs is from 0.01 to N.00, as there are only N CPUs available`, con el número de tu equipo.

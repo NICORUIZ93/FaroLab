@@ -195,8 +195,6 @@ SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidenci
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Si olvidaste configurar `.pathStyleAccessEnabled(true)`, el SDK intentará conectar a `farologistica-evidencias.floci` y fallará la resolución DNS.
 
 ### Tema 2: Mensajes mínimos en SQS · Integración · 35 min
@@ -667,8 +665,6 @@ Mensaje SQS publicado: {"evidenciaId":1}
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Observa cómo `objectKey` se calcula determinísticamente con `sha256(actorId + "|" + idempotencyKey)`: incluso si la primera transacción fallara en PostgreSQL tras subir a S3, un reintento idempotente sobrescribe la misma clave S3 sin dejar archivos huérfanos.
 2. Si subes un archivo `.svg` disfrazado con `Content-Type: image/png`, `validarTipoReal()` lo rechaza con `415 Unsupported Media Type`.
 
@@ -864,8 +860,6 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Comprueba en `WorkerEvidencia` que `sqs.deleteMessage(...)` está justo después de `procesador.procesar(...)`: si `headObject` falla, el mensaje permanece en SQS para reintentarse tras expirar `visibilityTimeout(60)`.
 2. **Siguiente paso (Módulo 6 · 85 % → 93 %):** escribirás todas las pruebas automatizadas (`PedidoAccessTest`, `widget_test.dart`, scripts de aceptación `verify-*.sh`) y el pipeline `.github/workflows/ci.yml`.

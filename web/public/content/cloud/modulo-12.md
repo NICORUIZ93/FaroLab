@@ -129,8 +129,6 @@ La base **rechaza** la contraseña incorrecta, como cualquier PostgreSQL.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Inserta una segunda fila en `pedidos` y comprueba con `select count(*)` que hay 2.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si te conectas con un usuario que no existe (`-U nadie`). PostgreSQL responde con un error de autenticación y no entras. Compruébalo.
 
@@ -238,8 +236,6 @@ for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInsta
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** predice qué pasa si borras una instancia **sin** `--skip-final-snapshot` ni `--final-db-snapshot-identifier`. En AWS real **te lo impediría**; Floci es permisivo y la borra **sin guardar ninguna instantánea final**. Compruébalo con `describe-db-snapshots`: no queda nada. Por eso, en AWS real, pide siempre la instantánea final salvo que la base sea de pruebas.
 
 **Si no ves eso:** si `wait db-snapshot-available` o `restore` fallan, comprueba que el identificador de la instantánea está bien escrito; si `psql` no conecta tras `start`, espera unos segundos más (el bucle `for` reintenta).
@@ -339,8 +335,6 @@ for i in $(seq 30); do n=$(aws elasticache describe-cache-clusters --query 'leng
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Crea el clúster `cache2`, guarda `usuario:1` con el valor `ana` y léelo.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con `redis-cli` si el clúster está **borrado**. No conecta (`Connection refused` o `Connection reset`) y los datos desaparecieron con él: una caché **no es una base de datos**, no guarda nada importante. Compruébalo tras `delete-cache-cluster`.

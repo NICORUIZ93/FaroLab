@@ -190,8 +190,6 @@ No issues found! (ran in 3.5s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** cambia `borderRadius: BorderRadius.circular(12)` o quita `const` en `CircleAvatar` y verifica cómo `flutter analyze` sugiere mantener constructores `const`.
 
 ---

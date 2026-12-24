@@ -91,10 +91,7 @@ DRIVER    VOLUME NAME
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Repite el ejemplo 2 y agrega un tercer pedido; luego léelos todos con otro contenedor.
-2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el nombre del volumen al leer. Ejecuta `docker run --rm -v aurora-dato:/datos alpine:3.25 cat /datos/pedidos.txt` (sin la `s`). Verás `No such file or directory`, y `docker volume ls` mostrará un volumen nuevo, vacío, llamado `aurora-dato`: `-v` crea el volumen si no existe, sin avisar. Bórralo con `docker volume rm aurora-dato`.
+1. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el nombre del volumen al leer. Ejecuta `docker run --rm -v aurora-dato:/datos alpine:3.25 cat /datos/pedidos.txt` (sin la `s`). Verás `No such file or directory`, y `docker volume ls` mostrará un volumen nuevo, vacío, llamado `aurora-dato`: `-v` crea el volumen si no existe, sin avisar. Bórralo con `docker volume rm aurora-dato`.
 
 **Si no ves eso:** si `docker volume rm` responde `volume is in use`, algún contenedor (aunque esté detenido) todavía lo tiene conectado: búscalo con `docker ps -a --filter volume=aurora-datos` y bórralo primero.
 
@@ -306,8 +303,6 @@ Con `--mount`, Docker se niega a arrancar porque la carpeta no existe, y no crea
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea un archivo nuevo, `sitio/contacto.html`, y ábrelo en `http://localhost:8080/contacto.html` sin tocar el contenedor.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas la ruta absoluta. Borra el contenedor y arráncalo con `-v sitio:/usr/share/nginx/html:ro` (sin `$PWD/`). `curl -s http://localhost:8080/` muestra la página de **bienvenida de Nginx**, no la tuya, y `docker volume ls` tiene un volumen nuevo llamado `sitio`: Docker entendió un volumen y lo llenó con lo que traía la imagen en esa carpeta. Bórralo todo con `docker rm -f aurora-web && docker volume rm sitio`.
 
@@ -404,8 +399,6 @@ COPY public.productos (id, nombre, precio) FROM stdin;
 `pg_dump` escribió la tabla y sus datos con `COPY`, el formato rápido de carga de PostgreSQL. Al restaurar en `tienda_prueba` salen los mismos 3 productos. El respaldo es texto SQL: lo puedes guardar en git o en otro servidor, y restaurarlo en cualquier PostgreSQL compatible.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Haz el respaldo con `pg_dump` y abre `respaldos/tienda.sql` en tu editor: busca la tabla `productos` y sus datos.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si llenas el tmpfs. Ejecuta `docker run --rm --tmpfs /tmp:size=1m alpine:3.25 dd if=/dev/zero of=/tmp/lleno bs=1M count=5`. Falla con `No space left on device`: el límite de `size` protege la memoria de tu máquina. Sube `count` a 1 y funciona.

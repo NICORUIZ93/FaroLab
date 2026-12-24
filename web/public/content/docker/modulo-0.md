@@ -84,8 +84,6 @@ Los dos nombres son identificadores aleatorios que Docker le da a cada contenedo
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `docker version`. Debes ver un bloque **Client** y otro **Server**. Si solo aparece Client y al final dice `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`, el motor está apagado: abre Docker Desktop (Windows y macOS) o enciéndelo con `sudo systemctl start docker` (Linux).
 2. **Rompe y comprueba · 2 min:** predice qué pasa si le pides una imagen que no existe. Ejecuta `docker run --rm alpine:9.99 hostname`. Verás `Unable to find image 'alpine:9.99' locally` y luego un `Error response from daemon`: el motor buscó en tu caché, fue al registro, no encontró esa etiqueta y no pudo crear nada. Vuelve a `alpine:3.25` y funciona otra vez.
 
@@ -313,8 +311,6 @@ El primer contenedor sí ve su archivo; el segundo arranca limpio desde la image
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Sal con `exit` y ejecuta `docker ps -a --filter ancestor=alpine:3.25`: la lista sale vacía porque `--rm` borró el contenedor.
 2. **Rompe y comprueba · 2 min:** predice qué pasa sin `-it`. Ejecuta `docker run --rm alpine:3.25 sh`. Vuelves a tu terminal al instante: sin `-i`, `sh` no tiene de dónde leer comandos, termina y el contenedor se apaga. Agrega `-it` de nuevo y la consola se queda esperando.
 
@@ -399,8 +395,6 @@ web
 Las dos líneas `GET / HTTP/1.1" 200` son tus dos `curl`. Después de `stop`, el contenedor sigue existiendo pero detenido (`Exited`); `rm` lo borra y Docker responde con su nombre.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice qué pasa si inviertes el puerto. Borra el contenedor (`docker rm -f web`) y arráncalo con `-p 80:8080`. Ahora `curl http://localhost:8080` responde `Connection refused` (o `Couldn't connect to server`): publicaste el 80 de tu máquina hacia un 8080 del contenedor donde nadie escucha. Bórralo y vuelve a `-p 8080:80`.
 

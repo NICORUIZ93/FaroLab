@@ -129,8 +129,6 @@ El valor inicial (`1`) le dice a TypeScript que el control guarda números.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Escribe «Ana» en el campo. Debes ver: «Hola, Ana», letra por letra mientras escribes.
 2. Cambia `app.html` por el del ejemplo 2, borra el campo y toca «Poner Ana». Debes ver: el campo se llena con «Ana» y el párrafo dice «Hola, Ana».
 
@@ -292,13 +290,9 @@ Un `<button>` dentro de un `<form>` envía el formulario. `(ngSubmit)` atrapa es
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y escribe «Ana» y «ana@correo.com». Debes ver: «Pedido de Ana» y «Te escribiremos a ana@correo.com».
-2. Cambia al ejemplo 2 y escribe lo mismo. Debes ver: `{ "nombre": "Ana", "correo": "ana@correo.com" }`.
-3. Cambia al ejemplo 3, escribe «Ana» y toca «Enviar». Debes ver: «Pedido recibido para Ana», sin que la página se recargue.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `formControlName="correos"` (con s), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG01055: Cannot find control with path: 'correos'. Controls that do exist at this level: nombre, correo ``. El nombre debe ser igual al del grupo. Vuelve a `correo`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `formControlName="correos"` (con s), guarda y abre la consola (F12). Debes ver: la página en blanco y `` NG01055: Cannot find control with path: 'correos'. Controls that do exist at this level: nombre, correo ``. El nombre debe ser igual al del grupo. Vuelve a `correo`.
-
-**Si no ves eso:** la consola (F12) dice que no encuentra un control con ese nombre → el `formControlName` del HTML no es igual al de la clase (`nombre`, `correo`). En el paso 3 la página se recarga y el mensaje no aparece → falta `ReactiveFormsModule` en `imports` o el `(ngSubmit)` no está en la etiqueta `<form>`.
+**Si no ves eso:** la consola (F12) dice que no encuentra un control con ese nombre → el `formControlName` del HTML no es igual al de la clase (`nombre`, `correo`). En el ejemplo 3 la página se recarga y el mensaje no aparece → falta `ReactiveFormsModule` en `imports` o el `(ngSubmit)` no está en la etiqueta `<form>`.
 
 ### Tema 3: FormBuilder y NonNullableFormBuilder · Básico · 15 min
 
@@ -583,8 +577,6 @@ Después de escribir «Ana» y el celular «123»:
 Con «3001234567» el celular queda en `null` y el grupo en `true`. Como el celular no lleva `required`, vacío también es válido.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Copia el ejemplo 1. Debes ver al abrir: «Errores: { "required": true }». Escribe «Ana»: debe cambiar a «Errores: null».
 
@@ -886,8 +878,6 @@ Después de agregar «Almojábana» y tocar el primer «Quitar»:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia al ejemplo 3, agrega «Almojábana» y toca el primer «Quitar». Debes ver: solo el campo «Almojábana», «Productos: 1» y «Almojábana».
 
 **Si no ves eso:** la consola (F12) dice que no encuentra un control → falta `formArrayName="productos"` en el `<div>` o el input no usa `[formControlName]="$index"`. «Quitar» recarga la página → al botón le falta `type="button"`.
@@ -1006,8 +996,6 @@ Después de cambiar la cantidad a 30:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** el mensaje nunca sale → el nombre en `hasError('soloEspacios')` debe ser idéntico a la clave que devuelve la función, `{ soloEspacios: true }`. La terminal marca un error de tipos en la función → debe devolver `ValidationErrors | null`, nunca `false` ni `undefined`.
 
 ### Tema 8: El error más común: olvidar ReactiveFormsModule · Básico · 10 min
@@ -1103,10 +1091,7 @@ Si ves NG8002 con `formGroup`, `formControl` o `formControlName`, revisa primero
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Agrega `ReactiveFormsModule` al `import` y a `imports` (ejemplo 2) y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
-2. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
+1. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
 
 **Si no ves eso:** sigue NG8002 → lo pusiste en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`: van las dos cosas. La terminal dice que no encuentra `ReactiveFormsModule` → se importa de `@angular/forms`, igual que `FormGroup`.
 

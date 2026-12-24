@@ -279,8 +279,6 @@ docker compose down > /dev/null 2>&1
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Lanza 2000 peticiones a `/falla` (`for i in $(seq 2000); do curl -s -o /dev/null localhost:3100/falla; done`) y comprueba con `docker compose logs api | wc -l` que el registro sigue disponible.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con un controlador que no guarda nada en la máquina. Cambia `driver: local` por `driver: none`, recrea el servicio y ejecuta `docker compose logs api`: avisa `Can't retrieve logs` con el motivo `configured logging driver does not support reading`. Por eso con `syslog` o `fluentd` hay que consultar el sistema central, no `docker logs`. Vuelve a `local`.
 
@@ -492,10 +490,7 @@ La coma sobrante de `roto.json` habría dejado el servidor sin Docker. Con el ar
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Si usas Docker Desktop, abre **Settings → Docker Engine** y compara ese JSON con el `daemon.json` del ejemplo 3.
-2. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
+1. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
 
 **Si no ves eso:** si tras editar `daemon.json` el motor no arranca, en Linux mira `sudo journalctl -u docker -n 20`: el error del JSON aparece ahí. Si una opción también se pasa por línea de comandos (`dockerd --log-driver …` en el servicio), el motor se niega a arrancar por configuración duplicada.
 

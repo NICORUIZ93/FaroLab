@@ -49,8 +49,6 @@ Cada `.jar` es un servicio completo. Hoy los arrancas a mano; al final del capí
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En la carpeta `reparto-ms` ejecuta `./gradlew bootJar`. Debes ver: `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si `ls` dice que no hay archivos, no estás en la carpeta raíz `reparto-ms` (entra con `cd reparto-ms`) o `bootJar` falló: lee el primer error en rojo. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
@@ -177,10 +175,7 @@ Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
-2. Copia el `Dockerfile` a las otras cinco carpetas, construye con el `for` del ejemplo 3 y ejecuta `docker image ls 'reparto/*'`. Debes ver: seis imágenes con la etiqueta `0.0.1`.
 
 **Si no ves eso:** si el paso `COPY build/libs/*-SNAPSHOT.jar` falla, falta el `.jar` de ese servicio: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse a Docker, está apagado: ábrelo y repite.
 
@@ -371,8 +366,6 @@ Nada de esto corre en tu computador directamente: todo son contenedores hablánd
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `compose.yaml` y ejecuta `docker compose up -d`. Debes ver: diez líneas `Container reparto-ms-…-1 Started`.
 
 **Si no ves eso:** si `up` se queja de que un puerto ya está ocupado, todavía tienes un servicio abierto con `java -jar`: ciérralo. Si el gateway responde `503`, el servicio aún no aparece en Eureka: espera 30 segundos y repite. Si un contenedor dice `Exited`, mira por qué con `docker compose logs <servicio>`.
@@ -451,8 +444,6 @@ conductores-service-1  | Caused by: java.net.ConnectException: Connection refuse
 `Connection to localhost:5434 refused`: el servicio buscó la base dentro de su propio contenedor. Devuelve la línea `SPRING_DATASOURCE_URL` a su sitio antes de seguir.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
 
@@ -683,8 +674,6 @@ $ curl -s localhost:8081/actuator/info
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `up` se queda en `Waiting` y termina diciendo que una dependencia no quedó sana, el `test` del healthcheck está mal escrito: revisa el usuario de `pg_isready` y el puerto de `/dev/tcp/localhost/…`. Si `info` sigue en 404, no hiciste `down` antes del `up`.
 

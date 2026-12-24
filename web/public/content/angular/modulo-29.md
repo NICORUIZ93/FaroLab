@@ -157,11 +157,11 @@ El HTML ya trae el título y el párrafo: lo armó el servidor. `ssg` quiere dec
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: `Browser bundles`, `Server bundles`, `Prerendered 1 static route.` y `Application bundle generation complete.`
-2. Ejecuta `PORT=4629 node dist/mi-primera-app/server/server.mjs` y, en otra terminal, `curl http://localhost:4629/`. Debes ver: `Header "host" with value "localhost:4629" is not allowed.`
-3. Agrega `"security": { "allowedHosts": ["localhost"] }` en las `"options"` del `"build"` de `angular.json`, vuelve a construir, reinicia el servidor y repite el `curl`. Debes ver: dentro de la respuesta, `<h1>Panadería La Espiga</h1><p>Pan de bono recién horneado.</p>` y `ng-server-context="ssg"`.
+1. Ejecuta `PORT=4629 node dist/mi-primera-app/server/server.mjs` y, en otra terminal, `curl http://localhost:4629/`. Debes ver: `Header "host" with value "localhost:4629" is not allowed.`
 
-**Si no ves eso:** sigue el 400 en el paso 3 → no reconstruiste después de cambiar `angular.json`, o no detuviste (Ctrl+C) y volviste a encender el servidor viejo. En Windows PowerShell, el paso 2 es `$env:PORT=4629; node dist/mi-primera-app/server/server.mjs`.
+2. Agrega `"security": { "allowedHosts": ["localhost"] }` en las `"options"` del `"build"` de `angular.json`, vuelve a construir, reinicia el servidor y repite el `curl`. Debes ver: dentro de la respuesta, `<h1>Panadería La Espiga</h1><p>Pan de bono recién horneado.</p>` y `ng-server-context="ssg"`.
+
+**Si no ves eso:** sigue el 400 en el paso 2 → no reconstruiste después de cambiar `angular.json`, o no detuviste (Ctrl+C) y volviste a encender el servidor viejo. En Windows PowerShell, el paso 2 es `$env:PORT=4629; node dist/mi-primera-app/server/server.mjs`.
 
 ### Tema 3: provideClientHydration · Intermedio · 15 min
 
@@ -249,13 +249,13 @@ Se aprovechó 1 componente con sus 7 nodos (etiquetas y textos) y ninguno se tuv
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1, construye, enciende el servidor y ejecuta `curl http://localhost:4629/`. Debes ver: `<button jsaction="click:;">Agregar</button><p>Unidades: 0</p>`.
-2. Abre `http://localhost:4629/` en el navegador y toca «Agregar» dos veces. Debes ver: «Unidades: 2».
-3. Construye con `ng build --configuration development`, enciende el servidor y abre la consola (F12). Debes ver: `Angular hydrated 1 component(s) and 7 node(s), 0 component(s) were skipped.`
+1. Abre `http://localhost:4629/` en el navegador y toca «Agregar» dos veces. Debes ver: «Unidades: 2».
 
-4. **Rompe y comprueba · 2 min:** en `app.config.ts` borra la línea `provideClientHydration(),`, construye y abre la página. Debes ver: el botón sigue sumando, pero en F12 → Elementos `<app-root>` ya no trae `ngh="0"`: sin hidratación, el navegador tiró el HTML del servidor y volvió a dibujar todo. Vuelve a ponerla.
+2. Construye con `ng build --configuration development`, enciende el servidor y abre la consola (F12). Debes ver: `Angular hydrated 1 component(s) and 7 node(s), 0 component(s) were skipped.`
 
-**Si no ves eso:** el botón no suma → falta `provideClientHydration()` en `app.config.ts` o estás abriendo una página vieja; reinicia el servidor después de cada `ng build`. No sale el mensaje del paso 3 → construiste en producción; ese mensaje solo aparece con `--configuration development`.
+3. **Rompe y comprueba · 2 min:** en `app.config.ts` borra la línea `provideClientHydration(),`, construye y abre la página. Debes ver: el botón sigue sumando, pero en F12 → Elementos `<app-root>` ya no trae `ngh="0"`: sin hidratación, el navegador tiró el HTML del servidor y volvió a dibujar todo. Vuelve a ponerla.
+
+**Si no ves eso:** el botón no suma → falta `provideClientHydration()` en `app.config.ts` o estás abriendo una página vieja; reinicia el servidor después de cada `ng build`. No sale el mensaje del paso 2 → construiste en producción; ese mensaje solo aparece con `--configuration development`.
 
 ### Tema 4: @defer (hydrate on ...) · Intermedio · 15 min
 
@@ -386,8 +386,6 @@ Al bajar no se descargó nada. El código de opiniones se pidió al tocar «Me g
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Abre la página con F12 → Red, baja hasta las opiniones y toca «Me gusta». Debes ver: el `chunk-…js` de opiniones llega al bajar, y el botón dice «Me gusta (1)». Con el ejemplo 2 (`hydrate on interaction`), el chunk llega al tocar y el botón también dice «Me gusta (1)».
 
 **Si no ves eso:** las opiniones no salen en el `curl` → falta la palabra `hydrate`: un `@defer (on viewport)` normal no lo arma el servidor (y sin `@placeholder` ni siquiera construye: `NG8019`). El chunk llega al abrir y no al bajar → la ventana es tan alta que el bloque ya se ve; deja el `div` de `1500px`.
@@ -498,8 +496,6 @@ $ curl http://localhost:4629/ | grep ng-state
 La página se ve igual, pero el `ng-state` ya no trae los productos, y en F12 → Red aparece `GET /productos.json`: el navegador lo volvió a pedir.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
 
@@ -854,8 +850,6 @@ Cuatro rutas: inicio y los productos 1, 2 y 3, cada uno en su `browser/producto/
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `/producto/7` responde sin «Producto 7» → falta `withComponentInputBinding()` en `app.config.ts`. `/pedido` llega armado → no reconstruiste después de cambiar `app.routes.server.ts`; cada cambio pide `ng build` y reiniciar el servidor.
 
 ### Tema 8: El error más común: localStorage y window en el servidor · Intermedio · 15 min
@@ -950,11 +944,9 @@ En la prueba, el navegador tenía guardado `cantidad = 3` (en la consola: `local
 
 #### Comprueba que funciona
 
-1. Guarda `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: `ReferenceError: localStorage is not defined` y `✘ [ERROR] An error occurred while prerendering route '/'.`
-2. Guarda los del ejemplo 2 y construye. Debes ver: `Application bundle generation complete.`; con el servidor encendido, `curl http://localhost:4629/` trae `<p>Llevas 0 productos.</p>`.
-3. Abre la página, escribe en la consola `localStorage.setItem('cantidad', '3')` y recarga. Debes ver: «Llevas 3 productos.»
+1. Abre la página, escribe en la consola `localStorage.setItem('cantidad', '3')` y recarga. Debes ver: «Llevas 3 productos.»
 
-**Si no ves eso:** sigue el `ReferenceError` en el paso 2 → otra línea fuera de `afterNextRender` aún usa `localStorage`; búscala con Ctrl+F. En el paso 3 sigue en 0 → escribiste el `setItem` en la consola de otra dirección (por ejemplo `localhost:4200`); `localStorage` es de cada sitio: hazlo en `http://localhost:4629/`.
+**Si no ves eso:** sigue el `ReferenceError` en el ejemplo 2 → otra línea fuera de `afterNextRender` aún usa `localStorage`; búscala con Ctrl+F. En el paso 1 sigue en 0 → escribiste el `setItem` en la consola de otra dirección (por ejemplo `localhost:4200`); `localStorage` es de cada sitio: hazlo en `http://localhost:4629/`.
 
 ## Autoevaluación del capítulo
 

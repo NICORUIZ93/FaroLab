@@ -63,8 +63,6 @@ No issues found! (ran in 3.7s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** pasa `debug: false` sin definir `ADMOB_BANNER_ID` y verifica que el `defaultValue` sigue protegiendo el entorno local con el ID de prueba oficial.
 
 ---
@@ -177,8 +175,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** pasa `ultimoMostrado: ahora.subtract(const Duration(minutes: 4))` o elimina la resta de `enfriamiento` y verifica el cambio exacto de comportamiento en el límite de 3 minutos.
 
@@ -329,8 +325,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m17_anuncios
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** corre `flutter run -d chrome`, activa el *Debug Paint* (`p` en la consola de `flutter run` o desde **Flutter DevTools**) y verifica visualmente la caja reservada de `50 dp` sin saltos de diseño.
 2. **Rompe y comprueba · 2 min:** pasa `consentimientoUmpAceptado: false` con `esAuroraClub: false` en el primer `pumpWidget` y confirma que `ContenedorBannerSeguro` también colapsa a `0` dp respetando el rechazo de privacidad.

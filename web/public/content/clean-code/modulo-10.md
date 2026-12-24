@@ -220,8 +220,6 @@ Id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `PedidoId.java` y `Pedido.java` en `dominio/co/reparto/pedidos/domain/`, cambia `Main.java` por el del ejemplo 1 y ejecuta `java Main.java`. Debes ver: `Mismo cliente y mismo peso: true`, `¿Son el mismo pedido? false` y `¿El primero es él mismo? true`.
 
 **Si no ves eso:** si sale `package co.reparto.pedidos.domain does not exist`, los archivos no están en `co/reparto/pedidos/domain/` o ejecutaste desde otra carpeta → ejecuta desde `dominio`. Si `¿Son el mismo pedido?` sale `true`, el `equals` de `Pedido` compara cliente y peso en vez del id.
@@ -383,8 +381,6 @@ Luis Peña paga $81.000
 La regla de la tarifa quedó en un solo lugar, con nombres: `TARIFA_BASE` y `POR_KILO`. Un `long` suelto podría ser pesos, gramos o un teléfono; `Dinero` solo puede ser plata.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `$9,000` con coma o `COP`, el formato no usa `Locale.of("es", "CO")` → copia esa línea de `Dinero.java`. Si `Pedido.java` no compila con `cannot find symbol: class Dinero`, `Dinero.java` no tiene la línea `package co.reparto.pedidos.domain;`.
 
@@ -1274,8 +1270,6 @@ co/reparto/pedidos/domain/ReglaDeNegocioException.java
 La usará el servicio del capítulo 11 cuando busque un pedido que no está guardado. El `find` muestra el dominio completo: siete archivos de Java puro, sin una sola línea de Spring.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `find co -name "*.java" | sort` (en Windows, `dir /s /b co\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
 

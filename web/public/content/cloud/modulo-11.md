@@ -295,8 +295,6 @@ aws stepfunctions describe-execution --execution-arn $e --query output --output 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `Revisar` para que el umbral sea 1000 y comprueba que 500 ahora da «normal».
 2. **Rompe y comprueba · 2 min:** predice qué pasa si paras con `stop-execution` una ejecución que está esperando. Queda en estado `ABORTED`. Compruébalo con una máquina que espere 30 segundos.
 

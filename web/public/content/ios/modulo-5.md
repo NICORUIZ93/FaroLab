@@ -230,9 +230,7 @@ El servidor contestó **404** y `data(from:)` **no lo consideró un error**: ent
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 2. Debes ver: `código: 200` y tres líneas de envíos, la primera `EN-4472 · Luis Pardo · 800 g · enRuta`.
-2. Ejecuta el Ejemplo 3. Debes ver: `falta el campo: pesoGramos`.
-3. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `código: 404` seguido de un error de tipo `DecodingError`, no de red.
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `código: 404` seguido de un error de tipo `DecodingError`, no de red.
 
 **Si no ves eso:** si `curl` no devuelve nada, el servidor no arrancó: ejecuta `python3 servidor.py` en otra terminal y mira el error (¿el puerto 8765 está ocupado?). Si `swift run` se queda esperando, el servidor está caído. Si ves un error de seguridad de transporte (ATS) en una app real, las direcciones `http://` necesitan una excepción en `Info.plist`; en este paquete de terminal no aplica.
 
@@ -437,10 +435,7 @@ enum ErrorDeRed: Error, Equatable {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: un mensaje en español distinto para cada una de las tres rutas.
-2. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: el error de que el `switch` debe ser exhaustivo. Quita `sesionExpirada` o agrega su mensaje.
+1. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: el error de que el `switch` debe ser exhaustivo. Quita `sesionExpirada` o agrega su mensaje.
 
 **Si no ves eso:** si todas las rutas dan `sinConexion`, el servidor no está corriendo (`curl http://127.0.0.1:8765/envios`). Si el compilador protesta por `throws(ErrorDeRed)`, confirma `swift-tools-version: 6.0`.
 
@@ -626,10 +621,7 @@ Con un servidor que **siempre** falla, el tope `maximo` es lo único que detiene
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: dos líneas de `intento ... falló con http(503)`, luego `al final llegaron 3 envíos`, y `un 404 no se reintenta: http(404)`.
-2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `falló con cancelado` y `no esperó los 3 s: true`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `falló con cancelado` y `no esperó los 3 s: true`.
 
 **Si no ves eso:** El servicio `inestable` cuenta las fallas desde que arrancó el servidor o desde el último `/reiniciar`. Si el Ejemplo 2 no imprime reintentos, ejecuta primero `curl -s http://127.0.0.1:8765/reiniciar`.
 
@@ -853,8 +845,6 @@ switch must be exhaustive
 Al agregar el caso `vacio` (una lista sin envíos), el compilador señala que la vista no lo trata. Con `Bool` sueltos, ese caso olvidado habría sido una pantalla en blanco.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: aplica el Ejemplo 3 y compila. Debes ver: que el `switch` debe ser exhaustivo. Quita `vacio` o trátalo.
 

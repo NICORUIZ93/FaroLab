@@ -189,8 +189,6 @@ En `/productos`, el enlace recibe la clase `activo` (la barra lo subraya). En `/
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea el proyecto con `ng new tienda`, entra con `cd tienda` y ejecuta `ng g c inicio`. Debes ver: `CREATE src/app/inicio/inicio.ts` y sus otros tres archivos. Repite con `productos`, `detalle`, `carrito-pagina`, `pedido` y `no-encontrada`.
 
 **Si no ves eso:** `/xyz` muestra Inicio o nada → la ruta `'**'` no es la última de la lista; muévela al final. El build dice que no encuentra `CarritoPagina` → el nombre de la clase en `carrito-pagina.ts` debe coincidir con el `m.CarritoPagina` de la ruta.
@@ -285,10 +283,7 @@ Playwright midió la cuadrícula: a 1024 px de ancho, `grid-template-columns` qu
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Guarda `productos.html` y `productos.css` del ejemplo 2 y abre `/productos` con la ventana ancha. Debes ver: «Pan de bono», «Almojábana» y «Mantecada» en tarjetas una al lado de la otra.
-2. Abre F12, activa la vista de teléfono (Ctrl+Shift+M) y elige un ancho de 375 px. Debes ver: las tres tarjetas una debajo de la otra, en una sola columna.
+1. Abre F12, activa la vista de teléfono (Ctrl+Shift+M) y elige un ancho de 375 px. Debes ver: las tres tarjetas una debajo de la otra, en una sola columna.
 
 **Si no ves eso:** la barra sigue sin color → `--espiga` está en `app.css` en lugar de `src/styles.css`, que es donde va `:root`. Las tarjetas salen una debajo de otra aun con la ventana ancha → `productos.css` no se guardó, o falta `styleUrl: './productos.css'` en `productos.ts`.
 
@@ -556,8 +551,6 @@ Eso se ve al tocar «Pan de bono» (`/productos/1`). En `/productos/9` el archiv
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** sale «No se pudieron cargar los productos.» → el JSON no está en `public/api/` o tiene una coma de más; ábrelo en `localhost:4200/api/productos.json`. Los precios no salen como «$ 2.500» → falta `{ provide: LOCALE_ID, useValue: 'es-CO' }` con su `registerLocaleData(localeEsCo)`, o `'symbol-narrow'` en el pipe. El detalle queda en blanco → falta `withComponentInputBinding()`.
 
 ### Tema 4: Servicios que exponen signals · Avanzado · 25 min
@@ -764,8 +757,6 @@ Eso es con dos panes de bono y una mantecada. Al tocar «Quitar» en la mantecad
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `carrito.ts`, `app.ts` y `app.html` del ejemplo 1. Debes ver: un tercer enlace en el menú, «Carrito (0)».
 2. Guarda la página del carrito del ejemplo 3, agrega también una mantecada y abre `/carrito`. Debes ver: «Total: $ 8.000». Toca «Quitar» en la mantecada: «Total: $ 5.000»; recarga con F5 y sigue en «Total: $ 5.000».
 
@@ -855,8 +846,6 @@ export const routes: Routes = [
 Eso se ve al escribir `/pedido` en la barra con el carrito vacío: la dirección termina en `/carrito`. Con un producto, «Hacer el pedido» sí abre `/pedido` (por ahora dice «pedido works!»).
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega un producto y toca «Hacer el pedido». Debes ver: la página abre `/pedido` y dice «pedido works!».
 
@@ -999,8 +988,6 @@ Con `ana@correo.co` el botón se enciende; al tocarlo, `vaciar()` deja el menú 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** el build dice que `formField` no es una propiedad conocida → falta `FormField` en el `imports` de `pedido.ts`. El mensaje de correo sale antes de escribir → falta `&& datos.correo().touched()` en el `@if`. El botón no hace nada → en el ejemplo 2 lleva `(click)="enviar()"`.
 
 ### Tema 7: Interceptores funcionales: HttpInterceptorFn · Avanzado · 20 min
@@ -1096,8 +1083,6 @@ Error HTTP 404 /api/productos/9.json
 Eso se ve en `/productos/9`. La primera línea la escribe el navegador; la segunda, nuestro interceptor. La página sigue recibiendo el error y muestra su mensaje.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre `/productos/1`. Debes ver: «Pan de bono» y ninguna línea `Error HTTP` nueva: solo se registran las peticiones que fallan.
 
@@ -1275,8 +1260,6 @@ Output location: ~/tienda/dist/tienda
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `carrito.spec.ts` y `pedido-guard.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false --reporters=verbose`. Debes ver: `✓ … pedidoGuard > con el carrito vacío manda al carrito`, `✓ … Carrito > suma y quita` y, al final, `Test Files  10 passed (10)`.
 2. Guarda `pedido.spec.ts` y `registro-interceptor.spec.ts` del ejemplo 2 y repite. Debes ver: `✓ … Pedido > envía el pedido cuando los datos están bien` y `Tests  12 passed (12)`.
 
@@ -1433,8 +1416,6 @@ $ ng test --watch=false
 Una prueba debe revisar lo que la página realmente muestra: «Carrito (0)» está en el menú de toda la tienda.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `providers: [provideRouter([])]` como en el ejemplo 2 y repite. Debes ver: el `NG0201` desaparece y queda un solo fallo, `× should render title`.
 2. Cambia la segunda prueba por la del ejemplo 3 (`'Carrito (0)'`) y repite. Debes ver: `Test Files  10 passed (10)` y `Tests  12 passed (12)`.

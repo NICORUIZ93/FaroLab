@@ -453,8 +453,6 @@ Todos los Pods son nuevos. `rollout restart` agrega a la plantilla una anotació
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `minReadySeconds: 10` a `web.yaml`, cambia la imagen y mide con `time kubectl rollout status …` cuánto más tarda.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si olvidas reanudar. Pausa el Deployment, cambia la imagen con `kubectl set image` y ejecuta `kubectl rollout status deployment/aurora-web --timeout=10s`: se queda en `0 out of 4 new replicas have been updated` y termina con `timed out waiting for the condition`. La pista está en la condición: `kubectl get deployment aurora-web -o jsonpath='{.status.conditions[?(@.type=="Progressing")].reason}'` responde `DeploymentPaused`. Un Deployment pausado acumula los cambios hasta el `resume`.
 

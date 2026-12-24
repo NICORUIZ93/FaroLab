@@ -449,8 +449,6 @@ actionlint: código 0
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta los ejemplos 1 y 2 y compara el código de salida de la puerta antes y después de quitar npm.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si quitas `--ignore-unfixed` del script. Bórralo y vuelve a escanear la imagen sin npm. Si alguna vulnerabilidad aún no tiene corrección, la puerta se cierra por algo que hoy no puedes arreglar; si ves código 0, es que hoy no hay ninguna así (cambia cada día). Restaura la opción.
 
@@ -596,10 +594,7 @@ rm -rf /tmp/repo-roto
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Crea `v1.0.1` (con un cambio y un commit) y repite el ejemplo 2: `1.0` ahora apunta a la `1.0.1`.
-2. **Rompe y comprueba · 2 min:** predice qué pasa si la etiqueta de Git no sigue el formato de versión. Crea `git tag version-final` y ejecuta `git tag --list 'v*'`: solo aparece `v1.0.0`. Ese mismo patrón `v*` es el de `on: push: tags`, así que subir `version-final` no dispararía el flujo; y aunque lo hiciera, `type=semver` no produciría etiquetas, porque no es una versión semántica. Bórrala con `git tag -d version-final`.
+1. **Rompe y comprueba · 2 min:** predice qué pasa si la etiqueta de Git no sigue el formato de versión. Crea `git tag version-final` y ejecuta `git tag --list 'v*'`: solo aparece `v1.0.0`. Ese mismo patrón `v*` es el de `on: push: tags`, así que subir `version-final` no dispararía el flujo; y aunque lo hiciera, `type=semver` no produciría etiquetas, porque no es una versión semántica. Bórrala con `git tag -d version-final`.
 
 **Si no ves eso:** si `git describe --tags` responde `v1.0.0-1-g3f2a9c1`, hiciste un commit después de la etiqueta: la etiqueta de versión debe apuntar exactamente al commit que publicas.
 

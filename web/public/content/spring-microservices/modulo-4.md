@@ -95,8 +95,6 @@ Todo funciona, pero solo mientras conductores viva exactamente en `localhost:808
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con Kafka y las bases arriba, arranca los tres servicios del capítulo 3 y crea un pedido. Debes ver: en la terminal de notificaciones, `Aviso a <cliente>: recibimos tu pedido <id> …`.
 
 **Si no ves eso:** si no llega el aviso, Kafka no está arriba (`docker compose ps`) o notificaciones no tiene su `spring.json.type.mapping`. Si el arranque de pedidos falla con `Connection to localhost:5433 refused`, faltó `docker compose up -d`.
@@ -349,8 +347,6 @@ Cada servicio aparece con su nombre, su dirección y `UP`. El identificador empi
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el `curl` del ejemplo 3. Debes ver: una línea `<instanceId>…:pedidos-service:8081</instanceId>` seguida de `<status>UP</status>`.
 
 **Si no ves eso:** si el servicio repite `registration failed Cannot execute request on any known server`, Eureka no está arriba o el `defaultZone` está mal escrito (tema 6). Si Gradle no encuentra `spring-cloud-starter-netflix-eureka-client`, falta el bloque `dependencyManagement` con el BOM.
@@ -571,8 +567,6 @@ $ java -jar conductores-service/build/libs/conductores-service-0.0.1-SNAPSHOT.ja
 Dos llamadas para cada copia: el balanceador las reparte por turnos (round robin).
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arranca la segunda copia con `--server.port=8092` y ejecuta `curl -s localhost:8761/eureka/apps/CONDUCTORES-SERVICE | grep -E '<instanceId>|<status>'`. Debes ver: dos `<instanceId>`, uno terminado en `:8082` y otro en `:8092`.
 2. Espera 30 segundos, haz cuatro asignaciones y mira las dos terminales de conductores. Debes ver: `Conductor 1 consultado en la instancia del puerto 8082` en una y `… del puerto 8092` en la otra.
@@ -883,8 +877,6 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 `entorno` ahora es `produccion`; `soporte` y `sistema` se heredan. Y como `logging.level.co.reparto` quedó en `WARN`, al asignar un pedido ya no sale la línea `Pedido 1 asignado a Carlos Ruiz` en el log.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sigue saliendo `desarrollo`, el archivo no se llama exactamente `pedidos-service-prod.yml` o arrancaste sin `--spring.profiles.active=prod`. Vuelve a arrancar pedidos sin el perfil antes de seguir con el tema 6.
 
@@ -1260,10 +1252,11 @@ Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, n
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Debes ver 10 llamadas por copia.
-2. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
-3. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
-4. Al terminar: `for p in 8181 8182 8192; do bash detener.sh $p; done`.
+1. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
+
+2. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
+
+3. Al terminar: `for p in 8181 8182 8192; do bash detener.sh $p; done`.
 
 **Si no ves eso:** si `arrancar.sh` dice que no arrancó, mira el puerto: `Port 8181 was already in use` significa que quedó un proceso anterior. Si ves `FALLO` en el ejemplo 3, espera 5 segundos y repite: la primera comprobación aún no terminaba.
 

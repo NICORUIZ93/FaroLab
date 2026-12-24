@@ -340,8 +340,6 @@ public func resumen(_ envios: [Envio]) -> ResumenDelDia {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
 
 **Si no ves eso:** si `swift test` dice que no encuentra el destino, revisa que `Package.swift` esté en la raíz de `ruta-final`. Si el filtro no ejecuta nada, comprueba el nombre exacto de la clase de pruebas.
@@ -810,8 +808,6 @@ public struct Repositorio: RepositorioDeEnvios {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `Executed 1 test, with 1 failure` y `sin red: falló con sinConexion`.
 
 **Si no ves eso:** si `Falso` no se encuentra, revisa que `Falso.swift` esté en `Tests/RutaTests`. Si una prueba se queda esperando, la red falsa no tenía respuesta configurada: asigna `Falso.respuesta` antes de cada llamada.
@@ -1253,8 +1249,6 @@ public final class PantallaRutaModelo {
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `XCTAssertEqual failed` y `with 1 failure`.
 
 **Si no ves eso:** si el compilador dice que el modelo no es `Sendable` o que hay aislamiento de actor, comprueba que las pruebas llevan `@MainActor`. Si una prueba no termina, el repositorio falso se quedó sin respuestas: revisa la secuencia.
@@ -1673,10 +1667,7 @@ Sin el aviso, quien ve la lista cree que son datos de ahora cuando son los últi
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 3. Debes ver: `al reintentar: lista de 3 …, desde copia: false` y `otra vez sin red: lista de 3 …, desde copia: true`.
-2. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertNotNil failed`.
+1. Rompe y comprueba: ejecuta el Ejemplo 4. Debes ver: `** TEST FAILED **` y `XCTAssertNotNil failed`.
 
 **Si no ves eso:** si `xcodebuild` no encuentra el esquema `Ruta`, ejecuta `xcodebuild -list` en `ruta-final`. Si `ImageRenderer` devuelve altura 0, la prueba necesita `@MainActor`.
 

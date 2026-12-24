@@ -240,8 +240,6 @@ Suspendido, el CronJob no crea Jobs nuevos; al ponerlo de nuevo en `false`, reto
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia el comando a `sleep 90` con `concurrencyPolicy: Forbid` y comprueba que nunca hay dos Jobs activos a la vez.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con un horario mal escrito. Cambia `schedule` a `"60 * * * *"` y aplica: la API lo rechaza: `spec.schedule: Invalid value: "60 * * * *": end of range (60) above maximum (59)`. El minuto va de 0 a 59.
 
@@ -362,8 +360,6 @@ kube-system svclb-traefik-f9a898b4
 En k3s, `svclb-traefik` es el DaemonSet de ServiceLB que atiende los Services `LoadBalancer` en cada nodo (capítulo 3). En otros clústeres verás `kube-proxy`, el agente de red (`calico-node`, `cilium`) o el de registros.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `nodeSelector: {disco: ssd}` a la plantilla y aplica: el DaemonSet baja a 0 Pods. Etiqueta tu nodo con `kubectl label node <nombre> disco=ssd` y vuelve a 1.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas escalar un DaemonSet. Ejecuta `kubectl scale daemonset aurora-agente --replicas=3`: falla con `the server could not find the requested resource`, porque un DaemonSet no tiene la operación de escalar: su número de Pods es el número de nodos.

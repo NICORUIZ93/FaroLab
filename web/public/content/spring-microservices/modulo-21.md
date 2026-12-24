@@ -42,8 +42,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que `build/libs/` contiene los `.jar` actualizados de tus servicios antes de construir imágenes Docker.
 2. **Si no ves eso:** revisa qué prueba falló en `build/test-results/test/`.
 
@@ -116,8 +114,6 @@ pagos-service        Up (healthy)   8083/tcp
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** inspecciona el contenedor lento con `docker compose logs --tail=80 <servicio>`.
 
@@ -192,8 +188,6 @@ bash scripts/verify-reparto-ms.sh
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa `/tmp/verify-ms.log` para inspeccionar el arranque del servidor.
 
@@ -290,8 +284,6 @@ ms15-auditoria-cierre
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Revisa `git status` y `.gitignore` para confirmar que no subiste llaves privadas (`.key`), contraseñas reales ni archivos temporales.
 2. **Si no ves eso:** añade `*.key` y archivos `.env` locales a `.gitignore` antes de hacer push.

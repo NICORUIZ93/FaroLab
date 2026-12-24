@@ -80,8 +80,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Más adelante, un error `required a bean of type 'RestClient$Builder'` significa que falta `spring-restclient` en la generación del proyecto.
 
 ### Tema 2: Un `RestClient` con tiempos máximos · Intermedio · 20 min
@@ -157,8 +155,6 @@ Failed to convert from type [java.lang.String] to type [java.time.Duration] for 
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: arranca con `REPARTO_OLLAMA_READ_TIMEOUT="8 segundos"`. Debes ver: `Failed to convert from type [java.lang.String] to type [java.time.Duration] for value [8 segundos]`; con `8s` arranca bien.
 
@@ -332,8 +328,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Revisa que el único camino que devuelve `origen` `modelo` pasa antes por `VIAS.contains(...)`; los demás caminos terminan en `respaldo(...)`.
 2. Rompe y comprueba: cambia el `import` a `com.fasterxml.jackson.databind.ObjectMapper` (Jackson 2). Debes ver: `package com.fasterxml.jackson.databind does not exist`. Devuélvelo.
 
@@ -494,8 +488,6 @@ aplicación detenida
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Apaga el simulador y repite el primero. Debes ver: `"origen":"regla"`, `"via":"Calle"` y la respuesta casi instantánea (Ollama apagado no hace esperar).
 2. Rompe y comprueba: arranca con `REPARTO_OLLAMA_READ_TIMEOUT=30s` y pide la dirección `LENTO`. Debes ver: la respuesta tarda unos 12 s.
 
@@ -644,8 +636,6 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
 2. Rompe y comprueba: quita la validación de la vía como en el Ejemplo 3. Debes ver: falla `rechazaUnaViaInventada`, porque ahora «TRANSFERIR DINERO» pasaría.
 
@@ -711,8 +701,6 @@ Esa es la lección del capítulo: la validación atrapa los errores *de forma* (
 - Un modelo más grande (`llama3.2`, `qwen2.5:7b`) se equivoca menos, pero **ningún** modelo es infalible: la regla de oro es que lo que dice un modelo es una **sugerencia**, nunca una orden, y jamás se le da acceso directo a acciones (pagos, borrados) a partir de texto que escribió un usuario.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: detén el contenedor (`docker stop ollama`) y repite. Debes ver: `origen: regla` en menos de dos segundos, igual que con el simulador apagado.
 

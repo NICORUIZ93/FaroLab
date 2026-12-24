@@ -155,8 +155,6 @@ Todo funciona igual porque `PedidoConfig` sigue entregando `PedidoRepositoryEnMe
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En otra terminal crea un pedido y consúltalo por su id. Debes ver: `{"id":"<tu id>","cliente":"Ana Gómez",...,"estado":"CREADO","conductor":null}`. Todo sigue igual porque aún se usa el adaptador en memoria.
 
 **Si no ves eso:** si no aparece ninguna línea de `HikariPool`, Gradle no descargó las dependencias nuevas porque `build.gradle` no se guardó → guárdalo y vuelve a ejecutar `bootRun`. Si el arranque falla con `Failed to determine a suitable driver class`, falta la línea de `runtimeOnly` de H2.
@@ -429,8 +427,6 @@ Esta vez el pedido sigue ahí: se leyó del archivo. Después de probarlo, deja 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `PedidoPersistenceAdapter.java`, cambia `PedidoConfig.java` por el del ejemplo 2, borra `PedidoRepositoryEnMemoria.java`, reinicia y crea y consulta un pedido. Debes ver: las mismas respuestas de antes y, en la terminal de `bootRun`, `Hibernate: insert into pedidos (calle,ciudad,cliente,conductor,estado,peso_kg,id) values (?,?,?,?,?,?,?)`.
 
 **Si no ves eso:** si al arrancar sale `required a single bean, but 2 were found`, no borraste el `@Bean pedidoRepository()` de `PedidoConfig` → es justo el error del tema 5. Si `Found 0 JPA repository interface`, la interfaz no extiende `JpaRepository<PedidoJpaEntity, UUID>`.
@@ -525,10 +521,9 @@ En todo el capítulo no cambió ni una línea de `Pedido`, de `PedidoService` ni
 
 #### Comprueba que funciona
 
-1. Deja `PedidoPersistenceAdapter.java` escrito, pon `PedidoConfig.java` como en el ejemplo 1 (con el `@Bean pedidoRepository()` viejo) y ejecuta `./gradlew bootRun`. Debes ver: `APPLICATION FAILED TO START` y `required a single bean, but 2 were found:` con `pedidoPersistenceAdapter` y `pedidoRepository`.
-2. Devuelve `PedidoConfig.java` a la versión del tema 4, sin ese `@Bean`, y ejecuta otra vez. Debes ver: `Tomcat started on port 8080` y `Started RepartoApplication`.
+1. Devuelve `PedidoConfig.java` a la versión del tema 4, sin ese `@Bean`, y ejecuta otra vez. Debes ver: `Tomcat started on port 8080` y `Started RepartoApplication`.
 
-**Si no ves eso:** si en el paso 1 el error dice `cannot find symbol: class PedidoRepositoryEnMemoria`, ya borraste esa clase → para provocar el error, recupérala del capítulo 12 o sáltate este paso. Si en el paso 2 sigue el error de dos beans, quedó otra clase con `@Component` que implementa `PedidoRepository`.
+**Si no ves eso:** si en el ejemplo 1 el error dice `cannot find symbol: class PedidoRepositoryEnMemoria`, ya borraste esa clase → para provocar el error, recupérala del capítulo 12 o sáltate este paso. Si en el paso 1 sigue el error de dos beans, quedó otra clase con `@Component` que implementa `PedidoRepository`.
 
 
 ## Autoevaluación del capítulo

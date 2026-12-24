@@ -98,9 +98,9 @@ falla
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 2 completo y comprueba que el estado pasa de `Up` a `Exited (0)` y otra vez a `Up`.
-2. Con `aurora-web` encendido, abre `http://localhost:8080`: responde Nginx. Haz `docker stop aurora-web` y recarga: el navegador ya no llega.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si intentas borrar un contenedor encendido. Ejecuta `docker rm aurora-web` con el contenedor en `Up`. Verás `cannot remove container "aurora-web": container is running: stop the container before removing or force remove`. Docker te protege de borrar algo vivo: deténlo primero o usa `docker rm -f` si de verdad quieres matarlo y borrarlo.
+1. Con `aurora-web` encendido, abre `http://localhost:8080`: responde Nginx. Haz `docker stop aurora-web` y recarga: el navegador ya no llega.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas borrar un contenedor encendido. Ejecuta `docker rm aurora-web` con el contenedor en `Up`. Verás `cannot remove container "aurora-web": container is running: stop the container before removing or force remove`. Docker te protege de borrar algo vivo: deténlo primero o usa `docker rm -f` si de verdad quieres matarlo y borrarlo.
 
 **Si no ves eso:** si `docker create` dice `Conflict. The container name "/aurora-web" is already in use`, quedó uno de antes: bórralo con `docker rm -f aurora-web` y repite.
 
@@ -188,8 +188,6 @@ Comando: ["nginx","-g","daemon off;"] · Puertos: {"80/tcp":[{"HostIp":"","HostP
 `docker top` muestra el proceso maestro de Nginx y sus trabajadores, con los números de proceso **de tu máquina** (adentro, el maestro es el PID 1). `inspect` confirma el comando que arrancó (`nginx -g daemon off;`, el que trae la imagen) y el puerto publicado.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre una consola adentro con `docker exec -it aurora-web sh`, ejecuta `ps` y sal con `exit`. Luego `docker ps --filter name=aurora-web`: el contenedor sigue `Up`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si haces `exec` en un contenedor detenido. Ejecuta `docker stop aurora-web` y luego `docker exec aurora-web ls`. Verás `Error response from daemon: container … is not running`: `exec` necesita un proceso principal vivo donde meterse. Arráncalo con `docker start aurora-web` y vuelve a funcionar.
@@ -283,8 +281,6 @@ A /usr/share/nginx/html/ofertas.html
 `C` sobre la carpeta `html` (algo cambió adentro), `C` sobre `index.html` (lo cambiamos con `exec`) y `A` sobre `ofertas.html` (la agregamos con `cp`). Todo eso desaparece con `docker rm`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice si la página sobrevive a un contenedor nuevo. Ejecuta `docker rm -f aurora-web`, vuelve a crearlo con el mismo `docker run -d --name aurora-web -p 8080:80 nginx:1.30-alpine` y pide `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/ofertas.html`. Responde `404`: el contenedor nuevo arrancó limpio desde la imagen. Por eso los cambios a mano no sirven para producción.
 
@@ -396,10 +392,7 @@ Total reclaimed space: 57.34kB
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el ejemplo 2 y comprueba que, después de `kill 1`, `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080` vuelve a responder `200` sin que hagas nada.
-2. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
+1. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
 
 **Si no ves eso:** si `RestartCount` se queda en 0 en el ejemplo 1, espera unos segundos más antes del `inspect`: los reintentos llegan cada vez más espaciados.
 

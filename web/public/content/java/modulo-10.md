@@ -68,8 +68,6 @@ Pool cerrado ordenadamente: true
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** comenta temporalmente el bloque `finally` en `DemoExecutorShutdown.java`, vuelve a ejecutar `java DemoExecutorShutdown` y observa que el prompt de la terminal no regresa hasta que canceles el proceso (`Ctrl+C`). Restaura `finally`.
 
 ---
@@ -131,8 +129,6 @@ Total combinado con respaldo: 1790 centavos
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Reduce temporalmente el `Thread.sleep(300)` del proveedor a `20` ms y confirma que ahora toma la tarifa express (`1990 centavos`).
 2. **Rompe y comprueba · 2 min:** quita `.exceptionally(...)` dejando `orTimeout(100, MILLISECONDS)` frente a `sleep(300)`, ejecuta y observa la `CompletionException` envolviendo a `TimeoutException`. Restaura el fallback.
@@ -209,8 +205,6 @@ javac DemoVirtualThreads.java && java DemoVirtualThreads
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `DemoVirtualThreads`: 200 tareas durmiendo `50 ms` cada una completan juntas en `~64 ms` (no `200 * 50 ms = 10.000 ms`).
 2. **Rompe y comprueba · 2 min:** sustituye temporalmente `newVirtualThreadPerTaskExecutor()` por `Executors.newFixedThreadPool(4)` y mide cómo el tiempo real salta por encima de `2.500 ms`. Restaura los Virtual Threads.
 
@@ -246,8 +240,6 @@ ConcurrentHashMap.merge CAF-001: 40000
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** sube el ciclo a `50_000` iteraciones por hilo en `DemoCarreraVsAtomico` y observa cómo la pérdida crece proporcionalmente mientras los contadores seguros siguen en `400000`.
 
@@ -332,8 +324,6 @@ ConcurrentHashMap.merge CAF-001: 40000
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** reemplaza temporalmente `ventasPorSku.merge(...)` por `ventasPorSku.put("CAF-001", ventasPorSku.getOrDefault("CAF-001", 0) + 1);` (que aunque el mapa sea concurrente, hace lectura y escritura en dos pasos separados), ejecuta el programa y comprueba cómo pierde conteos. Restaura `merge(...)`.
 

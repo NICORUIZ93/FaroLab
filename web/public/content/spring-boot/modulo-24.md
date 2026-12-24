@@ -162,8 +162,6 @@ Los tres se comportan igual por fuera. Lo que cambia es quién escribe el códig
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `Comparacion`. Debes ver: las tres líneas (`ResumenEnvio[id=7, destino=Cali]`, y las otras dos con paréntesis) y `record igual: true`.
 2. Rompe y comprueba: cambia el `7` de uno de los dos `ResumenEnvio` por `8` y repite. Debes ver: `record igual: false`. Devuélvelo a 7.
 
@@ -372,8 +370,6 @@ restaurado
 La aplicación **arranca sin avisar** y falla en la primera petición: sin `final`, Lombok no incluye el campo en el constructor, Spring no tiene dónde inyectarlo y queda `null`. Es el error más difícil de ver de este capítulo, porque nada falla al compilar ni al arrancar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: quita el `final` de `regla` y llama otra vez. Debes ver: `HTTP 500` y un `NullPointerException`. Devuelve el `final`.
 
@@ -648,8 +644,6 @@ Sin `@ToString.Exclude` la versión «buena» cae en el mismo ciclo que `@Data`:
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: quita los dos `@ToString.Exclude`. Debes ver: falla `laEntidadBienHechaNoRecursaYSigueEnElSet`. Restáuralos.
 
 **Si no ves eso:** `package org.springframework.boot.data.jpa.test.autoconfigure does not exist` → en Spring Boot 4 `@DataJpaTest` está en ese paquete (en Boot 3 estaba en `...boot.test.autoconfigure.orm.jpa`); los ejemplos viejos usan el paquete anterior. `Unable to find a @SpringBootConfiguration` → las pruebas deben estar en `co.reparto.api`.
@@ -759,8 +753,6 @@ Una regla simple, sacada de lo que acabas de comprobar:
 | Entidad JPA | `@Getter`/`@Setter`, nunca `@Data`; `equals`/`hashCode` escritos con cuidado | Tema 4 |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: quita `@Slf4j` de `CotizadorService` y compila. Debes ver: `cannot find symbol` en la línea `log.info(...)`. Restáuralo.
 

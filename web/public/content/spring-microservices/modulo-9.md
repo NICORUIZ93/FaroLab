@@ -154,8 +154,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** revisa que ambas clases tienen constructor protegido vacío (`protected OutboxEvent() {}`) exigido por JPA.
 
 ---
@@ -206,8 +204,6 @@ BUILD SUCCESSFUL
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Verifica que `aggregateId` guarda `guardado.getId().toString()` después de `pedidoRepo.save(...)`.
 2. **Si no ves eso:** recuerda que en generación `IDENTITY`, el `id` se asigna al ejecutar `save`.
@@ -312,8 +308,6 @@ debezium_pedidos | t      | 64 kB
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con PostgreSQL (`wal_level=logical`) y Kafka Connect arriba, consulta `pg_replication_slots`. **Debes ver:** `active = t` y un `lag` de pocos kilobytes.
 2. **Si no ves eso:** revisa que el usuario SQL tiene permiso `REPLICATION` en PostgreSQL.
 
@@ -346,8 +340,6 @@ docker compose exec -T pedidos-db psql -U pedidos -d reparto_pedidos -c "SHOW ma
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Si retiras definitivamente un conector Debezium, elimina su slot con `SELECT pg_drop_replication_slot('debezium_pedidos');`.
 2. **Si no ves eso:** pásalo en el comando de arranque de Postgres (`postgres -c wal_level=logical -c max_slot_wal_keep_size=2GB`).

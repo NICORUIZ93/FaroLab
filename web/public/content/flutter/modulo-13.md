@@ -83,8 +83,6 @@ No issues found! (ran in 1.7s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome`, agrega un nuevo campo con `@Default(...)` en `ProductoModelo`, corre `build_runner` y presiona **`R` (Hot Restart)** en la consola para ver reflejada la estructura sin reinstalar la app.
 2. **Rompe y comprueba · 2 min:** borra `part 'producto_modelo.freezed.dart';` y observa el error inmediato de compilación sobre `_$ProductoModelo`.
 
@@ -286,8 +284,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m13_features
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** quita `@Default(true)` en `disponible` dentro de `ProductoModelo`, corre `dart run build_runner build` y observa qué exige ahora el constructor `const factory`.
 

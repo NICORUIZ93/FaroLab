@@ -440,8 +440,6 @@ La caché de `pip` quedó en el montaje de la etapa `build`; la imagen final tie
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Abre `http://localhost:8082/docs`: FastAPI genera la documentación interactiva de la API.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si Uvicorn escucha solo en `127.0.0.1`. Cambia `"0.0.0.0"` por `"127.0.0.1"` en el `CMD`, reconstruye y corre el ejemplo 2. El contenedor queda `healthy` (el healthcheck corre dentro), pero `curl localhost:8082/productos` falla con `curl: (56) Recv failure: Connection reset by peer`. Vuelve a `0.0.0.0`.
 

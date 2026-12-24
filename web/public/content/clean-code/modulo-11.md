@@ -89,8 +89,6 @@ src/main/java/co/reparto/pedidos/domain/ReglaDeNegocioException.java
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Antes de crear el proyecto, en la carpeta `dominio` del capítulo 10 ejecuta `java Main.java`. Debes ver: las dos líneas del último ejemplo, empezando por `No existe el pedido 00000000-0000-0000-0000-000000000001`.
 2. Ejecuta `find src -name "*.java" | sort` (en Windows, `dir /s /b src\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`, todos bajo `src/main/java/co/reparto/pedidos/domain/`.
 
@@ -213,8 +211,6 @@ CrearPedidoCommand[cliente=Luis Peña, calle=   , ciudad=Bogotá, pesoKg=51]
 El comando se crea sin quejarse: solo transporta datos. Las reglas (calle obligatoria, máximo 50 kg) siguen en `Direccion` y en `Pedido`, y se revisarán cuando el caso de uso arme el pedido.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega el plugin `application` a `build.gradle`, guarda `CrearPedidoCommand.java` y `RepartoConsola.java` en sus rutas y ejecuta `./gradlew -q run`. Debes ver: `CrearPedidoCommand[cliente=Ana Gómez, calle=Calle 80 # 15-20, ciudad=Bogotá, pesoKg=2]` y `Cliente: Ana Gómez, peso: 2 kg`.
 
@@ -361,8 +357,6 @@ Rechazado: El peso debe estar entre 1 y 50 kg: 51
 El servicio no repite la regla del peso: arma el `Pedido` y el dominio la revisa. La consola traduce la excepción a un mensaje para quien la usa, que es el trabajo de un adaptador de entrada.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `PedidoCreado.java`, `CrearPedidoUseCase.java`, `PedidoService.java` y la nueva `RepartoConsola.java`, y ejecuta `./gradlew -q run`. Debes ver: una línea `Pedido <un id>, tarifa $9.000`. El id cambia en cada ejecución; la tarifa no.
 
@@ -567,8 +561,6 @@ Rechazado: El peso debe estar entre 1 y 50 kg: 51
 `Optional.empty` dice «no está» sin devolver `null`. En el capítulo 13 el servicio convierte esa caja vacía en `PedidoNoEncontradoException`, la excepción del dominio del capítulo 10.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `PedidoRepository.java`, `PedidoRepositoryEnMemoria.java`, el nuevo `PedidoService.java` y la consola del ejemplo 1, y ejecuta `./gradlew -q run`. Debes ver: `Pedido <un id>, tarifa $9.000`, `¿Quedó guardado? true` y la línea `Rechazado:` del pedido de 51 kg.
 
@@ -897,8 +889,6 @@ BUILD FAILED in 18s
 La salida dice qué prueba falló, qué esperaba (`$8.000`), qué recibió (`$9.000`) y la línea del archivo. Vuelve a poner `9_000`: la tarifa está bien y la prueba era la equivocada.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, el `build.gradle` no tiene las líneas de JUnit → cópialo completo del ejemplo 1. Si la prueba en rojo del mensaje de 51 kg dice que el mensaje no coincide, copia el texto exacto del dominio, con la misma tilde y los mismos dos puntos.
 

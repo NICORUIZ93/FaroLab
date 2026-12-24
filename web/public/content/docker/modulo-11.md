@@ -239,8 +239,6 @@ En el capítulo 14, GitHub Actions usará exactamente este código para frenar u
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Escanea también tu `aurora/api-segura:1.0` del capítulo 10 (o construye `cadena/Dockerfile` y escanéalo): Trivy revisa también los paquetes de Node que trae la imagen.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si escaneas una imagen vieja. Construye el `Dockerfile` de `web` cambiando la base a `nginx:1.29-alpine` y escanéala sin `--severity`: al verificar este capítulo salieron 284 (71 `HIGH` y 1 `CRITICAL`), contra 0 de la 1.30 actualizada. Las imágenes envejecen: hay que reconstruirlas aunque tu código no cambie.
 
@@ -324,8 +322,6 @@ Total: 1 (HIGH: 1, CRITICAL: 0)
 Trivy encontró la vulnerabilidad de `busybox` solo con el archivo de texto, sin la imagen. (Cuenta 1 y no 3 porque el SBOM agrupa los tres paquetes que vienen del mismo `busybox`.) El día que salga un CVE nuevo, repites esto con tus SBOM guardados.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre `sbom.spdx.json` en tu editor y busca `"licenseConcluded"` o `"licenseDeclared"`: el SBOM también dice la licencia de cada paquete.
 2. **Rompe y comprueba · 2 min:** predice qué hace Syft con un archivo que no es una imagen. Ejecuta Syft sobre `docker-archive:index.html`. Falla con `could not determine source: … docker-archive: unable to provide image from tarball`: necesita el `.tar` que produce `docker save`.
@@ -428,8 +424,6 @@ error during command execution: no signatures found
 Antes del reemplazo, la etiqueta pasa la verificación. Después, `no signatures found`: el contenido nuevo no tiene firma de tu llave, y un servidor que verifica antes de desplegar lo rechaza.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Mira la firma en el registro: `curl -s http://localhost:5000/v2/aurora/web/tags/list` muestra, además de `1.1`, una etiqueta `sha256-….sig`, que es donde Cosign guarda la firma.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si verificas con otra llave. Genera un segundo par en otra carpeta (`mkdir otra && cd otra`, y el mismo `generate-key-pair`) y verifica la imagen firmada con `otra/cosign.pub`. Falla con `no matching signatures: invalid signature when validating ASN.1 encoded signature`: la firma solo la valida la llave pública del par que la hizo.

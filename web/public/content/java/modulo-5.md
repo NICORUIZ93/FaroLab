@@ -77,8 +77,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea una carpeta `tienda-aurora/dominio/src/main/java/com/aurora/dominio` y coloca ahí `Producto.java`.
 2. **Rompe y comprueba · 2 min:** predice qué ocurrirá si mueves temporalmente `Producto.java` a `dominio/src/Producto.java` (fuera de `src/main/java`). Ejecuta `:dominio:compileJava --rerun-tasks`, comprueba el aviso `> Task :dominio:compileJava NO-SOURCE` y devuélvelo a su carpeta estándar.
 
@@ -380,8 +378,6 @@ public class ProcesadorPedido {
 </details>
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `./gradlew :dominio:jar` y comprueba que el dominio compila en solitario sin tocar `:app`.
 2. **Rompe y comprueba · 2 min:** añade temporalmente `implementation(project(":app"))` dentro de `dominio/build.gradle.kts`, ejecuta `./gradlew :app:compileJava` y observa cómo Gradle detecta y detiene la dependencia circular antes de revertir la línea.

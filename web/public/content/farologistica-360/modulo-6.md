@@ -687,8 +687,6 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 ### Tema 2: Pipeline CI/CD reproducible · Integración · 40 min
 
 #### Explicación
@@ -801,8 +799,6 @@ flowchart LR
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Revisa en `.github/workflows/ci.yml` que `farologistica-live` imprime `docker compose ps` y los últimos logs en `if: failure()` antes de ejecutar `down -v`.
 
 ### Tema 3: Verificación de salud y recuperación · Integración · 35 min
@@ -846,8 +842,6 @@ curl -fsS --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Hito 93 % completado:** cuentas con pruebas de unidad, pruebas de integración (`PedidoAccessTest`), scripts en vivo (`verify-live.sh` y `verify-cloud-local.sh`) y CI automatizado en GitHub Actions.
 2. **Siguiente paso (Módulo 7 · 93 % → 100 %):** empaquetarás ambos servicios en `Dockerfile` y `docker-compose.yml` para cerrar el sistema en local con runbook de operación y plan AWS opcional.

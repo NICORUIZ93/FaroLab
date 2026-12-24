@@ -369,8 +369,6 @@ Ahora existe `pedidos2-dev` (la vieja desapareció), el tema `avisos-dev` ya no 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea otro conjunto de cambios que **solo cambie el valor** de `/web/modo` a `v2`: la acción debería ser `Modify` **sin** reemplazo.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con los recursos de `web-prod`, que **no** tocaste. No cambian: cada pila es independiente. Compruébalo listando las colas: `pedidos-prod` sigue igual.
 
@@ -498,8 +496,6 @@ aws cloudformation list-stacks --stack-status-filter ROLLBACK_COMPLETE --query '
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra la pila `ent`, créala de nuevo con `Entorno=prod` y comprueba que existen **dos** colas (`q-prod` y `extra-prod`) en `list-queues`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si borras la pila `ent` con `delete-stack`. Se borran **todos** sus recursos (`q-prod`, `extra-prod`) y desaparece la pila. Compruébalo con `list-queues`.

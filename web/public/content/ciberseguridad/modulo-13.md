@@ -177,8 +177,6 @@ Ahora el empleado que leía un artículo aparece como atacante. Una regla así g
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el Ejemplo 1. Las reglas deben cargar sin errores.
 
 **Si no ves eso:** si no hay alertas, espera unos segundos: Suricata escribe por lotes. Si sigue vacío, mira `suricata.log` dentro del servidor y confirma que `HOME_NET` es la IP del servidor.
@@ -314,8 +312,6 @@ Tres destinos para el mismo código 404: un enlace roto queda en nivel 5, la bú
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: en `historia.py` cambia `range(9)` por `range(5)` y repite. La correlación desaparece y el acceso queda en nivel 3: el umbral decide lo que ves. Restaura el valor.
 
 **Si no ves eso:** si `wazuh-logtest` no conecta, el motor aún arranca; espera un minuto. Si tu regla no salta, busca en la Fase 2 el campo `url`: si no está, la línea no tiene el formato de acceso web.
@@ -442,8 +438,6 @@ La revisión autorizada vuelve a aparecer como sospechosa. Con las pruebas guard
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el Ejemplo 1. Debes ver tres consultas con las mismas tres rutas.
 
 **Si no ves eso:** si `sigma` no se encuentra, usa la ruta `.venv/bin/sigma`. Si el Ejemplo 2 detecta cero, repite las peticiones del Tema 1 y vuelve a copiar `access.log`.
@@ -557,8 +551,6 @@ Con lo construido ya puedes dibujar tu **mapa de cobertura**, que dice con hones
 | **T1059** Ejecución de comandos | Nada todavía | Falta registrar los programas que se ejecutan |
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: quita `10.77.13.30` de `ignoreip`, corre `fail2ban-client reload` en el servidor y repite. Bloqueas a tu propia oficina: por eso la lista de excepciones se escribe primero. Restaura el valor.
 2. Al terminar, apaga todo con `docker compose down`.

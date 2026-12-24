@@ -72,8 +72,6 @@ Al apagar el servidor del puerto 8101 y volver a escanear, ya no hay nada detrá
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: ejecuta el Ejemplo 3 con el servidor ya apagado. Debes ver: `8101/tcp closed`.
 
 **Si no ves eso:** si el 8101 sale `closed` en el Ejemplo 2, el servidor no alcanzó a arrancar: sube el `sleep`. Si Nmap pide privilegios para algún tipo de escaneo, usa los de estos ejemplos, que no los requieren.
@@ -148,8 +146,6 @@ pkill -f "http.server 8103" 2>/dev/null
 Un servidor web no saluda al conectarte: espera una petición. Nmap se la envía y lee la cabecera `Server` de la respuesta, de donde salen el nombre y la versión (la tuya mostrará tu versión de Python). Si un servicio no responde a ninguna sonda, o tarda demasiado, Nmap deja el puerto `open` sin versión: anótalo así en el informe, sin adivinar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
 
@@ -244,10 +240,7 @@ Sin el archivo de evidencia, la matriz no tiene qué leer y falla: no se puede a
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Ejecuta el Ejemplo 2. Debes ver: `127.0.0.1:8104 abierto -> servicio ...`.
-2. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `resultado: sin evidencia que leer, la matriz no pudo analizar`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `resultado: sin evidencia que leer, la matriz no pudo analizar`.
 
 **Si no ves eso:** si `matriz.py` no imprime nada en el Ejemplo 2, revisa que el escaneo del Ejemplo 1 encontró al menos un puerto abierto. Si el Ejemplo 3 dice que analizó, confirma que borraste `salidas/scan.gnmap`.
 

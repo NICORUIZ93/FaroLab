@@ -83,8 +83,6 @@ Map O(1) CAF-001: 1490 centavos
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Prueba `catalogoPrecios.getOrDefault("NO-EXISTE", 0L)` para manejar claves faltantes sin recibir `null`.
 2. **Si no ves eso:** revisa que usas `LinkedHashSet` si quieres conservar el orden en que entraron los elementos únicos.
 
@@ -162,8 +160,6 @@ Con record inmutable: 1490
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que sobrescribiste tanto `equals` como `hashCode` en clases que no sean `record`.
 
@@ -250,8 +246,6 @@ Error de dominio capturado: Sin stock para CAF-001: pediste 10, disponible 4
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Prueba llamar `lector.despachar("CAF-001", 2, 4)` y comprueba que `close()` también se ejecuta al terminar normalmente.
 2. **Si no ves eso:** revisa que `LectorInventario` declara `implements AutoCloseable`.

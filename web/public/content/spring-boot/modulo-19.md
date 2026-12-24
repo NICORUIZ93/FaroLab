@@ -81,8 +81,6 @@ compila bien
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-webservices` → generaste con otra dependencia; repite con `dependencies=web-services`.
 
 ### Tema 2: El contrato XSD y el WSDL que se publica solo · Intermedio · 25 min
@@ -245,8 +243,6 @@ curl -s localhost:8080/ws/guias.wsdl | grep -E 'operation name|portType name|soa
 Mira la línea `soap:address`: es la URL por la que lo pediste (`localhost:8080`), gracias a `setTransformWsdlLocations(true)`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `wsdl4j` y arranca. Debes ver: `Started RepartoApi...`.
 2. Rompe y comprueba: pide `/ws/otro.wsdl`. Debes ver: `405` (esa ruta no existe como WSDL y el servlet solo acepta `POST`; el nombre del bean es el nombre del archivo).
@@ -511,8 +507,6 @@ La dirección tenía un `&` («Local 3») y en la respuesta viaja como `&amp;`: 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: manda una petición `GET` simple a `/ws` (`curl -s -o /dev/null -w '%{http_code}' localhost:8080/ws`). Debes ver: `405`: SOAP solo acepta `POST`.
 
 **Si no ves eso:** `HTTP 404` con una guía válida → el espacio de nombres del sobre no es exactamente `http://reparto.co/guias` (tema 6). `HTTP 500` con `Server` → mira el tema 6. `Unsupported Media Type` → olvidaste `Content-Type: text/xml`.
@@ -575,8 +569,6 @@ HTTP 500
 Dos cosas para notar: `faultcode` es `SOAP-ENV:Client`, y el HTTP es `500`. En SOAP 1.1 **todo** fault viaja con HTTP 500, también los del cliente; quien decide es el `faultcode`, no el estado HTTP.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Envía `sobres/consulta.xml` (guía existente). Debes ver: `HTTP 200`, sin fault.
 2. Rompe y comprueba: quita la anotación `@SoapFault` de la excepción, reinicia y vuelve a pedir `G-9999`. Debes ver: el `faultcode` pasa a `SOAP-ENV:Server` (el texto se conserva, pero ahora el cliente lo interpreta como un fallo del servidor). Devuélvela.
@@ -696,8 +688,6 @@ las pruebas pasan otra vez
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea la clase y corre `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
 2. Rompe y comprueba: cambia `EN_RUTA` por otro estado en la respuesta esperada. Debes ver: `1 failed`.
 
@@ -778,8 +768,6 @@ servidor detenido
 Una sola letra de diferencia (`guia` en vez de `guias`) y la respuesta es un `404` sin ningún mensaje: ningún endpoint se declaró para ese elemento.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con el archivo de vuelta, repite. Debes ver: `HTTP 200`.
 2. Rompe y comprueba: envía `otro-namespace.xml`. Debes ver: `HTTP 404`.

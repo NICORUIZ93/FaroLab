@@ -53,8 +53,6 @@ La lista vacía es el problema que resuelve este capítulo.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Arranca `pedidos-service` desde la raíz de `reparto-ms` y crea el pedido de Ana Gómez. Debes ver: `{"id":1,"cliente":"Ana Gómez",…,"estado":"CREADO"}`.
 
 **Si no ves eso:** si `curl` dice `Connection refused`, el servicio todavía está arrancando o se detuvo: espera la línea `Started PedidosServiceApplication`. Si después de reiniciar ves el pedido, no reiniciaste ese servicio (revisa la terminal correcta).
@@ -159,8 +157,6 @@ psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" fail
 Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `conductores`, y en el de conductores no existe el usuario `pedidos`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `Cannot connect to the Docker daemon`, Docker no está encendido: ábrelo y repite. Si sale `port is already allocated`, otro PostgreSQL usa el 5433 o el 5434: detenlo o cambia el número de la izquierda en `compose.yaml`.
 
@@ -294,8 +290,6 @@ $ curl -s localhost:8082/actuator/health/db
 `show-details: always` deja ver el detalle: cada servicio tiene su propia base PostgreSQL y está `UP`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con `docker compose up -d` hecho, arranca `pedidos-service`. Debes ver: `HikariPool-1 - Start completed.` y `Tomcat started on port 8081`.
 
@@ -688,8 +682,6 @@ El pedido sigue ahí: ya no vive en memoria.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si el arranque dice `Schema validation: missing table [pedidos]`, Flyway no corrió: falta `spring-boot-starter-flyway` o el archivo no está en `src/main/resources/db/migration`. Si dice `Unsupported Database: PostgreSQL 17.12`, falta `flyway-database-postgresql`.
 
 ### Tema 5: Referencias entre servicios por id · Intermedio · 20 min
@@ -990,8 +982,6 @@ La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si el `PUT` responde `404` con `"path":"/pedidos/1/conductor/1"`, no existe el pedido 1 en tu base: créalo primero. Si el arranque falla con `relation "conductores" does not exist`, quedó el archivo `V3__fk_conductor.sql`: bórralo.
 
 ### Tema 6: El error más común: un servicio lee la tabla de otro · Básico · 15 min
@@ -1162,11 +1152,11 @@ El nombre de Carlos Ruiz existe, pero solo en la base de su dueño, `conductores
 
 #### Comprueba que funciona
 
-1. Pon la consulta del ejemplo 1, reinicia `pedidos-service` y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"status":500`.
-2. Mira el log del servicio. Debes ver: `org.postgresql.util.PSQLException: ERROR: relation "conductores" does not exist`.
-3. Vuelve al `PedidoService` del tema 5, reinicia y repite el `curl`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
+1. Mira el log del servicio. Debes ver: `org.postgresql.util.PSQLException: ERROR: relation "conductores" does not exist`.
 
-**Si no ves eso:** si en el paso 1 el `PUT` funciona, no reiniciaste el servicio después de guardar. Si en el paso 3 sigue el 500, quedó el `JdbcClient` en el archivo o no reiniciaste el servicio.
+2. Vuelve al `PedidoService` del tema 5, reinicia y repite el `curl`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
+
+**Si no ves eso:** si en el ejemplo 1 el `PUT` funciona, no reiniciaste el servicio después de guardar. Si en el paso 2 sigue el 500, quedó el `JdbcClient` en el archivo o no reiniciaste el servicio.
 
 
 ## Autoevaluación del capítulo

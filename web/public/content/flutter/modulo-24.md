@@ -67,8 +67,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m19_proyecto
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** mueve la llamada a `crearAuroraRouter(...)` desde `initState` hacia adentro de `build()` y analiza cómo se perdería el historial de navegación cuando se reconstruya `AuroraBootstrapApp`.
 
 ---
@@ -103,8 +101,6 @@ No issues found!
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** envuelve un texto largo de prueba dentro de un `Row` sin `Expanded` aplicando `MediaQueryData(textScaler: TextScaler.linear(2.0))` y verifica cómo `WidgetTester` atrapa el `RenderFlex overflowed`.
 
@@ -154,8 +150,6 @@ Formatted 0 files (checked all Dart sources in lib and test)
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** añade dos espacios extra antes de un `return` en cualquier archivo `.dart` de prueba y comprueba cómo `--set-exit-if-changed` devuelve código de error distinto de cero antes de revertirlo.
 

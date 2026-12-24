@@ -120,9 +120,7 @@ Al quitarle los pasos al `H-01`, el validador lo marca como incompleto: sin paso
 
 #### Comprueba que funciona
 
-1. Ejecuta el Ejemplo 1. Debes ver: `H-01 faltan: nada, publicable` y `H-02 faltan: ['pasos', 'evidencia', 'remediacion']`.
-2. Ejecuta el Ejemplo 2. Debes ver: el hallazgo en Markdown con pasos numerados.
-3. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `faltan: ['pasos']`.
+1. Rompe y comprueba: ejecuta el Ejemplo 3. Debes ver: `faltan: ['pasos']`.
 
 **Si no ves eso:** si `H-02` sale como publicable, revisa que `faltantes` usa `not h.get(c)` para campos ausentes o vacíos. Si falla la importación, confirma que `hallazgo.py` está en la misma carpeta.
 
@@ -205,8 +203,6 @@ Con hallazgos pero ninguno crítico, la frase de riesgo cambia a «remediación 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que el conteo suma 5 y coincide con los CVSS de la lista.
 2. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `Riesgo: sin hallazgos críticos; remediación programable.`
 
@@ -284,8 +280,6 @@ cierre: 1/2 (50%)
 Si el retest no reproduce el fallo, el hallazgo queda cerrado; si lo reproduce, vuelve a «abierto» y cuenta como no cerrado. Aquí uno de los dos sigue abierto, así que el cierre es del 50 %: la métrica solo sube con evidencia real.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `cierre: 1/2 (50%)`.
 

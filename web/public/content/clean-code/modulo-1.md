@@ -365,11 +365,9 @@ Misma salida. Ahora, si buscas «intentos» con Ctrl+F, lo encuentras.
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 (con `strCodPed`, `intNumInt` y `dirEnt`) y ejecuta `java Reparto.java`. Debes ver: `P-104: intento 2 en Carrera 7 # 72-41`.
-2. Cambia el archivo por el ejemplo 2, guarda y ejecuta. Debes ver: la misma línea, carácter por carácter.
-3. En el editor, busca «intentos» con Ctrl+F. Debes ver: que encuentra `numeroDeIntentos`, cosa que con `intNumInt` no pasaba.
+1. En el editor, busca «intentos» con Ctrl+F. Debes ver: que encuentra `numeroDeIntentos`, cosa que con `intNumInt` no pasaba.
 
-**Si no ves eso:** si la salida del paso 2 pierde un espacio o el `#`, el texto entre comillas se dañó al copiar → copia de nuevo la línea del `println`. Si da `cannot find symbol`, una de las tres variables quedó con el nombre viejo en el `println` → cámbiala.
+**Si no ves eso:** si la salida en el ejemplo 2 pierde un espacio o el `#`, el texto entre comillas se dañó al copiar → copia de nuevo la línea del `println`. Si da `cannot find symbol`, una de las tres variables quedó con el nombre viejo en el `println` → cámbiala.
 
 
 ### Tema 5: Números mágicos y constantes con nombre · Básico · 15 min
@@ -467,8 +465,6 @@ true
 Misma salida que el ejemplo 1. Ahora los dos 30 tienen nombres distintos y cada uno se cambia sin tocar el otro.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
 
@@ -625,8 +621,6 @@ Carlos Rojas puede llevar 12 entregas
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si da `cannot find symbol` con `conductor` o `Conductor`, cambiaste una mayúscula al copiar → en Java `Conductor` y `conductor` son nombres distintos. Si dice otro número de entregas, cambiaste el valor de `MAXIMO_DE_ENTREGAS`.
 
 ### Tema 8: El error más común: renombrar a mano · Básico · 10 min
@@ -708,8 +702,6 @@ Retrasado 2 días
 Compila y sale lo que el programa hacía antes de renombrar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
 

@@ -208,8 +208,6 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Verifica que no hizo falta llamar a `em.merge(cafe)`.
 2. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` fuera del bloque `try (EntityManager em = ...)` (después de `commit()` y cierre), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Restáuralo dentro de la transacción.
 
@@ -304,8 +302,6 @@ N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Comprueba que `agregarProducto` asigna ambos extremos antes de `em.persist(bebidas)`.
 2. **Rompe y comprueba · 2 min:** en `DemoJpaTienda.java`, intenta leer `categorias.getFirst().getProductos().size()` *después* de cerrar `EntityManager` sobre una lista cargada sin `JOIN FETCH` y observa `LazyInitializationException`.
 
@@ -360,8 +356,6 @@ Con JOIN FETCH -> categorías=3, productos=4, sentencias SQL=1
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `gradle runJpa` y compara las métricas impresas por Hibernate `Statistics`.
 2. **Rompe y comprueba · 2 min:** añade una cuarta categoría (`Snacks`) con un producto en `DemoJpaTienda.java`, ejecuta `gradle runJpa` y comprueba que el método sin `JOIN FETCH` sube automáticamente a `sentencias SQL=5` mientras `JOIN FETCH` permanece en `1`.
@@ -480,8 +474,6 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Observa cómo la proyección `SELECT new ...` retorna directamente `List<ResumenProductoDto>` en `SQL=1`.
 2. **Rompe y comprueba · 2 min:** invierte el orden entre `p.sku` y `p.nombre` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.

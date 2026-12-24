@@ -80,8 +80,6 @@ HTTP/1.1 404
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con Docker abierto, arranca el proyecto del capítulo 6 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y manda el `POST /pedidos` de Ana Gómez del Ejemplo 1. Debes ver: un JSON con `"cliente":"Ana Gómez"` que termina en `"estado":"CREADO","creadoEn":"…","conductor":null}` (tu `id` y tu hora serán otros).
 
 **Si no ves eso:** la aplicación no arranca y habla de PostgreSQL o de Docker → Docker está cerrado; ábrelo y vuelve a arrancar. El `POST` responde `401` → la clave quedó mal escrita; es `-u operador:operador123`, el usuario del capítulo 6.
@@ -307,10 +305,7 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Agrega el campo `tiempoMaximo` con `@DefaultValue("45m")` (Ejemplo 2), reinicia y repite el `curl`. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":45}`.
-2. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
+1. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
 
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
@@ -491,8 +486,6 @@ $ curl -s -u operador:operador123 "localhost:8080/tarifas?km=5"
 Las reglas siguen ahí; simplemente se cumplen.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `@Validated` y las dos reglas `@Min` al record, escribe `tarifa-base: 500` y arranca. Debes ver: `APPLICATION FAILED TO START` con `Property: reparto.tarifaBase`, `Value: "500"` y `Reason: must be greater than or equal to 1000`.
 2. Pon la tarifa bien, borra la línea `valor-km` y arranca. Debes ver: `Property: reparto.valorKm`, `Value: "0"` y `Reason: must be greater than or equal to 1`.
@@ -889,11 +882,9 @@ $ curl -s localhost:8080/actuator/info
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `spring-boot-starter-actuator` a `build.gradle.kts`, reinicia y ejecuta `curl -si localhost:8080/actuator/health`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Basic realm="Realm", charset="UTF-8"`.
-2. Con el bloque `management` del Ejemplo 3, repite el `curl` con `-u operador:operador123`. Debes ver: un JSON que empieza con `{"components":{"db":{"details":{"database":"PostgreSQL"` y termina en `"status":"UP"}`.
-3. Con el `info` expuesto y `springBoot { buildInfo() }`, reinicia y ejecuta `curl -s localhost:8080/actuator/info`. Debes ver: `{"app":{"nombre":"Reparto API","descripcion":"Pedidos de la empresa de domicilios"},"build":{"artifact":"reparto-api"` (la hora del build será otra).
+
+2. Con el `info` expuesto y `springBoot { buildInfo() }`, reinicia y ejecuta `curl -s localhost:8080/actuator/info`. Debes ver: `{"app":{"nombre":"Reparto API","descripcion":"Pedidos de la empresa de domicilios"},"build":{"artifact":"reparto-api"` (la hora del build será otra).
 
 **Si no ves eso:** `/actuator/health` sigue en `401` → no reiniciaste, o la ruta en `requestMatchers` quedó mal escrita. `/actuator/info` responde `404` → falta `info` en `management.endpoints.web.exposure.include`. El `status` sale `DOWN` → PostgreSQL está apagado; abre Docker y reinicia.
 
@@ -1097,8 +1088,6 @@ $ curl -s -u operador:operador123 localhost:8080/actuator/metrics/reparto.pedido
 Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicación vuelve a cero. Guardar la historia es trabajo del sistema que lee las métricas, no de la aplicación.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `metrics` a `include`, reinicia, crea un pedido y ejecuta `curl -s -u operador:operador123 "localhost:8080/actuator/metrics/http.server.requests?tag=uri:/pedidos&tag=method:POST"`. Debes ver: `{"tag":"status","values":["201"]}` y `{"statistic":"COUNT","value":1.0}`.
 
@@ -1496,12 +1485,11 @@ Sin la variable, el log es texto y dice solo `Pedido creado`: los campos de `add
 
 #### Comprueba que funciona
 
-1. Agrega el `Logger` a `PedidoService` (Ejemplo 1), reinicia, crea un pedido y mira la terminal de `bootRun`. Debes ver: una línea de texto que termina en `: Pedido 7 creado para Ana Gómez` (con tu número).
-2. Agrega el bloque `logging` con `format.console: ecs`, reinicia y crea otro pedido. Debes ver: una línea que empieza con `{"@timestamp":` y trae `"message":"Pedido 8 creado para Ana Gómez"`.
-3. Cambia el log a `addKeyValue` (Ejemplo 3) y repite. Debes ver: `"message":"Pedido creado","pedidoId":9,"cliente":"Ana Gómez"`.
-4. Quita el bloque `logging`, arranca con `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs ./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: el JSON con `"pedidoId"`; sin la variable, solo el texto `: Pedido creado`.
+1. Agrega el bloque `logging` con `format.console: ecs`, reinicia y crea otro pedido. Debes ver: una línea que empieza con `{"@timestamp":` y trae `"message":"Pedido 8 creado para Ana Gómez"`.
 
-**Si no ves eso:** sigue saliendo texto en el paso 2 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 4 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
+2. Quita el bloque `logging`, arranca con `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs ./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: el JSON con `"pedidoId"`; sin la variable, solo el texto `: Pedido creado`.
+
+**Si no ves eso:** sigue saliendo texto en el paso 1 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 2 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
 
 ### Tema 7: El error más común: el endpoint de Actuator no está expuesto · Básico · 10 min
 
@@ -1616,10 +1604,7 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
-2. Manda el `POST` con `{"configuredLevel":"DEBUG"}` del Ejemplo 2 y consulta otra vez. Debes ver: `HTTP/1.1 204` y después `{"configuredLevel":"DEBUG","effectiveLevel":"DEBUG"}`, sin reiniciar.
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 

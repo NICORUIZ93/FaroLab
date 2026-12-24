@@ -90,11 +90,7 @@ Node.js v22.23.5
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Pega el código del ejemplo 3, guarda y ejecuta otra vez. Debes ver: `TypeError: Assignment to constant variable.` y la línea 2 señalada.
-
-2. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `let cantidad = 2;` por `const cantidad = 2;`, guarda y ejecuta. Debes ver: `TypeError: Assignment to constant variable.` con la línea 3 (`cantidad = cantidad + 1;`) señalada. Vuelve a `let` y sale otra vez `Pan de bono 3`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `let cantidad = 2;` por `const cantidad = 2;`, guarda y ejecuta. Debes ver: `TypeError: Assignment to constant variable.` con la línea 3 (`cantidad = cantidad + 1;`) señalada. Vuelve a `let` y sale otra vez `Pan de bono 3`.
 
 **Si no ves eso:** Node dice que no encuentra `ejemplo.js` → la terminal está en otra carpeta; entra con `cd` a la carpeta `js` del escritorio. Sale el resultado del ejemplo anterior → no guardaste; presiona Ctrl + S (Cmd + S en Mac) y ejecuta de nuevo.
 
@@ -149,8 +145,6 @@ $ node ejemplo.js
 Dentro de `${ }` cabe una cuenta: `cantidad * precio` se calcula antes de armar el texto.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia las comillas invertidas por comillas simples (`'`), guarda y ejecuta. Debes ver: `${cantidad} x ${producto} = ${cantidad * precio}`, letra por letra, sin reemplazar nada. Vuelve a las comillas invertidas y sale otra vez `3 x Pan de bono = 7500`.
 
@@ -231,8 +225,6 @@ Hola, Ana
 Sin dato, `nombre` toma `'invitado'`. Con dos o más parámetros, o con valor por defecto, los paréntesis son obligatorios.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita los paréntesis: `const saludar = nombre = 'invitado' => …`, guarda y ejecuta. Debes ver: `SyntaxError: Malformed arrow function parameter list`. Vuelve a poner `(nombre = 'invitado')` y sale otra vez `Hola, invitado`.
 
@@ -324,13 +316,9 @@ $ node ejemplo.js
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `[ 'Pan de bono', 'Almojábana', 'Mantecada' ]`.
-2. Guarda el ejemplo 2 y ejecuta. Debes ver: una lista con Pan de bono y Almojábana y, aparte, `{ nombre: 'Mantecada', precio: 3000 }`.
-3. Guarda el ejemplo 3 y ejecuta. Debes ver: `7700`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 borra el `, 0` del final de `reduce`, guarda y ejecuta. Debes ver: `[object Object]22003000`: sin valor inicial, `reduce` empezó con el primer producto completo y lo pegó como texto con los precios. Vuelve a poner `, 0` y sale otra vez `7700`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 borra el `, 0` del final de `reduce`, guarda y ejecuta. Debes ver: `[object Object]22003000`: sin valor inicial, `reduce` empezó con el primer producto completo y lo pegó como texto con los precios. Vuelve a poner `, 0` y sale otra vez `7700`.
-
-**Si no ves eso:** sale `[ undefined, undefined, undefined ]` → escribiste mal el nombre del dato (por ejemplo `p.nombres`); debe coincidir con el del objeto. En el paso 3 sale un texto con `[object Object]` en vez de un número → te faltó el `0` final de `reduce` o el `.precio`; copia la línea completa.
+**Si no ves eso:** sale `[ undefined, undefined, undefined ]` → escribiste mal el nombre del dato (por ejemplo `p.nombres`); debe coincidir con el del objeto. En el ejemplo 3 sale un texto con `[object Object]` en vez de un número → te faltó el `0` final de `reduce` o el `.precio`; copia la línea completa.
 
 ### Tema 5: Destructuring · Básico · 15 min
 
@@ -405,13 +393,9 @@ En un arreglo cuenta la posición: la coma sin nombre salta el segundo.
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `Pan de bono 2500`.
-2. Guarda el ejemplo 2 y ejecuta. Debes ver: `Almojábana 0`: el nombre quedó en `titulo` y el precio tomó el 0 por defecto.
-3. Guarda el ejemplo 3 y ejecuta. Debes ver: `Pan de bono Mantecada`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `nombres` en vez de `nombre` dentro de las llaves (y en el `console.log`), guarda y ejecuta. Debes ver: `undefined 2500`: con objetos cuenta el nombre exacto y no existe `nombres`. Corrige el nombre y sale otra vez `Pan de bono 2500`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `nombres` en vez de `nombre` dentro de las llaves (y en el `console.log`), guarda y ejecuta. Debes ver: `undefined 2500`: con objetos cuenta el nombre exacto y no existe `nombres`. Corrige el nombre y sale otra vez `Pan de bono 2500`.
-
-**Si no ves eso:** en el paso 1 sale `undefined` → el nombre entre llaves no coincide con el del objeto (con objetos cuenta el nombre, no el orden). En el paso 3 sale `Pan de bono Almojábana` → te faltó la coma vacía `[primero, , tercero]` que salta el segundo.
+**Si no ves eso:** en el ejemplo 1 sale `undefined` → el nombre entre llaves no coincide con el del objeto (con objetos cuenta el nombre, no el orden). En el ejemplo 3 sale `Pan de bono Almojábana` → te faltó la coma vacía `[primero, , tercero]` que salta el segundo.
 
 ### Tema 6: Spread y rest (...) · Básico · 15 min
 
@@ -489,13 +473,9 @@ Pan de bono
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: primero `[ 'Pan de bono', 'Almojábana' ]` y después la lista con `'Mantecada'` al final: el original no cambió.
-2. Guarda el ejemplo 2 y ejecuta. Debes ver: `{ nombre: 'Pan de bono', precio: 2500 }` y debajo `{ nombre: 'Pan de bono', precio: 2700 }`.
-3. Guarda el ejemplo 3 y ejecuta. Debes ver: `Pan de bono` y debajo `[ 'Almojábana', 'Mantecada' ]`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 pon `precio: 2700` antes de `...producto`: `{ precio: 2700, ...producto }`, guarda y ejecuta. Debes ver: `{ precio: 2500, nombre: 'Pan de bono' }`: el spread vino después y devolvió el precio viejo. Vuelve al orden original y sale otra vez `precio: 2700`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 2 pon `precio: 2700` antes de `...producto`: `{ precio: 2700, ...producto }`, guarda y ejecuta. Debes ver: `{ precio: 2500, nombre: 'Pan de bono' }`: el spread vino después y devolvió el precio viejo. Vuelve al orden original y sale otra vez `precio: 2700`.
-
-**Si no ves eso:** en el paso 2 los dos salen con 2500 → pusiste `precio: 2700` antes de `...producto`; lo que va después gana, así que el spread va primero. En el paso 1 sale una lista dentro de otra → te faltaron los tres puntos en `...pedido`.
+**Si no ves eso:** en el ejemplo 2 los dos salen con 2500 → pusiste `precio: 2700` antes de `...producto`; lo que va después gana, así que el spread va primero. En el ejemplo 1 sale una lista dentro de otra → te faltaron los tres puntos en `...pedido`.
 
 ### Tema 7: Optional chaining (?.) y nullish coalescing (??) · Básico · 15 min
 
@@ -572,13 +552,9 @@ Lo de la izquierda dio `undefined`, así que `??` entrega lo de la derecha. Así
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `TypeError: Cannot read properties of null (reading 'ciudad')`.
-2. Agrega el `?` del ejemplo 2 (`direccion?.ciudad`), guarda y ejecuta. Debes ver: `undefined`, sin error.
-3. Agrega `?? 'Recoge en la tienda'` como en el ejemplo 3 y ejecuta. Debes ver: `Recoge en la tienda`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita solo el `?` y deja el `??`: `pedido.direccion.ciudad ?? 'Recoge en la tienda'`. Guarda y ejecuta. Debes ver: `TypeError: Cannot read properties of null (reading 'ciudad')`: `??` nunca llega a actuar porque el error ocurre antes. Vuelve a poner `?.` y sale otra vez `Recoge en la tienda`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita solo el `?` y deja el `??`: `pedido.direccion.ciudad ?? 'Recoge en la tienda'`. Guarda y ejecuta. Debes ver: `TypeError: Cannot read properties of null (reading 'ciudad')`: `??` nunca llega a actuar porque el error ocurre antes. Vuelve a poner `?.` y sale otra vez `Recoge en la tienda`.
-
-**Si no ves eso:** sigue el `TypeError` en el paso 2 → el `?` quedó en otro lugar; va justo antes del punto que lee dentro del valor que puede ser `null`: `direccion?.ciudad`. Sale un error de sintaxis → hay un espacio entre `?` y `.`; se escriben juntos.
+**Si no ves eso:** sigue el `TypeError` en el ejemplo 2 → el `?` quedó en otro lugar; va justo antes del punto que lee dentro del valor que puede ser `null`: `direccion?.ciudad`. Sale un error de sintaxis → hay un espacio entre `?` y `.`; se escriben juntos.
 
 ### Tema 8: Módulos ESM: import y export · Básico · 15 min
 
@@ -678,13 +654,11 @@ Node no encuentra `./precios` porque el archivo se llama `precios.js`. En Node s
 
 #### Comprueba que funciona
 
-1. En la carpeta crea `package.json`, `precios.js` y `main.js` del ejemplo 1, guarda los tres y ejecuta `node main.js`. Debes ver: `2975`.
-2. Quita el `.js` del `import` como en el ejemplo 3 y ejecuta. Debes ver: `Error [ERR_MODULE_NOT_FOUND]` y la pista `Did you mean to import "./precios.js"?`.
-3. Vuelve a poner `.js`, guarda y ejecuta. Debes ver: otra vez `2975`.
+1. Vuelve a poner `.js`, guarda y ejecuta. Debes ver: otra vez `2975`.
 
-4. **Rompe y comprueba · 2 min:** cambia `package.json` por `{ "name": "esm" }` (sin `"type": "module"`), guarda y ejecuta `node main.js`. Debes ver: `2975` y debajo un aviso `[MODULE_TYPELESS_PACKAGE_JSON] Warning: … Reparsing as ES module because module syntax was detected.` Funciona, pero Node tuvo que adivinar. Vuelve a poner `"type": "module"` y el aviso desaparece.
+2. **Rompe y comprueba · 2 min:** cambia `package.json` por `{ "name": "esm" }` (sin `"type": "module"`), guarda y ejecuta `node main.js`. Debes ver: `2975` y debajo un aviso `[MODULE_TYPELESS_PACKAGE_JSON] Warning: … Reparsing as ES module because module syntax was detected.` Funciona, pero Node tuvo que adivinar. Vuelve a poner `"type": "module"` y el aviso desaparece.
 
-**Si no ves eso:** en el paso 1 sale `ERR_MODULE_NOT_FOUND` → el archivo no se llama exactamente `precios.js` o está en otra carpeta; los tres van juntos. Sale un `SyntaxError` que dice que `precios.js` no ofrece `conIva` → falta el `export` delante de `const conIva`.
+**Si no ves eso:** en el ejemplo 1 sale `ERR_MODULE_NOT_FOUND` → el archivo no se llama exactamente `precios.js` o está en otra carpeta; los tres van juntos. Sale un `SyntaxError` que dice que `precios.js` no ofrece `conIva` → falta el `export` delante de `const conIva`.
 
 ### Tema 9: Promesas y async/await · Intermedio · 20 min
 
@@ -792,13 +766,9 @@ Si la promesa se rechaza, el programa salta al `catch`. `error.message` es el te
 
 #### Comprueba que funciona
 
-1. Guarda el ejemplo 1 y ejecuta `node ejemplo.js`. Debes ver: `Pidiendo…`, `Mientras tanto, atiendo a otro cliente` y, un segundo después, `Pan de bono listo`.
-2. Guarda el ejemplo 2 y ejecuta. Debes ver: `Pidiendo…` y, un segundo después, `Pan de bono listo`.
-3. Guarda el ejemplo 3 y ejecuta. Debes ver: `Falló: Se acabó el pan`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita el `try { … } catch (error) { … }` y deja solo las dos líneas de adentro. Guarda y ejecuta. Debes ver: un segundo después, `Error: Se acabó el pan` y el programa se detiene sin escribir `Falló:`. Vuelve a poner `try`/`catch` y sale otra vez `Falló: Se acabó el pan`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita el `try { … } catch (error) { … }` y deja solo las dos líneas de adentro. Guarda y ejecuta. Debes ver: un segundo después, `Error: Se acabó el pan` y el programa se detiene sin escribir `Falló:`. Vuelve a poner `try`/`catch` y sale otra vez `Falló: Se acabó el pan`.
-
-**Si no ves eso:** en el paso 2 sale `Promise { <pending> }` → olvidaste el `await` antes de `pedirPan()`. Sale `SyntaxError` por `await` → la función no tiene `async`; escribe `const atender = async () => { … }`.
+**Si no ves eso:** en el ejemplo 2 sale `Promise { <pending> }` → olvidaste el `await` antes de `pedirPan()`. Sale `SyntaxError` por `await` → la función no tiene `async`; escribe `const atender = async () => { … }`.
 
 ## Autoevaluación del capítulo
 

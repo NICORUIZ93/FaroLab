@@ -156,8 +156,6 @@ Tu petición `GET /productos` pasó por API Gateway, llegó a la función `eco` 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea otra función `hola` que devuelva `{"mensaje": "Hola"}` con `statusCode 200` y conéctala a una ruta `GET /hola`.
 2. **Rompe y comprueba · 2 min:** predice qué responde la API si pides una ruta que no existe (`/nada`). Responde `404 Not Found` y la función ni se entera. Compruébalo con `curl -i`.
 
@@ -248,8 +246,6 @@ curl -s -m 60 -o /dev/null -w '%{http_code}\n' -X DELETE $base/productos
 `/nada` no existe y `DELETE /productos` no está definido (solo `GET` y `POST`): ambos dan `404`. La API solo responde a las combinaciones método-ruta que creaste.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Añade una ruta `GET /clientes/{id}/pedidos` y llámala con un identificador: comprueba que `parametros.id` llega bien.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pides `/productos/7/extra`. La ruta `GET /productos/{id}` solo cubre un nivel: la API responde `404`. Compruébalo con `curl -s -o /dev/null -w '%{http_code}\n'`.
@@ -400,8 +396,6 @@ Un sku inexistente da `404`, el `DELETE` quita `CA-M`, y el escaneo directo de l
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Borra uno y comprueba con `aws dynamodb scan` que desapareció de la tabla.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si envías un `POST` con un cuerpo que no es JSON válido (`-d 'esto no es json'`). La función lanza una excepción en `json.loads` y la API responde con un error `500`. Compruébalo con `-o /dev/null -w '%{http_code}\n'`. Un código más cuidadoso atraparía el error y devolvería `400`.
 
@@ -493,8 +487,6 @@ Access-Control-Allow-Origin: *
 La respuesta ahora lleva `Access-Control-Allow-Origin: *`: un navegador permitirá a cualquier página leerla. En producción pon el origen concreto (`https://tienda.com`) en lugar de `*`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Añade a la API REST un recurso `/clientes` con método `GET` hacia la función `eco`, despliégalo y llámalo.
 2. **Rompe y comprueba · 2 min:** añade a `/productos` un método `POST` (con su integración) **sin** volver a desplegar y llámalo. En **AWS real** la ruta nueva no responde hasta ejecutar `create-deployment`, porque los cambios de una API REST solo se publican al desplegar. **Floci es más permisivo**: sirve el método de inmediato y responde `200`. No te acostumbres: en AWS real, despliega siempre después de cambiar.

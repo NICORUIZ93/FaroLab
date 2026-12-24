@@ -6,11 +6,9 @@ En cada ejemplo ves, en orden, lo que haces y lo que responde la terminal. En tu
 
 **Sigues con:** [Módulo 1: JavaScript moderno (ES2022+)](/curso/angular/1).
 
-## Cómo empezar aquí
+## Antes de empezar
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#web)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
-
-Este curso usa **Angular (TypeScript)**. Escribes el código en **VS Code**, en archivos `.ts` y `.html` (nunca `.txt`), y levantas la app con `ng serve` desde la terminal. Lo que debes instalar está más abajo en este módulo.
+Vas a instalar tres cosas, en este orden, y cada una se explica en su tema: **Node.js** (ejecuta las herramientas), **VS Code** (donde escribes el código) y la **Angular CLI** (crea y arranca el proyecto). Con ellas creas tu primera aplicación en el tema 4. No necesitas saber programar para hacer este capítulo.
 
 ## Aprende construyendo
 
@@ -60,27 +58,11 @@ $ npm -v
 
 Si sale 11 o más, sigue. Si tu Node.js es el 24, ya traía npm 11 y no cambia nada.
 
-**Ejemplo 3 · Si la terminal no reconoce `node`**
-
-El mismo comando en una terminal que no encuentra Node.js.
-
-```salida
-$ node -v
-bash: node: command not found
-```
-
-Ese mensaje es el de Linux. En Windows y macOS cambian las palabras, pero dice lo mismo: no encuentra ningún programa llamado `node`. Casi siempre pasa porque la terminal se abrió antes de instalar Node.js.
-
-1. Cierra la terminal y el editor.
-2. Ábrelos de nuevo y repite `node -v`.
-3. Si sigue igual, reinstala Node.js y reinicia el computador.
-
 #### Comprueba que funciona
 
 1. Abre una terminal nueva, escribe `node -v` y presiona Enter. Debes ver: un número de versión que empieza con `v22` o `v24`, como `v22.23.5`.
-2. Escribe `npm -v` y presiona Enter. Debes ver: otro número, como `11.21.3`, sin ningún mensaje de error. Si empieza por 10, haz el ejemplo 2.
 
-3. **Rompe y comprueba · 2 min:** escribe `node -V`, con la V en mayúscula, y presiona Enter. Debes ver: `node: bad option: -V`. Node.js sí está instalado (respondió), pero las opciones distinguen mayúsculas de minúsculas. Vuelve a escribir `node -v`, en minúscula, y debe salir otra vez el número de versión.
+2. **Rompe y comprueba · 2 min:** escribe `node -V`, con la V en mayúscula, y presiona Enter. Debes ver: `node: bad option: -V`. Node.js sí está instalado (respondió), pero las opciones distinguen mayúsculas de minúsculas. Vuelve a escribir `node -v`, en minúscula, y debe salir otra vez el número de versión.
 
 **Si no ves eso:** `npm install -g` responde `EACCES` (en macOS o Linux) → tu usuario no puede escribir en esa carpeta; repite el comando con `sudo` delante. `npm -v` sigue en 10 después de actualizar → abre una terminal nueva.
 
@@ -90,7 +72,7 @@ Sale `command not found` (o el aviso de Windows de que no reconoce `node`) → l
 
 #### Explicación
 
-Un **editor de código** es un programa para escribir código con colores, ayudas y avisos de errores; no se usa el Bloc de notas. **Visual Studio Code** (VS Code) es el más usado con Angular y trae una **terminal integrada**: la misma terminal, pero dentro del editor, abajo. Una **extensión** agrega funciones a VS Code.
+Aquí solo instalas el editor; la extensión de Angular se agrega en el tema 4, cuando ya exista un proyecto. Un **editor de código** es un programa para escribir código con colores, ayudas y avisos de errores; no se usa el Bloc de notas. **Visual Studio Code** (VS Code) es el más usado con Angular y trae una **terminal integrada**: la misma terminal, pero dentro del editor, abajo.
 
 #### Ejemplos
 
@@ -113,30 +95,15 @@ v22.23.5
 
 Es la misma respuesta del tema 1: la terminal de VS Code es una terminal normal.
 
-**Ejemplo 2 · La extensión de Angular**
-
-Cuando ya tengas tu proyecto (tema 4), VS Code te recomienda una extensión. Este es el archivo que lo pide.
-
-1. En VS Code, usa **File → Open Folder** y elige la carpeta `mi-primera-app`.
-2. En su terminal, escribe `cat .vscode/extensions.json`.
-
-```salida
-$ cat .vscode/extensions.json
-{
-  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
-  "recommendations": ["angular.ng-template"]
-}
-```
-
-`angular.ng-template` es la extensión **Angular Language Service**. Cuando VS Code la sugiera abajo a la derecha, toca **Install**: completa el HTML de tus componentes y subraya en rojo los errores antes de guardar.
-
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
+La terminal siempre está «parada» en una carpeta, y los comandos actúan sobre ella. Lo vas a necesitar para entrar a tu proyecto.
 
-1. **Rompe y comprueba · 2 min:** en la terminal escribe `cd ..` para salir de `mi-primera-app` y repite `cat .vscode/extensions.json`. Debes ver (en Linux y macOS): `cat: .vscode/extensions.json: No such file or directory`; en Windows el aviso dice que no encuentra la ruta. El archivo existe, pero estás en otra carpeta. Escribe `cd mi-primera-app`, repite el comando y vuelve a aparecer la recomendación.
+1. En la terminal de VS Code escribe `pwd` y presiona Enter. Debes ver: la ruta de la carpeta donde estás, por ejemplo `/Users/ana` en Mac o `C:\Users\ana` en Windows.
+2. Escribe `cd Documents` para entrar a la carpeta Documentos y repite `pwd`. Debes ver: la misma ruta terminada en `Documents`.
+3. **Rompe y comprueba · 2 min:** escribe `cd carpeta-que-no-existe`. Debes ver un aviso de que esa carpeta no existe, y `pwd` sigue mostrando la de antes. `cd` significa «cambiar de carpeta» y solo entra a carpetas que ya existen. Con `cd ..` vuelves a la carpeta de arriba.
 
-**Si no ves eso:** `node` funciona en la terminal normal pero no en la de VS Code → VS Code estaba abierto cuando instalaste Node.js; ciérralo del todo y ábrelo otra vez. `cat` dice que el archivo no existe → abriste otra carpeta; vuelve a **File → Open Folder** y elige `mi-primera-app`, no la carpeta que la contiene.
+**Si no ves eso:** `node` funciona en la terminal normal pero no en la de VS Code → VS Code estaba abierto cuando instalaste Node.js; ciérralo del todo y ábrelo otra vez.
 
 ### Tema 3: Angular CLI · Básico · 10 min
 
@@ -189,7 +156,7 @@ En Windows, PowerShell puede negarse a ejecutar `ng`: el mensaje dice que `ng.ps
 
 **Si la versión es 21 o menor:** en tu computador quedó otra CLI instalada antes, y la terminal encuentra esa primero. Míralas con `which -a ng` (en Windows, `where ng`): sale una línea por cada una. Mientras tanto puedes seguir sin quitar nada: escribe `npx @angular/cli@22` en lugar de `ng`, por ejemplo `npx @angular/cli@22 new mi-primera-app`. Dentro de un proyecto, `ng` usa la versión de ese proyecto.
 
-**Si no ves eso:** la terminal no reconoce `ng` → la instalación no terminó o la terminal es anterior a ella; repite `npm install -g @angular/cli`, espera a que acabe y abre una terminal nueva. En Windows sale que `ng.ps1` no se puede cargar → ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, cierra la terminal y ábrela de nuevo.
+**Si no ves eso:** la terminal no reconoce `ng` → la instalación no terminó o la terminal es anterior a ella; repite `npm install -g @angular/cli`, espera a que acabe y abre una terminal nueva. En Windows sale que `ng.ps1` no se puede cargar → haz el ejemplo 2.
 
 ### Tema 4: Crear y arrancar tu aplicación · Básico · 20 min
 
@@ -212,7 +179,13 @@ Creas la aplicación `mi-primera-app` respondiendo Enter a las tres preguntas.
 1. En la terminal, ve a la carpeta donde guardas tus proyectos (por ejemplo, `cd Documentos`).
 2. Escribe `ng new mi-primera-app`.
 3. La primera vez que usas `ng` puede salir una pregunta en inglés que empieza por `Would you like to share pseudonymous usage data`: ofrece enviar a Google datos de uso. Es opcional; responde `N` y Enter. No cambia nada del curso.
-4. A cada una de las otras tres preguntas, presiona Enter: CSS, sin SSR y ninguna herramienta de IA.
+4. A cada una de las otras tres preguntas, presiona Enter. Esto es lo que preguntan:
+
+| Pregunta | Qué significa | Con Enter queda |
+| --- | --- | --- |
+| Stylesheet system | El lenguaje de los **estilos**: colores, tamaños y posiciones | CSS, el normal del navegador |
+| Server-Side Rendering (SSR) | Armar la página en un servidor antes de enviarla | No; se ve en un capítulo posterior |
+| AI tools | Archivos de ayuda para asistentes de inteligencia artificial | Ninguno |
 
 ```salida
 $ ng new mi-primera-app
@@ -307,11 +280,11 @@ NOTE: Raw file sizes do not reflect development server per-request transformatio
 </ul>
 ```
 
-Esa es la página de bienvenida que trae todo proyecto nuevo. Deja esa terminal abierta: mientras corre, la página está disponible.
+Esa es la página de bienvenida que trae todo proyecto nuevo. `localhost` significa «este mismo computador» y `4200` es el **puerto**, el número de puerta por donde responde el servidor: nadie más en internet puede verla. `npm start` es un atajo que ejecuta `ng serve`, como se lee en la salida. Deja esa terminal abierta: mientras corre, la página está disponible.
 
 **Ejemplo 4 · Cambiar un texto con el servidor encendido**
 
-Cambias el saludo y la página se actualiza sola.
+Cambias el saludo y la página se actualiza sola. `app.html` es lo que se ve en pantalla. Lo que está entre `{{ }}` no es texto fijo: Angular lo reemplaza por un valor, aquí `title`, que está guardado en `app.ts` y vale `mi-primera-app`.
 
 1. En VS Code abre `src/app/app.html` y busca la línea `<h1>Hello, {{ title() }}</h1>` (la 235).
 2. Cámbiala por `<h1>Hola, {{ title() }}</h1>` y guarda (**Ctrl + S** en Windows y Linux, **Cmd + S** en Mac).
@@ -337,9 +310,24 @@ Component update sent to client(s).
 
 `Changes detected` quiere decir que vio tu cambio; `Component update sent` que ya lo envió al navegador. Para apagar el servidor, en esa terminal presiona **Ctrl + C**; para encenderlo otra vez, `npm start`.
 
-#### Comprueba que funciona
+**Ejemplo 5 · La extensión de Angular para VS Code**
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
+Una **extensión** agrega funciones al editor. Tu proyecto nuevo trae un archivo que le pide a VS Code recomendarte la de Angular.
+
+1. En VS Code, usa **File → Open Folder** y elige la carpeta `mi-primera-app`.
+2. En su terminal, escribe `cat .vscode/extensions.json`.
+
+```salida
+$ cat .vscode/extensions.json
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
+  "recommendations": ["angular.ng-template"]
+}
+```
+
+`angular.ng-template` es la extensión **Angular Language Service**. Cuando VS Code la sugiera abajo a la derecha, toca **Install**: completa el HTML de tus componentes y subraya en rojo los errores antes de guardar.
+
+#### Comprueba que funciona
 
 1. **Rompe y comprueba · 2 min:** con el servidor encendido, cambia el `<h1>` por `<h1>Hola, {{ titulo() }}</h1>` (con `titulo`, que no existe) y guarda. Debes ver: en la terminal, `✘ [ERROR] TS2339: Property 'titulo' does not exist on type 'App'.`, con la línea 235 de `app.html` señalada. La página se queda con el último cambio bueno. Vuelve a escribir `title()`, guarda y el error desaparece.
 

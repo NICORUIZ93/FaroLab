@@ -265,8 +265,6 @@ El resultado viene en base64 (por eso el `base64 -d`). En el módulo 9 veremos l
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea una función que lea la variable `SALUDO` y la devuelva.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pones `--timeout 1` y la función hace una pausa de 3 segundos (`import time; time.sleep(3)`). Lambda corta la ejecución y `FunctionError` aparece con un mensaje de tiempo agotado (*Task timed out*). Compruébalo y mira `respuesta.json`.
 
@@ -372,8 +370,6 @@ aws lambda invoke --function-name saludo --invocation-type Event --payload '{}' 
 El retroceso tardó un solo comando. `202` significa «aceptado»: la función corre en segundo plano y la respuesta de la función **no** llega a quien llamó (por eso se usa para tareas que no necesitan respuesta).
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Publica una versión de tu función `despedida`, crea un alias `prod` que apunte a ella.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear un alias con un nombre que ya existe. Lambda responde `ResourceConflictException`: para moverlo se usa `update-alias`, no `create-alias`.
@@ -482,8 +478,6 @@ curl -s -m 30 "$u"; echo
 La función es ahora una **API web**: `?nombre=Ana` llega al evento como `queryStringParameters`, y el `body` que devuelves es lo que recibe quien visita. En AWS real la URL es `https://<id>.lambda-url.<región>.on.aws`; en Floci termina en `.localhost:4566`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Añade un parámetro `apellido` a `web.py`, actualiza el código y comprueba que la URL lo usa.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si la función de una URL devuelve solo un texto (`return "hola"`) en lugar del diccionario con `statusCode`. La URL responde `200` y el cuerpo es `"hola"` tal cual, con sus comillas: Lambda lo acepta, pero **pierdes el control** del código de estado, de las cabeceras y del tipo de contenido. Compruébalo con `curl -i`.

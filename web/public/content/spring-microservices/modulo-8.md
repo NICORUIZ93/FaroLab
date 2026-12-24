@@ -102,8 +102,6 @@ INFO [conductores-service,64f1c9a0b3e14d28a91c0e4f7b2a1d88,4d5e6f7a8b9c0d1e] Con
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En producción reduce `sampling.probability` (por ejemplo `0.1` o usa *tail sampling* en el Collector) para no disparar costes de almacenamiento.
 2. **Si no ves eso:** verifica que tu bean `RestClient` se construye desde `RestClient.Builder` inyectado por Spring.
 
@@ -165,8 +163,6 @@ http_server_requests_seconds_bucket{application="pedidos-service",le="+Inf"} 430
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Confirma que `exposure.include` lista solo `health,prometheus` (nunca `*` hacia redes externas).
 2. **Si no ves eso:** revisa que agregaste `io.micrometer:micrometer-registry-prometheus` en `build.gradle.kts`.
@@ -371,8 +367,6 @@ BUILD SUCCESSFUL in 6s
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Revisa que `include` en Actuator lista explícitamente solo los endpoints necesarios (`health,prometheus` en producción).
 2. **Si no ves eso:** revisa tus archivos `application*.yml` buscando cualquier `include: "*"` heredado de desarrollo.

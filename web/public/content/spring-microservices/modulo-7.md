@@ -156,8 +156,6 @@ WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:8082/.well-known/oa
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `PedidosSecurityTest` y confirma que `sinTokenResponde401()` y `conScopeSoloLecturaResponde403AlCrear()` pasan en verde. **Debes ver:** `PASSED` y `BUILD SUCCESSFUL`.
 2. **Si no ves eso:** revisa que `PedidosSecurityConfig` está anotada con `@Configuration` y que el test usa `jwt().authorities(new SimpleGrantedAuthority("SCOPE_pedidos:read"))`.
 
@@ -412,8 +410,6 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** verifica que la llamada saliente se ejecuta en el mismo hilo de la petición HTTP (si usas `@Async`, propaga el contexto con `DelegatingSecurityContextExecutor`).
 
 ---
@@ -475,8 +471,6 @@ curl -s --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que el certificado del servidor incluye `SAN=DNS:conductores-service,DNS:localhost` para que la verificación de hostname pase.
 

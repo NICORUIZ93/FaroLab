@@ -150,8 +150,6 @@ CONFIRMED
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Comprueba con `describe-stacks` que el estado es `CREATE_COMPLETE`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si intentas crear otra pila con el nombre `base`. CloudFormation responde `AlreadyExistsException`: el nombre de una pila es único. Compruébalo.
 
@@ -502,8 +500,6 @@ aws lambda list-functions --query 'length(Functions)' --output text
 No queda nada: ni tabla, ni colas, ni funciones. Tu entorno vuelve a estar como al principio, y como la parte de datos está en una plantilla, lo que construiste se puede **recrear entero** cuando quieras.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Busca en los registros los eventos `pedido_creado` y cuéntalos.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si llamas a la API **después** de borrarla (con el ejemplo 4 ya ejecutado). Responde **404** («Invalid API id specified»): esa API ya no existe. Compruébalo con la variable `url`.

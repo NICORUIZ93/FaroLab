@@ -138,8 +138,6 @@ Camiseta Faro
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea una tabla `Clientes` con clave `email` (texto) y guarda dos ítems con atributos distintos.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si guardas un ítem **sin** la clave primaria (`put-item` con `{"nombre": {"S": "x"}}`). Ejecútalo: DynamoDB rechaza el ítem con `ValidationException … Missing the key sku`. La clave es lo único obligatorio.
 
@@ -268,8 +266,6 @@ Los dos devuelven **1** ítem, pero el `scan` **examinó 5** (toda la tabla) y d
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Pide los pedidos de `ana` entre `2026-01-01` y `2026-02-28` con `fecha BETWEEN :a AND :b`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si haces un `query` **sin** la clave de partición (`--key-condition-expression "fecha >= :f"`). Ejecútalo: DynamoDB lo rechaza con `ValidationException … Query condition missed key schema element: cliente`. Un `query` siempre empieza por la partición.
 
@@ -395,8 +391,6 @@ null
 Las dos escrituras y la comprobación se aplican **juntas**. En el último intento la comprobación falla (`nadie` no existe) y la transacción se cancela entera: el pedido nuevo de `zoe` (`2026-04-09`) tampoco se crea y `get-item` devuelve `null`. Todo o nada.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** predice qué pasa si usas `SET total = :t` (la palabra reservada `total`). Ejecútalo y lee el error `Attribute name is a reserved keyword`. Arréglalo con `#t` en `--expression-attribute-names`.
 

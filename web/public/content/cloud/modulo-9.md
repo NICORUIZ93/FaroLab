@@ -125,8 +125,6 @@ El prefijo `/aws/lambda` sirve para ver los de todas tus funciones; `--log-group
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea un grupo `/prueba/api` con retención de 3 días y un flujo `a`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes en un flujo que no existe. CloudWatch responde `ResourceNotFoundException`: el flujo (y el grupo) deben crearse antes. Compruébalo con `--log-stream-name fantasma`.
 
@@ -226,8 +224,6 @@ aws logs tail /tienda/api --since 1h --format short | cut -c1-60
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Busca los que tengan nivel `ERROR` **o** `INFO` con el patrón `?`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes un patrón JSON con un campo que no existe (`{ $.usuario = "ana" }`). No da error: simplemente devuelve **cero** eventos. Compruébalo: un filtro que no coincide con nada se ve igual que un filtro mal escrito, así que prueba primero con un campo que sabes que existe.
 
@@ -313,8 +309,6 @@ True
 La línea `ERROR` apareció en los registros y, sin tocar ninguna aplicación, la métrica `Errores` suma **1**. Las líneas `ERROR` anteriores al filtro no cuentan.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Publica tres valores de una métrica `Latencia` (por ejemplo 100, 200, 300 ms) y calcula su promedio con `get-metric-statistics`.
 2. **Rompe y comprueba · 2 min:** predice qué devuelve `get-metric-statistics` si pides una métrica que nunca publicaste. No da error: devuelve `Datapoints` vacío (`None` con `--output text`). Compruébalo con `--metric-name Fantasma`.

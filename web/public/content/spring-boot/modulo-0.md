@@ -59,8 +59,7 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 
 #### Comprueba que funciona
 
-1. Este capítulo arranca de cero: la salida del Ejemplo 1 es la meta. Cuando termines el tema 7, ejecuta `./gradlew bootRun` dentro de `~/reparto-api`. Debes ver: `Tomcat started on port 8080 (http) with context path '/'` y luego `Started RepartoApiApplication in …`.
-2. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 200`, `Content-Type: application/json` y `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`.
+1. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 200`, `Content-Type: application/json` y `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`.
 
 **Si no ves eso:** la terminal dice que no encuentra `./gradlew` → no estás dentro de `~/reparto-api`; entra con `cd ~/reparto-api`. `curl` no muestra nada → la aplicación no está corriendo; arráncala primero en la otra terminal.
 
@@ -119,8 +118,6 @@ Hola, Reparto: Java 25 funciona
 `java Hola.java` compila y ejecuta el archivo en un solo paso. `Runtime.version().feature()` devuelve el número de la versión de Java que lo está ejecutando: 25.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice «command not found» → abriste la terminal antes de instalar; ciérrala y abre una nueva. Sale `version "21` u otro número → tienes otro JDK primero en el `PATH`; instala el 25 y abre otra terminal. `java Hola.java` falla en `void main()` → ese JDK no es el 25.
 
@@ -220,8 +217,6 @@ Connection: close
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Guarda `www/index.html`, arranca `jwebserver -p 8000 -d ~/primeros-pasos/www` y en otra terminal ejecuta `curl -s -i localhost:8000/index.html`. Debes ver: `HTTP/1.1 200 OK`, `Content-type: text/html` y `<h1>Domicilios Reparto</h1>`.
 
 **Si no ves eso:** `curl` no muestra nada → el servidor no está corriendo o lo detuviste; arráncalo en la otra terminal. `jwebserver` dice que la carpeta no existe → escribiste mal la ruta de `-d`; revisa que `~/primeros-pasos/www` exista.
@@ -275,8 +270,6 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 `gradlew` y `gradlew.bat` son el **Gradle Wrapper**: descargan la versión correcta de Gradle la primera vez, así que no tienes que instalar Gradle. `HELP.md` trae enlaces de ayuda y `.gitignore` le dice a Git qué no guardar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Descomprime y lista los archivos con el comando `find` del Ejemplo 2. Debes ver: entre otros, `./build.gradle.kts`, `./gradlew` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
@@ -379,8 +372,6 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Abre `build.gradle.kts` y busca la línea de dependencias. Debes ver: `implementation("org.springframework.boot:spring-boot-starter-webmvc")` y `languageVersion = JavaLanguageVersion.of(25)`.
 2. Ejecuta `./gradlew build` dentro de `~/reparto-api`. Debes ver: `BUILD SUCCESSFUL`.
 
@@ -453,8 +444,6 @@ Date: Wed, 09 Dec 2026 03:46:46 GMT
 Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en el menú. Spring Boot arma solo esta respuesta de error en JSON con la hora, el estado y la ruta pedida.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. En otra terminal, ejecuta `curl -s -i localhost:8080/`. Debes ver: `HTTP/1.1 404` y un JSON que termina en `"error":"Not Found","path":"/"}`.
 2. Vuelve a la primera terminal y oprime `Ctrl+C`. Debes ver: que la terminal queda libre otra vez y `curl -s -i localhost:8080/` ya no responde.
@@ -567,8 +556,6 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** responde `404` con `"path":"/hola"` → no reiniciaste después de guardar, o el controlador quedó fuera de `co.reparto.api`; revisa la línea `package` y vuelve a arrancar. No compila porque no reconoce `GetMapping` o `RestController` → falta un `import` de `GetMapping` o `RestController`; cópialos del ejemplo.
 
 ### Tema 8: El error más común: el puerto 8080 ya está en uso · Básico · 10 min
@@ -630,8 +617,6 @@ Hola desde reparto-api
 Las dos copias responden: una en el 8080 y otra en el 8081. En el capítulo 1 verás cómo dejar opciones como esta guardadas en `application.yml`. Detén las dos con `Ctrl+C` antes de seguir.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Con `./gradlew bootRun` corriendo en una terminal, ejecuta el mismo comando en otra. Debes ver: `APPLICATION FAILED TO START` y `Web server failed to start. Port 8080 was already in use.`
 2. Detén las dos copias con `Ctrl+C`. Debes ver: que `curl -s localhost:8080/hola` ya no responde.

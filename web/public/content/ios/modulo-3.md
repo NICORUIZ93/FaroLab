@@ -258,8 +258,6 @@ Los valores del camino se comparan para saber qué cambió, y eso exige `Hashabl
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: pon la versión del Ejemplo 4 (el tipo `Parada` sin `Hashable`) y compila. Debes ver: `requires that 'Parada' conform to 'Hashable'`. Devuelve el `enum Destino`.
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode). Si `NavigationStack` no se reconoce, revisa `platforms: [.macOS(.v15)]`.
@@ -485,8 +483,6 @@ Sin una identidad, SwiftUI no sabría si la hoja que ve es la misma de antes o u
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: quita `Identifiable` de `Destino` (Ejemplo 3) y compila. Debes ver: `conform to 'Identifiable'`. Devuelve `Identifiable` y `var id`.
 
 **Si no ves eso:** si una hoja no aparece en el registro, sube el tiempo de `esperar()` a 1.2 s: las presentaciones animan antes de existir. La alerta y el diálogo del Mac se dibujan distinto a los del iPhone, pero el dato que los activa es el mismo.
@@ -696,8 +692,6 @@ Los valores posibles de la selección quedan **listados** en el tipo. Para una a
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: en el Ejemplo 3 asigna `nav.pestana = .ajustes`. Debes ver: `type 'Pestana' has no member 'ajustes'`. Quita esa línea.
 
 **Si no ves eso:** si `Tab` no se reconoce, revisa `platforms: [.macOS(.v15)]` (la sintaxis `Tab(...)` es de iOS 18 y macOS 15). Si el registro sale vacío, sube `esperar()`: el `TabView` necesita un instante para construir la primera pestaña.
@@ -892,8 +886,6 @@ ruta://otro/EN-1 → ignorado
 Los tres se ignoran: la validación cubre el caso en que falta la guía y el caso de otro destino. Una función que devuelve opcional obliga a quien llama a decidir qué hacer con el «no».
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: ejecuta el Ejemplo 4 con las tres URL incompletas o ajenas. Debes ver: `ignorado` en las tres.
 

@@ -191,8 +191,6 @@ Gradle corre todas las clases de prueba que encuentra en `src/test/java`: por es
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
 
 **Si no ves eso:** si `gradle wrapper` no se reconoce, Gradle no está instalado → instálalo o crea el proyecto desde IntelliJ IDEA con Build system Gradle. Si `./gradlew test` termina en `BUILD SUCCESSFUL` sin ninguna línea `PASSED`, la prueba quedó fuera de `src/test/java/co/reparto/` → muévela a esa ruta exacta.
@@ -717,8 +715,6 @@ BUILD SUCCESSFUL in 1m 49s
 `contains` revisa que esté, sin importar dónde; `containsExactly` revisa todos los elementos y también el orden.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `Bodega.java` y `BodegaTest.java` del ejemplo 3 y ejecuta. Debes ver: `BodegaTest > guardaLosPedidosEnElOrdenEnQueLlegan() PASSED` y las dos pruebas de la calculadora.
 
@@ -1275,12 +1271,9 @@ No se repite `new Bodega()` en cada prueba, y aun así ninguna ve lo que dejó l
 
 #### Comprueba que funciona
 
-1. Copia los archivos del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `recibeUnPedido() PASSED` y `recibeOtroPedido() PASSED`.
-2. Cambia la prueba por la del ejemplo 2 (bodega `static` compartida) y ejecuta. Debes ver: una de las dos en `FAILED` con `expected: 1` y `but was: 2`.
-3. Ejecuta solo esa prueba con `./gradlew test --tests BodegaTest.recibeOtroPedido`. Debes ver: `BodegaTest > recibeOtroPedido() PASSED`. Sola pasa: depende de la otra.
-4. Cambia por el ejemplo 3, con `@BeforeEach`, y ejecuta `./gradlew test`. Debes ver: las dos en `PASSED`.
+1. Ejecuta solo esa prueba con `./gradlew test --tests BodegaTest.recibeOtroPedido`. Debes ver: `BodegaTest > recibeOtroPedido() PASSED`. Sola pasa: depende de la otra.
 
-**Si no ves eso:** si en el paso 2 falla `recibeUnPedido` en vez de `recibeOtroPedido`, JUnit las corrió en otro orden; es el mismo problema → en el paso 3 ejecuta sola la que falló. Si en el paso 4 sigue fallando, el campo todavía dice `static` → quítalo.
+**Si no ves eso:** si en el ejemplo 2 falla `recibeUnPedido` en vez de `recibeOtroPedido`, JUnit las corrió en otro orden; es el mismo problema → en el paso 1 ejecuta sola la que falló. Si en el ejemplo 3 sigue fallando, el campo todavía dice `static` → quítalo.
 
 
 ### Tema 8: El error más común: build.gradle incompleto · Básico · 10 min

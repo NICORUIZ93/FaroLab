@@ -141,8 +141,6 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea `inicio` y `productos` con `ng g c inicio` y `ng g c productos`, deja sus archivos, `app.routes.ts`, `app.ts` y `app.html` como en el ejemplo 1. Con `npm start` encendido, abre `http://localhost:4200/`. Debes ver: «Bienvenido a La Espiga».
 2. Agrega los `title` del ejemplo 2 a `app.routes.ts` y vuelve a `localhost:4200/productos`. Debes ver: la pestaña del navegador dice «Productos | La Espiga».
 
@@ -215,8 +213,6 @@ En `localhost:4200/productos`:
 Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia lo que hay dentro.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `<router-outlet />` debajo (ejemplo 2). Debes ver: «Panadería La Espiga» y debajo «Productos».
 2. Agrega el pie de página (ejemplo 3) y abre `localhost:4200/`. Debes ver: el encabezado, «Bienvenido a La Espiga» y «La Espiga · Bogotá».
@@ -340,8 +336,6 @@ Sorpresa: en `localhost:4200/productos` los dos enlaces quedan en negrita. Inici
 Ahora en `localhost:4200/productos` solo Productos está en negrita. Este menú se queda así en el resto del capítulo.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita `RouterLink` de `imports` en `app.ts` (deja `[RouterOutlet]`) y guarda. Debes ver: «Inicio» y «Productos» siguen escritos, pero al tocarlos no pasa nada; en F12, Elements, la etiqueta `<a>` ya no tiene `href`. `ng build` no se queja. Vuelve a ponerlo.
 
@@ -502,13 +496,9 @@ Así se ve en `localhost:4200/productos/2`. Sin `Number`, `===` compara el texto
 
 #### Comprueba que funciona
 
-1. Crea `detalle` con `ng g c detalle`, y cambia `detalle.ts`, `app.routes.ts` y `app.config.ts` como en el ejemplo 1. Abre `localhost:4200/productos/2`. Debes ver: «Producto 2».
-2. Crea `datos.ts`, cambia `productos.ts` (ejemplo 2), entra a `localhost:4200/productos` y toca «Almojábana». Debes ver: la dirección pasa a `/productos/2` y la página dice «Producto 2».
-3. Cambia `detalle.ts` por el del ejemplo 3 y abre `localhost:4200/productos/2`. Debes ver: «Almojábana» y «Precio: 2200».
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja `provideRouter(routes)` sin `withComponentInputBinding()` y abre `localhost:4200/productos/2`. Debes ver: «Producto» sin número, y ningún error. Vuelve a ponerlo.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 deja `provideRouter(routes)` sin `withComponentInputBinding()` y abre `localhost:4200/productos/2`. Debes ver: «Producto» sin número, y ningún error. Vuelve a ponerlo.
-
-**Si no ves eso:** sale «Producto » sin número → falta `withComponentInputBinding()` en `app.config.ts`, o el input no se llama `id` como en `productos/:id`. En el paso 3 la página queda vacía → falta `Number()` al comparar: el id llega como texto.
+**Si no ves eso:** sale «Producto » sin número → falta `withComponentInputBinding()` en `app.config.ts`, o el input no se llama `id` como en `productos/:id`. En el ejemplo 3 la página queda vacía → falta `Number()` al comparar: el id llega como texto.
 
 ### Tema 5: Parámetros de query (?q=pan) · Intermedio · 15 min
 
@@ -601,8 +591,6 @@ export class Productos {
 Así se ve en `localhost:4200/productos?q=pan`. Escribe en la barra `localhost:4200/productos?q=man` y queda solo Mantecada. La dirección guarda el filtro: si la compartes, la otra persona ve la misma lista.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** dice «Buscas: todo» aunque la dirección tiene `?q=pan` → falta `withComponentInputBinding()` en `app.config.ts` o el input no se llama `q`. La lista sale vacía con `?q=pan` → falta `toLowerCase()` en uno de los dos lados de la comparación.
 
@@ -709,8 +697,6 @@ export class Detalle {
 Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes»: la dirección es `localhost:4200/productos?q=pan`. Con `navigate` sería `this.router.navigate(['/productos'], { queryParams: { q: 'pan' } })`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** la dirección pasa a un número equivocado → falta `Number()` alrededor de `this.id()`: sin él, `'1' + 1` pega los textos en vez de sumar. «Ver panes» muestra toda la lista → `productos.ts` no es el del ejemplo 2 del tema 5, que filtra con `q`.
 
@@ -855,8 +841,6 @@ export const routes: Routes = [
 Así se ve al abrir `localhost:4200/cuenta`: la barra cambia sola a `/cuenta/pedidos`. El tema 8 explica `redirectTo` y `pathMatch`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Crea `cuenta`, `pedidos` y `datos` con `ng g c`, deja sus archivos y `app.routes.ts` como en el ejemplo 1, y abre `localhost:4200/cuenta/pedidos`. Debes ver: «Mi cuenta» y «Tienes 2 pedidos».
 

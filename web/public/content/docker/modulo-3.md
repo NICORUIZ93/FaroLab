@@ -321,8 +321,8 @@ Ahora el mismo cambio deja **`CACHED`** la copia de dependencias y el `npm ci`; 
 #### Comprueba que funciona
 
 1. Construye `aurora/api:2.0`, arráncala con `docker run -d --name aurora-api2 -p 3000:3000 aurora/api:2.0` y pide `curl -s http://localhost:3000/`: debe responder `"version":"2.0.0"`. Bórrala con `docker rm -f aurora-api2`.
-2. Repite el ejemplo 3 y comprueba que las líneas `[3/7] COPY package.json…` y `[4/7] RUN npm ci` salen seguidas de `CACHED`.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si cambias una dependencia. Cambia `"@types/node": "26.6.12"` por `"26.6.11"` en `package.json` y construye **sin** regenerar el lockfile. `npm ci` falla con `` `npm ci` can only install packages when your package.json and package-lock.json … are in sync ``: el lockfile protege la reproducibilidad. Vuelve a `26.6.12`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si cambias una dependencia. Cambia `"@types/node": "26.6.12"` por `"26.6.11"` en `package.json` y construye **sin** regenerar el lockfile. `npm ci` falla con `` `npm ci` can only install packages when your package.json and package-lock.json … are in sync ``: el lockfile protege la reproducibilidad. Vuelve a `26.6.12`.
 
 **Si no ves eso:** si el ejemplo 1 tarda o falla con un error de red, tu contenedor no tiene internet: revisa la conexión y la configuración de proxy de Docker Desktop (Settings → Resources → Proxies).
 
@@ -579,8 +579,6 @@ aurora-api21
 Misma respuesta y mismo apagado ordenado con SIGTERM, con 70 MB menos.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Construye `aurora/api:2.1` y compara su tamaño con `2.0` en `docker images aurora/api`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si la etapa final no copia el compilado. Comenta la línea `COPY --from=build /app/dist ./dist` (pon `#` delante), construye con la etiqueta `rota` y arráncala con `docker run --rm aurora/api:rota`. Termina enseguida con `Error: Cannot find module '/app/dist/server.js'`: la etapa final empieza vacía y solo tiene lo que copias explícitamente. Quita el `#`.

@@ -177,11 +177,11 @@ La línea `int pesoKg = (Integer) body.get("pesoKg");` falla con `ClassCastExcep
 
 Este controlador es solo para leer: todavía no tienes un proyecto de Spring donde ejecutarlo (se crea en el capítulo 12). Por eso la comprobación aquí es de lectura, contra el código y las salidas del tema.
 
-1. En el código del ejemplo 1, busca los comentarios `// 1. Validación`, `// 2. Reglas del negocio`, `// 3. SQL` y `// 4. HTTP`. Debes ver: los cuatro dentro del mismo método, `crear`. Ese es el olor: cuatro trabajos en un solo lugar.
-2. Con la línea `long tarifa = 6000 + 1500L * pesoKg;`, calcula a mano la tarifa de 2 kg. Debes ver: `9000`, el mismo número de la respuesta `{"cliente":"Ana Gómez","tarifa":9000}`.
-3. Busca la línea `int pesoKg = (Integer) body.get("pesoKg");`. Debes ver: que convierte el peso a número sin revisar si llegó como texto; por eso `"pesoKg":"2"` termina en `HTTP/1.1 500`.
+1. Con la línea `long tarifa = 6000 + 1500L * pesoKg;`, calcula a mano la tarifa de 2 kg. Debes ver: `9000`, el mismo número de la respuesta `{"cliente":"Ana Gómez","tarifa":9000}`.
 
-**Si no ves eso:** si tu cuenta del paso 2 da `15000`, sumaste antes de multiplicar → primero `1500 × 2 = 3000` y después `6000 + 3000`. Si no encuentras la regla de los 50 kg, está en el bloque `// 2.`, en la condición `pesoKg > 50`.
+2. Busca la línea `int pesoKg = (Integer) body.get("pesoKg");`. Debes ver: que convierte el peso a número sin revisar si llegó como texto; por eso `"pesoKg":"2"` termina en `HTTP/1.1 500`.
+
+**Si no ves eso:** si tu cuenta del paso 1 da `15000`, sumaste antes de multiplicar → primero `1500 × 2 = 3000` y después `6000 + 3000`. Si no encuentras la regla de los 50 kg, está en el bloque `// 2.`, en la condición `pesoKg > 50`.
 
 ### Tema 3: La idea del hexágono: adentro y afuera · Básico · 15 min
 
@@ -312,8 +312,6 @@ Prueba de las reglas: OK
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En la carpeta `hexagonal-idea`, guarda el ejemplo 1 como `Hexagono.java` y ejecuta `java Hexagono.java`. Debes ver: `2 kg cuestan $9000` y `¿Se aceptan 51 kg? false`. Las reglas funcionan sin HTTP ni base de datos.
 
 **Si no ves eso:** si sale `Prueba de las reglas: FALLÓ`, cambiaste un número de `Reglas` al copiar → la tarifa de 2 kg debe dar 9000. Si Java dice que no encuentra la clase principal, la clase `Hexagono` debe ser la primera del archivo, como en el ejemplo.
@@ -441,8 +439,6 @@ $ java Entregas.java
 Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedidos (lo usa la consola) y por `Notificador` salen los avisos (lo cumple el adaptador). Los dos los define el centro.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si el compilador dice que `ServicioEntregas` no es abstracta y no sobrescribe `entregar`, al método le falta `public` → los métodos que cumplen una interfaz deben ser `public`. Si sale `NullPointerException`, `main` creó el servicio sin pasarle `new NotificadorConsola()`.
 
@@ -814,10 +810,9 @@ Ahora `adentro` no importa nada y `afuera` importa `adentro`: todas las flechas 
 
 #### Comprueba que funciona
 
-1. Crea `Main.java`, `adentro/ServicioEntregas.java` y `afuera/NotificadorSms.java` como en el ejemplo 1 y, desde la carpeta que contiene `Main.java`, ejecuta `java Main.java`. Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`.
-2. Ejecuta `grep -rn "^import" adentro afuera | sort` (en Windows, usa la terminal de Git Bash). Debes ver: `adentro/ServicioEntregas.java:3:import afuera.NotificadorSms;`, la flecha al revés.
-3. Cambia `enviar` por `mandar` en `afuera/NotificadorSms.java` y ejecuta `java Main.java`. Debes ver: `adentro/ServicioEntregas.java:10: error: cannot find symbol`. Se rompió el centro por un cambio de afuera.
-4. Deja los cuatro archivos del ejemplo 3, ejecuta `java Main.java` y el mismo `grep`. Debes ver: la línea del SMS otra vez y, como único import, `afuera/NotificadorSms.java:3:import adentro.Notificador;`.
+1. Ejecuta `grep -rn "^import" adentro afuera | sort` (en Windows, usa la terminal de Git Bash). Debes ver: `adentro/ServicioEntregas.java:3:import afuera.NotificadorSms;`, la flecha al revés.
+
+2. Cambia `enviar` por `mandar` en `afuera/NotificadorSms.java` y ejecuta `java Main.java`. Debes ver: `adentro/ServicioEntregas.java:10: error: cannot find symbol`. Se rompió el centro por un cambio de afuera.
 
 **Si no ves eso:** si Java dice que no encuentra el paquete `adentro`, ejecutaste el comando desde dentro de una subcarpeta → vuelve a la carpeta donde está `Main.java`. Si el paso 4 todavía muestra `import afuera`, quedó la versión vieja de `adentro/ServicioEntregas.java`.
 
@@ -894,8 +889,7 @@ domain/ReglaDeNegocioException.java
 
 El proyecto del capítulo 18 todavía no existe en tu computador, así que este tema se comprueba leyendo el diagrama y la lista de archivos del ejemplo.
 
-1. Toma cada nombre del diagrama y búscalo en la lista del ejemplo 1. Debes ver: `PedidoController` en `adapter/in/web/`, `CrearPedidoUseCase` en `application/port/in/`, `PedidoService` en `application/service/` y `Pedido` en `domain/`.
-2. Ahora los de salida. Debes ver: `PedidoRepository` y `Notificador` en `application/port/out/`, y sus adaptadores `PedidoPersistenceAdapter` y `NotificadorEnConsola` dentro de `adapter/out/`.
+1. Ahora los de salida. Debes ver: `PedidoRepository` y `Notificador` en `application/port/out/`, y sus adaptadores `PedidoPersistenceAdapter` y `NotificadorEnConsola` dentro de `adapter/out/`.
 
 **Si no ves eso:** si ubicas `PedidoRepository` en `adapter/out/persistence/`, confundiste el puerto con el adaptador → el puerto es la interfaz y vive en `application/port/out/`; el adaptador es la clase que la cumple. Si buscas `PedidoConfig`, está en `config/`, fuera del centro.
 

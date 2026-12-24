@@ -249,8 +249,6 @@ En cuanto la base volvió, `/salud` respondió bien y la API pasó a `healthy` s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `docker inspect tienda-api-1 --format '{{json .Config.Healthcheck}}'` y reconoce el `wget` del `Dockerfile`.
 2. **Rompe y comprueba · 2 min:** predice qué hace `restart: unless-stopped` si el proceso de la API muere. Ejecuta `docker compose exec api kill 1` y, dos segundos después, `docker inspect tienda-api-1 --format '{{.RestartCount}}'`. Sale `1`: la API se cayó y Docker la levantó sola. Compáralo con el ejemplo 2, donde estaba viva pero enferma y nadie la reinició.
 
@@ -564,8 +562,6 @@ db
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta el respaldo dos veces y comprueba que el archivo `respaldos/tienda-FECHA.sql` se reemplaza (uno por día).
 2. **Rompe y comprueba · 2 min:** predice qué hace `COMPOSE_PROFILES`. Ejecuta `COMPOSE_PROFILES=herramientas docker compose ps -a --format '{{.Service}}'` con Adminer apagado y luego `COMPOSE_PROFILES=herramientas docker compose up -d`: Adminer se enciende sin escribir `--profile`. Útil para dejarlo activo en el `.env` de tu máquina (`COMPOSE_PROFILES=herramientas`). Apágalo otra vez.
 
@@ -667,8 +663,6 @@ curl -s http://localhost:3000/
 Al detener `watch`, el contenedor sigue corriendo con el último código **copiado**, aunque la imagen no lo tenga. Restauramos el archivo y, como la imagen no cambió, `up -d` a secas no haría nada: `--force-recreate api` crea un contenedor nuevo desde la imagen, y la API vuelve al mensaje original.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arranca `docker compose watch` en otra terminal, cambia el mensaje en `api/server.mjs` y pide `curl -s http://localhost:3000/`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si la regla dice `sync` (sin `restart`). Cambia `action: sync+restart` por `action: sync`, arranca `watch` y edita el mensaje. `curl` sigue mostrando el mensaje viejo: el archivo nuevo ya está dentro (`docker compose exec api grep envío server.mjs` lo encuentra), pero Node cargó el código al arrancar y nadie lo reinició. Vuelve a `sync+restart`.

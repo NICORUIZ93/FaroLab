@@ -760,8 +760,6 @@ Siete casos en verde. El código `X` devuelve 0, aunque parezca un error: la red
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si sale `expected: 8600` pero `but was: 8600.0` y falla, escribiste `8600` y no `8600.0` → `calc` devuelve `double`. Si Gradle no encuentra `LiquidadorTest`, la prueba no está en `src/test/java/co/reparto/` o le falta `package co.reparto;`.
 
 ### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Intermedio · 20 min
@@ -1053,8 +1051,6 @@ Agregar una modalidad fue escribir una clase y sumarla a `permits`, sin buscar `
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia por el ejemplo 2 (`Nocturno` sin `diasDeEntrega`) y ejecuta. Debes ver: `error: Nocturno is not abstract and does not override abstract method diasDeEntrega() in Modalidad`. El olvido ahora se detecta al compilar.
 
 **Si no ves eso:** si el compilador dice que `Nocturno` no puede implementar una interfaz sellada, falta `Nocturno` en la lista `permits` → agrégalo. Si sale `class, interface, enum, or record expected` con `sealed`, tu Java es anterior al 17 → revisa con `java -version` que sea el 25.
@@ -1299,11 +1295,9 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 
 #### Comprueba que funciona
 
-1. Guarda los tres archivos del ejemplo 1 en `reparto-pruebas` y ejecuta `./gradlew test`. Debes ver: seis casos en `PASSED`, `modalidadDesconocidaSeRechaza() FAILED` y `Expecting code to raise a throwable.`. Eso es el rojo.
-2. Cambia `Modalidad.java` y `Liquidador.java` por los del ejemplo 2 y ejecuta. Debes ver: las siete líneas en `PASSED`, incluida `modalidadDesconocidaSeRechaza() PASSED`, y `BUILD SUCCESSFUL`.
-3. Ejecuta `git add .` y `git commit -m "Rechazar modalidades desconocidas en Liquidador"`. Debes ver: una línea entre corchetes que termina con `Rechazar modalidades desconocidas en Liquidador`, seguida del resumen de archivos cambiados.
+1. Ejecuta `git add .` y `git commit -m "Rechazar modalidades desconocidas en Liquidador"`. Debes ver: una línea entre corchetes que termina con `Rechazar modalidades desconocidas en Liquidador`, seguida del resumen de archivos cambiados.
 
-**Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el paso 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
+**Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
 
 
 ## Autoevaluación del capítulo

@@ -177,8 +177,8 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 #### Comprueba que funciona
 
 1. Agrega las tres dependencias a `build.gradle.kts`, guarda `compose.yaml` en la raíz del proyecto (junto a `build.gradle.kts`) y arranca con `dev`. Debes ver: `Using Docker Compose file ~/reparto-api/compose.yaml`, `Container reparto-api-postgres-1 Healthy` y luego `Started RepartoApiApplication`.
-2. Con la aplicación arrancada, ejecuta en otra terminal `docker compose ps` con el `--format` del Ejemplo 2. Debes ver: `postgres   postgres:17-alpine   Up` y un puerto `->5432/tcp`.
-3. Detén la aplicación con `Ctrl+C` y repite `docker compose ps`. Debes ver: la tabla sin la fila de `postgres`: el contenedor se detuvo con la aplicación.
+
+2. Detén la aplicación con `Ctrl+C` y repite `docker compose ps`. Debes ver: la tabla sin la fila de `postgres`: el contenedor se detuvo con la aplicación.
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → Docker Desktop está cerrado; ábrelo, espera a que diga que está corriendo y arranca otra vez. Spring no menciona `compose.yaml` → el archivo quedó dentro de `src/` o con otro nombre; muévelo a `~/reparto-api/compose.yaml`.
 
@@ -305,8 +305,6 @@ Tablas en el esquema public: 0
 `query(String.class).single()` convierte la única fila en un `String`. La base está vacía: cero tablas. La tabla de pedidos la crea Flyway en el tema 4. Borra `InfoBaseDeDatos.java` antes de seguir.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
 
@@ -454,8 +452,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 «Schema "public" is up to date. No migration necessary.»: la versión 1 ya estaba aplicada, así que no la ejecutó otra vez.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega Flyway a `build.gradle.kts`, guarda `V1__crear_pedidos.sql` en `src/main/resources/db/migration` y arranca con `dev`. Debes ver: `Migrating schema "public" to version "1 - crear pedidos"` y `now at version v1`.
 2. Detén y arranca otra vez. Debes ver: `Schema "public" is up to date. No migration necessary.`
@@ -680,8 +676,6 @@ $ curl -s localhost:8080/pedidos/3
 No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. El pedido 3, creado en la ejecución anterior, sigue ahí.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Guarda `PedidoRepository`, el nuevo `PedidoService` y `PedidosDeEjemplo`, arranca con `dev` y crea el pedido de Marta Ruiz. Debes ver: `{"id":3,"cliente":"Marta Ruiz",…}`.
 2. Detén la aplicación, arráncala otra vez y ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: el pedido de `"Marta Ruiz"`, y ningún SMS al arrancar.
@@ -1046,8 +1040,6 @@ $ curl -s 'localhost:8080/pedidos?estado=CREADO'
 Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: una migración aplicada no se toca; cada cambio es una migración nueva. Este es el proyecto con el que empieza el capítulo 4. Si ejecutas `./gradlew test` ahora, la prueba `contextLoads` falla («Failed to determine a suitable driver class»): en las pruebas Docker Compose no se arranca. Lo resuelves en el capítulo 5.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega el índice al final de `V1__crear_pedidos.sql` y arranca. Debes ver: `Migration checksum mismatch for migration version 1` y `BUILD FAILED`.
 

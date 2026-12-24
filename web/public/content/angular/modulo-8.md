@@ -127,8 +127,6 @@ Un input es un signal, así que `computed` lo puede leer: si el padre cambia el 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En `app.html` cambia `[precio]="2500"` por `[precio]="3000"` y guarda. Debes ver: la docena se recalcula sola con el precio nuevo.
 
 2. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 escribe `[nombre]="Pan de bono"` y ejecuta `ng build`. Debes ver: `TS2339: Property 'Pan' does not exist on type 'App'` y `NG5002: Parser Error: Unexpected token 'de'`. Con corchetes, Angular lee `Pan de bono` como código. Quita los corchetes (o escribe `[nombre]="'Pan de bono'"`, con comillas simples adentro) y compila.
@@ -230,13 +228,9 @@ Con corchetes, Angular evalúa lo de adentro y llega el número 2200. El texto f
 
 #### Comprueba que funciona
 
-1. Cambia `nombre` a `input.required<string>()` y usa el `app.html` del ejemplo 1. Debes ver: «Almojábana: 0».
-2. Escribe `precio="2200"` sin corchetes, como en el ejemplo 2, y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2322: Type 'string' is not assignable to type 'number'.`
-3. Ponle corchetes, como en el ejemplo 3, y guarda. Debes ver: «Almojábana: 2200».
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita `<string>`: `input.required()`, y ejecuta `ng build`. Debes ver: compila sin errores y muestra «Almojábana: 2200». No falla, pero `nombre` queda sin tipo y TypeScript ya no avisaría si alguien manda un número. Vuelve a poner `<string>`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 quita `<string>`: `input.required()`, y ejecuta `ng build`. Debes ver: compila sin errores y muestra «Almojábana: 2200». No falla, pero `nombre` queda sin tipo y TypeScript ya no avisaría si alguien manda un número. Vuelve a poner `<string>`.
-
-**Si no ves eso:** en el paso 1 la terminal dice que falta el tipo o marca `required` → escribiste `input.required()` sin `<string>`, o `input().required`; es `input.required<string>()`. En el paso 3 sigue el error → los corchetes quedaron en `nombre` y no en `precio`.
+**Si no ves eso:** en el ejemplo 1 la terminal dice que falta el tipo o marca `required` → escribiste `input.required()` sin `<string>`, o `input().required`; es `input.required<string>()`. En el ejemplo 3 sigue el error → los corchetes quedaron en `nombre` y no en `precio`.
 
 ### Tema 3: output() · Básico · 15 min
 
@@ -384,12 +378,9 @@ Después de tocar «Agregar» en el pan de bono, en la mantecada y otra vez en e
 
 #### Comprueba que funciona
 
-1. Copia los cuatro archivos del ejemplo 1 y toca «Agregar» dos veces. Debes ver: «En el carrito: 2».
-2. Copia el ejemplo 2. Toca «Agregar» en el pan de bono, en la mantecada y otra vez en el pan de bono. Debes ver: «En el carrito: Pan de bono, Mantecada, Pan de bono».
+1. **Rompe y comprueba · 2 min:** en el `producto.html` del ejemplo 1 escribe `agregar()` en vez de `agregar.emit()` y ejecuta `ng build`. Debes ver: `TS2349: This expression is not callable.` Un output no se llama como función: se usa su método `emit`. Vuelve a `.emit()` y compila.
 
-3. **Rompe y comprueba · 2 min:** en el `producto.html` del ejemplo 1 escribe `agregar()` en vez de `agregar.emit()` y ejecuta `ng build`. Debes ver: `TS2349: This expression is not callable.` Un output no se llama como función: se usa su método `emit`. Vuelve a `.emit()` y compila.
-
-**Si no ves eso:** el número no sube → el nombre entre paréntesis en `app.html` no es igual al del output; si en la clase se llama `agregar`, el padre escucha `(agregar)`. En el paso 2 la terminal marca un error de tipos en `guardar($event)` → falta `<string>` en `output<string>()`.
+**Si no ves eso:** el número no sube → el nombre entre paréntesis en `app.html` no es igual al del output; si en la clase se llama `agregar`, el padre escucha `(agregar)`. En el ejemplo 2 la terminal marca un error de tipos en `guardar($event)` → falta `<string>` en `output<string>()`.
 
 ### Tema 4: model() y two-way binding · Intermedio · 20 min
 
@@ -512,11 +503,7 @@ Dentro de `[( )]` va el signal sin paréntesis, para que el hijo pueda cambiarlo
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Escribe `[(valor)]="panes()"` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: Unsupported expression in a two-way binding`. Quita los paréntesis y vuelve a funcionar.
-
-2. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 escribe `[valor]="panes()"` (solo corchetes) y toca + dos veces. Debes ver: el selector en 4, pero el texto sigue en «Pides 2 panes de bono: 5000 pesos». Con un solo sentido, el padre manda el valor pero no recibe los cambios. Vuelve a `[(valor)]="panes"`.
+1. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 escribe `[valor]="panes()"` (solo corchetes) y toca + dos veces. Debes ver: el selector en 4, pero el texto sigue en «Pides 2 panes de bono: 5000 pesos». Con un solo sentido, el padre manda el valor pero no recibe los cambios. Vuelve a `[(valor)]="panes"`.
 
 **Si no ves eso:** el selector cambia pero el párrafo de App no → escribiste `[valor]="panes()"`, solo con corchetes; para que el dato vuelva al padre son corchetes y paréntesis: `[(valor)]="panes"`. La terminal dice que `update` no existe en `valor` → usaste `input(1)` en vez de `model(1)`.
 
@@ -665,8 +652,6 @@ Lo proyectado puede ser cualquier cosa: texto, botones u otros componentes.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en `tarjeta.html` borra la línea `<ng-content />` y guarda. Debes ver: la tarjeta vacía; el párrafo que escribe el padre no aparece y no sale ningún error. Vuelve a ponerla y aparece el contenido.
 
 **Si no ves eso:** el borde sale vacío y el texto no aparece → falta `<ng-content />` en `tarjeta.html`. El texto sale sin borde → `tarjeta.ts` no tiene `styleUrl: './tarjeta.css'` o la clase del `div` no es `tarjeta`.
@@ -757,12 +742,9 @@ Se agrega un pie con un hueco para lo que tenga el atributo `boton`.
 
 #### Comprueba que funciona
 
-1. Copia el `tarjeta.html` y el `app.html` del ejemplo 1 y guarda. Debes ver: «Pan de bono» arriba y «Horneado hoy» debajo, aunque en `app.html` el título está escrito al final.
-2. Copia el ejemplo 2. Debes ver: el título, luego «Horneado hoy» y abajo del todo el botón «Agregar».
+1. **Rompe y comprueba · 2 min:** en el `tarjeta.html` del ejemplo 1 cambia `select="h2"` por `select="h3"` y guarda. Debes ver: «Horneado hoy» arriba y «Pan de bono» debajo: ya nada coincide con `h3` y el título cae en el hueco general, en el orden en que lo escribió el padre. Vuelve a `h2` y el título sube.
 
-3. **Rompe y comprueba · 2 min:** en el `tarjeta.html` del ejemplo 1 cambia `select="h2"` por `select="h3"` y guarda. Debes ver: «Horneado hoy» arriba y «Pan de bono» debajo: ya nada coincide con `h3` y el título cae en el hueco general, en el orden en que lo escribió el padre. Vuelve a `h2` y el título sube.
-
-**Si no ves eso:** desaparece lo que no cumple ningún `select` → borraste el `<ng-content />` sin `select`; ese recibe todo lo que sobra. El botón no baja al pie en el paso 2 → el atributo del botón no coincide con el selector: debe decir `boton` en el botón y `[boton]`, con corchetes, en el `select`.
+**Si no ves eso:** desaparece lo que no cumple ningún `select` → borraste el `<ng-content />` sin `select`; ese recibe todo lo que sobra. El botón no baja al pie en el ejemplo 2 → el atributo del botón no coincide con el selector: debe decir `boton` en el botón y `[boton]`, con corchetes, en el `select`.
 
 ### Tema 7: viewChild() · Intermedio · 20 min
 
@@ -926,13 +908,9 @@ No sale ningún error. Con el selector oculto, `selector()` vale `undefined`, y 
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y toca «Escribir nota». Debes ver: el cursor parpadeando dentro del campo «Nota para el pedido», listo para escribir.
-2. Copia el ejemplo 2. Toca + tres veces (llega a 4) y luego «Empezar de nuevo». Debes ver: el selector vuelve a 1.
-3. Copia el ejemplo 3. Toca «Ocultar» y luego «Empezar de nuevo». Debes ver: solo los tres botones, y en la consola (F12) ningún error.
+1. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 cambia `#campo` por `#entrada`, guarda y toca «Escribir nota». Debes ver: en la consola (F12), `NG0951: Child query result is required but no value is available.` `viewChild` sigue buscando `campo`. Vuelve a `#campo`.
 
-4. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 cambia `#campo` por `#entrada`, guarda y toca «Escribir nota». Debes ver: en la consola (F12), `NG0951: Child query result is required but no value is available.` `viewChild` sigue buscando `campo`. Vuelve a `#campo`.
-
-**Si no ves eso:** en el paso 1 la consola muestra un error al tocar el botón → el nombre de `#campo` no es igual al texto de `viewChild.required('campo')`. En el paso 3 la consola marca un error al tocar «Empezar de nuevo» → falta el `?` en `this.selector()?.reiniciar()`.
+**Si no ves eso:** en el ejemplo 1 la consola muestra un error al tocar el botón → el nombre de `#campo` no es igual al texto de `viewChild.required('campo')`. En el ejemplo 3 la consola marca un error al tocar «Empezar de nuevo» → falta el `?` en `this.selector()?.reiniciar()`.
 
 ### Tema 8: El error más común: olvidar un input obligatorio · Básico · 10 min
 

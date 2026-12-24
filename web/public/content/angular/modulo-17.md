@@ -174,8 +174,6 @@ $ ng test --watch=false --include src/app/auth-interceptor.spec.ts
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** se creó una clase con `@Injectable` en vez de una constante → tu Angular CLI es muy viejo: revisa con `ng version`. El archivo quedó en otra carpeta → ejecutaste el comando dentro de una subcarpeta de `src`; hazlo desde la carpeta que tiene `angular.json`.
 
 ### Tema 3: HttpInterceptorFn y withInterceptors · Básico · 15 min
@@ -255,8 +253,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 Al tocar Ver pedidos, la consola (F12) dice `Sale GET http://localhost:4416/api/pedidos`. El componente no cambió: la petición pasó por el interceptor sola.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `withInterceptors([authInterceptor()])` (con paréntesis) y ejecuta `ng build`. Debes ver: `TS2554: Expected 2 arguments, but got 0.` La lista recibe la función, no su resultado. Vuelve a `[authInterceptor]`.
 
@@ -386,13 +382,11 @@ Así se ve después de tocar Entrar y luego Ver pedidos. Si tocas Ver pedidos an
 
 #### Comprueba que funciona
 
-1. Cambia `auth-interceptor.ts` por el del ejemplo 1 y toca «Ver pedidos». Debes ver: «1 pedido, total 7200» y en la terminal del servidor `GET /api/pedidos -> 200 Bearer espiga-123`.
-2. Crea `sesion.ts` y cambia `auth-interceptor.ts`, `app.ts` y `app.html` como en el ejemplo 2. Recarga y toca «Ver pedidos» sin entrar. Debes ver: «Error 401».
-3. Toca «Entrar» y luego «Ver pedidos». Debes ver: «1 pedido, total 7200».
+1. Toca «Entrar» y luego «Ver pedidos». Debes ver: «1 pedido, total 7200».
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia el token por `Bearer espiga-124`, guarda y toca «Ver pedidos». Debes ver: «Error 401»: el servidor solo acepta `espiga-123`. Vuelve a ponerlo bien.
+2. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia el token por `Bearer espiga-124`, guarda y toca «Ver pedidos». Debes ver: «Error 401»: el servidor solo acepta `espiga-123`. Vuelve a ponerlo bien.
 
-**Si no ves eso:** sigue el 401 con el token → el texto debe ser exactamente `Bearer espiga-123`, con un espacio después de `Bearer`. En el paso 3 sigue el 401 → el interceptor lee `inject(Sesion).token()` con paréntesis; sin ellos nunca encuentra el token.
+**Si no ves eso:** sigue el 401 con el token → el texto debe ser exactamente `Bearer espiga-123`, con un espacio después de `Bearer`. En el paso 1 sigue el 401 → el interceptor lee `inject(Sesion).token()` con paréntesis; sin ellos nunca encuentra el token.
 
 ### Tema 5: Interceptor de registro (logging) · Intermedio · 15 min
 
@@ -581,11 +575,9 @@ La consola muestra en amarillo `Lenta: http://localhost:4416/api/productos?esper
 
 #### Comprueba que funciona
 
-1. Crea `registro-interceptor.ts` y cambia `app.config.ts` como en el ejemplo 1. Con la consola abierta (F12), toca «Ver pedidos». Debes ver: «1 pedido, total 7200» y en la consola una línea `GET http://localhost:4416/api/pedidos tardó … ms` (el número cambia cada vez).
-2. Cambia `registro-interceptor.ts`, `app.ts` y `app.html` por los del ejemplo 2 y toca «Productos (lento)». Debes ver: «3 productos» y en amarillo `Lenta: http://localhost:4416/api/productos?espera=1200 tardó …`.
-3. Toca «Ver pedidos». Debes ver: ninguna línea nueva en la consola, porque esa petición es rápida.
+1. Toca «Ver pedidos». Debes ver: ninguna línea nueva en la consola, porque esa petición es rápida.
 
-**Si no ves eso:** sale «Error 401» en el paso 1 → `auth-interceptor.ts` no es el del ejemplo 1 del tema 4, o falta `authInterceptor` en la lista. El aviso amarillo no aparece → el filtro de la consola oculta las advertencias: activa «Warnings».
+**Si no ves eso:** sale «Error 401» en el ejemplo 1 → `auth-interceptor.ts` no es el del ejemplo 1 del tema 4, o falta `authInterceptor` en la lista. El aviso amarillo no aparece → el filtro de la consola oculta las advertencias: activa «Warnings».
 
 ### Tema 6: Errores centralizados: catchError y el status 401 · Intermedio · 20 min
 
@@ -742,8 +734,6 @@ Así se ve después de tocar Ver pedidos. Cualquier página que haga una petici�
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra la línea `return throwError(() => error);` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type '(error: HttpErrorResponse) => void' is not assignable…` `catchError` exige devolver algo. Vuelve a ponerla.
 
 **Si no ves eso:** la página no muestra «Error 401» → falta `return throwError(() => error)` al final del `catchError`: sin él, el error no llega al componente. Sale «1 pedido, total 7200» → en `app.config.ts` quedó `authInterceptor`; en este tema la lista solo tiene `erroresInterceptor`.
@@ -843,8 +833,6 @@ Después de tocar «Ver pedidos»:
 La consola (F12) muestra seis líneas, en este orden: `1 registro: ida`, `2 auth: ida`, `3 errores: ida`, `3 errores: vuelta`, `2 auth: vuelta`, `1 registro: vuelta`. De ida siguen la lista; de vuelta, al revés.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** el orden de ida es otro → revisa el orden dentro de `withInterceptors([...])`: debe ser registro, auth, errores. Faltan líneas → uno de los tres archivos no se guardó o no está en la lista.
 

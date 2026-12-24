@@ -99,8 +99,6 @@ Los pedidos viven en el puerto 8081 y los conductores en el 8082: son dos progra
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `ls src/main/java/co/reparto/api`. Debes ver: entre otras, las carpetas `conductor`, `pedido` y `facturacion`.
 
 **Si no ves eso:** si `./gradlew` dice `Permission denied`, dale permiso con `chmod +x gradlew`. Si no encuentra la carpeta `src`, no estás dentro de `reparto-api`: entra con `cd reparto-api`.
@@ -268,8 +266,6 @@ Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `priva
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. En `reparto-api`, ejecuta el comando `unzip -l … | grep -c '\.class$'` del ejemplo 1. Debes ver: `56`.
 
 **Si no ves eso:** si `unzip` dice que no encuentra el archivo, primero corre `./gradlew bootJar`. Si `grep` no muestra nada, revisa que copiaste las comillas simples y que estás en `reparto-api`.
@@ -348,8 +344,6 @@ Estados de un conductor: [DISPONIBLE, EN_RUTA, DESCANSANDO]
 Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría a la otra. Separados, cada contexto nombra sus cosas a su manera.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si sale `error: unnamed classes are a preview feature and are disabled by default.`, tu Java es el 21 o anterior: revisa `java -version` y usa el JDK 25. Si sale `file not found`, estás en otra carpeta: usa `ls` para ver dónde guardaste el archivo.
 
@@ -456,8 +450,6 @@ BUILD SUCCESSFUL in 6s
 Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los capítulos 3 y 5.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 
@@ -664,8 +656,6 @@ $ curl -s localhost:8081/pedidos
 Cada pedido recibe su número y queda en estado `CREADO`. Si reinicias el servicio, la lista vuelve a estar vacía: está en memoria.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. En otra terminal, ejecuta `curl -s localhost:8081/actuator/health`. Debes ver: `{"groups":["liveness","readiness"],"status":"UP"}`.
 
@@ -943,8 +933,6 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8082/pedidos
 Cada servicio solo responde lo suyo: `pedidos-service` no sabe de `/conductores` y `conductores-service` da 404 en `/pedidos`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Arranca los dos servicios en dos terminales. Debes ver: `Tomcat started on port 8081` en una y `Tomcat started on port 8082` en la otra.
 

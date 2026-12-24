@@ -142,13 +142,9 @@ Se reinicia bien, pero un computed no se puede cambiar: no tiene `update`. Con `
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Elegido: Pan de bono». Toca «Elegir mantecada»: «Elegido: Mantecada». Toca «Se acabó el pan de bono». Debes ver: «Elegido: Almojábana».
-2. Copia el `app.ts` del ejemplo 2, recarga y toca los dos botones en el mismo orden. Debes ver: «Elegido: Mantecada»: la elección se conservó.
-3. Copia el ejemplo 3 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'update' does not exist on type 'Signal<number>'.`
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `linkedSignal(this.productos()[0])` (sin `() =>`) y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` `linkedSignal` necesita una función para poder recalcular. Vuelve a `() => this.productos()[0]`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `linkedSignal(this.productos()[0])` (sin `() =>`) y ejecuta `ng build`. Debes ver: `TS2769: No overload matches this call.` `linkedSignal` necesita una función para poder recalcular. Vuelve a `() => this.productos()[0]`.
-
-**Si no ves eso:** la terminal dice que no encuentra `linkedSignal` → falta en el `import` de `@angular/core`. En el paso 2 la terminal marca un error en `anterior.value` → olvidaste `anterior &&` al comienzo; la primera vez `anterior` es `undefined`.
+**Si no ves eso:** la terminal dice que no encuentra `linkedSignal` → falta en el `import` de `@angular/core`. En el ejemplo 2 la terminal marca un error en `anterior.value` → olvidaste `anterior &&` al comienzo; la primera vez `anterior` es `undefined`.
 
 ### Tema 2: untracked() · Intermedio · 10 min
 
@@ -244,12 +240,9 @@ Pero la consola tiene tres líneas: `Pedido: 1 panes para Ana`, `Pedido: 2 panes
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y abre la consola con F12. Toca «Uno más», «Cliente Luis» y otra vez «Uno más». Debes ver: cuatro líneas, entre ellas `Pedido: 2 panes para Luis`, la que disparó el cambio de cliente.
-2. Copia el `app.ts` del ejemplo 2, recarga y repite los tres clics. Debes ver: solo tres líneas, `Pedido: 1 panes para Ana`, `Pedido: 2 panes para Ana` y `Pedido: 3 panes para Luis`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `untracked(this.cliente())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'string' is not assignable to parameter of type '() => unknown'.` Vuelve a `untracked(this.cliente)`.
 
-3. **Rompe y comprueba · 2 min:** en el ejemplo 2 escribe `untracked(this.cliente())` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'string' is not assignable to parameter of type '() => unknown'.` Vuelve a `untracked(this.cliente)`.
-
-**Si no ves eso:** en el paso 2 siguen saliendo cuatro líneas → la línea todavía dice `${this.cliente()}`; cámbiala por `${untracked(this.cliente)}`, que pasa el signal sin llamarlo. Ves líneas de antes del cambio → la consola conservó lo anterior; recarga con F5 antes de los tres clics.
+**Si no ves eso:** en el ejemplo 2 siguen saliendo cuatro líneas → la línea todavía dice `${this.cliente()}`; cámbiala por `${untracked(this.cliente)}`, que pasa el signal sin llamarlo. Ves líneas de antes del cambio → la consola conservó lo anterior; recarga con F5 antes de los tres clics.
 
 ### Tema 3: afterRenderEffect() · Avanzado · 15 min
 
@@ -362,12 +355,9 @@ La primera línea solo lee el carrito, para que el efecto corra cada vez que cam
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1, abre la consola y toca «Agregar» dos veces. Debes ver: `0 en el carrito, 0 en la lista`, `1 en el carrito, 1 en la lista` y `2 en el carrito, 2 en la lista`.
-2. Copia el `app.ts` del ejemplo 2 y toca «Agregar» tres veces. Debes ver: tres «Pan de bono» en la lista; con muchos productos, la página baja sola hasta el último.
+1. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#lista` del `<ul>` y abre la página. Debes ver: en la consola, `NG0951`, y la lista no se dibuja. Vuelve a poner `#lista`.
 
-3. **Rompe y comprueba · 2 min:** en el `app.html` del ejemplo 1 quita `#lista` del `<ul>` y abre la página. Debes ver: en la consola, `NG0951`, y la lista no se dibuja. Vuelve a poner `#lista`.
-
-**Si no ves eso:** la consola muestra un error al abrir sobre una consulta obligatoria sin valor → el `#lista` no está en la `<ul>` o tiene otro nombre que el de `viewChild.required('lista')`. En el paso 2 la página no baja nunca → falta la línea `this.carrito();`; sin ella el efecto no vigila el carrito.
+**Si no ves eso:** la consola muestra un error al abrir sobre una consulta obligatoria sin valor → el `#lista` no está en la `<ul>` o tiene otro nombre que el de `viewChild.required('lista')`. En el ejemplo 2 la página no baja nunca → falta la línea `this.carrito();`; sin ella el efecto no vigila el carrito.
 
 ### Tema 4: resource() · Intermedio · 20 min
 
@@ -515,8 +505,6 @@ $ ng build
 Se arregla cambiando las tres palabras `request` por `params`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia la dirección a `` `/productos/${params}.jsn` `` y abre la página. Debes ver: la página sin el producto y, en la consola, `404 (File not found)`. El archivo no existe con esa extensión. Vuelve a `.json`.
 
@@ -718,13 +706,9 @@ Para ver la carga lenta en tu computador:
 
 #### Comprueba que funciona
 
-1. Copia el ejemplo 1 y guarda. Debes ver: «Estado: resolved / cargando: false» y «Pan de bono: 2500».
-2. Copia el ejemplo 2 y toca «Arepa». Debes ver: «Estado: error / cargando: false» y «Error: No existe arepa».
-3. Copia el ejemplo 3 y recarga. Debes ver: «Estado: idle / cargando: false» y ningún producto. En F12 → **Network**, pon «Slow 4G» y toca «Mantecada»: verás `loading` un momento y luego `resolved`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 3 cambia `this.id() || undefined` por `this.id()` y abre la página. Debes ver: «Estado: error» y un `404` en la consola, en vez de `idle`: se pidió `/productos/.json`. Vuelve a poner `|| undefined`.
 
-4. **Rompe y comprueba · 2 min:** en el ejemplo 3 cambia `this.id() || undefined` por `this.id()` y abre la página. Debes ver: «Estado: error» y un `404` en la consola, en vez de `idle`: se pidió `/productos/.json`. Vuelve a poner `|| undefined`.
-
-**Si no ves eso:** en el paso 2 sale «Error:» con un mensaje sobre JSON en vez de «No existe arepa» → falta el `if (!respuesta.ok) { throw … }` del loader; sin él, falla al leer la página de Angular como JSON. En el paso 3 el estado no es `idle` → falta `|| undefined` en `params`, o el `id` no empieza vacío: `signal('')`.
+**Si no ves eso:** en el ejemplo 2 sale «Error:» con un mensaje sobre JSON en vez de «No existe arepa» → falta el `if (!respuesta.ok) { throw … }` del loader; sin él, falla al leer la página de Angular como JSON. En el ejemplo 3 el estado no es `idle` → falta `|| undefined` en `params`, o el `id` no empieza vacío: `signal('')`.
 
 ### Tema 6: asReadonly() · Intermedio · 10 min
 
@@ -873,13 +857,9 @@ Todo cambio pasa por un método de `Carrito`.
 
 #### Comprueba que funciona
 
-1. Crea `src/app/carrito.ts` y copia los tres archivos del ejemplo 1. Toca «Agregar almojábana» dos veces. Debes ver: «Productos: 2» y «Almojábana, Almojábana».
-2. Agrega el botón del ejemplo 2 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2339: Property 'set' does not exist on type 'Signal<string[]>'.`
-3. Copia el ejemplo 3, agrega dos almojábanas y toca «Vaciar». Debes ver: «Productos: 0» y la lista vacía.
+1. **Rompe y comprueba · 2 min:** en el `carrito.ts` del ejemplo 2 cambia `lista = this.items.asReadonly();` por `lista = this.items;` y ejecuta `ng build`. Debes ver: compila sin errores, y al tocar «Vaciar» el carrito queda en 0 desde afuera. Sin `asReadonly`, el error del ejemplo 2 desaparece y cualquiera puede cambiar la lista. Vuelve a ponerlo.
 
-4. **Rompe y comprueba · 2 min:** en el `carrito.ts` del ejemplo 2 cambia `lista = this.items.asReadonly();` por `lista = this.items;` y ejecuta `ng build`. Debes ver: compila sin errores, y al tocar «Vaciar» el carrito queda en 0 desde afuera. Sin `asReadonly`, el error del ejemplo 2 desaparece y cualquiera puede cambiar la lista. Vuelve a ponerlo.
-
-**Si no ves eso:** en el paso 2 compila sin error → `lista` no tiene `.asReadonly()`; debe ser `lista = this.items.asReadonly();`. La terminal dice que `items` es privado → el HTML usa `carrito.items`; desde afuera se lee `carrito.lista()`.
+**Si no ves eso:** en el ejemplo 2 compila sin error → `lista` no tiene `.asReadonly()`; debe ser `lista = this.items.asReadonly();`. La terminal dice que `items` es privado → el HTML usa `carrito.items`; desde afuera se lee `carrito.lista()`.
 
 ### Tema 7: El error más común: leer value() con el resource en error · Básico · 10 min
 

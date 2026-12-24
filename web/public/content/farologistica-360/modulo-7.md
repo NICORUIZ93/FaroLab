@@ -244,8 +244,6 @@ uid=999(app) gid=999(app) groups=999(app)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta la secuencia completa de arranque en `projects/farologistica-360` y verifica con `docker compose exec pedidos-service id` que el proceso corre como usuario `app`.
 2. Confirma que `evidence-worker` reutiliza el mismo artefacto de `pedidos-service` desactivando el servidor web con `SPRING_MAIN_WEB_APPLICATION_TYPE=none`.
 
@@ -299,8 +297,6 @@ AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 \
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Si alguna vez limpias todo con `down -v`, vuelve a ejecutar `bash scripts/bootstrap-cloud-local.sh` porque el volumen nuevo de Floci arranca vacío.
 

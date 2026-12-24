@@ -85,8 +85,6 @@ CAF-001 -> stock restante: 7
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Intenta llamar `cafe.descontarStock(20)` y comprueba que el programa detiene la operación con `IllegalArgumentException`.
 2. **Si no ves eso:** recuerda que solo la clase que coincide con el nombre del archivo (`DemoProducto`) puede llevar `public`.
 
@@ -147,8 +145,6 @@ Subtotal (centavos): 2980
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Prueba crear `new LineaPedido("CAF-001", 0, 1490L)` y comprueba que el constructor compacto lanza `IllegalArgumentException`.
 2. **Si no ves eso:** verifica que tu compilador es JDK 16 o superior (`javac --version`, idealmente JDK 25).
@@ -226,8 +222,6 @@ VIP 15%: 8500
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** revisa que `DescuentoPorcentaje` usa `implements ReglaDescuento` y que `aplicar` es `public`.
 
 ---
@@ -293,8 +287,6 @@ Transferencia Nequi ref TX-901
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Borra temporalmente la línea `case Transferencia tr -> ...` y compila: verás el error real `the switch expression does not cover all possible input values`.
 2. **Si no ves eso:** asegúrate de no haber agregado una rama `default` que oculte el chequeo de exhaustividad.
 
@@ -353,8 +345,6 @@ Tarjeta 3 cuotas: 2000
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que usas Java 21+ (en Java 25 incluso puedes usar `_` en lugar de `String f` si no usas la variable).
 
@@ -421,8 +411,6 @@ ENTREGADO -> cancelable=false, reembolso=false
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que pusiste `;` al final de la lista de constantes (`ENTREGADO(false, false);`) antes de declarar los campos.
 
@@ -546,8 +534,6 @@ Campos declarados en Resumen: 1
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Verifica con reflexión (`getDeclaredFields()`) qué ocurre si quitas la palabra `static` de `class Resumen`.
 2. **Si no ves eso:** revisa que `Resumen` recibe `this.id` como parámetro explícito en su constructor.

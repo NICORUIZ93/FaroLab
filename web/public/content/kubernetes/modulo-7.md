@@ -229,8 +229,6 @@ Pod nuevo, mismo PVC, mismos datos.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea un segundo PVC `aurora-fotos` de 2Gi y un Pod que monte los dos PVC en carpetas distintas.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si pides una StorageClass que no existe. Agrega `storageClassName: ssd-rapido` a un PVC nuevo: se queda `Pending` para siempre, y `kubectl describe pvc` dice `storageclass.storage.k8s.io "ssd-rapido" not found`. Nadie lo atenderá.
 

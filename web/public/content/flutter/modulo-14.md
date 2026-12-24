@@ -175,8 +175,6 @@ No issues found! (ran in 2.3s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** agrega un `Future<void>.delayed(Duration.zero);` sin `await` dentro de una función en un archivo temporal y observa el error inmediato por `unawaited_futures`.
 
 ---
@@ -287,8 +285,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m14_i18n_tes
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome`, modifica una cadena en `lib/l10n/app_es.arb` (o alterna `locale` a `'en'`) y presiona **`r` (Hot Reload)** para ver el cambio de idioma instantáneo sin perder pantalla.
 2. **Rompe y comprueba · 2 min:** cambia `"@@locale": "en"` en `lib/l10n/app_en.arb` por `"fr"` y confirma cómo `aurora_m14_i18n_test.dart` atrapa de inmediato el desajuste de idioma.

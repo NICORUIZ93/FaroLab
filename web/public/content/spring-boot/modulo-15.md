@@ -171,8 +171,6 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Manda la consulta `{ pedidos { id cliente } }`. Debes ver: `{"errors":[{"message":"The field at path '/pedidos' was declared as a non null type` …: el campo existe, pero nadie lo responde todavía.
 
 **Si no ves eso:** sigue el `404` → el archivo no está en `src/main/resources/graphql` o su extensión no es `.graphqls` (con `s` al final). El log no muestra el reporte → no reiniciaste después de crear el esquema.
@@ -506,8 +504,6 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** `conductor` llega en `null` y el reporte de inspección lista `conductor` como campo sin mapear → falta `typeName = "Pedido"` en `@SchemaMapping`, o el método no se llama `conductor`. Falla la validación del campo → no agregaste `conductor: Conductor` al tipo `Pedido` en el esquema.
 
 ### Tema 5: @MutationMapping · Intermedio · 15 min
@@ -640,8 +636,6 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega `type Mutation` y el `input` al esquema, guarda `CrearPedidoEntrada` y el método `@MutationMapping`, reinicia y manda la mutación de Pedro Gil. Debes ver: `{"data":{"crearPedido":{"id":"4","cliente":"Pedro Gil","conductor":null}}}`.
 
 **Si no ves eso:** la mutación falla con un error de comillas → en la terminal, las comillas del texto van escapadas (`\"Pedro Gil\"`); cópiala igual o usa la versión con `variables`. `crearPedido` no responde → el nombre del record no coincide con el del `input` del esquema (`CrearPedidoEntrada`) o falta `@Argument` en el parámetro `entrada`.
@@ -766,8 +760,6 @@ $ ./gradlew bootRun
 La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, `[10, 20]`. El `Map` dice qué conductor le toca a cada pedido; los pedidos sin conductor simplemente no van en el mapa y quedan en `null`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
 
@@ -908,8 +900,6 @@ $ curl -s localhost:8080/graphql -H 'Content-Type: application/json' -d '{"query
 El reporte queda vacío y la consulta trae el teléfono. Regla: cada campo del esquema necesita quién lo responda (un campo del record o un método), y lee el reporte **GraphQL schema inspection** cada vez que cambies el esquema.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `telefono: String!` al tipo `Conductor` del esquema y reinicia. Debes ver: en el log, `Unmapped fields: {Conductor=[telefono]}`.
 2. Agrega `telefono` al record y al repositorio, reinicia y repite la consulta. Debes ver: `Unmapped fields: {}` en el log y `"conductor":{"nombre":"Jorge Díaz","telefono":"3001234567"}`.

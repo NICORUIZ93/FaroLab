@@ -464,8 +464,6 @@ Las reglas programadas quedan registradas con su expresión. Se usan para tareas
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Modifica el evento (cambia el `total` a 50) y comprueba que el resultado pasa a `false`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si el patrón no es un JSON válido (por ejemplo, con una coma de más). `test-event-pattern` lo rechaza con `InvalidEventPatternException`. Por eso conviene probar siempre el patrón antes de crear la regla.
 

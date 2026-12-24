@@ -133,8 +133,6 @@ FailedScheduling: 0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 n
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `kubectl logs -n obs deployment/podinfo -f` y, en otra terminal, haz peticiones a la aplicación; sal con Ctrl+C.
 2. **Rompe y comprueba · 2 min:** predice qué devuelve `kubectl logs` de un Pod que se borró. Bórralo y pídeselos: `NotFound`. Los registros se van con el Pod; en producción se envían antes a un sistema central (Loki, Elasticsearch o el de tu nube).
 
@@ -365,8 +363,6 @@ endpoints listos: true
 La aplicación estaba bien: el fallo era una letra en el selector.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `kubectl describe pod -n obs $pod` y busca en la sección `Last State` lo mismo que dio el `jsonpath`.
 2. **Rompe y comprueba · 2 min:** predice qué estado muestra un contenedor que excede su límite de memoria. Crea uno con `limits.memory: 16Mi` que reserve más (por ejemplo `tail /dev/zero`): `lastState.terminated.reason` dice `OOMKilled` y el código de salida es 137.

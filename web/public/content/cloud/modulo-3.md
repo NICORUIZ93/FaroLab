@@ -249,8 +249,6 @@ ampliado
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Crea una cola con `VisibilityTimeout=2`, envía un mensaje y demuestra que reaparece sin borrarlo.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si envías 11 entradas en un lote. SQS limita a 10 entradas: la llamada falla con `TooManyEntriesInBatchRequest`. Divide en lotes de 10.
 
@@ -350,8 +348,6 @@ venenoso
 La cola principal quedó vacía y el mensaje está en `ordenes-dlq`, intacto. Desde allí puedes inspeccionarlo con calma.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Envía un mensaje, recíbelo tres veces sin borrarlo y confirma que acaba en la DLQ.
 2. **Rompe y comprueba · 2 min:** predice qué pasa si ahora recibes **y borras** el mensaje en el primer intento. Nunca llega a la DLQ: la DLQ solo recibe mensajes que **fallan** (se reciben sin borrar). Un consumidor que procesa bien jamás la llena.

@@ -131,8 +131,8 @@ El cliente nunca supo las IP de los Pods: usó el **nombre** del Service, y kube
 #### Comprueba que funciona
 
 1. Borra un Pod de `aurora-api` y mira el EndpointSlice: la IP vieja desaparece y aparece la del Pod nuevo, sin que el Service cambie.
-2. Escala a 5 réplicas y repite el ejemplo 3 con 20 peticiones.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si el Service apunta a un puerto equivocado. Cambia `targetPort: http` por `targetPort: 9999`, aplica y repite el ejemplo 3: `wget` falla con `Connection refused`, porque el tráfico llega a un puerto donde no escucha nadie. Restaura `http`.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si el Service apunta a un puerto equivocado. Cambia `targetPort: http` por `targetPort: 9999`, aplica y repite el ejemplo 3: `wget` falla con `Connection refused`, porque el tráfico llega a un puerto donde no escucha nadie. Restaura `http`.
 
 **Si no ves eso:** si el cliente dice `bad address 'aurora-api'`, el DNS del clúster no responde: revisa que `coredns` esté `Running` en `kube-system` (capítulo 0).
 
@@ -235,8 +235,8 @@ IP devueltas por el Service normal: 1
 #### Comprueba que funciona
 
 1. Desde el Pod `dns`, resuelve `kubernetes.default`: es el Service de la propia API del clúster.
-2. Escala `aurora-api` a 5 y repite el ejemplo 3: el headless devuelve 5 IP.
-3. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el namespace. Desde `dns`, ejecuta `nslookup pasarela.pago`: responde `NXDOMAIN` (el nombre no existe). Un error de una letra en el nombre de un Service es uno de los fallos más comunes entre microservicios.
+
+2. **Rompe y comprueba · 2 min:** predice qué pasa si escribes mal el namespace. Desde `dns`, ejecuta `nslookup pasarela.pago`: responde `NXDOMAIN` (el nombre no existe). Un error de una letra en el nombre de un Service es uno de los fallos más comunes entre microservicios.
 
 **Si no ves eso:** si `nslookup` tarda mucho y falla con `connection timed out`, CoreDNS no responde: `kubectl logs -n kube-system -l k8s-app=kube-dns`.
 
@@ -355,8 +355,6 @@ Puerto: 8081
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre `http://localhost:30080` (Docker Desktop) o `http://<IP del nodo>:30080` en el navegador y recarga varias veces: cambia el `Hostname`.
 2. **Rompe y comprueba · 2 min:** predice qué pasa con un `nodePort` fuera del rango. Pon `nodePort: 8080` y aplica: la API lo rechaza (`provided port is not in the valid range. The range of valid ports is 30000-32767`).
@@ -609,9 +607,7 @@ Todas las peticiones de esa IP van a un Pod. Si tus usuarios llegan a través de
 
 #### Comprueba que funciona
 
-1. Ejecuta el ejemplo 1. Con una conexión debe responder un solo Pod.
-2. Ejecuta el ejemplo 2. Deben responder los tres.
-3. **Rompe y comprueba · 3 min:** predice qué pasa al escalar. Aplica `reparto.yaml` otra vez, sube a 6 réplicas con `kubectl scale deployment reparto --replicas=6` y repite la prueba de una sola conexión. Sigue respondiendo **un** Pod: agregar réplicas no arregla este problema.
+1. **Rompe y comprueba · 3 min:** predice qué pasa al escalar. Aplica `reparto.yaml` otra vez, sube a 6 réplicas con `kubectl scale deployment reparto --replicas=6` y repite la prueba de una sola conexión. Sigue respondiendo **un** Pod: agregar réplicas no arregla este problema.
 
 **Si no ves eso:** si el ejemplo 2 no responde, tu clúster no trae Traefik (kind y Docker Desktop no lo incluyen): instálalo como en el capítulo 10.
 

@@ -124,9 +124,9 @@ El servidor ya no es Tomcat sino **Netty**, un servidor que no bloquea hilos. Re
 
 #### Comprueba que funciona
 
-1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista su carpeta. Debes ver: `build.gradle.kts`, `gradlew` y `src`.
-2. Ejecuta `./gradlew bootRun`. Debes ver: `Netty started on port 8080 (http)` (no `Tomcat started`) y `Started RepartoApiApplication`.
-3. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 404 Not Found` y un JSON con `"requestId"`.
+1. Ejecuta `./gradlew bootRun`. Debes ver: `Netty started on port 8080 (http)` (no `Tomcat started`) y `Started RepartoApiApplication`.
+
+2. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 404 Not Found` y un JSON con `"requestId"`.
 
 **Si no ves eso:** el log dice `Tomcat started` → estás en el proyecto del capítulo 12 o pediste `web` en vez de `webflux`; genera otra vez. Sale «Port 8080 was already in use» → el proyecto viejo sigue corriendo en otra terminal; detenlo con `Ctrl+C`.
 
@@ -285,8 +285,6 @@ BUILD SUCCESSFUL in 9s
 La segunda prueba muestra que un error también es una señal: después de `5000`, dividir entre 0 termina el `Flux` con `ArithmeticException`, y ya no llegan más valores.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Reemplázala por la del Ejemplo 2 y ejecuta otra vez. Debes ver: primero `Todavía no pasa nada: nadie se ha suscrito`, luego `Tarifa: 9000`, `Tarifa: 15000`, `Tarifa: 7000`, y ninguna tarifa para el pedido de `51 kg`.
 2. Reemplázala por la del Ejemplo 3 y ejecuta otra vez. Debes ver: `unErrorTambienEsUnaSenal() PASSED` y `operadores() PASSED`.
@@ -490,8 +488,6 @@ data: Pedido 1: ENTREGADO
 Los tres eventos llegaron uno por segundo por la misma conexión (cada uno empieza con `data:`, el formato **Server-Sent Events**). `Flux.interval` emite 0, 1, 2… y `take(3)` termina después del tercero.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Borra `MonoFluxTest.java`, guarda `Pedido` y `PedidoController`, reinicia y ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","pesoKg":2}`.
 2. Agrega `switchIfEmpty` y `spring.webflux.problemdetails.enabled=true`, reinicia y repite. Debes ver: `HTTP/1.1 404 Not Found` y `{"detail":"No existe el pedido 9","status":404,"title":"Not Found"}`.
@@ -737,8 +733,6 @@ Igual tarda 1 segundo, pero ahora la respuesta es un mensaje claro en vez de un 
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega la demora y el `timeout`, reinicia y ejecuta `curl -s "localhost:8080/cotizacion?pesoKg=30"`. Debes ver: `"status":500` en un segundo, y en el log `java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 1000ms`.
 2. Agrega `onErrorResume`, reinicia y repite. Debes ver: `El servicio de tarifas no respondió a tiempo; intenta más tarde`.
 
@@ -953,8 +947,6 @@ El JSON no trae `id`, así que `save` hace un `insert` y la base le pone el 3 (`
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega el `@PostMapping`, reinicia y manda el pedido de Marta Ríos. Debes ver: `HTTP/1.1 201 Created` y `{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","pesoKg":3}`.
 
 **Si no ves eso:** `pesoKg` sale en `0` → la columna se llama distinto; en `schema.sql` debe ser `peso_kg`. El `POST` falla al guardar → el JSON trae un `id`, y `save` intenta actualizar en vez de insertar; quítalo del JSON.
@@ -1151,8 +1143,6 @@ Luis Peña paga $15000
 Regla para recordar: si la función devuelve un valor normal, usa `map`; si devuelve un `Mono` o un `Flux`, usa `flatMap`. Nunca `block()` dentro de un controlador reactivo.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `/pedidos/{id}/tarifa` con `block()`, reinicia y ejecuta `curl -s localhost:8080/pedidos/1/tarifa`. Debes ver: `"status":500` y en el log `block()/blockFirst()/blockLast() are blocking, which is not supported in thread reactor-http-`.
 2. Cámbialo por la versión con `flatMap`, reinicia y repite. Debes ver: `Ana Gómez paga $9000`.

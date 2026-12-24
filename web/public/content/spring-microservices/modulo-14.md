@@ -37,8 +37,6 @@ mkdir -p docs/adr && ls -1 docs/adr
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Confirma que la carpeta no está en `.gitignore` con `git check-ignore docs/adr` (no debe imprimir nada).
 2. **Si no ves eso:** revisa que estás en la raíz del repositorio con `git rev-parse --show-toplevel`.
 
@@ -86,8 +84,6 @@ cat docs/adr/0001-database-per-service.md
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.
 2. **Si no ves eso:** revisa que el archivo termina en `.md` y usa el patrón `NNNN-titulo-en-kebab-case.md`.
 
@@ -134,8 +130,6 @@ cat docs/adr/0001-database-per-service.md
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Comprueba que ambos archivos siguen existiendo: reemplazar nunca significa borrar.
 2. **Si no ves eso:** verifica que el ADR nuevo menciona explícitamente a cuál reemplaza.

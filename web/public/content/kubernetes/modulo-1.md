@@ -232,8 +232,6 @@ Inventario: 3 productos
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** predice qué pasa si pides más memoria de la que hay. Crea un Pod con `resources: {requests: {memory: "500Gi"}}` en su contenedor: se queda en `Pending` y `kubectl describe` dice `Insufficient memory` (el scheduler no encuentra nodo). Bórralo.
 
 **Si no ves eso:** si el ejemplo 1 muestra `Error` en lugar de `CrashLoopBackOff`, el kubelet está entre dos intentos; espera unos segundos y repite el `get`.

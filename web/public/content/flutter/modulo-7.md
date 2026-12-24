@@ -397,8 +397,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m7_offline_t
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d macos` (escritorio nativo con SQLite real), guarda una preferencia en `PreferenciasRepo`, pulsa **`R` (Hot Restart)** en consola y comprueba que el valor persiste tras reiniciar.
 2. **Rompe y comprueba · 2 min:** borra el `where: 'id = ?'` antes del `dio.post` en `ColaOfflineSync` y confirma con la prueba `503` cómo desaparece erróneamente la fila local sin haber llegado al backend.
 

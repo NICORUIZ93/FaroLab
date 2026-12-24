@@ -155,8 +155,6 @@ No issues found! (ran in 1.3s)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Rompe y comprueba · 2 min:** invierte el orden en un entorno de prueba resolviendo `sl<FlavorConfig>()` antes de registrarlo para observar el mensaje explícito `Object/factory with type FlavorConfig is not registered inside GetIt`.
 
 ---
@@ -217,8 +215,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_flavors_
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** duplica la línea `sl.registerSingleton<FlavorConfig>(...)` sin llamar a `await sl.reset()` y comprueba cómo `GetIt` protege el registro duplicado con `ArgumentError`.
 

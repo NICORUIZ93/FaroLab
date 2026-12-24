@@ -158,8 +158,6 @@ El compilador **no avisó**: `!` lo desactiva. En la calle, esto es una aplicaci
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: usa `envio.telefono!` con el primer envío (sin teléfono). Debes ver: `Unexpectedly found nil while unwrapping an Optional value`. Devuelve `??`.
 
 **Si no ves eso:** `swift: command not found` → instala Xcode o las Herramientas de Línea de Comandos. `error: ... is not a valid executable`→ revisa que `Package.swift` apunte a `path: "Sources"` y que `main.swift` esté dentro. `typed throws` no compila → necesitas Swift 6 o posterior.
@@ -250,8 +248,6 @@ error: cannot assign to property: 'fija' is a 'let' constant
 (`NO_COLOR=1` apaga los colores del compilador para poder filtrar su texto con `grep`.) La `struct` constante no se puede modificar: todo su contenido queda congelado. El camión sí se modifica aunque esté en un `let`, porque el `let` solo impide apuntar a otro camión.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia la `struct` por `class` (con un `init`). Debes ver: que `original` y `copia` ahora cambian juntos.
 2. Rompe y comprueba: el ejemplo 2 con `let fija`. Debes ver: `cannot assign to property: 'fija' is a 'let' constant`. Quita la línea de `fija.ciudad`.
@@ -358,8 +354,6 @@ El compilador marcó el `switch` de `resumen` como incompleto: no se puede olvid
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Cambia `.fallido(motivo:intentos:)` por `.fallido(motivo: "x")`. Debes ver: error de compilación por falta del segundo valor.
 2. Rompe y comprueba: agrega el caso `devuelto` sin tratarlo en el `switch`. Debes ver: `switch must be exhaustive`. Restaura.
 
@@ -460,8 +454,6 @@ Una lista de enteros (`[Int]`) no se puede comparar con `>`, así que el compila
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Rompe y comprueba: usa como clave `{ [$0.pesoGramos] }`. Debes ver: `requires that '[Int]' conform to 'Comparable'`. Restaura.
 
 **Si no ves eso:** `cannot convert value ... to closure result type` → la closure de `mayorPor` debe devolver un valor comparable. `$0` no se reconoce → la closure va **fuera** de los paréntesis (cola de la llamada) o entre llaves bien cerradas.
@@ -558,8 +550,6 @@ restaurado
 `let otro = sello` **mueve** el sello: ya no se puede seguir usando `sello`. Para un tipo `~Copyable` asignar es transferir, no copiar.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Rompe y comprueba: quita `~Copyable` de `Sello` y vuelve a llamar dos veces a `usar()`. Debes ver: `entrega sellada con S-0042` impreso dos veces: sin la marca, el sello se puede duplicar. Devuélvela.
 

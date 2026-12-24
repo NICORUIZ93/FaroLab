@@ -595,8 +595,6 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** si `python3` no se reconoce, en Windows usa `python mensajes.py 9090` o instala Python 3. Si la entrega responde `500`, `mensajes.py` no está corriendo o lo arrancaste con otro puerto → debe ser `9090`, el mismo de la URL del adaptador.
 
 ### Tema 4: Elegir el adaptador con @Bean y una propiedad · Intermedio · 15 min
@@ -690,10 +688,9 @@ El mismo código, otro adaptador. En un servidor, la propiedad se pone en `appli
 
 #### Comprueba que funciona
 
-1. Cambia `PedidoConfig.java` por el del ejemplo 1 y arranca con `./gradlew bootRun`, sin argumentos. Crea, asigna y entrega un pedido. Debes ver: en el log, `NotificadorEnConsola ... Aviso para Ana Gómez: Tu pedido fue entregado en Calle 80 # 15-20, Bogotá`.
-2. Con `mensajes.py 9090` corriendo, apaga y arranca con `./gradlew bootRun --args='--reparto.notificaciones.url=http://localhost:9090'`. Crea, asigna y entrega otro pedido. Debes ver: el mensaje `POST /mensajes application/json {...}` en la terminal de `mensajes.py` y ningún `Aviso para` en el log.
+1. Con `mensajes.py 9090` corriendo, apaga y arranca con `./gradlew bootRun --args='--reparto.notificaciones.url=http://localhost:9090'`. Crea, asigna y entrega otro pedido. Debes ver: el mensaje `POST /mensajes application/json {...}` en la terminal de `mensajes.py` y ningún `Aviso para` en el log.
 
-**Si no ves eso:** si en el paso 2 el aviso sigue saliendo en el log, la propiedad no llegó → revisa que el nombre sea exactamente `reparto.notificaciones.url` y que esté dentro de `--args='...'`. Si en el paso 1 la aplicación no arranca, quitaste los dos puntos de `${reparto.notificaciones.url:}`.
+**Si no ves eso:** si en el paso 1 el aviso sigue saliendo en el log, la propiedad no llegó → revisa que el nombre sea exactamente `reparto.notificaciones.url` y que esté dentro de `--args='...'`. Si en el ejemplo 1 la aplicación no arranca, quitaste los dos puntos de `${reparto.notificaciones.url:}`.
 
 ### Tema 5: El error más común: el servicio de afuera está apagado · Intermedio · 15 min
 

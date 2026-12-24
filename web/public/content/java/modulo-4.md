@@ -69,8 +69,6 @@ Archivo leído en UTF-8: Café Bogotá — Pedido #1 (ñ)
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. **Si no ves eso:** verifica que pasaste `StandardCharsets.UTF_8` tanto al escribir como al leer.
 
 ---
@@ -135,8 +133,6 @@ Total CSV procesado en streaming: 3460 centavos
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Ejecuta `DemoFilesLines` y verifica la suma (`1490 + 850 + 1120 = 3460`). **Debes ver:** `Total CSV procesado en streaming: 3460 centavos`.
 2. **Si no ves eso:** revisa que `Files.lines` está dentro del paréntesis de `try (...)` para cerrar el archivo antes de borrarlo.
@@ -268,8 +264,6 @@ Hora operador Madrid: 2026-12-13T19:30:00+01:00
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Ejecuta `DemoFechas` y observa que el mismo `Instant` corresponde simultáneamente a `13:30-05:00` en Bogotá y `19:30+01:00` en Madrid. **Debes ver:** las tres líneas de salida.
 2. **Si no ves eso:** revisa que `pagoUtc` termina en `Z` para poder ser parseado por `Instant.parse(...)`.
 
@@ -330,8 +324,6 @@ Total exacto:          178.38
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Para comparar montos iguales (`10.0` vs `10.00`), usa `a.compareTo(b) == 0` en lugar de `a.equals(b)`, porque `equals` exige también la misma escala decimal.
 2. **Si no ves eso:** revisa que guardas el resultado de `base.add(iva)` en una variable porque `BigDecimal` no muta `this`.
 
@@ -384,8 +376,6 @@ CAF001 -> RECHAZADO
 ```
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Si no ves eso:** revisa que incluiste los anclajes `^` (inicio) y `$` (fin) si deseas coincidir toda la cadena.
 

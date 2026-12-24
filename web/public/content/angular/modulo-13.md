@@ -114,10 +114,7 @@ Cualquier evento de la plantilla hace revisar el componente: el número sube o b
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Toca «Sumar» tres veces. Debes ver: «Clics: 3».
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `(click)="sumar"`, guarda y toca «Sumar» tres veces. Debes ver: «Clics: 0» y ningún error. Sin paréntesis la plantilla solo nombra el método, no lo ejecuta. Vuelve a `(click)="sumar()"`.
+1. **Rompe y comprueba · 2 min:** en el ejemplo 1 quita los paréntesis: `(click)="sumar"`, guarda y toca «Sumar» tres veces. Debes ver: «Clics: 0» y ningún error. Sin paréntesis la plantilla solo nombra el método, no lo ejecuta. Vuelve a `(click)="sumar()"`.
 
 **Si no ves eso:** el botón no hace nada → el nombre en `(click)="sumar()"` no coincide con el método de la clase (mayúsculas incluidas). Sale «Clics:» sin número → en la plantilla escribiste `{{ clic }}` u otro nombre distinto de `clics`.
 
@@ -223,8 +220,6 @@ Igual que antes: a los 2 segundos, «Cargando…»; después de tocar «Sumar»:
 Escribirlo o no da lo mismo en Angular 22.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
 
@@ -341,8 +336,6 @@ Un componente Eager se revisa cada vez que Angular revisa la página, aunque nad
 Si ves `changeDetection: ChangeDetectionStrategy.Eager` en todos los componentes de un proyecto, viene de `ng update`: al pasar de Angular 21 a 22 la agrega para que nada deje de actualizarse. En código más viejo verás `ChangeDetectionStrategy.Default`: en Angular 22 vale lo mismo que `Eager` y está marcado como obsoleto (deprecated). En código nuevo, ninguno de los dos: deja el modo por defecto y usa signals.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 2 borra la línea `changeDetection: ChangeDetectionStrategy.Eager,`, guarda, espera 2 segundos y toca «Otro botón». Debes ver: «Pedido: Cargando…» y «Otro: 1»: sin esa línea el hijo vuelve al modo por defecto (OnPush) y Angular se lo salta. Vuelve a poner la línea.
 
@@ -544,9 +537,8 @@ Sin zone.js, Angular sabe qué revisar por los eventos de la plantilla, los sign
 #### Comprueba que funciona
 
 1. Pon `provideZoneChangeDetection()` en `app.config.ts` (ejemplo 1), guarda y abre la página con la consola (F12). Debes ver: la página en blanco y en la consola `RuntimeError: NG0908: In this configuration Angular requires Zone.js`.
-2. Deja `app.config.ts` como en el ejemplo 2 (sin esa línea ni su `import`), guarda y toca «Sumar». Debes ver: «Clics: 1».
 
-**Si no ves eso:** la página no sale en blanco en el paso 1 → tu proyecto sí tiene zone.js (viene de una versión vieja): busca `zone.js` en `package.json`. Sigue en blanco en el paso 2 → quedó la línea en `providers`; también hay que quitarla de ahí, no solo del `import`.
+**Si no ves eso:** la página no sale en blanco en el paso 1 → tu proyecto sí tiene zone.js (viene de una versión vieja): busca `zone.js` en `package.json`. Sigue en blanco en el ejemplo 2 → quedó la línea en `providers`; también hay que quitarla de ahí, no solo del `import`.
 
 ### Tema 6: El error más común: la página no se actualiza · Intermedio · 15 min
 
@@ -683,8 +675,6 @@ A los 2,5 segundos:
 `markForCheck()` marca el componente para revisarlo. Funciona, pero hay que acordarse cada vez; con un signal no.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. **Rompe y comprueba · 2 min:** en el ejemplo 2 quita los paréntesis en `app.html` (`{{ mensaje }}`) y guarda. Debes ver: en la terminal el aviso `NG8109: mensaje is a function and should be invoked: mensaje()` y en la página «Pedido: [Signal (mensaje): Cargando…]». Vuelve a `{{ mensaje() }}`.
 

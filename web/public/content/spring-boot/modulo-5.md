@@ -61,8 +61,6 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Con Docker abierto, arranca el proyecto del capítulo 4 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
 2. Detén la aplicación y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` con `Failed to determine a suitable driver class`. Es el punto de partida: este capítulo lo arregla.
 
@@ -160,8 +158,6 @@ BUILD FAILED in 3s
 AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué línea. La otra prueba siguió pasando: cada prueba es independiente. Devuelve el `ASIGNADO` antes de seguir.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Cambia `ASIGNADO` por `ENTREGADO` en la línea 28 y ejecuta otra vez. Debes ver: `expected: ENTREGADO`, `but was: ASIGNADO` y `2 tests completed, 1 failed`.
 2. Devuelve `ASIGNADO` y ejecuta otra vez. Debes ver: las dos pruebas en `PASSED`.
@@ -318,8 +314,6 @@ BUILD SUCCESSFUL in 25s
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega las dependencias de prueba, guarda `TestcontainersConfiguration.java` y pon `@Import(TestcontainersConfiguration.class)` en `RepartoApiApplicationTests`. Ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** sigue fallando con un error de que no encuentra Docker → Docker Desktop está cerrado; ábrelo y repite. Sigue el `driver class` → falta el `@Import` en la prueba o `@ServiceConnection` en el método que crea el contenedor. La primera vez tarda: Docker está descargando la imagen.
@@ -413,8 +407,6 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 **Si no ves eso:** falla con `Failed to determine a suitable driver class` → a esta clase le falta `@Import(TestcontainersConfiguration.class)`. Una prueba falla porque espera el pedido número 1 → la base se comparte entre pruebas; busca el pedido por el `id` que devolvió `crear`, como en el ejemplo.
 
 ### Tema 5: @WebMvcTest con MockMvcTester · Intermedio · 25 min
@@ -497,8 +489,6 @@ BUILD SUCCESSFUL in 7s
 Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cliente es obligatorio» salen de `@Valid` y de `ManejadorDeErrores` del capítulo 2, que `@WebMvcTest` sí carga.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 **Si no ves eso:** falla con `NoSuchBeanDefinitionException` por `PedidoService` → falta el campo con `@MockitoBean`. `devuelveUnPedidoComoJson` falla con un `404` → olvidaste el `given(...)` que le dice al mock qué pedido devolver.
 
@@ -614,8 +604,6 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
 1. Agrega las dos pruebas del Ejemplo 1 a `PedidoControllerTest` y ejecuta `./gradlew test --tests '*PedidoControllerTest'`. Debes ver: `unPedidoQueNoExisteResponde404() PASSED` y `unPedidoValidoLlegaAlServicio() PASSED`.
 
 **Si no ves eso:** `unPedidoValidoLlegaAlServicio` falla en `should()` → el JSON de la prueba no coincide con el `CrearPedidoRequest` esperado (un espacio o una letra distinta en el cliente); cópialo igual. No compila `any()` → falta `import static org.mockito.ArgumentMatchers.any`.
@@ -686,8 +674,6 @@ BUILD SUCCESSFUL in 11s
 La prueba usó el PostgreSQL de Testcontainers, no una base en memoria: en el reporte de la prueba (`build/test-results`) el log dice «Database: jdbc:postgresql://localhost:32916/test … (PostgreSQL 17.12)» y que Flyway aplicó las versiones 1, 2 y 3. No hizo falta `@AutoConfigureTestDatabase`: `@DataJpaTest` usó la base que da `@ServiceConnection`.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Abre el reporte en `build/test-results` y busca la palabra `Database`. Debes ver: `jdbc:postgresql://localhost:` con un puerto, y `PostgreSQL 17.12`: la prueba usó PostgreSQL y no una base en memoria.
 
@@ -815,8 +801,6 @@ BUILD SUCCESSFUL in 18s
 Las doce pruebas pasan. Este es el proyecto con el que empieza el capítulo 6, donde llega la seguridad.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `@MockitoBean ConductorService` con su `given(...)` y ejecuta otra vez. Debes ver: `ConductorControllerTest > listaLosConductores() PASSED`.
 

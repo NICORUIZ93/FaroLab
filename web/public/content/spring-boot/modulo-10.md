@@ -88,8 +88,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Comprueba que funciona
 
-1. Guarda el `NotificacionListener.java` del ejemplo 1, reinicia con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido con `time curl …` como en el ejemplo. Debes ver: un `real` de más de 2 segundos (`real	0m2…`).
-2. Mira la terminal de `bootRun`. Debes ver: `Enviando SMS a Ana Gómez` y, 2 segundos después, `SMS desde 00000 para Ana Gómez`, las dos en el hilo `nio-8080-exec-…`.
+1. Mira la terminal de `bootRun`. Debes ver: `Enviando SMS a Ana Gómez` y, 2 segundos después, `SMS desde 00000 para Ana Gómez`, las dos en el hilo `nio-8080-exec-…`.
 
 **Si no ves eso:** si la respuesta llega enseguida, no reiniciaste la aplicación después de guardar. Si no sale ningún `SMS desde`, el listener no tiene `@TransactionalEventListener` o el pedido no se creó (mira el código HTTP de la respuesta).
 
@@ -215,8 +214,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: terminan casi al mismo tiempo, no uno 2 segundos después del otro.
 
 #### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
 
 1. Agrega `@EnableAsync` y `@Async`, reinicia y crea un pedido con `time curl …`. Debes ver: un `real` de menos de un segundo.
 2. Crea dos pedidos seguidos. Debes ver: los dos `Enviando SMS…` en hilos distintos (`task-1` y `task-2`) y los dos `SMS desde…` casi a la misma hora.
@@ -355,8 +352,7 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 
 #### Comprueba que funciona
 
-1. Con el log del ejemplo 1, crea un pedido. Debes ver: `en Thread[#…,task-1,5,main]` en la línea `Enviando SMS…`.
-2. Agrega `spring.threads.virtual.enabled: true`, reinicia y crea otro pedido. Debes ver: `en VirtualThread[#…,task-1]` en la misma línea, y el log de `PedidoService` en un hilo `tomcat-handler-…`.
+1. Agrega `spring.threads.virtual.enabled: true`, reinicia y crea otro pedido. Debes ver: `en VirtualThread[#…,task-1]` en la misma línea, y el log de `PedidoService` en un hilo `tomcat-handler-…`.
 
 **Si no ves eso:** si sigue diciendo `Thread[#…`, el bloque `threads` quedó fuera de `spring:` en `application.yml` (revisa la sangría) o no reiniciaste.
 
