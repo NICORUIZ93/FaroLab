@@ -465,6 +465,8 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 
 #### Comprueba que funciona
 
+1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y ejecuta el `for` de seis asignaciones. Debes ver: seis líneas `HTTP 500`.
+
 **Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500, `conductores-service` todavía no terminó de arrancar.
 
 ### Tema 3: Fallback · Intermedio · 20 min
@@ -795,6 +797,8 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1 -w " -> HTTP %{http_code} 
 Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx son culpa de quien pregunta, no señal de que el otro servicio esté mal.
 
 #### Comprueba que funciona
+
+1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y asigna. Debes ver: `"detail":"conductores-service no responde; intenta de nuevo en unos segundos"` y `HTTP 503`.
 
 **Si no ves eso:** si sale un 500, revisa el fallback: debe ser público, llamarse igual que en `fallbackMethod` y recibir los mismos parámetros más la excepción. Si el conductor 99 sigue dando 503, el circuito quedó abierto por las pruebas anteriores: espera 10 segundos o reinicia `pedidos-service`.
 
@@ -1539,6 +1543,8 @@ $ ./gradlew :pedidos-service:bootRun
 Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron rechazadas en menos de medio segundo, sin ocupar un hilo. El circuito sigue en `CLOSED` con cero fallas: los rechazos del Bulkhead no cuentan.
 
 #### Comprueba que funciona
+
+1. Aplica el ejemplo 1, reinicia `pedidos-service`, crea pedidos hasta tener cuatro y ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=2000'`. Debes ver: `{"modo":"lento","valor":2000}`.
 
 **Si no ves eso:** si no compila porque no encuentra `BulkheadFullException`, falta `resilience4j-bulkhead` en `build.gradle.kts`. Si las cuatro dan 200, las lanzaste una tras otra: revisa el `&` antes de `done`. Si alguna da 404, ese pedido no existe: créalo con `POST /pedidos`.
 

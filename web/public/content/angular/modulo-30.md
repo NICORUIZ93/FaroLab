@@ -738,6 +738,8 @@ Al llegar con Tab, el botón «Agregar» mostró un borde café de 3 px, separad
 
 #### Comprueba que funciona
 
+1. Guarda los archivos del ejemplo 1, haz clic en la barra de direcciones y presiona Tab varias veces. Debes ver: el foco pasa por «Inicio», «Pedido», «Agregar» y el campo Cantidad, y se salta el título y «Agregar (span)».
+
 **Si no ves eso:** el borde no cambia → pusiste la regla en `app.css`, que solo aplica a ese componente; va en `src/styles.css`. En Safari, Tab salta los enlaces → es una opción del navegador (Opción+Tab los incluye).
 
 ### Tema 8: El error más común · Básico · 10 min

@@ -154,9 +154,7 @@ Dentro de `${ }` cabe una cuenta: `cantidad * precio` se calcula antes de armar 
 
 #### Explicación
 
-Una **función** guarda unos pasos con nombre para usarlos muchas veces; recibe **parámetros** (los datos que le pasas) y devuelve un resultado. La **función flecha** es la forma corta: `(parámetros) => resultado`. En Angular aparece en casi todos los archivos.
-
-- **Retorno implícito:** si el cuerpo es una sola expresión, se devuelve sin `return`.
+Una **función** guarda unos pasos con nombre para usarlos muchas veces; recibe **parámetros** (los datos que le pasas) y devuelve un resultado. La **función flecha** es la forma corta: `(parámetros) => resultado`. En Angular aparece en casi todos los archivos. Cuando la función flecha es una sola expresión, devuelve su resultado sin escribir `return`.
 
 #### Ejemplos
 
@@ -324,9 +322,7 @@ $ node ejemplo.js
 
 #### Explicación
 
-**Destructuring** (desestructuración) saca valores de un objeto o de un arreglo y los guarda en variables, en una sola línea. Con objetos se usan llaves y el nombre de cada dato; con arreglos, corchetes y la posición.
-
-- **Renombrar (`nombre: titulo`):** guarda el valor con otro nombre de variable.
+**Destructuring** (desestructuración) saca valores de un objeto o de un arreglo y los guarda en variables, en una sola línea. Con objetos se usan llaves y el nombre de cada dato; con arreglos, corchetes y la posición. En la desestructuración, `nombre: titulo` guarda la propiedad `nombre` en una variable llamada `titulo`.
 
 #### Ejemplos
 

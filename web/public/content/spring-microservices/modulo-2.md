@@ -50,6 +50,8 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 
 #### Comprueba que funciona
 
+1. Arranca los dos servicios del capítulo 1 y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
+
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, faltó `docker compose up -d`. Si el `PUT` responde 404, ese pedido no existe en tu base: créalo con el `POST` del ejemplo.
 
 ### Tema 2: RestClient entre servicios · Intermedio · 25 min

@@ -708,6 +708,8 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA
 
 #### Comprueba que funciona
 
+1. Verifica que `verify-cloud-local.sh` genera un PNG válido al vuelo con `python3` (`\x89PNG\r\n\x1a\n`), evitando binarios estáticos innecesarios en el repositorio.
+
 ### Tema 2: Pipeline CI/CD reproducible · Integración · 40 min
 
 #### Explicación

@@ -248,6 +248,8 @@ export class Vitrina {
 
 #### Comprueba que funciona
 
+1. Cambia `vitrina.ts` por el del ejemplo 1, guarda y abre la consola del navegador (F12, pestaña Console). Debes ver: «Pan de bono: 2500» en la página y `Precio del pan: 2500` en la consola.
+
 **Si no ves eso:** la consola sale vacía → recarga con F5 con la consola abierta, porque el mensaje sale una sola vez al crear el componente. La terminal marca que no encuentra `inject` en `cajero.ts` → agrégalo al `import { Service, inject } from '@angular/core'`.
 
 ### Tema 3: Proveedores: useClass · Intermedio · 20 min
@@ -654,8 +656,6 @@ export const appConfig: ApplicationConfig = {
 #### Explicación
 
 Un **inyector** es el lugar donde Angular guarda lo que entrega. El **inyector raíz** (root) sirve a toda la aplicación; ahí registran `@Service()` y `app.config.ts`. Un componente con `providers` tiene su propio inyector. Al pedir algo, Angular busca primero en el componente, luego en sus padres y al final en la raíz, y usa el primero que encuentra.
-
-- **Búsqueda hacia arriba:** angular usa el primer proveedor que encuentra.
 
 #### Ejemplos
 
@@ -1157,6 +1157,8 @@ export const appConfig: ApplicationConfig = {
 ```
 
 #### Comprueba que funciona
+
+1. Crea `boton-vender.ts` del ejemplo 1, cambia `app.ts` y `app.html`, abre la consola (F12) y toca «Vender». Debes ver: nada cambia en la página y la consola dice `` ERROR RuntimeError: NG0203: The `_Contador` token injection failed. ``
 
 **Si no ves eso:** no aparece NG0203 → el `inject()` quedó en un campo o en el constructor, no dentro de `vender()`. La consola muestra errores de antes → bórrala con el ícono de limpiar y recarga con F5 antes de tocar el botón.
 

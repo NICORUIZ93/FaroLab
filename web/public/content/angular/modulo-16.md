@@ -724,6 +724,8 @@ Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /
 
 #### Comprueba que funciona
 
+1. Copia el ejemplo 1, guarda y toca «Siguiente» una vez. Debes ver: «Almojábana: 2200», y en la terminal del servidor `GET /api/productos/1 -> 200` y luego `GET /api/productos/2 -> 200`.
+
 **Si no ves eso:** el título no cambia al tocar → la dirección no lee el signal: debe ser `` () => `${API}/${this.id()}` ``, con los paréntesis de `id()`. Ves «Ese producto no existe» antes de tiempo → en el tema 3 borraste la Mantecada (id 3) o creaste productos: reinicia el servidor.
 
 ### Tema 6: Manejo de errores: HttpErrorResponse · Intermedio · 15 min
@@ -732,9 +734,7 @@ Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /
 
 Cuando el servidor contesta con un status de error, `HttpClient` no entrega la respuesta a `next`: llama a `error` con un **HttpErrorResponse**. Sus datos más útiles son `status` (el número), `statusText` (su nombre en inglés), `message` (una frase lista para leer) y `error` (el cuerpo que mandó el servidor).
 
-Los status que empiezan por 4 son errores de quien pide (404: no existe; 401: falta identificarse). Los que empiezan por 5 son fallas del servidor (500).
-
-- **`HttpErrorResponse.status`:** código HTTP: 404, 500 o 0.
+Los status que empiezan por 4 son errores de quien pide (404: no existe; 401: falta identificarse). Los que empiezan por 5 son fallas del servidor (500). Ese número llega en `status`, dentro del objeto de error `HttpErrorResponse`; vale 0 si no hubo respuesta.
 
 #### Ejemplos
 
@@ -878,6 +878,8 @@ export class App {
 `as e` le pone nombre al error para leer su `message`. Es útil para ti mientras programas; a la persona, mejor muéstrale un mensaje tuyo, como en el ejemplo 2.
 
 #### Comprueba que funciona
+
+1. Copia el ejemplo 1 y toca «Pedir». Debes ver: «Error 500: El horno se apagó».
 
 **Si no ves eso:** no aparece «El horno se apagó» → el servidor de práctica está apagado: enciéndelo con `node api/servidor.mjs`. La terminal de `npm start` marca un error en `e.status` → falta `HttpErrorResponse` en el `import` de `@angular/common/http`.
 

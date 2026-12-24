@@ -760,6 +760,8 @@ Siete casos en verde. El código `X` devuelve 0, aunque parezca un error: la red
 
 #### Comprueba que funciona
 
+1. En `reparto-pruebas`, guarda `Liquidador.java` y la prueba del ejemplo 1 (que espera `0.0`) y ejecuta `./gradlew test`. Debes ver: `normalUrbanoDe3Kilos() FAILED`, `expected: 0.0` y `but was: 8600.0`. Ese `8600.0` es lo que hace hoy el código.
+
 **Si no ves eso:** si sale `expected: 8600` pero `but was: 8600.0` y falla, escribiste `8600` y no `8600.0` → `calc` devuelve `double`. Si Gradle no encuentra `LiquidadorTest`, la prueba no está en `src/test/java/co/reparto/` o le falta `package co.reparto;`.
 
 ### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Intermedio · 20 min

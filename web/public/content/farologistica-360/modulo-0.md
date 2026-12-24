@@ -215,6 +215,8 @@ ENTREGADO.permite(INCIDENCIA) -> false
 
 #### Comprueba que funciona
 
+1. Confirma que ambos archivos están exactamente bajo `pedidos-service/src/main/java/co/reparto/pedidos/pedido/` con el paquete `package co.reparto.pedidos.pedido;`.
+
 ### Tema 3: Alcance y criterios de aceptación · Fundamentos · 30 min
 
 #### Explicación

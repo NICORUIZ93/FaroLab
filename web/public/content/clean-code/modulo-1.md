@@ -620,6 +620,8 @@ Carlos Rojas puede llevar 12 entregas
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo y ejecuta `java Reparto.java`. Debes ver: `Carlos Rojas puede llevar 12 entregas`.
+
 **Si no ves eso:** si da `cannot find symbol` con `conductor` o `Conductor`, cambiaste una mayúscula al copiar → en Java `Conductor` y `conductor` son nombres distintos. Si dice otro número de entregas, cambiaste el valor de `MAXIMO_DE_ENTREGAS`.
 
 ### Tema 8: El error más común: renombrar a mano · Básico · 10 min

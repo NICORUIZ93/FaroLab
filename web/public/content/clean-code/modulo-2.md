@@ -97,6 +97,8 @@ Misma salida. Ahora `main` se lee de corrido: calcular la tarifa e imprimir el r
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 (todo dentro de `main`) como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `Cliente: Ana Torres` y `Tarifa: 12600`.
+
 **Si no ves eso:** si sale `cannot find symbol` con `calcularTarifa` o `imprimirRecibo`, copiaste el `main` pero no el método que llama → copia la clase completa. Si la tarifa cambia, se alteró un número al mover el cálculo → vuelve a pegar el ejemplo entero.
 
 ### Tema 2: Hacer una sola cosa · Básico · 15 min

@@ -395,6 +395,8 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 
 #### Comprueba que funciona
 
+1. Guarda `DespachoListener.java` y reinicia. Debes ver: `Despacho recibió:` con los dos mensajes que esperaban del tema 3.
+
 **Si no ves eso:** si no llega nada, el nombre de la cola en `@RabbitListener(queues = …)` no coincide con `pedidos.creados`: usa la constante `RabbitConfig.COLA_PEDIDOS`.
 
 ### Tema 5: Mensajes JSON · Intermedio · 15 min

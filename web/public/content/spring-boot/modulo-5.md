@@ -411,6 +411,8 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 
 #### Comprueba que funciona
 
+1. Guarda `PedidoServiceTest.java` y ejecuta `./gradlew test --tests '*PedidoServiceTest'`. Debes ver: `creaUnPedidoYLoEncuentraEnLaBase() PASSED`, `asignaUnConductor() PASSED` y `unPedidoQueNoExisteLanzaExcepcion() PASSED`.
+
 **Si no ves eso:** falla con `Failed to determine a suitable driver class` → a esta clase le falta `@Import(TestcontainersConfiguration.class)`. Una prueba falla porque espera el pedido número 1 → la base se comparte entre pruebas; busca el pedido por el `id` que devolvió `crear`, como en el ejemplo.
 
 ### Tema 5: @WebMvcTest con MockMvcTester · Intermedio · 25 min
@@ -493,6 +495,8 @@ BUILD SUCCESSFUL in 7s
 Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cliente es obligatorio» salen de `@Valid` y de `ManejadorDeErrores` del capítulo 2, que `@WebMvcTest` sí carga.
 
 #### Comprueba que funciona
+
+1. Guarda `PedidoControllerTest.java` y, con Docker cerrado si quieres comprobarlo, ejecuta `./gradlew test --tests '*PedidoControllerTest'`. Debes ver: `devuelveUnPedidoComoJson() PASSED` y `rechazaUnPedidoSinCliente() PASSED`.
 
 **Si no ves eso:** falla con `NoSuchBeanDefinitionException` por `PedidoService` → falta el campo con `@MockitoBean`. `devuelveUnPedidoComoJson` falla con un `404` → olvidaste el `given(...)` que le dice al mock qué pedido devolver.
 

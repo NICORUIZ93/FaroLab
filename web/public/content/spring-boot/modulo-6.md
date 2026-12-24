@@ -403,6 +403,8 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 
 #### Comprueba que funciona
 
+1. Ejecuta `echo -n operador:operador123 | base64`. Debes ver: `b3BlcmFkb3I6b3BlcmFkb3IxMjM=`.
+
 **Si no ves eso:** el Base64 termina distinto → olvidaste el `-n` de `echo` y se codificó también el salto de línea. Con la cabecera escrita a mano da `401` → copiaste el texto con un espacio o sin el `=` final.
 
 ### Tema 5: CSRF · Intermedio · 15 min

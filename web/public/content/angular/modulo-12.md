@@ -316,9 +316,7 @@ La segunda «pan» era igual a la anterior y `distinctUntilChanged()` no la dej�
 
 #### Explicación
 
-Buscar en un servidor también es un Observable: la respuesta llega después. `switchMap()` recibe cada valor (el texto) y lo **cambia** por otro Observable (la búsqueda). Si llega un texto nuevo mientras la búsqueda anterior no ha respondido, abandona la anterior. Así nunca se muestran resultados de algo que ya no está escrito. En el capítulo de HTTP la búsqueda será un pedido real.
-
-- **`of(..).pipe(delay(..))`:** simula una respuesta que tarda.
+Buscar en un servidor también es un Observable: la respuesta llega después. `switchMap()` recibe cada valor (el texto) y lo **cambia** por otro Observable (la búsqueda). Si llega un texto nuevo mientras la búsqueda anterior no ha respondido, abandona la anterior. Así nunca se muestran resultados de algo que ya no está escrito. En el capítulo de HTTP la búsqueda será un pedido real. En los ejemplos, `of(…).pipe(delay(…))` hace de servidor lento: entrega el dato después de esperar.
 
 #### Ejemplos
 
@@ -536,9 +534,7 @@ A los tres segundos y medio:
 
 #### Explicación
 
-`toObservable()` hace lo contrario: convierte un signal en un Observable que entrega cada valor nuevo del signal. Sirve para aplicarle a un signal los operadores de RxJS, como `debounceTime` o `switchMap`. También se importa de `@angular/core/rxjs-interop` y se llama al crear el componente, por ejemplo en un campo de la clase.
-
-- **Valores agrupados:** emite el último valor estable, no cada cambio intermedio.
+`toObservable()` hace lo contrario: convierte un signal en un Observable que entrega cada valor nuevo del signal. Sirve para aplicarle a un signal los operadores de RxJS, como `debounceTime` o `switchMap`. También se importa de `@angular/core/rxjs-interop` y se llama al crear el componente, por ejemplo en un campo de la clase. Si el signal cambia varias veces seguidas, el Observable entrega solo el último valor, no cada paso intermedio.
 
 #### Ejemplos
 
@@ -848,9 +844,7 @@ Para decidir, hazte estas preguntas en orden:
 
 #### Explicación
 
-Sin `initialValue`, antes del primer dato el signal vale `undefined`. Si la plantilla hace una cuenta con él, `ng build` se niega a compilar con el error TS2532: «el objeto puede ser undefined».
-
-- **Leer el mensaje de TypeScript:** dice qué tipo llegó y cuál se esperaba.
+Sin `initialValue`, antes del primer dato el signal vale `undefined`. Si la plantilla hace una cuenta con él, `ng build` se niega a compilar con el error TS2532: «el objeto puede ser undefined». Lee el mensaje completo: TypeScript dice qué tipo llegó y cuál esperaba.
 
 #### Ejemplos
 

@@ -81,6 +81,8 @@ compila bien
 
 #### Comprueba que funciona
 
+1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-webservices` → generaste con otra dependencia; repite con `dependencies=web-services`.
 
 ### Tema 2: El contrato XSD y el WSDL que se publica solo · Intermedio · 25 min

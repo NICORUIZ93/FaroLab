@@ -441,6 +441,8 @@ Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedi
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 como `Entregas.java` y ejecuta `java Entregas.java`. Debes ver: `[consola] Ana Gómez: Tu pedido fue entregado`.
+
 **Si no ves eso:** si el compilador dice que `ServicioEntregas` no es abstracta y no sobrescribe `entregar`, al método le falta `public` → los métodos que cumplen una interfaz deben ser `public`. Si sale `NullPointerException`, `main` creó el servicio sin pasarle `new NotificadorConsola()`.
 
 ### Tema 5: Adaptadores: los adaptadores de viaje · Básico · 15 min

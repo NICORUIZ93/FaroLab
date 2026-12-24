@@ -215,6 +215,8 @@ Después de escribir «Ana», poner 3 y elegir Almojábana:
 
 #### Comprueba que funciona
 
+1. Copia el ejemplo 1 y escribe «Ana». Debes ver: «Ana pide 1» mientras escribes.
+
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formField'` → falta `FormField` en `imports` (es el error del tema 9). Sale «Con uno más serían 31» → al input de la cantidad le falta `type="number"`.
 
 ### Tema 3: Reglas: required, email, min, minLength y pattern · Básico · 20 min
@@ -862,6 +864,8 @@ Después de escribir «ana@correo.com»:
 `cliente().valid()` es `true` solo si todos los campos cumplen sus reglas; con el correo vacío, el botón Guardar está apagado.
 
 #### Comprueba que funciona
+
+1. Copia el ejemplo 1. Debes ver al abrir: «valid: false · touched: false · dirty: false».
 
 **Si no ves eso:** `touched` sigue en `false` → todavía no saliste del campo: haz clic afuera. El botón Guardar no se apaga con el campo vacío → escribe `[disabled]="cliente().invalid()"`, con corchetes y con los paréntesis de `cliente()`.
 

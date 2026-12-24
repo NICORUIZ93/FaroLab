@@ -158,6 +158,8 @@ Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `
 
 #### Comprueba que funciona
 
+1. Desde la raíz de `reparto-ms`, ejecuta `docker compose up -d` y luego el `docker compose ps` del ejemplo 1. Debes ver: `reparto-ms-postgres-pedidos-1` con `0.0.0.0:5433->5432/tcp` y `reparto-ms-postgres-conductores-1` con `0.0.0.0:5434->5432/tcp`.
+
 **Si no ves eso:** si sale `Cannot connect to the Docker daemon`, Docker no está encendido: ábrelo y repite. Si sale `port is already allocated`, otro PostgreSQL usa el 5433 o el 5434: detenlo o cambia el número de la izquierda en `compose.yaml`.
 
 ### Tema 3: PostgreSQL por servicio con Docker Compose · Intermedio · 20 min
@@ -686,6 +688,8 @@ El pedido sigue ahí: ya no vive en memoria.
 
 #### Comprueba que funciona
 
+1. Arranca los dos servicios. Debes ver: en cada uno, `Successfully applied 1 migration to schema "public", now at version v1`.
+
 **Si no ves eso:** si el arranque dice `Schema validation: missing table [pedidos]`, Flyway no corrió: falta `spring-boot-starter-flyway` o el archivo no está en `src/main/resources/db/migration`. Si dice `Unsupported Database: PostgreSQL 17.12`, falta `flyway-database-postgresql`.
 
 ### Tema 5: Referencias entre servicios por id · Intermedio · 20 min
@@ -989,6 +993,8 @@ BUILD FAILED in 11s
 La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese `V3` (Flyway deshizo el cambio, así que no queda rastro).
 
 #### Comprueba que funciona
+
+1. Arranca `pedidos-service` con la `V2`. Debes ver: `Successfully applied 1 migration to schema "public", now at version v2`.
 
 **Si no ves eso:** si el `PUT` responde `404` con `"path":"/pedidos/1/conductor/1"`, no existe el pedido 1 en tu base: créalo primero. Si el arranque falla con `relation "conductores" does not exist`, quedó el archivo `V3__fk_conductor.sql`: bórralo.
 

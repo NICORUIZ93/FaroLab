@@ -273,9 +273,7 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 
 #### Explicación
 
-Un **selector** (locator) dice qué elemento buscar en la página. **getByRole** busca como lo haría una persona (o un lector de pantalla): por **rol** (`button`, `heading`, `listitem`, `link`) y por **nombre**, que es el texto visible. **getByText** busca un texto. Estos selectores no dependen de clases de CSS ni de la estructura del HTML.
-
-- **`expect(…).toBeVisible()`:** espera hasta que aparezca o se acabe el tiempo.
+Un **selector** (locator) dice qué elemento buscar en la página. **getByRole** busca como lo haría una persona (o un lector de pantalla): por **rol** (`button`, `heading`, `listitem`, `link`) y por **nombre**, que es el texto visible. **getByText** busca un texto. Estos selectores no dependen de clases de CSS ni de la estructura del HTML. `expect(…).toBeVisible()` espera hasta que el elemento aparezca o se acabe el tiempo.
 
 #### Ejemplos
 

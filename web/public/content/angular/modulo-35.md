@@ -551,6 +551,8 @@ Eso se ve al tocar «Pan de bono» (`/productos/1`). En `/productos/9` el archiv
 
 #### Comprueba que funciona
 
+1. Guarda `producto.ts`, `public/api/productos.json`, `app.config.ts` y los archivos de `productos` del ejemplo 1 y abre `/productos`. Debes ver: tres enlaces, «Pan de bono», «Almojábana» y «Mantecada», con `2500`, `2200` y `3000`.
+
 **Si no ves eso:** sale «No se pudieron cargar los productos.» → el JSON no está en `public/api/` o tiene una coma de más; ábrelo en `localhost:4200/api/productos.json`. Los precios no salen como «$ 2.500» → falta `{ provide: LOCALE_ID, useValue: 'es-CO' }` con su `registerLocaleData(localeEsCo)`, o `'symbol-narrow'` en el pipe. El detalle queda en blanco → falta `withComponentInputBinding()`.
 
 ### Tema 4: Servicios que exponen signals · Avanzado · 25 min
@@ -765,9 +767,7 @@ Eso es con dos panes de bono y una mantecada. Al tocar «Quitar» en la mantecad
 
 #### Explicación
 
-No tiene sentido abrir el pedido con el carrito vacío. Un **guard** (capítulo 19) es una función que el router consulta antes de entrar a una ruta. Un **CanActivateFn** devuelve `true` para dejar pasar, o un **UrlTree** (una dirección ya armada con `router.parseUrl`) para mandar a otra página.
-
-- **`createUrlTree(['/carrito'])`:** lleva al carrito en vez de bloquear sin explicar.
+No tiene sentido abrir el pedido con el carrito vacío. Un **guard** (capítulo 19) es una función que el router consulta antes de entrar a una ruta. Un **CanActivateFn** devuelve `true` para dejar pasar, o un **UrlTree** (una dirección ya armada con `router.parseUrl`) para mandar a otra página. Devolver `createUrlTree(['/carrito'])` lleva a la persona al carrito, en vez de bloquearla sin explicación.
 
 #### Ejemplos
 
@@ -983,6 +983,8 @@ Con `ana@correo.co` en el correo, después de tocar «Enviar pedido»:
 Con `ana@correo.co` el botón se enciende; al tocarlo, `vaciar()` deja el menú en «Carrito (0)». El total va sin formato porque se arma con `+` en TypeScript, no con el pipe.
 
 #### Comprueba que funciona
+
+1. Guarda `pedido.ts` y `pedido.html` del ejemplo 1; con un pan de bono y una mantecada en el carrito, abre `/pedido`. Debes ver: «Total: $ 5.500» y el botón «Enviar pedido» apagado.
 
 **Si no ves eso:** el build dice que `formField` no es una propiedad conocida → falta `FormField` en el `imports` de `pedido.ts`. El mensaje de correo sale antes de escribir → falta `&& datos.correo().touched()` en el `@if`. El botón no hace nada → en el ejemplo 2 lleva `(click)="enviar()"`.
 

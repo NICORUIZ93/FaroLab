@@ -139,6 +139,8 @@ View
 
 #### Comprueba que funciona
 
+1. Ejecuta `npx create-expo-app@latest mi-app --template @ng-native/template`. Debes ver: `Creating mi-app using the @ng-native/template template.` y, al final, `✅ Your project is ready!`
+
 **Si no ves eso:** la instalación se detiene por espacio → necesita cerca de 826 MB libres para `node_modules`. `npm test` dice que no encuentra `vitest` → la instalación no terminó; corre `npm install` dentro de `mi-app`. Corriste `npm run web` → esta plantilla no tiene versión web; usa `npm test`.
 
 ### Tema 3: Componentes nativos: view, text y pressable · Avanzado · 20 min
@@ -518,6 +520,8 @@ $ npm run typecheck
 `src/app/color.test.ts` queda igual que en el ejemplo 1: compila y el botón sigue café. El cambio de colores al activar el modo oscuro del teléfono **se comprueba en el simulador**: la prueba en Node no tiene ese interruptor.
 
 #### Comprueba que funciona
+
+1. Guarda el `app.ts` y el `color.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/color.test.ts`. Debes ver: `backgroundColor: 'rgb(138, 75, 8)'`, `paddingTop: 14` y `Tests  1 passed (1)`.
 
 **Si no ves eso:** la prueba falla con otro color → todavía tienes `#3b6ef5` (azul) en `.button`; cambia ese valor por `#8a4b08`. El cambio de colores del modo oscuro no se ve en la prueba → es normal: eso solo se comprueba en el simulador.
 

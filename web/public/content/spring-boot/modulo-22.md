@@ -298,6 +298,8 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 
 #### Comprueba que funciona
 
+1. Guarda `ModulosTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `# Notificacion` con `Base package: co.reparto.api.notificacion` y `# Pedido` con `Base package: co.reparto.api.pedido`.
+
 **Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
 
 ### Tema 3: ApplicationModules.verify() · Intermedio · 15 min
@@ -618,6 +620,8 @@ BUILD SUCCESSFUL in 28s
 `mode STANDALONE`: solo se cargó `pedido`. Por eso no aparece ningún «Aviso» en el log: el módulo `notificacion` ni siquiera existe en esta prueba, y aun así se comprobó que el evento salió con el cliente correcto.
 
 #### Comprueba que funciona
+
+1. Guarda `Notificador`, `PedidoCreado`, el nuevo `PedidoService` y `AvisoDePedidos`, y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `verificarModulos() PASSED`.
 
 **Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
 

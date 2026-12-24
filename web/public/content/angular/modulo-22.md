@@ -94,9 +94,7 @@ Cada `✓` es una prueba que pasó: archivo, grupo y nombre. En el resto del cap
 
 #### Explicación
 
-Una prueba tiene tres palabras clave. **describe** agrupa pruebas bajo un nombre, por ejemplo el de la pieza que pruebas. **it** es una prueba, y su nombre dice qué debería pasar. **expect** hace la revisión: `expect(resultado).toBe(4700)` significa «espero que el resultado sea 4700». Si no lo es, la prueba falla y Vitest dice qué esperaba y qué recibió.
-
-- **`expect(…).toBe(…)`:** compara valores simples (el mismo objeto).
+Una prueba tiene tres palabras clave. **describe** agrupa pruebas bajo un nombre, por ejemplo el de la pieza que pruebas. **it** es una prueba, y su nombre dice qué debería pasar. **expect** hace la revisión: `expect(resultado).toBe(4700)` significa «espero que el resultado sea 4700». Si no lo es, la prueba falla y Vitest dice qué esperaba y qué recibió. `expect(…).toBe(…)` compara valores simples; con objetos exige que sea el mismo objeto.
 
 #### Ejemplos
 
@@ -882,9 +880,7 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 
 #### Explicación
 
-`httpResource` usa `HttpClient` por dentro, así que se prueba con el mismo servidor de mentira. La diferencia es el momento: `httpResource` no pide apenas se crea, sino cuando Angular revisa los cambios. **TestBed.tick()** hace esa revisión en la prueba; luego se responde con `flush` y se espera con `whenStable()` para leer `value()`.
-
-- **`expectOne(…).flush(datos)`:** responde la petición de mentira.
+`httpResource` usa `HttpClient` por dentro, así que se prueba con el mismo servidor de mentira. La diferencia es el momento: `httpResource` no pide apenas se crea, sino cuando Angular revisa los cambios. **TestBed.tick()** hace esa revisión en la prueba; luego se responde con `flush` y se espera con `whenStable()` para leer `value()`. `expectOne(…)` atrapa la petición y `flush(datos)` la responde con datos de mentira.
 
 #### Ejemplos
 

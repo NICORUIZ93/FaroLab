@@ -80,6 +80,8 @@ compila bien
 
 #### Comprueba que funciona
 
+1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Más adelante, un error `required a bean of type 'RestClient$Builder'` significa que falta `spring-restclient` en la generación del proyecto.
 
 ### Tema 2: Un `RestClient` con tiempos máximos · Intermedio · 20 min

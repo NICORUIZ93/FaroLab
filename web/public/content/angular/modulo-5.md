@@ -781,9 +781,7 @@ El primer «Pan de bono» sale café y el segundo verde. La regla `.verde` es de
 
 #### Explicación
 
-Darle borde, ancho o padding al `:host` sin `display: block`. Las etiquetas de los componentes, como `<app-tarjeta-producto>`, son **inline** por defecto: se comportan como un pedazo de texto, igual que un `<span>`. Por eso el navegador ignora `width` y parte el borde en pedazos.
-
-- **`getComputedStyle(…).display`:** dice en la consola qué `display` tiene de verdad el elemento.
+Darle borde, ancho o padding al `:host` sin `display: block`. Las etiquetas de los componentes, como `<app-tarjeta-producto>`, son **inline** por defecto: se comportan como un pedazo de texto, igual que un `<span>`. Por eso el navegador ignora `width` y parte el borde en pedazos. Para saber qué `display` tiene de verdad un elemento, pregunta en la consola con `getComputedStyle(elemento).display`.
 
 #### Ejemplos
 

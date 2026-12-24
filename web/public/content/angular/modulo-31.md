@@ -286,6 +286,8 @@ Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último camb
 
 #### Comprueba que funciona
 
+1. Guarda `app.ts` y `app.html` del ejemplo 1 y toca «Ver la oferta». Debes ver: ninguna alerta y, en la consola, `WARNING: sanitizing unsafe URL value javascript:alert(1)`.
+
 **Si no ves eso:** el `href` sale sin `unsafe:` → escribiste la dirección fija, sin corchetes, en lugar de `[href]="enlace()"`; solo los enlaces a un dato pasan por la revisión. No sale el aviso → abre la consola antes de cargar la página y recarga.
 
 ### Tema 4: DomSanitizer y bypassSecurityTrust… · Intermedio · 15 min
@@ -294,9 +296,7 @@ Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último camb
 
 **DomSanitizer** es el servicio que limpia. Sus métodos **bypassSecurityTrust…** (`Html`, `Style`, `Script`, `Url`, `ResourceUrl`) marcan un valor como confiable para que Angular **no** lo limpie. Es apagar la protección a mano.
 
-El peligro: si el valor trae código, se ejecuta. Úsalos solo con textos fijos que escribiste tú, nunca con algo que venga de un usuario o de un servidor que no controlas.
-
-- **`DomSanitizer.bypassSecurityTrust…`:** «Confío en este valor»: apaga la protección ahí.
+El peligro: si el valor trae código, se ejecuta. Úsalos solo con textos fijos que escribiste tú, nunca con algo que venga de un usuario o de un servidor que no controlas. Los métodos `bypassSecurityTrust…` de `DomSanitizer` significan «confío en este valor»: apagan la protección para ese dato.
 
 #### Ejemplos
 
@@ -610,6 +610,8 @@ Los `bypass…` usan la política `angular#unsafe-bypass`. Al agregarla a la cab
 
 #### Comprueba que funciona
 
+1. Con la cabecera `require-trusted-types-for 'script'; trusted-types angular angular#bundler` puesta, abre el comentario con trampa del tema 2 (ejemplo 2). Debes ver: «¡Buen producto!» en negrita y la imagen rota, igual que sin la cabecera.
+
 **Si no ves eso:** «Pintar» sí escribe «Pan de bono» → la cabecera no llega o le falta `require-trusted-types-for 'script'`; revísala en F12 → Red. La caja queda vacía pero no ves el mensaje → abre la consola antes de tocar «Pintar».
 
 ### Tema 7: CSRF/XSRF con HttpClient · Avanzado · 15 min
@@ -875,6 +877,8 @@ export class App {
 El párrafo es lo que se ve dentro del recuadro del `<iframe>`: cargó `mapa.html`. `[src]="mapa"` va sin paréntesis porque ya no es un signal. Nunca armes esa dirección con algo que escribió un usuario.
 
 #### Comprueba que funciona
+
+1. Guarda `public/mapa.html`, `app.ts` y `app.html` del ejemplo 1. Debes ver: «Dónde estamos», el recuadro vacío y, en la consola, `ERROR RuntimeError: NG0904: unsafe value used in a resource URL context`.
 
 **Si no ves eso:** el recuadro dice que no encuentra la página → `mapa.html` no está en la carpeta `public` (al lado de `src`). El build marca un error en `mapa()` → el `app.html` del ejemplo 2 va sin paréntesis, `[src]="mapa"`, porque ya no es un signal.
 

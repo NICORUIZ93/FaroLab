@@ -372,6 +372,8 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 
 #### Comprueba que funciona
 
+1. Guarda `producto.ts`, `carrito.service.ts`, `encabezado.ts` y `catalogo.ts` del ejemplo 1 y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
+
 **Si no ves eso:** el encabezado no cambia → `app.html` sigue siendo el del ejemplo 2 del tema 1 (con `[cantidad]`); usa el del ejemplo 1, que solo tiene `<app-encabezado />` y `<app-catalogo />`. Sale `Total: 0` con productos → revisa que el `reduce` sume `p.precio` y empiece en `0`.
 
 ### Tema 3: NgRx Store: createAction y props · Intermedio · 15 min
@@ -481,6 +483,8 @@ export class App {
 `props` hizo que la acción pida un `producto` y lo guarde junto al `type`.
 
 #### Comprueba que funciona
+
+1. Instala con `npm install @ngrx/store`, guarda los archivos del ejemplo 1 y abre la página. Debes ver: `"type": "[Carrito] Vaciar"` dentro de llaves.
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/store` → no se instaló; corre `npm install @ngrx/store` y reinicia `ng serve`. Sale `[object Object]` → a `app.html` le falta `| json`. El build marca un error con el pipe `json` → a `app.ts` le falta `JsonPipe` en `imports`.
 
@@ -1336,6 +1340,8 @@ $ ng build
 SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la panadería (un carrito, una persona programando) basta el servicio; si el carrito crece (cupones, envío), SignalStore. NgRx Store se justifica en un equipo grande que ya lo usa.
 
 #### Comprueba que funciona
+
+1. Construye el servicio del tema 2 (ejemplo 1) con `ng build`. Debes ver: una línea `Initial total` cerca de `103.04 kB`.
 
 **Si no ves eso:** los números son mucho más grandes → dejaste `provideRouter` u otros proveedores en `app.config.ts`; usa el `app.config.ts` de este tema. Todos pesan lo mismo → construiste sin guardar los archivos de la versión siguiente.
 

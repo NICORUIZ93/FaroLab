@@ -357,6 +357,8 @@ Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría 
 
 #### Comprueba que funciona
 
+1. Guarda `Contextos.java` y ejecuta `java Contextos.java`. Debes ver: `Pedidos guarda:     Pedido[id=7, cliente=Ana Gómez, direccion=Calle 80 # 15-20, valor=18000, conductorId=1]`.
+
 **Si no ves eso:** si sale `error: unnamed classes are a preview feature and are disabled by default.`, tu Java es el 21 o anterior: revisa `java -version` y usa el JDK 25. Si sale `file not found`, estás en otra carpeta: usa `ls` para ver dónde guardaste el archivo.
 
 ### Tema 4: Partir reparto-api: el mapa de servicios · Intermedio · 20 min
@@ -468,6 +470,8 @@ BUILD SUCCESSFUL in 6s
 Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los capítulos 3 y 5.
 
 #### Comprueba que funciona
+
+1. En `reparto-api`, ejecuta el `grep` del ejemplo 1. Debes ver: `@RequestMapping("/conductores")` y `@RequestMapping("/pedidos")` en la lista.
 
 **Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 

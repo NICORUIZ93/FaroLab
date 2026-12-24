@@ -586,6 +586,8 @@ Así se ve en `localhost:4200/productos?q=pan`. Escribe en la barra `localhost:4
 
 #### Comprueba que funciona
 
+1. Cambia `productos.ts` por el del ejemplo 1 y abre `localhost:4200/productos`. Debes ver: «Buscas: todo».
+
 **Si no ves eso:** dice «Buscas: todo» aunque la dirección tiene `?q=pan` → falta `withComponentInputBinding()` en `app.config.ts` o el input no se llama `q`. La lista sale vacía con `?q=pan` → falta `toLowerCase()` en uno de los dos lados de la comparación.
 
 ### Tema 6: Navegar desde código: Router.navigate y navigateByUrl · Intermedio · 15 min
@@ -691,6 +693,8 @@ export class Detalle {
 Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes»: la dirección es `localhost:4200/productos?q=pan`. Con `navigate` sería `this.router.navigate(['/productos'], { queryParams: { q: 'pan' } })`.
 
 #### Comprueba que funciona
+
+1. Cambia `detalle.ts` por el del ejemplo 1, entra a `localhost:4200/productos/1` y toca «Siguiente». Debes ver: la dirección pasa a `/productos/2`, «Almojábana» y «Precio: 2200».
 
 **Si no ves eso:** la dirección pasa a un número equivocado → falta `Number()` alrededor de `this.id()`: sin él, `'1' + 1` pega los textos en vez de sumar. «Ver panes» muestra toda la lista → `productos.ts` no es el del ejemplo 2 del tema 5, que filtra con `q`.
 

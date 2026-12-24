@@ -267,6 +267,8 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 
 #### Comprueba que funciona
 
+1. Guarda `EstadoPedido`, `Pedido`, `CrearPedidoRequest`, el nuevo `PedidoService`, `PedidosDeEjemplo` y `PedidoController`, y arranca con el perfil `dev`. Ejecuta `curl -s localhost:8080/pedidos`. Debes ver: objetos JSON que empiezan con `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO"`.
+
 **Si no ves eso:** sigue saliendo `"Pedido 1: Ana Gómez (…)"` como texto → no reiniciaste o el servicio todavía guarda `String`; reemplázalo completo. Responde `404` en `/pedidos` → el `@RequestMapping("/pedidos")` de la clase quedó con otra ruta, o el `@GetMapping` repite `/pedidos` y suma `/pedidos/pedidos`.
 
 ### Tema 3: @PathVariable y @RequestParam · Básico · 20 min
@@ -1393,6 +1395,8 @@ BUILD SUCCESSFUL in 11s
 `201` con el pedido creado. Este es el proyecto con el que empieza el capítulo 3, donde los pedidos dejan la memoria y pasan a PostgreSQL.
 
 #### Comprueba que funciona
+
+1. Manda el `POST` con la coma de más (`32000,}`). Debes ver: `HTTP/1.1 400` y `{"detail":"Failed to read request","status":400,"title":"Bad Request"}`.
 
 **Si no ves eso:** en Windows (PowerShell) el JSON llega roto → escribe `curl.exe` y comillas dobles escapadas, o usa Git Bash, como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 

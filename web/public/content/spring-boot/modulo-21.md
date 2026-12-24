@@ -420,6 +420,8 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 
 #### Comprueba que funciona
 
+1. Pon `issuer-uri` en el `application.yml` de `reparto-api`, guarda `PedidoController`, arranca la API en el 8080 y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Bearer`.
+
 **Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 
 ### Tema 5: @PreAuthorize y seguridad por método · Intermedio · 20 min

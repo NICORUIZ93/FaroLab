@@ -391,6 +391,8 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 #### Comprueba que funciona
 
+1. Guarda `catalogo-completo.ts`, `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila llamada `catalogo-completo` de `26.97 kB`.
+
 **Si no ves eso:** no aparece `catalogo-completo` en `Lazy chunk files` → otro archivo, además de `app.ts`, usa `CatalogoCompleto` fuera del `@defer`. La lista no aparece → falta el bloque `styles` con `.lista { height: 400px; }` en `catalogo-completo.ts`.
 
 ### Tema 4: track en @for · Básico · 15 min
@@ -511,9 +513,7 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 
 #### Explicación
 
-**Angular DevTools** es una extensión de Chrome y Firefox que muestra el árbol de componentes y graba la detección de cambios; necesita un navegador con pantalla y una persona que haga clic, así que aquí no se pudo ejecutar. En su lugar medimos con un **script**: **Playwright** (capítulo de pruebas de extremo a extremo) abre Chrome, carga la página y le pide al navegador los mismos números del panel **Performance** de F12: cuántos elementos hay y cuánto tardó.
-
-- **Comparar antes y después:** el número decide, no la intuición.
+**Angular DevTools** es una extensión de Chrome y Firefox que muestra el árbol de componentes y graba la detección de cambios; necesita un navegador con pantalla y una persona que haga clic, así que aquí no se pudo ejecutar. En su lugar medimos con un **script**: **Playwright** (capítulo de pruebas de extremo a extremo) abre Chrome, carga la página y le pide al navegador los mismos números del panel **Performance** de F12: cuántos elementos hay y cuánto tardó. Mide antes y después: decide el número, no la intuición.
 
 #### Ejemplos
 
@@ -581,9 +581,7 @@ De 30 040 elementos a 77, y el tiempo de calcular posiciones (layout) bajó de 8
 
 #### Explicación
 
-Cada mejora tiene un precio, y `ng build` lo muestra en kilobytes. Mide antes y después de cada cambio, con el mismo comando, y compara la fila `Initial total`. La opción `--stats-json` guarda además el archivo `browser-stats.json` con el detalle de qué código entró en cada archivo, para cuando no sepas de dónde salió el peso.
-
-- **`Estimated transfer size`:** lo que de verdad viaja por la red.
+Cada mejora tiene un precio, y `ng build` lo muestra en kilobytes. Mide antes y después de cada cambio, con el mismo comando, y compara la fila `Initial total`. La opción `--stats-json` guarda además el archivo `browser-stats.json` con el detalle de qué código entró en cada archivo, para cuando no sepas de dónde salió el peso. En la pestaña Network, `Estimated transfer size` es lo que de verdad viaja por la red.
 
 #### Ejemplos
 
@@ -662,6 +660,8 @@ $ node pesos.mjs
 Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs` y nada de `@angular/cdk`. Los 58 kB de diferencia son el CDK más las partes de Angular y rxjs que el CDK usa.
 
 #### Comprueba que funciona
+
+1. Construye la versión con `@for` (tema 1, ejemplo 1) con `ng build`. Debes ver: `Initial total | 199.56 kB`.
 
 **Si no ves eso:** `pesos.mjs` dice que no encuentra `browser-stats.json` → construiste sin `--stats-json`, o tu proyecto no se llama `mi-primera-app`; cambia ese nombre en la ruta del script. Los totales son distintos → tienes otros proveedores en `app.config.ts`; lo que importa es la diferencia entre las dos versiones.
 

@@ -331,6 +331,8 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 
 #### Comprueba que funciona
 
+1. Guarda `NotificadorCorreo.java` en la carpeta `notificacion`, cambia la clase principal como en el Ejemplo 1 y arranca. Debes ver: `¿Hay un notificadorCorreo? true` y `Correo para Ana Gómez: tu pedido va en camino`.
+
 **Si no ves eso:** dice `false` aunque la anotación está → la clase quedó en un paquete fuera de `co.reparto.api` (revisa la línea `package`). No aparece la línea del correo → falta el `import org.springframework.stereotype.Component`, o no guardaste el archivo.
 
 ### Tema 4: Inyección de dependencias por constructor · Básico · 20 min

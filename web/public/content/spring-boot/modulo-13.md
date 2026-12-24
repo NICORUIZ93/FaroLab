@@ -1033,6 +1033,8 @@ La primera ejecución leyó 3 y escribió 2; la segunda (el reinicio) leyó solo
 
 #### Comprueba que funciona
 
+1. Cambia `application.properties` como en el Ejemplo 1, guarda `data/pedidos-dic.csv` con `uno` en el pedido 4 y ejecuta con `archivo=data/pedidos-dic.csv`. Debes ver: `Parsing error at line: 5`, `Rolling back chunk transaction` y `status: [FAILED]`.
+
 **Si no ves eso:** el reinicio vuelve a leer las 5 líneas y falla con llave duplicada → la base sigue en memoria; revisa `spring.datasource.url=jdbc:h2:file:./data/reparto`. El reinicio se trata como un job nuevo → escribiste distinto el parámetro (`archivo=data/pedidos-dic.csv` debe ser idéntico).
 
 ### Tema 8: El error más común: el job ya se completó con esos parámetros · Básico · 10 min

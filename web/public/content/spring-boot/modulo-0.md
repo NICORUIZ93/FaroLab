@@ -119,6 +119,8 @@ Hola, Reparto: Java 25 funciona
 
 #### Comprueba que funciona
 
+1. Abre una terminal nueva y ejecuta `java -version`. Debes ver: una primera línea con `version "25` (por ejemplo `openjdk version "25.0.5.1"`).
+
 **Si no ves eso:** dice «command not found» → abriste la terminal antes de instalar; ciérrala y abre una nueva. Sale `version "21` u otro número → tienes otro JDK primero en el `PATH`; instala el 25 y abre otra terminal. `java Hola.java` falla en `void main()` → ese JDK no es el 25.
 
 ### Tema 3: Qué es un servidor web y una API · Básico · 15 min
@@ -563,6 +565,8 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: application/json`. El paquete `co.reparto.api.pedido` está debajo de `co.reparto.api`, así que `@SpringBootApplication` encontró el controlador sin que lo registraras.
 
 #### Comprueba que funciona
+
+1. Guarda `SaludoController.java`, detén la aplicación con `Ctrl+C` y arráncala de nuevo con `./gradlew bootRun`. Ejecuta `curl -s -i localhost:8080/hola`. Debes ver: `HTTP/1.1 200`, `Content-Type: text/plain;charset=UTF-8` y `Hola desde reparto-api`.
 
 **Si no ves eso:** responde `404` con `"path":"/hola"` → no reiniciaste después de guardar, o el controlador quedó fuera de `co.reparto.api`; revisa la línea `package` y vuelve a arrancar. No compila porque no reconoce `GetMapping` o `RestController` → falta un `import` de `GetMapping` o `RestController`; cópialos del ejemplo.
 

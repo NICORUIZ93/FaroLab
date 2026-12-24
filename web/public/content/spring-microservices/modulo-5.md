@@ -52,6 +52,8 @@ El cliente tiene que conocer el puerto de cada servicio. Al final del capítulo 
 
 #### Comprueba que funciona
 
+1. Ejecuta `curl -s localhost:8761/eureka/apps | grep -E '<instanceId>|<status>'`. Debes ver: `conductores-service:8082` y `pedidos-service:8081`, los dos con `<status>UP</status>`.
+
 **Si no ves eso:** si falta un servicio en el directorio, no está corriendo o su `defaultZone` está mal (capítulo 4, tema 6). Si el `PUT` responde 500 con `No instances available`, espera 30 segundos a que pedidos refresque el directorio.
 
 ### Tema 2: Spring Cloud Gateway · Intermedio · 25 min
@@ -130,6 +132,8 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 
 #### Comprueba que funciona
 
+1. Arranca el gateway. Debes ver: `Netty started on port 8080 (http)`.
+
 **Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá `reparto-api`, el proyecto de partida del capítulo 0): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
 
 ### Tema 3: Rutas y predicados · Intermedio · 20 min
@@ -194,6 +198,8 @@ $ curl -s -X POST localhost:8080/conductores -H 'Content-Type: application/json'
 El `GET /conductores` pasa. El `POST /conductores` no cumple `Method=GET`, ninguna ruta lo acepta y el gateway responde 404: Diana Gil no se creó.
 
 #### Comprueba que funciona
+
+1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}]`.
 
 **Si no ves eso:** si el `GET` responde 503, el gateway no encuentra `conductores-service` en Eureka: revisa que el servicio esté registrado y espera 30 segundos. Si el `POST` crea al conductor, falta la línea `- Method=GET` o la llamaste directo al 8082.
 
@@ -533,6 +539,8 @@ request_rate_limiter.{pedidos.127.0.0.1}.timestamp
 
 #### Comprueba que funciona
 
+1. Ejecuta `docker compose up -d redis`. Debes ver: `Container reparto-ms-redis-1 Started`.
+
 **Si no ves eso:** si todas responden 200, el filtro `RequestRateLimiter` quedó en otra ruta o con otra sangría. Si el gateway no arranca porque no encuentra el bean `porDireccionIp`, el nombre en `key-resolver: "#{@porDireccionIp}"` no coincide con el del método `@Bean`.
 
 ### Tema 6: El patrón BFF (Backend for Frontend) · Avanzado · 25 min
@@ -641,6 +649,8 @@ $ curl -s localhost:8080/movil/pedidos/9
 El pedido 1 llega con el nombre del conductor; el 9, que nadie ha asignado, llega con `"conductor":null` y sin llamar a conductores.
 
 #### Comprueba que funciona
+
+1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/movil/pedidos/1`. Debes ver: `{"pedido":1,"estado":"ASIGNADO","conductor":"Carlos Ruiz"}`.
 
 **Si no ves eso:** si responde 500, mira el log del gateway: lo más común es que el servicio aún no esté en Eureka (espera 30 segundos) o que al `WebClient.Builder` le falte `@LoadBalanced` y no pueda resolver el nombre `pedidos-service`.
 

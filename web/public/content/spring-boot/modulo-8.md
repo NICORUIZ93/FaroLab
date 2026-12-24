@@ -783,6 +783,8 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 #### Comprueba que funciona
 
+1. Crea `PedidoCreado` y `NotificacionListener`, cambia `PedidoService` (Ejemplo 1), reinicia y crea un pedido. Debes ver: `: Pedido creado` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 16` (con tu número), los dos con el mismo hilo `nio-8080-exec-…`.
+
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
 ### Tema 5: @TransactionalEventListener · Intermedio · 15 min
@@ -920,6 +922,8 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 Primero `Committing JPA transaction` y después los dos SMS. El listener esperó a que los dos pedidos estuvieran guardados de verdad.
 
 #### Comprueba que funciona
+
+1. Cambia `@EventListener` por `@TransactionalEventListener`, reinicia y manda el lote con `valor` 0. Debes ver: `"status":500`, luego `0`, y en el log `violates check constraint "pedidos_valor_check"` sin ninguna línea `SMS desde`.
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
 

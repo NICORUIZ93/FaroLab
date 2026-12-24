@@ -503,6 +503,8 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 #### Comprueba que funciona
 
+1. Guarda `Conductor`, `ConductorRepositorio`, el esquema y el método `@SchemaMapping`, reinicia y manda `{ pedido(id: 1) { cliente conductor { nombre placa } } }`. Debes ver: `"conductor":{"nombre":"Jorge Díaz","placa":"ABC123"}` y en el log `Consulta: conductor 10`.
+
 **Si no ves eso:** `conductor` llega en `null` y el reporte de inspección lista `conductor` como campo sin mapear → falta `typeName = "Pedido"` en `@SchemaMapping`, o el método no se llama `conductor`. Falla la validación del campo → no agregaste `conductor: Conductor` al tipo `Pedido` en el esquema.
 
 ### Tema 5: @MutationMapping · Intermedio · 15 min

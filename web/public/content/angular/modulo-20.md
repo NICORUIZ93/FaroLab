@@ -437,9 +437,7 @@ Al abrir la página, con el campo vacío:
 
 #### Explicación
 
-Un **validador** (validator) es una regla que revisa el valor de un campo. **Validators** trae las de siempre: `required` (obligatorio), `email` (forma de correo), `minLength(3)` (mínimo 3 letras) y `pattern` (debe cumplir un patrón). Cada control tiene `valid`, `invalid` y `errors`, y el grupo es inválido si algún campo lo es.
-
-- **`form.valid`:** `true` solo si todos los campos cumplen.
+Un **validador** (validator) es una regla que revisa el valor de un campo. **Validators** trae las de siempre: `required` (obligatorio), `email` (forma de correo), `minLength(3)` (mínimo 3 letras) y `pattern` (debe cumplir un patrón). Cada control tiene `valid`, `invalid` y `errors`, y el grupo es inválido si algún campo lo es. `form.valid` es `true` solo cuando todos los campos cumplen sus reglas.
 
 #### Ejemplos
 
@@ -992,6 +990,8 @@ Después de cambiar la cantidad a 30:
 `maximo(24)` crea una regla nueva con el 24 adentro; con otra cantidad, `maximo(12)` sirve igual.
 
 #### Comprueba que funciona
+
+1. Copia el ejemplo 1 y escribe tres espacios en el campo. Debes ver: «La nota no puede ser solo espacios».
 
 **Si no ves eso:** el mensaje nunca sale → el nombre en `hasError('soloEspacios')` debe ser idéntico a la clave que devuelve la función, `{ soloEspacios: true }`. La terminal marca un error de tipos en la función → debe devolver `ValidationErrors | null`, nunca `false` ni `undefined`.
 

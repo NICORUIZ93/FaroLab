@@ -887,6 +887,8 @@ La salida dice qué prueba falló, qué esperaba (`$8.000`), qué recibió (`$9.
 
 #### Comprueba que funciona
 
+1. Cambia `build.gradle` por el del ejemplo 1, guarda `PedidoServiceTest.java` en `src/test/java/co/reparto/pedidos/application/service/` y ejecuta `./gradlew test`. Debes ver: `PedidoServiceTest > crearGuardaElPedidoYDevuelveSuTarifa() PASSED`.
+
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, el `build.gradle` no tiene las líneas de JUnit → cópialo completo del ejemplo 1. Si la prueba en rojo del mensaje de 51 kg dice que el mensaje no coincide, copia el texto exacto del dominio, con la misma tilde y los mismos dos puntos.
 
 ### Tema 7: El error más común: un puerto sin adaptador · Básico · 10 min

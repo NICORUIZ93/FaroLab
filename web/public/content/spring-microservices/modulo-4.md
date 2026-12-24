@@ -886,6 +886,8 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 
 #### Comprueba que funciona
 
+1. Crea `config/pedidos-service-prod.yml` y ejecuta `curl -s localhost:8888/pedidos-service/prod`. Debes ver: `"profiles":["prod"]` y `"info.entorno":"produccion"`.
+
 **Si no ves eso:** si sigue saliendo `desarrollo`, el archivo no se llama exactamente `pedidos-service-prod.yml` o arrancaste sin `--spring.profiles.active=prod`. Vuelve a arrancar pedidos sin el perfil antes de seguir con el tema 6.
 
 ### Tema 6: El error más común: el servicio no aparece registrado · Intermedio · 15 min

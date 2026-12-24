@@ -382,6 +382,8 @@ La regla de la tarifa quedó en un solo lugar, con nombres: `TARIFA_BASE` y `POR
 
 #### Comprueba que funciona
 
+1. Guarda `Dinero.java`, cambia `Main.java` por el del ejemplo 1 y ejecuta. Debes ver: `Tarifa de 2 kg: $9.000` y `¿Es igual a $9.000? true`.
+
 **Si no ves eso:** si sale `$9,000` con coma o `COP`, el formato no usa `Locale.of("es", "CO")` → copia esa línea de `Dinero.java`. Si `Pedido.java` no compila con `cannot find symbol: class Dinero`, `Dinero.java` no tiene la línea `package co.reparto.pedidos.domain;`.
 
 ### Tema 4: Objeto de valor: Direccion · Básico · 10 min

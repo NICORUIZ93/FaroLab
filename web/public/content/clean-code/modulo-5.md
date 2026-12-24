@@ -389,6 +389,8 @@ Misma salida. Si comercial sube el kilo, solo se toca `CalculadoraDeTarifa`; la 
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 (la clase `Envio` con tres responsabilidades) y ejecuta `java Reparto.java`. Debes ver: `GUÍA P-104 | 3 kg | $8600` y `INSERT INTO envios VALUES ('P-104', 3)`.
+
 **Si no ves eso:** si la guía sale con `$0` o sin tarifa, en el `main` no se calculó la tarifa antes de pasarla a `ImpresoraDeGuias` → copia el `main` del ejemplo 2. Si sale `envio.codigo` como error, en el record se lee `envio.codigo()` con paréntesis.
 
 ### Tema 4: Principio abierto/cerrado (OCP) · Intermedio · 20 min
@@ -810,6 +812,8 @@ Moto tanqueada
 Ya no hay métodos falsos: solo se tanquea lo que sí es motorizado.
 
 #### Comprueba que funciona
+
+1. Guarda el ejemplo 1 (la interfaz `Transporte` con `tanquear`) y ejecuta `java Reparto.java`. Debes ver: tres líneas normales y luego `java.lang.UnsupportedOperationException: Una bicicleta no se tanquea`.
 
 **Si no ves eso:** si el compilador dice que `Bicicleta` debe implementar `tanquear()`, sigue escrito `implements Transporte, Motorizado` en la bicicleta → déjale solo `Transporte`. Si dice que no encuentra `tanquear` en un `Transporte`, en el `main` se llama `tanquear` sobre una variable de tipo `Transporte`: declárala como `Moto` o `Motorizado`.
 

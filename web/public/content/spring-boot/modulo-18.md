@@ -79,6 +79,8 @@ compila bien
 
 #### Comprueba que funciona
 
+1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. No aparece el plugin protobuf → generaste con otra dependencia; repite con `dependencies=spring-grpc-server`.
 
 ### Tema 2: El contrato `tarifa.proto` y las clases generadas · Intermedio · 20 min

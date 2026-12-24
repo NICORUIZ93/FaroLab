@@ -400,6 +400,8 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 
 #### Comprueba que funciona
 
+1. Con el servicio de zonas encendido, guarda los archivos del ejemplo 1 y reinicia `reparto-api`. Pide `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"zona":"NORTE","valor":11000`.
+
 **Si no ves eso:** si `reparto-api` no arranca y dice `Binding to target co.reparto.api.config.RepartoProperties failed` con `zonasUrl`, falta `zonas-url: http://localhost:9090` dentro de `reparto:` en `application.yml`. Si la tarifa da `500` con Chapinero, el servicio de zonas está apagado.
 
 ### Tema 3: Timeouts: connect-timeout y read-timeout · Intermedio · 15 min

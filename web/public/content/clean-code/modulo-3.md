@@ -160,6 +160,8 @@ Misma salida. El nombre dice el cómo; el comentario dice algo que el código nu
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `8500`, no 8450: el programa redondea.
+
 **Si no ves eso:** si sale `8450`, falta el redondeo (el método o la cuenta que lleva a la centena) → copia el ejemplo completo. Si sale `8400`, escribiste `100` en vez de `100.0` dentro de `Math.round` y la división cortó los decimales → deja `100.0`.
 
 ### Tema 3: Comentarios de advertencia y TODO · Básico · 10 min
@@ -511,6 +513,8 @@ Misma salida: el orden de los métodos no cambia lo que hace el programa, solo l
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 (todo pegado y en desorden) y ejecuta `java Reparto.java`. Debes ver: `8500`.
+
 **Si no ves eso:** si aparece `class, interface, enum, or record expected`, al reordenar quedó una llave `}` de más o de menos → cada método debe cerrar su llave antes de que empiece el siguiente. Si la salida cambia, se modificó un número al mover la constante.
 
 ### Tema 7: Formato horizontal · Básico · 10 min
@@ -577,6 +581,8 @@ Ana Torres, express: 12600 pesos
 Misma salida. La sangría muestra que `tarifa += 4000;` está dentro del `if`, y los espacios separan cada pieza de la cuenta.
 
 #### Comprueba que funciona
+
+1. Guarda el ejemplo 1 (el método en una sola línea) y ejecuta `java Reparto.java`. Debes ver: `Ana Torres, express: 12600 pesos`.
 
 **Si no ves eso:** si sale `Ana Torres, express: 8600 pesos`, al separar en líneas el `tarifa += 4000;` quedó fuera del `if` o el `true` se volvió `false` → revisa las llaves del `if`. Si sale `reached end of file while parsing`, falta una llave de cierre.
 

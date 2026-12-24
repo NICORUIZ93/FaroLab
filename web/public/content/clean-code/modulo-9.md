@@ -513,6 +513,8 @@ La regla del peso se revisa en `Pedido`, aunque el pedido llegó por el servicio
 
 #### Comprueba que funciona
 
+1. Reemplaza el contenido por el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
+
 **Si no ves eso:** si el programa se detiene con la traza de `IllegalArgumentException` en vez del mensaje «rechazado», falta el `try/catch` alrededor de la llamada a `crear` en el `main`. Si sale `Guardados: 3`, el servicio guarda antes de crear el `Pedido` → primero se crea el pedido (que valida) y después se guarda.
 
 ### Tema 5: Cambiar el adaptador sin tocar las reglas · Intermedio · 15 min

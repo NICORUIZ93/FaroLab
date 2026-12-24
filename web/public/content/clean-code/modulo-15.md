@@ -599,6 +599,8 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 
 #### Comprueba que funciona
 
+1. Guarda `mensajes.py` fuera del proyecto y, en una terminal aparte, ejecuta `python3 mensajes.py 9090`. Debes ver: que la terminal se queda esperando, sin imprimir nada.
+
 **Si no ves eso:** si `python3` no se reconoce, en Windows usa `python mensajes.py 9090` o instala Python 3. Si la entrega responde `500`, `mensajes.py` no está corriendo o lo arrancaste con otro puerto → debe ser `9090`, el mismo de la URL del adaptador.
 
 ### Tema 4: Elegir el adaptador con @Bean y una propiedad · Intermedio · 15 min

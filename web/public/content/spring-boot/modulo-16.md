@@ -84,6 +84,8 @@ compila bien
 
 #### Comprueba que funciona
 
+1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
 ### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Intermedio · 20 min

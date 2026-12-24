@@ -235,6 +235,8 @@ Otros errores (un `NullPointerException`, por ejemplo) no entran en ese `catch`:
 
 #### Comprueba que funciona
 
+1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `P-104 despachado en moto` y después `Exception in thread "main" PesoExcedidoException: El pedido P-105 pesa 80 kg y el máximo es 50 kg`.
+
 **Si no ves eso:** si el compilador dice que no encuentra `PesoExcedidoException`, falta la clase al principio del archivo → cópiala arriba de `Reparto`. Si el mensaje sale vacío (`null`), el constructor de la excepción no le pasa el texto a `super(...)`.
 
 ### Tema 3: No devolver null: Optional · Intermedio · 20 min

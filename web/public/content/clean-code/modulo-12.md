@@ -434,6 +434,8 @@ Solo dos archivos nombran Spring: el que arranca la aplicación y el que conecta
 
 #### Comprueba que funciona
 
+1. Guarda `PedidoConfig.java` en `src/main/java/co/reparto/pedidos/config/`, cambia la prueba por la del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED`.
+
 **Si no ves eso:** si el segundo `grep` da más de `0`, pusiste una anotación de Spring (`@Service`, `@Component`) en `PedidoService` o en el dominio → quítala; el que conecta es `PedidoConfig`. Si la prueba no encuentra beans, `PedidoConfig` quedó fuera del paquete `co.reparto.pedidos` y Spring no lo ve.
 
 ### Tema 5: Ejecutar con ./gradlew bootRun · Básico · 15 min

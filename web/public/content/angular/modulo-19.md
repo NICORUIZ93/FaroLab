@@ -249,6 +249,8 @@ Así se ve en `localhost:4200/cuenta/datos`; en `/cuenta` dice «Tienes 2 pedido
 
 #### Comprueba que funciona
 
+1. Crea `pedidos`, `datos` y `cuenta/cuenta.routes.ts`, y cambia `app.routes.ts` y `app.html` como en el ejemplo. Toca «Mi cuenta». Debes ver: «Tienes 2 pedidos».
+
 **Si no ves eso:** la terminal dice que no encuentra `../pedidos/pedidos` → `cuenta.routes.ts` no quedó dentro de la carpeta `src/app/cuenta`. La página queda en blanco al entrar a `/cuenta` → el nombre en `.then(m => m.CUENTA_ROUTES)` no es igual al que exporta `cuenta.routes.ts`.
 
 ### Tema 3: Los Lazy chunks en ng build · Básico · 10 min
@@ -431,6 +433,8 @@ Después de tocar «Mi cuenta» sin haber entrado:
 ```
 
 #### Comprueba que funciona
+
+1. Crea `sesion.ts`, `sesion-guard.ts` y `entrar`, y cambia `app.routes.ts` (ejemplo 1). Recarga y toca «Mi cuenta». Debes ver: la dirección `/entrar`, el título «Entrar» y el botón «Entrar».
 
 **Si no ves eso:** entras a la cuenta sin sesión → el guard no está en la ruta: revisa `canActivate: [sesionGuard]` en la ruta `cuenta`. El botón «Entrar» no te lleva a `/cuenta` → `entrar.ts` debe activar la sesión antes de `navigateByUrl('/cuenta')`.
 
@@ -928,6 +932,8 @@ export const productoResolver: ResolveFn<boolean> = (route, state) => {
 El tipo viene como `ResolveFn<boolean>`: cámbialo por lo que traiga, como `ResolveFn<Producto>` en el tema 7.
 
 #### Comprueba que funciona
+
+1. Ejecuta `ng g guard admin --implements CanMatch`. Debes ver: `CREATE src/app/admin-guard.spec.ts` y `CREATE src/app/admin-guard.ts`, y en el archivo `export const adminGuard: CanMatchFn = (route, segments) => {`.
 
 **Si no ves eso:** el comando responde que el archivo ya existe → lo creaste en los temas 6 o 7: bórralo o usa otro nombre, por ejemplo `ng g guard admin2 --implements CanMatch`. Si `ng g guard` se queda esperando una respuesta, olvidaste `--implements`: elige el tipo con las flechas y Enter.
 

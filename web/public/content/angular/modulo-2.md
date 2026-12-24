@@ -368,9 +368,7 @@ $ node ejemplo.ts
 
 #### Explicación
 
-Un **genérico** es un tipo que se escoge al usar la función o la clase, escrito entre `< >`, por costumbre `T`. Así una misma función sirve para números, textos o productos sin perder el tipo. Angular lo usa en `signal<T>`, `input<T>` y `httpResource<T>`.
-
-- **Retorno `T`:** devuelve el mismo tipo que entró.
+Un **genérico** es un tipo que se escoge al usar la función o la clase, escrito entre `< >`, por costumbre `T`. Así una misma función sirve para números, textos o productos sin perder el tipo. Angular lo usa en `signal<T>`, `input<T>` y `httpResource<T>`. Como la función devuelve `T`, sale el mismo tipo que entró.
 
 #### Ejemplos
 

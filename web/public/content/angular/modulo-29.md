@@ -849,6 +849,8 @@ Cuatro rutas: inicio y los productos 1, 2 y 3, cada uno en su `browser/producto/
 
 #### Comprueba que funciona
 
+1. Guarda los ocho archivos del ejemplo 1, construye y enciende el servidor. Debes ver: `Prerendered 1 static route.`
+
 **Si no ves eso:** `/producto/7` responde sin «Producto 7» → falta `withComponentInputBinding()` en `app.config.ts`. `/pedido` llega armado → no reconstruiste después de cambiar `app.routes.server.ts`; cada cambio pide `ng build` y reiniciar el servidor.
 
 ### Tema 8: El error más común: localStorage y window en el servidor · Intermedio · 15 min

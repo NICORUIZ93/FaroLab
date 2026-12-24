@@ -675,6 +675,8 @@ $ curl -s localhost:8081/actuator/info
 
 #### Comprueba que funciona
 
+1. Con el `compose.yaml` del tema 3 ejecuta `curl -s -o /dev/null -w '%{http_code}\n' localhost:8081/actuator/info`. Debes ver: `404`.
+
 **Si no ves eso:** si `up` se queda en `Waiting` y termina diciendo que una dependencia no quedó sana, el `test` del healthcheck está mal escrito: revisa el usuario de `pg_isready` y el puerto de `/dev/tcp/localhost/…`. Si `info` sigue en 404, no hiciste `down` antes del `up`.
 
 ### Tema 6: El error más común: el servicio arranca antes que su base de datos · Intermedio · 15 min
