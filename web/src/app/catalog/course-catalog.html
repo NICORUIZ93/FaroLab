@@ -21,6 +21,7 @@
           <span>Buscar cursos o temas…</span>
           <kbd>{{ palette.shortcutLabel }}</kbd>
         </button>
+        <app-boton-cuenta />
         <div class="theme-switcher" role="group" aria-label="Tema de la aplicación">
           <button type="button" [attr.aria-pressed]="themeService.theme() === 'light'" (click)="themeService.setTheme('light')">Claro</button>
           <button type="button" [attr.aria-pressed]="themeService.theme() === 'sepia'" (click)="themeService.setTheme('sepia')">Sepia</button>
@@ -233,9 +234,25 @@
     <section class="backup" aria-labelledby="backup-title">
       <div class="backup-intro">
         <h2 id="backup-title" tabindex="-1">Copia de tu progreso</h2>
-        <p>Tu avance se guarda localmente en este navegador. Exporta o restaura tu archivo JSON en cualquier momento.</p>
+        @if (cuenta.disponible) {
+          @if (cuenta.correo(); as correo) {
+            <p>Tu avance se guarda en este navegador y en tu cuenta <strong>{{ correo }}</strong>, dentro de una carpeta de tu Drive que solo FaroLab puede abrir.</p>
+          } @else {
+            <p>Tu avance vive solo en este navegador. Entra con Google para no perderlo y seguir en otro equipo. FaroLab no puede ver tus archivos.</p>
+          }
+          @if (cuenta.mensaje()) { <p role="alert">{{ cuenta.mensaje() }}</p> }
+        } @else {
+          <p>Tu avance se guarda localmente en este navegador. Exporta o restaura tu archivo JSON en cualquier momento.</p>
+        }
       </div>
       <div class="backup-actions">
+        @if (cuenta.disponible) {
+          @if (cuenta.correo()) {
+            <button type="button" class="btn btn-secondary" (click)="cuenta.salir()">Salir de la cuenta</button>
+          } @else {
+            <button type="button" class="btn btn-secondary" (click)="cuenta.entrar()">Entrar con Google</button>
+          }
+        }
         <button type="button" class="btn btn-secondary" (click)="downloadProgressBackup()">Descargar copia</button>
         <button type="button" class="btn btn-secondary" (click)="progressFileInput.click()">Restaurar copia</button>
         <input #progressFileInput type="file" accept="application/json,.json" aria-label="Seleccionar copia de progreso JSON" (change)="restoreProgress(progressFileInput)" />

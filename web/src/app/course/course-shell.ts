@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { ArrowLeft, LucideAngularModule, Menu, Moon, Search, Sun, X } from 'lucide-angular';
 import { filter, map, startWith } from 'rxjs';
+import { BotonCuentaComponent } from '../cuenta/boton-cuenta';
 import { findTrack } from '../course-data';
 import { CommandPaletteService } from '../command-palette.service';
 import { ProgressService } from '../progress.service';
@@ -15,7 +16,7 @@ import { OfflineLibraryService } from '../offline-library.service';
 
 @Component({
   selector: 'app-course-shell',
-  imports: [CommonModule, RouterLink, RouterOutlet, LucideAngularModule, LessonIndexComponent],
+  imports: [CommonModule, RouterLink, RouterOutlet, LucideAngularModule, LessonIndexComponent, BotonCuentaComponent],
   templateUrl: './course-shell.html',
   styleUrl: './course-shell.scss',
 })

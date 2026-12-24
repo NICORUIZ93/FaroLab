@@ -1,6 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { readMigratedStorage } from './brand-storage';
 import { TRACKS } from './course-data';
+import type { CopiaProgreso } from './cuenta/fusion-progreso';
 import { applyRenumberings, latestRenumberingVersion, RENUMBERING_VERSION_KEY } from './module-renumbering';
 
 export interface TrackProgress {
@@ -80,6 +81,11 @@ export class ProgressService {
   private reviews = signal<ReviewItem[]>(this.loadReviews());
   private xp = signal<number>(this.loadNumber(XP_KEY, LEGACY_STORAGE_KEYS.xp));
   private badges = signal<Badge[]>(this.loadList<Badge>(BADGES_KEY, LEGACY_STORAGE_KEYS.badges));
+
+  /** Cambia cada vez que cambia algo que se guarda; lo observa la sincronización con la cuenta. */
+  readonly revision = computed(() => ({
+    pistas: this.state(), actividad: this.activity(), repasos: this.reviews(), puntos: this.xp(), insignias: this.badges(),
+  }));
 
   private loadNumber(key: string, legacyKeys: readonly string[]): number {
     try {
@@ -192,8 +198,16 @@ export class ProgressService {
       exportedAt: new Date().toISOString(),
       renumberingVersion: latestRenumberingVersion(),
       tracks: this.state(),
-      gamification: { xp: this.xp(), badges: this.badges(), reviews: this.reviews() },
+      gamification: { xp: this.xp(), badges: this.badges(), reviews: this.reviews(), activity: this.activity() },
     }, null, 2);
+  }
+
+  /** Comprueba una copia sin aplicarla y la devuelve. Lanza un error si no es válida. */
+  parseBackup(raw: string): CopiaProgreso {
+    let copia: CopiaProgreso;
+    try { copia = JSON.parse(raw) as CopiaProgreso; } catch { throw new Error('El archivo no contiene JSON válido.'); }
+    this.validateRawBackupStructure(copia);
+    return copia;
   }
 
   importProgress(raw: string): void {
@@ -223,7 +237,7 @@ export class ProgressService {
   /** Puntos, insignias y repasos de la copia, si los trae; los datos raros se ignoran. */
   private importGamification(raw: unknown): void {
     if (!raw || typeof raw !== 'object') return;
-    const g = raw as { xp?: unknown; badges?: unknown; reviews?: unknown };
+    const g = raw as { xp?: unknown; badges?: unknown; reviews?: unknown; activity?: unknown };
     if (typeof g.xp === 'number' && Number.isFinite(g.xp) && g.xp >= 0) {
       this.xp.set(Math.floor(g.xp));
       this.safeWriteStorage(XP_KEY, String(this.xp()));
@@ -238,6 +252,11 @@ export class ProgressService {
       const reviews = g.reviews.filter((r): r is ReviewItem => !!r && okString(r.trackId, 80) && Number.isSafeInteger(r.moduleId) && okString(r.exerciseId) && okString(r.label) && okString(r.recordedAt, 40)).slice(0, 200);
       this.reviews.set(reviews);
       this.safeWriteStorage(REVIEW_KEY, JSON.stringify(reviews));
+    }
+    if (g.activity && typeof g.activity === 'object' && !Array.isArray(g.activity)) {
+      const dias = Object.entries(g.activity).filter(([d, n]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isSafeInteger(n) && (n as number) > 0).slice(-2000);
+      this.activity.set(Object.fromEntries(dias) as Record<string, number>);
+      this.safeWriteStorage(ACTIVITY_KEY, JSON.stringify(this.activity()));
     }
   }
 

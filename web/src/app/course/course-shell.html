@@ -12,6 +12,7 @@
     <button class="search-trigger" aria-label="Buscar cursos, módulos y temas" (click)="paletteService.open()">
       <lucide-icon [img]="icons.Search" /><span>Buscar</span><kbd>{{ paletteService.shortcutLabel }}</kbd>
     </button>
+    <app-boton-cuenta />
     <div class="theme-switcher shell-themes" role="group" aria-label="Tema de la aplicación">
       <button type="button" [attr.aria-pressed]="themeService.theme() === 'light'" (click)="themeService.setTheme('light')">Claro</button>
       <button type="button" [attr.aria-pressed]="themeService.theme() === 'sepia'" (click)="themeService.setTheme('sepia')">Sepia</button>

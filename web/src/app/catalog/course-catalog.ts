@@ -6,6 +6,8 @@ import { TRACKS } from '../course-data';
 import { TRACK_GUIDES } from '../track-guides';
 import { CommandPaletteService } from '../command-palette.service';
 import { TRACK_ICONS } from '../icon-registry';
+import { BotonCuentaComponent } from '../cuenta/boton-cuenta';
+import { CuentaService } from '../cuenta/cuenta.service';
 import { ProgressService } from '../progress.service';
 import { ThemeService } from '../theme.service';
 import { TopicIndexService } from '../topic-index.service';
@@ -37,7 +39,7 @@ interface TrackCard {
 /** Biblioteca de cursos: cada track es un libro progresivo de cero a máster. */
 @Component({
   selector: 'app-course-catalog',
-  imports: [CommonModule, RouterLink, LucideAngularModule],
+  imports: [CommonModule, RouterLink, LucideAngularModule, BotonCuentaComponent],
   templateUrl: './course-catalog.html',
   styleUrl: './course-catalog.scss',
 })
@@ -56,6 +58,7 @@ export class CourseCatalogComponent {
     { id: 'logistics', label: 'Logística' },
   ];
   readonly themeService = inject(ThemeService);
+  readonly cuenta = inject(CuentaService);
   readonly topicIndex = inject(TopicIndexService);
   readonly backupStatus = signal('');
 
