@@ -650,7 +650,9 @@ Node no encuentra `./precios` porque el archivo se llama `precios.js`. En Node s
 
 #### Comprueba que funciona
 
-1. Vuelve a poner `.js`, guarda y ejecuta. Debes ver: otra vez `2975`.
+1. En la carpeta crea `package.json`, `precios.js` y `main.js` del ejemplo 1, guarda los tres y ejecuta `node main.js`. Debes ver: `2975`.
+2. Quita el `.js` del `import` como en el ejemplo 3 y ejecuta. Debes ver: `Error [ERR_MODULE_NOT_FOUND]` y la pista `Did you mean to import "./precios.js"?`.
+3. Vuelve a poner `.js`, guarda y ejecuta. Debes ver: otra vez `2975`.
 
 2. **Rompe y comprueba · 2 min:** cambia `package.json` por `{ "name": "esm" }` (sin `"type": "module"`), guarda y ejecuta `node main.js`. Debes ver: `2975` y debajo un aviso `[MODULE_TYPELESS_PACKAGE_JSON] Warning: … Reparsing as ES module because module syntax was detected.` Funciona, pero Node tuvo que adivinar. Vuelve a poner `"type": "module"` y el aviso desaparece.
 

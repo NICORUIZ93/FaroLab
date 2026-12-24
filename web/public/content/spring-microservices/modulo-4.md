@@ -1270,7 +1270,8 @@ Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, n
 
 #### Comprueba que funciona
 
-1. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
+1. Ejecuta el ejemplo 1. Debes ver 10 llamadas por copia.
+2. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
 
 2. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
 

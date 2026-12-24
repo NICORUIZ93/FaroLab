@@ -315,7 +315,8 @@ Aparece Lazy chunk files, con una fila por cada grupo perezoso. El chunk sin nom
 
 #### Comprueba que funciona
 
-1. Vuelve a los archivos del tema 2 y ejecuta `ng build` otra vez. Debes ver: una tabla `Lazy chunk files` con las filas `cuenta-routes` y `productos`.
+1. Pon el `app.routes.ts` del ejemplo 1 (todo con `component`) y ejecuta `ng build`. Debes ver: solo la tabla `Initial chunk files`, sin `Lazy chunk files`.
+2. Vuelve a los archivos del tema 2 y ejecuta `ng build` otra vez. Debes ver: una tabla `Lazy chunk files` con las filas `cuenta-routes` y `productos`.
 
 **Si no ves eso:** `ng build` dice que no encuentra el proyecto → ejecútalo en la carpeta que tiene `angular.json`. Falta la fila `productos` en el paso 1 → `app.routes.ts` todavía tiene `import { Productos }` arriba. Los nombres de archivo (`chunk-….js`) y los tamaños no serán idénticos a los del ejemplo: lo que importa son las filas.
 
@@ -674,7 +675,7 @@ a19-resolver
 
 **Ejemplo 1 · El detalle de un producto, listo al entrar**
 
-Con el servidor de práctica encendido. `inicio.ts` es el del tema 1, y la barra vuelve a la del tema 1 (sin Admin):
+Necesitas el servidor de práctica del [capítulo 16](/curso/angular/16), encendido en otra terminal con `node api/servidor.mjs`. `inicio.ts` es el del tema 1, y la barra vuelve a la del tema 1 (sin Admin):
 
 `src/app/app.ts`
 

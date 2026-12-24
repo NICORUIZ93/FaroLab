@@ -800,7 +800,9 @@ El encabezado pidió el `Store` y nadie lo había registrado: la página se qued
 
 #### Comprueba que funciona
 
-1. Vuelve a poner la línea, guarda y toca «Pan de bono» y «Mantecada». Debes ver: otra vez «Carrito: 2 productos · Total: 5500».
+1. Guarda `carrito.selectors.ts`, `app.config.ts`, `encabezado.ts` y `catalogo.ts` del ejemplo 1, y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
+2. Quita la línea `provideStore(...)` de `app.config.ts` como en el ejemplo 2, guarda y abre F12. Debes ver: `` ERROR ɵNotFound: NG0201: No provider found for `_Store`. `` y la página solo con «Panadería La Espiga».
+3. Vuelve a poner la línea, guarda y toca «Pan de bono» y «Mantecada». Debes ver: otra vez «Carrito: 2 productos · Total: 5500».
 
 2. **Rompe y comprueba · 2 min:** en `app.config.ts` del ejemplo 1 escribe `provideStore({ carritos: carritoReducer })` (con s), guarda y abre la consola (F12). Debes ver: el aviso `The feature name "carrito" does not exist in the state`, el error `Cannot read properties of undefined (reading 'items')` y la línea «Carrito: …» desaparece. La clave de `provideStore` debe ser la misma que lee `createFeatureSelector('carrito')`. Vuelve a `carrito`.
 

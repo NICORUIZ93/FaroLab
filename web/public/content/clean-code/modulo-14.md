@@ -521,7 +521,8 @@ En todo el capítulo no cambió ni una línea de `Pedido`, de `PedidoService` ni
 
 #### Comprueba que funciona
 
-1. Devuelve `PedidoConfig.java` a la versión del tema 4, sin ese `@Bean`, y ejecuta otra vez. Debes ver: `Tomcat started on port 8080` y `Started RepartoApplication`.
+1. Deja `PedidoPersistenceAdapter.java` escrito, pon `PedidoConfig.java` como en el ejemplo 1 (con el `@Bean pedidoRepository()` viejo) y ejecuta `./gradlew bootRun`. Debes ver: `APPLICATION FAILED TO START` y `required a single bean, but 2 were found:` con `pedidoPersistenceAdapter` y `pedidoRepository`.
+2. Devuelve `PedidoConfig.java` a la versión del tema 4, sin ese `@Bean`, y ejecuta otra vez. Debes ver: `Tomcat started on port 8080` y `Started RepartoApplication`.
 
 **Si no ves eso:** si en el ejemplo 1 el error dice `cannot find symbol: class PedidoRepositoryEnMemoria`, ya borraste esa clase → para provocar el error, recupérala del capítulo 12 o sáltate este paso. Si en el paso 1 sigue el error de dos beans, quedó otra clase con `@Component` que implementa `PedidoRepository`.
 

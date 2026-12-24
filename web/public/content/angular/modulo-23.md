@@ -6,6 +6,8 @@
 
 **Sigues con:** [Módulo 24: Autenticación](/curso/angular/24).
 
+**Punto de partida:** una aplicación nueva creada con `ng new mi-primera-app` (capítulo 0). No necesitas los capítulos anteriores.
+
 Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `src/app` para la tienda, carpeta `e2e` para las pruebas), enciende la tienda con `ng serve` y corre el mismo comando en otra terminal.
 
 ## Aprende construyendo
@@ -358,7 +360,9 @@ Running 1 test using 1 worker
 
 #### Comprueba que funciona
 
-1. Vuelve a `'Agregar Pan de bono'` y ejecuta. Debes ver: `1 passed`.
+1. Cambia `e2e/tienda.spec.ts` por el del ejemplo 1 y ejecuta `npx playwright test e2e/tienda.spec.ts`. Debes ver: `› agregar un pan de bono` y `1 passed`.
+2. Cambia el nombre del botón por solo `'Agregar'` (ejemplo 2) y ejecuta. Debes ver: `strict mode violation: getByRole('button', { name: 'Agregar' }) resolved to 3 elements`, con los tres botones listados.
+3. Vuelve a `'Agregar Pan de bono'` y ejecuta. Debes ver: `1 passed`.
 
 **Si no ves eso:** en el ejemplo 1 falla esperando el encabezado → tu `app.html` no tiene el `<h1>Panadería La Espiga</h1>` del tema 1, o el nombre está escrito distinto. En el ejemplo 2 no sale `resolved to 3 elements` → la lista no tiene los tres productos: usa el `app.ts` del tema 1.
 

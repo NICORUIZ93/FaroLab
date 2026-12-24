@@ -786,7 +786,8 @@ Cada `implementation project(...)` es una flecha del diagrama del tema 1. Si una
 
 #### Comprueba que funciona
 
-1. Vuelve a poner la línea, como en el tema 2, y ejecuta. Debes ver: `> Task :application:compileJava` y `BUILD SUCCESSFUL`.
+1. Quita `implementation project(':domain')` de `application/build.gradle`, como en el ejemplo 1, y ejecuta `./gradlew build`. Debes ver: `> Task :application:compileJava FAILED` y `error: package co.reparto.pedidos.domain does not exist`.
+2. Vuelve a poner la línea, como en el tema 2, y ejecuta. Debes ver: `> Task :application:compileJava` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si en el ejemplo 1 compila igual, el `build.gradle` de la raíz agrega `project(':domain')` a todos los módulos → déjalo como el del ejemplo 1 del tema 2. Si en el paso 1 sigue fallando, escribiste `project('domain')` sin los dos puntos: debe ser `project(':domain')`.
 

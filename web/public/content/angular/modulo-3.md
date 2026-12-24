@@ -653,7 +653,9 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 
 #### Comprueba que funciona
 
-1. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
+1. Copia el `app.ts` y el `app.html` del ejemplo 1 (necesitas el `Saludo` del tema 4) y guarda. Debes ver: «Panadería La Espiga» y debajo «saludo works!».
+2. Quita `Saludo` del `imports` como en el ejemplo 2 y ejecuta `ng build`. Debes ver: `NG8001: 'app-saludo' is not a known element`.
+3. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
 
 2. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
 

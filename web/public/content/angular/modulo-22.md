@@ -237,7 +237,7 @@ Compared values have no visual difference.
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** ya está en el ejemplo 2: pide 4800 y lee el `- Expected / + Received`. Vuelve a 4700 al terminar.
+1. **Rompe y comprueba · 2 min:** en `suma.spec.ts` del ejemplo 1 cambia `toBe(4700)` por `toBe(4800)` y corre la prueba. Debes ver: que falla, con `- Expected` 4800 y `+ Received` 4700. Vuelve a 4700.
 
 **Si no ves eso:** la cuenta de `Test Files` incluye otros archivos → no usaste `--include` y corrieron todas las pruebas del proyecto. La terminal marca que no conoce `describe` o `expect` → el archivo no termina en `.spec.ts`; renómbralo.
 

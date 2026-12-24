@@ -707,7 +707,9 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 
 #### Comprueba que funciona
 
-1. Devuelve el título a «Panadería La Espiga» y corre `act` otra vez. Debes ver: de nuevo `🏁  Job succeeded`.
+1. Guarda `.github/workflows/ci.yml` y `app.spec.ts`, abre Docker y ejecuta el `act push -P …` del ejemplo 1. Debes ver: `Tests  1 passed (1)` y, al final, `🏁  Job succeeded`.
+2. Cambia el título de `app.html` a `<h1>Panadería</h1>` como en el ejemplo 3, guarda y vuelve a correr `act`. Debes ver: `AssertionError: expected 'Panadería' to contain 'Panadería La Espiga'` y `🏁  Job failed`, sin que corra «Construir».
+3. Devuelve el título a «Panadería La Espiga» y corre `act` otra vez. Debes ver: de nuevo `🏁  Job succeeded`.
 
 **Si no ves eso:** falla en «Instalar dependencias» con `npm error code EUSAGE` → falta `package-lock.json` (ejemplo 2); corre `npm install` para crearlo. `act` no encuentra el workflow → el archivo debe estar exactamente en `.github/workflows/`, con el punto inicial. Error de conexión con Docker → Docker Desktop está cerrado; ábrelo y espera a que arranque.
 
