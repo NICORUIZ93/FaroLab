@@ -1,4 +1,4 @@
-# Módulo 16: Proyecto final: una tienda de pedidos en la nube
+# Módulo 16: Proyecto integrador: una tienda de pedidos en la nube
 
 **Objetivo:** juntar todo lo aprendido en **una aplicación completa** que funciona de punta a punta: un cliente inicia sesión, crea un pedido por una **API protegida**, el pedido se guarda en una **base de datos**, se encola, otra función lo **procesa** en segundo plano y, si algo falla, una **alarma avisa** al equipo. Todo en tu ordenador con Floci, y cada resultado comprobado.
 

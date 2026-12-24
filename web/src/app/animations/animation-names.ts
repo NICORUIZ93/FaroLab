@@ -1288,4 +1288,10 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'cl17-particiones': 'Particiones: cero filas sin ningún error',
   'cl17-kinesis': 'Kinesis: la clave decide el shard',
   'cl17-firehose': 'Firehose: junta eventos y los deja en S3',
+  'cl18-crear-leer-efecto': 'Crear, volver a leer y buscar el efecto',
+  'cl18-cloudfront': 'CloudFront delante de un bucket',
+  'cl18-vectores': 'Buscar por parecido',
+  'cl18-codebuild': 'Una compilación necesita un rol',
+  'cl18-permisos': 'Verified Permissions: lo no permitido queda negado',
+  'cl18-ia-simulada': 'Cómo descubrir una respuesta simulada',
 };

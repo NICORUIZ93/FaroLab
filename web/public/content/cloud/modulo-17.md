@@ -2,9 +2,11 @@
 
 **Objetivo:** guardar los eventos de la tienda en S3 y consultarlos con SQL sin encender una base de datos; ordenar una transmisión de eventos con Kinesis y dejarla en S3 con Firehose, lista para consultar.
 
-**Vienes de:** [Módulo 16: Proyecto final: una tienda de pedidos en la nube](/curso/cloud/16).
+**Vienes de:** [Módulo 16: Proyecto integrador: una tienda de pedidos en la nube](/curso/cloud/16).
 
-Con el proyecto final terminaste la primera parte del curso. Aquí empieza la segunda: servicios que aparecen cuando la tienda crece. Todo lo de este módulo se ejecuta en Floci. Athena usa por dentro un motor SQL real (DuckDB), y al final de cada tema verás qué cambia en AWS.
+**Sigues con:** [Módulo 18: El mapa completo: todos los servicios de AWS en Floci](/curso/cloud/18).
+
+Con el proyecto integrador terminaste la primera parte del curso. Aquí empieza la segunda: servicios que aparecen cuando la tienda crece. Todo lo de este módulo se ejecuta en Floci. Athena usa por dentro un motor SQL real (DuckDB), y al final de cada tema verás qué cambia en AWS.
 
 ## Punto de partida
 

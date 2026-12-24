@@ -13,16 +13,18 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
 - [x] **Quitar el texto de relleno repetido** (2026-11-24: 8 secciones de plantilla en 1.301 temas, más las plantillas «Entender X te permite…», «Este tema te guía por…» y la frase genérica de analogías; −53.000 líneas).
 - [ ] **Migrar a v4 el resto del catálogo** (`docker`, `kubernetes` y `cloud` (Floci, 15 módulos M0–M14) hechos el 2026-12-15, cada módulo verificado; `ciberseguridad` (20 módulos M0–M19, 175 salidas verificadas) hecho el 2026-12-23; faltan `sql`, `linux`, `ios` y bloque ingeniería/matemáticas) siguiendo `docs/ESTANDAR.md`.
 - [/] **Ampliar el curso de Cloud a lo que ofrece Floci** (floci.io: AWS, Azure, GCP y OCI). Regla: solo entra lo que se comporta de verdad en Floci; si solo guarda datos, se dice. Hecho: M14 y M15 rehechos con ejecución real y **M17 Datos (Athena, Glue, Kinesis, Firehose)** (2026-12-24). Orden propuesto:
-  - [ ] M18 Contenedores: ECR, EKS y autoescalado
-  - [ ] M19 Entrega continua: CodeBuild, CodeDeploy y CodePipeline (en la sonda, CodeBuild terminó en FAILED: investigar antes)
-  - [ ] M20 Automatización: EventBridge Scheduler y Pipes, SES
-  - [ ] M21 Borde: CloudFront, Route 53, ACM y WAF
-  - [ ] M22 Auditoría: CloudTrail, Config, GuardDuty y Security Hub
-  - [ ] M23 Más bases: Aurora, DocumentDB, Neptune, OpenSearch y Redshift
-  - [ ] M24 AppSync y MSK
-  - [ ] M25 IA: Bedrock y S3 Vectors (la respuesta del modelo es simulada)
-  - [ ] M26 Costos y continuidad: Budgets, Cost Explorer y Backup
-  - [ ] M27–M29 Azure, Google Cloud y Oracle Cloud con sus emuladores
+  - [x] M18 Mapa completo (2026-12-24): los 139 servicios que reporta Floci 2.7.0, probados y clasificados (laboratorio, motor real, actúa, guarda, responde, simulado, parcial).
+  - [ ] M19 Contenedores: ECR, EKS (el nodo k3s se detuvo en el entorno de prueba: investigar) y autoescalado
+  - [ ] M20 Entrega continua: CodeBuild (funciona; exige que el rol exista), CodeDeploy y CodePipeline
+  - [ ] M21 Automatización: Scheduler, Pipes y SES
+  - [ ] M22 Borde: CloudFront, ACM y WAF
+  - [ ] M23 Auditoría: CloudTrail, Config y Verified Permissions
+  - [ ] M24 Más bases: Aurora, DocumentDB, Neptune, OpenSearch y Redshift
+  - [ ] M25 AppSync, MSK y Amazon MQ
+  - [ ] M26 IA: S3 Vectors y Bedrock (respuesta simulada)
+  - [ ] M27 Costos y respaldo
+  - [ ] M28–M30 Azure, Google Cloud y Oracle Cloud con sus emuladores
+  - [ ] Proyecto final del curso, siempre en el último módulo (el M16 es el proyecto integrador de la primera parte)
 - [x] **Balanceo de carga donde corresponde** (2026-12-24, todo ejecutado): Docker M15 T5, Kubernetes M3 T5, Cloud M14 T3–T4 y M15, SQL M14 T3, Spring Microservices M4 T7. Pendiente: Spring Boot M16, WebSocket con varias copias y broker externo.
 - [ ] **Autonomía de los cursos** (regla en `docs/ESTANDAR.md`, auditoría en `docs/AUDITORIA_AUTONOMIA.md`). Hecho el 2026-12-14: ningún curso depende de otro (validador); «Punto de partida» con proyectos descargables compilados en Spring Boot 1–15, 21, 22 y 27, Clean Code 11–18 y Angular; Spring Microservices M0 con su propio `reparto-api.zip`. Hecho el 2026-12-15: **Spring Boot 16–20 y 23–26 reescritos** (cada uno genera su proyecto en start.spring.io, con salidas ejecutadas; en 19 y 26 se indica qué solo corre fuera, como el servidor Sonar y GitHub Actions). Pendiente: aplicar la regla al migrar a v4 `ios`, `cloud`, `linux`, `sql`, `ciberseguridad` y matemáticas: esos cursos siguen en el formato anterior y su autonomía se resuelve en la migración.
 

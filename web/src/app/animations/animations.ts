@@ -261,6 +261,7 @@ import { CL14_ALB, CL14_NLB, CL14_VPC_SG, CL14_VPC_SUBREDES } from './codigo-viv
 import { CL15_ECS_DESPLIEGUE, CL15_ECS_FARGATE, CL15_ECS_TAREA } from './codigo-vivo/cloud-m15-ecs';
 import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
 import { CL17_ATHENA, CL17_FIREHOSE, CL17_KINESIS, CL17_PARTICIONES } from './codigo-vivo/cloud-m17-datos';
+import { CL18_CLOUDFRONT, CL18_CODEBUILD, CL18_CREAR_LEER_EFECTO, CL18_IA_SIMULADA, CL18_PERMISOS, CL18_VECTORES } from './codigo-vivo/cloud-m18-mapa';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1558,4 +1559,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl17-particiones': { title: ANIMATION_TITLES['cl17-particiones'], component: CodigoVivoComponent, inputs: { config: CL17_PARTICIONES } },
   'cl17-kinesis': { title: ANIMATION_TITLES['cl17-kinesis'], component: CodigoVivoComponent, inputs: { config: CL17_KINESIS } },
   'cl17-firehose': { title: ANIMATION_TITLES['cl17-firehose'], component: CodigoVivoComponent, inputs: { config: CL17_FIREHOSE } },
+  'cl18-crear-leer-efecto': { title: ANIMATION_TITLES['cl18-crear-leer-efecto'], component: CodigoVivoComponent, inputs: { config: CL18_CREAR_LEER_EFECTO } },
+  'cl18-cloudfront': { title: ANIMATION_TITLES['cl18-cloudfront'], component: CodigoVivoComponent, inputs: { config: CL18_CLOUDFRONT } },
+  'cl18-vectores': { title: ANIMATION_TITLES['cl18-vectores'], component: CodigoVivoComponent, inputs: { config: CL18_VECTORES } },
+  'cl18-codebuild': { title: ANIMATION_TITLES['cl18-codebuild'], component: CodigoVivoComponent, inputs: { config: CL18_CODEBUILD } },
+  'cl18-permisos': { title: ANIMATION_TITLES['cl18-permisos'], component: CodigoVivoComponent, inputs: { config: CL18_PERMISOS } },
+  'cl18-ia-simulada': { title: ANIMATION_TITLES['cl18-ia-simulada'], component: CodigoVivoComponent, inputs: { config: CL18_IA_SIMULADA } },
 };

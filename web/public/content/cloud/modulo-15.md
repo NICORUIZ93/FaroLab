@@ -8,7 +8,7 @@ Necesitas Docker, la AWS CLI v2, `jq` y `curl` (módulo 0). El «Punto de partid
 
 **Vienes de:** [Módulo 14: Redes en la nube: VPC, grupos de seguridad y balanceadores de carga](/curso/cloud/14).
 
-**Sigues con:** [Módulo 16: Proyecto final: una tienda de pedidos en la nube](/curso/cloud/16).
+**Sigues con:** [Módulo 16: Proyecto integrador: una tienda de pedidos en la nube](/curso/cloud/16).
 
 ## Punto de partida
 

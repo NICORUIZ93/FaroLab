@@ -2915,6 +2915,32 @@
         "title": "Firehose: de los eventos al lago, y cierre",
         "fragment": "tema-4-firehose-de-los-eventos-al-lago-y-cierre"
       }
+    ],
+    "18": [
+      {
+        "title": "Cómo leer el mapa y cómo probar un servicio nuevo",
+        "fragment": "tema-1-como-leer-el-mapa-y-como-probar-un-servicio-nuevo"
+      },
+      {
+        "title": "Cómputo, red y borde",
+        "fragment": "tema-2-computo-red-y-borde"
+      },
+      {
+        "title": "Datos: bases, almacenamiento y analítica",
+        "fragment": "tema-3-datos-bases-almacenamiento-y-analitica"
+      },
+      {
+        "title": "Integración, automatización y entrega",
+        "fragment": "tema-4-integracion-automatizacion-y-entrega"
+      },
+      {
+        "title": "Seguridad, identidad y cuentas",
+        "fragment": "tema-5-seguridad-identidad-y-cuentas"
+      },
+      {
+        "title": "Observabilidad, costos, inteligencia artificial y gobierno",
+        "fragment": "tema-6-observabilidad-costos-inteligencia-artificial-y-gobierno"
+      }
     ]
   },
   "control-1": {

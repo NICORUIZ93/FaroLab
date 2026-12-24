@@ -904,6 +904,80 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "18",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Cómo leer el mapa y cómo probar un servicio nuevo",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 1,
+      "fragment": "tema-1-como-leer-el-mapa-y-como-probar-un-servicio-nuevo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cómputo, red y borde",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 2,
+      "fragment": "tema-2-computo-red-y-borde"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Datos: bases, almacenamiento y analítica",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 3,
+      "fragment": "tema-3-datos-bases-almacenamiento-y-analitica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integración, automatización y entrega",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-integracion-automatizacion-y-entrega"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Seguridad, identidad y cuentas",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 5,
+      "fragment": "tema-5-seguridad-identidad-y-cuentas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Observabilidad, costos, inteligencia artificial y gobierno",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 6,
+      "fragment": "tema-6-observabilidad-costos-inteligencia-artificial-y-gobierno"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

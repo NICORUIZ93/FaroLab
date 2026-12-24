@@ -147,12 +147,12 @@ export const CLOUD_MODULES: CourseModule[] = [
     ['¿Qué diferencia hay entre el rol de ejecución y el rol de la tarea?', '¿Para qué sirven minimumHealthyPercent y maximumPercent?'],
     ['ECS', 'Fargate', 'Task definition', 'Rolling update'],
     'Servicio con dos copias balanceadas, reposición automática y despliegue sin cortes'),
-  m(16, 'Proyecto final: una tienda de pedidos en la nube', 'Proyecto final', 'Experto', '4 h', '#1f7a5c',
+  m(16, 'Proyecto integrador: una tienda de pedidos en la nube', 'Proyecto integrador', 'Experto', '4 h', '#1f7a5c',
     'Integra todo el curso en una aplicación completa: usuarios en Cognito, API protegida con token, función que guarda en DynamoDB y encola en SQS, segunda función que procesa en segundo plano, datos en una plantilla de CloudFormation y una alarma que avisa por SNS si hay errores.',
     ['El diseño, la base de datos y las colas', 'Las dos funciones: crear y procesar', 'La API protegida y la prueba de punta a punta', 'Vigilar la aplicación y limpiar'],
     ['Crea un pedido con un token y comprueba que pasa de nuevo a procesado sin tocar nada', 'Provoca un error y sigue su rastro hasta el aviso en la cola del equipo'],
     ['¿Por qué se separa el recibir un pedido de procesarlo con una cola?', '¿Por qué se limpia en orden inverso al crear?'],
-    ['proyecto final', 'integración', 'Cognito', 'Lambda', 'CloudWatch'],
+    ['proyecto integrador', 'integración', 'Cognito', 'Lambda', 'CloudWatch'],
     'Tienda de pedidos completa en ~/labs/cloud/aurora/final: API con token, DynamoDB, SQS, Lambda, alarma y limpieza comprobada',
     ['aws']
   ),
@@ -163,6 +163,15 @@ export const CLOUD_MODULES: CourseModule[] = [
     ['¿Qué garantiza la clave de partición en Kinesis?', '¿Cuándo no conviene usar Athena?'],
     ['Athena', 'Glue', 'Kinesis', 'Firehose', 'lago de datos'],
     'Lago de datos en S3 con particiones, consultado con SQL y alimentado por Firehose, en ~/labs/cloud/aurora/datos',
+    ['aws']
+  ),
+  m(18, 'El mapa completo: todos los servicios de AWS en Floci', 'Mapa de servicios', 'Experto', '3 h 35 min', '#0f6d8c',
+    'Para qué sirve cada servicio de AWS que trae Floci, cuáles actúan de verdad en tu computador y cuáles solo guardan o simulan, con cada uno probado y laboratorios de CloudFront, S3 Vectors, Aurora, AppConfig, CodeBuild y Verified Permissions.',
+    ['Cómo leer el mapa y cómo probar un servicio nuevo', 'Cómputo, red y borde', 'Datos: bases, almacenamiento y analítica', 'Integración, automatización y entrega', 'Seguridad, identidad y cuentas', 'Observabilidad, costos, inteligencia artificial y gobierno'],
+    ['Descubre con dos frases opuestas que una respuesta de IA es simulada', 'Apaga una función con una bandera sin desplegar código'],
+    ['¿Qué demuestra crear un recurso y volver a leerlo, y qué no?', '¿Qué dice la política de confianza de un rol?'],
+    ['mapa de AWS', 'CloudFront', 'S3 Vectors', 'AppConfig', 'CodeBuild', 'Cedar'],
+    'Mapa de los servicios de AWS con su estado comprobado en Floci y seis laboratorios en ~/labs/cloud/aurora/mapa',
     ['aws']
   ),
 ];
