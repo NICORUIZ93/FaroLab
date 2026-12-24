@@ -175,7 +175,8 @@ Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una s
 
 #### Comprueba que funciona
 
-1. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
+1. Guarda `conductores-service/Dockerfile` y ejecuta `docker build -t reparto/conductores-service:0.0.1 conductores-service`. Debes ver: una línea que termina en `naming to docker.io/reparto/conductores-service:0.0.1 done`.
+2. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
 
 **Si no ves eso:** si el paso `COPY build/libs/*-SNAPSHOT.jar` falla, falta el `.jar` de ese servicio: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse a Docker, está apagado: ábrelo y repite.
 
@@ -445,7 +446,9 @@ conductores-service-1  | Caused by: java.net.ConnectException: Connection refuse
 
 #### Comprueba que funciona
 
-1. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
+1. Ejecuta `docker compose exec pedidos-service env | grep -E '^(SPRING|EUREKA)_' | sort`. Debes ver: cuatro variables, entre ellas `SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:19092`.
+2. Ejecuta `docker compose logs pedidos-service | grep 'Database: jdbc'`. Debes ver: `Database: jdbc:postgresql://postgres-pedidos:5432/pedidos`.
+3. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
 
 **Si no ves eso:** si `exec` dice que el servicio no está corriendo, el contenedor se cayó: mira `docker compose logs pedidos-service`. Si la variable no aparece, quedó mal sangrada en `compose.yaml`: debe ir debajo de `environment:`, con dos espacios más.
 

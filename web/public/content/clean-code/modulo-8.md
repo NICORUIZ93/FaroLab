@@ -811,9 +811,10 @@ Ahora `adentro` no importa nada y `afuera` importa `adentro`: todas las flechas 
 
 #### Comprueba que funciona
 
-1. Ejecuta `grep -rn "^import" adentro afuera | sort` (en Windows, usa la terminal de Git Bash). Debes ver: `adentro/ServicioEntregas.java:3:import afuera.NotificadorSms;`, la flecha al revés.
-
-2. Cambia `enviar` por `mandar` en `afuera/NotificadorSms.java` y ejecuta `java Main.java`. Debes ver: `adentro/ServicioEntregas.java:10: error: cannot find symbol`. Se rompió el centro por un cambio de afuera.
+1. Crea `Main.java`, `adentro/ServicioEntregas.java` y `afuera/NotificadorSms.java` como en el ejemplo 1 y, desde la carpeta que contiene `Main.java`, ejecuta `java Main.java`. Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`.
+2. Ejecuta `grep -rn "^import" adentro afuera | sort` (en Windows, usa la terminal de Git Bash). Debes ver: `adentro/ServicioEntregas.java:3:import afuera.NotificadorSms;`, la flecha al revés.
+3. Cambia `enviar` por `mandar` en `afuera/NotificadorSms.java` y ejecuta `java Main.java`. Debes ver: `adentro/ServicioEntregas.java:10: error: cannot find symbol`. Se rompió el centro por un cambio de afuera.
+4. Deja los cuatro archivos del ejemplo 3, ejecuta `java Main.java` y el mismo `grep`. Debes ver: la línea del SMS otra vez y, como único import, `afuera/NotificadorSms.java:3:import adentro.Notificador;`.
 
 **Si no ves eso:** si Java dice que no encuentra el paquete `adentro`, ejecutaste el comando desde dentro de una subcarpeta → vuelve a la carpeta donde está `Main.java`. Si el paso 4 todavía muestra `import afuera`, quedó la versión vieja de `adentro/ServicioEntregas.java`.
 

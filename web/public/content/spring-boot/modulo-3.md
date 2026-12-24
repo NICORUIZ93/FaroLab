@@ -306,7 +306,9 @@ Tablas en el esquema public: 0
 
 #### Comprueba que funciona
 
-1. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
+1. Guarda `InfoBaseDeDatos.java` del Ejemplo 1 y arranca con `dev`. Debes ver: `DataSource: com.zaxxer.hikari.HikariDataSource`, `HikariPool-1 - Start completed.` y `Conectado a: jdbc:postgresql://127.0.0.1:` seguido del puerto y `/reparto?ApplicationName=reparto-api`.
+2. Cámbiala por la versión con `JdbcClient` y arranca. Debes ver: `Base de datos: PostgreSQL 17` y `Tablas en el esquema public: 0`.
+3. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
 
 **Si no ves eso:** el puerto de la URL no es `32858` → es normal: Docker elige uno libre en cada arranque. No aparece ninguna de las líneas → la clase no tiene `@Component` o quedó fuera de `co.reparto.api`; revisa la línea `package`.
 

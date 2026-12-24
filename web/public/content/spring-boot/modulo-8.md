@@ -1431,7 +1431,8 @@ BUILD SUCCESSFUL in 8s
 
 #### Comprueba que funciona
 
-1. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
+1. Con el código del tema 6, crea un pedido suelto y luego el lote de Marta Díaz y Pedro Ruiz. Debes ver: una sola línea `PedidoService.crear(..) tardó`, aunque salen tres `SMS desde 00000`.
+2. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
 

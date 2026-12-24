@@ -332,7 +332,9 @@ El nombre queda pegado a la izquierda y el menú pegado a la derecha. `space-bet
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra `height: 200px;` y guarda. Debes ver: la franja crema se encoge a la altura del título (en el navegador, 80 px en vez de 200): `align-items: center` sigue ahí, pero ya no hay espacio que repartir. Devuelve la altura y el título queda otra vez en el medio.
+1. Copia el ejemplo 1 y guarda. Debes ver: «Panadería La Espiga» en el centro de una franja crema, tanto a lo ancho como a lo alto.
+2. Copia el ejemplo 2 y guarda. Debes ver: «La Espiga» pegado a la izquierda y «Inicio · Productos · Pedidos» pegado a la derecha, en la misma línea.
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra `height: 200px;` y guarda. Debes ver: la franja crema se encoge a la altura del título (en el navegador, 80 px en vez de 200): `align-items: center` sigue ahí, pero ya no hay espacio que repartir. Devuelve la altura y el título queda otra vez en el medio.
 
 **Si no ves eso:** en el ejemplo 1 el título queda centrado a lo ancho pero pegado arriba → falta `height: 200px` (sin altura extra no hay dónde centrar) o `align-items: center`. En el ejemplo 2 el menú sale debajo del nombre → la clase del `<header>` no coincide con `.encabezado`.
 
@@ -517,7 +519,9 @@ La de `50%` mide 200 px, la mitad de la columna. La de `50vw` mide 500 px, la mi
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `50vw` por `50%` en `.ventana` y guarda. Debes ver: las dos cajas miden lo mismo, `200` px. Ahora las dos se miden contra la columna de 400 px y ninguna contra la ventana. Vuelve a `50vw` y la segunda se ensancha otra vez.
+1. Copia el ejemplo 1 y guarda. Abre F12 → Elements y pasa el mouse por el aviso. Debes ver: que ocupa la mitad del ancho de la página (en el ejemplo, `492` de 984 px) y la letra más grande que la normal.
+2. Copia el ejemplo 2 y guarda. Pasa el mouse por cada caja. Debes ver: la de «50%» con `200` px y la de «50vw» más ancha, saliéndose del borde de la columna.
+3. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `50vw` por `50%` en `.ventana` y guarda. Debes ver: las dos cajas miden lo mismo, `200` px. Ahora las dos se miden contra la columna de 400 px y ninguna contra la ventana. Vuelve a `50vw` y la segunda se ensancha otra vez.
 
 **Si no ves eso:** el aviso ocupa todo el ancho → el `%` quedó pegado a otra cosa o falta; debe ser `width: 50%;`. En el ejemplo 2 las dos cajas miden igual → la segunda dice `50%` en vez de `50vw`.
 

@@ -762,7 +762,8 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 
 #### Comprueba que funciona
 
-1. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
+1. Con el `@SchemaMapping` del tema 5, manda `{ pedidos { cliente conductor { nombre } } }`. Debes ver: en el log, tres líneas: `Consulta: conductor 10`, `Consulta: conductor 20` y `Consulta: conductor 10`.
+2. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
 
 **Si no ves eso:** siguen saliendo tres consultas → quedaron los dos métodos (`@SchemaMapping` y `@BatchMapping`) o no reiniciaste; deja solo el de lotes.
 

@@ -787,8 +787,9 @@ Una sola letra de diferencia (`guia` en vez de `guias`) y la respuesta es un `40
 
 #### Comprueba que funciona
 
-1. Con el archivo de vuelta, repite. Debes ver: `HTTP 200`.
-2. Rompe y comprueba: envía `otro-namespace.xml`. Debes ver: `HTTP 404`.
+1. Sin `package-info.java`, pide una guía existente. Debes ver: `<faultcode>SOAP-ENV:Server</faultcode>` y `HTTP 500`.
+2. Con el archivo de vuelta, repite. Debes ver: `HTTP 200`.
+3. Rompe y comprueba: envía `otro-namespace.xml`. Debes ver: `HTTP 404`.
 
 **Si no ves eso:** el primer caso da `200` sin `package-info.java` → el servidor sigue corriendo la versión anterior; detén y arranca otra vez. Para ver la causa real de un `Server` fault, mira `../app.log`: Spring-WS registra la excepción completa. Cuando algo «no responde» en SOAP, compara letra por letra el espacio de nombres del sobre con el del `.xsd`.
 

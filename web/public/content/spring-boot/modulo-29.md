@@ -193,8 +193,9 @@ Execution Time: 0.4 ms
 
 #### Comprueba que funciona
 
-1. Borra el índice (`DROP INDEX idx_conductores_ubicacion;`) y repite: ahora aparece `Seq Scan`.
-2. **Si no ves eso:** sigue en `Seq Scan` con el índice creado → la tabla es tan pequeña que el planificador prefiere escanear; prueba con más filas o `SET enable_seqscan = off;` para comprobarlo.
+1. Corre el `EXPLAIN ANALYZE` con el índice creado. Debes ver: **Index Scan** (no `Seq Scan`).
+2. Borra el índice (`DROP INDEX idx_conductores_ubicacion;`) y repite: ahora aparece `Seq Scan`.
+3. **Si no ves eso:** sigue en `Seq Scan` con el índice creado → la tabla es tan pequeña que el planificador prefiere escanear; prueba con más filas o `SET enable_seqscan = off;` para comprobarlo.
 
 ### Tema 5: Filtrar por un área, no solo por radio · Experto · 30 min
 

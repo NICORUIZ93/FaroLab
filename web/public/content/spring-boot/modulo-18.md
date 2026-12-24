@@ -157,7 +157,8 @@ Los nombres de los campos pasaron de `distancia_km` a `getDistanciaKm()`: protob
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: cambia `peso_kg = 2` por `peso_kg = 1` (el mismo número que `distancia_km`) y corre `./gradlew -q generateProto`. Debes ver: `Field number 1 has already been used`. Devuélvelo a `= 2` (el tema 6 lo repite con más detalle).
+1. Crea el `.proto` y genera. Debes ver en la lista: `co/reparto/grpc/TarifaServiceGrpc.java` y `co/reparto/grpc/TarifaRequest.java`.
+2. Rompe y comprueba: cambia `peso_kg = 2` por `peso_kg = 1` (el mismo número que `distancia_km`) y corre `./gradlew -q generateProto`. Debes ver: `Field number 1 has already been used`. Devuélvelo a `= 2` (el tema 6 lo repite con más detalle).
 
 **Si no ves eso:** no aparece nada en `build/generated` → el `.proto` no está en `src/main/proto/` (la carpeta tiene ese nombre exacto). `Expected ";"` → falta un punto y coma en el `.proto`.
 
@@ -359,7 +360,9 @@ error UNAVAILABLE - failed to connect to all addresses; last error: UNKNOWN: ipv
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: detén el servidor y repite. Debes ver: `error UNAVAILABLE`.
+1. Con el servidor corriendo, ejecuta `python3 cliente.py 5 2`. Debes ver: `unario: 10600.0` y cinco líneas `tramo`.
+2. Ejecuta `python3 cliente.py -1 2`. Debes ver: `error INVALID_ARGUMENT`.
+3. Rompe y comprueba: detén el servidor y repite. Debes ver: `error UNAVAILABLE`.
 
 **Si no ves eso:** `ModuleNotFoundError: No module named 'grpc'` → no se instaló `grpcio` (usa un entorno virtual y vuelve a instalar). `No module named 'tarifa_pb2'` → ejecuta el script desde dentro de la carpeta `cliente`. `UNAVAILABLE` con el servidor corriendo → puerto distinto o el servidor aún no terminó de arrancar.
 

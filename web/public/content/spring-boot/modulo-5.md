@@ -159,8 +159,9 @@ AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué 
 
 #### Comprueba que funciona
 
-1. Cambia `ASIGNADO` por `ENTREGADO` en la línea 28 y ejecuta otra vez. Debes ver: `expected: ENTREGADO`, `but was: ASIGNADO` y `2 tests completed, 1 failed`.
-2. Devuelve `ASIGNADO` y ejecuta otra vez. Debes ver: las dos pruebas en `PASSED`.
+1. Guarda `PedidoTest.java` en `src/test/java/co/reparto/api/pedido` y ejecuta `./gradlew test --tests '*PedidoTest'`. Debes ver: `PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED`, `PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED` y `BUILD SUCCESSFUL`.
+2. Cambia `ASIGNADO` por `ENTREGADO` en la línea 28 y ejecuta otra vez. Debes ver: `expected: ENTREGADO`, `but was: ASIGNADO` y `2 tests completed, 1 failed`.
+3. Devuelve `ASIGNADO` y ejecuta otra vez. Debes ver: las dos pruebas en `PASSED`.
 
 **Si no ves eso:** dice que no encontró pruebas para `*PedidoTest` → guardaste el archivo en `src/main/java` y no en `src/test/java`, o el nombre de la clase no coincide con el del archivo. No compila `assertThat` → falta el `import static org.assertj.core.api.Assertions.assertThat`.
 
@@ -810,7 +811,8 @@ Las doce pruebas pasan. Este es el proyecto con el que empieza el capítulo 6, d
 
 #### Comprueba que funciona
 
-1. Agrega `@MockitoBean ConductorService` con su `given(...)` y ejecuta otra vez. Debes ver: `ConductorControllerTest > listaLosConductores() PASSED`.
+1. Guarda `ConductorControllerTest.java` sin el `@MockitoBean` y ejecuta `./gradlew test --tests '*ConductorControllerTest'`. Debes ver: `listaLosConductores() FAILED` y `No qualifying bean of type 'co.reparto.api.conductor.ConductorService' available`.
+2. Agrega `@MockitoBean ConductorService` con su `given(...)` y ejecuta otra vez. Debes ver: `ConductorControllerTest > listaLosConductores() PASSED`.
 
 **Si no ves eso:** al agregar el mock sigue el mismo error → el campo es del tipo equivocado (por ejemplo `ConductorRepository`); debe ser `ConductorService`. Fallan las pruebas con base de datos → Docker está cerrado; ábrelo y repite.
 

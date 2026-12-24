@@ -327,7 +327,8 @@ Misma salida. Quien lee `imprimirGuia` entiende el qué; quien necesita el cómo
 
 #### Comprueba que funciona
 
-1. Cambia por el ejemplo 2, donde los detalles bajan a otros métodos, y ejecuta. Debes ver: la misma línea, `Guía: P-104 | Calle 26 No. 68-35`.
+1. Guarda el ejemplo 1 (con `toUpperCase` y `replace` dentro de `imprimirGuia`) y ejecuta `java Reparto.java`. Debes ver: `Guía: P-104 | Calle 26 No. 68-35`.
+2. Cambia por el ejemplo 2, donde los detalles bajan a otros métodos, y ejecuta. Debes ver: la misma línea, `Guía: P-104 | Calle 26 No. 68-35`.
 
 **Si no ves eso:** si sale `# ` en vez de `No. `, falta el `replace` dentro del método que arma la guía → cópialo del ejemplo. Si el código sale en minúsculas, se perdió el `toUpperCase()` al mover el detalle a su método.
 

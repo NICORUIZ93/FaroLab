@@ -526,7 +526,8 @@ El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Comprueba que funciona
 
-1. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
+1. Guarda `SeguridadConfig` con `@EnableMethodSecurity` y el `@PreAuthorize` en el `POST`. Con un token solo de `pedidos.leer`, crea a Marta Ríos. Debes ver: `HTTP/1.1 403` y `error="insufficient_scope"`.
+2. Pide un token con `scope=pedidos.leer pedidos.escribir` y repite el `POST`. Debes ver: `HTTP/1.1 201` y `Pedido creado para Marta Ríos`.
 
 **Si no ves eso:** el `POST` responde `201` con el token de solo lectura → falta `@EnableMethodSecurity` o la clase no tiene `@Configuration`. Con los dos scopes sigue `403` → escribiste la autoridad sin el prefijo; debe ser `SCOPE_pedidos.escribir`.
 
@@ -762,7 +763,9 @@ Ahora el servidor responde `http://localhost:9000` aunque lo llamen por `127.0.0
 
 #### Comprueba que funciona
 
-1. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
+1. Pon `issuer-uri: http://127.0.0.1:9000` en la API, reinicia las dos aplicaciones, pide un token por `localhost` y llama a `/pedidos`. Debes ver: `HTTP/1.1 401` y `The iss claim is not valid`.
+2. Pide el documento de descubrimiento por `localhost` y por `127.0.0.1`. Debes ver: `"issuer": "http://localhost:9000"` y `"issuer": "http://127.0.0.1:9000"`.
+3. Fija el `issuer` en `reparto-auth`, usa ese mismo valor en la API, reinicia y repite la llamada. Debes ver: `HTTP/1.1 200` y `["Pedido 1 de Ana Gómez","Pedido 2 de Luis Peña"]`; por `127.0.0.1`, el documento ahora dice `"issuer": "http://localhost:9000"`.
 
 **Si no ves eso:** sigue `The iss claim is not valid` → reiniciaste solo una aplicación o el token es viejo; reinicia las dos y pide un token nuevo. Sale con `/` al final en un lado y sin ella en el otro → copia el `issuer` exacto del documento de descubrimiento.
 

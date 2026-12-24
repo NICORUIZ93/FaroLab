@@ -238,7 +238,8 @@ Misma salida. La advertencia dice qué no tocar y por qué; el TODO deja anotado
 
 #### Comprueba que funciona
 
-1. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
+1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `9350`, que es 8500 más el 10 %.
+2. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
 
 **Si no ves eso:** si sale `9300`, el 10 % se está sumando antes de redondear, justo lo que la advertencia prohíbe → deja primero el redondeo y después el recargo. Si sale un error en la línea del comentario, se perdieron las dos barras `//` al copiar.
 
@@ -427,7 +428,8 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 
 #### Comprueba que funciona
 
-1. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
+1. Guarda el ejemplo 1 (con la fórmula vieja comentada) y ejecuta `java Reparto.java`. Debes ver: `8600`.
+2. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
 
 **Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
 

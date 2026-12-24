@@ -654,8 +654,9 @@ $ curl -s localhost:8080/pedidos
 
 #### Comprueba que funciona
 
-1. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
-2. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
+1. Guarda `RelojConfig.java` en la carpeta `config` y el nuevo `PedidoService`. Arranca y ejecuta `curl -s localhost:8080/pedidos`. Debes ver: los pedidos con la hora de Bogotá entre paréntesis, como `"Pedido 1: Ana Gómez (22:57)"` pero con la hora de tu reloj.
+2. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
+3. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
 
 **Si no ves eso:** la aplicación no arranca porque no hay un bean de tipo `Clock` → falta `@Configuration` o `@Bean` en `RelojConfig`; agrégalos. Sigue diciendo `12:30` → no guardaste `RelojConfig` o no reiniciaste.
 

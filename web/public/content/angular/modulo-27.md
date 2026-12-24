@@ -680,7 +680,8 @@ El `*` significa «el resto del camino»: `@core/carrito.service` se vuelve `./s
 
 #### Comprueba que funciona
 
-1. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
+1. Cambia el import de `app.ts` a `'@core/carrito.service'` sin tocar `tsconfig.json` y ejecuta `ng build`. Debes ver: `✘ [ERROR] Could not resolve "@core/carrito.service"` y `TS2307: Cannot find module '@core/carrito.service'`.
+2. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
 
 **Si no ves eso:** sigue el error → pusiste `paths` en `tsconfig.app.json` o fuera de `compilerOptions`; va en `tsconfig.json`, dentro de `compilerOptions`. El camino no coincide → debe empezar con `./src/app/` y terminar en `/*`, igual que la clave `@core/*`.
 

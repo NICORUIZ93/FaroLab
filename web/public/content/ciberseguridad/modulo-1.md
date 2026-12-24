@@ -134,7 +134,9 @@ Antes de hablar, el cliente preguntó a toda la red quién tenía `10.77.1.10`. 
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: repite el Ejemplo 2 sin vaciar la tabla (`ip neigh flush`). La pregunta ARP ya no aparece, porque la respuesta estaba guardada.
+1. Ejecuta el Ejemplo 1. `servidor` debe resolver a `10.77.1.10`.
+2. Ejecuta el Ejemplo 2. Debes ver `who-has`, `is-at` y después los dos mensajes de `ping`.
+3. Rompe y comprueba: repite el Ejemplo 2 sin vaciar la tabla (`ip neigh flush`). La pregunta ARP ya no aparece, porque la respuesta estaba guardada.
 
 **Si no ves eso:** si la captura sale vacía, falta `NET_RAW` en `compose.yaml`. Si la subred ya está en uso, cámbiala en el archivo.
 
@@ -196,7 +198,9 @@ Para repasar sin terminal, usa el [simulador visual de puertos y firewall](/visu
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: cambia la regla por `reject with tcp reset` en vez de `drop` y repite. El 8443 pasa a `closed`: desde fuera ya no se nota que hay un firewall.
+1. Ejecuta el Ejemplo 1. Deben salir `[S]`, `[S.]` y `[.]`, en ese orden.
+2. Ejecuta el Ejemplo 2. Debes ver un puerto de cada tipo.
+3. Rompe y comprueba: cambia la regla por `reject with tcp reset` en vez de `drop` y repite. El 8443 pasa a `closed`: desde fuera ya no se nota que hay un firewall.
 
 **Si no ves eso:** si la regla dice que ya existe, borra la tabla con `nft delete table inet lab` dentro del servidor.
 

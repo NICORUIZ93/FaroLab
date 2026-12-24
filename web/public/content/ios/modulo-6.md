@@ -644,7 +644,9 @@ Un envío puede existir **sin** ruta: por eso el extremo hijo es opcional (`Ruta
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: con `.nullify` (Ejemplo 3) ejecuta el Ejemplo 2 otra vez. Debes ver: `después: rutas = 0 · envíos = 3`.
+1. Ejecuta el Ejemplo 1. Debes ver: `la ruta del envío: Norte` y `envíos de la ruta: ["EN-4472"]`.
+2. Ejecuta el Ejemplo 2 con `.cascade` (el `Modelo.swift` del Ejemplo 1). Debes ver: `antes: rutas = 1 · envíos = 3` y `después: rutas = 0 · envíos = 0`.
+3. Rompe y comprueba: con `.nullify` (Ejemplo 3) ejecuta el Ejemplo 2 otra vez. Debes ver: `después: rutas = 0 · envíos = 3`.
 
 **Si no ves eso:** si el Ejemplo 1 falla con un error de relación inversa, confirma que `inverse:` apunta a `\Envio.ruta` y que ambos tipos se pasan al `ModelContainer`. Para repetir el Ejemplo 2 con `.cascade`, vuelve a poner el `Modelo.swift` del Ejemplo 1.
 

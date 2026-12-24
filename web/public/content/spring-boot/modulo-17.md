@@ -805,9 +805,10 @@ el apagado tardó menos de 5 segundos
 
 #### Comprueba que funciona
 
-1. Con la versión ingenua, repite la prueba. Debes ver: un `500` a partir de la tercera publicación y `suscriptores` en `1` para siempre.
+1. Con la versión del tema 2, suscríbete, cierra la escucha y publica dos veces. Debes ver: `suscriptores` en `1` justo después de irse el cliente y en `0` tras la segunda publicación.
+2. Con la versión ingenua, repite la prueba. Debes ver: un `500` a partir de la tercera publicación y `suscriptores` en `1` para siempre.
 
-2. Rompe y comprueba: en la versión del tema 2 quita solo el `try/catch` de `publicar`. Debes ver: `unreported exception IOException` al compilar; `send` obliga a manejar el fallo.
+3. Rompe y comprueba: en la versión del tema 2 quita solo el `try/catch` de `publicar`. Debes ver: `unreported exception IOException` al compilar; `send` obliga a manejar el fallo.
 
 **Si no ves eso:** tras irte, `suscriptores` baja a `0` en el primer `POST` → tu red cerró la conexión más rápido que la mía; no es un error, es el mismo mecanismo (el servidor se entera al escribir). En producción no se espera a escribir: se manda un comentario de latido (`:ping`) cada 15–30 segundos para detectar a los muertos pronto.
 

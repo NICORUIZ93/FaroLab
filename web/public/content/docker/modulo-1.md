@@ -399,7 +399,9 @@ Total reclaimed space: 57.34kB
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
+1. Ejecuta el ejemplo 1 y confirma `Reinicios: 3` en `inspect`.
+2. Ejecuta el ejemplo 2 y comprueba que, después de `kill 1`, `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080` vuelve a responder `200` sin que hagas nada.
+3. **Rompe y comprueba · 2 min:** predice qué hace la política por defecto. Repite el ejemplo 2 **sin** `--restart unless-stopped` y, tras `kill 1`, mira el estado con `docker ps -a --filter name=aurora-web`: queda `Exited` y el sitio cae. Bórralo con `docker rm -f aurora-web`.
 
 **Si no ves eso:** si `RestartCount` se queda en 0 en el ejemplo 1, espera unos segundos más antes del `inspect`: los reintentos llegan cada vez más espaciados.
 

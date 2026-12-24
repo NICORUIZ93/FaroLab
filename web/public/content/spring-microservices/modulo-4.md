@@ -1273,9 +1273,9 @@ Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, n
 1. Ejecuta el ejemplo 1. Debes ver 10 llamadas por copia.
 2. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
 
-2. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
+3. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
 
-3. Al terminar: `for p in 8181 8182 8192; do bash detener.sh $p; done`.
+4. Al terminar: `for p in 8181 8182 8192; do bash detener.sh $p; done`.
 
 **Si no ves eso:** si `arrancar.sh` dice que no arrancó, mira el puerto: `Port 8181 was already in use` significa que quedó un proceso anterior. Si ves `FALLO` en el ejemplo 3, espera 5 segundos y repite: la primera comprobación aún no terminaba.
 

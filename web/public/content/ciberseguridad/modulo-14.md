@@ -341,7 +341,9 @@ El contador prueba que la regla actuó, no solo que está escrita. En producció
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: quita la regla con `docker compose exec -T servidor nft delete table inet aurora` y repite el Ejemplo 1: vuelve el `200`. Aplica otra vez el archivo antes de seguir.
+1. Ejecuta el Ejemplo 1. Debes ver `8080 -> HTTP 200`.
+2. Ejecuta el Ejemplo 2. El 8080 debe quedar sin respuesta y el SSH debe seguir entrando.
+3. Rompe y comprueba: quita la regla con `docker compose exec -T servidor nft delete table inet aurora` y repite el Ejemplo 1: vuelve el `200`. Aplica otra vez el archivo antes de seguir.
 
 **Si no ves eso:** si `nft` responde `Operation not permitted`, falta `cap_add: [NET_ADMIN]` en `compose.yaml`. Si pierdes el SSH, reinicia el contenedor: estas reglas viven en memoria. En un servidor real se guardan en `/etc/nftables.conf` cuando ya las probaste.
 
@@ -514,9 +516,11 @@ El trabajo del módulo encaja en las seis funciones del marco **NIST CSF 2.0**, 
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: en `conf/interno.py` cambia `CERT_REQUIRED` por `CERT_OPTIONAL`. Detén el servicio con `docker compose exec -T servidor pkill -f interno.py`, arráncalo otra vez y repite la petición sin certificado, ahora con `curl -sS`. Verás `Empty reply from server`: TLS dejó pasar al desconocido y el programa falló al buscar una identidad que no llegó. Restaura el valor.
+1. Ejecuta el Ejemplo 2. Debes ver un rechazo, un `"permitido": false` y un `"permitido": true`.
+2. Ejecuta el Ejemplo 3. El índice debe subir y las sugerencias de SSH deben bajar a una.
+3. Rompe y comprueba: en `conf/interno.py` cambia `CERT_REQUIRED` por `CERT_OPTIONAL`. Detén el servicio con `docker compose exec -T servidor pkill -f interno.py`, arráncalo otra vez y repite la petición sin certificado, ahora con `curl -sS`. Verás `Empty reply from server`: TLS dejó pasar al desconocido y el programa falló al buscar una identidad que no llegó. Restaura el valor.
 
-2. Al terminar, apaga todo con `docker compose down`.
+4. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si todas las peticiones fallan, comprueba que el Tema 3 dejó abierto el 8443. Si `curl` dice que el certificado no es válido, los certificados duran 7 días: vuelve a emitirlos. Si el índice no sube, revisa `informes/sistema.log`.
 

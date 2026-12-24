@@ -208,7 +208,8 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 
 #### Comprueba que funciona
 
-1. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
+1. Con los dos servicios arrancados, crea el conductor y el pedido, y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Ruiz"`.
+2. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
 
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
 
@@ -1298,7 +1299,8 @@ Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
+1. Con el código del tema 4, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=3000'` y consulta `localhost:8081/pedidos/1` con `-w`. Debes ver: `"conductor":"Carlos Ruiz"` y un tiempo de más de 3 segundos.
+2. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
 
 **Si no ves eso:** si `PedidoService` no compila, falta el `.join()` después de `conductores.nombre(...)`. Si sigue tardando 3 segundos, el nombre de la instancia en `@TimeLimiter` no es `conductores` o no reiniciaste `pedidos-service`. Si responde enseguida con el conductor, el modo lento no está activo: repite el `POST /caos`.
 
@@ -1713,9 +1715,9 @@ Solo cuatro peticiones, cada una más espaciada. A la cuarta falla el circuito s
 
 #### Comprueba que funciona
 
-1. Aplica el arreglo, reinicia `pedidos-service`, repite el `POST /caos` y el `for`. Debes ver: diez veces `503` y, en `conductores-service`, la última línea `Petición 4: GET /conductores/1 -> 503 (caos)`.
-
-2. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
+1. Aplica el ejemplo 1, reinicia `pedidos-service`, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=falla&valor=0'` y el `for` de diez asignaciones. Debes ver: diez veces `503` y, en la terminal de `conductores-service`, `Petición 50: GET /conductores/1 -> 503 (caos)`.
+2. Aplica el arreglo, reinicia `pedidos-service`, repite el `POST /caos` y el `for`. Debes ver: diez veces `503` y, en `conductores-service`, la última línea `Petición 4: GET /conductores/1 -> 503 (caos)`.
+3. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
 
 **Si no ves eso:** si el contador no empieza en 1, no repetiste el `POST /caos` (cada cambio de modo lo reinicia). Si con el arreglo llegan más de cuatro peticiones, `retry-exceptions` quedó vacío y se está reintentando también `CallNotPermittedException`. Si el paso 3 da 503, el circuito sigue abierto: espera los 10 segundos completos.
 

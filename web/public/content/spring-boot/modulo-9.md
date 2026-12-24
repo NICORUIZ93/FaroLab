@@ -531,8 +531,8 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 #### Comprueba que funciona
 
 1. Detén el servicio de zonas y pide `time curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"status":500` y un `real` de menos de un segundo.
-
 2. Arranca `java ServicioZonas.java lento 5` y repite. Debes ver: `"valor":11000` con un `real` de unos 5 segundos.
+3. Agrega el bloque `spring.http.clients` del ejemplo 3, reinicia `reparto-api` y repite. Debes ver: `"status":500` con un `real` de unos 2 segundos, y `HttpTimeoutException: Request cancelled` en el log.
 
 **Si no ves eso:** si el paso 3 sigue tardando 5 segundos, el bloque `http` quedó fuera de `spring:` (revisa la sangría: dos espacios antes de `http`) o no reiniciaste `reparto-api`.
 
@@ -986,7 +986,9 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 
 #### Comprueba que funciona
 
-1. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
+1. Con el código del ejemplo 1 y el servicio de zonas en modo normal, pide la tarifa de Chapinero dos veces. Debes ver: en la terminal del servicio, una sola línea `Petición 1: GET /zonas/Chapinero -> 200`.
+2. Pide `curl -si -u operador:operador123 -X DELETE localhost:8080/zonas/cache`. Debes ver: `HTTP/1.1 204`.
+3. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
 
 **Si no ves eso:** si el servicio recibe una petición por cada tarifa, falta `@EnableCaching` (en `CacheConfig`) o `@Cacheable("zonas")` en `ZonaClient.consultar`. Si las pruebas fallan con `No qualifying bean of type 'org.springframework.cache.CacheManager'`, `@EnableCaching` sigue en `RepartoApiApplication`.
 

@@ -1419,8 +1419,9 @@ Una prueba debe revisar lo que la página realmente muestra: «Carrito (0)» est
 
 #### Comprueba que funciona
 
-1. Agrega `providers: [provideRouter([])]` como en el ejemplo 2 y repite. Debes ver: el `NG0201` desaparece y queda un solo fallo, `× should render title`.
-2. Cambia la segunda prueba por la del ejemplo 3 (`'Carrito (0)'`) y repite. Debes ver: `Test Files  10 passed (10)` y `Tests  12 passed (12)`.
+1. Con la tienda terminada y el `app.spec.ts` que creó `ng new` (ejemplo 1), ejecuta `ng test --watch=false`. Debes ver: `` NG0201: No provider found for `ActivatedRoute`. Source: DynamicTestModule. `` y `Tests  2 failed | 10 passed (12)`.
+2. Agrega `providers: [provideRouter([])]` como en el ejemplo 2 y repite. Debes ver: el `NG0201` desaparece y queda un solo fallo, `× should render title`.
+3. Cambia la segunda prueba por la del ejemplo 3 (`'Carrito (0)'`) y repite. Debes ver: `Test Files  10 passed (10)` y `Tests  12 passed (12)`.
 
 **Si no ves eso:** sigue el `NG0201` → falta `import { provideRouter } from '@angular/router';` o pusiste `provideRouter([])` en `imports` en vez de `providers`. La prueba del ejemplo 3 falla → el texto debe ser igual al del menú en `app.html`, `Carrito (0)`, con el espacio y los paréntesis.
 

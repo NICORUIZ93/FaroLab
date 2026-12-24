@@ -201,7 +201,9 @@ Los dos marcos detectaron el error. El de Swift Testing mostró además el valor
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: pon el Ejemplo 4 y ejecuta de nuevo. Debes ver: los fallos de las dos pruebas del frágil, con el valor 5000 obtenido en lugar de 6000. Restaura la regla correcta.
+1. Ejecuta el Ejemplo 2. Debes ver: `Test run with 4 tests in 1 suite passed`.
+2. Ejecuta el Ejemplo 3. Debes ver: `Executed 4 tests, with 0 failures` y `Test run with 4 tests in 1 suite passed`.
+3. Rompe y comprueba: pon el Ejemplo 4 y ejecuta de nuevo. Debes ver: los fallos de las dos pruebas del frágil, con el valor 5000 obtenido en lugar de 6000. Restaura la regla correcta.
 
 **Si no ves eso:** si `swift test` dice `no such module 'Testing'`, usa un Xcode de la versión 16 o posterior. Si el Ejemplo 4 no falla, el archivo `Tarifa.swift` no se reemplazó: revisa que sea el de `Sources/Ruta`.
 

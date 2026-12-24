@@ -611,7 +611,9 @@ Todas las peticiones de esa IP van a un Pod. Si tus usuarios llegan a través de
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 3 min:** predice qué pasa al escalar. Aplica `reparto.yaml` otra vez, sube a 6 réplicas con `kubectl scale deployment reparto --replicas=6` y repite la prueba de una sola conexión. Sigue respondiendo **un** Pod: agregar réplicas no arregla este problema.
+1. Ejecuta el ejemplo 1. Con una conexión debe responder un solo Pod.
+2. Ejecuta el ejemplo 2. Deben responder los tres.
+3. **Rompe y comprueba · 3 min:** predice qué pasa al escalar. Aplica `reparto.yaml` otra vez, sube a 6 réplicas con `kubectl scale deployment reparto --replicas=6` y repite la prueba de una sola conexión. Sigue respondiendo **un** Pod: agregar réplicas no arregla este problema.
 
 **Si no ves eso:** si el ejemplo 2 no responde, tu clúster no trae Traefik (kind y Docker Desktop no lo incluyen): instálalo como en el capítulo 10.
 

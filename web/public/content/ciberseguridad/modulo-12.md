@@ -168,7 +168,9 @@ La primera línea es una entrada correcta: dice el usuario, la IP y la huella de
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: detén el registro con `docker compose exec -T servidor pkill rsyslogd`, repite `externo.sh` y cuenta las líneas de `auth.log`: no aumentan. Lo que pasó mientras no había registro no se puede recuperar. Vuelve a encenderlo con `docker compose exec -T servidor rsyslogd`.
+1. Ejecuta el Ejemplo 2. Debes ver `sesión de devops` y 7 peticiones web registradas.
+2. Ejecuta el Ejemplo 3. La entrada correcta viene de `10.77.12.30` y las sospechosas de `10.77.12.66`.
+3. Rompe y comprueba: detén el registro con `docker compose exec -T servidor pkill rsyslogd`, repite `externo.sh` y cuenta las líneas de `auth.log`: no aumentan. Lo que pasó mientras no había registro no se puede recuperar. Vuelve a encenderlo con `docker compose exec -T servidor rsyslogd`.
 
 **Si no ves eso:** si `auth.log` no existe, `rsyslog` no arrancó antes que SSH; reinicia el servicio con `docker compose restart servidor`. Si `oficina` no entra, busca `Authentication refused` en `auth.log`: SSH ignora la llave cuando otros pueden escribir en `authorized_keys`. Por eso se le pone permiso 600.
 

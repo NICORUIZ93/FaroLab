@@ -132,7 +132,9 @@ La detuviste y nadie la repuso. Una tarea suelta sirve para trabajos que termina
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
+1. Ejecuta el ejemplo 1. Debe decir `tienda 1 ACTIVE` y cero tareas.
+2. Ejecuta el ejemplo 2 y comprueba que, tras detenerla, el número vuelve a cero.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con una memoria que Fargate no admite. Cambia `"memory": "512"` por `"300"` y registra de nuevo. Se rechaza con `No Fargate configuration exists for given values`: con 256 de CPU solo se admiten 512, 1024 o 2048 de memoria. Restaura el valor.
 
 **Si no ves eso:** si la tarea no llega a `RUNNING`, `docker logs floci` dice si falló la descarga de la imagen.
 

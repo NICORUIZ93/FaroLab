@@ -513,7 +513,8 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 
 #### Comprueba que funciona
 
-1. Agrega `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS`, reinicia y repite el `POST` con `-i`. Debes ver: `HTTP/1.1 201`, `Location: /pedidos/9` (o tu número) y ninguna línea `Set-Cookie: JSESSIONID`.
+1. Con la `SeguridadConfig` del tema 3, manda el `POST` de Camilo Ortiz con `-u operador:operador123`. Debes ver: `HTTP/1.1 401`, aunque la clave es buena.
+2. Agrega `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS`, reinicia y repite el `POST` con `-i`. Debes ver: `HTTP/1.1 201`, `Location: /pedidos/9` (o tu número) y ninguna línea `Set-Cookie: JSESSIONID`.
 
 **Si no ves eso:** sigue el `401` → no reiniciaste, o el `.csrf(...)` quedó en otro bean que no es la `SecurityFilterChain` que usas. Sale `400` → el JSON tiene un error de comillas; cópialo del ejemplo.
 
@@ -957,8 +958,9 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 
 #### Comprueba que funciona
 
-1. Agrega `.cors(withDefaults())` y el bean `corsConfigurationSource`, reinicia y repite. Debes ver: `HTTP/1.1 200`, `Access-Control-Allow-Origin: http://localhost:4200` y `Access-Control-Allow-Methods: GET,POST,PUT,DELETE`.
-2. Repite con `Origin: http://sitio-malo.com`. Debes ver: `HTTP/1.1 403` e `Invalid CORS request`.
+1. Con la `SeguridadConfig` del tema 6, manda el preflight `OPTIONS` con `Origin: http://localhost:4200`. Debes ver: `HTTP/1.1 401` y ninguna línea `Access-Control`.
+2. Agrega `.cors(withDefaults())` y el bean `corsConfigurationSource`, reinicia y repite. Debes ver: `HTTP/1.1 200`, `Access-Control-Allow-Origin: http://localhost:4200` y `Access-Control-Allow-Methods: GET,POST,PUT,DELETE`.
+3. Repite con `Origin: http://sitio-malo.com`. Debes ver: `HTTP/1.1 403` e `Invalid CORS request`.
 
 **Si no ves eso:** responde `200` pero sin cabeceras `Access-Control` → el método del bean no se llama exactamente `corsConfigurationSource`. El origen permitido recibe `403` → escribiste el origen con `/` al final o con otro puerto; debe ser `http://localhost:4200`.
 

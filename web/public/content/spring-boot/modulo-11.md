@@ -720,8 +720,9 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 
 #### Comprueba que funciona
 
-1. Detén la aplicación, ejecuta `rabbitmqctl delete_queue pedidos.creados` (con el contenedor encendido) y arranca otra vez. Debes ver: ningún `PRECONDITION_FAILED`.
-2. Crea el pedido de Ana Gómez y el de Soacha, y lista las colas. Debes ver: `Despacho recibió el pedido … para Ana Gómez`, `Fuera de cobertura: Calle 13 # 7-20, Soacha` y `pedidos.creados.dlq	1`.
+1. Guarda `RabbitConfig.java` y `DespachoListener.java` del ejemplo 1 y arranca. Debes ver: `PRECONDITION_FAILED` y `inequivalent arg 'x-dead-letter-exchange'` en el log.
+2. Detén la aplicación, ejecuta `rabbitmqctl delete_queue pedidos.creados` (con el contenedor encendido) y arranca otra vez. Debes ver: ningún `PRECONDITION_FAILED`.
+3. Crea el pedido de Ana Gómez y el de Soacha, y lista las colas. Debes ver: `Despacho recibió el pedido … para Ana Gómez`, `Fuera de cobertura: Calle 13 # 7-20, Soacha` y `pedidos.creados.dlq	1`.
 
 **Si no ves eso:** si `delete_queue` dice que el servicio no corre, enciende el contenedor con `docker compose up -d rabbitmq`. Si el pedido de Soacha no llega a la DLQ, revisa que la excepción sea `AmqpRejectAndDontRequeueException`.
 
@@ -938,7 +939,8 @@ Ahora el pedido de Shakira se despacha. El orden correcto es: siempre un límite
 
 #### Comprueba que funciona
 
-1. Detén la aplicación, vacía la cola con `rabbitmqctl purge_queue pedidos.creados`, agrega el bloque `retry` y repite. Debes ver: `Retry Policy Exhausted` una vez y, al listar las colas, un mensaje más en `pedidos.creados.dlq`.
+1. Guarda el `DespachoListener.java` del ejemplo 1 y crea el pedido de Shakira. Debes ver: `ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1` repetido sin parar en la terminal de `bootRun`.
+2. Detén la aplicación, vacía la cola con `rabbitmqctl purge_queue pedidos.creados`, agrega el bloque `retry` y repite. Debes ver: `Retry Policy Exhausted` una vez y, al listar las colas, un mensaje más en `pedidos.creados.dlq`.
 
 **Si no ves eso:** si el error sigue repitiéndose con el bloque `retry`, el bloque quedó bajo `spring.rabbitmq.listener.direct` o con otra sangría: debe ser `spring.rabbitmq.listener.simple.retry`.
 

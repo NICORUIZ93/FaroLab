@@ -303,8 +303,8 @@ Si `java -version` muestra otra versión (por ejemplo 17 o 21), Gradle rechazar�
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si detienes Docker Desktop y corres `docker ps`, ¿falla Java o falla el demonio de contenedores?
-2. **Prueba:** ejecuta `docker info >/dev/null && echo "Docker activo"`; luego verifica qué pasa si cambias el puerto `:8081` en un solo archivo sin actualizar el resto (el portal no encontrará la API).
+4. **Predice:** si detienes Docker Desktop y corres `docker ps`, ¿falla Java o falla el demonio de contenedores?
+5. **Prueba:** ejecuta `docker info >/dev/null && echo "Docker activo"`; luego verifica qué pasa si cambias el puerto `:8081` en un solo archivo sin actualizar el resto (el portal no encontrará la API).
 
 ## Autoevaluación del capítulo
 

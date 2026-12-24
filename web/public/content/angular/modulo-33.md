@@ -375,7 +375,8 @@ View
 
 #### Comprueba que funciona
 
-1. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: además, `RawText "Cambios: 3"`.
+1. Guarda `app.ts` y `escribir.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/escribir.test.ts`. Debes ver: `TextInput placeholder="Tu nombre" value="Ana"` y `RawText "Hola, Ana"`.
+2. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: además, `RawText "Cambios: 3"`.
 
 **Si no ves eso:** la prueba falla porque no encuentra el placeholder → en el `<text-input>` debe decir exactamente `placeholder="Tu nombre"`. Sale «Hola, » sin nombre → el signal no se llama igual en `[(value)]="nombre"` y en `{{ nombre() }}`; deben ser el mismo.
 

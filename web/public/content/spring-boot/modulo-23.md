@@ -327,8 +327,9 @@ La documentación ya es pública; la API sigue pidiendo credenciales.
 
 #### Comprueba que funciona
 
-1. Aplica el cambio, reinicia y repite. Debes ver: `200`.
-2. Rompe y comprueba: pide `/pedidos/1` sin credenciales. Debes ver: `401`: solo la documentación quedó abierta, la API no.
+1. Antes del cambio, pide `/v3/api-docs` sin credenciales. Debes ver: `401`.
+2. Aplica el cambio, reinicia y repite. Debes ver: `200`.
+3. Rompe y comprueba: pide `/pedidos/1` sin credenciales. Debes ver: `401`: solo la documentación quedó abierta, la API no.
 
 **Si no ves eso:** sigue el `401` tras el cambio → no reiniciaste, o dejaste `permitAll()` después de `anyRequest()`. Un `404` en `/swagger-ui/index.html` → falta la dependencia `springdoc-openapi-starter-webmvc-ui` (la versión sin `-ui` solo da el JSON).
 
@@ -713,8 +714,9 @@ Si alguien borra `application-prod.properties` por error, esta prueba falla ante
 
 #### Comprueba que funciona
 
-1. Arranca sin el perfil y repite. Debes ver: `200` (la documentación sí existe en desarrollo).
-2. Rompe y comprueba: borra `application-prod.properties` y corre las pruebas. Debes ver: falla `DocumentacionEnProduccionTests`, porque el contrato volvió a publicarse.
+1. Arranca con `SPRING_PROFILES_ACTIVE=prod` y pide el contrato con credenciales. Debes ver: `404`.
+2. Arranca sin el perfil y repite. Debes ver: `200` (la documentación sí existe en desarrollo).
+3. Rompe y comprueba: borra `application-prod.properties` y corre las pruebas. Debes ver: falla `DocumentacionEnProduccionTests`, porque el contrato volvió a publicarse.
 
 **Si no ves eso:** el perfil `prod` no se activa → el nombre del archivo debe ser exactamente `application-prod.properties` y la variable `SPRING_PROFILES_ACTIVE` debe estar en el mismo comando que arranca la aplicación. Aparece `profile is active: "prod"` en `../prod.log` cuando sí se activó.
 

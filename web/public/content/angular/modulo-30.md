@@ -257,7 +257,8 @@ Se ve igual, pero ahora, al tocar «Productos», el foco quedó en `<h1 tabindex
 
 #### Comprueba que funciona
 
-1. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: la misma página, y en la consola `document.activeElement.outerHTML` da `<h1 tabindex="-1">Productos</h1>`.
+1. Guarda los cinco archivos del ejemplo 1, abre la página, llega con Tab al enlace «Productos» y presiona Enter. Debes ver: el título «Productos» y el botón «Agregar pan de bono», pero el borde de foco sigue en el enlace del menú.
+2. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: la misma página, y en la consola `document.activeElement.outerHTML` da `<h1 tabindex="-1">Productos</h1>`.
 
 **Si no ves eso:** el foco no se mueve con el ejemplo 2 → al `<h1>` le falta `tabindex="-1"`, o el `<router-outlet />` no está dentro de `<main>` y `main h1` no encuentra nada. El build dice que `filter` no existe → falta `import { filter } from 'rxjs';`.
 
@@ -664,7 +665,8 @@ El `alt` describe la imagen y `aria-label` le da nombre al botón: axe ya no enc
 
 #### Comprueba que funciona
 
-1. Guarda el `app.html` del ejemplo 2 y repite el comando. Debes ver: `✓  1 e2e/a11y.spec.ts:4:5 › la página no tiene problemas de accesibilidad` y `1 passed`.
+1. Instala con `npm install -D @axe-core/playwright`, deja `ng serve` encendido, guarda los archivos del ejemplo 1 y ejecuta `npx playwright test e2e/a11y.spec.ts`. Debes ver: `1 failed` y, en la lista recibida, `"button-name"` e `"image-alt"`.
+2. Guarda el `app.html` del ejemplo 2 y repite el comando. Debes ver: `✓  1 e2e/a11y.spec.ts:4:5 › la página no tiene problemas de accesibilidad` y `1 passed`.
 
 **Si no ves eso:** la prueba falla con un error de conexión → `ng serve` no está encendido en `http://localhost:4200`. Sale una regla de más (por ejemplo, de contraste) → tienes estilos o contenido distinto al del ejemplo; quita lo que no está en el `app.html` del tema.
 
@@ -866,8 +868,9 @@ $ ng test --watch=false
 
 #### Comprueba que funciona
 
-1. Guarda el `boton.ts` del ejemplo 2 (con `aria-label`) y repite. Debes ver: `Tests  1 passed (1)`; la página sigue mostrando «+».
-2. Guarda los dos archivos del ejemplo 3 y repite. Debes ver: `Tests  1 passed (1)`.
+1. Guarda `boton.ts` y `boton.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false`. Debes ver: `TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Agregar pan de bono"` y, debajo, `Name "+":`.
+2. Guarda el `boton.ts` del ejemplo 2 (con `aria-label`) y repite. Debes ver: `Tests  1 passed (1)`; la página sigue mostrando «+».
+3. Guarda los dos archivos del ejemplo 3 y repite. Debes ver: `Tests  1 passed (1)`.
 
 **Si no ves eso:** el build dice que no encuentra `@testing-library/angular` → instálalo con `npm install -D @testing-library/angular`. Corren más pruebas de las esperadas → hay otros `.spec.ts` en el proyecto; fíjate solo en la línea de `boton.spec.ts`.
 

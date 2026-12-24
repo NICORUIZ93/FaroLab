@@ -768,8 +768,10 @@ Cuándo no hace falta: `toSignal()` se cancela solo al destruir el componente. `
 
 #### Comprueba que funciona
 
-1. Cambia `reloj.ts` por el del ejemplo 2, guarda y repite el clic. Debes ver: la consola se queda quieta en el último número.
-2. Cambia `reloj.ts` por el del ejemplo 3 y toca «Iniciar». Debes ver en la consola: `ERROR RuntimeError: NG0203: takeUntilDestroyed() can only be used within an injection context…`. Vuelve al ejemplo 2.
+1. Copia el ejemplo 1 (`reloj.ts`, `app.ts` y `app.html`), guarda, abre la página y la consola del navegador (F12, pestaña Console). Debes ver: «Reloj activo» y en la consola `Reloj: 0`, `Reloj: 1`…
+2. Toca «Mostrar u ocultar». Debes ver: «Reloj activo» desaparece, pero la consola sigue con `Reloj: 2`, `Reloj: 3`…: esa es la fuga.
+3. Cambia `reloj.ts` por el del ejemplo 2, guarda y repite el clic. Debes ver: la consola se queda quieta en el último número.
+4. Cambia `reloj.ts` por el del ejemplo 3 y toca «Iniciar». Debes ver en la consola: `ERROR RuntimeError: NG0203: takeUntilDestroyed() can only be used within an injection context…`. Vuelve al ejemplo 2.
 
 **Si no ves eso:** la consola no muestra nada → el filtro de la consola está en «Errors»: elige «All levels» o «Default levels». La consola mezcla números de antes → toca el ícono de borrar consola y recarga con F5 antes de probar.
 

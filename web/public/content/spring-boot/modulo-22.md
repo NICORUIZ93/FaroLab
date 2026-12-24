@@ -758,7 +758,9 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 
 #### Comprueba que funciona
 
-1. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
+1. Ejecuta `./gradlew bootJar` y luego `java -Djarmode=tools -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar list-layers`. Debes ver: `dependencies`, `spring-boot-loader`, `snapshot-dependencies` y `application`.
+2. Guarda el `Dockerfile` en la raíz, ejecuta `docker build --progress=plain -t reparto-api:1 .` y después `docker run -d --name reparto-api -p 8080:8080 reparto-api:1`. Crea el pedido de Luis Peña. Debes ver: `{"id":1,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}` y en `docker logs reparto-api` la línea `Aviso para Luis Peña: Tu pedido 1 fue creado`.
+3. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
 
 **Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
 

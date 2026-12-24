@@ -207,7 +207,9 @@ Así se ve después de escribir «Almojábana». `(input)` avisa en cada letra; 
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `(clic)` en vez de `(click)`, guarda y toca «Agregar pan» tres veces. Debes ver: «Panes: 0» y ningún error, ni en la terminal ni en la consola. Angular escucha un evento llamado `clic` que el navegador nunca dispara. Vuelve a `(click)` y cuenta otra vez.
+1. Copia el ejemplo 1 y guarda. Debes ver: «Panes: 0». Toca «Agregar pan» tres veces. Debes ver: «Panes: 3».
+2. Copia el ejemplo 2 y escribe «Almojábana» en el campo. Debes ver: «Escribiste: Almojábana», letra por letra mientras escribes.
+3. **Rompe y comprueba · 2 min:** en el ejemplo 1 escribe `(clic)` en vez de `(click)`, guarda y toca «Agregar pan» tres veces. Debes ver: «Panes: 0» y ningún error, ni en la terminal ni en la consola. Angular escucha un evento llamado `clic` que el navegador nunca dispara. Vuelve a `(click)` y cuenta otra vez.
 
 **Si no ves eso:** en vez del número sale otro texto y la terminal avisa que `cantidad` es una función → escribiste `{{ cantidad }}` sin paréntesis; un signal se lee con `cantidad()`. En el ejemplo 2 la terminal marca un error en `campo.value` → falta `as HTMLInputElement` en la línea de `campo`.
 

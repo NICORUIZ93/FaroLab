@@ -286,8 +286,9 @@ La segunda prueba muestra que un error también es una señal: después de `5000
 
 #### Comprueba que funciona
 
-1. Reemplázala por la del Ejemplo 2 y ejecuta otra vez. Debes ver: primero `Todavía no pasa nada: nadie se ha suscrito`, luego `Tarifa: 9000`, `Tarifa: 15000`, `Tarifa: 7000`, y ninguna tarifa para el pedido de `51 kg`.
-2. Reemplázala por la del Ejemplo 3 y ejecuta otra vez. Debes ver: `unErrorTambienEsUnaSenal() PASSED` y `operadores() PASSED`.
+1. Guarda `MonoFluxTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.MonoFluxTest`. Debes ver: `Mono entregó: Ana Gómez`, tres líneas `Flux entregó:` y `unMonoYUnFlux() PASSED`.
+2. Reemplázala por la del Ejemplo 2 y ejecuta otra vez. Debes ver: primero `Todavía no pasa nada: nadie se ha suscrito`, luego `Tarifa: 9000`, `Tarifa: 15000`, `Tarifa: 7000`, y ninguna tarifa para el pedido de `51 kg`.
+3. Reemplázala por la del Ejemplo 3 y ejecuta otra vez. Debes ver: `unErrorTambienEsUnaSenal() PASSED` y `operadores() PASSED`.
 
 **Si no ves eso:** no se imprime ninguna línea → falta `testLogging` en `build.gradle.kts`, como dice el Ejemplo 1 del tema 1. Gradle dice que no encontró pruebas → el archivo no está en `src/test/java/co/reparto/api` o su línea `package` no es `co.reparto.api`.
 

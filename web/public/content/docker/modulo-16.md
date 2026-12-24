@@ -490,7 +490,9 @@ La coma sobrante de `roto.json` habría dejado el servidor sin Docker. Con el ar
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
+1. En tu máquina, ejecuta los tres `docker info` del ejemplo 1 y anota qué tiene tu motor hoy.
+2. Si usas Docker Desktop, abre **Settings → Docker Engine** y compara ese JSON con el `daemon.json` del ejemplo 3.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con `live-restore`. En un servidor Linux de pruebas con `live-restore: true`, arranca `docker run -d --name vive alpine:3.25 sleep 600`, reinicia el motor con `sudo systemctl restart docker` y ejecuta `docker ps`: `vive` sigue corriendo. Repite con `live-restore: false`: el contenedor queda detenido.
 
 **Si no ves eso:** si tras editar `daemon.json` el motor no arranca, en Linux mira `sudo journalctl -u docker -n 20`: el error del JSON aparece ahí. Si una opción también se pasa por línea de comandos (`dockerd --log-driver …` en el servicio), el motor se niega a arrancar por configuración duplicada.
 

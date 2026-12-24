@@ -320,7 +320,9 @@ La clave está ahí, completa. Con ella se puede llamar al servidor como si fuer
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: parte la clave en dos, `"clave_lab_7f3a" + "9c2e51d84b60"`, construye y mira otra vez. Sigue apareciendo entera, porque el compilador une los textos. Restaura el archivo.
+1. Ejecuta el Ejemplo 2. Debe aparecer `construida` y una lista con `classes.dex`.
+2. Ejecuta el Ejemplo 3. Debes ver la clave y la dirección `http://`.
+3. Rompe y comprueba: parte la clave en dos, `"clave_lab_7f3a" + "9c2e51d84b60"`, construye y mira otra vez. Sigue apareciendo entera, porque el compilador une los textos. Restaura el archivo.
 
 **Si no ves eso:** si la construcción falla al descargar, repite `docker build`. En Mac con procesador Apple, Docker traduce el taller (`--platform linux/amd64`), porque Robolectric no tiene versión para Linux en ese procesador: irá más lento. No lo probamos en un Mac.
 

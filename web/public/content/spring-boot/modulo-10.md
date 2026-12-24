@@ -352,7 +352,8 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 
 #### Comprueba que funciona
 
-1. Agrega `spring.threads.virtual.enabled: true`, reinicia y crea otro pedido. Debes ver: `en VirtualThread[#…,task-1]` en la misma línea, y el log de `PedidoService` en un hilo `tomcat-handler-…`.
+1. Con el log del ejemplo 1, crea un pedido. Debes ver: `en Thread[#…,task-1,5,main]` en la línea `Enviando SMS…`.
+2. Agrega `spring.threads.virtual.enabled: true`, reinicia y crea otro pedido. Debes ver: `en VirtualThread[#…,task-1]` en la misma línea, y el log de `PedidoService` en un hilo `tomcat-handler-…`.
 
 **Si no ves eso:** si sigue diciendo `Thread[#…`, el bloque `threads` quedó fuera de `spring:` en `application.yml` (revisa la sangría) o no reiniciaste.
 

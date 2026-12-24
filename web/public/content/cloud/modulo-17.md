@@ -243,7 +243,9 @@ En AWS verías ese ahorro en `DataScannedInBytes`, el dato con el que se cobra. 
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 3 min:** predice qué cuenta la tabla si subes un cuarto día y no lo registras: `aws s3 cp pedidos/dia=2026-12-01/pedidos.json s3://aurora-lago/pedidos/dia=2026-12-04/pedidos.json`. Cuenta, registra con `MSCK REPAIR TABLE` y cuenta de nuevo: de 300 pasa a 400.
+1. Ejecuta el ejemplo 1 y confirma el cero.
+2. Ejecuta el ejemplo 2: 100 pedidos por día.
+3. **Rompe y comprueba · 3 min:** predice qué cuenta la tabla si subes un cuarto día y no lo registras: `aws s3 cp pedidos/dia=2026-12-01/pedidos.json s3://aurora-lago/pedidos/dia=2026-12-04/pedidos.json`. Cuenta, registra con `MSCK REPAIR TABLE` y cuenta de nuevo: de 300 pasa a 400.
 
 **Si no ves eso:** si `MSCK` no encuentra nada, revisa el nombre de las carpetas: tiene que ser `columna=valor`, igual que en `PARTITIONED BY`.
 

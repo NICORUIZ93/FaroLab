@@ -221,8 +221,9 @@ docker rm -f floci > /dev/null
 
 #### Comprueba que funciona
 
-1. Abre una terminal nueva (sin los `export`) y ejecuta el mismo comando: verás que falla. Entiende por qué: las variables viven en la terminal donde las pusiste.
-2. **Rompe y comprueba · 2 min:** predice qué pasa si cambias `AWS_ENDPOINT_URL` a `http://localhost:4999` (un puerto donde no hay nada). Ejecuta `aws s3 ls` y lee el error: la CLI dice `Could not connect to the endpoint URL`. Arréglalo devolviendo el puerto 4566.
+1. Con Floci levantado y las cuatro variables puestas, `aws sts get-caller-identity` muestra la cuenta `000000000000`.
+2. Abre una terminal nueva (sin los `export`) y ejecuta el mismo comando: verás que falla. Entiende por qué: las variables viven en la terminal donde las pusiste.
+3. **Rompe y comprueba · 2 min:** predice qué pasa si cambias `AWS_ENDPOINT_URL` a `http://localhost:4999` (un puerto donde no hay nada). Ejecuta `aws s3 ls` y lee el error: la CLI dice `Could not connect to the endpoint URL`. Arréglalo devolviendo el puerto 4566.
 
 **Si no ves eso:** si la CLI dice `Unable to locate credentials`, falta `AWS_ACCESS_KEY_ID` o `AWS_SECRET_ACCESS_KEY`; si dice `You must specify a region`, falta `AWS_DEFAULT_REGION`.
 
@@ -347,7 +348,9 @@ Para «resetear» el laboratorio basta con apagar Floci y borrar la carpeta `dat
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** quita la línea del volumen (`./data:/app/data`) de tu `docker-compose.yml`, haz `docker compose down` y `docker compose up -d` y crea un bucket. Luego `docker compose down` y `up -d` otra vez: el bucket ya no está, porque el disco del contenedor se borró con él. Devuelve la línea.
+1. Después de `docker compose up -d`, crea un bucket, ejecuta `docker compose restart` y confirma con `aws s3 ls` que sigue ahí.
+2. Mira la carpeta `data`: contiene los archivos con los que Floci guarda su estado.
+3. **Rompe y comprueba · 2 min:** quita la línea del volumen (`./data:/app/data`) de tu `docker-compose.yml`, haz `docker compose down` y `docker compose up -d` y crea un bucket. Luego `docker compose down` y `up -d` otra vez: el bucket ya no está, porque el disco del contenedor se borró con él. Devuelve la línea.
 
 **Si no ves eso:** si Compose dice `docker.sock: permission denied` en Linux, agrega tu usuario al grupo `docker` (`sudo usermod -aG docker $USER`) y abre una sesión nueva; si en Windows el montaje del socket falla, usa Docker Desktop con WSL 2.
 

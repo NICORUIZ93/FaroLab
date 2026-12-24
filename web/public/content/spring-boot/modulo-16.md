@@ -233,7 +233,8 @@ compila bien
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
+1. Crea `TelemetriaController.java` junto a la configuración. Compila. Debes ver: `compila bien`.
+2. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
 
 **Si no ves eso:** `cannot find symbol` en `DestinationVariable` → falta el `import` del paquete `org.springframework.messaging.handler.annotation`. El tema 4 mostrará los mensajes de verdad; aquí solo se compila.
 
@@ -540,8 +541,9 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 
 #### Comprueba que funciona
 
-1. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
-2. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
+1. Con la lista cerrada, pide la conexión con `Origin: http://localhost:8080` y con `Origin: http://malo.example`. Debes ver: `101` la primera y `403` la segunda.
+2. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
+3. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
 
 **Si no ves eso:** el origen ajeno da `101` con la lista cerrada → olvidaste reiniciar la aplicación después de cambiar la configuración. En producción la lista debe tener los dominios reales con `https`, nunca `*`.
 

@@ -494,7 +494,9 @@ La página se ve igual, pero el `ng-state` ya no trae los productos, y en F12 �
 
 #### Comprueba que funciona
 
-1. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
+1. Guarda `public/productos.json`, `app.ts` y `app.html` del ejemplo 1, construye, enciende el servidor y ejecuta `curl http://localhost:4629/ | grep ng-state`. Debes ver: `<script id="ng-state" type="application/json">` con `"nombre":"Pan de bono"` y `"u":"/productos.json"`.
+2. Abre la página con F12 → Red y recarga. Debes ver: «Pan de bono: 2500», «Almojábana: 2200», «Mantecada: 3000» y ninguna petición a `productos.json`.
+3. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
 
 **Si no ves eso:** la lista sale vacía en el `curl` → `productos.json` no está en `public/`, al lado de `src`. En Windows, `grep` no existe → abre `http://localhost:4629/`, haz clic derecho, «Ver código fuente» y busca `ng-state`.
 

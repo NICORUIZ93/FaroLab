@@ -555,7 +555,9 @@ fin del bloque
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: pon la versión con `[weak self]` (Ejemplo 3) y ejecuta de nuevo el Ejemplo 2. Debes ver: `pantalla-A se liberó` antes de `fin del bloque`.
+1. Ejecuta el Ejemplo 1. Debes ver: la línea del `sink` con la propiedad todavía vacía, y después `texto = «LUIS» y consulta = «luis»`.
+2. Ejecuta el Ejemplo 2. Debes ver: `pantalla-A recibió hola` y `fin del bloque`, **sin** la línea `se liberó`.
+3. Rompe y comprueba: pon la versión con `[weak self]` (Ejemplo 3) y ejecuta de nuevo el Ejemplo 2. Debes ver: `pantalla-A se liberó` antes de `fin del bloque`.
 
 **Si no ves eso:** si en el Ejemplo 3 el objeto no se libera, revisa que no quede otra referencia (una variable global o un arreglo que lo guarde). Un `deinit` que no se imprime es la señal más sencilla de una fuga.
 

@@ -89,9 +89,11 @@ $ ng build
 
 #### Comprueba que funciona
 
-1. Escribe `signal<string[]>([])` y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
+1. Copia el ejemplo 1 y guarda. Debes ver: «Productos en el carrito: 0».
+2. Copia el `app.ts` del ejemplo 2 (sin `<string[]>`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2322: Type 'string' is not assignable to type 'never'.`
+3. Escribe `signal<string[]>([])` y ejecuta `ng build` otra vez. Debes ver: el error desaparece.
 
-2. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega un constructor que haga `this.carrito.set('Pan de bono');` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'string' is not assignable to parameter of type 'string[]'.` El signal guarda una lista: hay que pasar `['Pan de bono']`. Quita el constructor y compila.
+4. **Rompe y comprueba · 2 min:** en el ejemplo 1 agrega un constructor que haga `this.carrito.set('Pan de bono');` y ejecuta `ng build`. Debes ver: `TS2345: Argument of type 'string' is not assignable to parameter of type 'string[]'.` El signal guarda una lista: hay que pasar `['Pan de bono']`. Quita el constructor y compila.
 
 **Si no ves eso:** la terminal dice que no encuentra `signal` → falta agregarlo al `import { Component, signal } from '@angular/core';`. En el paso 1 sigue el error → el tipo quedó en otro lugar; va entre `signal` y el paréntesis: `signal<string[]>([])`.
 

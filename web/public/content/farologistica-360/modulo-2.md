@@ -1087,8 +1087,8 @@ Pedido probado: 1
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si ejecutas `curl -k https://localhost:8082/actuator/health` **sin** pasar `--cert` ni `--key`, ¿responderá `401` HTTP o cortará antes la conexión TLS?
-2. **Comprueba:** corre el comando con el stack encendido y observa que TLS rechaza el handshake antes siquiera de llegar a Spring MVC.
+4. **Predice:** si ejecutas `curl -k https://localhost:8082/actuator/health` **sin** pasar `--cert` ni `--key`, ¿responderá `401` HTTP o cortará antes la conexión TLS?
+5. **Comprueba:** corre el comando con el stack encendido y observa que TLS rechaza el handshake antes siquiera de llegar a Spring MVC.
 
 ## Autoevaluación del capítulo
 

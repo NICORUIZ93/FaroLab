@@ -305,7 +305,9 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 
 #### Comprueba que funciona
 
-1. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
+1. Guarda `RepartoProperties.java`, `RepartoApiApplication.java`, `TarifaController.java` y el `application.yml` del Ejemplo 1, reinicia y ejecuta `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5"`. Debes ver: `{"km":5,"valor":9000}`.
+2. Agrega el campo `tiempoMaximo` con `@DefaultValue("45m")` (Ejemplo 2), reinicia y repite el `curl`. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":45}`.
+3. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
 
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
@@ -1604,7 +1606,8 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 
 #### Comprueba que funciona
 
-1. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
+1. Con el código del tema 6, ejecuta `curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api`. Debes ver: `HTTP/1.1 404` y `"detail":"No static resource actuator/loggers/co.reparto.api."`.
+2. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 

@@ -1210,8 +1210,8 @@ Application bundle generation complete. [1.716 seconds]
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `auth.interceptor.ts` cambias temporalmente el prefijo `/api` por `/otro`, ¿qué código HTTP devolverá el backend al cargar el portal?
-2. **Comprueba:** corre `npm --prefix web run test:farologistica` tras el cambio, observa el fallo controlado y revierte la línea para volver a verde.
+4. **Predice:** si en `auth.interceptor.ts` cambias temporalmente el prefijo `/api` por `/otro`, ¿qué código HTTP devolverá el backend al cargar el portal?
+5. **Comprueba:** corre `npm --prefix web run test:farologistica` tras el cambio, observa el fallo controlado y revierte la línea para volver a verde.
 
 ## Autoevaluación del capítulo
 

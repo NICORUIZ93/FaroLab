@@ -552,7 +552,9 @@ Nginx entregó `index.html` (200); Angular leyó la dirección `/pedido` y mostr
 
 #### Comprueba que funciona
 
-1. Cambia la línea de `try_files` como en el ejemplo 2, ejecuta `docker restart espiga` y repite el `curl`. Debes ver: `HTTP/1.1 200 OK`; al recargar en `/pedido`, «Tu pedido está vacío.»
+1. Con Docker abierto, ejecuta el `docker run` del ejemplo 1 y luego `curl -i http://localhost:8080/pedido`. Debes ver: `HTTP/1.1 404 Not Found`.
+2. En el navegador, abre `http://localhost:8080/`, toca «Pedido» y recarga con F5. Debes ver: «404 Not Found» y «nginx/1.27.5».
+3. Cambia la línea de `try_files` como en el ejemplo 2, ejecuta `docker restart espiga` y repite el `curl`. Debes ver: `HTTP/1.1 200 OK`; al recargar en `/pedido`, «Tu pedido está vacío.»
 
 **Si no ves eso:** `docker run` dice que el nombre `espiga` ya está en uso → borra el anterior con `docker rm -f espiga` y vuelve a correrlo. Sigue el 404 después del cambio → no guardaste `nginx.conf` o no corriste `docker restart espiga`. No carga la tienda en ningún caso → no corriste `ng build` antes, o lo corriste en otra carpeta y `dist/mi-primera-app/browser` no existe.
 
@@ -1118,7 +1120,7 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 
 #### Comprueba que funciona
 
-1. Ejecuta `ls dist/mi-primera-app/browser`. Debes ver: nada; la carpeta quedó vacía.
+1. Con los límites del ejemplo 1 (`"200kB"` y `"205kB"`), ejecuta `ng build` y después `ls dist/mi-primera-app/browser`. Debes ver: el `✘ [ERROR]` del presupuesto y la carpeta vacía.
 
 2. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
 

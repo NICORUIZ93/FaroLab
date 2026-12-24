@@ -312,7 +312,9 @@ Tres destinos para el mismo código 404: un enlace roto queda en nivel 5, la bú
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: en `historia.py` cambia `range(9)` por `range(5)` y repite. La correlación desaparece y el acceso queda en nivel 3: el umbral decide lo que ves. Restaura el valor.
+1. Ejecuta el Ejemplo 1. Debes ver la regla `5710`, nivel 5, con `T1110.001`.
+2. Ejecuta el Ejemplo 2. Debe aparecer la regla `40112`, nivel 12.
+3. Rompe y comprueba: en `historia.py` cambia `range(9)` por `range(5)` y repite. La correlación desaparece y el acceso queda en nivel 3: el umbral decide lo que ves. Restaura el valor.
 
 **Si no ves eso:** si `wazuh-logtest` no conecta, el motor aún arranca; espera un minuto. Si tu regla no salta, busca en la Fase 2 el campo `url`: si no está, la línea no tiene el formato de acceso web.
 
@@ -552,8 +554,10 @@ Con lo construido ya puedes dibujar tu **mapa de cobertura**, que dice con hones
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: quita `10.77.13.30` de `ignoreip`, corre `fail2ban-client reload` en el servidor y repite. Bloqueas a tu propia oficina: por eso la lista de excepciones se escribe primero. Restaura el valor.
-2. Al terminar, apaga todo con `docker compose down`.
+1. Ejecuta el Ejemplo 1. Debe haber coincidencias en el filtro y la lista de `jail` debe decir `sshd`.
+2. Ejecuta el Ejemplo 2. Solo `externo` debe quedar bloqueado.
+3. Rompe y comprueba: quita `10.77.13.30` de `ignoreip`, corre `fail2ban-client reload` en el servidor y repite. Bloqueas a tu propia oficina: por eso la lista de excepciones se escribe primero. Restaura el valor.
+4. Al terminar, apaga todo con `docker compose down`.
 
 **Si no ves eso:** si el bloqueo no ocurre, revisa `/var/log/fail2ban.log`. Si aparece un error de `nftables`, falta `cap_add: [NET_ADMIN]` en `compose.yaml`.
 

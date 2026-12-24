@@ -644,7 +644,8 @@ A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda 
 
 #### Comprueba que funciona
 
-1. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
+1. Arranca `conductores-service` con `--args='--conductores.demora=5s'` y ejecuta el `curl` con `-w` del ejemplo 1 sin timeouts. Debes ver: la respuesta correcta y un tiempo de unos `5` segundos.
+2. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
 
 **Si no ves eso:** si con el timeout sigue tardando 5 segundos, `read-timeout` quedó con otra sangría (debe ir al nivel de `base-url`) o no reiniciaste `pedidos-service`. Si nunca tarda, arrancaste conductores sin `--args`: detenlo y arráncalo con la demora.
 

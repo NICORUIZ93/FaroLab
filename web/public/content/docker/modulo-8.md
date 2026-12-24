@@ -403,7 +403,7 @@ registro-datos
 1. Ejecuta el ejemplo 2 y confirma `Login Succeeded` y el catálogo con `aurora/web`.
 2. Después del `logout`, intenta `docker pull localhost:5001/aurora/web:1.0.0`: falla, porque este registro exige credenciales también para leer.
 
-2. **Rompe y comprueba · 2 min:** predice qué pasa con una contraseña equivocada. Ejecuta `printf 'otra' | docker login localhost:5001 -u aurora --password-stdin`. Responde con un error `401 Unauthorized` y no guarda nada. Usa la correcta.
+3. **Rompe y comprueba · 2 min:** predice qué pasa con una contraseña equivocada. Ejecuta `printf 'otra' | docker login localhost:5001 -u aurora --password-stdin`. Responde con un error `401 Unauthorized` y no guarda nada. Usa la correcta.
 
 **Si no ves eso:** si `docker login` en Docker Hub falla con `unauthorized: incorrect username or password` aunque la contraseña sea correcta, probablemente tienes verificación en dos pasos: necesitas un token, no la contraseña.
 

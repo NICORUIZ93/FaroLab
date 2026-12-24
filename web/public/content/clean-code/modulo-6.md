@@ -195,7 +195,9 @@ Gradle corre todas las clases de prueba que encuentra en `src/test/java`: por es
 
 #### Comprueba que funciona
 
-1. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
+1. Dentro de `reparto-pruebas`, con `settings.gradle` y `build.gradle` ya creados, ejecuta los comandos del ejemplo 1 y luego `ls` (en Windows, `dir`). Debes ver: `BUILD SUCCESSFUL` y en la lista `gradlew`, `gradlew.bat`, la carpeta `gradle` y `src`.
+2. Guarda `PrimeraPruebaTest.java` en `src/test/java/co/reparto/` y ejecuta `./gradlew test` (en Windows, `gradlew test`). Debes ver: `PrimeraPruebaTest > sumaDePrueba() PASSED` y `BUILD SUCCESSFUL`.
+3. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
 
 **Si no ves eso:** si `gradle wrapper` no se reconoce, Gradle no está instalado → instálalo o crea el proyecto desde IntelliJ IDEA con Build system Gradle. Si `./gradlew test` termina en `BUILD SUCCESSFUL` sin ninguna línea `PASSED`, la prueba quedó fuera de `src/test/java/co/reparto/` → muévela a esa ruta exacta.
 

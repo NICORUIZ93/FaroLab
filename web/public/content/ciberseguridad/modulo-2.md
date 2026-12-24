@@ -219,7 +219,9 @@ Las dos primeras respuestas rechazan la cookie falsa y la inventada. Solo la lla
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: guarda la cookie de `ana`, reinicia la tienda segura y úsala otra vez. Falla, porque las sesiones vivían en memoria. Así funciona también cerrar una sesión: se borra en el servidor, no solo en el navegador.
+1. Ejecuta el Ejemplo 1. El servidor inseguro debe creerte que eres `luis`.
+2. Ejecuta el Ejemplo 2. Debes ver dos rechazos y al final `{"usuario": "ana"}`.
+3. Rompe y comprueba: guarda la cookie de `ana`, reinicia la tienda segura y úsala otra vez. Falla, porque las sesiones vivían en memoria. Así funciona también cerrar una sesión: se borra en el servidor, no solo en el navegador.
 
 **Si no ves eso:** si el último comando dice que inicies sesión, mira `informes/cabeceras.txt`: la entrada falló y no hay cookie.
 

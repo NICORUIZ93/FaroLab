@@ -468,7 +468,9 @@ Al abrir, el signal empieza con lo que haya en `localStorage`. Lo ves en las her
 
 #### Comprueba que funciona
 
-1. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
+1. Con el ejemplo 1 guardado, toca «Entrar como Ana». Debes ver: «Hola, Ana (ana@espiga.co)» y el botón «Salir».
+2. Recarga con F5. Debes ver: «No has ingresado»: el signal en memoria se borró.
+3. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
 
 **Si no ves eso:** después de recargar vuelve «No has ingresado» con el ejemplo 2 → `sesion.ts` no se guardó o falta `localStorage.setItem('token', respuesta.token)`. Al tocar «Entrar como Ana» no pasa nada → el servidor del tema 2 está apagado; enciéndelo con `node api/servidor.mjs`.
 
@@ -1005,7 +1007,9 @@ La consola (F12) muestra `Failed to load resource: the server responded with a s
 
 #### Comprueba que funciona
 
-1. Ingresa, espera 4 segundos y toca «Actualizar». Debes ver: la página «Ingresar» y, en la consola (F12), `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
+1. Guarda el `pedidos.ts` del ejemplo 1, ingresa y toca «Cerrar sesión». Debes ver: la página «Ingresar». Abre `localhost:4200/pedidos`: debes ver otra vez «Ingresar».
+2. Guarda el interceptor del ejemplo 2, detén el servidor (Ctrl+C) y enciéndelo con `DURACION=3 node api/servidor.mjs`. Debes ver: `API en http://127.0.0.1:4420 (el token dura 3 s)`.
+3. Ingresa, espera 4 segundos y toca «Actualizar». Debes ver: la página «Ingresar» y, en la consola (F12), `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
 
 **Si no ves eso:** el paso 2 dice `(el token dura 3600 s)` → en Windows usa `$env:DURACION=3; node api/servidor.mjs`. En el paso 1 sigues viendo los pedidos → no ingresaste de nuevo después de reiniciar el servidor; cierra sesión, ingresa y espera los 4 segundos.
 
@@ -1094,7 +1098,7 @@ Si una petición protegida sale sin `Authorization`, revisa primero `withInterce
 
 #### Comprueba que funciona
 
-1. En F12, pestaña Network, toca la petición `pedidos`. Debes ver: no hay ningún encabezado `Authorization`.
+1. Con el `app.config.ts` del ejemplo 1, ingresa y, en F12, pestaña Network, toca la petición `pedidos`. Debes ver: no hay ningún encabezado `Authorization`.
 
 **Si no ves eso:** en el ejemplo 2 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el ejemplo 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
 

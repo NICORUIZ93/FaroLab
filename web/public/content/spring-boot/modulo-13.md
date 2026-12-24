@@ -255,7 +255,8 @@ BUILD SUCCESSFUL in 4s
 
 #### Comprueba que funciona
 
-1. Agrega el step `despedir` con `next` y ejecuta otra vez. Debes ver: `Hola desde el step saludar` antes de `Chao desde el step despedir`, y al final `status: [COMPLETED]`.
+1. Guarda `ImportarPedidosConfig.java` en la carpeta `lote` y ejecuta `./gradlew bootRun`. Debes ver: `Executing step: [saludar]`, `Hola desde el step saludar` y `status: [COMPLETED]`.
+2. Agrega el step `despedir` con `next` y ejecuta otra vez. Debes ver: `Hola desde el step saludar` antes de `Chao desde el step despedir`, y al final `status: [COMPLETED]`.
 
 **Si no ves eso:** sigue saliendo `Running default command line with: []` y nada más → la clase no tiene `@Configuration` o el `Job` no tiene `@Bean`. No sale `despedir` → el job todavía usa solo `.start(saludar)`; encadena con `.next(despedir)`.
 
@@ -348,7 +349,8 @@ Ahora son dos chunks: uno de 3 y otro de 2. El tamaño decide cuántos elementos
 
 #### Comprueba que funciona
 
-1. Cambia `chunk(2)` por `chunk(3)` y ejecuta otra vez. Debes ver: `Escribiendo chunk: [Ana, Luis, Marta]` y `Escribiendo chunk: [Pedro, Sofía]`.
+1. Reemplaza la clase por la del Ejemplo 1 y ejecuta `./gradlew bootRun`. Debes ver: `Escribiendo chunk: [Ana, Luis]`, `Escribiendo chunk: [Marta, Pedro]` y `Escribiendo chunk: [Sofía]`.
+2. Cambia `chunk(2)` por `chunk(3)` y ejecuta otra vez. Debes ver: `Escribiendo chunk: [Ana, Luis, Marta]` y `Escribiendo chunk: [Pedro, Sofía]`.
 
 **Si no ves eso:** cada nombre sale en su propia línea → el escritor imprime elemento por elemento; imprime el `Chunk` completo como en el ejemplo. Sale el mismo resultado con `chunk(3)` → no guardaste el archivo antes de ejecutar.
 
@@ -700,7 +702,8 @@ El pedido 3 no llega al escritor. Fíjate en el orden: Spring Batch primero lee 
 
 #### Comprueba que funciona
 
-1. Cambia el procesador para descartar más de 50 kg y ejecuta otra vez. Debes ver: `Descartado: Marta Ríos (51 kg)` y cuatro líneas `Procesado`, sin el `id=3`.
+1. Guarda `Pedido`, `CalcularTarifa` y conecta `.processor(...)`. Ejecuta con `archivo=data/pedidos.csv`. Debes ver: `Procesado: Pedido[id=1, cliente=Ana Gómez, direccion=Calle 80 # 15-20, pesoKg=2, tarifa=9000]` y `tarifa=107000` para Marta Ríos.
+2. Cambia el procesador para descartar más de 50 kg y ejecuta otra vez. Debes ver: `Descartado: Marta Ríos (51 kg)` y cuatro líneas `Procesado`, sin el `id=3`.
 
 **Si no ves eso:** la tarifa de Ana no es `9000` → revisa la fórmula: 5000 + 2000 × kilos. No compila `.processor(...)` → el chunk sigue declarado como `<PedidoCsv, PedidoCsv>`; cámbialo a `<PedidoCsv, Pedido>`.
 

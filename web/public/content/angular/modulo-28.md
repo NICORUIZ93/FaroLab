@@ -145,9 +145,11 @@ Se ve igual, con 15 filas en vez de 10 000. Al bajar 50 000 píxeles hay 18, aho
 
 #### Comprueba que funciona
 
-1. En la consola, escribe `document.querySelector('.lista').scrollTop = 50000`, espera un instante y vuelve a contar las `.fila`. Debes ver: `18`; y `document.querySelector('.fila').textContent` empieza con «Producto 1248».
+1. Guarda `app.ts` y `app.html` del ejemplo 1, abre `localhost:4200` y, en la consola (F12), escribe `document.querySelectorAll('.fila').length`. Debes ver: `10000`.
+2. Instala con `npm install @angular/cdk`, guarda `app.ts`, `app.html` y `app.css` del ejemplo 2 y repite la misma línea en la consola. Debes ver: `15`, y la página empieza igual: «Producto 1: 2000», «Producto 2: 2100».
+3. En la consola, escribe `document.querySelector('.lista').scrollTop = 50000`, espera un instante y vuelve a contar las `.fila`. Debes ver: `18`; y `document.querySelector('.fila').textContent` empieza con «Producto 1248».
 
-2. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `ScrollingModule`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'cdk-virtual-scroll-viewport' is not a known element` y el aviso `NG8116` sobre `cdkVirtualFor`. Vuelve a poner `ScrollingModule`.
+4. **Rompe y comprueba · 2 min:** en `app.ts` del ejemplo 2 deja `imports: []` (sin `ScrollingModule`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8001: 'cdk-virtual-scroll-viewport' is not a known element` y el aviso `NG8116` sobre `cdkVirtualFor`. Vuelve a poner `ScrollingModule`.
 
 **Si no ves eso:** el build dice que `cdk-virtual-scroll-viewport` no es un elemento conocido → falta `ScrollingModule` en el `imports` de `app.ts`. La lista sale vacía → falta `app.css` o `styleUrl: './app.css'`, y el viewport quedó sin alto (es el ejemplo 3 del tema 7).
 

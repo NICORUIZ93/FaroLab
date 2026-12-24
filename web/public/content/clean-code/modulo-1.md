@@ -466,7 +466,8 @@ Misma salida que el ejemplo 1. Ahora los dos 30 tienen nombres distintos y cada 
 
 #### Comprueba que funciona
 
-1. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
+1. Guarda el ejemplo 1 (con los dos `30` sueltos) y ejecuta `java Reparto.java`. Debes ver: `50200` y debajo `true`.
+2. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
 
 **Si no ves eso:** si la primera línea sale `42200`, falta sumar el recargo por sobrepeso → revisa que esté la línea que suma la constante del recargo. Si sale `error: cannot find symbol` con el nombre de una constante, la escribiste distinto en la declaración y en el uso → déjalas idénticas, con mayúsculas.
 
@@ -704,7 +705,9 @@ Compila y sale lo que el programa hacía antes de renombrar.
 
 #### Comprueba que funciona
 
-1. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
+1. Guarda el ejemplo 1 (solo la línea 3 renombrada) y ejecuta `java Reparto.java`. Debes ver: `Reparto.java:5: error: cannot find symbol`, la línea `symbol:   variable d` y al final `2 errors`.
+2. Pon el cursor sobre la `d` original, presiona F2 en VS Code (Shift+F6 en IntelliJ IDEA), escribe `diasDesdeDespacho` y presiona Enter. Debes ver: que la palabra cambia en los tres lugares a la vez.
+3. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
 
 **Si no ves eso:** si F2 no hace nada en VS Code, falta la extensión de Java → instala «Extension Pack for Java» (tema 5 del módulo 0). Si el error persiste, el archivo no quedó guardado después de renombrar → guarda con Ctrl+S y vuelve a ejecutar.
 

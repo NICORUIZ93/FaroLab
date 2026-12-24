@@ -133,7 +133,9 @@ Con `--rm` el contenedor se borra al terminar. El archivo creado en uno no exist
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: cierra Docker y repite el Ejemplo 2. Verás `INSTALADA, PERO NO RESPONDE`: estar instalado y estar funcionando son cosas distintas.
+1. Ejecuta el Ejemplo 2. Debe terminar en `Todo listo`.
+2. Ejecuta el Ejemplo 3. El segundo contenedor no debe encontrar el archivo.
+3. Rompe y comprueba: cierra Docker y repite el Ejemplo 2. Verás `INSTALADA, PERO NO RESPONDE`: estar instalado y estar funcionando son cosas distintas.
 
 **Si no ves eso:** si aparece `permission denied` con Docker en Linux, no has vuelto a iniciar sesión tras `usermod`. Si un programa sale como `FALTA` recién instalado, abre una terminal nueva.
 
@@ -340,7 +342,9 @@ Los equipos del laboratorio se ven entre sí y no alcanzan nada más.
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: repite el Ejemplo 2 sin `--internal`. En una conexión doméstica normal verás `SALE`: esa palabra es la única barrera.
+1. Ejecuta el Ejemplo 1. La primera dirección sale `AUTORIZADA` y la segunda, fuera de alcance.
+2. Ejecuta el Ejemplo 2. Debes ver `HTTP 200` por dentro y `bloqueado` hacia internet.
+3. Rompe y comprueba: repite el Ejemplo 2 sin `--internal`. En una conexión doméstica normal verás `SALE`: esa palabra es la única barrera.
 
 **Si no ves eso:** si Docker dice que la red ya existe, bórrala con `docker network rm aurora-aislada`. Si la dirección choca con tu red, cambia `10.77` por otro número en todos los archivos.
 

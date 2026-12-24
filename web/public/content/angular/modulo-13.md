@@ -218,7 +218,9 @@ Escribirlo o no da lo mismo en Angular 22.
 
 #### Comprueba que funciona
 
-1. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
+1. Copia el ejemplo 1 (sin `changeDetection`), guarda y abre la página. Espera 2 segundos sin tocar nada. Debes ver: «Pedido: Cargando…», aunque el `setTimeout` ya cambió el dato.
+2. Toca «Sumar». Debes ver: «Pedido: Listo» y «Clics: 1» al mismo tiempo: el clic hizo revisar el componente.
+3. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
 
 **Si no ves eso:** aparece «Listo» solo, sin tocar nada → tu proyecto viene de una versión vieja: usa zone.js (`provideZoneChangeDetection()` en `app.config.ts`) y el componente tiene `ChangeDetectionStrategy.Eager`. Crea el proyecto con `ng new` de Angular 22 (revisa la versión con `ng version`). Tocaste antes del segundo → recarga con F5 y espera los 2 segundos completos antes del clic.
 

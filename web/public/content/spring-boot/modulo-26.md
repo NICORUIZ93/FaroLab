@@ -592,7 +592,9 @@ La sintaxis del archivo es válida y tiene los cinco pasos, pero el flujo en sí
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: pon un error de sangría en `calidad.yml` (por ejemplo, quita dos espacios de `steps:`) y repite el script de Python. Debes ver: un error de YAML. Restáuralo.
+1. Corre `./gradlew -q test jacocoTestReport`. Debes ver: el archivo `build/reports/jacoco/test/jacocoTestReport.xml`.
+2. Corre `./gradlew sonar` sin la organización. Debes ver: `You must define the following mandatory properties: sonar.organization`.
+3. Rompe y comprueba: pon un error de sangría en `calidad.yml` (por ejemplo, quita dos espacios de `steps:`) y repite el script de Python. Debes ver: un error de YAML. Restáuralo.
 
 **Si no ves eso:** `Plugin [id: 'org.sonarqube'] was not found` → revisa la versión del plugin en el portal de Gradle. `sonar.organization` pedido aunque uses SonarQube propio → con tu servidor, `sonar.host.url` apunta a él y la organización no se usa.
 

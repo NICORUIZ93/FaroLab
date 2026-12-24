@@ -348,8 +348,8 @@ FAROLOGISTICA_AWS_ENDPOINT: http://floci:4566
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si detienes el stack con `docker compose --profile app --profile cloud stop` y luego lo levantas con `up -d`, ¿tienes que volver a correr `bootstrap-cloud-local.sh`?
-2. **Comprueba:** verifica que los volúmenes `postgres-data` y `floci-data` sobreviven intactos a `stop`, y que solo necesitas `bootstrap-cloud-local.sh` después de un `down -v`.
+4. **Predice:** si detienes el stack con `docker compose --profile app --profile cloud stop` y luego lo levantas con `up -d`, ¿tienes que volver a correr `bootstrap-cloud-local.sh`?
+5. **Comprueba:** verifica que los volúmenes `postgres-data` y `floci-data` sobreviven intactos a `stop`, y que solo necesitas `bootstrap-cloud-local.sh` después de un `down -v`.
 
 ## Autoevaluación del capítulo
 

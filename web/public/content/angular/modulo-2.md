@@ -603,7 +603,9 @@ Saludo se dibuja en <app-saludo>
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** compila el ejemplo 1 con `npx tsc --target es2022 --experimentalDecorators ejemplo.ts`. Debes ver: `error TS1238: Unable to resolve signature of class decorator when called as an expression.` y `The runtime will invoke the decorator with 1 arguments, but the decorator expects 2.` Esa opción usa los decoradores antiguos, que reciben un solo argumento; los proyectos de Angular la tienen activa en `tsconfig.json`, por eso Angular trae sus propios decoradores listos. Compila otra vez sin la opción y funciona.
+1. Guarda el ejemplo 1, ejecuta `npx tsc --target es2022 ejemplo.ts` y luego `node ejemplo.js`. Debes ver: `Registrada: Carrito`.
+2. Haz lo mismo con el ejemplo 2. Debes ver: `Saludo se dibuja en <app-saludo>`.
+3. **Rompe y comprueba · 2 min:** compila el ejemplo 1 con `npx tsc --target es2022 --experimentalDecorators ejemplo.ts`. Debes ver: `error TS1238: Unable to resolve signature of class decorator when called as an expression.` y `The runtime will invoke the decorator with 1 arguments, but the decorator expects 2.` Esa opción usa los decoradores antiguos, que reciben un solo argumento; los proyectos de Angular la tienen activa en `tsconfig.json`, por eso Angular trae sus propios decoradores listos. Compila otra vez sin la opción y funciona.
 
 **Si no ves eso:** ejecutaste `node ejemplo.ts` y sale un error de sintaxis en el `@` → Node no ejecuta decoradores; primero `tsc` y después `node ejemplo.js` (con `.js`). Sale la salida del ejemplo 1 en el ejemplo 2 → no volviste a correr `tsc`, así que `ejemplo.js` es el viejo.
 

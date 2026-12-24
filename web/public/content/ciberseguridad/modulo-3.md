@@ -282,7 +282,9 @@ OK
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: en `_hsts` cambia `15552000` por `1` y repite las pruebas. `test_hsts_de_un_minuto_no_basta` falla y te avisa del error. Restaura el valor.
+1. Ejecuta el Ejemplo 1. `/debil` debe mostrar dos `DÉBIL` y `/bien`, todo `BIEN`.
+2. Ejecuta el Ejemplo 2. Deben pasar las cuatro pruebas.
+3. Rompe y comprueba: en `_hsts` cambia `15552000` por `1` y repite las pruebas. `test_hsts_de_un_minuto_no_basta` falla y te avisa del error. Restaura el valor.
 
 **Si no ves eso:** si Python no encuentra `cabeceras`, no estás dentro de la carpeta `herramientas`.
 

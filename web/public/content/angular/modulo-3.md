@@ -657,7 +657,7 @@ Las pistas de un proyecto viejo: un archivo `app.module.ts` con `@NgModule`, `st
 2. Quita `Saludo` del `imports` como en el ejemplo 2 y ejecuta `ng build`. Debes ver: `NG8001: 'app-saludo' is not a known element`.
 3. Vuelve a poner el `import` y `imports: [Saludo]`, y ejecuta `ng build` otra vez. Debes ver: el build termina sin `✘ [ERROR]` y la página vuelve a mostrar «saludo works!».
 
-2. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
+4. **Rompe y comprueba · 2 min:** en el `app.ts` del ejemplo 1 borra solo la línea `import { Saludo } from './saludo/saludo';` (deja `imports: [Saludo]`) y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2304: Cannot find name 'Saludo'.` y además `NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.` Son dos imports distintos y hacen falta los dos. Vuelve a poner la línea y `ng build` termina sin errores.
 
 **Si no ves eso:** en el ejemplo 1 la terminal dice que no encuentra `./saludo/saludo` → no generaste el componente del tema 4 o le diste otro nombre; ejecuta `ng g c saludo`. «saludo works!» no aparece y no hay error → escribiste otra etiqueta en `app.html`; debe ser `<app-saludo />`, igual que el selector.
 

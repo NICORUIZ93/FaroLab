@@ -375,7 +375,9 @@ La aplicación **arranca sin avisar** y falla en la primera petición: sin `fina
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: quita el `final` de `regla` y llama otra vez. Debes ver: `HTTP 500` y un `NullPointerException`. Devuelve el `final`.
+1. Llama a `/cotizar?destino=Cali&peso=3`. Debes ver: `"valor":13500` y `"moneda":"COP"`.
+2. Mira el registro. Debes ver: `Cotizando destino=Cali peso=3`.
+3. Rompe y comprueba: quita el `final` de `regla` y llama otra vez. Debes ver: `HTTP 500` y un `NullPointerException`. Devuelve el `final`.
 
 **Si no ves eso:** `Port 8080 was already in use` → queda un arranque anterior; ciérralo con `pkill -f RepartoApiApplication`. `cannot find symbol: variable log` → falta `@Slf4j` o el procesador del tema 2.
 

@@ -793,9 +793,10 @@ Para la capa 4 la réplica está perfecta, porque acepta conexiones: la mitad de
 
 #### Comprueba que funciona
 
-1. Agrega `weight=5` a `rapida1` en el grupo `turnos`, corre `docker compose restart nginx` y mide de nuevo: recibe cinco de cada siete.
+1. Ejecuta el ejemplo 1 y compara cuántas peticiones recibió `lenta` y el tiempo total de cada algoritmo.
+2. Agrega `weight=5` a `rapida1` en el grupo `turnos`, corre `docker compose restart nginx` y mide de nuevo: recibe cinco de cada siete.
 
-2. **Rompe y comprueba · 3 min:** predice qué pasa si `/salud` siempre responde 200. En `server.mjs` cambia `sana ? 200 : 503` por `200`, levanta todo y repite el ejemplo 4. HAProxy ya no saca la réplica: una ruta de salud que miente es peor que no tenerla. Restaura la línea.
+3. **Rompe y comprueba · 3 min:** predice qué pasa si `/salud` siempre responde 200. En `server.mjs` cambia `sana ? 200 : 503` por `200`, levanta todo y repite el ejemplo 4. HAProxy ya no saca la réplica: una ruta de salud que miente es peor que no tenerla. Restaura la línea.
 
 **Si no ves eso:** si `docker compose up` falla con `port is already allocated`, otro programa usa ese puerto: cámbialo a la izquierda de los dos puntos. Si el proxy no arranca, `docker compose logs nginx` dice la línea exacta.
 

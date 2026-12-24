@@ -147,7 +147,9 @@ Un servidor web no saluda al conectarte: espera una petición. Nmap se la envía
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
+1. Ejecuta el Ejemplo 1. Debes ver: el banner `220 AuroraFTP 2.3.4 listo` y el puerto `8102/tcp open  ftp`.
+2. Observa que la versión salió del banner, y que Nmap clasificó el servicio como `ftp` por su saludo.
+3. Rompe y comprueba: ejecuta el Ejemplo 2. Debes ver: `8103/tcp open  http` con `SimpleHTTPServer` y tu versión de Python. Quita `-sV` y repítelo: ya no aparece la versión.
 
 **Si no ves eso:** si no aparece el banner, el servidor no arrancó a tiempo: sube el `sleep`. Si `nc` no termina, el `-w 2` le pone un límite de espera; confirma que está en el comando.
 

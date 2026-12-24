@@ -328,7 +328,9 @@ BUILD SUCCESSFUL in 21s
 
 #### Comprueba que funciona
 
-1. Cambia `NotificadorEnConsola.java` por la versión con log del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: otra vez `contextLoads() PASSED` y `BUILD SUCCESSFUL`.
+1. Copia `domain`, `application` y `adapter/out` desde `reparto-nucleo`, reemplaza `build.gradle` y `RepartoApplication.java` por los del ejemplo 1, y ejecuta `find src -name "*.java" | sort`. Debes ver: los diecisiete archivos de la lista del ejemplo, sin `adapter/in/consola`.
+2. Ejecuta `./gradlew build`. Debes ver: `RepartoApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`. Las clases compilaron sin tocarlas.
+3. Cambia `NotificadorEnConsola.java` por la versión con log del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: otra vez `contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
 **Si no ves eso:** si el build falla con `cannot find symbol` en `RepartoConsola`, copiaste también `adapter/in/consola` → bórrala de `reparto`. Si falla con `package co.reparto.pedidos.domain does not exist`, copiaste las carpetas un nivel arriba o abajo → deben quedar en `src/main/java/co/reparto/pedidos/`.
 

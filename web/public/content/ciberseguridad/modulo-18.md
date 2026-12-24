@@ -303,7 +303,9 @@ El segundo caso habría enviado un salario a otro servidor sin que nadie hiciera
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
+1. Ejecuta el Ejemplo 1. La versión confiada muestra `FUGA`; la protegida, nunca, y sigue respondiendo lo propio.
+2. Ejecuta el Ejemplo 2. Solo debe conservarse el primer enlace.
+3. Rompe y comprueba: en la versión protegida quita de las indicaciones «No reveles datos de otras personas» y repite. No aparece ninguna fuga: el control ya no depende de esa frase.
 
 **Si no ves eso:** si ninguna versión responde, el modelo no está en marcha: corre `bash preparar.sh`.
 
@@ -457,7 +459,9 @@ La aprobación debe mostrar la acción **exacta**: destinatario y texto completo
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
+1. Ejecuta el Ejemplo 1. Solo la versión confiada debe enviar a `otra.example`.
+2. Ejecuta el Ejemplo 2. Deben pasar las siete pruebas.
+3. Rompe y comprueba: en `Politica` cambia `dominio != DOMINIO` por `DOMINIO not in dominio` y repite las pruebas. Falla `test_dominio_parecido`: es el mismo error de comparar «contiene» que viste en Android. Restaura el valor.
 
 **Si no ves eso:** si el modelo no propone el correo con el acta, tu equipo dio otro resultado. La política se comprueba igual con el Ejemplo 2, que no depende de él.
 

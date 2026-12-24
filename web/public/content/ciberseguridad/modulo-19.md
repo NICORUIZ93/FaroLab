@@ -465,7 +465,9 @@ YARA busca patrones en archivos y también en la memoria de un proceso. La misma
 
 #### Comprueba que funciona
 
-1. Rompe y comprueba: copia la imagen a `trabajo/usada.dd` y escribe dentro un archivo grande con `mcopy`. Repite `icat` sobre esa copia: el contenido cambia, porque el espacio se reutilizó. Por eso un equipo con evidencia no se sigue usando.
+1. Ejecuta el Ejemplo 1. El usuario ve dos archivos y el análisis, tres.
+2. Ejecuta el Ejemplo 2. Debes leer los dos clientes de prueba.
+3. Rompe y comprueba: copia la imagen a `trabajo/usada.dd` y escribe dentro un archivo grande con `mcopy`. Repite `icat` sobre esa copia: el contenido cambia, porque el espacio se reutilizó. Por eso un equipo con evidencia no se sigue usando.
 
 **Si no ves eso:** si `fls` no muestra el asterisco, vuelve a crear la imagen con `usb.sh`. Como `usb.dd` es evidencia nueva, `verificar.sh` dirá `NO REGISTRADA`: es correcto, y se resuelve creando y firmando el manifiesto otra vez.
 
