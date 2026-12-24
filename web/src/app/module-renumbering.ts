@@ -660,6 +660,11 @@ export const RENUMBERING_STEPS: RenumberingStep[] = [
     version: 11,
     tracks: { 'clean-code': { 9: 10, 10: 11, 11: 13, 13: 17, 14: 18, 15: 18 } },
   },
+  {
+    // Spring Boot: capítulo 30 nuevo (Pruebas de carga); el proyecto final pasa a 31.
+    version: 12,
+    tracks: { 'spring-boot': { 30: 31 } },
+  },
 ];
 
 export const RENUMBERING_VERSION_KEY = 'farolab-renumbering-version';

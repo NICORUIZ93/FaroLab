@@ -42,9 +42,11 @@ app.config.ts  app.css  app.html  app.routes.ts  app.spec.ts  app.ts
 
 Casi siempre trabajarás en `src/app/`. Los estilos de toda la aplicación van en `src/styles.css`. `node_modules/` no se toca: si se daña, se borra y se recrea con `npm install`.
 
-**Ejemplo 2 · Un archivo en public/**
+**Ejemplo 2 · Entregar un archivo sin programar nada: la carpeta public/**
 
-Pones un archivo de texto en `public/` y lo abres desde el navegador.
+**Para qué sirve.** Una página no es solo código: también entrega archivos ya hechos, como un ícono, un logo o la carta en PDF. Esos van en `public/`. Ya hay uno: `favicon.ico`, el ícono de la pestaña. Vas a agregar el tuyo, un texto con el horario, porque un texto se comprueba a simple vista.
+
+Con VS Code, crea un archivo llamado `horario.txt` dentro de la carpeta `public` y guárdalo:
 
 `public/horario.txt`
 
@@ -52,22 +54,44 @@ Pones un archivo de texto en `public/` y lo abres desde el navegador.
 Horario: de 6 a. m. a 8 p. m.
 ```
 
-Con `npm start` encendido, abre `http://localhost:4200/horario.txt`:
+Con `npm start` encendido, abre `http://localhost:4200/horario.txt`. No escribiste ninguna ruta ni ningún componente:
 
 ```resultado
 <p>Horario: de 6 a. m. a 8 p. m.</p>
 ```
 
-Lo que está en `public/` se sirve desde la raíz: `public/horario.txt` se pide como `/horario.txt`. Así se usan imágenes, como `public/logo.png` en `/logo.png`.
+**Por qué funciona.** `angular.json` es la lista de instrucciones que Angular sigue para armar tu proyecto. Tu proyecto ya trae en ella estas líneas; no tienes que escribirlas ni cambiarlas:
+
+`angular.json` (solo el fragmento)
+
+```json
+"assets": [
+  {
+    "glob": "**/*",
+    "input": "public"
+  }
+]
+```
+
+`assets` son los archivos que se entregan sin modificarlos. `input` dice de qué carpeta salen (`public`) y `glob` cuáles: `**/*` significa todos, también los de subcarpetas. Por eso la dirección no lleva la palabra `public`: `public/horario.txt` se pide como `/horario.txt`, y `public/img/logo.png` como `/img/logo.png`.
+
+**Qué pasa al publicar.** El comando `npx ng build` genera la carpeta que se sube a internet, `dist/`, y copia allí lo de `public/`:
+
+```salida
+$ ls dist/mi-primera-app/browser
+favicon.ico  horario.txt  index.html  main-GGBQHNPY.js  styles-5INURTSO.css
+```
+
+Las letras de `main-…js` cambian cuando cambia el código. Ojo: todo lo que pongas en `public/` lo puede descargar cualquiera, así que ahí nunca van contraseñas ni datos privados.
 
 #### Comprueba que funciona
 
 1. En la terminal de VS Code, dentro de `mi-primera-app`, escribe `ls src/app`. Debes ver: `app.config.ts  app.css  app.html  app.routes.ts  app.spec.ts  app.ts`.
-2. Crea `public/horario.txt` con el texto del ejemplo 2 y guárdalo. Con `npm start` encendido, abre `http://localhost:4200/horario.txt`. Debes ver: «Horario: de 6 a. m. a 8 p. m.».
+2. Con `horario.txt` ya creado, corre `npx ng build` y luego `ls dist/mi-primera-app/browser`. Debes ver `horario.txt` junto a `favicon.ico` e `index.html`.
 
-3. **Rompe y comprueba · 2 min:** cambia el nombre de `public/horario.txt` a `public/horario2.txt` y vuelve a abrir `http://localhost:4200/horario.txt`. Debes ver: el servidor responde 404, porque ya no hay ningún archivo con ese nombre en `public/`. Devuélvele el nombre y el texto vuelve a aparecer.
+3. **Rompe y comprueba · 2 min:** cambia el nombre de `public/horario.txt` a `public/horario2.txt` y vuelve a abrir `http://localhost:4200/horario.txt`. Debes ver una página que dice `Cannot GET /horario.txt` (error 404): ya no hay ningún archivo con ese nombre en `public/`. Devuélvele el nombre y el texto vuelve a aparecer.
 
-**Si no ves eso:** `ls` dice que `src` no existe → la terminal está en otra carpeta; entra con `cd mi-primera-app`. En el paso 2 sale la página de Angular en vez del texto → guardaste el archivo en `src/` o en la raíz; va dentro de `public/`, y luego apaga el servidor con Ctrl + C y vuelve a correr `npm start`.
+**Si no ves eso:** `ls` dice que `src` no existe → la terminal está en otra carpeta; entra con `cd mi-primera-app`. La dirección `/horario.txt` dice `Cannot GET` → el archivo no está dentro de `public/` o el nombre no es exactamente `horario.txt`.
 
 ### Tema 2: index.html, main.ts y bootstrapApplication · Básico · 15 min
 

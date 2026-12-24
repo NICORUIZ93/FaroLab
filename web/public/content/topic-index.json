@@ -7651,6 +7651,32 @@
     ],
     "30": [
       {
+        "title": "Qué se mide y por qué el promedio engaña",
+        "fragment": "tema-1-que-se-mide-y-por-que-el-promedio-engana"
+      },
+      {
+        "title": "k6: la prueba escrita como código",
+        "fragment": "tema-2-k6-la-prueba-escrita-como-codigo"
+      },
+      {
+        "title": "Postman: qué prueba y qué no",
+        "fragment": "tema-3-postman-que-prueba-y-que-no"
+      },
+      {
+        "title": "JMeter: el estándar en muchas empresas",
+        "fragment": "tema-4-jmeter-el-estandar-en-muchas-empresas"
+      },
+      {
+        "title": "Encontrar el cuello de botella y demostrar el arreglo",
+        "fragment": "tema-5-encontrar-el-cuello-de-botella-y-demostrar-el-arreglo"
+      },
+      {
+        "title": "En la entrega continua, y el error más común",
+        "fragment": "tema-6-en-la-entrega-continua-y-el-error-mas-comun"
+      }
+    ],
+    "31": [
+      {
         "title": "Dónde estamos",
         "fragment": "tema-1-donde-estamos"
       },

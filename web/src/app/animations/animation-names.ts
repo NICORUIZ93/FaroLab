@@ -1298,4 +1298,10 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'cl19-eks': 'EKS: entrar y desplegar son dos permisos',
   'cl19-autoescalado': 'Seguir un objetivo: CPU cerca del 50 %',
   'cl19-grupo': 'Un grupo que repone sus máquinas',
+  'sb30-percentil': 'El promedio esconde a quien espera',
+  'sb30-k6': 'La misma API, con una persona y con sesenta',
+  'sb30-postman': 'Mil repeticiones no son mil usuarios',
+  'sb30-jmeter': 'JMeter: la ventana arma, la terminal mide',
+  'sb30-indice': 'Una corrección y la misma prueba',
+  'sb30-llegada': 'La gente no espera a que tu API se recupere',
 };

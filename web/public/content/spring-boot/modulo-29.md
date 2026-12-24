@@ -6,7 +6,7 @@
 
 **Vienes de:** [Módulo 28: Subida de archivos con `MultipartFile`](/curso/spring-boot/28).
 
-**Sigues con:** [Módulo 30: Proyecto final](/curso/spring-boot/30).
+**Sigues con:** [Módulo 30: Pruebas de carga: k6, JMeter y Postman](/curso/spring-boot/30).
 
 **Al terminar podrás:**
 - Activar PostGIS y entender qué es una columna `geography(Point, 4326)`.

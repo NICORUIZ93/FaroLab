@@ -263,6 +263,7 @@ import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
 import { CL17_ATHENA, CL17_FIREHOSE, CL17_KINESIS, CL17_PARTICIONES } from './codigo-vivo/cloud-m17-datos';
 import { CL18_CLOUDFRONT, CL18_CODEBUILD, CL18_CREAR_LEER_EFECTO, CL18_IA_SIMULADA, CL18_PERMISOS, CL18_VECTORES } from './codigo-vivo/cloud-m18-mapa';
 import { CL19_AUTOESCALADO, CL19_ECR, CL19_EKS, CL19_GRUPO } from './codigo-vivo/cloud-m19-contenedores';
+import { SB30_INDICE, SB30_JMETER, SB30_K6, SB30_LLEGADA, SB30_PERCENTIL, SB30_POSTMAN } from './codigo-vivo/spring-boot-m30-carga';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1570,4 +1571,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl19-eks': { title: ANIMATION_TITLES['cl19-eks'], component: CodigoVivoComponent, inputs: { config: CL19_EKS } },
   'cl19-autoescalado': { title: ANIMATION_TITLES['cl19-autoescalado'], component: CodigoVivoComponent, inputs: { config: CL19_AUTOESCALADO } },
   'cl19-grupo': { title: ANIMATION_TITLES['cl19-grupo'], component: CodigoVivoComponent, inputs: { config: CL19_GRUPO } },
+  'sb30-percentil': { title: ANIMATION_TITLES['sb30-percentil'], component: CodigoVivoComponent, inputs: { config: SB30_PERCENTIL } },
+  'sb30-k6': { title: ANIMATION_TITLES['sb30-k6'], component: CodigoVivoComponent, inputs: { config: SB30_K6 } },
+  'sb30-postman': { title: ANIMATION_TITLES['sb30-postman'], component: CodigoVivoComponent, inputs: { config: SB30_POSTMAN } },
+  'sb30-jmeter': { title: ANIMATION_TITLES['sb30-jmeter'], component: CodigoVivoComponent, inputs: { config: SB30_JMETER } },
+  'sb30-indice': { title: ANIMATION_TITLES['sb30-indice'], component: CodigoVivoComponent, inputs: { config: SB30_INDICE } },
+  'sb30-llegada': { title: ANIMATION_TITLES['sb30-llegada'], component: CodigoVivoComponent, inputs: { config: SB30_LLEGADA } },
 };

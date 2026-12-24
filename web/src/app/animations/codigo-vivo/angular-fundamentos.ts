@@ -219,14 +219,14 @@ export const NG_ESTRUCTURA: LiveCodeConfig = {
       output: { cmd: 'npm start', lines: NPM_START },
     },
     {
-      caption: 'angular.json dice cómo construir: entra por src/main.ts (línea 4), copia public/ (líneas 6 a 11) y usa src/styles.css. ng build deja todo en dist/mi-primera-app.',
+      caption: 'angular.json es la lista de instrucciones para armar el proyecto: por dónde empieza (src/main.ts), qué carpeta se copia sin cambios (assets: public/) y qué estilos usa.',
       files: [PACKAGE_JSON, ANGULAR_JSON],
       active: 'angular.json',
       highlight: [3, 8, 11],
       output: { cmd: 'ng build', lines: ['✔ Building...', 'Initial chunk files | Names         |  Raw size | Estimated transfer size', 'main-UWUMHGOR.js    | main          | 191.78 kB |                52.19 kB', 'styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes', '', 'Application bundle generation complete.'] },
     },
     {
-      caption: 'Un archivo nuevo en public/ se copia tal cual: public/horario.txt se abre en localhost:4200/horario.txt.',
+      caption: 'Por esa línea «assets», un archivo que pongas en public/ (un ícono, un logo, este horario) se abre en el navegador sin programar nada: localhost:4200/horario.txt.',
       files: [ANGULAR_JSON, f('public/horario.txt', 'Horario: de 6 a. m. a 8 p. m.')],
       active: 'public/horario.txt',
       highlight: [0],

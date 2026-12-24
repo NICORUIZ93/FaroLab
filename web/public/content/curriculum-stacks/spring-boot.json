@@ -2402,13 +2402,87 @@
    "id": "30",
    "kind": "current",
    "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Qué se mide y por qué el promedio engaña",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 1,
+      "fragment": "tema-1-que-se-mide-y-por-que-el-promedio-engana"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "k6: la prueba escrita como código",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 2,
+      "fragment": "tema-2-k6-la-prueba-escrita-como-codigo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Postman: qué prueba y qué no",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 3,
+      "fragment": "tema-3-postman-que-prueba-y-que-no"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "JMeter: el estándar en muchas empresas",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 4,
+      "fragment": "tema-4-jmeter-el-estandar-en-muchas-empresas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encontrar el cuello de botella y demostrar el arreglo",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 5,
+      "fragment": "tema-5-encontrar-el-cuello-de-botella-y-demostrar-el-arreglo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "En la entrega continua, y el error más común",
+     "status": "actual",
+     "current": {
+      "module": "30",
+      "order": 6,
+      "fragment": "tema-6-en-la-entrega-continua-y-el-error-mas-comun"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  },
+  {
+   "id": "31",
+   "kind": "current",
+   "title": null,
    "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 1,
       "fragment": "tema-1-donde-estamos"
      },
@@ -2419,7 +2493,7 @@
      "title": "Entregar un pedido",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 2,
       "fragment": "tema-2-entregar-un-pedido"
      },
@@ -2430,7 +2504,7 @@
      "title": "El evento PedidoEntregado",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 3,
       "fragment": "tema-3-el-evento-pedidoentregado"
      },
@@ -2441,7 +2515,7 @@
      "title": "La prueba de punta a punta",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 4,
       "fragment": "tema-4-la-prueba-de-punta-a-punta"
      },
@@ -2452,7 +2526,7 @@
      "title": "Todo el flujo con bootRun y curl",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 5,
       "fragment": "tema-5-todo-el-flujo-con-bootrun-y-curl"
      },
@@ -2463,7 +2537,7 @@
      "title": "La imagen Docker del proyecto",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 6,
       "fragment": "tema-6-la-imagen-docker-del-proyecto"
      },
@@ -2474,7 +2548,7 @@
      "title": "El error más común: la aplicación en Docker no encuentra la base de datos",
      "status": "actual",
      "current": {
-      "module": "30",
+      "module": "31",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-la-aplicacion-en-docker-no-encuentra-la-base-de-datos"
      },

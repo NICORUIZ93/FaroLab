@@ -1,1180 +1,803 @@
-# Módulo 30: Proyecto final
+# Módulo 30: Pruebas de carga: k6, JMeter y Postman
 
-**Objetivo:** terminar `reparto-api` con el flujo completo de un domicilio (crear, listar, asignar y entregar pedidos) con seguridad, persistencia en PostgreSQL, un evento al entregar y una prueba de punta a punta; ver `./gradlew test` en verde, recorrer todo el flujo con `bootRun` y `curl`, y correr la aplicación como imagen Docker.
-
-**Punto de partida:** si vienes del capítulo 12, sigue con tu proyecto (los capítulos 13 a 29 usan proyectos o ejemplos aparte). Si empiezas aquí, descarga [`reparto-api-cap12.zip`](/starters/reparto-api-cap12.zip) (el proyecto al final del capítulo 12, compilado y comprobado), descomprímelo con `unzip reparto-api-cap12.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1) y Docker abierto (capítulo 3).
-
-**Para practicar:** el proyecto `reparto-api` del curso, con Docker corriendo (la base de datos de desarrollo y las pruebas lo usan). Cada ejemplo muestra los archivos completos que cambian. Ejecuta los comandos desde la carpeta del proyecto.
+**Objetivo:** averiguar cuántos usuarios aguanta tu API antes de que lo descubran tus clientes: escribir pruebas de carga con k6 y JMeter, saber qué hace Postman, leer los resultados y encontrar y corregir el cuello de botella.
 
 **Vienes de:** [Módulo 29: Consultas geoespaciales: encontrar lo más cercano con PostGIS](/curso/spring-boot/29).
 
-## Aprende construyendo
+**Sigues con:** [Módulo 31: Proyecto final](/curso/spring-boot/31).
 
-### Tema 1: Dónde estamos · Básico · 10 min
+Solo necesitas Docker. El capítulo trae su propia API pequeña, `aurora-carga`, con un problema de rendimiento a propósito. Las herramientas también corren en Docker, así que no instalas nada para empezar.
 
-#### Explicación
+## Punto de partida
 
-Desde el capítulo 6, `reparto-api` guarda pedidos y conductores en PostgreSQL (con Flyway y Docker Compose), protege sus endpoints con usuarios, roles y tokens JWT, y asigna conductores. Los capítulos 7 a 17 te mostraron herramientas para casos especiales (mensajería, lotes, GraphQL, WebFlux…); el proyecto final no las necesita todas. Lo que falta es cerrar el flujo: **entregar** el pedido, avisar con un **evento**, probarlo de punta a punta y empaquetarlo en **Docker**. Lo nuevo va resaltado.
+La API responde los últimos pedidos de un cliente. La base arranca con 2 millones de pedidos.
 
-```mermaid
-flowchart LR
-    curl["curl con token"] --> ctrl["PedidoController<br/>PUT /entregar (nuevo)"]
-    ctrl --> svc["PedidoService"]
-    svc --> db[("PostgreSQL")]
-    svc -->|"PedidoEntregado (nuevo)"| aviso["AvisoDeEntrega<br/>SMS (nuevo)"]
-    prueba["FlujoCompletoTest (nuevo)"] -.-> ctrl
-    svc --> img["imagen Docker (nuevo)"]
-    classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class ctrl,aviso,prueba,img nuevo
-```
+`carga/build.gradle.kts`
 
-#### Ejemplos
+```kotlin
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+}
 
-```animacion
-sb18-donde-estamos
-```
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 
-**Ejemplo 1 · El punto de partida: las pruebas en verde**
+repositories { mavenCentral() }
 
-Antes de cambiar nada, ejecuta todas las pruebas del proyecto. Las que usan la base de datos arrancan un PostgreSQL con Testcontainers, así que Docker debe estar encendido.
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 1m 42s
-```
-
-Quince pruebas en verde: el dominio, el controlador con seguridad, el repositorio, el servicio contra PostgreSQL y el cifrado de claves. Es la foto de antes; al final del capítulo serán diecinueve.
-
-**Ejemplo 2 · Lo que ya hace la API**
-
-Arranca con el perfil `dev` (crea dos pedidos de ejemplo) y, en otra terminal, pide un token y lista los pedidos:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:13:58.036-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Started 
-2026-12-09T00:13:58.571-05:00  INFO 18645 --- [reparto-api] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container reparto-api-postgres-1 Healthy 
-2026-12-09T00:14:09.230-05:00  INFO 18645 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 13.641 seconds (process running for 14.085)
-```
-
-```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:09","conductor":null}]
-```
-
-Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las migraciones y arrancó. Los dos pedidos están en estado `CREADO`.
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
-
-**Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
-
-### Tema 2: Entregar un pedido · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** el domiciliario solo puede marcar «entregado» un paquete que lleva en la moto. Entregar es una **transición de estado** con una regla: un pedido pasa a `ENTREGADO` solo si está `ASIGNADO`. Si no, se rechaza con **409 Conflict**: la petición es válida, pero choca con el estado actual.
-
-**Para qué sirve:** sin la regla, alguien podría «entregar» un pedido que nadie ha recogido, o entregarlo dos veces, y los reportes de Reparto mentirían. Poniéndola dentro de `Pedido`, ningún controlador ni servicio se la puede saltar.
-
-**Cómo se hace:** agregas el método `entregar()` a `Pedido` con su prueba, el método del servicio, el endpoint `PUT /pedidos/{id}/entregar` y, en `ManejadorDeErrores`, la traducción de `IllegalStateException` a un `ProblemDetail` con estado 409.
-
-#### Ejemplos
-
-```animacion
-sb18-entregar
-```
-
-**Ejemplo 1 · La regla en el dominio, con su prueba**
-
-`src/main/java/co/reparto/api/pedido/Pedido.java`
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import java.time.LocalDateTime;
-
-// Entidad JPA: encapsula estado y reglas de negocio del agregado
-@Entity
-@Table(name = "pedidos")
-public class Pedido {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    private String cliente;
-
-    private String direccion;
-
-    private int valor;
-
-    // Guarda el nombre del enum y no su índice para resistir reordenamientos
-    @Enumerated(EnumType.STRING)
-    private EstadoPedido estado;
-
-    private LocalDateTime creadoEn;
-
-    // Carga perezosa para evitar consultas extra de conductor si no se usa
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "conductor_id")
-    private Conductor conductor;
-
-    // Constructor sin argumentos exigido por JPA; protected impide usarlo fuera
-    protected Pedido() {
-    }
-
-    public Pedido(String cliente, String direccion, int valor, LocalDateTime creadoEn) {
-        this.cliente = cliente;
-        this.direccion = direccion;
-        this.valor = valor;
-        this.estado = EstadoPedido.CREADO;
-        this.creadoEn = creadoEn;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getCliente() {
-        return cliente;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public int getValor() {
-        return valor;
-    }
-
-    public EstadoPedido getEstado() {
-        return estado;
-    }
-
-    public LocalDateTime getCreadoEn() {
-        return creadoEn;
-    }
-
-    public Conductor getConductor() {
-        return conductor;
-    }
-
-    public void asignar(Conductor conductor) {
-        this.conductor = conductor;
-        this.estado = EstadoPedido.ASIGNADO;
-    }
-
-    public void entregar() {
-        // Invariante de dominio: protege la transición de estado dentro de la entidad
-        if (estado != EstadoPedido.ASIGNADO) {
-            throw new IllegalStateException("El pedido " + id + " está " + estado + " y solo se entrega si está ASIGNADO");
-        }
-        this.estado = EstadoPedido.ENTREGADO;
-    }
+dependencies {
+	implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	implementation("org.springframework.boot:spring-boot-starter-jdbc")
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	runtimeOnly("org.postgresql:postgresql")
 }
 ```
 
-`src/test/java/co/reparto/api/pedido/PedidoTest.java`
+`carga/settings.gradle.kts`
 
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.conductor.Conductor;
-import java.time.LocalDateTime;
-import org.junit.jupiter.api.Test;
-
-class PedidoTest {
-
-    private final LocalDateTime ahora = LocalDateTime.of(2026, 12, 8, 12, 30);
-
-    @Test
-    void unPedidoNuevoQuedaCreadoYSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.CREADO);
-        assertThat(pedido.getConductor()).isNull();
-    }
-
-    @Test
-    void asignarPoneElConductorYCambiaElEstado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        Conductor carlos = new Conductor("Carlos Rojas", "ABC123");
-
-        pedido.asignar(carlos);
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(pedido.getConductor().getNombre()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void entregarUnPedidoAsignadoLoDejaEntregado() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-        pedido.asignar(new Conductor("Carlos Rojas", "ABC123"));
-
-        pedido.entregar();
-
-        assertThat(pedido.getEstado()).isEqualTo(EstadoPedido.ENTREGADO);
-    }
-
-    @Test
-    void noSeEntregaUnPedidoSinConductor() {
-        Pedido pedido = new Pedido("Ana Gómez", "Calle 80 # 15-20", 18000, ahora);
-
-        assertThatThrownBy(pedido::entregar)
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("El pedido null está CREADO y solo se entrega si está ASIGNADO");
-    }
-}
+```kotlin
+rootProject.name = "carga"
 ```
 
-```salida
-$ ./gradlew test --tests co.reparto.api.pedido.PedidoTest
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-BUILD SUCCESSFUL in 11s
-```
-
-Estas pruebas no necesitan Spring ni base de datos: corren en milisegundos. La segunda nueva comprueba el mensaje exacto (el `id` es `null` porque el pedido nunca se guardó).
-
-**Ejemplo 2 · El endpoint y el error 409**
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java`
+`carga/src/main/java/co/aurora/carga/CargaApplication.java`
 
 ```java
-package co.reparto.api.pedido;
+package co.aurora.carga;
 
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-// Por defecto las lecturas omiten dirty checking para mayor rendimiento
-@Transactional(readOnly = true)
-public class PedidoService {
-
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            // Desambigua qué implementación de Notificador inyectar
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-    }
-
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        // Usa Clock inyectado para poder fijar el tiempo en las pruebas
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    // Sobrescribe readOnly = true para persistir el cambio de estado al hacer commit
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
-        }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
-    }
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoController.java`
-
-```java
-package co.reparto.api.pedido;
-
-import jakarta.validation.Valid;
-import java.net.URI;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-// Expone recursos HTTP delegando toda regla de negocio al servicio
+@SpringBootApplication
+public class CargaApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(CargaApplication.class, args);
+    }
+}
+
+record Pedido(long id, int cliente, int total) {}
+
 @RestController
-@RequestMapping("/pedidos")
-public class PedidoController {
+class PedidoController {
 
-    private final PedidoService servicio;
+    private final JdbcClient jdbc;
 
-    public PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
+    PedidoController(JdbcClient jdbc) {
+        this.jdbc = jdbc;
     }
 
-    @GetMapping
-    public List<PedidoRespuesta> listar(@RequestParam(required = false) EstadoPedido estado) {
-        if (estado == null) {
-            return servicio.listar();
-        }
-        return servicio.listarPorEstado(estado);
-    }
-
-    @GetMapping("/pagina")
-    public Page<PedidoRespuesta> pagina(Pageable pagina) {
-        return servicio.listarPagina(pagina);
-    }
-
-    @GetMapping("/total")
-    public TotalPorEstado total(@RequestParam EstadoPedido estado) {
-        return servicio.totalPorEstado(estado);
-    }
-
-    @GetMapping("/{id}")
-    public PedidoRespuesta buscar(@PathVariable long id) {
-        return servicio.buscar(id);
-    }
-
-    @PostMapping
-    public ResponseEntity<PedidoRespuesta> crear(@Valid @RequestBody CrearPedidoRequest datos) {
-        PedidoRespuesta pedido = servicio.crear(datos);
-        // Devuelve 201 Created con la cabecera Location del nuevo recurso
-        return ResponseEntity.created(URI.create("/pedidos/" + pedido.id())).body(pedido);
-    }
-
-    @PostMapping("/lote")
-    public List<PedidoRespuesta> crearVarios(@RequestBody List<CrearPedidoRequest> lote) {
-        return servicio.crearVarios(lote);
-    }
-
-    @PutMapping("/{id}/conductor/{conductorId}")
-    public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
-        return servicio.asignar(id, conductorId);
-    }
-
-    // Endpoint de transición de estado; retorna 409 si la regla de dominio falla
-    @PutMapping("/{id}/entregar")
-    public PedidoRespuesta entregar(@PathVariable long id) {
-        return servicio.entregar(id);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable long id) {
-        servicio.eliminar(id);
-        // Responde 204 sin cuerpo tras eliminar el recurso
-        return ResponseEntity.noContent().build();
+    @GetMapping("/clientes/{cliente}/pedidos")
+    List<Pedido> ultimos(@PathVariable int cliente) {
+        return jdbc.sql("SELECT id, cliente, total FROM pedidos WHERE cliente = ? ORDER BY id DESC LIMIT 5")
+                .param(cliente).query(Pedido.class).list();
     }
 }
 ```
 
-`src/main/java/co/reparto/api/error/ManejadorDeErrores.java`
+`carga/src/main/resources/application.yml`
 
-```java
-package co.reparto.api.error;
-
-import co.reparto.api.pedido.PedidoNoEncontradoException;
-import java.util.Map;
-import java.util.TreeMap;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ProblemDetail;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
-// Centraliza traducción de excepciones a ProblemDetail RFC 9457
-@RestControllerAdvice
-public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
-
-    @ExceptionHandler(PedidoNoEncontradoException.class)
-    public ProblemDetail pedidoNoEncontrado(PedidoNoEncontradoException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, error.getMessage());
-        problema.setTitle("Pedido no encontrado");
-        return problema;
-    }
-
-    // Traduce violaciones de transición de estado a HTTP 409 Conflict
-    @ExceptionHandler(IllegalStateException.class)
-    public ProblemDetail estadoNoPermitido(IllegalStateException error) {
-        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
-        problema.setTitle("Cambio de estado no permitido");
-        return problema;
-    }
-
-    // Enriquece los errores de Bean Validation con mapa campo -> mensaje
-    @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException error,
-            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        Map<String, String> errores = new TreeMap<>();
-        error.getFieldErrors().forEach(campo -> errores.put(campo.getField(), campo.getDefaultMessage()));
-        ProblemDetail problema = error.getBody();
-        problema.setDetail("Los datos del pedido no son válidos");
-        problema.setProperty("errores", errores);
-        return handleExceptionInternal(error, problema, headers, status, request);
-    }
-}
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/postgres
+    username: postgres
+    password: laboratorio
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
 ```
 
-Con la aplicación corriendo y un conductor asignado al pedido 3 (el tema 5 muestra cómo crearlos), entrégalo dos veces:
+`carga/datos.sql`
 
-```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
+```sql
+CREATE TABLE pedidos (id bigint PRIMARY KEY, cliente int NOT NULL, total int NOT NULL);
+INSERT INTO pedidos SELECT n, n % 100000, 10000 + n % 90000 FROM generate_series(1, 2000000) AS n;
+ANALYZE pedidos;
 ```
 
-La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la excepción y el manejador la convierte en 409 con el mensaje en `detail`.
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
-2. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
-
-**Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
-
-### Tema 3: El evento PedidoEntregado · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** cuando el domiciliario entrega, suena una campana y quien necesite saberlo se entera (el cliente, la facturación). Un **evento de aplicación** es un record que el servicio publica con `ApplicationEventPublisher`; **@TransactionalEventListener** lo recibe solo si la transacción se confirmó.
-
-**Para qué sirve:** `PedidoService` no tiene que saber a quién avisar. Y como el aviso espera al commit, en Reparto nunca se manda un SMS de «entregado» para una entrega que la base de datos deshizo.
-
-**Cómo se hace:** creas el record `PedidoEntregado`, lo publicas en `entregar`, escribes el escuchador en el paquete `notificacion` y compruebas con `@RecordApplicationEvents` que el evento salió con los datos correctos.
-
-#### Ejemplos
-
-```animacion
-sb18-evento
-```
-
-**Ejemplo 1 · Publicar y escuchar**
-
-`src/main/java/co/reparto/api/pedido/PedidoEntregado.java`
-
-```java
-package co.reparto.api.pedido;
-
-/** Evento: un pedido acaba de entregarse. */
-public record PedidoEntregado(Long id, String cliente, String conductor) {
-}
-```
-
-`src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb18-550 -->
-
-```java
-package co.reparto.api.pedido;
-
-import co.reparto.api.conductor.Conductor;
-import co.reparto.api.conductor.ConductorRepository;
-import co.reparto.api.notificacion.Notificador;
-import java.time.Clock;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-// Optimiza lecturas desactivando seguimiento de cambios en JPA
-@Transactional(readOnly = true)
-public class PedidoService {
-
-    private final PedidoRepository repositorio;
-    private final ConductorRepository conductores;
-    private final Notificador notificador;
-    private final Clock reloj;
-    // Publica eventos de dominio sin acoplar PedidoService con notificadores
-    private final ApplicationEventPublisher eventos;
-
-    public PedidoService(PedidoRepository repositorio, ConductorRepository conductores,
-            @Qualifier("notificadorSms") Notificador notificador, Clock reloj, ApplicationEventPublisher eventos) {
-        this.repositorio = repositorio;
-        this.conductores = conductores;
-        this.notificador = notificador;
-        this.reloj = reloj;
-        this.eventos = eventos;
-    }
-
-    @Transactional
-    public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        LocalDateTime ahora = LocalDateTime.now(reloj).truncatedTo(ChronoUnit.SECONDS);
-        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor(), ahora));
-        notificador.avisar(pedido.getCliente(), "recibimos tu pedido " + pedido.getId());
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public List<PedidoRespuesta> crearVarios(List<CrearPedidoRequest> lote) {
-        return lote.stream()
-                .map(this::crear)
-                .toList();
-    }
-
-    @Transactional
-    public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = buscarEntidad(id);
-        Conductor conductor = conductores.findById(conductorId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        pedido.asignar(conductor);
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    @Transactional
-    public PedidoRespuesta entregar(long id) {
-        Pedido pedido = buscarEntidad(id);
-        pedido.entregar();
-        // Se entrega a listeners @TransactionalEventListener solo tras el commit
-        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getCliente(),
-                pedido.getConductor().getNombre()));
-        return PedidoRespuesta.desde(pedido);
-    }
-
-    public List<PedidoRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public Page<PedidoRespuesta> listarPagina(Pageable pagina) {
-        return repositorio.findAll(pagina).map(PedidoRespuesta::desde);
-    }
-
-    public List<PedidoRespuesta> listarPorEstado(EstadoPedido estado) {
-        return repositorio.findByEstadoOrderByIdAsc(estado).stream()
-                .map(PedidoRespuesta::desde)
-                .toList();
-    }
-
-    public TotalPorEstado totalPorEstado(EstadoPedido estado) {
-        return new TotalPorEstado(estado, repositorio.sumarValorPorEstado(estado));
-    }
-
-    public PedidoRespuesta buscar(long id) {
-        return PedidoRespuesta.desde(buscarEntidad(id));
-    }
-
-    @Transactional
-    public void eliminar(long id) {
-        // Evita deleteById silencioso y garantiza respuesta 404 si no existe
-        if (!repositorio.existsById(id)) {
-            throw new PedidoNoEncontradoException(id);
-        }
-        repositorio.deleteById(id);
-    }
-
-    private Pedido buscarEntidad(long id) {
-        return repositorio.findById(id)
-                .orElseThrow(() -> new PedidoNoEncontradoException(id));
-    }
-}
-```
-
-`src/main/java/co/reparto/api/notificacion/AvisoDeEntrega.java`
-
-```java
-package co.reparto.api.notificacion;
-
-import co.reparto.api.pedido.PedidoEntregado;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.event.TransactionalEventListener;
-
-// Escuchador desacoplado en el paquete notificacion
-@Component
-class AvisoDeEntrega {
-
-    private final Notificador notificador;
-
-    // Selecciona el canal SMS explícitamente entre los beans Notificador
-    AvisoDeEntrega(@Qualifier("notificadorSms") Notificador notificador) {
-        this.notificador = notificador;
-    }
-
-    // Solo envía el SMS si la transacción de entrega hizo commit exitosamente
-    @TransactionalEventListener
-    void alEntregar(PedidoEntregado evento) {
-        notificador.avisar(evento.cliente(),
-                "tu pedido " + evento.id() + " fue entregado por " + evento.conductor());
-    }
-}
-```
-
-Al entregar el pedido 3 (tema 5), el log de la aplicación muestra el SMS de creación y, después, el de entrega:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-**Ejemplo 2 · Probar que el evento sale**
-
-`@RecordApplicationEvents` guarda los eventos publicados durante cada prueba, y `ApplicationEvents` permite revisarlos:
-
-`src/test/java/co/reparto/api/pedido/PedidoServiceTest.java`
-
-```java
-package co.reparto.api.pedido;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import co.reparto.api.TestcontainersConfiguration;
-import co.reparto.api.conductor.ConductorRespuesta;
-import co.reparto.api.conductor.ConductorService;
-import co.reparto.api.conductor.CrearConductorRequest;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
-
-@SpringBootTest
-@Import(TestcontainersConfiguration.class)
-@RecordApplicationEvents
-class PedidoServiceTest {
-
-    @Autowired
-    private ApplicationEvents eventos;
-
-    @Autowired
-    private PedidoService pedidos;
-
-    @Autowired
-    private ConductorService conductores;
-
-    @Test
-    void creaUnPedidoYLoEncuentraEnLaBase() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Ana Gómez", "Calle 80 # 15-20", 18000));
-
-        PedidoRespuesta leido = pedidos.buscar(creado.id());
-
-        assertThat(leido.cliente()).isEqualTo("Ana Gómez");
-        assertThat(leido.estado()).isEqualTo(EstadoPedido.CREADO);
-    }
-
-    @Test
-    void asignaUnConductor() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Luis Peña", "Carrera 7 # 72-10", 25000));
-        ConductorRespuesta carlos = conductores.crear(new CrearConductorRequest("Carlos Rojas", "ABC123"));
-
-        PedidoRespuesta asignado = pedidos.asignar(creado.id(), carlos.id());
-
-        assertThat(asignado.estado()).isEqualTo(EstadoPedido.ASIGNADO);
-        assertThat(asignado.conductor()).isEqualTo("Carlos Rojas");
-    }
-
-    @Test
-    void unPedidoQueNoExisteLanzaExcepcion() {
-        assertThatThrownBy(() -> pedidos.buscar(999))
-                .isInstanceOf(PedidoNoEncontradoException.class)
-                .hasMessage("No existe el pedido 999");
-    }
-
-    @Test
-    void entregarPublicaPedidoEntregado() {
-        PedidoRespuesta creado = pedidos.crear(new CrearPedidoRequest("Marta Ríos", "Avenida 68 # 22-31", 15000));
-        ConductorRespuesta lucia = conductores.crear(new CrearConductorRequest("Lucía Mora", "XYZ789"));
-        pedidos.asignar(creado.id(), lucia.id());
-
-        PedidoRespuesta entregado = pedidos.entregar(creado.id());
-
-        assertThat(entregado.estado()).isEqualTo(EstadoPedido.ENTREGADO);
-        assertThat(eventos.stream(PedidoEntregado.class))
-                .containsExactly(new PedidoEntregado(creado.id(), "Marta Ríos", "Lucía Mora"));
-    }
-}
-```
-
-```salida
-$ ./gradlew test
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-`containsExactly` comprueba que hubo un solo `PedidoEntregado` y que trae el id, el cliente y el conductor correctos (los records se comparan por sus valores).
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-**Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
-
-### Tema 4: La prueba de punta a punta · Avanzado · 25 min
-
-#### Explicación
-
-**Qué es:** el ensayo general antes del estreno: todo el elenco, en el escenario real. Una **prueba de punta a punta** (end-to-end) arranca la aplicación completa en un puerto libre (`RANDOM_PORT`), con PostgreSQL de verdad en Testcontainers, y le habla por HTTP como lo haría un cliente.
-
-**Para qué sirve:** las pruebas de cada pieza no detectan que la seguridad bloquee un endpoint nuevo o que el JSON cambie de forma. Esta recorre el flujo de Reparto (token, conductor, pedido, asignar, entregar dos veces) y falla si cualquier eslabón se rompe.
-
-**Cómo se hace:** anotas la clase con `@SpringBootTest(webEnvironment = RANDOM_PORT)` y la configuración de Testcontainers, recibes el puerto con `@LocalServerPort` y usas `RestClient` con el token en cada petición.
-
-#### Ejemplos
-
-```animacion
-sb18-punta-a-punta
-```
-
-**Ejemplo 1 · El flujo completo en una prueba**
-
-`defaultStatusHandler` evita que `RestClient` lance una excepción con el 409, para poder revisar el código de estado.
-
-`src/test/java/co/reparto/api/flujo/FlujoCompletoTest.java`
-
-```java
-package co.reparto.api.flujo;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
-import co.reparto.api.TestcontainersConfiguration;
-import java.util.Map;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Import;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.MediaType;
-import org.springframework.web.client.RestClient;
-
-/** Prueba de punta a punta: servidor real en un puerto libre, PostgreSQL en Testcontainers y HTTP de verdad. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Import(TestcontainersConfiguration.class)
-class FlujoCompletoTest {
-
-    @LocalServerPort
-    private int puerto;
-
-    @Test
-    void crearAsignarYEntregarUnPedido() {
-        RestClient sinToken = RestClient.create("http://localhost:" + puerto);
-        Map<?, ?> token = sinToken.post().uri("/token")
-                .headers(h -> h.setBasicAuth("admin", "admin123"))
-                .retrieve().body(Map.class);
-        RestClient api = RestClient.builder()
-                .baseUrl("http://localhost:" + puerto)
-                .defaultHeaders(h -> h.setBearerAuth((String) token.get("token")))
-                .defaultStatusHandler(HttpStatusCode::isError, (peticion, respuesta) -> { })
-                .build();
-
-        Map<?, ?> conductor = api.post().uri("/conductores").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("nombre", "Carlos Rojas", "placa", "ABC123"))
-                .retrieve().body(Map.class);
-        Map<?, ?> pedido = api.post().uri("/pedidos").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("cliente", "Ana Gómez", "direccion", "Calle 80 # 15-20", "valor", 18000))
-                .retrieve().body(Map.class);
-        Object id = pedido.get("id");
-
-        Map<?, ?> asignado = api.put().uri("/pedidos/{id}/conductor/{c}", id, conductor.get("id"))
-                .retrieve().body(Map.class);
-        Map<?, ?> entregado = api.put().uri("/pedidos/{id}/entregar", id).retrieve().body(Map.class);
-        var otraVez = api.put().uri("/pedidos/{id}/entregar", id).retrieve().toEntity(Map.class);
-
-        assertThat(pedido.get("estado")).isEqualTo("CREADO");
-        assertThat(asignado.get("estado")).isEqualTo("ASIGNADO");
-        assertThat(entregado.get("estado")).isEqualTo("ENTREGADO");
-        assertThat(entregado.get("conductor")).isEqualTo("Carlos Rojas");
-        assertThat(otraVez.getStatusCode().value()).isEqualTo(409);
-    }
-}
-```
-
-```salida
-$ ./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-**Ejemplo 2 · Toda la suite en verde**
-
-```salida
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-ConductorControllerTest > listaLosConductores() PASSED
-FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
-PedidoControllerTest > unPedidoQueNoExisteResponde404() PASSED
-PedidoControllerTest > devuelveUnPedidoComoJson() PASSED
-PedidoControllerTest > sinCredencialesResponde401() PASSED
-PedidoControllerTest > unOperadorNoPuedeBorrarPedidos() PASSED
-PedidoControllerTest > rechazaUnPedidoSinCliente() PASSED
-PedidoControllerTest > unPedidoValidoLlegaAlServicio() PASSED
-PedidoRepositoryTest > buscaPorEstadoYSumaElValor() PASSED
-PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
-PedidoServiceTest > creaUnPedidoYLoEncuentraEnLaBase() PASSED
-PedidoServiceTest > asignaUnConductor() PASSED
-PedidoServiceTest > unPedidoQueNoExisteLanzaExcepcion() PASSED
-PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
-PedidoTest > entregarUnPedidoAsignadoLoDejaEntregado() PASSED
-PedidoTest > unPedidoNuevoQuedaCreadoYSinConductor() PASSED
-PedidoTest > noSeEntregaUnPedidoSinConductor() PASSED
-PasswordEncoderTest > bcryptNoGuardaLaClaveYCadaHashEsDistinto() PASSED
-BUILD SUCCESSFUL in 56s
-```
-
-Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y la de punta a punta. Es la red de seguridad del proyecto final.
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
-
-**Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
-
-### Tema 5: Todo el flujo con bootRun y curl · Intermedio · 20 min
-
-#### Explicación
-
-**Qué es:** después del ensayo, la función con público: tú haces de cliente con `curl`. Es el **recorrido manual** del flujo: pedir un token, crear un conductor, crear un pedido, asignarlo, entregarlo y consultar el resultado.
-
-**Para qué sirve:** ver con tus ojos cada respuesta JSON y cada línea del log ayuda a entender el sistema completo de Reparto, y es lo que harás cuando algo falle en producción y quieras reproducirlo.
-
-**Cómo se hace:** arrancas con el perfil `dev`, guardas el token en la variable `TOKEN` y mandas cada petición con `Authorization: Bearer $TOKEN`. El conductor lo crea `admin`, porque solo ADMIN puede hacerlo.
-
-#### Ejemplos
-
-```animacion
-sb18-flujo-curl
-```
-
-**Ejemplo 1 · Token, conductor y pedido**
-
-Con `./gradlew bootRun --args='--spring.profiles.active=dev'` corriendo:
-
-```salida
-$ TOKEN=$(curl -s -u admin:admin123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"nombre":"Carlos Rojas","placa":"ABC123"}' localhost:8080/conductores
-{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[]}
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000}' localhost:8080/pedidos
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"CREADO","creadoEn":"2026-12-09T00:14:12","conductor":null}
-```
-
-El conductor recibe el id 1 y el pedido el 3 (el perfil `dev` ya había creado el 1 y el 2).
-
-**Ejemplo 2 · Asignar, entregar y consultar**
-
-```salida
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/conductor/1
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ASIGNADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}
-$ curl -s -H "Authorization: Bearer $TOKEN" -X PUT localhost:8080/pedidos/3/entregar
-{"detail":"El pedido 3 está ENTREGADO y solo se entrega si está ASIGNADO","status":409,"title":"Cambio de estado no permitido"}
-$ curl -s -H "Authorization: Bearer $TOKEN" 'localhost:8080/pedidos?estado=ENTREGADO'
-[{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","valor":15000,"estado":"ENTREGADO","creadoEn":"2026-12-09T00:14:12","conductor":"Carlos Rojas"}]
-```
-
-Y el log de la aplicación cuenta lo mismo desde adentro:
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-09T00:14:12.613-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-5] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: recibimos tu pedido 3
-2026-12-09T00:14:13.351-05:00  INFO 18645 --- [reparto-api] [nio-8080-exec-7] c.r.api.notificacion.NotificadorSms      : SMS desde 00000 para Marta Ríos: tu pedido 3 fue entregado por Carlos Rojas
-```
-
-El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entrega fue rechazada y el cliente recibió dos avisos.
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-1. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
-
-**Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
-
-### Tema 6: La imagen Docker del proyecto · Intermedio · 25 min
-
-#### Explicación
-
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 17). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
-
-**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 16.
-
-**Cómo se hace:** construyes el jar y la imagen, creas la red, arrancas PostgreSQL con su nombre (`reparto-db`) y arrancas la aplicación pasándole `SPRING_DATASOURCE_URL`, el usuario y la clave. Después pruebas con `curl`.
-
-#### Ejemplos
-
-```animacion
-sb18-docker
-```
-
-**Ejemplo 1 · Construir la imagen**
-
-El mismo `Dockerfile` por capas del capítulo 17, en la raíz del proyecto:
-
-`Dockerfile`
+`carga/Dockerfile`
 
 ```dockerfile
-FROM eclipse-temurin:25-jre AS builder
-WORKDIR /builder
-COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
+FROM gradle:9-jdk25-alpine AS construir
+WORKDIR /app
+COPY build.gradle.kts settings.gradle.kts ./
+COPY src src
+RUN gradle -q bootJar --no-daemon
 
-FROM eclipse-temurin:25-jre
-WORKDIR /application
-COPY --from=builder /builder/extracted/dependencies/ ./
-COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-COPY --from=builder /builder/extracted/application/ ./
-ENTRYPOINT ["java", "-jar", "application.jar"]
+FROM eclipse-temurin:25-jre-alpine
+COPY --from=construir /app/build/libs/carga.jar /app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]
 ```
 
-Construye el jar con `./gradlew bootJar` y después la imagen:
+`carga/compose.yaml`
+
+```yaml
+name: aurora-carga
+services:
+  db:
+    image: postgres:18-alpine
+    environment: { POSTGRES_PASSWORD: laboratorio }
+    volumes: ["./datos.sql:/docker-entrypoint-initdb.d/datos.sql:ro"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h localhost -U postgres"], interval: 2s, retries: 30 }
+  api:
+    build: .
+    ports: ["8080:8080"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"], interval: 2s, retries: 40 }
+```
+
+```bash
+cd ~/labs/spring-boot/aurora/carga
+docker compose up -d --build --wait > /dev/null 2>&1
+curl -s localhost:8080/clientes/7/pedidos; echo
+```
 
 ```salida
-$ docker build --progress=plain -t reparto-api:final .
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre
-#5 [stage-1 2/6] WORKDIR /application
-#7 [builder 2/4] WORKDIR /builder
-#8 [builder 3/4] COPY build/libs/reparto-api-0.0.1-SNAPSHOT.jar application.jar
-#9 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#14 naming to docker.io/library/reparto-api:final done
+[{"id":1900007,"cliente":7,"total":20007},{"id":1800007,"cliente":7,"total":10007},{"id":1700007,"cliente":7,"total":90007},{"id":1600007,"cliente":7,"total":80007},{"id":1500007,"cliente":7,"total":70007}]
 ```
 
-**Ejemplo 2 · La base y la aplicación en la misma red**
+La primera vez tarda unos minutos: descarga las imágenes y compila.
 
-```salida
-$ docker network create reparto-red | cut -c1-12
-be0e37c5477f
+## Aprende construyendo
 
-$ docker run -d --name reparto-db --network reparto-red -e POSTGRES_DB=reparto -e POSTGRES_USER=reparto -e POSTGRES_PASSWORD=reparto postgres:17-alpine | cut -c1-12
-9382bb746826
-
-$ docker run -d --name reparto-api --network reparto-red -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://reparto-db:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final | cut -c1-12
-97d15fcb2b16
-
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
-
-$ TOKEN=$(curl -s -u operador:operador123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-$ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8080/pedidos
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}
-$ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}]
-```
-
-Flyway aplicó las tres migraciones en la base nueva y la API respondió con el usuario `operador`. Dentro de la red, `reparto-db` es el nombre del contenedor de PostgreSQL. Al terminar, bórralos con `docker rm -f reparto-api reparto-db` y `docker network rm reparto-red`.
-
-#### Comprueba que funciona
-
-Tu resultado debe ser igual a la salida de cada ejemplo.
-
-**Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
-
-### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
+### Tema 1: Qué se mide y por qué el promedio engaña · Intermedio · 25 min
 
 #### Explicación
 
-**Qué es:** mudarte y seguir dando la dirección de la casa vieja. Con `bootRun`, Docker Compose le decía a Spring dónde estaba PostgreSQL. Dentro del contenedor esa ayuda no existe y, además, **localhost** es el propio contenedor, no tu computador.
+Que un endpoint responda bien una vez no dice nada de cómo responde con cien personas a la vez. Una **prueba de carga** simula esas personas y mide tres cosas:
 
-**Para qué sirve reconocerlo:** es el primer error de casi todos al llevar Reparto a Docker. Aparece de dos formas: sin URL, **Failed to configure a DataSource**; con `localhost`, **Connection to localhost:5432 refused**.
+- **Tiempo de respuesta:** cuánto espera cada persona.
+- **Peticiones por segundo** (rendimiento): cuánto trabajo saca el sistema.
+- **Errores:** qué parte falla.
 
-**Cómo se hace:** provocas los dos errores arrancando la imagen sin datos de conexión y luego con `localhost`, y los arreglas con la red de Docker y el nombre del contenedor de la base, como en el tema 6.
+El **promedio** engaña. Si 95 personas esperan 100 ms y 5 esperan 6 segundos, el promedio da 395 ms y parece aceptable. Por eso se usa el **percentil 95** (p95): el 95 % esperó eso o menos. El p99 mira casos aún más raros.
+
+Un **usuario virtual** (VU) es alguien que pide, espera la respuesta y vuelve a pedir. Según cómo los uses, la prueba contesta una pregunta distinta:
+
+| Prueba | Qué hace | Qué pregunta contesta |
+| --- | --- | --- |
+| Humo | 1 o 2 usuarios, un minuto | ¿El guion y la API funcionan? |
+| Carga | Los usuarios de un día normal | ¿Cumplimos lo prometido? |
+| Estrés | Sube hasta que algo cede | ¿Dónde está el límite y qué falla primero? |
+| Pico | De pocos a muchos de golpe | ¿Aguanta el inicio de una promoción? |
+| Resistencia | Carga normal, durante horas | ¿Hay fugas de memoria o de conexiones? |
+
+Antes de empezar, dos reglas. Prueba **solo sistemas tuyos o con permiso escrito**: contra uno ajeno, una prueba de carga es un ataque. Y no la lances contra producción ni contra servicios de terceros que cobran por uso.
 
 #### Ejemplos
 
 ```animacion
-sb18-error-docker
+sb30-percentil
 ```
 
-**Ejemplo 1 · Sin datos de conexión**
+**Ejemplo 1 · El promedio contra el p95**
+
+`carga/percentil.py`
+
+```python
+# 100 esperas en milisegundos: 95 rápidas y 5 lentas
+esperas = sorted([100] * 95 + [6000] * 5)
+
+
+def percentil(datos, p):
+    return datos[min(len(datos) - 1, int(len(datos) * p / 100))]
+
+
+print("promedio:", sum(esperas) // len(esperas))
+print("p50:", percentil(esperas, 50), "· p95:", percentil(esperas, 95), "· máximo:", esperas[-1])
+```
+
+```bash
+python3 percentil.py
+```
 
 ```salida
-$ docker run --name rapi-err reparto-api:final
-APPLICATION FAILED TO START
-***************************
-Description:
-Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
-Reason: Failed to determine a suitable driver class
+promedio: 395
+p50: 100 · p95: 6000 · máximo: 6000
 ```
 
-El jar no trae `spring-boot-docker-compose` (es `developmentOnly`), así que nadie le dijo a Spring cuál es la URL de la base.
-
-**Ejemplo 2 · Con localhost**
-
-```salida
-$ docker run --name rapi-err2 -e SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final
-Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-```
-
-Ahora sí hay URL, pero `localhost` dentro del contenedor es el contenedor mismo, donde no hay ningún PostgreSQL. Flyway es el primero en intentar conectarse y falla.
-
-**Ejemplo 3 · El arreglo**
-
-La URL usa el nombre del contenedor de la base, `reparto-db`, y los dos contenedores están en la red `reparto-red`: es el ejemplo 2 del tema 6.
-
-```salida
-$ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
-```
-
-Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos con seguridad, persistencia y eventos, tiene diecinueve pruebas en verde y corre en Docker.
+Cinco de cada cien personas esperan 6 segundos. El promedio lo esconde; el p95 lo muestra.
 
 #### Comprueba que funciona
 
-Tu resultado debe ser igual a la salida de cada ejemplo.
+1. Ejecuta el ejemplo.
+2. Una API responde el 99 % de las veces en 200 ms y recibe un millón de peticiones al día. ¿Cuántas son más lentas? (10 000 al día).
+3. **Rompe y comprueba · 2 min:** predice el p95 si solo 4 de las 100 son lentas (96 rápidas). Cámbialo y ejecuta: baja a 100 y el problema desaparece del p95, aunque sigue ahí. Por eso se mira también el p99.
 
-1. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
+**Si no ves eso:** si `python3` no existe en Windows, usa `py percentil.py`.
 
-**Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
+### Tema 2: k6: la prueba escrita como código · Intermedio · 45 min
+
+#### Explicación
+
+**k6** ejecuta pruebas escritas en JavaScript. Es la opción cómoda para un equipo de desarrollo: el guion vive en Git junto al código, se revisa como cualquier cambio y corre en la integración continua.
+
+Un guion tiene dos partes. `options` dice **cuánta** carga: etapas con usuarios que suben, se mantienen y bajan. La función `default` dice **qué** hace cada usuario, una y otra vez.
+
+Lo que la convierte en prueba, y no en un simple medidor, son los **umbrales** (`thresholds`): «el p95 debe estar por debajo de 300 ms y los errores por debajo del 1 %». Si no se cumple, k6 termina con código de error y la entrega se detiene.
+
+Los usuarios suben poco a poco, en **rampa**. Java compila su código mientras trabaja, así que los primeros segundos siempre son lentos; medirlos solos daría un resultado injusto.
+
+`sleep(0.1)` es el tiempo que la persona tarda en hacer el siguiente clic. Sin pausa, diez usuarios virtuales golpean tan fuerte como cientos de personas reales.
+
+#### Ejemplos
+
+```animacion
+sb30-k6
+```
+
+**Ejemplo 1 · Prueba de humo**
+
+`carga/pedidos.js`
+
+```javascript
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+const usuarios = Number(__ENV.USUARIOS || 1);
+
+export const options = {
+  stages: [
+    { duration: '5s', target: usuarios },   // sube
+    { duration: '15s', target: usuarios },  // se mantiene
+    { duration: '2s', target: 0 },          // baja
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<300'],  // milisegundos
+    http_req_failed: ['rate<0.01'],    // menos del 1 % de errores
+  },
+};
+
+export default function () {
+  // Un cliente distinto cada vez: si todos piden lo mismo, mides la caché y no tu consulta
+  const cliente = Math.floor(Math.random() * 100000);
+  const r = http.get(`http://api:8080/clientes/${cliente}/pedidos`, { tags: { name: 'pedidos-de-cliente' } });
+  check(r, {
+    'responde 200': (x) => x.status === 200,
+    'trae pedidos': (x) => x.json().length > 0,
+  });
+  sleep(0.1);
+}
+
+// Resumen corto en español. Sin esta función, k6 imprime su tabla completa
+export function handleSummary({ metrics: m }) {
+  const cumple = Object.values(m).every((x) => Object.values(x.thresholds || {}).every((t) => t.ok));
+  return {
+    stdout: [
+      `usuarios: ${usuarios}`,
+      `p95: ${Math.round(m.http_req_duration.values['p(95)'])} ms`,
+      `errores: ${Math.round(m.http_req_failed.values.rate * 100)} %`,
+      `rendimiento: ${Math.round(m.http_reqs.values.rate)} por segundo`,
+      `umbrales: ${cumple ? 'CUMPLE' : 'NO CUMPLE'}`,
+    ].join('\n') + '\n',
+  };
+}
+```
+
+`carga/k6.sh`
+
+```bash
+#!/bin/bash
+# k6.sh <usuarios> [guion]: corre k6 en la misma red que la API
+docker run --rm -i --network aurora-carga_default -e USUARIOS="$1" grafana/k6 run --quiet - < "${2:-pedidos.js}" 2> errores-k6.txt
+```
+
+```bash
+bash k6.sh 1; echo "código de salida: $?"
+```
+
+```salida
+usuarios: 1
+p95: 104 ms
+errores: 0 %
+rendimiento: 6 por segundo
+umbrales: CUMPLE
+código de salida: 0
+```
+
+Con una persona todo va bien. Aquí es donde muchos equipos dejan de probar.
+
+**Ejemplo 2 · La carga de una promoción**
+
+```bash
+bash k6.sh 60; echo "código de salida: $?"
+```
+
+```salida
+usuarios: 60
+p95: 2410 ms
+errores: 0 %
+rendimiento: 29 por segundo
+umbrales: NO CUMPLE
+código de salida: 99
+```
+
+El mismo código, la misma consulta. Nada falló con error, pero la gente espera mucho más. El código de salida 99 es el de k6 para «no se cumplieron los umbrales»; cualquier número distinto de cero detiene una entrega automática.
+
+#### Comprueba que funciona
+
+1. Ejecuta los dos ejemplos y compara el p95.
+2. Busca el límite: prueba con 5, 10 y 20 usuarios. ¿Desde cuál deja de cumplir en tu computador?
+3. **Rompe y comprueba · 3 min:** predice qué pasa si cambias la ruta a `/cliente/` (sin la `s`) y corres `bash k6.sh 1`. La API responde 404 muy rápido: el p95 es excelente y los errores suben al 100 %. Un tiempo bajísimo sin mirar los errores no significa nada.
+
+**Si no ves eso:** si no sale ningún resumen, lee `errores-k6.txt`. Si dice que la red no existe, la API no está arriba: `docker compose up -d --wait`.
+
+### Tema 3: Postman: qué prueba y qué no · Intermedio · 35 min
+
+#### Explicación
+
+En Postman guardas peticiones en una **colección** y les agregas pruebas. Con eso puedes hacer dos cosas distintas, y conviene no confundirlas:
+
+- **Prueba funcional:** ¿la API responde lo correcto? Se ejecuta con el *Collection Runner* o, desde la terminal, con **Newman**. Las peticiones van **una detrás de otra**.
+- **Prueba de rendimiento:** ¿aguanta? Está en la aplicación, en la pestaña **Performance** del mismo *Runner*, y ahí sí hay usuarios virtuales en paralelo.
+
+El error clásico es correr Newman con mil repeticiones y decir que se hizo una prueba de carga. Eso es una sola persona pidiendo mil veces: nunca hay dos a la vez.
+
+Postman conviene si el equipo ya tiene la colección y quiere una medida rápida sin escribir código. Para pruebas grandes, versionadas y automáticas, k6 o JMeter.
+
+#### Ejemplos
+
+```animacion
+sb30-postman
+```
+
+**Ejemplo 1 · Una colección con pruebas**
+
+Este archivo se importa en Postman con **Import**. También lo ejecuta Newman:
+
+`carga/pedidos.postman_collection.json`
+
+```json
+{
+  "info": { "name": "Pedidos de Aurora", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base", "value": "http://localhost:8080" }],
+  "item": [
+    {
+      "name": "Últimos pedidos de un cliente",
+      "request": { "method": "GET", "url": "{{base}}/clientes/{{$randomInt}}/pedidos" },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": [
+          "pm.test('responde 200', () => pm.response.to.have.status(200));",
+          "pm.test('trae 5 pedidos', () => pm.expect(pm.response.json()).to.have.lengthOf(5));",
+          "pm.test('del más nuevo al más viejo', () => { const p = pm.response.json(); pm.expect(p[0].id).to.be.above(p[4].id); });"
+        ] }
+      }]
+    }
+  ]
+}
+```
+
+`carga/newman.sh`
+
+```bash
+#!/bin/bash
+# newman.sh <repeticiones>: corre la colección en la terminal y resume
+docker run --rm --network aurora-carga_default -v "$PWD:/etc/newman" postman/newman:alpine run pedidos.postman_collection.json \
+  --env-var base=http://api:8080 -n "$1" --reporters json --reporter-json-export newman.json > /dev/null
+codigo=$?
+python3 -c "
+import json; r = json.load(open('newman.json'))['run']; s = r['stats']
+print('peticiones:', s['requests']['total'], '· comprobaciones:', s['assertions']['total'], '· fallidas:', s['assertions']['failed'])
+print('cumple' if not s['assertions']['failed'] else 'FALLA: ' + r['failures'][0]['error']['test'])"
+exit $codigo
+```
+
+```bash
+bash newman.sh 10; echo "código de salida: $?"
+```
+
+```salida
+peticiones: 10 · comprobaciones: 30 · fallidas: 0
+cumple
+código de salida: 0
+```
+
+**Ejemplo 2 · Demostrar que Newman no hace carga**
+
+Le preguntamos a la API cuántas peticiones estaba atendiendo a la vez, con cada herramienta:
+
+`carga/a_la_vez.sh`
+
+```bash
+#!/bin/bash
+# a_la_vez.sh <comando...>: máximo de conexiones a la base en uso mientras corre el comando
+"$@" > /dev/null 2>&1 &
+p=$!; max=0
+while kill -0 $p 2> /dev/null; do
+  n=$(curl -s localhost:8080/actuator/metrics/hikaricp.connections.active | grep -oE '"value":[0-9]+' | grep -oE '[0-9]+')
+  [ "${n:-0}" -gt $max ] && max=$n
+done
+echo "$max"
+```
+
+```bash
+echo "Newman, 200 repeticiones: $(bash a_la_vez.sh bash newman.sh 200) a la vez"
+echo "k6, 60 usuarios: $(bash a_la_vez.sh bash k6.sh 60) a la vez"
+```
+
+```salida
+Newman, 200 repeticiones: 1 a la vez
+k6, 60 usuarios: 10 a la vez
+```
+
+Newman nunca usó más de una conexión. k6 usó las 10 que tiene la API.
+
+**Ejemplo 3 · Carga desde la aplicación de Postman**
+
+Estos pasos se hacen con el ratón, así que aquí no hay una salida ejecutada por nosotros; los nombres pueden cambiar con la versión:
+
+1. Importa `pedidos.postman_collection.json` y abre la colección.
+2. Pulsa **Run** y elige la pestaña **Performance**.
+3. En **Load profile** elige **Ramp up**. Pon 60 usuarios virtuales y 1 minuto.
+4. Pulsa **Run**. Mira tres números: tiempo de respuesta, peticiones por segundo y porcentaje de error.
+
+Los usuarios los simula tu propio computador. Si se queda sin procesador, medirás tu portátil y no la API.
+
+#### Comprueba que funciona
+
+1. Ejecuta los ejemplos 1 y 2.
+2. Si tienes Postman, haz el ejemplo 3 y compara la forma de la gráfica con lo que dijo k6: los números no serán iguales, pero el tiempo debe subir con los usuarios.
+3. **Rompe y comprueba · 2 min:** cambia `lengthOf(5)` por `lengthOf(6)` y corre `bash newman.sh 10`. Debe decir 10 fallidas y terminar con código 1.
+
+**Si no ves eso:** en Postman, si la petición falla con `ECONNREFUSED`, la API no está en `localhost:8080`: revisa `docker compose ps`.
+
+### Tema 4: JMeter: el estándar en muchas empresas · Avanzado · 50 min
+
+#### Explicación
+
+**Apache JMeter** lleva más de veinte años en uso y lo encontrarás en bancos y empresas grandes. Se arma en una ventana, sin programar, y además de HTTP prueba bases de datos, colas y otros protocolos.
+
+Una prueba se llama **plan** y se guarda en un archivo `.jmx`. Por dentro es un árbol:
+
+- **Thread Group** (grupo de hilos): cuántos usuarios, en cuánto tiempo suben (*Ramp-up*) y cuánto dura.
+- **HTTP Request** (petición): qué se pide.
+- **Assertions** (comprobaciones): qué respuesta es correcta.
+- **Timers** (pausas): cuánto espera cada usuario entre una petición y otra.
+
+La regla de oro la dice el propio programa al abrirse: **la ventana es para armar el plan, no para medir**. Dibujar los resultados gasta procesador y falsea la medida. Se mide en la terminal con `-n`.
+
+#### Ejemplos
+
+```animacion
+sb30-jmeter
+```
+
+**Ejemplo 1 · Armar el plan en la ventana**
+
+Descarga JMeter de jmeter.apache.org, descomprímelo y abre `bin/jmeter` (en Windows, `bin/jmeter.bat`). Necesita Java. Así se arma el plan del ejemplo 2:
+
+1. Clic derecho en **Test Plan**, **Add**, **Threads (Users)**, **Thread Group**. Pon 60 en *Number of Threads*, 5 en *Ramp-up period*, marca *Specify Thread lifetime* y pon 20 en *Duration*.
+2. Clic derecho en el grupo, **Add**, **Sampler**, **HTTP Request**. Servidor `localhost`, puerto `8080`, ruta `/clientes/${__Random(0,99999)}/pedidos`.
+3. Clic derecho en la petición, **Add**, **Assertions**, **Response Assertion**: campo *Response Code*, igual a `200`.
+4. Clic derecho en el grupo, **Add**, **Timer**, **Constant Timer**, con `100` milisegundos.
+5. Guarda como `pedidos.jmx`.
+
+**Ejemplo 2 · Medir desde la terminal**
+
+Este es el archivo que se guarda. `${__P(usuarios,1)}` lee un valor que le pasas al ejecutarlo:
+
+`carga/pedidos.jmx`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Pedidos de Aurora"/>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Clientes">
+        <stringProp name="ThreadGroup.num_threads">${__P(usuarios,1)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">5</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">20</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Pedidos de un cliente">
+          <stringProp name="HTTPSampler.domain">${__P(servidor,localhost)}</stringProp>
+          <stringProp name="HTTPSampler.port">8080</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/clientes/${__Random(0,99999)}/pedidos</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Responde 200">
+            <collectionProp name="Asserion.test_strings"><stringProp name="codigo">200</stringProp></collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <intProp name="Assertion.test_type">8</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Pausa">
+          <stringProp name="ConstantTimer.delay">100</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
+```
+
+`carga/jmeter.sh`
+
+```bash
+#!/bin/bash
+# jmeter.sh <usuarios>: mide sin ventana (-n), guarda cada petición (-l) y crea el informe web (-e -o)
+rm -rf informe resultados.jtl
+docker run --rm --network aurora-carga_default -v "$PWD:/prueba" -w /prueba alpine/jmeter \
+  -n -t pedidos.jmx -Jusuarios="$1" -Jservidor=api -l resultados.jtl -e -o informe > jmeter.txt 2>&1
+python3 - <<'FIN'
+import json
+t = json.load(open("informe/statistics.json"))["Total"]
+print("p95:", round(t["pct2ResTime"]), "ms")
+print("errores:", round(t["errorPct"]), "%")
+print("rendimiento:", round(t["throughput"]), "por segundo")
+FIN
+```
+
+```bash
+bash jmeter.sh 60
+ls informe | head -3
+```
+
+```salida
+p95: 2485 ms
+errores: 0 %
+rendimiento: 29 por segundo
+content
+index.html
+sbadmin2-1.0.7
+```
+
+La conclusión es la misma que dio k6. Los números no son idénticos, porque cada herramienta reparte la carga a su manera: **compara siempre una herramienta consigo misma**.
+
+Abre `informe/index.html` en el navegador: trae las gráficas de tiempo, percentiles y errores, listas para mostrar.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 2 y abre el informe.
+2. Repite con 5 usuarios y compara el p95.
+3. **Rompe y comprueba · 3 min:** predice qué dice JMeter si cambias `200` por `201` en la comprobación. Corre `bash jmeter.sh 5`: 100 % de errores, aunque la API respondió bien. La herramienta solo sabe lo que tú le dijiste que era correcto.
+
+**Si no ves eso:** lee `jmeter.txt`. Si dice que la carpeta del informe no está vacía, borra `informe` con el mismo usuario que la creó (en Linux puede pedir `sudo`).
+
+### Tema 5: Encontrar el cuello de botella y demostrar el arreglo · Avanzado · 45 min
+
+#### Explicación
+
+Una prueba de carga dice **que** hay un problema. Para saber **dónde** está, mira el sistema por dentro mientras lo cargas. En una API con base de datos, casi siempre es una de estas cosas:
+
+| Lo que ves con carga | Causa probable |
+| --- | --- |
+| Conexiones esperando turno, base de datos ocupada | Consultas lentas o sin índice |
+| Conexiones esperando turno, base de datos tranquila | Pool muy pequeño, o conexiones que no se devuelven |
+| Procesador de la API al 100 % | Cálculos o conversión de datos en tu código |
+| Todo tranquilo y aun así lento | Esperas a otro servicio |
+
+El **pool** es el grupo de conexiones que la API mantiene abiertas con la base. Spring usa **HikariCP**, con 10 por defecto. Si las 10 están ocupadas, la petición número 11 espera. Cada consulta lenta retiene su conexión más tiempo, y así una consulta mala hace lenta a toda la API.
+
+La tentación es subir el pool. Si la base ya está al límite, darle más trabajo a la vez la empeora. **Primero la consulta, después el pool.**
+
+Cambia **una cosa a la vez** y repite la misma prueba. Si cambias tres, no sabrás cuál sirvió.
+
+#### Ejemplos
+
+```animacion
+sb30-indice
+```
+
+**Ejemplo 1 · Mirar por dentro durante la carga**
+
+`carga/mirar.sh`
+
+```bash
+#!/bin/bash
+# mirar.sh <usuarios>: carga la API y, a mitad de la prueba, mira el pool
+bash k6.sh "$1" > /dev/null &
+sleep 12
+medida() { curl -s "localhost:8080/actuator/metrics/hikaricp.connections.$1" | grep -oE '"value":[0-9]+' | grep -oE '[0-9]+'; }
+echo "en uso: $(medida active) de $(medida max)"
+[ "$(medida pending)" -gt 10 ] && echo "más de 10 peticiones esperando conexión" || echo "sin fila para usar la base"
+sleep 14
+```
+
+```bash
+bash mirar.sh 60
+docker compose exec -T db psql -U postgres -Atc "EXPLAIN SELECT id FROM pedidos WHERE cliente = 7 ORDER BY id DESC LIMIT 5" | grep -oE 'Seq Scan|Index Scan[a-zA-Z ]*using [a-z_]+|Filter.*'
+```
+
+```salida
+en uso: 10 de 10
+más de 10 peticiones esperando conexión
+Index Scan Backward using pedidos_pkey
+Filter: (cliente = 7)
+```
+
+La fila está en la base, y el plan de la consulta muestra por qué: para encontrar los pedidos de un cliente recorre la tabla y descarta los de los demás.
+
+**Ejemplo 2 · Una sola corrección y la misma prueba**
+
+```bash
+docker compose exec -T db psql -U postgres -qc "CREATE INDEX idx_pedidos_cliente ON pedidos (cliente, id DESC)"
+bash k6.sh 60; echo "código de salida: $?"
+bash mirar.sh 60
+```
+
+```salida
+usuarios: 60
+p95: 4 ms
+errores: 0 %
+rendimiento: 494 por segundo
+umbrales: CUMPLE
+código de salida: 0
+en uso: 0 de 10
+sin fila para usar la base
+```
+
+La API no cambió ni una línea. Con un índice cumple el objetivo con los mismos 60 usuarios, y ya no hay fila.
+
+En un proyecto real, ese `CREATE INDEX` va en una migración de Flyway (capítulo 27), no a mano.
+
+#### Comprueba que funciona
+
+1. Ejecuta los dos ejemplos. Compara el p95 y el rendimiento de antes y después.
+2. Con el índice puesto, busca el nuevo límite: prueba 200 y 400 usuarios.
+3. **Rompe y comprueba · 4 min:** quita el índice (`DROP INDEX idx_pedidos_cliente`) y prueba el «arreglo» equivocado: agrega `hikari: { maximum-pool-size: 50 }` debajo de `password` en `application.yml`, reconstruye con `docker compose up -d --build --wait api` y corre `bash k6.sh 60`. Sigue sin cumplir: la base hace el mismo trabajo, ahora con más consultas a la vez. Deja todo como estaba y vuelve a crear el índice.
+
+**Si no ves eso:** si después del índice sigue lento, comprueba que se usa: el `EXPLAIN` del ejemplo 1 debe decir `Index`.
+
+### Tema 6: En la entrega continua, y el error más común · Avanzado · 35 min
+
+#### Explicación
+
+Una prueba que se corre una vez envejece. Se pone en la entrega continua para que un cambio que haga lenta la API se detenga solo. No hace falta una prueba enorme: una carga corta con umbrales claros atrapa la mayoría de los retrocesos.
+
+Las máquinas de integración continua varían mucho entre una ejecución y otra. Usa ahí umbrales amplios y deja la medida fina para un entorno estable, parecido a producción.
+
+**El error más común es medir con usuarios que esperan.** Con usuarios virtuales, si la API se pone lenta, los usuarios también se frenan: piden menos y la prueba parece más suave de lo que sería la realidad. La gente de verdad no se coordina: siguen llegando aunque la página esté lenta.
+
+Para simular eso se fija la **llegada**: «50 peticiones por segundo, pase lo que pase». En k6 se llama `constant-arrival-rate`. Las peticiones que no alcanzó a lanzar aparecen como `dropped_iterations`: personas que ni siquiera pudieron entrar.
+
+**¿Cuál herramienta elegir?**
+
+| Situación | Herramienta |
+| --- | --- |
+| Equipo de desarrollo, pruebas en Git y en la entrega continua | k6 |
+| La empresa ya usa JMeter, o hay que probar JDBC, colas u otros protocolos | JMeter |
+| Ya hay una colección y quieres una primera idea sin programar | Postman, pestaña Performance |
+| Comprobar que la API responde bien, sin medir carga | Newman |
+
+#### Ejemplos
+
+```animacion
+sb30-llegada
+```
+
+**Ejemplo 1 · Llegada constante, con y sin el índice**
+
+`carga/llegada.js`
+
+```javascript
+import http from 'k6/http';
+
+export const options = {
+  scenarios: {
+    promocion: { executor: 'constant-arrival-rate', rate: 400, timeUnit: '1s', duration: '15s', preAllocatedVUs: 100, maxVUs: 100 },
+  },
+};
+
+export default function () {
+  http.get(`http://api:8080/clientes/${Math.floor(Math.random() * 100000)}/pedidos`, { tags: { name: 'pedidos' } });
+}
+
+export function handleSummary({ metrics: m }) {
+  const perdidas = m.dropped_iterations ? m.dropped_iterations.values.count : 0;
+  const total = m.iterations.values.count + perdidas;
+  return { stdout: `querían entrar: ${Math.round(total / 1000)} mil · no pudieron: ${Math.round((perdidas / total) * 100)} %\n` };
+}
+```
+
+```bash
+echo "con índice:"; bash k6.sh 0 llegada.js
+docker compose exec -T db psql -U postgres -qc "DROP INDEX idx_pedidos_cliente"
+echo "sin índice:"; bash k6.sh 0 llegada.js
+```
+
+```salida
+con índice:
+querían entrar: 6 mil · no pudieron: 0 %
+sin índice:
+querían entrar: 6 mil · no pudieron: 92 %
+```
+
+**Ejemplo 2 · En GitHub Actions**
+
+El mismo guion del tema 2. Si no cumple los umbrales, el paso falla y no se despliega. Es un ejemplo de configuración: no lo ejecutamos aquí.
+
+`carga/.github/workflows/carga.yml`
+
+```yaml
+name: Prueba de carga
+on: [pull_request]
+jobs:
+  carga:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait
+      - run: bash k6.sh 20
+      - if: always()
+        run: docker compose logs api --tail 50
+```
+
+**Ejemplo 3 · Cerrar**
+
+```bash
+docker compose down -v > /dev/null 2>&1
+docker ps --format '{{.Names}}' | grep -c aurora-carga || true
+```
+
+```salida
+0
+```
+
+#### Comprueba que funciona
+
+1. Con los resultados del ejemplo 1, explica con tus palabras por qué sin índice hay gente que no pudo entrar.
+2. Escribe un objetivo para una API tuya con esta forma: «con N usuarios, el p95 está por debajo de X ms y los errores por debajo de Y %». Si no puedes escribirlo, aún no puedes probarlo.
+3. **Rompe y comprueba · 3 min:** antes de cerrar, sube `maxVUs` a 300 con la base sin índice. Predice si mejora. Entran más peticiones a la fila, pero la base atiende al mismo ritmo: la espera crece.
+
+**Si no ves eso:** si con índice también se pierden peticiones, tu computador no alcanza a generar 400 por segundo. Baja `rate` a 200.
+
+**Para ir más allá:** [Documentación de k6](https://grafana.com/docs/k6/latest/) · [Buenas prácticas de JMeter](https://jmeter.apache.org/usermanual/best-practices.html) · [Rendimiento en Postman](https://learning.postman.com/docs/tests-and-scripts/test-apis/performance-testing)
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: sb27-integra
-pregunta: El proyecto final integra las piezas del curso. ¿Qué capa NO debe depender de Spring ni de la base de datos?
+id: sb30-newman
+pregunta: Un compañero corrió Newman con 1000 repeticiones y dice que la API «aguanta mil usuarios». ¿Qué le respondes?
 opciones:
-- El controlador web
-- [x] El dominio (las reglas de negocio)
-- El adaptador de persistencia
-- La configuración
-pista: El núcleo se mantiene independiente del framework.
-paso: Controladores y adaptadores son infraestructura y sí usan Spring.
-paso: El dominio queda limpio, para probarse y evolucionar sin atarse al framework.
+- Tiene razón
+- Debió usar 10 000
+- [x] Fue una sola persona pidiendo mil veces, nunca dos a la vez
+- Newman no mide tiempos
+pista: ¿Cuántas peticiones había al mismo tiempo?
+paso: Newman envía una petición, espera la respuesta y envía la siguiente.
+paso: Para usuarios a la vez hacen falta k6, JMeter o la pestaña Performance de Postman.
 ```
 
 ```practica
-id: sb27-stateless
-pregunta: Para que una API REST escale horizontalmente (varias instancias), conviene que sea...
+id: sb30-p95
+pregunta: El promedio es 250 ms y el p95 es 4 segundos. ¿Qué significa?
 opciones:
-- Con sesión guardada en memoria del servidor
-- [x] Stateless: no guardar estado de sesión en el servidor (p. ej. usar JWT)
-- Con una sola instancia
-- Sin seguridad
-pista: Si no hay estado pegado a una instancia, cualquier instancia atiende.
-paso: La sesión en memoria ata al usuario a una instancia concreta.
-paso: Sin estado (stateless), cualquier instancia atiende cualquier petición.
+- La API está bien
+- [x] La mayoría espera poco, pero al menos 5 de cada 100 esperan 4 segundos o más
+- Hay un 95 % de errores
+- El 95 % espera 4 segundos
+pista: El p95 separa al 95 % más rápido del resto.
+paso: El 95 % de las peticiones tardó 4 segundos o menos.
+paso: El otro 5 % tardó eso o más, y el promedio lo esconde.
+```
+
+```practica
+id: sb30-pool
+pregunta: Con carga hay peticiones esperando conexión y la base de datos está al 100 %. ¿Qué haces primero?
+opciones:
+- Subir el pool a 100
+- Agregar otra copia de la API
+- [x] Buscar la consulta lenta y corregirla
+- Quitar los umbrales
+pista: ¿Qué pasa si le das más trabajo a algo que ya no puede más?
+paso: Más conexiones o más copias le mandan más consultas a la misma base.
+paso: Si cada consulta termina antes, devuelve su conexión antes y la fila desaparece.
 ```
