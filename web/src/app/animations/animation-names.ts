@@ -1283,4 +1283,5 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'cl14-alb': 'ALB: salud, reparto y canario',
   'cl14-nlb': 'Capa 7 contra capa 4',
   'cl15-ecs-despliegue': 'Versión nueva sin cortar el servicio',
+  'ms04-salud-pesos': 'Elegir a qué copia llamar: salud y pesos',
 };

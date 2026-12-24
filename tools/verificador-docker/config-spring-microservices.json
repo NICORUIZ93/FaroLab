@@ -1,0 +1,3 @@
+{
+ "4": { "antes": "bash <AQUI>/gradlew-lab.sh", "quitar": ["Picked up "] }
+}

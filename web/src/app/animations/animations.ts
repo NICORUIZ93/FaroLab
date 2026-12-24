@@ -259,6 +259,7 @@ import { DK15_ALGORITMOS } from './codigo-vivo/docker-m15-balanceo';
 import { KM03_CONEXIONES } from './codigo-vivo/kubernetes-m03-conexiones';
 import { CL14_ALB, CL14_NLB, CL14_VPC_SG, CL14_VPC_SUBREDES } from './codigo-vivo/cloud-m14-vpc';
 import { CL15_ECS_DESPLIEGUE, CL15_ECS_FARGATE, CL15_ECS_TAREA } from './codigo-vivo/cloud-m15-ecs';
+import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1551,4 +1552,5 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl14-alb': { title: ANIMATION_TITLES['cl14-alb'], component: CodigoVivoComponent, inputs: { config: CL14_ALB } },
   'cl14-nlb': { title: ANIMATION_TITLES['cl14-nlb'], component: CodigoVivoComponent, inputs: { config: CL14_NLB } },
   'cl15-ecs-despliegue': { title: ANIMATION_TITLES['cl15-ecs-despliegue'], component: CodigoVivoComponent, inputs: { config: CL15_ECS_DESPLIEGUE } },
+  'ms04-salud-pesos': { title: ANIMATION_TITLES['ms04-salud-pesos'], component: CodigoVivoComponent, inputs: { config: MS04_SALUD_PESOS } },
 };

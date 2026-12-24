@@ -1043,6 +1043,245 @@ En el laboratorio, pedidos tardó unos 30 segundos en volver a ver a conductores
 
 **Si no ves eso:** si después del arreglo pedidos sigue respondiendo 500, espera 30 segundos y repite: su copia del directorio se refresca sola. Si en el paso 2 conductores sigue apareciendo, Eureka todavía no venció el registro viejo: tarda cerca de un minuto y medio.
 
+### Tema 7: Elegir a qué copia llamar: salud y pesos · Avanzado · 40 min
+
+#### Explicación
+
+**Qué es:** en el tema 3, el balanceador repartía por turnos sin mirar nada más. Spring Cloud LoadBalancer trae otras reglas que se activan con una propiedad: `health-check` pregunta a cada copia si está sana y `weighted` reparte según un peso.
+
+**Para qué sirve:** la salud evita llamar a una copia caída. Eureka también la borra, pero solo cuando deja de recibir sus avisos, y eso tarda más de un minuto. Los pesos sirven para el **lanzamiento canario**: la versión nueva recibe una parte pequeña del tráfico mientras confirmas que funciona.
+
+**Cómo se hace:** con `spring.cloud.loadbalancer.configurations`. Aquí usas un proyecto aparte, sin base de datos ni Eureka, para ver solo la decisión. El mismo programa hace dos papeles: copia de conductores (`/quien`) y cliente que llama por nombre (`/llamar/{n}`).
+
+**Por qué funciona:** el reparto ocurre **dentro del cliente**. No hay un servidor en medio, como Nginx o un ALB: se ahorra un salto y un punto único de falla, pero cada cliente necesita la librería y su propia configuración.
+
+#### Ejemplos
+
+```animacion
+ms04-salud-pesos
+```
+
+Más ejemplos, de a un escalón:
+
+**Ejemplo 1 · El proyecto y el reparto por turnos**
+
+Crea la carpeta `balanceo` junto a `reparto-ms` y copia en ella `gradlew` y la carpeta `gradle` de ese proyecto. Luego agrega estos archivos:
+
+`balanceo/settings.gradle.kts`
+
+```kotlin
+rootProject.name = "balanceo"
+```
+
+`balanceo/build.gradle.kts`
+
+```kotlin
+plugins {
+	java
+	id("org.springframework.boot") version "4.2.0"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+repositories { mavenCentral() }
+
+dependencies {
+	implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+	implementation(platform("org.springframework.cloud:spring-cloud-dependencies:2026.0.0"))
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	implementation("org.springframework.boot:spring-boot-starter-restclient")
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	implementation("org.springframework.cloud:spring-cloud-starter-loadbalancer")
+}
+```
+
+`balanceo/src/main/java/co/reparto/balanceo/BalanceoApplication.java`
+
+```java
+package co.reparto.balanceo;
+
+import java.util.Map;
+import java.util.TreeMap;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.context.annotation.Bean;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
+
+@SpringBootApplication
+public class BalanceoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(BalanceoApplication.class, args);
+    }
+
+    @Bean
+    @LoadBalanced
+    RestClient.Builder clienteBalanceado() {
+        return RestClient.builder();
+    }
+
+    // Cliente simple, sin balanceo: con él se pregunta por la salud de cada copia
+    @Bean
+    RestClient clienteDeSalud() {
+        return RestClient.create();
+    }
+}
+
+@RestController
+class Reparto {
+
+    private final RestClient conductores;
+    private final int puerto;
+
+    Reparto(RestClient.Builder balanceado, @Value("${server.port}") int puerto) {
+        this.conductores = balanceado.baseUrl("http://conductores-service").build();
+        this.puerto = puerto;
+    }
+
+    // Lo que hace una copia de conductores: decir quién es
+    @GetMapping("/quien")
+    String quien() {
+        return "copia-" + puerto;
+    }
+
+    // Lo que hace pedidos: llamar n veces por nombre y contar quién respondió
+    @GetMapping("/llamar/{n}")
+    Map<String, Integer> llamar(@PathVariable int n) {
+        Map<String, Integer> cuenta = new TreeMap<>();
+        for (int i = 0; i < n; i++) {
+            String quien;
+            try {
+                quien = conductores.get().uri("/quien").retrieve().body(String.class);
+            } catch (RuntimeException e) {
+                quien = "FALLO";
+            }
+            cuenta.merge(quien, 1, Integer::sum);
+        }
+        return cuenta;
+    }
+}
+```
+
+`balanceo/src/main/resources/application.yml`
+
+```yaml
+spring:
+  application:
+    name: pedidos-service
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            conductores-service:
+              - { uri: "http://localhost:8182", metadata: { weight: 9 } }
+              - { uri: "http://localhost:8192", metadata: { weight: 1 } }
+    loadbalancer:
+      health-check:
+        interval: 2s
+        path: { default: /actuator/health }
+server:
+  port: 8181
+```
+
+La lista `simple.instances` reemplaza a Eureka: dos copias con direcciones fijas y un peso cada una. Este guion arranca un proceso y espera a que responda:
+
+`balanceo/arrancar.sh`
+
+```bash
+#!/bin/bash
+# arrancar.sh <puerto> [opciones]: detiene lo que haya en ese puerto, arranca y espera a que esté listo
+bash detener.sh "$1"
+nohup java -jar build/libs/balanceo.jar --server.port="$1" "${@:2}" > "salida-$1.log" 2>&1 &
+echo $! > "pid-$1"
+for i in $(seq 60); do curl -sf "localhost:$1/actuator/health" > /dev/null && exit 0; sleep 1; done
+echo "no arrancó: mira salida-$1.log"; exit 1
+```
+
+`balanceo/detener.sh`
+
+```bash
+#!/bin/bash
+# detener.sh <puerto>: detiene el proceso que arrancó arrancar.sh
+[ -f "pid-$1" ] || exit 0
+kill "$(cat "pid-$1")" 2> /dev/null
+for i in $(seq 20); do kill -0 "$(cat "pid-$1")" 2> /dev/null || break; sleep 0.5; done
+rm -f "pid-$1"
+```
+
+```bash
+cd balanceo
+./gradlew -q bootJar
+bash arrancar.sh 8182
+bash arrancar.sh 8192
+bash arrancar.sh 8181
+curl -s localhost:8181/llamar/20; echo
+```
+
+```salida
+{"copia-8182":10,"copia-8192":10}
+```
+
+**Ejemplo 2 · Se cae una copia y nadie avisa**
+
+```bash
+bash detener.sh 8192
+curl -s localhost:8181/llamar/20; echo
+```
+
+```salida
+{"FALLO":10,"copia-8182":10}
+```
+
+La mitad de las llamadas falla: por turnos, la copia caída sigue en la lista. Es lo que pasa en `reparto-ms` hasta que Eureka la retira.
+
+**Ejemplo 3 · Con comprobación de salud**
+
+```bash
+bash arrancar.sh 8181 --spring.cloud.loadbalancer.configurations=health-check
+curl -s localhost:8181/llamar/1 > /dev/null; sleep 5
+echo "con una caída: $(curl -s localhost:8181/llamar/20)"
+bash arrancar.sh 8192; sleep 6
+curl -s localhost:8181/llamar/20 | grep -q 'copia-8192' && echo "la copia recuperada volvió a recibir llamadas"
+```
+
+```salida
+con una caída: {"copia-8182":20}
+la copia recuperada volvió a recibir llamadas
+```
+
+Ningún fallo. Cada 2 segundos (`health-check.interval`) el cliente pregunta a `/actuator/health` y solo llama a las que responden bien. El primer `curl` pone en marcha las comprobaciones, que empiezan con la primera llamada.
+
+**Ejemplo 4 · Canario con pesos**
+
+```bash
+bash arrancar.sh 8181 --spring.cloud.loadbalancer.configurations=weighted
+curl -s localhost:8181/llamar/100; echo
+```
+
+```salida
+{"copia-8182":90,"copia-8192":10}
+```
+
+Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, no el código.
+
+**En `reparto-ms`** la propiedad va en el `application.yml` de pedidos y el peso lo declara cada copia de conductores con `eureka.instance.metadata-map.weight`. En este capítulo se ejecutó el proyecto `balanceo`; esa variante con Eureka queda como práctica tuya.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo 1. Debes ver 10 llamadas por copia.
+2. Repite los ejemplos 2 y 3. Los `FALLO` del segundo desaparecen en el tercero.
+3. **Rompe y comprueba · 5 min:** predice qué pasa si borras el bean `clienteDeSalud`, empaquetas y repites el ejemplo 3. Todas las llamadas fallan, aunque haya una copia sana, y `salida-8181.log` dice `No servers available for service: conductores-service`. La regla `health-check` necesita un bean `RestClient` ya construido; el `RestClient.Builder` no le sirve, y Spring no avisa al arrancar.
+4. Al terminar: `for p in 8181 8182 8192; do bash detener.sh $p; done`.
+
+**Si no ves eso:** si `arrancar.sh` dice que no arrancó, mira el puerto: `Port 8181 was already in use` significa que quedó un proceso anterior. Si ves `FALLO` en el ejemplo 3, espera 5 segundos y repite: la primera comprobación aún no terminaba.
+
+**Para ir más allá:** [Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
 
 ## Autoevaluación del capítulo
 
@@ -1072,4 +1311,17 @@ opciones:
 pista: Un solo origen de configuración para todos.
 paso: Configurar cada servicio por separado es frágil y disperso.
 paso: Un servidor de config central la gestiona y la propaga.
+```
+
+```practica
+id: ms04-salud-pesos
+pregunta: Tienes dos copias y quieres que la versión nueva reciba solo una décima parte de las llamadas. ¿Qué configuras?
+opciones:
+- La regla health-check
+- [x] La regla weighted, con pesos 9 y 1
+- Un tiempo de espera más corto
+- Una tercera copia
+pista: ¿Qué regla reparte en proporciones distintas?
+paso: health-check decide si una copia puede recibir llamadas, no cuántas.
+paso: weighted reparte según el peso de cada copia: 9 y 1 dan 90 y 10 de cada 100.
 ```

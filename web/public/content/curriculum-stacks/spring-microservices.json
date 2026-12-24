@@ -313,7 +313,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -377,6 +377,17 @@
       "module": "4",
       "order": 6,
       "fragment": "tema-6-el-error-mas-comun-el-servicio-no-aparece-registrado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Elegir a qué copia llamar: salud y pesos",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 7,
+      "fragment": "tema-7-elegir-a-que-copia-llamar-salud-y-pesos"
      },
      "sources": [],
      "courseSources": []
