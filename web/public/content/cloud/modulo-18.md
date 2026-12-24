@@ -4,6 +4,8 @@
 
 **Vienes de:** [Módulo 17: Datos en la nube: Athena, Glue, Kinesis y Firehose](/curso/cloud/17).
 
+**Sigues con:** [Módulo 19: Contenedores en serio: ECR, EKS y autoescalado](/curso/cloud/19).
+
 Nadie se aprende todos los servicios de AWS. En el trabajo se usan a fondo unos veinte, y del resto basta saber que existen. Este capítulo es un mapa: vuelve a él cuando oigas un nombre nuevo.
 
 Probamos cada servicio contra Floci 2.7.0 el 24 de diciembre de 2026. La última columna dice lo que vimos, no lo que promete la publicidad.
@@ -45,13 +47,13 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 28 |
-| **Motor real** | Arranca un contenedor con el programa de verdad | 10 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 32 |
+| **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
 | **Actúa** | Hace su trabajo y vimos el efecto | 14 |
-| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 62 |
+| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 60 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
-| **Parcial** | Faltan operaciones que intentamos usar | 6 |
+| **Parcial** | Faltan operaciones que intentamos usar | 5 |
 
 **Guarda** sirve para practicar comandos y plantillas de CloudFormation. No sirve para confirmar que algo protege: un WAF guardado no demuestra que bloquee ataques.
 
@@ -116,13 +118,13 @@ Para ejecutar código, empieza por la opción con menos cosas que administrar: *
 | Lambda | Ejecutar una función cuando ocurre algo | [Módulo 7](/curso/cloud/7) |
 | ECS | Correr contenedores y reponerlos si caen | [Módulo 15](/curso/cloud/15) |
 | EC2 | Máquinas virtuales, redes y grupos de seguridad | [Módulo 14](/curso/cloud/14) |
-| ECR | Guardar tus imágenes de contenedor | **Motor real** |
-| EKS | Kubernetes administrado | **Parcial**: arranca un k3s, pero el nodo se detuvo en nuestro entorno de prueba |
+| ECR | Guardar tus imágenes de contenedor | [Módulo 19](/curso/cloud/19) |
+| EKS | Kubernetes administrado | [Módulo 19](/curso/cloud/19) |
 | Batch | Trabajos largos por lotes que esperan su turno | **Guarda** |
 | Lightsail | Un servidor pequeño con precio fijo | **Guarda** |
 | Elastic Beanstalk | Subir una aplicación y que AWS monte lo demás | **Guarda** |
-| EC2 Auto Scaling | Agregar o quitar máquinas según la carga | **Guarda** |
-| Application Auto Scaling | Lo mismo para ECS, DynamoDB y otros | **Guarda** |
+| EC2 Auto Scaling | Agregar o quitar máquinas según la carga | [Módulo 19](/curso/cloud/19) |
+| Application Auto Scaling | Lo mismo para ECS, DynamoDB y otros | [Módulo 19](/curso/cloud/19) |
 | API Gateway REST | Poner una API delante de tus funciones | [Módulo 8](/curso/cloud/8) |
 | API Gateway HTTP y WebSocket | API más simple y barata, o en tiempo real | [Módulo 8](/curso/cloud/8) |
 | ELB v2 | Balanceadores ALB y NLB | [Módulo 14](/curso/cloud/14) |

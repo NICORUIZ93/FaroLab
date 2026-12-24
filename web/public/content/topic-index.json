@@ -2941,6 +2941,24 @@
         "title": "Observabilidad, costos, inteligencia artificial y gobierno",
         "fragment": "tema-6-observabilidad-costos-inteligencia-artificial-y-gobierno"
       }
+    ],
+    "19": [
+      {
+        "title": "ECR: tu registro privado de imágenes",
+        "fragment": "tema-1-ecr-tu-registro-privado-de-imagenes"
+      },
+      {
+        "title": "EKS: Kubernetes administrado",
+        "fragment": "tema-2-eks-kubernetes-administrado"
+      },
+      {
+        "title": "Crecer solo: autoescalado de servicios",
+        "fragment": "tema-3-crecer-solo-autoescalado-de-servicios"
+      },
+      {
+        "title": "Grupos de máquinas que se reparan, y cierre",
+        "fragment": "tema-4-grupos-de-maquinas-que-se-reparan-y-cierre"
+      }
     ]
   },
   "control-1": {

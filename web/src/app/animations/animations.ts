@@ -262,6 +262,7 @@ import { CL15_ECS_DESPLIEGUE, CL15_ECS_FARGATE, CL15_ECS_TAREA } from './codigo-
 import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
 import { CL17_ATHENA, CL17_FIREHOSE, CL17_KINESIS, CL17_PARTICIONES } from './codigo-vivo/cloud-m17-datos';
 import { CL18_CLOUDFRONT, CL18_CODEBUILD, CL18_CREAR_LEER_EFECTO, CL18_IA_SIMULADA, CL18_PERMISOS, CL18_VECTORES } from './codigo-vivo/cloud-m18-mapa';
+import { CL19_AUTOESCALADO, CL19_ECR, CL19_EKS, CL19_GRUPO } from './codigo-vivo/cloud-m19-contenedores';
 
 /**
  * Animaciones que una lección puede insertar con:
@@ -1565,4 +1566,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl18-codebuild': { title: ANIMATION_TITLES['cl18-codebuild'], component: CodigoVivoComponent, inputs: { config: CL18_CODEBUILD } },
   'cl18-permisos': { title: ANIMATION_TITLES['cl18-permisos'], component: CodigoVivoComponent, inputs: { config: CL18_PERMISOS } },
   'cl18-ia-simulada': { title: ANIMATION_TITLES['cl18-ia-simulada'], component: CodigoVivoComponent, inputs: { config: CL18_IA_SIMULADA } },
+  'cl19-ecr': { title: ANIMATION_TITLES['cl19-ecr'], component: CodigoVivoComponent, inputs: { config: CL19_ECR } },
+  'cl19-eks': { title: ANIMATION_TITLES['cl19-eks'], component: CodigoVivoComponent, inputs: { config: CL19_EKS } },
+  'cl19-autoescalado': { title: ANIMATION_TITLES['cl19-autoescalado'], component: CodigoVivoComponent, inputs: { config: CL19_AUTOESCALADO } },
+  'cl19-grupo': { title: ANIMATION_TITLES['cl19-grupo'], component: CodigoVivoComponent, inputs: { config: CL19_GRUPO } },
 };

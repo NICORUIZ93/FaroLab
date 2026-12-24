@@ -174,4 +174,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Mapa de los servicios de AWS con su estado comprobado en Floci y seis laboratorios en ~/labs/cloud/aurora/mapa',
     ['aws']
   ),
+  m(19, 'Contenedores en serio: ECR, EKS y autoescalado', 'ECR, EKS y escalado', 'Experto', '3 h 30 min', '#0f6d8c',
+    'Publica imágenes propias en un registro privado que no deja reescribir versiones, despliégalas en un Kubernetes administrado y haz que los servicios crezcan solos y las máquinas se repongan.',
+    ['ECR: tu registro privado de imágenes', 'EKS: Kubernetes administrado', 'Crecer solo: autoescalado de servicios', 'Grupos de máquinas que se reparan, y cierre'],
+    ['Despliega en EKS una imagen guardada en tu ECR', 'Haz que un servicio pase solo de 1 a 4 copias', 'Termina una máquina y comprueba que el grupo la repone'],
+    ['¿Por qué kubectl responde Unauthorized a una administradora de la cuenta?', '¿Cuándo la CPU no sirve para escalar?'],
+    ['ECR', 'EKS', 'Auto Scaling', 'kubectl'],
+    'Imagen propia publicada en ECR y corriendo en EKS, y un servicio que escala solo, en ~/labs/cloud/aurora/contenedores',
+    ['aws']
+  ),
 ];

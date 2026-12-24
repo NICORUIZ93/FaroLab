@@ -1294,4 +1294,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'cl18-codebuild': 'Una compilación necesita un rol',
   'cl18-permisos': 'Verified Permissions: lo no permitido queda negado',
   'cl18-ia-simulada': 'Cómo descubrir una respuesta simulada',
+  'cl19-ecr': 'ECR: una versión publicada no se reescribe',
+  'cl19-eks': 'EKS: entrar y desplegar son dos permisos',
+  'cl19-autoescalado': 'Seguir un objetivo: CPU cerca del 50 %',
+  'cl19-grupo': 'Un grupo que repone sus máquinas',
 };

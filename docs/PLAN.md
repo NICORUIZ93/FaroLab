@@ -14,7 +14,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
 - [ ] **Migrar a v4 el resto del catálogo** (`docker`, `kubernetes` y `cloud` (Floci, 15 módulos M0–M14) hechos el 2026-12-15, cada módulo verificado; `ciberseguridad` (20 módulos M0–M19, 175 salidas verificadas) hecho el 2026-12-23; faltan `sql`, `linux`, `ios` y bloque ingeniería/matemáticas) siguiendo `docs/ESTANDAR.md`.
 - [/] **Ampliar el curso de Cloud a lo que ofrece Floci** (floci.io: AWS, Azure, GCP y OCI). Regla: solo entra lo que se comporta de verdad en Floci; si solo guarda datos, se dice. Hecho: M14 y M15 rehechos con ejecución real y **M17 Datos (Athena, Glue, Kinesis, Firehose)** (2026-12-24). Orden propuesto:
   - [x] M18 Mapa completo (2026-12-24): los 139 servicios que reporta Floci 2.7.0, probados y clasificados (laboratorio, motor real, actúa, guarda, responde, simulado, parcial).
-  - [ ] M19 Contenedores: ECR, EKS (el nodo k3s se detuvo en el entorno de prueba: investigar) y autoescalado
+  - [x] M19 Contenedores: ECR, EKS y autoescalado (2026-12-24), recorrido desde la página con los botones «Copiar» en una terminal limpia. EKS funciona; el fallo era del entorno (ver `tools/verificador-docker/k3s-eks.sh`)
   - [ ] M20 Entrega continua: CodeBuild (funciona; exige que el rol exista), CodeDeploy y CodePipeline
   - [ ] M21 Automatización: Scheduler, Pipes y SES
   - [ ] M22 Borde: CloudFront, ACM y WAF
