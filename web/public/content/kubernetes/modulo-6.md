@@ -287,6 +287,9 @@ Cuando una creación haría superar la cuota, la API la **rechaza** con `exceede
 
 Detalle importante: si la cuota limita `requests.cpu` (o memoria), **todo** Pod del namespace tiene que declarar ese `request`; un Pod sin él se rechaza. El tema 4 resuelve eso con valores por defecto.
 
+- **`hard.pods`:** techo de cantidad de Pods.
+- **`hard.requests.memory`:** techo de memoria reservada por el equipo.
+
 #### Ejemplos
 
 ```animacion
@@ -294,9 +297,6 @@ km06-cuota
 ```
 
 ![Captura real: la cuota del namespace equipo-pagos muestra 2 de 3 Pods usados, el cuarto Pod se rechaza por exceeded quota y uno sin requests se rechaza por no declararlos](./figures/m06-tema3-terminal.png)
-
-- **`hard.pods`:** techo de cantidad de Pods.
-- **`hard.requests.memory`:** techo de memoria reservada por el equipo.
 
 **Ejemplo 1 · La cuota del equipo de pagos**
 

@@ -280,6 +280,8 @@ Separar el código en submódulos dentro de un mismo repositorio protege las fro
 
 El archivo raíz **`settings.gradle.kts`** declara qué submódulos pertenecen al árbol mediante `include(":dominio", ":app")`. La regla de oro es unidireccional: `:app` puede ver `:dominio`, pero `:dominio` nunca puede depender de `:app`, porque introduciría una dependencia circular y acoplaría el negocio con la interfaz de usuario o el transporte.
 
+- **Grafo acíclico (`:app → :dominio`):** obliga a que las reglas de negocio vivan libres de infraestructura.
+
 #### Ejemplos
 
 ```animacion
@@ -293,8 +295,6 @@ flowchart TB
   Settings --> Dom[":dominio (plugin java-library)"]
   App -->|"implementation(project(':dominio'))"| Dom
 ```
-
-- **Grafo acíclico (`:app → :dominio`):** obliga a que las reglas de negocio vivan libres de infraestructura.
 
 **Archivo — `settings.gradle.kts`:**
 

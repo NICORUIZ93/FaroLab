@@ -16,6 +16,8 @@ Flutter dibuja píxeles por su cuenta, pero cuando necesitas un API exclusivo de
 
 Recuerda siempre: **Hot Reload solo actualiza código Dart**. Si editas Kotlin o Swift detrás de un canal, debes detener y recompilar la app nativa por completo.
 
+- **`invokeMethod<int>('obtenerBateria')`:** invoca un método concreto y tipa la respuesta esperada.
+
 #### Ejemplos
 
 ```animacion
@@ -29,8 +31,6 @@ flowchart LR
   Host -->|"EventChannel stream"| Dart
   Pigeon["Pigeon @HostApi (gen)"] -.->|"Evita claves String manuales"| Dart
 ```
-
-- **`invokeMethod<int>('obtenerBateria')`:** invoca un método concreto y tipa la respuesta esperada.
 
 **Declaración base del canal en `lib/nativo/dispositivo_channel.dart`:**
 
@@ -73,13 +73,13 @@ En una app real, el hardware nativo puede denegar permisos (`PlatformException`)
 
 Envolviendo `invokeMethod` dentro de un `try/catch` específico degradamos con elegancia retornando `null`, y en pruebas unitarias interceptamos los mensajes binarios reales con **`TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger`**.
 
+- **`setMockMethodCallHandler`:** simula respuestas y errores reales a nivel de `BinaryMessenger`.
+
 #### Ejemplos
 
 ```animacion
 fl11-platform-exception
 ```
-
-- **`setMockMethodCallHandler`:** simula respuestas y errores reales a nivel de `BinaryMessenger`.
 
 **Archivo completo `lib/nativo/dispositivo_channel.dart`:**
 
@@ -138,13 +138,13 @@ Consultar cada medio segundo mediante un `Timer` y `MethodChannel` si volvió el
 
 **`EventChannel`** invierte la relación mediante un `Stream`: Flutter escucha **`receiveBroadcastStream()`** y Android/iOS empujan eventos únicamente cuando cambia la red, la ubicación o la lectura de un escáner Bluetooth.
 
+- **`EventChannel.receiveBroadcastStream()`:** suscribe un `Stream` reactivo alimentado por el sistema operativo.
+
 #### Ejemplos
 
 ```animacion
 fl11-event-channel
 ```
-
-- **`EventChannel.receiveBroadcastStream()`:** suscribe un `Stream` reactivo alimentado por el sistema operativo.
 
 **Suscripción reactiva al flujo nativo en `aurora_m11_canales_test.dart`:**
 

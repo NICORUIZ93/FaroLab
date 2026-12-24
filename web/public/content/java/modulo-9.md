@@ -319,6 +319,8 @@ N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
 
 La solución estándar sin cambiar `FetchType.LAZY` globalmente es pedir los datos relacionados en esa consulta concreta mediante **`SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos`**, trayendo categorías y productos en **1 única sentencia SQL**.
 
+- **`hibernate.generate_statistics=true`:** expone `stats.getPrepareStatementCount()` para medir SQL real.
+
 #### Ejemplos
 
 ```animacion
@@ -331,8 +333,6 @@ flowchart LR
   Bad["SELECT c FROM CategoriaEntity c"] -->|"1 + 3 queries LAZY"| Sql4["4 sentencias SQL en H2"]
   Good["SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos"] -->|"1 único JOIN"| Sql1["1 sentencia SQL en H2"]
 ```
-
-- **`hibernate.generate_statistics=true`:** expone `stats.getPrepareStatementCount()` para medir SQL real.
 
 **Medición real antes y después en `DemoJpaTienda.java`:**
 

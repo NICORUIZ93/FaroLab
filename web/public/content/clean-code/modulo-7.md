@@ -505,7 +505,7 @@ cc07-condicionales
 ```java
 public class Reparto {
     static long recargo(String modalidad) {
-        switch (modalidad) { // Primer switch sobre la modalidad
+        switch (modalidad) {
             case "NORMAL": return 0;
             case "EXPRESS": return 4000;
             default: throw new IllegalArgumentException("Modalidad desconocida: " + modalidad);
@@ -859,7 +859,7 @@ Los cuatro datos del envío viajan siempre juntos: se agrupan en el record `Envi
 `Reparto.java`
 
 ```java
-record Envio(String modalidad, double kilos, int zona, boolean esFragil) {} // Objeto parámetro: los cuatro datos que siempre viajan juntos forman un Envio
+record Envio(String modalidad, double kilos, int zona, boolean esFragil) {}
 
 public class Reparto {
     static double calcularTarifa(Envio envio) { // La firma pasa de cuatro parámetros a uno; agregar un dato no cambia la firma
@@ -929,7 +929,7 @@ interface Modalidad { // «Reemplazar condicional con polimorfismo»: cada modal
     int diasDeEntrega();
 }
 
-record Normal() implements Modalidad { // Cada record implementa los dos métodos de la interfaz; no hay switch que mantener
+record Normal() implements Modalidad {
     public long recargo() { return 0; }
     public int diasDeEntrega() { return 3; }
 }
@@ -979,7 +979,7 @@ record Express() implements Modalidad {
 }
 
 record Nocturno() implements Modalidad {
-    public long recargo() { return 2500; } // A Nocturno le falta diasDeEntrega: el compilador lo detecta antes de ejecutar
+    public long recargo() { return 2500; }
 }
 
 public class Reparto {

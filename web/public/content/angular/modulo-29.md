@@ -209,7 +209,6 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // El botón solo funciona cuando la página ya se hidrató en el navegador
   unidades = signal(0);
 }
 ```
@@ -287,7 +286,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // withIncrementalHydration activa los @defer (hydrate on …)
     provideClientHydration(withIncrementalHydration()),
   ]
 };
@@ -482,7 +480,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // withNoHttpTransferCache apaga la caché: el navegador vuelve a pedir los productos
     provideClientHydration(withNoHttpTransferCache()),
   ],
 };
@@ -623,7 +620,6 @@ export class App {
   constructor() {
     if (isPlatformServer(inject(PLATFORM_ID))) {
       this.horneado = new Date().toLocaleTimeString('es-CO', { timeZone: 'America/Bogota' });
-      // El servidor guarda la hora para que el navegador la reutilice
       this.estado.set(HORNEADO, this.horneado);
     }
   }
@@ -702,7 +698,6 @@ import { Component, input } from '@angular/core';
   template: `<h2>Producto {{ id() }}</h2>`,
 })
 export class Producto {
-  // El id llega de la ruta /producto/:id
   id = input<string>();
 }
 ```

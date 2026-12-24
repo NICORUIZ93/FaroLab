@@ -50,13 +50,13 @@ Un `@Mock` recién creado no sabe qué devolver: por defecto retorna `null`, `0`
 
 Aún más importante que probar el éxito es comprobar qué hace tu negocio cuando el mundo exterior falla: con **`thenThrow(new PagoRechazadoException("Fondos insuficientes"))`** fuerzas a que la pasarela falle y verificas que `ProcesadorPedido` captura la caída y devuelve al inventario el stock que había descontado. Con `MockitoExtension`, el modo **estricto** vigila que no dejes stubbings sin usar ni con argumentos distintos a los reales.
 
+- **`when(..).thenReturn("TX-9001")`:** devuelve una referencia de pago realista para esos argumentos exactos.
+
 #### Ejemplos
 
 ```animacion
 j07-mockito-stubbing
 ```
-
-- **`when(..).thenReturn("TX-9001")`:** devuelve una referencia de pago realista para esos argumentos exactos.
 
 **Fallo real capturado al entrenar un monto distinto (`9999L` en vez de `1071L`):**
 

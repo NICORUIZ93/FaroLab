@@ -115,6 +115,8 @@ RBAC solo **suma** permisos: no hay reglas de «denegar». Todo lo que no está 
 
 `kubectl auth can-i <verbo> <recurso> --as=<identidad>` pregunta a la API si una identidad puede hacer algo, sin hacerlo: es la herramienta para comprobar permisos.
 
+- **`RoleBinding.subjects`:** a quién se da el Role.
+
 #### Ejemplos
 
 ```animacion
@@ -122,8 +124,6 @@ km12-role
 ```
 
 ![Captura real: la ServiceAccount monitor puede listar Pods pero no borrarlos, y el Pod que la usa lista los Pods de la tienda por la API](./figures/m12-tema2-terminal.png)
-
-- **`RoleBinding.subjects`:** a quién se da el Role.
 
 **Ejemplo 1 · Una identidad con permisos de solo lectura**
 

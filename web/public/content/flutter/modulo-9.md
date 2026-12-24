@@ -230,13 +230,13 @@ Jamás midas FPS ni caídas de cuadros (*jank*) corriendo Flutter en modo `debug
 
 Además, envolver widgets que pulsan continuamente con **`RepaintBoundary`** crea su propia capa gráfica, evitando que toda la página vuelva a rasterizarse en cada fotograma.
 
+- **Umbral `16.6 ms` (`60 Hz`) / `8.3 ms` (`120 Hz`):** presupuesto máximo de cuadro para movimiento fluido.
+
 #### Ejemplos
 
 ```animacion
 fl09-profile-repaint
 ```
-
-- **Umbral `16.6 ms` (`60 Hz`) / `8.3 ms` (`120 Hz`):** presupuesto máximo de cuadro para movimiento fluido.
 
 <details>
 <summary>Red de seguridad: test completo test/aurora_m9_animaciones_test.dart</summary>

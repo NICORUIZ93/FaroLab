@@ -278,6 +278,8 @@ Para asumir un rol se llama a **STS** (*Security Token Service*) con `assume-rol
 
 Los roles son la forma correcta de dar permisos a servicios de AWS: una función Lambda no lleva claves, **asume un rol** (módulo 7).
 
+- **Caducidad:** limita el daño si se filtran.
+
 #### Ejemplos
 
 ```animacion
@@ -285,8 +287,6 @@ fl05-roles
 ```
 
 ![Captura real: se crea el rol auditor con su política de confianza y assume-role devuelve credenciales temporales y el ARN de la sesión](./figures/m05-tema3-terminal.png)
-
-- **Caducidad:** limita el daño si se filtran.
 
 **Ejemplo 1 · Crear un rol para un servicio**
 

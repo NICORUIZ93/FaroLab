@@ -318,13 +318,13 @@ La segunda «pan» era igual a la anterior y `distinctUntilChanged()` no la dej�
 
 Buscar en un servidor también es un Observable: la respuesta llega después. `switchMap()` recibe cada valor (el texto) y lo **cambia** por otro Observable (la búsqueda). Si llega un texto nuevo mientras la búsqueda anterior no ha respondido, abandona la anterior. Así nunca se muestran resultados de algo que ya no está escrito. En el capítulo de HTTP la búsqueda será un pedido real.
 
+- **`of(..).pipe(delay(..))`:** simula una respuesta que tarda.
+
 #### Ejemplos
 
 ```animacion
 a12-switchmap
 ```
-
-- **`of(..).pipe(delay(..))`:** simula una respuesta que tarda.
 
 **Ejemplo 1 · Un buscador con switchMap()**
 
@@ -538,13 +538,13 @@ A los tres segundos y medio:
 
 `toObservable()` hace lo contrario: convierte un signal en un Observable que entrega cada valor nuevo del signal. Sirve para aplicarle a un signal los operadores de RxJS, como `debounceTime` o `switchMap`. También se importa de `@angular/core/rxjs-interop` y se llama al crear el componente, por ejemplo en un campo de la clase.
 
+- **Valores agrupados:** emite el último valor estable, no cada cambio intermedio.
+
 #### Ejemplos
 
 ```animacion
 a12-toobservable
 ```
-
-- **Valores agrupados:** emite el último valor estable, no cada cambio intermedio.
 
 **Ejemplo 1 · Cada valor del signal, como flujo**
 
@@ -605,7 +605,6 @@ import { map } from 'rxjs';
 export class App {
   cantidad = signal(1);
   precio = toSignal(
-    // Ida y vuelta: signal → observable (con map) → signal
     toObservable(this.cantidad).pipe(map(c => c * 2500)),
     { initialValue: 2500 },
   );
@@ -851,13 +850,13 @@ Para decidir, hazte estas preguntas en orden:
 
 Sin `initialValue`, antes del primer dato el signal vale `undefined`. Si la plantilla hace una cuenta con él, `ng build` se niega a compilar con el error TS2532: «el objeto puede ser undefined».
 
+- **Leer el mensaje de TypeScript:** dice qué tipo llegó y cuál se esperaba.
+
 #### Ejemplos
 
 ```animacion
 a12-sin-inicial
 ```
-
-- **Leer el mensaje de TypeScript:** dice qué tipo llegó y cuál se esperaba.
 
 **Ejemplo 1 · El error**
 

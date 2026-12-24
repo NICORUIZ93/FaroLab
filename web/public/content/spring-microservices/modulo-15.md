@@ -16,6 +16,9 @@ En un equipo de varios desarrolladores, documentar en una wiki que «el paquete 
 
 Una **Fitness Function** arquitectónica es una prueba automatizada de JUnit 5 que inspecciona el bytecode compilado del proyecto y falla el build en segundos si alguien viola las fronteras entre paquetes.
 
+- **`archunit-junit5:1.4.1`:** analiza bytecode Java 25 (`major version 69`) desde JUnit 5.
+- **`@AnalyzeClasses(packages = ..)`:** define el paquete raíz real a inspeccionar (`co.reparto.pedidos`).
+
 #### Ejemplos
 
 **Recorrido interactivo — del acoplamiento silencioso a reglas verificadas en CI con ArchUnit:**
@@ -23,9 +26,6 @@ Una **Fitness Function** arquitectónica es una prueba automatizada de JUnit 5 q
 ```animacion
 ms13-archunit
 ```
-
-- **`archunit-junit5:1.4.1`:** analiza bytecode Java 25 (`major version 69`) desde JUnit 5.
-- **`@AnalyzeClasses(packages = ..)`:** define el paquete raíz real a inspeccionar (`co.reparto.pedidos`).
 
 ```bash
 ./gradlew compileTestJava

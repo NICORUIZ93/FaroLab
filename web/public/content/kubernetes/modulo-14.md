@@ -28,6 +28,9 @@ Tres requisitos:
 
 Para que no oscile, el HPA baja réplicas despacio: por defecto espera 5 minutos sin carga (`stabilizationWindowSeconds` de `scaleDown`). Aquí lo reducimos a 30 segundos para verlo.
 
+- **`resources.requests.cpu`:** base del porcentaje.
+- **`behavior.scaleDown`:** bajar sin oscilar.
+
 #### Ejemplos
 
 ```animacion
@@ -35,9 +38,6 @@ km14-hpa
 ```
 
 ![Captura real: con el generador de carga el HPA sube el uso de CPU por encima del 50 % y escala la web de 1 a 4 réplicas, y al quitar la carga vuelve a 1](./figures/m14-tema1-terminal.png)
-
-- **`resources.requests.cpu`:** base del porcentaje.
-- **`behavior.scaleDown`:** bajar sin oscilar.
 
 **Ejemplo 1 · Medir el uso**
 

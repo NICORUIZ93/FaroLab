@@ -381,6 +381,8 @@ Una **closure** es un trozo de código que se puede guardar en una variable o pa
 
 **Por qué funciona:** `$0` es el primer parámetro de la closure; `\.pesoGramos` es un atajo («toma ese campo»). El compilador comprueba las restricciones de los genéricos al compilar, no al ejecutar.
 
+- **Resultado `T?`:** la lista vacía no tiene «mayor»: devuelve `nil`.
+
 #### Ejemplos
 
 ```animacion
@@ -443,8 +445,6 @@ sin teléfono: 2
 el más pesado: EN-4476
 lista vacía: ninguno
 ```
-
-- **Resultado `T?`:** la lista vacía no tiene «mayor»: devuelve `nil`.
 
 **Ejemplo 2 · La restricción de los genéricos**
 

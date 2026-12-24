@@ -64,7 +64,7 @@ public class NotificacionListener {
     @TransactionalEventListener
     public void alCrear(PedidoCreado evento) throws InterruptedException {
         log.info("Enviando SMS a {} (pedido {})...", evento.cliente(), evento.pedidoId());
-        Thread.sleep(2000); // simula un proveedor de SMS lento
+        Thread.sleep(2000);
         notificador.avisar(evento.cliente(), "recibimos tu pedido " + evento.pedidoId());
     }
 }

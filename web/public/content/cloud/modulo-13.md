@@ -139,6 +139,8 @@ Tras iniciar sesión, Cognito te da **tres tokens** (cadenas largas con tres par
 
 Los tokens de acceso e identidad **caducan** (aquí en 3600 segundos = 1 hora). Un JWT lleva su contenido (`claims`) en la parte central, codificada en base64: **cualquiera puede leerlo**, pero **no puede modificarlo** porque está firmado. Por eso nunca pongas secretos dentro.
 
+- **Caducidad:** limita el daño si un token se filtra.
+
 #### Ejemplos
 
 ```animacion
@@ -146,8 +148,6 @@ fl13-tokens
 ```
 
 ![Captura real: initiate-auth devuelve los tres tokens, se decodifica el contenido del token de identidad y get-user con el token de acceso devuelve el correo](./figures/m13-tema2-terminal.png)
-
-- **Caducidad:** limita el daño si un token se filtra.
 
 **Ejemplo 1 · Iniciar sesión**
 

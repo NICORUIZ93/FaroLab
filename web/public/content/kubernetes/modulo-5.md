@@ -22,6 +22,8 @@ La **readiness probe** responde a la pregunta «¿puede recibir tráfico?». Mie
 
 Parámetros comunes a todas las sondas: `initialDelaySeconds` (espera antes de la primera), `periodSeconds` (cada cuánto), `timeoutSeconds`, `failureThreshold` (fallos seguidos para darla por fallida) y `successThreshold`.
 
+- **`httpGet.path`:** una ruta que la aplicación responde cuando está lista.
+
 #### Ejemplos
 
 ```animacion
@@ -29,8 +31,6 @@ km05-readiness
 ```
 
 ![Captura real: el Pod aurora-web queda Running pero 0/1 y fuera del Service mientras no existe /listo.html; al crear el archivo pasa a 1/1 y entra en el EndpointSlice](./figures/m05-tema1-terminal.png)
-
-- **`httpGet.path`:** una ruta que la aplicación responde cuando está lista.
 
 **Ejemplo 1 · Un Pod que todavía no está listo**
 

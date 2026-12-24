@@ -168,7 +168,6 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  // RouterLink y RouterOutlet para navegar entre las dos páginas
   imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
 })
@@ -931,7 +930,6 @@ export class Oferta {
   // Un tipo real en vez de any
   datos?: string;
   ver() {
-    // Esto lo cambió ng lint --fix
     const precio = 2500;
     console.log(precio);
   }

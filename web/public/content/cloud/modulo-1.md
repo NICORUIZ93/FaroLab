@@ -164,6 +164,8 @@ Tres herramientas para trabajar con muchos objetos:
 - **`--recursive`**: aplica `cp`, `rm` o `ls` a todo lo que cuelga de un prefijo.
 - **Paginación**: S3 devuelve como máximo 1000 objetos por consulta. Con `--max-items` pides trozos y con el *token* de continuación pides el siguiente.
 
+- **`--delimiter /`:** pide el nivel de «carpeta» y no todo el árbol.
+
 #### Ejemplos
 
 ```animacion
@@ -171,8 +173,6 @@ fl01-prefijos
 ```
 
 ![Captura real: sync sube una carpeta con subcarpetas y ls --recursive muestra las claves con prefijo y el total de objetos](./figures/m01-tema2-terminal.png)
-
-- **`--delimiter /`:** pide el nivel de «carpeta» y no todo el árbol.
 
 **Ejemplo 1 · Una carpeta de catálogo para subir**
 

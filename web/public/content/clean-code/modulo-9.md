@@ -371,7 +371,6 @@ class PedidoService implements CrearPedidoUseCase {
     }
 }
 
-// ---------- Afuera: un adaptador que cumple el puerto ----------
 
 class PedidoRepositoryEnMemoria implements PedidoRepository {
 
@@ -617,7 +616,6 @@ class PedidoService implements CrearPedidoUseCase {
     }
 }
 
-// ---------- Afuera: un adaptador que cumple el puerto ----------
 
 class PedidoRepositoryEnMemoria implements PedidoRepository {
 
@@ -768,7 +766,6 @@ interface CrearPedidoUseCase {
     long crear(CrearPedidoCommand comando);
 }
 
-// ---------- El servicio: crea su propio adaptador (el error) ----------
 
 class PedidoService implements CrearPedidoUseCase {
 
@@ -782,7 +779,6 @@ class PedidoService implements CrearPedidoUseCase {
     }
 }
 
-// ---------- Afuera: un adaptador que cumple el puerto ----------
 
 class PedidoRepositoryEnMemoria implements PedidoRepository {
 

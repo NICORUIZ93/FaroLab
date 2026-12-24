@@ -63,6 +63,8 @@ Instalar una base de datos, actualizarla, hacer copias y vigilarla es mucho trab
 
 Crear una instancia **tarda**: pasa por los estados `creating` y luego `available` (disponible). Se espera con `aws rds wait`.
 
+- **Identificador:** nombre único de la instancia.
+
 #### Ejemplos
 
 ```animacion
@@ -70,8 +72,6 @@ fl12-rds
 ```
 
 ![Captura real: create-db-instance, espera a available y una sesión de psql que crea una tabla, inserta una fila y la consulta](./figures/m12-tema1-terminal.png)
-
-- **Identificador:** nombre único de la instancia.
 
 **Ejemplo 1 · Pedir la instancia**
 

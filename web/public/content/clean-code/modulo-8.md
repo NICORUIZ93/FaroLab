@@ -352,7 +352,6 @@ public class Entregas {
     }
 }
 
-// Adentro: el puerto de salida. Dice QUÉ necesita el centro, no CÓMO se hace.
 interface Notificador {
     void avisar(String cliente, String mensaje);
 }
@@ -371,7 +370,6 @@ class ServicioEntregas {
     }
 }
 
-// Afuera: un adaptador que cumple el puerto escribiendo en la consola.
 class NotificadorConsola implements Notificador {
     public void avisar(String cliente, String mensaje) {
         System.out.println("[consola] " + cliente + ": " + mensaje);
@@ -396,7 +394,6 @@ El centro también dice qué ofrece: el puerto de entrada `EntregarPedido`. `Ser
 public class Entregas {
 
     public static void main(String[] args) {
-        // La consola es un adaptador de entrada: solo conoce el puerto EntregarPedido.
         EntregarPedido entregarPedido = new ServicioEntregas(new NotificadorConsola());
         entregarPedido.entregar("Ana Gómez");
         entregarPedido.entregar("Luis Peña");
@@ -413,7 +410,6 @@ interface Notificador {
     void avisar(String cliente, String mensaje);
 }
 
-// Adentro: el centro cumple el puerto de entrada y usa el de salida.
 class ServicioEntregas implements EntregarPedido {
 
     private final Notificador notificador;
@@ -509,7 +505,6 @@ class NotificadorConsola implements Notificador {
     }
 }
 
-// Afuera: otro adaptador para el mismo puerto (el SMS se simula en pantalla).
 class NotificadorSms implements Notificador {
 
     private final String celular;
@@ -599,7 +594,6 @@ class NotificadorSms implements Notificador {
     }
 }
 
-// Afuera: un adaptador para pruebas. No envía nada: anota los avisos en una lista.
 class NotificadorFalso implements Notificador {
 
     final List<String> avisos = new ArrayList<>();
@@ -663,7 +657,7 @@ public class Main {
 `adentro/ServicioEntregas.java`
 
 ```java
-package adentro; // Flecha al revés: este paquete del centro importa en la línea 3 un detalle técnico (afuera)
+package adentro;
 
 import afuera.NotificadorSms;
 
@@ -682,7 +676,7 @@ public class ServicioEntregas {
 ```java
 package afuera;
 
-public class NotificadorSms { // Detalle técnico: así habla este proveedor de SMS, que el centro no controla
+public class NotificadorSms {
 
     private final String celular;
 
@@ -745,7 +739,7 @@ public interface Notificador {
 ```java
 package adentro;
 
-public class ServicioEntregas { // Ya no importa nada de afuera: solo conoce su propio puerto Notificador
+public class ServicioEntregas {
 
     private final Notificador notificador; // Recibe el notificador por constructor; quien arma el programa decide cuál usar
 

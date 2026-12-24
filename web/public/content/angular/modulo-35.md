@@ -720,7 +720,6 @@ import { Carrito } from '../carrito';
   templateUrl: './carrito-pagina.html',
 })
 export class CarritoPagina {
-  // La página del carrito lista y quita productos del mismo servicio
   carrito = inject(Carrito);
 }
 ```
@@ -768,13 +767,13 @@ Eso es con dos panes de bono y una mantecada. Al tocar «Quitar» en la mantecad
 
 No tiene sentido abrir el pedido con el carrito vacío. Un **guard** (capítulo 19) es una función que el router consulta antes de entrar a una ruta. Un **CanActivateFn** devuelve `true` para dejar pasar, o un **UrlTree** (una dirección ya armada con `router.parseUrl`) para mandar a otra página.
 
+- **`createUrlTree(['/carrito'])`:** lleva al carrito en vez de bloquear sin explicar.
+
 #### Ejemplos
 
 ```animacion
 a34-guard
 ```
-
-- **`createUrlTree(['/carrito'])`:** lleva al carrito en vez de bloquear sin explicar.
 
 **Ejemplo 1 · Generar el guard**
 
@@ -792,7 +791,6 @@ CREATE src/app/pedido-guard.ts (130 bytes)
 import { CanActivateFn } from '@angular/router';
 
 export const pedidoGuard: CanActivateFn = (route, state) => {
-  // Así lo genera ng g guard: deja pasar siempre
   return true;
 };
 ```
@@ -949,7 +947,6 @@ export class Pedido {
   });
   mensaje = signal('');
 
-  // Al enviar: mensaje de gracias y carrito vacío
   enviar() {
     this.mensaje.set('Gracias, ' + this.modelo().nombre + '. Tu pedido de ' + this.carrito.total() + ' va en camino.');
     this.carrito.vaciar();
@@ -962,7 +959,6 @@ export class Pedido {
 
 ```html
 <h1>Tu pedido</h1>
-<!-- Después de enviar se ve el mensaje en vez del formulario -->
 @if (mensaje()) {
   <p>{{ mensaje() }}</p>
 } @else {
@@ -1018,7 +1014,6 @@ CREATE src/app/registro-interceptor.ts (153 bytes)
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
-  // Así lo genera ng g interceptor: deja pasar la petición sin tocarla
   return next(req);
 };
 ```

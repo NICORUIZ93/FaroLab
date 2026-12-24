@@ -73,6 +73,8 @@ En un **OAuth2 Resource Server**, el microservicio recibe un JWT firmado con cla
 
 Configuramos `SessionCreationPolicy.STATELESS` (cero sesiones en RAM para escalar horizontalmente) y política **deny-by-default**: solo `/actuator/health/**` queda abierto para probes, `POST /pedidos` exige `SCOPE_pedidos:write` y `GET /pedidos/**` exige `SCOPE_pedidos:read`.
 
+- **`.anyRequest().authenticated()`:** regla *deny-by-default* para cualquier ruta futura.
+
 #### Ejemplos
 
 **Recorrido interactivo — Resource Server con scopes granulares y JWKS:**
@@ -87,8 +89,6 @@ flowchart LR
   GW["gateway-service (:8080)"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service (:8082) valida JWKS + scopes"]
   Ped -->|"Token Relay + mTLS"| Cond["conductores-service (:8081) valida JWKS"]
 ```
-
-- **`.anyRequest().authenticated()`:** regla *deny-by-default* para cualquier ruta futura.
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/PedidosSecurityConfig.java`**
 

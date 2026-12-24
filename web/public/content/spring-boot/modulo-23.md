@@ -100,6 +100,8 @@ Antes de documentar hace falta algo que documentar: una API pequeña de pedidos 
 
 **Por qué funciona:** `@Valid` hace que Spring compruebe `@NotBlank` y `@Min(1)` antes de ejecutar el método y responda `400` si fallan; Spring Security exige credenciales en todo lo que no se permita expresamente.
 
+- **`anyRequest().authenticated()`:** toda ruta exige credenciales.
+
 #### Ejemplos
 
 ```animacion
@@ -210,8 +212,6 @@ spring.application.name=reparto-api
 spring.security.user.name=reparto
 spring.security.user.password=reparto-dev
 ```
-
-- **`anyRequest().authenticated()`:** toda ruta exige credenciales.
 
 **Ejemplo 4 · Arrancar y probar**
 

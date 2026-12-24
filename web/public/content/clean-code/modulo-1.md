@@ -590,7 +590,6 @@ Una clase, un campo, un método y una constante, cada uno con su convención.
 `Reparto.java`
 
 ```java
-// Convención estándar de Java: PascalCase en clase, MAYÚSCULAS en constante y camelCase en miembros
 class Conductor {
     static final int MAXIMO_DE_ENTREGAS = 12;
     String nombreCompleto;

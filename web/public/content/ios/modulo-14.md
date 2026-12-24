@@ -857,48 +857,7 @@ let package = Package(
 mkdir -p Sources/Presentacion
 ```
 
-`ruta-final/Sources/Datos/Repositorio.swift`
-
-```swift
-import Dominio
-
-public struct Resultado: Equatable, Sendable {
-    public let envios: [Envio]
-    public let desdeCopia: Bool
-
-    public init(envios: [Envio], desdeCopia: Bool) {
-        self.envios = envios
-        self.desdeCopia = desdeCopia
-    }
-}
-
-public protocol RepositorioDeEnvios: Sendable {
-    func cargar() async throws -> Resultado
-}
-
-public struct Repositorio: RepositorioDeEnvios {
-    let cliente: any ClienteEnvios
-    let copia: CopiaLocal
-
-    public init(cliente: any ClienteEnvios, copia: CopiaLocal) {
-        self.cliente = cliente
-        self.copia = copia
-    }
-
-    public func cargar() async throws -> Resultado {
-        do {
-            let envios = try await cliente.cargar()
-            try? copia.guardar(envios)
-            return Resultado(envios: envios, desdeCopia: false)
-        } catch {
-            if let guardados = copia.leer() {
-                return Resultado(envios: guardados, desdeCopia: true)
-            }
-            throw error
-        }
-    }
-}
-```
+`ruta-final/Sources/Datos/Repositorio.swift` no cambia: déjalo como está.
 
 `ruta-final/Sources/Presentacion/PantallaRutaModelo.swift`
 
@@ -1306,55 +1265,7 @@ xcrun simctl list devices available 2>&1 | grep -c "iPhone 17 (" || true
 1
 ```
 
-`ruta-final/Sources/Presentacion/PantallaRutaModelo.swift`
-
-```swift
-import Datos
-import Dominio
-import Observation
-
-@MainActor
-@Observable
-public final class PantallaRutaModelo {
-    public enum Estado: Equatable {
-        case cargando
-        case vacio
-        case lista([Envio], desdeCopia: Bool)
-        case error(String)
-    }
-
-    public private(set) var estado: Estado = .cargando
-    private let repositorio: any RepositorioDeEnvios
-
-    public init(repositorio: any RepositorioDeEnvios) {
-        self.repositorio = repositorio
-    }
-
-    public func cargar() async {
-        estado = .cargando
-        do {
-            let resultado = try await repositorio.cargar()
-            if resultado.envios.isEmpty {
-                estado = .vacio
-            } else {
-                estado = .lista(ordenarRuta(resultado.envios), desdeCopia: resultado.desdeCopia)
-            }
-        } catch let error as ErrorDeRed {
-            estado = .error(Self.mensaje(error))
-        } catch {
-            estado = .error("Algo salió mal. Inténtalo de nuevo.")
-        }
-    }
-
-    static func mensaje(_ error: ErrorDeRed) -> String {
-        switch error {
-        case .sinConexion: "Sin conexión y sin datos guardados."
-        case .servidor(let codigo): "El servidor respondió con el código \(codigo)."
-        case .datosInvalidos: "Los datos recibidos no se pueden leer."
-        }
-    }
-}
-```
+`ruta-final/Sources/Presentacion/PantallaRutaModelo.swift` no cambia: déjalo como está.
 
 `ruta-final/Sources/Interfaz/PantallaRuta.swift`
 

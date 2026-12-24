@@ -50,7 +50,7 @@ export class App {
 ```html
 <p>Elegido: {{ elegido() }}</p>
 <button (click)="elegido.set('Mantecada')">Elegir mantecada</button> <!-- Se puede elegir a mano, como un signal normal -->
-<button (click)="productos.set(['Almojábana', 'Mantecada'])">Se acabó el pan de bono</button> <!-- Si la lista cambia, elegido se recalcula y vuelve al primero -->
+<button (click)="productos.set(['Almojábana', 'Mantecada'])">Se acabó el pan de bono</button>
 ```
 
 Al abrir dice «Elegido: Pan de bono»; con el primer botón, «Mantecada». Después de tocar también el segundo:
@@ -83,7 +83,7 @@ export class App {
   elegido = linkedSignal<string[], string>({
     source: this.productos, // source: el signal que, al cambiar, recalcula elegido
     computation: (lista, anterior) => // computation recibe la lista nueva y el valor anterior
-      anterior && lista.includes(anterior.value) ? anterior.value : lista[0], // Conserva la elección si el producto sigue en la lista; si no, toma el primero
+      anterior && lista.includes(anterior.value) ? anterior.value : lista[0],
   });
 }
 ```
@@ -188,7 +188,7 @@ export class App {
 ```html
 <p>{{ cliente() }} pide {{ cantidad() }}</p>
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
-<button (click)="cliente.set('Luis')">Cliente Luis</button> <!-- Cambiar el cliente también dispara el console.log del effect -->
+<button (click)="cliente.set('Luis')">Cliente Luis</button>
 ```
 
 Después de tocar «Uno más», «Cliente Luis» y otra vez «Uno más»:
@@ -275,7 +275,7 @@ export class App {
 
   constructor() {
     afterRenderEffect(() => { // afterRenderEffect corre después de dibujar, cuando el DOM ya refleja el signal
-      console.log(`${this.carrito().length} en el carrito, ${this.lista().nativeElement.children.length} en la lista`); // Aquí el número de <li> ya coincide con el del carrito
+      console.log(`${this.carrito().length} en el carrito, ${this.lista().nativeElement.children.length} en la lista`);
     });
   }
 
@@ -684,7 +684,7 @@ export class App {
 ```html
 <button (click)="id.set('pan-de-bono')">Pan de bono</button>
 <button (click)="id.set('mantecada')">Mantecada</button>
-<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p> <!-- Con id vacío el estado es idle: el resource no ha cargado nada -->
+<p>Estado: {{ producto.status() }} / cargando: {{ producto.isLoading() }}</p>
 @if (producto.hasValue()) {
   <p>{{ producto.value().nombre }}: {{ producto.value().precio }}</p>
 }
@@ -827,7 +827,6 @@ export class Carrito {
     this.items.update(lista => [...lista, nombre]);
   }
 
-  // Para vaciar se agrega un método: el carrito controla sus propios cambios
   vaciar() {
     this.items.set([]);
   }
@@ -895,7 +894,6 @@ interface Producto {
 export class App {
   id = signal('pan-de-bono');
 
-  // Mismo resource del tema 5; el error está en cómo lo lee la plantilla
   producto = resource({
     params: () => this.id(),
     loader: async ({ params }) => {
@@ -929,37 +927,7 @@ El nombre desapareció y la consola (F12) muestra `ERROR ResourceValueError: Res
 
 Primero `error()`; y `value()` solo cuando `hasValue()` es `true`.
 
-`src/app/app.ts`
-
-```ts
-import { Component, resource, signal } from '@angular/core';
-
-interface Producto {
-  nombre: string;
-  precio: number;
-  horneado: string;
-}
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-})
-export class App {
-  id = signal('pan-de-bono');
-
-  // Mismo resource; la plantilla corregida revisa error() antes de leer value()
-  producto = resource({
-    params: () => this.id(),
-    loader: async ({ params }) => {
-      const respuesta = await fetch(`/productos/${params}.json`);
-      if (!respuesta.ok) {
-        throw new Error('No existe ' + params);
-      }
-      return (await respuesta.json()) as Producto;
-    },
-  });
-}
-```
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 

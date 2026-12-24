@@ -29,6 +29,8 @@ Kubernetes agrega un quinto campo, **`status`**: el estado actual, que escribe e
 
 En el trabajo real casi nunca se crean Pods sueltos: se crean **Deployments** (capítulo 2) que los crean y los reemplazan. Un Pod suelto que muere **no vuelve**. Pero entender el Pod es imprescindible, porque es lo que vas a inspeccionar y depurar siempre.
 
+- **`metadata.labels`:** los demás objetos encuentran al Pod por sus etiquetas.
+
 #### Ejemplos
 
 ```animacion
@@ -36,8 +38,6 @@ km01-pod
 ```
 
 ![Captura real: kubectl apply crea el Pod aurora-web, get -o wide muestra su IP y su nodo, y jsonpath lee la imagen y la fase del status](./figures/m01-tema1-terminal.png)
-
-- **`metadata.labels`:** los demás objetos encuentran al Pod por sus etiquetas.
 
 **Ejemplo 1 · El manifiesto**
 

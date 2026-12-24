@@ -195,7 +195,7 @@ export class App {
 ```html
 <input [formField]="pedido.nombre" />
 <input type="number" [formField]="pedido.cantidad" />
-<select [formField]="pedido.producto"> <!-- [formField] también funciona con select -->
+<select [formField]="pedido.producto">
   <option>Pan de bono</option>
   <option>Almojábana</option>
 </select>
@@ -402,7 +402,6 @@ export const reglasCliente = schema<Cliente>((c) => {
 })
 export class App {
   modelo = signal<Cliente>({ nombre: '', correo: '' });
-  // Se pasan las reglas guardadas en lugar de escribirlas aquí
   registro = form(this.modelo, reglasCliente);
 }
 ```
@@ -461,7 +460,6 @@ import { Cliente, reglasCliente } from './reglas-cliente';
 })
 export class App {
   modelo = signal<Cliente>({ nombre: '', correo: '' });
-  // El componente solo importa y usa las reglas
   registro = form(this.modelo, reglasCliente);
 }
 ```

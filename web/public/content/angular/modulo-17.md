@@ -198,15 +198,7 @@ a17-with-interceptors
 
 El interceptor que creó `ng g interceptor auth` (tema 2), registrado en `app.config.ts`. `app.ts` y `app.html` quedan iguales que en el tema 1.
 
-`src/app/auth-interceptor.ts`
-
-```ts
-import { HttpInterceptorFn } from '@angular/common/http';
-
-export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  return next(req); // Todavía no hace nada; primero hay que registrarlo
-};
-```
+`src/app/auth-interceptor.ts` no cambia: déjalo como está.
 
 `src/app/app.config.ts`
 
@@ -516,7 +508,6 @@ export const registroInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     finalize(() => {
       const ms = Date.now() - inicio;
-      // Solo avisa cuando una petición tarda más de 1 segundo
       if (ms > 1000) {
         // console.warn: aparece resaltado en la consola
         console.warn(`Lenta: ${req.url} tardó ${ms} ms`);
@@ -611,7 +602,6 @@ export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     // catchError atrapa la respuesta de error antes de que llegue al componente
     catchError((error: HttpErrorResponse) => {
-      // 401: el servidor no acepta la sesión
       if (error.status === 401) {
         console.log('Tu sesión venció: vuelve a entrar');
       }
@@ -724,7 +714,6 @@ export class App {
 ```html
 <button (click)="verPedidos()">Ver pedidos</button>
 <p>{{ mensaje() }}</p>
-<!-- Muestra el aviso que dejó el interceptor de errores -->
 <p>{{ sesion.aviso() }}</p>
 ```
 
@@ -765,7 +754,6 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export const registroInterceptor: HttpInterceptorFn = (req, next) => {
-  // La ida va en el orden de la lista…
   console.log('1 registro: ida');
   return next(req).pipe(
     // …y la vuelta en orden inverso

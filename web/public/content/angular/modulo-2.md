@@ -286,7 +286,7 @@ class Carrito { // Una clase agrupa datos (items) y acciones (agregar)
   }
 }
 
-const carrito = new Carrito(); // new crea un carrito a partir de la clase
+const carrito = new Carrito();
 carrito.agregar('Pan de bono');
 carrito.agregar('Almojábana');
 console.log(carrito.items);
@@ -307,7 +307,7 @@ La lista ahora es `private`, y desde afuera se intenta agregar directo a ella.
 
 ```ts
 class Carrito {
-  private items: string[] = []; // private: solo los métodos de la clase pueden tocar items
+  private items: string[] = [];
 
   agregar(producto: string) {
     this.items.push(producto);
@@ -370,13 +370,13 @@ $ node ejemplo.ts
 
 Un **genérico** es un tipo que se escoge al usar la función o la clase, escrito entre `< >`, por costumbre `T`. Así una misma función sirve para números, textos o productos sin perder el tipo. Angular lo usa en `signal<T>`, `input<T>` y `httpResource<T>`.
 
+- **Retorno `T`:** devuelve el mismo tipo que entró.
+
 #### Ejemplos
 
 ```animacion
 ts-genericos
 ```
-
-- **Retorno `T`:** devuelve el mismo tipo que entró.
 
 **Ejemplo 1 · Una función genérica**
 
@@ -425,7 +425,7 @@ Una caja que guarda cosas de un solo tipo, elegido al crearla.
 `ejemplo.ts`
 
 ```ts
-class Caja<T> { // Clase genérica: la caja guarda elementos de un tipo que se elige al crearla
+class Caja<T> {
   private items: T[] = [];
 
   agregar(item: T) {
@@ -437,7 +437,7 @@ class Caja<T> { // Clase genérica: la caja guarda elementos de un tipo que se e
   }
 }
 
-const caja = new Caja<string>(); // <string>: esta caja solo acepta textos
+const caja = new Caja<string>();
 caja.agregar('Pan de bono');
 caja.agregar('Mantecada');
 console.log(caja.cantidad());
@@ -585,7 +585,7 @@ Un decorador que recibe un objeto con el selector, igual que `@Component({ selec
 `ejemplo.ts`
 
 ```ts
-function componente(config: { selector: string }) { // Fábrica de decoradores: recibe configuración y devuelve el decorador
+function componente(config: { selector: string }) {
   return (clase: Function, contexto: ClassDecoratorContext) => {
     console.log(`${String(contexto.name)} se dibuja en <${config.selector}>`);
   };

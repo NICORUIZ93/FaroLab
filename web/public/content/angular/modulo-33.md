@@ -114,7 +114,6 @@ import { App } from './app.ts';
 
 test('ver lo que recibe el teléfono', async () => {
   await render(App);
-  // debug imprime el árbol nativo que recibiría el teléfono
   screen.debug();
 });
 ```
@@ -168,7 +167,6 @@ import { Pressable, Text, View } from '@ng-native/components';
   selector: 'app-root',
   // Componentes nativos: se importan como cualquier componente de Angular
   imports: [Pressable, Text, View],
-  // view es la caja, text el texto y pressable lo que se toca; (press) es el clic del teléfono
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>
@@ -576,7 +574,6 @@ import { App } from './app.ts';
 
 test('el botón se llama «Agregar pan de bono»', async () => {
   await render(App);
-  // Busca el botón por el nombre que oiría el lector
   await userEvent.setup().press(screen.getByRole('button', { name: 'Agregar pan de bono' }));
   expect(screen.getByText('Panes de bono: 1')).toBeTruthy();
   screen.debug();
@@ -679,7 +676,6 @@ import { Pressable, Text, View } from '@ng-native/components';
 @Component({
   selector: 'app-root',
   imports: [Pressable, Text, View],
-  // La panadería del tema 3, la que la prueba vieja no conoce
   template: `
     <view class="body">
       <text class="title">Panadería La Espiga</text>
@@ -710,7 +706,6 @@ import { render, screen, userEvent } from '@ng-native/testing';
 import { expect, test } from 'vitest';
 import { App } from './app.ts';
 
-// Prueba de la plantilla: busca textos que ya no existen
 test('counts taps', async () => {
   await render(App);
 
@@ -751,7 +746,6 @@ import { App } from './app.ts';
 test('cuenta los pedidos', async () => {
   await render(App);
 
-  // Sin accessibilityLabel, el nombre del botón es su texto
   await userEvent.setup().press(screen.getByRole('button', { name: 'Pedidos: 0' }));
 
   expect(screen.getByText('Pedidos: 1')).toBeTruthy();

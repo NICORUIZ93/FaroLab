@@ -196,7 +196,6 @@ import { Component } from '@angular/core';
   selector: 'app-datos',
   template: '<h1>Ana Gómez, Bogotá</h1>',
 })
-// Otra página del mismo grupo
 export class Datos {}
 ```
 
@@ -383,7 +382,6 @@ export class Entrar {
   private router = inject(Router);
 
   entrar() {
-    // Activa la sesión y vuelve a la página protegida
     this.sesion.activa.set(true);
     this.router.navigateByUrl('/cuenta');
   }
@@ -466,7 +464,6 @@ import { Component, signal } from '@angular/core';
   `,
 })
 export class Pedido {
-  // Se vuelve true al escribir en la nota y false al guardar
   sinGuardar = signal(false);
 }
 ```
@@ -505,7 +502,6 @@ export const routes: Routes = [
 
 ```html
 <nav>
-  <!-- Ir a Inicio con cambios sin guardar dispara la pregunta -->
   <a routerLink="/">Inicio</a>
   <a routerLink="/pedido">Tu pedido</a>
 </nav>
@@ -637,7 +633,6 @@ export class App {
 <nav>
   <a routerLink="/">Inicio</a>
   <a routerLink="/admin">Admin</a>
-  <!-- Activar admin hace que /admin vuelva a coincidir -->
   <button (click)="sesion.admin.set(true)">Soy admin</button>
 </nav>
 <router-outlet />
@@ -733,7 +728,6 @@ import { Producto } from '../producto-resolver';
   template: '<h1>{{ producto().nombre }}: {{ producto().precio }}</h1>',
 })
 export class Detalle {
-  // El producto llega ya cargado por el resolver, como input
   producto = input.required<Producto>();
 }
 ```
@@ -773,7 +767,7 @@ export const routes: Routes = [
   {
     path: 'productos/:id',
     loadComponent: () => import('./detalle/detalle').then(m => m.Detalle),
-    resolve: { producto: productoResolver }, // resolve: el router espera a que productoResolver termine antes de mostrar el detalle
+    resolve: { producto: productoResolver },
   },
 ];
 ```
@@ -962,7 +956,6 @@ import { Component } from '@angular/core';
   selector: 'app-productos',
   template: '<h1>Productos</h1>',
 })
-// Este componente se cargará solo cuando alguien entre a /productos
 export class Productos {}
 ```
 

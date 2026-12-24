@@ -156,13 +156,13 @@ Dentro de `${ }` cabe una cuenta: `cantidad * precio` se calcula antes de armar 
 
 Una **función** guarda unos pasos con nombre para usarlos muchas veces; recibe **parámetros** (los datos que le pasas) y devuelve un resultado. La **función flecha** es la forma corta: `(parámetros) => resultado`. En Angular aparece en casi todos los archivos.
 
+- **Retorno implícito:** si el cuerpo es una sola expresión, se devuelve sin `return`.
+
 #### Ejemplos
 
 ```animacion
 js-arrow
 ```
-
-- **Retorno implícito:** si el cuerpo es una sola expresión, se devuelve sin `return`.
 
 **Ejemplo 1 · Una función flecha de una línea**
 
@@ -211,8 +211,8 @@ Un saludo que funciona aunque no le pases el nombre.
 `ejemplo.js`
 
 ```js
-const saludar = (nombre = 'invitado') => `Hola, ${nombre}`; // Parámetro con valor por defecto: si no llega un nombre, usa 'invitado'
-console.log(saludar()); // Sin argumento, toma el valor por defecto
+const saludar = (nombre = 'invitado') => `Hola, ${nombre}`;
+console.log(saludar());
 console.log(saludar('Ana'));
 ```
 
@@ -277,7 +277,7 @@ const productos = [
   { nombre: 'Mantecada', precio: 3000 },
 ];
 console.log(productos.filter(p => p.precio < 2800)); // filter devuelve un arreglo nuevo con todos los que cumplen la condición
-console.log(productos.find(p => p.precio > 2800)); // find devuelve solo el primero que cumple (o undefined si ninguno)
+console.log(productos.find(p => p.precio > 2800));
 ```
 
 ```salida
@@ -326,13 +326,13 @@ $ node ejemplo.js
 
 **Destructuring** (desestructuración) saca valores de un objeto o de un arreglo y los guarda en variables, en una sola línea. Con objetos se usan llaves y el nombre de cada dato; con arreglos, corchetes y la posición.
 
+- **Renombrar (`nombre: titulo`):** guarda el valor con otro nombre de variable.
+
 #### Ejemplos
 
 ```animacion
 js-destructuring
 ```
-
-- **Renombrar (`nombre: titulo`):** guarda el valor con otro nombre de variable.
 
 **Ejemplo 1 · Sacar dos datos de un objeto**
 
@@ -361,7 +361,7 @@ Un producto que no trae precio.
 
 ```js
 const producto = { nombre: 'Almojábana' };
-const { nombre: titulo, precio = 0 } = producto; // Renombra nombre a titulo y da precio = 0 porque el objeto no trae precio
+const { nombre: titulo, precio = 0 } = producto;
 console.log(titulo, precio);
 ```
 
@@ -438,7 +438,7 @@ El mismo producto con otro precio, sin tocar el original.
 
 ```js
 const producto = { nombre: 'Pan de bono', precio: 2500 };
-const masCaro = { ...producto, precio: 2700 }; // Copia el objeto y reemplaza solo el precio; producto queda intacto
+const masCaro = { ...producto, precio: 2700 };
 console.log(producto);
 console.log(masCaro);
 ```
@@ -458,7 +458,7 @@ Sacar el primer producto y juntar los demás en otra lista.
 `ejemplo.js`
 
 ```js
-const [primero, ...resto] = ['Pan de bono', 'Almojábana', 'Mantecada']; // Rest (...resto) junta en un arreglo todo lo que sobra después del primero
+const [primero, ...resto] = ['Pan de bono', 'Almojábana', 'Mantecada'];
 console.log(primero);
 console.log(resto);
 ```
@@ -748,7 +748,6 @@ const atender = async () => {
   try {
     const mensaje = await pedirPan();
     console.log(mensaje);
-  // Si la promesa se rechaza, el flujo salta aquí
   } catch (error) {
     console.log('Falló:', error.message);
   }

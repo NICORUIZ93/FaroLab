@@ -187,6 +187,8 @@ La verdadera demostración de modularidad ocurre cuando compilas y empaquetas un
 
 Al relanzar exactamente el mismo comando `java --module-path mods_all --module aurora.app/...`, la JVM detecta ambos proveedores, ordena por nombre (`NAVIDAD-100` y `VIP-15%`) y encadena automáticamente sus reglas sobre el precio base.
 
+- **Encadenar `actual = regla.aplicar(actual)`:** acumula descuentos sucesivos en cadena limpia.
+
 #### Ejemplos
 
 ```animacion
@@ -200,8 +202,6 @@ flowchart LR
   Add["Copiar aurora-plugin-navidad.jar SIN recompilar"] --> Carp2["mods_all/ (2 plugins JAR)"]
   Carp2 -->|"2000 -> -100 -> VIP-15%"| P2["1615 centavos"]
 ```
-
-- **Encadenar `actual = regla.aplicar(actual)`:** acumula descuentos sucesivos en cadena limpia.
 
 ```bash
 # Compilamos SOLO el nuevo plugin y lo agregamos junto a los JARs ya compilados

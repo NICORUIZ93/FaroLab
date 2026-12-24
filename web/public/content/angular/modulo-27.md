@@ -59,7 +59,7 @@ import { ListaOfertas } from './features/ofertas/lista-ofertas/lista-ofertas';
 
 @Component({
   selector: 'app-root',
-  imports: [ListaOfertas], // La ruta del import ya dice dónde vive el componente: features/ofertas
+  imports: [ListaOfertas],
   templateUrl: './app.html',
 })
 export class App {}
@@ -115,7 +115,7 @@ import { CarritoService } from './core/carrito.service';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = inject(CarritoService); // CarritoService vive en core/: existe una sola vez para toda la app
+  carrito = inject(CarritoService);
 }
 ```
 
@@ -188,7 +188,7 @@ import { TarjetaProducto } from './shared/tarjeta-producto';
 
 @Component({
   selector: 'app-root',
-  imports: [TarjetaProducto], // App importa la tarjeta de shared/ y le conecta el carrito de core/
+  imports: [TarjetaProducto],
   templateUrl: './app.html',
 })
 export class App {
@@ -260,7 +260,6 @@ import { Component } from '@angular/core';
     </ul>
   `,
 })
-// Página de la feature catálogo; vive en features/catalogo/
 export class ListaProductos {}
 ```
 
@@ -309,7 +308,6 @@ export class App {}
 ```html
 <h1>Panadería La Espiga</h1>
 <a routerLink="/catalogo">Ver catálogo</a>
-<!-- Aquí se dibujan las páginas de la feature catálogo -->
 <router-outlet />
 ```
 
@@ -379,7 +377,6 @@ import { ListaProductos } from './lista-productos';
 
 export const CATALOGO_ROUTES: Routes = [
   { path: '', component: ListaProductos },
-  // Ruta hija de la feature: /catalogo/2
   { path: ':id', component: DetalleProducto },
 ];
 ```
@@ -537,7 +534,6 @@ import { TarjetaProducto } from '../../shared/tarjeta-producto';
 
 @Component({
   selector: 'app-resumen-pedido',
-  // La feature pedido ya no depende de la feature catálogo
   imports: [TarjetaProducto],
   template: `
     <h2>Tu pedido</h2>
@@ -715,7 +711,6 @@ import { PedidoService } from './core/pedido.service';
   templateUrl: './app.html',
 })
 export class App {
-  // La página queda en blanco: los dos servicios se piden entre sí
   pedido = inject(PedidoService);
 }
 ```
@@ -897,7 +892,6 @@ import { PrecioPipe } from './shared/precio-pipe';
 
 @Component({
   selector: 'app-root',
-  // El formato pasa a un pipe reutilizable de shared/
   imports: [PrecioPipe],
   templateUrl: './app.html',
 })

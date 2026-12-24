@@ -96,13 +96,13 @@ Cada `✓` es una prueba que pasó: archivo, grupo y nombre. En el resto del cap
 
 Una prueba tiene tres palabras clave. **describe** agrupa pruebas bajo un nombre, por ejemplo el de la pieza que pruebas. **it** es una prueba, y su nombre dice qué debería pasar. **expect** hace la revisión: `expect(resultado).toBe(4700)` significa «espero que el resultado sea 4700». Si no lo es, la prueba falla y Vitest dice qué esperaba y qué recibió.
 
+- **`expect(…).toBe(…)`:** compara valores simples (el mismo objeto).
+
 #### Ejemplos
 
 ```animacion
 a22-describe
 ```
-
-- **`expect(…).toBe(…)`:** compara valores simples (el mismo objeto).
 
 **Ejemplo 1 · La prueba más pequeña**
 
@@ -395,7 +395,6 @@ export class App {
 ```html
 <button (click)="carrito.agregar({ nombre: 'Pan de bono', precio: 2500 })">Agregar pan de bono</button>
 <p>Productos: {{ carrito.items().length }}</p>
-<!-- Texto que las pruebas buscan en la página -->
 <p>Total: {{ carrito.total() }}</p>
 ```
 
@@ -549,7 +548,7 @@ $ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
 import { fireEvent, render, screen } from '@testing-library/angular';
 import { App } from './app';
 
-describe('App con Testing Library', () => { // findByText (abajo) espera a que aparezca el texto
+describe('App con Testing Library', () => {
   it('agrega un pan de bono', async () => {
     await render(App);
     fireEvent.click(screen.getByRole('button', { name: 'Agregar pan de bono' })); // getByRole busca el botón por su nombre accesible, como lo haría un lector de pantalla
@@ -835,7 +834,7 @@ describe('Catalogo', () => {
 
   afterEach(() => http.verify());
 
-  it('pide /api/productos y entrega lo que responde el servidor', () => { // verify falla si quedó alguna petición sin responder
+  it('pide /api/productos y entrega lo que responde el servidor', () => {
     let recibidos: Producto[] = [];
     TestBed.inject(Catalogo).productos().subscribe((lista) => (recibidos = lista));
     http.expectOne('/api/productos').flush([{ nombre: 'Mantecada', precio: 3000 }]);
@@ -885,13 +884,13 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 
 `httpResource` usa `HttpClient` por dentro, así que se prueba con el mismo servidor de mentira. La diferencia es el momento: `httpResource` no pide apenas se crea, sino cuando Angular revisa los cambios. **TestBed.tick()** hace esa revisión en la prueba; luego se responde con `flush` y se espera con `whenStable()` para leer `value()`.
 
+- **`expectOne(…).flush(datos)`:** responde la petición de mentira.
+
 #### Ejemplos
 
 ```animacion
 a22-http-resource
 ```
-
-- **`expectOne(…).flush(datos)`:** responde la petición de mentira.
 
 **Ejemplo 1 · Probar un httpResource**
 
@@ -1033,7 +1032,7 @@ import { App } from './app';
 describe('App', () => {
   it('al tocar el botón el total sube a 2500', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable(); // Error a propósito: falta esperar a que se dibuje después del clic
+    await fixture.whenStable();
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
     expect(pagina.textContent).toContain('Total: 2500');

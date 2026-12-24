@@ -23,6 +23,9 @@ Tú solo creas el Deployment; nunca creas ReplicaSets a mano. Cada objeto guarda
 
 Los nombres lo delatan: el Deployment `aurora-web` crea el ReplicaSet `aurora-web-<hash de la plantilla>`, que crea los Pods `aurora-web-<hash>-<sufijo>`.
 
+- **`spec.replicas`:** cuántas copias deben existir siempre.
+- **`spec.selector`:** qué Pods pertenecen a este Deployment.
+
 #### Ejemplos
 
 ```animacion
@@ -30,9 +33,6 @@ km02-replicaset
 ```
 
 ![Captura real: el Deployment aurora-web con 4 réplicas, su ReplicaSet con el hash de la plantilla y los cuatro Pods con ownerReferences apuntando al ReplicaSet](./figures/m02-tema1-terminal.png)
-
-- **`spec.replicas`:** cuántas copias deben existir siempre.
-- **`spec.selector`:** qué Pods pertenecen a este Deployment.
 
 **Ejemplo 1 · El Deployment**
 

@@ -321,6 +321,8 @@ El patrón recomendado es **denegar todo por defecto** en el namespace y abrir c
 
 Las NetworkPolicies las aplica el **plugin de red** (CNI) del clúster: k3s trae un controlador que las cumple; algunos plugins de red sencillos las ignoran sin avisar.
 
+- **`from.podSelector`:** abre el camino solo a ciertos Pods.
+
 #### Ejemplos
 
 ```animacion
@@ -328,8 +330,6 @@ km13-entrada
 ```
 
 ![Captura real: con la política de denegar todo, ni el frontend ni el intruso llegan a la web; al permitir la entrada desde rol=frontend en el puerto 8080, el frontend responde y el intruso sigue rechazado](./figures/m13-tema3-terminal.png)
-
-- **`from.podSelector`:** abre el camino solo a ciertos Pods.
 
 **Ejemplo 1 · Dos clientes y una web abierta**
 

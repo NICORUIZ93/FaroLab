@@ -253,7 +253,6 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // Lista de textos; @for crea un <li> por cada pan
   panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
 }
 ```
@@ -369,7 +368,7 @@ export class App {
 ```html
 <ul>
   @for (pan of panes(); track pan) {
-    <li>{{ $index + 1 }}. {{ pan }}</li> <!-- $index empieza en 0; por eso se le suma 1 al mostrarlo -->
+    <li>{{ $index + 1 }}. {{ pan }}</li>
   }
 </ul>
 ```
@@ -424,7 +423,7 @@ Cada fila dice si su posición es par y cuántos hay en total.
 ```html
 <ul>
   @for (pan of panes(); track pan; let i = $index) { <!-- let i = $index da otro nombre a la variable implícita -->
-    <li>{{ i }} de {{ $count }}: {{ pan }} ({{ $even ? 'par' : 'impar' }})</li> <!-- $count es el total de elementos y $even indica si la posición es par -->
+    <li>{{ i }} de {{ $count }}: {{ pan }} ({{ $even ? 'par' : 'impar' }})</li>
   }
 </ul>
 ```
@@ -605,7 +604,7 @@ Dos botones cambian el estado; uno de ellos no tiene `@case`.
   }
 }
 <button (click)="estado.set('recibido')">Recibido</button>
-<button (click)="estado.set('perdido')">Perdido</button> <!-- «perdido» no tiene @case: cae en @default -->
+<button (click)="estado.set('perdido')">Perdido</button>
 ```
 
 ```resultado
@@ -625,7 +624,7 @@ Escribimos `@case horneando`, sin paréntesis ni comillas.
 `src/app/app.html`
 
 ```html
-@switch (estado()) { <!-- Error a propósito: al valor del @case le faltan paréntesis y comillas -->
+@switch (estado()) {
   @case horneando {
     <p>Lo estamos horneando</p>
   }

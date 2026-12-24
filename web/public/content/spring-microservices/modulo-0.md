@@ -337,7 +337,6 @@ El contexto de conductores conoce la placa y si está disponible; el de pedidos 
 `Lenguaje.java`
 
 ```java
-// La misma palabra, dos significados: "estado" en cada contexto.
 enum EstadoPedido { CREADO, ASIGNADO, ENTREGADO }
 
 enum EstadoConductor { DISPONIBLE, EN_RUTA, DESCANSANDO }

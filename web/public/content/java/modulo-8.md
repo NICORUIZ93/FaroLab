@@ -74,6 +74,8 @@ Nunca construyas sentencias SQL concatenando cadenas que llegan del usuario (`".
 
 Un **`PreparedStatement`** envía primero la plantilla SQL compilada con marcadores posicionales **`?`** (`SELECT ... WHERE sku = ?`) y después vincula los parámetros tipados (`ps.setString(1, entrada)`). El motor de base de datos trata el parámetro estrictamente como un valor literal, nunca como código SQL ejecutable, neutralizando el ataque por diseño.
 
+- **`executeQuery()` vs `executeUpdate()`:** `SELECT` devuelve cursor `ResultSet`; `INSERT/UPDATE/DELETE` devuelve conteo de filas.
+
 #### Ejemplos
 
 ```animacion
@@ -88,8 +90,6 @@ flowchart LR
   Stmt --> Leak["Ejecuta OR '1'='1' -> expone filas=2"]
   Prep --> Safe["Busca SKU literal -> encontrado=false"]
 ```
-
-- **`executeQuery()` vs `executeUpdate()`:** `SELECT` devuelve cursor `ResultSet`; `INSERT/UPDATE/DELETE` devuelve conteo de filas.
 
 **Comparación real incluida en `DemoJdbcTienda.java`:**
 

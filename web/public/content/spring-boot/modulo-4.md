@@ -1382,7 +1382,6 @@ public class Pedido {
 
     // @ManyToOne es EAGER por defecto; LAZY evita cargar el conductor cuando no se necesita
     @ManyToOne(fetch = FetchType.LAZY)
-    // Define la columna FK de la tabla pedidos que apunta al conductor asignado
     @JoinColumn(name = "conductor_id")
     private Conductor conductor;
 
@@ -1521,7 +1520,6 @@ public class PedidoService {
         Pedido pedido = buscarEntidad(id);
         Conductor conductor = conductores.findById(conductorId)
                 .orElseThrow(() -> new IllegalArgumentException("No existe el conductor " + conductorId));
-        // Dirty checking persiste el cambio al cerrar la transacción sin llamar a save()
         pedido.asignar(conductor);
         return PedidoRespuesta.desde(pedido);
     }
@@ -1924,7 +1922,6 @@ public interface ConductorRepository extends JpaRepository<Conductor, Long> {
     List<Conductor> findAllByOrderByIdAsc();
 
     // distinct deduplica referencias de Conductor cuando el JOIN devuelve varias filas por sus pedidos
-    // left join fetch conserva conductores sin pedidos y evita las consultas N+1
     @Query("select distinct c from Conductor c left join fetch c.pedidos order by c.id")
     List<Conductor> listarConPedidos();
 }

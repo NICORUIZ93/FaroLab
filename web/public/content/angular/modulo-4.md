@@ -393,7 +393,6 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  // Se cambió el selector: ahora la etiqueta es <app-producto>
   selector: 'app-producto',
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
@@ -458,20 +457,7 @@ import { Component } from '@angular/core';
 export class TarjetaProducto {}
 ```
 
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
-
-@Component({ // El import no cambia: se importa la clase, no el selector
-  imports: [TarjetaProducto],
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
-})
-export class App {}
-```
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 

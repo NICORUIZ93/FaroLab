@@ -16,13 +16,13 @@
 
 **SLF4J** (Simple Logging Facade for Java) es la **fachada** estándar: tu código programa contra `Logger` y en el arranque eliges la implementación real (aquí **Logback**). Cada mensaje lleva un **nivel**: `error` (algo se rompió), `warn` (algo sospechoso), `info` (hitos del negocio), `debug` (detalle para diagnosticar). El nivel raíz configurado decide qué se imprime: con nivel `INFO`, los `debug` se descartan **sin tocar el código**. Además se usa la forma con `{}`: `log.info("monto={}", monto)` solo construye el texto si ese nivel está activo.
 
+- **`LoggerFactory.getLogger("pedidos")`:** obtiene el logger de la fachada SLF4J.
+
 #### Ejemplos
 
 ```animacion
 j15-slf4j-niveles
 ```
-
-- **`LoggerFactory.getLogger("pedidos")`:** obtiene el logger de la fachada SLF4J.
 
 **Ejecución real con Logback (nivel raíz = INFO):**
 

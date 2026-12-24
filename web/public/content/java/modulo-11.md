@@ -16,6 +16,8 @@ Java estándar incluye desde Java 11 un cliente HTTP moderno no bloqueante y com
 
 En su lugar, construye **un único `HttpClient` reutilizable** (cerrándolo al finalizar con `try-with-resources`, disponible desde Java 21) y fija **dos timeouts obligatorios**: `connectTimeout(...)` al construir el cliente (cuánto espera el *handshake* TCP) y `.timeout(...)` en cada `HttpRequest` (cuánto espera la respuesta HTTP completa antes de lanzar `HttpTimeoutException`).
 
+- **`try (HttpClient client = HttpClient.newBuilder()..)`:** reutiliza sockets y selectores y los cierra limpiamente al salir.
+
 #### Ejemplos
 
 ```animacion
@@ -32,8 +34,6 @@ flowchart LR
   Req1 -->|"200 OK"| Json["JSON CAF-001"]
   ReqL -->|"Servidor tarda 600 ms"| Tout["HttpTimeoutException controlada"]
 ```
-
-- **`try (HttpClient client = HttpClient.newBuilder()..)`:** reutiliza sockets y selectores y los cierra limpiamente al salir.
 
 **Bloque de timeout controlado frente a `/api/lento` (600 ms):**
 

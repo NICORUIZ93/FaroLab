@@ -160,7 +160,6 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
-// Arranca la app: crea el componente App con la configuración de app.config.ts
 bootstrapApplication(App, appConfig)
   // Si algo falla al arrancar, el error se ve en la consola del navegador
   .catch((err) => console.error(err));
@@ -219,7 +218,6 @@ El texto de la pestaña del navegador sale de `index.html`, no de Angular.
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Lo que dice <title> es el texto de la pestaña del navegador -->
   <title>Panadería La Espiga</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -250,7 +248,6 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet],
-  // Error a propósito: el selector ya no coincide con <app-root> de index.html y la página queda en blanco
   selector: 'app-tienda',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -319,18 +316,15 @@ export const appConfig: ApplicationConfig = {
 
 ```ts
 import { Component } from '@angular/core';
-// CurrencyPipe da formato de moneda con el pipe | currency
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  // El pipe se importa en el componente que lo usa en su plantilla
   imports: [CurrencyPipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  // Dato que la plantilla muestra con formato de moneda
   precio = 2500;
 }
 ```
@@ -593,12 +587,10 @@ import { BrowserModule } from '@angular/platform-browser';
 import { App } from './app';
 import { Saludo } from './saludo/saludo';
 
-// Forma antigua (NgModule): se muestra para reconocerla en proyectos heredados
 @NgModule({
   // declarations: los componentes que pertenecen a este módulo
   declarations: [App, Saludo],
   imports: [BrowserModule],
-  // bootstrap: el componente con el que arranca la app
   bootstrap: [App],
 })
 export class AppModule {}
@@ -615,7 +607,6 @@ export class AppModule {}
 import { platformBrowser } from '@angular/platform-browser';
 import { AppModule } from './app/app.module';
 
-// Arranque antiguo: se arranca un módulo en vez de un componente
 platformBrowser().bootstrapModule(AppModule)
   .catch((err) => console.error(err));
 ```
@@ -646,7 +637,6 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-saludo',
-  // También declarado en el módulo; en proyectos nuevos se usan componentes standalone
   standalone: false,
   styleUrl: './saludo.css',
   templateUrl: './saludo.html',

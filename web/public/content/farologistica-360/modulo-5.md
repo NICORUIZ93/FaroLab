@@ -23,6 +23,8 @@ En Spring Boot, `AwsLocalConfiguration` configura `S3Client` con `.pathStyleAcce
 - **Cola SQS y DLQ (Dead-Letter Queue):** cola de mensajes asíncronos; si un mensaje falla `maxReceiveCount: 5` veces, SQS lo mueve a la DLQ para investigarlo sin frenar el sistema.
 - **Path-style access:** usa `http://floci:4566/<bucket>/<clave>` en lugar de `<bucket>.floci:4566`, obligatorio en emuladores locales.
 
+- **`validarTipoReal()` (bytes mágicos):** verifica que el archivo sea realmente PNG/JPEG y no un archivo renombrado.
+
 #### Ejemplos
 
 **Recorrido interactivo — validación binaria, S3 en Floci, Outbox y Worker SQS:**
@@ -38,8 +40,6 @@ paso: Sube la imagen al bucket S3 local de Floci y guarda evidencia + fila Outbo
 paso: EventoOutboxPublisher publica en SQS los eventos pendientes sin perder ninguno aunque la cola caiga temporalmente.
 paso: WorkerEvidencia valida el objeto con s3.headObject() y actualiza el estado final a PROCESADA (o envía a DLQ tras 5 fallos).
 ```
-
-- **`validarTipoReal()` (bytes mágicos):** verifica que el archivo sea realmente PNG/JPEG y no un archivo renombrado.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%

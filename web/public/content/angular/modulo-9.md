@@ -39,7 +39,6 @@ import { Component, OnInit, input } from '@angular/core';
   selector: 'app-producto',
   templateUrl: './producto.html',
 })
-// implements OnInit obliga a escribir ngOnInit sin errores de nombre
 export class Producto implements OnInit {
   nombre = input.required<string>();
 
@@ -153,7 +152,6 @@ import { Component, OnDestroy } from '@angular/core';
   templateUrl: './oferta.html',
 })
 export class Oferta implements OnDestroy {
-  // ngOnDestroy corre justo antes de quitar el componente de la página
   ngOnDestroy() {
     console.log('Oferta cerrada');
   }
@@ -732,7 +730,7 @@ Se agrega `on timer(3s)`, separado con punto y coma.
 
 ```html
 <h1>Panadería La Espiga</h1>
-@defer (on interaction; on timer(3s)) { <!-- Varios disparadores: gana el primero que ocurra (clic o 3 segundos) -->
+@defer (on interaction; on timer(3s)) {
   <app-comentarios />
 } @placeholder {
   <button>Ver comentarios</button>

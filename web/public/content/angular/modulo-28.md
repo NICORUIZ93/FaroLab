@@ -109,7 +109,7 @@ export class App {
 
 ```html
 <h1>Catálogo completo</h1>
-<cdk-virtual-scroll-viewport itemSize="40" class="lista"> <!-- itemSize: alto fijo de cada fila en píxeles; con él calcula cuáles se ven -->
+<cdk-virtual-scroll-viewport itemSize="40" class="lista">
   <div *cdkVirtualFor="let p of productos" class="fila">{{ p.nombre }}: {{ p.precio }}</div> <!-- Solo existen en la página las filas visibles más un pequeño margen -->
 </cdk-virtual-scroll-viewport>
 ```
@@ -309,7 +309,7 @@ export class App {}
 
 ```html
 <h1>Catálogo completo</h1> <!-- El título se ve de inmediato -->
-@defer (on idle) { <!-- on idle: carga cuando el navegador queda libre después de abrir la página -->
+@defer (on idle) {
   <app-catalogo-completo />
 } @placeholder {
   <p>Cargando catálogo…</p>
@@ -513,13 +513,13 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 
 **Angular DevTools** es una extensión de Chrome y Firefox que muestra el árbol de componentes y graba la detección de cambios; necesita un navegador con pantalla y una persona que haga clic, así que aquí no se pudo ejecutar. En su lugar medimos con un **script**: **Playwright** (capítulo de pruebas de extremo a extremo) abre Chrome, carga la página y le pide al navegador los mismos números del panel **Performance** de F12: cuántos elementos hay y cuánto tardó.
 
+- **Comparar antes y después:** el número decide, no la intuición.
+
 #### Ejemplos
 
 ```animacion
 a28-medir-navegador
 ```
-
-- **Comparar antes y después:** el número decide, no la intuición.
 
 **Ejemplo 1 · Medir la lista con @for**
 
@@ -583,13 +583,13 @@ De 30 040 elementos a 77, y el tiempo de calcular posiciones (layout) bajó de 8
 
 Cada mejora tiene un precio, y `ng build` lo muestra en kilobytes. Mide antes y después de cada cambio, con el mismo comando, y compara la fila `Initial total`. La opción `--stats-json` guarda además el archivo `browser-stats.json` con el detalle de qué código entró en cada archivo, para cuando no sepas de dónde salió el peso.
 
+- **`Estimated transfer size`:** lo que de verdad viaja por la red.
+
 #### Ejemplos
 
 ```animacion
 a28-medir
 ```
-
-- **`Estimated transfer size`:** lo que de verdad viaja por la red.
 
 **Ejemplo 1 · El precio de la lista virtual**
 
@@ -690,19 +690,7 @@ La lista virtual del tema 1 importando solo dos piezas. `app.html` y `app.css` v
 </cdk-virtual-scroll-viewport>
 ```
 
-`src/app/app.css`
-
-```css
-.lista {
-  /* El viewport necesita un alto propio para saber cuántas filas caben */
-  height: 400px;
-}
-
-.fila {
-  /* Debe coincidir con itemSize */
-  height: 40px;
-}
-```
+`src/app/app.css` no cambia: déjalo como está.
 
 `src/app/app.ts`
 

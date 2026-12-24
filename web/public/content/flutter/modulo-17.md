@@ -16,6 +16,8 @@ Antes de solicitar anuncios personalizados debes resolver el consentimiento lega
 
 Durante el desarrollo, cargar o pulsar tu ID real de AdMob genera **tráfico inválido** y puede suspender tu cuenta permanentemente. Centralizar **`ConfigAnuncios.bannerUnitId`** con `kDebugMode` garantiza que Debug use siempre el ID oficial de prueba de Google.
 
+- **`consentimientoUmpAceptado`:** exige resolución de privacidad antes de solicitar cualquier anuncio.
+
 #### Ejemplos
 
 ```animacion
@@ -30,8 +32,6 @@ flowchart LR
   UMP -->|"Aceptado"| ID["ConfigAnuncios.bannerUnitId (Test en Debug)"]
   ID --> Box["ContenedorBannerSeguro (50 dp fijos)"]
 ```
-
-- **`consentimientoUmpAceptado`:** exige resolución de privacidad antes de solicitar cualquier anuncio.
 
 **Selección segura de unidad publicitaria en `lib/features/anuncios/config_anuncios.dart`:**
 

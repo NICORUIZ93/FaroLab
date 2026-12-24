@@ -464,7 +464,6 @@ public class SeguridadConfig {
                         .requestMatchers("/hola").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(withDefaults())
-                // Seguro desactivarlo solo porque la API no usa cookies de sesión que el navegador envíe solo
                 .csrf(csrf -> csrf.disable())
                 // Evita crear JSESSIONID; cada petición debe traer sus credenciales explícitas
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

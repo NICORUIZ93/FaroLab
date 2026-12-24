@@ -16,6 +16,8 @@ En móvil no existe un único evento para notificaciones Push. El sistema operat
 
 Cuando la app está abierta en pantalla, ni Android ni iOS dibujan el banner superior automáticamente: tu app debe interceptar `FirebaseMessaging.onMessage` y mostrar una alerta local si corresponde.
 
+- **`@pragma('vm:entry-point')`:** protege el handler background contra *tree-shaking* en release AOT.
+
 #### Ejemplos
 
 ```animacion
@@ -33,8 +35,6 @@ flowchart TD
   Open --> Valid
   Local --> Valid
 ```
-
-- **`@pragma('vm:entry-point')`:** protege el handler background contra *tree-shaking* en release AOT.
 
 **Contrato de arranque FCM en el Composition Root:**
 

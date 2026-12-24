@@ -270,6 +270,8 @@ Dos detalles que importan:
 - Dentro de Lambda, el código llega a Floci (y en AWS real, a DynamoDB) **sin que le pases claves**: la función usa el **rol** con el que se ejecuta. Floci además le entrega la dirección de su endpoint en una variable de entorno, así que `boto3` (la biblioteca de AWS para Python, ya incluida en Lambda) funciona sin configurar nada.
 - DynamoDB devuelve los números como `Decimal`; hay que convertirlos para poder escribir JSON.
 
+- **Códigos de estado (`201`, `404`):** dicen al cliente qué pasó.
+
 #### Ejemplos
 
 ```animacion
@@ -277,8 +279,6 @@ fl08-productos
 ```
 
 ![Captura real: un POST crea el producto, un GET lo lee, un GET de uno inexistente devuelve 404 y DELETE lo borra](./figures/m08-tema3-terminal.png)
-
-- **Códigos de estado (`201`, `404`):** dicen al cliente qué pasó.
 
 **Ejemplo 1 · La tabla y la función**
 

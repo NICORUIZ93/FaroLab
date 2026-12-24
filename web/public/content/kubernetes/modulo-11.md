@@ -257,6 +257,8 @@ El cliente debe confiar en la CA: para tu CA interna, con `curl --cacert ca.crt`
 
 `curl --resolve dominio:443:IP` hace que el nombre resuelva a la IP de tu controlador sin tocar el DNS, manteniendo el nombre correcto para la validación TLS.
 
+- **`spec.tls[].secretName`:** el Secret donde queda el certificado.
+
 #### Ejemplos
 
 ```animacion
@@ -264,8 +266,6 @@ km11-ingress-tls
 ```
 
 ![Captura real: el Ingress con la anotación cluster-issuer obtiene su certificado automáticamente, curl con la CA interna recibe la respuesta por HTTPS y sin la CA rechaza el certificado](./figures/m11-tema3-terminal.png)
-
-- **`spec.tls[].secretName`:** el Secret donde queda el certificado.
 
 **Ejemplo 1 · La aplicación y su Ingress con TLS**
 

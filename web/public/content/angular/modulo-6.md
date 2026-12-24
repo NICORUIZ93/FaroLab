@@ -341,7 +341,6 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // Texto completo para lectores de pantalla; el botón solo muestra «+»
   descripcion = 'Agregar pan de bono al carrito';
 }
 ```
@@ -696,7 +695,7 @@ Un botón que cambia el signal; el campo lo sigue.
 ```html
 <input [(ngModel)]="nombre" />
 <p>Hola, {{ nombre() }}</p> <!-- Arriba, banana en una caja [( )]: lee el valor y lo actualiza al escribir -->
-<button (click)="nombre.set('Ana')">Soy Ana</button> <!-- Cambiar el signal desde código también cambia lo que se ve en el campo -->
+<button (click)="nombre.set('Ana')">Soy Ana</button>
 ```
 
 ```resultado
@@ -876,7 +875,6 @@ import localeEsCo from '@angular/common/locales/es-CO';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
-// Registrar los datos de es-CO para que currency y date usen formato colombiano
 registerLocaleData(localeEsCo);
 
 export const appConfig: ApplicationConfig = {
@@ -903,7 +901,6 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 })
 export class App {
   precio = 2500;
-  // Los meses empiezan en 0: 11 es diciembre
   hoy = new Date(2026, 11, 8);
 }
 ```
@@ -964,13 +961,13 @@ Se arregla importando `LowerCasePipe` de `@angular/common` y agregándolo a `imp
 
 `@let` declara una **variable dentro de la plantilla**: le pone nombre a una cuenta para usarla varias veces sin repetirla. Se escribe `@let nombre = expresión;`, terminado en punto y coma. Si la expresión usa signals, la variable se recalcula sola cuando cambian. Si la cuenta es larga o la usa la clase, va en la clase (capítulo 10, `computed`).
 
+- **Recalculo automático:** si cambia un signal que usa, el `@let` cambia.
+
 #### Ejemplos
 
 ```animacion
 a06-let
 ```
-
-- **Recalculo automático:** si cambia un signal que usa, el `@let` cambia.
 
 **Ejemplo 1 · El total del pedido**
 

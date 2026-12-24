@@ -16,6 +16,9 @@ Un año después de construir `reparto-ms`, nadie recordará por qué cada servi
 
 Un **ADR** (*Architecture Decision Record*) es un archivo Markdown corto, guardado en `docs/adr/` dentro del mismo repositorio, que registra **contexto, decisión y consecuencias** de una decisión concreta.
 
+- **Numeración secuencial (`0001-`, `0002-`):** da orden cronológico y referencias estables.
+- **Estado (`Aceptado`, `Superseded by ADR-0002`):** indica si la decisión sigue vigente.
+
 #### Ejemplos
 
 **Recorrido interactivo — por qué sobrescribir un ADR borra la memoria del equipo:**
@@ -23,9 +26,6 @@ Un **ADR** (*Architecture Decision Record*) es un archivo Markdown corto, guarda
 ```animacion
 ms13-adr-c4
 ```
-
-- **Numeración secuencial (`0001-`, `0002-`):** da orden cronológico y referencias estables.
-- **Estado (`Aceptado`, `Superseded by ADR-0002`):** indica si la decisión sigue vigente.
 
 ```bash
 mkdir -p docs/adr && ls -1 docs/adr

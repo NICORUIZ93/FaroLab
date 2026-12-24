@@ -76,14 +76,14 @@ El fallo número uno al activar el modo oscuro en una app móvil es descubrir te
 
 Si declaras **`darkTheme: auroraTemaOscuro()`** en `MaterialApp` y en tus widgets lees **`Theme.of(context).colorScheme`**, toda la interfaz cambia automáticamente con la configuración del sistema operativo.
 
+- **`Brightness.dark` en `fromSeed`:** invierte superficies oscuras y textos claros preservando contraste.
+- **`Theme.of(context).colorScheme`:** resuelve dinámicamente el color correcto según el tema activo.
+
 #### Ejemplos
 
 ```animacion
 fl08-tema-oscuro
 ```
-
-- **`Brightness.dark` en `fromSeed`:** invierte superficies oscuras y textos claros preservando contraste.
-- **`Theme.of(context).colorScheme`:** resuelve dinámicamente el color correcto según el tema activo.
 
 **Widget adaptativo leyendo del esquema activo (`lib/widgets/boton_accesible.dart`):**
 
@@ -135,13 +135,13 @@ La accesibilidad no es decoración opcional: usuarios con baja visión usan Talk
 
 En `flutter test`, **`tester.ensureSemantics()`** junto a **`androidTapTargetGuideline`** y **`labeledTapTargetGuideline`** verifican automáticamente en CI que ningún botón quede demasiado pequeño ni sin etiqueta hablada.
 
+- **`semanticsHandle.dispose()`:** cierra el nodo semántico antes del chequeo final de `testWidgets`.
+
 #### Ejemplos
 
 ```animacion
 fl08-accesibilidad-semantics
 ```
-
-- **`semanticsHandle.dispose()`:** cierra el nodo semántico antes del chequeo final de `testWidgets`.
 
 **Archivo completo `lib/widgets/boton_accesible.dart`:**
 

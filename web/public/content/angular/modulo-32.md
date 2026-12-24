@@ -402,7 +402,6 @@ import { TarjetaProducto } from 'ui-espiga';
 
 @Component({
   selector: 'app-root',
-  // La tienda usa la misma tarjeta que la administración
   imports: [TarjetaProducto],
   template: `
     <h1>Panadería La Espiga</h1>
@@ -496,7 +495,6 @@ export class TarjetaProducto {
 
 ```ts
 import { Component } from '@angular/core';
-// En Nx el alias apunta al código fuente: no hay que construir la librería antes
 import { TarjetaProducto } from '@org/ui-espiga';
 
 @Component({

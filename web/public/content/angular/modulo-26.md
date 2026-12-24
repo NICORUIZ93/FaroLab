@@ -219,10 +219,8 @@ export interface Producto {
 import { Injectable, computed, signal } from '@angular/core';
 import { Producto } from './producto';
 
-// Un solo servicio para toda la app: todos ven el mismo carrito
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
-  // private: solo el servicio puede cambiar la lista
   private readonly items = signal<Producto[]>([]);
   // Valores derivados que se recalculan solos
   readonly cantidad = computed(() => this.items().length);
@@ -445,7 +443,6 @@ import { Producto } from '../producto';
 
 export const agregarProducto = createAction(
   '[Catálogo] Agregar producto',
-  // props declara qué datos lleva la acción
   props<{ producto: Producto }>(),
 );
 // Acción sin datos: solo su nombre
@@ -688,7 +685,6 @@ export class App {}
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { CarritoState } from './carrito.reducer';
 
-// Selector de la porción «carrito» del store
 export const selectCarrito = createFeatureSelector<CarritoState>('carrito');
 // createSelector deriva datos y los recuerda mientras el estado no cambie
 export const selectCantidad = createSelector(selectCarrito, (s) => s.items.length);
@@ -842,9 +838,7 @@ export const agregarProducto = createAction(
   '[Catálogo] Agregar producto',
   props<{ producto: Producto }>(),
 );
-// Acción que pide cargar: la escucha el effect
 export const cargarProductos = createAction('[Catálogo] Cargar productos');
-// Acción con el resultado: la escucha el reducer
 export const productosCargados = createAction(
   '[API Productos] Productos cargados',
   props<{ productos: Producto[] }>(),
@@ -870,7 +864,6 @@ export const estadoInicial: CarritoState = { items: [], productos: [] };
 export const carritoReducer = createReducer(
   estadoInicial,
   on(agregarProducto, (state, { producto }) => ({ ...state, items: [...state.items, producto] })),
-  // El reducer guarda los productos que trajo el effect
   on(productosCargados, (state, { productos }) => ({ ...state, productos })),
 );
 ```
@@ -906,7 +899,6 @@ export const cargarProductos$ = createEffect(
     actions$.pipe(
       // ofType filtra solo la acción cargarProductos
       ofType(cargarProductos),
-      // exhaustMap ignora pedidos nuevos mientras uno esté en curso
       exhaustMap(() =>
         http.get<Producto[]>('/productos.json').pipe(
           // El resultado se convierte en otra acción
@@ -1052,7 +1044,6 @@ export const selectTotal = createSelector(selectCarrito, (s) =>
   s.items.reduce((suma, p) => suma + p.precio, 0),
 );
 export const selectProductos = createSelector(selectCarrito, (s) => s.productos);
-// Selector del mensaje de error
 export const selectError = createSelector(selectCarrito, (s) => s.error);
 ```
 
@@ -1209,7 +1200,6 @@ import { Producto } from './producto';
 export const CarritoStore = signalStore(
   { providedIn: 'root' },
   withState({ items: [] as Producto[] }),
-  // withComputed agrega valores derivados
   withComputed(({ items }) => ({
     cantidad: computed(() => items().length),
     total: computed(() => items().reduce((suma, p) => suma + p.precio, 0)),

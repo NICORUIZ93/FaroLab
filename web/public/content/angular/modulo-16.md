@@ -43,7 +43,6 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './app.html',
 })
 export class App {
-  // En Angular 22, HttpClient ya está registrado: se puede inyectar sin configurar nada
   private http = inject(HttpClient);
   mensaje = 'HttpClient está listo';
 }
@@ -121,7 +120,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // withXhr conserva el comportamiento antiguo (XMLHttpRequest) al actualizar un proyecto viejo
     provideHttpClient(withXhr()),
   ]
 };
@@ -736,13 +734,13 @@ Cuando el servidor contesta con un status de error, `HttpClient` no entrega la r
 
 Los status que empiezan por 4 son errores de quien pide (404: no existe; 401: falta identificarse). Los que empiezan por 5 son fallas del servidor (500).
 
+- **`HttpErrorResponse.status`:** código HTTP: 404, 500 o 0.
+
 #### Ejemplos
 
 ```animacion
 a16-http-error
 ```
-
-- **`HttpErrorResponse.status`:** código HTTP: 404, 500 o 0.
 
 **Ejemplo 1 · Mostrar el error que mandó el servidor**
 

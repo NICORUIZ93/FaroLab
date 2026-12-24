@@ -577,7 +577,7 @@ export class App {}
 
 ```html
 <app-tarjeta>
-  <p>Pan de bono recién horneado</p> <!-- Este párrafo se dibuja dentro de la tarjeta, donde está ng-content -->
+  <p>Pan de bono recién horneado</p>
 </app-tarjeta>
 ```
 
@@ -603,7 +603,6 @@ import { Component, input } from '@angular/core';
   templateUrl: './producto.html',
 })
 export class Producto {
-  // El mismo componente de producto del tema 1
   nombre = input.required<string>();
   precio = input(0);
 }
@@ -635,7 +634,7 @@ export class App {}
 
 ```html
 <app-tarjeta>
-  <app-producto nombre="Mantecada" [precio]="3000" /> <!-- Se puede proyectar otro componente, no solo HTML -->
+  <app-producto nombre="Mantecada" [precio]="3000" />
   <button>Agregar</button>
 </app-tarjeta>
 ```
@@ -772,11 +771,9 @@ import { Component, ElementRef, viewChild } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // viewChild.required busca en la plantilla el elemento marcado con #campo
   campo = viewChild.required<ElementRef<HTMLInputElement>>('campo');
 
   escribirNota() {
-    // nativeElement es el <input> real del DOM; focus() pone el cursor en él
     this.campo().nativeElement.focus();
   }
 }
@@ -883,7 +880,6 @@ export class App {
   selector = viewChild(Cantidad);
 
   empezarDeNuevo() {
-    // ?. evita el error si el selector está oculto
     this.selector()?.reiniciar();
   }
 }

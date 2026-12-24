@@ -1265,7 +1265,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-// Extiende ResponseEntityExceptionHandler para personalizar las respuestas ProblemDetail de Spring
 @RestControllerAdvice
 public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
 

@@ -152,14 +152,14 @@ Quién pone las máquinas depende del modo:
 | Pagas por | CPU y memoria de cada tarea | Las máquinas, estén llenas o no |
 | Conviene | Empezar, cargas variables, equipos pequeños | Uso alto y constante, GPU, control del sistema |
 
+- **`loadBalancers`:** registra y retira tareas solo.
+- **`healthCheckGracePeriodSeconds`:** da tiempo a arrancar antes de juzgar.
+
 #### Ejemplos
 
 ```animacion
 cl15-ecs-fargate
 ```
-
-- **`loadBalancers`:** registra y retira tareas solo.
-- **`healthCheckGracePeriodSeconds`:** da tiempo a arrancar antes de juzgar.
 
 **Ejemplo 1 · Dos copias detrás del balanceador**
 
@@ -247,13 +247,13 @@ Si la versión nueva no arranca, sin protección ECS lo intentaría una y otra v
 
 Volver atrás a mano también es fácil: se actualiza el servicio a la revisión de antes, que sigue guardada.
 
+- **Comprobación de salud:** decide cuándo entra la nueva.
+
 #### Ejemplos
 
 ```animacion
 cl15-ecs-despliegue
 ```
-
-- **Comprobación de salud:** decide cuándo entra la nueva.
 
 **Ejemplo 1 · De la versión 1 a la 2, con tráfico**
 

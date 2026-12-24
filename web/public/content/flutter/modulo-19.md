@@ -293,13 +293,13 @@ En entrevistas y proyectos empresariales no basta saber usar una librería: debe
 
 Usa **Riverpod** cuando primas composición reactiva concisa entre proveedores y caché asíncrona (`AsyncNotifier`, `select`). Usa **BLoC** cuando la empresa exige trazabilidad estricta evento → estado en flujos complejos, múltiples desarrolladores tocando la misma pantalla y transformadores de concurrencia (`bloc_concurrency`).
 
+- **Curva y *boilerplate*:** muy conciso; sin clases separadas por evento.
+
 #### Ejemplos
 
 ```animacion
 fl20-riverpod-vs-bloc
 ```
-
-- **Curva y *boilerplate*:** muy conciso; sin clases separadas por evento.
 
 ```dart
 // Guía rápida dentro de aurora_app: cada herramienta en el dominio donde más brilla

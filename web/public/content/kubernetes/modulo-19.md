@@ -18,14 +18,14 @@ Kubernetes trae tipos nativos: `Pod`, `Deployment`, `Service`. Pero tu dominio t
 
 El CRD define el **grupo**, el **nombre** (`kind: Backup`, plural `backups`) y un **esquema** OpenAPI que valida los campos del `spec` (por ejemplo `cada: "24h"`). A partir de ahí puedes **declarar** objetos de ese tipo y guardarlos en el clúster. Lo que el CRD **no** hace es actuar: guardar un `Backup` no crea ninguna copia; solo almacena la intención. De eso se encarga el Operator del siguiente tema.
 
+- **`group` + `names.plural`:** dan nombre y espacio al recurso.
+- **`openAPIV3Schema`:** valida los campos del spec.
+
 #### Ejemplos
 
 ```animacion
 km19-crd
 ```
-
-- **`group` + `names.plural`:** dan nombre y espacio al recurso.
-- **`openAPIV3Schema`:** valida los campos del spec.
 
 **Registro del CRD en el clúster:**
 

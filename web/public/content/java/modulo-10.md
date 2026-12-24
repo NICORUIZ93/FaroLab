@@ -218,13 +218,13 @@ Cada núcleo de CPU guarda copias locales de variables en sus registros o caché
 
 El modificador **`volatile`** establece una relación **`happens-before`** en el modelo de memoria de Java (JMM): toda escritura a una variable `volatile` se vacía inmediatamente a memoria principal y toda lectura posterior ve ese cambio. Sin embargo, **`volatile` NO vuelve atómica una operación compuesta** como `contador++` (que en bytecode son tres pasos: leer, sumar `1` y escribir).
 
+- **Diferencia lectura-escritura:** `contador++` son 3 instrucciones separadas en CPU.
+
 #### Ejemplos
 
 ```animacion
 j10-volatile-visibilidad
 ```
-
-- **Diferencia lectura-escritura:** `contador++` son 3 instrucciones separadas en CPU.
 
 **Resultado real verificado ejecutando `DemoCarreraVsAtomico` (8 hilos × 5.000 = 40.000 esperados):**
 

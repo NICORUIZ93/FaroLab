@@ -40,7 +40,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = signal<string[]>([]); // signal<string[]>: se declara el tipo porque una lista vacía no dice qué guardará
+  carrito = signal<string[]>([]);
 }
 ```
 
@@ -346,7 +346,6 @@ export class App {
 
   // Lógica más larga: mejor en un método que en la plantilla
   unoMenos() {
-    // Math.max impide bajar de 1
     this.cantidad.update(n => Math.max(n - 1, 1));
   }
 }
@@ -685,7 +684,7 @@ export class App {
 
 ```html
 <p>Cantidad: {{ cantidad() }}</p>
-<p>Total: {{ total() }}</p> <!-- El total siempre coincide con la cantidad -->
+<p>Total: {{ total() }}</p>
 <button (click)="cantidad.update(n => n + 1)">Uno más</button>
 ```
 

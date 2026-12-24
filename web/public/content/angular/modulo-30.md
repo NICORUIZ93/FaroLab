@@ -297,7 +297,6 @@ export class App {
 ```html
 <button (click)="abierto.set(true)">Hacer pedido</button>
 @if (abierto()) {
-  <!-- role=dialog y aria-labelledby: el lector dice «Confirmar pedido, diálogo» -->
   <div role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
     <h2 id="titulo-modal">Confirmar pedido</h2>
     <button (click)="abierto.set(false)">Confirmar</button>
@@ -502,7 +501,6 @@ export class App {}
     <button ngTab value="almojabana">Almojábana</button>
   </div>
   <div ngTabPanel value="bono">
-    <!-- ngTabContent: el contenido se crea solo cuando su pestaña se abre -->
     <ng-template ngTabContent>Queso costeño y almidón de yuca.</ng-template>
   </div>
   <div ngTabPanel value="almojabana">
@@ -686,20 +684,7 @@ a30-teclado
 
 **Ejemplo 1 · Recorrer la página con Tab**
 
-`src/app/app.ts`
-
-```ts
-import { Component, signal } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-})
-export class App {
-  // Contador para probar la página solo con teclado
-  unidades = signal(0);
-}
-```
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 
@@ -824,7 +809,6 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-boton',
-  // aria-label le da el nombre que se oye
   template: `<button aria-label="Agregar pan de bono">+</button>`,
 })
 export class Boton {}

@@ -128,7 +128,6 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // HTML propio y sin trampas: solo negrita y cursiva
   descripcion = signal('<b>Pan de bono</b> recién horneado, con <i>queso costeño</i>.');
 }
 ```
@@ -297,13 +296,13 @@ Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último camb
 
 El peligro: si el valor trae código, se ejecuta. Úsalos solo con textos fijos que escribiste tú, nunca con algo que venga de un usuario o de un servidor que no controlas.
 
+- **`DomSanitizer.bypassSecurityTrust…`:** «Confío en este valor»: apaga la protección ahí.
+
 #### Ejemplos
 
 ```animacion
 a31-bypass
 ```
-
-- **`DomSanitizer.bypassSecurityTrust…`:** «Confío en este valor»: apaga la protección ahí.
 
 **Ejemplo 1 · Un HTML fijo que escribiste tú**
 
@@ -328,7 +327,6 @@ export class App {
 `src/app/app.html`
 
 ```html
-<!-- Sin paréntesis: oferta ya es un valor marcado como confiable, no un signal -->
 <p [innerHTML]="oferta"></p>
 ```
 
@@ -726,10 +724,8 @@ export class App {
 `src/app/app.html`
 
 ```html
-<!-- GET: lectura, no lleva la cabecera -->
 <button (click)="leer()">Leer pedidos (GET)</button>
 <button (click)="enviar()">Enviar pedido (POST)</button>
-<!-- Otro dominio: tampoco la lleva, para no regalar la clave -->
 <button (click)="enviarAOtroSitio()">Enviar a otro sitio (POST)</button>
 ```
 

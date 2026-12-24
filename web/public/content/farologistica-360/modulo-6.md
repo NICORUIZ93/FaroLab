@@ -20,6 +20,9 @@ Probar un sistema a mano haciendo clic cada vez que cambias una línea es lento 
 - **`@MockitoBean`:** reemplaza un cliente externo (`ConductoresClient`, `S3Client`) por un doble controlable durante las pruebas rápidas.
 - **H2 en modo PostgreSQL:** base de datos en memoria que se crea y destruye en milisegundos al correr `./gradlew test` (`ddl-auto: create-drop`).
 
+- **`needs: [farologistica-backend]` en CI:** evita construir imágenes Docker si fallan pruebas unitarias básicas.
+- **Bucle de salud (`/actuator/health` + OIDC):** espera a que Keycloak y ambas APIs estén listas antes de probar.
+
 #### Ejemplos
 
 **Qué vas a lograr visualmente en este módulo:**
@@ -39,9 +42,6 @@ paso: Pruebas de portal Angular (npm run test:farologistica) y app móvil (flutt
 paso: Scripts de aceptación en vivo (verify-live.sh y verify-cloud-local.sh) prueban mTLS, Keycloak, Floci S3 y Worker SQS reales.
 paso: GitHub Actions (.github/workflows/ci.yml) ejecuta los 4 jobs en cada push y desmonta contenedores al terminar.
 ```
-
-- **`needs: [farologistica-backend]` en CI:** evita construir imágenes Docker si fallan pruebas unitarias básicas.
-- **Bucle de salud (`/actuator/health` + OIDC):** espera a que Keycloak y ambas APIs estén listas antes de probar.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%

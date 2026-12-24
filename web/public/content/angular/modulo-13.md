@@ -40,10 +40,8 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // Dato normal, no signal: Angular lo revisa cuando algo le pide revisar el componente
   clics = 0;
 
-  // Un evento de la plantilla (el clic) hace que Angular revise este componente
   sumar() {
     this.clics++;
   }
@@ -86,7 +84,6 @@ export class App {
     this.clics++;
   }
 
-  // Cada botón con evento hace revisar el componente después de su clic
   restar() {
     this.clics--;
   }
@@ -255,7 +252,6 @@ export class Aviso {
   mensaje = 'Cargando…';
 
   constructor() {
-    // Este cambio no dispara revisión del hijo
     setTimeout(() => this.mensaje = 'Listo', 1000);
   }
 }
@@ -273,7 +269,6 @@ import { Aviso } from './aviso';
   templateUrl: './app.html',
 })
 export class App {
-  // El signal del padre: tocar el botón revisa App, no Aviso
   n = signal(0);
 }
 ```
@@ -282,7 +277,6 @@ export class App {
 
 ```html
 <app-aviso />
-<!-- Este clic revisa App; Aviso (OnPush) se salta porque no cambió nada suyo -->
 <button (click)="n.set(n() + 1)">Otro botón</button>
 <p>Otro: {{ n() }}</p>
 ```
@@ -444,31 +438,13 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    // Error a propósito: pide el modo con zone.js, que este proyecto no tiene instalado
     provideZoneChangeDetection(),
     provideRouter(routes)
   ]
 };
 ```
 
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-})
-export class App {
-  // El componente no tiene la culpa: la página en blanco viene de app.config.ts
-  clics = 0;
-
-  sumar() {
-    this.clics++;
-  }
-}
-```
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 
@@ -499,24 +475,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-})
-export class App {
-  clics = 0;
-
-  // Funciona sin zone.js: los eventos de plantilla avisan a Angular por sí solos
-  sumar() {
-    this.clics++;
-  }
-}
-```
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 
@@ -566,7 +525,6 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // Error a propósito: dato normal cambiado en un setTimeout
   mensaje = 'Cargando…';
 
   constructor() {
@@ -607,11 +565,9 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  // Arreglo recomendado: un signal
   mensaje = signal('Cargando…');
 
   constructor() {
-    // set() le avisa a Angular que revise este componente
     setTimeout(() => this.mensaje.set('Listo'), 1000);
   }
 }
@@ -652,7 +608,6 @@ export class App {
   constructor() {
     setTimeout(() => {
       this.mensaje = 'Listo';
-      // markForCheck marca el componente para la próxima revisión; útil en código viejo sin signals
       this.cdr.markForCheck();
     }, 1000);
   }
@@ -662,7 +617,6 @@ export class App {
 `src/app/app.html` vuelve a ser el del ejemplo 1, sin paréntesis, porque `mensaje` ya no es un signal:
 
 ```html
-<!-- Dato normal: se lee sin paréntesis -->
 <p>Pedido: {{ mensaje }}</p>
 ```
 

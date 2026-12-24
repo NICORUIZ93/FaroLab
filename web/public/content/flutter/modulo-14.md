@@ -16,6 +16,8 @@ Concatenar cadenas en la UI como `"Tienes " + n + " productos"` produce textos r
 
 Usando archivos **ARB** (`app_es.arb` y `app_en.arb`) con sintaxis **ICU** (`{count, plural, =0{...} =1{...} other{...}}`) y **`Intl.plural`** / `flutter gen-l10n`, cada idioma controla sus propias reglas gramaticales con verificación de tipos en compilación.
 
+- **`@itemsEnCarrito.placeholders`:** tipa `count` como `int` para el generador de métodos Dart.
+
 #### Ejemplos
 
 ```animacion
@@ -29,8 +31,6 @@ flowchart LR
   Code["Código Dart"] -->|"analysis_options.yaml (strict)"| Lint["flutter analyze --fatal-infos"]
   Lint --> CI["dart format + flutter test (CI)"]
 ```
-
-- **`@itemsEnCarrito.placeholders`:** tipa `count` como `int` para el generador de métodos Dart.
 
 **Diccionario español `lib/l10n/app_es.arb` (5 líneas válidas):**
 

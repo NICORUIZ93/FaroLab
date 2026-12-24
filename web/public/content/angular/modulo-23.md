@@ -49,7 +49,6 @@ export class App {
   total = computed(() => this.carrito().reduce((suma, p) => suma + p.precio, 0));
 
   constructor() {
-    // Simula un servidor lento: los productos llegan después de 1 segundo.
     setTimeout(() => this.productos.set([
       { id: 1, nombre: 'Pan de bono', precio: 2500 },
       { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -66,7 +65,6 @@ export class App {
 `src/app/app.html`
 
 ```html
-<!-- La página que prueban los ejemplos E2E de este capítulo -->
 <h1>Panadería La Espiga</h1>
 @if (productos().length === 0) {
   <p>Cargando productos…</p>
@@ -277,13 +275,13 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 
 Un **selector** (locator) dice qué elemento buscar en la página. **getByRole** busca como lo haría una persona (o un lector de pantalla): por **rol** (`button`, `heading`, `listitem`, `link`) y por **nombre**, que es el texto visible. **getByText** busca un texto. Estos selectores no dependen de clases de CSS ni de la estructura del HTML.
 
+- **`expect(…).toBeVisible()`:** espera hasta que aparezca o se acabe el tiempo.
+
 #### Ejemplos
 
 ```animacion
 a23-getbyrole
 ```
-
-- **`expect(…).toBeVisible()`:** espera hasta que aparezca o se acabe el tiempo.
 
 **Ejemplo 1 · Encabezado, botón y texto**
 
@@ -498,11 +496,9 @@ Agregar un pan de bono y revisar el total. Este código no se ejecutó en el lab
 `cypress/e2e/tienda.cy.ts`
 
 ```ts
-// La misma prueba en Cypress, para reconocerla en proyectos que lo usan
 describe('tienda', () => {
   it('agregar un pan de bono', () => {
     cy.visit('/');
-    // cy.contains busca un botón por su texto
     cy.contains('button', 'Agregar Pan de bono').click();
     cy.contains('Total: 2500');
   });

@@ -270,7 +270,6 @@ export interface Item {
 
 @Service()
 export class Carrito {
-  // Escritura privada: solo el servicio cambia la lista (_ marca lo interno)
   private readonly _items = signal<Item[]>([]);
   // Lectura pública de solo lectura para las plantillas
   readonly items = this._items.asReadonly();
@@ -770,7 +769,6 @@ export class Carrito {
   readonly cantidad = computed(() => this._items().length);
   readonly total = computed(() => this._items().reduce((suma, item) => suma + item.precio, 0));
 
-  // El effect del servicio guarda el carrito cada vez que cambia
   constructor() {
     effect(() => {
       // localStorage solo guarda texto: JSON.stringify convierte la lista

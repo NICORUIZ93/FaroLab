@@ -414,6 +414,8 @@ Una aplicación sin vigilancia es una caja negra. Cerramos el proyecto con **obs
 
 Y como todo lo que se crea cuesta, terminamos **limpiando**: borrar en orden inverso a como se creó es parte del trabajo.
 
+- **Limpieza:** no dejar recursos olvidados.
+
 #### Ejemplos
 
 ```animacion
@@ -421,8 +423,6 @@ fl14-observabilidad
 ```
 
 ![Captura real: un pedido sin producto genera un registro ERROR, la métrica suma 1, la alarma pasa a ALARM y llega el aviso a la cola del equipo](./figures/m14-tema4-terminal.png)
-
-- **Limpieza:** no dejar recursos olvidados.
 
 **Ejemplo 1 · El canal de avisos y la alarma**
 

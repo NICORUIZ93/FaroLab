@@ -177,7 +177,6 @@ import { Precios } from './precios';
 export class Vitrina {
   precios = inject(Precios);
 
-  // inject también funciona dentro del constructor
   constructor() {
     // Devuelve el mismo objeto que la propiedad precios
     const otra = inject(Precios);
@@ -282,7 +281,6 @@ export class Precios {
 // @Injectable(): la subclase declara su propio decorador para que Angular pueda crearla
 @Injectable()
 export class PreciosNavidad extends Precios {
-  // override reemplaza el precio solo en la versión de Navidad
   override pan() {
     return 2000;
   }
@@ -331,7 +329,6 @@ export class Precios {
   }
 }
 
-// Sin @Injectable(): funciona, pero la consola avisa que heredar el decorador dejará de servir
 export class PreciosNavidad extends Precios {
   override pan() {
     return 2000;
@@ -658,13 +655,13 @@ export const appConfig: ApplicationConfig = {
 
 Un **inyector** es el lugar donde Angular guarda lo que entrega. El **inyector raíz** (root) sirve a toda la aplicación; ahí registran `@Service()` y `app.config.ts`. Un componente con `providers` tiene su propio inyector. Al pedir algo, Angular busca primero en el componente, luego en sus padres y al final en la raíz, y usa el primero que encuentra.
 
+- **Búsqueda hacia arriba:** angular usa el primer proveedor que encuentra.
+
 #### Ejemplos
 
 ```animacion
 a14-jerarquia
 ```
-
-- **Búsqueda hacia arriba:** angular usa el primer proveedor que encuentra.
 
 **Ejemplo 1 · Dos cajas, un solo contador**
 
@@ -746,7 +743,6 @@ import { Contador } from './contador';
 
 @Component({
   selector: 'app-caja',
-  // providers en el componente: cada caja tiene su propio contador
   providers: [Contador],
   template: `
     <button (click)="contador.vender()">Vendidos: {{ contador.vendidos() }}</button>
@@ -897,21 +893,7 @@ export class App {}
 
 La vitrina también recibe el `Contador` del tema 6 y vende panes.
 
-`src/app/contador.ts`
-
-```ts
-import { Service, signal } from '@angular/core';
-
-@Service()
-export class Contador {
-  // Mismo contador del tema 6
-  vendidos = signal(0);
-
-  vender() {
-    this.vendidos.update(n => n + 1);
-  }
-}
-```
+`src/app/contador.ts` no cambia: déjalo como está.
 
 `src/app/vitrina.ts`
 
@@ -1164,7 +1146,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
-    // Registrar el token arregla el NG0201
     { provide: TELEFONO, useValue: '601 555 0101' },
   ]
 };

@@ -343,6 +343,10 @@ spec:
         enabled: true
 ```
 
+- **`Gateway.listeners`:** puerto, protocolo y rutas permitidas.
+- **`allowedRoutes.namespaces`:** qué equipos pueden publicar rutas.
+- **`HTTPRoute.parentRefs`:** a qué Gateway se engancha la ruta.
+
 #### Ejemplos
 
 ```animacion
@@ -350,10 +354,6 @@ km10-gateway
 ```
 
 ![Captura real: la GatewayClass traefik aceptada, el Gateway aurora-entrada programado con su dirección y la HTTPRoute aceptada que envía la tienda a la web y /api a la API](./figures/m10-tema3-terminal.png)
-
-- **`Gateway.listeners`:** puerto, protocolo y rutas permitidas.
-- **`allowedRoutes.namespaces`:** qué equipos pueden publicar rutas.
-- **`HTTPRoute.parentRefs`:** a qué Gateway se engancha la ruta.
 
 **Ejemplo 1 · La clase y el Gateway**
 

@@ -35,6 +35,8 @@ Por eso el identificador del conductor jamás se envía como parámetro editable
 - **Scope:** permiso fino incluido en el token (`pedidos:read` para consultar y `pedidos:write` para crear o modificar).
 - **Gradle Wrapper (`./gradlew`):** pequeño script que descarga la versión exacta de Gradle (`9.9.4`) para que el proyecto compile igual en cualquier equipo.
 
+- **`JavaLanguageVersion.of(25)`:** fija una sola versión de JDK para todos los alumnos y CI.
+
 #### Ejemplos
 
 **Recorrido interactivo — prepara y verifica el entorno paso a paso:**
@@ -50,8 +52,6 @@ paso: Crea el proyecto multi-módulo Gradle con conductores-service y pedidos-se
 paso: Reserva un puerto local único por componente (:4300 Angular, :8081 Pedidos, :8082 Conductores mTLS, :8180 Keycloak y :4566 Floci).
 paso: Mantén el 100 % del laboratorio en Docker local con costo $0; AWS queda solo como guía opcional al final.
 ```
-
-- **`JavaLanguageVersion.of(25)`:** fija una sola versión de JDK para todos los alumnos y CI.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%

@@ -446,7 +446,6 @@ public class PedidoService implements CrearPedidoUseCase {
 
     private final PedidoRepository repositorio;
 
-    // Inyección por constructor: el servicio depende de la interfaz del puerto, no del Map
     public PedidoService(PedidoRepository repositorio) {
         this.repositorio = repositorio;
     }
@@ -478,7 +477,6 @@ import co.reparto.pedidos.domain.ReglaDeNegocioException;
 public class RepartoConsola {
 
     public static void main(String[] args) {
-        // 1. Conectar: el puerto de salida con su adaptador.
         PedidoRepository repositorio = new PedidoRepositoryEnMemoria();
         CrearPedidoUseCase crearPedido = new PedidoService(repositorio);
 
@@ -672,7 +670,6 @@ import co.reparto.pedidos.domain.ReglaDeNegocioException;
 public class RepartoConsola {
 
     public static void main(String[] args) {
-        // 1. Conectar: cada puerto de salida con su adaptador.
         PedidoRepository repositorio = new PedidoRepositoryEnMemoria();
         Notificador notificador = new NotificadorEnConsola();
         CrearPedidoUseCase crearPedido = new PedidoService(repositorio, notificador);

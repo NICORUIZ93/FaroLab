@@ -304,7 +304,6 @@ Un encabezado con dos hijos.
 `src/app/app.html`
 
 ```html
-<!-- Dos hijos: la marca a la izquierda y el menú a la derecha -->
 <header class="encabezado">
   <strong>La Espiga</strong>
   <nav>Inicio · Productos · Pedidos</nav>
@@ -480,7 +479,6 @@ Dos cajas dentro de una columna de 400 px: una mide `50%` y la otra `50vw`.
 
 ```html
 <div class="columna">
-  <!-- Mide la mitad de la columna… -->
   <div class="porcentaje">50%</div>
   <!-- …y esta la mitad de la ventana, aunque se salga de la columna -->
   <div class="ventana">50vw</div>
@@ -723,7 +721,6 @@ import { Component } from '@angular/core';
 import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
 
 @Component({
-  // Para usar <app-tarjeta-producto> en app.html, la tarjeta va en imports
   imports: [TarjetaProducto],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -786,34 +783,19 @@ El primer «Pan de bono» sale café y el segundo verde. La regla `.verde` es de
 
 Darle borde, ancho o padding al `:host` sin `display: block`. Las etiquetas de los componentes, como `<app-tarjeta-producto>`, son **inline** por defecto: se comportan como un pedazo de texto, igual que un `<span>`. Por eso el navegador ignora `width` y parte el borde en pedazos.
 
+- **`getComputedStyle(…).display`:** dice en la consola qué `display` tiene de verdad el elemento.
+
 #### Ejemplos
 
 ```animacion
 a05-host-inline
 ```
 
-- **`getComputedStyle(…).display`:** dice en la consola qué `display` tiene de verdad el elemento.
-
 **Ejemplo 1 · El error: borde y ancho sin display: block**
 
 La tarjeta del capítulo 4 con borde, relleno y 200 px de ancho en su `:host`. `app.ts` es el del capítulo 4, tema 5, ejemplo 1:
 
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
-
-@Component({
-  // Para usar <app-tarjeta-producto> en app.html, la tarjeta va en imports
-  imports: [TarjetaProducto],
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
-})
-export class App {}
-```
-
+`src/app/app.ts` no cambia: déjalo como está.
 
 `src/app/app.html`
 
@@ -888,7 +870,6 @@ La tarjeta sin `display: block` (el CSS del ejemplo 1), pero dentro de un conten
 
 ```html
 <h1>Panadería La Espiga</h1>
-<!-- La tarjeta queda dentro de un contenedor flex -->
 <div class="fila">
   <app-tarjeta-producto />
 </div>

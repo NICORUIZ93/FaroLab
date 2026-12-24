@@ -19,6 +19,8 @@ La JVM divide la memoria en tres regiones principales que conviene distinguir an
 
 En producción nunca arranques una JVM a ciegas: fija siempre `-Xms`/`-Xmx` explícitos según tu contenedor y añade **`-XX:+HeapDumpOnOutOfMemoryError`** para conservar la foto exacta `.hprof` del Heap si algún día se agota la memoria.
 
+- **`Runtime.getRuntime().maxMemory()`:** permite observar el presupuesto efectivo configurado por la JVM.
+
 #### Ejemplos
 
 ```animacion
@@ -34,8 +36,6 @@ flowchart LR
   JVM --> Heap["Heap (-Xmx128m: objetos y arrays)"]
   JVM --> Meta["Metaspace (clases cargadas y JIT)"]
 ```
-
-- **`Runtime.getRuntime().maxMemory()`:** permite observar el presupuesto efectivo configurado por la JVM.
 
 **Arranque con límites reales de `ServidorDiagnostico.java`:**
 
@@ -221,13 +221,13 @@ Medir cuánto tarda un método en Java escribiendo `long t0 = System.nanoTime();
 
 Por eso en Java profesional las micro-mediciones se hacen con **JMH** (*Java Microbenchmark Harness*): ejecuta rondas automáticas de calentamiento (`@Warmup`) hasta estabilizar el JIT, mide en iteraciones separadas (`@Measurement`) y consume resultados vía `Blackhole` para impedir optimizaciones artificiales.
 
+- **Comparar contra métricas reales de negocio:** evita micro-optimizar código irrelevante.
+
 #### Ejemplos
 
 ```animacion
 j14-jmh-benchmark
 ```
-
-- **Comparar contra métricas reales de negocio:** evita micro-optimizar código irrelevante.
 
 ```java
 // Esquema estándar de benchmark con JMH (dependencia org.openjdk.jmh:jmh-core)

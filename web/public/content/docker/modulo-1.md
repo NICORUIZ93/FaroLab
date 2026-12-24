@@ -226,7 +226,6 @@ Creamos una página en tu carpeta y la copiamos al contenedor.
 `ofertas.html`
 
 ```html
-<!-- Página de prueba: la copiamos al contenedor con docker cp -->
 <!-- meta charset: sin ella el navegador muestra «CafÃ©» en vez de «Café» -->
 <meta charset="utf-8">
 <h1>Ofertas de la semana</h1>

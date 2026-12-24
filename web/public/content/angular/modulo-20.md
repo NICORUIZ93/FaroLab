@@ -106,7 +106,6 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
-  // El tipo del control se deduce del valor inicial: este guarda números
   cantidad = new FormControl(1);
 }
 ```
@@ -269,7 +268,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<form [formGroup]="pedido" (ngSubmit)="enviar()"> <!-- ngSubmit se dispara al enviar (botón o Enter) sin recargar la página -->
+<form [formGroup]="pedido" (ngSubmit)="enviar()">
   <input formControlName="nombre" />
   <input formControlName="correo" />
   <button>Enviar</button> <!-- Un botón dentro del form es de tipo submit por defecto -->
@@ -403,7 +402,6 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 export class App {
   private fb = inject(NonNullableFormBuilder);
   pedido = this.fb.group({
-    // [valor inicial, validadores]: required exige que el campo no esté vacío
     nombre: ['', Validators.required],
   });
 }
@@ -441,13 +439,13 @@ Al abrir la página, con el campo vacío:
 
 Un **validador** (validator) es una regla que revisa el valor de un campo. **Validators** trae las de siempre: `required` (obligatorio), `email` (forma de correo), `minLength(3)` (mínimo 3 letras) y `pattern` (debe cumplir un patrón). Cada control tiene `valid`, `invalid` y `errors`, y el grupo es inválido si algún campo lo es.
 
+- **`form.valid`:** `true` solo si todos los campos cumplen.
+
 #### Ejemplos
 
 ```animacion
 a20-validators
 ```
-
-- **`form.valid`:** `true` solo si todos los campos cumplen.
 
 **Ejemplo 1 · Ver qué regla falló**
 
@@ -783,7 +781,6 @@ export class App {
   });
 
   agregar() {
-    // push agrega un control vacío al final de la lista
     this.pedido.controls.productos.push(this.fb.control(''));
   }
 }
@@ -855,7 +852,7 @@ export class App {
   <div formArrayName="productos">
     @for (producto of pedido.controls.productos.controls; track producto) {
       <input [formControlName]="$index" />
-      <button type="button" (click)="quitar($index)">Quitar</button> <!-- type="button": sin él, el botón enviaría el formulario -->
+      <button type="button" (click)="quitar($index)">Quitar</button>
     }
   </div>
 </form>

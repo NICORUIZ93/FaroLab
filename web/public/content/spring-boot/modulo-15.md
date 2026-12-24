@@ -322,7 +322,6 @@ class PedidoGraphqlController {
         return repositorio.todos();
     }
 
-    // @Argument extrae y convierte el ID de GraphQL al Long de Java
     @QueryMapping
     Pedido pedido(@Argument Long id) {
         // Válido retornar null porque Query.pedido es anulable en el esquema

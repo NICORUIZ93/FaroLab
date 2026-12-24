@@ -68,7 +68,6 @@ const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmFAZXNwaWdhLmNv
 const datos = JSON.parse(atob(token.split('.')[1]));
 // exp viene en segundos; Date usa milisegundos
 console.log(new Date(datos.exp * 1000).toISOString());
-// Comparar con la hora actual dice si el token ya venció
 console.log(datos.exp * 1000 > Date.now() ? 'vigente' : 'vencido');
 ```
 
@@ -539,7 +538,6 @@ export class App {
 ```html
 @if (sesion.usuario(); as u) {
   <p>Hola, {{ u.nombre }} ({{ u.sub }})</p>
-  <!-- Esta petición necesita el token para que el servidor responda -->
   <button (click)="verPedidos()">Ver pedidos</button>
 } @else {
   <p>No has ingresado</p>
@@ -580,7 +578,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (!token) {
     return next(req);
   }
-  // Agrega Authorization: Bearer <token> a cada petición
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
 };
 ```
@@ -935,7 +932,6 @@ export class Pedidos {
   pedidos = httpResource<Pedido[]>(() => `${API}/api/pedidos`);
 
   salir() {
-    // Cerrar sesión borra el token…
     this.sesion.cerrar();
     // …y lleva al formulario de ingreso
     this.router.navigate(['/login']);

@@ -702,7 +702,7 @@ public class Reparto {
         try {
             return Long.parseLong(texto);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El peso del pedido " + pedido + " no es un número: " + texto, e); // Añade el contexto del pedido preservando la causa técnica original
+            throw new IllegalArgumentException("El peso del pedido " + pedido + " no es un número: " + texto, e);
         }
     }
 

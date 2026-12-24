@@ -219,26 +219,7 @@ cc06-aaa
 
 La tarifa de un envío normal de 3 kilos, con cada bloque marcado por un comentario.
 
-`src/main/java/co/reparto/CalculadoraDeTarifa.java`
-
-```java
-package co.reparto;
-
-// Clase bajo prueba (SUT) con las constantes y reglas de cobro de Reparto
-public class CalculadoraDeTarifa {
-    static final long TARIFA_BASE = 5000;
-    static final long PRECIO_POR_KILO = 1200;
-    static final long RECARGO_EXPRESS = 4000;
-
-    public long calcular(long kilos, boolean esExpress) {
-        if (kilos <= 0) {
-            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos);
-        }
-        long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
-        return esExpress ? tarifa + RECARGO_EXPRESS : tarifa;
-    }
-}
-```
+El archivo de la calculadora no cambia.
 
 `src/test/java/co/reparto/CalculadoraDeTarifaTest.java`
 
@@ -557,26 +538,7 @@ cc06-assertj
 
 La tarifa express es positiva, está entre 10000 y 20000 y es exactamente 12600.
 
-`src/main/java/co/reparto/CalculadoraDeTarifa.java`
-
-```java
-package co.reparto;
-
-// Lógica de cálculo usada para demostrar aserciones encadenadas y de excepción en AssertJ
-public class CalculadoraDeTarifa {
-    static final long TARIFA_BASE = 5000;
-    static final long PRECIO_POR_KILO = 1200;
-    static final long RECARGO_EXPRESS = 4000;
-
-    public long calcular(long kilos, boolean esExpress) {
-        if (kilos <= 0) {
-            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos);
-        }
-        long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
-        return esExpress ? tarifa + RECARGO_EXPRESS : tarifa;
-    }
-}
-```
+La calculadora queda igual.
 
 `src/test/java/co/reparto/CalculadoraDeTarifaTest.java`
 
@@ -744,26 +706,7 @@ cc06-parametrizadas
 
 Tres casos de tarifa en un solo método. Cada fila trae los kilos, si es express y la tarifa esperada.
 
-`src/main/java/co/reparto/CalculadoraDeTarifa.java`
-
-```java
-package co.reparto;
-
-// Clase bajo prueba con múltiples combinaciones de peso y modalidad
-public class CalculadoraDeTarifa {
-    static final long TARIFA_BASE = 5000;
-    static final long PRECIO_POR_KILO = 1200;
-    static final long RECARGO_EXPRESS = 4000;
-
-    public long calcular(long kilos, boolean esExpress) {
-        if (kilos <= 0) {
-            throw new IllegalArgumentException("El peso debe ser mayor que cero: " + kilos);
-        }
-        long tarifa = TARIFA_BASE + kilos * PRECIO_POR_KILO;
-        return esExpress ? tarifa + RECARGO_EXPRESS : tarifa;
-    }
-}
-```
+`CalculadoraDeTarifa` sigue como está.
 
 `src/test/java/co/reparto/CalculadoraDeTarifaTest.java`
 

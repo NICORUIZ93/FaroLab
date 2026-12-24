@@ -127,7 +127,6 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
-  // title cambia el texto de la pestaña del navegador al entrar a la ruta
   { path: '', component: Inicio, title: 'La Espiga' },
   { path: 'productos', component: Productos, title: 'Productos | La Espiga' },
 ];
@@ -280,7 +279,6 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  // RouterLinkActive pone una clase al enlace de la página actual
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -321,7 +319,6 @@ Sorpresa: en `localhost:4200/productos` los dos enlaces quedan en negrita. Inici
 
 ```html
 <nav>
-  <!-- exact: true marca Inicio solo cuando la dirección es exactamente «/» -->
   <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a> ·
   <a routerLink="/productos" routerLinkActive="activo">Productos</a>
 </nav>
@@ -418,7 +415,6 @@ La lista de productos, con un enlace a cada detalle. Los datos van en su propio 
 `src/app/datos.ts`
 
 ```ts
-// Datos de ejemplo compartidos por la lista y el detalle
 export const PRODUCTOS = [
   { id: 1, nombre: 'Pan de bono', precio: 2500 },
   { id: 2, nombre: 'Almojábana', precio: 2200 },
@@ -447,7 +443,6 @@ import { PRODUCTOS } from '../datos';
   `,
 })
 export class Productos {
-  // La plantilla arma un enlace por producto: /productos/1, /productos/2…
   lista = PRODUCTOS;
 }
 ```
@@ -481,7 +476,6 @@ import { PRODUCTOS } from '../datos';
 export class Detalle {
   // Los parámetros de ruta llegan siempre como texto
   id = input('');
-  // Number convierte el texto para comparar con el id numérico
   producto = computed(() => PRODUCTOS.find(p => p.id === Number(this.id())));
 }
 ```
@@ -874,7 +868,6 @@ export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
   { path: 'productos/:id', component: Detalle },
-  // redirectTo: /tienda lleva a /productos; útil para direcciones viejas
   { path: 'tienda', redirectTo: 'productos' },
 ];
 ```
@@ -925,7 +918,6 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
-  // full: solo redirige cuando la dirección completa está vacía
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
   { path: 'inicio', component: Inicio },
   { path: 'productos', component: Productos },
@@ -986,7 +978,6 @@ export const routes: Routes = [
 <nav>
   <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a> ·
   <a routerLink="/productos" routerLinkActive="activo">Productos</a> ·
-  <!-- Enlace a una ruta que no existe: la consola muestra NG04002 -->
   <a routerLink="/ofertas" routerLinkActive="activo">Ofertas</a>
 </nav>
 <router-outlet />

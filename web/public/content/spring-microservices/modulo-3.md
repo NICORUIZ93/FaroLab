@@ -556,7 +556,6 @@ public class PublicadorKafka {
     }
 
     private void enviar(long pedidoId, Object evento) {
-        // Usar pedidoId como clave enruta todos los eventos de un pedido a la misma partición en orden
         SendResult<String, Object> resultado = kafka.send(KafkaConfig.TOPICO_PEDIDOS, String.valueOf(pedidoId), evento)
                 .join();
         log.info("Publicado en Kafka: {} (partición {}, offset {})", evento,

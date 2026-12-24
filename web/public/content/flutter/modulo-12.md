@@ -16,6 +16,8 @@ Reducir el acceso al GPS a un simple `bool` rompe la experiencia en móviles rea
 
 Modelando **`EstadoPermisoGps`** como **`sealed class`** de Dart 3, el compilador exige tratar en un `switch` exhaustivo las tres ramas: concedido, denegado temporalmente (explicar y reintentar) y denegado permanentemente (abrir Ajustes o permitir entrada manual de dirección).
 
+- **`NSLocationWhenInUseUsageDescription`:** texto obligatorio en iOS y permiso fino/aproximado en Android.
+
 #### Ejemplos
 
 ```animacion
@@ -30,8 +32,6 @@ flowchart LR
   Perm -->|"PermisoDenegadoPermanente"| Adj["Abrir Ajustes / Dirección manual"]
   Map <-->|"SeguimientoWsClient + Backoff"| WS["WebSocket (lat, lng)"]
 ```
-
-- **`NSLocationWhenInUseUsageDescription`:** texto obligatorio en iOS y permiso fino/aproximado en Android.
 
 **Modelo de permisos y coordenadas en `lib/mapa/estado_ubicacion.dart`:**
 
