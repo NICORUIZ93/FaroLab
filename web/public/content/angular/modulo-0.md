@@ -57,7 +57,21 @@ $ npm -v
 
 Si ves dos números, quedó instalado. Angular 22 pide Node.js 22.22.3 o más nuevo dentro de la 22, o 24.15 o más nuevo dentro de la 24.
 
-**Ejemplo 2 · Si la terminal no reconoce `node`**
+**Ejemplo 2 · Actualizar npm antes de seguir**
+
+Node.js 22 trae npm 10, y esa versión tiene un error que impide instalar algunos proyectos, por ejemplo los de Angular 21. Está corregido en npm 11, así que lo actualizas de una vez:
+
+1. Escribe `npm install -g npm@11` y espera.
+2. Escribe `npm -v`.
+
+```salida
+$ npm -v
+11.21.3
+```
+
+Si sale 11 o más, sigue. Si tu Node.js es el 24, ya traía npm 11 y no cambia nada.
+
+**Ejemplo 3 · Si la terminal no reconoce `node`**
 
 El mismo comando en una terminal que no encuentra Node.js.
 
@@ -75,11 +89,13 @@ Ese mensaje es el de Linux. En Windows y macOS cambian las palabras, pero dice l
 #### Comprueba que funciona
 
 1. Abre una terminal nueva, escribe `node -v` y presiona Enter. Debes ver: un número de versión que empieza con `v22` o `v24`, como `v22.23.5`.
-2. Escribe `npm -v` y presiona Enter. Debes ver: otro número, como `10.9.9`, sin ningún mensaje de error.
+2. Escribe `npm -v` y presiona Enter. Debes ver: otro número, como `11.21.3`, sin ningún mensaje de error. Si empieza por 10, haz el ejemplo 2.
 
 3. **Rompe y comprueba · 2 min:** escribe `node -V`, con la V en mayúscula, y presiona Enter. Debes ver: `node: bad option: -V`. Node.js sí está instalado (respondió), pero las opciones distinguen mayúsculas de minúsculas. Vuelve a escribir `node -v`, en minúscula, y debe salir otra vez el número de versión.
 
-**Si no ves eso:** sale `command not found` (o el aviso de Windows de que no reconoce `node`) → la terminal se abrió antes de instalar; ciérrala, ábrela de nuevo y repite. Si sigue igual, reinstala Node.js y reinicia el computador. Sale un número que empieza con `v18` o `v20` → tienes un Node.js viejo; instala la versión LTS de nodejs.org.
+**Si no ves eso:** `npm install -g` responde `EACCES` (en macOS o Linux) → tu usuario no puede escribir en esa carpeta; repite el comando con `sudo` delante. `npm -v` sigue en 10 después de actualizar → abre una terminal nueva.
+
+Sale `command not found` (o el aviso de Windows de que no reconoce `node`) → la terminal se abrió antes de instalar; ciérrala, ábrela de nuevo y repite. Si sigue igual, reinstala Node.js y reinicia el computador. Sale un número que empieza con `v18` o `v20` → tienes un Node.js viejo; instala la versión LTS de nodejs.org.
 
 ### Tema 2: Visual Studio Code y su terminal · Básico · 10 min
 
@@ -186,7 +202,7 @@ $ ng version
 
 Angular CLI       : 22.3.0
 Node.js           : 22.23.5
-Package Manager   : npm 10.9.9
+Package Manager   : npm 11.21.3
 Operating System  : linux x64
 ```
 
@@ -206,6 +222,8 @@ En Windows, PowerShell puede negarse a ejecutar `ng`: el mensaje dice que `ng.ps
 2. En la misma respuesta mira la línea de Node.js. Debes ver: el mismo número que te dio `node -v`, por ejemplo `Node.js           : 22.23.5`.
 
 3. **Rompe y comprueba · 2 min:** escribe `ng versoin` (con las letras cambiadas). Debes ver: `Error: Unknown argument: versoin`. El comando `ng` sí existe; lo que no reconoce es la palabra que le pasaste. Vuelve a escribir `ng version` bien y debe salir otra vez el dibujo «Angular CLI».
+
+**Si la versión es 21 o menor:** en tu computador quedó otra CLI instalada antes, y la terminal encuentra esa primero. Míralas con `which -a ng` (en Windows, `where ng`): sale una línea por cada una. Mientras tanto puedes seguir sin quitar nada: escribe `npx @angular/cli@22` en lugar de `ng`, por ejemplo `npx @angular/cli@22 new mi-primera-app`. Dentro de un proyecto, `ng` usa la versión de ese proyecto.
 
 **Si no ves eso:** la terminal no reconoce `ng` → la instalación no terminó o la terminal es anterior a ella; repite `npm install -g @angular/cli`, espera a que acabe y abre una terminal nueva. En Windows sale que `ng.ps1` no se puede cargar → ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, cierra la terminal y ábrela de nuevo.
 
@@ -240,7 +258,8 @@ Creas la aplicación `mi-primera-app` respondiendo Enter a las tres preguntas.
 
 1. En la terminal, ve a la carpeta donde guardas tus proyectos (por ejemplo, `cd Documentos`).
 2. Escribe `ng new mi-primera-app`.
-3. A cada pregunta, presiona Enter: CSS, sin SSR y ninguna herramienta de IA.
+3. La primera vez que usas `ng` puede salir una pregunta en inglés que empieza por `Would you like to share pseudonymous usage data`: ofrece enviar a Google datos de uso. Es opcional; responde `N` y Enter. No cambia nada del curso.
+4. A cada una de las otras tres preguntas, presiona Enter: CSS, sin SSR y ninguna herramienta de IA.
 
 ```salida
 $ ng new mi-primera-app
@@ -274,7 +293,26 @@ CREATE mi-primera-app/public/favicon.ico (15086 bytes)
 
 `√` marca cada pregunta ya respondida. `CREATE` es cada archivo nuevo, con su tamaño. La última línea aparece cuando npm termina de instalar los paquetes.
 
-**Ejemplo 2 · Arrancar la aplicación**
+**Ejemplo 2 · Si la descarga de paquetes falla**
+
+Esta es la salida real de crear un proyecto de Angular 21 con npm 10.9.9. Si te salió `✔ Packages installed successfully.`, pasa al ejemplo 3.
+
+```salida
+CREATE mi-primer-app/public/favicon.ico (15086 bytes)
+npm error Cannot read properties of null (reading 'edgesOut')
+✖ Package install failed, see above.
+The Schematic workflow failed. See above.
+```
+
+Los `CREATE` dicen que los archivos **sí** se crearon. Falló npm al descargar los paquetes, y por eso `npm start` responde después `Could not find the '@angular/build:dev-server' builder's node package`. No borres el proyecto:
+
+1. Actualiza npm: `npm install -g npm@11`. Comprueba con `npm -v` que diga 11.
+2. Entra a la carpeta: `cd mi-primera-app`.
+3. Borra la descarga a medias: `rm -rf node_modules package-lock.json`. En Windows (PowerShell): `Remove-Item -Recurse -Force node_modules, package-lock.json`; si dice que no existen, sigue.
+4. Descarga de nuevo: `npm install`. Al terminar debe decir `added` y un número de paquetes.
+5. Escribe `ng version`. Si dice 21, tienes una CLI vieja: mira el «Si no ves eso» del tema 3.
+
+**Ejemplo 3 · Arrancar la aplicación**
 
 Enciendes el servidor de desarrollo y abres la página.
 
@@ -318,7 +356,7 @@ NOTE: Raw file sizes do not reflect development server per-request transformatio
 
 Esa es la página de bienvenida que trae todo proyecto nuevo. Deja esa terminal abierta: mientras corre, la página está disponible.
 
-**Ejemplo 3 · Cambiar un texto con el servidor encendido**
+**Ejemplo 4 · Cambiar un texto con el servidor encendido**
 
 Cambias el saludo y la página se actualiza sola.
 
@@ -355,7 +393,7 @@ Component update sent to client(s).
 
 5. **Rompe y comprueba · 2 min:** con el servidor encendido, cambia el `<h1>` por `<h1>Hola, {{ titulo() }}</h1>` (con `titulo`, que no existe) y guarda. Debes ver: en la terminal, `✘ [ERROR] TS2339: Property 'titulo' does not exist on type 'App'.`, con la línea 235 de `app.html` señalada. La página se queda con el último cambio bueno. Vuelve a escribir `title()`, guarda y el error desaparece.
 
-**Si no ves eso:** `npm start` se queja de que no encuentra `package.json` → no entraste a la carpeta; escribe `cd mi-primera-app` y repite. La página no cambia en el paso 4 → el archivo no está guardado (la pestaña de VS Code muestra un punto blanco) o cerraste la terminal del servidor; guarda con Ctrl + S y vuelve a correr `npm start`.
+**Si no ves eso:** `ng new` termina en `Package install failed` o `npm start` dice `Could not find the '@angular/build:dev-server' builder` → faltan los paquetes; haz el ejemplo 2. `npm start` se queja de que no encuentra `package.json` → no entraste a la carpeta; escribe `cd mi-primera-app` y repite. La página no cambia en el paso 4 → el archivo no está guardado (la pestaña de VS Code muestra un punto blanco) o cerraste la terminal del servidor; guarda con Ctrl + S y vuelve a correr `npm start`.
 
 ## Autoevaluación del capítulo
 
