@@ -66,6 +66,8 @@ javac DemoLambdas.java && java DemoLambdas
 Ticket -> $149,00 COP
 ```
 
+La coma decimal depende del idioma de tu computador: en español sale `$149,00` y en inglés `$149.00`.
+
 #### Comprueba que funciona
 
 1. Fíjate en que ninguna interfaz llevó una clase auxiliar separada: cada lambda implementa directamente el método único de la interfaz estándar.

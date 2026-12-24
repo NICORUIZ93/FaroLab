@@ -49,14 +49,17 @@ public sealed interface ResultadoReserva permits ResultadoReserva.Aprobada, Resu
 }
 ```
 
+Guarda cada `record` e interfaz en su propio archivo dentro de `src/com/aurora/finalapp/` y compila:
+
 ```bash
 javac -d out src/com/aurora/finalapp/*.java
-java -cp out:... com.aurora.finalapp.TiendaAuroraFinalApp --solo-concurrencia
 ```
 
 ```salida
-Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, stockFinal=0
+(sin mensajes: compiló)
 ```
+
+Si no imprime nada, compiló. La aplicación que los usa, `TiendaAuroraFinalApp.java`, está completa en la «Red de seguridad» del tema 3; hace falta para ejecutar el tema 2.
 
 #### Comprueba que funciona
 
@@ -85,6 +88,17 @@ j15-concurrencia-h2
 ```
 
 **Prueba concurrente integrada en `TiendaAuroraFinalApp.java`:**
+
+Antes de ejecutar: copia `TiendaAuroraFinalApp.java` (tema 3), baja el driver de H2, guarda su ruta en la variable `H2` y empaqueta la aplicación:
+
+```bash
+curl -L -o h2.jar https://repo.maven.apache.org/maven2/com/h2database/h2/2.5.252/h2-2.5.252.jar
+H2=h2.jar
+javac -d out src/com/aurora/finalapp/*.java
+jar --create --file tienda-aurora-final.jar --main-class com.aurora.finalapp.TiendaAuroraFinalApp -C out .
+```
+
+En Windows usa Git Bash y separa las rutas de `-cp` con `;` en lugar de `:`. La variable `H2` vive solo en esa terminal: si abres otra, repite `H2=h2.jar`.
 
 ```bash
 java -cp tienda-aurora-final.jar:$H2 com.aurora.finalapp.TiendaAuroraFinalApp --solo-concurrencia

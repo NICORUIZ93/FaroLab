@@ -64,6 +64,178 @@ tasks.test {
 }
 ```
 
+**Archivo — `settings.gradle.kts`**, en la raíz `tienda-aurora/`. Le dice a Gradle qué carpetas son parte del proyecto (en el tema 3 se suma `:app`):
+
+```kotlin
+rootProject.name = "tienda-aurora"
+
+include(":dominio")
+```
+
+**Las clases del dominio.** Son las reglas de la tienda, y los módulos 6 y 7 las prueban. Escríbelas todas; juntas forman el proyecto que vas a compilar. La número once, `ProcesadorPedido.java`, la copias en el tema 3.
+
+`dominio/src/main/java/com/aurora/dominio/Producto.java`
+
+```java
+package com.aurora.dominio;
+
+// precioCentavos: dinero en long, sin decimales (módulo 0)
+public record Producto(String sku, String nombre, long precioCentavos) {
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/LineaPedido.java`
+
+```java
+package com.aurora.dominio;
+
+public record LineaPedido(Producto producto, int cantidad) {
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/Recibo.java`
+
+```java
+package com.aurora.dominio;
+
+public record Recibo(String referenciaPago, String correoCliente, long totalCentavos) {
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/SinStockException.java`
+
+```java
+package com.aurora.dominio;
+
+// Error de negocio con sus datos, para que quien lo atrape no tenga que leer el texto
+public class SinStockException extends RuntimeException {
+    private final String sku;
+    private final int solicitado;
+    private final int disponible;
+
+    public SinStockException(String sku, int solicitado, int disponible) {
+        super("Sin stock para " + sku + ": pediste " + solicitado + ", disponible " + disponible);
+        this.sku = sku;
+        this.solicitado = solicitado;
+        this.disponible = disponible;
+    }
+
+    public String getSku() { return sku; }
+    public int getSolicitado() { return solicitado; }
+    public int getDisponible() { return disponible; }
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/PagoRechazadoException.java`
+
+```java
+package com.aurora.dominio;
+
+public class PagoRechazadoException extends RuntimeException {
+    public PagoRechazadoException(String mensaje) {
+        super(mensaje);
+    }
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/PasarelaPago.java`
+
+```java
+package com.aurora.dominio;
+
+// Interfaz: el dominio pide cobrar, sin saber qué banco lo hace
+public interface PasarelaPago {
+    String cobrar(String correo, long montoCentavos);
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/NotificadorCliente.java`
+
+```java
+package com.aurora.dominio;
+
+public interface NotificadorCliente {
+    void enviarRecibo(Recibo recibo);
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/InventarioMemoria.java`
+
+```java
+package com.aurora.dominio;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class InventarioMemoria {
+    private final Map<String, Integer> existencias = new HashMap<>();
+
+    // merge suma a lo que ya había; si el SKU es nuevo, lo crea
+    public void registrarStock(String sku, int unidades) {
+        existencias.merge(sku, unidades, Integer::sum);
+    }
+
+    public int consultarStock(String sku) {
+        return existencias.getOrDefault(sku, 0);
+    }
+
+    public void descontarStock(String sku, int unidades) {
+        int disponible = consultarStock(sku);
+        if (unidades > disponible) {
+            throw new SinStockException(sku, unidades, disponible);
+        }
+        existencias.put(sku, disponible - unidades);
+    }
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/CalculadoraPedido.java`
+
+```java
+package com.aurora.dominio;
+
+import java.util.List;
+
+public class CalculadoraPedido {
+    public long calcularSubtotal(List<LineaPedido> lineas) {
+        if (lineas == null || lineas.isEmpty()) {
+            throw new IllegalArgumentException("El pedido debe tener al menos una línea");
+        }
+        return lineas.stream()
+                .mapToLong(l -> l.producto().precioCentavos() * l.cantidad())
+                .sum();
+    }
+
+    // AURORA10 descuenta 10 %, VIP20 20 %; cualquier otro cupón (o ninguno) no descuenta
+    public long aplicarCupon(long subtotal, String cupon) {
+        int porcentaje = switch (cupon == null ? "" : cupon) {
+            case "AURORA10" -> 10;
+            case "VIP20" -> 20;
+            default -> 0;
+        };
+        return subtotal - subtotal * porcentaje / 100;
+    }
+
+    // IVA del 19 %, redondeado al centavo más cercano (el + 50 hace el redondeo)
+    public long calcularTotalConIva(long base) {
+        return (base * 119 + 50) / 100;
+    }
+}
+```
+
+`dominio/src/main/java/com/aurora/dominio/ValidadorSku.java`
+
+```java
+package com.aurora.dominio;
+
+public class ValidadorSku {
+    // Tres letras mayúsculas, un guion y tres números: CAF-001
+    public static boolean esValido(String sku) {
+        return sku != null && sku.matches("[A-Z]{3}-[0-9]{3}");
+    }
+}
+```
+
 ```bash
 gradle :dominio:compileJava
 ```
@@ -77,8 +249,8 @@ BUILD SUCCESSFUL
 
 #### Comprueba que funciona
 
-1. Crea una carpeta `tienda-aurora/dominio/src/main/java/com/aurora/dominio` y coloca ahí `Producto.java`.
-2. **Rompe y comprueba · 2 min:** predice qué ocurrirá si mueves temporalmente `Producto.java` a `dominio/src/Producto.java` (fuera de `src/main/java`). Ejecuta `:dominio:compileJava --rerun-tasks`, comprueba el aviso `> Task :dominio:compileJava NO-SOURCE` y devuélvelo a su carpeta estándar.
+1. Crea `settings.gradle.kts`, `dominio/build.gradle.kts` y los diez archivos `.java` de arriba, y ejecuta `gradle :dominio:compileJava` desde `tienda-aurora/`. Debes ver: `BUILD SUCCESSFUL`.
+2. **Rompe y comprueba · 2 min:** renombra la carpeta `dominio/src/main/java` a `dominio/src/fuente` y ejecuta `gradle :dominio:compileJava --rerun-tasks`. Debes ver: `> Task :dominio:compileJava NO-SOURCE`, porque Gradle solo busca código en `src/main/java`. Devuélvele su nombre.
 
 ---
 
@@ -105,7 +277,7 @@ flowchart LR
   Build --> Maven["Resuelve dependencias transitivas en mavenCentral()"]
 ```
 
-**Generación y verificación real del wrapper (OpenJDK 25 + Gradle 9.9.4):**
+**Generación y verificación real del wrapper (OpenJDK 25 + Gradle 9.9.4).** El tercer comando necesita el submódulo `:app`: ejecútalo después del tema 3.
 
 ```bash
 gradle wrapper
@@ -155,7 +327,9 @@ Además, como `build.gradle.kts` es código Kotlin real, puedes registrar tus pr
 j05-gradle-run
 ```
 
-**Archivo — `app/build.gradle.kts` y `TiendaAuroraApp.java`:**
+Antes de ejecutar: copia `ProcesadorPedido.java` (está en la «Red de seguridad» del tema 4) junto a las demás clases del dominio, y cambia la última línea de `settings.gradle.kts` a `include(":dominio", ":app")`.
+
+**Archivo — `app/build.gradle.kts` y `app/src/main/java/com/aurora/app/TiendaAuroraApp.java`:**
 
 ```kotlin
 plugins {

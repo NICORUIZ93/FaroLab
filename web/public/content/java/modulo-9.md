@@ -18,6 +18,45 @@ Una trampa frecuente al llegar con Java moderno es intentar anotar un `record` c
 
 #### Ejemplos
 
+**El proyecto:** usa el `tienda-datos` del módulo 8, con este `build.gradle.kts` (suma Hibernate y la tarea `runJpa`):
+
+```kotlin
+plugins {
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("com.h2database:h2:2.5.252")
+    implementation("org.hibernate.orm:hibernate-core:7.4.15.Final")
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+// Tarea propia: ejecuta la demo con `gradle runJpa`
+tasks.register<JavaExec>("runJpa") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "com.aurora.jpa.DemoJpaTienda"
+}
+```
+
+Los cuatro archivos `.java` van en `src/main/java/com/aurora/jpa/` y `persistence.xml` en `src/main/resources/META-INF/`. `CategoriaEntity.java` y `DemoJpaTienda.java` están en la «Red de seguridad» de los temas 3 y 4; cópialos antes de ejecutar.
+
+`ResumenProductoDto.java` es el `record` que usa la consulta del tema 5:
+
+```java
+package com.aurora.jpa;
+
+// Solo los campos que la pantalla necesita: no es una entidad
+public record ResumenProductoDto(String sku, String nombre, String categoria, long precioCentavos) {
+}
+```
+
 ```animacion
 j09-jpa-entity
 ```
@@ -144,7 +183,7 @@ public class ProductoEntity {
 </details>
 
 ```bash
-JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJpa
+gradle runJpa
 ```
 
 ```salida
@@ -491,7 +530,7 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 1. Compila y ejecuta `DemoJpaTienda`:
 
 ```bash
-JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJpa
+gradle runJpa
 ```
 
 2. Verifica las métricas reales de salida:

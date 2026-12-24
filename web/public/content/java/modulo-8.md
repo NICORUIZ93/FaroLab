@@ -24,13 +24,43 @@ j08-jdbc-conexion
 
 [Laboratorio visual interactivo: Anatomía de JDBC y transacciones](/visuals/temas/java/modulo-17-jdbc-transaccion.html)
 
-**Archivo — `build.gradle.kts` mínimo para JDBC con H2 2.5 y conexión segura:**
+**Archivos del proyecto `tienda-datos`** (una carpeta nueva; al instalar Gradle queda disponible el comando `gradle`):
+
+`settings.gradle.kts`, en la raíz:
 
 ```kotlin
+rootProject.name = "tienda-datos"
+```
+
+`build.gradle.kts`, en la raíz. El plugin `application` compila el proyecto, `repositories` dice de dónde se baja H2 y la tarea `runJdbc` ejecuta la demo:
+
+```kotlin
+plugins {
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
 dependencies {
     implementation("com.h2database:h2:2.5.252")
 }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+// Tarea propia: ejecuta la demo con `gradle runJdbc`
+tasks.register<JavaExec>("runJdbc") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "com.aurora.jdbc.DemoJdbcTienda"
+}
 ```
+
+El código va en `src/main/java/com/aurora/jdbc/DemoJdbcTienda.java`. El archivo completo está en la «Red de seguridad» del tema 4: cópialo desde el principio y en cada tema mira la parte que se explica.
+
+Así se crea la tabla dentro de ese archivo:
 
 ```java
 // DB_CLOSE_DELAY=-1 mantiene la BD H2 en memoria viva entre conexiones mientras viva el proceso
@@ -50,7 +80,7 @@ try (Connection conn = DriverManager.getConnection(url, "sa", "");
 ```
 
 ```bash
-JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJdbc
+gradle runJdbc
 ```
 
 ```salida
@@ -387,7 +417,7 @@ PAN-002 tras commit válido (debe bajar a 1): Producto[sku=PAN-002, nombre=Pan d
 1. Compila y ejecuta el laboratorio `tienda-datos`:
 
 ```bash
-JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home gradle runJdbc
+gradle runJdbc
 ```
 
 2. Verifica la salida completa obtenida en laboratorio:
