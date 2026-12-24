@@ -176,7 +176,7 @@ ng-new-preguntas
 
 Creas la aplicación `mi-primera-app` respondiendo Enter a las tres preguntas.
 
-1. En la terminal, ve a la carpeta donde guardas tus proyectos (por ejemplo, `cd Documentos`).
+1. En la terminal, ve a la carpeta donde guardas tus proyectos (por ejemplo, `cd Documents`).
 2. Escribe `ng new mi-primera-app`.
 3. La primera vez que usas `ng` puede salir una pregunta en inglés que empieza por `Would you like to share pseudonymous usage data`: ofrece enviar a Google datos de uso. Es opcional; responde `N` y Enter. No cambia nada del curso.
 4. A cada una de las otras tres preguntas, presiona Enter. Esto es lo que preguntan:
