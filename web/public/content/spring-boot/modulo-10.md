@@ -120,7 +120,6 @@ package co.reparto.api;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.resilience.annotation.EnableResilientMethods;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -132,7 +131,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 // Activa los proxies necesarios para ejecutar métodos @Async en hilos separados
 @EnableAsync
 @EnableResilientMethods
-@EnableCaching
 public class RepartoApiApplication {
 
 	public static void main(String[] args) {
