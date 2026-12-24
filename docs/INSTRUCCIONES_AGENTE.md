@@ -22,4 +22,4 @@ Aplica el [estándar vigente](ESTANDAR.md), lee primero el [contexto maestro de 
 
 - **Prioridad 1:** nivelar `clean-code` (M0–M18) y `angular` (M0–M34) con comentarios al 100 % (Regla 9), capturas reales (Regla 1) y herramientas corporativas (Regla 10).
 - **Prioridad 2:** capturas reales y re-verificación en caliente de `java`, `spring-boot` (M3–M18) y `spring-microservices`.
-- **Prioridad 3:** migrar a v4 `docker`, `sql`, `kubernetes`, `linux`, `cloud`, `ciberseguridad`, `ios` y el bloque de ingeniería/matemáticas en `docs/PLAN.md`.
+- **Prioridad 3:** migrar a v4 `sql`, `linux`, `ios` y el bloque de ingeniería/matemáticas en `docs/PLAN.md`.

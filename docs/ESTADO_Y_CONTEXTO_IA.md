@@ -108,7 +108,7 @@ Divididos en dos bloques muy claros para priorizar:
 
 1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` y `kubernetes` ya migrados):**
    - `cloud` (15 módulos M0–M14, formato v4 verificado con Floci; retirados los antiguos 15–35 el 2026-12-15)
-   - `ciberseguridad` (16 módulos, promedio 623 palabras — demasiado corto, sin v4 ni capturas)
+   - `ciberseguridad` (18 módulos en v4 desde el 2026-12-23, 158 salidas verificadas con `tools/verificador-docker`; faltan Active Directory, móvil, memoria completa e IA)
    - `ios` (15 módulos, 81 % comentados, 98 imgs — texto muy largo ~16.8k palabras/módulo sin formato v4)
    - `sql` (14 módulos, 5 % comentados, 0 imgs)
    - `linux` (13 módulos, 0 imgs)
@@ -127,7 +127,7 @@ Divididos en dos bloques muy claros para priorizar:
 | **P0 (Hecho hoy)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
 | **P1** | **Capturas + pruebas en caliente de `clean-code`** (Angular cerrado el 14 dic: M0–M34 verificado, «Rompe y comprueba», capturas, comentarios M30–M34 y herramientas de empresa) | clean-code tiene comentarios al 100 % pero 0 capturas |
 | **P1.5** | **Agregar capturas reales (`figures/*.png`) y re-verificar M3–M18 en `java`, `spring-boot` y `spring-microservices`** | Tienen 0 imágenes reales frente a `farologistica-360` y `flutter`; el alumno necesita ver evidencia visual de Swagger, métricas y endpoints vivos |
-| **P2** | **Migrar Software/Infra (`sql`, `linux`, `cloud`, `ciberseguridad`, `ios`; `docker` y `kubernetes` ya hechos) a v4 real** | Cursos técnicos centrales con promedio bajo (ej. `ciberseguridad` 623 palabras) y sin `animacion` ni laboratorio probado paso a paso |
+| **P2** | **Migrar Software/Infra (`sql`, `linux`, `ios`; `docker`, `kubernetes`, `cloud` y `ciberseguridad` ya hechos) a v4 real** | Cursos técnicos centrales con promedio bajo y sin `animacion` ni laboratorio probado paso a paso |
 | **P3** | **Completar visual/práctica en Matemáticas, Circuitos, Electrónica y Control** (los visuales HTML ya están depurados: quedan 15 y todos enlazados) | Unificar la experiencia de talleres y cálculos verificados con Python/KaTeX sin romper las pruebas existentes de `academy.spec.ts` |
 
 ---
