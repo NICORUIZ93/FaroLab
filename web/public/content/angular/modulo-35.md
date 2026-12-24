@@ -759,7 +759,7 @@ Eso es con dos panes de bono y una mantecada. Al tocar «Quitar» en la mantecad
 #### Comprueba que funciona
 
 1. Guarda `carrito.ts`, `app.ts` y `app.html` del ejemplo 1. Debes ver: un tercer enlace en el menú, «Carrito (0)».
-2. Guarda la página del carrito del ejemplo 3, agrega también una mantecada y abre `/carrito`. Debes ver: «Total: $ 8.000». Toca «Quitar» en la mantecada: «Total: $ 5.000»; recarga con F5 y sigue en «Total: $ 5.000».
+2. Guarda los archivos de los ejemplos 2 y 3, agrega dos panes de bono desde `/productos/1` y una mantecada desde `/productos/3`, y toca «Carrito (3)». Debes ver: «Total: $ 8.000». Toca «Quitar» en la mantecada: «Total: $ 5.000»; recarga con F5 y sigue en «Total: $ 5.000».
 
 **Si no ves eso:** el build dice que `Service` no existe en `@angular/core` → tu Angular es anterior a la 22; usa `@Injectable({ providedIn: 'root' })`. Al recargar el carrito vuelve a 0 → falta el `effect` que guarda en `localStorage`, o el signal no empieza con `localStorage.getItem('carrito')`.
 
@@ -1082,6 +1082,7 @@ Eso se ve en `/productos/9`. La primera línea la escribe el navegador; la segun
 #### Comprueba que funciona
 
 1. Abre `/productos/1`. Debes ver: «Pan de bono» y ninguna línea `Error HTTP` nueva: solo se registran las peticiones que fallan.
+2. Escribe `localhost:4200/productos/9` en la barra, con F12 abierto. Debes ver: «Ese producto no existe.» y, en la consola, `Error HTTP 404 /api/productos/9.json`.
 
 **Si no ves eso:** sale la línea del navegador (`Failed to load resource`) pero no `Error HTTP` → el interceptor no está registrado; falta `withInterceptors([registroInterceptor])` en `provideHttpClient`. Escribiste `/productos/9` y abrió «Esta página no existe.» → revisa que la ruta `productos/:id` siga antes de `'**'`.
 

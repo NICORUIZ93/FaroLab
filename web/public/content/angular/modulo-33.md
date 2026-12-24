@@ -873,7 +873,7 @@ Este es peor: la prueba pasa y `npm run typecheck` no da error. Solo los dos avi
 
 #### Comprueba que funciona
 
-1. Cambia `<view>` por `<View>` como en el ejemplo 1 y ejecuta `npx vitest run --project node src/app/ver.test.ts`. Debes ver: `element <View> is capitalized; element names in a template are lowercase, such as <view>.`; con `npm run typecheck`, `error NG8001: 'View' is not a known element`.
+1. Cambia `<view>` por `<View>` como en el ejemplo 1, crea otra vez `src/app/ver.test.ts` (tema 2, ejemplo 3; lo borraste en el tema 7) y ejecuta `npx vitest run --project node src/app/ver.test.ts`. Debes ver: `element <View> is capitalized; element names in a template are lowercase, such as <view>.`; con `npm run typecheck`, `error NG8001: 'View' is not a known element`.
 2. Vuelve a escribir `<view>` y `</view>` en minúscula y repite. Debes ver: `Test Files  1 passed (1)` y el árbol con `RawText "Pedidos: 0"`.
 
 **Si no ves eso:** en el ejemplo 2 no salen los avisos `[angular-native]` → te faltó `--silent=false`, que deja ver lo que se imprime. Sigue el error del paso 1 → quedó una `</View>` de cierre en mayúscula.

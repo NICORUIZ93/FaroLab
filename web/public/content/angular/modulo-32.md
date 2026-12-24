@@ -316,7 +316,7 @@ $ ng test ui-espiga --watch=false
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
+1. **Rompe y comprueba · 2 min:** en `projects/ui-espiga/src/public-api.ts` borra la línea `export * from './lib/ui-espiga';`, pon en `projects/admin` el `app.ts` del ejemplo 1 del tema 4 (el que usa la tarjeta), ejecuta `ng build ui-espiga` y después `ng build admin`. Debes ver: `✘ [ERROR] TS2305: Module '"ui-espiga"' has no exported member 'TarjetaProducto'.` Lo que no sale por `public-api.ts` no existe para las demás aplicaciones. Vuelve a ponerla y construye la librería.
 
 **Si no ves eso:** la prueba falla porque no encuentra `UiEspiga` → el `.spec.ts` sigue siendo el que generó la CLI; cámbialo para que importe `TarjetaProducto`. La prueba falla porque falta un input requerido → los dos `setInput` (`nombre` y `precio`) deben ir antes de `await fixture.whenStable()`.
 
