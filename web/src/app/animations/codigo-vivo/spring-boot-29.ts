@@ -18,13 +18,13 @@ export const SB29_POSTGIS_COLUMNA: LiveCodeConfig = {
     {
       caption: 'Solución: activar PostGIS y usar una columna geography(Point, 4326) con índice GIST.',
       files: [{
-        name: 'V7__conductores_ubicacion.sql',
-        code: "CREATE EXTENSION IF NOT EXISTS postgis;\nALTER TABLE conductores ADD COLUMN ubicacion geography(Point, 4326);\nUPDATE conductores SET ubicacion = ST_MakePoint(-74.0817, 4.6097)::geography WHERE id = 1;\nCREATE INDEX idx_conductores_ubicacion ON conductores USING GIST (ubicacion);",
+        name: 'V8__conductores_ubicacion.sql',
+        code: "CREATE EXTENSION IF NOT EXISTS postgis;\nALTER TABLE conductores ADD COLUMN ubicacion geography(Point, 4326);\nCREATE INDEX idx_conductores_ubicacion ON conductores USING GIST (ubicacion);",
       }],
-      active: 'V7__conductores_ubicacion.sql',
+      active: 'V8__conductores_ubicacion.sql',
       output: {
-        cmd: "psql -c \"SELECT ST_AsText(ubicacion) FROM conductores WHERE id=1;\"",
-        lines: ['\u2714 POINT(-74.0817 4.6097)'],
+        cmd: './gradlew bootRun',
+        lines: ['\u2714 Migrating schema "public" to version "8 - conductores ubicacion"'],
       },
     },
   ],
@@ -49,12 +49,12 @@ export const SB29_DISTANCIA: LiveCodeConfig = {
       caption: 'Solución: ST_DistanceSphere devuelve metros reales sobre la esfera terrestre (haversine).',
       files: [{
         name: 'distancias.sql',
-        code: "SELECT c.nombre,\n       ROUND(ST_DistanceSphere(\n           c.ubicacion::geometry,\n           ST_MakePoint(-74.0758, 4.5981))) AS metros\nFROM conductores c\nORDER BY metros;",
+        code: "SELECT c.nombre,\n       ROUND(ST_DistanceSphere(\n           c.ubicacion::geometry,\n           ST_SetSRID(ST_MakePoint(-74.0758, 4.5981), 4326))) AS metros\nFROM conductores c\nWHERE c.ubicacion IS NOT NULL\nORDER BY metros;",
       }],
       active: 'distancias.sql',
       output: {
         cmd: 'psql -f distancias.sql',
-        lines: ['\u2714 Carlos Rojas | 1446    (metros reales desde el cliente)', '   Diego Pe\u00f1a   | 3581'],
+        lines: ['\u2714 Luis Mesa    |     0', '   Carlos Rojas |  1446', '   Diego Pe\u00f1a   |  3310'],
       },
     },
   ],
@@ -76,15 +76,15 @@ export const SB29_CERCANOS: LiveCodeConfig = {
       },
     },
     {
-      caption: 'Solución: ST_DWithin filtra por radio con el índice GIST y ORDER BY la distancia, todo en la BD.',
+      caption: 'Solución: ST_DWithin filtra por radio con el índice GIST y ORDER BY ordena por distancia, todo en la BD.',
       files: [{
-        name: 'ConductorRepository.java',
-        code: "@Query(value = \"\"\"\n    SELECT c.id, c.nombre,\n           ROUND(ST_DistanceSphere(c.ubicacion::geometry,\n                 ST_MakePoint(:lon, :lat))) AS metros\n    FROM conductores c\n    WHERE ST_DWithin(c.ubicacion,\n          ST_MakePoint(:lon, :lat)::geography, :radio)\n    ORDER BY metros\n    \"\"\", nativeQuery = true)\nList<ConductorCercano> cercanos(double lon, double lat, double radio);",
+        name: 'CercaniaController.java',
+        code: "return jdbc.sql(\"\"\"\n        select id, nombre,\n               cast(round(ST_Distance(ubicacion,\n                    ST_MakePoint(:lon, :lat)::geography)) as bigint) as metros\n        from conductores\n        where ST_DWithin(ubicacion,\n              ST_MakePoint(:lon, :lat)::geography, :radio)\n        order by metros\n        \"\"\")\n        .param(\"lon\", lon).param(\"lat\", lat).param(\"radio\", radio)\n        .query(ConductorCercano.class).list();",
       }],
-      active: 'ConductorRepository.java',
+      active: 'CercaniaController.java',
       output: {
         cmd: "curl 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'",
-        lines: ['\u2714 [{"nombre":"Luis Mesa","metros":0},{"nombre":"Carlos Rojas","metros":1446}]'],
+        lines: ['\u2714 [{"nombre":"Luis Mesa","metros":0},{"nombre":"Carlos Rojas","metros":1440}]'],
       },
     },
   ],
@@ -97,10 +97,10 @@ export const SB29_INDICE: LiveCodeConfig = {
       files: [{ name: 'sin-indice.sql', code: "-- \u2718 Sin indice GIST sobre ubicacion\nEXPLAIN ANALYZE\nSELECT * FROM conductores\nWHERE ST_DWithin(ubicacion, :punto, 3000);" }],
       active: 'sin-indice.sql',
       output: { cmd: 'EXPLAIN ANALYZE', lines: ['\u2718 Seq Scan on conductores (recorre las 10 000 filas)'] } },
-    { caption: 'Solución: con el índice GIST, el plan usa un Index Scan y filtra por caja antes de medir.',
+    { caption: 'Solución: con el índice GIST y suficientes filas, el plan usa el índice y filtra por caja antes de medir.',
       files: [{ name: 'con-indice.sql', code: "CREATE INDEX idx_ubic ON conductores USING GIST (ubicacion);\nEXPLAIN ANALYZE\nSELECT * FROM conductores\nWHERE ST_DWithin(ubicacion, :punto, 3000);" }],
       active: 'con-indice.sql',
-      output: { cmd: 'EXPLAIN ANALYZE', lines: ['\u2714 Index Scan using idx_ubic (solo las candidatas cercanas)'] } },
+      output: { cmd: 'EXPLAIN ANALYZE', lines: ['\u2714 Bitmap Index Scan on idx_ubic (solo las candidatas cercanas)'] } },
   ],
 };
 
@@ -112,9 +112,9 @@ export const SB29_AREA: LiveCodeConfig = {
       active: 'radio.sql',
       output: { cmd: 'Zona de reparto irregular', lines: ['Un circulo no describe un barrio'] } },
     { caption: 'Solución: ST_Within con un polígono (la zona) definido por sus vértices.',
-      files: [{ name: 'zona.sql', code: "SELECT nombre FROM conductores\nWHERE ST_Within(\n  ubicacion::geometry,\n  ST_GeomFromText('POLYGON((-74.09 4.59,-74.06 4.59,-74.06 4.62,-74.09 4.62,-74.09 4.59))', 4326)\n);" }],
+      files: [{ name: 'zona.sql', code: "SELECT nombre FROM conductores\nWHERE ST_Within(\n  ubicacion::geometry,\n  ST_GeomFromText('POLYGON((-74.09 4.59,-74.06 4.59,-74.06 4.63,-74.09 4.63,-74.09 4.59))', 4326)\n);" }],
       active: 'zona.sql',
-      output: { cmd: 'psql -f zona.sql', lines: ['\u2714 Carlos Rojas', '   Luis Mesa  (solo los dentro del poligono)'] } },
+      output: { cmd: 'psql -f zona.sql', lines: ['\u2714 Carlos Rojas', '   Diego Pe\u00f1a', '   Luis Mesa  (solo los de dentro del poligono)'] } },
   ],
 };
 

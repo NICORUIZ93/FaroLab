@@ -11,7 +11,7 @@ export const SB28_RECIBIR: LiveCodeConfig = {
       }],
       active: 'ImagenController.java',
       output: {
-        cmd: "curl -X POST localhost:8080/imagenes -F 'archivo=@foto.jpg'",
+        cmd: "curl -X POST localhost:8080/imagenes -F 'archivo=@comprobante.png'",
         lines: ['\u2718 HTTP 415 Unsupported Media Type'],
       },
     },
@@ -23,8 +23,8 @@ export const SB28_RECIBIR: LiveCodeConfig = {
       }],
       active: 'ImagenController.java',
       output: {
-        cmd: "curl -s -X POST localhost:8080/imagenes -F 'archivo=@comprobante.jpg'",
-        lines: ['\u2714 {"nombreOriginal":"comprobante.jpg","tipo":"image/jpeg","bytes":31245}'],
+        cmd: "curl -s -u operador:operador123 -F 'archivo=@comprobante.png' localhost:8080/imagenes",
+        lines: ['\u2714 {"nombreOriginal":"comprobante.png","bytes":70,"tipo":"image/png"}'],
       },
     },
   ],
@@ -46,10 +46,10 @@ export const SB28_GUARDAR: LiveCodeConfig = {
       },
     },
     {
-      caption: 'Solución: validar el tipo, generar un UUID + extensión y comprobar que el destino queda dentro de la carpeta.',
+      caption: 'Solución: validar el tipo y generar un nombre propio con UUID, sin usar nada del nombre original.',
       files: [{
         name: 'AlmacenImagenes.java',
-        code: "if (!TIPOS.contains(archivo.getContentType()))\n    throw new IllegalArgumentException(\"Tipo no permitido: \" + archivo.getContentType());\nString nombre = UUID.randomUUID() + ext;\nPath destino = raiz.resolve(nombre).normalize();\nif (!destino.startsWith(raiz))\n    throw new IllegalArgumentException(\"Ruta inválida\");\narchivo.transferTo(destino);",
+        code: "String extension = TIPOS.get(tipo);\nif (extension == null) {\n    throw new ImagenInvalidaException(\"Tipo no permitido: \" + tipo);\n}\nString nombre = UUID.randomUUID() + extension;\narchivo.transferTo(raiz.resolve(nombre));",
       }],
       active: 'AlmacenImagenes.java',
       output: {
@@ -72,19 +72,19 @@ export const SB28_SERVIR: LiveCodeConfig = {
       active: 'sin_servir.java',
       output: {
         cmd: 'La app intenta mostrar la imagen',
-        lines: ['\u2718 No hay URL pública para el Image.network'],
+        lines: ['\u2718 No hay URL para pedir la imagen'],
       },
     },
     {
-      caption: 'Solución: exponer la carpeta como recursos estáticos y devolver la URL pública construida con ServletUriComponentsBuilder.',
+      caption: 'Solución: exponer la carpeta como recursos estáticos y devolver la URL construida con ServletUriComponentsBuilder.',
       files: [{
-        name: 'ConfiguracionWeb.java',
+        name: 'ImagenesWebConfig.java',
         code: "registry.addResourceHandler(\"/imagenes/**\")\n        .addResourceLocations(\"file:uploads/\");\n\n// en el controlador, tras guardar:\nString url = ServletUriComponentsBuilder.fromCurrentContextPath()\n    .path(\"/imagenes/\").path(nombre).toUriString();\nreturn Map.of(\"url\", url);",
       }],
-      active: 'ConfiguracionWeb.java',
+      active: 'ImagenesWebConfig.java',
       output: {
         cmd: 'curl -s -o /dev/null -w \'%{http_code} %{content_type}\\n\' "$URL"',
-        lines: ['\u2714 200 image/jpeg'],
+        lines: ['\u2714 200 image/png'],
       },
     },
   ],
@@ -107,14 +107,14 @@ export const SB28_VARIOS: LiveCodeConfig = {
 export const SB28_LIMITES: LiveCodeConfig = {
   title: 'Spring M28: límites de tamaño y errores claros',
   steps: [
-    { caption: 'Error típico: un archivo enorme tumba la petición con un 500 feo y sin explicación.',
-      files: [{ name: 'sin-limite.yml', code: "# \u2718 Sin control: el cliente ve un 500 generico\nspring:\n  servlet:\n    multipart:\n      max-file-size: 5MB" }],
+    { caption: 'Error típico: el cliente recibe un 413 en inglés que no dice cuál es el límite.',
+      files: [{ name: 'sin-limite.yml', code: "# Solo el limite, sin mensaje propio\nspring:\n  servlet:\n    multipart:\n      max-file-size: 5MB" }],
       active: 'sin-limite.yml',
-      output: { cmd: "curl -F 'archivo=@video-100mb.mp4' ...", lines: ['\u2718 HTTP 500 Internal Server Error'] } },
+      output: { cmd: "curl -F 'archivo=@video-100mb.mp4' ...", lines: ['\u2718 413 {"detail":"Maximum upload size exceeded",...}'] } },
     { caption: 'Solución: capturar MaxUploadSizeExceededException y responder 413 con un mensaje útil.',
-      files: [{ name: 'Handler.java', code: "@ExceptionHandler(MaxUploadSizeExceededException.class)\npublic ResponseEntity<Map<String,String>> grande() {\n    return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)\n        .body(Map.of(\"error\", \"El archivo supera el limite de 5 MB\"));\n}" }],
+      files: [{ name: 'Handler.java', code: "@ExceptionHandler(MaxUploadSizeExceededException.class)\npublic ResponseEntity<Map<String,String>> grande() {\n    return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)\n        .body(Map.of(\"error\", \"El archivo supera el límite de 5 MB\"));\n}" }],
       active: 'Handler.java',
-      output: { cmd: "curl -s -o /dev/null -w '%{http_code}' -F 'archivo=@video.mp4' ...", lines: ['\u2714 413  {"error":"El archivo supera el limite de 5 MB"}'] } },
+      output: { cmd: "curl -s -o /dev/null -w '%{http_code}' -F 'archivo=@video.mp4' ...", lines: ['\u2714 413  {"error":"El archivo supera el límite de 5 MB"}'] } },
   ],
 };
 
@@ -126,7 +126,7 @@ export const SB28_DESCARGAR: LiveCodeConfig = {
       active: 'crudo.java',
       output: { cmd: 'GET /imagenes/descargar/x.jpg', lines: ['\u2718 El navegador descarga "descargar" sin extension'] } },
     { caption: 'Solución: devolver un Resource con Content-Type y Content-Disposition para el nombre.',
-      files: [{ name: 'descarga.java', code: "Resource r = new UrlResource(ruta.toUri());\nreturn ResponseEntity.ok()\n    .contentType(MediaType.IMAGE_JPEG)\n    .header(HttpHeaders.CONTENT_DISPOSITION, \"inline; filename=\\\"\" + nombre + \"\\\"\")\n    .body(r);" }],
+      files: [{ name: 'descarga.java', code: "Resource archivo = new FileSystemResource(ruta);\nreturn ResponseEntity.ok()\n    .contentType(MediaTypeFactory.getMediaType(archivo)\n        .orElse(MediaType.APPLICATION_OCTET_STREAM))\n    .header(HttpHeaders.CONTENT_DISPOSITION,\n        ContentDisposition.inline().filename(nombre).build().toString())\n    .body(archivo);" }],
       active: 'descarga.java',
       output: { cmd: "curl -s -D - localhost:8080/imagenes/descargar/x.jpg | head -3", lines: ['\u2714 HTTP/1.1 200', '   Content-Type: image/jpeg', '   Content-Disposition: inline; filename="x.jpg"'] } },
   ],

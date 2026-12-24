@@ -1,8 +1,12 @@
 # Módulo 29: Consultas geoespaciales: encontrar lo más cercano con PostGIS
 
-**Objetivo:** que `reparto-api` responda la pregunta clave de cualquier app con mapa: «¿qué conductores están cerca de este cliente?». Usarás **PostGIS** (la extensión geoespacial de PostgreSQL), guardarás coordenadas en una columna `geography(Point)`, medirás distancias reales en metros y ordenarás por cercanía con `ST_DWithin` y `ST_DistanceSphere`.
+**Objetivo:** que `reparto-api` responda la pregunta clave de cualquier app con mapa: «¿qué conductores están cerca de este cliente?». Usarás **PostGIS** (la extensión geoespacial de PostgreSQL), guardarás coordenadas en una columna `geography(Point)`, medirás distancias reales en metros y ordenarás por cercanía con `ST_DWithin` y `ST_Distance`.
 
-**Para practicar:** `reparto-api` con PostgreSQL. Para este capítulo cambia la imagen de Docker a `postgis/postgis:16-3.4` (trae PostGIS listo); el resto del proyecto no cambia. Los `curl` van contra el endpoint; las consultas `SQL` las pruebas con `psql`.
+**Punto de partida:** tu proyecto `reparto-api` del capítulo 12, 28 o 31. Si no lo tienes, descarga [`reparto-api-cap12.zip`](/starters/reparto-api-cap12.zip) y descomprímelo. Necesitas JDK 25 y Docker corriendo.
+
+**Cómo se trabaja:** todas las rutas parten de la carpeta `reparto-api`. La aplicación corre con `./gradlew bootRun` en una terminal. Los demás comandos van en otra, parado en esa misma carpeta.
+
+**Las consultas SQL:** se guardan en archivos dentro de una carpeta `sql` y se ejecutan con `psql`, que viene dentro del contenedor. No tienes que instalar nada más.
 
 **Vienes de:** [Módulo 28: Subida de archivos con `MultipartFile`](/curso/spring-boot/28).
 
@@ -20,7 +24,9 @@
 
 #### Explicación
 
-Guardar `lat` y `lon` como dos `double` sueltos sirve para mostrar un punto, pero no para preguntar «¿cuáles están a menos de 3 km?»: tendrías que traer todos y calcular en Java. PostGIS añade un tipo `geography` que entiende la Tierra como una esfera y permite consultas de distancia **en la base de datos**, con índices. El sistema de referencia `4326` es el de GPS (grados de longitud y latitud, WGS84).
+Con dos columnas `double` puedes guardar un punto, pero preguntar «¿quién está a menos de 3 km?» te obliga a traer todos los conductores y calcular en Java.
+
+PostGIS agrega a PostgreSQL el tipo `geography`, que mide sobre la Tierra y busca por cercanía dentro de la base. El número `4326` indica coordenadas de GPS: longitud y latitud en grados.
 
 #### Ejemplos
 
@@ -28,43 +34,107 @@ Guardar `lat` y `lon` como dos `double` sueltos sirve para mostrar un punto, per
 sb29-postgis-columna
 ```
 
-Migración Flyway `V7__conductores_ubicacion.sql` (del [capítulo 27](/curso/spring-boot/27)):
-
-```sql
-CREATE EXTENSION IF NOT EXISTS postgis;
-
-ALTER TABLE conductores
-    ADD COLUMN ubicacion geography(Point, 4326);
-
--- La ubicación se arma con longitud y LUEGO latitud (orden X, Y)
-UPDATE conductores SET ubicacion = ST_MakePoint(-74.0817, 4.6097)::geography WHERE id = 1;
-UPDATE conductores SET ubicacion = ST_MakePoint(-74.0639, 4.6486)::geography WHERE id = 2;
-
--- Índice espacial: hace que las búsquedas por cercanía sean rápidas
-CREATE INDEX idx_conductores_ubicacion ON conductores USING GIST (ubicacion);
-```
+La imagen `postgres:17-alpine` no trae PostGIS. Primero borra la base de desarrollo, porque los datos de una imagen no conviene reutilizarlos en otra. Este comando elimina los datos de prueba:
 
 ```bash
-docker exec -it reparto-db psql -U postgres -d reparto -c "SELECT id, nombre, ST_AsText(ubicacion) FROM conductores WHERE id = 1;"
+docker compose down -v
 ```
 
+En `compose.yaml`, reemplaza el bloque del servicio `postgres` para que quede así. Deja los demás servicios como están:
+
+```yaml
+  postgres:
+    image: 'postgis/postgis:17-3.5'
+    platform: linux/amd64
+    labels:
+      org.springframework.boot.service-connection: postgres
+    environment:
+      - 'POSTGRES_DB=reparto'
+      - 'POSTGRES_USER=reparto'
+      - 'POSTGRES_PASSWORD=reparto'
+    ports:
+      - '5432'
+```
+
+La etiqueta `service-connection` le dice a Spring Boot que esa imagen es un PostgreSQL. La línea `platform` es porque la imagen solo existe para procesadores Intel/AMD: en un Mac con chip Apple corre emulada.
+
+Las pruebas usan su propio contenedor. En `src/test/java/co/reparto/api/TestcontainersConfiguration.java`, cambia el método `postgresContainer`:
+
+```java
+    @Bean
+    @ServiceConnection
+    PostgreSQLContainer postgresContainer() {
+        return new PostgreSQLContainer(DockerImageName.parse("postgis/postgis:17-3.5")
+                .asCompatibleSubstituteFor("postgres"));
+    }
+```
+
+Crea la migración. Lleva el número 8 porque el capítulo 28 usa el 7:
+
+`src/main/resources/db/migration/V8__conductores_ubicacion.sql`
+
+```sql
+create extension if not exists postgis;
+
+alter table conductores add column ubicacion geography(Point, 4326);
+
+create index idx_conductores_ubicacion on conductores using gist (ubicacion);
+```
+
+Y este archivo, que inserta cinco conductores con su ubicación:
+
+`sql/conductores.sql`
+
+```sql
+delete from conductores where placa like 'GEO%';
+
+-- ST_MakePoint recibe primero la longitud y después la latitud
+insert into conductores (nombre, placa, ubicacion) values
+  ('Luis Mesa',    'GEO001', ST_MakePoint(-74.0758, 4.5981)::geography),
+  ('Carlos Rojas', 'GEO002', ST_MakePoint(-74.0817, 4.6097)::geography),
+  ('Diego Peña',   'GEO003', ST_MakePoint(-74.0639, 4.6254)::geography),
+  ('Marta Ruiz',   'GEO004', ST_MakePoint(-74.0639, 4.6486)::geography),
+  ('Ana Gómez',    'GEO005', ST_MakePoint(-74.0300, 4.7000)::geography);
+
+select nombre, ST_AsText(ubicacion) as punto from conductores where placa like 'GEO%' order by placa;
+```
+
+Arranca la aplicación. En el registro aparece la migración:
+
 ```salida
- id |   nombre     |      st_astext
-----+--------------+----------------------
-  1 | Carlos Rojas | POINT(-74.0817 4.6097)
+Migrating schema "public" to version "8 - conductores ubicacion"
+```
+
+Con la aplicación arriba, carga los datos:
+
+```salida
+$ docker compose exec -T postgres psql -U reparto -d reparto < sql/conductores.sql
+DELETE 0
+INSERT 0 5
+    nombre    |         punto          
+--------------+------------------------
+ Luis Mesa    | POINT(-74.0758 4.5981)
+ Carlos Rojas | POINT(-74.0817 4.6097)
+ Diego Peña   | POINT(-74.0639 4.6254)
+ Marta Ruiz   | POINT(-74.0639 4.6486)
+ Ana Gómez    | POINT(-74.03 4.7)
+(5 rows)
 ```
 
 #### Comprueba que funciona
 
-1. Aplica la migración (`./gradlew bootRun` corre Flyway) y ejecuta el `psql` de arriba. Debes ver: `POINT(-74.0817 4.6097)` para Carlos Rojas.
-2. Confirma el índice: `\d conductores` en `psql` debe listar `idx_conductores_ubicacion ... gist (ubicacion)`.
-3. **Si no ves eso:** `type "geography" does not exist` → la imagen de Docker no es PostGIS; cámbiala a `postgis/postgis:16-3.4` y recrea el contenedor. Punto invertido (aparece en el mar) → pusiste latitud antes que longitud; el orden es `ST_MakePoint(lon, lat)`.
+1. Arranca y busca la línea de la migración. Debes ver: `version "8 - conductores ubicacion"`.
+2. Carga los datos. Debes ver: `INSERT 0 5` y cinco puntos.
+
+**Si no ves eso:** `type "geography" does not exist` → el contenedor sigue con la imagen anterior; repite `docker compose down -v`. La aplicación dice que no sabe qué base usar (`Failed to determine a suitable driver class`) → falta la etiqueta `service-connection`.
 
 ### Tema 2: Medir la distancia real entre dos puntos · Experto · 35 min
 
 #### Explicación
 
-`ST_DistanceSphere(a, b)` devuelve la distancia en **metros** entre dos puntos sobre la esfera terrestre (la fórmula del *haversine*). Es lo que necesitas para decir «este conductor está a 1,4 km del cliente», no en línea de píxeles sino en metros reales.
+`ST_DistanceSphere(a, b)` devuelve la distancia en metros entre dos puntos, tratando la Tierra como una esfera. Recibe el tipo `geometry`, por eso conviertes la columna con `::geometry`.
+
+El cliente está en la Plaza de Bolívar: longitud `-74.0758`, latitud `4.5981`.
 
 #### Ejemplos
 
@@ -72,43 +142,44 @@ docker exec -it reparto-db psql -U postgres -d reparto -c "SELECT id, nombre, ST
 sb29-distancia
 ```
 
-Cliente en la Plaza de Bolívar (`lon -74.0758, lat 4.5981`); distancia a cada conductor:
+`sql/distancias.sql`
 
 ```sql
-SELECT c.nombre,
-       ROUND(ST_DistanceSphere(
-           c.ubicacion::geometry,
-           ST_MakePoint(-74.0758, 4.5981)
-       )) AS metros
-FROM conductores c
-ORDER BY metros;
-```
-
-```bash
-docker exec -it reparto-db psql -U postgres -d reparto -f distancias.sql
+select nombre,
+       round(ST_DistanceSphere(ubicacion::geometry,
+             ST_SetSRID(ST_MakePoint(-74.0758, 4.5981), 4326))) as metros
+from conductores
+where ubicacion is not null
+order by metros;
 ```
 
 ```salida
-    nombre     | metros
----------------+--------
- Luis Mesa     |      0
- Carlos Rojas  |   1446
- Diego Peña    |   3581
- Marta Ruiz    |   5768
- Ana Gómez     |  12561
+$ docker compose exec -T postgres psql -U reparto -d reparto < sql/distancias.sql
+    nombre    | metros 
+--------------+--------
+ Luis Mesa    |      0
+ Carlos Rojas |   1446
+ Diego Peña   |   3310
+ Marta Ruiz   |   5768
+ Ana Gómez    |  12416
+(5 rows)
 ```
 
 #### Comprueba que funciona
 
-1. Inserta los cinco conductores con sus coordenadas y corre la consulta. Debes ver: Carlos Rojas a **1446 m** y Diego Peña a **3581 m** del cliente (distancias reales verificadas con la fórmula del haversine).
-2. Mueve el cliente a la ubicación exacta de un conductor: su distancia debe dar `0`.
-3. **Si no ves eso:** todas las distancias enormes o iguales → invertiste lon/lat en el cliente; recuerda `ST_MakePoint(lon, lat)`. `function st_distancesphere does not exist` → la extensión PostGIS no está activa (tema 1).
+1. Ejecuta la consulta. Debes ver: Luis Mesa a `0` metros y Carlos Rojas a `1446`.
+
+**Si no ves eso:** cifras de miles de kilómetros → escribiste la latitud antes que la longitud.
 
 ### Tema 3: Listar los conductores cercanos, del más próximo al más lejano · Experto · 40 min
 
 #### Explicación
 
-La consulta útil para la app combina tres cosas: filtrar por un radio (`ST_DWithin`, que aprovecha el índice GIST), calcular la distancia y ordenar por ella. La expones como un endpoint que la app Flutter llama con la ubicación del cliente.
+Para la app se combinan tres cosas: filtrar por radio con `ST_DWithin`, calcular la distancia con `ST_Distance` y ordenar.
+
+Con el tipo `geography`, el radio va en metros. `ST_Distance` usa la forma achatada de la Tierra, así que da cifras un poco distintas a las del tema 2.
+
+Escribes la consulta con `JdbcClient` en un paquete nuevo, sin tocar las clases de conductores que ya tienes.
 
 #### Ejemplos
 
@@ -116,54 +187,84 @@ La consulta útil para la app combina tres cosas: filtrar por un radio (`ST_DWit
 sb29-cercanos
 ```
 
-Repositorio con consulta nativa, en `ConductorRepository.java`:
+Crea la carpeta `src/main/java/co/reparto/api/cercania`. Primero, la forma de cada fila de la respuesta:
+
+`src/main/java/co/reparto/api/cercania/ConductorCercano.java`
 
 ```java
-public interface ConductorRepository extends JpaRepository<Conductor, Long> {
+package co.reparto.api.cercania;
 
-    @Query(value = """
-        SELECT c.id, c.nombre,
-               ROUND(ST_DistanceSphere(c.ubicacion::geometry,
-                     ST_MakePoint(:lon, :lat))) AS metros
-        FROM conductores c
-        WHERE ST_DWithin(c.ubicacion,
-              ST_MakePoint(:lon, :lat)::geography, :radio)
-        ORDER BY metros
-        """, nativeQuery = true)
-    List<ConductorCercano> cercanos(double lon, double lat, double radio);
+public record ConductorCercano(long id, String nombre, long metros) {
 }
 ```
 
-Endpoint en `ConductorController.java`:
+Y el controlador con la consulta:
+
+`src/main/java/co/reparto/api/cercania/CercaniaController.java`
 
 ```java
-@GetMapping("/conductores/cercanos")
-public List<ConductorCercano> cercanos(
-        @RequestParam double lon,
-        @RequestParam double lat,
-        @RequestParam(defaultValue = "3000") double radio) {
-    return repo.cercanos(lon, lat, radio);
+package co.reparto.api.cercania;
+
+import java.util.List;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class CercaniaController {
+
+    private final JdbcClient jdbc;
+
+    public CercaniaController(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/conductores/cercanos")
+    public List<ConductorCercano> cercanos(
+            @RequestParam double lon,
+            @RequestParam double lat,
+            @RequestParam(defaultValue = "3000") double radio) {
+        return jdbc.sql("""
+                select id, nombre,
+                       cast(round(ST_Distance(ubicacion, ST_MakePoint(:lon, :lat)::geography)) as bigint) as metros
+                from conductores
+                where ST_DWithin(ubicacion, ST_MakePoint(:lon, :lat)::geography, :radio)
+                order by metros
+                """)
+                .param("lon", lon)
+                .param("lat", lat)
+                .param("radio", radio)
+                .query(ConductorCercano.class)
+                .list();
+    }
 }
 ```
 
-```bash
-curl -s 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'
-```
+Reinicia la aplicación y pregunta, primero con el radio por defecto de 3 km y después con 6 km:
 
 ```salida
-[{"id":5,"nombre":"Luis Mesa","metros":0},{"id":1,"nombre":"Carlos Rojas","metros":1446}]
+$ curl -s -u operador:operador123 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981'
+[{"id":1,"nombre":"Luis Mesa","metros":0},{"id":2,"nombre":"Carlos Rojas","metros":1440}]
+$ curl -s -u operador:operador123 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=6000'
+[{"id":1,"nombre":"Luis Mesa","metros":0},{"id":2,"nombre":"Carlos Rojas","metros":1440},{"id":3,"nombre":"Diego Peña","metros":3295},{"id":4,"nombre":"Marta Ruiz","metros":5738}]
 ```
+
+Los `id` pueden ser otros en tu base.
 
 #### Comprueba que funciona
 
-1. Sube el radio a `6000`. Debes ver: ahora aparece también **Diego Peña (3581 m)** y **Marta Ruiz (5768 m)**.
-2. **Si no ves eso:** devuelve todos sin filtrar → `ST_DWithin` necesita el tipo `geography` (sin `::geometry`) para que el radio se interprete en metros; revisa los casts.
+1. Ejecuta los dos `curl`. Debes ver: dos conductores con 3 km y cuatro con 6 km.
+
+**Si no ves eso:** `401` → falta `-u operador:operador123`. `[]` → no cargaste `sql/conductores.sql`, o cambiaste de orden `lon` y `lat`.
 
 ### Tema 4: El índice GIST y por qué acelera · Experto · 30 min
 
 #### Explicación
 
-`ST_DWithin` no es mágico: sin un **índice espacial GIST**, PostgreSQL recorre toda la tabla (Seq Scan) midiendo distancia a cada fila. El índice GIST organiza los puntos por regiones, así que primero descarta por «caja» y solo mide los pocos candidatos cercanos. Se comprueba con `EXPLAIN ANALYZE`.
+Sin índice, PostgreSQL mide la distancia a cada fila de la tabla (`Seq Scan`). El índice GIST, que creó la migración, agrupa los puntos por zonas y solo revisa los cercanos.
+
+Con cinco filas no se nota: leer toda la tabla es lo más barato. Por eso el ejemplo agrega 20.000 conductores dentro de una transacción y al final la deshace con `rollback`.
 
 #### Ejemplos
 
@@ -171,37 +272,77 @@ curl -s 'localhost:8080/conductores/cercanos?lon=-74.0758&lat=4.5981&radio=3000'
 sb29-indice
 ```
 
+`sql/plan.sql`
+
 ```sql
-CREATE INDEX IF NOT EXISTS idx_conductores_ubicacion ON conductores USING GIST (ubicacion);
+begin;
 
-EXPLAIN ANALYZE
-SELECT nombre FROM conductores
-WHERE ST_DWithin(ubicacion, ST_MakePoint(-74.0758, 4.5981)::geography, 3000);
-```
+-- 20.000 conductores de mentira repartidos por Bogotá; al final se deshace todo
+insert into conductores (nombre, placa, ubicacion)
+select 'Prueba ' || n, 'P' || n,
+       ST_MakePoint(-74.20 + random() * 0.18, 4.50 + random() * 0.30)::geography
+from generate_series(1, 20000) as n;
+analyze conductores;
 
-```bash
-docker exec -it reparto-db psql -U postgres -d reparto -f plan.sql
+explain (analyze, costs off, timing off, buffers off)
+select nombre from conductores
+where ST_DWithin(ubicacion, ST_MakePoint(-74.0758, 4.5981)::geography, 500);
+
+drop index idx_conductores_ubicacion;
+
+explain (analyze, costs off, timing off, buffers off)
+select nombre from conductores
+where ST_DWithin(ubicacion, ST_MakePoint(-74.0758, 4.5981)::geography, 500);
+
+rollback;
 ```
 
 ```salida
-Index Scan using idx_conductores_ubicacion on conductores
-  Index Cond: (ubicacion && ...)
-  Rows Removed by Filter: 2
-Planning Time: 0.2 ms
-Execution Time: 0.4 ms
+$ docker compose exec -T postgres psql -U reparto -d reparto < sql/plan.sql
+BEGIN
+INSERT 0 20000
+ANALYZE
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on conductores (actual rows=20 loops=1)
+   Filter: st_dwithin(ubicacion, '0101000020E61000005B423EE8D98452C04DF38E5374641240'::geography, '500'::double precision, true)
+   Rows Removed by Filter: 5
+   Heap Blocks: exact=22
+   ->  Bitmap Index Scan on idx_conductores_ubicacion (actual rows=25 loops=1)
+         Index Cond: (ubicacion && _st_expand('0101000020E61000005B423EE8D98452C04DF38E5374641240'::geography, '500'::double precision))
+ Planning Time: 1.065 ms
+ Execution Time: 7.497 ms
+(8 rows)
+
+DROP INDEX
+                                                           QUERY PLAN                                                            
+---------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on conductores (actual rows=20 loops=1)
+   Filter: st_dwithin(ubicacion, '0101000020E61000005B423EE8D98452C04DF38E5374641240'::geography, '500'::double precision, true)
+   Rows Removed by Filter: 19985
+ Planning Time: 0.073 ms
+ Execution Time: 54.879 ms
+(5 rows)
+
+ROLLBACK
 ```
+
+El primer plan usa el índice. El segundo, sin él, descarta 19.985 filas una por una. Los tiempos cambian de un computador a otro.
 
 #### Comprueba que funciona
 
-1. Corre el `EXPLAIN ANALYZE` con el índice creado. Debes ver: **Index Scan** (no `Seq Scan`).
-2. Borra el índice (`DROP INDEX idx_conductores_ubicacion;`) y repite: ahora aparece `Seq Scan`.
-3. **Si no ves eso:** sigue en `Seq Scan` con el índice creado → la tabla es tan pequeña que el planificador prefiere escanear; prueba con más filas o `SET enable_seqscan = off;` para comprobarlo.
+1. Ejecuta el archivo. Debes ver: `Bitmap Index Scan` en el primer plan y `Seq Scan` en el segundo.
+2. Ejecuta después `sql/distancias.sql`. Debes ver: otra vez solo los cinco conductores, porque el `rollback` deshizo todo, también el `drop index`.
+
+**Si no ves eso:** quedaron miles de filas → no se ejecutó el `rollback`; repite la carga desde el tema 1 borrando antes las placas que empiezan por `P`.
 
 ### Tema 5: Filtrar por un área, no solo por radio · Experto · 30 min
 
 #### Explicación
 
-«A 3 km de un punto» es un círculo (`ST_DWithin`). Pero una **zona de reparto** real es un polígono irregular (un barrio, una comuna). Para «¿qué conductores están dentro de esta zona?» se usa `ST_Within` con un polígono definido por sus vértices.
+Un radio es un círculo, pero una zona de reparto suele ser un polígono. `ST_Within` dice si un punto está dentro.
+
+El polígono se escribe como una lista de vértices «longitud latitud», y el último repite el primero para cerrarlo.
 
 #### Ejemplos
 
@@ -209,36 +350,38 @@ Execution Time: 0.4 ms
 sb29-area
 ```
 
-```sql
-SELECT nombre FROM conductores
-WHERE ST_Within(
-  ubicacion::geometry,
-  ST_GeomFromText('POLYGON((-74.09 4.59,-74.06 4.59,-74.06 4.62,-74.09 4.62,-74.09 4.59))', 4326)
-);
-```
+`sql/zona.sql`
 
-```bash
-docker exec -it reparto-db psql -U postgres -d reparto -f zona.sql
+```sql
+select nombre from conductores
+where ST_Within(
+  ubicacion::geometry,
+  ST_GeomFromText('POLYGON((-74.09 4.59, -74.06 4.59, -74.06 4.63, -74.09 4.63, -74.09 4.59))', 4326))
+order by nombre;
 ```
 
 ```salida
-   nombre
+$ docker compose exec -T postgres psql -U reparto -d reparto < sql/zona.sql
+    nombre    
 --------------
  Carlos Rojas
+ Diego Peña
  Luis Mesa
+(3 rows)
 ```
 
 #### Comprueba que funciona
 
-1. Define el polígono de una zona y corre la consulta. Debes ver: solo los conductores **dentro** de esos vértices.
-2. Mueve un vértice para encoger la zona: alguno debería dejar de aparecer.
-3. **Si no ves eso:** error de geometría → el polígono debe **cerrarse** (el último punto igual al primero) y llevar el SRID `4326`.
+1. Ejecuta la consulta. Debes ver: tres nombres.
+2. Cambia los dos `4.63` por `4.62` y repite. Debes ver: que Diego Peña (latitud `4.6254`) ya no aparece.
+
+**Si no ves eso:** `geometries must be closed` → el primer y el último vértice no son iguales.
 
 ### Tema 6: Los N más cercanos con el operador `<->` (KNN) · Experto · 30 min
 
 #### Explicación
 
-Para «los 3 conductores más cercanos», ordenar toda la tabla por distancia y luego `LIMIT 3` no aprovecha el índice. PostGIS tiene el operador **KNN** `<->` que, combinado con `ORDER BY ... LIMIT`, usa el índice GIST para traer directamente los más cercanos: es la consulta que de verdad escala para una app tipo Uber.
+Para «los 3 más cercanos» no quieres medir la distancia a todos y después cortar. El operador `<->` dentro de `order by`, junto con `limit`, recorre el índice GIST del más cercano al más lejano. Esta técnica se llama KNN.
 
 #### Ejemplos
 
@@ -246,29 +389,44 @@ Para «los 3 conductores más cercanos», ordenar toda la tabla por distancia y 
 sb29-knn
 ```
 
-```sql
-SELECT nombre
-FROM conductores
-ORDER BY ubicacion <-> ST_MakePoint(-74.0758, 4.5981)::geography
-LIMIT 3;
-```
+`sql/knn.sql`
 
-```bash
-docker exec -it reparto-db psql -U postgres -d reparto -f knn.sql
+```sql
+select nombre
+from conductores
+where ubicacion is not null
+order by ubicacion <-> ST_MakePoint(-74.0758, 4.5981)::geography
+limit 3;
+
+explain (costs off)
+select nombre
+from conductores
+order by ubicacion <-> ST_MakePoint(-74.0758, 4.5981)::geography
+limit 3;
 ```
 
 ```salida
-   nombre
+$ docker compose exec -T postgres psql -U reparto -d reparto < sql/knn.sql
+    nombre    
 --------------
  Luis Mesa
  Carlos Rojas
  Diego Peña
+(3 rows)
+
+                                            QUERY PLAN                                             
+---------------------------------------------------------------------------------------------------
+ Limit
+   ->  Index Scan using idx_conductores_ubicacion on conductores
+         Order By: (ubicacion <-> '0101000020E61000005B423EE8D98452C04DF38E5374641240'::geography)
+(3 rows)
 ```
 
 #### Comprueba que funciona
 
-1. `EXPLAIN` sobre esa consulta: debe usar el índice GIST (Index Scan KNN).
-2. **Si no ves eso:** usa `Seq Scan` → asegúrate de ordenar por el operador `<->` (no por `ST_Distance...`) y de tener el índice GIST.
+1. Ejecuta el archivo. Debes ver: tres nombres y un plan con `Index Scan` y `Order By`.
+
+**Si no ves eso:** el plan dice `Seq Scan` → la tabla es muy pequeña para que PostgreSQL prefiera el índice; la lista de nombres sigue siendo correcta.
 
 ## Autoevaluación del capítulo
 
