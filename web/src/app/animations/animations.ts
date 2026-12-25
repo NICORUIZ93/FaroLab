@@ -104,6 +104,7 @@ import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from '
 import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } from './codigo-vivo/microservicios-18';
 import { MS19_ROTO, MS19_TRADUCTOR, MS19_PUERTA, MS19_REGLA, MS19_PRUEBAS } from './codigo-vivo/microservicios-19';
 import { MS20_PRESENTE, MS20_HECHOS, MS20_GUARDAR, MS20_VISTA, MS20_CANDADO, MS20_REHACER } from './codigo-vivo/spring-microservices-20';
+import { MS21_PUERTAS, MS21_UNA, MS21_RECORRIDO, MS21_CAOS, MS21_AUDITORIA } from './codigo-vivo/microservicios-21';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
@@ -1021,6 +1022,11 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms20-vista': { title: ANIMATION_TITLES['ms20-vista'], component: CodigoVivoComponent, inputs: { config: MS20_VISTA } },
   'ms20-candado': { title: ANIMATION_TITLES['ms20-candado'], component: CodigoVivoComponent, inputs: { config: MS20_CANDADO } },
   'ms20-rehacer': { title: ANIMATION_TITLES['ms20-rehacer'], component: CodigoVivoComponent, inputs: { config: MS20_REHACER } },
+  'ms21-puertas': { title: ANIMATION_TITLES['ms21-puertas'], component: CodigoVivoComponent, inputs: { config: MS21_PUERTAS } },
+  'ms21-una': { title: ANIMATION_TITLES['ms21-una'], component: CodigoVivoComponent, inputs: { config: MS21_UNA } },
+  'ms21-recorrido': { title: ANIMATION_TITLES['ms21-recorrido'], component: CodigoVivoComponent, inputs: { config: MS21_RECORRIDO } },
+  'ms21-caos': { title: ANIMATION_TITLES['ms21-caos'], component: CodigoVivoComponent, inputs: { config: MS21_CAOS } },
+  'ms21-auditoria': { title: ANIMATION_TITLES['ms21-auditoria'], component: CodigoVivoComponent, inputs: { config: MS21_AUDITORIA } },
   'anm-transiciones': { title: ANIMATION_TITLES['anm-transiciones'], component: CodigoVivoComponent, inputs: { config: ANM_TRANSICIONES } },
   'anm-enter-leave': { title: ANIMATION_TITLES['anm-enter-leave'], component: CodigoVivoComponent, inputs: { config: ANM_ENTER_LEAVE } },
   'anm-keyframes': { title: ANIMATION_TITLES['anm-keyframes'], component: CodigoVivoComponent, inputs: { config: ANM_KEYFRAMES } },

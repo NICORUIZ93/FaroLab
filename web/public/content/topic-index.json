@@ -8259,28 +8259,24 @@
     ],
     "21": [
       {
-        "title": "Dónde estamos",
-        "fragment": "tema-1-donde-estamos"
+        "title": "Dónde estamos: todas las puertas abiertas",
+        "fragment": "tema-1-donde-estamos-todas-las-puertas-abiertas"
       },
       {
-        "title": "Orquestación segura de reparto-ms en compose.yaml (solo Gateway público)",
-        "fragment": "tema-2-orquestacion-segura-de-reparto-ms-en-compose-yaml-solo-gateway-publico"
+        "title": "Una sola puerta",
+        "fragment": "tema-2-una-sola-puerta"
       },
       {
-        "title": "Flujo completo en caliente: Outbox, Idempotencia, Saga y Expand",
-        "fragment": "tema-3-flujo-completo-en-caliente-outbox-idempotencia-saga-y-expand"
+        "title": "El recorrido completo, en un script",
+        "fragment": "tema-3-el-recorrido-completo-en-un-script"
       },
       {
-        "title": "Prueba de caos en vivo: detener servicio y comprobar recuperación",
-        "fragment": "tema-4-prueba-de-caos-en-vivo-detener-servicio-y-comprobar-recuperacion"
+        "title": "Caos: apagar piezas a propósito",
+        "fragment": "tema-4-caos-apagar-piezas-a-proposito"
       },
       {
-        "title": "Auditoría final de portafolio: ArchUnit, ADRs, observabilidad y CI",
-        "fragment": "tema-5-auditoria-final-de-portafolio-archunit-adrs-observabilidad-y-ci"
-      },
-      {
-        "title": "El error más común: exponer puertos internos saltándose el API Gateway",
-        "fragment": "tema-6-el-error-mas-comun-exponer-puertos-internos-saltandose-el-api-gateway"
+        "title": "Auditoría final y lo que aún falta",
+        "fragment": "tema-5-auditoria-final-y-lo-que-aun-falta"
       }
     ]
   },

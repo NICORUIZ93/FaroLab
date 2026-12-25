@@ -1593,70 +1593,59 @@
    "id": "21",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "Dónde estamos: todas las puertas abiertas",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-donde-estamos-todas-las-puertas-abiertas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Orquestación segura de reparto-ms en compose.yaml (solo Gateway público)",
+     "title": "Una sola puerta",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 2,
-      "fragment": "tema-2-orquestacion-segura-de-reparto-ms-en-compose-yaml-solo-gateway-publico"
+      "fragment": "tema-2-una-sola-puerta"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Flujo completo en caliente: Outbox, Idempotencia, Saga y Expand",
+     "title": "El recorrido completo, en un script",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 3,
-      "fragment": "tema-3-flujo-completo-en-caliente-outbox-idempotencia-saga-y-expand"
+      "fragment": "tema-3-el-recorrido-completo-en-un-script"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba de caos en vivo: detener servicio y comprobar recuperación",
+     "title": "Caos: apagar piezas a propósito",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 4,
-      "fragment": "tema-4-prueba-de-caos-en-vivo-detener-servicio-y-comprobar-recuperacion"
+      "fragment": "tema-4-caos-apagar-piezas-a-proposito"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría final de portafolio: ArchUnit, ADRs, observabilidad y CI",
+     "title": "Auditoría final y lo que aún falta",
      "status": "actual",
      "current": {
       "module": "21",
       "order": 5,
-      "fragment": "tema-5-auditoria-final-de-portafolio-archunit-adrs-observabilidad-y-ci"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
-     "title": "El error más común: exponer puertos internos saltándose el API Gateway",
-     "status": "actual",
-     "current": {
-      "module": "21",
-      "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-exponer-puertos-internos-saltandose-el-api-gateway"
+      "fragment": "tema-5-auditoria-final-y-lo-que-aun-falta"
      },
      "sources": [],
      "courseSources": []
