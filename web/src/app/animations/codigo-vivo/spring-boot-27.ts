@@ -29,7 +29,7 @@ export const SB27_FLYWAY_VS_AUTODDL: LiveCodeConfig = {
       ],
       active: 'V2__agregar_estado.sql',
       output: {
-        cmd: 'Flyway.configure()...load().migrate()',
+        cmd: './gradlew bootRun',
         lines: [
           'Successfully validated 2 migrations',
           'Migrating schema "PUBLIC" to version "1 - crear pedidos"',
@@ -45,29 +45,29 @@ export const SB27_FLYWAY_IDEMPOTENTE: LiveCodeConfig = {
   title: 'Despliegues seguros: migrar es idempotente',
   steps: [
     {
-      caption: 'Pregunta: si el mismo despliegue corre dos veces (reinicio, segundo pod), ¿se vuelven a aplicar las migraciones y se rompe la base?',
+      caption: 'Pregunta: si la aplicación se reinicia, ¿se vuelven a aplicar las migraciones y se rompe la base?',
       files: [{
-        name: 'Deploy.java',
-        code: 'Flyway fw = Flyway.configure()\n  .dataSource("jdbc:h2:file:./aurora", "sa", "")\n  .locations("filesystem:db/migration").load();\nSystem.out.println("1a corrida: " + fw.migrate().migrationsExecuted);\nSystem.out.println("2a corrida: " + fw.migrate().migrationsExecuted);',
+        name: 'application.properties',
+        code: 'spring.datasource.url=jdbc:h2:file:./datos/reparto',
       }],
-      active: 'Deploy.java',
+      active: 'application.properties',
       output: {
-        cmd: 'ejecutar',
-        lines: ['¿aplicará 2 y luego otras 2?'],
+        cmd: './gradlew bootRun   # segunda vez',
+        lines: ['¿vuelve a crear las tablas?'],
       },
     },
     {
-      caption: 'Respuesta: Flyway lleva una tabla flyway_schema_history con lo ya aplicado. La segunda corrida no repite nada: aplica 0. Por eso es seguro desplegar varias veces.',
+      caption: 'Respuesta: Flyway consulta la tabla flyway_schema_history, ve que ya están aplicadas y no repite ninguna.',
       files: [{
-        name: 'Deploy.java',
-        code: '// misma clase, ejecutada de corrido',
+        name: 'application.properties',
+        code: 'spring.datasource.url=jdbc:h2:file:./datos/reparto',
       }],
-      active: 'Deploy.java',
+      active: 'application.properties',
       output: {
-        cmd: 'salida real',
+        cmd: './gradlew bootRun',
         lines: [
-          '>> 1a corrida: aplicadas=2',
-          '>> 2a corrida: aplicadas=0',
+          'Current version of schema "PUBLIC": 2',
+          'Schema "PUBLIC" is up to date. No migration necessary.',
         ],
       },
     },
