@@ -8159,28 +8159,28 @@
     ],
     "17": [
       {
-        "title": "Dónde estamos",
-        "fragment": "tema-1-donde-estamos"
+        "title": "Dónde estamos: ¿son servicios de verdad?",
+        "fragment": "tema-1-donde-estamos-son-servicios-de-verdad"
       },
       {
-        "title": "Detectar monolito distribuido, BD compartida y nano-servicios",
-        "fragment": "tema-2-detectar-monolito-distribuido-bd-compartida-y-nano-servicios"
+        "title": "El sistema viejo y la fachada",
+        "fragment": "tema-2-el-sistema-viejo-y-la-fachada"
       },
       {
-        "title": "Patrón Strangler Fig con Spring Cloud Gateway (Weight)",
-        "fragment": "tema-3-patron-strangler-fig-con-spring-cloud-gateway-weight"
+        "title": "Copiar los datos sin tocar el monolito",
+        "fragment": "tema-3-copiar-los-datos-sin-tocar-el-monolito"
       },
       {
-        "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con curl",
-        "fragment": "tema-4-prueba-en-caliente-reparto-10-90-y-rollback-0-100-en-vivo-con-curl"
+        "title": "Desviar lecturas poco a poco, y volver",
+        "fragment": "tema-4-desviar-lecturas-poco-a-poco-y-volver"
       },
       {
-        "title": "Coexistencia segura de datos con un único dueño de escritura y CDC",
-        "fragment": "tema-5-coexistencia-segura-de-datos-con-un-unico-dueno-de-escritura-y-cdc"
+        "title": "El corte: cambiar quién escribe",
+        "fragment": "tema-5-el-corte-cambiar-quien-escribe"
       },
       {
-        "title": "El error más común: dual-master o grupos Weight con nombres distintos",
-        "fragment": "tema-6-el-error-mas-comun-dual-master-o-grupos-weight-con-nombres-distintos"
+        "title": "El error más común: grupos Weight distintos",
+        "fragment": "tema-6-el-error-mas-comun-grupos-weight-distintos"
       }
     ],
     "18": [

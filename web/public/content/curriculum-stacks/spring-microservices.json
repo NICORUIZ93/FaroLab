@@ -1311,67 +1311,67 @@
    "topicCount": 6,
    "topics": [
     {
-     "title": "Dónde estamos",
+     "title": "Dónde estamos: ¿son servicios de verdad?",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 1,
-      "fragment": "tema-1-donde-estamos"
+      "fragment": "tema-1-donde-estamos-son-servicios-de-verdad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Detectar monolito distribuido, BD compartida y nano-servicios",
+     "title": "El sistema viejo y la fachada",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 2,
-      "fragment": "tema-2-detectar-monolito-distribuido-bd-compartida-y-nano-servicios"
+      "fragment": "tema-2-el-sistema-viejo-y-la-fachada"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Patrón Strangler Fig con Spring Cloud Gateway (Weight)",
+     "title": "Copiar los datos sin tocar el monolito",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 3,
-      "fragment": "tema-3-patron-strangler-fig-con-spring-cloud-gateway-weight"
+      "fragment": "tema-3-copiar-los-datos-sin-tocar-el-monolito"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con curl",
+     "title": "Desviar lecturas poco a poco, y volver",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-reparto-10-90-y-rollback-0-100-en-vivo-con-curl"
+      "fragment": "tema-4-desviar-lecturas-poco-a-poco-y-volver"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Coexistencia segura de datos con un único dueño de escritura y CDC",
+     "title": "El corte: cambiar quién escribe",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 5,
-      "fragment": "tema-5-coexistencia-segura-de-datos-con-un-unico-dueno-de-escritura-y-cdc"
+      "fragment": "tema-5-el-corte-cambiar-quien-escribe"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: dual-master o grupos Weight con nombres distintos",
+     "title": "El error más común: grupos Weight distintos",
      "status": "actual",
      "current": {
       "module": "17",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-dual-master-o-grupos-weight-con-nombres-distintos"
+      "fragment": "tema-6-el-error-mas-comun-grupos-weight-distintos"
      },
      "sources": [],
      "courseSources": []

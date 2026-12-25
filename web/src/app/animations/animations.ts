@@ -99,7 +99,7 @@ import { MS12_ROTO, MS12_EXPAND, MS12_MIGRATE, MS12_VENENOSO, MS12_REPROCESO, MS
 import { MS14_ADR_INICIO, MS14_ADR_ESTRUCTURA, MS14_ADR_REEMPLAZO, MS14_ADR_C4, MS14_ADR_HISTORIAL, MS14_ADR_ERROR } from './codigo-vivo/microservicios-adr';
 import { MS16_INICIO, MS16_HEAP, MS16_CARGA, MS16_LIMITE, MS16_TAIL, MS16_ERROR } from './codigo-vivo/microservicios-finops';
 import { MS15_INICIO, MS15_REGLA, MS15_CICLOS, MS15_REGLAS, MS15_CI, MS15_ERROR } from './codigo-vivo/microservicios-arch';
-import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
+import { MS17_ANTI, MS17_FACHADA, MS17_CDC, MS17_PESOS, MS17_CORTE, MS17_ERROR } from './codigo-vivo/microservicios-strangler';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { MS18_COBRO_IDEMPOTENTE, MS18_WEBHOOK_FIRMADO, MS18_CONCILIACION } from './codigo-vivo/microservicios-18';
 import { MS19_MODELO_FILTRADO, MS19_ADAPTADOR, MS19_FRONTERA } from './codigo-vivo/microservicios-19';
@@ -995,9 +995,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms16-finops-limite': { title: ANIMATION_TITLES['ms16-finops-limite'], component: CodigoVivoComponent, inputs: { config: MS16_LIMITE } },
   'ms16-finops-tail': { title: ANIMATION_TITLES['ms16-finops-tail'], component: CodigoVivoComponent, inputs: { config: MS16_TAIL } },
   'ms16-finops-error': { title: ANIMATION_TITLES['ms16-finops-error'], component: CodigoVivoComponent, inputs: { config: MS16_ERROR } },
-  'ms14-antipatrones': { title: ANIMATION_TITLES['ms14-antipatrones'], component: CodigoVivoComponent, inputs: { config: MS14_ANTIPATRONES } },
-  'ms14-strangler-fig': { title: ANIMATION_TITLES['ms14-strangler-fig'], component: CodigoVivoComponent, inputs: { config: MS14_STRANGLER_FIG } },
-  'ms14-coexistencia-cdc': { title: ANIMATION_TITLES['ms14-coexistencia-cdc'], component: CodigoVivoComponent, inputs: { config: MS14_COEXISTENCIA_CDC } },
+  'ms17-anti': { title: ANIMATION_TITLES['ms17-anti'], component: CodigoVivoComponent, inputs: { config: MS17_ANTI } },
+  'ms17-fachada': { title: ANIMATION_TITLES['ms17-fachada'], component: CodigoVivoComponent, inputs: { config: MS17_FACHADA } },
+  'ms17-cdc': { title: ANIMATION_TITLES['ms17-cdc'], component: CodigoVivoComponent, inputs: { config: MS17_CDC } },
+  'ms17-pesos': { title: ANIMATION_TITLES['ms17-pesos'], component: CodigoVivoComponent, inputs: { config: MS17_PESOS } },
+  'ms17-corte': { title: ANIMATION_TITLES['ms17-corte'], component: CodigoVivoComponent, inputs: { config: MS17_CORTE } },
+  'ms17-error': { title: ANIMATION_TITLES['ms17-error'], component: CodigoVivoComponent, inputs: { config: MS17_ERROR } },
   'ms15-orquestacion': { title: ANIMATION_TITLES['ms15-orquestacion'], component: CodigoVivoComponent, inputs: { config: MS15_ORQUESTACION } },
   'ms15-caos-controlado': { title: ANIMATION_TITLES['ms15-caos-controlado'], component: CodigoVivoComponent, inputs: { config: MS15_CAOS_CONTROLADO } },
   'ms15-auditoria-cierre': { title: ANIMATION_TITLES['ms15-auditoria-cierre'], component: CodigoVivoComponent, inputs: { config: MS15_AUDITORIA_CIERRE } },

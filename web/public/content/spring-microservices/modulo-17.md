@@ -1,6 +1,6 @@
 # Módulo 17: Anti-patrones y migración incremental con Strangler Fig
 
-**Objetivo:** evitar los errores arquitectónicos que convierten a `reparto-ms` en un monolito distribuido (BD compartida, nano-servicios, despliegues acoplados), extraer capacidades desde un monolito legado sin caídas usando **Strangler Fig** con **Spring Cloud Gateway (`2026.0.0`)** sobre **Spring Boot 4.2** y **Java 25**, probar en vivo el desvío ponderado (`10/90`) y el rollback (`0/100`) con `curl`, y asegurar un único dueño de escritura durante la transición.
+**Objetivo:** reconocer un monolito distribuido y sacar los conductores de un sistema viejo a `conductores-service` sin parar de atender: copiar los datos, desviar el tráfico poco a poco y cortar.
 
 **Vienes de:** [Módulo 16: FinOps: memoria, pruebas de carga y costo de las trazas](/curso/spring-microservices/16).
 
@@ -8,307 +8,526 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Experto · 15 min
+### Tema 1: Dónde estamos: ¿son servicios de verdad? · Experto · 20 min
 
 #### Explicación
 
-Separar un sistema en varios repositorios no crea microservicios automáticamente. Si los servicios comparten tablas SQL o exigen coordinar despliegues el mismo viernes por la noche, construiste un **monolito distribuido**: tiene toda la latencia de red de los microservicios y ninguna de sus ventajas.
+Un **monolito distribuido** es un sistema partido en varios programas que siguen sin poder vivir por separado. Las señales típicas: dos servicios leen la misma base de datos, uno no puede desplegarse sin los otros, o la caída de uno tumba todo.
 
-Además, pocas empresas nacen de cero: casi siempre existe un monolito en producción que factura dinero hoy y debes extraerlo módulo a módulo (**Strangler Fig**) sin apagar el negocio durante meses.
+Las tres se comprueban con comandos, no con opiniones. Conviene hacerlo antes de partir nada más.
 
 #### Ejemplos
 
-**Recorrido interactivo — diagnosticar BD compartida y monolito distribuido:**
-
 ```animacion
-ms14-antipatrones
+ms17-anti
 ```
 
-**Entiende qué distingue una arquitectura sana de una trampa:**
-
-| Pieza | Por qué existe | Qué se rompe si falta |
-|---|---|---|
-| Despliegue independiente por servicio | Valida que cada servicio evoluciona por contrato | Un cambio interno en `conductores` tumba `pedidos` |
-| Enrutamiento `Weight` en Gateway | Desvía `10 % -> 100 %` con rollback en segundos | Un corte total *Big Bang* expone el 100 % del tráfico a fallos |
-| Único dueño de escritura + CDC | Mantiene una sola fuente de verdad en transición | Escrituras paralelas (*dual-master*) corrompen datos en silencio |
-
 ```bash
-./gradlew bootJar --no-daemon -q
+# Borra los datos de práctica anteriores y arranca limpio
+docker compose down -v
+docker compose up -d --wait
+sleep 30
+
+# Token de ana y una función corta para llamar con él
+ANA=$(curl -s -u ana:clave-ana -d grant_type=client_credentials -d 'scope=pedidos:read pedidos:write' localhost:9000/oauth2/token |
+  python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+pide() { curl -s -H "Authorization: Bearer $ANA" -H 'Content-Type: application/json' -w ' -> %{http_code}\n' "$@"; }
+
+# 1. ¿Cada servicio tiene su base?
+grep -o 'jdbc:postgresql://[^ ]*' compose.yaml
 ```
 
 ```salida
-BUILD SUCCESSFUL
+jdbc:postgresql://postgres-conductores:5432/conductores
+jdbc:postgresql://postgres-pedidos:5432/pedidos
+jdbc:postgresql://postgres-pagos:5432/pagos
+```
+
+```bash
+# 2. ¿Qué pasa si cae conductores?
+docker compose stop conductores-service
+pide -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8081/pedidos
+pide -X PUT localhost:8081/pedidos/1/confirmacion/1
+docker compose start conductores-service
+```
+
+```salida
+{"id":1,...,"estado":"CREADO",...} -> 201
+{"detail":"conductores-service no responde; intenta de nuevo en unos segundos","status":503,...} -> 503
+```
+
+Se pueden seguir creando pedidos; solo falla lo que de verdad necesita un conductor.
+
+```bash
+# 3. ¿Se despliega solo?
+antes=$(docker inspect -f '{{.State.StartedAt}}' reparto-ms-pedidos-service-1)
+docker compose up -d --force-recreate --no-deps --wait conductores-service
+despues=$(docker inspect -f '{{.State.StartedAt}}' reparto-ms-pedidos-service-1)
+[ "$antes" = "$despues" ] && echo "pedidos reiniciado: no" || echo "pedidos reiniciado: si"
+```
+
+```salida
+pedidos reiniciado: no
 ```
 
 #### Comprueba que funciona
 
-1. Haz la prueba del martes a las 10:00 en `reparto-ms`: ¿puedes desplegar `conductores-service` hoy sin coordinar ni reiniciar `pedidos-service`?
-2. Revisa si `gateway` ya usa `spring-cloud-starter-gateway-server-webflux` (`2026.0.0`) sobre Netty.
-3. **Si no ves eso:** revisa la versión del BOM `spring-cloud-dependencies` en `build.gradle.kts`.
+1. Tres URL de base distintas.
+2. `201` al crear y `503` al confirmar.
+3. `pedidos reiniciado: no`.
+
+**Si no ves eso:** si dos servicios apuntan a la misma base, ese es el primer arreglo: cada uno con la suya, y lo que necesite del otro, por API o por eventos.
 
 ---
 
-### Tema 2: Detectar monolito distribuido, BD compartida y nano-servicios · Experto · 20 min
+### Tema 2: El sistema viejo y la fachada · Experto · 25 min
 
 #### Explicación
 
-Tres anti-patrones explican la mayoría de proyectos fallidos de microservicios. El primero es la **base de datos compartida**: dos servicios hacen `JOIN` sobre las mismas tablas, rompiendo el aislamiento. El segundo son los **nano-servicios**: partir una entidad en servicios diminutos que generan diez saltos HTTP para crear un pedido.
+**Strangler Fig** (higuera estranguladora) es migrar por partes: delante del sistema viejo se pone una **fachada** que recibe todas las peticiones y decide quién atiende cada una. Al principio, todas van al viejo.
 
-El tercero es el **monolito distribuido**: acoplar despliegues por DTOs internos o eventos no versionados. Registra tu diagnóstico en `docs/diagnostico-antipatrones.md` y corrige los límites antes de crear más servicios.
-
-#### Ejemplos
-
-**Recorrido interactivo — del `JOIN` cruzado a límites limpios por contexto:**
-
-```animacion
-ms14-antipatrones
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Anti["Anti-patrón: 3 servicios -> 1 BD compartida"] --> Fix["Solución: 1 esquema por servicio + API/Eventos"]
-```
-
-**Archivo — `docs/diagnostico-antipatrones.md`**
-
-```markdown
-# Diagnóstico de anti-patrones en reparto-ms
-
-- **Monolito distribuido:** despliegues sincronizados -> exigir contratos versionados y CI independiente.
-- **Base de datos compartida:** `JOIN` entre tablas de distintos dominios -> migrar a esquemas aislados + eventos Outbox.
-- **Nano-servicios:** exceso de saltos HTTP por entidad -> consolidar límites por Bounded Context (pedidos, conductores, pagos).
-```
-
-```bash
-cat docs/diagnostico-antipatrones.md
-```
-
-```salida
-- Monolito distribuido -> contratos versionados y CI independiente por servicio.
-- Base de datos compartida -> Database per Service + eventos Outbox.
-- Nano-servicios -> agrupar por Bounded Context real (pedidos, conductores, pagos).
-```
-
-#### Comprueba que funciona
-
-1. Revisa los scripts Flyway de `pedidos-service`, `conductores-service` y `pagos-service`. **Debes ver:** cero consultas SQL hacia tablas de otro dominio.
-2. Verifica que los pipelines de CI de cada servicio corren y despliegan por separado.
-3. **Si no ves eso:** sustituye la lectura directa de tabla ajena por una proyección local alimentada vía eventos.
-
----
-
-### Tema 3: Patrón Strangler Fig con Spring Cloud Gateway (`Weight`) · Experto · 25 min
-
-#### Explicación
-
-Reescribir un monolito durante diez meses y cambiar todo el DNS en una sola noche (*Big Bang*) casi siempre acaba en incidentes graves. Con el patrón **Strangler Fig**, pones a **`gateway`** frente al monolito y migras **una sola ruta** cada vez (por ejemplo `/conductores`).
-
-En Spring Boot 4.2 + Spring Cloud `2026.0.0` (`spring.cloud.gateway.server.webflux.routes`), el predicado **`Weight=conductores, 10`** envía el 10 % del tráfico a `conductores-service` mientras `Weight=conductores, 90` mantiene el 90 % en el monolito legado.
+Para practicar, hace de monolito una copia de `conductores-service` con su propia base y fuera de Eureka. En tu trabajo ese lugar lo ocupa la aplicación antigua. La fachada es otro contenedor de la imagen del gateway, con otra configuración.
 
 #### Ejemplos
 
-**Recorrido interactivo — evitar el Big Bang con rutas ponderadas en Gateway:**
-
 ```animacion
-ms14-strangler-fig
+ms17-fachada
 ```
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cli["Tráfico /conductores"] --> GW["gateway (Weight=conductores)"]
-  GW -->|"10 % -> 100 %"| New["conductores-service (:8082)"]
-  GW -->|"90 % -> 0 %"| Old["monolito-legado (:9000)"]
+  c[cliente] --> f[fachada :8088]
+  f -->|lecturas y altas| m[monolito]
+  f -.->|después| n[conductores-service]
+  m --> dbm[(base vieja)]
+  n --> dbn[(base nueva)]
 ```
 
-**Archivo — `gateway/src/main/resources/application.yml` (`Weight=conductores`)**
+**Archivo — `compose.strangler.yaml`**
+
+```yaml
+services:
+  # La base del sistema viejo. wal_level=logical permite copiar sus cambios
+  postgres-monolito:
+    image: postgres:17-alpine
+    command: ['postgres', '-c', 'wal_level=logical']
+    environment:
+      POSTGRES_DB: monolito
+      POSTGRES_USER: conductores
+      POSTGRES_PASSWORD: conductores
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'conductores', '-d', 'monolito']
+      interval: 5s
+      retries: 40
+
+  # Hace de monolito: el mismo código de conductores, pero con la base vieja y fuera de Eureka
+  monolito:
+    image: reparto/conductores-service:0.0.1
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-monolito:5432/monolito
+      EUREKA_CLIENT_ENABLED: 'false'
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8082']
+      interval: 5s
+      retries: 40
+    depends_on:
+      postgres-monolito:
+        condition: service_healthy
+
+  # La puerta por la que entran los clientes: decide quién atiende cada petición
+  fachada:
+    image: reparto/gateway:0.0.1
+    ports:
+      - '8088:8080'
+    volumes:
+      - ./fachada.yml:/fachada.yml:ro
+    environment:
+      SPRING_CONFIG_LOCATION: file:/fachada.yml
+      PESO_NUEVO: ${PESO_NUEVO:-0}
+      PESO_VIEJO: ${PESO_VIEJO:-100}
+      DUENO_ESCRITURA: ${DUENO_ESCRITURA:-http://monolito:8082}
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8080']
+      interval: 5s
+      retries: 40
+    depends_on:
+      monolito:
+        condition: service_healthy
+```
+
+**Archivo — `fachada.yml`**
 
 ```yaml
 spring:
+  application:
+    name: fachada
   cloud:
     gateway:
       server:
         webflux:
           routes:
-            - id: conductores-nuevo
-              uri: http://127.0.0.1:8082
+            # Lecturas repartidas: las dos rutas comparten el grupo "lectura"
+            - id: lectura-nuevo
+              uri: http://conductores-service:8082
               predicates:
-                - Path=/conductores
-                - Weight=conductores, 10
-            - id: monolito-legado
-              uri: http://127.0.0.1:9000
+                - Path=/conductores/**
+                - Method=GET
+                - Weight=lectura, ${PESO_NUEVO}
+              filters:
+                - AddResponseHeader=X-Atendido-Por, nuevo
+            - id: lectura-monolito
+              uri: http://monolito:8082
               predicates:
-                - Path=/conductores
-                - Weight=conductores, 90
+                - Path=/conductores/**
+                - Method=GET
+                - Weight=lectura, ${PESO_VIEJO}
+              filters:
+                - AddResponseHeader=X-Atendido-Por, monolito
+            # Escrituras: un solo destino, nunca repartidas
+            - id: escritura
+              uri: ${DUENO_ESCRITURA}
+              predicates:
+                - Path=/conductores/**
+                - Method=POST
+server:
+  port: 8080
+eureka:
+  client:
+    enabled: false
+management:
+  tracing:
+    enabled: false
 ```
 
+**Archivo — `contar.sh`**
+
 ```bash
-grep -E "id:|Weight=" application.yml
+# hace 100 lecturas por la fachada y cuenta quién respondió cada una
+ANA=$(curl -s -u ana:clave-ana -d grant_type=client_credentials -d 'scope=pedidos:read pedidos:write' localhost:9000/oauth2/token |
+  python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+for i in $(seq 100); do
+  curl -s -D - -o /dev/null -H "Authorization: Bearer $ANA" localhost:8088/conductores | grep -iE '^HTTP|^x-atendido' | tr -d '\r' | tr '\n' ' '; echo
+done | sort | uniq -c
+```
+
+**Archivo — `comparar.sh`**
+
+```bash
+# las dos bases deben dar la misma línea: cuántos conductores y una huella de su contenido
+for db in "postgres-monolito monolito" "postgres-conductores conductores"; do
+  set -- $db
+  printf '%-22s ' $1
+  docker compose -f compose.yaml -f compose.strangler.yaml exec -T $1 psql -U conductores -d $2 -tAc \
+    "select count(*) || ' filas, huella ' || coalesce(left(md5(string_agg(id||nombre||placa, ',' order by id)), 12), '-') from conductores"
+done
+```
+
+Arranca y da de alta cinco conductores a través de la fachada:
+
+```bash
+DC="docker compose -f compose.yaml -f compose.strangler.yaml"
+$DC up -d --wait
+
+for n in 1 2 3 4 5; do
+  pide -d "{\"nombre\":\"Conductor $n\",\"placa\":\"LEG00$n\"}" localhost:8088/conductores
+done
 ```
 
 ```salida
-            - id: conductores-nuevo
-                - Weight=conductores, 10
-            - id: monolito-legado
-                - Weight=conductores, 90
+{"id":1,"nombre":"Conductor 1","placa":"LEG001"} -> 201
+...
+{"id":5,"nombre":"Conductor 5","placa":"LEG005"} -> 201
+```
+
+```bash
+bash contar.sh
+bash comparar.sh
+```
+
+```salida
+    100 HTTP/1.1 200 OK X-Atendido-Por: monolito
+postgres-monolito      5 filas, huella 78f81b0adefa
+postgres-conductores   0 filas, huella -
 ```
 
 #### Comprueba que funciona
 
-1. Confirma que tu dependencia usa `spring-cloud-dependencies:2026.0.0` con `spring-cloud-starter-gateway-server-webflux`.
-2. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway` desde cero.
+1. Las 100 lecturas dicen `X-Atendido-Por: monolito`.
+2. La base nueva tiene 0 filas.
+
+**Si no ves eso:** un `404` en el puerto 8088 significa que la fachada no leyó su archivo: revisa la línea `volumes` y `SPRING_CONFIG_LOCATION`.
 
 ---
 
-### Tema 4: Prueba en caliente: reparto 10/90 y rollback 0/100 en vivo con `curl` · Experto · 25 min
+### Tema 3: Copiar los datos sin tocar el monolito · Experto · 30 min
 
 #### Explicación
 
-Midamos el enrutamiento ponderado **en caliente** arrancando el JAR real de Gateway y enviando 100 peticiones seguidas con `curl`. Bajo la configuración inicial (`10 / 90`), exactamente 10 peticiones aterrizan en `conductores-service` y 90 en el monolito legado.
+El servicio nuevo no puede atender con la base vacía. **CDC** (captura de cambios) lee el registro interno de la base vieja y repite cada alta, cambio o borrado en la nueva. El monolito sigue siendo el único que escribe.
 
-Si detectas latencia p99 alta o errores `5xx` en el servicio nuevo, activas un archivo `application-rollback.yml` con perfil `rollback` (`0 / 100`) **sin recompilar el código**: al instante, las 100 peticiones regresan al monolito legado.
+Son dos conectores: Debezium, que ya usas desde el capítulo 9, publica los cambios en Kafka; el conector JDBC los escribe en la base nueva.
 
 #### Ejemplos
 
-**Recorrido interactivo — tráfico canario real y rollback instantáneo:**
-
 ```animacion
-ms14-strangler-fig
+ms17-cdc
 ```
 
-**Archivo — `application-rollback.yml` (junto al JAR, sin recompilar)**
+**Archivo — `legado-origen.json`**
 
-```yaml
-spring:
-  cloud:
-    gateway:
-      server:
-        webflux:
-          routes:
-            - id: conductores-nuevo
-              uri: http://127.0.0.1:8082
-              predicates:
-                - Path=/conductores
-                - Weight=conductores, 0
-            - id: monolito-legado
-              uri: http://127.0.0.1:9000
-              predicates:
-                - Path=/conductores
-                - Weight=conductores, 100
+```json
+{
+  "name": "legado-origen",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres-monolito",
+    "database.port": "5432",
+    "database.user": "conductores",
+    "database.password": "conductores",
+    "database.dbname": "monolito",
+    "topic.prefix": "legado",
+    "slot.name": "debezium_legado",
+    "publication.name": "dbz_legado",
+    "publication.autocreate.mode": "filtered",
+    "table.include.list": "public.conductores",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter"
+  }
+}
+```
+
+**Archivo — `legado-destino.json`**
+
+```json
+{
+  "name": "legado-destino",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "connection.url": "jdbc:postgresql://postgres-conductores:5432/conductores",
+    "connection.username": "conductores",
+    "connection.password": "conductores",
+    "topics": "legado.public.conductores",
+    "collection.name.format": "conductores",
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "id",
+    "delete.enabled": "true",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter"
+  }
+}
+```
+
+**Archivo — `estado.sh`**
+
+```bash
+# estado de un conector: bash estado.sh legado-destino
+curl -s localhost:8085/connectors/$1/status | python3 -c '
+import sys, json
+d = json.load(sys.stdin)
+print(d["name"], "conector", d["connector"]["state"], "| tarea", d["tasks"][0]["state"])'
 ```
 
 ```bash
-# Terminal 1: arranca el Gateway con pesos 10 / 90
-java -jar build/libs/reparto-gateway-strangler-0.0.1-SNAPSHOT.jar
-
-# Terminal 2: envía 100 peticiones y cuenta quién responde
-for i in $(seq 1 100); do curl -s http://127.0.0.1:18096/conductores; done
-
-# Terminal 1 (Rollback sin recompilar): reinicia con --spring.profiles.active=rollback
-java -jar build/libs/reparto-gateway-strangler-0.0.1-SNAPSHOT.jar --spring.profiles.active=rollback
+for f in legado-origen legado-destino; do
+  curl -s -o /dev/null -w "$f %{http_code}\n" -X POST -H 'Content-Type: application/json' -d @$f.json localhost:8085/connectors
+done
+sleep 45
+bash estado.sh legado-destino
+bash comparar.sh
 ```
 
 ```salida
-=== Weight 10 / 90 ===
-conductores-service=10 | monolito-legado=90 (de 100 peticiones)
+legado-origen 201
+legado-destino 201
+legado-destino conector RUNNING | tarea RUNNING
+postgres-monolito      5 filas, huella 78f81b0adefa
+postgres-conductores   0 filas, huella -
+```
 
-=== Rollback instantáneo (perfil rollback: Weight 0 / 100) ===
-conductores-service=0 | monolito-legado=100 (de 100 peticiones)
+Dice `RUNNING` y no ha copiado nada. El motivo está en el log:
+
+```bash
+$DC logs connect | grep -m1 -oE 'ERROR: cannot insert a non-DEFAULT value into column "id"'
+```
+
+```salida
+ERROR: cannot insert a non-DEFAULT value into column "id"
+```
+
+La tabla nueva tiene `id generated always`: solo PostgreSQL puede poner el número. Hay que permitir que venga de fuera y reiniciar la tarea:
+
+```bash
+docker compose exec -T postgres-conductores psql -U conductores -d conductores -c 'ALTER TABLE conductores ALTER COLUMN id SET GENERATED BY DEFAULT'
+curl -s -w 'reinicio %{http_code}\n' -X POST localhost:8085/connectors/legado-destino/tasks/0/restart
+sleep 10
+bash comparar.sh
+```
+
+```salida
+ALTER TABLE
+reinicio 204
+postgres-monolito      5 filas, huella 78f81b0adefa
+postgres-conductores   5 filas, huella 78f81b0adefa
 ```
 
 #### Comprueba que funciona
 
-1. **Si no ves eso:** evita sobrescribir elementos parciales como `routes[0].predicates[1]` desde argumentos de consola; usa el perfil YAML completo para reemplazar la lista de rutas limpiamente.
+1. Las dos bases dan el mismo número de filas y la misma huella.
+2. Un alta nueva por la fachada aparece en las dos al repetir `bash comparar.sh`.
+
+**Si no ves eso:** no te fíes del estado del conector: compara los datos. Si siguen distintos, mira `$DC logs connect`.
 
 ---
 
-### Tema 5: Coexistencia segura de datos con un único dueño de escritura y CDC · Experto · 20 min
+### Tema 4: Desviar lecturas poco a poco, y volver · Experto · 20 min
 
 #### Explicación
 
-En una extracción con Strangler Fig, lo más delicado nunca es el código Java, sino los datos compartidos durante la migración. La regla innegociable es mantener **un único dueño de escritura a la vez**: jamás permitas escrituras simultáneas en el monolito y en `conductores-service` (*dual-master*), o sufrirás conflictos imposibles de conciliar (*split-brain*).
+Con los datos copiados se prueban las **lecturas**: primero una parte pequeña. El predicado `Weight` reparte entre las rutas que comparten el nombre de grupo, aquí `lectura`, según su peso.
 
-La transición segura ocurre en tres fases: 1) el monolito sigue siendo el único escritor y **Debezium CDC** replica cambios hacia `conductores-db` en modo lectura; 2) ejecutas una auditoría comparativa (*shadow diff*) hasta confirmar 0 discrepancias; 3) ejecutas el corte limpio donde `conductores-service` pasa a ser el único dueño de escritura.
+El reparto es al azar, así que con 10 y 90 no salen exactamente 10 de cada 100. Volver atrás es arrancar la fachada con los pesos de antes: no se compila nada.
 
 #### Ejemplos
 
-**Recorrido interactivo — evitar corrupción *dual-master* durante la transición:**
-
 ```animacion
-ms14-coexistencia-cdc
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Mono["Monolito (único dueño de escritura)"] -->|"Debezium CDC"| CondDB[("conductores-db: solo lectura")]
-  CondDB -->|"Shadow diff = 0"| Cut["Corte: conductores-service asume escritura"]
-```
-
-**Archivo — plan verificable de corte (`plan-corte-datos.txt`)**
-
-```text
-Fase 1: Monolito escribe -> Debezium CDC replica a conductores-db (solo lectura).
-Fase 2: Shadow compare verifica 0 discrepancias sobre conteos y sumas de control.
-Fase 3: Corte limpio -> conductores-service asume escritura exclusiva.
+ms17-pesos
 ```
 
 ```bash
-cat plan-corte-datos.txt
+PESO_NUEVO=10 PESO_VIEJO=90 $DC up -d --wait fachada
+bash contar.sh
 ```
 
 ```salida
-Fase 1: Monolito escribe -> Debezium CDC replica a conductores-db (solo lectura).
-Fase 2: Shadow compare verifica 0 discrepancias sobre conteos y sumas de control.
-Fase 3: Corte limpio -> conductores-service asume escritura exclusiva.
+     90 HTTP/1.1 200 OK X-Atendido-Por: monolito
+     10 HTTP/1.1 200 OK X-Atendido-Por: nuevo
 ```
+
+Para volver atrás, sin las variables, se aplican los valores por defecto (0 y 100):
+
+```bash
+$DC up -d --wait fachada
+bash contar.sh
+```
+
+```salida
+    100 HTTP/1.1 200 OK X-Atendido-Por: monolito
+```
+
+En una migración real subirías por escalones (10, 50, 100) mirando errores y p95 en cada uno.
 
 #### Comprueba que funciona
 
-1. Verifica en tu plan de migración que en cada instante de tiempo existe exactamente un único dueño de escritura.
-2. Ejecuta tu comparación de paridad (*shadow diff*) antes de habilitar tráfico de escritura (`POST`/`PUT`) hacia el nuevo microservicio.
-3. **Si no ves eso:** detén el corte y revisa el lag del conector CDC antes de cambiar pesos de escritura.
+1. Con 10 y 90, el servicio nuevo atiende alrededor de 10 de cada 100.
+2. Tras volver, ninguno.
+
+**Si no ves eso:** si ves errores `503` en las del nuevo, comprueba que `conductores-service` esté `healthy`.
 
 ---
 
-### Tema 6: El error más común: dual-master o grupos `Weight` con nombres distintos · Experto · 15 min
+### Tema 5: El corte: cambiar quién escribe · Experto · 25 min
 
 #### Explicación
 
-Al configurar rutas Strangler Fig en YAML ocurre un error sutil: poner nombres de grupo distintos en el predicado `Weight` (`Weight=conductores-a, 10` en la primera ruta y `Weight=conductores-b, 90` en la segunda). Al no pertenecer al mismo grupo, Gateway no balancea `10 / 90` y la primera ruta captura el tráfico según el orden de coincidencia.
+Las escrituras no se reparten: **un solo sistema escribe en cada momento**. Si los dos aceptan altas, cada base tiene datos que la otra no, y no hay forma automática de juntarlas.
 
-Otro error crítico al hacer rollback desde CLI es intentar mutar solo `routes[0].predicates[1]` en línea de comandos: Spring Boot rechaza el binding parcial de listas en `GatewayProperties` (`Could not bind properties to 'GatewayProperties'`). La vía limpia es activar el perfil `--spring.profiles.active=rollback` con ambas rutas completas.
+El corte tiene un orden. Se detienen las altas unos segundos, se confirma que las bases coinciden, se apaga la copia, se ajusta el contador de `id` de la base nueva y por último se cambia el destino. El contador importa: las filas copiadas no lo movieron.
 
 #### Ejemplos
 
-**Recorrido interactivo — evitar *split-brain* de datos y errores de grupo `Weight`:**
-
 ```animacion
-ms14-coexistencia-cdc
+ms17-corte
+```
+
+**Archivo — `corte.sh`**
+
+```bash
+# corte: el servicio nuevo pasa a ser el único que escribe. Hazlo sin altas entrando.
+set -e
+DC="docker compose -f compose.yaml -f compose.strangler.yaml"
+[ "$(bash comparar.sh | awk '{print $2, $5}' | uniq | wc -l)" -eq 1 ] || { echo 'las bases no coinciden: no se corta'; exit 1; }
+# 1. se apaga la copia, para que la base vieja no pueda pisar a la nueva
+for c in legado-origen legado-destino; do curl -s -X DELETE localhost:8085/connectors/$c; done
+$DC exec -T postgres-monolito psql -U conductores -d monolito -tAc "select pg_drop_replication_slot('debezium_legado')" >/dev/null
+# 2. el contador de id de la base nueva se pone después del último copiado
+docker compose exec -T postgres-conductores psql -U conductores -d conductores -tAc \
+  "select 'siguiente id: ' || setval(pg_get_serial_sequence('conductores','id'), max(id)) + 1 from conductores"
+# 3. lecturas y escrituras, al servicio nuevo
+DUENO_ESCRITURA=http://conductores-service:8082 PESO_NUEVO=100 PESO_VIEJO=0 $DC up -d --wait fachada >/dev/null 2>&1
+echo 'corte hecho'
 ```
 
 ```bash
-grep -E "Weight=" application.yml application-rollback.yml
+bash corte.sh
 ```
 
 ```salida
-application.yml:                - Weight=conductores, 10
-application.yml:                - Weight=conductores, 90
-application-rollback.yml:                - Weight=conductores, 0
-application-rollback.yml:                - Weight=conductores, 100
+siguiente id: 6
+corte hecho
 ```
+
+```bash
+pide -d '{"nombre":"Conductor 6","placa":"LEG006"}' localhost:8088/conductores
+bash comparar.sh
+```
+
+```salida
+{"id":6,"nombre":"Conductor 6","placa":"LEG006"} -> 201
+postgres-monolito      5 filas, huella 78f81b0adefa
+postgres-conductores   6 filas, huella 5ed528a88f7b
+```
+
+El alta 6 solo existe en la base nueva. Desde aquí, volver al monolito perdería datos: para poder regresar habría que copiar en sentido contrario antes del corte.
 
 #### Comprueba que funciona
 
-1. **Si no ves eso:** revisa los logs de arranque de Netty para confirmar que `GatewayProperties` enlazó sin errores.
+1. El alta responde `201` con `id` 6.
+2. La base vieja se queda en 5 filas.
 
-**Rompe y comprueba (2 min — aprende provocando el fallo):**
+**Si no ves eso:** un `500` con `duplicate key` en los logs de `conductores-service` indica que no se ajustó el contador. Ejecuta la línea del `setval` del script.
 
-2. **Predice:** si en `application.yml` cambias la primera ruta a `Weight=conductores-nuevo, 10` dejando la segunda como `Weight=conductores, 90`, ¿seguirán sumando `10 / 90` en un solo grupo de pesos?
-3. **Comprueba:** al tener nombres de grupo diferentes, ambos predicados calculan pesos independientes (100 % dentro de su propio grupo de un elemento) y rompe el reparto `10/90`; vuelve a unificar el nombre de grupo `conductores`.
+---
 
-**Para ir más allá:** consulta el artículo de Martin Fowler sobre [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) y la referencia de [Weight Route Predicate Factory](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway/request-predicates-factories.html#the-weight-route-predicate-factory).
+### Tema 6: El error más común: grupos Weight distintos · Experto · 10 min
+
+#### Explicación
+
+`Weight` necesita un nombre de grupo, y el reparto se calcula **dentro de cada grupo**. Si las dos rutas no lo comparten, cada una es la única de su grupo y se lleva el 100 % del suyo.
+
+No hay ningún error al arrancar. Todo el tráfico va a la primera ruta del archivo, aunque su peso sea 10.
+
+#### Ejemplos
+
+```animacion
+ms17-error
+```
+
+En `fachada.yml`, cambia solo en la primera ruta `Weight=lectura` por `Weight=lectura-nuevo`:
+
+```bash
+PESO_NUEVO=10 PESO_VIEJO=90 $DC up -d --wait --force-recreate fachada
+bash contar.sh
+```
+
+```salida
+    100 HTTP/1.1 200 OK X-Atendido-Por: nuevo
+```
+
+Pediste un 10 % y el servicio nuevo recibió todo.
+
+#### Comprueba que funciona
+
+1. Al devolver el nombre `lectura` y repetir con `--force-recreate`, vuelve a ser cerca del 10 %.
+2. Para terminar: `$DC down -v`.
+
+**Si no ves eso:** recuerda `--force-recreate`: cambiar el archivo montado no reinicia el contenedor.
+
+---
+
+**Para ir más allá:** [Strangler Fig Application, de Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html).
 
 ## Autoevaluación del capítulo
 
