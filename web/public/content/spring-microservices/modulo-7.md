@@ -595,8 +595,8 @@ Fíjate en el hilo (`onPool-worker-1`): el `TimeLimiter` hace la llamada en otro
 En `ConductoresRemotos.java`, cambia el método `nombre`:
 
 ```java
-    @TimeLimiter(name = "conductores", fallbackMethod = "nombreNoDisponible")
-    @CircuitBreaker(name = "conductores")
+    @TimeLimiter(name = "conductores")
+    @CircuitBreaker(name = "conductores", fallbackMethod = "nombreNoDisponible")
     public CompletableFuture<String> nombre(long id) {
         // El token vive en el hilo de la petición; este ejecutor lo pasa al hilo nuevo
         return CompletableFuture.supplyAsync(() -> conductores.buscar(id).nombre(),

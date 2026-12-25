@@ -1119,7 +1119,7 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 
 **Para qué sirve:** un servicio lento hace más daño que uno caído, porque cada consulta de un pedido se queda esperando. Con un límite de 1 segundo, `GET /pedidos/1` responde rápido con `(no disponible)` aunque `conductores-service` tarde 3 segundos.
 
-**Cómo se hace:** el método `nombre` pasa a devolver `CompletableFuture<String>` (con `supplyAsync`), lo anotas con `@TimeLimiter(name = "conductores", fallbackMethod = ...)` y configuras `timeout-duration` en `application.yml`. `PedidoService` espera el resultado con `join()`. La asignación sigue protegida por el `read-timeout` de `RestClient` del capítulo 2.
+**Cómo se hace:** el método `nombre` pasa a devolver `CompletableFuture<String>` (con `supplyAsync`), lo anotas con `@TimeLimiter` y configuras `timeout-duration` en `application.yml`. El `fallbackMethod` queda en `@CircuitBreaker`, que envuelve al TimeLimiter: así responde tanto si se agota el tiempo como si el circuito está abierto. `PedidoService` espera el resultado con `join()`. La asignación sigue protegida por el `read-timeout` de `RestClient` del capítulo 2.
 
 #### Ejemplos
 
@@ -1180,8 +1180,8 @@ public class ConductoresRemotos {
         return conductores.buscar(id);
     }
 
-    @TimeLimiter(name = "conductores", fallbackMethod = "nombreNoDisponible")
-    @CircuitBreaker(name = "conductores")
+    @TimeLimiter(name = "conductores")
+    @CircuitBreaker(name = "conductores", fallbackMethod = "nombreNoDisponible")
     public CompletableFuture<String> nombre(long id) {
         return CompletableFuture.supplyAsync(() -> conductores.buscar(id).nombre());
     }
@@ -1495,8 +1495,8 @@ public class ConductoresRemotos {
         return conductores.buscar(id);
     }
 
-    @TimeLimiter(name = "conductores", fallbackMethod = "nombreNoDisponible")
-    @CircuitBreaker(name = "conductores")
+    @TimeLimiter(name = "conductores")
+    @CircuitBreaker(name = "conductores", fallbackMethod = "nombreNoDisponible")
     public CompletableFuture<String> nombre(long id) {
         return CompletableFuture.supplyAsync(() -> conductores.buscar(id).nombre());
     }

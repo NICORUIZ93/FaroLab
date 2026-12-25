@@ -1,202 +1,53 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
 export const MS08_DONDE_ESTAMOS: LiveCodeConfig = {
-  title: 'Observabilidad en reparto-ms: el punto de partida',
+  title: "Observabilidad en reparto-ms: el punto de partida",
   steps: [
-    {
-      caption: 'Error típico: revisar archivos .log locales por separado en gateway-service, pedidos-service y conductores-service sin un ID común.',
-      files: [{
-        name: 'diagnostico-ciego.txt',
-        code: 'gateway-service:     "200 OK en 2850ms"\npedidos-service:     "Pedido creado en 45ms"\nconductores-service: "Conductor consultado en 18ms"\n# ¿Dónde se perdieron los otros 2.787 ms?',
-      }],
-      active: 'diagnostico-ciego.txt',
-      output: {
-        cmd: 'Incidente en producción',
-        lines: ['✘ Cada equipo ve su servicio rápido y nadie encuentra el cuello de botella'],
-      },
-    },
-    {
-      caption: 'Solución: unir los 3 pilares en reparto-ms — trazas (traceparent W3C), métricas RED/negocio con Micrometer y logs ECS JSON.',
-      files: [{
-        name: 'pedidos-service/build.gradle.kts',
-        code: 'dependencies {\n    implementation("org.springframework.boot:spring-boot-starter-webmvc")\n    implementation("org.springframework.boot:spring-boot-starter-actuator")\n    testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")\n}',
-      }],
-      active: 'pedidos-service/build.gradle.kts',
-      output: {
-        cmd: './gradlew test',
-        lines: [
-          'ObservabilidadTest > registraMetricaConCardinalidadAcotadaYExponeActuator() PASSED',
-          'BUILD SUCCESSFUL in 6s',
-        ],
-      },
-    },
+    {"caption": "Asignar un conductor cruza tres servicios.", "files": [{"name": "MovilController.java", "code": "package co.reparto.gateway.movil;\n\nimport org.springframework.http.HttpHeaders;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.RequestHeader;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.reactive.function.client.WebClient;\nimport reactor.core.publisher.Mono;\n\n@RestController\n@RequestMapping(\"/movil\")\npublic class MovilController {\n\n    record Pedido(long id, String estado, Long conductorId) {\n    }\n\n    record Conductor(String nombre) {\n    }\n\n    record PedidoMovil(long pedido, String estado, String conductor) {\n    }\n\n    private final WebClient pedidos;\n    private final WebClient conductores;\n\n    public MovilController(WebClient.Builder builder) {\n        this.pedidos = builder.baseUrl(\"http://pedidos-service\").build();\n        this.conductores = builder.baseUrl(\"http://conductores-service\").build();\n    }\n\n    @GetMapping(\"/pedidos/{id}\")\n    public Mono<PedidoMovil> pedido(@PathVariable long id,\n            @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {\n        return pedidos.get().uri(\"/pedidos/{id}\", id).header(HttpHeaders.AUTHORIZATION, token).retrieve().bodyToMono(Pedido.class)\n                .flatMap(pedido -> pedido.conductorId() == null\n                        ? Mono.just(new PedidoMovil(pedido.id(), pedido.estado(), null))\n                        : conductores.get().uri(\"/conductores/{id}\", pedido.conductorId())\n                                .header(HttpHeaders.AUTHORIZATION, token).retrieve()\n                                .bodyToMono(Conductor.class)\n                                .map(conductor -> new PedidoMovil(pedido.id(), pedido.estado(), conductor.nombre())));\n    }\n}"}], "active": "MovilController.java", "output": {"cmd": "curl -s -X PUT localhost:8080/api/pedidos/1/conductor/1 -H \"Authorization: Bearer $ANA\"", "lines": ["{\"id\":1,\"cliente\":\"Ana Gómez\",\"direccion\":\"Calle 80 # 15-20\",\"valor\":18000,\"estado\":\"ASIGNADO\",\"conductorId\":1,\"conductor\":\"Carlos Ruiz\"}"]}},
+    {"caption": "Cada terminal escribe lo suyo: nada une las líneas de una misma petición.", "files": [{"name": "terminales.txt", "code": "22:04:46.673 INFO [gateway] POST /pedidos -> 201 en 614 ms\n22:04:47.050 INFO [pedidos-service] Consultando el conductor 1\n22:04:47.060 INFO [conductores-service] Conductor 1 consultado en la instancia del puerto 8082\n22:04:47.092 INFO [pedidos-service] Pedido 1 asignado a Carlos Ruiz\n22:04:47.104 INFO [gateway] PUT /pedidos/1/conductor/1 -> 200 en 306 ms"}], "active": "terminales.txt", "output": {"cmd": "líneas de tres terminales", "lines": ["22:04:46.673 INFO [gateway] POST /pedidos -> 201 en 614 ms", "22:04:47.050 INFO [pedidos-service] Consultando el conductor 1", "22:04:47.060 INFO [conductores-service] Conductor 1 consultado en la instancia del puerto 8082", "22:04:47.092 INFO [pedidos-service] Pedido 1 asignado a Carlos Ruiz", "22:04:47.104 INFO [gateway] PUT /pedidos/1/conductor/1 -> 200 en 306 ms"]}},
   ],
 };
 
 export const MS08_TRACING: LiveCodeConfig = {
-  title: 'Trazas distribuidas: RestClient.Builder y cabecera W3C traceparent',
+  title: "Trazas: un traceId que cruza los servicios",
   steps: [
-    {
-      caption: 'Error típico: instanciar RestClient.create() a mano omite la instrumentación de Spring y rompe el traceId entre pedidos-service y conductores-service.',
-      files: [{
-        name: 'ConductoresClienteMalo.java',
-        code: '// MAL: RestClient.create() NO lleva el interceptor de Micrometer Tracing\nRestClient client = RestClient.create("http://localhost:8081");\nclient.get().uri("/conductores/1").retrieve().body(String.class);',
-      }],
-      active: 'ConductoresClienteMalo.java',
-      output: {
-        cmd: 'Logs en pedidos y conductores',
-        lines: [
-          'pedidos-service     [traceId=64f1c9a, span=1] Consultando conductor',
-          '✘ conductores-service [traceId=99aa21f, span=1] traceId distinto (traza rota)',
-        ],
-      },
-    },
-    {
-      caption: 'Solución: inyectar RestClient.Builder propagará automáticamente la cabecera W3C traceparent y correlacionará los logs.',
-      files: [{
-        name: 'application-observabilidad.yml',
-        code: 'management:\n  tracing:\n    sampling:\n      probability: 1.0\n  otlp:\n    tracing:\n      endpoint: http://localhost:4318/v1/traces\nlogging:\n  pattern:\n    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"',
-      }],
-      active: 'application-observabilidad.yml',
-      output: {
-        cmd: 'Logs correlacionados en reparto-ms',
-        lines: [
-          'INFO [pedidos-service,64f1c9a,9a2b1c] Asignando conductor al pedido 101',
-          'INFO [conductores-service,64f1c9a,4d5e6f] Conductor Carlos disponible en 14ms',
-        ],
-      },
-    },
+    {"caption": "La asignación aparece completa en una sola traza.", "files": [{"name": "trazas.py", "code": "import json, sys, urllib.request\n\n# Pregunta a Jaeger por las últimas trazas del gateway y las pinta como árbol\nurl = \"http://localhost:16686/api/traces?service=gateway&limit=20\"\ntrazas = json.load(urllib.request.urlopen(url))[\"data\"]\n\nfor t in sorted(trazas, key=lambda t: min(s[\"startTime\"] for s in t[\"spans\"])):\n    spans = {s[\"spanID\"]: s for s in t[\"spans\"]}\n    hijos = {}\n    for s in sorted(t[\"spans\"], key=lambda s: s[\"startTime\"]):\n        padre = next((r[\"spanID\"] for r in s[\"references\"] if r[\"spanID\"] in spans), None)\n        hijos.setdefault(padre, []).append(s)\n\n    def pintar(s, nivel):\n        servicio = t[\"processes\"][s[\"processID\"]][\"serviceName\"]\n        print(\"  \" * nivel + f\"{servicio}: {s['operationName']} ({s['duration'] / 1000:.0f} ms)\")\n        for h in hijos.get(s[\"spanID\"], []):\n            pintar(h, nivel + 1)\n\n    for raiz in hijos.get(None, []):\n        # Solo las trazas que empiezan con una petición entrante (fuera Redis y Eureka)\n        entrante = {\"key\": \"span.kind\", \"type\": \"string\", \"value\": \"server\"} in raiz[\"tags\"]\n        if entrante and \"/actuator\" not in raiz[\"operationName\"]:\n            print(\"traza\", t[\"traceID\"])\n            pintar(raiz, 1)"}], "active": "trazas.py", "output": {"cmd": "python3 trazas.py", "lines": ["traza 5c002b10f5247450272580d790e26638", "  gateway: http put (357 ms)", "    gateway: evalsha (1 ms)", "    gateway: HTTP PUT (349 ms)", "      pedidos-service: http put /pedidos/{id}/conductor/{conductorId} (343 ms)", "        pedidos-service: http get (49 ms)", "          conductores-service: http get /conductores/{id} (36 ms)"]}},
+    {"caption": "La consulta se corta: nombre() llama desde otro hilo.", "files": [{"name": "application.yml", "code": "management:\n  observations:\n    enable:\n      spring.security: false   # sin esto, cada petición trae 5 spans internos de seguridad\n  tracing:\n    sampling:\n      probability: 1.0\n  opentelemetry:\n    tracing:\n      export:\n        otlp:\n          endpoint: http://localhost:4318/v1/traces\n  otlp:\n    metrics:\n      export:\n        enabled: false"}], "active": "application.yml", "output": {"cmd": "python3 trazas.py", "lines": ["traza b06867e1689044055207ef77ce16643b", "  gateway: http get (41 ms)", "    gateway: evalsha (1 ms)", "    gateway: HTTP GET (35 ms)", "      pedidos-service: http get /pedidos/{id} (29 ms)"]}},
+    {"caption": "captureAll y wrapExecutor llevan la traza al otro hilo.", "files": [{"name": "ConductoresRemotos.java", "code": "    @TimeLimiter(name = \"conductores\")\n    @CircuitBreaker(name = \"conductores\", fallbackMethod = \"nombreNoDisponible\")\n    public CompletableFuture<String> nombre(long id) {\n        // El token y la traza viven en el hilo de la petición; hay que pasarlos al hilo nuevo\n        Executor conTraza = ContextSnapshotFactory.builder().build().captureAll()\n                .wrapExecutor(ForkJoinPool.commonPool());\n        return CompletableFuture.supplyAsync(() -> conductores.buscar(id).nombre(),\n                new DelegatingSecurityContextExecutor(conTraza));\n    }"}], "active": "ConductoresRemotos.java", "output": {"cmd": "python3 trazas.py", "lines": ["traza dfaa4932dc1a765dfcec9f70e920e596", "  gateway: http get (47 ms)", "    gateway: evalsha (1 ms)", "    gateway: HTTP GET (38 ms)", "      pedidos-service: http get /pedidos/{id} (31 ms)", "        pedidos-service: http get (12 ms)", "          conductores-service: http get /conductores/{id} (7 ms)"]}},
   ],
 };
 
 export const MS08_RED_METRICS: LiveCodeConfig = {
-  title: 'Métricas RED: por qué el promedio engaña y cómo medir p95/p99',
+  title: "Métricas RED y p95 con Prometheus",
   steps: [
-    {
-      caption: 'Error típico: mirar solo la latencia promedio oculta que el 1 % de usuarios espera más de 4 segundos.',
-      files: [{
-        name: 'promql-malo.txt',
-        code: '# MAL: el promedio diluye los picos graves de latencia\nrate(http_server_requests_seconds_sum[5m])\n  / rate(http_server_requests_seconds_count[5m])',
-      }],
-      active: 'promql-malo.txt',
-      output: {
-        cmd: 'Resultado engañoso',
-        lines: [
-          'Promedio: 0.085s (parece verde)',
-          '✘ Realidad en p99: 4.20s (clientes abandonando el pedido)',
-        ],
-      },
-    },
-    {
-      caption: 'Solución: activar percentiles-histogram en Micrometer y exponer solo health y prometheus en Actuator.',
-      files: [{
-        name: 'application.yml',
-        code: 'management:\n  endpoints:\n    web:\n      exposure:\n        include: health,prometheus\n  metrics:\n    tags:\n      application: ${spring.application.name}\n    distribution:\n      percentiles-histogram:\n        http.server.requests: true',
-      }],
-      active: 'application.yml',
-      output: {
-        cmd: 'curl -s http://localhost:8082/actuator/prometheus | grep http_server_requests_seconds_bucket | head -n 3',
-        lines: [
-          'http_server_requests_seconds_bucket{application="pedidos-service",le="0.1"} 412.0',
-          'http_server_requests_seconds_bucket{application="pedidos-service",le="0.5"} 428.0',
-          'http_server_requests_seconds_bucket{application="pedidos-service",le="+Inf"} 430.0',
-        ],
-      },
-    },
+    {"caption": "El servicio publica sus contadores; la uri es la plantilla, no el id.", "files": [{"name": "prometheus.yml", "code": "global:\n  scrape_interval: 5s      # cada cuánto pide las métricas (en producción, 15-60 s)\n  evaluation_interval: 5s\n\nrule_files:\n  - /etc/prometheus/alertas.yml\n\nscrape_configs:\n  - job_name: gateway\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8080']\n  - job_name: pedidos-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8081']\n  - job_name: conductores-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8082']"}], "active": "prometheus.yml", "output": {"cmd": "curl -s localhost:8081/actuator/prometheus | grep '^http_server_requests_seconds_count' | grep pedidos", "lines": ["http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"CLIENT_ERROR\",status=\"404\",uri=\"/pedidos/{id}\"} 1", "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/pedidos/{id}\"} 201", "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"201\",uri=\"/pedidos\"} 1", "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"PUT\",outcome=\"SUCCESS\",status=\"200\",uri=\"/pedidos/{id}/conductor/{conductorId}\"} 1"]}},
+    {"caption": "up 1: Prometheus alcanza los tres servicios.", "files": [{"name": "prometheus.yml", "code": "global:\n  scrape_interval: 5s      # cada cuánto pide las métricas (en producción, 15-60 s)\n  evaluation_interval: 5s\n\nrule_files:\n  - /etc/prometheus/alertas.yml\n\nscrape_configs:\n  - job_name: gateway\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8080']\n  - job_name: pedidos-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8081']\n  - job_name: conductores-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8082']"}], "active": "prometheus.yml", "output": {"cmd": "query=up", "lines": ["{'instance': 'host.docker.internal:8081', 'job': 'pedidos-service'} 1.0", "{'instance': 'host.docker.internal:8082', 'job': 'conductores-service'} 1.0", "{'instance': 'host.docker.internal:8080', 'job': 'gateway'} 1.0"]}},
+    {"caption": "p95 de la consulta de un pedido, en segundos.", "files": [{"name": "prometheus.yml", "code": "global:\n  scrape_interval: 5s      # cada cuánto pide las métricas (en producción, 15-60 s)\n  evaluation_interval: 5s\n\nrule_files:\n  - /etc/prometheus/alertas.yml\n\nscrape_configs:\n  - job_name: gateway\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8080']\n  - job_name: pedidos-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8081']\n  - job_name: conductores-service\n    metrics_path: /actuator/prometheus\n    static_configs:\n      - targets: ['host.docker.internal:8082']"}], "active": "prometheus.yml", "output": {"cmd": "query=histogram_quantile(0.95, …)", "lines": ["{'uri': '/pedidos/{id}'} 0.0216"]}},
   ],
 };
 
 export const MS08_METRICAS_NEGOCIO: LiveCodeConfig = {
-  title: 'Métricas de negocio con MeterRegistry y cardinalidad acotada',
+  title: "Métrica de negocio con pocas series",
   steps: [
-    {
-      caption: 'Error típico: poner pedidoId o email como tag de Prometheus crea millones de series temporales y tumba el servidor de métricas por OOM.',
-      files: [{
-        name: 'MetricaPeligrosa.java',
-        code: '// MAL: cada pedido crea una serie nueva en RAM para siempre\nCounter.builder("reparto.pedidos.creados")\n    .tag("pedido_id", String.valueOf(pedidoId))\n    .register(registry).increment();',
-      }],
-      active: 'MetricaPeligrosa.java',
-      output: {
-        cmd: 'Impacto en Prometheus',
-        lines: ['✘ 1.000.000 pedidos = 1.000.000 series activas -> OutOfMemoryError'],
-      },
-    },
-    {
-      caption: 'Solución: acotar los tags a un conjunto pequeño y conocido (NORTE, CENTRO, SUR, OTRA) y verificarlo con ObservabilidadTest.',
-      files: [{
-        name: 'MetricasPedidosService.java',
-        code: 'private static final Set<String> ZONAS_PERMITIDAS = Set.of("NORTE", "CENTRO", "SUR");\n\npublic void registrarPedidoCreado(String zona) {\n    String zonaSegura = ZONAS_PERMITIDAS.contains(zona) ? zona : "OTRA";\n    Counter.builder("reparto.pedidos.creados")\n            .tag("zona", zonaSegura)\n            .register(registry)\n            .increment();\n}',
-      }],
-      active: 'MetricasPedidosService.java',
-      output: {
-        cmd: './gradlew test --tests co.reparto.pedidos.ObservabilidadTest',
-        lines: [
-          'ObservabilidadTest > registraMetricaConCardinalidadAcotadaYExponeActuator() PASSED',
-          'Máximo 4 series en memoria sin importar cuántos millones de pedidos existan',
-        ],
-      },
-    },
+    {"caption": "via() reduce cualquier dirección a cuatro valores.", "files": [{"name": "PedidosMetricas.java", "code": "package co.reparto.pedidos.pedido;\n\nimport co.reparto.pedidos.evento.PedidoCreado;\nimport io.micrometer.core.instrument.MeterRegistry;\nimport org.springframework.stereotype.Component;\nimport org.springframework.transaction.event.TransactionalEventListener;\n\n/** Métricas de negocio: cuántos pedidos se crean y por qué tipo de vía. */\n@Component\npublic class PedidosMetricas {\n\n    private final MeterRegistry registro;\n\n    public PedidosMetricas(MeterRegistry registro) {\n        this.registro = registro;\n    }\n\n    // Solo cuenta si la transacción se confirmó: un pedido que se revierte no existe\n    @TransactionalEventListener\n    public void alCrear(PedidoCreado evento) {\n        registro.counter(\"reparto.pedidos.creados\", \"via\", via(evento.direccion())).increment();\n    }\n\n    // La etiqueta solo puede tomar cuatro valores, escriba lo que escriba el cliente\n    static String via(String direccion) {\n        String d = direccion.strip().toLowerCase();\n        if (d.startsWith(\"calle\") || d.startsWith(\"cll\")) return \"calle\";\n        if (d.startsWith(\"carrera\") || d.startsWith(\"cra\")) return \"carrera\";\n        if (d.startsWith(\"avenida\") || d.startsWith(\"av\")) return \"avenida\";\n        return \"otra\";\n    }\n}"}], "active": "PedidosMetricas.java", "output": {"cmd": "curl …/actuator/prometheus | grep reparto_pedidos", "lines": ["# HELP reparto_pedidos_creados_total  ", "# TYPE reparto_pedidos_creados_total counter", "reparto_pedidos_creados_total{via=\"avenida\"} 1.0", "reparto_pedidos_creados_total{via=\"calle\"} 2.0", "reparto_pedidos_creados_total{via=\"carrera\"} 2.0", "reparto_pedidos_creados_total{via=\"otra\"} 1.0"]}},
   ],
 };
 
 export const MS08_LOGS_SLO: LiveCodeConfig = {
-  title: 'Logs JSON estructurados (ECS) y alertas por SLO sin fatiga',
+  title: "Logs JSON y alerta por presupuesto de error",
   steps: [
-    {
-      caption: 'Error típico: alertas por picos breves de CPU despiertan a guardia aunque ningún usuario sufra errores ni lentitud.',
-      files: [{
-        name: 'alerta-mala.yml',
-        code: '# MAL: genera ruido en cada Garbage Collection o despliegue\nalert: HighCpu\nexpr: process_cpu_usage > 0.80\nfor: 1m',
-      }],
-      active: 'alerta-mala.yml',
-      output: {
-        cmd: 'Resultado operativo',
-        lines: ['✘ 14 alertas falsas de madrugada con 0 % de errores HTTP 5xx'],
-      },
-    },
-    {
-      caption: 'Solución: activar logging.structured.format.console: ecs en Spring Boot y alertar solo ante síntomas de SLO (5xx > 1 % o p99 > 500 ms).',
-      files: [{
-        name: 'application.yml',
-        code: 'logging:\n  structured:\n    format:\n      console: ecs',
-      }],
-      active: 'application.yml',
-      output: {
-        cmd: 'Salida JSON estructurada en consola',
-        lines: [
-          '{"@timestamp":"2026-12-13T09:50:01Z","log.level":"INFO","service.name":"pedidos-service","trace.id":"64f1c9a","message":"Pedido 101 creado"}',
-        ],
-      },
-    },
+    {"caption": "Cada línea es JSON y lleva el traceId.", "files": [{"name": "application.yml", "code": "logging:\n  structured:\n    format:\n      console: ecs   # cada línea de log pasa a ser un objeto JSON\n    ecs:\n      service:\n        version: '1.0.0'"}], "active": "application.yml", "output": {"cmd": "grep 'asignado a'", "lines": ["{", "    \"@timestamp\": \"2026-12-25T03:14:53.485645492Z\",", "    \"log\": {", "        \"level\": \"INFO\",", "        \"logger\": \"co.reparto.pedidos.pedido.PedidoService\"", "    },", "    \"process\": {", "        \"pid\": 13533,", "        \"thread\": {", "            \"name\": \"http-nio-8081-exec-1\"", "        }", "    },", "    \"service\": {", "        \"name\": \"pedidos-service\",", "        \"version\": \"1.0.0\"", "    },", "    \"message\": \"Pedido 1 asignado a Carlos Ruiz\",", "    \"traceId\": \"d41c17ba6b3b382df6894c63618d19eb\",", "    \"spanId\": \"f125e73fcf9f4fca\",", "    \"ecs\": {", "        \"version\": \"8.11\"", "    }", "}"]}},
+    {"caption": "Sin conductores-service, la mitad de las peticiones falla.", "files": [{"name": "alertas.yml", "code": "groups:\n  - name: reparto-slo\n    rules:\n      # SLO: el 99,9 % de las peticiones a pedidos no fallan por culpa del servidor.\n      # Quemar el presupuesto 14,4 veces más rápido = más del 1,44 % de errores.\n      - alert: PedidosQuemaPresupuesto\n        expr: |\n          sum(rate(http_server_requests_seconds_count{job=\"pedidos-service\", uri=~\"/pedidos.*\", status=~\"5..\"}[1m]))\n          /\n          sum(rate(http_server_requests_seconds_count{job=\"pedidos-service\", uri=~\"/pedidos.*\"}[1m]))\n          > (14.4 * 0.001)\n        for: 30s        # tiene que seguir así 30 s; un pico suelto no despierta a nadie\n        labels:\n          severity: page\n        annotations:\n          summary: \"pedidos-service está fallando {{ $value | humanizePercentage }} de las peticiones\""}], "active": "alertas.yml", "output": {"cmd": "for i in $(seq 1 45); do …", "lines": ["     45 200", "     45 503"]}},
+    {"caption": "La alerta se dispara tras 30 segundos.", "files": [{"name": "alertas.yml", "code": "groups:\n  - name: reparto-slo\n    rules:\n      # SLO: el 99,9 % de las peticiones a pedidos no fallan por culpa del servidor.\n      # Quemar el presupuesto 14,4 veces más rápido = más del 1,44 % de errores.\n      - alert: PedidosQuemaPresupuesto\n        expr: |\n          sum(rate(http_server_requests_seconds_count{job=\"pedidos-service\", uri=~\"/pedidos.*\", status=~\"5..\"}[1m]))\n          /\n          sum(rate(http_server_requests_seconds_count{job=\"pedidos-service\", uri=~\"/pedidos.*\"}[1m]))\n          > (14.4 * 0.001)\n        for: 30s        # tiene que seguir así 30 s; un pico suelto no despierta a nadie\n        labels:\n          severity: page\n        annotations:\n          summary: \"pedidos-service está fallando {{ $value | humanizePercentage }} de las peticiones\""}], "active": "alertas.yml", "output": {"cmd": "curl localhost:9090/api/v1/alerts", "lines": ["firing PedidosQuemaPresupuesto - pedidos-service está fallando 50% de las peticiones"]}},
   ],
 };
 
 export const MS08_ERROR_CARDINALIDAD: LiveCodeConfig = {
-  title: 'El error más común: RestClient.create() y tags sin límite en métricas',
+  title: "Dos errores: cliente HTTP a mano y etiqueta sin límite",
   steps: [
-    {
-      caption: 'Error típico: exponer include: "*" en Actuator publica env y heapdump hacia la red y filtrar texto libre a tags rompe Prometheus.',
-      files: [{
-        name: 'ActuatorPeligroso.yml',
-        code: '# MAL: expone secretos de entorno y dumps de memoria\nmanagement:\n  endpoints:\n    web:\n      exposure:\n        include: "*"',
-      }],
-      active: 'ActuatorPeligroso.yml',
-      output: {
-        cmd: 'Auditoría de seguridad',
-        lines: ['✘ /actuator/heapdump permite descargar contraseñas y tokens de la RAM'],
-      },
-    },
-    {
-      caption: 'Solución: exponer únicamente health y prometheus/metrics en red interna, usar RestClient.Builder y acotar tags con whitelist.',
-      files: [{
-        name: 'ObservabilidadTest.java',
-        code: '@Test\nvoid registraMetricaConCardinalidadAcotadaYExponeActuator() throws Exception {\n    mockMvc.perform(post("/pedidos?zona=NORTE")).andExpect(status().isOk());\n    mockMvc.perform(post("/pedidos?zona=ZONA-LIBRE-9999")).andExpect(status().isOk());\n    assertThat(registry.get("reparto.pedidos.creados").tag("zona", "OTRA").counter().count()).isEqualTo(1.0);\n}',
-      }],
-      active: 'ObservabilidadTest.java',
-      output: {
-        cmd: './gradlew test',
-        lines: ['ObservabilidadTest > registraMetricaConCardinalidadAcotadaYExponeActuator() PASSED', 'BUILD SUCCESSFUL in 6s'],
-      },
-    },
+    {"caption": "RestClient.create() no envía traceparent: la traza queda incompleta.", "files": [{"name": "ConductoresRemotos.java", "code": "return RestClient.create(\"http://localhost:8082\").get().uri(\"/conductores/{id}\", id)\n        .headers(h -> h.setBearerAuth(token))\n        .retrieve().body(Conductor.class);"}], "active": "ConductoresRemotos.java", "output": {"cmd": "python3 trazas.py", "lines": ["traza 60d9683ffef2ceff0e41536d9e42d417", "  gateway: http put (390 ms)", "    gateway: evalsha (2 ms)", "    gateway: HTTP PUT (383 ms)", "      pedidos-service: http put /pedidos/{id}/conductor/{conductorId} (377 ms)"]}},
+    {"caption": "WebClient con ObservationRegistry: la ruta móvil vuelve a verse entera.", "files": [{"name": "ClientesConfig.java", "code": "package co.reparto.gateway.movil;\n\nimport io.micrometer.observation.ObservationRegistry;\nimport org.springframework.cloud.client.loadbalancer.LoadBalanced;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.web.reactive.function.client.WebClient;\n\n@Configuration\npublic class ClientesConfig {\n\n    @Bean\n    // Permite resolver lb://servicio usando Eureka antes de disparar la llamada reactiva\n    @LoadBalanced\n    WebClient.Builder webClientBuilder(ObservationRegistry observaciones) {\n        // Sin el registro, las llamadas de este cliente no llevan la cabecera traceparent\n        return WebClient.builder().observationRegistry(observaciones);\n    }\n}"}], "active": "ClientesConfig.java", "output": {"cmd": "python3 trazas.py", "lines": ["  gateway: http get /movil/pedidos/{id} (246 ms)", "    gateway: http get (77 ms)", "      pedidos-service: http get /pedidos/{id} (42 ms)", "        pedidos-service: http get (19 ms)", "          conductores-service: http get /conductores/{id} (10 ms)", "    gateway: http get (44 ms)", "      conductores-service: http get /conductores/{id} (9 ms)"]}},
+    {"caption": "Etiqueta «cliente»: una serie por persona.", "files": [{"name": "PedidosMetricas.java", "code": "registro.counter(\"reparto.pedidos.creados\", \"via\", via(evento.direccion()),\n        \"cliente\", evento.cliente()).increment();"}], "active": "PedidosMetricas.java", "output": {"cmd": "grep reparto_pedidos", "lines": ["reparto_pedidos_creados_total{cliente=\"Ana Gómez\",via=\"calle\"} 1.0", "reparto_pedidos_creados_total{cliente=\"Jorge Rey\",via=\"calle\"} 1.0", "reparto_pedidos_creados_total{cliente=\"Luis Peña\",via=\"calle\"} 1.0", "reparto_pedidos_creados_total{cliente=\"Marta Díaz\",via=\"calle\"} 1.0", "reparto_pedidos_creados_total{cliente=\"Sara Gil\",via=\"calle\"} 1.0"]}},
+    {"caption": "La prueba falla con esa etiqueta y pasa sin ella.", "files": [{"name": "PedidosMetricasTest.java", "code": "package co.reparto.pedidos.pedido;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport co.reparto.pedidos.evento.PedidoCreado;\nimport io.micrometer.core.instrument.simple.SimpleMeterRegistry;\nimport org.junit.jupiter.api.Test;\n\nclass PedidosMetricasTest {\n\n    private final SimpleMeterRegistry registro = new SimpleMeterRegistry();\n    private final PedidosMetricas metricas = new PedidosMetricas(registro);\n\n    @Test\n    void milClientesDistintosNoCreanMilSeries() {\n        for (int i = 0; i < 1000; i++) {\n            metricas.alCrear(new PedidoCreado(i, \"Cliente \" + i, \"Calle \" + i, 18000));\n        }\n\n        assertThat(registro.getMeters()).hasSize(1);\n    }\n}"}], "active": "PedidosMetricasTest.java", "output": {"cmd": "./gradlew :pedidos-service:test", "lines": ["> Task :pedidos-service:test FAILED", "PedidosMetricasTest > milClientesDistintosNoCreanMilSeries() FAILED", "PedidosMetricasTest > milClientesDistintosNoCreanMilSeries() PASSED"]}},
   ],
 };
