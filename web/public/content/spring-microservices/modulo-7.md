@@ -12,7 +12,7 @@
 
 #### Explicación
 
-En los capítulos 5 y 6 pusimos `gateway-service` como puerta de entrada y protegimos las llamadas con Resilience4j. Si dejas la seguridad únicamente en el Gateway («perímetro duro, interior blando»), cualquier fallo SSRF o un contenedor comprometido dentro de la red Docker puede llamar directo a `pedidos-service:8082` sin autenticarse.
+En los capítulos 5 y 6 pusimos `gateway` como puerta de entrada y protegimos las llamadas con Resilience4j. Si dejas la seguridad únicamente en el Gateway («perímetro duro, interior blando»), cualquier fallo SSRF o un contenedor comprometido dentro de la red Docker puede llamar directo a `pedidos-service:8081` sin autenticarse.
 
 **Zero-Trust** parte de una regla simple: la red interna nunca es de confianza. En este capítulo convertimos `pedidos-service` en un **OAuth2 Resource Server** autónomo y verificamos cada defensa con pruebas automatizadas de Spring Security (`MockMvc` + `jwt()`).
 
@@ -86,8 +86,8 @@ ms07-zero-trust
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  GW["gateway-service (:8080)"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service (:8082) valida JWKS + scopes"]
-  Ped -->|"Token Relay + mTLS"| Cond["conductores-service (:8081) valida JWKS"]
+  GW["gateway (:8080)"] -->|"Reenvía Bearer JWT"| Ped["pedidos-service (:8081) valida JWKS + scopes"]
+  Ped -->|"Token Relay + mTLS"| Cond["conductores-service (:8082) valida JWKS"]
 ```
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/PedidosSecurityConfig.java`**
@@ -140,12 +140,12 @@ spring:
 ```
 
 ```bash
-# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8082
+# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8081
 ./gradlew :pedidos-service:bootRun
 
 # Terminal 2: verifica /actuator/health abierto y POST /pedidos bloqueado con 401
-curl -s http://localhost:8082/actuator/health
-curl -si -X POST http://localhost:8082/pedidos -H "Content-Type: application/json" \
+curl -s http://localhost:8081/actuator/health
+curl -si -X POST http://localhost:8081/pedidos -H "Content-Type: application/json" \
   -d '{"direccion":"Calle 80 # 15-20","valor":18000}' | head -n 3
 ```
 
@@ -155,7 +155,7 @@ curl -si -X POST http://localhost:8082/pedidos -H "Content-Type: application/jso
 
 === POST /pedidos sin token (rechazo 401 real en vivo) ===
 HTTP/1.1 401
-WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:8082/.well-known/oauth-protected-resource"
+WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:8081/.well-known/oauth-protected-resource"
 ```
 
 #### Comprueba que funciona
@@ -348,7 +348,7 @@ public class TokenRelayConfig {
     RestClient conductoresClient(
             RestClient.Builder builder,
             ClientHttpRequestInterceptor tokenRelayInterceptor,
-            @Value("${reparto.conductores.url:http://localhost:8081}") String baseUrl) {
+            @Value("${reparto.conductores.url:http://localhost:8082}") String baseUrl) {
         return builder
                 .baseUrl(baseUrl)
                 .requestInterceptor(tokenRelayInterceptor)
@@ -398,7 +398,7 @@ class TokenRelayInterceptorTest {
 
         ClientHttpRequestInterceptor interceptor = new TokenRelayConfig().tokenRelayInterceptor();
         MockClientHttpRequest saliente = new MockClientHttpRequest(
-                HttpMethod.GET, URI.create("http://localhost:8081/conductores/1"));
+                HttpMethod.GET, URI.create("http://localhost:8082/conductores/1"));
 
         interceptor.intercept(saliente, new byte[0],
                 (req, body) -> new MockClientHttpResponse(new byte[0], HttpStatus.OK));
@@ -458,7 +458,7 @@ flowchart LR
 
 ```yaml
 server:
-  port: 8081
+  port: 8082
   ssl:
     bundle: interno-mtls
     # Exige certificado de cliente válido en cada conexión TLS entre microservicios
@@ -480,7 +480,7 @@ spring:
 
 ```bash
 curl -s --cacert certs/ca.crt --cert certs/pedidos.crt --key certs/pedidos.key \
-  https://localhost:8081/actuator/health
+  https://localhost:8082/actuator/health
 ```
 
 ```salida

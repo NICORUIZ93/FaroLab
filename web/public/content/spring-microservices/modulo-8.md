@@ -1,6 +1,6 @@
 # Módulo 8: Observabilidad distribuida: métricas, trazas y logs
 
-**Objetivo:** diagnosticar latencias y fallos a través de `gateway-service`, `pedidos-service` y `conductores-service` en **`reparto-ms`** con **Spring Boot 4.2** y **Java 25**, uniendo trazas distribuidas OpenTelemetry (`traceparent` W3C), métricas RED y de negocio con cardinalidad acotada, y logs ECS JSON con alertas basadas en SLO.
+**Objetivo:** diagnosticar latencias y fallos a través de `gateway`, `pedidos-service` y `conductores-service` en **`reparto-ms`** con **Spring Boot 4.2** y **Java 25**, uniendo trazas distribuidas OpenTelemetry (`traceparent` W3C), métricas RED y de negocio con cardinalidad acotada, y logs ECS JSON con alertas basadas en SLO.
 
 **Vienes de:** [Módulo 7: Seguridad en microservicios: JWT, JWKS, BOLA y mTLS](/curso/spring-microservices/7).
 
@@ -12,7 +12,7 @@
 
 #### Explicación
 
-En un monolito basta abrir un archivo de logs para seguir una petición. En `reparto-ms`, crear y asignar un pedido salta desde `gateway-service` hacia `pedidos-service`, luego a `conductores-service` y a PostgreSQL. Sin correlación, cada servicio reporta «50 ms» mientras el usuario espera casi 3 segundos.
+En un monolito basta abrir un archivo de logs para seguir una petición. En `reparto-ms`, crear y asignar un pedido salta desde `gateway` hacia `pedidos-service`, luego a `conductores-service` y a PostgreSQL. Sin correlación, cada servicio reporta «50 ms» mientras el usuario espera casi 3 segundos.
 
 La **observabilidad** une tres señales complementarias: **trazas** (qué camino siguió una petición y dónde tardó), **métricas** (tendencias agregadas de tráfico, errores y percentiles) y **logs estructurados** (el detalle exacto de lo que ocurrió en un error concreto, enlazado al `traceId`).
 
@@ -71,7 +71,7 @@ ms08-tracing
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  GW["gateway-service (traceId=64f1c, span=1)"] -->|"header: traceparent"| Ped["pedidos-service (traceId=64f1c, span=2)"]
+  GW["gateway (traceId=64f1c, span=1)"] -->|"header: traceparent"| Ped["pedidos-service (traceId=64f1c, span=2)"]
   Ped -->|"header: traceparent"| Cond["conductores-service (traceId=64f1c, span=3)"]
 ```
 
@@ -153,7 +153,7 @@ management:
 ```
 
 ```bash
-curl -s http://localhost:8082/actuator/prometheus | grep http_server_requests_seconds_bucket | head -n 3
+curl -s http://localhost:8081/actuator/prometheus | grep http_server_requests_seconds_bucket | head -n 3
 ```
 
 ```salida
@@ -273,13 +273,13 @@ class ObservabilidadTest {
 - `@AutoConfigureMockMvc`: prepara `MockMvc`, que simula peticiones sin abrir un puerto.
 
 ```bash
-# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8082
+# Prueba en caliente — Terminal 1: arranca pedidos-service real en :8081
 ./gradlew :pedidos-service:bootRun
 
 # Terminal 2: crea 2 pedidos en vivo (zona válida + zona libre) y consulta la métrica real
-curl -s -X POST "http://localhost:8082/pedidos?zona=NORTE"
-curl -s -X POST "http://localhost:8082/pedidos?zona=ZONA-LIBRE-9999"
-curl -s http://localhost:8082/actuator/metrics/reparto.pedidos.creados
+curl -s -X POST "http://localhost:8081/pedidos?zona=NORTE"
+curl -s -X POST "http://localhost:8081/pedidos?zona=ZONA-LIBRE-9999"
+curl -s http://localhost:8081/actuator/metrics/reparto.pedidos.creados
 ```
 
 ```salida
@@ -329,7 +329,7 @@ logging:
 ```
 
 ```bash
-curl -s -X POST "http://localhost:8082/pedidos?zona=NORTE" >/dev/null
+curl -s -X POST "http://localhost:8081/pedidos?zona=NORTE" >/dev/null
 ```
 
 ```salida

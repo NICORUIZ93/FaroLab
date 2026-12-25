@@ -12,7 +12,7 @@
 
 #### Explicación
 
-En un monolito pagas por una o dos instancias. Al dividir `reparto-ms` en `gateway-service`, `pedidos-service`, `conductores-service` y `pagos-service`, cualquier desperdicio se multiplica por cuatro y por cada réplica en Kubernetes.
+En un monolito pagas por una o dos instancias. Al dividir `reparto-ms` en `gateway`, `pedidos-service`, `conductores-service` y `pagos-service`, cualquier desperdicio se multiplica por cuatro y por cada réplica en Kubernetes.
 
 Las dos fugas silenciosas en la factura mensual de microservicios son pedir demasiada RAM/CPU sin medir (**sobre-aprovisionamiento**) y guardar el 100 % de las trazas de tráfico sano (**Observability Tax**). FinOps consiste en medir en producción y ajustar ambos con datos reales.
 
@@ -247,7 +247,7 @@ grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
 
 #### Explicación
 
-Si escalas el OpenTelemetry Collector a 3 réplicas detrás de un balanceador *round-robin* normal, el *span* de `gateway-service` caerá en el Collector A mientras el *span* con el error `500` de `pagos-service` caerá en el Collector B. Ninguno verá la traza completa ni aplicará la política `ERROR` de forma consistente.
+Si escalas el OpenTelemetry Collector a 3 réplicas detrás de un balanceador *round-robin* normal, el *span* de `gateway` caerá en el Collector A mientras el *span* con el error `500` de `pagos-service` caerá en el Collector B. Ninguno verá la traza completa ni aplicará la política `ERROR` de forma consistente.
 
 Para usar **Tail Sampling** en varias réplicas necesitas una capa previa con **`loadbalancing` exporter** enrutando por **`traceID`**, asegurando que todos los *spans* de una misma petición aterricen siempre en el mismo Collector.
 

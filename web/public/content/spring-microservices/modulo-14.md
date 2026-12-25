@@ -159,10 +159,10 @@ ms13-adr-c4
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cliente["Cliente (app o portal)"] -->|"HTTPS"| GW["gateway-service :8080"]
-  GW --> Ped["pedidos-service :8082"]
-  GW --> Cond["conductores-service :8081"]
-  Ped -->|"Outbox + Kafka"| Pag["pagos-service :8083"]
+  Cliente["Cliente (app o portal)"] -->|"HTTPS"| GW["gateway :8080"]
+  GW --> Ped["pedidos-service :8081"]
+  GW --> Cond["conductores-service :8082"]
+  Ped -->|"Outbox + Kafka"| Pag["pagos-service :8084"]
   Ped --> DB1[("PostgreSQL pedidos")]
   Cond --> DB2[("PostgreSQL conductores")]
 ```

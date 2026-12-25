@@ -206,7 +206,7 @@ ms11-dlt-replay
 set -euo pipefail
 
 # 1. Confirmar que el servicio con el fix está arriba y sano
-curl -fsS http://localhost:8083/actuator/health >/dev/null
+curl -fsS http://localhost:8084/actuator/health >/dev/null
 
 # 2. Reprocesar primero un lote canario de 10 mensajes conservando eventId original
 ./scripts/redrive-dlt.sh --from pagos.dlt --to Pedido.events --limit 10

@@ -43,7 +43,7 @@ BUILD SUCCESSFUL
 #### Comprueba que funciona
 
 1. Haz la prueba del martes a las 10:00 en `reparto-ms`: ¿puedes desplegar `conductores-service` hoy sin coordinar ni reiniciar `pedidos-service`?
-2. Revisa si `gateway-service` ya usa `spring-cloud-starter-gateway-server-webflux` (`2026.0.0`) sobre Netty.
+2. Revisa si `gateway` ya usa `spring-cloud-starter-gateway-server-webflux` (`2026.0.0`) sobre Netty.
 3. **Si no ves eso:** revisa la versión del BOM `spring-cloud-dependencies` en `build.gradle.kts`.
 
 ---
@@ -102,7 +102,7 @@ cat docs/diagnostico-antipatrones.md
 
 #### Explicación
 
-Reescribir un monolito durante diez meses y cambiar todo el DNS en una sola noche (*Big Bang*) casi siempre acaba en incidentes graves. Con el patrón **Strangler Fig**, pones a **`gateway-service`** frente al monolito y migras **una sola ruta** cada vez (por ejemplo `/conductores`).
+Reescribir un monolito durante diez meses y cambiar todo el DNS en una sola noche (*Big Bang*) casi siempre acaba en incidentes graves. Con el patrón **Strangler Fig**, pones a **`gateway`** frente al monolito y migras **una sola ruta** cada vez (por ejemplo `/conductores`).
 
 En Spring Boot 4.2 + Spring Cloud `2026.0.0` (`spring.cloud.gateway.server.webflux.routes`), el predicado **`Weight=conductores, 10`** envía el 10 % del tráfico a `conductores-service` mientras `Weight=conductores, 90` mantiene el 90 % en el monolito legado.
 
@@ -117,12 +117,12 @@ ms14-strangler-fig
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Cli["Tráfico /conductores"] --> GW["gateway-service (Weight=conductores)"]
-  GW -->|"10 % -> 100 %"| New["conductores-service (:8081)"]
+  Cli["Tráfico /conductores"] --> GW["gateway (Weight=conductores)"]
+  GW -->|"10 % -> 100 %"| New["conductores-service (:8082)"]
   GW -->|"90 % -> 0 %"| Old["monolito-legado (:9000)"]
 ```
 
-**Archivo — `gateway-service/src/main/resources/application.yml` (`Weight=conductores`)**
+**Archivo — `gateway/src/main/resources/application.yml` (`Weight=conductores`)**
 
 ```yaml
 spring:
@@ -132,7 +132,7 @@ spring:
         webflux:
           routes:
             - id: conductores-nuevo
-              uri: http://127.0.0.1:8081
+              uri: http://127.0.0.1:8082
               predicates:
                 - Path=/conductores
                 - Weight=conductores, 10
@@ -157,7 +157,7 @@ grep -E "id:|Weight=" application.yml
 #### Comprueba que funciona
 
 1. Confirma que tu dependencia usa `spring-cloud-dependencies:2026.0.0` con `spring-cloud-starter-gateway-server-webflux`.
-2. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway-service` desde cero.
+2. **Si no ves eso:** revisa el módulo 5 del curso donde configuramos `gateway` desde cero.
 
 ---
 
@@ -187,7 +187,7 @@ spring:
         webflux:
           routes:
             - id: conductores-nuevo
-              uri: http://127.0.0.1:8081
+              uri: http://127.0.0.1:8082
               predicates:
                 - Path=/conductores
                 - Weight=conductores, 0

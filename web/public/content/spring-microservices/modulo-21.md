@@ -1,6 +1,6 @@
 # Módulo 21: Proyecto final: `reparto-ms` en producción y prueba de caos
 
-**Objetivo:** integrar toda la arquitectura de **`reparto-ms`** en un despliegue reproducible (`compose.yaml`), publicar **únicamente** `gateway-service` (`:8080`) al tráfico externo, verificar de punta a punta en caliente **Outbox, Idempotencia, Saga y Expand**, ejecutar una **prueba de caos real** deteniendo un servicio para validar caída y recuperación, y completar la auditoría final de portafolio.
+**Objetivo:** integrar toda la arquitectura de **`reparto-ms`** en un despliegue reproducible (`compose.yaml`), publicar **únicamente** `gateway` (`:8080`) al tráfico externo, verificar de punta a punta en caliente **Outbox, Idempotencia, Saga y Expand**, ejecutar una **prueba de caos real** deteniendo un servicio para validar caída y recuperación, y completar la auditoría final de portafolio.
 
 **Vienes de:** [Módulo 20: Event Sourcing y CQRS](/curso/spring-microservices/20).
 
@@ -26,7 +26,7 @@ ms15-orquestacion
 
 | Capa | Qué verifica la auditoría final | Cómo se demuestra |
 |---|---|---|
-| Perímetro y red | Solo `gateway-service` (`:8080`) tiene puertos hacia fuera | `expose` en servicios internos en `compose.yaml` |
+| Perímetro y red | Solo `gateway` (`:8080`) tiene puertos hacia fuera | `expose` en servicios internos en `compose.yaml` |
 | Consistencia e idempotencia | Outbox atómico, `DUPLICADO_IGNORADO`, Saga `COMPENSADA` y `Expand` | Script en vivo `verify-reparto-ms.sh` contra JAR real |
 | Calidad y gobierno | Fronteras limpias en CI y decisiones trazables | `ArchUnit 1.4.1`, `docs/adr/` y prueba de caos real |
 
@@ -51,9 +51,9 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-En producción, **solo `gateway-service` (`127.0.0.1:8080:8080`)** debe publicar puertos hacia clientes externos. `conductores-service` (`:8081`), `pedidos-service` (`:8082`) y `pagos-service` (`:8083`) usan únicamente `expose`, haciéndose visibles solo dentro de la red privada de Docker Compose.
+En producción, **solo `gateway` (`127.0.0.1:8080:8080`)** debe publicar puertos hacia clientes externos. `conductores-service` (`:8082`), `pedidos-service` (`:8081`) y `pagos-service` (`:8084`) usan únicamente `expose`, haciéndose visibles solo dentro de la red privada de Docker Compose.
 
-Si dejas publicados los puertos internos hacia fuera, cualquier atacante o cliente que apunte directo a `:8082` se salta el *Rate Limiting* de Redis, las políticas CORS y la trazabilidad de borde del Gateway. Además, `depends_on` con `condition: service_healthy` impide que los servicios fallen al arrancar antes que PostgreSQL o Kafka.
+Si dejas publicados los puertos internos hacia fuera, cualquier atacante o cliente que apunte directo a `:8081` se salta el *Rate Limiting* de Redis, las políticas CORS y la trazabilidad de borde del Gateway. Además, `depends_on` con `condition: service_healthy` impide que los servicios fallen al arrancar antes que PostgreSQL o Kafka.
 
 #### Ejemplos
 
@@ -66,18 +66,18 @@ ms15-orquestacion
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Ext["Clientes externos"] -->|"HTTPS / HTTP :8080"| GW["gateway-service (único puerto público)"]
-  GW -->|"red interna"| Cond["conductores-service (:8081)"]
-  GW -->|"red interna"| Ped["pedidos-service (:8082)"]
-  Ped -->|"Outbox + Kafka"| Pag["pagos-service (:8083)"]
+  Ext["Clientes externos"] -->|"HTTPS / HTTP :8080"| GW["gateway (único puerto público)"]
+  GW -->|"red interna"| Cond["conductores-service (:8082)"]
+  GW -->|"red interna"| Ped["pedidos-service (:8081)"]
+  Ped -->|"Outbox + Kafka"| Pag["pagos-service (:8084)"]
 ```
 
 **Archivo — `compose.yaml` (estructura principal de `reparto-ms`)**
 
 ```yaml
 services:
-  gateway-service:
-    build: ./gateway-service
+  gateway:
+    build: ./gateway
     # Único punto de entrada expuesto al host loopback; los internos quedan aislados
     ports:
       - "127.0.0.1:8080:8080"
@@ -91,15 +91,15 @@ services:
   conductores-service:
     build: ./conductores-service
     # expose abre el puerto solo en la red privada de Docker Compose, no al host
-    expose: ["8081"]
+    expose: ["8082"]
 
   pedidos-service:
     build: ./pedidos-service
-    expose: ["8082"]
+    expose: ["8081"]
 
   pagos-service:
     build: ./pagos-service
-    expose: ["8083"]
+    expose: ["8084"]
 ```
 
 ```bash
@@ -107,10 +107,10 @@ docker compose ps
 ```
 
 ```salida
-gateway-service      Up (healthy)   127.0.0.1:8080->8080/tcp
-conductores-service  Up (healthy)   8081/tcp
-pedidos-service      Up (healthy)   8082/tcp
-pagos-service        Up (healthy)   8083/tcp
+gateway      Up (healthy)   127.0.0.1:8080->8080/tcp
+conductores-service  Up (healthy)   8082/tcp
+pedidos-service      Up (healthy)   8081/tcp
+pagos-service        Up (healthy)   8084/tcp
 ```
 
 #### Comprueba que funciona
@@ -199,7 +199,7 @@ bash scripts/verify-reparto-ms.sh
 
 Una arquitectura distribuida solo demuestra resiliencia cuando apagas una pieza en vivo. En nuestra prueba de caos controlada dentro de `verify-reparto-ms.sh`, matamos el proceso activo con `kill`, comprobamos que el puerto deja de responder limpiamente (y detrás de Gateway activa el fallback del Circuit Breaker), y luego lo arrancamos de nuevo verificando que vuelve a atender sin intervención manual.
 
-En un stack multi-contenedor con Docker Compose, haces el mismo ejercicio deteniendo únicamente `conductores-service` (`docker compose stop conductores-service`) mientras `gateway-service` y `pedidos-service` responden degradado sin caerse.
+En un stack multi-contenedor con Docker Compose, haces el mismo ejercicio deteniendo únicamente `conductores-service` (`docker compose stop conductores-service`) mientras `gateway` y `pedidos-service` responden degradado sin caerse.
 
 #### Ejemplos
 
@@ -294,9 +294,9 @@ ms15-auditoria-cierre
 
 #### Explicación
 
-El descuido final más frecuente al llevar `compose.yaml` a un servidor es dejar `ports: ["8082:8082"]` en `pedidos-service` o `8081:8081` en `conductores-service` por comodidad de pruebas locales. En cuanto publicas esos puertos, cualquiera puede saltarse el `gateway-service`: burla el *Rate Limiting* con Redis, evita las políticas CORS centralizadas y entra directo a los servicios internos.
+El descuido final más frecuente al llevar `compose.yaml` a un servidor es dejar `ports: ["8081:8081"]` en `pedidos-service` o `8082:8082` en `conductores-service` por comodidad de pruebas locales. En cuanto publicas esos puertos, cualquiera puede saltarse el `gateway`: burla el *Rate Limiting* con Redis, evita las políticas CORS centralizadas y entra directo a los servicios internos.
 
-La regla de producción es estricta: solo `gateway-service` publica `ports`; todo microservicio interno usa exclusivamente `expose` dentro de la red privada y valida además su propio JWT (Zero-Trust).
+La regla de producción es estricta: solo `gateway` publica `ports`; todo microservicio interno usa exclusivamente `expose` dentro de la red privada y valida además su propio JWT (Zero-Trust).
 
 #### Ejemplos
 
@@ -316,14 +316,14 @@ grep -n "ports:" compose.yaml
 
 #### Comprueba que funciona
 
-1. Ejecuta `grep -n "ports:" compose.yaml`. **Debes ver:** únicamente el puerto de `gateway-service` (y nunca los servicios internos hacia `0.0.0.0`).
+1. Ejecuta `grep -n "ports:" compose.yaml`. **Debes ver:** únicamente el puerto de `gateway` (y nunca los servicios internos hacia `0.0.0.0`).
 2. Verifica que `docker compose down -v` apaga y limpia los volúmenes temporales tras tus pruebas.
 3. **Si no ves eso:** reemplaza `ports:` por `expose:` en los servicios internos de `compose.yaml`.
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `compose.yaml` reemplazas `expose: ["8082"]` en `pedidos-service` por `ports: ["8082:8082"]` y alguien lanza 1.000 peticiones directas a `http://tu-servidor:8082/pedidos`, ¿aplicará el `RequestRateLimiter` de Redis configurado en `gateway-service`?
-2. **Comprueba:** el tráfico directo al puerto `8082` esquiva por completo a `gateway-service` y su límite `429 Too Many Requests`; mantén `pedidos-service` solo con `expose: ["8082"]` en la red privada.
+1. **Predice:** si en `compose.yaml` reemplazas `expose: ["8081"]` en `pedidos-service` por `ports: ["8081:8081"]` y alguien lanza 1.000 peticiones directas a `http://tu-servidor:8081/pedidos`, ¿aplicará el `RequestRateLimiter` de Redis configurado en `gateway`?
+2. **Comprueba:** el tráfico directo al puerto `8081` esquiva por completo a `gateway` y su límite `429 Too Many Requests`; mantén `pedidos-service` solo con `expose: ["8081"]` en la red privada.
 
 **Para ir más allá:** consulta la guía oficial de [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) y la colección de patrones [Microservices.io](https://microservices.io/patterns/index.html).
 
