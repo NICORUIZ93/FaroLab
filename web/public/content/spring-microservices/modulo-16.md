@@ -528,6 +528,90 @@ Cada vez hubo 5 errores y 3 peticiones lentas. Se conservaron como mucho 1 error
 
 ---
 
+### Tema 7: El arreglo: paginar la lista · Experto · 25 min
+
+#### Explicación
+
+En el tema 3 quedó un cuello de botella: `GET /pedidos` devuelve **todos** los pedidos en cada llamada. Más memoria no lo arregla; devolver menos, sí.
+
+**Paginar** es entregar por tandas. La respuesta sigue siendo una lista, así que quien ya la usaba no se rompe; solo recibe 20 elementos si no pide otra cosa. El tope de 100 impide que alguien lo pida todo de golpe.
+
+Se deja para el final porque los temas anteriores usan la lista pesada para forzar el sistema.
+
+#### Ejemplos
+
+```animacion
+ms16-finops-pagina
+```
+
+En `PedidoController.java`, sustituye el método `listar`:
+
+```java
+    @GetMapping
+    public List<PedidoRespuesta> listar(@AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "0") @Min(0) int pagina,
+            // Con tope: nadie puede pedir un millón de filas de una vez
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int tamano) {
+        return servicio.listar(jwt.getSubject(), PageRequest.of(pagina, tamano, Sort.by("id")));
+    }
+```
+
+En `PedidoService.java` y `PedidoRepository.java`:
+
+```java
+    public List<PedidoRespuesta> listar(String duenio, Pageable pagina) {
+        return repositorio.findByDuenio(duenio, pagina).stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
+    }
+
+    // en el repositorio
+    List<Pedido> findByDuenio(String duenio, Pageable pagina);
+```
+
+En `PedidosSecurityTest.java`, la comprobación pasa a ser:
+
+```java
+        verify(servicio).listar("luis",
+                org.springframework.data.domain.PageRequest.of(0, 20, org.springframework.data.domain.Sort.by("id")));
+```
+
+Los `import` que faltan son `Min` y `Max` (de `jakarta.validation.constraints`), `PageRequest`, `Pageable` y `Sort` (de `org.springframework.data.domain`) y `RequestParam`.
+
+```bash
+./gradlew bootJar
+docker compose up -d --build --wait
+. pedidos.sh
+for u in "" "?pagina=14" "?tamano=1000"; do
+  curl -s -o /dev/null -H "Authorization: Bearer $ANA" -w "$u -> %{http_code}, %{size_download} bytes\n" "localhost:8081/pedidos$u"
+done
+```
+
+```salida
+    300 201
+ -> 200, 2632 bytes
+?pagina=14 -> 200, 2661 bytes
+?tamano=1000 -> 400, 66 bytes
+```
+
+Ahora la misma prueba de 1.000 usuarios del tema 3, tres veces seguidas con cada versión (`bash carga.sh http://pedidos-service:8081/pedidos`):
+
+| Corrida | p95 sin paginar | p95 paginando | Datos sin paginar | Datos paginando |
+|---|---|---|---|---|
+| 1 (JVM fría) | 2,12 s | 1,08 s | 1,1 GB | 117 MB |
+| 2 | 1,06 s | 41 ms | 1,6 GB | 160 MB |
+| 3 | 328 ms | 52 ms | 2,0 GB | 160 MB |
+
+Sin paginar solo cumple el objetivo a la tercera. Paginando cumple desde la segunda.
+
+#### Comprueba que funciona
+
+`?tamano=1000` responde `400`, y la segunda corrida de k6 cumple `p(95)<500`.
+
+**Si no ves eso:** usa `. pedidos.sh` (con el punto): así `$ANA` queda definida en tu terminal.
+
+---
+
 **Rompe y comprueba (2 min):**
 
 1. **Predice:** con `threshold_ms: 5000`, ¿se guardarán las tres peticiones lentas de 2 segundos?

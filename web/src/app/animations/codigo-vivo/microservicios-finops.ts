@@ -50,3 +50,11 @@ export const MS16_ERROR: LiveCodeConfig = {
     {"caption": "Sin esa línea decide el collector.", "files": [{"name": "compose.trazas.yaml", "code": "# la app envía todo (1.0)"}], "active": "compose.trazas.yaml", "output": {"cmd": "bash contar.sh", "lines": ["total 20 | con error 5 | lentas 3 | resto 12"]}},
   ],
 };
+
+export const MS16_PAGINA: LiveCodeConfig = {
+  title: "Paginar la lista",
+  steps: [
+    {"caption": "Una página, con tope.", "files": [{"name": "PedidoController.java", "code": "@RequestParam\n  (defaultValue = \"20\")\n@Max(100) int tamano"}], "active": "PedidoController.java", "output": {"cmd": "GET ?tamano=1000", "lines": ["400 Bad Request"]}},
+    {"caption": "La misma carga, menos datos.", "files": [{"name": "terminal", "code": "bash carga.sh ..."}], "active": "terminal", "output": {"cmd": "segunda corrida", "lines": ["antes   p95 1.06s  1.6 GB", "después p95 41ms   160 MB"]}},
+  ],
+};

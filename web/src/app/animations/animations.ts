@@ -97,12 +97,12 @@ import { MS11_DONDE_ESTAMOS, MS11_RESERVAS, MS11_ORQUESTADOR, MS11_COMPENSA, MS1
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { MS12_ROTO, MS12_EXPAND, MS12_MIGRATE, MS12_VENENOSO, MS12_REPROCESO, MS12_ANTES } from './codigo-vivo/microservicios-contratos';
 import { MS14_ADR_INICIO, MS14_ADR_ESTRUCTURA, MS14_ADR_REEMPLAZO, MS14_ADR_C4, MS14_ADR_HISTORIAL, MS14_ADR_ERROR } from './codigo-vivo/microservicios-adr';
-import { MS16_INICIO, MS16_HEAP, MS16_CARGA, MS16_LIMITE, MS16_TAIL, MS16_ERROR } from './codigo-vivo/microservicios-finops';
+import { MS16_INICIO, MS16_HEAP, MS16_CARGA, MS16_LIMITE, MS16_TAIL, MS16_ERROR, MS16_PAGINA } from './codigo-vivo/microservicios-finops';
 import { MS15_INICIO, MS15_REGLA, MS15_CICLOS, MS15_REGLAS, MS15_CI, MS15_ERROR } from './codigo-vivo/microservicios-arch';
 import { MS17_ANTI, MS17_FACHADA, MS17_CDC, MS17_PESOS, MS17_CORTE, MS17_ERROR } from './codigo-vivo/microservicios-strangler';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } from './codigo-vivo/microservicios-18';
-import { MS19_MODELO_FILTRADO, MS19_ADAPTADOR, MS19_FRONTERA } from './codigo-vivo/microservicios-19';
+import { MS19_ROTO, MS19_TRADUCTOR, MS19_PUERTA, MS19_REGLA, MS19_PRUEBAS } from './codigo-vivo/microservicios-19';
 import { MS20_EVENT_SOURCING, MS20_CQRS } from './codigo-vivo/spring-microservices-20';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
@@ -995,6 +995,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms16-finops-limite': { title: ANIMATION_TITLES['ms16-finops-limite'], component: CodigoVivoComponent, inputs: { config: MS16_LIMITE } },
   'ms16-finops-tail': { title: ANIMATION_TITLES['ms16-finops-tail'], component: CodigoVivoComponent, inputs: { config: MS16_TAIL } },
   'ms16-finops-error': { title: ANIMATION_TITLES['ms16-finops-error'], component: CodigoVivoComponent, inputs: { config: MS16_ERROR } },
+  'ms16-finops-pagina': { title: ANIMATION_TITLES['ms16-finops-pagina'], component: CodigoVivoComponent, inputs: { config: MS16_PAGINA } },
   'ms17-anti': { title: ANIMATION_TITLES['ms17-anti'], component: CodigoVivoComponent, inputs: { config: MS17_ANTI } },
   'ms17-fachada': { title: ANIMATION_TITLES['ms17-fachada'], component: CodigoVivoComponent, inputs: { config: MS17_FACHADA } },
   'ms17-cdc': { title: ANIMATION_TITLES['ms17-cdc'], component: CodigoVivoComponent, inputs: { config: MS17_CDC } },
@@ -1009,9 +1010,11 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms18-aviso': { title: ANIMATION_TITLES['ms18-aviso'], component: CodigoVivoComponent, inputs: { config: MS18_AVISO } },
   'ms18-falso': { title: ANIMATION_TITLES['ms18-falso'], component: CodigoVivoComponent, inputs: { config: MS18_FALSO } },
   'ms18-conciliar': { title: ANIMATION_TITLES['ms18-conciliar'], component: CodigoVivoComponent, inputs: { config: MS18_CONCILIAR } },
-  'ms19-modelo-filtrado': { title: ANIMATION_TITLES['ms19-modelo-filtrado'], component: CodigoVivoComponent, inputs: { config: MS19_MODELO_FILTRADO } },
-  'ms19-adaptador': { title: ANIMATION_TITLES['ms19-adaptador'], component: CodigoVivoComponent, inputs: { config: MS19_ADAPTADOR } },
-  'ms19-frontera': { title: ANIMATION_TITLES['ms19-frontera'], component: CodigoVivoComponent, inputs: { config: MS19_FRONTERA } },
+  'ms19-roto': { title: ANIMATION_TITLES['ms19-roto'], component: CodigoVivoComponent, inputs: { config: MS19_ROTO } },
+  'ms19-traductor': { title: ANIMATION_TITLES['ms19-traductor'], component: CodigoVivoComponent, inputs: { config: MS19_TRADUCTOR } },
+  'ms19-puerta': { title: ANIMATION_TITLES['ms19-puerta'], component: CodigoVivoComponent, inputs: { config: MS19_PUERTA } },
+  'ms19-regla': { title: ANIMATION_TITLES['ms19-regla'], component: CodigoVivoComponent, inputs: { config: MS19_REGLA } },
+  'ms19-pruebas': { title: ANIMATION_TITLES['ms19-pruebas'], component: CodigoVivoComponent, inputs: { config: MS19_PRUEBAS } },
   'ms20-event-sourcing': { title: ANIMATION_TITLES['ms20-event-sourcing'], component: CodigoVivoComponent, inputs: { config: MS20_EVENT_SOURCING } },
   'ms20-cqrs': { title: ANIMATION_TITLES['ms20-cqrs'], component: CodigoVivoComponent, inputs: { config: MS20_CQRS } },
   'anm-transiciones': { title: ANIMATION_TITLES['anm-transiciones'], component: CodigoVivoComponent, inputs: { config: ANM_TRANSICIONES } },

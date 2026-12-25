@@ -1,91 +1,43 @@
+// Capítulo 19 de Microservicios: ACL. Salidas de ejecuciones reales sobre reparto-ms (recortadas).
 import { LiveCodeConfig } from './codigo-vivo-model';
 
-export const MS19_MODELO_FILTRADO: LiveCodeConfig = {
-  title: 'ACL: el modelo externo se filtra por todo el sistema',
+export const MS19_ROTO: LiveCodeConfig = {
+  title: "El proveedor cambia de formato",
   steps: [
-    {
-      caption: 'Error típico: usar el objeto del proveedor (txn_id, amt en centavos, st numérico) tal cual por todo el servicio.',
-      files: [{
-        name: 'PagoExterno.java',
-        code: 'record PagoExterno(String txn_id, String amt, int st) {}\n// dominio, controlador y reporte dependen del formato ajeno',
-      }],
-      active: 'PagoExterno.java',
-      output: {
-        cmd: 'pago externo recibido',
-        lines: ['EXTERNO: PagoExterno[txn_id=TX-77, amt=7800000, st=1]', 'cada capa queda atada al formato del proveedor'],
-      },
-    },
-    {
-      caption: 'Consecuencia: el día que el proveedor cambie "st" a texto, hay que tocar cada sitio que lo leía.',
-      files: [{
-        name: 'Problema.java',
-        code: '// division por 100 y traduccion de estados repetidas en N lugares\nlong pesos = Long.parseLong(ext.amt()) / 100;  // aqui\nString estado = ext.st() == 1 ? "PAGADO" : "...";  // y aqui, y aqui...',
-      }],
-      active: 'Problema.java',
-      output: {
-        cmd: 'cambio del proveedor',
-        lines: ['✘ N archivos rotos: el formato externo corrompió el dominio'],
-      },
-    },
+    {"caption": "El formato nuevo llega a código viejo.", "files": [{"name": "terminal", "code": "m '{\"formato\":2}'\nc 1 18000"}], "active": "terminal", "output": {"cmd": "c 1 18000", "lines": ["\"recibo\":null -> 200"]}},
+    {"caption": "Aprobado sin recibo.", "files": [{"name": "terminal", "code": "q"}], "active": "terminal", "output": {"cmd": "q", "lines": ["1 | APROBADO | (vacío)", "conciliaciones -> 500"]}},
   ],
 };
 
-export const MS19_ADAPTADOR: LiveCodeConfig = {
-  title: 'ACL: un único adaptador traduce externo a interno',
+export const MS19_TRADUCTOR: LiveCodeConfig = {
+  title: "El traductor",
   steps: [
-    {
-      caption: 'Solución: un modelo interno limpio y un adaptador que traduce nombres, unidades y códigos en un solo sitio.',
-      files: [{
-        name: 'AclPagos.java',
-        code: 'record Pago(String referencia, long monto, String estado) {}\n\nstatic Pago adaptar(PagoExterno ext) {\n  Map<Integer,String> mapa = Map.of(1,"PAGADO", 0,"PENDIENTE", -1,"RECHAZADO");\n  return new Pago(ext.txn_id(),\n                  Long.parseLong(ext.amt()) / 100,\n                  mapa.getOrDefault(ext.st(), "DESCONOCIDO"));\n}',
-      }],
-      active: 'AclPagos.java',
-      output: {
-        cmd: 'adaptar(TX-77, 7800000, st=1)',
-        lines: ['INTERNO (tras ACL): Pago[referencia=TX-77, monto=78000, estado=PAGADO]'],
-      },
-    },
-    {
-      caption: 'El dominio ya solo ve Pago: referencia, monto en pesos y estado en texto. Otro pago rechazado sale igual de limpio.',
-      files: [{
-        name: 'AclPagos.java',
-        code: 'Pago p = adaptar(new PagoExterno("TX-88", "1500000", -1));',
-      }],
-      active: 'AclPagos.java',
-      output: {
-        cmd: 'adaptar(TX-88, 1500000, st=-1)',
-        lines: ['INTERNO (rechazado): Pago[referencia=TX-88, monto=15000, estado=RECHAZADO]'],
-      },
-    },
+    {"caption": "Su idioma entra.", "files": [{"name": "pasarela", "code": "\"reference\": \"pedido-7\",\n\"amount_in_cents\":\n  1800000"}], "active": "pasarela", "output": {"cmd": "GET /cargos", "lines": ["status: APPROVED"]}},
+    {"caption": "El nuestro sale.", "files": [{"name": "Traductor.java", "code": "new CargoConfirmado(\n  7, 18000, \"R-7\")"}], "active": "Traductor.java", "output": {"cmd": "TraductorTest", "lines": ["5 PASSED"]}},
+    {"caption": "Ante la duda, falla.", "files": [{"name": "Traductor.java", "code": "default -> throw new\n  FormatoDe..."}], "active": "Traductor.java", "output": {"cmd": "estado REVERSED", "lines": ["FormatoDePasarelaException"]}},
   ],
 };
 
-export const MS19_FRONTERA: LiveCodeConfig = {
-  title: 'ACL: frontera comprobable; el cambio externo se contiene',
+export const MS19_PUERTA: LiveCodeConfig = {
+  title: "La puerta del ACL",
   steps: [
-    {
-      caption: 'El ACL es una función pura: se prueba aislada, sin llamar al proveedor real.',
-      files: [{
-        name: 'AclPagosTest.java',
-        code: '@Test void traduce_centavos_y_estado() {\n  Pago p = adaptar(new PagoExterno("TX-77", "7800000", 1));\n  assertEquals(78000, p.monto());\n  assertEquals("PAGADO", p.estado());\n}',
-      }],
-      active: 'AclPagosTest.java',
-      output: {
-        cmd: './gradlew test',
-        lines: ['✔ traduce_centavos_y_estado'],
-      },
-    },
-    {
-      caption: 'El proveedor cambia "st" a texto: solo se toca el adaptador. Dominio y reportes, intactos.',
-      files: [{
-        name: 'AclPagos.java',
-        code: 'static Pago adaptar(PagoExternoV2 ext) {\n  return new Pago(ext.txn_id(),\n                  Long.parseLong(ext.amt()) / 100,\n                  ext.estadoTexto().toUpperCase());\n}',
-      }],
-      active: 'AclPagos.java',
-      output: {
-        cmd: 'cambio de formato del proveedor',
-        lines: ['1 archivo tocado (el ACL)', 'dominio, controladores y reportes -> sin cambios'],
-      },
-    },
+    {"caption": "Los errores también se traducen.", "files": [{"name": "PasarelaClient.java", "code": "catch (ResourceAccess\n    Exception e) {\n  throw new PasarelaSin\n    Respuesta..."}], "active": "PasarelaClient.java", "output": {"cmd": "c 2 18000", "lines": ["503"]}},
+    {"caption": "Formato raro: no se guarda nada falso.", "files": [{"name": "terminal", "code": "m '{\"formato\":1}'\nc 4 18000"}], "active": "terminal", "output": {"cmd": "q", "lines": ["502", "4 | PENDIENTE"]}},
+  ],
+};
+
+export const MS19_REGLA: LiveCodeConfig = {
+  title: "La regla que protege la puerta",
+  steps: [
+    {"caption": "Fuera del paquete, sin cliente HTTP.", "files": [{"name": "FronteraTest.java", "code": "noClasses()\n  .that().resideOutside\n    OfPackage(\"..pasarela..\")"}], "active": "FronteraTest.java", "output": {"cmd": "gradlew test", "lines": ["PASSED"]}},
+    {"caption": "Un atajo la rompe.", "files": [{"name": "Conciliacion...java", "code": "private RestClient atajo;"}], "active": "Conciliacion...java", "output": {"cmd": "gradlew test", "lines": ["FAILED", "Field ...atajo"]}},
+  ],
+};
+
+export const MS19_PRUEBAS: LiveCodeConfig = {
+  title: "Pruebas que no necesitan nada encendido",
+  steps: [
+    {"caption": "Con todo apagado, fallan.", "files": [{"name": "terminal", "code": "./gradlew test"}], "active": "terminal", "output": {"cmd": "gradlew test", "lines": ["contextLoads() FAILED", "Connection refused"]}},
+    {"caption": "Cada prueba trae su base.", "files": [{"name": "...Tests.java", "code": "@Container\n@ServiceConnection\nstatic PostgreSQLContainer"}], "active": "...Tests.java", "output": {"cmd": "gradlew test", "lines": ["BUILD SUCCESSFUL", "27 pruebas, 0 fallos"]}},
   ],
 };

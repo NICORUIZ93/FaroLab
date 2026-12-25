@@ -16,6 +16,8 @@ java {
 }
 
 repositories {
+	// Copia de Maven Central alojada por Google: va primero porque Central responde 429 en CI
+	maven("https://maven-central.storage-download.googleapis.com/maven2/")
 	mavenCentral()
 }
 

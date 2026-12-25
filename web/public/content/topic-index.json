@@ -8155,6 +8155,10 @@
       {
         "title": "El error más común: muestrear en la aplicación",
         "fragment": "tema-6-el-error-mas-comun-muestrear-en-la-aplicacion"
+      },
+      {
+        "title": "El arreglo: paginar la lista",
+        "fragment": "tema-7-el-arreglo-paginar-la-lista"
       }
     ],
     "17": [
@@ -8207,16 +8211,24 @@
     ],
     "19": [
       {
-        "title": "El problema: el modelo externo se filtra",
-        "fragment": "tema-1-el-problema-el-modelo-externo-se-filtra"
+        "title": "Dónde estamos: el formato ajeno se cuela",
+        "fragment": "tema-1-donde-estamos-el-formato-ajeno-se-cuela"
       },
       {
-        "title": "El adaptador anticorrupción",
-        "fragment": "tema-2-el-adaptador-anticorrupcion"
+        "title": "El traductor: un solo sitio que sabe",
+        "fragment": "tema-2-el-traductor-un-solo-sitio-que-sabe"
       },
       {
-        "title": "El ACL como frontera comprobable",
-        "fragment": "tema-3-el-acl-como-frontera-comprobable"
+        "title": "La puerta del ACL",
+        "fragment": "tema-3-la-puerta-del-acl"
+      },
+      {
+        "title": "Que nadie se salte el ACL",
+        "fragment": "tema-4-que-nadie-se-salte-el-acl"
+      },
+      {
+        "title": "Que las pruebas corran solas",
+        "fragment": "tema-5-que-las-pruebas-corran-solas"
       }
     ],
     "20": [

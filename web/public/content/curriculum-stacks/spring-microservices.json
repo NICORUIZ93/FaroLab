@@ -1234,7 +1234,7 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -1298,6 +1298,17 @@
       "module": "16",
       "order": 6,
       "fragment": "tema-6-el-error-mas-comun-muestrear-en-la-aplicacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El arreglo: paginar la lista",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 7,
+      "fragment": "tema-7-el-arreglo-paginar-la-lista"
      },
      "sources": [],
      "courseSources": []
@@ -1445,37 +1456,59 @@
    "id": "19",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "El problema: el modelo externo se filtra",
+     "title": "Dónde estamos: el formato ajeno se cuela",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 1,
-      "fragment": "tema-1-el-problema-el-modelo-externo-se-filtra"
+      "fragment": "tema-1-donde-estamos-el-formato-ajeno-se-cuela"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El adaptador anticorrupción",
+     "title": "El traductor: un solo sitio que sabe",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 2,
-      "fragment": "tema-2-el-adaptador-anticorrupcion"
+      "fragment": "tema-2-el-traductor-un-solo-sitio-que-sabe"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El ACL como frontera comprobable",
+     "title": "La puerta del ACL",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 3,
-      "fragment": "tema-3-el-acl-como-frontera-comprobable"
+      "fragment": "tema-3-la-puerta-del-acl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Que nadie se salte el ACL",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 4,
+      "fragment": "tema-4-que-nadie-se-salte-el-acl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Que las pruebas corran solas",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 5,
+      "fragment": "tema-5-que-las-pruebas-corran-solas"
      },
      "sources": [],
      "courseSources": []
