@@ -8233,12 +8233,28 @@
     ],
     "20": [
       {
-        "title": "Event Sourcing: el estado es la suma de los eventos",
-        "fragment": "tema-1-event-sourcing-el-estado-es-la-suma-de-los-eventos"
+        "title": "Dónde estamos: el UPDATE borra la historia",
+        "fragment": "tema-1-donde-estamos-el-update-borra-la-historia"
       },
       {
-        "title": "CQRS: separar el modelo de escritura del de lectura",
-        "fragment": "tema-2-cqrs-separar-el-modelo-de-escritura-del-de-lectura"
+        "title": "Hechos: el estado se calcula",
+        "fragment": "tema-2-hechos-el-estado-se-calcula"
+      },
+      {
+        "title": "Guardar la historia en la misma transacción",
+        "fragment": "tema-3-guardar-la-historia-en-la-misma-transaccion"
+      },
+      {
+        "title": "CQRS: una vista para el tablero",
+        "fragment": "tema-4-cqrs-una-vista-para-el-tablero"
+      },
+      {
+        "title": "Dos a la vez: la versión es el candado",
+        "fragment": "tema-5-dos-a-la-vez-la-version-es-el-candado"
+      },
+      {
+        "title": "Borrar la vista y reconstruirla",
+        "fragment": "tema-6-borrar-la-vista-y-reconstruirla"
       }
     ],
     "21": [

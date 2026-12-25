@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1925,
+  "currentTopics": 1929,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1925,
+  "provisionalTopics": 1929,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2806,11 +2806,11 @@
    "id": "spring-microservices",
    "asset": "content/curriculum-stacks/spring-microservices.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 131,
+   "currentTopicCount": 135,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 131,
+   "topicCount": 135,
    "moduleCount": 22,
    "bookCount": 0,
    "courseCount": 0,
@@ -2940,7 +2940,7 @@
      "id": "20",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 6
     },
     {
      "id": "21",

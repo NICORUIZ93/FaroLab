@@ -103,7 +103,7 @@ import { MS17_ANTI, MS17_FACHADA, MS17_CDC, MS17_PESOS, MS17_CORTE, MS17_ERROR }
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } from './codigo-vivo/microservicios-18';
 import { MS19_ROTO, MS19_TRADUCTOR, MS19_PUERTA, MS19_REGLA, MS19_PRUEBAS } from './codigo-vivo/microservicios-19';
-import { MS20_EVENT_SOURCING, MS20_CQRS } from './codigo-vivo/spring-microservices-20';
+import { MS20_PRESENTE, MS20_HECHOS, MS20_GUARDAR, MS20_VISTA, MS20_CANDADO, MS20_REHACER } from './codigo-vivo/spring-microservices-20';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
@@ -1015,8 +1015,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms19-puerta': { title: ANIMATION_TITLES['ms19-puerta'], component: CodigoVivoComponent, inputs: { config: MS19_PUERTA } },
   'ms19-regla': { title: ANIMATION_TITLES['ms19-regla'], component: CodigoVivoComponent, inputs: { config: MS19_REGLA } },
   'ms19-pruebas': { title: ANIMATION_TITLES['ms19-pruebas'], component: CodigoVivoComponent, inputs: { config: MS19_PRUEBAS } },
-  'ms20-event-sourcing': { title: ANIMATION_TITLES['ms20-event-sourcing'], component: CodigoVivoComponent, inputs: { config: MS20_EVENT_SOURCING } },
-  'ms20-cqrs': { title: ANIMATION_TITLES['ms20-cqrs'], component: CodigoVivoComponent, inputs: { config: MS20_CQRS } },
+  'ms20-presente': { title: ANIMATION_TITLES['ms20-presente'], component: CodigoVivoComponent, inputs: { config: MS20_PRESENTE } },
+  'ms20-hechos': { title: ANIMATION_TITLES['ms20-hechos'], component: CodigoVivoComponent, inputs: { config: MS20_HECHOS } },
+  'ms20-guardar': { title: ANIMATION_TITLES['ms20-guardar'], component: CodigoVivoComponent, inputs: { config: MS20_GUARDAR } },
+  'ms20-vista': { title: ANIMATION_TITLES['ms20-vista'], component: CodigoVivoComponent, inputs: { config: MS20_VISTA } },
+  'ms20-candado': { title: ANIMATION_TITLES['ms20-candado'], component: CodigoVivoComponent, inputs: { config: MS20_CANDADO } },
+  'ms20-rehacer': { title: ANIMATION_TITLES['ms20-rehacer'], component: CodigoVivoComponent, inputs: { config: MS20_REHACER } },
   'anm-transiciones': { title: ANIMATION_TITLES['anm-transiciones'], component: CodigoVivoComponent, inputs: { config: ANM_TRANSICIONES } },
   'anm-enter-leave': { title: ANIMATION_TITLES['anm-enter-leave'], component: CodigoVivoComponent, inputs: { config: ANM_ENTER_LEAVE } },
   'anm-keyframes': { title: ANIMATION_TITLES['anm-keyframes'], component: CodigoVivoComponent, inputs: { config: ANM_KEYFRAMES } },

@@ -1519,26 +1519,70 @@
    "id": "20",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 6,
    "topics": [
     {
-     "title": "Event Sourcing: el estado es la suma de los eventos",
+     "title": "Dónde estamos: el UPDATE borra la historia",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 1,
-      "fragment": "tema-1-event-sourcing-el-estado-es-la-suma-de-los-eventos"
+      "fragment": "tema-1-donde-estamos-el-update-borra-la-historia"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "CQRS: separar el modelo de escritura del de lectura",
+     "title": "Hechos: el estado se calcula",
      "status": "actual",
      "current": {
       "module": "20",
       "order": 2,
-      "fragment": "tema-2-cqrs-separar-el-modelo-de-escritura-del-de-lectura"
+      "fragment": "tema-2-hechos-el-estado-se-calcula"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Guardar la historia en la misma transacción",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 3,
+      "fragment": "tema-3-guardar-la-historia-en-la-misma-transaccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CQRS: una vista para el tablero",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 4,
+      "fragment": "tema-4-cqrs-una-vista-para-el-tablero"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Dos a la vez: la versión es el candado",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 5,
+      "fragment": "tema-5-dos-a-la-vez-la-version-es-el-candado"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Borrar la vista y reconstruirla",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 6,
+      "fragment": "tema-6-borrar-la-vista-y-reconstruirla"
      },
      "sources": [],
      "courseSources": []
