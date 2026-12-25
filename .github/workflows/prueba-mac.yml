@@ -2,6 +2,9 @@ name: Prueba en macOS
 on:
   push:
     branches: [prueba-mac]
+concurrency:
+  group: prueba-mac
+  cancel-in-progress: true
 jobs:
   mac:
     runs-on: macos-15-intel
@@ -10,13 +13,24 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '25' }
-      - name: Docker (colima)
+      - name: Docker (colima, binarios oficiales)
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          brew install colima docker docker-compose docker-buildx
-          mkdir -p ~/.docker/cli-plugins
-          for p in docker-compose docker-buildx; do ln -sfn "$(brew --prefix)/opt/$p/bin/$p" ~/.docker/cli-plugins/$p; done
-          colima start --cpu 4 --memory 11 --disk 60
-          docker version; sw_vers; zsh --version; /bin/bash --version | head -1
+          B="$HOME/herr"; mkdir -p "$B/bin" ~/.docker/cli-plugins
+          gh release download -R lima-vm/lima -p 'lima-[0-9]*-Darwin-x86_64.tar.gz' -O /tmp/lima.tgz
+          tar xzf /tmp/lima.tgz -C "$B"
+          gh release download -R abiosoft/colima -p colima-Darwin-x86_64 -O "$B/bin/colima"
+          gh release download -R docker/compose -p docker-compose-darwin-x86_64 -O ~/.docker/cli-plugins/docker-compose
+          gh release download -R docker/buildx -p '*darwin-amd64' -O ~/.docker/cli-plugins/docker-buildx
+          V=$(curl -fsSL https://download.docker.com/mac/static/stable/x86_64/ | grep -o 'docker-[0-9.]*\.tgz' | sort -V | tail -1)
+          curl -fsSL "https://download.docker.com/mac/static/stable/x86_64/$V" | tar xz -C /tmp
+          cp /tmp/docker/docker "$B/bin/"
+          chmod +x "$B"/bin/* ~/.docker/cli-plugins/*
+          echo "$B/bin" >> "$GITHUB_PATH"; export PATH="$B/bin:$PATH"
+          colima start --vm-type vz --cpu 4 --memory 11 --disk 60
+          docker version; docker compose version; sw_vers; zsh --version; /bin/bash --version | head -1
       - name: Capítulos 18 a 21, tal como se publican
         run: |
           export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
