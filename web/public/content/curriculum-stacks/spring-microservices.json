@@ -952,56 +952,56 @@
      "courseSources": []
     },
     {
-     "title": "Implementar la fase Expand y Tolerant Reader en Jackson 3",
+     "title": "Expand: publicar los dos nombres",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-implementar-la-fase-expand-y-tolerant-reader-en-jackson-3"
+      "fragment": "tema-2-expand-publicar-los-dos-nombres"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: ./gradlew bootRun y compatibilidad v1/v2 con curl",
+     "title": "Migrate y Contract: retirar el nombre viejo",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-prueba-en-caliente-gradlew-bootrun-y-compatibilidad-v1-v2-con-curl"
+      "fragment": "tema-3-migrate-y-contract-retirar-el-nombre-viejo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Dead Letter Topic (DLT): aislar mensajes venenosos sin detener la cola",
+     "title": "Un mensaje ilegible y el tópico de errores",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 4,
-      "fragment": "tema-4-dead-letter-topic-dlt-aislar-mensajes-venenosos-sin-detener-la-cola"
+      "fragment": "tema-4-un-mensaje-ilegible-y-el-topico-de-errores"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Protocolo seguro de Replay (Redrive) canario desde la DLT",
+     "title": "Recuperar lo que falló por un error tuyo",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 5,
-      "fragment": "tema-5-protocolo-seguro-de-replay-redrive-canario-desde-la-dlt"
+      "fragment": "tema-5-recuperar-lo-que-fallo-por-un-error-tuyo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: lanzar un redrive masivo antes de desplegar el fix",
+     "title": "El error más común: reprocesar antes de arreglar",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-lanzar-un-redrive-masivo-antes-de-desplegar-el-fix"
+      "fragment": "tema-6-el-error-mas-comun-reprocesar-antes-de-arreglar"
      },
      "sources": [],
      "courseSources": []

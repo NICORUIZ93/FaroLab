@@ -1,6 +1,8 @@
 # Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT
 
-**Objetivo:** evolucionar APIs HTTP y eventos Kafka en **`reparto-ms`** sin caídas ni despliegues sincronizados mediante el patrón **Expand & Contract** en **Spring Boot 4.2** y **Java 25**, probándolo **en caliente** con `./gradlew bootRun` + `curl`, y operar un protocolo seguro de reproceso (*Replay*) desde una **Dead Letter Topic (DLT)**.
+**Objetivo:** cambiar el nombre de un dato del evento `PedidoCreado` sin que ningún cliente reciba un aviso roto, y lograr que un mensaje que no se puede procesar termine en un tópico de errores desde donde lo recuperes.
+
+**Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 11, con Docker encendido, `curl` y `python3`. Solo necesitas tres servicios: `auth-service`, `pedidos-service` y `notificaciones-service`.
 
 **Vienes de:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).
 
@@ -8,287 +10,632 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Experto · 15 min
+### Tema 1: Dónde estamos · Experto · 25 min
 
 #### Explicación
 
-En un monolito renombras un campo Java (`monto` -> `valorCentavos`), el IDE actualiza todas las referencias y despliegas un único `.jar`. En `reparto-ms`, `pedidos-service`, `conductores-service`, `pagos-service` y la app móvil de los repartidores se despliegan en momentos distintos.
+El **contrato** de un evento son los nombres y tipos de sus datos. `pedidos-service` publica `PedidoCreado` y `notificaciones-service` lo lee para avisar al cliente. Son dos programas que se despliegan por separado, y cada uno tiene su propia copia de la clase.
 
-Si `pedidos-service` elimina `monto` hoy a las 14:00 mientras `pagos-service` se actualiza mañana, rompiste los cobros en producción durante 24 horas (**breaking change**). Aprender a evolucionar contratos sin detener el sistema es lo que separa microservicios reales de un monolito distribuido.
+El compilador solo protege dentro de un módulo. Si el productor renombra un dato, el consumidor sigue compilando.
 
 #### Ejemplos
 
-**Recorrido interactivo — del *breaking change* en producción a cero caídas con Expand & Contract:**
-
 ```animacion
-ms11-expand-contract
+ms12-roto
 ```
 
-**Entiende las 3 fases de Expand & Contract:**
-
-| Fase | Qué hace el productor (`pedidos-service`) | Qué hacen los consumidores |
-|---|---|---|
-| **1. Expand** | Publica **ambos** campos (`monto` y `valorCentavos`) con el mismo valor | Siguen leyendo `monto` sin enterarse del cambio |
-| **2. Migrate** | Mantiene ambos campos activos y mide quién sigue usando v1 | Migran uno por uno a leer `valorCentavos` a su propio ritmo |
-| **3. Contract** | Elimina `monto` cuando las métricas confirman 0 lectores de v1 | Ya todos leen `valorCentavos` -> cero errores |
+**Ejemplo 1 · Arranca lo necesario**
 
 ```bash
-./gradlew compileJava
+docker compose up -d postgres-pedidos kafka connect
+./gradlew :auth-service:bootRun            # terminal 2
+./gradlew :pedidos-service:bootRun         # terminal 3
+./gradlew :notificaciones-service:bootRun  # terminal 4
+```
+
+En la terminal 1, registra el conector del capítulo 9 (si `curl` no conecta, Kafka Connect aún está arrancando: espera y repite) y define los atajos:
+
+```bash
+curl -s -X POST localhost:8085/connectors -H 'Content-Type: application/json' -d @pedidos-outbox.json
+```
+
+```bash
+token() {
+  curl -s -u "$1:clave-$1" -d grant_type=client_credentials -d "scope=$2" localhost:9000/oauth2/token |
+    python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])'
+}
+ANA=$(token ana 'pedidos:read pedidos:write')
+crear() {
+  curl -s -X POST localhost:8081/pedidos -H "Authorization: Bearer $ANA" -H 'Content-Type: application/json' \
+    -d "{\"cliente\":\"$1\",\"direccion\":\"$2\",\"valor\":18000}" -w ' -> %{http_code}\n'
+}
+```
+
+Crea un pedido y mira la terminal de notificaciones:
+
+```salida
+$ crear "Ana Gómez" "Calle 80 # 15-20"
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
 ```
 
 ```salida
-> Task :compileJava
-BUILD SUCCESSFUL
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
 ```
 
-#### Comprueba que funciona
+**Ejemplo 2 · El cambio que parece inocente**
 
-1. Identifica cualquier cambio destructivo en un JSON o tabla SQL: renombrar un campo, cambiar su tipo (`int` -> `object`) o dividir `nombreCompleto` en `nombre` + `apellido`.
-2. Confirma que ninguno de esos cambios debe hacerse jamás en un solo commit directo en microservicios.
-3. **Si no ves eso:** aplica siempre las tres fases (*Expand -> Migrate -> Contract*).
+El equipo de pedidos decide que `direccion` se llamará `direccionEntrega`. Lo cambia solo en su servicio:
 
----
-
-### Tema 2: Implementar la fase Expand y Tolerant Reader en Jackson 3 · Experto · 25 min
-
-#### Explicación
-
-Para que la fase **Expand** no rompa a ningún consumidor cuando aparece un campo nuevo (`valorCentavos`), todos los consumidores deben aplicar el patrón **Tolerant Reader** (Ley de Postel): leer únicamente los campos que necesitan e **ignorar cualquier propiedad desconocida** sin fallar.
-
-En **Spring Boot 4.2 (Jackson 3)**, aseguras esto anotando tus DTOs con `@JsonIgnoreProperties(ignoreUnknown = true)` (comportamiento recomendado por defecto en APIs evolutivas).
-
-#### Ejemplos
-
-**Recorrido interactivo — DTO compatible simultáneamente con consumidores v1 y v2:**
-
-```animacion
-ms11-expand-contract
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  E1["1. Expand: publicar monto + valorCentavos"] --> E2["2. Migrar consumidores a valorCentavos"]
-  E2 --> E3["3. Contract: retirar monto con 0 caídas"]
-```
-
-**Archivo — evento y endpoint en fase Expand (`PedidoCreadoEvent.java`)**
+`pedidos-service/src/main/java/co/reparto/pedidos/evento/PedidoCreado.java`
 
 ```java
-package co.reparto.pedidos.web;
+package co.reparto.pedidos.evento;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+public record PedidoCreado(int version, long pedidoId, String cliente, String direccionEntrega, int valor) {
 
-// Evita romper consumidores antiguos si aparecen campos nuevos en evolución de contratos
-@JsonIgnoreProperties(ignoreUnknown = true)
-public record PedidoCreadoEvent(
-        Long pedidoId,
-        // Mantenido temporalmente durante la fase Expand para compatibilidad con lectores v1
-        @Deprecated int monto,
-        int valorCentavos) {
-
-    public static PedidoCreadoEvent expandido(Long pedidoId, int valorCentavos) {
-        return new PedidoCreadoEvent(pedidoId, valorCentavos, valorCentavos);
+    public PedidoCreado(long pedidoId, String cliente, String direccion, int valor) {
+        this(2, pedidoId, cliente, direccion, valor);
     }
 }
 ```
 
-```bash
-./gradlew compileJava
+El compilador señala el único uso interno. En `PedidosMetricas`, cambia `evento.direccion()` por `evento.direccionEntrega()`. Reinicia `pedidos-service` y crea otro pedido:
+
+```salida
+$ crear "Luis Peña" "Calle 80 # 15-20"
+{"id":2,"cliente":"Luis Peña","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
 ```
 
 ```salida
-> Task :compileJava
-BUILD SUCCESSFUL
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Luis Peña: recibimos tu pedido 2 para null
 ```
+
+No hubo excepción ni error en ningún log. Jackson no encontró `direccion`, dejó `null` y el cliente recibió un aviso sin dirección.
 
 #### Comprueba que funciona
 
-1. Observa el factory method `expandido(pedidoId, valorCentavos)`: rellena tanto `monto` como `valorCentavos` para que ningún consumidor v1 reciba `0`.
-2. **Si no ves eso:** revisa también qué ocurre cuando un cliente v1 envía solo `monto` en un `POST`: en fase Expand el receptor acepta `valorCentavos != 0 ? valorCentavos : monto`.
+1. El primer aviso trae la dirección y el segundo dice `para null`.
+2. La respuesta del `POST` fue `201` en los dos: desde fuera nada se ve mal.
+3. **Si no ves eso:** revisa que reiniciaste `pedidos-service` y no `notificaciones-service`.
 
 ---
 
-### Tema 3: Prueba en caliente: `./gradlew bootRun` y compatibilidad v1/v2 con `curl` · Experto · 20 min
+### Tema 2: Expand: publicar los dos nombres · Experto · 20 min
 
 #### Explicación
 
-Probemos el contrato expandido **en caliente**: arrancamos `./gradlew bootRun` y consultamos `GET /pedidos/expand/101` con `curl` para verificar que la respuesta JSON sirve simultáneamente a clientes antiguos (`monto`) y clientes nuevos (`valorCentavos`).
+**Expand & Contract** cambia un contrato en tres pasos. **Expand:** el productor publica el dato con el nombre viejo y el nuevo. **Migrate:** cada consumidor pasa al nuevo cuando pueda. **Contract:** se retira el viejo.
+
+Funciona porque un consumidor ignora los campos que no conoce. Spring Boot 4 usa Jackson 3, que lo hace por defecto; a esa tolerancia se le llama **Tolerant Reader**.
 
 #### Ejemplos
 
-**Recorrido interactivo — verificar el payload dual en vivo con `curl`:**
-
 ```animacion
-ms11-expand-contract
+ms12-expand
 ```
 
-```bash
-# Terminal 1: arranca el servidor real
-./gradlew bootRun
+`pedidos-service/src/main/java/co/reparto/pedidos/evento/PedidoCreado.java`
 
-# Terminal 2: consulta el recurso en fase Expand
-curl -s http://localhost:8080/pedidos/expand/101
+```java
+package co.reparto.pedidos.evento;
+
+// Expand: el dato viaja con los dos nombres hasta que nadie lea el viejo
+public record PedidoCreado(int version, long pedidoId, String cliente, String direccion,
+        String direccionEntrega, int valor) {
+
+    public PedidoCreado(long pedidoId, String cliente, String direccion, int valor) {
+        this(3, pedidoId, cliente, direccion, direccion, valor);
+    }
+}
+```
+
+En `PedidosMetricas` vuelve a valer `evento.direccion()`. Reinicia `pedidos-service`, sin tocar notificaciones:
+
+```salida
+$ crear "Sara Gil" "Calle 80 # 15-20"
+{"id":3,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
 ```
 
 ```salida
-{"monto":18000,"pedidoId":101,"valorCentavos":18000}
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Sara Gil: recibimos tu pedido 3 para Calle 80 # 15-20
 ```
+
+Mira lo que quedó guardado en el tópico. Conviven tres formas del mismo evento:
+
+```salida
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:19092 --topic pedidos --from-beginning --timeout-ms 8000 2>/dev/null
+{"version":2,"pedidoId":2,"cliente":"Luis Peña","direccionEntrega":"Calle 80 # 15-20","valor":18000}
+{"version":3,"pedidoId":3,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","direccionEntrega":"Calle 80 # 15-20","valor":18000}
+{"version":2,"pedidoId":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}
+```
+
+El orden no es el de creación: el tópico tiene 3 particiones y Kafka solo garantiza el orden dentro de cada una.
 
 #### Comprueba que funciona
 
-1. Ejecuta el `curl` contra tu servidor corriendo. **Debes ver:** ambos campos `"monto": 18000` y `"valorCentavos": 18000` presentes en el mismo JSON.
-2. **Si no ves eso:** revisa que ningún filtro o vista JSON esté ocultando campos marcados como `@Deprecated`.
+1. El pedido 3 avisa con dirección, con el consumidor sin cambios.
+2. El evento 3 trae `direccion` y `direccionEntrega` con el mismo valor.
+3. **Si no ves eso:** el consumidor falla ante campos desconocidos; busca `FAIL_ON_UNKNOWN_PROPERTIES` en su configuración y quítalo.
 
 ---
 
-### Tema 4: Dead Letter Topic (DLT): aislar mensajes venenosos sin detener la cola · Experto · 25 min
+### Tema 3: Migrate y Contract: retirar el nombre viejo · Experto · 30 min
 
 #### Explicación
 
-Incluso con buenos contratos, un día llegará un mensaje corrupto o un bug inesperado en `pagos-service` (**mensaje venenoso** o *poison pill*). Si el consumidor reintenta infinitamente ese mensaje, atasca toda la partición de Kafka y bloquea miles de pedidos válidos detrás de él.
+Ahora el consumidor lee el nombre nuevo. Pero en el tópico siguen los eventos antiguos, que solo traen `direccion`, y Kafka los conserva 7 días por defecto. Si algo obliga a releerlos, el código nuevo debe entenderlos.
 
-Con `DefaultErrorHandler` y `DeadLetterPublishingRecoverer` en Spring Kafka, tras un número acotado de reintentos con *backoff* (por ejemplo 3 intentos), el mensaje fallido se mueve automáticamente a **`pagos.dlt`** junto con las cabeceras de diagnóstico (`kafka_dlt-exception-message`), dejando libre la cola principal.
+Por eso el consumidor lee `direccionEntrega` y, si no viene, `direccion`. Ese respaldo se quita cuando ya no quede ningún evento viejo.
 
 #### Ejemplos
 
-**Recorrido interactivo — flujo limpio hacia la Dead Letter Topic:**
-
 ```animacion
-ms11-dlt-replay
+ms12-migrate
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Main["Pedido.events"] -->|"Falla 3 veces"| DLT["pagos.dlt (aislado con stacktrace)"]
-  DLT -->|"1. Desplegar fix -> 2. Replay canario"| Main
+**Ejemplo 1 · Migrate**
+
+`notificaciones-service/src/main/java/co/reparto/notificaciones/evento/PedidoCreado.java`
+
+```java
+package co.reparto.notificaciones.evento;
+
+public record PedidoCreado(long pedidoId, String cliente, String direccion, String direccionEntrega) {
+
+    // Los eventos anteriores a Expand solo traen "direccion" y siguen en el tópico
+    public String destino() {
+        return direccionEntrega != null ? direccionEntrega : direccion;
+    }
+}
 ```
+
+En `NotificacionesListener`, cambia `evento.direccion()` por `evento.destino()`. Detén notificaciones, devuelve su grupo al principio del tópico y arráncalo otra vez. Si Kafka responde que el grupo está `Stable`, espera 30 segundos y repite:
 
 ```bash
-echo "Tópico de aislamiento configurado: pagos.dlt (máx 3 intentos, backoff 1s -> 2s -> 4s)"
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --group notificaciones --topic pedidos --reset-offsets --to-earliest --execute
 ```
 
 ```salida
-Tópico de aislamiento configurado: pagos.dlt (máx 3 intentos, backoff 1s -> 2s -> 4s)
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Luis Peña: recibimos tu pedido 2 para Calle 80 # 15-20
+INFO Aviso a Sara Gil: recibimos tu pedido 3 para Calle 80 # 15-20
+INFO Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
 ```
+
+Hasta el pedido 2, publicado por la versión rota, tiene ahora su dirección.
+
+**Ejemplo 2 · Contract**
+
+El productor deja de publicar `direccion`:
+
+`pedidos-service/src/main/java/co/reparto/pedidos/evento/PedidoCreado.java`
+
+```java
+package co.reparto.pedidos.evento;
+
+// Contract: el nombre viejo ya no se publica
+public record PedidoCreado(int version, long pedidoId, String cliente, String direccionEntrega, int valor) {
+
+    public PedidoCreado(long pedidoId, String cliente, String direccion, int valor) {
+        this(4, pedidoId, cliente, direccion, valor);
+    }
+}
+```
+
+En `PedidosMetricas`, usa `evento.direccionEntrega()`. Reinicia pedidos, crea el pedido de Juan y vuelve a releer todo:
+
+```salida
+$ crear "Juan Mora" "Calle 80 # 15-20"
+{"id":4,"cliente":"Juan Mora","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
+```
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Luis Peña: recibimos tu pedido 2 para Calle 80 # 15-20
+INFO Aviso a Sara Gil: recibimos tu pedido 3 para Calle 80 # 15-20
+INFO Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
+INFO Aviso a Juan Mora: recibimos tu pedido 4 para Calle 80 # 15-20
+```
+
+**Ejemplo 3 · Quitar el respaldo antes de tiempo**
+
+Prueba a dejar en el `record` del consumidor solo `direccionEntrega` y relee:
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Luis Peña: recibimos tu pedido 2 para Calle 80 # 15-20
+INFO Aviso a Sara Gil: recibimos tu pedido 3 para Calle 80 # 15-20
+INFO Aviso a Ana Gómez: recibimos tu pedido 1 para null
+INFO Aviso a Juan Mora: recibimos tu pedido 4 para Calle 80 # 15-20
+```
+
+El evento de Ana es anterior a Expand. Deshaz este cambio: el respaldo se queda.
 
 #### Comprueba que funciona
 
-1. Verifica que errores no recuperables de validación (`JacksonException`, `IllegalArgumentException`) van directo a la DLT sin gastar reintentos inútiles (`addNotRetryableExceptions`).
-2. Crea una alerta en Prometheus cuando el número de mensajes entrantes en `*.dlt` sea `> 0`.
-3. **Si no ves eso:** revisa la configuración de tu `DefaultErrorHandler` en el módulo 12 de Spring Boot.
+1. Con el respaldo, los cuatro avisos traen dirección.
+2. Sin él, solo el pedido 1 dice `para null`.
+3. **Si no ves eso:** confirma que el reinicio de offsets mostró `NEW-OFFSET 0` en las tres particiones.
 
 ---
 
-### Tema 5: Protocolo seguro de Replay (Redrive) canario desde la DLT · Experto · 20 min
+### Tema 4: Un mensaje ilegible y el tópico de errores · Experto · 30 min
 
 #### Explicación
 
-Tener una DLT no sirve de nada si nadie sabe cómo vaciarla con seguridad. El protocolo operativo profesional de **Replay** tiene cuatro pasos estrictos:
-1. Leer un mensaje de `pagos.dlt` e identificar la causa exacta en `kafka_dlt-exception-message`.
-2. Corregir el bug, probarlo y **desplegar primero la nueva versión** en producción.
-3. Confirmar que el consumidor tiene **idempotencia por `eventId`** activa (módulo 10).
-4. Reenviar primero un **lote canario pequeño** (`--limit 10`), verificar `0` nuevos fallos en `pagos.dlt` y solo entonces reprocesar el resto.
+Un mensaje **venenoso** es uno que el consumidor no puede leer. El fallo ocurre antes de llegar a tu código: Kafka pide el siguiente, vuelve a ser el mismo y vuelve a fallar. La partición queda detenida.
+
+La solución son dos piezas. `ErrorHandlingDeserializer` convierte el fallo de lectura en un error manejable. Un **recuperador** copia ese mensaje a `pedidos-dlt` (*Dead Letter Topic*) y deja seguir a los demás.
 
 #### Ejemplos
 
-**Recorrido interactivo — runbook de replay canario paso a paso:**
-
 ```animacion
-ms11-dlt-replay
+ms12-venenoso
 ```
 
-**Archivo — `scripts/runbook-replay-dlt.sh`**
+**Ejemplo 1 · Provoca el bucle**
+
+Envía a mano un evento cuyo `pedidoId` es un texto, y después un pedido normal:
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-# 1. Confirmar que el servicio con el fix está arriba y sano
-curl -fsS http://localhost:8084/actuator/health >/dev/null
-
-# 2. Reprocesar primero un lote canario de 10 mensajes conservando eventId original
-./scripts/redrive-dlt.sh --from pagos.dlt --to Pedido.events --limit 10
-```
-
-```bash
-bash scripts/runbook-replay-dlt.sh
+printf '__TypeId__:pedidoCreado\t2\t{"pedidoId":"uno","cliente":"Ana","direccionEntrega":"Calle 1"}\n' |
+  docker compose exec -T kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka:19092 \
+    --topic pedidos --property parse.key=true --property parse.headers=true
 ```
 
 ```salida
-10/10 mensajes reprocesados sin cobros duplicados | pagos.dlt lag = 0
+$ crear "Marta Díaz" "Cra 7 # 1"
+{"id":5,"cliente":"Marta Díaz","direccion":"Cra 7 # 1","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
 ```
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun
+ERROR Consumer exception
+ERROR Consumer exception
+ERROR Consumer exception
+```
+
+Los errores no paran. En dos pruebas de este capítulo el log creció entre 1,6 y 2 millones de líneas en 5 segundos, con `RecordDeserializationException`, y el aviso de Marta nunca salió porque su pedido quedó detrás, en la misma partición. Detén el servicio con Ctrl+C.
+
+**Ejemplo 2 · Apartar el mensaje**
+
+`notificaciones-service/src/main/resources/application.yml`
+
+```yaml
+spring:
+  application:
+    name: notificaciones-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: earliest
+      # Envuelve al deserializador: un mensaje ilegible llega como error, no como bucle
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        # Mapea explícitamente los alias seguros para destrabar el consumo del offset atascado
+        spring.json.type.mapping: pedidoCreado:co.reparto.notificaciones.evento.PedidoCreado,pedidoEntregado:co.reparto.notificaciones.evento.PedidoEntregado
+        # Conserva la cabecera __TypeId__: sin ella no se podría releer desde el tópico de errores
+        spring.json.remove.type.headers: false
+
+server:
+  port: 8083
+```
+
+`notificaciones-service/src/main/java/co/reparto/notificaciones/KafkaErroresConfig.java`
+
+```java
+package co.reparto.notificaciones;
+
+import java.util.Map;
+import org.apache.kafka.clients.admin.NewTopic;
+import org.apache.kafka.common.serialization.ByteArraySerializer;
+import org.apache.kafka.common.serialization.StringSerializer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.kafka.config.TopicBuilder;
+import org.springframework.kafka.core.DefaultKafkaProducerFactory;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
+import org.springframework.kafka.listener.DefaultErrorHandler;
+import org.springframework.kafka.support.serializer.DelegatingByTypeSerializer;
+import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
+import org.springframework.util.backoff.FixedBackOff;
+
+@Configuration
+public class KafkaErroresConfig {
+
+    @Bean
+    NewTopic pedidosDlt() {
+        // Mismas particiones que "pedidos": cada mensaje cae en la partición de su origen
+        return TopicBuilder.name("pedidos-dlt").partitions(3).replicas(1).build();
+    }
+
+    @Bean
+    DefaultErrorHandler manejadorDeErrores(ProducerFactory<?, ?> base) {
+        var json = new JacksonJsonSerializer<Object>();
+        json.setAddTypeInfo(false); // se conserva el __TypeId__ original
+
+        // byte[] si no se pudo leer; objeto si se leyó pero el código falló
+        var valores = new DelegatingByTypeSerializer(
+                Map.of(byte[].class, new ByteArraySerializer(), Object.class, json), true);
+        var fabrica = new DefaultKafkaProducerFactory<String, Object>(
+                base.getConfigurationProperties(), new StringSerializer(), valores);
+        var recuperador = new DeadLetterPublishingRecoverer(new KafkaTemplate<>(fabrica));
+
+        // 2 reintentos separados 1 s; después, al tópico de errores
+        return new DefaultErrorHandler(recuperador, new FixedBackOff(1000L, 2));
+    }
+}
+```
+
+Arranca de nuevo. El mensaje malo sale de la fila y el pedido de Marta se avisa. Míralo en el tópico de errores:
+
+```salida
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:19092 --topic pedidos-dlt --from-beginning --timeout-ms 7000 --property print.key=true --property print.headers=true 2>/dev/null | grep -aoE 'kafka_dlt-(original-topic|exception-message):[^,]*|[0-9]+\s[{].*'
+kafka_dlt-exception-message:failed to deserialize
+kafka_dlt-original-topic:pedidos
+2	{"pedidoId":"uno","cliente":"Ana","direccionEntrega":"Calle 1"}
+```
+
+Junto al mensaje viajan cabeceras con el motivo, el tópico, la partición y la posición de origen.
 
 #### Comprueba que funciona
 
-1. Comprueba que al reenviar un mensaje desde `pagos.dlt` hacia `Pedido.events` se **conserva el `eventId` original** (y el `aggregateId` como key de Kafka).
-2. Observa qué pasa si por error el script reenvía dos veces esos 10 mensajes: gracias a la tabla `eventos_procesados` del módulo 10, los duplicados se ignoran con `0` cobros dobles.
-3. **Si no ves eso:** nunca generes un `eventId` nuevo durante un *redrive* de DLT.
+1. Sin la configuración nueva, el log no para de crecer; con ella, se detiene.
+2. `pedidos-dlt` contiene el mensaje tal como se envió.
+3. **Si no ves eso:** comprueba que `value-deserializer` es `ErrorHandlingDeserializer` y que el delegado está en `properties`.
 
 ---
 
-### Tema 6: El error más común: lanzar un redrive masivo antes de desplegar el fix · Experto · 15 min
+### Tema 5: Recuperar lo que falló por un error tuyo · Experto · 30 min
 
 #### Explicación
 
-En medio de un incidente a las 3:00 a. m., la tentación habitual es ejecutar «Reenviar toda la DLT» para limpiar la gráfica. Si el bug que rechazó los mensajes sigue desplegado (o la base externa sigue caída), los 5.000 mensajes fallarán 3 veces cada uno (15.000 errores en segundos), saturarán CPU y logs, y volverán exactamente a la misma DLT.
+El otro caso es un mensaje correcto que tu código no sabe manejar. El manejador lo intenta 3 veces y lo envía a `pedidos-dlt`. No se pierde: se arregla el código y se procesa de nuevo.
 
-Nunca ejecutes un *redrive* sin haber validado antes el fix con un lote canario de 1 a 10 mensajes.
+El **reproceso** es un segundo consumidor, apagado por defecto, que lee `pedidos-dlt` y llama al mismo código. No republica en `pedidos`, porque eso entregaría el evento otra vez a todos los consumidores.
 
 #### Ejemplos
 
-**Recorrido interactivo — evitar tormentas de reintentos en DLT:**
-
 ```animacion
-ms11-dlt-replay
+ms12-reproceso
 ```
 
-```bash
-curl -s http://localhost:8080/pedidos/expand/101
+**Ejemplo 1 · Un error nuevo en el aviso**
+
+Alguien resume la dirección para un SMS. En `NotificacionesListener`:
+
+```java
+    // Enruta mensajes deserializados según su tipo concreto sin if/instanceof manuales
+    @KafkaHandler
+    public void alCrear(PedidoCreado evento) {
+        // Resumen para el SMS. Error: falla si la dirección tiene menos de 16 caracteres
+        String resumen = evento.destino().substring(0, 16);
+        log.info("Aviso a {}: recibimos tu pedido {} para {}", evento.cliente(), evento.pedidoId(), resumen);
+    }
+```
+
+Reinicia notificaciones y crea dos pedidos, uno con dirección corta. Tras un reinicio, Kafka puede tardar cerca de un minuto en entregarle mensajes:
+
+```salida
+$ crear "Rosa Díaz" "Cll 9"
+{"id":6,"cliente":"Rosa Díaz","direccion":"Cll 9","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
+$ crear "Luis Peña" "Calle 80 # 15-20"
+{"id":7,"cliente":"Luis Peña","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
 ```
 
 ```salida
-{"monto":18000,"pedidoId":101,"valorCentavos":18000}
+$ ./gradlew :notificaciones-service:bootRun
+INFO Aviso a Luis Peña: recibimos tu pedido 7 para Calle 80 # 15-20
+```
+
+El de Luis sale; el de Rosa no. Está en el tópico de errores:
+
+```salida
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:19092 --topic pedidos-dlt --from-beginning --timeout-ms 7000 --property print.key=true --property print.headers=true 2>/dev/null | grep -aoE 'kafka_dlt-(original-topic|exception-message):[^,]*|[0-9]+\s[{].*'
+…
+kafka_dlt-exception-message:Listener method '…NotificacionesListener.alCrear(…PedidoCreado)' threw exception; Range [0
+kafka_dlt-original-topic:pedidos
+6	{"pedidoId":6,"cliente":"Rosa Díaz","direccion":null,"direccionEntrega":"Cll 9"}
+```
+
+**Ejemplo 2 · El consumidor de reproceso**
+
+`notificaciones-service/src/main/java/co/reparto/notificaciones/ReprocesoListener.java`
+
+```java
+package co.reparto.notificaciones;
+
+import co.reparto.notificaciones.evento.PedidoCreado;
+import co.reparto.notificaciones.evento.PedidoEntregado;
+import org.springframework.kafka.annotation.KafkaHandler;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
+
+/** Vuelve a procesar "pedidos-dlt". Apagado salvo que arranques con reparto.reproceso=true. */
+@Component
+@KafkaListener(id = "reproceso", topics = "pedidos-dlt", groupId = "notificaciones-reproceso",
+        containerFactory = "fabricaReproceso", autoStartup = "${reparto.reproceso:false}")
+public class ReprocesoListener {
+
+    private final NotificacionesListener original;
+
+    public ReprocesoListener(NotificacionesListener original) {
+        this.original = original;
+    }
+
+    // El mismo código de siempre, sin volver a publicar nada en "pedidos"
+    @KafkaHandler
+    public void alCrear(PedidoCreado evento) {
+        original.alCrear(evento);
+    }
+
+    @KafkaHandler
+    public void alEntregar(PedidoEntregado evento) {
+        original.alEntregar(evento);
+    }
+}
+```
+
+Agrega a `KafkaErroresConfig` la fábrica que usa (con los `import` de `ConcurrentKafkaListenerContainerFactory`, su `Configurer`, `ConsumerFactory` y `CommonContainerStoppingErrorHandler`):
+
+```java
+    @Bean
+    ConcurrentKafkaListenerContainerFactory<Object, Object> fabricaReproceso(
+            ConcurrentKafkaListenerContainerFactoryConfigurer ajustes, ConsumerFactory<Object, Object> consumidores) {
+        var fabrica = new ConcurrentKafkaListenerContainerFactory<>();
+        ajustes.configure(fabrica, consumidores);
+        // Si vuelve a fallar, se detiene y el mensaje sigue en "pedidos-dlt"
+        fabrica.setCommonErrorHandler(new CommonContainerStoppingErrorHandler());
+        return fabrica;
+    }
+```
+
+**Ejemplo 3 · Primero el arreglo, después el reproceso**
+
+```java
+    // Enruta mensajes deserializados según su tipo concreto sin if/instanceof manuales
+    @KafkaHandler
+    public void alCrear(PedidoCreado evento) {
+        // Resumen para el SMS. Error: falla si la dirección tiene menos de 16 caracteres
+        String resumen = evento.destino().substring(0, Math.min(16, evento.destino().length()));
+        log.info("Aviso a {}: recibimos tu pedido {} para {}", evento.cliente(), evento.pedidoId(), resumen);
+    }
+```
+
+El mensaje ilegible del tema 4 sigue en `pedidos-dlt` y detendría el reproceso. Ya lo revisaste, así que márcalo como leído en su partición (la 2) y arranca:
+
+```bash
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --group notificaciones-reproceso --topic pedidos-dlt:2 --reset-offsets --to-offset 1 --execute
+./gradlew :notificaciones-service:bootRun --args='--reparto.reproceso=true'
+```
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun --args='--reparto.reproceso=true'
+INFO Aviso a Rosa Díaz: recibimos tu pedido 6 para Cll 9
 ```
 
 #### Comprueba que funciona
 
-1. Revisa tu checklist de guardia: 1) causa raíz identificada, 2) fix desplegado, 3) idempotencia verificada, 4) canario de 10 mensajes en verde.
-2. Verifica en tus consumidores JSON que `@JsonIgnoreProperties(ignoreUnknown = true)` evita enviar mensajes a la DLT solo porque otro equipo añadió un campo nuevo en fase *Expand*.
-3. **Si no ves eso:** añade una prueba unitaria deserializando un JSON con un campo extra `"campoFuturo": "x"`.
+1. Antes del arreglo, el aviso de Rosa no aparece y el de Luis sí.
+2. Con `reparto.reproceso=true`, sale el aviso de Rosa.
+3. **Si no ves eso:** `autoStartup` es `false` por defecto; revisa que pasaste el argumento dentro de `--args`.
 
-**Rompe y comprueba (2 min — aprende provocando el fallo):**
+---
 
-1. **Predice:** si un consumidor configura `FAIL_ON_UNKNOWN_PROPERTIES = true` y `pedidos-service` sale a producción en fase *Expand* añadiendo `"valorCentavos": 18000`, ¿qué pasará con todos los eventos entrantes?
-2. **Comprueba:** fallarán al deserializar con `UnrecognizedPropertyException` y acabarán en la DLT; mantén siempre *Tolerant Reader* activo en todos los consumidores.
+### Tema 6: El error más común: reprocesar antes de arreglar · Experto · 30 min
 
-**Para ir más allá:** consulta el artículo de Martin Fowler sobre [Parallel Change (Expand and Contract)](https://martinfowler.com/bliki/ParallelChange.html).
+#### Explicación
+
+En pleno incidente apetece vaciar el tópico de errores cuanto antes. Si el código sigue roto, los mensajes vuelven a fallar, y según la configuración pueden desaparecer de la cola que estás mirando.
+
+Las reglas: primero se despliega el arreglo, después se reprocesa, y el reproceso se detiene ante el primer fallo en vez de avanzar.
+
+#### Ejemplos
+
+```animacion
+ms12-antes-de-arreglar
+```
+
+**Ejemplo 1 · Qué pasa con el manejador por defecto**
+
+Para verlo, partimos de cero (`docker compose down -v` y los pasos del tema 1), con el error del tema 5 y dos pedidos: el de Ana con dirección `Cra 7 # 1` y el de Luis. Hacemos que la fábrica de reproceso use el mismo manejador que el consumidor normal:
+
+```java
+    // Solo para el experimento: en vez de detenerse, aparta como cualquier consumidor
+    fabrica.setCommonErrorHandler(manejadorDeErrores);   // recíbelo como parámetro del método
+```
+
+Arranca con el reproceso encendido, sin arreglar nada, y lista los tópicos:
+
+```salida
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:19092 --list
+__consumer_offsets
+connect-configs
+connect-offsets
+connect-status
+pedidos
+pedidos-dlt
+pedidos-dlt-dlt
+```
+
+```salida
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --describe --group notificaciones-reproceso
+GROUP                    TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+notificaciones-reproceso pedidos-dlt     0          1               1               0
+notificaciones-reproceso pedidos-dlt     2          -               0               -
+notificaciones-reproceso pedidos-dlt     1          -               0               -
+```
+
+Apareció `pedidos-dlt-dlt`, y el grupo de reproceso da por leído el mensaje de Ana. Si ahora arreglas el código y reprocesas, a Ana no se la avisa.
+
+**Ejemplo 2 · Detenerse en vez de avanzar**
+
+Vuelve a `CommonContainerStoppingErrorHandler`. Con el error aún presente, crea el pedido de Sara con dirección `Cll 9`, espera a verlo en `pedidos-dlt` con el comando del tema 4 y arranca el reproceso:
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun --args='--reparto.reproceso=true'
+ERROR Error handler threw an exception
+```
+
+El consumidor de reproceso se detuvo y no confirmó el mensaje. Arregla el código y repite:
+
+```salida
+$ ./gradlew :notificaciones-service:bootRun --args='--reparto.reproceso=true'
+INFO Aviso a Sara Gil: recibimos tu pedido 3 para Cll 9
+```
+
+**Ejemplo 3 · Recuperar y saltar**
+
+Ana quedó atrás porque su posición ya estaba confirmada. Con el código arreglado, detén el servicio, devuelve el grupo al principio y reprocesa: sale su aviso. `notificaciones-service` no recuerda lo que ya avisó, así que quien ya recibió el suyo lo recibe otra vez.
+
+```bash
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --group notificaciones-reproceso --topic pedidos-dlt --reset-offsets --to-earliest --execute
+```
+
+Un mensaje ilegible detiene el reproceso siempre. Cuando ya lo revisaste y lo descartas, avanza una posición en su partición (aquí, la 0):
+
+```bash
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:19092 --group notificaciones-reproceso --topic pedidos-dlt:0 --reset-offsets --shift-by 1 --execute
+```
+
+#### Comprueba que funciona
+
+1. Con el manejador por defecto aparece `pedidos-dlt-dlt`.
+2. Con el que se detiene, `pedidos-dlt-dlt` no crece y el mensaje se procesa tras el arreglo.
+3. **Si no ves eso:** mira con `--describe` la columna `CURRENT-OFFSET`: indica hasta dónde dio por leído el reproceso.
+
+**Para ir más allá:** [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), el nombre que da Martin Fowler a Expand & Contract.
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: ms12-expand
-pregunta: El patrón Expand & Contract para evolucionar un contrato sin romper clientes consiste en...
+pregunta: El productor quiere renombrar un campo de un evento. ¿Qué hace primero?
 opciones:
-- Cambiar todo de golpe
-- [x] Primero AÑADIR lo nuevo (expand) manteniendo lo viejo, migrar, y luego QUITAR lo viejo (contract)
-- Borrar el campo viejo de una vez
-- No versionar nunca
-pista: Convivencia temporal de lo viejo y lo nuevo.
-paso: Si quitas el campo viejo de golpe, rompes a los clientes que aún lo usan.
-paso: Se añade lo nuevo, conviven, migran los clientes y recién se quita lo viejo.
+- Renombrarlo y avisar a los otros equipos
+- [x] Publicar el nombre viejo y el nuevo a la vez
+- Borrar el tópico para empezar limpio
+- Cambiar el consumidor para que falle si falta
+pista: Nadie debe romperse el día del despliegue.
+paso: Los consumidores se despliegan en otro momento.
+paso: Con los dos nombres, el viejo consumidor sigue funcionando y el nuevo ya puede cambiar.
 ```
 
 ```practica
 id: ms12-dlt
-pregunta: ¿Qué es una Dead Letter Topic/Queue (DLT/DLQ)?
+pregunta: ¿Qué debe estar hecho antes de reprocesar el tópico de errores?
 opciones:
-- Un topic para mensajes urgentes
-- [x] El destino de los mensajes que no se pudieron procesar, para revisarlos o reprocesarlos
-- Una base de datos
-- Un backup
-pista: "Carta muerta": lo que no se pudo entregar.
-paso: Un mensaje que falla repetidamente no debe bloquear la cola.
-paso: Se envía a la DLT para analizarlo y reprocesarlo aparte.
+- Vaciar el tópico principal
+- Aumentar las particiones
+- [x] Desplegar el arreglo de lo que hizo fallar los mensajes
+- Reiniciar Kafka
+pista: ¿Qué pasaría si el código sigue igual?
+paso: Los mensajes volverían a fallar.
+paso: Primero el arreglo, después el reproceso.
 ```
