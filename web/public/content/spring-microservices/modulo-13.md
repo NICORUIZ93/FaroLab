@@ -1,8 +1,8 @@
 # Módulo 13: Contenedores y Docker Compose
 
-**Objetivo:** meter cada servicio de `reparto-ms` en su propia imagen Docker por capas, levantar el sistema entero con un solo `docker compose up -d`, darle a cada contenedor su configuración con variables de entorno y hacer que cada servicio espere a lo que necesita con `healthcheck` y `depends_on`.
+**Objetivo:** meter cada servicio de `reparto-ms` en su propia imagen Docker, levantar el sistema entero con un solo comando, darle a cada contenedor sus direcciones con variables de entorno y hacer que cada uno espere a lo que necesita.
 
-**Para practicar:** el proyecto `reparto-ms`. Todos los comandos se ejecutan desde la carpeta `reparto-ms`. Antes de empezar, cierra los servicios que tengas abiertos con `java -jar` en otras terminales.
+**Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 12, con Docker encendido, `curl` y `python3`. Todos los comandos se ejecutan desde la carpeta `reparto-ms`. Antes de empezar, cierra los servicios y la pasarela que tengas abiertos en otras terminales, y apaga lo anterior con `docker compose down`.
 
 **Vienes de:** [Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT](/curso/spring-microservices/12).
 
@@ -14,13 +14,16 @@
 
 #### Explicación
 
-Hasta ahora Docker solo corría la infraestructura (las dos bases de datos, Kafka y Redis) y tú abrías una terminal por cada servicio con `java -jar`. Seis terminales, en orden y sin equivocarte. En este capítulo cada servicio pasa a ser un contenedor más del mismo `compose.yaml`: el sistema completo arranca con un comando y se apaga con otro.
+Hasta ahora Docker solo corría la infraestructura: las bases de datos, Kafka, Connect, Redis, Prometheus y Jaeger. Tus servicios los arrancabas tú, uno por terminal, además de la pasarela de mentira.
+
+En este capítulo todo eso pasa a `compose.yaml`: siete servicios Java y la pasarela. Terminan siendo 17 contenedores que arrancan con un comando.
 
 ```mermaid
 flowchart LR
-    jar["6 archivos .jar<br/>(una terminal cada uno)"] --> img["6 imágenes Docker<br/>(nuevo)"]
-    img --> comp["compose.yaml<br/>10 contenedores (nuevo)"]
-    comp --> salud["healthcheck + depends_on<br/>(nuevo)"]
+    jar["7 servicios .jar"] --> img["7 imágenes Docker"]
+    py["pasarela.py"] --> comp
+    img --> comp["compose.yaml"]
+    comp --> salud["healthcheck + depends_on"]
     classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
     class img,comp,salud nuevo
 ```
@@ -31,37 +34,38 @@ flowchart LR
 ms12-donde-estamos
 ```
 
-**Ejemplo 1 · El punto de partida: seis archivos .jar**
-
-Empaqueta todos los servicios con `./gradlew bootJar` y mira lo que quedó:
+Empaqueta todos los servicios y mira lo que quedó:
 
 ```salida
+$ ./gradlew bootJar -q
 $ ls -1 */build/libs/*.jar
+auth-service/build/libs/auth-service-0.0.1-SNAPSHOT.jar
 conductores-service/build/libs/conductores-service-0.0.1-SNAPSHOT.jar
 config-server/build/libs/config-server-0.0.1-SNAPSHOT.jar
 eureka-server/build/libs/eureka-server-0.0.1-SNAPSHOT.jar
 gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar
 notificaciones-service/build/libs/notificaciones-service-0.0.1-SNAPSHOT.jar
+pagos-service/build/libs/pagos-service-0.0.1-SNAPSHOT.jar
 pedidos-service/build/libs/pedidos-service-0.0.1-SNAPSHOT.jar
 ```
 
-Cada `.jar` es un servicio completo. Hoy los arrancas a mano; al final del capítulo cada uno vivirá dentro de su imagen y Docker Compose los arrancará por ti.
+Son ocho archivos, pero `config-server` ya no lo usa ningún servicio, así que no lo metemos en Docker. Quedan siete.
 
 #### Comprueba que funciona
 
-1. En la carpeta `reparto-ms` ejecuta `./gradlew bootJar`. Debes ver: `BUILD SUCCESSFUL`.
+1. Ejecuta `./gradlew bootJar` y después `ls -1 */build/libs/*.jar`. Debes ver: un `.jar` por cada módulo.
 
-**Si no ves eso:** si `ls` dice que no hay archivos, no estás en la carpeta raíz `reparto-ms` (entra con `cd reparto-ms`) o `bootJar` falló: lee el primer error en rojo. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
+**Si no ves eso:** si `ls` no encuentra archivos, no estás en la carpeta raíz `reparto-ms` o la compilación falló: lee el primer error. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
 
 ### Tema 2: Una imagen por servicio: el Dockerfile por capas · Básico · 20 min
 
 #### Explicación
 
-**Qué es:** una **imagen** Docker es como una lonchera cerrada: trae el programa y todo lo que necesita para correr (aquí, Java 25 y el `.jar`). Un **contenedor** es esa lonchera abierta y funcionando. La imagen se arma por **capas** (layers): cada instrucción del `Dockerfile` agrega una, y Docker guarda cada capa para no repetirla.
+Una **imagen** es un paquete cerrado con el programa y lo que necesita para correr: aquí, Java 25 y tu `.jar`. Un **contenedor** es esa imagen funcionando. Así el servicio corre igual en tu computador y en el servidor, sin instalar Java en ninguno.
 
-**Para qué sirve:** sin imagen, quien quiera correr `conductores-service` debe instalar el mismo Java que tú. Con imagen, corre igual en tu computador, en el de tu compañera y en el servidor. Y con capas, cuando cambias una línea de código Docker solo rehace la capa pequeña de tu código, no la de las librerías.
+La imagen se arma por **capas**, y Docker guarda cada una para reutilizarla. Por eso el `Dockerfile` separa las librerías, que casi nunca cambian, de tu código, que cambia a diario.
 
-**Cómo se hace:** el `Dockerfile` tiene dos etapas. La primera abre el `.jar` con `java -Djarmode=tools … extract --layers`, que lo separa en librerías y código. La segunda copia primero las librerías (casi nunca cambian) y al final tu código. Construyes con `docker build`.
+El archivo tiene dos etapas. La primera abre el `.jar` con `-Djarmode=tools … extract --layers`. La segunda copia las partes: librerías primero, tu código al final.
 
 #### Ejemplos
 
@@ -71,17 +75,15 @@ ms12-imagen
 
 **Ejemplo 1 · La imagen de conductores-service**
 
-Crea este archivo dentro de la carpeta `conductores-service`. Sirve igual para cualquier servicio porque copia «el `.jar` que haya» en `build/libs`.
-
 `conductores-service/Dockerfile`
 
 ```dockerfile
-FROM eclipse-temurin:25-jre AS builder
+FROM eclipse-temurin:25-jre-alpine AS builder
 WORKDIR /builder
 COPY build/libs/*-SNAPSHOT.jar application.jar
 RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /application
 COPY --from=builder /builder/extracted/dependencies/ ./
 COPY --from=builder /builder/extracted/spring-boot-loader/ ./
@@ -92,103 +94,82 @@ ENTRYPOINT ["java", "-jar", "application.jar"]
 
 ```salida
 $ docker build -t reparto/conductores-service:0.0.1 conductores-service
-#5 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
-#6 [builder 2/4] WORKDIR /builder
-#7 [stage-1 2/6] WORKDIR /application
-#8 [builder 3/4] COPY build/libs/*-SNAPSHOT.jar application.jar
-#9 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#10 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#11 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
-#13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
+...
 #14 naming to docker.io/reparto/conductores-service:0.0.1 done
 $ docker image ls reparto/conductores-service
 IMAGE                               ID             DISK USAGE   CONTENT SIZE   EXTRA
-reparto/conductores-service:0.0.1   4e58b088cf21        623MB          187MB        
+reparto/conductores-service:0.0.1   45c1a712faa8        489MB          160MB
 ```
 
-`naming to …/reparto/conductores-service:0.0.1`: la imagen quedó con ese nombre y la etiqueta `0.0.1`.
-
-**Ejemplo 2 · Mirar las capas**
-
-`docker history` lista las capas de la imagen, de la más nueva a la más vieja:
+**Ejemplo 2 · Las capas**
 
 ```salida
 $ docker history --format 'table {{.CreatedBy}}\t{{.Size}}' reparto/conductores-service:0.0.1 | head -7
 CREATED BY                                      SIZE
 ENTRYPOINT ["java" "-jar" "application.jar"]    0B
-COPY /builder/extracted/application/ ./ # bu…   20.5kB
+COPY /builder/extracted/application/ ./ # bu…   32.8kB
 COPY /builder/extracted/snapshot-dependencie…   4.1kB
 COPY /builder/extracted/spring-boot-loader/ …   4.1kB
-COPY /builder/extracted/dependencies/ ./ # b…   78.4MB
+COPY /builder/extracted/dependencies/ ./ # b…   92.3MB
 WORKDIR /application                            8.19kB
 ```
 
-Las librerías pesan 78.4 MB y tu código 20.5 kB. Si vuelves a construir sin haber cambiado nada, Docker reutiliza todo:
+Las librerías pesan 92.3 MB y tu código 32.8 kB. Cambia un valor en cualquier clase de `conductores-service`, empaqueta y construye otra vez:
 
 ```salida
-$ docker build -t reparto/conductores-service:0.0.1 conductores-service
-#4 [builder 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
-#6 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
-#6 CACHED
-#7 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
-#7 CACHED
-#8 [stage-1 2/6] WORKDIR /application
-#8 CACHED
-#9 [builder 2/4] WORKDIR /builder
+$ ./gradlew :conductores-service:bootJar -q
+$ docker build --progress=plain -t reparto/conductores-service:0.0.1 conductores-service
+...
+#7 [builder 3/4] COPY build/libs/*-SNAPSHOT.jar application.jar
+#7 DONE 0.1s
+#8 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
+#8 DONE 0.9s
+#9 [stage-1 3/6] COPY --from=builder /builder/extracted/dependencies/ ./
 #9 CACHED
-#10 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
+#10 [stage-1 4/6] COPY --from=builder /builder/extracted/spring-boot-loader/ ./
 #10 CACHED
-#11 [builder 4/4] RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
-#11 CACHED
-#12 [builder 3/4] COPY build/libs/*-SNAPSHOT.jar application.jar
+#12 [stage-1 5/6] COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
 #12 CACHED
 #13 [stage-1 6/6] COPY --from=builder /builder/extracted/application/ ./
-#13 CACHED
+#13 DONE 0.0s
 ```
 
-`CACHED` en cada paso: no rehízo ninguna capa. Cuando cambies código, solo se rehará la última.
+`CACHED` en las librerías: solo se rehízo la última capa, la de tu código.
 
-**Ejemplo 3 · Las seis imágenes**
+**Ejemplo 3 · Las siete imágenes**
 
-Copia el mismo `Dockerfile` a las otras cinco carpetas (`config-server`, `eureka-server`, `pedidos-service`, `notificaciones-service` y `gateway`) y construye todas:
+El mismo `Dockerfile` sirve para todos. Cópialo a las otras seis carpetas y construye:
 
 ```salida
-$ for s in config-server eureka-server conductores-service pedidos-service notificaciones-service gateway; do docker build -q -t reparto/$s:0.0.1 $s; done
-sha256:25f0bbeec932e160764b5cb86e4724ff681cf021b68aaa0cfda314a2e008f570
-sha256:767f6c3dde0cb38873349e0b190248261579d308f2c71dada72dc7a9b6fc686b
-sha256:fe74da3f38b32b53e828802611199398bd57ab0c8e8a7a3cffa6fca3dea9a164
-sha256:7a8862cc0c0f0e0a4b53adf1305ac18c91feafa5dee0ba4379644f1360f54185
-sha256:b68d73db853d913045aaf7b67dd4d2801e323316608a0953c662c81f2192b50a
-sha256:a417576e8858bbb940c3a06e48a983a228dbebac2d8484a6c79a33a8563ba99d
+$ for s in auth-service eureka-server pedidos-service pagos-service notificaciones-service gateway; do cp conductores-service/Dockerfile $s/; done
+$ for s in auth-service eureka-server conductores-service pedidos-service pagos-service notificaciones-service gateway; do docker build -q -t reparto/$s:0.0.1 $s >/dev/null; done
 $ docker image ls --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}' 'reparto/*'
 REPOSITORY                       TAG       SIZE
-reparto/conductores-service      0.0.1     623MB
-reparto/config-server            0.0.1     552MB
-reparto/eureka-server            0.0.1     584MB
-reparto/gateway                  0.0.1     608MB
-reparto/notificaciones-service   0.0.1     603MB
-reparto/pedidos-service          0.0.1     667MB
+reparto/pedidos-service          0.0.1     535MB
+reparto/conductores-service      0.0.1     489MB
+reparto/eureka-server            0.0.1     424MB
+reparto/gateway                  0.0.1     464MB
+reparto/pagos-service            0.0.1     408MB
+reparto/auth-service             0.0.1     368MB
+reparto/notificaciones-service   0.0.1     401MB
 ```
 
-Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una sola vez en disco y la comparten las seis.
+Los tamaños no se suman: la base `eclipse-temurin:25-jre-alpine` se guarda una sola vez y la comparten las siete.
 
 #### Comprueba que funciona
 
-1. Guarda `conductores-service/Dockerfile` y ejecuta `docker build -t reparto/conductores-service:0.0.1 conductores-service`. Debes ver: una línea que termina en `naming to docker.io/reparto/conductores-service:0.0.1 done`.
-2. Ejecuta el mismo `docker build` otra vez. Debes ver: `CACHED` debajo de cada paso `COPY`.
+1. Construye la imagen de `conductores-service`. Debes ver: `naming to docker.io/reparto/conductores-service:0.0.1 done`.
+2. Ejecuta el mismo `docker build` otra vez con `--progress=plain`. Debes ver: `CACHED` en los pasos `COPY`.
 
-**Si no ves eso:** si el paso `COPY build/libs/*-SNAPSHOT.jar` falla, falta el `.jar` de ese servicio: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse a Docker, está apagado: ábrelo y repite.
+**Si no ves eso:** si falla el `COPY build/libs/*-SNAPSHOT.jar`, falta el `.jar`: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse, Docker está apagado.
 
-### Tema 3: Docker Compose con todo el sistema · Intermedio · 25 min
+### Tema 3: Docker Compose con todo el sistema · Intermedio · 30 min
 
 #### Explicación
 
-**Qué es:** **Docker Compose** es la lista de invitados de una fiesta: un archivo, `compose.yaml`, que dice qué contenedores hay, con qué imagen, en qué puerto y qué necesita cada uno. Cada entrada de `services` es un contenedor, y su nombre (`kafka`, `pedidos-service`) también es su dirección dentro de la red que Compose crea.
+**Docker Compose** lee `compose.yaml` y crea un contenedor por cada entrada de `services`, todos en una red propia. Dentro de esa red, el nombre de la entrada es la dirección: `pedidos-service` llama a `http://conductores-service:8082`.
 
-**Para qué sirve:** `reparto-ms` ya son diez piezas: dos bases de datos, Kafka, Redis, el servidor de configuración, Eureka, tres servicios y el gateway. Arrancarlas a mano en orden es lento y fácil de dañar. Con Compose, cualquiera clona el repositorio, ejecuta un comando y tiene el sistema completo.
-
-**Cómo se hace:** agregas los seis servicios a `compose.yaml` con `build` (la carpeta de su `Dockerfile`), `image`, `ports`, `environment` y `depends_on`. Kafka recibe un segundo *listener* (`DOCKER://kafka:19092`) para que lo encuentren los otros contenedores. Arrancas con `docker compose up -d`.
+A tu archivo solo le faltan tus servicios y la pasarela. La infraestructura de los capítulos anteriores se queda como está, incluidas las dos puertas de Kafka: `localhost:9092` para tu computador y `kafka:19092` para los contenedores.
 
 #### Ejemplos
 
@@ -196,57 +177,36 @@ Todas parten de `eclipse-temurin:25-jre`; esa base (unos 480 MB) se guarda una s
 ms12-compose
 ```
 
-**Ejemplo 1 · Diez contenedores con un comando**
+**Ejemplo 1 · La pasarela, dentro de un contenedor**
 
-`compose.yaml` crece: los cuatro primeros servicios ya estaban (Kafka cambia) y los seis últimos son nuevos. El `volumes` de `config-server` le presta la carpeta `config` del proyecto.
+`pasarela.py` escucha en `localhost`. Dentro de un contenedor eso significa «solo me atiendo a mí mismo». Cambia su última línea por estas dos:
 
-`compose.yaml`
+`pasarela.py`
+
+```python
+# En un contenedor hay que escuchar en todas las interfaces, no solo en localhost
+ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).serve_forever()
+```
+
+```salida
+$ tail -1 pasarela.py
+ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).serve_forever()
+```
+
+Si la corres a mano sigue igual que antes, porque sin la variable `ESCUCHA` usa `localhost`.
+
+**Ejemplo 2 · Los ocho contenedores nuevos**
+
+Pega esto al final de `compose.yaml`, dentro de `services`, con el mismo sangrado que `redis`. En `depends_on`, por ahora, solo va la lista de quién depende de quién.
+
+`compose.yaml (se agrega al final)`
 
 ```yaml
-services:
-  postgres-pedidos:
-    image: 'postgres:17-alpine'
-    environment:
-      - 'POSTGRES_DB=pedidos'
-      - 'POSTGRES_USER=pedidos'
-      - 'POSTGRES_PASSWORD=pedidos'
+  auth-service:
+    build: ./auth-service
+    image: 'reparto/auth-service:0.0.1'
     ports:
-      - '5433:5432'
-  postgres-conductores:
-    image: 'postgres:17-alpine'
-    environment:
-      - 'POSTGRES_DB=conductores'
-      - 'POSTGRES_USER=conductores'
-      - 'POSTGRES_PASSWORD=conductores'
-    ports:
-      - '5434:5432'
-  kafka:
-    image: 'apache/kafka:4.1.1'
-    ports:
-      - '9092:9092'
-    environment:
-      KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: HOST://:9092,DOCKER://:19092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,DOCKER://kafka:19092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,DOCKER:PLAINTEXT,CONTROLLER:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-  redis:
-    image: 'redis:8-alpine'
-    ports:
-      - '6379:6379'
-  config-server:
-    build: ./config-server
-    image: 'reparto/config-server:0.0.1'
-    ports:
-      - '8888:8888'
-    volumes:
-      - './config:/application/config:ro'
+      - '9000:9000'
   eureka-server:
     build: ./eureka-server
     image: 'reparto/eureka-server:0.0.1'
@@ -258,40 +218,51 @@ services:
     ports:
       - '8082:8082'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-conductores:5432/conductores
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      - config-server
-      - eureka-server
       - postgres-conductores
+      - eureka-server
+      - auth-service
   pedidos-service:
     build: ./pedidos-service
     image: 'reparto/pedidos-service:0.0.1'
     ports:
       - '8081:8081'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pedidos:5432/pedidos
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SPRING_HTTP_SERVICECLIENT_CONDUCTORES_BASE_URL: http://conductores-service:8082
+      SPRING_HTTP_SERVICECLIENT_PAGOS_BASE_URL: http://pagos-service:8084
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      - config-server
-      - eureka-server
       - postgres-pedidos
       - kafka
+      - eureka-server
+      - auth-service
+  pagos-service:
+    build: ./pagos-service
+    image: 'reparto/pagos-service:0.0.1'
+    ports:
+      - '8084:8084'
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pagos:5432/pagos
+      PASARELA_URL: http://pasarela:8099
+    depends_on:
+      - postgres-pagos
+      - pasarela
   notificaciones-service:
     build: ./notificaciones-service
     image: 'reparto/notificaciones-service:0.0.1'
     ports:
       - '8083:8083'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
     depends_on:
-      - config-server
-      - eureka-server
       - kafka
   gateway:
     build: ./gateway
@@ -299,87 +270,102 @@ services:
     ports:
       - '8080:8080'
     environment:
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATA_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      - eureka-server
       - redis
+      - eureka-server
+  pasarela:
+    image: 'python:3.14-alpine'
+    command: ['python3', '/pasarela.py']
+    environment:
+      ESCUCHA: 0.0.0.0
+    volumes:
+      - './pasarela.py:/pasarela.py:ro'
 ```
 
 ```salida
-$ docker compose up -d
- Network reparto-ms_default Created 
- Container reparto-ms-config-server-1 Started 
+$ docker compose up -d 2>&1 | grep Started
+ Container reparto-ms-auth-service-1 Started 
  Container reparto-ms-eureka-server-1 Started 
+ Container reparto-ms-jaeger-1 Started 
  Container reparto-ms-kafka-1 Started 
- Container reparto-ms-postgres-conductores-1 Started 
- Container reparto-ms-conductores-service-1 Started 
- Container reparto-ms-postgres-pedidos-1 Started 
- Container reparto-ms-redis-1 Started 
  Container reparto-ms-notificaciones-service-1 Started 
+ Container reparto-ms-pasarela-1 Started 
+ Container reparto-ms-postgres-conductores-1 Started 
+ Container reparto-ms-postgres-pedidos-1 Started 
+ Container reparto-ms-prometheus-1 Started 
+ Container reparto-ms-postgres-pagos-1 Started 
+ Container reparto-ms-redis-1 Started 
+ Container reparto-ms-conductores-service-1 Started 
+ Container reparto-ms-connect-1 Started 
  Container reparto-ms-pedidos-service-1 Started 
+ Container reparto-ms-pagos-service-1 Started 
  Container reparto-ms-gateway-1 Started 
-$ docker compose ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
-SERVICE                  STATUS         PORTS
-conductores-service      Up 3 minutes   0.0.0.0:8082->8082/tcp
-config-server            Up 3 minutes   0.0.0.0:8888->8888/tcp
-eureka-server            Up 3 minutes   0.0.0.0:8761->8761/tcp
-gateway                  Up 2 minutes   0.0.0.0:8080->8080/tcp
-kafka                    Up 3 minutes   0.0.0.0:9092->9092/tcp
-notificaciones-service   Up 3 minutes   0.0.0.0:8083->8083/tcp
-pedidos-service          Up 2 minutes   0.0.0.0:8081->8081/tcp
-postgres-conductores     Up 3 minutes   0.0.0.0:5434->5432/tcp
-postgres-pedidos         Up 3 minutes   0.0.0.0:5433->5432/tcp
-redis                    Up 3 minutes   0.0.0.0:6379->6379/tcp
 ```
 
-Los diez dicen `Up`. Dale un minuto al sistema: cada servicio tarda en registrarse en Eureka.
-
-**Ejemplo 2 · El flujo completo, por el gateway**
-
-Pregúntale a Eureka quién se registró y recorre el flujo: crear un conductor, crear un pedido, asignarlo y entregarlo.
+Espera unos dos minutos: los siete programas Java arrancan a la vez. Después pregúntale a Eureka quién se registró y crea el conector de Debezium, como en capítulos anteriores:
 
 ```salida
 $ curl -s -H 'Accept: application/json' localhost:8761/eureka/apps | grep -o '"app":"[A-Z-]*"'
-"app":"NOTIFICACIONES-SERVICE"
 "app":"GATEWAY"
 "app":"CONDUCTORES-SERVICE"
 "app":"PEDIDOS-SERVICE"
-$ curl -s -X POST localhost:8082/conductores -H 'Content-Type: application/json' -d '{"nombre":"Carlos Ruiz","placa":"ABC123"}'
-{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}
-$ curl -s -X POST localhost:8080/api/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}'
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null}
-$ curl -s -X PUT localhost:8080/api/pedidos/1/conductor/1
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1}
-$ curl -s -X PUT localhost:8080/api/pedidos/1/entrega
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ENTREGADO","conductorId":1}
+$ curl -s -o /dev/null -w 'conector: %{http_code}\n' -X POST -H 'Content-Type: application/json' -d @pedidos-outbox.json localhost:8085/connectors
+conector: 201
 ```
 
-El pedido pasó por el gateway, `pedidos-service` consultó a `conductores-service` y publicó dos eventos en Kafka. `notificaciones-service` los recibió:
+**Ejemplo 3 · El flujo completo, por el gateway**
+
+Define en tu terminal el pedidor de tokens y un `curl` que ya lleva el token de Ana:
+
+```bash
+token() {
+  curl -s -u "$1:clave-$1" -d grant_type=client_credentials -d "scope=$2" localhost:9000/oauth2/token |
+    python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])'
+}
+ANA=$(token ana 'pedidos:read pedidos:write')
+pide() { curl -s -H "Authorization: Bearer $ANA" -H 'Content-Type: application/json' -w ' -> %{http_code}\n' "$@"; }
+```
 
 ```salida
-$ docker compose logs notificaciones-service | grep -i pedido | tail -3
-notificaciones-service-1  | 2026-12-09T08:53:02.825Z  INFO 1 --- [notificaciones-service] [ntainer#0-0-C-1] c.r.n.NotificacionesListener             : Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
-notificaciones-service-1  | 2026-12-09T08:53:08.876Z  INFO 1 --- [notificaciones-service] [ntainer#0-0-C-1] c.r.n.NotificacionesListener             : Aviso: el pedido 1 fue entregado por el conductor 1
+$ pide -X POST localhost:8082/conductores -d '{"nombre":"Carlos Ruiz","placa":"ABC123"}'
+{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"} -> 201
+$ pide -X POST localhost:8080/api/pedidos -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}'
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
+$ pide -X PUT localhost:8080/api/pedidos/1/confirmacion/1
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":null} -> 200
+$ pide -X PUT localhost:8080/api/pedidos/1/entrega
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ENTREGADO","conductorId":1,"conductor":null} -> 200
 ```
 
-Nada de esto corre en tu computador directamente: todo son contenedores hablándose por sus nombres.
+Espera medio minuto y mira qué pasó al otro lado. Los logs son JSON, así que `grep -o` recorta solo el mensaje:
+
+```salida
+$ docker compose logs notificaciones-service | grep -o 'Aviso[^"]*'
+Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
+Aviso: el pedido 1 fue entregado por el conductor 1
+$ docker compose logs pasarela | tail -1
+pasarela-1  | COBRADO {'valor': 18000, 'pedidoId': 1} clave=pedido-1 -> R-1
+```
+
+El pedido cruzó el gateway, se cobró en la pasarela y los avisos llegaron por Kafka. Ningún programa corrió fuera de Docker.
 
 #### Comprueba que funciona
 
-1. Guarda `compose.yaml` y ejecuta `docker compose up -d`. Debes ver: diez líneas `Container reparto-ms-…-1 Started`.
+1. Ejecuta `docker compose up -d` y, dos minutos después, la consulta a Eureka. Debes ver: `GATEWAY`, `CONDUCTORES-SERVICE` y `PEDIDOS-SERVICE`.
+2. Haz el flujo del ejemplo 3. Debes ver: `ENTREGADO` con código `200`.
 
-**Si no ves eso:** si `up` se queja de que un puerto ya está ocupado, todavía tienes un servicio abierto con `java -jar`: ciérralo. Si el gateway responde `503`, el servicio aún no aparece en Eureka: espera 30 segundos y repite. Si un contenedor dice `Exited`, mira por qué con `docker compose logs <servicio>`.
+**Si no ves eso:** si dice que un puerto está ocupado, quedó un servicio abierto en otra terminal. Si `token` muestra un error de Python o ves `000`, el sistema aún está arrancando: espera. Si el gateway responde `503`, el servicio todavía no aparece en Eureka. Si un contenedor dice `Exited`, mira `docker compose logs <servicio>`.
 
-### Tema 4: Variables de entorno por servicio · Intermedio · 15 min
+### Tema 4: Variables de entorno por servicio · Intermedio · 25 min
 
 #### Explicación
 
-**Qué es:** una **variable de entorno** es una nota pegada en la puerta del contenedor: un dato que el programa lee al arrancar. Spring Boot las convierte en propiedades con una regla fija (el *relaxed binding*): mayúsculas y guiones bajos en lugar de puntos y guiones. `SPRING_DATASOURCE_URL` reemplaza a `spring.datasource.url`.
+Los `application.yml` apuntan a `localhost`, y dentro de un contenedor `localhost` es el contenedor mismo. Las **variables de entorno** reemplazan esas direcciones sin tocar el `.jar`: Spring convierte `SPRING_DATASOURCE_URL` en `spring.datasource.url`. Mayúsculas, y guiones bajos donde había puntos.
 
-**Para qué sirve:** en `application.yml` la base de datos está en `localhost:5434`. Dentro de un contenedor, `localhost` es el propio contenedor, y ahí no hay ninguna base. Con variables, la misma imagen sirve en tu computador, en Compose y en producción: solo cambian las notas de la puerta, no el `.jar`.
-
-**Cómo se hace:** en el bloque `environment` de cada servicio pones las direcciones con nombres de Compose: `postgres-conductores:5432`, `kafka:19092`, `config-server:8888`, `eureka-server:8761`. Lo compruebas con `docker compose exec <servicio> env` y en el log de arranque.
+El caso del token merece atención. Lo pides desde tu computador, así que el emisor escrito dentro dice `localhost:9000`. El servicio debe seguir exigiendo ese emisor, pero descargar las llaves desde `auth-service:9000`. De eso se encarga `JWK_SET_URI`.
 
 #### Ejemplos
 
@@ -387,80 +373,89 @@ Nada de esto corre en tu computador directamente: todo son contenedores hablánd
 ms12-variables
 ```
 
-**Ejemplo 1 · Qué variables recibió pedidos-service**
-
-`compose.yaml` queda igual que en el tema 3. Mira las variables dentro del contenedor y a qué base se conectó:
+**Ejemplo 1 · Lo que recibió pedidos-service**
 
 ```salida
-$ docker compose exec pedidos-service env | grep -E '^(SPRING|EUREKA)_' | sort
+$ docker compose exec pedidos-service env | grep -E '^(SPRING|EUREKA|MANAGEMENT)_' | sort
 EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka
-SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT=http://jaeger:4318/v1/traces
 SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-pedidos:5432/pedidos
+SPRING_HTTP_SERVICECLIENT_CONDUCTORES_BASE_URL=http://conductores-service:8082
+SPRING_HTTP_SERVICECLIENT_PAGOS_BASE_URL=http://pagos-service:8084
 SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:19092
-$ docker compose logs pedidos-service | grep 'Database: jdbc'
-pedidos-service-1  | 2026-12-09T08:51:12.115Z  INFO 1 --- [pedidos-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://postgres-pedidos:5432/pedidos (PostgreSQL 17.12)
+SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://auth-service:9000/oauth2/jwks
+$ docker compose logs pedidos-service | grep -o 'Database: jdbc[^"]*' | head -1
+Database: jdbc:postgresql://postgres-pedidos:5432/pedidos (PostgreSQL 17.12)
 ```
 
-El `application.yml` del `.jar` sigue diciendo `localhost:5433`, pero ganó la variable: Flyway se conectó a `postgres-pedidos:5432`.
+A continuación vas a romper tres cosas, una por una. Después de cada prueba deja `compose.yaml` como estaba.
 
-**Ejemplo 2 · Sin la variable, localhost no es lo que crees**
+**Ejemplo 2 · Sin ESCUCHA**
 
-Borra la línea `SPRING_DATASOURCE_URL` de `conductores-service`. El bloque queda así (lo demás de `compose.yaml` no cambia):
-
-`compose.yaml`
-
-```yaml
-services:
-  conductores-service:
-    build: ./conductores-service
-    image: 'reparto/conductores-service:0.0.1'
-    ports:
-      - '8082:8082'
-    environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
-    depends_on:
-      config-server:
-        condition: service_healthy
-      eureka-server:
-        condition: service_healthy
-      postgres-conductores:
-        condition: service_healthy
-```
+Borra las líneas `environment:` y `ESCUCHA: 0.0.0.0` de `pasarela` y recréala. El primer conductor sigue reservado por el pedido 1, así que registra otra:
 
 ```salida
-$ docker compose up -d conductores-service
- Container reparto-ms-conductores-service-1 Recreate 
- Container reparto-ms-conductores-service-1 Recreated 
- Container reparto-ms-conductores-service-1 Starting 
- Container reparto-ms-conductores-service-1 Started 
+$ docker compose up -d pasarela
+ Container reparto-ms-pasarela-1 Recreate 
+ Container reparto-ms-pasarela-1 Recreated 
+ Container reparto-ms-pasarela-1 Starting 
+ Container reparto-ms-pasarela-1 Started 
+$ pide -X POST localhost:8082/conductores -d '{"nombre":"Marta Díaz","placa":"XYZ789"}'
+{"id":2,"nombre":"Marta Díaz","placa":"XYZ789"} -> 201
+$ pide -X POST localhost:8081/pedidos -d '{"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000}'
+{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
+$ pide -X PUT localhost:8081/pedidos/2/confirmacion/2
+{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"PENDIENTE_PAGO","conductorId":2,"conductor":null} -> 202
+```
+
+`PENDIENTE_PAGO` con `202`: la pasarela está encendida, pero nadie de fuera puede hablarle. Devuelve las dos líneas, ejecuta `docker compose up -d pasarela` y confirma de nuevo:
+
+```salida
+$ pide -X PUT localhost:8081/pedidos/2/confirmacion/2
+{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":2,"conductor":null} -> 200
+```
+
+**Ejemplo 3 · Sin JWK_SET_URI**
+
+Borra esa variable de `pedidos-service`, ejecuta `docker compose up -d pedidos-service` y espera a que arranque:
+
+```salida
+$ pide localhost:8081/pedidos
+ -> 401
+$ docker compose logs pedidos-service | grep -o 'Unable to resolve the Configuration with the provided Issuer' | head -1
+Unable to resolve the Configuration with the provided Issuer
+```
+
+Un token válido recibe `401`. El servicio intentó descargar las llaves de `localhost:9000`, donde no hay nadie.
+
+**Ejemplo 4 · Sin la dirección de la base**
+
+Devuelve la variable anterior y repite ese `up`. Ahora borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y espera un minuto:
+
+```salida
 $ docker compose ps -a conductores-service --format 'table {{.Service}}\t{{.Status}}'
 SERVICE               STATUS
-conductores-service   Exited (1) 14 seconds ago
-$ docker compose logs conductores-service | grep 'Caused by' | tail -2
-conductores-service-1  | Caused by: org.postgresql.util.PSQLException: Connection to localhost:5434 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
-conductores-service-1  | Caused by: java.net.ConnectException: Connection refused (connect failed)
+conductores-service   Exited (1) 32 seconds ago
+$ docker compose logs conductores-service | grep -oE 'Connection to localhost:5434 refused\.' | head -1
+Connection to localhost:5434 refused.
 ```
 
-`Connection to localhost:5434 refused`: el servicio buscó la base dentro de su propio contenedor. Devuelve la línea `SPRING_DATASOURCE_URL` a su sitio antes de seguir.
+Buscó la base dentro de su propio contenedor y se cerró. Devuelve la línea.
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose exec pedidos-service env | grep -E '^(SPRING|EUREKA)_' | sort`. Debes ver: cuatro variables, entre ellas `SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:19092`.
-2. Ejecuta `docker compose logs pedidos-service | grep 'Database: jdbc'`. Debes ver: `Database: jdbc:postgresql://postgres-pedidos:5432/pedidos`.
-3. Borra `SPRING_DATASOURCE_URL` de `conductores-service`, ejecuta `docker compose up -d conductores-service` y, medio minuto después, `docker compose logs conductores-service | grep 'Caused by' | tail -2`. Debes ver: `Connection to localhost:5434 refused`. Devuelve la línea y repite el `up`: el servicio vuelve a quedar `Up`.
+1. Ejecuta el `env` del ejemplo 1. Debes ver: siete variables.
+2. Repite el ejemplo 4. Debes ver: `Exited (1)` y `Connection to localhost:5434 refused`; al devolver la línea y repetir el `up`, el servicio queda `Up`.
 
-**Si no ves eso:** si `exec` dice que el servicio no está corriendo, el contenedor se cayó: mira `docker compose logs pedidos-service`. Si la variable no aparece, quedó mal sangrada en `compose.yaml`: debe ir debajo de `environment:`, con dos espacios más.
+**Si no ves eso:** si `exec` dice que el servicio no está corriendo, mira sus logs. Si una variable no aparece, quedó mal sangrada: va debajo de `environment:`, con dos espacios más.
 
-### Tema 5: Healthchecks y depends_on · Intermedio · 20 min
+### Tema 5: Healthchecks y depends_on · Intermedio · 25 min
 
 #### Explicación
 
-**Qué es:** un **healthcheck** es el enfermero que pasa cada cinco segundos y pregunta «¿ya puedes atender?»: un comando que Docker ejecuta dentro del contenedor para marcarlo `healthy`. **`depends_on`** dice de quién depende un servicio, y con `condition: service_healthy` lo hace esperar hasta que ese otro esté sano.
+Un contenedor **encendido** no es un contenedor **listo**: Java tarda en abrir su puerto. Un **healthcheck** es una pregunta que Docker repite dentro del contenedor hasta que responde bien; entonces lo marca `healthy`. Con `condition: service_healthy`, quien depende de él espera.
 
-**Para qué sirve:** en el tema 3 todos arrancaron a la vez. `pedidos-service` le pidió su configuración a `config-server` cuando este aún no atendía; como la importación es `optional:`, siguió sin ella y nadie lo notó: `/actuator/info` responde 404. Un contenedor «encendido» no es un contenedor «listo».
-
-**Cómo se hace:** a las bases les pones `pg_isready`; a Kafka, `config-server` y `eureka-server`, una prueba de que su puerto ya abre (`bash -c '</dev/tcp/localhost/8888'`, porque la imagen no trae `curl`). En los servicios cambias la lista de `depends_on` por `condition: service_healthy`.
+Cada pieza se pregunta distinto: las bases con `pg_isready`, Kafka abriendo su puerto, Connect con `curl` y tus servicios con `nc -z`, que la imagen alpine ya trae.
 
 #### Ejemplos
 
@@ -468,43 +463,77 @@ conductores-service-1  | Caused by: java.net.ConnectException: Connection refuse
 ms12-healthcheck
 ```
 
-**Ejemplo 1 · El problema: encendido no es listo**
+**Ejemplo 1 · El problema**
 
-Con el `compose.yaml` del tema 3, pídele a `pedidos-service` su información y mira su log de arranque:
+Con el archivo actual, apaga todo, súbelo y pregunta de inmediato:
 
 ```salida
-$ curl -s -o /dev/null -w '%{http_code}\n' localhost:8081/actuator/info
-404
-$ docker compose logs pedidos-service | grep -i 'config server' | head -3
-pedidos-service-1  | 2026-12-09T08:50:21.010Z  INFO 1 --- [pedidos-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-server:8888
-pedidos-service-1  | 2026-12-09T08:50:21.049Z  INFO 1 --- [pedidos-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Exception on Url - http://config-server:8888:org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://config-server:8888/application/default": Connection refused (connect failed). Will be trying the next url if available
-pedidos-service-1  | 2026-12-09T08:50:21.052Z  WARN 1 --- [pedidos-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Could not locate PropertySource ([ConfigServerConfigDataResource@3bde62ff uris = array<String>['http://config-server:8888'], optional = true, profiles = 'default']): I/O error on GET request for "http://config-server:8888/application/default": Connection refused (connect failed)
+$ docker compose down
+$ docker compose up -d
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:8085/connectors
+000
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/api/pedidos
+000
 ```
 
-`Connection refused` contra `config-server:8888`: arrancó antes que él y se quedó sin la configuración central (la que publica `/actuator/info`).
+`000` significa que nadie contestó, aunque `docker compose ps` diga `Up` en todo.
 
-**Ejemplo 2 · Cada uno espera a quien necesita**
+**Ejemplo 2 · El archivo completo, con esperas**
 
-Agrega los `healthcheck` y cambia los `depends_on`. Apaga todo con `docker compose down` y vuelve a subir.
+Este es el `compose.yaml` final. Suma los `healthcheck`, las condiciones y un contenedor `registrar-conector`, que corre una vez, registra el conector y termina. El gateway lo espera, así que la puerta no se abre antes de tiempo.
 
 `compose.yaml`
 
 ```yaml
 services:
+  prometheus:
+    image: 'prom/prometheus:v3.17.0'
+    volumes:
+      - './prometheus.yml:/etc/prometheus/prometheus.yml:ro'
+      - './alertas.yml:/etc/prometheus/alertas.yml:ro'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'   # para que el contenedor alcance tus servicios
+    ports:
+      - '9090:9090'
+  jaeger:
+    image: 'jaegertracing/jaeger:2.11.0'
+    ports:
+      - '16686:16686'   # interfaz web y API de consulta
+      - '4318:4318'     # aquí envían las trazas los servicios (OTLP)
   postgres-pedidos:
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'pedidos', '-d', 'pedidos']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     image: 'postgres:17-alpine'
+    # logical: el WAL guarda lo suficiente para reconstruir cada fila insertada
+    command: ['postgres', '-c', 'wal_level=logical']
     environment:
       - 'POSTGRES_DB=pedidos'
       - 'POSTGRES_USER=pedidos'
       - 'POSTGRES_PASSWORD=pedidos'
     ports:
       - '5433:5432'
+  postgres-pagos:
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'pedidos', '-d', 'pedidos']
+      test: ['CMD', 'pg_isready', '-U', 'pagos', '-d', 'pagos']
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 40
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=pagos'
+      - 'POSTGRES_USER=pagos'
+      - 'POSTGRES_PASSWORD=pagos'
+    ports:
+      - '5435:5432'
   postgres-conductores:
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'conductores', '-d', 'conductores']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     image: 'postgres:17-alpine'
     environment:
       - 'POSTGRES_DB=conductores'
@@ -512,185 +541,255 @@ services:
       - 'POSTGRES_PASSWORD=conductores'
     ports:
       - '5434:5432'
+  kafka:
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'conductores', '-d', 'conductores']
+      test: ['CMD', 'bash', '-c', '</dev/tcp/localhost/19092']
       interval: 5s
       timeout: 3s
-      retries: 10
-  kafka:
+      retries: 40
     image: 'apache/kafka:4.1.1'
     ports:
       - '9092:9092'
     environment:
+      # Dos puertas: localhost:9092 para tus servicios y kafka:19092 para otros contenedores
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: HOST://:9092,DOCKER://:19092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,DOCKER://kafka:19092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,DOCKER:PLAINTEXT,CONTROLLER:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
+      KAFKA_LISTENERS: HOST://:9092,INTERNO://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,INTERNO://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNO:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNO
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+  connect:
     healthcheck:
-      test: ['CMD', 'bash', '-c', '</dev/tcp/localhost/9092']
+      test: ['CMD', 'curl', '-sf', 'http://localhost:8083/connectors']
       interval: 5s
       timeout: 3s
-      retries: 30
+      retries: 40
+    # Kafka Connect con los conectores de Debezium ya instalados
+    image: 'quay.io/debezium/connect:3.3.1.Final'
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres-pedidos:
+        condition: service_healthy
+    ports:
+      - '8085:8083'     # API REST para crear y consultar conectores
+    environment:
+      BOOTSTRAP_SERVERS: kafka:19092
+      GROUP_ID: reparto-connect
+      CONFIG_STORAGE_TOPIC: connect-configs
+      OFFSET_STORAGE_TOPIC: connect-offsets
+      STATUS_STORAGE_TOPIC: connect-status
   redis:
+    # Almacén en memoria compartido para sincronizar tokens de rate limit entre réplicas
     image: 'redis:8-alpine'
     ports:
       - '6379:6379'
-  config-server:
-    build: ./config-server
-    image: 'reparto/config-server:0.0.1'
-    ports:
-      - '8888:8888'
-    volumes:
-      - './config:/application/config:ro'
+  auth-service:
     healthcheck:
-      test: ['CMD', 'bash', '-c', '</dev/tcp/localhost/8888']
+      test: ['CMD', 'nc', '-z', 'localhost', '9000']
       interval: 5s
       timeout: 3s
-      retries: 30
+      retries: 40
+    build: ./auth-service
+    image: 'reparto/auth-service:0.0.1'
+    ports:
+      - '9000:9000'
   eureka-server:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8761']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./eureka-server
     image: 'reparto/eureka-server:0.0.1'
     ports:
       - '8761:8761'
+  conductores-service:
     healthcheck:
-      test: ['CMD', 'bash', '-c', '</dev/tcp/localhost/8761']
+      test: ['CMD', 'nc', '-z', 'localhost', '8082']
       interval: 5s
       timeout: 3s
-      retries: 30
-  conductores-service:
+      retries: 40
     build: ./conductores-service
     image: 'reparto/conductores-service:0.0.1'
     ports:
       - '8082:8082'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-conductores:5432/conductores
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      config-server:
+      postgres-conductores:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
-      postgres-conductores:
+      auth-service:
         condition: service_healthy
   pedidos-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8081']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./pedidos-service
     image: 'reparto/pedidos-service:0.0.1'
     ports:
       - '8081:8081'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pedidos:5432/pedidos
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SPRING_HTTP_SERVICECLIENT_CONDUCTORES_BASE_URL: http://conductores-service:8082
+      SPRING_HTTP_SERVICECLIENT_PAGOS_BASE_URL: http://pagos-service:8084
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      config-server:
-        condition: service_healthy
-      eureka-server:
-        condition: service_healthy
       postgres-pedidos:
         condition: service_healthy
       kafka:
         condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+  pagos-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8084']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./pagos-service
+    image: 'reparto/pagos-service:0.0.1'
+    ports:
+      - '8084:8084'
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pagos:5432/pagos
+      PASARELA_URL: http://pasarela:8099
+    depends_on:
+      postgres-pagos:
+        condition: service_healthy
+      pasarela:
+        condition: service_started
   notificaciones-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8083']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./notificaciones-service
     image: 'reparto/notificaciones-service:0.0.1'
     ports:
       - '8083:8083'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
     depends_on:
-      config-server:
-        condition: service_healthy
-      eureka-server:
-        condition: service_healthy
       kafka:
         condition: service_healthy
   gateway:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8080']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./gateway
     image: 'reparto/gateway:0.0.1'
     ports:
       - '8080:8080'
     environment:
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATA_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      eureka-server:
-        condition: service_healthy
       redis:
         condition: service_started
+      eureka-server:
+        condition: service_healthy
+      registrar-conector:
+        condition: service_completed_successfully
+  pasarela:
+    image: 'python:3.14-alpine'
+    command: ['python3', '/pasarela.py']
+    environment:
+      ESCUCHA: 0.0.0.0
+    volumes:
+      - './pasarela.py:/pasarela.py:ro'
+  registrar-conector:
+    # Corre una vez: espera a Connect y a las tablas de pedidos, registra el conector y termina
+    image: 'curlimages/curl:8.24.0'
+    command: ['-sS', '-o', '/dev/null', '-w', 'conector: %{http_code}\n', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', '@/pedidos-outbox.json', 'http://connect:8083/connectors']
+    volumes:
+      - './pedidos-outbox.json:/pedidos-outbox.json:ro'
+    depends_on:
+      connect:
+        condition: service_healthy
+      pedidos-service:
+        condition: service_healthy
 ```
 
 ```salida
-$ docker compose up -d
- Container reparto-ms-config-server-1 Started 
- Container reparto-ms-config-server-1 Waiting 
- Container reparto-ms-eureka-server-1 Started 
- Container reparto-ms-eureka-server-1 Waiting 
- Container reparto-ms-kafka-1 Started 
- Container reparto-ms-kafka-1 Waiting 
- Container reparto-ms-postgres-conductores-1 Started 
- Container reparto-ms-postgres-conductores-1 Waiting 
- Container reparto-ms-postgres-pedidos-1 Started 
- Container reparto-ms-postgres-pedidos-1 Waiting 
- Container reparto-ms-redis-1 Started 
- Container reparto-ms-postgres-conductores-1 Healthy 
- Container reparto-ms-postgres-pedidos-1 Healthy 
- Container reparto-ms-config-server-1 Healthy 
- Container reparto-ms-kafka-1 Healthy 
- Container reparto-ms-eureka-server-1 Healthy 
- Container reparto-ms-gateway-1 Started 
- Container reparto-ms-pedidos-service-1 Started 
- Container reparto-ms-conductores-service-1 Started 
- Container reparto-ms-notificaciones-service-1 Started 
-$ docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+$ docker compose down
+$ docker compose up -d --wait
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
 SERVICE                  STATUS
-conductores-service      Up 2 minutes
-config-server            Up 3 minutes (healthy)
-eureka-server            Up 3 minutes (healthy)
-gateway                  Up 2 minutes
-kafka                    Up 3 minutes (healthy)
-notificaciones-service   Up 2 minutes
-pedidos-service          Up 2 minutes
-postgres-conductores     Up 3 minutes (healthy)
-postgres-pedidos         Up 3 minutes (healthy)
-redis                    Up 3 minutes
+auth-service             Up About a minute (healthy)
+conductores-service      Up About a minute (healthy)
+connect                  Up About a minute (healthy)
+eureka-server            Up About a minute (healthy)
+gateway                  Up 15 seconds (healthy)
+jaeger                   Up About a minute
+kafka                    Up About a minute (healthy)
+notificaciones-service   Up About a minute (healthy)
+pagos-service            Up About a minute (healthy)
+pasarela                 Up About a minute
+pedidos-service          Up About a minute (healthy)
+postgres-conductores     Up About a minute (healthy)
+postgres-pagos           Up About a minute (healthy)
+postgres-pedidos         Up About a minute (healthy)
+prometheus               Up About a minute
+redis                    Up About a minute
+registrar-conector       Exited (0) 16 seconds ago
+$ docker compose logs registrar-conector
+registrar-conector-1  | conector: 201
 ```
 
-Primero `Waiting`, después `Healthy` y solo entonces `Started` para los servicios. Ahora `pedidos-service` sí encontró su configuración:
+`--wait` devuelve la terminal cuando todo está sano, cerca de dos minutos en una máquina de dos núcleos. `registrar-conector` en `Exited (0)` es correcto: terminó su trabajo. Si repites el `up` sin apagar, responderá `409`: el conector ya existe.
+
+**Ejemplo 3 · Sano no siempre es «ya me conocen»**
+
+El gateway actualiza su lista de Eureka cada 30 segundos. En una de las pruebas, justo después de `--wait`, respondió:
 
 ```salida
-$ docker compose logs pedidos-service | grep -i 'config server' | head -2
-pedidos-service-1  | 2026-12-09T08:56:10.917Z  INFO 1 --- [pedidos-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-server:8888
-pedidos-service-1  | 2026-12-09T08:56:10.943Z  INFO 1 --- [pedidos-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=application, profiles=[default], label=null, version=null, state=null
-$ curl -s localhost:8081/actuator/info
-{"entorno":"desarrollo","soporte":"soporte-pedidos@reparto.co","sistema":"reparto-ms"}
+$ pide localhost:8080/api/pedidos
+{{"timestamp":"2026-12-25T09:37:30.653Z","path":"/api/pedidos","status":503,"error":"Service Unavailable","requestId":"ebb341fa-9"}} -> 503
+```
+
+Medio minuto después, sin tocar nada (vuelve a pedir el token: `auth-service` se recreó):
+
+```salida
+$ pide localhost:8080/api/pedidos
+[] -> 200
 ```
 
 #### Comprueba que funciona
 
-1. Con el `compose.yaml` del tema 3 ejecuta `curl -s -o /dev/null -w '%{http_code}\n' localhost:8081/actuator/info`. Debes ver: `404`.
+1. Ejecuta `docker compose down` y `docker compose up -d --wait`. Debes ver: que termina sin errores.
+2. Ejecuta `docker compose logs registrar-conector`. Debes ver: `conector: 201`.
 
-**Si no ves eso:** si `up` se queda en `Waiting` y termina diciendo que una dependencia no quedó sana, el `test` del healthcheck está mal escrito: revisa el usuario de `pg_isready` y el puerto de `/dev/tcp/localhost/…`. Si `info` sigue en 404, no hiciste `down` antes del `up`.
+**Si no ves eso:** si `--wait` falla, el mensaje nombra el contenedor: mira sus logs. Si uno queda `unhealthy`, revisa que el puerto de su `healthcheck` sea el del servicio. Si tu computador es lento, sube `retries`.
 
 ### Tema 6: El error más común: el servicio arranca antes que su base de datos · Intermedio · 15 min
 
 #### Explicación
 
-**Qué es:** es llegar a trabajar antes de que abran la oficina. Sin `depends_on` hacia su base, Compose arranca `conductores-service` sin esperarla (o sin encenderla siquiera). El servicio intenta conectarse durante el arranque, Flyway no encuentra la base y la aplicación se cierra con `Unable to obtain connection from database`.
+Si un servicio no declara su base en `depends_on`, Compose no la espera y, si subes solo ese servicio, ni la enciende. Spring intenta conectarse al arrancar, Flyway falla y el proceso se cierra.
 
-**Para qué sirve:** reconocer este error te ahorra horas. El síntoma engaña: `docker compose up` dice `Started` y parece que todo salió bien, pero medio minuto después el contenedor está `Exited (1)`. La pista está en la última línea `Caused by` del log, no en la salida de `up`.
-
-**Cómo se hace:** provocas el error quitando `postgres-conductores` del `depends_on` y subiendo solo ese servicio; lees el estado con `docker compose ps -a` y la causa con `docker compose logs`. Lo arreglas devolviendo la dependencia con `condition: service_healthy`.
+El síntoma engaña, porque `up` dice `Started`. La pista está en el estado, con `docker compose ps -a`, y en la causa dentro del log.
 
 #### Ejemplos
 
@@ -700,130 +799,130 @@ ms12-error-base
 
 **Ejemplo 1 · El error**
 
-Apaga todo con `docker compose down`. En `compose.yaml`, deja el `depends_on` de `conductores-service` sin su base (lo demás no cambia):
+Apaga todo con `docker compose down`. Quita `postgres-conductores` del `depends_on` de `conductores-service`, que queda así:
 
-`compose.yaml`
+`compose.yaml (solo cambia este servicio)`
 
 ```yaml
 services:
   conductores-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8082']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./conductores-service
     image: 'reparto/conductores-service:0.0.1'
     ports:
       - '8082:8082'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-conductores:5432/conductores
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      config-server:
-        condition: service_healthy
       eureka-server:
+        condition: service_healthy
+      auth-service:
         condition: service_healthy
 ```
 
 ```salida
-$ docker compose up -d conductores-service
- Container reparto-ms-config-server-1 Started 
+$ docker compose up -d conductores-service 2>&1 | grep -E 'Started|Healthy'
  Container reparto-ms-eureka-server-1 Started 
- Container reparto-ms-config-server-1 Healthy 
+ Container reparto-ms-auth-service-1 Started 
+ Container reparto-ms-auth-service-1 Healthy 
  Container reparto-ms-eureka-server-1 Healthy 
  Container reparto-ms-conductores-service-1 Started 
 $ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
 SERVICE               STATUS
-conductores-service   Exited (1) 32 seconds ago
-config-server         Up About a minute (healthy)
+auth-service          Up About a minute (healthy)
+conductores-service   Exited (1) 54 seconds ago
 eureka-server         Up About a minute (healthy)
-$ docker compose logs conductores-service | grep 'Caused by' | tail -3
-conductores-service-1  | Caused by: org.flywaydb.core.internal.exception.sqlExceptions.FlywaySqlUnableToConnectToDbException: Unable to obtain connection from database: The connection attempt failed.
-conductores-service-1  | Caused by: org.postgresql.util.PSQLException: The connection attempt failed.
-conductores-service-1  | Caused by: java.net.UnknownHostException: postgres-conductores
+$ docker compose logs conductores-service | grep -oE 'UnknownHostException: postgres-conductores|Unable to obtain connection from database' | sort | uniq -c
+      5 Unable to obtain connection from database
+      1 UnknownHostException: postgres-conductores
 ```
 
-Compose encendió lo que el servicio declaró (`config-server` y `eureka-server`) y nada más. `UnknownHostException: postgres-conductores`: la base ni siquiera existe en la red. Y el servicio no se queda esperando: se cierra.
+`UnknownHostException`: la base ni siquiera existe en la red, porque nadie pidió encenderla.
 
 **Ejemplo 2 · El arreglo**
 
-Devuelve la dependencia con su condición:
+Devuelve la dependencia:
 
-`compose.yaml`
+`compose.yaml (solo cambia este servicio)`
 
 ```yaml
 services:
   conductores-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8082']
+      interval: 5s
+      timeout: 3s
+      retries: 40
     build: ./conductores-service
     image: 'reparto/conductores-service:0.0.1'
     ports:
       - '8082:8082'
     environment:
-      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-conductores:5432/conductores
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
-      config-server:
+      postgres-conductores:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
-      postgres-conductores:
+      auth-service:
         condition: service_healthy
 ```
 
 ```salida
-$ docker compose up -d conductores-service
- Container reparto-ms-eureka-server-1 Waiting 
- Container reparto-ms-config-server-1 Waiting 
- Container reparto-ms-config-server-1 Healthy 
+$ docker compose up -d --wait conductores-service 2>&1 | grep -E 'Started|Healthy'
  Container reparto-ms-eureka-server-1 Healthy 
+ Container reparto-ms-auth-service-1 Healthy 
  Container reparto-ms-postgres-conductores-1 Started 
- Container reparto-ms-postgres-conductores-1 Waiting 
  Container reparto-ms-postgres-conductores-1 Healthy 
  Container reparto-ms-conductores-service-1 Started 
-$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
-SERVICE                STATUS
-conductores-service    Up 36 seconds
-config-server          Up 2 minutes (healthy)
-eureka-server          Up 2 minutes (healthy)
-postgres-conductores   Up 42 seconds (healthy)
-$ curl -s localhost:8082/conductores
-[]
+ Container reparto-ms-conductores-service-1 Healthy 
+$ pide localhost:8082/conductores
+[] -> 200
 ```
 
-Ahora Compose enciende la base, espera su `Healthy` y solo entonces arranca el servicio. La lista sale vacía porque `down` y `up` crearon una base nueva.
+La lista sale vacía porque `down` descartó la base anterior. Antes de consultar vuelve a definir `ANA`: el `auth-service` nuevo firma con otras llaves y el token viejo ya no sirve.
 
 #### Comprueba que funciona
 
-1. Ejecuta `docker compose down`, quita `postgres-conductores` del `depends_on` de `conductores-service` y ejecuta `docker compose up -d conductores-service`. Debes ver: `Container reparto-ms-conductores-service-1 Started`, sin ninguna línea de `postgres-conductores`.
-2. Espera un minuto y ejecuta `docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'`. Debes ver: `conductores-service   Exited (1)`.
-3. Ejecuta `docker compose logs conductores-service | grep 'Caused by' | tail -3`. Debes ver: `Caused by: java.net.UnknownHostException: postgres-conductores`.
-4. Devuelve la dependencia con `condition: service_healthy` y repite el `up`. Debes ver: `Container reparto-ms-postgres-conductores-1 Healthy` antes de `conductores-service-1 Started`, y `curl -s localhost:8082/conductores` responde `[]`.
+1. Provoca el error y espera un minuto. Debes ver: `conductores-service   Exited (1)`.
+2. Devuelve la dependencia y repite el `up`. Debes ver: `postgres-conductores-1 Healthy` antes de `conductores-service-1 Started`.
 
-**Si no ves eso:** si en el paso 2 el servicio sigue `Up`, no hiciste `docker compose down` y la base seguía encendida de antes. Si después del arreglo sigue `Exited`, revisa la sangría: `condition:` va debajo del nombre del servicio, no al lado.
-
+**Si no ves eso:** si el servicio no se cae, no hiciste `docker compose down` y la base seguía encendida. Si sigue en `Exited` tras el arreglo, revisa el sangrado de `condition:`.
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: ms13-compose
-pregunta: ¿Para qué sirve Docker Compose en microservicios?
+pregunta: ¿Qué diferencia hay entre un contenedor encendido y uno sano?
 opciones:
-- Para escribir código Java
-- [x] Para levantar varios servicios y sus dependencias (BD, broker) juntos con un solo comando
-- Para desplegar en producción a escala
-- Para cifrar datos
-pista: Orquesta varios contenedores en local con un archivo.
-paso: Arrancar cada contenedor a mano es tedioso.
-paso: compose up levanta todo el conjunto definido en un archivo.
+- Ninguna, son lo mismo
+- [x] Encendido solo dice que el proceso arrancó; sano, que su healthcheck ya respondió bien
+- Sano significa que no tiene errores en el código
+- Encendido significa que ya recibió peticiones
+pista: Piensa en los `000` del tema 5.
+paso: Docker marca encendido al lanzar el proceso.
+paso: healthy llega cuando la prueba dentro del contenedor responde bien.
 ```
 
 ```practica
 id: ms13-red
-pregunta: En Docker Compose, un servicio llama a otro usando como host...
+pregunta: Dentro de la red de Compose, ¿con qué dirección llama pedidos-service a conductores-service?
 opciones:
-- localhost siempre
-- [x] El nombre del servicio definido en el compose (red interna)
-- La IP pública
-- 0.0.0.0
-pista: Compose crea una red donde cada servicio es alcanzable por su nombre.
-paso: Dentro de la red de compose, los servicios se resuelven por nombre.
-paso: pedidos llama a usuarios usando http://usuarios, no localhost.
+- localhost:8082
+- [x] conductores-service:8082
+- La IP pública del computador
+- 0.0.0.0:8082
+pista: Compose crea una red donde cada servicio se encuentra por su nombre.
+paso: Dentro de un contenedor, localhost es el propio contenedor.
+paso: El nombre de la entrada en services es su dirección.
 ```

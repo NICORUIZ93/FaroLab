@@ -694,7 +694,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ms12-venenoso': 'Mensaje ilegible y tópico de errores',
   'ms12-reproceso': 'Reprocesar desde pedidos-dlt',
   'ms12-antes-de-arreglar': 'Reprocesar antes de arreglar',
-  'ms12-donde-estamos': 'Contenedores: de seis terminales a un comando',
+  'ms12-donde-estamos': 'Contenedores: de muchas terminales a un comando',
   'ms12-imagen': 'Docker: una imagen por capas',
   'ms12-compose': 'Docker Compose: todo el sistema',
   'ms12-variables': 'Docker Compose: variables de entorno',

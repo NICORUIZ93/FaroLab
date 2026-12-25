@@ -92,7 +92,7 @@ export const SPRING_MICROSERVICES_MODULES: CourseModule[] = [
     ['¿Por qué el consumidor conserva el nombre viejo después de Contract?', '¿Qué pasa si reprocesas el tópico de errores antes de arreglar el código?'],
     ['Java 25', 'Spring Boot 4.2', 'Jackson 3', 'Expand & Contract', 'Kafka DLT'],
     'Un cambio de contrato sin avisos rotos y un tópico de errores del que se recuperan los mensajes'),
-  m(13, 'Contenedores y Docker Compose', 'Contenedores y Compose', 'Experto', '1 h 40 min', '#15803d',
+  m(13, 'Contenedores y Docker Compose', 'Contenedores y Compose', 'Experto', '2 h', '#15803d',
     'Una imagen Docker por capas para cada servicio, todo reparto-ms en un solo compose.yaml, variables de entorno por servicio y healthcheck con depends_on para que cada uno espere a lo que necesita.',
     ['Dónde estamos', 'Una imagen por servicio: el Dockerfile por capas', 'Docker Compose con todo el sistema', 'Variables de entorno por servicio', 'Healthchecks y depends_on', 'El error más común: el servicio arranca antes que su base de datos'],
     ['Repite los ejemplos en tu computador'],
