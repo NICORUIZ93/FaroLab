@@ -294,14 +294,14 @@ $ docker compose up -d 2>&1 | grep Started
  Container reparto-ms-notificaciones-service-1 Started 
  Container reparto-ms-pasarela-1 Started 
  Container reparto-ms-postgres-conductores-1 Started 
- Container reparto-ms-postgres-pedidos-1 Started 
- Container reparto-ms-prometheus-1 Started 
  Container reparto-ms-postgres-pagos-1 Started 
+ Container reparto-ms-prometheus-1 Started 
+ Container reparto-ms-postgres-pedidos-1 Started 
  Container reparto-ms-redis-1 Started 
  Container reparto-ms-conductores-service-1 Started 
- Container reparto-ms-connect-1 Started 
- Container reparto-ms-pedidos-service-1 Started 
  Container reparto-ms-pagos-service-1 Started 
+ Container reparto-ms-pedidos-service-1 Started 
+ Container reparto-ms-connect-1 Started 
  Container reparto-ms-gateway-1 Started 
 ```
 
@@ -347,7 +347,7 @@ $ docker compose logs notificaciones-service | grep -o 'Aviso[^"]*'
 Aviso a Ana Gómez: recibimos tu pedido 1 para Calle 80 # 15-20
 Aviso: el pedido 1 fue entregado por el conductor 1
 $ docker compose logs pasarela | tail -1
-pasarela-1  | COBRADO {'valor': 18000, 'pedidoId': 1} clave=pedido-1 -> R-1
+pasarela-1  | COBRADO {'pedidoId': 1, 'valor': 18000} clave=pedido-1 -> R-1
 ```
 
 El pedido cruzó el gateway, se cobró en la pasarela y los avisos llegaron por Kafka. Ningún programa corrió fuera de Docker.
@@ -392,7 +392,7 @@ A continuación vas a romper tres cosas, una por una. Después de cada prueba de
 
 **Ejemplo 2 · Sin ESCUCHA**
 
-Borra las líneas `environment:` y `ESCUCHA: 0.0.0.0` de `pasarela` y recréala. El primer conductor sigue reservado por el pedido 1, así que registra otra:
+Borra las líneas `environment:` y `ESCUCHA: 0.0.0.0` de `pasarela`, recréala y confirma un pedido nuevo con el mismo conductor, que quedó libre al entregar:
 
 ```salida
 $ docker compose up -d pasarela
@@ -400,19 +400,17 @@ $ docker compose up -d pasarela
  Container reparto-ms-pasarela-1 Recreated 
  Container reparto-ms-pasarela-1 Starting 
  Container reparto-ms-pasarela-1 Started 
-$ pide -X POST localhost:8082/conductores -d '{"nombre":"Marta Díaz","placa":"XYZ789"}'
-{"id":2,"nombre":"Marta Díaz","placa":"XYZ789"} -> 201
 $ pide -X POST localhost:8081/pedidos -d '{"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000}'
 {"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null} -> 201
-$ pide -X PUT localhost:8081/pedidos/2/confirmacion/2
-{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"PENDIENTE_PAGO","conductorId":2,"conductor":null} -> 202
+$ pide -X PUT localhost:8081/pedidos/2/confirmacion/1
+{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"PENDIENTE_PAGO","conductorId":1,"conductor":null} -> 202
 ```
 
 `PENDIENTE_PAGO` con `202`: la pasarela está encendida, pero nadie de fuera puede hablarle. Devuelve las dos líneas, ejecuta `docker compose up -d pasarela` y confirma de nuevo:
 
 ```salida
-$ pide -X PUT localhost:8081/pedidos/2/confirmacion/2
-{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":2,"conductor":null} -> 200
+$ pide -X PUT localhost:8081/pedidos/2/confirmacion/1
+{"id":2,"cliente":"Sara Gil","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":null} -> 200
 ```
 
 **Ejemplo 3 · Sin JWK_SET_URI**
@@ -435,7 +433,7 @@ Devuelve la variable anterior y repite ese `up`. Ahora borra `SPRING_DATASOURCE_
 ```salida
 $ docker compose ps -a conductores-service --format 'table {{.Service}}\t{{.Status}}'
 SERVICE               STATUS
-conductores-service   Exited (1) 32 seconds ago
+conductores-service   Exited (1) 33 seconds ago
 $ docker compose logs conductores-service | grep -oE 'Connection to localhost:5434 refused\.' | head -1
 Connection to localhost:5434 refused.
 ```
@@ -831,8 +829,8 @@ services:
 $ docker compose up -d conductores-service 2>&1 | grep -E 'Started|Healthy'
  Container reparto-ms-eureka-server-1 Started 
  Container reparto-ms-auth-service-1 Started 
- Container reparto-ms-auth-service-1 Healthy 
  Container reparto-ms-eureka-server-1 Healthy 
+ Container reparto-ms-auth-service-1 Healthy 
  Container reparto-ms-conductores-service-1 Started 
 $ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
 SERVICE               STATUS
@@ -880,8 +878,8 @@ services:
 
 ```salida
 $ docker compose up -d --wait conductores-service 2>&1 | grep -E 'Started|Healthy'
- Container reparto-ms-eureka-server-1 Healthy 
  Container reparto-ms-auth-service-1 Healthy 
+ Container reparto-ms-eureka-server-1 Healthy 
  Container reparto-ms-postgres-conductores-1 Started 
  Container reparto-ms-postgres-conductores-1 Healthy 
  Container reparto-ms-conductores-service-1 Started 

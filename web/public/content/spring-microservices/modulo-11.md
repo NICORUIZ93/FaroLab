@@ -768,6 +768,62 @@ TokenRelayConfigTest > copiaElTokenEnLaLlamadaSaliente() PASSED
 BUILD SUCCESSFUL
 ```
 
+**Ejemplo 5 · Entregar también libera**
+
+La reserva no solo se deshace cuando falla el pago. Si al entregar nadie la borra, el conductor queda ocupado para siempre y su siguiente pedido recibe `409`. Esta clase escucha el evento `PedidoEntregado` y llama a `liberar`.
+
+`pedidos-service/src/main/java/co/reparto/pedidos/saga/LiberarAlEntregar.java`
+
+```java
+package co.reparto.pedidos.saga;
+
+import co.reparto.pedidos.conductor.ConductoresClient;
+import co.reparto.pedidos.evento.PedidoEntregado;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionalEventListener;
+import org.springframework.web.client.RestClientException;
+
+/** Un pedido entregado deja libre a su conductor. */
+@Component
+public class LiberarAlEntregar {
+
+    private static final Logger log = LoggerFactory.getLogger(LiberarAlEntregar.class);
+
+    private final ConductoresClient conductores;
+
+    public LiberarAlEntregar(ConductoresClient conductores) {
+        this.conductores = conductores;
+    }
+
+    // Corre después del commit: solo se libera si la entrega quedó guardada
+    @TransactionalEventListener
+    public void alEntregar(PedidoEntregado evento) {
+        try {
+            conductores.liberar(evento.conductorId(), evento.pedidoId());
+        } catch (RestClientException fallo) {
+            // La entrega ya está guardada: se avisa y la reserva queda por limpiar
+            log.warn("Pedido {} entregado, pero no se pudo liberar al conductor {}",
+                    evento.pedidoId(), evento.conductorId());
+        }
+    }
+}
+```
+
+Con los servicios encendidos, confirma un pedido, entrégalo y confirma otro con el mismo conductor. Tus números de pedido serán otros:
+
+```salida
+$ auth -X PUT localhost:8081/pedidos/1/confirmacion/1
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":null} -> 200
+$ auth -X PUT localhost:8081/pedidos/1/entrega
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ENTREGADO","conductorId":1,"conductor":null} -> 200
+$ auth -X PUT localhost:8081/pedidos/2/confirmacion/1
+{"id":2,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":null} -> 200
+```
+
+Si `conductores-service` está caído al entregar, la entrega se guarda igual y el log avisa `no se pudo liberar al conductor`. Esa reserva queda pendiente de limpiar a mano: un sistema real la reintentaría.
+
 #### Comprueba que funciona
 
 1. Ejecuta las pruebas. Debes ver: todas en `PASSED`.
