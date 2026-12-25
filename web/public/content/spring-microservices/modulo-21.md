@@ -333,7 +333,8 @@ for n in Beto Caro Dani; do conductor $n "$n-$RANDOM" >/dev/null; done
 libres() { api $G/conductores | sed 's/ -> .*//' |
   python3 -c 'import sys,json; print(*[c["id"] for c in json.load(sys.stdin)])'; }
 read -r -a IDS <<< "$(libres)"
-UNO=${IDS[-3]} DOS=${IDS[-2]} TRES=${IDS[-1]}
+T=${#IDS[@]}   # bash de macOS (3.2) no admite índices negativos
+UNO=${IDS[T-3]} DOS=${IDS[T-2]} TRES=${IDS[T-1]}
 
 echo "--- 1. Se cae pagos"
 N=$(nuevo); apaga pagos-service
