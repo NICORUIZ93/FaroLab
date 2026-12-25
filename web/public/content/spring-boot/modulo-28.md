@@ -511,7 +511,7 @@ Lo cambias en `SubidaErrores`. La anotación `@Order(Ordered.HIGHEST_PRECEDENCE)
 sb28-limites
 ```
 
-Crea un archivo de 10 MB con `head -c 10M /dev/urandom > grande.png` y súbelo antes de cambiar nada:
+Crea un archivo de 10 MB con `head -c 10000000 /dev/urandom > grande.png` y súbelo antes de cambiar nada:
 
 ```salida
 $ curl -s -w ' %{http_code}' -u operador:operador123 -F 'archivo=@grande.png' localhost:8080/imagenes

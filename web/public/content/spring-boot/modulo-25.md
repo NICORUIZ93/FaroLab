@@ -10,6 +10,8 @@
 
 **Sigues con:** [Módulo 26: Calidad automática: Spotless, Checkstyle y SonarQube en CI](/curso/spring-boot/26).
 
+**Si usas Mac:** el `sed` de macOS no acepta los comandos `sed -i` de este capítulo. Instala la versión de Linux con `brew install gnu-sed` y, en cada terminal que abras, ejecuta `alias sed=gsed` antes de empezar.
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y el problema: copiar campo por campo · Básico · 20 min

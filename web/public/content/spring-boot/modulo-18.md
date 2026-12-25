@@ -10,6 +10,8 @@
 
 **Sigues con:** [Módulo 19: Web Services SOAP y WSDL con Spring-WS](/curso/spring-boot/19).
 
+**Si usas Mac:** el `sed` de macOS no acepta los comandos `sed -i` de este capítulo. Instala la versión de Linux con `brew install gnu-sed` y, en cada terminal que abras, ejecuta `alias sed=gsed` antes de empezar.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min

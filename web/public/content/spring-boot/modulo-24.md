@@ -10,6 +10,8 @@
 
 **Sigues con:** [Módulo 25: MapStruct: convertir objetos internos en respuestas HTTP sin escribir cada campo](/curso/spring-boot/25).
 
+**Si usas Mac:** el `sed` de macOS no acepta los comandos `sed -i` de este capítulo. Instala la versión de Linux con `brew install gnu-sed` y, en cada terminal que abras, ejecuta `alias sed=gsed` antes de empezar.
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y la misma clase de tres maneras · Básico · 20 min

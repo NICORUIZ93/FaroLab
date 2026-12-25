@@ -10,6 +10,8 @@
 
 **Sigues con:** [Módulo 27: Migraciones de base de datos con Flyway](/curso/spring-boot/27).
 
+**Si usas Mac:** el `sed` de macOS no acepta los comandos `sed -i` de este capítulo. Instala la versión de Linux con `brew install gnu-sed` y, en cada terminal que abras, ejecuta `alias sed=gsed` antes de empezar.
+
 ## Aprende construyendo
 
 ### Tema 1: Un proyecto nuevo y por qué `check` solo no basta · Básico · 20 min
