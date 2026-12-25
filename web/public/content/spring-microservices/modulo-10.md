@@ -209,6 +209,8 @@ Registra otra vez el conector y pide el token (dura 5 minutos):
 curl -s -X POST localhost:8085/connectors -H 'Content-Type: application/json' -d @pedidos-outbox.json
 ```
 
+Si `curl` no logra conectar, Connect todavía está arrancando: espera unos segundos y repítelo.
+
 ```bash
 token() {
   curl -s -u "$1:clave-$1" -d grant_type=client_credentials -d "scope=$2" localhost:9000/oauth2/token |

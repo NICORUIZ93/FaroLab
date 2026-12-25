@@ -900,12 +900,12 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: ./gradlew bootRun + COMPLETADA vs COMPENSADA con curl",
+     "title": "Prueba en caliente: confirmar y compensar con curl",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-completada-vs-compensada-con-curl"
+      "fragment": "tema-4-prueba-en-caliente-confirmar-y-compensar-con-curl"
      },
      "sources": [],
      "courseSources": []

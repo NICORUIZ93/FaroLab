@@ -8015,8 +8015,8 @@
         "fragment": "tema-3-implementar-pedidosagaorquestador-en-pedidos-service"
       },
       {
-        "title": "Prueba en caliente: ./gradlew bootRun + COMPLETADA vs COMPENSADA con curl",
-        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-completada-vs-compensada-con-curl"
+        "title": "Prueba en caliente: confirmar y compensar con curl",
+        "fragment": "tema-4-prueba-en-caliente-confirmar-y-compensar-con-curl"
       },
       {
         "title": "Aislamiento semántico (estados intermedios visibles)",

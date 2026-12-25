@@ -93,7 +93,7 @@ import { MS07_BOLA, MS07_DONDE_ESTAMOS, MS07_ERROR_CABECERA_LLAVE, MS07_MTLS, MS
 import { MS08_DONDE_ESTAMOS, MS08_ERROR_CARDINALIDAD, MS08_LOGS_SLO, MS08_METRICAS_NEGOCIO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
 import { MS09_DONDE_ESTAMOS, MS09_TABLA, MS09_ATOMICIDAD, MS09_PRUEBA, MS09_DEBEZIUM, MS09_SLOT } from './codigo-vivo/microservicios-09';
 import { MS10_DONDE_ESTAMOS, MS10_TABLA, MS10_TRANSACCION, MS10_ENTREGA, MS10_PASARELA, MS10_ERROR } from './codigo-vivo/microservicios-10';
-import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_SAGAS } from './codigo-vivo/microservicios-11';
+import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_DONDE_ESTAMOS, MS11_RESERVAS, MS11_ORQUESTADOR, MS11_COMPENSA, MS11_AISLAMIENTO, MS11_TIMEOUT } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
 import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
@@ -956,7 +956,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms10-entrega': { title: ANIMATION_TITLES['ms10-entrega'], component: CodigoVivoComponent, inputs: { config: MS10_ENTREGA } },
   'ms10-pasarela': { title: ANIMATION_TITLES['ms10-pasarela'], component: CodigoVivoComponent, inputs: { config: MS10_PASARELA } },
   'ms10-error': { title: ANIMATION_TITLES['ms10-error'], component: CodigoVivoComponent, inputs: { config: MS10_ERROR } },
-  'ms11-sagas': { title: ANIMATION_TITLES['ms11-sagas'], component: CodigoVivoComponent, inputs: { config: MS11_SAGAS } },
+  'ms11-donde-estamos': { title: ANIMATION_TITLES['ms11-donde-estamos'], component: CodigoVivoComponent, inputs: { config: MS11_DONDE_ESTAMOS } },
+  'ms11-reservas': { title: ANIMATION_TITLES['ms11-reservas'], component: CodigoVivoComponent, inputs: { config: MS11_RESERVAS } },
+  'ms11-orquestador': { title: ANIMATION_TITLES['ms11-orquestador'], component: CodigoVivoComponent, inputs: { config: MS11_ORQUESTADOR } },
+  'ms11-compensa': { title: ANIMATION_TITLES['ms11-compensa'], component: CodigoVivoComponent, inputs: { config: MS11_COMPENSA } },
+  'ms11-aislamiento': { title: ANIMATION_TITLES['ms11-aislamiento'], component: CodigoVivoComponent, inputs: { config: MS11_AISLAMIENTO } },
+  'ms11-timeout': { title: ANIMATION_TITLES['ms11-timeout'], component: CodigoVivoComponent, inputs: { config: MS11_TIMEOUT } },
   'ms11-expand-contract': { title: ANIMATION_TITLES['ms11-expand-contract'], component: CodigoVivoComponent, inputs: { config: MS11_EXPAND_CONTRACT } },
   'ms11-dlt-replay': { title: ANIMATION_TITLES['ms11-dlt-replay'], component: CodigoVivoComponent, inputs: { config: MS11_DLT_REPLAY } },
   'ms12-donde-estamos': { title: ANIMATION_TITLES['ms12-donde-estamos'], component: CodigoVivoComponent, inputs: { config: MS12_DONDE_ESTAMOS } },
