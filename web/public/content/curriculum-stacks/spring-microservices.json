@@ -826,12 +826,12 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: ./gradlew bootRun y doble entrega real con curl",
+     "title": "Prueba en caliente: la misma entrega dos veces y una prueba automática",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-doble-entrega-real-con-curl"
+      "fragment": "tema-4-prueba-en-caliente-la-misma-entrega-dos-veces-y-una-prueba-automatica"
      },
      "sources": [],
      "courseSources": []

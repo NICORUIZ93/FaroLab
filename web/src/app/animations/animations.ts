@@ -92,7 +92,7 @@ import { MS06_BULKHEAD, MS06_CIRCUIT_BREAKER, MS06_DONDE_ESTAMOS, MS06_ERROR_REI
 import { MS07_BOLA, MS07_DONDE_ESTAMOS, MS07_ERROR_CABECERA_LLAVE, MS07_MTLS, MS07_TOKEN_RELAY, MS07_ZERO_TRUST } from './codigo-vivo/microservicios-07';
 import { MS08_DONDE_ESTAMOS, MS08_ERROR_CARDINALIDAD, MS08_LOGS_SLO, MS08_METRICAS_NEGOCIO, MS08_RED_METRICS, MS08_TRACING } from './codigo-vivo/microservicios-08';
 import { MS09_DONDE_ESTAMOS, MS09_TABLA, MS09_ATOMICIDAD, MS09_PRUEBA, MS09_DEBEZIUM, MS09_SLOT } from './codigo-vivo/microservicios-09';
-import { MS10_IDEMPOTENCIA } from './codigo-vivo/microservicios-10';
+import { MS10_DONDE_ESTAMOS, MS10_TABLA, MS10_TRANSACCION, MS10_ENTREGA, MS10_PASARELA, MS10_ERROR } from './codigo-vivo/microservicios-10';
 import { MS11_DLT_REPLAY, MS11_EXPAND_CONTRACT, MS11_SAGAS } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
@@ -950,7 +950,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms09-prueba': { title: ANIMATION_TITLES['ms09-prueba'], component: CodigoVivoComponent, inputs: { config: MS09_PRUEBA } },
   'ms09-debezium': { title: ANIMATION_TITLES['ms09-debezium'], component: CodigoVivoComponent, inputs: { config: MS09_DEBEZIUM } },
   'ms09-slot': { title: ANIMATION_TITLES['ms09-slot'], component: CodigoVivoComponent, inputs: { config: MS09_SLOT } },
-  'ms10-idempotencia': { title: ANIMATION_TITLES['ms10-idempotencia'], component: CodigoVivoComponent, inputs: { config: MS10_IDEMPOTENCIA } },
+  'ms10-donde-estamos': { title: ANIMATION_TITLES['ms10-donde-estamos'], component: CodigoVivoComponent, inputs: { config: MS10_DONDE_ESTAMOS } },
+  'ms10-tabla': { title: ANIMATION_TITLES['ms10-tabla'], component: CodigoVivoComponent, inputs: { config: MS10_TABLA } },
+  'ms10-transaccion': { title: ANIMATION_TITLES['ms10-transaccion'], component: CodigoVivoComponent, inputs: { config: MS10_TRANSACCION } },
+  'ms10-entrega': { title: ANIMATION_TITLES['ms10-entrega'], component: CodigoVivoComponent, inputs: { config: MS10_ENTREGA } },
+  'ms10-pasarela': { title: ANIMATION_TITLES['ms10-pasarela'], component: CodigoVivoComponent, inputs: { config: MS10_PASARELA } },
+  'ms10-error': { title: ANIMATION_TITLES['ms10-error'], component: CodigoVivoComponent, inputs: { config: MS10_ERROR } },
   'ms11-sagas': { title: ANIMATION_TITLES['ms11-sagas'], component: CodigoVivoComponent, inputs: { config: MS11_SAGAS } },
   'ms11-expand-contract': { title: ANIMATION_TITLES['ms11-expand-contract'], component: CodigoVivoComponent, inputs: { config: MS11_EXPAND_CONTRACT } },
   'ms11-dlt-replay': { title: ANIMATION_TITLES['ms11-dlt-replay'], component: CodigoVivoComponent, inputs: { config: MS11_DLT_REPLAY } },

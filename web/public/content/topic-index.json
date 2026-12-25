@@ -7989,8 +7989,8 @@
         "fragment": "tema-3-deduplicacion-y-efecto-de-negocio-en-la-misma-transaccion-transactional"
       },
       {
-        "title": "Prueba en caliente: ./gradlew bootRun y doble entrega real con curl",
-        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-y-doble-entrega-real-con-curl"
+        "title": "Prueba en caliente: la misma entrega dos veces y una prueba automática",
+        "fragment": "tema-4-prueba-en-caliente-la-misma-entrega-dos-veces-y-una-prueba-automatica"
       },
       {
         "title": "Claves de idempotencia (Idempotency-Key) hacia pasarelas externas",
