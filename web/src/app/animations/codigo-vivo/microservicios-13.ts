@@ -1,35 +1,5 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
-export const MS13_ARCHUNIT: LiveCodeConfig = {
-  title: 'Fitness Functions con ArchUnit 1.4.1 en Java 25 (reparto-ms)',
-  steps: [
-    {
-      caption: 'Error típico en Java 25: usar archunit-junit5:1.4.0 o anterior falla al leer bytecode class version 69 (Java 25).',
-      files: [{
-        name: 'build.gradle.kts',
-        code: '// MAL en Java 25: ASM antiguo no soporta major version 69\ntestImplementation("com.tngtech.archunit:archunit-junit5:1.4.0")',
-      }],
-      active: 'build.gradle.kts',
-      output: {
-        cmd: './gradlew test',
-        lines: ['✘ IllegalArgumentException: Unsupported class file major version 69'],
-      },
-    },
-    {
-      caption: 'Solución: usar archunit-junit5:1.4.1+ y verificar que ..domain.. jamás importe ..web.. ni org.springframework.web..',
-      files: [{
-        name: 'ArchitectureFitnessTest.java',
-        code: '@AnalyzeClasses(packages = "co.reparto.pedidos")\nclass ArchitectureFitnessTest {\n    @ArchTest\n    static final ArchRule dominioSinDependenciasWeb =\n            noClasses().that().resideInAPackage("..domain..")\n                    .should().dependOnClassesThat()\n                    .resideInAnyPackage("..web..", "org.springframework.web..");\n}',
-      }],
-      active: 'ArchitectureFitnessTest.java',
-      output: {
-        cmd: './gradlew test',
-        lines: ['ArchitectureFitnessTest > dominioSinDependenciasWeb PASSED', 'BUILD SUCCESSFUL in 8s'],
-      },
-    },
-  ],
-};
-
 export const MS13_FINOPS: LiveCodeConfig = {
   title: 'FinOps en reparto-ms: Right-Sizing y control del Observability Tax',
   steps: [

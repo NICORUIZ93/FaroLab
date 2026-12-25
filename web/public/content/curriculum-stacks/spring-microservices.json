@@ -1174,56 +1174,56 @@
      "courseSources": []
     },
     {
-     "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de reparto-ms",
+     "title": "La primera regla: sin ciclos entre carpetas",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 2,
-      "fragment": "tema-2-configurar-archunit-1-4-1-en-java-25-y-paquetes-de-reparto-ms"
+      "fragment": "tema-2-la-primera-regla-sin-ciclos-entre-carpetas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Regla 1: el dominio no depende de la capa web",
+     "title": "Leer el fallo y romper los ciclos",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 3,
-      "fragment": "tema-3-regla-1-el-dominio-no-depende-de-la-capa-web"
+      "fragment": "tema-3-leer-el-fallo-y-romper-los-ciclos"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Regla 2: los controladores no saltan al repositorio JPA",
+     "title": "Dos reglas más y una infracción provocada",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 4,
-      "fragment": "tema-4-regla-2-los-controladores-no-saltan-al-repositorio-jpa"
+      "fragment": "tema-4-dos-reglas-mas-y-una-infraccion-provocada"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: provocar una violación real con Infractora.java",
+     "title": "Que lo exija el CI",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 5,
-      "fragment": "tema-5-prueba-en-caliente-provocar-una-violacion-real-con-infractora-java"
+      "fragment": "tema-5-que-lo-exija-el-ci"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (major version 69)",
+     "title": "El error más común: una regla que no revisa nada",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-usar-archunit-1-4-0-en-java-25-major-version-69"
+      "fragment": "tema-6-el-error-mas-comun-una-regla-que-no-revisa-nada"
      },
      "sources": [],
      "courseSources": []

@@ -8111,24 +8111,24 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Configurar ArchUnit 1.4.1 en Java 25 y paquetes de reparto-ms",
-        "fragment": "tema-2-configurar-archunit-1-4-1-en-java-25-y-paquetes-de-reparto-ms"
+        "title": "La primera regla: sin ciclos entre carpetas",
+        "fragment": "tema-2-la-primera-regla-sin-ciclos-entre-carpetas"
       },
       {
-        "title": "Regla 1: el dominio no depende de la capa web",
-        "fragment": "tema-3-regla-1-el-dominio-no-depende-de-la-capa-web"
+        "title": "Leer el fallo y romper los ciclos",
+        "fragment": "tema-3-leer-el-fallo-y-romper-los-ciclos"
       },
       {
-        "title": "Regla 2: los controladores no saltan al repositorio JPA",
-        "fragment": "tema-4-regla-2-los-controladores-no-saltan-al-repositorio-jpa"
+        "title": "Dos reglas más y una infracción provocada",
+        "fragment": "tema-4-dos-reglas-mas-y-una-infraccion-provocada"
       },
       {
-        "title": "Prueba en caliente: provocar una violación real con Infractora.java",
-        "fragment": "tema-5-prueba-en-caliente-provocar-una-violacion-real-con-infractora-java"
+        "title": "Que lo exija el CI",
+        "fragment": "tema-5-que-lo-exija-el-ci"
       },
       {
-        "title": "El error más común: usar ArchUnit 1.4.0 en Java 25 (major version 69)",
-        "fragment": "tema-6-el-error-mas-comun-usar-archunit-1-4-0-en-java-25-major-version-69"
+        "title": "El error más común: una regla que no revisa nada",
+        "fragment": "tema-6-el-error-mas-comun-una-regla-que-no-revisa-nada"
       }
     ],
     "16": [
