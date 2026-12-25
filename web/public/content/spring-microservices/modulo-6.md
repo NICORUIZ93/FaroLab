@@ -2,7 +2,7 @@
 
 **Objetivo:** hacer que `pedidos-service` aguante cuando `conductores-service` se cae, falla a ratos o se pone lento: cortar las llamadas con un Circuit Breaker de Resilience4j, responder algo útil con un fallback, reintentar con espera, poner un límite de tiempo con TimeLimiter, limitar las llamadas simultáneas con Bulkhead y reconocer los reintentos que empeoran la caída.
 
-**Para practicar:** el proyecto `reparto-ms` del capítulo 5, con `docker compose up -d` en la raíz. Usa tres terminales en la carpeta `reparto-ms`: una para `./gradlew :conductores-service:bootRun --args='--spring.profiles.active=caos'`, otra para `./gradlew :pedidos-service:bootRun` y otra para los `curl`. Cada vez que cambies un archivo de `pedidos-service`, detén ese servicio con Ctrl+C y vuelve a arrancarlo.
+**Para practicar:** el proyecto `reparto-ms` del capítulo 5, con `docker compose up -d` en la raíz. Antes de empezar, deja `pedidos-service` llamando directo a conductores, para no arrancar Eureka, Config Server ni el gateway: en su `application.yml` cambia `base-url: lb://conductores-service` por `base-url: http://localhost:8082`, y en su `build.gradle.kts` borra las líneas `spring-cloud-starter-config` y `spring-cloud-starter-netflix-eureka-client`.
 
 **Vienes de:** [Módulo 5: API Gateway](/curso/spring-microservices/5).
 
@@ -14,7 +14,9 @@
 
 #### Explicación
 
-Hasta el capítulo 5, `pedidos-service` le pregunta a `conductores-service` por el conductor cada vez que asignas un pedido. Si ese servicio está apagado, la asignación responde 500 y el cliente no sabe qué pasó. En este capítulo pones una capa de **resiliencia** (aguantar las fallas de otros sin caerte tú) entre los dos servicios, con la librería **Resilience4j**. Para practicar agregas a `conductores-service` un interruptor de fallas que solo existe con el perfil `caos`.
+Hasta el capítulo 5, `pedidos-service` le pregunta a `conductores-service` por el conductor cada vez que asignas un pedido. Si ese servicio está apagado, la asignación responde 503, porque el `ManejadorDeErrores` que ya tienes traduce la conexión rechazada. Pero lo sigue llamando en cada petición, y no sabe defenderse si contesta con errores o tarda.
+
+En este capítulo pones una capa de **resiliencia** (aguantar las fallas de otros sin caerte tú) entre los dos servicios, con la librería **Resilience4j**. Para practicar agregas a `conductores-service` un interruptor de fallas que solo existe con el perfil `caos`.
 
 ```mermaid
 flowchart LR
@@ -41,10 +43,10 @@ $ curl -s -X POST localhost:8082/conductores -H "Content-Type: application/json"
 {"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}
 
 $ curl -s -X POST localhost:8081/pedidos -H "Content-Type: application/json" -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}'
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null,"conductor":null}
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","conductorId":null}
 
 $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":"Carlos Ruiz"}
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1}
 ```
 
 `pedidos-service` consultó el conductor 1 en `conductores-service` y guardó su id en el pedido.
@@ -55,17 +57,10 @@ Detén `conductores-service` con Ctrl+C y repite la asignación.
 
 ```salida
 $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1 -w " -> HTTP %{http_code} en %{time_total}s\n"
-{"timestamp":"2026-12-09T07:55:09.027Z","status":500,"error":"Internal Server Error","path":"/pedidos/1/conductor/1"} -> HTTP 500 en 0.068184s
+{"detail":"conductores-service no responde; intenta de nuevo en unos segundos","status":503,"title":"Servicio no disponible"} -> HTTP 503 en 0.023586s
 ```
 
-En la terminal de `pedidos-service`:
-
-```salida
-$ ./gradlew :pedidos-service:bootRun
-2026-12-09T02:55:09.005-05:00 ERROR 7252 --- [pedidos-service] [o-8081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://localhost:8082/conductores/1": null] with root cause
-```
-
-Un 500 sin explicación: `pedidos-service` no sabe qué hacer cuando su vecino no contesta.
+El cliente recibe una respuesta clara, pero `pedidos-service` intentó conectarse, y lo va a intentar en cada petición mientras el vecino siga caído.
 
 **Ejemplo 3 · Un interruptor de fallas para practicar**
 
@@ -190,9 +185,9 @@ $ curl -s -X POST 'localhost:8082/caos?modo=falla&valor=2'
 {"modo":"falla","valor":2}
 
 $ for i in 1 2 3; do curl -s -o /dev/null -X PUT localhost:8081/pedidos/1/conductor/1 -w " -> HTTP %{http_code} en %{time_total}s\n"; done
- -> HTTP 500 en 0.064882s
- -> HTTP 500 en 0.020514s
- -> HTTP 200 en 0.144647s
+ -> HTTP 500 en 0.063100s
+ -> HTTP 500 en 0.032708s
+ -> HTTP 200 en 0.129502s
 ```
 
 En la terminal de `conductores-service`:
@@ -208,8 +203,8 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 
 #### Comprueba que funciona
 
-1. Con los dos servicios arrancados, crea el conductor y el pedido, y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Ruiz"`.
-2. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":500` y `HTTP 500`.
+1. Con los dos servicios arrancados, crea el conductor y el pedido, y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductorId":1`.
+2. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":503` y `HTTP 503`.
 
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
 
@@ -319,48 +314,73 @@ package co.reparto.pedidos.pedido;
 import co.reparto.pedidos.conductor.Conductor;
 import co.reparto.pedidos.conductor.ConductoresRemotos;
 import co.reparto.pedidos.evento.PedidoCreado;
+import co.reparto.pedidos.evento.PedidoEntregado;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
+@Transactional(readOnly = true)
 public class PedidoService {
 
-    private final PedidoRepository pedidos;
-    private final ConductoresRemotos conductores;
-    private final KafkaTemplate<String, Object> kafka;
+    private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
-    public PedidoService(PedidoRepository pedidos, ConductoresRemotos conductores, KafkaTemplate<String, Object> kafka) {
-        this.pedidos = pedidos;
+    private final PedidoRepository repositorio;
+    private final ConductoresRemotos conductores;
+    private final ApplicationEventPublisher eventos;
+
+    public PedidoService(PedidoRepository repositorio, ConductoresRemotos conductores,
+            ApplicationEventPublisher eventos) {
+        this.repositorio = repositorio;
         this.conductores = conductores;
-        // Depende del adaptador resiliente en vez de usar el cliente HTTP directo
-        this.kafka = kafka;
+        this.eventos = eventos;
     }
 
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        Pedido pedido = pedidos.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
-        kafka.send("pedidos", String.valueOf(pedido.getId()),
-                new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
-        return PedidoRespuesta.desde(pedido, null);
-    }
-
-    @Transactional(readOnly = true)
-    public List<PedidoRespuesta> listar() {
-        return pedidos.findAll().stream().map(p -> PedidoRespuesta.desde(p, null)).toList();
+        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
+        // Publica evento de dominio tras guardar sin acoplar lógica secundaria en crear()
+        eventos.publishEvent(new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
+        return PedidoRespuesta.desde(pedido);
     }
 
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = pedidos.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
-        // Invoca a través de ConductoresRemotos para activar el disyuntor ante fallos repetidos
+        Pedido pedido = buscarEntidad(id);
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
-        return PedidoRespuesta.desde(pedido, conductor.nombre());
+        log.info("Pedido {} asignado a {}", id, conductor.nombre());
+        return PedidoRespuesta.desde(pedido);
+    }
+
+    @Transactional
+    public PedidoRespuesta entregar(long id) {
+        Pedido pedido = buscarEntidad(id);
+        pedido.entregar();
+        // Emite evento de entrega para auditoría y notificaciones desacopladas
+        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getConductorId()));
+        return PedidoRespuesta.desde(pedido);
+    }
+
+    public List<PedidoRespuesta> listar() {
+        return repositorio.findAll(Sort.by("id")).stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
+    }
+
+    public PedidoRespuesta buscar(long id) {
+        return PedidoRespuesta.desde(buscarEntidad(id));
+    }
+
+    private Pedido buscarEntidad(long id) {
+        return repositorio.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
     }
 }
 ```
@@ -371,26 +391,36 @@ public class PedidoService {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -420,20 +450,20 @@ Con `conductores-service` detenido, asigna seis veces seguidas:
 
 ```salida
 $ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -X PUT localhost:8081/pedidos/1/conductor/1 -w " -> HTTP %{http_code} en %{time_total}s\n"; done
- -> HTTP 500 en 0.235153s
- -> HTTP 500 en 0.015497s
- -> HTTP 500 en 0.012618s
- -> HTTP 500 en 0.017114s
- -> HTTP 500 en 0.012613s
- -> HTTP 500 en 0.011407s
+ -> HTTP 503 en 0.313610s
+ -> HTTP 503 en 0.013912s
+ -> HTTP 503 en 0.009134s
+ -> HTTP 503 en 0.013568s
+ -> HTTP 500 en 0.029656s
+ -> HTTP 500 en 0.010721s
 ```
 
-En la terminal de `pedidos-service`, la cuarta y la quinta falla:
+En la terminal de `pedidos-service`, la quinta y la sexta:
 
 ```salida
 $ ./gradlew :pedidos-service:bootRun
-2026-12-09T03:02:23.886-05:00 ERROR 9396 --- [pedidos-service] [io-8081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://localhost:8082/conductores/1": null] with root cause
-2026-12-09T03:02:23.906-05:00 ERROR 9396 --- [pedidos-service] [io-8081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker 'conductores' is OPEN and does not permit further calls] with root cause
+2026-12-24T21:23:12.097-05:00 ERROR 18258 --- [pedidos-service] [nio-8081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker 'conductores' is OPEN and does not permit further calls] with root cause
+2026-12-24T21:23:12.126-05:00 ERROR 18258 --- [pedidos-service] [nio-8081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker 'conductores' is OPEN and does not permit further calls] with root cause
 ```
 
 ```salida
@@ -441,7 +471,7 @@ $ curl -s localhost:8081/actuator/circuitbreakers
 {"circuitBreakers":{"conductores":{"bufferedCalls":4,"failedCalls":4,"failureRate":"100.0%","failureRateThreshold":"50.0%","notPermittedCalls":2,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"OPEN"}}}
 ```
 
-Las cuatro primeras llamadas intentaron conectarse y fallaron: 4 de 4 es más del 50 %, y el circuito pasó a `OPEN`. La quinta y la sexta ni lo intentaron (`notPermittedCalls: 2`): `CallNotPermittedException`.
+Las cuatro primeras llamadas intentaron conectarse y fallaron (503): 4 de 4 es más del 50 %, y el circuito pasó a `OPEN`. La quinta y la sexta ni lo intentaron (`notPermittedCalls: 2`): `CallNotPermittedException`, que todavía nadie atrapa y por eso sale como 500. El fallback del tema 3 lo arregla.
 
 **Ejemplo 2 · El circuito se recupera (OPEN → HALF_OPEN → CLOSED)**
 
@@ -466,9 +496,9 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 
 #### Comprueba que funciona
 
-1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y ejecuta el `for` de seis asignaciones. Debes ver: seis líneas `HTTP 500`.
+1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y ejecuta el `for` de seis asignaciones. Debes ver: cuatro líneas `HTTP 503` y después dos `HTTP 500`.
 
-**Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500, `conductores-service` todavía no terminó de arrancar.
+**Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500 o 503, `conductores-service` todavía no terminó de arrancar.
 
 ### Tema 3: Fallback · Intermedio · 20 min
 
@@ -537,6 +567,27 @@ public class ConductoresRemotos {
 }
 ```
 
+La respuesta gana el campo `conductor`, el nombre que se trae de `conductores-service`:
+
+`pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoRespuesta.java`
+
+```java
+package co.reparto.pedidos.pedido;
+
+public record PedidoRespuesta(Long id, String cliente, String direccion, int valor, EstadoPedido estado,
+        Long conductorId, String conductor) {
+
+    static PedidoRespuesta desde(Pedido pedido) {
+        return desde(pedido, null);
+    }
+
+    static PedidoRespuesta desde(Pedido pedido, String conductor) {
+        return new PedidoRespuesta(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor(),
+                pedido.getEstado(), pedido.getConductorId(), conductor);
+    }
+}
+```
+
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java` <!-- v2 -->
 
 ```java
@@ -545,108 +596,76 @@ package co.reparto.pedidos.pedido;
 import co.reparto.pedidos.conductor.Conductor;
 import co.reparto.pedidos.conductor.ConductoresRemotos;
 import co.reparto.pedidos.evento.PedidoCreado;
+import co.reparto.pedidos.evento.PedidoEntregado;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
+@Transactional(readOnly = true)
 public class PedidoService {
 
-    private final PedidoRepository pedidos;
-    private final ConductoresRemotos conductores;
-    private final KafkaTemplate<String, Object> kafka;
+    private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
-    public PedidoService(PedidoRepository pedidos, ConductoresRemotos conductores, KafkaTemplate<String, Object> kafka) {
-        this.pedidos = pedidos;
+    private final PedidoRepository repositorio;
+    private final ConductoresRemotos conductores;
+    private final ApplicationEventPublisher eventos;
+
+    public PedidoService(PedidoRepository repositorio, ConductoresRemotos conductores,
+            ApplicationEventPublisher eventos) {
+        this.repositorio = repositorio;
         this.conductores = conductores;
-        this.kafka = kafka;
+        this.eventos = eventos;
     }
 
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        Pedido pedido = pedidos.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
-        kafka.send("pedidos", String.valueOf(pedido.getId()),
-                new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
-        return PedidoRespuesta.desde(pedido, null);
-    }
-
-    @Transactional(readOnly = true)
-    public List<PedidoRespuesta> listar() {
-        return pedidos.findAll().stream().map(p -> PedidoRespuesta.desde(p, null)).toList();
-    }
-
-    @Transactional(readOnly = true)
-    public PedidoRespuesta buscar(long id) {
-        Pedido pedido = pedidos.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
-        // Evita llamada HTTP innecesaria si el pedido aún no tiene conductor; si falla, aplica fallback
-        String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId());
-        return PedidoRespuesta.desde(pedido, conductor);
+        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
+        // Publica evento de dominio tras guardar sin acoplar lógica secundaria en crear()
+        eventos.publishEvent(new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
+        return PedidoRespuesta.desde(pedido);
     }
 
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = pedidos.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
-        // Asignar exige confirmar existencia real: no usa fallback silencioso
+        Pedido pedido = buscarEntidad(id);
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
+        log.info("Pedido {} asignado a {}", id, conductor.nombre());
         return PedidoRespuesta.desde(pedido, conductor.nombre());
     }
-}
-```
 
-`pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoController.java`
-
-```java
-package co.reparto.pedidos.pedido;
-
-import jakarta.validation.Valid;
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-
-@RestController
-@RequestMapping("/pedidos")
-public class PedidoController {
-
-    private final PedidoService servicio;
-
-    public PedidoController(PedidoService servicio) {
-        this.servicio = servicio;
+    @Transactional
+    public PedidoRespuesta entregar(long id) {
+        Pedido pedido = buscarEntidad(id);
+        pedido.entregar();
+        // Emite evento de entrega para auditoría y notificaciones desacopladas
+        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getConductorId()));
+        return PedidoRespuesta.desde(pedido);
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public PedidoRespuesta crear(@Valid @RequestBody CrearPedidoRequest datos) {
-        return servicio.crear(datos);
-    }
-
-    @GetMapping
     public List<PedidoRespuesta> listar() {
-        return servicio.listar();
+        return repositorio.findAll(Sort.by("id")).stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
     }
 
-    @GetMapping("/{id}")
-    // Permite consultar el pedido con enriquecimiento degradable si conductores está caído
-    public PedidoRespuesta buscar(@PathVariable long id) {
-        return servicio.buscar(id);
+    public PedidoRespuesta buscar(long id) {
+        Pedido pedido = buscarEntidad(id);
+        // Solo llama a conductores si el pedido ya tiene uno; si falla, responde el fallback
+        String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId());
+        return PedidoRespuesta.desde(pedido, conductor);
     }
 
-    @PutMapping("/{id}/conductor/{conductorId}")
-    // Operación crítica protegida por Circuit Breaker para cortar fallos en cascada
-    public PedidoRespuesta asignar(@PathVariable long id, @PathVariable long conductorId) {
-        return servicio.asignar(id, conductorId);
+    private Pedido buscarEntidad(long id) {
+        return repositorio.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
     }
 }
 ```
@@ -740,26 +759,36 @@ public class ConductoresRemotos {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -884,26 +913,36 @@ public class ConductoresRemotos {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -979,26 +1018,36 @@ Solo cambia el bloque `retry` de `application.yml`: cuatro intentos y cada esper
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -1162,55 +1211,76 @@ package co.reparto.pedidos.pedido;
 import co.reparto.pedidos.conductor.Conductor;
 import co.reparto.pedidos.conductor.ConductoresRemotos;
 import co.reparto.pedidos.evento.PedidoCreado;
+import co.reparto.pedidos.evento.PedidoEntregado;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
+@Transactional(readOnly = true)
 public class PedidoService {
 
-    private final PedidoRepository pedidos;
-    private final ConductoresRemotos conductores;
-    private final KafkaTemplate<String, Object> kafka;
+    private static final Logger log = LoggerFactory.getLogger(PedidoService.class);
 
-    public PedidoService(PedidoRepository pedidos, ConductoresRemotos conductores, KafkaTemplate<String, Object> kafka) {
-        this.pedidos = pedidos;
+    private final PedidoRepository repositorio;
+    private final ConductoresRemotos conductores;
+    private final ApplicationEventPublisher eventos;
+
+    public PedidoService(PedidoRepository repositorio, ConductoresRemotos conductores,
+            ApplicationEventPublisher eventos) {
+        this.repositorio = repositorio;
         this.conductores = conductores;
-        this.kafka = kafka;
+        this.eventos = eventos;
     }
 
     @Transactional
     public PedidoRespuesta crear(CrearPedidoRequest datos) {
-        Pedido pedido = pedidos.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
-        kafka.send("pedidos", String.valueOf(pedido.getId()),
-                new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
-        return PedidoRespuesta.desde(pedido, null);
-    }
-
-    @Transactional(readOnly = true)
-    public List<PedidoRespuesta> listar() {
-        return pedidos.findAll().stream().map(p -> PedidoRespuesta.desde(p, null)).toList();
-    }
-
-    @Transactional(readOnly = true)
-    public PedidoRespuesta buscar(long id) {
-        Pedido pedido = pedidos.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
-        // TimeLimiter exige CompletableFuture, por eso .join() sincroniza el resultado con fallback
-        String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId()).join();
-        return PedidoRespuesta.desde(pedido, conductor);
+        Pedido pedido = repositorio.save(new Pedido(datos.cliente(), datos.direccion(), datos.valor()));
+        // Publica evento de dominio tras guardar sin acoplar lógica secundaria en crear()
+        eventos.publishEvent(new PedidoCreado(pedido.getId(), pedido.getCliente(), pedido.getDireccion(), pedido.getValor()));
+        return PedidoRespuesta.desde(pedido);
     }
 
     @Transactional
     public PedidoRespuesta asignar(long id, long conductorId) {
-        Pedido pedido = pedidos.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
+        Pedido pedido = buscarEntidad(id);
         Conductor conductor = conductores.buscar(conductorId);
         pedido.asignar(conductor.id());
+        log.info("Pedido {} asignado a {}", id, conductor.nombre());
         return PedidoRespuesta.desde(pedido, conductor.nombre());
+    }
+
+    @Transactional
+    public PedidoRespuesta entregar(long id) {
+        Pedido pedido = buscarEntidad(id);
+        pedido.entregar();
+        // Emite evento de entrega para auditoría y notificaciones desacopladas
+        eventos.publishEvent(new PedidoEntregado(pedido.getId(), pedido.getConductorId()));
+        return PedidoRespuesta.desde(pedido);
+    }
+
+    public List<PedidoRespuesta> listar() {
+        return repositorio.findAll(Sort.by("id")).stream()
+                .map(PedidoRespuesta::desde)
+                .toList();
+    }
+
+    public PedidoRespuesta buscar(long id) {
+        Pedido pedido = buscarEntidad(id);
+        // Solo llama a conductores si el pedido ya tiene uno; si falla, responde el fallback
+        String conductor = pedido.getConductorId() == null ? null : conductores.nombre(pedido.getConductorId()).join();
+        return PedidoRespuesta.desde(pedido, conductor);
+    }
+
+    private Pedido buscarEntidad(long id) {
+        return repositorio.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el pedido " + id));
     }
 }
 ```
@@ -1221,26 +1291,36 @@ public class PedidoService {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -1450,26 +1530,36 @@ public class ConductoresRemotos {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   circuitbreaker:
@@ -1576,6 +1666,7 @@ Así queda el código cuando alguien «arregla» los 503 subiendo los reintentos
 package co.reparto.pedidos.conductor;
 
 import io.github.resilience4j.retry.annotation.Retry;
+import java.util.concurrent.CompletableFuture;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -1600,8 +1691,8 @@ public class ConductoresRemotos {
         return conductores.buscar(id);
     }
 
-    public String nombre(long id) {
-        return conductores.buscar(id).nombre();
+    public CompletableFuture<String> nombre(long id) {
+        return CompletableFuture.completedFuture(conductores.buscar(id).nombre());
     }
 
     public Conductor sinConductores(long id, Throwable error) {
@@ -1618,26 +1709,36 @@ public class ConductoresRemotos {
 spring:
   application:
     name: pedidos-service
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
   datasource:
     url: jdbc:postgresql://localhost:5433/pedidos
-    username: reparto
-    password: reparto
+    username: pedidos
+    password: pedidos
   jpa:
+    hibernate:
+      ddl-auto: validate
     open-in-view: false
-  kafka:
-    producer:
-      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
-      properties:
-        spring.json.add.type.headers: false
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: pedidoCreado:co.reparto.pedidos.evento.PedidoCreado,pedidoEntregado:co.reparto.pedidos.evento.PedidoEntregado
 
 server:
   port: 8081
-
-reparto:
-  conductores-url: http://localhost:8082
 
 resilience4j:
   retry:
@@ -1688,7 +1789,7 @@ $ curl -s -X POST 'localhost:8082/caos?modo=falla&valor=0'
 {"modo":"falla","valor":0}
 
 $ for i in $(seq 1 10); do curl -s -o /dev/null -X PUT localhost:8081/pedidos/1/conductor/1 -w '%{http_code} '; done; echo
-503 000 000 000 000 000 000 000 000 000 
+503 503 503 503 503 503 503 503 503 503 
 ```
 
 En la terminal de `conductores-service`, todo lo que llegó:

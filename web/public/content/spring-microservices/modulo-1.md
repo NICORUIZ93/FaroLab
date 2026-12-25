@@ -592,6 +592,68 @@ public class Conductor {
 }
 ```
 
+`conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorRepository.java`
+
+```java
+package co.reparto.conductores.conductor;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ConductorRepository extends JpaRepository<Conductor, Long> {
+}
+```
+
+`conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorRespuesta.java`
+
+```java
+package co.reparto.conductores.conductor;
+
+public record ConductorRespuesta(Long id, String nombre, String placa) {
+
+    static ConductorRespuesta desde(Conductor conductor) {
+        return new ConductorRespuesta(conductor.getId(), conductor.getNombre(), conductor.getPlaca());
+    }
+}
+```
+
+`conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorController.java`
+
+```java
+package co.reparto.conductores.conductor;
+
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/conductores")
+public class ConductorController {
+
+    private final ConductorService servicio;
+
+    public ConductorController(ConductorService servicio) {
+        this.servicio = servicio;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ConductorRespuesta crear(@Valid @RequestBody CrearConductorRequest datos) {
+        return servicio.crear(datos);
+    }
+
+    @GetMapping
+    public List<ConductorRespuesta> listar() {
+        return servicio.listar();
+    }
+}
+```
+
 `conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorService.java`
 
 ```java
