@@ -1111,12 +1111,12 @@
      "courseSources": []
     },
     {
-     "title": "Reemplazar una decisión: ADR-0002 y estado Superseded",
+     "title": "Reemplazar una decisión: el ADR nuevo y el estado reemplazado",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 3,
-      "fragment": "tema-3-reemplazar-una-decision-adr-0002-y-estado-superseded"
+      "fragment": "tema-3-reemplazar-una-decision-el-adr-nuevo-y-el-estado-reemplazado"
      },
      "sources": [],
      "courseSources": []
@@ -1133,23 +1133,23 @@
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: git log y verificación de la carpeta docs/adr",
+     "title": "El historial: quién decidió qué y cuándo",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 5,
-      "fragment": "tema-5-prueba-en-caliente-git-log-y-verificacion-de-la-carpeta-docs-adr"
+      "fragment": "tema-5-el-historial-quien-decidio-que-y-cuando"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: editar ADRs aceptados o mantener diagramas fuera de Git",
+     "title": "El error más común: reescribir o borrar un ADR aceptado",
      "status": "actual",
      "current": {
       "module": "14",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-editar-adrs-aceptados-o-mantener-diagramas-fuera-de-git"
+      "fragment": "tema-6-el-error-mas-comun-reescribir-o-borrar-un-adr-aceptado"
      },
      "sources": [],
      "courseSources": []

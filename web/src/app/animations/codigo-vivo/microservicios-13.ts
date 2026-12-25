@@ -1,35 +1,5 @@
 import { LiveCodeConfig } from './codigo-vivo-model';
 
-export const MS13_ADR_C4: LiveCodeConfig = {
-  title: 'ADRs inmutables y diagramas C4 en Git para reparto-ms',
-  steps: [
-    {
-      caption: 'Error típico: sobrescribir un ADR viejo borra por qué se tomó la decisión original y hace repetir debates meses después.',
-      files: [{
-        name: '0001-bd-malo.md',
-        code: '# MAL: editar y borrar el ADR-0001 original\nEstado: Cambiado ayer (ya no usamos PostgreSQL compartido)',
-      }],
-      active: '0001-bd-malo.md',
-      output: {
-        cmd: 'Pérdida de contexto histórico',
-        lines: ['✘ Nuevo ingeniero pregunta: ¿por qué antes compartíamos BD? Nadie sabe.'],
-      },
-    },
-    {
-      caption: 'Solución: los ADRs aceptados son inmutables; al cambiar de rumbo se marca Superseded y se crea ADR-0002 en Git.',
-      files: [{
-        name: 'docs/adr/0001-database-per-service.md',
-        code: '# ADR-0001: Database per Service en reparto-ms\n- Estado: Aceptado (inmutable; si cambia, crear ADR-0002)\n- Contexto: pedidos-service y conductores-service necesitan escalar y desplegar por separado.\n- Decisión: cada microservicio posee su esquema PostgreSQL aislado.\n- Consecuencias: sin JOINs SQL cruzados; consistencia eventual vía Outbox.',
-      }],
-      active: 'docs/adr/0001-database-per-service.md',
-      output: {
-        cmd: 'git log --oneline docs/adr/',
-        lines: ['a1b2c3d docs(reparto-ms): agrega ADR-0001 database-per-service + C4 en Mermaid'],
-      },
-    },
-  ],
-};
-
 export const MS13_ARCHUNIT: LiveCodeConfig = {
   title: 'Fitness Functions con ArchUnit 1.4.1 en Java 25 (reparto-ms)',
   steps: [

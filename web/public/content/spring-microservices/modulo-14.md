@@ -1,6 +1,8 @@
 # Módulo 14: Decisiones de arquitectura (ADR) y diagramas C4 en Git
 
-**Objetivo:** dejar por escrito el porqué de cada decisión técnica de `reparto-ms` con **ADRs inmutables** y diagramas **C4 como código (Mermaid)**, versionados en Git junto al código y revisados en los mismos Pull Requests, verificando todo con comandos `git` reales.
+**Objetivo:** dejar por escrito por qué `reparto-ms` está hecho así, con un archivo por decisión y dos diagramas, guardados en Git junto al código.
+
+**Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 13, con `git` y Docker Compose instalados. Todos los comandos se ejecutan desde la carpeta `reparto-ms`. No hace falta encender los contenedores.
 
 **Vienes de:** [Módulo 13: Contenedores y Docker Compose](/curso/spring-microservices/13).
 
@@ -8,284 +10,479 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Experto · 15 min
+### Tema 1: Dónde estamos · Básico · 10 min
 
 #### Explicación
 
-Un año después de construir `reparto-ms`, nadie recordará por qué cada servicio tiene su propia base de datos ni por qué se eligió Outbox en lugar de publicar directo en Kafka. Sin esa memoria, los equipos repiten debates ya resueltos o deshacen decisiones críticas sin conocer sus consecuencias.
+El código dice **qué** hace el sistema, pero no **por qué** se hizo así. ¿Por qué tres bases de datos? ¿Por qué el evento pasa por una tabla antes de llegar a Kafka? Quien llegue en un año no lo sabrá y puede deshacer algo importante.
 
-Un **ADR** (*Architecture Decision Record*) es un archivo Markdown corto, guardado en `docs/adr/` dentro del mismo repositorio, que registra **contexto, decisión y consecuencias** de una decisión concreta.
-
-- **Numeración secuencial (`0001-`, `0002-`):** da orden cronológico y referencias estables.
-- **Estado (`Aceptado`, `Superseded by ADR-0002`):** indica si la decisión sigue vigente.
+Un **ADR** (*Architecture Decision Record*, registro de decisión de arquitectura) es un archivo corto que responde eso. Vive en el repositorio, al lado del código.
 
 #### Ejemplos
 
-**Recorrido interactivo — por qué sobrescribir un ADR borra la memoria del equipo:**
-
 ```animacion
-ms13-adr-c4
+ms14-adr-inicio
 ```
 
+Si tu proyecto todavía no es un repositorio, créalo. El `.gitignore` deja fuera lo compilado y las llaves:
+
 ```bash
-mkdir -p docs/adr && ls -1 docs/adr
+git init -b main
+printf 'build/\n.gradle/\ncerts/\n' > .gitignore
+git add -A
+git commit -m "reparto-ms tal como quedó en el capítulo 13"
+mkdir -p docs/adr docs/arquitectura .github
+git log --oneline | wc -l
 ```
 
 ```salida
-(carpeta docs/adr creada y vacía, lista para el primer ADR)
+$ git log --oneline | wc -l
+1
 ```
+
+Si ya tenías repositorio, verás más de un commit: está bien.
 
 #### Comprueba que funciona
 
-1. Confirma que la carpeta no está en `.gitignore` con `git check-ignore docs/adr` (no debe imprimir nada).
-2. **Si no ves eso:** revisa que estás en la raíz del repositorio con `git rev-parse --show-toplevel`.
+1. Ejecuta `git status --short`. Debes ver: nada, porque no hay cambios sin guardar.
 
----
+**Si no ves eso:** si aparece `fatal: not a git repository`, repite `git init` en la carpeta `reparto-ms`. Si `git commit` pide tu nombre, configura `git config user.name` y `user.email`.
 
-### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Experto · 20 min
+### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Intermedio · 20 min
 
 #### Explicación
 
-Un ADR tiene cuatro secciones: **Estado** (Propuesto, Aceptado, Superseded), **Contexto** (qué problema obliga a decidir), **Decisión** (qué se eligió, en una frase clara) y **Consecuencias** (qué ganas y qué pagas por esa elección, incluidos los costes).
+Un ADR tiene cuatro partes. **Estado** dice si la decisión sigue vigente. **Contexto** cuenta el problema. **Decisión** dice qué se eligió, en una frase. **Consecuencias** anota lo que ganas y lo que pagas.
 
-La regla que da valor al archivo es la **inmutabilidad**: una vez aceptado, el texto de contexto y decisión no se reescribe. Si la arquitectura cambia, creas un ADR nuevo que lo reemplaza y solo cambias el campo **Estado** del anterior a `Superseded by ADR-000N`.
+La regla que le da valor es la **inmutabilidad**: un ADR aceptado no se reescribe. Es la foto de lo que sabías ese día.
+
+Se numeran en orden (`0001`, `0002`) para poder citarlos.
 
 #### Ejemplos
 
-**Recorrido interactivo — estructura de un ADR y qué sí se puede editar después:**
-
 ```animacion
-ms13-adr-c4
+ms14-adr-estructura
 ```
 
-**Archivo — `docs/adr/0001-database-per-service.md`**
+Estas dos decisiones ya están en tu código desde capítulos anteriores. Crea los archivos:
+
+`docs/adr/0001-una-base-por-servicio.md`
 
 ```markdown
-# ADR-0001: Database per Service en reparto-ms
+# ADR-0001: Una base de datos por servicio
 
 - **Estado:** Aceptado
-- **Contexto:** pedidos-service y conductores-service deben desplegar y escalar sin bloquearse entre sí.
-- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben los JOIN entre servicios.
-- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve con Outbox y Sagas.
+- **Contexto:** pedidos, conductores y pagos cambian y se despliegan por separado.
+- **Decisión:** cada servicio tiene su propio PostgreSQL y nadie lee la base de otro.
+- **Consecuencias:** no hay JOIN entre servicios; lo que cruza dos bases se coordina con la saga.
+```
+
+`docs/adr/0002-eventos-con-outbox.md`
+
+```markdown
+# ADR-0002: Publicar eventos con Outbox y Debezium
+
+- **Estado:** Aceptado
+- **Contexto:** guardar el pedido y publicar en Kafka son dos escrituras; una puede fallar sola.
+- **Decisión:** pedidos-service escribe el evento en outbox_events y Debezium lo lleva a Kafka.
+- **Consecuencias:** no se pierden eventos; hay que operar Kafka Connect y un evento puede repetirse.
 ```
 
 ```bash
-cat docs/adr/0001-database-per-service.md
+git add docs
+git commit -m "docs(adr): base por servicio y outbox"
 ```
 
 ```salida
-# ADR-0001: Database per Service en reparto-ms
-
-- **Estado:** Aceptado
-- **Contexto:** pedidos-service y conductores-service deben desplegar y escalar sin bloquearse entre sí.
-- **Decisión:** cada microservicio es dueño exclusivo de su esquema PostgreSQL; se prohíben los JOIN entre servicios.
-- **Consecuencias:** autonomía de despliegue; la consistencia entre servicios se resuelve con Outbox y Sagas.
+$ git commit -m "docs(adr): base por servicio y outbox"
+[main eda8721] docs(adr): base por servicio y outbox
+ 2 files changed, 12 insertions(+)
+ create mode 100644 docs/adr/0001-una-base-por-servicio.md
+ create mode 100644 docs/adr/0002-eventos-con-outbox.md
 ```
 
-**Nombres que aparecen aquí por primera vez:**
-
-- `cat`: muestra el contenido de un archivo.
+El código entre corchetes (`eda8721` en esta ejecución) identifica el commit. El tuyo será distinto.
 
 #### Comprueba que funciona
 
-1. Verifica que la decisión cabe en una sola frase: si necesitas un párrafo, probablemente son dos decisiones y deben ser dos ADRs.
-2. **Si no ves eso:** revisa que el archivo termina en `.md` y usa el patrón `NNNN-titulo-en-kebab-case.md`.
+1. Ejecuta `git log --oneline -- docs/adr`. Debes ver: el commit `docs(adr): base por servicio y outbox`.
 
----
+**Si no ves eso:** si no aparece, los archivos quedaron fuera de `docs/adr`: revisa con `git status`.
 
-### Tema 3: Reemplazar una decisión: ADR-0002 y estado Superseded · Experto · 20 min
+### Tema 3: Reemplazar una decisión: el ADR nuevo y el estado reemplazado · Intermedio · 20 min
 
 #### Explicación
 
-Supón que un año después decides pasar a **un solo PostgreSQL con un esquema por servicio** (más barato de operar). No editas el ADR-0001: creas `0002-schema-per-service.md`, indicas que reemplaza al anterior y solo actualizas el **Estado** del ADR-0001 a `Superseded by ADR-0002`.
+Las decisiones cambian. En capítulos anteriores montaste `config-server` para centralizar la configuración. En el capítulo 13 quedó fuera de Compose: cada contenedor recibe sus direcciones como variables de entorno.
 
-Así, quien lea el repositorio dentro de dos años entiende qué se decidió, cuándo cambió y por qué, sin perder el razonamiento original. Git conserva además el historial de cada archivo.
+Eso no se arregla editando el ADR viejo. Se escribe uno nuevo que diga a cuál reemplaza, y en el viejo solo cambia la línea **Estado**.
 
 #### Ejemplos
 
-**Recorrido interactivo — reemplazar sin borrar el historial:**
+```animacion
+ms14-adr-reemplazo
+```
+
+**Ejemplo 1 · La decisión original**
+
+`docs/adr/0003-configuracion-central.md`
+
+```markdown
+# ADR-0003: Configuración central con Config Server
+
+- **Estado:** Aceptado
+- **Contexto:** varios servicios repiten la misma configuración en su application.yml.
+- **Decisión:** la configuración común vive en config/ y la entrega config-server.
+- **Consecuencias:** un solo lugar para cambiarla; un servicio más que arrancar.
+```
+
+```bash
+git add docs
+git commit -m "docs(adr): configuración central"
+```
+
+```salida
+$ git commit -m "docs(adr): configuración central"
+[main f5d0443] docs(adr): configuración central
+ 1 file changed, 6 insertions(+)
+ create mode 100644 docs/adr/0003-configuracion-central.md
+```
+
+**Ejemplo 2 · La que la reemplaza**
+
+`docs/adr/0004-configuracion-por-entorno.md`
+
+```markdown
+# ADR-0004: Configuración por variables de entorno
+
+- **Estado:** Aceptado
+- **Reemplaza:** ADR-0003
+- **Contexto:** con Compose, lo único que cambia entre entornos son direcciones; ningún servicio usa el cliente de Config Server.
+- **Decisión:** cada contenedor recibe sus direcciones como variables de entorno en compose.yaml.
+- **Consecuencias:** un contenedor menos; la configuración común se repite en cada servicio.
+```
+
+Ahora cambia una sola línea del 0003 y guarda los dos archivos en el mismo commit:
+
+```bash
+sed -i.bak 's/^- \*\*Estado:\*\* Aceptado$/- **Estado:** Reemplazado por ADR-0004/' docs/adr/0003-configuracion-central.md
+rm docs/adr/0003-configuracion-central.md.bak
+git add docs
+git commit -m "docs(adr): ADR-0004 reemplaza a ADR-0003"
+git show -U0 --format='%h %s' HEAD -- docs/adr/0003-configuracion-central.md
+grep -H 'Estado' docs/adr/*.md
+```
+
+```salida
+$ git show -U0 --format='%h %s' HEAD -- docs/adr/0003-configuracion-central.md
+af7544e docs(adr): ADR-0004 reemplaza a ADR-0003
+diff --git a/docs/adr/0003-configuracion-central.md b/docs/adr/0003-configuracion-central.md
+index 5ce5fdd..47aee5a 100644
+--- a/docs/adr/0003-configuracion-central.md
++++ b/docs/adr/0003-configuracion-central.md
+@@ -3 +3 @@
+-- **Estado:** Aceptado
++- **Estado:** Reemplazado por ADR-0004
+$ grep -H 'Estado' docs/adr/*.md
+docs/adr/0001-una-base-por-servicio.md:- **Estado:** Aceptado
+docs/adr/0002-eventos-con-outbox.md:- **Estado:** Aceptado
+docs/adr/0003-configuracion-central.md:- **Estado:** Reemplazado por ADR-0004
+docs/adr/0004-configuracion-por-entorno.md:- **Estado:** Aceptado
+```
+
+`git show` confirma que del 0003 solo cambió el estado. El razonamiento de entonces sigue intacto.
+
+#### Comprueba que funciona
+
+1. Ejecuta el `grep` de estados. Debes ver: tres `Aceptado` y un `Reemplazado por ADR-0004`.
+
+**Si no ves eso:** si el 0003 sigue en `Aceptado`, la línea no coincidía exactamente: edítala a mano.
+
+### Tema 4: Diagramas C4 como código con Mermaid · Intermedio · 25 min
+
+#### Explicación
+
+El modelo **C4** dibuja un sistema con distintos niveles de acercamiento. El nivel 1, **contexto**, muestra tu sistema y quién lo usa. El nivel 2, **contenedores**, muestra cada programa y base de datos que se ejecuta. Aquí bastan esos dos.
+
+Con **Mermaid** el diagrama es texto: cambia en el mismo Pull Request que el código y GitHub lo dibuja. Y como es texto, puedes comprobar con un comando que no le falte ninguna pieza.
+
+#### Ejemplos
 
 ```animacion
-ms13-adr-c4
+ms14-adr-c4
 ```
+
+**Ejemplo 1 · Contexto**
+
+`docs/arquitectura/c4-contexto.md`
+
+````markdown
+# C4 nivel 1: contexto
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  A1["ADR-0001: Database per Service (Superseded)"] -->|"reemplazado por"| A2["ADR-0002: Schema per Service (Aceptado)"]
+    cliente["Cliente<br/>(pide un domicilio)"] -->|"crea y sigue pedidos"| reparto["reparto-ms"]
+    reparto -->|"cobra"| pasarela["Pasarela de pagos<br/>(sistema externo)"]
 ```
-
-**Archivo — `docs/adr/0002-schema-per-service.md`**
-
-```markdown
-# ADR-0002: Schema per Service en un solo PostgreSQL
-
-- **Estado:** Aceptado
-- **Reemplaza:** ADR-0001
-```
+````
 
 ```bash
-cat docs/adr/0001-database-per-service.md
+grep -c -- '-->' docs/arquitectura/c4-contexto.md
 ```
 
 ```salida
-# ADR-0001: Database per Service
-- Estado: Superseded by ADR-0002
+$ grep -c -- '-->' docs/arquitectura/c4-contexto.md
+2
 ```
 
-#### Comprueba que funciona
+**Ejemplo 2 · Contenedores, primer intento**
 
-1. Comprueba que ambos archivos siguen existiendo: reemplazar nunca significa borrar.
-2. **Si no ves eso:** verifica que el ADR nuevo menciona explícitamente a cuál reemplaza.
+`docs/arquitectura/c4-contenedores.md`
 
----
-
-### Tema 4: Diagramas C4 como código con Mermaid · Experto · 20 min
-
-#### Explicación
-
-El modelo **C4** describe una arquitectura en niveles: **Contexto** (tu sistema y quién lo usa), **Contenedores** (aplicaciones y bases de datos desplegables), **Componentes** y **Código**. Para `reparto-ms` los dos primeros niveles bastan para orientar a cualquier persona nueva.
-
-Si el diagrama es texto (Mermaid) dentro de Git, se revisa en el mismo Pull Request que el código y no se desactualiza en una herramienta externa de dibujo que nadie abre.
-
-#### Ejemplos
-
-**Recorrido interactivo — nivel de contenedores de `reparto-ms` como código:**
-
-```animacion
-ms13-adr-c4
-```
+````markdown
+# C4 nivel 2: contenedores
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Cliente["Cliente (app o portal)"] -->|"HTTPS"| GW["gateway :8080"]
-  GW --> Ped["pedidos-service :8081"]
-  GW --> Cond["conductores-service :8082"]
-  Ped -->|"Outbox + Kafka"| Pag["pagos-service :8084"]
-  Ped --> DB1[("PostgreSQL pedidos")]
-  Cond --> DB2[("PostgreSQL conductores")]
+flowchart TB
+    cliente["Cliente"] -->|"HTTP + token"| gateway
+    cliente -->|"pide token"| auth-service
+    gateway -->|"/api/pedidos"| pedidos-service
+    gateway -->|"GET /api/conductores"| conductores-service
+    gateway -->|"límite de peticiones"| redis[("redis")]
+    gateway -->|"pregunta direcciones"| eureka-server
+    pedidos-service -->|"reserva y libera"| conductores-service
+    pedidos-service -->|"cobra"| pagos-service
+    pagos-service -->|"HTTP"| pasarela
+    pedidos-service --> postgres-pedidos[("postgres-pedidos")]
+    conductores-service --> postgres-conductores[("postgres-conductores")]
+    pagos-service --> postgres-pagos[("postgres-pagos")]
+    connect["connect (Debezium)"] -->|"lee la outbox"| postgres-pedidos
+    connect -->|"publica"| kafka
+    registrar-conector -->|"crea el conector"| connect
+    kafka -->|"eventos de pedidos"| notificaciones-service
+```
+````
+
+Compara el diagrama con lo que de verdad arranca Compose:
+
+```bash
+for s in $(docker compose config --services); do
+  grep -qw -- "$s" docs/arquitectura/c4-contenedores.md || echo "FALTA en el diagrama: $s"
+done
 ```
 
-**Archivo — `docs/arquitectura/c4-contenedores.md`**
+```salida
+$ for s in $(docker compose config --services); do … done
+FALTA en el diagrama: jaeger
+FALTA en el diagrama: prometheus
+```
+
+Faltaba la observabilidad. Agrega estas líneas antes de cerrar el bloque Mermaid:
+
+```text
+    prometheus -->|"lee métricas"| gateway
+    prometheus --> pedidos-service
+    prometheus --> conductores-service
+    gateway -->|"trazas"| jaeger
+    pedidos-service --> jaeger
+    conductores-service --> jaeger
+```
+
+Repite el comando y guarda:
+
+```salida
+$ for s in $(docker compose config --services); do … done
+$ git add docs
+$ git commit -m "docs(arquitectura): diagramas C4"
+[main e3f58e3] docs(arquitectura): diagramas C4
+ 2 files changed, 34 insertions(+)
+ create mode 100644 docs/arquitectura/c4-contenedores.md
+ create mode 100644 docs/arquitectura/c4-contexto.md
+```
+
+El comando no imprimió nada: los 17 servicios están en el dibujo. No revisa las flechas; esas las revisa una persona. Así debe verse:
+
+```mermaid
+flowchart TB
+    cliente["Cliente"] -->|"HTTP + token"| gateway
+    cliente -->|"pide token"| auth-service
+    gateway -->|"/api/pedidos"| pedidos-service
+    gateway -->|"GET /api/conductores"| conductores-service
+    gateway -->|"límite de peticiones"| redis[("redis")]
+    gateway -->|"pregunta direcciones"| eureka-server
+    pedidos-service -->|"reserva y libera"| conductores-service
+    pedidos-service -->|"cobra"| pagos-service
+    pagos-service -->|"HTTP"| pasarela
+    pedidos-service --> postgres-pedidos[("postgres-pedidos")]
+    conductores-service --> postgres-conductores[("postgres-conductores")]
+    pagos-service --> postgres-pagos[("postgres-pagos")]
+    connect["connect (Debezium)"] -->|"lee la outbox"| postgres-pedidos
+    connect -->|"publica"| kafka
+    registrar-conector -->|"crea el conector"| connect
+    kafka -->|"eventos de pedidos"| notificaciones-service
+    prometheus -->|"lee métricas"| gateway
+    prometheus --> pedidos-service
+    prometheus --> conductores-service
+    gateway -->|"trazas"| jaeger
+    pedidos-service --> jaeger
+    conductores-service --> jaeger
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el bucle. Debes ver: ninguna línea `FALTA`.
+2. Abre el archivo en la vista previa de Markdown. Debes ver: cajas y flechas.
+
+**Si no ves eso:** si el bucle no encuentra `docker`, instala Docker Compose. Si ves texto en lugar de un dibujo, tu editor necesita soporte de Mermaid; GitHub ya lo trae.
+
+### Tema 5: El historial: quién decidió qué y cuándo · Intermedio · 15 min
+
+#### Explicación
+
+Git ya guarda la fecha y el autor de cada cambio, así que el ADR no necesita repetirlos.
+
+Falta que el equipo se acuerde de escribirlos. Una **plantilla de Pull Request** agrega a cada revisión las preguntas que no quieres olvidar.
+
+#### Ejemplos
+
+```animacion
+ms14-adr-historial
+```
+
+`.github/pull_request_template.md`
 
 ```markdown
-# C4 nivel 2: contenedores de reparto-ms
-
-Ver el diagrama Mermaid en este mismo archivo; se actualiza en cada Pull Request que cambie un servicio.
+## Arquitectura
+- [ ] Si cambió una decisión, agregué un ADR nuevo (no reescribí uno aceptado)
+- [ ] Si agregué o quité un contenedor, actualicé docs/arquitectura
 ```
 
 ```bash
-git add docs/ && git commit -m "docs(arquitectura): ADRs y diagrama C4 de contenedores"
+git add .github
+git commit -m "docs: plantilla de pull request"
+git log --oneline -- docs
+git log --format='%h %as %an: %s' -- docs/adr/0003-configuracion-central.md
 ```
 
 ```salida
-[main 7d1fa84] docs(arquitectura): ADRs y diagrama C4 de contenedores
+$ git log --oneline -- docs
+e3f58e3 docs(arquitectura): diagramas C4
+af7544e docs(adr): ADR-0004 reemplaza a ADR-0003
+f5d0443 docs(adr): configuración central
+eda8721 docs(adr): base por servicio y outbox
+$ git log --format='%h %as %an: %s' -- docs/adr/0003-configuracion-central.md
+af7544e 2026-12-25 Estudiante: docs(adr): ADR-0004 reemplaza a ADR-0003
+f5d0443 2026-12-25 Estudiante: docs(adr): configuración central
 ```
+
+El segundo comando cuenta la vida del ADR-0003: cuándo nació y cuándo fue reemplazado.
 
 #### Comprueba que funciona
 
-1. Valida que tu diagrama renderiza en la vista previa de Markdown de tu IDE o de GitHub. **Debes ver:** cajas y flechas, no texto plano.
-2. Revisa que cada servicio nuevo del repositorio aparece también en el diagrama.
-3. **Si no ves eso:** comprueba que las etiquetas con caracteres especiales van entre comillas dentro del nodo.
+1. Ejecuta `git log --oneline -- docs`. Debes ver: cuatro commits, uno por paso.
 
----
+**Si no ves eso:** si ves menos, juntaste cambios en un solo commit o te saltaste un `git add`.
 
-### Tema 5: Prueba en caliente: `git log` y verificación de la carpeta `docs/adr` · Experto · 15 min
+### Tema 6: El error más común: reescribir o borrar un ADR aceptado · Intermedio · 15 min
 
 #### Explicación
 
-Verifiquemos todo en una terminal real, igual que lo hará quien revise tu portafolio: crea el repositorio, confirma ambos ADRs con commits separados y comprueba que el historial cuenta la decisión sin ambigüedad. Esta es la salida real obtenida al ejecutar esos comandos en un repositorio de prueba.
+El error típico es «actualizar» un ADR viejo para que describa el presente, o borrarlo porque ya no aplica. En ambos casos desaparece el porqué.
+
+Antes de guardar, mira qué cambió en `docs/adr`. En un ADR aceptado solo debe aparecer la línea **Estado**.
 
 #### Ejemplos
 
-**Recorrido interactivo — leer el historial de decisiones con `git log`:**
-
 ```animacion
-ms13-adr-c4
+ms14-adr-error
 ```
 
+**Ejemplo 1 · Una reescritura, atrapada antes del commit**
+
 ```bash
-ls -1 docs/adr && git log --oneline -- docs/adr
+sed -i.bak 's/nadie lee la base de otro/pedidos puede leer la base de conductores/' docs/adr/0001-una-base-por-servicio.md
+rm docs/adr/0001-una-base-por-servicio.md.bak
+git diff -U0 -- docs/adr
+git restore docs/adr
 ```
 
 ```salida
-0001-database-per-service.md
-0002-schema-per-service.md
-25e9120 (HEAD -> main) docs(adr): ADR-0002 reemplaza a ADR-0001
-7d1fa84 docs(adr): ADR-0001 database-per-service
+$ git diff -U0 -- docs/adr
+diff --git a/docs/adr/0001-una-base-por-servicio.md b/docs/adr/0001-una-base-por-servicio.md
+index 9e80d6d..ccb312b 100644
+--- a/docs/adr/0001-una-base-por-servicio.md
++++ b/docs/adr/0001-una-base-por-servicio.md
+@@ -5 +5 @@
+-- **Decisión:** cada servicio tiene su propio PostgreSQL y nadie lee la base de otro.
++- **Decisión:** cada servicio tiene su propio PostgreSQL y pedidos puede leer la base de conductores.
+```
+
+Cambió la **Decisión**: eso pide un ADR nuevo. `git restore` descarta la edición.
+
+**Ejemplo 2 · Un borrado, recuperado**
+
+```bash
+git rm -q docs/adr/0003-configuracion-central.md
+git commit -m "limpieza: borrar ADR viejo"
+git log --diff-filter=D --format='%h %s' -- docs/adr
+```
+
+```salida
+$ git log --diff-filter=D --format='%h %s' -- docs/adr
+0612d89 limpieza: borrar ADR viejo
+$ ls -1 docs/adr
+0001-una-base-por-servicio.md
+0002-eventos-con-outbox.md
+0004-configuracion-por-entorno.md
+```
+
+Usa el código de **tu** salida. El `^` significa «el commit anterior a ese»:
+
+```bash
+git checkout 0612d89^ -- docs/adr/0003-configuracion-central.md
+git commit -m "docs(adr): restaurar ADR-0003"
+```
+
+```salida
+$ ls -1 docs/adr
+0001-una-base-por-servicio.md
+0002-eventos-con-outbox.md
+0003-configuracion-central.md
+0004-configuracion-por-entorno.md
 ```
 
 #### Comprueba que funciona
 
-1. Ejecuta los dos comandos en tu repositorio. **Debes ver:** los dos archivos y dos commits distintos, uno por decisión.
-2. Abre cada commit con `git show <hash>` y comprueba que cuenta una sola decisión.
-3. **Si no ves eso:** revisa que hiciste commit de cada ADR por separado y no los mezclaste con cambios de código.
+1. Ejecuta `ls -1 docs/adr`. Debes ver: los cuatro archivos.
 
----
+**Si no ves eso:** si `checkout` dice `pathspec did not match`, olvidaste el `^` o usaste otro código.
 
-### Tema 6: El error más común: editar ADRs aceptados o mantener diagramas fuera de Git · Experto · 15 min
-
-#### Explicación
-
-Dos hábitos destruyen el valor de la documentación de arquitectura. El primero es **editar un ADR aceptado** para que «refleje la realidad actual»: pierdes el motivo original y nadie sabe por qué antes se pensaba distinto. El segundo es **mantener el diagrama en una herramienta externa**: en semanas deja de coincidir con el código y la gente deja de confiar en él.
-
-La regla práctica: la documentación que cambia con el código vive en el mismo repositorio y se revisa en el mismo Pull Request.
-
-#### Ejemplos
-
-**Recorrido interactivo — el costo de perder el contexto histórico:**
-
-```animacion
-ms13-adr-c4
-```
-
-```bash
-git log --oneline -- docs/adr
-```
-
-```salida
-25e9120 (HEAD -> main) docs(adr): ADR-0002 reemplaza a ADR-0001
-7d1fa84 docs(adr): ADR-0001 database-per-service
-```
-
-#### Comprueba que funciona
-
-1. Revisa que ningún Pull Request reescribe el Contexto o la Decisión de un ADR ya aceptado; solo se permite cambiar el Estado.
-2. Añade a tu plantilla de Pull Request la pregunta «¿esta decisión necesita un ADR nuevo?».
-3. **Si no ves eso:** agrega esa casilla a `.github/pull_request_template.md`.
-
-**Rompe y comprueba (2 min — aprende provocando el fallo):**
-
-1. **Predice:** si borras `docs/adr/0001-database-per-service.md` y haces commit, ¿qué verás en `git log -- docs/adr` y qué información se perdió realmente?
-2. **Comprueba:** Git conserva el borrado en el historial, pero el archivo ya no está en la rama actual y quien clone el proyecto no verá la decisión original; restáuralo con `git checkout HEAD~1 -- docs/adr/0001-database-per-service.md`.
-
-**Para ir más allá:** consulta el artículo original de [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).
+**Para ir más allá:** el artículo que propuso los [ADR](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: ms14-adr
-pregunta: ¿Qué es un ADR (Architecture Decision Record)?
+pregunta: Una decisión aceptada ya no vale. ¿Qué haces?
 opciones:
-- Un diagrama de base de datos
-- [x] Un documento corto que registra una decisión de arquitectura, su contexto y sus consecuencias
-- Una prueba automática
-- Un endpoint
-pista: Deja por escrito POR QUÉ se decidió algo.
-paso: Las decisiones se olvidan y se cuestionan después.
-paso: Un ADR las registra con contexto y consecuencias, versionado en Git.
+- Reescribes el ADR para que diga lo nuevo
+- [x] Escribes un ADR nuevo y marcas el anterior como reemplazado
+- Borras el ADR viejo
+- No documentas nada, el código ya lo dice
+pista: Piensa en lo que pasó con config-server.
+paso: El ADR viejo explica por qué se decidió así en su momento.
+paso: El nuevo explica el cambio y a cuál reemplaza.
 ```
 
 ```practica
 id: ms14-c4
-pregunta: El modelo C4 sirve para...
+pregunta: ¿Qué muestra el nivel 2 (contenedores) del modelo C4?
 opciones:
-- Cifrar servicios
-- [x] Diagramar la arquitectura en niveles (Contexto, Contenedores, Componentes, Código)
-- Medir latencia
-- Desplegar
-pista: Son 4 niveles de zoom, de lo general a lo detallado.
-paso: Un solo diagrama no sirve para todas las audiencias.
-paso: C4 ofrece 4 niveles de detalle según quién lo lea.
+- Las clases de cada servicio
+- [x] Los programas y bases de datos que se ejecutan y cómo se comunican
+- Solo el sistema y sus usuarios
+- El historial de commits
+pista: Es un nivel más de acercamiento que el contexto.
+paso: El nivel 1 muestra el sistema como una sola caja.
+paso: El nivel 2 la abre en sus piezas ejecutables.
 ```

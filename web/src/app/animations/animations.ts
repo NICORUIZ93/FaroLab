@@ -96,7 +96,8 @@ import { MS10_DONDE_ESTAMOS, MS10_TABLA, MS10_TRANSACCION, MS10_ENTREGA, MS10_PA
 import { MS11_DONDE_ESTAMOS, MS11_RESERVAS, MS11_ORQUESTADOR, MS11_COMPENSA, MS11_AISLAMIENTO, MS11_TIMEOUT } from './codigo-vivo/microservicios-11';
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { MS12_ROTO, MS12_EXPAND, MS12_MIGRATE, MS12_VENENOSO, MS12_REPROCESO, MS12_ANTES } from './codigo-vivo/microservicios-contratos';
-import { MS13_ADR_C4, MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
+import { MS14_ADR_INICIO, MS14_ADR_ESTRUCTURA, MS14_ADR_REEMPLAZO, MS14_ADR_C4, MS14_ADR_HISTORIAL, MS14_ADR_ERROR } from './codigo-vivo/microservicios-adr';
+import { MS13_ARCHUNIT, MS13_FINOPS } from './codigo-vivo/microservicios-13';
 import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
 import { MS18_COBRO_IDEMPOTENTE, MS18_WEBHOOK_FIRMADO, MS18_CONCILIACION } from './codigo-vivo/microservicios-18';
@@ -975,7 +976,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms12-variables': { title: ANIMATION_TITLES['ms12-variables'], component: CodigoVivoComponent, inputs: { config: MS12_VARIABLES } },
   'ms12-healthcheck': { title: ANIMATION_TITLES['ms12-healthcheck'], component: CodigoVivoComponent, inputs: { config: MS12_HEALTHCHECK } },
   'ms12-error-base': { title: ANIMATION_TITLES['ms12-error-base'], component: CodigoVivoComponent, inputs: { config: MS12_ERROR_BASE } },
-  'ms13-adr-c4': { title: ANIMATION_TITLES['ms13-adr-c4'], component: CodigoVivoComponent, inputs: { config: MS13_ADR_C4 } },
+  'ms14-adr-inicio': { title: ANIMATION_TITLES['ms14-adr-inicio'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_INICIO } },
+  'ms14-adr-estructura': { title: ANIMATION_TITLES['ms14-adr-estructura'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_ESTRUCTURA } },
+  'ms14-adr-reemplazo': { title: ANIMATION_TITLES['ms14-adr-reemplazo'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_REEMPLAZO } },
+  'ms14-adr-c4': { title: ANIMATION_TITLES['ms14-adr-c4'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_C4 } },
+  'ms14-adr-historial': { title: ANIMATION_TITLES['ms14-adr-historial'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_HISTORIAL } },
+  'ms14-adr-error': { title: ANIMATION_TITLES['ms14-adr-error'], component: CodigoVivoComponent, inputs: { config: MS14_ADR_ERROR } },
   'ms13-archunit': { title: ANIMATION_TITLES['ms13-archunit'], component: CodigoVivoComponent, inputs: { config: MS13_ARCHUNIT } },
   'ms13-finops': { title: ANIMATION_TITLES['ms13-finops'], component: CodigoVivoComponent, inputs: { config: MS13_FINOPS } },
   'ms14-antipatrones': { title: ANIMATION_TITLES['ms14-antipatrones'], component: CodigoVivoComponent, inputs: { config: MS14_ANTIPATRONES } },

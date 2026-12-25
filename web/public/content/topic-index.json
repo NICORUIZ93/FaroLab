@@ -8089,20 +8089,20 @@
         "fragment": "tema-2-anatomia-de-un-adr-y-regla-de-inmutabilidad"
       },
       {
-        "title": "Reemplazar una decisión: ADR-0002 y estado Superseded",
-        "fragment": "tema-3-reemplazar-una-decision-adr-0002-y-estado-superseded"
+        "title": "Reemplazar una decisión: el ADR nuevo y el estado reemplazado",
+        "fragment": "tema-3-reemplazar-una-decision-el-adr-nuevo-y-el-estado-reemplazado"
       },
       {
         "title": "Diagramas C4 como código con Mermaid",
         "fragment": "tema-4-diagramas-c4-como-codigo-con-mermaid"
       },
       {
-        "title": "Prueba en caliente: git log y verificación de la carpeta docs/adr",
-        "fragment": "tema-5-prueba-en-caliente-git-log-y-verificacion-de-la-carpeta-docs-adr"
+        "title": "El historial: quién decidió qué y cuándo",
+        "fragment": "tema-5-el-historial-quien-decidio-que-y-cuando"
       },
       {
-        "title": "El error más común: editar ADRs aceptados o mantener diagramas fuera de Git",
-        "fragment": "tema-6-el-error-mas-comun-editar-adrs-aceptados-o-mantener-diagramas-fuera-de-git"
+        "title": "El error más común: reescribir o borrar un ADR aceptado",
+        "fragment": "tema-6-el-error-mas-comun-reescribir-o-borrar-un-adr-aceptado"
       }
     ],
     "15": [
