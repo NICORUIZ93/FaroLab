@@ -1,0 +1,30 @@
+{
+  "name": "pedidos-outbox",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres-pedidos",
+    "database.port": "5432",
+    "database.user": "pedidos",
+    "database.password": "pedidos",
+    "database.dbname": "pedidos",
+    "topic.prefix": "reparto",
+    "slot.name": "debezium_pedidos",
+    "publication.autocreate.mode": "filtered",
+    "table.include.list": "public.outbox_events",
+    "tombstones.on.delete": "false",
+
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+    "transforms.outbox.route.by.field": "aggregate_type",
+    "transforms.outbox.route.topic.replacement": "pedidos",
+    "transforms.outbox.table.field.event.key": "aggregate_id",
+    "transforms.outbox.table.fields.additional.placement": "event_type:header:__TypeId__",
+    "transforms.outbox.table.expand.json.payload": "true",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "header.converter": "org.apache.kafka.connect.storage.StringConverter"
+  }
+}

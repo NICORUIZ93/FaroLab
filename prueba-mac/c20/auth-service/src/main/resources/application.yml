@@ -1,0 +1,33 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: auth-service
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          # Cada cliente hace de un usuario distinto: su nombre llega en el claim sub
+          ana:
+            registration:
+              client-id: ana
+              client-secret: "{noop}clave-ana"
+              client-authentication-methods: client_secret_basic
+              authorization-grant-types: client_credentials
+              scopes: pedidos:read,pedidos:write
+          luis:
+            registration:
+              client-id: luis
+              client-secret: "{noop}clave-luis"
+              client-authentication-methods: client_secret_basic
+              authorization-grant-types: client_credentials
+              scopes: pedidos:read,pedidos:write
+          consulta:
+            registration:
+              client-id: consulta
+              client-secret: "{noop}clave-consulta"
+              client-authentication-methods: client_secret_basic
+              authorization-grant-types: client_credentials
+              scopes: pedidos:read

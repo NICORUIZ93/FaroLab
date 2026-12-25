@@ -1,0 +1,249 @@
+services:
+  prometheus:
+    image: 'prom/prometheus:v3.17.0'
+    volumes:
+      - './prometheus.yml:/etc/prometheus/prometheus.yml:ro'
+      - './alertas.yml:/etc/prometheus/alertas.yml:ro'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'   # para que el contenedor alcance tus servicios
+    ports:
+      - '9090:9090'
+  jaeger:
+    image: 'jaegertracing/jaeger:2.11.0'
+    ports:
+      - '16686:16686'   # interfaz web y API de consulta
+      - '4318:4318'     # aquí envían las trazas los servicios (OTLP)
+  postgres-pedidos:
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'pedidos', '-d', 'pedidos']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    image: 'postgres:17-alpine'
+    # logical: el WAL guarda lo suficiente para reconstruir cada fila insertada
+    command: ['postgres', '-c', 'wal_level=logical']
+    environment:
+      - 'POSTGRES_DB=pedidos'
+      - 'POSTGRES_USER=pedidos'
+      - 'POSTGRES_PASSWORD=pedidos'
+    ports:
+      - '5433:5432'
+  postgres-pagos:
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'pagos', '-d', 'pagos']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=pagos'
+      - 'POSTGRES_USER=pagos'
+      - 'POSTGRES_PASSWORD=pagos'
+    ports:
+      - '5435:5432'
+  postgres-conductores:
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'conductores', '-d', 'conductores']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=conductores'
+      - 'POSTGRES_USER=conductores'
+      - 'POSTGRES_PASSWORD=conductores'
+    ports:
+      - '5434:5432'
+  kafka:
+    healthcheck:
+      test: ['CMD', 'bash', '-c', '</dev/tcp/localhost/19092']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    image: 'apache/kafka:4.1.1'
+    ports:
+      - '9092:9092'
+    environment:
+      # Dos puertas: localhost:9092 para tus servicios y kafka:19092 para otros contenedores
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: HOST://:9092,INTERNO://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,INTERNO://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNO:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNO
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+  connect:
+    healthcheck:
+      test: ['CMD', 'curl', '-sf', 'http://localhost:8083/connectors']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    # Kafka Connect con los conectores de Debezium ya instalados
+    image: 'quay.io/debezium/connect:3.3.1.Final'
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres-pedidos:
+        condition: service_healthy
+    ports:
+      - '8085:8083'     # API REST para crear y consultar conectores
+    environment:
+      BOOTSTRAP_SERVERS: kafka:19092
+      GROUP_ID: reparto-connect
+      CONFIG_STORAGE_TOPIC: connect-configs
+      OFFSET_STORAGE_TOPIC: connect-offsets
+      STATUS_STORAGE_TOPIC: connect-status
+  redis:
+    # Almacén en memoria compartido para sincronizar tokens de rate limit entre réplicas
+    image: 'redis:8-alpine'
+    ports:
+      - '6379:6379'
+  auth-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '9000']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./auth-service
+    image: 'reparto/auth-service:0.0.1'
+    ports:
+      - '9000:9000'
+  eureka-server:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8761']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./eureka-server
+    image: 'reparto/eureka-server:0.0.1'
+    ports:
+      - '8761:8761'
+  conductores-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8082']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./conductores-service
+    image: 'reparto/conductores-service:0.0.1'
+    ports:
+      - '8082:8082'
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-conductores:5432/conductores
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      postgres-conductores:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+  pedidos-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8081']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./pedidos-service
+    image: 'reparto/pedidos-service:0.0.1'
+    ports:
+      - '8081:8081'
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pedidos:5432/pedidos
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SPRING_HTTP_SERVICECLIENT_CONDUCTORES_BASE_URL: http://conductores-service:8082
+      SPRING_HTTP_SERVICECLIENT_PAGOS_BASE_URL: http://pagos-service:8084
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://auth-service:9000/oauth2/jwks
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      postgres-pedidos:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+  pagos-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8084']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./pagos-service
+    image: 'reparto/pagos-service:0.0.1'
+    ports:
+      - '8084:8084'
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pagos:5432/pagos
+      PASARELA_URL: http://pasarela:8099
+    depends_on:
+      postgres-pagos:
+        condition: service_healthy
+      pasarela:
+        condition: service_started
+  notificaciones-service:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8083']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./notificaciones-service
+    image: 'reparto/notificaciones-service:0.0.1'
+    ports:
+      - '8083:8083'
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+    depends_on:
+      kafka:
+        condition: service_healthy
+  gateway:
+    healthcheck:
+      test: ['CMD', 'nc', '-z', 'localhost', '8080']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    build: ./gateway
+    image: 'reparto/gateway:0.0.1'
+    ports:
+      - '8080:8080'
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      redis:
+        condition: service_started
+      eureka-server:
+        condition: service_healthy
+      registrar-conector:
+        condition: service_completed_successfully
+  pasarela:
+    image: 'python:3.14-alpine'
+    command: ['python3', '/pasarela.py']
+    environment:
+      ESCUCHA: 0.0.0.0
+      AVISOS_URL: http://pagos-service:8084/avisos/pasarela
+      FORMATO: '2'
+    ports:
+      - '8099:8099'
+    volumes:
+      - './pasarela.py:/pasarela.py:ro'
+  registrar-conector:
+    # Corre una vez: espera a Connect y a las tablas de pedidos, registra el conector y termina
+    image: 'curlimages/curl:8.24.0'
+    command: ['-sS', '-o', '/dev/null', '-w', 'conector: %{http_code}\n', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', '@/pedidos-outbox.json', 'http://connect:8083/connectors']
+    volumes:
+      - './pedidos-outbox.json:/pedidos-outbox.json:ro'
+    depends_on:
+      connect:
+        condition: service_healthy
+      pedidos-service:
+        condition: service_healthy

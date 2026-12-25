@@ -1,0 +1,31 @@
+name: Prueba en macOS
+on:
+  push:
+    branches: [prueba-mac]
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '25' }
+      - name: Docker (colima)
+        run: |
+          brew install colima docker docker-compose docker-buildx
+          mkdir -p ~/.docker/cli-plugins
+          for p in docker-compose docker-buildx; do ln -sfn "$(brew --prefix)/opt/$p/bin/$p" ~/.docker/cli-plugins/$p; done
+          colima start --cpu 4 --memory 11 --disk 60
+          docker version; sw_vers; zsh --version; /bin/bash --version | head -1
+      - name: Capítulos 18 a 21, tal como se publican
+        run: |
+          export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+          export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+          export COMPOSE_PROJECT_NAME=reparto-ms
+          M="$PWD/web/public/content/spring-microservices"; R="$PWD/prueba-mac"
+          for n in 18 19 20 21; do
+            echo "################ CAPITULO $n"
+            python3 "$R/bloques.py" "$M/modulo-$n.md" > /tmp/cap$n.zsh
+            (cd "$R/c$n" && chmod +x gradlew && zsh -f -i < /tmp/cap$n.zsh 2>&1) || true
+            (cd "$R/c$n" && COMPOSE_FILE=$(ls compose.yaml compose.prod.yaml 2>/dev/null | paste -sd: -) docker compose down -v >/dev/null 2>&1) || true
+          done

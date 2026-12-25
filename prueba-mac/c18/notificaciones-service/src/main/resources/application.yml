@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: notificaciones-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: earliest
+      # Envuelve al deserializador: un mensaje ilegible llega como error, no como bucle
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        # Mapea explícitamente los alias seguros para destrabar el consumo del offset atascado
+        spring.json.type.mapping: pedidoCreado:co.reparto.notificaciones.evento.PedidoCreado,pedidoEntregado:co.reparto.notificaciones.evento.PedidoEntregado
+        # Conserva la cabecera __TypeId__: sin ella no se podría releer desde el tópico de errores
+        spring.json.remove.type.headers: false
+
+server:
+  port: 8083

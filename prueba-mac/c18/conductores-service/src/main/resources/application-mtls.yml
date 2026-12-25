@@ -1,0 +1,16 @@
+server:
+  ssl:
+    bundle: interno
+    client-auth: need          # sin certificado de cliente no hay conversación
+
+spring:
+  ssl:
+    bundle:
+      pem:
+        interno:
+          reload-on-update: true   # al cambiar los archivos, se recargan sin reiniciar
+          keystore:
+            certificate: file:../certs/conductores.crt
+            private-key: file:../certs/conductores.key
+          truststore:
+            certificate: file:../certs/ca.crt

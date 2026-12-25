@@ -1,0 +1,73 @@
+logging:
+  structured:
+    format:
+      console: ecs   # cada línea de log pasa a ser un objeto JSON
+    ecs:
+      service:
+        version: '1.0.0'
+
+spring:
+  application:
+    name: gateway
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cloud:
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - AddResponseHeader=X-Reparto-Gateway, reparto-ms
+          routes:
+            - id: pedidos
+              uri: lb://pedidos-service
+              predicates:
+                - Path=/api/pedidos/**
+              filters:
+                - StripPrefix=1
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 1
+                    redis-rate-limiter.burstCapacity: 3
+                    key-resolver: "#{@porDireccionIp}"
+            - id: conductores-lectura
+              uri: lb://conductores-service
+              predicates:
+                - Path=/api/conductores/**
+                - Method=GET
+              filters:
+                - StripPrefix=1
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true   # publica los "cubos" con los que se calcula el p95
+  observations:
+    enable:
+      spring.security: false   # sin esto, cada petición trae 5 spans internos de seguridad
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  otlp:
+    metrics:
+      export:
+        enabled: false

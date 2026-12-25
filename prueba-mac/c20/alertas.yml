@@ -1,0 +1,16 @@
+groups:
+  - name: reparto-slo
+    rules:
+      # SLO: el 99,9 % de las peticiones a pedidos no fallan por culpa del servidor.
+      # Quemar el presupuesto 14,4 veces más rápido = más del 1,44 % de errores.
+      - alert: PedidosQuemaPresupuesto
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="pedidos-service", uri=~"/pedidos.*", status=~"5.."}[1m]))
+          /
+          sum(rate(http_server_requests_seconds_count{job="pedidos-service", uri=~"/pedidos.*"}[1m]))
+          > (14.4 * 0.001)
+        for: 30s        # tiene que seguir así 30 s; un pico suelto no despierta a nadie
+        labels:
+          severity: page
+        annotations:
+          summary: "pedidos-service está fallando {{ $value | humanizePercentage }} de las peticiones"

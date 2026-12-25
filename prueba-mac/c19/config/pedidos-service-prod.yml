@@ -1,0 +1,7 @@
+info:
+  entorno: produccion
+
+# Reduce ruido de logs en producción sobrescribiendo la configuración base sin tocar el JAR
+logging:
+  level:
+    co.reparto: WARN

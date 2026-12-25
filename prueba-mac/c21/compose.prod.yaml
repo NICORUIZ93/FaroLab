@@ -1,0 +1,47 @@
+# Encima de compose.yaml:  export COMPOSE_FILE=compose.yaml:compose.prod.yaml
+x-interno: &interno
+  ports: !reset []          # sin puerta hacia tu máquina
+  restart: unless-stopped   # si el proceso muere, Docker lo levanta
+
+services:
+  postgres-pedidos: *interno
+  postgres-pagos: *interno
+  postgres-conductores: *interno
+  kafka: *interno
+  connect:
+    <<: *interno
+    depends_on: {crear-topicos: {condition: service_completed_successfully}}
+  redis: *interno
+  eureka-server: *interno
+  conductores-service: *interno
+  pedidos-service:
+    <<: *interno
+    depends_on: {crear-topicos: {condition: service_completed_successfully}}
+  pagos-service: *interno
+  notificaciones-service:
+    <<: *interno
+    depends_on: {crear-topicos: {condition: service_completed_successfully}}
+  pasarela: *interno
+
+  # Las dos únicas puertas de los clientes, y solo desde esta máquina
+  gateway:
+    ports: !override ['127.0.0.1:8080:8080']
+    restart: unless-stopped
+  auth-service:
+    ports: !override ['127.0.0.1:9000:9000']
+    restart: unless-stopped
+
+  # Paneles para quien opera, no para clientes
+  prometheus:
+    ports: !override ['127.0.0.1:9090:9090']
+    volumes:   # sin puertos abiertos, se raspa por la red interna
+      - './prometheus.prod.yml:/etc/prometheus/prometheus.yml:ro'
+  jaeger:
+    ports: !override ['127.0.0.1:16686:16686']
+
+  # El canal "pedidos" nace con sus 3 particiones ANTES de que alguien lo escuche
+  crear-topicos:
+    image: 'apache/kafka:4.1.1'
+    command: ['/opt/kafka/bin/kafka-topics.sh', '--bootstrap-server', 'kafka:19092',
+              '--create', '--if-not-exists', '--topic', 'pedidos', '--partitions', '3']
+    depends_on: {kafka: {condition: service_healthy}}

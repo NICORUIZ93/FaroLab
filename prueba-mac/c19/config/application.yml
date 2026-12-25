@@ -1,0 +1,13 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expone /actuator/info globalmente sin duplicarlo en cada microservicio
+        include: health,info
+  info:
+    env:
+      enabled: true
+
+# Bloque compartido por todos los servicios que consultan este Config Server
+info:
+  sistema: reparto-ms

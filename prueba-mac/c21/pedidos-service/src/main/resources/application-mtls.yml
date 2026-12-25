@@ -1,0 +1,16 @@
+spring:
+  ssl:
+    bundle:
+      pem:
+        interno:
+          keystore:
+            certificate: file:../certs/pedidos.crt
+            private-key: file:../certs/pedidos.key
+          truststore:
+            certificate: file:../certs/ca.crt
+  http:
+    serviceclient:
+      conductores:
+        base-url: https://localhost:8082
+        ssl:
+          bundle: interno

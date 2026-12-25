@@ -1,0 +1,116 @@
+logging:
+  structured:
+    format:
+      console: ecs   # cada línea de log pasa a ser un objeto JSON
+    ecs:
+      service:
+        version: '1.0.0'
+
+spring:
+  application:
+    name: pedidos-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: false   # sin el circuito automático de Spring Cloud: aquí los pones tú, con anotaciones
+  datasource:
+    url: jdbc:postgresql://localhost:5433/pedidos
+    username: pedidos
+    password: pedidos
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+  http:
+    serviceclient:
+      pagos:
+        base-url: http://localhost:8084
+        connect-timeout: 1s
+        read-timeout: 5s   # más largo que el de pagos hacia la pasarela (3 s)
+      conductores:
+        base-url: http://localhost:8082
+        connect-timeout: 1s
+        read-timeout: 5s   # holgado a propósito: el límite de 1 s lo pone TimeLimiter en el tema 5
+  kafka:
+    bootstrap-servers: localhost:9092
+
+server:
+  port: 8081
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      conductores:
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        register-health-indicator: true
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
+          - io.github.resilience4j.bulkhead.BulkheadFullException
+  retry:
+    instances:
+      conductores:
+        max-attempts: 4
+        wait-duration: 500ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+  timelimiter:
+    instances:
+      conductores:
+        timeout-duration: 1s
+        cancel-running-future: true
+  bulkhead:
+    instances:
+      conductores:
+        max-concurrent-calls: 2
+        max-wait-duration: 0
+
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true   # publica los "cubos" con los que se calcula el p95
+  observations:
+    enable:
+      spring.security: false   # sin esto, cada petición trae 5 spans internos de seguridad
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,circuitbreakerevents,retries,retryevents,prometheus
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

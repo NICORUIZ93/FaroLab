@@ -1,0 +1,27 @@
+server:
+  port: 8084
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+pasarela:
+  url: http://localhost:8099
+  # Solo de práctica. En producción llega por PASARELA_SECRETO_AVISOS
+  secreto-avisos: secreto-de-practica
+spring:
+  http:
+    clients:
+      connect-timeout: 1s
+      read-timeout: 3s
+  application:
+    name: pagos-service
+  datasource:
+    url: jdbc:postgresql://localhost:5435/pagos
+    username: pagos
+    password: pagos
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: pagos
+      auto-offset-reset: earliest

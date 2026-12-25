@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: config-server
+  profiles:
+    # Modo native lee archivos locales en vez de exigir un repositorio Git remoto
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:./config
+
+server:
+  # Puerto estándar de Spring Cloud Config Server para que los clientes lo ubiquen
+  port: 8888
