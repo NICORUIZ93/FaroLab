@@ -97,7 +97,7 @@ import { MS11_DONDE_ESTAMOS, MS11_RESERVAS, MS11_ORQUESTADOR, MS11_COMPENSA, MS1
 import { MS12_COMPOSE, MS12_DONDE_ESTAMOS, MS12_ERROR_BASE, MS12_HEALTHCHECK, MS12_IMAGEN, MS12_VARIABLES } from './codigo-vivo/microservicios-12';
 import { MS12_ROTO, MS12_EXPAND, MS12_MIGRATE, MS12_VENENOSO, MS12_REPROCESO, MS12_ANTES } from './codigo-vivo/microservicios-contratos';
 import { MS14_ADR_INICIO, MS14_ADR_ESTRUCTURA, MS14_ADR_REEMPLAZO, MS14_ADR_C4, MS14_ADR_HISTORIAL, MS14_ADR_ERROR } from './codigo-vivo/microservicios-adr';
-import { MS13_FINOPS } from './codigo-vivo/microservicios-13';
+import { MS16_INICIO, MS16_HEAP, MS16_CARGA, MS16_LIMITE, MS16_TAIL, MS16_ERROR } from './codigo-vivo/microservicios-finops';
 import { MS15_INICIO, MS15_REGLA, MS15_CICLOS, MS15_REGLAS, MS15_CI, MS15_ERROR } from './codigo-vivo/microservicios-arch';
 import { MS14_ANTIPATRONES, MS14_COEXISTENCIA_CDC, MS14_STRANGLER_FIG } from './codigo-vivo/microservicios-14';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
@@ -989,7 +989,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms15-arch-reglas': { title: ANIMATION_TITLES['ms15-arch-reglas'], component: CodigoVivoComponent, inputs: { config: MS15_REGLAS } },
   'ms15-arch-ci': { title: ANIMATION_TITLES['ms15-arch-ci'], component: CodigoVivoComponent, inputs: { config: MS15_CI } },
   'ms15-arch-error': { title: ANIMATION_TITLES['ms15-arch-error'], component: CodigoVivoComponent, inputs: { config: MS15_ERROR } },
-  'ms13-finops': { title: ANIMATION_TITLES['ms13-finops'], component: CodigoVivoComponent, inputs: { config: MS13_FINOPS } },
+  'ms16-finops-inicio': { title: ANIMATION_TITLES['ms16-finops-inicio'], component: CodigoVivoComponent, inputs: { config: MS16_INICIO } },
+  'ms16-finops-heap': { title: ANIMATION_TITLES['ms16-finops-heap'], component: CodigoVivoComponent, inputs: { config: MS16_HEAP } },
+  'ms16-finops-carga': { title: ANIMATION_TITLES['ms16-finops-carga'], component: CodigoVivoComponent, inputs: { config: MS16_CARGA } },
+  'ms16-finops-limite': { title: ANIMATION_TITLES['ms16-finops-limite'], component: CodigoVivoComponent, inputs: { config: MS16_LIMITE } },
+  'ms16-finops-tail': { title: ANIMATION_TITLES['ms16-finops-tail'], component: CodigoVivoComponent, inputs: { config: MS16_TAIL } },
+  'ms16-finops-error': { title: ANIMATION_TITLES['ms16-finops-error'], component: CodigoVivoComponent, inputs: { config: MS16_ERROR } },
   'ms14-antipatrones': { title: ANIMATION_TITLES['ms14-antipatrones'], component: CodigoVivoComponent, inputs: { config: MS14_ANTIPATRONES } },
   'ms14-strangler-fig': { title: ANIMATION_TITLES['ms14-strangler-fig'], component: CodigoVivoComponent, inputs: { config: MS14_STRANGLER_FIG } },
   'ms14-coexistencia-cdc': { title: ANIMATION_TITLES['ms14-coexistencia-cdc'], component: CodigoVivoComponent, inputs: { config: MS14_COEXISTENCIA_CDC } },

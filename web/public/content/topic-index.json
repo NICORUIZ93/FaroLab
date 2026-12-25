@@ -8137,24 +8137,24 @@
         "fragment": "tema-1-donde-estamos"
       },
       {
-        "title": "Medir memoria real de la JVM en caliente con Actuator",
-        "fragment": "tema-2-medir-memoria-real-de-la-jvm-en-caliente-con-actuator"
+        "title": "Cuánto heap se reserva la JVM",
+        "fragment": "tema-2-cuanto-heap-se-reserva-la-jvm"
       },
       {
-        "title": "Right-Sizing en contenedores: -XX:MaxRAMPercentage y requests p95",
-        "fragment": "tema-3-right-sizing-en-contenedores-xx-maxrampercentage-y-requests-p95"
+        "title": "Prueba de carga: 1.000 usuarios a la vez",
+        "fragment": "tema-3-prueba-de-carga-1-000-usuarios-a-la-vez"
       },
       {
-        "title": "El Observability Tax: por qué probability: 1.0 arruina la factura",
-        "fragment": "tema-4-el-observability-tax-por-que-probability-1-0-arruina-la-factura"
+        "title": "El límite se decide con la carga, no en reposo",
+        "fragment": "tema-4-el-limite-se-decide-con-la-carga-no-en-reposo"
       },
       {
-        "title": "Tail Sampling en OpenTelemetry Collector (100 % errores, 5 % sanos)",
-        "fragment": "tema-5-tail-sampling-en-opentelemetry-collector-100-errores-5-sanos"
+        "title": "Guardar solo las trazas que sirven",
+        "fragment": "tema-5-guardar-solo-las-trazas-que-sirven"
       },
       {
-        "title": "El error más común: no alinear trazas al mismo Collector en Tail Sampling",
-        "fragment": "tema-6-el-error-mas-comun-no-alinear-trazas-al-mismo-collector-en-tail-sampling"
+        "title": "El error más común: muestrear en la aplicación",
+        "fragment": "tema-6-el-error-mas-comun-muestrear-en-la-aplicacion"
       }
     ],
     "17": [

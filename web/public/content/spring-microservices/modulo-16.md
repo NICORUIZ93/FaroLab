@@ -1,6 +1,6 @@
-# Módulo 16: FinOps en microservicios: Right-Sizing y Tail Sampling
+# Módulo 16: FinOps: memoria, pruebas de carga y costo de las trazas
 
-**Objetivo:** controlar los costes reales de cómputo y observabilidad de `reparto-ms` con prácticas **FinOps** en **Spring Boot 4.2** y **Java 25**: medir consumo real de heap y CPU en caliente vía Actuator, ajustar contenedores con `-XX:MaxRAMPercentage` (**Right-Sizing**) y recortar el **Observability Tax** usando **Tail Sampling** en el OpenTelemetry Collector.
+**Objetivo:** medir cuánto consume `reparto-ms`, ponerle a `pedidos-service` un límite de memoria que aguante 1.000 usuarios a la vez y guardar solo las trazas que sirven.
 
 **Vienes de:** [Módulo 15: Fitness Functions en CI con ArchUnit](/curso/spring-microservices/15).
 
@@ -12,273 +12,528 @@
 
 #### Explicación
 
-En un monolito pagas por una o dos instancias. Al dividir `reparto-ms` en `gateway`, `pedidos-service`, `conductores-service` y `pagos-service`, cualquier desperdicio se multiplica por cuatro y por cada réplica en Kubernetes.
+**FinOps** es decidir cuánto gastar en servidores mirando mediciones. En la nube se paga la memoria y la CPU que reservas, la uses o no.
 
-Las dos fugas silenciosas en la factura mensual de microservicios son pedir demasiada RAM/CPU sin medir (**sobre-aprovisionamiento**) y guardar el 100 % de las trazas de tráfico sano (**Observability Tax**). FinOps consiste en medir en producción y ajustar ambos con datos reales.
-
-#### Ejemplos
-
-**Recorrido interactivo — dónde se fuga el presupuesto y cómo contenerlo:**
-
-```animacion
-ms13-finops
-```
-
-**Entiende cada palanca FinOps antes de ajustar:**
-
-| Palanca | Problema que corrige | Riesgo si la ignoras |
-|---|---|---|
-| Medición en vivo (`jvm.memory.used`) | Revela cuánta RAM usa realmente el microservicio | Reservas `4 GiB` para un servicio que consume `180 MiB` |
-| `-XX:MaxRAMPercentage=75.0` | Alinea el heap máximo de la JVM al límite del contenedor | La JVM excede la memoria del pod y recibe `OOMKilled (137)` |
-| **Tail Sampling** en OTel Collector | Retiene 100 % de errores/lentos y solo 5 % de tráfico sano | Pagas por almacenar millones de trazas `200 OK` de `10 ms` |
-
-```bash
-./gradlew bootJar --no-daemon -q
-```
-
-```salida
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. Identifica cuántas réplicas corren de cada servicio en tu entorno y cuánta memoria reservan hoy.
-2. Verifica que `spring-boot-starter-actuator` está habilitado en tus servicios para medir consumo real antes de tocar límites.
-3. **Si no ves eso:** agrega `spring-boot-starter-actuator` en `build.gradle.kts`.
-
----
-
-### Tema 2: Medir memoria real de la JVM en caliente con Actuator · Experto · 25 min
-
-#### Explicación
-
-Antes de dimensionar contenedores no adivines: arranca el servicio con un techo conocido (`-Xmx256m`) y consulta en caliente los endpoints `/actuator/metrics/jvm.memory.used?tag=area:heap`, `jvm.memory.max?tag=area:heap` y `process.cpu.usage`.
-
-En nuestra prueba en vivo con `pedidos-service` limitado a `256 MiB`, el heap usado en reposo fue `28.3 MB` (`2.8379776E7` bytes) frente a un máximo de `268.4 MB` (`2.68435454E8` bytes). Eso te demuestra cuánto margen real tienes antes de pedir `2 GiB` innecesarios por réplica.
+Antes de cambiar nada se mide. `docker stats` muestra la memoria que ocupa cada contenedor ahora mismo. La columna del límite dice lo mismo en todos: la memoria entera de la máquina, o sea que ninguno tiene límite.
 
 #### Ejemplos
 
-**Recorrido interactivo — leer métricas reales de heap y CPU en vivo:**
-
 ```animacion
-ms13-finops
+ms16-finops-inicio
 ```
 
 ```bash
-# Terminal 1: arranca pedidos-service acotado a -Xmx256m con metrics expuesto
-java -Xmx256m -jar build/libs/reparto-ms-observabilidad-0.0.1-SNAPSHOT.jar \
-  --server.port=18095 --management.endpoints.web.exposure.include=health,metrics
-
-# Terminal 2: consulta memoria usada, máxima y uso de CPU en vivo
-curl -s 'http://127.0.0.1:18095/actuator/metrics/jvm.memory.used?tag=area:heap'
-curl -s 'http://127.0.0.1:18095/actuator/metrics/jvm.memory.max?tag=area:heap'
-curl -s http://127.0.0.1:18095/actuator/metrics/process.cpu.usage
+docker compose up -d --wait
+sleep 45
+docker stats --no-stream --format 'table {{.Name}}	{{.MemUsage}}' | sort
 ```
 
 ```salida
-{"availableTags":[{"tag":"application","values":["pedidos-service"]},{"tag":"id","values":["G1 Old Gen","G1 Survivor Space","G1 Eden Space"]}],"baseUnit":"bytes","description":"The amount of used memory","measurements":[{"statistic":"VALUE","value":2.8379776E7}],"name":"jvm.memory.used"}
-{"availableTags":[{"tag":"application","values":["pedidos-service"]},{"tag":"id","values":["G1 Old Gen","G1 Survivor Space","G1 Eden Space"]}],"baseUnit":"bytes","description":"The maximum amount of memory in bytes that can be used for memory management","measurements":[{"statistic":"VALUE","value":2.68435454E8}],"name":"jvm.memory.max"}
-{"availableTags":[{"tag":"application","values":["pedidos-service"]}],"description":"The \"recent cpu usage\" for the Java Virtual Machine process","measurements":[{"statistic":"VALUE","value":0.0}],"name":"process.cpu.usage"}
+NAME                                  MEM USAGE / LIMIT
+reparto-ms-auth-service-1             152.4MiB / 7.835GiB
+reparto-ms-conductores-service-1      310.2MiB / 7.835GiB
+reparto-ms-connect-1                  953.6MiB / 7.835GiB
+reparto-ms-eureka-server-1            226.1MiB / 7.835GiB
+reparto-ms-gateway-1                  254.6MiB / 7.835GiB
+reparto-ms-jaeger-1                   10.66MiB / 7.835GiB
+reparto-ms-kafka-1                    332.5MiB / 7.835GiB
+reparto-ms-notificaciones-service-1   175.7MiB / 7.835GiB
+reparto-ms-pagos-service-1            176.2MiB / 7.835GiB
+reparto-ms-pasarela-1                 12.36MiB / 7.835GiB
+reparto-ms-pedidos-service-1          373.7MiB / 7.835GiB
+reparto-ms-postgres-conductores-1     53.63MiB / 7.835GiB
+reparto-ms-postgres-pagos-1           52.16MiB / 7.835GiB
+reparto-ms-postgres-pedidos-1         60.34MiB / 7.835GiB
+reparto-ms-prometheus-1               38.66MiB / 7.835GiB
+reparto-ms-redis-1                    5.707MiB / 7.835GiB
 ```
+
+En total son unos 3,1 GiB en reposo, en una máquina de 8 GiB. Tus cifras serán distintas.
 
 #### Comprueba que funciona
 
-1. Arranca el `.jar` con `-Xmx256m` y consulta `jvm.memory.used?tag=area:heap` entre comillas simples en `zsh`. **Debes ver:** la lectura en bytes (`~28 MB`) y el techo (`~268 MB`).
-2. Repite la lectura después de enviar tráfico con `ab` o `curl` en bucle para observar el pico real bajo carga, no solo en reposo.
-3. **Si no ves eso:** en `zsh` recuerda envolver la URL con `?` entre comillas simples para evitar el error `no matches found`.
+1. Salen 16 contenedores. `registrar-conector` no aparece porque ya terminó.
+2. El límite de cada línea es la memoria de tu máquina o de Docker.
+
+**Si no ves eso:** con menos de 16 líneas, mira `docker compose ps -a` y los logs del que haya salido. En Docker Desktop asigna al menos 6 GB de memoria.
 
 ---
 
-### Tema 3: Right-Sizing en contenedores: `-XX:MaxRAMPercentage` y requests p95 · Experto · 20 min
+### Tema 2: Cuánto heap se reserva la JVM · Experto · 20 min
 
 #### Explicación
 
-En Docker o Kubernetes, fijar `-Xmx` fijo ignora si aumentas la memoria del contenedor más adelante, mientras que dejarlo sin techo hace que la JVM asuma la memoria del host entero. Usando **`-XX:MaxRAMPercentage=75.0`**, reservas el `75 %` del contenedor para el heap y dejas el `25 %` libre para *metaspace*, hilos y *off-heap* de Netty.
+El **heap** es la memoria donde Java guarda los objetos. Si no le dices nada, la JVM se permite llegar a un cuarto de la memoria que ve. Sin límite, ve la máquina entera: casi 2 GiB por servicio, y aquí hay varios.
 
-Para los `resources` del contenedor, dimensiona `requests` según el consumo **p95** real (por ejemplo `cpu: "250m"`, `memory: "512Mi"`) en lugar de pedir `4000m` y `4Gi` por costumbre.
+Con un límite en el contenedor, la JVM calcula ese cuarto sobre el límite. `-XX:MaxRAMPercentage` cambia la proporción. Además, en contenedores pequeños elige sola un recolector de basura más simple, `SerialGC`.
 
 #### Ejemplos
 
-**Recorrido interactivo — ajustar JVM y límites de contenedor al consumo real:**
-
 ```animacion
-ms13-finops
+ms16-finops-heap
 ```
 
-**Archivo — variables de arranque y límites FinOps (`compose-finops.yaml`)**
+**Archivo — `memoria.sh`**
+
+```bash
+# heap que usa pedidos-service ahora y el techo que la JVM se ha puesto
+curl -s localhost:8081/actuator/prometheus | awk '
+  /^jvm_memory_used_bytes\{area="heap"/ { u += $NF }
+  /^jvm_memory_max_bytes\{area="heap"/  { if ($NF > 0) m += $NF }
+  END { printf "heap usado %.0f MiB de %.0f MiB\n", u/1048576, m/1048576 }'
+docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep pedidos-service
+```
+
+```bash
+bash memoria.sh
+```
+
+```salida
+heap usado 120 MiB de 2006 MiB
+reparto-ms-pedidos-service-1 386.8MiB / 7.835GiB
+```
+
+Ahora con un límite. Este archivo se suma al `compose.yaml` sin modificarlo:
+
+**Archivo — `compose.finops.yaml`**
 
 ```yaml
 services:
   pedidos-service:
-    image: reparto-ms/pedidos:latest
+    mem_limit: 768m
     environment:
-      # Reserva margen del 25% para metaspace, stacks de hilos y buffers fuera del heap
-      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"
-    deploy:
-      resources:
-        limits:
-          # Tope estricto FinOps que evita consumo descontrolado y OOM en el nodo host
-          memory: 512M
-          cpus: "0.50"
+      JAVA_TOOL_OPTIONS: ""
 ```
 
 ```bash
-docker compose -f compose-finops.yaml config --services
+docker compose -f compose.yaml -f compose.finops.yaml up -d --wait pedidos-service
+sleep 30
+bash memoria.sh
 ```
 
 ```salida
-pedidos-service
+heap usado 102 MiB de 186 MiB
+reparto-ms-pedidos-service-1 347.6MiB / 768MiB
+```
+
+Cambia la línea a `JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=60"` y repite:
+
+```bash
+docker compose -f compose.yaml -f compose.finops.yaml up -d --wait pedidos-service
+sleep 30
+bash memoria.sh
+```
+
+```salida
+heap usado 103 MiB de 447 MiB
+reparto-ms-pedidos-service-1 332.4MiB / 768MiB
+```
+
+En reposo parece sobrado: usa menos de la mitad del límite. El tema 4 muestra por qué eso engaña.
+
+#### Comprueba que funciona
+
+1. El máximo pasa de unos 2.000 MiB a unos 186 y luego a unos 447.
+2. El contenedor muestra `/ 768MiB`.
+
+**Si no ves eso:** si el máximo no cambia, comprueba que usaste los dos `-f`. Sin el segundo archivo no hay límite.
+
+---
+
+### Tema 3: Prueba de carga: 1.000 usuarios a la vez · Experto · 30 min
+
+#### Explicación
+
+Una **prueba de carga** simula muchos usuarios y mide tiempos y fallos. **k6** es una herramienta para eso: el guion se escribe en JavaScript. El objetivo se fija antes de medir: menos del 1 % de fallos y el 95 % de las respuestas en menos de 500 ms (eso es el **p95**).
+
+Aquí k6 corre en un contenedor dentro de la red de Compose, así que no hay que instalar nada.
+
+#### Ejemplos
+
+```animacion
+ms16-finops-carga
+```
+
+Deja el sistema sin límite (`docker compose up -d --wait`) y crea 300 pedidos para que la lista pese como en un día real:
+
+**Archivo — `pedidos.sh`**
+
+```bash
+# crea 300 pedidos para que la lista tenga un tamaño parecido al de un día de trabajo
+ANA=$(curl -s -u ana:clave-ana -d grant_type=client_credentials -d 'scope=pedidos:read pedidos:write' localhost:9000/oauth2/token |
+  python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+seq 300 | xargs -P10 -I{} curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $ANA" -H 'Content-Type: application/json' \
+  -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8081/pedidos | sort | uniq -c
+```
+
+```bash
+bash pedidos.sh
+```
+
+```salida
+    300 201
+```
+
+**Archivo — `carga.js`**
+
+```javascript
+import http from 'k6/http';
+import encoding from 'k6/encoding';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '20s', target: 1000 },   // sube hasta 1.000 usuarios
+    { duration: '40s', target: 1000 },   // los mantiene
+    { duration: '10s', target: 0 },      // y baja
+  ],
+  // El objetivo, escrito antes de medir
+  thresholds: { http_req_failed: ['rate<0.01'], http_req_duration: ['p(95)<500'] },
+};
+
+export function setup() {
+  // ana / clave-ana: el usuario de práctica del curso
+  const r = http.post('http://auth-service:9000/oauth2/token',
+    { grant_type: 'client_credentials', scope: 'pedidos:read' },
+    { headers: { Authorization: 'Basic ' + encoding.b64encode('ana:clave-ana') } });
+  return { token: r.json('access_token') };
+}
+
+export default function (datos) {
+  const r = http.get(__ENV.URL, { headers: { Authorization: `Bearer ${datos.token}` } });
+  check(r, { 'responde 200': (x) => x.status === 200 });
+  sleep(1);   // cada usuario espera un segundo antes de volver a pedir
+}
+```
+
+**Archivo — `carga.sh`**
+
+```bash
+# bash carga.sh http://pedidos-service:8081/pedidos
+docker run --rm -i --network reparto-ms_default -e URL="$1" grafana/k6:2.4.0 run --quiet - < carga.js
+```
+
+Primero por el gateway:
+
+```bash
+bash carga.sh http://gateway:8080/api/pedidos
+```
+
+```salida
+  http_req_duration ✓ p(95)=30.65ms
+  http_req_failed   ✗ rate=99.86%
+```
+
+Es rápido porque casi todo se rechaza con `429`: el limitador del capítulo 7 deja pasar una petición por segundo y por dirección IP, y toda la carga sale de una sola. Para medir el servicio se le llama directo:
+
+```bash
+bash carga.sh http://pedidos-service:8081/pedidos
+```
+
+```salida
+  http_req_duration ✗ p(95)=1.73s
+  http_req_failed   ✓ rate=0.00%
+```
+
+Repítelo: la JVM ya está caliente y baja a `p(95)=737.66ms`, pero sigue fuera del objetivo. Ahora pide un solo pedido:
+
+```bash
+bash carga.sh http://pedidos-service:8081/pedidos/1
+```
+
+```salida
+  http_req_duration ✓ p(95)=69.82ms
+  http_req_failed   ✓ rate=0.00%
+```
+
+Con los mismos usuarios, un pedido cumple y la lista no. `GET /pedidos` devuelve los 300 pedidos en cada llamada, sin paginar. Ahí está el primer cuello de botella.
+
+#### Comprueba que funciona
+
+1. k6 termina con código 99 cuando no se cumple un objetivo.
+2. El pedido individual es claramente más rápido que la lista. Las cifras exactas dependen de tu máquina: aquí k6 compite por 2 núcleos con el sistema.
+
+**Si no ves eso:** un `lookup pedidos-service: no such host` indica que tu red se llama distinto; míralo con `docker network ls` y corrige `carga.sh`.
+
+---
+
+### Tema 4: El límite se decide con la carga, no en reposo · Experto · 25 min
+
+#### Explicación
+
+Si el proceso pide más memoria de la que permite el contenedor, Linux lo mata. Se llama **OOM kill** y el contenedor termina con código 137. No hay excepción de Java ni mensaje en el log.
+
+El heap es solo una parte. Cada hilo, las clases y los búferes viven fuera de él, y con 1.000 usuarios hay muchos más hilos trabajando. Por eso el límite debe salir del pico medido bajo carga, con margen.
+
+#### Ejemplos
+
+```animacion
+ms16-finops-limite
+```
+
+Con `mem_limit: 768m` y `MaxRAMPercentage=60`, lanza la carga dos veces seguidas y mira si sigue vivo:
+
+```bash
+docker compose -f compose.yaml -f compose.finops.yaml up -d --wait pedidos-service
+bash carga.sh http://pedidos-service:8081/pedidos
+bash carga.sh http://pedidos-service:8081/pedidos
+docker inspect -f 'OOMKilled={{.State.OOMKilled}}' reparto-ms-pedidos-service-1
+```
+
+```salida
+  http_req_failed   ✗ rate=34.45%     (segunda pasada)
+OOMKilled=true
+```
+
+La primera pasada terminó sin fallos. En la segunda, el contenedor llegó a 754 MiB y Linux lo mató.
+
+Sube el límite y deja más sitio fuera del heap:
+
+**Archivo — `compose.finops.yaml`**
+
+```yaml
+services:
+  pedidos-service:
+    mem_limit: 1g
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50"
+```
+
+```bash
+docker compose -f compose.yaml -f compose.finops.yaml up -d --wait pedidos-service
+bash carga.sh http://pedidos-service:8081/pedidos
+bash carga.sh http://pedidos-service:8081/pedidos
+docker inspect -f 'OOMKilled={{.State.OOMKilled}}' reparto-ms-pedidos-service-1
+```
+
+```salida
+  http_req_failed   ✓ rate=0.00%      (segunda pasada)
+OOMKilled=false
+```
+
+El pico fue de 803 MiB: queda un 20 % libre. Un límite demasiado bajo ni siquiera deja arrancar:
+
+```bash
+# con mem_limit: 300m y JAVA_TOOL_OPTIONS vacío
+docker compose -f compose.yaml -f compose.finops.yaml up -d pedidos-service
+sleep 75
+docker inspect -f 'OOMKilled={{.State.OOMKilled}} exit={{.State.ExitCode}}' reparto-ms-pedidos-service-1
+```
+
+```salida
+OOMKilled=true exit=137
 ```
 
 #### Comprueba que funciona
 
-1. Configura `JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"` en la definición del servicio.
-2. Comprueba tras carga real que `jvm.memory.used` (heap) + `nonheap` suma por debajo del `80 %` del límite de memoria del contenedor.
-3. **Si no ves eso:** revisa si tienes hilos virtuales o buffers directos consumiendo memoria fuera del heap y sube el límite a `640M` manteniendo `MaxRAMPercentage=70.0`.
+1. Mientras corre la carga, `docker stats` en otra terminal muestra cuánto sube la memoria.
+2. Con 1 GiB termina con `OOMKilled=false`.
+
+**Si no ves eso:** en una máquina con más núcleos el pico cambia. Mide el tuyo y deja al menos un 20 % por encima. En Kubernetes esa cifra va en `resources.limits.memory`.
 
 ---
 
-### Tema 4: El Observability Tax: por qué `probability: 1.0` arruina la factura · Experto · 20 min
+### Tema 5: Guardar solo las trazas que sirven · Experto · 30 min
 
 #### Explicación
 
-En el módulo 8 activamos `management.tracing.sampling.probability: 1.0` para ver el 100 % de las trazas mientras desarrollábamos en local. Si olvidas bajar ese parámetro al llegar a producción con `5.000 req/s`, cada petición genera varios *spans* hacia tu plataforma de trazas, disparando costos de red, ingestión y almacenamiento por encima incluso del cómputo de los propios microservicios (**Observability Tax**).
+Cada petición deja una **traza**, y guardarlas todas cuesta disco y, en servicios de pago, dinero. Casi todas son iguales: peticiones rápidas que salieron bien.
 
-Sin embargo, bajar a *head sampling* fijo (`probability: 0.05` en el origen) tampoco es ideal: perderías el `95 %` de los errores `500` justo cuando necesitas depurar un incidente.
-
-#### Ejemplos
-
-**Recorrido interactivo — comparar *Head Sampling* ciego vs preservación de errores:**
-
-```animacion
-ms13-finops
-```
-
-**Comparativa de estrategias de muestreo:**
-
-| Estrategia | Trazas guardadas | Costo | ¿Captura todos los errores 5xx? |
-|---|---|---|---|
-| `probability: 1.0` | 100 % | Muy alto | Sí |
-| Head Sampling `0.05` | 5 % aleatorio | Bajo | No (pierde 95 % de fallos) |
-| **Tail Sampling** (OTel Collector) | 100 % errores/lentos + 5 % sanos | Bajo (-85 %) | Sí (100 % garantizado) |
-
-```bash
-grep -n "sampling" otel-tail-sampling.yaml || true
-```
-
-```salida
-(sin configuración en origen: el filtrado ocurre al final de la traza en el Collector)
-```
-
-#### Comprueba que funciona
-
-1. Confirma en tus perfiles de producción (`application-prod.yml`) que no queda `probability: 1.0` enviando tráfico masivo sin filtro hacia proveedores externos.
-2. Verifica que los servicios envían trazas por OTLP (`:4318`) hacia un **OpenTelemetry Collector** propio dentro de tu clúster.
-3. **Si no ves eso:** separa `application-dev.yml` (`1.0`) de `application-prod.yml` (`OTLP -> Collector`).
-
----
-
-### Tema 5: Tail Sampling en OpenTelemetry Collector (100 % errores, 5 % sanos) · Experto · 25 min
-
-#### Explicación
-
-Con **Tail Sampling**, las aplicaciones emiten sus *spans* al OpenTelemetry Collector, que espera unos segundos (`decision_wait: 10s`) a que termine la traza completa antes de decidir si la guarda o la descarta.
-
-Así configuras tres políticas claras en `otel-tail-sampling.yaml`: retener el **100 %** de trazas con error (`ERROR`), el **100 %** de trazas lentas (`> 500 ms`), y muestrear apenas el **5 %** de peticiones rápidas y exitosas. Reduces hasta un 85 % la factura sin perder ni una sola pista ante caídas o lentitud p99.
+El **tail sampling** decide al final. Los servicios envían todo a un **OpenTelemetry Collector**, que espera a que la traza termine y guarda los errores, las lentas y una pequeña muestra del resto. Solo esas llegan a Jaeger.
 
 #### Ejemplos
 
-**Recorrido interactivo — política `otel-tail-sampling.yaml` lista para producción:**
-
 ```animacion
-ms13-finops
+ms16-finops-tail
 ```
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-  Traf["100 % trazas en OTel Collector"] --> Tail{"Tail Sampling (decision_wait: 10s)"}
-  Tail -->|"ERROR o > 500 ms"| Keep["Guardar 100 %"]
-  Tail -->|"Tráfico sano rápido"| Sample["Guardar 5 % (-85 % costo)"]
+  s[servicios] -->|todas las trazas| c[collector]
+  c -->|errores, lentas y 5 %| j[Jaeger]
 ```
 
-**Archivo — `otel-tail-sampling.yaml`**
+**Archivo — `otel-collector.yaml`**
 
 ```yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
 processors:
   tail_sampling:
-    # Ventana de espera para evaluar la traza completa antes de conservarla o descartarla
-    decision_wait: 10s
+    decision_wait: 10s        # espera a que la traza termine antes de decidir
     policies:
-      # Conserva el 100% de incidentes para diagnosticar cualquier fallo 5xx
-      - name: errores-siempre
+      - name: errores
         type: status_code
-        status_code:
-          status_codes: [ERROR]
-      # Conserva trazas lentas para investigar cuellos de botella p95/p99
-      - name: lentos-siempre
+        status_code: { status_codes: [ERROR] }
+      - name: lentas
         type: latency
-        latency:
-          threshold_ms: 500
-      # Muestrea solo el 5% del tráfico sano evitando pagar el Observability Tax
-      - name: trafico-sano-5pct
+        latency: { threshold_ms: 1000 }
+      - name: muestra-del-resto
         type: probabilistic
-        probabilistic:
-          sampling_percentage: 5
+        probabilistic: { sampling_percentage: 5 }
+
+exporters:
+  otlp_http:
+    endpoint: http://jaeger:4318
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp_http]
 ```
 
+**Archivo — `compose.trazas.yaml`**
+
+```yaml
+x-al-collector: &al-collector
+  MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
+
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ['--config=/etc/otel.yaml']
+    volumes:
+      - ./otel-collector.yaml:/etc/otel.yaml:ro
+  gateway:
+    environment: *al-collector
+  pedidos-service:
+    environment: *al-collector
+  conductores-service:
+    environment: *al-collector
+  pasarela:
+    environment:
+      DEMORA: '2'
+      LENTAS: '3'
+```
+
+La pasarela tarda 2 segundos en sus tres primeras respuestas: así hay peticiones lentas. Este script genera el tráfico y este otro cuenta lo guardado:
+
+**Archivo — `trafico.sh`**
+
 ```bash
-grep -E "status_codes|threshold_ms|sampling_percentage" otel-tail-sampling.yaml
+# 200 consultas sanas, 3 confirmaciones lentas y 5 peticiones que fallan
+ANA=$(curl -s -u ana:clave-ana -d grant_type=client_credentials -d 'scope=pedidos:read pedidos:write' localhost:9000/oauth2/token |
+  python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+pide() { curl -s -H "Authorization: Bearer $ANA" -H 'Content-Type: application/json' "$@"; }
+id() { python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])'; }
+crea() { pide -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8081/pedidos | id; }
+
+C=$(pide -d '{"nombre":"Carlos Ruiz","placa":"T'$RANDOM'"}' localhost:8082/conductores | id)
+P=$(crea)
+
+echo "sanas:";  for i in $(seq 200); do pide -o /dev/null -w '%{http_code}\n' localhost:8081/pedidos/$P; done | sort | uniq -c
+echo "lentas:"; for i in 1 2 3; do
+  L=$(crea)
+  pide -o /dev/null -w '%{http_code} en %{time_total} s\n' -X PUT localhost:8081/pedidos/$L/confirmacion/$C
+  pide -o /dev/null -X PUT localhost:8081/pedidos/$L/entrega      # libera al conductor
+  sleep 2
+done
+docker compose stop conductores-service >/dev/null 2>&1
+E=$(crea)
+echo "con error:"; for i in $(seq 5); do pide -o /dev/null -w '%{http_code}\n' -X PUT localhost:8081/pedidos/$E/confirmacion/$C; done | sort | uniq -c
+docker compose start conductores-service >/dev/null 2>&1
+```
+
+**Archivo — `contar.sh`**
+
+```bash
+# cuántas trazas de pedidos-service hay en Jaeger, y de qué tipo
+curl -s 'localhost:16686/api/traces?service=pedidos-service&limit=2000&lookback=1h' | python3 -c '
+import sys, json
+trazas = json.load(sys.stdin)["data"]
+def con_error(t): return any((g["key"], str(g["value"])) in (("otel.status_code", "ERROR"), ("error", "True")) for s in t["spans"] for g in s["tags"])
+error = [t for t in trazas if con_error(t)]
+lentas = [t for t in trazas if t not in error and max(s["duration"] for s in t["spans"]) > 1_000_000]
+print("total", len(trazas), "| con error", len(error), "| lentas", len(lentas), "| resto", len(trazas) - len(error) - len(lentas))'
+```
+
+Primero cambia `sampling_percentage` a `100`, para ver cuántas trazas hay en total:
+
+```bash
+docker compose -f compose.yaml -f compose.trazas.yaml up -d --wait
+docker compose -f compose.yaml -f compose.trazas.yaml restart otel-collector jaeger pasarela
+sleep 30; bash trafico.sh; sleep 25; bash contar.sh
 ```
 
 ```salida
-          status_codes: [ERROR]
-          threshold_ms: 500
-          sampling_percentage: 5
+total 239 | con error 5 | lentas 3 | resto 231
 ```
+
+Vuelve a `5` y repite los tres comandos:
+
+```bash
+bash contar.sh
+```
+
+```salida
+total 20 | con error 5 | lentas 3 | resto 12
+```
+
+Se guardan los 5 errores, las 3 lentas y unas 12 del resto: de 239 trazas quedan 20.
 
 #### Comprueba que funciona
 
-1. **Si no ves eso:** ajusta `decision_wait` según la duración máxima de tus flujos síncronos.
+1. Los errores y las lentas son los mismos con `100` y con `5`.
+2. El resto baja a cerca de un 5 %; el número exacto cambia en cada prueba.
+
+**Si no ves eso:** con `total 0`, espera unos segundos más y revisa `docker compose logs otel-collector`: debe decir `Everything is ready`.
 
 ---
 
-### Tema 6: El error más común: no alinear trazas al mismo Collector en Tail Sampling · Experto · 20 min
+### Tema 6: El error más común: muestrear en la aplicación · Experto · 15 min
 
 #### Explicación
 
-Si escalas el OpenTelemetry Collector a 3 réplicas detrás de un balanceador *round-robin* normal, el *span* de `gateway` caerá en el Collector A mientras el *span* con el error `500` de `pagos-service` caerá en el Collector B. Ninguno verá la traza completa ni aplicará la política `ERROR` de forma consistente.
+Para ahorrar, alguien baja en los servicios `management.tracing.sampling.probability` a `0.1`. Esa decisión se toma al empezar la petición, cuando nadie sabe si va a fallar. El 90 % de las trazas no sale del servicio y el collector no puede rescatar lo que nunca recibió.
 
-Para usar **Tail Sampling** en varias réplicas necesitas una capa previa con **`loadbalancing` exporter** enrutando por **`traceID`**, asegurando que todos los *spans* de una misma petición aterricen siempre en el mismo Collector.
+Con tail sampling, los servicios envían todo (`1.0`) y solo el collector descarta.
 
 #### Ejemplos
 
-**Recorrido interactivo — evitar decisiones inconsistentes entre réplicas de Collector:**
-
 ```animacion
-ms13-finops
+ms16-finops-error
+```
+
+Añade esta línea dentro de `x-al-collector` en `compose.trazas.yaml`:
+
+```yaml
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.1"
 ```
 
 ```bash
-curl -s 'http://127.0.0.1:18095/actuator/metrics/jvm.memory.used?tag=area:heap'
+docker compose -f compose.yaml -f compose.trazas.yaml up -d --wait
+# tres veces: restart jaeger; bash trafico.sh; sleep 25; bash contar.sh
 ```
 
 ```salida
-{"availableTags":[{"tag":"application","values":["pedidos-service"]},{"tag":"id","values":["G1 Old Gen","G1 Survivor Space","G1 Eden Space"]}],"baseUnit":"bytes","description":"The amount of used memory","measurements":[{"statistic":"VALUE","value":2.8379776E7}],"name":"jvm.memory.used"}
+total 2 | con error 1 | lentas 0 | resto 1
+total 1 | con error 0 | lentas 0 | resto 1
+total 1 | con error 1 | lentas 0 | resto 0
 ```
+
+Cada vez hubo 5 errores y 3 peticiones lentas. Se conservaron como mucho 1 error y ninguna lenta.
 
 #### Comprueba que funciona
 
-1. Con un solo Collector en entorno mediano, verifica que todos los microservicios apuntan al mismo endpoint OTLP.
-2. Si escalas el Collector a múltiples nodos, agrega el procesador/exportador `loadbalancing` por `traceID` delante de la capa de `tail_sampling`.
-3. **Si no ves eso:** busca trazas partidas con spans faltantes en Grafana Tempo o Jaeger.
+1. Al quitar la línea y repetir, vuelven los 5 errores y las 3 lentas.
+2. Al terminar, `docker compose -f compose.yaml -f compose.trazas.yaml down` apaga todo.
 
-**Rompe y comprueba (2 min — aprende provocando el fallo):**
+**Si no ves eso:** comprueba la variable con `docker compose exec pedidos-service env | grep PROBABILITY`.
 
-1. **Predice:** si arrancas el mismo `.jar` primero con `-Xmx256m` y luego con `-Xmx2048m` sin tener carga real adicional, ¿qué cambiará exactamente en `/actuator/metrics/jvm.memory.max?tag=area:heap` frente a `jvm.memory.used`?
-2. **Comprueba:** `jvm.memory.max` sube de `268 MB` a `~2.14 GB` mientras `jvm.memory.used` permanece cerca de `28 MB`, demostrando visualmente cuánto espacio ocioso estás reservando si sobre-dimensionas.
+---
 
-**Para ir más allá:** consulta la documentación oficial del [OpenTelemetry Tail Sampling Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor).
+**Rompe y comprueba (2 min):**
+
+1. **Predice:** con `threshold_ms: 5000`, ¿se guardarán las tres peticiones lentas de 2 segundos?
+2. **Comprueba:** ya no cuentan como lentas; solo pueden entrar por la muestra del 5 %. Vuelve a `1000`.
+
+**Para ir más allá:** [tail sampling del OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor) y [documentación de k6](https://grafana.com/docs/k6/latest/).
 
 ## Autoevaluación del capítulo
 

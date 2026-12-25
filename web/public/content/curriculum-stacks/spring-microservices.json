@@ -1248,56 +1248,56 @@
      "courseSources": []
     },
     {
-     "title": "Medir memoria real de la JVM en caliente con Actuator",
+     "title": "Cuánto heap se reserva la JVM",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 2,
-      "fragment": "tema-2-medir-memoria-real-de-la-jvm-en-caliente-con-actuator"
+      "fragment": "tema-2-cuanto-heap-se-reserva-la-jvm"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Right-Sizing en contenedores: -XX:MaxRAMPercentage y requests p95",
+     "title": "Prueba de carga: 1.000 usuarios a la vez",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 3,
-      "fragment": "tema-3-right-sizing-en-contenedores-xx-maxrampercentage-y-requests-p95"
+      "fragment": "tema-3-prueba-de-carga-1-000-usuarios-a-la-vez"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El Observability Tax: por qué probability: 1.0 arruina la factura",
+     "title": "El límite se decide con la carga, no en reposo",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 4,
-      "fragment": "tema-4-el-observability-tax-por-que-probability-1-0-arruina-la-factura"
+      "fragment": "tema-4-el-limite-se-decide-con-la-carga-no-en-reposo"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tail Sampling en OpenTelemetry Collector (100 % errores, 5 % sanos)",
+     "title": "Guardar solo las trazas que sirven",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 5,
-      "fragment": "tema-5-tail-sampling-en-opentelemetry-collector-100-errores-5-sanos"
+      "fragment": "tema-5-guardar-solo-las-trazas-que-sirven"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "El error más común: no alinear trazas al mismo Collector en Tail Sampling",
+     "title": "El error más común: muestrear en la aplicación",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-no-alinear-trazas-al-mismo-collector-en-tail-sampling"
+      "fragment": "tema-6-el-error-mas-comun-muestrear-en-la-aplicacion"
      },
      "sources": [],
      "courseSources": []
