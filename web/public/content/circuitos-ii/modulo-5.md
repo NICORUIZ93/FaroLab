@@ -1,9 +1,9 @@
 # Módulo 5: Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos
 
-**Vienes de:** [Circuitos, módulo 17](/curso/circuitos-ii/4) — ya dominas circuitos AC a frecuencia fija.
+**Vienes de:** [Módulo 4](/curso/circuitos-ii/4) — ya dominas circuitos AC a frecuencia fija.
 
 **Sigues con:** [Módulo 6: Taller integrador de Circuitos AC y Potencia](/curso/circuitos-ii/6).
-**Necesitas:** Decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base/6)) y fasores ([Módulo 14](/curso/circuitos-ii/1)).
+**Necesitas:** Decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base/6)) y fasores ([Módulo 1](/curso/circuitos-ii/1)).
 **Al terminar podrás:**
 - Definir la función de transferencia \(H(j\omega) = \mathbf{V}_o / \mathbf{V}_i\) y trazar su diagrama de Bode asintótico.
 - Deducir la frecuencia de resonancia \(\omega_0 = 1/\sqrt{LC}\), el factor de calidad \(Q\) y el ancho de banda \(B\).

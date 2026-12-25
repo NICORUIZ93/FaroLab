@@ -1,6 +1,6 @@
 # Módulo 5: Circuitos de segundo orden RLC
 
-**Vienes de:** [Circuitos, módulo 12](/curso/electronica-i/4) — ya dominas transitorios RC y RL de primer orden.
+**Vienes de:** [Módulo 4](/curso/electronica-i/4) — ya dominas transitorios RC y RL de primer orden.
 
 **Sigues con:** [Módulo 6: Semiconductores y diodos](/curso/electronica-i/6).
 **Necesitas:** EDO de segundo orden ([Cálculo, capítulo 7](/curso/calculo/7)) y complejos ([Matemáticas Base, capítulo 5](/curso/matematicas-base/5)).

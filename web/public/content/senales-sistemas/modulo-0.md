@@ -3,10 +3,10 @@
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** **Es dueño único de Transformada de Laplace (M5–M8).** No cubre diseño de controladores en lazo cerrado (`control-1`).
 
-**Vienes de:** [Circuitos y Electrónica, módulo 26](/curso/circuitos-ii/6) — ya analizas circuitos en tiempo y frecuencia.
+**Vienes de:** [Circuitos II, módulo 6](/curso/circuitos-ii/6) — ya analizas circuitos en tiempo y frecuencia.
 
 **Sigues con:** [Módulo 1: Operaciones con señales y señales singulares](/curso/senales-sistemas/1).
-**Necesitas:** Integrales impropias ([Cálculo, capítulo 5](/curso/calculo/5)) y RMS ([Circuitos, módulo 16](/curso/circuitos-ii/3)).
+**Necesitas:** Integrales impropias ([Cálculo, capítulo 5](/curso/calculo/5)) y RMS ([Circuitos II, módulo 3](/curso/circuitos-ii/3)).
 **Al terminar podrás:**
 - Distinguir señales continuas, discretas, periódicas, pares e impares.
 - Calcular energía \(E\) y potencia media \(P\) de señales continuas y discretas.

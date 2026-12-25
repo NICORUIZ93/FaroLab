@@ -1,7 +1,7 @@
 # Módulo 10: Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos
 
-**Vienes de:** [Circuitos, módulo 22](/curso/electronica-i/9).
-**Necesitas:** Op-amp ideal ([Módulo 9](/curso/electronica-i/1)) y capacitores ([Módulo 10](/curso/electronica-i/2)).
+**Vienes de:** [Módulo 9](/curso/electronica-i/9).
+**Necesitas:** Op-amp ideal ([Módulo 1](/curso/electronica-i/1)) y capacitores ([Módulo 2](/curso/electronica-i/2)).
 **Al terminar podrás:**
 - Deducir las ecuaciones temporales de un op-amp integrador y derivador.
 - Deducir la ley de control de un **controlador analógico PI** con op-amps (puente directo a Ogata).
@@ -14,7 +14,7 @@ Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (
 #### Problema de apertura
 Necesitas implementar un controlador analógico Proporcional-Integral (PI) real antes de ver la teoría de Ogata. ¿Cómo lo construyes con un op-amp?
 
-Si en el amplificador inversor del [Módulo 9](/curso/electronica-i/1) reemplazamos \(R_f\) por un capacitor \(C\), la corriente \(i_1 = \frac{v_i}{R_1}\) que entra al nodo virtual \(v_- = 0\) pasa íntegra al capacitor: \(i_C = C\frac{d(0 - v_o)}{dt} = -C\frac{dv_o}{dt}\). Integrando:
+Si en el amplificador inversor del [Módulo 1](/curso/electronica-i/1) reemplazamos \(R_f\) por un capacitor \(C\), la corriente \(i_1 = \frac{v_i}{R_1}\) que entra al nodo virtual \(v_- = 0\) pasa íntegra al capacitor: \(i_C = C\frac{d(0 - v_o)}{dt} = -C\frac{dv_o}{dt}\). Integrando:
 
 \[
 \boxed{\,v_o(t) = -\frac{1}{R_1 C}\int_0^t v_i(\tau)\,d\tau + v_o(0)\,}
