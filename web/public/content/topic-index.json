@@ -7959,12 +7959,12 @@
         "fragment": "tema-2-disenar-la-tabla-y-entidad-outboxevent-en-pedidos-service"
       },
       {
-        "title": "Atomicidad local con @Transactional en CrearPedidoOutboxService",
-        "fragment": "tema-3-atomicidad-local-con-transactional-en-crearpedidooutboxservice"
+        "title": "Atomicidad local con @Transactional en PedidoService",
+        "fragment": "tema-3-atomicidad-local-con-transactional-en-pedidoservice"
       },
       {
-        "title": "Prueba en caliente: ./gradlew bootRun + POST /pedidos y verificación de /outbox",
-        "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-post-pedidos-y-verificacion-de-outbox"
+        "title": "Prueba en caliente: bootRun y la tabla outbox_events con Kafka apagado",
+        "fragment": "tema-4-prueba-en-caliente-bootrun-y-la-tabla-outbox-events-con-kafka-apagado"
       },
       {
         "title": "Debezium CDC Outbox EventRouter sobre el WAL de PostgreSQL",

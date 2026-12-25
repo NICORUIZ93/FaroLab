@@ -741,23 +741,23 @@
      "courseSources": []
     },
     {
-     "title": "Atomicidad local con @Transactional en CrearPedidoOutboxService",
+     "title": "Atomicidad local con @Transactional en PedidoService",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-atomicidad-local-con-transactional-en-crearpedidooutboxservice"
+      "fragment": "tema-3-atomicidad-local-con-transactional-en-pedidoservice"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Prueba en caliente: ./gradlew bootRun + POST /pedidos y verificación de /outbox",
+     "title": "Prueba en caliente: bootRun y la tabla outbox_events con Kafka apagado",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 4,
-      "fragment": "tema-4-prueba-en-caliente-gradlew-bootrun-post-pedidos-y-verificacion-de-outbox"
+      "fragment": "tema-4-prueba-en-caliente-bootrun-y-la-tabla-outbox-events-con-kafka-apagado"
      },
      "sources": [],
      "courseSources": []
