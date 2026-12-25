@@ -7919,8 +7919,8 @@
         "fragment": "tema-5-mtls-entre-servicios-con-sslbundles-y-reload-on-update"
       },
       {
-        "title": "El error más común: confiar en X-User-Id o permisos de llave en Docker",
-        "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id-o-permisos-de-llave-en-docker"
+        "title": "El error más común: confiar en X-User-Id",
+        "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id"
       }
     ],
     "8": [

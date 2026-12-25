@@ -663,7 +663,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ms07-bola': 'Microservicios: control BOLA con jwt.getSubject()',
   'ms07-token-relay': 'Microservicios: Token Relay en RestClient hacia conductores-service',
   'ms07-mtls': 'Microservicios: mTLS con SslBundles y recarga en caliente',
-  'ms07-error-cabecera-llave': 'Microservicios: error de X-User-Id y permisos de llave en Docker',
+  'ms07-error-cabecera-llave': 'Microservicios: el error de confiar en X-User-Id',
   'ms08-donde-estamos': 'Microservicios: observabilidad en reparto-ms (punto de partida)',
   'ms08-tracing': 'Microservicios: trazas OpenTelemetry y cabecera traceparent W3C',
   'ms08-red-metrics': 'Microservicios: métricas RED con Micrometer y percentiles p99',

@@ -626,12 +626,12 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: confiar en X-User-Id o permisos de llave en Docker",
+     "title": "El error más común: confiar en X-User-Id",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id-o-permisos-de-llave-en-docker"
+      "fragment": "tema-6-el-error-mas-comun-confiar-en-x-user-id"
      },
      "sources": [],
      "courseSources": []
