@@ -1,102 +1,45 @@
+// Capítulo 18 de Microservicios: pasarela de pago. Salidas de ejecuciones reales sobre reparto-ms (recortadas).
 import { LiveCodeConfig } from './codigo-vivo-model';
 
-export const MS18_COBRO_IDEMPOTENTE: LiveCodeConfig = {
-  title: 'pagos-service: cobro idempotente contra la pasarela',
+export const MS18_HUECO: LiveCodeConfig = {
+  title: "Cobrado sin rastro",
   steps: [
-    {
-      caption: 'Error típico: cobrar cada vez que llega PedidoCreado. Un reintento de Kafka cobra dos veces la tarjeta.',
-      files: [{
-        name: 'PagoService.java',
-        code: 'public Cobro cobrar(String idempotencyKey, long monto) {\n  // MAL: siempre llama a la pasarela, sin recordar intentos previos\n  return pasarela.cobrar(monto);\n}',
-      }],
-      active: 'PagoService.java',
-      output: {
-        cmd: 'reintento con la misma clave',
-        lines: ['✘ 2 cargos CHG-1 y CHG-2 por el mismo pedido'],
-      },
-    },
-    {
-      caption: 'Solución: guardar el resultado por clave de idempotencia. El reintento devuelve el cobro ya hecho, sin llamar a la pasarela.',
-      files: [{
-        name: 'PagoService.java',
-        code: 'record Cobro(String id, long monto, String estado, boolean repetido) {}\nCobro cobrar(String idempotencyKey, long monto) {\n  if (almacen.containsKey(idempotencyKey)) {\n    Cobro prev = almacen.get(idempotencyKey);\n    return new Cobro(prev.id(), prev.monto(), prev.estado(), true);\n  }\n  Cobro c = new Cobro("CHG-" + (almacen.size() + 1), monto, "APROBADO", false);\n  almacen.put(idempotencyKey, c);\n  return c;\n}',
-      }],
-      active: 'PagoService.java',
-      output: {
-        cmd: 'cobrar("key-abc", 45000) dos veces',
-        lines: [
-          '1er intento:  Cobro[id=CHG-1, estado=APROBADO, repetido=false]',
-          '2do intento:  Cobro[id=CHG-1, estado=APROBADO, repetido=true]',
-          'cobros reales en el sistema: 1',
-        ],
-      },
-    },
+    {"caption": "La pasarela tarda 6 s; se esperan 3.", "files": [{"name": "terminal", "code": "m '{\"demora\":6}'\nc 1 18000"}], "active": "terminal", "output": {"cmd": "c 1 18000", "lines": ["503 Service Unavailable"]}},
+    {"caption": "Ella cobró; tu base no lo sabe.", "files": [{"name": "terminal", "code": "select ... from pagos\ncurl .../cargos"}], "active": "terminal", "output": {"cmd": "comparar", "lines": ["pagos: 0 filas", "pasarela: R-1 18000"]}},
   ],
 };
 
-export const MS18_WEBHOOK_FIRMADO: LiveCodeConfig = {
-  title: 'pagos-service: verificar el webhook firmado de la pasarela',
+export const MS18_PENDIENTE: LiveCodeConfig = {
+  title: "Anotar antes de cobrar",
   steps: [
-    {
-      caption: 'Error típico: confiar en el webhook por su contenido. Cualquiera puede mandarte un "cobro.aprobado" falso.',
-      files: [{
-        name: 'WebhookController.java',
-        code: '@PostMapping("/webhooks/pasarela")\nvoid recibir(@RequestBody String cuerpo) {\n  // MAL: procesa sin verificar quién lo envía\n  procesar(cuerpo);\n}',
-      }],
-      active: 'WebhookController.java',
-      output: {
-        cmd: 'POST /webhooks/pasarela (falso)',
-        lines: ['✘ marca el pedido como pagado sin que nadie haya pagado'],
-      },
-    },
-    {
-      caption: 'Solución: la pasarela firma el cuerpo con HMAC-SHA256. Recalculas la firma y comparas en tiempo constante.',
-      files: [{
-        name: 'FirmaWebhook.java',
-        code: 'String firmar(String cuerpo, String secreto) throws Exception {\n  Mac mac = Mac.getInstance("HmacSHA256");\n  mac.init(new SecretKeySpec(secreto.getBytes(UTF_8), "HmacSHA256"));\n  return HexFormat.of().formatHex(mac.doFinal(cuerpo.getBytes(UTF_8)));\n}\nboolean verificar(String cuerpo, String firma, String secreto) throws Exception {\n  return MessageDigest.isEqual(firmar(cuerpo, secreto).getBytes(), firma.getBytes());\n}',
-      }],
-      active: 'FirmaWebhook.java',
-      output: {
-        cmd: 'verificar(evento, firma, secreto)',
-        lines: [
-          'webhook legitimo   -> aceptado: true',
-          'webhook falsificado -> aceptado: false',
-        ],
-      },
-    },
+    {"caption": "Primero la fila.", "files": [{"name": "PagosService.java", "code": "INSERT INTO pagos\n  (pedido_id, valor)\nON CONFLICT DO NOTHING"}], "active": "PagosService.java", "output": {"cmd": "estado", "lines": ["PENDIENTE"]}},
+    {"caption": "Después la llamada.", "files": [{"name": "PagosService.java", "code": "recibo =\n  pasarela.cobrar(...);\naprobar(...);"}], "active": "PagosService.java", "output": {"cmd": "estado", "lines": ["APROBADO"]}},
+    {"caption": "Sin respuesta, la fila se queda.", "files": [{"name": "PagosService.java", "code": "// sin @Transactional"}], "active": "PagosService.java", "output": {"cmd": "estado", "lines": ["PENDIENTE (no sé si cobró)"]}},
   ],
 };
 
-export const MS18_CONCILIACION: LiveCodeConfig = {
-  title: 'pagos-service: conciliar cobros con el reporte de la pasarela',
+export const MS18_AVISO: LiveCodeConfig = {
+  title: "El aviso firmado",
   steps: [
-    {
-      caption: 'Problema: aun cobrando bien, un reembolso de la pasarela o un webhook perdido deja tus registros descuadrados.',
-      files: [{
-        name: 'Conciliador.java',
-        code: '// nuestros registros vs el reporte diario de la pasarela\nvar nuestros = List.of(new Mov("CHG-1","APROBADO"),\n                       new Mov("CHG-2","APROBADO"),\n                       new Mov("CHG-3","PENDIENTE"));\nvar pasarela = Map.of("CHG-1","APROBADO",\n                      "CHG-2","REEMBOLSADO",\n                      "CHG-3","APROBADO");',
-      }],
-      active: 'Conciliador.java',
-      output: {
-        cmd: 'estado inicial',
-        lines: ['dos registros no cuadran con la pasarela'],
-      },
-    },
-    {
-      caption: 'Solución: cruzar por referencia y reportar las diferencias para revisarlas.',
-      files: [{
-        name: 'Conciliador.java',
-        code: 'for (var m : nuestros)\n  if (!pasarela.get(m.ref()).equals(m.estado()))\n    System.out.println("  " + m.ref() +\n      ": nosotros=" + m.estado() +\n      " pasarela=" + pasarela.get(m.ref()));',
-      }],
-      active: 'Conciliador.java',
-      output: {
-        cmd: 'conciliar()',
-        lines: [
-          'diferencias a revisar:',
-          '  CHG-2: nosotros=APROBADO pasarela=REEMBOLSADO',
-          '  CHG-3: nosotros=PENDIENTE pasarela=APROBADO',
-        ],
-      },
-    },
+    {"caption": "La firma cubre hora y cuerpo.", "files": [{"name": "pasarela.py", "code": "hmac(secreto,\n  f'{t}.{cuerpo}')"}], "active": "pasarela.py", "output": {"cmd": "cabecera", "lines": ["X-Firma: t=...,v1=..."]}},
+    {"caption": "503 al cliente, pero aprobado.", "files": [{"name": "terminal", "code": "c 2 18000\nq"}], "active": "terminal", "output": {"cmd": "c 2 18000", "lines": ["503", "pedido 2  APROBADO  R-2"]}},
+  ],
+};
+
+export const MS18_FALSO: LiveCodeConfig = {
+  title: "Rechazar avisos falsos",
+  steps: [
+    {"caption": "Otro secreto.", "files": [{"name": "terminal", "code": "bash avisar.sh \"$B\"\n  otro-secreto"}], "active": "terminal", "output": {"cmd": "respuesta", "lines": ["401"]}},
+    {"caption": "Firma buena, pero vieja.", "files": [{"name": "VerificadorDeFirma.java", "code": "if (Math.abs(edad)\n    > 300) return false;"}], "active": "VerificadorDeFirma.java", "output": {"cmd": "avisar.sh ... 3600", "lines": ["401"]}},
+    {"caption": "El auténtico.", "files": [{"name": "terminal", "code": "bash avisar.sh \"$B1\"\n  secreto-de-practica"}], "active": "terminal", "output": {"cmd": "respuesta", "lines": ["200"]}},
+  ],
+};
+
+export const MS18_CONCILIAR: LiveCodeConfig = {
+  title: "Conciliación",
+  steps: [
+    {"caption": "Aviso perdido: queda pendiente.", "files": [{"name": "terminal", "code": "c 3 18000\nq"}], "active": "terminal", "output": {"cmd": "estado", "lines": ["pedido 3  PENDIENTE"]}},
+    {"caption": "La lista de la pasarela lo resuelve.", "files": [{"name": "terminal", "code": "POST /conciliaciones"}], "active": "terminal", "output": {"cmd": "informe", "lines": ["corregidos:", "pedido 3 -> APROBADO"]}},
+    {"caption": "Lo dudoso no se toca.", "files": [{"name": "terminal", "code": "POST /conciliaciones"}], "active": "terminal", "output": {"cmd": "informe", "lines": ["revisar:", "pedido 99 sin cargo"]}},
   ],
 };

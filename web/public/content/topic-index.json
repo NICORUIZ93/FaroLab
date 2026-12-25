@@ -8185,16 +8185,24 @@
     ],
     "18": [
       {
-        "title": "Cobro idempotente contra la pasarela",
-        "fragment": "tema-1-cobro-idempotente-contra-la-pasarela"
+        "title": "Dónde estamos: el silencio no es un «no»",
+        "fragment": "tema-1-donde-estamos-el-silencio-no-es-un-no"
       },
       {
-        "title": "Webhooks firmados de la pasarela",
-        "fragment": "tema-2-webhooks-firmados-de-la-pasarela"
+        "title": "Guardar el intento antes de cobrar",
+        "fragment": "tema-2-guardar-el-intento-antes-de-cobrar"
       },
       {
-        "title": "Conciliación de cobros",
-        "fragment": "tema-3-conciliacion-de-cobros"
+        "title": "El aviso firmado de la pasarela",
+        "fragment": "tema-3-el-aviso-firmado-de-la-pasarela"
+      },
+      {
+        "title": "Rechazar avisos falsos",
+        "fragment": "tema-4-rechazar-avisos-falsos"
+      },
+      {
+        "title": "Conciliar: la última red",
+        "fragment": "tema-5-conciliar-la-ultima-red"
       }
     ],
     "19": [

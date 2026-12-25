@@ -4,119 +4,863 @@
 
 **Sigues con:** [Módulo 19: Capa anticorrupción (ACL): aislar sistemas externos](/curso/spring-microservices/19).
 
-En los módulos anteriores `pagos-service` cobraba "de mentira". Ahora lo conectas a una **pasarela de pago** externa (como Wompi, Stripe o Adyen) de forma confiable. Cobrar contra un tercero por red tiene tres riesgos clásicos, y este módulo los resuelve los tres: cobrar dos veces, aceptar un aviso falso de pago, y quedar descuadrado con la pasarela.
+`pagos-service` ya cobra una sola vez por pedido. Falta lo que pasa cuando la pasarela **no contesta**: el cliente puede quedar cobrado sin que tú lo sepas.
 
-**Objetivo:** que `pagos-service` cobre de forma **idempotente**, verifique los **webhooks firmados** de la pasarela y **concilie** sus cobros con el reporte de la pasarela, todo verificado con código ejecutable.
+**Objetivo:** que ningún cargo se pierda: guardar el intento antes de cobrar, recibir el aviso firmado de la pasarela y conciliar lo que aun así no cuadre.
 
 ## Aprende construyendo
 
-### Tema 1: Cobro idempotente contra la pasarela · Experto · 25 min
+### Tema 1: Dónde estamos: el silencio no es un «no» · Experto · 25 min
 
 #### Explicación
 
-El consumidor de Kafka ya te enseñó (módulo 10) que todo mensaje puede llegar **duplicado**. Si `pagos-service` cobra cada vez que ve `PedidoCreado`, cobras dos veces la tarjeta. La defensa es la **clave de idempotencia**: una clave única por intento que viaja a la pasarela y que tú guardas. Si llega un reintento con la misma clave, devuelves el cobro ya hecho **sin volver a llamar** a la pasarela. Reintentar deja de ser peligroso.
+`pagos-service` espera 3 segundos la respuesta de la pasarela. Si tarda más, responde `503`. Pero el cargo puede haberse hecho: solo se perdió la respuesta.
+
+El código actual guarda la fila **después** de cobrar, así que en ese caso no queda rastro. Antes de cambiarlo, provócalo y míralo.
+
+La pasarela de práctica gana dos cosas: `POST /modo`, para hacerla lenta sin reiniciarla, y un **aviso** firmado que manda después de cobrar.
 
 #### Ejemplos
 
 ```animacion
-ms18-cobro-idempotente
+ms18-hueco
 ```
 
-El servicio guarda el resultado por clave y corta el segundo intento:
+Sustituye `pasarela.py` por esta versión:
 
-```java
-record Cobro(String id, long monto, String estado, boolean repetido) {}
-Cobro cobrar(String idempotencyKey, long monto) {
-  if (almacen.containsKey(idempotencyKey)) {          // ya cobrado: no llamar a la pasarela
-    Cobro prev = almacen.get(idempotencyKey);
-    return new Cobro(prev.id(), prev.monto(), prev.estado(), true);
-  }
-  Cobro c = new Cobro("CHG-" + (almacen.size() + 1), monto, "APROBADO", false);
-  almacen.put(idempotencyKey, c);
-  return c;
-}
+**Archivo — `pasarela.py`**
+
+```python
+# Pasarela de pagos de mentira, para el ejercicio: python3 pasarela.py
+# Rechaza (402) los cargos de más de 500000. DEMORA=6 tarda 6 s en responder;
+# con LENTAS=2 solo tardan las dos primeras respuestas
+# Arranca con FALLAR=1 para que cobre la primera vez pero corte antes de responder
+# POST /modo cambia DEMORA y PERDER_AVISOS en marcha. Con AVISOS_URL manda además un aviso firmado; con PERDER_AVISOS=1 ese aviso se pierde
+import hashlib, hmac, json, os, sys, threading, time, urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+cargos = []          # todo lo que se le ha cobrado al cliente
+por_clave = {}       # Idempotency-Key -> recibo ya entregado
+fallos = int(os.environ.get('FALLAR', '0'))
+demora = int(os.environ.get('DEMORA', '0'))
+lentas = int(os.environ.get('LENTAS', '1000'))
+
+avisos_url = os.environ.get('AVISOS_URL')
+secreto = os.environ.get('SECRETO', 'secreto-de-practica')
+perder = os.environ.get('PERDER_AVISOS') == '1'
+
+def avisar(cargo):
+    time.sleep(1)
+    cuerpo = json.dumps({k: cargo[k] for k in ('pedidoId', 'valor', 'recibo')})
+    t = int(time.time())
+    firma = hmac.new(secreto.encode(), f'{t}.{cuerpo}'.encode(), hashlib.sha256).hexdigest()
+    pedido = urllib.request.Request(avisos_url, cuerpo.encode(),
+        {'Content-Type': 'application/json', 'X-Firma': f't={t},v1={firma}'})
+    try:
+        with urllib.request.urlopen(pedido, timeout=5) as respuesta:
+            print(f'aviso de {cargo["recibo"]} entregado: {respuesta.status}')
+    except OSError as error:
+        print(f'aviso de {cargo["recibo"]} fallido: {error}')
+
+class Pasarela(BaseHTTPRequestHandler):
+    def do_POST(self):
+        global fallos, demora, perder
+        datos = json.loads(self.leer())
+        if self.path == '/modo':  # solo para practicar: cambia el comportamiento sin reiniciar
+            demora = int(datos.get('demora', 0))
+            perder = bool(datos.get('perderAvisos', False))
+            return self.responder({'demora': demora, 'perderAvisos': perder})
+        clave = self.headers.get('Idempotency-Key')
+        if clave in por_clave:
+            print(f'clave repetida {clave}: devuelvo el recibo {por_clave[clave]["recibo"]}, no cobro')
+            self.tardar()
+            return self.responder(por_clave[clave])
+        if datos['valor'] > 500000:
+            print(f'RECHAZADO {datos}: fondos insuficientes')
+            return self.responder({'motivo': 'fondos insuficientes'}, 402)
+        recibo = {'recibo': f'R-{len(cargos) + 1}'}
+        cargos.append({**datos, **recibo, 'clave': clave})
+        if clave:
+            por_clave[clave] = recibo
+        print(f'COBRADO {datos} clave={clave} -> {recibo["recibo"]}')
+        if avisos_url and perder:
+            print(f'el aviso de {recibo["recibo"]} se pierde')
+        elif avisos_url:
+            threading.Thread(target=avisar, args=(cargos[-1],)).start()
+        if fallos > 0:
+            fallos -= 1
+            print('...y se corta la conexion antes de responder')
+            self.close_connection = True
+            return
+        self.tardar()
+        self.responder(recibo)
+
+    def leer(self):
+        # Spring puede mandar el JSON de una vez o por trozos (chunked)
+        if self.headers.get('Content-Length'):
+            return self.rfile.read(int(self.headers['Content-Length']))
+        cuerpo = b''
+        while tam := int(self.rfile.readline().strip(), 16):
+            cuerpo += self.rfile.read(tam)
+            self.rfile.readline()
+        self.rfile.readline()
+        return cuerpo
+
+    def tardar(self):
+        global lentas
+        if demora and lentas > 0:
+            lentas -= 1
+            time.sleep(demora)
+
+    def do_GET(self):
+        self.responder(cargos)
+
+    def responder(self, cuerpo, estado=200):
+        datos = json.dumps(cuerpo).encode()
+        self.send_response(estado)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(datos)))
+        self.end_headers()
+        try:
+            self.wfile.write(datos)
+        except BrokenPipeError:
+            print('el cliente ya no esperaba la respuesta')
+
+    def log_message(self, *args):
+        pass
+
+sys.stdout.reconfigure(line_buffering=True)
+# En un contenedor hay que escuchar en todas las interfaces, no solo en localhost
+ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).serve_forever()
+```
+
+En `compose.yaml`, deja el bloque de la pasarela así:
+
+```yaml
+  pasarela:
+    image: 'python:3.14-alpine'
+    command: ['python3', '/pasarela.py']
+    environment:
+      ESCUCHA: 0.0.0.0
+      AVISOS_URL: http://pagos-service:8084/avisos/pasarela
+    ports:
+      - '8099:8099'
+    volumes:
+      - './pasarela.py:/pasarela.py:ro'
+```
+
+Arranca solo lo de pagos, haz la pasarela lenta (6 s) y cobra:
+
+```bash
+docker compose down -v
+./gradlew bootJar
+docker compose up -d --build --wait pagos-service
+
+# Atajos para este capítulo
+c() { curl -s -w ' -> %{http_code}\n' -X PUT -H 'Content-Type: application/json' -d "{\"valor\":$2}" localhost:8084/cobros/$1; }
+m() { curl -s -w '\n' -d "$1" localhost:8099/modo; }
+q() { docker compose exec -T postgres-pagos psql -U pagos -d pagos -c 'select * from pagos order by pedido_id'; }
+
+m '{"demora":6,"perderAvisos":true}'
+c 1 18000
 ```
 
 ```salida
-1er intento:  Cobro[id=CHG-1, monto=45000, estado=APROBADO, repetido=false]
-2do intento:  Cobro[id=CHG-1, monto=45000, estado=APROBADO, repetido=true]
-cobros reales en el sistema: 1
+{"demora": 6, "perderAvisos": true}
+{...,"status":503,"error":"Service Unavailable","path":"/cobros/1"} -> 503
 ```
+
+Ahora compara lo que sabe cada lado:
+
+```bash
+docker compose exec -T postgres-pagos psql -U pagos -d pagos -c 'select pedido_id, valor, recibo from pagos'
+curl -s localhost:8099/cargos
+```
+
+```salida
+ pedido_id | valor | recibo 
+-----------+-------+--------
+(0 rows)
+[{"pedidoId": 1, "valor": 18000, "recibo": "R-1", "clave": "pedido-1"}]
+```
+
+La pasarela cobró 18.000 y tu base no tiene nada.
 
 #### Comprueba que funciona
 
-Los dos intentos con la clave `key-abc` devolvieron el **mismo** `CHG-1`, el segundo marcado `repetido=true`, y en el sistema quedó **un solo** cobro. El reintento de Kafka ya no genera un segundo cargo. En producción ese `almacen` es una tabla con la clave como índice único, no un mapa en memoria.
+`503`, cero filas en tu base y un cargo en la pasarela.
 
-### Tema 2: Webhooks firmados de la pasarela · Experto · 25 min
+**Si no ves eso:** si responde `200`, el modo no quedó puesto: repite la línea `m` y comprueba que devuelve `"demora": 6`.
+
+---
+
+### Tema 2: Guardar el intento antes de cobrar · Experto · 30 min
 
 #### Explicación
 
-La pasarela no te hace esperar en línea a que el banco apruebe: te avisa después con un **webhook**, una petición HTTP a tu endpoint. El peligro es que cualquiera podría mandarte un webhook falso de "cobro aprobado". Por eso la pasarela **firma** cada webhook con un secreto compartido (HMAC-SHA256) y manda la firma en una cabecera. Tú recalculas la firma sobre el cuerpo recibido y la comparas con `MessageDigest.isEqual` (comparación de tiempo constante). Si no coincide, lo rechazas.
+La regla: **primero se anota, después se cobra**. La fila nace `PENDIENTE` y cambia a `APROBADO` o `RECHAZADO` cuando se sabe. Un `PENDIENTE` significa «no sé si cobró», que es justo la verdad tras un tiempo de espera agotado.
+
+`cobrar` deja de ser `@Transactional`: si la anotación y la llamada van en la misma transacción, el error la deshace y vuelves al hueco del tema 1.
+
+`aprobar` es idempotente: la llamen una vez o tres, el resultado es el mismo.
 
 #### Ejemplos
 
 ```animacion
-ms18-webhook-firmado
+ms18-pendiente
 ```
 
-Solo pasa el webhook cuya firma coincide:
+```mermaid
+stateDiagram-v2
+  [*] --> PENDIENTE: antes de cobrar
+  PENDIENTE --> APROBADO: respuesta, aviso o conciliación
+  PENDIENTE --> RECHAZADO: la pasarela dice que no
+```
+
+**Archivo — `pagos-service/src/main/resources/db/migration/V5__estado_del_pago.sql`**
+
+```sql
+-- Los pagos que ya existen se cobraron bien
+ALTER TABLE pagos ADD COLUMN estado text NOT NULL DEFAULT 'APROBADO';
+-- Desde ahora un pago nace sin confirmar
+ALTER TABLE pagos ALTER COLUMN estado SET DEFAULT 'PENDIENTE';
+```
+
+**Archivo — `pagos-service/src/main/java/co/reparto/pagos/PagosService.java`**
 
 ```java
-String firmar(String cuerpo, String secreto) throws Exception {
-  Mac mac = Mac.getInstance("HmacSHA256");
-  mac.init(new SecretKeySpec(secreto.getBytes(UTF_8), "HmacSHA256"));
-  byte[] h = mac.doFinal(cuerpo.getBytes(UTF_8));
-  return HexFormat.of().formatHex(h);
+package co.reparto.pagos;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PagosService {
+
+    private static final Logger log = LoggerFactory.getLogger(PagosService.class);
+
+    private final JdbcClient jdbc;
+    private final PasarelaClient pasarela;
+
+    public PagosService(JdbcClient jdbc, PasarelaClient pasarela) {
+        this.jdbc = jdbc;
+        this.pasarela = pasarela;
+    }
+
+    // Sin @Transactional: el PENDIENTE debe quedar guardado antes de llamar a la pasarela
+    public String cobrar(long pedidoId, int valor) {
+        jdbc.sql("INSERT INTO pagos (pedido_id, valor) VALUES (?, ?) ON CONFLICT DO NOTHING")
+                .params(pedidoId, valor)
+                .update();
+        var anterior = jdbc.sql("SELECT recibo FROM pagos WHERE pedido_id = ? AND estado = 'APROBADO'")
+                .param(pedidoId).query(String.class).optional();
+        if (anterior.isPresent()) {
+            return anterior.get();
+        }
+        try {
+            String recibo = pasarela.cobrar(pedidoId, valor);
+            aprobar(pedidoId, valor, recibo);
+            return recibo;
+        } catch (PagoRechazadoException error) {
+            jdbc.sql("UPDATE pagos SET estado = 'RECHAZADO' WHERE pedido_id = ? AND estado = 'PENDIENTE'")
+                    .param(pedidoId).update();
+            throw error;
+        }
+    }
+
+    /** Lo usan el cobro, el aviso de la pasarela y la conciliación. Repetirlo no cambia nada. */
+    public boolean aprobar(long pedidoId, int valor, String recibo) {
+        int filas = jdbc.sql("""
+                        UPDATE pagos SET estado = 'APROBADO', recibo = ?, cobrado_en = now()
+                        WHERE pedido_id = ? AND valor = ? AND estado <> 'APROBADO'""")
+                .params(recibo, pedidoId, valor)
+                .update();
+        if (filas == 1) {
+            log.info("Cobrado el pedido {} por {}, recibo {}", pedidoId, valor, recibo);
+        }
+        return filas == 1;
+    }
 }
-boolean verificar(String cuerpo, String firma, String secreto) throws Exception {
-  return MessageDigest.isEqual(firmar(cuerpo, secreto).getBytes(), firma.getBytes());
+```
+
+**Archivo — `pagos-service/src/main/java/co/reparto/pagos/PasarelaClient.java`**
+
+```java
+package co.reparto.pagos;
+
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class PasarelaClient {
+
+    private final RestClient http;
+
+    public PasarelaClient(RestClient.Builder builder, @Value("${pasarela.url}") String url) {
+        this.http = builder.baseUrl(url).build();
+    }
+
+    public String cobrar(long pedidoId, int valor) {
+        return http.post()
+                .uri("/cargos")
+                // La misma clave en cada reintento del mismo pedido
+                .header("Idempotency-Key", "pedido-" + pedidoId)
+                .body(Map.of("pedidoId", pedidoId, "valor", valor))
+                .retrieve()
+                .onStatus(estado -> estado.value() == 402, (peticion, respuesta) -> {
+                    throw new PagoRechazadoException();
+                })
+                .body(Recibo.class)
+                .recibo();
+    }
+
+    public List<Cargo> cargos() {
+        return http.get().uri("/cargos").retrieve()
+                .body(new ParameterizedTypeReference<List<Cargo>>() {
+                });
+    }
+
+    public record Cargo(long pedidoId, int valor, String recibo) {
+    }
+
+    record Recibo(String recibo) {
+    }
 }
+```
+
+**Archivo — `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`**
+
+```java
+package co.reparto.pagos;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.when;
+
+import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.web.client.ResourceAccessException;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+
+// El servicio contra un PostgreSQL real
+@SpringBootTest
+@Testcontainers
+class PagosIdempotentesTest {
+
+    @Container
+    @ServiceConnection
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpine");
+
+    // La pasarela se sustituye por un doble: aquí no hay red
+    @MockitoBean PasarelaClient pasarela;
+    @Autowired PagosService pagos;
+    @Autowired JdbcClient jdbc;
+
+    @Test
+    void ochoPeticionesSimultaneasDelMismoPedidoDejanUnPago() throws Exception {
+        when(pasarela.cobrar(77, 18000)).thenReturn("R-test");
+        var entregas = new ArrayList<Callable<Void>>();
+        for (int i = 0; i < 8; i++) {
+            entregas.add(() -> {
+                pagos.cobrar(77, 18000);
+                return null;
+            });
+        }
+
+        try (var hilos = Executors.newFixedThreadPool(8)) {
+            for (var resultado : hilos.invokeAll(entregas)) {
+                resultado.get(); // ningún hilo debe terminar en error
+            }
+        }
+
+        assertThat(jdbc.sql("SELECT count(*) FROM pagos WHERE pedido_id = 77")
+                .query(Integer.class).single()).isEqualTo(1);
+    }
+
+    @Test
+    void sinRespuestaQuedaPendienteYElAvisoLoAprueba() {
+        when(pasarela.cobrar(88, 18000)).thenThrow(new ResourceAccessException("sin respuesta"));
+        assertThatThrownBy(() -> pagos.cobrar(88, 18000)).isInstanceOf(ResourceAccessException.class);
+        assertThat(estado(88)).isEqualTo("PENDIENTE");
+
+        assertThat(pagos.aprobar(88, 1, "R-88")).isFalse(); // otro valor no aprueba
+        assertThat(pagos.aprobar(88, 18000, "R-88")).isTrue();
+        assertThat(pagos.aprobar(88, 18000, "R-88")).isFalse(); // aviso repetido
+        assertThat(estado(88)).isEqualTo("APROBADO");
+    }
+
+    private String estado(long pedidoId) {
+        return jdbc.sql("SELECT estado FROM pagos WHERE pedido_id = ?")
+                .param(pedidoId).query(String.class).single();
+    }
+}
+```
+
+```bash
+./gradlew :pagos-service:test --rerun
 ```
 
 ```salida
-webhook legitimo   -> aceptado: true
-webhook falsificado -> aceptado: false
+PagosIdempotentesTest > ochoPeticionesSimultaneasDelMismoPedidoDejanUnPago() PASSED
+PagosIdempotentesTest > sinRespuestaQuedaPendienteYElAvisoLoAprueba() PASSED
+BUILD SUCCESSFUL in 12s
 ```
 
 #### Comprueba que funciona
 
-El webhook con la firma correcta pasó (`true`); el mismo evento con un solo carácter cambiado en la firma fue rechazado (`false`). Sin el secreto de la pasarela nadie puede falsificar un "cobro aprobado". El secreto vive en una variable de entorno o en el vault, nunca en el código, como viste en seguridad.
+Dos pruebas en `PASSED`: ocho peticiones a la vez dejan una fila, y un cobro sin respuesta queda `PENDIENTE` hasta que se aprueba.
 
-### Tema 3: Conciliación de cobros · Experto · 20 min
+**Si no ves eso:** comprueba que Docker esté encendido: las pruebas levantan su propio PostgreSQL.
+
+---
+
+### Tema 3: El aviso firmado de la pasarela · Experto · 30 min
 
 #### Explicación
 
-Aunque todo salga bien, tus registros y los de la pasarela pueden quedar distintos: un reembolso que la pasarela procesó y tú no registraste, o un cobro que se aprobó y tu webhook se perdió. La **conciliación** compara, cada día, tu lista de cobros con el reporte de la pasarela y saca las **diferencias** para revisarlas. Es la red de seguridad que atrapa lo que se escapó entre los dos sistemas.
+Un **webhook** o aviso es una petición HTTP que la pasarela te hace cuando el pago se resuelve. Llega aunque tu llamada se haya cortado.
+
+Cualquiera puede enviar un POST a tu URL, así que viene **firmado**: la cabecera trae la hora y un HMAC-SHA256 de «hora.cuerpo» con un secreto que solo conocen la pasarela y tú.
+
+La firma se calcula sobre el texto tal como llegó. Si conviertes a objeto y vuelves a escribir el JSON, ya no coincide.
 
 #### Ejemplos
 
 ```animacion
-ms18-conciliacion
+ms18-aviso
 ```
 
-Cruzas ambas listas por referencia y reportas lo que no cuadra:
+**Archivo — `pagos-service/src/main/java/co/reparto/pagos/VerificadorDeFirma.java`**
 
 ```java
-var nuestros = List.of(new Mov("CHG-1","APROBADO"), new Mov("CHG-2","APROBADO"), new Mov("CHG-3","PENDIENTE"));
-var pasarela = Map.of("CHG-1","APROBADO", "CHG-2","REEMBOLSADO", "CHG-3","APROBADO");
-for (var m : nuestros)
-  if (!pasarela.get(m.ref()).equals(m.estado()))
-    System.out.println("  " + m.ref() + ": nosotros=" + m.estado() + " pasarela=" + pasarela.get(m.ref()));
+package co.reparto.pagos;
+
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.HexFormat;
+import java.util.regex.Pattern;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+/** Comprueba la cabecera X-Firma: t=segundos,v1=HMAC-SHA256(t.cuerpo) */
+@Component
+public class VerificadorDeFirma {
+
+    private static final Pattern FORMATO = Pattern.compile("t=(\\d{1,12}),v1=([0-9a-f]{64})");
+    private static final Duration TOLERANCIA = Duration.ofMinutes(5);
+
+    private final SecretKeySpec clave;
+    private final Clock reloj;
+
+    @Autowired
+    public VerificadorDeFirma(@Value("${pasarela.secreto-avisos}") String secreto) {
+        this(secreto, Clock.systemUTC());
+    }
+
+    VerificadorDeFirma(String secreto, Clock reloj) {
+        this.clave = new SecretKeySpec(secreto.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        this.reloj = reloj;
+    }
+
+    public boolean esValida(String cabecera, String cuerpo) {
+        var partes = FORMATO.matcher(cabecera == null ? "" : cabecera);
+        if (!partes.matches()) {
+            return false;
+        }
+        long edad = reloj.instant().getEpochSecond() - Long.parseLong(partes.group(1));
+        if (Math.abs(edad) > TOLERANCIA.toSeconds()) {
+            return false; // un aviso viejo, aunque su firma sea buena
+        }
+        byte[] esperada = firmar(partes.group(1) + "." + cuerpo);
+        // isEqual tarda lo mismo acierte o no en el primer byte
+        return MessageDigest.isEqual(esperada, HexFormat.of().parseHex(partes.group(2)));
+    }
+
+    byte[] firmar(String texto) {
+        try {
+            var mac = Mac.getInstance("HmacSHA256");
+            mac.init(clave);
+            return mac.doFinal(texto.getBytes(StandardCharsets.UTF_8));
+        } catch (GeneralSecurityException error) {
+            throw new IllegalStateException(error);
+        }
+    }
+}
+```
+
+**Archivo — `pagos-service/src/main/java/co/reparto/pagos/AvisosController.java`**
+
+```java
+package co.reparto.pagos;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.json.JsonMapper;
+
+@RestController
+public class AvisosController {
+
+    private static final Logger log = LoggerFactory.getLogger(AvisosController.class);
+
+    private final VerificadorDeFirma firma;
+    private final PagosService pagos;
+    private final JsonMapper json;
+
+    public AvisosController(VerificadorDeFirma firma, PagosService pagos, JsonMapper json) {
+        this.firma = firma;
+        this.pagos = pagos;
+        this.json = json;
+    }
+
+    // El cuerpo llega como texto: la firma se calcula sobre esos bytes, no sobre el objeto
+    @PostMapping("/avisos/pasarela")
+    public ResponseEntity<Void> recibir(@RequestHeader(value = "X-Firma", required = false) String cabecera,
+            @RequestBody String cuerpo) {
+        if (!firma.esValida(cabecera, cuerpo)) {
+            log.warn("Aviso rechazado: firma no válida");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        var aviso = json.readValue(cuerpo, Aviso.class);
+        boolean cambio = pagos.aprobar(aviso.pedidoId(), aviso.valor(), aviso.recibo());
+        log.info("Aviso del pedido {}: {}", aviso.pedidoId(), cambio ? "aprobado" : "sin cambios");
+        return ResponseEntity.ok().build(); // 200 también si es repetido
+    }
+
+    record Aviso(long pedidoId, int valor, String recibo) {
+    }
+}
+```
+
+**Archivo — `pagos-service/src/main/java/co/reparto/pagos/ConciliacionController.java`**
+
+```java
+package co.reparto.pagos;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Compara los cargos de la pasarela con nuestra tabla. Uso interno: no se publica en el gateway. */
+@RestController
+public class ConciliacionController {
+
+    private final JdbcClient jdbc;
+    private final PasarelaClient pasarela;
+    private final PagosService pagos;
+
+    public ConciliacionController(JdbcClient jdbc, PasarelaClient pasarela, PagosService pagos) {
+        this.jdbc = jdbc;
+        this.pasarela = pasarela;
+        this.pagos = pagos;
+    }
+
+    @PostMapping("/conciliaciones")
+    public Informe conciliar() {
+        var corregidos = new ArrayList<String>();
+        var revisar = new ArrayList<String>();
+        var cargos = pasarela.cargos();
+        for (var cargo : cargos) {
+            var mio = jdbc.sql("SELECT valor, estado FROM pagos WHERE pedido_id = ?")
+                    .param(cargo.pedidoId()).query(Fila.class).optional();
+            if (mio.isEmpty()) {
+                revisar.add("pedido " + cargo.pedidoId() + ": cobrado en la pasarela y sin fila");
+            } else if (mio.get().valor() != cargo.valor()) {
+                revisar.add("pedido " + cargo.pedidoId() + ": valor distinto, nosotros "
+                        + mio.get().valor() + ", pasarela " + cargo.valor());
+            } else if (pagos.aprobar(cargo.pedidoId(), cargo.valor(), cargo.recibo())) {
+                corregidos.add("pedido " + cargo.pedidoId() + ": " + mio.get().estado() + " -> APROBADO");
+            }
+        }
+        var cobrados = cargos.stream().map(PasarelaClient.Cargo::pedidoId).collect(Collectors.toSet());
+        jdbc.sql("SELECT pedido_id FROM pagos WHERE estado = 'APROBADO' ORDER BY pedido_id")
+                .query(Long.class).list().stream()
+                .filter(pedido -> !cobrados.contains(pedido))
+                .forEach(pedido -> revisar.add("pedido " + pedido + ": aprobado aquí y sin cargo en la pasarela"));
+        return new Informe(corregidos, revisar);
+    }
+
+    record Fila(int valor, String estado) {
+    }
+
+    public record Informe(List<String> corregidos, List<String> revisar) {
+    }
+}
+```
+
+La conciliación se explica en el tema 5. En `application.yml`, el bloque `pasarela` queda así:
+
+```yaml
+pasarela:
+  url: http://localhost:8099
+  # Solo de práctica. En producción llega por PASARELA_SECRETO_AVISOS
+  secreto-avisos: secreto-de-practica
+```
+
+Compila, arranca de cero y cobra con la pasarela normal:
+
+```bash
+docker compose down -v
+./gradlew bootJar
+docker compose up -d --build --wait pagos-service
+
+# Atajos para este capítulo
+c() { curl -s -w ' -> %{http_code}\n' -X PUT -H 'Content-Type: application/json' -d "{\"valor\":$2}" localhost:8084/cobros/$1; }
+m() { curl -s -w '\n' -d "$1" localhost:8099/modo; }
+q() { docker compose exec -T postgres-pagos psql -U pagos -d pagos -c 'select pedido_id, valor, estado, recibo from pagos order by pedido_id'; }
+
+c 1 18000
+sleep 3
+docker compose logs pasarela | grep -E 'COBRADO|aviso'
+docker compose logs pagos-service | grep -E 'Cobrado|Aviso'
 ```
 
 ```salida
-diferencias a revisar:
-  CHG-2: nosotros=APROBADO pasarela=REEMBOLSADO
-  CHG-3: nosotros=PENDIENTE pasarela=APROBADO
+{"pedidoId":1,"recibo":"R-1"} -> 200
+COBRADO {'pedidoId': 1, 'valor': 18000} clave=pedido-1 -> R-1
+aviso de R-1 entregado: 200
+Cobrado el pedido 1 por 18000, recibo R-1
+Aviso del pedido 1: sin cambios
+```
+
+El aviso llegó cuando ya estaba aprobado: no cambia nada. Ahora con la pasarela lenta:
+
+```bash
+m '{"demora":6}'
+c 2 18000
+q
+c 2 18000
+```
+
+```salida
+{"demora": 6, "perderAvisos": false}
+{...,"status":503,...} -> 503
+ pedido_id | valor |  estado  | recibo 
+-----------+-------+----------+--------
+         1 | 18000 | APROBADO | R-1
+         2 | 18000 | APROBADO | R-2
+{"pedidoId":2,"recibo":"R-2"} -> 200
+```
+
+El cliente vio un `503`, pero el aviso ya había aprobado el pago. Al reintentar recibe su recibo sin un segundo cargo.
+
+#### Comprueba que funciona
+
+El pedido 2 queda `APROBADO` aunque la primera llamada fallara.
+
+**Si no ves eso:** mira `docker compose logs pasarela`: `aviso ... fallido` indica que no llegó a `pagos-service`; revisa `AVISOS_URL`.
+
+---
+
+### Tema 4: Rechazar avisos falsos · Experto · 20 min
+
+#### Explicación
+
+Se rechazan tres cosas: un aviso sin firma, uno firmado con otro secreto y uno **viejo**, aunque su firma sea buena. Lo último impide que alguien capture un aviso real y lo reenvíe mañana.
+
+La comparación usa `MessageDigest.isEqual`, que no revela por el tiempo de respuesta cuántos bytes acertaste.
+
+Cada pasarela firma a su manera. Este formato imita el de Stripe. Wompi, muy usada en Colombia, calcula un SHA-256 de ciertos campos, la hora y tu secreto de eventos: lee siempre su documentación.
+
+#### Ejemplos
+
+```animacion
+ms18-falso
+```
+
+**Archivo — `avisar.sh`**
+
+```bash
+# manda un aviso como lo haría la pasarela: bash avisar.sh '<json>' <secreto> [segundos de antigüedad]
+t=$(( $(date +%s) - ${3:-0} ))
+firma=$(printf '%s' "$t.$1" | openssl dgst -sha256 -hmac "$2" | awk '{print $NF}')
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
+  -H "X-Firma: t=$t,v1=$firma" -d "$1" localhost:8084/avisos/pasarela
+```
+
+```bash
+B='{"pedidoId":4,"valor":900000,"recibo":"R-FALSO"}'
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' -d "$B" localhost:8084/avisos/pasarela
+bash avisar.sh "$B" otro-secreto
+bash avisar.sh "$B" secreto-de-practica 3600
+bash avisar.sh '{"pedidoId":1,"valor":18000,"recibo":"R-1"}' secreto-de-practica
+```
+
+```salida
+401
+401
+401
+200
+```
+
+Sin firma, con otro secreto y con una hora de antigüedad: `401`. El auténtico: `200`.
+
+**Archivo — `pagos-service/src/test/java/co/reparto/pagos/VerificadorDeFirmaTest.java`**
+
+```java
+package co.reparto.pagos;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.HexFormat;
+import org.junit.jupiter.api.Test;
+
+class VerificadorDeFirmaTest {
+
+    // Reloj quieto: la prueba no depende de cuándo se ejecute
+    private final VerificadorDeFirma firma =
+            new VerificadorDeFirma("secreto", Clock.fixed(Instant.ofEpochSecond(1000), ZoneOffset.UTC));
+    private final String cuerpo = "{\"pedidoId\":7,\"valor\":18000,\"recibo\":\"R-1\"}";
+
+    private String cabecera(long t, String texto) {
+        return "t=" + t + ",v1=" + HexFormat.of().formatHex(firma.firmar(t + "." + texto));
+    }
+
+    @Test
+    void aceptaLaFirmaBuena() {
+        assertThat(firma.esValida(cabecera(1000, cuerpo), cuerpo)).isTrue();
+    }
+
+    @Test
+    void rechazaUnCuerpoCambiado() {
+        assertThat(firma.esValida(cabecera(1000, cuerpo), cuerpo.replace("18000", "1"))).isFalse();
+    }
+
+    @Test
+    void rechazaUnAvisoViejo() {
+        assertThat(firma.esValida(cabecera(100, cuerpo), cuerpo)).isFalse();
+    }
+
+    @Test
+    void rechazaSiNoHayCabecera() {
+        assertThat(firma.esValida(null, cuerpo)).isFalse();
+    }
+}
+```
+
+```bash
+./gradlew :pagos-service:test --rerun
+```
+
+```salida
+PagosIdempotentesTest > ochoPeticionesSimultaneasDelMismoPedidoDejanUnPago() PASSED
+PagosIdempotentesTest > sinRespuestaQuedaPendienteYElAvisoLoAprueba() PASSED
+VerificadorDeFirmaTest > rechazaSiNoHayCabecera() PASSED
+VerificadorDeFirmaTest > rechazaUnAvisoViejo() PASSED
+VerificadorDeFirmaTest > rechazaUnCuerpoCambiado() PASSED
+VerificadorDeFirmaTest > aceptaLaFirmaBuena() PASSED
+BUILD SUCCESSFUL in 12s
 ```
 
 #### Comprueba que funciona
 
-El conciliador encontró dos diferencias reales: un cobro que la pasarela reembolsó y nosotros dábamos por aprobado (`CHG-2`), y uno que se aprobó sin que nos llegara el webhook (`CHG-3`). Esas dos filas son las que un proceso o un humano debe corregir. Sin conciliación, ese dinero quedaría mal contado.
+Tres `401`, un `200` y seis pruebas en `PASSED`.
 
-## Qué sigue
+**Si no ves eso:** si el aviso auténtico da `401`, el secreto de `avisar.sh` no es el de `application.yml`.
 
-En el **Módulo 19** cierras el curso: integras toda la arquitectura `reparto-ms` en producción —con este `pagos-service` ya confiable— y le haces una prueba de caos.
+---
+
+### Tema 5: Conciliar: la última red · Experto · 25 min
+
+#### Explicación
+
+Un aviso también se puede perder: tu servicio estaba caído o la red falló. **Conciliar** es pedir a la pasarela su lista de cargos y compararla con tu tabla.
+
+Solo se corrige lo que no tiene duda: un cargo con el mismo pedido y el mismo valor. Lo demás se **informa** para que lo revise una persona.
+
+En producción corre sola cada cierto tiempo (`@Scheduled`), pide la lista por fechas y su endpoint no se publica en el gateway.
+
+#### Ejemplos
+
+```animacion
+ms18-conciliar
+```
+
+Pasarela lenta **y** avisos perdidos:
+
+```bash
+m '{"demora":6,"perderAvisos":true}'
+c 3 18000
+q
+curl -s -X POST localhost:8084/conciliaciones
+```
+
+```salida
+{"demora": 6, "perderAvisos": true}
+{...,"status":503,...} -> 503
+ ...
+         3 | 18000 | PENDIENTE | 
+{"corregidos":["pedido 3: PENDIENTE -> APROBADO"],"revisar":[]}
+```
+
+Un rechazo queda anotado como tal:
+
+```bash
+m '{}'
+c 4 900000
+q
+```
+
+```salida
+{"demora": 0, "perderAvisos": false}
+{...,"status":422,...} -> 422
+ ...
+         4 | 900000 | RECHAZADO | 
+```
+
+Y si tu base afirma algo que la pasarela no conoce, sale en `revisar`:
+
+```bash
+docker compose exec -T postgres-pagos psql -U pagos -d pagos -c "insert into pagos (pedido_id, valor, estado, recibo) values (99, 5000, 'APROBADO', 'R-X')"
+curl -s -X POST localhost:8084/conciliaciones
+```
+
+```salida
+INSERT 0 1
+{"corregidos":[],"revisar":["pedido 99: aprobado aquí y sin cargo en la pasarela"]}
+```
+
+#### Comprueba que funciona
+
+1. El pedido 3 pasa de `PENDIENTE` a `APROBADO`.
+2. El 99 aparece en `revisar` y no se modifica.
+3. Para terminar: `docker compose down -v`.
+
+**Si no ves eso:** la pasarela de práctica olvida sus cargos al reiniciarse; si la reiniciaste, todos tus aprobados saldrán en `revisar`.
+
+---
 
 ## Autoevaluación del capítulo
 
@@ -125,7 +869,7 @@ id: ms18-idem
 pregunta: Con una clave de idempotencia, si llega dos veces el mismo cobro, ¿cuántos cargos reales ocurren?
 respuesta: 1
 tolerancia: 0
-pista: Lo viste ejecutado en este módulo (CHG-1 repetido).
+pista: Lo viste con el pedido 2: reintentó y recibió el mismo R-2.
 paso: El primer intento cobra y guarda el resultado por su clave.
 paso: El segundo con la misma clave devuelve el guardado sin volver a cobrar: 1 cargo.
 ```

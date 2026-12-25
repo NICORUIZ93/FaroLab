@@ -101,7 +101,7 @@ import { MS16_INICIO, MS16_HEAP, MS16_CARGA, MS16_LIMITE, MS16_TAIL, MS16_ERROR 
 import { MS15_INICIO, MS15_REGLA, MS15_CICLOS, MS15_REGLAS, MS15_CI, MS15_ERROR } from './codigo-vivo/microservicios-arch';
 import { MS17_ANTI, MS17_FACHADA, MS17_CDC, MS17_PESOS, MS17_CORTE, MS17_ERROR } from './codigo-vivo/microservicios-strangler';
 import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from './codigo-vivo/microservicios-15';
-import { MS18_COBRO_IDEMPOTENTE, MS18_WEBHOOK_FIRMADO, MS18_CONCILIACION } from './codigo-vivo/microservicios-18';
+import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } from './codigo-vivo/microservicios-18';
 import { MS19_MODELO_FILTRADO, MS19_ADAPTADOR, MS19_FRONTERA } from './codigo-vivo/microservicios-19';
 import { MS20_EVENT_SOURCING, MS20_CQRS } from './codigo-vivo/spring-microservices-20';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
@@ -1004,9 +1004,11 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms15-orquestacion': { title: ANIMATION_TITLES['ms15-orquestacion'], component: CodigoVivoComponent, inputs: { config: MS15_ORQUESTACION } },
   'ms15-caos-controlado': { title: ANIMATION_TITLES['ms15-caos-controlado'], component: CodigoVivoComponent, inputs: { config: MS15_CAOS_CONTROLADO } },
   'ms15-auditoria-cierre': { title: ANIMATION_TITLES['ms15-auditoria-cierre'], component: CodigoVivoComponent, inputs: { config: MS15_AUDITORIA_CIERRE } },
-  'ms18-cobro-idempotente': { title: ANIMATION_TITLES['ms18-cobro-idempotente'], component: CodigoVivoComponent, inputs: { config: MS18_COBRO_IDEMPOTENTE } },
-  'ms18-webhook-firmado': { title: ANIMATION_TITLES['ms18-webhook-firmado'], component: CodigoVivoComponent, inputs: { config: MS18_WEBHOOK_FIRMADO } },
-  'ms18-conciliacion': { title: ANIMATION_TITLES['ms18-conciliacion'], component: CodigoVivoComponent, inputs: { config: MS18_CONCILIACION } },
+  'ms18-hueco': { title: ANIMATION_TITLES['ms18-hueco'], component: CodigoVivoComponent, inputs: { config: MS18_HUECO } },
+  'ms18-pendiente': { title: ANIMATION_TITLES['ms18-pendiente'], component: CodigoVivoComponent, inputs: { config: MS18_PENDIENTE } },
+  'ms18-aviso': { title: ANIMATION_TITLES['ms18-aviso'], component: CodigoVivoComponent, inputs: { config: MS18_AVISO } },
+  'ms18-falso': { title: ANIMATION_TITLES['ms18-falso'], component: CodigoVivoComponent, inputs: { config: MS18_FALSO } },
+  'ms18-conciliar': { title: ANIMATION_TITLES['ms18-conciliar'], component: CodigoVivoComponent, inputs: { config: MS18_CONCILIAR } },
   'ms19-modelo-filtrado': { title: ANIMATION_TITLES['ms19-modelo-filtrado'], component: CodigoVivoComponent, inputs: { config: MS19_MODELO_FILTRADO } },
   'ms19-adaptador': { title: ANIMATION_TITLES['ms19-adaptador'], component: CodigoVivoComponent, inputs: { config: MS19_ADAPTADOR } },
   'ms19-frontera': { title: ANIMATION_TITLES['ms19-frontera'], component: CodigoVivoComponent, inputs: { config: MS19_FRONTERA } },

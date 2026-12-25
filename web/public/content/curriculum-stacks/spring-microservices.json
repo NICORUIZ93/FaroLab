@@ -1382,37 +1382,59 @@
    "id": "18",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
-     "title": "Cobro idempotente contra la pasarela",
+     "title": "Dónde estamos: el silencio no es un «no»",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 1,
-      "fragment": "tema-1-cobro-idempotente-contra-la-pasarela"
+      "fragment": "tema-1-donde-estamos-el-silencio-no-es-un-no"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Webhooks firmados de la pasarela",
+     "title": "Guardar el intento antes de cobrar",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 2,
-      "fragment": "tema-2-webhooks-firmados-de-la-pasarela"
+      "fragment": "tema-2-guardar-el-intento-antes-de-cobrar"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Conciliación de cobros",
+     "title": "El aviso firmado de la pasarela",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 3,
-      "fragment": "tema-3-conciliacion-de-cobros"
+      "fragment": "tema-3-el-aviso-firmado-de-la-pasarela"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Rechazar avisos falsos",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 4,
+      "fragment": "tema-4-rechazar-avisos-falsos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Conciliar: la última red",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 5,
+      "fragment": "tema-5-conciliar-la-ultima-red"
      },
      "sources": [],
      "courseSources": []
