@@ -14,7 +14,7 @@
 
 #### Explicación
 
-Desde el capítulo 6, `reparto-api` guarda pedidos y conductores en PostgreSQL (con Flyway y Docker Compose), protege sus endpoints con usuarios, roles y tokens JWT, y asigna conductores. Los capítulos 7 a 17 te mostraron herramientas para casos especiales (mensajería, lotes, GraphQL, WebFlux…); el proyecto final no las necesita todas. Lo que falta es cerrar el flujo: **entregar** el pedido, avisar con un **evento**, probarlo de punta a punta y empaquetarlo en **Docker**. Lo nuevo va resaltado.
+Desde el capítulo 6, `reparto-api` guarda pedidos y conductores en PostgreSQL (con Flyway y Docker Compose), protege sus endpoints con usuarios, roles y tokens JWT, y asigna conductores. Los capítulos 13 a 30 te mostraron herramientas para casos especiales (lotes, GraphQL, WebFlux…); el proyecto final no las necesita todas. Lo que falta es cerrar el flujo: **entregar** el pedido, avisar con un **evento**, probarlo de punta a punta y empaquetarlo en **Docker**. Lo nuevo va resaltado.
 
 ```mermaid
 flowchart LR
@@ -998,9 +998,9 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 
 #### Explicación
 
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 17). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
+**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 22). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
 
-**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 16.
+**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 21.
 
 **Cómo se hace:** construyes el jar y la imagen, creas la red, arrancas PostgreSQL con su nombre (`reparto-db`) y arrancas la aplicación pasándole `SPRING_DATASOURCE_URL`, el usuario y la clave. Después pruebas con `curl`.
 
@@ -1012,7 +1012,7 @@ sb18-docker
 
 **Ejemplo 1 · Construir la imagen**
 
-El mismo `Dockerfile` por capas del capítulo 17, en la raíz del proyecto:
+El mismo `Dockerfile` por capas del capítulo 22, en la raíz del proyecto:
 
 `Dockerfile`
 

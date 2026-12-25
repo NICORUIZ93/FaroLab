@@ -615,7 +615,7 @@ facturacion     pedidos         2          -               0               -    
 
 **Para qué sirve:** si facturación crea una factura por cada mensaje, un evento repetido es un cobro doble al cliente de Reparto. Con un consumidor idempotente, el repetido se reconoce y se ignora.
 
-**Cómo se hace:** guardas las facturas en PostgreSQL (tabla `factura`), simulas la repetición devolviendo el grupo al offset 0 con `kafka-consumer-groups.sh --reset-offsets`, y luego agregas la regla: si el pedido ya tiene factura, se ignora; y en la base, `UNIQUE (pedido_id)` como última defensa.
+**Cómo se hace:** guardas las facturas en PostgreSQL (tabla `facturas`), simulas la repetición devolviendo el grupo al offset 0 con `kafka-consumer-groups.sh --reset-offsets`, y luego agregas la regla: si el pedido ya tiene factura, se ignora; y en la base, `UNIQUE (pedido_id)` como última defensa.
 
 #### Ejemplos
 
@@ -1202,7 +1202,7 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 1. Guarda la migración y las clases de la outbox, borra `PedidoKafkaPublisher.java`, reinicia, apaga Kafka y crea un pedido. Debes ver: la respuesta en menos de un segundo y una fila en `outbox_eventos` con `enviado` vacío.
 2. Enciende Kafka con `docker compose start kafka` y espera unos segundos. Debes ver: `Outbox: evento … (pedido …) enviado a Kafka` y `Facturación: factura creada para el pedido …`.
 
-**Si no ves eso:** si al arrancar Hibernate se queja del tipo de la columna `payload`, falta `@Column(columnDefinition = "text")` en ese campo (el capítulo 6 dejó `ddl-auto: validate`). Si el relay nunca escribe, falta `@EnableScheduling` en la clase principal (capítulo 8).
+**Si no ves eso:** si al arrancar Hibernate se queja del tipo de la columna `payload`, falta `@Column(columnDefinition = "text")` en ese campo (el capítulo 4 dejó `ddl-auto: validate`). Si el relay nunca escribe, falta `@EnableScheduling` en la clase principal (capítulo 8).
 
 ### Tema 7: El error más común: el error de deserialización · Intermedio · 15 min
 

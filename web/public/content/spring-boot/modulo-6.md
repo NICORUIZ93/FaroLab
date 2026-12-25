@@ -524,7 +524,7 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 
 **Qué es:** la manilla de un evento: la muestras y entras, sin volver a la taquilla. Un **JWT** (JSON Web Token) es un texto en tres partes separadas por puntos: cabecera, datos (**claims**: quién es, qué roles tiene, cuándo vence) y una **firma**. Un **resource server** es una API que acepta tokens y revisa su firma antes de atender.
 
-**Para qué sirve:** la app de Reparto pide el token una vez con usuario y clave, y después manda solo el token, que vence en una hora. Aquí `reparto-api` firma sus propios tokens con una clave secreta (HS256); en el capítulo 16 los firmará un servidor de autorización aparte.
+**Para qué sirve:** la app de Reparto pide el token una vez con usuario y clave, y después manda solo el token, que vence en una hora. Aquí `reparto-api` firma sus propios tokens con una clave secreta (HS256); en el capítulo 21 los firmará un servidor de autorización aparte.
 
 **Cómo se hace:** agregas el starter, declaras `JwtEncoder` y `JwtDecoder` con el secreto de `application.yml`, activas `oauth2ResourceServer` y escribes `POST /token`.
 
