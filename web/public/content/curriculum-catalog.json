@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2024,
+  "currentTopics": 2025,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2024,
+  "provisionalTopics": 2025,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1976,11 +1976,11 @@
    "id": "java",
    "asset": "content/curriculum-stacks/java.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 84,
+   "currentTopicCount": 85,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 84,
+   "topicCount": 85,
    "moduleCount": 17,
    "bookCount": 0,
    "courseCount": 0,
@@ -2080,7 +2080,7 @@
      "id": "15",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "16",

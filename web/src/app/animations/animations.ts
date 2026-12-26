@@ -130,7 +130,6 @@ import { J11_HTTPCLIENT_JSON, J11_HTTPCLIENT_PARALELO, J11_HTTPCLIENT_TIMEOUTS, 
 import { J12_BUILDER_INVARIANTES, J12_DECORATOR, J12_EVOLUCION_API, J12_STRATEGY_FACTORY, J12_SUPERFICIE_PUBLICA } from './codigo-vivo/java-12';
 import { J13_JPMS_MODULE_INFO, J13_JPMS_MODULE_PATH, J13_PLUGIN_CALIENTE, J13_SERVICELOADER } from './codigo-vivo/java-13';
 import { J14_GC_JIT, J14_JCMD_SIGTERM, J14_JFR_PROFILING, J14_JLINK_APPCDS, J14_JMH_BENCHMARK, J14_JVM_MEMORIA } from './codigo-vivo/java-14';
-import { J15_SLF4J_NIVELES, J15_MDC_CONTEXTO } from './codigo-vivo/java-15';
 import { J15_ARQUITECTURA_CAPAS, J15_CONCURRENCIA_H2, J15_HTTP_CALIENTE, J15_JAR_CALIDAD, J15_PUENTE_SPRING } from './codigo-vivo/java-15';
 import { SB23_OPENAPI_ALTA, SB23_OPENAPI_ERRORES, SB23_OPENAPI_JWT, SB23_OPENAPI_SCHEMA, SB23_OPENAPI_VIVO } from './codigo-vivo/spring-boot-23-openapi';
 import { SB24_LOMBOK_ENTITY, SB24_LOMBOK_GRADLE, SB24_LOMBOK_JAVAP, SB24_LOMBOK_RECORD, SB24_LOMBOK_SEGURAS } from './codigo-vivo/spring-boot-24-lombok';
@@ -238,6 +237,7 @@ import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m0
 import { RX07_CONTEXT, RX07_HOOKS } from './codigo-vivo/react-m07-v4';
 import { RX08_QUERY, RX08_MUTACION } from './codigo-vivo/react-m08-v4';
 import { RX09_MEMO, RX09_PRUEBAS, RX09_PROYECTO } from './codigo-vivo/react-m09-v4';
+import { JLOG15_NIVELES, JLOG15_MDC, JLOG15_ARCHIVO } from './codigo-vivo/java-m15-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
@@ -1198,8 +1198,6 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'j14-jfr-profiling': { title: ANIMATION_TITLES['j14-jfr-profiling'], component: CodigoVivoComponent, inputs: { config: J14_JFR_PROFILING } },
   'j14-jmh-benchmark': { title: ANIMATION_TITLES['j14-jmh-benchmark'], component: CodigoVivoComponent, inputs: { config: J14_JMH_BENCHMARK } },
   'j14-jlink-appcds': { title: ANIMATION_TITLES['j14-jlink-appcds'], component: CodigoVivoComponent, inputs: { config: J14_JLINK_APPCDS } },
-  'j15-slf4j-niveles': { title: ANIMATION_TITLES['j15-slf4j-niveles'], component: CodigoVivoComponent, inputs: { config: J15_SLF4J_NIVELES } },
-  'j15-mdc-contexto': { title: ANIMATION_TITLES['j15-mdc-contexto'], component: CodigoVivoComponent, inputs: { config: J15_MDC_CONTEXTO } },
   'j15-arquitectura-capas': { title: ANIMATION_TITLES['j15-arquitectura-capas'], component: CodigoVivoComponent, inputs: { config: J15_ARQUITECTURA_CAPAS } },
   'j15-concurrencia-h2': { title: ANIMATION_TITLES['j15-concurrencia-h2'], component: CodigoVivoComponent, inputs: { config: J15_CONCURRENCIA_H2 } },
   'j15-http-caliente': { title: ANIMATION_TITLES['j15-http-caliente'], component: CodigoVivoComponent, inputs: { config: J15_HTTP_CALIENTE } },
@@ -1501,6 +1499,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
+  'jlog15-niveles': { title: ANIMATION_TITLES['jlog15-niveles'], component: CodigoVivoComponent, inputs: { config: JLOG15_NIVELES } },
+  'jlog15-mdc': { title: ANIMATION_TITLES['jlog15-mdc'], component: CodigoVivoComponent, inputs: { config: JLOG15_MDC } },
+  'jlog15-archivo': { title: ANIMATION_TITLES['jlog15-archivo'], component: CodigoVivoComponent, inputs: { config: JLOG15_ARCHIVO } },
   'rx09-memo': { title: ANIMATION_TITLES['rx09-memo'], component: CodigoVivoComponent, inputs: { config: RX09_MEMO } },
   'rx09-pruebas': { title: ANIMATION_TITLES['rx09-pruebas'], component: CodigoVivoComponent, inputs: { config: RX09_PRUEBAS } },
   'rx09-proyecto': { title: ANIMATION_TITLES['rx09-proyecto'], component: CodigoVivoComponent, inputs: { config: RX09_PROYECTO } },

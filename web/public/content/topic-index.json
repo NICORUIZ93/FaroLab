@@ -5833,12 +5833,16 @@
     ],
     "15": [
       {
-        "title": "SLF4J y niveles: registrar en vez de imprimir",
-        "fragment": "tema-1-slf4j-y-niveles-registrar-en-vez-de-imprimir"
+        "title": "SLF4J y niveles",
+        "fragment": "tema-1-slf4j-y-niveles"
       },
       {
-        "title": "MDC: contexto por petición para seguir una traza",
-        "fragment": "tema-2-mdc-contexto-por-peticion-para-seguir-una-traza"
+        "title": "MDC: saber de qué petición es cada línea",
+        "fragment": "tema-2-mdc-saber-de-que-peticion-es-cada-linea"
+      },
+      {
+        "title": "Archivos, rotación y lo que no se registra",
+        "fragment": "tema-3-archivos-rotacion-y-lo-que-no-se-registra"
       }
     ],
     "16": [
