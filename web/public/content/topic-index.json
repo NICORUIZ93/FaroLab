@@ -3063,6 +3063,24 @@
         "title": "Elegir el mensajero y cerrar",
         "fragment": "tema-4-elegir-el-mensajero-y-cerrar"
       }
+    ],
+    "26": [
+      {
+        "title": "Vectores: convertir un texto en números",
+        "fragment": "tema-1-vectores-convertir-un-texto-en-numeros"
+      },
+      {
+        "title": "S3 Vectors: buscar por parecido",
+        "fragment": "tema-2-s3-vectors-buscar-por-parecido"
+      },
+      {
+        "title": "Responder con contexto usando Bedrock",
+        "fragment": "tema-3-responder-con-contexto-usando-bedrock"
+      },
+      {
+        "title": "Antes de ponerlo en producción, y cierre",
+        "fragment": "tema-4-antes-de-ponerlo-en-produccion-y-cierre"
+      }
     ]
   },
   "control-1": {

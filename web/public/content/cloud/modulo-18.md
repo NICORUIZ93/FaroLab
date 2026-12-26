@@ -47,9 +47,9 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 48 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 49 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 3 |
-| **Actúa** | Hace su trabajo y vimos el efecto | 9 |
+| **Actúa** | Hace su trabajo y vimos el efecto | 8 |
 | **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 55 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
@@ -196,7 +196,7 @@ Elige según la **pregunta** que vas a hacer, no según la moda. Buscar por clav
 | EMR en EKS | Spark dentro de tu Kubernetes | **Responde** |
 | QuickSight | Tableros para el negocio | **Guarda** |
 | S3 Tables | Tablas Iceberg administradas | **Guarda** |
-| S3 Vectors | Buscar por parecido, base de los asistentes con IA | **Actúa** |
+| S3 Vectors | Buscar por parecido, base de los asistentes con IA | [Módulo 26](/curso/cloud/26) |
 | EFS | Carpeta compartida entre varios servidores | **Guarda** |
 | AWS Backup | Copias de seguridad de varios servicios en un sitio | **Guarda** |
 | Data Lifecycle Manager | Copias automáticas de discos | **Guarda** |
@@ -538,7 +538,7 @@ Para IA de verdad en tu computador, el módulo 18 de Ciberseguridad usa un model
 | Price List | Consultar precios desde un programa | **Responde** |
 | Marketplace | Comprar programas de terceros | **Responde** |
 | Bedrock | Catálogo de modelos de IA | **Responde** |
-| Bedrock Runtime | Hacerle preguntas a un modelo | **Simulado**: siempre el mismo texto de prueba |
+| Bedrock Runtime | Hacerle preguntas a un modelo | **Simulado**: siempre el mismo texto de prueba ([Módulo 26](/curso/cloud/26)) |
 | Bedrock AgentCore (control) | Crear memoria y herramientas para agentes | **Guarda** |
 | Bedrock AgentCore | Usarlas mientras el agente trabaja | **Responde** |
 | SageMaker | Entrenar y publicar modelos propios | **Guarda** |

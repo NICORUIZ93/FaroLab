@@ -1353,6 +1353,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "26",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Vectores: convertir un texto en números",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 1,
+      "fragment": "tema-1-vectores-convertir-un-texto-en-numeros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "S3 Vectors: buscar por parecido",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 2,
+      "fragment": "tema-2-s3-vectors-buscar-por-parecido"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Responder con contexto usando Bedrock",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 3,
+      "fragment": "tema-3-responder-con-contexto-usando-bedrock"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Antes de ponerlo en producción, y cierre",
+     "status": "actual",
+     "current": {
+      "module": "26",
+      "order": 4,
+      "fragment": "tema-4-antes-de-ponerlo-en-produccion-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

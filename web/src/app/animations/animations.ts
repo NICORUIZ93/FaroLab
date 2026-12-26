@@ -276,6 +276,7 @@ import { MS04_SALUD_PESOS } from './codigo-vivo/microservices-m04-salud';
 import { CL17_ATHENA, CL17_FIREHOSE, CL17_KINESIS, CL17_PARTICIONES } from './codigo-vivo/cloud-m17-datos';
 import { CL18_CLOUDFRONT, CL18_CODEBUILD, CL18_CREAR_LEER_EFECTO, CL18_IA_SIMULADA, CL18_PERMISOS, CL18_VECTORES } from './codigo-vivo/cloud-m18-mapa';
 import { CL19_AUTOESCALADO, CL19_ECR, CL19_EKS, CL19_GRUPO } from './codigo-vivo/cloud-m19-contenedores';
+import { CL26_BUSCAR, CL26_EVALUAR, CL26_RESPONDER, CL26_VECTORES } from './codigo-vivo/cloud-m26-asistente';
 import { CL25_ELEGIR } from './codigo-vivo/cloud-m25-elegir';
 import { CL25_COLA, CL25_DIARIO, CL25_GRAPHQL } from './codigo-vivo/cloud-m25-mensajes';
 import { CL24_BUSCAR, CL24_DOCUMENTOS, CL24_GRAFO, CL24_REPORTE } from './codigo-vivo/cloud-m24-bases';
@@ -1707,6 +1708,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cl25-diario': { title: ANIMATION_TITLES['cl25-diario'], component: CodigoVivoComponent, inputs: { config: CL25_DIARIO } },
   'cl25-cola': { title: ANIMATION_TITLES['cl25-cola'], component: CodigoVivoComponent, inputs: { config: CL25_COLA } },
   'cl25-elegir': { title: ANIMATION_TITLES['cl25-elegir'], component: CodigoVivoComponent, inputs: { config: CL25_ELEGIR } },
+  'cl26-vectores': { title: ANIMATION_TITLES['cl26-vectores'], component: CodigoVivoComponent, inputs: { config: CL26_VECTORES } },
+  'cl26-buscar': { title: ANIMATION_TITLES['cl26-buscar'], component: CodigoVivoComponent, inputs: { config: CL26_BUSCAR } },
+  'cl26-responder': { title: ANIMATION_TITLES['cl26-responder'], component: CodigoVivoComponent, inputs: { config: CL26_RESPONDER } },
+  'cl26-evaluar': { title: ANIMATION_TITLES['cl26-evaluar'], component: CodigoVivoComponent, inputs: { config: CL26_EVALUAR } },
   'sb30-percentil': { title: ANIMATION_TITLES['sb30-percentil'], component: CodigoVivoComponent, inputs: { config: SB30_PERCENTIL } },
   'sb30-k6': { title: ANIMATION_TITLES['sb30-k6'], component: CodigoVivoComponent, inputs: { config: SB30_K6 } },
   'sb30-postman': { title: ANIMATION_TITLES['sb30-postman'], component: CodigoVivoComponent, inputs: { config: SB30_POSTMAN } },

@@ -237,4 +237,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'API GraphQL, tema de eventos con dos grupos y cola con confirmación, en ~/labs/cloud/aurora/mensajes',
     ['aws']
   ),
+  m(26, 'Un asistente que responde con tus documentos: S3 Vectors y Bedrock', 'Asistente IA', 'Experto', '2 h 25 min', '#0f6d8c',
+    'Busca por parecido entre documentos, filtra por audiencia, arma la pregunta para un modelo y prueba la búsqueda antes de abrirla a clientes.',
+    ['Vectores: texto convertido en números', 'S3 Vectors: buscar por parecido', 'Responder con contexto usando Bedrock', 'Probar antes de producción y cierre'],
+    ['Encuentra el documento correcto', 'Impide que un cliente vea lo interno', 'Detecta una búsqueda que falla'],
+    ['¿Por qué el filtro va en la búsqueda?', '¿Qué haces si ningún documento se parece?'],
+    ['S3 Vectors', 'Bedrock', 'RAG', 'embeddings'],
+    'Asistente con búsqueda real y modelo simulado, con filtro por audiencia y una prueba de recuperación, en ~/labs/cloud/aurora/ia',
+    ['aws']
+  ),
 ];

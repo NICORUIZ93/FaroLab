@@ -21,7 +21,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M23 Auditoría (2026-12-26): CloudTrail (quién, archivos del rastro) y Verified Permissions con Cedar actúan; Config solo guarda la regla y la lección lo dice. Ejecutado desde cero.
   - [x] M24 Más bases (2026-12-26): OpenSearch, DocumentDB, Neptune (Gremlin) y Redshift (COPY desde S3) con motores reales, ejecutado desde cero. Redshift corre sobre PostgreSQL y la lección lo dice. Aurora se ve en el M12.
   - [x] M25 (2026-12-26): AppSync (GraphQL sobre DynamoDB), MSK (Redpanda) y Amazon MQ (RabbitMQ) actúan de verdad en Floci 2.7.0, ejecutado desde cero.
-  - [ ] M26 IA: S3 Vectors y Bedrock (respuesta simulada)
+  - [x] M26 (2026-12-26): asistente con S3 Vectors (búsqueda real, filtro por audiencia, prueba de recuperación) y Bedrock simulado, declarado en la lección. Ejecutado desde cero.
   - [ ] M27 Costos y respaldo
   - [ ] M28–M30 Azure, Google Cloud y Oracle Cloud con sus emuladores
   - [ ] Proyecto final del curso, siempre en el último módulo (el M16 es el proyecto integrador de la primera parte)
