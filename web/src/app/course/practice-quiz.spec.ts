@@ -21,6 +21,15 @@ solucion: 10/2000 = 5 mA.`)!;
     expect(parseNumber('5e-3')).toBe(0.005);
     expect(parseNumber('−2,5')).toBe(-2.5);
     expect(parseNumber('1.000,5')).toBe(1000.5);
+    expect(parseNumber('1.732')).toBe(1.732);
+    expect(parseNumber('0.707')).toBe(0.707);
+    expect(parseNumber('1.000.000')).toBe(1000000);
+    const raiz = parsePracticeBlock('id: r3\npregunta: raíz de 3\nrespuesta: 1.732')!;
+    expect(checkNumericAnswer('1,732', raiz)).toBe('correct');
+    expect(checkNumericAnswer('1.73', raiz)).toBe('correct');
+    const ohm = parsePracticeBlock('id: k\npregunta: ohmios\nrespuesta: 4700')!;
+    expect(checkNumericAnswer('4.700', ohm)).toBe('correct');
+    expect(checkNumericAnswer('4.701.000', ohm)).toBe('wrong');
     expect(parseNumber('abc')).toBeNull();
   });
 

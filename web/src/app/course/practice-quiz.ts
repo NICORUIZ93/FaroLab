@@ -171,7 +171,8 @@ export function parseNumber(raw: string): number | null {
   let s = raw.trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
   if (!s) return null;
   s = s.replace(/[x×·]10\^?(-?\d+)/i, 'e$1');
-  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+  // Un solo punto es decimal («1.732», «0.707»). Solo son miles con dos grupos o con coma decimal.
+  if (/^-?[1-9]\d{0,2}((\.\d{3}){2,}(,\d+)?|\.\d{3},\d+)$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
   else s = s.replace(',', '.');
   const frac = /^(-?\d+)\/(-?\d+)$/.exec(s);
   if (frac) return Number(frac[2]) === 0 ? null : Number(frac[1]) / Number(frac[2]);
@@ -292,7 +293,9 @@ export function checkNumericAnswer(input: string, spec: PracticeSpec): PracticeV
   }
   const target = spec.answer;
   const tol = Math.max(Math.abs(target) * spec.tolerance, 1e-12);
-  if (Math.abs(scaled - target) > tol) return 'wrong';
+  // El estudiante puede escribir «4.700» queriendo decir 4700: también se acepta esa lectura.
+  const thousands = /^\s*-?[1-9]\d{0,2}\.\d{3}(?![\d.,])/.test(input) ? scaled * 1000 : scaled;
+  if (Math.abs(scaled - target) > tol && Math.abs(thousands - target) > tol) return 'wrong';
   if (spec.fraction) {
     const form = fractionForm(input);
     if (form !== 'ok') return form;
