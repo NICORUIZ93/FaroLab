@@ -53,6 +53,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "1",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Qué dice cada número",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 1,
+      "fragment": "tema-1-que-dice-cada-numero"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Por qué el promedio engaña",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 2,
+      "fragment": "tema-2-por-que-el-promedio-engana"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Usuarios, pausas y pedidos por segundo",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 3,
+      "fragment": "tema-3-usuarios-pausas-y-pedidos-por-segundo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El punto en que ya no rinde más",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-el-punto-en-que-ya-no-rinde-mas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Decidir si pasa o no pasa",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 5,
+      "fragment": "tema-5-decidir-si-pasa-o-no-pasa"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

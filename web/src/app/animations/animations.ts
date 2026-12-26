@@ -105,6 +105,7 @@ import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } fr
 import { MS19_ROTO, MS19_TRADUCTOR, MS19_PUERTA, MS19_REGLA, MS19_PRUEBAS } from './codigo-vivo/microservicios-19';
 import { MS20_PRESENTE, MS20_HECHOS, MS20_GUARDAR, MS20_VISTA, MS20_CANDADO, MS20_REHACER } from './codigo-vivo/spring-microservices-20';
 import { PC00_TIENDA, PC00_UNO, PC00_ATASCO, PC00_ARREGLO } from './codigo-vivo/pruebas-carga-0';
+import { PC01_NUMEROS, PC01_PROMEDIO, PC01_PAUSA, PC01_RODILLA, PC01_UMBRAL } from './codigo-vivo/pruebas-carga-1';
 import { MS21_PUERTAS, MS21_UNA, MS21_RECORRIDO, MS21_CAOS, MS21_AUDITORIA } from './codigo-vivo/microservicios-21';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
@@ -1027,6 +1028,11 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc00-un-usuario': { title: ANIMATION_TITLES['pc00-un-usuario'], component: CodigoVivoComponent, inputs: { config: PC00_UNO } },
   'pc00-atasco': { title: ANIMATION_TITLES['pc00-atasco'], component: CodigoVivoComponent, inputs: { config: PC00_ATASCO } },
   'pc00-arreglo': { title: ANIMATION_TITLES['pc00-arreglo'], component: CodigoVivoComponent, inputs: { config: PC00_ARREGLO } },
+  'pc01-numeros': { title: ANIMATION_TITLES['pc01-numeros'], component: CodigoVivoComponent, inputs: { config: PC01_NUMEROS } },
+  'pc01-promedio': { title: ANIMATION_TITLES['pc01-promedio'], component: CodigoVivoComponent, inputs: { config: PC01_PROMEDIO } },
+  'pc01-pausa': { title: ANIMATION_TITLES['pc01-pausa'], component: CodigoVivoComponent, inputs: { config: PC01_PAUSA } },
+  'pc01-rodilla': { title: ANIMATION_TITLES['pc01-rodilla'], component: CodigoVivoComponent, inputs: { config: PC01_RODILLA } },
+  'pc01-umbral': { title: ANIMATION_TITLES['pc01-umbral'], component: CodigoVivoComponent, inputs: { config: PC01_UMBRAL } },
   'ms21-puertas': { title: ANIMATION_TITLES['ms21-puertas'], component: CodigoVivoComponent, inputs: { config: MS21_PUERTAS } },
   'ms21-una': { title: ANIMATION_TITLES['ms21-una'], component: CodigoVivoComponent, inputs: { config: MS21_UNA } },
   'ms21-recorrido': { title: ANIMATION_TITLES['ms21-recorrido'], component: CodigoVivoComponent, inputs: { config: MS21_RECORRIDO } },

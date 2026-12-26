@@ -6540,6 +6540,28 @@
         "title": "Arreglarlo y demostrarlo",
         "fragment": "tema-4-arreglarlo-y-demostrarlo"
       }
+    ],
+    "1": [
+      {
+        "title": "Qué dice cada número",
+        "fragment": "tema-1-que-dice-cada-numero"
+      },
+      {
+        "title": "Por qué el promedio engaña",
+        "fragment": "tema-2-por-que-el-promedio-engana"
+      },
+      {
+        "title": "Usuarios, pausas y pedidos por segundo",
+        "fragment": "tema-3-usuarios-pausas-y-pedidos-por-segundo"
+      },
+      {
+        "title": "El punto en que ya no rinde más",
+        "fragment": "tema-4-el-punto-en-que-ya-no-rinde-mas"
+      },
+      {
+        "title": "Decidir si pasa o no pasa",
+        "fragment": "tema-5-decidir-si-pasa-o-no-pasa"
+      }
     ]
   },
   "react": {

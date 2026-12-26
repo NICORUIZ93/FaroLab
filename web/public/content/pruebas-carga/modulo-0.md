@@ -11,7 +11,7 @@
 
 En Windows usa la terminal Ubuntu de WSL. La primera vez, Docker descarga las imágenes y tarda varios minutos según tu conexión.
 
-**Sigues con:** el siguiente capítulo del curso, sobre cómo leer los números de una prueba.
+**Sigues con:** [Módulo 1: Cómo leer los resultados](/curso/pruebas-carga/1).
 
 ## Aprende construyendo
 

@@ -8,4 +8,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['k6 2.4', 'Docker Compose'],
     'Dominar: tu primera prueba de carga.'),
+  m(1, 'Cómo leer los resultados', 'Leer resultados', 'Fundamentos', '1 h 40 min', '#b45309',
+    'Promedio, mediana y percentiles, ley de Little, tiempo de reflexión, la rodilla de capacidad y umbrales que detienen una publicación.',
+    ['Qué dice cada número', 'Por qué el promedio engaña', 'Usuarios, pausas y pedidos por segundo', 'El punto en que ya no rinde más', 'Decidir si pasa o no pasa'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['k6 2.4', 'Docker Compose'],
+    'Dominar: leer los resultados de una prueba de carga.'),
 ];
