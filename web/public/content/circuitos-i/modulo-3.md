@@ -242,7 +242,7 @@ Con las tres cargas, la red completa (resuelta por nodos) y el equivalente de Th
 |---|---|---|
 | \(R_{Th} = 11\ \Omega\) | No apagaste la fuente: sumaste 6 + 3 + 2 | Fuente de tensión apagada = corto; queda \(6 \parallel 3 + 2\). |
 | \(V_{Th} = 15\ \text{V}\) | Ignoraste el divisor | Con a-b abierto, sobre el 3 Ω hay \(15 \cdot 3/9\). |
-| Superposición da 12 V | Apagaste la fuente de corriente como corto | Fuente de corriente apagada = circuito **abierto**. |
+| Superposición da 4 V | Apagaste la fuente de corriente como corto | Fuente de corriente apagada = circuito **abierto**. |
 
 ### Retos para afianzar
 

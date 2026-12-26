@@ -8,9 +8,6 @@
 - Justificar por qué la representación fasorial \(v(t) = \operatorname{Re}\{\mathbf{V} e^{j\omega t}\}\) convierte derivadas en multiplicaciones por \(j\omega\).
 - Deducir las impedancias complejas \(Z_R = R\), \(Z_L = j\omega L\) y \(Z_C = \frac{1}{j\omega C} = -j\frac{1}{\omega C}\).
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Senoides y fasores**.
-
 ### Tema 1: Por qué funcionan los fasores: Euler y Re{V e^(jωt)} · Integración · 30 min
 
 #### Problema de apertura

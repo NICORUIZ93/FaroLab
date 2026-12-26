@@ -185,7 +185,7 @@ El receptor va a 22,5 cm del fondo, sobre el eje. Si lo colocas a 10 cm (en el b
 | La mediatriz te da pendiente \(\frac{3}{4}\) o \(-\frac{4}{3}\) | Invertiste sin cambiar el signo, o al revés | Perpendicular: invierte **y** cambia el signo. |
 | Centro \((-3, 2)\) en el Paso 4 | Signos al leer \((x - h)\) | \((x - 3)\) da \(h = 3\); \((y + 2)\) da \(k = -2\). |
 | Radio 25 | Olvidaste la raíz | \(r^2 = 25 \Rightarrow r = 5\). |
-| \(p = 2{,}5\ \text{cm}\) | Usaste el diámetro (60) o el radio sin elevar | El punto del borde es \((30, 10)\) y \(x\) va al cuadrado. |
+| \(p = 90\ \text{cm}\) o \(p = 0{,}75\ \text{cm}\) | Usaste el diámetro (60), o el radio (30) sin elevar al cuadrado | El punto del borde es \((30, 10)\) y \(x\) va al cuadrado. |
 
 ### Retos para afianzar
 

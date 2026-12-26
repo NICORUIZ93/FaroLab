@@ -245,7 +245,7 @@ Un electrón tarda más de media hora en avanzar un metro de cable, y aun así l
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| \(R = 1{,}13\times 10^{6}\ \Omega\) | Usaste el área en mm² | \(1{,}5\ \text{mm}^2 = 1{,}5\times 10^{-6}\ \text{m}^2\). |
+| \(R = 1{,}13\times 10^{-6}\ \Omega\) | Usaste el área en mm² | \(1{,}5\ \text{mm}^2 = 1{,}5\times 10^{-6}\ \text{m}^2\). |
 | La batería entrega más de 12 V | Sumaste \(Ir\) | La resistencia interna **resta**. |
 | Corrientes de malla negativas | Signos de las fuentes al revés | Comprueba el sentido de recorrido y en qué borne entras a cada fuente. |
 | \(v(\tau) = 5{,}69\ \text{V}\) | Usaste la fórmula de carga | En la descarga: \(v = V_0e^{-t/\tau}\). |

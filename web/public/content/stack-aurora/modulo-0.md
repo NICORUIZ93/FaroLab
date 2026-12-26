@@ -15,7 +15,7 @@ Este curso es transversal: reúne un **stack de producción moderno** —un back
 
 Todo el backend corre sobre **Node.js 22 LTS**. Instálalo según tu sistema:
 
-- **Windows:** descarga el instalador `.msi` desde nodejs.org (versión 22 LTS) y acéptalo con las opciones por defecto; incluye `npm`. Verifica en PowerShell con `node -v` y `npm -v`. Alternativa recomendada: `winget install OpenJS.NodeJS.LTS`.
+- **Windows:** descarga el instalador `.msi` desde nodejs.org (versión 22 LTS) y acéptalo con las opciones por defecto; incluye `npm`. Verifica en PowerShell con `node -v` y `npm -v`. No uses `winget install OpenJS.NodeJS.LTS` para este curso: instala la LTS más reciente (la 26 en diciembre de 2026), no la 22.
 - **macOS:** con Homebrew, `brew install node@22` y luego `brew link node@22`. Sin Homebrew, usa el instalador `.pkg` de nodejs.org. Verifica con `node -v`.
 - **Linux (Ubuntu/Debian):** usa NodeSource — `curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -` y después `sudo apt-get install -y nodejs`. Verifica con `node -v`.
 

@@ -96,7 +96,7 @@ Con \(K_p=9\), \(e_{ss}=1/19=0.0526\); con \(K_p=49\), \(0.0101\). Se reduce, no
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\).
 
-Con P, \(K_p=4\): lazo \(s^2+s+4\), \(\zeta=0.25\), \(M_p=44.4\%\). Ante escalón el error es 0 (tipo 1); ante rampa vale \(1/K_v=1\), el 100% de la pendiente. El P no cambia el tipo, así que no reduce ese error de rampa.
+Con P, \(K_p=4\): lazo \(s^2+s+4\), \(\zeta=0.25\), \(M_p=44.4\%\). Ante escalón el error es 0 (tipo 1); ante rampa, \(K_v=K_p=4\) y el error vale \(1/4=0.25\). Subir \(K_p\) lo reduce, pero el P no cambia el tipo: ese error nunca llega a cero.
 
 Con PI, \(C=K_p(1+1/(T_i s))\): el lazo pasa a tipo 2 y anula el error de rampa, pero agrega fase negativa y reduce el margen.
 

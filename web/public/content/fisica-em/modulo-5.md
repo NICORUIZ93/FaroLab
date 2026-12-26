@@ -238,7 +238,7 @@ bobina de motor: torque máximo = N I A B = 0.030 N·m
 |---|---|---|
 | Radio en kilómetros | Usaste la masa del protón en gramos | \(m_p = 1{,}673\times 10^{-27}\ \text{kg}\). |
 | La fuerza apunta hacia afuera del círculo | Usaste la mano izquierda o invertiste el orden \(\vec B\times\vec v\) | Es \(\vec v\times\vec B\), mano derecha. |
-| Campo del cable 100 veces mayor | Usaste 5 en vez de 0,05 m | Distancias en metros. |
+| Campo del cable 100 veces menor | Usaste 5 en vez de 0,05 m | Distancias en metros. |
 | \(B\) del solenoide con \(N\) en lugar de \(n\) | Olvidaste dividir entre el largo | \(n = \frac{N}{\ell}\). |
 
 ### Retos para afianzar

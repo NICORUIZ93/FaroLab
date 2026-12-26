@@ -85,7 +85,7 @@ let suscripcion = pesos.sink(
     receiveCompletion: { print("terminó:", $0) },
     receiveValue: { print("llegó un peso:", $0) }
 )
-print("fin del programa; suscripción viva:", suscripcion is AnyCancellable)
+print("fin del programa")
 ```
 
 ```bash
@@ -97,7 +97,7 @@ llegó un peso: 800
 llegó un peso: 1250
 llegó un peso: 300
 terminó: finished
-fin del programa; suscripción viva: true
+fin del programa
 ```
 
 Un arreglo se vuelve publicador con `.publisher`: entrega sus tres valores y luego avisa que **terminó**. El `sink` recibe las dos cosas por separado: valores y finalización.
@@ -157,14 +157,14 @@ print("se envió un valor")
 ```
 
 ```bash
-swift run -q 2>&1
+swift run -q 2>/dev/null
 ```
 
 ```salida
 se envió un valor
 ```
 
-El valor se envió pero **nadie lo recibió**: como el `AnyCancellable` no se guardó, la suscripción se canceló apenas se creó. En una pantalla real, esto es un buscador que «no hace nada».
+El valor se envió pero **nadie lo recibió**: como el `AnyCancellable` no se guardó, la suscripción se canceló apenas se creó. En una pantalla real, esto es un buscador que «no hace nada». El compilador lo advierte: quita el `2>/dev/null` y verás `warning: result of call to 'sink(receiveValue:)' is unused`.
 
 #### Comprueba que funciona
 

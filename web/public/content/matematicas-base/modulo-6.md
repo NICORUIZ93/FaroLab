@@ -258,7 +258,7 @@ En potencia, ese factor es \(0{,}707^2 = 0{,}5\): la **mitad** de la potencia. P
 | \(v(\tau)\) te da \(4{,}4\ \text{V}\) | Calculaste \(12\,e^{-1}\) (descarga) | La carga es \(12(1 - e^{-1})\). |
 | \(e^{-1}\) te da \(-2{,}718\) | Tecleaste \(-e^{1}\) | Usa la tecla `e^x` con el exponente \(-1\) entre paréntesis. |
 | \(t\) negativo en el Paso 4 | Perdiste un signo menos | \(\ln 0{,}5\) es negativo; con el \(-\frac{t}{\tau}\) los signos se cancelan. |
-| \(66\ \text{dB}\) te da \(126\) | Sumaste en dB pero multiplicaste también | O multiplicas ganancias, o sumas dB: nunca las dos cosas. |
+| \(66\ \text{dB}\) te da \(132\) | Multiplicaste las ganancias, las pasaste a dB (66) y volviste a sumar los 66 de los dB | O multiplicas ganancias, o sumas dB: nunca las dos cosas. |
 
 ### Retos para afianzar
 

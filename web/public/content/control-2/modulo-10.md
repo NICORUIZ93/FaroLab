@@ -57,7 +57,7 @@ paso: **Controlador.** \(C(s) = \dfrac{2s + 8}{s}\). ✓
 
 #### Marco teórico
 
-La solución existe solo si planta y controlador no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
+La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de la planta no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
 
 #### Práctica guiada
 

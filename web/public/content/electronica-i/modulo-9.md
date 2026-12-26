@@ -8,9 +8,6 @@
 - Distinguir corte, región óhmica (triodo) y saturación en un MOSFET de canal N.
 - Usar el MOSFET como interruptor de potencia con **diodo flyback** para cargas inductivas.
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Transistores MOSFET**.
-
 ### Tema 1: Regiones de corte, triodo y saturación e interruptor · Integración · 40 min
 
 #### Problema de apertura

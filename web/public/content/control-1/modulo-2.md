@@ -34,7 +34,7 @@ y &= G(r-y) \implies y(1+G)=Gr \implies \frac{y}{r} = \frac{G}{1+G}
 \end{aligned}
 \]
 
-El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error baja al \(1\%\); en lazo abierto sería del \(100\%\). El precio: más ganancia puede desestabilizar (módulos 15–17).
+El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \approx 1\%\). El precio: más ganancia puede desestabilizar (módulos 11, 16 y 17).
 
 ![Lazo cerrado con referencia, error, controlador, planta y sensor](/content/figures/control-1/lazo-cerrado.svg)
 

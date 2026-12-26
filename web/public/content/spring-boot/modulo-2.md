@@ -4,7 +4,7 @@
 
 **Punto de partida:** si vienes del capítulo 1, sigue con tu proyecto. Si empiezas aquí, descarga [`reparto-api-cap1.zip`](/starters/reparto-api-cap1.zip) (el proyecto tal como queda al final del capítulo 1, compilado y comprobado), descomprímelo con `unzip reparto-api-cap1.zip -d ~` y entra con `cd ~/reparto-api`. Necesitas JDK 25 (capítulo 0, tema 1).
 
-**Para practicar:** sigue en `~/reparto-api` (capítulo 1). Arranca siempre con el perfil `dev` para tener los pedidos de ejemplo: `./gradlew bootRun --args='--spring.profiles.active=dev'`. Los `curl` van en otra terminal. En Windows (PowerShell), escribe `curl.exe` y cambia las comillas simples del JSON por comillas dobles escapadas, o usa Git Bash.
+**Para practicar:** sigue en `~/reparto-api` (capítulo 1). Arranca siempre con el perfil `dev` para tener los pedidos de ejemplo: `./gradlew bootRun --args='--spring.profiles.active=dev'`. Los `curl` van en otra terminal. En Windows lo más simple es usar Git Bash: los `curl` funcionan tal cual. En PowerShell 7 escribe `curl.exe` y deja lo demás igual. PowerShell 5.1 (el que trae Windows) borra las comillas del JSON: guarda el cuerpo en `pedido.json` y envíalo con `-d '@pedido.json'`. Tu versión sale con `$PSVersionTable.PSVersion`.
 
 **Vienes de:** [Módulo 1: Inversión de control (IoC) y beans](/curso/spring-boot/1).
 
@@ -1398,7 +1398,7 @@ BUILD SUCCESSFUL in 11s
 
 1. Manda el `POST` con la coma de más (`32000,}`). Debes ver: `HTTP/1.1 400` y `{"detail":"Failed to read request","status":400,"title":"Bad Request"}`.
 
-**Si no ves eso:** en Windows (PowerShell) el JSON llega roto → escribe `curl.exe` y comillas dobles escapadas, o usa Git Bash, como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
+**Si no ves eso:** en Windows (PowerShell) el JSON llega roto → usa Git Bash, o `curl.exe` con el JSON en un archivo (`-d '@pedido.json'`), como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 
 ## Autoevaluación del capítulo
 

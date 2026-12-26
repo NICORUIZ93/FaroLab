@@ -24,7 +24,7 @@ Cada programa Dart arranca dentro de `void main()` y ejecuta instrucciones de ar
 
 | Sistema Operativo | Comando recomendado |
 |---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id Git.Git Microsoft.VisualStudioCode` (y Flutter SDK desde docs.flutter.dev) |
+| **Windows 11/10** (PowerShell) | `winget install -e --id Git.Git` y después `winget install -e --id Microsoft.VisualStudioCode` (y Flutter SDK desde docs.flutter.dev) |
 | **macOS** (Terminal + Homebrew) | `brew install --cask flutter && brew install git` |
 | **Linux** (Ubuntu / Debian) | `sudo snap install flutter --classic && sudo apt install -y git curl unzip` |
 

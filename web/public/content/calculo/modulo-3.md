@@ -121,7 +121,7 @@ Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) au
 **Fundamento teórico:** El valor promedio de una función en \([a,b]\) es la altura constante que produciría la misma área: \(\bar{f} = \frac{1}{b-a}\int_a^b f(x)\,dx\). En señales alternas (como corriente sinusoidal), el promedio en un ciclo es cero aunque disipen calor en una resistencia; por eso se define el **valor eficaz (RMS)** como la raíz del promedio del cuadrado: \(X_{\text{RMS}} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}\).
 
 #### De dónde sale \(V_{\text{rms}} = \dfrac{V_m}{\sqrt{2}}\)
-El **valor eficaz (RMS)** de una señal periódica \(v(t)\) de periodo \(T\) es la corriente continua equivalente que disiparía la **misma potencia media** en una resistencia \(R\): \(\frac{V_{\text{rms}}^2}{R} = \frac{1}{T}\int_0^T \frac{v^2(t)}{R}\,dt\). Para \(v(t) = V_m \operatorname{sen}(\omega t)\) con \(\omega T = 2\pi\), usando \(\operatorname{sen}^2(\omega t) = \frac{1 - \cos(2\omega t)}{2}\):
+El **valor eficaz (RMS)** de una señal periódica \(v(t)\) de periodo \(T\) es el voltaje continuo que disiparía la **misma potencia media** en una resistencia \(R\): \(\frac{V_{\text{rms}}^2}{R} = \frac{1}{T}\int_0^T \frac{v^2(t)}{R}\,dt\). Para \(v(t) = V_m \operatorname{sen}(\omega t)\) con \(\omega T = 2\pi\), usando \(\operatorname{sen}^2(\omega t) = \frac{1 - \cos(2\omega t)}{2}\):
 
 \[
 \begin{aligned}

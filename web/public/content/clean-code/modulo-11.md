@@ -90,7 +90,7 @@ src/main/java/co/reparto/pedidos/domain/ReglaDeNegocioException.java
 #### Comprueba que funciona
 
 1. Antes de crear el proyecto, en la carpeta `dominio` del capítulo 10 ejecuta `java Main.java`. Debes ver: las dos líneas del último ejemplo, empezando por `No existe el pedido 00000000-0000-0000-0000-000000000001`.
-2. Ejecuta `find src -name "*.java" | sort` (en Windows, `dir /s /b src\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`, todos bajo `src/main/java/co/reparto/pedidos/domain/`.
+2. Ejecuta `find src -name "*.java" | sort` (en PowerShell, `dir src -Recurse -Filter *.java -Name`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`, todos bajo `src/main/java/co/reparto/pedidos/domain/`.
 
 **Si no ves eso:** si `./gradlew` no existe, falta copiar `gradlew`, `gradlew.bat` y la carpeta `gradle/` del capítulo 6. Si el build dice `package co.reparto.pedidos.domain does not exist` o similar, los archivos quedaron en `src/main/java/` sin las carpetas del paquete → crea `co/reparto/pedidos/domain/` y muévelos ahí.
 

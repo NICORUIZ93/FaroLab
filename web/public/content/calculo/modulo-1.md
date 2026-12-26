@@ -590,7 +590,7 @@ Un alumno derivó \(\operatorname{sen}(5t)\) como \(\cos(5t)\), olvidando multip
 | Fórmula | Significado | Dónde se dedujo |
 | \((fg)' = f'g + fg'\) | Regla del producto | Tema 5 |
 | \((f(g(x)))' = f'(g(x))g'(x)\) | Regla de la cadena | Tema 6 |
-| \((e^x)' = e^x,\; (\ln x)' = 1/x,\; (\operatorname{sen} x)' = \cos x\) | Derivadas trascendentes | Temas 3–4 |
+| \((e^x)' = e^x,\; (\ln x)' = 1/x,\; (\operatorname{sen} x)' = \cos x\) | Derivadas trascendentes | Temas 7–8 |
 
 ## Bibliografía
 

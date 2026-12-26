@@ -89,9 +89,6 @@ Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reapa
 
 **Fundamento teórico:** Para integrar productos \(\int \sin^m x \cos^n x\,dx\), la paridad de los exponentes dicta la estrategia: si al menos un exponente es **impar**, separas un factor para formar \(du\) y conviertes el resto con \(\sin^2 x + \cos^2 x = 1\). Si ambos exponentes son **pares**, usas identidades de ángulo mitad (\(\sin^2 x = \frac{1-\cos 2x}{2}\)) para reducir el grado.
 
-#### Problema de apertura
-Para invertir una Transformada de Laplace aparece \(\int \frac{5s+7}{(s+1)(s+3)}\,ds\). ¿Cómo partes esa fracción en dos fracciones simples?
-
 Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un factor \(\operatorname{sen} x\,dx\) y cambiamos \(\operatorname{sen}^2 x = 1 - \cos^2 x\) para sustituir \(u = \cos x\). Si ambos son pares, usamos las identidades de ángulo doble: \(\operatorname{sen}^2 x = \frac{1-\cos 2x}{2}\) y \(\cos^2 x = \frac{1+\cos 2x}{2}\).
 
 ### Tema 5: Sustitución trigonométrica · Intermedio · 30 min
@@ -105,6 +102,9 @@ Para eliminar \(\sqrt{a^2 - x^2}\), aprovechamos \(1 - \operatorname{sen}^2\thet
 ### Tema 6: Fracciones parciales: factores lineales distintos (método de cubrimiento) · Intermedio · 35 min
 
 > 📖 Larson 8.5 (PDF 572–574). Estudia el **Ejemplo 8.5.1** (factores lineales distintos).
+
+#### Problema de apertura
+Para invertir una Transformada de Laplace aparece \(\int \frac{5s+7}{(s+1)(s+3)}\,ds\). ¿Cómo partes esa fracción en dos fracciones simples?
 
 #### Idea y método de Heaviside (cubrimiento)
 Si tenemos una fracción propia \(\frac{P(s)}{(s - p_1)(s - p_2)}\) con raíces distintas, siempre puede escribirse como \(\frac{A}{s - p_1} + \frac{B}{s - p_2}\). Para hallar \(A\) sin resolver sistemas largos, **multiplicamos ambos lados por \((s - p_1)\)** y evaluamos en \(s = p_1\):
@@ -215,7 +215,7 @@ python3 taller4.py
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| \(A = 1\) en el Paso 1 | Evaluaste en \(s = 1\) | Se evalúa donde se anula el factor tapado: \(s = -1\). |
+| \(A = \frac{4}{3}\) en el Paso 1 | Evaluaste en \(s = 1\) | Se evalúa donde se anula el factor tapado: \(s = -1\). |
 | Los coeficientes no reconstruyen la función | Error de signo | Suma las fracciones con denominador común y compara con la original. |
 | `apart` deja algo sin descomponer | El denominador tiene un cuadrático sin raíces reales | Es correcto: queda un término \(\frac{Ms + N}{s^2 + bs + c}\) (Tema de cuadráticos irreducibles). |
 
@@ -299,8 +299,6 @@ Predice qué conviene elegir como \(u\) en \(\int t e^{-st}dt\) para que desapar
 
 #### Detecta el error
 Un compañero aplicó integración por partes y volvió a elegir \(u = e^{-st}\) en la segunda pasada, regresando a \(0 = 0\). Explica qué regla rompió.
-
-> **Método sistemático para tasas relacionadas:** (1) Dibuja e identifica qué magnitudes varían con el tiempo \(t\); (2) Escribe la ecuación geométrica que las vincula *antes* de sustituir números; (3) Deriva ambos lados respecto a \(t\) aplicando regla de la cadena; (4) Sustituye el instante numérico al final.
 
 #### Ejercicio 6 (Nivel 1 · Básico)
 

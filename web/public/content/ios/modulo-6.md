@@ -407,7 +407,7 @@ print(consulta.predicate != nil)
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sort -u | head -3
 ```
 
 ```salida

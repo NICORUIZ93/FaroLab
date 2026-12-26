@@ -9,7 +9,7 @@
 Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
 
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Laplace (`senales-sistemas` M5–M8), complejos (`matematicas-base` M15/M19) ni álgebra matricial (`algebra-lineal`). Las evaluaciones y parciales van al final como anexos (M19–M20).
+> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Laplace (`senales-sistemas` M5–M8), complejos (`matematicas-base` M7) ni álgebra matricial (`algebra-lineal`). Las evaluaciones y parciales van al final como anexos (M19–M20).
 
 Este curso empieza en cero y termina en el nivel de Ogata: cada fórmula se deduce antes de usarse. Aquí tienes el mapa, el método de estudio y el plan para llegar al examen.
 
@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 ### Repaso previo por enlace (Fuente Única de Verdad)
-- **Números complejos y forma polar/Euler:** consulta `matematicas-base` (Módulos 15 y 19).
+- **Números complejos y forma polar/Euler:** consulta `matematicas-base` (Módulo 7).
 - **Transformada de Laplace e inversa por fracciones parciales:** consulta `senales-sistemas` (Módulos 5–8).
 - **Espacio de estados, controlabilidad, LQR y control digital:** continúa después en `control-2`.
 

@@ -36,7 +36,7 @@ Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotad
 
 **Por qué.** Cada polo aporta \(e^{s_i t}=e^{\sigma_i t}e^{j\omega_i t}\). Si \(\sigma_i<0\), el término decae; si \(\sigma_i>0\), crece sin límite; si \(\sigma_i=0\), no decae (marginal).
 
-**Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: sus raíces incluyen una con parte real positiva. Hay que examinar las raíces o usar Routh.
+**Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: se factoriza \((s+2)(s^2-s+3)\) y las dos raíces de \(s^2-s+3\) tienen parte real \(+0.5\). Hay que examinar las raíces o usar Routh.
 
 ### Tema 2: El arreglo de Routh
 

@@ -9,9 +9,6 @@
 - **Deducir de dónde salen** \(\alpha = \frac{R}{2L}\) (serie), \(\alpha = \frac{1}{2RC}\) (paralelo) y \(\omega_0 = \frac{1}{\sqrt{LC}}\).
 - Resolver respuestas naturales y al escalón en los tres regímenes de amortiguamiento.
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Circuitos de segundo orden RLC**.
-
 ### Tema 1: RLC serie sin fuente: EDO y deducción de α y ω₀ · Integración · 40 min
 
 #### Problema de apertura

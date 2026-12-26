@@ -115,7 +115,7 @@ Los \(c_i\) salen de la condición inicial: \(\mathbf{x}(0) = c_1\mathbf{v}_1 + 
 | todos con parte real negativa | **estable**: vuelve a cero |
 | alguno con parte real positiva | **inestable**: crece sin límite |
 | complejos \(\sigma \pm j\omega\) | oscila a \(\omega\) rad/s, con envolvente \(e^{\sigma t}\) |
-| parte real cero | oscila sin crecer ni apagarse |
+| parte real cero, sin repetirse | ni crece ni se apaga: \(\pm j\omega\) oscila para siempre y \(\lambda = 0\) se queda quieto |
 
 Es la misma tabla de los polos de Matemáticas Base (Capítulo 5): **los autovalores de \(A\) son los polos del sistema**. Esa es la conexión entre la representación en función de transferencia y la de variables de estado.
 

@@ -145,7 +145,7 @@ C(s) &= 2\frac{s+0.1}{s+0.01}
 \end{aligned}
 \]
 
-En continua vale \(2(0.1/0.01)=20\); en alta frecuencia, 2. El cero y el polo están muy por debajo del cruce (\(\approx4.5\,\text{rad/s}\)), así que su fase en el cruce es pequeña.
+En continua vale \(2(0.1/0.01)=20\); en alta frecuencia, 2. El cruce queda en \(\omega_{gc}=1.25\,\text{rad/s}\), más de diez veces por encima del cero, así que el atraso quita ahí solo \(4.1^\circ\): \(\arctan(1.25/0.1)-\arctan(1.25/0.01)=85.4^\circ-89.5^\circ\). El margen de fase queda en \(34.5^\circ\).
 
 #### Ejercicio 3 (Nivel 2 · Aplicación)
 
@@ -168,7 +168,7 @@ En continua, el factor es \(0.2/0.04=5\).
 
 ### Tema 3: Implementación con RC y op-amps
 
-**Red pasiva de adelanto.** \(R_1\) en serie, \(R_2\) en paralelo con \(C\):
+**Red pasiva de adelanto.** \(R_1\) en paralelo con \(C\), los dos entre la entrada y la salida; \(R_2\) de la salida a tierra:
 
 \[
 \begin{aligned}
@@ -178,7 +178,7 @@ En continua, el factor es \(0.2/0.04=5\).
 
 El cero está en \(-1/(R_1C)\) y el polo en \(-1/((R_1\parallel R_2)C)\). Como \(R_1\parallel R_2<R_1\), el polo está más a la izquierda: adelanto.
 
-**Red pasiva de atraso.** \(R_1\) en serie con la entrada y el paralelo \(R_2\parallel C\) a la salida:
+**Red pasiva de atraso.** \(R_1\) entre la entrada y la salida; de la salida a tierra, \(R_2\) en serie con \(C\):
 
 \[
 \begin{aligned}

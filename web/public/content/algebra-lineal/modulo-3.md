@@ -214,7 +214,7 @@ Si un modelo da \(\kappa\) enorme: revisa si dos ecuaciones miden casi lo mismo 
 | Síntoma | Causa | Solución |
 |---|---|---|
 | \(A^{-1} = \begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}\) | Olvidaste dividir entre el determinante | Multiplica por \(\frac{1}{5}\). |
-| El punto original da \((0, 6{,}48)\) o similar | Usaste \(R\) en vez de \(R^T\) | Para deshacer, la inversa: \(R^T\). |
+| El punto original da \((1{,}22;\ 6{,}36)\) | Usaste \(R\) en vez de \(R^T\) | Para deshacer, la inversa: \(R^T\). |
 | `LinAlgError: Singular matrix` al invertir | \(\det = 0\) | Esa matriz no tiene inversa; revisa el modelo. |
 | `det(A)` da `4.999999999999999` | Redondeo en coma flotante | Es 5; por eso se redondea al imprimir. |
 

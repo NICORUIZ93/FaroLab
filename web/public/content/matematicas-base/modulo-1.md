@@ -219,7 +219,7 @@ Antes de confiar en la calculadora, estima el orden de magnitud: \(\sqrt{10^{-9}
 | \(I = 1{,}49\ \text{A}\) o \(1490\ \text{A}\) | No convertiste el kΩ, o lo pusiste como \(10^{-3}\) | \(\text{k} = 10^{3}\). Revisa la tabla del Paso 0. |
 | \(Q = 0{,}564\ \text{C}\) | Usaste \(\mu = 10^{-3}\) | \(\mu = 10^{-6}\). |
 | \(E\) te da el doble | Olvidaste el \(\frac{1}{2}\) | La energía es \(\frac{1}{2}CV^2\). |
-| \(E\) te da \(282\ \mu\text{J}\) | Elevaste \(C\) al cuadrado en vez de \(V\) | El cuadrado afecta solo a \(V\). |
+| \(E\) te da \(282\ \mu\text{J}\) | Olvidaste elevar \(V\) al cuadrado: \(\tfrac{1}{2}(47)(12)\) | \(12^2 = 144\); el cuadrado va en \(V\). |
 | \(f\) sale \(159\ \text{kHz}\) o similar | Calculaste \(\sqrt{10^{-9}}\) como \(10^{-4{,}5}\) mal tecleado, o \(LC\) mal | Rehaz el Paso 5.1 con el truco del exponente par. |
 
 ### Retos para afianzar

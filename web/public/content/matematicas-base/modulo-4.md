@@ -211,7 +211,7 @@ Sustituye en las tres: (1) \(10 - 2 = 8\) ✓; (2) \(-4 + 6 + 6 = 8\) ✓; (3) \
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| En el Paso 2 te da \(I_1 = 3{,}5\) | Multiplicaste el lado izquierdo por 2 pero no el derecho | \(6I_1 - 4I_2 = 10\) por 2 es \(= 20\). |
+| En el Paso 2 te da \(I_1 = 0{,}75\) | Multiplicaste el lado izquierdo por 2 pero no el derecho | \(6I_1 - 4I_2 = 10\) por 2 es \(= 20\). |
 | \(D = 64\) en el Paso 3 | Sumaste \(48 + 16\) | \(ad - bc = 48 - (-4)(-4) = 48 - 16\). |
 | \(I_2\) de Cramer sale negativo | Reemplazaste la columna equivocada | Para \(I_2\), la columna de resultados va en el lugar de la segunda columna. |
 | En el Paso 5 te queda una ecuación con dos incógnitas | No sustituiste ambas expresiones en (2) | Usa (1) para \(I_1\) y (3) para \(I_3\); en (2) solo debe quedar \(I_2\). |

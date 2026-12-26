@@ -65,7 +65,7 @@ Para \(G_0=\dfrac{\prod(s+z_i)}{\prod(s+p_j)}\), con \(n\) polos y \(m\) ceros:
 y centro
 \[
 \begin{aligned}
-\sigma_a &= \frac{\sum p_j-\sum z_i}{n-m}
+\sigma_a &= \frac{\sum(\text{posición de los polos})-\sum(\text{posición de los ceros})}{n-m}
 \end{aligned}
 \]
 4. **Quiebre.** Donde dos ramas se separan del eje real: se resuelve \(\frac{dK}{ds}=0\) con \(K=-\frac{D(s)}{N(s)}\).

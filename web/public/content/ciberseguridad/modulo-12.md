@@ -542,7 +542,7 @@ Un cambio de hora altera el orden aparente de los eventos. Puede ser una simple 
 
 #### Comprueba que funciona
 
-1. Si tienes Windows, abre PowerShell como administrador y prueba `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5`. Este paso no se ejecutó para la lección, porque el laboratorio corre en Linux.
+1. Si tienes Windows, abre PowerShell como administrador y prueba `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5`. Debes ver: cinco filas con fecha e Id 4624, los últimos inicios de sesión correctos.
 
 2. Al terminar, apaga todo con `docker compose down`.
 

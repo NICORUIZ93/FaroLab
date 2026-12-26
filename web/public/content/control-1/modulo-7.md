@@ -72,7 +72,7 @@ Y(s) &= \frac{AK}{s^2(\tau s+1)} \implies y(t)=AK\left(t-\tau+\tau e^{-t/\tau}\r
 \end{aligned}
 \]
 
-En régimen, el sistema sigue la rampa con un retraso constante \(AK\tau\) y un error \(A\tau\).
+En régimen, la salida sube con pendiente \(AK\) y va \(\tau\) segundos atrás: la distancia vertical con la recta \(AKt\) es \(AK\tau\). Con \(K=1\), ese es el error de seguimiento: \(A\tau\).
 
 **Impulso.** \(U(s)=A\):
 

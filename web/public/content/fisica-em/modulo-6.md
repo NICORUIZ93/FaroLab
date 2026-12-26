@@ -233,7 +233,7 @@ La fem del generador es 0 en \(t = 0\) (la bobina está de frente al campo: fluj
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| \(\varepsilon_{\max} = 0{,}5\ \text{V}\) | Usaste \(f = 60\) en vez de \(\omega = 2\pi\cdot 60\) | La fórmula usa \(\omega\) en rad/s. |
+| \(\varepsilon_{\max} = 30\ \text{V}\) | Usaste \(f = 60\) en vez de \(\omega = 2\pi\cdot 60\) | La fórmula usa \(\omega\) en rad/s. |
 | La fuerza sobre la barra la empuja | Signo de Lenz invertido | La fuerza inducida siempre **frena** el movimiento. |
 | \(L\) 500 veces menor | Usaste \(N\) en vez de \(N^2\) | La inductancia va con el cuadrado de las vueltas. |
 | \(i(\tau) = 0{,}74\ \text{A}\) | Usaste \(e^{-1}\) sin el \(1 -\) | La corriente **sube**: \(1 - e^{-t/\tau}\). |

@@ -205,8 +205,8 @@ placas en aire: C = 88.5 pF
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| \(C\) da \(8{,}85\ \text{nF}\) | Usaste el área en cm² | Pasa a m²: 100 cm² = 0,01 m². |
-| \(V_{\max}\) de 3 V | Usaste \(d\) en mm | \(d = 10^{-3}\ \text{m}\). |
+| \(C\) da \(885\ \text{nF}\) | Usaste el área en cm² | Pasa a m²: 100 cm² = 0,01 m². |
+| \(V_{\max}\) de \(3\times 10^{6}\ \text{V}\) | Usaste \(d\) en mm | \(d = 10^{-3}\ \text{m}\). |
 | Serie de 10 y 15 da 25 | Aplicaste la regla de resistencias | En capacitores, serie usa inversos. |
 | Energía 40,8 nJ | Olvidaste el \(\frac{1}{2}\) | \(U = \frac{1}{2}CV^2\). |
 

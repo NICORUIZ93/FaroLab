@@ -1273,7 +1273,7 @@ La usará el servicio del capítulo 11 cuando busque un pedido que no está guar
 
 #### Comprueba que funciona
 
-1. Ejecuta `find co -name "*.java" | sort` (en Windows, `dir /s /b co\*.java`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
+1. Ejecuta `find co -name "*.java" | sort` (en PowerShell, `dir co -Recurse -Filter *.java -Name`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
 
 **Si no ves eso:** si el programa termina con una traza de `IllegalArgumentException`, uno de los cuatro archivos todavía lanza la excepción vieja y el `catch (ReglaDeNegocioException ...)` no la atrapa → busca `IllegalArgumentException` en la carpeta `co` y cámbiala. Si el `find` muestra menos de siete, falta guardar alguno.
 

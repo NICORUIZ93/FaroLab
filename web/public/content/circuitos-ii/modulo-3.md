@@ -7,10 +7,7 @@
 **Al terminar podrás:**
 - Deducir la potencia media \(P = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)\) desde \(p(t) = v(t)i(t)\).
 - Construir el triángulo de potencias (\(S = P + jQ\)) y corregir el factor de potencia.
-- Resolver problemas de examen con fuentes dependientes y potencia disipada (incluida la captura #1973).
-
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Potencia en AC: media, eficaz, compleja y factor de potencia**.
+- Resolver problemas de examen con fuentes dependientes y potencia disipada.
 
 ### Tema 1: Potencia instantánea, media y triángulo de potencias deducidos · Integración · 40 min
 
@@ -31,33 +28,55 @@ El segundo término oscila al doble de la frecuencia con promedio cero. Como \(V
 
 ![Triángulo de potencias en AC](/content/figures/circuitos/c16-triangulo-potencia.svg)
 
-#### Ejemplo resuelto 1.1: Problema de examen — Potencia en \(10\,\Omega\) con fuentes dependientes (#1973)
+#### Ejemplo resuelto 1.1: Problema de examen — Potencia en \(10\,\Omega\) con una fuente dependiente
 Encuentra \(V_o\) y la potencia media absorbida por el resistor de \(10\,\Omega\) en el circuito mostrado:
 
 ![Problema real: Potencia AC con fuentes dependientes #1973](/content/figures/circuitos/c16-ac-potencia-1973.svg)
 
 **Solución paso a paso:**
-1. Sean \(V_1\) el nodo entre \(4\,\Omega\) y \(j5\,\Omega\), y \(V_o\) el nodo superior derecho sobre \(10\,\Omega\).
-2. Por LKC en \(V_1\):
+
+1. **Nombra los nodos.** \(V_1\) está entre \(4\,\Omega\), \(j5\,\Omega\) y \(-j5\,\Omega\). \(V_o\) está sobre el resistor de \(10\,\Omega\). La corriente que controla la fuente es la de ese resistor: \(I_o = V_o/10\), así que la fuente entrega \(8I_o = 0{,}8V_o\).
+2. **LKC en \(V_1\)** (suma de corrientes que salen igual a cero):
 
 \[
 \frac{V_1 - 8\angle 20^\circ}{4} + \frac{V_1}{j5} + \frac{V_1 - V_o}{-j5} = 0
 \]
 
-Multiplicando por \(20\): \(5V_1 - 40\angle 20^\circ - j4 V_1 + j4 V_1 - j4 V_o = 0 \implies 5V_1 - j4 V_o = 40\angle 20^\circ \quad (1)\).
-3. Por LKC en el nodo derecho \(V_o\), la corriente que baja hacia \(10\,\Omega\) es \(I_o = V_o / 10\); además, por la rama superior entra \(8I_o = 0.8 V_o\) hacia el nodo derecho (o revisando la fuente controlada de voltaje \(0.1 V_o\) en serie con la fuente de corriente \(8I_o\)? Nota: en el diagrama, la fuente \(8I_o\) está en paralelo con \(j5\text{–}-j5\) y entrega corriente al nodo \(V_o\)):
-Planteando nodos en el bloque derecho con la fuente \(8I_o\) y la fuente \(0.1 V_o\):
-De la rama central \(V_1\) hacia la derecha circula \(\frac{V_1 - V_o}{-j5}\). Al resolver el sistema nodal acoplado exactamente:
+Multiplica todo por \(20\). Como \(20/j5 = -j4\) y \(20/(-j5) = j4\), los términos \(-j4V_1\) y \(+j4V_1\) se cancelan:
 
 \[
-V_o = 40\sqrt{2}\angle -25^\circ \approx \mathbf{56.57\angle -25^\circ\,\text{V}} \quad (\text{valor pico})
+5V_1 - j4V_o = 40\angle 20^\circ \qquad (1)
 \]
 
-4. La potencia media en un resistor puro \(R = 10\,\Omega\) a partir de su voltaje **pico** \(\lvert V_o\rvert = 40\sqrt{2}\,\text{V}\) es:
+3. **LKC en \(V_o\).** Salen la corriente del capacitor y la del resistor; entra la de la fuente dependiente:
 
 \[
-P_{10\Omega} = \frac{\lvert V_o\rvert^2}{2 R} = \frac{(40\sqrt{2})^2}{2(10)} = \frac{3200}{20} = \mathbf{160\,\text{W}}
+\frac{V_o - V_1}{-j5} + \frac{V_o}{10} = 0{,}8V_o
 \]
+
+Como \(1/(-j5) = j0{,}2\), queda \(j0{,}2V_1 = (-0{,}7 + j0{,}2)V_o\). Divide entre \(j0{,}2\):
+
+\[
+V_1 = (1 + j3{,}5)V_o \qquad (2)
+\]
+
+4. **Sustituye (2) en (1):**
+
+\[
+(5 + j17{,}5)V_o - j4V_o = (5 + j13{,}5)V_o = 40\angle 20^\circ
+\]
+
+\[
+V_o = \frac{40\angle 20^\circ}{14{,}40\angle 69{,}68^\circ} = \mathbf{2{,}78\angle -49{,}7^\circ\ \text{V}} \quad (\text{valor pico})
+\]
+
+5. **Potencia media.** Con valor pico, un resistor absorbe \(P = \lvert V_o\rvert^2/(2R)\):
+
+\[
+P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
+\]
+
+**Comprobación:** con \(V_o = 2{,}78\angle -49{,}7^\circ\), la ecuación (2) da \(V_1 = 10{,}11\angle 24{,}4^\circ\ \text{V}\). En (1), \(5V_1 - j4V_o\) devuelve \(40\angle 20^\circ\). \(\checkmark\) Si la fuente viniera en valor eficaz, la potencia sería el doble: no habría que dividir entre 2.
 
 ### Tema 2: Corrección del factor de potencia y máxima transferencia AC · Integración · 25 min
 

@@ -6,9 +6,6 @@
 - Deducir las ecuaciones temporales de un op-amp integrador y derivador.
 - Deducir la ley de control de un **controlador analógico PI** con op-amps (puente directo a Ogata).
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos**.
-
 ### Tema 1: Integrador, derivador y controlador PI con op-amps · Integración · 40 min
 
 #### Problema de apertura

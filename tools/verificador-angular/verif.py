@@ -99,7 +99,7 @@ def wait_build(t0):
         if log.rfind('Application bundle generation complete')>t0 or log.rfind('ERROR')>t0: time.sleep(1.5); return log[t0:]
     return open('/tmp/ngserve.log',errors='ignore').read()[t0:]
 def page_text(u=None):
-    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/con.mjs',u or url],capture_output=True,text=True)
+    r=subprocess.run(['node','/home/claude/farolab/tools/verificador-angular/consola.mjs',u or url],capture_output=True,text=True)
     m=re.search(r'TEXTO: (.*)',r.stdout); return (m.group(1) if m else ''), r.stdout+r.stderr
 norm=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
 def form_acc(li):

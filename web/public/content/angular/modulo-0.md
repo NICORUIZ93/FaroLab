@@ -143,7 +143,7 @@ El dibujo dice «Angular CLI». Debajo están la versión de la CLI, la de Node.
 
 **Ejemplo 2 · Si PowerShell bloquea `ng` (solo Windows)**
 
-En Windows, PowerShell puede negarse a ejecutar `ng`: el mensaje dice que `ng.ps1` no se puede cargar porque la ejecución de scripts está deshabilitada. Este caso no se pudo reproducir aquí (se probó en Linux).
+En Windows, PowerShell puede negarse a ejecutar `ng`. El mensaje es `ng.ps1 cannot be loaded because running scripts is disabled on this system` (en español, «la ejecución de scripts está deshabilitada en este sistema»). Se arregla una sola vez:
 
 1. En PowerShell escribe `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y confirma.
 2. Cierra la terminal y ábrela de nuevo.
@@ -154,7 +154,7 @@ En Windows, PowerShell puede negarse a ejecutar `ng`: el mensaje dice que `ng.ps
 1. En la salida de `ng version`, la línea `Angular CLI` debe empezar por 22.
 2. **Rompe y comprueba · 2 min:** escribe `ng versoin` (con las letras cambiadas). Debes ver: `Error: Unknown argument: versoin`. El comando `ng` sí existe; lo que no reconoce es la palabra que le pasaste. Vuelve a escribir `ng version` bien y debe salir otra vez el dibujo «Angular CLI».
 
-**Si la versión es 21 o menor:** en tu computador quedó otra CLI instalada antes, y la terminal encuentra esa primero. Míralas con `which -a ng` (en Windows, `where ng`): sale una línea por cada una. Mientras tanto puedes seguir sin quitar nada: escribe `npx @angular/cli@22` en lugar de `ng`, por ejemplo `npx @angular/cli@22 new mi-primera-app`. Dentro de un proyecto, `ng` usa la versión de ese proyecto.
+**Si la versión es 21 o menor:** en tu computador quedó otra CLI instalada antes, y la terminal encuentra esa primero. Míralas con `which -a ng` (en PowerShell, `where.exe ng`, con el `.exe`: `where` solo no muestra nada): sale una línea por cada una. Mientras tanto puedes seguir sin quitar nada: escribe `npx @angular/cli@22` en lugar de `ng`, por ejemplo `npx @angular/cli@22 new mi-primera-app`. Dentro de un proyecto, `ng` usa la versión de ese proyecto.
 
 **Si no ves eso:** la terminal no reconoce `ng` → la instalación no terminó o la terminal es anterior a ella; repite `npm install -g @angular/cli`, espera a que acabe y abre una terminal nueva. En Windows sale que `ng.ps1` no se puede cargar → haz el ejemplo 2.
 

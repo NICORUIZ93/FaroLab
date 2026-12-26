@@ -9,9 +9,6 @@
 - Deducir la frecuencia de resonancia \(\omega_0 = 1/\sqrt{LC}\), el factor de calidad \(Q\) y el ancho de banda \(B\).
 - Clasificar filtros pasivos pasa-bajas, pasa-altas, pasa-banda y rechaza-banda.
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos**.
-
 ### Tema 1: Función de transferencia H(jω) y diagramas de Bode · Integración · 35 min
 
 #### Problema de apertura

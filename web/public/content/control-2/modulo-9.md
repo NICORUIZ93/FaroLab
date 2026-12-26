@@ -62,7 +62,7 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 
 </details>
 
-> **Error común:** fijar \(R_k = 0\). Da división por cero o hace que el filtro siga ciegamente el ruido del sensor.
+> **Error común:** fijar \(R_k = 0\). La ganancia queda en \(K_k = P/P = 1\) y el filtro copia el ruido del sensor; si además \(P\) llega a 0, el cálculo es \(0/0\).
 
 ### Tema 2: LQG = LQR + Kalman · Experto · 40 min
 

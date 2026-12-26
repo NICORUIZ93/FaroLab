@@ -578,7 +578,7 @@ spring:
                 - pedidos.escribir
 ```
 
-Arranca `reparto-auth` con la variable definida (en Windows PowerShell: `$env:REPARTO_CLIENT_SECRET="..."` antes de `gradlew bootRun`):
+Arranca `reparto-auth` con la variable definida (en Windows PowerShell: `$env:REPARTO_CLIENT_SECRET="..."` antes de `.\gradlew bootRun`):
 
 ```salida
 $ export REPARTO_CLIENT_SECRET=k7Qm2vX9pLr4Tz8W

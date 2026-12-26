@@ -8,9 +8,6 @@
 - Aplicar nodos, mallas, Thévenin y op-amps directamente sobre impedancias complejas \(Z(j\omega)\).
 - Usar superposición correctamente cuando hay fuentes a distintas frecuencias.
 
-#### Marco teórico y modelo mental
-Todo análisis de circuitos descansa sobre dos leyes físicas de conservación (**LKC** para carga en nodos y **LKV** para energía en lazos) unidas a las ecuaciones constitutivas de cada elemento (\(R, L, C\), diodos y transistores). En dominio temporal describen ecuaciones diferenciales; en régimen sinusoidal y Laplace se transforman en álgebra de impedancias. En este módulo aplicas exactamente ese principio al trabajar con **Análisis de circuitos AC en estado estacionario**.
-
 ### Tema 1: Nodos, mallas y Thévenin con fasores · Integración · 35 min
 
 #### Problema de apertura

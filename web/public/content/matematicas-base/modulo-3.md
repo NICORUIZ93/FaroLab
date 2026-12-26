@@ -184,7 +184,7 @@ Un parlante de \(50\ \Omega\) debe recibir \(2\ \text{W}\). De \(P = \dfrac{V^2}
 | \(R = 250\ \Omega\) en el Paso 1 | Usaste \(5\ \text{V}\) en vez de \(5 - 2\) | La resistencia solo recibe la tensión que **sobra** después del LED. |
 | \(R = 0{,}15\ \Omega\) | Usaste \(I = 20\) en vez de \(0{,}020\) | Convierte mA a A antes de sustituir. |
 | En el Paso 3 no logras aislar \(R_2\) | Aparece en dos términos | Pásalos al mismo lado y saca \(R_2\) como factor común. |
-| \(C\) da \(25{,}3\ \text{mF}\) o similar | Olvidaste elevar \(2\pi f\) al cuadrado | Repite los pasos 5.2 y 5.4. |
+| \(C\) da \(15{,}9\ \text{mF}\) | Olvidaste elevar \(2\pi f\) al cuadrado | Repite los pasos 5.2 y 5.4. |
 | Un resultado negativo para un componente | El diseño pedido es imposible, o hay un error de signo | Comprueba primero el signo; si está bien, el requisito no se puede cumplir. |
 
 ### Retos para afianzar

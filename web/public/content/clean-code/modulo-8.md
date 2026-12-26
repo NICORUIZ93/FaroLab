@@ -55,7 +55,7 @@ Por fuera se parece a cualquier servicio web. La diferencia está por dentro: la
 
 Este capítulo todavía no construye el servicio de la salida de arriba: eso llega en los capítulos 12 a 18. Antes de seguir, comprueba que lo del capítulo 7 quedó funcionando.
 
-1. En la carpeta `reparto-pruebas` ejecuta `./gradlew test` (en Windows, `gradlew test`). Debes ver: las siete pruebas de `LiquidadorTest` en `PASSED`, incluida `modalidadDesconocidaSeRechaza() PASSED`, y `BUILD SUCCESSFUL`.
+1. En la carpeta `reparto-pruebas` ejecuta `./gradlew test` (en PowerShell, `.\gradlew test`). Debes ver: las siete pruebas de `LiquidadorTest` en `PASSED`, incluida `modalidadDesconocidaSeRechaza() PASSED`, y `BUILD SUCCESSFUL`.
 2. Ejecuta `java -version`. Debes ver: una primera línea con el número 25, por ejemplo `openjdk version "25.0.5.1"`. Los ejemplos de Java puro de este capítulo lo necesitan.
 
 **Si no ves eso:** si `modalidadDesconocidaSeRechaza()` sale en `FAILED`, quedó sin hacer el paso verde del tema 8 del capítulo 7 → copia `Modalidad.java` y `Liquidador.java` de su ejemplo 2. Si `./gradlew` no existe, estás en otra carpeta → entra a `reparto-pruebas` con `cd`.

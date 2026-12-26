@@ -199,6 +199,8 @@ XCTAssertEqual failed: ("5000") is not equal to ("6000")
 
 Los dos marcos detectaron el error. El de Swift Testing mostró además el valor de la subexpresión `costoEnvio(...)`, lo que ahorra una ejecución con `print`; el de XCTest mostró solo el valor obtenido y el esperado.
 
+Según tu versión de Xcode, el valor puede salir dentro de la misma línea: `Expectation failed: (costoEnvio(gramos: 300, fragil: true) → 5000) == 6000`. Dice lo mismo.
+
 #### Comprueba que funciona
 
 1. Ejecuta el Ejemplo 2. Debes ver: `Test run with 4 tests in 1 suite passed`.
@@ -738,12 +740,11 @@ public struct TarjetaEnvio: View {
 ```
 
 ```bash
-rm Tests/RutaTests/DoblesTests.swift Tests/RutaTests/MockTests.swift Tests/RutaTests/AsincronasTests.swift
+rm Tests/RutaTests/DoblesTests.swift Tests/RutaTests/MockTests.swift
 swift build 2>&1 | grep -c "error:" || true
 ```
 
 ```salida
-rm: Tests/RutaTests/AsincronasTests.swift: No such file or directory
 0
 ```
 
