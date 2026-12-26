@@ -261,6 +261,15 @@ python3 taller2.py
 2. Resuelve la red nodal también por mallas (transformando las fuentes de corriente, que verás en el capítulo 3).
 3. Agrega una fuente dependiente \(2\,i_x\) y comprueba que la matriz deja de ser simétrica.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Ya no: \(v_1 = 16\) V y \(v_2 = 18\) V, y pasa 1 A del nodo 2 al 1. Antes no pasaba porque cada fuente, sola con su resistencia, daba lo mismo: \(3\cdot4 = 12\) y \(2\cdot6 = 12\). Con 4 A, el nodo 2 «querría» 24 V.
+2. 3 A con 4 Ω equivale a 12 V en serie con 4 Ω. 2 A con 6 Ω, a 12 V en serie con 6 Ω. La única malla da \(-12+(4+2+6)i+12 = 0\), o sea \(i = 0\): igual que por nodos.
+3. Un ejemplo: \(i_x = \frac{v_1}{4}\) y una fuente que **saca** \(2i_x\) del nodo 2. Su ecuación gana \(+\frac{v_1}{2}\), y \(G = \begin{bmatrix}0{,}75&-0{,}5\\0&0{,}667\end{bmatrix}\). Ya no es simétrica: el nodo 1 manda sobre el 2 sin que el 2 mande igual sobre el 1. Con las fuentes del capítulo da \(v_1 = 6\) V y \(v_2 = 3\) V.
+
+</details>
+
 ## Problemas de tu libro
 
 Alexander y Sadiku, capítulo 3: problemas desde la **página 116 del PDF**. Respuestas de los impares desde la **829**.

@@ -160,7 +160,7 @@ No hay cambios de signo, pero la fila de ceros delata raíces en \(\pm j\sqrt2\)
 
 </details>
 
-### Tema 4: Rango de \(K\) para estabilidad
+### Tema 4: Rango de K para estabilidad
 
 **Ejemplo resuelto.** Lazo con \(G(s)=\dfrac{K}{s(s+1)(s+5)}\), realimentación unitaria.
 

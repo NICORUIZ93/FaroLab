@@ -218,6 +218,12 @@ R(90) @ S =
 
 `np.allclose` compara matrices tolerando los errores de redondeo de la computadora. Las dos últimas matrices son distintas: el orden importa.
 
+### El resultado en una gráfica
+
+![Los dos eslabones del brazo con el codo en 3,46 y 2 y la punta en 4,24 y 4,90](./figures/m1-brazo.png)
+
+Cada eslabón es un vector girado. La posición de la punta es la suma de los dos, y eso es lo que hace el controlador de un robot cientos de veces por segundo.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -233,6 +239,15 @@ R(90) @ S =
 1. Con \(\theta_1 = 90°\) y \(\theta_2 = -90°\), ¿dónde queda la punta? Compruébalo a mano y con NumPy.
 2. ¿Qué ángulos ponen la punta lo más lejos posible de la base? ¿Cuál es esa distancia máxima?
 3. Calcula \(R(30°)^T R(30°)\) y explica el resultado.
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. El codo queda en \((0, 4)\). El segundo eslabón apunta a \(90^\circ-90^\circ = 0^\circ\), así que suma \((3, 0)\): punta en \((3, 4)\), a 5 dm de la base.
+2. \(\theta_2 = 0^\circ\), con el brazo estirado y cualquier \(\theta_1\). La distancia máxima es \(4+3 = 7\) dm.
+3. Da la identidad. La transpuesta de una rotación gira lo mismo al revés, así que girar y deshacer deja todo como estaba.
+
+</details>
 
 ## Ejercicios propuestos (con solución paso a paso)
 

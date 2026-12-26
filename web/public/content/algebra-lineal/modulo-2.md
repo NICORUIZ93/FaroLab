@@ -244,6 +244,15 @@ Físicamente tiene sentido: sin una referencia de tierra, las tensiones solo est
 2. Resuelve el sistema del Tema 2 con `np.linalg.solve` y compara con tu resultado a mano.
 3. Lleva la matriz aumentada del taller a forma escalonada **reducida** (Gauss-Jordan) y lee la solución en la última columna.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Todas suben, pero **no** se duplican, porque la otra fuente (1 A) no cambió. Quedan \(V = (3{,}92;\ 1{,}77;\ 1{,}38)\) V en lugar de \((2;\ 1;\ 1)\). Se duplicarían si duplicaras las dos fuentes.
+2. `np.linalg.solve([[1,1,1],[2,-1,1],[1,2,-1]], [6,3,2])` da `[1. 2. 3.]`, igual que a mano.
+3. Divide la última fila entre 13: \(V_3 = 1\). Úsala para hacer cero encima: \(F_2\leftarrow F_2+3F_3\) da \([0\ 8\ 0\mid8]\), o sea \(V_2 = 1\). Después \(F_1\leftarrow F_1+F_2\) da \([3\ 0\ 0\mid6]\), o sea \(V_1 = 2\). La última columna queda \((2, 1, 1)\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

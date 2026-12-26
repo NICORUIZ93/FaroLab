@@ -235,6 +235,12 @@ electrón: a = 8.794e+13 m/s²  t = 1.250e-08 s  desvío y = 6.87 mm
 
 El campo nulo se buscó **numéricamente**: el programa probó 2801 puntos entre las cargas y se quedó con el que da el campo más cercano a cero. Coincide con tu \(x = 0{,}2\ \text{m}\).
 
+### El resultado en una gráfica
+
+![Líneas de campo de las cargas de 4 y 1 nanocoulomb; en x = 0,2 metros se anulan](./figures/m0-campo-nulo.png)
+
+Las líneas salen de cada carga y se empujan entre sí. En la cruz, a 0,2 m, ninguna gana: es el punto que calculaste en el Paso 2.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -249,6 +255,15 @@ El campo nulo se buscó **numéricamente**: el programa probó 2801 puntos entre
 1. Cambia \(q_2\) a \(+4\ \mu\text{C}\). ¿Cómo cambian la magnitud y el ángulo de la fuerza total?
 2. En el Paso 2, ¿dónde se anula el campo si la segunda carga es \(-1\ \text{nC}\)? (Pista: ahora hay que buscar **fuera** del segmento).
 3. ¿Qué campo haría falta para que el electrón del Paso 3 se desvíe exactamente 1 cm?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Ahora \(q_2\) también repele: \(\vec F_{23} = (-0{,}173;\ +0{,}230)\) N. El total es \((-0{,}173;\ 0{,}904)\) N: 0,921 N a \(100{,}8^\circ\). Casi se duplica y se inclina a la izquierda.
+2. Entre las cargas los campos apuntan hacia el mismo lado y no se anulan. A la derecha de la pequeña: \(\frac{4}{x^2} = \frac{1}{(x-0{,}3)^2}\), \(x = 2(x-0{,}3)\), \(x = 0{,}6\) m.
+3. El desvío es proporcional al campo: \(500\cdot\frac{10}{6{,}87} = 728\) N/C.
+
+</details>
 
 ## Problemas de tu libro
 

@@ -3232,7 +3232,7 @@
     ],
     "4": [
       {
-        "title": "Impedancias de resistencia, bobina y condensador en \\(s\\)",
+        "title": "Impedancias de resistencia, bobina y condensador en s",
         "fragment": "tema-1-impedancias-de-resistencia-bobina-y-condensador-en-s"
       },
       {
@@ -3286,8 +3286,8 @@
     ],
     "7": [
       {
-        "title": "Forma estándar: \\(K\\) y \\(\\tau\\)",
-        "fragment": "tema-1-forma-estandar-k-y-tau"
+        "title": "Forma estándar: K y τ",
+        "fragment": "tema-1-forma-estandar-k-y"
       },
       {
         "title": "Respuestas al escalón, la rampa y el impulso",
@@ -3304,12 +3304,12 @@
     ],
     "8": [
       {
-        "title": "Forma estándar: \\(K\\), \\(\\omega_n\\) y \\(\\zeta\\)",
-        "fragment": "tema-1-forma-estandar-k-omega-n-y-zeta"
+        "title": "Forma estándar: K, ωn y ζ",
+        "fragment": "tema-1-forma-estandar-k-n-y"
       },
       {
-        "title": "Los cuatro casos según \\(\\zeta\\)",
-        "fragment": "tema-2-los-cuatro-casos-segun-zeta"
+        "title": "Los cuatro casos según ζ",
+        "fragment": "tema-2-los-cuatro-casos-segun"
       },
       {
         "title": "Fórmulas del caso subamortiguado",
@@ -3358,7 +3358,7 @@
         "fragment": "tema-3-casos-especiales"
       },
       {
-        "title": "Rango de \\(K\\) para estabilidad",
+        "title": "Rango de K para estabilidad",
         "fragment": "tema-4-rango-de-k-para-estabilidad"
       }
     ],
@@ -3446,7 +3446,7 @@
         "fragment": "tema-1-del-bode-al-diagrama-polar"
       },
       {
-        "title": "El criterio \\(Z=N+P\\)",
+        "title": "El criterio Z = N + P",
         "fragment": "tema-2-el-criterio-z-n-p"
       },
       {
@@ -3460,8 +3460,8 @@
         "fragment": "tema-1-adelanto-por-margen-de-fase"
       },
       {
-        "title": "Atraso por margen de fase y \\(K_v\\)",
-        "fragment": "tema-2-atraso-por-margen-de-fase-y-k-v"
+        "title": "Atraso por margen de fase y Kv",
+        "fragment": "tema-2-atraso-por-margen-de-fase-y-kv"
       },
       {
         "title": "Atraso-adelanto y sensibilidad",
@@ -3510,11 +3510,11 @@
         "fragment": "tema-2-el-retenedor-de-orden-cero-zoh"
       },
       {
-        "title": "El mapeo \\(z = e^{sT_s}\\) y la estabilidad",
-        "fragment": "tema-3-el-mapeo-z-e-st-s-y-la-estabilidad"
+        "title": "El mapeo de s a z y la estabilidad",
+        "fragment": "tema-3-el-mapeo-de-s-a-z-y-la-estabilidad"
       },
       {
-        "title": "Obtener \\(G(z)\\) paso a paso",
+        "title": "Obtener G(z) paso a paso",
         "fragment": "tema-4-obtener-g-z-paso-a-paso"
       }
     ],
@@ -3566,7 +3566,7 @@
         "fragment": "tema-1-que-es-la-matriz-de-transicion"
       },
       {
-        "title": "Calcular \\(e^{At}\\)",
+        "title": "Calcular e^(At)",
         "fragment": "tema-2-calcular-e-at"
       },
       {

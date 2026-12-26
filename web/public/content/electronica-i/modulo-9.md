@@ -217,7 +217,15 @@ La compuerta está aislada por una capa de óxido.
 </details>
 
 #### Detecta el error
-Un alumno omitió el diodo flyback en paralelo con una bobina inductiva. Explica qué voltaje aparece al abrir el MOSFET.
+
+Un alumno controló una bobina con un MOSFET sin poner el diodo en paralelo con ella. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenador hasta que algo ceda: el MOSFET entra en avalancha a su tensión máxima (por ejemplo 60 V) y absorbe \(\frac12LI^2\) en cada apagado. Con el diodo, el drenador se queda en \(V_{CC}+0.7\) V.
+
+</details>
 
 ## Resumen de fórmulas
 \(I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2\) (saturación), \(g_m = k_n(V_{GS}-V_{th})\).

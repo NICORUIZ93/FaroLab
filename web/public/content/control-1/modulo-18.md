@@ -80,7 +80,7 @@ Fase aportada en \(\omega_m\): \(37^\circ\). Fase de \(G\): \(-90^\circ-\arctan(
 
 </details>
 
-### Tema 2: Atraso por margen de fase y \(K_v\)
+### Tema 2: Atraso por margen de fase y Kv
 
 Forma del atraso:
 

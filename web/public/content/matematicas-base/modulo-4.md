@@ -223,6 +223,15 @@ Sustituye en las tres: (1) \(10 - 2 = 8\) ✓; (2) \(-4 + 6 + 6 = 8\) ✓; (3) \
 2. ¿Qué pasaría si las ecuaciones fueran \(6I_1 - 4I_2 = 10\) y \(3I_1 - 2I_2 = 5\)? Calcula \(D\) y explica qué significa.
 3. Resuelve el sistema del Paso 5 eliminando por otro orden (primero \(I_1\) usando (1) y (2)) y comprueba que llegas a lo mismo.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(D\) sigue siendo 32. \(I_1 = \frac{18\cdot8-(-4)(-4)}{32} = \frac{128}{32} = 4\) A. \(I_2 = \frac{6(-4)-(-4)(18)}{32} = \frac{48}{32} = 1{,}5\) A. Comprueba: \(24-6 = 18\) ✓ y \(-16+12 = -4\) ✓.
+2. \(D = 6(-2)-(-4)(3) = 0\). La segunda ecuación es la mitad de la primera: no aporta información nueva. Hay **infinitas** soluciones, y falta una ecuación independiente.
+3. Con \(I_1 = 0{,}8+0{,}4I_2\), la (2) queda \(10{,}4I_2-6I_3 = 11{,}2\). Multiplícala por 1,5 y súmala con la (3): \(9{,}6I_2 = 4{,}8\), \(I_2 = 0{,}5\) A. Luego \(I_3 = \frac{-12+3}{9} = -1\) A e \(I_1 = 1\) A: lo mismo.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

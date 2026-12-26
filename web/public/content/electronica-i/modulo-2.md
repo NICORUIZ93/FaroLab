@@ -251,7 +251,15 @@ No: exigiría \(i_C = C\,dv/dt \to \infty\).
 </details>
 
 #### Detecta el error
-Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) sumándolos como \(9\,\mu\text{F}\). Corrige usando la regla de capacitores en serie.
+
+Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) y los sumó como \(9\,\mu\text{F}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Los capacitores van al revés que las resistencias: en serie se usa \(\frac{3\cdot6}{3+6} = 2\,\mu\text{F}\), menor que el más pequeño. Los \(9\,\mu\text{F}\) serían en paralelo, donde las placas se suman.
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -215,7 +215,15 @@ Predice qué forma temporal produce un polo complejo en \(s = -2 \pm j3\).
 </details>
 
 #### Detecta el error
-Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). Corrige con el factor \(t e^{-2t}\).
+
+Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+\(e^{-2t}\) viene de \(\frac{1}{s+2}\). El polo repetido trae una \(t\): \(t\,e^{-2t}\). Comprueba en \(t = 0\): \(\lim_{s\to\infty}\frac{s}{(s+2)^2} = 0\), y \(t\,e^{-2t}\) vale 0, mientras que \(e^{-2t}\) vale 1.
+
+</details>
 
 ## Resumen de fórmulas
 \(\frac{1}{(s+a)^n} \leftrightarrow \frac{t^{n-1}}{(n-1)!}e^{-at}u(t)\).

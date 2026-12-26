@@ -197,3 +197,13 @@ Fíjate en la dualidad: los capacitores en serie se combinan como los inductores
 1. ¿Cuánta energía guarda un capacitor de \(470\ \mu\text{F}\) cargado a \(5\ \text{V}\)? ¿Y a \(12\ \text{V}\)? (La energía va con \(v^2\).)
 2. Combina tres capacitores iguales de \(9\ \mu\text{F}\) en serie: ¿cuánto da? ¿Y en paralelo?
 3. En CC estable, ¿qué es un capacitor y qué un inductor? Dibuja el circuito equivalente y comprueba que la fuente «ve» solo las resistencias.
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\frac12\cdot470\cdot10^{-6}\cdot25 = 5{,}9\) mJ a 5 V, y 33,8 mJ a 12 V. La tensión subió 2,4 veces y la energía \(2{,}4^2 = 5{,}76\).
+2. En serie \(\frac93 = 3\ \mu\text{F}\). En paralelo \(3\cdot9 = 27\ \mu\text{F}\).
+3. El capacitor es un **circuito abierto** (no pasa corriente) y el inductor, un **cable** (no cae tensión). Borra los capacitores, reemplaza las bobinas por cables y resuelve lo que queda con Ohm y Kirchhoff.
+
+</details>
+

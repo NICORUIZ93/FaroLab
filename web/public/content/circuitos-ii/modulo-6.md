@@ -40,7 +40,15 @@ Al corregir el FP de 0.8 a 0.95 manteniendo constante \(P\), ¿sube o baja la co
 </details>
 
 #### Detecta el error
-Un técnico conecta el banco de capacitores en serie con el motor cambiando la impedancia y tensión nominal de la carga.
+
+Un técnico conectó el banco de capacitores **en serie** con el motor para corregir el factor de potencia. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+En serie, la corriente del motor pasa por el banco y la tensión se reparte entre los dos: el motor ya no recibe su tensión nominal, y puede haber sobretensión por resonancia. En **paralelo** el motor sigue igual, y el banco solo entrega los reactivos que antes traía la red.
+
+</details>
 
 ## Taller 6: Quitarle la multa a una fábrica
 

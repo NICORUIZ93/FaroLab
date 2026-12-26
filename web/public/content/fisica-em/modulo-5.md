@@ -232,6 +232,12 @@ bobina de motor: torque máximo = N I A B = 0.030 N·m
 
 `np.cross` calcula el producto vectorial: confirma la dirección que diste con la mano derecha.
 
+### El resultado en una gráfica
+
+![Campo magnético contra distancia para 1, 10 y 100 amperios, comparado con el de la Tierra](./figures/m5-cable.png)
+
+Un cable de casa con 10 A iguala al campo terrestre a 4 cm. Más lejos, la brújula vuelve a señalar el norte.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -246,6 +252,15 @@ bobina de motor: torque máximo = N I A B = 0.030 N·m
 1. Un electrón con la misma velocidad que el protón, en el mismo campo: ¿qué radio tiene y en qué sentido gira?
 2. ¿A qué distancia de un cable de 100 A el campo iguala al terrestre?
 3. Duplica la corriente del motor y reduce el campo a la mitad. ¿Qué pasa con el torque?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(r = \frac{m_ev}{eB} = 2{,}27\ \mu\text{m}\), 1836 veces menor. Gira en sentido **contrario**, porque su carga es negativa: la fuerza inicial apunta hacia \(+y\).
+2. \(r = \frac{\mu_0I}{2\pi B} = \frac{2\times10^{-7}\cdot100}{50\times10^{-6}} = 0{,}4\) m. Por eso una brújula falla cerca de un cable de alta corriente.
+3. Nada: \(\tau = NIAB\), y \(2\cdot\frac12 = 1\). Lo que sí cambia es el calor en el alambre, \(I^2R\), que se multiplica por 4. Conviene más campo que más corriente.
+
+</details>
 
 ## Problemas de tu libro
 

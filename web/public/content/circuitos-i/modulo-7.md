@@ -224,3 +224,13 @@ Observa el salto: cuando \(R\) baja de 4 Ω, la parte imaginaria deja de ser cer
 1. ¿Qué \(R\) hace crítico el mismo circuito en configuración **paralelo**? (Pista: \(\alpha = 1/2RC = \omega_0\).)
 2. Con \(R = 2\ \Omega\), calcula el periodo de la oscilación amortiguada: \(T_d = 2\pi/\omega_d\).
 3. Sube \(C\) a \(1\ \text{F}\) manteniendo \(R = 2\): ¿sigue oscilando? Recalcula \(\omega_0\) y \(\alpha\) y vuelve a clasificar.
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\frac{1}{2RC} = \omega_0\), de donde \(R = \frac{1}{2\cdot0{,}25\cdot2} = 1\ \Omega\). En serie eran 4 Ω: en paralelo se amortigua con resistencia **baja**.
+2. \(\omega_d = \sqrt{4-1} = 1{,}732\) rad/s y \(T_d = \frac{2\pi}{1{,}732} = 3{,}63\) s. En ese tiempo la amplitud cae a \(e^{-3{,}63} = 2{,}7\ \%\): apenas se ve una oscilación.
+3. \(\omega_0 = \frac{1}{\sqrt1} = 1\) rad/s y \(\alpha\) sigue en 1: **crítico**. Deja de oscilar. En serie, subir \(C\) baja \(\omega_0\) y acerca el circuito al caso sobreamortiguado.
+
+</details>
+

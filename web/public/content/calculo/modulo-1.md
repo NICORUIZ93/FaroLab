@@ -382,6 +382,15 @@ La última línea es la **definición** de derivada con un \(h\) pequeño (\(10^
 2. Deriva \(v(t) = 12(1 - e^{-t/\tau})\) y obtén la corriente de carga de un RC con \(C = 47\ \mu\text{F}\) y \(\tau = 0{,}221\ \text{s}\). Compárala con la del Taller 0.
 3. Usa SymPy para derivar \(e^{-2t}\operatorname{sen}(3t)\) y verifica a mano con la regla del producto.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\omega\) se duplica, a 754 rad/s, y la corriente también: 6,02 A de pico. La corriente depende de qué tan rápido cambia la tensión, así que a mayor frecuencia el condensador deja pasar más.
+2. \(\frac{dv}{dt} = \frac{12}{\tau}e^{-t/\tau}\), y \(i = C\frac{dv}{dt} = 47\cdot10^{-6}\cdot\frac{12}{0{,}221}e^{-t/\tau} = 2{,}55\,e^{-t/\tau}\) mA. Es la del Taller 0: \(\frac{12}{R}\) con \(R = \frac{\tau}{C} = 4{,}7\) kΩ.
+3. \(-2e^{-2t}\operatorname{sen}3t+3e^{-2t}\cos3t = e^{-2t}(3\cos3t-2\operatorname{sen}3t)\). SymPy da lo mismo, quizá sin factorizar.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 ### Ejercicio 1 (Nivel 1 · Básico)
@@ -472,7 +481,15 @@ Predice la pendiente de la tangente a \(f(x)=x^2\) en \(x=3\) observando secante
 </details>
 
 ### Detecta el error
-Un compañero dijo que \(f(x)=\lvert x\rvert\) es derivable en \(x=0\) porque es continua allí. Demuestra con límites laterales por qué falla.
+
+Un compañero dijo que \(f(x)=\lvert x\rvert\) es derivable en \(x=0\) porque es continua allí. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Ser continua no basta. La pendiente llegando por la derecha es \(\frac{h}{h} = 1\) y por la izquierda \(\frac{-h}{h} = -1\). Como no coinciden, no hay derivada: la gráfica tiene un pico. Al revés sí se cumple: toda función derivable es continua.
+
+</details>
 
 ### Ejercicio 8 (Nivel 1 · Básico)
 
@@ -575,7 +592,15 @@ La derivada de un producto es \(f'g + fg'\), nunca \(f'g'\).
 </details>
 
 ### Detecta el error
-Un alumno derivó \(\operatorname{sen}(5t)\) como \(\cos(5t)\), olvidando multiplicar por \(5\). Señala qué regla omitió (regla de la cadena).
+
+Un alumno derivó \(\operatorname{sen}(5t)\) como \(\cos(5t)\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Falta la regla de la cadena: hay que multiplicar por la derivada de lo de adentro. \(\frac{d}{dt}\operatorname{sen}(5t) = 5\cos(5t)\). Tiene sentido: oscila 5 veces más rápido, así que sus pendientes son 5 veces mayores.
+
+</details>
 
 ## Resumen de fórmulas
 

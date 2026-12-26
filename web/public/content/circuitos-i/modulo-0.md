@@ -347,6 +347,15 @@ La integral numérica coincide con la exacta hasta el cuarto decimal, y la suma 
 2. Cambia la corriente por \(i(t) = 2\cos(10t)\ \text{A}\) y calcula la carga entre 0 y \(\pi/20\) s.
 3. ¿Cuánto cuesta dejar el computador encendido toda la noche durante un año?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Depende de tu casa. El método: potencia de la placa (W) por horas al día, por 30 y entre 1000. Casi siempre ganan los que **calientan o enfrían**: ducha eléctrica, nevera, estufa. Una ducha de 4000 W media hora al día son 60 kWh al mes.
+2. \(q = \int_0^{\pi/20}2\cos(10t)\,dt = \frac{2}{10}\operatorname{sen}\frac{\pi}{2} = 0{,}2\) C.
+3. Con los datos del taller, 65 W y 8 horas: \(65\cdot8\cdot365 = 190\) kWh al año. A 800 pesos cada uno son unos \$152.000. En suspensión consume cerca de 2 W: unos \$5.000.
+
+</details>
+
 ## Problemas de tu libro
 
 Alexander y Sadiku, capítulo 1: problemas desde la **página 43 del PDF**. Respuestas de los impares desde la **829**.

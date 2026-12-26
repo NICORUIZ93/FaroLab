@@ -250,6 +250,15 @@ Con las tres cargas, la red completa (resuelta por nodos) y el equivalente de Th
 2. Grafica la potencia contra \(R_L\) y la eficiencia \(R_L/(R_L + R_{Th})\) en la misma figura.
 3. Mide en casa (con un multímetro) la tensión en circuito abierto de una pila AA y la tensión con una carga conocida; con eso estima su resistencia interna.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Quita la de 3 Ω. Los 2 A pasan por la de 6 Ω y se suman a la fuente: \(V_{Th} = 12+2\cdot6 = 24\) V, y \(R_{Th} = 6\ \Omega\). Al volver a ponerla, \(24\cdot\frac{3}{9} = 8\) V, lo mismo que con superposición.
+2. Con 5 V y 4 Ω: `P = 25*RL/(RL+4)**2` y `ef = RL/(RL+4)`. La potencia tiene su máximo, 1,56 W, en \(R_L = 4\ \Omega\), donde la eficiencia es solo del 50 %. La eficiencia sigue subiendo con \(R_L\), pero entregando cada vez menos.
+3. \(r = \frac{V_{abierto}-V_{carga}}{I}\). Ejemplo: 1,55 V sin carga y 1,45 V con 10 Ω. La corriente es 0,145 A y \(r = \frac{0{,}10}{0{,}145} = 0{,}7\ \Omega\). En una pila gastada sube a varios ohmios. No dejes la carga conectada: la descarga.
+
+</details>
+
 ## Problemas de tu libro
 
 Alexander y Sadiku, capítulo 4: problemas desde la **página 158 del PDF**. Respuestas de los impares desde la **829**.

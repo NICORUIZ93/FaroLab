@@ -52,7 +52,7 @@ El cruce del eje real negativo está en \(-K/60\).
 
 ![Nyquist de \(K/((s+1)(s+2)(s+3))\) para dos ganancias](/content/figures/control-1/nyquist-tercer-orden.svg)
 
-### Tema 2: El criterio \(Z=N+P\)
+### Tema 2: El criterio Z = N + P
 
 Sea \(P\) el número de polos de \(L(s)\) en el semiplano derecho, \(N\) el número de vueltas **horarias** alrededor de \(-1\) (las antihorarias cuentan como negativas), y \(Z\) el número de polos del lazo cerrado en el semiplano derecho. Entonces
 

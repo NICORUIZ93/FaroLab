@@ -193,6 +193,15 @@ El receptor va a 22,5 cm del fondo, sobre el eje. Si lo colocas a 10 cm (en el b
 2. Halla la distancia de la base del robot \((0, 0)\) a la recta de la barrera \(3x + 4y - 36 = 0\) (es la misma recta del Paso 3 multiplicada por 4).
 3. En un osciloscopio en modo XY, \(x = \operatorname{sen}t\) e \(y = \cos t\) dibujan una figura. Usa la identidad pitagórica para hallar su ecuación y nómbrala.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. El borde está en \(x = 60\) cm y \(p = 45\) cm: \(y = \frac{60^2}{4\cdot45} = 20\) cm.
+2. \(d = \frac{\lvert3\cdot0+4\cdot0-36\rvert}{\sqrt{3^2+4^2}} = \frac{36}{5} = 7{,}2\) unidades. Multiplicar toda la ecuación por 4 no cambia la recta ni la distancia.
+3. \(x^2+y^2 = \operatorname{sen}^2t+\cos^2t = 1\): una **circunferencia** de radio 1. Es la forma clásica de ver en un osciloscopio que dos señales están a \(90^\circ\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

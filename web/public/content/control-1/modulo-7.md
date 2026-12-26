@@ -24,7 +24,7 @@ Una taza de café que se enfría, un tanque que se llena, un capacitor que se ca
 | \(T\) | Tiempo muerto: desde que cambió la entrada hasta que se mueve la salida |
 | \(\tau\) | Desde que empieza a moverse hasta el 63.2 % de la subida |
 
-### Tema 1: Forma estándar: \(K\) y \(\tau\)
+### Tema 1: Forma estándar: K y τ
 
 Todo primer orden se escribe
 

@@ -359,6 +359,15 @@ python3 taller0.py
 2. Calcula con `sp.limit` el valor de la corriente en \(t \to \infty\) y explica físicamente el resultado.
 3. Haz una tabla de \(\frac{e^h - 1}{h}\) para \(h = 0{,}1;\ 0{,}01;\ 0{,}001\). ¿A qué se acerca? Es el límite que hace que \(\frac{d}{dx}e^x = e^x\).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\frac{1-\cos x}{x^2}\cdot\frac{1+\cos x}{1+\cos x} = \left(\frac{\operatorname{sen}x}{x}\right)^2\frac{1}{1+\cos x}\), que tiende a \(1\cdot\frac12 = \frac12\). En SymPy: `sp.limit((1 - sp.cos(x))/x**2, x, 0)`.
+2. Da 0. Cuando el condensador ya tiene la tensión de la fuente, no queda diferencia que empuje corriente: en continua se comporta como un cable abierto.
+3. \(1{,}0517\), \(1{,}0050\) y \(1{,}0005\): se acerca a 1. Por eso \(e^x\) es su propia derivada, y no pasa con \(2^x\) ni con \(10^x\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 ### Ejercicio 1 (Nivel 1 · Básico)
@@ -462,7 +471,15 @@ Predice a qué valor se acerca \(\frac{(2+h)^2 - 4}{h}\) cuando \(h = 0.01\) y \
 </details>
 
 ### Detecta el error
-Un compañero evaluó \(\lim_{x\to 2}\frac{x^2-4}{x-2}\) sustituyendo \(x=2\) y dijo «da \(0/0 = 1\)». Explica por qué \(0/0\) es indeterminado y factoriza.
+
+Un compañero evaluó \(\lim_{x\to 2}\frac{x^2-4}{x-2}\) sustituyendo \(x=2\) y dijo «da \(0/0 = 1\)». ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+\(0/0\) no es un número: solo avisa que falta simplificar. Factoriza: \(\frac{(x-2)(x+2)}{x-2} = x+2\), que tiende a \(4\). Compruébalo con \(x = 2{,}001\): da \(4{,}001\).
+
+</details>
 
 ### Ejercicio 9 (Nivel 1 · Básico)
 
@@ -565,7 +582,15 @@ Predice \(\lim_{x\to 0}\frac{\operatorname{sen}(4x)}{2x}\) antes de operar.
 </details>
 
 ### Detecta el error
-Un alumno escribió \(\lim_{x\to 0}\frac{\operatorname{sen} x}{x} = 1\) usando \(x\) en **grados**. ¿Por qué falla? (En grados da \(\pi/180\)).
+
+Un alumno puso la calculadora en **grados** y afirmó que \(\lim_{x\to 0}\frac{\operatorname{sen} x}{x} = 1\) también ahí. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+En grados, \(\operatorname{sen}(x^\circ) = \operatorname{sen}\left(\frac{\pi x}{180}\right)\), así que el cociente tiende a \(\frac{\pi}{180} \approx 0{,}01745\). Prueba con \(x = 1^\circ\): \(\frac{0{,}01745}{1}\). El límite vale \(1\) solo en radianes, y por eso todo el cálculo se hace en radianes.
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -360,6 +360,15 @@ Las dos comprobaciones de Kirchhoff dan cero (salvo el error de redondeo de la c
 2. Haz el puente equilibrado (\(R_{ac}/R_{cb} = R_{ad}/R_{db}\)) y comprueba que por la resistencia central no pasa corriente.
 3. ¿Qué pasa con \(V_o\) del divisor si le conectas una carga de 4 kΩ? Este «efecto de carga» se estudia en la sección 2.8 del libro.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Hace falta \(\frac{R_2}{R_1+R_2} = 0{,}66\). Con \(R_1 = 1{,}8\) kΩ y \(R_2 = 3{,}3\) kΩ sale \(5\cdot\frac{3{,}3}{5{,}1} = 3{,}24\) V: un 2 % por debajo, que es lo mejor de la serie E12 y queda del lado seguro.
+2. Cambia \(R_{db}\) de 50 a **80 Ω**: \(\frac{10}{40} = \frac{20}{80}\). Los dos puntos centrales quedan a la misma tensión y por la de 30 Ω no pasa nada. Entonces \(R_{eq} = 50\parallel100 = 33{,}3\ \Omega\), con o sin ella.
+3. La carga queda en paralelo con la de abajo: \(4\parallel4 = 2\) kΩ. \(V_o = 12\cdot\frac{2}{2+2} = 6\) V en vez de 8. Por eso un divisor no sirve para alimentar cosas: la carga lo cambia.
+
+</details>
+
 ## Problemas de tu libro
 
 Alexander y Sadiku, capítulo 2: problemas desde la **página 77 del PDF**. Respuestas de los impares desde la **829**.

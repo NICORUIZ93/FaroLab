@@ -229,6 +229,12 @@ LC con 10 mH y 1 µF: f = 1592 Hz
 
 La fem del generador es 0 en \(t = 0\) (la bobina está de frente al campo: flujo máximo pero sin cambiar), máxima en un cuarto de periodo (de canto: el flujo cambia más rápido) y otra vez 0 a la mitad.
 
+### El resultado en una gráfica
+
+![El flujo y la tensión del generador están desfasados un cuarto de ciclo](./figures/m6-generador.png)
+
+Cuando el flujo está en su máximo, la curva es plana, no cambia, y la tensión es cero. Cuando el flujo cruza por cero cambia más rápido, y la tensión es máxima.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -243,6 +249,15 @@ La fem del generador es 0 en \(t = 0\) (la bobina está de frente al campo: fluj
 1. ¿Cuántas vueltas necesita el generador para dar 170 V de pico (120 V eficaces) con los mismos \(A\), \(B\) y 60 Hz?
 2. En la barra del Paso 2, ¿qué pasa si \(R\) se hace muy grande? ¿Y si es cero?
 3. ¿Qué capacitor resuena a 1 kHz con el solenoide del Paso 3?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(N = \frac{170}{AB\omega} = \frac{170}{0{,}01\cdot0{,}5\cdot377} = 90\) vueltas.
+2. Con \(R\) muy grande casi no hay corriente y la barra se mueve libre, aunque la fem siga siendo 0,6 V. Con \(R\) cerca de cero la corriente y el frenado crecen muchísimo: así frenan sin contacto algunos trenes. En la práctica siempre los limita la resistencia del metal.
+3. \(C = \frac{1}{(2\pi f)^2L} = \frac{1}{(6283)^2\cdot1{,}974\times10^{-3}} = 12{,}8\ \mu\text{F}\).
+
+</details>
 
 ## Problemas de tu libro
 

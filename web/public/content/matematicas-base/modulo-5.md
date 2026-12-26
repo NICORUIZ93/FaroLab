@@ -220,6 +220,15 @@ Su tamaño (módulo) es \(|I| = \sqrt{1{,}2^2 + 1{,}6^2} = \sqrt{4} = \mathbf{2\
 2. Calcula la corriente si la bobina se cambia por un condensador de impedancia \(-4j\ \Omega\). ¿Qué cambia en el signo de la parte imaginaria?
 3. Calcula \(j^{7}\) usando que los giros se repiten cada 4.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \((s+1)^2+1 = s^2+2s+2\). Comparando con \(s^2+Rs+\frac{1}{LC}\): \(R = 2\ \Omega\) y \(\frac{1}{LC} = 2\). Con \(L = 1\) H, hay que cambiar también el condensador a \(C = 0{,}5\) F; solo con \(R\) no se puede.
+2. \(I = \frac{10}{3-4j} = \frac{10(3+4j)}{25} = 1{,}2+1{,}6j\) A. El módulo sigue siendo 2 A, pero la parte imaginaria es **positiva**: la corriente va adelantada, como siempre en un condensador.
+3. \(7 = 4+3\), así que \(j^7 = j^3 = j^2\cdot j = -j\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

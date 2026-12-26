@@ -250,6 +250,15 @@ El factor \(\cos\theta = 0{,}6\) se llama **factor de potencia**. La empresa el�
 2. Calcula \(Z_1 Z_2\) con \(Z_1 = 5\angle 53{,}13°\) y \(Z_2 = 2\angle -20°\) en polar, y comprueba pasándolos a rectangular.
 3. Usa la fórmula de Euler para demostrar que \(e^{j\pi/2} = j\). ¿Qué significa en términos de giro?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\lvert Z\rvert = 5\ \Omega\) y \(\theta_Z = \arctan\frac{-3}{4} = -36{,}87^\circ\). Al dividir, el ángulo cambia de signo: la corriente va **adelantada** \(36{,}87^\circ\). Factor de potencia: \(\cos36{,}87^\circ = 0{,}8\).
+2. Se multiplican los tamaños y se suman los ángulos: \(10\angle33{,}13^\circ\). En rectangular: \((3+4j)(1{,}879-0{,}684j) = 8{,}374+5{,}465j\), que vuelve a dar \(10\angle33{,}13^\circ\). ✓
+3. \(e^{j\pi/2} = \cos90^\circ+j\operatorname{sen}90^\circ = 0+j\cdot1 = j\). Multiplicar por \(j\) es girar un cuarto de vuelta.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

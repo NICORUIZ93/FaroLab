@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 8: Inversores monofásicos y trifásicos (SPWM y SVPWM)](/curso/electronica-potencia/8).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Hasta aquí \(D\) era un número fijo. En la realidad la batería se gasta y la carga cambia, así que alguien tiene que ajustarlo miles de veces por segundo. Eso hace el lazo de control: compara la salida con una referencia y corrige \(D\). Es Control 1 aplicado a un convertidor.
+
+| Símbolo | Qué es |
+|---|---|
+| \(F_m = 1/V_M\) | Cuánto cambia \(D\) por cada voltio de control |
+| \(f_0\) | Resonancia del filtro LC: ahí la fase cae de golpe |
+| \(f_c\) | Frecuencia de cruce: qué tan rápido corrige |
+| \(m_1, m_2\) | Pendientes de subida y bajada de la corriente |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
 #### 1.1 Modulador PWM
@@ -65,6 +76,78 @@ Un ingeniero implementa un convertidor Buck en modo corriente pico con \(D = 0{,
 Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier perturbación en la corriente del inductor se amplifica por un factor \(|\alpha| = m_2/m_1 > 1\) en cada periodo. La solución es añadir una rampa de compensación \(m_a \ge 0{,}5\,m_2\).
 
 ---
+
+## Taller 7: Por qué hace falta la rampa
+
+> **Qué vas a resolver:** en control por corriente pico, una pequeña perturbación crece sola cuando \(D>0{,}5\). La sigues a mano durante tres ciclos y la detienes con una rampa.
+
+### Paso 1. La regla
+
+Un Buck de 12 V a 8 V con 10 µH y \(R_i = 0{,}1\ \Omega\):
+
+- Subida: \(m_1 = \frac{12-8}{10^{-5}}\cdot0{,}1 = 40\,000\) V/s
+- Bajada: \(m_2 = \frac{8}{10^{-5}}\cdot0{,}1 = 80\,000\) V/s
+
+Un error \(e\) al empezar un ciclo termina en \(-\frac{m_2}{m_1}e = -2e\).
+
+### Paso 2. Tres ciclos
+
+Con un error inicial de 10 mV: −20, +40, −80 mV. Se duplica y cambia de signo: un ciclo ancho y otro angosto. Cuando el error es grande choca con los límites de 0 y 1, y los pulsos se vuelven irregulares.
+
+### Paso 3. La rampa
+
+Con \(m_a = 0{,}5m_2 = 40\,000\): \(-\frac{80-40}{40+40} = -0{,}5\). Ahora se reduce a la mitad cada vez: −5, +2,5, −1,25 mV.
+
+### Paso 4. Compruébalo ciclo por ciclo
+
+`taller7.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+T, m1, m2 = 5e-6, 40e3, 80e3                         # 200 kHz
+def ciclos(ma, n=14):
+    D = m2 / (m1 + m2)                               # ciclo útil en equilibrio
+    vc = 0.5 + ma * D * T                            # control para un pico de 0,5 V
+    v, anchos = 0.5 - m1 * D * T + 0.010, []         # arranca con 10 mV de error
+    for _ in range(n):
+        ton = min(max((vc - v) / (m1 + ma), 0), T)   # apaga cuando la corriente toca vc menos la rampa
+        v = v + m1 * ton - m2 * (T - ton)
+        anchos.append(ton / T)
+    return anchos
+
+for ma, nombre in ((0, "sin rampa"), (40e3, "con rampa")):
+    a = ciclos(ma)
+    print(f"{nombre}: ciclo útil = " + "  ".join(f"{x:.2f}" for x in a[:8]))
+    plt.plot(a, "o-", label=nombre)
+plt.axhline(2 / 3, color="gray", ls=":", label="valor correcto: 0,67")
+plt.xlabel("número de ciclo")
+plt.ylabel("ciclo útil D")
+plt.legend()
+plt.savefig("m7-rampa.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+sin rampa: ciclo útil = 0.62  0.77  0.47  1.00  0.07  1.00  0.87  0.27
+con rampa: ciclo útil = 0.64  0.68  0.66  0.67  0.67  0.67  0.67  0.67
+```
+
+![Sin rampa el ciclo útil salta de un extremo a otro; con rampa se estabiliza en pocos ciclos](./figures/m7-rampa.png)
+
+El promedio de salida apenas cambia, así que un multímetro no lo delata. Se nota porque la bobina zumba y se calienta.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Factor de 0,5 sin rampa | Dividiste al revés | Es bajada entre subida: \(\frac{m_2}{m_1}\). |
+| La rampa «arregla» pero responde lento | Pusiste demasiada | Con \(m_a\) muy grande se vuelve control por tensión: usa entre 0,5 y 1 vez \(m_2\). |
+| Con \(D = 0{,}3\) no ves el problema | Ahí \(m_2<m_1\) | Solo aparece con \(D>0{,}5\). |
 
 ### Tema 3: Ejercicios propuestos · Integración · 40 min
 

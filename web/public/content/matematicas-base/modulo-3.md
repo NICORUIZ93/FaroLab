@@ -193,6 +193,15 @@ Un parlante de \(50\ \Omega\) debe recibir \(2\ \text{W}\). De \(P = \dfrac{V^2}
 2. Despeja \(f\) en \(X_C = \dfrac{1}{2\pi fC}\) y calcula a qué frecuencia un condensador de \(1\ \mu\text{F}\) tiene \(X_C = 100\ \Omega\).
 3. Resuelve \(\sqrt{3x - 2} = x - 2\) y descarta la solución falsa.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(R = \frac{12-2}{0{,}02} = 500\ \Omega\) (la comercial más cercana es \(510\ \Omega\)). \(P = 10\cdot0{,}02 = 0{,}2\) W. Una de \(\frac14\) W sirve, pero trabaja al 80 % de su límite y se calienta: mejor una de \(\frac12\) W.
+2. Multiplica por \(f\) y divide entre \(X_C\): \(f = \frac{1}{2\pi X_CC} = \frac{1}{2\pi\cdot100\cdot10^{-6}} = 1592\) Hz.
+3. Eleva al cuadrado: \(3x-2 = x^2-4x+4\), o sea \(x^2-7x+6 = 0\), con \(x = 1\) y \(x = 6\). Prueba en la original: con 6, \(\sqrt{16} = 4\) ✓; con 1, \(\sqrt1 = 1\) pero \(1-2 = -1\) ✗. Solo vale \(x = 6\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

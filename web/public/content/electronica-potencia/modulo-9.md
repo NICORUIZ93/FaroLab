@@ -6,6 +6,17 @@
 
 **Vienes de:** [Módulo 8: Inversores monofásicos y trifásicos (SPWM y SVPWM)](/curso/electronica-potencia/8).
 
+### Antes de empezar: qué une este proyecto
+
+Un diseño real no es una fórmula: es una cadena donde cada decisión cambia la siguiente. Aquí conviene avanzar **desde la carga hacia la batería**, porque la carga es lo único que no puedes elegir. Al final armas un presupuesto de pérdidas y ves cuál pieza merece más dinero.
+
+| Paso | Módulo |
+|---|---|
+| Inversor y su índice | 8 |
+| Buck: bobina y capacitor | 4 |
+| Pérdidas y disipador | 1 y 2 |
+| Capacitor del bus | 3 |
+
 ### Tema 1: Arquitectura del proyecto integrador · Experto · 30 min
 
 Un sistema portátil de conversión de energía parte de una batería de \(48\ \text{V}\), regula un bus intermedio estable de \(24\ \text{V}\) mediante un **Buck síncrono** y alimenta una carga AC mediante un **inversor puente H SPWM**:
@@ -123,6 +134,93 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 - **Erickson, R. W. & Maksimović, D.** *Fundamentals of Power Electronics*, 3.ª ed., Springer.
 - **Hart, D. W.** *Power Electronics*, McGraw-Hill.
 - **Rashid, M. H.** *Power Electronics: Circuits, Devices, and Applications*, 4.ª ed., Pearson.
+
+## Taller 9: El presupuesto completo, y dónde gastar
+
+> **Qué vas a resolver:** el sistema de 240 W del proyecto (48 V → 24 V → 12 V alterna). Sumas todas las pérdidas, calculas la eficiencia y decides qué mejora vale la pena.
+
+### Paso 1. Las pérdidas del Buck
+
+10 A, \(D=0{,}5\), 100 kHz:
+
+| Dónde | Cuenta | Calor |
+|---|---|---|
+| MOSFET alto, conducción | \(100\cdot0{,}025\cdot0{,}5\) | 1,25 W |
+| MOSFET alto, conmutación | \(\frac12\cdot48\cdot10\cdot40\,\text{ns}\cdot100\,\text{k}\) | 0,96 W |
+| MOSFET bajo | \(100\cdot0{,}020\cdot0{,}5\) | 1,00 W |
+| Bobina (15 mΩ) | \(100\cdot0{,}015\) | 1,50 W |
+| Compuertas | \(2\cdot60\,\text{nC}\cdot12\cdot100\,\text{k}\) | 0,14 W |
+
+Total: 4,85 W. Eficiencia: \(\frac{240}{244{,}85} = 98{,}0\ \%\).
+
+### Paso 2. El capacitor del bus
+
+El inversor pide potencia a tirones de 100 Hz. Con 200 W y 4700 µF el bus se mueve \(\frac{200}{2\pi50\cdot0{,}0047\cdot24} = 5{,}6\) V. Para 1 V harían falta 26 500 µF: por eso estos capacitores son los más grandes de la placa.
+
+### Paso 3. Compruébalo y busca la mejor frecuencia
+
+`taller9.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vi, Vo, Io = 48, 24, 10
+D = Vo / Vi
+def perdidas(fs, Rhs=0.025):
+    L = (Vi - Vo) * D / (2.0 * fs)                   # bobina para 2 A de rizado
+    RL = 0.015 * np.sqrt(L / 60e-6)                  # menos vueltas, menos resistencia
+    return {"alto, conducción": Io**2 * Rhs * D, "alto, conmutación": 0.5 * Vi * Io * 40e-9 * fs,
+            "bajo": Io**2 * 0.020 * D, "bobina": Io**2 * RL, "compuertas": 2 * 60e-9 * 12 * fs}
+
+p = perdidas(100e3)
+for k, v in p.items():
+    print(f"{k:>18}: {v:.2f} W")
+total = sum(p.values())
+print(f"total = {total:.2f} W   eficiencia = {100 * 240 / (240 + total):.1f} %")
+f = np.linspace(20e3, 400e3, 381)
+suma = np.array([sum(perdidas(x).values()) for x in f])
+print(f"frecuencia con menos pérdidas: {f[suma.argmin()] / 1000:.0f} kHz ({suma.min():.2f} W)")
+print(f"con un MOSFET alto de 10 mΩ: {sum(perdidas(100e3, 0.010).values()):.2f} W")
+for C in (4700e-6, 26500e-6):
+    print(f"bus con {C * 1e6:.0f} µF: se mueve {200 / (2 * np.pi * 50 * C * 24):.1f} V")
+plt.plot(f / 1000, suma, "k", label="total")
+for k in ("alto, conmutación", "bobina"):
+    plt.plot(f / 1000, [perdidas(x)[k] for x in f], label=k)
+plt.xlabel("frecuencia (kHz)")
+plt.ylabel("pérdidas (W)")
+plt.legend()
+plt.savefig("m9-presupuesto.png")
+```
+
+```bash
+python3 taller9.py
+```
+
+```salida
+  alto, conducción: 1.25 W
+ alto, conmutación: 0.96 W
+              bajo: 1.00 W
+            bobina: 1.50 W
+        compuertas: 0.14 W
+total = 4.85 W   eficiencia = 98.0 %
+frecuencia con menos pérdidas: 77 kHz (4.81 W)
+con un MOSFET alto de 10 mΩ: 4.10 W
+bus con 4700 µF: se mueve 5.6 V
+bus con 26500 µF: se mueve 1.0 V
+```
+
+![Las pérdidas totales tienen un mínimo: a baja frecuencia pesa la bobina y a alta la conmutación](./figures/m9-presupuesto.png)
+
+La curva es plana cerca del mínimo. Eso da libertad: se elige una frecuencia algo mayor que la óptima para usar una bobina más pequeña, pagando muy poco calor extra.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Conmutación de 1,92 W | Olvidaste el \(\frac12\) | Tensión y corriente se cruzan en triángulo. |
+| Eficiencia de 102 % | Dividiste salida entre entrada al revés | Siempre es menor que 100: \(\frac{240}{240+\text{pérdidas}}\). |
+| El inversor recorta los picos | El bus bajó demasiado | Aumenta \(C_{bus}\) o baja \(m_a\). |
 
 ## Autoevaluación del capítulo
 

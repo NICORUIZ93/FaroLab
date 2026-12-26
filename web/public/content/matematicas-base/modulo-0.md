@@ -300,6 +300,15 @@ V_{\text{salida}} = 12 \cdot \frac{2}{4 + 2} = 12 \cdot \frac{2}{6} = 12\cdot\fr
 2. Calcula el paralelo de \(3\ \Omega\), \(6\ \Omega\) y \(2\ \Omega\). (Respuesta: \(1\ \Omega\).)
 3. Demuestra que dos resistencias **iguales** \(R\) en paralelo equivalen a \(\frac{R}{2}\) usando la regla del Paso 5.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Recorre la malla sumando subidas y restando bajadas: \(9 - 3 - 2 - V_x = 0\). Entonces \(V_x = 4\ \text{V}\).
+2. Suma los inversos: \(\frac13+\frac16+\frac12 = \frac{2+1+3}{6} = 1\). Al voltear, \(1\ \Omega\). Es menor que la más pequeña de las tres, como siempre en paralelo.
+3. \(\frac{R\cdot R}{R+R} = \frac{R^2}{2R} = \frac{R}{2}\). Tiene sentido: hay dos caminos iguales, pasa el doble de corriente y la resistencia queda a la mitad.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

@@ -266,6 +266,15 @@ En potencia, ese factor es \(0{,}707^2 = 0{,}5\): la **mitad** de la potencia. P
 2. Un condensador cargado a \(12\ \text{V}\) se descarga como \(v(t) = 12e^{-t/\tau}\). ¿Cuánto tarda en bajar a \(1\ \text{V}\), en múltiplos de \(\tau\)?
 3. Una señal pasa por un amplificador de \(+30\ \text{dB}\) y un cable que atenúa \(-12\ \text{dB}\). ¿Cuál es la ganancia total en dB y como número?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Pendiente: \(\frac{20-4}{10} = 1{,}6\) mA por bar. \(I = 4+1{,}6P\). Con 12 mA: \(P = \frac{12-4}{1{,}6} = 5\) bar, justo la mitad del rango.
+2. \(\frac{1}{12} = e^{-t/\tau}\), de donde \(t = \tau\ln12 = 2{,}48\,\tau\).
+3. Los dB se suman: \(30-12 = 18\) dB. Como número, \(10^{18/20} = 7{,}94\) veces.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

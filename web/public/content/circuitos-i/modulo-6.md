@@ -195,3 +195,13 @@ Las cuatro salen de aplicar las mismas dos reglas (no entra corriente, \(v_+ = v
 1. Diseña un inversor de ganancia exacta \(-4\) con resistencias comerciales (serie E12).
 2. ¿Qué pasa con el seguidor de tensión si le conectas una carga de \(1\ \text{k}\Omega\)? ¿Por qué sirve para «aislar» etapas?
 3. Convierte el sumador en un mezclador de audio de 3 canales: ¿cómo ajustas el volumen de cada entrada por separado?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. En E12 no hay dos valores cuyo cociente sea exactamente 4. Se combinan: \(R_{in} = 10\) kΩ y \(R_f = 18+22 = 40\) kΩ en serie. Recuerda la tolerancia: con resistencias del 1 % la ganancia real queda entre \(-3{,}92\) y \(-4{,}08\).
+2. La salida no cambia: el amplificador pone la corriente (10 mA con 10 V) y a la etapa anterior no le pide casi nada. Un divisor de 10 kΩ conectado directo a 1 kΩ se hundiría. El límite es la corriente máxima del chip, unos 20 mA.
+3. Pon un potenciómetro antes de cada entrada, como divisor, seguido de su resistencia fija \(R_i\). La entrada inversora es una tierra virtual, así que mover un canal no altera los otros. Un control común de volumen va en \(R_f\).
+
+</details>
+

@@ -282,7 +282,15 @@ Como \(di/dt = 0\), entonces \(v_L = \mathbf{0\,\text{V}}\) (cortocircuito).
 </details>
 
 #### Detecta el error
-Un alumno abrió de golpe el circuito de un relé energizado asumiendo \(i_L(0^+) = 0\) al instante. Explica qué ocurre con \(v_L = L\,di/dt\) y por qué \(i_L\) es continua.
+
+Un alumno abrió de golpe el circuito de un relé y supuso que \(i_L\) pasa a cero en ese instante. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La corriente de una bobina no puede saltar, porque \(v = L\frac{di}{dt}\) sería infinita. Con 0.1 H y 100 mA cortados en 10 µs, \(v = 0.1\cdot\frac{0.1}{10^{-5}} = 1000\) V: salta una chispa o se rompe el transistor. En el primer instante \(i_L(0^+) = i_L(0^-)\).
+
+</details>
 
 ## Resumen de fórmulas
 

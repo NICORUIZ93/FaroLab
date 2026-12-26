@@ -162,7 +162,7 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Impedancias de resistencia, bobina y condensador en \\(s\\)",
+     "title": "Impedancias de resistencia, bobina y condensador en s",
      "status": "actual",
      "current": {
       "module": "4",
@@ -318,12 +318,12 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Forma estándar: \\(K\\) y \\(\\tau\\)",
+     "title": "Forma estándar: K y τ",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-forma-estandar-k-y-tau"
+      "fragment": "tema-1-forma-estandar-k-y"
      },
      "sources": [],
      "courseSources": []
@@ -370,23 +370,23 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Forma estándar: \\(K\\), \\(\\omega_n\\) y \\(\\zeta\\)",
+     "title": "Forma estándar: K, ωn y ζ",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-forma-estandar-k-omega-n-y-zeta"
+      "fragment": "tema-1-forma-estandar-k-n-y"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Los cuatro casos según \\(\\zeta\\)",
+     "title": "Los cuatro casos según ζ",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-los-cuatro-casos-segun-zeta"
+      "fragment": "tema-2-los-cuatro-casos-segun"
      },
      "sources": [],
      "courseSources": []
@@ -526,7 +526,7 @@
      "courseSources": []
     },
     {
-     "title": "Rango de \\(K\\) para estabilidad",
+     "title": "Rango de K para estabilidad",
      "status": "actual",
      "current": {
       "module": "11",
@@ -783,7 +783,7 @@
      "courseSources": []
     },
     {
-     "title": "El criterio \\(Z=N+P\\)",
+     "title": "El criterio Z = N + P",
      "status": "actual",
      "current": {
       "module": "17",
@@ -824,12 +824,12 @@
      "courseSources": []
     },
     {
-     "title": "Atraso por margen de fase y \\(K_v\\)",
+     "title": "Atraso por margen de fase y Kv",
      "status": "actual",
      "current": {
       "module": "18",
       "order": 2,
-      "fragment": "tema-2-atraso-por-margen-de-fase-y-k-v"
+      "fragment": "tema-2-atraso-por-margen-de-fase-y-kv"
      },
      "sources": [],
      "courseSources": []

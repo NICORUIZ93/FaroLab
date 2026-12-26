@@ -26,7 +26,7 @@ Empuja un columpio y suéltalo: va, vuelve y se detiene poco a poco. Una puerta 
 | \(M_p\) | Sobrepico | Cuánto se pasa, en % |
 | \(t_p, t_s\) | Tiempo del pico y de establecimiento | Cuándo se pasa y cuándo se calma |
 
-### Tema 1: Forma estándar: \(K\), \(\omega_n\) y \(\zeta\)
+### Tema 1: Forma estándar: K, ωn y ζ
 
 Un segundo orden se normaliza así:
 
@@ -58,7 +58,7 @@ G(s) &= \frac{100}{100\left(\frac{s^2}{100}+\frac{10}{100}s+1\right)} = \frac{1}
 
 Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implies \zeta=0.5\).
 
-### Tema 2: Los cuatro casos según \(\zeta\)
+### Tema 2: Los cuatro casos según ζ
 
 | \(\zeta\) | Polos | Respuesta |
 |---|---|---|

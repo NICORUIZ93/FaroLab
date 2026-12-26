@@ -25,7 +25,7 @@ Un controlador no tiene que ser un computador. Con un amplificador operacional, 
 | \(Z_2\) | Lo que va entre el pin (−) y la salida |
 | Tierra virtual | El pin (−) queda a 0 V aunque no esté conectado a tierra |
 
-### Tema 1: Impedancias de resistencia, bobina y condensador en \(s\)
+### Tema 1: Impedancias de resistencia, bobina y condensador en s
 
 Las leyes en el tiempo son
 

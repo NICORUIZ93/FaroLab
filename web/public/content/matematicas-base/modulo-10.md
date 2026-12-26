@@ -145,22 +145,46 @@ De \(x^2=4py\) con \(4p=1\): \(p=1/4\). El foco está en \((0,\ 0{,}25)\) m.
 2. ¿En qué instante la señal del cable cae a \(1\ \text{V}\)? (Despeja \(t\) con logaritmo.)
 3. Si la parábola fuera \(y=2x^2\), ¿dónde queda el foco?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(10+(5+8{,}66j) = 15+8{,}66j = 17{,}32\angle30^\circ\). Sube de 14,14 a 17,32: un 22 % más, porque están más alineados. Con \(0^\circ\) de diferencia llegaría a 20.
+2. \(1 = 5e^{-t/\tau}\), de donde \(t = \tau\ln5 = 2\cdot1{,}609 = 3{,}22\) ms.
+3. \(x^2 = \frac{y}{2}\), así que \(4p = \frac12\) y \(p = \frac18\): foco en \((0;\ 0{,}125)\) m. La parábola más cerrada tiene el foco más cerca.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 3 · Experto)
 
 Resuelve \(x^2+2x+5=0\) y exprésalo en forma rectangular.
 
-*Solución.* Discriminante \(4-20=-16<0\): raíces complejas. \(x=\dfrac{-2\pm\sqrt{-16}}{2}=\dfrac{-2\pm4j}{2}=-1\pm2j\).
+<details>
+<summary>Ver solución paso a paso</summary>
+
+Discriminante \(4-20=-16<0\): raíces complejas. \(x=\dfrac{-2\pm\sqrt{-16}}{2}=\dfrac{-2\pm4j}{2}=-1\pm2j\).
+
+</details>
 
 #### Ejercicio 2 (Nivel 3 · Experto)
 
 Un triángulo tiene \(a=8\), \(c=6\) y ángulo \(B=90°\). Halla \(b\) y el ángulo \(A\).
 
-*Solución.* Con \(B=90°\), la ley de cosenos es Pitágoras: \(b=\sqrt{8^2+6^2}=10\). \(\tan A = a/c = 8/6\Rightarrow A=53{,}13°\).
+<details>
+<summary>Ver solución paso a paso</summary>
+
+Con \(B=90°\), la ley de cosenos es Pitágoras: \(b=\sqrt{8^2+6^2}=10\). \(\tan A = a/c = 8/6\Rightarrow A=53{,}13°\).
+
+</details>
 
 #### Ejercicio 3 (Nivel 3 · Experto)
 
 Una señal pasa por una ganancia de \(1000\) y luego una atenuación a la mitad. ¿Ganancia total en dB?
 
-*Solución.* \(20\log_{10}(1000)=60\ \text{dB}\); \(20\log_{10}(0{,}5)=-6{,}02\ \text{dB}\). Total \(\approx 54\ \text{dB}\) (los dB se suman).
+<details>
+<summary>Ver solución paso a paso</summary>
+
+\(20\log_{10}(1000)=60\ \text{dB}\); \(20\log_{10}(0{,}5)=-6{,}02\ \text{dB}\). Total \(\approx 54\ \text{dB}\) (los dB se suman).
+
+</details>

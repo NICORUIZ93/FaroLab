@@ -201,6 +201,12 @@ placas en aire: C = 88.5 pF
 (10 µF ∥ 5 µF) en serie con 15 µF = 7.5 µF
 ```
 
+### El resultado en una gráfica
+
+![Al acercar las placas la capacitancia sube y la tensión máxima baja](./figures/m3-separacion.png)
+
+No puedes tener las dos cosas: acercar las placas da más capacitancia y menos tensión soportada. Por eso en un capacitor siempre se compran **dos** números.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -215,6 +221,15 @@ placas en aire: C = 88.5 pF
 1. ¿Qué separación necesitas, en aire, para llegar a 1 nF con las mismas placas? ¿Qué tensión soportaría?
 2. Un capacitor de 1 µF cargado a 50 V se conecta a otro de 1 µF descargado (Ejemplo 26.5 del libro). Calcula la tensión final y la energía antes y después. ¿Dónde fue la energía que falta?
 3. Calcula la densidad de energía \(u_E = \frac{1}{2}\varepsilon_0E^2\) en el capacitor de aire a su tensión máxima y multiplícala por el volumen entre placas. ¿Coincide con \(\frac{1}{2}CV_{\max}^2\)?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(d = \frac{\varepsilon_0A}{C} = \frac{8{,}854\times10^{-14}}{10^{-9}} = 0{,}0885\) mm. Soportaría \(3\times10^6\cdot8{,}85\times10^{-5} = 266\) V. Ganas capacitancia y pierdes tensión.
+2. La carga, 50 µC, se reparte: 25 V en cada uno. Antes había 1,25 mJ y después \(2\cdot\frac12\cdot10^{-6}\cdot25^2 = 0{,}625\) mJ. La mitad se fue en calor en los cables y en la chispa, sin importar qué tan pequeña sea su resistencia.
+3. \(u_E = \frac12\cdot8{,}854\times10^{-12}(3\times10^6)^2 = 39{,}8\) J/m³. Por \(10^{-5}\) m³ da 0,398 mJ. Y \(\frac12\cdot88{,}5\text{ pF}\cdot3000^2 = 0{,}398\) mJ. Coinciden: la energía está **en el campo**.
+
+</details>
 
 ## Problemas de tu libro
 

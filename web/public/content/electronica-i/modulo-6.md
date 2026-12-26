@@ -261,7 +261,15 @@ No regula: queda en corte (necesita \(V_{\text{th}} > V_Z\)).
 </details>
 
 #### Detecta el error
-Un compañero conectó el cátodo del Zener a tierra y el ánodo a \(+V_o\) esperando \(5.1\,\text{V}\). Explica que así queda en directa (\(0.7\,\text{V}\)).
+
+Un compañero conectó el Zener de 5.1 V con el cátodo a tierra y el ánodo a \(+V_o\), y midió 0.7 V. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Quedó al revés: en directa se comporta como un diodo común. Para que regule va en **inversa**: el cátodo (la raya) hacia el positivo y el ánodo a tierra.
+
+</details>
 
 ## Resumen de fórmulas
 

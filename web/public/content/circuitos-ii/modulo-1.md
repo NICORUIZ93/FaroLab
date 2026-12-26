@@ -269,7 +269,15 @@ Predice el ángulo de impedancia de un inductor puro \(Z_L = j\omega L\) frente 
 </details>
 
 #### Detecta el error
-Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) diciendo \(Z = 7\,\Omega\). Corrige con suma compleja \(3 + j4 = 5\angle 53.13^\circ\,\Omega\).
+
+Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) y dijo que \(Z = 7\,\Omega\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Las tensiones de la resistencia y la bobina no llegan al máximo a la vez: están a 90°. Se suman como los catetos de un triángulo: \(Z = 3+j4\), con módulo \(\sqrt{9+16} = 5\ \Omega\) y ángulo \(\arctan\frac43 = 53.13^\circ\).
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -231,6 +231,12 @@ red eléctrica: λ = c/f = 5e+06 m
 
 Con NumPy la impedancia es simplemente el complejo `R + 1j*(XL - XC)` y la corriente, `V / Z`: el ángulo sale solo, igual que en el Taller 7 de Matemáticas Base. La onda de 60 Hz mide 5000 km: por eso la red eléctrica no «irradia» (los cables son mucho más cortos que \(\lambda\)), mientras que una antena de Wi-Fi mide unos centímetros.
 
+### El resultado en una gráfica
+
+![La corriente del RLC tiene un pico en 50,3 hercios, más agudo con menos resistencia](./figures/m7-resonancia.png)
+
+El pico está en 50,3 Hz, donde la bobina y el capacitor se cancelan. Con menos resistencia es más alto y más angosto: así una radio escoge **una** emisora.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -245,6 +251,15 @@ Con NumPy la impedancia es simplemente el complejo `R + 1j*(XL - XC)` y la corri
 1. ¿Qué capacitor habría que poner para que el circuito resuene justo a 60 Hz? ¿Cuánta corriente tomaría?
 2. Calcula la tensión eficaz en el capacitor (\(I X_C\)). ¿Puede ser mayor que la de la red? ¿Por qué no viola nada?
 3. ¿Qué largo tendría una antena de \(\frac{\lambda}{4}\) para el Wi-Fi de 2,4 GHz?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(C = \frac{1}{\omega^2L} = \frac{1}{377^2\cdot0{,}2} = 35{,}2\ \mu\text{F}\). Las reactancias se cancelan, queda solo \(R\), y toma \(\frac{120}{30} = 4\) A.
+2. \(3{,}208\cdot53{,}05 = 170\) V: sí, **más** que los 120 de la red. La bobina tiene 242 V en sentido opuesto, y se restan: \(\sqrt{96{,}2^2+(242-170)^2} = 120\) V. Al sumar como fasores, todo cuadra. En la práctica obliga a comprar un capacitor de más tensión.
+3. \(\frac{\lambda}{4} = \frac{0{,}125}{4} = 3{,}1\) cm. Es el largo de la varilla que hay dentro de las antenas de un router.
+
+</details>
 
 ## Problemas de tu libro
 

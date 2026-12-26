@@ -279,7 +279,15 @@ Oscila sin amortiguarse (\(\alpha = 0\)).
 </details>
 
 #### Detecta el error
-Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. Corrige con \(\alpha_{\text{par}} = \frac{1}{2RC}\).
+
+Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Esa es la del RLC en serie. En paralelo es \(\alpha = \frac{1}{2RC}\). Se recuerda pensando en quién frena: en serie frena más una \(R\) **grande**; en paralelo frena más una \(R\) **pequeña**, porque deja pasar más corriente.
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -303,7 +303,15 @@ Predice cuál es el valor de \(v_C(0^+)\) justo tras cerrar el interruptor si an
 </details>
 
 #### Detecta el error
-Un alumno calculó \(\tau = R C\) usando \(R_1\) en lugar de \(R_{\text{th}}\) visto por el capacitor tras conmutar. Corrige el criterio.
+
+Un alumno calculó \(\tau = R_1C\) en un circuito donde el capacitor está en paralelo con \(R_2\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El capacitor se carga a través de todo lo que ve desde sus terminales. Apaga la fuente (un cable) y mira: \(R_1\) y \(R_2\) quedan en paralelo. \(R_{th} = \frac{R_1R_2}{R_1+R_2}\) y \(\tau = R_{th}C\). Con dos de 10 kΩ, \(\tau\) es la mitad de lo que calculó.
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 7: Modulación por Ancho de Pulso (PWM) y control modo voltaje/corriente](/curso/electronica-potencia/7).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+El cargador de tu teléfono toma la tensión del tomacorriente y aun así puedes tocar el cable sin peligro. Entre los dos lados no hay ningún conductor: la energía cruza por el **campo magnético** de un transformador pequeño. En el Flyback, el transformador primero se carga y después entrega.
+
+| Símbolo | Qué es |
+|---|---|
+| \(n\) | Relación de vueltas: primario entre secundario |
+| \(nV_o\) | Tensión de salida «vista» desde el primario |
+| \(L_{lk}\) | Dispersión: la parte del campo que no llega al secundario |
+| Snubber | Red que recoge esa energía perdida |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
 El aislamiento galvánico de alta frecuencia (\(20\text{–}200\ \text{kHz}\)) reduce drásticamente el tamaño del núcleo respecto a los transformadores de \(50/60\ \text{Hz}\).
@@ -66,6 +77,82 @@ Un diseñador construye un transformador Flyback sin entrehierro (*air gap*) en 
 La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densidad de flujo de saturación baja (\(B_{\text{sat}} \approx 0{,}35\ \text{T}\)). En un Flyback existe corriente DC neta (\(I_{Lm}\)) que satura la ferrita con pocos amperio-vuelta si no hay entrehierro. El **entrehierro** almacena la mayor parte de la energía magnética y eleva la corriente de saturación.
 
 ---
+
+## Taller 6: Diseñar un cargador de 5 V y 2 A
+
+> **Qué vas a resolver:** un Flyback desde 160 V continuos (120 V rectificados) hasta 5 V. Eliges \(n\) para no reventar un MOSFET de 600 V, y calculas el *snubber*.
+
+### Paso 1. Elegir \(n\)
+
+El MOSFET soporta \(V_i+nV_o\) más el pico de dispersión. Con red alta llega a 190 V. Si \(nV_o = 75\) V (contando 0,5 V del diodo, \(n = \frac{75}{5{,}5} = 13{,}6\)), queda en 265 V más el pico. Hay margen.
+
+### Paso 2. Ciclo útil
+
+\[
+D = \frac{nV_o}{V_i+nV_o} = \frac{75}{160+75} = 0{,}319
+\]
+
+### Paso 3. Corrientes, en modo discontinuo
+
+Con 80 % de eficiencia: \(P_i = 12{,}5\) W. A 65 kHz, cada ciclo mueve \(\frac{12{,}5}{65\,000} = 192\ \mu\text{J}\). El pico es \(I_{pk} = \frac{2P_i}{V_iD} = \frac{25}{51{,}1} = 0{,}49\) A, y \(L_m = \frac{V_iD}{I_{pk}f_s} = \frac{51{,}1}{0{,}49\cdot65\,000} = 1{,}6\) mH.
+
+### Paso 4. El snubber
+
+Con 3 % de dispersión: 48 µH. Fijando 150 V:
+
+\[
+P = \frac12\cdot48\cdot10^{-6}\cdot0{,}49^2\cdot65\,000\cdot\frac{150}{150-75} = 0{,}75\ \text{W}
+\]
+
+Sin él, el pico podría superar los 600 V.
+
+### Paso 5. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+
+Vi, fs, Vr, Po = 160, 65e3, 75, 10
+Pi = Po / 0.8
+D = Vr / (Vi + Vr)
+Ipk = 2 * Pi / (Vi * D)
+Lm = Vi * D / (Ipk * fs)
+print(f"D = {D:.3f}   Ipk = {Ipk:.2f} A   Lm = {Lm * 1e3:.2f} mH   energía por ciclo = {0.5 * Lm * Ipk**2 * 1e6:.0f} µJ (hacen falta {Pi / fs * 1e6:.0f})")
+
+Llk, Coss = 0.03 * Lm, 50e-12                        # Coss: capacitancia del MOSFET apagado
+pico = 190 + Vr + Ipk * np.sqrt(Llk / Coss)
+print(f"sin snubber, el MOSFET vería {pico:.0f} V")
+Vc = 150
+Ps = 0.5 * Llk * Ipk**2 * fs * Vc / (Vc - Vr)
+print(f"con snubber a {Vc} V: ve {190 + Vc} V y disipa {Ps:.2f} W   R = {Vc**2 / Ps / 1000:.0f} kΩ")
+
+for n in (5, 13.6, 30):
+    print(f"n = {n}: D = {n * 5.5 / (Vi + n * 5.5):.2f}   MOSFET sin contar el pico = {190 + n * 5.5:.0f} V   diodo de salida = {5 + 190 / n:.0f} V")
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+D = 0.319   Ipk = 0.49 A   Lm = 1.60 mH   energía por ciclo = 192 µJ (hacen falta 192)
+sin snubber, el MOSFET vería 745 V
+con snubber a 150 V: ve 340 V y disipa 0.75 W   R = 30 kΩ
+n = 5: D = 0.15   MOSFET sin contar el pico = 218 V   diodo de salida = 43 V
+n = 13.6: D = 0.32   MOSFET sin contar el pico = 265 V   diodo de salida = 19 V
+n = 30: D = 0.51   MOSFET sin contar el pico = 355 V   diodo de salida = 11 V
+```
+
+La última parte muestra el equilibrio: con \(n\) grande sufre el MOSFET, con \(n\) pequeña sufre el diodo.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(n = 32\) | Dividiste 160 entre 5 | Un Flyback no es un transformador normal: también manda \(D\). |
+| El MOSFET se quema al encender | No contaste la dispersión | El *snubber* no es opcional. |
+| \(P\) del snubber negativa | \(V_{clamp}<nV_o\) | Debe ser mayor que \(nV_o\), o se roba la energía de la salida. |
 
 ### Tema 3: Ejercicios propuestos · Integración · 40 min
 

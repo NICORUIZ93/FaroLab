@@ -74,7 +74,7 @@ El ZOH introduce un **retardo promedio de \(T_s/2\)**, que resta margen de fase 
 
 Un estudiante aplica la Transformada Z directamente a \(G_p(s)\) e ignora el ZOH. El método correcto es: dividir \(G_p(s)\) entre \(s\), antitransformar, aplicar la Transformada Z y multiplicar por \((1 - z^{-1})\).
 
-### Tema 3: El mapeo \(z = e^{sT_s}\) y la estabilidad · Fundamentos · 45 min
+### Tema 3: El mapeo de s a z y la estabilidad · Fundamentos · 45 min
 
 #### Marco teórico
 
@@ -102,7 +102,7 @@ Por eso, en discreto, la condición de estabilidad es **todos los polos dentro d
 
 </details>
 
-### Tema 4: Obtener \(G(z)\) paso a paso · Aplicación · 50 min
+### Tema 4: Obtener G(z) paso a paso · Aplicación · 50 min
 
 #### Procedimiento
 

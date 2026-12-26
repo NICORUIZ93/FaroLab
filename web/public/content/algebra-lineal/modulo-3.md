@@ -209,6 +209,12 @@ El `-0.` es un número minúsculo negativo producto del redondeo: es cero. El n�
 
 Si un modelo da \(\kappa\) enorme: revisa si dos ecuaciones miden casi lo mismo (dos sensores redundantes, dos mallas casi iguales) y reemplaza una por una medida independiente, o reformula el problema. Nunca reportes las cifras que el condicionamiento destruyó.
 
+### El resultado en una gráfica
+
+![A la izquierda dos rectas casi encimadas; a la derecha dos que se cruzan con claridad](./figures/m3-condicion.png)
+
+A la izquierda las dos rectas van prácticamente encimadas: moverlas un pelo desplaza el cruce hasta el otro extremo. A la derecha el cruce casi no se mueve.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -223,6 +229,15 @@ Si un modelo da \(\kappa\) enorme: revisa si dos ecuaciones miden casi lo mismo 
 1. Calcula la inversa de la matriz \(G\) del Taller 2 con NumPy y verifica que \(G^{-1}\mathbf{I}\) da las mismas tensiones que `solve`.
 2. Cambia \(1{,}0001\) por \(1{,}5\) en \(M\). ¿Cuánto vale ahora el número de condición? Repite el experimento del Paso 3.
 3. Demuestra que \(\det(A^{-1}) = \frac{1}{\det A}\) usando \(\det(AB) = \det A\det B\).
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(G^{-1} = \frac{1}{13}\begin{pmatrix}5&2&1\\2&6&3\\1&3&8\end{pmatrix}\). Por \((5, 0, 1)\): \(\frac{1}{13}(26, 13, 13) = (2, 1, 1)\) V. ✓ Fíjate en que \(\det G = 13\).
+2. Baja de 40 002 a **10,4**. Con \(\mathbf b = (2;\ 2{,}5)\) la solución es \((1, 1)\), y con \((2;\ 2{,}5001)\) es \((0{,}9998;\ 1{,}0002)\). El mismo error de una diezmilésima ahora casi no se nota.
+3. \(AA^{-1} = I\), y \(\det I = 1\). Entonces \(\det A\cdot\det(A^{-1}) = 1\), y se despeja. También muestra que si \(\det A = 0\) la inversa no puede existir.
+
+</details>
 
 ## Ejercicios propuestos (con solución paso a paso)
 

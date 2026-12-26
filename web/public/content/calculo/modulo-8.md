@@ -141,6 +141,15 @@ A los 3 s la velocidad ya es 0,0996, el 99,7 % del valor final que predijiste a 
 2. Aumenta \(L\) a 5 H. ¿Qué autovalor se mueve y cómo cambia el tiempo de respuesta?
 3. Comprueba con la prueba del Capítulo 4 de Álgebra Lineal que este sistema es **controlable** con la entrada \(V\).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Las constantes de tiempo no cambian: dependen de \(A\), no de la entrada. La velocidad final sí se duplica, a 0,1998 rad/s.
+2. El eléctrico: \(-\frac RL\) pasa de \(-2\) a \(-0{,}2\) (exacto, \(-0{,}202\)). Su constante de tiempo sube de 0,5 a 4,95 s, y el motor tarda unas 10 veces más. El mecánico sigue en \(-10\).
+3. \(B = (0,\ 2)^T\) y \(AB = (2,\ -4)^T\). \(\det\begin{pmatrix}0&2\\2&-4\end{pmatrix} = -4\neq0\): **es controlable**.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -224,7 +233,15 @@ Predice los autovalores de \(\begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\) co
 </details>
 
 #### Detecta el error
-Un compañero puso \([+6, +5]\) en la segunda fila de \(A\) sin cambiarles el signo al despejar \(\ddot{y}\). Corrige el signo.
+
+Un compañero convirtió \(\ddot{y} + 5\dot{y} + 6y = u\) a estados y puso \([+6,\ +5]\) en la segunda fila de \(A\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Al despejar, los términos cambian de lado y de signo: \(\ddot y = -6y-5\dot y+u\). La fila es \([-6,\ -5]\). Con signos positivos aparece un polo en \(+6\), y el modelo diría que el sistema explota.
+
+</details>
 
 ### Problemas combinados de límites y derivadas
 
@@ -432,7 +449,15 @@ Fracciones parciales + límite cuando \(b \to \infty\).
 </details>
 
 #### Detecta el error
-Revisa en los problemas siguientes dónde suelen perderse signos en L'Hôpital, RMS y condiciones iniciales de EDO.
+
+Un alumno halló el valor eficaz de \(v(t) = 10\operatorname{sen}(\omega t)\) promediando la onda en un periodo, y obtuvo \(0\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Saltó el primer paso. RMS se lee al revés: primero **cuadrado**, luego **promedio**, al final **raíz**. El cuadrado promedia \(\frac{10^2}{2} = 50\), y \(\sqrt{50} = 7{,}07\) V.
+
+</details>
 
 ## Resumen de fórmulas
 

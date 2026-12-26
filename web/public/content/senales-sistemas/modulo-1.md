@@ -215,7 +215,15 @@ Predice \(\int_{-\infty}^\infty (t^2 + 3)\delta(t - 2)\,dt\).
 </details>
 
 #### Detecta el error
-Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. Corrige el sentido del desplazamiento.
+
+Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Busca cuándo ocurre lo que antes pasaba en \(t = 0\): hace falta \(t-3 = 0\), o sea \(t = 3\). Pasa 3 segundos **después**: se mueve a la derecha. Restar retrasa y sumar adelanta.
+
+</details>
 
 ## Resumen de fórmulas
 \(\int_{-\infty}^\infty f(t)\delta(t - t_0)\,dt = f(t_0)\); \(\frac{du}{dt} = \delta(t)\).

@@ -179,7 +179,15 @@ La respuesta transitoria.
 </details>
 
 #### Detecta el error
-Un compañero calculó la respuesta al escalón de un sistema no lineal sumando entrada cero y estado cero. Explica por qué exige linealidad.
+
+Un compañero halló la respuesta de un sistema **no lineal** sumando la de entrada cero y la de estado cero. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Sumar efectos por separado es superposición, y solo la cumplen los lineales. Con \(\dot y = -y^2\), partir de \(y(0) = 2\) no da el doble que partir de 1: en \(t = 1\) valen \(\frac{2}{3}\) y \(\frac12\).
+
+</details>
 
 ## Resumen de fórmulas
 \(y_{\text{total}} = y_{zi} + y_{zs}\); \(h(t) = \frac{K}{\tau}e^{-t/\tau}u(t)\).

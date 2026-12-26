@@ -193,6 +193,12 @@ electrón acelerado por 1000 V: v = 1.875e+07 m/s (6.252 % de c)
 
 El campo derivando el potencial y el campo por Coulomb coinciden en todas las cifras: \(\vec E = -\nabla V\) funciona.
 
+### El resultado en una gráfica
+
+![Curvas de igual potencial alrededor de las dos cargas; el punto P queda sobre la curva de 75 voltios](./figures/m2-equipotenciales.png)
+
+Es como un mapa de montañas: la carga positiva es un cerro y la negativa, un hoyo. El campo apunta siempre cuesta abajo y cruza las curvas en ángulo recto.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -207,6 +213,15 @@ El campo derivando el potencial y el campo por Coulomb coinciden en todas las ci
 1. ¿En qué punto de la recta que une las dos cargas del Paso 1 el potencial es cero? ¿Es también cero el campo ahí?
 2. ¿Qué tensión acelera un electrón hasta el 10 % de la velocidad de la luz? (Sin relatividad, aún vale).
 3. Calcula la energía potencial del par de cargas del Paso 1 y explica su signo.
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Las cargas están a 0,5 m. \(\frac{4}{r_1} = \frac{2}{r_2}\) exige \(r_1 = 2r_2\): entre ellas, a 0,333 m de la positiva (y otro punto más allá de la negativa, a 1 m de la positiva). El campo **no** es cero ahí: entre las cargas los dos empujan hacia la negativa, unos 971 N/C.
+2. \(\Delta V = \frac{mv^2}{2e} = \frac{9{,}109\times10^{-31}(3\times10^7)^2}{2\cdot1{,}602\times10^{-19}} = 2559\) V, unos 2,6 kV.
+3. \(U = k_e\frac{q_1q_2}{r} = 8{,}99\times10^9\cdot\frac{(4)(-2)\times10^{-18}}{0{,}5} = -144\) nJ. Negativa: se atraen, y habría que **poner** 144 nJ para separarlas.
+
+</details>
 
 ## Problemas de tu libro
 

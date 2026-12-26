@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 6: Convertidores aislados: Flyback y Forward](/curso/electronica-potencia/6).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+¿Cómo sacas 12 V de una batería de 3,7? Cargas una bobina con la batería y luego la obligas a descargarse **encima** de la batería: las dos tensiones se suman. Es como tomar impulso antes de saltar. El límite es la resistencia de la propia bobina, que se lleva una parte cada vez mayor.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\frac{1}{1-D}\) | Cuántas veces sube la tensión (sin pérdidas) |
+| \(R_L\) | Resistencia del alambre de la bobina |
+| \(\eta\) | Eficiencia: lo que sale entre lo que entra |
+| RHPZ | Cero en el lado derecho: la salida baja un instante antes de subir |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
 #### 1.1 Convertidor Elevador (Boost) en CCM
@@ -70,6 +81,74 @@ Un estudiante necesita elevar \(5\ \text{V}\) a \(60\ \text{V}\) (ganancia \(12\
 Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de pérdidas \(R_L / [R(1-D)^2]\) por un factor de \(144\). Incluso una resistencia parásita pequeña destruye la ganancia y la eficiencia. Para relaciones de elevación mayores a \(4\times\text{–}5\times\) se utilizan topologías aisladas (Flyback/Forward) o Boost con inductor acoplado.
 
 ---
+
+## Taller 5: Hasta dónde puede subir de verdad
+
+> **Qué vas a resolver:** una batería de 3,7 V debe alimentar 12 V y 0,5 A. La bobina tiene 0,1 Ω. Hallas el ciclo útil real y la tensión máxima que se puede alcanzar.
+
+### Paso 1. Sin pérdidas
+
+\(1-D = \frac{3{,}7}{12} = 0{,}308\): \(D = 0{,}692\). La corriente de la bobina es \(\frac{0{,}5}{0{,}308} = 1{,}62\) A: más de tres veces la de salida.
+
+### Paso 2. Con la resistencia
+
+\(R = \frac{12}{0{,}5} = 24\ \Omega\). Con \(d = 1-D\):
+
+\[
+V_o = \frac{V_i}{d}\cdot\frac{1}{1+\frac{R_L}{Rd^2}} = \frac{V_i\,d}{d^2+R_L/R}
+\]
+
+Para 12 V: \(12d^2-3{,}7d+0{,}05 = 0\), \(d = \frac{3{,}7+\sqrt{13{,}69-2{,}4}}{24} = 0{,}294\). Entonces \(D = 0{,}706\) y \(\eta = \frac{12\cdot0{,}294}{3{,}7} = 95\ \%\).
+
+### Paso 3. El techo
+
+\(V_o\) es máxima cuando \(d = \sqrt{R_L/R} = 0{,}0645\): \(V_{max} = \frac{3{,}7}{2\cdot0{,}0645} = 28{,}7\) V. Subir más \(D\) **baja** la salida.
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vi, R = 3.7, 24
+D = np.linspace(0, 0.99, 991)
+d = 1 - D
+for RL in (0.1, 0.5):
+    Vo = Vi * d / (d**2 + RL / R)
+    ef = 100 * Vo * d / Vi
+    k = np.argmax(Vo >= 12)
+    print(f"RL = {RL}: para 12 V, D = {D[k]:.3f} con eficiencia {ef[k]:.0f} %   máximo = {Vo.max():.1f} V en D = {D[Vo.argmax()]:.2f}")
+    plt.plot(D, Vo, label=f"RL = {RL} Ω")
+plt.plot(D[D < 0.89], Vi / (1 - D[D < 0.89]), "k--", lw=1, label="sin pérdidas")
+plt.xlabel("ciclo útil D")
+plt.ylabel("salida (V)")
+plt.ylim(0, 35)
+plt.legend(loc="upper left")
+plt.savefig("m5-boost.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+RL = 0.1: para 12 V, D = 0.706 con eficiencia 95 %   máximo = 28.7 V en D = 0.94
+RL = 0.5: para 12 V, D = 0.792 con eficiencia 67 %   máximo = 12.8 V en D = 0.86
+```
+
+![La salida real llega a un máximo y después se desploma; la ideal subiría sin límite](./figures/m5-boost.png)
+
+Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro lado del pico, donde subir \(D\) empeora todo. Por eso los controladores reales no dejan que \(D\) pase de un máximo.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(D = 0{,}308\) | Diste \(1-D\) | \(D = 1-\frac{V_i}{V_o}\). |
+| Bobina elegida para 0,5 A | Usaste la corriente de salida | Por la bobina pasan 1,7 A más el rizado. |
+| Sin carga la tensión sube hasta dañar algo | Cada ciclo empuja energía y nadie la gasta | Un Boost nunca se deja sin carga ni sin control. |
 
 ### Tema 3: Ejercicios propuestos · Integración · 40 min
 

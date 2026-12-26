@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 3: Rectificadores no controlados y controlados (Tiristores/SCR)](/curso/electronica-potencia/3).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+El calor sale del chip como el agua por tubos en serie. Cada tubo delgado hace subir la presión. Aquí la «presión» es la temperatura y los tubos son: del chip a la cápsula, de la cápsula al disipador y del disipador al aire. Se suma igual que resistencias.
+
+| Símbolo | Qué es |
+|---|---|
+| \(R_\theta\) | Resistencia térmica: grados que sube por cada vatio (°C/W) |
+| \(T_J\) | Temperatura del chip; la que lo mata |
+| \(T_A\) | Temperatura del aire **dentro** de la caja |
+| *Dead-time* | Pausa entre apagar un interruptor y encender su pareja |
+
 ### Tema 1: Marco teórico y modelo térmico · Aplicación · 30 min
 
 El límite real de corriente de un semiconductor de potencia no suele ser eléctrico, sino la **temperatura máxima de unión** (\(T_{J,\max}\), típicamente \(150^\circ\text{C}\) o \(175^\circ\text{C}\); en diseño conservador se limita a \(T_J \le 125^\circ\text{C}\)). En estado estacionario, el flujo de calor \(P_D\) (en vatios) desde la unión hasta el ambiente es análogo a la ley de Ohm:
@@ -76,6 +87,82 @@ Un diseñador conecta un MOSFET de lado alto con un driver *bootstrap* a \(100\%
 Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado bajo conduce (o el nodo de fase \(V_S\) baja a \(0\ \text{V}\)). Con \(D = 1{,}0\), \(C_{\text{boot}}\) se descarga lentamente por \(I_{qbs}\), \(V_{GS}\) cae por debajo de la meseta, el MOSFET entra en zona lineal con alta \(V_{DS}\) e \(I_D\) y se destruye térmicamente (o se dispara el UVLO si el driver lo incluye). Para \(D = 100\%\) se requiere bomba de carga (*charge pump*) o fuente aislada.
 
 ---
+
+## Taller 2: El disipador que alcanzaba y no alcanzaba
+
+> **Qué vas a resolver:** un MOSFET disipa 15 W a 25 °C de chip. Eliges el disipador, y descubres que al calentarse disipa **más**.
+
+### Paso 1. La primera cuenta
+
+Aire a 40 °C, límite de diseño 125 °C, \(R_{\theta JC}+R_{\theta CS} = 1{,}2\) °C/W:
+
+\[
+R_{\theta SA} \le \frac{125-40}{15}-1{,}2 = 4{,}47\ \text{°C/W}
+\]
+
+Un disipador de 4 °C/W parece suficiente: \(T_J = 40+15\cdot5{,}2 = 118\) °C.
+
+### Paso 2. Lo que falta
+
+De esos 15 W, 10 son de conducción, y \(R_{DS(on)}\) **sube con la temperatura**: cerca de 0,6 % por grado. A 118 °C es \(1+0{,}006\cdot93 = 1{,}56\) veces mayor. La conducción pasa de 10 a 15,6 W, y eso calienta más.
+
+### Paso 3. Repetir hasta que se estabilice
+
+\(P = 5+10[1+0{,}006(T_J-25)]\) y \(T_J = 40+5{,}2P\). Sustituyendo una en otra:
+
+\[
+T_J = 40+5{,}2(13{,}5+0{,}06T_J) \;\Rightarrow\; T_J(1-0{,}312) = 110{,}2 \;\Rightarrow\; T_J = 160\ \text{°C}
+\]
+
+Se pasó. Con 2 °C/W: \(T_J(1-0{,}192) = 83{,}2\), y \(T_J = 103\) °C. Ese sí.
+
+### Paso 4. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+calor = lambda T: 5 + 10 * (1 + 0.006 * (T - 25))
+for Rsa in (4.0, 2.0, 11.0):
+    T, hist = 40.0, []
+    for _ in range(40):
+        T = 40 + (1.2 + Rsa) * calor(T)              # cada vuelta: más calor, más temperatura
+        hist.append(T)
+        if T > 400:
+            break
+    print(f"disipador de {Rsa} °C/W: ", f"se estabiliza en {T:.0f} °C con {calor(T):.1f} W" if T < 400 else "se dispara: no hay equilibrio")
+    if Rsa < 10:
+        plt.plot(hist[:12], "o-", label=f"{Rsa} °C/W")
+plt.axhline(125, color="#dc2626", ls=":", label="límite de diseño")
+plt.xlabel("vuelta de cálculo")
+plt.ylabel("temperatura del chip (°C)")
+plt.legend()
+plt.savefig("m2-termico.png")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+disipador de 4.0 °C/W:  se estabiliza en 160 °C con 23.1 W
+disipador de 2.0 °C/W:  se estabiliza en 103 °C con 19.7 W
+disipador de 11.0 °C/W:  se dispara: no hay equilibrio
+```
+
+![Con 4 grados por vatio el chip pasa de 125 °C; con 2 se queda en 103](./figures/m2-termico.png)
+
+La tercera línea de la salida es el embalamiento térmico: si \(R_\theta\) es demasiado grande, no existe temperatura de equilibrio y el transistor se destruye.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(R_{\theta SA} = 5{,}67\) | Olvidaste restar 1,2 | El disipador es solo **una** de las tres resistencias. |
+| En la mesa funciona y en la caja se quema | Usaste 25 °C de ambiente | \(T_A\) es el aire dentro de la caja cerrada. |
+| Con dos MOSFET en un disipador calculas uno | Cada uno aporta su calor | Por el disipador pasa la **suma** de los dos. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 

@@ -225,6 +225,15 @@ python3 taller4.py
 2. Descompón \(\frac{1}{s(s^2 + 2s + 5)}\). ¿Qué forma tiene el término cuadrático y qué respuesta en el tiempo producirá?
 3. Comprueba con SymPy que \(\int_0^\infty t^2e^{-t}dt = 2\) y adivina \(\int_0^\infty t^ne^{-t}dt\).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Tapando cada factor: \(\frac{5}{-1+6} = 1\) y \(\frac{5}{-6+1} = -1\). Queda \(\frac{1}{s+1}-\frac{1}{s+6}\).
+2. \(\frac{1}{5s}-\frac{s+2}{5(s^2+2s+5)}\). El término cuadrático lleva arriba una **recta** (\(Bs+C\)). Como \(s^2+2s+5 = (s+1)^2+4\), en el tiempo es una oscilación de 2 rad/s que se apaga con \(e^{-t}\) y termina en \(\frac15\).
+3. `sp.integrate(t**2*sp.exp(-t), (t, 0, sp.oo))` da 2. Con \(n = 3\) da 6 y con \(n = 4\), 24: es \(n!\). Cada integración por partes baja el exponente y saca un factor.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -296,7 +305,15 @@ Predice qué conviene elegir como \(u\) en \(\int t e^{-st}dt\) para que desapar
 </details>
 
 #### Detecta el error
-Un compañero aplicó integración por partes y volvió a elegir \(u = e^{-st}\) en la segunda pasada, regresando a \(0 = 0\). Explica qué regla rompió.
+
+Un compañero integró \(e^{-st}\cos t\) por partes con \(u = \cos t\), en la segunda pasada eligió \(u = e^{-st}\) y terminó en \(0 = 0\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Cambió de papel a mitad de camino, y la segunda pasada **deshizo** la primera. Regla: el tipo de función que elegiste como \(u\) se mantiene. Con \(u = \cos t\) y luego \(u = \operatorname{sen} t\), la integral original reaparece con otro coeficiente y se despeja.
+
+</details>
 
 #### Ejercicio 6 (Nivel 1 · Básico)
 
@@ -378,7 +395,15 @@ Predice los polos del denominador y calcula el residuo en \(s = -1\) tapando \((
 </details>
 
 #### Detecta el error
-Un alumno descompuso \(\frac{1}{(s+1)^2} = \frac{A}{s+1} + \frac{B}{s+1}\). Explica por qué falta el término cuadrático \((s+1)^2\).
+
+Un alumno descompuso \(\frac{1}{s(s+1)^2} = \frac{A}{s} + \frac{B}{s+1} + \frac{C}{s+1}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Los dos últimos términos son el mismo: \(\frac{B+C}{s+1}\). Un factor repetido necesita uno por cada potencia: \(\frac{A}{s}+\frac{B}{s+1}+\frac{C}{(s+1)^2}\). Aquí \(A = 1\), \(B = -1\) y \(C = -1\). Comprueba con \(s = 1\): \(1-\frac12-\frac14 = \frac14\), igual que \(\frac{1}{1\cdot4}\).
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -277,7 +277,15 @@ Prácticamente cero (\(v_+ = v_-\)).
 </details>
 
 #### Detecta el error
-Un alumno asumió \(v_+ = v_-\) en un circuito con realimentación **positiva**. Explica por qué esa regla solo vale con realimentación negativa.
+
+Un alumno usó \(v_+ = v_-\) en un circuito donde la salida regresa a la entrada **positiva**. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Esa igualdad no es una propiedad del amplificador: la consigue la realimentación negativa, que corrige cada diferencia. Con realimentación positiva la diferencia se **refuerza** y la salida se va a un extremo. Ese circuito es un comparador con histéresis: se analiza preguntando cuánto vale \(v_+\) con la salida arriba y con la salida abajo.
+
+</details>
 
 ## Resumen de fórmulas
 

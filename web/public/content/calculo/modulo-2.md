@@ -227,6 +227,15 @@ Fíjate en dos cosas. La tabla de potencias es **simétrica** alrededor de 8 Ω 
 2. Linealiza \(e^x\) alrededor de 0 y compara con el valor real en \(x = 0{,}1\) y \(x = 1\).
 3. Un tanque cilíndrico de radio 1 m se llena a \(0{,}2\ \text{m}^3/\text{s}\). ¿A qué ritmo sube el nivel? (Tasa relacionada: \(V = \pi r^2 h\)).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. La mitad. Por las dos resistencias pasa la misma corriente y son iguales, así que cada una gasta lo mismo: 50 %. Sirve para señales débiles (una antena), nunca para la red eléctrica, donde se perdería la mitad.
+2. \(L(x) = 1+x\). En 0,1: 1,1 contra 1,1052 (0,5 % de error). En 1: 2 contra 2,718 (26 %). La tangente solo sirve cerca del punto.
+3. \(\frac{dV}{dt} = \pi r^2\frac{dh}{dt}\), así que \(\frac{dh}{dt} = \frac{0{,}2}{\pi} = 0{,}0637\) m/s: 6,4 cm por segundo.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 ### Ejercicio 1 (Nivel 1 · Básico)
@@ -331,7 +340,15 @@ Ningún extremo: el máximo ocurre exactamente en el punto medio \(\mathbf{R_L =
 </details>
 
 ### Detecta el error
-Un compañero aplicó L'Hôpital a \(\lim_{x\to 1}\frac{x+2}{x+1}\) derivando arriba y abajo (\(1/1 = 1\)) cuando en realidad da \(3/2\). ¿Por qué no aplicaba L'Hôpital?
+
+Un compañero aplicó L'Hôpital a \(\lim_{x\to 1}\frac{x+2}{x+1}\), derivó arriba y abajo y obtuvo \(\frac11 = 1\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+L'Hôpital exige \(0/0\) o \(\infty/\infty\). Aquí al sustituir da \(\frac{3}{2}\), que ya es la respuesta. **Sustituye siempre primero**: si sale un número, terminaste.
+
+</details>
 
 ## Resumen de fórmulas
 

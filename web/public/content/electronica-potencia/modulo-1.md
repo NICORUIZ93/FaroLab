@@ -8,6 +8,18 @@
 
 **Sigues con:** [Módulo 2: Cálculo térmico, disipadores y circuitos de disparo (Gate Drivers)](/curso/electronica-potencia/2).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Bajar una tensión con una resistencia es como frenar un carro con el freno de mano puesto: funciona, pero todo se vuelve calor. La electrónica de potencia usa otra idea: un interruptor que solo está **abierto o cerrado**. Abierto no pasa corriente; cerrado no hay tensión. En los dos casos el producto, que es el calor, es casi cero.
+
+| Símbolo | Qué es |
+|---|---|
+| \(D\) | Fracción del tiempo que el interruptor está cerrado |
+| \(f_s\) | Cuántas veces por segundo conmuta |
+| \(R_{DS(on)}\) | Resistencia del MOSFET cerrado |
+| \(E_{on}, E_{off}\) | Energía que se pierde en cada encendido y apagado |
+| \(Q_{rr}\) | Carga que el diodo devuelve antes de dejar de conducir |
+
 ### Tema 1: Marco teórico: pérdidas de conducción y conmutación · Fundamentos · 30 min
 
 En electrónica de potencia los semiconductores operan como **interruptores** (corte/bloqueo y conducción), nunca en zona lineal continua salvo en arranques suaves o protecciones. La potencia disipada total determina el tamaño del disipador y la eficiencia del convertidor:
@@ -86,6 +98,82 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 2. **Error térmico:** en silicio y SiC, \(R_{DS(\text{on})}\) crece con la temperatura (típicamente \(1{,}5\times\text{ a }2{,}0\times\) entre \(25^\circ\text{C}\) y \(125^\circ\text{C}\)). Diseñar con el valor de \(25^\circ\text{C}\) provoca embalamiento térmico.
 
 ---
+
+## Taller 1: ¿MOSFET o IGBT?
+
+> **Qué vas a resolver:** un interruptor de 400 V conduce 20 A la mitad del tiempo. Comparas un MOSFET y un IGBT, y encuentras a qué frecuencia conviene cada uno.
+
+### Paso 1. Los datos
+
+| | Conducción | Energía por ciclo |
+|---|---|---|
+| MOSFET | \(R_{DS(on)} = 80\) mΩ | 0,4 mJ |
+| IGBT | cae 1,6 V | 1,6 mJ |
+
+### Paso 2. Pérdidas de conducción (con \(D=0{,}5\))
+
+- MOSFET: \(I^2RD = 400\cdot0{,}08\cdot0{,}5 = 16\) W
+- IGBT: \(VID = 1{,}6\cdot20\cdot0{,}5 = 16\) W
+
+A 20 A empatan. A 40 A el MOSFET sube a 64 W (crece con el cuadrado) y el IGBT a unos 32 W.
+
+### Paso 3. Pérdidas de conmutación
+
+Se multiplica la energía por la frecuencia. A 50 kHz: MOSFET 20 W, IGBT 80 W. A 5 kHz: 2 W y 8 W.
+
+### Paso 4. Compruébalo
+
+`taller1.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+D = 0.5
+def mosfet(I, f):
+    return I**2 * 0.080 * D + 0.4e-3 * (I / 20) * f     # la energía crece con la corriente
+def igbt(I, f):
+    return 1.6 * I * D + 1.6e-3 * (I / 20) * f
+
+for I, f in ((20, 5e3), (20, 50e3), (60, 5e3), (60, 50e3)):
+    a, b = mosfet(I, f), igbt(I, f)
+    print(f"{I} A a {f / 1000:.0f} kHz: MOSFET = {a:.0f} W   IGBT = {b:.0f} W   ->", "MOSFET" if a < b else "IGBT")
+
+f = np.linspace(1e3, 60e3, 200)
+I = 60
+corte = (I**2 * 0.08 * D - 1.6 * I * D) / (1.2e-3 * I / 20)
+print(f"a {I} A empatan en {corte / 1000:.1f} kHz")
+plt.plot(f / 1000, mosfet(I, f), label="MOSFET, 60 A")
+plt.plot(f / 1000, igbt(I, f), label="IGBT, 60 A")
+plt.xlabel("frecuencia (kHz)")
+plt.ylabel("calor (W)")
+plt.legend()
+plt.savefig("m1-perdidas.png")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+20 A a 5 kHz: MOSFET = 18 W   IGBT = 24 W   -> MOSFET
+20 A a 50 kHz: MOSFET = 36 W   IGBT = 96 W   -> MOSFET
+60 A a 5 kHz: MOSFET = 150 W   IGBT = 72 W   -> IGBT
+60 A a 50 kHz: MOSFET = 204 W   IGBT = 288 W   -> MOSFET
+a 60 A empatan en 26.7 kHz
+```
+
+![A 60 amperios el IGBT gana a baja frecuencia y el MOSFET a alta](./figures/m1-perdidas.png)
+
+Por eso los trenes y los variadores grandes usan IGBT a pocos kilohertz, y los cargadores de teléfono usan MOSFET a cientos.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Conducción del MOSFET: 0,8 W | No elevaste la corriente al cuadrado | \(I^2R\): \(400\cdot0{,}08\cdot0{,}5\). |
+| Conmutación de 0,02 W | Usaste kHz sin convertir | La energía por ciclo se multiplica por hertz. |
+| La cuenta sale bien y el equipo se calienta más | Falta la recuperación del diodo | Agrega la energía de \(Q_{rr}\), que la paga el transistor. |
 
 ### Tema 3: Ejercicios propuestos · Integración · 40 min
 

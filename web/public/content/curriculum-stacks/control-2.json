@@ -61,18 +61,18 @@
      "courseSources": []
     },
     {
-     "title": "El mapeo \\(z = e^{sT_s}\\) y la estabilidad",
+     "title": "El mapeo de s a z y la estabilidad",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-el-mapeo-z-e-st-s-y-la-estabilidad"
+      "fragment": "tema-3-el-mapeo-de-s-a-z-y-la-estabilidad"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Obtener \\(G(z)\\) paso a paso",
+     "title": "Obtener G(z) paso a paso",
      "status": "actual",
      "current": {
       "module": "1",
@@ -225,7 +225,7 @@
      "courseSources": []
     },
     {
-     "title": "Calcular \\(e^{At}\\)",
+     "title": "Calcular e^(At)",
      "status": "actual",
      "current": {
       "module": "5",

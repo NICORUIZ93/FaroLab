@@ -268,6 +268,15 @@ La simulación «a lo bruto» avanza en pasos de \(10^{-5}\ \text{s}\) aplicando
 2. Cambia el \(-4\) de \(A\) por \(+4\) (un resorte que empuja en vez de recuperar). ¿Qué autovalores salen con \(R = 5\)? ¿Es estable?
 3. Para \(A = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\), halla a mano los autovalores y comprueba que coinciden con las raíces de \(s^2 + 5s + 6\) (Taller 2 de Matemáticas Base).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\mathbf x(1) = (0{,}1506;\ -0{,}8386)\). A mano: \(x_1 = e^{-t}\left(\cos\sqrt3\,t+\frac{\operatorname{sen}\sqrt3\,t}{\sqrt3}\right)\). La parte imaginaria sale prácticamente cero, porque los dos modos son conjugados y se cancelan.
+2. \(\lambda^2+5\lambda-4 = 0\): \(\lambda = 0{,}70\) y \(\lambda = -5{,}70\). Hay uno positivo: **inestable**. El resorte que empuja aleja cada vez más, y el rozamiento no alcanza a frenarlo.
+3. \(-\lambda(-5-\lambda)+6 = \lambda^2+5\lambda+6 = (\lambda+2)(\lambda+3)\). Autovalores \(-2\) y \(-3\), las mismas raíces.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

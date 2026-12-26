@@ -186,7 +186,15 @@ Todos estrictamente en el semiplano izquierdo (\(\operatorname{Re}(s) < 0\)).
 </details>
 
 #### Detecta el error
-Un compañero olvidó las fuentes equivalentes de condición inicial \(L i_L(0^-)\) y \(C v_C(0^-)\) al transformar un circuito energizado.
+
+Un compañero pasó a Laplace un circuito cuya bobina ya llevaba 2 A, y la reemplazó solo por \(sL\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Perdió la energía guardada. \(\mathcal{L}\{L\frac{di}{dt}\} = sLI(s)-Li(0^-)\): además de \(sL\) va una fuente de valor \(Li(0^-)\) en serie. En el capacitor, una fuente \(\frac{v(0^-)}{s}\) en serie, o \(Cv(0^-)\) de corriente en paralelo.
+
+</details>
 
 ## Resumen de fórmulas
 \(G(s) = \frac{Y(s)}{U(s)}\) (con condiciones iniciales nulas); estabilidad \(\iff \operatorname{Re}(\text{polos}) < 0\).

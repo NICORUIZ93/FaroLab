@@ -226,6 +226,15 @@ Este polinomio **no** se factoriza con números reales: no hay dos números con 
 2. Simplifica \(\dfrac{s^2 + 4s + 3}{s^2 + 6s + 9}\) y compruébalo con \(s = 1\).
 3. Factoriza \(s^3 + 4s^2 + 3s\) (pista: empieza por el factor común). ¿Cuántos polos tiene?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Busca dos números que multipliquen 10 y sumen 7: \((s+2)(s+5)\). Polos en \(-2\) y \(-5\): los dos negativos, así que es **estable**.
+2. \(\frac{(s+1)(s+3)}{(s+3)^2} = \frac{s+1}{s+3}\). Con \(s=1\): la original da \(\frac{8}{16} = 0{,}5\) y la simplificada \(\frac24 = 0{,}5\). ✓
+3. \(s(s^2+4s+3) = s(s+1)(s+3)\). Tres polos: \(0\), \(-1\) y \(-3\). El que está en \(0\) es un **integrador**: ese sistema no vuelve solo a cero.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

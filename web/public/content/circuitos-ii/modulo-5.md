@@ -256,7 +256,15 @@ Predice la pendiente asintótica de un filtro de primer orden pasado \(\omega_c\
 </details>
 
 #### Detecta el error
-Un compañero leyó \(-3\,\text{dB}\) pensando que la amplitud cae a la mitad (0.5). Corrige: cae a \(1/\sqrt{2} \approx 0.707\) (mitad de potencia).
+
+Un compañero leyó \(-3\ \text{dB}\) y dijo que la amplitud cae a la mitad. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Lo que cae a la mitad es la **potencia**. La amplitud queda en \(10^{-3/20} = 0.708\), cerca de \(\frac{1}{\sqrt2}\). La amplitud a la mitad corresponde a \(-6\) dB.
+
+</details>
 
 ## Resumen de fórmulas
 

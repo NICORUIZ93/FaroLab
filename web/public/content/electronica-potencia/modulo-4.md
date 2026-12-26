@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 5: Convertidor DC-DC Elevador (Boost) y Buck-Boost](/curso/electronica-potencia/5).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Enciende y apaga una bombilla muy rápido y la verás a media luz. El Buck hace eso con la tensión: conecta 24 V la mitad del tiempo y el resultado promedio es 12. La bobina y el capacitor son el filtro que convierte esos golpes en una tensión pareja.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\Delta I_L\) | Cuánto sube y baja la corriente de la bobina |
+| CCM | La bobina nunca se queda sin corriente |
+| DCM | Se vacía en cada ciclo: \(V_o\) deja de ser \(DV_i\) |
+| ESR | Resistencia interna del capacitor |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
 
 ![Convertidor Buck síncrono](/content/figures/circuitos/electronica-potencia-m4-buck.svg)
@@ -73,6 +84,86 @@ Un ingeniero sustituye el capacitor de salida por uno de \(470\ \mu\text{F}\) pa
 Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{ESR}} = \Delta I_L \cdot \text{ESR}\), no por \(\Delta V_{o,C}\). Aumentar la capacitancia sin bajar la ESR (o sin poner capacitores cerámicos MLCC en paralelo) no reduce el escalón de tensión generado por la corriente triangular sobre la ESR.
 
 ---
+
+## Taller 4: Un cargador de 12 V a 5 V, de la cuenta a la simulación
+
+> **Qué vas a resolver:** un Buck de 12 V a 5 V y 3 A, a 300 kHz. Eliges bobina y capacitor, y una simulación ciclo por ciclo dice si acertaste.
+
+### Paso 1. La bobina
+
+\(D = \frac5{12} = 0{,}417\). Rizado del 30 %: 0,9 A.
+
+\[
+L = \frac{(12-5)\cdot0{,}417}{0{,}9\cdot300\,000} = 10{,}8\ \mu\text{H}
+\]
+
+Se usa 10 µH: \(\Delta I_L = 0{,}972\) A. La bobina debe aguantar el pico sin saturarse: \(3+0{,}486 = 3{,}49\) A.
+
+### Paso 2. El capacitor
+
+Con 47 µF cerámicos y 3 mΩ de ESR:
+
+- Por carga: \(\frac{0{,}972}{8\cdot47\cdot10^{-6}\cdot300\,000} = 8{,}6\) mV
+- Por ESR: \(0{,}972\cdot0{,}003 = 2{,}9\) mV
+
+### Paso 3. El límite
+
+Sigue en CCM mientras \(I_o > \frac{0{,}972}{2} = 0{,}49\) A. Con el teléfono ya cargado baja de ahí: entra en DCM y el control tiene que reducir \(D\).
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vi, fs, L, C, ESR = 12, 300e3, 10e-6, 47e-6, 0.003
+N = 400                                              # pasos por ciclo
+dt = 1 / fs / N
+def simular(D, R, ciclos=900):
+    il, vc, I, V = 0.0, 5.0, [], []
+    for k in range(ciclos * N):
+        cerrado = (k % N) < D * N
+        vo = (vc + ESR * il) / (1 + ESR / R)
+        il += dt * ((Vi if cerrado else 0) - vo) / L if (il > 0 or cerrado) else 0
+        il = max(il, 0.0)                            # el diodo no deja que se devuelva
+        vc += dt * (il - vo / R) / C
+        if k >= (ciclos - 3) * N:
+            I.append(il)
+            V.append(vo)
+    return np.array(I), np.array(V)
+
+for nombre, R in (("3 A", 5 / 3), ("0,1 A", 50)):
+    I, V = simular(5 / 12, R)
+    print(f"carga de {nombre}: Vo = {V.mean():.2f} V   rizado = {1000 * np.ptp(V):.1f} mV   corriente entre {I.min():.2f} y {I.max():.2f} A   {'CCM' if I.min() > 0 else 'DCM'}")
+    plt.plot(np.arange(len(I)) * dt * 1e6, I, label=f"carga de {nombre}")
+plt.xlabel("tiempo (µs)")
+plt.ylabel("corriente en la bobina (A)")
+plt.legend()
+plt.savefig("m4-buck.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+carga de 3 A: Vo = 5.01 V   rizado = 8.9 mV   corriente entre 2.52 y 3.49 A   CCM
+carga de 0,1 A: Vo = 8.16 V   rizado = 6.0 mV   corriente entre 0.00 y 0.53 A   DCM
+```
+
+![Con 3 A la corriente ondula sin tocar cero; con 0,1 A se vacía en cada ciclo](./figures/m4-buck.png)
+
+Con el mismo \(D\) y poca carga, la salida subió por encima de 5 V. Por eso un Buck sin control puede dañar lo que alimenta cuando lo que alimenta deja de consumir.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(L = 10{,}8\) mH | Usaste 300 en vez de 300 000 | Frecuencia en hertz. |
+| La bobina se calienta y el rizado se dispara | Se satura en el pico | Compra por corriente de **saturación**, no por la promedio. |
+| \(V_o\) sube sin carga | Entró en DCM con \(D\) fijo | Hace falta el lazo de control del módulo 7. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 

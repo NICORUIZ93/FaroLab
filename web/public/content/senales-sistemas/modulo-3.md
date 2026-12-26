@@ -222,7 +222,15 @@ Predice \(x(t) * \delta(t - 3)\) antes de integrar.
 </details>
 
 #### Detecta el error
-Un alumno olvidó voltear \(h(-\tau)\) al hacer la convolución gráfica. Explica por qué aparece \(h(t - \tau)\).
+
+Un alumno hizo la convolución gráfica deslizando \(h(\tau)\) sin voltearla. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Lo que entró en el instante \(\tau\) lleva actuando \(t-\tau\) segundos, y por eso se multiplica por \(h(t-\tau)\). Visto en el eje \(\tau\), el signo menos es el volteo. Sin él, lo más antiguo pesaría como si fuera lo más reciente.
+
+</details>
 
 ## Resumen de fórmulas
 \(y(t) = \int_{-\infty}^\infty x(\tau)h(t - \tau)\,d\tau\); BIBO \(\iff \int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\).

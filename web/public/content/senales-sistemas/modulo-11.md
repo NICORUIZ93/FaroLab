@@ -203,7 +203,15 @@ Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras mu
 </details>
 
 #### Detecta el error
-Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) creyendo que bastaba. Calcula el aliasing en \(2\,\text{kHz}\) (necesita \(> 12\,\text{kHz}\)).
+
+Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y creyó que bastaba por ser mayor. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idénticas a las de una senoide de \(\lvert6-8\rvert = 2\) kHz, y ningún programa puede distinguirlas después. El filtro va **antes** de muestrear.
+
+</details>
 
 ## Resumen de fórmulas
 \(f_s > 2f_{\max}\); \(z = e^{sT}\); estabilidad discreta \(\iff \lvert z_k\rvert < 1\).

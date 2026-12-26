@@ -241,6 +241,12 @@ descarga RC: t = 5 s -> v = 0.061 V
 
 Un electrón tarda más de media hora en avanzar un metro de cable, y aun así la luz se enciende al instante: lo que viaja es el campo.
 
+### El resultado en una gráfica
+
+![La potencia en la carga tiene un máximo cuando su resistencia iguala a la interna de la batería](./figures/m4-bateria.png)
+
+El arranque de un carro trabaja cerca de ese máximo de 720 W, y por eso la tensión se desploma. Es para unos segundos, no para uso continuo.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -255,6 +261,15 @@ Un electrón tarda más de media hora en avanzar un metro de cable, y aun así l
 1. ¿Qué sección de cable necesitas para que la caída en 100 m con 10 A sea menor de 3 V?
 2. ¿Con qué corriente la batería del Paso 3 entrega la máxima potencia a la carga? (Pista: Taller 2 de Cálculo, \(R_L = r\)).
 3. Cambia la fuente de la malla 2 a \(-5\ \text{V}\) (invertida) y resuelve con NumPy. Interpreta los signos.
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(R<\frac{3}{10} = 0{,}3\ \Omega\), así que \(A>\frac{1{,}7\times10^{-8}\cdot100}{0{,}3} = 5{,}67\) mm². La comercial es **6 mm²**.
+2. Con \(R_L = r = 0{,}05\ \Omega\): \(I = \frac{12}{0{,}1} = 120\) A y \(P = 120^2\cdot0{,}05 = 720\) W. La tensión cae a 6 V y otros 720 W calientan la batería: no conviene mantenerlo.
+3. `np.linalg.solve([[4,-1],[-1,3]], [10,-5])` da \(I_1 = 2{,}27\) A e \(I_2 = -0{,}91\) A. La malla 2 circula al revés de lo supuesto, y por la compartida pasan \(I_1-I_2 = 3{,}18\) A: ahora las dos fuentes empujan en el mismo sentido por ella.
+
+</details>
 
 ## Problemas de tu libro
 

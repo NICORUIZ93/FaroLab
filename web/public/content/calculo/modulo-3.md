@@ -221,6 +221,15 @@ Dos lecturas interesantes:
 2. Halla el valor eficaz de una onda cuadrada que vale \(+5\) la mitad del periodo y \(-5\) la otra mitad. ¿Por qué coincide con su pico?
 3. Cambia la suma de rectángulos por la regla del trapecio (`np.trapezoid`) y compara la convergencia del valor medio rectificado.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(E = \int_0^\infty(0{,}005)^2e^{-4t}\cdot1000\,dt = \frac{0{,}025}{4} = 6{,}25\) mJ. Al elevar al cuadrado, el exponente pasa de \(-2t\) a \(-4t\).
+2. El cuadrado vale siempre 25, su promedio es 25 y la raíz es **5 V**. Coincide con el pico porque la onda está todo el tiempo en su valor máximo, positivo o negativo.
+3. Con 10, 100 y 1000 tramos da 104,64, 108,190 y 108,225 V. El trapecio se queda **por debajo** (la cuerda va bajo la curva) y los rectángulos del punto medio, por encima. Aquí el punto medio comete la mitad del error.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -311,7 +320,15 @@ Predice la antiderivada de \(x^{-1/2}\) pensando qué potencia al derivar baja a
 </details>
 
 #### Detecta el error
-Un alumno integró \(\int \frac{1}{x^2}\,dx = \ln(x^2) + C\). Corrige el error aplicando la regla de la potencia \(x^{-2}\).
+
+Un alumno integró \(\int \frac{1}{x^2}\,dx = \ln(x^2) + C\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El logaritmo solo aparece con \(\frac1x\). Aquí se usa la potencia: \(\int x^{-2}\,dx = \frac{x^{-1}}{-1}+C = -\frac1x+C\). Comprueba derivando: \(\frac{d}{dx}(-x^{-1}) = x^{-2}\). En cambio, \(\frac{d}{dx}\ln(x^2) = \frac2x\).
+
+</details>
 
 #### Ejercicio 8 (Nivel 1 · Básico)
 
@@ -414,7 +431,15 @@ Es mayor: \(10/\sqrt{2} \approx \mathbf{7.07\,\text{V}}\).
 </details>
 
 #### Detecta el error
-Un compañero calculó \(\int_0^{2\pi} \operatorname{sen} x\,dx = 0\) y concluyó que el área geométrica entre \(\operatorname{sen} x\) y el eje \(x\) es cero. Explica la diferencia entre integral neta y área.
+
+Un compañero calculó \(\int_0^{2\pi} \operatorname{sen} x\,dx = 0\) y concluyó que el área entre la curva y el eje es cero. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La integral **resta** lo que está debajo del eje: \(+2\) del primer arco y \(-2\) del segundo. El área se halla sin signo: \(\int_0^{2\pi}\lvert\operatorname{sen} x\rvert\,dx = 2+2 = 4\). Por eso una corriente alterna tiene promedio cero y aun así calienta.
+
+</details>
 
 ## Resumen de fórmulas
 

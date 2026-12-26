@@ -286,7 +286,15 @@ Capacitor: \(Q < 0\) (compensa el \(Q > 0\) del inductor).
 </details>
 
 #### Detecta el error
-Un compañero calculó \(P = \frac{V_m^2}{R}\) usando el voltaje **pico** en lugar del voltaje **RMS** (olvidó el factor \(1/2\)). Corrige.
+
+Un compañero calculó la potencia media en una resistencia con \(P = \frac{V_m^2}{R}\), usando el valor pico. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La potencia sube y baja entre \(0\) y \(\frac{V_m^2}{R}\), y su promedio es la mitad: \(P = \frac{V_m^2}{2R} = \frac{V_{rms}^2}{R}\). Con 170 V de pico y 100 Ω son 144.5 W, no 289 W.
+
+</details>
 
 ## Resumen de fórmulas
 

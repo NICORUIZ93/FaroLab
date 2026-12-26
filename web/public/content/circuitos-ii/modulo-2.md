@@ -279,7 +279,15 @@ No: en superposición multifrecuencia se resuelve cada frecuencia aparte y se su
 </details>
 
 #### Detecta el error
-Un compañero olvidó invertir \(-j\) al calcular admitancia \(Y_C = 1/(-jX_C)\). Recuerda que \(1/(-j) = +j\).
+
+Un compañero calculó la admitancia de un capacitor con \(X_C = 20\ \Omega\) y escribió \(Y_C = -j0.05\) S. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Falta invertir también la \(j\). \(\frac{1}{-j20} = \frac{j}{20} = +j0.05\) S, porque \(\frac{1}{-j} = \frac{j}{-j\cdot j} = \frac{j}{1} = j\). Regla rápida: la impedancia del capacitor es negativa y su admitancia, positiva.
+
+</details>
 
 ## Resumen de fórmulas
 En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación DC se mantiene reemplazando \(R \to Z(j\omega)\).

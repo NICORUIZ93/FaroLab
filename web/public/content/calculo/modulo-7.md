@@ -235,6 +235,15 @@ SymPy escribe la solución de otra forma (\(12 - 8\sqrt{3}\,e^{-t}\operatorname{
 2. ¿Qué \(R\) da un sobreimpulso del 5 %? (Pista: \(\sigma = \frac{R}{2}\), \(\omega = \sqrt{4 - \sigma^2}\)).
 3. Halla el tiempo de asentamiento al 2 % aproximado con \(t_s \approx \frac{4}{\sigma}\) y verifícalo en la simulación.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. No. La raíz es doble, \(-2\), y no hay parte oscilante: llega a 12 V sin pasarse, y lo más rápido posible.
+2. \(e^{-\pi\sigma/\omega} = 0{,}05\) exige \(\frac{\sigma}{\omega} = \frac{\ln20}{\pi} = 0{,}954\). Con \(\sigma^2+\omega^2 = 4\) sale \(\sigma = 1{,}38\) y \(R = 2{,}76\ \Omega\).
+3. \(\sigma = 1\), así que \(t_s\approx4\) s. En la simulación entra en la banda del 2 % (entre 11,76 y 12,24 V) y ya no sale desde 4,04 s.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -326,7 +335,15 @@ Predice qué vale \(x(\infty)\) cuando \(t \to \infty\) si \(e^{-t/\tau} \to 0\)
 </details>
 
 #### Detecta el error
-Un compañero escribió la solución de \(y' + 3y = 12\) con \(y(0)=1\) como \(y(t) = 12 - 11e^{-3t}\). ¿Qué paso olvidó antes de leer \(K\)? (Dividir entre 3 para normalizar \(y' + 3y\): \(y(\infty) = 12/3 = 4\)).
+
+Un compañero escribió la solución de \(y' + 3y = 12\) con \(y(0)=1\) como \(y(t) = 12 - 11e^{-3t}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El valor final no es 12. Cuando todo se estabiliza \(y' = 0\), y queda \(3y = 12\): \(y(\infty) = 4\). Entonces \(y(t) = 4+(1-4)e^{-3t} = 4-3e^{-3t}\). Comprueba: \(y' + 3y = 9e^{-3t}+12-9e^{-3t} = 12\).
+
+</details>
 
 #### Ejercicio 8 (Nivel 1 · Básico)
 
@@ -420,7 +437,15 @@ Predice si \(r^2 + 2r + 5 = 0\) tiene raíces reales o complejas.
 </details>
 
 #### Detecta el error
-Un alumno escribió la solución de \(y'' + 4y' + 4y = 0\) como \(C_1 e^{-2t} + C_2 e^{-2t}\). Explica por qué falta el factor \(t\) en \(C_2 t e^{-2t}\).
+
+Un alumno escribió la solución de \(y'' + 4y' + 4y = 0\) como \(C_1 e^{-2t} + C_2 e^{-2t}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Las dos partes son la misma: \((C_1+C_2)e^{-2t}\) tiene una sola constante, y con ella no puedes cumplir dos condiciones iniciales. Con raíz repetida la segunda solución lleva \(t\): \(y = (C_1+C_2t)e^{-2t}\).
+
+</details>
 
 ## Resumen de fórmulas
 

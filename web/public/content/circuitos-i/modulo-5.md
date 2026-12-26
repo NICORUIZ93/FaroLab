@@ -181,3 +181,13 @@ Los números del cálculo a mano y los de Python coinciden: en \(1\tau\) el capa
 1. Cambia \(C\) a \(470\ \mu\text{F}\) y recalcula \(\tau\): ¿cuánto tarda ahora en llegar al 99 %?
 2. Dibuja un antirrebote de botón con un RC: ¿qué \(\tau\) necesitas para filtrar rebotes de ~10 ms?
 3. Para el RL, ¿en qué instante la corriente cae a la mitad de su valor inicial? (Pista: \(e^{-t/\tau} = 0{,}5\).)
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\tau = 1000\cdot470\cdot10^{-6} = 0{,}47\) s. El 99 % llega en \(\tau\ln100 = 4{,}6\tau = 2{,}16\) s, contra 4,6 s antes.
+2. \(\tau\) igual o mayor que lo que dura el rebote. Con 10 kΩ y 2,2 µF son 22 ms: el doble de los 10 ms, y aún se siente instantáneo. La salida va a una entrada con histéresis (*Schmitt*), porque la subida lenta puede contarse varias veces.
+3. \(t = \tau\ln2 = 0{,}5\cdot0{,}693 = 0{,}347\) s.
+
+</details>
+

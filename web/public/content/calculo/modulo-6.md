@@ -171,6 +171,15 @@ El modelo linealizado es una herramienta, no la realidad: vale mientras las desv
 2. Prueba con \(\delta q = 0{,}5\) (un cambio grande). ¿Cuánto se equivoca ahora el modelo lineal en el equilibrio?
 3. Linealiza el péndulo \(\ddot\theta = -\frac{g}{\ell}\operatorname{sen}\theta\) alrededor de \(\theta = 0\) y alrededor de \(\theta = \pi\) (invertido). ¿Qué signo cambia y qué significa?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Sí: \(\tau = \frac{2A\sqrt{h_0}}{k} = \frac{2\cdot2\cdot1}{0{,}5} = 8\) s, la mitad. El tanque responde el doble de rápido, y un controlador ajustado a 4 m queda mal ajustado a 1 m.
+2. El modelo lineal predice \(4+\frac{0{,}5\cdot0{,}5}{1/16} = 8\) m. El real es \(\left(\frac{1{,}5}{0{,}5}\right)^2 = 9\) m. Se equivoca en 1 metro, contra 4 cm con el cambio pequeño.
+3. Cerca de 0, \(\operatorname{sen}\theta\approx\theta\): \(\ddot\theta = -\frac g\ell\theta\), y oscila. Cerca de \(\pi\), con \(\theta = \pi+\delta\), \(\operatorname{sen}\theta\approx-\delta\): \(\ddot\delta = +\frac g\ell\delta\). El signo positivo significa que se aleja: es **inestable**.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -275,7 +284,15 @@ Predice qué pasa con \(\frac{\partial q}{\partial h}\) si tratas \(u\) como con
 </details>
 
 #### Detecta el error
-Un alumno derivó \(f(x, y) = x^2 y\) respecto a \(x\) escribiendo \(2x + x^2\). ¿Qué regla de derivadas parciales violó?
+
+Un alumno derivó \(f(x, y) = x^2 y\) respecto a \(x\) y escribió \(2x + x^2\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Trató a \(y\) como variable. En la derivada parcial respecto a \(x\), \(y\) es un número fijo, como si fuera un 7: \(\frac{\partial f}{\partial x} = 2xy\). El otro resultado, \(x^2\), es la parcial respecto a \(y\).
+
+</details>
 
 ## Resumen de fórmulas
 

@@ -250,6 +250,15 @@ componente de F a lo largo de la rampa = 11.0 N
 2. ¿En qué dirección habría que tirar de la caja (con la misma fuerza de \(\sqrt{125}\ \text{N}\)) para hacer el máximo trabajo? ¿Cuánto sería?
 3. Calcula la proyección de \(\mathbf{F}\) sobre la rampa como **vector** y comprueba con NumPy que lo que sobra es perpendicular a la rampa.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(\mathbf F_1+\mathbf F_2+\mathbf F_4 = (-20,\ 50-25) = (-20,\ 25)\). Hace falta \(\mathbf F_3 = (20,\ -25)\) N, de magnitud 32,0 N.
+2. En la misma dirección del desplazamiento, \((3, 4)\): ahí \(\cos\theta = 1\). \(W = \sqrt{125}\cdot5 = 55{,}9\) J, frente a los 50 J del taller.
+3. \((\mathbf F\cdot\mathbf u)\,\mathbf u = 11\,(0{,}8;\ 0{,}6) = (8{,}8;\ 6{,}6)\). Sobra \((1{,}2;\ -1{,}6)\). Producto punto con la rampa: \(1{,}2\cdot0{,}8-1{,}6\cdot0{,}6 = 0\) ✓. En NumPy: `p = (F @ u) * u` y luego `(F - p) @ u`.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

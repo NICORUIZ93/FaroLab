@@ -203,7 +203,15 @@ No: tiene polos sobre el eje imaginario (\(\pm j2\)), oscila sin límite.
 </details>
 
 #### Detecta el error
-Un compañero aplicó el Teorema del Valor Final a un polo en \(s = +1\) obteniendo un número finito falso. Explica la condición de estabilidad.
+
+Un compañero aplicó el teorema del valor final a \(X(s) = \frac{1}{s(s-1)}\) y obtuvo \(-1\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La cuenta da \(-1\), pero \(x(t) = e^t-1\) crece sin límite. El teorema solo vale si todos los polos de \(sX(s)\) tienen parte real negativa, y aquí hay uno en \(+1\). Revisa los polos **antes** de usarlo.
+
+</details>
 
 ## Resumen de fórmulas
 \(\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)\), \(\mathcal{L}\{e^{-at}f(t)\} = F(s+a)\), \(f(\infty) = \lim_{s\to 0} sF(s)\).

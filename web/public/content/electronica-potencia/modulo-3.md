@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 4: Convertidor DC-DC Reductor (Buck) en modo continuo y discontinuo](/curso/electronica-potencia/4).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un rectificador convierte la onda que sube y baja en algo que solo va en un sentido. Con diodos obtienes lo que salga. Con tiristores (SCR) tú decides **cuándo** empieza a conducir en cada ciclo: mientras más esperas, menos tensión entregas. Así funciona un cargador industrial o el control de un motor grande.
+
+| Símbolo | Qué es |
+|---|---|
+| \(V_m\) | Pico de la onda |
+| \(\alpha\) | Ángulo de disparo: cuánto se espera |
+| Carga inductiva | Mantiene la corriente aunque la tensión baje |
+| PF | Factor de potencia, contando también los armónicos |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
 
 #### 1.1 Rectificadores no controlados (puente de diodos)
@@ -77,6 +88,75 @@ Omitió dos corrientes críticas del filtro capacitivo:
 2. **Picos repetitivos de recarga:** en régimen permanente, el diodo solo conduce durante un ángulo muy estrecho cerca del pico de la senoidal, por lo que \(I_{D,\text{pico}}\) y \(I_{D,\text{rms}}\) son varias veces mayores que \(I_{\text{dc}}\).
 
 ---
+
+## Taller 3: Un cargador de baterías con tiristores
+
+> **Qué vas a resolver:** desde 120 V eficaces, un puente controlado debe entregar 72 V promedio a una carga inductiva de 10 A. Hallas el ángulo y mides qué tan mal trata a la red.
+
+### Paso 1. El ángulo
+
+\(V_m = 169{,}7\) V. \(V_{dc} = \frac{2V_m}{\pi}\cos\alpha = 108{,}0\cos\alpha = 72\):
+
+\[
+\cos\alpha = 0{,}667 \;\Rightarrow\; \alpha = 48{,}2^\circ
+\]
+
+A 60 Hz un grado son 46,3 µs: se dispara 2,23 ms después del cruce por cero.
+
+### Paso 2. El factor de potencia
+
+La red entrega una corriente cuadrada de 10 A. \(P = 72\cdot10 = 720\) W y \(S = 120\cdot10 = 1200\) VA: PF = 0,6. La fórmula da lo mismo: \(0{,}9\cos\alpha = 0{,}6\).
+
+### Paso 3. Compruébalo
+
+`taller3.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+V, I = 120, 10
+alfa = np.arccos(72 / (2 * np.sqrt(2) * V / np.pi))
+print(f"alfa = {np.degrees(alfa):.1f} grados = {np.degrees(alfa) / 360 / 60 * 1000:.2f} ms")
+
+a = np.linspace(0, 2 * np.pi, 100_000, endpoint=False)
+v = np.sqrt(2) * V * np.sin(a)
+signo = np.where((a >= alfa) & (a < alfa + np.pi), 1, -1)     # qué pareja de SCR conduce
+vdc, ired = signo * v, signo * I
+P, S = np.mean(v * ired), V * np.sqrt(np.mean(ired**2))
+F = np.abs(np.fft.rfft(ired)) / len(a) * np.sqrt(2)
+print(f"promedio = {vdc.mean():.1f} V   P = {P:.0f} W   S = {S:.0f} VA   PF = {P / S:.2f}")
+print("armónicos de la corriente:", ", ".join(f"{n}.º = {100 * F[n] / F[1]:.0f} %" for n in (3, 5, 7)), f"  distorsión total = {100 * np.sqrt(sum(F[2:200] ** 2)) / F[1]:.0f} %")
+g = np.degrees(a)
+plt.plot(g, vdc, label="tensión en la carga")
+plt.plot(g, ired * 10, label="corriente de la red × 10")
+plt.axhline(72, color="#059669", ls="--", label="promedio: 72 V")
+plt.xlabel("ángulo (grados)")
+plt.legend(loc="upper right")
+plt.savefig("m3-scr.png")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+alfa = 48.2 grados = 2.23 ms
+promedio = 72.0 V   P = 720 W   S = 1200 VA   PF = 0.60
+armónicos de la corriente: 3.º = 33 %, 5.º = 20 %, 7.º = 14 %   distorsión total = 48 %
+```
+
+![La tensión en la carga es negativa un momento antes de cada disparo; la corriente de la red es cuadrada y atrasada](./figures/m3-scr.png)
+
+En los tramos negativos la bobina devuelve energía a la red. La corriente cuadrada trae armónicos de 33 %, 20 % y 14 %: son los que obligan a poner filtros, como viste en Circuitos II.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\alpha = 70{,}5^\circ\) | Usaste la fórmula de carga **resistiva** | Con resistencia es \(\frac{V_m}{\pi}(1+\cos\alpha)\). |
+| \(V_{dc}\) en 76 V con 120 V | Usaste el valor eficaz en vez del pico | \(V_m = 120\sqrt2\). |
+| El tiristor no se apaga | En continua no hay cruce por cero | Se apaga solo cuando su corriente llega a cero. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 

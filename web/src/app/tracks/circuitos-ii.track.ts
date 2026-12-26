@@ -27,29 +27,29 @@ export const CIRCUITOS_II_MODULES: CourseModule[] = [
     ['Cuaderno', 'Python 3'],
     'Ejercicios de Análisis de circuitos AC verificados.'
   ),
-  m(3, 'Potencia en AC: media, eficaz, compleja y factor de potencia', 'Potencia en AC: media, e', 'Aplicación', '2,5 h', '#0284c7',
+  m(3, 'Potencia en AC: media, eficaz, compleja y factor de potencia', 'Potencia en AC', 'Aplicación', '2,5 h', '#0284c7',
     'Análisis AC y frecuencia: Potencia en AC: media, eficaz, compleja y factor de potencia.',
     ['Potencia en AC: media, eficaz, compleja y factor de potencia'],
-    ['Resolver ejemplos y ejercicios paso a paso de Potencia en AC: media, e'],
-    ['¿Qué ley física sustenta Potencia en AC: media, e?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Potencia en AC'],
+    ['¿Qué ley física sustenta Potencia en AC?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Potencia en AC: media, e verificados.'
+    'Ejercicios de Potencia en AC verificados.'
   ),
-  m(4, 'Circuitos trifásicos balanceados', 'Circuitos trifásicos bal', 'Integración', '2,5 h', '#0284c7',
+  m(4, 'Circuitos trifásicos balanceados', 'Circuitos trifásicos', 'Integración', '2,5 h', '#0284c7',
     'Análisis AC y frecuencia: Circuitos trifásicos balanceados.',
     ['Circuitos trifásicos balanceados'],
-    ['Resolver ejemplos y ejercicios paso a paso de Circuitos trifásicos bal'],
-    ['¿Qué ley física sustenta Circuitos trifásicos bal?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Circuitos trifásicos'],
+    ['¿Qué ley física sustenta Circuitos trifásicos?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Circuitos trifásicos bal verificados.'
+    'Ejercicios de Circuitos trifásicos verificados.'
   ),
-  m(5, 'Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos', 'Respuesta en frecuencia,', 'Integración', '2,5 h', '#0284c7',
+  m(5, 'Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos', 'Resonancia y filtros', 'Integración', '2,5 h', '#0284c7',
     'Análisis AC y frecuencia: Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos.',
     ['Respuesta en frecuencia, función de transferencia, resonancia y filtros pasivos'],
-    ['Resolver ejemplos y ejercicios paso a paso de Respuesta en frecuencia,'],
-    ['¿Qué ley física sustenta Respuesta en frecuencia,?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Resonancia y filtros'],
+    ['¿Qué ley física sustenta Resonancia y filtros?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Respuesta en frecuencia, verificados.'
+    'Ejercicios de Resonancia y filtros verificados.'
   ),
   m(6, 'Taller integrador de Circuitos AC y Potencia', 'Taller AC', 'Experto', '2,5 h', '#0284c7',
     'Corrección del factor de potencia e integración AC.',

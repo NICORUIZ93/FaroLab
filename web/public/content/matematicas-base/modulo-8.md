@@ -253,6 +253,15 @@ Salen la **diferencia** (100 Hz) y la **suma** (2100 Hz). Así funciona la sinto
 2. Demuestra que si \(\theta = 90°\) (una bobina pura) la potencia promedio es cero, y explica qué pasa con la energía.
 3. Escribe \(5\operatorname{sen}(\omega t + 30°)\) en la forma \(A\operatorname{sen}\omega t + B\cos\omega t\).
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. El cuadrado es \(4+12\operatorname{sen}\omega t+9\operatorname{sen}^2\omega t\). Los promedios son \(4\), \(0\) y \(4{,}5\). \(V_{rms} = \sqrt{8{,}5} = 2{,}92\) V. No es \(2+2{,}12\): los valores eficaces no se suman directamente.
+2. \(P = VI\cos90^\circ = 0\). La bobina guarda energía durante un cuarto de ciclo y la devuelve en el siguiente. Hay corriente en el cable, pero no se gasta energía.
+3. \(5\operatorname{sen}(\omega t+30^\circ) = 5\cos30^\circ\operatorname{sen}\omega t+5\operatorname{sen}30^\circ\cos\omega t\): \(A = 4{,}33\) y \(B = 2{,}5\). Comprueba: \(\sqrt{4{,}33^2+2{,}5^2} = 5\).
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

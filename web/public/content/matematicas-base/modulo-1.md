@@ -228,6 +228,15 @@ Antes de confiar en la calculadora, estima el orden de magnitud: \(\sqrt{10^{-9}
 2. Si duplicas \(C\) en el Paso 5, ¿la frecuencia se duplica, se reduce a la mitad o se divide entre \(\sqrt{2}\)? Justifícalo con exponentes.
 3. Convierte \(2{,}4\ \text{GHz}\) a Hz en notación científica y calcula su periodo \(T = \frac{1}{f}\) en picosegundos.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(I = \frac{7}{330} = 21{,}2\) mA. \(P = I^2R = (0{,}0212)^2\cdot330 = 0{,}148\) W, o sea 148 mW. Una de 250 mW la soporta.
+2. Se divide entre \(\sqrt2\). \(f\) depende de \(C^{-1/2}\), así que al duplicar aparece \(2^{-1/2} = \frac{1}{\sqrt2} = 0{,}707\). Para bajar la frecuencia a la mitad habría que multiplicar \(C\) por 4.
+3. \(2{,}4\times10^9\) Hz. \(T = \frac{1}{2{,}4\times10^9} = 4{,}17\times10^{-10}\) s \(= 417\) ps.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

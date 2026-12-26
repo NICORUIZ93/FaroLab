@@ -302,7 +302,15 @@ El BJT entra en saturación (\(V_{CE} \approx 0.2\,\text{V}\)) y la relación \(
 </details>
 
 #### Detecta el error
-Un compañero usó \(I_C = \beta I_B\) sin comprobar si \(V_{CE} > 0.2\,\text{V}\), obteniendo \(V_{CE} = -5\,\text{V}\). Explica el error.
+
+Un compañero calculó \(I_C = \beta I_B\) y obtuvo \(V_{CE} = -5\,\text{V}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Con una sola fuente positiva, \(V_{CE}\) no puede ser negativa. El resultado avisa que el transistor está **saturado**: \(V_{CE}\approx0.2\) V, y la corriente la fija la resistencia, \(I_C = \frac{V_{CC}-0.2}{R_C}\), no \(\beta\).
+
+</details>
 
 ## Resumen de fórmulas
 

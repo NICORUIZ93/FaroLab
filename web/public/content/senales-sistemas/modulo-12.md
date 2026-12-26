@@ -112,7 +112,15 @@ Predice el efecto sobre la salida si la ganancia del lazo abierto \(GH \gg 1\).
 </details>
 
 #### Detecta el error
-Un compañero usó \(\frac{G}{1 - GH}\) para un sumador con realimentación negativa. Corrige el signo del denominador.
+
+Un compañero usó \(\frac{G}{1 - GH}\) para un lazo con realimentación negativa. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Sigue las señales: \(E = R-HY\) y \(Y = GE\). Entonces \(Y = GR-GHY\), \(Y(1+GH) = GR\) y \(\frac YR = \frac{G}{1+GH}\). El menos del sumador se vuelve más al pasar al otro lado.
+
+</details>
 
 ## Taller 12: Del amortiguador al lazo cerrado
 

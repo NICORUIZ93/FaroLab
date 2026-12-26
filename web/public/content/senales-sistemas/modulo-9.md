@@ -202,7 +202,15 @@ No: todos los \(a_n = 0\) por simetría impar.
 </details>
 
 #### Detecta el error
-Un alumno escribió \(a_0 = 0\) para un tren de pulsos que vale \(+5\,\text{V}\) medio periodo y \(0\,\text{V}\) el otro medio. Corrige (el promedio es \(2.5\,\text{V}\)).
+
+Un alumno escribió que el término constante de Fourier es cero para un tren de pulsos que vale 5 V medio periodo y 0 V el otro medio. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. Solo es cero si la onda pasa tanto por encima como por debajo del eje, por ejemplo entre \(-2{,}5\) y \(+2{,}5\) V.
+
+</details>
 
 ## Resumen de fórmulas
 \(a_0 = \frac{1}{T}\int_0^T x(t)dt\), \(a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t)dt\), \(b_n = \frac{2}{T}\int_0^T x(t)\operatorname{sen}(n\omega_0 t)dt\).

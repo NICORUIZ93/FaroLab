@@ -203,7 +203,15 @@ Predice la región de convergencia de \(\mathcal{L}\{e^{2t}u(t)\}\).
 </details>
 
 #### Detecta el error
-Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\) confundiendo seno y coseno. Corrige el numerador.
+
+Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Esa es la del seno. La del coseno es \(\frac{s}{s^2+\omega^2}\). Para no dudar usa el valor inicial, \(\lim_{s\to\infty}sX(s)\): con \(s\) arriba da \(1 = \cos 0\); con \(\omega\) arriba da \(0 = \operatorname{sen} 0\).
+
+</details>
 
 ## Resumen de fórmulas
 \(1 \leftrightarrow \frac{1}{s}\), \(e^{-at} \leftrightarrow \frac{1}{s+a}\), \(t \leftrightarrow \frac{1}{s^2}\), \(\cos\omega t \leftrightarrow \frac{s}{s^2+\omega^2}\), \(\operatorname{sen}\omega t \leftrightarrow \frac{\omega}{s^2+\omega^2}\).

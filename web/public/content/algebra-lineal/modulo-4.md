@@ -226,6 +226,15 @@ Conecta los tanques: ahora el primero alimenta al segundo, y \(A = \begin{pmatri
 2. Con \(A = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}\) (dos tanques **idénticos** sin conexión) y \(B = (1, 1)^T\) (la bomba llena los dos a la vez), ¿es controlable? Interpreta.
 3. La prueba dual, de **observabilidad**, usa \(\mathcal{O} = \begin{bmatrix} C \\ CA \\ \vdots \end{bmatrix}\) con la matriz de medida \(C\). Si en los dos tanques solo mides el nivel del primero, \(C = (1\ \ 0)\), ¿puedes saber el nivel del segundo?
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. \(AB = (0,\ -2)^T\) y \(\mathcal C = \begin{pmatrix}1&0\\0&-2\end{pmatrix}\), con determinante \(-2\). Sí es controlable.
+2. \(AB = (-1, -1)^T\), que es \(-B\): rango 1. **No** es controlable. Los dos tanques reciben lo mismo y se vacían igual, así que nunca podrás darles niveles distintos.
+3. \(CA = (-1\ \ 0)\) y \(\mathcal O = \begin{pmatrix}1&0\\-1&0\end{pmatrix}\): rango 1. No puedes: el segundo tanque no deja ninguna huella en lo que mides. Haría falta otro sensor o conectar los tanques.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)

@@ -200,7 +200,15 @@ No es lineal (no pasa por el origen cuando \(x = 0\)).
 </details>
 
 #### Detecta el error
-Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es lineal. Demuestra por qué falla la invarianza.
+
+Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es lineal. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Son propiedades distintas. Retrasa la entrada 1 s: la salida es \(t\,x(t-1)\). Retrasa la salida 1 s: \((t-1)\,x(t-1)\). No coinciden, así que **no** es invariante. Es un amplificador cuya ganancia crece con el reloj.
+
+</details>
 
 ## Resumen de fórmulas
 Sistema **LTI** = Lineal + Invariante en el tiempo.

@@ -198,6 +198,12 @@ esfera conductora, r = 0.40 m: E = 280.9 N/C
 
 **Lectura:** un cable de solo 1 m ya da el 98 % del valor de Gauss a 10 cm, y uno de 5 m, el 99,9 %. Para un punto cercano, el cable «parece infinito». Es lo que justifica usar estas fórmulas en problemas reales. La esfera muestra el salto: cero adentro, máximo en la superficie y decayendo como \(\frac{1}{r^2}\) afuera.
 
+### El resultado en una gráfica
+
+![El campo del cable de un metro se separa de la recta de Gauss desde unos 30 centímetros](./figures/m1-cable.png)
+
+Cerca, todos los cables parecen infinitos. El de 1 m se separa de Gauss cuando la distancia ya es parecida a su propio largo.
+
 ### Si algo falla
 
 | Síntoma | Causa | Solución |
@@ -211,6 +217,15 @@ esfera conductora, r = 0.40 m: E = 280.9 N/C
 1. Calcula a qué distancia del cable el campo baja a la mitad del valor a 10 cm. ¿Por qué no es \(10\sqrt{2}\) cm, como sería para una carga puntual?
 2. Modifica el script para un cable de 1 m y mide el campo a 50 cm. ¿Sigue valiendo Gauss? Explica.
 3. ¿Cuánta carga debe tener la esfera para que el campo en su superficie llegue a \(3\times 10^{6}\ \text{N/C}\) (el aire se ioniza y salta una chispa)?
+
+<details>
+<summary>Ver las respuestas</summary>
+
+1. A 20 cm. El campo de un cable cae como \(\frac1r\): para la mitad, el doble de distancia. El de una carga puntual cae como \(\frac{1}{r^2}\), y por eso ahí basta con \(\sqrt2\).
+2. Da \(5{,}09\times10^4\) N/C, el 70,7 % de lo que predice Gauss (\(7{,}19\times10^4\)). A 50 cm, un cable de 1 m ya no parece infinito: se notan sus extremos.
+3. \(Q = \frac{ER^2}{k_e} = \frac{3\times10^6\cdot0{,}01}{8{,}99\times10^9} = 3{,}34\ \mu\text{C}\). Parece poquísimo, y es lo máximo que esa esfera aguanta en aire.
+
+</details>
 
 ## Problemas de tu libro
 

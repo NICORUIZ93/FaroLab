@@ -224,7 +224,15 @@ Se comportan como cortocircuitos.
 </details>
 
 #### Detecta el error
-Un alumno incluyó la fuente DC \(+V_{CC}\) activa en el circuito de pequeña señal AC. Explica por qué en AC \(V_{CC}\) va a tierra.
+
+Un alumno dejó la fuente \(+V_{CC}\) en el circuito de pequeña señal. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+En pequeña señal solo se miran los **cambios**. La fuente es constante: su cambio es cero, o sea 0 V, y eso es tierra. Por eso \(R_C\), que físicamente va a \(V_{CC}\), aparece entre el colector y tierra.
+
+</details>
 
 ## Resumen de fórmulas
 \(g_m = I_{CQ}/V_T\), \(r_\pi = \beta/g_m\), \(A_v = -g_m(R_C \parallel R_L)\).

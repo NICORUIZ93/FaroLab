@@ -182,7 +182,15 @@ Cada vez más ancho (dualidad tiempo-frecuencia).
 </details>
 
 #### Detecta el error
-Un compañero evaluó \(X(s)\) en \(s = j\omega\) para un sistema inestable con polo en \(s = +2\). Explica por qué no existe su Transformada de Fourier.
+
+Un compañero evaluó \(X(s) = \frac{1}{s-2}\) en \(s = j\omega\) y dijo que esa es la transformada de Fourier de \(e^{2t}u(t)\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La señal crece sin límite y la integral de Fourier no converge: no existe. Laplace sí funciona, porque multiplica por \(e^{-\sigma t}\), pero solo con \(\sigma>2\). El cambio \(s = j\omega\) (\(\sigma = 0\)) vale únicamente si el eje imaginario está dentro de la región de convergencia.
+
+</details>
 
 ## Resumen de fórmulas
 \(X(j\omega) = \int_{-\infty}^\infty x(t)e^{-j\omega t}dt\); \(Y(j\omega) = H(j\omega)X(j\omega)\).

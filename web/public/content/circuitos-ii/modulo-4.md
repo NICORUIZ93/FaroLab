@@ -302,7 +302,15 @@ Exactamente \(0\,\text{A}\) (la suma de tres fasores iguales a \(120^\circ\) es 
 </details>
 
 #### Detecta el error
-Un alumno olvidó el factor \(\sqrt{3}\) y escribió \(P_{3\phi} = V_L I_L\cos\theta\). Corrige.
+
+Un alumno escribió \(P_{3\phi} = V_L I_L\cos\theta\) para una carga trifásica balanceada. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Falta \(\sqrt3\). Cada fase da \(V_fI_f\cos\theta\) y son tres. En estrella \(V_f = \frac{V_L}{\sqrt3}\), así que \(3\cdot\frac{V_L}{\sqrt3}I_L\cos\theta = \sqrt3\,V_LI_L\cos\theta\). Olvidarlo deja la potencia un 42 % por debajo.
+
+</details>
 
 ## Resumen de fórmulas
 

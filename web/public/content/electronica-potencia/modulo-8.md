@@ -8,6 +8,17 @@
 
 **Sigues con:** [Módulo 9: Proyecto integrador: etapa Buck regulada y puente inversor](/curso/electronica-potencia/9).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un panel solar da continua y tu nevera necesita alterna. El inversor la fabrica con cuatro interruptores que conectan la fuente al derecho o al revés, miles de veces por segundo. Si el tiempo «al derecho» sube y baja siguiendo una senoide, el promedio es una senoide. Una bobina quita el resto.
+
+| Símbolo | Qué es |
+|---|---|
+| \(m_a\) | Índice de modulación: qué parte de la fuente se aprovecha (0 a 1) |
+| \(f_1\) | Frecuencia que quieres: 60 Hz |
+| \(f_s\) | Frecuencia a la que conmutan los interruptores |
+| THD | Cuánta basura queda mezclada con la senoide |
+
 ### Tema 1: Marco teórico y ecuaciones exactas · Experto · 30 min
 
 #### 1.1 Inversor monofásico en Puente H
@@ -64,6 +75,76 @@ Un estudiante mide la tensión de salida de un inversor SPWM sin filtro con un m
 Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todos los armónicos de alta frecuencia** de la conmutación PWM (cuyo valor RMS total en SPWM bipolar vale siempre \(V_{DC}\)). Para leer solo la fundamental de \(50/60\ \text{Hz}\) se requiere medir después del filtro \(LC\) o usar un analizador con filtro pasa-bajos.
 
 ---
+
+## Taller 8: Fabricar 120 V con una fuente continua
+
+> **Qué vas a resolver:** un puente H con 200 V debe dar 120 V eficaces a 60 Hz sobre 20 Ω. Calculas \(m_a\) y comparas la onda cuadrada con el SPWM antes y después del filtro.
+
+### Paso 1. El índice
+
+\(m_a = \frac{120\sqrt2}{200} = 0{,}849\). Es menor que 1: alcanza, y queda 15 % de margen.
+
+### Paso 2. El filtro
+
+Con \(f_s = 10\) kHz y modulación unipolar, la basura aparece cerca de 20 kHz. Un filtro de 1 mH y 10 µF corta en \(\frac{1}{2\pi\sqrt{10^{-3}\cdot10^{-5}}} = 1592\) Hz: muy por encima de 60 y muy por debajo de 20 000.
+
+### Paso 3. Compruébalo
+
+`taller8.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vdc, f1, fs, L, C, R = 200, 60, 10e3, 1e-3, 10e-6, 20
+N = 400_000
+t = np.arange(N) / N / f1                            # un ciclo de 60 Hz
+ref = 120 * np.sqrt(2) / Vdc * np.sin(2 * np.pi * f1 * t)
+tri = 2 * np.abs(2 * ((t * fs) % 1) - 1) - 1         # onda triangular
+spwm = Vdc * ((ref > tri).astype(float) - (-ref > tri).astype(float))
+cuadrada = Vdc * np.sign(np.sin(2 * np.pi * f1 * t) + 1e-12)
+
+f = np.fft.rfftfreq(N, t[1] - t[0])
+w = 2 * np.pi * f
+H = 1 / (1 - w**2 * L * C + 1j * w * L / R)          # filtro con la carga conectada
+def medir(F):
+    a = np.abs(F) / N * np.sqrt(2)
+    return a[1], 100 * np.sqrt(sum(a[2:] ** 2)) / a[1]
+for nombre, v in (("cuadrada", cuadrada), ("SPWM", spwm)):
+    F = np.fft.rfft(v)
+    for donde, G in (("sin filtro", F), ("con filtro", F * H)):
+        v1, thd = medir(G)
+        print(f"{nombre:>8} {donde}: 60 Hz = {v1:.1f} V   THD = {thd:.1f} %")
+plt.plot(t * 1000, spwm, lw=0.5, alpha=0.5, label="salida del puente")
+plt.plot(t * 1000, np.fft.irfft(np.fft.rfft(spwm) * H, N), label="después del filtro")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend(loc="upper right")
+plt.savefig("m8-inversor.png")
+```
+
+```bash
+python3 taller8.py
+```
+
+```salida
+cuadrada sin filtro: 60 Hz = 180.1 V   THD = 48.3 %
+cuadrada con filtro: 60 Hz = 180.3 V   THD = 52.4 %
+    SPWM sin filtro: 60 Hz = 120.0 V   THD = 70.7 %
+    SPWM con filtro: 60 Hz = 120.2 V   THD = 0.4 %
+```
+
+![Los pulsos del puente se convierten en una senoide limpia después del filtro](./figures/m8-inversor.png)
+
+El mismo filtro no arregla la onda cuadrada: su primera basura está en 180 Hz, tan cerca de 60 que el filtro no puede separarlas. Esa es toda la ventaja del SPWM: **manda la basura lejos**, donde quitarla es barato.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(m_a = 0{,}6\) | Dividiste el valor eficaz | Se usa el pico: \(120\sqrt2\). |
+| \(m_a = 1{,}13\) con fuente de 150 V | No alcanza | Sube la fuente: sobremodular trae armónicos bajos. |
+| Los dos interruptores de una rama explotan | Condujeron a la vez | Falta el tiempo muerto del módulo 2. |
 
 ### Tema 3: Ejercicios propuestos · Experto · 40 min
 

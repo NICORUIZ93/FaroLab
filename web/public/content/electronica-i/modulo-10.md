@@ -215,7 +215,15 @@ Integra el error acumulado en el tiempo.
 </details>
 
 #### Detecta el error
-Un compañero usó un integrador ideal sin resistencia de realimentación en DC ante un pequeño offset de entrada. Explica por qué satura.
+
+Un compañero construyó un integrador sin resistencia en paralelo con el capacitor, y la salida se fue sola hasta la fuente. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El *offset* del amplificador es una pequeña tensión continua, y el integrador la acumula sin fin. Con 1 mV, 10 kΩ y 100 nF, sube \(\frac{0.001}{10^4\cdot10^{-7}} = 1\) V cada segundo. Una resistencia grande en paralelo con el capacitor limita la ganancia en continua.
+
+</details>
 
 ## Resumen de fórmulas
 Integrador: \(v_o = -\frac{1}{RC}\int v_i\,dt\); Controlador PI: \(K_p = R_f/R_1,\; K_i = 1/(R_1 C_f)\).

@@ -1,4 +1,4 @@
-# Módulo 5: Solución temporal y matriz de transición de estados \(e^{At}\)
+# Módulo 5: Solución temporal y matriz de transición de estados e^(At)
 
 **Objetivo:** calcular la matriz de transición \(\Phi(t) = e^{At} = \mathcal{L}^{-1}\{(sI-A)^{-1}\}\), usar sus propiedades y aplicar la discretización exacta \(\Phi = e^{AT_s}\).
 
@@ -68,7 +68,7 @@ La identidad \(I\): en la serie, todos los términos con \(t^k\) para \(k\ge 1\)
 
 </details>
 
-### Tema 2: Calcular \(e^{At}\) · Integración · 50 min
+### Tema 2: Calcular e^(At) · Integración · 50 min
 
 #### Marco teórico
 

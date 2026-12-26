@@ -230,7 +230,15 @@ Energía infinita, pero potencia media finita (\(A^2/2\)).
 </details>
 
 #### Detecta el error
-Un compañero calculó la energía de \(u(t)\) integrando solo de \(0\) a \(1\). Explica por qué el escalón es señal de potencia, no de energía.
+
+Un compañero calculó la energía del escalón \(u(t)\) integrando de \(0\) a \(1\), y dijo que vale 1 J. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El escalón no se apaga en \(t = 1\). La energía hasta \(T\) es \(T\), que crece sin límite. Lo que sí es finito es su potencia media: \(\frac{1}{2T}\int_{-T}^{T}u^2\,dt = \frac12\). Es una señal de **potencia**.
+
+</details>
 
 ## Cómo empezar aquí
 

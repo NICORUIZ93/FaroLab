@@ -241,6 +241,15 @@ python3 taller5.py
 2. ¿Hasta qué ángulo el error de \(\operatorname{sen}x \approx x\) es menor del 1 %? Búscalo modificando el script.
 3. Escribe la serie de \(\cos x\) hasta \(x^4\) y compruébala con `sp.series`.
 
+<details>
+<summary>Ver las respuestas</summary>
+
+1. Por partes, con \(u = t\): el término de los extremos se anula y queda \(\frac{1}{s+a}\int_0^\infty e^{-(s+a)t}dt = \frac{1}{(s+a)^2}\).
+2. Hasta unos **14°** (13,99°). Es el origen de la regla práctica de «ángulos pequeños, hasta 15°».
+3. \(\cos x = 1-\frac{x^2}{2}+\frac{x^4}{24}\). Solo potencias pares, porque el coseno es simétrico. Con `sp.series(sp.cos(x), x, 0, 6)` ves lo mismo.
+
+</details>
+
 ## Ejercicios propuestos (con solución paso a paso)
 
 #### Ejercicio 1 (Nivel 1 · Básico)
@@ -332,7 +341,15 @@ Diverge a \(\infty\); requiere \(\mathbf{s > 0}\).
 </details>
 
 #### Detecta el error
-Un compañero evaluó \(\int_{-1}^1 \frac{1}{x^2}\,dx = [-1/x]_{-1}^1 = -2\) ignorando la asíntota en \(x=0\). Explica por qué es falso.
+
+Un compañero evaluó \(\int_{-1}^1 \frac{1}{x^2}\,dx = [-1/x]_{-1}^1 = -2\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La función es siempre positiva: un resultado negativo es imposible. En \(x = 0\) hay una asíntota dentro del intervalo, así que se parte en dos: \(\int_a^1 \frac{dx}{x^2} = \frac1a-1\), que crece sin límite cuando \(a\to0\). La integral **diverge**.
+
+</details>
 
 #### Ejercicio 8 (Nivel 1 · Básico)
 
@@ -422,7 +439,15 @@ Predice el valor de la serie geométrica \(1 + \frac{1}{2} + \frac{1}{4} + \frac
 </details>
 
 #### Detecta el error
-Un compañero aplicó \(\sum r^k = \frac{1}{1-r}\) con \(r = 2\) obteniendo \(-1\). Explica por qué \(\lvert r\rvert < 1\) es obligatorio.
+
+Un compañero aplicó \(\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}\) con \(r = 2\) y obtuvo \(-1\). ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+La suma es \(1+2+4+8+\dots\), que crece sin parar. La suma de los primeros \(n\) términos es \(\frac{1-r^n}{1-r}\), y solo si \(\lvert r\rvert<1\) el término \(r^n\) desaparece. Con \(r = \frac12\) sí: da \(2\).
+
+</details>
 
 ## Resumen de fórmulas
 

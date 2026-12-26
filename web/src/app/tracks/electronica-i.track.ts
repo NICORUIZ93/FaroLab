@@ -19,37 +19,37 @@ export const ELECTRONICA_I_MODULES: CourseModule[] = [
     ['Cuaderno', 'Python 3'],
     'Ejercicios de Amplificador operacional verificados.'
   ),
-  m(2, 'Capacitores: campo eléctrico, i = C dv/dt y energía', 'Capacitores: campo eléct', 'Fundamentos', '2,5 h', '#0f766e',
+  m(2, 'Capacitores: campo eléctrico, i = C dv/dt y energía', 'Capacitores', 'Fundamentos', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Capacitores: campo eléctrico, i = C dv/dt y energía.',
     ['Capacitores: campo eléctrico, i = C dv/dt y energía'],
-    ['Resolver ejemplos y ejercicios paso a paso de Capacitores: campo eléct'],
-    ['¿Qué ley física sustenta Capacitores: campo eléct?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Capacitores'],
+    ['¿Qué ley física sustenta Capacitores?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Capacitores: campo eléct verificados.'
+    'Ejercicios de Capacitores verificados.'
   ),
-  m(3, 'Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt', 'Magnetismo e inductores:', 'Aplicación', '2,5 h', '#0f766e',
+  m(3, 'Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt', 'Inductores', 'Aplicación', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt.',
     ['Magnetismo e inductores: Biot-Savart, Faraday y v = L di/dt'],
-    ['Resolver ejemplos y ejercicios paso a paso de Magnetismo e inductores:'],
-    ['¿Qué ley física sustenta Magnetismo e inductores:?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Inductores'],
+    ['¿Qué ley física sustenta Inductores?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Magnetismo e inductores: verificados.'
+    'Ejercicios de Inductores verificados.'
   ),
-  m(4, 'Circuitos de primer orden RC y RL', 'Circuitos de primer orde', 'Aplicación', '2,5 h', '#0f766e',
+  m(4, 'Circuitos de primer orden RC y RL', 'Primer orden RC y RL', 'Aplicación', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Circuitos de primer orden RC y RL.',
     ['Circuitos de primer orden RC y RL'],
-    ['Resolver ejemplos y ejercicios paso a paso de Circuitos de primer orde'],
-    ['¿Qué ley física sustenta Circuitos de primer orde?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Primer orden RC y RL'],
+    ['¿Qué ley física sustenta Primer orden RC y RL?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Circuitos de primer orde verificados.'
+    'Ejercicios de Primer orden RC y RL verificados.'
   ),
-  m(5, 'Circuitos de segundo orden RLC', 'Circuitos de segundo ord', 'Aplicación', '2,5 h', '#0f766e',
+  m(5, 'Circuitos de segundo orden RLC', 'Segundo orden RLC', 'Aplicación', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Circuitos de segundo orden RLC.',
     ['Circuitos de segundo orden RLC'],
-    ['Resolver ejemplos y ejercicios paso a paso de Circuitos de segundo ord'],
-    ['¿Qué ley física sustenta Circuitos de segundo ord?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Segundo orden RLC'],
+    ['¿Qué ley física sustenta Segundo orden RLC?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Circuitos de segundo ord verificados.'
+    'Ejercicios de Segundo orden RLC verificados.'
   ),
   m(6, 'Semiconductores y diodos', 'Semiconductores y diodos', 'Integración', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Semiconductores y diodos.',
@@ -59,13 +59,13 @@ export const ELECTRONICA_I_MODULES: CourseModule[] = [
     ['Cuaderno', 'Python 3'],
     'Ejercicios de Semiconductores y diodos verificados.'
   ),
-  m(7, 'Transistor BJT: polarización en DC', 'Transistor BJT: polariza', 'Integración', '2,5 h', '#0f766e',
+  m(7, 'Transistor BJT: polarización en DC', 'BJT: polarización', 'Integración', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Transistor BJT: polarización en DC.',
     ['Transistor BJT: polarización en DC'],
-    ['Resolver ejemplos y ejercicios paso a paso de Transistor BJT: polariza'],
-    ['¿Qué ley física sustenta Transistor BJT: polariza?'],
+    ['Resolver ejemplos y ejercicios paso a paso de BJT: polarización'],
+    ['¿Qué ley física sustenta BJT: polarización?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Transistor BJT: polariza verificados.'
+    'Ejercicios de BJT: polarización verificados.'
   ),
   m(8, 'BJT en pequeña señal', 'BJT en pequeña señal', 'Integración', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: BJT en pequeña señal.',
@@ -83,12 +83,12 @@ export const ELECTRONICA_I_MODULES: CourseModule[] = [
     ['Cuaderno', 'Python 3'],
     'Ejercicios de Transistores MOSFET verificados.'
   ),
-  m(10, 'Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos', 'Aplicaciones del op-amp:', 'Experto', '2,5 h', '#0f766e',
+  m(10, 'Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos', 'Aplicaciones del op-amp', 'Experto', '2,5 h', '#0f766e',
     'Electrónica I y transitorios: Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos.',
     ['Aplicaciones del op-amp: integrador, derivador, filtros activos y controladores analógicos'],
-    ['Resolver ejemplos y ejercicios paso a paso de Aplicaciones del op-amp:'],
-    ['¿Qué ley física sustenta Aplicaciones del op-amp:?'],
+    ['Resolver ejemplos y ejercicios paso a paso de Aplicaciones del op-amp'],
+    ['¿Qué ley física sustenta Aplicaciones del op-amp?'],
     ['Cuaderno', 'Python 3'],
-    'Ejercicios de Aplicaciones del op-amp: verificados.'
+    'Ejercicios de Aplicaciones del op-amp verificados.'
   ),
 ];
