@@ -80,7 +80,7 @@ Ahora súbela. Los otros dos comandos muestran qué pasa sin archivo y sin crede
 
 ```salida
 $ curl -s -u operador:operador123 -F 'archivo=@comprobante.png' localhost:8080/imagenes
-{"nombreOriginal":"comprobante.png","bytes":590,"tipo":"image/png"}
+{"nombreOriginal":"comprobante.png","bytes":70,"tipo":"image/png"}
 $ curl -s -o /dev/null -w '%{http_code}' -u operador:operador123 -X POST localhost:8080/imagenes
 415
 $ curl -s -o /dev/null -w '%{http_code}' -F 'archivo=@comprobante.png' localhost:8080/imagenes

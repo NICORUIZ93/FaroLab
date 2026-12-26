@@ -56,8 +56,15 @@ Las líneas `Hibernate:` son el SQL que Hibernate escribió y ejecutó: una cons
 #### Comprueba que funciona
 
 1. Con Docker abierto, arranca el proyecto del capítulo 3 con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `Schema "public" is up to date. No migration necessary.` y `Started RepartoApiApplication`.
-2. En otra terminal, ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: `{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO",…}`, guardado en PostgreSQL desde el capítulo 3.
-3. Al final de este capítulo, ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
+2. **Solo si empezaste con el zip:** tu base está nueva y le faltan dos pedidos del capítulo 3. Créalos con la aplicación encendida; quedan con los números 3 y 4:
+
+```bash
+curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000}'
+curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Pedro Gil","direccion":"Calle 45 # 13-20","valor":15000}'
+```
+
+3. En otra terminal, ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: `{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO",…}`, guardado en PostgreSQL desde el capítulo 3.
+4. Al final de este capítulo, ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → abre Docker Desktop y espera a que esté corriendo. `/pedidos/3` da `404` → en tu base el pedido de Marta tiene otro número; búscalo con `curl -s localhost:8080/pedidos` y usa el tuyo.
 
@@ -79,7 +86,14 @@ sb04-entity
 
 **Ejemplo 1 · Pedido como entidad**
 
-Un record no puede ser entidad (JPA necesita un constructor vacío y cambiar campos), así que `Pedido` pasa a ser una clase. `@GeneratedValue(strategy = IDENTITY)` deja que PostgreSQL ponga el `id`; `@Enumerated(STRING)` guarda el estado como texto; `creadoEn` se guarda en la columna `creado_en` por la regla de nombres de Spring Boot. El repositorio ya no tiene código: `JpaRepository` trae los métodos. En `PedidoService` cambian los llamados: `save`, `findAll`, `findById` y los `getXxx()`; `pedido.id()` también pasa a `pedido.getId()` en el controlador.
+Un record no puede ser entidad (JPA necesita un constructor vacío y cambiar campos), así que `Pedido` pasa a ser una clase. `@GeneratedValue(strategy = IDENTITY)` deja que PostgreSQL ponga el `id`; `@Enumerated(STRING)` guarda el estado como texto; `creadoEn` se guarda en la columna `creado_en` por la regla de nombres de Spring Boot. El repositorio ya no tiene código: `JpaRepository` trae los métodos. En `PedidoService` cambian los llamados: `save`, `findAll`, `findById` y los `getXxx()`.
+
+En `PedidoController.java` cambia una línea, dentro de `crear` (sin este cambio el proyecto no compila: `cannot find symbol … method id()`):
+
+```java
+return ResponseEntity.created(URI.create("/pedidos/" + pedido.getId())).body(pedido);
+```
+
 
 `build.gradle.kts`
 
@@ -323,7 +337,7 @@ $ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d 
 {"cliente":"Camilo Ortiz","direccion":"Avenida 19 # 98-03","valor":21000,"creadoEn":"2026-12-08T23:30:02","estado":"CREADO","id":8}
 ```
 
-Hibernate 7.4 arrancó y la API responde igual que antes, ahora con los datos que ya estaban en PostgreSQL. El pedido nuevo es el 8 porque la base gastó números en los lotes fallidos del capítulo 3. `open-in-view: false` se explica en el tema 8.
+Hibernate 7.4 arrancó y la API responde igual que antes, ahora con los datos que ya estaban en PostgreSQL. El pedido nuevo es el 8 porque la base gastó números en los lotes fallidos del capítulo 3; si empezaste con el zip es el 5, y ese es el que borras en el tema 3. `open-in-view: false` se explica en el tema 8.
 
 **Ejemplo 2 · validate encuentra una diferencia**
 

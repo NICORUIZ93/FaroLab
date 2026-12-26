@@ -998,11 +998,11 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 
 #### Explicación
 
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 22). La base de datos va en otro contenedor, y una **red de Docker** los conecta por nombre.
+**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 22). PostgreSQL, Redis, RabbitMQ y Kafka van en otros contenedores, y una **red de Docker** los conecta por nombre.
 
-**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de la base con variables de entorno, como los secretos del capítulo 21.
+**Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de cada servicio con variables de entorno, como los secretos del capítulo 21.
 
-**Cómo se hace:** construyes el jar y la imagen, creas la red, arrancas PostgreSQL con su nombre (`reparto-db`) y arrancas la aplicación pasándole `SPRING_DATASOURCE_URL`, el usuario y la clave. Después pruebas con `curl`.
+**Cómo se hace:** construyes el jar y la imagen, describes los cinco contenedores en `despliegue.yaml` y los arrancas con un solo comando. Docker Compose crea la red. Después pruebas con `curl`.
 
 #### Ejemplos
 
@@ -1047,39 +1047,103 @@ $ docker build --progress=plain -t reparto-api:final .
 #14 naming to docker.io/library/reparto-api:final done
 ```
 
-**Ejemplo 2 · La base y la aplicación en la misma red**
+**Ejemplo 2 · La aplicación y sus servicios en la misma red**
+
+`reparto-api` usa cuatro servicios: PostgreSQL (capítulo 3), Redis (capítulo 9), RabbitMQ (capítulo 11) y Kafka (capítulo 12). Se describen todos en un archivo aparte, para no mezclarlo con el `compose.yaml` de desarrollo:
+
+`despliegue.yaml`
+
+```yaml
+name: reparto
+services:
+  reparto-db:
+    image: postgres:17-alpine
+    container_name: reparto-db
+    environment: { POSTGRES_DB: reparto, POSTGRES_USER: reparto, POSTGRES_PASSWORD: reparto }
+    # La aplicación solo arranca cuando la base ya acepta conexiones
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U reparto"], interval: 2s, retries: 30 }
+
+  redis:
+    image: redis:8-alpine
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment: { RABBITMQ_DEFAULT_USER: reparto, RABBITMQ_DEFAULT_PASS: secret }
+    healthcheck: { test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"], interval: 5s, timeout: 10s, retries: 30 }
+
+  kafka:
+    image: apache/kafka:4.1.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      # En desarrollo anunciaba localhost:9092; aquí los clientes están en otros contenedores
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  reparto-api:
+    image: reparto-api:final
+    container_name: reparto-api
+    ports: ["8080:8080"]
+    environment:
+      # El nombre de cada servicio es su dirección dentro de la red
+      SPRING_DATASOURCE_URL: jdbc:postgresql://reparto-db:5432/reparto
+      SPRING_DATASOURCE_USERNAME: reparto
+      SPRING_DATASOURCE_PASSWORD: reparto
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: reparto
+      SPRING_RABBITMQ_PASSWORD: secret
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      reparto-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_started }
+      redis: { condition: service_started }
+```
+
+**Lo nuevo de este archivo:**
+- `container_name`: fija el nombre del contenedor; así `docker logs reparto-api` siempre lo encuentra.
+- `healthcheck` y `depends_on`: la aplicación espera a que la base y RabbitMQ respondan.
+- `KAFKA_ADVERTISED_LISTENERS`: la dirección que Kafka les da a sus clientes. Con `localhost`, la aplicación se buscaría a sí misma. Al escribir una variable de Kafka se pierden sus valores de fábrica, por eso están las demás.
+
+Detén el `bootRun` y sus contenedores (`docker compose stop`), y arranca:
 
 ```salida
-$ docker network create reparto-red | cut -c1-12
-be0e37c5477f
-
-$ docker run -d --name reparto-db --network reparto-red -e POSTGRES_DB=reparto -e POSTGRES_USER=reparto -e POSTGRES_PASSWORD=reparto postgres:17-alpine | cut -c1-12
-9382bb746826
-
-$ docker run -d --name reparto-api --network reparto-red -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://reparto-db:5432/reparto -e SPRING_DATASOURCE_USERNAME=reparto -e SPRING_DATASOURCE_PASSWORD=reparto reparto-api:final | cut -c1-12
-97d15fcb2b16
+$ docker compose -f despliegue.yaml up -d
+ Container reparto-kafka-1 Started 
+ Container reparto-db Started 
+ Container reparto-rabbitmq-1 Started 
+ Container reparto-redis-1 Started 
+ Container reparto-api Started 
 
 $ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
+2026-12-26T17:24:42.298Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
+2026-12-26T17:24:42.317Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
+2026-12-26T17:24:42.335Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
+2026-12-26T17:24:42.357Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - crear facturas"
+2026-12-26T17:24:42.373Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - factura unica por pedido"
+2026-12-26T17:24:42.389Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - crear outbox"
+2026-12-26T17:24:42.411Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "public", now at version v6 (execution time 00:00.045s)
+2026-12-26T17:24:49.216Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 12.006 seconds (process running for 12.418)
 
 $ TOKEN=$(curl -s -u operador:operador123 -X POST localhost:8080/token | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
 $ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' localhost:8080/pedidos
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-26T12:24:51","conductor":null}
 $ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/pedidos
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:17:54","conductor":null}]
+[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-26T12:24:51","conductor":null}]
 ```
 
-Flyway aplicó las tres migraciones en la base nueva y la API respondió con el usuario `operador`. Dentro de la red, `reparto-db` es el nombre del contenedor de PostgreSQL. Al terminar, bórralos con `docker rm -f reparto-api reparto-db` y `docker network rm reparto-red`.
+Flyway aplicó las seis migraciones en la base nueva y la API respondió con el usuario `operador`. Dentro de la red, cada servicio se llama como en el archivo: `reparto-db`, `redis`, `rabbitmq`, `kafka`. Al terminar, bórralos con `docker compose -f despliegue.yaml down`. Las claves están a la vista porque es una práctica; en un servidor van en variables de entorno, como en el capítulo 21.
 
 #### Comprueba que funciona
 
 1. Ejecuta `./gradlew bootJar` y `docker build --progress=plain -t reparto-api:final .`. Debes ver al final: `naming to docker.io/library/reparto-api:final done`.
 
-**Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker run` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
+**Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker compose` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
 
 ### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
 
@@ -1122,24 +1186,27 @@ Ahora sí hay URL, pero `localhost` dentro del contenedor es el contenedor mismo
 
 **Ejemplo 3 · El arreglo**
 
-La URL usa el nombre del contenedor de la base, `reparto-db`, y los dos contenedores están en la red `reparto-red`: es el ejemplo 2 del tema 6.
+La URL usa el nombre del contenedor de la base, `reparto-db`, y todos los contenedores están en la misma red: es el `despliegue.yaml` del tema 6.
 
 ```salida
 $ docker logs reparto-api 2>&1 | grep -E 'Migrating|Successfully applied|Started'
-2026-12-09T05:17:47.237Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
-2026-12-09T05:17:47.289Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-09T05:17:47.317Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
-2026-12-09T05:17:47.366Z  INFO 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.048s)
-2026-12-09T05:17:52.920Z  INFO 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.88 seconds (process running for 10.292)
+2026-12-26T17:24:42.298Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - crear pedidos"
+2026-12-26T17:24:42.317Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
+2026-12-26T17:24:42.335Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - crear conductores"
+2026-12-26T17:24:42.357Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - crear facturas"
+2026-12-26T17:24:42.373Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - factura unica por pedido"
+2026-12-26T17:24:42.389Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - crear outbox"
+2026-12-26T17:24:42.411Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "public", now at version v6 (execution time 00:00.045s)
+2026-12-26T17:24:49.216Z  INFO [sin-solicitud] 1 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 12.006 seconds (process running for 12.418)
 ```
 
 Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos con seguridad, persistencia y eventos, tiene diecinueve pruebas en verde y corre en Docker.
 
 #### Comprueba que funciona
 
-1. Arráncala en la red `reparto-red` con `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
+1. Arráncala con `docker compose -f despliegue.yaml up -d`, que usa `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
 
-**Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → revisa `--network reparto-red` y espera unos segundos.
+**Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → arráncala con `despliegue.yaml` y espera unos segundos.
 
 ## Autoevaluación del capítulo
 
