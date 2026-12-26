@@ -195,6 +195,8 @@ hijo entregados=5
 
 El padre se evaluó otra vez (`recargas=1`) y volvió a crear la `struct` del hijo, pero el hijo **no perdió sus 5**: su `@State` vive en el almacenamiento de SwiftUI, no en la `struct`.
 
+En algunos Mac, `hijo entregados=5` sale una sola vez: SwiftUI junta los dos cambios en un mismo redibujado. Lo que importa es que nunca vuelve a 0.
+
 **Ejemplo 4 · El error de iniciar el estado con un parámetro**
 
 Es tentador escribir `@State private var n = inicio`. No compila:

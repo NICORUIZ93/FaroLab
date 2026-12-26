@@ -427,7 +427,11 @@ flutter analyze --no-pub 2>&1 | grep -E 'No issues|error|warning|info •' | sed
 No issues found!
 ```
 
-Para verla en pantalla: genera la carpeta de Android con `flutter create --platforms=android .`, arranca cualquier API que responda `GET /pedidos` en el puerto 3000 y ejecuta `flutter run` con un emulador o teléfono conectado. En el emulador de Android usa `flutter run --dart-define=API=http://10.0.2.2:3000`: `10.0.2.2` es tu computador visto desde el emulador. La app se probó en un emulador de Android 15 (Pixel 6), con la API respondiendo; **no** se probó en un teléfono físico.
+Para verla en pantalla: genera la carpeta de Android con `flutter create --platforms=android .`, arranca cualquier API que responda `GET /pedidos` en el puerto 3000 y ejecuta `flutter run` con un emulador o teléfono conectado. En el emulador de Android usa `flutter run --dart-define=API=http://10.0.2.2:3000`: `10.0.2.2` es tu computador visto desde el emulador.
+
+En el simulador de iPhone (solo en Mac) genera la carpeta con `flutter create --platforms=ios .` y usa `flutter run` sin `--dart-define`.
+
+La app se probó en un emulador de Android 15 (Pixel 6) y en el simulador de iPhone 17, con la API respondiendo; **no** se probó en un teléfono físico.
 
 #### Comprueba que funciona
 

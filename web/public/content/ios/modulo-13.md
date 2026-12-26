@@ -44,6 +44,8 @@ xcrun simctl list devices available 2>&1 | grep -c "iPhone 17 (" || true
 1
 ```
 
+Sirve cualquier número mayor que 0: es la cantidad de simuladores de iPhone 17 instalados. Si sale `0`, instala uno en Xcode → Settings → Components.
+
 `ruta-avanzado/Package.swift`
 
 ```swift

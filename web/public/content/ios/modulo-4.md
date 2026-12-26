@@ -149,7 +149,7 @@ print(estado)
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sed 's/ \[#.*//' | sort -u | head -3
 ```
 
 ```salida
@@ -403,12 +403,12 @@ print(libre.total)
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sed 's/ \[#.*//' | sort -u | head -3
 ```
 
 ```salida
 error: main actor-isolated let 'libre' cannot be accessed from outside of the actor
-error: non-Sendable type 'ContadorLibre' of let 'libre' cannot exit main actor-isolated context [#NonSendableExitingActor]
+error: non-Sendable type 'ContadorLibre' of let 'libre' cannot exit main actor-isolated context
 ```
 
 En Swift 5 este código compilaba y podía dar resultados distintos cada vez. En Swift 6 el compilador **se niega**: una clase mutable (no `Sendable`) no puede salir del contexto donde vive hacia otras tareas.
@@ -451,7 +451,7 @@ uno retiró 80 → saldo -60
 saldo final: -60
 ```
 
-Los dos retiros pasaron la verificación `saldo >= monto` **antes** de que ninguno descontara, porque el `await` dejó libre al actor. El saldo quedó negativo. El actor protege cada instrucción, no la secuencia completa.
+Los dos retiros pasaron la verificación `saldo >= monto` **antes** de que ninguno descontara, porque el `await` dejó libre al actor. El saldo quedó negativo. El actor protege cada instrucción, no la secuencia completa. En tu Mac puede salir primero `uno`: los dos corren a la vez y el orden no está garantizado. El saldo final es −60 en los dos casos.
 
 **Ejemplo 4 · La corrección: decidir y modificar sin `await` en medio**
 
@@ -558,12 +558,12 @@ await tarea.value
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sed 's/ \[#.*//' | sort -u | head -3
 ```
 
 ```salida
 error: main actor-isolated let 'envio' cannot be accessed from outside of the actor
-error: non-Sendable type 'EnvioMutable' of let 'envio' cannot exit main actor-isolated context [#NonSendableExitingActor]
+error: non-Sendable type 'EnvioMutable' of let 'envio' cannot exit main actor-isolated context
 ```
 
 El compilador lo rechaza con dos quejas: la variable vive en el hilo principal y la clase no es `Sendable`. Una clase mutable compartida es justo la carrera de datos del tema anterior. Las salidas son tres: volverla `struct`, ponerla en un actor, o hacerla inmutable (`let`) y `final` para que sea `Sendable`.
@@ -617,7 +617,7 @@ func intentar(_ pantalla: PantallaRuta) {
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sed 's/ \[#.*//' | sort -u | head -3
 ```
 
 ```salida

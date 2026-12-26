@@ -661,6 +661,8 @@ swift run -q 2>&1
 el Future entregó: EN-4472: en ruta
 ```
 
+**Si no ves eso:** sale `passing closure as a 'sending' parameter risks causing data races` → tienes Swift 6.2 o anterior (Xcode 26.3). Actualiza a Xcode 26.6 (Swift 6.3): ahí compila sin cambios. Mira tu versión con `swift --version`.
+
 Un `Future` entrega **un** valor y termina. El marco `Combine` sabe poco de `async`, así que se usa un `Task` para llamar a la función asíncrona y se entrega el resultado por la `promesa`. El `receive(on: DispatchQueue.main)` devuelve la entrega al hilo principal: la `Task` termina en otro hilo y, sin esa línea, el programa se detuvo con `Trace/BPT trap` en el Mac.
 
 - **`publicador.values`:** convierte un flujo en una `AsyncSequence`.

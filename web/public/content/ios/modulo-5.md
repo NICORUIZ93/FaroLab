@@ -117,8 +117,10 @@ ThreadingHTTPServer(("127.0.0.1", 8765), Manejador).serve_forever()
 ```
 
 ```salida
-
+[{"guia": "EN-4472", "destinatario": "Luis Pardo", "pesoGram
 ```
+
+El texto se corta porque `head -c 60` muestra solo los primeros 60 caracteres. Si la línea sale vacía, el servidor todavía no arrancaba: repite solo el `curl`.
 
 El servidor responde una lista de tres envíos y simula las fallas que se necesitan más adelante (`/falla`, `/lento`, `/inestable`). Todo corre en tu propio Mac.
 
@@ -165,10 +167,10 @@ swift run -q 2>&1
 ```
 
 ```salida
-Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=60, NSUnderlyingError=0x7978c18600 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_NSURLErrorNWPathKey=satisfied (Path is satisfied), viable, interface: lo0, _kCFStreamErrorCodeKey=60, _kCFStreamErrorDomainKey=1}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <54E297B8-948C-411F-8F07-1E8692B90CFD>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
-    "LocalDataTask <54E297B8-948C-411F-8F07-1E8692B90CFD>.<1>"
-), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8765/envios, NSErrorFailingURLKey=http://127.0.0.1:8765/envios, _kCFStreamErrorDomainKey=1}
-bash: line 1: 62066 Trace/BPT trap: 5       swift run -q 2>&1
+código: 200 · bytes: true
+EN-4472 · Luis Pardo · 800 g · enRuta
+EN-4473 · Marta Rey · 1250 g · entregado
+EN-4474 · Sara Paz · 300 g · enRuta
 ```
 
 Los bytes pasaron a `Envio` sin escribir código de conversión: el compilador generó la lectura de cada campo y el `enum` tradujo `"en_ruta"` a `.enRuta`.
@@ -193,10 +195,7 @@ swift run -q 2>&1
 ```
 
 ```salida
-Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=60, NSUnderlyingError=0x7c5ac18600 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_NSURLErrorNWPathKey=satisfied (Path is satisfied), viable, interface: lo0, _kCFStreamErrorCodeKey=60, _kCFStreamErrorDomainKey=1}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <A7922C26-6D76-4EF0-B6AE-DA7CCE9CCFDE>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
-    "LocalDataTask <A7922C26-6D76-4EF0-B6AE-DA7CCE9CCFDE>.<1>"
-), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8765/envios-incompletos, NSErrorFailingURLKey=http://127.0.0.1:8765/envios-incompletos, _kCFStreamErrorDomainKey=1}
-bash: line 1: 62142 Trace/BPT trap: 5       swift run -q 2>&1
+falta el campo: pesoGramos
 ```
 
 El error nombra el campo exacto que no llegó. Un servidor que cambia su respuesta sin avisar se nota en esa línea.
@@ -412,7 +411,7 @@ print(ErrorDeRed.sinConexion.mensaje)
 ```
 
 ```bash
-NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile" | sort -u | head -3
+NO_COLOR=1 swift build 2>&1 | grep -o "error: .*" | grep -v "Build failed\|SwiftCompile\|emit-module" | sed 's/ \[#.*//' | sort -u | head -3
 ```
 
 ```salida

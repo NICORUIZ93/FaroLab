@@ -813,6 +813,8 @@ EN-4473 · Marta Rey · prioridad 0
 tras editar: [5, 0]
 ```
 
+En algunos Mac sale antes una línea que empieza por `CoreData: error: Attempting to retrieve an NSManagedObjectModel version checksum`. Es un aviso interno de Apple: no cambia el resultado.
+
 Los dos envíos guardados con la versión 1 se abrieron con la versión 2, y recibieron `prioridad 0`, el valor por defecto de la propiedad nueva. Después ya se pudo editar y guardar.
 
 **Ejemplo 3 · Una propiedad nueva sin valor por defecto**

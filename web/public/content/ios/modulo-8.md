@@ -931,12 +931,14 @@ func atajo() {
 
 ```bash
 rm -rf .build
-swift build 2>&1 | grep -o "unable to resolve module dependency: 'Datos'" | sort -u
+swift build 2>&1 | grep -oE "(no such module|unable to resolve module dependency:) 'Datos'" | sort -u
 ```
 
 ```salida
-unable to resolve module dependency: 'Datos'
+no such module 'Datos'
 ```
+
+Con otra versión de Swift el mensaje es `unable to resolve module dependency: 'Datos'`. Dice lo mismo.
 
 `Presentacion` no declara `Datos` entre sus dependencias, así que en una compilación limpia no puede importarlo. Pon atención al `rm -rf .build`: sin él, una compilación anterior deja `Datos` a la vista y el `import` pasa. En ese caso (lo medí así en el Mac) el compilador no basta, y por eso hace falta la prueba que sigue.
 

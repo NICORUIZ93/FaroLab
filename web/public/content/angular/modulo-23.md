@@ -483,7 +483,7 @@ Running 1 test using 1 worker
 
 #### Explicación
 
-**Cypress** es otra herramienta muy usada para pruebas E2E. La idea es la misma que en Playwright: abrir la aplicación, tocar y revisar. Cambia la forma de escribir: los comandos empiezan por `cy.` y se encadenan, y también espera solo. En este curso no se pudo ejecutar Cypress en el laboratorio, así que aquí se muestra cómo se lee, al lado de la misma prueba en Playwright.
+**Cypress** es otra herramienta muy usada para pruebas E2E. La idea es la misma que en Playwright: abrir la aplicación, tocar y revisar. Cambia la forma de escribir: los comandos empiezan por `cy.` y se encadenan, y también espera solo. Aquí corres la misma prueba que ya hiciste con Playwright.
 
 #### Ejemplos
 
@@ -493,7 +493,23 @@ a23-cypress
 
 **Ejemplo 1 · La misma prueba, escrita con Cypress**
 
-Agregar un pan de bono y revisar el total. Este código no se ejecutó en el laboratorio: tómalo como guía para reconocer Cypress en un proyecto.
+Agregar un pan de bono y revisar el total. Deja `ng serve` encendido y, en otra terminal, instala Cypress en el proyecto:
+
+```bash
+npm install -D cypress
+```
+
+La configuración dice dónde está la tienda. `supportFile: false` evita crear un archivo de ayudas que aquí no hace falta.
+
+`cypress.config.ts`
+
+```ts
+import { defineConfig } from 'cypress';
+
+export default defineConfig({
+  e2e: { baseUrl: 'http://localhost:4200', supportFile: false },
+});
+```
 
 `cypress/e2e/tienda.cy.ts`
 
@@ -505,6 +521,20 @@ describe('tienda', () => {
     cy.contains('Total: 2500');
   });
 });
+```
+
+```bash
+npx cypress run
+```
+
+La salida es larga; estas son las líneas que importan:
+
+```salida
+  tienda
+    ✓ agregar un pan de bono
+
+  1 passing
+  All specs passed!
 ```
 
 Después de tocar «Agregar Pan de bono»:
@@ -520,17 +550,18 @@ Después de tocar «Agregar Pan de bono»:
 <p>Total: 2500</p>
 ```
 
-El resultado es la página que esta prueba revisa (comprobada con Playwright). `cy.visit('/')` es `page.goto('/')`; `cy.contains('button', 'Agregar Pan de bono')` busca el botón con ese texto; `cy.contains('Total: 2500')` revisa que el texto aparezca.
+`cy.visit('/')` es `page.goto('/')`; `cy.contains('button', 'Agregar Pan de bono')` busca el botón con ese texto; `cy.contains('Total: 2500')` revisa que el texto aparezca.
 
 **Ejemplo 2 · Cuál usar**
 
 1. Si el proyecto ya usa una de las dos, sigue con esa: lo importante es tener pruebas de los caminos principales.
-2. Para un proyecto nuevo, este curso usa Playwright porque se pudo probar aquí.
+2. Para un proyecto nuevo, este curso usa Playwright: abre los motores de Chrome, Firefox y Safari con la misma prueba y corre varias a la vez sin pagar un servicio.
 3. Las buenas costumbres valen en las dos: buscar por texto y rol, y no usar esperas fijas.
 
 #### Comprueba que funciona
 
 1. Abre `http://localhost:4200` y toca «Agregar Pan de bono», lo mismo que hace la prueba de Cypress. Debes ver: «En el carrito: 1» y «Total: 2500».
+2. Rompe y comprueba: cambia `Total: 2500` por `Total: 9999` en la prueba y ejecuta `npx cypress run`. Debes ver: `Timed out retrying after 4000ms: Expected to find content: 'Total: 9999' but never did.` Cypress esperó cuatro segundos antes de rendirse. Deja el valor correcto al terminar.
 
 **Si no ves eso:** el total no cambia al tocar → la tienda no es la del ejemplo 1 del tema 1. La prueba de Playwright falla en `page.goto` → `ng serve` no está encendido en otra terminal.
 

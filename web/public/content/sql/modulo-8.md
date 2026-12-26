@@ -93,9 +93,7 @@ FROM n;
 sqlite3 aurora.db < eventos.sql
 ```
 
-```salida
-
-```
+No imprime nada: las 50.000 filas quedaron guardadas.
 
 `m08/plan.sql`
 
