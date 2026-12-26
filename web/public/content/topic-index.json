@@ -3045,6 +3045,24 @@
         "title": "Redshift: reportes sobre muchos datos, y cierre",
         "fragment": "tema-4-redshift-reportes-sobre-muchos-datos-y-cierre"
       }
+    ],
+    "25": [
+      {
+        "title": "AppSync: la pantalla pide justo lo que usa",
+        "fragment": "tema-1-appsync-la-pantalla-pide-justo-lo-que-usa"
+      },
+      {
+        "title": "MSK: un diario que se puede releer",
+        "fragment": "tema-2-msk-un-diario-que-se-puede-releer"
+      },
+      {
+        "title": "Amazon MQ: que ninguna tarea se pierda",
+        "fragment": "tema-3-amazon-mq-que-ninguna-tarea-se-pierda"
+      },
+      {
+        "title": "Elegir el mensajero y cerrar",
+        "fragment": "tema-4-elegir-el-mensajero-y-cerrar"
+      }
     ]
   },
   "control-1": {

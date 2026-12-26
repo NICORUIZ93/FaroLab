@@ -1301,6 +1301,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "25",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "AppSync: la pantalla pide justo lo que usa",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 1,
+      "fragment": "tema-1-appsync-la-pantalla-pide-justo-lo-que-usa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "MSK: un diario que se puede releer",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 2,
+      "fragment": "tema-2-msk-un-diario-que-se-puede-releer"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Amazon MQ: que ninguna tarea se pierda",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 3,
+      "fragment": "tema-3-amazon-mq-que-ninguna-tarea-se-pierda"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Elegir el mensajero y cerrar",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 4,
+      "fragment": "tema-4-elegir-el-mensajero-y-cerrar"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

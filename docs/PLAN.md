@@ -20,7 +20,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M22 Borde (2026-12-26): CloudFront (orígenes, rutas, cabeceras), ACM y vigilancia de vencimiento, ejecutado desde cero. WAF y la caché solo se guardan en Floci y la lección lo dice.
   - [x] M23 Auditoría (2026-12-26): CloudTrail (quién, archivos del rastro) y Verified Permissions con Cedar actúan; Config solo guarda la regla y la lección lo dice. Ejecutado desde cero.
   - [x] M24 Más bases (2026-12-26): OpenSearch, DocumentDB, Neptune (Gremlin) y Redshift (COPY desde S3) con motores reales, ejecutado desde cero. Redshift corre sobre PostgreSQL y la lección lo dice. Aurora se ve en el M12.
-  - [ ] M25 AppSync, MSK y Amazon MQ
+  - [x] M25 (2026-12-26): AppSync (GraphQL sobre DynamoDB), MSK (Redpanda) y Amazon MQ (RabbitMQ) actúan de verdad en Floci 2.7.0, ejecutado desde cero.
   - [ ] M26 IA: S3 Vectors y Bedrock (respuesta simulada)
   - [ ] M27 Costos y respaldo
   - [ ] M28–M30 Azure, Google Cloud y Oracle Cloud con sus emuladores

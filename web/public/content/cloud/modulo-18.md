@@ -47,10 +47,10 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 45 |
-| **Motor real** | Arranca un contenedor con el programa de verdad | 5 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 48 |
+| **Motor real** | Arranca un contenedor con el programa de verdad | 3 |
 | **Actúa** | Hace su trabajo y vimos el efecto | 9 |
-| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 56 |
+| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 55 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
 | **Parcial** | Faltan operaciones que intentamos usar | 5 |
@@ -278,14 +278,14 @@ Aquí están las piezas que unen sistemas. Una regla simple: **SQS** si hay una 
 | Data Firehose | Llevar eventos a S3 por lotes | [Módulo 17](/curso/cloud/17) |
 | Managed Flink | Calcular sobre eventos en vivo | **Guarda** |
 | Kinesis Video Streams | Recibir video de cámaras | **Guarda** |
-| MSK | Kafka administrado | **Motor real** |
-| Amazon MQ | RabbitMQ o ActiveMQ administrados | **Motor real** |
+| MSK | Kafka administrado | [Módulo 25](/curso/cloud/25) |
+| Amazon MQ | RabbitMQ o ActiveMQ administrados | [Módulo 25](/curso/cloud/25) |
 | SES | Enviar correos desde tu aplicación | [Módulo 21](/curso/cloud/21) |
 | IoT Core | Registrar y conectar dispositivos | **Guarda** |
 | IoT Data | El último estado conocido de un dispositivo | **Actúa** |
 | Amazon Connect | Centro de llamadas | **Guarda** |
 | AppIntegrations | Unir Connect con otras aplicaciones | **Guarda** |
-| AppSync | API GraphQL administrada | **Guarda** |
+| AppSync | API GraphQL administrada | [Módulo 25](/curso/cloud/25) |
 | Step Functions | Flujos con pasos y reintentos | [Módulo 11](/curso/cloud/11) |
 | SWF | El antecesor de Step Functions; no para algo nuevo | **Guarda** |
 | MWAA | Airflow administrado: tareas de datos por horario | **Responde** |

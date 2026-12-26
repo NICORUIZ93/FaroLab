@@ -228,4 +228,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Cuatro motores con datos de la tienda: buscador, fichas, recomendaciones y reporte mensual, en ~/labs/cloud/aurora/bases',
     ['aws']
   ),
+  m(25, 'GraphQL, Kafka y colas clásicas: AppSync, MSK y Amazon MQ', 'Mensajes', 'Experto', '2 h 30 min', '#0f6d8c',
+    'Expón una API GraphQL sobre DynamoDB, conserva la historia de los pedidos en Kafka y reparte tareas con RabbitMQ sin perder ninguna.',
+    ['AppSync: pedir solo lo que se usa', 'MSK: un diario que se relee', 'Amazon MQ: confirmar cada tarea', 'Elegir el mensajero y cerrar'],
+    ['Pide campos distintos a una misma dirección', 'Dos grupos leen los mismos eventos', 'Un trabajo interrumpido vuelve a la cola'],
+    ['¿Por qué el esquema rechaza un campo antes de tocar la tabla?', '¿Cuándo una tarea se ejecuta dos veces?'],
+    ['AppSync', 'GraphQL', 'MSK', 'Kafka', 'RabbitMQ'],
+    'API GraphQL, tema de eventos con dos grupos y cola con confirmación, en ~/labs/cloud/aurora/mensajes',
+    ['aws']
+  ),
 ];
