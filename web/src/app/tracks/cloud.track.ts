@@ -273,4 +273,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Archivo con versiones, avisos con filtro y reintentos, pagos sin duplicar y un secreto de solo lectura, en ~/labs/cloud/aurora/google',
     ['aws']
   ),
+  m(30, 'Oracle Cloud: compartimentos, archivos, colas y NoSQL', 'Oracle Cloud', 'Experto', '2 h 20 min', '#b23a2b',
+    'Presta un archivo con un enlace que vence, aparta mensajes que fallan, protege una fila NoSQL de escrituras repetidas y prohíbe borrar, todo en un emulador local.',
+    ['Compartimentos y Object Storage', 'Queue y mensajes muertos', 'NoSQL Database', 'Políticas Deny y cierre'],
+    ['Deja de funcionar un enlace vencido', 'Aparta un mensaje sin confirmar', 'Impide que una aplicación borre'],
+    ['¿Qué devuelve una escritura IF_ABSENT repetida?', '¿Qué no evalúa este emulador en las políticas?'],
+    ['Object Storage', 'Queue', 'NoSQL Database', 'IAM', 'Compartimentos'],
+    'Enlace temporal, cola con mensajes apartados, tabla NoSQL consultada con SQL y una política que prohíbe borrar, en ~/labs/cloud/aurora/oracle',
+    ['aws']
+  ),
 ];

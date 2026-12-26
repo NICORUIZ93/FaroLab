@@ -409,4 +409,6 @@ paso: Asignarlo en el secreto evita que lea los demás.
 
 ## Qué sigue
 
+El [módulo 30](/curso/cloud/30) repite la práctica en Oracle Cloud.
+
 En el [módulo 16](/curso/cloud/16) puedes comparar cómo resolvería Google Cloud cada pieza del proyecto integrador.

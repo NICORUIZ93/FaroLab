@@ -357,4 +357,6 @@ paso: La SAS caduca sola.
 
 ## Qué sigue
 
+El [módulo 29](/curso/cloud/29) repite la práctica en Google Cloud.
+
 En el [módulo 16](/curso/cloud/16) puedes comparar cómo resolvería Azure cada pieza del proyecto integrador.

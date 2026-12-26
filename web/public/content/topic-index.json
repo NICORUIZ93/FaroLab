@@ -3135,6 +3135,24 @@
         "title": "Cuentas de servicio y secretos, y cierre",
         "fragment": "tema-4-cuentas-de-servicio-y-secretos-y-cierre"
       }
+    ],
+    "30": [
+      {
+        "title": "Compartimentos y Object Storage",
+        "fragment": "tema-1-compartimentos-y-object-storage"
+      },
+      {
+        "title": "Queue: reintentos y mensajes muertos",
+        "fragment": "tema-2-queue-reintentos-y-mensajes-muertos"
+      },
+      {
+        "title": "NoSQL Database: tablas con SQL",
+        "fragment": "tema-3-nosql-database-tablas-con-sql"
+      },
+      {
+        "title": "Políticas: prohibir el borrado, y cierre",
+        "fragment": "tema-4-politicas-prohibir-el-borrado-y-cierre"
+      }
     ]
   },
   "control-1": {
