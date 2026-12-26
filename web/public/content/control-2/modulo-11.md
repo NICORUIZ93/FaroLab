@@ -60,10 +60,10 @@ rng = np.random.default_rng(0)
 x  = np.array([[1.0], [0.0]])     # estado real inicial
 xh = np.zeros((2, 1))             # estado estimado
 for k in range(60):
-    u = float(-K @ xh)
+    u = (-K @ xh).item()
     u = max(umin, min(umax, u))   # saturación (anti-windup implícito)
-    y = float(C @ x) + 0.01*rng.standard_normal()   # medición con ruido
-    xh = Phi @ xh + Gam*u + L*(y - float(C @ xh))    # observador
+    y = (C @ x).item() + 0.01*rng.standard_normal()   # medición con ruido
+    xh = Phi @ xh + Gam*u + L*(y - (C @ xh).item())    # observador
     x  = Phi @ x + Gam*u          # planta real
 print("estado final:", x.ravel(), "| u final:", round(u, 3))
 ```

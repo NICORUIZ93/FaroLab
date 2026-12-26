@@ -51,6 +51,20 @@ No damos por instalada ninguna herramienta en tu equipo. Instala **Terminal UNIX
 | **macOS** (Terminal + Homebrew) | `brew install coreutils grep gawk tree   # macOS ya incluye zsh/bash nativo` |
 | **Linux** (Ubuntu / Debian) | `sudo apt update && sudo apt install -y curl tree htop net-tools` |
 
+**Si usas Mac:** varios comandos de este curso (`ss`, `free`, `apt`, `useradd`) son propios de Linux y en macOS no existen. Practica dentro de un Ubuntu con Docker Desktop. Este comando abre uno y guarda tu trabajo en la carpeta `labs` de tu Mac:
+
+```bash
+docker run -it --rm -v "$HOME/labs:/root/labs" ubuntu:24.04 bash
+```
+
+Ya dentro, instala las herramientas (hay que repetirlo cada vez que abras un contenedor nuevo):
+
+```bash
+apt-get update && apt-get install -y curl iproute2 procps tree zip unzip openssl git jq netcat-openbsd dnsutils iputils-ping sudo nano rsync cron
+```
+
+Dentro ya eres administrador. Los temas de servicios del sistema, SELinux y AppArmor necesitan una máquina virtual con Linux, porque un contenedor no los incluye.
+
 **Verificación rápida en tu terminal:**
 ```bash
 uname -a && bash --version | head -n 1

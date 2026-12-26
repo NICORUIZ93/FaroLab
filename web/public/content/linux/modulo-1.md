@@ -206,7 +206,7 @@ Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scri
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-find . -maxdepth 2 -type f ( -name "*.csv" -o -name "*.log" ) | sort
+find . -maxdepth 2 -type f \( -name "*.csv" -o -name "*.log" \) | sort
 ```
 
 Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
