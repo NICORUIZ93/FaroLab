@@ -47,10 +47,10 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 37 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 39 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
-| **Actúa** | Hace su trabajo y vimos el efecto | 12 |
-| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 57 |
+| **Actúa** | Hace su trabajo y vimos el efecto | 11 |
+| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 56 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
 | **Parcial** | Faltan operaciones que intentamos usar | 5 |
@@ -129,7 +129,7 @@ Para ejecutar código, empieza por la opción con menos cosas que administrar: *
 | ELB clásico | El balanceador antiguo; no lo elijas para algo nuevo | **Guarda** |
 | Route 53 | DNS: que un nombre lleve a tu servicio | [Módulo 14](/curso/cloud/14) |
 | Route 53 Resolver | DNS entre tu oficina y la VPC, y filtro de dominios | **Guarda** |
-| CloudFront | Copias de tu contenido cerca del usuario | **Actúa** |
+| CloudFront | Copias de tu contenido cerca del usuario | [Módulo 22](/curso/cloud/22) |
 | CloudFront KeyValueStore | Datos pequeños que leen las funciones del borde | **Guarda** |
 | Global Accelerator | Dos IP fijas que entran por la red de AWS | **Guarda** |
 | Cloud Map | Que un servicio encuentre a otro por nombre | **Guarda** |
@@ -449,7 +449,7 @@ En Floci, los de detección solo guardan que están encendidos: no generan halla
 | Resource Access Manager | Compartir recursos entre cuentas | **Guarda** |
 | IAM Access Analyzer | Encontrar recursos abiertos a extraños | **Guarda** |
 | Verified Permissions | Permisos dentro de tu propia aplicación | **Actúa** |
-| ACM | Certificados HTTPS que se renuevan solos | **Guarda** |
+| ACM | Certificados HTTPS que se renuevan solos | [Módulo 22](/curso/cloud/22) |
 | WAF | Bloquear peticiones web maliciosas | **Guarda** |
 | GuardDuty | Detectar comportamientos sospechosos | **Guarda** |
 | Inspector | Buscar vulnerabilidades en máquinas e imágenes | **Guarda** |

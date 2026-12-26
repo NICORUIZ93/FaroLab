@@ -2991,6 +2991,24 @@
         "title": "SES: enviar correos, y cierre",
         "fragment": "tema-4-ses-enviar-correos-y-cierre"
       }
+    ],
+    "22": [
+      {
+        "title": "CloudFront: una sola puerta para el sitio y la API",
+        "fragment": "tema-1-cloudfront-una-sola-puerta-para-el-sitio-y-la-api"
+      },
+      {
+        "title": "Rutas de una aplicación de una sola página",
+        "fragment": "tema-2-rutas-de-una-aplicacion-de-una-sola-pagina"
+      },
+      {
+        "title": "Cabeceras de seguridad y caché",
+        "fragment": "tema-3-cabeceras-de-seguridad-y-cache"
+      },
+      {
+        "title": "Certificados y firewall web, y cierre",
+        "fragment": "tema-4-certificados-y-firewall-web-y-cierre"
+      }
     ]
   },
   "control-1": {

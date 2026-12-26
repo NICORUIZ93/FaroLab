@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1978,
+  "currentTopics": 1982,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1978,
+  "provisionalTopics": 1982,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -756,12 +756,12 @@
    "id": "cloud",
    "asset": "content/curriculum-stacks/cloud.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 88,
+   "currentTopicCount": 92,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 88,
-   "moduleCount": 22,
+   "topicCount": 92,
+   "moduleCount": 23,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -894,6 +894,12 @@
     },
     {
      "id": "21",
+     "kind": "current",
+     "title": null,
+     "topicCount": 4
+    },
+    {
+     "id": "22",
      "kind": "current",
      "title": null,
      "topicCount": 4

@@ -201,4 +201,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Pedidos grandes filtrados y avisados por correo sin intervención, en ~/labs/cloud/aurora/auto',
     ['aws']
   ),
+  m(22, 'El borde: CloudFront, certificados y firewall web', 'El borde', 'Experto', '2 h 35 min', '#0f6d8c',
+    'Publica sitio y API por un solo dominio, resuelve las rutas de una aplicación, añade cabeceras de seguridad, vigila certificados y entiende qué no protege un emulador.',
+    ['CloudFront: una sola puerta para el sitio y la API', 'Rutas de una aplicación de una sola página', 'Cabeceras de seguridad y caché', 'Certificados y firewall web, y cierre'],
+    ['Sirve sitio y API desde un mismo dominio', 'Añade tres cabeceras de seguridad sin tocar la aplicación', 'Detecta el certificado que nadie va a renovar'],
+    ['¿Por qué un certificado importado puede tumbar el sitio?', '¿Qué demuestra que una regla de firewall protege?'],
+    ['CloudFront', 'ACM', 'WAF', 'S3', 'caché'],
+    'Distribución con dos orígenes, rutas de aplicación y cabeceras de seguridad, y un aviso de vencimiento de certificados, en ~/labs/cloud/aurora/borde',
+    ['aws']
+  ),
 ];

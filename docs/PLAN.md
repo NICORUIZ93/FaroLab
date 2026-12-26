@@ -17,7 +17,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M19 Contenedores: ECR, EKS y autoescalado (2026-12-24), recorrido desde la página con los botones «Copiar» en una terminal limpia. EKS funciona; el fallo era del entorno (ver `tools/verificador-docker/k3s-eks.sh`)
   - [x] M20 Entrega continua (2026-12-25): CodeBuild, CodeDeploy canario con validador y CodePipeline de 4 etapas, ejecutado completo desde cero. Los tres actúan de verdad en Floci 2.7.0.
   - [x] M21 Automatización (2026-12-26): Scheduler con cola de muertos, Pipes con filtro y SES con plantillas, ejecutado completo desde cero.
-  - [ ] M22 Borde: CloudFront, ACM y WAF
+  - [x] M22 Borde (2026-12-26): CloudFront (orígenes, rutas, cabeceras), ACM y vigilancia de vencimiento, ejecutado desde cero. WAF y la caché solo se guardan en Floci y la lección lo dice.
   - [ ] M23 Auditoría: CloudTrail, Config y Verified Permissions
   - [ ] M24 Más bases: Aurora, DocumentDB, Neptune, OpenSearch y Redshift
   - [ ] M25 AppSync, MSK y Amazon MQ
