@@ -1457,6 +1457,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "28",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "Grupos de recursos y políticas",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 1,
+      "fragment": "tema-1-grupos-de-recursos-y-politicas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Blob Storage y enlaces temporales",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 2,
+      "fragment": "tema-2-blob-storage-y-enlaces-temporales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Queue Storage: tareas que esperan su turno",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 3,
+      "fragment": "tema-3-queue-storage-tareas-que-esperan-su-turno"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Key Vault: secretos con historia, y cierre",
+     "status": "actual",
+     "current": {
+      "module": "28",
+      "order": 4,
+      "fragment": "tema-4-key-vault-secretos-con-historia-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

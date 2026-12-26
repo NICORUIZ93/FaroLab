@@ -3099,6 +3099,24 @@
         "title": "Copias que nadie puede borrar, y cierre",
         "fragment": "tema-4-copias-que-nadie-puede-borrar-y-cierre"
       }
+    ],
+    "28": [
+      {
+        "title": "Grupos de recursos y políticas",
+        "fragment": "tema-1-grupos-de-recursos-y-politicas"
+      },
+      {
+        "title": "Blob Storage y enlaces temporales",
+        "fragment": "tema-2-blob-storage-y-enlaces-temporales"
+      },
+      {
+        "title": "Queue Storage: tareas que esperan su turno",
+        "fragment": "tema-3-queue-storage-tareas-que-esperan-su-turno"
+      },
+      {
+        "title": "Key Vault: secretos con historia, y cierre",
+        "fragment": "tema-4-key-vault-secretos-con-historia-y-cierre"
+      }
     ]
   },
   "control-1": {

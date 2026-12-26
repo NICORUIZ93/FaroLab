@@ -91,14 +91,19 @@ schema {
 #!/bin/bash
 # Crea la tabla, la API, el origen de datos y los dos resolvers
 set -e
-aws dynamodb create-table --table-name pedidos --billing-mode PAY_PER_REQUEST   --attribute-definitions AttributeName=id,AttributeType=S   --key-schema AttributeName=id,KeyType=HASH > /dev/null
+aws dynamodb create-table --table-name pedidos --billing-mode PAY_PER_REQUEST \
+  --attribute-definitions AttributeName=id,AttributeType=S \
+  --key-schema AttributeName=id,KeyType=HASH > /dev/null
 API=$(aws appsync create-graphql-api --name tienda --authentication-type API_KEY --query graphqlApi.apiId --output text)
 aws appsync start-schema-creation --api-id $API --definition fileb://esquema.graphql > /dev/null
 while [ "$(aws appsync get-schema-creation-status --api-id $API --query status --output text)" = PROCESSING ]; do sleep 1; done
-aws appsync create-data-source --api-id $API --name tabla --type AMAZON_DYNAMODB   --dynamodb-config tableName=pedidos,awsRegion=us-east-1   --service-role-arn arn:aws:iam::000000000000:role/appsync > /dev/null
+aws appsync create-data-source --api-id $API --name tabla --type AMAZON_DYNAMODB \
+  --dynamodb-config tableName=pedidos,awsRegion=us-east-1 \
+  --service-role-arn arn:aws:iam::000000000000:role/appsync > /dev/null
 
 resolver() {   # resolver <tipo> <campo> <plantilla de la petición>
-  aws appsync create-resolver --api-id $API --type-name $1 --field-name $2 --data-source-name tabla     --request-mapping-template "$3" --response-mapping-template '$util.toJson($ctx.result)' > /dev/null
+  aws appsync create-resolver --api-id $API --type-name $1 --field-name $2 --data-source-name tabla \
+    --request-mapping-template "$3" --response-mapping-template '$util.toJson($ctx.result)' > /dev/null
 }
 resolver Mutation crear '{"version":"2018-05-29","operation":"PutItem",
   "key":{"id":$util.dynamodb.toDynamoDBJson($ctx.args.id)},
@@ -127,7 +132,8 @@ API lista
 ```bash
 #!/bin/bash
 # gql.sh '<consulta>': la envía a la API con su clave
-curl -s "$(cat url.txt)" -H "x-api-key: $(cat clave.txt)" -H 'content-type: application/json'   -d "$(python3 -c 'import json,sys; print(json.dumps({"query": sys.argv[1]}))' "$1")"
+curl -s "$(cat url.txt)" -H "x-api-key: $(cat clave.txt)" -H 'content-type: application/json' \
+  -d "$(python3 -c 'import json,sys; print(json.dumps({"query": sys.argv[1]}))' "$1")"
 echo
 ```
 

@@ -255,4 +255,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Revisión de etiquetas, estimación, restauración ensayada y copia protegida, en ~/labs/cloud/aurora/costos',
     ['aws']
   ),
+  m(28, 'Azure: lo mismo que ya sabes, con otros nombres', 'Azure', 'Experto', '2 h 25 min', '#0a5ea8',
+    'Impide recursos sin etiqueta con Azure Policy, comparte archivos con enlaces que vencen, procesa una cola y guarda secretos con versiones, todo en un emulador local.',
+    ['Grupos de recursos y políticas', 'Blob Storage y enlaces SAS', 'Queue Storage', 'Key Vault y cierre'],
+    ['Rechaza al crear lo que incumple', 'Comparte un solo archivo por minutos', 'Recupera una tarea que no se confirmó'],
+    ['¿En qué se diferencia prevenir de revisar?', '¿Qué no puedes comprobar con este emulador?'],
+    ['Azure Policy', 'Blob Storage', 'Queue Storage', 'Key Vault', 'Entra ID'],
+    'Política que bloquea recursos sin dueño, enlaces temporales, cola con reintento y secreto versionado, en ~/labs/cloud/aurora/azure',
+    ['aws']
+  ),
 ];
