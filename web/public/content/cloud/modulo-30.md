@@ -393,4 +393,6 @@ paso: Sin versión, trata el pago como repetido.
 
 ## Qué sigue
 
+El [módulo 31](/curso/cloud/31) es el proyecto final del curso.
+
 En el [módulo 16](/curso/cloud/16) puedes comparar cómo resolvería Oracle Cloud cada pieza del proyecto integrador.

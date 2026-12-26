@@ -282,4 +282,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Enlace temporal, cola con mensajes apartados, tabla NoSQL consultada con SQL y una política que prohíbe borrar, en ~/labs/cloud/aurora/oracle',
     ['aws']
   ),
+  m(31, 'Proyecto final: facturar sin perder ni duplicar', 'Proyecto final', 'Experto', '3 h 15 min', '#1f7a5c',
+    'Construye una facturación que filtra pedidos pagados, no duplica, aparta datos rotos, protege las facturas y recupera un borrado, y demuéstralo con una prueba de aceptación.',
+    ['Cimientos con protecciones', 'Filtrar, encolar y facturar una vez', 'Prueba de aceptación', 'Recuperar un borrado y entregar'],
+    ['Demuestra los seis puntos del encargo', 'Rompe la idempotencia y detéctalo', 'Restaura un pedido borrado'],
+    ['¿Cómo compruebas que algo no ocurre?', '¿Qué fallo no cubre este diseño?'],
+    ['DynamoDB Streams', 'EventBridge Pipes', 'SQS', 'Lambda', 'S3 Object Lock', 'SES', 'PITR'],
+    'Servicio de facturación probado de punta a punta, en ~/labs/cloud/aurora/proyecto',
+    ['aws']
+  ),
 ];

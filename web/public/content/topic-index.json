@@ -3153,6 +3153,24 @@
         "title": "Políticas: prohibir el borrado, y cierre",
         "fragment": "tema-4-politicas-prohibir-el-borrado-y-cierre"
       }
+    ],
+    "31": [
+      {
+        "title": "Los cimientos: datos, archivos y colas",
+        "fragment": "tema-1-los-cimientos-datos-archivos-y-colas"
+      },
+      {
+        "title": "El flujo: filtrar, encolar y facturar una vez",
+        "fragment": "tema-2-el-flujo-filtrar-encolar-y-facturar-una-vez"
+      },
+      {
+        "title": "La prueba de aceptación",
+        "fragment": "tema-3-la-prueba-de-aceptacion"
+      },
+      {
+        "title": "El accidente, la entrega y el cierre",
+        "fragment": "tema-4-el-accidente-la-entrega-y-el-cierre"
+      }
     ]
   },
   "control-1": {
