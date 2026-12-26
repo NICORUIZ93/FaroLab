@@ -6584,6 +6584,28 @@
         "title": "Prueba de resistencia · Máster · 25 min",
         "fragment": "tema-5-prueba-de-resistencia-master-25-min"
       }
+    ],
+    "3": [
+      {
+        "title": "Iniciar sesión y usar el token",
+        "fragment": "tema-1-iniciar-sesion-y-usar-el-token"
+      },
+      {
+        "title": "Encadenar pasos (correlación)",
+        "fragment": "tema-2-encadenar-pasos-correlacion"
+      },
+      {
+        "title": "Mezclar tipos de usuario",
+        "fragment": "tema-3-mezclar-tipos-de-usuario"
+      },
+      {
+        "title": "La prueba que miente por no comprobar",
+        "fragment": "tema-4-la-prueba-que-miente-por-no-comprobar"
+      },
+      {
+        "title": "La prueba que miente por repetir datos · Máster · 25 min",
+        "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos-master-25-min"
+      }
     ]
   },
   "react": {

@@ -22,4 +22,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['k6 2.4', 'Docker Compose'],
     'Dominar: elegir y escribir el tipo de prueba correcto.'),
+  m(3, 'Escenarios parecidos a usuarios reales', 'Usuarios reales', 'Aplicación', '1 h 50 min', '#b45309',
+    'Inicio de sesión, correlación, mezcla de tipos de usuario, comprobaciones y datos variados para no medir solo la caché.',
+    ['Iniciar sesión y usar el token', 'Encadenar pasos (correlación)', 'Mezclar tipos de usuario', 'La prueba que miente por no comprobar', 'La prueba que miente por repetir datos'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['k6 2.4', 'Docker Compose'],
+    'Dominar: simular usuarios de forma realista.'),
 ];

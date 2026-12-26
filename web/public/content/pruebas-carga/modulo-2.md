@@ -352,4 +352,4 @@ paso: En 600 segundos son 600 MB.
 
 ## Qué sigue
 
-El siguiente capítulo del curso enseña a escribir escenarios parecidos a usuarios reales: datos distintos, iniciar sesión y recorridos de varios pasos.
+Continúa con [Módulo 3: Escenarios parecidos a usuarios reales](/curso/pruebas-carga/3).

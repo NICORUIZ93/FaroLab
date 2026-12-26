@@ -179,6 +179,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "3",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Iniciar sesión y usar el token",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 1,
+      "fragment": "tema-1-iniciar-sesion-y-usar-el-token"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encadenar pasos (correlación)",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 2,
+      "fragment": "tema-2-encadenar-pasos-correlacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Mezclar tipos de usuario",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 3,
+      "fragment": "tema-3-mezclar-tipos-de-usuario"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La prueba que miente por no comprobar",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-la-prueba-que-miente-por-no-comprobar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La prueba que miente por repetir datos · Máster · 25 min",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 5,
+      "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos-master-25-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
