@@ -1,17 +1,81 @@
 # Módulo 6: Pasarelas de pago (AuroraPay)
 
-**Vienes de:** [Módulo 5: Eventos y tiempo real](/curso/stack-aurora/5).
-
 **Sigues con:** [Módulo 7: Pruebas automáticas](/curso/stack-aurora/7).
 
-Cobrar es el momento más delicado de un sistema: si algo falla, puedes cobrar dos veces o no enterarte de que un pago se aprobó. Aquí integras una pasarela de pago ficticia, **AuroraPay**, con las tres piezas que hacen un cobro confiable: **idempotencia** (nunca cobrar dos veces), **webhooks firmados** (enterarte del resultado de forma segura) y **conciliación** (cuadrar tus registros con los de la pasarela). Usas el patrón anticorrupción del [Módulo 4](/curso/stack-aurora/4).
+**AuroraPay** es una pasarela ficticia: no se mueve dinero real. Las tres técnicas sí son las que usa cualquier cobro serio.
 
-**Necesitas:** el [servicio seguro del Módulo 3](/curso/stack-aurora/3) y el ACL del [Módulo 4](/curso/stack-aurora/4).
+**Necesitas:** el [Módulo 1](/curso/stack-aurora/1).
 
-**Al terminar podrás:**
-- Evitar cobros duplicados con una clave de idempotencia.
-- Recibir y verificar webhooks firmados de la pasarela.
-- Conciliar tus cobros con el reporte de la pasarela y detectar diferencias.
+**Al terminar este módulo podrás:**
+- Evitar cobros duplicados aunque el cliente repita la petición.
+- Comprobar que un aviso viene de la pasarela y no fue alterado.
+- Encontrar diferencias entre tus registros y los suyos.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m06 && cd ~/labs/stack-aurora/aurora/m06
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m06",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5",
+    "@types/express": "5.0.6"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z./-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/express@5.0.6
+@types/node@22.20.5
+express@5.3.0
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,111 +83,217 @@ Cobrar es el momento más delicado de un sistema: si algo falla, puedes cobrar d
 
 #### Explicación
 
-El usuario da doble clic en "Pagar", o la red reintenta la petición: llegan **dos** solicitudes de cobro idénticas. Sin protección, cobras dos veces. La solución es la **clave de idempotencia**: el cliente genera una clave única para ese intento de pago y la manda en cada reintento. El servidor guarda el resultado por esa clave; si llega otra petición con la misma clave, devuelve el resultado guardado **sin volver a cobrar**. Así, reintentar es seguro.
+Si la red corta la respuesta, el cliente no sabe si cobraste y **reintenta**. Sin defensa, paga dos veces.
+
+El cliente genera una **clave de idempotencia** por cada intento de compra y la repite en los reintentos. El servidor, ante una clave conocida, devuelve el resultado anterior sin volver a cobrar.
+
+Dos detalles: la clave se reserva **antes** de esperar a la pasarela, y la misma clave con otro monto se rechaza.
 
 #### Ejemplos
 
-Dos peticiones con la misma clave producen un solo cobro:
-
-```mermaid
-flowchart LR
-  C["Cliente (doble clic)"] -->|Idempotency-Key: abc| S["Servicio de cobros"]
-  S --> Q{"¿clave vista antes?"}
-  Q -->|no| N["cobra y guarda"]
-  Q -->|sí| R["devuelve el guardado, no cobra"]
+```animacion
+sav06-idempotencia
 ```
 
+`aurora/src/app.ts`
+
 ```ts
-app.post('/cobros', (req, res) => {
+import express from 'express';
+
+export const app = express();
+app.use(express.json());
+
+export const cobros: { id: string; pedidoId: number; monto: number }[] = [];
+// En producción: una colección con índice único sobre la clave, no un Map en memoria.
+const vistas = new Map<string, { huella: string; respuesta: Promise<object> }>();
+
+async function cobrarEnPasarela(pedidoId: number, monto: number) {
+  await new Promise((r) => setTimeout(r, 200)); // la pasarela tarda
+  const cobro = { id: `AP-${cobros.length + 1}`, pedidoId, monto };
+  cobros.push(cobro);
+  return cobro;
+}
+
+app.post('/cobros', async (req, res) => {
   const clave = req.header('Idempotency-Key');
-  if (cobros.has(clave)) return res.json({ ...cobros.get(clave), repetido: true }); // ya cobrado
-  const cobro = { id: nuevoId(), monto: req.body.monto, estado: 'APROBADO' };
-  cobros.set(clave, cobro);
-  res.status(201).json({ ...cobro, repetido: false });
+  if (!clave) return void res.status(400).json({ error: 'falta Idempotency-Key' });
+  const huella = JSON.stringify([req.body.pedidoId, req.body.monto]);
+  const previa = vistas.get(clave);
+  if (previa) {
+    if (previa.huella !== huella) return void res.status(422).json({ error: 'clave usada con otros datos' });
+    return void res.status(200).json(await previa.respuesta);
+  }
+  // Se reserva la clave ANTES de esperar, para que un doble clic no se cuele.
+  const respuesta = cobrarEnPasarela(req.body.pedidoId, req.body.monto);
+  vistas.set(clave, { huella, respuesta });
+  res.status(201).json(await respuesta);
 });
+
+app.get('/cobros', (_req, res) => void res.json({ total: cobros.length }));
+```
+
+`aurora/src/server.ts`
+
+```ts
+import { app } from './app.ts';
+app.listen(3000);
+```
+
+Repite el cobro, cambia el monto y simula un **doble clic** (dos peticiones a la vez):
+
+```bash
+cobrar() { curl -s -w '  -> %{http_code}\n' -X POST localhost:3000/cobros -H 'Content-Type: application/json' -H "Idempotency-Key: $1" -d "{\"pedidoId\":7,\"monto\":$2}"; }
+node --import tsx src/server.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+cobrar abc 45000
+cobrar abc 45000
+cobrar abc 99000
+cobrar doble-clic 30000 > a.txt & A=$!
+cobrar doble-clic 30000 > b.txt & B=$!
+wait $A $B
+sort a.txt b.txt
+curl -s localhost:3000/cobros; echo
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 ```
 
 ```salida
-1er intento: {"id":"CHG-50799c","monto":45000,"estado":"APROBADO","repetido":false}
-2do intento (misma clave): {"id":"CHG-50799c","monto":45000,"estado":"APROBADO","repetido":true}
-cobros reales en el sistema: 1
+{"id":"AP-1","pedidoId":7,"monto":45000}  -> 201
+{"id":"AP-1","pedidoId":7,"monto":45000}  -> 200
+{"error":"clave usada con otros datos"}  -> 422
+{"id":"AP-2","pedidoId":7,"monto":30000}  -> 200
+{"id":"AP-2","pedidoId":7,"monto":30000}  -> 201
+{"total":2}
 ```
 
 #### Comprueba que funciona
 
-Las dos peticiones devolvieron el **mismo** `id` (`CHG-50799c`), la segunda marcada `repetido: true`, y en el sistema quedó **un solo** cobro. El doble clic ya no cobra dos veces. En producción esa clave se guarda en la base de datos, no en memoria, para que funcione aunque el servidor se reinicie.
+Los dos del doble clic muestran el mismo `AP-2` (uno `201` y otro `200`) y el total es `2`, no `3`. Mueve `vistas.set` después del `await` y repite: aparecerán dos cobros.
 
 ### Tema 2: Webhooks firmados · Integración · 45 min
 
 #### Explicación
 
-AuroraPay no te hace esperar en línea a que el banco apruebe: te avisa después con un **webhook**, una petición HTTP que la pasarela manda a tu servidor cuando el cobro cambia de estado. El peligro es que cualquiera podría mandar a tu URL un webhook falso diciendo "cobro aprobado".
+Un **webhook** es una petición que la pasarela hace a **tu** servidor para avisarte del resultado. Cualquiera en internet puede imitarla.
 
-Por eso la pasarela **firma** cada webhook con un secreto compartido (HMAC-SHA256) y manda la firma en una cabecera. Tú recalculas la firma sobre el cuerpo recibido y la comparas: si no coincide, el webhook es falso y lo rechazas. La comparación se hace con `timingSafeEqual` para no filtrar información por el tiempo de respuesta.
+Por eso viene firmada con **HMAC**: un resumen del cuerpo calculado con un secreto que solo ustedes dos conocen. Tú lo recalculas y comparas.
+
+La hora va dentro de la firma, para rechazar avisos viejos reenviados. Se firma el texto **exacto** recibido: en Express se obtiene con `express.raw`.
 
 #### Ejemplos
 
-Solo pasa el webhook cuya firma coincide:
-
-```mermaid
-flowchart LR
-  A["AuroraPay firma el evento"] -->|cuerpo + firma| T["Tu servidor"]
-  T --> V{"¿firma coincide?"}
-  V -->|sí| OK["procesa el cobro"]
-  V -->|no| X["rechaza (falso)"]
+```animacion
+sav06-webhook
 ```
 
+`aurora/src/firma.ts`
+
 ```ts
-function verificar(cuerpo, firma) {
-  const esperada = crypto.createHmac('sha256', SECRETO).update(cuerpo).digest('hex');
-  return crypto.timingSafeEqual(Buffer.from(firma), Buffer.from(esperada));
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+export const firmar = (cuerpo: string, secreto: string, t: number) =>
+  `t=${t},v1=${createHmac('sha256', secreto).update(`${t}.${cuerpo}`).digest('hex')}`;
+
+export function verificar(cuerpo: string, firma: string, secreto: string, ahora = Date.now()) {
+  const m = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(firma);
+  if (!m) return 'firma mal formada';
+  if (Math.abs(ahora - Number(m[1])) > 5 * 60_000) return 'aviso demasiado viejo';
+  const esperada = Buffer.from(firmar(cuerpo, secreto, Number(m[1])));
+  const recibida = Buffer.from(firma);
+  // Comparación en tiempo constante: no delata cuántos caracteres acertaste.
+  return esperada.length === recibida.length && timingSafeEqual(esperada, recibida) ? 'ok' : 'firma no coincide';
 }
 ```
 
+`aurora/src/probar-firma.ts`
+
+```ts
+import { firmar, verificar } from './firma.ts';
+
+const secreto = 'secreto-compartido-solo-de-prueba';
+const cuerpo = '{"evento":"cobro.aprobado","id":"AP-1","monto":45000}';
+const firma = firmar(cuerpo, secreto, Date.now());
+
+console.log('original:   ', verificar(cuerpo, firma, secreto));
+console.log('alterado:   ', verificar(cuerpo.replace('45000', '1'), firma, secreto));
+console.log('otro secreto:', verificar(cuerpo, firma, 'adivinado'));
+console.log('reenviado una hora después:', verificar(cuerpo, firma, secreto, Date.now() + 3_600_000));
+```
+
+```bash
+npx tsx src/probar-firma.ts
+```
+
 ```salida
-webhook legítimo -> aceptado: true
-webhook falsificado -> aceptado: false
+original:    ok
+alterado:    firma no coincide
+otro secreto: firma no coincide
+reenviado una hora después: aviso demasiado viejo
 ```
 
 #### Comprueba que funciona
 
-El webhook con la firma correcta pasó (`true`); el mismo evento con un solo carácter cambiado en la firma fue rechazado (`false`). Sin el secreto de AuroraPay, nadie puede falsificar un aviso de "cobro aprobado". El secreto vive en una variable de entorno, como aprendiste en el Módulo 3.
+Solo el primero da `ok`. En producción guarda además el id del evento procesado: la pasarela puede reenviar el mismo aviso dentro de los cinco minutos.
 
 ### Tema 3: Conciliación · Integración · 40 min
 
 #### Explicación
 
-Aunque hagas todo bien, tus registros y los de la pasarela pueden quedar distintos: un reembolso que la pasarela procesó y tú no registraste, o un cobro que se aprobó y tu webhook se perdió. La **conciliación** es el proceso de comparar, cada día, tu lista de cobros con el reporte de la pasarela y sacar las **diferencias** para revisarlas. Es la red de seguridad que atrapa lo que se escapó.
+Aun con todo lo anterior, tus registros y los de la pasarela pueden separarse: un aviso perdido o un error tuyo.
+
+**Conciliar** es comparar ambos reportes, por identificador y monto, de forma periódica. Hay cuatro resultados: cuadran, monto distinto, solo tuyos y solo de la pasarela.
+
+El último es el más urgente: al cliente le cobraron y tu sistema no lo sabe. Las diferencias se revisan, no se corrigen a ciegas.
 
 #### Ejemplos
 
-Cruzas ambas listas por referencia y reportas lo que no cuadra:
-
-```mermaid
-flowchart LR
-  N["Nuestros cobros"] --> X["Conciliador"]
-  P["Reporte de AuroraPay"] --> X
-  X --> D["Diferencias a revisar"]
+```animacion
+sav06-conciliacion
 ```
 
+`aurora/src/conciliar.ts`
+
 ```ts
-const mapa = new Map(pasarela.map(p => [p.ref, p]));
-const diferencias = nuestros
-  .filter(n => mapa.get(n.ref).estado !== n.estado)
-  .map(n => ({ ref: n.ref, nosotros: n.estado, pasarela: mapa.get(n.ref).estado }));
+type Cobro = { id: string; monto: number };
+
+export function conciliar(nuestros: Cobro[], pasarela: Cobro[]) {
+  const suyos = new Map(pasarela.map((c) => [c.id, c.monto]));
+  const nuestrosIds = new Set(nuestros.map((c) => c.id));
+  return {
+    cuadran: nuestros.filter((c) => suyos.get(c.id) === c.monto).map((c) => c.id),
+    montoDistinto: nuestros.filter((c) => suyos.has(c.id) && suyos.get(c.id) !== c.monto).map((c) => c.id),
+    soloNuestros: nuestros.filter((c) => !suyos.has(c.id)).map((c) => c.id),
+    soloPasarela: pasarela.filter((c) => !nuestrosIds.has(c.id)).map((c) => c.id),
+  };
+}
+
+const nuestros = [{ id: 'AP-1', monto: 45000 }, { id: 'AP-2', monto: 30000 }, { id: 'AP-3', monto: 700000 }];
+const reporte = [{ id: 'AP-1', monto: 45000 }, { id: 'AP-2', monto: 3000 }, { id: 'AP-4', monto: 12000 }];
+for (const [grupo, ids] of Object.entries(conciliar(nuestros, reporte))) console.log(`${grupo}: ${ids.join(', ')}`);
+```
+
+```bash
+npx tsx src/conciliar.ts
 ```
 
 ```salida
-diferencias a revisar: [{"ref":"CHG-2","nosotros":"APROBADO","pasarela":"REEMBOLSADO"},{"ref":"CHG-3","nosotros":"PENDIENTE","pasarela":"APROBADO"}]
+cuadran: AP-1
+montoDistinto: AP-2
+soloNuestros: AP-3
+soloPasarela: AP-4
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
 ```
 
 #### Comprueba que funciona
 
-El conciliador encontró dos diferencias reales: un cobro que la pasarela reembolsó y nosotros seguíamos dando por aprobado (`CHG-2`), y uno que se aprobó sin que nos llegara el webhook (`CHG-3`). Esas dos filas son exactamente las que un humano o un proceso debe corregir. Sin conciliación, ese dinero quedaría mal contado.
-
-## Qué sigue
-
-En el **Módulo 7** aseguras todo esto con **pruebas automáticas**: tests que verifican que la idempotencia, la firma de webhooks y la conciliación siguen funcionando cada vez que cambias el código.
+Un identificador en cada grupo. Los montos son enteros en pesos: nunca guardes dinero con decimales de coma flotante.
 
 ## Autoevaluación del capítulo
 
@@ -149,3 +319,7 @@ pista: Sin el secreto, la firma no cuadra.
 paso: Se recalcula la firma del cuerpo y se compara.
 paso: Una firma alterada no coincide y el webhook se rechaza.
 ```
+
+## Qué sigue
+
+En el [Módulo 7](/curso/stack-aurora/7) conviertes estas comprobaciones manuales en pruebas que corren solas.

@@ -1,17 +1,87 @@
 # Módulo 4: Microservicios y sistemas distribuidos
 
-**Vienes de:** [Módulo 3: Seguridad e identidad](/curso/stack-aurora/3).
-
 **Sigues con:** [Módulo 5: Eventos y tiempo real](/curso/stack-aurora/5).
 
-Hasta ahora tenías **un** servicio. Un sistema real se parte en **microservicios** por dominio (usuarios, pedidos, pagos) que se despliegan por separado y se hablan por la red. Eso trae un problema nuevo: la red falla. Aquí aprendes a dividir por dominio, a comunicar servicios y a hacerlo **resiliente**, y a aislar sistemas externos con una capa anticorrupción.
+Aurora se divide en servicios por **dominio** (usuarios, pedidos). Cada uno es un programa aparte, con sus propios datos. Ganas independencia y heredas un problema nuevo: la red falla.
 
-**Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1). Para las pruebas levantamos varios servicios Express en puertos distintos.
+**Necesitas:** el [Módulo 1](/curso/stack-aurora/1).
 
-**Al terminar podrás:**
-- Separar el sistema en servicios por dominio y comunicarlos por HTTP.
-- Hacer las llamadas resilientes con reintentos y concurrencia limitada.
-- Aislar un sistema externo con una capa anticorrupción (ACL).
+**Al terminar este módulo podrás:**
+- Comunicar dos servicios y sobrevivir a que uno caiga.
+- Reintentar y limitar llamadas sin empeorar la avería.
+- Aislar tu código del formato de un proveedor externo.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m04 && cd ~/labs/stack-aurora/aurora/m04
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m04",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0",
+    "axios": "1.23.0",
+    "axios-retry": "4.5.0",
+    "p-map": "7.1.2"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5",
+    "@types/express": "5.0.6"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z/-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/express@5.0.6
+@types/node@22.20.5
+axios-retry@4.5.0
+axios@1.23.0
+express@5.3.0
+p-map@7.1.2
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,111 +89,228 @@ Hasta ahora tenías **un** servicio. Un sistema real se parte en **microservicio
 
 #### Explicación
 
-Cada microservicio es dueño de **un dominio** y de sus datos: el servicio de usuarios sabe de usuarios, el de pedidos sabe de pedidos. Cuando el servicio de pedidos necesita el nombre del cliente, no entra a la base de datos de usuarios: le hace una **petición HTTP** al servicio de usuarios. Así cada equipo cambia y despliega su servicio sin romper a los demás, siempre que respeten el contrato de la API.
+Un servicio es **dueño** de sus datos: pedidos no lee la base de usuarios, le pregunta por HTTP. Así usuarios puede cambiar su base sin romper a nadie.
+
+Pedidos guarda solo `usuarioId` y pide el nombre cuando lo necesita. Siempre con **tiempo límite**: sin él, un servicio lento deja colgado al que lo llama.
+
+Si usuarios no responde, pedidos entrega lo que sabe y avisa. Eso es **degradar** en lugar de caer.
 
 #### Ejemplos
 
-Pedidos pide a usuarios los datos que no le pertenecen:
-
-```mermaid
-flowchart LR
-  C["Cliente"] -->|GET /pedidos/P-001| P["Servicio Pedidos :4101"]
-  P -->|GET /usuarios/u-1| U["Servicio Usuarios :4100"]
-  U -->|nombre| P
-  P -->|pedido + cliente| C
+```animacion
+sav04-dominios
 ```
 
+`aurora/src/usuarios.ts`
+
 ```ts
-// dentro del servicio de pedidos:
-app.get('/pedidos/:id', async (req, res) => {
-  const { data: usuario } = await axios.get('http://localhost:4100/usuarios/u-1');
-  res.json({ pedido: req.params.id, total: 45000, cliente: usuario.nombre });
+import express from 'express';
+
+const app = express();
+const usuarios: Record<string, { id: string; nombre: string }> = { u1: { id: 'u1', nombre: 'Ana' } };
+let fallos = 0;
+
+app.get('/usuarios/:id', (req, res) => {
+  const u = usuarios[req.params.id];
+  if (!u) return void res.status(404).json({ error: 'usuario no existe' });
+  res.json(u);
 });
+
+// Falla dos veces de cada tres, como un servicio saturado.
+app.get('/inestable', (_req, res) => {
+  if (++fallos % 3 !== 0) return void res.status(503).json({ error: 'saturado' });
+  res.json({ ok: true, intento: fallos });
+});
+
+app.listen(3001, () => console.log('usuarios en 3001'));
+```
+
+`aurora/src/pedidos.ts`
+
+```ts
+import express from 'express';
+import axios from 'axios';
+
+const app = express();
+const pedidos = [{ id: 1, usuarioId: 'u1', total: 45000 }];
+const usuarios = axios.create({ baseURL: process.env.USUARIOS_URL ?? 'http://localhost:3001', timeout: 1000 });
+
+app.get('/pedidos/:id', async (req, res) => {
+  const pedido = pedidos.find((p) => p.id === Number(req.params.id));
+  if (!pedido) return void res.status(404).json({ error: 'pedido no encontrado' });
+  try {
+    const { data } = await usuarios.get(`/usuarios/${pedido.usuarioId}`);
+    res.json({ ...pedido, cliente: data.nombre });
+  } catch {
+    res.status(200).json({ ...pedido, cliente: null, aviso: 'usuarios no disponible' });
+  }
+});
+
+app.listen(3000, () => console.log('pedidos en 3000'));
+```
+
+Levanta los dos, consulta un pedido, apaga usuarios y vuelve a consultar:
+
+```bash
+node --import tsx src/usuarios.ts > usuarios.log 2>&1 &
+USU=$!
+node --import tsx src/pedidos.ts > pedidos.log 2>&1 &
+PED=$!
+sleep 2
+curl -s localhost:3000/pedidos/1; echo
+kill $USU; wait $USU 2>/dev/null
+echo "-- usuarios apagado --"
+curl -s localhost:3000/pedidos/1; echo
+kill $PED; wait $PED 2>/dev/null
 ```
 
 ```salida
-RESPUESTA pedidos (con datos de usuarios): {"pedido":"P-001","total":45000,"cliente":"Ana"}
+{"id":1,"usuarioId":"u1","total":45000,"cliente":"Ana"}
+-- usuarios apagado --
+{"id":1,"usuarioId":"u1","total":45000,"cliente":null,"aviso":"usuarios no disponible"}
 ```
 
 #### Comprueba que funciona
 
-La respuesta del servicio de pedidos incluye `cliente: "Ana"`, un dato que vino del servicio de usuarios por HTTP. Pedidos nunca tocó la base de datos de usuarios: solo consumió su API. Si usuarios cambia su almacenamiento, pedidos no se entera mientras el contrato siga igual.
+La primera respuesta trae `"cliente":"Ana"`; la segunda, `null` y un aviso, pero sigue siendo una respuesta correcta.
 
 ### Tema 2: Resiliencia: reintentos y concurrencia · Integración · 45 min
 
 #### Explicación
 
-En la red, una llamada puede fallar por un corte momentáneo aunque el servicio esté sano. Dos herramientas lo manejan: **reintentos** (volver a intentar los errores transitorios, como un `503`, con una espera entre intentos) y **concurrencia limitada** (cuando procesas muchas llamadas, no lanzarlas todas a la vez para no saturar al otro servicio). Con `axios-retry` defines la política de reintentos; con `p-map` limitas cuántas tareas corren en paralelo.
+Muchos fallos duran un instante. **Reintentar** los esconde, pero con reglas: pocas veces y esperando cada vez más, para no rematar a un servicio saturado.
+
+Solo se reintentan solas las operaciones **idempotentes** (repetirlas no cambia el resultado), como `GET`. `axios-retry` respeta eso por defecto y no repite un `POST`.
+
+`p-map` procesa una lista sin lanzar todo a la vez: `concurrency` fija cuántas van en paralelo.
 
 #### Ejemplos
 
-El cliente reintenta los fallos transitorios; el pool limita la concurrencia:
-
-```mermaid
-flowchart LR
-  A["Llamada"] --> B{"¿503?"}
-  B -->|sí, reintenta| A
-  B -->|200| C["éxito"]
+```animacion
+sav04-reintentos
 ```
+
+`aurora/src/reintentos.ts`
 
 ```ts
+import axios from 'axios';
 import axiosRetry from 'axios-retry';
-axiosRetry(cliente, { retries: 3, retryDelay: () => 50, retryCondition: (e) => e.response?.status === 503 });
+import pMap from 'p-map';
 
-// procesar 6 tareas, máximo 2 a la vez
-await pMap(tareas, async (n) => { /* ... */ }, { concurrency: 2 });
+const api = axios.create({ baseURL: 'http://localhost:3001', timeout: 1000 });
+axiosRetry(api, {
+  retries: 3,
+  retryDelay: (n) => n * 100, // 100 ms, 200 ms, 300 ms
+  onRetry: (n, error) => console.log(`reintento ${n} tras ${error.response?.status}`),
+});
+
+const { data } = await api.get('/inestable');
+console.log('respondió en el intento', data.intento);
+
+let enVuelo = 0;
+let maximo = 0;
+await pMap(
+  Array.from({ length: 10 }, (_, i) => i),
+  async () => {
+    maximo = Math.max(maximo, ++enVuelo);
+    await new Promise((r) => setTimeout(r, 50));
+    enVuelo--;
+  },
+  { concurrency: 3 },
+);
+console.log('10 tareas, máximo a la vez:', maximo);
 ```
 
-Con un endpoint que falla las dos primeras veces y responde en la tercera:
+```bash
+node --import tsx src/usuarios.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+npx tsx src/reintentos.ts
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
+```
 
 ```salida
-RESILIENCIA: respondió {"ok":true,"enIntento":3} -> tras 3 intentos
-CONCURRENCIA: 6 tareas con límite 2 -> máximo simultáneas = 2
+reintento 1 tras 503
+reintento 2 tras 503
+respondió en el intento 3
+10 tareas, máximo a la vez: 3
 ```
 
 #### Comprueba que funciona
 
-La llamada no falló pese a los dos `503`: `axios-retry` reintentó hasta que el endpoint respondió al tercer intento. Y con `p-map` las 6 tareas nunca pasaron de 2 en paralelo: justo lo que protege a un servicio de recibir una avalancha de peticiones.
+Verás dos reintentos y éxito al tercero. Pon `retries: 1` y repite: la petición termina en error 503. Arranca siempre de cero el servidor, porque cuenta los fallos.
 
 ### Tema 3: Capa anticorrupción (ACL) · Integración · 40 min
 
 #### Explicación
 
-Los sistemas externos (un ERP, una pasarela de pago) hablan en su propio formato, a veces raro: montos en centavos, estados como números. Si dejas que ese formato se filtre por todo tu código, cualquier cambio suyo te rompe en mil sitios. La **capa anticorrupción (ACL)** es un adaptador único que traduce el modelo externo a tu modelo interno limpio. El resto del sistema solo conoce tu modelo; si el externo cambia, solo tocas el adaptador.
+Un proveedor usa sus propios nombres (`amt`, `st: 'APR'`). Si se esparcen por tu código, cada cambio suyo te obliga a tocar todo.
+
+Una **capa anticorrupción** es un único traductor entre su formato y el tuyo. También es una aduana: comprueba moneda, monto y estado, y lanza un error claro ante lo que no conoce.
+
+No adivines: un estado nuevo tratado como aprobado regala mercancía.
 
 #### Ejemplos
 
-Todo lo externo pasa por un único traductor:
-
-```mermaid
-flowchart LR
-  EXT["Sistema externo (formato raro)"] --> ACL["Adaptador ACL"]
-  ACL --> INT["Modelo interno limpio"]
+```animacion
+sav04-acl
 ```
 
+`aurora/src/acl.ts`
+
 ```ts
-function adaptarPagoExterno(ext) {
-  const mapaEstado = { '1': 'PAGADO', '0': 'PENDIENTE', '-1': 'RECHAZADO' };
-  return {
-    referencia: ext.txn_id,
-    monto: Number(ext.amt) / 100,     // viene en centavos
-    estado: mapaEstado[String(ext.st)] ?? 'DESCONOCIDO',
-  };
+// Capa anticorrupción: el único archivo que conoce el formato del proveedor.
+export type PagoProveedor = { txn_id: string; amt: string; cur: string; st: 'APR' | 'DEC' | 'PND' };
+export type Pago = { id: string; montoCop: number; estado: 'aprobado' | 'rechazado' | 'pendiente' };
+
+const estados = { APR: 'aprobado', DEC: 'rechazado', PND: 'pendiente' } as const;
+
+export function traducir(p: PagoProveedor): Pago {
+  if (p.cur !== 'COP') throw new Error(`moneda no soportada: ${p.cur}`);
+  const monto = Number(p.amt);
+  if (!Number.isInteger(monto) || monto <= 0) throw new Error(`monto inválido: ${p.amt}`);
+  const estado = estados[p.st];
+  if (!estado) throw new Error(`estado desconocido: ${p.st}`);
+  return { id: p.txn_id, montoCop: monto, estado };
 }
 ```
 
+`aurora/src/usar-acl.ts`
+
+```ts
+import { traducir } from './acl.ts';
+
+console.log(JSON.stringify(traducir({ txn_id: 'AP-9', amt: '45000', cur: 'COP', st: 'APR' })));
+for (const malo of [{ st: 'REV' }, { amt: '45,000' }]) {
+  try {
+    traducir({ txn_id: 'AP-10', amt: '45000', cur: 'COP', st: 'APR', ...(malo as object) });
+  } catch (e) {
+    console.log('error:', (e as Error).message);
+  }
+}
+```
+
+```bash
+npx tsx src/usar-acl.ts
+```
+
 ```salida
-EXTERNO: {"txn_id":"TX-77","amt":"7800000","st":1}
-INTERNO (tras ACL): {"referencia":"TX-77","monto":78000,"estado":"PAGADO"}
+{"id":"AP-9","montoCop":45000,"estado":"aprobado"}
+error: estado desconocido: REV
+error: monto inválido: 45,000
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
 ```
 
 #### Comprueba que funciona
 
-El pago externo venía con `amt` en centavos (`7800000`) y `st` numérico (`1`); el ACL lo entrega como `monto: 78000` y `estado: "PAGADO"`, el modelo que entiende el resto del sistema. El día que el proveedor cambie `st` por texto, solo editas `adaptarPagoExterno`, no cien archivos.
-
-## Qué sigue
-
-En el **Módulo 5** sumas comunicación **asíncrona**: eventos con Kafka y tiempo real con WebSockets, para que los servicios reaccionen sin bloquearse esperándose unos a otros.
+Un pago traducido y dos errores. Si mañana el proveedor cambia `amt` por `amount`, solo editas `acl.ts`.
 
 ## Autoevaluación del capítulo
 
@@ -146,3 +333,7 @@ pista: El límite de concurrencia lo marca el número.
 paso: p-map lanza tareas pero no más del límite simultáneas.
 paso: Con concurrency 2, nunca hay más de 2 a la vez.
 ```
+
+## Qué sigue
+
+En el [Módulo 5](/curso/stack-aurora/5) los servicios dejan de llamarse uno a uno y pasan a publicar **eventos**.

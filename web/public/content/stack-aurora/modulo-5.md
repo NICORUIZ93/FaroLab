@@ -1,17 +1,83 @@
 # Módulo 5: Eventos y tiempo real
 
-**Vienes de:** [Módulo 4: Microservicios y sistemas distribuidos](/curso/stack-aurora/4).
+**Sigues con:** [Módulo 6: Pasarelas de pago](/curso/stack-aurora/6).
 
-**Sigues con:** [Módulo 6: Pasarelas de pago (AuroraPay)](/curso/stack-aurora/6).
+Cuando un pedido se paga hay que facturar, enviar y avisar. Si pedidos llama a cada servicio, queda atado a todos. Con **eventos** solo anuncia lo que pasó.
 
-Las llamadas HTTP del módulo anterior son **síncronas**: pedidos espera a que usuarios responda. Pero cuando un pago se confirma, varias cosas deben pasar a la vez (facturar, notificar, actualizar stock) sin que el servicio de pagos espere a todas. Para eso sirven los **eventos**: un servicio publica "pasó esto" y otros reaccionan por su cuenta. Y para empujar cambios al cliente al instante, usas **WebSockets**.
+**Necesitas:** Docker y el [Módulo 4](/curso/stack-aurora/4).
 
-**Necesitas:** los [microservicios del Módulo 4](/curso/stack-aurora/4).
+**Al terminar este módulo podrás:**
+- Separar quien produce un hecho de quienes reaccionan.
+- Publicar y consumir eventos en Kafka.
+- Enviar cambios al cliente en vivo con WebSockets.
 
-**Al terminar podrás:**
-- Desacoplar servicios publicando y reaccionando a eventos.
-- Entender Kafka: topics, productores, consumidores y grupos.
-- Empujar actualizaciones al cliente en tiempo real con WebSockets.
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m05 && cd ~/labs/stack-aurora/aurora/m05
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m05",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "kafkajs": "2.2.4",
+    "socket.io": "4.8.4",
+    "socket.io-client": "4.8.4"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z./-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/node@22.20.5
+kafkajs@2.2.4
+socket.io-client@4.8.4
+socket.io@4.8.4
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,110 +85,234 @@ Las llamadas HTTP del módulo anterior son **síncronas**: pedidos espera a que 
 
 #### Explicación
 
-En vez de que el servicio de pagos llame uno por uno a facturación, notificaciones y stock (y espere a cada uno), **publica un evento**: `pedido.pagado`. Los demás servicios están **suscritos** y reaccionan cuando quieren. El productor no sabe ni le importa quién escucha; añadir un consumidor nuevo no toca al productor. Eso es desacoplar: cada servicio evoluciona solo, y una caída en notificaciones no frena el cobro.
+Un **evento** es un hecho ya ocurrido, nombrado en pasado: `pedido.pagado`. Quien lo publica no sabe quién escucha.
+
+Añadir un consumidor nuevo no toca al productor. Ese es el beneficio. El precio es que ya no ves la secuencia completa en un solo sitio.
+
+`EventEmitter` enseña la idea **dentro de un proceso**: si el programa muere, el evento se pierde. Entre servicios se usa un intermediario que lo guarda, como Kafka.
 
 #### Ejemplos
 
-Un evento, varios consumidores que reaccionan independientes:
-
-```mermaid
-flowchart LR
-  P["Pagos publica 'pedido.pagado'"] --> B(("bus de eventos"))
-  B --> F["Facturación"]
-  B --> N["Notificaciones"]
+```animacion
+sav05-eventos
 ```
 
-```ts
-// pagos publica el evento (no sabe quién lo escucha)
-bus.emit('pedido.pagado', { pedido: 'P-001', cliente: 'Ana', total: 45000 });
+`aurora/src/bus.ts`
 
-// cada consumidor reacciona por su cuenta
-bus.on('pedido.pagado', (e) => emitirFactura(e.pedido, e.total));
-bus.on('pedido.pagado', (e) => avisarCliente(e.cliente));
+```ts
+import { EventEmitter } from 'node:events';
+
+const bus = new EventEmitter();
+type PedidoPagado = { pedidoId: number; total: number };
+
+// Cada consumidor se apunta por su cuenta. El productor no los conoce.
+bus.on('pedido.pagado', (e: PedidoPagado) => console.log('facturación: factura del pedido', e.pedidoId));
+bus.on('pedido.pagado', (e: PedidoPagado) => console.log('envíos: preparar pedido', e.pedidoId));
+
+console.log('pedidos: publico pedido.pagado');
+bus.emit('pedido.pagado', { pedidoId: 7, total: 45000 });
+console.log('oyentes:', bus.listenerCount('pedido.pagado'));
+```
+
+```bash
+npx tsx src/bus.ts
 ```
 
 ```salida
-[facturacion] emite factura para P-001 $45000
-[notificaciones] avisa al cliente Ana
+pedidos: publico pedido.pagado
+facturación: factura del pedido 7
+envíos: preparar pedido 7
+oyentes: 2
 ```
 
 #### Comprueba que funciona
 
-Un solo `emit` disparó dos reacciones independientes. Si mañana agregas un consumidor de "stock", lo suscribes al mismo evento y el servicio de pagos no cambia ni una línea. Ese es el valor de los eventos frente a las llamadas directas.
+Reaccionan dos consumidores. Añade un tercer `bus.on` para "avisos": funciona sin tocar la línea del `emit`.
 
 ### Tema 2: Kafka: topics y grupos de consumidores · Integración · 45 min
 
 #### Explicación
 
-En producción, ese "bus" es **Apache Kafka**: un sistema que guarda los eventos de forma duradera en **topics** (colas con nombre, como `pedido.pagado`). Un **productor** escribe en el topic; uno o varios **consumidores** leen. Los consumidores se agrupan en **grupos**: dentro de un grupo, cada evento lo procesa solo una instancia (reparto de carga); grupos distintos reciben todos los eventos (facturación y notificaciones son grupos distintos). Kafka guarda la posición leída (*offset*), así un consumidor que se cae retoma donde quedó. Con `kafkajs`:
+**Kafka** guarda los eventos en un **topic**, dividido en **particiones**. El orden se garantiza dentro de una partición, y los mensajes con la misma clave caen en la misma.
 
-```ts
-const productor = kafka.producer();
-await productor.send({ topic: 'pedido.pagado', messages: [{ value: JSON.stringify(evento) }] });
+Un **grupo de consumidores** se reparte el trabajo: cada evento lo procesa un solo miembro. Grupos distintos reciben **todos** los eventos, cada uno a su ritmo.
 
-const consumidor = kafka.consumer({ groupId: 'facturacion' });
-await consumidor.subscribe({ topic: 'pedido.pagado' });
-await consumidor.run({ eachMessage: async ({ message }) => emitirFactura(JSON.parse(message.value)) });
-```
-
-Kafka necesita un broker corriendo (un servidor aparte), así que aquí no lo levantamos. El patrón productor→consumidores es exactamente el que ejecutaste en el Tema 1; Kafka le añade durabilidad, offsets y grupos de consumidores.
+Aquí usamos Redpanda, que habla el mismo protocolo que Kafka y arranca más rápido.
 
 #### Ejemplos
 
-El topic desacopla en el tiempo: el productor escribe, los grupos leen a su ritmo:
-
-```mermaid
-flowchart LR
-  P["Productor"] --> T["Topic: pedido.pagado"]
-  T --> G1["Grupo facturación"]
-  T --> G2["Grupo notificaciones"]
+```animacion
+sav05-kafka
 ```
 
-A diferencia del `EventEmitter` del Tema 1 (que vive en un proceso y se pierde al reiniciar), un topic de Kafka persiste los eventos: un consumidor nuevo puede leer desde el principio, y uno caído retoma por su *offset* sin perder nada.
+Arranca el intermediario y espera a que responda:
+
+```bash
+docker rm -f aurora-kafka > /dev/null 2>&1
+docker run -d --name aurora-kafka -p 9092:9092 redpandadata/redpanda:v26.3.1 redpanda start --mode dev-container --smp 1 --advertise-kafka-addr localhost:9092 > /dev/null
+until docker exec aurora-kafka rpk cluster health 2>/dev/null | grep -q "Healthy:.*true"; do sleep 1; done
+echo "broker listo"
+```
+
+```salida
+broker listo
+```
+
+`aurora/src/kafka.ts`
+
+```ts
+import { Kafka, logLevel } from 'kafkajs';
+export const kafka = new Kafka({ clientId: 'aurora', brokers: ['localhost:9092'], logLevel: logLevel.NOTHING });
+```
+
+`aurora/src/producir.ts`
+
+```ts
+import { kafka } from './kafka.ts';
+
+const admin = kafka.admin();
+await admin.connect();
+await admin.createTopics({ topics: [{ topic: 'pedidos', numPartitions: 2 }], waitForLeaders: true });
+await admin.disconnect();
+
+const productor = kafka.producer();
+await productor.connect();
+// Misma clave (el pedido) -> misma partición -> se conserva el orden.
+await productor.send({ topic: 'pedidos', messages: [
+  { key: '7', value: 'creado' }, { key: '8', value: 'creado' },
+  { key: '7', value: 'pagado' }, { key: '7', value: 'enviado' },
+] });
+console.log('4 eventos publicados');
+await productor.disconnect();
+```
+
+`aurora/src/consumir.ts`
+
+```ts
+import { kafka } from './kafka.ts';
+
+const grupo = process.argv[2];
+const consumidor = kafka.consumer({ groupId: grupo });
+await consumidor.connect();
+await consumidor.subscribe({ topic: 'pedidos', fromBeginning: true });
+
+const recibidos: { key: string; valor: string; particion: number }[] = [];
+await consumidor.run({
+  eachMessage: async ({ partition, message }) => {
+    recibidos.push({ key: String(message.key), valor: String(message.value), particion: partition });
+  },
+});
+await new Promise((r) => setTimeout(r, 6000));
+console.log(`${grupo}: ${recibidos.length} eventos`);
+const del7 = recibidos.filter((m) => m.key === '7');
+if (del7.length) console.log('  pedido 7:', del7.map((m) => m.valor).join(' -> '), '| particiones usadas:', new Set(del7.map((m) => m.particion)).size);
+await consumidor.disconnect();
+```
+
+```bash
+npx tsx src/producir.ts
+npx tsx src/consumir.ts facturacion
+npx tsx src/consumir.ts envios
+```
+
+```salida
+4 eventos publicados
+facturacion: 4 eventos
+  pedido 7: creado -> pagado -> enviado | particiones usadas: 1
+envios: 4 eventos
+  pedido 7: creado -> pagado -> enviado | particiones usadas: 1
+```
+
+Vuelve a ejecutar un grupo que ya leyó. Kafka recuerda por dónde iba (**offset**):
+
+```bash
+npx tsx src/consumir.ts envios
+docker rm -f aurora-kafka
+```
+
+```salida
+envios: 0 eventos
+aurora-kafka
+```
 
 #### Comprueba que funciona
 
-Si facturación tiene dos instancias en el **mismo** grupo, cada evento lo procesa solo una (no se factura dos veces). Notificaciones, al ser **otro** grupo, recibe igualmente todos los eventos. Esa separación por grupos es lo que el `EventEmitter` simple no da y Kafka sí.
+Los dos grupos reciben 4 eventos. La segunda vez `envios` recibe **0**: ya los había confirmado. Cada consumidor tarda unos segundos porque espera 6 antes de informar.
 
 ### Tema 3: Tiempo real con WebSockets · Integración · 40 min
 
 #### Explicación
 
-HTTP es de ida y vuelta: el cliente pregunta, el servidor responde y se corta. Para seguir un pedido en vivo no sirve preguntar cada segundo. Un **WebSocket** abre un canal permanente de doble vía: el servidor **empuja** actualizaciones al cliente en cuanto ocurren. Con `socket.io`, el cliente se suscribe a un pedido y el servidor le emite cada cambio de estado.
+Con HTTP el cliente pregunta y el servidor contesta. Para seguir un pedido tendría que preguntar una y otra vez.
+
+Un **WebSocket** deja la conexión abierta, así que el servidor **empuja** el cambio cuando ocurre. **Socket.IO** añade reconexión automática y **salas**: grupos de conexiones a los que se envía un mensaje.
+
+Antes de dejar entrar a alguien en una sala, comprueba con su token que el pedido es suyo.
 
 #### Ejemplos
 
-El canal queda abierto y el servidor empuja los cambios:
-
-```mermaid
-flowchart LR
-  C["Cliente"] -->|seguir P-001| S["Servidor WebSocket"]
-  S -->|EN_CAMINO| C
-  S -->|ENTREGADO| C
+```animacion
+sav05-websocket
 ```
 
+Este ejemplo levanta el servidor y dos clientes en el mismo archivo para verlo de una vez. En una aplicación real el cliente vive en el navegador.
+
+`aurora/src/vivo.ts`
+
 ```ts
-server.on('connection', (socket) => {
-  socket.on('seguir', (pedidoId) => {
-    socket.emit('estado', { pedido: pedidoId, estado: 'EN_CAMINO' });
-    // cuando el repartidor avanza, el servidor empuja el nuevo estado
-    socket.emit('estado', { pedido: pedidoId, estado: 'ENTREGADO' });
-  });
+import { createServer } from 'node:http';
+import { Server } from 'socket.io';
+import { io } from 'socket.io-client';
+
+const http = createServer();
+const servidor = new Server(http);
+
+servidor.on('connection', (socket) => {
+  socket.on('seguir', (pedidoId: number) => socket.join(`pedido:${pedidoId}`));
 });
+await new Promise<void>((r) => http.listen(3000, r));
+
+const conectar = (nombre: string, pedidoId: number) =>
+  new Promise<void>((listo) => {
+    const cliente = io('http://localhost:3000', { transports: ['websocket'] });
+    cliente.on('estado', (estado: string) => console.log(`${nombre} recibe: ${estado}`));
+    cliente.on('connect', () => { cliente.emit('seguir', pedidoId); listo(); });
+  });
+
+await conectar('Ana', 7);
+await conectar('Luis', 8);
+await new Promise((r) => setTimeout(r, 200));
+
+for (const estado of ['pagado', 'en camino', 'entregado']) {
+  servidor.to('pedido:7').emit('estado', estado); // solo quienes siguen el 7
+  await new Promise((r) => setTimeout(r, 100));
+}
+console.log('conectados:', servidor.engine.clientsCount);
+process.exit(0);
+```
+
+```bash
+npx tsx src/vivo.ts
 ```
 
 ```salida
-CLIENTE recibe en tiempo real: {"pedido":"P-001","estado":"EN_CAMINO"}
-CLIENTE recibe en tiempo real: {"pedido":"P-001","estado":"ENTREGADO"}
+Ana recibe: pagado
+Ana recibe: en camino
+Ana recibe: entregado
+conectados: 2
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
 ```
 
 #### Comprueba que funciona
 
-El cliente recibió dos actualizaciones sin volver a pedirlas: el servidor las empujó por el canal abierto. Así se sigue un repartidor en un mapa en vivo. Combinado con los eventos del Tema 1, el flujo completo es: Kafka avisa "pedido en camino" → el servicio WebSocket lo empuja a la app del cliente.
-
-## Qué sigue
-
-En el **Módulo 6** integras una **pasarela de pago** (la ficticia AuroraPay): cómo cobrar sin cobrar dos veces (idempotencia), confirmar con webhooks y conciliar, usando el patrón anticorrupción del Módulo 4.
+Luis sigue el pedido 8 y no recibe nada, aunque está conectado. Este ejemplo no comprueba identidades: antes de publicarlo, valida el token del [Módulo 3](/curso/stack-aurora/3) en la conexión.
 
 ## Autoevaluación del capítulo
 
@@ -145,3 +335,7 @@ pista: Canal abierto que el servidor empuja.
 paso: Preguntar por HTTP cada segundo es ineficiente.
 paso: Un WebSocket mantiene el canal y el servidor empuja los estados.
 ```
+
+## Qué sigue
+
+En el [Módulo 6](/curso/stack-aurora/6) llega el dinero: cobros que nunca se repiten, avisos firmados y conciliación.

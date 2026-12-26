@@ -1,17 +1,92 @@
 # Módulo 2: Persistencia NoSQL (MongoDB)
 
-**Vienes de:** [Módulo 1: Backend con Node.js + TypeScript](/curso/stack-aurora/1).
-
 **Sigues con:** [Módulo 3: Seguridad e identidad](/curso/stack-aurora/3).
 
-El servicio del módulo anterior guardaba los pedidos en un arreglo en memoria: al reiniciar, se pierden. Aquí los llevas a **MongoDB**, una base de datos de documentos. Modelas los pedidos con **Mongoose**, los consultas, los agregas para sacar métricas y aprendes a "borrar" sin perder el histórico.
+En el Módulo 1 los pedidos vivían en memoria: al apagar el servidor se perdían. Ahora los guardas en **MongoDB**, una base de datos de documentos, usando **Mongoose** desde TypeScript.
 
-**Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1). Para las pruebas usamos MongoDB en memoria, así que no necesitas instalar nada aún.
+**Necesitas:** Docker en marcha ([curso de Docker](/curso/docker/0)) y el [Módulo 1](/curso/stack-aurora/1).
 
-**Al terminar podrás:**
-- Modelar un documento con Mongoose, con tipos y subdocumentos.
-- Consultar y agregar datos con pipelines.
-- Implementar borrado lógico (soft-delete) para conservar el histórico.
+**Al terminar este módulo podrás:**
+- Definir la forma de un documento y rechazar datos que no la cumplan.
+- Consultar, agrupar y comprobar que la consulta usa un índice.
+- Ocultar registros sin borrarlos.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m02 && cd ~/labs/stack-aurora/aurora/m02
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m02",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mongoose": "9.13.6"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z/-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/node@22.20.5
+mongoose@9.13.6
+tsx@4.23.16
+typescript@5.9.3
+```
+
+Arranca un MongoDB desechable en un contenedor y espera a que responda:
+
+```bash
+docker rm -f aurora-mongo > /dev/null 2>&1
+docker run -d --name aurora-mongo -p 27017:27017 mongo:7.0 > /dev/null
+until docker exec aurora-mongo mongosh --quiet --eval "1" > /dev/null 2>&1; do sleep 1; done
+echo "MongoDB listo"
+```
+
+```salida
+MongoDB listo
+```
 
 ## Aprende construyendo
 
@@ -19,129 +94,233 @@ El servicio del módulo anterior guardaba los pedidos en un arreglo en memoria: 
 
 #### Explicación
 
-MongoDB guarda **documentos** (JSON) en **colecciones**, sin filas ni columnas fijas. **Mongoose** le pone encima un **esquema**: declara qué campos tiene un documento, de qué tipo, y qué valores son válidos. A diferencia de SQL, un documento puede llevar **subdocumentos** embebidos (por ejemplo, los ítems dentro del pedido) sin una tabla aparte. El esquema se compila en un *modelo*, que es con lo que creas y consultas.
+Un **documento** es un objeto tipo JSON y una **colección** es un conjunto de documentos. Los artículos del pedido van **dentro** del pedido (subdocumentos), porque siempre se leen juntos y no cambian después.
+
+MongoDB acepta casi cualquier cosa, así que las reglas las pone el **esquema** de Mongoose: tipos, campos obligatorios, mínimos y valores permitidos. Un **modelo** es la clase que guarda y consulta documentos con ese esquema.
 
 #### Ejemplos
 
-El esquema describe el documento y sus subdocumentos:
-
-```mermaid
-flowchart TD
-  P["Pedido"] --> C["cliente: String"]
-  P --> T["total: Number"]
-  P --> E["estado: enum"]
-  P --> I["items: [subdocumento]"]
-  I --> I1["nombre, precio"]
+```animacion
+sav02-modelo
 ```
+
+`aurora/src/modelo.ts`
 
 ```ts
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema, type InferSchemaType } from 'mongoose';
 
-const PedidoSchema = new Schema({
-  cliente: String,
-  total: Number,
-  estado: { type: String, enum: ['PENDIENTE', 'PAGADO', 'CANCELADO'], default: 'PENDIENTE' },
-  items: [{ nombre: String, precio: Number }],
-}, { timestamps: true });
+const item = new Schema(
+  {
+    sku: { type: String, required: true },
+    cantidad: { type: Number, required: true, min: 1 },
+    precio: { type: Number, required: true, min: 1 },
+  },
+  { _id: false },
+);
 
-const Pedido = mongoose.model('Pedido', PedidoSchema);
+const pedido = new Schema(
+  {
+    cliente: { type: String, required: true, trim: true },
+    estado: { type: String, enum: ['nuevo', 'pagado', 'cancelado'], default: 'nuevo' },
+    items: { type: [item], validate: (v: unknown[]) => v.length > 0 },
+    total: { type: Number, required: true },
+  },
+  { timestamps: true }, // añade createdAt y updatedAt
+);
 
-await Pedido.create({ cliente: 'Ana', total: 45000, estado: 'PAGADO', items: [{ nombre: 'Café', precio: 45000 }] });
+export type PedidoDoc = InferSchemaType<typeof pedido>;
+export const Pedido = mongoose.model('Pedido', pedido);
+export const conectar = () => mongoose.connect(process.env.MONGO_URL ?? 'mongodb://127.0.0.1:27017/aurora');
 ```
 
-Al crear un documento con un `estado` fuera del enum, Mongoose lo rechaza con un error de validación antes de tocar la base de datos.
+`aurora/src/crear.ts`
+
+```ts
+import mongoose from 'mongoose';
+import { Pedido, conectar } from './modelo.ts';
+
+await conectar();
+await Pedido.deleteMany({}); // empezar limpio en cada ejecución
+
+const ana = await Pedido.create({ cliente: '  Ana ', items: [{ sku: 'TEC-01', cantidad: 2, precio: 45000 }], total: 90000 });
+console.log('guardado:', ana.cliente, ana.estado, ana.total);
+
+await Pedido.create([
+  { cliente: 'Ana', estado: 'pagado', items: [{ sku: 'MOU-02', cantidad: 1, precio: 30000 }], total: 30000 },
+  { cliente: 'Luis', estado: 'pagado', items: [{ sku: 'MON-03', cantidad: 1, precio: 700000 }], total: 700000 },
+]);
+
+try {
+  await Pedido.create({ cliente: 'Eva', estado: 'perdido' as any, items: [], total: 0 });
+} catch (e) {
+  const err = e as mongoose.Error.ValidationError;
+  console.log('rechazado por:', Object.keys(err.errors).sort().join(', '));
+}
+
+console.log('documentos:', await Pedido.countDocuments());
+await mongoose.disconnect();
+```
+
+```bash
+npx tsx src/crear.ts
+```
 
 ```salida
-$ npx tsx mongo.ts
-# el documento se guarda con su _id, estado y timestamps (createdAt/updatedAt) automáticos
+guardado: Ana nuevo 90000
+rechazado por: estado, items
+documentos: 3
 ```
 
 #### Comprueba que funciona
 
-Si guardas un pedido con `estado: 'REGALADO'` (fuera del enum), Mongoose lanza `ValidationError` y no escribe nada. El esquema es tu primer filtro de integridad, igual que la validación de contrato del Módulo 1, pero a nivel de datos.
+Hay **3** documentos, no 4: el inválido nunca llegó a la base. Si el comando se queda esperando y falla, el contenedor no está arrancado (`docker ps`).
 
 ### Tema 2: Consultas y pipelines de agregación · Aplicación · 45 min
 
 #### Explicación
 
-Para leer, `find` filtra documentos por sus campos. Pero cuando necesitas **métricas** (cuánto gastó cada cliente, cuántos pedidos por estado) usas un **pipeline de agregación**: una tubería de etapas donde la salida de una es la entrada de la siguiente. Las etapas típicas son `$match` (filtra), `$group` (agrupa y suma) y `$sort` (ordena). Es el equivalente a `GROUP BY` de SQL, pero encadenable.
+`find` devuelve documentos que cumplen un filtro. Para **calcular** sobre muchos (totales por cliente) se usa una **agregación**: una cadena de etapas donde cada una recibe lo que entregó la anterior. `$match` filtra, `$group` junta y suma, `$sort` ordena.
+
+Un **índice** es una lista ordenada que evita leer toda la colección. `explain` muestra cuántos documentos leyó la base para responder.
 
 #### Ejemplos
 
-El pipeline transforma los documentos etapa por etapa:
-
-```mermaid
-flowchart LR
-  D["Pedidos"] --> M["$match estado=PAGADO"]
-  M --> G["$group por cliente + $sum"]
-  G --> S["$sort gastoTotal desc"]
+```animacion
+sav02-agregacion
 ```
+
+`aurora/src/agregar.ts`
 
 ```ts
-// Solo pedidos pagados, con ciertos campos:
-const pagados = await Pedido.find({ estado: 'PAGADO' }).select('cliente total -_id').lean();
+import mongoose from 'mongoose';
+import { Pedido, conectar } from './modelo.ts';
 
-// Gasto total por cliente:
+await conectar();
+
+const pagados = await Pedido.find({ estado: 'pagado' }).sort({ total: -1 }).select('cliente total -_id').lean();
+console.log('pagados:', JSON.stringify(pagados));
+
 const porCliente = await Pedido.aggregate([
-  { $match: { estado: 'PAGADO' } },
-  { $group: { _id: '$cliente', gastoTotal: { $sum: '$total' }, pedidos: { $sum: 1 } } },
-  { $sort: { gastoTotal: -1 } },
+  { $match: { estado: { $ne: 'cancelado' } } },                      // 1. filtrar
+  { $group: { _id: '$cliente', gasto: { $sum: '$total' }, pedidos: { $sum: 1 } } }, // 2. agrupar
+  { $sort: { gasto: -1 } },                                          // 3. ordenar
 ]);
+for (const c of porCliente) console.log(c._id, c.gasto, `(${c.pedidos} pedidos)`);
+
+async function leidos() {
+  const plan = await Pedido.find({ estado: 'pagado' }).sort({ total: -1 }).explain('executionStats');
+  const s = (plan as any).executionStats;
+  return `devueltos: ${s.nReturned} · documentos leídos: ${s.totalDocsExamined}`;
+}
+await Pedido.collection.dropIndexes();
+console.log('sin índice ->', await leidos());
+await Pedido.collection.createIndex({ estado: 1, total: -1 });
+console.log('con índice ->', await leidos());
+await mongoose.disconnect();
 ```
 
-Con tres pedidos (Ana pagó 45000 y 30000; Luis dejó 120000 pendiente):
+```bash
+npx tsx src/agregar.ts
+```
 
 ```salida
-PAGADOS: [{"cliente":"Ana","total":30000},{"cliente":"Ana","total":45000}]
-AGG: [{"_id":"Ana","gastoTotal":75000,"pedidos":2}]
+pagados: [{"cliente":"Luis","total":700000},{"cliente":"Ana","total":30000}]
+Luis 700000 (1 pedidos)
+Ana 120000 (2 pedidos)
+sin índice -> devueltos: 2 · documentos leídos: 3
+con índice -> devueltos: 2 · documentos leídos: 2
 ```
 
 #### Comprueba que funciona
 
-La agregación suma los dos pedidos pagados de Ana (45000 + 30000 = 75000) y cuenta 2, mientras ignora el pendiente de Luis gracias al `$match`. Cambia `$sum: '$total'` por `$avg` y obtendrás el ticket promedio: el mismo pipeline, otra métrica.
+Ana suma `120000` en 2 pedidos. Sin índice MongoDB lee los 3 documentos para devolver 2; con índice lee solo 2. Con millones de documentos esa diferencia es la que se nota.
 
 ### Tema 3: Soft-delete y trazabilidad · Aplicación · 35 min
 
 #### Explicación
 
-Borrar de verdad un pedido pagado es peligroso: pierdes el histórico y la trazabilidad contable. En su lugar se usa **borrado lógico (soft-delete)**: en vez de eliminar el documento, se marca con una fecha `eliminadoEn`. Las consultas normales filtran los marcados, así que "desaparecen" para el usuario, pero siguen en la base de datos para auditoría. Es la práctica estándar en sistemas con pagos.
+Con dinero de por medio, borrar un registro destruye la prueba de lo que pasó. El **borrado lógico** (*soft-delete*) lo deja en la base y anota cuándo y quién lo quitó.
+
+El riesgo es olvidar filtrarlo en alguna consulta. Por eso el filtro se pone en un **hook** `pre`: código que Mongoose ejecuta antes de cada `find` o `count`, sin que tengas que recordarlo.
+
+Ojo: `aggregate` no pasa por este hook; ahí filtras tú.
 
 #### Ejemplos
 
-El documento no se borra; se marca y se filtra:
-
-```mermaid
-flowchart LR
-  R["DELETE /pedidos/:id"] --> U["set eliminadoEn = ahora"]
-  U --> Q["Las consultas filtran eliminadoEn != null"]
+```animacion
+sav02-borrado
 ```
 
-```ts
-const PedidoSchema = new Schema({
-  cliente: String,
-  total: Number,
-  eliminadoEn: { type: Date, default: null },
-});
-// consulta que solo ve los vivos
-PedidoSchema.statics.vivos = function () { return this.find({ eliminadoEn: null }); };
+`aurora/src/borrado.ts`
 
-// "borrar" = marcar
-await Pedido.updateOne({ _id: id }, { eliminadoEn: new Date() });
+```ts
+import mongoose, { Schema } from 'mongoose';
+
+// Plugin reutilizable: en vez de borrar, se marca la fecha.
+export function softDelete(schema: Schema) {
+  schema.add({ borradoEn: { type: Date, default: null }, borradoPor: { type: String, default: null } });
+  // Todo find, findOne y countDocuments ignora lo borrado, salvo que pidas verlo.
+  schema.pre(/^(find|count)/, function (this: mongoose.Query<unknown, unknown>) {
+    if (!this.getOptions().conBorrados) this.where({ borradoEn: null });
+  });
+}
+```
+
+`aurora/src/probar.ts`
+
+```ts
+import mongoose, { Schema } from 'mongoose';
+import { softDelete } from './borrado.ts';
+
+const esquema = new Schema({ cliente: String, total: Number });
+esquema.plugin(softDelete);
+const Factura = mongoose.model('Factura', esquema);
+
+await mongoose.connect('mongodb://127.0.0.1:27017/aurora');
+await Factura.deleteMany({});
+const [f] = await Factura.create([{ cliente: 'Ana', total: 90000 }, { cliente: 'Luis', total: 700000 }]);
+
+await Factura.updateOne({ _id: f._id }, { borradoEn: new Date(), borradoPor: 'soporte@aurora' });
+
+console.log('visibles:', await Factura.countDocuments());
+console.log('buscar la borrada:', await Factura.findById(f._id));
+const todas = await Factura.find().setOptions({ conBorrados: true }).lean<{ borradoPor: string }[]>();
+console.log('con borradas:', todas.length, '· la borró', todas[0].borradoPor);
+
+await mongoose.disconnect();
+```
+
+```bash
+npx tsx src/probar.ts
 ```
 
 ```salida
-ANTES vivos: 2
-DESPUES vivos: 1
-EN DB total (incluye eliminados): 2
+visibles: 1
+buscar la borrada: null
+con borradas: 2 · la borró soporte@aurora
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
+```
+
+Al terminar, apaga la base de datos:
+
+```bash
+docker rm -f aurora-mongo
+```
+
+```salida
+aurora-mongo
 ```
 
 #### Comprueba que funciona
 
-Tras el soft-delete, las consultas de vivos pasan de 2 a 1, pero la base de datos sigue teniendo 2 documentos: el eliminado quedó guardado con su fecha. Puedes reconstruir el histórico completo o restaurar el pedido cuando quieras, algo imposible con un borrado real.
-
-## Qué sigue
-
-En el **Módulo 3** proteges el servicio: autenticación con **JWT**, roles (RBAC) y endurecimiento con Helmet, para que solo quien debe pueda crear o ver pedidos.
+Se ve 1 factura pero existen 2. Quita `esquema.plugin(softDelete)` y repite: las dos volverán a aparecer.
 
 ## Autoevaluación del capítulo
 
@@ -168,3 +347,7 @@ pista: El pipeline con $group.
 paso: find no agrupa ni suma.
 paso: Una agregación con $group suma el total por cliente.
 ```
+
+## Qué sigue
+
+En el [Módulo 3](/curso/stack-aurora/3) decides **quién** puede hacer cada cosa: autenticación y roles.

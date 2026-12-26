@@ -1,17 +1,87 @@
 # Módulo 3: Seguridad e identidad
 
-**Vienes de:** [Módulo 2: Persistencia NoSQL (MongoDB)](/curso/stack-aurora/2).
-
 **Sigues con:** [Módulo 4: Microservicios y sistemas distribuidos](/curso/stack-aurora/4).
 
-Hasta ahora cualquiera podía crear o ver pedidos. Aquí cierras el servicio: **autenticas** quién hace la petición con un token **JWT**, **autorizas** según su rol (RBAC) y **endureces** las cabeceras HTTP con Helmet. Es la diferencia entre un prototipo y un servicio que puede tocar pagos.
+Hasta ahora cualquiera podía crear o leer pedidos. Aquí el servicio aprende a responder dos preguntas: **quién eres** (autenticación) y **qué puedes hacer** (autorización).
 
-**Necesitas:** el [servicio del Módulo 1](/curso/stack-aurora/1) y los [documentos de usuario del Módulo 2](/curso/stack-aurora/2).
+**Necesitas:** el [Módulo 1](/curso/stack-aurora/1). Más a fondo sobre ataques: [curso de ciberseguridad](/curso/ciberseguridad/0).
 
-**Al terminar podrás:**
-- Emitir y verificar tokens JWT con rol y expiración.
-- Autorizar acciones según el rol del usuario (RBAC).
-- Endurecer las cabeceras HTTP y manejar secretos fuera del código.
+**Al terminar este módulo podrás:**
+- Firmar y verificar tokens JWT.
+- Proteger rutas por usuario y por rol.
+- Añadir cabeceras de seguridad y mantener secretos fuera del código.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m03 && cd ~/labs/stack-aurora/aurora/m03
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m03",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "helmet": "9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5",
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z/-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/express@5.0.6
+@types/jsonwebtoken@9.0.10
+@types/node@22.20.5
+express@5.3.0
+helmet@9.0.0
+jsonwebtoken@9.0.3
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,114 +89,270 @@ Hasta ahora cualquiera podía crear o ver pedidos. Aquí cierras el servicio: **
 
 #### Explicación
 
-Un **JWT** (JSON Web Token) es una credencial firmada: el servidor mete datos del usuario (su id, su rol) en un token, lo **firma** con un secreto y se lo entrega al cliente al iniciar sesión. En cada petición, el cliente envía el token; el servidor lo **verifica** con el mismo secreto. Si la firma no cuadra o el token expiró, se rechaza. Nadie puede falsificarlo sin el secreto, y nadie necesita guardar sesiones en el servidor.
+Un **JWT** es un texto en tres partes: cabecera, datos y **firma**. El servidor firma con un secreto; después reconoce sus propios tokens sin guardar sesiones.
+
+Firmado **no** significa cifrado: cualquiera puede leer los datos, así que no metas contraseñas. Lo que no puede hacer sin el secreto es cambiarlos, porque la firma deja de coincidir.
+
+El secreto llega por una variable de entorno: código y secretos nunca viajan juntos.
 
 #### Ejemplos
 
-El token viaja del login a cada petición protegida:
-
-```mermaid
-flowchart LR
-  L["POST /login"] -->|firma JWT| T["token al cliente"]
-  T -->|cada request| V["verify(token, secreto)"]
-  V -->|ok| H["acceso permitido"]
-  V -->|falla| X["401"]
+```animacion
+sav03-jwt
 ```
+
+`aurora/src/tokens.ts`
 
 ```ts
 import jwt from 'jsonwebtoken';
-const SECRETO = process.env.JWT_SECRETO!;
 
-// al iniciar sesión: firmar un token con el rol y una expiración
-const token = jwt.sign({ sub: 'u-123', cliente: 'Ana', rol: 'admin' }, SECRETO, { expiresIn: '1h' });
+export type Sesion = { sub: string; rol: 'cliente' | 'admin' };
 
-// en cada petición: verificar y leer el payload
-const payload = jwt.verify(token, SECRETO);
+function secreto() {
+  const s = process.env.JWT_SECRETO;
+  if (!s || s.length < 32) throw new Error('falta JWT_SECRETO (mínimo 32 caracteres)');
+  return s;
+}
+export const firmar = (s: Sesion, vida: number = 3600) => jwt.sign(s, secreto(), { expiresIn: vida });
+export const verificar = (token: string) => jwt.verify(token, secreto(), { algorithms: ['HS256'] }) as Sesion;
+```
+
+`aurora/src/demo.ts`
+
+```ts
+import jwt from 'jsonwebtoken';
+import { firmar, verificar } from './tokens.ts';
+
+const token = firmar({ sub: 'u-123', rol: 'admin' });
+console.log('partes del token:', token.split('.').length);
+console.log('contenido legible sin secreto:', Buffer.from(token.split('.')[1], 'base64url').toString().slice(0, 28) + '...');
+console.log('válido:', verificar(token).rol);
+
+const falso = jwt.sign({ sub: 'u-123', rol: 'admin' }, 'otro-secreto-inventado-por-un-atacante');
+for (const t of [falso, firmar({ sub: 'u-123', rol: 'admin' }, -10)]) {
+  try { verificar(t); } catch (e) { console.log('rechazado:', (e as Error).message); }
+}
+```
+
+Genera un secreto al azar solo para esta terminal y ejecuta la demostración:
+
+```bash
+export JWT_SECRETO=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+npx tsx src/demo.ts
 ```
 
 ```salida
-PAYLOAD: {"sub":"u-123","rol":"admin"}
-VERIFY FALLA: invalid signature      # token verificado con otro secreto
-EXPIRADO: jwt expired                # token caducado
+partes del token: 3
+contenido legible sin secreto: {"sub":"u-123","rol":"admin"...
+válido: admin
+rechazado: invalid signature
+rechazado: jwt expired
 ```
 
 #### Comprueba que funciona
 
-Un token verificado devuelve su payload (id y rol). Si alguien cambia un carácter del token o usa otro secreto, `verify` lanza `invalid signature`; si el token caducó, lanza `jwt expired`. En ambos casos el servicio responde `401` y no ejecuta nada.
+Aparecen los dos rechazos. Ejecuta `unset JWT_SECRETO` y repite: el programa se niega a firmar con el mensaje "falta JWT_SECRETO".
 
 ### Tema 2: Autorización por roles (RBAC) · Aplicación · 40 min
 
 #### Explicación
 
-Autenticar dice *quién eres*; **autorizar** dice *qué puedes hacer*. En **RBAC** (control de acceso por roles) cada rol tiene una lista de permisos, y antes de ejecutar una acción el servicio comprueba si el rol del token la incluye. Un `operador` puede leer y crear pedidos; solo un `admin` puede borrarlos. La comprobación vive en un middleware, así se reutiliza en todas las rutas.
+**Autenticar** es saber quién eres; **autorizar** es decidir si puedes. Con **RBAC** cada usuario tiene un rol y cada acción exige uno.
+
+Son dos middlewares en cadena. `autenticar` lee la cabecera `Authorization: Bearer <token>` y guarda la sesión. `exigirRol` la consulta. Sin identidad la respuesta es `401`; con identidad pero sin permiso, `403`.
+
+El rol sale del token firmado, nunca del cuerpo de la petición.
 
 #### Ejemplos
 
-El rol del token decide si la acción procede:
-
-```mermaid
-flowchart LR
-  R["Request con rol=operador"] --> P{"¿rol permite 'borrar'?"}
-  P -->|no| D["403 Prohibido"]
-  P -->|sí| A["ejecuta"]
+```animacion
+sav03-roles
 ```
 
+`aurora/src/auth.ts`
+
 ```ts
-const permisos: Record<string, string[]> = {
-  admin: ['leer', 'crear', 'borrar'],
-  operador: ['leer', 'crear'],
+import type { RequestHandler } from 'express';
+import { verificar, type Sesion } from './tokens.ts';
+
+export const autenticar: RequestHandler = (req, res, next) => {
+  const [tipo, token] = (req.headers.authorization ?? '').split(' ');
+  if (tipo !== 'Bearer' || !token) return void res.status(401).json({ error: 'falta el token' });
+  try {
+    res.locals.sesion = verificar(token);
+    next();
+  } catch {
+    res.status(401).json({ error: 'token inválido o vencido' });
+  }
 };
-function puede(rol: string, accion: string) {
-  return (permisos[rol] ?? []).includes(accion);
-}
+
+export const exigirRol = (rol: Sesion['rol']): RequestHandler => (_req, res, next) => {
+  if (res.locals.sesion.rol !== rol) return void res.status(403).json({ error: 'no tienes permiso' });
+  next();
+};
+```
+
+`aurora/src/app.ts`
+
+```ts
+import express from 'express';
+import { autenticar, exigirRol } from './auth.ts';
+import { firmar } from './tokens.ts';
+
+const app = express();
+app.use(express.json({ limit: '10kb' }));
+
+// Solo para aprender: un servicio real comprueba la contraseña contra un hash.
+app.post('/token-de-prueba', (req, res) => {
+  const rol = req.body?.rol === 'admin' ? 'admin' : 'cliente';
+  res.json({ token: firmar({ sub: 'u-' + rol, rol }) });
+});
+
+app.get('/mis-pedidos', autenticar, (_req, res) => {
+  res.json({ usuario: res.locals.sesion.sub });
+});
+
+app.delete('/pedidos/:id', autenticar, exigirRol('admin'), (req, res) => {
+  res.json({ borrado: req.params.id });
+});
+
+app.listen(3000);
+```
+
+La función `pedir` obtiene un token para un rol y `ver` muestra la respuesta junto a su código:
+
+```bash
+export JWT_SECRETO=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+node --import tsx src/app.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+pedir() { curl -s -X POST localhost:3000/token-de-prueba -H 'Content-Type: application/json' -d "{\"rol\":\"$1\"}" | cut -d'"' -f4; }
+CLIENTE=$(pedir cliente); ADMIN=$(pedir admin)
+ver() { curl -s -w '  -> %{http_code}\n' "$@"; }
+ver localhost:3000/mis-pedidos
+ver localhost:3000/mis-pedidos -H "Authorization: Bearer $CLIENTE"
+ver -X DELETE localhost:3000/pedidos/7 -H "Authorization: Bearer $CLIENTE"
+ver -X DELETE localhost:3000/pedidos/7 -H "Authorization: Bearer $ADMIN"
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 ```
 
 ```salida
-admin borra?    true
-operador borra? false
+{"error":"falta el token"}  -> 401
+{"usuario":"u-cliente"}  -> 200
+{"error":"no tienes permiso"}  -> 403
+{"borrado":"7"}  -> 200
 ```
 
 #### Comprueba que funciona
 
-El `admin` puede borrar; el `operador` recibe `false` y el middleware responde `403 Prohibido` sin tocar la base de datos. Añadir un rol nuevo es agregar una fila a la tabla de permisos, sin tocar las rutas.
+Los códigos salen en este orden: `401`, `200`, `403`, `200`. Esta ruta `token-de-prueba` regala tokens de admin a quien los pida: sirve para aprender y jamás debe existir en producción.
 
 ### Tema 3: Endurecimiento con Helmet y secretos · Aplicación · 35 min
 
 #### Explicación
 
-Dos descuidos hunden un servicio seguro: cabeceras HTTP flojas y secretos en el código. **Helmet** es un middleware que añade cabeceras de seguridad (CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`) con una sola línea, protegiendo contra XSS, clickjacking y *sniffing*. Y el secreto del JWT nunca va escrito en el código: se lee de una **variable de entorno** (`process.env`), que en producción viene de un gestor de secretos.
+Las **cabeceras** de una respuesta le dicen al navegador qué permitir. **Helmet** pone de una vez las recomendadas: no adivinar tipos de archivo, no dejarse enmarcar por otra página y exigir HTTPS.
+
+Express además anuncia `X-Powered-By: Express`, una pista gratis para un atacante; Helmet la quita. El límite `10kb` evita que alguien sature el servicio con cuerpos enormes.
+
+Los secretos van en `.env`, fuera de Git.
 
 #### Ejemplos
 
-Helmet intercepta cada respuesta y le añade las cabeceras:
-
-```mermaid
-flowchart LR
-  Req["Petición"] --> App["Express + helmet()"]
-  App --> Resp["Respuesta + cabeceras de seguridad"]
+```animacion
+sav03-helmet
 ```
 
-```ts
-import helmet from 'helmet';
-app.use(helmet());   // una línea: todas las cabeceras
-```
+Primero mira las cabeceras **sin** Helmet, con la aplicación del tema anterior:
 
-Cabeceras reales que añade (`curl -I`):
+```bash
+export JWT_SECRETO=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+node --import tsx src/app.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+curl -sI localhost:3000/mis-pedidos | grep -iE '^(x-|strict)' | tr -d '\r'
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
+```
 
 ```salida
-Content-Security-Policy: default-src 'self'; ...
-Strict-Transport-Security: max-age=15552000; includeSubDomains
+X-Powered-By: Express
+```
+
+Ahora añade Helmet. Reemplaza `app.ts`:
+
+`aurora/src/app.ts`
+
+```ts
+import express from 'express';
+import helmet from 'helmet';
+import { autenticar, exigirRol } from './auth.ts';
+import { firmar } from './tokens.ts';
+
+const app = express();
+app.use(helmet()); // cabeceras de seguridad
+app.use(express.json({ limit: '10kb' }));
+
+// Solo para aprender: un servicio real comprueba la contraseña contra un hash.
+app.post('/token-de-prueba', (req, res) => {
+  const rol = req.body?.rol === 'admin' ? 'admin' : 'cliente';
+  res.json({ token: firmar({ sub: 'u-' + rol, rol }) });
+});
+
+app.get('/mis-pedidos', autenticar, (_req, res) => {
+  res.json({ usuario: res.locals.sesion.sub });
+});
+
+app.delete('/pedidos/:id', autenticar, exigirRol('admin'), (req, res) => {
+  res.json({ borrado: req.params.id });
+});
+
+app.listen(3000);
+```
+
+```bash
+export JWT_SECRETO=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+node --import tsx src/app.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+curl -sI localhost:3000/mis-pedidos | grep -iE '^(x-|strict)' | tr -d '\r'
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
+```
+
+```salida
+Strict-Transport-Security: max-age=31536000; includeSubDomains
 X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
 X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+```
+
+Guarda el secreto en `.env`, exclúyelo de Git y deja que Node lo cargue con `--env-file`:
+
+```bash
+echo ".env" > .gitignore
+echo "JWT_SECRETO=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")" > .env
+git init -q . && git add -A -n . | grep -c "\.env'"
+node --env-file=.env --import tsx src/demo.ts | tail -1
+```
+
+```salida
+0
+rechazado: jwt expired
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
 ```
 
 #### Comprueba que funciona
 
-Con `helmet()` activo, `curl -I` muestra las cabeceras de seguridad en cada respuesta; sin él, no aparecen y el servicio queda expuesto. Y si el código tuviera el secreto escrito en vez de `process.env.JWT_SECRETO`, cualquiera con acceso al repositorio podría firmar tokens válidos: por eso el secreto vive fuera del código.
-
-## Qué sigue
-
-En el **Módulo 4** partes el sistema en **microservicios** por dominio y los haces hablar entre sí de forma resiliente, el primer paso hacia la arquitectura distribuida.
+`grep -c` imprime `0`: Git no tomaría el `.env`. Si un secreto llegó alguna vez a Git, borrarlo del archivo no basta: cámbialo por uno nuevo.
 
 ## Autoevaluación del capítulo
 
@@ -151,3 +377,7 @@ pista: Un "casco" para las cabeceras.
 paso: Por defecto Express no manda cabeceras de seguridad.
 paso: Helmet las agrega para endurecer las respuestas.
 ```
+
+## Qué sigue
+
+En el [Módulo 4](/curso/stack-aurora/4) el sistema se parte en varios servicios que hablan entre sí.

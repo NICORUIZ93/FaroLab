@@ -1,17 +1,81 @@
-# Módulo 8: Contenedores y despliegue en la nube
-
-**Vienes de:** [Módulo 7: Pruebas automáticas](/curso/stack-aurora/7).
+# Módulo 8: Contenedores y despliegue
 
 **Sigues con:** [Módulo 9: Observabilidad](/curso/stack-aurora/9).
 
-Tu aplicación corre en tu máquina. ¿Cómo la llevas a la nube de forma que corra **igual** en todos lados? Con un **contenedor**: un paquete que lleva tu código y todo lo que necesita para ejecutarse. Aquí empaquetas el servicio en una imagen Docker, la configuras por entorno (desarrollo vs producción) sin tocar el código, y ves cómo se despliega a escala con Kubernetes.
+"En mi máquina funciona" deja de ser excusa: metes el programa y todo lo que necesita en una **imagen**, y la corres igual en cualquier parte. Después Kubernetes mantiene varias copias vivas.
 
-**Necesitas:** cualquiera de los servicios de los módulos anteriores. Las pruebas usan Docker; para Kubernetes mostramos el manifiesto (correrlo necesita un clúster).
+**Necesitas:** Docker. Este módulo es el puente a los cursos de [Docker](/curso/docker/0) y [Kubernetes](/curso/kubernetes/0).
 
-**Al terminar podrás:**
-- Empaquetar un servicio en una imagen Docker y ejecutarlo.
-- Configurar la misma imagen por entorno con variables de entorno.
-- Leer un manifiesto de Kubernetes y entender cómo escala el servicio.
+**Al terminar este módulo podrás:**
+- Construir y ejecutar una imagen de tu servicio.
+- Configurarlo por entorno sin reconstruirla.
+- Declarar un despliegue de tres réplicas y aplicarlo en un Kubernetes local.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m08 && cd ~/labs/stack-aurora/aurora/m08
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m08",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5",
+    "@types/express": "5.0.6"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z./-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/express@5.0.6
+@types/node@22.20.5
+express@5.3.0
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,103 +83,229 @@ Tu aplicación corre en tu máquina. ¿Cómo la llevas a la nube de forma que co
 
 #### Explicación
 
-Un **contenedor** empaqueta tu código junto con su runtime (Node), sus dependencias y su sistema de archivos, en una **imagen** que corre idéntica en tu portátil y en la nube. El `Dockerfile` es la receta: de qué imagen base partes, qué copias, qué variables fija y qué comando ejecuta. Construyes la imagen una vez y la corres donde sea: se acabó el "en mi máquina funciona".
+Una **imagen** es un paquete cerrado con el sistema base, Node, tus dependencias y tu código. Un **contenedor** es esa imagen en ejecución, aislada del resto.
+
+El `Dockerfile` es la receta, paso a paso. El orden importa: cada paso queda en caché y solo se repite si cambia lo que usa.
+
+`USER node` evita correr como administrador. `npm ci` instala exactamente lo anotado en `package-lock.json`.
 
 #### Ejemplos
 
-Una receta mínima para el servicio de usuarios:
-
-```mermaid
-flowchart LR
-  D["Dockerfile"] -->|docker build| I["Imagen aurora-usuarios:1.0"]
-  I -->|docker run| C["Contenedor corriendo :3000"]
+```animacion
+sav08-docker
 ```
+
+`aurora/src/server.ts`
+
+```ts
+import express from 'express';
+import { hostname } from 'node:os';
+
+const PUERTO = Number(process.env.PUERTO ?? 3000);
+const ENTORNO = process.env.ENTORNO ?? 'desarrollo';
+
+const app = express();
+app.get('/salud', (_req, res) => void res.json({ ok: true, entorno: ENTORNO, instancia: hostname() }));
+
+const servidor = app.listen(PUERTO, () => console.log(`listo en ${PUERTO} (${ENTORNO})`));
+// Al apagar el contenedor llega SIGTERM: terminar lo pendiente y salir.
+process.on('SIGTERM', () => {
+  console.log('SIGTERM recibido, cerrando');
+  servidor.close(() => process.exit(0));
+});
+```
+
+`aurora/Dockerfile`
 
 ```dockerfile
 FROM node:22-alpine
 WORKDIR /app
-COPY server.mjs .
-ENV NODE_ENV=production
+# Primero las dependencias: si no cambian, Docker reutiliza esta capa.
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY src ./src
+USER node
 EXPOSE 3000
-CMD ["node", "server.mjs"]
+# Node 22 ejecuta TypeScript quitando los tipos, sin compilar antes.
+CMD ["node", "--experimental-strip-types", "src/server.ts"]
 ```
 
-Construida y ejecutada de verdad, respondiendo a una petición real:
+`aurora/.dockerignore`
+
+```text
+node_modules
+*.log
+.env
+```
+
+```bash
+docker build -q -t aurora-pedidos:1 . > /dev/null && echo "imagen creada"
+docker rm -f aurora-api > /dev/null 2>&1
+docker run -d --name aurora-api -p 3000:3000 aurora-pedidos:1 > /dev/null
+sleep 2
+curl -s localhost:3000/salud; echo
+docker exec aurora-api whoami
+docker stop aurora-api > /dev/null
+docker logs aurora-api 2>/dev/null
+docker rm aurora-api > /dev/null
+```
 
 ```salida
-respuesta del contenedor: {"servicio":"aurora-usuarios","estado":"ok","entorno":"production"}
-aurora-usuarios:1.0 -> 239MB
+imagen creada
+{"ok":true,"entorno":"desarrollo","instancia":"3bffb473e348"}
+node
+listo en 3000 (desarrollo)
+SIGTERM recibido, cerrando
 ```
 
 #### Comprueba que funciona
 
-La imagen se construyó (239 MB sobre `node:22-alpine`) y el contenedor respondió a `curl` con `entorno: "production"`. Ese mismo artefacto de 239 MB es el que subes a la nube: corre igual en tu máquina y en el servidor, porque lleva todo dentro.
+`whoami` dice `node`, no `root`. El registro muestra que el programa recibió `SIGTERM` y cerró por las buenas.
 
 ### Tema 2: Configuración por entorno · Integración · 40 min
 
 #### Explicación
 
-La **misma** imagen debe servir para desarrollo y para producción: no se reconstruye ni se tocan secretos dentro del código. El principio (parte de los "12 factores") es que toda la configuración —puerto, entorno, URL de la base de datos— viene de **variables de entorno**. Cambias las variables, no la imagen. Así el artefacto que probaste es, bit por bit, el que corre en producción.
+La imagen que pruebas debe ser **la misma** que llega a producción. Lo que cambia entre entornos (puerto, direcciones, claves) se pasa al arrancar, con **variables de entorno**.
+
+Si hubiera una imagen por entorno, probarías una cosa y publicarías otra.
+
+Las claves nunca se escriben en el `Dockerfile`: quedan guardadas en las capas de la imagen y cualquiera que la tenga puede leerlas.
 
 #### Ejemplos
 
-El mismo código, dos configuraciones, solo cambian las variables:
-
-```mermaid
-flowchart LR
-  IMG["Imagen (una sola)"] --> DEV["+ vars dev"]
-  IMG --> PROD["+ vars prod"]
-  DEV --> A["puerto 3000, mongodb://dev"]
-  PROD --> B["puerto 8080, mongodb://prod"]
+```animacion
+sav08-config
 ```
 
-```ts
-const cfg = {
-  puerto: Number(process.env.PORT ?? 3000),
-  entorno: process.env.NODE_ENV ?? 'development',
-  bd: process.env.DB_URL ?? '(sin configurar)',
-};
+```bash
+for e in pruebas produccion; do
+  docker run -d --name aurora-$e -e ENTORNO=$e -p 3000:3000 aurora-pedidos:1 > /dev/null
+  sleep 2
+  curl -s localhost:3000/salud; echo
+  docker rm -f aurora-$e > /dev/null
+done
+docker image ls aurora-pedidos --format "imágenes: {{.Repository}}:{{.Tag}}"
 ```
 
 ```salida
---- mismo contenedor, dev ---
-CONFIG cargada: {"puerto":3000,"entorno":"development","bd":"mongodb://dev"}
---- mismo contenedor, prod (solo cambian las variables) ---
-CONFIG cargada: {"puerto":8080,"entorno":"production","bd":"mongodb://prod"}
+{"ok":true,"entorno":"pruebas","instancia":"825eb46d4ce7"}
+{"ok":true,"entorno":"produccion","instancia":"8f6de260df36"}
+imágenes: aurora-pedidos:1
 ```
 
 #### Comprueba que funciona
 
-El mismo código cargó dos configuraciones distintas sin recompilar: solo cambiaron `PORT`, `NODE_ENV` y `DB_URL`. En la nube, esas variables (y los secretos del Módulo 3) las inyecta la plataforma, nunca van dentro de la imagen.
+Dos respuestas distintas y una sola imagen.
 
 ### Tema 3: Despliegue a escala con Kubernetes · Integración · 45 min
 
 #### Explicación
 
-En producción no corres un contenedor, corres **muchos** y necesitas que se reinicien solos si caen y se repartan la carga. **Kubernetes** hace eso: le das un **manifiesto** que declara el estado deseado ("quiero 3 copias de esta imagen") y él se encarga de mantenerlo. En AWS lo ofrece EKS; el manifiesto es el mismo. Aplicarlo necesita un clúster, que aquí no levantamos; mostramos el manifiesto, que es lo que se versiona junto al código.
+**Kubernetes** recibe la descripción de lo que quieres ("tres copias de esta imagen") y trabaja para que siga siendo cierto. Si una copia muere, crea otra.
+
+Un **Deployment** mantiene las réplicas, llamadas **pods**. Un **Service** les da una dirección estable. La **readinessProbe** evita enviar tráfico a un pod que aún no está listo.
+
+Aquí usamos **k3s**, un Kubernetes completo dentro de un contenedor. En AWS el mismo manifiesto se aplica a EKS con una imagen publicada en un registro.
 
 #### Ejemplos
 
-Un `Deployment` que pide 3 réplicas del servicio:
-
-```mermaid
-flowchart LR
-  M["Manifiesto: replicas=3"] --> K["Kubernetes"]
-  K --> P1["Pod 1"]
-  K --> P2["Pod 2"]
-  K --> P3["Pod 3"]
-  K -->|si un pod cae, lo recrea| P1
+```animacion
+sav08-k8s
 ```
 
-El manifiesto declara la imagen del Tema 1, el número de copias y las variables de entorno del Tema 2. Kubernetes compara el estado real con el deseado y actúa: si un pod se cae o un nodo muere, levanta otro hasta volver a tener 3. El `Service` (no mostrado) reparte las peticiones entre los pods vivos. Todo eso sin que tú vigiles nada: declaras el objetivo y la plataforma lo sostiene.
+`aurora/k8s.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: pedidos }
+  template:
+    metadata:
+      labels: { app: pedidos }
+    spec:
+      containers:
+        - name: pedidos
+          image: aurora-pedidos:1
+          imagePullPolicy: Never   # usa la imagen que importamos, sin registro
+          env:
+            - { name: ENTORNO, value: produccion }
+          readinessProbe:
+            httpGet: { path: /salud, port: 3000 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pedidos
+spec:
+  selector: { app: pedidos }
+  ports: [{ port: 80, targetPort: 3000 }]
+```
+
+Arranca el clúster (tarda cerca de un minuto) y carga en él tu imagen:
+
+```bash
+kc() { docker exec aurora-k3s kubectl "$@"; }
+docker rm -f aurora-k3s > /dev/null 2>&1
+docker run -d --name aurora-k3s --privileged -p 6443:6443 rancher/k3s:v1.34.1-k3s1 server --disable traefik --disable metrics-server > /dev/null
+until kc get nodes 2>/dev/null | grep -q " Ready"; do sleep 3; done
+docker save aurora-pedidos:1 | docker exec -i aurora-k3s ctr images import - > /dev/null && echo "clúster listo e imagen cargada"
+```
+
+```salida
+clúster listo e imagen cargada
+```
+
+Aplica el manifiesto. El servidor de Kubernetes lo valida y crea los dos objetos:
+
+```bash
+kc() { docker exec aurora-k3s kubectl "$@"; }
+docker exec -i aurora-k3s kubectl apply -f - < k8s.yaml
+kc get deploy pedidos -o jsonpath="réplicas deseadas: {.spec.replicas}{\"\\n\"}"
+```
+
+```salida
+deployment.apps/pedidos created
+service/pedidos created
+réplicas deseadas: 3
+```
+
+Ahora espera a que los pods estén listos, borra uno y mira cómo aparece otro. Esta parte **no lleva salida copiada**: el equipo donde se escribió el curso no puede arrancar pods dentro de contenedores, así que la compruebas tú.
+
+```sh
+docker exec aurora-k3s kubectl rollout status deploy/pedidos
+docker exec aurora-k3s kubectl get pods
+docker exec aurora-k3s kubectl delete pod NOMBRE_DE_UN_POD
+docker exec aurora-k3s kubectl get pods
+```
+
+```bash
+docker rm -f aurora-k3s > /dev/null && echo "clúster eliminado"
+```
+
+```salida
+clúster eliminado
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
+```
 
 #### Comprueba que funciona
 
-Con `replicas: 3`, si matas un pod a mano, Kubernetes crea otro en segundos para volver al estado declarado. Esa es la diferencia con `docker run`: no describes *pasos*, describes el *resultado* que quieres y la plataforma lo mantiene. El pipeline del siguiente módulo construye la imagen, corre las pruebas del Módulo 7 y aplica este manifiesto automáticamente.
-
-## Qué sigue
-
-En el **Módulo 9** aprendes a **observar** el sistema en producción: logs estructurados, métricas y trazas para saber qué pasa dentro de esos contenedores cuando algo va mal.
+Tras borrar un pod, la lista vuelve a tener tres y uno de los nombres es nuevo. Si `rollout status` no termina, mira la causa con `kubectl describe pod`.
 
 ## Autoevaluación del capítulo
 
@@ -144,3 +334,7 @@ pista: Declaras el resultado; la plataforma lo sostiene.
 paso: El manifiesto declara 3 réplicas como estado deseado.
 paso: Kubernetes recrea el pod caído para volver a 3.
 ```
+
+## Qué sigue
+
+En el [Módulo 9](/curso/stack-aurora/9) miras qué hace el sistema cuando no estás delante: logs, métricas y trazas.
